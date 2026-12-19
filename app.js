@@ -59,7 +59,6 @@
 
   // ---------- 2) QR-Seite für Lehrkräfte (ohne Anmeldung sichtbar) ----------
   function qrSeite() {
-    who.replaceChildren();
     var grid = h("div", { class: "qrs" });
     Object.keys(C.kurse).forEach(function (code) {
       var k = C.kurse[code], link = APP_URL + "#beitritt-" + code;
@@ -89,6 +88,13 @@
   });
   var SCOPES = ["User.Read"];
   var konto = null, profil = null, profilFehler = false, letzteMeldung = null;
+
+  function istLehrkraft() {
+    var c = (konto && konto.idTokenClaims) || {};
+    var rollen = c.roles || [], gruppen = c.groups || [];
+    if (rollen.indexOf("Lehrkraft") >= 0) return true;
+    return (C.lehrerGruppen || []).some(function (g) { return gruppen.indexOf(g) >= 0; });
+  }
 
   function anmelden() {
     pca.loginRedirect({ scopes: SCOPES, prompt: "select_account", domainHint: C.schulDomain });
@@ -172,13 +178,38 @@
     );
   }
 
+  function lehrerSeite() {
+    var vorname = (profil && profil.givenName) || (konto.name || "").split(" ")[0] || "";
+    who.replaceChildren(h("span", { text: konto.username + " · Lehrkraft" }), h("button", { class: "sec", text: "Abmelden", on: { click: abmelden } }));
+    var liste = h("ul", { class: "kurse" });
+    Object.keys(C.kurse).forEach(function (code) {
+      var k = C.kurse[code];
+      liste.appendChild(h("li", null,
+        h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: "Beitrittscode: " + code })),
+        h("a", { class: "btn sec", href: "#kurse", text: "QR-Code" })));
+    });
+    show(
+      h("div", { class: "card" }, h("h2", { text: "Hallo " + vorname + "! (Lehrkraft)" }),
+        h("p", { class: "muted", text: "Hier verwalten Sie Ihre Kurse. Zeigen Sie den QR-Code am Beamer, damit Studierende beitreten." }), liste),
+      h("div", { class: "card" }, h("h2", { text: "Beigetretene Studierende" }),
+        h("p", { class: "muted", text: "Kommt mit dem nächsten Schritt: Sobald Lumo in SharePoint speichert, sehen Sie hier, wer in welchem Kurs ist." })),
+      h("div", { class: "card" }, h("h2", { text: "Technischer Test" }),
+        h("ul", { class: "check" },
+          h("li", { text: "✅ Anmeldung bei Microsoft erfolgreich" }),
+          h("li", { text: "✅ Rolle „Lehrkraft“ erkannt" }),
+          h("li", { text: profil ? "✅ Profil über Microsoft Graph gelesen (" + (profil.displayName || "") + ")" : profilFehler ? "⚠️ Profil konnte nicht gelesen werden" : "⏳ Profil wird gelesen …" })),
+        h("p", { class: "muted", style: "font-size:.85rem;margin:10px 0 0" }, "Zur Studierenden-Ansicht: ", h("a", { href: "#studierende", text: "so sehen es Studierende" })))
+    );
+  }
+
   function route() {
-    if (location.hash === "#kurse") return qrSeite();
     if (!konto) return startSeite();
+    if (location.hash === "#kurse") return istLehrkraft() ? qrSeite() : hauptSeite({ ok: false, text: "Die QR-Codes sind nur für Lehrkräfte sichtbar." });
+    if (istLehrkraft() && location.hash !== "#studierende" && !codeFromHash() && !sessionStorage.getItem(PENDING)) return lehrerSeite();
     var c = sessionStorage.getItem(PENDING) || codeFromHash();
     var meldung = null;
-    if (c) { sessionStorage.removeItem(PENDING); meldung = beitreten(c); history.replaceState(null, "", APP_URL); }
-    hauptSeite(meldung);
+    if (c) { sessionStorage.removeItem(PENDING); meldung = beitreten(c); history.replaceState(null, "", APP_URL); return hauptSeite(meldung); }
+    hauptSeite();
   }
 
   window.addEventListener("hashchange", function () {
@@ -202,7 +233,7 @@
     if (konto) {
       try { profil = await graph("/me?$select=displayName,givenName,surname,mail"); }
       catch (e) { console.warn(e); profil = null; profilFehler = true; }
-      if (location.hash !== "#kurse") hauptSeite();
+      route();
     }
   })();
 })();

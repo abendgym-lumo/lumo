@@ -8,6 +8,10 @@ window.LUMO_CONFIG = {
 
   // Kurse, denen man per Code, Link oder QR beitreten kann.
   // Später kommen weitere Fächer dazu; jedes Fach hat eigene Kurse.
+  // Mitglieder dieser Entra-Gruppen (Objekt-IDs) gelten automatisch als Lehrkraft,
+  // zusätzlich zu allen, denen in Entra die App-Rolle „Lehrkraft“ zugewiesen ist.
+  lehrerGruppen: [],
+
   kurse: {
     "PH1-ABEND": { fach: "Physik", name: "Physik 1", info: "Modul 1: Mechanik, Wärme, Schwingungen, Wellen" },
     "PH2-ABEND": { fach: "Physik", name: "Physik 2", info: "Modul 2: Elektrizität, Optik, Atom- und Astrophysik" }
