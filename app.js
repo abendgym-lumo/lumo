@@ -87,7 +87,8 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var SP_SCOPES = ["Sites.ReadWrite.All"];       // braucht bei uns eine Admin-Freigabe
+  var PHYS = "physik.html?v=202612191620";   // Version gegen den Seiten-Cache
+  var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false, letzteMeldung = null;
 
   function istLehrkraft() {
@@ -244,7 +245,7 @@
       liste.appendChild(h("li", null,
         h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: k.info })),
         h("div", { class: "row" },
-          k.fach === "Physik" ? h("a", { class: "btn", href: "physik.html?kurs=" + encodeURIComponent(code), text: "Üben →" }) : null,
+          k.fach === "Physik" ? h("a", { class: "btn", href: PHYS + "&kurs=" + encodeURIComponent(code), text: "Üben →" }) : null,
           h("button", { class: "sec", text: "Verlassen", on: { click: async function (e) { e.target.disabled = true; await verlassen(code); hauptSeite(null); } } }))));
     });
 
@@ -285,8 +286,8 @@
         h("p", { class: "muted", text: "Hier verwalten Sie Ihre Kurse. Zeigen Sie den QR-Code am Beamer, damit Studierende beitreten." }), liste),
       h("div", { class: "card" }, h("h2", { text: "Physik" }),
         h("p", { class: "muted", text: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose." }),
-        h("div", { class: "row" }, h("a", { class: "btn", href: "physik.html", text: "Physik-Werkzeuge öffnen →" }),
-          h("a", { class: "btn sec", href: "physik.html?ansicht=studierende&kurs=PH1-ABEND", text: "Als Studierende:r ausprobieren" }))),
+        h("div", { class: "row" }, h("a", { class: "btn", href: PHYS, text: "Physik-Werkzeuge öffnen →" }),
+          h("a", { class: "btn sec", href: PHYS + "&ansicht=studierende&kurs=PH1-ABEND", text: "Als Studierende:r ausprobieren" }))),
       mitgliederKarte(),
       h("div", { class: "card" }, h("h2", { text: "Technischer Test" }),
         h("ul", { class: "check" },
@@ -302,7 +303,7 @@
     var karte = h("div", { class: "card" }, h("h2", { text: "Beigetretene Studierende" }));
     if (spFehler) {
       if (spFehler.freigabe) {
-        karte.appendChild(h("p", { class: "msg warn", text: "Lumo darf noch nicht in SharePoint speichern: Die IT muss die Berechtigung „Sites.ReadWrite.All“ für die App „Lumo – Abendgymnasium Linz“ freigeben (Administrator-Zustimmung in Entra)." }));
+        karte.appendChild(h("p", { class: "msg warn", text: "Lumo darf noch nicht in SharePoint speichern: Die IT muss für die App „Lumo – Abendgymnasium Linz“ die Berechtigung „Sites.Selected“ freigeben (Administrator-Zustimmung in Entra) und der App Schreibrechte auf die Website /sites/Lumo geben." }));
         karte.appendChild(h("p", { class: "muted", text: "Bis dahin funktionieren Anmeldung und Kursbeitritt, gespeichert wird aber nur im jeweiligen Browser." }));
         return karte;
       }
