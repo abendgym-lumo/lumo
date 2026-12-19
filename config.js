@@ -1,0 +1,15 @@
+// Lumo – zentrale Einstellungen
+// Client-ID und Mandanten-ID sind nicht geheim; sie stehen in jeder SPA im Klartext.
+window.LUMO_CONFIG = {
+  clientId: "b43d9514-ec89-4dd5-9450-be9bfeab78d9",
+  tenantId: "5d102b43-e393-41ee-8537-311a2f303530",
+  schulDomain: "abendgym.at",
+  schulName: "Abendgymnasium Linz",
+
+  // Kurse, denen man per Code, Link oder QR beitreten kann.
+  // Später kommen weitere Fächer dazu; jedes Fach hat eigene Kurse.
+  kurse: {
+    "PH1-ABEND": { fach: "Physik", name: "Physik 1", info: "Modul 1: Mechanik, Wärme, Schwingungen, Wellen" },
+    "PH2-ABEND": { fach: "Physik", name: "Physik 2", info: "Modul 2: Elektrizität, Optik, Atom- und Astrophysik" }
+  }
+};

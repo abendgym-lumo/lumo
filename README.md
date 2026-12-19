@@ -1,2 +1,15 @@
-# lumo
-Lumo – Lern-App des Abendgymnasiums Linz
+# Lumo
+
+Lumo ist die Lern-App des Abendgymnasiums Linz. Diese Testversion 0.1 kann:
+
+- Anmeldung mit dem Microsoft-Schulkonto (Entra ID, nur eigener Mandant)
+- Kursbeitritt per Code, Link (`#beitritt-CODE`) oder QR-Code (`#kurse`)
+
+Adresse: https://abendgym-lumo.github.io/lumo/
+
+## Aufbau
+- `config.js`: Client-/Mandanten-ID und Kursliste
+- `app.js`: Anmeldung (MSAL Browser v5, Redirect-Flow mit Redirect-Bridge) und Ansichten
+- `vendor/`: msal-browser 5.32.0, msal-redirect-bridge, qrcode-generator 1.4.4 (lokal gehostet, kein CDN)
+
+Kursmitgliedschaften liegen vorerst nur im Browser. Als nächster Schritt kommt die Speicherung in SharePoint.
