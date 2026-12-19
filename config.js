@@ -12,6 +12,15 @@ window.LUMO_CONFIG = {
   // zusätzlich zu allen, denen in Entra die App-Rolle „Lehrkraft“ zugewiesen ist.
   lehrerGruppen: [],
 
+  // Datenspeicher: SharePoint-Website und Liste der Schule
+  sharepoint: {
+    host: "linzabendgym.sharepoint.com",
+    sitePath: "/sites/Lumo",
+    liste: "LumoDaten",
+    siteId: "",   // optional, wird sonst über sitePath gesucht
+    listId: ""    // optional, wird sonst über den Listennamen gesucht
+  },
+
   kurse: {
     "PH1-ABEND": { fach: "Physik", name: "Physik 1", info: "Modul 1: Mechanik, Wärme, Schwingungen, Wellen" },
     "PH2-ABEND": { fach: "Physik", name: "Physik 2", info: "Modul 2: Elektrizität, Optik, Atom- und Astrophysik" }

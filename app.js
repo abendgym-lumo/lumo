@@ -86,7 +86,7 @@
     },
     cache: { cacheLocation: "localStorage" }
   });
-  var SCOPES = ["User.Read"];
+  var SCOPES = ["User.Read", "Sites.ReadWrite.All"];
   var konto = null, profil = null, profilFehler = false, letzteMeldung = null;
 
   function istLehrkraft() {
@@ -111,25 +111,88 @@
       throw e;
     }
   }
-  async function graph(pfad) {
-    var r = await fetch("https://graph.microsoft.com/v1.0" + pfad, { headers: { Authorization: "Bearer " + await token() } });
-    if (!r.ok) throw new Error("Microsoft Graph antwortet mit " + r.status);
-    return r.json();
+  async function graph(pfad, opt) {
+    opt = opt || {};
+    var headers = { Authorization: "Bearer " + await token() };
+    if (opt.body) headers["Content-Type"] = "application/json";
+    var r = await fetch(pfad.indexOf("https://") === 0 ? pfad : "https://graph.microsoft.com/v1.0" + pfad,
+      { method: opt.method || "GET", headers: headers, body: opt.body ? JSON.stringify(opt.body) : undefined });
+    if (r.status === 204) return null;
+    var j = await r.json().catch(function () { return null; });
+    if (!r.ok) {
+      var err = new Error((j && j.error && j.error.message) || ("Microsoft Graph antwortet mit " + r.status));
+      err.status = r.status; throw err;
+    }
+    return j;
   }
 
-  // ---------- 4) Kursmitgliedschaften (vorerst lokal im Browser) ----------
-  function key() { return "lumo.kurse." + (konto ? konto.homeAccountId : "x"); }
-  function meineKurse() { try { return JSON.parse(localStorage.getItem(key())) || []; } catch (e) { return []; } }
-  function speichern(l) { localStorage.setItem(key(), JSON.stringify(l)); }
-  function beitreten(code) {
-    code = String(code || "").trim().toUpperCase();
-    if (!C.kurse[code]) return { ok: false, text: "Den Kurscode „" + code + "“ kenne ich nicht. Bitte prüfe ihn noch einmal." };
-    var l = meineKurse();
-    if (l.indexOf(code) >= 0) return { ok: true, text: "Du bist bereits im Kurs " + C.kurse[code].name + "." };
-    l.push(code); speichern(l);
-    return { ok: true, text: "Willkommen im Kurs " + C.kurse[code].name + "!" };
+  // ---------- 4) Speicher: SharePoint-Liste der Schule ----------
+  // Eine Liste "LumoDaten" auf der Website /sites/Lumo. Jede Zeile gehört der Person, die sie angelegt hat.
+  // In den Listeneinstellungen ist eingestellt: Studierende lesen/bearbeiten nur eigene Zeilen, Lehrkräfte (Besitzer) alles.
+  var SP = C.sharepoint, spIds = null, spFehler = null;
+  var daten = [];          // alle Zeilen, die ich sehen darf
+  async function spBereit() {
+    if (spIds) return spIds;
+    var siteId = SP.siteId, listId = SP.listId;
+    if (!siteId) siteId = (await graph("/sites/" + SP.host + ":" + SP.sitePath + "?$select=id")).id;
+    if (!listId) listId = (await graph("/sites/" + siteId + "/lists/" + encodeURIComponent(SP.liste) + "?$select=id")).id;
+    spIds = { site: siteId, list: listId };
+    return spIds;
   }
-  function verlassen(code) { speichern(meineKurse().filter(function (c) { return c !== code; })); }
+  function itemsPfad() { return "/sites/" + spIds.site + "/lists/" + spIds.list + "/items"; }
+  async function laden() {
+    try {
+      await spBereit();
+      var url = itemsPfad() + "?$expand=fields($select=Title,Art,Kurs,Inhalt)&$top=500", alle = [];
+      while (url) { var j = await graph(url); alle = alle.concat(j.value || []); url = j["@odata.nextLink"] || null; }
+      daten = alle.map(function (it) {
+        var f = it.fields || {}, inh = {};
+        try { inh = JSON.parse(f.Inhalt || "{}"); } catch (e) {}
+        var cb = (it.createdBy && it.createdBy.user) || {};
+        return { id: it.id, art: f.Art, kurs: f.Kurs, inhalt: inh, von: (cb.email || inh.email || "").toLowerCase(), name: inh.name || cb.displayName || "", am: it.createdDateTime };
+      });
+      spFehler = null;
+    } catch (e) {
+      console.warn(e); spFehler = e;
+    }
+  }
+  function ich() { return konto.username.toLowerCase(); }
+  function meineKurse() {
+    return daten.filter(function (d) { return d.art === "beitritt" && d.von === ich(); }).map(function (d) { return d.kurs; });
+  }
+  async function beitreten(code) {
+    code = String(code || "").trim().toUpperCase();
+    if (!C.kurse[code]) return { ok: false, text: "Den Kurscode „" + code + "“ kenne ich nicht. Bitte prüfen Sie ihn noch einmal." };
+    if (meineKurse().indexOf(code) >= 0) return { ok: true, text: "Sie sind bereits im Kurs " + C.kurse[code].name + "." };
+    try {
+      await spBereit();
+      var name = (profil && profil.displayName) || konto.name || "";
+      await graph(itemsPfad(), { method: "POST", body: { fields: { Title: code, Art: "beitritt", Kurs: code, Inhalt: JSON.stringify({ name: name, email: konto.username }) } } });
+      await laden();
+      return { ok: true, text: "Willkommen im Kurs " + C.kurse[code].name + "!" };
+    } catch (e) {
+      console.warn(e);
+      return { ok: false, text: "Der Beitritt konnte nicht gespeichert werden: " + e.message };
+    }
+  }
+  async function verlassen(code) {
+    var zeilen = daten.filter(function (d) { return d.art === "beitritt" && d.kurs === code && d.von === ich(); });
+    for (var i = 0; i < zeilen.length; i++) await graph(itemsPfad() + "/" + zeilen[i].id, { method: "DELETE" });
+    await laden();
+  }
+  // Lehrkraft: Liste anlegen, falls sie fehlt
+  async function einrichten() {
+    var siteId = SP.siteId || (await graph("/sites/" + SP.host + ":" + SP.sitePath + "?$select=id")).id;
+    await graph("/sites/" + siteId + "/lists", { method: "POST", body: {
+      displayName: SP.liste, list: { template: "genericList" },
+      columns: [{ name: "Art", text: {} }, { name: "Kurs", text: {} }, { name: "Inhalt", text: { allowMultipleLines: true } }]
+    } });
+    spIds = null; await laden();
+  }
+  function spStatus() {
+    if (!spFehler) return h("li", { text: "✅ Speicher in SharePoint verbunden (" + SP.sitePath + ", Liste " + SP.liste + ")" });
+    return h("li", { text: "⚠️ SharePoint: " + spFehler.message });
+  }
 
   // ---------- 5) Ansichten ----------
   function startSeite(hinweis) {
@@ -155,11 +218,11 @@
       var k = C.kurse[code]; if (!k) return;
       liste.appendChild(h("li", null,
         h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: k.info })),
-        h("button", { class: "sec", text: "Verlassen", on: { click: function () { verlassen(code); hauptSeite(null); } } })));
+        h("button", { class: "sec", text: "Verlassen", on: { click: async function (e) { e.target.disabled = true; await verlassen(code); hauptSeite(null); } } })));
     });
 
     var eingabe = h("input", { type: "text", placeholder: "z. B. PH1-ABEND", "aria-label": "Kurscode", autocomplete: "off" });
-    var form = h("form", { class: "row", on: { submit: function (e) { e.preventDefault(); hauptSeite(beitreten(eingabe.value)); } } },
+    var form = h("form", { class: "row", on: { submit: async function (e) { e.preventDefault(); var b = form.querySelector("button"); b.disabled = true; hauptSeite(await beitreten(eingabe.value)); } } },
       eingabe, h("button", { type: "submit", text: "Beitreten" }));
 
     var domainOk = konto.username.toLowerCase().endsWith("@" + C.schulDomain);
@@ -173,8 +236,8 @@
         h("ul", { class: "check" },
           h("li", { text: "✅ Anmeldung bei Microsoft erfolgreich" }),
           h("li", { text: (domainOk ? "✅ Schulkonto erkannt: " : "⚠️ Kein @" + C.schulDomain + "-Konto: ") + konto.username }),
-          h("li", { text: profil ? "✅ Profil über Microsoft Graph gelesen (" + (profil.displayName || "") + ")" : profilFehler ? "⚠️ Profil konnte nicht gelesen werden (Berechtigung User.Read?)" : "⏳ Profil wird gelesen …" })),
-        h("p", { class: "muted", style: "font-size:.85rem;margin:10px 0 0", text: "Testversion: Kurse werden vorerst nur in diesem Browser gespeichert." }))
+          h("li", { text: profil ? "✅ Profil über Microsoft Graph gelesen (" + (profil.displayName || "") + ")" : profilFehler ? "⚠️ Profil konnte nicht gelesen werden (Berechtigung User.Read?)" : "⏳ Profil wird gelesen …" }),
+          spStatus()))
     );
   }
 
@@ -191,24 +254,57 @@
     show(
       h("div", { class: "card" }, h("h2", { text: "Hallo " + vorname + "! (Lehrkraft)" }),
         h("p", { class: "muted", text: "Hier verwalten Sie Ihre Kurse. Zeigen Sie den QR-Code am Beamer, damit Studierende beitreten." }), liste),
-      h("div", { class: "card" }, h("h2", { text: "Beigetretene Studierende" }),
-        h("p", { class: "muted", text: "Kommt mit dem nächsten Schritt: Sobald Lumo in SharePoint speichert, sehen Sie hier, wer in welchem Kurs ist." })),
+      mitgliederKarte(),
       h("div", { class: "card" }, h("h2", { text: "Technischer Test" }),
         h("ul", { class: "check" },
           h("li", { text: "✅ Anmeldung bei Microsoft erfolgreich" }),
           h("li", { text: "✅ Rolle „Lehrkraft“ erkannt" }),
-          h("li", { text: profil ? "✅ Profil über Microsoft Graph gelesen (" + (profil.displayName || "") + ")" : profilFehler ? "⚠️ Profil konnte nicht gelesen werden" : "⏳ Profil wird gelesen …" })),
+          h("li", { text: profil ? "✅ Profil über Microsoft Graph gelesen (" + (profil.displayName || "") + ")" : profilFehler ? "⚠️ Profil konnte nicht gelesen werden" : "⏳ Profil wird gelesen …" }),
+          spStatus()),
         h("p", { class: "muted", style: "font-size:.85rem;margin:10px 0 0" }, "Zur Studierenden-Ansicht: ", h("a", { href: "#studierende", text: "so sehen es Studierende" })))
     );
   }
 
-  function route() {
+  function mitgliederKarte() {
+    var karte = h("div", { class: "card" }, h("h2", { text: "Beigetretene Studierende" }));
+    if (spFehler) {
+      var fehlt = spFehler.status === 404;
+      karte.appendChild(h("p", { class: "msg warn", text: fehlt ? "Die SharePoint-Liste „" + SP.liste + "“ gibt es noch nicht." : "SharePoint ist nicht erreichbar: " + spFehler.message }));
+      if (fehlt) karte.appendChild(h("button", { text: "Liste jetzt anlegen", on: { click: async function (e) {
+        e.target.disabled = true; e.target.textContent = "Wird angelegt …";
+        try { await einrichten(); } catch (err) { spFehler = err; }
+        route();
+      } } }));
+      return karte;
+    }
+    Object.keys(C.kurse).forEach(function (code) {
+      var m = daten.filter(function (d) { return d.art === "beitritt" && d.kurs === code; });
+      karte.appendChild(h("h3", { style: "font-size:1rem;margin:14px 0 6px", text: C.kurse[code].name + " (" + m.length + ")" }));
+      if (!m.length) { karte.appendChild(h("p", { class: "muted", style: "margin:0", text: "Noch niemand beigetreten." })); return; }
+      var ul = h("ul", { class: "kurse" });
+      m.sort(function (a, b) { return a.name.localeCompare(b.name, "de"); }).forEach(function (d) {
+        ul.appendChild(h("li", null, h("div", null, h("b", { text: d.name || d.von }), h("div", { class: "muted", style: "font-size:.85rem", text: d.von })),
+          h("span", { class: "muted", style: "font-size:.85rem", text: d.am ? new Date(d.am).toLocaleDateString("de-AT") : "" })));
+      });
+      karte.appendChild(ul);
+    });
+    karte.appendChild(h("p", { style: "margin:14px 0 0" }, h("button", { class: "sec", text: "Aktualisieren", on: { click: async function () { await laden(); route(); } } })));
+    return karte;
+  }
+
+  async function route() {
     if (!konto) return startSeite();
     if (location.hash === "#kurse") return istLehrkraft() ? qrSeite() : hauptSeite({ ok: false, text: "Die QR-Codes sind nur für Lehrkräfte sichtbar." });
     if (istLehrkraft() && location.hash !== "#studierende" && !codeFromHash() && !sessionStorage.getItem(PENDING)) return lehrerSeite();
     var c = sessionStorage.getItem(PENDING) || codeFromHash();
     var meldung = null;
-    if (c) { sessionStorage.removeItem(PENDING); meldung = beitreten(c); history.replaceState(null, "", APP_URL); return hauptSeite(meldung); }
+    if (c) {
+      sessionStorage.removeItem(PENDING); history.replaceState(null, "", APP_URL);
+      show(h("p", { class: "muted", text: "Sie werden dem Kurs hinzugefügt …" }));
+      if (!profil) { try { profil = await graph("/me?$select=displayName,givenName,surname,mail"); } catch (e) {} }
+      await laden();
+      return hauptSeite(await beitreten(c));
+    }
     hauptSeite();
   }
 
@@ -229,11 +325,11 @@
       console.error(e);
       return startSeite("Die Anmeldung hat nicht geklappt: " + (e.errorMessage || e.message || e));
     }
+    if (!konto) return route();
+    show(h("p", { class: "muted", text: "Daten werden geladen …" }));
+    try { profil = await graph("/me?$select=displayName,givenName,surname,mail"); }
+    catch (e) { console.warn(e); profil = null; profilFehler = true; }
+    await laden();
     route();
-    if (konto) {
-      try { profil = await graph("/me?$select=displayName,givenName,surname,mail"); }
-      catch (e) { console.warn(e); profil = null; profilFehler = true; }
-      route();
-    }
   })();
 })();

@@ -12,4 +12,4 @@ Adresse: https://abendgym-lumo.github.io/lumo/
 - `app.js`: Anmeldung (MSAL Browser v5, Redirect-Flow mit Redirect-Bridge) und Ansichten
 - `vendor/`: msal-browser 5.32.0, msal-redirect-bridge, qrcode-generator 1.4.4 (lokal gehostet, kein CDN)
 
-Kursmitgliedschaften liegen vorerst nur im Browser. Als nächster Schritt kommt die Speicherung in SharePoint.
+Daten liegen in der SharePoint-Liste „LumoDaten“ auf /sites/Lumo (Studierende sehen nur eigene Zeilen, Lehrkräfte alles).
