@@ -86,7 +86,8 @@
     },
     cache: { cacheLocation: "localStorage" }
   });
-  var SCOPES = ["User.Read", "Sites.ReadWrite.All"];
+  var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
+  var SP_SCOPES = ["Sites.ReadWrite.All"];       // braucht bei uns eine Admin-Freigabe
   var konto = null, profil = null, profilFehler = false, letzteMeldung = null;
 
   function istLehrkraft() {
@@ -103,7 +104,12 @@
     pca.logoutRedirect({ account: konto });
   }
 
-  async function token() {
+  async function token(scopes) {
+    if (scopes) {
+      // SharePoint-Zugriff nur still anfragen: fehlt die Freigabe, arbeitet Lumo lokal weiter statt die Anmeldung zu blockieren
+      try { return (await pca.acquireTokenSilent({ scopes: scopes, account: konto })).accessToken; }
+      catch (e) { var f = new Error("Die Freigabe für SharePoint fehlt noch (Administrator-Zustimmung)."); f.status = 403; f.freigabe = true; throw f; }
+    }
     try {
       return (await pca.acquireTokenSilent({ scopes: SCOPES, account: konto })).accessToken;
     } catch (e) {
@@ -113,7 +119,7 @@
   }
   async function graph(pfad, opt) {
     opt = opt || {};
-    var headers = { Authorization: "Bearer " + await token() };
+    var headers = { Authorization: "Bearer " + await token(pfad.indexOf("/me") === 0 ? null : SP_SCOPES) };
     if (opt.body) headers["Content-Type"] = "application/json";
     var r = await fetch(pfad.indexOf("https://") === 0 ? pfad : "https://graph.microsoft.com/v1.0" + pfad,
       { method: opt.method || "GET", headers: headers, body: opt.body ? JSON.stringify(opt.body) : undefined });
@@ -157,13 +163,21 @@
     }
   }
   function ich() { return konto.username.toLowerCase(); }
+  function lokal() { return !!spFehler; }
+  function lkey() { return "lumo.kurse." + konto.homeAccountId; }
+  function lokaleKurse() { try { return JSON.parse(localStorage.getItem(lkey())) || []; } catch (e) { return []; } }
   function meineKurse() {
+    if (lokal()) return lokaleKurse();
     return daten.filter(function (d) { return d.art === "beitritt" && d.von === ich(); }).map(function (d) { return d.kurs; });
   }
   async function beitreten(code) {
     code = String(code || "").trim().toUpperCase();
     if (!C.kurse[code]) return { ok: false, text: "Den Kurscode „" + code + "“ kenne ich nicht. Bitte prüfen Sie ihn noch einmal." };
     if (meineKurse().indexOf(code) >= 0) return { ok: true, text: "Sie sind bereits im Kurs " + C.kurse[code].name + "." };
+    if (lokal()) {
+      var l = lokaleKurse(); l.push(code); localStorage.setItem(lkey(), JSON.stringify(l));
+      return { ok: true, text: "Willkommen im Kurs " + C.kurse[code].name + "! (vorerst nur in diesem Browser gespeichert)" };
+    }
     try {
       await spBereit();
       var name = (profil && profil.displayName) || konto.name || "";
@@ -176,6 +190,7 @@
     }
   }
   async function verlassen(code) {
+    if (lokal()) { localStorage.setItem(lkey(), JSON.stringify(lokaleKurse().filter(function (c) { return c !== code; }))); return; }
     var zeilen = daten.filter(function (d) { return d.art === "beitritt" && d.kurs === code && d.von === ich(); });
     for (var i = 0; i < zeilen.length; i++) await graph(itemsPfad() + "/" + zeilen[i].id, { method: "DELETE" });
     await laden();
@@ -191,7 +206,7 @@
   }
   function spStatus() {
     if (!spFehler) return h("li", { text: "✅ Speicher in SharePoint verbunden (" + SP.sitePath + ", Liste " + SP.liste + ")" });
-    return h("li", { text: "⚠️ SharePoint: " + spFehler.message });
+    return h("li", { text: "⚠️ SharePoint: " + spFehler.message + " Kurse werden vorerst nur in diesem Browser gespeichert." });
   }
 
   // ---------- 5) Ansichten ----------
@@ -268,6 +283,11 @@
   function mitgliederKarte() {
     var karte = h("div", { class: "card" }, h("h2", { text: "Beigetretene Studierende" }));
     if (spFehler) {
+      if (spFehler.freigabe) {
+        karte.appendChild(h("p", { class: "msg warn", text: "Lumo darf noch nicht in SharePoint speichern: Die IT muss die Berechtigung „Sites.ReadWrite.All“ für die App „Lumo – Abendgymnasium Linz“ freigeben (Administrator-Zustimmung in Entra)." }));
+        karte.appendChild(h("p", { class: "muted", text: "Bis dahin funktionieren Anmeldung und Kursbeitritt, gespeichert wird aber nur im jeweiligen Browser." }));
+        return karte;
+      }
       var fehlt = spFehler.status === 404;
       karte.appendChild(h("p", { class: "msg warn", text: fehlt ? "Die SharePoint-Liste „" + SP.liste + "“ gibt es noch nicht." : "SharePoint ist nicht erreichbar: " + spFehler.message }));
       if (fehlt) karte.appendChild(h("button", { text: "Liste jetzt anlegen", on: { click: async function (e) {
@@ -323,7 +343,8 @@
       if (konto) pca.setActiveAccount(konto);
     } catch (e) {
       console.error(e);
-      return startSeite("Die Anmeldung hat nicht geklappt: " + (e.errorMessage || e.message || e));
+      konto = pca.getActiveAccount() || pca.getAllAccounts()[0] || null;
+      if (!konto) return startSeite("Die Anmeldung hat nicht geklappt: " + (e.errorMessage || e.message || e));
     }
     if (!konto) return route();
     show(h("p", { class: "muted", text: "Daten werden geladen …" }));
