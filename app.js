@@ -209,6 +209,16 @@
     return h("li", { text: "⚠️ SharePoint: " + spFehler.message + " Kurse werden vorerst nur in diesem Browser gespeichert." });
   }
 
+  // Sitzung für die Fach-Module (z. B. physik.html) ablegen
+  function sitzungSchreiben() {
+    if (!konto) return;
+    localStorage.setItem("lumo.sitzung", JSON.stringify({
+      name: (profil && profil.displayName) || konto.name || konto.username,
+      email: konto.username, lehrkraft: istLehrkraft(), kurse: meineKurse(), ts: Date.now()
+    }));
+  }
+  function abmeldenUndAufraeumen() { localStorage.removeItem("lumo.sitzung"); abmelden(); }
+
   // ---------- 5) Ansichten ----------
   function startSeite(hinweis) {
     who.replaceChildren();
@@ -225,7 +235,7 @@
   function hauptSeite(meldung) {
     if (meldung !== undefined) letzteMeldung = meldung; else meldung = letzteMeldung;
     var vorname = (profil && profil.givenName) || (konto.name || "").split(" ")[0] || "";
-    who.replaceChildren(h("span", { text: konto.username }), h("button", { class: "sec", text: "Abmelden", on: { click: abmelden } }));
+    who.replaceChildren(h("span", { text: konto.username }), h("button", { class: "sec", text: "Abmelden", on: { click: abmeldenUndAufraeumen } }));
 
     var liste = h("ul", { class: "kurse" });
     var mk = meineKurse();
@@ -233,13 +243,16 @@
       var k = C.kurse[code]; if (!k) return;
       liste.appendChild(h("li", null,
         h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: k.info })),
-        h("button", { class: "sec", text: "Verlassen", on: { click: async function (e) { e.target.disabled = true; await verlassen(code); hauptSeite(null); } } })));
+        h("div", { class: "row" },
+          k.fach === "Physik" ? h("a", { class: "btn", href: "physik.html?kurs=" + encodeURIComponent(code), text: "Üben →" }) : null,
+          h("button", { class: "sec", text: "Verlassen", on: { click: async function (e) { e.target.disabled = true; await verlassen(code); hauptSeite(null); } } }))));
     });
 
     var eingabe = h("input", { type: "text", placeholder: "z. B. PH1-ABEND", "aria-label": "Kurscode", autocomplete: "off" });
     var form = h("form", { class: "row", on: { submit: async function (e) { e.preventDefault(); var b = form.querySelector("button"); b.disabled = true; hauptSeite(await beitreten(eingabe.value)); } } },
       eingabe, h("button", { type: "submit", text: "Beitreten" }));
 
+    sitzungSchreiben();
     var domainOk = konto.username.toLowerCase().endsWith("@" + C.schulDomain);
     show(
       h("div", { class: "card" },
@@ -258,7 +271,7 @@
 
   function lehrerSeite() {
     var vorname = (profil && profil.givenName) || (konto.name || "").split(" ")[0] || "";
-    who.replaceChildren(h("span", { text: konto.username + " · Lehrkraft" }), h("button", { class: "sec", text: "Abmelden", on: { click: abmelden } }));
+    who.replaceChildren(h("span", { text: konto.username + " · Lehrkraft" }), h("button", { class: "sec", text: "Abmelden", on: { click: abmeldenUndAufraeumen } }));
     var liste = h("ul", { class: "kurse" });
     Object.keys(C.kurse).forEach(function (code) {
       var k = C.kurse[code];
@@ -266,9 +279,14 @@
         h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: "Beitrittscode: " + code })),
         h("a", { class: "btn sec", href: "#kurse", text: "QR-Code" })));
     });
+    sitzungSchreiben();
     show(
       h("div", { class: "card" }, h("h2", { text: "Hallo " + vorname + "! (Lehrkraft)" }),
         h("p", { class: "muted", text: "Hier verwalten Sie Ihre Kurse. Zeigen Sie den QR-Code am Beamer, damit Studierende beitreten." }), liste),
+      h("div", { class: "card" }, h("h2", { text: "Physik" }),
+        h("p", { class: "muted", text: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose." }),
+        h("div", { class: "row" }, h("a", { class: "btn", href: "physik.html", text: "Physik-Werkzeuge öffnen →" }),
+          h("a", { class: "btn sec", href: "physik.html?ansicht=studierende&kurs=PH1-ABEND", text: "Als Studierende:r ausprobieren" }))),
       mitgliederKarte(),
       h("div", { class: "card" }, h("h2", { text: "Technischer Test" }),
         h("ul", { class: "check" },

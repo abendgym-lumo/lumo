@@ -13,3 +13,7 @@ Adresse: https://abendgym-lumo.github.io/lumo/
 - `vendor/`: msal-browser 5.32.0, msal-redirect-bridge, qrcode-generator 1.4.4 (lokal gehostet, kein CDN)
 
 Daten liegen in der SharePoint-Liste „LumoDaten“ auf /sites/Lumo (Studierende sehen nur eigene Zeilen, Lehrkräfte alles).
+
+## Physik
+`physik.html` wird aus dem Claude-Prototyp gebaut: `python3 tools/build_physik.py PFAD/prototyp.html`.
+Die Anmeldung kommt aus Lumo (`localStorage["lumo.sitzung"]`). Daten liegen vorerst im Browser.

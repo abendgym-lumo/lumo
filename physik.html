@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Physik – Lumo</title>
+<script>
+/* Lumo-Brücke: Die Anmeldung passiert in Lumo (index.html). Lumo legt die Sitzung in localStorage ab. */
+(function(){
+  var s=null;try{s=JSON.parse(localStorage.getItem('lumo.sitzung')||'null')}catch(e){}
+  if(!s||!s.email||(Date.now()-(s.ts||0))>12*3600*1000){location.replace('./');return}
+  window.LUMO_SITZUNG=s;
+  function save(o){var a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename||'datei';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return Promise.resolve()}
+  window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:save}:null)}};
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1c);--ink:light-dark(#14151c,#eceef7);--mut:light-dark(#585c6b,#a6abc2);--pan:light-dark(#f3f2ee,#171a2c);--pan2:light-dark(#e9e7e1,#20243a);--line:light-dark(#d9d7cf,#2c3049);--acc:light-dark(#2336d9,#97a3ff);--band:light-dark(#1d2bd8,#16207f);--ok:light-dark(#0b7a45,#52d18f);--okl:light-dark(#d7f0e3,#173a2a);--bad:light-dark(#c3361d,#ff806a);--badl:light-dark(#fbe2dc,#3e1d17);--warn:light-dark(#8a5a00,#f2b850);--warnl:light-dark(#fbefd5,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+header{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hin{max-width:1240px;margin:auto;padding:26px 20px 0;position:relative;z-index:1}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 8px;line-height:1.25}
+.sub{opacity:.88;margin:0 0 20px;max-width:54ch}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
+nav button{background:transparent;color:#fff;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:500;min-height:46px}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+#store{margin:0 0 10px auto;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.28)}
+header svg{position:absolute;right:-20px;top:0;height:100%;width:min(560px,62%);pointer-events:none}
+main{max-width:1240px;margin:auto;padding:26px 20px 64px}
+button{font:inherit;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc);font-weight:600}
+button.link{border:0;background:none;color:var(--acc);padding:6px 4px;min-height:36px;text-decoration:underline}
+button.dng{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-weight:500;margin-bottom:12px}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+label.inl{display:flex;gap:8px;align-items:center;font-weight:400}
+label.inl input{width:auto;min-height:22px}
+.card{background:var(--pan);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.f3{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.two.st{grid-template-columns:minmax(0,.55fr) minmax(0,1.6fr)}
+@media(max-width:880px){.two,.two.st{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.mut{color:var(--mut)}.small{font-size:14px}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.a{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:14px}
+.fb.ok{background:var(--okl)}.fb.bad{background:var(--badl)}.fb.warn{background:var(--warnl)}
+.fb b{display:block}
+.task{font-size:19px;line-height:1.5;margin:4px 0 16px}
+.lsg{border-left:4px solid var(--acc);padding:6px 14px;margin-top:14px;background:var(--bg);border-radius:0 10px 10px 0}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font-size:19px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;font-weight:400;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;cursor:pointer}
+.opts input{width:auto;margin-top:4px}
+.tlist{display:grid;gap:6px}
+.titem{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;width:100%;min-height:48px}
+.titem[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--pan2);color:var(--mut)}
+.dot.ok{background:var(--ok);color:#fff}.dot.bad{background:var(--bad);color:#fff}.dot.try{background:var(--warn);color:#fff}
+.bank{display:grid;gap:8px}
+.bitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;width:100%}
+.bitem[aria-current=true]{border-color:var(--acc)}
+.bitem input{width:22px;height:22px}
+.thema{font-weight:700;margin:18px 0 6px;font-size:15px;color:var(--mut)}
+table.ev{border-collapse:collapse;width:100%;font-size:15px}
+.ev th,.ev td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.ev th:first-child,.ev td:first-child{text-align:left;white-space:nowrap}
+.ev td.c{font-weight:700;border-radius:6px}
+.c.ok1{background:var(--ok);color:#fff}.c.ok2{background:var(--okl);color:var(--ok)}.c.bad{background:var(--bad);color:#fff}.c.try{background:var(--warnl);color:var(--warn)}.c.open{color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:var(--pan2);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.pct{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.big{font-size:40px;font-weight:700;line-height:1}
+.sim canvas{width:100%;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.simctl{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:12px;align-items:end}
+.simctl input{padding:0;min-height:30px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.kpis div span{display:block;font-size:13px;color:var(--mut)}.kpis div b{font-size:22px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;font-size:18px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:700px){header svg{opacity:.22}}
+@media(max-width:600px){main{padding:18px 14px 50px}.task{font-size:17px}#store{flex-basis:100%;margin:0;padding-bottom:6px}}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+a.btn.pri{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc)}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.step .task{font-size:17px;margin:8px 0 10px}
+details summary{cursor:pointer;min-height:36px;padding:6px 0}
+.paper{background:#fff;color:#14151c;border-radius:6px;padding:28px 30px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 24px rgba(0,0,0,.08);font-size:15px}
+.paper .q{margin:0 0 16px;padding-bottom:12px;border-bottom:1px dashed #ccc}
+.paper .lines{height:70px;background:repeating-linear-gradient(transparent 0 22px,#ddd 22px 23px);margin-top:8px}
+.paper .sol{margin-top:8px;padding:8px 10px;background:#eef1ff;border-left:3px solid #2336d9;font-size:14px}
+.beamer{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center;background:#fff;color:#14151c;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.beamer button{color:#14151c;background:#fff}
+.qr svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.beamer{grid-template-columns:minmax(0,1fr)}}
+.diag th{white-space:normal;font-size:13px;min-width:74px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav a.lumoback{color:#fff;text-decoration:none;padding:12px 14px;font-weight:500;min-height:46px;display:inline-flex;align-items:center;border-radius:12px 12px 0 0}nav a.lumoback:hover{background:rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 560 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M40 210H560M40 170H560M40 130H560M40 90H560M40 50H560"/></g>
+<path d="M70 200 Q 270 -70 520 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="#fff"><circle cx="70" cy="200" r="5"/><circle cx="160" cy="112" r="5" opacity=".5"/><circle cx="250" cy="70" r="5" opacity=".6"/><circle cx="345" cy="72" r="5" opacity=".75"/><circle cx="440" cy="120" r="9"/></g>
+<path d="M440 120 l40 22" stroke="#ffb199" stroke-width="3" marker-end="url(#ar)"/>
+<path d="M440 120 v52" stroke="#fff" stroke-width="3" marker-end="url(#ar2)"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb199"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+<text x="486" y="150" fill="#ffb199" font-size="16" font-family="sans-serif">v</text><text x="450" y="190" fill="#fff" font-size="16" font-family="sans-serif">F<tspan font-size="11" dy="4">G</tspan></text>
+</svg>
+<div class="hin">
+<h1>Physik üben</h1>
+<p class="sub">Aufgabenpakete für Modul 1 und 2 am Abendgymnasium. Jede Person rechnet mit eigenen Zahlen, Einheit und Ergebnis werden geprüft.</p>
+<nav id="nav"><a class="lumoback" href="./">← Lumo</a><button data-act="role" data-v="lehrer" id="nl">Lehrkraft</button><button data-act="role" data-v="schueler" id="ns">Schüler:in</button><button data-act="role" data-v="labor" id="nla">Labor</button><span id="store">Speicher wird verbunden …</span></nav>
+</div>
+</header>
+<main id="app"><p class="mut">Lade …</p></main>
+
+<script>
+{
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const de=n=>String(n).replace('.',',');
+const SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=e=>String(e).split('').map(c=>SUPM[c]||c).join('');
+function fmt(x,sig=3){
+  if(typeof x!=='number'||!isFinite(x))return '–';
+  if(x===0)return '0';
+  const a=Math.abs(x);
+  if(a>=1e6||a<1e-3){let e=Math.floor(Math.log10(a));let m=+(x/10**e).toPrecision(sig);if(Math.abs(m)>=10){m=+(m/10).toPrecision(sig);e++}return de(m)+' · 10'+sup(e)}
+  return de(+x.toPrecision(sig));
+}
+const fmtVar=v=>Math.abs(v)>=1e5?fmt(v,4):de(v);
+const prettyU=u=>String(u||'').replace(/\^\(?-1\)?/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\*/g,'·');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dateDe=s=>{if(!s)return '–';const [y,m,d]=s.split('-');return `${+d}.${+m}.${y}`};
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);return h1>>>0}
+function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+
+/* ---------- Einheiten ---------- */
+const Z=[0,0,0,0,0,0];
+const D=(m=0,kg=0,s=0,A=0,K=0,mol=0)=>[m,kg,s,A,K,mol];
+const JD=D(2,1,-2),PaD=D(-1,1,-2),OhmD=D(2,1,-3,-2),SD=D(0,0,1);
+const U={m:[1,D(1)],g:[1e-3,D(0,1)],s:[1,SD],A:[1,D(0,0,0,1)],K:[1,D(0,0,0,0,1)],mol:[1,D(0,0,0,0,0,1)],
+ N:[1,D(1,1,-2)],J:[1,JD],W:[1,D(2,1,-3)],Pa:[1,PaD],Hz:[1,D(0,0,-1)],C:[1,D(0,0,1,1)],V:[1,D(2,1,-3,-1)],
+ 'Ω':[1,OhmD],Ohm:[1,OhmD],T:[1,D(0,1,-2,-1)],eV:[1.602176634e-19,JD],Wh:[3600,JD],Nm:[1,JD],
+ l:[1e-3,D(3)],L:[1e-3,D(3)],bar:[1e5,PaD],h:[3600,SD],min:[60,SD],d:[86400,SD],a:[3.15576e7,SD],Jahr:[3.15576e7,SD],Jahre:[3.15576e7,SD],
+ t:[1000,D(0,1)],u:[1.66054e-27,D(0,1)],'°':[Math.PI/180,Z],rad:[1,Z],'%':[0.01,Z],'°C':[1,D(0,0,0,0,1)],
+ AE:[1.495978707e11,D(1)],Lj:[9.4607e15,D(1)],ly:[9.4607e15,D(1)]};
+const PRE={T:1e12,G:1e9,M:1e6,k:1e3,h:1e2,d:0.1,c:0.01,m:1e-3,u:1e-6,n:1e-9,p:1e-12};
+const PREOK=new Set(['m','g','s','A','K','N','J','W','Pa','Hz','C','V','Ω','Ohm','T','eV','Wh','l','L','bar','mol']);
+function lookupU(n){
+  if(U[n])return{f:U[n][0],d:U[n][1].slice()};
+  for(const p in PRE){if(n.length>p.length&&n.startsWith(p)){const r=n.slice(p.length);if(PREOK.has(r)&&U[r])return{f:PRE[p]*U[r][0],d:U[r][1].slice()}}}
+  return null;
+}
+const SUPRE=/[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
+const supToCaret=s=>s.replace(SUPRE,m=>'^'+m.split('').map(c=>Object.keys(SUPM).find(k=>SUPM[k]===c)).join(''));
+function normU(s){return supToCaret(String(s||'')).replace(/[µμ]/g,'u').replace(/[·⋅×]/g,'*').replace(/ohm/gi,'Ω').trim()}
+function parseUnit(str){
+  const s=normU(str);if(!s)return{f:1,d:Z.slice()};
+  const tk=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c===' '){i++;continue}
+    if(/[A-Za-zΩ°%]/.test(c)){let j=i;while(j<s.length&&/[A-Za-zΩ°%]/.test(s[j]))j++;const name=s.slice(i,j);let e=null;const m=s.slice(j).match(/^-?\d+/);if(m){e=+m[0];j+=m[0].length}tk.push({t:'id',v:name,e});i=j;continue}
+    if(/\d/.test(c)){const m=s.slice(i).match(/^\d+(\.\d+)?/);tk.push({t:'num',v:+m[0]});i+=m[0].length;continue}
+    if(c==='^'){const m=s.slice(i+1).match(/^\s*\(?\s*(-?\d+)\s*\)?/);if(!m)throw 0;tk.push({t:'pow',v:+m[1]});i+=1+m[0].length;continue}
+    if('*/()'.includes(c)){tk.push({t:c});i++;continue}
+    throw 0}
+  let p=0;
+  const mul=(a,b,sg=1)=>({f:a.f*Math.pow(b.f,sg),d:a.d.map((x,k)=>x+sg*b.d[k])});
+  const pw=(a,n)=>({f:Math.pow(a.f,n),d:a.d.map(x=>x*n)});
+  const factor=()=>{const t=tk[p++];if(!t)throw 0;
+    if(t.t==='('){const r=expr();if(tk[p]?.t!==')')throw 0;p++;return r}
+    if(t.t==='num')return{f:t.v,d:Z.slice()};
+    if(t.t==='id'){let u=lookupU(t.v);if(!u)throw 0;if(t.e!=null)u=pw(u,t.e);return u}
+    throw 0};
+  const term=()=>{let r=factor();if(tk[p]?.t==='pow'){r=pw(r,tk[p].v);p++}return r};
+  const expr=()=>{let r=term();while(p<tk.length&&tk[p].t!==')'){if(tk[p].t==='*'){p++;r=mul(r,term())}else if(tk[p].t==='/'){p++;r=mul(r,term(),-1)}else r=mul(r,term())}return r};
+  const r=expr();if(p<tk.length)throw 0;return r;
+}
+const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
+function parseAnswer(raw){
+  let s=supToCaret(String(raw||'').trim().replace(/−/g,'-').replace(/\u00a0/g,' '));
+  const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
+  if(!m)return null;
+  let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);
+  return{x,unit:m[4].trim()};
+}
+
+/* ---------- Formeln ---------- */
+const CONST={g:9.81,G:6.674e-11,kC:8.99e9,hP:6.626e-34,eC:1.602e-19,cL:2.998e8,cW:4190,pi:Math.PI};
+const RAD=Math.PI/180;
+const FN={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
+const RESERVED=new Set([...Object.keys(CONST),...Object.keys(FN)]);
+const fcache=new Map();
+function ev(expr,vars){
+  const src=String(expr).replace(/\^/g,'**');
+  if(!/^[\w\s+\-*/().,<>=!&|]*$/.test(src))throw new Error('Unerlaubtes Zeichen in „'+expr+'“');
+  const vk=Object.keys(vars).filter(k=>!RESERVED.has(k));
+  const keys=[...Object.keys(CONST),...Object.keys(FN),...vk];
+  const ids=src.replace(/(?<![\w.])\d*\.?\d+(?:e[+-]?\d+)?/gi,'0').match(/[A-Za-z_]\w*/g)||[];
+  for(const id of ids)if(!keys.includes(id))throw new Error('Unbekannter Name „'+id+'“');
+  const ck=keys.join(',')+'|'+src;let fn=fcache.get(ck);
+  if(!fn){fn=new Function(...keys,'"use strict";return ('+src+');');fcache.set(ck,fn)}
+  return fn(...Object.values(CONST),...Object.values(FN),...vk.map(k=>vars[k]));
+}
+
+/* ---------- Aufgabenbank ---------- */
+const THEMEN={1:['Grundlagen','Bewegungen','Kräfte','Erhaltungsgrößen','Drehbewegungen','Wärmelehre','Schwingungen','Wellen','Himmelsmechanik'],2:['Elektrostatik','Stromkreis','Elektrodynamik','Stromnetz','Optik','EM-Wellen','Atomphysik','Kernphysik','Astrophysik']};
+const BANK=[
+/* Modul 1 – Grundlagen */
+{id:'g-kmh',m:1,th:'Grundlagen',ti:'km/h in m/s umrechnen',text:'Ein Auto fährt mit {v} km/h. Gib seine Geschwindigkeit in m/s an.',vars:{v:[30,180,5]},f:'v/3.6',u:'m/s',ziel:'m/s',hint:'1 km/h = 1000 m / 3600 s. Durch welche Zahl musst du teilen?',lsg:'v = {v} km/h : 3,6 = {=ERG} m/s',err:[['v*3.6','Du hast mit 3,6 multipliziert. Von km/h nach m/s wird durch 3,6 dividiert.']]},
+{id:'g-dichte',m:1,th:'Grundlagen',ti:'Dichte eines Metallstücks',text:'Ein Metallstück hat die Masse {mg} g und das Volumen {V} cm³. Berechne seine Dichte in kg/m³.',vars:{mg:[50,500,10],V:[10,60,2]},f:'(mg/1000)/(V*1e-6)',u:'kg/m^3',ziel:'kg/m^3',hint:'ρ = m / V. Rechne g in kg und cm³ in m³ um (1 cm³ = 10⁻⁶ m³).',lsg:'ρ = m / V = {=mg/1000} kg / ({V} · 10⁻⁶ m³) = {=ERG} kg/m³',err:[['mg/V','Das ist die Dichte in g/cm³. Gefragt ist kg/m³ (Faktor 1000).']]},
+/* Bewegungen */
+{id:'b-mittelv',m:1,th:'Bewegungen',ti:'Mittlere Geschwindigkeit',text:'Eine Radfahrerin legt {s} km in {t} Minuten zurück. Wie groß ist ihre mittlere Geschwindigkeit?',vars:{s:[5,30,0.5],t:[15,90,5]},bed:'s*1000/(t*60)<12 && s*1000/(t*60)>3',f:'s*1000/(t*60)',u:'m/s',hint:'v = s / t. Du kannst in m/s oder km/h antworten.',lsg:'v = s / t = {=s*1000} m / {=t*60} s = {=ERG} m/s (= {=ERG*3.6} km/h)',err:[['s/t','Du hast km durch Minuten geteilt. Rechne zuerst in m und s um oder schreib km/min dazu.']]},
+{id:'b-beschl',m:1,th:'Bewegungen',ti:'Beschleunigung beim Anfahren',text:'Ein Auto beschleunigt in {t} s gleichmäßig aus dem Stand auf {v} km/h. Wie groß ist die Beschleunigung?',vars:{t:[4,15,0.5],v:[50,120,10]},f:'(v/3.6)/t',u:'m/s^2',hint:'a = Δv / Δt. Rechne km/h zuerst in m/s um.',lsg:'Δv = {v} km/h : 3,6 = {=v/3.6} m/s; a = Δv / Δt = {=ERG} m/s²',err:[['v/t','Die Geschwindigkeit muss für m/s² in m/s eingesetzt werden, nicht in km/h.']]},
+{id:'b-bremsweg',m:1,th:'Bewegungen',ti:'Bremsweg',text:'Ein Auto fährt mit {v} km/h und bremst gleichmäßig mit {a} m/s² bis zum Stillstand. Wie lang ist der Bremsweg?',vars:{v:[30,130,10],a:[4,8,0.5]},f:'(v/3.6)^2/(2*a)',u:'m',hint:'s = v² / (2·a). Erst km/h in m/s umrechnen.',lsg:'v = {=v/3.6} m/s; s = v² / (2a) = {=ERG} m',err:[['v^2/(2*a)','Die Geschwindigkeit muss in m/s eingesetzt werden, nicht in km/h.'],['(v/3.6)^2/a','Im Nenner fehlt der Faktor 2: s = v² / (2a).'],['(v/3.6)/(2*a)','Die Geschwindigkeit muss quadriert werden.']]},
+{id:'b-fallzeit',m:1,th:'Bewegungen',ti:'Fallzeit',text:'Ein Stein fällt aus {h} m Höhe frei herab (ohne Luftwiderstand). Wie lange dauert der Fall?',vars:{h:[5,80,1]},f:'sqrt(2*h/g)',u:'s',hint:'h = g·t²/2. Forme nach t um.',lsg:'t = √(2h / g) = √(2 · {h} m / 9,81 m/s²) = {=ERG} s',err:[['sqrt(h/g)','Beim Umformen ist der Faktor 2 verloren gegangen: t = √(2h/g).'],['2*h/g','Du hast vergessen, die Wurzel zu ziehen.']]},
+{id:'b-aufprall',m:1,th:'Bewegungen',ti:'Aufprallgeschwindigkeit',text:'Ein Apfel fällt aus {h} m Höhe vom Baum. Mit welcher Geschwindigkeit trifft er auf dem Boden auf (ohne Luftwiderstand)?',vars:{h:[2,12,0.5]},f:'sqrt(2*g*h)',u:'m/s',hint:'v = √(2·g·h), oder über die Energieerhaltung.',lsg:'v = √(2 · 9,81 m/s² · {h} m) = {=ERG} m/s',err:[['sqrt(g*h)','Der Faktor 2 fehlt: v = √(2gh).'],['2*g*h','Du hast vergessen, die Wurzel zu ziehen.']]},
+{id:'b-waagrecht',m:1,th:'Bewegungen',ti:'Waagrechter Wurf',text:'Ein Ball wird von einem {h} m hohen Turm mit {v} m/s waagrecht abgeworfen. Wie weit vom Turmfuß entfernt landet er (ohne Luftwiderstand)?',vars:{h:[5,40,1],v:[3,20,1]},f:'v*sqrt(2*h/g)',u:'m',sim:{v:'v',a:'0',h:'h'},hint:'Fallzeit aus der Höhe: t = √(2h/g). Waagrecht gilt s = v · t.',lsg:'t = √(2h/g) = {=sqrt(2*h/9.81)} s; s = v · t = {=ERG} m',err:[['v*sqrt(h/g)','Die Fallzeit ist ohne den Faktor 2 gerechnet: t = √(2h/g).'],['v*2*h/g','Bei der Fallzeit fehlt die Wurzel.']]},
+{id:'b-schraeg',m:1,th:'Bewegungen',ti:'Schräger Wurf (Kugelstoßen)',text:'Eine Kugel wird mit {v} m/s unter {w}° abgestoßen. Abwurf- und Landehöhe sind gleich, Luftwiderstand vernachlässigt. Wie weit fliegt sie?',vars:{v:[8,15,0.5],w:[25,60,5]},f:'v^2*sind(2*w)/g',u:'m',sim:{v:'v',a:'w',h:'0'},hint:'Wurfweite: s = v₀² · sin(2α) / g.',lsg:'s = ({v} m/s)² · sin({=2*w}°) / 9,81 m/s² = {=ERG} m',err:[['v^2*sind(w)/g','Es heißt sin(2α), nicht sin(α).'],['v^2*sin(2*w)/g','Dein Taschenrechner steht auf Bogenmaß (RAD). Stelle auf Grad (DEG) um.']]},
+{id:'b-kreis',m:1,th:'Bewegungen',ti:'Bahngeschwindigkeit Karussell',text:'Ein Kettenkarussell hat einen Radius von {r} m und braucht für eine Umdrehung {T} s. Wie groß ist die Bahngeschwindigkeit?',vars:{r:[4,12,0.5],T:[4,12,0.5]},f:'2*pi*r/T',u:'m/s',hint:'In der Zeit T wird einmal der Kreisumfang 2πr zurückgelegt.',lsg:'v = 2πr / T = 2π · {r} m / {T} s = {=ERG} m/s',err:[['pi*r/T','Der Kreisumfang ist 2πr, nicht πr.'],['r/T','Der Weg für eine Umdrehung ist der Kreisumfang 2πr.']]},
+{id:'b-zentripetal',m:1,th:'Bewegungen',ti:'Zentripetalbeschleunigung in der Kurve',text:'Ein Auto fährt mit {v} km/h durch eine Kurve mit {r} m Radius. Wie groß ist die Zentripetalbeschleunigung?',vars:{v:[30,100,5],r:[30,200,10]},f:'(v/3.6)^2/r',u:'m/s^2',hint:'a = v² / r, v in m/s.',lsg:'v = {=v/3.6} m/s; a = v² / r = {=ERG} m/s²',err:[['v^2/r','Die Geschwindigkeit muss in m/s eingesetzt werden.'],['(v/3.6)/r','Die Geschwindigkeit muss quadriert werden.']]},
+/* Kräfte */
+{id:'k-newton',m:1,th:'Kräfte',ti:'Grundgleichung F = m·a',text:'Auf einen Wagen mit {m} kg wirkt eine resultierende Kraft von {F} N. Wie groß ist seine Beschleunigung?',vars:{m:[2,50,1],F:[10,200,5]},f:'F/m',u:'m/s^2',hint:'F = m · a, also a = F / m.',lsg:'a = F / m = {F} N / {m} kg = {=ERG} m/s²',err:[['m/F','Umgekehrt: a = F / m.'],['F*m','a = F / m, nicht F · m.']]},
+{id:'k-mond',m:1,th:'Kräfte',ti:'Gewichtskraft auf dem Mond',text:'Ein Astronaut hat mit Ausrüstung eine Masse von {m} kg. Welche Gewichtskraft wirkt auf dem Mond (g = 1,62 m/s²) auf ihn?',vars:{m:[80,160,5]},f:'m*1.62',u:'N',hint:'F_G = m · g mit dem g des Mondes.',lsg:'F_G = {m} kg · 1,62 m/s² = {=ERG} N',err:[['m*g','Das ist die Gewichtskraft auf der Erde. Auf dem Mond gilt g = 1,62 m/s².'],['m','Das ist die Masse. Die Gewichtskraft ist F = m · g.']]},
+{id:'k-druck',m:1,th:'Kräfte',ti:'Druck auf den Boden',text:'Eine Kiste mit der Gewichtskraft {F} N steht auf einer Fläche von {A} cm². Welchen Druck übt sie auf den Boden aus?',vars:{F:[100,2000,50],A:[50,800,10]},f:'F/(A*1e-4)',u:'Pa',hint:'p = F / A. Fläche in m² (1 cm² = 10⁻⁴ m²).',lsg:'p = {F} N / ({A} · 10⁻⁴ m²) = {=ERG} Pa',err:[['F/A','Die Fläche muss in m² eingesetzt werden (1 cm² = 10⁻⁴ m²).'],['F/(A*1e-2)','1 cm² = 10⁻⁴ m², nicht 10⁻² m².']]},
+{id:'k-reibung',m:1,th:'Kräfte',ti:'Reibungskraft',text:'Eine Kiste mit {m} kg wird über den Boden geschoben. Die Gleitreibungszahl ist μ = {mu}. Wie groß ist die Reibungskraft?',vars:{m:[10,80,1],mu:[0.2,0.6,0.05]},f:'mu*m*g',u:'N',hint:'F_R = μ · F_N, auf ebenem Boden ist F_N = m · g.',lsg:'F_R = {mu} · {m} kg · 9,81 m/s² = {=ERG} N',err:[['mu*m','Die Normalkraft ist die Gewichtskraft m · g, nicht die Masse.']]},
+{id:'k-feder',m:1,th:'Kräfte',ti:'Federkraft',text:'Eine Feder mit der Federkonstante D = {D} N/m wird um {x} cm gedehnt. Welche Kraft ist dafür nötig?',vars:{D:[20,400,10],x:[2,20,1]},f:'D*x/100',u:'N',hint:'F = D · s mit s in Metern.',lsg:'F = {D} N/m · {=x/100} m = {=ERG} N',err:[['D*x','Die Dehnung muss in m eingesetzt werden, nicht in cm.']]},
+{id:'k-schief',m:1,th:'Kräfte',ti:'Schiefe Ebene',text:'Ein Schlitten mit {m} kg steht auf einem Hang mit {w}° Neigung. Wie groß ist die Hangabtriebskraft (ohne Reibung)?',vars:{m:[5,40,1],w:[10,40,1]},f:'m*g*sind(w)',u:'N',hint:'Zerlege die Gewichtskraft: F_H = m · g · sin α.',lsg:'F_H = {m} kg · 9,81 m/s² · sin {w}° = {=ERG} N',err:[['m*g*cosd(w)','Das ist die Normalkraft (cos). Die Hangabtriebskraft ist F = m·g·sin α.'],['m*g*sin(w)','Dein Taschenrechner steht auf Bogenmaß (RAD). Stelle auf Grad (DEG) um.'],['m*g','Das ist die ganze Gewichtskraft. Du brauchst nur den Anteil parallel zum Hang.']]},
+{id:'k-addition',m:1,th:'Kräfte',ti:'Kräfte im rechten Winkel',text:'Zwei Hunde ziehen im rechten Winkel zueinander an einem Schlitten, der eine mit {F1} N, der andere mit {F2} N. Wie groß ist die resultierende Kraft?',vars:{F1:[50,300,10],F2:[50,300,10]},f:'sqrt(F1^2+F2^2)',u:'N',hint:'Kräfte sind Vektoren. Im rechten Winkel hilft Pythagoras.',lsg:'F = √(F₁² + F₂²) = √({F1}² + {F2}²) N = {=ERG} N',err:[['F1+F2','Kräfte im rechten Winkel addiert man vektoriell (Pythagoras), nicht einfach die Beträge.']]},
+/* Erhaltungsgrößen */
+{id:'e-leistung',m:1,th:'Erhaltungsgrößen',ti:'Leistung eines Krans',text:'Ein Kran hebt eine Last von {m} kg in {t} s um {h} m hoch. Welche Leistung bringt er mindestens auf?',vars:{m:[100,2000,50],h:[5,30,1],t:[10,60,5]},f:'m*g*h/t',u:'W',anz:'kW',hint:'Hubarbeit W = m·g·h, Leistung P = W / t.',lsg:'W = m·g·h = {=m*9.81*h} J; P = W / t = {=ERG} kW',err:[['m*h/t','Die Fallbeschleunigung g fehlt in der Hubarbeit.']]},
+{id:'e-achterbahn',m:1,th:'Erhaltungsgrößen',ti:'Achterbahn und Energieerhaltung',text:'Ein Achterbahnwagen fährt mit {v0} m/s über eine Kuppe und rollt dann {h} m tiefer. Wie schnell ist er unten (ohne Reibung)?',vars:{v0:[2,8,0.5],h:[10,40,1]},f:'sqrt(v0^2+2*g*h)',u:'m/s',hint:'½mv₀² + mgh = ½mv². Die Masse kürzt sich weg.',lsg:'v = √(v₀² + 2gh) = √({v0}² + 2 · 9,81 · {h}) m/s = {=ERG} m/s',err:[['sqrt(2*g*h)','Die Anfangsgeschwindigkeit (kinetische Energie oben) fehlt.'],['v0+sqrt(2*g*h)','Geschwindigkeiten addiert man hier nicht. Addiere die Energien.']]},
+{id:'e-kin',m:1,th:'Erhaltungsgrößen',ti:'Kinetische Energie eines Autos',text:'Ein Auto mit {m} kg fährt mit {v} km/h. Wie groß ist seine kinetische Energie?',vars:{m:[800,2000,50],v:[30,130,10]},f:'0.5*m*(v/3.6)^2',u:'J',anz:'kJ',hint:'E_kin = ½ · m · v², v in m/s.',lsg:'v = {=v/3.6} m/s; E = ½ · {m} kg · v² = {=ERG} kJ',err:[['0.5*m*v^2','Die Geschwindigkeit muss in m/s eingesetzt werden.'],['m*(v/3.6)^2','Der Faktor ½ fehlt.'],['0.5*m*(v/3.6)','Die Geschwindigkeit muss quadriert werden.']]},
+{id:'e-stoss',m:1,th:'Erhaltungsgrößen',ti:'Unelastischer Stoß',text:'Ein Güterwagen ({m1} t) rollt mit {v1} m/s auf einen stehenden Wagen ({m2} t) und kuppelt an. Wie schnell rollen beide danach weiter?',vars:{m1:[10,40,1],m2:[10,40,1],v1:[0.5,3,0.1]},f:'m1*v1/(m1+m2)',u:'m/s',hint:'Impulserhaltung: m₁·v₁ = (m₁ + m₂)·v.',lsg:'v = m₁·v₁ / (m₁ + m₂) = {m1} · {v1} / {=m1+m2} m/s = {=ERG} m/s',err:[['m1*v1/m2','Nach dem Kuppeln bewegen sich beide Massen gemeinsam: (m₁ + m₂).'],['v1/2','Die Geschwindigkeit halbiert sich nur bei gleichen Massen.']]},
+{id:'e-rueckstoss',m:1,th:'Erhaltungsgrößen',ti:'Rückstoß',text:'Eine Skaterin ({m1} kg) steht auf Rollschuhen und wirft einen Medizinball ({m2} kg) mit {v2} m/s nach vorne. Mit welcher Geschwindigkeit rollt sie zurück?',vars:{m1:[45,90,1],m2:[2,6,0.5],v2:[3,8,0.5]},f:'m2*v2/m1',u:'m/s',hint:'Vorher ist der Gesamtimpuls null, also m₁·v₁ = m₂·v₂.',lsg:'v₁ = m₂·v₂ / m₁ = {m2} · {v2} / {m1} m/s = {=ERG} m/s',err:[['m1*v2/m2','Die Massen sind vertauscht.']]},
+/* Drehbewegungen */
+{id:'d-moment',m:1,th:'Drehbewegungen',ti:'Drehmoment am Schraubenschlüssel',text:'Du drückst mit {F} N senkrecht auf einen Schraubenschlüssel, {r} cm von der Schraube entfernt. Wie groß ist das Drehmoment?',vars:{F:[50,300,10],r:[10,40,1]},f:'F*r/100',u:'N*m',hint:'M = F · r mit r in Metern.',lsg:'M = {F} N · {=r/100} m = {=ERG} N·m',err:[['F*r','Der Hebelarm muss in m eingesetzt werden.']]},
+{id:'d-omega',m:1,th:'Drehbewegungen',ti:'Winkelgeschwindigkeit',text:'Eine Waschmaschinentrommel dreht sich mit {n} Umdrehungen pro Minute. Wie groß ist die Winkelgeschwindigkeit ω?',vars:{n:[400,1600,100]},f:'2*pi*n/60',u:'1/s',gr:'die Winkelgeschwindigkeit (1/s)',hint:'Erst die Frequenz in 1/s, dann ω = 2π · f.',lsg:'f = {n} / 60 s = {=n/60} 1/s; ω = 2π · f = {=ERG} 1/s',err:[['n/60','Das ist die Frequenz f. Die Winkelgeschwindigkeit ist ω = 2π · f.'],['2*pi*n','Die Umdrehungen pro Minute müssen in pro Sekunde umgerechnet werden.']]},
+{id:'d-eislauf',m:1,th:'Drehbewegungen',ti:'Drehimpulserhaltung Eisläuferin',text:'Eine Eisläuferin dreht sich mit {f} Umdrehungen pro Sekunde. Sie zieht die Arme an, dadurch sinkt ihr Trägheitsmoment auf {p} % des Anfangswerts. Wie viele Umdrehungen pro Sekunde macht sie jetzt?',vars:{f:[0.5,2,0.1],p:[30,70,5]},f:'f*100/p',u:'Hz',gr:'die Drehfrequenz (1/s)',hint:'Der Drehimpuls L = I · ω bleibt gleich.',lsg:'I₁·ω₁ = I₂·ω₂, also f₂ = f₁ · 100 / {p} = {=ERG} 1/s',err:[['f*p/100','Weniger Trägheitsmoment heißt schneller drehen, weil L = I · ω gleich bleibt.']]},
+/* Wärmelehre */
+{id:'w-waerme',m:1,th:'Wärmelehre',ti:'Wasser erwärmen',text:'Du erwärmst {m} kg Wasser von {T1} °C auf {T2} °C. Welche Wärmemenge ist nötig? (c = 4190 J/(kg·K))',vars:{m:[0.5,3,0.1],T1:[10,25,1],T2:[40,95,5]},f:'m*cW*(T2-T1)',u:'J',anz:'kJ',hint:'Q = m · c · ΔT.',lsg:'ΔT = {=T2-T1} K; Q = {m} kg · 4190 J/(kg·K) · {=T2-T1} K = {=ERG} kJ',err:[['m*cW*T2','Es zählt die Temperaturänderung ΔT = T₂ − T₁, nicht die Endtemperatur.']]},
+{id:'w-boyle',m:1,th:'Wärmelehre',ti:'Luftpumpe (Boyle-Mariotte)',text:'Eine Luftpumpe enthält {V1} L Luft bei {p1} bar. Der Kolben drückt die Luft bei gleicher Temperatur auf {V2} L zusammen. Wie groß ist der Druck jetzt?',vars:{V1:[0.5,2,0.1],p1:[1,1.2,0.1],V2:[0.1,0.4,0.05]},bed:'V2<V1',f:'p1*1e5*V1/V2',u:'Pa',anz:'bar',hint:'Bei konstanter Temperatur gilt p · V = konstant.',lsg:'p₂ = p₁ · V₁ / V₂ = {p1} bar · {V1} / {V2} = {=ERG} bar',err:[['p1*1e5*V2/V1','Bei kleinerem Volumen wird der Druck größer: p₂ = p₁·V₁/V₂.']]},
+{id:'w-gaylussac',m:1,th:'Wärmelehre',ti:'Gas erwärmen (Gay-Lussac)',text:'Ein Gas nimmt bei {T1} °C ein Volumen von {V1} L ein. Es wird bei gleichem Druck auf {T2} °C erwärmt. Welches Volumen hat es dann?',vars:{T1:[5,30,1],T2:[60,200,5],V1:[1,5,0.5]},f:'V1*1e-3*(T2+273.15)/(T1+273.15)',u:'m^3',anz:'L',hint:'V / T = konstant, mit T in Kelvin!',lsg:'T₁ = {=T1+273.15} K, T₂ = {=T2+273.15} K; V₂ = V₁ · T₂ / T₁ = {=ERG} L',err:[['V1*1e-3*T2/T1','Bei Gasgesetzen muss die Temperatur in Kelvin eingesetzt werden, nicht in °C.']]},
+{id:'w-anomalie',typ:'mc',m:1,th:'Wärmelehre',ti:'Anomalie des Wassers',text:'Bei welcher Temperatur hat Wasser (bei Normaldruck) seine größte Dichte?',opts:['bei 4 °C','bei 0 °C','bei 100 °C','bei −4 °C'],hint:'Denk an einen zugefrorenen See: Wo ist das wärmste Wasser?',lsg:'Unterhalb von 4 °C dehnt sich Wasser beim Abkühlen wieder aus. Deshalb sammelt sich 4 °C warmes Wasser am Grund und Seen frieren von oben zu.'},
+{id:'w-pumpe',typ:'mc',m:1,th:'Wärmelehre',ti:'Wärmepumpe',text:'Was macht eine Wärmepumpe?',opts:['Sie transportiert mit Hilfe von Arbeit Wärme von kalt nach warm.','Sie erzeugt Wärme aus Strom wie ein Heizstab.','Sie lässt Wärme von selbst von kalt nach warm fließen.','Sie wandelt Wärme vollständig in Arbeit um.'],hint:'Von selbst fließt Wärme nur von warm nach kalt (2. Hauptsatz).',lsg:'Eine Wärmepumpe nimmt Wärme aus der kalten Umgebung auf und gibt sie mit zugeführter Arbeit (Kompressor) auf höherer Temperatur wieder ab, wie ein umgekehrter Kühlschrank.'},
+/* Schwingungen */
+{id:'s-feder',m:1,th:'Schwingungen',ti:'Federpendel',text:'An einer Feder (D = {D} N/m) hängt eine Masse von {m} g. Wie groß ist die Schwingungsdauer?',vars:{D:[10,100,5],m:[50,500,25]},f:'2*pi*sqrt(m/1000/D)',u:'s',hint:'T = 2π · √(m / D), m in kg.',lsg:'T = 2π · √({=m/1000} kg / {D} N/m) = {=ERG} s',err:[['2*pi*sqrt(m/D)','Die Masse muss in kg eingesetzt werden.'],['2*pi*sqrt(D/(m/1000))','Der Bruch ist vertauscht: T = 2π√(m/D).'],['sqrt(m/1000/D)','Der Faktor 2π fehlt.']]},
+{id:'s-faden',m:1,th:'Schwingungen',ti:'Fadenpendel',text:'Ein Fadenpendel ist {l} cm lang. Wie groß ist seine Schwingungsdauer?',vars:{l:[20,200,5]},f:'2*pi*sqrt(l/100/g)',u:'s',hint:'T = 2π · √(l / g), l in m.',lsg:'T = 2π · √({=l/100} m / 9,81 m/s²) = {=ERG} s',err:[['2*pi*sqrt(l/g)','Die Länge muss in m eingesetzt werden.'],['2*pi*sqrt(g/(l/100))','Der Bruch ist vertauscht: T = 2π√(l/g).']]},
+{id:'s-frequenz',m:1,th:'Schwingungen',ti:'Frequenz aus Zählung',text:'Ein Pendel macht {n} volle Schwingungen in {t} s. Wie groß ist die Frequenz?',vars:{n:[5,40,1],t:[10,60,1]},f:'n/t',u:'Hz',hint:'Frequenz = Schwingungen pro Sekunde.',lsg:'f = {n} / {t} s = {=ERG} Hz',err:[['t/n','Das ist die Schwingungsdauer T. Die Frequenz ist f = 1/T = n/t.']]},
+{id:'s-resonanz',typ:'mc',m:1,th:'Schwingungen',ti:'Resonanz',text:'Was versteht man unter Resonanz?',opts:['Ein schwingungsfähiges System wird mit seiner Eigenfrequenz angeregt und schwingt mit großer Amplitude.','Eine Schwingung wird durch Reibung langsam kleiner.','Zwei Wellen löschen sich gegenseitig aus.','Die Frequenz einer Schwingung hängt von der Amplitude ab.'],hint:'Denk an das Anschubsen einer Schaukel im richtigen Takt.',lsg:'Bei Resonanz stimmt die Erregerfrequenz mit der Eigenfrequenz überein. Die Energie wird optimal übertragen, die Amplitude wächst (Beispiel: Schaukel, Brücken, Musikinstrumente).'},
+/* Wellen */
+{id:'wl-schall',m:1,th:'Wellen',ti:'Wellenlänge eines Tons',text:'Ein Ton hat die Frequenz {f} Hz. Wie groß ist seine Wellenlänge in Luft (Schallgeschwindigkeit 343 m/s)?',vars:{f:[100,2000,10]},f:'343/f',u:'m',hint:'c = λ · f.',lsg:'λ = c / f = 343 m/s / {f} Hz = {=ERG} m',err:[['343*f','c = λ · f, also λ = c / f.']]},
+{id:'wl-wasser',m:1,th:'Wellen',ti:'Wasserwelle',text:'Eine Wasserwelle hat eine Wellenlänge von {l} m. Alle {T} s kommt ein Wellenberg an. Wie schnell breitet sich die Welle aus?',vars:{l:[1,10,0.5],T:[1,6,0.5]},f:'l/T',u:'m/s',hint:'In der Zeit T läuft die Welle genau eine Wellenlänge weiter.',lsg:'c = λ / T = {l} m / {T} s = {=ERG} m/s',err:[['l*T','c = λ / T (oder λ · f).']]},
+/* Himmelsmechanik */
+{id:'h-kepler',m:1,th:'Himmelsmechanik',ti:'3. Keplersches Gesetz',text:'Ein Kleinplanet umkreist die Sonne mit der großen Halbachse {a} AE. Wie lange dauert ein Umlauf? (Erde: 1 AE, 1 Jahr)',vars:{a:[1.5,6,0.1]},f:'a^1.5*3.15576e7',u:'s',anz:'a',gr:'die Umlaufzeit',hint:'T² / a³ ist für alle Planeten der Sonne gleich. Die Einheit Jahre schreibst du als „a“ oder „Jahre“.',lsg:'T² = a³ (in Jahren und AE), T = {a}^1,5 Jahre = {=ERG} Jahre',err:[['a^(2/3)*3.15576e7','Es gilt T² ~ a³, also T = a^(3/2), nicht a^(2/3).'],['a*3.15576e7','Die Umlaufzeit wächst nicht linear: T² ~ a³.']]},
+{id:'h-gfeld',m:1,th:'Himmelsmechanik',ti:'Fallbeschleunigung auf einem Planeten',text:'Ein Planet hat die Masse {M} · 10²³ kg und den Radius {R} km. Wie groß ist die Fallbeschleunigung an seiner Oberfläche? (G = 6,674 · 10⁻¹¹ N·m²/kg²)',vars:{M:[3,60,1],R:[2000,7000,100]},f:'G*M*1e23/(R*1000)^2',u:'m/s^2',hint:'g = G · M / R², R in m.',lsg:'g = 6,674 · 10⁻¹¹ · {M} · 10²³ / ({R} · 10³)² m/s² = {=ERG} m/s²',err:[['G*M*1e23/(R*1000)','Der Radius muss quadriert werden.'],['G*M*1e23/R^2','Der Radius muss in m eingesetzt werden.']]},
+{id:'h-satellit',m:1,th:'Himmelsmechanik',ti:'Bahngeschwindigkeit eines Satelliten',text:'Ein Satellit kreist {hh} km über der Erdoberfläche. Mit welcher Geschwindigkeit bewegt er sich? (Erdradius 6370 km, Erdmasse 5,97 · 10²⁴ kg)',vars:{hh:[300,2000,50]},f:'sqrt(G*5.97e24/((6370+hh)*1000))',u:'m/s',anz:'km/s',hint:'Gravitationskraft = Zentripetalkraft: v = √(G·M / r), r = Erdradius + Höhe.',lsg:'r = {=6370+hh} km; v = √(G·M / r) = {=ERG} km/s',err:[['sqrt(G*5.97e24/(hh*1000))','Der Bahnradius ist Erdradius plus Höhe.']]},
+/* Modul 2 – Elektrostatik */
+{id:'es-coulomb',m:2,th:'Elektrostatik',ti:'Coulombkraft',text:'Zwei kleine Kugeln tragen die Ladungen {q1} nC und {q2} nC und sind {r} cm voneinander entfernt. Wie groß ist die Kraft zwischen ihnen? (k = 8,99 · 10⁹ N·m²/C²)',vars:{q1:[5,50,5],q2:[5,50,5],r:[2,20,1]},f:'kC*q1*1e-9*q2*1e-9/(r/100)^2',u:'N',anz:'mN',hint:'F = k · q₁ · q₂ / r², alles in SI-Einheiten.',lsg:'F = 8,99 · 10⁹ · {q1} · 10⁻⁹ · {q2} · 10⁻⁹ / ({=r/100})² N = {=ERG} mN',err:[['kC*q1*1e-9*q2*1e-9/(r/100)','Der Abstand muss quadriert werden.'],['kC*q1*q2*1e-18/r^2','Der Abstand muss in m eingesetzt werden.']]},
+{id:'es-feld',m:2,th:'Elektrostatik',ti:'Elektrische Feldstärke',text:'Eine Probeladung von {q} µC erfährt im elektrischen Feld eine Kraft von {F} mN. Wie groß ist die Feldstärke?',vars:{q:[1,10,0.5],F:[1,50,1]},f:'F*1e-3/(q*1e-6)',u:'N/C',gr:'die Feldstärke (N/C oder V/m)',hint:'E = F / q.',lsg:'E = {F} · 10⁻³ N / ({q} · 10⁻⁶ C) = {=ERG} N/C',err:[['q*1e-6/(F*1e-3)','Umgekehrt: E = F / q.']]},
+{id:'es-faraday',typ:'mc',m:2,th:'Elektrostatik',ti:'Faradayscher Käfig',text:'Warum ist man im Auto bei einem Blitzeinschlag relativ sicher?',opts:['Die Metallkarosserie wirkt als Faradayscher Käfig; im Inneren ist das Feld null.','Die Gummireifen isolieren das Auto vom Boden.','Das Glas der Scheiben leitet den Strom ab.','Blitze schlagen nie in bewegte Objekte ein.'],hint:'Wo sitzen Ladungen auf einem Leiter?',lsg:'Ladungen verteilen sich auf der Außenseite eines Leiters. Im Inneren einer geschlossenen Metallhülle ist das elektrische Feld null. Die Reifen spielen bei Millionen Volt keine Rolle.'},
+/* Stromkreis */
+{id:'st-ohm',m:2,th:'Stromkreis',ti:'Ohmsches Gesetz',text:'An einem Widerstand von {R} Ω liegt eine Spannung von {U} V. Welche Stromstärke fließt?',vars:{R:[10,500,10],U:[1.5,24,0.5]},f:'U/R',u:'A',anz:'mA',hint:'U = R · I.',lsg:'I = U / R = {U} V / {R} Ω = {=ERG} mA',err:[['R/U','Umgekehrt: I = U / R.'],['U*R','I = U / R, nicht U · R.']]},
+{id:'st-kocher',m:2,th:'Stromkreis',ti:'Strom im Wasserkocher',text:'Ein Wasserkocher hat eine Leistung von {P} W und hängt an 230 V. Welcher Strom fließt?',vars:{P:[1000,3000,100]},f:'P/230',u:'A',hint:'P = U · I.',lsg:'I = P / U = {P} W / 230 V = {=ERG} A',err:[['P*230','I = P / U, nicht P · U.']]},
+{id:'st-kwh',m:2,th:'Stromkreis',ti:'Energie in kWh',text:'Ein Heizlüfter mit {P} W läuft {t} Stunden. Wie viel elektrische Energie verbraucht er? Gib das Ergebnis in kWh an.',vars:{P:[500,2500,100],t:[1,8,0.5]},f:'P*t*3600',u:'J',ziel:'kWh',hint:'E = P · t. Mit P in kW und t in h kommt direkt kWh heraus.',lsg:'E = {=P/1000} kW · {t} h = {=ERG} kWh',err:[]},
+{id:'st-reihe',m:2,th:'Stromkreis',ti:'Reihenschaltung',text:'Zwei Widerstände R₁ = {R1} Ω und R₂ = {R2} Ω sind in Reihe an {U} V angeschlossen. Welcher Strom fließt?',vars:{R1:[10,200,10],R2:[10,200,10],U:[6,24,1]},f:'U/(R1+R2)',u:'A',anz:'mA',hint:'In Reihe addieren sich die Widerstände.',lsg:'R = {R1} Ω + {R2} Ω = {=R1+R2} Ω; I = U / R = {=ERG} mA',err:[['U/(R1*R2/(R1+R2))','Das wäre die Parallelschaltung. In Reihe addieren sich die Widerstände.'],['U/R1+U/R2','Das wäre die Parallelschaltung.']]},
+{id:'st-parallel',m:2,th:'Stromkreis',ti:'Parallelschaltung',text:'R₁ = {R1} Ω und R₂ = {R2} Ω sind parallel geschaltet. Wie groß ist der Gesamtwiderstand?',vars:{R1:[10,200,10],R2:[10,200,10]},f:'R1*R2/(R1+R2)',u:'Ω',hint:'1/R = 1/R₁ + 1/R₂. Der Gesamtwiderstand ist kleiner als der kleinste Einzelwiderstand.',lsg:'1/R = 1/{R1} + 1/{R2}, R = {=ERG} Ω',err:[['R1+R2','Das gilt für die Reihenschaltung. Parallel: 1/R = 1/R₁ + 1/R₂.'],['1/R1+1/R2','Das ist 1/R. Du musst noch den Kehrwert bilden.']]},
+/* Elektrodynamik */
+{id:'ed-lorentz',m:2,th:'Elektrodynamik',ti:'Kraft auf einen Leiter',text:'Ein gerader Leiter ist {l} cm lang und führt {I} A. Er liegt senkrecht in einem Magnetfeld mit {B} mT. Welche Kraft wirkt auf ihn?',vars:{l:[5,50,1],I:[1,20,0.5],B:[10,500,10]},f:'B*1e-3*I*l/100',u:'N',anz:'mN',hint:'F = B · I · l, alles in SI-Einheiten.',lsg:'F = {=B/1000} T · {I} A · {=l/100} m = {=ERG} mN',err:[['B*I*l','Rechne mT in T und cm in m um.']]},
+{id:'ed-trafo',m:2,th:'Elektrodynamik',ti:'Transformator',text:'Ein Transformator hat primär {N1} und sekundär {N2} Windungen. Primär liegen 230 V an. Welche Spannung liefert er sekundär?',vars:{N1:[200,2000,50],N2:[20,200,5]},f:'230*N2/N1',u:'V',hint:'U₂ / U₁ = N₂ / N₁.',lsg:'U₂ = 230 V · {N2} / {N1} = {=ERG} V',err:[['230*N1/N2','Das Verhältnis ist vertauscht: U₂/U₁ = N₂/N₁.']]},
+{id:'ed-induktion',typ:'mc',m:2,th:'Elektrodynamik',ti:'Induktion',text:'Ein Stabmagnet wird in eine Spule geschoben, deren Enden an ein Messgerät angeschlossen sind. Was passiert?',opts:['Es wird eine Spannung induziert, solange sich der Magnet bewegt.','Es fließt dauerhaft Strom, auch wenn der Magnet ruht.','Nur wenn der Nordpol zuerst kommt, passiert etwas.','Nichts, weil keine Spannungsquelle angeschlossen ist.'],hint:'Induktion braucht eine Änderung des Magnetfelds.',lsg:'Eine Spannung wird nur induziert, solange sich der magnetische Fluss durch die Spule ändert. Ruht der Magnet, zeigt das Messgerät nichts an.'},
+/* Stromnetz */
+{id:'sn-hochsp',typ:'mc',m:2,th:'Stromnetz',ti:'Warum Hochspannung?',text:'Warum wird elektrische Energie über weite Strecken mit Hochspannung übertragen?',opts:['Bei gleicher Leistung ist der Strom kleiner, dadurch sind die Leitungsverluste (P = I²·R) geringer.','Hochspannung fließt schneller als Niederspannung.','Kraftwerke können nur Hochspannung erzeugen.','Damit die Leitungen nicht magnetisch werden.'],hint:'P = U · I und Verlust = I² · R.',lsg:'Bei gleicher Leistung P = U · I bedeutet zehnfache Spannung ein Zehntel des Stroms. Die Verluste P = I²·R sinken dann auf ein Hundertstel.'},
+{id:'sn-verlust',m:2,th:'Stromnetz',ti:'Leitungsverluste',text:'Über eine Leitung mit {R} Ω Widerstand werden 100 kW übertragen. Wie groß sind die Leitungsverluste bei einer Spannung von {U} kV?',vars:{R:[1,10,0.5],U:[10,110,10]},f:'(1e5/(U*1000))^2*R',u:'W',hint:'Erst I = P / U, dann P_V = I² · R.',lsg:'I = 100 000 W / {=U*1000} V = {=1e5/(U*1000)} A; P_V = I² · R = {=ERG} W',err:[['(1e5/U)^2*R','Die Spannung muss in V eingesetzt werden, nicht in kV.']]},
+/* Optik */
+{id:'op-brechung',m:2,th:'Optik',ti:'Brechung Luft–Glas',text:'Ein Lichtstrahl trifft unter {a}° zum Lot aus Luft auf Glas (n = {n}). Wie groß ist der Brechungswinkel?',vars:{a:[10,70,5],n:[1.4,1.7,0.05]},f:'asin(sind(a)/n)',u:'°',std:'°',gr:'einen Winkel',hint:'Snellius: sin α = n · sin β.',lsg:'sin β = sin {a}° / {n} = {=sind(a)/n}; β = {=ERG}°',err:[['asin(min(1,sind(a)*n))','Beim Übergang ins dichtere Medium wird zum Lot hin gebrochen, der Winkel wird kleiner: sin β = sin α / n.']]},
+{id:'op-gitter',m:2,th:'Optik',ti:'Beugung am Gitter',text:'Laserlicht mit {l} nm fällt auf ein Gitter mit {N} Linien pro mm. Unter welchem Winkel erscheint das Maximum 1. Ordnung?',vars:{l:[400,700,10],N:[100,600,50]},bed:'l*1e-9*N*1000<0.95',f:'asin(l*1e-9*N*1000)',u:'°',std:'°',gr:'einen Winkel',hint:'Gitterkonstante d = 1 mm / N; sin α = λ / d.',lsg:'d = 1 mm / {N} = {=1e6/N} nm; sin α = {l} / {=1e6/N} = {=l*N/1e6}; α = {=ERG}°',err:[]},
+{id:'op-cmedium',m:2,th:'Optik',ti:'Lichtgeschwindigkeit im Glas',text:'Wie schnell ist Licht in einem Glas mit der Brechzahl n = {n}?',vars:{n:[1.4,1.9,0.05]},f:'cL/n',u:'m/s',anz:'km/s',hint:'n = c₀ / c.',lsg:'c = c₀ / n = 299 800 km/s / {n} = {=ERG} km/s',err:[['cL*n','Im Medium ist Licht langsamer: c = c₀ / n.']]},
+/* EM-Wellen */
+{id:'em-radio',m:2,th:'EM-Wellen',ti:'Wellenlänge eines Radiosenders',text:'Ein UKW-Sender sendet mit {f} MHz. Wie groß ist die Wellenlänge?',vars:{f:[88,108,0.5]},f:'cL/(f*1e6)',u:'m',hint:'c = λ · f, f in Hz.',lsg:'λ = 3 · 10⁸ m/s / ({f} · 10⁶ Hz) = {=ERG} m',err:[['cL/f','Die Frequenz muss in Hz eingesetzt werden (1 MHz = 10⁶ Hz).']]},
+{id:'em-spektrum',typ:'mc',m:2,th:'EM-Wellen',ti:'Elektromagnetisches Spektrum',text:'Welche Strahlung hat die höchste Photonenenergie?',opts:['Röntgenstrahlung','Infrarotstrahlung','rotes Licht','Mikrowellen'],hint:'E = h · f: Je größer die Frequenz, desto größer die Energie.',lsg:'Röntgenstrahlung hat die kleinste Wellenlänge und damit die größte Frequenz der vier. Wegen E = h · f ist auch die Photonenenergie am größten.'},
+/* Atomphysik */
+{id:'at-photon',m:2,th:'Atomphysik',ti:'Photonenenergie',text:'Welche Energie hat ein Photon mit der Wellenlänge {l} nm? Gib das Ergebnis in eV an.',vars:{l:[400,700,5]},f:'hP*cL/(l*1e-9)',u:'J',ziel:'eV',hint:'E = h · c / λ; 1 eV = 1,602 · 10⁻¹⁹ J.',lsg:'E = 6,626 · 10⁻³⁴ · 3 · 10⁸ / ({l} · 10⁻⁹) J = {=ERG*1.602e-19} J = {=ERG} eV',err:[['hP*cL/l','Die Wellenlänge muss in m eingesetzt werden.']]},
+{id:'at-photoeffekt',m:2,th:'Atomphysik',ti:'Photoeffekt',text:'UV-Licht mit {l} nm fällt auf ein Metall mit der Austrittsarbeit {W} eV. Welche kinetische Energie haben die schnellsten Elektronen?',vars:{l:[180,300,5],W:[2,4,0.1]},bed:'hP*cL/(l*1e-9)/eC>W+0.3',f:'hP*cL/(l*1e-9)-W*eC',u:'J',anz:'eV',hint:'Einstein: E_kin = h·f − W_A.',lsg:'E_Photon = h·c/λ = {=hP*cL/(l*1e-9)/eC} eV; E_kin = {=hP*cL/(l*1e-9)/eC} eV − {W} eV = {=ERG} eV',err:[['hP*cL/(l*1e-9)','Die Austrittsarbeit muss noch abgezogen werden.'],['hP*cL/(l*1e-9)+W*eC','Die Austrittsarbeit wird abgezogen, nicht addiert.']]},
+{id:'at-unschaerfe',typ:'mc',m:2,th:'Atomphysik',ti:'Unschärferelation',text:'Was besagt die Heisenbergsche Unschärferelation?',opts:['Ort und Impuls eines Teilchens lassen sich nicht gleichzeitig beliebig genau festlegen.','Messgeräte sind immer etwas ungenau.','Elektronen bewegen sich auf festen Bahnen um den Kern.','Licht ist je nach Farbe Welle oder Teilchen.'],hint:'Es geht nicht um schlechte Messgeräte, sondern um die Natur selbst.',lsg:'Δx · Δp ≥ h / (4π). Das ist eine Eigenschaft der Quantenobjekte, keine Frage der Messgenauigkeit.'},
+/* Kernphysik */
+{id:'kp-hwz',m:2,th:'Kernphysik',ti:'Halbwertszeit',text:'Ein Präparat enthält {N0} mg Iod-131 (Halbwertszeit 8 Tage). Wie viel Iod-131 ist nach {t} Tagen noch vorhanden?',vars:{N0:[10,200,10],t:[4,48,2]},f:'N0*1e-6*0.5^(t/8)',u:'kg',anz:'mg',hint:'N = N₀ · (½)^(t / T½).',lsg:'N = {N0} mg · 0,5^({t}/8) = {=ERG} mg',err:[['N0*1e-6*(1-t/16)','Radioaktiver Zerfall ist nicht linear, sondern exponentiell.'],['N0*1e-6*0.5^(8/t)','Der Exponent ist t / T½, nicht T½ / t.']]},
+{id:'kp-strahlung',typ:'mc',m:2,th:'Kernphysik',ti:'Abschirmung',text:'Welche Strahlung wird schon von einem Blatt Papier abgeschirmt?',opts:['Alphastrahlung','Betastrahlung','Gammastrahlung','Röntgenstrahlung'],hint:'Welche Strahlung besteht aus den schwersten Teilchen?',lsg:'Alphateilchen (Heliumkerne) sind schwer und doppelt geladen und geben ihre Energie sehr schnell ab. Beta braucht einige mm Aluminium, Gamma dicke Bleiplatten.'},
+{id:'kp-emc2',m:2,th:'Kernphysik',ti:'Masse und Energie',text:'Bei einer Kernreaktion verschwindet eine Masse von {m} mg. Wie viel Energie wird frei?',vars:{m:[0.1,5,0.1]},f:'m*1e-6*cL^2',u:'J',hint:'E = m · c², m in kg (1 mg = 10⁻⁶ kg).',lsg:'E = {m} · 10⁻⁶ kg · (3 · 10⁸ m/s)² = {=ERG} J',err:[['m*1e-3*cL^2','1 mg = 10⁻⁶ kg, nicht 10⁻³ kg.'],['m*1e-6*cL','c muss quadriert werden.']]},
+/* Astrophysik */
+{id:'as-lj',m:2,th:'Astrophysik',ti:'Lichtjahre in Kilometer',text:'Ein Stern ist {d} Lichtjahre entfernt. Wie viele Kilometer sind das? (1 Lj ≈ 9,46 · 10¹² km)',vars:{d:[4,100,1]},f:'d*9.4607e15',u:'m',ziel:'km',hint:'Multipliziere mit der Länge eines Lichtjahrs.',lsg:'s = {d} · 9,46 · 10¹² km = {=ERG} km',err:[]},
+{id:'as-wien',m:2,th:'Astrophysik',ti:'Wiensches Verschiebungsgesetz',text:'Ein Stern hat eine Oberflächentemperatur von {T} K. Bei welcher Wellenlänge strahlt er am stärksten? (λ_max · T = 2,898 · 10⁻³ m·K)',vars:{T:[3000,20000,500]},f:'2.898e-3/T',u:'m',anz:'nm',hint:'λ_max = 2,898 · 10⁻³ m·K / T.',lsg:'λ_max = 2,898 · 10⁻³ m·K / {T} K = {=ERG} nm',err:[['T/2.898e-3','Umgekehrt: λ_max = b / T.']]},
+{id:'as-hrd',typ:'mc',m:2,th:'Astrophysik',ti:'Sonne im HRD',text:'Wo steht die Sonne im Hertzsprung-Russell-Diagramm?',opts:['Auf der Hauptreihe','Bei den Weißen Zwergen','Bei den Roten Riesen','Bei den Überriesen'],hint:'In welcher Phase verbringt ein Stern die meiste Zeit?',lsg:'Die Sonne fusioniert im Kern Wasserstoff zu Helium und steht damit, wie rund 90 % aller Sterne, auf der Hauptreihe.'},
+{id:'as-sonne',typ:'mc',m:2,th:'Astrophysik',ti:'Energiequelle der Sonne',text:'Woher stammt die Energie der Sonne?',opts:['Kernfusion von Wasserstoff zu Helium im Kern','Verbrennung von Gasen','Kernspaltung von Uran','Reibung der Gasschichten'],hint:'E = m · c² bei sehr leichten Kernen.',lsg:'Im Sonnenkern verschmelzen bei rund 15 Millionen K Wasserstoffkerne zu Helium. Der Massendefekt wird nach E = m·c² als Energie frei.'}
+];
+
+/* ---------- Aufgaben ausführen ---------- */
+function prep(t){
+  if(t._p)return t;
+  if(t.typ!=='mc'){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
+  t._p=1;return t;
+}
+function inst(t,seed){
+  prep(t);const rng=rngOf(seed);let vals={};
+  for(let k=0;k<100;k++){
+    vals={};
+    for(const [n,[a,b,s]] of Object.entries(t.vars||{})){const steps=Math.max(0,Math.round((b-a)/s));const dec=(String(s).split('.')[1]||'').length;vals[n]=+(a+s*Math.floor(rng()*(steps+1))).toFixed(dec)}
+    if(!t.bed)break;let ok=false;try{ok=ev(t.bed,vals)}catch(e){ok=true}if(ok)break;
+  }
+  if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
+  const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
+}
+const tpl=(str,vals,extra)=>esc(tplRaw(str,vals,extra));
+function tplRaw(str,vals,extra){
+  const sc={...vals,...extra};
+  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc))}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?fmtVar(vals[n]):m);
+}
+const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
+function check(t,I,input,tol){
+  prep(t);const a=parseAnswer(input);
+  if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl ein, z. B. 12,5 m/s oder 3,2·10^4 N.'};
+  let u;
+  if(!a.unit){
+    if(t.std)u=parseUnit(t.std);
+    else if(sameDim(t._u.d,Z))u={f:1,d:Z.slice()};
+    else return{ok:false,code:'einheit-fehlt',msg:'Die Einheit fehlt. In Physik gehört zu jedem Ergebnis eine Einheit.'};
+  }else{
+    if(/^\d/.test(a.unit)&&!/^1\s*\//.test(a.unit))return{ok:false,code:'format',msg:'Schreib Zahlen ohne Leerzeichen (12000 statt 12 000) und Zehnerpotenzen als 1,2·10^4.'};
+    try{u=parseUnit(a.unit)}catch(e){return{ok:false,code:'einheit-unbekannt',msg:`Die Einheit „${a.unit}“ kann ich nicht lesen. Beispiele: m/s, km/h, N, kJ, m/s^2, J/(kg*K).`}}
+  }
+  if(!sameDim(u.d,t._u.d))return{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist keine Einheit für ${t.gr||'die gesuchte Größe'}. Überleg, welche Größe gesucht ist.`};
+  const xs=a.x*u.f,V=I.V;
+  const close=y=>isFinite(y)&&Math.abs(xs-y)<=tol*Math.abs(y)+1e-300;
+  if(close(V)){
+    if(t.ziel){const z=parseUnit(t.ziel);if(Math.abs(u.f/z.f-1)>1e-6)return{ok:false,code:'ziel-einheit',msg:`Der Wert stimmt, aber gib das Ergebnis in ${prettyU(t.ziel)} an.`,near:true}}
+    return{ok:true};
+  }
+  for(let i=0;i<(t.err||[]).length;i++){let y;try{y=ev(t.err[i][0],I.vals)}catch(e){continue}if(close(y))return{ok:false,code:'f'+i,msg:t.err[i][1]}}
+  for(const [r,msg] of RATIOS){if(close(V*r))return{ok:false,code:'r'+r.toPrecision(3),msg}}
+  return{ok:false,code:'falsch',msg:'Das stimmt noch nicht. Prüfe Formel, Einheiten und Rechnung.'};
+}
+function errLabel(t,code){
+  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',falsch:'Sonstiger Fehler'};
+  if(g[code])return g[code];
+  if(code[0]==='f'&&t?.err?.[+code.slice(1)])return t.err[+code.slice(1)][1];
+  if(code[0]==='r'){const r=RATIOS.find(x=>x[0].toPrecision(3)===code.slice(1));if(r)return r[1]}
+  if(code.startsWith('mc')&&t?.opts)return 'gewählt: „'+t.opts[+code.slice(2)]+'“';
+  return code;
+}
+
+/* ---------- Speicher ---------- */
+const LS=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){const m=new Map();return{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),get length(){return m.size},key:i=>[...m.keys()][i]}}})();
+const S={db:null,user:null,uid:null,canTeach:true,mode:'lokal'};
+async function dget(p){if(S.db){const s=await S.db.doc(p).get();return s.exists?s.data():null}const v=LS.getItem('phys:'+p);return v?JSON.parse(v):null}
+async function dset(p,o){if(S.db)return S.db.doc(p).set(JSON.parse(JSON.stringify(o)));LS.setItem('phys:'+p,JSON.stringify(o))}
+async function ddel(p){if(S.db)return S.db.doc(p).delete();LS.removeItem('phys:'+p)}
+async function dlist(c){if(S.db){const q=await S.db.collection(c).get();return q.docs.map(d=>d.data())}const out=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k&&k.startsWith('phys:'+c+'/')&&k.split('/').length===2)out.push(JSON.parse(LS.getItem(k)))}return out}
+let saveQ=Promise.resolve();
+const queueSave=(p,o)=>{saveQ=saveQ.then(()=>dset(p,o)).catch(e=>toast('Speichern fehlgeschlagen: '+(e?.message||e)));return saveQ};
+const DEF_KL=[{id:'k1',name:'Physik Modul 1',modul:1,code:'PH1-ABEND'},{id:'k2',name:'Physik Modul 2',modul:2,code:'PH2-ABEND'}];
+const DEMO=[{id:'demo1',titel:'Hausübung 1: Bewegungen',klasse:'k1',frist:'',tol:2,versuche:3,aufgaben:['g-kmh','b-mittelv','b-beschl','b-bremsweg','b-fallzeit','b-waagrecht'],erstellt:0},{id:'demo2',titel:'Hausübung 1: Stromkreis',klasse:'k2',frist:'',tol:2,versuche:3,aufgaben:['st-ohm','st-kocher','st-kwh','st-reihe','st-parallel','sn-hochsp'],erstellt:0}];
+
+/* ---------- Zustand ---------- */
+const st={role:'lehrer',ltab:'pakete',klassen:[],pakete:[],eigene:[],abgaben:[],bm:1,bth:'',sel:null,prevSeed:'vorschau',prevFb:null,prevShow:false,editP:null,editT:null,editErr:'',aus:null,delAsk:null,stud:null,sdoc:null,curP:null,curT:0,fb:{},showL:{},sim:{v:12,a:45,h:0},virt:null,allMod:false,ki:null,kiShow:false,showTest:false,qr:null,joinCode:null,diagK:null,pfade:[],tests:[],editPf:null,curPf:null,curS:0,fortPf:null,pfFb:{},pfHint:{},pfShow:{},test:null,testG:'A',testL:false,testTh:'',testN:3};
+const allTasks=()=>[...BANK,...st.eigene];
+const taskById=id=>allTasks().find(t=>t.id===id);
+const klasseById=id=>st.klassen.find(k=>k.id===id);
+
+async function loadTeacher(){
+  const [kl,pk,eg,pf]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade')]);
+  st.klassen=kl?.list||DEF_KL;st.pakete=pk.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
+  try{st.tests=S.canTeach?(await dlist('tests')).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)):[]}catch(e){st.tests=[]}
+  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}
+}
+async function loadPublic(){
+  const [kl,pk,eg,pf]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade')]);
+  st.klassen=kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf;
+}
+
+/* ---------- Rendern ---------- */
+const app=$('#app');
+function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw';document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3500)}
+function render(){
+  $('#nl').setAttribute('aria-current',st.role==='lehrer');$('#ns').setAttribute('aria-current',st.role==='schueler');$('#nla').setAttribute('aria-current',st.role==='labor');
+  $('#nl').hidden=!S.canTeach;
+  $('#store').textContent=S.mode==='db'?'Speichert in der App':'Speichert nur in diesem Browser';
+  if(st.role==='labor'){app.innerHTML=`<h2>Labor: Wurfbewegungen</h2><p class="mut">Stell Geschwindigkeit, Winkel und Höhe ein und vergleiche Flugbahn, Flugzeit und Wurfweite mit deiner Rechnung.</p>`+simHTML();simInit();return}
+  if(st.role==='schueler'){app.innerHTML=renderStudent();if(st.curP&&taskById(st.pakete.find(p=>p.id===st.curP)?.aufgaben[st.curT])?.sim)simInit();return}
+  app.innerHTML=renderTeacher();
+}
+function renderTeacher(){
+  const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','Testgenerator'],['bank','Aufgabenbank'],['auswertung','Auswertung'],['diagnose','Diagnose'],['klassen','Klassen']];
+  let h=`<div class="row" role="tablist" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button role="tab" data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-selected="${st.ltab===k}">${l}</button>`).join('')}</div>`;
+  if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();
+  if(st.ltab==='bank')h+=st.editT?taskEditor():st.kiShow?kiView():bankView();
+  if(st.ltab==='auswertung')h+=auswertung();
+  if(st.ltab==='klassen')h+=klassenView();
+  if(st.ltab==='diagnose')h+=diagnose();
+  if(st.ltab==='pfade')h+=st.editPf?pfadEditor():pfadList();
+  if(st.ltab==='test')h+=st.test?testEditor():testList();
+  return h;
+}
+function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started:sub.length,done:sub.filter(a=>a.pakete[p.id].abgegeben).length}}
+function paketList(){
+  if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="newP">Erstes Paket erstellen</button></div>`;
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="newP">Neues Paket</button></div>
+  <div class="grid">${st.pakete.map(p=>{const k=klasseById(p.klasse);const s=stats(p);const late=p.frist&&p.frist<today();return`<div class="card">
+   <div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span><span>${p.frist?(late?'Frist vorbei: ':'Frist: ')+dateDe(p.frist):'ohne Frist'}</span></div>
+   <h3 style="margin-top:10px">${esc(p.titel)}</h3>
+   <p class="small mut" style="margin:0 0 10px">${p.aufgaben.length} Aufgaben · Toleranz ±${esc(p.tol)} % · ${p.versuche?esc(p.versuche)+' Versuche':'beliebig viele Versuche'}</p>
+   <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${s.started}</b></div><div><span>abgegeben</span><b>${s.done}</b></div></div>
+   <div class="row"><button data-act="ausw" data-v="${esc(p.id)}">Auswertung</button><button data-act="editP" data-v="${esc(p.id)}">Bearbeiten</button><button data-act="testP" data-v="${esc(p.id)}">Testen</button>
+   ${st.delAsk===p.id?`<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`}</div></div>`}).join('')}</div>`;
+}
+function paketEditor(){
+  const p=st.editP;const k=klasseById(p.klasse)||st.klassen[0];const mod=k?.modul||1;
+  const list=allTasks().filter(t=>st.allMod||t.m===mod);
+  const chosen=p.aufgaben.map(taskById).filter(Boolean);
+  return`<h2>${p.neu?'Neues Aufgabenpaket':'Paket bearbeiten'}</h2>
+  <div class="two"><div class="card">
+   <label>Titel<input id="pTitel" value="${esc(p.titel)}" placeholder="z. B. Hausübung 3: Kräfte"></label>
+   <div class="f3"><label>Klasse<select id="pKlasse">${st.klassen.map(x=>`<option value="${esc(x.id)}" ${x.id===p.klasse?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+   <label>Abgabefrist<input id="pFrist" type="date" value="${esc(p.frist)}"></label></div>
+   <div class="f3"><label>Toleranz<select id="pTol">${[1,2,3,5].map(v=>`<option value="${v}" ${+p.tol===v?'selected':''}>± ${v} %</option>`).join('')}</select></label>
+   <label>Versuche pro Aufgabe<select id="pVers">${[[1,'1'],[2,'2'],[3,'3'],[5,'5'],[0,'beliebig']].map(([v,l])=>`<option value="${v}" ${+p.versuche===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+   <h3 style="margin-top:8px">Ausgewählt (${chosen.length})</h3>
+   ${chosen.length?`<div class="tlist">${chosen.map((t,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp">${esc(t.ti)} <span class="small mut">· ${esc(t.th)}</span></span><button class="link" data-act="mvT" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="mvT" data-v="${i}" data-d="1" aria-label="nach unten" ${i<chosen.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pickT" data-v="${esc(t.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle rechts Aufgaben aus.</p>'}
+   <div class="row" style="margin-top:16px"><button class="pri" data-act="saveP">Speichern</button><button data-act="cancelP">Abbrechen</button></div>
+  </div>
+  <div><p class="mut small" style="margin-top:0">Aufgaben für Modul ${mod}. Jede Person bekommt eigene Zahlenwerte.</p>${allModBox()}
+   ${pickThemen(mod).map(th=>{const ts=list.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${t.typ==='mc'?'Auswahl':'Rechnung'}${t.eigen?' · eigene':''}</span></label>`).join('')}</div>`}).join('')}
+  </div></div>`;
+}
+function bankView(){
+  const list=allTasks().filter(t=>t.m===st.bm&&(!st.bth||t.th===st.bth));
+  const t=st.sel&&taskById(st.sel);
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenbank</h2><span class="sp"></span><button data-act="newT">Eigene Aufgabe</button><button class="pri" data-act="kiOpen">Mit KI erstellen</button></div>
+  <div class="row" style="margin-bottom:14px"><button data-act="bm" data-v="1" class="${st.bm===1?'pri':''}">Modul 1</button><button data-act="bm" data-v="2" class="${st.bm===2?'pri':''}">Modul 2</button>
+  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${THEMEN[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="mut small">${list.length} Aufgaben</span></div>
+  <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${x.typ==='mc'?'Auswahl':'Rechnung'}${x.ki?' · KI':x.eigen?' · eigene':''}</span></button>`).join('')||'<p class="mut">Keine Aufgaben.</p>'}</div>
+  <div>${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
+}
+function taskBody(t,I,key,locked,fb,showL){
+  let h=`<div class="task">${tpl(t.text,I.vals,{})}</div>`;
+  if(t.typ==='mc'){h+=`<div class="opts">${I.order.map(o=>`<label><input type="radio" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} id="mc-${esc(key)}-${o}"><span>${esc(t.opts[o])}</span></label>`).join('')}</div>`}
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="Zahl mit Einheit" ${locked?'disabled':''} aria-label="Antwort mit Einheit"></div>`;
+  return h;
+}
+function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':esc(fb.msg)}</div>`}
+function lsgHTML(t,I){if(t.typ==='mc')return`<div class="lsg"><b>Richtig ist:</b> ${esc(t.opts[0])}<br>${esc(t.lsg||'')}</div>`;return`<div class="lsg"><b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span></div>`}
+function preview(t){
+  let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
+  return`<div class="card"><div class="row small mut"><span class="chip">Modul ${t.m}</span><span class="chip">${esc(t.th)}</span>${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
+  <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'prev',false)}
+  <div class="row" style="margin-top:12px"><button class="pri" data-act="prevCheck">Prüfen</button><button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
+  ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${esc(t.hint)}</p>`:''}
+  ${st.prevShow?lsgHTML(t,I):''}
+  ${t.typ!=='mc'&&t.err?.length?`<details style="margin-top:12px"><summary>Erkannte typische Fehler (${t.err.length})</summary><ul class="small">${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul><p class="small mut">Dazu erkennt die App allgemeine Fehler: fehlende oder falsche Einheit, Faktor 3,6, 1000, 60, 2 und das Vorzeichen.</p></details>`:''}
+  <hr><div class="row"><button data-act="copyT" data-v="${esc(t.id)}">Als Vorlage kopieren</button>${t.eigen?`<button data-act="editT" data-v="${esc(t.id)}">Bearbeiten</button>${st.delAsk===t.id?`<button class="dng" data-act="delT" data-v="${esc(t.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAskT" data-v="${esc(t.id)}">Löschen</button>`}`:''}</div>
+  ${t.sim?`<hr><p class="small mut">Diese Aufgabe hat eine Simulation zum Überprüfen.</p><button data-act="role" data-v="labor">Zum Labor</button>`:''}</div>`;
+}
+function varsToText(v){return Object.entries(v||{}).map(([n,[a,b,s]])=>`${n}: ${de(a)} bis ${de(b)} Schritt ${de(s)}`).join('\n')}
+function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
+function taskEditor(){
+  const t=st.editT;
+  return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
+  <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
+  <div class="f3"><label>Modul<select id="tM"><option value="1" ${t.m===1?'selected':''}>Modul 1</option><option value="2" ${t.m===2?'selected':''}>Modul 2</option></select></label>
+  <label>Thema<select id="tTh">${THEMEN[t.m].map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label>Art<select id="tTyp"><option value="calc" ${t.typ!=='mc'?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option></select></label></div>
+  <label>Aufgabentext<textarea id="tText" placeholder="Ein Auto fährt mit {v} km/h …">${esc(t.text)}</textarea><span class="small mut">Variablen in geschwungenen Klammern, z. B. {v}.</span></label>
+  ${t.typ==='mc'?`<label>Antworten (eine pro Zeile, die erste ist richtig)<textarea id="tOpts">${esc((t.opts||[]).join('\n'))}</textarea></label>`:`
+  <label>Zufallsvariablen (eine pro Zeile)<textarea id="tVars" class="mono" placeholder="v: 30 bis 180 Schritt 5">${esc(varsToText(t.vars))}</textarea></label>
+  <label>Formel für das Ergebnis in SI-Einheiten<input id="tF" class="mono" value="${esc(t.f)}" placeholder="v/3.6"><span class="small mut">Erlaubt: + − * / ^ ( ), sqrt, sind, cosd, tand, asin, ln, log, pi und die Konstanten g, G, kC, hP, eC, cL, cW.</span></label>
+  <div class="f3"><label>SI-Einheit des Ergebnisses<input id="tU" value="${esc(t.u)}" placeholder="m/s"></label><label>Verlangte Einheit (optional)<input id="tZiel" value="${esc(t.ziel||'')}" placeholder="z. B. km/h"></label><label>Anzeige im Lösungsweg<input id="tAnz" value="${esc(t.anz||'')}" placeholder="z. B. kJ"></label></div>
+  <label>Typische Fehler (eine pro Zeile: Formel | Rückmeldung)<textarea id="tErr" class="mono" placeholder="v*3.6 | Du hast mit 3,6 multipliziert statt dividiert.">${esc((t.err||[]).map(e=>e[0]+' | '+e[1]).join('\n'))}</textarea></label>
+  <label>Bedingung für Werte (optional)<input id="tBed" class="mono" value="${esc(t.bed||'')}" placeholder="V2 < V1"></label>`}
+  <label>Hinweis<input id="tHint" value="${esc(t.hint||'')}"></label>
+  <label>Lösungsweg / Erklärung<textarea id="tLsg" placeholder="v = {v} km/h : 3,6 = {=ERG} m/s">${esc(t.lsg||'')}</textarea><span class="small mut">{=Formel} rechnet mit; ERG ist das Ergebnis in der Anzeige-Einheit.</span></label>
+  ${st.editErr?`<div class="fb bad">${esc(st.editErr)}</div>`:''}
+  <div class="row" style="margin-top:14px"><button data-act="testT">Vorschau aktualisieren</button><button class="pri" data-act="saveT">Speichern</button><button data-act="cancelT">Abbrechen</button></div>
+  </div><div>${st.editT._ok?preview(st.editT._ok):'<div class="empty">Klick auf „Vorschau aktualisieren“, um die Aufgabe mit Zufallswerten zu testen.</div>'}</div></div>`;
+}
+function readTaskForm(){
+  const o={...st.editT};delete o._ok;delete o._p;
+  o.ti=$('#tTi').value.trim()||'Ohne Titel';o.m=+$('#tM').value;o.th=$('#tTh').value;o.typ=$('#tTyp').value==='mc'?'mc':undefined;o.text=$('#tText').value;o.hint=$('#tHint').value.trim();o.lsg=$('#tLsg').value;
+  if(o.typ==='mc'){o.opts=$('#tOpts')?$('#tOpts').value.split('\n').map(x=>x.trim()).filter(Boolean):(o.opts||[])}
+  else if($('#tVars')){o.vars=textToVars($('#tVars').value);o.f=$('#tF').value.trim();o.u=$('#tU').value.trim();o.ziel=$('#tZiel').value.trim()||undefined;o.anz=$('#tAnz').value.trim()||undefined;o.bed=$('#tBed').value.trim()||undefined;
+    o.err=$('#tErr').value.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');if(i<0)throw new Error('Fehlerzeile braucht „|“: '+l);return[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
+  return o;
+}
+function validateTask(o){
+  const t={...o};delete t._p;
+  if(t.typ==='mc'){if((t.opts||[]).length<2)throw new Error('Mindestens zwei Antworten angeben.');return t}
+  if(!t.f)throw new Error('Formel fehlt.');
+  try{parseUnit(t.u)}catch(e){throw new Error('SI-Einheit nicht lesbar: '+t.u)}
+  for(const x of [t.ziel,t.anz])if(x){let a,b;try{a=parseUnit(x);b=parseUnit(t.u)}catch(e){throw new Error('Einheit nicht lesbar: '+x)}if(!sameDim(a.d,b.d))throw new Error(`„${x}“ passt nicht zur SI-Einheit „${t.u}“.`)}
+  const I=inst(t,'test');if(!isFinite(I.V))throw new Error('Die Formel liefert keinen Zahlenwert.');
+  for(const e of t.err||[])ev(e[0],I.vals);
+  tpl(t.text,I.vals,{});return t;
+}
+function auswertung(){
+  if(!st.pakete.length)return`<div class="empty">Noch keine Pakete.</div>`;
+  const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];
+  const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const subs=realAbg().filter(a=>a.pakete?.[p.id]).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  let h=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Auswertung</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel)}</option>`).join('')}</select><button data-act="reload">Aktualisieren</button></div>`;
+  if(!subs.length)return h+`<div class="empty">Zu „${esc(p.titel)}“ gibt es noch keine Bearbeitungen.<br>Mit „Testen“ bei den Paketen kannst du es selbst ausprobieren.</div>`;
+  const cell=(r,max)=>{if(!r||!r.v)return['open','–'];if(r.ok)return r.v===1?['ok1','✓']:['ok2','✓'+r.v];if(max&&r.v>=max)return['bad','✗'];return['try','…']};
+  const per=tasks.map(t=>{let ok=0,first=0,tried=0;const errs={};subs.forEach(s=>{const r=s.pakete[p.id].tasks?.[t.id];if(r?.v){tried++;if(r.ok)ok++;if(r.ok&&r.v===1)first++;(r.f||[]).forEach(c=>errs[c]=(errs[c]||0)+1)}});return{t,ok,first,tried,errs}});
+  const done=subs.filter(s=>s.pakete[p.id].abgegeben).length;
+  const avg=Math.round(100*subs.reduce((a,s)=>a+tasks.filter(t=>s.pakete[p.id].tasks?.[t.id]?.ok).length,0)/(subs.length*tasks.length||1));
+  h+=`<div class="kpis" style="margin-bottom:18px"><div><span>Bearbeitungen</span><b class="big">${subs.length}</b></div><div><span>abgegeben</span><b class="big">${done}</b></div><div><span>richtig gelöst im Schnitt</span><b class="big">${avg} %</b></div></div>`;
+  h+=`<div class="scroll"><table class="ev"><thead><tr><th>Name</th>${tasks.map((t,i)=>`<th title="${esc(t.ti)}">A${i+1}</th>`).join('')}<th>Punkte</th><th>Status</th></tr></thead><tbody>`;
+  h+=subs.map(s=>{const ps=s.pakete[p.id];const pts=tasks.filter(t=>ps.tasks?.[t.id]?.ok).length;const late=ps.abgegeben&&p.frist&&ps.abgegeben.slice(0,10)>p.frist;return`<tr><td>${esc(s.name||'ohne Namen')}</td>${tasks.map(t=>{const [c,l]=cell(ps.tasks?.[t.id],+p.versuche);return`<td class="c ${c}">${l}</td>`}).join('')}<td><b>${pts}</b>/${tasks.length}</td><td class="small">${ps.abgegeben?(late?'verspätet':'abgegeben'):'in Arbeit'}</td></tr>`}).join('');
+  h+=`</tbody><tfoot><tr><td class="small mut">richtig</td>${per.map(x=>`<td class="small">${x.tried?Math.round(100*x.ok/subs.length)+' %':'–'}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>
+  <p class="small mut">✓ beim ersten Versuch · ✓2 nach 2 Versuchen · … noch offen · ✗ alle Versuche verbraucht</p>`;
+  const hard=[...per].sort((a,b)=>(a.ok/(subs.length||1))-(b.ok/(subs.length||1)));
+  h+=`<h3 style="margin-top:26px">Wo hakt es?</h3><p class="mut small" style="margin-top:0">Aufgaben nach Lösungsquote, mit den häufigsten erkannten Fehlern. Ein Einstieg für die nächste Stunde.</p>`;
+  h+=hard.map((x,i)=>{const pc=Math.round(100*x.ok/subs.length);const top=Object.entries(x.errs).sort((a,b)=>b[1]-a[1]).slice(0,3);return`<div class="pct"><div><b>A${p.aufgaben.indexOf(x.t.id)+1} ${esc(x.t.ti)}</b>${top.length?`<div class="small mut">${top.map(([c,n])=>`${n}× ${esc(errLabel(x.t,c))}`).join('<br>')}</div>`:''}</div><div class="bar"><i style="width:${pc}%"></i></div><b>${pc} %</b></div>`}).join('');
+  h+=`<div class="row" style="margin-top:18px"><button data-act="copyCsv">Tabelle kopieren (für Excel)</button></div>`;
+  return h;
+}
+
+/* ---------- Schüleransicht ---------- */
+function renderStudent(){
+  if(!st.stud)return`<div class="two"><div class="card"><h2>Anmelden</h2><p class="mut" style="margin-top:0">Deine Lehrkraft hat dir einen Klassencode gegeben.</p>
+   <label>Dein Name oder Kürzel<input id="sName" autocomplete="nickname" value="${esc(LS.getItem('phys:lastName')||'')}"></label>
+   <label>Klassencode<input id="sCode" autocomplete="off" value="${esc(st.joinCode||'')}" placeholder="z. B. PH1-ABEND" style="text-transform:uppercase"></label>
+   <button class="pri" data-act="login">Los geht's</button><p id="loginErr" class="small" style="color:var(--bad)"></p>
+   ${S.canTeach?`<p class="small mut">Zum Testen: ${st.klassen.map(k=>`${esc(k.name)} → <b>${esc(k.code)}</b>`).join(', ')}</p>`:''}</div>
+   <div><h3>So funktioniert's</h3><p>Du bekommst eigene Zahlen in jeder Aufgabe. Schreib dein Ergebnis <b>mit Einheit</b>, also zum Beispiel <code>12,5 m/s</code>, <code>36 km/h</code> oder <code>3,2·10^4 N</code>.</p><p>Bei einem Fehler sagt dir die App, was wahrscheinlich schiefgelaufen ist: falsche Einheit, Faktor 3,6 vergessen, Wurzel vergessen …</p></div></div>`;
+  const k=klasseById(st.stud.klasse);const ps=st.pakete.filter(p=>p.klasse===st.stud.klasse).sort((a,b)=>String(a.frist||'9').localeCompare(String(b.frist||'9')));
+  if(st.curPf)return renderPfad();
+  if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
+   ${pfadCards()}${ps.length?`<div class="grid">${ps.map(p=>{const r=st.sdoc.pakete[p.id];const n=p.aufgaben.length;const ok=r?p.aufgaben.filter(id=>r.tasks?.[id]?.ok).length:0;return`<div class="card"><p class="small mut" style="margin:0">${p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist'}</p><h3 style="margin-top:6px">${esc(p.titel)}</h3><div class="bar" style="margin:10px 0"><i style="width:${100*ok/n}%"></i></div><p class="small" style="margin:0 0 12px">${ok} von ${n} gelöst${r?.abgegeben?' · <b>abgegeben</b>':''}</p><button class="pri" data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div>`:'<div class="empty">Für deine Klasse gibt es noch keine Aufgabenpakete.</div>'}<div style="margin-top:32px">${myLernstand()}</div>`;
+  const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const r=rec.tasks[t.id]||{v:0};
+  const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
+  const dot=x=>{const q=rec.tasks[x.id];if(!q?.v)return'';if(q.ok)return'ok';if(max&&q.v>=max)return'bad';return'try'};
+  const okN=tasks.filter(x=>rec.tasks[x.id]?.ok).length;
+  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closeP">← Übersicht</button><h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span><span class="small mut">${okN} von ${tasks.length} gelöst</span></div>
+  <div class="two st"><div class="tlist">${tasks.map((x,i)=>`<button class="titem" data-act="goT" data-v="${i}" aria-current="${i===st.curT}"><span class="dot ${dot(x)}">${i+1}</span><span class="small">${esc(x.ti)}</span></button>`).join('')}
+   <div style="margin-top:10px">${rec.abgegeben?`<p class="small"><b>Abgegeben</b> am ${dateDe(rec.abgegeben.slice(0,10))}</p>`:st.askSubmit?`<p class="small">${okN<tasks.length?`Noch ${tasks.length-okN} Aufgaben offen. `:''}Danach kannst du nichts mehr ändern.</p><button class="pri" data-act="submit">Jetzt abgeben</button><button class="link" data-act="noSubmit">Abbrechen</button>`:`<button data-act="askSubmit">Paket abgeben</button>`}</div></div>
+  <div class="card"><div class="row small mut"><span class="chip">Aufgabe ${st.curT+1}</span><span class="chip">${esc(t.th)}</span><span class="sp"></span>${max?`<span>Versuch ${Math.min(r.v+ (locked?0:1),max)} von ${max}</span>`:r.v?`<span>${r.v} Versuche</span>`:''}</div>
+   <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'s',locked)}
+   ${r.a&&t.typ!=='mc'?`<p class="small mut">Deine letzte Antwort: ${esc(r.a)}</p>`:''}
+   <div class="row" style="margin-top:12px">${locked?'':`<button class="pri" data-act="sCheck">Prüfen</button>`}${t.hint&&!r.ok?`<button data-act="sHint">${r.h?'Hinweis':'Hinweis anzeigen'}</button>`:''}${(!locked&&r.v>=1&&!max)?`<button class="link" data-act="sShowL">Lösung ansehen</button>`:''}</div>
+   ${r.h&&!r.ok&&t.hint?`<div class="fb warn"><b>Hinweis</b>${esc(t.hint)}</div>`:''}
+   ${fbHTML(st.fb[t.id]||(r.ok?{ok:true}:null))}
+   ${(max&&r.v>=max&&!r.ok)?`<div class="fb bad"><b>Keine Versuche mehr.</b>Schau dir den Lösungsweg an.</div>`:''}
+   ${showL?lsgHTML(t,I):''}
+   ${t.sim&&locked?`<hr><p class="small"><b>Sieh dir den Wurf in der Simulation an und verändere die Werte:</b></p>`+simHTML():''}
+   <div class="row" style="margin-top:16px"><button data-act="goT" data-v="${st.curT-1}" ${st.curT?'':'disabled'}>Zurück</button><span class="sp"></span><button data-act="goT" data-v="${st.curT+1}" ${st.curT<tasks.length-1?'':'disabled'}>Weiter</button></div>
+  </div></div>`;
+}
+
+/* ---------- Simulation ---------- */
+function simHTML(){const s=st.sim;return`<div class="sim"><canvas id="simc" aria-label="Flugbahn"></canvas><div class="simctl">
+ <label>Geschwindigkeit <b id="ov">${de(s.v)} m/s</b><input type="range" id="sv" min="1" max="30" step="0.5" value="${s.v}"></label>
+ <label>Winkel <b id="oa">${s.a}°</b><input type="range" id="sa" min="0" max="85" step="1" value="${s.a}"></label>
+ <label>Abwurfhöhe <b id="oh">${s.h} m</b><input type="range" id="sh" min="0" max="50" step="1" value="${s.h}"></label>
+ <button class="pri" data-act="simGo">Werfen</button></div><div class="kpis" id="simout"></div></div>`}
+let simAnim=0;
+function simCalc(){const {v,a,h}=st.sim,g=9.81,vx=v*Math.cos(a*RAD),vy=v*Math.sin(a*RAD);const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;return{vx,vy,T,R:vx*T,H:h+vy*vy/(2*g),g,h}}
+function simInit(){const c=$('#simc');if(!c)return;if(!c._ro){c._ro=new ResizeObserver(()=>simDraw(1));c._ro.observe(c)}simDraw(1)}
+function simDraw(p){
+  const c=$('#simc');if(!c)return;const w=c.clientWidth,hgt=Math.round(Math.min(380,Math.max(220,w*.45)));const dpr=devicePixelRatio||1;c.width=w*dpr;c.height=hgt*dpr;c.style.height=hgt+'px';
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const cs=getComputedStyle(document.documentElement);const ink=cs.getPropertyValue('--mut').trim()||'#666',acc=cs.getPropertyValue('--acc').trim()||'#23d',line=cs.getPropertyValue('--line').trim()||'#ddd',bad=cs.getPropertyValue('--bad').trim()||'#c33';
+  const k=simCalc();const pad=34;const nice=v=>{const e=10**Math.floor(Math.log10(v));return[1,2,5,10].map(m=>m*e).find(m=>m>=v/5)};
+  const xmax=Math.max(10,k.R*1.08),ymax=Math.max(5,k.H*1.15);const scx=(w-pad-12)/xmax,scy=(hgt-pad-12)/ymax;
+  const X=v=>pad+v*scx,Y=v=>hgt-pad-v*scy;
+  x.clearRect(0,0,w,hgt);x.font='12px system-ui,sans-serif';x.fillStyle=ink;x.strokeStyle=line;x.lineWidth=1;
+  const dx=nice(xmax),dy=nice(ymax);
+  for(let v=0;v<=xmax+1e-9;v+=dx){x.beginPath();x.moveTo(X(v),Y(0));x.lineTo(X(v),12);x.stroke();x.fillText(de(+v.toPrecision(3))+(v?'':' m'),X(v)-4,hgt-pad+16)}
+  for(let v=dy;v<=ymax+1e-9;v+=dy){x.beginPath();x.moveTo(pad,Y(v));x.lineTo(w-8,Y(v));x.stroke();x.fillText(de(+v.toPrecision(3)),4,Y(v)+4)}
+  x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(pad,Y(0));x.lineTo(w-8,Y(0));x.stroke();
+  if(k.h>0){x.fillStyle=line;x.fillRect(pad-14,Y(k.h),14,Y(0)-Y(k.h))}
+  const tEnd=k.T*p;x.strokeStyle=acc;x.lineWidth=3;x.setLineDash([2,6]);x.lineCap='round';x.beginPath();
+  for(let i=0;i<=120;i++){const t=tEnd*i/120;const px=k.vx*t,py=k.h+k.vy*t-k.g*t*t/2;i?x.lineTo(X(px),Y(py)):x.moveTo(X(px),Y(py))}x.stroke();x.setLineDash([]);
+  const bx=k.vx*tEnd,by=k.h+k.vy*tEnd-k.g*tEnd*tEnd/2;x.fillStyle=bad;x.beginPath();x.arc(X(bx),Y(by),7,0,7);x.fill();
+  if(p>=1){x.fillStyle=ink;x.fillText('Weite '+fmt(k.R)+' m',Math.min(X(k.R)-40,w-110),Y(0)-10)}
+  const o=$('#simout');if(o)o.innerHTML=`<div><span>Flugzeit</span><b>${fmt(k.T)} s</b></div><div><span>Wurfweite</span><b>${fmt(k.R)} m</b></div><div><span>Gipfelhöhe</span><b>${fmt(k.H)} m</b></div>`;
+}
+function simGo(){cancelAnimationFrame(simAnim);if(matchMedia('(prefers-reduced-motion: reduce)').matches){simDraw(1);return}const t0=performance.now(),dur=Math.min(3000,Math.max(800,simCalc().T*1000));const step=n=>{const p=Math.min(1,(n-t0)/dur);simDraw(p);if(p<1)simAnim=requestAnimationFrame(step)};simAnim=requestAnimationFrame(step)}
+
+/* ---------- Aktionen ---------- */
+async function saveStudent(){if(!st.stud)return;await queueSave('abgaben/'+st.stud.key,st.sdoc)}
+async function openStudent(name,klasse,test){
+  const key=test?'test-'+klasse:S.lumoKey?S.lumoKey+'-'+klasse:S.mode==='db'&&S.uid?S.uid:'lokal-'+name.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-')+'-'+klasse;
+  st.stud={name,klasse,key};
+  let d=null;try{d=await dget('abgaben/'+key)}catch(e){}
+  st.sdoc=d||{name,klasse,pakete:{}};st.sdoc.name=name;st.sdoc.klasse=klasse;st.sdoc.key=key;if(test)st.sdoc.test=true;else delete st.sdoc.test;st.curP=null;st.fb={};
+  LS.setItem('phys:lastName',name);LS.setItem('phys:login',JSON.stringify({name,klasse}));
+}
+const H={
+  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}}else{try{await loadTeacher()}catch(e){}}render()},
+  ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
+  newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:st.klassen[0]?.id,frist:'',tol:2,versuche:3,aufgaben:[]};render()},
+  editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},
+  cancelP:()=>{st.editP=null;render()},
+  pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
+  mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now()};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.unshift(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
+  delP:async v=>{try{await ddel('pakete/'+v);st.pakete=st.pakete.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  testP:async v=>{const p=st.pakete.find(x=>x.id===v);await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.curP=v;st.curT=0;ensureRec();render()},
+  ausw:v=>{st.aus=v;st.ltab='auswertung';render()},
+  reload:async()=>{await loadTeacher();render();toast('Aktualisiert.')},
+  bm:v=>{st.bm=+v;st.bth='';st.sel=null;render()},
+  selT:v=>{st.sel=v;st.prevFb=null;st.prevShow=false;st.delAsk=null;render()},
+  prevNew:()=>{st.prevSeed=uid();st.prevFb=null;render()},
+  prevL:()=>{st.prevShow=!st.prevShow;render()},
+  prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t)return;const I=inst(t,st.prevSeed+t.id);st.prevFb=t.typ==='mc'?mcCheck(t,'prev'):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
+  newT:()=>{st.editT={id:'eig-'+uid(),neu:true,m:st.bm,th:THEMEN[st.bm][0],ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
+  copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;st.editT=t;st.editErr='';st.ltab='bank';render()},
+  editT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;st.editT=t;st.editErr='';render()},
+  cancelT:()=>{st.editT=null;render()},
+  testT:()=>{try{const o=readTaskForm();const t=validateTask(o);st.editT={...o,_ok:t};st.editErr='';st.prevFb=null}catch(e){st.editT={...st.editT};st.editErr=e.message}render()},
+  saveT:async()=>{let o;try{o=readTaskForm();validateTask(o)}catch(e){st.editErr=e.message;render();return}delete o.neu;delete o._ok;delete o.eigen;delete o._p;try{await dset('aufgaben/'+o.id,JSON.parse(JSON.stringify(o)));const i=st.eigene.findIndex(x=>x.id===o.id);const e={...o,eigen:true};i<0?st.eigene.push(e):st.eigene[i]=e;st.editT=null;st.bm=o.m;st.bth='';st.sel=o.id;toast('Aufgabe gespeichert.')}catch(e){st.editErr='Speichern fehlgeschlagen: '+(e?.message||e)}render()},
+  delT:async v=>{try{await ddel('aufgaben/'+v);st.eigene=st.eigene.filter(t=>t.id!==v);st.sel=null}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  addK:async()=>{const n=$('#kName').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}const m=+$('#kMod').value;const code='PH'+m+'-'+Math.random().toString(36).slice(2,7).toUpperCase();const list=[...st.klassen,{id:'k'+uid(),name:n,modul:m,code}];try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}render()},
+  delK:async v=>{const list=st.klassen.filter(k=>k.id!==v);try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}st.delAsk=null;render()},
+  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];const tasks=p.aufgaben.map(taskById).filter(Boolean);const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(i+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
+  login:async()=>{const name=$('#sName').value.trim(),code=$('#sCode').value.trim().toUpperCase();const k=st.klassen.find(x=>x.code.toUpperCase()===code);if(!name){$('#loginErr').textContent='Bitte gib deinen Namen ein.';return}if(!k){$('#loginErr').textContent='Diesen Klassencode gibt es nicht.';return}await openStudent(name,k.id);render()},
+  logout:()=>{location.href='./'},
+  openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
+  closeP:()=>{st.curP=null;render()},
+  goT:v=>{st.curT=+v;st.askSubmit=false;render();window.scrollTo({top:0,behavior:'smooth'})},
+  sHint:()=>{const t=curTask();const r=curRec(t);if(!r.h){r.h=1;saveStudent()}render()},
+  sShowL:()=>{const t=curTask();st.showL[t.id]=1;const r=curRec(t);r.l=1;saveStudent();render()},
+  sCheck:()=>{const p=st.pakete.find(x=>x.id===st.curP);const t=curTask();const r=curRec(t);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);
+    let res,ans;if(t.typ==='mc'){const sel=document.querySelector('input[name="mc-s"]:checked');if(!sel){toast('Bitte eine Antwort auswählen.');return}ans=sel.value;res=+ans===0?{ok:true}:{ok:false,code:'mc'+ans,msg:'Diese Antwort stimmt nicht.'}}
+    else{ans=$('#ans-s').value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,(+p.tol||2)/100)}
+    if(!res.ok&&(res.code==='format'||res.code==='einheit-unbekannt')){st.fb[t.id]=res;render();if($('#ans-s'))$('#ans-s').value=ans;return}
+    r.v=(r.v||0)+1;r.a=t.typ==='mc'?t.opts[+ans]:ans;if(res.ok)r.ok=true;else{r.f=[...(r.f||[]),res.code]}
+    st.fb[t.id]=res;saveStudent();render();if(!res.ok&&$('#ans-s'))$('#ans-s').value=ans},
+  askSubmit:()=>{st.askSubmit=true;render()},noSubmit:()=>{st.askSubmit=false;render()},
+  submit:()=>{const rec=st.sdoc.pakete[st.curP];rec.abgegeben=new Date().toISOString();st.askSubmit=false;saveStudent();toast('Abgegeben.');render()},
+  simGo:()=>simGo()
+};
+function mcCheck(t,key){const sel=document.querySelector(`input[name="mc-${key}"]:checked`);if(!sel)return{ok:false,code:'format',msg:'Bitte eine Antwort auswählen.'};return +sel.value===0?{ok:true}:{ok:false,code:'mc'+sel.value,msg:'Diese Antwort stimmt nicht.'}}
+function curTask(){const p=st.pakete.find(x=>x.id===st.curP);return taskById(p.aufgaben[st.curT])}
+function ensureRec(){if(!st.sdoc.pakete[st.curP])st.sdoc.pakete[st.curP]={start:new Date().toISOString(),abgegeben:null,tasks:{}}}
+function curRec(t){ensureRec();const tk=st.sdoc.pakete[st.curP].tasks;return tk[t.id]||(tk[t.id]={v:0})}
+function syncP(){if(!st.editP||!$('#pTitel'))return;const p=st.editP;p.titel=$('#pTitel').value;const nk=$('#pKlasse').value;if(nk!==p.klasse){const a=klasseById(p.klasse)?.modul,b=klasseById(nk)?.modul;if(a!==b)p.aufgaben=[]}p.klasse=nk;p.frist=$('#pFrist').value;p.tol=+$('#pTol').value;p.versuche=+$('#pVers').value}
+
+
+/* ---------- Lernpfade ---------- */
+const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
+const para=s=>'<p>'+esc(s||'').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
+const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
+const klOpts=sel=>st.klassen.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
+function pfadSubs(pf){return realAbg().filter(a=>a.pfade?.[pf.id])}
+const pfDone=(pf,r)=>pf.schritte.length&&pf.schritte.every((_,i)=>r?.done?.[i]);
+function pfadList(){
+  const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Lernpfade</h2><span class="sp"></span><button class="pri" data-act="newPf">Neuer Lernpfad</button></div><p class="mut" style="margin-top:0">Ein Lernpfad führt Schritt für Schritt durch ein Thema: Video, kurze Erklärung, dann Übungsaufgaben mit sofortiger Rückmeldung.</p>`;
+  if(!st.pfade.length)return head+`<div class="empty">Noch keine Lernpfade.<br><button class="pri" data-act="newPf" style="margin-top:12px">Ersten Lernpfad anlegen</button></div>`;
+  return head+`<div class="grid">${st.pfade.map(pf=>{const k=klasseById(pf.klasse);const subs=pfadSubs(pf);return`<div class="card"><div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span><span>${pf.schritte.length} Schritte</span></div>
+   <h3 style="margin-top:10px">${esc(pf.titel)}</h3><p class="small mut" style="margin:0 0 10px">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')||'noch leer'}</p>
+   <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${subs.length}</b></div><div><span>fertig</span><b>${subs.filter(a=>pfDone(pf,a.pfade[pf.id])).length}</b></div></div>
+   <div class="row"><button data-act="editPf" data-v="${esc(pf.id)}">Bearbeiten</button><button data-act="testPf" data-v="${esc(pf.id)}">Testen</button>${subs.length?`<button data-act="fortPf" data-v="${esc(pf.id)}">${st.fortPf===pf.id?'Fortschritt ausblenden':'Fortschritt'}</button>`:''}${delBtn(pf.id,'Pf')}</div>
+   ${st.fortPf===pf.id?`<div class="scroll" style="margin-top:12px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s,i)=>`<th title="${esc(s.titel)}">${i+1}</th>`).join('')}</tr></thead><tbody>${subs.map(a=>`<tr><td>${esc(a.name||'ohne Namen')}</td>${pf.schritte.map((_,i)=>a.pfade[pf.id].done?.[i]?'<td class="c ok1">✓</td>':'<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`}).join('')}</div>`;
+}
+function pfadEditor(){
+  const pf=st.editPf;const k=klasseById(pf.klasse)||st.klassen[0];const mod=k?.modul||1;const bank=allTasks().filter(t=>st.allMod||t.m===mod);
+  return`<h2>${pf.neu?'Neuer Lernpfad':'Lernpfad bearbeiten'}</h2><div class="card" style="max-width:900px">
+  <label>Titel<input id="pfTitel" value="${esc(pf.titel)}" placeholder="z. B. Freier Fall verstehen"></label>
+  <div class="f3"><label>Klasse<select id="pfKlasse">${klOpts(pf.klasse)}</select></label></div>
+  <label>Kurzbeschreibung<textarea id="pfBeschr" placeholder="Worum geht es, wie lange dauert es?">${esc(pf.beschr||'')}</textarea></label>
+  ${allModBox()}<h3>Schritte</h3>
+  ${pf.schritte.length?'':'<p class="mut">Füge unten Schritte hinzu. Bewährt hat sich: Video → Erklärung → Übung.</p>'}
+  ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
+   <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
+   ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea></label>`:
+   `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${t.typ==='mc'?'Auswahl':'Rechnung'}</span></label>`).join('')}</div>`:''}).join('')}</details>`}
+  </div>`).join('')}
+  <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
+  <hr><div class="row"><button class="pri" data-act="savePf">Speichern</button><button data-act="cancelPf">Abbrechen</button></div></div>`;
+}
+function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value})}
+function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
+function renderPfad(){
+  const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
+  const rec=pfRec(pf.id);const n=pf.schritte.length;const dn=pf.schritte.filter((_,i)=>rec.done[i]).length;
+  if(!n)return`<button class="link" data-act="closePf">← Übersicht</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
+  const i=Math.min(st.curS,n-1),s=pf.schritte[i];
+  let main=`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
+  if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
+  if(s.typ==='text'){main+=`<div class="task" style="font-size:17px">${para(s.text)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
+  if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
+    main+=`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
+      return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&r.v?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
+      ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${esc(t.hint)}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
+    if(ts.length&&rec.done[i])main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
+  main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
+  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closePf">← Übersicht</button><h2 style="margin:0">${esc(pf.titel)}</h2><span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>
+  <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
+}
+function pfadCards(){
+  const pfs=st.pfade.filter(p=>p.klasse===st.stud.klasse);if(!pfs.length)return'';
+  return`<h3 style="margin:6px 0 12px">Lernpfade</h3><div class="grid" style="margin-bottom:28px">${pfs.map(pf=>{const r=st.sdoc.pfade?.[pf.id];const n=pf.schritte.length||1;const d=pf.schritte.filter((_,i)=>r?.done?.[i]).length;return`<div class="card"><p class="small mut" style="margin:0">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')}</p><h3 style="margin-top:6px">${esc(pf.titel)}</h3>${pf.beschr?`<p class="small" style="margin:0 0 6px">${esc(pf.beschr)}</p>`:''}<div class="bar" style="margin:10px 0"><i style="width:${100*d/n}%"></i></div><p class="small" style="margin:0 0 12px">${d} von ${pf.schritte.length} Schritten</p><button class="pri" data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div><h3 style="margin:0 0 12px">Aufgabenpakete</h3>`;
+}
+
+/* ---------- Testgenerator ---------- */
+const NOTEN=['Sehr gut','Gut','Befriedigend','Genügend'];
+const GR='ABCD';
+function newTest(){return{id:'t'+uid(),neu:true,titel:'1. Test',klasse:st.klassen[0]?.id,datum:today(),dauer:50,gruppen:2,aufg:[],noten:[88,75,63,50],seed:uid()}}
+const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t);
+const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
+function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
+const notenText=x=>notenRows(x).map(([n,lo,hi])=>`${n}: ${lo===hi?lo:lo+'–'+hi} P.`).join(' · ');
+const testInst=(x,g,t)=>inst(t,(x.seed||x.id)+'|'+g+'|'+t.id);
+function testList(){
+  const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Testgenerator</h2><span class="sp"></span><button class="pri" data-act="newTest">Neuer Test</button></div><p class="mut" style="margin-top:0">Stell einen Test aus der Aufgabenbank zusammen. Jede Gruppe bekommt eigene Zahlen, der Lösungsschlüssel wird mitgerechnet. Heraus kommt eine Word-Datei zum Drucken oder Weiterbearbeiten.</p>`;
+  if(!st.tests.length)return head+`<div class="empty">Noch keine Tests gespeichert.<br><button class="pri" data-act="newTest" style="margin-top:12px">Ersten Test erstellen</button></div>`;
+  return head+`<div class="grid">${st.tests.map(x=>`<div class="card"><div class="row small mut"><span class="chip">${esc(klasseById(x.klasse)?.name||'')}</span><span>${dateDe(x.datum)}</span></div><h3 style="margin-top:10px">${esc(x.titel)}</h3><p class="small mut" style="margin:0 0 12px">${testTasks(x).length} Aufgaben · ${testTot(x)} Punkte · ${x.gruppen} ${x.gruppen>1?'Gruppen':'Gruppe'}</p><div class="row"><button data-act="editTest" data-v="${esc(x.id)}">Öffnen</button>${delBtn(x.id,'Test')}</div></div>`).join('')}</div>`;
+}
+function testEditor(){
+  const x=st.test;const k=klasseById(x.klasse)||st.klassen[0];const mod=k?.modul||1;const bank=allTasks().filter(t=>st.allMod||t.m===mod);const tt=testTasks(x);
+  const g=GR[Math.min(GR.indexOf(st.testG),x.gruppen-1)]||'A';
+  return`<div class="row" style="margin-bottom:14px"><button class="link" data-act="closeTest">← Alle Tests</button><h2 style="margin:0">${esc(x.titel||'Test')}</h2></div>
+  <div class="two"><div><div class="card">
+   <label>Titel<input id="teTitel" value="${esc(x.titel)}"></label>
+   <div class="f3"><label>Klasse<select id="teKlasse">${klOpts(x.klasse)}</select></label><label>Datum<input id="teDatum" type="date" value="${esc(x.datum)}"></label></div>
+   <div class="f3"><label>Arbeitszeit (min)<input id="teDauer" type="number" min="5" max="300" value="${esc(x.dauer)}"></label><label>Gruppen<select id="teGruppen">${[1,2,3,4].map(n=>`<option value="${n}" ${+x.gruppen===n?'selected':''}>${n} (${GR.slice(0,n).split('').join(', ')})</option>`).join('')}</select></label></div>
+   <h3 style="margin-top:6px">Aufgaben (${tt.length}, ${testTot(x)} Punkte)</h3>
+   ${tt.length?`<div class="tlist">${tt.map((a,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp small">${esc(a.t.ti)}</span><input id="te-pk-${i}" type="number" min="0" max="50" step="0.5" value="${esc(a.pkt)}" aria-label="Punkte" style="width:72px;padding:6px 8px"><span class="small mut">P.</span><button class="link" data-act="teMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="teMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<tt.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="tePick" data-v="${esc(a.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle unten Aufgaben aus oder lass dir welche vorschlagen.</p>'}
+   <div class="row" style="margin-top:12px"><select id="teTh" aria-label="Thema" style="width:auto"><option value="">alle Themen</option>${pickThemen(mod).map(th=>`<option ${th===st.testTh?'selected':''}>${esc(th)}</option>`).join('')}</select><select id="teN" aria-label="Anzahl" style="width:auto">${[1,2,3,4,5,6].map(n=>`<option ${n===st.testN?'selected':''}>${n}</option>`).join('')}</select><button data-act="teRand">Zufällig ergänzen</button></div>
+   <h3 style="margin-top:18px">Notenschlüssel (ab % der Punkte)</h3>
+   <div class="f3">${NOTEN.map((n,i)=>`<label>${n}<input id="te-no-${i}" type="number" min="0" max="100" value="${esc(x.noten[i])}"></label>`).join('')}</div>
+   <p class="small mut" style="margin-top:0">${tt.length?esc(notenText(x)):''}</p>
+   <div class="row" style="margin-top:8px"><button class="pri" data-act="saveTest">Speichern</button><button data-act="docxTest" ${tt.length?'':'disabled'}>Word-Datei (.docx)</button><button data-act="teSeed">Neue Zahlen</button></div>
+  </div>
+  <details style="margin-top:16px"><summary><b>Aufgaben aus der Bank wählen</b> (Modul ${mod})</summary>${allModBox()}${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${t.typ==='mc'?'Auswahl':'Rechnung'}</span></label>`).join('')}</div>`:''}).join('')}</details>
+  </div>
+  <div><div class="row" style="margin-bottom:10px">${x.gruppen>1?GR.slice(0,x.gruppen).split('').map(c=>`<button data-act="teG" data-v="${c}" class="${c===g?'pri':''}">Gruppe ${c}</button>`).join(''):''}<span class="sp"></span><label class="inl" style="margin:0"><input type="checkbox" id="teL" ${st.testL?'checked':''}> Lösungen zeigen</label></div>
+  ${tt.length?testPaper(x,g,st.testL):'<div class="empty">Hier erscheint die Vorschau des Testblatts.</div>'}</div></div>`;
+}
+function testPaper(x,g,lsg){
+  const tt=testTasks(x);
+  return`<div class="paper"><div class="row"><b style="font-size:20px">${esc(x.titel)}${x.gruppen>1?' – Gruppe '+g:''}</b></div><p class="small" style="margin:4px 0">${esc(klasseById(x.klasse)?.name||'')} · ${dateDe(x.datum)} · Arbeitszeit ${esc(x.dauer)} Minuten</p><p style="margin:10px 0 18px">Name: ______________________ &nbsp; Punkte: ____ / ${testTot(x)}</p>
+  ${tt.map((a,i)=>{const I=testInst(x,g,a.t);return`<div class="q"><b>Aufgabe ${i+1}</b> <span class="small">(${esc(a.pkt)} P.)</span><div>${tpl(a.t.text,I.vals,{})}</div>
+   ${a.t.typ==='mc'?`<div class="small">${I.order.map((o,j)=>`☐ ${'abcd'[j]}) ${esc(a.t.opts[o])}`).join('<br>')}</div>`:'<div class="lines"></div>'}
+   ${lsg?`<div class="sol">${a.t.typ==='mc'?`<b>Lösung: ${'abcd'[I.order.indexOf(0)]})</b> ${esc(a.t.opts[0])}`:`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(a.t._disp))}</b><br>${tpl(a.t.lsg||'',I.vals,{ERG:I.ERG})}`}</div>`:''}</div>`}).join('')}
+  <p class="small" style="margin-top:16px;color:#555">Notenschlüssel: ${esc(notenText(x))}</p></div>`;
+}
+function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);st.testTh=$('#teTh').value;st.testN=+$('#teN').value}
+const defPkt=t=>t.typ==='mc'?1:3;
+let zipP=null;
+function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);return zipP||(zipP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>{zipP=null;rej(new Error('JSZip konnte nicht geladen werden'))};document.head.append(s)}))}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wp(text,o={}){
+  const rpr=`<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:sz w:val="${o.sz||22}"/>${o.col?`<w:color w:val="${o.col}"/>`:''}</w:rPr>`;
+  const ppr=`<w:pPr>${o.keep?'<w:keepNext/>':''}${o.br?'<w:pageBreakBefore/>':''}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="AAAAAA"/></w:pBdr>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}</w:pPr>`;
+  const runs=String(text).split('\n').map((l,k)=>(k?`<w:r>${rpr}<w:br/></w:r>`:'')+`<w:r>${rpr}<w:t xml:space="preserve">${xe(l)}</w:t></w:r>`).join('');
+  return`<w:p>${ppr}${runs}</w:p>`;
+}
+async function testDocx(x){
+  const JZ=await loadZip();const tt=testTasks(x);const G=GR.slice(0,x.gruppen).split('');const tot=testTot(x);const kl=klasseById(x.klasse)?.name||'';let b='';
+  G.forEach((g,gi)=>{
+    b+=wp(x.titel+(x.gruppen>1?' – Gruppe '+g:''),{b:1,sz:32,br:gi>0,after:60});
+    b+=wp(`${kl} · ${dateDe(x.datum)} · Arbeitszeit ${x.dauer} Minuten`,{col:'555555'});
+    b+=wp(`Name: ________________________________          Punkte: ______ / ${tot}`,{before:120,after:300});
+    tt.forEach((a,i)=>{const I=testInst(x,g,a.t);
+      b+=wp(`Aufgabe ${i+1}   (${a.pkt} ${+a.pkt===1?'Punkt':'Punkte'})`,{b:1,keep:1,before:120,after:60});
+      b+=wp(tplRaw(a.t.text,I.vals,{}),{keep:1});
+      if(a.t.typ==='mc')I.order.forEach((o,j)=>b+=wp(`☐  ${'abcd'[j]})  ${a.t.opts[o]}`,{ind:360,after:40}));
+      else{for(let k=0;k<5;k++)b+=wp('',{line:1,after:240});b+=wp('Ergebnis: ____________________________',{before:120,after:200})}
+    });
+    b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:240});
+  });
+  G.forEach(g=>{
+    b+=wp('Lösungsschlüssel – '+x.titel+(x.gruppen>1?', Gruppe '+g:''),{b:1,sz:28,br:1});
+    tt.forEach((a,i)=>{const I=testInst(x,g,a.t);
+      b+=wp(`Aufgabe ${i+1} (${a.pkt} P.): `+(a.t.typ==='mc'?`${'abcd'[I.order.indexOf(0)]}) ${a.t.opts[0]}`:`${fmt(I.ERG)} ${prettyU(a.t._disp)}`),{b:1,after:40,keep:1});
+      b+=wp(a.t.typ==='mc'?(a.t.lsg||''):tplRaw(a.t.lsg||'',I.vals,{ERG:I.ERG}),{col:'333333',after:160});
+    });
+    b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:200});
+  });
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JZ();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+Object.assign(H,{
+  delAsk:v=>{st.delAsk=v;render()},
+  newPf:()=>{st.editPf={id:'pf'+uid(),neu:true,titel:'',klasse:st.klassen[0]?.id,beschr:'',schritte:[{typ:'video',titel:'',url:'',text:''},{typ:'text',titel:'',text:''},{typ:'aufgaben',titel:'Übung',aufgaben:[]}]};render()},
+  editPf:v=>{st.editPf=JSON.parse(JSON.stringify(st.pfade.find(p=>p.id===v)));render()},
+  cancelPf:()=>{st.editPf=null;render()},
+  pfAdd:v=>{syncPf();st.editPf.schritte.push(v==='aufgaben'?{typ:v,titel:'Übung',aufgaben:[]}:{typ:v,titel:'',text:'',url:''});render()},
+  pfDel:v=>{syncPf();st.editPf.schritte.splice(+v,1);render()},
+  pfMv:(v,el)=>{syncPf();const a=st.editPf.schritte,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  pfPick:(v,el)=>{const s=st.editPf.schritte[+v];const id=el.dataset.t;s.aufgaben=s.aufgaben||[];const k=s.aufgaben.indexOf(id);k<0?s.aufgaben.push(id):s.aufgaben.splice(k,1);const c=$(`#pf-${v}-cnt`);if(c)c.textContent=s.aufgaben.length+' Aufgaben ausgewählt'},
+  savePf:async()=>{syncPf();const pf=st.editPf;if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
+    const o={id:pf.id,titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{})}),erstellt:pf.erstellt||Date.now()};
+    try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
+  testPf:async v=>{const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
+  openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
+  closePf:()=>{st.curPf=null;render()},
+  pfGo:v=>{st.curS=+v;st.pfFb={};render();window.scrollTo({top:0,behavior:'smooth'})},
+  pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
+  pfHint:v=>{st.pfHint[v]=1;render()},
+  pfShowL:v=>{st.pfShow[v]=1;render()},
+  pfCheck:v=>{const pf=curPfad();const s=pf.schritte[st.curS];const t=taskById(s.aufgaben[+v]);const key='pf'+v;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const rec=pfRec(pf.id);const r=rec.tasks[t.id]||(rec.tasks[t.id]={v:0});
+    let res,ans;if(t.typ==='mc'){res=mcCheck(t,key);if(res.code==='format'){toast(res.msg);return}}else{ans=$('#ans-'+key).value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,0.02)}
+    if(res.code!=='format'&&res.code!=='einheit-unbekannt'){r.v++;if(res.ok)r.ok=true;else r.f=[...(r.f||[]),res.code]}
+    st.pfFb[t.id]=res;const all=s.aufgaben.map(taskById).filter(Boolean);if(all.length&&all.every(x=>rec.tasks[x.id]?.ok))rec.done[st.curS]=true;saveStudent();render();if(!res.ok&&ans&&$('#ans-'+key))$('#ans-'+key).value=ans},
+  newTest:()=>{st.test=newTest();st.testG='A';render()},
+  editTest:v=>{st.test=JSON.parse(JSON.stringify(st.tests.find(x=>x.id===v)));st.testG='A';render()},
+  closeTest:()=>{st.test=null;render()},
+  tePick:v=>{syncTest();const a=st.test.aufg;const i=a.findIndex(x=>x.id===v);i<0?a.push({id:v,pkt:defPkt(taskById(v))}):a.splice(i,1);render()},
+  teMv:(v,el)=>{syncTest();const a=st.test.aufg,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  teRand:()=>{syncTest();const x=st.test;const mod=klasseById(x.klasse)?.modul||1;const pool=shuffle(allTasks().filter(t=>(st.allMod||t.m===mod)&&(!st.testTh||t.th===st.testTh)&&!x.aufg.some(a=>a.id===t.id)),Math.random);pool.slice(0,st.testN).forEach(t=>x.aufg.push({id:t.id,pkt:defPkt(t)}));if(!pool.length)toast('Keine weiteren Aufgaben zu diesem Thema.');render()},
+  teSeed:()=>{syncTest();st.test.seed=uid();render()},
+  teG:v=>{syncTest();st.testG=v;render()},
+  saveTest:async()=>{syncTest();const x=st.test;const o={id:x.id,titel:x.titel.trim()||'Test',klasse:x.klasse,datum:x.datum,dauer:x.dauer,gruppen:x.gruppen,aufg:x.aufg,noten:x.noten,seed:x.seed,erstellt:x.erstellt||Date.now()};try{await dset('tests/'+o.id,o);const i=st.tests.findIndex(y=>y.id===o.id);i<0?st.tests.unshift(o):st.tests[i]=o;st.test={...o};toast('Test gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delTest:async v=>{try{await ddel('tests/'+v);st.tests=st.tests.filter(x=>x.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  docxTest:async()=>{syncTest();const x=st.test;try{const dl=await window.claude?.use?.('downloads');if(!dl){toast('Download ist nicht verfügbar.');return}const blob=await testDocx(x);const name=(x.titel||'Test').replace(/[\\/:*?"<>|]+/g,'-')+(x.gruppen>1?' (Gruppen '+GR.slice(0,x.gruppen).split('').join(', ')+')':'')+'.docx';await dl.save({filename:name,data:blob});toast('Word-Datei gespeichert.')}catch(e){if(e?.code==='declined')return;toast('Word-Datei konnte nicht erstellt werden: '+(e?.message||e?.code||e))}}
+});
+
+
+/* ---------- Diagnose ---------- */
+const APP_URL=new URL('./',location.href).href;
+const joinUrl=k=>APP_URL+'#beitritt-'+k.code;
+const realAbg=()=>st.abgaben.filter(a=>st.showTest||!a.test);
+function lernstand(doc,TH){
+  const per={};TH.forEach(th=>per[th]={ok:0,n:0});
+  const add=(tid,r)=>{const t=taskById(tid);if(!t||!r?.v)return;const q=per[t.th];if(!q)return;q.n++;if(r.ok)q.ok+=r.v===1?1:0.75};
+  Object.values(doc.pakete||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
+  Object.values(doc.pfade||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
+  const out={};for(const th in per)out[th]=per[th].n?{pct:Math.round(100*per[th].ok/per[th].n),n:per[th].n}:null;return out;
+}
+const lvl=p=>p==null?'open':p>=80?'ok1':p>=50?'try':'bad';
+const lvlText=p=>p==null?'noch keine Daten':p>=80?'sicher':p>=50?'teilweise':'Förderbedarf';
+function diagnose(){
+  if(!st.klassen.length)return'<div class="empty">Noch keine Klassen.</div>';
+  const k=klasseById(st.diagK)||st.klassen[0];const mod=k.modul;const TH=kursThemen(k.id);
+  const subs=realAbg().filter(a=>a.klasse===k.id).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const rows=subs.map(a=>({a,ls:lernstand(a,TH)}));
+  const avg=TH.map(th=>{const v=rows.map(r=>r.ls[th]?.pct).filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null});
+  let h=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Diagnose</h2><span class="sp"></span><select id="diagK" aria-label="Klasse" style="width:auto">${klOpts(k.id)}</select></div>
+  <p class="mut" style="margin-top:0">Lernstand pro Person und Kapitel aus allen Paketen, Lernpfaden und Übungen. Richtig beim ersten Versuch zählt voll, nach mehreren Versuchen drei Viertel.</p>
+  <div class="row small" style="margin-bottom:14px"><span class="chip" style="background:var(--ok);color:#fff;border:0">ab 80 % sicher</span><span class="chip" style="background:var(--warnl);color:var(--warn);border:0">50–79 % teilweise</span><span class="chip" style="background:var(--bad);color:#fff;border:0">unter 50 % Förderbedarf</span><span class="chip">– noch keine Daten</span>
+  <label class="inl" style="margin:0 0 0 auto"><input type="checkbox" id="showTest" ${st.showTest?'checked':''}> Testschüler:innen einbeziehen</label></div>`;
+  if(!subs.length)return h+`<div class="empty">Aus „${esc(k.name)}“ hat noch niemand Aufgaben bearbeitet.</div>`;
+  h+=`<div class="scroll"><table class="ev diag"><thead><tr><th>Name</th>${TH.map(th=>`<th>${esc(th)}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(({a,ls})=>`<tr><td>${esc(a.name||'ohne Namen')}${a.test?' <span class="chip">Test</span>':''}</td>${TH.map(th=>{const v=ls[th];return`<td class="c ${lvl(v?.pct)}" title="${esc(th)}: ${v?v.pct+' % aus '+v.n+' Aufgaben':'noch keine Daten'}">${v?v.pct:'–'}</td>`}).join('')}</tr>`).join('')}
+  </tbody><tfoot><tr><td><b>Klassenschnitt</b></td>${avg.map(v=>`<td class="c ${lvl(v)}">${v??'–'}</td>`).join('')}</tr>
+  <tr><td class="small mut">Fördern</td>${TH.map((th,i)=>`<td>${avg[i]!=null&&avg[i]<80?`<button class="link" data-act="foerder" data-v="${esc(th)}" title="Übungspaket zu ${esc(th)} anlegen">Üben</button>`:''}</td>`).join('')}</tr></tfoot></table></div>`;
+  const weak=TH.map((th,i)=>[th,avg[i],rows.filter(r=>r.ls[th]&&r.ls[th].pct<50).length]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  if(weak.length)h+=`<h3 style="margin-top:24px">Wo die Klasse Förderung braucht</h3>${weak.map(([th,v,n])=>`<div class="pct"><div><b>${esc(th)}</b><div class="small mut">${n} ${n===1?'Person':'Personen'} mit Förderbedarf</div></div><div class="bar"><i style="width:${v}%"></i></div><b>${v} %</b></div>`).join('')}
+  <p class="small mut">„Üben“ legt ein Übungspaket mit allen Aufgaben dieses Kapitels für die Klasse an, das du vor dem Speichern noch anpassen kannst. Die Schüler:innen sehen ihren eigenen Lernstand und können schwache Kapitel selbst üben.</p>`;
+  return h;
+}
+function myLernstand(){
+  const k=klasseById(st.stud.klasse);if(!k)return'';const TH=kursThemen(k.id);const ls=lernstand(st.sdoc,TH);
+  return`<h3 style="margin:0 0 6px">Dein Lernstand</h3><p class="small mut" style="margin:0 0 12px">„Üben“ gibt dir neue Aufgaben mit eigenen Zahlen zu einem Kapitel, so oft du willst.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th];const has=allTasks().some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${v?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${v?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v?.pct)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${v&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
+}
+
+/* ---------- Klassenbeitritt / QR ---------- */
+let qrP=null;
+function loadQR(){if(window.qrcode)return Promise.resolve(window.qrcode);return qrP||(qrP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/qrcode.js';s.onload=()=>res(window.qrcode);s.onerror=()=>{qrP=null;rej(new Error('QR-Bibliothek nicht ladbar'))};document.head.append(s)}))}
+async function drawQR(){for(const el of document.querySelectorAll('[data-qr]')){try{const q=(await loadQR())(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){el.textContent='QR-Code konnte nicht geladen werden.'}}}
+function klassenView(){
+  return`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Klassen</h2><span class="sp"></span><button data-act="testMode">Als Testschüler:in ansehen</button></div>
+  <p class="mut" style="margin-top:0">Schüler:innen treten über den Link, den QR-Code oder den Code bei und sehen dann alle Pakete und Lernpfade dieser Klasse.</p>
+  ${st.qr&&klasseById(st.qr)?(()=>{const k=klasseById(st.qr);return`<div class="beamer"><div class="qr" data-qr="${esc(joinUrl(k))}"></div><div><p style="margin:0;font-size:20px">${esc(k.name)}</p><p style="margin:6px 0 4px">Code</p><div class="code" style="font-size:44px">${esc(k.code)}</div><p class="small" style="word-break:break-all;margin-top:14px">${esc(joinUrl(k))}</p><button data-act="qr" data-v="">Schließen</button></div></div>`})():''}
+  <div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 6px">Modul ${k.modul}</p><div class="code">${esc(k.code)}</div>
+   <div class="row" style="margin-top:12px"><button data-act="copyJoin" data-v="${esc(k.id)}">Link kopieren</button><button data-act="qr" data-v="${esc(k.id)}">QR-Code</button>${delBtn(k.id,'K')}</div></div>`).join('')}
+  <div class="card"><h3>Neue Klasse</h3><label>Name<input id="kName" placeholder="z. B. Modul 1 – Herbst"></label><label>Modul<select id="kMod"><option value="1">Modul 1</option><option value="2">Modul 2</option></select></label><button class="pri" data-act="addK">Anlegen</button></div></div>
+  <hr><h3>Testdaten</h3><p class="small mut" style="margin-top:0">Was du als Testschüler:in löst, ist markiert und zählt in Auswertung und Diagnose nicht mit.</p>${st.abgaben.some(a=>a.test)?(st.delAsk==='test'?`<button class="dng" data-act="delTestData">Testdaten wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button data-act="delAsk" data-v="test">Testdaten löschen</button>`):'<p class="small mut">Keine Testdaten vorhanden.</p>'}`;
+}
+
+Object.assign(H,{
+  foerder:v=>{const k=klasseById(st.diagK)||st.klassen[0];const ids=allTasks().filter(t=>t.th===v).map(t=>t.id);st.editP={id:uid(),neu:true,titel:'Förderung: '+v,klasse:k.id,frist:'',tol:2,versuche:0,aufgaben:ids};st.ltab='pakete';render();window.scrollTo({top:0})},
+  ueben:v=>{const k=klasseById(st.stud.klasse);const pool=allTasks().filter(t=>t.th===v);const solved=id=>Object.values(st.sdoc.pakete||{}).some(p=>p.tasks?.[id]?.ok)||Object.values(st.sdoc.pfade||{}).some(p=>p.tasks?.[id]?.ok);
+    const pick=[...shuffle(pool.filter(t=>!solved(t.id)),Math.random),...shuffle(pool.filter(t=>solved(t.id)),Math.random)].slice(0,4).map(t=>t.id);
+    const id='ueben-'+uid();st.virt={id,titel:'Üben: '+v,klasse:k.id,schritte:[{typ:'aufgaben',titel:'Übung '+v,aufgaben:pick}]};const r=pfRec(id);r.aufg=pick;r.titel=st.virt.titel;st.curPf=id;st.curS=0;st.pfFb={};saveStudent();render()},
+  testMode:async()=>{const k=st.klassen[0];if(!k)return;await openStudent('Testschüler:in',k.id,true);st.role='schueler';st.curP=null;st.curPf=null;render()},
+  backTeacher:async()=>{st.role='lehrer';await loadTeacher();render()},
+  copyJoin:async v=>{const k=klasseById(v);try{await navigator.clipboard.writeText(joinUrl(k));toast('Beitrittslink kopiert.')}catch(e){toast(joinUrl(k))}},
+  qr:v=>{st.qr=v||null;render();if(v)drawQR()},
+  delTestData:async()=>{const t=st.abgaben.filter(a=>a.test);let n=0;for(const a of t){try{await ddel('abgaben/'+a.key);n++}catch(e){}}st.delAsk=null;await loadTeacher();toast(n+' Testdatensätze gelöscht.');render()}
+});
+
+function curPfad(){let pf=st.pfade.find(x=>x.id===st.curPf);if(pf)return pf;if(st.virt?.id===st.curPf)return st.virt;const r=st.sdoc?.pfade?.[st.curPf];if(r?.aufg){st.virt={id:st.curPf,titel:r.titel||'Üben',klasse:st.stud.klasse,schritte:[{typ:'aufgaben',titel:r.titel||'Übung',aufgaben:r.aufg}]};return st.virt}return null}
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(m){st.joinCode=m[1].toUpperCase();st.role='schueler';st.stud=null;st.curP=null;st.curPf=null;render()}});
+
+/* ---------- Kurszuordnung ---------- */
+const pickThemen=mod=>st.allMod?[...THEMEN[mod],...THEMEN[mod===1?2:1]]:THEMEN[mod];
+const allModBox=()=>`<label class="inl small" style="margin:0 0 8px"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen Modulen zeigen</label>`;
+function kursThemen(kid){
+  const k=klasseById(kid);const mod=k?.modul||1;const extra=new Set();
+  const addId=id=>{const t=taskById(id);if(t&&!THEMEN[mod].includes(t.th))extra.add(t.th)};
+  st.pakete.filter(p=>p.klasse===kid).forEach(p=>p.aufgaben.forEach(addId));
+  st.pfade.filter(p=>p.klasse===kid).forEach(p=>p.schritte.forEach(s=>(s.aufgaben||[]).forEach(addId)));
+  return[...THEMEN[mod],...THEMEN[mod===1?2:1].filter(th=>extra.has(th))];
+}
+
+/* ---------- KI-Aufgaben ---------- */
+const KI_EX=JSON.stringify((({ti,text,vars,f,u,hint,lsg,err})=>({ti,text,vars,f,u,hint,lsg,err}))(BANK.find(t=>t.id==='b-bremsweg')));
+function kiPrompt(k){
+  const art=k.art==='mc'?'nur Auswahlaufgaben (Multiple Choice)':k.art==='calc'?'nur Rechenaufgaben':'überwiegend Rechenaufgaben, höchstens eine Auswahlaufgabe';
+  return`Du erstellst Übungsaufgaben für Physik am Abendgymnasium Linz (Erwachsene, die neben dem Beruf die AHS-Matura im zweiten Bildungsweg machen). Sprache: Deutsch (Österreich), Anrede „du“, kurze klare Sätze, Alltags- und Berufsbezug.
+Erzeuge genau ${k.n} Aufgabe(n) zum Thema „${k.th}“ (Physik Modul ${k.m}). Art: ${art}. Schwierigkeit: ${k.schw}.
+${k.stich?'Wünsche der Lehrkraft: '+k.stich:''}
+${k.txt?'Material der Lehrkraft (Text):\n'+k.txt.slice(0,12000):''}
+${k.imgN?'Die beigefügten Bilder zeigen Material der Lehrkraft (z. B. ein Arbeitsblatt). Nutze sie als Vorlage: übernimm Aufgabenideen und Größen, formuliere aber selbst und mache Zahlenwerte zu Zufallswerten.':''}
+
+Antworte NUR mit JSON in der Form {"aufgaben":[ ... ]}.
+Rechenaufgabe: {"ti": kurzer Titel, "text": Aufgabentext mit Platzhaltern {name} für Zufallswerte (die Einheit steht im Text direkt dahinter, z. B. "{v} km/h"), "vars": {"name":[min,max,schritt]}, "f": Formel für das Ergebnis in SI-Einheiten, "u": SI-Einheit des Ergebnisses, "ziel": nur falls eine bestimmte Einheit verlangt ist, "anz": optional bequemere Anzeigeeinheit für den Lösungsweg (z. B. "kJ"), "hint": Hinweis, der die Lösung nicht verrät, "lsg": Lösungsweg mit {name} und {=Ausdruck}, das Ergebnis als {=ERG} (in Anzeigeeinheit), "err": [[Formel eines typischen Fehlers (Ergebnis in SI), kurze Rückmeldung dazu], ...] mit 1 bis 3 typischen Fehlern, "bed": optional Bedingung an die Werte, z. B. "V2<V1"}
+Auswahlaufgabe: {"typ":"mc", "ti", "text", "opts": [die richtige Antwort ZUERST, dann 3 plausible falsche], "hint", "lsg": Erklärung}
+Regeln für Formeln: nur Zahlen (Dezimalpunkt), Variablennamen aus ASCII-Buchstaben/Ziffern (nicht g, G, kC, hP, eC, cL, cW, pi), Operatoren + - * / ^ und Klammern, Funktionen sqrt, sin, cos, tan (Bogenmaß), sind, cosd, tand (Grad), asin, acos, atan (liefern Bogenmaß), abs, exp, ln, log, min, max, Konstanten g=9.81, G=6.674e-11, kC=8.99e9, hP=6.626e-34, eC=1.602e-19, cL=2.998e8, cW=4190, pi. Rechne Vorsilben in der Formel um, z. B. km/h → v/3.6, cm → x/100, g → m/1000.
+Einheiten-Schreibweise: m, s, kg, g, t, N, J, W, Pa, Hz, V, A, Ω, C, T, K, eV, Wh, L, bar, h, min, a, °, mit Vorsilben T G M k h d c m u n p; Kombinationen wie m/s, km/h, m/s^2, N*m, kg/m^3, J/(kg*K). Für Winkel: "u":"°" (die Formel liefert Bogenmaß).
+Wähle Wertebereiche so, dass realistische Ergebnisse entstehen. Prüfe jede Formel und jede Einheit sorgfältig.
+Beispiel einer Rechenaufgabe: ${KI_EX}`;
+}
+function kiCheck(t){
+  const v=validateTask(t);
+  if(t.typ!=='mc'){for(let k=0;k<25;k++){const I=inst(v,'chk'+k);if(!isFinite(I.V))throw new Error('Bei manchen Zufallswerten kommt kein gültiges Ergebnis heraus.')}}
+  return v;
+}
+function kiView(){
+  const k=st.ki;const mods=[1,2];
+  return`<div class="row" style="margin-bottom:6px"><button class="link" data-act="kiClose">← Aufgabenbank</button><h2 style="margin:0">Aufgaben mit KI erstellen</h2></div>
+  <p class="mut" style="margin-top:0">Gib Stichworte ein oder lade ein Foto deines Arbeitsblatts hoch. Die KI schlägt Aufgaben im Format der App vor. Die App prüft Formeln und Einheiten, du entscheidest, was in den Pool kommt.</p>
+  <div class="two"><div class="card">
+   <div class="f3"><label>Modul<select id="kiM">${mods.map(m=>`<option value="${m}" ${k.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label><label>Thema<select id="kiTh">${THEMEN[k.m].map(th=>`<option ${th===k.th?'selected':''}>${esc(th)}</option>`).join('')}</select></label></div>
+   <label>Stichworte<textarea id="kiStich" placeholder="z. B. Bremsweg LKW auf nasser Fahrbahn, mit Reaktionszeit, Alltag Berufsverkehr">${esc(k.stich)}</textarea></label>
+   <label>Foto oder Datei (optional)<input id="kiFiles" type="file" accept="image/*,.txt,.md,.csv" multiple><span class="small mut">Fotos/Screenshots von Arbeitsblättern oder Textdateien. ${k.files.length?esc(k.files.map(f=>f.name).join(', ')):''}</span></label>
+   <div class="f3"><label>Anzahl<select id="kiN">${[1,2,3,4].map(n=>`<option ${k.n===n?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Art<select id="kiArt"><option value="mix" ${k.art==='mix'?'selected':''}>gemischt</option><option value="calc" ${k.art==='calc'?'selected':''}>Rechnung</option><option value="mc" ${k.art==='mc'?'selected':''}>Auswahl</option></select></label>
+   <label>Schwierigkeit<select id="kiSchw">${['leicht','mittel','anspruchsvoll'].map(x=>`<option ${k.schw===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <button class="pri" data-act="kiGen" ${k.busy?'disabled':''}>${k.busy?'KI arbeitet …':'Vorschläge erzeugen'}</button>
+   ${k.err?`<div class="fb bad">${esc(k.err)}</div>`:''}
+   <p class="small mut" style="margin-bottom:0">Im Prototyp läuft die KI über dein Claude-Konto. Beim ersten Mal fragt Claude um Erlaubnis.</p>
+  </div>
+  <div>${k.props.length?k.props.map((p,i)=>kiCard(p,i)).join(''):`<div class="empty">${k.busy?'Die Vorschläge kommen gleich …':'Hier erscheinen die Vorschläge.'}</div>`}</div></div>`;
+}
+function kiCard(p,i){
+  if(p.taken)return`<div class="card" style="margin-bottom:12px"><b>${esc(p.t.ti)}</b><p class="small" style="margin:6px 0 0;color:var(--ok)">In den Pool übernommen (${esc(p.t.th)}).</p></div>`;
+  const t=p.t;let body='';
+  if(p.ok){const I=inst(p.ok,'ki-vorschau');body=`<div class="task" style="font-size:17px">${tpl(t.text,I.vals,{})}</div>`+(t.typ==='mc'?`<ol type="a" class="small">${t.opts.map((o,j)=>`<li>${esc(o)}${j===0?' <b>(richtig)</b>':''}</li>`).join('')}</ol>`:'')+lsgHTML(p.ok,I)+(t.err?.length?`<details class="small"><summary>Typische Fehler (${t.err.length})</summary><ul>${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul></details>`:'')+(t.typ!=='mc'?`<p class="small mut">Beispielwerte; jede Person bekommt eigene Zahlen.</p>`:'')}
+  else body=`<div class="task" style="font-size:16px">${esc(t.text||'')}</div><div class="fb bad"><b>Nicht übernehmbar</b>${esc(p.err)}</div>`;
+  return`<div class="card" style="margin-bottom:12px"><div class="row small mut"><span class="chip">KI-Vorschlag</span><span class="chip">${esc(t.th)}</span>${p.ok&&t.typ!=='mc'?'<span class="chip" style="color:var(--ok)">Formel und Einheit geprüft</span>':''}</div><h3 style="margin-top:10px">${esc(t.ti||'Ohne Titel')}</h3>${body}
+  <div class="row" style="margin-top:12px">${p.ok?`<button class="pri" data-act="kiTake" data-v="${i}">In den Pool übernehmen</button>`:''}<button data-act="kiEdit" data-v="${i}">Bearbeiten</button><button class="link dng" data-act="kiDrop" data-v="${i}">Verwerfen</button></div></div>`;
+}
+async function kiGenerate(){
+  const k=st.ki;k.err='';
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).';render();return}
+  k.busy=true;render();
+  try{
+    const imgs=k.files.filter(f=>f.type.startsWith('image/'));let txt='';
+    for(const f of k.files.filter(f=>!f.type.startsWith('image/')))txt+=(await f.text())+'\n';
+    let lim={};try{lim=await sample.limits()}catch(e){}
+    const useImg=imgs.length&&lim.images;
+    const res=await sample.json(kiPrompt({...k,txt,imgN:useImg?imgs.length:0}),{modelTier:'default',...(useImg?{images:imgs}:{})});
+    const arr=Array.isArray(res)?res:(res?.aufgaben||[]);
+    if(!arr.length)throw new Error('Die KI hat keine Aufgaben geliefert. Versuch es mit anderen Stichworten.');
+    k.props=arr.slice(0,6).map(raw=>{const t={...raw,id:'ki-'+uid(),m:k.m,th:k.th,ki:true};if(t.typ!=='mc')delete t.typ;
+      try{if(t.vars&&typeof t.vars==='object'){for(const n in t.vars){const v=t.vars[n];if(!Array.isArray(v)||v.length<2)throw new Error('Variable „'+n+'“ hat keinen Wertebereich.');t.vars[n]=[+v[0],+v[1],+(v[2]||1)]}}
+        if(t.err&&!Array.isArray(t.err))t.err=[];
+        return{t,ok:kiCheck(t)}}catch(e){return{t,err:e.message||String(e)}}});
+    if(imgs.length&&!useImg)k.err='Bilder werden in dieser Ansicht nicht unterstützt; die Vorschläge beruhen nur auf den Stichworten.';
+  }catch(e){k.err=e?.code==='not_granted'?'Die KI-Nutzung wurde nicht erlaubt.':e?.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in einer Minute noch einmal.':'Fehler bei der KI: '+(e?.message||e)}
+  k.busy=false;render();
+}
+function syncKi(){const k=st.ki;if(!k||!$('#kiStich'))return;k.m=+$('#kiM').value;k.th=$('#kiTh').value;k.stich=$('#kiStich').value;k.n=+$('#kiN').value;k.art=$('#kiArt').value;k.schw=$('#kiSchw').value}
+Object.assign(H,{
+  kiOpen:()=>{st.kiShow=true;st.ki=st.ki||{m:st.bm,th:st.bth||THEMEN[st.bm][0],stich:'',n:2,art:'mix',schw:'mittel',files:[],props:[],busy:false,err:''};st.ki.err='';render()},
+  kiClose:()=>{syncKi();st.ki.open=false;st.kiShow=false;render()},
+  kiGen:()=>{syncKi();kiGenerate()},
+  kiTake:async v=>{const p=st.ki.props[+v];const o=JSON.parse(JSON.stringify(p.ok));delete o._p;delete o._u;delete o._du;delete o._disp;try{await dset('aufgaben/'+o.id,o);st.eigene.push({...o,eigen:true});p.taken=true;toast('Aufgabe in den Pool übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  kiEdit:v=>{syncKi();const p=st.ki.props[+v];const t=JSON.parse(JSON.stringify(p.t));t.neu=true;st.editT=t;st.editErr=p.err||'';st.ki.props.splice(+v,1);st.kiShow=false;render()},
+  kiDrop:v=>{st.ki.props.splice(+v,1);render()}
+});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=H[b.dataset.act];if(!f)return;if(b.tagName==='LABEL')return;f(b.dataset.v,b)});
+document.addEventListener('change',e=>{const id=e.target.id;
+  if(id==='bth'){st.bth=e.target.value;st.sel=null;render()}
+  if(id==='ausSel'){st.aus=e.target.value;render()}
+  if(id==='pKlasse'){syncP();render()}
+  if(id==='pfKlasse'){syncPf();render()}
+  if(id==='allMod'){syncP();syncPf();syncTest();st.allMod=e.target.checked;render()}
+  if(id==='kiM'){syncKi();st.ki.th=THEMEN[st.ki.m][0];render()}
+  if(id==='kiFiles'){syncKi();st.ki.files=[...e.target.files];render()}
+  if(id==='diagK'){st.diagK=e.target.value;render()}
+  if(id==='showTest'){st.showTest=e.target.checked;render()}
+  if(id==='teKlasse'||id==='teGruppen'){syncTest();render()}
+  if(id==='teL'){st.testL=e.target.checked;syncTest();render()}
+  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=THEMEN[o.m][0];st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=$('#tTyp').value==='mc'?'mc':undefined;st.editT=o}render()}
+});
+document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
+// Simulation auf Aufgabenwerte setzen
+function presetSim(){if(st.role!=='schueler'||!st.curP)return;const t=curTask();if(!t?.sim)return;const p=st.pakete.find(x=>x.id===st.curP);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);for(const k of ['v','a','h'])st.sim[k]=+ev(t.sim[k],I.vals)}
+
+/* ---------- Start ---------- */
+async function start(){
+  try{
+    const c=window.claude;
+    if(c?.use){
+      const db=await Promise.race([c.use('db'),new Promise(r=>setTimeout(()=>r(null),9000))]);
+      if(db){S.db=db;S.mode='db';const u=await c.use('user');S.user=u;S.uid=u?await u.id():null;let can=null;try{can=u?await u.canEdit():null}catch(e){}if(can==null){try{can=u?await u.isOwner():false}catch(e){can=false}}S.canTeach=!!can}
+    }
+  }catch(e){S.db=null;S.mode='lokal'}
+  if(S.mode==='lokal'&&!LS.getItem('phys:config/klassen')){LS.setItem('phys:config/klassen',JSON.stringify({list:DEF_KL}));for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))}
+  const LZ=window.LUMO_SITZUNG;S.canTeach=!!LZ.lehrkraft;S.lumoKey='lumo-'+LZ.email.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  st.role=S.canTeach?'lehrer':'schueler';
+  const jm=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(jm){st.joinCode=jm[1].toUpperCase();st.role='schueler';}
+  try{S.canTeach?await loadTeacher():await loadPublic()}catch(e){toast('Daten konnten nicht geladen werden.');st.klassen=DEF_KL}
+  if(!S.canTeach||new URLSearchParams(location.search).get('ansicht')==='studierende'){const kc=(new URLSearchParams(location.search).get('kurs')||(LZ.kurse||[])[0]||'').toUpperCase();const kk=st.klassen.find(x=>x.code.toUpperCase()===kc)||st.klassen.find(x=>(LZ.kurse||[]).includes(x.code));if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id)}}
+  if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');const jk=st.joinCode&&st.klassen.find(x=>x.code.toUpperCase()===st.joinCode);if(l&&klasseById(l.klasse)&&(!jk||jk.id===l.klasse))await openStudent(l.name,l.klasse)}catch(e){}}
+  render();
+}
+H.openP=v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();presetSim();render()};
+H.goT=v=>{st.curT=+v;st.askSubmit=false;presetSim();render();window.scrollTo({top:0,behavior:'smooth'})};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({role:st.role,ltab:st.ltab,bm:st.bm,bth:st.bth,sel:st.sel,aus:st.aus,curP:st.curP,curT:st.curT,stud:st.stud?{name:st.stud.name,klasse:st.stud.klasse}:null}));
+async function boot(d){d=d||{};await start();Object.assign(st,{ltab:d.ltab||st.ltab,bm:d.bm||st.bm,bth:d.bth||'',sel:d.sel||null,aus:d.aus||null});if(d.role&&(d.role!=='lehrer'||S.canTeach))st.role=d.role;if(d.stud&&klasseById(d.stud.klasse)){await openStudent(d.stud.name,d.stud.klasse);if(d.curP&&st.pakete.some(p=>p.id===d.curP)){st.curP=d.curP;st.curT=d.curT||0;ensureRec()}}render()}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
