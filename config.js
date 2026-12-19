@@ -23,6 +23,15 @@ window.LUMO_CONFIG = {
 
   kurse: {
     "PH1-ABEND": { fach: "Physik", name: "Physik 1", info: "Modul 1: Mechanik, Wärme, Schwingungen, Wellen" },
-    "PH2-ABEND": { fach: "Physik", name: "Physik 2", info: "Modul 2: Elektrizität, Optik, Atom- und Astrophysik" }
+    "PH2-ABEND": { fach: "Physik", name: "Physik 2", info: "Modul 2: Elektrizität, Optik, Atom- und Astrophysik" },
+    "MA1-ABEND": { fach: "Mathematik", name: "Mathematik", info: "" },
+    "GEO1-ABEND": { fach: "Geographie", name: "Geographie", info: "" }
+  },
+
+  // Fächer in der Reihenfolge der Anzeige; modul = Seite mit den Werkzeugen (leer = noch keine Inhalte)
+  faecher: {
+    "Physik": { modul: "physik.html", beschreibung: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose." },
+    "Mathematik": { modul: "", beschreibung: "Aufgaben und Lernpfade für Mathematik kommen als Nächstes." },
+    "Geographie": { modul: "", beschreibung: "Aufgaben und Lernpfade für Geographie kommen als Nächstes." }
   }
 };

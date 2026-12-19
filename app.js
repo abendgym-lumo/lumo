@@ -87,7 +87,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var PHYS = "physik.html?v=202612192300";   // Version gegen den Seiten-Cache
+  var PHYS = "physik.html?v=202612200030";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false, letzteMeldung = null;
 
@@ -245,7 +245,7 @@
       liste.appendChild(h("li", null,
         h("div", null, h("div", { class: "fach", text: k.fach }), h("b", { text: k.name }), h("div", { class: "muted", style: "font-size:.85rem", text: k.info })),
         h("div", { class: "row" },
-          k.fach === "Physik" ? h("a", { class: "btn", href: PHYS + "&kurs=" + encodeURIComponent(code), text: "Üben →" }) : null,
+          k.fach === "Physik" ? h("a", { class: "btn", href: PHYS + "&kurs=" + encodeURIComponent(code), text: "Üben →" }) : h("span", { class: "muted", style: "font-size:.85rem", text: "Inhalte folgen" }),
           h("button", { class: "sec", text: "Verlassen", on: { click: async function (e) { e.target.disabled = true; await verlassen(code); hauptSeite(null); } } }))));
     });
 
@@ -285,9 +285,12 @@
       h("div", { class: "card" }, h("h2", { text: "Hallo " + vorname + "! (Lehrkraft)" }),
         h("p", { class: "muted", text: "Hier verwalten Sie Ihre Kurse. Zeigen Sie den QR-Code am Beamer, damit Studierende beitreten." }), liste),
       h("div", { class: "card" }, h("h2", { text: "Physik" }),
-        h("p", { class: "muted", text: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose." }),
+        h("p", { class: "muted", text: C.faecher.Physik.beschreibung }),
         h("div", { class: "row" }, h("a", { class: "btn", href: PHYS, text: "Physik-Werkzeuge öffnen →" }),
           h("a", { class: "btn sec", href: PHYS + "&ansicht=studierende&kurs=PH1-ABEND", text: "Als Studierende:r ausprobieren" }))),
+      ...Object.keys(C.faecher || {}).filter(function (f) { return f !== "Physik"; }).map(function (f) {
+        return h("div", { class: "card" }, h("h2", { text: f }), h("p", { class: "muted", text: C.faecher[f].beschreibung }));
+      }),
       mitgliederKarte(),
       h("div", { class: "card" }, h("h2", { text: "Technischer Test" }),
         h("ul", { class: "check" },

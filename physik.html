@@ -164,7 +164,8 @@ function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 /* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
 const isCh=t=>t?.typ==='mc'||t?.typ==='luecke';
-const typLabel=t=>(t.typ==='mc'?'Auswahl':t.typ==='luecke'?'Lückentext':'Rechnung')+(t.graph?' · Diagramm':'');
+const isOffen=t=>t?.typ==='offen';
+const typLabel=t=>(t.typ==='mc'?'Auswahl':t.typ==='luecke'?'Lückentext':t.typ==='offen'?'Offene Frage':'Rechnung')+(t.graph?' · Diagramm':'');
 const LKRE=/\{\{([^{}]+)\}\}/g;
 function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
 const LKSEL={};
@@ -410,6 +411,43 @@ const BANK=[
 {id:'as-sonne',typ:'mc',m:2,th:'Astrophysik',ti:'Energiequelle der Sonne',text:'Woher stammt die Energie der Sonne?',opts:['Kernfusion von Wasserstoff zu Helium im Kern','Verbrennung von Gasen','Kernspaltung von Uran','Reibung der Gasschichten'],fb:['','Eine chemische Verbrennung wäre nach wenigen tausend Jahren vorbei; die Sonne leuchtet seit 4,6 Milliarden Jahren.','Die Sonne besteht fast nur aus Wasserstoff und Helium; Uran spielt keine Rolle.','Reibung kann diese riesigen Energiemengen nicht liefern.'],hint:'E = m · c² bei sehr leichten Kernen.',lsg:'Im Sonnenkern verschmelzen bei rund 15 Millionen K Wasserstoffkerne zu Helium. Der Massendefekt wird nach E = m·c² als Energie frei.'},
 {id:'as-lichtjahr',typ:'luecke',m:2,th:'Astrophysik',ti:'Lichtjahr',text:'Ein Lichtjahr ist eine Einheit für {{eine Entfernung|eine Zeit|eine Geschwindigkeit}}. Sehen wir einen Stern, der 100 Lichtjahre entfernt ist, sehen wir Licht, das vor {{100 Jahren|einem Jahr|100 Sekunden}} ausgesandt wurde.',hint:'Ein Lichtjahr ist der Weg, den Licht in einem Jahr zurücklegt.',lsg:'Ein Lichtjahr ist eine Strecke (ca. 9,5 Billionen km). Ein Blick in die Ferne ist immer ein Blick in die Vergangenheit.'},
 {id:'as-farbe',typ:'mc',m:2,th:'Astrophysik',ti:'Sternfarben',text:'Ein Stern leuchtet bläulich-weiß, ein anderer rötlich. Was kann man daraus schließen?',opts:['Der bläuliche Stern hat die höhere Oberflächentemperatur.','Der rötliche Stern ist heißer.','Der bläuliche Stern ist näher bei uns.','Aus der Farbe kann man nichts schließen.'],fb:['','Anders als beim Wasserhahn: Rot ist bei Sternen die kühlste Farbe (etwa 3000 K), Blau die heißeste.','Die Farbe hängt von der Temperatur ab, nicht von der Entfernung.','Die Farbe verrät die Oberflächentemperatur, das ist eine der wichtigsten Informationen der Astronomie.'],hint:'Denk an glühendes Eisen: erst rot, dann gelb, dann weiß.',lsg:'Heißere Körper strahlen ihr Maximum bei kürzeren Wellenlängen ab (Wiensches Gesetz). Blaue Sterne haben 10 000 K und mehr, rote etwa 3000 K.'},
+/* ===== Testpool (nurTest): erscheinen nur im Testgenerator ===== */
+{id:'t-g-umrechnen',nurTest:true,m:1,th:'Grundlagen',ti:'Umrechnen (Test)',text:'Ein Zug fährt mit {v} km/h. Rechne in m/s um.',vars:{v:{w:[72,90,144,180]}},f:'v/3.6',u:'m/s',ziel:'m/s',hint:'',lsg:'v = {v} km/h : 3,6 = {=ERG} m/s',err:[['v*3.6','Mit 3,6 multipliziert statt dividiert.']]},
+{id:'t-g-offen',typ:'offen',nurTest:true,m:1,th:'Grundlagen',ti:'Masse und Gewicht (Test)',text:'Erkläre den Unterschied zwischen Masse und Gewichtskraft. Gib jeweils die Einheit an und beschreibe, was sich auf dem Mond ändert.',lsg:'Masse (kg): Menge an Stoff bzw. Trägheit, überall gleich. Gewichtskraft (N): Kraft, mit der ein Körper angezogen wird, F = m · g. Auf dem Mond ist g ≈ 1,6 m/s², die Gewichtskraft also etwa ein Sechstel, die Masse bleibt gleich.',pkt:3},
+{id:'t-b-vt',typ:'luecke',nurTest:true,m:1,th:'Bewegungen',ti:'Fahrtdiagramm (Test)',text:'Zwischen 0 s und 5 s {{beschleunigt|bremst|steht}} der Radfahrer. Zwischen 5 s und 15 s fährt er mit {{konstant 6 m/s|konstant 0 m/s|zunehmender Geschwindigkeit}}. Seine Beschleunigung am Anfang beträgt {{1,2 m/s²|6 m/s²|30 m/s²}}.',graph:{x:'t in s',y:'v in m/s',xmax:20,ymax:8,xstep:5,ystep:2,kurven:[{p:[[0,0],[5,6],[15,6],[20,0]]}]},lsg:'Steigende Linie = Beschleunigen; waagrecht bei 6 m/s = konstante Geschwindigkeit; a = 6 m/s : 5 s = 1,2 m/s².'},
+{id:'t-b-offen',typ:'offen',nurTest:true,m:1,th:'Bewegungen',ti:'Bremsweg bei doppelter Geschwindigkeit (Test)',text:'Ein Auto fährt einmal mit 50 km/h und einmal mit 100 km/h und bremst jeweils gleich stark. Wie verändert sich der Bremsweg? Begründe mit einer Formel.',lsg:'s = v² / (2a). Doppelte Geschwindigkeit ergibt den vierfachen Bremsweg, weil v quadriert wird.',pkt:2},
+{id:'t-k-newton',typ:'mc',nurTest:true,m:1,th:'Kräfte',ti:'Kräfte im Gleichgewicht (Test)',text:'Ein Auto fährt auf gerader Straße mit konstanter Geschwindigkeit. Was gilt für die Kräfte?',opts:['Die Summe aller Kräfte ist null.','Die Antriebskraft ist größer als die Reibung.','Es wirkt überhaupt keine Kraft.','Die Reibung ist größer als die Antriebskraft.'],lsg:'Konstante Geschwindigkeit bedeutet a = 0, also ist die resultierende Kraft null: Antrieb und Widerstände sind gleich groß.'},
+{id:'t-k-rechnen',nurTest:true,m:1,th:'Kräfte',ti:'Beschleunigung eines Wagens (Test)',text:'Ein Wagen mit {m} kg wird mit der resultierenden Kraft {F} N beschleunigt. Berechne die Beschleunigung.',vars:{m:{w:[4,5,8,10]},F:{w:[20,40]}},f:'F/m',u:'m/s^2',lsg:'a = F / m = {F} N / {m} kg = {=ERG} m/s²',err:[['m/F','Bruch umgedreht.']]},
+{id:'t-e-rechnen',nurTest:true,m:1,th:'Erhaltungsgrößen',ti:'Fallhöhe aus Geschwindigkeit (Test)',text:'Ein Ball trifft mit {v} m/s am Boden auf. Aus welcher Höhe wurde er fallen gelassen? (g = 10 m/s², ohne Luftwiderstand)',vars:{v:{w:[10,20,30]}},f:'v^2/(2*10)',u:'m',lsg:'m·g·h = ½·m·v², also h = v² / (2g) = ({v} m/s)² / 20 m/s² = {=ERG} m',err:[['v^2/10','Faktor 2 fehlt: h = v²/(2g).']]},
+{id:'t-e-offen',typ:'offen',nurTest:true,m:1,th:'Erhaltungsgrößen',ti:'Energieumwandlung (Test)',text:'Beschreibe die Energieumwandlungen bei einem Trampolinsprung vom höchsten Punkt bis zum tiefsten Punkt im Sprungtuch.',lsg:'Oben: Lageenergie. Beim Fallen: Lage- in Bewegungsenergie. Im Tuch: Bewegungsenergie in Spannenergie des Tuchs. Ein kleiner Teil wird durch Reibung zu Wärme.',pkt:3},
+{id:'t-d-hebel',nurTest:true,m:1,th:'Drehbewegungen',ti:'Wippe (Test)',text:'Ein Kind mit 30 kg sitzt 2 m vom Drehpunkt einer Wippe entfernt. Wie weit vom Drehpunkt muss sich ein Erwachsener mit {m} kg auf die andere Seite setzen, damit die Wippe im Gleichgewicht ist?',vars:{m:{w:[60,75,100,120]}},f:'30*2/m',u:'m',lsg:'F₁ · r₁ = F₂ · r₂ → r₂ = 30 kg · 2 m / {m} kg = {=ERG} m',err:[['m*2/30','Verhältnis umgedreht: der Schwerere sitzt näher am Drehpunkt.']]},
+{id:'t-d-mc',typ:'mc',nurTest:true,m:1,th:'Drehbewegungen',ti:'Drehimpuls (Test)',text:'Ein Turmspringer zieht im Sprung die Beine an (Hocke). Was passiert?',opts:['Er dreht sich schneller, weil der Drehimpuls erhalten bleibt.','Er dreht sich langsamer.','Er fällt schneller.','Er hört auf, sich zu drehen.'],lsg:'Das Trägheitsmoment wird kleiner, wegen L = I · ω = konstant wird ω größer.'},
+{id:'t-w-rechnen',nurTest:true,m:1,th:'Wärmelehre',ti:'Wärmemenge (Test)',text:'{m} kg Wasser werden um {dT} K erwärmt. Berechne die nötige Wärmemenge. (c = 4200 J/(kg·K))',vars:{m:{w:[1,2,5]},dT:{w:[10,20,50]}},f:'m*4200*dT',u:'J',anz:'kJ',lsg:'Q = m · c · ΔT = {m} kg · 4200 J/(kg·K) · {dT} K = {=ERG} kJ',err:[]},
+{id:'t-w-offen',typ:'offen',nurTest:true,m:1,th:'Wärmelehre',ti:'Seen frieren von oben zu (Test)',text:'Erkläre mit der Anomalie des Wassers, warum ein See im Winter von oben zufriert und Fische am Grund überleben können.',lsg:'Wasser hat bei 4 °C die größte Dichte und sinkt zum Grund. Kälteres Wasser (und Eis) ist leichter und bleibt oben. Die Eisschicht isoliert, am Grund bleibt etwa 4 °C warmes Wasser.',pkt:3},
+{id:'t-s-graph',nurTest:true,m:1,th:'Schwingungen',ti:'Periodendauer (Test)',text:'Das Diagramm zeigt die Schwingung einer Gitarrensaite (stark verlangsamt). Bestimme die Frequenz.',graph:{x:'t in s',y:'y in mm',xmax:2,ymin:-3,ymax:3,xstep:0.25,ystep:1,kurven:[{f:'2*sin(2*pi*x/0.5)'}]},f:'2',u:'Hz',lsg:'T = 0,5 s (eine volle Schwingung), f = 1 / T = 2 Hz.',err:[['0.5','Das ist die Periodendauer, nicht die Frequenz.']]},
+{id:'t-s-luecke',typ:'luecke',nurTest:true,m:1,th:'Schwingungen',ti:'Fadenpendel (Test)',text:'Verlängert man den Faden eines Pendels, wird die Schwingungsdauer {{größer|kleiner|gleich}}. Eine größere Masse am selben Faden ändert die Schwingungsdauer {{nicht|stark|ein wenig}}. Bei Resonanz wird ein System mit seiner {{Eigenfrequenz|doppelten Frequenz|Amplitude}} angeregt.',lsg:'T = 2π √(l/g): länger → größer, Masse egal. Resonanz bei Anregung mit der Eigenfrequenz.'},
+{id:'t-wl-rechnen',nurTest:true,m:1,th:'Wellen',ti:'Wellenlänge (Test)',text:'Eine Wasserwelle hat die Frequenz {f} Hz und breitet sich mit 2 m/s aus. Wie groß ist ihre Wellenlänge?',vars:{f:{w:[0.5,1,2,4]}},f:'2/f',u:'m',lsg:'λ = c / f = 2 m/s / {f} Hz = {=ERG} m',err:[['2*f','λ = c / f, nicht c · f.']]},
+{id:'t-wl-offen',typ:'offen',nurTest:true,m:1,th:'Wellen',ti:'Gewitter (Test)',text:'Bei einem Gewitter siehst du den Blitz und hörst den Donner 6 Sekunden später. Wie weit ist das Gewitter ungefähr entfernt? Erkläre, warum man so rechnen darf.',lsg:'Licht ist praktisch sofort da (300 000 km/s), Schall braucht etwa 340 m/s. s = 340 m/s · 6 s ≈ 2 km.',pkt:2},
+{id:'t-hm-mc',typ:'mc',nurTest:true,m:1,th:'Himmelsmechanik',ti:'Satellitenbahn (Test)',text:'Was hält einen Satelliten auf seiner Kreisbahn um die Erde?',opts:['Die Gravitationskraft der Erde wirkt als Zentripetalkraft.','Sein Antrieb läuft ständig.','Im All gibt es keine Schwerkraft, er schwebt einfach.','Die Fliehkraft hebt die Schwerkraft auf, deshalb wirkt keine Kraft.'],lsg:'Die Gravitation zieht den Satelliten ständig zur Erde. Sie zwingt ihn auf die Kreisbahn (Zentripetalkraft).'},
+{id:'t-hm-luecke',typ:'luecke',nurTest:true,m:1,th:'Himmelsmechanik',ti:'Gravitation (Test)',text:'Die Gravitationskraft wird größer, wenn die Massen {{größer|kleiner}} werden. Verdreifacht man den Abstand, sinkt die Kraft auf {{ein Neuntel|ein Drittel|die Hälfte}}. Je näher ein Planet an der Sonne ist, desto {{kürzer|länger}} ist seine Umlaufzeit.',lsg:'F = G · m₁ · m₂ / r²; dreifacher Abstand → 1/9; innere Planeten laufen schneller um.'},
+{id:'t-es-offen',typ:'offen',nurTest:true,m:2,th:'Elektrostatik',ti:'Influenz (Test)',text:'Ein negativ geladener Luftballon wird an eine Wand gehalten und bleibt kleben. Erkläre, warum, obwohl die Wand ungeladen ist.',lsg:'Die negativen Ladungen des Ballons drängen die Elektronen in der Wand zurück (Influenz bzw. Polarisation). Die Wandoberfläche wird dort leicht positiv, und positiv und negativ ziehen sich an.',pkt:2},
+{id:'t-es-mc',typ:'mc',nurTest:true,m:2,th:'Elektrostatik',ti:'Coulombkraft (Test)',text:'Die Ladung einer der beiden Kugeln wird verdoppelt, der Abstand bleibt gleich. Wie ändert sich die Kraft?',opts:['Sie verdoppelt sich.','Sie vervierfacht sich.','Sie halbiert sich.','Sie bleibt gleich.'],lsg:'F ~ Q₁ · Q₂: doppelte Ladung ergibt doppelte Kraft.'},
+{id:'t-st-rechnen',nurTest:true,m:2,th:'Stromkreis',ti:'Widerstand berechnen (Test)',text:'An einer Lampe liegen {U} V, es fließen {I} A. Berechne den Widerstand der Lampe.',vars:{U:{w:[6,12,24]},I:{w:[0.5,2,3]}},f:'U/I',u:'Ohm',lsg:'R = U / I = {U} V / {I} A = {=ERG} Ω',err:[['I/U','Bruch umgedreht.']]},
+{id:'t-st-offen',typ:'offen',nurTest:true,m:2,th:'Stromkreis',ti:'Reihen- und Parallelschaltung (Test)',text:'Zeichne eine Schaltung mit einer Batterie und zwei Lampen, die man einzeln ein- und ausschalten kann. Begründe, welche Schaltungsart du gewählt hast.',lsg:'Parallelschaltung mit je einem Schalter pro Lampe. Jede Lampe hat ihren eigenen Stromkreis und die volle Spannung.',pkt:3},
+{id:'t-ed-luecke',typ:'luecke',nurTest:true,m:2,th:'Elektrodynamik',ti:'Induktion (Test)',text:'Eine Spannung wird in einer Spule nur induziert, wenn sich das Magnetfeld in ihr {{ändert|nicht ändert}}. Bewegt man den Magneten schneller, wird die Spannung {{größer|kleiner|gleich groß}}. Ein Transformator funktioniert nur mit {{Wechselspannung|Gleichspannung}}.',lsg:'Induktion braucht eine Änderung des Magnetfelds; schnellere Änderung → größere Spannung; Trafo nur mit Wechselspannung.'},
+{id:'t-ed-trafo',nurTest:true,m:2,th:'Elektrodynamik',ti:'Ladegerät (Test)',text:'Ein Trafo macht aus 230 V eine Spannung von {U2} V. Die Primärspule hat 2300 Windungen. Wie viele Windungen hat die Sekundärspule?',vars:{U2:{w:[5,12,23]}},f:'2300*U2/230',u:'1',gr:'die Windungszahl (ohne Einheit)',std:'1',lsg:'N₂ = N₁ · U₂ / U₁ = 2300 · {U2} / 230 = {=ERG}',err:[]},
+{id:'t-sn-offen',typ:'offen',nurTest:true,m:2,th:'Stromnetz',ti:'Hochspannung (Test)',text:'Begründe, warum Strom über weite Strecken mit Hochspannung übertragen wird. Verwende dazu die Formeln für Leistung und Verlustleistung.',lsg:'P = U · I: bei gleicher Leistung bedeutet hohe Spannung kleinen Strom. Verlust P = I² · R: zehnfache Spannung → ein Hundertstel der Verluste.',pkt:3},
+{id:'t-sn-mc',typ:'mc',nurTest:true,m:2,th:'Stromnetz',ti:'Netzfrequenz (Test)',text:'Wie oft ändert die Wechselspannung im österreichischen Stromnetz pro Sekunde ihre Richtung?',opts:['100-mal','50-mal','25-mal','230-mal'],lsg:'50 Hz bedeutet 50 volle Perioden pro Sekunde; in jeder Periode ändert sich die Richtung zweimal, also 100-mal.'},
+{id:'t-op-luecke',typ:'luecke',nurTest:true,m:2,th:'Optik',ti:'Linsen (Test)',text:'Eine Sammellinse bündelt parallele Lichtstrahlen im {{Brennpunkt|Mittelpunkt|Scheitel}}. Eine Linse mit +4 dpt hat eine Brennweite von {{25 cm|4 cm|4 m}}. Bei Weitsichtigkeit hilft eine {{Sammellinse|Zerstreuungslinse}}.',lsg:'f = 1 / D = 1/4 m = 25 cm. Weitsichtigkeit wird mit Sammellinsen korrigiert.'},
+{id:'t-op-offen',typ:'offen',nurTest:true,m:2,th:'Optik',ti:'Regenbogen (Test)',text:'Erkläre, wie ein Regenbogen entsteht. Verwende die Begriffe Brechung und Dispersion.',lsg:'Sonnenlicht wird in Regentropfen gebrochen und reflektiert. Weil verschiedene Farben verschieden stark gebrochen werden (Dispersion), wird weißes Licht in die Spektralfarben zerlegt.',pkt:3},
+{id:'t-em-rechnen',nurTest:true,m:2,th:'EM-Wellen',ti:'WLAN-Wellenlänge (Test)',text:'Ein Gerät funkt mit {fG} GHz. Berechne die Wellenlänge in cm. (c = 3 · 10⁸ m/s)',vars:{fG:{w:[1.5,3,6]}},f:'3e8/(fG*1e9)',u:'m',ziel:'cm',lsg:'λ = c / f = 3 · 10⁸ m/s / ({fG} · 10⁹ Hz) = {=ERG} cm',err:[]},
+{id:'t-em-mc',typ:'mc',nurTest:true,m:2,th:'EM-Wellen',ti:'Reihenfolge im Spektrum (Test)',text:'Welche Reihenfolge ist nach steigender Frequenz geordnet?',opts:['Radiowellen, Infrarot, sichtbares Licht, UV, Röntgen','Röntgen, UV, sichtbares Licht, Infrarot, Radiowellen','sichtbares Licht, Radiowellen, UV, Infrarot, Röntgen','UV, Röntgen, Radiowellen, Infrarot, sichtbares Licht'],lsg:'Von langwellig (niedrige Frequenz) zu kurzwellig: Radio, Mikrowellen, Infrarot, Licht, UV, Röntgen, Gamma.'},
+{id:'t-at-offen',typ:'offen',nurTest:true,m:2,th:'Atomphysik',ti:'Linienspektrum (Test)',text:'Erkläre mit dem Bohrschen Atommodell, warum leuchtendes Natriumgas nur Licht ganz bestimmter Farben aussendet.',lsg:'Elektronen haben nur bestimmte Energieniveaus. Beim Sprung auf ein niedrigeres Niveau wird ein Photon mit genau der Energiedifferenz E = h · f ausgesandt. Nur bestimmte Differenzen sind möglich, also nur bestimmte Farben.',pkt:3},
+{id:'t-at-mc',typ:'mc',nurTest:true,m:2,th:'Atomphysik',ti:'Photonenenergie (Test)',text:'Welches Licht hat die größte Energie pro Photon?',opts:['violettes Licht','rotes Licht','grünes Licht','alle gleich'],lsg:'E = h · f: Violett hat unter den sichtbaren Farben die höchste Frequenz.'},
+{id:'t-kp-graph',typ:'mc',nurTest:true,m:2,th:'Kernphysik',ti:'Zwei Präparate (Test)',text:'Das Diagramm zeigt den Zerfall von zwei radioaktiven Präparaten A und B. Welche Aussage stimmt?',graph:{x:'t in min',y:'N',xmax:20,ymax:1000,xstep:2,ystep:100,kurven:[{name:'A',f:'1000*0.5^(x/2)',at:20},{name:'B',f:'1000*0.5^(x/8)'}]},opts:['A hat die kürzere Halbwertszeit (etwa 2 min).','B hat die kürzere Halbwertszeit.','Beide haben dieselbe Halbwertszeit.','A hat eine Halbwertszeit von etwa 8 min.'],lsg:'A ist nach 2 min auf 500 gesunken, B erst nach 8 min. A zerfällt schneller.'},
+{id:'t-kp-offen',typ:'offen',nurTest:true,m:2,th:'Kernphysik',ti:'Strahlenschutz (Test)',text:'Nenne drei Grundregeln des Strahlenschutzes und erkläre jeweils kurz, warum sie wirken.',lsg:'Abstand (Intensität nimmt mit dem Quadrat der Entfernung ab), Abschirmung (Material absorbiert Strahlung), Aufenthaltsdauer kurz halten (Dosis wächst mit der Zeit). Optional: Aufnahme in den Körper vermeiden.',pkt:3},
+{id:'t-as-luecke',typ:'luecke',nurTest:true,m:2,th:'Astrophysik',ti:'Leben eines Sterns (Test)',text:'Die Sonne gewinnt ihre Energie durch {{Kernfusion|Kernspaltung|Verbrennung}}. Am Ende ihres Lebens wird sie zu einem {{Roten Riesen|Schwarzen Loch|Neutronenstern}} und schließlich zu einem {{Weißen Zwerg|Überriesen|Quasar}}.',lsg:'Fusion von Wasserstoff zu Helium; die Sonne bläht sich zum Roten Riesen auf und endet als Weißer Zwerg. Für Neutronenstern oder Schwarzes Loch ist sie zu leicht.'},
+{id:'t-as-offen',typ:'offen',nurTest:true,m:2,th:'Astrophysik',ti:'Blick in die Vergangenheit (Test)',text:'Die Andromedagalaxie ist etwa 2,5 Millionen Lichtjahre entfernt. Erkläre, warum wir sie so sehen, wie sie vor 2,5 Millionen Jahren war.',lsg:'Ein Lichtjahr ist die Strecke, die Licht in einem Jahr zurücklegt. Das Licht war 2,5 Millionen Jahre unterwegs; wir sehen den Zustand zum Zeitpunkt der Aussendung.',pkt:2},
 {id:'as-rotverschiebung',typ:'mc',m:2,th:'Astrophysik',ti:'Rotverschiebung',text:'Das Licht weit entfernter Galaxien ist zum roten Ende des Spektrums verschoben. Was bedeutet das?',opts:['Die Galaxien entfernen sich von uns; das Universum dehnt sich aus.','Die Galaxien bestehen aus roten Sternen.','Die Galaxien kommen auf uns zu.','Das Licht wird unterwegs heißer.'],fb:['','Die Verschiebung betrifft alle Spektrallinien, unabhängig von der Farbe der Sterne.','Dann wäre das Licht blauverschoben.','Heißer würde blauer bedeuten, nicht röter.'],hint:'Doppler-Effekt beim Licht',lsg:'Rotverschiebung heißt längere Wellenlängen. Je weiter eine Galaxie entfernt ist, desto stärker (Hubble). Daraus folgt die Expansion des Universums.'}
 ];
 
@@ -417,7 +455,7 @@ const BANK=[
 function prep(t){
   if(t._p)return t;
   if(t.typ==='luecke')t._lk=lkParts(t.text);
-  else if(!isCh(t)){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
+  else if(!isCh(t)&&!isOffen(t)){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
   t._p=1;return t;
 }
 function inst(t,seed){
@@ -428,6 +466,7 @@ function inst(t,seed){
     if(!t.bed)break;let ok=false;try{ok=ev(t.bed,vals)}catch(e){ok=true}if(ok)break;
   }
   if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
+  if(isOffen(t))return{vals};
   if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
 }
@@ -487,6 +526,8 @@ const st={role:'lehrer',ltab:'pakete',klassen:[],pakete:[],eigene:[],abgaben:[],
 const allTasks=()=>[...BANK,...st.eigene];
 const taskById=id=>allTasks().find(t=>t.id===id);
 /* Testpool: eigene Aufgaben mit nurTest oder eingebaute, deren id in config/testpool steht. Studierende sehen sie nie. */
+const pvBtn=k=>`<button type="button" class="link small" data-act="pv" data-v="${esc(k)}" aria-expanded="${st.pv===k}">${st.pv===k?'Vorschau zu':'Vorschau'}</button>`;
+function pvBox(t,k){if(st.pv!==k)return'';let I;try{I=inst(t,'pv'+t.id)}catch(e){return''}return`<div class="card pvbox" style="grid-column:1/-1;margin:2px 0 8px"><div class="row small mut"><span class="chip">${esc(t.th)}</span><span class="chip">${typLabel(t)}</span>${isTestT(t)?'<span class="chip">🔒 Test</span>':''}</div><h3 style="margin-top:8px">${esc(t.ti)}</h3>${taskBody(t,I,'pv',true)}${lsgHTML(t,I)}</div>`}
 const isTestT=t=>!!t?.nurTest||!!st.testIds?.includes(t?.id);
 const uebTasks=()=>allTasks().filter(t=>!isTestT(t));
 const testPool=()=>allTasks().filter(isTestT);
@@ -515,7 +556,9 @@ function render(){
   $('#store').textContent=S.mode==='db'?'Speichert in der App':'Speichert nur in diesem Browser';
   if(st.role==='labor'){app.innerHTML=`<h2>Labor: Wurfbewegungen</h2><p class="mut">Stell Geschwindigkeit, Winkel und Höhe ein und vergleiche Flugbahn, Flugzeit und Wurfweite mit deiner Rechnung.</p>`+simHTML();simInit();return}
   if(st.role==='schueler'){app.innerHTML=renderStudent();if(st.curP&&taskById(st.pakete.find(p=>p.id===st.curP)?.aufgaben[st.curT])?.sim)simInit();return}
+  const op=[...app.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0);const sy=window.scrollY;
   app.innerHTML=renderTeacher();
+  if(op.length){const ds=app.querySelectorAll('details');op.forEach(i=>{if(ds[i])ds[i].open=true});window.scrollTo(0,sy)}
 }
 function renderTeacher(){
   const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','Testgenerator'],['bank','Aufgabenbank'],['auswertung','Auswertung'],['diagnose','Diagnose'],['klassen','Klassen']];
@@ -557,7 +600,7 @@ function paketEditor(){
    <div class="row" style="margin-top:16px"><button class="pri" data-act="saveP">Speichern</button><button data-act="cancelP">Abbrechen</button></div>
   </div>
   <div><p class="mut small" style="margin-top:0">Aufgaben für Modul ${mod}. Jede Person bekommt eigene Zahlenwerte.</p>${allModBox()}
-   ${pickThemen(mod).map(th=>{const ts=list.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}${t.eigen?' · eigene':''}</span></label>`).join('')}</div>`}).join('')}
+   ${pickThemen(mod).map(th=>{const ts=list.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}${t.eigen?' · eigene':''}</span>${pvBtn('p|'+t.id)}</label>${pvBox(t,'p|'+t.id)}`).join('')}</div>`}).join('')}
   </div></div>`;
 }
 function bankView(){
@@ -573,18 +616,19 @@ function taskBody(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I);
+  if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   if(t.typ==='mc'){h+=`<div class="opts">${I.order.map(o=>`<label><input type="radio" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} id="mc-${esc(key)}-${o}"><span>${esc(t.opts[o])}</span></label>`).join('')}</div>`}
   else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="Zahl mit Einheit" ${locked?'disabled':''} aria-label="Antwort mit Einheit"></div>`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':esc(fb.msg)}</div>`}
 const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
-function lsgHTML(t,I){if(t.typ==='luecke')return`<div class="lsg"><b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+esc(t.lsg):''}</div>`;if(t.typ==='mc')return`<div class="lsg"><b>Richtig ist:</b> ${esc(t.opts[0])}<br>${esc(t.lsg||'')}</div>`;return`<div class="lsg"><b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span></div>`}
+function lsgHTML(t,I){if(isOffen(t))return`<div class="lsg"><b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}</div>`;if(t.typ==='luecke')return`<div class="lsg"><b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+esc(t.lsg):''}</div>`;if(t.typ==='mc')return`<div class="lsg"><b>Richtig ist:</b> ${esc(t.opts[0])}<br>${esc(t.lsg||'')}</div>`;return`<div class="lsg"><b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span></div>`}
 function preview(t){
   let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
   return`<div class="card"><div class="row small mut"><span class="chip">Modul ${t.m}</span><span class="chip">${esc(t.th)}</span>${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
   <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'prev',false)}
-  <div class="row" style="margin-top:12px"><button class="pri" data-act="prevCheck">Prüfen</button><button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
+  <div class="row" style="margin-top:12px">${isOffen(t)?'':'<button class="pri" data-act="prevCheck">Prüfen</button>'}<button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
   ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${esc(t.hint)}</p>`:''}
   ${st.prevShow?lsgHTML(t,I):''}
   ${t.typ!=='mc'&&t.err?.length?`<details style="margin-top:12px"><summary>Erkannte typische Fehler (${t.err.length})</summary><ul class="small">${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul><p class="small mut">Dazu erkennt die App allgemeine Fehler: fehlende oder falsche Einheit, Faktor 3,6, 1000, 60, 2 und das Vorzeichen.</p></details>`:''}
@@ -599,10 +643,10 @@ function taskEditor(){
   <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
   <div class="f3"><label>Modul<select id="tM"><option value="1" ${t.m===1?'selected':''}>Modul 1</option><option value="2" ${t.m===2?'selected':''}>Modul 2</option></select></label>
   <label>Thema<select id="tTh">${THEMEN[t.m].map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
-  <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option></select></label></div>
+  <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option><option value="offen" ${t.typ==='offen'?'selected':''}>Offene Frage (nur Test)</option></select></label></div>
   <label>Aufgabentext<textarea id="tText" placeholder="${t.typ==='luecke'?'Die Einheit der Kraft ist {{Newton|Joule|Watt}}.':'Ein Auto fährt mit {v} km/h …'}">${esc(t.text)}</textarea><span class="small mut">${t.typ==='luecke'?'Lücken in doppelten Klammern: {{richtig|falsch|falsch}}. Das erste Wort ist richtig, die Reihenfolge wird gemischt.':'Variablen in geschwungenen Klammern, z. B. {v}.'}</span></label>
   <label>Diagramm (optional)<textarea id="tGraph" class="mono" placeholder="x: t in s; 0 bis 10 Schritt 2&#10;y: v in m/s; 0 bis 20 Schritt 5&#10;Kurve A: 0 0; 4 20; 10 20&#10;Kurve B: f(x)=2*x">${esc(graphToText(t.graph))}</textarea><span class="small mut">Achsen „x:“ und „y:“, dann je Kurve Punkte oder eine Formel in x.</span></label>
-  ${t.typ==='luecke'?'':t.typ==='mc'?`<label>Antworten (eine pro Zeile, die erste ist richtig; optional „| Rückmeldung“ für falsche Antworten)<textarea id="tOpts">${esc((t.opts||[]).map((o,i)=>o+(t.fb?.[i]?' | '+t.fb[i]:'')).join('\n'))}</textarea></label>`:`
+  ${t.typ==='luecke'||t.typ==='offen'?'':t.typ==='mc'?`<label>Antworten (eine pro Zeile, die erste ist richtig; optional „| Rückmeldung“ für falsche Antworten)<textarea id="tOpts">${esc((t.opts||[]).map((o,i)=>o+(t.fb?.[i]?' | '+t.fb[i]:'')).join('\n'))}</textarea></label>`:`
   <label>Zufallsvariablen (eine pro Zeile)<textarea id="tVars" class="mono" placeholder="v: 36; 54; 72; 90&#10;m: 2 bis 10 Schritt 2">${esc(varsToText(t.vars))}</textarea><span class="small mut">Am besten schöne Werte als Liste („v: 36; 54; 72“) oder als Bereich („m: 2 bis 10 Schritt 2“).</span></label>
   <label>Formel für das Ergebnis in SI-Einheiten<input id="tF" class="mono" value="${esc(t.f)}" placeholder="v/3.6"><span class="small mut">Erlaubt: + − * / ^ ( ), sqrt, sind, cosd, tand, asin, ln, log, pi und die Konstanten g, G, kC, hP, eC, cL, cW.</span></label>
   <div class="f3"><label>SI-Einheit des Ergebnisses<input id="tU" value="${esc(t.u)}" placeholder="m/s"></label><label>Verlangte Einheit (optional)<input id="tZiel" value="${esc(t.ziel||'')}" placeholder="z. B. km/h"></label><label>Anzeige im Lösungsweg<input id="tAnz" value="${esc(t.anz||'')}" placeholder="z. B. kJ"></label></div>
@@ -617,8 +661,8 @@ function taskEditor(){
 }
 function readTaskForm(){
   const o={...st.editT};delete o._ok;delete o._p;
-  o.ti=$('#tTi').value.trim()||'Ohne Titel';if($('#tTest')){if($('#tTest').checked)o.nurTest=true;else delete o.nurTest}o.m=+$('#tM').value;o.th=$('#tTh').value;o.typ=({mc:'mc',luecke:'luecke'})[$('#tTyp').value];o.text=$('#tText').value;o.hint=$('#tHint').value.trim();o.lsg=$('#tLsg').value;o.graph=$('#tGraph')?textToGraph($('#tGraph').value):o.graph;if(!o.graph)delete o.graph;
-  if(o.typ==='luecke'){delete o.opts;delete o.fb}
+  o.ti=$('#tTi').value.trim()||'Ohne Titel';if($('#tTest')){if($('#tTest').checked)o.nurTest=true;else delete o.nurTest}o.m=+$('#tM').value;o.th=$('#tTh').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen'})[$('#tTyp').value];if(o.typ==='offen')o.nurTest=true;o.text=$('#tText').value;o.hint=$('#tHint').value.trim();o.lsg=$('#tLsg').value;o.graph=$('#tGraph')?textToGraph($('#tGraph').value):o.graph;if(!o.graph)delete o.graph;
+  if(o.typ==='luecke'||o.typ==='offen'){delete o.opts;delete o.fb}
   else if(o.typ==='mc'){if($('#tOpts')){const ls=$('#tOpts').value.split('\n').map(x=>x.trim()).filter(Boolean);o.opts=ls.map(l=>l.split('|')[0].trim());const fb=ls.map(l=>l.includes('|')?l.slice(l.indexOf('|')+1).trim():'');if(fb.some(Boolean))o.fb=fb;else delete o.fb}}
   else if($('#tVars')){o.vars=textToVars($('#tVars').value);o.f=$('#tF').value.trim();o.u=$('#tU').value.trim();o.ziel=$('#tZiel').value.trim()||undefined;o.anz=$('#tAnz').value.trim()||undefined;o.bed=$('#tBed').value.trim()||undefined;
     o.err=$('#tErr').value.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');if(i<0)throw new Error('Fehlerzeile braucht „|“: '+l);return[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
@@ -627,6 +671,7 @@ function readTaskForm(){
 function validateTask(o){
   const t={...o};delete t._p;
   if(t.typ==='luecke'){const g=lkParts(t.text).gaps;if(!g.length)throw new Error('Der Text braucht mindestens eine Lücke wie {{richtig|falsch}}.');g.forEach((x,i)=>{if(x.length<2||x.some(w=>!w))throw new Error(`Lücke ${i+1} braucht mindestens zwei Wörter, getrennt mit |.`)});return t}
+  if(t.typ==='offen'){if(!String(t.text||'').trim())throw new Error('Der Aufgabentext fehlt.');return t}
   if(t.typ==='mc'){if((t.opts||[]).length<2)throw new Error('Mindestens zwei Antworten angeben.');return t}
   if(!t.f)throw new Error('Formel fehlt.');
   try{parseUnit(t.u)}catch(e){throw new Error('SI-Einheit nicht lesbar: '+t.u)}
@@ -747,7 +792,7 @@ const H={
   selT:v=>{st.sel=v;st.prevFb=null;st.prevShow=false;st.delAsk=null;render()},
   prevNew:()=>{st.prevSeed=uid();st.prevFb=null;render()},
   prevL:()=>{st.prevShow=!st.prevShow;render()},
-  prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t)return;const I=inst(t,st.prevSeed+t.id);st.prevFb=isCh(t)?mcCheck(t,'prev'):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
+  prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t||isOffen(t))return;const I=inst(t,st.prevSeed+t.id);st.prevFb=isCh(t)?mcCheck(t,'prev'):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
   newT:()=>{st.editT={id:'eig-'+uid(),neu:true,m:st.bm,th:THEMEN[st.bm][0],ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
   copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;st.editT=t;st.editErr='';st.ltab='bank';render()},
   editT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;st.editT=t;st.editErr='';render()},
@@ -819,7 +864,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
    ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea></label>`:
-   `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span></label>`).join('')}</div>`:''}).join('')}</details>`}
+   `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
   <hr><div class="row"><button class="pri" data-act="savePf">Speichern</button><button data-act="cancelPf">Abbrechen</button></div></div>`;
@@ -878,7 +923,7 @@ function testEditor(){
    <p class="small mut" style="margin-top:0">${tt.length?esc(notenText(x)):''}</p>
    <div class="row" style="margin-top:8px"><button class="pri" data-act="saveTest">Speichern</button><button data-act="docxTest" ${tt.length?'':'disabled'}>Word-Datei (.docx)</button><button data-act="teSeed">Neue Zahlen</button></div>
   </div>
-  <details style="margin-top:16px"><summary><b>Aufgaben aus dem Testpool wählen</b> (Modul ${mod})</summary>${allModBox()}<label class="inl"><input type="checkbox" id="teAll" ${st.teAll?'checked':''}> Auch Übungsaufgaben anzeigen (die kennen die Studierenden schon)</label>${bank.length?'':'<p class="small mut">Im Testpool sind noch keine Aufgaben für dieses Modul. Lege in der Aufgabenbank Testaufgaben an oder verschiebe Aufgaben in den Testpool.</p>'}${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span></label>`).join('')}</div>`:''}).join('')}</details>
+  <details style="margin-top:16px"><summary><b>Aufgaben aus dem Testpool wählen</b> (Modul ${mod})</summary>${allModBox()}<label class="inl"><input type="checkbox" id="teAll" ${st.teAll?'checked':''}> Auch Übungsaufgaben anzeigen (die kennen die Studierenden schon)</label>${bank.length?'':'<p class="small mut">Im Testpool sind noch keine Aufgaben für dieses Modul. Lege in der Aufgabenbank Testaufgaben an oder verschiebe Aufgaben in den Testpool.</p>'}${pickThemen(mod).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn('t|'+t.id)}</label>${pvBox(t,'t|'+t.id)}`).join('')}</div>`:''}).join('')}</details>
   </div>
   <div><div class="row" style="margin-bottom:10px">${x.gruppen>1?GR.slice(0,x.gruppen).split('').map(c=>`<button data-act="teG" data-v="${c}" class="${c===g?'pri':''}">Gruppe ${c}</button>`).join(''):''}<span class="sp"></span><label class="inl" style="margin:0"><input type="checkbox" id="teL" ${st.testL?'checked':''}> Lösungen zeigen</label></div>
   ${tt.length?testPaper(x,g,st.testL):'<div class="empty">Hier erscheint die Vorschau des Testblatts.</div>'}</div></div>`;
@@ -887,12 +932,12 @@ function testPaper(x,g,lsg){
   const tt=testTasks(x);
   return`<div class="paper"><div class="row"><b style="font-size:20px">${esc(x.titel)}${x.gruppen>1?' – Gruppe '+g:''}</b></div><p class="small" style="margin:4px 0">${esc(klasseById(x.klasse)?.name||'')} · ${dateDe(x.datum)} · Arbeitszeit ${esc(x.dauer)} Minuten</p><p style="margin:10px 0 18px">Name: ______________________ &nbsp; Punkte: ____ / ${testTot(x)}</p>
   ${tt.map((a,i)=>{const I=testInst(x,g,a.t);return`<div class="q"><b>Aufgabe ${i+1}</b> <span class="small">(${esc(a.pkt)} P.)</span><div>${a.t.typ==='luecke'?'<i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(a.t,I)):tpl(a.t.text,I.vals,{})}</div>${graphHTML(a.t,I)}
-   ${a.t.typ==='luecke'?'':a.t.typ==='mc'?`<div class="small">${I.order.map((o,j)=>`☐ ${'abcd'[j]}) ${esc(a.t.opts[o])}`).join('<br>')}</div>`:'<div class="lines"></div>'}
-   ${lsg?`<div class="sol">${a.t.typ==='luecke'?`<b>Lösung:</b> ${lkFilled(a.t,I,true)}`:a.t.typ==='mc'?`<b>Lösung: ${'abcd'[I.order.indexOf(0)]})</b> ${esc(a.t.opts[0])}`:`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(a.t._disp))}</b><br>${tpl(a.t.lsg||'',I.vals,{ERG:I.ERG})}`}</div>`:''}</div>`}).join('')}
+   ${a.t.typ==='luecke'?'':isOffen(a.t)?'<div class="lines"></div><div class="lines"></div>':a.t.typ==='mc'?`<div class="small">${I.order.map((o,j)=>`☐ ${'abcd'[j]}) ${esc(a.t.opts[o])}`).join('<br>')}</div>`:'<div class="lines"></div>'}
+   ${lsg?`<div class="sol">${isOffen(a.t)?`<b>Erwartungshorizont:</b> ${esc(a.t.lsg||'')}`:a.t.typ==='luecke'?`<b>Lösung:</b> ${lkFilled(a.t,I,true)}`:a.t.typ==='mc'?`<b>Lösung: ${'abcd'[I.order.indexOf(0)]})</b> ${esc(a.t.opts[0])}`:`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(a.t._disp))}</b><br>${tpl(a.t.lsg||'',I.vals,{ERG:I.ERG})}`}</div>`:''}</div>`}).join('')}
   <p class="small" style="margin-top:16px;color:#555">Notenschlüssel: ${esc(notenText(x))}</p></div>`;
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);st.testTh=$('#teTh').value;st.testN=+$('#teN').value}
-const defPkt=t=>t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const defPkt=t=>t.pkt?t.pkt:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
 function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
@@ -916,7 +961,7 @@ async function testDocx(x){
       b+=wp(`Aufgabe ${i+1}   (${a.pkt} ${+a.pkt===1?'Punkt':'Punkte'})`,{b:1,keep:1,before:120,after:60});
       if(a.t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40});b+=wp(lkPaper(a.t,I),{keep:1})}else b+=wp(tplRaw(a.t.text,I.vals,{}),{keep:1});
       if(a.t.graph)b+=img(graphSVG(a.t.graph,I.vals));
-      if(a.t.typ==='luecke'){}else if(a.t.typ==='mc')I.order.forEach((o,j)=>b+=wp(`☐  ${'abcd'[j]})  ${a.t.opts[o]}`,{ind:360,after:40}));
+      if(a.t.typ==='luecke'){}else if(isOffen(a.t)){for(let k=0;k<8;k++)b+=wp('',{line:1,after:240})}else if(a.t.typ==='mc')I.order.forEach((o,j)=>b+=wp(`☐  ${'abcd'[j]})  ${a.t.opts[o]}`,{ind:360,after:40}));
       else{for(let k=0;k<5;k++)b+=wp('',{line:1,after:240});b+=wp('Ergebnis: ____________________________',{before:120,after:200})}
     });
     b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:240});
@@ -924,8 +969,8 @@ async function testDocx(x){
   G.forEach(g=>{
     b+=wp('Lösungsschlüssel – '+x.titel+(x.gruppen>1?', Gruppe '+g:''),{b:1,sz:28,br:1});
     tt.forEach((a,i)=>{const I=testInst(x,g,a.t);
-      b+=wp(`Aufgabe ${i+1} (${a.pkt} P.): `+(a.t.typ==='luecke'?lkFilled(a.t,I,false):a.t.typ==='mc'?`${'abcd'[I.order.indexOf(0)]}) ${a.t.opts[0]}`:`${fmt(I.ERG)} ${prettyU(a.t._disp)}`),{b:1,after:40,keep:1});
-      b+=wp(isCh(a.t)?(a.t.lsg||''):tplRaw(a.t.lsg||'',I.vals,{ERG:I.ERG}),{col:'333333',after:160});
+      b+=wp(`Aufgabe ${i+1} (${a.pkt} P.): `+(isOffen(a.t)?'Erwartungshorizont':a.t.typ==='luecke'?lkFilled(a.t,I,false):a.t.typ==='mc'?`${'abcd'[I.order.indexOf(0)]}) ${a.t.opts[0]}`:`${fmt(I.ERG)} ${prettyU(a.t._disp)}`),{b:1,after:40,keep:1});
+      b+=wp(isCh(a.t)||isOffen(a.t)?(a.t.lsg||''):tplRaw(a.t.lsg||'',I.vals,{ERG:I.ERG}),{col:'333333',after:160});
     });
     b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:200});
   });
@@ -1201,6 +1246,7 @@ Object.assign(H,{
   kpClose:()=>{syncKiPf();st.kiPf.open=false;render()},
   kpGen:()=>{syncKiPf();kiPfGenerate()},
   bpool:v=>{st.bpool=v;st.sel=null;render()},
+  pv:v=>{syncP();syncPf();syncTest();st.pv=st.pv===v?null:v;render()},
   poolT:async v=>{const t=taskById(v);if(!t)return;const toTest=!isTestT(t);
     try{if(t.eigen){const o={...t};delete o.eigen;delete o._p;delete o._lk;delete o._u;delete o._du;delete o._disp;if(toTest)o.nurTest=true;else delete o.nurTest;await dset('aufgaben/'+o.id,o);Object.assign(t,{nurTest:toTest||undefined});if(!toTest)delete t.nurTest}
       if(!t.eigen||!toTest){const ids=new Set(st.testIds);if(toTest)ids.add(v);else ids.delete(v);st.testIds=[...ids];await dset('config/testpool',{ids:st.testIds})}
@@ -1227,7 +1273,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='kpFiles'){syncKiPf();st.kiPf.files=[...e.target.files];render()}
   if(id==='teKlasse'||id==='teGruppen'){syncTest();render()}
   if(id==='teL'){st.testL=e.target.checked;syncTest();render()}
-  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=THEMEN[o.m][0];st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke'})[$('#tTyp').value];st.editT=o}render()}
+  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=THEMEN[o.m][0];st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen'})[$('#tTyp').value];st.editT=o}render()}
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
