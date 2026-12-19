@@ -59,7 +59,7 @@ rep("  logout:()=>{st.stud=null;st.sdoc=null;st.curP=null;st.curPf=null;LS.remov
     "  logout:()=>{location.href='./'},")
 # Texte
 rep("k.err='Die KI ist in dieser Ansicht nicht verfügbar. Öffne die App auf claude.ai.'",
-    "k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).'")
+    "k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).'", 0)
 rep("toast('Download ist in dieser Ansicht nicht verfügbar. Öffne die App auf claude.ai.')", "toast('Download ist nicht verfügbar.')")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
