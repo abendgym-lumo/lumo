@@ -39,6 +39,10 @@ bridge = r'''<script>
   var s=null;try{s=JSON.parse(localStorage.getItem('lumo.sitzung')||'null')}catch(e){}
   if(!s||!s.email||(Date.now()-(s.ts||0))>12*3600*1000){location.replace('./');return}
   window.LUMO_SITZUNG=s;
+  /* Physik-Kurse aus Lumo werden zu den Klassen der Physik-Werkzeuge (Kurs-ID = Klassen-ID) */
+  window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach==='Physik'&&k.id}).map(function(k){
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
+  }).sort(function(a,b){return (a.archiviert-b.archiviert)||a.name.localeCompare(b.name,'de')});
   function save(o){var a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename||'datei';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return Promise.resolve()}
   window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:save}:null)}};
 })();
@@ -46,11 +50,25 @@ bridge = r'''<script>
 '''
 rep("<style>", bridge + "<style>")
 
+# Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
+rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
+rep("Für deine Klasse gibt es noch keine Aufgabenpakete.", "Für diesen Kurs gibt es noch keine Aufgabenpakete.")
+# Klassen kommen aus Lumo
+rep("st.klassen=kl?.list||DEF_KL;", "st.klassen=window.LUMO_KL||kl?.list||DEF_KL;", 0)
+rep("['klassen','Klassen']", "['klassen','Kurse']")
+rep("<label>Klasse<select", "<label>Kurs<select", 0)
+rep("function klassenView(){", """function klassenView(){if(window.LUMO_SITZUNG)return lumoKurse();""")
+rep("/* ---------- Kurszuordnung ---------- */", """/* ---------- Kurse in Lumo ---------- */
+function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">Modul ${esc(k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
+/* ---------- Kurszuordnung ---------- */""")
+rep("  if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();",
+    "  if(window.LUMO_SITZUNG&&!st.klassen.length&&['pakete','pfade','test','auswertung','diagnose'].includes(st.ltab))return h+'<div class=\"empty\">Legen Sie zuerst in Lumo einen Physik-Kurs an. <a href=\"./#neu=Physik\">Kurs anlegen →</a></div>';\n  if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();")
+
 # Start: Rolle und Person aus der Lumo-Sitzung
 rep("  st.role=S.canTeach?'lehrer':'schueler';",
     "  const LZ=window.LUMO_SITZUNG;S.canTeach=!!LZ.lehrkraft;S.lumoKey='lumo-'+LZ.email.toLowerCase().replace(/[^a-z0-9]+/g,'-');\n  st.role=S.canTeach?'lehrer':'schueler';")
 rep("  if(!S.canTeach){try{const l=JSON.parse(LS.getItem('phys:login')||'null');",
-    "  if(!S.canTeach||new URLSearchParams(location.search).get('ansicht')==='studierende'){const kc=(new URLSearchParams(location.search).get('kurs')||(LZ.kurse||[])[0]||'').toUpperCase();const kk=st.klassen.find(x=>x.code.toUpperCase()===kc)||st.klassen.find(x=>(LZ.kurse||[]).includes(x.code));if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id)}}\n  if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');")
+    "  {const q=new URLSearchParams(location.search),kc=q.get('kurs')||'';st.lumoKurs=kc;if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}\n  if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');")
 # Schlüssel pro Schulkonto statt pro Name
 rep("const key=S.mode==='db'&&S.uid?S.uid:'lokal-'",
     "const key=test?'test-'+klasse:S.lumoKey?S.lumoKey+'-'+klasse:S.mode==='db'&&S.uid?S.uid:'lokal-'")
