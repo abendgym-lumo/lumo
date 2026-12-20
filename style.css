@@ -102,3 +102,17 @@ label.block input { width: 100%; }
 .beamer .big { font-size: 1.6rem; margin: 10px 0 4px; }
 .beamer .big b { letter-spacing: .12em; }
 @media print { .top, .foot, .noprint { display: none; } .card { box-shadow: none; } }
+
+/* Kursseite wie Studyly: dunkelblaues Band + Reiter */
+main.breit { max-width: 1100px; }
+.kurskopf { margin: -8px 0 18px; }
+.kurskopf .band { background: linear-gradient(120deg, var(--nacht), var(--nacht2)); color: #fff; border-radius: 14px 14px 0 0; padding: 16px 22px 14px; }
+.kurskopf .band a.zurueck { color: #c9d3f5; text-decoration: none; font-size: .9rem; }
+.kurskopf .band a.zurueck:hover { color: #fff; }
+.kurskopf .band .fach { color: #ffd479; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; margin-top: 8px; }
+.kurskopf .band h1 { color: #fff; margin: 2px 0 4px; font-size: 1.6rem; }
+.kurskopf .band .info { color: #c9d3f5; font-size: .9rem; }
+nav.lztabs { display: flex; flex-wrap: wrap; gap: 2px; background: #fff; border: 1px solid #e3e7f2; border-top: 0; border-radius: 0 0 14px 14px; padding: 0 12px; }
+nav.lztabs a { padding: 12px 12px 10px; color: #5a6380; text-decoration: none; border-bottom: 3px solid transparent; font-weight: 500; font-size: .95rem; }
+nav.lztabs a:hover { color: var(--nacht); }
+nav.lztabs a.aktiv { color: var(--nacht); border-bottom-color: var(--nacht); font-weight: 600; }

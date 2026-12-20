@@ -29,13 +29,12 @@ out = out[:a] + pathlib.Path("tools/mathe_bank.js").read_text(encoding="utf-8").
 # Eigener Speicherbereich, damit sich Physik- und Mathe-Daten nicht mischen
 rep("'phys:", "'mathe:", 0)
 # Kurse: Mathematik statt Physik
-rep("k.fach==='Physik'", "k.fach==='Mathematik'")
+rep("window.LZFACH='Physik';", "window.LZFACH='Mathematik';")
 rep("Physik-Kurs", "Mathe-Kurs", 0)
 rep("#neu=Physik", "#neu=Mathematik", 0)
 # Texte
 rep("<title>Physik – Lumo</title>", "<title>Mathematik – Lumo</title>")
-rep("<h1>Physik üben</h1>", "<h1>Mathematik üben</h1>")
-out = re.sub(r'<p class="sub">[^<]*</p>', '<p class="sub">Aufgabenpakete, Lernpfade und Tests für Mathematik am Abendgymnasium. Jede Person bekommt eigene Zahlen.</p>', out, count=1)
+rep('<p class="lzfach" id="lzFach">Physik</p><h1 id="lzName">Physik</h1>', '<p class="lzfach" id="lzFach">Mathematik</p><h1 id="lzName">Mathematik</h1>')
 rep("In Physik gehört zu jedem Ergebnis eine Einheit.", "Zu diesem Ergebnis gehört eine Einheit.")
 rep("für Physik am Abendgymnasium", "für Mathematik am Abendgymnasium", 0)
 rep("(Physik Modul ", "(Mathematik Modul ", 0)

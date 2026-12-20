@@ -28,7 +28,11 @@
     }
     return el;
   }
-  function show() { app.replaceChildren.apply(app, Array.prototype.filter.call(arguments, function (x) { return x != null && x !== false; })); }
+  function show() {
+    var kinder = Array.prototype.filter.call(arguments, function (x) { return x != null && x !== false; });
+    app.classList.toggle("breit", kinder.some(function (x) { return x.classList && x.classList.contains("kurskopf"); }));
+    app.replaceChildren.apply(app, kinder);
+  }
   function msLogo() {
     var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     s.setAttribute("viewBox", "0 0 21 21"); s.setAttribute("class", "ms"); s.setAttribute("aria-hidden", "true");
@@ -77,7 +81,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612201815";   // Version gegen den Seiten-Cache
+  var WV = "202612202130";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -320,7 +324,8 @@
     if (!konto) return;
     var kurse = alsLehrkraft ? eigeneKursZeilen().map(function (z) { return z.inhalt; }) : meineKurse();
     localStorage.setItem("lumo.sitzung", JSON.stringify({
-      name: meinName(), email: konto.username, lehrkraft: istLehrkraft(), kurse: kurse.map(kursKurz), ts: Date.now()
+      name: meinName(), email: konto.username, lehrkraft: istLehrkraft(),
+      kurse: kurse.map(function (k) { var o = kursKurz(k); if (alsLehrkraft) o.n = beitritte(k.id).length; return o; }), ts: Date.now()
     }));
   }
   function abmeldenUndAufraeumen() { localStorage.removeItem("lumo.sitzung"); abmelden(); }
@@ -460,7 +465,7 @@
       var n = beitritte(k.id).length;
       return h("li", null,
         h("div", null, h("b", { text: k.name }), h("div", { class: "muted small", text: kursInfo(k) + " · " + n + (n === 1 ? " Person" : " Personen") })),
-        h("a", { class: "btn sec", href: "#kurs=" + k.id, text: "Öffnen →" }));
+        h("a", { class: "btn sec", href: kursEinstieg(k), text: "Öffnen →" }));
     }
     var karten = meineFaecher().map(function (f) {
       var ks = alle.filter(function (k) { return k.fach === f; });
@@ -470,8 +475,7 @@
         h("div", { class: "row kopfzeile" }, h("h2", { text: f }), h("a", { class: "btn", href: "#neu=" + encodeURIComponent(f), text: "+ Kurs anlegen" })),
         aktiv.length ? h("ul", { class: "kurse" }, ...aktiv.map(zeile)) : h("p", { class: "muted", text: "Noch kein aktueller Kurs. Legen Sie z. B. „" + kursName(f, modulNummern(f)[0] || 1, "", semesterListe()[0]) + "“ an." }),
         archiv.length ? h("details", { class: "archiv" }, h("summary", { text: "Archiv (" + archiv.length + ")" }), h("ul", { class: "kurse" }, ...archiv.map(zeile))) : null,
-        w ? h("p", { class: "small", style: "margin:14px 0 0" }, h("a", { href: w + "?v=" + WV, text: f + "-Werkzeuge öffnen (Aufgabenbank, Pakete, Lernpfade, Tests) →" }))
-          : h("p", { class: "muted small", style: "margin:14px 0 0", text: F[f].beschreibung }));
+        w ? null : h("p", { class: "muted small", style: "margin:14px 0 0", text: F[f].beschreibung }));
     });
     show(
       h("div", { class: "card" }, h("h2", { text: "Hallo " + vorname() + "!" }),
@@ -557,16 +561,20 @@
           await zeileNeu("kurs", neu.id, neu);
         }
       } catch (e) { fehler.textContent = "Speichern fehlgeschlagen: " + e.message; fehler.hidden = false; return; }
-      location.hash = "#kurs=" + neu.id;
+      if (z) { kursMeldung = { ok: true, text: "Gespeichert." }; return kursForm(id); }
+      sitzungSchreiben(true);
+      if (werkzeugLink(neu)) location.href = kursEinstieg(neu); else location.hash = "#kurs=" + neu.id;
     }
+    var meldung = kursMeldung; kursMeldung = null;
+    async function inhaltSetzen(neu, text) { await zeileAendern(z, Object.assign({}, kursZeile(id).inhalt, neu)); kursMeldung = text ? { ok: true, text: text } : null; kursForm(id); }
     // Reihenfolge: zuerst die Themen in Katalogreihenfolge (eigenes Modul, dann die anderen)
     function std0() {
       var a = standardThemen(s.fach, s.modul);
       alleThemen(s.fach).forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); });
       return a;
     }
-    show(h("div", { class: "card" },
-      h("p", { class: "small", style: "margin:0 0 8px" }, h("a", { href: k ? "#kurs=" + k.id : "#", text: "← zurück" })),
+    show(k ? kursKopf(k, "einstellungen") : null, meldungBox(meldung), h("div", { class: "card" },
+      k ? null : h("p", { class: "small", style: "margin:0 0 8px" }, h("a", { href: "#", text: "← zurück" })),
       h("h2", { text: k ? "Kurs bearbeiten" : "Neuen Kurs anlegen" }),
       h("div", { class: "formgrid" },
         h("label", null, h("span", { text: "Fach" }), fachFeld),
@@ -578,7 +586,35 @@
       h("h3", { text: "Themengebiete" }),
       themenBox, fehler,
       h("div", { class: "row", style: "margin-top:16px" }, knopf(k ? "Speichern" : "Kurs anlegen", speichern),
-        h("a", { class: "btn sec", href: k ? "#kurs=" + k.id : "#", text: "Abbrechen" }))));
+        k ? null : h("a", { class: "btn sec", href: "#", text: "Abbrechen" }))),
+      !k ? null : h("div", { class: "card" }, h("h2", { text: "Kurs verwalten" }),
+        h("p", { class: "muted small", text: k.archiviert
+          ? "Der Kurs ist archiviert. Studierende sehen ihn unter „Frühere Kurse“ und können weiter wiederholen. Neue Beitritte sind nicht vorgesehen."
+          : "Am Semesterende archivieren: Der Kurs rutscht bei Ihnen ins Archiv, Studierende finden ihn weiter unter „Frühere Kurse“ zum Wiederholen." }),
+        h("div", { class: "row" },
+          k.archiviert ? knopf("Wiederherstellen", function () { return inhaltSetzen({ archiviert: false }, "Der Kurs ist wieder aktiv."); })
+            : knopf("Archivieren", function () { return inhaltSetzen({ archiviert: true, archiviertAm: new Date().toISOString() }, "Der Kurs ist archiviert."); }, "sec"),
+          sicherKnopf("Kurs löschen", "Wirklich löschen? Das kann man nicht rückgängig machen.", async function () {
+            await zeilenLoeschen([kursZeile(id)].concat(beitritte(id)));
+            location.hash = "";
+          }))));
+  }
+
+  // ----- Lehrkräfte: Kurskopf mit Reitern (wie in den Fach-Werkzeugen) -----
+  function kursEinstieg(k) { var w = werkzeugLink(k); return w ? w + "&tab=start" : "#kurs=" + k.id; }
+  function kursKopf(k, aktiv) {
+    var w = werkzeugLink(k), reiter = [];
+    if (w) [["start", "Übersicht"], ["pakete", "Aufgabenpakete"], ["pfade", "Lernpfade"], ["test", "Tests"], ["bank", "Aufgabenbank"], ["auswertung", "Auswertung"], ["diagnose", "Diagnose"]]
+      .forEach(function (t) { reiter.push(h("a", { href: w + "&tab=" + t[0], text: t[1] })); });
+    reiter.push(h("a", { href: "#kurs=" + k.id, text: "Studierende", class: aktiv === "studierende" ? "aktiv" : "" }));
+    reiter.push(h("a", { href: "#einstellungen=" + k.id, text: "Einstellungen", class: aktiv === "einstellungen" ? "aktiv" : "" }));
+    return h("div", { class: "kurskopf" },
+      h("div", { class: "band" },
+        h("a", { class: "zurueck", href: "#", text: "← Alle Kurse" }),
+        h("div", { class: "fach", text: k.fach }),
+        h("h1", null, k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
+        h("p", { class: "info", text: kursInfo(k) + " · Kurscode " + k.id })),
+      h("nav", { class: "lztabs", "aria-label": "Bereiche des Kurses" }, ...reiter));
   }
 
   // ----- Lehrkräfte: eine Kursseite -----
@@ -625,17 +661,8 @@
 
     var linkFeld = h("input", { type: "text", readonly: "", value: link, "aria-label": "Beitrittslink", class: "linkfeld" });
     show(
-      h("p", { class: "small", style: "margin:0 0 10px" }, h("a", { href: "#", text: "← Alle Kurse" })),
-      h("div", { class: "card" },
-        h("div", { class: "fach muted", text: k.fach }),
-        h("h2", { style: "margin:2px 0 4px" }, k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
-        h("p", { class: "muted", style: "margin:0 0 12px", text: kursInfo(k) + " · Kurscode " + k.id }),
-        meldungBox(meldung),
-        h("div", { class: "row" },
-          wl ? h("a", { class: "btn", href: wl, text: k.fach + "-Werkzeuge für diesen Kurs →" }) : h("span", { class: "muted small", text: F[k.fach] ? F[k.fach].beschreibung : "" }),
-          wl ? h("a", { class: "btn sec", href: werkzeugLink(k, "&ansicht=studierende"), text: "Als Studierende:r ausprobieren" }) : null,
-          k.archiviert ? null : knopf(offenHier ? "Hinzufügen schließen" : "Studierende hinzufügen", hinzuUmschalten, "sec"),
-          h("a", { class: "btn sec", href: "#bearbeiten=" + k.id, text: "Bearbeiten" }))),
+      kursKopf(k, "studierende"),
+      meldungBox(meldung),
       k.archiviert || !offenHier ? null : h("div", { class: "card", id: "hinzu" },
         h("div", { class: "row kopfzeile" }, h("h2", { text: "Studierende hinzufügen" }), knopf("Schließen", hinzuUmschalten, "leise")),
         h("div", { class: "zwei" },
@@ -652,27 +679,10 @@
             h("p", { class: "muted small", text: "Ein Name pro Zeile. Aus „Max Muster“ wird max.muster@" + C.schulDomain + " (ä → ae usw.). Bitte die Adressen danach kurz prüfen." }),
             namen, hinzuMeldung,
             h("div", { class: "row", style: "margin-top:8px" }, knopf("Hinzufügen", hinzufuegen))))),
-      h("div", { class: "card" }, h("h2", { text: "Teilnehmende (" + bt.length + (offen.length ? " + " + offen.length + " eingetragen" : "") + ")" }),
-        bt.length || offen.length ? tl : h("p", { class: "muted" }, "Noch niemand im Kurs. ",
-          k.archiviert || offenHier ? null : h("button", { class: "leise", type: "button", text: "Studierende hinzufügen", on: { click: hinzuUmschalten } })),
-        lokal() ? h("p", { class: "muted small", style: "margin:10px 0 0", text: "Testbetrieb: Hier erscheint nur, wer in diesem Browser beigetreten ist. Mit der SharePoint-Freigabe sehen Sie alle." }) : null),
-      h("div", { class: "card" }, h("h2", { text: "Themengebiete" }),
-        h("div", { class: "chips" }, ...(k.themen || []).map(function (th) {
-          var extra = standardThemen(k.fach, k.modul).indexOf(th) < 0;
-          return h("span", { class: "chip" + (extra ? " extra" : ""), title: extra ? "aus einem anderen Modul" : "", text: th });
-        })),
-        h("p", { class: "small", style: "margin:10px 0 0" }, h("a", { href: "#bearbeiten=" + k.id, text: "Themengebiete ändern" }))),
-      h("div", { class: "card" }, h("h2", { text: "Kurs verwalten" }),
-        h("p", { class: "muted small", text: k.archiviert
-          ? "Der Kurs ist archiviert. Studierende sehen ihn unter „Frühere Kurse“ und können weiter wiederholen. Neue Beitritte sind nicht vorgesehen."
-          : "Am Semesterende archivieren: Der Kurs rutscht bei Ihnen ins Archiv, Studierende finden ihn weiter unter „Frühere Kurse“ zum Wiederholen." }),
-        h("div", { class: "row" },
-          k.archiviert ? knopf("Wiederherstellen", function () { return inhaltSetzen({ archiviert: false }, "Der Kurs ist wieder aktiv."); })
-            : knopf("Archivieren", function () { return inhaltSetzen({ archiviert: true, archiviertAm: new Date().toISOString() }, "Der Kurs ist archiviert."); }, "sec"),
-          sicherKnopf("Kurs löschen", "Wirklich löschen? Das kann man nicht rückgängig machen.", async function () {
-            await zeilenLoeschen([kursZeile(id)].concat(beitritte(id)));
-            location.hash = "";
-          })))
+      h("div", { class: "card" }, h("div", { class: "row kopfzeile" }, h("h2", { text: "Teilnehmende (" + bt.length + (offen.length ? " + " + offen.length + " eingetragen" : "") + ")" }),
+          k.archiviert || offenHier ? null : knopf("+ Studierende hinzufügen", hinzuUmschalten)),
+        bt.length || offen.length ? tl : h("p", { class: "muted", text: "Noch niemand im Kurs." }),
+        lokal() ? h("p", { class: "muted small", style: "margin:10px 0 0", text: "Testbetrieb: Hier erscheint nur, wer in diesem Browser beigetreten ist. Mit der SharePoint-Freigabe sehen Sie alle." }) : null)
     );
   }
 
@@ -701,8 +711,8 @@
     var hs = location.hash, m;
     if (istLehrkraft() && hs !== "#studierende") {
       if (!profilZeile() || hs === "#faecher") return faecherWahl();
-      if ((m = /^#kurs=([A-Z0-9]+)$/.exec(hs))) return kursSeite(m[1]);
-      if ((m = /^#bearbeiten=([A-Z0-9]+)$/.exec(hs))) return kursForm(m[1]);
+      if ((m = /^#kurs=([A-Z0-9]+)(&hinzu)?$/.exec(hs))) { if (m[2]) hinzuOffen = m[1]; return kursSeite(m[1]); }
+      if ((m = /^#(?:einstellungen|bearbeiten)=([A-Z0-9]+)$/.exec(hs))) return kursForm(m[1]);
       if ((m = /^#neu(?:=(.*))?$/.exec(hs))) return kursForm(null, m[1] ? decodeURIComponent(m[1]) : null);
       if ((m = /^#qr=([A-Z0-9]+)$/.exec(hs))) return beamer(m[1]);
       return lehrerStart();
