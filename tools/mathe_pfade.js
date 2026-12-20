@@ -3,15 +3,15 @@
  {
   "id": "v-m6-aenderungsraten",
   "m": 6,
-  "v": 3,
-  "neu": "Fassung 3: Einstiegsfragen, Formeln als echte Brüche, Tabellen und Graphen zu Sekante und Tangente.",
+  "v": 4,
+  "neu": "Fassung 4: Momentane Änderungsrate durchgehend am Beispiel des Autos, Sekante zum Verschieben (springt in die Tangente), Tabelle zum Ausfüllen, Grenzwert mit lim, Verweis auf die Ableitungsregeln.",
   "titel": "Änderungsraten",
-  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente). Etwa 60 Minuten.",
+  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differentialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast."
+    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differenzialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast."
    },
    {
     "typ": "text",
@@ -30,7 +30,7 @@
    {
     "typ": "text",
     "titel": "Mittlere Änderungsrate (Differenzenquotient)",
-    "text": "An einem Frühlingstag wird jede Stunde die Temperatur gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:\n[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde\n\n[[Grafik 1]]\n\n**Was heißt „im Mittel“?** In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die Sekante.\n\n**Allgemein:** Die mittlere Änderungsrate einer Funktion f im Intervall [a; b] ist\n[[f(b) − f(a) | b − a]]\nDieser Bruch heißt **Differenzenquotient**. Die Einheit ist immer „Einheit von f pro Einheit von x“, hier °C pro Stunde.\n\n[[Grafik 2]]\n\nAm Graphen ist die mittlere Änderungsrate die **Steigung der Sekante** durch die Punkte (a | f(a)) und (b | f(b)).",
+    "text": "An einem Frühlingstag wird jede Stunde die Temperatur gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:\n[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde\n\n[[Grafik 1]]\n\n**Was heißt „im Mittel“?** In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.\n\n**Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. Die mittlere Änderungsrate von f im Intervall [a; b] ist\n[[f(b) − f(a) | b − a]]\nIn unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2\n\nDieser Bruch heißt **Differenzenquotient**. Am Graphen ist er die **Steigung der Sekante** durch die Punkte (a | f(a)) und (b | f(b)). Die Einheit ist immer „Einheit von f pro Einheit von x“, hier °C pro Stunde.",
     "graphs": [
      {
       "x": "Uhrzeit",
@@ -79,76 +79,53 @@
           19
          ]
         ]
-       }
-      ],
-      "unter": "Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Sie steigt gleichmäßig um 2 °C pro Stunde."
-     },
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 10,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "0.25*x^2+1"
-       },
-       {
-        "name": "Sekante",
-        "f": "1.5*x-0.25",
-        "von": 0.3,
-        "bis": 6
        },
        {
         "p": [
          [
-          1,
-          1.25
+          8,
+          10
          ],
          [
-          5,
-          1.25
+          12,
+          10
          ],
          [
-          5,
-          7.25
+          12,
+          18
          ]
         ]
        }
       ],
       "marken": [
        {
-        "x": 1,
-        "y": 1.25,
-        "t": "(a | f(a))",
+        "x": 8,
+        "y": 10,
+        "t": "(8 | 10)",
         "pos": "ol"
        },
        {
-        "x": 5,
-        "y": 7.25,
-        "t": "(b | f(b))",
-        "pos": "r"
+        "x": 12,
+        "y": 18,
+        "t": "(12 | 18)",
+        "pos": "ol"
        },
        {
-        "x": 3,
-        "y": 1.25,
-        "t": "b − a",
+        "x": 10,
+        "y": 10,
+        "t": "4 h",
         "pos": "u",
         "punkt": false
        },
        {
-        "x": 5,
-        "y": 4.25,
-        "t": "f(b) − f(a)",
+        "x": 12,
+        "y": 14,
+        "t": "8 °C",
         "pos": "r",
         "punkt": false
        }
       ],
-      "unter": "Die rote Sekante verbindet die Punkte (a | f(a)) und (b | f(b)). Das grüne Steigungsdreieck zeigt den Nenner b − a und den Zähler f(b) − f(a)."
+      "unter": "Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Grün: Steigungsdreieck, 4 h nach rechts und 8 °C nach oben. Die Sekante steigt gleichmäßig um 2 °C pro Stunde."
      }
     ]
    },
@@ -164,12 +141,57 @@
    },
    {
     "typ": "text",
-    "titel": "Momentane Änderungsrate (Differentialquotient)",
-    "text": "Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.\n\n**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**\nVielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die mittlere Änderungsrate beschreibt einen ganzen Zeitraum. Der Tacho zeigt die Änderungsrate in einem Augenblick: die **momentane Änderungsrate**.\n\n**Wie rechnet man sie aus?** Mach das Intervall [a; b] immer kleiner, b rückt also immer näher an a heran. Die Sekante dreht sich dabei und wird am Ende zur **Tangente** an der Stelle a.\n\n[[Grafik 1]]\n\nFür f(x) = x² und a = 3 ergeben sich diese Sekantensteigungen [[f(b) − f(3) | b − 3]]:\n\n| b | 5 | 4 | 3,1 | 3,01 |\n| Steigung der Sekante | 8 | 7 | 6,1 | 6,01 |\n\nDie Werte nähern sich 6. Die Tangente an der Stelle 3 hat also die Steigung 6.\n\nDie Steigung der Tangente heißt momentane Änderungsrate oder **Differentialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“. Hier ist f′(3) = 6.\n\nMit der Ableitungsregel geht es schneller: f′(x) = 2x, also f′(3) = 2 · 3 = 6.",
+    "titel": "Momentane Änderungsrate: Wie schnell genau jetzt?",
+    "text": "Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.\n\n**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**\nVielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die 90 km/h sind eine mittlere Geschwindigkeit für zwei Stunden. Der Tacho zeigt die Geschwindigkeit in einem Augenblick: die **momentane Geschwindigkeit**.\n\n**Kann man die ausrechnen?** Wir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:\n\n| t in s | 0 | 1 | 2 | 3 | 4 | 5 |\n| s in m | 0 | 1 | 4 | 9 | 16 | 25 |\n\nDer Weg ist also s(t) = t².\n\n**Wie schnell ist das Auto genau 3 Sekunden nach dem Start?**\nEin erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:\n[[s(5) − s(3) | 5 − 3]] = [[25 m − 9 m | 5 s − 3 s]] = [[16 m | 2 s]] = 8 m/s\nDas ist aber ein Durchschnitt über 2 Sekunden, und das Auto wird in dieser Zeit immer schneller. Genau bei 3 s ist es also langsamer als 8 m/s.\n\n[[Grafik 1]]\n\n**Idee:** Mach das Zeitintervall immer kürzer, also [3; 4], [3; 3,5], [3; 3,1] … Dann wird die mittlere Geschwindigkeit der momentanen immer ähnlicher. Im nächsten Schritt probierst du das selbst aus.",
     "graphs": [
      {
-      "x": "x",
-      "y": "f(x)",
+      "x": "t in s",
+      "y": "s in m",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 36,
+      "ystep": 4,
+      "kurven": [
+       {
+        "name": "s",
+        "f": "x^2"
+       }
+      ],
+      "sekante": {
+       "a": 3,
+       "b": 5,
+       "von": 0,
+       "bis": 6,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "s",
+       "ex": "s",
+       "ey": "m",
+       "er": "m/s",
+       "was": "Mittlere Geschwindigkeit im Zeitintervall"
+      },
+      "unter": "Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den orangen Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung: Sekante verschieben",
+    "aufgaben": [
+     "m6-ae-sek-tab",
+     "m6-ae-tacho"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Mittelwert zum Augenblick: der Grenzwert",
+    "text": "In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | 8 | 7 | 6,1 | 6,01 | 6,001 |\n\nGenau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\nDann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):\n\nv(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Und am Graphen?** Rückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.\n\n[[Grafik 1]]\n\n**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“:\n\nf′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n\nIn der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:\nf′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\nManche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.\n\n**Was bedeutet f′(a) im Kontext?** Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.\n\n**Geht das auch schneller?** Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "s in m",
       "xmin": 0,
       "xmax": 6,
       "xstep": 1,
@@ -178,7 +200,7 @@
       "ystep": 5,
       "kurven": [
        {
-        "name": "f",
+        "name": "s",
         "f": "x^2",
         "von": 0,
         "bis": 5.4
@@ -217,7 +239,7 @@
         "punkt": true
        }
       ],
-      "unter": "Blau: f(x) = x². Rot gestrichelt: Sekante durch (3 | 9) und (5 | 25). Grün gepunktet: Sekante durch (3 | 9) und (4 | 16). Lila: Tangente an der Stelle 3. Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente."
+      "unter": "Blau: s(t) = t². Rot gestrichelt: Sekante von 3 s bis 5 s (Steigung 8). Grün gepunktet: Sekante von 3 s bis 4 s (Steigung 7). Lila: Tangente bei t = 3 (Steigung 6). Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente."
      }
     ]
    },
@@ -225,8 +247,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3: momentane Änderungsrate",
     "aufgaben": [
-     "m-d-steigung",
-     "m6-d-geschw",
+     "m6-ae-tangente-ablesen",
+     "m6-ae-fall",
+     "m6-ae-limes",
      "m6-ae-mittel-momentan",
      "m6-d-deuten"
     ]
@@ -234,7 +257,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel | Frage | Am Graphen |\n| absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n| relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n| mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n| momentane Änderungsrate (Differentialquotient) | f′(a) | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde.\n\n**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate."
+    "text": "| Begriff | Formel | Frage | Am Graphen |\n| absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n| relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n| mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n| momentane Änderungsrate (Differenzialquotient) | f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]] | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde oder m pro s.\n\n**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate.\n\n**Wie geht es weiter?** Wie man f′(a) schnell berechnet, zeigt der [[Lernpfad: Ableitungsregeln]]."
    },
    {
     "typ": "aufgaben",

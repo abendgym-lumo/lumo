@@ -116,6 +116,14 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
+.isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
+.isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
+.isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
+.paper .isek-ctl,.paper .isek-out{display:none}
+.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}
+.pflink{font-weight:600}
+.ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}.pgraph .pcap{font-size:14px;color:var(--mut,#667);margin:6px 2px 0;line-height:1.4}
 .tlist{display:grid;gap:6px}
@@ -234,17 +242,28 @@ function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 /* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
 /* patch6: 'zuord' (Zuordnung), 'teile' (mehrteilig), mc mit n>1 (z. B. 2 aus 5) */
-const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile';
+const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle';
 const isOffen=t=>t?.typ==='offen';
 const isMulti=t=>t?.typ==='mc'&&(+t.n||1)>1;
-const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig'};
+const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle'};
+/* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
+   Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
+const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
+const tbShow=(c,I)=>tplRaw(String(c).slice(1),I?.vals||{},{});
+const tbNum=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ')};
+/* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
+const rT=h=>String(h).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+/* dasselbe als reiner Text für Word */
+const pT=s=>String(s).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.graph||t.teile?.some(x=>x.graph)?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
 const FORMATE={typ1:'Typ 1',typ2:'Typ 2'};
 const katChips=t=>(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
-const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen'};
+const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle'};
 const artOf=t=>isMulti(t)?'multi':t.typ||'calc';
 const fkOk=t=>{const f=st.fk||{};return(!f.stufe||t.stufe===f.stufe)&&(!f.format||t.format===f.format)&&(!f.art||artOf(t)===f.art)};
 function fkBar(list){
@@ -258,7 +277,7 @@ const LKRE=/\{\{([^{}]+)\}\}/g;
 function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
 const LKSEL={};
 /* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,kurven:[{p:[[x,y],…]}|{f:'…x…',von?,bis?},…], name?} */
-function graphSVG(g,vals){
+function graphSVG(g,vals,opt){
   if(!g)return'';
   const W=560,Hh=340,L=58,R=24,T=36,B=50;const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;
   const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>Hh-B-(y-y0)/(y1-y0)*(Hh-T-B);
@@ -280,9 +299,52 @@ function graphSVG(g,vals){
   });
   (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o';if(m.punkt!==false)o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;
     const d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']}[pos]||[0,-10,'middle'];if(m.t)o+=`<text x="${(px+d[0]).toFixed(1)}" y="${(py+d[1]).toFixed(1)}" text-anchor="${d[2]}" font-size="14" font-weight="bold" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(m.t)}</text>`});
+  if(g.sekante)o+=sekSVG(g,vals,opt,{X,Y,x0,x1,y0,y1,nf});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
 }
-const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphSVG(t.graph,I?.vals)}</div>`:'';
+const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphBox(t.graph,I?.vals)}</div>`:'';
+/* patch11: Sekante zum Verschieben. graph.sekante = {a, b, kurve?, von?, bis?, schritt?, var?, fn?, bn?, ex?, ey?, er?, was?, tangente?}
+   a fester Punkt, b Startwert des verschiebbaren Punkts B, kurve = Index der Funktionskurve (f), ex/ey/er = Einheiten von x, f und Steigung. */
+const ISEK={},ISEKB={},ISEKT={};let ISEKDRAG=null;
+const sekF=(g,vals)=>{const k=(g.kurven||[])[g.sekante.kurve||0];return x=>{try{return ev(k.f,{...(vals||{}),x})}catch(e){return NaN}}};
+const sekN=v=>de(+(+v).toPrecision(9)).replace(/^-/,'−');
+function sekSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const a=+S.a,b=opt&&opt.b!=null?+opt.b:+S.b,fa=F(a),fb=F(b);let o='';
+  const line=(m,col,dash,wd)=>{let xa=x0,xb=x1;if(m){const p=x0-(fa-y0)/m+a-x0,q=a+(y1-fa)/m;xa=Math.max(x0,Math.min(p,q));xb=Math.min(x1,Math.max(p,q))}if(!(xb>xa))return'';return`<line x1="${X(xa).toFixed(1)}" y1="${Y(fa+m*(xa-a)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fa+m*(xb-a)).toFixed(1)}" stroke="${col}" stroke-width="${wd}" ${dash?`stroke-dasharray="${dash}"`:''}/>`};
+  const lab=(x,y,t,anc,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" font-weight="bold" fill="${col||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`;
+  const h=1e-5,mt=(F(a+h)-F(a-h))/(2*h);const snap=sekSnap(S,a,b);
+  if(snap){o+=line(mt,'#7d3c98','',3.4);const xr=Math.min(x1,a+(y1-fa)/(mt||1e-9)),xe=Math.max(a,Math.min(x1,xr))-0.05*(x1-x0);o+=lab(X(xe),Y(fa+mt*(xe-a))+22,'Tangente','end','#7d3c98')}
+  else if(opt?.tan)o+=line(mt,'#7d3c98','10 4 2 4',2.4);
+  const ok=!snap&&Math.abs(b-a)>1e-12&&isFinite(fb);
+  if(ok){const m=(fb-fa)/(b-a);o+=line(m,'#c0392b','',2.6);
+    o+=`<polyline points="${X(a).toFixed(1)},${Y(fa).toFixed(1)} ${X(b).toFixed(1)},${Y(fa).toFixed(1)} ${X(b).toFixed(1)},${Y(fb).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+    const v=S.var||'x',fn=S.fn||'f';
+    if(Math.abs(X(b)-X(a))>70)o+=lab((X(a)+X(b))/2,Y(fa)+(fb>=fa?20:-10),`Δ${v} = ${sekN(b-a)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
+    if(Math.abs(Y(fb)-Y(fa))>34)o+=lab(X(b)+(b>a?10:-10),(Y(fa)+Y(fb))/2+5,`Δ${fn} = ${sekN(fb-fa)}${S.ey?' '+S.ey:''}`,b>a?'start':'end','#1e8449')}
+  o+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(fa).toFixed(1)}" r="5" fill="#222"/>`+lab(X(a)-8,Y(fa)-10,`A(${sekN(a)} | ${sekN(fa)})`,'end');
+  if(isFinite(fb)){const bx=X(b),by=Y(Math.max(y0,Math.min(y1,fb)));o+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`;
+    if(Math.abs(X(b)-X(a))>50||Math.abs(by-Y(fa))>40)o+=lab(bx+(b>a?-12:12),by-14,'B',b>a?'end':'start','#d35400')}
+  return o}
+function graphBox(g,vals){if(!g)return'';if(!g.sekante)return graphSVG(g,vals);
+  const id='s'+hash(JSON.stringify(g)+'|'+JSON.stringify(vals||{})).toString(36);ISEK[id]={g,vals:vals||{}};const S=g.sekante;const bn=S.bn||'b';
+  return`<div class="isek" data-isek="${id}"><div class="isek-svg">${graphSVG(g,vals,{b:sekB(id),tan:ISEKT[id]})}</div>
+  <div class="isek-ctl"><label>${esc(bn)} =<input type="text" data-isekb="${id}" inputmode="decimal" autocomplete="off" value="${esc(sekN(sekB(id)).replace('−','-'))}" aria-label="Wert für ${esc(bn)}"></label>${S.tangente?`<label class="small"><input type="checkbox" data-isekt="${id}" ${ISEKT[id]?'checked':''}> Tangente bei ${esc(S.var||'x')} = ${esc(sekN(S.a))} zeigen</label>`:''}<span class="small mut">Zieh den orangen Punkt B oder tippe einen Wert für ${esc(bn)} ein.</span></div>
+  <div class="isek-out" aria-live="polite">${sekOut(id)}</div></div>`}
+const sekB=id=>ISEKB[id]??+ISEK[id].g.sekante.b;
+const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
+function sekOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals);const a=+S.a,b=sekB(id),fn=S.fn||'f',bn=S.bn||'b';
+  const ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'',er=S.er?' '+S.er:'';const n=sekN,fr=(z,d)=>`<span class="frac"><span>${esc(z)}</span><span>${esc(d)}</span></span>`;
+  if(Math.abs(b-a)<1e-12)return`<b>${esc(bn)} = ${n(a)} geht nicht:</b> ${fr(`${fn}(${n(a)}) − ${fn}(${n(a)})`,`${n(a)} − ${n(a)}`)} = ${fr('0','0')}. Durch 0 kann man nicht dividieren. Darum lässt man ${esc(bn)} nur immer näher an ${n(a)} heranrücken.`;
+  const fa=F(a),fb=F(b);if(!isFinite(fb))return'Für diesen Wert ist die Funktion nicht definiert.';
+  const p=Math.min(a,b),q=Math.max(a,b);const sn=sekSnap(S,a,b)?`<br><span style="color:#7d3c98"><b>So kurz ist das Intervall, dass die Sekante von der Tangente nicht mehr zu unterscheiden ist.</b> Lila: die Tangente bei ${esc(S.var||'x')} = ${n(a)}.</span>`:'';
+  return`${esc(S.was||'Steigung der Sekante im Intervall')} [${n(p)}; ${n(q)}]:<br>${fr(`${fn}(${n(b)}) − ${fn}(${n(a)})`,`${n(b)} − ${n(a)}`)} = ${fr(`${n(fb)}${ey} − ${n(fa)}${ey}`,`${n(b)}${ex} − ${n(a)}${ex}`)} = ${fr(`${n(fb-fa)}${ey}`,`${n(b-a)}${ex}`)} = <b>${n((fb-fa)/(b-a))}${esc(er)}</b>${sn}`}
+function sekUpd(id,fromDrag){document.querySelectorAll(`.isek[data-isek="${id}"]`).forEach(box=>{const {g,vals}=ISEK[id];box.querySelector('.isek-svg').innerHTML=graphSVG(g,vals,{b:sekB(id),tan:ISEKT[id]});box.querySelector('.isek-out').innerHTML=sekOut(id);const inp=box.querySelector('[data-isekb]');if(fromDrag&&inp)inp.value=sekN(sekB(id)).replace('−','-')})}
+function sekMove(e){const {id,el}=ISEKDRAG;const {g}=ISEK[id];const S=g.sekante;const r=el.getBoundingClientRect();if(!r.width)return;const px=(e.clientX-r.left)/r.width*560;const x0=+g.xmin||0,x1=+g.xmax;
+  const stp=+S.schritt||0.1;let x=x0+(px-58)/(560-58-24)*(x1-x0);x=+(Math.round(x/stp)*stp).toFixed(6);x=Math.min(S.bis??x1,Math.max(S.von??x0,x));if(x===sekB(id))return;ISEKB[id]=x;sekUpd(id,true)}
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.isek-svg');if(!el)return;const id=el.closest('.isek')?.dataset.isek;if(!ISEK[id])return;e.preventDefault();try{el.setPointerCapture(e.pointerId)}catch(_){}ISEKDRAG={id,el};sekMove(e)});
+document.addEventListener('pointermove',e=>{if(ISEKDRAG)sekMove(e)});
+['pointerup','pointercancel'].forEach(n=>document.addEventListener(n,()=>{ISEKDRAG=null}));
+document.addEventListener('input',e=>{const id=e.target.dataset?.isekb;if(!id||!ISEK[id])return;const S=ISEK[id].g.sekante;const v=tbNum(e.target.value);if(!isFinite(v))return;const lo=S.von??(+ISEK[id].g.xmin||0),hi=S.bis??+ISEK[id].g.xmax;if(v<lo||v>hi)return;ISEKB[id]=v;sekUpd(id,false)});
+document.addEventListener('change',e=>{const id=e.target.dataset?.isekt;if(!id||!ISEK[id])return;ISEKT[id]=e.target.checked;sekUpd(id,false)});
 function graphToText(g){if(!g)return'';const r=[`x: ${g.x||''}; ${de(g.xmin||0)} bis ${de(g.xmax)} Schritt ${de(g.xstep||1)}`,`y: ${g.y||''}; ${de(g.ymin||0)} bis ${de(g.ymax)} Schritt ${de(g.ystep||1)}`];(g.kurven||[]).forEach(k=>r.push(`Kurve${k.name?' '+k.name:''}: `+(k.f?`f(x)=${k.f}`:k.p.map(q=>de(q[0])+' '+de(q[1])).join('; '))));return r.join('\n')}
 function textToGraph(s){
   const lines=String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return undefined;
@@ -527,10 +589,15 @@ const BANK=[
 {id:'m6-ae-tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Mittlere Änderungsrate aus Messwerten',text:'An einem Regentag wird der Wasserstand W in einer Regentonne gemessen (W in cm, t in Stunden nach Beginn der Messung): W(0) = 8, W(2) = 12, W(4) = 14, W(6) = 24. Berechne die mittlere Änderungsrate des Wasserstands im Intervall [2; 6] in cm pro Stunde. Gib nur die Zahl ein.',f:'(24-12)/(6-2)',u:'',hint:'Mittlere Änderungsrate = (W(6) − W(2)) / (6 − 2)',lsg:'(W(6) − W(2)) / (6 − 2) = (24 − 12) / 4 = 3 cm pro Stunde',err:[['(14-12)/2','Das ist nur das Intervall [2; 4]. Gesucht ist [2; 6].'],['24-12','Das ist die absolute Änderung. Dividiere noch durch die Intervalllänge 6 − 2 = 4.'],['(24-12)/6','Die Intervalllänge ist 6 − 2 = 4, nicht 6.']]},
 {id:'m6-ae-sekante',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Sekantensteigung am Graphen',text:'Abgebildet ist der Graph von f(x) = 0,5·x² mit einer Sekante (gestrichelt). Lies f(2) und f(4) ab und berechne die mittlere Änderungsrate von f im Intervall [2; 4]. Das ist die Steigung der Sekante durch die Punkte (2 | f(2)) und (4 | f(4)).',graph:{x:'x',y:'f(x)',xmin:0,xmax:5,ymin:0,ymax:13,xstep:1,ystep:1,kurven:[{name:'f',f:'0.5*x^2'},{p:[[1.5,0.5],[2,2],[4,8],[5,11]]}]},f:'(8-2)/(4-2)',u:'',hint:'f(2) = 2 und f(4) = 8. Teile die Änderung der y-Werte durch die Änderung der x-Werte.',lsg:'(f(4) − f(2)) / (4 − 2) = (8 − 2) / 2 = 3',err:[['8-2','Das ist die Änderung der Funktionswerte. Dividiere noch durch die Intervalllänge 4 − 2 = 2.'],['4','Das ist f′(4), die momentane Änderungsrate an der Stelle 4. Gesucht ist die mittlere im Intervall [2; 4].']]},
 {id:'m6-ae-einheit',typ:'mc',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.3',ti:'Einheit einer Änderungsrate',text:'K(t) ist der Kontostand in €, t ist die Zeit in Monaten. Welche Einheit hat die mittlere Änderungsrate (K(6) − K(2)) / (6 − 2)?',opts:['€ pro Monat','€','Monate pro €','Prozent'],fb:['','€ ist die Einheit der absoluten Änderung K(6) − K(2). Durch die Division durch Monate wird daraus „€ pro Monat“.','Umgekehrt: Im Zähler stehen €, im Nenner Monate.','Prozent wäre eine relative Änderung. Hier wird nicht durch einen Anfangswert geteilt.'],hint:'Einheit des Zählers geteilt durch Einheit des Nenners.',lsg:'Zähler in €, Nenner in Monaten: Die Einheit ist € pro Monat.'},
-{id:'m6-ae-mittel-momentan',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Sekante und Tangente',text:'Die mittlere Änderungsrate im Intervall [a; b] ist die Steigung der {{Sekante|Tangente}} durch die Punkte (a | f(a)) und (b | f(b)). Die momentane Änderungsrate an der Stelle a ist die Steigung der {{Tangente|Sekante}} an der Stelle a. Man erhält sie, indem man das Intervall immer {{kleiner|größer}} macht. Sie heißt {{Differentialquotient|Differenzenquotient}} und wird mit f′(a) bezeichnet.',hint:'Differenzenquotient = Sekante = mittlere Änderungsrate. Differentialquotient = Tangente = momentane Änderungsrate.',lsg:'Mittlere Änderungsrate: Sekante (Differenzenquotient). Momentane Änderungsrate: Tangente (Differentialquotient f′(a)), Grenzwert für immer kleinere Intervalle.'},
+{id:'m6-ae-mittel-momentan',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Sekante und Tangente',text:'Die mittlere Änderungsrate im Intervall [a; b] ist die Steigung der {{Sekante|Tangente}} durch die Punkte (a | f(a)) und (b | f(b)). Die momentane Änderungsrate an der Stelle a ist die Steigung der {{Tangente|Sekante}} an der Stelle a. Man erhält sie, indem man das Intervall immer {{kleiner|größer}} macht. Sie heißt {{Differenzialquotient|Differenzenquotient}} und wird mit f′(a) bezeichnet.',hint:'Differenzenquotient = Sekante = mittlere Änderungsrate. Differenzialquotient = Tangente = momentane Änderungsrate.',lsg:'Mittlere Änderungsrate: Sekante (Differenzenquotient). Momentane Änderungsrate: Tangente (Differenzialquotient f′(a)), Grenzwert für immer kleinere Intervalle.'},
 {id:'m6-ae-zuord',typ:'zuord',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.3',ti:'Änderungsmaße deuten',text:'N(t) ist die Anzahl der Mitglieder eines Vereins, t in Jahren seit der Gründung (t = 0). Ordne jedem Ausdruck die passende Bedeutung zu.',paare:[['N(7) − N(0)','Zunahme der Mitgliederzahl in den ersten 7 Jahren'],['(N(7) − N(0)) / 7','durchschnittliche Zunahme pro Jahr in den ersten 7 Jahren'],['N′(7)','momentane Änderungsrate der Mitgliederzahl 7 Jahre nach der Gründung'],['(N(7) − N(0)) / N(0)','relative Änderung der Mitgliederzahl in den ersten 7 Jahren']],extra:['Mitgliederzahl 7 Jahre nach der Gründung','Zeitpunkt, an dem der Verein 7 Mitglieder hat'],hint:'Differenz = absolute Änderung, durch Zeit = mittlere Änderungsrate, durch Anfangswert = relative Änderung, Ableitung = momentane Änderungsrate.',lsg:'N(7) − N(0): absolute Änderung. (N(7) − N(0)) / 7: mittlere Änderungsrate pro Jahr. N′(7): momentane Änderungsrate. (N(7) − N(0)) / N(0): relative Änderung.'},
 {id:'m6-ae-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.2',ti:'Mittlere und momentane Änderungsrate',text:'Gegeben ist die Funktion f mit f(x) = x². Welche zwei Aussagen sind richtig?',opts:['Die mittlere Änderungsrate von f im Intervall [1; 3] ist 4.','Die momentane Änderungsrate von f an der Stelle x = 3 ist 6.','Die momentane Änderungsrate von f an der Stelle x = 1 ist 1.','Die mittlere Änderungsrate von f im Intervall [0; 2] ist 4.','Die mittlere Änderungsrate von f ist in jedem Intervall gleich groß.'],fb:['','','f(1) = 1 ist der Funktionswert. Die momentane Änderungsrate ist f′(1) = 2.','(f(2) − f(0)) / (2 − 0) = 4 / 2 = 2. Vermutlich fehlt die Division durch die Intervalllänge.','Das gilt nur für lineare Funktionen. Bei x² wird die Steigung immer größer.'],hint:'Mittlere: (f(b) − f(a)) / (b − a). Momentane: f′(x) = 2x.',lsg:'[1; 3]: (9 − 1) / 2 = 4. f′(3) = 2 · 3 = 6. Falsch: f′(1) = 2, im Intervall [0; 2] ist die mittlere Änderungsrate 2, und bei x² ist sie nicht überall gleich.'},
 {id:'m6-ae-bevoelkerung',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.1',ti:'Einwohnerzahl: relative Änderung',text:'Die Einwohnerzahl einer Gemeinde betrug im Jahr 2015 genau 4000, im Jahr 2025 betrug sie {b}. Berechne die relative Änderung der Einwohnerzahl von 2015 bis 2025 in Prozent. Eine Abnahme gibst du mit Minus an.',vars:{b:{w:[3800,4200,4400,4600]}},f:'(b-4000)/4000',u:'',std:'%',anz:'%',hint:'Relative Änderung = (Wert 2025 − Wert 2015) / Wert 2015',lsg:'({b} − 4000) / 4000 = {=b-4000} / 4000 = {=(b-4000)/4000} = {=(b-4000)/40} %',err:[['(b-4000)/400000','Du hast die Dezimalzahl eingegeben. Gib das Ergebnis in Prozent an: {=(b-4000)/4000} = {=(b-4000)/40} %.'],['(b-4000)/b','Du hast durch den Wert von 2025 geteilt. Die relative Änderung bezieht sich auf den Anfangswert 4000.'],['(b-4000)/100','Das ist die absolute Änderung (Anzahl der Personen). Teile sie noch durch den Anfangswert 4000.'],['(4000-b)/4000','Vorzeichen prüfen: neuer Wert minus alter Wert.']]},
+{id:'m6-ae-sek-tab',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Sekante verschieben: Auto an der Ampel',text:'Ein Auto fährt an der Ampel los. Nach t Sekunden hat es den Weg s(t) = t² zurückgelegt (s in Metern). Wie schnell ist es genau 3 Sekunden nach dem Start? Stell dazu den Punkt B nacheinander auf die Zeitpunkte b aus der Tabelle und trag jeweils die mittlere Geschwindigkeit im Zeitintervall [3; b] ein. Werte wie 3,01 tippst du im Feld b ein.',graph:{x:'t in s',y:'s in m',xmin:0,xmax:6,xstep:1,ymin:0,ymax:36,ystep:4,kurven:[{name:'s',f:'x^2'}],sekante:{a:3,b:5,von:0,bis:6,schritt:0.1,var:'t',fn:'s',ex:'s',ey:'m',er:'m/s',was:'Mittlere Geschwindigkeit im Zeitintervall'}},tab:[['b in s','5','4','3,5','3,1','3,01'],['mittlere Geschwindigkeit in m/s','?8','?7','?6,5','?6,1','?6,01']],hint:'Unter dem Graphen steht für jedes b die Rechnung und das Ergebnis. Den Wert 3,01 kannst du nicht ziehen, den tippst du im Feld b ein.',lsg:'Mittlere Geschwindigkeit = [[s(b) − s(3) | b − 3]]. Zum Beispiel für b = 4: [[16 m − 9 m | 4 s − 3 s]] = 7 m/s. Je näher b an 3 liegt, desto näher liegt das Ergebnis bei 6 m/s.'},
+{id:'m6-ae-tacho',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Was zeigt der Tacho?',text:'Das Auto von vorhin: s(t) = t² (s in Metern, t in Sekunden). In den Zeitintervallen [3; 4], [3; 3,1] und [3; 3,01] beträgt die mittlere Geschwindigkeit 7 m/s, 6,1 m/s und 6,01 m/s. Welche Geschwindigkeit zeigt der Tacho genau 3 Sekunden nach dem Start? Gib das Ergebnis in m/s an.',f:'6',u:'m/s',std:'m/s',gr:'eine Geschwindigkeit',tol:0.001,hint:'Welcher Zahl kommen 7; 6,1; 6,01; … immer näher?',lsg:'Die mittleren Geschwindigkeiten 8; 7; 6,5; 6,1; 6,01 … nähern sich 6 m/s. Genau 3 Sekunden nach dem Start fährt das Auto also mit 6 m/s. Das sind 6 · 3,6 = 21,6 km/h.',err:[['6.01','6,01 m/s ist noch eine mittlere Geschwindigkeit, nämlich über 0,01 Sekunden. Gesucht ist die Zahl, der sich die Ergebnisse immer weiter nähern.'],['6.1','6,1 m/s ist die mittlere Geschwindigkeit im Intervall [3; 3,1]. Mach das Intervall noch kürzer.'],['7','7 m/s ist die mittlere Geschwindigkeit im Intervall [3; 4]. Mach das Intervall kürzer.'],['9','9 ist der Weg s(3) in Metern, keine Geschwindigkeit.'],['3','Das ist die mittlere Geschwindigkeit seit dem Start: 9 m in 3 s. Das Auto wird aber immer schneller.']]},
+{id:'m6-ae-fall',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.2',ti:'Fallender Stein: Geschwindigkeit nach 2 s',text:'Ein Stein fällt von einer Brücke. Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen. Es gilt s(2) = 20, s(3) = 45, s(2,1) = 22,05 und s(2,01) = 20,2005. Berechne die mittleren Geschwindigkeiten in den Zeitintervallen. Welcher Zahl nähern sie sich? Trag diese Zahl in die letzte Spalte ein.',graph:{x:'t in s',y:'s in m',xmin:0,xmax:3.5,xstep:0.5,ymin:0,ymax:60,ystep:10,kurven:[{name:'s',f:'5*x^2',bis:3.4}],marken:[{x:2,y:20,t:'(2 | 20)',pos:'ol'},{x:3,y:45,t:'(3 | 45)',pos:'ol'}]},tab:[['Zeitintervall in s','[2; 3]','[2; 2,1]','[2; 2,01]','genau bei t = 2'],['Geschwindigkeit in m/s','?25','?20,5','?20,05','?20']],fb:['Teile s(3) − s(2) durch die Zeit 3 − 2 = 1.','Rechne (22,05 − 20) : 0,1. Durch 0,1 teilen heißt: Komma eine Stelle nach rechts.','Rechne (20,2005 − 20) : 0,01. Durch 0,01 teilen heißt: Komma zwei Stellen nach rechts.','Schau, welcher Zahl sich 25; 20,5; 20,05 nähern.'],hint:'Mittlere Geschwindigkeit = (s(b) − s(2)) : (b − 2). Durch 0,1 teilen heißt: Komma eine Stelle nach rechts.',lsg:'[2; 3]: [[45 − 20 | 1]] = 25 m/s. [2; 2,1]: [[2,05 | 0,1]] = 20,5 m/s. [2; 2,01]: [[0,2005 | 0,01]] = 20,05 m/s. Die Werte nähern sich 20 m/s. Das passt zur Physik: Im freien Fall ist v = g · t = 10 m/s² · 2 s = 20 m/s.'},
+{id:'m6-ae-tangente-ablesen',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 1.2',ti:'Tangentensteigung ablesen',text:'Abgebildet ist der Graph von f mit f(x) = 0,5 · x² + 1 und die Tangente an der Stelle 2 (lila). Bestimme mit dem grünen Steigungsdreieck die Steigung der Tangente. Das ist die momentane Änderungsrate f′(2).',graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:10,ystep:1,kurven:[{name:'f',f:'0.5*x^2+1',bis:4.2},{p:[]},{p:[[2,3],[3,3],[3,5]]},{name:'Tangente',f:'2*x-1',von:0.5,bis:5,at:150}],marken:[{x:2,y:3,t:'(2 | 3)',pos:'ol'},{x:2.5,y:3,t:'1',pos:'u',punkt:false},{x:3,y:4,t:'2',pos:'r',punkt:false}]},f:'2',u:'',hint:'Steigung = Höhe des Dreiecks durch Breite des Dreiecks.',lsg:'Das Steigungsdreieck geht 1 nach rechts und 2 nach oben. Steigung = 2 : 1 = 2, also f′(2) = 2.',err:[['3','3 ist der Funktionswert f(2). Gesucht ist die Steigung der Tangente.'],['0.5','Umgekehrt: Steigung = Höhe durch Breite, also 2 : 1.'],['1','1 ist nur die Breite des Steigungsdreiecks. Die Steigung ist Höhe durch Breite.']]},
+{id:'m6-ae-limes',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',format:'typ1',gk:'AN 1.2',ti:'Grenzwert deuten',text:'Für eine Funktion f gilt [[lim b → 4]] [[f(b) − f(4) | b − 4]] = 3. Welche Aussage ist richtig?',opts:['Die Tangente an den Graphen von f an der Stelle 4 hat die Steigung 3, also f′(4) = 3.','Der Funktionswert an der Stelle 4 ist 3, also f(4) = 3.','Die Sekante durch die Punkte (3 | f(3)) und (4 | f(4)) hat die Steigung 3.','Man setzt b = 4 ein und erhält 3.'],fb:['','Der Grenzwert ist eine Steigung, kein Funktionswert. f(4) kann eine ganz andere Zahl sein.','Das wäre die mittlere Änderungsrate im festen Intervall [3; 4]. Beim Grenzwert rückt b immer näher an 4 heran.','Mit b = 4 steht im Nenner 4 − 4 = 0. Durch 0 kann man nicht dividieren. Darum braucht man den Grenzwert.'],hint:'lim heißt: b rückt immer näher an 4 heran. Was wird dabei aus der Sekante?',lsg:'Der Grenzwert der Sekantensteigungen ist die Steigung der Tangente an der Stelle 4, also die momentane Änderungsrate f′(4) = 3.'},
 /* ===== M7 ===== */
 {id:'m-i-stamm',stufe:'basis',typ:'mc',m:7,th:'Integralrechnung',ti:'Stammfunktion',text:'Welche Funktion ist eine Stammfunktion von f(x) = 3x²?',opts:['F(x) = x³ + 5','F(x) = 6x','F(x) = 3x³','F(x) = x³ / 3'],fb:['','Das ist die Ableitung von f, nicht die Stammfunktion.','Leite zur Kontrolle ab: (3x³)′ = 9x².','Leite zur Kontrolle ab: (x³/3)′ = x².'],hint:'Probe: Die Ableitung von F muss f ergeben. Eine Konstante darf dazukommen.',lsg:'(x³ + 5)′ = 3x². Jede Funktion x³ + c ist eine Stammfunktion.'},
 {id:'m-i-berechnen',stufe:'training',m:7,th:'Integralrechnung',ti:'Bestimmtes Integral',text:'Berechne das Integral von 0 bis {b} über f(x) = 2x.',vars:{b:{w:[2,3,4,5]}},f:'b^2',u:'',hint:'Stammfunktion F(x) = x². Dann F({b}) − F(0).',lsg:'F(x) = x²: F({b}) − F(0) = {=b*b} − 0 = {=ERG}',err:[['2*b','Das ist f({b}). Du brauchst die Stammfunktion F(x) = x².']]},
@@ -571,7 +638,7 @@ function inst(t,seed,fixed){
   if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
   if(t.typ==='zuord')return{vals,zorder:shuffle([...zuordR(t).keys()],rng)};
   if(t.typ==='teile')return{vals,parts:t.teile.map((x,j)=>inst(x,seed+'#'+j,vals))};
-  if(isOffen(t))return{vals};
+  if(isOffen(t)||t.typ==='tabelle')return{vals};
   if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
 }
@@ -582,7 +649,7 @@ function tplRaw(str,vals,extra){
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
-  prep(t);const a=parseAnswer(input);
+  prep(t);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl ein, z. B. 12,5 m/s oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -612,6 +679,7 @@ function errLabel(t,code){
   if(code[0]==='f'&&t?.err?.[+code.slice(1)])return t.err[+code.slice(1)][1].replace(/\{=[^}]+\}|\{\w+\}/g,'…');
   if(code[0]==='r'){const r=RATIOS.find(x=>x[0].toPrecision(3)===code.slice(1));if(r)return r[1]}
   if(code.startsWith('mc')&&t?.opts)return 'gewählt: '+code.slice(2).split('+').map(i=>'„'+t.opts[+i]+'“').join(', ');
+  if(code.startsWith('tb')&&t?.tab){const c=tbCells(t)[+code.slice(2)];if(c)return 'Tabelle: '+tbLabel(t,c[0],c[1])+' falsch'}
   if(code.startsWith('lk')&&t?.typ==='luecke'){prep(t);const [gi,oi]=code.slice(2).split('-').map(Number);const g=t._lk.gaps[gi];if(g)return `Lücke ${gi+1}: „${g[oi]}“ statt „${g[0]}“`}
   return code;
 }
@@ -728,11 +796,12 @@ function taskBody(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I)+tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`)}
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
-  h=`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I);
+  h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
-  if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${tpl(t.opts[o],I.vals,{})}</span></label>`).join('')}</div>`}
+  if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
   else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>`;
   return h;
 }
@@ -743,8 +812,9 @@ function lsgIn(t,I){
   if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tpl(t.lsg,I.vals,{})}</div>`:''}`;
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
-  if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' <i>und</i> ')}<br>${tpl(t.lsg||'',I.vals,{})}`;
+  if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tpl(t.lsg||'',I.vals,{}))}`;
   return`<b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span>`;
 }
 function preview(t){
@@ -762,6 +832,7 @@ function varsToText(v){return Object.entries(v||{}).map(([n,x])=>x&&x.w?`${n}: $
 function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const lm=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+(?:\s*;\s*-?[\d.,]+)+)\s*;?$/);if(lm){if(RESERVED.has(lm[1]))throw new Error('„'+lm[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');o[lm[1]]={w:lm[2].split(';').map(x=>parseFloat(x.trim().replace(',','.')))};continue}const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
 function taskEditor(){
   const t=st.editT;
+  if(t.typ==='tabelle')return`<h2>Tabellen-Aufgabe</h2><div class="card"><p>Aufgaben zum Ausfüllen einer Tabelle lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='teile')return`<h2>Mehrteilige Aufgabe</h2><div class="card"><p>Mehrteilige Aufgaben (Typ 2) lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
   <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
@@ -970,6 +1041,13 @@ function mcCheck(t,key,I,tol){
     const wrong=ch.filter(v=>+v>=n);const ans=ch.slice().sort().join(',');if(!wrong.length)return{ok:true,ans};
     const fbs=wrong.map(v=>t.fb?.[+v]).filter(Boolean);
     return{ok:false,ans,code:'mc'+wrong.join('+'),msg:`${n-wrong.length} von ${n} Kreuzen ${n-wrong.length===1?'stimmt':'stimmen'}.`+(fbs.length?' '+fbs.join(' '):'')}}
+  if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
+    if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
+    const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
+    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=t.gen!=null?+t.gen:1e-9*Math.max(1,Math.abs(w));return Math.abs(nums[n]-w)<=g+1e-12?-1:n}).filter(n=>n>=0);
+    LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
+    if(!wrong.length)return{ok:true,ans};
+    return{ok:false,ans,code:'tb'+wrong[0],msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(t.fb?.[wrong[0]]?' '+tplRaw(t.fb[wrong[0]],I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
     const wrong=sel.map((v,i)=>v===0?-1:i).filter(i=>i>=0);LKSEL[key+'|'+t.id]={sel,wrong};const ans=sel.join(',');
@@ -977,7 +1055,7 @@ function mcCheck(t,key,I,tol){
     return{ok:false,ans,code:'lk'+w+'-'+sel[w],msg:`${n-wrong.length} von ${n} Lücken stimmen. Die falschen sind rot markiert.`+(t.fb?.[w]?' '+t.fb[w]:'')}}
   const sel=document.querySelector(`input[name="mc-${key}"]:checked`);if(!sel)return{ok:false,code:'format',msg:'Bitte eine Antwort auswählen.'};const v=+sel.value;TVAL[key+'|'+t.id]=sel.value;
   return v===0?{ok:true,ans:sel.value}:{ok:false,ans:sel.value,code:'mc'+v,msg:t.fb?.[v]||'Diese Antwort stimmt nicht.'}}
-function chText(t,ans){if(t.typ==='teile')return ans;if(t.typ==='mc')return String(ans).split(',').map(i=>t.opts[+i]).join(' + ');if(t.typ==='zuord'){const R=zuordR(t);return String(ans).split(',').map((o,i)=>t.paare[i]?.[0]+' → '+R[+o]).join(' / ')}if(t.typ==='luecke'){prep(t);return String(ans).split(',').map((o,i)=>t._lk.gaps[i]?.[+o]).join(' / ')}return ans}
+function chText(t,ans){if(t.typ==='teile'||t.typ==='tabelle')return ans;if(t.typ==='mc')return String(ans).split(',').map(i=>t.opts[+i]).join(' + ');if(t.typ==='zuord'){const R=zuordR(t);return String(ans).split(',').map((o,i)=>t.paare[i]?.[0]+' → '+R[+o]).join(' / ')}if(t.typ==='luecke'){prep(t);return String(ans).split(',').map((o,i)=>t._lk.gaps[i]?.[+o]).join(' / ')}return ans}
 function curTask(){const p=st.pakete.find(x=>x.id===st.curP);return taskById(p.aufgaben[st.curT])}
 function ensureRec(){if(!st.sdoc.pakete[st.curP])st.sdoc.pakete[st.curP]={start:new Date().toISOString(),abgegeben:null,tasks:{}}}
 function curRec(t){ensureRec();const tk=st.sdoc.pakete[st.curP].tasks;return tk[t.id]||(tk[t.id]={v:0})}
@@ -991,15 +1069,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-aenderungsraten",
   "m": 6,
-  "v": 3,
-  "neu": "Fassung 3: Einstiegsfragen, Formeln als echte Brüche, Tabellen und Graphen zu Sekante und Tangente.",
+  "v": 4,
+  "neu": "Fassung 4: Momentane Änderungsrate durchgehend am Beispiel des Autos, Sekante zum Verschieben (springt in die Tangente), Tabelle zum Ausfüllen, Grenzwert mit lim, Verweis auf die Ableitungsregeln.",
   "titel": "Änderungsraten",
-  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente). Etwa 60 Minuten.",
+  "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differentialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast."
+    "text": "Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**\n\nIn diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:\n1. Um wie viel hat sich etwas geändert? (absolute Änderung)\n2. Um wie viel Prozent? (relative Änderung)\n3. Wie stark im Durchschnitt, zum Beispiel pro Stunde? (mittlere Änderungsrate)\n4. Wie stark genau jetzt, in diesem Augenblick? (momentane Änderungsrate)\n\nDie momentane Änderungsrate ist die Grundidee der Differenzialrechnung. Am Ende prüfst du mit einem Selbsttest im Maturaformat, ob du alles verstanden hast."
    },
    {
     "typ": "text",
@@ -1018,7 +1096,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Mittlere Änderungsrate (Differenzenquotient)",
-    "text": "An einem Frühlingstag wird jede Stunde die Temperatur gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:\n[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde\n\n[[Grafik 1]]\n\n**Was heißt „im Mittel“?** In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die Sekante.\n\n**Allgemein:** Die mittlere Änderungsrate einer Funktion f im Intervall [a; b] ist\n[[f(b) − f(a) | b − a]]\nDieser Bruch heißt **Differenzenquotient**. Die Einheit ist immer „Einheit von f pro Einheit von x“, hier °C pro Stunde.\n\n[[Grafik 2]]\n\nAm Graphen ist die mittlere Änderungsrate die **Steigung der Sekante** durch die Punkte (a | f(a)) und (b | f(b)).",
+    "text": "An einem Frühlingstag wird jede Stunde die Temperatur gemessen:\n\n| Uhrzeit | 8 Uhr | 9 Uhr | 10 Uhr | 11 Uhr | 12 Uhr |\n| Temperatur in °C | 10 | 11 | 12 | 15 | 18 |\n\n**Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**\n„8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:\n[[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde\n\n[[Grafik 1]]\n\n**Was heißt „im Mittel“?** In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.\n\n**Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. Die mittlere Änderungsrate von f im Intervall [a; b] ist\n[[f(b) − f(a) | b − a]]\nIn unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2\n\nDieser Bruch heißt **Differenzenquotient**. Am Graphen ist er die **Steigung der Sekante** durch die Punkte (a | f(a)) und (b | f(b)). Die Einheit ist immer „Einheit von f pro Einheit von x“, hier °C pro Stunde.",
     "graphs": [
      {
       "x": "Uhrzeit",
@@ -1067,76 +1145,53 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
           19
          ]
         ]
-       }
-      ],
-      "unter": "Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Sie steigt gleichmäßig um 2 °C pro Stunde."
-     },
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": 0,
-      "xmax": 6,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 10,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "0.25*x^2+1"
-       },
-       {
-        "name": "Sekante",
-        "f": "1.5*x-0.25",
-        "von": 0.3,
-        "bis": 6
        },
        {
         "p": [
          [
-          1,
-          1.25
+          8,
+          10
          ],
          [
-          5,
-          1.25
+          12,
+          10
          ],
          [
-          5,
-          7.25
+          12,
+          18
          ]
         ]
        }
       ],
       "marken": [
        {
-        "x": 1,
-        "y": 1.25,
-        "t": "(a | f(a))",
+        "x": 8,
+        "y": 10,
+        "t": "(8 | 10)",
         "pos": "ol"
        },
        {
-        "x": 5,
-        "y": 7.25,
-        "t": "(b | f(b))",
-        "pos": "r"
+        "x": 12,
+        "y": 18,
+        "t": "(12 | 18)",
+        "pos": "ol"
        },
        {
-        "x": 3,
-        "y": 1.25,
-        "t": "b − a",
+        "x": 10,
+        "y": 10,
+        "t": "4 h",
         "pos": "u",
         "punkt": false
        },
        {
-        "x": 5,
-        "y": 4.25,
-        "t": "f(b) − f(a)",
+        "x": 12,
+        "y": 14,
+        "t": "8 °C",
         "pos": "r",
         "punkt": false
        }
       ],
-      "unter": "Die rote Sekante verbindet die Punkte (a | f(a)) und (b | f(b)). Das grüne Steigungsdreieck zeigt den Nenner b − a und den Zähler f(b) − f(a)."
+      "unter": "Blau: gemessene Temperatur. Rot: Sekante durch (8 | 10) und (12 | 18). Grün: Steigungsdreieck, 4 h nach rechts und 8 °C nach oben. Die Sekante steigt gleichmäßig um 2 °C pro Stunde."
      }
     ]
    },
@@ -1152,12 +1207,57 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Momentane Änderungsrate (Differentialquotient)",
-    "text": "Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.\n\n**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**\nVielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die mittlere Änderungsrate beschreibt einen ganzen Zeitraum. Der Tacho zeigt die Änderungsrate in einem Augenblick: die **momentane Änderungsrate**.\n\n**Wie rechnet man sie aus?** Mach das Intervall [a; b] immer kleiner, b rückt also immer näher an a heran. Die Sekante dreht sich dabei und wird am Ende zur **Tangente** an der Stelle a.\n\n[[Grafik 1]]\n\nFür f(x) = x² und a = 3 ergeben sich diese Sekantensteigungen [[f(b) − f(3) | b − 3]]:\n\n| b | 5 | 4 | 3,1 | 3,01 |\n| Steigung der Sekante | 8 | 7 | 6,1 | 6,01 |\n\nDie Werte nähern sich 6. Die Tangente an der Stelle 3 hat also die Steigung 6.\n\nDie Steigung der Tangente heißt momentane Änderungsrate oder **Differentialquotient**. Man schreibt f′(a), gesprochen „f Strich von a“. Hier ist f′(3) = 6.\n\nMit der Ableitungsregel geht es schneller: f′(x) = 2x, also f′(3) = 2 · 3 = 6.",
+    "titel": "Momentane Änderungsrate: Wie schnell genau jetzt?",
+    "text": "Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.\n\n**Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**\nVielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die 90 km/h sind eine mittlere Geschwindigkeit für zwei Stunden. Der Tacho zeigt die Geschwindigkeit in einem Augenblick: die **momentane Geschwindigkeit**.\n\n**Kann man die ausrechnen?** Wir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:\n\n| t in s | 0 | 1 | 2 | 3 | 4 | 5 |\n| s in m | 0 | 1 | 4 | 9 | 16 | 25 |\n\nDer Weg ist also s(t) = t².\n\n**Wie schnell ist das Auto genau 3 Sekunden nach dem Start?**\nEin erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:\n[[s(5) − s(3) | 5 − 3]] = [[25 m − 9 m | 5 s − 3 s]] = [[16 m | 2 s]] = 8 m/s\nDas ist aber ein Durchschnitt über 2 Sekunden, und das Auto wird in dieser Zeit immer schneller. Genau bei 3 s ist es also langsamer als 8 m/s.\n\n[[Grafik 1]]\n\n**Idee:** Mach das Zeitintervall immer kürzer, also [3; 4], [3; 3,5], [3; 3,1] … Dann wird die mittlere Geschwindigkeit der momentanen immer ähnlicher. Im nächsten Schritt probierst du das selbst aus.",
     "graphs": [
      {
-      "x": "x",
-      "y": "f(x)",
+      "x": "t in s",
+      "y": "s in m",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 36,
+      "ystep": 4,
+      "kurven": [
+       {
+        "name": "s",
+        "f": "x^2"
+       }
+      ],
+      "sekante": {
+       "a": 3,
+       "b": 5,
+       "von": 0,
+       "bis": 6,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "s",
+       "ex": "s",
+       "ey": "m",
+       "er": "m/s",
+       "was": "Mittlere Geschwindigkeit im Zeitintervall"
+      },
+      "unter": "Blau: der Weg s(t) = t². Rot: die Sekante von A nach B. Zieh den orangen Punkt B nach links und rechts: Sekante, Steigungsdreieck und mittlere Geschwindigkeit ändern sich mit."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung: Sekante verschieben",
+    "aufgaben": [
+     "m6-ae-sek-tab",
+     "m6-ae-tacho"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Mittelwert zum Augenblick: der Grenzwert",
+    "text": "In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | 8 | 7 | 6,1 | 6,01 | 6,001 |\n\nGenau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\nDann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):\n\nv(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Und am Graphen?** Rückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.\n\n[[Grafik 1]]\n\n**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“:\n\nf′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n\nIn der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:\nf′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\nManche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.\n\n**Was bedeutet f′(a) im Kontext?** Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.\n\n**Geht das auch schneller?** Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "s in m",
       "xmin": 0,
       "xmax": 6,
       "xstep": 1,
@@ -1166,7 +1266,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "ystep": 5,
       "kurven": [
        {
-        "name": "f",
+        "name": "s",
         "f": "x^2",
         "von": 0,
         "bis": 5.4
@@ -1205,7 +1305,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
         "punkt": true
        }
       ],
-      "unter": "Blau: f(x) = x². Rot gestrichelt: Sekante durch (3 | 9) und (5 | 25). Grün gepunktet: Sekante durch (3 | 9) und (4 | 16). Lila: Tangente an der Stelle 3. Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente."
+      "unter": "Blau: s(t) = t². Rot gestrichelt: Sekante von 3 s bis 5 s (Steigung 8). Grün gepunktet: Sekante von 3 s bis 4 s (Steigung 7). Lila: Tangente bei t = 3 (Steigung 6). Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente."
      }
     ]
    },
@@ -1213,8 +1313,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 3: momentane Änderungsrate",
     "aufgaben": [
-     "m-d-steigung",
-     "m6-d-geschw",
+     "m6-ae-tangente-ablesen",
+     "m6-ae-fall",
+     "m6-ae-limes",
      "m6-ae-mittel-momentan",
      "m6-d-deuten"
     ]
@@ -1222,7 +1323,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel | Frage | Am Graphen |\n| absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n| relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n| mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n| momentane Änderungsrate (Differentialquotient) | f′(a) | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde.\n\n**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate."
+    "text": "| Begriff | Formel | Frage | Am Graphen |\n| absolute Änderung | f(b) − f(a) | Um wie viel? | Höhenunterschied |\n| relative Änderung | [[f(b) − f(a) | f(a)]] | Um wie viel Prozent? | |\n| mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | Wie stark im Mittel, z. B. pro Stunde? | Steigung der Sekante |\n| momentane Änderungsrate (Differenzialquotient) | f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]] | Wie stark genau jetzt? | Steigung der Tangente |\n\nDie absolute Änderung hat die Einheit von f, die relative Änderung hat keine Einheit (meist in %). Beide Änderungsraten haben die Einheit „f pro x“, zum Beispiel °C pro Stunde oder m pro s.\n\n**Tipp für die Matura:** Achte auf die Formulierung. „Um wie viel“ heißt absolute Änderung, „um wie viel Prozent“ heißt relative Änderung, „pro Stunde“ oder „pro Jahr“ heißt Änderungsrate, „zum Zeitpunkt“ heißt momentane Änderungsrate.\n\n**Wie geht es weiter?** Wie man f′(a) schnell berechnet, zeigt der [[Lernpfad: Ableitungsregeln]]."
    },
    {
     "typ": "aufgaben",
@@ -1243,8 +1344,10 @@ function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenU
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
-function richInline(t){return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)}
-function richGraph(g){return g?`<div class="pgraph graph">${graphSVG(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
+function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
+/* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
+function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
+function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 function rich(s,graphs){graphs=graphs||[];const used=new Set();
   const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
@@ -1277,7 +1380,7 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, Zeilen mit | am Anfang werden eine Tabelle. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -1356,9 +1459,10 @@ function testPaper(x,g,lsg){
 function paperQ(t,I){
   if(t.typ==='teile')return`<div>${tpl(t.text,I.vals,{})}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j])}</div>`).join('')}`;
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
-  const h=`<div>${tpl(t.text,I.vals,{})}</div>${graphHTML(t,I)}`;
+  const h=`<div>${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}`;
+  if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(isOffen(t))return h+'<div class="lines"></div><div class="lines"></div>';
-  if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${tpl(t.opts[o],I.vals,{})}`).join('<br>')}</div>`;
+  if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${I.zorder.map((o,j)=>G8[j]+': '+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
   return h+'<div class="lines"></div>';
 }
@@ -1367,6 +1471,7 @@ function paperL(t,I){
   if(t.typ==='teile')return t.teile.map((x,j)=>`<div><b>${L8[j]})</b> ${paperL(x,I.parts[j])}</div>`).join('');
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
+  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
   return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}`;
@@ -1376,6 +1481,7 @@ function docxQ(t,I,img,ind){
   if(t.typ==='teile'){b+=wp(tplRaw(t.text,I.vals,{}),{keep:1});if(t.graph)b+=img(graphSVG(t.graph,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));return b}
   b+=wp(tplRaw(t.text,I.vals,{}),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));
+  if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<(ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
@@ -1386,12 +1492,13 @@ function docxSol(t,I){
   if(t.typ==='teile')return['siehe Teilaufgaben',t.teile.map((x,j)=>{const [h,d]=docxSol(x,I.parts[j]);return L8[j]+') '+h+(d?' – '+d:'')}).join('\n')];
   if(isOffen(t))return['Erwartungshorizont',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='luecke')return[lkFilled(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
+  if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
   return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value}
-const defPkt=t=>t.pkt?t.pkt:t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
 function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
@@ -1401,9 +1508,12 @@ const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 function wp(text,o={}){
   const rpr=`<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:sz w:val="${o.sz||22}"/>${o.col?`<w:color w:val="${o.col}"/>`:''}</w:rPr>`;
   const ppr=`<w:pPr>${o.keep?'<w:keepNext/>':''}${o.br?'<w:pageBreakBefore/>':''}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="AAAAAA"/></w:pBdr>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}</w:pPr>`;
-  const runs=String(text).split('\n').map((l,k)=>(k?`<w:r>${rpr}<w:br/></w:r>`:'')+`<w:r>${rpr}<w:t xml:space="preserve">${xe(l)}</w:t></w:r>`).join('');
+  const runs=pT(text).split('\n').map((l,k)=>(k?`<w:r>${rpr}<w:br/></w:r>`:'')+`<w:r>${rpr}<w:t xml:space="preserve">${xe(l)}</w:t></w:r>`).join('');
   return`<w:p>${ppr}${runs}</w:p>`;
 }
+function wtab(rows,o={}){const n=Math.max(...rows.map(r=>r.length));const tot=8600-(o.ind||0);const w0=n>2?Math.min(3000,Math.round(tot*0.34)):Math.round(tot/n);const w=n>1?Math.round((tot-w0)/(n-1)):tot;const cw=j=>j===0?w0:w;
+  const bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="888888"/>`).join('')+'</w:tblBorders>';
+  return`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${o.ind?`<w:tblInd w:w="${o.ind}" w:type="dxa"/>`:''}${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${[...Array(n).keys()].map(j=>`<w:gridCol w:w="${cw(j)}"/>`).join('')}</w:tblGrid>${rows.map((r,i)=>`<w:tr><w:trPr><w:trHeight w:val="440"/></w:trPr>${[...Array(n).keys()].map(j=>`<w:tc><w:tcPr><w:tcW w:w="${cw(j)}" w:type="dxa"/></w:tcPr>${wp(r[j]??'',{b:(i===0&&rows.length>1)||j===0,before:40,after:40})}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`+wp('',{after:80})}
 async function testDocx(x){
   const JZ=await loadZip();const tt=testTasks(x);const G=GR.slice(0,x.gruppen).split('');const tot=testTot(x);const kl=klasseById(x.klasse)?.name||'';let b='';const imgs=new Map();
   let dn=10;const img=svg=>{if(!imgs.has(svg))imgs.set(svg,'rIdImg'+(imgs.size+1));return wpImg(imgs.get(svg),++dn)};
