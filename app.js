@@ -77,7 +77,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var PHYS = "physik.html?v=202612201430";   // Version gegen den Seiten-Cache
+  var WV = "202612201815";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -327,7 +327,7 @@
   function werkzeugLink(k, extra) {
     var w = F[k.fach] && F[k.fach].werkzeuge;
     if (!w) return null;
-    return (k.fach === "Physik" ? PHYS : w + "?") + "&kurs=" + encodeURIComponent(k.id) + (extra || "");
+    return w + "?v=" + WV + "&kurs=" + encodeURIComponent(k.id) + (extra || "");
   }
 
   // ---------- 6) Ansichten ----------
@@ -470,7 +470,7 @@
         h("div", { class: "row kopfzeile" }, h("h2", { text: f }), h("a", { class: "btn", href: "#neu=" + encodeURIComponent(f), text: "+ Kurs anlegen" })),
         aktiv.length ? h("ul", { class: "kurse" }, ...aktiv.map(zeile)) : h("p", { class: "muted", text: "Noch kein aktueller Kurs. Legen Sie z. B. „" + kursName(f, modulNummern(f)[0] || 1, "", semesterListe()[0]) + "“ an." }),
         archiv.length ? h("details", { class: "archiv" }, h("summary", { text: "Archiv (" + archiv.length + ")" }), h("ul", { class: "kurse" }, ...archiv.map(zeile))) : null,
-        w ? h("p", { class: "small", style: "margin:14px 0 0" }, h("a", { href: f === "Physik" ? PHYS : w, text: f + "-Werkzeuge öffnen (Aufgabenbank, Pakete, Lernpfade, Tests) →" }))
+        w ? h("p", { class: "small", style: "margin:14px 0 0" }, h("a", { href: w + "?v=" + WV, text: f + "-Werkzeuge öffnen (Aufgabenbank, Pakete, Lernpfade, Tests) →" }))
           : h("p", { class: "muted small", style: "margin:14px 0 0", text: F[f].beschreibung }));
     });
     show(
@@ -582,7 +582,7 @@
   }
 
   // ----- Lehrkräfte: eine Kursseite -----
-  var kursMeldung = null;
+  var kursMeldung = null, hinzuOffen = null;
   function kursSeite(id) {
     kopf("Lehrkraft");
     var z = kursZeile(id);
@@ -590,6 +590,8 @@
     var k = z.inhalt, link = beitrittsLink(k), wl = werkzeugLink(k);
     sitzungSchreiben(true);
     var meldung = kursMeldung; kursMeldung = null;
+    var offenHier = hinzuOffen === id;
+    function hinzuUmschalten() { hinzuOffen = offenHier ? null : id; kursSeite(id); if (hinzuOffen) { var el = document.getElementById("hinzu"); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); } }
     async function inhaltSetzen(neu, text) { await zeileAendern(z, Object.assign({}, kursZeile(id).inhalt, neu)); kursMeldung = text ? { ok: true, text: text } : null; kursSeite(id); }
 
     // Teilnehmende
@@ -632,9 +634,10 @@
         h("div", { class: "row" },
           wl ? h("a", { class: "btn", href: wl, text: k.fach + "-Werkzeuge für diesen Kurs →" }) : h("span", { class: "muted small", text: F[k.fach] ? F[k.fach].beschreibung : "" }),
           wl ? h("a", { class: "btn sec", href: werkzeugLink(k, "&ansicht=studierende"), text: "Als Studierende:r ausprobieren" }) : null,
+          k.archiviert ? null : knopf(offenHier ? "Hinzufügen schließen" : "Studierende hinzufügen", hinzuUmschalten, "sec"),
           h("a", { class: "btn sec", href: "#bearbeiten=" + k.id, text: "Bearbeiten" }))),
-      k.archiviert ? null : h("div", { class: "card" },
-        h("h2", { text: "Studierende hinzufügen" }),
+      k.archiviert || !offenHier ? null : h("div", { class: "card", id: "hinzu" },
+        h("div", { class: "row kopfzeile" }, h("h2", { text: "Studierende hinzufügen" }), knopf("Schließen", hinzuUmschalten, "leise")),
         h("div", { class: "zwei" },
           h("div", { class: "qrbox" }, qrBild(link, "QR-Code zum Beitritt in " + k.name),
             h("div", { class: "muted small", text: "Kurscode" }), h("div", { class: "kcode", text: k.id })),
@@ -650,7 +653,8 @@
             namen, hinzuMeldung,
             h("div", { class: "row", style: "margin-top:8px" }, knopf("Hinzufügen", hinzufuegen))))),
       h("div", { class: "card" }, h("h2", { text: "Teilnehmende (" + bt.length + (offen.length ? " + " + offen.length + " eingetragen" : "") + ")" }),
-        bt.length || offen.length ? tl : h("p", { class: "muted", text: "Noch niemand im Kurs." }),
+        bt.length || offen.length ? tl : h("p", { class: "muted" }, "Noch niemand im Kurs. ",
+          k.archiviert || offenHier ? null : h("button", { class: "leise", type: "button", text: "Studierende hinzufügen", on: { click: hinzuUmschalten } })),
         lokal() ? h("p", { class: "muted small", style: "margin:10px 0 0", text: "Testbetrieb: Hier erscheint nur, wer in diesem Browser beigetreten ist. Mit der SharePoint-Freigabe sehen Sie alle." }) : null),
       h("div", { class: "card" }, h("h2", { text: "Themengebiete" }),
         h("div", { class: "chips" }, ...(k.themen || []).map(function (th) {

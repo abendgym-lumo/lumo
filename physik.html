@@ -223,8 +223,10 @@ const U={m:[1,D(1)],g:[1e-3,D(0,1)],s:[1,SD],A:[1,D(0,0,0,1)],K:[1,D(0,0,0,0,1)]
  AE:[1.495978707e11,D(1)],Lj:[9.4607e15,D(1)],ly:[9.4607e15,D(1)]};
 const PRE={T:1e12,G:1e9,M:1e6,k:1e3,h:1e2,d:0.1,c:0.01,m:1e-3,u:1e-6,n:1e-9,p:1e-12};
 const PREOK=new Set(['m','g','s','A','K','N','J','W','Pa','Hz','C','V','Ω','Ohm','T','eV','Wh','l','L','bar','mol']);
+const UWORT={sekunde:'s',sekunden:'s',sek:'s',minute:'min',minuten:'min',stunde:'h',stunden:'h',std:'h',tag:'d',tage:'d',tagen:'d',meter:'m',kilometer:'km',zentimeter:'cm',millimeter:'mm',dezimeter:'dm',gramm:'g',kilogramm:'kg',kilo:'kg',tonne:'t',tonnen:'t',newton:'N',kilonewton:'kN',joule:'J',kilojoule:'kJ',watt:'W',kilowatt:'kW',volt:'V',ampere:'A',hertz:'Hz',pascal:'Pa',liter:'l',grad:'°',prozent:'%'};
 function lookupU(n){
   if(U[n])return{f:U[n][0],d:U[n][1].slice()};
+  const w=UWORT[n.toLowerCase()];if(w&&w!==n){const r=lookupU(w);if(r)return r}
   for(const p in PRE){if(n.length>p.length&&n.startsWith(p)){const r=n.slice(p.length);if(PREOK.has(r)&&U[r])return{f:PRE[p]*U[r][0],d:U[r][1].slice()}}}
   return null;
 }
@@ -612,7 +614,7 @@ function bankView(){
   const list=allTasks().filter(t=>t.m===st.bm&&(!st.bth||t.th===st.bth)&&(st.bpool==='test'?isTestT(t):!isTestT(t)));
   const t=st.sel&&taskById(st.sel);
   return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenbank</h2><span class="sp"></span><button data-act="newT">Eigene Aufgabe</button><button class="pri" data-act="kiOpen">Mit KI erstellen</button></div>
-  <div class="row" style="margin-bottom:14px"><button data-act="bm" data-v="1" class="${st.bm===1?'pri':''}">Modul 1</button><button data-act="bm" data-v="2" class="${st.bm===2?'pri':''}">Modul 2</button><span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
+  <div class="row" style="margin-bottom:14px">${MODS.map(m=>`<button data-act="bm" data-v="${m}" class="${st.bm===m?'pri':''}">Modul ${m}</button>`).join('')}<span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
   <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${THEMEN[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="mut small">${list.length} Aufgaben</span></div>
   <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span></button>`).join('')||'<p class="mut">Keine Aufgaben.</p>'}</div>
   <div>${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur im Testgenerator.</p>':''}${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
@@ -646,7 +648,7 @@ function taskEditor(){
   const t=st.editT;
   return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
   <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
-  <div class="f3"><label>Modul<select id="tM"><option value="1" ${t.m===1?'selected':''}>Modul 1</option><option value="2" ${t.m===2?'selected':''}>Modul 2</option></select></label>
+  <div class="f3"><label>Modul<select id="tM">${MODS.map(m=>`<option value="${m}" ${t.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label>
   <label>Thema<select id="tTh">${THEMEN[t.m].map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
   <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option><option value="offen" ${t.typ==='offen'?'selected':''}>Offene Frage (nur Test)</option></select></label></div>
   <label>Aufgabentext<textarea id="tText" placeholder="${t.typ==='luecke'?'Die Einheit der Kraft ist {{Newton|Joule|Watt}}.':'Ein Auto fährt mit {v} km/h …'}">${esc(t.text)}</textarea><span class="small mut">${t.typ==='luecke'?'Lücken in doppelten Klammern: {{richtig|falsch|falsch}}. Das erste Wort ist richtig, die Reihenfolge wird gemischt.':'Variablen in geschwungenen Klammern, z. B. {v}.'}</span></label>
@@ -1078,7 +1080,7 @@ function klassenView(){if(window.LUMO_SITZUNG)return lumoKurse();
   ${st.qr&&klasseById(st.qr)?(()=>{const k=klasseById(st.qr);return`<div class="beamer"><div class="qr" data-qr="${esc(joinUrl(k))}"></div><div><p style="margin:0;font-size:20px">${esc(k.name)}</p><p style="margin:6px 0 4px">Code</p><div class="code" style="font-size:44px">${esc(k.code)}</div><p class="small" style="word-break:break-all;margin-top:14px">${esc(joinUrl(k))}</p><button data-act="qr" data-v="">Schließen</button></div></div>`})():''}
   <div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 6px">Modul ${k.modul}</p><div class="code">${esc(k.code)}</div>
    <div class="row" style="margin-top:12px"><button data-act="copyJoin" data-v="${esc(k.id)}">Link kopieren</button><button data-act="qr" data-v="${esc(k.id)}">QR-Code</button>${delBtn(k.id,'K')}</div></div>`).join('')}
-  <div class="card"><h3>Neue Klasse</h3><label>Name<input id="kName" placeholder="z. B. Modul 1 – Herbst"></label><label>Modul<select id="kMod"><option value="1">Modul 1</option><option value="2">Modul 2</option></select></label><button class="pri" data-act="addK">Anlegen</button></div></div>
+  <div class="card"><h3>Neue Klasse</h3><label>Name<input id="kName" placeholder="z. B. Modul 1 – Herbst"></label><label>Modul<select id="kMod">${MODS.map(m=>`<option value="${m}">Modul ${m}</option>`).join('')}</select></label><button class="pri" data-act="addK">Anlegen</button></div></div>
   <hr><h3>Testdaten</h3><p class="small mut" style="margin-top:0">Was du als Testschüler:in löst, ist markiert und zählt in Auswertung und Diagnose nicht mit.</p>${st.abgaben.some(a=>a.test)?(st.delAsk==='test'?`<button class="dng" data-act="delTestData">Testdaten wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button data-act="delAsk" data-v="test">Testdaten löschen</button>`):'<p class="small mut">Keine Testdaten vorhanden.</p>'}`;
 }
 
@@ -1100,7 +1102,7 @@ addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Z
 /* ---------- Kurse in Lumo ---------- */
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">Modul ${esc(k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */
-const ALLTH=[...THEMEN[1],...THEMEN[2]];
+const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALLTH=[...new Set(MODS.flatMap(m=>THEMEN[m]))];
 const klThemen=k=>k?.themen?.length?k.themen.filter(th=>ALLTH.includes(th)):THEMEN[k?.modul||1];
 const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...ALLTH.filter(th=>!b.includes(th))]:b};
 const inKurs=(t,k)=>st.allMod||klThemen(k).includes(t.th);
@@ -1115,7 +1117,7 @@ function kursThemen(kid){
 }
 
 /* ---------- KI-Aufgaben ---------- */
-const KI_EX=JSON.stringify((({ti,text,vars,f,u,hint,lsg,err})=>({ti,text,vars,f,u,hint,lsg,err}))(BANK.find(t=>t.id==='b-bremsweg')));
+const KI_EX=JSON.stringify((({ti,text,vars,f,u,hint,lsg,err})=>({ti,text,vars,f,u,hint,lsg,err}))(BANK.find(t=>t.id==='b-bremsweg')||BANK.find(t=>t.f&&!t.typ)||{}));
 function kiPrompt(k){
   const art=k.art==='mc'?'nur Auswahlaufgaben (Multiple Choice)':k.art==='calc'?'nur Rechenaufgaben':'gemischt: vor allem Auswahl- und Lückentextaufgaben zum Verständnis, höchstens eine Rechenaufgabe';
   return`Du erstellst Übungsaufgaben für Physik am Abendgymnasium Linz (Erwachsene, die neben dem Beruf die AHS-Matura im zweiten Bildungsweg machen). Sprache: Deutsch (Österreich), Anrede „du“, kurze klare Sätze, Alltags- und Berufsbezug.
@@ -1145,7 +1147,7 @@ function kiPfView(){
   return`<div class="row" style="margin-bottom:6px"><button class="link" data-act="kpClose">← Lernpfade</button><h2 style="margin:0">Lernpfad mit KI erstellen</h2></div>
   <p class="mut" style="margin-top:0">Die KI schlägt einen Pfad vor: kurze Erklärtexte, passende Übungsaufgaben aus der Bank und bei Bedarf neue Aufgaben. Danach öffnet sich der Pfad im Editor; du prüfst alles, ergänzt Video-Links und speicherst.</p>
   <div class="two"><div class="card">
-   <div class="f3"><label>Kurs<select id="kpKl">${klOpts(k.kl)}</select></label><label>Modul<select id="kpM">${[1,2].map(m=>`<option value="${m}" ${k.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label><label>Kapitel<select id="kpTh">${THEMEN[k.m].map(th=>`<option ${th===k.th?'selected':''}>${esc(th)}</option>`).join('')}</select></label></div>
+   <div class="f3"><label>Kurs<select id="kpKl">${klOpts(k.kl)}</select></label><label>Modul<select id="kpM">${MODS.map(m=>`<option value="${m}" ${k.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label><label>Kapitel<select id="kpTh">${THEMEN[k.m].map(th=>`<option ${th===k.th?'selected':''}>${esc(th)}</option>`).join('')}</select></label></div>
    <label>Ziel und Stichworte<textarea id="kpStich" placeholder="z. B. Freier Fall: Fallbeschleunigung, schwer und leicht fallen gleich schnell, Fallzeit aus der Höhe">${esc(k.stich)}</textarea></label>
    <label>Foto oder Datei (optional)<input id="kpFiles" type="file" accept="image/*,.txt,.md,.csv" multiple><span class="small mut">z. B. ein Arbeitsblatt oder eine Skriptum-Seite. ${k.files.length?esc(k.files.map(f=>f.name).join(', ')):''}</span></label>
    <div class="f3"><label>Länge<select id="kpLen">${[['kurz','kurz (3–4 Schritte)'],['mittel','mittel (5–6 Schritte)'],['lang','lang (7–8 Schritte)']].map(([v,l])=>`<option value="${v}" ${k.len===v?'selected':''}>${l}</option>`).join('')}</select></label>
@@ -1203,7 +1205,7 @@ async function kiPfGenerate(){
   k.busy=false;render();
 }
 function kiView(){
-  const k=st.ki;const mods=[1,2];
+  const k=st.ki;const mods=MODS;
   return`<div class="row" style="margin-bottom:6px"><button class="link" data-act="kiClose">← Aufgabenbank</button><h2 style="margin:0">Aufgaben mit KI erstellen</h2></div>
   <p class="mut" style="margin-top:0">Gib Stichworte ein oder lade ein Foto deines Arbeitsblatts hoch. Die KI schlägt Aufgaben im Format der App vor. Die App prüft Formeln und Einheiten, du entscheidest, was in den Pool kommt.</p>
   <div class="two"><div class="card">

@@ -33,8 +33,8 @@ window.LUMO_CONFIG = {
       }
     },
     "Mathematik": {
-      kuerzel: "M", werkzeuge: "",
-      beschreibung: "Aufgaben und Lernpfade für Mathematik kommen als Nächstes.",
+      kuerzel: "M", werkzeuge: "mathe.html",
+      beschreibung: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose.",
       wiederholung: ["8"],   // Modul 8 = Wiederholung: bekommt standardmäßig alle Themen von M1–M7
       module: {
         "1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"],

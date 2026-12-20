@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mathematik – Lumo</title>
+<script>
+/* Lumo-Brücke: Die Anmeldung passiert in Lumo (index.html). Lumo legt die Sitzung in localStorage ab. */
+(function(){
+  var s=null;try{s=JSON.parse(localStorage.getItem('lumo.sitzung')||'null')}catch(e){}
+  if(!s||!s.email||(Date.now()-(s.ts||0))>12*3600*1000){location.replace('./');return}
+  window.LUMO_SITZUNG=s;
+  /* Mathe-Kurse aus Lumo werden zu den Klassen der Physik-Werkzeuge (Kurs-ID = Klassen-ID) */
+  window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach==='Mathematik'&&k.id}).map(function(k){
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
+  }).sort(function(a,b){return (a.archiviert-b.archiviert)||a.name.localeCompare(b.name,'de')});
+  function save(o){var a=document.createElement('a');a.href=URL.createObjectURL(o.data);a.download=o.filename||'datei';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},1500);return Promise.resolve()}
+  window.claude={use:function(n){return Promise.resolve(n==='downloads'?{save:save}:null)}};
+})();
+</script>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0f1c);--ink:light-dark(#14151c,#eceef7);--mut:light-dark(#585c6b,#a6abc2);--pan:light-dark(#f3f2ee,#171a2c);--pan2:light-dark(#e9e7e1,#20243a);--line:light-dark(#d9d7cf,#2c3049);--acc:light-dark(#2336d9,#97a3ff);--band:light-dark(#1d2bd8,#16207f);--ok:light-dark(#0b7a45,#52d18f);--okl:light-dark(#d7f0e3,#173a2a);--bad:light-dark(#c3361d,#ff806a);--badl:light-dark(#fbe2dc,#3e1d17);--warn:light-dark(#8a5a00,#f2b850);--warnl:light-dark(#fbefd5,#3a2c12)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+header{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hin{max-width:1240px;margin:auto;padding:26px 20px 0;position:relative;z-index:1}
+h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
+h3{font-size:19px;margin:0 0 8px;line-height:1.25}
+.sub{opacity:.88;margin:0 0 20px;max-width:54ch}
+nav{display:flex;gap:4px;flex-wrap:wrap;align-items:flex-end}
+nav button{background:transparent;color:#fff;border:0;border-radius:12px 12px 0 0;padding:12px 18px;font-weight:500;min-height:46px}
+nav button:hover{background:rgba(255,255,255,.12)}
+nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
+#store{margin:0 0 10px auto;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.28)}
+header svg{position:absolute;right:-20px;top:0;height:100%;width:min(560px,62%);pointer-events:none}
+main{max-width:1240px;margin:auto;padding:26px 20px 64px}
+button{font:inherit;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--acc)}
+button.pri{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc);font-weight:600}
+button.link{border:0;background:none;color:var(--acc);padding:6px 4px;min-height:36px;text-decoration:underline}
+button.dng{color:var(--bad)}
+button:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:84px;resize:vertical}
+label{display:block;font-weight:500;margin-bottom:12px}
+label>input,label>select,label>textarea{margin-top:4px;font-weight:400}
+label.inl{display:flex;gap:8px;align-items:center;font-weight:400}
+label.inl input{width:auto;min-height:22px}
+.card{background:var(--pan);border-radius:14px;padding:18px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
+.two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.f3{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.two.st{grid-template-columns:minmax(0,.55fr) minmax(0,1.6fr)}
+@media(max-width:880px){.two,.two.st{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sp{flex:1}
+.mut{color:var(--mut)}.small{font-size:14px}
+.chip{display:inline-block;font-size:13px;padding:2px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);white-space:nowrap}
+.chip.a{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc)}
+.fb{border-radius:12px;padding:12px 14px;margin-top:14px}
+.fb.ok{background:var(--okl)}.fb.bad{background:var(--badl)}.fb.warn{background:var(--warnl)}
+.fb b{display:block}
+.task{font-size:19px;line-height:1.5;margin:4px 0 16px}
+.lsg{border-left:4px solid var(--acc);padding:6px 14px;margin-top:14px;background:var(--bg);border-radius:0 10px 10px 0}
+.ans{display:flex;gap:10px;flex-wrap:wrap}
+.ans input{flex:1 1 220px;font-size:19px}
+.opts{display:grid;gap:8px}
+.opts label{display:flex;gap:10px;align-items:flex-start;font-weight:400;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;margin:0;cursor:pointer}
+.opts input{width:auto;margin-top:4px}
+.lk{display:inline-block;width:auto;min-width:7em;margin:2px 3px;padding:4px 8px;font-size:inherit;border-radius:8px}
+.lk.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
+.graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
+.paper .graph svg{border:none}
+.tlist{display:grid;gap:6px}
+.titem{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;width:100%;min-height:48px}
+.titem[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
+.dot{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:13px;font-weight:700;background:var(--pan2);color:var(--mut)}
+.dot.ok{background:var(--ok);color:#fff}.dot.bad{background:var(--bad);color:#fff}.dot.try{background:var(--warn);color:#fff}
+.bank{display:grid;gap:8px}
+.bitem{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;width:100%}
+.bitem[aria-current=true]{border-color:var(--acc)}
+.bitem input{width:22px;height:22px}
+.thema{font-weight:700;margin:18px 0 6px;font-size:15px;color:var(--mut)}
+table.ev{border-collapse:collapse;width:100%;font-size:15px}
+.ev th,.ev td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:center}
+.ev th:first-child,.ev td:first-child{text-align:left;white-space:nowrap}
+.ev td.c{font-weight:700;border-radius:6px}
+.c.ok1{background:var(--ok);color:#fff}.c.ok2{background:var(--okl);color:var(--ok)}.c.bad{background:var(--bad);color:#fff}.c.try{background:var(--warnl);color:var(--warn)}.c.open{color:var(--mut)}
+.bar{height:10px;border-radius:5px;background:var(--pan2);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc)}
+.pct{display:grid;grid-template-columns:minmax(0,1fr) 120px 48px;gap:10px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.big{font-size:40px;font-weight:700;line-height:1}
+.sim canvas{width:100%;display:block;background:var(--bg);border-radius:10px;border:1px solid var(--line)}
+.simctl{display:grid;gap:4px 16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));margin-top:12px;align-items:end}
+.simctl input{padding:0;min-height:30px}
+.kpis{display:flex;gap:28px;flex-wrap:wrap;margin-top:10px}
+.kpis div span{display:block;font-size:13px;color:var(--mut)}.kpis div b{font-size:22px}
+.empty{padding:28px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:14px}
+.note{font-size:13px;color:var(--mut);margin-top:24px}
+.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;letter-spacing:.06em;font-size:18px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+@media(max-width:700px){header svg{opacity:.22}}
+@media(max-width:600px){main{padding:18px 14px 50px}.task{font-size:17px}#store{flex-basis:100%;margin:0;padding-bottom:6px}}
+a.btn{display:inline-flex;align-items:center;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600}
+a.btn.pri{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc)}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.step .task{font-size:17px;margin:8px 0 10px}
+details summary{cursor:pointer;min-height:36px;padding:6px 0}
+.paper{background:#fff;color:#14151c;border-radius:6px;padding:28px 30px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 6px 24px rgba(0,0,0,.08);font-size:15px}
+.paper .q{margin:0 0 16px;padding-bottom:12px;border-bottom:1px dashed #ccc}
+.paper .lines{height:70px;background:repeating-linear-gradient(transparent 0 22px,#ddd 22px 23px);margin-top:8px}
+.paper .sol{margin-top:8px;padding:8px 10px;background:#eef1ff;border-left:3px solid #2336d9;font-size:14px}
+.beamer{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center;background:#fff;color:#14151c;border-radius:14px;padding:24px;margin-bottom:20px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.beamer button{color:#14151c;background:#fff}
+.qr svg{width:100%;height:auto;display:block}
+@media(max-width:700px){.beamer{grid-template-columns:minmax(0,1fr)}}
+.diag th{white-space:normal;font-size:13px;min-width:74px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+nav a.lumoback{color:#fff;text-decoration:none;padding:12px 14px;font-weight:500;min-height:46px;display:inline-flex;align-items:center;border-radius:12px 12px 0 0}nav a.lumoback:hover{background:rgba(255,255,255,.12)}
+</style>
+</head>
+<body>
+<header>
+<svg viewBox="0 0 560 220" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<g fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"><path d="M40 210H560M40 170H560M40 130H560M40 90H560M40 50H560"/></g>
+<path d="M70 200 Q 270 -70 520 200" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5" stroke-dasharray="2 9" stroke-linecap="round"/>
+<g fill="#fff"><circle cx="70" cy="200" r="5"/><circle cx="160" cy="112" r="5" opacity=".5"/><circle cx="250" cy="70" r="5" opacity=".6"/><circle cx="345" cy="72" r="5" opacity=".75"/><circle cx="440" cy="120" r="9"/></g>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb199"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker></defs>
+</svg>
+<div class="hin">
+<h1>Mathematik üben</h1>
+<p class="sub">Aufgabenpakete, Lernpfade und Tests für Mathematik am Abendgymnasium. Jede Person bekommt eigene Zahlen.</p>
+<nav id="nav"><a class="lumoback" href="./">← Lumo</a><button data-act="role" data-v="lehrer" id="nl">Lehrkraft</button><button data-act="role" data-v="schueler" id="ns">Schüler:in</button><button data-act="role" data-v="labor" id="nla" hidden>Labor</button><span id="store">Speicher wird verbunden …</span></nav>
+</div>
+</header>
+<main id="app"><p class="mut">Lade …</p></main>
+
+<script>
+{
+/* ---------- Hilfen ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const de=n=>String(n).replace('.',',');
+const SUPM={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','-':'⁻'};
+const sup=e=>String(e).split('').map(c=>SUPM[c]||c).join('');
+function fmt(x,sig=3){
+  if(typeof x!=='number'||!isFinite(x))return '–';
+  if(x===0)return '0';
+  const a=Math.abs(x);
+  if(a>=1e6||a<1e-3){let e=Math.floor(Math.log10(a));let m=+(x/10**e).toPrecision(sig);if(Math.abs(m)>=10){m=+(m/10).toPrecision(sig);e++}return de(m)+' · 10'+sup(e)}
+  return de(+x.toPrecision(sig));
+}
+const fmtVar=v=>Math.abs(v)>=1e5?fmt(v,4):de(v);
+const prettyU=u=>String(u||'').replace(/\^\(?-1\)?/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\*/g,'·');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dateDe=s=>{if(!s)return '–';const [y,m,d]=s.split('-');return `${+d}.${+m}.${y}`};
+function hash(str){let h1=0xdeadbeef,h2=0x41c6ce57;for(let i=0;i<str.length;i++){const c=str.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);return h1>>>0}
+function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+/* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
+const isCh=t=>t?.typ==='mc'||t?.typ==='luecke';
+const isOffen=t=>t?.typ==='offen';
+const typLabel=t=>(t.typ==='mc'?'Auswahl':t.typ==='luecke'?'Lückentext':t.typ==='offen'?'Offene Frage':'Rechnung')+(t.graph?' · Diagramm':'');
+const LKRE=/\{\{([^{}]+)\}\}/g;
+function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
+const LKSEL={};
+/* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,kurven:[{p:[[x,y],…]}|{f:'…x…',von?,bis?},…], name?} */
+function graphSVG(g,vals){
+  if(!g)return'';
+  const W=560,Hh=340,L=58,R=24,T=36,B=50;const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;
+  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>Hh-B-(y-y0)/(y1-y0)*(Hh-T-B);
+  const nf=v=>de(+(+v).toPrecision(6));let o='';
+  const xs=+g.xstep||((x1-x0)/5),ys=+g.ystep||((y1-y0)/5);
+  for(let v=x0;v<=x1+1e-9;v+=xs){const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${Hh-B+18}" text-anchor="middle">${nf(v)}</text>`}
+  for(let v=y0;v<=y1+1e-9;v+=ys){const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${nf(v)}</text>`}
+  const ax0=Math.min(Math.max(0,y0),y1);
+  o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${X(Math.min(Math.max(0,x0),x1))}" y1="${Hh-B}" x2="${X(Math.min(Math.max(0,x0),x1))}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
+  o+=`<text x="${W-R}" y="${Hh-8}" text-anchor="end" font-style="italic">${esc(g.x||'')}</text><text x="8" y="16" font-style="italic">${esc(g.y||'')}</text>`;
+  const COL=['#1f4e9e','#c0392b','#1e8449','#7d3c98'],DASH=['','7 5','2 4','10 4 2 4'];
+  (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
+    if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
+    if(!pts?.length)return;
+    o+=`<polyline fill="none" stroke="${COL[i%4]}" stroke-width="2.6" ${DASH[i%4]?`stroke-dasharray="${DASH[i%4]}"`:''} stroke-linejoin="round" points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)).join(' ')}"/>`;
+    if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${COL[i%4]}"/>`);
+    if(k.name){const q=pts[k.at??pts.length-1];const re=X(q[0])>W-70;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${COL[i%4]}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
+  });
+  return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
+}
+const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphSVG(t.graph,I?.vals)}</div>`:'';
+function graphToText(g){if(!g)return'';const r=[`x: ${g.x||''}; ${de(g.xmin||0)} bis ${de(g.xmax)} Schritt ${de(g.xstep||1)}`,`y: ${g.y||''}; ${de(g.ymin||0)} bis ${de(g.ymax)} Schritt ${de(g.ystep||1)}`];(g.kurven||[]).forEach(k=>r.push(`Kurve${k.name?' '+k.name:''}: `+(k.f?`f(x)=${k.f}`:k.p.map(q=>de(q[0])+' '+de(q[1])).join('; '))));return r.join('\n')}
+function textToGraph(s){
+  const lines=String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length)return undefined;
+  const g={kurven:[]};const num=x=>parseFloat(String(x).replace(',','.'));
+  for(const l of lines){let m;
+    if(m=l.match(/^([xy])\s*:\s*([^;]*);\s*(-?[\d.,]+)\s*bis\s*(-?[\d.,]+)\s*Schritt\s*([\d.,]+)$/i)){const a=m[1].toLowerCase();g[a]=m[2].trim();g[a+'min']=num(m[3]);g[a+'max']=num(m[4]);g[a+'step']=num(m[5]);continue}
+    if(m=l.match(/^Kurve\s*([^:]*):\s*(.+)$/i)){const k={};if(m[1].trim())k.name=m[1].trim();const b=m[2].trim();
+      if(/^f\(x\)\s*=/.test(b))k.f=b.replace(/^f\(x\)\s*=\s*/,'');else{k.p=b.split(';').map(q=>q.trim()).filter(Boolean).map(q=>{const z=q.split(/\s+/).map(num);if(z.length!==2||z.some(v=>!isFinite(v)))throw new Error('Punkt nicht lesbar: „'+q+'“ (Format: 0 0; 4 20)');return z})}
+      g.kurven.push(k);continue}
+    throw new Error('Diagrammzeile nicht lesbar: „'+l+'“');
+  }
+  if(!(g.xmax>(g.xmin||0))||!(g.ymax>(g.ymin||0)))throw new Error('Beim Diagramm fehlen die Achsen (Zeilen „x: …“ und „y: …“).');
+  if(!g.xmin)delete g.xmin;if(!g.ymin)delete g.ymin;return g;
+}
+
+/* ---------- Einheiten ---------- */
+const Z=[0,0,0,0,0,0];
+const D=(m=0,kg=0,s=0,A=0,K=0,mol=0)=>[m,kg,s,A,K,mol];
+const JD=D(2,1,-2),PaD=D(-1,1,-2),OhmD=D(2,1,-3,-2),SD=D(0,0,1);
+const U={m:[1,D(1)],g:[1e-3,D(0,1)],s:[1,SD],A:[1,D(0,0,0,1)],K:[1,D(0,0,0,0,1)],mol:[1,D(0,0,0,0,0,1)],
+ N:[1,D(1,1,-2)],J:[1,JD],W:[1,D(2,1,-3)],Pa:[1,PaD],Hz:[1,D(0,0,-1)],C:[1,D(0,0,1,1)],V:[1,D(2,1,-3,-1)],
+ 'Ω':[1,OhmD],Ohm:[1,OhmD],T:[1,D(0,1,-2,-1)],eV:[1.602176634e-19,JD],Wh:[3600,JD],Nm:[1,JD],
+ l:[1e-3,D(3)],L:[1e-3,D(3)],bar:[1e5,PaD],h:[3600,SD],min:[60,SD],d:[86400,SD],a:[3.15576e7,SD],Jahr:[3.15576e7,SD],Jahre:[3.15576e7,SD],
+ t:[1000,D(0,1)],u:[1.66054e-27,D(0,1)],'°':[Math.PI/180,Z],rad:[1,Z],'%':[0.01,Z],'°C':[1,D(0,0,0,0,1)],
+ AE:[1.495978707e11,D(1)],Lj:[9.4607e15,D(1)],ly:[9.4607e15,D(1)]};
+const PRE={T:1e12,G:1e9,M:1e6,k:1e3,h:1e2,d:0.1,c:0.01,m:1e-3,u:1e-6,n:1e-9,p:1e-12};
+const PREOK=new Set(['m','g','s','A','K','N','J','W','Pa','Hz','C','V','Ω','Ohm','T','eV','Wh','l','L','bar','mol']);
+const UWORT={sekunde:'s',sekunden:'s',sek:'s',minute:'min',minuten:'min',stunde:'h',stunden:'h',std:'h',tag:'d',tage:'d',tagen:'d',meter:'m',kilometer:'km',zentimeter:'cm',millimeter:'mm',dezimeter:'dm',gramm:'g',kilogramm:'kg',kilo:'kg',tonne:'t',tonnen:'t',newton:'N',kilonewton:'kN',joule:'J',kilojoule:'kJ',watt:'W',kilowatt:'kW',volt:'V',ampere:'A',hertz:'Hz',pascal:'Pa',liter:'l',grad:'°',prozent:'%'};
+function lookupU(n){
+  if(U[n])return{f:U[n][0],d:U[n][1].slice()};
+  const w=UWORT[n.toLowerCase()];if(w&&w!==n){const r=lookupU(w);if(r)return r}
+  for(const p in PRE){if(n.length>p.length&&n.startsWith(p)){const r=n.slice(p.length);if(PREOK.has(r)&&U[r])return{f:PRE[p]*U[r][0],d:U[r][1].slice()}}}
+  return null;
+}
+const SUPRE=/[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
+const supToCaret=s=>s.replace(SUPRE,m=>'^'+m.split('').map(c=>Object.keys(SUPM).find(k=>SUPM[k]===c)).join(''));
+function normU(s){return supToCaret(String(s||'')).replace(/[µμ]/g,'u').replace(/[·⋅×]/g,'*').replace(/ohm/gi,'Ω').trim()}
+function parseUnit(str){
+  const s=normU(str);if(!s)return{f:1,d:Z.slice()};
+  const tk=[];let i=0;
+  while(i<s.length){const c=s[i];
+    if(c===' '){i++;continue}
+    if(/[A-Za-zΩ°%]/.test(c)){let j=i;while(j<s.length&&/[A-Za-zΩ°%]/.test(s[j]))j++;const name=s.slice(i,j);let e=null;const m=s.slice(j).match(/^-?\d+/);if(m){e=+m[0];j+=m[0].length}tk.push({t:'id',v:name,e});i=j;continue}
+    if(/\d/.test(c)){const m=s.slice(i).match(/^\d+(\.\d+)?/);tk.push({t:'num',v:+m[0]});i+=m[0].length;continue}
+    if(c==='^'){const m=s.slice(i+1).match(/^\s*\(?\s*(-?\d+)\s*\)?/);if(!m)throw 0;tk.push({t:'pow',v:+m[1]});i+=1+m[0].length;continue}
+    if('*/()'.includes(c)){tk.push({t:c});i++;continue}
+    throw 0}
+  let p=0;
+  const mul=(a,b,sg=1)=>({f:a.f*Math.pow(b.f,sg),d:a.d.map((x,k)=>x+sg*b.d[k])});
+  const pw=(a,n)=>({f:Math.pow(a.f,n),d:a.d.map(x=>x*n)});
+  const factor=()=>{const t=tk[p++];if(!t)throw 0;
+    if(t.t==='('){const r=expr();if(tk[p]?.t!==')')throw 0;p++;return r}
+    if(t.t==='num')return{f:t.v,d:Z.slice()};
+    if(t.t==='id'){let u=lookupU(t.v);if(!u)throw 0;if(t.e!=null)u=pw(u,t.e);return u}
+    throw 0};
+  const term=()=>{let r=factor();if(tk[p]?.t==='pow'){r=pw(r,tk[p].v);p++}return r};
+  const expr=()=>{let r=term();while(p<tk.length&&tk[p].t!==')'){if(tk[p].t==='*'){p++;r=mul(r,term())}else if(tk[p].t==='/'){p++;r=mul(r,term(),-1)}else r=mul(r,term())}return r};
+  const r=expr();if(p<tk.length)throw 0;return r;
+}
+const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
+function parseAnswer(raw){
+  let s=supToCaret(String(raw||'').trim().replace(/−/g,'-').replace(/\u00a0/g,' '));
+  const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
+  if(!m)return null;
+  let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);
+  return{x,unit:m[4].trim()};
+}
+
+/* ---------- Formeln ---------- */
+const CONST={g:9.81,G:6.674e-11,kC:8.99e9,hP:6.626e-34,eC:1.602e-19,cL:2.998e8,cW:4190,pi:Math.PI};
+const RAD=Math.PI/180;
+const FN={sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
+const RESERVED=new Set([...Object.keys(CONST),...Object.keys(FN)]);
+const fcache=new Map();
+function ev(expr,vars){
+  const src=String(expr).replace(/\^/g,'**');
+  if(!/^[\w\s+\-*/().,<>=!&|]*$/.test(src))throw new Error('Unerlaubtes Zeichen in „'+expr+'“');
+  const vk=Object.keys(vars).filter(k=>!RESERVED.has(k));
+  const keys=[...Object.keys(CONST),...Object.keys(FN),...vk];
+  const ids=src.replace(/(?<![\w.])\d*\.?\d+(?:e[+-]?\d+)?/gi,'0').match(/[A-Za-z_]\w*/g)||[];
+  for(const id of ids)if(!keys.includes(id))throw new Error('Unbekannter Name „'+id+'“');
+  const ck=keys.join(',')+'|'+src;let fn=fcache.get(ck);
+  if(!fn){fn=new Function(...keys,'"use strict";return ('+src+');');fcache.set(ck,fn)}
+  return fn(...Object.values(CONST),...Object.values(FN),...vk.map(k=>vars[k]));
+}
+
+/* ---------- Aufgabenbank ---------- */
+const THEMEN={"1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": []};
+const BANK=[
+/* ===== M1 ===== */
+{id:'m-t-zusammen',typ:'luecke',m:1,th:'Termrechnen',ti:'Terme zusammenfassen',text:'3a + 5b − a + 2b = {{2a + 7b|4a + 7b|2a + 3b}}. 2 · (x + 3) = {{2x + 6|2x + 3|x + 6}}. 4x − (x − 5) = {{3x + 5|3x − 5|5x − 5}}.',hint:'Nur gleichartige Terme zusammenfassen. Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um.',lsg:'3a − a = 2a, 5b + 2b = 7b. Die 2 wird mit beiden Summanden multipliziert. −(x − 5) = −x + 5.'},
+{id:'m-t-binom',typ:'mc',m:1,th:'Termrechnen',ti:'Binomische Formel',text:'Welcher Term ist gleich (a + b)²?',opts:['a² + 2ab + b²','a² + b²','a² + ab + b²','2a + 2b'],fb:['','Das ist der häufigste Fehler: Das gemischte Glied 2ab fehlt. Probier es mit a = 1, b = 1: (1 + 1)² = 4, aber 1 + 1 = 2.','Das gemischte Glied ist 2ab, nicht ab: (a + b)(a + b) = a² + ab + ab + b².','Quadrieren heißt mit sich selbst multiplizieren, nicht verdoppeln.'],hint:'(a + b)² = (a + b) · (a + b). Multipliziere jeden Summanden mit jedem.',lsg:'(a + b)(a + b) = a² + ab + ba + b² = a² + 2ab + b².'},
+{id:'m-g-linear',m:1,th:'Einfache Gleichungen',ti:'Lineare Gleichung lösen',text:'Löse die Gleichung {a} · x + {b} = {=a*x0+b}. Gib x an.',vars:{a:{w:[2,3,4,5]},x0:{w:[2,3,4,5,6]},b:{w:[1,4,7,10]}},f:'x0',u:'',hint:'Zuerst auf beiden Seiten {b} abziehen, dann durch {a} dividieren.',lsg:'{a}x = {=a*x0+b} − {b} = {=a*x0} → x = {=a*x0} : {a} = {=ERG}',err:[['(a*x0+2*b)/a','Vorzeichenfehler: Du hast {b} addiert statt subtrahiert.'],['a*x0','Du hast vergessen, durch {a} zu dividieren.']]},
+{id:'m-g-schritt',typ:'mc',m:1,th:'Einfache Gleichungen',ti:'Der erste Schritt',text:'Welcher erste Schritt ist bei 5x − 3 = 12 sinnvoll?',opts:['auf beiden Seiten 3 addieren','auf beiden Seiten 3 subtrahieren','nur die linke Seite durch 5 dividieren','beide Seiten mit 5 multiplizieren'],fb:['','Dann steht links 5x − 6. Die −3 verschwindet nur, wenn du +3 rechnest.','Was du auf einer Seite machst, musst du auch auf der anderen Seite machen.','Das macht die Gleichung komplizierter statt einfacher.'],hint:'Ziel: x allein auf einer Seite. Was stört links zuerst?',lsg:'5x − 3 = 12 | +3 → 5x = 15 | :5 → x = 3.'},
+{id:'m-txt-tarif',m:1,th:'Textaufgaben',ti:'Handytarif',text:'Ein Handytarif kostet {g} € Grundgebühr pro Monat und {p} Cent pro Minute. Die Monatsrechnung beträgt {=g+p*n/100} €. Wie viele Minuten wurde telefoniert?',vars:{g:{w:[5,8,10]},p:{w:[5,10,20]},n:{w:[50,80,100,150]}},f:'n',u:'min',std:'min',hint:'Ziehe zuerst die Grundgebühr ab. Der Rest sind die Minutenkosten.',lsg:'{=g+p*n/100} € − {g} € = {=p*n/100} €. {=p*n/100} € : {=p/100} € = {=ERG} Minuten.',err:[['(g+p*n/100)/(p/100)','Die Grundgebühr musst du zuerst abziehen.'],['p*n','Achtung: Cent und Euro. {p} Cent sind {=p/100} €.']]},
+{id:'m-geo-dreieck',m:1,th:'Geometrische Figuren',ti:'Fläche eines rechtwinkeligen Dreiecks',text:'Ein rechtwinkeliges Dreieck hat die Katheten a = {a} cm und b = {b} cm. Berechne den Flächeninhalt.',vars:{a:{w:[3,4,6,8]},b:{w:[4,5,6,10]}},f:'a*b/2',u:'cm^2',std:'cm^2',hint:'Ein rechtwinkeliges Dreieck ist ein halbes Rechteck.',lsg:'A = a · b / 2 = {a} · {b} / 2 = {=ERG} cm²',err:[['a*b','Du hast die Rechtecksfläche berechnet. Das Dreieck ist nur die Hälfte davon.'],['a+b','Fläche heißt multiplizieren, nicht addieren.']]},
+{id:'m-geo-raute',typ:'mc',m:1,th:'Geometrische Figuren',ti:'Vierecke erkennen',text:'Welches Viereck hat vier gleich lange Seiten, aber nicht unbedingt rechte Winkel?',opts:['Raute','Rechteck','Trapez','Drachenviereck'],fb:['','Ein Rechteck hat rechte Winkel, aber nicht unbedingt gleich lange Seiten.','Ein Trapez hat nur ein Paar paralleler Seiten.','Beim Drachenviereck sind nur je zwei benachbarte Seiten gleich lang.'],hint:'Ein Quadrat ist der Sonderfall mit rechten Winkeln.',lsg:'Die Raute (Rhombus) hat vier gleich lange Seiten. Hat sie zusätzlich rechte Winkel, ist sie ein Quadrat.'},
+/* ===== M2 ===== */
+{id:'m-p-rabatt',m:2,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
+{id:'m-p-auf-ab',typ:'mc',m:2,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
+{id:'m-pot-regeln',typ:'luecke',m:2,th:'Potenzen',ti:'Rechenregeln für Potenzen',text:'a³ · a⁴ = {{a⁷|a¹²|2a⁷}}. (a²)³ = {{a⁶|a⁵|a⁸}}. a⁵ : a² = {{a³|a⁷|a^2,5}}. a⁰ = {{1|0|a}} (für a ≠ 0).',hint:'Gleiche Basis: beim Multiplizieren Hochzahlen addieren, beim Dividieren subtrahieren. Potenz einer Potenz: Hochzahlen multiplizieren.',lsg:'a³ · a⁴ = a³⁺⁴ = a⁷; (a²)³ = a²·³ = a⁶; a⁵ : a² = a⁵⁻² = a³; a⁰ = 1.'},
+{id:'m-pot-gleitkomma',typ:'mc',m:2,th:'Potenzen',ti:'Gleitkommadarstellung',text:'Wie schreibt man 0,00045 in Gleitkommadarstellung?',opts:['4,5 · 10⁻⁴','4,5 · 10⁴','4,5 · 10⁻³','0,45 · 10⁻²'],fb:['','Eine positive Hochzahl ergibt eine große Zahl (45 000).','Zähle nach: Das Komma wandert vier Stellen nach rechts.','0,45 · 10⁻² = 0,0045, also zehnmal zu groß.'],hint:'Um wie viele Stellen musst du das Komma verschieben, bis vor dem Komma genau eine Ziffer ungleich 0 steht?',lsg:'0,00045 = 4,5 · 0,0001 = 4,5 · 10⁻⁴.'},
+{id:'m-form-trapez',typ:'mc',m:2,th:'Formelumwandlungen',ti:'Formel nach h umformen',text:'Die Flächenformel des Trapezes A = (a + c) · h / 2 soll nach h umgeformt werden. Was ist richtig?',opts:['h = 2A / (a + c)','h = A / (2 · (a + c))','h = 2A − (a + c)','h = (a + c) / (2A)'],fb:['','Die 2 stand unter dem Bruchstrich. Beim Umformen wandert sie nach oben.','Durch (a + c) wird dividiert, nicht subtrahiert.','Das ist genau der Kehrwert.'],hint:'Zuerst mit 2 multiplizieren, dann durch (a + c) dividieren.',lsg:'A = (a + c) · h / 2 | · 2 → 2A = (a + c) · h | : (a + c) → h = 2A / (a + c).'},
+{id:'m-form-luecke',typ:'luecke',m:2,th:'Formelumwandlungen',ti:'Einfache Formeln umstellen',text:'v = s / t nach t umgeformt: t = {{s / v|v / s|s · v}}. F = m · a nach m umgeformt: m = {{F / a|a / F|F · a}}. U = 2 · r · π nach r umgeformt: r = {{U / (2π)|2πU|U − 2π}}.',hint:'Was mit der gesuchten Größe multipliziert wird, kommt beim Umformen in den Nenner.',lsg:'t = s / v, m = F / a, r = U / (2π).'},
+{id:'m-kreis-flaeche',m:2,th:'Kreis',ti:'Kreisfläche',text:'Ein Kreis hat den Radius r = {r} cm. Berechne seinen Flächeninhalt.',vars:{r:{w:[2,3,5,10]}},f:'pi*r^2',u:'cm^2',std:'cm^2',hint:'A = r² · π',lsg:'A = {r}² · π ≈ {=ERG} cm²',err:[['2*pi*r','Das ist der Umfang (2rπ), nicht die Fläche.'],['pi*(2*r)^2','Du hast den Durchmesser statt des Radius eingesetzt.']]},
+{id:'m-kreis-doppelt',typ:'mc',m:2,th:'Kreis',ti:'Radius verdoppeln',text:'Wenn man den Radius eines Kreises verdoppelt, dann wird seine Fläche …',opts:['viermal so groß','doppelt so groß','dreimal so groß','achtmal so groß'],fb:['','Der Radius steht im Quadrat: (2r)² = 4r².','Das gilt für den Umfang, nicht für die Fläche.','Achtmal so groß wird das Volumen einer Kugel.'],hint:'A = r² · π. Setz 2r statt r ein.',lsg:'(2r)² · π = 4 · r² · π. Die Fläche wird viermal so groß, der Umfang nur doppelt so groß.'},
+{id:'m-kugel-vol',m:2,th:'Kugel',ti:'Volumen einer Kugel',text:'Eine Kugel hat den Radius r = {r} cm. Berechne ihr Volumen.',vars:{r:{w:[3,6,10]}},f:'4/3*pi*r^3',u:'cm^3',std:'cm^3',hint:'V = 4/3 · r³ · π',lsg:'V = 4/3 · {r}³ · π ≈ {=ERG} cm³',err:[['4*pi*r^2','Das ist die Oberfläche (4r²π), nicht das Volumen.'],['pi*r^3','Der Faktor 4/3 fehlt.']]},
+/* ===== M3 ===== */
+{id:'m-lf-graph',typ:'mc',m:3,th:'Lineare Funktionen',ti:'Funktionsgleichung ablesen',text:'Welche Funktionsgleichung gehört zum Graphen?',graph:{x:'x',y:'y',xmin:-3,xmax:4,ymin:-7,ymax:7,xstep:1,ystep:1,kurven:[{f:'2*x-1'}]},opts:['f(x) = 2x − 1','f(x) = −2x − 1','f(x) = 2x + 1','f(x) = x − 1'],fb:['','Der Graph steigt. Bei negativer Steigung würde er fallen.','Schau, wo der Graph die y-Achse schneidet: bei −1, nicht bei +1.','Geh 1 nach rechts: Der Graph steigt um 2, nicht um 1.'],hint:'d = Schnittpunkt mit der y-Achse, k = Anstieg bei einem Schritt nach rechts.',lsg:'Der Graph schneidet die y-Achse bei −1 (d = −1) und steigt pro Schritt nach rechts um 2 (k = 2): f(x) = 2x − 1.'},
+{id:'m-lf-k',m:3,th:'Lineare Funktionen',ti:'Steigung aus zwei Punkten',text:'Eine Gerade geht durch die Punkte P(1 | {=k0+d}) und Q(3 | {=3*k0+d}). Berechne die Steigung k.',vars:{k0:{w:[1,2,3,-1,-2]},d:{w:[0,1,2,4]}},f:'k0',u:'',hint:'k = Δy / Δx = (y₂ − y₁) / (x₂ − x₁)',lsg:'k = ({=3*k0+d} − {=k0+d}) / (3 − 1) = {=2*k0} / 2 = {=ERG}',err:[['1/k0','Du hast Δx durch Δy dividiert. Richtig ist k = Δy / Δx.'],['2*k0','Du hast vergessen, durch Δx = 2 zu dividieren.']]},
+{id:'m-qg-loesen',m:3,th:'Quadratische Gleichungen',ti:'Quadratische Gleichung lösen',text:'Löse x² − {=a+b}x + {=a*b} = 0. Gib die größere Lösung an.',vars:{a:{w:[1,2,3]},b:{w:[4,5,6]}},f:'b',u:'',hint:'Kleine Lösungsformel: x = p/2 ± √((p/2)² − q) für x² − px + q = 0. Oder: Welche zwei Zahlen ergeben addiert {=a+b} und multipliziert {=a*b}?',lsg:'x₁,₂ = {=(a+b)/2} ± √({=((a+b)/2)^2} − {=a*b}) = {=(a+b)/2} ± {=(b-a)/2}. Also x₁ = {a}, x₂ = {b}.',err:[['a','Das ist die kleinere Lösung.'],['-b','Vorzeichen: Bei x² − px + q sind die Lösungen positiv.']]},
+{id:'m-qg-diskr',typ:'mc',m:3,th:'Quadratische Gleichungen',ti:'Anzahl der Lösungen',text:'Wie viele reelle Lösungen hat die Gleichung x² + 4x + 5 = 0?',opts:['keine','genau eine','zwei','unendlich viele'],fb:['','Genau eine Lösung gibt es nur, wenn unter der Wurzel 0 steht.','Unter der Wurzel steht 2² − 5 = −1. Die Wurzel aus einer negativen Zahl gibt es in den reellen Zahlen nicht.','Eine quadratische Gleichung hat höchstens zwei Lösungen.'],hint:'Berechne den Ausdruck unter der Wurzel: (p/2)² − q.',lsg:'p = 4, q = 5: (p/2)² − q = 4 − 5 = −1 < 0. Es gibt keine reelle Lösung; die Parabel schneidet die x-Achse nicht.'},
+{id:'m-qf-scheitel',typ:'mc',m:3,th:'Quadratische Funktionen',ti:'Scheitelpunkt ablesen',text:'Wo liegt der Scheitelpunkt der abgebildeten Parabel?',graph:{x:'x',y:'y',xmin:-2,xmax:6,ymin:-2,ymax:8,xstep:1,ystep:1,kurven:[{f:'(x-2)^2-1'}]},opts:['S(2 | −1)','S(−2 | −1)','S(2 | 1)','S(−1 | 2)'],fb:['','Der Scheitel liegt rechts von der y-Achse, also bei positivem x.','Der tiefste Punkt liegt unter der x-Achse.','Zuerst die x-Koordinate, dann die y-Koordinate.'],hint:'Der Scheitel ist der tiefste Punkt der Parabel.',lsg:'Der tiefste Punkt liegt bei x = 2, y = −1. Die Funktion lautet f(x) = (x − 2)² − 1.'},
+{id:'m-qf-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',ti:'Parabeln beschreiben',text:'Die Parabel von f(x) = −0,5x² + 3 ist nach {{unten|oben}} geöffnet. Sie ist {{breiter|schmaler}} als die Normalparabel. Ihr Scheitel liegt bei S(0 | {{3|−3|0,5}}).',hint:'Das Vorzeichen vor x² entscheidet über die Öffnung, der Betrag über die Breite.',lsg:'a = −0,5 < 0: nach unten geöffnet; |a| < 1: breiter; der Scheitel liegt bei S(0 | 3).'},
+{id:'m-ip-arbeiter',m:3,th:'Indirekte Proportionalität',ti:'Mehr Leute, weniger Zeit',text:'{n} Personen brauchen {t} Tage für einen Auftrag. Wie viele Tage brauchen {k} Personen, wenn alle gleich schnell arbeiten?',vars:{n:{w:[2,3,4,6]},t:{w:[6,12,18]},k:{w:[3,6,9,12]}},bed:'(n*t)%k==0&&k!=n',f:'n*t/k',u:'',hint:'Der Gesamtaufwand ist {n} · {t} = {=n*t} Personentage.',lsg:'{n} · {t} = {=n*t} Personentage; {=n*t} : {k} = {=ERG} Tage.',err:[['t*k/n','Du hast direkt proportional gerechnet. Mehr Personen brauchen weniger Zeit.']]},
+{id:'m-ip-graph',typ:'mc',m:3,th:'Indirekte Proportionalität',ti:'Zusammenhang erkennen',text:'Welcher Zusammenhang ist im Diagramm dargestellt?',graph:{x:'x',y:'y',xmin:0,xmax:12,ymin:0,ymax:12,xstep:2,ystep:2,kurven:[{f:'12/x',von:1,bis:12}]},opts:['indirekt proportional (y = 12/x)','direkt proportional','linear fallend','quadratisch'],fb:['','Direkt proportional wäre eine Gerade durch den Ursprung.','Eine lineare Funktion hätte eine gerade Linie.','Eine Parabel hat einen Scheitel; diese Kurve fällt immer langsamer.'],hint:'Prüfe: Doppelt so großes x → halb so großes y?',lsg:'x · y ist immer 12 (z. B. 2 · 6, 3 · 4, 6 · 2). Das ist indirekte Proportionalität; der Graph ist eine Hyperbel.'},
+{id:'m-trig-sin',m:3,th:'Trigonometrie',ti:'Gegenkathete berechnen',text:'In einem rechtwinkeligen Dreieck ist die Hypotenuse c = {c} cm lang, der Winkel α beträgt 30°. Berechne die Gegenkathete a von α.',vars:{c:{w:[6,8,10,12,20]}},f:'c*sind(30)',u:'cm',std:'cm',hint:'sin α = Gegenkathete : Hypotenuse. sin 30° = 0,5.',lsg:'a = c · sin 30° = {c} · 0,5 = {=ERG} cm',err:[['c*cosd(30)','Das ist die Ankathete (cos). Zur Gegenkathete gehört der Sinus.'],['c*tand(30)','Der Tangens verbindet die beiden Katheten, nicht Kathete und Hypotenuse.']]},
+{id:'m-trig-tan',typ:'mc',m:3,th:'Trigonometrie',ti:'Was ist der Tangens?',text:'In einem rechtwinkeligen Dreieck ist tan α gleich …',opts:['Gegenkathete : Ankathete','Ankathete : Gegenkathete','Gegenkathete : Hypotenuse','Ankathete : Hypotenuse'],fb:['','Das ist der Kehrwert, also 1 / tan α.','Das ist sin α.','Das ist cos α.'],hint:'Beim Tangens kommt die Hypotenuse nicht vor.',lsg:'sin = GK : H, cos = AK : H, tan = GK : AK.'},
+/* ===== M4 ===== */
+{id:'m-vek-betrag',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
+{id:'m-vek-ab',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A(1 | 2) und B(4 | 6). Dann ist AB = ({{3|5|−3}} | {{4|8|−4}}). Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'AB = B − A, koordinatenweise.',lsg:'AB = (4 − 1 | 6 − 2) = (3 | 4).'},
+{id:'m-ger-normal',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',ti:'Normalvektor finden',text:'Welcher Vektor steht normal auf (2 | 3)?',opts:['(3 | −2)','(3 | 2)','(2 | 3)','(−2 | −3)'],fb:['','Prüfe mit dem Skalarprodukt: 2 · 3 + 3 · 2 = 12 ≠ 0.','Das ist derselbe Vektor.','Das ist der Gegenvektor; er ist parallel, nicht normal.'],hint:'Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Trick: Koordinaten tauschen und ein Vorzeichen ändern.',lsg:'(2 | 3) · (3 | −2) = 6 − 6 = 0. Also stehen die Vektoren normal aufeinander.'},
+{id:'m-ger-param',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',ti:'Punkt auf einer Geraden',text:'g: X = (1 | 2) + t · (3 | 1). Für t = 2 erhält man den Punkt ({{7|5|4}} | {{4|3|6}}).',hint:'Setze t = 2 ein: (1 | 2) + 2 · (3 | 1).',lsg:'(1 | 2) + (6 | 2) = (7 | 4).'},
+{id:'m-exp-zins',m:4,th:'Exponentialfunktionen',ti:'Zinseszins',text:'Ein Kapital von {k} € wird jährlich mit {p} % verzinst. Wie viel ist es nach 2 Jahren wert? Gib den Betrag in € ohne Einheit ein.',vars:{k:{w:[1000,2000,5000]},p:{w:[2,5,10]}},f:'k*(1+p/100)^2',u:'',hint:'Jedes Jahr wird mit dem Faktor {=1+p/100} multipliziert.',lsg:'{k} · {=1+p/100}² = {=ERG} €',err:[['k*(1+2*p/100)','Du hast ohne Zinseszins gerechnet (linear). Die Zinsen des 1. Jahres werden im 2. Jahr mitverzinst.'],['k*(1+p/100)','Das ist erst nach einem Jahr.']]},
+{id:'m-exp-graph',typ:'mc',m:4,th:'Exponentialfunktionen',ti:'Exponentielles Wachstum',text:'Der Graph zeigt f(x) = 2ˣ. Welche Aussage stimmt?',graph:{x:'x',y:'y',xmin:-3,xmax:4,ymin:0,ymax:16,xstep:1,ystep:2,kurven:[{f:'2^x'}]},opts:['Bei jedem Schritt um 1 nach rechts verdoppelt sich der Funktionswert.','Bei jedem Schritt um 1 nach rechts kommt 2 dazu.','Der Graph schneidet die x-Achse bei x = 0.','Für negative x ist der Funktionswert negativ.'],fb:['','Das wäre lineares Wachstum. Vergleiche f(3) = 8 und f(4) = 16.','Bei x = 0 ist f(0) = 1. Die x-Achse wird nie erreicht.','2ˣ ist immer positiv, z. B. 2⁻¹ = 0,5.'],hint:'Vergleiche f(1), f(2), f(3).',lsg:'f(1) = 2, f(2) = 4, f(3) = 8: Pro Schritt verdoppelt sich der Wert. Das ist exponentielles Wachstum.'},
+{id:'m-wf-werte',typ:'luecke',m:4,th:'Winkelfunktionen',ti:'Besondere Werte',text:'sin 90° = {{1|0|−1}}. cos 180° = {{−1|0|1}}. sin 30° = {{0,5|√3/2|1}}. cos 90° = {{0|1|−1}}.',hint:'Denk an den Einheitskreis: cos = x-Koordinate, sin = y-Koordinate.',lsg:'90°: Punkt (0 | 1) → sin 90° = 1, cos 90° = 0. 180°: Punkt (−1 | 0) → cos 180° = −1. sin 30° = 0,5.'},
+{id:'m-ek-x',typ:'mc',m:4,th:'Einheitskreis',ti:'Koordinaten am Einheitskreis',text:'Zum Winkel α gehört am Einheitskreis der Punkt P. Was ist die x-Koordinate von P?',opts:['cos α','sin α','tan α','1'],fb:['','sin α ist die y-Koordinate.','tan α = sin α : cos α ist eine Steigung, keine Koordinate.','1 ist der Radius, also der Abstand von P zum Ursprung.'],hint:'Merke: P(cos α | sin α).',lsg:'P = (cos α | sin α). Die x-Koordinate ist cos α, die y-Koordinate sin α.'},
+/* ===== M5 ===== */
+{id:'m-3d-abstand',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
+{id:'m-3d-windschief',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
+{id:'m-stat-median',m:5,th:'Beschreibende Statistik',ti:'Median bestimmen',text:'Die Wartezeiten (in Minuten) waren: 3, 7, 2, 30, 4. Bestimme den Median.',f:'4',u:'min',std:'min',hint:'Zuerst der Größe nach ordnen, dann den mittleren Wert nehmen.',lsg:'Geordnet: 2, 3, 4, 7, 30. Der mittlere Wert ist 4 Minuten. (Das arithmetische Mittel wäre 9,2 Minuten, weil der Ausreißer 30 es nach oben zieht.)',err:[['9.2','Das ist das arithmetische Mittel, nicht der Median.'],['7','Du hast vergessen, die Werte zu ordnen.']]},
+{id:'m-stat-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',ti:'Median oder Mittelwert?',text:'Der Median ist {{unempfindlich|empfindlich}} gegenüber Ausreißern, das arithmetische Mittel ist {{empfindlich|unempfindlich}}. Bei Einkommen gibt man deshalb oft den {{Median|Mittelwert}} an.',hint:'Was passiert mit beiden Kennzahlen, wenn ein einzelner Wert riesig ist?',lsg:'Ein Ausreißer verschiebt den Mittelwert stark, den Median kaum. Bei Einkommen (wenige sehr hohe Werte) ist der Median aussagekräftiger.'},
+{id:'m-wk-urne',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',ti:'Laplace-Wahrscheinlichkeit',text:'In einer Urne liegen 3 rote und 7 blaue Kugeln. Eine Kugel wird zufällig gezogen. Wie groß ist P(rot)?',opts:['0,3','0,7','3/7','0,03'],fb:['','Das ist P(blau).','Im Nenner stehen alle Kugeln, also 10, nicht nur die blauen.','Das wären 3 %. Richtig sind 3 von 10, also 30 %.'],hint:'P = günstige Fälle : mögliche Fälle',lsg:'P(rot) = 3 : 10 = 0,3 = 30 %.'},
+{id:'m-wk-wuerfel',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',ti:'Zweimal Sechs',text:'Ein fairer Würfel wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit, zweimal eine Sechs zu werfen? Gib das Ergebnis als Dezimalzahl auf drei Nachkommastellen an.',f:'1/36',u:'',hint:'Bei unabhängigen Würfen werden die Wahrscheinlichkeiten multipliziert (Pfadregel).',lsg:'P = 1/6 · 1/6 = 1/36 ≈ 0,028',err:[['2/6','Du hast addiert. Für „und“ entlang eines Pfades wird multipliziert.'],['1/6','Das ist die Wahrscheinlichkeit für eine Sechs bei einem Wurf.']]},
+/* ===== M6 ===== */
+{id:'m-d-ableitung',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
+{id:'m-d-steigung',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
+{id:'m-d-graph',typ:'mc',m:6,th:'Differentialrechnung',ti:'Waagrechte Tangente',text:'Der Graph zeigt f(x) = x² − 4x + 3. An welcher Stelle hat f eine waagrechte Tangente?',graph:{x:'x',y:'y',xmin:-1,xmax:5,ymin:-2,ymax:8,xstep:1,ystep:1,kurven:[{f:'x^2-4*x+3'}]},opts:['x = 2','x = 1','x = 3','x = −1'],fb:['','Bei x = 1 schneidet der Graph die x-Achse; dort ist er nicht waagrecht.','Auch x = 3 ist eine Nullstelle, kein Extrempunkt.','Bei x = −1 ist der Graph steil fallend.'],hint:'Waagrechte Tangente bedeutet f′(x) = 0. Wo ist der tiefste Punkt?',lsg:'f′(x) = 2x − 4 = 0 → x = 2. Dort liegt der Tiefpunkt T(2 | −1).'},
+{id:'m-d-luecke',typ:'luecke',m:6,th:'Differentialrechnung',ti:'Monotonie und Extremstellen',text:'Ist f′(x) > 0, dann ist f dort streng monoton {{steigend|fallend}}. An einer Extremstelle gilt f′(x) = {{0|1}}. Ist dort zusätzlich f″(x) < 0, liegt ein {{Hochpunkt|Tiefpunkt}} vor.',hint:'f′ ist die Steigung. f″ < 0 bedeutet: Der Graph ist nach unten gekrümmt.',lsg:'f′ > 0: steigend. Extremstelle: f′ = 0. f″ < 0 (rechtsgekrümmt): Hochpunkt.'},
+{id:'m-w-schwelle',m:6,th:'Wirtschaftsanwendungen',ti:'Gewinnschwelle',text:'Ein Betrieb hat die Erlösfunktion E(x) = {=v+g}·x und die Kostenfunktion K(x) = {=g*x0} + {v}·x (x in Stück, Beträge in €). Bei welcher Stückzahl wird die Gewinnschwelle erreicht?',vars:{x0:{w:[50,100,200]},v:{w:[2,4,5]},g:{w:[1,2,3]}},f:'x0',u:'',hint:'Gewinnschwelle: G(x) = E(x) − K(x) = 0.',lsg:'{=v+g}x − {v}x − {=g*x0} = 0 → {g}x = {=g*x0} → x = {=ERG} Stück',err:[['g*x0/(v+g)','Du hast die variablen Kosten {v}·x vergessen.']]},
+{id:'m-w-begriffe',typ:'luecke',m:6,th:'Wirtschaftsanwendungen',ti:'Begriffe der Kostenrechnung',text:'Der Gewinn ist G(x) = {{E(x) − K(x)|K(x) − E(x)|E(x) + K(x)}}. Die Grenzkosten sind die {{erste Ableitung|Stammfunktion}} der Kostenfunktion. Die Fixkosten sind K({{0|1}}).',hint:'Gewinn = Einnahmen minus Ausgaben.',lsg:'G(x) = E(x) − K(x). Grenzkosten K′(x): Kosten für ein zusätzliches Stück. Fixkosten fallen auch bei x = 0 an.'},
+{id:'m-fak-reihe',m:6,th:'Faktorielle und Binomialkoeffizient',ti:'Anordnungen',text:'Auf wie viele Arten können sich {n} Personen in einer Reihe aufstellen?',vars:{n:{w:[3,4,5,6]}},f:'n*(n-1)*(n-2)*max(n-3,1)*max(n-4,1)*max(n-5,1)',u:'',hint:'Für den ersten Platz gibt es {n} Möglichkeiten, für den zweiten noch {=n-1} …',lsg:'{n}! = {=ERG}',err:[['n*n','Für den zweiten Platz gibt es nur noch {=n-1} Personen.']]},
+{id:'m-binko-team',m:6,th:'Faktorielle und Binomialkoeffizient',ti:'Ein Team auswählen',text:'Aus {n} Personen werden 2 für ein Team ausgewählt. Wie viele Möglichkeiten gibt es?',vars:{n:{w:[5,6,8,10]}},f:'n*(n-1)/2',u:'',hint:'Hier ist die Reihenfolge egal: (n über 2) = n · (n − 1) / 2.',lsg:'({n} über 2) = {n} · {=n-1} / 2 = {=ERG}',err:[['n*(n-1)','Du hast die Reihenfolge mitgezählt. Beim Auswählen ist A–B dasselbe Team wie B–A.']]},
+{id:'m-dv-erwartung',m:6,th:'Diskrete Verteilungen',ti:'Erwartungswert',text:'Eine Zufallsvariable X nimmt die Werte 0, 1 und 2 mit den Wahrscheinlichkeiten 0,2; 0,5 und 0,3 an. Berechne den Erwartungswert E(X).',f:'1.1',u:'',hint:'E(X) = Summe aus Wert · Wahrscheinlichkeit',lsg:'E(X) = 0 · 0,2 + 1 · 0,5 + 2 · 0,3 = 1,1',err:[['1','Das ist der Mittelwert der Werte 0, 1, 2, ohne Gewichtung.']]},
+{id:'m-bv-muenze',m:6,th:'Binomialverteilung',ti:'Dreimal Münzwurf',text:'Eine faire Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit für genau zweimal Kopf? Gib das Ergebnis als Dezimalzahl an.',f:'3/8',u:'',hint:'P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ mit n = 3, k = 2, p = 0,5.',lsg:'P(X = 2) = (3 über 2) · 0,5² · 0,5 = 3 · 0,125 = 0,375',err:[['1/8','Es gibt drei Reihenfolgen (KKZ, KZK, ZKK). Der Binomialkoeffizient fehlt.']]},
+{id:'m-bv-bedingung',typ:'mc',m:6,th:'Binomialverteilung',ti:'Wann binomialverteilt?',text:'Wann ist die Anzahl der Erfolge binomialverteilt?',opts:['bei n unabhängigen Wiederholungen mit nur zwei Ausgängen und gleichbleibender Erfolgswahrscheinlichkeit p','wenn alle Ergebnisse gleich wahrscheinlich sind','beim Ziehen ohne Zurücklegen aus einer kleinen Urne','wenn es genau drei mögliche Ausgänge gibt'],fb:['','Gleich wahrscheinliche Ergebnisse sind ein Laplace-Experiment, das ist etwas anderes.','Ohne Zurücklegen ändert sich p bei jedem Zug. Das ist nicht binomialverteilt.','Binomial heißt: genau zwei Ausgänge (Erfolg oder Misserfolg).'],hint:'Denk an das Bernoulli-Experiment.',lsg:'Binomialverteilung: n gleiche, voneinander unabhängige Versuche mit Erfolg/Misserfolg und konstantem p.'},
+/* ===== M7 ===== */
+{id:'m-i-stamm',typ:'mc',m:7,th:'Integralrechnung',ti:'Stammfunktion',text:'Welche Funktion ist eine Stammfunktion von f(x) = 3x²?',opts:['F(x) = x³ + 5','F(x) = 6x','F(x) = 3x³','F(x) = x³ / 3'],fb:['','Das ist die Ableitung von f, nicht die Stammfunktion.','Leite zur Kontrolle ab: (3x³)′ = 9x².','Leite zur Kontrolle ab: (x³/3)′ = x².'],hint:'Probe: Die Ableitung von F muss f ergeben. Eine Konstante darf dazukommen.',lsg:'(x³ + 5)′ = 3x². Jede Funktion x³ + c ist eine Stammfunktion.'},
+{id:'m-i-berechnen',m:7,th:'Integralrechnung',ti:'Bestimmtes Integral',text:'Berechne das Integral von 0 bis {b} über f(x) = 2x.',vars:{b:{w:[2,3,4,5]}},f:'b^2',u:'',hint:'Stammfunktion F(x) = x². Dann F({b}) − F(0).',lsg:'F(x) = x²: F({b}) − F(0) = {=b*b} − 0 = {=ERG}',err:[['2*b','Das ist f({b}). Du brauchst die Stammfunktion F(x) = x².']]},
+{id:'m-i-flaeche-graph',typ:'mc',m:7,th:'Integralrechnung',ti:'Fläche aus dem Graphen',text:'Der Graph zeigt f(x) = x + 1. Wie groß ist die Fläche zwischen dem Graphen und der x-Achse von x = 0 bis x = 2?',graph:{x:'x',y:'y',xmin:0,xmax:4,ymin:0,ymax:5,xstep:1,ystep:1,kurven:[{f:'x+1'}]},opts:['4','2','3','6'],fb:['','Das wäre nur das Rechteck unter y = 1. Es fehlt das Dreieck darüber.','Das ist der Funktionswert f(2).','Das wäre ein Rechteck mit Höhe 3. Die Höhe ändert sich aber von 1 auf 3.'],hint:'Die Fläche ist ein Trapez mit den Seiten f(0) = 1 und f(2) = 3. Oder: Integral berechnen.',lsg:'Trapez: (1 + 3) / 2 · 2 = 4. Mit dem Integral: [x²/2 + x] von 0 bis 2 = 2 + 2 = 4.'},
+{id:'m-sz-luecke',typ:'luecke',m:7,th:'Stetige Zufallsvariablen',ti:'Dichtefunktion',text:'Bei einer stetigen Zufallsvariable ist P(X = 3) = {{0|1|nicht bestimmbar}}. Wahrscheinlichkeiten entsprechen {{Flächen unter der Dichtefunktion|Funktionswerten der Dichtefunktion}}. Die Gesamtfläche unter der Dichtefunktion ist {{1|0|100}}.',hint:'Wahrscheinlichkeiten sind Integrale der Dichtefunktion.',lsg:'Ein einzelner Wert hat die Fläche 0, also P(X = 3) = 0. P(a ≤ X ≤ b) = Fläche unter der Dichte von a bis b; die Gesamtfläche ist 1.'},
+{id:'m-nv-sigma',typ:'mc',m:7,th:'Normalverteilung',ti:'Sigma-Regel',text:'X ist normalverteilt mit μ = 100 und σ = 15. Etwa wie viel Prozent der Werte liegen zwischen 85 und 115?',opts:['ca. 68 %','ca. 95 %','ca. 50 %','ca. 99,7 %'],fb:['','95 % liegen im Bereich μ ± 2σ, also zwischen 70 und 130.','50 % liegen zwischen μ und dem oberen Ende, das ist hier nicht gefragt.','99,7 % liegen im Bereich μ ± 3σ.'],hint:'85 und 115 sind genau μ − σ und μ + σ.',lsg:'Im Bereich μ ± σ liegen etwa 68 % der Werte.'},
+{id:'m-nv-graph',typ:'mc',m:7,th:'Normalverteilung',ti:'Glockenkurven vergleichen',text:'Das Diagramm zeigt zwei Normalverteilungen mit gleichem μ. Welche hat die größere Standardabweichung σ?',graph:{x:'x',y:'Dichte',xmin:0,xmax:10,ymin:0,ymax:0.5,xstep:1,ystep:0.1,kurven:[{f:'exp(-(x-5)^2/2)/sqrt(2*pi)'},{f:'exp(-(x-5)^2/8)/(2*sqrt(2*pi))'}]},opts:['die flachere, breitere Kurve','die höhere, schmalere Kurve','beide haben dasselbe σ','das kann man aus dem Diagramm nicht ablesen'],fb:['','Eine schmale, hohe Kurve bedeutet: Die Werte liegen eng beim Mittelwert, σ ist klein.','Die Kurven sind verschieden breit, also ist auch σ verschieden.','Die Breite der Glocke zeigt σ direkt.'],hint:'σ beschreibt die Streuung. Wie weit sind die Werte verteilt?',lsg:'Größeres σ bedeutet mehr Streuung: Die Kurve wird breiter und, weil die Fläche 1 bleibt, flacher.'},
+/* ===== Testpool (nur Testgenerator) ===== */
+{id:'t-m1-gl',nurTest:true,m:1,th:'Einfache Gleichungen',ti:'Gleichung mit Klammer (Test)',text:'Löse die Gleichung 3 · (x − 2) = {=3*(x0-2)}.',vars:{x0:{w:[4,5,6,7,8]}},f:'x0',u:'',hint:'',lsg:'3x − 6 = {=3*(x0-2)} → 3x = {=3*x0} → x = {=ERG}',err:[['(3*(x0-2)-2)/3','Die Klammer wurde nicht richtig aufgelöst.']]},
+{id:'t-m1-txt',typ:'offen',nurTest:true,m:1,th:'Textaufgaben',ti:'Gleichung aufstellen (Test)',text:'Ein Rechteck ist 4 cm länger als breit. Sein Umfang beträgt 28 cm. Stelle eine Gleichung auf und berechne Länge und Breite.',lsg:'Breite x, Länge x + 4. 2x + 2(x + 4) = 28 → 4x + 8 = 28 → x = 5. Breite 5 cm, Länge 9 cm. (1 Punkt Gleichung, 1 Punkt Lösung, 1 Punkt Antwortsatz)',pkt:3},
+{id:'t-m2-proz',typ:'offen',nurTest:true,m:2,th:'Prozentrechnen',ti:'Rabatt und Aufschlag (Test)',text:'Ein Händler senkt einen Preis um 20 % und erhöht ihn danach wieder um 20 %. Ist der Preis jetzt wieder gleich? Begründe mit einem Rechenbeispiel.',lsg:'Nein. Beispiel 100 € → 80 € → 96 €. Der Aufschlag bezieht sich auf den kleineren Grundwert. Faktor 0,8 · 1,2 = 0,96, also 4 % weniger.',pkt:2},
+{id:'t-m2-kugel',nurTest:true,m:2,th:'Kugel',ti:'Kugeloberfläche (Test)',text:'Eine Kugel hat den Radius r = {r} cm. Berechne ihre Oberfläche.',vars:{r:{w:[2,5,10]}},f:'4*pi*r^2',u:'cm^2',std:'cm^2',hint:'',lsg:'O = 4 · {r}² · π ≈ {=ERG} cm²',err:[['4/3*pi*r^3','Das ist das Volumen.']]},
+{id:'t-m3-qg',nurTest:true,m:3,th:'Quadratische Gleichungen',ti:'Quadratische Gleichung (Test)',text:'Löse x² − {=a+b}x + {=a*b} = 0. Gib die kleinere Lösung an.',vars:{a:{w:[1,2,3]},b:{w:[5,6,7]}},f:'a',u:'',hint:'',lsg:'x₁ = {a}, x₂ = {b}',err:[['b','Das ist die größere Lösung.']]},
+{id:'t-m3-lf',typ:'offen',nurTest:true,m:3,th:'Lineare Funktionen',ti:'Taxitarif deuten (Test)',text:'Ein Taxitarif wird durch K(x) = 1,5x + 4 beschrieben (x in km, K in €). Erkläre die Bedeutung von 1,5 und 4 im Sachzusammenhang.',lsg:'1,5: Kosten pro gefahrenem Kilometer (1,50 €/km, Steigung). 4: Grundgebühr in €, die auch bei 0 km anfällt (y-Achsenabschnitt).',pkt:2},
+{id:'t-m4-vek',nurTest:true,m:4,th:'Vektoren',ti:'Länge eines Vektors (Test)',text:'Berechne die Länge des Vektors von A(1 | 1) nach B({=1+6*s} | {=1+8*s}).',vars:{s:{w:[1,2]}},f:'10*s',u:'',hint:'',lsg:'AB = ({=6*s} | {=8*s}), |AB| = {=ERG}',err:[['14*s','Koordinaten addiert statt Pythagoras.']]},
+{id:'t-m5-stat',nurTest:true,m:5,th:'Beschreibende Statistik',ti:'Arithmetisches Mittel (Test)',text:'Berechne das arithmetische Mittel der Werte 4, 8, 6, 10 und 2.',f:'6',u:'',hint:'',lsg:'(4 + 8 + 6 + 10 + 2) : 5 = 30 : 5 = 6'},
+{id:'t-m6-kd',typ:'offen',nurTest:true,m:6,th:'Differentialrechnung',ti:'Extremstellen (Test)',text:'Bestimme die Extremstellen von f(x) = x³ − 3x und entscheide jeweils, ob ein Hoch- oder Tiefpunkt vorliegt.',lsg:'f′(x) = 3x² − 3 = 0 → x = ±1. f″(x) = 6x: f″(−1) < 0 → Hochpunkt H(−1 | 2); f″(1) > 0 → Tiefpunkt T(1 | −2).',pkt:4},
+{id:'t-m6-bv',nurTest:true,m:6,th:'Binomialverteilung',ti:'Genau eine Sechs (Test)',text:'Ein fairer Würfel wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit für genau eine Sechs? Gib das Ergebnis als Dezimalzahl auf drei Nachkommastellen an.',f:'10/36',u:'',hint:'',lsg:'P = 2 · 1/6 · 5/6 = 10/36 ≈ 0,278',err:[['5/36','Es gibt zwei Reihenfolgen (6 zuerst oder 6 als zweites).']]},
+{id:'t-m7-int',nurTest:true,m:7,th:'Integralrechnung',ti:'Integral (Test)',text:'Berechne das Integral von 0 bis 3 über f(x) = x².',f:'9',u:'',hint:'',lsg:'F(x) = x³/3: F(3) − F(0) = 9',err:[['27','Bei der Stammfunktion fehlt der Faktor 1/3.']]},
+{id:'t-m7-nv',typ:'mc',nurTest:true,m:7,th:'Normalverteilung',ti:'2-Sigma-Bereich (Test)',text:'X ist normalverteilt mit μ = 50 und σ = 5. Etwa wie viel Prozent der Werte liegen zwischen 40 und 60?',opts:['ca. 95 %','ca. 68 %','ca. 99,7 %','ca. 90 %'],fb:['','68 % gelten für μ ± σ (45 bis 55).','99,7 % gelten für μ ± 3σ (35 bis 65).','90 % passen zu keiner der Sigma-Regeln.'],hint:'',lsg:'40 und 60 sind μ ± 2σ, dort liegen etwa 95 % der Werte.'}
+];
+
+/* ---------- Aufgaben ausführen ---------- */
+function prep(t){
+  if(t._p)return t;
+  if(t.typ==='luecke')t._lk=lkParts(t.text);
+  else if(!isCh(t)&&!isOffen(t)){t._u=parseUnit(t.u);t._disp=t.ziel||t.anz||t.u;t._du=parseUnit(t._disp)}
+  t._p=1;return t;
+}
+function inst(t,seed){
+  prep(t);const rng=rngOf(seed);let vals={};
+  for(let k=0;k<100;k++){
+    vals={};
+    for(const [n,spec] of Object.entries(t.vars||{})){if(spec&&spec.w){vals[n]=spec.w[Math.floor(rng()*spec.w.length)];continue}const [a,b,s]=spec;const steps=Math.max(0,Math.round((b-a)/s));const dec=(String(s).split('.')[1]||'').length;vals[n]=+(a+s*Math.floor(rng()*(steps+1))).toFixed(dec)}
+    if(!t.bed)break;let ok=false;try{ok=ev(t.bed,vals)}catch(e){ok=true}if(ok)break;
+  }
+  if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
+  if(isOffen(t))return{vals};
+  if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
+  const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
+}
+const tpl=(str,vals,extra)=>esc(tplRaw(str,vals,extra));
+function tplRaw(str,vals,extra){
+  const sc={...vals,...extra};
+  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc))}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?fmtVar(vals[n]):m);
+}
+const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
+function check(t,I,input,tol){
+  prep(t);const a=parseAnswer(input);
+  if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl ein, z. B. 12,5 m/s oder 3,2·10^4 N.'};
+  let u;
+  if(!a.unit){
+    if(t.std)u=parseUnit(t.std);
+    else if(sameDim(t._u.d,Z))u={f:1,d:Z.slice()};
+    else return{ok:false,code:'einheit-fehlt',msg:'Die Einheit fehlt. Zu diesem Ergebnis gehört eine Einheit.'};
+  }else{
+    if(/^\d/.test(a.unit)&&!/^1\s*\//.test(a.unit))return{ok:false,code:'format',msg:'Schreib Zahlen ohne Leerzeichen (12000 statt 12 000) und Zehnerpotenzen als 1,2·10^4.'};
+    try{u=parseUnit(a.unit)}catch(e){return{ok:false,code:'einheit-unbekannt',msg:`Die Einheit „${a.unit}“ kann ich nicht lesen. Beispiele: m/s, km/h, N, kJ, m/s^2, J/(kg*K).`}}
+  }
+  if(!sameDim(u.d,t._u.d))return{ok:false,code:'einheit-falsch',msg:`„${a.unit}“ ist keine Einheit für ${t.gr||'die gesuchte Größe'}. Überleg, welche Größe gesucht ist.`};
+  const xs=a.x*u.f,V=I.V;
+  const close=y=>isFinite(y)&&Math.abs(xs-y)<=tol*Math.abs(y)+1e-300;
+  if(close(V)){
+    if(t.ziel){const z=parseUnit(t.ziel);if(Math.abs(u.f/z.f-1)>1e-6)return{ok:false,code:'ziel-einheit',msg:`Der Wert stimmt, aber gib das Ergebnis in ${prettyU(t.ziel)} an.`,near:true}}
+    return{ok:true};
+  }
+  for(let i=0;i<(t.err||[]).length;i++){let y;try{y=ev(t.err[i][0],I.vals)}catch(e){continue}if(close(y))return{ok:false,code:'f'+i,msg:t.err[i][1]}}
+  for(const [r,msg] of RATIOS){if(close(V*r))return{ok:false,code:'r'+r.toPrecision(3),msg}}
+  return{ok:false,code:'falsch',msg:'Das stimmt noch nicht. Prüfe Formel, Einheiten und Rechnung.'};
+}
+function errLabel(t,code){
+  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',falsch:'Sonstiger Fehler'};
+  if(g[code])return g[code];
+  if(code[0]==='f'&&t?.err?.[+code.slice(1)])return t.err[+code.slice(1)][1];
+  if(code[0]==='r'){const r=RATIOS.find(x=>x[0].toPrecision(3)===code.slice(1));if(r)return r[1]}
+  if(code.startsWith('mc')&&t?.opts)return 'gewählt: „'+t.opts[+code.slice(2)]+'“';
+  if(code.startsWith('lk')&&t?.typ==='luecke'){prep(t);const [gi,oi]=code.slice(2).split('-').map(Number);const g=t._lk.gaps[gi];if(g)return `Lücke ${gi+1}: „${g[oi]}“ statt „${g[0]}“`}
+  return code;
+}
+
+/* ---------- Speicher ---------- */
+const LS=(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return localStorage}catch(e){const m=new Map();return{getItem:k=>m.has(k)?m.get(k):null,setItem:(k,v)=>m.set(k,String(v)),removeItem:k=>m.delete(k),get length(){return m.size},key:i=>[...m.keys()][i]}}})();
+const S={db:null,user:null,uid:null,canTeach:true,mode:'lokal'};
+async function dget(p){if(S.db){const s=await S.db.doc(p).get();return s.exists?s.data():null}const v=LS.getItem('mathe:'+p);return v?JSON.parse(v):null}
+async function dset(p,o){if(S.db)return S.db.doc(p).set(JSON.parse(JSON.stringify(o)));LS.setItem('mathe:'+p,JSON.stringify(o))}
+async function ddel(p){if(S.db)return S.db.doc(p).delete();LS.removeItem('mathe:'+p)}
+async function dlist(c){if(S.db){const q=await S.db.collection(c).get();return q.docs.map(d=>d.data())}const out=[];for(let i=0;i<LS.length;i++){const k=LS.key(i);if(k&&k.startsWith('mathe:'+c+'/')&&k.split('/').length===2)out.push(JSON.parse(LS.getItem(k)))}return out}
+let saveQ=Promise.resolve();
+const queueSave=(p,o)=>{saveQ=saveQ.then(()=>dset(p,o)).catch(e=>toast('Speichern fehlgeschlagen: '+(e?.message||e)));return saveQ};
+const DEF_KL=[{id:'k1',name:'Physik Modul 1',modul:1,code:'PH1-ABEND'},{id:'k2',name:'Physik Modul 2',modul:2,code:'PH2-ABEND'}];
+const DEMO=[{id:'demo1',titel:'Hausübung 1: Bewegungen',klasse:'k1',frist:'',tol:2,versuche:3,aufgaben:['b-vt-lesen','b-beschl','b-st-luecke','b-freifall','b-fallzeit','b-bremsweg'],erstellt:0},{id:'demo2',titel:'Hausübung 1: Stromkreis',klasse:'k2',frist:'',tol:2,versuche:3,aufgaben:['st-messen','st-ohm','st-kennlinie','st-kennlinie-r','st-reihe','st-kwh'],erstellt:0}];
+
+/* ---------- Zustand ---------- */
+const st={role:'lehrer',ltab:'pakete',klassen:[],pakete:[],eigene:[],abgaben:[],bm:1,bth:'',sel:null,prevSeed:'vorschau',prevFb:null,prevShow:false,editP:null,editT:null,editErr:'',aus:null,delAsk:null,stud:null,sdoc:null,curP:null,curT:0,fb:{},showL:{},sim:{v:12,a:45,h:0},virt:null,allMod:false,ki:null,kiShow:false,showTest:false,qr:null,joinCode:null,diagK:null,pfade:[],tests:[],editPf:null,curPf:null,curS:0,fortPf:null,pfFb:{},pfHint:{},pfShow:{},test:null,testG:'A',testL:false,testTh:'',testN:3};
+const allTasks=()=>[...BANK,...st.eigene];
+const taskById=id=>allTasks().find(t=>t.id===id);
+/* Testpool: eigene Aufgaben mit nurTest oder eingebaute, deren id in config/testpool steht. Studierende sehen sie nie. */
+const pvBtn=k=>`<button type="button" class="link small" data-act="pv" data-v="${esc(k)}" aria-expanded="${st.pv===k}">${st.pv===k?'Vorschau zu':'Vorschau'}</button>`;
+function pvBox(t,k){if(st.pv!==k)return'';let I;try{I=inst(t,'pv'+t.id)}catch(e){return''}return`<div class="card pvbox" style="grid-column:1/-1;margin:2px 0 8px"><div class="row small mut"><span class="chip">${esc(t.th)}</span><span class="chip">${typLabel(t)}</span>${isTestT(t)?'<span class="chip">🔒 Test</span>':''}</div><h3 style="margin-top:8px">${esc(t.ti)}</h3>${taskBody(t,I,'pv',true)}${lsgHTML(t,I)}</div>`}
+const isTestT=t=>!!t?.nurTest||!!st.testIds?.includes(t?.id);
+const uebTasks=()=>allTasks().filter(t=>!isTestT(t));
+const testPool=()=>allTasks().filter(isTestT);
+const usedIn=id=>[...st.pakete.filter(p=>p.aufgaben.includes(id)).map(p=>'Paket „'+p.titel+'“'),...st.pfade.filter(pf=>pf.schritte.some(x=>(x.aufgaben||[]).includes(id))).map(pf=>'Lernpfad „'+pf.titel+'“')];
+const klasseById=id=>st.klassen.find(k=>k.id===id);
+
+async function loadTeacher(){
+  const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
+  st.testIds=tp?.ids||[];
+  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
+  try{st.tests=S.canTeach?(await dlist('tests')).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)):[]}catch(e){st.tests=[]}
+  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}
+}
+async function loadPublic(){
+  const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
+  st.testIds=tp?.ids||[];
+  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf;
+}
+
+/* ---------- Rendern ---------- */
+const app=$('#app');
+function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw';document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3500)}
+function render(){
+  $('#nl').setAttribute('aria-current',st.role==='lehrer');$('#ns').setAttribute('aria-current',st.role==='schueler');$('#nla').setAttribute('aria-current',st.role==='labor');
+  $('#nl').hidden=!S.canTeach;
+  $('#store').textContent=S.mode==='db'?'Speichert in der App':'Speichert nur in diesem Browser';
+  if(st.role==='labor'){app.innerHTML=`<h2>Labor: Wurfbewegungen</h2><p class="mut">Stell Geschwindigkeit, Winkel und Höhe ein und vergleiche Flugbahn, Flugzeit und Wurfweite mit deiner Rechnung.</p>`+simHTML();simInit();return}
+  if(st.role==='schueler'){app.innerHTML=renderStudent();if(st.curP&&taskById(st.pakete.find(p=>p.id===st.curP)?.aufgaben[st.curT])?.sim)simInit();return}
+  const op=[...app.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0);const sy=window.scrollY;
+  app.innerHTML=renderTeacher();
+  if(op.length){const ds=app.querySelectorAll('details');op.forEach(i=>{if(ds[i])ds[i].open=true});window.scrollTo(0,sy)}
+}
+function renderTeacher(){
+  const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','Testgenerator'],['bank','Aufgabenbank'],['auswertung','Auswertung'],['diagnose','Diagnose'],['klassen','Kurse']];
+  let h=`<div class="row" role="tablist" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button role="tab" data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-selected="${st.ltab===k}">${l}</button>`).join('')}</div>`;
+  if(window.LUMO_SITZUNG&&!st.klassen.length&&['pakete','pfade','test','auswertung','diagnose'].includes(st.ltab))return h+'<div class="empty">Legen Sie zuerst in Lumo einen Mathe-Kurs an. <a href="./#neu=Mathematik">Kurs anlegen →</a></div>';
+  if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();
+  if(st.ltab==='bank')h+=st.editT?taskEditor():st.kiShow?kiView():bankView();
+  if(st.ltab==='auswertung')h+=auswertung();
+  if(st.ltab==='klassen')h+=klassenView();
+  if(st.ltab==='diagnose')h+=diagnose();
+  if(st.ltab==='pfade')h+=st.editPf?pfadEditor():st.kiPf?.open?kiPfView():pfadList();
+  if(st.ltab==='test')h+=st.test?testEditor():testList();
+  return h;
+}
+function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started:sub.length,done:sub.filter(a=>a.pakete[p.id].abgegeben).length}}
+function paketList(){
+  if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="newP">Erstes Paket erstellen</button></div>`;
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="newP">Neues Paket</button></div>
+  <div class="grid">${st.pakete.map(p=>{const k=klasseById(p.klasse);const s=stats(p);const late=p.frist&&p.frist<today();return`<div class="card">
+   <div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span><span>${p.frist?(late?'Frist vorbei: ':'Frist: ')+dateDe(p.frist):'ohne Frist'}</span></div>
+   <h3 style="margin-top:10px">${esc(p.titel)}</h3>
+   <p class="small mut" style="margin:0 0 10px">${p.aufgaben.length} Aufgaben · Toleranz ±${esc(p.tol)} % · ${p.versuche?esc(p.versuche)+' Versuche':'beliebig viele Versuche'}</p>
+   <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${s.started}</b></div><div><span>abgegeben</span><b>${s.done}</b></div></div>
+   <div class="row"><button data-act="ausw" data-v="${esc(p.id)}">Auswertung</button><button data-act="editP" data-v="${esc(p.id)}">Bearbeiten</button><button data-act="testP" data-v="${esc(p.id)}">Testen</button>
+   ${st.delAsk===p.id?`<button class="dng" data-act="delP" data-v="${esc(p.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAskP" data-v="${esc(p.id)}">Löschen</button>`}</div></div>`}).join('')}</div>`;
+}
+function paketEditor(){
+  const p=st.editP;const k=klasseById(p.klasse)||st.klassen[0];const mod=k?.modul||1;
+  const list=uebTasks().filter(t=>inKurs(t,k));
+  const chosen=p.aufgaben.map(taskById).filter(Boolean);
+  return`<h2>${p.neu?'Neues Aufgabenpaket':'Paket bearbeiten'}</h2>
+  <div class="two"><div class="card">
+   <label>Titel<input id="pTitel" value="${esc(p.titel)}" placeholder="z. B. Hausübung 3: Kräfte"></label>
+   <div class="f3"><label>Kurs<select id="pKlasse">${st.klassen.map(x=>`<option value="${esc(x.id)}" ${x.id===p.klasse?'selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+   <label>Abgabefrist<input id="pFrist" type="date" value="${esc(p.frist)}"></label></div>
+   <div class="f3"><label>Toleranz<select id="pTol">${[1,2,3,5].map(v=>`<option value="${v}" ${+p.tol===v?'selected':''}>± ${v} %</option>`).join('')}</select></label>
+   <label>Versuche pro Aufgabe<select id="pVers">${[[1,'1'],[2,'2'],[3,'3'],[5,'5'],[0,'beliebig']].map(([v,l])=>`<option value="${v}" ${+p.versuche===v?'selected':''}>${l}</option>`).join('')}</select></label></div>
+   <h3 style="margin-top:8px">Ausgewählt (${chosen.length})</h3>
+   ${chosen.length?`<div class="tlist">${chosen.map((t,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp">${esc(t.ti)} <span class="small mut">· ${esc(t.th)}</span></span><button class="link" data-act="mvT" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="mvT" data-v="${i}" data-d="1" aria-label="nach unten" ${i<chosen.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pickT" data-v="${esc(t.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle rechts Aufgaben aus.</p>'}
+   <div class="row" style="margin-top:16px"><button class="pri" data-act="saveP">Speichern</button><button data-act="cancelP">Abbrechen</button></div>
+  </div>
+  <div><p class="mut small" style="margin-top:0">Aufgaben für ${esc(k?.name||'Modul '+mod)}. Jede Person bekommt eigene Zahlenwerte.</p>${allModBox()}
+   ${pickThemen(k).map(th=>{const ts=list.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}${t.eigen?' · eigene':''}</span>${pvBtn('p|'+t.id)}</label>${pvBox(t,'p|'+t.id)}`).join('')}</div>`}).join('')}
+  </div></div>`;
+}
+function bankView(){
+  const list=allTasks().filter(t=>t.m===st.bm&&(!st.bth||t.th===st.bth)&&(st.bpool==='test'?isTestT(t):!isTestT(t)));
+  const t=st.sel&&taskById(st.sel);
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenbank</h2><span class="sp"></span><button data-act="newT">Eigene Aufgabe</button><button class="pri" data-act="kiOpen">Mit KI erstellen</button></div>
+  <div class="row" style="margin-bottom:14px">${MODS.map(m=>`<button data-act="bm" data-v="${m}" class="${st.bm===m?'pri':''}">Modul ${m}</button>`).join('')}<span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
+  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${THEMEN[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="mut small">${list.length} Aufgaben</span></div>
+  <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span></button>`).join('')||'<p class="mut">Keine Aufgaben.</p>'}</div>
+  <div>${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur im Testgenerator.</p>':''}${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
+}
+function taskBody(t,I,key,locked,fb,showL){
+  let h;
+  if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
+  h=`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I);
+  if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
+  if(t.typ==='mc'){h+=`<div class="opts">${I.order.map(o=>`<label><input type="radio" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} id="mc-${esc(key)}-${o}"><span>${esc(t.opts[o])}</span></label>`).join('')}</div>`}
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="Zahl mit Einheit" ${locked?'disabled':''} aria-label="Antwort mit Einheit"></div>`;
+  return h;
+}
+function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':esc(fb.msg)}</div>`}
+const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
+function lsgHTML(t,I){if(isOffen(t))return`<div class="lsg"><b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}</div>`;if(t.typ==='luecke')return`<div class="lsg"><b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+esc(t.lsg):''}</div>`;if(t.typ==='mc')return`<div class="lsg"><b>Richtig ist:</b> ${esc(t.opts[0])}<br>${esc(t.lsg||'')}</div>`;return`<div class="lsg"><b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span></div>`}
+function preview(t){
+  let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
+  return`<div class="card"><div class="row small mut"><span class="chip">Modul ${t.m}</span><span class="chip">${esc(t.th)}</span>${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
+  <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'prev',false)}
+  <div class="row" style="margin-top:12px">${isOffen(t)?'':'<button class="pri" data-act="prevCheck">Prüfen</button>'}<button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
+  ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${esc(t.hint)}</p>`:''}
+  ${st.prevShow?lsgHTML(t,I):''}
+  ${t.typ!=='mc'&&t.err?.length?`<details style="margin-top:12px"><summary>Erkannte typische Fehler (${t.err.length})</summary><ul class="small">${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul><p class="small mut">Dazu erkennt die App allgemeine Fehler: fehlende oder falsche Einheit, Faktor 3,6, 1000, 60, 2 und das Vorzeichen.</p></details>`:''}
+  <hr><div class="row">${isTestT(t)?`<button data-act="poolT" data-v="${esc(t.id)}">Zurück zu den Übungsaufgaben</button>`:`<button data-act="poolT" data-v="${esc(t.id)}">🔒 In den Testpool verschieben</button>`}<button data-act="copyT" data-v="${esc(t.id)}">Als Vorlage kopieren</button>${t.eigen?`<button data-act="editT" data-v="${esc(t.id)}">Bearbeiten</button>${st.delAsk===t.id?`<button class="dng" data-act="delT" data-v="${esc(t.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAskT" data-v="${esc(t.id)}">Löschen</button>`}`:''}</div>
+  ${t.sim?`<hr><p class="small mut">Diese Aufgabe hat eine Simulation zum Überprüfen.</p><button data-act="role" data-v="labor">Zum Labor</button>`:''}</div>`;
+}
+function varsToText(v){return Object.entries(v||{}).map(([n,x])=>x&&x.w?`${n}: ${x.w.map(de).join('; ')}`:`${n}: ${de(x[0])} bis ${de(x[1])} Schritt ${de(x[2])}`).join('\n')}
+function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const lm=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+(?:\s*;\s*-?[\d.,]+)+)\s*;?$/);if(lm){if(RESERVED.has(lm[1]))throw new Error('„'+lm[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');o[lm[1]]={w:lm[2].split(';').map(x=>parseFloat(x.trim().replace(',','.')))};continue}const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
+function taskEditor(){
+  const t=st.editT;
+  return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
+  <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
+  <div class="f3"><label>Modul<select id="tM">${MODS.map(m=>`<option value="${m}" ${t.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label>
+  <label>Thema<select id="tTh">${THEMEN[t.m].map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option><option value="offen" ${t.typ==='offen'?'selected':''}>Offene Frage (nur Test)</option></select></label></div>
+  <label>Aufgabentext<textarea id="tText" placeholder="${t.typ==='luecke'?'Die Einheit der Kraft ist {{Newton|Joule|Watt}}.':'Ein Auto fährt mit {v} km/h …'}">${esc(t.text)}</textarea><span class="small mut">${t.typ==='luecke'?'Lücken in doppelten Klammern: {{richtig|falsch|falsch}}. Das erste Wort ist richtig, die Reihenfolge wird gemischt.':'Variablen in geschwungenen Klammern, z. B. {v}.'}</span></label>
+  <label>Diagramm (optional)<textarea id="tGraph" class="mono" placeholder="x: t in s; 0 bis 10 Schritt 2&#10;y: v in m/s; 0 bis 20 Schritt 5&#10;Kurve A: 0 0; 4 20; 10 20&#10;Kurve B: f(x)=2*x">${esc(graphToText(t.graph))}</textarea><span class="small mut">Achsen „x:“ und „y:“, dann je Kurve Punkte oder eine Formel in x.</span></label>
+  ${t.typ==='luecke'||t.typ==='offen'?'':t.typ==='mc'?`<label>Antworten (eine pro Zeile, die erste ist richtig; optional „| Rückmeldung“ für falsche Antworten)<textarea id="tOpts">${esc((t.opts||[]).map((o,i)=>o+(t.fb?.[i]?' | '+t.fb[i]:'')).join('\n'))}</textarea></label>`:`
+  <label>Zufallsvariablen (eine pro Zeile)<textarea id="tVars" class="mono" placeholder="v: 36; 54; 72; 90&#10;m: 2 bis 10 Schritt 2">${esc(varsToText(t.vars))}</textarea><span class="small mut">Am besten schöne Werte als Liste („v: 36; 54; 72“) oder als Bereich („m: 2 bis 10 Schritt 2“).</span></label>
+  <label>Formel für das Ergebnis in SI-Einheiten<input id="tF" class="mono" value="${esc(t.f)}" placeholder="v/3.6"><span class="small mut">Erlaubt: + − * / ^ ( ), sqrt, sind, cosd, tand, asin, ln, log, pi und die Konstanten g, G, kC, hP, eC, cL, cW.</span></label>
+  <div class="f3"><label>SI-Einheit des Ergebnisses<input id="tU" value="${esc(t.u)}" placeholder="m/s"></label><label>Verlangte Einheit (optional)<input id="tZiel" value="${esc(t.ziel||'')}" placeholder="z. B. km/h"></label><label>Anzeige im Lösungsweg<input id="tAnz" value="${esc(t.anz||'')}" placeholder="z. B. kJ"></label></div>
+  <label>Typische Fehler (eine pro Zeile: Formel | Rückmeldung)<textarea id="tErr" class="mono" placeholder="v*3.6 | Du hast mit 3,6 multipliziert statt dividiert.">${esc((t.err||[]).map(e=>e[0]+' | '+e[1]).join('\n'))}</textarea></label>
+  <label>Bedingung für Werte (optional)<input id="tBed" class="mono" value="${esc(t.bed||'')}" placeholder="V2 < V1"></label>`}
+  <label class="inl"><input type="checkbox" id="tTest" ${t.nurTest?'checked':''}> 🔒 Testaufgabe (Studierende sehen sie nie, nur im Testgenerator)</label>
+  <label>Hinweis<input id="tHint" value="${esc(t.hint||'')}"></label>
+  <label>Lösungsweg / Erklärung<textarea id="tLsg" placeholder="v = {v} km/h : 3,6 = {=ERG} m/s">${esc(t.lsg||'')}</textarea><span class="small mut">{=Formel} rechnet mit; ERG ist das Ergebnis in der Anzeige-Einheit.</span></label>
+  ${st.editErr?`<div class="fb bad">${esc(st.editErr)}</div>`:''}
+  <div class="row" style="margin-top:14px"><button data-act="testT">Vorschau aktualisieren</button><button class="pri" data-act="saveT">Speichern</button><button data-act="cancelT">Abbrechen</button></div>
+  </div><div>${st.editT._ok?preview(st.editT._ok):'<div class="empty">Klick auf „Vorschau aktualisieren“, um die Aufgabe mit Zufallswerten zu testen.</div>'}</div></div>`;
+}
+function readTaskForm(){
+  const o={...st.editT};delete o._ok;delete o._p;
+  o.ti=$('#tTi').value.trim()||'Ohne Titel';if($('#tTest')){if($('#tTest').checked)o.nurTest=true;else delete o.nurTest}o.m=+$('#tM').value;o.th=$('#tTh').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen'})[$('#tTyp').value];if(o.typ==='offen')o.nurTest=true;o.text=$('#tText').value;o.hint=$('#tHint').value.trim();o.lsg=$('#tLsg').value;o.graph=$('#tGraph')?textToGraph($('#tGraph').value):o.graph;if(!o.graph)delete o.graph;
+  if(o.typ==='luecke'||o.typ==='offen'){delete o.opts;delete o.fb}
+  else if(o.typ==='mc'){if($('#tOpts')){const ls=$('#tOpts').value.split('\n').map(x=>x.trim()).filter(Boolean);o.opts=ls.map(l=>l.split('|')[0].trim());const fb=ls.map(l=>l.includes('|')?l.slice(l.indexOf('|')+1).trim():'');if(fb.some(Boolean))o.fb=fb;else delete o.fb}}
+  else if($('#tVars')){o.vars=textToVars($('#tVars').value);o.f=$('#tF').value.trim();o.u=$('#tU').value.trim();o.ziel=$('#tZiel').value.trim()||undefined;o.anz=$('#tAnz').value.trim()||undefined;o.bed=$('#tBed').value.trim()||undefined;
+    o.err=$('#tErr').value.split('\n').map(x=>x.trim()).filter(Boolean).map(l=>{const i=l.indexOf('|');if(i<0)throw new Error('Fehlerzeile braucht „|“: '+l);return[l.slice(0,i).trim(),l.slice(i+1).trim()]})}
+  return o;
+}
+function validateTask(o){
+  const t={...o};delete t._p;
+  if(t.typ==='luecke'){const g=lkParts(t.text).gaps;if(!g.length)throw new Error('Der Text braucht mindestens eine Lücke wie {{richtig|falsch}}.');g.forEach((x,i)=>{if(x.length<2||x.some(w=>!w))throw new Error(`Lücke ${i+1} braucht mindestens zwei Wörter, getrennt mit |.`)});return t}
+  if(t.typ==='offen'){if(!String(t.text||'').trim())throw new Error('Der Aufgabentext fehlt.');return t}
+  if(t.typ==='mc'){if((t.opts||[]).length<2)throw new Error('Mindestens zwei Antworten angeben.');return t}
+  if(!t.f)throw new Error('Formel fehlt.');
+  try{parseUnit(t.u)}catch(e){throw new Error('SI-Einheit nicht lesbar: '+t.u)}
+  for(const x of [t.ziel,t.anz])if(x){let a,b;try{a=parseUnit(x);b=parseUnit(t.u)}catch(e){throw new Error('Einheit nicht lesbar: '+x)}if(!sameDim(a.d,b.d))throw new Error(`„${x}“ passt nicht zur SI-Einheit „${t.u}“.`)}
+  const I=inst(t,'test');if(!isFinite(I.V))throw new Error('Die Formel liefert keinen Zahlenwert.');
+  for(const e of t.err||[])ev(e[0],I.vals);
+  tpl(t.text,I.vals,{});return t;
+}
+function auswertung(){
+  if(!st.pakete.length)return`<div class="empty">Noch keine Pakete.</div>`;
+  const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];
+  const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const subs=realAbg().filter(a=>a.pakete?.[p.id]).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  let h=`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Auswertung</h2><span class="sp"></span><select id="ausSel" aria-label="Paket" style="width:auto">${st.pakete.map(x=>`<option value="${esc(x.id)}" ${x.id===p.id?'selected':''}>${esc(x.titel)}</option>`).join('')}</select><button data-act="reload">Aktualisieren</button></div>`;
+  if(!subs.length)return h+`<div class="empty">Zu „${esc(p.titel)}“ gibt es noch keine Bearbeitungen.<br>Mit „Testen“ bei den Paketen kannst du es selbst ausprobieren.</div>`;
+  const cell=(r,max)=>{if(!r||!r.v)return['open','–'];if(r.ok)return r.v===1?['ok1','✓']:['ok2','✓'+r.v];if(max&&r.v>=max)return['bad','✗'];return['try','…']};
+  const per=tasks.map(t=>{let ok=0,first=0,tried=0;const errs={};subs.forEach(s=>{const r=s.pakete[p.id].tasks?.[t.id];if(r?.v){tried++;if(r.ok)ok++;if(r.ok&&r.v===1)first++;(r.f||[]).forEach(c=>errs[c]=(errs[c]||0)+1)}});return{t,ok,first,tried,errs}});
+  const done=subs.filter(s=>s.pakete[p.id].abgegeben).length;
+  const avg=Math.round(100*subs.reduce((a,s)=>a+tasks.filter(t=>s.pakete[p.id].tasks?.[t.id]?.ok).length,0)/(subs.length*tasks.length||1));
+  h+=`<div class="kpis" style="margin-bottom:18px"><div><span>Bearbeitungen</span><b class="big">${subs.length}</b></div><div><span>abgegeben</span><b class="big">${done}</b></div><div><span>richtig gelöst im Schnitt</span><b class="big">${avg} %</b></div></div>`;
+  h+=`<div class="scroll"><table class="ev"><thead><tr><th>Name</th>${tasks.map((t,i)=>`<th title="${esc(t.ti)}">A${i+1}</th>`).join('')}<th>Punkte</th><th>Status</th></tr></thead><tbody>`;
+  h+=subs.map(s=>{const ps=s.pakete[p.id];const pts=tasks.filter(t=>ps.tasks?.[t.id]?.ok).length;const late=ps.abgegeben&&p.frist&&ps.abgegeben.slice(0,10)>p.frist;return`<tr><td>${esc(s.name||'ohne Namen')}</td>${tasks.map(t=>{const [c,l]=cell(ps.tasks?.[t.id],+p.versuche);return`<td class="c ${c}">${l}</td>`}).join('')}<td><b>${pts}</b>/${tasks.length}</td><td class="small">${ps.abgegeben?(late?'verspätet':'abgegeben'):'in Arbeit'}</td></tr>`}).join('');
+  h+=`</tbody><tfoot><tr><td class="small mut">richtig</td>${per.map(x=>`<td class="small">${x.tried?Math.round(100*x.ok/subs.length)+' %':'–'}</td>`).join('')}<td></td><td></td></tr></tfoot></table></div>
+  <p class="small mut">✓ beim ersten Versuch · ✓2 nach 2 Versuchen · … noch offen · ✗ alle Versuche verbraucht</p>`;
+  const hard=[...per].sort((a,b)=>(a.ok/(subs.length||1))-(b.ok/(subs.length||1)));
+  h+=`<h3 style="margin-top:26px">Wo hakt es?</h3><p class="mut small" style="margin-top:0">Aufgaben nach Lösungsquote, mit den häufigsten erkannten Fehlern. Ein Einstieg für die nächste Stunde.</p>`;
+  h+=hard.map((x,i)=>{const pc=Math.round(100*x.ok/subs.length);const top=Object.entries(x.errs).sort((a,b)=>b[1]-a[1]).slice(0,3);return`<div class="pct"><div><b>A${p.aufgaben.indexOf(x.t.id)+1} ${esc(x.t.ti)}</b>${top.length?`<div class="small mut">${top.map(([c,n])=>`${n}× ${esc(errLabel(x.t,c))}`).join('<br>')}</div>`:''}</div><div class="bar"><i style="width:${pc}%"></i></div><b>${pc} %</b></div>`}).join('');
+  h+=`<div class="row" style="margin-top:18px"><button data-act="copyCsv">Tabelle kopieren (für Excel)</button></div>`;
+  return h;
+}
+
+/* ---------- Schüleransicht ---------- */
+function renderStudent(){
+  if(!st.stud&&window.LUMO_SITZUNG)return`<div class="empty">${S.canTeach?'Legen Sie zuerst in Lumo einen Mathe-Kurs an, dann sehen Sie hier die Ansicht der Studierenden.':'Sie sind noch in keinem Mathe-Kurs.'} <a href="./">Zurück zu Lumo</a></div>`;
+  if(!st.stud)return`<div class="two"><div class="card"><h2>Anmelden</h2><p class="mut" style="margin-top:0">Deine Lehrkraft hat dir einen Klassencode gegeben.</p>
+   <label>Dein Name oder Kürzel<input id="sName" autocomplete="nickname" value="${esc(LS.getItem('mathe:lastName')||'')}"></label>
+   <label>Klassencode<input id="sCode" autocomplete="off" value="${esc(st.joinCode||'')}" placeholder="z. B. PH1-ABEND" style="text-transform:uppercase"></label>
+   <button class="pri" data-act="login">Los geht's</button><p id="loginErr" class="small" style="color:var(--bad)"></p>
+   ${S.canTeach?`<p class="small mut">Zum Testen: ${st.klassen.map(k=>`${esc(k.name)} → <b>${esc(k.code)}</b>`).join(', ')}</p>`:''}</div>
+   <div><h3>So funktioniert's</h3><p>Du bekommst eigene Zahlen in jeder Aufgabe. Schreib dein Ergebnis <b>mit Einheit</b>, also zum Beispiel <code>12,5 m/s</code>, <code>36 km/h</code> oder <code>3,2·10^4 N</code>.</p><p>Bei einem Fehler sagt dir die App, was wahrscheinlich schiefgelaufen ist: falsche Einheit, Faktor 3,6 vergessen, Wurzel vergessen …</p></div></div>`;
+  const k=klasseById(st.stud.klasse);const ps=st.pakete.filter(p=>p.klasse===st.stud.klasse).sort((a,b)=>String(a.frist||'9').localeCompare(String(b.frist||'9')));
+  if(st.curPf)return renderPfad();
+  if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
+   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${pfadCards()}${ps.length?`<div class="grid">${ps.map(p=>{const r=st.sdoc.pakete[p.id];const n=p.aufgaben.length;const ok=r?p.aufgaben.filter(id=>r.tasks?.[id]?.ok).length:0;return`<div class="card"><p class="small mut" style="margin:0">${p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist'}</p><h3 style="margin-top:6px">${esc(p.titel)}</h3><div class="bar" style="margin:10px 0"><i style="width:${100*ok/n}%"></i></div><p class="small" style="margin:0 0 12px">${ok} von ${n} gelöst${r?.abgegeben?' · <b>abgegeben</b>':''}</p><button class="pri" data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div>`:'<div class="empty">Für diesen Kurs gibt es noch keine Aufgabenpakete.</div>'}<div style="margin-top:32px">${myLernstand()}</div>`;
+  const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
+  const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const r=rec.tasks[t.id]||{v:0};
+  const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
+  const dot=x=>{const q=rec.tasks[x.id];if(!q?.v)return'';if(q.ok)return'ok';if(max&&q.v>=max)return'bad';return'try'};
+  const okN=tasks.filter(x=>rec.tasks[x.id]?.ok).length;
+  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closeP">← Übersicht</button><h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span><span class="small mut">${okN} von ${tasks.length} gelöst</span></div>
+  <div class="two st"><div class="tlist">${tasks.map((x,i)=>`<button class="titem" data-act="goT" data-v="${i}" aria-current="${i===st.curT}"><span class="dot ${dot(x)}">${i+1}</span><span class="small">${esc(x.ti)}</span></button>`).join('')}
+   <div style="margin-top:10px">${rec.abgegeben?`<p class="small"><b>Abgegeben</b> am ${dateDe(rec.abgegeben.slice(0,10))}</p>`:st.askSubmit?`<p class="small">${okN<tasks.length?`Noch ${tasks.length-okN} Aufgaben offen. `:''}Danach kannst du nichts mehr ändern.</p><button class="pri" data-act="submit">Jetzt abgeben</button><button class="link" data-act="noSubmit">Abbrechen</button>`:klasseById(st.stud.klasse)?.archiviert?'':`<button data-act="askSubmit">Paket abgeben</button>`}</div></div>
+  <div class="card"><div class="row small mut"><span class="chip">Aufgabe ${st.curT+1}</span><span class="chip">${esc(t.th)}</span><span class="sp"></span>${max?`<span>Versuch ${Math.min(r.v+ (locked?0:1),max)} von ${max}</span>`:r.v?`<span>${r.v} Versuche</span>`:''}</div>
+   <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'s',locked)}
+   ${r.a&&!isCh(t)?`<p class="small mut">Deine letzte Antwort: ${esc(r.a)}</p>`:''}
+   <div class="row" style="margin-top:12px">${locked?'':`<button class="pri" data-act="sCheck">Prüfen</button>`}${t.hint&&!r.ok?`<button data-act="sHint">${r.h?'Hinweis':'Hinweis anzeigen'}</button>`:''}${(!locked&&r.v>=1&&!max)?`<button class="link" data-act="sShowL">Lösung ansehen</button>`:''}</div>
+   ${r.h&&!r.ok&&t.hint?`<div class="fb warn"><b>Hinweis</b>${esc(t.hint)}</div>`:''}
+   ${fbHTML(st.fb[t.id]||(r.ok?{ok:true}:null))}
+   ${(max&&r.v>=max&&!r.ok)?`<div class="fb bad"><b>Keine Versuche mehr.</b>Schau dir den Lösungsweg an.</div>`:''}
+   ${showL?lsgHTML(t,I):''}
+   ${t.sim&&locked?`<hr><p class="small"><b>Sieh dir den Wurf in der Simulation an und verändere die Werte:</b></p>`+simHTML():''}
+   <div class="row" style="margin-top:16px"><button data-act="goT" data-v="${st.curT-1}" ${st.curT?'':'disabled'}>Zurück</button><span class="sp"></span><button data-act="goT" data-v="${st.curT+1}" ${st.curT<tasks.length-1?'':'disabled'}>Weiter</button></div>
+  </div></div>`;
+}
+
+/* ---------- Simulation ---------- */
+function simHTML(){const s=st.sim;return`<div class="sim"><canvas id="simc" aria-label="Flugbahn"></canvas><div class="simctl">
+ <label>Geschwindigkeit <b id="ov">${de(s.v)} m/s</b><input type="range" id="sv" min="1" max="30" step="0.5" value="${s.v}"></label>
+ <label>Winkel <b id="oa">${s.a}°</b><input type="range" id="sa" min="0" max="85" step="1" value="${s.a}"></label>
+ <label>Abwurfhöhe <b id="oh">${s.h} m</b><input type="range" id="sh" min="0" max="50" step="1" value="${s.h}"></label>
+ <button class="pri" data-act="simGo">Werfen</button></div><div class="kpis" id="simout"></div></div>`}
+let simAnim=0;
+function simCalc(){const {v,a,h}=st.sim,g=9.81,vx=v*Math.cos(a*RAD),vy=v*Math.sin(a*RAD);const T=(vy+Math.sqrt(vy*vy+2*g*h))/g;return{vx,vy,T,R:vx*T,H:h+vy*vy/(2*g),g,h}}
+function simInit(){const c=$('#simc');if(!c)return;if(!c._ro){c._ro=new ResizeObserver(()=>simDraw(1));c._ro.observe(c)}simDraw(1)}
+function simDraw(p){
+  const c=$('#simc');if(!c)return;const w=c.clientWidth,hgt=Math.round(Math.min(380,Math.max(220,w*.45)));const dpr=devicePixelRatio||1;c.width=w*dpr;c.height=hgt*dpr;c.style.height=hgt+'px';
+  const x=c.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);const cs=getComputedStyle(document.documentElement);const ink=cs.getPropertyValue('--mut').trim()||'#666',acc=cs.getPropertyValue('--acc').trim()||'#23d',line=cs.getPropertyValue('--line').trim()||'#ddd',bad=cs.getPropertyValue('--bad').trim()||'#c33';
+  const k=simCalc();const pad=34;const nice=v=>{const e=10**Math.floor(Math.log10(v));return[1,2,5,10].map(m=>m*e).find(m=>m>=v/5)};
+  const xmax=Math.max(10,k.R*1.08),ymax=Math.max(5,k.H*1.15);const scx=(w-pad-12)/xmax,scy=(hgt-pad-12)/ymax;
+  const X=v=>pad+v*scx,Y=v=>hgt-pad-v*scy;
+  x.clearRect(0,0,w,hgt);x.font='12px system-ui,sans-serif';x.fillStyle=ink;x.strokeStyle=line;x.lineWidth=1;
+  const dx=nice(xmax),dy=nice(ymax);
+  for(let v=0;v<=xmax+1e-9;v+=dx){x.beginPath();x.moveTo(X(v),Y(0));x.lineTo(X(v),12);x.stroke();x.fillText(de(+v.toPrecision(3))+(v?'':' m'),X(v)-4,hgt-pad+16)}
+  for(let v=dy;v<=ymax+1e-9;v+=dy){x.beginPath();x.moveTo(pad,Y(v));x.lineTo(w-8,Y(v));x.stroke();x.fillText(de(+v.toPrecision(3)),4,Y(v)+4)}
+  x.strokeStyle=ink;x.lineWidth=2;x.beginPath();x.moveTo(pad,Y(0));x.lineTo(w-8,Y(0));x.stroke();
+  if(k.h>0){x.fillStyle=line;x.fillRect(pad-14,Y(k.h),14,Y(0)-Y(k.h))}
+  const tEnd=k.T*p;x.strokeStyle=acc;x.lineWidth=3;x.setLineDash([2,6]);x.lineCap='round';x.beginPath();
+  for(let i=0;i<=120;i++){const t=tEnd*i/120;const px=k.vx*t,py=k.h+k.vy*t-k.g*t*t/2;i?x.lineTo(X(px),Y(py)):x.moveTo(X(px),Y(py))}x.stroke();x.setLineDash([]);
+  const bx=k.vx*tEnd,by=k.h+k.vy*tEnd-k.g*tEnd*tEnd/2;x.fillStyle=bad;x.beginPath();x.arc(X(bx),Y(by),7,0,7);x.fill();
+  if(p>=1){x.fillStyle=ink;x.fillText('Weite '+fmt(k.R)+' m',Math.min(X(k.R)-40,w-110),Y(0)-10)}
+  const o=$('#simout');if(o)o.innerHTML=`<div><span>Flugzeit</span><b>${fmt(k.T)} s</b></div><div><span>Wurfweite</span><b>${fmt(k.R)} m</b></div><div><span>Gipfelhöhe</span><b>${fmt(k.H)} m</b></div>`;
+}
+function simGo(){cancelAnimationFrame(simAnim);if(matchMedia('(prefers-reduced-motion: reduce)').matches){simDraw(1);return}const t0=performance.now(),dur=Math.min(3000,Math.max(800,simCalc().T*1000));const step=n=>{const p=Math.min(1,(n-t0)/dur);simDraw(p);if(p<1)simAnim=requestAnimationFrame(step)};simAnim=requestAnimationFrame(step)}
+
+/* ---------- Aktionen ---------- */
+async function saveStudent(){if(!st.stud)return;await queueSave('abgaben/'+st.stud.key,st.sdoc)}
+async function openStudent(name,klasse,test){
+  const key=test?'test-'+klasse:S.lumoKey?S.lumoKey+'-'+klasse:S.mode==='db'&&S.uid?S.uid:'lokal-'+name.toLowerCase().replace(/[^a-z0-9äöüß]+/g,'-')+'-'+klasse;
+  st.stud={name,klasse,key};
+  let d=null;try{d=await dget('abgaben/'+key)}catch(e){}
+  st.sdoc=d||{name,klasse,pakete:{}};st.sdoc.name=name;st.sdoc.klasse=klasse;st.sdoc.key=key;if(test)st.sdoc.test=true;else delete st.sdoc.test;st.curP=null;st.fb={};
+  LS.setItem('mathe:lastName',name);LS.setItem('mathe:login',JSON.stringify({name,klasse}));
+}
+const H={
+  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
+  ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
+  newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
+  editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},
+  cancelP:()=>{st.editP=null;render()},
+  pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
+  mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now()};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.unshift(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
+  delP:async v=>{try{await ddel('pakete/'+v);st.pakete=st.pakete.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  testP:async v=>{const p=st.pakete.find(x=>x.id===v);await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.curP=v;st.curT=0;ensureRec();render()},
+  ausw:v=>{st.aus=v;st.ltab='auswertung';render()},
+  reload:async()=>{await loadTeacher();render();toast('Aktualisiert.')},
+  bm:v=>{st.bm=+v;st.bth='';st.sel=null;render()},
+  selT:v=>{st.sel=v;st.prevFb=null;st.prevShow=false;st.delAsk=null;render()},
+  prevNew:()=>{st.prevSeed=uid();st.prevFb=null;render()},
+  prevL:()=>{st.prevShow=!st.prevShow;render()},
+  prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t||isOffen(t))return;const I=inst(t,st.prevSeed+t.id);st.prevFb=isCh(t)?mcCheck(t,'prev'):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
+  newT:()=>{st.editT={id:'eig-'+uid(),neu:true,m:st.bm,th:THEMEN[st.bm][0],ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
+  copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;st.editT=t;st.editErr='';st.ltab='bank';render()},
+  editT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;st.editT=t;st.editErr='';render()},
+  cancelT:()=>{st.editT=null;render()},
+  testT:()=>{try{const o=readTaskForm();const t=validateTask(o);st.editT={...o,_ok:t};st.editErr='';st.prevFb=null}catch(e){st.editT={...st.editT};st.editErr=e.message}render()},
+  saveT:async()=>{let o;try{o=readTaskForm();validateTask(o)}catch(e){st.editErr=e.message;render();return}delete o.neu;delete o._ok;delete o.eigen;delete o._p;try{await dset('aufgaben/'+o.id,JSON.parse(JSON.stringify(o)));const i=st.eigene.findIndex(x=>x.id===o.id);const e={...o,eigen:true};i<0?st.eigene.push(e):st.eigene[i]=e;st.editT=null;st.bm=o.m;st.bth='';st.sel=o.id;toast('Aufgabe gespeichert.')}catch(e){st.editErr='Speichern fehlgeschlagen: '+(e?.message||e)}render()},
+  delT:async v=>{try{await ddel('aufgaben/'+v);st.eigene=st.eigene.filter(t=>t.id!==v);st.sel=null}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  addK:async()=>{const n=$('#kName').value.trim();if(!n){toast('Bitte einen Namen eingeben.');return}const m=+$('#kMod').value;const code='PH'+m+'-'+Math.random().toString(36).slice(2,7).toUpperCase();const list=[...st.klassen,{id:'k'+uid(),name:n,modul:m,code}];try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}render()},
+  delK:async v=>{const list=st.klassen.filter(k=>k.id!==v);try{await dset('config/klassen',{list});st.klassen=list}catch(e){toast('Speichern fehlgeschlagen.')}st.delAsk=null;render()},
+  copyCsv:async()=>{const p=st.pakete.find(x=>x.id===st.aus)||st.pakete[0];const tasks=p.aufgaben.map(taskById).filter(Boolean);const subs=realAbg().filter(a=>a.pakete?.[p.id]);const rows=[['Name',...tasks.map((t,i)=>'A'+(i+1)+' '+t.ti),'Punkte','Abgegeben'].join('\t'),...subs.map(s=>{const ps=s.pakete[p.id];return[s.name,...tasks.map(t=>{const r=ps.tasks?.[t.id];return r?.ok?'richtig ('+r.v+')':r?.v?'falsch ('+r.v+')':''}),tasks.filter(t=>ps.tasks?.[t.id]?.ok).length,ps.abgegeben?dateDe(ps.abgegeben.slice(0,10)):''].join('\t')})].join('\n');try{await navigator.clipboard.writeText(rows);toast('Tabelle kopiert. In Excel einfügen.')}catch(e){toast('Kopieren nicht möglich.')}},
+  login:async()=>{const name=$('#sName').value.trim(),code=$('#sCode').value.trim().toUpperCase();const k=st.klassen.find(x=>x.code.toUpperCase()===code);if(!name){$('#loginErr').textContent='Bitte gib deinen Namen ein.';return}if(!k){$('#loginErr').textContent='Diesen Klassencode gibt es nicht.';return}await openStudent(name,k.id);render()},
+  logout:()=>{location.href='./'},
+  openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
+  closeP:()=>{st.curP=null;render()},
+  goT:v=>{st.curT=+v;st.askSubmit=false;render();window.scrollTo({top:0,behavior:'smooth'})},
+  sHint:()=>{const t=curTask();const r=curRec(t);if(!r.h){r.h=1;saveStudent()}render()},
+  sShowL:()=>{const t=curTask();st.showL[t.id]=1;const r=curRec(t);r.l=1;saveStudent();render()},
+  sCheck:()=>{const p=st.pakete.find(x=>x.id===st.curP);const t=curTask();const r=curRec(t);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);
+    let res,ans;if(isCh(t)){res=mcCheck(t,'s');if(res.code==='format'){toast(res.msg);return}ans=res.ans}
+    else{ans=$('#ans-s').value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,(+p.tol||2)/100)}
+    if(!res.ok&&(res.code==='format'||res.code==='einheit-unbekannt')){st.fb[t.id]=res;render();if($('#ans-s'))$('#ans-s').value=ans;return}
+    r.v=(r.v||0)+1;r.a=chText(t,ans);if(res.ok)r.ok=true;else{r.f=[...(r.f||[]),res.code]}
+    st.fb[t.id]=res;saveStudent();render();if(!res.ok&&$('#ans-s'))$('#ans-s').value=ans},
+  askSubmit:()=>{st.askSubmit=true;render()},noSubmit:()=>{st.askSubmit=false;render()},
+  submit:()=>{const rec=st.sdoc.pakete[st.curP];rec.abgegeben=new Date().toISOString();st.askSubmit=false;saveStudent();toast('Abgegeben.');render()},
+  simGo:()=>simGo()
+};
+function mcCheck(t,key){
+  if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
+    if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
+    const wrong=sel.map((v,i)=>v===0?-1:i).filter(i=>i>=0);LKSEL[key+'|'+t.id]={sel,wrong};const ans=sel.join(',');
+    if(!wrong.length)return{ok:true,ans};const w=wrong[0];
+    return{ok:false,ans,code:'lk'+w+'-'+sel[w],msg:`${n-wrong.length} von ${n} Lücken stimmen. Die falschen sind rot markiert.`+(t.fb?.[w]?' '+t.fb[w]:'')}}
+  const sel=document.querySelector(`input[name="mc-${key}"]:checked`);if(!sel)return{ok:false,code:'format',msg:'Bitte eine Antwort auswählen.'};const v=+sel.value;
+  return v===0?{ok:true,ans:sel.value}:{ok:false,ans:sel.value,code:'mc'+v,msg:t.fb?.[v]||'Diese Antwort stimmt nicht.'}}
+function chText(t,ans){if(t.typ==='mc')return t.opts[+ans];if(t.typ==='luecke'){prep(t);return String(ans).split(',').map((o,i)=>t._lk.gaps[i]?.[+o]).join(' / ')}return ans}
+function curTask(){const p=st.pakete.find(x=>x.id===st.curP);return taskById(p.aufgaben[st.curT])}
+function ensureRec(){if(!st.sdoc.pakete[st.curP])st.sdoc.pakete[st.curP]={start:new Date().toISOString(),abgegeben:null,tasks:{}}}
+function curRec(t){ensureRec();const tk=st.sdoc.pakete[st.curP].tasks;return tk[t.id]||(tk[t.id]={v:0})}
+function syncP(){if(!st.editP||!$('#pTitel'))return;const p=st.editP;p.titel=$('#pTitel').value;const nk=$('#pKlasse').value;if(nk!==p.klasse){const a=klasseById(p.klasse)?.modul,b=klasseById(nk)?.modul;if(a!==b)p.aufgaben=[]}p.klasse=nk;p.frist=$('#pFrist').value;p.tol=+$('#pTol').value;p.versuche=+$('#pVers').value}
+
+
+/* ---------- Lernpfade ---------- */
+const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
+const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
+const para=s=>'<p>'+esc(s||'').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
+const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
+const klOpts=sel=>st.klassen.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
+function pfadSubs(pf){return realAbg().filter(a=>a.pfade?.[pf.id])}
+const pfDone=(pf,r)=>pf.schritte.length&&pf.schritte.every((_,i)=>r?.done?.[i]);
+function pfadList(){
+  const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Lernpfade</h2><span class="sp"></span><button data-act="kpOpen">Mit KI erstellen</button><button class="pri" data-act="newPf">Neuer Lernpfad</button></div><p class="mut" style="margin-top:0">Ein Lernpfad führt Schritt für Schritt durch ein Thema: Video, kurze Erklärung, dann Übungsaufgaben mit sofortiger Rückmeldung.</p>`;
+  if(!st.pfade.length)return head+`<div class="empty">Noch keine Lernpfade.<br><button class="pri" data-act="newPf" style="margin-top:12px">Ersten Lernpfad anlegen</button></div>`;
+  return head+`<div class="grid">${st.pfade.map(pf=>{const k=klasseById(pf.klasse);const subs=pfadSubs(pf);return`<div class="card"><div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span><span>${pf.schritte.length} Schritte</span></div>
+   <h3 style="margin-top:10px">${esc(pf.titel)}</h3><p class="small mut" style="margin:0 0 10px">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')||'noch leer'}</p>
+   <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${subs.length}</b></div><div><span>fertig</span><b>${subs.filter(a=>pfDone(pf,a.pfade[pf.id])).length}</b></div></div>
+   <div class="row"><button data-act="editPf" data-v="${esc(pf.id)}">Bearbeiten</button><button data-act="testPf" data-v="${esc(pf.id)}">Testen</button>${subs.length?`<button data-act="fortPf" data-v="${esc(pf.id)}">${st.fortPf===pf.id?'Fortschritt ausblenden':'Fortschritt'}</button>`:''}${delBtn(pf.id,'Pf')}</div>
+   ${st.fortPf===pf.id?`<div class="scroll" style="margin-top:12px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s,i)=>`<th title="${esc(s.titel)}">${i+1}</th>`).join('')}</tr></thead><tbody>${subs.map(a=>`<tr><td>${esc(a.name||'ohne Namen')}</td>${pf.schritte.map((_,i)=>a.pfade[pf.id].done?.[i]?'<td class="c ok1">✓</td>':'<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`}).join('')}</div>`;
+}
+function pfadEditor(){
+  const pf=st.editPf;const k=klasseById(pf.klasse)||st.klassen[0];const mod=k?.modul||1;const bank=uebTasks().filter(t=>inKurs(t,k));
+  return`<h2>${pf.neu?'Neuer Lernpfad':'Lernpfad bearbeiten'}</h2><div class="card" style="max-width:900px">
+  <label>Titel<input id="pfTitel" value="${esc(pf.titel)}" placeholder="z. B. Freier Fall verstehen"></label>
+  <div class="f3"><label>Kurs<select id="pfKlasse">${klOpts(pf.klasse)}</select></label></div>
+  <label>Kurzbeschreibung<textarea id="pfBeschr" placeholder="Worum geht es, wie lange dauert es?">${esc(pf.beschr||'')}</textarea></label>
+  ${allModBox()}<h3>Schritte</h3>
+  ${pf.schritte.length?'':'<p class="mut">Füge unten Schritte hinzu. Bewährt hat sich: Video → Erklärung → Übung.</p>'}
+  ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
+   <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
+   ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea></label>`:
+   `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
+  </div>`).join('')}
+  <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
+  <hr><div class="row"><button class="pri" data-act="savePf">Speichern</button><button data-act="cancelPf">Abbrechen</button></div></div>`;
+}
+function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value})}
+function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
+function renderPfad(){
+  const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
+  const rec=pfRec(pf.id);const n=pf.schritte.length;const dn=pf.schritte.filter((_,i)=>rec.done[i]).length;
+  if(!n)return`<button class="link" data-act="closePf">← Übersicht</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
+  const i=Math.min(st.curS,n-1),s=pf.schritte[i];
+  let main=`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
+  if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
+  if(s.typ==='text'){main+=`<div class="task" style="font-size:17px">${para(s.text)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
+  if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
+    main+=`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
+      return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&r.v?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
+      ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${esc(t.hint)}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
+    if(ts.length&&rec.done[i])main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
+  main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
+  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closePf">← Übersicht</button><h2 style="margin:0">${esc(pf.titel)}</h2><span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>
+  <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
+}
+function pfadCards(){
+  const pfs=st.pfade.filter(p=>p.klasse===st.stud.klasse);if(!pfs.length)return'';
+  return`<h3 style="margin:6px 0 12px">Lernpfade</h3><div class="grid" style="margin-bottom:28px">${pfs.map(pf=>{const r=st.sdoc.pfade?.[pf.id];const n=pf.schritte.length||1;const d=pf.schritte.filter((_,i)=>r?.done?.[i]).length;return`<div class="card"><p class="small mut" style="margin:0">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')}</p><h3 style="margin-top:6px">${esc(pf.titel)}</h3>${pf.beschr?`<p class="small" style="margin:0 0 6px">${esc(pf.beschr)}</p>`:''}<div class="bar" style="margin:10px 0"><i style="width:${100*d/n}%"></i></div><p class="small" style="margin:0 0 12px">${d} von ${pf.schritte.length} Schritten</p><button class="pri" data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div><h3 style="margin:0 0 12px">Aufgabenpakete</h3>`;
+}
+
+/* ---------- Testgenerator ---------- */
+const NOTEN=['Sehr gut','Gut','Befriedigend','Genügend'];
+const GR='ABCD';
+function newTest(){return{id:'t'+uid(),neu:true,titel:'1. Test',klasse:defKl(),datum:today(),dauer:50,gruppen:2,aufg:[],noten:[88,75,63,50],seed:uid()}}
+const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t);
+const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
+function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
+const notenText=x=>notenRows(x).map(([n,lo,hi])=>`${n}: ${lo===hi?lo:lo+'–'+hi} P.`).join(' · ');
+const testInst=(x,g,t)=>inst(t,(x.seed||x.id)+'|'+g+'|'+t.id);
+function testList(){
+  const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Testgenerator</h2><span class="sp"></span><button class="pri" data-act="newTest">Neuer Test</button></div><p class="mut" style="margin-top:0">Stell einen Test aus der Aufgabenbank zusammen. Jede Gruppe bekommt eigene Zahlen, der Lösungsschlüssel wird mitgerechnet. Heraus kommt eine Word-Datei zum Drucken oder Weiterbearbeiten.</p>`;
+  if(!st.tests.length)return head+`<div class="empty">Noch keine Tests gespeichert.<br><button class="pri" data-act="newTest" style="margin-top:12px">Ersten Test erstellen</button></div>`;
+  return head+`<div class="grid">${st.tests.map(x=>`<div class="card"><div class="row small mut"><span class="chip">${esc(klasseById(x.klasse)?.name||'')}</span><span>${dateDe(x.datum)}</span></div><h3 style="margin-top:10px">${esc(x.titel)}</h3><p class="small mut" style="margin:0 0 12px">${testTasks(x).length} Aufgaben · ${testTot(x)} Punkte · ${x.gruppen} ${x.gruppen>1?'Gruppen':'Gruppe'}</p><div class="row"><button data-act="editTest" data-v="${esc(x.id)}">Öffnen</button>${delBtn(x.id,'Test')}</div></div>`).join('')}</div>`;
+}
+function testEditor(){
+  const x=st.test;const k=klasseById(x.klasse)||st.klassen[0];const mod=k?.modul||1;const bank=(st.teAll?allTasks():testPool()).filter(t=>inKurs(t,k));const tt=testTasks(x);
+  const g=GR[Math.min(GR.indexOf(st.testG),x.gruppen-1)]||'A';
+  return`<div class="row" style="margin-bottom:14px"><button class="link" data-act="closeTest">← Alle Tests</button><h2 style="margin:0">${esc(x.titel||'Test')}</h2></div>
+  <div class="two"><div><div class="card">
+   <label>Titel<input id="teTitel" value="${esc(x.titel)}"></label>
+   <div class="f3"><label>Kurs<select id="teKlasse">${klOpts(x.klasse)}</select></label><label>Datum<input id="teDatum" type="date" value="${esc(x.datum)}"></label></div>
+   <div class="f3"><label>Arbeitszeit (min)<input id="teDauer" type="number" min="5" max="300" value="${esc(x.dauer)}"></label><label>Gruppen<select id="teGruppen">${[1,2,3,4].map(n=>`<option value="${n}" ${+x.gruppen===n?'selected':''}>${n} (${GR.slice(0,n).split('').join(', ')})</option>`).join('')}</select></label></div>
+   <h3 style="margin-top:6px">Aufgaben (${tt.length}, ${testTot(x)} Punkte)</h3>
+   ${tt.length?`<div class="tlist">${tt.map((a,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp small">${esc(a.t.ti)}</span><input id="te-pk-${i}" type="number" min="0" max="50" step="0.5" value="${esc(a.pkt)}" aria-label="Punkte" style="width:72px;padding:6px 8px"><span class="small mut">P.</span><button class="link" data-act="teMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="teMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<tt.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="tePick" data-v="${esc(a.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle unten Aufgaben aus oder lass dir welche vorschlagen.</p>'}
+   <div class="row" style="margin-top:12px"><select id="teTh" aria-label="Thema" style="width:auto"><option value="">alle Themen</option>${pickThemen(k).map(th=>`<option ${th===st.testTh?'selected':''}>${esc(th)}</option>`).join('')}</select><select id="teN" aria-label="Anzahl" style="width:auto">${[1,2,3,4,5,6].map(n=>`<option ${n===st.testN?'selected':''}>${n}</option>`).join('')}</select><button data-act="teRand">Zufällig ergänzen</button></div>
+   <h3 style="margin-top:18px">Notenschlüssel (ab % der Punkte)</h3>
+   <div class="f3">${NOTEN.map((n,i)=>`<label>${n}<input id="te-no-${i}" type="number" min="0" max="100" value="${esc(x.noten[i])}"></label>`).join('')}</div>
+   <p class="small mut" style="margin-top:0">${tt.length?esc(notenText(x)):''}</p>
+   <div class="row" style="margin-top:8px"><button class="pri" data-act="saveTest">Speichern</button><button data-act="docxTest" ${tt.length?'':'disabled'}>Word-Datei (.docx)</button><button data-act="teSeed">Neue Zahlen</button></div>
+  </div>
+  <details style="margin-top:16px"><summary><b>Aufgaben aus dem Testpool wählen</b> (Modul ${mod})</summary>${allModBox()}<label class="inl"><input type="checkbox" id="teAll" ${st.teAll?'checked':''}> Auch Übungsaufgaben anzeigen (die kennen die Studierenden schon)</label>${bank.length?'':'<p class="small mut">Im Testpool sind noch keine Aufgaben für dieses Modul. Lege in der Aufgabenbank Testaufgaben an oder verschiebe Aufgaben in den Testpool.</p>'}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn('t|'+t.id)}</label>${pvBox(t,'t|'+t.id)}`).join('')}</div>`:''}).join('')}</details>
+  </div>
+  <div><div class="row" style="margin-bottom:10px">${x.gruppen>1?GR.slice(0,x.gruppen).split('').map(c=>`<button data-act="teG" data-v="${c}" class="${c===g?'pri':''}">Gruppe ${c}</button>`).join(''):''}<span class="sp"></span><label class="inl" style="margin:0"><input type="checkbox" id="teL" ${st.testL?'checked':''}> Lösungen zeigen</label></div>
+  ${tt.length?testPaper(x,g,st.testL):'<div class="empty">Hier erscheint die Vorschau des Testblatts.</div>'}</div></div>`;
+}
+function testPaper(x,g,lsg){
+  const tt=testTasks(x);
+  return`<div class="paper"><div class="row"><b style="font-size:20px">${esc(x.titel)}${x.gruppen>1?' – Gruppe '+g:''}</b></div><p class="small" style="margin:4px 0">${esc(klasseById(x.klasse)?.name||'')} · ${dateDe(x.datum)} · Arbeitszeit ${esc(x.dauer)} Minuten</p><p style="margin:10px 0 18px">Name: ______________________ &nbsp; Punkte: ____ / ${testTot(x)}</p>
+  ${tt.map((a,i)=>{const I=testInst(x,g,a.t);return`<div class="q"><b>Aufgabe ${i+1}</b> <span class="small">(${esc(a.pkt)} P.)</span><div>${a.t.typ==='luecke'?'<i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(a.t,I)):tpl(a.t.text,I.vals,{})}</div>${graphHTML(a.t,I)}
+   ${a.t.typ==='luecke'?'':isOffen(a.t)?'<div class="lines"></div><div class="lines"></div>':a.t.typ==='mc'?`<div class="small">${I.order.map((o,j)=>`☐ ${'abcd'[j]}) ${esc(a.t.opts[o])}`).join('<br>')}</div>`:'<div class="lines"></div>'}
+   ${lsg?`<div class="sol">${isOffen(a.t)?`<b>Erwartungshorizont:</b> ${esc(a.t.lsg||'')}`:a.t.typ==='luecke'?`<b>Lösung:</b> ${lkFilled(a.t,I,true)}`:a.t.typ==='mc'?`<b>Lösung: ${'abcd'[I.order.indexOf(0)]})</b> ${esc(a.t.opts[0])}`:`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(a.t._disp))}</b><br>${tpl(a.t.lsg||'',I.vals,{ERG:I.ERG})}`}</div>`:''}</div>`}).join('')}
+  <p class="small" style="margin-top:16px;color:#555">Notenschlüssel: ${esc(notenText(x))}</p></div>`;
+}
+function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);st.testTh=$('#teTh').value;st.testN=+$('#teN').value}
+const defPkt=t=>t.pkt?t.pkt:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
+async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
+function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
+let zipP=null;
+function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);return zipP||(zipP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>{zipP=null;rej(new Error('JSZip konnte nicht geladen werden'))};document.head.append(s)}))}
+const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function wp(text,o={}){
+  const rpr=`<w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri" w:eastAsia="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}<w:sz w:val="${o.sz||22}"/>${o.col?`<w:color w:val="${o.col}"/>`:''}</w:rPr>`;
+  const ppr=`<w:pPr>${o.keep?'<w:keepNext/>':''}${o.br?'<w:pageBreakBefore/>':''}${o.line?'<w:pBdr><w:bottom w:val="single" w:sz="4" w:space="1" w:color="AAAAAA"/></w:pBdr>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after??120}"/>${o.ind?`<w:ind w:left="${o.ind}"/>`:''}</w:pPr>`;
+  const runs=String(text).split('\n').map((l,k)=>(k?`<w:r>${rpr}<w:br/></w:r>`:'')+`<w:r>${rpr}<w:t xml:space="preserve">${xe(l)}</w:t></w:r>`).join('');
+  return`<w:p>${ppr}${runs}</w:p>`;
+}
+async function testDocx(x){
+  const JZ=await loadZip();const tt=testTasks(x);const G=GR.slice(0,x.gruppen).split('');const tot=testTot(x);const kl=klasseById(x.klasse)?.name||'';let b='';const imgs=new Map();
+  let dn=10;const img=svg=>{if(!imgs.has(svg))imgs.set(svg,'rIdImg'+(imgs.size+1));return wpImg(imgs.get(svg),++dn)};
+  G.forEach((g,gi)=>{
+    b+=wp(x.titel+(x.gruppen>1?' – Gruppe '+g:''),{b:1,sz:32,br:gi>0,after:60});
+    b+=wp(`${kl} · ${dateDe(x.datum)} · Arbeitszeit ${x.dauer} Minuten`,{col:'555555'});
+    b+=wp(`Name: ________________________________          Punkte: ______ / ${tot}`,{before:120,after:300});
+    tt.forEach((a,i)=>{const I=testInst(x,g,a.t);
+      b+=wp(`Aufgabe ${i+1}   (${a.pkt} ${+a.pkt===1?'Punkt':'Punkte'})`,{b:1,keep:1,before:120,after:60});
+      if(a.t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40});b+=wp(lkPaper(a.t,I),{keep:1})}else b+=wp(tplRaw(a.t.text,I.vals,{}),{keep:1});
+      if(a.t.graph)b+=img(graphSVG(a.t.graph,I.vals));
+      if(a.t.typ==='luecke'){}else if(isOffen(a.t)){for(let k=0;k<8;k++)b+=wp('',{line:1,after:240})}else if(a.t.typ==='mc')I.order.forEach((o,j)=>b+=wp(`☐  ${'abcd'[j]})  ${a.t.opts[o]}`,{ind:360,after:40}));
+      else{for(let k=0;k<5;k++)b+=wp('',{line:1,after:240});b+=wp('Ergebnis: ____________________________',{before:120,after:200})}
+    });
+    b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:240});
+  });
+  G.forEach(g=>{
+    b+=wp('Lösungsschlüssel – '+x.titel+(x.gruppen>1?', Gruppe '+g:''),{b:1,sz:28,br:1});
+    tt.forEach((a,i)=>{const I=testInst(x,g,a.t);
+      b+=wp(`Aufgabe ${i+1} (${a.pkt} P.): `+(isOffen(a.t)?'Erwartungshorizont':a.t.typ==='luecke'?lkFilled(a.t,I,false):a.t.typ==='mc'?`${'abcd'[I.order.indexOf(0)]}) ${a.t.opts[0]}`:`${fmt(I.ERG)} ${prettyU(a.t._disp)}`),{b:1,after:40,keep:1});
+      b+=wp(isCh(a.t)||isOffen(a.t)?(a.t.lsg||''):tplRaw(a.t.lsg||'',I.vals,{ERG:I.ERG}),{col:'333333',after:160});
+    });
+    b+=wp('Notenschlüssel: '+notenText(x),{i:1,sz:18,col:'555555',before:200});
+  });
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"><w:body>${b}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1134" w:right="1134" w:bottom="1134" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  const z=new JZ();
+  z.file('[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
+  z.file('_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
+  z.file('word/document.xml',doc);
+  let rels='';let k=0;for(const [svg,rid] of imgs){k++;z.file(`word/media/diagramm${k}.png`,await svgPng(svg));rels+=`<Relationship Id="${rid}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/diagramm${k}.png"/>`}
+  z.file('word/_rels/document.xml.rels',`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">${rels}</Relationships>`);
+  return z.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+Object.assign(H,{
+  delAsk:v=>{st.delAsk=v;render()},
+  newPf:()=>{st.editPf={id:'pf'+uid(),neu:true,titel:'',klasse:defKl(),beschr:'',schritte:[{typ:'video',titel:'',url:'',text:''},{typ:'text',titel:'',text:''},{typ:'aufgaben',titel:'Übung',aufgaben:[]}]};render()},
+  editPf:v=>{st.editPf=JSON.parse(JSON.stringify(st.pfade.find(p=>p.id===v)));render()},
+  cancelPf:()=>{st.editPf=null;render()},
+  pfAdd:v=>{syncPf();st.editPf.schritte.push(v==='aufgaben'?{typ:v,titel:'Übung',aufgaben:[]}:{typ:v,titel:'',text:'',url:''});render()},
+  pfDel:v=>{syncPf();st.editPf.schritte.splice(+v,1);render()},
+  pfMv:(v,el)=>{syncPf();const a=st.editPf.schritte,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  pfPick:(v,el)=>{const s=st.editPf.schritte[+v];const id=el.dataset.t;s.aufgaben=s.aufgaben||[];const k=s.aufgaben.indexOf(id);k<0?s.aufgaben.push(id):s.aufgaben.splice(k,1);const c=$(`#pf-${v}-cnt`);if(c)c.textContent=s.aufgaben.length+' Aufgaben ausgewählt'},
+  savePf:async()=>{syncPf();const pf=st.editPf;if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
+    const o={id:pf.id,titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{})}),erstellt:pf.erstellt||Date.now()};
+    try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
+  testPf:async v=>{const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
+  openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
+  closePf:()=>{st.curPf=null;render()},
+  pfGo:v=>{st.curS=+v;st.pfFb={};render();window.scrollTo({top:0,behavior:'smooth'})},
+  pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
+  pfHint:v=>{st.pfHint[v]=1;render()},
+  pfShowL:v=>{st.pfShow[v]=1;render()},
+  pfCheck:v=>{const pf=curPfad();const s=pf.schritte[st.curS];const t=taskById(s.aufgaben[+v]);const key='pf'+v;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const rec=pfRec(pf.id);const r=rec.tasks[t.id]||(rec.tasks[t.id]={v:0});
+    let res,ans;if(isCh(t)){res=mcCheck(t,key);if(res.code==='format'){toast(res.msg);return}}else{ans=$('#ans-'+key).value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,0.02)}
+    if(res.code!=='format'&&res.code!=='einheit-unbekannt'){r.v++;if(res.ok)r.ok=true;else r.f=[...(r.f||[]),res.code]}
+    st.pfFb[t.id]=res;const all=s.aufgaben.map(taskById).filter(Boolean);if(all.length&&all.every(x=>rec.tasks[x.id]?.ok))rec.done[st.curS]=true;saveStudent();render();if(!res.ok&&ans&&$('#ans-'+key))$('#ans-'+key).value=ans},
+  newTest:()=>{st.test=newTest();st.testG='A';render()},
+  editTest:v=>{st.test=JSON.parse(JSON.stringify(st.tests.find(x=>x.id===v)));st.testG='A';render()},
+  closeTest:()=>{st.test=null;render()},
+  tePick:v=>{syncTest();const a=st.test.aufg;const i=a.findIndex(x=>x.id===v);i<0?a.push({id:v,pkt:defPkt(taskById(v))}):a.splice(i,1);render()},
+  teMv:(v,el)=>{syncTest();const a=st.test.aufg,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
+  teRand:()=>{syncTest();const x=st.test;const mod=klasseById(x.klasse)?.modul||1;const pool=shuffle((st.teAll?allTasks():testPool()).filter(t=>inKurs(t,klasseById(x.klasse))&&(!st.testTh||t.th===st.testTh)&&!x.aufg.some(a=>a.id===t.id)),Math.random);pool.slice(0,st.testN).forEach(t=>x.aufg.push({id:t.id,pkt:defPkt(t)}));if(!pool.length)toast('Keine weiteren Aufgaben zu diesem Thema.');render()},
+  teSeed:()=>{syncTest();st.test.seed=uid();render()},
+  teG:v=>{syncTest();st.testG=v;render()},
+  saveTest:async()=>{syncTest();const x=st.test;const o={id:x.id,titel:x.titel.trim()||'Test',klasse:x.klasse,datum:x.datum,dauer:x.dauer,gruppen:x.gruppen,aufg:x.aufg,noten:x.noten,seed:x.seed,erstellt:x.erstellt||Date.now()};try{await dset('tests/'+o.id,o);const i=st.tests.findIndex(y=>y.id===o.id);i<0?st.tests.unshift(o):st.tests[i]=o;st.test={...o};toast('Test gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  delTest:async v=>{try{await ddel('tests/'+v);st.tests=st.tests.filter(x=>x.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
+  docxTest:async()=>{syncTest();const x=st.test;try{const dl=await window.claude?.use?.('downloads');if(!dl){toast('Download ist nicht verfügbar.');return}const blob=await testDocx(x);const name=(x.titel||'Test').replace(/[\\/:*?"<>|]+/g,'-')+(x.gruppen>1?' (Gruppen '+GR.slice(0,x.gruppen).split('').join(', ')+')':'')+'.docx';await dl.save({filename:name,data:blob});toast('Word-Datei gespeichert.')}catch(e){if(e?.code==='declined')return;toast('Word-Datei konnte nicht erstellt werden: '+(e?.message||e?.code||e))}}
+});
+
+
+/* ---------- Diagnose ---------- */
+const APP_URL=new URL('./',location.href).href;
+const joinUrl=k=>APP_URL+'#beitritt-'+k.code;
+const realAbg=()=>st.abgaben.filter(a=>st.showTest||!a.test);
+function lernstand(doc,TH){
+  const per={};TH.forEach(th=>per[th]={ok:0,n:0});
+  const add=(tid,r)=>{const t=taskById(tid);if(!t||!r?.v)return;const q=per[t.th];if(!q)return;q.n++;if(r.ok)q.ok+=r.v===1?1:0.75};
+  Object.values(doc.pakete||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
+  Object.values(doc.pfade||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
+  const out={};for(const th in per)out[th]=per[th].n?{pct:Math.round(100*per[th].ok/per[th].n),n:per[th].n}:null;return out;
+}
+const lvl=p=>p==null?'open':p>=80?'ok1':p>=50?'try':'bad';
+const lvlText=p=>p==null?'noch keine Daten':p>=80?'sicher':p>=50?'teilweise':'Förderbedarf';
+function diagnose(){
+  if(!st.klassen.length)return'<div class="empty">Noch keine Klassen.</div>';
+  const k=klasseById(st.diagK)||st.klassen[0];const mod=k.modul;const TH=kursThemen(k.id);
+  const subs=realAbg().filter(a=>a.klasse===k.id).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
+  const rows=subs.map(a=>({a,ls:lernstand(a,TH)}));
+  const avg=TH.map(th=>{const v=rows.map(r=>r.ls[th]?.pct).filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null});
+  let h=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Diagnose</h2><span class="sp"></span><select id="diagK" aria-label="Klasse" style="width:auto">${klOpts(k.id)}</select></div>
+  <p class="mut" style="margin-top:0">Lernstand pro Person und Kapitel aus allen Paketen, Lernpfaden und Übungen. Richtig beim ersten Versuch zählt voll, nach mehreren Versuchen drei Viertel.</p>
+  <div class="row small" style="margin-bottom:14px"><span class="chip" style="background:var(--ok);color:#fff;border:0">ab 80 % sicher</span><span class="chip" style="background:var(--warnl);color:var(--warn);border:0">50–79 % teilweise</span><span class="chip" style="background:var(--bad);color:#fff;border:0">unter 50 % Förderbedarf</span><span class="chip">– noch keine Daten</span>
+  <label class="inl" style="margin:0 0 0 auto"><input type="checkbox" id="showTest" ${st.showTest?'checked':''}> Testschüler:innen einbeziehen</label></div>`;
+  if(!subs.length)return h+`<div class="empty">Aus „${esc(k.name)}“ hat noch niemand Aufgaben bearbeitet.</div>`;
+  h+=`<div class="scroll"><table class="ev diag"><thead><tr><th>Name</th>${TH.map(th=>`<th>${esc(th)}</th>`).join('')}</tr></thead><tbody>
+  ${rows.map(({a,ls})=>`<tr><td>${esc(a.name||'ohne Namen')}${a.test?' <span class="chip">Test</span>':''}</td>${TH.map(th=>{const v=ls[th];return`<td class="c ${lvl(v?.pct)}" title="${esc(th)}: ${v?v.pct+' % aus '+v.n+' Aufgaben':'noch keine Daten'}">${v?v.pct:'–'}</td>`}).join('')}</tr>`).join('')}
+  </tbody><tfoot><tr><td><b>Klassenschnitt</b></td>${avg.map(v=>`<td class="c ${lvl(v)}">${v??'–'}</td>`).join('')}</tr>
+  <tr><td class="small mut">Fördern</td>${TH.map((th,i)=>`<td>${avg[i]!=null&&avg[i]<80?`<button class="link" data-act="foerder" data-v="${esc(th)}" title="Übungspaket zu ${esc(th)} anlegen">Üben</button>`:''}</td>`).join('')}</tr></tfoot></table></div>`;
+  const weak=TH.map((th,i)=>[th,avg[i],rows.filter(r=>r.ls[th]&&r.ls[th].pct<50).length]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  if(weak.length)h+=`<h3 style="margin-top:24px">Wo die Klasse Förderung braucht</h3>${weak.map(([th,v,n])=>`<div class="pct"><div><b>${esc(th)}</b><div class="small mut">${n} ${n===1?'Person':'Personen'} mit Förderbedarf</div></div><div class="bar"><i style="width:${v}%"></i></div><b>${v} %</b></div>`).join('')}
+  <p class="small mut">„Üben“ legt ein Übungspaket mit allen Aufgaben dieses Kapitels für die Klasse an, das du vor dem Speichern noch anpassen kannst. Die Schüler:innen sehen ihren eigenen Lernstand und können schwache Kapitel selbst üben.</p>`;
+  return h;
+}
+function myLernstand(){
+  const k=klasseById(st.stud.klasse);if(!k)return'';const TH=kursThemen(k.id);const ls=lernstand(st.sdoc,TH);
+  return`<h3 style="margin:0 0 6px">Dein Lernstand</h3><p class="small mut" style="margin:0 0 12px">„Üben“ gibt dir neue Aufgaben mit eigenen Zahlen zu einem Kapitel, so oft du willst.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th];const has=uebTasks().some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${v?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${v?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v?.pct)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${v&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
+}
+
+/* ---------- Klassenbeitritt / QR ---------- */
+let qrP=null;
+function loadQR(){if(window.qrcode)return Promise.resolve(window.qrcode);return qrP||(qrP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/qrcode.js';s.onload=()=>res(window.qrcode);s.onerror=()=>{qrP=null;rej(new Error('QR-Bibliothek nicht ladbar'))};document.head.append(s)}))}
+async function drawQR(){for(const el of document.querySelectorAll('[data-qr]')){try{const q=(await loadQR())(0,'M');q.addData(el.dataset.qr);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:2,scalable:true})}catch(e){el.textContent='QR-Code konnte nicht geladen werden.'}}}
+function klassenView(){if(window.LUMO_SITZUNG)return lumoKurse();
+  return`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Klassen</h2><span class="sp"></span><button data-act="testMode">Als Testschüler:in ansehen</button></div>
+  <p class="mut" style="margin-top:0">Schüler:innen treten über den Link, den QR-Code oder den Code bei und sehen dann alle Pakete und Lernpfade dieser Klasse.</p>
+  ${st.qr&&klasseById(st.qr)?(()=>{const k=klasseById(st.qr);return`<div class="beamer"><div class="qr" data-qr="${esc(joinUrl(k))}"></div><div><p style="margin:0;font-size:20px">${esc(k.name)}</p><p style="margin:6px 0 4px">Code</p><div class="code" style="font-size:44px">${esc(k.code)}</div><p class="small" style="word-break:break-all;margin-top:14px">${esc(joinUrl(k))}</p><button data-act="qr" data-v="">Schließen</button></div></div>`})():''}
+  <div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 6px">Modul ${k.modul}</p><div class="code">${esc(k.code)}</div>
+   <div class="row" style="margin-top:12px"><button data-act="copyJoin" data-v="${esc(k.id)}">Link kopieren</button><button data-act="qr" data-v="${esc(k.id)}">QR-Code</button>${delBtn(k.id,'K')}</div></div>`).join('')}
+  <div class="card"><h3>Neue Klasse</h3><label>Name<input id="kName" placeholder="z. B. Modul 1 – Herbst"></label><label>Modul<select id="kMod">${MODS.map(m=>`<option value="${m}">Modul ${m}</option>`).join('')}</select></label><button class="pri" data-act="addK">Anlegen</button></div></div>
+  <hr><h3>Testdaten</h3><p class="small mut" style="margin-top:0">Was du als Testschüler:in löst, ist markiert und zählt in Auswertung und Diagnose nicht mit.</p>${st.abgaben.some(a=>a.test)?(st.delAsk==='test'?`<button class="dng" data-act="delTestData">Testdaten wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button data-act="delAsk" data-v="test">Testdaten löschen</button>`):'<p class="small mut">Keine Testdaten vorhanden.</p>'}`;
+}
+
+Object.assign(H,{
+  foerder:v=>{const k=klasseById(st.diagK)||st.klassen[0];const ids=uebTasks().filter(t=>t.th===v).map(t=>t.id);st.editP={id:uid(),neu:true,titel:'Förderung: '+v,klasse:k.id,frist:'',tol:2,versuche:0,aufgaben:ids};st.ltab='pakete';render();window.scrollTo({top:0})},
+  ueben:v=>{const k=klasseById(st.stud.klasse);const pool=uebTasks().filter(t=>t.th===v);const solved=id=>Object.values(st.sdoc.pakete||{}).some(p=>p.tasks?.[id]?.ok)||Object.values(st.sdoc.pfade||{}).some(p=>p.tasks?.[id]?.ok);
+    const pick=[...shuffle(pool.filter(t=>!solved(t.id)),Math.random),...shuffle(pool.filter(t=>solved(t.id)),Math.random)].slice(0,4).map(t=>t.id);
+    const id='ueben-'+uid();st.virt={id,titel:'Üben: '+v,klasse:k.id,schritte:[{typ:'aufgaben',titel:'Übung '+v,aufgaben:pick}]};const r=pfRec(id);r.aufg=pick;r.titel=st.virt.titel;st.curPf=id;st.curS=0;st.pfFb={};saveStudent();render()},
+  testMode:async()=>{const k=st.klassen[0];if(!k)return;await openStudent('Testschüler:in',k.id,true);st.role='schueler';st.curP=null;st.curPf=null;render()},
+  backTeacher:async()=>{st.role='lehrer';await loadTeacher();render()},
+  copyJoin:async v=>{const k=klasseById(v);try{await navigator.clipboard.writeText(joinUrl(k));toast('Beitrittslink kopiert.')}catch(e){toast(joinUrl(k))}},
+  qr:v=>{st.qr=v||null;render();if(v)drawQR()},
+  delTestData:async()=>{const t=st.abgaben.filter(a=>a.test);let n=0;for(const a of t){try{await ddel('abgaben/'+a.key);n++}catch(e){}}st.delAsk=null;await loadTeacher();toast(n+' Testdatensätze gelöscht.');render()}
+});
+
+function curPfad(){let pf=st.pfade.find(x=>x.id===st.curPf);if(pf)return pf;if(st.virt?.id===st.curPf)return st.virt;const r=st.sdoc?.pfade?.[st.curPf];if(r?.aufg){st.virt={id:st.curPf,titel:r.titel||'Üben',klasse:st.stud.klasse,schritte:[{typ:'aufgaben',titel:r.titel||'Übung',aufgaben:r.aufg}]};return st.virt}return null}
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(m){st.joinCode=m[1].toUpperCase();st.role='schueler';st.stud=null;st.curP=null;st.curPf=null;render()}});
+
+/* ---------- Kurse in Lumo ---------- */
+function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Mathe-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">Modul ${esc(k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Mathe-Kurse.</div>'}`}
+/* ---------- Kurszuordnung ---------- */
+const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALLTH=[...new Set(MODS.flatMap(m=>THEMEN[m]))];
+const klThemen=k=>k?.themen?.length?k.themen.filter(th=>ALLTH.includes(th)):THEMEN[k?.modul||1];
+const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...ALLTH.filter(th=>!b.includes(th))]:b};
+const inKurs=(t,k)=>st.allMod||klThemen(k).includes(t.th);
+const defKl=()=>(klasseById(st.lumoKurs)||st.klassen.find(k=>!k.archiviert)||st.klassen[0])?.id;
+const allModBox=()=>`<label class="inl small" style="margin:0 0 8px"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen Modulen zeigen</label>`;
+function kursThemen(kid){
+  const k=klasseById(kid);const base=klThemen(k);const extra=new Set();
+  const addId=id=>{const t=taskById(id);if(t&&!base.includes(t.th))extra.add(t.th)};
+  st.pakete.filter(p=>p.klasse===kid).forEach(p=>p.aufgaben.forEach(addId));
+  st.pfade.filter(p=>p.klasse===kid).forEach(p=>p.schritte.forEach(s=>(s.aufgaben||[]).forEach(addId)));
+  return[...base,...ALLTH.filter(th=>extra.has(th)&&!base.includes(th))];
+}
+
+/* ---------- KI-Aufgaben ---------- */
+const KI_EX=JSON.stringify((({ti,text,vars,f,u,hint,lsg,err})=>({ti,text,vars,f,u,hint,lsg,err}))(BANK.find(t=>t.id==='b-bremsweg')||BANK.find(t=>t.f&&!t.typ)||{}));
+function kiPrompt(k){
+  const art=k.art==='mc'?'nur Auswahlaufgaben (Multiple Choice)':k.art==='calc'?'nur Rechenaufgaben':'gemischt: vor allem Auswahl- und Lückentextaufgaben zum Verständnis, höchstens eine Rechenaufgabe';
+  return`Du erstellst Übungsaufgaben für Mathematik am Abendgymnasium Linz (Erwachsene, die neben dem Beruf die AHS-Matura im zweiten Bildungsweg machen). Sprache: Deutsch (Österreich), Anrede „du“, kurze klare Sätze, Alltags- und Berufsbezug.
+Erzeuge genau ${k.n} Aufgabe(n) zum Thema „${k.th}“ (Mathematik Modul ${k.m}). Art: ${art}. Schwierigkeit: ${k.schw}.
+${k.stich?'Wünsche der Lehrkraft: '+k.stich:''}
+${k.txt?'Material der Lehrkraft (Text):\n'+k.txt.slice(0,12000):''}
+${k.imgN?'Die beigefügten Bilder zeigen Material der Lehrkraft (z. B. ein Arbeitsblatt). Nutze sie als Vorlage: übernimm Aufgabenideen und Größen, formuliere aber selbst und mache Zahlenwerte zu Zufallswerten.':''}
+
+Antworte NUR mit JSON in der Form {"aufgaben":[ ... ]}.
+Rechenaufgabe: {"ti": kurzer Titel, "text": Aufgabentext mit Platzhaltern {name} für Zufallswerte (die Einheit steht im Text direkt dahinter, z. B. "{v} km/h"), "vars": {"name":[min,max,schritt]}, "f": Formel für das Ergebnis in SI-Einheiten, "u": SI-Einheit des Ergebnisses, "ziel": nur falls eine bestimmte Einheit verlangt ist, "anz": optional bequemere Anzeigeeinheit für den Lösungsweg (z. B. "kJ"), "hint": Hinweis, der die Lösung nicht verrät, "lsg": Lösungsweg mit {name} und {=Ausdruck}, das Ergebnis als {=ERG} (in Anzeigeeinheit), "err": [[Formel eines typischen Fehlers (Ergebnis in SI), kurze Rückmeldung dazu], ...] mit 1 bis 3 typischen Fehlern, "bed": optional Bedingung an die Werte, z. B. "V2<V1"}
+Auswahlaufgabe: {"typ":"mc", "ti", "text", "opts": [die richtige Antwort ZUERST, dann 3 plausible falsche, die typische Fehlvorstellungen abbilden], "fb": ["", dann je falscher Antwort eine kurze Rückmeldung, warum sie falsch ist], "hint", "lsg": Erklärung}
+Lückentext: {"typ":"luecke", "ti", "text": Text mit Lücken {{richtig|falsch|falsch}} (das erste Wort ist richtig), "hint", "lsg"}
+Rechenwerte: wähle Zahlen, mit denen man fast im Kopf rechnen kann (z. B. 36, 54, 72 km/h; g ≈ 10 m/s² nur wenn im Text angegeben), gerne als Liste {"name":{"w":[36,54,72]}}.
+Regeln für Formeln: nur Zahlen (Dezimalpunkt), Variablennamen aus ASCII-Buchstaben/Ziffern (nicht g, G, kC, hP, eC, cL, cW, pi), Operatoren + - * / ^ und Klammern, Funktionen sqrt, sin, cos, tan (Bogenmaß), sind, cosd, tand (Grad), asin, acos, atan (liefern Bogenmaß), abs, exp, ln, log, min, max, Konstanten g=9.81, G=6.674e-11, kC=8.99e9, hP=6.626e-34, eC=1.602e-19, cL=2.998e8, cW=4190, pi. Rechne Vorsilben in der Formel um, z. B. km/h → v/3.6, cm → x/100, g → m/1000.
+Einheiten-Schreibweise: m, s, kg, g, t, N, J, W, Pa, Hz, V, A, Ω, C, T, K, eV, Wh, L, bar, h, min, a, °, mit Vorsilben T G M k h d c m u n p; Kombinationen wie m/s, km/h, m/s^2, N*m, kg/m^3, J/(kg*K). Für Winkel: "u":"°" (die Formel liefert Bogenmaß).
+Wähle Wertebereiche so, dass realistische Ergebnisse entstehen. Prüfe jede Formel und jede Einheit sorgfältig.
+Beispiel einer Rechenaufgabe: ${KI_EX}`;
+}
+function kiCheck(t){
+  const v=validateTask(t);
+  if(!isCh(t)){for(let k=0;k<25;k++){const I=inst(v,'chk'+k);if(!isFinite(I.V))throw new Error('Bei manchen Zufallswerten kommt kein gültiges Ergebnis heraus.')}}
+  return v;
+}
+/* ---------- Lernpfad mit KI ---------- */
+function kiPfView(){
+  const k=st.kiPf;
+  return`<div class="row" style="margin-bottom:6px"><button class="link" data-act="kpClose">← Lernpfade</button><h2 style="margin:0">Lernpfad mit KI erstellen</h2></div>
+  <p class="mut" style="margin-top:0">Die KI schlägt einen Pfad vor: kurze Erklärtexte, passende Übungsaufgaben aus der Bank und bei Bedarf neue Aufgaben. Danach öffnet sich der Pfad im Editor; du prüfst alles, ergänzt Video-Links und speicherst.</p>
+  <div class="two"><div class="card">
+   <div class="f3"><label>Kurs<select id="kpKl">${klOpts(k.kl)}</select></label><label>Modul<select id="kpM">${MODS.map(m=>`<option value="${m}" ${k.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label><label>Kapitel<select id="kpTh">${THEMEN[k.m].map(th=>`<option ${th===k.th?'selected':''}>${esc(th)}</option>`).join('')}</select></label></div>
+   <label>Ziel und Stichworte<textarea id="kpStich" placeholder="z. B. Freier Fall: Fallbeschleunigung, schwer und leicht fallen gleich schnell, Fallzeit aus der Höhe">${esc(k.stich)}</textarea></label>
+   <label>Foto oder Datei (optional)<input id="kpFiles" type="file" accept="image/*,.txt,.md,.csv" multiple><span class="small mut">z. B. ein Arbeitsblatt oder eine Skriptum-Seite. ${k.files.length?esc(k.files.map(f=>f.name).join(', ')):''}</span></label>
+   <div class="f3"><label>Länge<select id="kpLen">${[['kurz','kurz (3–4 Schritte)'],['mittel','mittel (5–6 Schritte)'],['lang','lang (7–8 Schritte)']].map(([v,l])=>`<option value="${v}" ${k.len===v?'selected':''}>${l}</option>`).join('')}</select></label>
+   <label>Neue Aufgaben<select id="kpNeu">${[0,2,4].map(n=>`<option value="${n}" ${k.neu===n?'selected':''}>${n?'bis zu '+n:'keine, nur aus der Bank'}</option>`).join('')}</select></label></div>
+   <label class="inl"><input type="checkbox" id="kpVideo" ${k.video?'checked':''}> Video-Schritte vorsehen (den Link trägst du selbst ein)</label>
+   <button class="pri" data-act="kpGen" ${k.busy?'disabled':''}>${k.busy?'KI arbeitet …':'Lernpfad vorschlagen'}</button>
+   ${k.err?`<div class="fb bad">${esc(k.err)}</div>`:''}
+   <p class="small mut" style="margin-bottom:0">Im Prototyp läuft die KI über dein Claude-Konto. Testaufgaben werden nie verwendet.</p>
+  </div><div>${k.busy?'<div class="empty">Der Vorschlag kommt gleich …</div>':'<div class="empty">Der Vorschlag öffnet sich danach im Lernpfad-Editor.</div>'}</div></div>`;
+}
+function syncKiPf(){const k=st.kiPf;if(!k||!$('#kpStich'))return;k.kl=$('#kpKl').value;k.m=+$('#kpM').value;k.th=$('#kpTh').value;k.stich=$('#kpStich').value;k.len=$('#kpLen').value;k.neu=+$('#kpNeu').value;k.video=$('#kpVideo').checked}
+function kiPfPrompt(k,pool,txt,imgN){
+  const n=k.len==='kurz'?'3 bis 4':k.len==='lang'?'7 bis 8':'5 bis 6';
+  return`Du planst einen Lernpfad für Mathematik am Abendgymnasium Linz (Erwachsene, zweiter Bildungsweg, lernen oft abends nach der Arbeit). Sprache: Deutsch (Österreich), Anrede „du“, kurze klare Sätze, Alltagsbezug.
+Kapitel: „${k.th}“ (Modul ${k.m}). ${k.stich?'Ziel und Wünsche der Lehrkraft: '+k.stich:''}
+${txt?'Material der Lehrkraft (Text):\n'+txt.slice(0,12000):''}
+${imgN?'Die beigefügten Bilder zeigen Material der Lehrkraft. Nutze sie als inhaltliche Grundlage.':''}
+Didaktik: Verständnis vor Rechnen. Erst ein kurzer Einstieg mit Alltagsfrage, dann Erklärung in kleinen Portionen, dazwischen Übungen. Rechnungen nur mit Zahlen, die man fast im Kopf rechnen kann.
+Der Pfad hat ${n} Schritte. Schritt-Arten: "text" (Erklärung, 80 bis 200 Wörter, Absätze mit Leerzeile), "aufgaben" (2 bis 4 Aufgaben)${k.video?', "video" (Arbeitsauftrag zum Video und ein Suchbegriff, KEINE URL)':''}.
+Verfügbare Aufgaben aus der Bank (verwende nur diese ids): ${JSON.stringify(pool.map(t=>({id:t.id,ti:t.ti,art:typLabel(t),text:String(t.text).slice(0,140)})))}
+${k.neu?`Du darfst insgesamt bis zu ${k.neu} neue Aufgaben ergänzen, wo die Bank etwas nicht abdeckt. Formate:
+Auswahl: {"typ":"mc","ti","text","opts":[richtige Antwort ZUERST, dann 3 falsche, die typische Fehlvorstellungen abbilden],"fb":["", je falscher Antwort eine kurze Rückmeldung],"hint","lsg"}
+Lückentext: {"typ":"luecke","ti","text": Text mit Lücken {{richtig|falsch|falsch}} (erstes Wort richtig),"hint","lsg"}`:'Erfinde keine neuen Aufgaben.'}
+Antworte NUR mit JSON: {"titel": kurzer Titel, "beschr": ein Satz, worum es geht und wie lange es dauert, "schritte":[{"typ":"text","titel","text"} | {"typ":"aufgaben","titel","aufgaben":[ids aus der Bank],"neu":[neue Aufgaben]} | {"typ":"video","titel","text": Arbeitsauftrag,"suche": Suchbegriff}]}`;
+}
+async function kiPfGenerate(){
+  const k=st.kiPf;k.err='';
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).';render();return}
+  k.busy=true;render();
+  try{
+    const pool=uebTasks().filter(t=>t.th===k.th);
+    const imgs=k.files.filter(f=>f.type.startsWith('image/'));let txt='';
+    for(const f of k.files.filter(f=>!f.type.startsWith('image/')))txt+=(await f.text())+'\n';
+    let lim={};try{lim=await sample.limits()}catch(e){}
+    const useImg=imgs.length&&lim.images;
+    const res=await sample.json(kiPfPrompt(k,pool,txt,useImg?imgs.length:0),{modelTier:'default',...(useImg?{images:imgs}:{})});
+    const ids=new Set(pool.map(t=>t.id));let neuN=0;const neuOk=[],neuBad=[];
+    const schritte=(res?.schritte||[]).slice(0,10).map(x=>{
+      if(x.typ==='aufgaben'){const a=(x.aufgaben||[]).filter(id=>ids.has(id));
+        for(const raw of (x.neu||[])){if(neuN>=k.neu)break;neuN++;const t={...raw,id:'ki-'+uid(),m:k.m,th:k.th,ki:true};if(!isCh(t))delete t.typ;
+          try{kiCheck(t);neuOk.push(t);a.push(t.id)}catch(e){neuBad.push((t.ti||'Aufgabe')+': '+(e.message||e))}}
+        return{typ:'aufgaben',titel:String(x.titel||'Übung'),aufgaben:a}}
+      if(x.typ==='video'&&k.video)return{typ:'video',titel:String(x.titel||''),url:'',text:String(x.text||'')+(x.suche?`\n\nSuchbegriff für ein passendes Video: ${x.suche}`:'')};
+      return{typ:'text',titel:String(x.titel||''),text:String(x.text||'')};
+    }).filter(x=>x.typ!=='aufgaben'||x.aufgaben.length);
+    if(!schritte.length)throw new Error('Die KI hat keinen brauchbaren Pfad geliefert. Versuch es mit anderen Stichworten.');
+    for(const t of neuOk){const o=JSON.parse(JSON.stringify(t));await dset('aufgaben/'+o.id,o);st.eigene.push({...o,eigen:true})}
+    st.editPf={id:'pf'+uid(),neu:true,titel:String(res.titel||k.th),klasse:k.kl,beschr:String(res.beschr||''),schritte};
+    k.open=false;k.busy=false;
+    toast(neuOk.length?`Vorschlag fertig. ${neuOk.length} neue Aufgabe(n) sind in der Bank (markiert mit KI).`:'Vorschlag fertig. Bitte prüfen und speichern.');
+    if(neuBad.length)setTimeout(()=>toast('Nicht übernommen: '+neuBad.join('; ')),3500);
+    render();return;
+  }catch(e){k.err=e?.code==='not_granted'?'Die KI-Nutzung wurde nicht erlaubt.':e?.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in einer Minute noch einmal.':'Fehler bei der KI: '+(e?.message||e)}
+  k.busy=false;render();
+}
+function kiView(){
+  const k=st.ki;const mods=MODS;
+  return`<div class="row" style="margin-bottom:6px"><button class="link" data-act="kiClose">← Aufgabenbank</button><h2 style="margin:0">Aufgaben mit KI erstellen</h2></div>
+  <p class="mut" style="margin-top:0">Gib Stichworte ein oder lade ein Foto deines Arbeitsblatts hoch. Die KI schlägt Aufgaben im Format der App vor. Die App prüft Formeln und Einheiten, du entscheidest, was in den Pool kommt.</p>
+  <div class="two"><div class="card">
+   <div class="f3"><label>Modul<select id="kiM">${mods.map(m=>`<option value="${m}" ${k.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label><label>Thema<select id="kiTh">${THEMEN[k.m].map(th=>`<option ${th===k.th?'selected':''}>${esc(th)}</option>`).join('')}</select></label></div>
+   <label>Stichworte<textarea id="kiStich" placeholder="z. B. Bremsweg LKW auf nasser Fahrbahn, mit Reaktionszeit, Alltag Berufsverkehr">${esc(k.stich)}</textarea></label>
+   <label>Foto oder Datei (optional)<input id="kiFiles" type="file" accept="image/*,.txt,.md,.csv" multiple><span class="small mut">Fotos/Screenshots von Arbeitsblättern oder Textdateien. ${k.files.length?esc(k.files.map(f=>f.name).join(', ')):''}</span></label>
+   <div class="f3"><label>Anzahl<select id="kiN">${[1,2,3,4].map(n=>`<option ${k.n===n?'selected':''}>${n}</option>`).join('')}</select></label>
+   <label>Art<select id="kiArt"><option value="mix" ${k.art==='mix'?'selected':''}>gemischt</option><option value="calc" ${k.art==='calc'?'selected':''}>Rechnung</option><option value="mc" ${k.art==='mc'?'selected':''}>Auswahl</option></select></label>
+   <label>Schwierigkeit<select id="kiSchw">${['leicht','mittel','anspruchsvoll'].map(x=>`<option ${k.schw===x?'selected':''}>${x}</option>`).join('')}</select></label></div>
+   <label class="inl"><input type="checkbox" id="kiTest" ${k.test?'checked':''}> 🔒 Als Testaufgaben anlegen (Studierende sehen sie nie)</label>
+   <button class="pri" data-act="kiGen" ${k.busy?'disabled':''}>${k.busy?'KI arbeitet …':'Vorschläge erzeugen'}</button>
+   ${k.err?`<div class="fb bad">${esc(k.err)}</div>`:''}
+   <p class="small mut" style="margin-bottom:0">Im Prototyp läuft die KI über dein Claude-Konto. Beim ersten Mal fragt Claude um Erlaubnis.</p>
+  </div>
+  <div>${k.props.length?k.props.map((p,i)=>kiCard(p,i)).join(''):`<div class="empty">${k.busy?'Die Vorschläge kommen gleich …':'Hier erscheinen die Vorschläge.'}</div>`}</div></div>`;
+}
+function kiCard(p,i){
+  if(p.taken)return`<div class="card" style="margin-bottom:12px"><b>${esc(p.t.ti)}</b><p class="small" style="margin:6px 0 0;color:var(--ok)">In den Pool übernommen (${esc(p.t.th)}).</p></div>`;
+  const t=p.t;let body='';
+  if(p.ok){const I=inst(p.ok,'ki-vorschau');body=`<div class="task" style="font-size:17px">${tpl(t.text,I.vals,{})}</div>`+(t.typ==='mc'?`<ol type="a" class="small">${t.opts.map((o,j)=>`<li>${esc(o)}${j===0?' <b>(richtig)</b>':''}</li>`).join('')}</ol>`:'')+lsgHTML(p.ok,I)+(t.err?.length?`<details class="small"><summary>Typische Fehler (${t.err.length})</summary><ul>${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul></details>`:'')+(t.typ!=='mc'?`<p class="small mut">Beispielwerte; jede Person bekommt eigene Zahlen.</p>`:'')}
+  else body=`<div class="task" style="font-size:16px">${esc(t.text||'')}</div><div class="fb bad"><b>Nicht übernehmbar</b>${esc(p.err)}</div>`;
+  return`<div class="card" style="margin-bottom:12px"><div class="row small mut"><span class="chip">KI-Vorschlag</span><span class="chip">${esc(t.th)}</span>${p.ok&&t.typ!=='mc'?'<span class="chip" style="color:var(--ok)">Formel und Einheit geprüft</span>':''}</div><h3 style="margin-top:10px">${esc(t.ti||'Ohne Titel')}</h3>${body}
+  <div class="row" style="margin-top:12px">${p.ok?`<button class="pri" data-act="kiTake" data-v="${i}">In den Pool übernehmen</button>`:''}<button data-act="kiEdit" data-v="${i}">Bearbeiten</button><button class="link dng" data-act="kiDrop" data-v="${i}">Verwerfen</button></div></div>`;
+}
+async function kiGenerate(){
+  const k=st.ki;k.err='';
+  const sample=await window.claude?.use?.('sample');
+  if(!sample){k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).';render();return}
+  k.busy=true;render();
+  try{
+    const imgs=k.files.filter(f=>f.type.startsWith('image/'));let txt='';
+    for(const f of k.files.filter(f=>!f.type.startsWith('image/')))txt+=(await f.text())+'\n';
+    let lim={};try{lim=await sample.limits()}catch(e){}
+    const useImg=imgs.length&&lim.images;
+    const res=await sample.json(kiPrompt({...k,txt,imgN:useImg?imgs.length:0}),{modelTier:'default',...(useImg?{images:imgs}:{})});
+    const arr=Array.isArray(res)?res:(res?.aufgaben||[]);
+    if(!arr.length)throw new Error('Die KI hat keine Aufgaben geliefert. Versuch es mit anderen Stichworten.');
+    k.props=arr.slice(0,6).map(raw=>{const t={...raw,id:'ki-'+uid(),m:k.m,th:k.th,ki:true};if(!isCh(t))delete t.typ;
+      try{if(t.vars&&typeof t.vars==='object'){for(const n in t.vars){const v=t.vars[n];if(v&&Array.isArray(v.w)&&v.w.length){t.vars[n]={w:v.w.map(Number)};continue}if(!Array.isArray(v)||v.length<2)throw new Error('Variable „'+n+'“ hat keinen Wertebereich.');t.vars[n]=[+v[0],+v[1],+(v[2]||1)]}}
+        if(t.err&&!Array.isArray(t.err))t.err=[];
+        return{t,ok:kiCheck(t)}}catch(e){return{t,err:e.message||String(e)}}});
+    if(imgs.length&&!useImg)k.err='Bilder werden in dieser Ansicht nicht unterstützt; die Vorschläge beruhen nur auf den Stichworten.';
+  }catch(e){k.err=e?.code==='not_granted'?'Die KI-Nutzung wurde nicht erlaubt.':e?.code==='rate_limited'?'Gerade zu viele Anfragen. Bitte in einer Minute noch einmal.':'Fehler bei der KI: '+(e?.message||e)}
+  k.busy=false;render();
+}
+function syncKi(){const k=st.ki;if(!k||!$('#kiStich'))return;k.m=+$('#kiM').value;k.th=$('#kiTh').value;k.stich=$('#kiStich').value;k.n=+$('#kiN').value;k.art=$('#kiArt').value;k.schw=$('#kiSchw').value;k.test=$('#kiTest')?.checked||false}
+Object.assign(H,{
+  kiOpen:()=>{st.kiShow=true;st.ki=st.ki||{m:st.bm,th:st.bth||THEMEN[st.bm][0],stich:'',n:2,art:'mix',schw:'mittel',files:[],props:[],busy:false,err:''};st.ki.err='';render()},
+  kiClose:()=>{syncKi();st.ki.open=false;st.kiShow=false;render()},
+  kiGen:()=>{syncKi();kiGenerate()},
+  kpOpen:()=>{const kl=st.klassen[0];st.kiPf=st.kiPf||{kl:kl?.id,m:kl?.modul||1,th:THEMEN[kl?.modul||1][0],stich:'',len:'mittel',neu:2,video:true,files:[],busy:false,err:''};st.kiPf.open=true;st.kiPf.err='';render()},
+  kpClose:()=>{syncKiPf();st.kiPf.open=false;render()},
+  kpGen:()=>{syncKiPf();kiPfGenerate()},
+  bpool:v=>{st.bpool=v;st.sel=null;render()},
+  pv:v=>{syncP();syncPf();syncTest();st.pv=st.pv===v?null:v;render()},
+  poolT:async v=>{const t=taskById(v);if(!t)return;const toTest=!isTestT(t);
+    try{if(t.eigen){const o={...t};delete o.eigen;delete o._p;delete o._lk;delete o._u;delete o._du;delete o._disp;if(toTest)o.nurTest=true;else delete o.nurTest;await dset('aufgaben/'+o.id,o);Object.assign(t,{nurTest:toTest||undefined});if(!toTest)delete t.nurTest}
+      if(!t.eigen||!toTest){const ids=new Set(st.testIds);if(toTest)ids.add(v);else ids.delete(v);st.testIds=[...ids];await dset('config/testpool',{ids:st.testIds})}
+      const u=usedIn(v);toast(toTest?(u.length?'Im Testpool. Achtung, sie steckt noch in: '+u.join(', '):'In den Testpool verschoben.'):'Wieder bei den Übungsaufgaben.')}
+    catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  kiTake:async v=>{const p=st.ki.props[+v];const o=JSON.parse(JSON.stringify(p.ok));if(st.ki.test)o.nurTest=true;delete o._p;delete o._lk;delete o._u;delete o._du;delete o._disp;try{await dset('aufgaben/'+o.id,o);st.eigene.push({...o,eigen:true});p.taken=true;toast('Aufgabe in den Pool übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  kiEdit:v=>{syncKi();const p=st.ki.props[+v];const t=JSON.parse(JSON.stringify(p.t));t.neu=true;st.editT=t;st.editErr=p.err||'';st.ki.props.splice(+v,1);st.kiShow=false;render()},
+  kiDrop:v=>{st.ki.props.splice(+v,1);render()}
+});
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled)return;const f=H[b.dataset.act];if(!f)return;if(b.tagName==='LABEL')return;f(b.dataset.v,b)});
+document.addEventListener('change',e=>{const id=e.target.id;
+  if(id==='bth'){st.bth=e.target.value;st.sel=null;render()}
+  if(id==='ausSel'){st.aus=e.target.value;render()}
+  if(id==='pKlasse'){syncP();render()}
+  if(id==='pfKlasse'){syncPf();render()}
+  if(id==='allMod'){syncP();syncPf();syncTest();st.allMod=e.target.checked;render()}
+  if(id==='kiM'){syncKi();st.ki.th=THEMEN[st.ki.m][0];render()}
+  if(id==='kiFiles'){syncKi();st.ki.files=[...e.target.files];render()}
+  if(id==='diagK'){st.diagK=e.target.value;render()}
+  if(id==='showTest'){st.showTest=e.target.checked;render()}
+  if(id==='teAll'){syncTest();st.teAll=e.target.checked;render()}
+  if(id==='kpM'){syncKiPf();st.kiPf.th=THEMEN[st.kiPf.m][0];render()}
+  if(id==='kpFiles'){syncKiPf();st.kiPf.files=[...e.target.files];render()}
+  if(id==='teKlasse'||id==='teGruppen'){syncTest();render()}
+  if(id==='teL'){st.testL=e.target.checked;syncTest();render()}
+  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=THEMEN[o.m][0];st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen'})[$('#tTyp').value];st.editT=o}render()}
+});
+document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
+// Simulation auf Aufgabenwerte setzen
+function presetSim(){if(st.role!=='schueler'||!st.curP)return;const t=curTask();if(!t?.sim)return;const p=st.pakete.find(x=>x.id===st.curP);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);for(const k of ['v','a','h'])st.sim[k]=+ev(t.sim[k],I.vals)}
+
+/* ---------- Start ---------- */
+async function start(){
+  try{
+    const c=window.claude;
+    if(c?.use){
+      const db=await Promise.race([c.use('db'),new Promise(r=>setTimeout(()=>r(null),9000))]);
+      if(db){S.db=db;S.mode='db';const u=await c.use('user');S.user=u;S.uid=u?await u.id():null;let can=null;try{can=u?await u.canEdit():null}catch(e){}if(can==null){try{can=u?await u.isOwner():false}catch(e){can=false}}S.canTeach=!!can}
+    }
+  }catch(e){S.db=null;S.mode='lokal'}
+  if(S.mode==='lokal'&&!LS.getItem('mathe:config/klassen')){LS.setItem('mathe:config/klassen',JSON.stringify({list:DEF_KL}));}
+  const LZ=window.LUMO_SITZUNG;S.canTeach=!!LZ.lehrkraft;S.lumoKey='lumo-'+LZ.email.toLowerCase().replace(/[^a-z0-9]+/g,'-');
+  st.role=S.canTeach?'lehrer':'schueler';
+  const jm=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(jm){st.joinCode=jm[1].toUpperCase();st.role='schueler';}
+  try{S.canTeach?await loadTeacher():await loadPublic()}catch(e){toast('Daten konnten nicht geladen werden.');st.klassen=DEF_KL}
+  {const q=new URLSearchParams(location.search),kc=q.get('kurs')||'';st.lumoKurs=kc;if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}
+  if(false){try{const l=JSON.parse(LS.getItem('mathe:login')||'null');const jk=st.joinCode&&st.klassen.find(x=>x.code.toUpperCase()===st.joinCode);if(l&&klasseById(l.klasse)&&(!jk||jk.id===l.klasse))await openStudent(l.name,l.klasse)}catch(e){}}
+  render();
+}
+H.openP=v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();presetSim();render()};
+H.goT=v=>{st.curT=+v;st.askSubmit=false;presetSim();render();window.scrollTo({top:0,behavior:'smooth'})};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({role:st.role,ltab:st.ltab,bm:st.bm,bth:st.bth,sel:st.sel,aus:st.aus,curP:st.curP,curT:st.curT,stud:st.stud?{name:st.stud.name,klasse:st.stud.klasse}:null}));
+async function boot(d){d=d||{};await start();Object.assign(st,{ltab:d.ltab||st.ltab,bm:d.bm||st.bm,bth:d.bth||'',sel:d.sel||null,aus:d.aus||null});if(d.role&&(d.role!=='lehrer'||S.canTeach))st.role=d.role;if(d.stud&&klasseById(d.stud.klasse)){await openStudent(d.stud.name,d.stud.klasse);if(d.curP&&st.pakete.some(p=>p.id===d.curP)){st.curP=d.curP;st.curT=d.curT||0;ensureRec()}}render()}
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
