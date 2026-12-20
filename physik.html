@@ -61,7 +61,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Schibsted Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
 pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
 header{background:var(--band);color:#fff;position:relative;overflow:hidden}
-.hin{max-width:1240px;margin:auto;padding:26px 20px 0;position:relative;z-index:1}
+.hin{max-width:1440px;margin:auto;padding:26px 20px 0;position:relative;z-index:1}
 h1{font-size:clamp(32px,5.4vw,50px);line-height:1.05;margin:0 0 6px;font-weight:700;letter-spacing:-.01em}
 h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 14px}
 h3{font-size:19px;margin:0 0 8px;line-height:1.25}
@@ -72,7 +72,7 @@ nav button:hover{background:rgba(255,255,255,.12)}
 nav button[aria-current=true]{background:var(--bg);color:var(--ink)}
 #store{margin:0 0 10px auto;font-size:13px;padding:3px 10px;border-radius:99px;background:rgba(0,0,0,.28)}
 header svg{position:absolute;right:-20px;top:0;height:100%;width:min(560px,62%);pointer-events:none}
-main{max-width:1240px;margin:auto;padding:26px 20px 64px}
+main{max-width:1440px;margin:auto;padding:26px 20px 64px}
 button{font:inherit;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 button:hover{border-color:var(--acc)}
 button.pri{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc);font-weight:600}
@@ -90,7 +90,7 @@ label.inl input{width:auto;min-height:22px}
 .grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr))}
 .two{display:grid;gap:22px;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
 .f3{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
-.two.st{grid-template-columns:minmax(0,.55fr) minmax(0,1.6fr)}
+.two.st{grid-template-columns:minmax(200px,270px) minmax(0,1fr)}
 @media(max-width:880px){.two,.two.st{grid-template-columns:minmax(0,1fr)}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
@@ -129,7 +129,20 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .pflink{font-weight:600}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
-.pgraph{margin:8px 0 14px}.pgraph .pcap{font-size:14px;color:var(--mut,#667);margin:6px 2px 0;line-height:1.4}
+.pgraph{margin:8px 0 14px}
+/* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
+.merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
+.merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
+.merke p{margin:4px 0 10px;font-size:1.05em}.merke .ptab{background:#fff}
+/* Erklärschritte: am breiten Bildschirm stehen Diagramme rechts neben dem Text */
+.rtx{container-type:inline-size}.rtx::after{content:'';display:block;clear:both}
+@container (min-width:800px){.rtx .pgraph{float:right;clear:right;width:clamp(380px,50%,640px);max-width:none;margin:4px 0 16px 28px}.rtx .scroll{display:flow-root}}
+/* Interaktive Diagramme in Aufgaben: Diagramm links, Werte und Tabelle rechts bzw. darunter */
+.graph.gi{max-width:none;container-type:inline-size}
+/* Tabellen-Aufgabe mit festem Diagramm: Diagramm links, Tabelle rechts */
+.gtw{container-type:inline-size}
+@container (min-width:760px){.gtab{display:grid;grid-template-columns:minmax(0,560px) minmax(220px,1fr);column-gap:24px;align-items:start}.gtab .graph{margin-top:0}}
+@container (min-width:760px){.gi .isek{display:grid;grid-template-columns:minmax(0,560px) minmax(220px,1fr);grid-template-rows:auto 1fr auto;column-gap:24px;align-items:start}.gi .isek-svg{grid-row:1/span 2}.gi .isek-ctl{margin-top:0}.gi .isek-x{grid-column:1/-1;margin-top:12px}}.pgraph .pcap{font-size:14px;color:var(--mut,#667);margin:6px 2px 0;line-height:1.4}
 .tlist{display:grid;gap:6px}
 .titem{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;width:100%;min-height:48px}
 .titem[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
@@ -260,7 +273,7 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
 const tbShow=(c,I)=>tplRaw(String(c).slice(1),I?.vals||{},{});
-const tbNum=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+const tbNum=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ')};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
@@ -312,23 +325,42 @@ function graphSVG(g,vals,opt){
   if(g.sekante)o+=sekSVG(g,vals,opt,{X,Y,x0,x1,y0,y1,nf});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
 }
-const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphBox(t.graph,I?.vals)}</div>`:'';
+const graphHTML=(t,I,x)=>t.graph?`<div class="graph${t.graph.sekante?' gi':''}">${graphBox(t.graph,I?.vals,x)}</div>`:(x||'');
 /* patch11: Sekante zum Verschieben. graph.sekante = {a, b, kurve?, von?, bis?, schritt?, var?, fn?, bn?, ex?, ey?, er?, was?, tangente?}
    a fester Punkt, b Startwert des verschiebbaren Punkts B, kurve = Index der Funktionskurve (f), ex/ey/er = Einheiten von x, f und Steigung. */
 const ISEK={},ISEKB={},ISEKT={};let ISEKDRAG=null;
 const W0=536;/* rechter Rand der Zeichenfläche (W − R) */
 const sekF=(g,vals)=>{const k=(g.kurven||[])[g.sekante.kurve||0];return x=>{try{return ev(k.f,{...(vals||{}),x})}catch(e){return NaN}}};
 const sekN=v=>de(+(+v).toPrecision(9)).replace(/^-/,'−');
+/* Breite des Steigungsdreiecks: so viele ganze Einheiten nach rechts, dass die senkrechte Seite mindestens 40 Pixel hoch ist */
+const tanD=(g,p,fp,m)=>{const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax,ppu=254/(y1-y0),Xp=x=>58+(x-x0)/(x1-x0)*478;
+  /* Steigungsdreieck: ganze Einheiten, senkrechte Seite möglichst ≥ 40 Pixel, Beschriftung muss Platz haben; am rechten Rand nach links */
+  const ok=k=>{const q=p+k,e=fp+m*k;return q>=x0-1e-9&&q<=x1+1e-9&&e>=y0-1e-9&&e<=y1+1e-9};if(!m)return ok(1)?1:-1;
+  const ks=[];for(let k=1;k<=Math.ceil(x1-x0);k++)for(const z of[1,-1])if(ok(z*k))ks.push(z*k);if(!ks.length)return p+1<=x1?1:-1;
+  const h=k=>Math.abs(m*k)*ppu,fit=k=>Xp(k>0?p+k:p)<465;
+  const sc=k=>(h(k)>=40?0:h(k)>=28?100-h(k)/10:200-h(k)/10)+(fit(k)?0:150)+(k>0?0:10)+Math.abs(k);
+  return ks.sort((a,b)=>sc(a)-sc(b))[0]};
 const tanM=(F,p)=>{const h=1e-5;return Math.round((F(p+h)-F(p-h))/(2*h)*1e6)/1e6||0};
 function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const p=opt&&opt.b!=null?+opt.b:+S.b,fp=F(p);if(!isFinite(fp))return'';const m=tanM(F,p);let o='';
   const lab=(x,y,t,anc,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" font-weight="bold" fill="${col||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`;
   let xa=x0,xb=x1;if(m){const u=p+(y0-fp)/m,w=p+(y1-fp)/m;xa=Math.max(x0,Math.min(u,w));xb=Math.min(x1,Math.max(u,w))}
-  if(xb>xa)o+=`<line x1="${X(xa).toFixed(1)}" y1="${Y(fp+m*(xa-p)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fp+m*(xb-p)).toFixed(1)}" stroke="#7d3c98" stroke-width="3"/>`+(m>0?lab(X(xa)+10,Y(fp+m*(xa-p))-8,'Tangente','start','#7d3c98'):lab(X(xb)-10,Y(fp+m*(xb-p))-8,'Tangente','end','#7d3c98'));
-  const d=p+1<=x1?1:-1,q=p+d,fq=fp+m*d,v=S.var||'x',fn=S.fn||'f';
-  o+=`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
-  o+=lab((X(p)+X(q))/2,Y(fp)+(m>=0?20:-10),`Δ${v} = ${sekN(d)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
-  const re=d>0&&X(q)<W0-110;if(Math.abs(Y(fq)-Y(fp))>24)o+=lab(X(q)+(re?10:-10),(Y(fp)+Y(fq))/2+5,`Δ${fn} = ${sekN(m*d)}${S.ey?' '+S.ey:''}`,re?'start':'end','#1e8449');
-  const py=Y(Math.max(y0,Math.min(y1,fp)));o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+lab(X(p)-12,py-12,`P(${sekN(p)} | ${sekN(fp)})`,'end','#d35400');
+  const d=tanD(g,p,fp,m),q=p+d,fq=fp+m*d,v=S.var||'x',fn=S.fn||'f';
+  if(xb>xa){o+=`<line x1="${X(xa).toFixed(1)}" y1="${Y(fp+m*(xa-p)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fp+m*(xb-p)).toFixed(1)}" stroke="#7d3c98" stroke-width="3"/>`;
+    /* Beschriftung am Linienende, das weiter von P und vom Steigungsdreieck weg ist, auf der Seite ohne Kurve */
+    const ends=[xa,xb].map(x=>({x,px:X(x),py:Y(fp+m*(x-p))}));const P0={x:X(p),y:Y(fp)},Q0={x:X(q),y:Y(fq)};
+    const far=e=>Math.min(Math.hypot(e.px-P0.x,e.py-P0.y),Math.hypot(e.px-Q0.x,e.py-Q0.y));const e=far(ends[0])>far(ends[1])?ends[0]:ends[1];
+    const L=Math.hypot(X(xb)-X(xa),Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))||1,ux=(X(xb)-X(xa))/L,uy=(Y(fp+m*(xb-p))-Y(fp+m*(xa-p)))/L,sg=e===ends[1]?-1:1;
+    const cx=e.px+sg*ux*Math.min(52,L/3),cy=e.py+sg*uy*Math.min(52,L/3);const xm=x0+(cx-58)/(560-58-24)*(x1-x0);
+    const below=F(xm)>=fp+m*(xm-p)-1e-9;let nx=-uy,ny=ux;if((ny>0)!==below){nx=-nx;ny=-ny}const dd=36*Math.abs(uy)+9*Math.abs(ux)+6;
+    o+=lab(Math.max(64,Math.min(W0-36,cx+nx*dd)),cy+ny*dd+5,'Tangente','middle','#7d3c98')}
+  /* Nach rechts: erst waagrecht, dann senkrecht. Nach links (am rechten Rand): erst senkrecht, dann waagrecht, damit das Dreieck unter der Tangente liegt.
+     Beschriftet werden Breite und Höhe von links nach rechts gelesen: Δx = |d|, Δf = m · |d| */
+  const D=Math.abs(d),hy=d>0?fp:fq,vx=d>0?q:p;
+  o+=d>0?`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`
+    :`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(p).toFixed(1)},${Y(fq).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  o+=lab((X(p)+X(q))/2,Y(hy)+(m>=0?20:-10),`Δ${v} = ${sekN(D)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
+  const re=X(vx)<465;if(Math.abs(Y(fq)-Y(fp))>20)o+=lab(X(vx)+(re?10:-10),(Y(fp)+Y(fq))/2+5,`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`,re?'start':'end','#1e8449');
+  const py=Y(Math.max(y0,Math.min(y1,fp)));o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+lab(X(p)<100?X(p)+12:X(p)-12,py-12,`P(${sekN(p)} | ${sekN(fp)})`,X(p)<100?'start':'end','#d35400');
   return o}
 function sekSVG(g,vals,opt,c){if(g.sekante.modus==='tangente')return tanSVG(g,vals,opt,c);const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const a=+S.a,b=opt&&opt.b!=null?+opt.b:+S.b,fa=F(a),fb=F(b);let o='';
   const line=(m,col,dash,wd)=>{let xa=x0,xb=x1;if(m){const p=x0-(fa-y0)/m+a-x0,q=a+(y1-fa)/m;xa=Math.max(x0,Math.min(p,q));xb=Math.min(x1,Math.max(p,q))}if(!(xb>xa))return'';return`<line x1="${X(xa).toFixed(1)}" y1="${Y(fa+m*(xa-a)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fa+m*(xb-a)).toFixed(1)}" stroke="${col}" stroke-width="${wd}" ${dash?`stroke-dasharray="${dash}"`:''}/>`};
@@ -346,16 +378,19 @@ function sekSVG(g,vals,opt,c){if(g.sekante.modus==='tangente')return tanSVG(g,va
   if(isFinite(fb)){const bx=X(b),by=Y(Math.max(y0,Math.min(y1,fb)));o+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`;
     if(Math.abs(X(b)-X(a))>50||Math.abs(by-Y(fa))>40)o+=lab(bx+(b>a?-12:12),by-14,'B',b>a?'end':'start','#d35400')}
   return o}
-function graphBox(g,vals){if(!g)return'';if(!g.sekante)return graphSVG(g,vals);
+function graphBox(g,vals,x){if(!g)return'';if(!g.sekante)return graphSVG(g,vals)+(x||'');
   const id='s'+hash(JSON.stringify(g)+'|'+JSON.stringify(vals||{})).toString(36);ISEK[id]={g,vals:vals||{}};const S=g.sekante;const bn=S.bn||'b';
   return`<div class="isek" data-isek="${id}"><div class="isek-svg">${graphSVG(g,vals,{b:sekB(id),tan:ISEKT[id]})}</div>
   <div class="isek-ctl"><label>${esc(bn)} =<input type="text" data-isekb="${id}" inputmode="decimal" autocomplete="off" value="${esc(sekN(sekB(id)).replace('−','-'))}" aria-label="Wert für ${esc(bn)}"></label>${S.tangente?`<label class="small"><input type="checkbox" data-isekt="${id}" ${ISEKT[id]?'checked':''}> Tangente bei ${esc(S.var||'x')} = ${esc(sekN(S.a))} zeigen</label>`:''}<span class="small mut">${S.modus==='tangente'?`Zieh den orangen Punkt P entlang der Kurve oder tippe einen Wert für ${esc(bn)} ein.`:`Zieh den orangen Punkt B oder tippe einen Wert für ${esc(bn)} ein.`}</span></div>
-  <div class="isek-out" aria-live="polite">${sekOut(id)}</div></div>`}
+  <div class="isek-out" aria-live="polite">${sekOut(id)}</div>${x?`<div class="isek-x">${x}</div>`:''}</div>`}
 const sekB=id=>ISEKB[id]??+ISEK[id].g.sekante.b;
 const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
 function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
-  const m=tanM(F,p),fn=S.fn||'f',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=p+1<=(+g.xmax)?1:-1;
-  return`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = <b>${n(m)}${esc(er)}</b><br><span class="small mut">Steigungsdreieck: ${n(Math.abs(d))}${esc(ex)} nach ${d>0?'rechts':'links'}, ${n(Math.abs(m))}${esc(ey)} nach ${m*d>=0?'oben':'unten'}.</span>`}
+  const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
+  const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
+  /* selbst:true (Übung): Lumo zeichnet das Steigungsdreieck, die Lernenden lesen ab und rechnen selbst */
+  if(S.selbst)return`${kopf}<b>?</b><br><span class="small mut">Lies Δ${esc(v)} und Δ${esc(fn)} am grünen Steigungsdreieck ab und rechne selbst.</span>`;
+  const D=Math.abs(d);return`${kopf}${fr(esc(n(m*D)+ey),esc(n(D)+ex))} = <b>${n(m)}${esc(er)}</b><br><span class="small mut">Am grünen Steigungsdreieck: Δ${esc(v)} = ${n(D)}${esc(ex)}, Δ${esc(fn)} = ${n(m*D)}${esc(ey)}.</span>`}
 function sekOut(id){if(ISEK[id].g.sekante.modus==='tangente')return tanOut(id);const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals);const a=+S.a,b=sekB(id),fn=S.fn||'f',bn=S.bn||'b';
   const ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'',er=S.er?' '+S.er:'';const n=sekN,fr=(z,d)=>`<span class="frac"><span>${esc(z)}</span><span>${esc(d)}</span></span>`;
   if(Math.abs(b-a)<1e-12)return`<b>${esc(bn)} = ${n(a)} geht nicht:</b> ${fr(`${fn}(${n(a)}) − ${fn}(${n(a)})`,`${n(a)} − ${n(a)}`)} = ${fr('0','0')}. Durch 0 kann man nicht dividieren. Darum lässt man ${esc(bn)} nur immer näher an ${n(a)} heranrücken.`;
@@ -809,7 +844,7 @@ function taskBody(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I)+tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
@@ -1057,10 +1092,14 @@ function mcCheck(t,key,I,tol){
   if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
-    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=t.gen!=null?+t.gen:1e-9*Math.max(1,Math.abs(w));return Math.abs(nums[n]-w)<=g+1e-12?-1:n}).filter(n=>n>=0);
+    /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
+       fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
+    const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
+    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    return{ok:false,ans,code:'tb'+wrong[0],msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(t.fb?.[wrong[0]]?' '+tplRaw(t.fb[wrong[0]],I.vals,{}):'')}}
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>near(nums[w0],evc(tplRaw(String(e),I.vals,{}).replace(/−/g,'-'))));const tip=fe?fe[1]:t.fb?.[w0];
+    return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
     const wrong=sel.map((v,i)=>v===0?-1:i).filter(i=>i>=0);LKSEL[key+'|'+t.id]={sel,wrong};const ans=sel.join(',');
@@ -1090,11 +1129,14 @@ function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>'
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 function rich(s,graphs){graphs=graphs||[];const used=new Set();
+  /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
+  const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+      return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l);if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t?tab(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
-    if(ls.every(l=>/^\s*\|/.test(l))){const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
-      return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
-    return'<p>'+ls.map(richInline).join('<br>')+'</p>'}).join('');
+    if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
+    return blk(ls)}).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
 const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
@@ -1121,7 +1163,7 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -1137,7 +1179,7 @@ function renderPfad(){
   const i=Math.min(st.curS,n-1),s=pf.schritte[i];
   let main=`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
   if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
-  if(s.typ==='text'){main+=`<div class="task" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
+  if(s.typ==='text'){main+=`<div class="task rtx" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
   if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
     main+=`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
       return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&r.v?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
@@ -1222,7 +1264,7 @@ function docxQ(t,I,img,ind){
   if(t.typ==='teile'){b+=wp(tplRaw(t.text,I.vals,{}),{keep:1});if(t.graph)b+=img(graphSVG(t.graph,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));return b}
   b+=wp(tplRaw(t.text,I.vals,{}),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));
-  if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
+  if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':pT(tplRaw(c,I.vals,{})))),{ind});
   if(isOffen(t)){for(let k=0;k<(ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
