@@ -292,10 +292,10 @@ function graphSVG(g,vals,opt){
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
     if(!pts?.length)return;
-    if(k.stab){pts.forEach(q=>o+=`<line x1="${X(q[0]).toFixed(1)}" y1="${Y(Math.max(y0,0)).toFixed(1)}" x2="${X(q[0]).toFixed(1)}" y2="${Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)}" stroke="${COL[i%4]}" stroke-width="12"/>`);return}
-    o+=`<polyline fill="none" stroke="${COL[i%4]}" stroke-width="2.6" ${DASH[i%4]?`stroke-dasharray="${DASH[i%4]}"`:''} stroke-linejoin="round" points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)).join(' ')}"/>`;
-    if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${COL[i%4]}"/>`);
-    if(k.name){const q=pts[k.at??pts.length-1];const re=X(q[0])>W-70;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${COL[i%4]}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
+    if(k.stab){pts.forEach(q=>o+=`<line x1="${X(q[0]).toFixed(1)}" y1="${Y(Math.max(y0,0)).toFixed(1)}" x2="${X(q[0]).toFixed(1)}" y2="${Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)}" stroke="${(k.farbe||COL[i%4])}" stroke-width="12"/>`);return}
+    o+=`<polyline fill="none" stroke="${(k.farbe||COL[i%4])}" stroke-width="2.6" ${(k.strich??DASH[i%4])?`stroke-dasharray="${(k.strich??DASH[i%4])}"`:''} stroke-linejoin="round" points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)).join(' ')}"/>`;
+    if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${(k.farbe||COL[i%4])}"/>`);
+    if(k.name){const q=pts[k.at??pts.length-1];const re=X(q[0])>W-70;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${(k.farbe||COL[i%4])}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
   });
   (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o';if(m.punkt!==false)o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;
     const d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']}[pos]||[0,-10,'middle'];if(m.t)o+=`<text x="${(px+d[0]).toFixed(1)}" y="${(py+d[1]).toFixed(1)}" text-anchor="${d[2]}" font-size="14" font-weight="bold" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(m.t)}</text>`});
@@ -306,9 +306,21 @@ const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphBox(t.graph,I?.vals)}<
 /* patch11: Sekante zum Verschieben. graph.sekante = {a, b, kurve?, von?, bis?, schritt?, var?, fn?, bn?, ex?, ey?, er?, was?, tangente?}
    a fester Punkt, b Startwert des verschiebbaren Punkts B, kurve = Index der Funktionskurve (f), ex/ey/er = Einheiten von x, f und Steigung. */
 const ISEK={},ISEKB={},ISEKT={};let ISEKDRAG=null;
+const W0=536;/* rechter Rand der Zeichenfläche (W − R) */
 const sekF=(g,vals)=>{const k=(g.kurven||[])[g.sekante.kurve||0];return x=>{try{return ev(k.f,{...(vals||{}),x})}catch(e){return NaN}}};
 const sekN=v=>de(+(+v).toPrecision(9)).replace(/^-/,'−');
-function sekSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const a=+S.a,b=opt&&opt.b!=null?+opt.b:+S.b,fa=F(a),fb=F(b);let o='';
+const tanM=(F,p)=>{const h=1e-5;return Math.round((F(p+h)-F(p-h))/(2*h)*1e6)/1e6||0};
+function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const p=opt&&opt.b!=null?+opt.b:+S.b,fp=F(p);if(!isFinite(fp))return'';const m=tanM(F,p);let o='';
+  const lab=(x,y,t,anc,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" font-weight="bold" fill="${col||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`;
+  let xa=x0,xb=x1;if(m){const u=p+(y0-fp)/m,w=p+(y1-fp)/m;xa=Math.max(x0,Math.min(u,w));xb=Math.min(x1,Math.max(u,w))}
+  if(xb>xa)o+=`<line x1="${X(xa).toFixed(1)}" y1="${Y(fp+m*(xa-p)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fp+m*(xb-p)).toFixed(1)}" stroke="#7d3c98" stroke-width="3"/>`+(m>0?lab(X(xa)+10,Y(fp+m*(xa-p))-8,'Tangente','start','#7d3c98'):lab(X(xb)-10,Y(fp+m*(xb-p))-8,'Tangente','end','#7d3c98'));
+  const d=p+1<=x1?1:-1,q=p+d,fq=fp+m*d,v=S.var||'x',fn=S.fn||'f';
+  o+=`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
+  o+=lab((X(p)+X(q))/2,Y(fp)+(m>=0?20:-10),`Δ${v} = ${sekN(d)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
+  const re=d>0&&X(q)<W0-110;if(Math.abs(Y(fq)-Y(fp))>24)o+=lab(X(q)+(re?10:-10),(Y(fp)+Y(fq))/2+5,`Δ${fn} = ${sekN(m*d)}${S.ey?' '+S.ey:''}`,re?'start':'end','#1e8449');
+  const py=Y(Math.max(y0,Math.min(y1,fp)));o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+lab(X(p)-12,py-12,`P(${sekN(p)} | ${sekN(fp)})`,'end','#d35400');
+  return o}
+function sekSVG(g,vals,opt,c){if(g.sekante.modus==='tangente')return tanSVG(g,vals,opt,c);const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const a=+S.a,b=opt&&opt.b!=null?+opt.b:+S.b,fa=F(a),fb=F(b);let o='';
   const line=(m,col,dash,wd)=>{let xa=x0,xb=x1;if(m){const p=x0-(fa-y0)/m+a-x0,q=a+(y1-fa)/m;xa=Math.max(x0,Math.min(p,q));xb=Math.min(x1,Math.max(p,q))}if(!(xb>xa))return'';return`<line x1="${X(xa).toFixed(1)}" y1="${Y(fa+m*(xa-a)).toFixed(1)}" x2="${X(xb).toFixed(1)}" y2="${Y(fa+m*(xb-a)).toFixed(1)}" stroke="${col}" stroke-width="${wd}" ${dash?`stroke-dasharray="${dash}"`:''}/>`};
   const lab=(x,y,t,anc,col)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${anc}" font-size="14" font-weight="bold" fill="${col||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(t)}</text>`;
   const h=1e-5,mt=(F(a+h)-F(a-h))/(2*h);const snap=sekSnap(S,a,b);
@@ -319,7 +331,7 @@ function sekSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
     o+=`<polyline points="${X(a).toFixed(1)},${Y(fa).toFixed(1)} ${X(b).toFixed(1)},${Y(fa).toFixed(1)} ${X(b).toFixed(1)},${Y(fb).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
     const v=S.var||'x',fn=S.fn||'f';
     if(Math.abs(X(b)-X(a))>70)o+=lab((X(a)+X(b))/2,Y(fa)+(fb>=fa?20:-10),`Δ${v} = ${sekN(b-a)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
-    if(Math.abs(Y(fb)-Y(fa))>34)o+=lab(X(b)+(b>a?10:-10),(Y(fa)+Y(fb))/2+5,`Δ${fn} = ${sekN(fb-fa)}${S.ey?' '+S.ey:''}`,b>a?'start':'end','#1e8449')}
+    const re=b>a&&X(b)<W0-110;if(Math.abs(Y(fb)-Y(fa))>34)o+=lab(X(b)+(re?10:-10),(Y(fa)+Y(fb))/2+5,`Δ${fn} = ${sekN(fb-fa)}${S.ey?' '+S.ey:''}`,re?'start':'end','#1e8449')}
   o+=`<circle cx="${X(a).toFixed(1)}" cy="${Y(fa).toFixed(1)}" r="5" fill="#222"/>`+lab(X(a)-8,Y(fa)-10,`A(${sekN(a)} | ${sekN(fa)})`,'end');
   if(isFinite(fb)){const bx=X(b),by=Y(Math.max(y0,Math.min(y1,fb)));o+=`<circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`;
     if(Math.abs(X(b)-X(a))>50||Math.abs(by-Y(fa))>40)o+=lab(bx+(b>a?-12:12),by-14,'B',b>a?'end':'start','#d35400')}
@@ -327,11 +339,14 @@ function sekSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
 function graphBox(g,vals){if(!g)return'';if(!g.sekante)return graphSVG(g,vals);
   const id='s'+hash(JSON.stringify(g)+'|'+JSON.stringify(vals||{})).toString(36);ISEK[id]={g,vals:vals||{}};const S=g.sekante;const bn=S.bn||'b';
   return`<div class="isek" data-isek="${id}"><div class="isek-svg">${graphSVG(g,vals,{b:sekB(id),tan:ISEKT[id]})}</div>
-  <div class="isek-ctl"><label>${esc(bn)} =<input type="text" data-isekb="${id}" inputmode="decimal" autocomplete="off" value="${esc(sekN(sekB(id)).replace('−','-'))}" aria-label="Wert für ${esc(bn)}"></label>${S.tangente?`<label class="small"><input type="checkbox" data-isekt="${id}" ${ISEKT[id]?'checked':''}> Tangente bei ${esc(S.var||'x')} = ${esc(sekN(S.a))} zeigen</label>`:''}<span class="small mut">Zieh den orangen Punkt B oder tippe einen Wert für ${esc(bn)} ein.</span></div>
+  <div class="isek-ctl"><label>${esc(bn)} =<input type="text" data-isekb="${id}" inputmode="decimal" autocomplete="off" value="${esc(sekN(sekB(id)).replace('−','-'))}" aria-label="Wert für ${esc(bn)}"></label>${S.tangente?`<label class="small"><input type="checkbox" data-isekt="${id}" ${ISEKT[id]?'checked':''}> Tangente bei ${esc(S.var||'x')} = ${esc(sekN(S.a))} zeigen</label>`:''}<span class="small mut">${S.modus==='tangente'?`Zieh den orangen Punkt P entlang der Kurve oder tippe einen Wert für ${esc(bn)} ein.`:`Zieh den orangen Punkt B oder tippe einen Wert für ${esc(bn)} ein.`}</span></div>
   <div class="isek-out" aria-live="polite">${sekOut(id)}</div></div>`}
 const sekB=id=>ISEKB[id]??+ISEK[id].g.sekante.b;
 const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
-function sekOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals);const a=+S.a,b=sekB(id),fn=S.fn||'f',bn=S.bn||'b';
+function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
+  const m=tanM(F,p),fn=S.fn||'f',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=p+1<=(+g.xmax)?1:-1;
+  return`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = <b>${n(m)}${esc(er)}</b><br><span class="small mut">Steigungsdreieck: ${n(Math.abs(d))}${esc(ex)} nach ${d>0?'rechts':'links'}, ${n(Math.abs(m))}${esc(ey)} nach ${m*d>=0?'oben':'unten'}.</span>`}
+function sekOut(id){if(ISEK[id].g.sekante.modus==='tangente')return tanOut(id);const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals);const a=+S.a,b=sekB(id),fn=S.fn||'f',bn=S.bn||'b';
   const ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'',er=S.er?' '+S.er:'';const n=sekN,fr=(z,d)=>`<span class="frac"><span>${esc(z)}</span><span>${esc(d)}</span></span>`;
   if(Math.abs(b-a)<1e-12)return`<b>${esc(bn)} = ${n(a)} geht nicht:</b> ${fr(`${fn}(${n(a)}) − ${fn}(${n(a)})`,`${n(a)} − ${n(a)}`)} = ${fr('0','0')}. Durch 0 kann man nicht dividieren. Darum lässt man ${esc(bn)} nur immer näher an ${n(a)} heranrücken.`;
   const fa=F(a),fb=F(b);if(!isFinite(fb))return'Für diesen Wert ist die Funktion nicht definiert.';
