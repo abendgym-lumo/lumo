@@ -17,7 +17,11 @@
     var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Mathematik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,
+      /* Schulstufe: 1 = Mittelschule/Unterstufe (eigene Aufgaben), 2 = Oberstufe/Abendgymnasium (eingebaute Aufgabenbank) */
+      stufe:k.stufe==='Klasse'||(!k.stufe&&k.schulart&&k.schulart!=='abendgym')?'Klasse':'Modul',nr:+k.nr||+k.modul||1,
+      sek:k.sek!=null?(+k.sek===1?1:2):(k.schulart==='ms'?1:2),
+      stufen:k.stufen&&typeof k.stufen==='object'?Object.keys(k.stufen).reduce(function(o,n){if(Array.isArray(k.stufen[n]))o[n]=k.stufen[n].map(String);return o},{}):null}
   }).sort(function(a,b){return (a.archiviert-b.archiviert)||a.name.localeCompare(b.name,'de')});
   var q=new URLSearchParams(location.search);
   window.LUMO_KURS=q.get('kurs')||((window.LUMO_KL.find(function(k){return !k.archiviert})||window.LUMO_KL[0])||{}).id||'';
@@ -175,17 +179,21 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--mut:#5b6275;--pan:#f5f6fa;--pan2:#e7e9f2;--line:#dfe2ec;--acc:#2c3e7a;--band:#1d2b53;--gold:#ffd166}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff}
 header{background:linear-gradient(120deg,#1d2b53,#2c3e7a)}
-.hin{padding-top:14px}
-.lztop{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
-.lzback{display:inline-block;margin-top:14px;color:#c9d3f5;text-decoration:none;font-size:14px}.lzback:hover{color:#fff}
+.hin{padding-top:12px}
+.lztop{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:8px;font-size:14px}
+.lzback{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-size:15px;font-weight:600;margin-left:6px}
+.lzback:hover{background:rgba(255,255,255,.26)}
+.lzkopf{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:0 20px}
+.lztitel{padding-bottom:12px;min-width:0}
+@media(max-width:640px){#lzWho{display:none}.lzback{margin-left:0}}
 .lzbrand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.lzbrand svg{width:34px;height:34px}.lzbrand b{display:block;font-size:20px;line-height:1.1}.lzbrand small{display:block;opacity:.8;font-size:12px}
+.lzbrand svg{position:static;width:34px;height:34px;flex:none}.lzbrand b{display:block;font-size:20px;line-height:1.1}.lzbrand small{display:block;opacity:.8;font-size:12px}
 #lzWho{opacity:.85}
 #lzWahl select{width:auto;min-height:0;padding:5px 10px;font-size:14px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 #lzWahl option{color:#1f2430}
 .lzfach{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-header h1{font-size:clamp(26px,3.6vw,34px);margin:2px 0 4px}
-header .sub{margin:0 0 14px;font-size:15px}
+header h1{font-size:clamp(22px,2.8vw,28px);margin:0 0 2px;line-height:1.15}
+header .sub{margin:0;font-size:14px;opacity:.85}
 nav button[aria-current=true]{background:#fff}
 #store{background:rgba(255,255,255,.14)}
 button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
@@ -202,17 +210,19 @@ button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
 .kpi{font-size:40px;font-weight:700;margin:0;line-height:1.1}
 .lzlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .lzlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lzbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lzbtns button.sm{min-height:34px;padding:6px 12px;font-size:14px;border-radius:8px}
 
 </style>
 </head>
 <body>
 <header>
 <div class="hin">
-<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small id="lzSchule">Abendgymnasium Linz</small></span></a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>
-<a class="lzback" href="./">← Alle Kurse</a>
-<p class="lzfach" id="lzFach">Mathematik</p><h1 id="lzName">Mathematik</h1>
-<p class="sub" id="lzInfo"></p>
+<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small id="lzSchule">Abendgymnasium Linz</small></span></a><a class="lzback" href="./">← Alle Kurse</a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>
+<div class="lzkopf"><div class="lztitel"><p class="lzfach" id="lzFach">Mathematik</p><h1 id="lzName">Mathematik</h1>
+<p class="sub" id="lzInfo"></p></div>
 <nav id="nav"><button data-act="role" data-v="lehrer" id="nl">Lehrkraft</button><button data-act="role" data-v="schueler" id="ns">Schüler:in</button><button data-act="role" data-v="labor" id="nla" hidden>Labor</button><span id="store">Speicher wird verbunden …</span></nav>
+</div>
 </div>
 </header>
 <main id="app"><p class="mut">Lade …</p></main>
@@ -805,17 +815,18 @@ function paketEditor(){
    ${chosen.length?`<div class="tlist">${chosen.map((t,i)=>`<div class="titem"><span class="dot">${i+1}</span><span class="sp">${esc(t.ti)} <span class="small mut">· ${esc(t.th)}</span></span><button class="link" data-act="mvT" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="mvT" data-v="${i}" data-d="1" aria-label="nach unten" ${i<chosen.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pickT" data-v="${esc(t.id)}" aria-label="entfernen">✕</button></div>`).join('')}</div>`:'<p class="mut">Wähle rechts Aufgaben aus.</p>'}
    <div class="row" style="margin-top:16px"><button class="pri" data-act="saveP">Speichern</button><button data-act="cancelP">Abbrechen</button></div>
   </div>
-  <div><p class="mut small" style="margin-top:0">Aufgaben für ${esc(k?.name||'Modul '+mod)}. Jede Person bekommt eigene Zahlenwerte.</p>${allModBox()}${fkBar(list)}
-   ${flist.length?'':'<p class="mut small">Keine Aufgaben passen zu diesem Filter.</p>'}${pickThemen(k).map(th=>{const ts=flist.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}${t.eigen?' · eigene':''}</span>${katChips(t)}${pvBtn('p|'+t.id)}</label>${pvBox(t,'p|'+t.id)}`).join('')}</div>`}).join('')}
+  <div><p class="mut small" style="margin-top:0">Aufgaben für ${esc(k?.name||'Modul '+mod)}. Jede Person bekommt eigene Zahlenwerte.</p>${allModBox(k)}${fkBar(list)}
+   ${sekHint(k,list.length)||(flist.length?'':'<p class="mut small">Keine Aufgaben passen zu diesem Filter.</p>')}${pickThemen(k).map(th=>{const ts=flist.filter(t=>t.th===th);if(!ts.length)return'';return`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pickT" data-v="${esc(t.id)}" ${p.aufgaben.includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}${t.eigen?' · eigene':''}</span>${katChips(t)}${pvBtn('p|'+t.id)}</label>${pvBox(t,'p|'+t.id)}`).join('')}</div>`}).join('')}
   </div></div>`;
 }
 function bankView(){
-  const list0=allTasks().filter(t=>t.m===st.bm&&(!st.bth||t.th===st.bth)&&(st.bpool==='test'?isTestT(t):!isTestT(t)));const list=list0.filter(fkOk);
+  if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;const s1=curSek()===1;
+  const list0=allTasks().filter(t=>inBm(t)&&(!st.bth||t.th===st.bth)&&(st.bpool==='test'?isTestT(t):!isTestT(t)));const list=list0.filter(fkOk);
   const t=st.sel&&taskById(st.sel);
   return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenbank</h2><span class="sp"></span><button data-act="newT">Eigene Aufgabe</button><button class="pri" data-act="kiOpen">Mit KI erstellen</button></div>
-  <div class="row" style="margin-bottom:14px">${MODS.map(m=>`<button data-act="bm" data-v="${m}" class="${st.bm===m?'pri':''}">Modul ${m}</button>`).join('')}<span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
-  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${THEMEN[st.bm].map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="mut small">${list.length} Aufgaben</span></div>${fkBar(list0)}
-  <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span>${katChips(x)}</button>`).join('')||'<p class="mut">Keine Aufgaben.</p>'}</div>
+  <div class="row" style="margin-bottom:14px">${bmList().map(m=>`<button data-act="bm" data-v="${m}" class="${st.bm===m?'pri':''}">${bmL(m)}</button>`).join('')}<span style="width:14px"></span><button data-act="bpool" data-v="ueb" class="${st.bpool!=='test'?'pri':''}">Übungsaufgaben</button><button data-act="bpool" data-v="test" class="${st.bpool==='test'?'pri':''}">Testpool 🔒</button>
+  <select id="bth" aria-label="Thema" style="width:auto"><option value="">Alle Themen</option>${thOf(st.bm).map(x=>`<option ${x===st.bth?'selected':''}>${esc(x)}</option>`).join('')}</select><span class="mut small">${list.length} Aufgaben</span></div>${s1?`<label class="inl small" style="margin:-6px 0 12px"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>`:''}${fkBar(list0)}
+  <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span>${katChips(x)}</button>`).join('')||(s1?`<p class="mut">Noch keine Aufgaben für die ${esc(bmL(st.bm))}. Mit „Eigene Aufgabe“ legen Sie welche an.${st.oberst?'':' Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet.'}</p>`:'<p class="mut">Keine Aufgaben.</p>')}</div>
   <div>${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur bei den Schularbeiten.</p>':''}${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
 }
 function taskBody(t,I,key,locked,fb,showL){
@@ -862,8 +873,8 @@ function taskEditor(){
   if(t.typ==='teile')return`<h2>Mehrteilige Aufgabe</h2><div class="card"><p>Mehrteilige Aufgaben (Typ 2) lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
   <label>Titel<input id="tTi" value="${esc(t.ti)}"></label>
-  <div class="f3"><label>Modul<select id="tM">${MODS.map(m=>`<option value="${m}" ${t.m===m?'selected':''}>Modul ${m}</option>`).join('')}</select></label>
-  <label>Thema<select id="tTh">${THEMEN[t.m].map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
+  <div class="f3"><label>${tSek(t)===1?'Klasse':'Modul'}<select id="tM">${bmList(tSek(t)).map(m=>`<option value="${m}" ${t.m===m?'selected':''}>${bmL(m,tSek(t))}</option>`).join('')}</select></label>
+  <label>Thema<select id="tTh">${thOf(t.m,tSek(t)).map(x=>`<option ${x===t.th?'selected':''}>${esc(x)}</option>`).join('')}</select></label>
   <label>Art<select id="tTyp"><option value="calc" ${!isCh(t)?'selected':''}>Rechnung</option><option value="mc" ${t.typ==='mc'?'selected':''}>Auswahl (Multiple Choice)</option><option value="luecke" ${t.typ==='luecke'?'selected':''}>Lückentext</option><option value="zuord" ${t.typ==='zuord'?'selected':''}>Zuordnung</option><option value="offen" ${t.typ==='offen'?'selected':''}>Offene Frage (nur Test)</option></select></label></div>
   <label>Aufgabentext<textarea id="tText" placeholder="${t.typ==='luecke'?'Die Einheit der Kraft ist {{Newton|Joule|Watt}}.':'Ein Auto fährt mit {v} km/h …'}">${esc(t.text)}</textarea><span class="small mut">${t.typ==='luecke'?'Lücken in doppelten Klammern: {{richtig|falsch|falsch}}. Das erste Wort ist richtig, die Reihenfolge wird gemischt.':'Variablen in geschwungenen Klammern, z. B. {v}.'}</span></label>
   <label>Diagramm (optional)<textarea id="tGraph" class="mono" placeholder="x: t in s; 0 bis 10 Schritt 2&#10;y: v in m/s; 0 bis 20 Schritt 5&#10;Kurve A: 0 0; 4 20; 10 20&#10;Kurve B: f(x)=2*x">${esc(graphToText(t.graph))}</textarea><span class="small mut">Achsen „x:“ und „y:“, dann je Kurve Punkte oder eine Formel in x.</span></label>
@@ -1019,8 +1030,8 @@ const H={
   prevNew:()=>{st.prevSeed=uid();st.prevFb=null;render()},
   prevL:()=>{st.prevShow=!st.prevShow;render()},
   prevCheck:()=>{const t=st.editT?._ok||taskById(st.sel);if(!t||isOffen(t))return;const I=inst(t,st.prevSeed+t.id);st.prevFb=isCh(t)?mcCheck(t,'prev',I,0.02):check(t,I,$('#ans-prev')?.value,0.02);const keep=$('#ans-prev')?.value;render();if($('#ans-prev'))$('#ans-prev').value=keep||''},
-  newT:()=>{st.editT={id:'eig-'+uid(),neu:true,m:st.bm,th:THEMEN[st.bm][0],ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
-  copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;st.editT=t;st.editErr='';st.ltab='bank';render()},
+  newT:()=>{if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;st.editT={id:'eig-'+uid(),neu:true,...(curSek()===1?{sek:1}:{}),m:st.bm,th:st.bth||thOf(st.bm)[0]||'',ti:'',text:'',vars:{},f:'',u:'',err:[],hint:'',lsg:''};st.editErr='';render()},
+  copyT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;delete t._u;delete t._du;delete t._disp;t.id='eig-'+uid();t.neu=true;t.ti=t.ti+' (Kopie)';delete t.eigen;if(curSek()===1&&tSek(t)===2){t.sek=1;if(!bmList().includes(st.bm))st.bm=bmList()[0]||1;t.m=st.bm;if(!thOf(st.bm).includes(t.th))t.th=thOf(st.bm)[0]||t.th}st.editT=t;st.editErr='';st.ltab='bank';render()},
   editT:v=>{const t=JSON.parse(JSON.stringify(taskById(v)));delete t._p;st.editT=t;st.editErr='';render()},
   cancelT:()=>{st.editT=null;render()},
   testT:()=>{try{const o=readTaskForm();const t=validateTask(o);st.editT={...o,_ok:t};st.editErr='';st.prevFb=null}catch(e){st.editT={...st.editT};st.editErr=e.message}render()},
@@ -1656,7 +1667,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   ]
  }
 ];
-const pfVorlagen=()=>{const k=klasseById(defKl());return k?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
+const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
@@ -1694,7 +1705,7 @@ function pfadEditor(){
   <label>Titel<input id="pfTitel" value="${esc(pf.titel)}" placeholder="z. B. Freier Fall verstehen"></label>
   <div class="f3"><label>Kurs<select id="pfKlasse">${klOpts(pf.klasse)}</select></label></div>
   <label>Kurzbeschreibung<textarea id="pfBeschr" placeholder="Worum geht es, wie lange dauert es?">${esc(pf.beschr||'')}</textarea></label>
-  ${allModBox()}<h3>Schritte</h3>
+  ${allModBox(k)}${sekHint(k,bank.length)}<h3>Schritte</h3>
   ${pf.schritte.length?'':'<p class="mut">Füge unten Schritte hinzu. Bewährt hat sich: Video → Erklärung → Übung.</p>'}
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
@@ -1764,7 +1775,7 @@ function testEditor(){
    <div class="fkrow" style="margin-bottom:6px"><span class="small mut">Themen</span>${pickThemen(k).map(th=>`<button type="button" class="fk${ths.includes(th)?' on':''}" data-act="teTh" data-v="${esc(th)}" aria-pressed="${ths.includes(th)}">${esc(th)}</button>`).join('')}${ths.length?'<button type="button" class="link small" data-act="teTh" data-v="">alle</button>':''}</div>
    ${fkBar(bank)}<label class="inl"><input type="checkbox" id="teAll" ${st.teAll?'checked':''}> Auch Übungsaufgaben anzeigen (die kennen die Studierenden schon)</label>
    <div class="row" style="margin:10px 0 6px"><button data-act="teRand">Zufällig ergänzen</button><select id="teN" aria-label="Anzahl" style="width:auto">${[1,2,3,4,5,6,8,10].map(n=>`<option ${n===st.testN?'selected':''}>${n}</option>`).join('')}</select><span class="small mut">Aufgaben, gleichmäßig verteilt auf ${ths.length>1?'die '+ths.length+' gewählten Themen':ths.length?'das gewählte Thema':'alle Themen'}</span></div>
-   ${allModBox()}${bank.length?'':'<p class="small mut">Im Pool sind noch keine Aufgaben für diesen Kurs. Lege in der Aufgabenbank Aufgaben an oder verschiebe Aufgaben in den Testpool.</p>'}${(ths.length?ths:pickThemen(k)).map(th=>{const ts=bank.filter(t=>t.th===th&&fkOk(t));return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${katChips(t)}${pvBtn('t|'+t.id)}</label>${pvBox(t,'t|'+t.id)}`).join('')}</div>`:''}).join('')}</div>
+   ${allModBox(k)}${kSek(k)===1&&!bank.length?sekHint(k,0):bank.length?'':'<p class="small mut">Im Pool sind noch keine Aufgaben für diesen Kurs. Lege in der Aufgabenbank Aufgaben an oder verschiebe Aufgaben in den Testpool.</p>'}${(ths.length?ths:pickThemen(k)).map(th=>{const ts=bank.filter(t=>t.th===th&&fkOk(t));return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="tePick" data-v="${esc(t.id)}" ${x.aufg.some(a=>a.id===t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${katChips(t)}${pvBtn('t|'+t.id)}</label>${pvBox(t,'t|'+t.id)}`).join('')}</div>`:''}).join('')}</div>
   </div>
   <div><div class="row" style="margin-bottom:10px">${x.gruppen>1?GR.slice(0,x.gruppen).split('').map(c=>`<button data-act="teG" data-v="${c}" class="${c===g?'pri':''}">Gruppe ${c}</button>`).join(''):''}<span class="sp"></span><label class="inl" style="margin:0"><input type="checkbox" id="teL" ${st.testL?'checked':''}> Lösungen zeigen</label></div>
   ${tt.length?testPaper(x,g,st.testL):'<div class="empty">Hier erscheint die Vorschau der Schularbeit.</div>'}</div></div>`;
@@ -1946,7 +1957,7 @@ function diagnose(){
 function myLernstand(){
   const k=klasseById(st.stud.klasse);if(!k)return'';const TH=kursThemen(k.id);const ls=lernstand(st.sdoc,TH);
   return`<h3 style="margin:0 0 6px">Dein Lernstand</h3><p class="small mut" style="margin:0 0 12px">„Üben“ gibt dir neue Aufgaben mit eigenen Zahlen zu einem Kapitel, so oft du willst.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th];const has=uebTasks().some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${v?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${v?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v?.pct)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${v&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th];const has=kursUeb(k).some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${v?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${v?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v?.pct)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${v&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
 }
 
 /* ---------- Klassenbeitritt / QR ---------- */
@@ -1964,8 +1975,8 @@ function klassenView(){if(window.LUMO_SITZUNG)return lumoKurse();
 }
 
 Object.assign(H,{
-  foerder:v=>{const k=klasseById(st.diagK)||st.klassen[0];const ids=uebTasks().filter(t=>t.th===v).map(t=>t.id);st.editP={id:uid(),neu:true,titel:'Förderung: '+v,klasse:k.id,frist:'',tol:2,versuche:0,aufgaben:ids};st.ltab='pakete';render();window.scrollTo({top:0})},
-  ueben:v=>{const k=klasseById(st.stud.klasse);const pool=uebTasks().filter(t=>t.th===v);const solved=id=>Object.values(st.sdoc.pakete||{}).some(p=>p.tasks?.[id]?.ok)||Object.values(st.sdoc.pfade||{}).some(p=>p.tasks?.[id]?.ok);
+  foerder:v=>{const k=klasseById(st.diagK)||st.klassen[0];const ids=kursUeb(k).filter(t=>t.th===v).map(t=>t.id);st.editP={id:uid(),neu:true,titel:'Förderung: '+v,klasse:k.id,frist:'',tol:2,versuche:0,aufgaben:ids};st.ltab='pakete';render();window.scrollTo({top:0})},
+  ueben:v=>{const k=klasseById(st.stud.klasse);const pool=kursUeb(k).filter(t=>t.th===v);const solved=id=>Object.values(st.sdoc.pakete||{}).some(p=>p.tasks?.[id]?.ok)||Object.values(st.sdoc.pfade||{}).some(p=>p.tasks?.[id]?.ok);
     const pick=[...shuffle(pool.filter(t=>!solved(t.id)),Math.random),...shuffle(pool.filter(t=>solved(t.id)),Math.random)].slice(0,4).map(t=>t.id);
     const id='ueben-'+uid();st.virt={id,titel:'Üben: '+v,klasse:k.id,schritte:[{typ:'aufgaben',titel:'Übung '+v,aufgaben:pick}]};const r=pfRec(id);r.aufg=pick;r.titel=st.virt.titel;st.curPf=id;st.curS=0;st.pfFb={};saveStudent();render()},
   testMode:async()=>{const k=st.klassen[0];if(!k)return;await openStudent('Testschüler:in',k.id,true);st.role='schueler';st.curP=null;st.curPf=null;render()},
@@ -1982,7 +1993,8 @@ addEventListener('hashchange',()=>{const m=location.hash.match(/^#beitritt-([A-Z
 function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.pakete=st.pakete.filter(p=>p.klasse===k);st.pfade=st.pfade.filter(p=>p.klasse===k);st.tests=st.tests.filter(x=>x.klasse===k);st.diagK=k}
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
-  const li=(t,s,act,v)=>`<li><span><b>${esc(t)}</b><br><span class="small mut">${s}</span></span><button class="link" data-act="${act}" data-v="${esc(v)}">Öffnen</button></li>`;
+  /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
+  const li=(t,s,act,v,test,was)=>`<li><span><b>${esc(t)}</b><br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}</span></li>`;
   return`<div class="two"><div class="card"><h3>Schnellaktionen</h3><div class="qa">
    <button data-act="qa" data-v="pakete"><b>Aufgabenpaket erstellen</b><span>Aufgaben aus der Bank zusammenstellen, z. B. als Hausübung.</span></button>
    <button data-act="qa" data-v="pfade"><b>Lernpfad erstellen</b><span>Video, Erklärung und Übung, Schritt für Schritt.</span></button>
@@ -1991,24 +2003,40 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <button data-act="role" data-v="schueler"><b>Als Studierende:r ansehen</b><span>So sieht der Kurs für Studierende aus (Testmodus).</span></button>
   </div></div>
   <div style="display:grid;gap:14px"><div class="card"><div class="row"><h3 style="margin:0">Studierende</h3><span class="sp"></span><a href="./#kurs=${esc(k.id)}" class="small">Verwalten →</a></div><p class="kpi">${n}</p><p class="small mut" style="margin:0">${n===1?'Person ist':'Personen sind'} im Kurs.</p></div>
-   <div class="card"><h3>Aufgabenpakete</h3>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
-   <div class="card"><h3>Lernpfade</h3>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
-   <div class="card"><h3>Schularbeiten</h3>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Schularbeiten.</p>'}</div></div></div>`}
+   <div class="card"><h3>Aufgabenpakete</h3>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
+   <div class="card"><h3>Lernpfade</h3>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
+   <div class="card"><h3>Schularbeiten</h3>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id,'','Test')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Schularbeiten.</p>'}</div></div></div>`}
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Mathe-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Mathe-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */
 const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALLTH=[...new Set(MODS.flatMap(m=>THEMEN[m]))];
-const klThemen=k=>k?.themen?.length?k.themen.filter(th=>ALLTH.includes(th)):THEMEN[k?.modul||1];
-const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...ALLTH.filter(th=>!b.includes(th))]:b};
-const inKurs=(t,k)=>st.allMod||klThemen(k).includes(t.th);
+/* Schulstufe: 1 = Mittelschule und AHS-Unterstufe, 2 = Oberstufe und Abendgymnasium. Die eingebauten Aufgaben gehören zur Stufe 2. */
+const kSek=k=>k?.sek===1?1:2;const tSek=t=>t?.sek===1?1:2;
+const sekOk=(t,k)=>tSek(t)===kSek(k)||(kSek(k)===1&&st.oberst);
+const stufenTh=k=>kSek(k)===1&&k.stufen?[...new Set(Object.values(k.stufen).flat())]:ALLTH;
+const klThemen=k=>k?.themen?.length?(kSek(k)===1?k.themen.slice():k.themen.filter(th=>ALLTH.includes(th))):(THEMEN[k?.modul||1]||[]);
+const pickThemen=k=>{const b=klThemen(k);return st.allMod?[...b,...stufenTh(k).filter(th=>!b.includes(th))]:b};
+const inKurs=(t,k)=>sekOk(t,k)&&pickThemen(k).includes(t.th);
+/* Aufgaben, die Studierende eines Kurses selbst üben: passende Schulstufe oder im Kurs verwendet */
+const kursIds=k=>{const ids=new Set();st.pakete.filter(p=>p.klasse===k?.id).forEach(p=>p.aufgaben.forEach(i=>ids.add(i)));st.pfade.filter(p=>p.klasse===k?.id).forEach(p=>p.schritte.forEach(x=>(x.aufgaben||[]).forEach(i=>ids.add(i))));return ids};
+const kursUeb=k=>{const ids=kursIds(k),x=kSek(k);return uebTasks().filter(t=>tSek(t)===x||ids.has(t.id))};
+/* Aufgabenbank: Module (Abendgymnasium, Oberstufe) oder Klassen (Sek I) des aktuellen Kurses */
+const curK=()=>klasseById(st.lumoKurs);const curSek=()=>kSek(curK());
+const planSek=x=>{if(x!==1)return THEMEN;const a=curK();if(a&&kSek(a)===1&&a.stufen)return a.stufen;const b=st.klassen.find(k=>kSek(k)===1&&k.stufen);return b?b.stufen:{}};
+const bmList=(x=curSek())=>{const p=planSek(x);return Object.keys(p).map(Number).filter(m=>p[m]?.length)};
+const thOf=(m,x=curSek())=>planSek(x)[m]||[];
+const bmL=(m,x=curSek())=>x===1?m+'. Klasse':'Modul '+m;
+const inBm=t=>{if(curSek()===1)return tSek(t)===1?t.m===st.bm:!!st.oberst&&thOf(st.bm).includes(t.th);return tSek(t)===2&&t.m===st.bm};
 const defKl=()=>(klasseById(st.lumoKurs)||st.klassen.find(k=>!k.archiviert)||st.klassen[0])?.id;
-const allModBox=()=>`<label class="inl small" style="margin:0 0 8px"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen Modulen zeigen</label>`;
+const allModBox=k=>{k=k||curK();const kl=k?.stufe==='Klasse';return`<div class="row" style="gap:4px 18px;margin:0 0 8px"><label class="inl small" style="margin:0"><input type="checkbox" id="allMod" ${st.allMod?'checked':''}> Aufgaben aus allen ${kl?'Klassen':'Modulen'} zeigen</label>${kSek(k)===1?`<label class="inl small" style="margin:0"><input type="checkbox" id="oberst" ${st.oberst?'checked':''}> Auch Aufgaben der Oberstufe zeigen</label>`:''}</div>`};
+const sekHint=(k,n)=>kSek(k)===1&&!n?`<p class="small mut">${st.oberst?'Auch in der Oberstufe gibt es zu diesen Themen keine Aufgaben.':'Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet. Legen Sie in der Aufgabenbank eigene Aufgaben für Ihre Klassen an oder blenden Sie die Oberstufen-Aufgaben ein.'}</p>`:'';
 function kursThemen(kid){
   const k=klasseById(kid);const base=klThemen(k);const extra=new Set();
   const addId=id=>{const t=taskById(id);if(t&&!base.includes(t.th))extra.add(t.th)};
   st.pakete.filter(p=>p.klasse===kid).forEach(p=>p.aufgaben.forEach(addId));
   st.pfade.filter(p=>p.klasse===kid).forEach(p=>p.schritte.forEach(s=>(s.aufgaben||[]).forEach(addId)));
-  return[...base,...ALLTH.filter(th=>extra.has(th)&&!base.includes(th))];
+  const all=[...base,...ALLTH.filter(th=>extra.has(th)&&!base.includes(th)),...[...extra].filter(th=>!base.includes(th)&&!ALLTH.includes(th))];
+  if(kSek(k)!==1)return all;const pool=kursUeb(k);return all.filter(th=>pool.some(t=>t.th===th));
 }
 
 /* ---------- KI-Aufgaben ---------- */
@@ -2148,7 +2176,7 @@ async function kiGenerate(){
 }
 function syncKi(){const k=st.ki;if(!k||!$('#kiStich'))return;k.m=+$('#kiM').value;k.th=$('#kiTh').value;k.stich=$('#kiStich').value;k.n=+$('#kiN').value;k.art=$('#kiArt').value;k.schw=$('#kiSchw').value;k.test=$('#kiTest')?.checked||false}
 Object.assign(H,{
-  kiOpen:()=>{st.kiShow=true;st.ki=st.ki||{m:st.bm,th:st.bth||THEMEN[st.bm][0],stich:'',n:2,art:'mix',schw:'mittel',files:[],props:[],busy:false,err:''};st.ki.err='';render()},
+  kiOpen:()=>{st.kiShow=true;const km=THEMEN[st.bm]&&curSek()===2?st.bm:MODS[0];st.ki=st.ki||{m:km,th:km===st.bm&&st.bth?st.bth:THEMEN[km][0],stich:'',n:2,art:'mix',schw:'mittel',files:[],props:[],busy:false,err:''};st.ki.err='';render()},
   kiClose:()=>{syncKi();st.ki.open=false;st.kiShow=false;render()},
   kiGen:()=>{syncKi();kiGenerate()},
   kpOpen:()=>{const kl=st.klassen[0];st.kiPf=st.kiPf||{kl:kl?.id,m:kl?.modul||1,th:THEMEN[kl?.modul||1][0],stich:'',len:'mittel',neu:2,video:true,files:[],busy:false,err:''};st.kiPf.open=true;st.kiPf.err='';render()},
@@ -2173,6 +2201,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='pKlasse'){syncP();render()}
   if(id==='pfKlasse'){syncPf();render()}
   if(id==='allMod'){syncP();syncPf();syncTest();st.allMod=e.target.checked;render()}
+  if(id==='oberst'){syncP();syncPf();syncTest();st.oberst=e.target.checked;render()}
   if(id==='kiM'){syncKi();st.ki.th=THEMEN[st.ki.m][0];render()}
   if(id==='kiFiles'){syncKi();st.ki.files=[...e.target.files];render()}
   if(id==='diagK'){st.diagK=e.target.value;render()}
@@ -2182,7 +2211,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='kpFiles'){syncKiPf();st.kiPf.files=[...e.target.files];render()}
   if(id==='teKlasse'||id==='teGruppen'){syncTest();render()}
   if(id==='teL'){st.testL=e.target.checked;syncTest();render()}
-  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=THEMEN[o.m][0];st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen',zuord:'zuord'})[$('#tTyp').value];st.editT=o}render()}
+  if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=thOf(o.m,tSek(o))[0]||'';st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen',zuord:'zuord'})[$('#tTyp').value];st.editT=o}render()}
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
@@ -2203,7 +2232,7 @@ async function start(){
   st.role=S.canTeach?'lehrer':'schueler';
   const jm=location.hash.match(/^#beitritt-([A-Za-z0-9-]+)$/);if(jm){st.joinCode=jm[1].toUpperCase();st.role='schueler';}
   try{S.canTeach?await loadTeacher():await loadPublic()}catch(e){toast('Daten konnten nicht geladen werden.');st.klassen=DEF_KL}
-  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}
+  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';{const k0=klasseById(kc);if(k0)st.bm=kSek(k0)===1?k0.nr:(+k0.modul||1)}if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}
   if(false){try{const l=JSON.parse(LS.getItem('mathe:login')||'null');const jk=st.joinCode&&st.klassen.find(x=>x.code.toUpperCase()===st.joinCode);if(l&&klasseById(l.klasse)&&(!jk||jk.id===l.klasse))await openStudent(l.name,l.klasse)}catch(e){}}
   render();
 }

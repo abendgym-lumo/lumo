@@ -32,17 +32,21 @@ LUMO_CSS = """
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--mut:#5b6275;--pan:#f5f6fa;--pan2:#e7e9f2;--line:#dfe2ec;--acc:#2c3e7a;--band:#1d2b53;--gold:#ffd166}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff}
 header{background:linear-gradient(120deg,#1d2b53,#2c3e7a)}
-.hin{padding-top:14px}
-.lztop{display:flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px}
-.lzback{display:inline-block;margin-top:14px;color:#c9d3f5;text-decoration:none;font-size:14px}.lzback:hover{color:#fff}
+.hin{padding-top:12px}
+.lztop{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-bottom:8px;font-size:14px}
+.lzback{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;padding:7px 16px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;text-decoration:none;font-size:15px;font-weight:600;margin-left:6px}
+.lzback:hover{background:rgba(255,255,255,.26)}
+.lzkopf{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:0 20px}
+.lztitel{padding-bottom:12px;min-width:0}
+@media(max-width:640px){#lzWho{display:none}.lzback{margin-left:0}}
 .lzbrand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
-.lzbrand svg{width:34px;height:34px}.lzbrand b{display:block;font-size:20px;line-height:1.1}.lzbrand small{display:block;opacity:.8;font-size:12px}
+.lzbrand svg{position:static;width:34px;height:34px;flex:none}.lzbrand b{display:block;font-size:20px;line-height:1.1}.lzbrand small{display:block;opacity:.8;font-size:12px}
 #lzWho{opacity:.85}
 #lzWahl select{width:auto;min-height:0;padding:5px 10px;font-size:14px;background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
 #lzWahl option{color:#1f2430}
 .lzfach{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
-header h1{font-size:clamp(26px,3.6vw,34px);margin:2px 0 4px}
-header .sub{margin:0 0 14px;font-size:15px}
+header h1{font-size:clamp(22px,2.8vw,28px);margin:0 0 2px;line-height:1.15}
+header .sub{margin:0;font-size:14px;opacity:.85}
 nav button[aria-current=true]{background:#fff}
 #store{background:rgba(255,255,255,.14)}
 button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
@@ -59,13 +63,16 @@ button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
 .kpi{font-size:40px;font-weight:700;margin:0;line-height:1.1}
 .lzlist{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .lzlist li{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.lzbtns{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.lzbtns button.sm{min-height:34px;padding:6px 12px;font-size:14px;border-radius:8px}
 """
 
 # Kopf im Lumo-Design: Marke (zurück zu Lumo), Kursname, Kurswechsel; kein Wurfbild
 out = re.sub(r'<header>\n<svg viewBox="0 0 560 220".*?</svg>\n', '<header>\n', out, count=1, flags=re.S)
 out = re.sub(r'<div class="hin">\n<h1>Physik üben</h1>\n<p class="sub">[^<]*</p>',
-  '<div class="hin">\n<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small id="lzSchule">Abendgymnasium Linz</small></span></a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>\n<a class="lzback" href="./">← Alle Kurse</a>\n<p class="lzfach" id="lzFach">Physik</p><h1 id="lzName">Physik</h1>\n<p class="sub" id="lzInfo"></p>', out, count=1)
+  '<div class="hin">\n<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small id="lzSchule">Abendgymnasium Linz</small></span></a><a class="lzback" href="./">← Alle Kurse</a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>\n<div class="lzkopf"><div class="lztitel"><p class="lzfach" id="lzFach">Physik</p><h1 id="lzName">Physik</h1>\n<p class="sub" id="lzInfo"></p></div>', out, count=1)
 if 'id="lzName"' not in out: sys.exit("Kopf nicht ersetzt")
+rep('</nav>\n</div>\n</header>', '</nav>\n</div>\n</div>\n</header>')
 rep("</style>", LUMO_CSS + "\n</style>")
 
 # Lumo-Brücke: Sitzung aus Lumo lesen, Download-Ersatz, keine KI im Browser
@@ -82,7 +89,11 @@ bridge = r'''<script>
     var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Physik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert,
+      /* Schulstufe: 1 = Mittelschule/Unterstufe (eigene Aufgaben), 2 = Oberstufe/Abendgymnasium (eingebaute Aufgabenbank) */
+      stufe:k.stufe==='Klasse'||(!k.stufe&&k.schulart&&k.schulart!=='abendgym')?'Klasse':'Modul',nr:+k.nr||+k.modul||1,
+      sek:k.sek!=null?(+k.sek===1?1:2):(k.schulart==='ms'?1:2),
+      stufen:k.stufen&&typeof k.stufen==='object'?Object.keys(k.stufen).reduce(function(o,n){if(Array.isArray(k.stufen[n]))o[n]=k.stufen[n].map(String);return o},{}):null}
   }).sort(function(a,b){return (a.archiviert-b.archiviert)||a.name.localeCompare(b.name,'de')});
   var q=new URLSearchParams(location.search);
   window.LUMO_KURS=q.get('kurs')||((window.LUMO_KL.find(function(k){return !k.archiviert})||window.LUMO_KL[0])||{}).id||'';
@@ -149,7 +160,8 @@ rep("/* ---------- Kurszuordnung ---------- */", """/* ---------- Kurse in Lumo 
 function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.pakete=st.pakete.filter(p=>p.klasse===k);st.pfade=st.pfade.filter(p=>p.klasse===k);st.tests=st.tests.filter(x=>x.klasse===k);st.diagK=k}
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
-  const li=(t,s,act,v)=>`<li><span><b>${esc(t)}</b><br><span class="small mut">${s}</span></span><button class="link" data-act="${act}" data-v="${esc(v)}">Öffnen</button></li>`;
+  /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
+  const li=(t,s,act,v,test,was)=>`<li><span><b>${esc(t)}</b><br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}</span></li>`;
   return`<div class="two"><div class="card"><h3>Schnellaktionen</h3><div class="qa">
    <button data-act="qa" data-v="pakete"><b>Aufgabenpaket erstellen</b><span>Aufgaben aus der Bank zusammenstellen, z. B. als Hausübung.</span></button>
    <button data-act="qa" data-v="pfade"><b>Lernpfad erstellen</b><span>Video, Erklärung und Übung, Schritt für Schritt.</span></button>
@@ -158,9 +170,9 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <button data-act="role" data-v="schueler"><b>Als Studierende:r ansehen</b><span>So sieht der Kurs für Studierende aus (Testmodus).</span></button>
   </div></div>
   <div style="display:grid;gap:14px"><div class="card"><div class="row"><h3 style="margin:0">Studierende</h3><span class="sp"></span><a href="./#kurs=${esc(k.id)}" class="small">Verwalten →</a></div><p class="kpi">${n}</p><p class="small mut" style="margin:0">${n===1?'Person ist':'Personen sind'} im Kurs.</p></div>
-   <div class="card"><h3>Aufgabenpakete</h3>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
-   <div class="card"><h3>Lernpfade</h3>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
-   <div class="card"><h3>Tests</h3>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Tests.</p>'}</div></div></div>`}
+   <div class="card"><h3>Aufgabenpakete</h3>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
+   <div class="card"><h3>Lernpfade</h3>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
+   <div class="card"><h3>Tests</h3>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id,'','Test')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Tests.</p>'}</div></div></div>`}
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */""")
@@ -171,7 +183,7 @@ rep("  if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();",
 rep("  st.role=S.canTeach?'lehrer':'schueler';",
     "  const LZ=window.LUMO_SITZUNG;S.canTeach=!!LZ.lehrkraft;S.lumoKey='lumo-'+LZ.email.toLowerCase().replace(/[^a-z0-9]+/g,'-');\n  st.role=S.canTeach?'lehrer':'schueler';")
 rep("  if(!S.canTeach){try{const l=JSON.parse(LS.getItem('phys:login')||'null');",
-    "  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}\n  if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');")
+    "  {const q=new URLSearchParams(location.search),kc=window.LUMO_KURS||'';st.lumoKurs=kc;st.ltab=q.get('tab')||'start';{const k0=klasseById(kc);if(k0)st.bm=kSek(k0)===1?k0.nr:(+k0.modul||1)}if(klasseById(kc))st.diagK=kc;if(!S.canTeach||q.get('ansicht')==='studierende'){const kk=klasseById(kc)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk){st.role='schueler';await openStudent(LZ.name||LZ.email,kk.id,S.canTeach)}}}\n  if(false){try{const l=JSON.parse(LS.getItem('phys:login')||'null');")
 # Schlüssel pro Schulkonto statt pro Name
 rep("const key=S.mode==='db'&&S.uid?S.uid:'lokal-'",
     "const key=test?'test-'+klasse:S.lumoKey?S.lumoKey+'-'+klasse:S.mode==='db'&&S.uid?S.uid:'lokal-'")

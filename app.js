@@ -81,7 +81,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612210400";   // Version gegen den Seiten-Cache
+  var WV = "202612210500";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -377,9 +377,19 @@
 
   // Sitzung für die Fach-Werkzeuge (z. B. physik.html) ablegen
   // modul = Modul der Aufgabenbank; label, l (Mehrzahl) und e (Einzahl) für Anzeige und Begriffe in den Werkzeugen
+  // sek = Schulstufe (1 = Mittelschule und AHS-Unterstufe, 2 = Oberstufe und Abendgymnasium),
+  // stufen = Klassen bzw. Module derselben Schulstufe mit ihren Themen (für „Aufgaben aus allen Klassen“)
+  function kursSek(k) { var sa = kursSa(k); return istKlasse(sa) && +k.modul <= 4 ? 1 : 2; }
+  function kursStufen(k) {
+    var sa = kursSa(k), p = plan(k.fach, sa), sek = kursSek(k), o = {};
+    if (!istKlasse(sa)) return p;
+    Object.keys(p).forEach(function (n) { if ((+n <= 4 ? 1 : 2) === sek) o[n] = p[n]; });
+    return o;
+  }
   function kursKurz(k) {
-    var b = B(kursSa(k));
-    return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: kursSa(k), l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert };
+    var sa = kursSa(k), b = B(sa);
+    return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: sa, l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert,
+      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k) };
   }
   function sitzungSchreiben(alsLehrkraft) {
     if (!konto) return;
@@ -539,18 +549,20 @@
     kopf("Lehrkraft");
     sitzungSchreiben(true);
     var alle = eigeneKursZeilen().map(function (z) { return z.inhalt; }).sort(nachName);
+    // Das ganze Kurskästchen ist ein Link in den Kurs
     function zeile(k) {
       var n = beitritte(k.id).length;
-      return h("li", null,
-        h("div", null, h("b", { text: k.name }), h("div", { class: "muted small", text: kursInfo(k) + " · " + n + (n === 1 ? " Person" : " Personen") })),
-        h("a", { class: "btn sec", href: kursEinstieg(k), text: "Öffnen →" }));
+      return h("li", { class: "klick" },
+        h("a", { class: "kurslink", href: kursEinstieg(k) },
+          h("span", null, h("b", { text: k.name }), h("span", { class: "muted small", text: kursInfo(k) + " · " + n + (n === 1 ? " Person" : " Personen") })),
+          h("span", { class: "pfeil", "aria-hidden": "true", text: "›" })));
     }
     var karten = meineFaecher().map(function (f) {
       var ks = alle.filter(function (k) { return k.fach === f; });
       var aktiv = ks.filter(function (k) { return !k.archiviert; }), archiv = ks.filter(function (k) { return k.archiviert; });
       var w = F[f].werkzeuge;
       return h("div", { class: "card" },
-        h("div", { class: "row kopfzeile" }, h("h2", { text: f }), h("a", { class: "btn", href: "#neu=" + encodeURIComponent(f), text: "+ Kurs anlegen" })),
+        h("div", { class: "row kopfzeile" }, h("h2", { text: f }), h("a", { class: "btn", href: "#neu=" + encodeURIComponent(f), text: "+ Neuen Kurs anlegen" })),
         aktiv.length ? h("ul", { class: "kurse" }, ...aktiv.map(zeile)) : h("p", { class: "muted", text: "Noch kein aktueller Kurs. Legen Sie z. B. „" + kursName(f, modulNummern(f)[0] || 1, istKlasse() ? "A" : "", zeitraumListe()[0], meineSchulart()) + "“ an." }),
         archiv.length ? h("details", { class: "archiv" }, h("summary", { text: "Archiv (" + archiv.length + ")" }), h("ul", { class: "kurse" }, ...archiv.map(zeile))) : null,
         w ? null : h("p", { class: "muted small", style: "margin:14px 0 0", text: F[f].beschreibung }));
@@ -693,9 +705,10 @@
     return h("div", { class: "kurskopf" },
       h("div", { class: "band" },
         h("a", { class: "zurueck", href: "#", text: "← Alle Kurse" }),
-        h("div", { class: "fach", text: k.fach }),
-        h("h1", null, k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
-        h("p", { class: "info", text: kursInfo(k) + " · Kurscode " + k.id })),
+        h("div", { class: "titel" },
+          h("div", { class: "fach", text: k.fach }),
+          h("h1", null, k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
+          h("p", { class: "info", text: kursInfo(k) + " · Kurscode " + k.id }))),
       h("nav", { class: "lztabs", "aria-label": "Bereiche des Kurses" }, ...reiter));
   }
 
