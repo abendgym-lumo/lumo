@@ -710,6 +710,7 @@ function auswertung(){
 
 /* ---------- Schüleransicht ---------- */
 function renderStudent(){
+  if(!st.stud&&window.LUMO_SITZUNG)return`<div class="empty">${S.canTeach?'Legen Sie zuerst in Lumo einen Physik-Kurs an, dann sehen Sie hier die Ansicht der Studierenden.':'Sie sind noch in keinem Physik-Kurs.'} <a href="./">Zurück zu Lumo</a></div>`;
   if(!st.stud)return`<div class="two"><div class="card"><h2>Anmelden</h2><p class="mut" style="margin-top:0">Deine Lehrkraft hat dir einen Klassencode gegeben.</p>
    <label>Dein Name oder Kürzel<input id="sName" autocomplete="nickname" value="${esc(LS.getItem('phys:lastName')||'')}"></label>
    <label>Klassencode<input id="sCode" autocomplete="off" value="${esc(st.joinCode||'')}" placeholder="z. B. PH1-ABEND" style="text-transform:uppercase"></label>
@@ -780,7 +781,7 @@ async function openStudent(name,klasse,test){
   LS.setItem('phys:lastName',name);LS.setItem('phys:login',JSON.stringify({name,klasse}));
 }
 const H={
-  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}}else{try{await loadTeacher()}catch(e){}}render()},
+  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
   ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
   newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
   editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},

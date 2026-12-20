@@ -53,6 +53,12 @@ rep("<style>", bridge + "<style>")
 # Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
 rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
 rep("Für deine Klasse gibt es noch keine Aufgabenpakete.", "Für diesen Kurs gibt es noch keine Aufgabenpakete.")
+# Kein Namen-und-Code-Formular: Wer in Lumo angemeldet ist, ist schon eingeschrieben
+rep("  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}}else",
+    "  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else")
+rep("  if(!st.stud)return`<div class=\"two\"><div class=\"card\"><h2>Anmelden</h2>",
+    "  if(!st.stud&&window.LUMO_SITZUNG)return`<div class=\"empty\">${S.canTeach?'Legen Sie zuerst in Lumo einen Physik-Kurs an, dann sehen Sie hier die Ansicht der Studierenden.':'Sie sind noch in keinem Physik-Kurs.'} <a href=\"./\">Zurück zu Lumo</a></div>`;\n  if(!st.stud)return`<div class=\"two\"><div class=\"card\"><h2>Anmelden</h2>")
+
 # Klassen kommen aus Lumo
 rep("st.klassen=kl?.list||DEF_KL;", "st.klassen=window.LUMO_KL||kl?.list||DEF_KL;", 0)
 rep("['klassen','Klassen']", "['klassen','Kurse']")
