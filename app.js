@@ -81,7 +81,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612210130";   // Version gegen den Seiten-Cache
+  var WV = "202612210200";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -808,8 +808,21 @@
     route().then(function () { window.scrollTo(0, 0); });
   });
 
+  // Neuere Version online? Dann einmal neu laden. GitHub Pages lässt Seiten bis zu 10 Minuten im Browser-Zwischenspeicher,
+  // version.json wird dagegen immer frisch geholt. Beim Veröffentlichen v hier (WV), in index.html und in version.json erhöhen.
+  function versionPruefen() {
+    fetch("version.json?x=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !j.v || String(j.v) <= WV) return;
+      var k = "lumo.neuGeladen." + j.v;
+      if (sessionStorage.getItem(k)) return;
+      sessionStorage.setItem(k, "1");
+      location.replace(APP_URL + "?v=" + encodeURIComponent(j.v) + location.hash);
+    }).catch(function () {});
+  }
+
   // ---------- Start ----------
   (async function () {
+    versionPruefen();
     try {
       await pca.initialize();
       var res = await pca.handleRedirectPromise();

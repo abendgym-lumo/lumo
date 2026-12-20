@@ -11,6 +11,10 @@
   if(!s||!s.email||(Date.now()-(s.ts||0))>12*3600*1000){location.replace('./');return}
   window.LUMO_SITZUNG=s;
   /* Physik-Kurse aus Lumo werden zu den Klassen der Physik-Werkzeuge (Kurs-ID = Klassen-ID) */
+  /* Neuere Version online? Dann einmal mit neuer ?v= laden (umgeht den Browser-Zwischenspeicher) */
+  try{var qv=new URLSearchParams(location.search).get('v')||'';fetch('version.json?x='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+    if(!j||!j.v||String(j.v)<=qv)return;var k='lumo.neuGeladen.w.'+j.v;if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1');
+    var u=new URL(location.href);u.searchParams.set('v',j.v);location.replace(u.href)}).catch(function(){})}catch(e){}
   window.LZFACH='Physik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
     return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
