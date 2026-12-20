@@ -81,7 +81,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612202130";   // Version gegen den Seiten-Cache
+  var WV = "202612202300";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -604,7 +604,7 @@
   function kursEinstieg(k) { var w = werkzeugLink(k); return w ? w + "&tab=start" : "#kurs=" + k.id; }
   function kursKopf(k, aktiv) {
     var w = werkzeugLink(k), reiter = [];
-    if (w) [["start", "Übersicht"], ["pakete", "Aufgabenpakete"], ["pfade", "Lernpfade"], ["test", "Tests"], ["bank", "Aufgabenbank"], ["auswertung", "Auswertung"], ["diagnose", "Diagnose"]]
+    if (w) [["start", "Übersicht"], ["pakete", "Aufgabenpakete"], ["pfade", "Lernpfade"], ["test", k.fach === "Mathematik" ? "Schularbeiten" : "Tests"], ["bank", "Aufgabenbank"], ["auswertung", "Auswertung"], ["diagnose", "Diagnose"]]
       .forEach(function (t) { reiter.push(h("a", { href: w + "&tab=" + t[0], text: t[1] })); });
     reiter.push(h("a", { href: "#kurs=" + k.id, text: "Studierende", class: aktiv === "studierende" ? "aktiv" : "" }));
     reiter.push(h("a", { href: "#einstellungen=" + k.id, text: "Einstellungen", class: aktiv === "einstellungen" ? "aktiv" : "" }));

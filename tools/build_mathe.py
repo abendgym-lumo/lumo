@@ -24,7 +24,12 @@ if n != 1: sys.exit("THEMEN nicht gefunden")
 # Aufgabenbank tauschen
 a = out.index("const BANK=[")
 b = out.index("\n];", a) + 3
-out = out[:a] + pathlib.Path("tools/mathe_bank.js").read_text(encoding="utf-8").strip() + out[b:]
+bank = pathlib.Path("tools/mathe_bank.js").read_text(encoding="utf-8").strip()
+# Erweiterungen je Modul (eigene Dateien), vor dem nächsten Modul einfügen
+for datei, vor in [("tools/mathe_m6.js", "/* ===== M7 ===== */")]:
+    i = bank.index(vor)
+    bank = bank[:i] + pathlib.Path(datei).read_text(encoding="utf-8").strip() + "\n" + bank[i:]
+out = out[:a] + bank + out[b:]
 
 # Eigener Speicherbereich, damit sich Physik- und Mathe-Daten nicht mischen
 rep("'phys:", "'mathe:", 0)
@@ -43,6 +48,21 @@ out = re.sub(r'<path d="M440 120 [^>]*/>\n?', '', out)
 out = re.sub(r'<text x="486"[^\n]*</text>\n?', '', out, count=1)
 # Kein Wurf-Labor in Mathe
 rep('<button data-act="role" data-v="labor" id="nla">Labor</button>', '<button data-act="role" data-v="labor" id="nla" hidden>Labor</button>')
+
+# In Mathe heißt der Test „Schularbeit“
+rep("['test','Tests']", "['test','Schularbeiten']")
+rep('<h2 style="margin:0">Testgenerator</h2>', '<h2 style="margin:0">Schularbeiten</h2>')
+rep("Stell einen Test aus der Aufgabenbank zusammen.", "Stell eine Schularbeit aus der Aufgabenbank zusammen.")
+rep("Noch keine Tests gespeichert.", "Noch keine Schularbeiten gespeichert.")
+rep("Ersten Test erstellen", "Erste Schularbeit erstellen")
+rep("Neuer Test", "Neue Schularbeit", 0)
+rep("← Alle Tests", "← Alle Schularbeiten")
+rep("Test gespeichert.", "Schularbeit gespeichert.")
+rep("<b>Test erstellen</b>", "<b>Schularbeit erstellen</b>")
+rep("titel:'1. Test'", "titel:'1. Schularbeit'")
+rep("x.titel||'Test'", "x.titel||'Schularbeit'", 0)
+rep("nur im Test auf Papier", "nur in der Schularbeit auf Papier")
+rep("Sie erscheinen nur im Testgenerator.", "Sie erscheinen nur bei den Schularbeiten.")
 
 pathlib.Path("mathe.html").write_text(out, encoding="utf-8")
 print("mathe.html geschrieben,", len(out), "Zeichen")
