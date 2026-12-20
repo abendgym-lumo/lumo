@@ -13,16 +13,26 @@
   /* Physik-Kurse aus Lumo werden zu den Klassen der Physik-Werkzeuge (Kurs-ID = Klassen-ID) */
   window.LZFACH='Physik';
   window.LUMO_KL=(s.kurse||[]).filter(function(k){return k&&typeof k==='object'&&k.fach===LZFACH&&k.id}).map(function(k){
-    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
+    return{id:String(k.id),name:String(k.name||k.id)+(k.archiviert?' (archiviert)':''),modul:+k.modul||1,label:String(k.label||('Modul '+(+k.modul||1))),l:String(k.l||'Studierende'),e:String(k.e||'Studierende:r'),code:String(k.id),themen:Array.isArray(k.themen)?k.themen.map(String):[],archiviert:!!k.archiviert}
   }).sort(function(a,b){return (a.archiviert-b.archiviert)||a.name.localeCompare(b.name,'de')});
   var q=new URLSearchParams(location.search);
   window.LUMO_KURS=q.get('kurs')||((window.LUMO_KL.find(function(k){return !k.archiviert})||window.LUMO_KL[0])||{}).id||'';
+  /* Begriffe der Schulart des Kurses: Studierende (Abendgymnasium) oder Schüler:innen (Tagesschule) */
+  var K0=window.LUMO_KL.find(function(k){return k.id===window.LUMO_KURS})||window.LUMO_KL[0];
+  window.LZ_B={l:K0?K0.l:'Studierende',e:K0?K0.e:'Studierende:r'};
+  window.LZB=function(html){var b=window.LZ_B;
+    /* Eingabefelder (textarea, value) bleiben unverändert, damit gespeicherte Texte nicht umgeschrieben werden */
+    return String(html).split(/(<textarea[\s\S]*?<\/textarea>|value="[^"]*")/).map(function(t,i){if(i%2)return t;
+      if(b.l==='Studierende')return t.replace(/\b(die|den|der|alle|allen|deine|ihre|Ihre|eure|keine|beide|unsere)\s+Schüler:innen/g,'$1 Studierenden').replace(/Schüler:innen/g,'Studierende').replace(/Schüler:in\b/g,'Studierende:r');
+      return t.replace(/Studierende:r/g,b.e).replace(/Studierenden?\b/g,b.l)}).join('')};
   document.addEventListener('DOMContentLoaded',function(){
     var K=window.LUMO_KL.find(function(k){return k.id===window.LUMO_KURS});
     var $i=function(id){return document.getElementById(id)};
     $i('lzFach').textContent=LZFACH;
     $i('lzName').textContent=K?K.name.replace(' (archiviert)',''):LZFACH;
-    $i('lzInfo').textContent=K?['Modul '+K.modul,K.archiviert?'archiviert':''].filter(Boolean).join(' · '):'Noch kein Kurs';
+    $i('lzInfo').textContent=K?[K.label,K.archiviert?'archiviert':''].filter(Boolean).join(' · '):'Noch kein Kurs';
+    if(s.schule)$i('lzSchule').textContent=s.schule;
+    if($i('ns'))$i('ns').textContent=window.LZ_B.l;
     $i('lzWho').textContent=s.email;
     document.title=(K?K.name+' – ':'')+'Lumo';
     if(s.lehrkraft&&window.LUMO_KL.length>1){
@@ -183,7 +193,7 @@ button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
 <body>
 <header>
 <div class="hin">
-<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small>Abendgymnasium Linz</small></span></a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>
+<div class="lztop"><a class="lzbrand" href="./" title="Zur Lumo-Startseite"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#ffffff22"/><path d="M20 7a9 9 0 1 0 5 14A10 10 0 0 1 20 7z" fill="#ffd166"/></svg><span><b>Lumo</b><small id="lzSchule">Abendgymnasium Linz</small></span></a><span class="sp"></span><span id="lzWahl"></span><span id="lzWho"></span></div>
 <a class="lzback" href="./">← Alle Kurse</a>
 <p class="lzfach" id="lzFach">Physik</p><h1 id="lzName">Physik</h1>
 <p class="sub" id="lzInfo"></p>
@@ -630,15 +640,15 @@ async function loadPublic(){
 
 /* ---------- Rendern ---------- */
 const app=$('#app');
-function toast(m){let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw';document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3500)}
+function toast(m){m=LZB(m);let el=$('#toast');if(!el){el=document.createElement('div');el.id='toast';el.setAttribute('role','status');el.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9;max-width:90vw';document.body.append(el)}el.textContent=m;el.hidden=false;clearTimeout(el._t);el._t=setTimeout(()=>el.hidden=true,3500)}
 function render(){
   $('#nl').setAttribute('aria-current',st.role==='lehrer');$('#ns').setAttribute('aria-current',st.role==='schueler');$('#nla').setAttribute('aria-current',st.role==='labor');
   $('#nl').hidden=!S.canTeach;
   $('#store').textContent=S.mode==='db'?'Speichert in der App':'Speichert nur in diesem Browser';
   if(st.role==='labor'){app.innerHTML=`<h2>Labor: Wurfbewegungen</h2><p class="mut">Stell Geschwindigkeit, Winkel und Höhe ein und vergleiche Flugbahn, Flugzeit und Wurfweite mit deiner Rechnung.</p>`+simHTML();simInit();return}
-  if(st.role==='schueler'){app.innerHTML=renderStudent();if(st.curP&&taskById(st.pakete.find(p=>p.id===st.curP)?.aufgaben[st.curT])?.sim)simInit();return}
+  if(st.role==='schueler'){app.innerHTML=LZB(renderStudent());if(st.curP&&taskById(st.pakete.find(p=>p.id===st.curP)?.aufgaben[st.curT])?.sim)simInit();return}
   const op=[...app.querySelectorAll('details')].map((d,i)=>d.open?i:-1).filter(i=>i>=0);const sy=window.scrollY;
-  app.innerHTML=renderTeacher();
+  app.innerHTML=LZB(renderTeacher());
   if(op.length){const ds=app.querySelectorAll('details');op.forEach(i=>{if(ds[i])ds[i].open=true});window.scrollTo(0,sy)}
 }
 function renderTeacher(){
@@ -1235,7 +1245,7 @@ function klassenView(){if(window.LUMO_SITZUNG)return lumoKurse();
   return`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Klassen</h2><span class="sp"></span><button data-act="testMode">Als Testschüler:in ansehen</button></div>
   <p class="mut" style="margin-top:0">Schüler:innen treten über den Link, den QR-Code oder den Code bei und sehen dann alle Pakete und Lernpfade dieser Klasse.</p>
   ${st.qr&&klasseById(st.qr)?(()=>{const k=klasseById(st.qr);return`<div class="beamer"><div class="qr" data-qr="${esc(joinUrl(k))}"></div><div><p style="margin:0;font-size:20px">${esc(k.name)}</p><p style="margin:6px 0 4px">Code</p><div class="code" style="font-size:44px">${esc(k.code)}</div><p class="small" style="word-break:break-all;margin-top:14px">${esc(joinUrl(k))}</p><button data-act="qr" data-v="">Schließen</button></div></div>`})():''}
-  <div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 6px">Modul ${k.modul}</p><div class="code">${esc(k.code)}</div>
+  <div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 6px">${esc(k.label||'Modul '+k.modul)}</p><div class="code">${esc(k.code)}</div>
    <div class="row" style="margin-top:12px"><button data-act="copyJoin" data-v="${esc(k.id)}">Link kopieren</button><button data-act="qr" data-v="${esc(k.id)}">QR-Code</button>${delBtn(k.id,'K')}</div></div>`).join('')}
   <div class="card"><h3>Neue Klasse</h3><label>Name<input id="kName" placeholder="z. B. Modul 1 – Herbst"></label><label>Modul<select id="kMod">${MODS.map(m=>`<option value="${m}">Modul ${m}</option>`).join('')}</select></label><button class="pri" data-act="addK">Anlegen</button></div></div>
   <hr><h3>Testdaten</h3><p class="small mut" style="margin-top:0">Was du als Testschüler:in löst, ist markiert und zählt in Auswertung und Diagnose nicht mit.</p>${st.abgaben.some(a=>a.test)?(st.delAsk==='test'?`<button class="dng" data-act="delTestData">Testdaten wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button data-act="delAsk" data-v="test">Testdaten löschen</button>`):'<p class="small mut">Keine Testdaten vorhanden.</p>'}`;
@@ -1273,7 +1283,7 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <div class="card"><h3>Lernpfade</h3>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}</div>
    <div class="card"><h3>Tests</h3>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Tests.</p>'}</div></div></div>`}
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
-function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">Modul ${esc(k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
+function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */
 const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALLTH=[...new Set(MODS.flatMap(m=>THEMEN[m]))];
 const klThemen=k=>k?.themen?.length?k.themen.filter(th=>ALLTH.includes(th)):THEMEN[k?.modul||1];
