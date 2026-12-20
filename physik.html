@@ -111,6 +111,9 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
+.ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
+.pgraph{margin:8px 0 14px}.pgraph .pcap{font-size:14px;color:var(--mut,#667);margin:6px 2px 0;line-height:1.4}
 .tlist{display:grid;gap:6px}
 .titem{display:flex;gap:10px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;text-align:left;width:100%;min-height:48px}
 .titem[aria-current=true]{border-color:var(--acc);box-shadow:inset 4px 0 0 var(--acc)}
@@ -271,6 +274,8 @@ function graphSVG(g,vals){
     if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${COL[i%4]}"/>`);
     if(k.name){const q=pts[k.at??pts.length-1];const re=X(q[0])>W-70;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${COL[i%4]}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
   });
+  (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o';if(m.punkt!==false)o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;
+    const d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']}[pos]||[0,-10,'middle'];if(m.t)o+=`<text x="${(px+d[0]).toFixed(1)}" y="${(py+d[1]).toFixed(1)}" text-anchor="${d[2]}" font-size="14" font-weight="bold" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(m.t)}</text>`});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
 }
 const graphHTML=(t,I)=>t.graph?`<div class="graph">${graphSVG(t.graph,I?.vals)}</div>`:'';
@@ -975,6 +980,17 @@ const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
+/* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
+   Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
+function richInline(t){return esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`)}
+function richGraph(g){return g?`<div class="pgraph graph">${graphSVG(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
+function rich(s,graphs){graphs=graphs||[];const used=new Set();
+  const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
+    if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
+    if(ls.every(l=>/^\s*\|/.test(l))){const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+      return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}
+    return'<p>'+ls.map(richInline).join('<br>')+'</p>'}).join('');
+  return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
 const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
 const klOpts=sel=>st.klassen.map(x=>`<option value="${esc(x.id)}" ${x.id===sel?'selected':''}>${esc(x.name)}</option>`).join('');
@@ -1000,13 +1016,14 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, Zeilen mit | am Anfang werden eine Tabelle. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
   <hr><div class="row"><button class="pri" data-act="savePf">Speichern</button><button data-act="cancelPf">Abbrechen</button></div></div>`;
 }
-function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value})}
+const grText=gs=>(gs||[]).map(graphToText).join('\n---\n');
+function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value;if($(`#pf-${i}-gr`))s._gr=$(`#pf-${i}-gr`).value})}
 function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
 function renderPfad(){
   const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
@@ -1015,7 +1032,7 @@ function renderPfad(){
   const i=Math.min(st.curS,n-1),s=pf.schritte[i];
   let main=`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
   if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
-  if(s.typ==='text'){main+=`<div class="task" style="font-size:17px">${para(s.text)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
+  if(s.typ==='text'){main+=`<div class="task" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
   if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
     main+=`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
       return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&r.v?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
@@ -1168,8 +1185,10 @@ Object.assign(H,{
   pfDel:v=>{syncPf();st.editPf.schritte.splice(+v,1);render()},
   pfMv:(v,el)=>{syncPf();const a=st.editPf.schritte,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
   pfPick:(v,el)=>{const s=st.editPf.schritte[+v];const id=el.dataset.t;s.aufgaben=s.aufgaben||[];const k=s.aufgaben.indexOf(id);k<0?s.aufgaben.push(id):s.aufgaben.splice(k,1);const c=$(`#pf-${v}-cnt`);if(c)c.textContent=s.aufgaben.length+' Aufgaben ausgewählt'},
-  savePf:async()=>{syncPf();const pf=st.editPf;if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
-    const o={id:pf.id,...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{})}),erstellt:pf.erstellt||Date.now()};
+  savePf:async()=>{syncPf();const pf=st.editPf;
+    /* Diagramme nur neu lesen, wenn der Text geändert wurde (Vorlagen-Diagramme haben mehr Angaben, als das Textformat kennt) */
+    for(const [i,x] of pf.schritte.entries()){if(x.typ!=='text'||x._gr===undefined)continue;if(x._gr.trim()!==grText(x.graphs).trim()){try{x.graphs=x._gr.split(/\n\s*-{3,}\s*\n/).map(textToGraph).filter(Boolean)}catch(e){toast('Schritt '+(i+1)+', Diagramm: '+e.message);return}}delete x._gr}if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
+    const o={id:pf.id,...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),erstellt:pf.erstellt||Date.now()};
     try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
@@ -1352,7 +1371,7 @@ Kapitel: „${k.th}“ (Modul ${k.m}). ${k.stich?'Ziel und Wünsche der Lehrkraf
 ${txt?'Material der Lehrkraft (Text):\n'+txt.slice(0,12000):''}
 ${imgN?'Die beigefügten Bilder zeigen Material der Lehrkraft. Nutze sie als inhaltliche Grundlage.':''}
 Didaktik: Verständnis vor Rechnen. Erst ein kurzer Einstieg mit Alltagsfrage, dann Erklärung in kleinen Portionen, dazwischen Übungen. Jeder Erklärschritt beginnt, wo es leicht möglich ist, mit einer motivierenden Einstiegsfrage (fett mit **…**), die zum neuen Begriff führt; erst danach kommt die Definition. Wo passend, ein kurzes Gegenbeispiel oder „Und umgekehrt?“. Rechnungen nur mit Zahlen, die man fast im Kopf rechnen kann.
-Der Pfad hat ${n} Schritte. Schritt-Arten: "text" (Erklärung, 80 bis 200 Wörter, Absätze mit Leerzeile), "aufgaben" (2 bis 4 Aufgaben)${k.video?', "video" (Arbeitsauftrag zum Video und ein Suchbegriff, KEINE URL)':''}.
+Der Pfad hat ${n} Schritte. Schritt-Arten: "text" (Erklärung, 80 bis 200 Wörter, Absätze mit Leerzeile, Brüche als [[Zähler | Nenner]], kleine Tabellen als Zeilen „| Kopf | Wert | Wert |“), "aufgaben" (2 bis 4 Aufgaben)${k.video?', "video" (Arbeitsauftrag zum Video und ein Suchbegriff, KEINE URL)':''}.
 Verfügbare Aufgaben aus der Bank (verwende nur diese ids): ${JSON.stringify(pool.map(t=>({id:t.id,ti:t.ti,art:typLabel(t),text:String(t.text).slice(0,140)})))}
 ${k.neu?`Du darfst insgesamt bis zu ${k.neu} neue Aufgaben ergänzen, wo die Bank etwas nicht abdeckt. Formate:
 Auswahl: {"typ":"mc","ti","text","opts":[richtige Antwort ZUERST, dann 3 falsche, die typische Fehlvorstellungen abbilden],"fb":["", je falscher Antwort eine kurze Rückmeldung],"hint","lsg"}
