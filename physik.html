@@ -133,7 +133,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
-.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -321,11 +321,12 @@ const TVAL={},TSEL={};
 const LKRE=/\{\{([^{}]+)\}\}/g;
 function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
 const LKSEL={};
-/* Achsen: linear oder logarithmisch (xlog, ylog); x auch fallend (xrev, z. B. die Temperatur im HRD).
+/* Achsen: linear oder logarithmisch (xlog, ylog); x auch fallend (xrev, z. B. die Temperatur im HRD); yrev: y wächst nach unten
+   (Bindungsenergie pro Nukleon wie im Skriptum: Eisen liegt am tiefsten), dann stehen die x-Werte oben.
    Zeichenfläche: x von 58 bis 536, y von 36 bis 290 (viewBox 560 × 340). iX/iY rechnen Pixel in Werte zurück. */
 function gSkala(g){const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;const lx=g.xlog?Math.log10:v=>v,ly=g.ylog?Math.log10:v=>v;
-  const X=x=>{const f=(lx(x)-lx(x0))/(lx(x1)-lx(x0));return 58+(g.xrev?1-f:f)*478},Y=y=>290-(ly(y)-ly(y0))/(ly(y1)-ly(y0))*254;
-  const iX=px=>{let f=(px-58)/478;if(g.xrev)f=1-f;const v=lx(x0)+f*(lx(x1)-lx(x0));return g.xlog?10**v:v},iY=py=>{const v=ly(y0)+(290-py)/254*(ly(y1)-ly(y0));return g.ylog?10**v:v};
+  const X=x=>{const f=(lx(x)-lx(x0))/(lx(x1)-lx(x0));return 58+(g.xrev?1-f:f)*478},Y=y=>{const f=(ly(y)-ly(y0))/(ly(y1)-ly(y0));return g.yrev?36+f*254:290-f*254};
+  const iX=px=>{let f=(px-58)/478;if(g.xrev)f=1-f;const v=lx(x0)+f*(lx(x1)-lx(x0));return g.xlog?10**v:v},iY=py=>{const f=g.yrev?(py-36)/254:(290-py)/254;const v=ly(y0)+f*(ly(y1)-ly(y0));return g.ylog?10**v:v};
   return{x0,x1,y0,y1,X,Y,iX,iY}}
 /* Teilstriche: Liste (xticks/yticks, Beschriftung xlab/ylab), bei log Zehnerpotenzen, sonst gleichmäßig */
 const gTicks=(a,b,st,log,list)=>{if(list)return list.map(Number);const o=[];if(log){for(let k=Math.ceil(Math.log10(a)-1e-9);k<=Math.floor(Math.log10(b)+1e-9);k++)o.push(10**k);return o}for(let v=a;v<=b+1e-9;v+=st)o.push(v);return o};
@@ -337,14 +338,14 @@ function graphSVG(g,vals,opt){
   const W=560,Hh=340,L=58,R=24,T=36,B=50;const {x0,x1,y0,y1,X,Y}=gSkala(g);
   const nf=v=>de(+(+v).toPrecision(6));let o='';
   const xs=+g.xstep||((x1-x0)/5),ys=+g.ystep||((y1-y0)/5);
-  gTicks(x0,x1,xs,g.xlog,g.xticks).forEach((v,i)=>{const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${Hh-B+18}" text-anchor="middle">${g.xlab?esc(g.xlab[i]??''):(g.xlog&&pot10(v))||nf(v)}</text>`});
+  gTicks(x0,x1,xs,g.xlog,g.xticks).forEach((v,i)=>{const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${g.yrev?T-10:Hh-B+18}" text-anchor="middle">${g.xlab?esc(g.xlab[i]??''):(g.xlog&&pot10(v))||nf(v)}</text>`});
   gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`});
   const ax0=g.ylog?y0:Math.min(Math.max(0,y0),y1),axX=g.xlog||g.xrev?L:X(Math.min(Math.max(0,x0),x1));
   o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${axX}" y1="${Hh-B}" x2="${axX}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
   /* Klick-Aufgabe: richtige Bereiche (grün) im Hintergrund */
   const K=opt?.klick;if(K?.ziele)K.ziele.forEach(z=>{const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const xa=z.x?cl(Math.min(X(z.x[0]),X(z.x[1])),L,W-R):L,xb=z.x?cl(Math.max(X(z.x[0]),X(z.x[1])),L,W-R):W-R,ya=z.y?cl(Math.min(Y(z.y[0]),Y(z.y[1])),T,Hh-B):T,yb=z.y?cl(Math.max(Y(z.y[0]),Y(z.y[1])),T,Hh-B):Hh-B;
     if(xb>xa&&yb>ya)o+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}" rx="6" fill="#1e8449" fill-opacity=".16" stroke="#1e8449" stroke-width="1.6" stroke-dasharray="5 4"/>`});
-  o+=`<text x="${W-R}" y="${Hh-8}" text-anchor="end" font-style="italic">${esc(g.x||'')}</text><text x="8" y="16" font-style="italic">${esc(g.y||'')}</text>`;
+  o+=`<text x="${W-R}" y="${g.yrev?12:Hh-8}" text-anchor="end" font-style="italic">${esc(g.x||'')}</text><text x="8" y="${g.yrev?Hh-8:16}" font-style="italic">${esc(g.y||'')}</text>`;
   const COL=['#1f4e9e','#c0392b','#1e8449','#7d3c98'],DASH=['','7 5','2 4','10 4 2 4'];
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
@@ -555,7 +556,176 @@ const HRD_STERNE=(()=>{let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;
   for(let i=0;i<16;i++){const lt=lo(7000)+r()*(lo(30000)-lo(7000));add(lt,-3.6+3*(lt-lo(7000))+(r()-.5)*.5)}       /* Weiße Zwerge */
   return o})();
 const HRD_G=(m)=>({x:'T in K',y:'L in L☉',xmin:2500,xmax:40000,ymin:1e-4,ymax:1e6,xlog:true,xrev:true,ylog:true,xticks:[40000,20000,10000,5000,2500],xlab:['40 000','20 000','10 000','5000','2500'],kurven:[{p:HRD_STERNE,nur:true,r:3.2}],...(m?{marken:m}:{})});
+/* patch18: Bindungsenergie pro Nukleon (gerundete Werte), y nach unten wie im Skriptum: Eisen/Nickel liegen am tiefsten */
+const BIND_P=[[2,1.11],[3,2.83],[4,7.07],[6,5.33],[7,5.61],[9,6.46],[11,6.93],[12,7.68],[14,7.48],[16,7.98],[19,7.78],[20,8.03],[24,8.26],[28,8.45],[32,8.49],[40,8.55],[48,8.72],[52,8.78],[56,8.79],[62,8.79],[64,8.74],[80,8.69],[90,8.71],[100,8.6],[120,8.5],[140,8.38],[160,8.18],[180,8.04],[197,7.92],[208,7.87],[222,7.69],[235,7.59],[238,7.57]];
+const BIND_G=m=>({x:'Massenzahl A',y:'Bindungsenergie pro Nukleon in MeV',xmax:240,ymax:9,xstep:40,ystep:1,yrev:true,kurven:[{p:BIND_P,punkte:true,farbe:'#1f4e9e',strich:''}],...(m?{marken:m}:{})});
 const BANK=[
+/* patch18: Aufgaben zu den Kernphysik-Lernpfaden (Atomkern, Bindungsenergie, Spaltung, Fusion, Radioaktivität und Strahlenschutz) */
+{id:'kp-ruth-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Rutherfords Beobachtung',text:'Rutherford beschoss eine hauchdünne Goldfolie mit α-Teilchen. Was beobachtete er?',
+ opts:['Fast alle α-Teilchen flogen geradeaus durch, ganz wenige wurden stark abgelenkt oder prallten zurück.','Alle α-Teilchen wurden nur ganz wenig abgelenkt, keines prallte zurück.','Die meisten α-Teilchen prallten an der Folie ab.','Kein einziges α-Teilchen kam durch die Folie.'],
+ fb:['','Das hatte man nach dem Rosinenkuchenmodell erwartet. Überraschend waren die wenigen Teilchen, die stark abgelenkt wurden oder zurückprallten.','Dann wäre die Folie fast massiv. Tatsächlich flog fast alles durch: Das Atom ist fast leer.','Fast alle α-Teilchen kamen durch. Nur ganz wenige trafen einen Kern.'],
+ hint:'Denk an das Stadion mit dem Sandkorn in der Mitte.',lsg:'Fast alle α-Teilchen flogen ungestört durch, nur ganz wenige wurden stark abgelenkt. Daraus folgt: Das Atom ist fast leer, Masse und positive Ladung sitzen in einem winzigen Kern.'},
+{id:'kp-ruth-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Rutherfords Atommodell',text:'Aus dem Streuversuch folgt: Ein Atom ist {{fast leer|ganz mit Masse gefüllt}}. Fast die ganze Masse und die {{positive|negative}} Ladung sitzen im winzigen {{Atomkern|Elektron}}. Der Kern ist rund {{100 000|100|10}}-mal kleiner als das Atom. In der Hülle bewegen sich die {{Elektronen|Neutronen}}.',
+ fb:['Fast alle α-Teilchen flogen ungestört durch: Das Atom ist fast leer.','Der Kern stößt die positiven α-Teilchen ab, er ist also positiv geladen.','Masse und positive Ladung sitzen im Atomkern.','Stadion und Sandkorn: Der Kern ist rund 100 000-mal kleiner.','Die Hülle besteht aus den negativen Elektronen.'],
+ lsg:'Das Atom ist fast leer. Masse und positive Ladung sitzen im Kern, der rund 100 000-mal kleiner ist als das Atom. In der Hülle sind die Elektronen.'},
+{id:'kp-schreibweise-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Kerne lesen',text:'Oben steht die Massenzahl A, unten die Protonenzahl Z. Fülle die Tabelle aus.',
+ tab:[['Kern','Protonen Z','Neutronen N','Massenzahl A'],['²³⁵₉₂U (Uran-235)','92','?143','235'],['¹³⁷₅₅Cs (Cäsium-137)','?55','?82','137'],['⁴₂He (Helium-4)','2','?2','?4']],fol:{2:'137-c1',4:'2+c3'},
+ fe:{0:[['235','235 ist die Massenzahl A. Neutronen: N = A − Z = 235 − 92.'],['327','Du hast addiert. Neutronen: N = A − Z.']],1:[['137','137 ist die Massenzahl (oben). Die Protonenzahl steht unten.']],2:[['192','Du hast addiert. Neutronen: N = A − Z.'],['137','137 ist die Massenzahl. Neutronen: N = 137 − 55.']],4:[['2','Die Massenzahl zählt Protonen und Neutronen: 2 + 2.']]},
+ hint:'N = A − Z',lsg:'U-235: 235 − 92 = 143 Neutronen. Cs-137: 55 Protonen, 137 − 55 = 82 Neutronen. He-4: 2 Neutronen, Massenzahl 2 + 2 = 4.'},
+{id:'kp-wasserstoff-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Die Isotope des Wasserstoffs',text:'Ordne jedem Wasserstoff-Isotop seinen Kern zu.',
+ paare:[['Wasserstoff ¹₁H','1 Proton, kein Neutron'],['Deuterium ²₁H','1 Proton, 1 Neutron'],['Tritium ³₁H','1 Proton, 2 Neutronen']],extra:['2 Protonen, 1 Neutron'],
+ lsg:'Alle Wasserstoff-Isotope haben genau 1 Proton. Die Massenzahl oben verrät die Zahl der Neutronen: 1 − 1 = 0, 2 − 1 = 1, 3 − 1 = 2. Ein Kern mit 2 Protonen wäre schon Helium.'},
+{id:'kp-kraefte-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Kräfte im Atomkern',text:'Ordne jeder Kraft zu, was sie im Atomkern tut.',
+ paare:[['Kernkraft (starke Wechselwirkung)','zieht alle Nukleonen an, wirkt aber nur zwischen Nachbarn'],['elektrische Kraft','stößt die Protonen ab, auch über große Entfernung'],['Gravitation','zieht an, ist im Kern aber viel zu schwach']],extra:['stößt die Neutronen ab'],
+ lsg:'Die Kernkraft hält den Kern zusammen (sehr stark, sehr kurze Reichweite). Die elektrische Kraft stößt die Protonen ab. Die Gravitation spielt im Kern keine Rolle. Neutronen haben keine Ladung und werden nicht abgestoßen.'},
+{id:'kp-kernkraft-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Warum hält der Kern?',text:'Warum fliegt ein Atomkern nicht auseinander, obwohl sich die Protonen elektrisch abstoßen?',
+ opts:['Die Kernkraft zieht die Nukleonen zusammen. Auf kurze Entfernung ist sie viel stärker als die Abstoßung.','Die Gravitation hält den Kern zusammen.','Die Neutronen sind negativ geladen und ziehen die Protonen an.','Die Elektronen der Hülle drücken den Kern zusammen.'],
+ fb:['','Die Gravitation ist im Kern viel zu schwach, rund 10³⁶-mal schwächer als die elektrische Abstoßung.','Neutronen sind ungeladen. Sie halten den Kern über die Kernkraft zusammen.','Die Elektronen sind weit weg in der Hülle und halten den Kern nicht zusammen.'],
+ lsg:'Die Kernkraft (starke Wechselwirkung) wirkt anziehend zwischen allen Nukleonen. Auf kurze Entfernung ist sie viel stärker als die elektrische Abstoßung der Protonen.'},
+{id:'kp-neutronen-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Viele Neutronen',text:'Blei-208 hat 82 Protonen, aber 126 Neutronen. Warum brauchen schwere Kerne so viele Neutronen?',
+ opts:['Neutronen ziehen über die Kernkraft an, stoßen aber nicht elektrisch ab. Sie halten den Kern zusammen.','Neutronen machen den Kern leichter.','Neutronen sind negativ geladen und gleichen die Ladung der Protonen aus.','Ohne Neutronen wäre Blei kein Metall.'],
+ fb:['','Neutronen machen den Kern schwerer, nicht leichter.','Neutronen sind ungeladen.','Ob Blei ein Metall ist, hängt nur von der Zahl der Protonen und Elektronen ab.'],
+ lsg:'Jedes Proton wird von allen anderen Protonen abgestoßen. Neutronen bringen zusätzliche Anziehung durch die Kernkraft, ohne abzustoßen. Darum brauchen schwere Kerne einen Neutronenüberschuss.'},
+{id:'kp-stabil-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Stabile Kerne',text:'Von über 3000 bekannten Kernsorten sind nur rund {{250|3000|30}} stabil. Leichte stabile Kerne haben etwa {{gleich viele|doppelt so viele}} Neutronen wie Protonen. Schwere Kerne brauchen einen {{Neutronenüberschuss|Protonenüberschuss}}. Ab Bismut (83 Protonen) ist {{kein|jeder}} Kern mehr stabil.',
+ fb:['Die allermeisten Kernsorten sind radioaktiv. Stabil sind nur rund 250.','Beispiel C-12: 6 Protonen, 6 Neutronen.','Mehr Protonen würden einander noch stärker abstoßen.','Uran (92 Protonen) zum Beispiel ist radioaktiv.'],
+ lsg:'Nur rund 250 Kernsorten sind stabil. Leichte Kerne: N ≈ Z. Schwere Kerne: mehr Neutronen als Protonen. Ab Z = 83 ist kein Kern mehr stabil.'},
+{id:'kp-massendefekt-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Massendefekt beim Helium',text:'Ein Proton hat rund 1,007 u, ein Neutron rund 1,009 u. Ein Heliumkern hat 4,002 u. Fülle die Tabelle aus.',
+ tab:[['','Masse in u'],['2 Protonen','?2,014'],['2 Neutronen','?2,018'],['alle 4 Teilchen einzeln','?4,032'],['Heliumkern','4,002'],['Massendefekt Δm','?0,030']],fol:{2:'c0+c1',3:'c2-4.002'},
+ fe:{0:[['1.007','Es sind 2 Protonen: 2 · 1,007 u.']],1:[['1.009','Es sind 2 Neutronen: 2 · 1,009 u.']],2:[['4.002','4,002 u ist der Heliumkern. Gesucht ist die Summe der einzelnen Teilchen.']],3:[['-0.03','Rechne „einzeln minus Kern“. Der Kern ist leichter, der Massendefekt ist positiv.'],['8.034','Du hast addiert. Der Massendefekt ist der Unterschied.']]},
+ hint:'Massendefekt = Masse der einzelnen Teilchen − Masse des Kerns',lsg:'2 · 1,007 u = 2,014 u und 2 · 1,009 u = 2,018 u, zusammen 4,032 u. Der Kern hat nur 4,002 u: Es fehlen 0,030 u. Diese Masse wurde beim Verbinden als Energie frei.'},
+{id:'kp-defekt-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Wo ist die Masse?',text:'Ein Heliumkern ist leichter als 2 Protonen und 2 Neutronen einzeln. Wo ist die fehlende Masse geblieben?',
+ opts:['Sie wurde beim Verbinden als Energie frei (Bindungsenergie, E = m · c²).','Sie ist als Elektronen davongeflogen.','Die Waage misst falsch: Masse kann nicht fehlen.','Die Neutronen sind dabei leichter geworden, die Protonen nicht.'],
+ fb:['','Beim Verbinden fliegen keine Elektronen weg. Die Masse wird zu Energie.','Die Messungen sind sehr genau. Masse kann sich in Energie umwandeln.','Nicht einzelne Teilchen werden leichter: Der ganze gebundene Kern hat weniger Masse.'],
+ lsg:'Beim Verbinden wird die Bindungsenergie frei. Nach E = m · c² entspricht sie genau der fehlenden Masse, dem Massendefekt.'},
+{id:'kp-zerlegen-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Einen Kern zerlegen',text:'Man möchte einen Heliumkern wieder in 2 Protonen und 2 Neutronen zerlegen. Was braucht man dafür?',
+ opts:['genau die Bindungsenergie, die beim Verbinden frei wurde','gar nichts, der Kern zerfällt von selbst','nur ein paar Elektronenvolt, so wie bei einer chemischen Bindung','einen starken Magneten'],
+ fb:['','Helium-4 ist stabil und sehr fest gebunden.','Kernbindungen sind rund eine Million Mal stärker als chemische Bindungen.','Ein Magnet zerlegt keinen Kern. Man muss die Bindungsenergie hineinstecken.'],
+ lsg:'Zum Zerlegen muss man die Bindungsenergie hineinstecken, beim Helium rund 28 MeV. Dann sind die Teilchen zusammen wieder um 0,030 u schwerer.'},
+{id:'kp-eisen-klick',typ:'klick',m:2,th:'Kernphysik',ti:'Am festesten gebunden',text:'Das Bindungsenergiediagramm zeigt die Bindungsenergie pro Nukleon. Sie ist nach unten aufgetragen. Klick auf die Stelle, wo die Kerne am festesten gebunden sind.',
+ graph:BIND_G(),bereiche:[{x:[40,80],y:[8.4,9]}],
+ fehl:[{x:[195,245],msg:'Hier liegt Uran. Es ist schwächer gebunden als Eisen. Darum wird bei der Spaltung von Uran Energie frei.'},{x:[0,10],msg:'Hier liegen die leichtesten Kerne. Sie sind schwach gebunden (Ausnahme: Helium-4). Darum liefert die Fusion Energie.'}],
+ falsch:'Am festesten gebunden heißt: am tiefsten im Diagramm. Such den tiefsten Punkt.',hint:'Die Achse zeigt nach unten. Wo liegt der tiefste Punkt?',zt:'der tiefste Punkt bei Eisen und Nickel (Massenzahl um 56 bis 62)',
+ lsg:'Am tiefsten liegen Eisen und Nickel (Massenzahl 56 bis 62) mit fast 8,8 MeV pro Nukleon. Von leichten Kernen kommt man durch Fusion, von schweren durch Spaltung in Richtung Eisen.'},
+{id:'kp-uran-ablesen-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Energie aus einer Uranspaltung',text:'Lies im Diagramm ab und rechne grob. Die Spaltprodukte haben Massenzahlen um 120.',graph:BIND_G([{x:235,y:7.59,t:'Uran-235',pos:'o'}]),
+ tab:[['','Wert'],['Bindungsenergie pro Nukleon bei Uran-235 in MeV','?7,6'],['Bindungsenergie pro Nukleon der Spaltprodukte in MeV','?8,5'],['Gewinn pro Nukleon in MeV','?0,9'],['Gewinn für alle 235 Nukleonen in MeV (ungefähr)','?200']],
+ gen:[0.2,0.2,0.15,30],fol:{2:'c1-c0',3:'235*c2'},
+ fe:{2:[['16.1','Du hast addiert. Gesucht ist der Unterschied: 8,5 − 7,6.']],3:[['0.9','Jedes der 235 Nukleonen gewinnt 0,9 MeV: 235 · 0,9 MeV.']]},
+ hint:'Gewinn pro Nukleon = Spaltprodukte − Uran. Dann mal 235.',lsg:'Uran-235: rund 7,6 MeV, Spaltprodukte rund 8,5 MeV pro Nukleon. Jedes Nukleon wird um 0,9 MeV fester gebunden, alle 235 zusammen um rund 235 · 0,9 MeV ≈ 210 MeV. Gemessen werden rund 200 MeV pro Spaltung.'},
+{id:'kp-fusion-ablesen-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Energie aus der Fusion',text:'Zwei Deuteriumkerne verschmelzen zu einem Heliumkern. Lies im Diagramm ab und vergleiche mit der Uranspaltung (0,9 MeV Gewinn pro Nukleon).',graph:BIND_G([{x:2,y:1.11,t:'Deuterium',pos:'r'},{x:4,y:7.07,t:'Helium-4',pos:'r'}]),
+ tab:[['','Wert'],['Bindungsenergie pro Nukleon bei Deuterium in MeV','?1,1'],['Bindungsenergie pro Nukleon bei Helium-4 in MeV','?7,1'],['Gewinn pro Nukleon in MeV','?6'],['Wie viel mal so viel wie bei der Uranspaltung? (ungefähr)','?7']],
+ gen:[0.3,0.3,0.4,1.5],fol:{2:'c1-c0',3:'c2/0.9'},
+ fe:{2:[['8.2','Du hast addiert. Gesucht ist der Unterschied: 7,1 − 1,1.']]},
+ hint:'Gewinn pro Nukleon = Helium − Deuterium. Dann durch 0,9 teilen.',lsg:'Deuterium: rund 1,1 MeV, Helium-4: rund 7,1 MeV pro Nukleon. Jedes Nukleon gewinnt rund 6 MeV, etwa siebenmal so viel wie bei der Uranspaltung (0,9 MeV).'},
+{id:'kp-eisen-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Energie aus Eisen?',text:'Warum kann man aus Eisen weder durch Spaltung noch durch Fusion Energie gewinnen?',
+ opts:['Eisen ist schon am festesten gebunden. Jeder Umbau würde Energie kosten.','Eisen ist zu schwer für eine Fusion und zu leicht für eine Spaltung.','Eisen ist radioaktiv.','Eisen ist magnetisch.'],
+ fb:['','Es geht nicht ums Gewicht: Eisen liegt im Bindungsenergiediagramm ganz unten, tiefer geht es nicht.','Eisen-56 ist stabil.','Magnetismus hat mit der Bindungsenergie des Kerns nichts zu tun.'],
+ lsg:'Eisen liegt im Bindungsenergiediagramm am tiefsten. Energie wird nur frei, wenn Kerne fester gebunden werden. Von Eisen aus geht das nicht mehr.'},
+{id:'kp-zweiwege-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Zwei Wege zur Kernenergie',text:'Energie wird frei, wenn Kerne {{fester|schwächer}} gebunden werden. Bei der Kernfusion verschmelzen {{leichte|schwere}} Kerne, bei der Kernspaltung zerplatzen {{schwere|leichte}} Kerne. Beide Wege führen im Bindungsenergiediagramm in Richtung {{Eisen|Uran|Wasserstoff}}.',
+ fb:['Je fester die Nukleonen gebunden sind, desto mehr Bindungsenergie wurde frei.','Fusion: zum Beispiel Wasserstoff zu Helium.','Spaltung: zum Beispiel Uran.','Eisen ist am festesten gebunden: Dort liegt das „Tal“.'],
+ lsg:'Energie wird frei, wenn Kerne fester gebunden werden: durch Fusion leichter oder Spaltung schwerer Kerne, jeweils in Richtung Eisen.'},
+{id:'kp-spaltung-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Bilanz einer Spaltung',text:'Ein Neutron spaltet einen Uran-235-Kern. Es entstehen Barium-141, Krypton-92 und einige Neutronen. Bei der Spaltung gehen keine Nukleonen verloren. Fülle die Tabelle aus.',
+ tab:[['','Anzahl'],['Nukleonen vorher (Neutron + Uran-235)','?236'],['Nukleonen in Barium-141 und Krypton-92 zusammen','?233'],['frei werdende Neutronen','?3'],['Protonen im Uran','92'],['Protonen im Barium','56'],['Protonen im Krypton','?36']],fol:{2:'c0-c1'},
+ fe:{0:[['235','Das Neutron zählt mit: 1 + 235.']],2:[['2','Vorher waren es 236 Nukleonen, in Barium und Krypton sind 233: Es fehlen 236 − 233.']],3:[['148','Die Protonen werden nicht mehr: 92 − 56.'],['92','Das sind alle Protonen des Urans. 56 davon stecken im Barium.']]},
+ hint:'Nukleonen und Protonen bleiben gleich. Vorher = nachher.',lsg:'Vorher 1 + 235 = 236 Nukleonen. Barium und Krypton haben 141 + 92 = 233, also werden 3 Neutronen frei. Protonen: 92 − 56 = 36, Krypton hat 36 Protonen.'},
+{id:'kp-meitner-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Die Entdeckung der Kernspaltung',text:'1938 beschossen Otto Hahn und Fritz Straßmann Uran mit {{Neutronen|Elektronen}}. Danach fanden sie das viel leichtere Element {{Barium|Blei|Gold}}. Die Wiener Physikerin {{Lise Meitner|Marie Curie}} erkannte: Der Urankern ist in {{zwei|viele kleine}} Teile zerplatzt.',
+ fb:['Ungeladene Neutronen werden vom Kern nicht abgestoßen und können ihn treffen.','Barium hat nur 56 Protonen, etwa halb so viele wie Uran.','Marie Curie erforschte die Radioaktivität. Die Kernspaltung erklärte Lise Meitner.','Der Kern zerplatzt in zwei mittelschwere Bruchstücke.'],
+ lsg:'Hahn und Straßmann beschossen Uran mit Neutronen und fanden Barium. Lise Meitner erklärte: Der Kern ist in zwei Teile zerplatzt. Den Nobelpreis bekam nur Hahn.'},
+{id:'kp-k-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Der Multiplikationsfaktor k',text:'k gibt an, wie viele der neuen Neutronen im Mittel wieder eine Spaltung auslösen. Ordne zu.',
+ paare:[['k < 1','Die Kettenreaktion erlischt: Der Reaktor wird abgeschaltet.'],['k = 1','Die Zahl der Spaltungen bleibt gleich: Das Kraftwerk läuft.'],['k > 1','Die Spaltungen wachsen lawinenartig: Atombombe.']],
+ lsg:'k < 1: Es werden immer weniger Spaltungen. k = 1: gleichmäßiger Betrieb. k > 1: lawinenartiges Wachstum.'},
+{id:'kp-moderator-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Der Moderator',text:'Wozu braucht ein Kernkraftwerk einen Moderator (meist Wasser)?',
+ opts:['Er bremst die schnellen Neutronen, damit sie weitere Urankerne spalten können.','Er schluckt Neutronen und schwächt so die Kettenreaktion.','Er treibt die Turbine an.','Er schirmt die Strahlung nach außen ab.'],
+ fb:['','Das machen die Steuerstäbe. Der Moderator schluckt die Neutronen nicht, er bremst sie nur ab.','Die Turbine treibt der Dampf im Sekundärkreislauf an.','Dafür gibt es dicke Wände aus Stahl und Beton.'],
+ lsg:'Die Neutronen aus einer Spaltung sind sehr schnell. U-235 fängt aber vor allem langsame Neutronen ein. Der Moderator bremst sie durch Zusammenstöße ab, am besten mit den Wasserstoffkernen im Wasser.'},
+{id:'kp-kraftwerk-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Teile eines Kernkraftwerks',text:'Ordne jedem Teil seine Aufgabe zu.',
+ paare:[['Brennstäbe','enthalten das angereicherte Uran'],['Moderator','bremst die Neutronen ab'],['Steuerstäbe','schlucken Neutronen und regeln die Kettenreaktion'],['Kühlmittel','transportiert die Wärme aus dem Reaktor'],['Turbine und Generator','machen aus der Energie des Dampfes elektrischen Strom']],
+ lsg:'Brennstäbe: Uran. Moderator: bremst Neutronen. Steuerstäbe: schlucken Neutronen. Kühlmittel: führt Wärme ab. Turbine und Generator: erzeugen Strom.'},
+{id:'kp-kreislauf-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Der Druckwasserreaktor',text:'Im Druckwasserreaktor ist nur das Wasser im {{Primärkreislauf|Sekundärkreislauf}} radioaktiv. Es steht unter hohem Druck und {{siedet nicht|siedet schon bei 50 °C}}. Im Dampferzeuger gibt es seine Wärme an den Sekundärkreislauf ab. Dessen Dampf treibt die {{Turbine|Steuerstäbe}} an. Aus dem Kühlturm kommt {{nur Wasserdampf|radioaktiver Rauch}}.',
+ fb:['Das Wasser, das durch den Reaktor fließt, ist der Primärkreislauf.','Wie in einem riesigen Druckkochtopf: Bei rund 150 bar siedet Wasser auch bei über 300 °C nicht.','Der Dampf treibt die Turbine, die Turbine den Generator.','Das Kühlwasser kommt nie mit dem Reaktorwasser in Berührung.'],
+ lsg:'Nur der Primärkreislauf ist radioaktiv. Er steht unter Druck und siedet nicht. Der Dampf des Sekundärkreislaufs treibt die Turbine. Aus dem Kühlturm steigt nur Wasserdampf.'},
+{id:'kp-nachzerfall-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Kühlen nach dem Abschalten',text:'Warum muss ein Reaktor auch nach dem Abschalten noch wochenlang gekühlt werden?',
+ opts:['Die radioaktiven Spaltprodukte zerfallen weiter und erzeugen Wärme (Nachzerfallswärme).','Die Kettenreaktion läuft noch tagelang weiter.','Das heiße Wasser kühlt nur langsam ab.','Die Steuerstäbe werden beim Einfahren sehr heiß.'],
+ fb:['','Mit eingefahrenen Steuerstäben ist die Kettenreaktion sofort aus. Die Wärme kommt vom Zerfall der Spaltprodukte.','Das Wasser würde nicht nur langsam abkühlen: Es entsteht laufend neue Wärme, zuerst rund 6 % der Leistung, nach einem Tag noch 0,4 %.','Die Steuerstäbe schlucken Neutronen. Die Wärme kommt aus den Brennstäben.'],
+ lsg:'Auch nach dem Abschalten zerfallen die radioaktiven Spaltprodukte in den Brennstäben weiter und erzeugen Wärme. Fällt die Kühlung aus, können die Brennstäbe schmelzen (Fukushima 2011).'},
+{id:'kp-bombe-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Reaktor oder Bombe?',text:'Warum kann ein Druckwasserreaktor nicht wie eine Atombombe explodieren?',
+ opts:['Sein Uran enthält nur 3 bis 5 % U-235. Eine Bombe braucht über 90 %.','Weil das Wasser die Strahlung abschirmt.','Weil im Reaktor gar kein Uran-235 ist.','Weil die Kühltürme den Druck ablassen.'],
+ fb:['','Das Wasser bremst Neutronen und kühlt. Der Grund ist die geringe Anreicherung des Urans.','Im Reaktor wird gerade U-235 gespalten, aber nur 3 bis 5 % des Urans sind U-235.','Die Kühltürme kühlen das Flusswasser. Mit einer Explosion hat das nichts zu tun.'],
+ lsg:'Für eine Atombombe braucht man eine überkritische Masse aus mehr als 90 % angereichertem Uran oder Plutonium. Reaktor-Uran ist nur auf 3 bis 5 % angereichert.'},
+{id:'kp-zwentendorf-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Kernenergie und Österreich',text:'Das Kernkraftwerk Zwentendorf an der {{Donau|Enns|Mur}} wurde fertig gebaut, ging aber nie in Betrieb: Bei der Volksabstimmung {{1978|1986|2011}} stimmte eine knappe Mehrheit dagegen. Der Unfall von {{Tschernobyl|Fukushima}} 1986 belastete auch Teile Österreichs mit radioaktivem Cäsium. In {{Fukushima|Tschernobyl}} fiel 2011 nach einem Tsunami die Kühlung aus.',
+ fb:['Zwentendorf liegt in Niederösterreich an der Donau.','Die Volksabstimmung war am 5. November 1978.','1986 explodierte der Reaktor in Tschernobyl (Ukraine).','2011: Erdbeben und Tsunami in Japan.'],
+ lsg:'Zwentendorf an der Donau: Volksabstimmung 1978, nie in Betrieb. Tschernobyl 1986, Fukushima 2011.'},
+{id:'kp-fusion-bed-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Bedingungen für Kernfusion',text:'Damit Kerne verschmelzen, müssen sie die {{elektrische Abstoßung|Gravitation}} überwinden. Dazu braucht man eine sehr hohe {{Temperatur|Spannung}}, auf der Erde 100 bis 200 Millionen Grad. Dann sind die Elektronen von den Kernen getrennt: Es entsteht ein {{Plasma|Kristall}}. Außerdem braucht man eine hohe Dichte und eine lange genug {{Einschlusszeit|Halbwertszeit}}.',
+ fb:['Beide Kerne sind positiv geladen und stoßen einander ab.','Je heißer das Gas, desto schneller sind die Kerne.','Ein Plasma ist ein Gas aus Kernen und freien Elektronen.','Das Plasma muss lange genug zusammengehalten werden.'],
+ lsg:'Fusion braucht sehr hohe Temperatur (Plasma), hohe Dichte und eine lange Einschlusszeit, damit die Kerne die elektrische Abstoßung überwinden und oft genug zusammenstoßen.'},
+{id:'kp-sonne-energie-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Die Energie der Sonne',text:'Die Sonne strahlt seit 4,6 Milliarden Jahren und wird dabei jede Sekunde um rund 4 Millionen Tonnen leichter. Woher kommt ihre Energie?',
+ opts:['aus der Kernfusion: Wasserstoffkerne verschmelzen zu Helium','aus dem Verbrennen von Wasserstoff mit Sauerstoff','aus der Spaltung von Uran','aus Vulkanen auf der Sonnenoberfläche'],
+ fb:['','Durch chemisches Verbrennen wäre die Sonne nach einigen tausend Jahren ausgebrannt.','Die Sonne besteht fast nur aus Wasserstoff und Helium. Uran gibt es dort kaum.','Die Sonne hat keine feste Oberfläche und keine Vulkane.'],
+ lsg:'Im Sonnenkern verschmelzen Wasserstoffkerne zu Helium. Das Helium ist leichter als der Wasserstoff davor. Die fehlende Masse wird nach E = m · c² als Energie abgestrahlt.'},
+{id:'kp-stahl-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Ein Gefäß für das Plasma',text:'Warum kann man das Plasma eines Fusionsreaktors nicht einfach in ein Gefäß aus Stahl füllen?',
+ opts:['Kein Material hält 100 Millionen Grad aus. Man hält das Plasma mit Magnetfeldern von der Wand fern.','Stahl ist radioaktiv.','Das Plasma ist zu leicht und würde davonfliegen.','Stahl würde die Kettenreaktion stoppen.'],
+ fb:['','Stahl ist nicht radioaktiv. Das Problem ist die Temperatur.','Das Problem ist die riesige Temperatur.','Bei der Fusion gibt es keine Kettenreaktion.'],
+ lsg:'Das Plasma ist über 100 Millionen Grad heiß. Es besteht aus geladenen Teilchen, die man mit Magnetfeldern (Lorentzkraft) auf Bahnen halten kann, ohne dass sie die Wand berühren (Tokamak).'},
+{id:'kp-tokamak-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Fusion auf der Erde',text:'Auf der Erde verschmelzen am leichtesten {{Deuterium und Tritium|Helium und Eisen}}. Im {{Tokamak|Generator}} halten starke {{Magnetfelder|Bleiwände}} das Plasma auf einer Ringbahn fest. Der größte Versuchsreaktor, {{ITER|CERN}}, entsteht in Südfrankreich. Bei der {{Laserfusion|Kernspaltung}} beschießen Laser ein winziges Kügelchen aus Deuterium und Tritium.',
+ fb:['Deuterium und Tritium sind Isotope des Wasserstoffs.','Ein Tokamak ist ein ringförmiges Gefäß mit riesigen Magnetspulen.','Das Plasma besteht aus geladenen Teilchen, Magnetfelder halten sie fest.','CERN ist ein Teilchenbeschleuniger bei Genf.','Laser pressen das Kügelchen von allen Seiten zusammen.'],
+ lsg:'D-T-Fusion im Tokamak (Magnetfelder, zum Beispiel ITER) oder durch Laserfusion.'},
+{id:'kp-fusion-vergleich-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Spaltung oder Fusion?',text:'Eine Uranspaltung liefert rund 200 MeV, eine D-T-Fusion nur 17,6 MeV. Trotzdem liefert die Fusion pro Kilogramm Brennstoff etwa viermal so viel Energie. Warum?',
+ opts:['Bei der Fusion gewinnt jedes Nukleon viel mehr Energie, und ein Kilogramm enthält immer etwa gleich viele Nukleonen.','Wasserstoff brennt heißer als Uran.','Bei der Fusion entsteht eine Kettenreaktion.','Uran verliert beim Transport einen Teil seiner Energie.'],
+ fb:['','Bei der Kernfusion wird nichts verbrannt.','Bei der Fusion gibt es keine Kettenreaktion.','Das hat mit dem Transport nichts zu tun.'],
+ lsg:'Bei der Spaltung teilen sich 236 Nukleonen 200 MeV (rund 0,85 MeV pro Nukleon), bei der D-T-Fusion 5 Nukleonen 17,6 MeV (3,5 MeV pro Nukleon). Pro Kilogramm zählt die Energie pro Nukleon.'},
+{id:'kp-fusion-vorteile-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Vorteile der Fusion',text:'Was wäre ein Vorteil eines Fusionskraftwerks gegenüber einem Kernkraftwerk?',
+ opts:['Eine unkontrollierte Kettenreaktion ist unmöglich: Bei einer Störung kühlt das Plasma ab und die Fusion erlischt.','Es braucht keine hohe Temperatur.','Es liefert schon seit 2022 Strom ins Netz.','Es entstehen überhaupt keine radioaktiven Stoffe.'],
+ fb:['','Fusion braucht über 100 Millionen Grad.','Bisher liefert keine Anlage mehr Energie, als sie aus dem Stromnetz braucht.','Die Reaktorwände werden durch die Neutronen radioaktiv. Langlebigen Atommüll wie bei der Spaltung gibt es aber nicht.'],
+ lsg:'Bei der Fusion gibt es keine Kettenreaktion, die durchgehen kann, und keinen langlebigen Atommüll. Der Brennstoff Deuterium ist im Meerwasser fast unbegrenzt vorhanden.'},
+{id:'kp-spalt-fusion-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Begriffe der Kernenergie',text:'Ordne jedem Begriff die passende Beschreibung zu.',
+ paare:[['Kernspaltung','ein schwerer Kern zerplatzt in zwei mittelschwere Kerne'],['Kernfusion','leichte Kerne verschmelzen zu einem schwereren Kern'],['Kettenreaktion','die Neutronen einer Spaltung spalten weitere Kerne'],['Plasma','Gas aus Atomkernen und freien Elektronen']],extra:['ein Kern sendet ein Elektron aus'],
+ lsg:'Ein Kern, der ein Elektron aussendet, macht einen β⁻-Zerfall. Das gehört zur Radioaktivität.'},
+{id:'kp-zerfall-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Was ändert sich beim Zerfall?',text:'Trag ein, um wie viel sich Protonenzahl Z und Massenzahl A ändern. Schreib + oder − vor die Zahl, 0 für „bleibt gleich“.',
+ tab:[['Zerfall','Z ändert sich um','A ändert sich um'],['α (Heliumkern)','?−2','?−4'],['β⁻ (Elektron)','?+1','?0'],['β⁺ (Positron)','?−1','?0'],['γ','?0','?0']],
+ fe:{0:[['2','Der Kern verliert 2 Protonen: Z wird kleiner, also −2.']],1:[['4','Der Kern verliert 4 Nukleonen: A wird kleiner, also −4.'],['-2','Ein α-Teilchen hat 2 Protonen und 2 Neutronen, also 4 Nukleonen.']],2:[['-1','Beim β⁻-Zerfall wird ein Neutron zum Proton: Z wird um 1 größer.']],3:[['1','Aus einem Neutron wird ein Proton. Die Zahl der Nukleonen bleibt gleich.'],['-1','Aus einem Neutron wird ein Proton. Die Zahl der Nukleonen bleibt gleich.']],4:[['1','Beim β⁺-Zerfall wird ein Proton zum Neutron: Z wird um 1 kleiner.']],5:[['1','Aus einem Proton wird ein Neutron. Die Zahl der Nukleonen bleibt gleich.'],['-1','Aus einem Proton wird ein Neutron. Die Zahl der Nukleonen bleibt gleich.']]},
+ hint:'α: 2 Protonen und 2 Neutronen weg. β⁻: Neutron → Proton. β⁺: Proton → Neutron. γ: nur Energie.',lsg:'α: Z − 2, A − 4. β⁻: Z + 1, A gleich. β⁺: Z − 1, A gleich. γ: nichts ändert sich.'},
+{id:'kp-betaplus-mc',typ:'mc',m:2,th:'Kernphysik',ti:'β⁺-Zerfall',text:'Fluor-18 (9 Protonen) ist ein β⁺-Strahler. Was passiert beim Zerfall?',
+ opts:['Ein Proton wird zum Neutron: Es entsteht Sauerstoff-18 (8 Protonen).','Ein Neutron wird zum Proton: Es entsteht Neon-18 (10 Protonen).','Ein Heliumkern fliegt weg: Es entsteht Stickstoff-14.','Nur die Energie ändert sich, das Element bleibt gleich.'],
+ fb:['','Das ist der β⁻-Zerfall. Beim β⁺-Zerfall fliegt ein Positron weg.','Das wäre ein α-Zerfall.','Das ist γ-Strahlung.'],
+ lsg:'β⁺-Zerfall: Ein Proton wird zum Neutron, ein Positron fliegt weg. Aus 9 Protonen werden 8: Sauerstoff-18. Fluor-18 verwendet man in der Medizin für PET-Untersuchungen.'},
+{id:'kp-magnet-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Strahlung im Magnetfeld',text:'Die Strahlung eines radioaktiven Präparats fliegt durch ein Magnetfeld. Welche Strahlung wird nicht abgelenkt?',
+ opts:['γ-Strahlung, weil sie keine Ladung hat','α-Strahlung, weil sie so schwer ist','β-Strahlung, weil Elektronen so leicht sind','Alle werden gleich stark abgelenkt.'],
+ fb:['','α-Teilchen werden wenig abgelenkt, aber sie werden abgelenkt: Sie sind positiv geladen.','Gerade die leichten Elektronen werden am stärksten abgelenkt.','α und β werden in entgegengesetzte Richtungen abgelenkt, γ gar nicht.'],
+ lsg:'Das Magnetfeld lenkt nur geladene Teilchen ab: α (positiv, schwer) schwach, β⁻ (negativ, leicht) stark in die Gegenrichtung. γ-Strahlung ist ungeladen und fliegt geradeaus.'},
+{id:'kp-kurz-lang-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Kurze oder lange Halbwertszeit',text:'Zwei Proben haben gleich viele radioaktive Kerne. Jod-131 hat eine Halbwertszeit von 8 Tagen, Cäsium-137 von 30 Jahren. Welche Aussage stimmt?',
+ opts:['Jod strahlt anfangs viel stärker, ist aber nach einigen Monaten fast verschwunden.','Cäsium strahlt anfangs stärker, weil es länger hält.','Beide strahlen gleich stark, nur verschieden lange.','Jod strahlt länger, weil 8 Tage kürzer sind.'],
+ fb:['','Lange Halbwertszeit heißt: Es zerfallen nur wenige Kerne pro Sekunde. Cäsium strahlt schwächer, dafür sehr lange.','Bei Jod zerfallen in jeder Sekunde viel mehr Kerne: Es strahlt stärker.','Nach 8 Tagen ist schon die Hälfte des Jods zerfallen, beim Cäsium dauert das 30 Jahre.'],
+ lsg:'Kurze Halbwertszeit: Viele Kerne zerfallen pro Sekunde, der Stoff strahlt stark, ist aber bald verbraucht. Lange Halbwertszeit: schwache Strahlung, dafür sehr lange.'},
+{id:'kp-aktivitaet-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Aktivität',text:'Was gibt die Aktivität in Becquerel (Bq) an?',
+ opts:['wie viele Kerne pro Sekunde zerfallen','wie viel Energie der Körper pro Kilogramm aufnimmt','nach welcher Zeit die Hälfte der Kerne zerfallen ist','wie schädlich die Strahlung für den Menschen ist'],
+ fb:['','Das ist die Energiedosis (Einheit Gray).','Das ist die Halbwertszeit.','Das gibt die Äquivalentdosis an (Einheit Sievert).'],
+ lsg:'1 Becquerel = 1 Zerfall pro Sekunde. Dein Körper hat eine Aktivität von rund 8000 Bq.'},
+{id:'kp-dino-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Ein Dinosaurierknochen',text:'Kann man mit der C-14-Methode das Alter eines Dinosaurierknochens (rund 70 Millionen Jahre) bestimmen?',
+ opts:['Nein. Nach so langer Zeit ist praktisch kein C-14 mehr übrig. Die Methode reicht nur bis etwa 50 000 Jahre.','Ja, man muss nur genau genug messen.','Ja, weil Knochen besonders viel C-14 enthalten.','Nein, weil Dinosaurier keinen Kohlenstoff enthielten.'],
+ fb:['','70 Millionen Jahre sind über 12 000 Halbwertszeiten. Es ist kein einziger C-14-Kern mehr übrig.','Auch Knochen enthalten nur sehr wenig C-14, und nach 70 Millionen Jahren ist alles zerfallen.','Auch Dinosaurier bestanden aus Kohlenstoffverbindungen. Das Problem ist die Halbwertszeit.'],
+ lsg:'Nach etwa 50 000 Jahren (rund 9 Halbwertszeiten) ist zu wenig C-14 übrig. Für Dinosaurier verwendet man andere radioaktive Stoffe mit viel längerer Halbwertszeit im umgebenden Gestein.'},
+{id:'kp-strahlenkrankheit-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Wirkung auf den Körper',text:'Ionisierende Strahlung kann die Erbsubstanz {{DNA|Haut}} in den Zellen schädigen. Bei einer hohen Dosis auf einmal (mehr als etwa 1 Sievert) kommt es zur {{Strahlenkrankheit|Grippe}}. Auch kleine Dosen können Jahre später {{Krebs|Fieber}} auslösen. Die Dosis bestimmt dann die {{Wahrscheinlichkeit|Schwere}} der Erkrankung.',
+ fb:['Am folgenschwersten sind Schäden an der Erbsubstanz im Zellkern.','Bei sehr hoher Dosis sterben viele Zellen auf einmal ab: akute Strahlenkrankheit.','Ein unreparierter Fehler in der DNA kann dazu führen, dass sich eine Zelle unkontrolliert teilt.','Bei Spätschäden macht eine höhere Dosis die Krankheit wahrscheinlicher, aber nicht schwerer.'],
+ lsg:'Strahlung schädigt die DNA. Hohe Dosis auf einmal: Strahlenkrankheit. Auch kleine Dosen können Krebs auslösen; die Dosis bestimmt die Wahrscheinlichkeit.'},
+{id:'kp-dosis-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Energiedosis und Äquivalentdosis',text:'Eine Person mit 50 kg nimmt durch Strahlung die Energie 0,01 J auf. Fülle die Tabelle aus.',
+ tab:[['','Wert'],['Energiedosis D = E : m in Gy','?0,0002'],['Energiedosis in mGy (1 Gy = 1000 mGy)','?0,2'],['Äquivalentdosis bei γ-Strahlung (q = 1) in mSv','?0,2'],['Äquivalentdosis bei α-Strahlung (q = 20) in mSv','?4']],fol:{1:'1000*c0',2:'c1',3:'20*c1'},
+ fe:{0:[['5000','Du hast m : E gerechnet. Die Dosis ist Energie durch Masse: 0,01 J : 50 kg.'],['0.5','Du hast mal gerechnet. Die Dosis ist Energie durch Masse.']],1:[['0.0002','Das ist noch in Gray. In Milligray: mal 1000.']],3:[['0.2','α-Strahlung schädigt 20-mal so stark: H = 20 · D.'],['0.01','Mal 20, nicht durch 20.']]},
+ hint:'D = E : m, dann H = q · D',lsg:'D = 0,01 J : 50 kg = 0,0002 Gy = 0,2 mGy. Bei γ-Strahlung H = 1 · 0,2 = 0,2 mSv, bei α-Strahlung H = 20 · 0,2 = 4 mSv.'},
+{id:'kp-radon-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Die größte Strahlenquelle',text:'Woher kommt in Österreich der größte Teil der Strahlung, die ein Mensch pro Jahr abbekommt?',
+ opts:['vom radioaktiven Gas Radon aus dem Boden','von Kernkraftwerken in den Nachbarländern','vom Unfall in Tschernobyl','von Handys und WLAN'],
+ fb:['','Kernkraftwerke im Normalbetrieb tragen nur einen winzigen Teil bei.','Tschernobyl trägt heute weniger als 0,01 mSv pro Jahr bei.','Handy und WLAN senden keine ionisierende Strahlung.'],
+ lsg:'Radon ist die größte Quelle (etwas mehr als die Hälfte der natürlichen Strahlung), besonders in Granitgebieten wie dem Mühlviertel. Danach kommt die Medizin (Röntgen, CT).'},
+{id:'kp-abstand-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Abstand halten',text:'Du stehst 1 m von einer γ-Quelle entfernt und gehst auf 3 m zurück. Wie ändert sich die Strahlung, die dich trifft?',
+ opts:['Sie sinkt auf ein Neuntel.','Sie sinkt auf ein Drittel.','Sie bleibt gleich, γ-Strahlung reicht sehr weit.','Sie sinkt auf ein Sechstel.'],
+ fb:['','Die Strahlung verteilt sich auf eine Kugelfläche. Dreifacher Abstand heißt neunfache Fläche.','γ-Strahlung reicht weit, verteilt sich aber auf eine immer größere Fläche.','Doppelter Abstand: ein Viertel. Dreifacher Abstand: 3 · 3 = 9, also ein Neuntel.'],
+ hint:'Doppelter Abstand: nur noch ein Viertel.',lsg:'Die Strahlung verteilt sich auf eine Kugelfläche, die mit dem Quadrat des Abstands wächst. Dreifacher Abstand: 3 · 3 = 9-fache Fläche, also ein Neuntel der Strahlung.'},
+{id:'kp-jod-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Jodtabletten',text:'Warum verteilt man bei einem Reaktorunfall Jodtabletten?',
+ opts:['Die Schilddrüse wird mit normalem Jod gefüllt und nimmt das radioaktive Jod-131 nicht mehr auf.','Jod schirmt die γ-Strahlung ab.','Jod macht radioaktive Stoffe unschädlich.','Jod heilt die Strahlenkrankheit.'],
+ fb:['','Eine Tablette schirmt keine Strahlung ab.','Jod verändert die radioaktiven Kerne nicht.','Jodtabletten schützen nur die Schilddrüse vor radioaktivem Jod.'],
+ lsg:'Der Körper speichert Jod in der Schilddrüse. Ist sie mit normalem Jod „voll“, nimmt sie das radioaktive Jod-131 nicht mehr auf. Die Tabletten wirken nur, wenn man sie rechtzeitig nimmt.'},
+{id:'kp-lebensmittel-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Bestrahlte Lebensmittel',text:'Jemand sagt: „Bestrahlte Lebensmittel sind radioaktiv.“ Stimmt das?',
+ opts:['Nein. Die γ-Strahlung tötet Keime ab, macht die Lebensmittel aber nicht radioaktiv.','Ja, sie strahlen danach einige Tage.','Ja, für immer.','Nur wenn man sie danach kocht.'],
+ fb:['','γ-Strahlung verändert die Atomkerne der Lebensmittel nicht. Sie werden nicht radioaktiv.','Bestrahlte Lebensmittel strahlen nicht.','Kochen hat damit nichts zu tun.'],
+ lsg:'Bestrahlen ist nicht dasselbe wie Verseuchen: Die Strahlung geht durch und tötet Keime, aber es bleiben keine radioaktiven Stoffe zurück. Genauso sterilisiert man Verbandsmaterial.'},
 {id:'kp-aufbau-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Protonen, Neutronen, Massenzahl',text:'Fülle die Tabelle aus. Die Massenzahl ist die Zahl aller Teilchen im Kern: Protonen + Neutronen.',
  tab:[['Kern','Protonen','Neutronen','Massenzahl'],['Kohlenstoff-12','6','?6','12'],['Kohlenstoff-14','?6','?8','14'],['Helium-4','2','2','?4'],['Uran-238','92','?146','238']],
  fe:{0:[['12','12 ist die Massenzahl. Neutronen = Massenzahl − Protonen.']],1:[['14','Die Protonenzahl legt das Element fest: Kohlenstoff hat immer 6 Protonen.'],['8','8 sind die Neutronen. Kohlenstoff hat immer 6 Protonen.']],2:[['14','14 ist die Massenzahl. Neutronen = 14 − 6.']],4:[['238','238 ist die Massenzahl. Neutronen = 238 − 92.'],['330','Du hast addiert. Neutronen = Massenzahl − Protonen.']]},
@@ -572,7 +742,7 @@ const BANK=[
  tab:[['','Radium (vorher)','α-Teilchen','neuer Kern (nachher)'],['Protonen','88','?2','?86'],['Massenzahl','226','?4','?222']],fol:{1:'88-c0',3:'226-c2'},
  fe:{1:[['90','Beim Alphazerfall gehen 2 Protonen weg, sie kommen nicht dazu.']],2:[['2','Das α-Teilchen hat 2 Protonen und 2 Neutronen, also die Massenzahl 4.']],3:[['230','Das α-Teilchen nimmt 4 Teilchen mit: 226 − 4.'],['224','Das α-Teilchen hat die Massenzahl 4, nicht 2.']]},
  hint:'Ein α-Teilchen ist ein Heliumkern: 2 Protonen und 2 Neutronen.',lsg:'Protonen: 88 − 2 = 86, Massenzahl: 226 − 4 = 222. Der Kern mit 86 Protonen ist Radon: Es entsteht Radon-222, ein radioaktives Gas.'},
-{id:'kp-schutz',typ:'luecke',m:2,th:'Kernphysik',ti:'Strahlenschutz',text:'Gegen Strahlung schützen drei Regeln: möglichst großer {{Abstand|Druck|Lärm}} zur Quelle, eine gute {{Abschirmung|Beleuchtung|Kühlung}} und eine möglichst {{kurze|lange}} Aufenthaltsdauer. Besonders gefährlich sind Alphastrahler, wenn sie {{in den Körper|auf die Kleidung}} gelangen, zum Beispiel das radioaktive Gas Radon beim Einatmen.',
+{id:'kp-schutz',typ:'luecke',m:2,th:'Kernphysik',ti:'Strahlenschutz',text:'Gegen Strahlung von außen schützen drei Regeln: möglichst großer {{Abstand|Druck|Lärm}} zur Quelle, eine gute {{Abschirmung|Beleuchtung|Kühlung}} und eine möglichst {{kurze|lange}} Aufenthaltsdauer. Besonders gefährlich sind Alphastrahler, wenn sie {{in den Körper|auf die Kleidung}} gelangen, zum Beispiel das radioaktive Gas Radon beim Einatmen.',
  lsg:'Abstand, Abschirmung, kurze Aufenthaltsdauer. α-Strahlung hat außen keine Wirkung (schon die Haut hält sie auf), im Körper (Lunge) ist sie aber sehr schädlich.'},
 {id:'kp-tscherno-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Cäsium aus Tschernobyl',text:'Nach dem Reaktorunfall von Tschernobyl 1986 fiel auch in Österreich radioaktives Cäsium-137 auf die Böden. Seine Halbwertszeit beträgt rund 30 Jahre. Fülle die Tabelle aus.',
  tab:[['Jahr','1986','2016','2046','2076'],['vergangene Halbwertszeiten','0','?1','?2','?3'],['noch vorhandenes Cäsium in %','100','?50','?25','?12,5']],fol:{4:'c3/2',5:'c4/2'},
@@ -1229,7 +1399,7 @@ function mcCheck(t,key,I,tol){
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
     const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
-    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
+    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
     const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>near(nums[w0],evc(tplRaw(String(e),I.vals,{}).replace(/−/g,'-'))));const tip=fe?fe[1]:t.fb?.[w0];
@@ -1253,55 +1423,1340 @@ const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
 const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht von Hand ändern: erzeugt von tools/physik_pfade_gen.py */
 [
  {
-  "id": "v-ph2-kernphysik",
+  "id": "v-ph2-atomkern",
   "m": 2,
   "v": 1,
-  "titel": "Kernphysik",
-  "beschr": "Vom Aufbau des Atomkerns über radioaktive Strahlung und Halbwertszeit (Wie alt ist Ötzi?) bis zu Kernspaltung und Kernfusion. Mit sechs Animationen zum Ausprobieren, ohne Zerfallsgesetz. Etwa 60 Minuten.",
+  "titel": "Der Atomkern",
+  "beschr": "Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "1991 entdeckten zwei Wanderer in den Ötztaler Alpen einen Toten im Eis. Zuerst dachte man an einen verunglückten Bergsteiger. Heute weiß man: Ötzi lebte vor rund **5300 Jahren**.\n\n**Aber woher weiß man das so genau?** Ötzi hatte ja keinen Ausweis dabei. Die Antwort steckt in seinen Atomkernen: Ein winziger Teil davon ist radioaktiv und wirkt wie eine Uhr, die seit seinem Tod läuft.\n\nIn diesem Lernpfad erfährst du,\n1. woraus ein Atomkern besteht,\n2. welche Strahlung radioaktive Kerne aussenden und wie man sich davor schützt,\n3. was die Halbwertszeit ist und wie man damit Ötzis Alter bestimmt,\n4. wie Kernkraftwerke und die Sonne Energie aus Atomkernen gewinnen.\n\nZum Ausprobieren gibt es Animationen. Rechnen musst du kaum."
+    "titel": "Ein Schuss auf eine Goldfolie",
+    "text": "[[Animation rutherford]]\n\n**Wie sieht ein Atom innen aus?** Ist es massiv wie eine Billardkugel? Um 1900 stellte man es sich wie einen **Rosinenkuchen** vor: eine gleichmäßig verteilte, positiv geladene Masse, in der die negativen Elektronen stecken wie Rosinen (Modell von Thomson).\n\nErnest Rutherford wollte das 1909 bis 1911 mit Hans Geiger und Ernest Marsden prüfen. Sie schossen **α-Teilchen** (kleine, schnelle, positiv geladene Teilchen) auf eine hauchdünne **Goldfolie**.\n\n**Probier es aus:** Stell zuerst „Erwartung: Rosinenkuchen“ ein, dann „Wirklichkeit: Atomkern“. Wie viele Teilchen prallen zurück?\n\n**Erwartung:** Alle α-Teilchen fliegen fast ungestört durch, so wie eine Gewehrkugel durch einen Kuchen.\n**Beobachtung:** Fast alle flogen tatsächlich geradeaus. Aber ganz wenige wurden stark abgelenkt, einige prallten sogar zurück! Rutherford war verblüfft: als ob eine Kanonenkugel von einem Blatt Papier abprallt.\n\n> **Atommodell von Rutherford:** Das Atom ist fast leer.\n> Fast die ganze Masse und die ganze positive Ladung sitzen in einem winzigen **Atomkern** in der Mitte.\n> In der **Atomhülle** rundherum bewegen sich die negativen **Elektronen**.\n\nWie klein der Kern ist: Wäre ein Atom so groß wie ein Fußballstadion, dann wäre der Kern ein Sandkorn am Anstoßpunkt. Der Kern ist rund **100 000-mal kleiner** als das Atom.\n\nRutherfords Idee wird bis heute verwendet: Am CERN in Genf schießt man Teilchen aufeinander und schließt aus ihren Bahnen auf das Innere. So weiß man heute, dass Protonen und Neutronen selbst aus noch kleineren Teilchen bestehen, den **Quarks**."
    },
    {
     "typ": "text",
-    "titel": "Was steckt im Atomkern?",
-    "text": "[[Animation kern]]\n\nÖtzis Knochen enthalten Kohlenstoff, so wie jedes Lebewesen. **Sind alle Kohlenstoffatome gleich?** Fast: Sie unterscheiden sich in ihrem Kern.\n\nJedes Atom hat in der Mitte einen winzigen **Atomkern**, außen herum sind die Elektronen. Wäre ein Atom so groß wie ein Fußballstadion, dann wäre der Kern nur so groß wie ein Stecknadelkopf. Trotzdem steckt fast die ganze Masse im Kern.\n\nDer Kern besteht aus zwei Sorten von Teilchen: **Protonen** (positiv geladen) und **Neutronen** (ohne Ladung). Zusammen heißen sie **Nukleonen**, also Kernteilchen.\n\n> **Protonenzahl:** legt das Element fest. Kohlenstoff hat immer 6 Protonen.\n> **Massenzahl** = Protonen + Neutronen (die Zahl in „Kohlenstoff-14“)\n> **Isotope:** Kerne desselben Elements (gleich viele Protonen) mit verschieden vielen Neutronen, z. B. C-12 und C-14.\n\n**Probier es im Kernbaukasten aus:** Mach aus C-12 ein C-14. Gib dann ein Proton dazu. Was wird aus dem Kohlenstoff?\n\nC-12 (6 Protonen, 6 Neutronen) ist stabil. C-14 hat 2 Neutronen mehr. Solche Kerne halten nicht ewig: Sie sind **radioaktiv**. Von einer Billion Kohlenstoffatomen in deinem Körper ist ungefähr eines ein C-14."
+    "titel": "Protonen und Neutronen",
+    "text": "[[Animation kern]]\n\n**Warum ist Gold Gold und Blei Blei?** Beide sind schwere Metalle, und doch sind sie ganz verschieden. Den Unterschied macht der Atomkern.\n\nDer Kern besteht aus zwei Sorten von Teilchen: **Protonen** (positiv geladen) und **Neutronen** (ohne Ladung). Beide sind fast gleich schwer. Zusammen heißen sie **Nukleonen**, also Kernteilchen.\n\n> **Protonenzahl Z:** legt das Element fest (Gold hat 79 Protonen, Blei 82).\n> **Neutronenzahl N:** Zahl der Neutronen\n> **Massenzahl A = Z + N:** Zahl aller Nukleonen\n> **Schreibweise:** ²³⁵₉₂U heißt Uran-235: oben die Massenzahl A = 235, unten die Protonenzahl Z = 92, also N = 235 − 92 = 143 Neutronen.\n\n**Probier es im Kernbaukasten aus:** Mach aus C-12 ein C-14. Gib dann ein Proton dazu. Was wird aus dem Kohlenstoff?\n\nKerne desselben Elements können verschieden viele Neutronen haben. Sie heißen **Isotope**. Chemisch verhalten sie sich gleich, nur ihre Masse ist verschieden, und manche sind radioaktiv.\n\n| Element | Isotope | Bemerkung |\n| Wasserstoff | ¹H, ²H (Deuterium), ³H (Tritium) | Deuterium und Tritium braucht man für die Kernfusion |\n| Kohlenstoff | C-12, C-13, C-14 | C-14 ist radioaktiv und verrät das Alter von Funden |\n| Uran | U-235, U-238 | U-235 lässt sich spalten (Kernkraftwerk) |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Aufbau des Kerns",
+    "titel": "Übung 1: Rutherford und der Aufbau des Kerns",
     "aufgaben": [
+     "kp-ruth-mc",
+     "kp-ruth-luecke",
      "kp-aufbau-tab",
-     "kp-isotope"
+     "kp-schreibweise-tab",
+     "kp-isotope",
+     "kp-wasserstoff-zuord"
     ]
    },
    {
     "typ": "text",
-    "titel": "Radioaktive Strahlung: α, β und γ",
-    "text": "[[Animation zerfallsarten]]\n\n**Was passiert mit einem C-14-Kern?** Irgendwann wandelt er sich um und schleudert dabei etwas heraus. Das nennt man **radioaktive Strahlung**. Es gibt drei Arten. Probier sie in der Animation aus.\n\n> | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? |\n> | α (Alpha) | ein Heliumkern: 2 Protonen + 2 Neutronen | 2 Protonen und 2 Neutronen weniger: ein anderes Element |\n> | β (Beta) | ein schnelles Elektron | ein Neutron wird zum Proton: ein anderes Element |\n> | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie: Das Element bleibt gleich |\n\nC-14 ist ein **Betastrahler**: Ein Neutron wird zum Proton. Aus 6 Protonen werden 7, aus Kohlenstoff wird Stickstoff.\n\n**Und was hat das mit Ötzi zu tun?** Solange ein Lebewesen lebt, nimmt es mit der Nahrung (Pflanzen aus der Luft) immer neues C-14 auf. Nach dem Tod kommt nichts mehr dazu. Ab dann wird das C-14 langsam weniger: Die Uhr beginnt zu laufen."
+    "titel": "Was hält den Kern zusammen?",
+    "text": "[[Animation kernkraft]]\n\nIm Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**\n\nDie Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren, drücken einander mit rund **230 N** weg. So stark zieht die Erde an einem Koffer mit 23 kg, und das bei winzigen Teilchen!\n\nEs muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.\n\n**Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.\n\n> | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |\n> | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |\n> | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |\n> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |\n> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |\n\nDie schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen."
    },
    {
     "typ": "text",
-    "titel": "Wie schützt man sich vor Strahlung?",
-    "text": "[[Animation abschirmung]]\n\n**Kann ein Blatt Papier vor radioaktiver Strahlung schützen?** Bei einer Strahlungsart schon! Probier in der Animation aus, welche Strahlung wo hängen bleibt.\n\n> | Strahlung | wird aufgehalten von |\n> | α | einem Blatt Papier oder der obersten Hautschicht |\n> | β | einigen Millimetern Aluminium |\n> | γ | dicken Schichten aus Blei oder Beton (nur abgeschwächt, nie ganz) |\n\nRadioaktive Strahlung kann Zellen schädigen und Krebs auslösen. Darum gelten drei Schutzregeln:\n\n> **Strahlenschutz:** großer **Abstand**, gute **Abschirmung**, kurze **Aufenthaltsdauer**\n\n**Achtung, Ausnahme:** α-Strahlung ist von außen harmlos, weil schon die Haut sie aufhält. Gelangt ein α-Strahler aber in den Körper, ist er besonders gefährlich. Das passiert zum Beispiel mit **Radon**, einem radioaktiven Gas aus dem Boden. Radon ist die größte natürliche Strahlenquelle in Österreich. Regelmäßiges Lüften hilft."
+    "titel": "Welche Kerne sind stabil?",
+    "text": "[[Grafik 1]]\n\n**Kann man beliebig viele Neutronen in einen Kern stopfen?** Nein. Man kennt über 3000 verschiedene Kernsorten, aber nur rund **250** davon sind stabil. Alle anderen sind **radioaktiv**: Sie wandeln sich früher oder später von selbst um.\n\nIn der Grafik ist jeder stabile Kern ein Punkt. Bei leichten Kernen liegen die Punkte auf der Linie N = Z: gleich viele Neutronen wie Protonen, zum Beispiel C-12 mit 6 und 6.\n\nJe mehr Protonen ein Kern hat, desto stärker stoßen sie einander ab. Neutronen helfen: Sie ziehen über die Kernkraft mit an, stoßen aber nicht ab. Darum biegt das Band nach oben: Blei-208 hat 82 Protonen und schon 126 Neutronen.\n\n> **Leichte Kerne** sind stabil, wenn sie etwa gleich viele Neutronen wie Protonen haben.\n> **Schwere Kerne** brauchen einen **Neutronenüberschuss**.\n> Ab 83 Protonen ist **kein Kern mehr stabil**, alle sind radioaktiv (zum Beispiel Uran).\n> Kerne mit zu vielen oder zu wenigen Neutronen sind radioaktiv.",
+    "graphs": [
+     {
+      "x": "Protonenzahl Z",
+      "y": "Neutronenzahl N",
+      "xmax": 100,
+      "ymax": 150,
+      "xstep": 20,
+      "ystep": 25,
+      "kurven": [
+       {
+        "f": "x",
+        "von": 0,
+        "bis": 100,
+        "name": "N = Z",
+        "strich": "7 5",
+        "farbe": "#888888"
+       },
+       {
+        "p": [
+         [
+          1,
+          1
+         ],
+         [
+          2,
+          2
+         ],
+         [
+          3,
+          3
+         ],
+         [
+          4,
+          4
+         ],
+         [
+          5,
+          5
+         ],
+         [
+          6,
+          6
+         ],
+         [
+          7,
+          7
+         ],
+         [
+          8,
+          8
+         ],
+         [
+          9,
+          10
+         ],
+         [
+          10,
+          10
+         ],
+         [
+          10,
+          11
+         ],
+         [
+          10,
+          12
+         ],
+         [
+          11,
+          12
+         ],
+         [
+          12,
+          12
+         ],
+         [
+          12,
+          13
+         ],
+         [
+          12,
+          14
+         ],
+         [
+          13,
+          14
+         ],
+         [
+          14,
+          14
+         ],
+         [
+          14,
+          15
+         ],
+         [
+          14,
+          16
+         ],
+         [
+          15,
+          16
+         ],
+         [
+          16,
+          16
+         ],
+         [
+          16,
+          18
+         ],
+         [
+          17,
+          19
+         ],
+         [
+          18,
+          18
+         ],
+         [
+          18,
+          20
+         ],
+         [
+          18,
+          22
+         ],
+         [
+          19,
+          21
+         ],
+         [
+          20,
+          20
+         ],
+         [
+          20,
+          22
+         ],
+         [
+          20,
+          23
+         ],
+         [
+          20,
+          24
+         ],
+         [
+          21,
+          24
+         ],
+         [
+          22,
+          22
+         ],
+         [
+          22,
+          24
+         ],
+         [
+          22,
+          25
+         ],
+         [
+          22,
+          26
+         ],
+         [
+          23,
+          26
+         ],
+         [
+          24,
+          26
+         ],
+         [
+          24,
+          28
+         ],
+         [
+          24,
+          30
+         ],
+         [
+          25,
+          29
+         ],
+         [
+          26,
+          28
+         ],
+         [
+          26,
+          30
+         ],
+         [
+          26,
+          32
+         ],
+         [
+          27,
+          32
+         ],
+         [
+          28,
+          30
+         ],
+         [
+          28,
+          32
+         ],
+         [
+          28,
+          33
+         ],
+         [
+          28,
+          34
+         ],
+         [
+          29,
+          34
+         ],
+         [
+          30,
+          34
+         ],
+         [
+          30,
+          36
+         ],
+         [
+          30,
+          38
+         ],
+         [
+          31,
+          37
+         ],
+         [
+          32,
+          36
+         ],
+         [
+          32,
+          38
+         ],
+         [
+          32,
+          39
+         ],
+         [
+          32,
+          40
+         ],
+         [
+          33,
+          40
+         ],
+         [
+          34,
+          38
+         ],
+         [
+          34,
+          40
+         ],
+         [
+          34,
+          41
+         ],
+         [
+          34,
+          42
+         ],
+         [
+          34,
+          44
+         ],
+         [
+          35,
+          43
+         ],
+         [
+          36,
+          42
+         ],
+         [
+          36,
+          44
+         ],
+         [
+          36,
+          46
+         ],
+         [
+          37,
+          46
+         ],
+         [
+          38,
+          44
+         ],
+         [
+          38,
+          46
+         ],
+         [
+          38,
+          47
+         ],
+         [
+          38,
+          48
+         ],
+         [
+          38,
+          50
+         ],
+         [
+          39,
+          49
+         ],
+         [
+          40,
+          48
+         ],
+         [
+          40,
+          50
+         ],
+         [
+          40,
+          52
+         ],
+         [
+          41,
+          52
+         ],
+         [
+          42,
+          50
+         ],
+         [
+          42,
+          52
+         ],
+         [
+          42,
+          53
+         ],
+         [
+          42,
+          54
+         ],
+         [
+          42,
+          56
+         ],
+         [
+          44,
+          54
+         ],
+         [
+          44,
+          56
+         ],
+         [
+          44,
+          58
+         ],
+         [
+          45,
+          58
+         ],
+         [
+          46,
+          56
+         ],
+         [
+          46,
+          58
+         ],
+         [
+          46,
+          60
+         ],
+         [
+          46,
+          62
+         ],
+         [
+          47,
+          61
+         ],
+         [
+          48,
+          60
+         ],
+         [
+          48,
+          62
+         ],
+         [
+          48,
+          63
+         ],
+         [
+          48,
+          64
+         ],
+         [
+          48,
+          66
+         ],
+         [
+          49,
+          64
+         ],
+         [
+          50,
+          62
+         ],
+         [
+          50,
+          64
+         ],
+         [
+          50,
+          66
+         ],
+         [
+          50,
+          68
+         ],
+         [
+          51,
+          68
+         ],
+         [
+          52,
+          66
+         ],
+         [
+          52,
+          68
+         ],
+         [
+          52,
+          69
+         ],
+         [
+          52,
+          70
+         ],
+         [
+          52,
+          72
+         ],
+         [
+          53,
+          71
+         ],
+         [
+          54,
+          70
+         ],
+         [
+          54,
+          72
+         ],
+         [
+          54,
+          73
+         ],
+         [
+          54,
+          74
+         ],
+         [
+          54,
+          76
+         ],
+         [
+          55,
+          74
+         ],
+         [
+          56,
+          72
+         ],
+         [
+          56,
+          74
+         ],
+         [
+          56,
+          76
+         ],
+         [
+          56,
+          78
+         ],
+         [
+          57,
+          78
+         ],
+         [
+          58,
+          76
+         ],
+         [
+          58,
+          78
+         ],
+         [
+          58,
+          80
+         ],
+         [
+          58,
+          82
+         ],
+         [
+          59,
+          81
+         ],
+         [
+          60,
+          80
+         ],
+         [
+          60,
+          82
+         ],
+         [
+          60,
+          83
+         ],
+         [
+          60,
+          84
+         ],
+         [
+          60,
+          86
+         ],
+         [
+          62,
+          84
+         ],
+         [
+          62,
+          86
+         ],
+         [
+          62,
+          87
+         ],
+         [
+          62,
+          88
+         ],
+         [
+          62,
+          90
+         ],
+         [
+          63,
+          88
+         ],
+         [
+          64,
+          86
+         ],
+         [
+          64,
+          88
+         ],
+         [
+          64,
+          90
+         ],
+         [
+          64,
+          92
+         ],
+         [
+          65,
+          92
+         ],
+         [
+          66,
+          90
+         ],
+         [
+          66,
+          92
+         ],
+         [
+          66,
+          94
+         ],
+         [
+          66,
+          96
+         ],
+         [
+          67,
+          96
+         ],
+         [
+          68,
+          94
+         ],
+         [
+          68,
+          96
+         ],
+         [
+          68,
+          98
+         ],
+         [
+          68,
+          100
+         ],
+         [
+          69,
+          99
+         ],
+         [
+          70,
+          98
+         ],
+         [
+          70,
+          100
+         ],
+         [
+          70,
+          101
+         ],
+         [
+          70,
+          102
+         ],
+         [
+          70,
+          104
+         ],
+         [
+          71,
+          103
+         ],
+         [
+          72,
+          102
+         ],
+         [
+          72,
+          104
+         ],
+         [
+          72,
+          105
+         ],
+         [
+          72,
+          106
+         ],
+         [
+          72,
+          108
+         ],
+         [
+          73,
+          107
+         ],
+         [
+          74,
+          106
+         ],
+         [
+          74,
+          108
+         ],
+         [
+          74,
+          109
+         ],
+         [
+          74,
+          110
+         ],
+         [
+          74,
+          112
+         ],
+         [
+          75,
+          111
+         ],
+         [
+          76,
+          110
+         ],
+         [
+          76,
+          112
+         ],
+         [
+          76,
+          113
+         ],
+         [
+          76,
+          114
+         ],
+         [
+          76,
+          116
+         ],
+         [
+          77,
+          115
+         ],
+         [
+          78,
+          114
+         ],
+         [
+          78,
+          116
+         ],
+         [
+          78,
+          117
+         ],
+         [
+          78,
+          118
+         ],
+         [
+          78,
+          120
+         ],
+         [
+          79,
+          119
+         ],
+         [
+          80,
+          118
+         ],
+         [
+          80,
+          120
+         ],
+         [
+          80,
+          121
+         ],
+         [
+          80,
+          122
+         ],
+         [
+          80,
+          124
+         ],
+         [
+          81,
+          123
+         ],
+         [
+          82,
+          122
+         ],
+         [
+          82,
+          124
+         ],
+         [
+          82,
+          125
+         ],
+         [
+          82,
+          126
+         ],
+         [
+          82,
+          128
+         ]
+        ],
+        "nur": true,
+        "r": 2.6,
+        "farbe": "#1e8449"
+       }
+      ],
+      "marken": [
+       {
+        "x": 6,
+        "y": 6,
+        "t": "C-12",
+        "pos": "ol"
+       },
+       {
+        "x": 26,
+        "y": 30,
+        "t": "Fe-56",
+        "pos": "ol"
+       },
+       {
+        "x": 82,
+        "y": 126,
+        "t": "Pb-208",
+        "pos": "r"
+       },
+       {
+        "x": 92,
+        "y": 146,
+        "t": "U-238 (radioaktiv)",
+        "pos": "l"
+       }
+      ],
+      "unter": "Vereinfacht: Jeder grüne Punkt ist ein stabiler Kern. Schwere Kerne brauchen mehr Neutronen als Protonen."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Strahlung",
+    "titel": "Übung 2: Kräfte und stabile Kerne",
+    "aufgaben": [
+     "kp-kraefte-zuord",
+     "kp-kernkraft-mc",
+     "kp-neutronen-mc",
+     "kp-stabil-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Rutherford | Streuversuch mit α-Teilchen und Goldfolie: Das Atom ist fast leer, in der Mitte sitzt ein winziger Kern. |\n> | Atomkern | Protonen (positiv) und Neutronen (ohne Ladung), zusammen Nukleonen |\n> | Z, N, A | Protonenzahl, Neutronenzahl, Massenzahl A = Z + N |\n> | Isotope | gleiches Element (gleich viele Protonen), verschieden viele Neutronen |\n> | Kernkraft | sehr stark, aber nur bis zum Nachbarn; hält den Kern gegen die Abstoßung der Protonen zusammen |\n> | stabile Kerne | nur rund 250; schwere Kerne brauchen mehr Neutronen; ab 83 Protonen alle radioaktiv |\n\n**Wie geht es weiter?** Ein Atomkern wiegt weniger als seine einzelnen Teile. Wohin die Masse verschwindet und warum man damit Energie gewinnen kann, erfährst du im Lernpfad [[Lernpfad: Bindungsenergie und Massendefekt]]."
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-bindung",
+  "m": 2,
+  "v": 1,
+  "titel": "Bindungsenergie und Massendefekt",
+  "beschr": "Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Kern wiegt weniger als seine Teile",
+    "text": "[[Animation waage]]\n\n**Du baust aus vier Legosteinen ein kleines Haus. Ist das Haus leichter als die vier Steine?** Natürlich nicht. Bei Atomkernen ist es aber genau so!\n\nEin Heliumkern besteht aus 2 Protonen und 2 Neutronen. Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.\n\nMassen von Kernen misst man in der **atomaren Masseneinheit u**. Ein Nukleon hat ungefähr 1 u.\n\n| | Masse |\n| 2 Protonen (je 1,007 u) | 2,014 u |\n| 2 Neutronen (je 1,009 u) | 2,018 u |\n| alle 4 Teilchen einzeln | 4,032 u |\n| Heliumkern | 4,002 u |\n| Unterschied | 0,030 u |\n\n> **Massendefekt Δm:** Ein Atomkern ist **leichter** als seine Protonen und Neutronen zusammen.\n> Die fehlende Masse ist beim Zusammenbau als **Energie** frei geworden.\n\nDas klingt nach wenig: 0,030 u von 4,032 u, also weniger als 1 %. Aber diese Masse steckt in einer riesigen Energie, wie der nächste Schritt zeigt."
+   },
+   {
+    "typ": "text",
+    "titel": "E = m · c²",
+    "text": "**Wohin ist die Masse verschwunden?** Die Antwort fand Albert Einstein schon 1905: Masse und Energie sind zwei Formen derselben Sache. Masse kann sich in Energie verwandeln und umgekehrt.\n\n> **Einsteins Formel:** E = m · c²\n> E … Energie, m … Masse, c … Lichtgeschwindigkeit (300 000 km/s = 3 · 10⁸ m/s)\n> **Bindungsenergie:** die Energie, die beim Zusammenbau eines Kerns frei wird. Genauso viel Energie braucht man, um den Kern wieder in seine Teile zu zerlegen.\n\nWeil c so groß ist, steckt in einer winzigen Masse eine riesige Energie: **1 Gramm** Masse entspricht rund 90 Billionen Joule. Damit könnte man etwa **7000 Haushalte ein ganzes Jahr** lang mit Strom versorgen.\n\nFür die kleinen Energien im Atomkern verwendet man die Einheit **Megaelektronvolt (MeV)**. Beim Zusammenbau eines Heliumkerns werden rund **28 MeV** frei, also rund **7 MeV pro Nukleon**.\n\nZum Vergleich: Beim Verbrennen von Kohle oder Benzin (einer chemischen Reaktion) werden pro Atom nur einige **Elektronvolt** frei. Kernreaktionen liefern also rund **eine Million Mal so viel** Energie."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Massendefekt",
+    "aufgaben": [
+     "kp-massendefekt-tab",
+     "kp-defekt-mc",
+     "kp-zerlegen-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Bindungsenergiediagramm",
+    "text": "[[Grafik 1]]\n\n**Welcher Kern ist am festesten gebunden?** Dazu teilt man die Bindungsenergie durch die Zahl der Nukleonen: die **Bindungsenergie pro Nukleon**. Je größer sie ist, desto fester hält der Kern zusammen.\n\nIm Diagramm ist sie nach unten aufgetragen. So sieht es aus wie ein **Tal**: Je tiefer ein Kern liegt, desto stabiler ist er. Ganz unten, am tiefsten Punkt, liegen **Eisen und Nickel** mit fast 8,8 MeV pro Nukleon.\n\nWie eine Kugel, die ins Tal rollt, gibt ein Kern Energie ab, wenn er weiter nach unten kommt. Dafür gibt es zwei Wege:\n\n> **Zwei Wege zur Kernenergie**\n> **Kernspaltung:** Ein schwerer Kern (zum Beispiel Uran) zerfällt in zwei mittelschwere Kerne. Sie liegen tiefer: Energie wird frei.\n> **Kernfusion:** Leichte Kerne (zum Beispiel Wasserstoff) verschmelzen zu einem schwereren Kern. Er liegt viel tiefer: Energie wird frei.\n> Aus **Eisen** lässt sich auf keinem der beiden Wege Energie gewinnen.\n\nDarum ist Eisen auch die Endstation in den Sternen: Bis zum Eisen erzeugen sie ihre Energie durch Fusion, dann geht es nicht mehr weiter.",
+    "graphs": [
+     {
+      "x": "Massenzahl A",
+      "y": "Bindungsenergie pro Nukleon in MeV",
+      "xmax": 240,
+      "ymax": 9,
+      "xstep": 40,
+      "ystep": 1,
+      "yrev": true,
+      "kurven": [
+       {
+        "p": [
+         [
+          2,
+          1.11
+         ],
+         [
+          3,
+          2.83
+         ],
+         [
+          4,
+          7.07
+         ],
+         [
+          6,
+          5.33
+         ],
+         [
+          7,
+          5.61
+         ],
+         [
+          9,
+          6.46
+         ],
+         [
+          11,
+          6.93
+         ],
+         [
+          12,
+          7.68
+         ],
+         [
+          14,
+          7.48
+         ],
+         [
+          16,
+          7.98
+         ],
+         [
+          19,
+          7.78
+         ],
+         [
+          20,
+          8.03
+         ],
+         [
+          24,
+          8.26
+         ],
+         [
+          28,
+          8.45
+         ],
+         [
+          32,
+          8.49
+         ],
+         [
+          40,
+          8.55
+         ],
+         [
+          48,
+          8.72
+         ],
+         [
+          52,
+          8.78
+         ],
+         [
+          56,
+          8.79
+         ],
+         [
+          62,
+          8.79
+         ],
+         [
+          64,
+          8.74
+         ],
+         [
+          80,
+          8.69
+         ],
+         [
+          90,
+          8.71
+         ],
+         [
+          100,
+          8.6
+         ],
+         [
+          120,
+          8.5
+         ],
+         [
+          140,
+          8.38
+         ],
+         [
+          160,
+          8.18
+         ],
+         [
+          180,
+          8.04
+         ],
+         [
+          197,
+          7.92
+         ],
+         [
+          208,
+          7.87
+         ],
+         [
+          222,
+          7.69
+         ],
+         [
+          235,
+          7.59
+         ],
+         [
+          238,
+          7.57
+         ]
+        ],
+        "punkte": true,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 1.11,
+        "t": "Deuterium",
+        "pos": "r"
+       },
+       {
+        "x": 4,
+        "y": 7.07,
+        "t": "Helium-4",
+        "pos": "r"
+       },
+       {
+        "x": 56,
+        "y": 8.79,
+        "t": "Eisen-56",
+        "pos": "u"
+       },
+       {
+        "x": 235,
+        "y": 7.59,
+        "t": "Uran-235",
+        "pos": "ol"
+       }
+      ],
+      "unter": "Bindungsenergie pro Nukleon. Je tiefer ein Kern liegt, desto fester sind seine Nukleonen gebunden."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Energie liefert eine Uranspaltung?",
+    "text": "**Lohnt sich das überhaupt?** Lies im Diagramm grob ab:\n\n| | Bindungsenergie pro Nukleon |\n| Uran-235 | rund 7,6 MeV |\n| Bruchstücke (Massenzahl um 120) | rund 8,5 MeV |\n| Gewinn pro Nukleon | rund 0,9 MeV |\n\nDer Urankern hat 235 Nukleonen. Jedes gewinnt rund 0,9 MeV, zusammen also rund 0,9 · 235 ≈ **200 MeV pro Spaltung**. Beim Verbrennen eines Kohlenstoffatoms werden nur rund 4 eV frei: Eine Spaltung liefert also rund **50 Millionen Mal so viel**.\n\nBei der Fusion ist der Sprung noch größer: Von Deuterium (rund 1,1 MeV pro Nukleon) zu Helium-4 (rund 7,1 MeV) gewinnt jedes Nukleon rund 6 MeV.\n\n> **Je größer der Höhenunterschied im Diagramm, desto mehr Energie wird pro Nukleon frei.**\n> Kernspaltung: rund 200 MeV pro Spaltung. Kernfusion: pro Nukleon noch deutlich mehr.\n\nWie man diese Energie nutzt, erfährst du in den Lernpfaden [[Lernpfad: Kernspaltung]] und [[Lernpfad: Kernfusion]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Das Bindungsenergiediagramm",
+    "aufgaben": [
+     "kp-eisen-klick",
+     "kp-uran-ablesen-tab",
+     "kp-fusion-ablesen-tab",
+     "kp-eisen-mc",
+     "kp-zweiwege-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Massendefekt | Ein Kern ist leichter als seine Protonen und Neutronen zusammen. |\n> | E = m · c² | Masse und Energie lassen sich ineinander umwandeln. Eine winzige Masse ist eine riesige Energie. |\n> | Bindungsenergie | wird beim Zusammenbau frei; genauso viel braucht man zum Zerlegen |\n> | Bindungsenergie pro Nukleon | am größten bei Eisen und Nickel (fast 8,8 MeV): am tiefsten im Diagramm |\n> | Kernspaltung | schwere Kerne → mittelschwere: rund 200 MeV pro Spaltung |\n> | Kernfusion | leichte Kerne → schwerere: pro Nukleon noch mehr Energie |\n\nKernreaktionen liefern rund eine Million Mal so viel Energie wie chemische Reaktionen. Weiter geht es mit [[Lernpfad: Kernspaltung]]."
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-spaltung",
+  "m": 2,
+  "v": 1,
+  "titel": "Kernspaltung",
+  "beschr": "Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Ein Kraftwerk, das nie lief",
+    "text": "[[Animation spaltung]]\n\nIn **Zwentendorf** an der Donau steht ein fertig gebautes Kernkraftwerk, das nie Strom geliefert hat. Bei der Volksabstimmung am 5. November 1978 stimmten **50,47 %** dagegen. **Woher hätte es seine Energie bekommen?**\n\nAus der **Kernspaltung**. Entdeckt wurde sie 1938 in Berlin: Otto Hahn und Fritz Straßmann beschossen Uran mit Neutronen und fanden danach **Barium**, ein viel leichteres Element. Erklären konnte das die Wiener Physikerin **Lise Meitner**, die nach Schweden fliehen musste: Der Urankern war in zwei Teile zerplatzt.\n\n**Schau dir in der Animation an, was passiert:** Ein langsames Neutron trifft einen Uran-235-Kern. Der Kern wird zu Uran-236, gerät ins Schwingen wie ein Wassertropfen, schnürt sich ein und zerplatzt.\n\n> **Kernspaltung:** n + U-235 → Ba-141 + Kr-92 + 3 n + Energie\n> Es entstehen zwei mittelschwere Bruchstücke und 2 bis 3 neue Neutronen.\n> Nukleonen und Protonen bleiben erhalten: 1 + 235 = 141 + 92 + 3 und 92 = 56 + 36.\n> Pro Spaltung werden rund **200 MeV** frei, vor allem als Bewegungsenergie der Bruchstücke, also als **Wärme**."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kettenreaktion",
+    "text": "[[Animation kette]]\n\n**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?** Dann werden es immer mehr: eine **Kettenreaktion**.\n\n**Probier es aus:** Schieß ein Neutron ab, zuerst ohne, dann mit Steuerstäben.\n\nEntscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.\n\n> | k | Was passiert? | Wo? |\n> | k < 1 | Die Kettenreaktion erlischt (unterkritisch). | Reaktor nach dem Abschalten |\n> | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |\n> | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |\n\nIm Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Spaltung und Kettenreaktion",
+    "aufgaben": [
+     "kp-spaltung-tab",
+     "kp-meitner-luecke",
+     "kp-kette",
+     "kp-k-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie funktioniert ein Kernkraftwerk?",
+    "text": "[[Animation reaktor]]\n\n**Ein Kernkraftwerk ist eigentlich eine riesige Dampfmaschine. Was heißt das?** Die Kernspaltung erzeugt Wärme. Mit der Wärme macht man Dampf, der Dampf treibt eine Turbine, und die Turbine dreht einen Generator. Nur die Wärmequelle ist anders als in einem Kohlekraftwerk.\n\n**Probier es aus:** Fahr die Steuerstäbe weiter ein und wieder aus. Drück dann auf „Notabschaltung“.\n\n> | Teil | Aufgabe |\n> | Brennstäbe | enthalten Uran, angereichert auf 3 bis 5 % U-235 |\n> | Moderator (Wasser) | bremst die Neutronen; langsame Neutronen spalten U-235 viel leichter |\n> | Steuerstäbe | schlucken Neutronen und halten k bei 1; ganz eingefahren stoppen sie die Kettenreaktion |\n> | Kühlmittel (Wasser) | bringt die Wärme aus dem Reaktor |\n> | Sicherheitsbehälter | dicke Hülle aus Stahl und Beton um den Reaktor |\n\nDie meisten Kernkraftwerke sind **Druckwasserreaktoren** mit zwei getrennten Kreisläufen:\n• **Primärkreislauf:** Das Wasser im Reaktor wird rund 300 °C heiß. Es steht unter hohem Druck und kocht deshalb nicht. Es ist radioaktiv und bleibt im Sicherheitsbehälter.\n• **Sekundärkreislauf:** Im Dampferzeuger gibt das heiße Wasser seine Wärme an einen zweiten Kreislauf ab. Dort entsteht Dampf für die Turbine.\n• Der Dampf wird im **Kondensator** mit Fluss- oder Kühlturmwasser wieder zu Wasser. Die Dampfwolke über dem Kühlturm ist nicht radioaktiv."
+   },
+   {
+    "typ": "text",
+    "titel": "Auch abgeschaltet wird es heiß",
+    "text": "[[Grafik 1]]\n\n**Nach einer Notabschaltung stoppt die Kettenreaktion sofort. Warum muss der Reaktor trotzdem weiter gekühlt werden?**\n\nDie Bruchstücke der Spaltung sind radioaktiv. Sie zerfallen weiter und erzeugen dabei Wärme, die **Nachzerfallswärme**. Gleich nach dem Abschalten sind das noch rund 6 % der vollen Leistung, nach einer Stunde rund 1 %, nach einem Tag rund 0,4 %. Bei einem großen Kraftwerk sind 1 % immer noch so viel wie tausende Heizlüfter.\n\n> **Nachzerfallswärme:** Auch ein abgeschalteter Reaktor muss noch tage- und wochenlang gekühlt werden.\n\n**Unfälle:**\n• **Tschernobyl** (Ukraine, 1986): Bei einem Test wurden Sicherheitsvorschriften grob verletzt. Der Reaktor hatte eine gefährliche Bauweise, die Leistung stieg in Sekunden auf ein Vielfaches, der Reaktor explodierte. Eine radioaktive Wolke zog über Europa, auch über Österreich.\n• **Fukushima** (Japan, 2011): Beim Erdbeben schalteten sich die Reaktoren sofort ab. Dann zerstörte ein Tsunami die Stromversorgung der Kühlpumpen. Die Nachzerfallswärme brachte die Brennstäbe in drei Blöcken zum Schmelzen.\n\n**Atommüll:** Abgebrannte Brennelemente strahlen noch Hunderttausende Jahre. Ein sicheres Endlager gibt es weltweit noch kaum, am weitesten ist Finnland mit einem Lager tief im Granit.\n\n**Österreich:** Zwentendorf ging nie ans Netz. Seit 1999 steht ein „atomfreies Österreich“ in der Verfassung. In den Nachbarländern laufen aber Kernkraftwerke, zum Beispiel Temelín (Tschechien) und Mochovce (Slowakei).",
+    "graphs": [
+     {
+      "x": "t in Stunden nach dem Abschalten",
+      "y": "Wärmeleistung in %",
+      "xmax": 24,
+      "ymax": 7,
+      "xstep": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "f": "6.22*((x*3600+1)^(-0.2)-(x*3600+31536000)^(-0.2))",
+        "farbe": "#c0392b"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 6,
+        "t": "sofort: 6 %",
+        "pos": "r"
+       },
+       {
+        "x": 1,
+        "y": 1.0,
+        "t": "nach 1 Stunde: 1 %",
+        "pos": "or"
+       },
+       {
+        "x": 24,
+        "y": 0.44,
+        "t": "nach 1 Tag: 0,4 %",
+        "pos": "ol"
+       }
+      ],
+      "unter": "Nachzerfallswärme: Wärmeleistung nach dem Abschalten, in Prozent der vollen Leistung (vereinfacht)"
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Reaktor oder Atombombe?",
+    "text": "**Kann ein Kernkraftwerk explodieren wie eine Atombombe?** Nein. In einer Bombe muss die Kettenreaktion in einem winzigen Augenblick lawinenartig wachsen (k deutlich größer als 1).\n\nDafür braucht man eine **kritische Masse**: genug spaltbares Material auf einem Haufen, damit nicht zu viele Neutronen durch die Oberfläche entkommen. Bei reinem U-235 sind das etwa **50 kg**, eine Kugel von nur rund 17 cm Durchmesser. In der Bombe werden zwei kleinere Stücke durch Sprengstoff blitzschnell zusammengeschossen.\n\n> | | Kernkraftwerk | Atombombe |\n> | Uran | 3 bis 5 % U-235 | über 90 % U-235 (oder Plutonium) |\n> | Kettenreaktion | gesteuert, k = 1 | ungesteuert, k > 1 |\n> | Energie | gleichmäßig über Jahre | in einem millionstel Sekundenbruchteil |\n\nEin Reaktor kann also nicht wie eine Atombombe explodieren. Gefährlich sind aber Überhitzung, Dampf- und Wasserstoffexplosionen und die Freisetzung radioaktiver Stoffe, wie in Tschernobyl und Fukushima."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Kernkraftwerk und Atombombe",
+    "aufgaben": [
+     "kp-moderator-mc",
+     "kp-steuerstaebe",
+     "kp-kraftwerk-zuord",
+     "kp-kreislauf-luecke",
+     "kp-nachzerfall-mc",
+     "kp-bombe-mc",
+     "kp-zwentendorf-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Pro und Contra, das Wichtigste",
+    "text": "**Soll man Kernkraftwerke bauen?** Darüber wird seit Zwentendorf gestritten. Hier die wichtigsten Argumente:\n\n| Pro | Contra |\n| kaum CO₂ im Betrieb, gut für das Klima | Unfallrisiko (Tschernobyl, Fukushima) |\n| Strom rund um die Uhr, unabhängig vom Wetter | Atommüll strahlt Jahrtausende, Endlager fehlen |\n| sehr wenig Brennstoff: 1 g U-235 liefert so viel wie fast 3 t Kohle | Uranabbau belastet die Umwelt, Uran ist begrenzt |\n\n> | Begriff | Das Wichtigste |\n> | Kernspaltung | Neutron trifft U-235; zwei Bruchstücke, 2 bis 3 Neutronen und rund 200 MeV |\n> | Kettenreaktion | k < 1 erlischt, k = 1 Kernkraftwerk, k > 1 Atombombe |\n> | Kernkraftwerk | Wärme → Dampf → Turbine → Generator; Moderator bremst, Steuerstäbe regeln |\n> | Nachzerfallswärme | auch nach dem Abschalten weiter kühlen |\n> | Österreich | Zwentendorf nie in Betrieb, atomfrei laut Verfassung |\n\nWie die Sonne Energie aus Atomkernen gewinnt, erfährst du im Lernpfad [[Lernpfad: Kernfusion]]."
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-fusion",
+  "m": 2,
+  "v": 1,
+  "titel": "Kernfusion",
+  "beschr": "Was in der Sonne brennt, warum Fusion so heiß sein muss, Tokamak und Laserfusion, Vergleich mit der Kernspaltung. Mit zwei Animationen. Etwa 35 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Was brennt in der Sonne?",
+    "text": "[[Animation fusion]]\n\nDie Sonne leuchtet seit rund 4,6 Milliarden Jahren. Bestünde sie aus Kohle, wäre sie nach einigen tausend Jahren ausgebrannt. **Was brennt da?**\n\nIm Inneren der Sonne ist es rund **15 Millionen Grad** heiß, und der Druck ist riesig. Die Wasserstoffkerne (Protonen) sind dort so schnell, dass sie zusammenstoßen und **verschmelzen**. Aus vier Wasserstoffkernen wird in mehreren Schritten ein Heliumkern.\n\n> **Kernfusion:** Leichte Kerne verschmelzen zu einem schwereren Kern. Dabei wird Energie frei.\n> **In der Sonne:** 4 Wasserstoffkerne → 1 Heliumkern + Energie\n\nDer Heliumkern ist etwas leichter als die vier Wasserstoffkerne zusammen. Diese Masse wird zu Energie (E = m · c², siehe [[Lernpfad: Bindungsenergie und Massendefekt]]). So wird die Sonne jede Sekunde um rund **4 Millionen Tonnen** leichter, und sie hat trotzdem noch Vorrat für Milliarden Jahre.\n\n**Wir sind Sternenstaub:** Fast alle Elemente bis zum Eisen sind in Sternen durch Fusion entstanden. Der Kohlenstoff in deinem Körper und das Eisen in deinem Blut stammen aus Sternen, die lange vor der Sonne gelebt haben."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum ist Fusion so schwierig?",
+    "text": "[[Animation fusionstemp]]\n\n**Warum verschmelzen die Wasserstoffkerne in einem Glas Wasser nicht?** Beide Kerne sind positiv geladen und stoßen einander ab. Erst wenn sie ganz nahe zusammenkommen, kann die Kernkraft sie packen. Dafür müssen sie extrem schnell sein, und das heißt: extrem heiß.\n\n**Probier es aus:** Stell die Temperatur ein. Ab wie vielen Millionen Grad verschmelzen die Kerne?\n\nBei solchen Temperaturen werden alle Elektronen von den Kernen gerissen. Es entsteht ein **Plasma**, ein Gas aus Kernen und freien Elektronen.\n\n> **Bedingungen für Kernfusion:**\n> sehr hohe **Temperatur** (in einem Fusionsreaktor über 100 Millionen Grad),\n> genügend hohe **Dichte** (viele Kerne auf engem Raum),\n> lange genug **zusammenhalten** (Einschlusszeit).\n\n**Und warum schafft es die Sonne mit „nur“ 15 Millionen Grad?** Sie ist riesig und der Druck in ihrem Inneren ist gewaltig. Unter den unvorstellbar vielen Kernen verschmelzen immer wieder einige, auch wenn ein einzelner Kern dafür im Mittel Milliarden Jahre warten muss. Darum brennt die Sonne so langsam und so lange."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Fusion in der Sonne",
+    "aufgaben": [
+     "kp-fusion-bed-luecke",
+     "kp-sonne-energie-mc",
+     "kp-stahl-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fusion auf der Erde",
+    "text": "**Kein Gefäß hält 100 Millionen Grad aus. Wie kann man das Plasma trotzdem einsperren?**\n\nAuf der Erde verwendet man nicht gewöhnlichen Wasserstoff, sondern seine schweren Isotope:\n\n> **Fusion im Reaktor:** Deuterium + Tritium → Helium-4 + Neutron + 17,6 MeV\n> Deuterium gibt es fast unbegrenzt im Meerwasser. Tritium kann man im Reaktor aus Lithium herstellen.\n\n**Magnetischer Käfig (Tokamak):** Das Plasma besteht aus geladenen Teilchen. Riesige Magnetspulen zwingen sie auf Bahnen in einem ringförmigen Gefäß, ohne dass sie die Wand berühren. Der größte Versuchsreaktor, **ITER**, entsteht in Südfrankreich mit Beteiligung von 35 Staaten. Der Betrieb mit Deuterium und Tritium ist für Ende der 2030er-Jahre geplant.\n\n**Laserfusion:** Ein pfefferkorngroßes Kügelchen aus Deuterium und Tritium wird von allen Seiten mit extrem starken Lasern beschossen und zusammengepresst. In den USA (National Ignition Facility) lieferte so ein Kügelchen 2022 zum ersten Mal mehr Fusionsenergie, als die Laser hineingesteckt hatten. Die Anlage selbst braucht aber noch viel mehr Strom, als die Fusion liefert.\n\n> **Stand Ende 2026:** Fusion im Labor funktioniert, aber noch kein Fusionskraftwerk liefert Strom. Bis dahin wird es noch Jahrzehnte dauern.\n\n**Die Vorteile wären groß:** Brennstoff fast unbegrenzt, kein CO₂, kein langlebiger Atommüll (nur die Reaktorwände werden radioaktiv) und keine Kettenreaktion, die außer Kontrolle geraten kann. Bei einer Störung kühlt das Plasma ab und die Fusion erlischt von selbst."
+   },
+   {
+    "typ": "text",
+    "titel": "Spaltung und Fusion im Vergleich",
+    "text": "**Was ist besser: Kernspaltung oder Kernfusion?** Beide gewinnen Energie aus Atomkernen, aber auf entgegengesetzten Wegen.\n\n> | | Kernspaltung | Kernfusion |\n> | Was passiert? | ein schwerer Kern zerplatzt in zwei mittelschwere | leichte Kerne verschmelzen zu einem schwereren |\n> | Brennstoff | Uran-235 | Deuterium und Tritium |\n> | Wo? | Kernkraftwerk, Atombombe | Sonne und Sterne, Versuchsreaktoren, Wasserstoffbombe |\n> | Energie pro kg | sehr viel | rund viermal so viel |\n> | Abfall | langlebiger Atommüll | kein langlebiger Atommüll |\n> | Stand | seit den 1950er-Jahren in Betrieb | noch Forschung |\n\nBeide liegen im [[Lernpfad: Bindungsenergie und Massendefekt]] am Bindungsenergiediagramm: Die Spaltung kommt von rechts ins Tal, die Fusion von links. Die Fusion fällt dabei viel tiefer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Fusion auf der Erde",
+    "aufgaben": [
+     "kp-tokamak-luecke",
+     "kp-fusion-vergleich-mc",
+     "kp-fusion-vorteile-mc",
+     "kp-spalt-fusion-zuord",
+     "kp-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Kernfusion | leichte Kerne verschmelzen zu einem schwereren, Energie wird frei |\n> | Sonne | 15 Millionen Grad im Inneren, Wasserstoff → Helium, wird jede Sekunde 4 Millionen Tonnen leichter |\n> | Bedingungen | sehr hohe Temperatur, hohe Dichte, lange genug zusammenhalten |\n> | Plasma | so heiß, dass die Elektronen von den Kernen gerissen sind |\n> | Reaktor | Deuterium + Tritium; Tokamak (Magnetkäfig, ITER) oder Laserfusion |\n> | Stand | im Labor gelungen, noch kein Kraftwerk |\n\n**Wir sind Sternenstaub:** Die Elemente in deinem Körper sind in Sternen durch Kernfusion entstanden."
+   }
+  ]
+ },
+ {
+  "id": "v-ph2-radioaktivitaet",
+  "m": 2,
+  "v": 1,
+  "titel": "Radioaktivität und Strahlenschutz",
+  "beschr": "Wie alt ist Ötzi? α-, β- und γ-Strahlung, Halbwertszeit und C-14-Methode, Wirkung auf den Körper, Strahlung im Alltag und Strahlenschutz. Mit vier Animationen, ohne Zerfallsgesetz. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Wie alt ist Ötzi?",
+    "text": "1991 entdeckten zwei Wanderer in den Ötztaler Alpen einen Toten im Eis. Zuerst dachte man an einen verunglückten Bergsteiger. Heute weiß man: Ötzi lebte vor rund **5300 Jahren**.\n\n**Aber woher weiß man das so genau?** Ötzi hatte ja keinen Ausweis dabei. Die Antwort steckt in seinen Atomkernen: Ein winziger Teil davon ist **radioaktiv** und wirkt wie eine Uhr, die seit seinem Tod läuft.\n\nEntdeckt hat die Radioaktivität **Henri Becquerel** 1896 durch Zufall: Ein Uransalz, das in einer Schublade lag, schwärzte eine Fotoplatte, ganz ohne Licht. **Marie Curie** untersuchte das genauer, gab der Erscheinung ihren Namen und entdeckte die Elemente Polonium und Radium. Sie bekam dafür zwei Nobelpreise.\n\n> **Radioaktivität:** Instabile Atomkerne wandeln sich von selbst in andere Kerne um und senden dabei Strahlung aus.\n\nIn diesem Lernpfad erfährst du, welche Strahlung aus dem Kern kommt, was die Halbwertszeit ist (und damit Ötzis Alter), wie die Strahlung auf den Körper wirkt und wie man sich schützt. Rechnen musst du kaum."
+   },
+   {
+    "typ": "text",
+    "titel": "Was fliegt aus dem Kern?",
+    "text": "[[Animation zerfallsarten]]\n\n**Was passiert, wenn ein radioaktiver Kern zerfällt?** Er schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier die vier Möglichkeiten in der Animation aus.\n\n> | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? | Z | A |\n> | α (Alpha) | Heliumkern: 2 Protonen + 2 Neutronen | ein anderes Element, 2 Plätze weiter vorne | − 2 | − 4 |\n> | β⁻ (Beta-minus) | Elektron | ein Neutron wird zum Proton | + 1 | gleich |\n> | β⁺ (Beta-plus) | Positron (wie ein Elektron, aber positiv) | ein Proton wird zum Neutron | − 1 | gleich |\n> | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie, das Element bleibt gleich | gleich | gleich |\n\n**Beispiele:**\n• Kohlenstoff-14 ist ein **β⁻-Strahler**: Aus 6 Protonen werden 7, aus Kohlenstoff wird Stickstoff-14.\n• Radium-226 ist ein **α-Strahler**: Es wird zu Radon-222 (88 − 2 = 86 Protonen, 226 − 4 = 222 Nukleonen).\n• Fluor-18 ist ein **β⁺-Strahler**. Man verwendet es in der Medizin für die PET-Untersuchung.\n\nBeim β-Zerfall verwandelt die schwache Wechselwirkung ein Neutron in ein Proton oder umgekehrt. Dabei fliegt noch ein fast unsichtbares Teilchen mit weg, das **Neutrino**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Zerfallsarten",
     "aufgaben": [
      "kp-strahlen-zuord",
+     "kp-zerfall-tab",
      "kp-c14-luecke",
      "kp-alpha-tab",
+     "kp-betaplus-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie weit kommt die Strahlung?",
+    "text": "[[Animation magnetfeld]]\n\n**Wie kann man die drei Strahlungsarten auseinanderhalten?** Man schickt sie durch ein Magnetfeld. Schalte es in der Animation ein.\n\n• **α-Teilchen** sind positiv und schwer: Sie werden nur wenig abgelenkt.\n• **β⁻-Teilchen** (Elektronen) sind negativ und sehr leicht: Sie werden stark in die andere Richtung abgelenkt.\n• **γ-Strahlung** ist ungeladen: Sie fliegt geradeaus.\n\n[[Animation abschirmung]]\n\n**Kann ein Blatt Papier vor radioaktiver Strahlung schützen?** Bei einer Strahlungsart schon! Probier aus, welche Strahlung wo hängen bleibt.\n\n> | Strahlung | Reichweite in Luft | wird aufgehalten von |\n> | α | wenige Zentimeter | einem Blatt Papier oder der obersten Hautschicht |\n> | β | einige Meter | einigen Millimetern Aluminium oder Plexiglas |\n> | γ | sehr weit | dicken Schichten aus Blei oder Beton (nur abgeschwächt, nie ganz) |\n\n**Achtung, Ausnahme:** α-Strahlung ist von außen harmlos, weil schon die Haut sie aufhält. Gelangt ein α-Strahler aber in den Körper, zum Beispiel beim Einatmen, ist er besonders gefährlich."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Strahlung erkennen und abschirmen",
+    "aufgaben": [
+     "kp-magnet-mc",
      "kp-strahlung",
-     "kp-schutz"
+     "kp-umwandlungen-zuord"
     ]
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit: die Uhr im Atomkern",
-    "text": "[[Animation zerfall]]\n\n**Wann zerfällt ein bestimmter C-14-Kern?** Morgen? In 10 000 Jahren? Das kann niemand vorhersagen. Der Zerfall eines einzelnen Kerns ist **reiner Zufall**.\n\nBei sehr vielen Kernen gibt es aber eine feste Regel. Starte die Animation und schau, wie viele Kerne nach jeder Halbwertszeit noch übrig sind.\n\n> **Halbwertszeit:** die Zeit, nach der die Hälfte der radioaktiven Kerne zerfallen ist.\n> | Zeit | 1 Halbwertszeit | 2 Halbwertszeiten | 3 Halbwertszeiten |\n> | noch übrig | die Hälfte | ein Viertel | ein Achtel |\n\nJeder radioaktive Stoff hat seine eigene Halbwertszeit: C-14 rund **5700 Jahre** (genau 5730), Cäsium-137 rund 30 Jahre, manche Stoffe nur Sekunden.\n\n[[Grafik 1]]\n\n**Jetzt zu Ötzi:** Seit seinem Tod sind etwa 5300 Jahre vergangen, also noch nicht ganz eine Halbwertszeit. Darum ist noch **etwas mehr als die Hälfte** seines C-14 übrig. Forscher:innen messen, wie viel C-14 noch da ist, und lesen daraus das Alter ab. Das ist die **C-14-Methode** (Radiokarbonmethode). Sie funktioniert bis etwa 50 000 Jahre.",
+    "text": "[[Animation zerfall]]\n\n**Wann zerfällt ein bestimmter C-14-Kern?** Morgen? In 10 000 Jahren? Das kann niemand vorhersagen. Der Zerfall eines einzelnen Kerns ist **reiner Zufall**.\n\nBei sehr vielen Kernen gibt es aber eine feste Regel. Starte die Animation und schau, wie viele Kerne nach jeder Halbwertszeit noch übrig sind.\n\n> **Halbwertszeit:** die Zeit, nach der die Hälfte der radioaktiven Kerne zerfallen ist.\n> | Zeit | 1 Halbwertszeit | 2 Halbwertszeiten | 3 Halbwertszeiten |\n> | noch übrig | die Hälfte | ein Viertel | ein Achtel |\n\nJeder radioaktive Stoff hat seine eigene Halbwertszeit:\n\n| Stoff | Strahlung | Halbwertszeit | Bedeutung |\n| Fluor-18 | β⁺ | 110 Minuten | PET-Untersuchung in der Medizin |\n| Radon-222 | α | 3,8 Tage | radioaktives Gas aus dem Boden |\n| Jod-131 | β⁻ | 8 Tage | entsteht im Reaktor, sammelt sich in der Schilddrüse |\n| Cobalt-60 | β⁻ | 5,3 Jahre | Strahlentherapie, Sterilisation |\n| Cäsium-137 | β⁻ | 30 Jahre | Tschernobyl-Cäsium in Pilzen und Wild |\n| Kohlenstoff-14 | β⁻ | 5730 Jahre | Altersbestimmung |\n| Plutonium-239 | α | 24 100 Jahre | Atommüll, Kernwaffen |\n| Uran-238 | α | 4,5 Milliarden Jahre | natürliches Uran im Boden |\n\n> **Aktivität:** Zahl der Zerfälle pro Sekunde, gemessen in **Becquerel (Bq)**. 1 Bq = 1 Zerfall pro Sekunde.\n> Kurze Halbwertszeit: strahlt stark, ist aber bald „verbraucht“. Lange Halbwertszeit: strahlt schwach, dafür sehr lange.\n\nAuch dein eigener Körper ist radioaktiv: rund **8000 Bq**, vor allem durch Kalium-40 und Kohlenstoff-14 aus der Nahrung. Wie man mit der Halbwertszeit genau rechnet (Zerfallsgesetz), lernst du in Mathematik bei den Exponentialfunktionen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Halbwertszeit und Aktivität",
+    "aufgaben": [
+     "kp-zufall",
+     "kp-rest",
+     "kp-kurz-lang-mc",
+     "kp-aktivitaet-mc",
+     "kp-halbwert-klick",
+     "kp-halbwert-graph"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die C-14-Methode: Ötzis Alter",
+    "text": "[[Grafik 1]]\n\n**Jetzt zurück zu Ötzi.** In der Luft entsteht ständig neues C-14. Pflanzen nehmen es auf, Tiere und Menschen essen die Pflanzen. Solange ein Lebewesen lebt, ist in ihm immer gleich viel C-14.\n\nNach dem Tod kommt kein neues C-14 mehr dazu. Das vorhandene zerfällt: alle 5730 Jahre auf die Hälfte. Ab dann läuft die Uhr.\n\nSeit Ötzis Tod sind etwa 5300 Jahre vergangen, also noch nicht ganz eine Halbwertszeit. Darum ist noch **etwas mehr als die Hälfte** seines C-14 übrig. Forscher:innen messen, wie viel C-14 noch da ist, und lesen daraus das Alter ab.\n\n> **C-14-Methode (Radiokarbonmethode):** Aus dem Rest an C-14 in einem Fund aus Holz, Knochen oder Stoff bestimmt man, wie lange das Lebewesen schon tot ist. Sie funktioniert bis etwa 50 000 Jahre.\n\n**Cäsium aus Tschernobyl:** Beim Reaktorunfall 1986 fiel Cäsium-137 auch auf österreichische Wälder und Wiesen. Seine Halbwertszeit ist 30 Jahre. 40 Jahre später ist noch rund **40 %** davon da. Pilze sammeln es an, und Wildschweine fressen diese Pilze.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -1341,41 +2796,41 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Halbwertszeit",
+    "titel": "Übung 4: Altersbestimmung",
     "aufgaben": [
-     "kp-zufall",
      "kp-oetzi-klick",
      "kp-alter",
      "kp-tscherno-tab",
-     "kp-halbwert-klick"
+     "kp-dino-mc"
     ]
    },
    {
     "typ": "text",
-    "titel": "Kernspaltung: Energie aus Uran",
-    "text": "[[Animation kette]]\n\nIn **Zwentendorf** in Niederösterreich steht ein fertig gebautes Kernkraftwerk, das nie Strom geliefert hat: 1978 stimmte die Mehrheit in einer Volksabstimmung dagegen. **Woher hätte es seine Energie bekommen?**\n\nAus der **Kernspaltung**: Trifft ein Neutron einen Uran-235-Kern, dann zerplatzt der Kern in zwei mittelschwere Bruchstücke. Dabei werden viel Energie und 2 bis 3 neue Neutronen frei.\n\n> **Kernspaltung:** Neutron + Uran-235 → zwei Bruchstücke + 2 bis 3 Neutronen + Energie\n> **Kettenreaktion:** Die neuen Neutronen spalten weitere Kerne, diese wieder weitere und so fort.\n\nProbier es in der Animation aus: Ohne Steuerstäbe wächst die Zahl der Spaltungen lawinenartig, wie in einer Atombombe. Im Kernkraftwerk fangen **Steuerstäbe** Neutronen ein. So bleibt die Kettenreaktion unter Kontrolle.\n\nDie Energiemenge ist riesig: Die Spaltung von 1 Gramm Uran-235 liefert ungefähr so viel Energie wie das Verbrennen von 3 Tonnen Kohle. Dafür bleiben radioaktive Abfälle übrig, die zum Teil viele tausend Jahre lang strahlen."
+    "titel": "Wie wirkt Strahlung auf den Körper?",
+    "text": "**Warum ist radioaktive Strahlung gefährlich?** Sie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerstört chemische Bindungen. Am schlimmsten sind Schäden an der Erbsubstanz **DNA**. Viele Schäden kann die Zelle reparieren, aber nicht alle.\n\n• **Strahlenkrankheit:** Nach einer sehr hohen Dosis in kurzer Zeit (ab etwa 1 Sv) wird man krank: Übelkeit, Haarausfall, Blutbildung gestört. Ab etwa 5 Sv ist sie oft tödlich. Je höher die Dosis, desto schwerer die Krankheit.\n• **Spätschäden** (Krebs, Erbschäden): Sie können schon bei kleinen Dosen auftreten. Die Dosis bestimmt hier nicht, wie schwer die Krankheit ist, sondern **wie wahrscheinlich** sie ist.\n\n> **Energiedosis:** D = [[E | m]], gemessen in **Gray (Gy)**: die Strahlungsenergie, die 1 kg Körper aufnimmt.\n> **Äquivalentdosis:** H = q · D, gemessen in **Sievert (Sv)**: berücksichtigt, wie schädlich die Strahlungsart ist.\n> Qualitätsfaktor q: β und γ q = 1, α q = 20. Im Alltag rechnet man in Millisievert (1 mSv = 0,001 Sv).\n\nα-Strahlung schädigt bei gleicher Energiedosis rund 20-mal so stark, weil sie ihre ganze Energie auf einem winzigen Stück Gewebe abgibt.\n\n**Erstaunlich:** Eine tödliche Dosis von 5 Gy sind bei 70 kg Körpermasse nur 350 J. So viel Energie nimmt man mit einem Schluck warmem Tee auf! Gefährlich ist nicht die Energiemenge, sondern dass die Strahlung gezielt einzelne Moleküle zerstört."
    },
    {
     "typ": "text",
-    "titel": "Kernfusion: das Feuer der Sonne",
-    "text": "[[Animation fusion]]\n\nDie Sonne leuchtet seit rund 4,6 Milliarden Jahren. Bestünde sie aus Kohle, wäre sie nach einigen tausend Jahren ausgebrannt. **Was brennt da?**\n\nIm Inneren der Sonne ist es rund 15 Millionen Grad heiß. Die Wasserstoffkerne sind dort so schnell, dass sie zusammenstoßen und **verschmelzen**. Aus vier Wasserstoffkernen wird in mehreren Schritten ein Heliumkern. Das nennt man **Kernfusion**.\n\nDer Heliumkern ist ein kleines bisschen leichter als die vier Wasserstoffkerne zusammen. Diese fehlende Masse wird zu Energie (Einsteins berühmte Formel E = m · c²). So wird die Sonne jede Sekunde um rund 4 Millionen Tonnen leichter.\n\n> | | Kernspaltung | Kernfusion |\n> | Was passiert? | ein schwerer Kern zerfällt in zwei mittelschwere | leichte Kerne verschmelzen zu einem schwereren |\n> | Beispiel | Uran-235 im Kernkraftwerk | Wasserstoff zu Helium in der Sonne |\n\nAuf der Erde versucht man seit Jahrzehnten, Fusionskraftwerke zu bauen, zum Beispiel im Forschungsprojekt ITER in Frankreich. Bis sie Strom liefern, wird es aber noch dauern."
+    "titel": "Strahlung im Alltag und Strahlenschutz",
+    "text": "**Wie viel Strahlung bekommst du ohnehin jedes Jahr ab?** In Österreich sind es im Mittel rund **4,5 mSv pro Jahr**:\n• **natürliche Strahlung**, etwa 2,8 mSv: Mehr als die Hälfte davon kommt vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.\n• **Medizin**, etwa 1,7 mSv: vor allem Computertomografie (CT) und Röntgen. Tschernobyl trägt heute weniger als 0,01 mSv bei.\n\n| Strahlenbelastung | Äquivalentdosis |\n| Röntgenbild der Lunge | 0,02 mSv |\n| Flug Wien – New York | etwa 0,05 mSv |\n| Grenzwert für zusätzliche Belastung der Bevölkerung | 1 mSv pro Jahr |\n| mittlere Belastung in Österreich | 4,5 mSv pro Jahr |\n| CT des Bauchraums | etwa 10 mSv |\n| Grenzwert für Menschen, die beruflich mit Strahlung arbeiten | 20 mSv pro Jahr |\n| akute Strahlenkrankheit | ab etwa 1000 mSv |\n\n> **Regeln des Strahlenschutzes:**\n> **Abstand halten:** Bei doppeltem Abstand trifft nur noch ein Viertel der Strahlung.\n> **Abschirmen:** Papier gegen α, Aluminium gegen β, Blei und Beton gegen γ.\n> **Aufenthaltsdauer kurz halten:** Die Dosis wächst mit der Zeit.\n> **Nicht aufnehmen:** Radioaktive Stoffe nicht einatmen, essen oder trinken.\n\nGegen Radon hilft regelmäßiges **Lüften** und ein dichter Keller. **Jodtabletten** bei einem Reaktorunfall füllen die Schilddrüse mit normalem Jod, damit sie das radioaktive Jod-131 nicht mehr aufnimmt.\n\n**Strahlung kann auch nützen:** Strahlentherapie gegen Tumore, Sterilisieren von Verbandsmaterial, PET-Untersuchung mit Fluor-18, Altersbestimmung und Prüfen von Schweißnähten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 5: Wirkung und Strahlenschutz",
+    "aufgaben": [
+     "kp-strahlenkrankheit-luecke",
+     "kp-dosis-tab",
+     "kp-radon-mc",
+     "kp-abstand-mc",
+     "kp-schutz",
+     "kp-jod-mc",
+     "kp-lebensmittel-mc"
+    ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Atomkern | Protonen (positiv) und Neutronen (ohne Ladung) |\n> | Isotope | gleiches Element (gleich viele Protonen), verschieden viele Neutronen |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | Elektronen; einige Millimeter Aluminium halten sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Kernspaltung | schwerer Kern zerplatzt, Kettenreaktion, Kernkraftwerk |\n> | Kernfusion | leichte Kerne verschmelzen, Energiequelle der Sonne |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Selbsttest",
-    "aufgaben": [
-     "kp-kette",
-     "kp-steuerstaebe",
-     "kp-umwandlungen-zuord",
-     "kp-luecke",
-     "as-sonne",
-     "kp-rest"
-    ]
+    "text": "> | Begriff | Das Wichtigste |\n> | Radioaktivität | instabile Kerne wandeln sich von selbst um und senden Strahlung aus |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | β⁻: Elektronen (Neutron → Proton), β⁺: Positronen (Proton → Neutron); Aluminium hält sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |\n> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 4,5 mSv pro Jahr, am meisten durch Radon |\n> | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
    }
   ]
  }
@@ -1386,7 +2841,8 @@ function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div cla
 function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
 /* patch17: Animationen in Erklärtexten. Ein Absatz [[Animation name]] setzt eine eingebaute Animation ein:
-   kern (Kernbaukasten), zerfallsarten (α, β, γ), abschirmung, zerfall (Halbwertszeit), kette (Kettenreaktion), fusion.
+   kern (Kernbaukasten), zerfallsarten (α, β⁻, β⁺, γ), abschirmung, zerfall (Halbwertszeit), kette (Kettenreaktion), fusion;
+   weitere in patch18 (siehe unten).
    Sie laufen in einem <canvas>, starten von selbst, sobald sie auf der Seite stehen, und hören auf, wenn sie verschwinden. */
 const ANIM={};
 function animHTML(n){const a=ANIM[n];if(!a)return`<p class="small mut">Animation „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(ANIM).join(', ')}.</p>`;
@@ -1434,7 +2890,7 @@ ANIM.kern={unter:'**Kernbaukasten:** Gib Protonen und Neutronen dazu oder nimm w
 /* ---------- Zerfallsarten α, β, γ ---------- */
 ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem Kern fliegt und wie sich der Kern verändert.',init(box){
   const {c,x}=animCanvas(box,560,260);let m='',T=0;const d=animCtl(box);c.setAttribute('aria-label','Animation der Zerfallsarten');
-  const go=k=>{m=k;T=0};animBtn(d,'α-Zerfall',()=>go('a'));animBtn(d,'β-Zerfall',()=>go('b'));animBtn(d,'γ-Strahlung',()=>go('g'));
+  const go=k=>{m=k;T=0};animBtn(d,'α-Zerfall',()=>go('a'));animBtn(d,'β⁻-Zerfall',()=>go('b'));animBtn(d,'β⁺-Zerfall',()=>go('p'));animBtn(d,'γ-Strahlung',()=>go('g'));
   const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
   animLoop(box,(dt,t)=>{T+=dt;x.clearRect(0,0,560,260);const cx=130,cy=125;const zit=m&&T<0.9?0.6+T*3:0.6;
     if(!m){kernMalen(x,kernPunkte(24,11),cx,cy,12,t);aTxt(x,'Ein instabiler Atomkern.',250,112,{s:19});aTxt(x,'Klick unten auf eine Zerfallsart.',250,142,{s:19,c:'#667'});return}
@@ -1444,9 +2900,14 @@ ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem
       aTxt(x,'α-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Radium-226  →  Radon-222 + α',16,226,{s:18,b:1});aTxt(x,'2 Protonen und 2 Neutronen weniger: ein anderes Element',16,250,{s:16})}}
     if(m==='b'){const P=kernPunkte(24,11);let k=P.length-1;while(k>0&&P[k].p)k--;if(T>=0.9){P[k].p=true;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
       if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy-10+u*-20;glow(x,ex,ey,14,'rgba(31,111,235,.5)');x.fillStyle='#1f6feb';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
-        if(T>1.2)aTxt(x,'Elektron (β-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}
+        if(T>1.2)aTxt(x,'Elektron (β⁻-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}
       if(T>=0.9&&T<2.4)aTxt(x,'Ein Neutron wird zum Proton',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
-      aTxt(x,'β-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
+      aTxt(x,'β⁻-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
+    if(m==='p'){const P=kernPunkte(24,11);let k=0;while(k<P.length-1&&!P[k].p)k++;if(T>=0.9){P[k].p=false;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
+      if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy+10+u*20;glow(x,ex,ey,14,'rgba(230,81,0,.45)');x.fillStyle='#e65100';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
+        if(T>1.2)aTxt(x,'Positron (β⁺-Teilchen)',ex,ey+28,{s:17,b:1,a:'center',c:'#e65100'})}
+      if(T>=0.9&&T<2.4)aTxt(x,'Ein Proton wird zum Neutron',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
+      aTxt(x,'β⁺-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Fluor-18  →  Sauerstoff-18 + Positron',16,226,{s:18,b:1});aTxt(x,'1 Proton weniger, 1 Neutron mehr: ein anderes Element',16,250,{s:16})}}
     if(m==='g'){if(T<1)glow(x,cx,cy,70,'rgba(255,193,7,.75)',1-T);kernMalen(x,kernPunkte(24,11),cx,cy,12,t,zit);
       if(T>=0.8){const h=cx+50+(T-0.8)*260;welle(x,Math.max(cx+50,h-110),Math.min(560,h),cy,11,22,'#7d3c98',h);if(T>1.3)aTxt(x,'γ-Strahlung: reine Energie',Math.min(440,h-55),cy-28,{s:17,b:1,a:'center',c:'#7d3c98'})}
       aTxt(x,'γ-Strahlung',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Der Kern gibt nur Energie ab.',16,226,{s:18,b:1});aTxt(x,'Protonen und Neutronen bleiben gleich: dasselbe Element',16,250,{s:16})}}})}};
@@ -1523,7 +2984,7 @@ ANIM.kette={unter:'Schieß ein Neutron auf die Uran-235-Kerne. Probier es dann m
 /* ---------- Kernfusion ---------- */
 ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne (Protonen) in mehreren Schritten zu einem Heliumkern. Dabei wird Energie frei.',init(box){
   const {c,x}=animCanvas(box,560,230);c.setAttribute('aria-label','Animation der Kernfusion von Wasserstoff zu Helium');
-  let T=0,run=true;const d=animCtl(box);const pb=animBtn(d,'❚❚ Pause',()=>{run=!run;pb.textContent=run?'❚❚ Pause':'▶ Weiter'});
+  let T=0,run=true;const d=animCtl(box);/* Anhalten: Knopf „Bewegung anhalten“ der Barrierefreiheits-Schicht */
   const cx=280,cy=112,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
   animLoop(box,(dt,t)=>{if(run)T=(T+dt)%6;x.clearRect(0,0,560,230);
     if(T<2.2){const u=ease(T/2.2),R=170-u*158;[0,1,2,3].forEach(i=>{const w=i*Math.PI/2+Math.PI/4+u*1.2;nukleon(x,cx+Math.cos(w)*R*1.2,cy+Math.sin(w)*R*.55,14,true)});
@@ -1532,6 +2993,195 @@ ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne
       for(let i=0;i<12;i++){const w=i/12*6.283,a=Math.max(0,1-v/2.5),r1=36+Math.min(v,1.6)*30,r2=r1+16;x.globalAlpha=a;x.strokeStyle='#f9a825';x.lineWidth=3;x.beginPath();x.moveTo(cx+Math.cos(w)*r1,cy+Math.sin(w)*r1*.7);x.lineTo(cx+Math.cos(w)*r2,cy+Math.sin(w)*r2*.7);x.stroke();x.globalAlpha=1}
       [[-12,-12,1],[12,-12,0],[-12,12,0],[12,12,1]].forEach(q=>nukleon(x,cx+q[0]+Math.sin(t*3+q[0])*.5,cy+q[1],14,!!q[2]));
       if(v>0.4)aTxt(x,'Energie',cx+122,cy+7,{s:19,b:1,c:'#e65100'});aTxt(x,'1 Heliumkern (2 Protonen + 2 Neutronen) + Energie',cx,214,{s:18,b:1,a:'center'})}})}};
+
+/* patch18: weitere Animationen für die Kernphysik-Lernpfade:
+   rutherford (Streuversuch), kernkraft (Abstandsregler), waage (Massendefekt), spaltung (eine Kernspaltung),
+   reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld). */
+function animSlider(d,name,min,max,step,val,text,fn){const l=document.createElement('label');l.className='anim-sl';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',name);
+  const s=document.createElement('span');const upd=()=>{s.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
+const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
+function animInfo(box){const p=document.createElement('p');p.className='anim-info';p.setAttribute('aria-live','polite');box.appendChild(p);return p}
+function pfeil(x,x0,y0,x1,y1,col,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;const k=Math.min(12,L*.6);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w||4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1-Math.cos(a)*k*.8,y1-Math.sin(a)*k*.8);x.stroke();
+  x.beginPath();x.moveTo(x1,y1);x.lineTo(x1-Math.cos(a-.45)*k,y1-Math.sin(a-.45)*k);x.lineTo(x1-Math.cos(a+.45)*k,y1-Math.sin(a+.45)*k);x.closePath();x.fill()}
+/* kleiner Kern aus Liste [dx,dy,Proton?] */
+function kleinKern(x,cx,cy,L,R){L.forEach(q=>nukleon(x,cx+q[0],cy+q[1],R||10,!!q[2]))}
+const KK_D=[[-8,0,1],[8,0,0]],KK_T=[[-8,-6,1],[8,-6,0],[0,8,0]],KK_HE=[[-9,-9,1],[9,-9,0],[-9,9,0],[9,9,1]];
+
+/* ---------- Streuversuch von Rutherford ---------- */
+ANIM.rutherford={unter:'Stark vergrößert: eine Reihe Goldatome aus der Folie. Vergleiche die Erwartung (Rosinenkuchenmodell) mit der Wirklichkeit (Atomkern) und zähle mit.',init(box){
+  const W=560,H=330,FX=300;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Simulation des Streuversuchs von Rutherford: α-Teilchen fliegen auf Goldatome');
+  const AT=[52,104,156,208,260];let kern=true,ps=[],sp=0,z=[0,0,0];const r=aRnd(Date.now()%100000+11);
+  const d=animCtl(box);const b1=animBtn(d,'Erwartung: Rosinenkuchen',()=>setM(false)),b2=animBtn(d,'Wirklichkeit: Atomkern',()=>setM(true));animBtn(d,'↺ Zähler auf 0',()=>{z=[0,0,0]});
+  function setM(k){kern=k;ps=[];z=[0,0,0];b1.classList.toggle('pri',!k);b2.classList.toggle('pri',k)}setM(true);
+  /* Ablenkung nach Rutherford: tan(θ/2) = KC / b (b = Abstand der Flugbahn vom Kern in Pixeln) */
+  const KC=0.6,V=230;
+  animLoop(box,(dt,t)=>{sp-=dt;if(sp<=0){sp=0.08;ps.push({x:-4,y:32+r()*252,vx:V,vy:0})}
+    ps.forEach(p=>{const ox=p.x;p.x+=p.vx*dt;p.y+=p.vy*dt;
+      if(!p.k&&ox<FX&&p.x>=FX){p.k=1;const a=AT.reduce((m,y)=>Math.abs(y-p.y)<Math.abs(m-p.y)?y:m,AT[0]);const b=p.y-a;
+        const th=kern?2*Math.atan(KC/Math.max(1e-3,Math.abs(b))):(r()-.5)*0.05;const s=kern?(b<0?-1:1):1;
+        if(kern&&th>Math.PI/2){p.x=FX-1;p.y=a+b}p.vx=V*Math.cos(th);p.vy=s*V*Math.sin(th);p.th=th}
+      if(!p.done&&(p.x>W+6||p.x<-6||p.y<-6||p.y>H+6)){p.done=true;const w=(p.th||0)*180/Math.PI;z[w<20?0:w<90?1:2]++}});
+    ps=ps.filter(p=>!p.done);
+    x.clearRect(0,0,W,H);
+    AT.forEach(y=>{if(kern){x.fillStyle='rgba(255,213,79,.28)';x.beginPath();x.arc(FX,y,26,0,7);x.fill();x.strokeStyle='rgba(191,144,0,.35)';x.lineWidth=1;x.stroke();
+        x.fillStyle='#c0392b';x.beginPath();x.arc(FX,y,3.5,0,7);x.fill();for(let k=0;k<3;k++){const w=t*2+k*2.1+y;x.fillStyle='#1f6feb';x.beginPath();x.arc(FX+Math.cos(w)*20,y+Math.sin(w)*20,1.8,0,7);x.fill()}}
+      else{const g=x.createRadialGradient(FX,y,4,FX,y,26);g.addColorStop(0,'rgba(240,128,128,.55)');g.addColorStop(1,'rgba(240,128,128,.3)');x.fillStyle=g;x.beginPath();x.arc(FX,y,26,0,7);x.fill();
+        [[-11,-8],[9,-12],[12,8],[-7,11]].forEach(q=>{x.fillStyle='#1f6feb';x.beginPath();x.arc(FX+q[0],y+q[1],2.4,0,7);x.fill()})}});
+    ps.forEach(p=>{const L=0.05;x.strokeStyle='rgba(198,40,40,.35)';x.lineWidth=2;x.beginPath();x.moveTo(p.x-p.vx*L,p.y-p.vy*L);x.lineTo(p.x,p.y);x.stroke();x.fillStyle='#c62828';x.beginPath();x.arc(p.x,p.y,3,0,7);x.fill()});
+    x.fillStyle='rgba(255,255,255,.92)';x.fillRect(0,0,W,27);x.fillRect(0,292,W,38);
+    aTxt(x,'α-Teilchen →',10,20,{s:16,b:1,c:'#c62828'});aTxt(x,kern?'Wirklichkeit: winziger Kern in der Mitte':'Erwartung: Ladung gleichmäßig verteilt',W-10,20,{s:16,b:1,a:'right'});
+    aTxt(x,`geradeaus: ${z[0]}`,10,318,{s:17,b:1,c:'#1e8449'});aTxt(x,`stark abgelenkt: ${z[1]}`,175,318,{s:17,b:1,c:'#b26a00'});aTxt(x,`zurückgeprallt: ${z[2]}`,385,318,{s:17,b:1,c:'#c0392b'})})}};
+
+/* ---------- Kernkraft und elektrische Abstoßung ---------- */
+ANIM.kernkraft={unter:'Verändere den Abstand der beiden Teilchen. Blau: elektrische Abstoßung, grün: Kernkraft. Der gestrichelte Kreis zeigt, wie weit die Kernkraft reicht.',init(box){
+  const W=560,H=250,PX=45,RW=2,CY=104;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Kernkraft und elektrische Abstoßung zwischen zwei Nukleonen');
+  let D=1,art='pp';const d=animCtl(box);
+  const bt={pp:animBtn(d,'Proton – Proton',()=>setA('pp')),pn:animBtn(d,'Proton – Neutron',()=>setA('pn')),nn:animBtn(d,'Neutron – Neutron',()=>setA('nn'))};
+  animSlider(d,'Abstand',1,5,0.1,D,v=>`Abstand: ${de(v.toFixed(1))} · 10⁻¹⁵ m`,v=>{D=v;upd()});const info=animInfo(box);
+  /* elektrische Abstoßung zweier Protonen: 230 N bei 10⁻¹⁵ m, nimmt mit 1/Abstand² ab. Kernkraft: sehr stark bis 1,7, bei 2 · 10⁻¹⁵ m vorbei */
+  const fEl=()=>art==='pp'?230/(D*D):0,fK=()=>D<=1.7?1:D>=RW?0:(RW-D)/(RW-1.7);
+  function setA(a){art=a;Object.entries(bt).forEach(([k,b])=>b.classList.toggle('pri',k===a));upd()}
+  function upd(){const e=fEl(),k=fK();
+    info.textContent=k>0?(art==='pp'?'Die Kernkraft ist viel stärker als die Abstoßung: Die Protonen halten zusammen.':'Die Kernkraft zieht die beiden Teilchen zusammen.')
+      :art==='pp'?`Hier wirkt nur die elektrische Abstoßung: ${de(Math.round(e))} N, so viel wie die Gewichtskraft von ${de(Math.max(1,Math.round(e/10)))} kg. Die Protonen fliegen auseinander.`
+      :'Keine Kraft: Die Kernkraft reicht nicht so weit, und ein Neutron hat keine Ladung.'}
+  setA('pp');
+  animLoop(box,(dt,t)=>{x.clearRect(0,0,W,H);const h=D*PX/2,x1=W/2-h,x2=W/2+h,p1=art!=='nn',p2=art==='pp',e=fEl(),k=fK();
+    x.setLineDash([5,5]);x.strokeStyle='#1e8449';x.lineWidth=1.5;[x1,x2].forEach(px=>{x.beginPath();x.arc(px,CY,RW*PX/2,0,7);x.stroke()});x.setLineDash([]);
+    if(e>0){const L=Math.min(90,16+e*0.32);pfeil(x,x1-30,CY-30,x1-30-L,CY-30,'#1f6feb',5);pfeil(x,x2+30,CY-30,x2+30+L,CY-30,'#1f6feb',5);aTxt(x,'Abstoßung',x1-30-L/2,CY-44,{s:15,b:1,a:'center',c:'#1f6feb'})}
+    if(k>0){const L=140*k;pfeil(x,x1-30-L,CY+30,x1-30,CY+30,'#1e8449',6);pfeil(x,x2+30+L,CY+30,x2+30,CY+30,'#1e8449',6);aTxt(x,'Kernkraft',x1-30-L/2,CY+52,{s:15,b:1,a:'center',c:'#1e8449'})}
+    const j=k>0?0:0.7;nukleon(x,x1+Math.sin(t*5)*j,CY,20,p1);nukleon(x,x2+Math.cos(t*5)*j,CY,20,p2);
+    if(D*PX>=64){aTxt(x,p1?'Proton':'Neutron',x1,CY+42,{s:15,a:'center'});aTxt(x,p2?'Proton':'Neutron',x2,CY+42,{s:15,a:'center'})}else aTxt(x,{pp:'2 Protonen',pn:'Proton und Neutron',nn:'2 Neutronen'}[art],W/2,CY+42,{s:15,a:'center'});
+    x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,H-34,W,34);
+    aTxt(x,'elektrische Abstoßung:',12,H-12,{s:15,c:'#1f6feb'});aTxt(x,e>0?`${de(Math.round(e))} N`:'keine',178,H-12,{s:15,b:1,c:'#1f6feb'});
+    aTxt(x,'Kernkraft:',300,H-12,{s:15,c:'#1e8449'});aTxt(x,k>=1?'sehr stark':k>0?'stark':'reicht nicht so weit',376,H-12,{s:15,b:1,c:'#1e8449'})})}};
+
+/* ---------- Massendefekt: Heliumkern auf der Balkenwaage ---------- */
+ANIM.waage={unter:'Gedachte, extrem genaue Waage (Neigung stark übertrieben). Verbinde rechts die vier Teilchen zu einem Heliumkern und beobachte die Waage.',init(box){
+  const W=560,H=300,PX=280,PY=58,L=190;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Balkenwaage: Ein Heliumkern ist leichter als 2 Protonen und 2 Neutronen einzeln');
+  let T=-1,a=0;const d=animCtl(box);const info=animInfo(box);
+  const go=animBtn(d,'Teilchen verbinden',()=>{if(T<0){T=0;go.disabled=true}});animBtn(d,'↺ Neu',()=>{T=-1;a=0;go.disabled=false;info.textContent=''});
+  const EINZ=[[-33,1],[-11,0],[11,1],[33,0]];
+  animLoop(box,(dt,t)=>{if(T>=0)T+=dt;const ziel=T>2.2?0.09:0;a+=(ziel-a)*Math.min(1,dt*2.5);
+    if(T>3.2&&!info.textContent)info.textContent='Der Heliumkern ist um 0,030 u leichter. Diese Masse ist beim Verbinden als Energie davongeflogen (E = m · c²).';
+    x.clearRect(0,0,W,H);
+    x.fillStyle='#8d6e63';x.beginPath();x.moveTo(PX,PY);x.lineTo(PX-26,276);x.lineTo(PX+26,276);x.closePath();x.fill();x.fillRect(PX-70,276,140,10);
+    const lx=PX-L*Math.cos(a),ly=PY+L*Math.sin(a),rx=PX+L*Math.cos(a),ry=PY-L*Math.sin(a);
+    x.strokeStyle='#5d4037';x.lineWidth=7;x.beginPath();x.moveTo(lx,ly);x.lineTo(rx,ry);x.stroke();x.fillStyle='#3e2723';x.beginPath();x.arc(PX,PY,7,0,7);x.fill();
+    const pan=(cx,cy)=>{x.strokeStyle='#777';x.lineWidth=1.5;x.beginPath();x.moveTo(cx,cy);x.lineTo(cx-60,cy+92);x.moveTo(cx,cy);x.lineTo(cx+60,cy+92);x.stroke();x.fillStyle='#b0bec5';x.beginPath();x.ellipse(cx,cy+96,66,9,0,0,7);x.fill()};
+    pan(lx,ly);pan(rx,ry);
+    EINZ.forEach(q=>nukleon(x,lx+q[0],ly+76,11,!!q[1]));
+    const u=T<0?0:Math.min(1,T/0.8),he=[[-8,-8,1],[8,-8,0],[-8,8,0],[8,8,1]];
+    EINZ.forEach((q,i)=>{const z=he[[0,1,3,2][i]];nukleon(x,rx+q[0]+(z[0]-q[0])*u,ry+76+(z[1]-4)*u,11,!!q[1])});
+    if(T>0.8&&T<2.2){const v=T-0.8;glow(x,rx,ry+70,20+v*80,'rgba(255,235,59,.95)',Math.max(0,1-v/1.2));for(let k=0;k<3;k++)welle(x,rx+20+v*120+k*-30,rx+80+v*120+k*-30,ry+40+k*22,5,10,'#7d3c98',rx+v*200);
+      if(v>0.3)aTxt(x,'Energie',Math.min(W-40,rx+70+v*60),ry+30,{s:17,b:1,c:'#7d3c98',a:'center'})}
+    const tl=(px,py,s1,s2)=>{aTxt(x,s1,px,py,{s:15,a:'center'});aTxt(x,s2,px,py+20,{s:17,b:1,a:'center'})};
+    tl(lx,Math.min(H-28,ly+128),'2 Protonen + 2 Neutronen','4,032 u');tl(rx,Math.min(H-28,ry+128),T>0.8?'Heliumkern':'2 Protonen + 2 Neutronen',T>0.8?'4,002 u':'4,032 u')})}};
+
+/* ---------- Eine Kernspaltung ---------- */
+ANIM.spaltung={unter:'Ein langsames Neutron trifft einen Uran-235-Kern. Der Kern schwingt wie ein Wassertropfen, schnürt sich ein und zerplatzt.',init(box){
+  const W=560,H=290,CX=300,CY=128,R=4.2;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Animation einer Kernspaltung von Uran-235');
+  const PU=kernPunkte(236,92),PB=kernPunkte(141,56),PK=kernPunkte(92,36);let T=0,run=true;const d=animCtl(box);
+  animBtn(d,'↺ Nochmal',()=>{T=0;run=true});
+  const s=R*1.12,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  const NS=[-0.55,2.6,1.9].map(w=>({w}));
+  animLoop(box,(dt,t)=>{if(run&&T<9)T+=dt;x.clearRect(0,0,W,H);
+    const kopf=(a,b)=>{aTxt(x,a,12,24,{s:18,b:1});if(b)aTxt(x,b,12,46,{s:15,c:'#555'})};
+    if(T<1.4){const nx=20+(CX-78-20)*Math.min(1,T/1.4);kernMalen(x,PU.slice(1),CX,CY,R,t,0.3);nukleon(x,nx,CY,8,false);aTxt(x,'langsames Neutron',nx,CY-18,{s:14,a:'center'});kopf('Uran-235','92 Protonen, 143 Neutronen')}
+    else if(T<3.0){const v=T-1.4,e=ease((v-0.7)/0.9)*14,w=Math.sin(v*14)*0.10*Math.min(1,v*2);
+      PU.map((q,i)=>[q,i]).reverse().forEach(([q,i])=>{const sx=1+w+e/90,sy=1-w-e/160;nukleon(x,CX+q.x*s*sx+(q.x<0?-e:e),CY+q.y*s*sy*(1-0.25*Math.exp(-((q.x)**2)/8)*e/24),R,q.p)});
+      kopf('Uran-236','schwingt wie ein Wassertropfen und schnürt sich ein')}
+    else{const v=T-3.0,u=ease(v/1.3),dx=u*150;if(v<0.8)glow(x,CX,CY,30+v*200,'rgba(255,214,0,.95)',1-v/0.8);
+      kernMalen(x,PB,CX-60-dx,CY-u*10,R,t,0.3);kernMalen(x,PK,CX+50+dx,CY+u*10,R,t,0.3);
+      NS.forEach(n=>{const r2=60+v*150;const nx=CX+Math.cos(n.w)*r2,ny=CY+Math.sin(n.w)*r2*0.62;if(ny>-10&&ny<H-40&&nx<W+10&&nx>-10)nukleon(x,nx,ny,8,false)});
+      if(v>0.2&&v<2.6){x.globalAlpha=Math.max(0,1-(v-0.2)/2.4);for(let k=0;k<10;k++){const w=k/10*6.283,r1=40+v*70;x.strokeStyle='#f9a825';x.lineWidth=3;x.beginPath();x.moveTo(CX+Math.cos(w)*r1,CY+Math.sin(w)*r1*.6);x.lineTo(CX+Math.cos(w)*(r1+16),CY+Math.sin(w)*(r1+16)*.6);x.stroke()}x.globalAlpha=1}
+      kopf('Kernspaltung','');if(v>0.5)aTxt(x,'Energie',CX,30,{s:18,b:1,c:'#e65100',a:'center'});
+      if(v>1.1){aTxt(x,'Barium-141',CX-60-dx,CY+80,{s:16,b:1,a:'center'});aTxt(x,'Krypton-92',CX+50+dx,CY+80,{s:16,b:1,a:'center'});aTxt(x,'3 schnelle Neutronen',W-12,24,{s:15,a:'right',c:'#555'})}
+      if(v>1.8){x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,H-46,W,46);aTxt(x,'n + U-235  →  Ba-141 + Kr-92 + 3 n + Energie',W/2,H-26,{s:17,b:1,a:'center'});aTxt(x,'Nukleonen: 1 + 235 = 141 + 92 + 3      Protonen: 92 = 56 + 36',W/2,H-6,{s:14,a:'center',c:'#555'})}}})}};
+
+/* ---------- Druckwasserreaktor ---------- */
+ANIM.reaktor={unter:'Druckwasserreaktor, vereinfacht. Fahr die Steuerstäbe tiefer hinein oder zieh sie heraus. Was passiert bei einer Notabschaltung?',init(box){
+  const W=560,H=330;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Schema eines Kernkraftwerks mit Druckwasserreaktor');
+  let ein=40,P=0.86,nach=0,tAus=0,dreh=0;const d=animCtl(box);const info=animInfo(box);
+  const sl=animSlider(d,'Steuerstäbe',0,100,5,ein,v=>`Steuerstäbe zu ${v} % eingefahren`,v=>{ein=v;if(v<100){nach=0;info.textContent=''}});
+  animBtn(d,'Notabschaltung',()=>{sl.set(100);nach=6;tAus=0;info.textContent='Alle Steuerstäbe sind eingefahren: Die Kettenreaktion ist aus. Aber die Spaltprodukte zerfallen weiter und erzeugen Wärme (Nachzerfallswärme). Die Kühlung muss weiterlaufen!'});
+  /* Kreisläufe als Linienzüge: Punkte laufen darauf */
+  const PRIM=[[80,124],[80,84],[178,84],[178,236],[150,236],[150,268],[80,268],[80,124]];
+  const SEK1=[[204,92],[204,50],[300,50],[300,64]],SEK2=[[330,104],[330,186]],SEK3=[[330,234],[330,262],[232,262],[232,236],[218,236]];
+  const KUEHL=[[372,200],[470,200],[470,250],[372,250]];
+  const len=L=>{let s=0;for(let i=1;i<L.length;i++)s+=Math.hypot(L[i][0]-L[i-1][0],L[i][1]-L[i-1][1]);return s};
+  const at=(L,f)=>{let s=f*len(L);for(let i=1;i<L.length;i++){const a=L[i-1],b=L[i],l=Math.hypot(b[0]-a[0],b[1]-a[1]);if(s<=l){const u=s/l;return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]}s-=l}return L[L.length-1]};
+  const rohr=(L,col,w)=>{x.strokeStyle=col;x.lineWidth=w;x.lineJoin='round';x.beginPath();L.forEach((q,i)=>i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1]));x.stroke()};
+  let ph=0;
+  animLoop(box,(dt,t)=>{const Pk=Math.max(0,Math.min(1,(100-ein)/70));if(nach>0){tAus+=dt;nach=1+5*Math.exp(-tAus/6)}const Pz=Math.max(Pk,nach/100);P+=(Pz-P)*Math.min(1,dt*1.5);
+    const v=0.05+0.25*Math.min(1,P*1.3+(nach>0?0.4:0));ph+=dt*v;dreh+=dt*P*14;
+    x.clearRect(0,0,W,H);
+    x.setLineDash([6,5]);x.strokeStyle='#90a4ae';x.lineWidth=2;rr(x,14,30,234,290,[90,90,10,10]);x.stroke();x.setLineDash([]);
+    aTxt(x,'Sicherheitsbehälter',131,316,{s:13,a:'center',c:'#78909c'});
+    rohr(PRIM,'#e57373',7);rohr(SEK1,'#90caf9',7);rohr(SEK2,'#90caf9',7);rohr(SEK3,'#64b5f6',7);rohr(KUEHL,'#80cbc4',6);
+    /* Reaktordruckbehälter */
+    x.fillStyle='#e3f2fd';x.strokeStyle='#455a64';x.lineWidth=2.5;rr(x,36,124,88,154,18);x.fill();x.stroke();
+    for(let i=0;i<5;i++){const fx=48+i*16;x.fillStyle=`rgba(255,${Math.round(160-90*P)},0,${0.45+0.55*P})`;x.fillRect(fx-3,170,6,96);if(P>0.05)glow(x,fx,218,14+12*P,'rgba(255,152,0,.35)',P)}
+    for(let i=0;i<4;i++){const sx=56+i*16;x.fillStyle='#37474f';x.fillRect(sx-2.5,132,5,24+ein*0.9)}
+    aTxt(x,'Reaktor',80,296,{s:14,b:1,a:'center'});
+    /* Dampferzeuger */
+    x.fillStyle='#eceff1';x.strokeStyle='#455a64';rr(x,170,76,56,170,14);x.fill();x.stroke();aTxt(x,'Dampf-',198,152,{s:11,b:1,a:'center'});aTxt(x,'erzeuger',198,166,{s:11,b:1,a:'center'});
+    /* Turbine und Generator */
+    x.fillStyle='#cfd8dc';x.beginPath();x.moveTo(290,64);x.lineTo(370,52);x.lineTo(370,116);x.lineTo(290,104);x.closePath();x.fill();x.stroke();
+    for(let k=0;k<4;k++){const w=dreh+k*Math.PI/4,yy=84+Math.sin(w)*16;x.strokeStyle='#546e7a';x.lineWidth=2;x.beginPath();x.moveTo(300+k*18,84);x.lineTo(300+k*18,yy);x.stroke()}
+    aTxt(x,'Turbine',330,40,{s:14,b:1,a:'center'});x.strokeStyle='#455a64';x.lineWidth=4;x.beginPath();x.moveTo(370,84);x.lineTo(392,84);x.stroke();
+    x.fillStyle='#ffe082';x.lineWidth=2;rr(x,392,62,58,44,8);x.fill();x.stroke();aTxt(x,'Generator',421,128,{s:14,b:1,a:'center'});
+    x.fillStyle='#f9a825';x.beginPath();x.moveTo(424,68);x.lineTo(414,86);x.lineTo(422,86);x.lineTo(416,102);x.lineTo(430,82);x.lineTo(422,82);x.closePath();x.fill();
+    aTxt(x,`Strom: ${Math.round(P*1000*(nach>0?0:1))} MW`,W-8,40,{s:15,b:1,a:'right',c:'#b26a00'});
+    /* Kondensator und Kühlturm */
+    x.fillStyle='#e0f7fa';x.strokeStyle='#455a64';rr(x,300,186,72,48,8);x.fill();x.stroke();aTxt(x,'Kondensator',348,182,{s:13,b:1,a:'left'});
+    x.fillStyle='#d7ccc8';x.beginPath();x.moveTo(470,300);x.quadraticCurveTo(490,230,478,168);x.lineTo(530,168);x.quadraticCurveTo(518,230,540,300);x.closePath();x.fill();x.stroke();aTxt(x,'Kühlturm',505,318,{s:14,b:1,a:'center'});
+    for(let k=0;k<6;k++){const f=((t*0.25+k/6)%1);const a=(0.15+0.6*Math.max(P,nach/100*3))*(1-f);glow(x,504+Math.sin(k*2+t)*8+f*20,160-f*120,18+f*26,'rgba(176,190,197,.9)',a)}
+    /* Punkte in den Kreisläufen */
+    for(let k=0;k<10;k++){const q=at(PRIM,(ph+k/10)%1);x.fillStyle='#c62828';x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()}
+    for(let k=0;k<5;k++){let q=at(SEK1,(ph*1.6+k/5)%1);x.fillStyle='#fff';x.strokeStyle='#90a4ae';x.lineWidth=1;x.beginPath();x.arc(q[0],q[1],3.2,0,7);x.fill();x.stroke();q=at(SEK2,(ph*1.6+k/5)%1);x.beginPath();x.arc(q[0],q[1],3.2,0,7);x.fill();x.stroke()}
+    for(let k=0;k<6;k++){const q=at(SEK3,(ph+k/6)%1);x.fillStyle='#1565c0';x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()}
+    for(let k=0;k<6;k++){const q=at(KUEHL,(ph+k/6)%1);x.fillStyle='#00897b';x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill()}
+    aTxt(x,`Wärmeleistung: ${Math.round(P*100)} %`,12,20,{s:15,b:1,c:P>0.02?'#d35400':'#555'});
+    x.fillStyle='#e57373';x.fillRect(262,280,14,6);aTxt(x,'Primärkreislauf (radioaktiv)',282,287,{s:13});x.fillStyle='#64b5f6';x.fillRect(262,298,14,6);aTxt(x,'Sekundärkreislauf',282,305,{s:13});x.fillStyle='#80cbc4';x.fillRect(262,316,14,6);aTxt(x,'Kühlwasser',282,323,{s:13})})}};
+
+/* ---------- Kernfusion und Temperatur ---------- */
+ANIM.fusionstemp={unter:'Ein Deuterium- und ein Tritiumkern fliegen aufeinander zu. Je heißer das Gas, desto schneller sind sie. Ab welcher Temperatur verschmelzen sie? (vereinfacht)',init(box){
+  const W=560,H=230,CY=112,RF=58;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Zwei Atomkerne stoßen bei verschiedenen Temperaturen zusammen');
+  let TK=15,r0=430,r=r0,dir=-1,ph='flug',T=0;const d=animCtl(box);const info=animInfo(box);
+  const reset=()=>{r=r0;dir=-1;ph='flug';T=0;info.textContent=''};
+  animSlider(d,'Temperatur',1,200,1,TK,v=>`Temperatur: ${v} Millionen Grad`,v=>{TK=v;reset()});
+  const rmin=()=>6400/TK;
+  animLoop(box,(dt,t)=>{T+=dt;const u0=52*Math.sqrt(TK);
+    if(ph==='flug'){const rm=rmin(),u=Math.max(dir>0?12:0,u0*Math.sqrt(Math.max(0,1-rm*(1/r-1/r0))));
+      if(dir<0){r-=u*dt;if(r<=RF){r=RF;ph='fusion';T=0;info.textContent='Schnell genug: Die Kerne kommen in die Reichweite der Kernkraft und verschmelzen zu Helium!'}
+        else if(u<6){dir=1;info.textContent='Zu langsam: Die elektrische Abstoßung bremst die Kerne und stößt sie wieder zurück.'}}
+      else{r+=u*dt;if(r>r0+30){r=r0;dir=-1}}}
+    else if(T>3.2)reset();
+    x.clearRect(0,0,W,H);
+    if(ph==='flug'){const x1=W/2-r/2,x2=W/2+r/2;x.setLineDash([5,5]);x.strokeStyle='#1e8449';x.lineWidth=1.4;[x1,x2].forEach(px=>{x.beginPath();x.arc(px,CY,RF/2,0,7);x.stroke()});x.setLineDash([]);
+      kleinKern(x,x1,CY,KK_D,12);kleinKern(x,x2,CY,KK_T,12);aTxt(x,'Deuterium',x1,CY-40,{s:15,b:1,a:'center'});aTxt(x,'Tritium',x2,CY-40,{s:15,b:1,a:'center'});
+      if(r<300&&dir<0){const k=Math.min(60,400000/(r*r));pfeil(x,x1-16,CY+34,x1-16-k,CY+34,'#1f6feb',4);pfeil(x,x2+16,CY+34,x2+16+k,CY+34,'#1f6feb',4)}}
+    else{const v=T;if(v<0.9)glow(x,W/2,CY,30+v*160,'rgba(255,235,59,.95)',1-v/0.9);kleinKern(x,W/2,CY,KK_HE,12);
+      const nx=W/2+30+v*170;if(nx<W+10)nukleon(x,nx,CY-v*20,9,false);if(v>0.4){aTxt(x,'Helium-4',W/2,CY-34,{s:15,b:1,a:'center'});if(nx<W-20)aTxt(x,'Neutron',nx,CY-v*20-18,{s:14,a:'center'})}
+      if(v>0.6)aTxt(x,'Energie: 17,6 MeV',W/2,CY+56,{s:17,b:1,a:'center',c:'#e65100'})}
+    aTxt(x,`${TK} Millionen Grad`,12,24,{s:16,b:1,c:TK>=100?'#c62828':'#555'});aTxt(x,TK>=10&&TK<=20?'(so heiß ist es im Inneren der Sonne)':TK>=100?'(so heiß wie in einem Fusionsreaktor)':'',12,46,{s:14,c:'#666'});
+    aTxt(x,'Gestrichelt: Reichweite der Kernkraft',W-10,H-12,{s:13,a:'right',c:'#1e8449'})})}};
+
+/* ---------- α, β und γ im Magnetfeld ---------- */
+ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch ein Magnetfeld. Das Feld zeigt in den Bildschirm hinein (×). Schalte es ein und aus.',init(box){
+  const W=560,H=260,X0=64,Y0=130,FX=110;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Alpha-, Beta- und Gammastrahlung im Magnetfeld');
+  let feld=true,ps=[],sp=0;const r=aRnd(9);const d=animCtl(box);animChk(d,'Magnetfeld ein',true,v=>{feld=v;ps=[]});
+  const ART=[{v:150,R:-1500,c:'#c62828',rad:4.5},{v:240,R:150,c:'#1f6feb',rad:2.6},{v:300,R:0,c:'#7d3c98'}];
+  animLoop(box,(dt,t)=>{sp-=dt;if(sp<=0){sp=0.045;ps.push({a:Math.floor(r()*3),x:X0,y:Y0+(r()-.5)*4,w:0})}
+    ps.forEach(p=>{const A=ART[p.a];if(feld&&A.R&&p.x>=FX)p.w+=A.v/A.R*dt;p.x+=A.v*Math.cos(p.w)*dt;p.y+=A.v*Math.sin(p.w)*dt});ps=ps.filter(p=>p.x<W+8&&p.y>-8&&p.y<H+8);
+    x.clearRect(0,0,W,H);
+    if(feld){x.fillStyle='#f4f6fb';x.fillRect(FX,8,W-FX-8,H-16);for(let gx=FX+20;gx<W-10;gx+=44)for(let gy=26;gy<H-10;gy+=44)aTxt(x,'×',gx,gy,{s:16,c:'#b0bec5',a:'center',bl:'middle'})}
+    x.fillStyle='#546e7a';x.fillRect(10,Y0-36,X0-10,72);x.fillStyle='#fff';x.fillRect(30,Y0-4,X0-30,8);x.fillStyle='#ffca28';x.fillRect(22,Y0-6,10,12);
+    aTxt(x,'Präparat',X0/2+5,Y0+54,{s:14,b:1,a:'center'});aTxt(x,'in Blei',X0/2+5,Y0+70,{s:14,a:'center'});
+    ps.forEach(p=>{const A=ART[p.a];if(p.a===2){x.strokeStyle=A.c;x.lineWidth=2;x.beginPath();for(let k=0;k<=22;k+=2){const q=p.x-22+k;x.lineTo(q,p.y+4*Math.sin(q*0.8))}x.stroke()}else{x.fillStyle=A.c;x.beginPath();x.arc(p.x,p.y,A.rad,0,7);x.fill()}});
+    if(feld){aTxt(x,'α (positiv): schwach abgelenkt',W-14,32,{s:15,b:1,a:'right',c:'#c62828'});aTxt(x,'γ (ungeladen): gerade',W-14,Y0+30,{s:15,b:1,a:'right',c:'#7d3c98'});aTxt(x,'β⁻ (negativ): stark abgelenkt',FX+150,H-18,{s:15,b:1,c:'#1f6feb'})}
+    else aTxt(x,'ohne Magnetfeld: α, β und γ fliegen gemeinsam geradeaus',W-14,Y0-14,{s:15,b:1,a:'right'})})}};
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
 function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
@@ -1574,7 +3224,7 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
