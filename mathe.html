@@ -133,6 +133,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -1769,6 +1770,153 @@ const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
+/* patch17: Animationen in Erklärtexten. Ein Absatz [[Animation name]] setzt eine eingebaute Animation ein:
+   kern (Kernbaukasten), zerfallsarten (α, β, γ), abschirmung, zerfall (Halbwertszeit), kette (Kettenreaktion), fusion.
+   Sie laufen in einem <canvas>, starten von selbst, sobald sie auf der Seite stehen, und hören auf, wenn sie verschwinden. */
+const ANIM={};
+function animHTML(n){const a=ANIM[n];if(!a)return`<p class="small mut">Animation „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(ANIM).join(', ')}.</p>`;
+  return`<div class="pgraph anim" data-anim="${esc(n)}"><div class="anim-box"></div>${a.unter?`<p class="pcap">${richInline(a.unter)}</p>`:''}</div>`}
+function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}})}
+{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
+function animCanvas(box,w,h){const c=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
+function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
+function animBtn(d,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>fn(b));d.appendChild(b);return b}
+function animChk(d,text,on,fn){const l=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.checked=on;i.addEventListener('change',()=>fn(i.checked));l.append(i,document.createTextNode(' '+text));d.appendChild(l);return i}
+function aTxt(x,s,px,py,o){o=o||{};x.font=`${o.b?'bold ':''}${o.s||15}px Arial,Helvetica,sans-serif`;x.fillStyle=o.c||'#222';x.textAlign=o.a||'left';x.textBaseline=o.bl||'alphabetic';x.fillText(s,px,py)}
+const aRnd=seed=>{let z=seed||7;return()=>(z=(z*16807)%2147483647)/2147483647};
+/* Atomkern: A Nukleonen dicht gepackt (Sonnenblumen-Muster), davon Z Protonen gleichmäßig verteilt */
+function kernPunkte(A,Z){const P=[];for(let i=0;i<A;i++){const r=Math.sqrt(i+0.5),w=i*2.39996;P.push({x:r*Math.cos(w),y:r*Math.sin(w),p:Math.floor((i+1)*Z/A)>Math.floor(i*Z/A)})}return P}
+function nukleon(x,px,py,R,p,gelb){const g=x.createRadialGradient(px-R*.35,py-R*.35,R*.15,px,py,R);g.addColorStop(0,gelb?'#fff59d':p?'#ff8a80':'#e3e8ee');g.addColorStop(1,gelb?'#f9a825':p?'#c62828':'#7b8794');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=.8;x.stroke();
+  if(p&&R>=7)aTxt(x,'+',px,py+.5,{s:Math.round(R*1.2),b:1,c:'#fff',a:'center',bl:'middle'})}
+function kernMalen(x,P,cx,cy,R,t,zit){const s=R*1.12;P.map((q,i)=>[q,i]).reverse().forEach(([q,i])=>{const w=(zit||0.6)*Math.sin(t*3+i*1.7),v=(zit||0.6)*Math.cos(t*2.6+i*1.3);nukleon(x,cx+q.x*s+w,cy+q.y*s+v,R,q.p,q.gelb)})}
+function glow(x,px,py,r,col,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=a??1;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
+function welle(x,x0,x1,py,amp,lam,col,ph){x.strokeStyle=col;x.lineWidth=2.6;x.beginPath();for(let q=x0;q<=x1;q+=2){const f=Math.min(1,(q-x0)/20,(x1-q)/20);const y=py+amp*f*Math.sin((q-ph)/lam*6.283);q===x0?x.moveTo(q,y):x.lineTo(q,y)}x.stroke()}
+
+/* ---------- Kernbaukasten ---------- */
+const KERN_EL=['','H','He','Li','Be','B','C','N','O'],KERN_N=['','Wasserstoff','Helium','Lithium','Beryllium','Bor','Kohlenstoff','Stickstoff','Sauerstoff'];
+/* Kerne bis Sauerstoff: s = stabil, sonst Halbwertszeit (radioaktiv). Schlüssel Z-A */
+const KERN_DAT={'1-1':'s','1-2':'s','1-3':'12 Jahre','2-3':'s','2-4':'s','2-6':'0,8 Sekunden','3-6':'s','3-7':'s','3-8':'0,8 Sekunden','4-7':'53 Tage','4-9':'s','4-10':'1,4 Millionen Jahre',
+  '5-8':'0,8 Sekunden','5-10':'s','5-11':'s','5-12':'0,02 Sekunden','6-11':'20 Minuten','6-12':'s','6-13':'s','6-14':'5730 Jahre','7-13':'10 Minuten','7-14':'s','7-15':'s','7-16':'7 Sekunden',
+  '8-15':'2 Minuten','8-16':'s','8-17':'s','8-18':'s','8-19':'27 Sekunden'};
+ANIM.kern={unter:'**Kernbaukasten:** Gib Protonen und Neutronen dazu oder nimm welche weg. Was ändert sich, wenn du nur Neutronen dazugibst?',init(box){
+  const {c,x}=animCanvas(box,560,300);let Z=6,N=8;const d=animCtl(box);
+  const set=(z,n)=>{Z=Math.max(1,Math.min(8,z));N=Math.max(0,Math.min(10,n));upd()};
+  const bs=[animBtn(d,'+ Proton',()=>set(Z+1,N)),animBtn(d,'− Proton',()=>set(Z-1,N)),animBtn(d,'+ Neutron',()=>set(Z,N+1)),animBtn(d,'− Neutron',()=>set(Z,N-1)),animBtn(d,'C-12',()=>set(6,6)),animBtn(d,'C-14',()=>set(6,8))];
+  function upd(){bs[0].disabled=Z>=8;bs[1].disabled=Z<=1;bs[2].disabled=N>=10;bs[3].disabled=N<=0;const k=KERN_DAT[Z+'-'+(Z+N)];c.setAttribute('aria-label',`${KERN_N[Z]}-${Z+N}: ${Z} Protonen, ${N} Neutronen, `+(k==='s'?'stabil':k?'radioaktiv, Halbwertszeit '+k:'zerfällt sofort'))}upd();
+  animLoop(box,(dt,t)=>{x.clearRect(0,0,560,300);const A=Z+N,k=KERN_DAT[Z+'-'+A];
+    if(k&&k!=='s')glow(x,140,140,40+Math.sqrt(A)*14,'rgba(255,152,0,.45)',0.6+0.4*Math.sin(t*4));
+    kernMalen(x,kernPunkte(A,Z),140,140,13,t);
+    nukleon(x,24,280,8,true);aTxt(x,'Proton',38,286,{s:16});nukleon(x,124,280,8,false);aTxt(x,'Neutron',138,286,{s:16});
+    aTxt(x,`${KERN_N[Z]}-${A}`,290,38,{s:24,b:1});
+    aTxt(x,KERN_EL[Z],336,112,{s:56,b:1,c:'#2c3e7a'});aTxt(x,String(A),330,74,{s:24,b:1,a:'right',c:'#2c3e7a'});aTxt(x,String(Z),330,120,{s:24,b:1,a:'right',c:'#c62828'});aTxt(x,'Massenzahl',430,74,{s:14,c:'#2c3e7a'});aTxt(x,'Protonen',430,120,{s:14,c:'#c62828'});
+    aTxt(x,`${Z} Protonen → ${KERN_N[Z]}`,290,160,{s:18});aTxt(x,`${N} Neutronen`,290,186,{s:18});aTxt(x,`Massenzahl: ${Z} + ${N} = ${A}`,290,212,{s:18});
+    const col=k==='s'?'#1e8449':k?'#d35400':'#667';x.fillStyle=col;x.globalAlpha=.12;x.fillRect(284,228,272,62);x.globalAlpha=1;
+    const zl=(a,b2)=>{aTxt(x,a,294,253,{s:19,b:1,c:col});aTxt(x,b2,294,279,{s:16,c:col})};
+    if(k==='s')zl('stabil','zerfällt nicht');else if(k)zl('radioaktiv','Halbwertszeit: '+k);else zl('gibt es praktisch nicht','zerfällt sofort')})}};
+
+/* ---------- Zerfallsarten α, β, γ ---------- */
+ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem Kern fliegt und wie sich der Kern verändert.',init(box){
+  const {c,x}=animCanvas(box,560,260);let m='',T=0;const d=animCtl(box);c.setAttribute('aria-label','Animation der Zerfallsarten');
+  const go=k=>{m=k;T=0};animBtn(d,'α-Zerfall',()=>go('a'));animBtn(d,'β-Zerfall',()=>go('b'));animBtn(d,'γ-Strahlung',()=>go('g'));
+  const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  animLoop(box,(dt,t)=>{T+=dt;x.clearRect(0,0,560,260);const cx=130,cy=125;const zit=m&&T<0.9?0.6+T*3:0.6;
+    if(!m){kernMalen(x,kernPunkte(24,11),cx,cy,12,t);aTxt(x,'Ein instabiler Atomkern.',250,112,{s:19});aTxt(x,'Klick unten auf eine Zerfallsart.',250,142,{s:19,c:'#667'});return}
+    if(m==='a'){const P=kernPunkte(T<0.9?24:20,T<0.9?11:9);kernMalen(x,P,cx,cy,12,t,zit);
+      if(T>=0.9){const u=ease((T-0.9)/1.6),ax=cx+60+u*240,ay=cy;[[-8,-8,1],[8,-8,0],[-8,8,0],[8,8,1]].forEach(q=>nukleon(x,ax+q[0],ay+q[1],8,!!q[2]));
+        if(T>1.3)aTxt(x,'α-Teilchen = Heliumkern',ax,ay-30,{s:17,b:1,a:'center',c:'#c62828'}),aTxt(x,'2 Protonen + 2 Neutronen',ax,ay+40,{s:16,a:'center',c:'#c62828'})}
+      aTxt(x,'α-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Radium-226  →  Radon-222 + α',16,226,{s:18,b:1});aTxt(x,'2 Protonen und 2 Neutronen weniger: ein anderes Element',16,250,{s:16})}}
+    if(m==='b'){const P=kernPunkte(24,11);let k=P.length-1;while(k>0&&P[k].p)k--;if(T>=0.9){P[k].p=true;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
+      if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy-10+u*-20;glow(x,ex,ey,14,'rgba(31,111,235,.5)');x.fillStyle='#1f6feb';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
+        if(T>1.2)aTxt(x,'Elektron (β-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}
+      if(T>=0.9&&T<2.4)aTxt(x,'Ein Neutron wird zum Proton',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
+      aTxt(x,'β-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
+    if(m==='g'){if(T<1)glow(x,cx,cy,70,'rgba(255,193,7,.75)',1-T);kernMalen(x,kernPunkte(24,11),cx,cy,12,t,zit);
+      if(T>=0.8){const h=cx+50+(T-0.8)*260;welle(x,Math.max(cx+50,h-110),Math.min(560,h),cy,11,22,'#7d3c98',h);if(T>1.3)aTxt(x,'γ-Strahlung: reine Energie',Math.min(440,h-55),cy-28,{s:17,b:1,a:'center',c:'#7d3c98'})}
+      aTxt(x,'γ-Strahlung',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Der Kern gibt nur Energie ab.',16,226,{s:18,b:1});aTxt(x,'Protonen und Neutronen bleiben gleich: dasselbe Element',16,250,{s:16})}}})}};
+
+/* ---------- Abschirmung ---------- */
+ANIM.abschirmung={unter:'Nimm Papier, Aluminium oder Blei weg und setz sie wieder ein. Welche Strahlung kommt wo durch?',init(box){
+  const {c,x}=animCanvas(box,560,250);c.setAttribute('aria-label','Abschirmung von Alpha-, Beta- und Gammastrahlung durch Papier, Aluminium und Blei');
+  const Y=[66,132,198],F=['#c62828','#1f6feb','#7d3c98'],V=[110,170,260],NAM=['α','β','γ'];
+  const S=[{n:'Papier',x:170,w:4,c:'#e9dcc0',on:true},{n:'Aluminium',x:282,w:12,c:'#b8c2cc',on:true},{n:'Blei',x:400,w:30,c:'#4b5563',on:true}];
+  const d=animCtl(box);S.forEach(s=>animChk(d,s.n,true,v=>{s.on=v}));
+  const r=aRnd(5);let ps=[],sp=[0,.1,.05];
+  const stopX=(l,g)=>{const kann=l===0?[0,1,2]:l===1?[1,2]:[2];for(const i of kann){const s=S[i];if(s.on&&(l<2||g))return s.x}return null};
+  animLoop(box,(dt,t)=>{x.clearRect(0,0,560,250);
+    for(let l=0;l<3;l++){sp[l]-=dt;if(sp[l]<=0){sp[l]=0.18+r()*0.15;ps.push({l,x:56,y:Y[l]+(r()-.5)*22,g:r()<0.5,f:0})}}
+    x.fillStyle='#ffe082';x.fillRect(12,30,34,195);x.strokeStyle='#b28704';x.strokeRect(12,30,34,195);x.save();x.translate(33,128);x.rotate(-Math.PI/2);aTxt(x,'radioaktive Quelle',0,0,{s:15,b:1,a:'center',c:'#6d5200'});x.restore();
+    S.forEach(s=>{if(s.on){x.fillStyle=s.c;x.fillRect(s.x,30,s.w,195);x.strokeStyle='rgba(0,0,0,.3)';x.strokeRect(s.x,30,s.w,195)}else{x.setLineDash([4,4]);x.strokeStyle='#bbb';x.strokeRect(s.x,30,s.w,195);x.setLineDash([])}
+      aTxt(x,s.n,s.x+s.w/2,22,{s:16,b:1,a:'center',c:s.on?'#333':'#aaa'})});
+    for(let l=0;l<3;l++)aTxt(x,NAM[l],60,Y[l]-16,{s:22,b:1,c:F[l]});
+    ps.forEach(p=>{const sx=stopX(p.l,!p.g);if(p.f>0){p.f+=dt}else{p.x+=V[p.l]*dt;if(sx!=null&&p.x>=sx-3){p.x=sx-3;p.f=0.001}}
+      x.globalAlpha=p.f>0?Math.max(0,1-p.f/0.5):1;
+      if(p.l===2)welle(x,p.x-16,p.x,p.y,4,8,F[2],p.x);else{x.fillStyle=F[p.l];x.beginPath();x.arc(p.x,p.y,p.l===0?5:3,0,7);x.fill()}x.globalAlpha=1});
+    ps=ps.filter(p=>p.x<570&&p.f<0.5)})}};
+
+/* ---------- Zerfall und Halbwertszeit ---------- */
+ANIM.zerfall={unter:'Jeder Punkt ist ein Atomkern. Drück auf Start. Welcher Kern als nächster zerfällt, ist Zufall. Wie viele sind nach einer Halbwertszeit noch übrig?',init(box){
+  const {c,x}=animCanvas(box,560,290);c.setAttribute('aria-label','Simulation: 100 Atomkerne zerfallen zufällig');
+  const d=animCtl(box);let run=false,t=0,al,fl,hist,halt=true;const r=aRnd(Date.now()%100000+3);
+  const info=document.createElement('p');info.className='anim-info';info.setAttribute('aria-live','polite');box.appendChild(info);
+  const neu=()=>{al=Array(100).fill(true);fl=Array(100).fill(0);t=0;hist=[[0,100]];run=false;info.textContent='';sb.textContent='▶ Start'};
+  const sb=animBtn(d,'▶ Start',()=>{if(t>=5)neu();run=!run;info.textContent='';sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'↺ Neu',()=>neu());animChk(d,'nach jeder Halbwertszeit anhalten',true,v=>{halt=v});neu();
+  const gx=v=>318+v/5*226,gy=v=>246-v/100*200;
+  animLoop(box,(dt)=>{if(run&&t<5){const dts=dt/2.2,p=1-Math.pow(0.5,dts),tn=t+dts;al.forEach((a,i)=>{if(a&&r()<p){al[i]=false;fl[i]=0.6}});
+      const k=Math.floor(tn+1e-9);if(halt&&k>Math.floor(t+1e-9)&&k>=1&&k<=4){t=k;run=false;sb.textContent='▶ Weiter';const n=al.filter(Boolean).length;info.textContent=`Nach ${k} ${k===1?'Halbwertszeit':'Halbwertszeiten'} sind noch ${n} von 100 Kernen übrig.`}else t=Math.min(5,tn);
+      hist.push([t,al.filter(Boolean).length]);if(t>=5){run=false;sb.textContent='↺ Nochmal';info.textContent=`Nach 5 Halbwertszeiten sind noch ${al.filter(Boolean).length} von 100 Kernen übrig.`}}
+    x.clearRect(0,0,560,290);const n=al.filter(Boolean).length;
+    for(let i=0;i<100;i++){const px=26+(i%10)*25,py=50+Math.floor(i/10)*21;if(fl[i]>0){fl[i]-=dt;glow(x,px,py,17,'rgba(255,214,0,.9)',fl[i]/0.6)}
+      x.fillStyle=al[i]?'#e65100':'#cfd8dc';x.beginPath();x.arc(px,py,al[i]?8.5:6,0,7);x.fill()}
+    aTxt(x,`Zeit: ${de(t.toFixed(1))} Halbwertszeiten`,12,24,{s:17,b:1});aTxt(x,`noch da: ${n} von 100`,12,280,{s:17,b:1,c:'#e65100'});
+    x.strokeStyle='#eee';x.lineWidth=1;for(let v=0;v<=100;v+=25){x.beginPath();x.moveTo(gx(0),gy(v));x.lineTo(gx(5),gy(v));x.stroke();aTxt(x,String(v),gx(0)-6,gy(v)+5,{s:14,a:'right',c:'#555'})}
+    for(let v=0;v<=5;v++){x.beginPath();x.moveTo(gx(v),gy(0));x.lineTo(gx(v),gy(100));x.stroke();aTxt(x,String(v),gx(v),gy(0)+18,{s:14,a:'center',c:'#555'})}
+    x.strokeStyle='#222';x.lineWidth=1.5;x.beginPath();x.moveTo(gx(0),gy(100)-8);x.lineTo(gx(0),gy(0));x.lineTo(gx(5)+8,gy(0));x.stroke();
+    aTxt(x,'Kerne',gx(0)-34,gy(100)-14,{s:14,c:'#555'});aTxt(x,'Halbwertszeiten',gx(5)+8,gy(0)+38,{s:14,a:'right',c:'#555'});
+    x.strokeStyle='#9aa';x.setLineDash([5,4]);x.lineWidth=1.6;x.beginPath();for(let v=0;v<=5.001;v+=0.05){const y=gy(100*Math.pow(0.5,v));v===0?x.moveTo(gx(v),y):x.lineTo(gx(v),y)}x.stroke();x.setLineDash([]);
+    x.strokeStyle='#e65100';x.lineWidth=2.8;x.beginPath();hist.forEach((h,i)=>i?x.lineTo(gx(h[0]),gy(h[1])):x.moveTo(gx(h[0]),gy(h[1])));x.stroke()})}};
+
+/* ---------- Kettenreaktion ---------- */
+ANIM.kette={unter:'Schieß ein Neutron auf die Uran-235-Kerne. Probier es dann mit Steuerstäben: Sie schlucken viele Neutronen, die Kettenreaktion läuft viel langsamer oder hört auf.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation einer Kettenreaktion bei der Kernspaltung');
+  const d=animCtl(box);let K,ns,fr,fx,stab=false,sp=0;const r=aRnd(Date.now()%100000+9);const X0=120,Y0=40,DX=40,DY=40;
+  const RODS=[1,4,7,10].map(i=>X0+(i+0.5)*DX).filter(v=>v<550);
+  const neu=()=>{const q=aRnd(4);K=[];for(let i=0;i<11;i++)for(let j=0;j<7;j++)K.push({x:X0+i*DX+(q()-.5)*12,y:Y0+j*DY+(q()-.5)*12,ok:true});ns=[];fr=[];fx=[];sp=0};
+  const schuss=()=>{const z=K.filter(k=>k.ok&&k.x<X0+DX);const T0=z.length?z[Math.floor(r()*z.length)]:{x:300,y:160};const a=Math.atan2(T0.y-160,T0.x-20);ns.push({x:20,y:160,vx:170*Math.cos(a),vy:170*Math.sin(a)})};
+  animBtn(d,'Neutron abschießen',schuss);animBtn(d,'↺ Neu',()=>neu());animChk(d,'Steuerstäbe',false,v=>{stab=v});neu();
+  animLoop(box,(dt)=>{ns.forEach(n=>{n.x+=n.vx*dt;n.y+=n.vy*dt;
+      const imStab=stab&&RODS.some(rx=>Math.abs(n.x-rx)<6);if(imStab&&!n.durch){if(r()<0.7){n.tot=true;return}n.durch=true}if(!imStab)n.durch=false;
+      for(const k of K)if(k.ok&&(n.x-k.x)**2+(n.y-k.y)**2<196){k.ok=false;n.tot=true;sp++;fx.push({x:k.x,y:k.y,t:0});const w=r()*6.283;
+        fr.push({x:k.x,y:k.y,vx:Math.cos(w)*60,vy:Math.sin(w)*60,t:0},{x:k.x,y:k.y,vx:-Math.cos(w)*60,vy:-Math.sin(w)*60,t:0});
+        /* 2 bis 3 neue Neutronen; die der ersten Spaltung fliegen nach vorne, damit die Kette sicher anläuft */
+        const z=r()<0.5?2:3,erst=sp===1;for(let i=0;i<z;i++){const a=erst?(r()-.5)*2.6:r()*6.283;ns.push({x:k.x+Math.cos(a)*14,y:k.y+Math.sin(a)*14,vx:Math.cos(a)*170,vy:Math.sin(a)*170})}break}});
+    ns=ns.filter(n=>!n.tot&&n.x>-10&&n.x<570&&n.y>-10&&n.y<330);fr.forEach(f=>{f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt});fr=fr.filter(f=>f.t<1.4);fx.forEach(f=>f.t+=dt);fx=fx.filter(f=>f.t<0.6);
+    x.clearRect(0,0,560,320);
+    if(stab)RODS.forEach(rx=>{x.fillStyle='#37474f';x.fillRect(rx-5,22,10,270)});
+    fx.forEach(f=>glow(x,f.x,f.y,12+f.t*60,'rgba(255,193,7,.9)',1-f.t/0.6));
+    K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-3,k.y-3,2,k.x,k.y,11);g.addColorStop(0,'#81c784');g.addColorStop(1,'#2e7d32');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,11,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:11,b:1,c:'#fff',a:'center',bl:'middle'})});
+    fr.forEach(f=>{x.globalAlpha=Math.max(0,1-f.t/1.4);x.fillStyle='#ef6c00';x.beginPath();x.arc(f.x,f.y,7,0,7);x.fill();x.globalAlpha=1});
+    ns.forEach(n=>{x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.8;x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill();x.stroke()});
+    x.fillStyle='#263238';x.beginPath();x.moveTo(4,148);x.lineTo(20,160);x.lineTo(4,172);x.fill();
+    x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,0,560,25);x.fillRect(0,298,560,22);
+    aTxt(x,`Spaltungen: ${sp}`,12,314,{s:17,b:1});aTxt(x,`freie Neutronen: ${ns.length}`,200,314,{s:17,b:1,c:'#455a64'});
+    x.fillStyle='#fff';x.strokeStyle='#263238';x.beginPath();x.arc(14,14,4,0,7);x.fill();x.stroke();aTxt(x,'Neutron',24,19,{s:14});
+    x.fillStyle='#2e7d32';x.beginPath();x.arc(104,14,6,0,7);x.fill();aTxt(x,'Uran-235',115,19,{s:14});x.fillStyle='#ef6c00';x.beginPath();x.arc(204,14,6,0,7);x.fill();aTxt(x,'Bruchstück',215,19,{s:14});
+    if(stab){x.fillStyle='#37474f';x.fillRect(310,8,10,14);aTxt(x,'Steuerstab',326,19,{s:14})}})}};
+
+/* ---------- Kernfusion ---------- */
+ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne (Protonen) in mehreren Schritten zu einem Heliumkern. Dabei wird Energie frei.',init(box){
+  const {c,x}=animCanvas(box,560,230);c.setAttribute('aria-label','Animation der Kernfusion von Wasserstoff zu Helium');
+  let T=0,run=true;const d=animCtl(box);const pb=animBtn(d,'❚❚ Pause',()=>{run=!run;pb.textContent=run?'❚❚ Pause':'▶ Weiter'});
+  const cx=280,cy=112,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  animLoop(box,(dt,t)=>{if(run)T=(T+dt)%6;x.clearRect(0,0,560,230);
+    if(T<2.2){const u=ease(T/2.2),R=170-u*158;[0,1,2,3].forEach(i=>{const w=i*Math.PI/2+Math.PI/4+u*1.2;nukleon(x,cx+Math.cos(w)*R*1.2,cy+Math.sin(w)*R*.55,14,true)});
+      aTxt(x,'4 Wasserstoffkerne (Protonen)',cx,214,{s:18,b:1,a:'center'})}
+    else{const v=T-2.2;if(v<1.2)glow(x,cx,cy,30+v*120,'rgba(255,235,59,.95)',1-v/1.2);
+      for(let i=0;i<12;i++){const w=i/12*6.283,a=Math.max(0,1-v/2.5),r1=36+Math.min(v,1.6)*30,r2=r1+16;x.globalAlpha=a;x.strokeStyle='#f9a825';x.lineWidth=3;x.beginPath();x.moveTo(cx+Math.cos(w)*r1,cy+Math.sin(w)*r1*.7);x.lineTo(cx+Math.cos(w)*r2,cy+Math.sin(w)*r2*.7);x.stroke();x.globalAlpha=1}
+      [[-12,-12,1],[12,-12,0],[-12,12,0],[12,12,1]].forEach(q=>nukleon(x,cx+q[0]+Math.sin(t*3+q[0])*.5,cy+q[1],14,!!q[2]));
+      if(v>0.4)aTxt(x,'Energie',cx+122,cy+7,{s:19,b:1,c:'#e65100'});aTxt(x,'1 Heliumkern (2 Protonen + 2 Neutronen) + Energie',cx,214,{s:18,b:1,a:'center'})}})}};
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
 function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
@@ -1782,6 +1930,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
   const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l);if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t?tab(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
+    const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
     if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
     return blk(ls)}).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
@@ -1810,7 +1959,7 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

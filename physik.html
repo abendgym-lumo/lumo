@@ -133,6 +133,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -538,6 +539,42 @@ const HRD_STERNE=(()=>{let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;
   return o})();
 const HRD_G=(m)=>({x:'T in K',y:'L in L☉',xmin:2500,xmax:40000,ymin:1e-4,ymax:1e6,xlog:true,xrev:true,ylog:true,xticks:[40000,20000,10000,5000,2500],xlab:['40 000','20 000','10 000','5000','2500'],kurven:[{p:HRD_STERNE,nur:true,r:3.2}],...(m?{marken:m}:{})});
 const BANK=[
+{id:'kp-aufbau-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Protonen, Neutronen, Massenzahl',text:'Fülle die Tabelle aus. Die Massenzahl ist die Zahl aller Teilchen im Kern: Protonen + Neutronen.',
+ tab:[['Kern','Protonen','Neutronen','Massenzahl'],['Kohlenstoff-12','6','?6','12'],['Kohlenstoff-14','?6','?8','14'],['Helium-4','2','2','?4'],['Uran-238','92','?146','238']],
+ fe:{0:[['12','12 ist die Massenzahl. Neutronen = Massenzahl − Protonen.']],1:[['14','Die Protonenzahl legt das Element fest: Kohlenstoff hat immer 6 Protonen.'],['8','8 sind die Neutronen. Kohlenstoff hat immer 6 Protonen.']],2:[['14','14 ist die Massenzahl. Neutronen = 14 − 6.']],4:[['238','238 ist die Massenzahl. Neutronen = 238 − 92.'],['330','Du hast addiert. Neutronen = Massenzahl − Protonen.']]},
+ hint:'Neutronen = Massenzahl − Protonen',lsg:'Kohlenstoff hat immer 6 Protonen. C-12: 12 − 6 = 6 Neutronen, C-14: 14 − 6 = 8 Neutronen. Helium-4: 2 + 2 = 4. Uran-238: 238 − 92 = 146 Neutronen.'},
+{id:'kp-isotope',typ:'mc',m:2,th:'Kernphysik',ti:'Isotope',text:'Kohlenstoff-12 und Kohlenstoff-14 sind Isotope. Was haben die beiden Kerne gemeinsam?',opts:['gleich viele Protonen (6)','gleich viele Neutronen','die gleiche Massenzahl','Beide sind radioaktiv.'],
+ fb:['','C-12 hat 6 Neutronen, C-14 hat 8. Genau darin unterscheiden sie sich.','Die Massenzahlen sind 12 und 14.','Nur C-14 ist radioaktiv. C-12 ist stabil.'],hint:'Was legt fest, um welches Element es sich handelt?',lsg:'Isotope sind Kerne desselben Elements: gleich viele Protonen, aber verschieden viele Neutronen.'},
+{id:'kp-strahlen-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Was fliegt aus dem Kern?',text:'Ordne jeder Strahlungsart zu, was dabei aus dem Kern fliegt.',
+ paare:[['α-Strahlung','ein Heliumkern (2 Protonen und 2 Neutronen)'],['β-Strahlung','ein schnelles Elektron'],['γ-Strahlung','energiereiche elektromagnetische Strahlung (wie Licht, nur viel energiereicher)']],extra:['ein ganzes Atom'],
+ lsg:'α: Heliumkerne, β: Elektronen (im Kern wird ein Neutron zum Proton), γ: elektromagnetische Strahlung ohne Masse.'},
+{id:'kp-c14-luecke',typ:'luecke',m:2,th:'Kernphysik',ti:'Was wird aus C-14?',text:'Kohlenstoff-14 ist ein {{Betastrahler|Alphastrahler}}. Im Kern wird dabei ein {{Neutron|Proton}} zu einem Proton, und ein Elektron fliegt weg. Aus 6 Protonen werden {{7|5|6}}: Aus Kohlenstoff wird {{Stickstoff|Bor|Sauerstoff}}. Die Massenzahl 14 {{bleibt gleich|wird um 4 kleiner|wird um 1 größer}}.',
+ fb:['Ein α-Teilchen sind 2 Protonen und 2 Neutronen. Bei C-14 fliegt ein Elektron weg.','Aus einem Neutron wird ein Proton.','Ein Proton mehr: 6 + 1 = 7.','Das Element mit 7 Protonen ist Stickstoff.','Ein Neutron wird zum Proton: Die Zahl der Teilchen im Kern bleibt gleich.'],
+ lsg:'β-Zerfall: Neutron → Proton + Elektron. C-14 (6 Protonen, 8 Neutronen) wird zu N-14 (7 Protonen, 7 Neutronen). Die Massenzahl bleibt 14.'},
+{id:'kp-alpha-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Radium wird zu Radon',text:'Radium-226 ist ein Alphastrahler: Der Kern gibt ein α-Teilchen (Heliumkern) ab. Fülle die Tabelle aus.',
+ tab:[['','Radium (vorher)','α-Teilchen','neuer Kern (nachher)'],['Protonen','88','?2','?86'],['Massenzahl','226','?4','?222']],fol:{1:'88-c0',3:'226-c2'},
+ fe:{1:[['90','Beim Alphazerfall gehen 2 Protonen weg, sie kommen nicht dazu.']],2:[['2','Das α-Teilchen hat 2 Protonen und 2 Neutronen, also die Massenzahl 4.']],3:[['230','Das α-Teilchen nimmt 4 Teilchen mit: 226 − 4.'],['224','Das α-Teilchen hat die Massenzahl 4, nicht 2.']]},
+ hint:'Ein α-Teilchen ist ein Heliumkern: 2 Protonen und 2 Neutronen.',lsg:'Protonen: 88 − 2 = 86, Massenzahl: 226 − 4 = 222. Der Kern mit 86 Protonen ist Radon: Es entsteht Radon-222, ein radioaktives Gas.'},
+{id:'kp-schutz',typ:'luecke',m:2,th:'Kernphysik',ti:'Strahlenschutz',text:'Gegen Strahlung schützen drei Regeln: möglichst großer {{Abstand|Druck|Lärm}} zur Quelle, eine gute {{Abschirmung|Beleuchtung|Kühlung}} und eine möglichst {{kurze|lange}} Aufenthaltsdauer. Besonders gefährlich sind Alphastrahler, wenn sie {{in den Körper|auf die Kleidung}} gelangen, zum Beispiel das radioaktive Gas Radon beim Einatmen.',
+ lsg:'Abstand, Abschirmung, kurze Aufenthaltsdauer. α-Strahlung hat außen keine Wirkung (schon die Haut hält sie auf), im Körper (Lunge) ist sie aber sehr schädlich.'},
+{id:'kp-tscherno-tab',typ:'tabelle',m:2,th:'Kernphysik',ti:'Cäsium aus Tschernobyl',text:'Nach dem Reaktorunfall von Tschernobyl 1986 fiel auch in Österreich radioaktives Cäsium-137 auf die Böden. Seine Halbwertszeit beträgt rund 30 Jahre. Fülle die Tabelle aus.',
+ tab:[['Jahr','1986','2016','2046','2076'],['vergangene Halbwertszeiten','0','?1','?2','?3'],['noch vorhandenes Cäsium in %','100','?50','?25','?12,5']],fol:{4:'c3/2',5:'c4/2'},
+ fe:{3:[['70','Die Menge sinkt nicht um 30 Prozent. Nach einer Halbwertszeit ist die Hälfte übrig.'],['25','Das wären schon zwei Halbwertszeiten. Bis 2016 sind erst 30 Jahre vergangen.']],4:[['0','Es bleibt immer ein Rest: Nach jeder Halbwertszeit halbiert sich die Menge.']],5:[['0','Es bleibt immer ein Rest: Nach jeder Halbwertszeit halbiert sich die Menge.']]},
+ hint:'Alle 30 Jahre halbiert sich die Menge.',lsg:'2016 ist eine Halbwertszeit vergangen (50 %), 2046 zwei (25 %), 2076 drei (12,5 %). In manchen Waldpilzen kann man das Cäsium aus Tschernobyl noch heute messen.'},
+{id:'kp-oetzi-klick',typ:'klick',m:2,th:'Kernphysik',ti:'Wie viel C-14 hat Ötzi noch?',text:'Ötzi ist rund 5300 Jahre alt. Das Diagramm zeigt, wie viel C-14 nach dem Tod eines Lebewesens noch übrig ist (in Prozent). Klick auf den Punkt der Kurve, der zu Ötzi passt.',
+ graph:{x:'t in Jahren',y:'C-14 in %',xmax:25000,ymax:100,xstep:5000,ystep:10,kurven:[{f:'100*0.5^(x/5730)'}]},bereiche:[{x:[4700,5900],y:[44,61]}],
+ fehl:[{x:[10500,12400],msg:'Hier ist nur noch ein Viertel übrig: Das sind zwei Halbwertszeiten (rund 11 500 Jahre). Ötzi ist jünger.'},{x:[0,1500],msg:'Ganz links ist fast keine Zeit vergangen. Das passt zu einem Lebewesen, das gerade erst gestorben ist.'}],
+ falsch:'Such auf der Zeitachse zuerst 5300 Jahre (knapp rechts von 5000) und geh dann senkrecht hinauf bis zur Kurve.',hint:'Erst auf der Zeitachse 5300 Jahre suchen, dann hinauf zur Kurve.',zt:'der Punkt bei 5300 Jahren, also etwa 53 % C-14',
+ lsg:'Bei 5300 Jahren ist noch etwas mehr als die Hälfte (rund 53 %) des C-14 übrig, denn es ist noch keine ganze Halbwertszeit (5730 Jahre) vergangen. Umgekehrt schließt man aus dem gemessenen Rest auf das Alter.'},
+{id:'kp-alter',typ:'mc',m:2,th:'Kernphysik',ti:'Wie alt ist das Holz?',text:'In einem alten Holzstück ist nur noch ein Viertel des ursprünglichen C-14 vorhanden. Die Halbwertszeit von C-14 ist rund 5700 Jahre. Wie alt ist das Holz ungefähr?',opts:['rund 11 400 Jahre','rund 5700 Jahre','rund 22 800 Jahre','rund 1400 Jahre'],
+ fb:['','Nach 5700 Jahren ist noch die Hälfte da. Ein Viertel ist die Hälfte der Hälfte.','Das wären vier Halbwertszeiten. Dann wäre nur noch ein Sechzehntel übrig.','Ein Viertel der Menge heißt nicht ein Viertel der Halbwertszeit.'],hint:'Wie oft muss man halbieren, um auf ein Viertel zu kommen?',lsg:'Ganz → die Hälfte → ein Viertel: Das sind zwei Halbwertszeiten, also rund 2 · 5700 Jahre = 11 400 Jahre.'},
+{id:'kp-kette',typ:'mc',m:2,th:'Kernphysik',ti:'Kettenreaktion',text:'Warum kann bei der Spaltung von Uran-235 eine Kettenreaktion entstehen?',opts:['Bei jeder Spaltung werden 2 bis 3 Neutronen frei, die weitere Kerne spalten können.','Bei jeder Spaltung entsteht neues Uran-235.','Die Bruchstücke sind so heiß, dass sie andere Kerne schmelzen.','Die Gammastrahlung spaltet die nächsten Kerne.'],
+ fb:['','Uran-235 wird bei der Spaltung verbraucht, es entstehen zwei kleinere Kerne.','Gespalten wird ein Kern durch ein Neutron, nicht durch Hitze.','Für die Spaltung von Uran-235 braucht man Neutronen.'],lsg:'Ein Neutron spaltet einen Uran-235-Kern. Dabei werden 2 bis 3 neue Neutronen frei. Jedes kann den nächsten Kern spalten: eine Kettenreaktion.'},
+{id:'kp-steuerstaebe',typ:'mc',m:2,th:'Kernphysik',ti:'Steuerstäbe',text:'Wozu dienen die Steuerstäbe in einem Kernreaktor?',opts:['Sie fangen Neutronen ein, damit die Kettenreaktion nicht außer Kontrolle gerät.','Sie liefern die Neutronen, die das Uran spalten.','Sie kühlen den Reaktor.','Sie schirmen die Gammastrahlung nach außen ab.'],
+ fb:['','Die Neutronen entstehen bei den Spaltungen selbst.','Gekühlt wird mit Wasser.','Die Abschirmung übernehmen dicke Betonwände.'],lsg:'Steuerstäbe schlucken Neutronen. Je tiefer sie im Reaktor stecken, desto weniger Spaltungen. So bleibt die Zahl der Spaltungen pro Sekunde gleich.'},
+{id:'kp-umwandlungen-zuord',typ:'zuord',m:2,th:'Kernphysik',ti:'Kernumwandlungen',text:'Ordne zu.',
+ paare:[['Kernspaltung','Ein schwerer Kern zerfällt in zwei mittelschwere Kerne.'],['Kernfusion','Leichte Kerne verschmelzen zu einem schwereren Kern.'],['Alphazerfall','Ein Kern gibt einen Heliumkern ab.'],['Betazerfall','Im Kern wird ein Neutron zu einem Proton.']],extra:['Ein Atom verliert ein Elektron aus der Hülle.'],
+ lsg:'Spaltung: schwer → zwei mittelschwere Kerne (Kernkraftwerk). Fusion: leicht → schwerer (Sonne). α: Heliumkern fliegt weg. β: Neutron → Proton, ein Elektron fliegt weg.'},
 {id:'as-hrd-klick',typ:'klick',m:2,th:'Astrophysik',ti:'Wo steht die Sonne im HRD?',text:'Das Hertzsprung-Russell-Diagramm zeigt viele Sterne: nach rechts die Oberflächentemperatur T (Achtung: Sie nimmt nach rechts ab!), nach oben die Leuchtkraft L in Vielfachen der Sonne. Die Sonne hat rund 5800 K. Klick auf die Stelle, an der die Sonne steht.',graph:HRD_G(),bereiche:[{x:[4900,6900],y:[0.25,4]}],
  fehl:[{y:[4,1e6],msg:'Zu weit oben: Die Leuchtkraft ist in Vielfachen der Sonne angegeben. Die Sonne selbst hat also L = 1.'},{y:[1e-4,0.25],msg:'Zu weit unten: Die Leuchtkraft ist in Vielfachen der Sonne angegeben. Die Sonne selbst hat also L = 1.'},{x:[6900,40000],msg:'Die Höhe stimmt (L = 1), aber das ist zu heiß. Die Temperatur nimmt nach rechts ab: 5800 K liegt etwas rechts von 10 000 K, kurz vor 5000 K.'},{x:[2500,4900],msg:'Die Höhe stimmt (L = 1), aber das ist zu kühl. Die Temperatur nimmt nach rechts ab: 5800 K liegt kurz vor (links von) 5000 K.'}],
  hint:'Suche zuerst die Höhe L = 1, dann die Temperatur 5800 K.',zt:'auf der Hauptreihe bei T ≈ 5800 K und L = 1',lsg:'Die Sonne ist ein gewöhnlicher Stern der Hauptreihe: T ≈ 5800 K, Leuchtkraft 1 (sie ist ja die Einheit). Sterne auf der Hauptreihe verschmelzen in ihrem Kern Wasserstoff zu Helium.'},
@@ -1196,12 +1233,288 @@ function syncP(){if(!st.editP||!$('#pTitel'))return;const p=st.editP;p.titel=$('
 
 /* ---------- Lernpfade ---------- */
 const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
-const PF_VORLAGEN=[];
+const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht von Hand ändern: erzeugt von tools/physik_pfade_gen.py */
+[
+ {
+  "id": "v-ph2-kernphysik",
+  "m": 2,
+  "v": 1,
+  "titel": "Kernphysik",
+  "beschr": "Vom Aufbau des Atomkerns über radioaktive Strahlung und Halbwertszeit (Wie alt ist Ötzi?) bis zu Kernspaltung und Kernfusion. Mit sechs Animationen zum Ausprobieren, ohne Zerfallsgesetz. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "1991 entdeckten zwei Wanderer in den Ötztaler Alpen einen Toten im Eis. Zuerst dachte man an einen verunglückten Bergsteiger. Heute weiß man: Ötzi lebte vor rund **5300 Jahren**.\n\n**Aber woher weiß man das so genau?** Ötzi hatte ja keinen Ausweis dabei. Die Antwort steckt in seinen Atomkernen: Ein winziger Teil davon ist radioaktiv und wirkt wie eine Uhr, die seit seinem Tod läuft.\n\nIn diesem Lernpfad erfährst du,\n1. woraus ein Atomkern besteht,\n2. welche Strahlung radioaktive Kerne aussenden und wie man sich davor schützt,\n3. was die Halbwertszeit ist und wie man damit Ötzis Alter bestimmt,\n4. wie Kernkraftwerke und die Sonne Energie aus Atomkernen gewinnen.\n\nZum Ausprobieren gibt es Animationen. Rechnen musst du kaum."
+   },
+   {
+    "typ": "text",
+    "titel": "Was steckt im Atomkern?",
+    "text": "[[Animation kern]]\n\nÖtzis Knochen enthalten Kohlenstoff, so wie jedes Lebewesen. **Sind alle Kohlenstoffatome gleich?** Fast: Sie unterscheiden sich in ihrem Kern.\n\nJedes Atom hat in der Mitte einen winzigen **Atomkern**, außen herum sind die Elektronen. Wäre ein Atom so groß wie ein Fußballstadion, dann wäre der Kern nur so groß wie ein Stecknadelkopf. Trotzdem steckt fast die ganze Masse im Kern.\n\nDer Kern besteht aus zwei Sorten von Teilchen: **Protonen** (positiv geladen) und **Neutronen** (ohne Ladung). Zusammen heißen sie **Nukleonen**, also Kernteilchen.\n\n> **Protonenzahl:** legt das Element fest. Kohlenstoff hat immer 6 Protonen.\n> **Massenzahl** = Protonen + Neutronen (die Zahl in „Kohlenstoff-14“)\n> **Isotope:** Kerne desselben Elements (gleich viele Protonen) mit verschieden vielen Neutronen, z. B. C-12 und C-14.\n\n**Probier es im Kernbaukasten aus:** Mach aus C-12 ein C-14. Gib dann ein Proton dazu. Was wird aus dem Kohlenstoff?\n\nC-12 (6 Protonen, 6 Neutronen) ist stabil. C-14 hat 2 Neutronen mehr. Solche Kerne halten nicht ewig: Sie sind **radioaktiv**. Von einer Billion Kohlenstoffatomen in deinem Körper ist ungefähr eines ein C-14."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Aufbau des Kerns",
+    "aufgaben": [
+     "kp-aufbau-tab",
+     "kp-isotope"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Radioaktive Strahlung: α, β und γ",
+    "text": "[[Animation zerfallsarten]]\n\n**Was passiert mit einem C-14-Kern?** Irgendwann wandelt er sich um und schleudert dabei etwas heraus. Das nennt man **radioaktive Strahlung**. Es gibt drei Arten. Probier sie in der Animation aus.\n\n> | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? |\n> | α (Alpha) | ein Heliumkern: 2 Protonen + 2 Neutronen | 2 Protonen und 2 Neutronen weniger: ein anderes Element |\n> | β (Beta) | ein schnelles Elektron | ein Neutron wird zum Proton: ein anderes Element |\n> | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie: Das Element bleibt gleich |\n\nC-14 ist ein **Betastrahler**: Ein Neutron wird zum Proton. Aus 6 Protonen werden 7, aus Kohlenstoff wird Stickstoff.\n\n**Und was hat das mit Ötzi zu tun?** Solange ein Lebewesen lebt, nimmt es mit der Nahrung (Pflanzen aus der Luft) immer neues C-14 auf. Nach dem Tod kommt nichts mehr dazu. Ab dann wird das C-14 langsam weniger: Die Uhr beginnt zu laufen."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schützt man sich vor Strahlung?",
+    "text": "[[Animation abschirmung]]\n\n**Kann ein Blatt Papier vor radioaktiver Strahlung schützen?** Bei einer Strahlungsart schon! Probier in der Animation aus, welche Strahlung wo hängen bleibt.\n\n> | Strahlung | wird aufgehalten von |\n> | α | einem Blatt Papier oder der obersten Hautschicht |\n> | β | einigen Millimetern Aluminium |\n> | γ | dicken Schichten aus Blei oder Beton (nur abgeschwächt, nie ganz) |\n\nRadioaktive Strahlung kann Zellen schädigen und Krebs auslösen. Darum gelten drei Schutzregeln:\n\n> **Strahlenschutz:** großer **Abstand**, gute **Abschirmung**, kurze **Aufenthaltsdauer**\n\n**Achtung, Ausnahme:** α-Strahlung ist von außen harmlos, weil schon die Haut sie aufhält. Gelangt ein α-Strahler aber in den Körper, ist er besonders gefährlich. Das passiert zum Beispiel mit **Radon**, einem radioaktiven Gas aus dem Boden. Radon ist die größte natürliche Strahlenquelle in Österreich. Regelmäßiges Lüften hilft."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Strahlung",
+    "aufgaben": [
+     "kp-strahlen-zuord",
+     "kp-c14-luecke",
+     "kp-alpha-tab",
+     "kp-strahlung",
+     "kp-schutz"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Halbwertszeit: die Uhr im Atomkern",
+    "text": "[[Animation zerfall]]\n\n**Wann zerfällt ein bestimmter C-14-Kern?** Morgen? In 10 000 Jahren? Das kann niemand vorhersagen. Der Zerfall eines einzelnen Kerns ist **reiner Zufall**.\n\nBei sehr vielen Kernen gibt es aber eine feste Regel. Starte die Animation und schau, wie viele Kerne nach jeder Halbwertszeit noch übrig sind.\n\n> **Halbwertszeit:** die Zeit, nach der die Hälfte der radioaktiven Kerne zerfallen ist.\n> | Zeit | 1 Halbwertszeit | 2 Halbwertszeiten | 3 Halbwertszeiten |\n> | noch übrig | die Hälfte | ein Viertel | ein Achtel |\n\nJeder radioaktive Stoff hat seine eigene Halbwertszeit: C-14 rund **5700 Jahre** (genau 5730), Cäsium-137 rund 30 Jahre, manche Stoffe nur Sekunden.\n\n[[Grafik 1]]\n\n**Jetzt zu Ötzi:** Seit seinem Tod sind etwa 5300 Jahre vergangen, also noch nicht ganz eine Halbwertszeit. Darum ist noch **etwas mehr als die Hälfte** seines C-14 übrig. Forscher:innen messen, wie viel C-14 noch da ist, und lesen daraus das Alter ab. Das ist die **C-14-Methode** (Radiokarbonmethode). Sie funktioniert bis etwa 50 000 Jahre.",
+    "graphs": [
+     {
+      "x": "t in Jahren",
+      "y": "C-14 in %",
+      "xmax": 25000,
+      "ymax": 100,
+      "xstep": 5000,
+      "ystep": 25,
+      "kurven": [
+       {
+        "f": "100*0.5^(x/5730)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 5730,
+        "y": 50,
+        "t": "die Hälfte",
+        "pos": "or"
+       },
+       {
+        "x": 11460,
+        "y": 25,
+        "t": "ein Viertel",
+        "pos": "or"
+       },
+       {
+        "x": 17190,
+        "y": 12.5,
+        "t": "ein Achtel",
+        "pos": "or"
+       }
+      ],
+      "unter": "So nimmt das C-14 nach dem Tod eines Lebewesens ab: alle 5730 Jahre auf die Hälfte."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Halbwertszeit",
+    "aufgaben": [
+     "kp-zufall",
+     "kp-oetzi-klick",
+     "kp-alter",
+     "kp-tscherno-tab",
+     "kp-halbwert-klick"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kernspaltung: Energie aus Uran",
+    "text": "[[Animation kette]]\n\nIn **Zwentendorf** in Niederösterreich steht ein fertig gebautes Kernkraftwerk, das nie Strom geliefert hat: 1978 stimmte die Mehrheit in einer Volksabstimmung dagegen. **Woher hätte es seine Energie bekommen?**\n\nAus der **Kernspaltung**: Trifft ein Neutron einen Uran-235-Kern, dann zerplatzt der Kern in zwei mittelschwere Bruchstücke. Dabei werden viel Energie und 2 bis 3 neue Neutronen frei.\n\n> **Kernspaltung:** Neutron + Uran-235 → zwei Bruchstücke + 2 bis 3 Neutronen + Energie\n> **Kettenreaktion:** Die neuen Neutronen spalten weitere Kerne, diese wieder weitere und so fort.\n\nProbier es in der Animation aus: Ohne Steuerstäbe wächst die Zahl der Spaltungen lawinenartig, wie in einer Atombombe. Im Kernkraftwerk fangen **Steuerstäbe** Neutronen ein. So bleibt die Kettenreaktion unter Kontrolle.\n\nDie Energiemenge ist riesig: Die Spaltung von 1 Gramm Uran-235 liefert ungefähr so viel Energie wie das Verbrennen von 3 Tonnen Kohle. Dafür bleiben radioaktive Abfälle übrig, die zum Teil viele tausend Jahre lang strahlen."
+   },
+   {
+    "typ": "text",
+    "titel": "Kernfusion: das Feuer der Sonne",
+    "text": "[[Animation fusion]]\n\nDie Sonne leuchtet seit rund 4,6 Milliarden Jahren. Bestünde sie aus Kohle, wäre sie nach einigen tausend Jahren ausgebrannt. **Was brennt da?**\n\nIm Inneren der Sonne ist es rund 15 Millionen Grad heiß. Die Wasserstoffkerne sind dort so schnell, dass sie zusammenstoßen und **verschmelzen**. Aus vier Wasserstoffkernen wird in mehreren Schritten ein Heliumkern. Das nennt man **Kernfusion**.\n\nDer Heliumkern ist ein kleines bisschen leichter als die vier Wasserstoffkerne zusammen. Diese fehlende Masse wird zu Energie (Einsteins berühmte Formel E = m · c²). So wird die Sonne jede Sekunde um rund 4 Millionen Tonnen leichter.\n\n> | | Kernspaltung | Kernfusion |\n> | Was passiert? | ein schwerer Kern zerfällt in zwei mittelschwere | leichte Kerne verschmelzen zu einem schwereren |\n> | Beispiel | Uran-235 im Kernkraftwerk | Wasserstoff zu Helium in der Sonne |\n\nAuf der Erde versucht man seit Jahrzehnten, Fusionskraftwerke zu bauen, zum Beispiel im Forschungsprojekt ITER in Frankreich. Bis sie Strom liefern, wird es aber noch dauern."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Begriff | Das Wichtigste |\n> | Atomkern | Protonen (positiv) und Neutronen (ohne Ladung) |\n> | Isotope | gleiches Element (gleich viele Protonen), verschieden viele Neutronen |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | Elektronen; einige Millimeter Aluminium halten sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Kernspaltung | schwerer Kern zerplatzt, Kettenreaktion, Kernkraftwerk |\n> | Kernfusion | leichte Kerne verschmelzen, Energiequelle der Sonne |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "kp-kette",
+     "kp-steuerstaebe",
+     "kp-umwandlungen-zuord",
+     "kp-luecke",
+     "as-sonne",
+     "kp-rest"
+    ]
+   }
+  ]
+ }
+]/*VORLAGEN*/;
 const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
 function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
+/* patch17: Animationen in Erklärtexten. Ein Absatz [[Animation name]] setzt eine eingebaute Animation ein:
+   kern (Kernbaukasten), zerfallsarten (α, β, γ), abschirmung, zerfall (Halbwertszeit), kette (Kettenreaktion), fusion.
+   Sie laufen in einem <canvas>, starten von selbst, sobald sie auf der Seite stehen, und hören auf, wenn sie verschwinden. */
+const ANIM={};
+function animHTML(n){const a=ANIM[n];if(!a)return`<p class="small mut">Animation „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(ANIM).join(', ')}.</p>`;
+  return`<div class="pgraph anim" data-anim="${esc(n)}"><div class="anim-box"></div>${a.unter?`<p class="pcap">${richInline(a.unter)}</p>`:''}</div>`}
+function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}})}
+{let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
+function animCanvas(box,w,h){const c=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
+function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
+function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
+function animBtn(d,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>fn(b));d.appendChild(b);return b}
+function animChk(d,text,on,fn){const l=document.createElement('label');const i=document.createElement('input');i.type='checkbox';i.checked=on;i.addEventListener('change',()=>fn(i.checked));l.append(i,document.createTextNode(' '+text));d.appendChild(l);return i}
+function aTxt(x,s,px,py,o){o=o||{};x.font=`${o.b?'bold ':''}${o.s||15}px Arial,Helvetica,sans-serif`;x.fillStyle=o.c||'#222';x.textAlign=o.a||'left';x.textBaseline=o.bl||'alphabetic';x.fillText(s,px,py)}
+const aRnd=seed=>{let z=seed||7;return()=>(z=(z*16807)%2147483647)/2147483647};
+/* Atomkern: A Nukleonen dicht gepackt (Sonnenblumen-Muster), davon Z Protonen gleichmäßig verteilt */
+function kernPunkte(A,Z){const P=[];for(let i=0;i<A;i++){const r=Math.sqrt(i+0.5),w=i*2.39996;P.push({x:r*Math.cos(w),y:r*Math.sin(w),p:Math.floor((i+1)*Z/A)>Math.floor(i*Z/A)})}return P}
+function nukleon(x,px,py,R,p,gelb){const g=x.createRadialGradient(px-R*.35,py-R*.35,R*.15,px,py,R);g.addColorStop(0,gelb?'#fff59d':p?'#ff8a80':'#e3e8ee');g.addColorStop(1,gelb?'#f9a825':p?'#c62828':'#7b8794');
+  x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=.8;x.stroke();
+  if(p&&R>=7)aTxt(x,'+',px,py+.5,{s:Math.round(R*1.2),b:1,c:'#fff',a:'center',bl:'middle'})}
+function kernMalen(x,P,cx,cy,R,t,zit){const s=R*1.12;P.map((q,i)=>[q,i]).reverse().forEach(([q,i])=>{const w=(zit||0.6)*Math.sin(t*3+i*1.7),v=(zit||0.6)*Math.cos(t*2.6+i*1.3);nukleon(x,cx+q.x*s+w,cy+q.y*s+v,R,q.p,q.gelb)})}
+function glow(x,px,py,r,col,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=a??1;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
+function welle(x,x0,x1,py,amp,lam,col,ph){x.strokeStyle=col;x.lineWidth=2.6;x.beginPath();for(let q=x0;q<=x1;q+=2){const f=Math.min(1,(q-x0)/20,(x1-q)/20);const y=py+amp*f*Math.sin((q-ph)/lam*6.283);q===x0?x.moveTo(q,y):x.lineTo(q,y)}x.stroke()}
+
+/* ---------- Kernbaukasten ---------- */
+const KERN_EL=['','H','He','Li','Be','B','C','N','O'],KERN_N=['','Wasserstoff','Helium','Lithium','Beryllium','Bor','Kohlenstoff','Stickstoff','Sauerstoff'];
+/* Kerne bis Sauerstoff: s = stabil, sonst Halbwertszeit (radioaktiv). Schlüssel Z-A */
+const KERN_DAT={'1-1':'s','1-2':'s','1-3':'12 Jahre','2-3':'s','2-4':'s','2-6':'0,8 Sekunden','3-6':'s','3-7':'s','3-8':'0,8 Sekunden','4-7':'53 Tage','4-9':'s','4-10':'1,4 Millionen Jahre',
+  '5-8':'0,8 Sekunden','5-10':'s','5-11':'s','5-12':'0,02 Sekunden','6-11':'20 Minuten','6-12':'s','6-13':'s','6-14':'5730 Jahre','7-13':'10 Minuten','7-14':'s','7-15':'s','7-16':'7 Sekunden',
+  '8-15':'2 Minuten','8-16':'s','8-17':'s','8-18':'s','8-19':'27 Sekunden'};
+ANIM.kern={unter:'**Kernbaukasten:** Gib Protonen und Neutronen dazu oder nimm welche weg. Was ändert sich, wenn du nur Neutronen dazugibst?',init(box){
+  const {c,x}=animCanvas(box,560,300);let Z=6,N=8;const d=animCtl(box);
+  const set=(z,n)=>{Z=Math.max(1,Math.min(8,z));N=Math.max(0,Math.min(10,n));upd()};
+  const bs=[animBtn(d,'+ Proton',()=>set(Z+1,N)),animBtn(d,'− Proton',()=>set(Z-1,N)),animBtn(d,'+ Neutron',()=>set(Z,N+1)),animBtn(d,'− Neutron',()=>set(Z,N-1)),animBtn(d,'C-12',()=>set(6,6)),animBtn(d,'C-14',()=>set(6,8))];
+  function upd(){bs[0].disabled=Z>=8;bs[1].disabled=Z<=1;bs[2].disabled=N>=10;bs[3].disabled=N<=0;const k=KERN_DAT[Z+'-'+(Z+N)];c.setAttribute('aria-label',`${KERN_N[Z]}-${Z+N}: ${Z} Protonen, ${N} Neutronen, `+(k==='s'?'stabil':k?'radioaktiv, Halbwertszeit '+k:'zerfällt sofort'))}upd();
+  animLoop(box,(dt,t)=>{x.clearRect(0,0,560,300);const A=Z+N,k=KERN_DAT[Z+'-'+A];
+    if(k&&k!=='s')glow(x,140,140,40+Math.sqrt(A)*14,'rgba(255,152,0,.45)',0.6+0.4*Math.sin(t*4));
+    kernMalen(x,kernPunkte(A,Z),140,140,13,t);
+    nukleon(x,24,280,8,true);aTxt(x,'Proton',38,286,{s:16});nukleon(x,124,280,8,false);aTxt(x,'Neutron',138,286,{s:16});
+    aTxt(x,`${KERN_N[Z]}-${A}`,290,38,{s:24,b:1});
+    aTxt(x,KERN_EL[Z],336,112,{s:56,b:1,c:'#2c3e7a'});aTxt(x,String(A),330,74,{s:24,b:1,a:'right',c:'#2c3e7a'});aTxt(x,String(Z),330,120,{s:24,b:1,a:'right',c:'#c62828'});aTxt(x,'Massenzahl',430,74,{s:14,c:'#2c3e7a'});aTxt(x,'Protonen',430,120,{s:14,c:'#c62828'});
+    aTxt(x,`${Z} Protonen → ${KERN_N[Z]}`,290,160,{s:18});aTxt(x,`${N} Neutronen`,290,186,{s:18});aTxt(x,`Massenzahl: ${Z} + ${N} = ${A}`,290,212,{s:18});
+    const col=k==='s'?'#1e8449':k?'#d35400':'#667';x.fillStyle=col;x.globalAlpha=.12;x.fillRect(284,228,272,62);x.globalAlpha=1;
+    const zl=(a,b2)=>{aTxt(x,a,294,253,{s:19,b:1,c:col});aTxt(x,b2,294,279,{s:16,c:col})};
+    if(k==='s')zl('stabil','zerfällt nicht');else if(k)zl('radioaktiv','Halbwertszeit: '+k);else zl('gibt es praktisch nicht','zerfällt sofort')})}};
+
+/* ---------- Zerfallsarten α, β, γ ---------- */
+ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem Kern fliegt und wie sich der Kern verändert.',init(box){
+  const {c,x}=animCanvas(box,560,260);let m='',T=0;const d=animCtl(box);c.setAttribute('aria-label','Animation der Zerfallsarten');
+  const go=k=>{m=k;T=0};animBtn(d,'α-Zerfall',()=>go('a'));animBtn(d,'β-Zerfall',()=>go('b'));animBtn(d,'γ-Strahlung',()=>go('g'));
+  const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  animLoop(box,(dt,t)=>{T+=dt;x.clearRect(0,0,560,260);const cx=130,cy=125;const zit=m&&T<0.9?0.6+T*3:0.6;
+    if(!m){kernMalen(x,kernPunkte(24,11),cx,cy,12,t);aTxt(x,'Ein instabiler Atomkern.',250,112,{s:19});aTxt(x,'Klick unten auf eine Zerfallsart.',250,142,{s:19,c:'#667'});return}
+    if(m==='a'){const P=kernPunkte(T<0.9?24:20,T<0.9?11:9);kernMalen(x,P,cx,cy,12,t,zit);
+      if(T>=0.9){const u=ease((T-0.9)/1.6),ax=cx+60+u*240,ay=cy;[[-8,-8,1],[8,-8,0],[-8,8,0],[8,8,1]].forEach(q=>nukleon(x,ax+q[0],ay+q[1],8,!!q[2]));
+        if(T>1.3)aTxt(x,'α-Teilchen = Heliumkern',ax,ay-30,{s:17,b:1,a:'center',c:'#c62828'}),aTxt(x,'2 Protonen + 2 Neutronen',ax,ay+40,{s:16,a:'center',c:'#c62828'})}
+      aTxt(x,'α-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Radium-226  →  Radon-222 + α',16,226,{s:18,b:1});aTxt(x,'2 Protonen und 2 Neutronen weniger: ein anderes Element',16,250,{s:16})}}
+    if(m==='b'){const P=kernPunkte(24,11);let k=P.length-1;while(k>0&&P[k].p)k--;if(T>=0.9){P[k].p=true;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
+      if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy-10+u*-20;glow(x,ex,ey,14,'rgba(31,111,235,.5)');x.fillStyle='#1f6feb';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
+        if(T>1.2)aTxt(x,'Elektron (β-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}
+      if(T>=0.9&&T<2.4)aTxt(x,'Ein Neutron wird zum Proton',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
+      aTxt(x,'β-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
+    if(m==='g'){if(T<1)glow(x,cx,cy,70,'rgba(255,193,7,.75)',1-T);kernMalen(x,kernPunkte(24,11),cx,cy,12,t,zit);
+      if(T>=0.8){const h=cx+50+(T-0.8)*260;welle(x,Math.max(cx+50,h-110),Math.min(560,h),cy,11,22,'#7d3c98',h);if(T>1.3)aTxt(x,'γ-Strahlung: reine Energie',Math.min(440,h-55),cy-28,{s:17,b:1,a:'center',c:'#7d3c98'})}
+      aTxt(x,'γ-Strahlung',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Der Kern gibt nur Energie ab.',16,226,{s:18,b:1});aTxt(x,'Protonen und Neutronen bleiben gleich: dasselbe Element',16,250,{s:16})}}})}};
+
+/* ---------- Abschirmung ---------- */
+ANIM.abschirmung={unter:'Nimm Papier, Aluminium oder Blei weg und setz sie wieder ein. Welche Strahlung kommt wo durch?',init(box){
+  const {c,x}=animCanvas(box,560,250);c.setAttribute('aria-label','Abschirmung von Alpha-, Beta- und Gammastrahlung durch Papier, Aluminium und Blei');
+  const Y=[66,132,198],F=['#c62828','#1f6feb','#7d3c98'],V=[110,170,260],NAM=['α','β','γ'];
+  const S=[{n:'Papier',x:170,w:4,c:'#e9dcc0',on:true},{n:'Aluminium',x:282,w:12,c:'#b8c2cc',on:true},{n:'Blei',x:400,w:30,c:'#4b5563',on:true}];
+  const d=animCtl(box);S.forEach(s=>animChk(d,s.n,true,v=>{s.on=v}));
+  const r=aRnd(5);let ps=[],sp=[0,.1,.05];
+  const stopX=(l,g)=>{const kann=l===0?[0,1,2]:l===1?[1,2]:[2];for(const i of kann){const s=S[i];if(s.on&&(l<2||g))return s.x}return null};
+  animLoop(box,(dt,t)=>{x.clearRect(0,0,560,250);
+    for(let l=0;l<3;l++){sp[l]-=dt;if(sp[l]<=0){sp[l]=0.18+r()*0.15;ps.push({l,x:56,y:Y[l]+(r()-.5)*22,g:r()<0.5,f:0})}}
+    x.fillStyle='#ffe082';x.fillRect(12,30,34,195);x.strokeStyle='#b28704';x.strokeRect(12,30,34,195);x.save();x.translate(33,128);x.rotate(-Math.PI/2);aTxt(x,'radioaktive Quelle',0,0,{s:15,b:1,a:'center',c:'#6d5200'});x.restore();
+    S.forEach(s=>{if(s.on){x.fillStyle=s.c;x.fillRect(s.x,30,s.w,195);x.strokeStyle='rgba(0,0,0,.3)';x.strokeRect(s.x,30,s.w,195)}else{x.setLineDash([4,4]);x.strokeStyle='#bbb';x.strokeRect(s.x,30,s.w,195);x.setLineDash([])}
+      aTxt(x,s.n,s.x+s.w/2,22,{s:16,b:1,a:'center',c:s.on?'#333':'#aaa'})});
+    for(let l=0;l<3;l++)aTxt(x,NAM[l],60,Y[l]-16,{s:22,b:1,c:F[l]});
+    ps.forEach(p=>{const sx=stopX(p.l,!p.g);if(p.f>0){p.f+=dt}else{p.x+=V[p.l]*dt;if(sx!=null&&p.x>=sx-3){p.x=sx-3;p.f=0.001}}
+      x.globalAlpha=p.f>0?Math.max(0,1-p.f/0.5):1;
+      if(p.l===2)welle(x,p.x-16,p.x,p.y,4,8,F[2],p.x);else{x.fillStyle=F[p.l];x.beginPath();x.arc(p.x,p.y,p.l===0?5:3,0,7);x.fill()}x.globalAlpha=1});
+    ps=ps.filter(p=>p.x<570&&p.f<0.5)})}};
+
+/* ---------- Zerfall und Halbwertszeit ---------- */
+ANIM.zerfall={unter:'Jeder Punkt ist ein Atomkern. Drück auf Start. Welcher Kern als nächster zerfällt, ist Zufall. Wie viele sind nach einer Halbwertszeit noch übrig?',init(box){
+  const {c,x}=animCanvas(box,560,290);c.setAttribute('aria-label','Simulation: 100 Atomkerne zerfallen zufällig');
+  const d=animCtl(box);let run=false,t=0,al,fl,hist,halt=true;const r=aRnd(Date.now()%100000+3);
+  const info=document.createElement('p');info.className='anim-info';info.setAttribute('aria-live','polite');box.appendChild(info);
+  const neu=()=>{al=Array(100).fill(true);fl=Array(100).fill(0);t=0;hist=[[0,100]];run=false;info.textContent='';sb.textContent='▶ Start'};
+  const sb=animBtn(d,'▶ Start',()=>{if(t>=5)neu();run=!run;info.textContent='';sb.textContent=run?'❚❚ Pause':'▶ Weiter'});animBtn(d,'↺ Neu',()=>neu());animChk(d,'nach jeder Halbwertszeit anhalten',true,v=>{halt=v});neu();
+  const gx=v=>318+v/5*226,gy=v=>246-v/100*200;
+  animLoop(box,(dt)=>{if(run&&t<5){const dts=dt/2.2,p=1-Math.pow(0.5,dts),tn=t+dts;al.forEach((a,i)=>{if(a&&r()<p){al[i]=false;fl[i]=0.6}});
+      const k=Math.floor(tn+1e-9);if(halt&&k>Math.floor(t+1e-9)&&k>=1&&k<=4){t=k;run=false;sb.textContent='▶ Weiter';const n=al.filter(Boolean).length;info.textContent=`Nach ${k} ${k===1?'Halbwertszeit':'Halbwertszeiten'} sind noch ${n} von 100 Kernen übrig.`}else t=Math.min(5,tn);
+      hist.push([t,al.filter(Boolean).length]);if(t>=5){run=false;sb.textContent='↺ Nochmal';info.textContent=`Nach 5 Halbwertszeiten sind noch ${al.filter(Boolean).length} von 100 Kernen übrig.`}}
+    x.clearRect(0,0,560,290);const n=al.filter(Boolean).length;
+    for(let i=0;i<100;i++){const px=26+(i%10)*25,py=50+Math.floor(i/10)*21;if(fl[i]>0){fl[i]-=dt;glow(x,px,py,17,'rgba(255,214,0,.9)',fl[i]/0.6)}
+      x.fillStyle=al[i]?'#e65100':'#cfd8dc';x.beginPath();x.arc(px,py,al[i]?8.5:6,0,7);x.fill()}
+    aTxt(x,`Zeit: ${de(t.toFixed(1))} Halbwertszeiten`,12,24,{s:17,b:1});aTxt(x,`noch da: ${n} von 100`,12,280,{s:17,b:1,c:'#e65100'});
+    x.strokeStyle='#eee';x.lineWidth=1;for(let v=0;v<=100;v+=25){x.beginPath();x.moveTo(gx(0),gy(v));x.lineTo(gx(5),gy(v));x.stroke();aTxt(x,String(v),gx(0)-6,gy(v)+5,{s:14,a:'right',c:'#555'})}
+    for(let v=0;v<=5;v++){x.beginPath();x.moveTo(gx(v),gy(0));x.lineTo(gx(v),gy(100));x.stroke();aTxt(x,String(v),gx(v),gy(0)+18,{s:14,a:'center',c:'#555'})}
+    x.strokeStyle='#222';x.lineWidth=1.5;x.beginPath();x.moveTo(gx(0),gy(100)-8);x.lineTo(gx(0),gy(0));x.lineTo(gx(5)+8,gy(0));x.stroke();
+    aTxt(x,'Kerne',gx(0)-34,gy(100)-14,{s:14,c:'#555'});aTxt(x,'Halbwertszeiten',gx(5)+8,gy(0)+38,{s:14,a:'right',c:'#555'});
+    x.strokeStyle='#9aa';x.setLineDash([5,4]);x.lineWidth=1.6;x.beginPath();for(let v=0;v<=5.001;v+=0.05){const y=gy(100*Math.pow(0.5,v));v===0?x.moveTo(gx(v),y):x.lineTo(gx(v),y)}x.stroke();x.setLineDash([]);
+    x.strokeStyle='#e65100';x.lineWidth=2.8;x.beginPath();hist.forEach((h,i)=>i?x.lineTo(gx(h[0]),gy(h[1])):x.moveTo(gx(h[0]),gy(h[1])));x.stroke()})}};
+
+/* ---------- Kettenreaktion ---------- */
+ANIM.kette={unter:'Schieß ein Neutron auf die Uran-235-Kerne. Probier es dann mit Steuerstäben: Sie schlucken viele Neutronen, die Kettenreaktion läuft viel langsamer oder hört auf.',init(box){
+  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation einer Kettenreaktion bei der Kernspaltung');
+  const d=animCtl(box);let K,ns,fr,fx,stab=false,sp=0;const r=aRnd(Date.now()%100000+9);const X0=120,Y0=40,DX=40,DY=40;
+  const RODS=[1,4,7,10].map(i=>X0+(i+0.5)*DX).filter(v=>v<550);
+  const neu=()=>{const q=aRnd(4);K=[];for(let i=0;i<11;i++)for(let j=0;j<7;j++)K.push({x:X0+i*DX+(q()-.5)*12,y:Y0+j*DY+(q()-.5)*12,ok:true});ns=[];fr=[];fx=[];sp=0};
+  const schuss=()=>{const z=K.filter(k=>k.ok&&k.x<X0+DX);const T0=z.length?z[Math.floor(r()*z.length)]:{x:300,y:160};const a=Math.atan2(T0.y-160,T0.x-20);ns.push({x:20,y:160,vx:170*Math.cos(a),vy:170*Math.sin(a)})};
+  animBtn(d,'Neutron abschießen',schuss);animBtn(d,'↺ Neu',()=>neu());animChk(d,'Steuerstäbe',false,v=>{stab=v});neu();
+  animLoop(box,(dt)=>{ns.forEach(n=>{n.x+=n.vx*dt;n.y+=n.vy*dt;
+      const imStab=stab&&RODS.some(rx=>Math.abs(n.x-rx)<6);if(imStab&&!n.durch){if(r()<0.7){n.tot=true;return}n.durch=true}if(!imStab)n.durch=false;
+      for(const k of K)if(k.ok&&(n.x-k.x)**2+(n.y-k.y)**2<196){k.ok=false;n.tot=true;sp++;fx.push({x:k.x,y:k.y,t:0});const w=r()*6.283;
+        fr.push({x:k.x,y:k.y,vx:Math.cos(w)*60,vy:Math.sin(w)*60,t:0},{x:k.x,y:k.y,vx:-Math.cos(w)*60,vy:-Math.sin(w)*60,t:0});
+        /* 2 bis 3 neue Neutronen; die der ersten Spaltung fliegen nach vorne, damit die Kette sicher anläuft */
+        const z=r()<0.5?2:3,erst=sp===1;for(let i=0;i<z;i++){const a=erst?(r()-.5)*2.6:r()*6.283;ns.push({x:k.x+Math.cos(a)*14,y:k.y+Math.sin(a)*14,vx:Math.cos(a)*170,vy:Math.sin(a)*170})}break}});
+    ns=ns.filter(n=>!n.tot&&n.x>-10&&n.x<570&&n.y>-10&&n.y<330);fr.forEach(f=>{f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt});fr=fr.filter(f=>f.t<1.4);fx.forEach(f=>f.t+=dt);fx=fx.filter(f=>f.t<0.6);
+    x.clearRect(0,0,560,320);
+    if(stab)RODS.forEach(rx=>{x.fillStyle='#37474f';x.fillRect(rx-5,22,10,270)});
+    fx.forEach(f=>glow(x,f.x,f.y,12+f.t*60,'rgba(255,193,7,.9)',1-f.t/0.6));
+    K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-3,k.y-3,2,k.x,k.y,11);g.addColorStop(0,'#81c784');g.addColorStop(1,'#2e7d32');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,11,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:11,b:1,c:'#fff',a:'center',bl:'middle'})});
+    fr.forEach(f=>{x.globalAlpha=Math.max(0,1-f.t/1.4);x.fillStyle='#ef6c00';x.beginPath();x.arc(f.x,f.y,7,0,7);x.fill();x.globalAlpha=1});
+    ns.forEach(n=>{x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.8;x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill();x.stroke()});
+    x.fillStyle='#263238';x.beginPath();x.moveTo(4,148);x.lineTo(20,160);x.lineTo(4,172);x.fill();
+    x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,0,560,25);x.fillRect(0,298,560,22);
+    aTxt(x,`Spaltungen: ${sp}`,12,314,{s:17,b:1});aTxt(x,`freie Neutronen: ${ns.length}`,200,314,{s:17,b:1,c:'#455a64'});
+    x.fillStyle='#fff';x.strokeStyle='#263238';x.beginPath();x.arc(14,14,4,0,7);x.fill();x.stroke();aTxt(x,'Neutron',24,19,{s:14});
+    x.fillStyle='#2e7d32';x.beginPath();x.arc(104,14,6,0,7);x.fill();aTxt(x,'Uran-235',115,19,{s:14});x.fillStyle='#ef6c00';x.beginPath();x.arc(204,14,6,0,7);x.fill();aTxt(x,'Bruchstück',215,19,{s:14});
+    if(stab){x.fillStyle='#37474f';x.fillRect(310,8,10,14);aTxt(x,'Steuerstab',326,19,{s:14})}})}};
+
+/* ---------- Kernfusion ---------- */
+ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne (Protonen) in mehreren Schritten zu einem Heliumkern. Dabei wird Energie frei.',init(box){
+  const {c,x}=animCanvas(box,560,230);c.setAttribute('aria-label','Animation der Kernfusion von Wasserstoff zu Helium');
+  let T=0,run=true;const d=animCtl(box);const pb=animBtn(d,'❚❚ Pause',()=>{run=!run;pb.textContent=run?'❚❚ Pause':'▶ Weiter'});
+  const cx=280,cy=112,ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  animLoop(box,(dt,t)=>{if(run)T=(T+dt)%6;x.clearRect(0,0,560,230);
+    if(T<2.2){const u=ease(T/2.2),R=170-u*158;[0,1,2,3].forEach(i=>{const w=i*Math.PI/2+Math.PI/4+u*1.2;nukleon(x,cx+Math.cos(w)*R*1.2,cy+Math.sin(w)*R*.55,14,true)});
+      aTxt(x,'4 Wasserstoffkerne (Protonen)',cx,214,{s:18,b:1,a:'center'})}
+    else{const v=T-2.2;if(v<1.2)glow(x,cx,cy,30+v*120,'rgba(255,235,59,.95)',1-v/1.2);
+      for(let i=0;i<12;i++){const w=i/12*6.283,a=Math.max(0,1-v/2.5),r1=36+Math.min(v,1.6)*30,r2=r1+16;x.globalAlpha=a;x.strokeStyle='#f9a825';x.lineWidth=3;x.beginPath();x.moveTo(cx+Math.cos(w)*r1,cy+Math.sin(w)*r1*.7);x.lineTo(cx+Math.cos(w)*r2,cy+Math.sin(w)*r2*.7);x.stroke();x.globalAlpha=1}
+      [[-12,-12,1],[12,-12,0],[-12,12,0],[12,12,1]].forEach(q=>nukleon(x,cx+q[0]+Math.sin(t*3+q[0])*.5,cy+q[1],14,!!q[2]));
+      if(v>0.4)aTxt(x,'Energie',cx+122,cy+7,{s:19,b:1,c:'#e65100'});aTxt(x,'1 Heliumkern (2 Protonen + 2 Neutronen) + Energie',cx,214,{s:18,b:1,a:'center'})}})}};
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
 function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
@@ -1215,6 +1528,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
   const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l);if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t?tab(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
+    const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
     if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
     return blk(ls)}).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
@@ -1243,7 +1557,7 @@ function pfadEditor(){
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse. Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

@@ -66,7 +66,10 @@ rep("<h3>Tests</h3>", "<h3>Schularbeiten</h3>")
 rep("Noch keine Tests.", "Noch keine Schularbeiten.")
 rep("Vorschau des Testblatts.", "Vorschau der Schularbeit.")
 # Fertige Lernpfade (Vorlagen)
-rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=" + pathlib.Path("tools/mathe_pfade.js").read_text(encoding="utf-8").strip() + ";")
+# Physik-Vorlagen (zwischen /*VORLAGEN*/) durch die Mathe-Vorlagen ersetzen
+_v = pathlib.Path("tools/mathe_pfade.js").read_text(encoding="utf-8").strip()
+out, _n = re.subn(r"const PF_VORLAGEN=/\*VORLAGEN\*/.*?/\*VORLAGEN\*/;", lambda m: "const PF_VORLAGEN=" + _v + ";", out, count=1, flags=re.S)
+if _n != 1: sys.exit("PF_VORLAGEN nicht gefunden")
 rep("Sie erscheinen nur im Testgenerator.", "Sie erscheinen nur bei den Schularbeiten.")
 
 pathlib.Path("mathe.html").write_text(out, encoding="utf-8")

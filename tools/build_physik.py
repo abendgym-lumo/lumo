@@ -207,5 +207,8 @@ rep("k.err='Die KI ist in dieser Ansicht nicht verfügbar. Öffne die App auf cl
     "k.err='Die KI-Erstellung kommt in einer späteren Lumo-Version (dafür braucht Lumo einen kleinen Serverteil).'", 0)
 rep("toast('Download ist in dieser Ansicht nicht verfügbar. Öffne die App auf claude.ai.')", "toast('Download ist nicht verfügbar.')")
 
+# Fertige Lernpfade (Vorlagen) für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*VORLAGEN*/ braucht build_mathe.py.
+rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("tools/physik_pfade.js").read_text(encoding="utf-8").strip() + "/*VORLAGEN*/;")
+
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")
