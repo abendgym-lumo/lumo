@@ -21,6 +21,8 @@
       else if (k === "on") for (var ev in attrs.on) el.addEventListener(ev, attrs.on[ev]);
       else el.setAttribute(k, attrs[k]);
     }
+    // Fehlermeldungen, die erst bei Bedarf erscheinen, liest der Screenreader sofort vor
+    if (attrs && attrs.hidden != null && /(^| )msg( |$)/.test(attrs["class"] || "")) el.setAttribute("role", "alert");
     for (var i = 2; i < arguments.length; i++) {
       var c = arguments[i];
       if (c == null || c === false) continue;
@@ -32,6 +34,35 @@
     var kinder = Array.prototype.filter.call(arguments, function (x) { return x != null && x !== false; });
     app.classList.toggle("breit", kinder.some(function (x) { return x.classList && x.classList.contains("kurskopf"); }));
     app.replaceChildren.apply(app, kinder);
+    // Jede Ansicht hat genau eine Hauptüberschrift (h1): sonst wird die erste h2 dazu
+    if (!app.querySelector("h1")) {
+      var h2 = app.querySelector("h2");
+      if (h2) {
+        var h1 = document.createElement("h1");
+        Array.prototype.forEach.call(h2.attributes, function (a) { h1.setAttribute(a.name, a.value); });
+        h1.classList.add("ansicht");
+        while (h2.firstChild) h1.appendChild(h2.firstChild);
+        h2.replaceWith(h1);
+        // Gab es nur diese eine h2, rücken die Unterüberschriften eine Stufe hinauf (h3 → h2)
+        if (!app.querySelector("h2")) Array.prototype.forEach.call(app.querySelectorAll("h3"), function (x) {
+          var n = document.createElement("h2");
+          Array.prototype.forEach.call(x.attributes, function (a) { n.setAttribute(a.name, a.value); });
+          n.classList.add("unter");
+          while (x.firstChild) n.appendChild(x.firstChild);
+          x.replaceWith(n);
+        });
+      }
+    }
+  }
+  // Sprunglink „Zum Inhalt“: ohne Hash-Wechsel (der Hash steuert die Ansichten)
+  var skip = document.querySelector(".lz-skip");
+  if (skip) skip.addEventListener("click", function (e) { e.preventDefault(); app.setAttribute("tabindex", "-1"); app.focus(); });
+  // Nach einem Ansichtswechsel steht der Tastaturfokus auf der Überschrift (Screenreader liest sie vor)
+  function fokusAufAnsicht() {
+    var z = app.querySelector("h1");
+    if (!z) return;
+    z.setAttribute("tabindex", "-1");
+    try { z.focus({ preventScroll: true }); } catch (e) {}
   }
   function msLogo() {
     var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -81,7 +112,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612211330";   // Version gegen den Seiten-Cache
+  var WV = "202612211400";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -495,7 +526,7 @@
         h("h2", { text: "Hallo " + vorname() + "!" }),
         meldungBox(meldung),
         istLehrkraft() ? h("p", { class: "muted small" }, "Sie sehen Lumo gerade so wie " + B().lernende + ". ", h("a", { href: "#", text: "Zurück zur Lehrkraft-Ansicht" })) : null,
-        h("h3", { text: "Meine aktuellen Kurse" }),
+        h("h2", { class: "unter", text: "Meine aktuellen Kurse" }),
         aktiv.length ? h("ul", { class: "kurse" }, ...aktiv.map(function (k) { return zeile(k, false); }))
           : h("p", { class: "muted", text: "Sie sind noch in keinem aktuellen Kurs. Scannen Sie den QR-Code Ihrer Lehrkraft oder geben Sie den Kurscode ein." }),
         archiv.length ? h("details", { class: "archiv" }, h("summary", { text: "Frühere Kurse (" + archiv.length + ") – zum Wiederholen" + (B().matura ? ", z. B. für die Matura" : "") }),
@@ -851,7 +882,7 @@
 
   window.addEventListener("hashchange", function () {
     if (istBeitrittsHash(location.hash)) sessionStorage.setItem(PENDING, location.hash);
-    route().then(function () { window.scrollTo(0, 0); });
+    route().then(function () { window.scrollTo(0, 0); fokusAufAnsicht(); });
   });
 
   // Neuere Version online? Dann einmal neu laden. GitHub Pages lässt Seiten bis zu 10 Minuten im Browser-Zwischenspeicher,
