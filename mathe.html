@@ -1984,9 +1984,9 @@ ANIM.rutherford={unter:'Stark vergrößert: eine Reihe Goldatome aus der Folie. 
     aTxt(x,`geradeaus: ${z[0]}`,10,318,{s:17,b:1,c:'#1e8449'});aTxt(x,`stark abgelenkt: ${z[1]}`,175,318,{s:17,b:1,c:'#b26a00'});aTxt(x,`zurückgeprallt: ${z[2]}`,385,318,{s:17,b:1,c:'#c0392b'})})}};
 
 /* ---------- Kernkraft und elektrische Abstoßung ---------- */
-ANIM.kernkraft={unter:'Verändere den Abstand. Die Pfeile zeigen die Kräfte auf jedes der beiden Teilchen: Sie greifen im Mittelpunkt an und wirken entlang der Verbindungslinie. Blau: elektrische Abstoßung (vom anderen Teilchen weg), grün: Kernkraft (zum anderen Teilchen hin). Der grüne Pfeil ist gekürzt: Die Kernkraft ist in Wirklichkeit noch viel stärker.',init(box){
-  /* Kräfte als Pfeile vom Mittelpunkt aus (Angriffspunkt), entlang der Verbindungslinie der Mittelpunkte (Zentralkräfte), auf beide Teilchen gleich groß und entgegengesetzt.
-     Maßstab: 140 px = 10⁻¹⁵ m. Blau proportional zur Kraft (230 N ≈ 46 px), Grün fest (gekürzt) und an der Reichweitengrenze schwächer. */
+ANIM.kernkraft={unter:'Verändere den Abstand. Die Pfeile zeigen die Kräfte auf jedes der beiden Teilchen: Sie wirken entlang der Verbindungslinie der Mittelpunkte (damit man sie gut sieht, beginnen sie am Rand der Teilchen). Blau: elektrische Abstoßung (vom anderen Teilchen weg), grün: Kernkraft (zum anderen Teilchen hin). Der grüne Pfeil ist gekürzt: Die Kernkraft ist in Wirklichkeit noch viel stärker.',init(box){
+  /* Kräfte als Pfeile auf der Verbindungslinie der Mittelpunkte (Zentralkräfte; Wirkungslinie durch den Mittelpunkt, zur besseren Sichtbarkeit am Rand des Teilchens begonnen), auf beide Teilchen gleich groß und entgegengesetzt.
+     Maßstab: 140 px = 10⁻¹⁵ m. Blau proportional zur Kraft (230 N ≈ 37 px), Grün fest (gekürzt) und an der Reichweitengrenze schwächer. */
   const W=560,H=228,PX=140,RW=2,CY=84,R=14;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Kernkraft und elektrische Abstoßung zwischen zwei Nukleonen');
   let D=1,art='pp';const d=animCtl(box);
   const bt={pp:animBtn(d,'Proton – Proton',()=>setA('pp')),pn:animBtn(d,'Proton – Neutron',()=>setA('pn')),nn:animBtn(d,'Neutron – Neutron',()=>setA('nn'))};
@@ -2010,8 +2010,8 @@ ANIM.kernkraft={unter:'Verändere den Abstand. Die Pfeile zeigen die Kräfte auf
     aTxt(x,'Reichweite der Kernkraft (2 · 10⁻¹⁵ m)',Math.min(x1+8,W-300),ry+20,{s:13,c:'#1e8449'});
     nukleon(x,x1,CY,R,p1);nukleon(x,x2,CY,R,p2);
     /* Kräfte auf beide Teilchen: gleich groß, entgegengesetzt, Angriffspunkt im Mittelpunkt */
-    if(e>0){const L=Math.max(6,e*0.2);kp(x1,x1-L,'#1f6feb');kp(x2,x2+L,'#1f6feb');aTxt(x,'Abstoßung',x1-Math.max(L,24),CY-24,{s:14,b:1,a:'center',c:'#1f6feb'});aTxt(x,'Abstoßung',x2+Math.max(L,24),CY-24,{s:14,b:1,a:'center',c:'#1f6feb'})}
-    if(k>0){const L=Math.min(62,h-8)*k;if(L>3){kp(x1,x1+L,'#1e8449');kp(x2,x2-L,'#1e8449')}aTxt(x,'Kernkraft',W/2,CY-30,{s:14,b:1,a:'center',c:'#1e8449'})}
+    if(e>0){const L=Math.max(6,e*0.16);kp(x1-R-2,x1-R-2-L,'#1f6feb');kp(x2+R+2,x2+R+2+L,'#1f6feb');aTxt(x,'Abstoßung',x1-R-Math.max(L,40)/2,CY-22,{s:14,b:1,a:'center',c:'#1f6feb'});aTxt(x,'Abstoßung',x2+R+Math.max(L,40)/2,CY-22,{s:14,b:1,a:'center',c:'#1f6feb'})}
+    if(k>0){const L=Math.min(62,h-R-8)*k;if(L>3){kp(x1+R+2,x1+R+2+L,'#1e8449');kp(x2-R-2,x2-R-2-L,'#1e8449')}aTxt(x,'Kernkraft',W/2,CY-30,{s:14,b:1,a:'center',c:'#1e8449'})}
     aTxt(x,p1?'Proton':'Neutron',x1,CY+R+20,{s:14,a:'center'});aTxt(x,p2?'Proton':'Neutron',x2,CY+R+20,{s:14,a:'center'});
     x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,H-34,W,34);
     aTxt(x,'elektrische Abstoßung:',12,H-12,{s:15,c:'#1f6feb'});aTxt(x,e>0?`${de(Math.round(e))} N`:'keine',178,H-12,{s:15,b:1,c:'#1f6feb'});
