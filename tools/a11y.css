@@ -1,0 +1,14 @@
+/* Barrierefreiheit (eingesetzt von tools/build_physik.py) */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+/* Fokusrahmen: dunkel auf hellem Grund, gelb im dunklen Kopf (Kontrast mind. 3:1) */
+:focus-visible{outline:3px solid #1d2b53!important;outline-offset:2px}
+header :focus-visible,.lz-dunkel :focus-visible{outline-color:#ffd166!important}
+.gk[data-gk]:focus-visible{outline:3px solid #1d2b53;outline-offset:3px;border-radius:10px}
+[tabindex="-1"]:focus{outline:none}
+.lz-pause{margin-top:6px}
+/* Ränder von Eingabefeldern mit mind. 3:1 Kontrast (WCAG 1.4.11) */
+input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea{border-color:#767c90}
+input.bad,.lk.bad,select.bad{border-color:var(--bad)}
+/* Sprunglink: erst sichtbar, wenn er den Tastaturfokus hat */
+.lz-skip{position:absolute;left:12px;top:-60px;z-index:1000;background:#fff;color:#1d2b53;padding:10px 16px;border-radius:10px;font-weight:600;text-decoration:none}
+.lz-skip:focus{top:12px}
