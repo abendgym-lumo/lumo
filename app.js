@@ -81,7 +81,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612210600";   // Version gegen den Seiten-Cache
+  var WV = "202612211100";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -182,7 +182,8 @@
     return [sj(a), sj(a + 1)];
   }
   function zeitraumListe(sa) { return istKlasse(sa) ? schuljahrListe() : semesterListe(); }
-  var VARIANTEN = [["", "keine (Normalkurs)"], ["a", "a (Normalkurs)"], ["g", "g (Normalkurs)"], ["f", "f (Fernkurs)"]];
+  // Abendgymnasium: nur Normalkurs oder Fernkurs (f). Ältere Kurse mit a oder g bleiben gültig und zählen als Normalkurs.
+  var VARIANTEN = [["", "Normalkurs"], ["f", "Fernkurs"]];
   var BUCHSTABEN = [["", "–"]].concat("ABCDEFGH".split("").map(function (c) { return [c, c]; }));
   // Abendgymnasium: „Ph2f WS 2026/27“; Tagesschule: „Ph 3B 2026/27“
   function kursName(fach, modul, variante, semester, sa) {
@@ -389,7 +390,7 @@
   function kursKurz(k) {
     var sa = kursSa(k), b = B(sa);
     return { id: k.id, name: k.name, fach: k.fach, modul: bankModul(k), label: kursLabel(k), schulart: sa, l: b.lernende, e: b.einzel, themen: k.themen || [], archiviert: !!k.archiviert,
-      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k) };
+      stufe: b.stufe, nr: String(k.modul), sek: kursSek(k), stufen: kursStufen(k), kopieVon: k.kopieVon || "" };
   }
   function sitzungSchreiben(alsLehrkraft) {
     if (!konto) return;
@@ -587,7 +588,7 @@
     var s = {
       fach: k ? k.fach : (faecher.indexOf(fach0) >= 0 ? fach0 : faecher[0]),
       modul: k ? String(k.modul) : null, variante: k ? k.variante || "" : (kl ? "A" : ""), semester: k ? k.semester : zeitraumListe(sa)[0],
-      themen: k ? k.themen.slice() : null, name: k ? k.name : "", nameHand: !!k
+      themen: k ? k.themen.slice() : null, name: k ? k.name : "", nameHand: !!k, kopieVon: ""
     };
     if (!s.fach) return faecherWahl();
     if (!s.modul) s.modul = modulNummern(s.fach, sa)[0];
@@ -625,18 +626,49 @@
         andere.length ? det : null, zaehler,
         themenVorlaeufig(s.fach, sa) ? h("p", { class: "muted small", text: "Hinweis: Die Themenliste für " + s.fach + (kl ? " (" + b.name + ")" : "") + " ist ein erster Entwurf nach dem Lehrplan. Wählen Sie ab oder dazu, was Sie brauchen." }) : null].filter(Boolean));
     }
-    var modulSel = h("span");
+    var modulSel = h("span"), varSel = h("span");
+    function varZeichnen() {
+      varSel.replaceChildren(kl ? auswahl(BUCHSTABEN, s.variante, function (v) { s.variante = v; nameAuto(); }, "Klassenbuchstabe")
+        : auswahl(VARIANTEN, s.variante === "f" ? "f" : "", function (v) { s.variante = v; nameAuto(); }, "Kursart"));
+    }
+    // Neuer Kurs: Inhalte (Aufgabenpakete, Lernpfade) aus einem eigenen Kurs desselben Fachs übernehmen
+    var kopieBox = h("div");
+    function kopieZeichnen() {
+      if (k) return;
+      var qs = eigeneKursZeilen().map(function (z) { return z.inhalt; })
+        .filter(function (x) { return x.fach === s.fach && kursSa(x) === sa; })
+        .sort(function (a, b) { return (a.archiviert - b.archiviert) || String(b.erstellt || "").localeCompare(String(a.erstellt || "")); });
+      if (!qs.some(function (x) { return x.id === s.kopieVon; })) s.kopieVon = "";
+      if (!qs.length) { kopieBox.replaceChildren(); return; }
+      var hatW = !!F[s.fach].werkzeuge;
+      kopieBox.replaceChildren(
+        h("label", { class: "block" }, h("span", { text: "Inhalte aus bestehendem Kurs übernehmen" }),
+          auswahl([["", "Nein, leer beginnen"]].concat(qs.map(function (x) { return [x.id, x.name + (x.archiviert ? " (archiviert)" : "")]; })), s.kopieVon, function (v) {
+            s.kopieVon = v;
+            var q = qs.filter(function (x) { return x.id === v; })[0];
+            if (q) {
+              s.modul = String(q.modul); s.themen = (q.themen || []).slice();
+              s.variante = kl ? (q.variante || "") : (q.variante === "f" ? "f" : "");
+              if (!s.themen.length) s.themen = standardThemen(s.fach, s.modul, sa);
+              modulZeichnen(); varZeichnen(); themenZeichnen(); nameAuto();
+            }
+            kopieZeichnen();
+          }, "Inhalte übernehmen aus")),
+        h("p", { class: "muted small", style: "margin:4px 0 12px", text: s.kopieVon
+          ? (hatW ? "Alle Aufgabenpakete und Lernpfade werden in den neuen Kurs kopiert (Abgabefristen werden geleert). " : "") + b.stufe + " und Themengebiete werden übernommen. " + b.lernende + ", Abgaben und " + pruefungen(s.fach) + " bleiben im alten Kurs."
+          : "Praktisch für ein neues " + b.zeitraum + ": " + (hatW ? "Aufgabenpakete und Lernpfade" : "Themengebiete") + " eines früheren Kurses mitnehmen (ohne " + b.lernende + ")." }));
+    }
     function modulZeichnen() {
       modulSel.replaceChildren(auswahl(modulNummern(s.fach, sa).map(function (m) { return [m, stufeName(sa, m)]; }), s.modul, function (v) {
         s.modul = v; s.themen = standardThemen(s.fach, s.modul, sa); nameAuto(); themenZeichnen();
       }, b.stufe));
     }
     var fachFeld = k || faecher.length < 2 ? h("b", { text: s.fach }) : auswahl(faecher.map(function (f) { return [f, f]; }), s.fach, function (v) {
-      s.fach = v; s.modul = modulNummern(v, sa)[0]; s.themen = standardThemen(s.fach, s.modul, sa); modulZeichnen(); nameAuto(); themenZeichnen();
+      s.fach = v; s.modul = modulNummern(v, sa)[0]; s.themen = standardThemen(s.fach, s.modul, sa); s.kopieVon = ""; modulZeichnen(); nameAuto(); themenZeichnen(); kopieZeichnen();
     }, "Fach");
     var semWerte = zeitraumListe(sa); if (s.semester && semWerte.indexOf(s.semester) < 0) semWerte.unshift(s.semester);
     var fehler = h("p", { class: "msg warn", hidden: "" });
-    modulZeichnen(); themenZeichnen(); nameAuto();
+    modulZeichnen(); varZeichnen(); kopieZeichnen(); themenZeichnen(); nameAuto();
 
     async function speichern() {
       s.name = nameIn.value.trim();
@@ -649,6 +681,7 @@
         if (z) await zeileAendern(z, neu);
         else {
           Object.assign(neu, { id: neueId(), archiviert: false, lehrer: { name: meinName(), email: konto.username }, eingeladen: [], erstellt: new Date().toISOString() });
+          if (s.kopieVon) neu.kopieVon = s.kopieVon;
           await zeileNeu("kurs", neu.id, neu);
         }
       } catch (e) { fehler.textContent = "Speichern fehlgeschlagen: " + e.message; fehler.hidden = false; return; }
@@ -667,11 +700,11 @@
     show(k ? kursKopf(k, "einstellungen") : null, meldungBox(meldung), h("div", { class: "card" },
       k ? null : h("p", { class: "small", style: "margin:0 0 8px" }, h("a", { href: "#", text: "← zurück" })),
       h("h2", { text: k ? "Kurs bearbeiten" : "Neuen Kurs anlegen" }),
+      kopieBox,
       h("div", { class: "formgrid" },
         h("label", null, h("span", { text: "Fach" }), fachFeld),
         h("label", null, h("span", { text: b.stufe }), modulSel),
-        kl ? h("label", null, h("span", { text: "Klassenbuchstabe" }), auswahl(BUCHSTABEN, s.variante, function (v) { s.variante = v; nameAuto(); }, "Klassenbuchstabe"))
-          : h("label", null, h("span", { text: "Kursart" }), auswahl(VARIANTEN, s.variante, function (v) { s.variante = v; nameAuto(); }, "Kursart")),
+        h("label", null, h("span", { text: kl ? "Klassenbuchstabe" : "Kursart" }), varSel),
         h("label", null, h("span", { text: b.zeitraum }), auswahl(semWerte.map(function (x) { return [x, x]; }), s.semester, function (v) { s.semester = v; nameAuto(); }, b.zeitraum))),
       h("label", { class: "block" }, h("span", { text: "Kursname" }), nameIn),
       h("p", { class: "muted small", style: "margin:4px 0 0", text: kl
