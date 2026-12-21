@@ -121,6 +121,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
+.gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
 .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -268,10 +269,10 @@ function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 /* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
 /* patch6: 'zuord' (Zuordnung), 'teile' (mehrteilig), mc mit n>1 (z. B. 2 aus 5) */
-const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle';
+const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle'||t?.typ==='klick';
 const isOffen=t=>t?.typ==='offen';
 const isMulti=t=>t?.typ==='mc'&&(+t.n||1)>1;
-const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle'};
+const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
@@ -283,13 +284,13 @@ const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter
 const rT=h=>String(h).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
 const pT=s=>String(s).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
-const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.graph||t.teile?.some(x=>x.graph)?' · Diagramm':'');
+const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
 const FORMATE={typ1:'Typ 1',typ2:'Typ 2'};
 const katChips=t=>(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
-const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle'};
+const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
 const artOf=t=>isMulti(t)?'multi':t.typ||'calc';
 const fkOk=t=>{const f=st.fk||{};return(!f.stufe||t.stufe===f.stufe)&&(!f.format||t.format===f.format)&&(!f.art||artOf(t)===f.art)};
 function fkBar(list){
@@ -302,22 +303,35 @@ const TVAL={},TSEL={};
 const LKRE=/\{\{([^{}]+)\}\}/g;
 function lkParts(text){const parts=[],gaps=[];let last=0;String(text||'').replace(LKRE,(m,inner,i)=>{parts.push(String(text).slice(last,i));gaps.push(inner.split('|').map(x=>x.trim()));last=i+m.length;return m});parts.push(String(text||'').slice(last));return{parts,gaps}}
 const LKSEL={};
-/* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,kurven:[{p:[[x,y],…]}|{f:'…x…',von?,bis?},…], name?} */
+/* Achsen: linear oder logarithmisch (xlog, ylog); x auch fallend (xrev, z. B. die Temperatur im HRD).
+   Zeichenfläche: x von 58 bis 536, y von 36 bis 290 (viewBox 560 × 340). iX/iY rechnen Pixel in Werte zurück. */
+function gSkala(g){const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;const lx=g.xlog?Math.log10:v=>v,ly=g.ylog?Math.log10:v=>v;
+  const X=x=>{const f=(lx(x)-lx(x0))/(lx(x1)-lx(x0));return 58+(g.xrev?1-f:f)*478},Y=y=>290-(ly(y)-ly(y0))/(ly(y1)-ly(y0))*254;
+  const iX=px=>{let f=(px-58)/478;if(g.xrev)f=1-f;const v=lx(x0)+f*(lx(x1)-lx(x0));return g.xlog?10**v:v},iY=py=>{const v=ly(y0)+(290-py)/254*(ly(y1)-ly(y0));return g.ylog?10**v:v};
+  return{x0,x1,y0,y1,X,Y,iX,iY}}
+/* Teilstriche: Liste (xticks/yticks, Beschriftung xlab/ylab), bei log Zehnerpotenzen, sonst gleichmäßig */
+const gTicks=(a,b,st,log,list)=>{if(list)return list.map(Number);const o=[];if(log){for(let k=Math.ceil(Math.log10(a)-1e-9);k<=Math.floor(Math.log10(b)+1e-9);k++)o.push(10**k);return o}for(let v=a;v<=b+1e-9;v+=st)o.push(v);return o};
+const pot10=v=>{const k=Math.round(Math.log10(v));return Math.abs(10**k-v)<1e-9*v&&(k<-2||k>3)?`10<tspan dy="-6" font-size="10">${String(k).replace('-','−')}</tspan>`:null};
+/* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,xlog?,ylog?,xrev?,xticks?,xlab?,yticks?,ylab?,kurven:[{p:[[x,y,farbe?],…],nur?,r?}|{f:'…x…',von?,bis?},…], name?}
+   nur:true zeichnet nur Punkte (z. B. Sterne im HRD), ein dritter Wert je Punkt ist seine Farbe. */
 function graphSVG(g,vals,opt){
   if(!g)return'';
-  const W=560,Hh=340,L=58,R=24,T=36,B=50;const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax;
-  const X=x=>L+(x-x0)/(x1-x0)*(W-L-R),Y=y=>Hh-B-(y-y0)/(y1-y0)*(Hh-T-B);
+  const W=560,Hh=340,L=58,R=24,T=36,B=50;const {x0,x1,y0,y1,X,Y}=gSkala(g);
   const nf=v=>de(+(+v).toPrecision(6));let o='';
   const xs=+g.xstep||((x1-x0)/5),ys=+g.ystep||((y1-y0)/5);
-  for(let v=x0;v<=x1+1e-9;v+=xs){const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${Hh-B+18}" text-anchor="middle">${nf(v)}</text>`}
-  for(let v=y0;v<=y1+1e-9;v+=ys){const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${nf(v)}</text>`}
-  const ax0=Math.min(Math.max(0,y0),y1);
-  o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${X(Math.min(Math.max(0,x0),x1))}" y1="${Hh-B}" x2="${X(Math.min(Math.max(0,x0),x1))}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
+  gTicks(x0,x1,xs,g.xlog,g.xticks).forEach((v,i)=>{const px=X(v).toFixed(1);o+=`<line x1="${px}" y1="${T}" x2="${px}" y2="${Hh-B}" stroke="#ddd"/><text x="${px}" y="${Hh-B+18}" text-anchor="middle">${g.xlab?esc(g.xlab[i]??''):(g.xlog&&pot10(v))||nf(v)}</text>`});
+  gTicks(y0,y1,ys,g.ylog,g.yticks).forEach((v,i)=>{const py=Y(v).toFixed(1);o+=`<line x1="${L}" y1="${py}" x2="${W-R}" y2="${py}" stroke="#ddd"/><text x="${L-8}" y="${(+py+4).toFixed(1)}" text-anchor="end">${g.ylab?esc(g.ylab[i]??''):(g.ylog&&pot10(v))||nf(v)}</text>`});
+  const ax0=g.ylog?y0:Math.min(Math.max(0,y0),y1),axX=g.xlog||g.xrev?L:X(Math.min(Math.max(0,x0),x1));
+  o+=`<line x1="${L}" y1="${Y(ax0)}" x2="${W-R+6}" y2="${Y(ax0)}" stroke="#222" stroke-width="1.5"/><line x1="${axX}" y1="${Hh-B}" x2="${axX}" y2="${T-6}" stroke="#222" stroke-width="1.5"/>`;
+  /* Klick-Aufgabe: richtige Bereiche (grün) im Hintergrund */
+  const K=opt?.klick;if(K?.ziele)K.ziele.forEach(z=>{const cl=(v,a,b)=>Math.max(a,Math.min(b,v));const xa=z.x?cl(Math.min(X(z.x[0]),X(z.x[1])),L,W-R):L,xb=z.x?cl(Math.max(X(z.x[0]),X(z.x[1])),L,W-R):W-R,ya=z.y?cl(Math.min(Y(z.y[0]),Y(z.y[1])),T,Hh-B):T,yb=z.y?cl(Math.max(Y(z.y[0]),Y(z.y[1])),T,Hh-B):Hh-B;
+    if(xb>xa&&yb>ya)o+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}" rx="6" fill="#1e8449" fill-opacity=".16" stroke="#1e8449" stroke-width="1.6" stroke-dasharray="5 4"/>`});
   o+=`<text x="${W-R}" y="${Hh-8}" text-anchor="end" font-style="italic">${esc(g.x||'')}</text><text x="8" y="16" font-style="italic">${esc(g.y||'')}</text>`;
   const COL=['#1f4e9e','#c0392b','#1e8449','#7d3c98'],DASH=['','7 5','2 4','10 4 2 4'];
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
     if(!pts?.length)return;
+    if(k.nur){pts.forEach(q=>{if(q[0]<Math.min(x0,x1)||q[0]>Math.max(x0,x1)||q[1]<y0||q[1]>y1)return;o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="${k.r||3.5}" fill="${q[2]||k.farbe||COL[i%4]}" stroke="#555" stroke-width=".4"/>`});return}
     if(k.stab){pts.forEach(q=>o+=`<line x1="${X(q[0]).toFixed(1)}" y1="${Y(Math.max(y0,0)).toFixed(1)}" x2="${X(q[0]).toFixed(1)}" y2="${Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)}" stroke="${(k.farbe||COL[i%4])}" stroke-width="12"/>`);return}
     o+=`<polyline fill="none" stroke="${(k.farbe||COL[i%4])}" stroke-width="2.6" ${(k.strich??DASH[i%4])?`stroke-dasharray="${(k.strich??DASH[i%4])}"`:''} stroke-linejoin="round" points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)).join(' ')}"/>`;
     if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${(k.farbe||COL[i%4])}"/>`);
@@ -325,6 +339,8 @@ function graphSVG(g,vals,opt){
   });
   (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o';if(m.punkt!==false)o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;
     const d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']}[pos]||[0,-10,'middle'];if(m.t)o+=`<text x="${(px+d[0]).toFixed(1)}" y="${(py+d[1]).toFixed(1)}" text-anchor="${d[2]}" font-size="14" font-weight="bold" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(m.t)}</text>`});
+  /* Klick-Aufgabe: gesetzter Punkt (orange; nach dem Prüfen grün oder rot) */
+  if(K?.p){const px=X(K.p[0]),py=Y(K.p[1]),c=K.st==='ok'?'#1e8449':K.st==='bad'?'#c0392b':'#d35400';o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5"/><path d="M${(px-7).toFixed(1)} ${py.toFixed(1)}H${(px+7).toFixed(1)}M${px.toFixed(1)} ${(py-7).toFixed(1)}V${(py+7).toFixed(1)}" stroke="${c}" stroke-width="2.5"/>`}
   if(g.sekante)o+=sekSVG(g,vals,opt,{X,Y,x0,x1,y0,y1,nf});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
 }
@@ -387,6 +403,21 @@ function graphBox(g,vals,x){if(!g)return'';if(!g.sekante)return graphSVG(g,vals)
   <div class="isek-ctl"><label>${esc(bn)} =<input type="text" data-isekb="${id}" inputmode="decimal" autocomplete="off" value="${esc(sekN(sekB(id)).replace('−','-'))}" aria-label="Wert für ${esc(bn)}"></label>${S.tangente?`<label class="small"><input type="checkbox" data-isekt="${id}" ${ISEKT[id]?'checked':''}> Tangente bei ${esc(S.var||'x')} = ${esc(sekN(S.a))} zeigen</label>`:''}<span class="small mut">${S.modus==='tangente'?`Zieh den orangen Punkt P entlang der Kurve oder tippe einen Wert für ${esc(bn)} ein.`:`Zieh den orangen Punkt B oder tippe einen Wert für ${esc(bn)} ein.`}</span></div>
   <div class="isek-out" aria-live="polite">${sekOut(id)}</div>${x?`<div class="isek-x">${x}</div>`:''}</div>`}
 const sekB=id=>ISEKB[id]??+ISEK[id].g.sekante.b;
+/* patch16: Klick ins Diagramm. typ:'klick', graph, bereiche:[{x:[a,b],y:[c,d]}] (richtige Bereiche; fehlt y, zählt nur x; Werte dürfen Formeln mit Variablen sein),
+   fehl:[{x,y,msg}] (typische falsche Stellen mit Rückmeldung, die erste passende zählt), falsch (sonstige Rückmeldung), zt (Lösung in Worten) */
+const GK={};
+const zEval=(z,vals)=>{const e=v=>typeof v==='string'?ev(v,vals||{}):+v;return{x:z.x?z.x.map(e):null,y:z.y?z.y.map(e):null}};
+const zIn=(z,p)=>(!z.x||(p[0]>=Math.min(...z.x)&&p[0]<=Math.max(...z.x)))&&(!z.y||(p[1]>=Math.min(...z.y)&&p[1]<=Math.max(...z.y)));
+const klickZiele=(t,I)=>(t.bereiche||[]).map(z=>zEval(z,I?.vals));
+function klickSVG(id){const {t,I,locked}=GK[id];const sv=LKSEL[id]||{};return graphSVG(t.graph,I.vals,{klick:{p:TVAL[id]||null,st:locked?'ok':sv.st||'neu',ziele:locked||sv.zeig?klickZiele(t,I):null}})}
+function klickHTML(t,I,key,locked){const id=key+'|'+t.id;GK[id]={t,I,locked:!!locked};return`<div class="graph gk${locked?' gk-fix':''}" data-gk="${esc(id)}">${klickSVG(id)}</div>`}
+const klickAns=(t,p)=>{const n=s=>String(s||'').split(' in ')[0].trim();const f=v=>de(+(+v).toPrecision(2));return`${n(t.graph.x)||'x'} ≈ ${f(p[0])}, ${n(t.graph.y)||'y'} ≈ ${f(p[1])}`};
+function klickCheck(t,key,I){const id=key+'|'+t.id;const p=TVAL[id];if(!p)return{ok:false,code:'format',msg:'Klick zuerst auf eine Stelle im Diagramm.'};const ans=klickAns(t,p);
+  if(klickZiele(t,I).some(z=>zIn(z,p))){LKSEL[id]={st:'ok',zeig:true};return{ok:true,ans}}
+  LKSEL[id]={st:'bad'};const fi=(t.fehl||[]).findIndex(f=>zIn(zEval(f,I.vals),p));
+  return{ok:false,ans,code:fi>=0?'kf'+fi:'kx',msg:tplRaw(fi>=0?t.fehl[fi].msg:t.falsch||'Das ist noch nicht die richtige Stelle. Lies die Achsen noch einmal genau.',I.vals,{})}}
+document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if(!box)return;const id=box.dataset.gk,G=GK[id];if(!G||G.locked)return;const svg=box.querySelector('svg'),r=svg?.getBoundingClientRect();if(!r?.width)return;
+  let px=(e.clientX-r.left)/r.width*560,py=(e.clientY-r.top)/r.height*340;if(px<50||px>544||py<28||py>298)return;px=Math.max(58,Math.min(536,px));py=Math.max(36,Math.min(290,py));const S=gSkala(G.t.graph);TVAL[id]=[S.iX(px),S.iY(py)];LKSEL[id]={st:'neu'};box.innerHTML=klickSVG(id)});
 const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
 function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
   const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
@@ -497,6 +528,15 @@ function ev(expr,vars){
 
 /* ---------- Aufgabenbank ---------- */
 const THEMEN={"1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": []};
+/* Sterne für das Hertzsprung-Russell-Diagramm, fest erzeugt (alle sehen dieselben): [T in K, L in Sonnen-Leuchtkräften, Farbe] */
+const HRD_STERNE=(()=>{let z=11;const r=()=>(z=(z*16807)%2147483647)/2147483647;const col=T=>T>20000?'#7d9bff':T>10000?'#a9bcff':T>7500?'#dfe6ff':T>6000?'#fff3cf':T>5000?'#ffd447':T>3800?'#ff9b38':'#e5512d';
+  const o=[],add=(lt,ll)=>{const T=10**lt;o.push([Math.round(T),+(10**ll).toPrecision(3),col(T)])},lo=Math.log10;
+  for(let i=0;i<95;i++){const lt=lo(3000)+r()*(lo(35000)-lo(3000));add(lt,7*(lt-lo(5800))+(r()-.5)*.6)}            /* Hauptreihe */
+  for(let i=0;i<26;i++)add(lo(3500)+r()*(lo(5200)-lo(3500)),1.4+r()*1.7);                                          /* Rote Riesen */
+  for(let i=0;i<12;i++)add(lo(3500)+r()*(lo(30000)-lo(3500)),4.1+r()*1.5);                                         /* Überriesen */
+  for(let i=0;i<16;i++){const lt=lo(7000)+r()*(lo(30000)-lo(7000));add(lt,-3.6+3*(lt-lo(7000))+(r()-.5)*.5)}       /* Weiße Zwerge */
+  return o})();
+const HRD_G=(m)=>({x:'T in K',y:'L in L☉',xmin:2500,xmax:40000,ymin:1e-4,ymax:1e6,xlog:true,xrev:true,ylog:true,xticks:[40000,20000,10000,5000,2500],xlab:['40 000','20 000','10 000','5000','2500'],kurven:[{p:HRD_STERNE,nur:true,r:3.2}],...(m?{marken:m}:{})});
 const BANK=[
 /* ===== M1 ===== */
 {id:'m-t-zusammen',stufe:'basis',typ:'luecke',m:1,th:'Termrechnen',ti:'Terme zusammenfassen',text:'3a + 5b − a + 2b = {{2a + 7b|4a + 7b|2a + 3b}}. 2 · (x + 3) = {{2x + 6|2x + 3|x + 6}}. 4x − (x − 5) = {{3x + 5|3x − 5|5x − 5}}.',hint:'Nur gleichartige Terme zusammenfassen. Ein Minus vor der Klammer dreht alle Vorzeichen in der Klammer um.',lsg:'3a − a = 2a, 5b + 2b = 7b. Die 2 wird mit beiden Summanden multipliziert. −(x − 5) = −x + 5.'},
@@ -713,7 +753,7 @@ function inst(t,seed,fixed){
   if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
   if(t.typ==='zuord')return{vals,zorder:shuffle([...zuordR(t).keys()],rng)};
   if(t.typ==='teile')return{vals,parts:t.teile.map((x,j)=>inst(x,seed+'#'+j,vals))};
-  if(isOffen(t)||t.typ==='tabelle')return{vals};
+  if(isOffen(t)||t.typ==='tabelle'||t.typ==='klick')return{vals};
   if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
 }
@@ -754,6 +794,8 @@ function errLabel(t,code){
   if(code[0]==='f'&&t?.err?.[+code.slice(1)])return t.err[+code.slice(1)][1].replace(/\{=[^}]+\}|\{\w+\}/g,'…');
   if(code[0]==='r'){const r=RATIOS.find(x=>x[0].toPrecision(3)===code.slice(1));if(r)return r[1]}
   if(code.startsWith('mc')&&t?.opts)return 'gewählt: '+code.slice(2).split('+').map(i=>'„'+t.opts[+i]+'“').join(', ');
+  if(code==='kx')return 'Falsche Stelle im Diagramm';
+  if(/^kf\d+$/.test(code)&&t?.fehl){const f=t.fehl[+code.slice(2)];if(f)return 'Falsche Stelle: '+f.msg.replace(/\{=[^}]+\}|\{\w+\}/g,'…')}
   if(code.startsWith('tb')&&t?.tab){const c=tbCells(t)[+code.slice(2)];if(c)return 'Tabelle: '+tbLabel(t,c[0],c[1])+' falsch'}
   if(code.startsWith('lk')&&t?.typ==='luecke'){prep(t);const [gi,oi]=code.slice(2).split('-').map(Number);const g=t._lk.gaps[gi];if(g)return `Lücke ${gi+1}: „${g[oi]}“ statt „${g[0]}“`}
   return code;
@@ -878,6 +920,7 @@ function taskBody(t,I,key,locked,fb,showL){
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='klick')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
@@ -893,6 +936,7 @@ function lsgIn(t,I){
   if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tpl(t.lsg,I.vals,{})}</div>`:''}`;
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
   if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tpl(t.lsg||'',I.vals,{}))}`;
@@ -913,6 +957,7 @@ function varsToText(v){return Object.entries(v||{}).map(([n,x])=>x&&x.w?`${n}: $
 function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const lm=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+(?:\s*;\s*-?[\d.,]+)+)\s*;?$/);if(lm){if(RESERVED.has(lm[1]))throw new Error('„'+lm[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');o[lm[1]]={w:lm[2].split(';').map(x=>parseFloat(x.trim().replace(',','.')))};continue}const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
 function taskEditor(){
   const t=st.editT;
+  if(t.typ==='klick')return`<h2>Klick ins Diagramm</h2><div class="card"><p>Klick-Aufgaben lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Tests verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='tabelle')return`<h2>Tabellen-Aufgabe</h2><div class="card"><p>Aufgaben zum Ausfüllen einer Tabelle lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='teile')return`<h2>Mehrteilige Aufgabe</h2><div class="card"><p>Mehrteilige Aufgaben (Typ 2) lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   return`<h2>${t.neu?'Eigene Aufgabe':'Aufgabe bearbeiten'}</h2><div class="two"><div class="card">
@@ -1124,6 +1169,7 @@ function mcCheck(t,key,I,tol){
     const wrong=ch.filter(v=>+v>=n);const ans=ch.slice().sort().join(',');if(!wrong.length)return{ok:true,ans};
     const fbs=wrong.map(v=>t.fb?.[+v]).filter(Boolean);
     return{ok:false,ans,code:'mc'+wrong.join('+'),msg:`${n-wrong.length} von ${n} Kreuzen ${n-wrong.length===1?'stimmt':'stimmen'}.`+(fbs.length?' '+fbs.join(' '):'')}}
+  if(t.typ==='klick')return klickCheck(t,key,I);
   if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
@@ -1845,6 +1891,7 @@ function paperQ(t,I){
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
+  if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';
   if(isOffen(t))return h+'<div class="lines"></div><div class="lines"></div>';
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${I.zorder.map((o,j)=>G8[j]+': '+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
@@ -1856,6 +1903,7 @@ function paperL(t,I){
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
   if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
   return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}`;
@@ -1868,6 +1916,7 @@ function docxQ(t,I,img,ind){
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':pT(tplRaw(c,I.vals,{})))),{ind});
   if(isOffen(t)){for(let k=0;k<(ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
+  else if(t.typ==='klick')b+=wp('Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<(ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
@@ -1876,13 +1925,14 @@ function docxSol(t,I){
   if(t.typ==='teile')return['siehe Teilaufgaben',t.teile.map((x,j)=>{const [h,d]=docxSol(x,I.parts[j]);return L8[j]+') '+h+(d?' – '+d:'')}).join('\n')];
   if(isOffen(t))return['Erwartungshorizont',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='luecke')return[lkFilled(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
+  if(t.typ==='klick')return[t.zt?tplRaw(t.zt,I.vals,{}):'siehe Diagramm',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
   return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value}
-const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
 function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
