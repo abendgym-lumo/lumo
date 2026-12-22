@@ -169,7 +169,8 @@ Am Ende weißt du zum Beispiel sofort, wie schnell ein fallender Stein nach 2 Se
 
 g_tan_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
-  'sekante':{'modus':'tangente','b':3,'von':0,'bis':5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Momentane Geschwindigkeit'},
+  'sekante':{'modus':'tangente','b':3,'von':0,'bis':5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Momentane Geschwindigkeit',
+    'weiter':'Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, käme es entlang der Tangente in jeder Sekunde {m} m weiter.'},
   'unter':'Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck mit Δt (nach rechts) und Δs (nach oben). Zieh P entlang der Kurve.'}
 T('Die Ableitungsfunktion',"""**Frage: Wie schnell ist das Auto 1, 2, 3, 4 und 5 Sekunden nach dem Start?**
 
@@ -178,6 +179,8 @@ Das Auto fährt wieder an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t
 [[Grafik 1]]
 
 Die Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach rechts und Δs Meter nach oben. Die Geschwindigkeit ist [[Δs | Δt]], zum Beispiel bei t = 2: [[8 m | 2 s]] = 4 m/s.
+
+**Was bedeutet die Tangente?** Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann führe es entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.
 
 **Was fällt dir auf?** Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)
 
@@ -221,7 +224,8 @@ A('Übung 2: Potenzregel',['m6-ar-potenz-luecke','m6-ar-x3-wert','m-d-steigung']
 
 g_stein={'x':'t in s','y':'s in m','xmin':0,'xmax':3.5,'xstep':0.5,'ymin':0,'ymax':60,'ystep':10,
   'kurven':[{'name':'s','f':'5*x^2','bis':3.4}],
-  'sekante':{'modus':'tangente','b':2,'von':0,'bis':2.5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Geschwindigkeit des Steins'},
+  'sekante':{'modus':'tangente','b':2,'von':0,'bis':2.5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Geschwindigkeit des Steins',
+    'weiter':'Würde der Stein ab t = {p} s nicht mehr schneller werden, fiele er entlang der Tangente in jeder Sekunde {m} m weiter.'},
   'unter':'Blau: der Fallweg s(t) = 5 · t². Zieh P und vergleiche mit v(t) = 10t: bei t = 1 sind es 10 m/s, bei t = 2 sind es 20 m/s.'}
 g_konst={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'A','f':'x^2','farbe':'#1f4e9e','strich':''},{'name':'B','f':'x^2+10','bis':5,'farbe':'#c0392b','strich':''},
@@ -296,7 +300,7 @@ ableitungsregeln=schritte
 
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':5,'neu':'Fassung 5: Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':2,'neu':'Fassung 2: Ableitungsfunktion und alle Regeln in farbigen Merkboxen, gut lesbares Steigungsdreieck, in den Übungen rechnen die Studierenden die Steigung selbst und tragen Zwischenschritte ein.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':3,'neu':'Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.','schritte':ableitungsregeln}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)

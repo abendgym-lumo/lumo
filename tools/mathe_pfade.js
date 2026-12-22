@@ -274,8 +274,8 @@
  {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
-  "v": 2,
-  "neu": "Fassung 2: Ableitungsfunktion und alle Regeln in farbigen Merkboxen, gut lesbares Steigungsdreieck, in den Übungen rechnen die Studierenden die Steigung selbst und tragen Zwischenschritte ein.",
+  "v": 3,
+  "neu": "Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
   "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.",
   "schritte": [
@@ -287,7 +287,7 @@
    {
     "typ": "text",
     "titel": "Die Ableitungsfunktion",
-    "text": "**Frage: Wie schnell ist das Auto 1, 2, 3, 4 und 5 Sekunden nach dem Start?**\n\nDas Auto fährt wieder an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t in Sekunden). Die Geschwindigkeit in einem Augenblick ist die Steigung der Tangente. Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.\n\n[[Grafik 1]]\n\nDie Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach rechts und Δs Meter nach oben. Die Geschwindigkeit ist [[Δs | Δt]], zum Beispiel bei t = 2: [[8 m | 2 s]] = 4 m/s.\n\n**Was fällt dir auf?** Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)\n\n> **Ableitungsfunktion:** f′ gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.\n> Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**, f′ heißt kurz die **Ableitung**.\n\nIm nächsten Schritt suchst du mit dem Werkzeug die Formel für v(t). Danach machst du dasselbe für x³.",
+    "text": "**Frage: Wie schnell ist das Auto 1, 2, 3, 4 und 5 Sekunden nach dem Start?**\n\nDas Auto fährt wieder an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t in Sekunden). Die Geschwindigkeit in einem Augenblick ist die Steigung der Tangente. Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.\n\n[[Grafik 1]]\n\nDie Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach rechts und Δs Meter nach oben. Die Geschwindigkeit ist [[Δs | Δt]], zum Beispiel bei t = 2: [[8 m | 2 s]] = 4 m/s.\n\n**Was bedeutet die Tangente?** Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann führe es entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.\n\n**Was fällt dir auf?** Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)\n\n> **Ableitungsfunktion:** f′ gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.\n> Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\nDas Berechnen von f′ heißt **Ableiten** oder **Differenzieren**, f′ heißt kurz die **Ableitung**.\n\nIm nächsten Schritt suchst du mit dem Werkzeug die Formel für v(t). Danach machst du dasselbe für x³.",
     "graphs": [
      {
       "x": "t in s",
@@ -317,7 +317,8 @@
        "ex": "s",
        "ey": "m",
        "er": "m/s",
-       "was": "Momentane Geschwindigkeit"
+       "was": "Momentane Geschwindigkeit",
+       "weiter": "Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, käme es entlang der Tangente in jeder Sekunde {m} m weiter."
       },
       "unter": "Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck mit Δt (nach rechts) und Δs (nach oben). Zieh P entlang der Kurve."
      }
@@ -437,7 +438,8 @@
        "ex": "s",
        "ey": "m",
        "er": "m/s",
-       "was": "Geschwindigkeit des Steins"
+       "was": "Geschwindigkeit des Steins",
+       "weiter": "Würde der Stein ab t = {p} s nicht mehr schneller werden, fiele er entlang der Tangente in jeder Sekunde {m} m weiter."
       },
       "unter": "Blau: der Fallweg s(t) = 5 · t². Zieh P und vergleiche mit v(t) = 10t: bei t = 1 sind es 10 m/s, bei t = 2 sind es 20 m/s."
      },
