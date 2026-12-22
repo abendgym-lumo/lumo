@@ -299,6 +299,9 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':5,'neu':'Fassung 5: Wichtige Ergebniss
   {'id':'v-m6-ableitungsregeln','m':6,'v':2,'neu':'Fassung 2: Ableitungsfunktion und alle Regeln in farbigen Merkboxen, gut lesbares Steigungsdreieck, in den Übungen rechnen die Studierenden die Steigung selbst und tragen Zwischenschritte ein.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.','schritte':ableitungsregeln}]
 import pathlib
+import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
+v += mathe_pfade_m8.PFADE
+pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */\n'+json.dumps(v,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print('ok', len(aenderungsraten), len(ableitungsregeln))

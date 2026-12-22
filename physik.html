@@ -116,7 +116,7 @@ label.inl input{width:auto;min-height:22px}
 .fkbar{display:grid;gap:6px;margin:6px 0 12px}.fkrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.fkrow>span{min-width:52px}
 button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg);border:1px solid var(--line)}button.fk.on{background:var(--acc);color:light-dark(#fff,#0d0f1c);border-color:var(--acc)}
 .paper .pteil{margin:10px 0 0 14px}.paper .ztab td{vertical-align:top;padding:4px 18px 4px 0;font-size:14px}
-.lk{display:inline-block;width:auto;min-width:7em;margin:2px 3px;padding:4px 8px;font-size:inherit;border-radius:8px}
+.lk{display:inline-block;width:auto;min-width:7em;max-width:100%;margin:2px 3px;padding:4px 8px;font-size:inherit;border-radius:8px}
 .lk.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
 .lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
@@ -192,6 +192,18 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 @media(max-width:700px){.beamer{grid-template-columns:minmax(0,1fr)}}
 .diag th{white-space:normal;font-size:13px;min-width:74px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+/* Präsentationsmodus (Beamer): ganzer Bildschirm, große Schrift, ein Schritt = eine Folie */
+.praes{position:fixed;inset:0;z-index:3000;background:var(--bg);color:var(--ink);overflow:auto;display:flex;flex-direction:column;font-size:calc(20px*var(--pz,1))}
+.praes-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 20px;background:var(--pan);border-bottom:1px solid var(--line);font-size:15px}
+.praes-bar b{font-size:16px;margin-right:6px}
+.praes-main{flex:1;width:100%;max-width:1680px;margin:0 auto;padding:18px 40px 28px}
+.praes-main>h3{font-size:1.6em;margin:4px 0 14px}
+.praes .task.rtx,.praes .task{font-size:inherit!important}
+@container (min-width:800px){.praes .rtx .pgraph{width:clamp(420px,46%,860px)}}
+.praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
+.praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
+.praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
+.praes-dots button[aria-current=true]{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f2430;--mut:#5b6275;--pan:#f5f6fa;--pan2:#e7e9f2;--line:#dfe2ec;--acc:#2c3e7a;--band:#1d2b53;--gold:#ffd166}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#fff}
@@ -531,7 +543,10 @@ function parseAnswer(raw){
 const CONST={g:9.81,G:6.674e-11,kC:8.99e9,hP:6.626e-34,eC:1.602e-19,cL:2.998e8,cW:4190,pi:Math.PI};
 const RAD=Math.PI/180;
 const fak=n=>{let r=1;for(let i=2;i<=Math.round(n);i++)r*=i;return r};const nCr=(n,k)=>{n=Math.round(n);k=Math.round(k);if(k<0||k>n)return 0;let r=1;for(let i=1;i<=k;i++)r=r*(n-k+i)/i;return Math.round(r)};
-const FN={fak,nCr,binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
+const erf=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
+const normF=(mu,s,x)=>0.5*(1+erf((x-mu)/(s*Math.SQRT2)));
+const normQ=(mu,s,q)=>{let a=mu-10*s,b=mu+10*s;for(let i=0;i<80;i++){const m=(a+b)/2;normF(mu,s,m)<q?a=m:b=m}return (a+b)/2};
+const FN={fak,nCr,normF,normQ,normD:(mu,s,x)=>Math.exp(-((x-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI)),binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
 const RESERVED=new Set([...Object.keys(CONST),...Object.keys(FN)]);
 const fcache=new Map();
 function ev(expr,vars){
@@ -1136,7 +1151,7 @@ async function loadTeacher(){
 async function loadPublic(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
   st.testIds=tp?.ids||[];
-  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf;
+  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
 }
 
 /* ---------- Rendern ---------- */
@@ -1170,8 +1185,8 @@ function renderTeacher(){
 }
 function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started:sub.length,done:sub.filter(a=>a.pakete[p.id].abgegeben).length}}
 function paketList(){
-  if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="newP">Erstes Paket erstellen</button></div>`;
-  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="newP">Neues Paket</button></div>
+  if(!st.pakete.length)return pkVorlagenHTML()+`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="newP">Erstes Paket erstellen</button></div>`;
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="newP">Neues Paket</button></div>${pkVorlagenHTML()}
   <div class="grid">${st.pakete.map(p=>{const k=klasseById(p.klasse);const s=stats(p);const late=p.frist&&p.frist<today();return`<div class="card${p.versteckt?' aus':''}">
    <div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span>${ausChip(p)}<span>${p.frist?(late?'Frist vorbei: ':'Frist: ')+dateDe(p.frist):'ohne Frist'}</span></div>
    <h3 style="margin-top:10px">${esc(p.titel)}</h3>
@@ -1397,12 +1412,14 @@ async function openStudent(name,klasse,test){
 const H={
   role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
   ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
+  pkVorlage:async v=>{const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.unshift(o);toast('Paket übernommen. Es ist noch ausgeblendet: Frist setzen und einblenden, wenn du es ausgibst.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlageAlle:async()=>{const vs=pkVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+vs.length-i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.unshift(...neu);toast(neu.length+' Pakete übernommen. Sie sind noch ausgeblendet.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
   editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},
   cancelP:()=>{st.editP=null;render()},
   pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
-  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.unshift(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.unshift(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
   ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   ausPf:async v=>{const p=st.pfade.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pfade/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Lernpfad ausgeblendet: Studierende sehen ihn nicht mehr.':'Lernpfad eingeblendet: Studierende sehen ihn wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
@@ -2906,10 +2923,15 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
   ]
  }
 ]/*VORLAGEN*/;
+/* Fertige Übungspakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind zuerst ausgeblendet und ohne Frist. */
+const PK_VORLAGEN=[];
+const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
+const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts,versteckt:true});
+function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Übungspakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind zuerst ausgeblendet und haben keine Frist. Wenn du eines als Hausübung ausgibst: Frist unter „Bearbeiten“ setzen und „Einblenden“.</p></div>`}
 const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
-function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
+function pfVorlagenHTML(){const vs=pfVorlagen();if(!vs.length)return pfVorlagenUpdHTML();const k=klasseById(defKl());return pfVorlagenUpdHTML()+`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Lernpfade für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pfVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')}</span><br><span class="small mut">${v.schritte.length} Schritte: ${v.schritte.map(x=>esc(x.titel||STEPTYP[x.typ])).join(' → ')}</span></div><button class="pri" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Nach dem Übernehmen kannst du den Lernpfad frei anpassen, z. B. einen Video-Link ergänzen.</p></div>`}
 const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).trim():'';
 /* patch17: Animationen in Erklärtexten. Ein Absatz [[Animation name]] setzt eine eingebaute Animation ein:
    kern (Kernbaukasten), zerfallsarten (α, β⁻, β⁺, γ), abschirmung, zerfall (Halbwertszeit), kette (Kettenreaktion), fusion;
@@ -3271,7 +3293,7 @@ function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 function rich(s,graphs){graphs=graphs||[];const used=new Set();
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
-  const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+  const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l);if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t?tab(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
@@ -3291,7 +3313,7 @@ function pfadList(){
   return head+pfVorlagenHTML()+`<div class="grid">${st.pfade.map(pf=>{const k=klasseById(pf.klasse);const subs=pfadSubs(pf);return`<div class="card${pf.versteckt?' aus':''}"><div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span>${ausChip(pf)}<span>${pf.schritte.length} Schritte</span></div>
    <h3 style="margin-top:10px">${esc(pf.titel)}</h3><p class="small mut" style="margin:0 0 10px">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')||'noch leer'}</p>
    <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${subs.length}</b></div><div><span>fertig</span><b>${subs.filter(a=>pfDone(pf,a.pfade[pf.id])).length}</b></div></div>
-   <div class="row"><button data-act="editPf" data-v="${esc(pf.id)}">Bearbeiten</button><button data-act="testPf" data-v="${esc(pf.id)}">Testen</button>${ausBtn(pf,'Pf')}${subs.length?`<button data-act="fortPf" data-v="${esc(pf.id)}">${st.fortPf===pf.id?'Fortschritt ausblenden':'Fortschritt'}</button>`:''}${delBtn(pf.id,'Pf')}</div>
+   <div class="row"><button data-act="editPf" data-v="${esc(pf.id)}">Bearbeiten</button><button data-act="testPf" data-v="${esc(pf.id)}">Testen</button><button data-act="praesPf" data-v="${esc(pf.id)}" title="Am Beamer zeigen: ganzer Bildschirm, große Schrift, weiter mit den Pfeiltasten">Präsentieren</button>${ausBtn(pf,'Pf')}${subs.length?`<button data-act="fortPf" data-v="${esc(pf.id)}">${st.fortPf===pf.id?'Fortschritt ausblenden':'Fortschritt'}</button>`:''}${delBtn(pf.id,'Pf')}</div>
    ${st.fortPf===pf.id?`<div class="scroll" style="margin-top:12px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s,i)=>`<th title="${esc(s.titel)}">${i+1}</th>`).join('')}</tr></thead><tbody>${subs.map(a=>`<tr><td>${esc(a.name||'ohne Namen')}</td>${pf.schritte.map((_,i)=>a.pfade[pf.id].done?.[i]?'<td class="c ok1">✓</td>':'<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`}).join('')}</div>`;
 }
 function pfadEditor(){
@@ -3319,18 +3341,22 @@ function renderPfad(){
   const rec=pfRec(pf.id);const n=pf.schritte.length;const dn=pf.schritte.filter((_,i)=>rec.done[i]).length;
   if(!n)return`<button class="link" data-act="closePf">← Übersicht</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
   const i=Math.min(st.curS,n-1),s=pf.schritte[i];
-  let main=`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
-  if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
-  if(s.typ==='text'){main+=`<div class="task rtx" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
+  let main=st.praes?`<h3>${esc(s.titel||STEPTYP[s.typ])}</h3>`:`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
+  if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(st.praes?'':rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
+  if(s.typ==='text'){main+=`<div class="task rtx" style="font-size:17px">${rich(s.text,s.graphs)}</div>`+(st.praes?'':rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Verstanden</button>`)}
   if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
-    main+=`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
-      return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&r.v?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
+    main+=(st.praes?'':`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`)+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
+      return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&(r.v||st.praes)?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
       ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${rT(esc(t.hint))}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
-    if(ts.length&&rec.done[i])main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
+    if(ts.length&&rec.done[i]&&!st.praes)main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
+  if(st.praes)return praesHTML(pf,i,n,main);
   main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
   return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closePf">← Übersicht</button><h2 style="margin:0">${esc(pf.titel)}</h2><span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>
   <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
 }
+function praesHTML(pf,i,n,main){
+  return`<div class="praes" role="region" aria-label="Präsentation: ${esc(pf.titel)}" style="--pz:${st.praesZ||1}"><div class="praes-bar"><b>${esc(pf.titel)}</b><span class="chip">Folie ${i+1} von ${n}</span><span class="sp"></span><button data-act="praesZ" data-v="-1" aria-label="Schrift kleiner">A−</button><button data-act="praesZ" data-v="1" aria-label="Schrift größer">A+</button><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>‹ Zurück</button><button class="pri" data-act="pfGo" data-v="${i+1}" ${i<n-1?'':'disabled'}>Weiter ›</button><button data-act="praesEnd">Beenden</button></div>
+  <div class="praes-main">${main}</div><nav class="praes-dots" aria-label="Folien">${pf.schritte.map((x,k)=>`<button data-act="pfGo" data-v="${k}" aria-current="${k===i}" title="${esc(x.titel||STEPTYP[x.typ])}">${k+1}</button>`).join('')}</nav></div>`}
 function pfadCards(){
   const pfs=st.pfade.filter(p=>p.klasse===st.stud.klasse&&sichtbar(p));if(!pfs.length)return'';
   return`<h3 style="margin:6px 0 12px">Lernpfade</h3><div class="grid" style="margin-bottom:28px">${pfs.map(pf=>{const r=st.sdoc.pfade?.[pf.id];const n=pf.schritte.length||1;const d=pf.schritte.filter((_,i)=>r?.done?.[i]).length;return`<div class="card"><p class="small mut" style="margin:0">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')}</p><h3 style="margin-top:6px">${esc(pf.titel)}</h3>${pf.beschr?`<p class="small" style="margin:0 0 6px">${esc(pf.beschr)}</p>`:''}<div class="bar" style="margin:10px 0"><i style="width:${100*d/n}%"></i></div><p class="small" style="margin:0 0 12px">${d} von ${pf.schritte.length} Schritten</p><button class="pri" data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div><h3 style="margin:0 0 12px">Aufgabenpakete</h3>`;
@@ -3484,6 +3510,7 @@ async function testDocx(x){
 Object.assign(H,{
   fk:(v,el)=>{syncP();syncTest();const k=el.dataset.k,a=fkA(st.fk[k]);st.fk={...st.fk,[k]:v===''?[]:a.includes(v)?a.filter(x=>x!==v):[...a,v]};render()},
   delAsk:v=>{st.delAsk=v;render()},
+  pfVorlageAlle:async()=>{const vs=pfVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>{const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;delete o.neu;return Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:now+vs.length-i})});try{for(const o of neu)await dset('pfade/'+o.id,o);st.pfade.unshift(...neu);st.ltab='pfade';toast(neu.length+' Lernpfade übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pfVorlageUpd:async v=>{const p=st.pfade.find(x=>x.id===v);const t=p&&PF_VORLAGEN.find(x=>x.id===p.vorlage);if(!t)return;const n=JSON.parse(JSON.stringify(t));const o={...p,titel:n.titel,beschr:n.beschr||'',schritte:n.schritte,vorlageV:t.v||1};try{await dset('pfade/'+o.id,o);Object.assign(p,o);toast('Lernpfad aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pfVorlage:async v=>{const t=PF_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:Date.now()});try{await dset('pfade/'+o.id,o);st.pfade.unshift(o);st.ltab='pfade';toast('Lernpfad übernommen. Du kannst ihn jetzt anpassen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newPf:()=>{st.editPf={id:'pf'+uid(),neu:true,titel:'',klasse:defKl(),beschr:'',schritte:[{typ:'video',titel:'',url:'',text:''},{typ:'text',titel:'',text:''},{typ:'aufgaben',titel:'Übung',aufgaben:[]}]};render()},
@@ -3500,10 +3527,13 @@ Object.assign(H,{
     try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
+  praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;st.pfFb={};st.praes=true;render()},
+  praesZ:v=>{st.praesZ=Math.min(2,Math.max(0.7,Math.round(((st.praesZ||1)+0.1*(+v))*10)/10));render()},
+  praesEnd:async()=>{st.praes=false;st.praesFs=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});await H.backTeacher()},
   testPf:async v=>{const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
   openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
   closePf:()=>{st.curPf=null;render()},
-  pfGo:v=>{st.curS=+v;st.pfFb={};render();window.scrollTo({top:0,behavior:'smooth'})},
+  pfGo:v=>{st.curS=+v;st.pfFb={};render();window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.praes')?.scrollTo(0,0)},
   pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
   pfHint:v=>{st.pfHint[v]=1;render()},
   pfShowL:v=>{st.pfShow[v]=1;render()},
@@ -3612,7 +3642,8 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.p
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
-  const li=(t,s,act,v,test,was,aus,kind)=>`<li${aus?' class="aus"':''}><span><b>${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
+  const li=(t,s,act,v,test,was,aus,kind,pr)=>`<li${aus?' class="aus"':''}><span><b>${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
+  const vorl=(vs,was,act,alle)=>vs.length>3?`<div class="row" style="margin-top:10px"><span class="small" style="flex:1"><b>${vs.length} fertige ${was}</b> für diesen Kurs</span><button class="link" data-act="${alle}">Ansehen</button></div>`:vs.map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="${act}" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('');
   return`<div class="two"><div class="card"><h2 class="lzh">Schnellaktionen</h2><div class="qa">
    <button data-act="qa" data-v="pakete"><b>Aufgabenpaket erstellen</b><span>Aufgaben aus der Bank zusammenstellen, z. B. als Hausübung.</span></button>
    <button data-act="qa" data-v="pfade"><b>Lernpfad erstellen</b><span>Video, Erklärung und Übung, Schritt für Schritt.</span></button>
@@ -3621,10 +3652,10 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <button data-act="role" data-v="schueler"><b>Als Studierende:r ansehen</b><span>So sieht der Kurs für Studierende aus (Testmodus).</span></button>
   </div></div>
   <div style="display:grid;gap:14px"><div class="card"><div class="row"><h2 class="lzh" style="margin:0">Studierende</h2><span class="sp"></span><a href="./#kurs=${esc(k.id)}" class="small">Verwalten →</a></div><p class="kpi">${n}</p><p class="small mut" style="margin:0">${n===1?'Person ist':'Personen sind'} im Kurs.</p></div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${pfVorlagen().map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="pfVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${vorl(pkVorlagen(),'Übungspakete','pkVorlage','oPkV')}</div>
+   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${vorl(pfVorlagen(),'Lernpfade','pfVorlage','oPfUpd')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
    <div class="card"><h2 class="lzh">Tests</h2>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id,'','Test')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Tests.</p>'}</div></div></div>`}
-Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
+Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oPkV:()=>{st.ltab='pakete';st.editP=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */
 const MODS=Object.keys(THEMEN).map(Number).filter(m=>THEMEN[m].length);const ALLTH=[...new Set([...MODS.flatMap(m=>THEMEN[m]),...(typeof TH_EXTRA!=='undefined'?Object.values(TH_EXTRA).flat():[])])];
@@ -3832,6 +3863,9 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=thOf(o.m,tSek(o))[0]||'';st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen',zuord:'zuord'})[$('#tTyp').value];st.editT=o}render()}
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
+document.addEventListener('keydown',e=>{if(!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();if(st.curS<n-1)H.pfGo(st.curS+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();if(st.curS>0)H.pfGo(st.curS-1)}else if(e.key==='+')H.praesZ(1);else if(e.key==='-')H.praesZ(-1)});
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.praes&&st.praesFs)H.praesEnd()});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
 // Simulation auf Aufgabenwerte setzen
 function presetSim(){if(st.role!=='schueler'||!st.curP)return;const t=curTask();if(!t?.sim)return;const p=st.pakete.find(x=>x.id===st.curP);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);for(const k of ['v','a','h'])st.sim[k]=+ev(t.sim[k],I.vals)}
@@ -3940,7 +3974,7 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
     var h = app && (app.querySelector('.card h3') || app.querySelector('h2') || app.querySelector('h3'));
     return h;
   }
-  var WECHSEL = /^(goT|pfGo|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
+  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
   function nachZeichnen() {
     if (!letzt || Date.now() - letztT > 4000) return;
     var a = document.activeElement, verloren = !a || a === document.body || !a.isConnected;

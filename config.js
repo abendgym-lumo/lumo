@@ -95,7 +95,7 @@ window.LUMO_CONFIG = {
         "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"],
         "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"],
         "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"],
-        "8": []
+        "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]   // Matura-Wiederholung nach dem Grundkompetenzkatalog (wie in Johannes' OneNote M8)
       },
       klassen: {
         sek1: {

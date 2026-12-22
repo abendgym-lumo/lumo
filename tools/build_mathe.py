@@ -33,6 +33,9 @@ bank = pathlib.Path("tools/mathe_bank.js").read_text(encoding="utf-8").strip()
 for datei, vor in [("tools/mathe_m6.js", "/* ===== M7 ===== */")]:
     i = bank.index(vor)
     bank = bank[:i] + pathlib.Path(datei).read_text(encoding="utf-8").strip() + "\n" + bank[i:]
+# Matura-Wiederholung M8 (eigene Datei) ans Ende der Bank
+_m8 = pathlib.Path("tools/mathe_m8.js").read_text(encoding="utf-8").strip()
+bank = bank[:bank.rindex("\n];")] + ",\n" + _m8.rstrip(",") + "\n];"
 out = out[:a] + bank + out[b:]
 
 # Eigener Speicherbereich, damit sich Physik- und Mathe-Daten nicht mischen
@@ -74,6 +77,9 @@ rep("Vorschau des Testblatts.", "Vorschau der Schularbeit.")
 _v = pathlib.Path("tools/mathe_pfade.js").read_text(encoding="utf-8").strip()
 out, _n = re.subn(r"const PF_VORLAGEN=/\*VORLAGEN\*/.*?/\*VORLAGEN\*/;", lambda m: "const PF_VORLAGEN=" + _v + ";", out, count=1, flags=re.S)
 if _n != 1: sys.exit("PF_VORLAGEN nicht gefunden")
+# Fertige Übungspakete (Hausübungen zu den Lernpfaden), erzeugt von tools/mathe_pfade_gen.py
+_pk = pathlib.Path("tools/mathe_pakete.js").read_text(encoding="utf-8").strip()
+rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=" + _pk + ";")
 rep("Sie erscheinen nur im Testgenerator.", "Sie erscheinen nur bei den Schularbeiten.")
 
 pathlib.Path("mathe.html").write_text(out, encoding="utf-8")
