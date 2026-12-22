@@ -13,8 +13,8 @@ Fassung 2 (22.12.2026, nach Rückmeldung von Johannes):
 Textformat wie in mathe_pfade_gen.py: **fett**, [[Zähler | Nenner]], Zeilen mit | = Tabelle, > = Merkbox, [[Grafik N]], [[Bild name]].
 """
 
-NEU = ('Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. '
-       'Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.')
+NEU = ('Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. '
+       'Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.')
 PFADE = []
 PAKETE = []
 _s = []
@@ -29,7 +29,7 @@ def A(titel, ids, praes=True):
     _s.append({'typ': 'aufgaben', 'titel': titel, 'aufgaben': ids, **({} if praes else {'praes': False})})
 
 
-def PFAD(kurz, titel, beschr, hue, v=2, neu=NEU):
+def PFAD(kurz, titel, beschr, hue, v=3, neu=NEU):
     """Schließt den Lernpfad ab und legt das Übungspaket (Hausübung) dazu an."""
     global _s
     PFADE.append({'id': 'v-m8-' + kurz, 'm': 8, 'v': v, **({'neu': neu} if neu else {}), 'titel': titel, 'beschr': beschr, 'schritte': _s})
@@ -39,6 +39,7 @@ def PFAD(kurz, titel, beschr, hue, v=2, neu=NEU):
 
 
 MT = 'Matura-Training'
+TK = 'Trainingsaufgabe mit Kontext'
 KC = 'Kurz-Check'
 
 # ---------------------------------------------------------------- 1 Zahlen, Terme und Formeln
@@ -60,22 +61,36 @@ T('Term, Gleichung, Äquivalenz', """2x = 6 und x² = 9: Beide Gleichungen haben
 
 [[Klick]]
 
-Nein. x² = 9 hat noch eine zweite Lösung: −3, denn (−3)² = 9. **Äquivalent** heißt: Die Gleichungen haben genau dieselben Lösungen.
+~ 2x = 6 | : 2
+~ x = 3
+~ L = {3}
+~~
+~ x² = 9 | ±√
+~ x = ±3
+~ L = {−3; 3}
+
+[[Klick]]
+
+Nein. Die Lösungsmengen sind verschieden: x² = 9 hat noch die Lösung −3, denn (−3)² = 9. Beim Wurzelziehen darf das ± nicht fehlen.
+**Äquivalent** heißt: Die Gleichungen haben genau dieselbe Lösungsmenge.
 
 [[Klick]]
 
 | Begriff | kurzes Beispiel |
 | Term | 2x + 5 (kein Gleichheitszeichen) |
 | Gleichung | 2x + 5 = 11 |
-| Lösung | 3, denn 2 · 3 + 5 = 11 |
+| Lösungsmenge | L = {3}, denn 2 · 3 + 5 = 11 |
 | Formel | A = a · b (Fläche eines Rechtecks) |
-| äquivalent | 2x + 5 = 11 und 2x = 6: beide nur mit der Lösung 3 |
+| äquivalent | 2x + 5 = 11 und 2x = 6: beide mit L = {3} |
 
-**Äquivalenzumformungen** ändern die Lösungen nicht:
+**Äquivalenzumformungen** ändern die Lösungsmenge nicht:
+
+[[Bild waage]]
 
 ~ 2x + 5 = 11 | − 5
 ~ 2x = 6 | : 2
 ~ x = 3
+~} drei äquivalente Gleichungen, alle mit L = {3}
 
 [[Klick]]
 
@@ -128,7 +143,7 @@ Mit V = 1000 cm³ und r = 5 cm: h = [[3 · 1000 | 25 · π]] ≈ 38,2 cm
 > **Formel umformen:** Schritt für Schritt, auf beiden Seiten dasselbe.
 > Was multipliziert ist, wird dividiert, und umgekehrt. Ein Quadrat hebt man mit der Wurzel auf.""")
 
-A(KC, ['m8-ag-zahlen-2aus5', 'm8-ag-begriffe-luecke', 'm8-ag-term-aufstellen'], praes=False)
+A(KC, ['m8-ag-zahlen-einordnen', 'm8-ag-begriffe-luecke', 'm8-ag-term-aufstellen'], praes=False)
 T('Das Wichtigste auf einen Blick', """> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ
 > Rational = Bruch = endliche oder periodische Dezimalzahl. Irrational: √2, π. In ℂ gilt i² = −1.
 > Term 2x + 5, Gleichung 2x + 5 = 11, Formel A = a · b
@@ -137,12 +152,11 @@ T('Das Wichtigste auf einen Blick', """> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ
 
 **Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?""")
 
+A(TK, ['m8-ag-kontext-woerter'])
 A(MT, ['m8-ag-zahlen-aussagen', 'm8-ag-aequiv-gl', 'm8-ag-formel-wurzel', 'm8-ag-term-prozent', 'm8-ag-term-verein'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.',
-     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'],
-     neu='Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Bild der Zahlenmengen, Begriffe an kurzen Beispielen, '
-         'eigene Folie „Formeln umformen“ mit Umformungen untereinander. Beim Präsentieren erscheinen Lösungen per Klick.')
+     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'])
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen und Ungleichungen
 g_tarif = {'x': 'Minuten', 'y': 'Kosten in €', 'xmin': 0, 'xmax': 200, 'ymin': 0, 'ymax': 40, 'xstep': 20, 'ystep': 5,
@@ -171,11 +185,20 @@ Ab mehr als 100 Minuten ist Tarif A billiger.
 > **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.
 > **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100""", [g_tarif])
 
+g_faelle = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 5, 'ymin': 0, 'ymax': 16, 'xstep': 1, 'ystep': 2,
+            'kurven': [{'f': '2*x+5', 'von': -1, 'bis': 5, 'farbe': '#c0392b', 'strich': '7 5'},
+                       {'f': '2*x+3', 'von': -1, 'bis': 5, 'farbe': '#1f4e9e', 'strich': ''},
+                       {'f': 'x+5', 'von': -1, 'bis': 5, 'farbe': '#1e8449', 'strich': ''}],
+            'marken': [{'x': 2, 'y': 7, 't': 'x = 2', 'pos': 'ur'}, {'x': 3.0, 'y': 12.4, 't': '2x + 5', 'pos': 'ol', 'punkt': False},
+                       {'x': 4.15, 'y': 10.5, 't': '2x + 3', 'pos': 'r', 'punkt': False}, {'x': 4.15, 'y': 8.1, 't': 'x + 5', 'pos': 'r', 'punkt': False}],
+            'unter': 'Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen.'}
 T('Wie viele Lösungen hat eine lineare Gleichung?', """Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**
 
 [[Klick]]
 
 Keine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.
+
+[[Grafik 1]]
 
 | Gleichung | vereinfacht | Lösungen |
 | 2x + 3 = x + 5 | x = 2 | genau eine |
@@ -185,7 +208,7 @@ Keine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.
 > Eine lineare Gleichung a · x = b hat
 > genau eine Lösung, wenn a ≠ 0,
 > keine Lösung, wenn a = 0 und b ≠ 0,
-> unendlich viele Lösungen, wenn a = 0 und b = 0.""")
+> unendlich viele Lösungen, wenn a = 0 und b = 0.""", [g_faelle])
 
 T('Ungleichungen', """Behauptung: Aus 2 < 5 folgt −2 < −5. **Stimmt das?**
 
@@ -216,6 +239,7 @@ T('Das Wichtigste auf einen Blick', """> | | genau eine Lösung | keine Lösung 
 
 **Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen.""")
 
+A(TK, ['m8-ag-kontext-lampen'])
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
@@ -290,14 +314,16 @@ T('Das Wichtigste auf einen Blick', """> Funktion: jedem x genau ein y (senkrech
 
 **Matura-Tipp:** Bei „Deute k im Kontext“ immer mit Einheit antworten: „Pro Kilometer wird die Fahrt um 2 € teurer.“""")
 
+A(TK, ['m8-fa-kontext-holz'])
 A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.',
-     ['m8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-hue-kerze', 'm-lf-graph', 'm-lf-k'],
-     neu='Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.')
+     ['m8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-hue-kerze', 'm-lf-graph', 'm-lf-k'])
 
 # ---------------------------------------------------------------- 4 Lineare Gleichungssysteme
 T('Gleichungssysteme lösen', """Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**
+
+[[Bild kaffee]]
 
 [[Klick]]
 
@@ -370,12 +396,11 @@ T('Das Wichtigste auf einen Blick', """> Lösen: Einsetzen, Gleichsetzen oder Ad
 
 **Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis.""")
 
+A(TK, ['m8-ag-kontext-alm'])
 A(MT, ['m8-ag-lgs-theater', 'm8-ag-lgs-graph', 'm8-ag-lgs-param', 'm8-ag-lgs-loesung', 'm8-fa-schnitt-deuten'])
 PFAD('lgs', 'Lineare Gleichungssysteme',
      'Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.',
-     ['m8-ag-hue-lgs-kontext', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-fa-hue-schnitt-rechnen'],
-     neu='Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Neues Beispiel mit zwei Kerzen. '
-         'Beim Präsentieren erscheinen Lösungen erst per Klick, Umformungen untereinander.')
+     ['m8-ag-hue-lgs-kontext', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-fa-hue-schnitt-rechnen'])
 
 # ---------------------------------------------------------------- 5 Quadratische Gleichungen und Funktionen
 g_wurf = {'x': 't in s', 'y': 'h in m', 'xmin': 0, 'xmax': 4.5, 'ymin': 0, 'ymax': 25, 'xstep': 0.5, 'ystep': 5,
@@ -446,6 +471,7 @@ T('Das Wichtigste auf einen Blick', """> Produkt-Null-Satz: x · (x − 4) = 0 �
 
 **Matura-Tipp:** Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen. Meist bleibt nur eine Antwort übrig.""")
 
+A(TK, ['m8-fa-kontext-blobbing'])
 A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.',
@@ -467,18 +493,24 @@ Nein, viel mehr: V = a³, also (2a)³ = 8 · a³. Das 8-Fache!
 > z = 2: Parabel, z = 3: kubische Funktion, z = −1: Hyperbel f(x) = [[a | x]], z = [[1 | 2]]: Wurzelfunktion
 > Wird x mit c multipliziert, wird f(x) mit cᶻ multipliziert: doppelte Kante, 2³ = 8-faches Volumen.""")
 
+g_hyp = {'x': 'Personen x', 'y': 'Stunden t(x)', 'xmin': 0, 'xmax': 7, 'ymin': 0, 'ymax': 14, 'xstep': 1, 'ystep': 2,
+         'kurven': [{'name': 't', 'f': '12/x', 'von': 0.86, 'bis': 7}],
+         'marken': [{'x': 1, 'y': 12, 't': '(1 | 12)', 'pos': 'r'}, {'x': 2, 'y': 6, 't': '(2 | 6)', 'pos': 'ur'}, {'x': 3, 'y': 4, 't': '(3 | 4)', 'pos': 'ur'}, {'x': 6, 'y': 2, 't': '(6 | 2)', 'pos': 'ol'}],
+         'unter': 't(x) = [[12 | x]]: Die Punkte liegen auf einer Hyperbel. x · t(x) ist immer 12.'}
 T('Indirekte Proportionalität', """Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?
 
 [[Klick]]
 
 Dreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.
 
+[[Grafik 1]]
+
 | Personen x | 1 | 2 | 3 | 4 | 6 |
 | Stunden t(x) | 12 | 6 | 4 | 3 | 2 |
 
 > **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹
 > x · f(x) = a ist immer gleich (hier 12).
-> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel.""")
+> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel.""", [g_hyp])
 
 g_poly = {'x': 'x', 'y': 'f(x)', 'xmin': -3, 'xmax': 3, 'ymin': -4, 'ymax': 4, 'xstep': 1, 'ystep': 1,
           'kurven': [{'name': 'f', 'f': '0.5*x^3-2*x', 'von': -2.65, 'bis': 2.65}],
@@ -509,6 +541,7 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.""", [g_pot])
 
+A(TK, ['m8-fa-kontext-bus'])
 A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
@@ -580,12 +613,17 @@ T('Das Wichtigste auf einen Blick', """> f(t) = a · bᵗ: a = Startwert, b = Fa
 
 **Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear.""")
 
+A(TK, ['m8-fa-kontext-iod'])
 A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
      ['m8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm-exp-zins', 'm-exp-graph'])
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
+g_vadd = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 7.02, 'ymin': -0.5, 'ymax': 3.5, 'xstep': 1, 'ystep': 1, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7], 'yticks': [0, 1, 2, 3],
+          'kurven': [{'p': [[0, 0], [4, 1]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[3.687, 1.065], [4, 1], [3.754, 0.795]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[4, 1], [5, 3]], 'farbe': '#c0392b', 'strich': ''}, {'p': [[4.747, 2.805], [5, 3], [4.996, 2.68]], 'farbe': '#c0392b', 'strich': ''}, {'p': [[0, 0], [5, 3]], 'farbe': '#1e8449', 'strich': ''}, {'p': [[4.681, 2.971], [5, 3], [4.825, 2.732]], 'farbe': '#1e8449', 'strich': ''}],
+          'marken': [{'x': 2.2, 'y': 0.55, 't': 'a = (4, 1)', 'pos': 'ur', 'punkt': False}, {'x': 4.55, 'y': 2, 't': 'b = (1, 2)', 'pos': 'r', 'punkt': False}, {'x': 2.2, 'y': 1.45, 't': 'a + b = (5, 3)', 'pos': 'ol', 'punkt': False}],
+          'unter': 'Vektoren addieren heißt Pfeile aneinanderhängen: (4, 1) + (1, 2) = (5, 3).'}
 T('Rechnen mit Vektoren', """Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**
 
 [[Klick]]
@@ -594,10 +632,12 @@ Mengen und Preise als Vektoren:
 M = (20, 30, 10) und P = (12, 1, 8)
 M · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €
 
+[[Grafik 1]]
+
 > **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.
 > **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)
 > **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge
-> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor.""")
+> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor.""", [g_vadd])
 
 g_vek = {'x': 'x', 'y': 'y', 'xmin': -2, 'xmax': 8.35, 'ymin': -1, 'ymax': 4.5, 'xstep': 1, 'ystep': 1, 'xticks': [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7, 8],
          'kurven': [{'p': [[1, 1], [4, 3]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[3.6, 2.97], [4, 3], [3.82, 2.64]], 'farbe': '#1f4e9e', 'strich': ''},
@@ -645,11 +685,11 @@ T('Das Wichtigste auf einen Blick', """> | Rechnung | Ergebnis | Bedeutung |
 
 **Matura-Tipp:** Bei Vektoren im Kontext (Stückzahlen, Preise) immer fragen: Was steht in den Koordinaten? Das Skalarprodukt aus Mengen und Preisen ist der Gesamtpreis.""")
 
+A(TK, ['m8-ag-kontext-billard'])
 A(MT, ['m8-ag-vek-deuten', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-ger-lage', 'm8-ag-ger-punkt'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.',
-     ['m8-ag-hue-vek-zuord', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-ger-normalform', 'm-vek-betrag', 'm-ger-param', 'm-3d-windschief'],
-     neu='Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.')
+     ['m8-ag-hue-vek-zuord', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-ger-normalform', 'm-vek-betrag', 'm-ger-param', 'm-3d-windschief'])
 
 # ---------------------------------------------------------------- 9 Trigonometrie und Sinusfunktion
 T('Winkelfunktionen im rechtwinkeligen Dreieck', """Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. **Wie groß ist der Steigungswinkel?**
@@ -711,6 +751,7 @@ T('Das Wichtigste auf einen Blick', """> sin = [[GK | H]], cos = [[AK | H]], tan
 
 **Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]].""")
 
+A(TK, ['m8-ag-kontext-leiter'])
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
@@ -719,10 +760,10 @@ PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
            'kurven': [{'name': 'P', 'f': '20000*1.15^(x/5)', 'at': 190}, {'p': [[0, 20000], [5, 23000]], 'farbe': '#c0392b', 'strich': '7 5'}, {'p': [[0, 20000], [5, 20000], [5, 23000]], 'farbe': '#1e8449', 'strich': ''}],
-           'marken': [{'x': 0, 'y': 20000, 't': '2020: 20 000', 'pos': 'ur'}, {'x': 5, 'y': 23000, 't': '2025: 23 000', 'pos': 'ol'}, {'x': 2.5, 'y': 20000, 't': 'Δt = 5 Jahre', 'pos': 'u', 'punkt': False}, {'x': 5, 'y': 21500, 't': 'ΔP = 3 000', 'pos': 'r', 'punkt': False}],
-           'unter': 'Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr.'}
-T('Vier Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.
-„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**
+           'marken': [{'x': 0, 'y': 20000, 't': '2020: 20 000', 'pos': 'ur'}, {'x': 5, 'y': 23000, 't': '2025: 23 000', 'pos': 'ol'}, {'x': 2.5, 'y': 20000, 't': 'Δt = 5 Jahre', 'pos': 'u', 'punkt': False}, {'x': 5, 'y': 21500, 't': 'ΔP = 3 000', 'pos': 'r', 'punkt': False}],
+           'unter': 'Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr.'}
+T('Vier Änderungsmaße', """2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.
+„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**
 
 [[Klick]]
 
@@ -731,9 +772,9 @@ Alle drei. Sie verwenden verschiedene Änderungsmaße:
 [[Grafik 1]]
 
 > | Änderungsmaß | Formel | Beispiel |
-> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |
-> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |
-> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |
+> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |
+> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |
+> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |
 > | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |""", [g_stadt])
 
 g_sek = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'ymin': -1, 'ymax': 7, 'xstep': 1, 'ystep': 1,
@@ -753,6 +794,9 @@ T('Sekante und Tangente', """[[Grafik 1]]
 
 10 Sekunden nach dem Start fährt er momentan mit einer Geschwindigkeit von 6 m/s.""", [g_sek])
 
+g_abl = {'x': 'x', 'y': 'y', 'xmin': -2, 'xmax': 2, 'ymin': -6, 'ymax': 16, 'xstep': 0.5, 'ystep': 2,
+         'kurven': [{'name': 'f', 'f': '2*x^3-5*x+7', 'von': -2, 'bis': 2}, {'name': 'f′', 'f': '6*x^2-5', 'von': -1.85, 'bis': 1.85, 'farbe': '#c0392b', 'strich': '7 5'}],
+         'unter': 'f(x) = 2x³ − 5x + 7 (blau) und f′(x) = 6x² − 5 (rot): Wo f′ negativ ist, fällt f. Wo f′ = 0 ist, hat f einen Hoch- oder Tiefpunkt.'}
 T('Ableitungsregeln', """Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.
 
 > | Funktion | Ableitung |
@@ -769,7 +813,9 @@ T('Ableitungsregeln', """Alle Regeln stehen in der Formelsammlung. Üben musst d
 
 [[Klick]]
 
-f′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.""")
+f′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.
+
+[[Grafik 1]]""", [g_abl])
 
 A(KC, ['m6-ae-luecke', 'm6-d-mittlere', 'm8-an-abl-2aus5'], praes=False)
 T('Das Wichtigste auf einen Blick', """> absolute Änderung f(b) − f(a), relative Änderung [[f(b) − f(a) | f(a)]]
@@ -779,6 +825,7 @@ T('Das Wichtigste auf einen Blick', """> absolute Änderung f(b) − f(a), relat
 
 **Matura-Tipp:** Bei „Deute im Kontext“ immer mit Einheit antworten: „f′(3) = 600 heißt: Im Jahr 3 wächst die Stadt momentan um 600 Personen pro Jahr.“""")
 
+A(TK, ['m8-an-kontext-foerderband'])
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
@@ -819,6 +866,10 @@ T('f und f′ im Vergleich', """[[Grafik 1]]
 
 Bei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f.""", [g_kd])
 
+g_hoch = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 3.5, 'ymin': 0, 'ymax': 6, 'xstep': 0.5, 'ystep': 1,
+          'kurven': [{'name': 'f', 'f': '-0.5*x^3+1.5*x^2+3', 'von': -1, 'bis': 3.45}, {'p': [[1.2, 5], [2.8, 5]], 'farbe': '#c0392b', 'strich': '7 5'}],
+          'marken': [{'x': 2, 'y': 5, 't': 'H(2 | 5)', 'pos': 'ol'}, {'x': 0, 'y': 3, 't': 'f(0) = 3', 'pos': 'ur'}, {'x': 1, 'y': 4, 't': 'W', 'pos': 'ul'}],
+          'unter': 'Hochpunkt H(2 | 5): Der Punkt liegt auf dem Graphen, also f(2) = 5, und die Tangente ist waagrecht (rot), also f′(2) = 0. Im Wendepunkt W gilt f″(1) = 0.'}
 T('Eigenschaften in Gleichungen übersetzen', """f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:
 
 | Angabe im Text | Gleichung |
@@ -835,7 +886,9 @@ T('Eigenschaften in Gleichungen übersetzen', """f(x) = ax³ + bx² + cx + d hat
 
 [[Klick]]
 
-Zwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum).""")
+Zwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum).
+
+[[Grafik 1]]""", [g_hoch])
 
 A(KC, ['m6-d-hochpunkt', 'm6-d-kruemmung', 'm8-an-mono-luecke'], praes=False)
 T('Das Wichtigste auf einen Blick', """> | | > 0 | = 0 mit Vorzeichenwechsel | < 0 |
@@ -845,6 +898,7 @@ T('Das Wichtigste auf einen Blick', """> | | > 0 | = 0 mit Vorzeichenwechsel | <
 
 **Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut.""")
 
+A(TK, ['m8-an-kontext-rutsche'])
 A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
@@ -871,6 +925,9 @@ Und wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die
 > **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall
 > ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie""", [g_vt])
 
+g_stamm = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 3.5, 'ymin': 0, 'ymax': 12, 'xstep': 0.5, 'ystep': 2,
+           'kurven': [{'name': 'f', 'f': 'x^2', 'von': 0, 'bis': 3.45, 'fuell': {'von': 0, 'bis': 3, 'farbe': '#1e8449', 'deck': 0.3}}],
+           'unter': '∫₀³ x² dx = F(3) − F(0) = 9: So groß ist die grüne Fläche unter f(x) = x².'}
 T('Stammfunktion und Hauptsatz', """Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**
 
 [[Klick]]
@@ -890,7 +947,9 @@ x³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.
 
 [[Klick]]
 
-F(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9""")
+F(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9
+
+[[Grafik 1]]""", [g_stamm])
 
 g_fl = {'x': 'x', 'y': 'f(x)', 'xmin': -0.5, 'xmax': 2.5, 'ymin': -1.5, 'ymax': 3.5, 'xstep': 0.5, 'ystep': 0.5,
         'kurven': [{'name': 'f', 'f': 'x^2-1', 'von': -0.3, 'bis': 2.12, 'fuell': [{'von': 0, 'bis': 1, 'farbe': '#c0392b', 'deck': 0.3}, {'von': 1, 'bis': 2, 'farbe': '#1e8449', 'deck': 0.3}]}, {'p': [[2, 0], [2, 3]], 'farbe': '#888', 'strich': '3 4'}],
@@ -922,6 +981,7 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Einheiten helfen beim Deuten: Liter pro Minute mal Minuten ergibt Liter. Das Integral der Rate ist also eine Menge.""", [g_riemann])
 
+A(TK, ['m8-an-kontext-gondel'])
 A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten'])
 PFAD('integral', 'Integral',
      'Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.',
@@ -935,11 +995,11 @@ g_box = {'x': 'Lernzeit in Stunden pro Woche', 'y': '', 'xmin': 0, 'xmax': 12, '
          'marken': [{'x': 2, 'y': 1.3, 't': 'Min', 'pos': 'o', 'punkt': False}, {'x': 4, 'y': 1.5, 't': 'q₁', 'pos': 'o', 'punkt': False}, {'x': 5, 'y': 1.5, 't': 'Median', 'pos': 'o', 'punkt': False},
                     {'x': 7, 'y': 1.5, 't': 'q₃', 'pos': 'o', 'punkt': False}, {'x': 10, 'y': 1.3, 't': 'Max', 'pos': 'o', 'punkt': False}],
          'unter': 'In der Box liegen die mittleren 50 % der Werte. Spannweite 10 − 2 = 8 Stunden.'}
-T('Mittelwert, Median, Boxplot', """5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**
+T('Mittelwert, Median, Boxplot', """5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**
 
 [[Klick]]
 
-Arithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.
+Arithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.
 
 [[Grafik 1]]
 
@@ -986,6 +1046,7 @@ T('Das Wichtigste auf einen Blick', """> Mittel reagiert auf Ausreißer, der Med
 
 **Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?""")
 
+A(TK, ['m8-ws-kontext-heuschnupfen'])
 A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw'])
 PFAD('statistik', 'Statistik, Wahrscheinlichkeit und Binomialverteilung',
      'Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
@@ -1061,6 +1122,7 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Neu ab der Matura 2027. Zeichne bei jeder Aufgabe kurz die Glocke und schraffiere die gesuchte Fläche. Dann siehst du, ob links, rechts oder dazwischen gefragt ist.""", [g_bands])
 
+A(TK, ['m8-ws-kontext-led'])
 A(MT, ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen', 'm8-ws-nv-regeln', 'm8-ws-nv-2aus5', 'm8-ws-nv-technik'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.',

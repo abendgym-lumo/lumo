@@ -567,8 +567,8 @@
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Bild der Zahlenmengen, Begriffe an kurzen Beispielen, eigene Folie „Formeln umformen“ mit Umformungen untereinander. Beim Präsentieren erscheinen Lösungen per Klick.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.",
   "schritte": [
@@ -580,7 +580,7 @@
    {
     "typ": "text",
     "titel": "Term, Gleichung, Äquivalenz",
-    "text": "2x = 6 und x² = 9: Beide Gleichungen haben die Lösung 3. **Sind sie deshalb äquivalent?**\n\n[[Klick]]\n\nNein. x² = 9 hat noch eine zweite Lösung: −3, denn (−3)² = 9. **Äquivalent** heißt: Die Gleichungen haben genau dieselben Lösungen.\n\n[[Klick]]\n\n| Begriff | kurzes Beispiel |\n| Term | 2x + 5 (kein Gleichheitszeichen) |\n| Gleichung | 2x + 5 = 11 |\n| Lösung | 3, denn 2 · 3 + 5 = 11 |\n| Formel | A = a · b (Fläche eines Rechtecks) |\n| äquivalent | 2x + 5 = 11 und 2x = 6: beide nur mit der Lösung 3 |\n\n**Äquivalenzumformungen** ändern die Lösungen nicht:\n\n~ 2x + 5 = 11 | − 5\n~ 2x = 6 | : 2\n~ x = 3\n\n[[Klick]]\n\n> **Keine Äquivalenzumformungen:**\n> Quadrieren: Aus x = 3 wird x² = 9, dazu kommt die Lösung −3.\n> Mit 0 multiplizieren: Aus x = 3 wird 0 = 0, das stimmt für jedes x.\n> Durch x dividieren: Aus x² = 3x wird x = 3, die Lösung 0 geht verloren."
+    "text": "2x = 6 und x² = 9: Beide Gleichungen haben die Lösung 3. **Sind sie deshalb äquivalent?**\n\n[[Klick]]\n\n~ 2x = 6 | : 2\n~ x = 3\n~ L = {3}\n~~\n~ x² = 9 | ±√\n~ x = ±3\n~ L = {−3; 3}\n\n[[Klick]]\n\nNein. Die Lösungsmengen sind verschieden: x² = 9 hat noch die Lösung −3, denn (−3)² = 9. Beim Wurzelziehen darf das ± nicht fehlen.\n**Äquivalent** heißt: Die Gleichungen haben genau dieselbe Lösungsmenge.\n\n[[Klick]]\n\n| Begriff | kurzes Beispiel |\n| Term | 2x + 5 (kein Gleichheitszeichen) |\n| Gleichung | 2x + 5 = 11 |\n| Lösungsmenge | L = {3}, denn 2 · 3 + 5 = 11 |\n| Formel | A = a · b (Fläche eines Rechtecks) |\n| äquivalent | 2x + 5 = 11 und 2x = 6: beide mit L = {3} |\n\n**Äquivalenzumformungen** ändern die Lösungsmenge nicht:\n\n[[Bild waage]]\n\n~ 2x + 5 = 11 | − 5\n~ 2x = 6 | : 2\n~ x = 3\n~} drei äquivalente Gleichungen, alle mit L = {3}\n\n[[Klick]]\n\n> **Keine Äquivalenzumformungen:**\n> Quadrieren: Aus x = 3 wird x² = 9, dazu kommt die Lösung −3.\n> Mit 0 multiplizieren: Aus x = 3 wird 0 = 0, das stimmt für jedes x.\n> Durch x dividieren: Aus x² = 3x wird x = 3, die Lösung 0 geht verloren."
    },
    {
     "typ": "text",
@@ -596,7 +596,7 @@
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ag-zahlen-2aus5",
+     "m8-ag-zahlen-einordnen",
      "m8-ag-begriffe-luecke",
      "m8-ag-term-aufstellen"
     ],
@@ -606,6 +606,13 @@
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
     "text": "> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> Rational = Bruch = endliche oder periodische Dezimalzahl. Irrational: √2, π. In ℂ gilt i² = −1.\n> Term 2x + 5, Gleichung 2x + 5 = 11, Formel A = a · b\n> Äquivalent = dieselben Lösungen. Quadrieren, mal 0 und durch x sind keine Äquivalenzumformungen.\n> Formel umformen: auf beiden Seiten dasselbe, Schritt für Schritt untereinander\n\n**Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-woerter"
+    ]
    },
    {
     "typ": "aufgaben",
@@ -623,8 +630,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -667,7 +674,72 @@
    {
     "typ": "text",
     "titel": "Wie viele Lösungen hat eine lineare Gleichung?",
-    "text": "Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0."
+    "text": "Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n[[Grafik 1]]\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1,
+      "xmax": 5,
+      "ymin": 0,
+      "ymax": 16,
+      "xstep": 1,
+      "ystep": 2,
+      "kurven": [
+       {
+        "f": "2*x+5",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       },
+       {
+        "f": "2*x+3",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "f": "x+5",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 7,
+        "t": "x = 2",
+        "pos": "ur"
+       },
+       {
+        "x": 3.0,
+        "y": 12.4,
+        "t": "2x + 5",
+        "pos": "ol",
+        "punkt": false
+       },
+       {
+        "x": 4.15,
+        "y": 10.5,
+        "t": "2x + 3",
+        "pos": "r",
+        "punkt": false
+       },
+       {
+        "x": 4.15,
+        "y": 8.1,
+        "t": "x + 5",
+        "pos": "r",
+        "punkt": false
+       }
+      ],
+      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -691,6 +763,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-lampen"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-gl-mischung",
@@ -705,8 +784,8 @@
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.",
   "schritte": [
@@ -919,6 +998,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-holz"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-eigenschaften",
@@ -933,15 +1019,15 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Neues Beispiel mit zwei Kerzen. Beim Präsentieren erscheinen Lösungen erst per Klick, Umformungen untereinander.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Gleichungssysteme lösen",
-    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
+    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
    },
    {
     "typ": "text",
@@ -1043,6 +1129,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-alm"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-lgs-theater",
@@ -1057,8 +1150,8 @@
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -1206,6 +1299,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-blobbing"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-qg-nullst",
@@ -1220,8 +1320,8 @@
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -1233,7 +1333,54 @@
    {
     "typ": "text",
     "titel": "Indirekte Proportionalität",
-    "text": "Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?\n\n[[Klick]]\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel."
+    "text": "Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?\n\n[[Klick]]\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n[[Grafik 1]]\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel.",
+    "graphs": [
+     {
+      "x": "Personen x",
+      "y": "Stunden t(x)",
+      "xmin": 0,
+      "xmax": 7,
+      "ymin": 0,
+      "ymax": 14,
+      "xstep": 1,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "t",
+        "f": "12/x",
+        "von": 0.86,
+        "bis": 7
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": 12,
+        "t": "(1 | 12)",
+        "pos": "r"
+       },
+       {
+        "x": 2,
+        "y": 6,
+        "t": "(2 | 6)",
+        "pos": "ur"
+       },
+       {
+        "x": 3,
+        "y": 4,
+        "t": "(3 | 4)",
+        "pos": "ur"
+       },
+       {
+        "x": 6,
+        "y": 2,
+        "t": "(6 | 2)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "t(x) = [[12 | x]]: Die Punkte liegen auf einer Hyperbel. x · t(x) ist immer 12."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -1336,6 +1483,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-bus"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-pot-licht",
@@ -1350,8 +1504,8 @@
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
@@ -1480,6 +1634,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-iod"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-exp-param",
@@ -1494,15 +1655,165 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor."
+    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n[[Grafik 1]]\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -0.5,
+      "xmax": 7.02,
+      "ymin": -0.5,
+      "ymax": 3.5,
+      "xstep": 1,
+      "ystep": 1,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "yticks": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kurven": [
+       {
+        "p": [
+         [
+          0,
+          0
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          3.687,
+          1.065
+         ],
+         [
+          4,
+          1
+         ],
+         [
+          3.754,
+          0.795
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4,
+          1
+         ],
+         [
+          5,
+          3
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4.747,
+          2.805
+         ],
+         [
+          5,
+          3
+         ],
+         [
+          4.996,
+          2.68
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          0,
+          0
+         ],
+         [
+          5,
+          3
+         ]
+        ],
+        "farbe": "#1e8449",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4.681,
+          2.971
+         ],
+         [
+          5,
+          3
+         ],
+         [
+          4.825,
+          2.732
+         ]
+        ],
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2.2,
+        "y": 0.55,
+        "t": "a = (4, 1)",
+        "pos": "ur",
+        "punkt": false
+       },
+       {
+        "x": 4.55,
+        "y": 2,
+        "t": "b = (1, 2)",
+        "pos": "r",
+        "punkt": false
+       },
+       {
+        "x": 2.2,
+        "y": 1.45,
+        "t": "a + b = (5, 3)",
+        "pos": "ol",
+        "punkt": false
+       }
+      ],
+      "unter": "Vektoren addieren heißt Pfeile aneinanderhängen: (4, 1) + (1, 2) = (5, 3)."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -1672,6 +1983,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-billard"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-vek-deuten",
@@ -1686,8 +2004,8 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
@@ -1870,6 +2188,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-leiter"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-trig-turm",
@@ -1884,15 +2209,15 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Vier Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -1946,13 +2271,13 @@
        {
         "x": 0,
         "y": 20000,
-        "t": "2020: 20 000",
+        "t": "2020: 20 000",
         "pos": "ur"
        },
        {
         "x": 5,
         "y": 23000,
-        "t": "2025: 23 000",
+        "t": "2025: 23 000",
         "pos": "ol"
        },
        {
@@ -1965,12 +2290,12 @@
        {
         "x": 5,
         "y": 21500,
-        "t": "ΔP = 3 000",
+        "t": "ΔP = 3 000",
         "pos": "r",
         "punkt": false
        }
       ],
-      "unter": "Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr."
+      "unter": "Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr."
      }
     ]
    },
@@ -2032,7 +2357,36 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung."
+    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2,
+      "ymin": -6,
+      "ymax": 16,
+      "xstep": 0.5,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "2*x^3-5*x+7",
+        "von": -2,
+        "bis": 2
+       },
+       {
+        "name": "f′",
+        "f": "6*x^2-5",
+        "von": -1.85,
+        "bis": 1.85,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "unter": "f(x) = 2x³ − 5x + 7 (blau) und f′(x) = 6x² − 5 (rot): Wo f′ negativ ist, fällt f. Wo f′ = 0 ist, hat f einen Hoch- oder Tiefpunkt."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -2051,6 +2405,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-foerderband"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-relativ",
@@ -2065,8 +2426,8 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.",
   "schritte": [
@@ -2188,7 +2549,62 @@
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″.\n\n**Kurz nachgedacht:** „Der Graph hat in H(2 | 5) einen Hochpunkt.“ Wie viele Gleichungen stecken in diesem Satz?\n\n[[Klick]]\n\nZwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum)."
+    "text": "f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″.\n\n**Kurz nachgedacht:** „Der Graph hat in H(2 | 5) einen Hochpunkt.“ Wie viele Gleichungen stecken in diesem Satz?\n\n[[Klick]]\n\nZwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum).\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1,
+      "xmax": 3.5,
+      "ymin": 0,
+      "ymax": 6,
+      "xstep": 0.5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "-0.5*x^3+1.5*x^2+3",
+        "von": -1,
+        "bis": 3.45
+       },
+       {
+        "p": [
+         [
+          1.2,
+          5
+         ],
+         [
+          2.8,
+          5
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 5,
+        "t": "H(2 | 5)",
+        "pos": "ol"
+       },
+       {
+        "x": 0,
+        "y": 3,
+        "t": "f(0) = 3",
+        "pos": "ur"
+       },
+       {
+        "x": 1,
+        "y": 4,
+        "t": "W",
+        "pos": "ul"
+       }
+      ],
+      "unter": "Hochpunkt H(2 | 5): Der Punkt liegt auf dem Graphen, also f(2) = 5, und die Tangente ist waagrecht (rot), also f′(2) = 0. Im Wendepunkt W gilt f″(1) = 0."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -2207,6 +2623,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-rutsche"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-max-2aus5",
@@ -2221,8 +2644,8 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
@@ -2285,7 +2708,34 @@
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9"
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 3.5,
+      "ymin": 0,
+      "ymax": 12,
+      "xstep": 0.5,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^2",
+        "von": 0,
+        "bis": 3.45,
+        "fuell": {
+         "von": 0,
+         "bis": 3,
+         "farbe": "#1e8449",
+         "deck": 0.3
+        }
+       }
+      ],
+      "unter": "∫₀³ x² dx = F(3) − F(0) = 9: So groß ist die grüne Fläche unter f(x) = x²."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -2582,6 +3032,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-gondel"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-stamm-bed",
@@ -2596,15 +3053,15 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
     "graphs": [
      {
       "x": "Lernzeit in Stunden pro Woche",
@@ -2837,6 +3294,13 @@
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ws-kontext-heuschnupfen"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ws-kennzahl",
@@ -2851,8 +3315,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -3081,6 +3545,13 @@
       ],
       "unter": "Dunkel: μ ± σ (68,3 %). Bis zum mittleren Ton: μ ± 2σ (95,4 %). Ganz: μ ± 3σ (99,7 %)."
      }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ws-kontext-led"
     ]
    },
    {

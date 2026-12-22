@@ -119,6 +119,25 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .lk{display:inline-block;width:auto;min-width:7em;max-width:100%;margin:2px 3px;padding:4px 8px;font-size:inherit;border-radius:8px}
 .lk.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
 .lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
+.ein{margin-top:10px}
+.ein-ab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:10px;min-height:3.4em;cursor:pointer}
+.ein-ab>.small{flex-basis:100%;margin:0}
+.ein-c{font:inherit;font-weight:600;line-height:1.2;padding:.35em .8em;border-radius:999px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);cursor:grab;touch-action:none;user-select:none;min-width:2.75rem;min-height:2.75rem}
+.ein-c:hover{border-color:var(--acc)}
+.ein-c.sel{border-color:var(--acc);outline:3px solid var(--acc);outline-offset:2px}
+.ein-c.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.ein-c.ok,.ein-c.ok:disabled{border-color:var(--ok);background:var(--okl);opacity:1;cursor:default}
+.ein-c.drag{opacity:.35}
+.ein-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ein-feld:not(.nest){display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.ein-f{border:2px solid hsl(var(--h) 45% 50%);background:color-mix(in srgb,hsl(var(--h) 70% 55%) 9%,var(--bg));border-radius:16px;padding:4px 8px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;cursor:pointer;min-height:3.6em}
+.nest .ein-f .ein-f{flex-basis:100%}
+.ein-f.hov,.ein-ab.hov{box-shadow:0 0 0 3px var(--acc)}
+.ein-fl{font:inherit;font-weight:700;font-size:1.2em;background:none;border:none;color:var(--ink);padding:.15em .35em;min-height:2.4em;min-width:2.4em;cursor:pointer;border-radius:8px}
+.ein-fl:disabled{opacity:1;cursor:default}
+.ein-fn{font-size:.62em;font-weight:500;color:var(--mut)}
+.ein-k{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 8em;min-height:2.75rem;align-items:center}
+.ein-p th{min-width:4.5em;text-align:center}
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}
@@ -127,6 +146,13 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rech .rl{text-align:right}
 .rech .rr{text-align:center}
 .rech .ro0{border-left-color:transparent!important}
+.rech .rx2{grid-column:span 2}
+.rech.rechb{grid-template-columns:auto auto auto auto auto}
+.rech .rb{grid-column:5;align-self:stretch;display:flex;align-items:center;gap:.25em;margin-left:.5em;color:var(--acc)}
+.rech .rb svg{width:.6em;height:auto;align-self:stretch;flex:none;overflow:visible}
+.rech .rbt{font-size:clamp(.65em,2.2vw,.85em);line-height:1.25;width:min(10em,25vw);white-space:normal}
+.rspalten{display:flex;flex-wrap:wrap;gap:.2em 3.5em;align-items:flex-start;margin:.2em 0 .3em}
+.rsp{min-width:0}
 .rech .ro{align-self:stretch;display:flex;align-items:center;border-left:2px solid currentColor;padding-left:.55em;margin-left:.7em;color:var(--acc);font-weight:600;min-height:1.2em}
 .klk{display:flow-root}
 .praes [data-k]:not([data-auf]){visibility:hidden}
@@ -219,6 +245,8 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes .dot{width:1.5em;height:1.5em;font-size:.7em}
 .praes select,.praes input:not([type=radio]):not([type=checkbox]){font-size:inherit}
 .praes .small{font-size:.8em}
+.quelle{font-size:12px;margin:10px 0 0}
+.praes .quelle{font-size:.55em}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -318,10 +346,10 @@ function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 /* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
 /* patch6: 'zuord' (Zuordnung), 'teile' (mehrteilig), mc mit n>1 (z. B. 2 aus 5) */
-const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle'||t?.typ==='klick';
+const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle'||t?.typ==='klick'||t?.typ==='einordnen';
 const isOffen=t=>t?.typ==='offen';
 const isMulti=t=>t?.typ==='mc'&&(+t.n||1)>1;
-const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
+const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle',klick:'Klick ins Diagramm',einordnen:'Einordnen'};
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
@@ -344,7 +372,7 @@ const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
 const FORMATE={typ1:'Typ 1',typ2:'Typ 2'};
 const katChips=t=>(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
-const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
+const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm',einordnen:'Einordnen'};
 const artOf=t=>isMulti(t)?'multi':t.typ||'calc';
 const fkA=v=>Array.isArray(v)?v:(v?[v]:[]);
 const fkOk=t=>{const f=st.fk||{},a=fkA(f.stufe),b=fkA(f.format),c=fkA(f.art);return(!a.length||a.includes(t.stufe))&&(!b.length||b.includes(t.format))&&(!c.length||c.includes(artOf(t)))};
@@ -474,6 +502,52 @@ function klickCheck(t,key,I){const id=key+'|'+t.id;const p=TVAL[id];if(!p)return
   if(klickZiele(t,I).some(z=>zIn(z,p))){LKSEL[id]={st:'ok',zeig:true};return{ok:true,ans}}
   LKSEL[id]={st:'bad'};const fi=(t.fehl||[]).findIndex(f=>zIn(zEval(f,I.vals),p));
   return{ok:false,ans,code:fi>=0?'kf'+fi:'kx',msg:tplRaw(fi>=0?t.fehl[fi].msg:t.falsch||'Das ist noch nicht die richtige Stelle. Lies die Achsen noch einmal genau.',I.vals,{})}}
+/* patch33: Einordnen. typ:'einordnen', felder:[{t:'ℂ',n:'komplexe Zahlen'},…], nest:true = jedes Feld liegt im vorigen (außen zuerst),
+   karten:[[Text, t des richtigen Feldes, Rückmeldung wenn falsch],…]. Bedienung: Karte antippen, dann Bereich antippen (auch mit Tab und Enter);
+   mit Maus oder Finger ziehen geht auch. Ziehen ist nie der einzige Weg (WCAG 2.5.7). */
+const EK={},einDrag={};
+const EIN_H=[270,215,150,35,0,320,180,95];
+const einF=(t,c)=>t.felder.findIndex(f=>f.t===c[1]);
+const einNm=(t,I,i)=>tplRaw(t.karten[i][0],I.vals,{});
+const einReihe=t=>t.nest?[...t.felder.keys()].reverse():[...t.felder.keys()];
+function einInner(id){const {t,I,locked}=EK[id];const sv=LKSEL[id]||{};const v=TVAL[id]||[];const ord=I.korder||[...t.karten.keys()];
+  const pos=i=>locked||sv.ok?einF(t,t.karten[i]):(v[i]??-1);
+  const card=i=>`<button type="button" class="ein-c${sv.sel===i?' sel':''}${sv.wrong?.includes(i)?' bad':''}${locked||sv.ok?' ok':''}" data-ei="${i}" aria-pressed="${sv.sel===i}"${locked||sv.ok?' disabled':''}>${rT(tpl(t.karten[i][0],I.vals,{}))}${sv.wrong?.includes(i)?'<span class="wzt"> (falsch)</span>':''}</button>`;
+  const inF=f=>ord.filter(i=>pos(i)===f).map(card).join('');
+  const lab=j=>{const f=t.felder[j];return`<button type="button" class="ein-fl" data-ef="${j}"${locked||sv.ok?' disabled':''}><span class="wzt">Bereich </span>${esc(f.t)}${f.n?` <span class="ein-fn">${esc(f.n)}</span>`:''}</button>`};
+  const box=j=>`<div class="ein-f" data-ef="${j}" style="--h:${EIN_H[j%EIN_H.length]}">${lab(j)}<div class="ein-k">${inF(j)}</div>${t.nest&&j+1<t.felder.length?box(j+1):''}</div>`;
+  const tray=inF(-1);
+  return`${locked||sv.ok?'':`<div class="ein-ab" data-ef="-1"><span class="small mut">${tray?'Tippe eine Karte an und dann den Bereich, in den sie gehört. Mit der Maus kannst du sie auch hinziehen.':'Alle Karten sind eingeordnet. Zum Verschieben: Karte antippen, dann neuen Bereich antippen (oder hier, um sie zurückzulegen).'}</span>${tray}</div>`}<div class="ein-feld${t.nest?' nest':''}">${t.nest?box(0):t.felder.map((_,j)=>box(j)).join('')}</div><p class="wzt" aria-live="polite">${esc(sv.msg||'')}</p>`}
+function einHTML(t,I,key,locked){const id=key+'|'+t.id;EK[id]={t,I,locked:!!locked};return`<div class="ein" data-ein="${esc(id)}" role="group" aria-label="Karten einordnen">${einInner(id)}</div>`}
+const einBox=id=>[...document.querySelectorAll('.ein')].find(b=>b.dataset.ein===id);
+function einSet(id,patch,foc){LKSEL[id]={...(LKSEL[id]||{}),...patch};const b=einBox(id);if(!b)return;b.innerHTML=einInner(id);if(foc)b.querySelector(foc)?.focus()}
+function einPlace(id,i,f){const {t,I}=EK[id];const v=TVAL[id]||(TVAL[id]=[]);v[i]=f;const sv=LKSEL[id]||{};const fe=t.felder[f];
+  einSet(id,{sel:null,wrong:(sv.wrong||[]).filter(k=>k!==i),msg:f<0?`„${einNm(t,I,i)}“ liegt wieder bei den Karten.`:`„${einNm(t,I,i)}“ liegt jetzt im Bereich ${fe.t}${fe.n?' ('+fe.n+')':''}.`},`[data-ei="${i}"]`)}
+function einCheck(t,key,I){const id=key+'|'+t.id;const v=TVAL[id]||[];const n=t.karten.length;
+  if(t.karten.some((_,i)=>v[i]==null||v[i]<0))return{ok:false,code:'format',msg:'Ordne zuerst alle Karten ein.'};
+  const wrong=t.karten.map((c,i)=>v[i]===einF(t,c)?-1:i).filter(i=>i>=0);const ans=t.karten.map((c,i)=>einNm(t,I,i)+' → '+t.felder[v[i]].t).join(', ');
+  if(!wrong.length){LKSEL[id]={ok:true};return{ok:true,ans}}
+  LKSEL[id]={wrong};const fbs=wrong.map(i=>t.karten[i][2]).filter(Boolean).slice(0,2).map(x=>tplRaw(x,I.vals,{}));
+  return{ok:false,ans,code:'ein'+wrong[0]+'-'+v[wrong[0]],msg:`${n-wrong.length} von ${n} Karten ${n-wrong.length===1?'liegt':'liegen'} richtig. Die falschen sind rot markiert.`+(fbs.length?' '+fbs.join(' '):'')}}
+const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' · ':', '):'–')}).join(html?'<br>':'; ');
+const einPaperT=t=>t.nest?`Schreiben Sie jede Zahl in die Spalte der kleinsten Menge, zu der sie gehört.`:`Schreiben Sie jede Karte in die richtige Spalte.`;
+document.addEventListener('click',e=>{const b=e.target.closest('.ein');if(!b)return;const id=b.dataset.ein,E=EK[id];if(!E||E.locked||LKSEL[id]?.ok)return;
+  if(einDrag.just){einDrag.just=false;return}
+  const sv=LKSEL[id]||{},v=TVAL[id]||[];const c=e.target.closest('.ein-c');
+  if(c){const i=+c.dataset.ei;if(sv.sel===i){einSet(id,{sel:null,msg:'Auswahl aufgehoben.'},`[data-ei="${i}"]`);return}
+    if(sv.sel!=null&&(v[i]??-1)>=0){einPlace(id,sv.sel,v[i]);return}
+    einSet(id,{sel:i,msg:`„${einNm(E.t,E.I,i)}“ gewählt. Wähle jetzt den Bereich.`},`[data-ei="${i}"]`);return}
+  const f=e.target.closest('[data-ef]');if(!f||!b.contains(f))return;
+  if(sv.sel==null){einSet(id,{msg:'Tippe zuerst eine Karte an.'});return}
+  einPlace(id,sv.sel,+f.dataset.ef)});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.ein-c');if(!c||c.disabled||e.button>0)return;const b=c.closest('.ein');const id=b?.dataset.ein;if(!id||!EK[id]||EK[id].locked)return;
+  Object.assign(einDrag,{on:true,id,i:+c.dataset.ei,x:e.clientX,y:e.clientY,el:c,g:null,just:false})});
+const einHov=(b,u)=>{b.querySelectorAll('.ein-f.hov,.ein-ab.hov').forEach(x=>x.classList.remove('hov'));if(u)(u.classList.contains('ein-fl')?u.parentElement:u).classList.add('hov')};
+document.addEventListener('pointermove',e=>{const D=einDrag;if(!D.on)return;if(!D.g){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;D.g=D.el.cloneNode(true);D.g.className='ein-c ein-ghost';D.g.removeAttribute('data-ei');document.body.appendChild(D.g);D.el.classList.add('drag')}
+  e.preventDefault();D.g.style.left=e.clientX+'px';D.g.style.top=e.clientY+'px';const b=einBox(D.id);const u=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ef]');if(b)einHov(b,u&&b.contains(u)?u:null)},{passive:false});
+const einEnd=(e,drop)=>{const D=einDrag;if(!D.on)return;D.on=false;if(!D.g)return;D.g.remove();D.g=null;D.el.classList.remove('drag');D.just=true;setTimeout(()=>{D.just=false},50);
+  const b=einBox(D.id);if(!b)return;einHov(b,null);if(!drop)return;const u=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ef]');if(u&&b.contains(u))einPlace(D.id,D.i,+u.dataset.ef)};
+document.addEventListener('pointerup',e=>einEnd(e,true));document.addEventListener('pointercancel',e=>einEnd(e,false));
 document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if(!box)return;const id=box.dataset.gk,G=GK[id];if(!G||G.locked)return;const svg=box.querySelector('svg'),r=svg?.getBoundingClientRect();if(!r?.width)return;
   let px=(e.clientX-r.left)/r.width*560,py=(e.clientY-r.top)/r.height*340;if(px<50||px>544||py<28||py>298)return;px=Math.max(58,Math.min(536,px));py=Math.max(36,Math.min(290,py));const S=gSkala(G.t.graph);TVAL[id]=[S.iX(px),S.iY(py)];LKSEL[id]={st:'neu'};box.innerHTML=klickSVG(id)});
 const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
@@ -806,6 +880,7 @@ const BANK=[
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
 {id:'m8-ag-zahlen-2aus5',typ:'mc',n:2,m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlenmengen',text:'Welche zwei Aussagen sind richtig?',opts:['0,333… (Periode 3) ist eine rationale Zahl.','√16 ist eine natürliche Zahl.','√2 ist eine rationale Zahl.','−5 ist eine natürliche Zahl.','π lässt sich als Bruch zweier ganzer Zahlen schreiben.'],fb:['','','√2 hat unendlich viele Nachkommastellen ohne Periode. Es ist irrational.','Negative Zahlen gehören zu ℤ, nicht zu ℕ.','π ist irrational: Es gibt keinen solchen Bruch.'],hint:'Rational heißt: als Bruch schreibbar. Das sind alle endlichen und alle periodischen Dezimalzahlen.',lsg:'0,333… = [[1 | 3]] ist rational. √16 = 4 ist natürlich. √2 und π sind irrational, −5 ist ganz, aber nicht natürlich.'},
+{id:'m8-ag-zahlen-einordnen',typ:'einordnen',nest:true,m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 1.1',ti:'Zahlen einordnen',text:'Ordne jede Zahl der kleinsten Zahlenmenge zu, zu der sie gehört.',felder:[{t:'ℂ',n:'komplexe Zahlen'},{t:'ℝ',n:'reelle Zahlen'},{t:'ℚ',n:'rationale Zahlen'},{t:'ℤ',n:'ganze Zahlen'},{t:'ℕ',n:'natürliche Zahlen'}],karten:[['7','ℕ'],['0','ℕ','0 zählt zu den natürlichen Zahlen: ℕ = {0, 1, 2, …}.'],['√16','ℕ','√16 = 4 ist eine natürliche Zahl.'],['−4','ℤ','Negative ganze Zahlen gehören zu ℤ, nicht zu ℕ.'],['i²','ℤ','i² = −1 ist eine ganze Zahl, keine echt komplexe Zahl.'],['0,75','ℚ','0,75 = [[3 | 4]] ist ein Bruch, also rational.'],['0,333…','ℚ','Periodische Dezimalzahlen sind Brüche: 0,333… = [[1 | 3]].'],['√2','ℝ','√2 hat unendlich viele Nachkommastellen ohne Periode. Sie ist irrational.'],['π','ℝ','π ist irrational, also kein Bruch.'],['2 + 3i','ℂ']],hint:'Prüfe von innen nach außen: Ist die Zahl natürlich? Ganz? Als Bruch schreibbar? Reell?',lsg:'√16 = 4 und i² = −1 sehen nur kompliziert aus. 0,75 = [[3 | 4]] und 0,333… = [[1 | 3]] sind Brüche. √2 und π sind irrational. Nur 2 + 3i ist eine echt komplexe Zahl.'},
 {id:'m8-ag-zahlen-zuord',typ:'zuord',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Kleinste Zahlenmenge',text:'Ordne den beiden Zahlen jeweils die kleinste Zahlenmenge aus A bis D zu, zu der sie gehören.',paare:[['−7','ℤ'],['[[3 | 4]]','ℚ']],extra:['ℕ','ℝ'],hint:'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ',lsg:'−7 ist ganz, aber nicht natürlich: ℤ. [[3 | 4]] = 0,75 ist ein Bruch, aber nicht ganz: ℚ.'},
 {id:'m8-ag-komplex',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',gk:'AG 1.1',ti:'Wurzel aus einer negativen Zahl',text:'Welche Zahl ist √(−9) in den komplexen Zahlen ℂ?',opts:['3i','−3','3','9i','Diese Zahl gibt es auch in ℂ nicht.'],fb:['','(−3)² = 9, nicht −9.','3² = 9, nicht −9.','(9i)² = −81.','In ℂ gibt es Wurzeln aus negativen Zahlen: i² = −1.'],hint:'i² = −1, also √(−1) = i.',lsg:'√(−9) = √9 · √(−1) = 3i. Probe: (3i)² = 9 · i² = −9.'},
 {id:'m8-ag-begriffe-luecke',typ:'luecke',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 1.2',ti:'Term, Gleichung, Umformung',text:'„2x + 5“ ist {{ein Term|eine Gleichung|eine Formel}}. „2x + 5 = 11“ ist {{eine Gleichung|ein Term|eine Ungleichung}}. Beide Seiten einer Gleichung durch 0 zu dividieren ist {{keine Äquivalenzumformung|eine Äquivalenzumformung|erlaubt, wenn x ≠ 0 ist}}.',hint:'Ein Term hat kein „=“. Eine Gleichung verbindet zwei Terme mit „=“.',lsg:'2x + 5 ist ein Term. Mit „= 11“ wird daraus eine Gleichung. Durch 0 darf man nie dividieren.'},
@@ -870,7 +945,7 @@ const BANK=[
 {id:'m8-fa-exp-erkennen',typ:'mc',n:2,m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.1',ti:'Exponentiell oder linear?',text:'Welche zwei Situationen werden durch eine Exponentialfunktion beschrieben?',opts:['Ein Guthaben wächst jedes Jahr um 3 %.','Ein Medikament wird im Körper pro Stunde um 20 % abgebaut.','Ein Tank verliert pro Stunde 20 Liter.','Ein Kind wächst pro Jahr um 6 cm.','Der Preis einer Taxifahrt steigt pro km um 2 €.'],fb:['','','Gleich viel pro Stunde: linear.','Gleich viel pro Jahr: linear.','Gleich viel pro km: linear.'],hint:'Exponentiell: gleicher Prozentsatz (Faktor) pro Zeiteinheit. Linear: gleicher Betrag.',lsg:'+3 % pro Jahr: Faktor 1,03. −20 % pro Stunde: Faktor 0,8. Die anderen ändern sich jeweils um denselben Betrag.'},
 {id:'m8-fa-exp-faktor',typ:'luecke',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Wachstumsfaktor',text:'Eine Größe nimmt pro Jahr um 20 % ab. Dann ist der Faktor b = {{0,8|0,2|1,2}}. Eine andere Größe nimmt pro Jahr um 3 % zu. Dann ist b = {{1,03|0,03|1,3}}.',hint:'b = 1 + p bei Zunahme, b = 1 − p bei Abnahme (p als Dezimalzahl).',lsg:'Abnahme um 20 %: Es bleiben 80 %, b = 0,8. Zunahme um 3 %: b = 1 + 0,03 = 1,03.'},
 {id:'m8-fa-exp-halbwert',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 5.5',ti:'Halbwertszeit',text:'Ein Medikament hat eine Halbwertszeit von {T} Stunden. Am Anfang sind {a} mg im Blut. Wie viel mg sind nach {=3*T} Stunden noch im Blut?',vars:{T:{w:[2,4,6]},a:{w:[400,800]}},f:'(a/8)/1e6',u:'mg',std:'mg',hint:'Wie viele Halbwertszeiten passen in die angegebene Zeit?',lsg:'{=3*T} h sind 3 Halbwertszeiten: {a} → {=a/2} → {=a/4} → {=ERG} mg',err:[['(a/3)/1e6','In jeder Halbwertszeit halbiert sich die Menge: dreimal halbieren, nicht dritteln.'],['(a/6)/1e6','Dreimal halbieren heißt durch 2 · 2 · 2 = 8 dividieren.']]},
-{id:'m8-fa-exp-param',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Parameter deuten',text:'Die Anzahl der Nutzer:innen einer App wird durch N(t) = 5 000 · 1,04ᵗ beschrieben (t in Monaten ab dem Start). Welche Aussage ist richtig?',opts:['Die Anzahl wächst jeden Monat um 4 %.','Die Anzahl wächst jeden Monat um 104 %.','Die Anzahl wächst jeden Monat um 1,04 Nutzer:innen.','Nach 25 Monaten hat sich die Anzahl verdoppelt, denn 25 · 4 % = 100 %.','Beim Start gibt es 5 200 Nutzer:innen.'],fb:['','Der Faktor 1,04 heißt: 104 % vom Vormonat, also 4 % mehr.','1,04 ist ein Faktor, keine Anzahl.','Prozente pro Monat werden nicht addiert: 1,04²⁵ ≈ 2,67.','N(0) = 5 000. 5 200 ist N(1).'],hint:'Faktor 1,04: Wie viel Prozent sind nach einem Monat dazugekommen?',lsg:'N(t + 1) = 1,04 · N(t): Jeden Monat kommen 4 % dazu. Beim Start (t = 0) sind es 5 000 Nutzer:innen.'},
+{id:'m8-fa-exp-param',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Parameter deuten',text:'Die Anzahl der Nutzer:innen einer App wird durch N(t) = 5 000 · 1,04ᵗ beschrieben (t in Monaten ab dem Start). Welche Aussage ist richtig?',opts:['Die Anzahl wächst jeden Monat um 4 %.','Die Anzahl wächst jeden Monat um 104 %.','Die Anzahl wächst jeden Monat um 1,04 Nutzer:innen.','Nach 25 Monaten hat sich die Anzahl verdoppelt, denn 25 · 4 % = 100 %.','Beim Start gibt es 5 200 Nutzer:innen.'],fb:['','Der Faktor 1,04 heißt: 104 % vom Vormonat, also 4 % mehr.','1,04 ist ein Faktor, keine Anzahl.','Prozente pro Monat werden nicht addiert: 1,04²⁵ ≈ 2,67.','N(0) = 5 000. 5 200 ist N(1).'],hint:'Faktor 1,04: Wie viel Prozent sind nach einem Monat dazugekommen?',lsg:'N(t + 1) = 1,04 · N(t): Jeden Monat kommen 4 % dazu. Beim Start (t = 0) sind es 5 000 Nutzer:innen.'},
 {id:'m8-fa-exp-eig-2aus5',typ:'mc',n:2,m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.4',ti:'Eigenschaften',text:'Gegeben ist f(x) = a · bˣ mit a > 0 und b > 1. Welche zwei Aussagen sind richtig?',opts:['f(x + 1) = b · f(x)','Der Graph schneidet die y-Achse bei a.','f(x + 1) = f(x) + b','f hat genau eine Nullstelle.','Der Graph ist streng monoton fallend.'],fb:['','','Das gälte für eine lineare Funktion mit k = b.','bˣ ist immer positiv, f hat keine Nullstelle.','Für b > 1 steigt f.'],hint:'Setz x = 0 ein, und vergleiche f(x + 1) mit f(x).',lsg:'f(0) = a · b⁰ = a. f(x + 1) = a · bˣ · b = b · f(x): Pro Schritt wird mit b multipliziert.'},
 {id:'m8-fa-exp-verdopplung',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Verdoppelungszeit ablesen',text:'Der Graph zeigt das Wachstum einer Bakterienkultur (t in Stunden, N in Tausend). Wie groß ist die Verdoppelungszeit?',graph:{x:'t in h',y:'N in Tausend',xmin:0,xmax:9,ymin:0,ymax:800,xstep:1,ystep:100,kurven:[{name:'N',f:'100*2^(x/3)'}],marken:[{x:0,y:100,t:'(0 | 100)',pos:'r'},{x:3,y:200,t:'(3 | 200)',pos:'ol'},{x:6,y:400,t:'(6 | 400)',pos:'ol'}]},opts:['3 Stunden','6 Stunden','2 Stunden','100 Stunden','1,5 Stunden'],fb:['','Nach 6 Stunden sind es 4-mal so viele.','Nach 2 Stunden sind es erst etwa 159 Tausend.','100 Tausend ist der Anfangswert, keine Zeit.','Nach 1,5 Stunden sind es erst etwa 141 Tausend.'],hint:'Wann sind aus 100 Tausend 200 Tausend geworden?',lsg:'Von 100 auf 200 Tausend in 3 h, von 200 auf 400 in weiteren 3 h: Verdoppelungszeit 3 Stunden.'},
 {id:'m8-fa-hue-exp-bakterien',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 5.2',ti:'Verdopplung',text:'Eine Bakterienkultur hat am Anfang {a} Bakterien und verdoppelt sich jede Stunde. Wie viele Bakterien sind es nach {t} Stunden?',vars:{a:{w:[100,200,500]},t:{w:[3,4,5]}},f:'a*2^t',u:'',hint:'Jede Stunde mal 2: N(t) = Startwert · 2ᵗ',lsg:'N({t}) = {a} · {=2^t} = {=ERG} ({t}-mal verdoppelt: 2 hoch {t} = {=2^t})',err:[['a*2*t','Nicht 2 · t: Jede Stunde wird mit 2 multipliziert, also 2 hoch t.'],['a+2^t','Der Anfangswert wird multipliziert, nicht addiert.']]},
@@ -880,7 +955,7 @@ const BANK=[
  {text:'Berechne die Halbwertszeit des Medikaments in Stunden (auf eine Nachkommastelle).',f:'(log(0.5)/log(0.75))*3600',u:'h',std:'h',pkt:1,lsg:'0,75ᵗ = 0,5 → t = [[ln 0,5 | ln 0,75]] ≈ {=ERG} h'},
  {typ:'mc',text:'Warum ist M keine lineare Funktion?',opts:['Pro Stunde wird immer derselbe Anteil abgebaut, nicht dieselbe Menge.','Weil die Menge abnimmt.','Weil M(0) = 200 ist.','Weil das Medikament nach 8 Stunden ganz abgebaut ist.'],fb:['','Auch lineare Funktionen können fallen.','Auch eine lineare Funktion kann bei 200 starten.','M wird nie ganz 0.'],pkt:1,lsg:'Linear: gleiche Menge pro Stunde. Hier: gleicher Anteil (25 %), also exponentiell.'}
 ],hint:'Abnahme um 25 %: Faktor 0,75',lsg:''},
-{id:'m8-fa-hue-exp-relativ',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.2',ti:'Wertverlust',text:'Ein Auto verliert jedes Jahr 15 % seines Werts. Neu kostet es 20 000 €. Welcher Term gibt den Wert nach 3 Jahren in € an?',opts:['20 000 · 0,85³','20 000 · 0,15³','20 000 · (1 − 3 · 0,15)','20 000 − 3 · 0,15','20 000 · 1,15³'],fb:['','Es bleiben 85 %, nicht 15 %.','So würde das Auto jedes Jahr 15 % vom Neupreis verlieren (linear).','0,15 sind keine Euro.','1,15 wäre eine Zunahme.'],hint:'Jedes Jahr bleiben 85 % des Werts vom Vorjahr.',lsg:'Nach einem Jahr 20 000 · 0,85, nach 3 Jahren 20 000 · 0,85³ ≈ 12 282,50 €.'},
+{id:'m8-fa-hue-exp-relativ',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 5.2',ti:'Wertverlust',text:'Ein Auto verliert jedes Jahr 15 % seines Werts. Neu kostet es 20 000 €. Welcher Term gibt den Wert nach 3 Jahren in € an?',opts:['20 000 · 0,85³','20 000 · 0,15³','20 000 · (1 − 3 · 0,15)','20 000 − 3 · 0,15','20 000 · 1,15³'],fb:['','Es bleiben 85 %, nicht 15 %.','So würde das Auto jedes Jahr 15 % vom Neupreis verlieren (linear).','0,15 sind keine Euro.','1,15 wäre eine Zunahme.'],hint:'Jedes Jahr bleiben 85 % des Werts vom Vorjahr.',lsg:'Nach einem Jahr 20 000 · 0,85, nach 3 Jahren 20 000 · 0,85³ ≈ 12 282,50 €.'},
 /* --- L8 Vektoren und Geraden (AG 3) --- */
 {id:'m8-ag-vek-skalar',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 3.1',ti:'Skalarprodukt im Kontext',text:'Eine Bäckerei verkauft drei Sorten Brot. Der Vektor M = (3, 5, 2) gibt die verkauften Stückzahlen an, der Vektor P = ({a}, {b}, {c}) die Preise in Euro pro Stück. Berechne das Skalarprodukt M · P.',vars:{a:{w:[2,3]},b:{w:[1,2]},c:{w:[4,5]}},f:'3*a+5*b+2*c',u:'',hint:'Multipliziere die Koordinaten paarweise und addiere.',lsg:'M · P = 3 · {a} + 5 · {b} + 2 · {c} = {=ERG}. Das ist der Gesamterlös in Euro.',err:[['a+b+c','Jede Stückzahl muss mit ihrem Preis multipliziert werden.']]},
 {id:'m8-ag-vek-normal',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 3.5',ti:'Normalvektor',text:'Welcher Vektor steht normal auf a = (2, 3)?',opts:['(−3, 2)','(3, 2)','(2, −3)','(−2, −3)','(4, 6)'],fb:['','2 · 3 + 3 · 2 = 12 ≠ 0','2 · 2 + 3 · (−3) = −5 ≠ 0','Das ist der Gegenvektor, er ist parallel zu a.','Das ist 2 · a, also parallel zu a.'],hint:'Normal heißt: Skalarprodukt = 0. In ℝ²: Koordinaten tauschen, ein Vorzeichen ändern.',lsg:'2 · (−3) + 3 · 2 = 0. Also steht (−3, 2) normal auf a.'},
@@ -926,7 +1001,7 @@ const BANK=[
 /* --- L13 Statistik, Wahrscheinlichkeit, Binomialverteilung (WS 1–3.3) --- */
 {id:'m8-ws-boxplot',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Boxplot lesen',text:'Der Boxplot zeigt die Fahrzeiten (in Minuten) von Studierenden zur Schule. Welche zwei Aussagen sind richtig?',graph:{x:'Fahrzeit in Minuten',y:'',xmin:0,xmax:60,ymin:0,ymax:2,xstep:10,ystep:2,kurven:[{p:[[10,1],[20,1]],farbe:'#1f4e9e',strich:''},{p:[[20,0.5],[35,0.5],[35,1.5],[20,1.5],[20,0.5]],farbe:'#1f4e9e',strich:''},{p:[[25,0.5],[25,1.5]],farbe:'#c0392b',strich:''},{p:[[35,1],[50,1]],farbe:'#1f4e9e',strich:''},{p:[[10,0.7],[10,1.3]],farbe:'#1f4e9e',strich:''},{p:[[50,0.7],[50,1.3]],farbe:'#1f4e9e',strich:''}]},opts:['Mindestens die Hälfte der Studierenden braucht höchstens 25 Minuten.','Die Spannweite beträgt 40 Minuten.','Genau ein Viertel der Studierenden braucht 20 Minuten.','Das arithmetische Mittel beträgt sicher 25 Minuten.','Drei Viertel der Studierenden brauchen mehr als 35 Minuten.'],fb:['','','Ein Viertel braucht höchstens 20 Minuten, nicht genau 20.','Der Strich in der Box ist der Median. Das Mittel kann man nicht ablesen.','Umgekehrt: Drei Viertel brauchen höchstens 35 Minuten.'],hint:'Minimum 10, 1. Quartil 20, Median 25, 3. Quartil 35, Maximum 50.',lsg:'Median 25: Mindestens die Hälfte braucht höchstens 25 Minuten. Spannweite = 50 − 10 = 40 Minuten.'},
 {id:'m8-ws-baum',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 2.3',ti:'Zweimal ziehen',text:'In einer Box sind {r} rote und {b} blaue Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Berechne die Wahrscheinlichkeit, dass beide rot sind (als Dezimalzahl auf drei Nachkommastellen).',vars:{r:{w:[3,4,5]},b:{w:[2,3,5]}},f:'r/(r+b)*(r-1)/(r+b-1)',u:'',hint:'Baumdiagramm: Wahrscheinlichkeiten entlang des Pfades multiplizieren.',lsg:'P = [[{r} | {=r+b}]] · [[{=r-1} | {=r+b-1}]] ≈ {=ERG}',err:[['(r/(r+b))^2','Ohne Zurücklegen: Beim zweiten Zug ist eine rote Kugel weniger in der Box.'],['r/(r+b)+(r-1)/(r+b-1)','Entlang eines Pfades wird multipliziert, nicht addiert.']]},
-{id:'m8-ws-mittel-median',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittelwert und Median',text:'In einer Firma verdienen 9 Personen je 2 500 € und eine Person 25 000 € pro Monat. Welche Aussage ist richtig?',opts:['Der Median ist 2 500 €, das arithmetische Mittel ist größer.','Median und arithmetisches Mittel sind beide 2 500 €.','Das arithmetische Mittel ist 2 500 €, der Median ist größer.','Der Median ist 4 750 €.','Das arithmetische Mittel ist 13 750 €.'],fb:['','Der eine hohe Wert zieht das Mittel nach oben.','Umgekehrt: Der Median ist 2 500 €.','4 750 € ist das arithmetische Mittel.','Das wäre das Mittel aus nur zwei Werten. Es sind 10 Personen.'],hint:'Das arithmetische Mittel reagiert auf Ausreißer, der Median nicht.',lsg:'Median: 2 500 € (mittlere Werte der geordneten Liste). Mittel: [[9 · 2500 + 25000 | 10]] = 4 750 €.'},
+{id:'m8-ws-mittel-median',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittelwert und Median',text:'In einer Firma verdienen 9 Personen je 2 500 € und eine Person 25 000 € pro Monat. Welche Aussage ist richtig?',opts:['Der Median ist 2 500 €, das arithmetische Mittel ist größer.','Median und arithmetisches Mittel sind beide 2 500 €.','Das arithmetische Mittel ist 2 500 €, der Median ist größer.','Der Median ist 4 750 €.','Das arithmetische Mittel ist 13 750 €.'],fb:['','Der eine hohe Wert zieht das Mittel nach oben.','Umgekehrt: Der Median ist 2 500 €.','4 750 € ist das arithmetische Mittel.','Das wäre das Mittel aus nur zwei Werten. Es sind 10 Personen.'],hint:'Das arithmetische Mittel reagiert auf Ausreißer, der Median nicht.',lsg:'Median: 2 500 € (mittlere Werte der geordneten Liste). Mittel: [[9 · 2500 + 25000 | 10]] = 4 750 €.'},
 {id:'m8-ws-gegen',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Mindestens eine Sechs',text:'Ein fairer Würfel wird dreimal geworfen. Welcher Term gibt die Wahrscheinlichkeit an, mindestens einmal eine Sechs zu werfen?',opts:['1 − ([[5 | 6]])³','([[1 | 6]])³','3 · [[1 | 6]]','1 − ([[1 | 6]])³','([[5 | 6]])³'],fb:['','Das ist die Wahrscheinlichkeit für drei Sechsen.','Bei 6 Würfen käme man so auf 1, das kann nicht stimmen.','Das Gegenereignis von „mindestens eine Sechs“ ist „keine Sechs“, nicht „drei Sechsen“.','Das ist die Wahrscheinlichkeit für keine Sechs.'],hint:'Gegenereignis: keine einzige Sechs.',lsg:'P(keine Sechs) = ([[5 | 6]])³. P(mindestens eine) = 1 − ([[5 | 6]])³ ≈ 0,421.'},
 {id:'m8-ws-hue-boxplot-luecke',typ:'luecke',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Quartile und Median',text:'Zwischen dem ersten und dem dritten Quartil liegen {{etwa die Hälfte|etwa ein Viertel|alle}} der Werte. Ändert man nur den größten Wert stark, ändert sich der Median {{nicht|stark|um denselben Betrag}}.',hint:'Quartile teilen die geordneten Werte in vier gleich große Teile.',lsg:'In der Box liegen die mittleren 50 % der Werte. Der Median hängt nur von der Mitte der geordneten Liste ab, nicht vom größten Wert.'},
 {id:'m8-ws-hue-laplace',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Auslosen',text:'Aus einer Gruppe mit 12 Frauen und 8 Männern wird eine Person zufällig ausgelost. Wie groß ist die Wahrscheinlichkeit, dass es ein Mann ist?',opts:['40 %','8 %','66,7 %','60 %','20 %'],fb:['','8 ist die Anzahl der Männer, nicht die Wahrscheinlichkeit.','Das wäre [[8 | 12]]: Teile durch alle 20 Personen.','60 % ist die Wahrscheinlichkeit für eine Frau.','Es sind 20 Personen, aber 8 Männer.'],hint:'Laplace: günstige durch mögliche Fälle.',lsg:'P = [[8 | 20]] = 0,4 = 40 %'},
@@ -955,9 +1030,9 @@ const BANK=[
 {id:'m8-ag-gl-mischung',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Kaffeemischung',text:'Ein Geschäft mischt x kg Kaffee zu 12 € pro kg mit 10 kg Kaffee zu 18 € pro kg. Die Mischung soll 14 € pro kg kosten. Welche Gleichung beschreibt diese Situation?',opts:['12 · x + 18 · 10 = 14 · (x + 10)','12 · x + 18 · 10 = 14','12 · x + 18 · 10 = 14 · x','12 + 18 = 14 · (x + 10)','[[12 + 18 | 2]] = 14'],fb:['','Rechts muss der Wert der ganzen Mischung stehen: 14 € mal alle x + 10 kg.','Die Mischung wiegt x + 10 kg, nicht x kg.','Links fehlen die Mengen: 12 € pro kg mal x kg.','Das Mittel der beiden Preise passt nur bei gleichen Mengen.'],hint:'Wert der beiden Sorten = Wert der Mischung. Wert = Preis pro kg mal Menge.',lsg:'12x + 180 = 14 · (x + 10) → 12x + 180 = 14x + 140 → x = 20. Man braucht 20 kg der billigeren Sorte.'},
 {id:'m8-ag-gl-tanks',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Zwei Wassertanks',text:'Tank A enthält 500 Liter Wasser und verliert pro Minute 8 Liter. Tank B enthält 200 Liter und bekommt pro Minute 4 Liter dazu. Die Gleichung 500 − 8 · t = 200 + 4 · t hat die Lösung t = 25. Was bedeutet diese Lösung?',opts:['Nach 25 Minuten enthalten beide Tanks gleich viel Wasser.','Nach 25 Minuten ist Tank A leer.','Nach 25 Minuten enthalten beide Tanks zusammen 25 Liter.','Nach 25 Minuten sind beide Tanks voll.','Nach 25 Minuten enthält jeder Tank 25 Liter.'],fb:['','Tank A ist erst nach [[500 | 8]] = 62,5 Minuten leer.','Die Gleichung vergleicht die beiden Tanks, sie addiert sie nicht.','Über volle Tanks sagt die Angabe nichts.','t = 25 ist eine Zeit. In jedem Tank sind dann 500 − 200 = 300 Liter.'],hint:'Links steht die Wassermenge in Tank A, rechts die in Tank B, jeweils nach t Minuten.',lsg:'Links die Wassermenge in A, rechts die in B. Sie sind gleich für t = 25: Nach 25 Minuten enthalten beide Tanks 300 Liter.'},
 {id:'m8-ag-ungl-ganz',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.4',ti:'Größte ganze Zahl',text:'Gib die größte ganze Zahl an, die die Ungleichung 4 − 3x > 10 erfüllt.',f:'-3',u:'',tol:0.001,hint:'Löse die Ungleichung. Beim Dividieren durch eine negative Zahl dreht sich das Zeichen um.',lsg:'4 − 3x > 10 → −3x > 6 → x < −2. Die größte ganze Zahl kleiner als −2 ist −3.',err:[['-2','−2 erfüllt die Ungleichung nicht: 4 − 3 · (−2) = 10, und 10 > 10 ist falsch.'],['2','Beim Dividieren durch −3 dreht sich das Zeichen um: x < −2.'],['3','Vorzeichen: 6 : (−3) = −2, und das Zeichen dreht sich um.']]},
-{id:'m8-fa-temp-hoehe',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.3',ti:'Temperatur und Höhe',text:'Die Lufttemperatur in einem Gebiet wird näherungsweise durch T(h) = 15 − 0,0065 · h beschrieben (h Höhe über dem Meer in m, T(h) in °C). Welche Aussage ist richtig?',opts:['Pro 100 m Höhe nimmt die Temperatur um 0,65 °C ab.','Pro Meter Höhe nimmt die Temperatur um 0,65 °C ab.','Pro 1 000 m Höhe nimmt die Temperatur um 0,65 °C ab.','In 15 m Höhe beträgt die Temperatur 0 °C.','Auf Meereshöhe beträgt die Temperatur 0,0065 °C.'],fb:['','Pro Meter sind es nur 0,0065 °C.','Pro 1 000 m sind es 1 000 · 0,0065 = 6,5 °C.','T(15) ≈ 14,9 °C. Die 15 ist die Temperatur auf Meereshöhe.','Auf Meereshöhe (h = 0) ist T(0) = 15 °C.'],hint:'k = −0,0065 ist die Änderung von T pro Meter. Wie viel ist das pro 100 m?',lsg:'k = −0,0065 °C pro Meter, also −0,65 °C pro 100 m. d = 15 °C ist die Temperatur auf Meereshöhe.'},
+{id:'m8-fa-temp-hoehe',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.3',ti:'Temperatur und Höhe',text:'Die Lufttemperatur in einem Gebiet wird näherungsweise durch T(h) = 15 − 0,0065 · h beschrieben (h Höhe über dem Meer in m, T(h) in °C). Welche Aussage ist richtig?',opts:['Pro 100 m Höhe nimmt die Temperatur um 0,65 °C ab.','Pro Meter Höhe nimmt die Temperatur um 0,65 °C ab.','Pro 1 000 m Höhe nimmt die Temperatur um 0,65 °C ab.','In 15 m Höhe beträgt die Temperatur 0 °C.','Auf Meereshöhe beträgt die Temperatur 0,0065 °C.'],fb:['','Pro Meter sind es nur 0,0065 °C.','Pro 1 000 m sind es 1 000 · 0,0065 = 6,5 °C.','T(15) ≈ 14,9 °C. Die 15 ist die Temperatur auf Meereshöhe.','Auf Meereshöhe (h = 0) ist T(0) = 15 °C.'],hint:'k = −0,0065 ist die Änderung von T pro Meter. Wie viel ist das pro 100 m?',lsg:'k = −0,0065 °C pro Meter, also −0,65 °C pro 100 m. d = 15 °C ist die Temperatur auf Meereshöhe.'},
 {id:'m8-fa-lin-punkte',typ:'tabelle',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.2',ti:'Gerade durch zwei Punkte',text:'Von einer linearen Funktion f(x) = k · x + d weiß man: f(2) = 7 und f(6) = 19. Ermittle k und d.',tab:[['k =','?3'],['d =','?1']],fol:{1:'7-2*c0'},fb:['k = [[f(6) − f(2) | 6 − 2]]','Setz k und den Punkt (2 | 7) in f(x) = k · x + d ein.'],hint:'k = [[Δy | Δx]], dann d aus f(2) = 7.',lsg:'k = [[19 − 7 | 6 − 2]] = [[12 | 4]] = 3. 7 = 3 · 2 + d → d = 1. Also f(x) = 3x + 1.'},
-{id:'m8-ag-lgs-theater',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Theaterkarten',text:'Ein Theater verkauft Karten zu 15 € und zu 25 €. An einem Abend werden 300 Karten verkauft, die Einnahmen betragen 5 500 €. x ist die Anzahl der Karten zu 15 €, y die Anzahl der Karten zu 25 €. Welches Gleichungssystem beschreibt diese Situation?',opts:['x + y = 300 und 15 · x + 25 · y = 5 500','x + y = 5 500 und 15 · x + 25 · y = 300','x + y = 300 und 25 · x + 15 · y = 5 500','15 · x + 25 · y = 300 und x · y = 5 500','x + y = 300 und 40 · (x + y) = 5 500'],fb:['','Die Zahlen sind vertauscht: 300 ist die Anzahl der Karten, 5 500 € sind die Einnahmen.','Die Preise sind vertauscht: x Karten kosten je 15 €.','Die Anzahlen werden addiert, nicht multipliziert.','Nicht jede Karte kostet 40 €.'],hint:'Eine Gleichung für die Anzahl der Karten, eine für die Einnahmen.',lsg:'x + y = 300 und 15x + 25y = 5 500. Lösung: x = 200, y = 100.'},
+{id:'m8-ag-lgs-theater',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Theaterkarten',text:'Ein Theater verkauft Karten zu 15 € und zu 25 €. An einem Abend werden 300 Karten verkauft, die Einnahmen betragen 5 500 €. x ist die Anzahl der Karten zu 15 €, y die Anzahl der Karten zu 25 €. Welches Gleichungssystem beschreibt diese Situation?',opts:['x + y = 300 und 15 · x + 25 · y = 5 500','x + y = 5 500 und 15 · x + 25 · y = 300','x + y = 300 und 25 · x + 15 · y = 5 500','15 · x + 25 · y = 300 und x · y = 5 500','x + y = 300 und 40 · (x + y) = 5 500'],fb:['','Die Zahlen sind vertauscht: 300 ist die Anzahl der Karten, 5 500 € sind die Einnahmen.','Die Preise sind vertauscht: x Karten kosten je 15 €.','Die Anzahlen werden addiert, nicht multipliziert.','Nicht jede Karte kostet 40 €.'],hint:'Eine Gleichung für die Anzahl der Karten, eine für die Einnahmen.',lsg:'x + y = 300 und 15x + 25y = 5 500. Lösung: x = 200, y = 100.'},
 {id:'m8-ag-lgs-graph',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem zum Bild',text:'Abgebildet sind die Geraden I und II eines linearen Gleichungssystems. Welches Gleichungssystem ist es?',graph:{x:'x',y:'y',xmin:-1,xmax:6,ymin:-2,ymax:6,xstep:1,ystep:1,kurven:[{name:'I',f:'2*x-1',von:-0.5,bis:3.5},{name:'II',f:'-0.5*x+4',von:-1,bis:6}]},opts:['I: 2x − y = 1 und II: x + 2y = 8','I: 2x + y = 1 und II: x + 2y = 8','I: 2x − y = 1 und II: 2x + y = 8','I: x − 2y = 1 und II: x + 2y = 8','I: 2x − y = 1 und II: x + 2y = 4'],fb:['','2x + y = 1 heißt y = −2x + 1: Diese Gerade fällt, I steigt aber.','2x + y = 8 heißt y = −2x + 8: viel zu steil für II.','x − 2y = 1 heißt y = 0,5x − 0,5: viel zu flach für I.','x + 2y = 4 heißt y = −0,5x + 2: Diese Gerade schneidet die y-Achse bei 2, II aber bei 4.'],hint:'Lies für jede Gerade Steigung und Achsenabschnitt ab und forme die Gleichungen nach y um.',lsg:'I: y = 2x − 1, also 2x − y = 1. II: y = −0,5x + 4, also x + 2y = 8. Probe mit dem Schnittpunkt (2 | 3): 4 − 3 = 1 und 2 + 6 = 8.'},
 {id:'m8-ag-lgs-loesung',typ:'tabelle',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem lösen',text:'Ermittle die Lösung des Gleichungssystems I: 3x + 2y = 16 und II: x − y = 2.',tab:[['x =','?4'],['y =','?2']],fol:{1:'c0-2'},fb:['Aus II: x = y + 2. Setz das in I ein.','Setz x in II ein: y = x − 2.'],hint:'Aus II folgt x = y + 2. In I einsetzen: 3 · (y + 2) + 2y = 16.',lsg:'3 · (y + 2) + 2y = 16 → 5y + 6 = 16 → y = 2 und x = 4. Probe: 12 + 4 = 16 und 4 − 2 = 2.'},
 {id:'m8-ag-qg-nullst',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Gleichung zu zwei Lösungen',text:'Welche quadratische Gleichung hat genau die Lösungen x₁ = −2 und x₂ = 5?',opts:['x² − 3x − 10 = 0','x² + 3x − 10 = 0','x² − 3x + 10 = 0','(x − 2) · (x + 5) = 0','x² − 7x − 10 = 0'],fb:['','Diese Gleichung hat die Lösungen 2 und −5.','Diese Gleichung hat keine reelle Lösung: 9 − 40 < 0.','Die Vorzeichen sind falsch: Die Lösungen wären 2 und −5.','Probe mit x = −2: 4 + 14 − 10 = 8 ≠ 0.'],hint:'Produktform: (x − x₁) · (x − x₂) = 0, dann ausmultiplizieren.',lsg:'(x + 2) · (x − 5) = x² − 5x + 2x − 10 = x² − 3x − 10'},
@@ -974,7 +1049,7 @@ const BANK=[
 {id:'m8-ag-trig-turm',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Boot vom Turm aus',text:'Von der Spitze eines 40 m hohen Turms sieht man ein Boot unter dem Tiefenwinkel 25° (Winkel zwischen der Waagrechten und der Blickrichtung nach unten). Welcher Ausdruck gibt die waagrechte Entfernung e des Bootes vom Fuß des Turms in Metern an?',opts:['e = [[40 | tan(25°)]]','e = 40 · tan(25°)','e = [[40 | sin(25°)]]','e = 40 · cos(25°)','e = 40 · sin(25°)'],fb:['','tan(25°) = [[40 | e]]: Man muss durch tan(25°) dividieren, nicht multiplizieren.','[[40 | sin(25°)]] ist die Länge der Sichtlinie (Hypotenuse), nicht die waagrechte Entfernung.','Die 40 m sind keine Hypotenuse, sondern eine Kathete.','Die 40 m sind keine Hypotenuse, sondern eine Kathete.'],hint:'Der Winkel beim Boot ist ebenfalls 25°. Gegenkathete: 40 m, Ankathete: e.',lsg:'Beim Boot gilt tan(25°) = [[40 | e]], also e = [[40 | tan(25°)]] ≈ 85,8 m.'},
 {id:'m8-ag-ek-quadrant',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Winkel im 2. Quadranten',n:2,text:'Für einen Winkel α mit 90° < α < 180° gilt sin(α) = 0,6. Welche zwei Aussagen sind richtig?',opts:['cos(α) = −0,8','sin(180° − α) = 0,6','cos(α) = 0,8','tan(α) = 0,75','α ≈ 36,9°'],fb:['','','Im 2. Quadranten ist der Cosinus negativ.','tan(α) = [[sin(α) | cos(α)]] = [[0,6 | −0,8]] = −0,75','36,9° liegt im 1. Quadranten. Gesucht ist α = 180° − 36,9° ≈ 143,1°.'],hint:'sin²(α) + cos²(α) = 1. Welches Vorzeichen hat der Cosinus im 2. Quadranten?',lsg:'cos²(α) = 1 − 0,36 = 0,64, also cos(α) = ±0,8. Im 2. Quadranten ist er negativ: −0,8. Außerdem gilt sin(180° − α) = sin(α) = 0,6.'},
 {id:'m8-fa-sin-tag',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Tageslänge in Linz',n:2,text:'Die Tageslänge in Linz wird näherungsweise durch L(t) = 12,2 + 3,9 · sin(0,0172 · (t − 80)) beschrieben (t Tag im Jahr, L(t) in Stunden). Welche zwei Aussagen sind richtig?',opts:['Der längste Tag dauert etwa 16,1 Stunden.','Die Periode beträgt etwa 365 Tage.','Der kürzeste Tag dauert etwa 3,9 Stunden.','Am Tag t = 80 ist der Tag am längsten.','Die Tageslänge schwankt zwischen 0 und 16,1 Stunden.'],fb:['','','3,9 ist die Amplitude. Der kürzeste Tag dauert 12,2 − 3,9 = 8,3 Stunden.','Bei t = 80 ist der Sinus 0: Tag und Nacht sind etwa gleich lang.','Der Sinus liegt zwischen −1 und 1, also L zwischen 8,3 und 16,1 Stunden.'],hint:'Größter Wert: 12,2 + 3,9. Periode: [[2π | b]] mit b = 0,0172.',lsg:'Maximum 12,2 + 3,9 = 16,1 Stunden, Minimum 8,3 Stunden. Periode [[2π | 0,0172]] ≈ 365 Tage.'},
-{id:'m8-an-relativ',typ:'mc',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.1',ti:'Absolut und relativ',n:2,text:'Der Preis eines Fahrrads steigt von 800 € auf 1 000 €. Welche zwei Aussagen sind richtig?',opts:['Die absolute Änderung beträgt 200 €.','Die relative Änderung beträgt 25 %.','Die relative Änderung beträgt 20 %.','Sinkt der Preis danach um 25 %, kostet das Fahrrad wieder 800 €.','Die relative Änderung beträgt 1,25 %.'],fb:['','','[[200 | 1 000]] = 20 % wäre auf den neuen Preis bezogen. Die relative Änderung bezieht sich auf den alten Preis.','1 000 · 0,75 = 750 €. Um wieder auf 800 € zu kommen, muss der Preis um 20 % sinken.','1,25 ist der Faktor. Die Zunahme ist 25 %.'],hint:'Relative Änderung = [[neuer Wert − alter Wert | alter Wert]]',lsg:'Absolut: 1 000 − 800 = 200 €. Relativ: [[200 | 800]] = 0,25 = 25 %.'},
+{id:'m8-an-relativ',typ:'mc',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.1',ti:'Absolut und relativ',n:2,text:'Der Preis eines Fahrrads steigt von 800 € auf 1 000 €. Welche zwei Aussagen sind richtig?',opts:['Die absolute Änderung beträgt 200 €.','Die relative Änderung beträgt 25 %.','Die relative Änderung beträgt 20 %.','Sinkt der Preis danach um 25 %, kostet das Fahrrad wieder 800 €.','Die relative Änderung beträgt 1,25 %.'],fb:['','','[[200 | 1 000]] = 20 % wäre auf den neuen Preis bezogen. Die relative Änderung bezieht sich auf den alten Preis.','1 000 · 0,75 = 750 €. Um wieder auf 800 € zu kommen, muss der Preis um 20 % sinken.','1,25 ist der Faktor. Die Zunahme ist 25 %.'],hint:'Relative Änderung = [[neuer Wert − alter Wert | alter Wert]]',lsg:'Absolut: 1 000 − 800 = 200 €. Relativ: [[200 | 800]] = 0,25 = 25 %.'},
 {id:'m8-an-dq-temp',typ:'mc',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 1.3',ti:'Differenzenquotient deuten',text:'T(t) ist die Temperatur in °C, t Stunden nach Mitternacht. Was gibt der Ausdruck [[T(14) − T(6) | 8]] an?',opts:['die mittlere Änderung der Temperatur pro Stunde zwischen 6 Uhr und 14 Uhr','die Änderung der Temperatur zwischen 6 Uhr und 14 Uhr in °C','die momentane Änderungsrate der Temperatur um 10 Uhr','die durchschnittliche Temperatur zwischen 6 Uhr und 14 Uhr','um wie viel Prozent sich die Temperatur zwischen 6 Uhr und 14 Uhr geändert hat'],fb:['','Das ist nur der Zähler T(14) − T(6).','Momentan heißt: in einem Augenblick. Hier wird über 8 Stunden gemittelt.','Hier wird eine Änderung geteilt, es werden keine Temperaturen gemittelt.','Für die relative Änderung müsste man durch T(6) dividieren, nicht durch 8.'],hint:'Zähler: Änderung der Temperatur. Nenner: 14 − 6 = 8 Stunden.',lsg:'Differenzenquotient: Temperaturänderung von 6 bis 14 Uhr geteilt durch 8 Stunden. Das ist die mittlere Änderungsrate in °C pro Stunde.'},
 {id:'m8-an-max-2aus5',typ:'mc',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'f′ = 0 und f″ < 0',n:2,text:'Für eine Polynomfunktion f gilt f′(2) = 0 und f″(2) < 0. Welche zwei Aussagen sind richtig?',opts:['f hat an der Stelle x = 2 ein lokales Maximum.','Der Graph von f ist an der Stelle x = 2 rechtsgekrümmt (negativ gekrümmt).','f hat an der Stelle x = 2 eine Nullstelle.','f ist an der Stelle x = 2 streng monoton steigend.','f hat an der Stelle x = 2 eine Wendestelle.'],fb:['','','f′(2) = 0 sagt nichts über den Funktionswert f(2).','Die Tangente ist bei x = 2 waagrecht: f steigt dort nicht.','An einer Wendestelle wäre f″ = 0, hier ist f″(2) < 0.'],hint:'f′ = 0: waagrechte Tangente. f″ < 0: Der Graph ist nach unten gekrümmt wie ein Berg.',lsg:'Waagrechte Tangente und Rechtskrümmung: Der Graph hat bei x = 2 einen Hochpunkt.'},
 {id:'m8-an-vzw-luecke',typ:'luecke',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Vorzeichenwechsel von f′',text:'Für eine Funktion f gilt f′(1) = 0, außerdem f′(x) > 0 für x < 1 und f′(x) < 0 für x > 1. Dann hat f an der Stelle 1 {{ein lokales Maximum|ein lokales Minimum|einen Sattelpunkt}}, und f″(1) ist {{kleiner oder gleich 0|größer als 0|sicher ungleich 0}}.',hint:'f steigt bis 1, danach fällt f. Wie verhält sich f′ um die Stelle 1?',lsg:'f steigt, dann fällt f: lokales Maximum. f′ fällt bei 1 von + nach −, also ist f″(1) ≤ 0. Es kann auch 0 sein, zum Beispiel bei f(x) = −(x − 1)⁴.'},
@@ -986,6 +1061,103 @@ const BANK=[
 {id:'m8-ws-nv-regeln',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 3.5',ti:'σ-Regeln anwenden',n:2,text:'X ist normalverteilt mit μ = 80 und σ = 5. Welche zwei Aussagen sind richtig?',opts:['P(75 ≤ X ≤ 85) ≈ 0,683','P(X > 90) ≈ 0,023','P(X < 80) ≈ 0,4','P(X = 80) ≈ 0,08','P(70 ≤ X ≤ 90) ≈ 0,997'],fb:['','','Die Glocke ist symmetrisch um μ = 80: P(X < 80) = 0,5.','Für einen einzelnen Wert ist die Wahrscheinlichkeit 0.','70 bis 90 ist μ ± 2σ: etwa 0,954. 0,997 gilt für μ ± 3σ.'],hint:'75 bis 85 ist μ ± σ, 70 bis 90 ist μ ± 2σ.',lsg:'μ ± σ: 68,3 %. Außerhalb von μ ± 2σ liegen 4,6 %, davon die Hälfte rechts: P(X > 90) ≈ 0,023.'},
 /* --- Kurz-Check fürs Selbstlernen (22.12.2026) --- */
 {id:'m8-ws-nv-kurve',typ:'luecke',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'basis',gk:'WS 3.4',ti:'Die Glockenkurve',text:'Der Graph der Dichtefunktion einer Normalverteilung hat sein Maximum bei {{x = μ|x = σ|x = μ + σ}}. Seine Wendestellen liegen bei {{x = μ ± σ|x = μ ± 2σ|x = μ ± 3σ}}.',hint:'Die Glockenkurve ist symmetrisch um μ. Wo ändert sich die Krümmung?',lsg:'Die Glockenkurve ist symmetrisch um μ und hat dort ihr Maximum. Bei μ − σ und μ + σ wechselt sie von Links- zu Rechtskrümmung und zurück: Das sind die Wendestellen.'}
+,
+/* --- Fassung 3 (22.12.2026): Trainingsaufgaben mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen des BMB, CC BY 4.0) --- */
+{id:'m8-ag-kontext-woerter',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',format:'typ2',gk:'AG 2.1',ti:'Wörter lesen (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Leon liest ein Buch. In der ersten Minute liest er a Wörter. In der zweiten Minute liest er um 25 % weniger Wörter als in der ersten Minute, in der dritten Minute um 30 % weniger als in der zweiten Minute. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Mit welcher Formel kann man die Gesamtzahl A der in den ersten 3 Minuten gelesenen Wörter berechnen?',opts:['A = a + 0,75 · a + 0,75 · 0,7 · a','A = a + 0,75 · a + 0,7 · a','A = a + 0,25 · a + 0,3 · a','A = a − 0,25 · a − 0,3 · a','A = 3 · a − 0,55 · a'],fb:['','Die 30 % beziehen sich auf die zweite Minute: 0,7 · 0,75 · a.','So würde Leon in der 2. und 3. Minute nur 25 % bzw. 30 % von a lesen.','Das sind nur die Wörter der ersten Minute minus die Abnahmen.','Die 30 % beziehen sich auf die zweite Minute, nicht auf a.'],pkt:1,lsg:'2. Minute: 0,75 · a. 3. Minute: 0,7 · 0,75 · a = 0,525 · a. Zusammen A = a + 0,75 · a + 0,525 · a = 2,275 · a.'},
+ {text:'Leon liest in der ersten Minute 240 Wörter. Berechne die Gesamtzahl der Wörter in den ersten 3 Minuten.',f:'2.275*240',u:'',pkt:1,lsg:'A = 2,275 · 240 = {=ERG}',err:[['240+0.75*240+0.7*240','In der dritten Minute sind es 30 % weniger als in der zweiten: 0,7 · 180 = 126, nicht 0,7 · 240.']]},
+ {text:'An einem anderen Tag liest Leon in den ersten 3 Minuten 455 Wörter. Wie viele Wörter hat er in der ersten Minute gelesen?',f:'455/2.275',u:'',pkt:1,lsg:'455 = 2,275 · a, also a = [[455 | 2,275]] = {=ERG}'}
+],hint:'„Um 25 % weniger“ heißt: Es bleiben 75 %, also Faktor 0,75.',lsg:''},
+{id:'m8-ag-kontext-lampen',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',format:'typ2',gk:'AG 2.2, AG 2.4',ti:'Lampen für Straßenlaternen (Kontext)',quelle:'Idee nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Wintertermin 2022/23 (stark adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Eine Gemeinde tauscht die Lampen ihrer Straßenlaternen. Lampe A kostet 7,90 € und verursacht pro Betriebsstunde 0,02 € Stromkosten. Eine LED-Lampe kostet 15,90 € und verursacht pro Betriebsstunde 0,01 € Stromkosten. t ist die Betriebsdauer in Stunden. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Mit welcher Ungleichung kann man berechnen, ab welcher Betriebsdauer die LED-Lampe insgesamt billiger ist?',opts:['15,90 + 0,01 · t < 7,90 + 0,02 · t','15,90 + 0,01 · t > 7,90 + 0,02 · t','15,90 · t + 0,01 < 7,90 · t + 0,02','15,90 + 0,02 · t < 7,90 + 0,01 · t','0,01 · t < 0,02 · t'],fb:['','Das beschreibt, wann die LED-Lampe teurer ist.','Die Lampe kauft man einmal, die Stromkosten fallen pro Stunde an: 15,90 + 0,01 · t.','Die Stromkosten sind vertauscht.','Hier fehlen die Anschaffungskosten.'],pkt:1,lsg:'Kosten LED: 15,90 + 0,01 · t, Kosten Lampe A: 7,90 + 0,02 · t. Billiger heißt kleiner.'},
+ {text:'Ab wie vielen Betriebsstunden ist die LED-Lampe billiger?',f:'800',u:'',pkt:1,lsg:'15,90 + 0,01 · t < 7,90 + 0,02 · t. Minus 7,90 und minus 0,01 · t: 8 < 0,01 · t. Durch 0,01: t > {=ERG}. Ab 800 Betriebsstunden ist die LED-Lampe billiger.'},
+ {text:'Eine Laterne leuchtet pro Jahr 4 000 Stunden. Wie viel Euro spart man im ersten Jahr pro Laterne mit der LED-Lampe?',f:'(7.9+0.02*4000)-(15.9+0.01*4000)',u:'',pkt:1,lsg:'Lampe A: 7,90 + 0,02 · 4 000 = 87,90 €. LED: 15,90 + 0,01 · 4 000 = 55,90 €. Ersparnis: {=ERG} €.',err:[['0.01*4000','Das ist nur die Ersparnis beim Strom. Die LED-Lampe kostet in der Anschaffung 8 € mehr.']]}
+],hint:'Gesamtkosten = Anschaffung + Stromkosten pro Stunde · t',lsg:''},
+{id:'m8-fa-kontext-holz',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',format:'typ2',gk:'FA 2.2, FA 2.3',ti:'Holzvorrat (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Familie Gruber heizt mit einem Kachelofen. Zu Beginn des Winters hat sie 2,8 Tonnen Holz. Modellhaft werden pro Tag 18 kg Holz verbraucht. H(t) ist der verbleibende Holzvorrat in kg nach t Tagen. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt H?',opts:['H(t) = 2 800 − 18 · t','H(t) = 2,8 − 18 · t','H(t) = 2 800 + 18 · t','H(t) = 18 − 2 800 · t','H(t) = 2 800 · 0,982ᵗ'],fb:['','2,8 Tonnen sind 2 800 kg, und H(t) ist in kg angegeben.','Der Vorrat nimmt ab, die Steigung ist also negativ.','Startwert und Steigung sind vertauscht.','Das wäre eine Abnahme um 1,8 % pro Tag, nicht um 18 kg.'],pkt:1,lsg:'Startwert 2 800 kg, pro Tag 18 kg weniger: H(t) = 2 800 − 18 · t.'},
+ {text:'Wie viel kg Holz sind nach 30 Tagen noch vorhanden?',f:'2800-18*30',u:'',pkt:1,lsg:'H(30) = 2 800 − 18 · 30 = {=ERG} kg'},
+ {text:'Nach wie vielen Tagen ist der Holzvorrat aufgebraucht? Runde auf eine Nachkommastelle.',f:'2800/18',u:'',pkt:1,lsg:'2 800 − 18 · t = 0, also t = [[2 800 | 18]] ≈ {=ERG} Tage'},
+ {typ:'mc',text:'Was gibt die Zahl −18 in der Funktionsgleichung an?',opts:['Pro Tag nimmt der Holzvorrat um 18 kg ab.','Nach 18 Tagen ist der Vorrat aufgebraucht.','Der Holzvorrat nimmt pro Tag um 18 % ab.','Am Anfang sind 18 kg Holz vorhanden.','Der Vorrat reicht 18 Wochen.'],fb:['','Nach 18 Tagen sind erst 324 kg verbraucht.','Bei einer linearen Funktion ändert sich der Wert um denselben Betrag, nicht um denselben Prozentsatz.','Der Startwert ist 2 800 kg.','Die Steigung sagt, wie viel pro Tag dazukommt oder wegfällt.'],pkt:1,lsg:'Die Steigung k = −18 heißt: pro Tag 18 kg weniger.'}
+],hint:'Lineare Funktion: H(t) = Startwert + Änderung pro Tag · t',lsg:''},
+{id:'m8-ag-kontext-alm',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',format:'typ2',gk:'AG 2.5',ti:'Almhütte (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'In einer Almhütte gilt: 2 Käsebrote kosten gleich viel wie 9 Gläser Sodawasser. 1 Käsebrot und 2 Gläser Sodawasser kosten zusammen 6,50 €. k ist der Preis für 1 Käsebrot, s der Preis für 1 Glas Sodawasser (in Euro). Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welches Gleichungssystem passt?',opts:['I: 2 · k = 9 · s und II: k + 2 · s = 6,50','I: 9 · k = 2 · s und II: k + 2 · s = 6,50','I: 2 · k = 9 · s und II: 2 · k + s = 6,50','I: 2 · k + 9 · s = 0 und II: k + 2 · s = 6,50','I: k + s = 6,50 und II: 2 · k = 9 · s'],fb:['','So wären 9 Käsebrote so teuer wie 2 Gläser Sodawasser.','In II gehören 1 Käsebrot und 2 Gläser Sodawasser.','„Gleich viel“ heißt 2 · k = 9 · s, nicht Summe null.','Für 6,50 € bekommt man 1 Käsebrot und 2 Gläser, nicht je eines.'],pkt:1,lsg:'„2 Käsebrote kosten gleich viel wie 9 Gläser“: 2 · k = 9 · s. „1 Käsebrot und 2 Gläser kosten 6,50 €“: k + 2 · s = 6,50.'},
+ {text:'Berechne den Preis für 1 Käsebrot in Euro.',f:'4.5',u:'',pkt:1,lsg:'Aus I: k = 4,5 · s. In II einsetzen: 4,5 · s + 2 · s = 6,5, also 6,5 · s = 6,5 und s = 1. Damit k = {=ERG} €. Probe: 2 · 4,50 = 9 = 9 · 1.',err:[['1','Das ist der Preis für 1 Glas Sodawasser.']]},
+ {text:'Gegeben ist das Gleichungssystem I: 2 · x + 3 · y = 13 und II: 4 · x + c · y = 26. Für welche Zahl c hat es unendlich viele Lösungen?',f:'6',u:'',pkt:1,lsg:'II muss ein Vielfaches von I sein. 2 · I ergibt 4 · x + 6 · y = 26, also c = {=ERG}. Die beiden Geraden sind dann identisch.'}
+],hint:'Übersetze jeden Satz in eine Gleichung. Unendlich viele Lösungen: Eine Gleichung ist ein Vielfaches der anderen.',lsg:''},
+{id:'m8-fa-kontext-blobbing',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',format:'typ2',gk:'AG 2.3, FA 4.3',ti:'Blobbing (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Beim Blobbing springt eine Person auf ein Luftkissen im Wasser und schleudert so eine andere Person, den Blobber, in die Luft. Seine Höhe über dem Wasser ist näherungsweise h(t) = −5 · t² + 11,3 · t + 1,5 (t in Sekunden nach dem Wegschleudern, h(t) in Metern). Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'t in s',y:'h(t) in m',xmin:0,xmax:3,ymin:0,ymax:10,xstep:1,ystep:2,kurven:[{name:'h',f:'-5*x^2+11.3*x+1.5',von:0,bis:2.3857}]},teile:[
+ {text:'Berechne, wie lange sich der Blobber über dem Wasser befindet. Runde auf zwei Nachkommastellen.',f:'(11.3+sqrt(11.3^2+30))/10',u:'',pkt:1,lsg:'h(t) = 0 mit der Lösungsformel: t ≈ −0,13 (passt nicht) oder t ≈ {=ERG} s'},
+ {text:'Berechne die maximale Höhe des Blobbers in Metern. Runde auf zwei Nachkommastellen.',f:'-5*1.13^2+11.3*1.13+1.5',u:'',pkt:1,lsg:'Der Scheitel liegt bei t = [[11,3 | 10]] = 1,13 s (genau in der Mitte zwischen den Nullstellen). h(1,13) ≈ {=ERG} m'},
+ {typ:'mc',text:'Was bedeutet die Zahl 1,5 in diesem Zusammenhang?',opts:['Beim Wegschleudern ist der Blobber 1,5 m über dem Wasser.','Der Blobber ist 1,5 Sekunden in der Luft.','Die maximale Höhe beträgt 1,5 m.','Der Blobber steigt pro Sekunde um 1,5 m.','Nach 1,5 Sekunden landet der Blobber im Wasser.'],fb:['','Die Flugzeit ist die positive Nullstelle von h.','Die maximale Höhe ist der Scheitel, etwa 7,9 m.','Die Höhe ändert sich nicht gleichmäßig, h ist keine lineare Funktion.','Das ist die positive Nullstelle, etwa 2,4 s.'],pkt:1,lsg:'h(0) = 1,5: Zum Zeitpunkt t = 0 ist der Blobber 1,5 m über dem Wasser.'}
+],hint:'Landen heißt h(t) = 0. Der Scheitel liegt bei t = [[−b | 2a]].',lsg:''},
+{id:'m8-fa-kontext-bus',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',format:'typ2',gk:'FA 3.4',ti:'Busausflug (Kontext)',
+ text:'Ein Verein mietet für einen Ausflug einen Bus um 960 €. Die Kosten werden gleichmäßig auf alle Mitfahrenden aufgeteilt. K(n) sind die Kosten pro Person in Euro, wenn n Personen mitfahren. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'n (Personen)',y:'K(n) in €',xmin:0,xmax:60,ymin:0,ymax:100,xstep:10,ystep:20,kurven:[{name:'K',f:'960/x',von:9.6,bis:60}]},teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt K?',opts:['K(n) = [[960 | n]]','K(n) = 960 · n','K(n) = 960 − n','K(n) = [[n | 960]]','K(n) = 960 · n²'],fb:['','Dann würden die Kosten pro Person mit mehr Mitfahrenden steigen.','Dann würde jede weitere Person die Kosten nur um 1 € senken.','Das wäre der Anteil einer Person, nicht die Kosten in Euro.','Die Kosten pro Person sinken, wenn mehr mitfahren.'],pkt:1,lsg:'960 € werden durch n geteilt: K(n) = [[960 | n]].'},
+ {text:'Wie viel Euro zahlt jede Person, wenn 24 Personen mitfahren?',f:'960/24',u:'',pkt:1,lsg:'K(24) = [[960 | 24]] = {=ERG} €'},
+ {text:'Wie viele Personen müssen mindestens mitfahren, damit eine Person höchstens 30 € zahlt?',f:'32',u:'',pkt:1,lsg:'[[960 | n]] ≤ 30, also n ≥ [[960 | 30]] = {=ERG}'},
+ {typ:'mc',text:'Was passiert mit den Kosten pro Person, wenn doppelt so viele Personen mitfahren?',opts:['Sie halbieren sich.','Sie verdoppeln sich.','Sie bleiben gleich.','Sie sinken um 2 €.','Sie sinken auf ein Viertel.'],fb:['','Mehr Personen teilen sich dieselben 960 €.','Die 960 € werden auf mehr Personen verteilt.','Die Änderung hängt nicht von einem festen Betrag ab.','Ein Viertel wäre es bei viermal so vielen Personen.'],pkt:1,lsg:'Indirekt proportional: doppelt so viele Personen, halbe Kosten pro Person.'}
+],hint:'Kosten pro Person = Gesamtkosten : Anzahl der Personen',lsg:''},
+{id:'m8-fa-kontext-iod',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',format:'typ2',gk:'FA 5.2, FA 5.5',ti:'Iod-131 (Kontext)',
+ text:'Iod-131 wird in der Medizin verwendet und hat eine Halbwertszeit von 8 Tagen. Ein Präparat enthält am Anfang 80 mg Iod-131. N(t) ist die Masse in mg nach t Tagen. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Wie viel mg Iod-131 sind nach 24 Tagen noch vorhanden?',f:'80*0.5^3',u:'',pkt:1,lsg:'24 Tage sind 3 Halbwertszeiten: 80 → 40 → 20 → {=ERG} mg',err:[['80-3*40','Bei jeder Halbwertszeit halbiert sich die noch vorhandene Menge, es fallen nicht immer 40 mg weg.']]},
+ {typ:'mc',text:'Welche Gleichung beschreibt N näherungsweise (t in Tagen)?',opts:['N(t) = 80 · 0,917ᵗ','N(t) = 80 · 0,5ᵗ','N(t) = 80 − 5 · t','N(t) = 80 · 0,083ᵗ','N(t) = 80 · 1,083ᵗ'],fb:['','So würde sich die Masse jeden Tag halbieren, nicht alle 8 Tage.','Das wäre eine lineare Abnahme um 5 mg pro Tag.','Dann blieben pro Tag nur 8,3 % übrig.','1,083 wäre eine Zunahme.'],pkt:1,lsg:'Nach 8 Tagen ist nur mehr die Hälfte da: b⁸ = 0,5, also b = ⁸√0,5 ≈ 0,917.'},
+ {text:'Um wie viel Prozent nimmt die Masse pro Tag ab? Runde auf eine Nachkommastelle.',f:'100*(1-0.5^(1/8))',u:'',pkt:1,lsg:'Pro Tag bleiben etwa 91,7 %. Die Masse nimmt pro Tag um etwa {=ERG} % ab.'}
+],hint:'Halbwertszeit 8 Tage: Nach 8, 16, 24 … Tagen ist jeweils nur mehr die Hälfte da.',lsg:''},
+{id:'m8-ag-kontext-billard',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',format:'typ2',gk:'AG 3.3, AG 3.4',ti:'Poolbillard (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2023/24 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ein Poolbillardtisch ist von oben in einem Koordinatensystem dargestellt (Einheit: dm). Die weiße Kugel wird vom Punkt A = (18 | 6) in Richtung des Punktes B = (12 | 0) am Rand des Tisches gespielt. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in dm',y:'y in dm',xmin:0,xmax:24,ymin:0,ymax:12.77,xstep:2,ystep:2,yticks:[0,2,4,6,8,10,12],kurven:[{p:[[18,6],[12,0]],farbe:'#1f4e9e'}],marken:[{x:18,y:6,t:'A',pos:'r',punkt:1},{x:12,y:0,t:'B',pos:'ol',punkt:1}]},teile:[
+ {typ:'mc',text:'Welcher Vektor ist der Vektor von A nach B?',opts:['(−6, −6)','(6, 6)','(30, 6)','(−6, 6)','(6, −6)'],fb:['','Das ist der Vektor von B nach A. Rechne „Spitze minus Schaft“: B − A.','Die Koordinaten wurden addiert statt subtrahiert.','y-Koordinate: 0 − 6 = −6.','x-Koordinate: 12 − 18 = −6.'],pkt:1,lsg:'B − A = (12 − 18, 0 − 6) = (−6, −6)'},
+ {text:'Wie lang ist der Weg der Kugel von A nach B in dm? Runde auf zwei Nachkommastellen.',f:'sqrt(72)',u:'',pkt:1,lsg:'Länge = √((−6)² + (−6)²) = √72 ≈ {=ERG} dm'},
+ {typ:'mc',text:'Bei B prallt die Kugel vom Rand ab und rollt auf der Geraden X = B + t · (−1, 1) weiter. Welchen Punkt erreicht sie für t = 6?',opts:['(6 | 6)','(18 | 6)','(6 | −6)','(12 | 6)','(−6 | 6)'],fb:['','Das ist A. Die Kugel rollt nach dem Abprall nach links oben.','Die y-Koordinate: 0 + 6 · 1 = 6.','Die x-Koordinate ändert sich auch: 12 + 6 · (−1) = 6.','Zum Punkt B muss man 6 · (−1, 1) addieren.'],pkt:1,lsg:'(12, 0) + 6 · (−1, 1) = (12 − 6, 0 + 6) = (6 | 6)'}
+],hint:'Vektor von A nach B = B − A. Länge: √(x² + y²).',lsg:''},
+{id:'m8-ag-kontext-leiter',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',format:'typ2',gk:'AG 4.1',ti:'Leiter an der Wand (Kontext)',
+ text:'Eine 5 m lange Leiter lehnt an einer senkrechten Hauswand. Ihr Fuß steht 1,5 m von der Wand entfernt. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'in m',y:'in m',xmin:-1,xmax:8.4,ymin:0,ymax:5,xstep:1,ystep:1,kurven:[{p:[[0,0],[0,5]],farbe:'#888',strich:''},{p:[[-1,0],[8.4,0]],farbe:'#888',strich:''},{p:[[1.5,0],[0,4.77]],farbe:'#1f4e9e',strich:''}],marken:[{x:1.5,y:0,t:'α',pos:'ol'},{x:0.75,y:2.4,t:'5 m',pos:'r',punkt:false}]},teile:[
+ {text:'Berechne den Winkel α zwischen Leiter und Boden in Grad. Runde auf zwei Nachkommastellen.',f:'acos(0.3)*180/3.14159265',u:'',pkt:1,lsg:'cos α = [[1,5 | 5]] = 0,3, also α ≈ {=ERG}°'},
+ {text:'In welcher Höhe berührt die Leiter die Wand? Runde auf zwei Nachkommastellen.',f:'sqrt(25-2.25)',u:'',pkt:1,lsg:'Pythagoras: h = √(5² − 1,5²) = √22,75 ≈ {=ERG} m'},
+ {typ:'mc',text:'Für einen sicheren Stand soll der Winkel zwischen Leiter und Boden zwischen 65° und 75° liegen. Was gilt?',opts:['Die Leiter steht sicher, weil α ≈ 72,5° ist.','Die Leiter steht zu steil, weil α größer als 75° ist.','Die Leiter steht zu flach, weil α kleiner als 65° ist.','Das kann man ohne die Höhe der Wand nicht entscheiden.','Die Leiter steht sicher, weil 1,5 m kleiner als 5 m ist.'],fb:['','α ist etwa 72,5°, also kleiner als 75°.','α ist etwa 72,5°, also größer als 65°.','Für den Winkel reichen Leiterlänge und Abstand.','Der Abstand allein sagt nichts über den Winkel.'],pkt:1,lsg:'α ≈ 72,5° liegt zwischen 65° und 75°: Die Leiter steht sicher.'}
+],hint:'Die Leiter ist die Hypotenuse. Der Abstand zur Wand liegt am Winkel α an.',lsg:''},
+{id:'m8-an-kontext-foerderband',typ:'teile',m:8,th:'Analysis (AN)',stufe:'training',format:'typ2',gk:'AN 1.3, AN 2.1',ti:'Förderband am Übungshang (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2022/23 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Auf einem Übungshang bringt ein Förderband Kinder von der Einstiegsstelle (x = 0) zur Ausstiegsstelle (x = 70). Sein Verlauf wird durch h(x) = −[[1 | 42 875]] · x³ + [[3 | 1 225]] · x² beschrieben (x und h(x) in Metern). Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in m',y:'h(x) in m',xmin:0,xmax:70,ymin:0,ymax:5,xstep:10,ystep:1,kurven:[{name:'h',f:'-x^3/42875+3*x^2/1225',von:0,bis:70}]},teile:[
+ {text:'Berechne den Höhenunterschied zwischen Einstiegs- und Ausstiegsstelle in Metern.',f:'4',u:'',pkt:1,lsg:'h(70) − h(0) = −8 + 12 − 0 = {=ERG} m'},
+ {text:'Berechne die mittlere Steigung des Förderbands in Prozent. Runde auf zwei Nachkommastellen.',f:'400/70',u:'',pkt:1,lsg:'[[h(70) − h(0) | 70 − 0]] = [[4 | 70]] ≈ 0,0571, also etwa {=ERG} %',err:[['4/70','Das ist die Steigung als Dezimalzahl. In Prozent: mal 100.']]},
+ {text:'Berechne die Steigung an der Stelle x = 35 in Prozent. Runde auf zwei Nachkommastellen.',f:'100*(-3*35^2/42875+6*35/1225)',u:'',pkt:1,lsg:'h′(x) = −[[3 | 42 875]] · x² + [[6 | 1 225]] · x, h′(35) ≈ 0,0857, also etwa {=ERG} %. Das ist die größte Steigung des Förderbands.'}
+],hint:'Mittlere Steigung: Differenzenquotient. Steigung an einer Stelle: Ableitung.',lsg:''},
+{id:'m8-an-kontext-rutsche',typ:'teile',m:8,th:'Analysis (AN)',stufe:'training',format:'typ2',gk:'AN 3.3',ti:'Kinderrutsche (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2023/24 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Die Rutschfläche einer Kinderrutsche wird von der Seite gesehen durch g(x) = −0,2 · x³ + 0,6 · x² + 0,2 mit 0 ≤ x ≤ 2 beschrieben (x und g(x) in Metern). Aus Sicherheitsgründen darf der Neigungswinkel an keiner Stelle größer als 40° sein. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in m',y:'g(x) in m',xmin:0,xmax:2.4,ymin:0,ymax:1.277,xstep:0.5,ystep:0.2,yticks:[0,0.2,0.4,0.6,0.8,1,1.2],kurven:[{name:'g',f:'-0.2*x^3+0.6*x^2+0.2',von:0,bis:2}]},teile:[
+ {text:'An welcher Stelle x ist die Rutsche am steilsten?',f:'1',u:'',pkt:1,lsg:'Am steilsten ist sie an der Wendestelle: g″(x) = −1,2 · x + 1,2 = 0, also x = {=ERG}.'},
+ {text:'Berechne den größten Neigungswinkel in Grad. Runde auf zwei Nachkommastellen.',f:'atan(0.6)*180/3.14159265',u:'',pkt:1,lsg:'g′(x) = −0,6 · x² + 1,2 · x, g′(1) = 0,6. tan α = 0,6, also α ≈ {=ERG}°'},
+ {typ:'mc',text:'Wird die Sicherheitsvorschrift eingehalten?',opts:['Ja, der größte Neigungswinkel beträgt etwa 31°.','Nein, bei x = 2 ist die Rutsche 40° steil.','Ja, weil g(2) = 1 ist.','Nein, weil g′(1) = 0,6 größer als 0,4 ist.','Das kann man nur mit einer Zeichnung entscheiden.'],fb:['','Bei x = 2 ist g′(2) = 0, dort ist die Rutsche waagrecht.','Die Höhe sagt nichts über die Steilheit.','Die Steigung 0,6 entspricht etwa 31°, nicht 40°.','Mit g′ kann man die Steilheit an jeder Stelle berechnen.'],pkt:1,lsg:'Der größte Neigungswinkel ist etwa 31° ≤ 40°: Die Vorschrift wird eingehalten.'}
+],hint:'Die steilste Stelle ist dort, wo g′ am größten ist, also wo g″ = 0 ist.',lsg:''},
+{id:'m8-an-kontext-gondel',typ:'teile',m:8,th:'Analysis (AN)',stufe:'training',format:'typ2',gk:'AN 4.3',ti:'Gondel in der Talstation (Kontext)',quelle:'Idee nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2023/24 (adaptiert, eigene Werte). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Eine Seilbahngondel fährt in die Talstation ein und wird abgebremst. Das Diagramm zeigt ihre Geschwindigkeit v(t) in m/s, t in Sekunden. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'t in s',y:'v(t) in m/s',xmin:0,xmax:11,ymin:0,ymax:6,xstep:1,ystep:1,kurven:[{p:[[0,5],[2,5],[6,1],[11,1]],farbe:'#1f4e9e'}]},teile:[
+ {text:'Ermittle den Weg in Metern, den die Gondel im Zeitintervall [0; 11] zurücklegt.',f:'27',u:'',pkt:1,lsg:'Weg = Fläche unter dem Graphen: 2 · 5 + [[5 + 1 | 2]] · 4 + 5 · 1 = 10 + 12 + 5 = {=ERG} m'},
+ {text:'Berechne die Beschleunigung im Zeitintervall [2; 6] in m/s².',f:'-1',u:'',pkt:1,lsg:'a = [[1 − 5 | 6 − 2]] = {=ERG} m/s². Das Minus heißt: Die Gondel wird langsamer.',err:[['1','Die Gondel wird langsamer, die Beschleunigung ist also negativ.']]},
+ {typ:'mc',text:'Was gibt ∫₀¹¹ v(t) dt an?',opts:['den in den 11 Sekunden zurückgelegten Weg in m','die mittlere Geschwindigkeit in m/s','die Beschleunigung nach 11 s','die Geschwindigkeit nach 11 s','die Zeit, die die Gondel zum Bremsen braucht'],fb:['','Die mittlere Geschwindigkeit wäre das Integral geteilt durch 11.','Die Beschleunigung ist die Ableitung von v.','Das ist v(11) = 1 m/s.','Das Integral ergibt eine Länge, keine Zeit.'],pkt:1,lsg:'Das Integral der Geschwindigkeit ist der zurückgelegte Weg.'}
+],hint:'Der Weg ist die Fläche unter dem Geschwindigkeit-Zeit-Graphen. Zerlege sie in Rechteck, Trapez, Rechteck.',lsg:''},
+{id:'m8-ws-kontext-heuschnupfen',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',format:'typ2',gk:'WS 3.2, WS 3.3',ti:'Heuschnupfen (Kontext)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'In einem Land hat eine zufällig ausgewählte Person mit einer Wahrscheinlichkeit von 14,8 % Heuschnupfen. Für eine Studie werden 50 Personen zufällig ausgewählt. X ist die Anzahl der Personen mit Heuschnupfen unter diesen 50. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne den Erwartungswert von X.',f:'50*0.148',u:'',pkt:1,lsg:'E(X) = n · p = 50 · 0,148 = {=ERG}'},
+ {text:'Berechne die Wahrscheinlichkeit, dass genau 7 Personen Heuschnupfen haben. Runde auf vier Nachkommastellen.',f:'binP(50,0.148,7)',u:'',pkt:1,lsg:'P(X = 7) = (50 über 7) · 0,148⁷ · 0,852⁴³ ≈ {=ERG}'},
+ {text:'Berechne die Wahrscheinlichkeit, dass mindestens 10 Personen Heuschnupfen haben. Runde auf vier Nachkommastellen.',f:'1-binF(50,0.148,9)',u:'',pkt:1,lsg:'P(X ≥ 10) = 1 − P(X ≤ 9) ≈ {=ERG}',err:[['1-binF(50,0.148,10)','Das ist P(X ≥ 11). „Mindestens 10“ heißt 1 − P(X ≤ 9).'],['binF(50,0.148,9)','Das ist P(X ≤ 9), die Gegenwahrscheinlichkeit.']]},
+ {typ:'mc',text:'In einer anderen Studie werden 100 Personen untersucht. Welches Ereignis hat die Wahrscheinlichkeit „Summe von k = 50 bis 70 über (100 über k) · 0,852ᵏ · 0,148¹⁰⁰⁻ᵏ“?',opts:['Mindestens 50 und höchstens 70 der 100 Personen haben keinen Heuschnupfen.','Mindestens 50 und höchstens 70 der 100 Personen haben Heuschnupfen.','Genau 50 oder genau 70 der 100 Personen haben keinen Heuschnupfen.','Mehr als 50 und weniger als 70 der 100 Personen haben keinen Heuschnupfen.','Höchstens 50 der 100 Personen haben Heuschnupfen.'],fb:['','0,852 ist die Wahrscheinlichkeit für „kein Heuschnupfen“, und sie steht mit der Hochzahl k.','Die Summe läuft über alle k von 50 bis 70.','Die Grenzen 50 und 70 gehören dazu.','Hier geht es um 50 bis 70 Personen ohne Heuschnupfen.'],pkt:1,lsg:'0,852ᵏ: k Personen ohne Heuschnupfen. Summiert wird von k = 50 bis k = 70.'}
+],hint:'X ist binomialverteilt mit n = 50 und p = 0,148. „Mindestens“ geht leichter über die Gegenwahrscheinlichkeit.',lsg:''},
+{id:'m8-ws-kontext-led',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',format:'typ2',gk:'WS 3.4, WS 3.5',ti:'Lebensdauer von LED-Lampen (Kontext)',
+ text:'Die Lebensdauer X einer bestimmten LED-Lampe ist annähernd normalverteilt mit μ = 20 000 Stunden und σ = 1 500 Stunden. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'Lebensdauer in Stunden',y:'Dichte',xmin:14000,xmax:26000,ymin:0,ymax:0.0003,xticks:[15500,17000,18500,20000,21500,23000,24500],yticks:[0],kurven:[{name:'f',f:'normD(20000,1500,x)'}]},teile:[
+ {text:'Berechne die Wahrscheinlichkeit, dass eine Lampe weniger als 18 000 Stunden hält. Runde auf vier Nachkommastellen.',f:'normF(20000,1500,18000)',u:'',pkt:1,lsg:'P(X < 18 000) ≈ {=ERG}',err:[['1-normF(20000,1500,18000)','Das ist P(X > 18 000).']]},
+ {typ:'mc',text:'Welcher Anteil der Lampen hält zwischen 18 500 und 21 500 Stunden?',opts:['etwa 68,3 %','etwa 95,4 %','etwa 99,7 %','etwa 50 %','etwa 34,1 %'],fb:['','95,4 % gilt für μ ± 2σ, also 17 000 bis 23 000 Stunden.','99,7 % gilt für μ ± 3σ.','50 % liegen unter μ.','34,1 % liegen nur zwischen μ und μ + σ.'],pkt:1,lsg:'18 500 bis 21 500 ist μ ± σ: etwa 68,3 %.'},
+ {text:'Nur 5 % der Lampen sollen vor Ende der Garantiezeit ausfallen. Berechne die Garantiezeit in Stunden (auf ganze Stunden).',f:'normQ(20000,1500,0.05)',u:'',pkt:1,lsg:'Gesucht ist das 5-%-Quantil: P(X ≤ g) = 0,05, also g ≈ {=ERG} Stunden.'}
+],hint:'μ ± σ: 68,3 %, μ ± 2σ: 95,4 %. Für „höchstens 5 %“ brauchst du ein Quantil.',lsg:''}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -1006,6 +1178,7 @@ function inst(t,seed,fixed){
   if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
   if(t.typ==='zuord')return{vals,zorder:shuffle([...zuordR(t).keys()],rng)};
   if(t.typ==='teile')return{vals,parts:t.teile.map((x,j)=>inst(x,seed+'#'+j,vals))};
+  if(t.typ==='einordnen')return{vals,korder:shuffle([...t.karten.keys()],rng)};
   if(isOffen(t)||t.typ==='tabelle'||t.typ==='klick')return{vals};
   if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
@@ -1168,11 +1341,14 @@ function bankView(){
   <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span>${katChips(x)}</button>`).join('')||(s1?`<p class="mut">Noch keine Aufgaben für die ${esc(bmL(st.bm))}. Mit „Eigene Aufgabe“ legen Sie welche an.${st.oberst?'':' Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet.'}</p>`:'<p class="mut">Keine Aufgaben.</p>')}</div>
   <div>${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur bei den Schularbeiten.</p>':''}${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
 }
-function taskBody(t,I,key,locked,fb,showL){
+const quelleHTML=t=>t&&t.quelle?`<p class="small mut quelle">${esc(t.quelle)}</p>`:'';
+function taskBody(t,...a){return taskBody0(t,...a)+quelleHTML(t)}
+function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='einordnen')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
@@ -1189,6 +1365,7 @@ function lsgIn(t,I){
   if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tpl(t.lsg,I.vals,{})}</div>`:''}`;
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
@@ -1210,6 +1387,7 @@ function varsToText(v){return Object.entries(v||{}).map(([n,x])=>x&&x.w?`${n}: $
 function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const lm=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+(?:\s*;\s*-?[\d.,]+)+)\s*;?$/);if(lm){if(RESERVED.has(lm[1]))throw new Error('„'+lm[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');o[lm[1]]={w:lm[2].split(';').map(x=>parseFloat(x.trim().replace(',','.')))};continue}const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
 function taskEditor(){
   const t=st.editT;
+  if(t.typ==='einordnen')return`<h2>Einordnen</h2><div class="card"><p>Einordnen-Aufgaben lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Tests verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='klick')return`<h2>Klick ins Diagramm</h2><div class="card"><p>Klick-Aufgaben lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Tests verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='tabelle')return`<h2>Tabellen-Aufgabe</h2><div class="card"><p>Aufgaben zum Ausfüllen einer Tabelle lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='teile')return`<h2>Mehrteilige Aufgabe</h2><div class="card"><p>Mehrteilige Aufgaben (Typ 2) lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
@@ -1425,6 +1603,7 @@ function mcCheck(t,key,I,tol){
     const fbs=wrong.map(v=>t.fb?.[+v]).filter(Boolean);
     return{ok:false,ans,code:'mc'+wrong.join('+'),msg:`${n-wrong.length} von ${n} Kreuzen ${n-wrong.length===1?'stimmt':'stimmen'}.`+(fbs.length?' '+fbs.join(' '):'')}}
   if(t.typ==='klick')return klickCheck(t,key,I);
+  if(t.typ==='einordnen')return einCheck(t,key,I);
   if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
@@ -2021,8 +2200,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Bild der Zahlenmengen, Begriffe an kurzen Beispielen, eigene Folie „Formeln umformen“ mit Umformungen untereinander. Beim Präsentieren erscheinen Lösungen per Klick.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.",
   "schritte": [
@@ -2034,7 +2213,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Term, Gleichung, Äquivalenz",
-    "text": "2x = 6 und x² = 9: Beide Gleichungen haben die Lösung 3. **Sind sie deshalb äquivalent?**\n\n[[Klick]]\n\nNein. x² = 9 hat noch eine zweite Lösung: −3, denn (−3)² = 9. **Äquivalent** heißt: Die Gleichungen haben genau dieselben Lösungen.\n\n[[Klick]]\n\n| Begriff | kurzes Beispiel |\n| Term | 2x + 5 (kein Gleichheitszeichen) |\n| Gleichung | 2x + 5 = 11 |\n| Lösung | 3, denn 2 · 3 + 5 = 11 |\n| Formel | A = a · b (Fläche eines Rechtecks) |\n| äquivalent | 2x + 5 = 11 und 2x = 6: beide nur mit der Lösung 3 |\n\n**Äquivalenzumformungen** ändern die Lösungen nicht:\n\n~ 2x + 5 = 11 | − 5\n~ 2x = 6 | : 2\n~ x = 3\n\n[[Klick]]\n\n> **Keine Äquivalenzumformungen:**\n> Quadrieren: Aus x = 3 wird x² = 9, dazu kommt die Lösung −3.\n> Mit 0 multiplizieren: Aus x = 3 wird 0 = 0, das stimmt für jedes x.\n> Durch x dividieren: Aus x² = 3x wird x = 3, die Lösung 0 geht verloren."
+    "text": "2x = 6 und x² = 9: Beide Gleichungen haben die Lösung 3. **Sind sie deshalb äquivalent?**\n\n[[Klick]]\n\n~ 2x = 6 | : 2\n~ x = 3\n~ L = {3}\n~~\n~ x² = 9 | ±√\n~ x = ±3\n~ L = {−3; 3}\n\n[[Klick]]\n\nNein. Die Lösungsmengen sind verschieden: x² = 9 hat noch die Lösung −3, denn (−3)² = 9. Beim Wurzelziehen darf das ± nicht fehlen.\n**Äquivalent** heißt: Die Gleichungen haben genau dieselbe Lösungsmenge.\n\n[[Klick]]\n\n| Begriff | kurzes Beispiel |\n| Term | 2x + 5 (kein Gleichheitszeichen) |\n| Gleichung | 2x + 5 = 11 |\n| Lösungsmenge | L = {3}, denn 2 · 3 + 5 = 11 |\n| Formel | A = a · b (Fläche eines Rechtecks) |\n| äquivalent | 2x + 5 = 11 und 2x = 6: beide mit L = {3} |\n\n**Äquivalenzumformungen** ändern die Lösungsmenge nicht:\n\n[[Bild waage]]\n\n~ 2x + 5 = 11 | − 5\n~ 2x = 6 | : 2\n~ x = 3\n~} drei äquivalente Gleichungen, alle mit L = {3}\n\n[[Klick]]\n\n> **Keine Äquivalenzumformungen:**\n> Quadrieren: Aus x = 3 wird x² = 9, dazu kommt die Lösung −3.\n> Mit 0 multiplizieren: Aus x = 3 wird 0 = 0, das stimmt für jedes x.\n> Durch x dividieren: Aus x² = 3x wird x = 3, die Lösung 0 geht verloren."
    },
    {
     "typ": "text",
@@ -2050,7 +2229,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ag-zahlen-2aus5",
+     "m8-ag-zahlen-einordnen",
      "m8-ag-begriffe-luecke",
      "m8-ag-term-aufstellen"
     ],
@@ -2060,6 +2239,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
     "text": "> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> Rational = Bruch = endliche oder periodische Dezimalzahl. Irrational: √2, π. In ℂ gilt i² = −1.\n> Term 2x + 5, Gleichung 2x + 5 = 11, Formel A = a · b\n> Äquivalent = dieselben Lösungen. Quadrieren, mal 0 und durch x sind keine Äquivalenzumformungen.\n> Formel umformen: auf beiden Seiten dasselbe, Schritt für Schritt untereinander\n\n**Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-woerter"
+    ]
    },
    {
     "typ": "aufgaben",
@@ -2077,8 +2263,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -2121,7 +2307,72 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wie viele Lösungen hat eine lineare Gleichung?",
-    "text": "Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0."
+    "text": "Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n[[Grafik 1]]\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1,
+      "xmax": 5,
+      "ymin": 0,
+      "ymax": 16,
+      "xstep": 1,
+      "ystep": 2,
+      "kurven": [
+       {
+        "f": "2*x+5",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       },
+       {
+        "f": "2*x+3",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "f": "x+5",
+        "von": -1,
+        "bis": 5,
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 7,
+        "t": "x = 2",
+        "pos": "ur"
+       },
+       {
+        "x": 3.0,
+        "y": 12.4,
+        "t": "2x + 5",
+        "pos": "ol",
+        "punkt": false
+       },
+       {
+        "x": 4.15,
+        "y": 10.5,
+        "t": "2x + 3",
+        "pos": "r",
+        "punkt": false
+       },
+       {
+        "x": 4.15,
+        "y": 8.1,
+        "t": "x + 5",
+        "pos": "r",
+        "punkt": false
+       }
+      ],
+      "unter": "Linke und rechte Seite als Geraden: Blau und Grün schneiden sich bei x = 2, also genau eine Lösung. Blau und Rot sind parallel, also keine Lösung. Wäre es dieselbe Gerade, gäbe es unendlich viele Lösungen."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -2145,6 +2396,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-lampen"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-gl-mischung",
@@ -2159,8 +2417,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.",
   "schritte": [
@@ -2373,6 +2631,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-holz"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-eigenschaften",
@@ -2387,15 +2652,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Neues Beispiel mit zwei Kerzen. Beim Präsentieren erscheinen Lösungen erst per Klick, Umformungen untereinander.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Gleichungssysteme lösen",
-    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
+    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
    },
    {
     "typ": "text",
@@ -2497,6 +2762,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-alm"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-lgs-theater",
@@ -2511,8 +2783,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -2660,6 +2932,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-blobbing"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-qg-nullst",
@@ -2674,8 +2953,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -2687,7 +2966,54 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Indirekte Proportionalität",
-    "text": "Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?\n\n[[Klick]]\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel."
+    "text": "Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?\n\n[[Klick]]\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n[[Grafik 1]]\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel.",
+    "graphs": [
+     {
+      "x": "Personen x",
+      "y": "Stunden t(x)",
+      "xmin": 0,
+      "xmax": 7,
+      "ymin": 0,
+      "ymax": 14,
+      "xstep": 1,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "t",
+        "f": "12/x",
+        "von": 0.86,
+        "bis": 7
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": 12,
+        "t": "(1 | 12)",
+        "pos": "r"
+       },
+       {
+        "x": 2,
+        "y": 6,
+        "t": "(2 | 6)",
+        "pos": "ur"
+       },
+       {
+        "x": 3,
+        "y": 4,
+        "t": "(3 | 4)",
+        "pos": "ur"
+       },
+       {
+        "x": 6,
+        "y": 2,
+        "t": "(6 | 2)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "t(x) = [[12 | x]]: Die Punkte liegen auf einer Hyperbel. x · t(x) ist immer 12."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -2790,6 +3116,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-bus"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-pot-licht",
@@ -2804,8 +3137,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
@@ -2934,6 +3267,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-fa-kontext-iod"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-exp-param",
@@ -2948,15 +3288,165 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor."
+    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n[[Grafik 1]]\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -0.5,
+      "xmax": 7.02,
+      "ymin": -0.5,
+      "ymax": 3.5,
+      "xstep": 1,
+      "ystep": 1,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7
+      ],
+      "yticks": [
+       0,
+       1,
+       2,
+       3
+      ],
+      "kurven": [
+       {
+        "p": [
+         [
+          0,
+          0
+         ],
+         [
+          4,
+          1
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          3.687,
+          1.065
+         ],
+         [
+          4,
+          1
+         ],
+         [
+          3.754,
+          0.795
+         ]
+        ],
+        "farbe": "#1f4e9e",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4,
+          1
+         ],
+         [
+          5,
+          3
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4.747,
+          2.805
+         ],
+         [
+          5,
+          3
+         ],
+         [
+          4.996,
+          2.68
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          0,
+          0
+         ],
+         [
+          5,
+          3
+         ]
+        ],
+        "farbe": "#1e8449",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          4.681,
+          2.971
+         ],
+         [
+          5,
+          3
+         ],
+         [
+          4.825,
+          2.732
+         ]
+        ],
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2.2,
+        "y": 0.55,
+        "t": "a = (4, 1)",
+        "pos": "ur",
+        "punkt": false
+       },
+       {
+        "x": 4.55,
+        "y": 2,
+        "t": "b = (1, 2)",
+        "pos": "r",
+        "punkt": false
+       },
+       {
+        "x": 2.2,
+        "y": 1.45,
+        "t": "a + b = (5, 3)",
+        "pos": "ol",
+        "punkt": false
+       }
+      ],
+      "unter": "Vektoren addieren heißt Pfeile aneinanderhängen: (4, 1) + (1, 2) = (5, 3)."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -3126,6 +3616,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-billard"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-vek-deuten",
@@ -3140,8 +3637,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
@@ -3324,6 +3821,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ag-kontext-leiter"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-trig-turm",
@@ -3338,15 +3842,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Vier Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -3400,13 +3904,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        {
         "x": 0,
         "y": 20000,
-        "t": "2020: 20 000",
+        "t": "2020: 20 000",
         "pos": "ur"
        },
        {
         "x": 5,
         "y": 23000,
-        "t": "2025: 23 000",
+        "t": "2025: 23 000",
         "pos": "ol"
        },
        {
@@ -3419,12 +3923,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        {
         "x": 5,
         "y": 21500,
-        "t": "ΔP = 3 000",
+        "t": "ΔP = 3 000",
         "pos": "r",
         "punkt": false
        }
       ],
-      "unter": "Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr."
+      "unter": "Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr."
      }
     ]
    },
@@ -3486,7 +3990,36 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung."
+    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2,
+      "ymin": -6,
+      "ymax": 16,
+      "xstep": 0.5,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "2*x^3-5*x+7",
+        "von": -2,
+        "bis": 2
+       },
+       {
+        "name": "f′",
+        "f": "6*x^2-5",
+        "von": -1.85,
+        "bis": 1.85,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "unter": "f(x) = 2x³ − 5x + 7 (blau) und f′(x) = 6x² − 5 (rot): Wo f′ negativ ist, fällt f. Wo f′ = 0 ist, hat f einen Hoch- oder Tiefpunkt."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -3505,6 +4038,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-foerderband"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-relativ",
@@ -3519,8 +4059,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.",
   "schritte": [
@@ -3642,7 +4182,62 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″.\n\n**Kurz nachgedacht:** „Der Graph hat in H(2 | 5) einen Hochpunkt.“ Wie viele Gleichungen stecken in diesem Satz?\n\n[[Klick]]\n\nZwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum)."
+    "text": "f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″.\n\n**Kurz nachgedacht:** „Der Graph hat in H(2 | 5) einen Hochpunkt.“ Wie viele Gleichungen stecken in diesem Satz?\n\n[[Klick]]\n\nZwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum).\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1,
+      "xmax": 3.5,
+      "ymin": 0,
+      "ymax": 6,
+      "xstep": 0.5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "-0.5*x^3+1.5*x^2+3",
+        "von": -1,
+        "bis": 3.45
+       },
+       {
+        "p": [
+         [
+          1.2,
+          5
+         ],
+         [
+          2.8,
+          5
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 5,
+        "t": "H(2 | 5)",
+        "pos": "ol"
+       },
+       {
+        "x": 0,
+        "y": 3,
+        "t": "f(0) = 3",
+        "pos": "ur"
+       },
+       {
+        "x": 1,
+        "y": 4,
+        "t": "W",
+        "pos": "ul"
+       }
+      ],
+      "unter": "Hochpunkt H(2 | 5): Der Punkt liegt auf dem Graphen, also f(2) = 5, und die Tangente ist waagrecht (rot), also f′(2) = 0. Im Wendepunkt W gilt f″(1) = 0."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -3661,6 +4256,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-rutsche"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-max-2aus5",
@@ -3675,8 +4277,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
@@ -3739,7 +4341,34 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9"
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 3.5,
+      "ymin": 0,
+      "ymax": 12,
+      "xstep": 0.5,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^2",
+        "von": 0,
+        "bis": 3.45,
+        "fuell": {
+         "von": 0,
+         "bis": 3,
+         "farbe": "#1e8449",
+         "deck": 0.3
+        }
+       }
+      ],
+      "unter": "∫₀³ x² dx = F(3) − F(0) = 9: So groß ist die grüne Fläche unter f(x) = x²."
+     }
+    ]
    },
    {
     "typ": "text",
@@ -4036,6 +4665,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-an-kontext-gondel"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-an-stamm-bed",
@@ -4050,15 +4686,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
     "graphs": [
      {
       "x": "Lernzeit in Stunden pro Woche",
@@ -4291,6 +4927,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ws-kontext-heuschnupfen"
+    ]
+   },
+   {
+    "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
      "m8-ws-kennzahl",
@@ -4305,8 +4948,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
+  "v": 3,
+  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -4535,6 +5178,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       ],
       "unter": "Dunkel: μ ± σ (68,3 %). Bis zum mittleren Ton: μ ± 2σ (95,4 %). Ganz: μ ± 3σ (99,7 %)."
      }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgabe mit Kontext",
+    "aufgaben": [
+     "m8-ws-kontext-led"
     ]
    },
    {
@@ -5120,7 +5770,7 @@ const BILDER={
   svg(){const B=[['ℂ','komplexe Zahlen','#7d3c98','#f5eef8',6,6,548,328],['ℝ','reelle Zahlen','#1f4e9e','#eaf1fb',18,58,444,266],['ℚ','rationale Zahlen','#1e8449','#e9f7ef',30,110,340,204],['ℤ','ganze Zahlen','#a04000','#fef5e7',42,162,236,142],['ℕ','natürliche Zahlen','#c0392b','#fdedec',54,214,132,80]];
    let o=B.map(([s,n,c,f,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="${c}" stroke-width="2"/>`+svgT(x+12,y+23,s,{s:21,b:1,c})+svgT(x+12,y+42,n,{s:13,c,b:1})).join('');
    const E=(x,y,t)=>svgT(x,y,t,{s:16,a:'middle'});
-   o+=svgT(540,30,'i² = −1',{s:15,a:'end',c:'#7d3c98',b:1})+E(508,130,'i')+E(508,185,'2 + 3i')+E(508,240,'−5i');
+   o+=E(508,130,'i')+E(508,185,'2 + 3i')+E(508,240,'−5i');
    o+=svgRt(400,165,'2',{s:16})+E(416,215,'π')+svgRt(396,265,'10',{s:16});
    o+=svgFr(324,190,'3','7',{s:16})+E(324,250,'−0,25')+E(324,290,'0,333…');
    o+=E(232,238,'−1')+E(232,266,'−107')+E(232,294,'−5');
@@ -5165,7 +5815,24 @@ const BILDER={
   svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
    o+=`<path d="M150 280 A130 34 0 0 1 410 280" fill="none" stroke="#1f4e9e" stroke-width="1.8" stroke-dasharray="6 5"/>`;
    o+=svgL(280,44,280,280,'#c0392b',3,'7 5')+svgL(280,280,410,280,'#1e8449',3)+`<path d="M292 280 V268 H280" fill="none" stroke="#222" stroke-width="1.6"/><circle cx="280" cy="280" r="3.5" fill="#222"/>`;
-   o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}}
+   o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}},
+ waage:{alt:'Waage im Gleichgewicht: links zwei Kästchen x und 5 Einerkugeln, rechts 11 Einerkugeln.',
+  unter:'Eine Gleichung ist wie eine Waage im Gleichgewicht. Nimmt man auf beiden Seiten 5 weg (− 5) und halbiert dann (: 2), bleibt sie im Gleichgewicht: x = 3.',
+  svg(){const K=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#f5b041" stroke="#a04000" stroke-width="1.5"/>`+svgT(x,y+4,'1',{s:11,a:'middle',b:1,c:'#6e2c00'});
+   const X=x=>`<rect x="${x}" y="160" width="36" height="36" rx="5" fill="#1f4e9e"/>`+svgT(x+18,184,'x',{s:20,a:'middle',b:1,c:'#fff'});
+   const Sch=(cx)=>svgL(cx,110,cx-68,198,'#666',1.6)+svgL(cx,110,cx+68,198,'#666',1.6)+`<path d="M${cx-80} 198 Q${cx} 228 ${cx+80} 198 Z" fill="#d5d8dc" stroke="#7b7d7d" stroke-width="2"/>`;
+   let o=`<rect x="220" y="300" width="120" height="14" rx="4" fill="#7b7d7d"/>`+svgL(280,112,280,300,'#7b7d7d',7)+svgL(100,110,460,110,'#566573',6)+svgP([[268,120],[292,120],[280,100]],'#566573');
+   o+=Sch(100)+Sch(460)+X(36)+X(76)+[122,141,160].map(x=>K(x,188)).join('')+[131,150].map(x=>K(x,170)).join('');
+   o+=[410,430,450,470,490,510].map(x=>K(x,188)).join('')+[420,440,460,480,500].map(x=>K(x,170)).join('');
+   o+=svgT(100,62,'2x + 5',{s:26,b:1,a:'middle',c:'#1f4e9e'})+svgT(280,62,'=',{s:30,b:1,a:'middle'})+svgT(460,62,'11',{s:26,b:1,a:'middle',c:'#1f4e9e'});return o}},
+ kaffee:{alt:'Zwei Kaffee und ein Kuchen kosten 11 Euro. Ein Kaffee und zwei Kuchen kosten 13 Euro.',
+  unter:'Zwei Unbekannte (Preis von Kaffee und Kuchen), zwei Informationen: daraus werden zwei Gleichungen.',
+  svg(){const T=(x,y)=>`<ellipse cx="${x}" cy="${y+26}" rx="32" ry="6" fill="#d5d8dc"/><path d="M${x+18} ${y-10} q20 0 17 15 q-3 11 -19 9" fill="none" stroke="#6e2c00" stroke-width="5"/>`+svgP([[x-24,y-20],[x+24,y-20],[x+17,y+24],[x-17,y+24]],'#fdfefe','#6e2c00',3)+`<ellipse cx="${x}" cy="${y-17}" rx="20" ry="4" fill="#8d5524"/>`;
+   const K=(x,y)=>svgP([[x-30,y+24],[x+28,y+24],[x+28,y-12]],'#f9e79f','#a04000',2.5)+svgP([[x-30,y+24],[x+28,y-12],[x+28,y-4],[x-22,y+24]],'#fdfefe')+`<circle cx="${x+18}" cy="${y-14}" r="7" fill="#c0392b"/>`;
+   const P=(x,y)=>svgT(x,y+10,'+',{s:28,b:1,a:'middle',c:'#566573'});
+   let o=T(60,90)+P(112,90)+T(165,90)+P(218,90)+K(270,90)+svgT(330,100,'=',{s:30,b:1,a:'middle'})+svgT(360,102,'11 €',{s:32,b:1,c:'#1f4e9e'});
+   o+=T(60,240)+P(112,240)+K(165,240)+P(218,240)+K(270,240)+svgT(330,250,'=',{s:30,b:1,a:'middle'})+svgT(360,252,'13 €',{s:32,b:1,c:'#1f4e9e'});
+   o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
@@ -5177,15 +5844,19 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
-  const rech=ls=>{const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const m=t.match(/^(.*?)\s(=|<|>|≤|≥|≈|⇔)\s(.*)$/);return m?[un(m[1]),m[2],un(m[3]),un(op)]:['','',un(t),un(op)]});
-    const ks=rows.map((_,i)=>i?++K:0);
-    return`<div class="rech" role="group" aria-label="Rechnung">${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span><span class="rx"${a}>${richInline(r[2])}</span><span class="ro${r[3]?'':' ro0'}"${b||a}>${r[3]?'<span class="wzt">Umformung: </span>'+richInline(r[3].replace(/^\|\s*/,'')):''}</span>`}).join('')}</div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~\s/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+    const ks=rows.map((_,i)=>i?++K:0);const kl=ks[ks.length-1];
+    const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
+    return`<div class="rech${br?' rechb':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
+  /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
+  const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
     const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return bildHTML(bm[1].toLowerCase());
+    if(ls.some(l=>/^\s*~~\s*$/.test(l)))return spalten(ls);
     if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
     return blk(ls)}).join('');
   const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${seg(x)}</div>`:seg(x)).join('');
@@ -5297,12 +5968,14 @@ function testPaper(x,g,lsg){
   ${tt.map((a,i)=>{const I=testInst(x,g,a.t);return`<div class="q"><b>Aufgabe ${i+1}</b> <span class="small">(${esc(a.pkt)} P.)</span>${paperQ(a.t,I)}${lsg?`<div class="sol">${paperL(a.t,I)}</div>`:''}</div>`}).join('')}
   <p class="small" style="margin-top:16px;color:#555">Notenschlüssel: ${esc(notenText(x))}</p></div>`;
 }
-function paperQ(t,I){
+function paperQ(t,I){return paperQ0(t,I)+quelleHTML(t)}
+function paperQ0(t,I){
   if(t.typ==='teile')return`<div>${tpl(t.text,I.vals,{})}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j])}</div>`).join('')}`;
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';
+  if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
   if(isOffen(t))return h+'<div class="lines"></div><div class="lines"></div>';
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${I.zorder.map((o,j)=>G8[j]+': '+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
@@ -5314,12 +5987,14 @@ function paperL(t,I){
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
   if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
   return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}`;
 }
-function docxQ(t,I,img,ind){
+function docxQ(t,I,img,ind){return docxQ0(t,I,img,ind)+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
+function docxQ0(t,I,img,ind){
   let b='';const o=ind?{ind}:{};const in2=(ind||0)+360;
   if(t.typ==='teile'){b+=wp(tplRaw(t.text,I.vals,{}),{keep:1});if(t.graph)b+=img(graphSVG(t.graph,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));return b}
@@ -5328,6 +6003,7 @@ function docxQ(t,I,img,ind){
   if(isOffen(t)){for(let k=0;k<(ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='klick')b+=wp('Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
+  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:40,...o});b+=wp(I.korder.map(i=>einNm(t,I,i)).join('   ·   '),{keep:1,after:80,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<(ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
@@ -5337,13 +6013,14 @@ function docxSol(t,I){
   if(isOffen(t))return['Erwartungshorizont',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='luecke')return[lkFilled(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='klick')return[t.zt?tplRaw(t.zt,I.vals,{}):'siehe Diagramm',tplRaw(t.lsg||'',I.vals,{})];
+  if(t.typ==='einordnen')return[einSol(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
   return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value}
-const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||t.typ==='einordnen'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
 function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}

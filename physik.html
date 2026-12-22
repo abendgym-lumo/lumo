@@ -119,6 +119,25 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .lk{display:inline-block;width:auto;min-width:7em;max-width:100%;margin:2px 3px;padding:4px 8px;font-size:inherit;border-radius:8px}
 .lk.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
 .lkok{font-weight:600;text-decoration:underline;text-decoration-color:var(--ok)}
+.ein{margin-top:10px}
+.ein-ab{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border:2px dashed var(--line);border-radius:12px;margin-bottom:10px;min-height:3.4em;cursor:pointer}
+.ein-ab>.small{flex-basis:100%;margin:0}
+.ein-c{font:inherit;font-weight:600;line-height:1.2;padding:.35em .8em;border-radius:999px;border:1.5px solid var(--mut);background:var(--bg);color:var(--ink);cursor:grab;touch-action:none;user-select:none;min-width:2.75rem;min-height:2.75rem}
+.ein-c:hover{border-color:var(--acc)}
+.ein-c.sel{border-color:var(--acc);outline:3px solid var(--acc);outline-offset:2px}
+.ein-c.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}
+.ein-c.ok,.ein-c.ok:disabled{border-color:var(--ok);background:var(--okl);opacity:1;cursor:default}
+.ein-c.drag{opacity:.35}
+.ein-ghost{position:fixed;z-index:1000;pointer-events:none;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.ein-feld:not(.nest){display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px}
+.ein-f{border:2px solid hsl(var(--h) 45% 50%);background:color-mix(in srgb,hsl(var(--h) 70% 55%) 9%,var(--bg));border-radius:16px;padding:4px 8px 8px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;cursor:pointer;min-height:3.6em}
+.nest .ein-f .ein-f{flex-basis:100%}
+.ein-f.hov,.ein-ab.hov{box-shadow:0 0 0 3px var(--acc)}
+.ein-fl{font:inherit;font-weight:700;font-size:1.2em;background:none;border:none;color:var(--ink);padding:.15em .35em;min-height:2.4em;min-width:2.4em;cursor:pointer;border-radius:8px}
+.ein-fl:disabled{opacity:1;cursor:default}
+.ein-fn{font-size:.62em;font-weight:500;color:var(--mut)}
+.ein-k{display:flex;flex-wrap:wrap;gap:6px;flex:1 1 8em;min-height:2.75rem;align-items:center}
+.ein-p th{min-width:4.5em;text-align:center}
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}
@@ -127,6 +146,13 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rech .rl{text-align:right}
 .rech .rr{text-align:center}
 .rech .ro0{border-left-color:transparent!important}
+.rech .rx2{grid-column:span 2}
+.rech.rechb{grid-template-columns:auto auto auto auto auto}
+.rech .rb{grid-column:5;align-self:stretch;display:flex;align-items:center;gap:.25em;margin-left:.5em;color:var(--acc)}
+.rech .rb svg{width:.6em;height:auto;align-self:stretch;flex:none;overflow:visible}
+.rech .rbt{font-size:clamp(.65em,2.2vw,.85em);line-height:1.25;width:min(10em,25vw);white-space:normal}
+.rspalten{display:flex;flex-wrap:wrap;gap:.2em 3.5em;align-items:flex-start;margin:.2em 0 .3em}
+.rsp{min-width:0}
 .rech .ro{align-self:stretch;display:flex;align-items:center;border-left:2px solid currentColor;padding-left:.55em;margin-left:.7em;color:var(--acc);font-weight:600;min-height:1.2em}
 .klk{display:flow-root}
 .praes [data-k]:not([data-auf]){visibility:hidden}
@@ -219,6 +245,8 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .praes .dot{width:1.5em;height:1.5em;font-size:.7em}
 .praes select,.praes input:not([type=radio]):not([type=checkbox]){font-size:inherit}
 .praes .small{font-size:.8em}
+.quelle{font-size:12px;margin:10px 0 0}
+.praes .quelle{font-size:.55em}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -318,10 +346,10 @@ function rngOf(seed){let a=hash(seed);return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Mat
 function shuffle(arr,rng){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
 /* Aufgabentypen: Rechnung (ohne typ), 'mc' (Auswahl), 'luecke' (Lückentext mit {{richtig|falsch|…}}) */
 /* patch6: 'zuord' (Zuordnung), 'teile' (mehrteilig), mc mit n>1 (z. B. 2 aus 5) */
-const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle'||t?.typ==='klick';
+const isCh=t=>t?.typ==='mc'||t?.typ==='luecke'||t?.typ==='zuord'||t?.typ==='teile'||t?.typ==='tabelle'||t?.typ==='klick'||t?.typ==='einordnen';
 const isOffen=t=>t?.typ==='offen';
 const isMulti=t=>t?.typ==='mc'&&(+t.n||1)>1;
-const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
+const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordnung',teile:'Mehrteilig',tabelle:'Tabelle',klick:'Klick ins Diagramm',einordnen:'Einordnen'};
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
@@ -344,7 +372,7 @@ const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
 const FORMATE={typ1:'Typ 1',typ2:'Typ 2'};
 const katChips=t=>(t.stufe?`<span class="chip kat">${STUFEN[t.stufe]||esc(t.stufe)}</span>`:'')+(t.format?`<span class="chip kat2">${FORMATE[t.format]||esc(t.format)}${t.gk?' · '+esc(t.gk):''}</span>`:'');
-const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm'};
+const ARTEN={mc:'Auswahl',multi:'2 aus 5',luecke:'Lückentext',zuord:'Zuordnung',calc:'Rechnung',teile:'Mehrteilig',offen:'Offen',tabelle:'Tabelle',klick:'Klick ins Diagramm',einordnen:'Einordnen'};
 const artOf=t=>isMulti(t)?'multi':t.typ||'calc';
 const fkA=v=>Array.isArray(v)?v:(v?[v]:[]);
 const fkOk=t=>{const f=st.fk||{},a=fkA(f.stufe),b=fkA(f.format),c=fkA(f.art);return(!a.length||a.includes(t.stufe))&&(!b.length||b.includes(t.format))&&(!c.length||c.includes(artOf(t)))};
@@ -474,6 +502,52 @@ function klickCheck(t,key,I){const id=key+'|'+t.id;const p=TVAL[id];if(!p)return
   if(klickZiele(t,I).some(z=>zIn(z,p))){LKSEL[id]={st:'ok',zeig:true};return{ok:true,ans}}
   LKSEL[id]={st:'bad'};const fi=(t.fehl||[]).findIndex(f=>zIn(zEval(f,I.vals),p));
   return{ok:false,ans,code:fi>=0?'kf'+fi:'kx',msg:tplRaw(fi>=0?t.fehl[fi].msg:t.falsch||'Das ist noch nicht die richtige Stelle. Lies die Achsen noch einmal genau.',I.vals,{})}}
+/* patch33: Einordnen. typ:'einordnen', felder:[{t:'ℂ',n:'komplexe Zahlen'},…], nest:true = jedes Feld liegt im vorigen (außen zuerst),
+   karten:[[Text, t des richtigen Feldes, Rückmeldung wenn falsch],…]. Bedienung: Karte antippen, dann Bereich antippen (auch mit Tab und Enter);
+   mit Maus oder Finger ziehen geht auch. Ziehen ist nie der einzige Weg (WCAG 2.5.7). */
+const EK={},einDrag={};
+const EIN_H=[270,215,150,35,0,320,180,95];
+const einF=(t,c)=>t.felder.findIndex(f=>f.t===c[1]);
+const einNm=(t,I,i)=>tplRaw(t.karten[i][0],I.vals,{});
+const einReihe=t=>t.nest?[...t.felder.keys()].reverse():[...t.felder.keys()];
+function einInner(id){const {t,I,locked}=EK[id];const sv=LKSEL[id]||{};const v=TVAL[id]||[];const ord=I.korder||[...t.karten.keys()];
+  const pos=i=>locked||sv.ok?einF(t,t.karten[i]):(v[i]??-1);
+  const card=i=>`<button type="button" class="ein-c${sv.sel===i?' sel':''}${sv.wrong?.includes(i)?' bad':''}${locked||sv.ok?' ok':''}" data-ei="${i}" aria-pressed="${sv.sel===i}"${locked||sv.ok?' disabled':''}>${rT(tpl(t.karten[i][0],I.vals,{}))}${sv.wrong?.includes(i)?'<span class="wzt"> (falsch)</span>':''}</button>`;
+  const inF=f=>ord.filter(i=>pos(i)===f).map(card).join('');
+  const lab=j=>{const f=t.felder[j];return`<button type="button" class="ein-fl" data-ef="${j}"${locked||sv.ok?' disabled':''}><span class="wzt">Bereich </span>${esc(f.t)}${f.n?` <span class="ein-fn">${esc(f.n)}</span>`:''}</button>`};
+  const box=j=>`<div class="ein-f" data-ef="${j}" style="--h:${EIN_H[j%EIN_H.length]}">${lab(j)}<div class="ein-k">${inF(j)}</div>${t.nest&&j+1<t.felder.length?box(j+1):''}</div>`;
+  const tray=inF(-1);
+  return`${locked||sv.ok?'':`<div class="ein-ab" data-ef="-1"><span class="small mut">${tray?'Tippe eine Karte an und dann den Bereich, in den sie gehört. Mit der Maus kannst du sie auch hinziehen.':'Alle Karten sind eingeordnet. Zum Verschieben: Karte antippen, dann neuen Bereich antippen (oder hier, um sie zurückzulegen).'}</span>${tray}</div>`}<div class="ein-feld${t.nest?' nest':''}">${t.nest?box(0):t.felder.map((_,j)=>box(j)).join('')}</div><p class="wzt" aria-live="polite">${esc(sv.msg||'')}</p>`}
+function einHTML(t,I,key,locked){const id=key+'|'+t.id;EK[id]={t,I,locked:!!locked};return`<div class="ein" data-ein="${esc(id)}" role="group" aria-label="Karten einordnen">${einInner(id)}</div>`}
+const einBox=id=>[...document.querySelectorAll('.ein')].find(b=>b.dataset.ein===id);
+function einSet(id,patch,foc){LKSEL[id]={...(LKSEL[id]||{}),...patch};const b=einBox(id);if(!b)return;b.innerHTML=einInner(id);if(foc)b.querySelector(foc)?.focus()}
+function einPlace(id,i,f){const {t,I}=EK[id];const v=TVAL[id]||(TVAL[id]=[]);v[i]=f;const sv=LKSEL[id]||{};const fe=t.felder[f];
+  einSet(id,{sel:null,wrong:(sv.wrong||[]).filter(k=>k!==i),msg:f<0?`„${einNm(t,I,i)}“ liegt wieder bei den Karten.`:`„${einNm(t,I,i)}“ liegt jetzt im Bereich ${fe.t}${fe.n?' ('+fe.n+')':''}.`},`[data-ei="${i}"]`)}
+function einCheck(t,key,I){const id=key+'|'+t.id;const v=TVAL[id]||[];const n=t.karten.length;
+  if(t.karten.some((_,i)=>v[i]==null||v[i]<0))return{ok:false,code:'format',msg:'Ordne zuerst alle Karten ein.'};
+  const wrong=t.karten.map((c,i)=>v[i]===einF(t,c)?-1:i).filter(i=>i>=0);const ans=t.karten.map((c,i)=>einNm(t,I,i)+' → '+t.felder[v[i]].t).join(', ');
+  if(!wrong.length){LKSEL[id]={ok:true};return{ok:true,ans}}
+  LKSEL[id]={wrong};const fbs=wrong.map(i=>t.karten[i][2]).filter(Boolean).slice(0,2).map(x=>tplRaw(x,I.vals,{}));
+  return{ok:false,ans,code:'ein'+wrong[0]+'-'+v[wrong[0]],msg:`${n-wrong.length} von ${n} Karten ${n-wrong.length===1?'liegt':'liegen'} richtig. Die falschen sind rot markiert.`+(fbs.length?' '+fbs.join(' '):'')}}
+const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' · ':', '):'–')}).join(html?'<br>':'; ');
+const einPaperT=t=>t.nest?`Schreiben Sie jede Zahl in die Spalte der kleinsten Menge, zu der sie gehört.`:`Schreiben Sie jede Karte in die richtige Spalte.`;
+document.addEventListener('click',e=>{const b=e.target.closest('.ein');if(!b)return;const id=b.dataset.ein,E=EK[id];if(!E||E.locked||LKSEL[id]?.ok)return;
+  if(einDrag.just){einDrag.just=false;return}
+  const sv=LKSEL[id]||{},v=TVAL[id]||[];const c=e.target.closest('.ein-c');
+  if(c){const i=+c.dataset.ei;if(sv.sel===i){einSet(id,{sel:null,msg:'Auswahl aufgehoben.'},`[data-ei="${i}"]`);return}
+    if(sv.sel!=null&&(v[i]??-1)>=0){einPlace(id,sv.sel,v[i]);return}
+    einSet(id,{sel:i,msg:`„${einNm(E.t,E.I,i)}“ gewählt. Wähle jetzt den Bereich.`},`[data-ei="${i}"]`);return}
+  const f=e.target.closest('[data-ef]');if(!f||!b.contains(f))return;
+  if(sv.sel==null){einSet(id,{msg:'Tippe zuerst eine Karte an.'});return}
+  einPlace(id,sv.sel,+f.dataset.ef)});
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.ein-c');if(!c||c.disabled||e.button>0)return;const b=c.closest('.ein');const id=b?.dataset.ein;if(!id||!EK[id]||EK[id].locked)return;
+  Object.assign(einDrag,{on:true,id,i:+c.dataset.ei,x:e.clientX,y:e.clientY,el:c,g:null,just:false})});
+const einHov=(b,u)=>{b.querySelectorAll('.ein-f.hov,.ein-ab.hov').forEach(x=>x.classList.remove('hov'));if(u)(u.classList.contains('ein-fl')?u.parentElement:u).classList.add('hov')};
+document.addEventListener('pointermove',e=>{const D=einDrag;if(!D.on)return;if(!D.g){if(Math.hypot(e.clientX-D.x,e.clientY-D.y)<6)return;D.g=D.el.cloneNode(true);D.g.className='ein-c ein-ghost';D.g.removeAttribute('data-ei');document.body.appendChild(D.g);D.el.classList.add('drag')}
+  e.preventDefault();D.g.style.left=e.clientX+'px';D.g.style.top=e.clientY+'px';const b=einBox(D.id);const u=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ef]');if(b)einHov(b,u&&b.contains(u)?u:null)},{passive:false});
+const einEnd=(e,drop)=>{const D=einDrag;if(!D.on)return;D.on=false;if(!D.g)return;D.g.remove();D.g=null;D.el.classList.remove('drag');D.just=true;setTimeout(()=>{D.just=false},50);
+  const b=einBox(D.id);if(!b)return;einHov(b,null);if(!drop)return;const u=document.elementFromPoint(e.clientX,e.clientY)?.closest('[data-ef]');if(u&&b.contains(u))einPlace(D.id,D.i,+u.dataset.ef)};
+document.addEventListener('pointerup',e=>einEnd(e,true));document.addEventListener('pointercancel',e=>einEnd(e,false));
 document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if(!box)return;const id=box.dataset.gk,G=GK[id];if(!G||G.locked)return;const svg=box.querySelector('svg'),r=svg?.getBoundingClientRect();if(!r?.width)return;
   let px=(e.clientX-r.left)/r.width*560,py=(e.clientY-r.top)/r.height*340;if(px<50||px>544||py<28||py>298)return;px=Math.max(58,Math.min(536,px));py=Math.max(36,Math.min(290,py));const S=gSkala(G.t.graph);TVAL[id]=[S.iX(px),S.iY(py)];LKSEL[id]={st:'neu'};box.innerHTML=klickSVG(id)});
 const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
@@ -1088,6 +1162,7 @@ function inst(t,seed,fixed){
   if(t.typ==='mc')return{vals,order:shuffle([...t.opts.keys()],rng)};
   if(t.typ==='zuord')return{vals,zorder:shuffle([...zuordR(t).keys()],rng)};
   if(t.typ==='teile')return{vals,parts:t.teile.map((x,j)=>inst(x,seed+'#'+j,vals))};
+  if(t.typ==='einordnen')return{vals,korder:shuffle([...t.karten.keys()],rng)};
   if(isOffen(t)||t.typ==='tabelle'||t.typ==='klick')return{vals};
   if(t.typ==='luecke')return{vals,lorder:t._lk.gaps.map(g=>shuffle([...g.keys()],rng))};
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
@@ -1250,11 +1325,14 @@ function bankView(){
   <div class="two"><div class="bank">${list.map(x=>`<button class="bitem" data-act="selT" data-v="${esc(x.id)}" aria-current="${x.id===st.sel}"><span class="chip">${esc(x.th)}</span><span>${esc(x.ti)}</span><span class="small mut">${typLabel(x)}${x.ki?' · KI':x.eigen?' · eigene':''}</span>${katChips(x)}</button>`).join('')||(s1?`<p class="mut">Noch keine Aufgaben für die ${esc(bmL(st.bm))}. Mit „Eigene Aufgabe“ legen Sie welche an.${st.oberst?'':' Die eingebauten Aufgaben sind für die Oberstufe gedacht und deshalb ausgeblendet.'}</p>`:'<p class="mut">Keine Aufgaben.</p>')}</div>
   <div>${st.bpool==='test'?'<p class="small mut" style="margin-top:0">🔒 Aufgaben im Testpool sehen Studierende nie: nicht in Paketen, nicht in Lernpfaden und nicht beim Üben. Sie erscheinen nur im Testgenerator.</p>':''}${t?preview(t):'<div class="empty">Wähle links eine Aufgabe für die Vorschau. Jede Vorschau zieht neue Zufallswerte, so wie es auch die Schüler:innen sehen.</div>'}</div></div>`;
 }
-function taskBody(t,I,key,locked,fb,showL){
+const quelleHTML=t=>t&&t.quelle?`<p class="small mut quelle">${esc(t.quelle)}</p>`:'';
+function taskBody(t,...a){return taskBody0(t,...a)+quelleHTML(t)}
+function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='einordnen')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
@@ -1271,6 +1349,7 @@ function lsgIn(t,I){
   if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tpl(t.lsg,I.vals,{})}</div>`:''}`;
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
@@ -1292,6 +1371,7 @@ function varsToText(v){return Object.entries(v||{}).map(([n,x])=>x&&x.w?`${n}: $
 function textToVars(s){const o={};for(const line of s.split('\n').map(x=>x.trim()).filter(Boolean)){const lm=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+(?:\s*;\s*-?[\d.,]+)+)\s*;?$/);if(lm){if(RESERVED.has(lm[1]))throw new Error('„'+lm[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');o[lm[1]]={w:lm[2].split(';').map(x=>parseFloat(x.trim().replace(',','.')))};continue}const m=line.match(/^([A-Za-z_]\w*)\s*:\s*(-?[\d.,]+)\s*(?:bis|\.\.|-)\s*(-?[\d.,]+)\s*(?:Schritt|step|,)?\s*([\d.,]+)?$/i);if(!m)throw new Error('Variable nicht lesbar: „'+line+'“ (Format: v: 30 bis 180 Schritt 5)');if(RESERVED.has(m[1]))throw new Error('„'+m[1]+'“ ist eine Konstante oder Funktion und kann keine Variable sein.');const n=x=>parseFloat(String(x).replace(',','.'));o[m[1]]=[n(m[2]),n(m[3]),m[4]?n(m[4]):1]}return o}
 function taskEditor(){
   const t=st.editT;
+  if(t.typ==='einordnen')return`<h2>Einordnen</h2><div class="card"><p>Einordnen-Aufgaben lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Tests verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='klick')return`<h2>Klick ins Diagramm</h2><div class="card"><p>Klick-Aufgaben lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Tests verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='tabelle')return`<h2>Tabellen-Aufgabe</h2><div class="card"><p>Aufgaben zum Ausfüllen einer Tabelle lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen, Lernpfaden und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
   if(t.typ==='teile')return`<h2>Mehrteilige Aufgabe</h2><div class="card"><p>Mehrteilige Aufgaben (Typ 2) lassen sich im Editor noch nicht bearbeiten. Du kannst sie in Paketen und Schularbeiten verwenden und in der Vorschau ansehen.</p><button data-act="cancelT">Zurück</button></div>`;
@@ -1507,6 +1587,7 @@ function mcCheck(t,key,I,tol){
     const fbs=wrong.map(v=>t.fb?.[+v]).filter(Boolean);
     return{ok:false,ans,code:'mc'+wrong.join('+'),msg:`${n-wrong.length} von ${n} Kreuzen ${n-wrong.length===1?'stimmt':'stimmen'}.`+(fbs.length?' '+fbs.join(' '):'')}}
   if(t.typ==='klick')return klickCheck(t,key,I);
+  if(t.typ==='einordnen')return einCheck(t,key,I);
   if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
@@ -3329,7 +3410,7 @@ const BILDER={
   svg(){const B=[['ℂ','komplexe Zahlen','#7d3c98','#f5eef8',6,6,548,328],['ℝ','reelle Zahlen','#1f4e9e','#eaf1fb',18,58,444,266],['ℚ','rationale Zahlen','#1e8449','#e9f7ef',30,110,340,204],['ℤ','ganze Zahlen','#a04000','#fef5e7',42,162,236,142],['ℕ','natürliche Zahlen','#c0392b','#fdedec',54,214,132,80]];
    let o=B.map(([s,n,c,f,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="${c}" stroke-width="2"/>`+svgT(x+12,y+23,s,{s:21,b:1,c})+svgT(x+12,y+42,n,{s:13,c,b:1})).join('');
    const E=(x,y,t)=>svgT(x,y,t,{s:16,a:'middle'});
-   o+=svgT(540,30,'i² = −1',{s:15,a:'end',c:'#7d3c98',b:1})+E(508,130,'i')+E(508,185,'2 + 3i')+E(508,240,'−5i');
+   o+=E(508,130,'i')+E(508,185,'2 + 3i')+E(508,240,'−5i');
    o+=svgRt(400,165,'2',{s:16})+E(416,215,'π')+svgRt(396,265,'10',{s:16});
    o+=svgFr(324,190,'3','7',{s:16})+E(324,250,'−0,25')+E(324,290,'0,333…');
    o+=E(232,238,'−1')+E(232,266,'−107')+E(232,294,'−5');
@@ -3374,7 +3455,24 @@ const BILDER={
   svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
    o+=`<path d="M150 280 A130 34 0 0 1 410 280" fill="none" stroke="#1f4e9e" stroke-width="1.8" stroke-dasharray="6 5"/>`;
    o+=svgL(280,44,280,280,'#c0392b',3,'7 5')+svgL(280,280,410,280,'#1e8449',3)+`<path d="M292 280 V268 H280" fill="none" stroke="#222" stroke-width="1.6"/><circle cx="280" cy="280" r="3.5" fill="#222"/>`;
-   o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}}
+   o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}},
+ waage:{alt:'Waage im Gleichgewicht: links zwei Kästchen x und 5 Einerkugeln, rechts 11 Einerkugeln.',
+  unter:'Eine Gleichung ist wie eine Waage im Gleichgewicht. Nimmt man auf beiden Seiten 5 weg (− 5) und halbiert dann (: 2), bleibt sie im Gleichgewicht: x = 3.',
+  svg(){const K=(x,y)=>`<circle cx="${x}" cy="${y}" r="9" fill="#f5b041" stroke="#a04000" stroke-width="1.5"/>`+svgT(x,y+4,'1',{s:11,a:'middle',b:1,c:'#6e2c00'});
+   const X=x=>`<rect x="${x}" y="160" width="36" height="36" rx="5" fill="#1f4e9e"/>`+svgT(x+18,184,'x',{s:20,a:'middle',b:1,c:'#fff'});
+   const Sch=(cx)=>svgL(cx,110,cx-68,198,'#666',1.6)+svgL(cx,110,cx+68,198,'#666',1.6)+`<path d="M${cx-80} 198 Q${cx} 228 ${cx+80} 198 Z" fill="#d5d8dc" stroke="#7b7d7d" stroke-width="2"/>`;
+   let o=`<rect x="220" y="300" width="120" height="14" rx="4" fill="#7b7d7d"/>`+svgL(280,112,280,300,'#7b7d7d',7)+svgL(100,110,460,110,'#566573',6)+svgP([[268,120],[292,120],[280,100]],'#566573');
+   o+=Sch(100)+Sch(460)+X(36)+X(76)+[122,141,160].map(x=>K(x,188)).join('')+[131,150].map(x=>K(x,170)).join('');
+   o+=[410,430,450,470,490,510].map(x=>K(x,188)).join('')+[420,440,460,480,500].map(x=>K(x,170)).join('');
+   o+=svgT(100,62,'2x + 5',{s:26,b:1,a:'middle',c:'#1f4e9e'})+svgT(280,62,'=',{s:30,b:1,a:'middle'})+svgT(460,62,'11',{s:26,b:1,a:'middle',c:'#1f4e9e'});return o}},
+ kaffee:{alt:'Zwei Kaffee und ein Kuchen kosten 11 Euro. Ein Kaffee und zwei Kuchen kosten 13 Euro.',
+  unter:'Zwei Unbekannte (Preis von Kaffee und Kuchen), zwei Informationen: daraus werden zwei Gleichungen.',
+  svg(){const T=(x,y)=>`<ellipse cx="${x}" cy="${y+26}" rx="32" ry="6" fill="#d5d8dc"/><path d="M${x+18} ${y-10} q20 0 17 15 q-3 11 -19 9" fill="none" stroke="#6e2c00" stroke-width="5"/>`+svgP([[x-24,y-20],[x+24,y-20],[x+17,y+24],[x-17,y+24]],'#fdfefe','#6e2c00',3)+`<ellipse cx="${x}" cy="${y-17}" rx="20" ry="4" fill="#8d5524"/>`;
+   const K=(x,y)=>svgP([[x-30,y+24],[x+28,y+24],[x+28,y-12]],'#f9e79f','#a04000',2.5)+svgP([[x-30,y+24],[x+28,y-12],[x+28,y-4],[x-22,y+24]],'#fdfefe')+`<circle cx="${x+18}" cy="${y-14}" r="7" fill="#c0392b"/>`;
+   const P=(x,y)=>svgT(x,y+10,'+',{s:28,b:1,a:'middle',c:'#566573'});
+   let o=T(60,90)+P(112,90)+T(165,90)+P(218,90)+K(270,90)+svgT(330,100,'=',{s:30,b:1,a:'middle'})+svgT(360,102,'11 €',{s:32,b:1,c:'#1f4e9e'});
+   o+=T(60,240)+P(112,240)+K(165,240)+P(218,240)+K(270,240)+svgT(330,250,'=',{s:30,b:1,a:'middle'})+svgT(360,252,'13 €',{s:32,b:1,c:'#1f4e9e'});
+   o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
@@ -3386,15 +3484,19 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
-  const rech=ls=>{const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const m=t.match(/^(.*?)\s(=|<|>|≤|≥|≈|⇔)\s(.*)$/);return m?[un(m[1]),m[2],un(m[3]),un(op)]:['','',un(t),un(op)]});
-    const ks=rows.map((_,i)=>i?++K:0);
-    return`<div class="rech" role="group" aria-label="Rechnung">${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span><span class="rx"${a}>${richInline(r[2])}</span><span class="ro${r[3]?'':' ro0'}"${b||a}>${r[3]?'<span class="wzt">Umformung: </span>'+richInline(r[3].replace(/^\|\s*/,'')):''}</span>`}).join('')}</div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~\s/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+    const ks=rows.map((_,i)=>i?++K:0);const kl=ks[ks.length-1];
+    const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
+    return`<div class="rech${br?' rechb':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
+  /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
+  const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
     const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return bildHTML(bm[1].toLowerCase());
+    if(ls.some(l=>/^\s*~~\s*$/.test(l)))return spalten(ls);
     if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
     return blk(ls)}).join('');
   const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${seg(x)}</div>`:seg(x)).join('');
@@ -3506,12 +3608,14 @@ function testPaper(x,g,lsg){
   ${tt.map((a,i)=>{const I=testInst(x,g,a.t);return`<div class="q"><b>Aufgabe ${i+1}</b> <span class="small">(${esc(a.pkt)} P.)</span>${paperQ(a.t,I)}${lsg?`<div class="sol">${paperL(a.t,I)}</div>`:''}</div>`}).join('')}
   <p class="small" style="margin-top:16px;color:#555">Notenschlüssel: ${esc(notenText(x))}</p></div>`;
 }
-function paperQ(t,I){
+function paperQ(t,I){return paperQ0(t,I)+quelleHTML(t)}
+function paperQ0(t,I){
   if(t.typ==='teile')return`<div>${tpl(t.text,I.vals,{})}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j])}</div>`).join('')}`;
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';
+  if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
   if(isOffen(t))return h+'<div class="lines"></div><div class="lines"></div>';
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${I.zorder.map((o,j)=>G8[j]+': '+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
@@ -3523,12 +3627,14 @@ function paperL(t,I){
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tpl(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
   if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
   return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}`;
 }
-function docxQ(t,I,img,ind){
+function docxQ(t,I,img,ind){return docxQ0(t,I,img,ind)+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
+function docxQ0(t,I,img,ind){
   let b='';const o=ind?{ind}:{};const in2=(ind||0)+360;
   if(t.typ==='teile'){b+=wp(tplRaw(t.text,I.vals,{}),{keep:1});if(t.graph)b+=img(graphSVG(t.graph,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));return b}
@@ -3537,6 +3643,7 @@ function docxQ(t,I,img,ind){
   if(isOffen(t)){for(let k=0;k<(ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='klick')b+=wp('Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
+  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:40,...o});b+=wp(I.korder.map(i=>einNm(t,I,i)).join('   ·   '),{keep:1,after:80,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<(ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
@@ -3546,13 +3653,14 @@ function docxSol(t,I){
   if(isOffen(t))return['Erwartungshorizont',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='luecke')return[lkFilled(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='klick')return[t.zt?tplRaw(t.zt,I.vals,{}):'siehe Diagramm',tplRaw(t.lsg||'',I.vals,{})];
+  if(t.typ==='einordnen')return[einSol(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
   return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value}
-const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
+const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||t.typ==='einordnen'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
 function wpImg(rid,n){const cx=3600000,cy=Math.round(cx*340/560);return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
