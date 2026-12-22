@@ -1,0 +1,5 @@
+# Python-Cache der Build-Skripte
+__pycache__/
+# Testkopien aus dem lokalen Build
+t_physik.html
+t_mathe.html
