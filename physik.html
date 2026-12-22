@@ -167,7 +167,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
 .paper .isek-ctl,.paper .isek-out{display:none}
-.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}
+.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}
 .pflink{font-weight:600}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
@@ -354,8 +354,10 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
-const tbShow=(c,I)=>tplRaw(String(c).slice(1),I?.vals||{},{});
-const tbNum=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+const tbShow=(c,I)=>{const T=tbTerm(c);return T?prettyT(tplRaw(T.e,I?.vals||{},{})):tplRaw(String(c).slice(1),I?.vals||{},{})};
+const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+/* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
+const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
@@ -609,6 +611,30 @@ function lookupU(n){
 }
 const SUPRE=/[⁻]?[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g;
 const supToCaret=s=>s.replace(SUPRE,m=>'^'+m.split('').map(c=>Object.keys(SUPM).find(k=>SUPM[k]===c)).join(''));
+/* patch35: Taschenrechner- und Term-Eingabe. calcFn(s,vn) liest + − · * × : / ^ ( ) √ π, Dezimalkomma, Hochzahlen ² ³ und „mal“ ohne Zeichen
+   (3x, 2π, 3(x + 1)); vn = Name der Variablen (z. B. 'x') oder ''. Ergebnis: Funktion z => Wert, oder null, wenn die Eingabe nicht lesbar ist. */
+function calcFn(raw,vn){
+  let s=supToCaret(String(raw||'').replace(/\u00a0/g,' ')).replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/:/g,'/').toLowerCase().replace(/sqrt/g,'√').replace(/pi/g,'π');
+  s=s.replace(/(\d) (?=\d{3}(?!\d))/g,'$1');if(/[\d.,]\s+[\d.,]/.test(s))return null;s=s.replace(/\s+/g,'').replace(/,/g,'.');if(!s)return null;
+  let i=0;const P=()=>s[i],isV=()=>!!vn&&s.startsWith(vn,i);
+  const num=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw 0;i+=m[0].length;const v=+m[0];return()=>v};
+  const prim=()=>{const c=P();if(c==='('){i++;const e=add();if(P()!==')')throw 0;i++;return e}
+    if(c==='√'){i++;const e=una();return z=>Math.sqrt(e(z))}if(c==='π'){i++;return()=>Math.PI}if(isV()){i+=vn.length;return z=>z}return num()};
+  const pw=()=>{const b=prim();if(P()==='^'){i++;const e=una();return z=>Math.pow(b(z),e(z))}return b};
+  const una=()=>{if(P()==='-'){i++;const e=una();return z=>-e(z)}if(P()==='+'){i++;return una()}return pw()};
+  const mul=()=>{let a=una();for(;;){const c=P(),x=a;
+      if(c==='*'||c==='/'){i++;const b=una();a=c==='*'?z=>x(z)*b(z):z=>x(z)/b(z);continue}
+      if(c==='('||c==='√'||c==='π'||isV()){const b=pw();a=z=>x(z)*b(z);continue}
+      return a}};
+  const add=()=>{let a=mul();while(P()==='+'||P()==='-'){const c=s[i++],x=a,b=mul();a=c==='+'?z=>x(z)+b(z):z=>x(z)-b(z)}return a};
+  try{const f=add();return i===s.length?f:null}catch(_){return null}}
+const calcNum=s=>{const f=calcFn(s,'');if(!f)return NaN;const v=f(0);return isFinite(v)?v:NaN};
+const ohneGl=s=>String(s||'').replace(/^[^=]*=/,'').trim();
+/* Term-Feld in Tabellen: '?T:x:3*x^2' (Variable x). Richtig ist jeder gleichwertige Term (3x², 3·x^2 …), geprüft an sechs Stellen. */
+const tbTerm=c=>{const m=String(c).match(/^\?T:([a-z]):(.*)$/);return m?{v:m[1],e:m[2]}:null};
+const prettyT=e=>String(e).replace(/\^\(?(-?\d+)\)?/g,(m,d)=>d.split('').map(c=>SUPM[c]||c).join('')).replace(/(\d)\s*\*\s*(?=[a-zπ(√])/gi,'$1').replace(/\s*\*\s*/g,' · ').replace(/-/g,'−');
+const T_PKT=[-1.7,-0.6,0.4,1.3,2.2,3.1];
+const termGleich=(f,g)=>T_PKT.every(z=>{const a=f(z),b=g(z);return isFinite(a)&&isFinite(b)&&Math.abs(a-b)<=1e-6*Math.max(1,Math.abs(b))});
 function normU(s){return supToCaret(String(s||'')).replace(/[µμ]/g,'u').replace(/[·⋅×]/g,'*').replace(/ohm/gi,'Ω').trim()}
 function parseUnit(str){
   const s=normU(str);if(!s)return{f:1,d:Z.slice()};
@@ -636,9 +662,14 @@ const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
 function parseAnswer(raw){
   let s=supToCaret(String(raw||'').trim().replace(/−/g,'-').replace(/\u00a0/g,' '));
   const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
-  if(!m)return null;
-  let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);
-  return{x,unit:m[4].trim()};
+  const opStart=m&&/^[*·×⋅\/:+\-^(√π]/.test(m[4].trim());
+  if(m&&!opStart){let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);return{x,unit:m[4].trim()}}
+  /* patch35: Rechnung als Antwort (Taschenrechner), z. B. 3*4^2, 2*1,6 m, √16; vorne darf „v =“ stehen */
+  if(/=/.test(s)&&!/=.*=/.test(s))return parseAnswer(s.replace(/^[^=]*=/,''));
+  const pm=s.match(/^[\d\s.,+\-*·×⋅\/:^()√π]+/);if(!pm)return null;
+  const cuts=[pm[0].length,...[...pm[0].matchAll(/\s+/g)].map(x=>x.index).reverse()];
+  for(const c of cuts){const e=s.slice(0,c).trim();if(!e)continue;const x=calcNum(e);if(isFinite(x))return{x,unit:s.slice(c).trim(),rechnung:true}}
+  return null;
 }
 
 /* ---------- Formeln ---------- */
@@ -1177,7 +1208,7 @@ function tplRaw(str,vals,extra){
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
   prep(t);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
-  if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl ein, z. B. 12,5 m/s oder 3,2·10^4 N.'};
+  if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
     if(t.std)u=parseUnit(t.std);
@@ -1333,7 +1364,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div><div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div></div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}" inputmode="decimal" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
   if(t.typ==='einordnen')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -1592,14 +1623,17 @@ function mcCheck(t,key,I,tol){
   if(t.typ==='einordnen')return einCheck(t,key,I);
   if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
-    const nums=v.map(tbNum);const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ ist keine Zahl. Trag nur Zahlen ein, z. B. 6,1.`};
+    const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?calcFn(ohneGl(x),TT[n].v):null);
+    const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(ohneGl(v[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
+    const nums=v.map((x,n)=>TT[n]?0:tbNum(x));const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ kann ich nicht lesen. Trag eine Zahl oder eine Rechnung ein, z. B. 6,1 oder 3*4^2.`};
+    const tW=n=>{const T=TT[n],e=tplRaw(T.e,I.vals,{}).replace(/−/g,'-');return z=>{try{return ev(e,{...I.vals,[T.v]:z})}catch(_){return NaN}}};
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
-    const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
-    const wrong=cs.map((c,n)=>{const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
+    const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=TT[i]?TF[i]:x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
+    const wrong=cs.map((c,n)=>{if(TT[n])return termGleich(TF[n],tW(n))?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>near(nums[w0],evc(tplRaw(String(e),I.vals,{}).replace(/−/g,'-'))));const tip=fe?fe[1]:t.fb?.[w0];
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termGleich(TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x))});const tip=fe?fe[1]:t.fb?.[w0];
     return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
