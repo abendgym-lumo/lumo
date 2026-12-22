@@ -25,6 +25,24 @@ for name, leer in (("TH_EXTRA", "{}"), ("TH_ALT", "{}")):
     out, n = re.subn(r"const " + name + r"=[\[{].*?[\]}];\n", lambda m: "const " + name + "=" + leer + ";\n", out, count=1)
     if n != 1: sys.exit(name + " nicht gefunden")
 
+# M8 (Matura-Wiederholung): Lernstand nur nach den vier Bereichen des Grundkompetenzkatalogs.
+# Aufgaben aus M1–M7 zählen nach ihrer Grundkompetenz (gk) zum Bereich, sonst nach ihrem Kapitel:
+AG, FA, AN, WS = module["8"]
+kapitel = {
+    AG: ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Prozentrechnen", "Potenzen",
+         "Formelumwandlungen", "Kreis", "Kugel", "Quadratische Gleichungen", "Trigonometrie", "Vektoren",
+         "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D"],
+    FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Exponentialfunktionen", "Winkelfunktionen"],
+    AN: ["Differentialrechnung", "Wirtschaftsanwendungen", "Integralrechnung"],
+    WS: ["Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung", "Faktorielle und Binomialkoeffizient",
+         "Diskrete Verteilungen", "Binomialverteilung", "Stetige Zufallsvariablen", "Normalverteilung"],
+}
+von = {th: b for b, ths in kapitel.items() for th in ths}
+fehlt = [th for m, ths in module.items() if m != "8" for th in ths if th not in von]
+if fehlt: sys.exit("Kapitel ohne Maturabereich (M8): " + ", ".join(fehlt))
+rep("const BEREICHE={};", "const BEREICHE=" + json.dumps(
+    {8: {"th": module["8"], "gk": {"AG": AG, "FA": FA, "AN": AN, "WS": WS}, "von": von}}, ensure_ascii=False) + ";")
+
 # Aufgabenbank tauschen
 a = out.index("const BANK=[")
 b = out.index("\n];", a) + 3
