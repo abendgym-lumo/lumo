@@ -567,24 +567,30 @@
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Bild der Zahlenmengen, Begriffe an kurzen Beispielen, eigene Folie „Formeln umformen“ mit Umformungen untereinander. Beim Präsentieren erscheinen Lösungen per Klick.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Ist 0,333… ein Bruch?",
-    "text": "**Einstiegsfrage:** Ist 0,333… ein Bruch? Und √2?\n\n0,333… = [[1 | 3]], also ja. √2 = 1,41421356… hat unendlich viele Nachkommastellen ohne Periode: Das ist kein Bruch.\n\n> | Menge | Was gehört dazu? | Beispiele |\n> | ℕ natürliche Zahlen | 0, 1, 2, 3, … | 0, 7, √16 = 4 |\n> | ℤ ganze Zahlen | auch die negativen | −107, −5 |\n> | ℚ rationale Zahlen | alle Brüche = endliche und periodische Dezimalzahlen | [[3 | 7]], −7,15, 0,333… |\n> | ℝ reelle Zahlen | auch die irrationalen Zahlen | √2, π |\n> | ℂ komplexe Zahlen | auch Wurzeln aus negativen Zahlen: i² = −1 | √(−16) = 4i |\n> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ: Jede Menge ist in der nächsten enthalten."
+    "titel": "Zahlenmengen",
+    "text": "**Ist 0,333… ein Bruch? Und √2?**\n\n[[Klick]]\n\n0,333… = [[1 | 3]], also ja. √2 = 1,41421356… hat unendlich viele Nachkommastellen ohne Periode: Das ist kein Bruch.\n\n[[Bild zahlenmengen]]\n\n> **ℕ natürliche Zahlen:** 0, 1, 2, 3, …\n> **ℤ ganze Zahlen:** dazu die negativen, z. B. −5\n> **ℚ rationale Zahlen:** alle Brüche, also alle endlichen und periodischen Dezimalzahlen, z. B. [[3 | 7]] oder 0,25\n> **ℝ reelle Zahlen:** dazu die irrationalen Zahlen, z. B. √2 und π\n> **ℂ komplexe Zahlen:** dazu Wurzeln aus negativen Zahlen, z. B. √(−16) = 4i, denn i² = −1"
    },
    {
     "typ": "text",
-    "titel": "Term, Gleichung, Formel",
-    "text": "**Einstiegsfrage:** Ist 2x + 5 eine Gleichung?\n\nNein. Erst mit einem Gleichheitszeichen wird daraus eine: 2x + 5 = 11.\n\n> **Variable:** Platzhalter für eine Zahl, z. B. x\n> **Term:** Rechenausdruck ohne „=“, z. B. 2x + 5\n> **Gleichung:** zwei Terme mit „=“, z. B. 2x + 5 = 11\n> **Formel:** Gleichung mit Bedeutung, z. B. A = a · b\n> **Äquivalenzumformung:** auf beiden Seiten dasselbe tun. Die Lösungsmenge bleibt gleich. Nie mit 0 multiplizieren oder durch 0 dividieren!"
+    "titel": "Term, Gleichung, Äquivalenz",
+    "text": "2x = 6 und x² = 9: Beide Gleichungen haben die Lösung 3. **Sind sie deshalb äquivalent?**\n\n[[Klick]]\n\nNein. x² = 9 hat noch eine zweite Lösung: −3, denn (−3)² = 9. **Äquivalent** heißt: Die Gleichungen haben genau dieselben Lösungen.\n\n[[Klick]]\n\n| Begriff | kurzes Beispiel |\n| Term | 2x + 5 (kein Gleichheitszeichen) |\n| Gleichung | 2x + 5 = 11 |\n| Lösung | 3, denn 2 · 3 + 5 = 11 |\n| Formel | A = a · b (Fläche eines Rechtecks) |\n| äquivalent | 2x + 5 = 11 und 2x = 6: beide nur mit der Lösung 3 |\n\n**Äquivalenzumformungen** ändern die Lösungen nicht:\n\n~ 2x + 5 = 11 | − 5\n~ 2x = 6 | : 2\n~ x = 3\n\n[[Klick]]\n\n> **Keine Äquivalenzumformungen:**\n> Quadrieren: Aus x = 3 wird x² = 9, dazu kommt die Lösung −3.\n> Mit 0 multiplizieren: Aus x = 3 wird 0 = 0, das stimmt für jedes x.\n> Durch x dividieren: Aus x² = 3x wird x = 3, die Lösung 0 geht verloren."
    },
    {
     "typ": "text",
     "titel": "Terme aufstellen und deuten",
-    "text": "**Einstiegsfrage:** Eine Kinokarte kostet für Erwachsene 12 €, für Kinder 8 €. Was kosten e Erwachsenen- und k Kinderkarten?\n\nGesamtpreis: 12 · e + 8 · k\n\n**Und was bedeutet [[12 · e + 8 · k | e + k]]?** Gesamtpreis geteilt durch die Anzahl der Karten: der durchschnittliche Preis einer Karte.\n\n**Formeln umformen:** Das Kegelvolumen ist V = [[r² · π · h | 3]]. Nach h:\n3 · V = r² · π · h, also h = [[3 · V | r² · π]]\n\n> **Term deuten:** Was steht im Zähler, was im Nenner? Welche Einheit hat das Ergebnis?\n> **Formel umformen:** Schritt für Schritt, auf beiden Seiten dasselbe. Was multipliziert ist, wird dividiert, und umgekehrt."
+    "text": "Im Kino kostet eine Karte für Erwachsene 12 €, für Kinder 8 €. Eine Gruppe kauft e Erwachsenen- und k Kinderkarten.\n\n**Gesamtpreis:** 12 · e + 8 · k\n**Anzahl der Karten:** e + k\n\n**Und was bedeutet [[12 · e + 8 · k | e + k]]?**\n\n[[Klick]]\n\nGesamtpreis geteilt durch die Anzahl der Karten: der durchschnittliche Preis einer Karte in Euro.\n\n[[Klick]]\n\n**Kurz nachgedacht:** Was bedeutet 12 · e − 8 · e?\n\n[[Klick]]\n\nSo viel Euro zahlen die Erwachsenen mehr, als wenn sie Kinderkarten hätten: 4 € pro Erwachsenem.\n\n> **Term deuten:** Was steht im Zähler, was im Nenner? Welche Einheit hat das Ergebnis?"
+   },
+   {
+    "typ": "text",
+    "titel": "Formeln umformen",
+    "text": "[[Bild kegel]]\n\nEin kegelförmiges Glas soll 1 Liter fassen, sein Radius ist 5 cm. **Wie hoch muss es sein?** Dazu formt man die Formel für das Volumen nach h um:\n\n~ V = [[r² · π · h | 3]] | · 3\n~ 3 · V = r² · π · h | : (r² · π)\n~ [[3 · V | r² · π]] = h\n\n[[Klick]]\n\nMit V = 1000 cm³ und r = 5 cm: h = [[3 · 1000 | 25 · π]] ≈ 38,2 cm\n\n[[Klick]]\n\n**Mit Wurzel:** Die Kreisfläche ist A = r² · π. Nach r:\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | Wurzel ziehen (r > 0)\n~ √([[A | π]]) = r\n\n> **Formel umformen:** Schritt für Schritt, auf beiden Seiten dasselbe.\n> Was multipliziert ist, wird dividiert, und umgekehrt. Ein Quadrat hebt man mit der Wurzel auf."
    },
    {
     "typ": "aufgaben",
@@ -593,20 +599,23 @@
      "m8-ag-zahlen-2aus5",
      "m8-ag-begriffe-luecke",
      "m8-ag-term-aufstellen"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> Rational = Bruch = endliche oder periodische Dezimalzahl. Irrational: √2, π. In ℂ gilt i² = −1.\n> Term (ohne „=“), Gleichung (mit „=“), Formel (Gleichung mit Bedeutung)\n> Äquivalenzumformung: beide Seiten gleich behandeln, nie durch 0 dividieren\n\n**Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?"
+    "text": "> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> Rational = Bruch = endliche oder periodische Dezimalzahl. Irrational: √2, π. In ℂ gilt i² = −1.\n> Term 2x + 5, Gleichung 2x + 5 = 11, Formel A = a · b\n> Äquivalent = dieselben Lösungen. Quadrieren, mal 0 und durch x sind keine Äquivalenzumformungen.\n> Formel umformen: auf beiden Seiten dasselbe, Schritt für Schritt untereinander\n\n**Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?"
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ag-term-deuten",
-     "m8-ag-zahlen-zuord",
-     "m8-ag-formel-umformen"
+     "m8-ag-zahlen-aussagen",
+     "m8-ag-aequiv-gl",
+     "m8-ag-formel-wurzel",
+     "m8-ag-term-prozent",
+     "m8-ag-term-verein"
     ]
    }
   ]
@@ -614,24 +623,56 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Ab wann ist Tarif A billiger?",
-    "text": "**Einstiegsfrage:** Tarif A kostet 10 € Grundgebühr und 0,10 € pro Minute, Tarif B 0,20 € pro Minute ohne Grundgebühr. Ab wie vielen Minuten ist A billiger?\n\n**Gleich teuer:** 10 + 0,1 · x = 0,2 · x\n10 = 0,1 · x\nx = 100\n\n**A billiger:** 10 + 0,1 · x < 0,2 · x, also x > 100. Ab mehr als 100 Minuten ist Tarif A billiger.\n\n> **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.\n> **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100"
+    "titel": "Lineare Gleichungen lösen",
+    "text": "**Tarif A:** 10 € Grundgebühr und 0,10 € pro Minute.\n**Tarif B:** keine Grundgebühr, 0,20 € pro Minute.\n\n**Ab wie vielen Minuten ist A billiger?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst: Wann sind beide gleich teuer?\n\n~ 10 + 0,1 · x = 0,2 · x | − 0,1 · x\n~ 10 = 0,1 · x | : 0,1\n~ 100 = x\n\n[[Klick]]\n\nAb mehr als 100 Minuten ist Tarif A billiger.\n\n> **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.\n> **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100",
+    "graphs": [
+     {
+      "x": "Minuten",
+      "y": "Kosten in €",
+      "xmin": 0,
+      "xmax": 200,
+      "ymin": 0,
+      "ymax": 40,
+      "xstep": 20,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "A",
+        "f": "10+0.1*x"
+       },
+       {
+        "name": "B",
+        "f": "0.2*x"
+       }
+      ],
+      "marken": [
+       {
+        "x": 100,
+        "y": 20,
+        "t": "(100 | 20)",
+        "pos": "ol"
+       }
+      ],
+      "unter": "Links vom Schnittpunkt ist B billiger, rechts davon A."
+     }
+    ]
    },
    {
     "typ": "text",
     "titel": "Wie viele Lösungen hat eine lineare Gleichung?",
-    "text": "**Einstiegsfrage:** Welche Zahl löst 2x + 3 = 2x + 5?\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0."
+    "text": "Ein kleines Rätsel: **Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\nKeine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.\n\n| Gleichung | vereinfacht | Lösungen |\n| 2x + 3 = x + 5 | x = 2 | genau eine |\n| 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |\n| 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |\n\n> Eine lineare Gleichung a · x = b hat\n> genau eine Lösung, wenn a ≠ 0,\n> keine Lösung, wenn a = 0 und b ≠ 0,\n> unendlich viele Lösungen, wenn a = 0 und b = 0."
    },
    {
     "typ": "text",
     "titel": "Ungleichungen",
-    "text": "**Einstiegsfrage:** Stimmt aus 2 < 5 auch −2 < −5?\n\nNein: −2 > −5. Multipliziert man mit einer negativen Zahl, dreht sich das Zeichen um.\n\n**Beispiel:** −2x + 4 < 10\n−2x < 6    | : (−2), Zeichen umdrehen!\nx > −3\n\nDie Lösungsmenge ist ein Intervall: (−3; ∞). Die runde Klammer heißt: −3 gehört nicht dazu. Bei ≤ oder ≥ gehört die Grenze dazu: [ ].\n\n> **Ungleichung lösen** wie eine Gleichung, aber: Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Ungleichheitszeichen um.\n> „höchstens“ heißt ≤, „mindestens“ heißt ≥."
+    "text": "Behauptung: Aus 2 < 5 folgt −2 < −5. **Stimmt das?**\n\n[[Klick]]\n\nNein: −2 > −5. Multipliziert man mit einer negativen Zahl, dreht sich das Zeichen um.\n\n[[Klick]]\n\n**Beispiel:**\n\n~ −2x + 4 < 10 | − 4\n~ −2x < 6 | : (−2), Zeichen umdrehen!\n~ x > −3\n\n[[Bild zahlengerade]]\n\nDie Lösungsmenge ist ein Intervall: (−3; ∞). Die runde Klammer heißt: −3 gehört nicht dazu. Bei ≤ oder ≥ gehört die Grenze dazu: [ ].\n\n> **Ungleichung lösen** wie eine Gleichung, aber: Beim Multiplizieren oder Dividieren mit einer **negativen** Zahl dreht sich das Ungleichheitszeichen um.\n> „höchstens“ heißt ≤, „mindestens“ heißt ≥."
    },
    {
     "typ": "aufgaben",
@@ -640,20 +681,23 @@
      "m8-ag-gl-tarif",
      "m8-ag-gl-faelle",
      "m8-ag-ungl-dreh"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | genau eine Lösung | keine Lösung | unendlich viele |\n> | a · x = b | a ≠ 0 | a = 0, b ≠ 0 | a = 0, b = 0 |\n> | nach dem Vereinfachen | x = Zahl | falsche Aussage, z. B. 3 = 5 | wahre Aussage 0 = 0 |\n> Ungleichung: Mal oder durch eine negative Zahl dreht das Zeichen um.\n\n**Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („b ist das Alter von Ben in Jahren“). Dann jede Angabe im Text in einen Term übersetzen."
+    "text": "> | | genau eine Lösung | keine Lösung | unendlich viele |\n> | a · x = b | a ≠ 0 | a = 0, b ≠ 0 | a = 0, b = 0 |\n> | nach dem Vereinfachen | x = Zahl | falsche Aussage, z. B. 3 = 5 | wahre Aussage 0 = 0 |\n> Ungleichung: Mal oder durch eine negative Zahl dreht das Zeichen um.\n\n**Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen."
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ag-gl-aufstellen",
+     "m8-ag-gl-mischung",
+     "m8-ag-gl-tanks",
+     "m8-ag-gl-param",
      "m8-ag-ungl-2aus5",
-     "m8-ag-gl-param"
+     "m8-ag-ungl-ganz"
     ]
    }
   ]
@@ -661,14 +705,15 @@
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Ist jede Kurve ein Funktionsgraph?",
-    "text": "**Einstiegsfrage:** Ist der Kreis x² + y² = 1 der Graph einer Funktion?\n\n[[Grafik 1]]\n\nNein. Zu x = 0,5 gehören zwei y-Werte, 0,87 und −0,87. Eine Funktion darf jedem x nur **einen** y-Wert zuordnen.\n\n> **Funktion:** Zu jedem x aus der Definitionsmenge gibt es **genau ein** y aus der Wertemenge.\n> **Test am Graphen:** Jede senkrechte Gerade trifft den Graphen höchstens einmal.\n> Darstellungen: Text, Tabelle, Graph, Gleichung (Formel). In der Matura musst du zwischen ihnen wechseln können.",
+    "text": "[[Grafik 1]]\n\nDer Kreis x² + y² = 1 ist eine schöne, glatte Kurve. **Ist er auch der Graph einer Funktion?**\n\n[[Klick]]\n\nNein. Zu x = 0,5 gehören zwei y-Werte, 0,87 und −0,87. Eine Funktion darf jedem x nur **einen** y-Wert zuordnen.\n\n> **Funktion:** Zu jedem x aus der Definitionsmenge gibt es **genau ein** y aus der Wertemenge.\n> **Test am Graphen:** Jede senkrechte Gerade trifft den Graphen höchstens einmal.\n> Darstellungen: Text, Tabelle, Graph, Gleichung (Formel). In der Matura musst du zwischen ihnen wechseln können.",
     "graphs": [
      {
       "x": "x",
@@ -748,7 +793,7 @@
    {
     "typ": "text",
     "titel": "Eigenschaften am Graphen ablesen",
-    "text": "[[Grafik 1]]\n\n> **Nullstelle:** f(x) = 0, der Graph schneidet die x-Achse (hier bei −1 und 5).\n> **Schnitt mit der y-Achse:** f(0) (hier 2,5).\n> **Monotonie:** steigend, wenn der Graph nach rechts bergauf geht (hier für x ≤ 2), sonst fallend.\n> **Extremstellen:** lokales Maximum (Hochpunkt) oder Minimum (Tiefpunkt), hier Hochpunkt (2 | 4,5).\n\n**Formeln mit mehreren Größen:** Beim Zylinder V = r² · π · h wird V 4-mal so groß, wenn r doppelt so groß wird. Denn (2r)² = 4r².",
+    "text": "[[Grafik 1]]\n\n> **Nullstelle:** f(x) = 0, der Graph schneidet die x-Achse (hier bei −1 und 5).\n> **Schnitt mit der y-Achse:** f(0) (hier 2,5).\n> **Monotonie:** steigend, wenn der Graph nach rechts bergauf geht (hier für x ≤ 2), sonst fallend.\n> **Extremstellen:** lokales Maximum (Hochpunkt) oder Minimum (Tiefpunkt), hier Hochpunkt (2 | 4,5).\n\n**Kurz nachgedacht:** Für welche x ist f(x) > 0?\n\n[[Klick]]\n\nZwischen den Nullstellen, also für −1 < x < 5. Dort liegt der Graph über der x-Achse.",
     "graphs": [
      {
       "x": "x",
@@ -798,7 +843,7 @@
    {
     "typ": "text",
     "titel": "Lineare Funktionen: f(x) = k · x + d",
-    "text": "**Einstiegsfrage:** Eine Taxifahrt kostet 4 € Grundgebühr und 2 € pro Kilometer. Welche Funktion beschreibt den Preis?\n\nK(x) = 2 · x + 4\n\n[[Grafik 1]]\n\n> **d** = f(0): Startwert, Schnitt mit der y-Achse (Grundgebühr).\n> **k** = Steigung: Änderung von f, wenn x um 1 größer wird. k = [[f(x₂) − f(x₁) | x₂ − x₁]] = [[Δy | Δx]]\n> f(x + 1) = f(x) + k: gleiche Änderung pro Schritt.\n> **Direkt proportional:** d = 0, also f(x) = k · x. Doppeltes x, doppeltes y.",
+    "text": "Zwei Zahlen genügen, um eine lineare Funktion festzulegen: **k** und **d**. Ein Beispiel zeigt, was sie bedeuten.\n\nEine Taxifahrt kostet 4 € Grundgebühr und 2 € pro Kilometer: K(x) = 2 · x + 4\n\n[[Grafik 1]]\n\n> **d** = f(0): Startwert, Schnitt mit der y-Achse (Grundgebühr).\n> **k** = Steigung: Änderung von f, wenn x um 1 größer wird. k = [[f(x₂) − f(x₁) | x₂ − x₁]] = [[Δy | Δx]]\n> f(x + 1) = f(x) + k: gleiche Änderung pro Schritt.\n> **Direkt proportional:** d = 0, also f(x) = k · x. Doppeltes x, doppeltes y.\n\n**Kurz nachgedacht:** Wie weit kommt man mit dem Taxi für 20 €?\n\n[[Klick]]\n\n~ 2 · x + 4 = 20 | − 4\n~ 2 · x = 16 | : 2\n~ x = 8\n\nFür 20 € kommt man 8 km weit.",
     "graphs": [
      {
       "x": "x in km",
@@ -864,19 +909,22 @@
      "m8-fa-funktion-2aus5",
      "m8-fa-kd-ablesen",
      "m8-fa-kd-deuten"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Funktion: jedem x genau ein y (senkrechte Gerade trifft höchstens einmal)\n> Nullstelle f(x) = 0, Schnitt mit der y-Achse f(0), Monotonie, Hoch- und Tiefpunkte\n> | f(x) = k · x + d | k | d |\n> | Bedeutung | Änderung pro Einheit von x | Startwert f(0) |\n> | am Graphen | Steigung, k = [[Δy | Δx]] | Schnitt mit der y-Achse |\n> Direkte Proportionalität: f(x) = k · x\n\n**Matura-Tipp:** Lineare Tabelle: y ändert sich bei gleichen x-Schritten immer um denselben Betrag."
+    "text": "> Funktion: jedem x genau ein y (senkrechte Gerade trifft höchstens einmal)\n> Nullstelle f(x) = 0, Schnitt mit der y-Achse f(0), Monotonie, Hoch- und Tiefpunkte\n> | f(x) = k · x + d | k | d |\n> | Bedeutung | Änderung pro Einheit von x | Startwert f(0) |\n> | am Graphen | Steigung, k = [[Δy | Δx]] | Schnitt mit der y-Achse |\n> Direkte Proportionalität: f(x) = k · x\n\n**Matura-Tipp:** Bei „Deute k im Kontext“ immer mit Einheit antworten: „Pro Kilometer wird die Fahrt um 2 € teurer.“"
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
-     "m8-fa-lin-tabelle",
      "m8-fa-eigenschaften",
+     "m8-fa-temp-hoehe",
+     "m8-fa-lin-punkte",
+     "m8-fa-lin-tabelle",
      "m8-fa-prop"
     ]
    }
@@ -885,19 +933,20 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Neues Beispiel mit zwei Kerzen. Beim Präsentieren erscheinen Lösungen erst per Klick, Umformungen untereinander.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Was kosten Kaffee und Kuchen?",
-    "text": "**Einstiegsfrage:** 2 Kaffee und 1 Kuchen kosten 11 €, 1 Kaffee und 2 Kuchen kosten 13 €. Was kostet ein Kaffee?\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I: u = 11 − 2k. In II: k + 2 · (11 − 2k) = 13 → 22 − 3k = 13 → k = 3. Dann u = 11 − 6 = 5.\nEin Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
+    "titel": "Gleichungssysteme lösen",
+    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
    },
    {
     "typ": "text",
     "titel": "Gleichungssysteme geometrisch",
-    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> | Lage der Geraden | Anzahl der Lösungen | beim Rechnen |\n> | schneiden einander | genau eine (Schnittpunkt) | x = …, y = … |\n> | parallel und verschieden | keine | falsche Aussage, z. B. 0 = 4 |\n> | ident (eine Gleichung ist ein Vielfaches der anderen) | unendlich viele | wahre Aussage 0 = 0 |",
+    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> | Lage der Geraden | Anzahl der Lösungen | beim Rechnen |\n> | schneiden einander | genau eine (Schnittpunkt) | x = …, y = … |\n> | parallel und verschieden | keine | falsche Aussage, z. B. 0 = 4 |\n> | ident (eine Gleichung ist ein Vielfaches der anderen) | unendlich viele | wahre Aussage 0 = 0 |\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
     "graphs": [
      {
       "x": "x",
@@ -938,36 +987,42 @@
    {
     "typ": "text",
     "titel": "Schnittpunkte von Funktionsgraphen",
-    "text": "**Einstiegsfrage:** Wann kosten die Handytarife A(x) = 10 + 0,1 · x und B(x) = 0,2 · x gleich viel?\n\n[[Grafik 1]]\n\nA(x) = B(x): 10 + 0,1x = 0,2x → x = 100. Einsetzen: A(100) = 20.\n\n> **Schnittpunkt zweier Graphen:** f(x) = g(x) setzen und nach x lösen, dann y = f(x) berechnen.\n> **Im Kontext deuten:** Bei 100 Minuten kosten beide Tarife 20 €. Darüber ist A billiger.",
+    "text": "Kerze A ist 20 cm hoch und brennt pro Stunde 2 cm ab. Kerze B ist 15 cm hoch und brennt pro Stunde 1 cm ab. **Wann sind beide gleich hoch?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nA(t) = B(t):\n\n~ 20 − 2t = 15 − t | + 2t\n~ 20 = 15 + t | − 15\n~ 5 = t\n\nEinsetzen: A(5) = 20 − 10 = 10. Nach 5 Stunden sind beide Kerzen 10 cm hoch.\n\n> **Schnittpunkt zweier Graphen:** f(x) = g(x) setzen und nach x lösen, dann y = f(x) berechnen.\n> **Im Kontext deuten:** Was bedeuten x und y des Schnittpunkts? Hier: Zeit und gemeinsame Höhe.",
     "graphs": [
      {
-      "x": "Minuten",
-      "y": "Kosten in €",
+      "x": "t in Stunden",
+      "y": "Höhe in cm",
       "xmin": 0,
-      "xmax": 200,
+      "xmax": 10,
       "ymin": 0,
-      "ymax": 40,
-      "xstep": 20,
-      "ystep": 5,
+      "ymax": 22,
+      "xstep": 1,
+      "ystep": 2,
       "kurven": [
        {
         "name": "A",
-        "f": "10+0.1*x"
+        "f": "20-2*x",
+        "von": 0,
+        "bis": 10,
+        "at": 30
        },
        {
         "name": "B",
-        "f": "0.2*x"
+        "f": "15-x",
+        "von": 0,
+        "bis": 10,
+        "at": 170
        }
       ],
       "marken": [
        {
-        "x": 100,
-        "y": 20,
-        "t": "(100 | 20)",
-        "pos": "ol"
+        "x": 5,
+        "y": 10,
+        "t": "S(5 | 10)",
+        "pos": "o"
        }
       ],
-      "unter": "Links vom Schnittpunkt ist B billiger, rechts davon A."
+      "unter": "Kerze A: A(t) = 20 − 2t, Kerze B: B(t) = 15 − t. Nach 5 Stunden sind beide 10 cm hoch."
      }
     ]
    },
@@ -978,7 +1033,8 @@
      "m8-ag-lgs-loesen",
      "m8-ag-lgs-faelle",
      "m8-fa-schnitt-ablesen"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -987,10 +1043,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ag-lgs-aufstellen",
+     "m8-ag-lgs-theater",
+     "m8-ag-lgs-graph",
      "m8-ag-lgs-param",
+     "m8-ag-lgs-loesung",
      "m8-fa-schnitt-deuten"
     ]
    }
@@ -999,14 +1057,15 @@
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wann landet der Ball?",
-    "text": "**Einstiegsfrage:** Ein Ball wird senkrecht nach oben geworfen: h(t) = −5t² + 20t (h in m, t in s). Wann ist er wieder am Boden?\n\n[[Grafik 1]]\n\nAm Boden ist h(t) = 0:\n−5t² + 20t = 0\n−5t · (t − 4) = 0\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.",
+    "titel": "Der Produkt-Null-Satz",
+    "text": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe ist h(t) = −5t² + 20t (h in m, t in s). **Wann ist er wieder am Boden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm Boden ist h(t) = 0:\n\n~ −5t² + 20t = 0 | −5t herausheben\n~ −5t · (t − 4) = 0 | Produkt-Null-Satz\n\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.",
     "graphs": [
      {
       "x": "t in s",
@@ -1047,12 +1106,52 @@
    {
     "typ": "text",
     "titel": "Die Lösungsformel",
-    "text": "**Einstiegsfrage:** Wie löst man x² − 6x + 8 = 0?\n\nKleine Lösungsformel mit p = −6 und q = 8:\nx = 3 ± √(9 − 8) = 3 ± 1, also x₁ = 2 und x₂ = 4\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D (der Term unter der Wurzel): D > 0 zwei Lösungen, D = 0 genau eine, D < 0 keine reelle Lösung."
+    "text": "Nicht jede quadratische Gleichung lässt sich so schön zerlegen. Für alle gibt es die **Lösungsformel**:\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D (der Term unter der Wurzel): D > 0 zwei Lösungen, D = 0 genau eine, D < 0 keine reelle Lösung.\n\n**Probier es aus:** x² − 6x + 8 = 0\n\n[[Klick]]\n\n[[Grafik 1]]\n\np = −6 und q = 8:\nx = 3 ± √(9 − 8) = 3 ± 1, also x₁ = 2 und x₂ = 4",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": 0,
+      "xmax": 6,
+      "ymin": -2,
+      "ymax": 8,
+      "xstep": 1,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^2-6*x+8",
+        "at": 185
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 0,
+        "t": "x₁ = 2",
+        "pos": "ul"
+       },
+       {
+        "x": 4,
+        "y": 0,
+        "t": "x₂ = 4",
+        "pos": "ur"
+       },
+       {
+        "x": 3,
+        "y": -1,
+        "t": "S(3 | −1)",
+        "pos": "u"
+       }
+      ],
+      "unter": "Die Lösungen von x² − 6x + 8 = 0 sind die Nullstellen der Parabel f(x) = x² − 6x + 8."
+     }
+    ]
    },
    {
     "typ": "text",
     "titel": "Quadratische Funktionen",
-    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Grafik 1]]\n\n> a > 0: nach oben offen, a < 0: nach unten offen. Je größer |a|, desto schmaler.\n> c = f(0): Schnitt mit der y-Achse.\n> Nullstellen = Lösungen von f(x) = 0: zwei, eine oder keine (Diskriminante).\n> **Scheitelform:** f(x) = a · (x − xₛ)² + yₛ mit Scheitel S(xₛ | yₛ).\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) mit den Nullstellen x₁ und x₂.",
+    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Grafik 1]]\n\n> a > 0: nach oben offen, a < 0: nach unten offen. Je größer |a|, desto schmaler.\n> c = f(0): Schnitt mit der y-Achse.\n> Nullstellen = Lösungen von f(x) = 0: zwei, eine oder keine (Diskriminante).\n> **Scheitelform:** f(x) = a · (x − xₛ)² + yₛ mit Scheitel S(xₛ | yₛ).\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) mit den Nullstellen x₁ und x₂.\n\n**Kurz nachgedacht:** Was verrät f(x) = 2 · (x − 1)² + 3 auf einen Blick?\n\n[[Klick]]\n\nNach oben offen (a = 2 > 0), Scheitel S(1 | 3). Der tiefste Punkt liegt über der x-Achse: keine Nullstelle.",
     "graphs": [
      {
       "x": "x",
@@ -1097,7 +1196,8 @@
      "m8-ag-qg-produkt",
      "m8-ag-qg-diskr",
      "m8-fa-qf-zuord"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1106,11 +1206,13 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-ag-qg-nullst",
+     "m8-ag-qg-c",
      "m8-ag-qg-faelle-2aus5",
      "m8-fa-qf-graph",
-     "m8-fa-qf-wurf"
+     "m8-fa-qf-bruecke"
     ]
    }
   ]
@@ -1118,62 +1220,25 @@
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Doppelte Kante, wie viel mehr Volumen?",
-    "text": "**Einstiegsfrage:** Ein Würfel bekommt die doppelte Kantenlänge. Wie viel mehr Volumen hat er?\n\nV = a³, also (2a)³ = 8 · a³: das 8-Fache.\n\n[[Grafik 1]]\n\n> **Potenzfunktion:** f(x) = a · xᶻ\n> z = 2: Parabel, z = 3: kubische Funktion, z = −1: Hyperbel f(x) = [[a | x]], z = [[1 | 2]]: Wurzelfunktion\n> Wird x mit c multipliziert, wird f(x) mit cᶻ multipliziert: doppelte Kante, (2)³ = 8-faches Volumen.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": -2,
-      "xmax": 3,
-      "ymin": -3,
-      "ymax": 5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "x²",
-        "f": "x^2",
-        "bis": 2.236
-       },
-       {
-        "name": "x³",
-        "f": "x^3",
-        "von": -1.442,
-        "bis": 1.709
-       },
-       {
-        "name": "1/x",
-        "f": "1/x",
-        "von": 0.2,
-        "bis": 3
-       },
-       {
-        "name": "√x",
-        "f": "sqrt(x)",
-        "von": 0,
-        "bis": 3
-       }
-      ],
-      "unter": "Potenzfunktionen: x² (Parabel), x³, [[1 | x]] (Hyperbel, nur für x > 0 gezeichnet) und √x = x hoch [[1 | 2]]."
-     }
-    ]
+    "titel": "Potenzfunktionen",
+    "text": "Ein Würfel bekommt die doppelte Kantenlänge. **Hat er dann doppelt so viel Volumen?**\n\n[[Klick]]\n\nNein, viel mehr: V = a³, also (2a)³ = 8 · a³. Das 8-Fache!\n\n[[Bild wuerfel]]\n\n> **Potenzfunktion:** f(x) = a · xᶻ\n> z = 2: Parabel, z = 3: kubische Funktion, z = −1: Hyperbel f(x) = [[a | x]], z = [[1 | 2]]: Wurzelfunktion\n> Wird x mit c multipliziert, wird f(x) mit cᶻ multipliziert: doppelte Kante, 2³ = 8-faches Volumen."
    },
    {
     "typ": "text",
     "titel": "Indirekte Proportionalität",
-    "text": "**Einstiegsfrage:** Eine Person malt eine Wohnung in 12 Stunden aus. Wie lange brauchen 3 Personen?\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel."
+    "text": "Eine Person malt eine Wohnung in 12 Stunden aus. **Wie lange brauchen 3 Personen,** wenn alle gleich schnell arbeiten?\n\n[[Klick]]\n\nDreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.\n\n| Personen x | 1 | 2 | 3 | 4 | 6 |\n| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |\n\n> **Indirekt proportional:** f(x) = [[a | x]] = a · x⁻¹\n> x · f(x) = a ist immer gleich (hier 12).\n> Doppeltes x, halber Funktionswert. Der Graph ist eine Hyperbel."
    },
    {
     "typ": "text",
     "titel": "Polynomfunktionen",
-    "text": "**Polynomfunktion** vom Grad n: f(x) = aₙ · xⁿ + … + a₁ · x + a₀\n\n[[Grafik 1]]\n\n> Eine Polynomfunktion vom Grad n hat höchstens\n> n Nullstellen, n − 1 Extremstellen und n − 2 Wendestellen.\n> Grad ungerade (z. B. 3): mindestens eine Nullstelle, der Graph geht von unten nach oben (oder umgekehrt).\n> **Produktform** zeigt die Nullstellen: x · (x − 2) · (x + 2) = 0 → x = 0, 2, −2.",
+    "text": "**Polynomfunktion** vom Grad n: f(x) = aₙ · xⁿ + … + a₁ · x + a₀\n\n[[Grafik 1]]\n\n> Eine Polynomfunktion vom Grad n hat höchstens\n> n Nullstellen, n − 1 Extremstellen und n − 2 Wendestellen.\n> Grad ungerade (z. B. 3): mindestens eine Nullstelle, der Graph geht von unten nach oben (oder umgekehrt).\n> **Produktform** zeigt die Nullstellen: x · (x − 2) · (x + 2) = 0 → x = 0, 2, −2.\n\n**Kurz nachgedacht:** Ein Graph hat 4 Nullstellen und 3 Extremstellen. Welchen Grad hat die Polynomfunktion mindestens?\n\n[[Klick]]\n\nMindestens 4: 4 Nullstellen brauchen Grad 4, und 3 Extremstellen brauchen ebenfalls Grad 4.",
     "graphs": [
      {
       "x": "x",
@@ -1223,20 +1288,61 @@
      "m8-fa-pot-zuord",
      "m8-fa-ip-arbeit",
      "m8-fa-poly-grad"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Funktion | Beispiel | Eigenschaft |\n> | Potenzfunktion | a · xᶻ | x mal c → f(x) mal cᶻ |\n> | indirekt proportional | [[a | x]] | x · f(x) = a, Hyperbel |\n> | Polynom Grad n | 0,5x³ − 2x | höchstens n Nullstellen, n − 1 Extrem-, n − 2 Wendestellen |\n\n**Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3."
+    "text": "[[Grafik 1]]\n\n> | Funktion | Beispiel | Eigenschaft |\n> | Potenzfunktion | a · xᶻ | x mal c → f(x) mal cᶻ |\n> | indirekt proportional | [[a | x]] | x · f(x) = a, Hyperbel |\n> | Polynom Grad n | 0,5x³ − 2x | höchstens n Nullstellen, n − 1 Extrem-, n − 2 Wendestellen |\n\n**Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -2,
+      "xmax": 3,
+      "ymin": -3,
+      "ymax": 5,
+      "xstep": 1,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "x²",
+        "f": "x^2",
+        "bis": 2.236
+       },
+       {
+        "name": "x³",
+        "f": "x^3",
+        "von": -1.442,
+        "bis": 1.709
+       },
+       {
+        "name": "1/x",
+        "f": "1/x",
+        "von": 0.2,
+        "bis": 3
+       },
+       {
+        "name": "√x",
+        "f": "sqrt(x)",
+        "von": 0,
+        "bis": 3
+       }
+      ],
+      "unter": "Potenzfunktionen: x² (Parabel), x³, [[1 | x]] (Hyperbel, nur für x > 0 gezeichnet) und √x = x hoch [[1 | 2]]."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
-     "m8-fa-poly-2aus5",
-     "m8-fa-pot-param",
-     "m8-fa-ip-erkennen"
+     "m8-fa-pot-licht",
+     "m8-fa-ip-terme",
+     "m8-fa-pot-ab",
+     "m8-fa-poly-graph4",
+     "m8-fa-poly-2aus5"
     ]
    }
   ]
@@ -1244,19 +1350,43 @@
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "100 € mehr oder 5 % mehr?",
-    "text": "**Einstiegsfrage:** Dein Guthaben von 1000 € wächst jedes Jahr. Angebot 1: um 100 € pro Jahr. Angebot 2: um 10 % pro Jahr. Was ist besser?\n\n| Jahr | 0 | 1 | 2 | 3 | 10 |\n| +100 € (linear) | 1000 | 1100 | 1200 | 1300 | 2000 |\n| +10 % (exponentiell) | 1000 | 1100 | 1210 | 1331 | 2594 |\n\nAm Anfang gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p."
+    "titel": "100 € mehr oder 10 % mehr?",
+    "text": "Zwei Angebote für dein Guthaben von 1000 €:\n**Angebot 1:** Jedes Jahr kommen 100 € dazu.\n**Angebot 2:** Jedes Jahr kommen 10 % dazu.\n\nWelches nimmst du?\n\n[[Klick]]\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 3 | 10 |\n| +100 € (linear) | 1000 | 1100 | 1200 | 1300 | 2000 |\n| +10 % (exponentiell) | 1000 | 1100 | 1210 | 1331 | 2594 |\n\nAm Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p.",
+    "graphs": [
+     {
+      "x": "t in Jahren",
+      "y": "Guthaben in €",
+      "xmin": 0,
+      "xmax": 15,
+      "ymin": 0,
+      "ymax": 4500,
+      "xstep": 1,
+      "ystep": 500,
+      "kurven": [
+       {
+        "name": "+100 € pro Jahr",
+        "f": "1000+100*x"
+       },
+       {
+        "name": "+10 % pro Jahr",
+        "f": "1000*1.1^x"
+       }
+      ],
+      "unter": "Am Anfang wachsen beide fast gleich, dann zieht die Exponentialfunktion davon."
+     }
+    ]
    },
    {
     "typ": "text",
     "titel": "Die Parameter a und b",
-    "text": "[[Grafik 1]]\n\n> a = f(0): Startwert, Schnitt mit der y-Achse.\n> b > 1: Wachstum, 0 < b < 1: Abnahme.\n> Eine Exponentialfunktion hat keine Nullstelle: bᵗ ist immer positiv.\n> **e-Form:** f(t) = a · e^(λ · t). λ > 0: Wachstum, λ < 0: Abnahme. Es gilt (eˣ)′ = eˣ.\n\n**Beispiel:** N(t) = 2000 · 0,9ᵗ (Wildbienen, t in Jahren): Start mit 2000, jedes Jahr bleiben 90 %, es gehen also 10 % verloren.",
+    "text": "[[Grafik 1]]\n\n> a = f(0): Startwert, Schnitt mit der y-Achse.\n> b > 1: Wachstum, 0 < b < 1: Abnahme.\n> Eine Exponentialfunktion hat keine Nullstelle: bᵗ ist immer positiv.\n> **e-Form:** f(t) = a · e^(λ · t). λ > 0: Wachstum, λ < 0: Abnahme. Es gilt (eˣ)′ = eˣ.\n\n**Kurz nachgedacht:** N(t) = 2000 · 0,9ᵗ beschreibt die Anzahl der Wildbienen in einem Gebiet (t in Jahren). Was bedeuten 2000 und 0,9?\n\n[[Klick]]\n\nAm Anfang gibt es 2000 Bienen. Jedes Jahr bleiben 90 %, es gehen also 10 % verloren.",
     "graphs": [
      {
       "x": "t",
@@ -1285,7 +1415,53 @@
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdoppelungszeit",
-    "text": "**Einstiegsfrage:** Von einem Medikament wird in 4 Stunden die Hälfte abgebaut. Wie viel ist nach 12 Stunden noch da?\n\n12 Stunden sind 3 Halbwertszeiten: [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] der Anfangsmenge.\n\n> **Halbwertszeit T:** Zeit, in der sich die Menge halbiert. Sie hängt nicht vom Startzeitpunkt ab.\n> **Verdoppelungszeit:** Zeit, in der sich die Menge verdoppelt.\n> Berechnen aus f(t) = a · bᵗ: bᵀ = [[1 | 2]] bzw. bᵀ = 2, also T = [[ln(0,5) | ln(b)]] bzw. T = [[ln(2) | ln(b)]]\n\nDas Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion."
+    "text": "Von einem Medikament wird in 4 Stunden die Hälfte abgebaut. **Wie viel ist nach 12 Stunden noch im Körper?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n12 Stunden sind 3 Halbwertszeiten: [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] der Anfangsmenge.\n\n> **Halbwertszeit T:** Zeit, in der sich die Menge halbiert. Sie hängt nicht vom Startzeitpunkt ab.\n> **Verdoppelungszeit:** Zeit, in der sich die Menge verdoppelt.\n> Berechnen aus f(t) = a · bᵗ: bᵀ = [[1 | 2]] bzw. bᵀ = 2, also T = [[ln(0,5) | ln(b)]] bzw. T = [[ln(2) | ln(b)]]\n\nDas Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion.",
+    "graphs": [
+     {
+      "x": "t in Stunden",
+      "y": "Menge in mg",
+      "xmin": 0,
+      "xmax": 16,
+      "ymin": 0,
+      "ymax": 110,
+      "xstep": 2,
+      "ystep": 10,
+      "kurven": [
+       {
+        "name": "m",
+        "f": "100*0.5^(x/4)",
+        "at": 20
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 100,
+        "t": "100 mg",
+        "pos": "r"
+       },
+       {
+        "x": 4,
+        "y": 50,
+        "t": "50 mg",
+        "pos": "or"
+       },
+       {
+        "x": 8,
+        "y": 25,
+        "t": "25 mg",
+        "pos": "or"
+       },
+       {
+        "x": 12,
+        "y": 12.5,
+        "t": "12,5 mg",
+        "pos": "or"
+       }
+      ],
+      "unter": "Alle 4 Stunden halbiert sich die Menge, egal wann man zu zählen beginnt."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
@@ -1294,7 +1470,8 @@
      "m8-fa-exp-erkennen",
      "m8-fa-exp-faktor",
      "m8-fa-exp-halbwert"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1303,9 +1480,11 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
      "m8-fa-exp-param",
+     "m8-fa-exp-zehn",
+     "m8-fa-exp-eform",
      "m8-fa-exp-eig-2aus5",
      "m8-fa-exp-verdopplung"
     ]
@@ -1315,19 +1494,20 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Was kostet die Bestellung?",
-    "text": "**Einstiegsfrage:** Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. Was kostet alles zusammen?\n\nStückzahlen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor."
+    "titel": "Rechnen mit Vektoren",
+    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor."
    },
    {
     "typ": "text",
     "titel": "Vom Punkt zum Vektor",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Wie kommt man von A(1 | 1) nach B(4 | 3)?\n\n3 nach rechts, 2 nach oben: AB = B − A = (4 − 1, 3 − 1) = (3, 2)\n\n> **Vektor zwischen zwei Punkten:** AB = B − A („Spitze minus Schaft“)\n> **Länge (Betrag):** |AB| = √(3² + 2²) = √13 ≈ 3,61\n> **Mittelpunkt** der Strecke AB: M = [[1 | 2]] · (A + B)\n> **Normal** stehen zwei Vektoren, wenn a · b = 0. In ℝ²: (a₁, a₂) normal ist (−a₂, a₁). Zu (3, 2) also (−2, 3).",
+    "text": "[[Grafik 1]]\n\n**Wie kommt man von A(1 | 1) nach B(4 | 3)?**\n\n[[Klick]]\n\n3 nach rechts, 2 nach oben: AB = B − A = (4 − 1, 3 − 1) = (3, 2)\n\n> **Vektor zwischen zwei Punkten:** AB = B − A („Spitze minus Schaft“)\n> **Länge (Betrag):** |AB| = √(3² + 2²) = √13 ≈ 3,61\n> **Mittelpunkt** der Strecke AB: M = [[1 | 2]] · (A + B)\n> **Normal** stehen zwei Vektoren, wenn a · b = 0. In ℝ²: (a₁, a₂) normal ist (−a₂, a₁). Zu (3, 2) also (−2, 3).",
     "graphs": [
      {
       "x": "x",
@@ -1434,7 +1614,7 @@
    {
     "typ": "text",
     "titel": "Geraden",
-    "text": "[[Grafik 1]]\n\n> **Parameterform:** X = P + t · g mit Punkt P und Richtungsvektor g. Geht in ℝ² und in ℝ³.\n> **Normalvektorform** (nur in ℝ²): n · X = n · P. Mit n = (a, b) heißt das a · x + b · y = c.\n> Beispiel: n = (−1, 2) steht normal auf (2, 1). Mit P(1 | 2): −x + 2y = 3\n> **Lage zweier Geraden:** Richtungsvektoren parallel? Dann parallel oder ident (liegt ein Punkt der einen auf der anderen?). Sonst schneiden sie einander, in ℝ³ können sie auch **windschief** sein.",
+    "text": "[[Grafik 1]]\n\n> **Parameterform:** X = P + t · g mit Punkt P und Richtungsvektor g. Geht in ℝ² und in ℝ³.\n> **Normalvektorform** (nur in ℝ²): n · X = n · P. Mit n = (a, b) heißt das a · x + b · y = c.\n> Beispiel: n = (−1, 2) steht normal auf (2, 1). Mit P(1 | 2): −x + 2y = 3\n> **Lage zweier Geraden:** Richtungsvektoren parallel? Dann parallel oder ident (liegt ein Punkt der einen auf der anderen?). Sonst schneiden sie einander, in ℝ³ können sie auch **windschief** sein.\n\n**Kurz nachgedacht:** Liegt der Punkt Q(7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1, 2) + 3 · (2, 1) = (7, 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3",
     "graphs": [
      {
       "x": "x",
@@ -1482,7 +1662,8 @@
      "m8-ag-vek-skalar",
      "m8-ag-vek-normal",
      "m-vek-ab"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1491,9 +1672,11 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
      "m8-ag-vek-deuten",
+     "m8-ag-vek-normal-a",
+     "m8-ag-vek-parallelogramm",
      "m8-ag-ger-lage",
      "m8-ag-ger-punkt"
     ]
@@ -1503,19 +1686,20 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wie steil ist die Rampe?",
-    "text": "**Einstiegsfrage:** Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. Wie groß ist der Steigungswinkel?\n\ntan α = [[Gegenkathete | Ankathete]] = [[1 | 12]], also α ≈ 4,8°\n\n> Im rechtwinkeligen Dreieck gilt für den Winkel α:\n> sin α = [[Gegenkathete | Hypotenuse]]\n> cos α = [[Ankathete | Hypotenuse]]\n> tan α = [[Gegenkathete | Ankathete]]\n> Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!)."
+    "titel": "Winkelfunktionen im rechtwinkeligen Dreieck",
+    "text": "Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. **Wie groß ist der Steigungswinkel?**\n\n[[Bild dreieck]]\n\n[[Klick]]\n\ntan α = [[Gegenkathete | Ankathete]] = [[1 | 12]], also α ≈ 4,8°\n\n> Im rechtwinkeligen Dreieck gilt für den Winkel α:\n> sin α = [[Gegenkathete | Hypotenuse]]\n> cos α = [[Ankathete | Hypotenuse]]\n> tan α = [[Gegenkathete | Ankathete]]\n> Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!)."
    },
    {
     "typ": "text",
     "titel": "Der Einheitskreis",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Was ist sin(150°)? Im rechtwinkeligen Dreieck gibt es keinen Winkel von 150°.\n\nAm **Einheitskreis** (Radius 1) gehört zu jedem Winkel ein Punkt P. Seine Koordinaten sind der Cosinus und der Sinus.\n\n> P = (cos α | sin α): **cos** ist die x-Koordinate, **sin** die y-Koordinate.\n> sin(180° − α) = sin α und cos(180° − α) = −cos α\n> Vorzeichen: im 1. Quadranten beide positiv, im 2. Quadranten cos negativ, im 3. beide negativ, im 4. sin negativ.\n> **Bogenmaß:** 180° = π, 90° = [[π | 2]], 360° = 2π",
+    "text": "Ein rechtwinkeliges Dreieck hat keinen Winkel von 150°. Trotzdem liefert der Taschenrechner sin(150°) = 0,5. **Woher kommt dieser Wert?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm **Einheitskreis** (Radius 1) gehört zu jedem Winkel ein Punkt P. Seine Koordinaten sind der Cosinus und der Sinus. Der Punkt zu 150° liegt genauso hoch wie der zu 30°.\n\n> P = (cos α | sin α): **cos** ist die x-Koordinate, **sin** die y-Koordinate.\n> sin(180° − α) = sin α und cos(180° − α) = −cos α\n> Vorzeichen: im 1. Quadranten beide positiv, im 2. Quadranten cos negativ, im 3. beide negativ, im 4. sin negativ.\n> **Bogenmaß:** 180° = π, 90° = [[π | 2]], 360° = 2π",
     "graphs": [
      {
       "x": "x",
@@ -1623,7 +1807,7 @@
    {
     "typ": "text",
     "titel": "Die Sinusfunktion",
-    "text": "[[Grafik 1]]\n\n> **f(x) = a · sin(b · x)**\n> a = **Amplitude**: größter Funktionswert, der Graph geht von −a bis a.\n> b bestimmt die **Periode**: p = [[2π | b]]. Größeres b, kürzere Periode, mehr Wellen.\n> cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.\n> Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)",
+    "text": "[[Grafik 1]]\n\n> **f(x) = a · sin(b · x)**\n> a = **Amplitude**: größter Funktionswert, der Graph geht von −a bis a.\n> b bestimmt die **Periode**: p = [[2π | b]]. Größeres b, kürzere Periode, mehr Wellen.\n> cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.\n> Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)\n\n**Kurz nachgedacht:** Welche Amplitude und welche Periode hat f(x) = 4 · sin(0,5 · x)?\n\n[[Klick]]\n\nAmplitude 4, Periode [[2π | 0,5]] = 4π. Der Graph ist viermal so hoch und doppelt so lang wie sin(x).",
     "graphs": [
      {
       "x": "x",
@@ -1676,7 +1860,8 @@
      "m8-ag-trig-rampe",
      "m8-ag-trig-dreieck",
      "m8-ag-ek-vorzeichen"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1685,11 +1870,13 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-ag-trig-turm",
+     "m8-ag-ek-quadrant",
      "m8-fa-sin-param",
      "m8-fa-sin-zuord",
-     "m-ek-x"
+     "m8-fa-sin-tag"
     ]
    }
   ]
@@ -1697,19 +1884,100 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wie schnell wächst die Stadt?",
-    "text": "**Einstiegsfrage:** Eine Stadt hatte 2020 genau 20 000 Einwohner:innen, 2025 waren es 23 000. Wie stark ist sie gewachsen?\n\nDas kann man auf drei Arten sagen:\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |"
+    "titel": "Vier Änderungsmaße",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
+    "graphs": [
+     {
+      "x": "t in Jahren ab 2020",
+      "y": "Einwohner:innen",
+      "xmin": 0,
+      "xmax": 6,
+      "ymin": 19000,
+      "ymax": 24000,
+      "xstep": 1,
+      "ystep": 1000,
+      "kurven": [
+       {
+        "name": "P",
+        "f": "20000*1.15^(x/5)",
+        "at": 190
+       },
+       {
+        "p": [
+         [
+          0,
+          20000
+         ],
+         [
+          5,
+          23000
+         ]
+        ],
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       },
+       {
+        "p": [
+         [
+          0,
+          20000
+         ],
+         [
+          5,
+          20000
+         ],
+         [
+          5,
+          23000
+         ]
+        ],
+        "farbe": "#1e8449",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 20000,
+        "t": "2020: 20 000",
+        "pos": "ur"
+       },
+       {
+        "x": 5,
+        "y": 23000,
+        "t": "2025: 23 000",
+        "pos": "ol"
+       },
+       {
+        "x": 2.5,
+        "y": 20000,
+        "t": "Δt = 5 Jahre",
+        "pos": "u",
+        "punkt": false
+       },
+       {
+        "x": 5,
+        "y": 21500,
+        "t": "ΔP = 3 000",
+        "pos": "r",
+        "punkt": false
+       }
+      ],
+      "unter": "Die mittlere Änderungsrate ist die Steigung der roten Sekante: [[3 000 | 5]] = 600 Personen pro Jahr."
+     }
+    ]
    },
    {
     "typ": "text",
     "titel": "Sekante und Tangente",
-    "text": "[[Grafik 1]]\n\n> **Differenzenquotient** [[f(b) − f(a) | b − a]] = Steigung der **Sekante** = mittlere Änderungsrate in [a; b]\n> **Differentialquotient** f′(x) = [[lim h → 0]] [[f(x + h) − f(x) | h]] = Steigung der **Tangente** = momentane Änderungsrate\n> Im Kontext: s(t) ist der Weg, dann ist s′(t) = v(t) die Geschwindigkeit und v′(t) = a(t) die Beschleunigung.\n> Einheit der Änderungsrate: Einheit von f pro Einheit von x (z. B. Personen pro Jahr, m/s).",
+    "text": "[[Grafik 1]]\n\n> **Differenzenquotient** [[f(b) − f(a) | b − a]] = Steigung der **Sekante** = mittlere Änderungsrate in [a; b]\n> **Differentialquotient** f′(x) = [[lim h → 0]] [[f(x + h) − f(x) | h]] = Steigung der **Tangente** = momentane Änderungsrate\n> Im Kontext: s(t) ist der Weg, dann ist s′(t) = v(t) die Geschwindigkeit und v′(t) = a(t) die Beschleunigung.\n> Einheit der Änderungsrate: Einheit von f pro Einheit von x (z. B. Personen pro Jahr, m/s).\n\n**Kurz nachgedacht:** s(t) ist der Weg eines Radfahrers in m, t die Zeit in s. Was bedeutet s′(10) = 6?\n\n[[Klick]]\n\n10 Sekunden nach dem Start fährt er momentan mit einer Geschwindigkeit von 6 m/s.",
     "graphs": [
      {
       "x": "x",
@@ -1764,7 +2032,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "**Einstiegsfrage:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\nAlle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden."
+    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung."
    },
    {
     "typ": "aufgaben",
@@ -1773,7 +2041,8 @@
      "m6-ae-luecke",
      "m6-d-mittlere",
      "m8-an-abl-2aus5"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1782,8 +2051,10 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-an-relativ",
+     "m8-an-dq-temp",
      "m6-d-deuten",
      "m6-ae-zuord",
      "m8-an-kette"
@@ -1794,19 +2065,70 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wo ist der Gipfel?",
-    "text": "**Einstiegsfrage:** Woran erkennt man am Höhenprofil eines Wanderwegs, wo der Gipfel ist?\n\nVor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht.\n\n> **f′ zeigt die Monotonie:** f′(x) > 0: f steigt. f′(x) < 0: f fällt.\n> **Extremstelle:** f′(x) = 0 und f′ wechselt das Vorzeichen. Von + nach −: Maximum, von − nach +: Minimum.\n> **f″ zeigt die Krümmung:** f″(x) > 0: linksgekrümmt (positiv gekrümmt). f″(x) < 0: rechtsgekrümmt (negativ gekrümmt).\n> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung."
+    "titel": "Monotonie und Krümmung",
+    "text": "Ein Wanderweg hat das Höhenprofil f(x) = −25x³ + 150x² (x in km, f(x) in m). **Woran erkennt man den Gipfel, ohne das Bild anzusehen?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nVor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht: f′(x) = 0.\n\n> **f′ zeigt die Monotonie:** f′(x) > 0: f steigt. f′(x) < 0: f fällt.\n> **Extremstelle:** f′(x) = 0 und f′ wechselt das Vorzeichen. Von + nach −: Maximum, von − nach +: Minimum.\n> **f″ zeigt die Krümmung:** f″(x) > 0: linksgekrümmt (positiv gekrümmt). f″(x) < 0: rechtsgekrümmt (negativ gekrümmt).\n> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung.",
+    "graphs": [
+     {
+      "x": "Weg in km",
+      "y": "Höhe in m",
+      "xmin": 0,
+      "xmax": 6.5,
+      "ymin": 0,
+      "ymax": 950,
+      "xstep": 1,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "-25*x^3+150*x^2",
+        "von": 0,
+        "bis": 6,
+        "fuell": {
+         "deck": 0.12
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 4,
+        "y": 800,
+        "t": "Gipfel: f′ = 0",
+        "pos": "o"
+       },
+       {
+        "x": 1.3,
+        "y": 198.6,
+        "t": "bergauf: f′ > 0",
+        "pos": "ol"
+       },
+       {
+        "x": 5.3,
+        "y": 491,
+        "t": "bergab: f′ < 0",
+        "pos": "r"
+       },
+       {
+        "x": 2,
+        "y": 400,
+        "t": "Wendepunkt: f″ = 0",
+        "pos": "r"
+       }
+      ],
+      "unter": "Höhenprofil f(x) = −25x³ + 150x². Am Wendepunkt ist der Weg am steilsten."
+     }
+    ]
    },
    {
     "typ": "text",
     "titel": "f und f′ im Vergleich",
-    "text": "[[Grafik 1]]\n\n> **Nullstellen von f′** sind die möglichen Extremstellen von f (hier x = −1 und x = 1).\n> **Wo f′ über der x-Achse liegt**, steigt f. Wo f′ darunter liegt, fällt f.\n> **Extremstellen von f′** sind Wendestellen von f (hier x = 0).\n> Dasselbe gilt für F und f, wenn F eine Stammfunktion von f ist: F′ = f.",
+    "text": "[[Grafik 1]]\n\n> **Nullstellen von f′** sind die möglichen Extremstellen von f (hier x = −1 und x = 1).\n> **Wo f′ über der x-Achse liegt**, steigt f. Wo f′ darunter liegt, fällt f.\n> **Extremstellen von f′** sind Wendestellen von f (hier x = 0).\n> Dasselbe gilt für F und f, wenn F eine Stammfunktion von f ist: F′ = f.\n\n**Kurz nachgedacht:** Wo hat f′ seinen kleinsten Wert, und was bedeutet das für f?\n\n[[Klick]]\n\nBei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f.",
     "graphs": [
      {
       "x": "x",
@@ -1866,7 +2188,7 @@
    {
     "typ": "text",
     "titel": "Eigenschaften in Gleichungen übersetzen",
-    "text": "**Einstiegsfrage:** Gesucht ist eine Polynomfunktion f vom Grad 3. Wie viele Angaben braucht man?\n\nf(x) = ax³ + bx² + cx + d hat **4 Unbekannte**, man braucht also 4 Gleichungen.\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″."
+    "text": "f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:\n\n| Angabe im Text | Gleichung |\n| Der Graph geht durch P(1 | 3). | f(1) = 3 |\n| Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |\n| Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |\n| Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |\n| Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |\n\n> Polynom vom Grad n: n + 1 Koeffizienten, also n + 1 Bedingungen.\n> Jede Angabe im Text wird zu **einer** Gleichung mit f, f′ oder f″.\n\n**Kurz nachgedacht:** „Der Graph hat in H(2 | 5) einen Hochpunkt.“ Wie viele Gleichungen stecken in diesem Satz?\n\n[[Klick]]\n\nZwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein Extremum)."
    },
    {
     "typ": "aufgaben",
@@ -1875,7 +2197,8 @@
      "m6-d-hochpunkt",
      "m6-d-kruemmung",
      "m8-an-mono-luecke"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -1884,11 +2207,13 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-an-max-2aus5",
+     "m8-an-vzw-luecke",
+     "m6-d-fstrich-graph",
      "m8-an-bed-zuord",
-     "m8-an-stamm-graph",
-     "m6-d-fstrich-graph"
+     "m8-an-stamm-graph"
     ]
    }
   ]
@@ -1896,14 +2221,15 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wie weit fährt das Auto?",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Ein Auto fährt 10 s lang mit 20 m/s. Wie weit kommt es? 20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**.\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Grenzwert der Summe vieler schmaler Rechtecke f(xᵢ) · Δx\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
+    "titel": "Weg als Fläche",
+    "text": "Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt es?**\n\n[[Klick]]\n\n20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Grenzwert der Summe vieler schmaler Rechtecke f(xᵢ) · Δx\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
     "graphs": [
      {
       "x": "t in s",
@@ -1919,7 +2245,8 @@
         "name": "v",
         "f": "2*x",
         "von": 0,
-        "bis": 5
+        "bis": 5,
+        "fuell": {}
        },
        {
         "p": [
@@ -1958,12 +2285,12 @@
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "**Einstiegsfrage:** Welche Funktion hat die Ableitung 3x²? x³, aber auch x³ + 5. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Beispiel:** ∫₀³ x² dx = [[3³ | 3]] − [[0³ | 3]] = 9"
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9"
    },
    {
     "typ": "text",
     "titel": "Integral und Fläche",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Ist das Integral immer die Fläche?\n\nNein. Flächen **unter** der x-Achse zählen im Integral **negativ**. Hier: ∫₀² (x² − 1) dx = [[2 | 3]], aber die Fläche ist 2.\n\n> **Fläche zwischen Graph und x-Achse:** an den Nullstellen teilen, jedes Teilintegral berechnen, die Beträge addieren.\n> **Fläche zwischen zwei Graphen:** Schnittstellen berechnen, dann ∫ (oben − unten) dx.",
+    "text": "[[Grafik 1]]\n\nBehauptung: Das Integral ist immer die Fläche unter dem Graphen. **Stimmt das?**\n\n[[Klick]]\n\nNein. Flächen **unter** der x-Achse zählen im Integral **negativ**. Hier: ∫₀² (x² − 1) dx = [[2 | 3]], aber die Fläche ist 2.\n\n> **Fläche zwischen Graph und x-Achse:** an den Nullstellen teilen, jedes Teilintegral berechnen, die Beträge addieren.\n> **Fläche zwischen zwei Graphen:** Schnittstellen berechnen, dann ∫ (oben − unten) dx.",
     "graphs": [
      {
       "x": "x",
@@ -1979,7 +2306,21 @@
         "name": "f",
         "f": "x^2-1",
         "von": -0.3,
-        "bis": 2.12
+        "bis": 2.12,
+        "fuell": [
+         {
+          "von": 0,
+          "bis": 1,
+          "farbe": "#c0392b",
+          "deck": 0.3
+         },
+         {
+          "von": 1,
+          "bis": 2,
+          "farbe": "#1e8449",
+          "deck": 0.3
+         }
+        ]
        },
        {
         "p": [
@@ -2028,21 +2369,226 @@
     "aufgaben": [
      "m8-an-int-summe",
      "m-i-stamm",
-     "m8-an-int-regeln"
-    ]
+     "m-i-flaeche-graph"
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> F′ = f, F(x) = [[xⁿ⁺¹ | n + 1]] + C für f(x) = xⁿ\n> ∫ₐᵇ f(x) dx = F(b) − F(a)\n> Integral einer Rate = Gesamtänderung (Weg, Menge, Energie)\n> Unter der x-Achse zählt das Integral negativ. Fläche: an Nullstellen teilen, Beträge addieren.\n> Mittelwert einer Funktion in [a; b]: [[1 | b − a]] · ∫ₐᵇ f(x) dx\n\n**Matura-Tipp:** Einheiten helfen beim Deuten: Liter pro Minute mal Minuten ergibt Liter. Das Integral der Rate ist also eine Menge."
+    "text": "[[Grafik 1]]\n\n> F′ = f, F(x) = [[xⁿ⁺¹ | n + 1]] + C für f(x) = xⁿ\n> ∫ₐᵇ f(x) dx = F(b) − F(a)\n> Integral einer Rate = Gesamtänderung (Weg, Menge, Energie)\n> Unter der x-Achse zählt das Integral negativ. Fläche: an Nullstellen teilen, Beträge addieren.\n> Mittelwert einer Funktion in [a; b]: [[1 | b − a]] · ∫ₐᵇ f(x) dx\n\n**Matura-Tipp:** Einheiten helfen beim Deuten: Liter pro Minute mal Minuten ergibt Liter. Das Integral der Rate ist also eine Menge.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": 0,
+      "xmax": 4.5,
+      "ymin": 0,
+      "ymax": 10,
+      "xstep": 0.5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.5*x^2+1",
+        "von": 0,
+        "bis": 4.2,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "deck": 0.15
+        }
+       },
+       {
+        "p": [
+         [
+          0.0,
+          0
+         ],
+         [
+          0.0,
+          1.0
+         ],
+         [
+          0.5,
+          1.0
+         ],
+         [
+          0.5,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          0.5,
+          0
+         ],
+         [
+          0.5,
+          1.125
+         ],
+         [
+          1.0,
+          1.125
+         ],
+         [
+          1.0,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          1.0,
+          0
+         ],
+         [
+          1.0,
+          1.5
+         ],
+         [
+          1.5,
+          1.5
+         ],
+         [
+          1.5,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          1.5,
+          0
+         ],
+         [
+          1.5,
+          2.125
+         ],
+         [
+          2.0,
+          2.125
+         ],
+         [
+          2.0,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          2.0,
+          0
+         ],
+         [
+          2.0,
+          3.0
+         ],
+         [
+          2.5,
+          3.0
+         ],
+         [
+          2.5,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          2.5,
+          0
+         ],
+         [
+          2.5,
+          4.125
+         ],
+         [
+          3.0,
+          4.125
+         ],
+         [
+          3.0,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          3.0,
+          0
+         ],
+         [
+          3.0,
+          5.5
+         ],
+         [
+          3.5,
+          5.5
+         ],
+         [
+          3.5,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       },
+       {
+        "p": [
+         [
+          3.5,
+          0
+         ],
+         [
+          3.5,
+          7.125
+         ],
+         [
+          4.0,
+          7.125
+         ],
+         [
+          4.0,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": ""
+       }
+      ],
+      "unter": "Die Fläche wird durch Rechtecke angenähert. Je schmaler sie sind, desto genauer. Der Grenzwert ist das Integral."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-an-stamm-bed",
+     "m8-an-int-regeln",
+     "m8-an-int-teile",
      "m8-an-int-flaeche",
-     "m8-an-int-deuten",
-     "m-i-flaeche-graph"
+     "m8-an-int-deuten"
     ]
    }
   ]
@@ -2050,14 +2596,15 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Mittelwert, Median, Boxplot",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** 5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. Was ist ein „typisches“ Einkommen?\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser.\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
     "graphs": [
      {
       "x": "Lernzeit in Stunden pro Woche",
@@ -2210,12 +2757,12 @@
    {
     "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "**Einstiegsfrage:** Wie wahrscheinlich ist bei zwei Würfen mit einem Würfel ein Sechser-Pasch?\n\n[[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
+    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nPasch: [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\nMindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
    },
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. Wie viele Treffer sind zu erwarten?\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -2280,7 +2827,8 @@
      "m8-ws-mittel-median",
      "m-stat-median",
      "m8-ws-gegen"
-    ]
+    ],
+    "praes": false
    },
    {
     "typ": "text",
@@ -2289,11 +2837,13 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-ws-kennzahl",
      "m8-ws-boxplot",
      "m6-b-modell",
-     "m6-b-term"
+     "m6-b-term",
+     "m8-ws-binom-erw"
     ]
    }
   ]
@@ -2301,14 +2851,15 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Neu am Ende ein Matura-Training mit 5 Aufgaben auf Maturaniveau. Der Kurz-Check bleibt fürs Selbstlernen, beim Präsentieren wird er übersprungen. Beim Präsentieren erscheinen Lösungen erst per Klick, Schritt für Schritt. Abwechslungsreichere Einstiege, Bilder und Diagramme.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Wie viel ist wirklich in der Packung?",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Auf einer Packung steht 500 g. Ist wirklich genau 500 g drin?\n\nFast nie. Die Füllmengen streuen um 500 g. Werte nahe 500 g sind häufig, große Abweichungen selten. Das beschreibt die **Normalverteilung**.\n\n> X ist **normalverteilt** mit Erwartungswert μ und Standardabweichung σ.\n> Der Graph der **Dichtefunktion** ist eine Glockenkurve: symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ.\n> **Wahrscheinlichkeit = Fläche** unter der Glockenkurve. Die Gesamtfläche ist 1.\n> P(X = a) = 0 für jeden einzelnen Wert. P(X ≤ μ) = 0,5.",
+    "titel": "Die Normalverteilung",
+    "text": "Auf einer Packung steht 500 g. **Ist wirklich genau 500 g drin?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nFast nie. Die Füllmengen streuen um 500 g. Werte nahe 500 g sind häufig, große Abweichungen selten. Das beschreibt die **Normalverteilung**.\n\n> X ist **normalverteilt** mit Erwartungswert μ und Standardabweichung σ.\n> Der Graph der **Dichtefunktion** ist eine Glockenkurve: symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ.\n> **Wahrscheinlichkeit = Fläche** unter der Glockenkurve. Die Gesamtfläche ist 1.\n> P(X = a) = 0 für jeden einzelnen Wert. P(X ≤ μ) = 0,5.",
     "graphs": [
      {
       "x": "Füllmenge in g",
@@ -2323,7 +2874,12 @@
        {
         "name": "f",
         "f": "normD(500,4,x)",
-        "at": 120
+        "at": 120,
+        "fuell": {
+         "von": 496,
+         "bis": 504,
+         "deck": 0.25
+        }
        },
        {
         "p": [
@@ -2374,14 +2930,14 @@
         "pos": "r"
        }
       ],
-      "unter": "Füllmenge X ~ N(500; 4). Die Wendestellen liegen bei μ ± σ, also bei 496 g und 504 g."
+      "unter": "Füllmenge mit μ = 500 g und σ = 4 g. Die Wendestellen liegen bei μ ± σ. Die gefärbte Fläche ist P(496 ≤ X ≤ 504) ≈ 68,3 %."
      }
     ]
    },
    {
     "typ": "text",
     "titel": "μ, σ und die σ-Regeln",
-    "text": "[[Grafik 1]]\n\n**Einstiegsfrage:** Was passiert mit der Glocke, wenn μ oder σ größer wird?\n\nEin größeres μ verschiebt sie nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrscheinlichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
+    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrscheinlichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
     "graphs": [
      {
       "x": "x",
@@ -2416,29 +2972,126 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Technologie",
-    "text": "**Einstiegsfrage:** Wie wahrscheinlich enthält eine Packung weniger als 498 g?\n\nMit Technologie (z. B. GeoGebra, Wahrscheinlichkeitsrechner): P(X < 498) ≈ 0,309, also etwa 31 %.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g."
+    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\nMit Technologie (z. B. GeoGebra, Wahrscheinlichkeitsrechner): P(X < 498) ≈ 0,309, also etwa 31 %.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.",
+    "graphs": [
+     {
+      "x": "Füllmenge in g",
+      "y": "Dichte",
+      "xmin": 486,
+      "xmax": 514,
+      "ymin": 0,
+      "ymax": 0.11,
+      "xstep": 2,
+      "ystep": 0.02,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "normD(500,4,x)",
+        "at": 140,
+        "fuell": {
+         "von": 486,
+         "bis": 498,
+         "farbe": "#c0392b",
+         "deck": 0.3
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 498,
+        "y": 0,
+        "t": "498",
+        "pos": "o"
+       },
+       {
+        "x": 493,
+        "y": 0.012,
+        "t": "P(X < 498) ≈ 0,309",
+        "pos": "ol",
+        "punkt": false
+       }
+      ],
+      "unter": "Gesucht ist die Fläche links von 498 g. Technologie liefert P(X < 498) ≈ 0,309."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ws-nv-param-zuord",
-     "m8-ws-nv-sigma",
-     "m8-ws-nv-symm"
-    ]
+     "m8-ws-nv-kurve",
+     "m8-ws-nv-symm",
+     "m8-ws-nv-sigma"
+    ],
+    "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Glockenkurve: symmetrisch um μ, Wendestellen μ ± σ, Fläche 1\n> Wahrscheinlichkeit = Fläche, P(X = a) = 0, P(X ≤ μ) = 0,5\n> μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 %\n> Technologie: P(X ≤ a), 1 − P(X ≤ a), Quantile\n\n**Matura-Tipp:** Neu ab der Matura 2027. Zeichne bei jeder Aufgabe kurz die Glocke und schraffiere die gesuchte Fläche. Dann siehst du, ob links, rechts oder dazwischen gefragt ist."
+    "text": "[[Grafik 1]]\n\n> Glockenkurve: symmetrisch um μ, Wendestellen μ ± σ, Fläche 1\n> Wahrscheinlichkeit = Fläche, P(X = a) = 0, P(X ≤ μ) = 0,5\n> μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 %\n> Technologie: P(X ≤ a), 1 − P(X ≤ a), Quantile\n\n**Matura-Tipp:** Neu ab der Matura 2027. Zeichne bei jeder Aufgabe kurz die Glocke und schraffiere die gesuchte Fläche. Dann siehst du, ob links, rechts oder dazwischen gefragt ist.",
+    "graphs": [
+     {
+      "x": "",
+      "y": "Dichte",
+      "xmin": 486,
+      "xmax": 514,
+      "ymin": 0,
+      "ymax": 0.11,
+      "xstep": 4,
+      "ystep": 0.02,
+      "xticks": [
+       488,
+       492,
+       496,
+       500,
+       504,
+       508,
+       512
+      ],
+      "xlab": [
+       "μ − 3σ",
+       "μ − 2σ",
+       "μ − σ",
+       "μ",
+       "μ + σ",
+       "μ + 2σ",
+       "μ + 3σ"
+      ],
+      "kurven": [
+       {
+        "f": "normD(500,4,x)",
+        "fuell": [
+         {
+          "von": 488,
+          "bis": 512,
+          "deck": 0.12
+         },
+         {
+          "von": 492,
+          "bis": 508,
+          "deck": 0.16
+         },
+         {
+          "von": 496,
+          "bis": 504,
+          "deck": 0.22
+         }
+        ]
+       }
+      ],
+      "unter": "Dunkel: μ ± σ (68,3 %). Bis zum mittleren Ton: μ ± 2σ (95,4 %). Ganz: μ ± 3σ (99,7 %)."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
-    "titel": "Matura-Check",
+    "titel": "Matura-Training",
     "aufgaben": [
+     "m8-ws-nv-param-zuord",
+     "m8-ws-nv-ablesen",
+     "m8-ws-nv-regeln",
      "m8-ws-nv-2aus5",
-     "m8-ws-nv-technik",
-     "m-nv-graph"
+     "m8-ws-nv-technik"
     ]
    }
   ]

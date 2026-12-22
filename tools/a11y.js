@@ -78,7 +78,7 @@
     var h = app && (app.querySelector('.card h3') || app.querySelector('h2') || app.querySelector('h3'));
     return h;
   }
-  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
+  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|praesNext|praesPrev|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
   function nachZeichnen() {
     if (!letzt || Date.now() - letztT > 4000) return;
     var a = document.activeElement, verloren = !a || a === document.body || !a.isConnected;

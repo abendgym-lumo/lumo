@@ -122,6 +122,18 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .graph{margin:6px 0 16px;max-width:560px}.graph svg{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px}
 .paper .graph svg{border:none}
 .gk svg{cursor:crosshair;touch-action:manipulation;user-select:none}.gk.gk-fix svg{cursor:default}.gk-tip{margin:-8px 0 10px}
+.rech{display:inline-grid;grid-template-columns:auto auto auto auto;column-gap:.35em;align-items:center;margin:.2em 0 .6em;max-width:100%;overflow-x:auto}
+.rech>span{padding:.14em 0;white-space:nowrap}
+.rech .rl{text-align:right}
+.rech .rr{text-align:center}
+.rech .ro0{border-left-color:transparent!important}
+.rech .ro{align-self:stretch;display:flex;align-items:center;border-left:2px solid currentColor;padding-left:.55em;margin-left:.7em;color:var(--acc);font-weight:600;min-height:1.2em}
+.klk{display:flow-root}
+.praes [data-k]:not([data-auf]){visibility:hidden}
+.wz{position:relative;display:inline-block;padding-left:.6em;white-space:nowrap;margin:0 .04em;line-height:1.15}
+.wzs{position:absolute;left:0;top:0;width:.62em;height:100%;overflow:visible}
+.wzt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
 .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
@@ -193,13 +205,20 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .diag th{white-space:normal;font-size:13px;min-width:74px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 /* Präsentationsmodus (Beamer): ganzer Bildschirm, große Schrift, ein Schritt = eine Folie */
-.praes{position:fixed;inset:0;z-index:3000;background:var(--bg);color:var(--ink);overflow:auto;display:flex;flex-direction:column;font-size:calc(20px*var(--pz,1))}
+.praes{position:fixed;inset:0;z-index:3000;background:var(--bg);color:var(--ink);overflow:auto;display:flex;flex-direction:column;font-size:calc(clamp(22px,1.8vw,44px)*var(--pz,1))}
 .praes-bar{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 20px;background:var(--pan);border-bottom:1px solid var(--line);font-size:15px}
 .praes-bar b{font-size:16px;margin-right:6px}
 .praes-main{flex:1;width:100%;max-width:1680px;margin:0 auto;padding:18px 40px 28px}
 .praes-main>h3{font-size:1.6em;margin:4px 0 14px}
 .praes .task.rtx,.praes .task{font-size:inherit!important}
-@container (min-width:800px){.praes .rtx .pgraph{width:clamp(420px,46%,860px)}}
+@container (min-width:800px){.praes .rtx .pgraph{width:clamp(420px,48%,1000px)}
+.praes .merke{clear:both}}
+.praes .pgraph .pcap{font-size:.72em}
+.praes .pgraph svg{font-size:15px}
+.praes .opts input{font-size:inherit;width:.8em;height:.8em;margin-top:.3em;padding:0;flex:none}
+.praes .dot{width:1.5em;height:1.5em;font-size:.7em}
+.praes select,.praes input:not([type=radio]):not([type=checkbox]){font-size:inherit}
+.praes .small{font-size:.8em}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -311,7 +330,12 @@ const tbNum=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-')
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
-const rT=h=>String(h).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+/* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
+function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
+  const m=s.slice(k).match(/^(\d+(?:,\d+)?|[A-Za-zα-ωΑ-Ω][A-Za-z0-9₀-₉]*)/);return m?{inner:m[0],end:k+m[0].length}:null}
+function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+s.slice(i);o+=s.slice(i,j);const r=wzSplit(s,j);if(!r){o+='√';i=j+1;continue}
+  o+=`<span class="wz"><svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
+const rT=h=>wzH(String(h)).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
 const pT=s=>String(s).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
@@ -360,6 +384,8 @@ function graphSVG(g,vals,opt){
     if(xb>xa&&yb>ya)o+=`<rect x="${xa.toFixed(1)}" y="${ya.toFixed(1)}" width="${(xb-xa).toFixed(1)}" height="${(yb-ya).toFixed(1)}" rx="6" fill="#1e8449" fill-opacity=".16" stroke="#1e8449" stroke-width="1.6" stroke-dasharray="5 4"/>`});
   o+=`<text x="${W-R}" y="${g.yrev?12:Hh-8}" text-anchor="end" font-style="italic">${esc(g.x||'')}</text><text x="8" y="${g.yrev?Hh-8:16}" font-style="italic">${esc(g.y||'')}</text>`;
   const COL=['#1f4e9e','#c0392b','#1e8449','#7d3c98'],DASH=['','7 5','2 4','10 4 2 4'];
+  (g.kurven||[]).forEach((k,i)=>{if(!k.f||!k.fuell)return;(Array.isArray(k.fuell)?k.fuell:[k.fuell]).forEach(F=>{const a=F.von??k.von??x0,b=F.bis??k.bis??x1,q=[];for(let j=0;j<=160;j++){const x=a+(b-a)*j/160;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))q.push([x,Math.max(y0,Math.min(y1,y))])}
+    if(q.length)o+=`<polygon points="${X(a).toFixed(1)},${Y(ax0).toFixed(1)} ${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')} ${X(b).toFixed(1)},${Y(ax0).toFixed(1)}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
     if(!pts?.length)return;
@@ -3290,17 +3316,88 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
 function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
+/* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
+const svgT=(x,y,t,o={})=>`<text x="${(+x).toFixed(1)}" y="${(+y).toFixed(1)}" font-size="${o.s||15}"${o.a?` text-anchor="${o.a}"`:''}${o.b?' font-weight="bold"':''} fill="${o.c||'#222'}"${o.r?` transform="rotate(${o.r} ${(+x).toFixed(1)} ${(+y).toFixed(1)})"`:''} paint-order="stroke" stroke="${o.bg||'none'}" stroke-width="${o.bg?4:0}">${t}</text>`;
+const svgFr=(cx,cy,z,n,o={})=>{const s=o.s||15,w=Math.max(String(z).length,String(n).length)*s*0.56+8;return svgT(cx,cy-5,z,{...o,a:'middle'})+`<line x1="${(cx-w/2).toFixed(1)}" y1="${cy}" x2="${(cx+w/2).toFixed(1)}" y2="${cy}" stroke="${o.c||'#222'}" stroke-width="1.4"/>`+svgT(cx,cy+s+1,n,{...o,a:'middle'})};
+/* Wurzel mit Strich über dem ganzen Ausdruck; x = Anfang links */
+const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#222';return svgT(x,y,'√',{...o})+svgT(x+s*0.62,y,t,{...o,a:'start'})+`<line x1="${(x+s*0.5).toFixed(1)}" y1="${(y-s*0.86).toFixed(1)}" x2="${(x+s*0.62+w).toFixed(1)}" y2="${(y-s*0.86).toFixed(1)}" stroke="${c}" stroke-width="1.3"/>`};
+const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
+const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
+const BILDER={
+ zahlenmengen:{alt:'Zahlenmengen als ineinander liegende Rechtecke: ℕ liegt in ℤ, ℤ in ℚ, ℚ in ℝ, ℝ in ℂ, jeweils mit Beispielzahlen.',
+  unter:'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ: Jede Zahlenmenge liegt in der nächsten. Jede Zahl gehört auch zu allen größeren Mengen.',
+  svg(){const B=[['ℂ','komplexe Zahlen','#7d3c98','#f5eef8',6,6,548,328],['ℝ','reelle Zahlen','#1f4e9e','#eaf1fb',18,58,444,266],['ℚ','rationale Zahlen','#1e8449','#e9f7ef',30,110,340,204],['ℤ','ganze Zahlen','#a04000','#fef5e7',42,162,236,142],['ℕ','natürliche Zahlen','#c0392b','#fdedec',54,214,132,80]];
+   let o=B.map(([s,n,c,f,x,y,w,h])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${f}" stroke="${c}" stroke-width="2"/>`+svgT(x+12,y+23,s,{s:21,b:1,c})+svgT(x+12,y+42,n,{s:13,c,b:1})).join('');
+   const E=(x,y,t)=>svgT(x,y,t,{s:16,a:'middle'});
+   o+=svgT(540,30,'i² = −1',{s:15,a:'end',c:'#7d3c98',b:1})+E(508,130,'i')+E(508,185,'2 + 3i')+E(508,240,'−5i');
+   o+=svgRt(400,165,'2',{s:16})+E(416,215,'π')+svgRt(396,265,'10',{s:16});
+   o+=svgFr(324,190,'3','7',{s:16})+E(324,250,'−0,25')+E(324,290,'0,333…');
+   o+=E(232,238,'−1')+E(232,266,'−107')+E(232,294,'−5');
+   o+=svgT(66,284,'0, 1, 2, 3, …',{s:15});return o}},
+ zahlengerade:{alt:'Zwei Zahlengeraden: oben ist x größer als −3 markiert, mit leerem Kreis bei −3; unten ist x kleiner oder gleich 2 markiert, mit vollem Kreis bei 2.',
+  unter:'Leerer Kreis: Die Grenze gehört nicht dazu, runde Klammer. Voller Kreis: Die Grenze gehört dazu, eckige Klammer.',
+  svg(){const X=k=>280+36*k;let o='';
+   const ax=y=>{let s=svgL(22,y,532,y,'#222',1.6)+svgP([[540,y],[528,y-6],[528,y+6]],'#222');for(let k=-6;k<=6;k++)s+=svgL(X(k),y-6,X(k),y+6,'#222',1.4)+svgT(X(k),y+26,k<0?'−'+(-k):String(k),{s:14,a:'middle'});return s};
+   o+=ax(120)+ax(270);
+   o+=svgL(X(-3),120,522,120,'#1f4e9e',7)+svgP([[540,120],[520,110],[520,130]],'#1f4e9e')+`<circle cx="${X(-3)}" cy="120" r="8" fill="#fff" stroke="#1f4e9e" stroke-width="3"/>`;
+   o+=svgT(X(-3)+16,82,'x > −3',{s:18,b:1,c:'#1f4e9e'})+svgT(X(-3)+110,82,'Lösungsmenge (−3; ∞)',{s:15,c:'#1f4e9e'});
+   o+=svgL(38,270,X(2),270,'#c0392b',7)+svgP([[20,270],[40,260],[40,280]],'#c0392b')+`<circle cx="${X(2)}" cy="270" r="8" fill="#c0392b" stroke="#c0392b" stroke-width="3"/>`;
+   o+=svgT(60,232,'x ≤ 2',{s:18,b:1,c:'#c0392b'})+svgT(140,232,'Lösungsmenge (−∞; 2]',{s:15,c:'#c0392b'});return o}},
+ wuerfel:{alt:'Ein kleiner Würfel mit Kantenlänge a und ein großer Würfel mit Kantenlänge 2a. In den großen passen 2 mal 2 mal 2, also 8 kleine Würfel.',
+  unter:'Doppelte Kantenlänge: In den großen Würfel passen 2 · 2 · 2 = 8 kleine Würfel.',
+  svg(){const cube=(x,y,e,n)=>{const dx=e*0.34,dy=-e*0.26;const F=[[x,y],[x+e,y],[x+e,y-e],[x,y-e]],T=[[x,y-e],[x+e,y-e],[x+e+dx,y-e+dy],[x+dx,y-e+dy]],S=[[x+e,y],[x+e+dx,y+dy],[x+e+dx,y-e+dy],[x+e,y-e]];
+     let s=svgP(F,'#d6e4f5','#1f4e9e',2)+svgP(T,'#eaf1fb','#1f4e9e',2)+svgP(S,'#aac4e6','#1f4e9e',2);
+     for(let i=1;i<n;i++){const f=i/n;s+=svgL(x+e*f,y,x+e*f,y-e,'#1f4e9e',1.2)+svgL(x,y-e*f,x+e,y-e*f,'#1f4e9e',1.2)+svgL(x+e*f,y-e,x+e*f+dx,y-e+dy,'#1f4e9e',1.2)+svgL(x+dx*f,y-e+dy*f,x+e+dx*f,y-e+dy*f,'#1f4e9e',1.2)+svgL(x+e,y-e*f,x+e+dx,y-e*f+dy,'#1f4e9e',1.2)+svgL(x+e+dx*f,y+dy*f,x+e+dx*f,y-e+dy*f,'#1f4e9e',1.2)}return s};
+   let o=cube(50,280,80,1)+cube(250,280,160,2);
+   o+=svgT(90,306,'a',{s:17,b:1,a:'middle'})+svgT(36,244,'a',{s:17,b:1,a:'middle'})+svgT(330,306,'2a',{s:17,b:1,a:'middle'})+svgT(230,204,'2a',{s:17,b:1,a:'middle'});
+   o+=svgT(95,150,'V = a³',{s:18,b:1,a:'middle'})+svgT(360,52,'V = (2a)³ = 8 · a³',{s:18,b:1,a:'middle'});return o}},
+ dreieck:{alt:'Rechtwinkeliges Dreieck mit rechtem Winkel bei C und Winkel α bei A. Gegenüber von α liegt die Gegenkathete, an α liegt die Ankathete, gegenüber vom rechten Winkel die Hypotenuse.',
+  unter:'Welche Kathete Gegen- oder Ankathete ist, hängt vom Winkel ab. Bei der Rampe ist die Ankathete 12 m, die Gegenkathete 1 m lang (Skizze nicht maßstäblich).',
+  svg(){const A=[60,285],B=[470,85],C=[470,285];let o=svgP([A,B,C],'#f7f9fc');
+   o+=svgL(...A,...C,'#1f4e9e',5)+svgL(...C,...B,'#c0392b',5)+svgL(...A,...B,'#1e8449',5);
+   o+=`<path d="M448 285 V263 H470" fill="none" stroke="#222" stroke-width="2"/><circle cx="460" cy="275" r="2.5" fill="#222"/>`;
+   o+=`<path d="M118 285 A58 58 0 0 0 112.1 259.6" fill="none" stroke="#222" stroke-width="2.4"/>`+svgT(128,276,'α',{s:20,b:1});
+   o+=svgT(265,316,'Ankathete von α',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(458,178,'Gegenkathete',{s:17,b:1,a:'end',c:'#c0392b'})+svgT(458,200,'von α',{s:17,b:1,a:'end',c:'#c0392b'});
+   o+=svgT(255,168,'Hypotenuse',{s:17,b:1,a:'middle',c:'#1e8449',r:-26});
+   o+=svgT(40,300,'A',{s:17,b:1})+svgT(482,302,'C',{s:17,b:1})+svgT(482,84,'B',{s:17,b:1});return o}},
+ baum:{alt:'Baumdiagramm für zwei Würfe: Jeder Ast teilt sich in Sechs mit Wahrscheinlichkeit ein Sechstel und keine Sechs mit fünf Sechstel. Der Pfad Sechs und Sechs ist rot markiert.',
+  unter:'Entlang eines Pfades multiplizieren: P(zwei Sechser) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]].',
+  svg(){const g='#888',r='#c0392b';let o='';
+   o+=svgT(96,22,'1. Wurf',{s:14,a:'middle',c:'#555'})+svgT(330,22,'2. Wurf',{s:14,a:'middle',c:'#555'});
+   o+=svgL(44,175,200,95,r,4)+svgL(44,175,200,255,g,2)+svgL(226,90,404,52,r,4)+svgL(226,95,404,135,g,2)+svgL(272,250,404,212,g,2)+svgL(272,255,404,295,g,2);
+   o+=`<circle cx="40" cy="175" r="6" fill="#222"/>`;
+   o+=svgT(206,100,'6',{s:18,b:1,c:r})+svgT(206,260,'keine 6',{s:17})+svgT(410,58,'6',{s:18,b:1,c:r})+svgT(410,140,'keine 6',{s:17})+svgT(410,218,'6',{s:17})+svgT(410,300,'keine 6',{s:17});
+   o+=svgFr(100,118,'1','6',{s:15,c:r,b:1})+svgFr(100,246,'5','6',{s:15})+svgFr(306,56,'1','6',{s:15,c:r,b:1})+svgFr(296,140,'5','6',{s:15})+svgFr(330,210,'1','6',{s:15})+svgFr(330,296,'5','6',{s:15});
+   o+=svgT(440,58,'P =',{s:16,b:1,c:r})+svgFr(500,58,'1','36',{s:16,b:1,c:r});return o}},
+ kegel:{alt:'Kegel mit Radius r der Grundfläche und Höhe h von der Spitze zum Mittelpunkt der Grundfläche.',
+  unter:'Kegel mit Radius r und Höhe h: V = [[r² · π · h | 3]]',
+  svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
+   o+=`<path d="M150 280 A130 34 0 0 1 410 280" fill="none" stroke="#1f4e9e" stroke-width="1.8" stroke-dasharray="6 5"/>`;
+   o+=svgL(280,44,280,280,'#c0392b',3,'7 5')+svgL(280,280,410,280,'#1e8449',3)+`<path d="M292 280 V268 H280" fill="none" stroke="#222" stroke-width="1.6"/><circle cx="280" cy="280" r="3.5" fill="#222"/>`;
+   o+=svgT(292,170,'h',{s:22,b:1,c:'#c0392b'})+svgT(345,272,'r',{s:22,b:1,c:'#1e8449'});return o}}
+};
+function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
+  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 function rich(s,graphs){graphs=graphs||[];const used=new Set();
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l);if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t?tab(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
-  const out=String(s||'').split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
+  /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
+     Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
+  let K=0;
+  const rech=ls=>{const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const m=t.match(/^(.*?)\s(=|<|>|≤|≥|≈|⇔)\s(.*)$/);return m?[un(m[1]),m[2],un(m[3]),un(op)]:['','',un(t),un(op)]});
+    const ks=rows.map((_,i)=>i?++K:0);
+    return`<div class="rech" role="group" aria-label="Rechnung">${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span><span class="rx"${a}>${richInline(r[2])}</span><span class="ro${r[3]?'':' ro0'}"${b||a}>${r[3]?'<span class="wzt">Umformung: </span>'+richInline(r[3].replace(/^\|\s*/,'')):''}</span>`}).join('')}</div>`};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~\s/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+  const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
+    const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return bildHTML(bm[1].toLowerCase());
     if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
     return blk(ls)}).join('');
+  const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${seg(x)}</div>`:seg(x)).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
 const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
@@ -3326,6 +3423,7 @@ function pfadEditor(){
   ${pf.schritte.length?'':'<p class="mut">Füge unten Schritte hinzu. Bewährt hat sich: Video → Erklärung → Übung.</p>'}
   ${pf.schritte.map((s,i)=>`<div class="step"><div class="row"><span class="dot">${i+1}</span><b>${STEPTYP[s.typ]}</b><span class="sp"></span><button class="link" data-act="pfMv" data-v="${i}" data-d="-1" aria-label="nach oben" ${i?'':'disabled'}>↑</button><button class="link" data-act="pfMv" data-v="${i}" data-d="1" aria-label="nach unten" ${i<pf.schritte.length-1?'':'disabled'}>↓</button><button class="link dng" data-act="pfDel" data-v="${i}" aria-label="Schritt entfernen">✕</button></div>
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
+   <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
    ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
@@ -3334,7 +3432,7 @@ function pfadEditor(){
   <hr><div class="row"><button class="pri" data-act="savePf">Speichern</button><button data-act="cancelPf">Abbrechen</button></div></div>`;
 }
 const grText=gs=>(gs||[]).map(graphToText).join('\n---\n');
-function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value;if($(`#pf-${i}-gr`))s._gr=$(`#pf-${i}-gr`).value})}
+function syncPf(){const pf=st.editPf;if(!pf||!$('#pfTitel'))return;pf.titel=$('#pfTitel').value;pf.klasse=$('#pfKlasse').value;pf.beschr=$('#pfBeschr').value;pf.schritte.forEach((s,i)=>{s.titel=$(`#pf-${i}-ti`)?.value??s.titel;if($(`#pf-${i}-url`))s.url=$(`#pf-${i}-url`).value.trim();if($(`#pf-${i}-tx`))s.text=$(`#pf-${i}-tx`).value;if($(`#pf-${i}-gr`))s._gr=$(`#pf-${i}-gr`).value;const pr=$(`#pf-${i}-pr`);if(pr){if(pr.checked)s.praes=false;else delete s.praes}})}
 function pfRec(id){const d=st.sdoc;d.pfade=d.pfade||{};return d.pfade[id]||(d.pfade[id]={start:new Date().toISOString(),done:{},tasks:{}})}
 function renderPfad(){
   const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
@@ -3354,9 +3452,10 @@ function renderPfad(){
   return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closePf">← Übersicht</button><h2 style="margin:0">${esc(pf.titel)}</h2><span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>
   <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
 }
-function praesHTML(pf,i,n,main){
-  return`<div class="praes" role="region" aria-label="Präsentation: ${esc(pf.titel)}" style="--pz:${st.praesZ||1}"><div class="praes-bar"><b>${esc(pf.titel)}</b><span class="chip">Folie ${i+1} von ${n}</span><span class="sp"></span><button data-act="praesZ" data-v="-1" aria-label="Schrift kleiner">A−</button><button data-act="praesZ" data-v="1" aria-label="Schrift größer">A+</button><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>‹ Zurück</button><button class="pri" data-act="pfGo" data-v="${i+1}" ${i<n-1?'':'disabled'}>Weiter ›</button><button data-act="praesEnd">Beenden</button></div>
-  <div class="praes-main">${main}</div><nav class="praes-dots" aria-label="Folien">${pf.schritte.map((x,k)=>`<button data-act="pfGo" data-v="${k}" aria-current="${k===i}" title="${esc(x.titel||STEPTYP[x.typ])}">${k+1}</button>`).join('')}</nav></div>`}
+function praesIdx(pf){const l=pf.schritte.map((_,k)=>k).filter(k=>pf.schritte[k].praes!==false);return l.length?l:pf.schritte.map((_,k)=>k)}
+function praesHTML(pf,i,n,main){const pl=praesIdx(pf),pos=pl.indexOf(i),hasN=pl.some(k=>k>i),hasP=pl.some(k=>k<i);const mx=Math.max(0,...[...main.matchAll(/data-k="(\d+)"/g)].map(x=>+x[1]));const K=Math.min(st.praesK||0,mx);st.praesK=K;main=main.replace(/data-k="(\d+)"/g,(m,j)=>+j<=K?m+' data-auf="1"':m);
+  return`<div class="praes" role="region" aria-label="Präsentation: ${esc(pf.titel)}" style="--pz:${st.praesZ||1}"><div class="praes-bar"><b>${esc(pf.titel)}</b><span class="chip">Folie ${pos<0?'–':pos+1} von ${pl.length}</span><span class="sp"></span><button data-act="praesZ" data-v="-1" aria-label="Schrift kleiner">A−</button><button data-act="praesZ" data-v="1" aria-label="Schrift größer">A+</button><button data-act="praesPrev" ${hasP||K?'':'disabled'}>‹ Zurück</button><button class="pri" data-act="praesNext" ${hasN||K<mx?'':'disabled'} title="Weiter: nächster Schritt oder nächste Folie (Pfeil rechts, Presenter)">Weiter ›</button><button data-act="praesEnd">Beenden</button></div>
+  <div class="praes-main">${main}</div><nav class="praes-dots" aria-label="Folien">${pl.map((k,j)=>{const x=pf.schritte[k];return`<button data-act="pfGo" data-v="${k}" aria-current="${k===i}" title="${esc(x.titel||STEPTYP[x.typ])}">${j+1}</button>`}).join('')}</nav></div>`}
 function pfadCards(){
   const pfs=st.pfade.filter(p=>p.klasse===st.stud.klasse&&sichtbar(p));if(!pfs.length)return'';
   return`<h3 style="margin:6px 0 12px">Lernpfade</h3><div class="grid" style="margin-bottom:28px">${pfs.map(pf=>{const r=st.sdoc.pfade?.[pf.id];const n=pf.schritte.length||1;const d=pf.schritte.filter((_,i)=>r?.done?.[i]).length;return`<div class="card"><p class="small mut" style="margin:0">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')}</p><h3 style="margin-top:6px">${esc(pf.titel)}</h3>${pf.beschr?`<p class="small" style="margin:0 0 6px">${esc(pf.beschr)}</p>`:''}<div class="bar" style="margin:10px 0"><i style="width:${100*d/n}%"></i></div><p class="small" style="margin:0 0 12px">${d} von ${pf.schritte.length} Schritten</p><button class="pri" data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`}).join('')}</div><h3 style="margin:0 0 12px">Aufgabenpakete</h3>`;
@@ -3464,8 +3563,9 @@ const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','
 function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(t.trim())}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;
-  const re=/\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g;let out='',last=0,m;
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));out+=m[1]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[1])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${mr(m[2])}</m:num><m:den>${mr(m[3])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
+  const re=/\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;let out='',last=0,m;
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[1]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[1])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[2])}</m:num><m:den>${wM(m[3])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){
@@ -3523,17 +3623,23 @@ Object.assign(H,{
   savePf:async()=>{syncPf();const pf=st.editPf;
     /* Diagramme nur neu lesen, wenn der Text geändert wurde (Vorlagen-Diagramme haben mehr Angaben, als das Textformat kennt) */
     for(const [i,x] of pf.schritte.entries()){if(x.typ!=='text'||x._gr===undefined)continue;if(x._gr.trim()!==grText(x.graphs).trim()){try{x.graphs=x._gr.split(/\n\s*-{3,}\s*\n/).map(textToGraph).filter(Boolean)}catch(e){toast('Schritt '+(i+1)+', Diagramm: '+e.message);return}}delete x._gr}if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
-    const o={id:pf.id,...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),erstellt:pf.erstellt||Date.now(),...(pf.versteckt?{versteckt:true}:{})};
+    const o={id:pf.id,...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>({...(s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),...(s.praes===false?{praes:false}:{})})),erstellt:pf.erstellt||Date.now(),...(pf.versteckt?{versteckt:true}:{})};
     try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
-  praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;st.pfFb={};st.praes=true;render()},
-  praesZ:v=>{st.praesZ=Math.min(2,Math.max(0.7,Math.round(((st.praesZ||1)+0.1*(+v))*10)/10));render()},
+  praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=praesIdx(pf)[0]||0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
+  praesZ:v=>{st.praesZ=Math.min(2,Math.max(0.6,Math.round(((st.praesZ||1)+0.1*(+v))*10)/10));try{localStorage.setItem('lumo.praesZ',String(st.praesZ))}catch(e){}render()},
   praesEnd:async()=>{st.praes=false;st.praesFs=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});await H.backTeacher()},
   testPf:async v=>{const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
   openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
   closePf:()=>{st.curPf=null;render()},
-  pfGo:v=>{st.curS=+v;st.pfFb={};render();window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.praes')?.scrollTo(0,0)},
+  praesNext:()=>{const pf=curPfad();if(!pf)return;const nx0=praesIdx(pf).find(k=>k>st.curS);const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
+    if(K<mx){st.praesK=K+1;els.filter(e=>+e.dataset.k===st.praesK).forEach(e=>e.setAttribute('data-auf','1'));const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=!(nx0!==undefined||st.praesK<mx);if(pv)pv.disabled=false;els.find(e=>+e.dataset.k===st.praesK)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    if(nx0!==undefined)H.pfGo(nx0)},
+  praesPrev:()=>{const pf=curPfad();const pv0=pf?praesIdx(pf).filter(k=>k<st.curS).pop():undefined;const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
+    if(K>0){els.filter(e=>+e.dataset.k===K).forEach(e=>e.removeAttribute('data-auf'));st.praesK=K-1;const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=false;if(pv)pv.disabled=!(pv0!==undefined||st.praesK>0);return}
+    if(pv0!==undefined){H.pfGo(pv0);st.praesK=999;render()}},
+  pfGo:v=>{st.curS=+v;st.pfFb={};st.praesK=0;render();window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.praes')?.scrollTo(0,0)},
   pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
   pfHint:v=>{st.pfHint[v]=1;render()},
   pfShowL:v=>{st.pfShow[v]=1;render()},
@@ -3864,7 +3970,7 @@ document.addEventListener('change',e=>{const id=e.target.id;
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
 document.addEventListener('keydown',e=>{if(!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
-  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();if(st.curS<n-1)H.pfGo(st.curS+1)}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();if(st.curS>0)H.pfGo(st.curS-1)}else if(e.key==='+')H.praesZ(1);else if(e.key==='-')H.praesZ(-1)});
+  if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();H.praesNext()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();H.praesPrev()}else if(e.key==='+')H.praesZ(1);else if(e.key==='-')H.praesZ(-1)});
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.praes&&st.praesFs)H.praesEnd()});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
 // Simulation auf Aufgabenwerte setzen
@@ -3974,7 +4080,7 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
     var h = app && (app.querySelector('.card h3') || app.querySelector('h2') || app.querySelector('h3'));
     return h;
   }
-  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
+  var WECHSEL = /^(goT|pfGo|praesPf|praesEnd|praesNext|praesPrev|oP|oPf|oT|testP|testPf|ltab|qa|newP|newPf|editP|editPf|openP|openPf|startP|startPf|back|role)$/;
   function nachZeichnen() {
     if (!letzt || Date.now() - letztT > 4000) return;
     var a = document.activeElement, verloren = !a || a === document.body || !a.isConnected;
