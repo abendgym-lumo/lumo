@@ -172,7 +172,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
-.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.par-g svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.par-sl{display:grid;gap:0;margin-top:6px}.par-bsp{font-size:14px;color:var(--mut)}.praes .par .par-bsp{font-size:.6em}.par-sl .anim-sl span{min-width:4.5em;font-weight:700}.par-info{margin-top:6px}.par-f{margin:0 0 6px;font-weight:700;font-size:1.1em}.par-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.45}.par-d span,.par-d b{display:block}.par-d.ok{background:var(--okl)}.par-d.eins{background:var(--warnl)}.par-d.kein{background:var(--badl)}.par-d.lin{background:var(--pan2)}.praes .par .anim-sl{font-size:.75em}.praes .par .anim-ctl button{font-size:.68em}.praes .par-info{font-size:.8em}.praes .par .anim-sl input{width:min(320px,30vw)}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.par-g svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.par-sl{display:grid;gap:0;margin-top:6px}.par-bsp{font-size:14px;color:var(--mut)}.praes .par .par-bsp{font-size:.6em}.par-sl .anim-sl span{min-width:4.5em;font-weight:700}.par-info{margin-top:6px}.par-f{margin:0 0 6px;font-weight:700;font-size:1.1em}.par-s{margin:0 0 6px;color:var(--acc);font-weight:600}.par-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.45}.par-d span,.par-d b{display:block}.par-d.ok{background:var(--okl)}.par-d.eins{background:var(--warnl)}.par-d.kein{background:var(--badl)}.par-d.lin{background:var(--pan2)}.praes .par .anim-sl{font-size:.75em}.praes .par .anim-ctl button{font-size:.68em}.praes .par-info{font-size:.8em}.praes .par .anim-sl input{width:min(320px,30vw)}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -401,6 +401,14 @@ const gTicks=(a,b,st,log,list)=>{if(list)return list.map(Number);const o=[];if(l
 const pot10=v=>{const k=Math.round(Math.log10(v));return Math.abs(10**k-v)<1e-9*v&&(k<-2||k>3)?`10<tspan dy="-6" font-size="10">${String(k).replace('-','−')}</tspan>`:null};
 /* Diagramm als SVG: {x,y,xmax,ymax,xstep,ystep,xmin?,ymin?,xlog?,ylog?,xrev?,xticks?,xlab?,yticks?,ylab?,kurven:[{p:[[x,y,farbe?],…],nur?,r?}|{f:'…x…',von?,bis?},…], name?}
    nur:true zeichnet nur Punkte (z. B. Sterne im HRD), ein dritter Wert je Punkt ist seine Farbe. */
+/* patch39: Kurve in Stücke teilen, die im Bereich y0…y1 liegen; am Rand wird genau abgeschnitten.
+   Bei Messpunkten (daten=true) darf eine Strecke den Bereich auch ganz durchqueren, bei Funktionen ist das eine Sprungstelle. */
+function gClip(P,a,b,daten){const S=[];let c=null;const e=(b-a)*1e-9,cut=(p,q,y)=>[p[0]+(q[0]-p[0])*(y-p[1])/(q[1]-p[1]),y];
+  for(let j=0;j<P.length;j++){const q=P[j],pr=P[j-1],inn=q[1]>=a-e&&q[1]<=b+e;
+    if(inn){if(!c){c=[];if(pr)c.push(cut(pr,q,pr[1]>b?b:a));S.push(c)}c.push([q[0],Math.max(a,Math.min(b,q[1]))])}
+    else if(c){c.push(cut(pr,q,q[1]>b?b:a));c=null}
+    else if(daten&&pr&&((pr[1]<a&&q[1]>b)||(pr[1]>b&&q[1]<a)))S.push([cut(pr,q,pr[1]<a?a:b),cut(pr,q,pr[1]<a?b:a)])}
+  return S.filter(x=>x.length>1)}
 function graphSVG(g,vals,opt){
   if(!g)return'';
   const W=560,Hh=340,L=58,R=24,T=36,B=50;const {x0,x1,y0,y1,X,Y}=gSkala(g);
@@ -422,9 +430,9 @@ function graphSVG(g,vals,opt){
     if(!pts?.length)return;
     if(k.nur){pts.forEach(q=>{if(q[0]<Math.min(x0,x1)||q[0]>Math.max(x0,x1)||q[1]<y0||q[1]>y1)return;o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="${k.r||3.5}" fill="${q[2]||k.farbe||COL[i%4]}" stroke="#555" stroke-width=".4"/>`});return}
     if(k.stab){pts.forEach(q=>o+=`<line x1="${X(q[0]).toFixed(1)}" y1="${Y(Math.max(y0,0)).toFixed(1)}" x2="${X(q[0]).toFixed(1)}" y2="${Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)}" stroke="${(k.farbe||COL[i%4])}" stroke-width="12"/>`);return}
-    o+=`<polyline fill="none" stroke="${(k.farbe||COL[i%4])}" stroke-width="2.6" ${(k.strich??DASH[i%4])?`stroke-dasharray="${(k.strich??DASH[i%4])}"`:''} stroke-linejoin="round" points="${pts.map(q=>X(q[0]).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)).join(' ')}"/>`;
+    gClip(pts,y0,y1,!!k.p).forEach(sg=>{o+=`<polyline fill="none" stroke="${(k.farbe||COL[i%4])}" stroke-width="2.6" ${(k.strich??DASH[i%4])?`stroke-dasharray="${(k.strich??DASH[i%4])}"`:''} stroke-linejoin="round" points="${sg.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`});
     if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${(k.farbe||COL[i%4])}"/>`);
-    if(k.name){const q=pts[k.at??pts.length-1];const re=X(q[0])>W-70;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${(k.farbe||COL[i%4])}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
+    if(k.name){const vis=pts.filter(q=>q[1]>=y0&&q[1]<=y1),q=k.at!=null?pts[k.at]:(vis[vis.length-1]||pts[pts.length-1]);const re=X(q[0])>W-R-12-9*String(k.name).length;o+=`<text x="${(X(q[0])+(re?-8:8)).toFixed(1)}" y="${(Y(Math.max(y0,Math.min(y1,q[1])))-8).toFixed(1)}" text-anchor="${re?'end':'start'}" fill="${(k.farbe||COL[i%4])}" font-weight="bold" font-size="15">${esc(k.name)}</text>`}
   });
   (g.marken||[]).forEach(m=>{const px=X(+m.x),py=Y(+m.y),pos=m.pos||'o';if(m.punkt!==false)o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="4" fill="#222"/>`;
     const d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-9,'end'],or:[7,-9,'start'],ul:[-7,19,'end'],ur:[7,19,'start']}[pos]||[0,-10,'middle'];if(m.t)o+=`<text x="${(px+d[0]).toFixed(1)}" y="${(py+d[1]).toFixed(1)}" text-anchor="${d[2]}" font-size="14" font-weight="bold" fill="#222" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(m.t)}</text>`});
@@ -3419,12 +3427,14 @@ ANIM.fusionstemp={unter:'Ein Deuterium- und ein Tritiumkern fliegen aufeinander 
 ANIM.parabel={unter:'Parabel f(x) = a · x² + b · x + c. Das farbige Feld zeigt die Diskriminante D = b² − 4ac und die Nullstellen.',init(box){
   box.classList.add('par');const G={x:'x',y:'f(x)',xmin:-6,xmax:6,ymin:-8,ymax:8,xstep:1,ystep:2};
   let a=1,b=-4,c=3;const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
-  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');const ps=document.createElement('p');ps.className='par-s';ps.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
   const d=animCtl(box);d.classList.add('par-sl');
   const zf=v=>(v<0?'−':'')+de(Math.abs(Math.round(v*1000)/1000));const kl=v=>v<0?'('+zf(v)+')':zf(v);
   const S={a:animSlider(d,'Parameter a',-3,3,0.5,a,v=>'a = '+zf(v),v=>{a=v;mal()}),b:animSlider(d,'Parameter b',-8,8,1,b,v=>'b = '+zf(v),v=>{b=v;mal()}),c:animSlider(d,'Parameter c',-8,8,1,c,v=>'c = '+zf(v),v=>{c=v;mal()})};
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
   [['D > 0','zwei Nullstellen',1,-4,3],['D = 0','eine Nullstelle',1,-4,4],['D < 0','keine Nullstelle',1,-4,5]].forEach(([t,l,A,B,C])=>animBtn(d2,t,()=>{S.a.set(A);S.b.set(B);S.c.set(C)}).setAttribute('aria-label','Beispiel mit '+t+', '+l));
+  const d3=animCtl(box);const bs3=document.createElement('span');bs3.className='par-bsp';bs3.textContent='Sonderfälle:';d3.appendChild(bs3);
+  [['a · x² + c','f(x) = −x² + 4',-1,0,4],['a · x²','f(x) = 0,5x²',0.5,0,0]].forEach(([t,l,A,B,C])=>animBtn(d3,t,()=>{S.a.set(A);S.b.set(B);S.c.set(C)}).setAttribute('aria-label','Sonderfall '+t+', zum Beispiel '+l));
   const term=()=>{let o='';const t=(k,s)=>{if(!k)return;const n=Math.abs(k);const z=(s&&n===1)?s:zf(n)+s;o+=o?(k<0?' − ':' + ')+z:(k<0?'−':'')+z};t(a,'x²');t(b,'x');t(c,'');return o||'0'};
   const wert=(v,n)=>{const r=Math.round(v*100)/100;return n+(Math.abs(v-r)<1e-9?' = ':' ≈ ')+zf(r)};
   function mal(){const f=x=>a*x*x+b*x+c,X0=G.xmin,X1=G.xmax,Y0=G.ymin,Y1=G.ymax,N=480,segs=[];let cur=null,px=null,py=null;
@@ -3442,7 +3452,7 @@ ANIM.parabel={unter:'Parabel f(x) = a · x² + b · x + c. Das farbige Feld zeig
       else if(D===0){const x=-b/(2*a);cls='eins';txt='D = 0: genau eine Nullstelle '+wert(x,'x')+', der Scheitel liegt auf der x-Achse';if(x>=X0&&x<=X1)M.push({x,y:0,t:'x',pos:a>0?'u':'o'})}
       else{cls='kein';txt='D < 0: keine Nullstelle, die Parabel liegt ganz '+(a>0?'über':'unter')+' der x-Achse'}}
     gd.innerHTML=graphSVG({...G,kurven:segs.map(p=>({p,farbe:'#1f4e9e',strich:''})),marken:M});
-    pf.textContent='f(x) = '+term();pd.className='par-d '+cls;const s1=document.createElement('span'),s2=document.createElement('b');s1.textContent=dt+' ';s2.textContent=txt;pd.replaceChildren(...(dt?[s1]:[]),s2)}
+    pf.textContent='f(x) = '+term();ps.textContent=a&&!b?(c?'Sonderfall a · x² + c: symmetrisch zur y-Achse, Scheitel S(0 | '+zf(c)+')':'Sonderfall a · x²: Scheitel im Ursprung, symmetrisch zur y-Achse'):'';ps.hidden=!ps.textContent;pd.className='par-d '+cls;const s1=document.createElement('span'),s2=document.createElement('b');s1.textContent=dt+' ';s2.textContent=txt;pd.replaceChildren(...(dt?[s1]:[]),s2)}
   mal()}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */

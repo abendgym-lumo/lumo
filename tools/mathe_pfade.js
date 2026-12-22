@@ -1160,7 +1160,7 @@
    {
     "typ": "text",
     "titel": "Der Produkt-Null-Satz",
-    "text": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe ist h(t) = −5t² + 20t (h in m, t in s). **Wann ist er wieder am Boden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm Boden ist h(t) = 0:\n\n~ −5t² + 20t = 0 | −5t herausheben\n~ −5t · (t − 4) = 0 | Produkt-Null-Satz\n\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) hat die Nullstellen x₁ und x₂. Hier: h(t) = −5t · (t − 4) mit den Nullstellen 0 und 4.",
+    "text": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe ist h(t) = −5t² + 20t (h in m, t in s). **Wann ist er wieder am Boden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm Boden ist die Höhe 0. **Wir bestimmen also die Nullstellen von h:** h(t) = 0 setzen und die Gleichung lösen.\n\n~ −5t² + 20t = 0 | −5t herausheben\n~ −5t · (t − 4) = 0 | Produkt-Null-Satz\n\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) hat die Nullstellen x₁ und x₂. Hier: h(t) = −5t · (t − 4) mit den Nullstellen 0 und 4.",
     "graphs": [
      {
       "x": "t in s",
@@ -1173,11 +1173,9 @@
       "ystep": 5,
       "kurven": [
        {
-        "name": "h",
         "f": "-5*x^2+20*x",
         "von": 0,
-        "bis": 4,
-        "at": 40
+        "bis": 4
        }
       ],
       "marken": [
@@ -1201,7 +1199,7 @@
    {
     "typ": "text",
     "titel": "Die Lösungsformel",
-    "text": "Nicht jede quadratische Gleichung lässt sich so schön zerlegen. Für alle gibt es die **Lösungsformel**:\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D (der Term unter der Wurzel): D > 0 zwei Lösungen, D = 0 genau eine, D < 0 keine reelle Lösung.\n\n**Probier es aus:** x² − 6x + 8 = 0\n\n[[Klick]]\n\n[[Grafik 1]]\n\np = −6 und q = 8:\nx = 3 ± √(9 − 8) = 3 ± 1, also x₁ = 2 und x₂ = 4",
+    "text": "Nicht jede quadratische Gleichung lässt sich so schön zerlegen. Für alle gibt es die **Lösungsformel**:\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D = der Term unter der Wurzel:\n> kleine Formel: D = ([[p | 2]])² − q, große Formel: D = b² − 4ac\n> D > 0: zwei Lösungen, D = 0: genau eine Lösung, D < 0: keine reelle Lösung\n\n**Probier es aus:** x² − 6x + 8 = 0\n\n[[Klick]]\n\n[[Grafik 1]]\n\np = −6 und q = 8:\nD = (−3)² − 8 = 9 − 8 = 1 > 0, also zwei Lösungen:\nx = 3 ± √1 = 3 ± 1, also x₁ = 2 und x₂ = 4\n\nMit der großen Formel (a = 1, b = −6, c = 8) ist D = (−6)² − 4 · 1 · 8 = 4. Die Zahl ist eine andere, das Vorzeichen aber immer dasselbe.",
     "graphs": [
      {
       "x": "x",
@@ -1246,17 +1244,59 @@
    {
     "typ": "text",
     "titel": "Der Satz von Vieta",
-    "text": "x² − 7x + 10 = 0. **Findest du die Lösungen ohne Formel?** Welche zwei Zahlen ergeben addiert 7 und multipliziert 10?\n\n[[Klick]]\n\n2 und 5, denn 2 + 5 = 7 und 2 · 5 = 10. Also x₁ = 2 und x₂ = 5.\n\n> **Satz von Vieta:** Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> x₁ + x₂ = −p und x₁ · x₂ = q\n> Anders geschrieben: x² + p · x + q = (x − x₁) · (x − x₂)\n> Achtung: Vor x² muss 1 stehen. Bei 2x² − 14x + 20 = 0 zuerst durch 2 dividieren.\n\n**Kurz nachgedacht:** Gib eine quadratische Gleichung mit den Lösungen −2 und 3 an.\n\n[[Klick]]\n\np = −(−2 + 3) = −1 und q = (−2) · 3 = −6, also x² − x − 6 = 0.\n\nProbe mit der Produktform: (x + 2) · (x − 3) = x² − 3x + 2x − 6 = x² − x − 6 ✓"
+    "text": "x² − 7x + 10 = 0. **Findest du die Lösungen ohne Formel?** Welche zwei Zahlen ergeben addiert 7 und multipliziert 10?\n\n[[Klick]]\n\n2 und 5, denn 2 + 5 = 7 und 2 · 5 = 10. Also x₁ = 2 und x₂ = 5.\n\n> **Satz von Vieta:** Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> x₁ + x₂ = −p und x₁ · x₂ = q\n> Anders geschrieben: x² + p · x + q = (x − x₁) · (x − x₂)\n> Achtung: Vor x² muss 1 stehen. Bei 2x² − 14x + 20 = 0 zuerst durch 2 dividieren.\n\n**Kurz nachgedacht:** Gib eine quadratische Gleichung mit den Lösungen −2 und 3 an.\n\n[[Klick]]\n\np = −(−2 + 3) = −1 und q = (−2) · 3 = −6, also x² − x − 6 = 0.\n\n**Andere Variante: Produktform.** (x + 2) · (x − 3) = 0 ist schon eine quadratische Gleichung mit genau diesen Lösungen (Produkt-Null-Satz). Ausmultipliziert ergibt sie dieselbe Gleichung: x² − 3x + 2x − 6 = x² − x − 6 = 0."
    },
    {
     "typ": "text",
     "titel": "Parabeln: Was bewirken a, b und c?",
-    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Animation parabel]]\n\n**Schieb an a.** Wann ist die Parabel nach unten offen?\n\n[[Klick]]\n\nFür a < 0. Je größer |a|, desto schmaler ist sie. Bei a = 0 ist es keine Parabel mehr, sondern eine Gerade.\n\n**Schieb an c.** Was ändert sich?\n\n[[Klick]]\n\nDie Parabel wandert nach oben oder unten: c = f(0) ist der Schnitt mit der y-Achse. b dagegen verschiebt die Parabel schräg, c bleibt dabei gleich.\n\n**Wie viele Nullstellen kann eine Parabel haben?**\n\n[[Klick]]\n\nZwei, eine oder keine. Welcher Fall eintritt, sagt die **Diskriminante** D = b² − 4ac. Achte beim Schieben auf das farbige Feld."
+    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Animation parabel]]\n\n**Schieb an a.** Wann ist die Parabel nach unten offen?\n\n[[Klick]]\n\nFür a < 0. Je größer |a|, desto schmaler ist sie. Bei a = 0 ist es keine Parabel mehr, sondern eine Gerade.\n\n**Schieb an c.** Was ändert sich?\n\n[[Klick]]\n\nDie Parabel wandert nach oben oder unten: c = f(0) ist der Schnitt mit der y-Achse. b dagegen verschiebt die Parabel schräg, c bleibt dabei gleich.\n\n**Setz b = 0.** Was fällt dir auf?\n\n[[Klick]]\n\nDie Parabel ist **symmetrisch zur y-Achse**, der Scheitel liegt bei S(0 | c). f(x) = a · x² + c ist eine gerade Funktion: f(−x) = f(x). Ist auch c = 0, liegt der Scheitel im Ursprung: f(x) = a · x². Diese beiden Sonderfälle kommen besonders oft vor.\n\n**Wie viele Nullstellen kann eine Parabel haben?**\n\n[[Klick]]\n\nZwei, eine oder keine. Um sie zu berechnen, setzen wir f(x) = 0. Das ergibt die quadratische Gleichung a · x² + b · x + c = 0, und wie viele Lösungen sie hat, sagt ihre **Diskriminante** D = b² − 4ac. Achte beim Schieben auf das farbige Feld."
    },
    {
     "typ": "text",
     "titel": "Die Diskriminante",
-    "text": "**Wie viele Lösungen hat x² + 2x + 5 = 0?** Du musst dafür nicht fertig rechnen.\n\n[[Klick]]\n\nUnter der Wurzel steht 1² − 5 = −4. Aus einer negativen Zahl gibt es keine reelle Wurzel, also keine Lösung. Den Term unter der Wurzel nennt man **Diskriminante**.\n\n> **Diskriminante** D = b² − 4ac, bei der kleinen Lösungsformel D = ([[p | 2]])² − q\n> D > 0: zwei Lösungen, die Parabel schneidet die x-Achse zweimal.\n> D = 0: genau eine Lösung, der Scheitel liegt auf der x-Achse.\n> D < 0: keine reelle Lösung, die Parabel liegt ganz über oder ganz unter der x-Achse.\n\n[[Grafik 1]]\n\n**Kurz nachgedacht:** Für welches c berührt die Parabel f(x) = x² − 4x + c die x-Achse?\n\n[[Klick]]\n\nBerühren heißt: genau eine Nullstelle, also D = 0.\n\n~ (−4)² − 4 · 1 · c = 0\n~ 16 − 4c = 0 | + 4c\n~ 16 = 4c | : 4\n~ c = 4\n\nIm Bild ist das die Parabel g.",
+    "text": "**Hat die Parabel f(x) = −x² + 2x − 3 Nullstellen?** Du musst dafür nicht fertig rechnen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nWir setzen f(x) = 0 und erhalten die quadratische Gleichung −x² + 2x − 3 = 0. Für die Anzahl der Lösungen reicht die Diskriminante:\n\nGroße Formel mit a = −1, b = 2, c = −3:\nD = 2² − 4 · (−1) · (−3) = 4 − 12 = −8 < 0\n\nOder kleine Formel, dafür zuerst durch −1 dividieren: x² − 2x + 3 = 0\nD = (−1)² − 3 = −2 < 0\n\nKeine Nullstelle: Die Parabel ist nach unten offen und liegt ganz unter der x-Achse.\n\n> **Diskriminante** D = b² − 4ac, bei der kleinen Lösungsformel D = ([[p | 2]])² − q\n> D > 0: zwei Lösungen, die Parabel schneidet die x-Achse zweimal.\n> D = 0: genau eine Lösung, der Scheitel liegt auf der x-Achse.\n> D < 0: keine reelle Lösung, die Parabel liegt ganz über oder ganz unter der x-Achse.\n\n**Kurz nachgedacht:** Für welches c berührt die Parabel f(x) = x² − 4x + c die x-Achse?\n\n[[Klick]]\n\nBerühren heißt: genau eine Nullstelle, also D = 0.\n\n~ (−4)² − 4 · 1 · c = 0\n~ 16 − 4c = 0 | + 4c\n~ 16 = 4c | : 4\n~ c = 4\n\nKontrolle mit den Reglern auf der Folie davor: a = 1, b = −4, c = 4.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -1,
+      "xmax": 3,
+      "ymin": -7,
+      "ymax": 1,
+      "xstep": 1,
+      "ystep": 1,
+      "kurven": [
+       {
+        "f": "-x^2+2*x-3"
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": -2,
+        "t": "S(1 | −2)",
+        "pos": "u"
+       }
+      ],
+      "unter": "f(x) = −x² + 2x − 3 ist nach unten offen, der Scheitel S(1 | −2) liegt unter der x-Achse."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurz-Check",
+    "aufgaben": [
+     "m8-ag-qg-produkt",
+     "m8-ag-qg-vieta",
+     "m8-ag-qg-diskr",
+     "m8-fa-qf-zuord"
+    ],
+    "praes": false
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> Produkt-Null-Satz: x · (x − 4) = 0 → x = 0 oder x = 4\n> x² + px + q = 0: x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> Vieta: x₁ + x₂ = −p und x₁ · x₂ = q\n> D > 0: zwei Nullstellen, D = 0: eine (Scheitel auf der x-Achse), D < 0: keine\n> Parabel: a > 0 nach oben offen, a < 0 nach unten offen, c = f(0)\n> Sonderfälle: f(x) = a · x² + c ist symmetrisch zur y-Achse mit Scheitel S(0 | c), f(x) = a · x² hat den Scheitel im Ursprung\n\n[[Grafik 1]]\n\n**Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen.",
     "graphs": [
      {
       "x": "x",
@@ -1293,22 +1333,6 @@
       "unter": "f hat zwei Nullstellen (1 und 3), g genau eine (2), h keine. Das entspricht D > 0, D = 0 und D < 0."
      }
     ]
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Kurz-Check",
-    "aufgaben": [
-     "m8-ag-qg-produkt",
-     "m8-ag-qg-vieta",
-     "m8-ag-qg-diskr",
-     "m8-fa-qf-zuord"
-    ],
-    "praes": false
-   },
-   {
-    "typ": "text",
-    "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Produkt-Null-Satz: x · (x − 4) = 0 → x = 0 oder x = 4\n> x² + px + q = 0: x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> Vieta: x₁ + x₂ = −p und x₁ · x₂ = q\n> D > 0: zwei Nullstellen, D = 0: eine (Scheitel auf der x-Achse), D < 0: keine\n> Parabel: a > 0 nach oben offen, a < 0 nach unten offen, c = f(0)\n\n**Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen."
    },
    {
     "typ": "aufgaben",
