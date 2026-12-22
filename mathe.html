@@ -6133,42 +6133,50 @@ Object.assign(H,{
 
 
 /* ---------- Diagnose ---------- */
+/* Module, deren Lernstand nur nach großen Bereichen gezeigt wird (Mathe M8: AG, FA, AN, WS). build_mathe.py setzt die Werte ein:
+   {Modul:{th:[Bereiche],gk:{AG:Bereich},von:{Kapitel:Bereich}}} */
+const BEREICHE={"8": {"th": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"], "gk": {"AG": "Algebra und Geometrie (AG)", "FA": "Funktionale Abhängigkeiten (FA)", "AN": "Analysis (AN)", "WS": "Wahrscheinlichkeit und Statistik (WS)"}, "von": {"Termrechnen": "Algebra und Geometrie (AG)", "Einfache Gleichungen": "Algebra und Geometrie (AG)", "Textaufgaben": "Algebra und Geometrie (AG)", "Geometrische Figuren": "Algebra und Geometrie (AG)", "Prozentrechnen": "Algebra und Geometrie (AG)", "Potenzen": "Algebra und Geometrie (AG)", "Formelumwandlungen": "Algebra und Geometrie (AG)", "Kreis": "Algebra und Geometrie (AG)", "Kugel": "Algebra und Geometrie (AG)", "Quadratische Gleichungen": "Algebra und Geometrie (AG)", "Trigonometrie": "Algebra und Geometrie (AG)", "Vektoren": "Algebra und Geometrie (AG)", "Geraden (Parameterform, Normalvektor)": "Algebra und Geometrie (AG)", "Einheitskreis": "Algebra und Geometrie (AG)", "Vektoren und Geraden in 3D": "Algebra und Geometrie (AG)", "Lineare Funktionen": "Funktionale Abhängigkeiten (FA)", "Quadratische Funktionen": "Funktionale Abhängigkeiten (FA)", "Indirekte Proportionalität": "Funktionale Abhängigkeiten (FA)", "Exponentialfunktionen": "Funktionale Abhängigkeiten (FA)", "Winkelfunktionen": "Funktionale Abhängigkeiten (FA)", "Differentialrechnung": "Analysis (AN)", "Wirtschaftsanwendungen": "Analysis (AN)", "Integralrechnung": "Analysis (AN)", "Beschreibende Statistik": "Wahrscheinlichkeit und Statistik (WS)", "Elementare Wahrscheinlichkeitsrechnung": "Wahrscheinlichkeit und Statistik (WS)", "Faktorielle und Binomialkoeffizient": "Wahrscheinlichkeit und Statistik (WS)", "Diskrete Verteilungen": "Wahrscheinlichkeit und Statistik (WS)", "Binomialverteilung": "Wahrscheinlichkeit und Statistik (WS)", "Stetige Zufallsvariablen": "Wahrscheinlichkeit und Statistik (WS)", "Normalverteilung": "Wahrscheinlichkeit und Statistik (WS)"}}};
+const kursBer=k=>k&&k.stufe!=='Klasse'&&kSek(k)!==1?BEREICHE[k.modul]:null;
+const berOf=(t,b)=>b.th.includes(t.th)?t.th:b.gk[String(t.gk||'').trim().slice(0,2)]||b.von[t.th];
+const lsThemen=k=>kursBer(k)?.th||kursThemen(k.id);
+/* Unter so vielen bearbeiteten Aufgaben gibt es noch keine Einstufung */
+const LS_MIN=3;const lsOk=v=>!!v&&v.n>=LS_MIN;const aufgN=n=>n+(n===1?' Aufgabe':' Aufgaben');
 const APP_URL=new URL('./',location.href).href;
 const joinUrl=k=>APP_URL+'#beitritt-'+k.code;
 const realAbg=()=>st.abgaben.filter(a=>st.showTest||!a.test);
-function lernstand(doc,TH){
+function lernstand(doc,TH,ber){
   const per={};TH.forEach(th=>per[th]={ok:0,n:0});
-  const add=(tid,r)=>{const t=taskById(tid);if(!t||!r?.v)return;const q=per[t.th];if(!q)return;q.n++;if(r.ok)q.ok+=r.v===1?1:0.75};
+  const add=(tid,r)=>{const t=taskById(tid);if(!t||!r?.v)return;const q=per[ber?berOf(t,ber):t.th];if(!q)return;q.n++;if(r.ok)q.ok+=r.v===1?1:0.75};
   Object.values(doc.pakete||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
   Object.values(doc.pfade||{}).forEach(p=>Object.entries(p.tasks||{}).forEach(([id,r])=>add(id,r)));
   const out={};for(const th in per)out[th]=per[th].n?{pct:Math.round(100*per[th].ok/per[th].n),n:per[th].n}:null;return out;
 }
 const lvl=p=>p==null?'open':p>=80?'ok1':p>=50?'try':'bad';
-const lvlText=p=>p==null?'noch keine Daten':p>=80?'sicher':p>=50?'teilweise':'Förderbedarf';
+const lvlText=v=>!v?'noch keine Daten':!lsOk(v)?`noch zu wenig Daten (${v.n} von ${LS_MIN} Aufgaben)`:v.pct>=80?'sicher':v.pct>=50?'teilweise':'Förderbedarf';
 function diagnose(){
   if(!st.klassen.length)return'<div class="empty">Noch keine Klassen.</div>';
-  const k=klasseById(st.diagK)||st.klassen[0];const mod=k.modul;const TH=kursThemen(k.id);
+  const k=klasseById(st.diagK)||st.klassen[0];const ber=kursBer(k);const TH=lsThemen(k);
   const subs=realAbg().filter(a=>a.klasse===k.id).sort((a,b)=>String(a.name).localeCompare(String(b.name)));
-  const rows=subs.map(a=>({a,ls:lernstand(a,TH)}));
-  const avg=TH.map(th=>{const v=rows.map(r=>r.ls[th]?.pct).filter(x=>x!=null);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null});
+  const rows=subs.map(a=>({a,ls:lernstand(a,TH,ber)}));
+  const avg=TH.map(th=>{const v=rows.map(r=>r.ls[th]).filter(lsOk).map(x=>x.pct);return v.length?Math.round(v.reduce((s,x)=>s+x,0)/v.length):null});
   let h=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Diagnose</h2><span class="sp"></span><select id="diagK" aria-label="Klasse" style="width:auto">${klOpts(k.id)}</select></div>
-  <p class="mut" style="margin-top:0">Lernstand pro Person und Kapitel aus allen Paketen, Lernpfaden und Übungen. Richtig beim ersten Versuch zählt voll, nach mehreren Versuchen drei Viertel.</p>
-  <div class="row small" style="margin-bottom:14px"><span class="chip" style="background:var(--ok);color:#fff;border:0">ab 80 % sicher</span><span class="chip" style="background:var(--warnl);color:var(--warn);border:0">50–79 % teilweise</span><span class="chip" style="background:var(--bad);color:#fff;border:0">unter 50 % Förderbedarf</span><span class="chip">– noch keine Daten</span>
+  <p class="mut" style="margin-top:0">Lernstand pro Person und ${ber?'Maturabereich':'Kapitel'} aus allen Paketen, Lernpfaden und Übungen. Richtig beim ersten Versuch zählt voll, nach mehreren Versuchen drei Viertel. Eine Einstufung gibt es ab ${LS_MIN} bearbeiteten Aufgaben, erst dann zählt der Wert auch zum Klassenschnitt.</p>
+  <div class="row small" style="margin-bottom:14px"><span class="chip" style="background:var(--ok);color:#fff;border:0">ab 80 % sicher</span><span class="chip" style="background:var(--warnl);color:var(--warn);border:0">50–79 % teilweise</span><span class="chip" style="background:var(--bad);color:#fff;border:0">unter 50 % Förderbedarf</span><span class="chip">grau: noch zu wenig Daten</span><span class="chip">– noch keine Daten</span>
   <label class="inl" style="margin:0 0 0 auto"><input type="checkbox" id="showTest" ${st.showTest?'checked':''}> Testschüler:innen einbeziehen</label></div>`;
   if(!subs.length)return h+`<div class="empty">Aus „${esc(k.name)}“ hat noch niemand Aufgaben bearbeitet.</div>`;
   h+=`<div class="scroll"><table class="ev diag"><thead><tr><th>Name</th>${TH.map(th=>`<th>${esc(th)}</th>`).join('')}</tr></thead><tbody>
-  ${rows.map(({a,ls})=>`<tr><td>${esc(a.name||'ohne Namen')}${a.test?' <span class="chip">Test</span>':''}</td>${TH.map(th=>{const v=ls[th];return`<td class="c ${lvl(v?.pct)}" title="${esc(th)}: ${v?v.pct+' % aus '+v.n+' Aufgaben':'noch keine Daten'}">${v?v.pct:'–'}</td>`}).join('')}</tr>`).join('')}
+  ${rows.map(({a,ls})=>`<tr><td>${esc(a.name||'ohne Namen')}${a.test?' <span class="chip">Test</span>':''}</td>${TH.map(th=>{const v=ls[th],ok=lsOk(v);return`<td class="c ${ok?lvl(v.pct):'open'}" title="${esc(th)}: ${ok?v.pct+' % aus '+aufgN(v.n):lvlText(v)}">${ok?v.pct:v?`<span class="small">${aufgN(v.n)}</span>`:'–'}</td>`}).join('')}</tr>`).join('')}
   </tbody><tfoot><tr><td><b>Klassenschnitt</b></td>${avg.map(v=>`<td class="c ${lvl(v)}">${v??'–'}</td>`).join('')}</tr>
   <tr><td class="small mut">Fördern</td>${TH.map((th,i)=>`<td>${avg[i]!=null&&avg[i]<80?`<button class="link" data-act="foerder" data-v="${esc(th)}" title="Übungspaket zu ${esc(th)} anlegen">Üben</button>`:''}</td>`).join('')}</tr></tfoot></table></div>`;
-  const weak=TH.map((th,i)=>[th,avg[i],rows.filter(r=>r.ls[th]&&r.ls[th].pct<50).length]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,3);
+  const weak=TH.map((th,i)=>[th,avg[i],rows.filter(r=>lsOk(r.ls[th])&&r.ls[th].pct<50).length]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]).slice(0,3);
   if(weak.length)h+=`<h3 style="margin-top:24px">Wo die Klasse Förderung braucht</h3>${weak.map(([th,v,n])=>`<div class="pct"><div><b>${esc(th)}</b><div class="small mut">${n} ${n===1?'Person':'Personen'} mit Förderbedarf</div></div><div class="bar"><i style="width:${v}%"></i></div><b>${v} %</b></div>`).join('')}
-  <p class="small mut">„Üben“ legt ein Übungspaket mit allen Aufgaben dieses Kapitels für die Klasse an, das du vor dem Speichern noch anpassen kannst. Die Schüler:innen sehen ihren eigenen Lernstand und können schwache Kapitel selbst üben.</p>`;
+  <p class="small mut">„Üben“ legt ein Übungspaket mit allen Aufgaben dieses ${ber?'Bereichs':'Kapitels'} für die Klasse an, das du vor dem Speichern noch anpassen kannst. Die Schüler:innen sehen ihren eigenen Lernstand und können schwache ${ber?'Bereiche':'Kapitel'} selbst üben.</p>`;
   return h;
 }
 function myLernstand(){
-  const k=klasseById(st.stud.klasse);if(!k)return'';const TH=kursThemen(k.id);const ls=lernstand(st.sdoc,TH);
-  return`<h3 style="margin:0 0 6px">Dein Lernstand</h3><p class="small mut" style="margin:0 0 12px">„Üben“ gibt dir neue Aufgaben mit eigenen Zahlen zu einem Kapitel, so oft du willst.</p>
-  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th];const has=kursUeb(k).some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${v?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${v?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v?.pct)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${v&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
+  const k=klasseById(st.stud.klasse);if(!k)return'';const ber=kursBer(k);const TH=lsThemen(k);const ls=lernstand(st.sdoc,TH,ber);
+  return`<h3 style="margin:0 0 6px">Dein Lernstand</h3><p class="small mut" style="margin:0 0 12px">„Üben“ gibt dir neue Aufgaben mit eigenen Zahlen zu einem ${ber?'Maturabereich':'Kapitel'}, so oft du willst.</p>
+  <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));margin-bottom:28px">${TH.map(th=>{const v=ls[th],ok=lsOk(v);const has=kursUeb(k).some(t=>t.th===th);return`<div class="card" style="padding:12px 14px"><div class="row"><b class="sp">${esc(th)}</b><span class="dot ${ok?(v.pct>=80?'ok':v.pct>=50?'try':'bad'):''}" style="width:auto;padding:0 8px;border-radius:99px">${ok?v.pct+' %':'–'}</span></div><p class="small mut" style="margin:4px 0 8px">${lvlText(v)}</p>${has?`<button data-act="ueben" data-v="${esc(th)}" class="${ok&&v.pct<80?'pri':''}">Üben</button>`:''}</div>`}).join('')}</div>`;
 }
 
 /* ---------- Klassenbeitritt / QR ---------- */
