@@ -51,7 +51,19 @@ window.LUMO_CONFIG = {
     "Physik": {
       kuerzel: "Ph", werkzeuge: "physik.html", pruefung: "Test", pruefungen: "Tests",
       beschreibung: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose.",
+      // Module des Abendgymnasiums nach den Themenpools Physik 2026 für die mündliche Matura (Abendgymnasium Linz)
       module: {
+        "1": ["Bewegungen", "Kräfte", "Energie", "Impuls und Drehbewegungen", "Schwingungen", "Wellen", "Elektrizität", "Himmelsmechanik"],
+        "2": ["Elektrostatik", "Elektromagnetismus", "Elektromagnetische Wellen", "Atom- und Quantenphysik", "Kernphysik", "Relativitätstheorie", "Astrophysik"]
+      },
+      // Alte Themennamen gespeicherter Kurse (bis Dezember 2026) und ihre neuen Namen
+      umbenannt: {
+        "Erhaltungsgrößen": ["Energie", "Impuls und Drehbewegungen"], "Drehbewegungen": ["Impuls und Drehbewegungen"],
+        "Stromkreis": ["Elektrizität"], "Elektrodynamik": ["Elektromagnetismus"], "Stromnetz": ["Elektromagnetismus"],
+        "EM-Wellen": ["Elektromagnetische Wellen"], "Atomphysik": ["Atom- und Quantenphysik"]
+      },
+      // Bisherige Standardthemen der Module: Ein Kurs, der sie alle hat, bekommt die neuen Standardthemen
+      bisher: {
         "1": ["Grundlagen", "Bewegungen", "Kräfte", "Erhaltungsgrößen", "Drehbewegungen", "Wärmelehre", "Schwingungen", "Wellen", "Himmelsmechanik"],
         "2": ["Elektrostatik", "Stromkreis", "Elektrodynamik", "Stromnetz", "Optik", "EM-Wellen", "Atomphysik", "Kernphysik", "Astrophysik"]
       },
@@ -65,9 +77,9 @@ window.LUMO_CONFIG = {
         // AHS-Oberstufe (vorläufige Aufteilung auf die Klassen)
         ahs: {
           "5": ["Grundlagen", "Bewegungen", "Kräfte"],
-          "6": ["Erhaltungsgrößen", "Drehbewegungen", "Himmelsmechanik", "Wärmelehre"],
-          "7": ["Schwingungen", "Wellen", "Elektrostatik", "Stromkreis", "Elektrodynamik"],
-          "8": ["Stromnetz", "Optik", "EM-Wellen", "Atomphysik", "Kernphysik", "Astrophysik"]
+          "6": ["Energie", "Impuls und Drehbewegungen", "Himmelsmechanik", "Wärmelehre"],
+          "7": ["Schwingungen", "Wellen", "Elektrostatik", "Elektrizität", "Elektromagnetismus"],
+          "8": ["Elektromagnetische Wellen", "Optik", "Atom- und Quantenphysik", "Kernphysik", "Relativitätstheorie", "Astrophysik"]
         }
       }
     },

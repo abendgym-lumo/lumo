@@ -18,8 +18,12 @@ def rep(old, new, count=1):
 module = json.loads(subprocess.check_output(["node", "-e",
     "global.window={};require('./config.js');process.stdout.write(JSON.stringify(window.LUMO_CONFIG.faecher.Mathematik.module))"]))
 themen = "const THEMEN=" + json.dumps({int(k): v for k, v in module.items()}, ensure_ascii=False) + ";"
-out, n = re.subn(r"const THEMEN=\{1:\['Grundlagen'.*?\]\};", lambda m: themen, out, count=1)
+out, n = re.subn(r"const THEMEN=\{1:\[.*?\]\};", lambda m: themen, out, count=1)
 if n != 1: sys.exit("THEMEN nicht gefunden")
+# Zusatzthemen und alte Themennamen der Physik gelten in Mathe nicht
+for name, leer in (("TH_EXTRA", "{}"), ("TH_ALT", "{}")):
+    out, n = re.subn(r"const " + name + r"=[\[{].*?[\]}];\n", lambda m: "const " + name + "=" + leer + ";\n", out, count=1)
+    if n != 1: sys.exit(name + " nicht gefunden")
 
 # Aufgabenbank tauschen
 a = out.index("const BANK=[")

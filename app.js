@@ -112,7 +112,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612212323";   // Version gegen den Seiten-Cache
+  var WV = "202612220900";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -314,6 +314,17 @@
     } catch (e) {
       console.warn(e); spFehler = e; daten = ldbLesen();
     }
+    daten.forEach(function (d) { if (d.inhalt) { themenAlt(d.inhalt); if (d.inhalt.kurs) themenAlt(d.inhalt.kurs); } });
+  }
+  // Umbenannte Themengebiete (z. B. Physik nach den Matura-Themenpools 2026): alte Namen ersetzen, Themen außerhalb des Plans der Schulart weglassen
+  function themenAlt(k) {
+    var u = k && F[k.fach] && F[k.fach].umbenannt;
+    if (!u || !Array.isArray(k.themen)) return;
+    var sa = kursSa(k), a = [], erlaubt = alleThemen(k.fach, sa), alt = !istKlasse(sa) && (F[k.fach].bisher || {})[String(k.modul)], themen = k.themen;
+    if (alt && alt.every(function (th) { return themen.indexOf(th) >= 0; }))
+      themen = standardThemen(k.fach, k.modul, sa).concat(themen.filter(function (th) { return alt.indexOf(th) < 0; }));
+    themen.forEach(function (th) { (erlaubt.indexOf(th) >= 0 ? [th] : u[th] || [th]).forEach(function (x) { if (a.indexOf(x) < 0 && (!erlaubt.length || erlaubt.indexOf(x) >= 0)) a.push(x); }); });
+    k.themen = a;
   }
   async function zeileNeu(art, kurs, inhalt) {
     if (lokal()) {
