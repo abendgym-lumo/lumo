@@ -1394,7 +1394,7 @@ function preview(t){
   return`<div class="card"><div class="row small mut"><span class="chip">Modul ${t.m}</span><span class="chip">${esc(t.th)}</span>${katChips(t)}${t.ziel?`<span class="chip">Zieleinheit ${esc(prettyU(t.ziel))}</span>`:''}</div>
   <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'prev',false)}
   <div class="row" style="margin-top:12px">${isOffen(t)?'':'<button class="pri" data-act="prevCheck">Prüfen</button>'}<button data-act="prevNew">Neue Werte</button><button data-act="prevL">${st.prevShow?'Lösung ausblenden':'Lösung zeigen'}</button></div>
-  ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${rT(esc(t.hint))}</p>`:''}
+  ${fbHTML(st.prevFb)}${t.hint?`<p class="small mut" style="margin-top:12px"><b>Hinweis für Schüler:innen:</b> ${tpl(t.hint,I.vals||{},{})}</p>`:''}
   ${st.prevShow?lsgHTML(t,I):''}
   ${t.typ!=='mc'&&t.err?.length?`<details style="margin-top:12px"><summary>Erkannte typische Fehler (${t.err.length})</summary><ul class="small">${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul><p class="small mut">Dazu erkennt die App allgemeine Fehler: fehlende oder falsche Einheit, Faktor 3,6, 1000, 60, 2 und das Vorzeichen.</p></details>`:''}
   <hr><div class="row">${isTestT(t)?`<button data-act="poolT" data-v="${esc(t.id)}">Zurück zu den Übungsaufgaben</button>`:`<button data-act="poolT" data-v="${esc(t.id)}">🔒 In den Testpool verschieben</button>`}<button data-act="copyT" data-v="${esc(t.id)}">Als Vorlage kopieren</button>${t.eigen?`<button data-act="editT" data-v="${esc(t.id)}">Bearbeiten</button>${st.delAsk===t.id?`<button class="dng" data-act="delT" data-v="${esc(t.id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAskT" data-v="${esc(t.id)}">Löschen</button>`}`:''}</div>
@@ -1501,7 +1501,7 @@ function renderStudent(){
    <h3 style="margin-top:10px">${esc(t.ti)}</h3>${taskBody(t,I,'s',locked)}
    ${r.a&&!isCh(t)?`<p class="small mut">Deine letzte Antwort: ${esc(r.a)}</p>`:''}
    <div class="row" style="margin-top:12px">${locked?'':`<button class="pri" data-act="sCheck">Prüfen</button>`}${t.hint&&!r.ok?`<button data-act="sHint">${r.h?'Hinweis':'Hinweis anzeigen'}</button>`:''}${(!locked&&r.v>=1&&!max)?`<button class="link" data-act="sShowL">Lösung ansehen</button>`:''}</div>
-   ${r.h&&!r.ok&&t.hint?`<div class="fb warn"><b>Hinweis</b>${rT(esc(t.hint))}</div>`:''}
+   ${r.h&&!r.ok&&t.hint?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:''}
    ${fbHTML(st.fb[t.id]||(r.ok?{ok:true}:null))}
    ${(max&&r.v>=max&&!r.ok)?`<div class="fb bad"><b>Keine Versuche mehr.</b>Schau dir den Lösungsweg an.</div>`:''}
    ${showL?lsgHTML(t,I):''}
@@ -3583,7 +3583,7 @@ function renderPfad(){
   if(s.typ==='aufgaben'){const ts=(s.aufgaben||[]).map(taskById).filter(Boolean);
     main+=(st.praes?'':`<p class="mut small" style="margin-top:0">Übe so oft du willst. Der Schritt ist erledigt, wenn alle Aufgaben gelöst sind.</p>`)+ts.map((t,j)=>{const key='pf'+j;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const r=rec.tasks[t.id]||{v:0};const fb=st.pfFb[t.id];
       return`<div class="step"><div class="row"><span class="dot ${r.ok?'ok':r.v?'try':''}">${j+1}</span><b>${esc(t.ti)}</b></div>${taskBody(t,I,key,r.ok)}<div class="row" style="margin-top:10px">${r.ok?'':`<button class="pri" data-act="pfCheck" data-v="${j}">Prüfen</button>`}${!r.ok&&t.hint?`<button data-act="pfHint" data-v="${esc(t.id)}">Hinweis</button>`:''}${!r.ok&&(r.v||st.praes)?`<button class="link" data-act="pfShowL" data-v="${esc(t.id)}">Lösung ansehen</button>`:''}</div>
-      ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${rT(esc(t.hint))}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
+      ${st.pfHint[t.id]&&!r.ok?`<div class="fb warn"><b>Hinweis</b>${tpl(t.hint,I.vals||{},{})}</div>`:''}${fbHTML(fb||(r.ok?{ok:true}:null))}${r.ok||st.pfShow[t.id]?lsgHTML(t,I):''}</div>`}).join('')||'<p class="mut">Noch keine Aufgaben ausgewählt.</p>';
     if(ts.length&&rec.done[i]&&!st.praes)main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
   if(st.praes)return praesHTML(pf,i,n,main);
   main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
