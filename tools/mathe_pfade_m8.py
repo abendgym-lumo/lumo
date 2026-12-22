@@ -421,7 +421,8 @@ Am Boden ist h(t) = 0:
 t = 0 (Abwurf) oder t = 4 (Landung)
 
 > **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.
-> Fehlt die Zahl ohne x, kann man immer x herausheben.""", [g_wurf])
+> Fehlt die Zahl ohne x, kann man immer x herausheben.
+> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) hat die Nullstellen x₁ und x₂. Hier: h(t) = −5t · (t − 4) mit den Nullstellen 0 und 4.""", [g_wurf])
 
 g_lf = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 6, 'ymin': -2, 'ymax': 8, 'xstep': 1, 'ystep': 1,
         'kurven': [{'name': 'f', 'f': 'x^2-6*x+8', 'at': 185}],
@@ -444,38 +445,91 @@ T('Die Lösungsformel', """Nicht jede quadratische Gleichung lässt sich so sch�
 p = −6 und q = 8:
 x = 3 ± √(9 − 8) = 3 ± 1, also x₁ = 2 und x₂ = 4""", [g_lf])
 
-g_par = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'ymin': -2, 'ymax': 6, 'xstep': 1, 'ystep': 1,
-         'kurven': [{'name': 'f', 'f': 'x^2-4*x+3', 'von': -0.645, 'bis': 4.645, 'at': 191}, {'name': 'g', 'f': 'x^2-4*x+4', 'von': -0.449, 'bis': 4.449, 'at': 182}, {'name': 'h', 'f': 'x^2-4*x+5', 'von': -0.236, 'bis': 4.236, 'at': 172}],
-         'unter': 'f hat zwei Nullstellen (1 und 3), g genau eine (2), h keine. Das entspricht D > 0, D = 0 und D < 0.'}
-T('Quadratische Funktionen', """**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.
-
-[[Grafik 1]]
-
-> a > 0: nach oben offen, a < 0: nach unten offen. Je größer |a|, desto schmaler.
-> c = f(0): Schnitt mit der y-Achse.
-> Nullstellen = Lösungen von f(x) = 0: zwei, eine oder keine (Diskriminante).
-> **Scheitelform:** f(x) = a · (x − xₛ)² + yₛ mit Scheitel S(xₛ | yₛ).
-> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) mit den Nullstellen x₁ und x₂.
-
-**Kurz nachgedacht:** Was verrät f(x) = 2 · (x − 1)² + 3 auf einen Blick?
+T('Der Satz von Vieta', """x² − 7x + 10 = 0. **Findest du die Lösungen ohne Formel?** Welche zwei Zahlen ergeben addiert 7 und multipliziert 10?
 
 [[Klick]]
 
-Nach oben offen (a = 2 > 0), Scheitel S(1 | 3). Der tiefste Punkt liegt über der x-Achse: keine Nullstelle.""", [g_par])
+2 und 5, denn 2 + 5 = 7 und 2 · 5 = 10. Also x₁ = 2 und x₂ = 5.
 
-A(KC, ['m8-ag-qg-produkt', 'm8-ag-qg-diskr', 'm8-fa-qf-zuord'], praes=False)
+> **Satz von Vieta:** Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt
+> x₁ + x₂ = −p und x₁ · x₂ = q
+> Anders geschrieben: x² + p · x + q = (x − x₁) · (x − x₂)
+> Achtung: Vor x² muss 1 stehen. Bei 2x² − 14x + 20 = 0 zuerst durch 2 dividieren.
+
+**Kurz nachgedacht:** Gib eine quadratische Gleichung mit den Lösungen −2 und 3 an.
+
+[[Klick]]
+
+p = −(−2 + 3) = −1 und q = (−2) · 3 = −6, also x² − x − 6 = 0.
+
+Probe mit der Produktform: (x + 2) · (x − 3) = x² − 3x + 2x − 6 = x² − x − 6 ✓""")
+
+g_par = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 5, 'ymin': -2, 'ymax': 6, 'xstep': 1, 'ystep': 1,
+         'kurven': [{'name': 'f', 'f': 'x^2-4*x+3', 'von': -0.645, 'bis': 4.645, 'at': 191}, {'name': 'g', 'f': 'x^2-4*x+4', 'von': -0.449, 'bis': 4.449, 'at': 182}, {'name': 'h', 'f': 'x^2-4*x+5', 'von': -0.236, 'bis': 4.236, 'at': 172}],
+         'unter': 'f hat zwei Nullstellen (1 und 3), g genau eine (2), h keine. Das entspricht D > 0, D = 0 und D < 0.'}
+T('Parabeln: Was bewirken a, b und c?', """**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.
+
+[[Animation parabel]]
+
+**Schieb an a.** Wann ist die Parabel nach unten offen?
+
+[[Klick]]
+
+Für a < 0. Je größer |a|, desto schmaler ist sie. Bei a = 0 ist es keine Parabel mehr, sondern eine Gerade.
+
+**Schieb an c.** Was ändert sich?
+
+[[Klick]]
+
+Die Parabel wandert nach oben oder unten: c = f(0) ist der Schnitt mit der y-Achse. b dagegen verschiebt die Parabel schräg, c bleibt dabei gleich.
+
+**Wie viele Nullstellen kann eine Parabel haben?**
+
+[[Klick]]
+
+Zwei, eine oder keine. Welcher Fall eintritt, sagt die **Diskriminante** D = b² − 4ac. Achte beim Schieben auf das farbige Feld.""")
+
+T('Die Diskriminante', """**Wie viele Lösungen hat x² + 2x + 5 = 0?** Du musst dafür nicht fertig rechnen.
+
+[[Klick]]
+
+Unter der Wurzel steht 1² − 5 = −4. Aus einer negativen Zahl gibt es keine reelle Wurzel, also keine Lösung. Den Term unter der Wurzel nennt man **Diskriminante**.
+
+> **Diskriminante** D = b² − 4ac, bei der kleinen Lösungsformel D = ([[p | 2]])² − q
+> D > 0: zwei Lösungen, die Parabel schneidet die x-Achse zweimal.
+> D = 0: genau eine Lösung, der Scheitel liegt auf der x-Achse.
+> D < 0: keine reelle Lösung, die Parabel liegt ganz über oder ganz unter der x-Achse.
+
+[[Grafik 1]]
+
+**Kurz nachgedacht:** Für welches c berührt die Parabel f(x) = x² − 4x + c die x-Achse?
+
+[[Klick]]
+
+Berühren heißt: genau eine Nullstelle, also D = 0.
+
+~ (−4)² − 4 · 1 · c = 0
+~ 16 − 4c = 0 | + 4c
+~ 16 = 4c | : 4
+~ c = 4
+
+Im Bild ist das die Parabel g.""", [g_par])
+
+A(KC, ['m8-ag-qg-produkt', 'm8-ag-qg-vieta', 'm8-ag-qg-diskr', 'm8-fa-qf-zuord'], praes=False)
 T('Das Wichtigste auf einen Blick', """> Produkt-Null-Satz: x · (x − 4) = 0 → x = 0 oder x = 4
 > x² + px + q = 0: x = −[[p | 2]] ± √(([[p | 2]])² − q)
-> D > 0: zwei, D = 0: eine, D < 0: keine reelle Lösung
-> Parabel: a > 0 nach oben offen, c = f(0), Scheitelform a · (x − xₛ)² + yₛ
+> Vieta: x₁ + x₂ = −p und x₁ · x₂ = q
+> D > 0: zwei Nullstellen, D = 0: eine (Scheitel auf der x-Achse), D < 0: keine
+> Parabel: a > 0 nach oben offen, a < 0 nach unten offen, c = f(0)
 
-**Matura-Tipp:** Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen. Meist bleibt nur eine Antwort übrig.""")
+**Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen.""")
 
 A(TK, ['m8-fa-kontext-blobbing'])
 A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
-     'Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.',
-     ['m8-ag-hue-qg-text', 'm8-fa-hue-qf-2aus5', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'])
+     'Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.',
+     ['m8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'], v=4,
+     neu='Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
 
 # ---------------------------------------------------------------- 6 Potenz- und Polynomfunktionen
 g_pot = {'x': 'x', 'y': 'f(x)', 'xmin': -2, 'xmax': 3, 'ymin': -3, 'ymax': 5, 'xstep': 1, 'ystep': 1,

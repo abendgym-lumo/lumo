@@ -172,7 +172,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
-.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.par-g svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.par-sl{display:grid;gap:0;margin-top:6px}.par-bsp{font-size:14px;color:var(--mut)}.praes .par .par-bsp{font-size:.6em}.par-sl .anim-sl span{min-width:4.5em;font-weight:700}.par-info{margin-top:6px}.par-f{margin:0 0 6px;font-weight:700;font-size:1.1em}.par-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.45}.par-d span,.par-d b{display:block}.par-d.ok{background:var(--okl)}.par-d.eins{background:var(--warnl)}.par-d.kein{background:var(--badl)}.par-d.lin{background:var(--pan2)}.praes .par .anim-sl{font-size:.75em}.praes .par .anim-ctl button{font-size:.68em}.praes .par-info{font-size:.8em}.praes .par .anim-sl input{width:min(320px,30vw)}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -1203,7 +1203,8 @@ function inst(t,seed,fixed){
 const tpl=(str,vals,extra)=>rT(esc(tplRaw(str,vals,extra)));
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
-  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc))}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?fmtVar(vals[n]):m);
+  /* patch38: negative Zahlen mit echtem Minuszeichen (−) */
+  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc)).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
@@ -3232,7 +3233,7 @@ ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne
 
 /* patch18: weitere Animationen für die Kernphysik-Lernpfade:
    rutherford (Streuversuch), kernkraft (Abstandsregler), waage (Massendefekt), spaltung (eine Kernspaltung),
-   reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld). */
+   reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld), parabel (Parabel mit Reglern für a, b, c). */
 function animSlider(d,name,min,max,step,val,text,fn){const l=document.createElement('label');l.className='anim-sl';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',name);
   const s=document.createElement('span');const upd=()=>{s.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
 const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
@@ -3414,6 +3415,36 @@ ANIM.fusionstemp={unter:'Ein Deuterium- und ein Tritiumkern fliegen aufeinander 
     aTxt(x,`${TK} Millionen Grad`,12,24,{s:16,b:1,c:TK>=100?'#c62828':'#555'});aTxt(x,TK>=10&&TK<=20?'(so heiß ist es im Inneren der Sonne)':TK>=100?'(so heiß wie in einem Fusionsreaktor)':'',12,46,{s:14,c:'#666'});
     aTxt(x,'Gestrichelt: Reichweite der Kernkraft',W-10,H-12,{s:13,a:'right',c:'#1e8449'})})}};
 
+/* ---------- Parabel mit Schiebereglern (patch37): a, b, c ändern, Diskriminante und Nullstellen live ---------- */
+ANIM.parabel={unter:'Parabel f(x) = a · x² + b · x + c. Das farbige Feld zeigt die Diskriminante D = b² − 4ac und die Nullstellen.',init(box){
+  box.classList.add('par');const G={x:'x',y:'f(x)',xmin:-6,xmax:6,ymin:-8,ymax:8,xstep:1,ystep:2};
+  let a=1,b=-4,c=3;const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const zf=v=>(v<0?'−':'')+de(Math.abs(Math.round(v*1000)/1000));const kl=v=>v<0?'('+zf(v)+')':zf(v);
+  const S={a:animSlider(d,'Parameter a',-3,3,0.5,a,v=>'a = '+zf(v),v=>{a=v;mal()}),b:animSlider(d,'Parameter b',-8,8,1,b,v=>'b = '+zf(v),v=>{b=v;mal()}),c:animSlider(d,'Parameter c',-8,8,1,c,v=>'c = '+zf(v),v=>{c=v;mal()})};
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['D > 0','zwei Nullstellen',1,-4,3],['D = 0','eine Nullstelle',1,-4,4],['D < 0','keine Nullstelle',1,-4,5]].forEach(([t,l,A,B,C])=>animBtn(d2,t,()=>{S.a.set(A);S.b.set(B);S.c.set(C)}).setAttribute('aria-label','Beispiel mit '+t+', '+l));
+  const term=()=>{let o='';const t=(k,s)=>{if(!k)return;const n=Math.abs(k);const z=(s&&n===1)?s:zf(n)+s;o+=o?(k<0?' − ':' + ')+z:(k<0?'−':'')+z};t(a,'x²');t(b,'x');t(c,'');return o||'0'};
+  const wert=(v,n)=>{const r=Math.round(v*100)/100;return n+(Math.abs(v-r)<1e-9?' = ':' ≈ ')+zf(r)};
+  function mal(){const f=x=>a*x*x+b*x+c,X0=G.xmin,X1=G.xmax,Y0=G.ymin,Y1=G.ymax,N=480,segs=[];let cur=null,px=null,py=null;
+    for(let j=0;j<=N;j++){const x=X0+(X1-X0)*j/N,y=f(x),inn=y>=Y0&&y<=Y1;
+      if(inn){if(!cur){cur=[];if(px!==null){const yb=py>Y1?Y1:Y0;cur.push([px+(x-px)*(yb-py)/(y-py),yb])}segs.push(cur)}cur.push([x,y])}
+      else if(cur){const yb=y>Y1?Y1:Y0;cur.push([px+(x-px)*(yb-py)/(y-py),yb]);cur=null}
+      px=x;py=y}
+    const D=b*b-4*a*c,M=[];
+    if(c>=Y0&&c<=Y1)M.push({x:0,y:c,t:'c = '+zf(c),pos:b<0?'or':b>0?'ol':a>0?'u':'o'});
+    let txt,cls,dt='';
+    if(a===0){cls='lin';txt=b?'a = 0: Das ist keine quadratische Funktion mehr, sondern eine lineare. Ihr Graph ist eine Gerade.':'a = 0 und b = 0: Das ist eine konstante Funktion.'}
+    else{dt='D = b² − 4ac = '+kl(b)+'² − 4 · '+kl(a)+' · '+kl(c)+' = '+zf(b*b)+' '+(4*a*c<0?'+ ':'− ')+zf(Math.abs(4*a*c))+' = '+zf(D);
+      if(D>0){const r=[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort((u,v)=>u-v);cls='ok';txt='D > 0: zwei Nullstellen, '+wert(r[0],'x₁')+' und '+wert(r[1],'x₂');
+        r.forEach((x,i)=>{if(x>=X0&&x<=X1)M.push({x,y:0,t:i?'x₂':'x₁',pos:(i?1:0)^(a<0?1:0)?'ur':'ul'})})}
+      else if(D===0){const x=-b/(2*a);cls='eins';txt='D = 0: genau eine Nullstelle '+wert(x,'x')+', der Scheitel liegt auf der x-Achse';if(x>=X0&&x<=X1)M.push({x,y:0,t:'x',pos:a>0?'u':'o'})}
+      else{cls='kein';txt='D < 0: keine Nullstelle, die Parabel liegt ganz '+(a>0?'über':'unter')+' der x-Achse'}}
+    gd.innerHTML=graphSVG({...G,kurven:segs.map(p=>({p,farbe:'#1f4e9e',strich:''})),marken:M});
+    pf.textContent='f(x) = '+term();pd.className='par-d '+cls;const s1=document.createElement('span'),s2=document.createElement('b');s1.textContent=dt+' ';s2.textContent=txt;pd.replaceChildren(...(dt?[s1]:[]),s2)}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch ein Magnetfeld. Das Feld zeigt in den Bildschirm hinein (×). Schalte es ein und aus.',init(box){
   const W=560,H=260,X0=64,Y0=130,FX=110;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Alpha-, Beta- und Gammastrahlung im Magnetfeld');
@@ -3563,7 +3594,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

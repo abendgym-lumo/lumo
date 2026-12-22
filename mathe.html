@@ -172,7 +172,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
-.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.par-g svg{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px}.par-sl{display:grid;gap:0;margin-top:6px}.par-bsp{font-size:14px;color:var(--mut)}.praes .par .par-bsp{font-size:.6em}.par-sl .anim-sl span{min-width:4.5em;font-weight:700}.par-info{margin-top:6px}.par-f{margin:0 0 6px;font-weight:700;font-size:1.1em}.par-d{margin:0;padding:8px 12px;border-radius:8px;line-height:1.45}.par-d span,.par-d b{display:block}.par-d.ok{background:var(--okl)}.par-d.eins{background:var(--warnl)}.par-d.kein{background:var(--badl)}.par-d.lin{background:var(--pan2)}.praes .par .anim-sl{font-size:.75em}.praes .par .anim-ctl button{font-size:.68em}.praes .par-info{font-size:.8em}.praes .par .anim-sl input{width:min(320px,30vw)}
 /* Merkbox: wichtige Ergebnisse (Regeln, Definitionen) im Lernpfad, Zeilen mit > am Anfang */
 .merke{display:flow-root;background:#eef3ff;border:2px solid #2c3e7a;border-radius:12px;padding:10px 16px 4px;margin:14px 0 16px}
 .merke::before{content:'Merke';display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2c3e7a;border-radius:6px;padding:2px 8px;margin-bottom:4px}
@@ -974,6 +974,8 @@ const BANK=[
 {id:'m8-fa-hue-schnitt-rechnen',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 1.6',ti:'Schnittpunkt berechnen',text:'Berechne die x-Koordinate des Schnittpunkts der Graphen von f(x) = {a} · x − {=(a-1)*x0-c} und g(x) = x + {c}.',vars:{a:{w:[2,3]},x0:{w:[3,4,5]},c:{w:[1,2]}},f:'x0',u:'',hint:'Setz f(x) = g(x) und löse nach x.',lsg:'{a}x − {=(a-1)*x0-c} = x + {c} → {=a-1} · x = {=(a-1)*x0} → x = {=ERG}',err:[['x0+c','Das ist die y-Koordinate des Schnittpunkts.']]},
 /* --- L5 Quadratische Gleichungen und Funktionen (AG 2.3, FA 4) --- */
 {id:'m8-ag-qg-diskr',typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',gk:'AG 2.3',ti:'Genau eine Lösung',text:'Für welchen Wert von c hat die Gleichung x² + 6x + c = 0 genau eine reelle Lösung?',opts:['c = 9','c = 6','c = 0','c = 3','c = 36'],fb:['','Dann ist ([[6 | 2]])² − 6 = 3 > 0: zwei Lösungen.','Dann ist x · (x + 6) = 0: zwei Lösungen.','Dann ist 9 − 3 = 6 > 0: zwei Lösungen.','Dann ist 9 − 36 < 0: keine Lösung.'],hint:'Kleine Lösungsformel: Genau eine Lösung, wenn ([[p | 2]])² − q = 0.',lsg:'p = 6, q = c: 3² − c = 0 → c = 9. Dann ist x² + 6x + 9 = (x + 3)² = 0, nur x = −3.'},
+{id:'m8-ag-qg-vieta',typ:'tabelle',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 2.3',ti:'Gleichung aus den Lösungen (Vieta)',text:'Die Gleichung x² + p · x + q = 0 hat die Lösungen x₁ = −{m} und x₂ = {n}. Bestimme p und q mit dem Satz von Vieta.',vars:{m:{w:[1,2]},n:{w:[4,5,6]}},tab:[['p =','?{=m-n}'],['q =','?{=-m*n}']],fb:['Vieta: x₁ + x₂ = −p, also p = −(x₁ + x₂).','Vieta: q = x₁ · x₂.'],fe:{0:[['n-m','Vorzeichen: x₁ + x₂ = −p, also p = −(x₁ + x₂), nicht x₁ + x₂.']],1:[['m*n','Vorzeichen: x₁ ist negativ, also ist auch das Produkt x₁ · x₂ negativ.']]},hint:'Satz von Vieta: x₁ + x₂ = −p und x₁ · x₂ = q.',lsg:'x₁ + x₂ = −{m} + {n} = {=n-m}, also p = −{=n-m}. q = x₁ · x₂ = (−{m}) · {n} = −{=m*n}. Die Gleichung lautet x² − {=n-m}x − {=m*n} = 0. Probe: (x + {m}) · (x − {n}) = x² − {n}x + {m}x − {=m*n} = x² − {=n-m}x − {=m*n} ✓'},
+{id:'m8-ag-hue-qg-vieta',typ:'mc',n:2,m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungen ohne Lösungsformel',text:'Gegeben ist die Gleichung x² − 2x − 15 = 0. Welche zwei Aussagen sind richtig?',opts:['Die Summe der beiden Lösungen ist 2.','Das Produkt der beiden Lösungen ist −15.','Die Summe der beiden Lösungen ist −2.','Eine der beiden Lösungen ist x = −5.','Die Gleichung hat keine reelle Lösung.'],fb:['','','Vieta: x₁ + x₂ = −p. Hier ist p = −2, also ist die Summe 2.','Die Lösungen sind 5 und −3, denn 5 + (−3) = 2 und 5 · (−3) = −15.','Unter der Wurzel steht D = 1 + 15 = 16 > 0: Es gibt zwei Lösungen.'],hint:'Satz von Vieta: x₁ + x₂ = −p und x₁ · x₂ = q.',lsg:'p = −2 und q = −15. Vieta: x₁ + x₂ = 2 und x₁ · x₂ = −15. Die Lösungen sind x₁ = −3 und x₂ = 5.'},
 {id:'m8-ag-qg-produkt',typ:'luecke',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 2.3',ti:'Ohne Lösungsformel',text:'Die Gleichung x · (x − 4) = 0 hat die Lösungen {{x = 0 und x = 4|x = 4 und x = −4|nur x = 4}}. Die Gleichung x² + 9 = 0 hat in ℝ {{keine Lösung|die Lösung x = 3|die Lösungen 3 und −3}}.',hint:'Ein Produkt ist 0, wenn ein Faktor 0 ist. Ein Quadrat ist nie negativ.',lsg:'x = 0 oder x − 4 = 0, also x = 4. x² = −9 hat in ℝ keine Lösung (in ℂ: ±3i).'},
 {id:'m8-fa-qf-zuord',typ:'zuord',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 4.3',ti:'Parabel und Gleichung',text:'Ordne den beiden Beschreibungen jeweils die passende Funktionsgleichung aus A bis D zu.',paare:[['Parabel nach unten offen, Scheitel S(0 | 3)','f(x) = −x² + 3'],['Parabel nach oben offen, Nullstellen bei 1 und 3','f(x) = (x − 1) · (x − 3)']],extra:['f(x) = x² + 3','f(x) = (x + 1) · (x + 3)'],hint:'Minus vor x²: nach unten offen. Nullstellen liest man an den Faktoren ab.',lsg:'−x² + 3: nach unten offen, Scheitel (0 | 3). (x − 1) · (x − 3) = 0 für x = 1 und x = 3. (x + 1) · (x + 3) hätte die Nullstellen −1 und −3.'},
 {id:'m8-ag-qg-faelle-2aus5',typ:'mc',n:2,m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungsfälle quadratischer Gleichungen',text:'Gegeben ist die Gleichung x² + p · x + q = 0 mit p, q ∈ ℝ. Welche zwei Aussagen sind richtig?',opts:['Ist q < 0, hat die Gleichung zwei reelle Lösungen.','Ist [[p² | 4]] − q = 0, hat die Gleichung genau eine reelle Lösung.','Ist p = 0, hat die Gleichung immer zwei reelle Lösungen.','Die Gleichung hat immer mindestens eine reelle Lösung.','Ist q > 0, hat die Gleichung keine reelle Lösung.'],fb:['','','x² + 4 = 0 hat keine reelle Lösung.','x² + 1 = 0 hat keine reelle Lösung.','x² − 5x + 4 = 0 hat die Lösungen 1 und 4, obwohl q > 0.'],hint:'Unter der Wurzel steht D = [[p² | 4]] − q. D > 0: zwei, D = 0: eine, D < 0: keine Lösung.',lsg:'Für q < 0 ist D = [[p² | 4]] − q > 0: zwei Lösungen. D = 0: genau eine Lösung.'},
@@ -1236,7 +1238,8 @@ function inst(t,seed,fixed){
 const tpl=(str,vals,extra)=>rT(esc(tplRaw(str,vals,extra)));
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
-  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc))}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?fmtVar(vals[n]):m);
+  /* patch38: negative Zahlen mit echtem Minuszeichen (−) */
+  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc)).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
@@ -2838,15 +2841,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Quadratische Gleichungen und Funktionen",
-  "beschr": "Produkt-Null-Satz, Lösungsformel, Lösungsfälle, Parabeln mit Scheitel- und Produktform (AG 2.3, FA 4). Etwa 45 Minuten.",
+  "beschr": "Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Der Produkt-Null-Satz",
-    "text": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe ist h(t) = −5t² + 20t (h in m, t in s). **Wann ist er wieder am Boden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm Boden ist h(t) = 0:\n\n~ −5t² + 20t = 0 | −5t herausheben\n~ −5t · (t − 4) = 0 | Produkt-Null-Satz\n\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.",
+    "text": "Ein Ball wird senkrecht nach oben geworfen. Seine Höhe ist h(t) = −5t² + 20t (h in m, t in s). **Wann ist er wieder am Boden?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAm Boden ist h(t) = 0:\n\n~ −5t² + 20t = 0 | −5t herausheben\n~ −5t · (t − 4) = 0 | Produkt-Null-Satz\n\nt = 0 (Abwurf) oder t = 4 (Landung)\n\n> **Produkt-Null-Satz:** Ein Produkt ist 0, wenn mindestens ein Faktor 0 ist.\n> Fehlt die Zahl ohne x, kann man immer x herausheben.\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) hat die Nullstellen x₁ und x₂. Hier: h(t) = −5t · (t − 4) mit den Nullstellen 0 und 4.",
     "graphs": [
      {
       "x": "t in s",
@@ -2931,8 +2934,18 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Quadratische Funktionen",
-    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Grafik 1]]\n\n> a > 0: nach oben offen, a < 0: nach unten offen. Je größer |a|, desto schmaler.\n> c = f(0): Schnitt mit der y-Achse.\n> Nullstellen = Lösungen von f(x) = 0: zwei, eine oder keine (Diskriminante).\n> **Scheitelform:** f(x) = a · (x − xₛ)² + yₛ mit Scheitel S(xₛ | yₛ).\n> **Produktform:** f(x) = a · (x − x₁) · (x − x₂) mit den Nullstellen x₁ und x₂.\n\n**Kurz nachgedacht:** Was verrät f(x) = 2 · (x − 1)² + 3 auf einen Blick?\n\n[[Klick]]\n\nNach oben offen (a = 2 > 0), Scheitel S(1 | 3). Der tiefste Punkt liegt über der x-Achse: keine Nullstelle.",
+    "titel": "Der Satz von Vieta",
+    "text": "x² − 7x + 10 = 0. **Findest du die Lösungen ohne Formel?** Welche zwei Zahlen ergeben addiert 7 und multipliziert 10?\n\n[[Klick]]\n\n2 und 5, denn 2 + 5 = 7 und 2 · 5 = 10. Also x₁ = 2 und x₂ = 5.\n\n> **Satz von Vieta:** Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> x₁ + x₂ = −p und x₁ · x₂ = q\n> Anders geschrieben: x² + p · x + q = (x − x₁) · (x − x₂)\n> Achtung: Vor x² muss 1 stehen. Bei 2x² − 14x + 20 = 0 zuerst durch 2 dividieren.\n\n**Kurz nachgedacht:** Gib eine quadratische Gleichung mit den Lösungen −2 und 3 an.\n\n[[Klick]]\n\np = −(−2 + 3) = −1 und q = (−2) · 3 = −6, also x² − x − 6 = 0.\n\nProbe mit der Produktform: (x + 2) · (x − 3) = x² − 3x + 2x − 6 = x² − x − 6 ✓"
+   },
+   {
+    "typ": "text",
+    "titel": "Parabeln: Was bewirken a, b und c?",
+    "text": "**Quadratische Funktion:** f(x) = a · x² + b · x + c. Ihr Graph ist eine **Parabel**.\n\n[[Animation parabel]]\n\n**Schieb an a.** Wann ist die Parabel nach unten offen?\n\n[[Klick]]\n\nFür a < 0. Je größer |a|, desto schmaler ist sie. Bei a = 0 ist es keine Parabel mehr, sondern eine Gerade.\n\n**Schieb an c.** Was ändert sich?\n\n[[Klick]]\n\nDie Parabel wandert nach oben oder unten: c = f(0) ist der Schnitt mit der y-Achse. b dagegen verschiebt die Parabel schräg, c bleibt dabei gleich.\n\n**Wie viele Nullstellen kann eine Parabel haben?**\n\n[[Klick]]\n\nZwei, eine oder keine. Welcher Fall eintritt, sagt die **Diskriminante** D = b² − 4ac. Achte beim Schieben auf das farbige Feld."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Diskriminante",
+    "text": "**Wie viele Lösungen hat x² + 2x + 5 = 0?** Du musst dafür nicht fertig rechnen.\n\n[[Klick]]\n\nUnter der Wurzel steht 1² − 5 = −4. Aus einer negativen Zahl gibt es keine reelle Wurzel, also keine Lösung. Den Term unter der Wurzel nennt man **Diskriminante**.\n\n> **Diskriminante** D = b² − 4ac, bei der kleinen Lösungsformel D = ([[p | 2]])² − q\n> D > 0: zwei Lösungen, die Parabel schneidet die x-Achse zweimal.\n> D = 0: genau eine Lösung, der Scheitel liegt auf der x-Achse.\n> D < 0: keine reelle Lösung, die Parabel liegt ganz über oder ganz unter der x-Achse.\n\n[[Grafik 1]]\n\n**Kurz nachgedacht:** Für welches c berührt die Parabel f(x) = x² − 4x + c die x-Achse?\n\n[[Klick]]\n\nBerühren heißt: genau eine Nullstelle, also D = 0.\n\n~ (−4)² − 4 · 1 · c = 0\n~ 16 − 4c = 0 | + 4c\n~ 16 = 4c | : 4\n~ c = 4\n\nIm Bild ist das die Parabel g.",
     "graphs": [
      {
       "x": "x",
@@ -2975,6 +2988,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Kurz-Check",
     "aufgaben": [
      "m8-ag-qg-produkt",
+     "m8-ag-qg-vieta",
      "m8-ag-qg-diskr",
      "m8-fa-qf-zuord"
     ],
@@ -2983,7 +2997,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Produkt-Null-Satz: x · (x − 4) = 0 → x = 0 oder x = 4\n> x² + px + q = 0: x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> D > 0: zwei, D = 0: eine, D < 0: keine reelle Lösung\n> Parabel: a > 0 nach oben offen, c = f(0), Scheitelform a · (x − xₛ)² + yₛ\n\n**Matura-Tipp:** Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen. Meist bleibt nur eine Antwort übrig."
+    "text": "> Produkt-Null-Satz: x · (x − 4) = 0 → x = 0 oder x = 4\n> x² + px + q = 0: x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> Vieta: x₁ + x₂ = −p und x₁ · x₂ = q\n> D > 0: zwei Nullstellen, D = 0: eine (Scheitel auf der x-Achse), D < 0: keine\n> Parabel: a > 0 nach oben offen, a < 0 nach unten offen, c = f(0)\n\n**Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen."
    },
    {
     "typ": "aufgaben",
@@ -5317,7 +5331,7 @@ const PK_VORLAGEN=[
   "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-qg-text",
-   "m8-fa-hue-qf-2aus5",
+   "m8-ag-hue-qg-vieta",
    "m-qg-loesen",
    "m-qg-diskr",
    "m-qf-luecke"
@@ -5611,7 +5625,7 @@ ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne
 
 /* patch18: weitere Animationen für die Kernphysik-Lernpfade:
    rutherford (Streuversuch), kernkraft (Abstandsregler), waage (Massendefekt), spaltung (eine Kernspaltung),
-   reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld). */
+   reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld), parabel (Parabel mit Reglern für a, b, c). */
 function animSlider(d,name,min,max,step,val,text,fn){const l=document.createElement('label');l.className='anim-sl';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',name);
   const s=document.createElement('span');const upd=()=>{s.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
 const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
@@ -5793,6 +5807,36 @@ ANIM.fusionstemp={unter:'Ein Deuterium- und ein Tritiumkern fliegen aufeinander 
     aTxt(x,`${TK} Millionen Grad`,12,24,{s:16,b:1,c:TK>=100?'#c62828':'#555'});aTxt(x,TK>=10&&TK<=20?'(so heiß ist es im Inneren der Sonne)':TK>=100?'(so heiß wie in einem Fusionsreaktor)':'',12,46,{s:14,c:'#666'});
     aTxt(x,'Gestrichelt: Reichweite der Kernkraft',W-10,H-12,{s:13,a:'right',c:'#1e8449'})})}};
 
+/* ---------- Parabel mit Schiebereglern (patch37): a, b, c ändern, Diskriminante und Nullstellen live ---------- */
+ANIM.parabel={unter:'Parabel f(x) = a · x² + b · x + c. Das farbige Feld zeigt die Diskriminante D = b² − 4ac und die Nullstellen.',init(box){
+  box.classList.add('par');const G={x:'x',y:'f(x)',xmin:-6,xmax:6,ymin:-8,ymax:8,xstep:1,ystep:2};
+  let a=1,b=-4,c=3;const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const zf=v=>(v<0?'−':'')+de(Math.abs(Math.round(v*1000)/1000));const kl=v=>v<0?'('+zf(v)+')':zf(v);
+  const S={a:animSlider(d,'Parameter a',-3,3,0.5,a,v=>'a = '+zf(v),v=>{a=v;mal()}),b:animSlider(d,'Parameter b',-8,8,1,b,v=>'b = '+zf(v),v=>{b=v;mal()}),c:animSlider(d,'Parameter c',-8,8,1,c,v=>'c = '+zf(v),v=>{c=v;mal()})};
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['D > 0','zwei Nullstellen',1,-4,3],['D = 0','eine Nullstelle',1,-4,4],['D < 0','keine Nullstelle',1,-4,5]].forEach(([t,l,A,B,C])=>animBtn(d2,t,()=>{S.a.set(A);S.b.set(B);S.c.set(C)}).setAttribute('aria-label','Beispiel mit '+t+', '+l));
+  const term=()=>{let o='';const t=(k,s)=>{if(!k)return;const n=Math.abs(k);const z=(s&&n===1)?s:zf(n)+s;o+=o?(k<0?' − ':' + ')+z:(k<0?'−':'')+z};t(a,'x²');t(b,'x');t(c,'');return o||'0'};
+  const wert=(v,n)=>{const r=Math.round(v*100)/100;return n+(Math.abs(v-r)<1e-9?' = ':' ≈ ')+zf(r)};
+  function mal(){const f=x=>a*x*x+b*x+c,X0=G.xmin,X1=G.xmax,Y0=G.ymin,Y1=G.ymax,N=480,segs=[];let cur=null,px=null,py=null;
+    for(let j=0;j<=N;j++){const x=X0+(X1-X0)*j/N,y=f(x),inn=y>=Y0&&y<=Y1;
+      if(inn){if(!cur){cur=[];if(px!==null){const yb=py>Y1?Y1:Y0;cur.push([px+(x-px)*(yb-py)/(y-py),yb])}segs.push(cur)}cur.push([x,y])}
+      else if(cur){const yb=y>Y1?Y1:Y0;cur.push([px+(x-px)*(yb-py)/(y-py),yb]);cur=null}
+      px=x;py=y}
+    const D=b*b-4*a*c,M=[];
+    if(c>=Y0&&c<=Y1)M.push({x:0,y:c,t:'c = '+zf(c),pos:b<0?'or':b>0?'ol':a>0?'u':'o'});
+    let txt,cls,dt='';
+    if(a===0){cls='lin';txt=b?'a = 0: Das ist keine quadratische Funktion mehr, sondern eine lineare. Ihr Graph ist eine Gerade.':'a = 0 und b = 0: Das ist eine konstante Funktion.'}
+    else{dt='D = b² − 4ac = '+kl(b)+'² − 4 · '+kl(a)+' · '+kl(c)+' = '+zf(b*b)+' '+(4*a*c<0?'+ ':'− ')+zf(Math.abs(4*a*c))+' = '+zf(D);
+      if(D>0){const r=[(-b-Math.sqrt(D))/(2*a),(-b+Math.sqrt(D))/(2*a)].sort((u,v)=>u-v);cls='ok';txt='D > 0: zwei Nullstellen, '+wert(r[0],'x₁')+' und '+wert(r[1],'x₂');
+        r.forEach((x,i)=>{if(x>=X0&&x<=X1)M.push({x,y:0,t:i?'x₂':'x₁',pos:(i?1:0)^(a<0?1:0)?'ur':'ul'})})}
+      else if(D===0){const x=-b/(2*a);cls='eins';txt='D = 0: genau eine Nullstelle '+wert(x,'x')+', der Scheitel liegt auf der x-Achse';if(x>=X0&&x<=X1)M.push({x,y:0,t:'x',pos:a>0?'u':'o'})}
+      else{cls='kein';txt='D < 0: keine Nullstelle, die Parabel liegt ganz '+(a>0?'über':'unter')+' der x-Achse'}}
+    gd.innerHTML=graphSVG({...G,kurven:segs.map(p=>({p,farbe:'#1f4e9e',strich:''})),marken:M});
+    pf.textContent='f(x) = '+term();pd.className='par-d '+cls;const s1=document.createElement('span'),s2=document.createElement('b');s1.textContent=dt+' ';s2.textContent=txt;pd.replaceChildren(...(dt?[s1]:[]),s2)}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch ein Magnetfeld. Das Feld zeigt in den Bildschirm hinein (×). Schalte es ein und aus.',init(box){
   const W=560,H=260,X0=64,Y0=130,FX=110;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Alpha-, Beta- und Gammastrahlung im Magnetfeld');
@@ -5942,7 +5986,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

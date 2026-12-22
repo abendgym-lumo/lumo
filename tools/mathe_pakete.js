@@ -58,7 +58,7 @@
   "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-qg-text",
-   "m8-fa-hue-qf-2aus5",
+   "m8-ag-hue-qg-vieta",
    "m-qg-loesen",
    "m-qg-diskr",
    "m-qf-luecke"
