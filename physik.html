@@ -450,6 +450,9 @@ function fmt(x,sig=3){
   return de(+x.toPrecision(sig));
 }
 const fmtVar=v=>Math.abs(v)>=1e5?fmt(v,4):de(v);
+/* patch81: feste Nachkommastellen (z. B. „Runde auf zwei Nachkommastellen“), sonst 3 geltende Ziffern */
+const fmtN=(x,d)=>d==null||typeof x!=='number'||!isFinite(x)?fmt(x):de((+x).toFixed(+d)).replace(/^-(?=0(,0*)?$)/,'');
+const fmtE=(t,x)=>fmtN(x,t?.dez).replace(/^-/,'−');
 const prettyU=u=>String(u||'').replace(/\^\(?-1\)?/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\*/g,'·');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -858,7 +861,7 @@ const fak=n=>{let r=1;for(let i=2;i<=Math.round(n);i++)r*=i;return r};const nCr=
 const erf=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
 const normF=(mu,s,x)=>0.5*(1+erf((x-mu)/(s*Math.SQRT2)));
 const normQ=(mu,s,q)=>{let a=mu-10*s,b=mu+10*s;for(let i=0;i<80;i++){const m=(a+b)/2;normF(mu,s,m)<q?a=m:b=m}return (a+b)/2};
-const FN={fak,nCr,normF,normQ,normD:(mu,s,x)=>Math.exp(-((x-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI)),binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
+const FN={fak,nCr,normF,normQ,normD:(mu,s,x)=>Math.exp(-((x-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI)),binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max,ceil:Math.ceil,floor:Math.floor,round:Math.round};
 const RESERVED=new Set([...Object.keys(CONST),...Object.keys(FN)]);
 const fcache=new Map();
 function ev(expr,vars){
@@ -1384,7 +1387,8 @@ const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
   /* patch38: negative Zahlen mit echtem Minuszeichen (−) */
-  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc)).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
+  /* patch81: {=Ausdruck;N} = mit N Nachkommastellen; {=ERG} folgt dem Feld dez der Aufgabe (sc._dez) */
+  return String(str||'').replace(/\{=([^};]+)(?:;(\d))?\}/g,(m,e,d)=>{try{const v=ev(e,sc);if(d==null&&e.trim()==='ERG'&&sc._dez!=null)d=sc._dez;return fmtN(v,d).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
@@ -1515,7 +1519,7 @@ function renderTeacher(){
 function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started:sub.length,done:sub.filter(a=>a.pakete[p.id].abgegeben).length}}
 function paketList(){if(st.wahl?.was==='pk')return wahlHTML('pk');
   if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>`;
-  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>${pkVorlagenUpdHTML()}
   <div class="grid">${st.pakete.map(p=>{const k=klasseById(p.klasse);const s=stats(p);const late=p.frist&&p.frist<today();return`<div class="card${p.versteckt?' aus':''}">
    <div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span>${ausChip(p)}<span>${p.frist?(late?'Frist vorbei: ':'Frist: ')+dateDe(p.frist):'ohne Frist'}</span></div>
    <h3 style="margin-top:10px">${esc(p.titel)}</h3>
@@ -1592,7 +1596,7 @@ function lsgIn0(t,I){
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tplL(t.lsg||'',I.vals,{}))}`;
-  return`<b>Lösungsweg</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span>`;
+  return`<b>Lösungsweg</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})}<br><span class="mut small">Ergebnis: ${fmtE(t,I.ERG)} ${esc(prettyU(t._disp))}</span>`;
 }
 function preview(t){
   let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
@@ -1758,6 +1762,8 @@ const H={
   wahl:v=>{st.wahl={was:v,von:st.ltab};st.ltab=v==='pf'?'pfade':'pakete';st.editPf=null;st.editP=null;st.delAsk=null;render();window.scrollTo({top:0})},
   wahlZu:()=>{const z=st.wahl?.von;st.wahl=null;if(z)st.ltab=z;render()},
   ltab:v=>{st.ltab=v;st.wahl=null;st.delAsk=null;if(v==='test')syncTest();render()},
+  pkVorlageUpd:async v=>{const p=st.pakete.find(x=>x.id===v);const t=p&&PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!t)return;const o={...p,titel:t.titel,aufgaben:[...t.aufgaben],vorlageV:t.v||1};try{await dset('pakete/'+o.id,o);Object.assign(p,o);toast('Aufgabenpaket aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlageUpdAlle:async()=>{const us=pkVorlagenNeu();let n=0;try{for(const {p,t} of us){const o={...p,titel:t.titel,aufgaben:[...t.aufgaben],vorlageV:t.v||1};await dset('pakete/'+o.id,o);Object.assign(p,o);n++}toast(n+' Aufgabenpakete aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pkVorlage:async v=>{if(await zurHol('pk',v)){render();return}const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.push(o);lzOrdne();toast('Paket übernommen. Eine Abgabefrist kannst du unter „Bearbeiten“ setzen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pkVorlageAlle:async()=>{for(const t of pkVorlagen())await zurHol('pk',t.id,1);const vs=pkVorlagen();if(!vs.length){toast('Alle Pakete sind wieder im Kurs.');render();return}const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.push(...neu);lzOrdne();toast(neu.length+' Pakete übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newP:()=>{st.wahl=null;st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
@@ -1765,7 +1771,7 @@ const H={
   cancelP:()=>{st.editP=null;render()},
   pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
-  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage,vorlageV:p.vorlageV||1}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
   ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   zurPf:v=>zurLeg('pf',v),zurP:v=>zurLeg('pk',v),
@@ -3282,7 +3288,10 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
 /* Fertige Aufgabenpakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
 const PK_VORLAGEN=[];
 const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
-const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
+const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,vorlageV:t.v||1,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
+/* patch80 (23.12.2026): Fertige Aufgabenpakete haben wie Lernpfade eine Fassung v. Ist die Vorlage neuer als die Kopie im Kurs, erscheint „Neue Fassung verfügbar“. */
+const pkVorlagenNeu=()=>{const k=defKl();return st.pakete.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PK_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
+function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Neue Fassung verfügbar</h3>${us.length>1?'<button data-act="pkVorlageUpdAlle">Alle aktualisieren</button>':''}</div>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pkVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt die Aufgaben der neuen Fassung. Frist, Toleranz und Versuche bleiben, eigene Änderungen an der Aufgabenliste gehen verloren. Bisherige Antworten bleiben gespeichert.</p></div>`:''}
 const istZur=(was,vid,k)=>(was==='pf'?st.pfZ:st.pkZ||[])?.some(z=>z.vorlage===vid&&(!k||z.klasse===k.id));
 const zurMark=was=>` <span class="lzzur" title="Du hast ${was==='pf'?'diesen Lernpfad':'dieses Aufgabenpaket'} zurückgelegt. Zurückholen bringt ${was==='pf'?'ihn':'es'} mit allen Fortschritten wieder in den Kurs.">zurückgelegt</span>`;
 function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind gleich für Studierende sichtbar und haben noch keine Abgabefrist. Die Frist setzt du unter „Bearbeiten“. Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.</p></div>`}
@@ -4097,14 +4106,14 @@ function testEditor(){queueMicrotask(teVorPos);
   ${tt.length?(teV()==='kompakt'?kompaktBlatt(x):testPaper(x,g,teV()==='lsg')):'<div class="empty">Hier erscheint die Vorschau des Testblatts.</div>'}</div></div>`;
 }
 /* patch69: kompaktes Lösungsblatt: je Aufgabe (Teil) eine Zeile, je Gruppe eine Spalte, Ergebnis fett, wichtige Zwischenergebnisse klein */
-const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
+const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
 function kSol(t,I){
   if(isOffen(t))return{e:'Erwartungshorizont',z:tplRaw(t.lsg||'',I.vals,{}).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
   if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join(' · '),z:[]}}
   if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+' = ':'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
   if(t.typ==='mc'){const s=t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / ');return{e:mcSol(t,I)+(s.length<=40?' '+s:''),z:kZw(t,I)}}
   if(t.typ==='zuord'||t.typ==='einordnen'||t.typ==='klick')return{e:docxSol(t,I)[0],z:kZw(t,I)};
-  return{e:`${fmt(I.ERG)} ${prettyU(t._disp)}`.trim(),z:kZw(t,I)};
+  return{e:`${fmtE(t,I.ERG)} ${prettyU(t._disp)}`.trim(),z:kZw(t,I)};
 }
 function kRows(x){const G=GR.slice(0,x.gruppen).split('');const R=[];testTasks(x).forEach((a,i)=>{const Is=G.map(g=>testInst(x,g,a.t));
   if(a.t.typ==='teile')a.t.teile.forEach((tp,j)=>R.push({nr:(i+1)+L8[j],p:tp.pkt||'',c:Is.map(I=>kSol(tp,I.parts[j]))}));
@@ -4168,7 +4177,7 @@ function paperL0(t,I){
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
-  return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}`;
+  return`<b>Lösung: ${fmtE(t,I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})}`;
 }
 function docxQ(t,I,img,ind){let x='';if(PLATZ&&t&&platzArt(t)==='sonst')for(let k=0;k<plN('sonst',ind);k++)x+=wp('',{line:1,after:240,...(ind?{ind}:{})});return docxQ0(t,I,img,ind)+x+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
 function docxQ0(t,I,img,ind){
@@ -4194,7 +4203,7 @@ function docxSol(t,I){
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
-  return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
+  return[`${fmtE(t,I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value;if($('#tePlatz'))x.platz=$('#tePlatz').value}
 const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||t.typ==='einordnen'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
@@ -4414,6 +4423,8 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns">${pr?`<button class="sm" data-act="${pr}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">▶ Präsentieren</button>`:''}${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${kind&&aus?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="Wieder für Studierende sichtbar machen">Einblenden</button>`:''}<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu"><button data-act="${act}" data-v="${esc(v)}">Bearbeiten</button>${kind&&!aus?`<button data-act="aus${kind}" data-v="${esc(v)}" title="Vor Studierenden verbergen">Ausblenden</button>`:''}${zur?zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Aufgabenpaketen')+'<'):''}</div></details></span></li>`;
   /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
   const neu=pfVorlagenNeu();
+  /* Neue Fassungen fertiger Aufgabenpakete (patch80, 23.12.) */
+  const neuPk=typeof pkVorlagenNeu==='function'?pkVorlagenNeu():[];
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
      Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
   return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
@@ -4423,7 +4434,7 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   </div>
   <div class="lzgrid">
    <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
   </div>`}
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});

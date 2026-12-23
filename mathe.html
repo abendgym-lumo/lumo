@@ -450,6 +450,9 @@ function fmt(x,sig=3){
   return de(+x.toPrecision(sig));
 }
 const fmtVar=v=>Math.abs(v)>=1e5?fmt(v,4):de(v);
+/* patch81: feste Nachkommastellen (z. B. „Runde auf zwei Nachkommastellen“), sonst 3 geltende Ziffern */
+const fmtN=(x,d)=>d==null||typeof x!=='number'||!isFinite(x)?fmt(x):de((+x).toFixed(+d)).replace(/^-(?=0(,0*)?$)/,'');
+const fmtE=(t,x)=>fmtN(x,t?.dez).replace(/^-/,'−');
 const prettyU=u=>String(u||'').replace(/\^\(?-1\)?/g,'⁻¹').replace(/\^2/g,'²').replace(/\^3/g,'³').replace(/\*/g,'·');
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -858,7 +861,7 @@ const fak=n=>{let r=1;for(let i=2;i<=Math.round(n);i++)r*=i;return r};const nCr=
 const erf=x=>{const t=1/(1+0.3275911*Math.abs(x));const y=1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return x>=0?y:-y};
 const normF=(mu,s,x)=>0.5*(1+erf((x-mu)/(s*Math.SQRT2)));
 const normQ=(mu,s,q)=>{let a=mu-10*s,b=mu+10*s;for(let i=0;i<80;i++){const m=(a+b)/2;normF(mu,s,m)<q?a=m:b=m}return (a+b)/2};
-const FN={fak,nCr,normF,normQ,normD:(mu,s,x)=>Math.exp(-((x-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI)),binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max};
+const FN={fak,nCr,normF,normQ,normD:(mu,s,x)=>Math.exp(-((x-mu)**2)/(2*s*s))/(s*Math.sqrt(2*Math.PI)),binP:(n,p,k)=>nCr(n,k)*p**k*(1-p)**(n-k),binF:(n,p,k)=>{let s=0;for(let i=0;i<=k;i++)s+=nCr(n,i)*p**i*(1-p)**(n-i);return s},sqrt:Math.sqrt,sin:Math.sin,cos:Math.cos,tan:Math.tan,asin:Math.asin,acos:Math.acos,atan:Math.atan,sind:x=>Math.sin(x*RAD),cosd:x=>Math.cos(x*RAD),tand:x=>Math.tan(x*RAD),abs:Math.abs,exp:Math.exp,ln:Math.log,log:Math.log10,min:Math.min,max:Math.max,ceil:Math.ceil,floor:Math.floor,round:Math.round};
 const RESERVED=new Set([...Object.keys(CONST),...Object.keys(FN)]);
 const fcache=new Map();
 function ev(expr,vars){
@@ -1412,7 +1415,181 @@ const BANK=[
  {text:'Berechne die Wahrscheinlichkeit, dass eine Lampe weniger als 18 000 Stunden hält. Runde auf vier Nachkommastellen.',f:'normF(20000,1500,18000)',u:'',pkt:1,lsg:'P(X < 18 000) ≈ {=ERG}',err:[['1-normF(20000,1500,18000)','Das ist P(X > 18 000).']]},
  {typ:'mc',text:'Welcher Anteil der Lampen hält zwischen 18 500 und 21 500 Stunden?',opts:['etwa 68,3 %','etwa 95,4 %','etwa 99,7 %','etwa 50 %','etwa 34,1 %'],fb:['','95,4 % gilt für μ ± 2σ, also 17 000 bis 23 000 Stunden.','99,7 % gilt für μ ± 3σ.','50 % liegen unter μ.','34,1 % liegen nur zwischen μ und μ + σ.'],pkt:1,lsg:'18 500 bis 21 500 ist μ ± σ: etwa 68,3 %.'},
  {text:'Nur 5 % der Lampen sollen vor Ende der Garantiezeit ausfallen. Berechne die Garantiezeit in Stunden (auf ganze Stunden).',f:'normQ(20000,1500,0.05)',u:'',pkt:1,lsg:'Gesucht ist das 5-%-Quantil: P(X ≤ g) = 0,05, also g ≈ {=ERG} Stunden.'}
-],hint:'μ ± σ: 68,3 %, μ ± 2σ: 95,4 %. Für „höchstens 5 %“ brauchst du ein Quantil.',lsg:''}
+],hint:'μ ± σ: 68,3 %, μ ± 2σ: 95,4 %. Für „höchstens 5 %“ brauchst du ein Quantil.',lsg:''},
+/* --- Aufgabenpakete Fassung 2 (23.12.2026): Maturaniveau, je Paket eine Typ-2-Aufgabe nach einer Kompensationsprüfung (BMB, CC BY 4.0) und eine mit reduziertem Kontext und Parametern --- */
+{id:'m8-ag-pk-batterien',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 1.2, AG 2.1',ti:'Batterien (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Zwei Typen von Batterien werden modellhaft als Zylinder angenommen. Eine Batterie vom Typ 1 hat den Durchmesser d und die Höhe h. Bei einer Batterie vom Typ 2 ist der Durchmesser um 38 % größer und die Höhe um 13 % größer als bei Typ 1. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Mit welcher Formel kann man das Volumen V einer Batterie vom Typ 2 berechnen?',opts:['V = π · ([[1,38 · d | 2]])² · 1,13 · h','V = π · (1,38 · d)² · 1,13 · h','V = π · ([[d | 2]])² · h · 1,51','V = π · ([[0,38 · d | 2]])² · 0,13 · h','V = π · ([[1,38 · d | 2]])² · h + 0,13'],fb:['','Hier fehlt das Halbieren: Der Radius ist der halbe Durchmesser.','Prozente darf man nicht einfach addieren: Der Durchmesser kommt im Quadrat vor.','0,38 · d ist nur die Zunahme, nicht der neue Durchmesser.','Die Höhe wird mit 1,13 multipliziert, nicht um 0,13 vergrößert.'],pkt:1,lsg:'Neuer Durchmesser 1,38 · d, also Radius [[1,38 · d | 2]]\nNeue Höhe 1,13 · h\nV = r² · π · h = π · ([[1,38 · d | 2]])² · 1,13 · h'},
+ {text:'Berechne, um wie viel Prozent das Volumen einer Batterie vom Typ 2 größer ist als das Volumen einer Batterie vom Typ 1. Runde auf eine Nachkommastelle.',f:'100*(1.38^2*1.13-1)',u:'',dez:1,pkt:1,lsg:'[[V₂ | V₁]] = 1,38² · 1,13 ≈ 2,152\nV₂ ist um etwa {=ERG} % größer als V₁.',err:[['89','Prozente darf man nicht addieren (2 · 38 + 13). Das Volumen ändert sich um den Faktor 1,38² · 1,13.'],['100*(1.38*1.13-1)','Der Durchmesser kommt im Quadrat vor: Faktor 1,38², nicht 1,38.'],['100*1.38^2*1.13','Das ist V₂ in Prozent von V₁. Gefragt ist, um wie viel Prozent V₂ größer ist.']]},
+ {text:'Eine Batterie vom Typ 3 ist gleich hoch wie eine Batterie vom Typ 1, hat aber das doppelte Volumen. Berechne, um wie viel Prozent ihr Durchmesser größer ist als d. Runde auf eine Nachkommastelle.',f:'100*(sqrt(2)-1)',u:'',dez:1,pkt:1,lsg:'Gleiche Höhe, doppeltes Volumen: d₃² = 2 · d²\nd₃ = √2 · d ≈ 1,414 · d\nDer Durchmesser ist um etwa {=ERG} % größer.',err:[['100','Doppeltes Volumen heißt nicht doppelter Durchmesser: Der Durchmesser kommt im Quadrat vor, also Faktor √2.']]}
+],hint:'Volumen eines Zylinders: V = r² · π · h mit r = [[d | 2]]. Eine Zunahme um 38 % heißt Faktor 1,38.',lsg:''},
+{id:'m8-ag-pk-kegel',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 1.2, AG 2.1',ti:'Volumen eines Kegels (Typ 2, reduzierter Kontext)',
+ text:'Für das Volumen eines Drehkegels mit dem Radius r und der Höhe h gilt V = [[1 | 3]] · r² · π · h. Gib bei Rechnungen nur die Zahl ein.',vars:{p:{w:[10,20,25,50]}},teile:[
+ {typ:'mc',text:'Der Radius wird um 20 % vergrößert, die Höhe um 20 % verkleinert. Wie ändert sich das Volumen?',opts:['Es wird um 15,2 % größer.','Es bleibt gleich.','Es wird um 20 % größer.','Es wird um 4 % kleiner.','Es wird um 44 % größer.'],fb:['','+20 % und −20 % heben sich nicht auf: r steht im Quadrat.','Die Höhe wird ja kleiner: Faktor 1,2² · 0,8.','Faktor 1,2 · 0,8 = 0,96 wäre richtig, wenn r nicht im Quadrat stünde.','1,2² = 1,44 berücksichtigt nur den Radius. Die Höhe wird kleiner: mal 0,8.'],pkt:1,lsg:'V neu = [[1 | 3]] · (1,2 · r)² · π · 0,8 · h = 1,44 · 0,8 · V = 1,152 · V\nDas Volumen wird um 15,2 % größer.'},
+ {text:'Nun wird der Radius um {p} % vergrößert. Um wie viel Prozent muss man die Höhe verkleinern, damit das Volumen gleich bleibt? Runde auf eine Nachkommastelle.',f:'100*(1-1/(1+p/100)^2)',u:'',dez:1,pkt:1,lsg:'(1 + [[{p} | 100]])² · h_neu = h\nh_neu = [[h | {=(1+p/100)^2}]] ≈ {=1/(1+p/100)^2} · h\nDie Höhe muss um etwa {=ERG} % kleiner werden.',err:[['2*p','So einfach geht es nicht: Man muss h durch (1 + [[{p} | 100]])² dividieren.'],['p','r steht im Quadrat: Die Höhe muss stärker verkleinert werden als um {p} %.'],['100/(1+p/100)^2','Das ist die neue Höhe in Prozent der alten. Gefragt ist, um wie viel Prozent sie kleiner wird.']]},
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['Verdoppelt man r und h, wird V 8-mal so groß.','Bei festem r ist V direkt proportional zu h.','Bei festem h ist V direkt proportional zu r.','Halbiert man r und verdoppelt man h, bleibt V gleich.','Für die Höhe gilt h = [[3 · V | π · r]].'],fb:['','','r steht im Quadrat: Doppeltes r gibt vierfaches V.','([[1 | 2]])² · 2 = [[1 | 2]]: V wird halb so groß.','Umgeformt ist h = [[3 · V | r² · π]]. Das Quadrat beim Radius fehlt.'],pkt:1,lsg:'2² · 2 = 8: V wird 8-mal so groß.\nV = ([[1 | 3]] · r² · π) · h: Bei festem r ist der Faktor vor h fix, also direkt proportional.'}
+],hint:'Schreibe die Änderungen als Faktoren: +20 % heißt mal 1,2, −20 % heißt mal 0,8.',lsg:''},
+{id:'m8-ag-pk-pizza',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Pizza (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ein Restaurant bietet Pizzen als Standardpizza und als Riesenpizza an. An einem Tag werden a Standardpizzen und b Riesenpizzen verkauft. Der Erlös beträgt 204,80 €. Es gilt: 204,8 = a · x + b · (x + 5). Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Was geben x und 5 in dieser Gleichung an?',opts:['x ist der Preis einer Standardpizza in €, eine Riesenpizza kostet um 5 € mehr.','x ist der Preis einer Riesenpizza in €, eine Standardpizza kostet um 5 € mehr.','x ist die Anzahl der Standardpizzen, 5 ist der Preis einer Riesenpizza in €.','x ist der Preis einer Standardpizza in €, eine Riesenpizza kostet 5-mal so viel.','x ist der Erlös pro Pizza in €, 5 ist die Anzahl der Riesenpizzen.'],fb:['','Die b Riesenpizzen kosten je x + 5, also mehr als die Standardpizzen.','Die Anzahlen sind a und b. x wird mit einer Anzahl multipliziert, ist also ein Preis.','Dann stünde 5 · x statt x + 5.','Die Anzahl der Riesenpizzen ist b.'],pkt:1,lsg:'a · x: a Standardpizzen zu je x €\nb · (x + 5): b Riesenpizzen zu je x + 5 €\nx ist der Preis einer Standardpizza, eine Riesenpizza kostet um 5 € mehr.'},
+ {typ:'mc',text:'Welche Formel gibt x in Abhängigkeit von a und b an?',opts:['x = [[204,8 − 5 · b | a + b]]','x = [[204,8 − 5 | a + b]]','x = [[204,8 | a + b]] − 5','x = [[204,8 − 5 · b | a · b]]','x = [[204,8 + 5 · b | a + b]]'],fb:['','Die 5 wird mit b multipliziert: b · (x + 5) = b · x + 5 · b.','Man darf nicht zuerst dividieren und dann 5 abziehen: Die 5 gehört nur zu den b Riesenpizzen.','Herausheben: a · x + b · x = (a + b) · x, nicht a · b · x.','Beim Hinüberbringen ändert sich das Vorzeichen: − 5 · b.'],pkt:1,lsg:'204,8 = a · x + b · x + 5 · b\n204,8 − 5 · b = (a + b) · x\nx = [[204,8 − 5 · b | a + b]]'},
+ {text:'An diesem Tag wurden 12 Standardpizzen und 8 Riesenpizzen verkauft. Berechne den Preis einer Riesenpizza in €.',f:'(204.8-40)/20+5',u:'',dez:2,pkt:1,lsg:'x = [[204,8 − 5 · 8 | 12 + 8]] = [[164,8 | 20]] = 8,24 €\nRiesenpizza: 8,24 + 5 = {=ERG} €',err:[['(204.8-40)/20','Das ist der Preis einer Standardpizza. Eine Riesenpizza kostet 5 € mehr.'],['(204.8-5)/20+5','Die 5 € kommen 8-mal vor: 5 · 8 = 40.']]}
+],hint:'Multipliziere b · (x + 5) aus und hebe x heraus.',lsg:''},
+{id:'m8-ag-pk-ungl-param',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 2.2, AG 2.4',ti:'Ungleichung mit Parameter (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist die Ungleichung 3 · (x − a) ≤ x + 5 mit a ∈ ℝ. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welche Bedingung beschreibt die Lösungsmenge der Ungleichung?',opts:['x ≤ [[3 · a + 5 | 2]]','x ≥ [[3 · a + 5 | 2]]','x ≤ [[a + 5 | 2]]','x ≤ [[3 · a + 5 | 4]]','x ≤ [[5 − 3 · a | 2]]'],fb:['','Du dividierst durch +2: Das Ungleichheitszeichen bleibt.','Klammer auflösen: 3 · (x − a) = 3 · x − 3 · a.','x auf eine Seite: 3 · x − x = 2 · x.','Beim Hinüberbringen von − 3 · a ändert sich das Vorzeichen: + 3 · a.'],pkt:1,lsg:'3 · x − 3 · a ≤ x + 5   | − x + 3 · a\n2 · x ≤ 3 · a + 5   | : 2\nx ≤ [[3 · a + 5 | 2]]'},
+ {text:'Bestimme a so, dass x = 4 die größte Lösung der Ungleichung ist.',f:'1',u:'',pkt:1,lsg:'[[3 · a + 5 | 2]] = 4\n3 · a + 5 = 8\na = {=ERG}',err:[['-1','Vorzeichen prüfen: 3 · a = 8 − 5 = 3.'],['3','Das ist 3 · a. Dividiere noch durch 3.']]},
+ {typ:'mc',text:'Nun lautet die Ungleichung 3 · (x − a) ≤ 3 · x + 5. Welche Aussage ist richtig?',opts:['Für a ≥ −[[5 | 3]] ist jedes x ∈ ℝ eine Lösung, sonst gibt es keine Lösung.','Für jedes a gibt es genau eine Lösung.','Für a ≤ −[[5 | 3]] ist jedes x ∈ ℝ eine Lösung, sonst gibt es keine Lösung.','Nur für a = −[[5 | 3]] gibt es genau eine Lösung.','Die Ungleichung hat für kein a eine Lösung.'],fb:['','x fällt weg: Aus 3 · x − 3 · a ≤ 3 · x + 5 wird − 3 · a ≤ 5.','Dividieren durch −3 dreht das Zeichen: − 3 · a ≤ 5 führt zu a ≥ −[[5 | 3]].','x fällt weg. Darum gibt es entweder keine oder unendlich viele Lösungen.','Für a = 0 gilt 0 ≤ 5: Dann ist jedes x eine Lösung.'],pkt:1,lsg:'3 · x − 3 · a ≤ 3 · x + 5   | − 3 · x\n− 3 · a ≤ 5   | : (−3), das Zeichen dreht sich\na ≥ −[[5 | 3]]\nDie Bedingung hängt nicht von x ab: Für a ≥ −[[5 | 3]] gilt sie für jedes x, sonst für keines.'}
+],hint:'Löse wie eine Gleichung. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.',lsg:''},
+{id:'m8-fa-pk-temperatur',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 1.4, FA 2.2, FA 2.3',ti:'Temperaturverlauf in Räumen (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Die Temperatur in einem Wohnzimmer wird an einem Tag durch f(t) = −0,024 · t² + 0,6 · t + 18 beschrieben (t in Stunden mit t = 0 für 0 Uhr, f(t) in °C). Im Arbeitszimmer steigt die Temperatur von 0 Uhr bis 12 Uhr gleichmäßig. Um 2 Uhr hat es dort 20 °C, um 12 Uhr 24 °C. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne die Temperatur im Wohnzimmer um 7 Uhr. Runde auf zwei Nachkommastellen.',f:'-0.024*49+0.6*7+18',u:'',dez:2,pkt:1,lsg:'f(7) = −0,024 · 49 + 0,6 · 7 + 18 = {=ERG} °C'},
+ {text:'Berechne die Temperatur im Arbeitszimmer um 5 Uhr.',f:'20+0.4*3',u:'',dez:1,pkt:1,lsg:'Gleichmäßige Änderung: lineare Funktion g\nk = [[24 − 20 | 12 − 2]] = 0,4 °C pro Stunde\ng(5) = 20 + 0,4 · 3 = {=ERG} °C',err:[['22','Um 2 Uhr hat es 20 °C. Von 2 Uhr bis 5 Uhr vergehen nur 3 Stunden.'],['26','Die Steigung ist k = [[24 − 20 | 12 − 2]] = 0,4 °C pro Stunde.']]},
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['Für das Arbeitszimmer gilt g(t) = 0,4 · t + 19,2.','Im Arbeitszimmer steigt die Temperatur pro Stunde um 0,4 °C.','Um 0 Uhr hat es im Arbeitszimmer 20 °C.','Im Arbeitszimmer steigt die Temperatur pro Stunde um 0,4 %.','Um 0 Uhr ist es im Wohnzimmer wärmer als im Arbeitszimmer.'],fb:['','','20 °C hat es um 2 Uhr. Um 0 Uhr sind es 20 − 2 · 0,4 = 19,2 °C.','k = 0,4 ist eine Änderung in °C pro Stunde, nicht in Prozent.','f(0) = 18 °C und g(0) = 19,2 °C: Das Arbeitszimmer ist wärmer.'],pkt:1,lsg:'k = 0,4 und d = g(0) = 20 − 2 · 0,4 = 19,2\ng(t) = 0,4 · t + 19,2: Pro Stunde wird es um 0,4 °C wärmer.'}
+],hint:'Gleichmäßige Änderung heißt lineare Funktion. Steigung k = [[Änderung der Temperatur | Änderung der Zeit]].',lsg:''},
+{id:'m8-fa-pk-lin-param',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 2.2, FA 2.3',ti:'Lineare Funktion mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'Der Graph einer linearen Funktion f mit f(x) = k · x + d geht durch die Punkte P = (a | b) und Q = (2 · a | 3 · b). Dabei sind a ≠ 0 und b ≠ 0.',teile:[
+ {typ:'mc',text:'Welche Gleichung hat f?',opts:['f(x) = [[2 · b | a]] · x − b','f(x) = [[2 · a | b]] · x − b','f(x) = [[2 · b | a]] · x + b','f(x) = [[3 · b | 2 · a]] · x','f(x) = 2 · b · x − b'],fb:['','k = [[Δy | Δx]]: Die Differenz der y-Werte gehört in den Zähler.','P einsetzen: b = [[2 · b | a]] · a + d = 2 · b + d, also d = −b.','Das ist [[y | x]] für Q allein. Die Steigung braucht zwei Punkte: [[3 · b − b | 2 · a − a]].','Du hast nicht durch Δx = a dividiert.'],pkt:1,lsg:'k = [[3 · b − b | 2 · a − a]] = [[2 · b | a]]\nP einsetzen: b = [[2 · b | a]] · a + d = 2 · b + d, also d = −b\nf(x) = [[2 · b | a]] · x − b'},
+ {typ:'mc',text:'An welcher Stelle hat f eine Nullstelle?',opts:['x = [[a | 2]]','x = [[b | 2]]','x = 2 · a','x = −[[a | 2]]','x = [[2 · a | b]]'],fb:['','Löse [[2 · b | a]] · x − b = 0 nach x: b kürzt sich weg.','[[2 · b | a]] · x = b heißt x = b · [[a | 2 · b]].','Vorzeichen prüfen: [[2 · b | a]] · x = +b.','x = b : [[2 · b | a]] = b · [[a | 2 · b]], und b kürzt sich weg.'],pkt:1,lsg:'[[2 · b | a]] · x − b = 0\n[[2 · b | a]] · x = b\nx = b · [[a | 2 · b]] = [[a | 2]]\nProbe mit a = 2, b = 1: f(x) = x − 1 hat die Nullstelle 1 = [[2 | 2]].'},
+ {typ:'luecke',text:'Ist a > 0 und b < 0, dann ist f {{streng monoton fallend|streng monoton steigend|konstant}}, und der Graph schneidet die y-Achse {{oberhalb der x-Achse|unterhalb der x-Achse|im Ursprung}}.',pkt:1,lsg:'k = [[2 · b | a]] < 0, weil b < 0 und a > 0: fallend.\nd = −b > 0: Der Graph schneidet die y-Achse oberhalb der x-Achse.'}
+],hint:'Steigung aus zwei Punkten: k = [[y₂ − y₁ | x₂ − x₁]]. Danach einen Punkt einsetzen, um d zu bestimmen.',lsg:''},
+{id:'m8-ag-pk-weinhandel',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 2.5',ti:'Weinhandel (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ludmilla kauft eine Flasche Rotwein um a Euro und eine Flasche Weißwein um b Euro, zusammen um 190 €. Später verkauft sie den Rotwein mit 15 % Gewinn und den Weißwein mit 4 % Verlust. Für beide Flaschen bekommt sie zusammen 205,20 €. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welches Gleichungssystem beschreibt diese Angaben?',opts:['I: a + b = 190 und II: 1,15 · a + 0,96 · b = 205,2','I: a + b = 190 und II: 1,15 · a + 1,04 · b = 205,2','I: a + b = 190 und II: 0,15 · a − 0,04 · b = 205,2','I: a + b = 205,2 und II: 1,15 · a + 0,96 · b = 190','I: a + b = 190 und II: 1,15 · a − 0,96 · b = 205,2'],fb:['','4 % Verlust heißt: Es bleiben 96 %, also Faktor 0,96.','0,15 · a − 0,04 · b ist der Gewinn, nicht der Verkaufserlös. Der Gewinn beträgt 205,20 − 190 = 15,20 €.','Gekauft hat sie um 190 €, verkauft um 205,20 €.','Beide Erlöse werden addiert: 1,15 · a + 0,96 · b.'],pkt:1,lsg:'Einkauf: a + b = 190\nVerkauf: 115 % von a und 96 % von b, also 1,15 · a + 0,96 · b = 205,2'},
+ {text:'Berechne den Einkaufspreis a des Rotweins in Euro.',f:'120',u:'',pkt:1,lsg:'b = 190 − a einsetzen:\n1,15 · a + 0,96 · (190 − a) = 205,2\n0,19 · a + 182,4 = 205,2\n0,19 · a = 22,8\na = {=ERG} €, b = 70 €',err:[['70','Das ist der Preis b des Weißweins.']]},
+ {typ:'mc',text:'Zwei Einkäufe von Süßwein (x € pro Flasche) und Portwein (y € pro Flasche) werden durch I: 4 · x + 6 · y = 360 und II: 6 · x + 9 · y = 540 beschrieben. Warum kann man x und y damit nicht eindeutig bestimmen?',opts:['Gleichung II ist das 1,5-Fache von Gleichung I: Beide beschreiben dieselbe Gerade.','Die beiden Geraden sind parallel und haben keinen Schnittpunkt.','Ein Gleichungssystem mit zwei Variablen braucht drei Gleichungen.','Die Koeffizienten von x und y sind in den beiden Gleichungen verschieden.','Die rechten Seiten 360 und 540 sind verschieden.'],fb:['','Dann gäbe es gar keine Lösung. Hier ist auch die rechte Seite mal 1,5: 1,5 · 360 = 540. Es gibt unendlich viele Lösungen.','Zwei Gleichungen reichen, wenn keine ein Vielfaches der anderen ist.','Das ist bei fast jedem eindeutig lösbaren System so.','Entscheidend ist: 6 = 1,5 · 4, 9 = 1,5 · 6 und 540 = 1,5 · 360.'],pkt:1,lsg:'1,5 · I: 6 · x + 9 · y = 540, das ist genau II.\nBeide Gleichungen sagen dasselbe: unendlich viele Lösungen (dieselbe Gerade).'}
+],hint:'15 % Gewinn: Faktor 1,15. 4 % Verlust: Faktor 0,96.',lsg:''},
+{id:'m8-ag-pk-lgs-param',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 2.5',ti:'Gleichungssystem mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist das Gleichungssystem I: 2 · x + 3 · y = 5 und II: 4 · x + c · y = d mit c, d ∈ ℝ. Gib bei Rechnungen nur die Zahl ein.',vars:{d:{w:[7,13,19,1]}},teile:[
+ {text:'Für genau einen Wert von c hat das Gleichungssystem nicht genau eine Lösung. Bestimme diesen Wert.',f:'6',u:'',pkt:1,lsg:'Nicht genau eine Lösung gibt es, wenn die linke Seite von II ein Vielfaches der linken Seite von I ist.\n4 = 2 · 2, also c = 2 · 3 = {=ERG}',err:[['4.5','Die Koeffizienten von x: 4 = 2 · 2. Also muss auch c = 2 · 3 sein.'],['1.5','Die Koeffizienten von x: 4 = 2 · 2. Also muss auch c = 2 · 3 sein.']]},
+ {typ:'luecke',text:'Für c = 6 und d = 10 hat das Gleichungssystem {{unendlich viele Lösungen|keine Lösung|genau eine Lösung}}, für c = 6 und d = 7 hat es {{keine Lösung|unendlich viele Lösungen|genau eine Lösung}}.',pkt:1,lsg:'2 · I: 4 · x + 6 · y = 10\nd = 10: II ist dieselbe Gleichung, unendlich viele Lösungen.\nd = 7: 4 · x + 6 · y kann nicht gleichzeitig 10 und 7 sein, keine Lösung (parallele Geraden).'},
+ {text:'Es ist c = 3 und d = {d}. Berechne x.',f:'(d-5)/2',u:'',pkt:1,lsg:'II − I: 2 · x = {d} − 5\nx = {=ERG}\ny = [[5 − 2 · x | 3]] = {=(10-d)/3}',err:[['(d+5)/2','Subtrahiere I von II: 4 · x − 2 · x = 2 · x und {d} − 5.'],['d-5','Nach dem Subtrahieren steht 2 · x = {d} − 5. Dividiere noch durch 2.']]}
+],hint:'Ein lineares Gleichungssystem hat nicht genau eine Lösung, wenn die linke Seite einer Gleichung ein Vielfaches der anderen ist.',lsg:''},
+{id:'m8-fa-pk-steinwurf',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'AG 2.3, FA 4.3, AN 1.3',ti:'Steinwurf (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Selina wirft einen Stein ins Wasser. Seine Höhe über der Wasseroberfläche wird durch h₁(t) = −5 · t² + 3 · t + 10 beschrieben (t in Sekunden ab dem Abwurf, h₁(t) in Metern). Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne den Zeitpunkt, zu dem der Stein 1 m über der Wasseroberfläche ist. Runde auf zwei Nachkommastellen.',f:'(3+sqrt(189))/10',u:'',dez:2,pkt:1,lsg:'−5 · t² + 3 · t + 10 = 1\n−5 · t² + 3 · t + 9 = 0\nt = [[−3 ± √(9 + 180) | −10]]\nt₁ ≈ −1,07 (passt nicht, vor dem Abwurf), t₂ ≈ {=ERG} s',err:[['(3+sqrt(209))/10','Das ist der Zeitpunkt, zu dem der Stein das Wasser erreicht. Setz h₁(t) = 1: −5 · t² + 3 · t + 9 = 0.']]},
+ {typ:'mc',text:'Für einen Zeitpunkt t₁ gilt h₁(t₁) = 0 und h₁′(t₁) ≈ −14,46. Was bedeutet die Zahl −14,46?',opts:['Der Stein trifft mit einer Geschwindigkeit von etwa 14,46 m/s auf das Wasser, er bewegt sich nach unten.','Der Stein ist zum Zeitpunkt t₁ 14,46 m unter der Wasseroberfläche.','Der Stein fällt insgesamt 14,46 m tief.','Die mittlere Geschwindigkeit des Steins beträgt 14,46 m/s.','Der Stein braucht 14,46 s bis zum Wasser.'],fb:['','h₁(t₁) = 0: Der Stein ist genau an der Wasseroberfläche. Die Ableitung ist eine Geschwindigkeit.','Die Ableitung gibt keine Strecke an, sondern die momentane Änderung der Höhe in m/s.','h₁′ gibt die momentane Geschwindigkeit an, nicht die mittlere.','Der Stein erreicht das Wasser nach etwa 1,75 s.'],pkt:1,lsg:'h₁′(t) ist die momentane Änderungsrate der Höhe, also die Geschwindigkeit in m/s.\nBeim Auftreffen (h₁(t₁) = 0) bewegt sich der Stein mit etwa 14,46 m/s nach unten (Minus: Die Höhe nimmt ab).'},
+ {text:'Deniz wirft einen anderen Stein: h₂(t) = −5 · t² + b · t + c. Nach 0,4 s erreicht er seine größte Höhe von 3,8 m über dem Wasser. Berechne c.',f:'3',u:'',pkt:1,lsg:'Scheitel bei t = [[−b | 2 · (−5)]] = [[b | 10]] = 0,4, also b = 4\n(oder: h₂′(0,4) = −10 · 0,4 + b = 0)\nh₂(0,4) = −5 · 0,16 + 4 · 0,4 + c = 0,8 + c = 3,8\nc = {=ERG}: Der Stein wird in 3 m Höhe abgeworfen.',err:[['3.8','3,8 m ist die größte Höhe, nicht die Abwurfhöhe c = h₂(0).'],['4','Das ist b. Setz dann den Scheitel ein: h₂(0,4) = 3,8.']]}
+],hint:'Eine Höhe ist gegeben, ein Zeitpunkt gesucht: h₁(t) = 1 setzen und mit der Lösungsformel lösen. Der höchste Punkt ist der Scheitel.',lsg:''},
+{id:'m8-ag-pk-qg-param',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 2.3, FA 4.3',ti:'Quadratische Funktion mit Parameter (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist die Funktion f mit f(x) = x² − 2 · k · x + 9 mit k ∈ ℝ. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welcher Ausdruck steht in der kleinen Lösungsformel für f(x) = 0 unter der Wurzel (Diskriminante)?',opts:['k² − 9','4 · k² − 9','k² + 9','2 · k − 9','9 − k²'],fb:['','[[p | 2]] = −k, also ([[p | 2]])² = k². In der großen Formel wäre es 4 · k² − 36.','Es heißt ([[p | 2]])² − q mit q = 9.','([[p | 2]])² ist ein Quadrat: k², nicht 2 · k.','Vorzeichen: ([[p | 2]])² − q = k² − 9.'],pkt:1,lsg:'p = −2 · k, q = 9\nD = ([[p | 2]])² − q = k² − 9\n(große Formel: b² − 4 · a · c = 4 · k² − 36 = 4 · (k² − 9), gleiches Vorzeichen)'},
+ {text:'Für einen positiven Wert von k hat f genau eine Nullstelle. Berechne diesen Wert.',f:'3',u:'',pkt:1,lsg:'k² − 9 = 0, also k = 3 oder k = −3\nPositiv: k = {=ERG}\nDann ist f(x) = x² − 6 · x + 9 = (x − 3)²: Der Scheitel liegt auf der x-Achse.',err:[['9','k² = 9, also k = 3.']]},
+ {typ:'luecke',text:'Für −3 < k < 3 hat f {{keine Nullstelle|genau eine Nullstelle|zwei Nullstellen}}. Für jedes k liegt der Scheitel von f an der Stelle x = {{k|−k|2 · k}}.',pkt:1,lsg:'Für −3 < k < 3 ist k² < 9, also D < 0: keine Nullstelle.\nScheitel: x = −[[p | 2]] = k (genau in der Mitte zwischen den Nullstellen, falls es welche gibt).'}
+],hint:'Kleine Lösungsformel: x = −[[p | 2]] ± √(([[p | 2]])² − q). Hier ist p = −2 · k und q = 9.',lsg:''},
+{id:'m8-fa-pk-schaukelstuhl',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 4.1, FA 4.3, AN 1.3',ti:'Schaukelstuhl (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2025/26 (adaptiert, eigene Abbildung und Werte). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Das Holzgestell eines Schaukelstuhls wird von der Seite modellhaft dargestellt (x und y in dm). Die Sitzfläche verläuft im Intervall [−2; 1] entlang des Graphen von f mit f(x) = a · x² + b und im Intervall [1; 3] entlang des Graphen einer linearen Funktion g. Der Graph von f geht durch A = (−2 | 5) und B = (0 | 3). Die Armlehne verläuft entlang des Graphen einer Polynomfunktion h. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in dm',y:'y in dm',xmin:-2.5,xmax:3.5,ymin:0,ymax:8,xstep:0.5,ystep:1,kurven:[{name:'f',f:'0.5*x^2+3',von:-2,bis:1},{name:'g',f:'x+2.5',von:1,bis:3},{name:'h',f:'0.12*x^3-0.3*x^2-0.4*x+7',von:-2,bis:3,farbe:'#b35900'}],marken:[{x:-2,y:5,t:'A',pos:'l',punkt:1},{x:0,y:3,t:'B',pos:'u',punkt:1}]},teile:[
+ {text:'Ermittle a.',f:'0.5',u:'',pkt:1,lsg:'B einsetzen: f(0) = b = 3\nA einsetzen: a · (−2)² + 3 = 5, also 4 · a = 2\na = {=ERG}',err:[['1','(−2)² = 4: 4 · a = 2, also a = [[2 | 4]].'],['-0.5','(−2)² = +4. Also 4 · a + 3 = 5.']]},
+ {typ:'mc',text:'Welchen Grad muss die Polynomfunktion h mindestens haben, damit ihr Graph so verlaufen kann wie abgebildet?',opts:['mindestens 3','mindestens 2','mindestens 4','genau 2','mindestens 5'],fb:['','Eine quadratische Funktion hat nur einen Extrempunkt. Der Graph von h hat einen Hochpunkt und einen Tiefpunkt.','Grad 3 reicht: Eine Polynomfunktion vom Grad 3 kann zwei Extremstellen haben.','Eine quadratische Funktion hat nur einen Extrempunkt.','Grad n: höchstens n − 1 Extremstellen. Für zwei Extremstellen reicht n = 3.'],pkt:1,lsg:'Der Graph von h hat einen Hochpunkt und einen Tiefpunkt, also zwei Extremstellen (und dazwischen eine Wendestelle).\nGrad n hat höchstens n − 1 Extremstellen: n − 1 ≥ 2, also mindestens Grad 3.'},
+ {text:'An der Stelle x = 1 geht die Sitzfläche ohne Knick von f in g über. Berechne die Steigung von g.',f:'1',u:'',pkt:1,lsg:'Ohne Knick: g hat an der Stelle 1 dieselbe Steigung wie f.\nf′(x) = 2 · a · x = x\nf′(1) = {=ERG}',err:[['0.5','Das ist a. Gesucht ist die Steigung von f an der Stelle 1: f′(1) = 2 · a · 1.'],['3.5','Das ist der Funktionswert f(1). Gesucht ist die Steigung f′(1).']]}
+],hint:'Setz die Punkte A und B in f ein. Ohne Knick heißt: gleiche Steigung an der Übergangsstelle.',lsg:''},
+{id:'m8-fa-pk-poly-param',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 4.3, AN 3.3',ti:'Polynomfunktion mit doppelter Nullstelle (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist die Polynomfunktion f mit f(x) = c · x · (x − a)² mit a > 0 und c ≠ 0. Gib bei Rechnungen nur die Zahl ein.',vars:{a:{w:[3,6,9,12]}},teile:[
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['f hat genau zwei Nullstellen, nämlich 0 und a.','An der Stelle a hat f eine Extremstelle.','f hat drei verschiedene Nullstellen.','Für c > 0 gilt f(x) → −∞ für x → ∞.','f ist eine Polynomfunktion vom Grad 2.'],fb:['','','(x − a)² = 0 liefert nur x = a: Die Nullstelle a zählt doppelt.','Für große x ist f(x) ungefähr c · x³, für c > 0 geht das gegen +∞.','Ausmultipliziert: c · x³ − 2 · a · c · x² + a² · c · x, also Grad 3.'],pkt:1,lsg:'Nullstellen: x = 0 oder (x − a)² = 0, also x = a (doppelt).\nAn einer doppelten Nullstelle berührt der Graph die x-Achse: Dort ist eine Extremstelle.'},
+ {text:'Es ist a = {a}. f hat außer a noch eine zweite Extremstelle. Berechne sie.',f:'a/3',u:'',pkt:1,lsg:'Ausmultiplizieren: f(x) = c · (x³ − 2 · {a} · x² + {=a*a} · x)\nf′(x) = c · (3 · x² − 4 · {a} · x + {=a*a}) = 0\nx = {a} oder x = [[{a} | 3]] = {=ERG}',err:[['a/2','Die Extremstelle liegt nicht in der Mitte zwischen 0 und {a}: Löse f′(x) = 0.']]},
+ {text:'Für a = 3 hat der Graph von f an der Stelle 1 einen Hochpunkt mit der y-Koordinate 8. Berechne c.',f:'2',u:'',pkt:1,lsg:'f(1) = c · 1 · (1 − 3)² = 4 · c = 8\nc = {=ERG}\nc > 0 passt: Der Graph steigt bis x = 1 und fällt dann bis zur doppelten Nullstelle 3.',err:[['8','f(1) = c · 1 · (1 − 3)² = 4 · c. Dividiere noch durch 4.'],['-2','(1 − 3)² = (−2)² = +4.']]}
+],hint:'Doppelte Nullstelle: Der Graph berührt dort die x-Achse. Zum Ableiten zuerst ausmultiplizieren.',lsg:''},
+{id:'m8-fa-pk-vitamin',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 5.2, FA 5.3, FA 5.5',ti:'Vitamin C (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Rajana nimmt um 6:00 Uhr 180 mg Vitamin C ein. Die Menge an Vitamin C in ihrem Körper wird durch V(t) = 180 · e^(−0,231 · t) beschrieben (t in Stunden ab 6:00 Uhr, V(t) in mg). Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne, um wie viel Prozent die Menge an Vitamin C pro Stunde abnimmt. Runde auf zwei Nachkommastellen.',f:'100*(1-exp(-0.231))',u:'',dez:2,pkt:1,lsg:'Faktor pro Stunde: e^(−0,231) ≈ 0,7937\nAbnahme: 1 − 0,7937 = 0,2063, also etwa {=ERG} % pro Stunde',err:[['23.1','0,231 ist kein Prozentsatz. Der Faktor pro Stunde ist e^(−0,231) ≈ 0,794.'],['100*exp(-0.231)','So viel Prozent sind nach einer Stunde noch da. Gefragt ist die Abnahme.']]},
+ {typ:'mc',text:'Warum nähern sich die Funktionswerte von V für immer größere t dem Wert 0?',opts:['Weil e^(−0,231) < 1 ist: Jede Stunde wird mit demselben Faktor kleiner als 1 multipliziert.','Weil 180 · e^(−0,231 · t) für ein bestimmtes t gleich 0 wird.','Weil der Exponent −0,231 · t für große t positiv wird.','Weil pro Stunde immer gleich viele mg abgebaut werden.','Weil e eine Zahl kleiner als 1 ist.'],fb:['','Eine Exponentialfunktion wird nie 0, sie nähert sich nur an.','Für t > 0 ist −0,231 · t negativ.','Das wäre eine lineare Abnahme: Dann wäre V nach einer bestimmten Zeit 0.','e ≈ 2,718 ist größer als 1. Kleiner als 1 ist e^(−0,231).'],pkt:1,lsg:'V(t) = 180 · (e^(−0,231))ᵗ ≈ 180 · 0,794ᵗ\nDie Basis 0,794 ist kleiner als 1: Die Werte werden immer kleiner, bleiben aber positiv.'},
+ {text:'Um 15:00 Uhr nimmt Rajana noch einmal 100 mg ein. Diese werden gleich schnell abgebaut. Berechne die gesamte Menge an Vitamin C in ihrem Körper um 18:00 Uhr. Runde auf ganze mg.',f:'180*exp(-0.231*12)+100*exp(-0.231*3)',u:'',dez:0,pkt:1,lsg:'W(t_N) = 100 · e^(−0,231 · t_N) mit t_N = 0 um 15:00 Uhr\n18:00 Uhr: t = 12 und t_N = 3\nV(12) + W(3) = 180 · e^(−2,772) + 100 · e^(−0,693) ≈ 11,3 + 50,0 ≈ {=ERG} mg',err:[['100*exp(-0.231*3)','Vom Vitamin C von 6:00 Uhr ist um 18:00 Uhr auch noch etwas da: V(12).'],['180*exp(-0.231*12)+100','Auch die 100 mg werden ab 15:00 Uhr abgebaut: W(3) = 100 · e^(−0,231 · 3).'],['280*exp(-0.231*12)','Die zweite Einnahme war erst um 15:00 Uhr: Bis 18:00 Uhr vergehen nur 3 Stunden.']]}
+],hint:'e^(−0,231 · t) = (e^(−0,231))ᵗ: Pro Stunde wird mit e^(−0,231) multipliziert.',lsg:''},
+{id:'m8-fa-pk-exp-param',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 5.3, FA 5.5',ti:'Exponentialfunktion mit Verdoppelung (Typ 2, reduzierter Kontext)',
+ text:'Für eine Exponentialfunktion f mit f(x) = c · aˣ (c > 0, a > 0) gilt f(x + {T}) = 2 · f(x) für alle x ∈ ℝ. Gib bei Rechnungen nur die Zahl ein.',vars:{T:{w:[2,3,4,5]}},teile:[
+ {text:'Berechne a. Runde auf vier Nachkommastellen.',f:'2^(1/T)',u:'',dez:4,tol:0.0005,pkt:1,lsg:'f(x + {T}) = c · aˣ · a^{T} = 2 · c · aˣ\nAlso a^{T} = 2 und a = 2^([[1 | {T}]]) ≈ {=ERG}',err:[['2/T','a^{T} = 2 heißt a = 2^([[1 | {T}]]), nicht [[2 | {T}]].'],['1+1/T','Das wäre eine lineare Zunahme. Exponentiell: a^{T} = 2.']]},
+ {text:'Berechne, um wie viel Prozent f zunimmt, wenn x um 1 zunimmt. Runde auf zwei Nachkommastellen.',f:'100*(2^(1/T)-1)',u:'',dez:2,pkt:1,lsg:'f(x + 1) = a · f(x) mit a ≈ {=2^(1/T)}\nZunahme um etwa {=ERG} %',err:[['100/T','Die Zunahme ist exponentiell: nicht [[100 % | {T}]] pro Schritt, sondern Faktor a = 2^([[1 | {T}]]).']]},
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind für jedes solche f richtig?',opts:['f(x + {=2*T}) = 4 · f(x)','f(x + {=T/2}) = √2 · f(x)','f(x + {T}) − f(x) ist für alle x gleich groß.','f(2 · x) = 2 · f(x)','f(x + {=2*T}) = 2 · f(x) + 2'],fb:['','','f(x + {T}) − f(x) = 2 · f(x) − f(x) = f(x): Die Differenz wächst mit f(x).','f(2 · x) = c · a^(2 · x) = c · (aˣ)². Das ist nicht 2 · f(x).','Zweimal verdoppeln heißt mal 4: f(x + {=2*T}) = 4 · f(x).'],pkt:1,lsg:'Wenn x um {T} zunimmt: mal 2. Wenn x um {=2*T} zunimmt: mal 2 · 2 = 4.\nWenn x um die Hälfte von {T} zunimmt: mal √2, denn √2 · √2 = 2.'}
+],hint:'Setz x + {T} in f ein: c · a^(x + {T}) = c · aˣ · a^{T}.',lsg:''},
+{id:'m8-ag-pk-pyramide',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 3.3, AG 3.5',ti:'Glaspyramide (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert, eigene Koordinaten). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ein Modell einer Glaspyramide hat eine quadratische Grundfläche ABCD in der xy-Ebene und die Spitze S. Es gilt A = (2 | −2 | 0), B = (2 | 2 | 0), C = (−2 | 2 | 0), D = (−2 | −2 | 0) und S = (0 | 0 | 5), alle Koordinaten in cm. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welche Koordinaten hat der Vektor von C nach S?',opts:['(2, −2, 5)','(−2, 2, −5)','(−2, 2, 5)','(2, 2, 5)','(0, 0, 5)'],fb:['','Das ist der Vektor von S nach C. Von C nach S rechnet man S − C („Spitze minus Schaft“).','Du hast C + S gerechnet. Richtig ist S − C.','y-Koordinate: 0 − 2 = −2.','Das ist der Ortsvektor von S, nicht der Vektor von C nach S.'],pkt:1,lsg:'CS = S − C = (0 − (−2), 0 − 2, 5 − 0) = (2, −2, 5)'},
+ {text:'Berechne die Länge der Seitenkante CS in cm. Runde auf zwei Nachkommastellen.',f:'sqrt(33)',u:'',dez:2,pkt:1,lsg:'|CS| = √(2² + (−2)² + 5²) = √33 ≈ {=ERG} cm',err:[['sqrt(13)','Jede Koordinate wird quadriert: 5² = 25.'],['9','Die Länge ist nicht die Summe der Koordinaten, sondern √(2² + (−2)² + 5²).']]},
+ {text:'Berechne den Winkel zwischen den Kanten CB und CS in Grad. Runde auf zwei Nachkommastellen.',f:'acos(2/sqrt(33))*180/3.14159265',u:'',dez:2,pkt:1,lsg:'CB = B − C = (4, 0, 0)\ncos(φ) = [[CB · CS | 4 · √33]] = [[4 · 2 + 0 · (−2) + 0 · 5 | 4 · √33]] ≈ 0,3482\nφ ≈ {=ERG}°',err:[['acos(2/sqrt(33))','Das ist der Winkel im Bogenmaß. Stell den Rechner auf Grad (DEG).'],['180-acos(2/sqrt(33))*180/3.14159265','Für den Winkel bei C brauchst du die Vektoren von C aus: CB = B − C und CS = S − C.']]}
+],hint:'Vektor von P nach Q: Q − P. Winkel zwischen zwei Vektoren: cos(φ) = [[a · b | |a| · |b|]].',lsg:''},
+{id:'m8-ag-pk-ger-param',typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 3.4, AG 3.5',ti:'Geraden mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'Gegeben sind die Geraden g: X = (1, 2) + t · (3, a) und h: 2 · x + 3 · y = c mit a, c ∈ ℝ. Gib bei Rechnungen nur die Zahl ein.',vars:{c:{w:[17,26,35,-1]}},teile:[
+ {text:'Bestimme a so, dass g und h parallel sind.',f:'-2',u:'',pkt:1,lsg:'Normalvektor von h: n = (2, 3)\ng ist parallel zu h, wenn (3, a) · (2, 3) = 0\n6 + 3 · a = 0, also a = {=ERG}',err:[['4.5','(3, a) ist ein Richtungsvektor, (2, 3) ein Normalvektor: Sie müssen normal aufeinander stehen, nicht parallel sein.'],['2','Vorzeichen: 6 + 3 · a = 0, also a = −2.']]},
+ {typ:'luecke',text:'Für a = −2 und c = 8 sind g und h {{ident|parallel und verschieden|normal zueinander}}. Für a = −2 und c = 5 sind g und h {{parallel und verschieden|ident|normal zueinander}}.',pkt:1,lsg:'Für a = −2 sind g und h parallel.\nDer Punkt (1 | 2) von g liegt auf h, wenn 2 · 1 + 3 · 2 = 8 = c ist: Für c = 8 ident, für c = 5 parallel und verschieden.'},
+ {text:'Es ist a = 1 und c = {c}. Berechne die x-Koordinate des Schnittpunkts von g und h.',f:'1+(c-8)/3',u:'',pkt:1,lsg:'g einsetzen: 2 · (1 + 3 · t) + 3 · (2 + t) = {c}\n8 + 9 · t = {c}, also t = {=(c-8)/9}\nx = 1 + 3 · t = {=ERG}, y = 2 + t = {=2+(c-8)/9}',err:[['(c-8)/9','Das ist der Parameter t. Setz ihn in g ein: x = 1 + 3 · t.']]}
+],hint:'Ein Normalvektor von h ist n = (2, 3). g ist parallel zu h, wenn der Richtungsvektor von g normal auf n steht.',lsg:''},
+{id:'m8-ag-pk-ek-param',lsgSkizze:{alt:'Skizze: Einheitskreis, Punkt P im 2. Quadranten mit Höhe s, Winkel α ab der positiven x-Achse, gespiegelter Punkt zu 180° − α.',w:560,h:400,pad:[20,150,30,150],pkt:{XL:[-1.3,0],XR:[1.3,0],YU:[0,-1.2],YO:[0,1.25],O:[0,0],E:[1,0],P:[-0.8,0.6],F:[-0.8,0],Q:[0.8,0.6]},kreise:[{m:'O',r:1}],linien:[{von:'XL',bis:'XR',farbe:'#555',dick:1.6,pfeil:true},{von:'YU',bis:'YO',farbe:'#555',dick:1.6,pfeil:true},{von:'P',bis:'Q',farbe:'#888',dick:1.6,strich:'4 4'},{von:'O',bis:'Q',farbe:'#e67e22',dick:2.4,strich:'6 4'},{von:'O',bis:'F',farbe:'#1f4e9e',dick:5,t:'cos α = −√(1 − s²)',seite:'r'},{von:'F',bis:'P',farbe:'#c0392b',dick:5,t:'sin α = s',seite:'r'},{von:'O',bis:'P',farbe:'#1e8449'}],winkel:[{p:'O',a:'E',b:'P',t:'α',r:40,ccw:true,pfeil:true},{p:'O',a:'E',b:'Q',t:'180° − α',r:70,ccw:true,farbe:'#b35900',fill:'rgba(230,126,34,.12)'}],punkte:['P','Q'],texte:[{x:1.3,y:-0.14,t:'x',s:15,b:false,a:'end'},{x:-0.08,y:1.18,t:'y',s:15,b:false,a:'end'},{x:-0.86,y:0.7,t:'P',s:15,a:'end'},{x:0.86,y:0.7,t:'P′',s:15,a:'start'}],unter:'Skizze nicht maßstäblich. Der Winkel beginnt an der positiven x-Achse. Im 2. Quadranten ist die y-Koordinate (sin α = s) positiv, die x-Koordinate (cos α) negativ. P′ ist das Spiegelbild an der y-Achse und gehört zu 180° − α.'},typ:'mc',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',n:2,gk:'AG 4.1, AG 4.2',ti:'Sinus im zweiten Quadranten',text:'Für einen Winkel α mit 90° < α < 180° gilt sin(α) = s. Welche zwei Aussagen sind richtig?',opts:['sin(180° − α) = s','cos(α) = −√(1 − s²)','tan(α) = [[s | √(1 − s²)]]','sin(α + 180°) = s','cos(180° − α) = −√(1 − s²)'],fb:['','','Im 2. Quadranten ist cos(α) negativ, also auch tan(α): tan(α) = −[[s | √(1 − s²)]].','Eine halbe Drehung weiter zeigt der Punkt nach unten: sin(α + 180°) = −s.','180° − α liegt im 1. Quadranten: Dort ist der Kosinus positiv, cos(180° − α) = +√(1 − s²).'],hint:'Zeichne α am Einheitskreis, Start an der positiven x-Achse. Es gilt sin²(α) + cos²(α) = 1.',lsg:'sin(180° − α) = sin(α) = s (Spiegelung an der y-Achse)\ncos²(α) = 1 − s², im 2. Quadranten ist cos(α) < 0\ncos(α) = −√(1 − s²)'},
+{id:'m8-ag-pk-warte',lsgSkizze:{alt:'Skizze: Hütte, waagrechte Entfernung L zur Warte, Höhenunterschied H − h = 120 m, Höhenwinkel α bei der Hütte, nach 500 m Höhenwinkel β, rechter Winkel unter der Spitze der Warte.',w:600,h:260,pad:[40,170,36,40],pkt:{U:[0,0],P:[40,0],F:[100,0],W:[100,26]},flaeche:[{p:['U','F','W']}],linien:[{von:'U',bis:'F',farbe:'#1f4e9e',t:'L'},{von:'F',bis:'W',farbe:'#c0392b',dick:6,t:'H − h = 120 m'},{von:'U',bis:'W',farbe:'#1e8449',t:'Sichtlinie'},{von:'P',bis:'W',farbe:'#8e44ad',strich:'6 4',dick:2}],recht:[{p:'F',a:'U',b:'W'}],winkel:[{p:'U',a:'F',b:'W',t:'α',r:46},{p:'P',a:'F',b:'W',t:'β',r:34,farbe:'#8e44ad'}],texte:[{x:0,y:-4,t:'Hütte',s:13,b:false,c:'#555'},{x:100,y:29,t:'Spitze der Warte',s:13,b:false,c:'#555'},{x:20,y:-4,t:'500 m',s:13,b:false,c:'#8e44ad'}],unter:'Skizze nicht maßstäblich. Für den Höhenwinkel α ist L die Ankathete und der Höhenunterschied H − h = 120 m die Gegenkathete: tan(α) = [[120 | L]]. Nach 500 m ist die Ankathete von β nur mehr L − 500.'},typ:'teile',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ2',gk:'AG 4.1',ti:'Hütte und Warte (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert, eigene Werte). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Von einer Hütte auf h = 1 270 m Seehöhe sieht man die Spitze einer Aussichtswarte unter dem Höhenwinkel α. Die Spitze der Warte liegt auf H = 1 390 m Seehöhe. L ist die waagrechte Entfernung zwischen der Hütte und der Warte. Gib bei Rechnungen nur die Zahl ein.',vars:{a:{w:[4,5,6,8]}},teile:[
+ {typ:'mc',text:'Mit welcher Formel kann man L berechnen?',opts:['L = [[H − h | tan(α)]]','L = (H − h) · tan(α)','L = [[H − h | sin(α)]]','L = [[H + h | tan(α)]]','L = [[tan(α) | H − h]]'],fb:['','tan(α) = [[H − h | L]]: Man muss durch tan(α) dividieren.','[[H − h | sin(α)]] ist die Länge der Sichtlinie (Hypotenuse), nicht die waagrechte Entfernung.','Die Gegenkathete von α ist der Höhenunterschied H − h, nicht die Summe der Seehöhen.','Umgekehrt: L = [[H − h | tan(α)]].'],pkt:1,lsg:'Gegenkathete von α: H − h\nAnkathete von α: L\ntan(α) = [[H − h | L]], also L = [[H − h | tan(α)]]'},
+ {text:'Es ist α = {a}°. Berechne L in Metern. Runde auf ganze Meter.',f:'120/tand(a)',u:'',dez:0,tol:0.001,pkt:1,lsg:'L = [[120 | tan({a}°)]] ≈ {=ERG} m\n(Hinweis: Für so kleine Winkel ist die Sichtlinie [[120 | sin({a}°)]] ≈ {=120/sind(a);0} m nur wenig länger.)',err:[['120*tand(a)','tan(α) = [[120 | L]]: durch tan(α) dividieren, nicht multiplizieren.'],['120/sind(a)','Das ist die Länge der Sichtlinie. Gesucht ist die waagrechte Entfernung: tan statt sin.']]},
+ {text:'Eine Wanderin geht von der Hütte 500 m waagrecht auf die Warte zu. Berechne, unter welchem Höhenwinkel β sie dann die Spitze der Warte sieht. Runde auf zwei Nachkommastellen.',f:'atan(120/(120/tand(a)-500))*180/3.14159265',u:'',dez:2,pkt:1,lsg:'Neue Ankathete von β: L − 500 ≈ {=120/tand(a)-500;0} m\ntan(β) = [[120 | L − 500]]\nβ ≈ {=ERG}°',err:[['atan(120/(120/tand(a)-500))','Das ist der Winkel im Bogenmaß. Stell den Rechner auf Grad (DEG).'],['atan(120/500)*180/3.14159265','500 m ist der Weg der Wanderin. Bis zur Warte fehlen noch L − 500 Meter.']]}
+],hint:'Zeichne ein rechtwinkeliges Dreieck: waagrechte Entfernung L, Höhenunterschied H − h und die Sichtlinie.',lsg:''},
+{id:'m8-fa-pk-sin-param',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 6.2, FA 6.3, AN 2.1',ti:'Sinusfunktion mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist f(x) = a · sin(b · x) mit a > 0 und b > 0. Der erste Hochpunkt des Graphen rechts von 0 ist H = ([[π | 4]] | 3). Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne b.',f:'2',u:'',pkt:1,lsg:'sin hat das erste Maximum bei [[π | 2]]:\nb · [[π | 4]] = [[π | 2]], also b = {=ERG}\nAus der y-Koordinate von H: a = 3',err:[['4','Der erste Hochpunkt liegt nach einer Viertelperiode: [[p | 4]] = [[π | 4]], also p = π und b = [[2π | p]] = 2.'],['0.5','sin(b · x) hat das erste Maximum bei b · x = [[π | 2]], also b · [[π | 4]] = [[π | 2]].']]},
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['Die Periodenlänge von f ist π.','f hat an der Stelle [[3π | 4]] einen Tiefpunkt.','f hat an der Stelle [[π | 2]] einen Tiefpunkt.','f(x) = 3 · sin([[x | 2]])','Die Amplitude von f ist 6.'],fb:['','','f([[π | 2]]) = 3 · sin(π) = 0: Dort ist eine Nullstelle.','b = 2, nicht [[1 | 2]]: Der Graph ist zusammengestaucht, nicht gestreckt.','Die Amplitude ist a = 3. Von −3 bis 3 sind es 6.'],pkt:1,lsg:'p = [[2π | b]] = [[2π | 2]] = π\nTiefpunkt eine halbe Periode nach dem Hochpunkt: [[π | 4]] + [[π | 2]] = [[3π | 4]]'},
+ {text:'Berechne den Steigungswinkel des Graphen von f an der Stelle 0 in Grad. Runde auf zwei Nachkommastellen.',f:'atan(6)*180/3.14159265',u:'',dez:2,pkt:1,lsg:'f′(x) = 3 · 2 · cos(2 · x) = 6 · cos(2 · x)\nf′(0) = 6 = k\ntan(φ) = 6, also φ = tan⁻¹(6) ≈ {=ERG}°',err:[['atan(3)*180/3.14159265','Innere Ableitung nicht vergessen: f′(x) = a · b · cos(b · x), an der Stelle 0 also 3 · 2 = 6.'],['6','Das ist die Steigung k = f′(0). Der Steigungswinkel ist φ = tan⁻¹(k).']]}
+],hint:'Periode p = [[2π | b]]. Der erste Hochpunkt von a · sin(b · x) liegt nach einer Viertelperiode. Steigungswinkel: tan(φ) = f′(x₀).',lsg:''},
+{id:'m8-an-pk-autofahrt',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.1, AN 1.3, AN 3.3',ti:'Autofahrt zwischen zwei Ampeln (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ein Auto startet zum Zeitpunkt t = 0 bei einer Ampel und kommt zum Zeitpunkt t = 30 bei der nächsten Ampel an. Seine Geschwindigkeit wird durch v(t) = −[[1 | 192]] · t³ + [[5 | 32]] · t² mit 0 ≤ t ≤ 30 beschrieben (t in s, v(t) in m/s). Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne die größte Geschwindigkeit des Autos in km/h.',f:'3.6*(-8000/192+2000/32)',u:'',dez:0,pkt:1,lsg:'v′(t) = −[[3 | 192]] · t² + [[10 | 32]] · t = 0\nt · (−[[1 | 64]] · t + [[5 | 16]]) = 0, also t = 0 oder t = 20\nv(20) = −[[8 000 | 192]] + [[2 000 | 32]] ≈ 20,83 m/s\n20,83 · 3,6 = {=ERG} km/h',err:[['-8000/192+2000/32','Das ist die Geschwindigkeit in m/s. In km/h: mal 3,6.'],['20','Das ist der Zeitpunkt der größten Geschwindigkeit, nicht die Geschwindigkeit.']]},
+ {text:'Berechne die mittlere Beschleunigung im Zeitintervall [0; 20] in m/s². Runde auf zwei Nachkommastellen.',f:'(-8000/192+2000/32)/20',u:'',dez:2,pkt:1,lsg:'[[v(20) − v(0) | 20 − 0]] = [[20,83 − 0 | 20]] ≈ {=ERG} m/s²',err:[['-300/192+100/32','Das ist die momentane Beschleunigung v′(10). Gefragt ist die mittlere: [[v(20) − v(0) | 20 − 0]].']]},
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['Die mittlere Beschleunigung im Zeitintervall [0; 30] beträgt 0 m/s².','Zum Zeitpunkt t = 10 ist die momentane Beschleunigung größer als die mittlere Beschleunigung in [0; 20].','Zum Zeitpunkt t = 20 ist die Beschleunigung am größten.','Im Zeitintervall [20; 30] nimmt die Geschwindigkeit zu.','v′(t) gibt den bis zum Zeitpunkt t zurückgelegten Weg an.'],fb:['','','Bei t = 20 ist die Geschwindigkeit am größten. Die Beschleunigung ist dort v′(20) = 0.','Nach t = 20 nimmt v ab: Das Auto bremst vor der Ampel.','v′ ist die Beschleunigung. Den Weg liefert das Integral von v.'],pkt:1,lsg:'v(30) = −140,625 + 140,625 = 0 = v(0): mittlere Beschleunigung [[0 − 0 | 30 − 0]] = 0\nv′(10) = −[[300 | 192]] + [[100 | 32]] ≈ 1,56 m/s² > 1,04 m/s²'}
+],hint:'Größte Geschwindigkeit: v′(t) = 0. Mittlere Beschleunigung: Differenzenquotient von v.',lsg:''},
+{id:'m8-an-pk-dq-param',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 2.1',ti:'Differenzenquotient mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist f(x) = a · x² + b · x mit a, b ∈ ℝ und a ≠ 0. Gib bei Rechnungen nur die Zahl ein.',vars:{a:{w:[2,0.5,-1,3]}},teile:[
+ {typ:'mc',text:'Welcher Ausdruck ist der Differenzenquotient von f im Intervall [1; 3]?',opts:['4 · a + b','8 · a + 2 · b','2 · a + b','6 · a + b','[[9 · a + 3 · b | 2]]'],fb:['','Das ist f(3) − f(1). Dividiere noch durch 3 − 1 = 2.','Das ist f′(1), die Steigung an der Stelle 1, nicht die mittlere Steigung.','Das ist f′(3), die Steigung an der Stelle 3.','f(1) = a + b muss noch abgezogen werden.'],pkt:1,lsg:'f(3) = 9 · a + 3 · b, f(1) = a + b\n[[f(3) − f(1) | 3 − 1]] = [[8 · a + 2 · b | 2]] = 4 · a + b'},
+ {typ:'luecke',text:'Der Differenzenquotient von f in [1; 3] ist gleich dem Differentialquotienten an der Stelle {{2|1|4}}. Das gilt {{für alle a und b|nur für a > 0|nur für b = 0}}.',pkt:1,lsg:'f′(x) = 2 · a · x + b, f′(2) = 4 · a + b\nBei quadratischen Funktionen ist die mittlere Steigung in einem Intervall immer gleich der Steigung in der Mitte des Intervalls.'},
+ {text:'Es ist a = {a}. Die Tangente an den Graphen von f an der Stelle 1 hat die Steigung 3. Berechne b.',f:'3-2*a',u:'',pkt:1,lsg:'f′(x) = 2 · a · x + b, also f′(1) = 2 · a + b = 3\nb = 3 − 2 · a = 3 − ({=2*a}) = {=ERG}',err:[['3-a','f′(x) = 2 · a · x + b: An der Stelle 1 ist das 2 · a + b.'],['3-4*a','Das ist der Differenzenquotient. Die Tangente gehört zur Ableitung: f′(1) = 2 · a + b.']]}
+],hint:'Differenzenquotient in [x₁; x₂]: [[f(x₂) − f(x₁) | x₂ − x₁]]. Differentialquotient an der Stelle x: f′(x).',lsg:''},
+{id:'m8-an-pk-skatepark',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Skatepark (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Der Verlauf einer Rampe in einem Skatepark wird durch f(x) = a · x³ + b · x² + c · x mit 0 ≤ x ≤ ℓ beschrieben (x und f(x) in dm). An der Stelle x = 6 hat f den Wendepunkt W. Die Tangente an f in W ist t(x) = 0,625 · x − 1,25. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in dm',y:'f(x) in dm',xmin:0,xmax:13,ymin:0,ymax:6,xstep:1,ystep:1,xticks:[6,12],xlab:['6','ℓ'],yticks:[],kurven:[{name:'f',f:'-5*x^3/864+5*x^2/48',von:0,bis:12},{name:'t',f:'0.625*x-1.25',von:2.6,bis:9.6,strich:'6 4',farbe:'#888'}],marken:[{x:6,y:2.5,t:'W',pos:'ol',punkt:1}]},teile:[
+ {typ:'mc',text:'Welche Bedingungen kann man aus diesen Informationen zu W aufstellen?',opts:['f(6) = 2,5, f′(6) = 0,625 und f″(6) = 0','f(6) = 0,625, f′(6) = 2,5 und f″(6) = 0','f(6) = 2,5, f′(6) = 0 und f″(6) = 0,625','f(6) = 2,5, f′(6) = 0,625 und f″(6) = 0,625','f(6) = −1,25, f′(6) = 0,625 und f″(6) = 0'],fb:['','Die Steigung 0,625 gehört zu f′. Der Funktionswert ist t(6) = 2,5.','f′(6) = 0 hieße waagrechte Tangente. An der Wendestelle ist f″(6) = 0.','An der Wendestelle ist f″(6) = 0.','−1,25 ist der Achsenabschnitt der Tangente. W hat die y-Koordinate t(6) = 3,75 − 1,25 = 2,5.'],pkt:1,lsg:'W liegt auf der Tangente: f(6) = t(6) = 0,625 · 6 − 1,25 = 2,5\nSteigung der Tangente: f′(6) = 0,625\nWendestelle: f″(6) = 0'},
+ {text:'Aus diesen Bedingungen folgt f(x) = −[[5 | 864]] · x³ + [[5 | 48]] · x². An den Stellen 0 und ℓ verläuft die Rampe waagrecht. Berechne ℓ.',f:'12',u:'',pkt:1,lsg:'f′(x) = −[[15 | 864]] · x² + [[10 | 48]] · x = x · (−[[5 | 288]] · x + [[5 | 24]]) = 0\nx = 0 oder x = [[5 | 24]] · [[288 | 5]] = {=ERG} dm',err:[['6','Bei x = 6 ist die Wendestelle. Waagrecht heißt f′(x) = 0.']]},
+ {text:'Berechne den größten Neigungswinkel der Rampe in Grad. Runde auf zwei Nachkommastellen.',f:'atan(0.625)*180/3.14159265',u:'',dez:2,pkt:1,lsg:'Am steilsten ist die Rampe an der Wendestelle (dort ist f′ am größten): f′(6) = 0,625\ntan(φ) = 0,625, also φ ≈ {=ERG}°',err:[['atan(0.625)','Das ist der Winkel im Bogenmaß. Stell den Rechner auf Grad (DEG).'],['0.625','Das ist die größte Steigung. Der Winkel ist φ = tan⁻¹(0,625).']]}
+],hint:'Wendepunkt: f″ = 0. Im Berührpunkt stimmen Funktionswert und Steigung von f und Tangente überein.',lsg:''},
+{id:'m8-an-pk-kd-param',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 3.3',ti:'Kurvendiskussion mit Parameter (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist f(x) = −x³ + 3 · k · x² mit k > 0. Gib bei Rechnungen nur die Zahl ein.',vars:{k:{w:[1,2,0.5,3]}},teile:[
+ {typ:'luecke',text:'f hat an der Stelle 0 {{einen Tiefpunkt|einen Hochpunkt|einen Sattelpunkt}} und an der Stelle {{2 · k|k|3 · k}} einen Hochpunkt.',pkt:1,lsg:'f′(x) = −3 · x² + 6 · k · x = −3 · x · (x − 2 · k) = 0, also x = 0 oder x = 2 · k\nf″(x) = −6 · x + 6 · k\nf″(0) = 6 · k > 0: Tiefpunkt\nf″(2 · k) = −6 · k < 0: Hochpunkt'},
+ {text:'Es ist k = {k}. Berechne die y-Koordinate des Hochpunkts.',f:'4*k^3',u:'',pkt:1,lsg:'Hochpunkt bei x = 2 · {k} = {=2*k}\nf({=2*k}) = −{=2*k}³ + 3 · {k} · {=2*k}² = {=ERG}\n(allgemein: f(2 · k) = −8 · k³ + 12 · k³ = 4 · k³)',err:[['2*k','Das ist die x-Koordinate. Setz sie in f ein.']]},
+ {text:'Bestimme k so, dass die Tangente an der Wendestelle von f die Steigung 12 hat.',f:'2',u:'',pkt:1,lsg:'f″(x) = 0, also x = k (Wendestelle)\nf′(k) = −3 · k² + 6 · k · k = 3 · k² = 12\nk² = 4, also k = {=ERG} (weil k > 0)',err:[['4','3 · k² = 12 heißt k² = 4, also k = 2.'],['sqrt(12)','An der Wendestelle x = k ist f′(k) = −3 · k² + 6 · k² = 3 · k².']]}
+],hint:'Extremstellen: f′(x) = 0, die Art mit f″. Wendestellen: f″(x) = 0.',lsg:''},
+{id:'m8-an-pk-int-deuten',typ:'mc',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ1',n:2,gk:'AN 4.3',ti:'Zu- und Abfluss deuten',text:'Die Funktion w beschreibt die momentane Änderungsrate der Wassermenge in einem Becken (t in Stunden, w(t) in m³/h). Welche zwei Aussagen sind richtig?',opts:['∫₂⁵ w(t) dt ist die Änderung der Wassermenge von t = 2 bis t = 5 in m³.','Ist ∫₀⁴ w(t) dt = 0, dann ist zum Zeitpunkt 4 gleich viel Wasser im Becken wie zum Zeitpunkt 0.','∫₂⁵ w(t) dt ist die Wassermenge im Becken zum Zeitpunkt 5 in m³.','Ist w(3) < 0, dann ist das Becken zum Zeitpunkt 3 leer.','[[1 | 3]] · ∫₂⁵ w(t) dt ist die mittlere Wassermenge im Becken zwischen t = 2 und t = 5.'],fb:['','','Das Integral ist nur die Änderung. Die Menge zum Zeitpunkt 5 hängt auch davon ab, wie viel am Anfang im Becken war.','w(3) < 0 heißt nur: Zum Zeitpunkt 3 fließt mehr Wasser ab als zu.','Das ist die mittlere Änderungsrate in m³/h, nicht die mittlere Wassermenge.'],hint:'Das Integral einer Änderungsrate ist die Gesamtänderung im Intervall.',lsg:'∫₂⁵ w(t) dt = W(5) − W(2): Änderung der Wassermenge in m³\nIst ∫₀⁴ w(t) dt = 0, dann ist W(4) − W(0) = 0, also W(4) = W(0).'},
+{id:'m8-an-pk-silo',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 4.3',ti:'Silo (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Herbsttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Ein Silo wird 3 Stunden lang mit Futter befüllt. Die momentane Änderungsrate der Futtermenge wird durch f(t) = 0,002 · t³ − 0,08 · t² − 0,2 · t + 20 mit 0 ≤ t ≤ 3 beschrieben (t in Stunden ab Beginn der Befüllung, f(t) in m³/h). Zu Beginn sind 5 m³ Futter im Silo. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne die Futtermenge im Silo nach der Befüllung in m³. Runde auf zwei Nachkommastellen.',f:'5+0.002*81/4-0.08*9-0.1*9+60',u:'',dez:2,pkt:1,lsg:'∫₀³ f(t) dt = 0,0405 − 0,72 − 0,9 + 60 ≈ 58,42 m³ kommen dazu\nFuttermenge: 5 + 58,42 ≈ {=ERG} m³',err:[['0.002*81/4-0.08*9-0.1*9+60','Das ist nur das zugeführte Futter. Zu Beginn waren schon 5 m³ im Silo.'],['5+0.002*27-0.08*9-0.6+20','Das ist f(3) + 5, also eine Rate. Die zugeführte Menge ist das Integral von f.']]},
+ {text:'Berechne die mittlere Füllrate in den 3 Stunden in m³/h. Runde auf zwei Nachkommastellen.',f:'(0.002*81/4-0.08*9-0.1*9+60)/3',u:'',dez:2,tol:0.002,pkt:1,lsg:'[[1 | 3]] · ∫₀³ f(t) dt = [[58,42 | 3]] ≈ {=ERG} m³/h',err:[['(5+0.002*81/4-0.08*9-0.1*9+60)/3','Die 5 m³ waren schon vorher im Silo. Mittlere Füllrate: [[zugeführte Menge | Zeit]].'],['(20+0.002*27-0.08*9-0.6+20)/2','Der Mittelwert von f(0) und f(3) ist nicht die mittlere Füllrate. Rechne [[1 | 3]] · ∫₀³ f(t) dt.']]},
+ {typ:'mc',text:'Warum nimmt die Füllrate während der 3 Stunden ab?',opts:['Weil f′(t) < 0 für alle t im Intervall [0; 3] gilt.','Weil f(t) > 0 für alle t im Intervall [0; 3] gilt.','Weil f(3) < f(0) gilt.','Weil das Integral von f im Intervall [0; 3] positiv ist.','Weil die Futtermenge im Silo zunimmt.'],fb:['','f > 0 heißt nur: Es kommt Futter dazu.','Das zeigt nur, dass die Rate am Ende kleiner ist als am Anfang. Dazwischen könnte sie zwischendurch steigen.','Das Integral ist die zugeführte Menge. Es sagt nichts darüber, ob die Rate fällt.','Die Futtermenge nimmt zu, weil f > 0 ist. Das sagt nichts darüber, ob die Rate fällt.'],pkt:1,lsg:'f′(t) = 0,006 · t² − 0,16 · t − 0,2\nf′ fällt in [0; 3] von −0,2 auf etwa −0,63: Es gilt f′(t) < 0, also nimmt f ab.'}
+],hint:'Die zugeführte Menge ist das Integral der Änderungsrate. Dazu kommt der Anfangsbestand.',lsg:''},
+{id:'m8-an-pk-int-param',typ:'teile',m:8,th:'Analysis (AN)',stufe:'matura',format:'typ2',gk:'AN 4.2, AN 4.3',ti:'Fläche mit Parameter (Typ 2, reduzierter Kontext)',
+ text:'Gegeben ist f(x) = a · x − x² mit a > 0. Gib bei Rechnungen nur die Zahl ein.',vars:{A:{w:[36,4.5,121.5]}},teile:[
+ {typ:'mc',text:'Der Graph von f und die x-Achse schließen eine Fläche ein. Welcher Ausdruck gibt ihren Inhalt an?',opts:['[[a³ | 6]]','[[a³ | 2]]','[[a² | 6]]','[[a³ | 3]]','[[a³ | 6]] + a'],fb:['','Das ist nur ∫₀ᵃ a · x dx. Davon muss man ∫₀ᵃ x² dx = [[a³ | 3]] abziehen.','Die Stammfunktion von a · x ist [[a · x² | 2]]. Mit der Grenze a ergibt das [[a³ | 2]].','Das ist ∫₀ᵃ x² dx allein.','Die untere Grenze 0 liefert 0, nicht a.'],pkt:1,lsg:'Nullstellen: x · (a − x) = 0, also x = 0 und x = a\n∫₀ᵃ (a · x − x²) dx = [[a³ | 2]] − [[a³ | 3]] = [[a³ | 6]]'},
+ {text:'Die Fläche hat den Inhalt {A}. Berechne a.',f:'(6*A)^(1/3)',u:'',pkt:1,lsg:'[[a³ | 6]] = {A}\na³ = {=6*A}\na = ³√{=6*A} = {=ERG}',err:[['sqrt(6*A)','a³ = {=6*A}: Gesucht ist die dritte Wurzel, nicht die Quadratwurzel.'],['(2*A)^(1/3)','Die Fläche ist [[a³ | 6]], nicht [[a³ | 2]].']]},
+ {text:'Es ist a = 6. Die Gerade g(x) = 2 · x und der Graph von f schließen eine Fläche ein. Berechne ihren Inhalt. Runde auf zwei Nachkommastellen.',f:'32-64/3',u:'',dez:2,pkt:1,lsg:'Schnittstellen: 6 · x − x² = 2 · x, also x · (4 − x) = 0: x = 0 und x = 4\n∫₀⁴ (6 · x − x² − 2 · x) dx = ∫₀⁴ (4 · x − x²) dx = 32 − [[64 | 3]] ≈ {=ERG}',err:[['36','Das ist die Fläche zwischen f und der x-Achse. Gesucht ist die Fläche zwischen f und g.'],['20','Die Gerade schneidet f bei x = 4, nicht bei x = 6. Integriere f − g von 0 bis 4.']]}
+],hint:'Die Grenzen sind die Nullstellen bzw. Schnittstellen. Fläche zwischen zwei Graphen: ∫ (oberer Graph − unterer Graph) dx.',lsg:''},
+{id:'m8-ws-pk-wuerfel',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 2.2, WS 3.2',ti:'Gezinkte Würfel (Typ 2)',quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0',
+ text:'Sandra hat drei gezinkte Würfel A, B und C mit den Augenzahlen 1 bis 6. Bei ihnen treten nicht alle Augenzahlen mit derselben Wahrscheinlichkeit auf. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Mit Würfel A wurde oft gewürfelt: Augenzahl 1 k-mal, 2 l-mal, 3 m-mal, 4 10-mal, 5 14-mal, 6 25-mal. Mit welcher Formel schätzt man die Wahrscheinlichkeit p_A für eine Sechs?',opts:['p_A = [[25 | k + l + m + 49]]','p_A = [[25 | k + l + m]]','p_A = [[25 | 49]]','p_A = [[25 | 6]]','p_A = [[k + l + m + 49 | 25]]'],fb:['','Im Nenner stehen alle Würfe, auch die 10 + 14 + 25 = 49 Würfe mit 4, 5 und 6.','Es fehlen die Würfe mit 1, 2 und 3.','Der Würfel ist gezinkt: Man schätzt mit der relativen Häufigkeit, nicht mit [[1 | 6]].','Zähler und Nenner sind vertauscht: Das wäre größer als 1.'],pkt:1,lsg:'Relative Häufigkeit = [[Anzahl der Sechsen | Anzahl aller Würfe]]\nAlle Würfe: k + l + m + 10 + 14 + 25 = k + l + m + 49'},
+ {text:'Bei Würfel B ist die Wahrscheinlichkeit für eine Sechs 20 %. Berechne die Wahrscheinlichkeit, bei 5 Würfen höchstens einmal eine Sechs zu werfen. Runde auf drei Nachkommastellen.',f:'binF(5,0.2,1)',u:'',dez:3,pkt:1,lsg:'X ~ B(5; 0,2)\nP(X ≤ 1) = 0,8⁵ + 5 · 0,2 · 0,8⁴ = 0,32768 + 0,4096 ≈ {=ERG}',err:[['binP(5,0.2,1)','Das ist nur „genau einmal“. Höchstens einmal heißt 0-mal oder 1-mal.'],['1-binF(5,0.2,1)','Das ist die Wahrscheinlichkeit für mindestens zwei Sechsen.'],['0.8^5','Das ist nur „keine Sechs“. Dazu kommt „genau eine Sechs“.']]},
+ {typ:'mc',text:'Würfel C wird 10-mal geworfen, die Wahrscheinlichkeit für eine Sechs ist p > 0. E₁: „Nur beim ersten und beim zweiten Wurf fällt eine Sechs.“ E₂: „Bei genau 2 der 10 Würfe fällt eine Sechs.“ Welche Aussage ist richtig?',opts:['P(E₂) = 45 · P(E₁), denn die zwei Sechsen können auf (10 über 2) = 45 Arten verteilt sein.','P(E₁) = P(E₂), denn in beiden Fällen fallen genau zwei Sechsen.','P(E₂) = 2 · P(E₁), denn es fallen zwei Sechsen.','P(E₁) > P(E₂), denn E₁ legt die Würfe genau fest.','P(E₂) = 10 · P(E₁), denn es gibt 10 Würfe.'],fb:['','E₁ ist nur eine der möglichen Anordnungen der zwei Sechsen.','Die Anzahl der Anordnungen ist (10 über 2) = 45, nicht 2.','Umgekehrt: E₁ ist ein Teil von E₂, also ist P(E₁) ≤ P(E₂).','Die zwei Sechsen können auf (10 über 2) = 45 Arten verteilt sein.'],pkt:1,lsg:'P(E₁) = p² · (1 − p)⁸\nP(E₂) = (10 über 2) · p² · (1 − p)⁸ = 45 · P(E₁)'}
+],hint:'Schätzwert: relative Häufigkeit. Höchstens einmal: P(X = 0) + P(X = 1).',lsg:''},
+{id:'m8-ws-pk-mindestens',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.2',ti:'Mindestens eine Sechs (Typ 2, reduzierter Kontext)',
+ text:'Ein fairer Würfel wird n-mal geworfen. X ist die Anzahl der Sechsen. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',vars:{q:{w:[90,95,99]}},teile:[
+ {typ:'mc',text:'Welcher Ausdruck gibt P(X ≥ 1) an?',opts:['1 − ([[5 | 6]])ⁿ','([[1 | 6]])ⁿ','1 − ([[1 | 6]])ⁿ','n · [[1 | 6]]','([[5 | 6]])ⁿ'],fb:['','Das ist die Wahrscheinlichkeit, dass jeder Wurf eine Sechs ist.','Das Gegenereignis von „mindestens eine Sechs“ ist „keine Sechs“: ([[5 | 6]])ⁿ.','Das ist der Erwartungswert E(X), keine Wahrscheinlichkeit (für n = 7 wäre das größer als 1).','Das ist P(X = 0), die Wahrscheinlichkeit für keine Sechs.'],pkt:1,lsg:'Gegenereignis: keine Sechs, P(X = 0) = ([[5 | 6]])ⁿ\nP(X ≥ 1) = 1 − ([[5 | 6]])ⁿ'},
+ {text:'Wie oft muss man mindestens würfeln, damit mit einer Wahrscheinlichkeit von mindestens {q} % mindestens eine Sechs fällt?',f:'ceil(ln(1-q/100)/ln(5/6))',u:'',tol:0.005,pkt:1,lsg:'1 − ([[5 | 6]])ⁿ ≥ {=q/100}\n([[5 | 6]])ⁿ ≤ {=1-q/100}\nn ≥ [[ln({=1-q/100}) | ln 5 − ln 6]] ≈ {=ln(1-q/100)/ln(5/6)} (Division durch eine negative Zahl: Das Zeichen dreht sich)\nAufrunden: n = {=ERG}',err:[['ln(1-q/100)/ln(5/6)','n muss eine ganze Zahl sein: aufrunden.'],['floor(ln(1-q/100)/ln(5/6))','Abrunden reicht nicht: Dann ist die Wahrscheinlichkeit noch kleiner als {q} %.']]},
+ {typ:'mc',n:2,text:'Es wird 60-mal gewürfelt. Welche zwei Aussagen sind richtig?',opts:['E(X) = 10','σ(X) = √([[25 | 3]]) ≈ 2,89','σ(X) = [[25 | 3]]','P(X = 10) = 0,5','P(X ≤ 10) = 0,5'],fb:['','','60 · [[1 | 6]] · [[5 | 6]] = [[25 | 3]] ist die Varianz. σ ist die Wurzel daraus.','Der Erwartungswert ist nicht mit Wahrscheinlichkeit 0,5 der Wert von X: P(X = 10) ≈ 0,137.','Die Binomialverteilung ist hier nicht symmetrisch: P(X ≤ 10) ≈ 0,58.'],pkt:1,lsg:'E(X) = n · p = 60 · [[1 | 6]] = 10\nσ(X) = √(n · p · (1 − p)) = √(60 · [[1 | 6]] · [[5 | 6]]) = √([[25 | 3]]) ≈ 2,89'}
+],hint:'„Mindestens eine Sechs“ rechnet man über das Gegenereignis „keine Sechs“.',lsg:''},
+{id:'m8-ws-pk-broetchen',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.4, WS 3.5',ti:'Brötchen (Typ 2)',
+ text:'Eine Bäckerei stellt Brötchen her. Die Masse X eines Brötchens ist normalverteilt mit μ = 60 g und σ = 2,5 g. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne die Wahrscheinlichkeit, dass ein Brötchen weniger als 56 g wiegt. Runde auf drei Nachkommastellen.',f:'normF(60,2.5,56)',u:'',dez:3,pkt:1,lsg:'P(X < 56) ≈ {=ERG}\n(56 g liegt 1,6 · σ unter μ.)',err:[['1-normF(60,2.5,56)','Das ist P(X > 56).']]},
+ {text:'Berechne die Masse, die von 90 % der Brötchen überschritten wird. Runde auf zwei Nachkommastellen.',f:'normQ(60,2.5,0.1)',u:'',dez:2,tol:0.001,pkt:1,lsg:'P(X > m) = 0,9 heißt P(X ≤ m) = 0,1\nm ≈ 60 − 1,2816 · 2,5 ≈ {=ERG} g',err:[['normQ(60,2.5,0.9)','Das ist die Masse, die 90 % der Brötchen unterschreiten. Überschritten von 90 % heißt P(X ≤ m) = 0,1.']]},
+ {text:'Höchstens 1 % der Brötchen sollen weniger als 56 g wiegen. μ bleibt 60 g. Berechne, wie groß σ dafür höchstens sein darf. Runde auf zwei Nachkommastellen.',f:'4/(-normQ(0,1,0.01))',u:'',dez:2,tol:0.002,pkt:1,lsg:'56 soll das 1-%-Quantil sein: P(X < 56) = 0,01\n56 = 60 − 2,3263 · σ\nσ = [[4 | 2,3263]] ≈ {=ERG} g',err:[['4/2.5758','2,576 gehört zu 99 % in der Mitte (μ ± 2,576 · σ). Hier geht es nur um die linke Seite: z ≈ −2,326.']]},
+ {typ:'mc',text:'Wie ändert sich der Graph der Dichtefunktion, wenn σ kleiner wird und μ gleich bleibt?',opts:['Er wird schmäler und höher.','Er wird breiter und niedriger.','Er wird nach links verschoben.','Er wird schmäler, bleibt aber gleich hoch.','Er bleibt gleich, nur die Wahrscheinlichkeiten ändern sich.'],fb:['','So ändert er sich, wenn σ größer wird.','Die Lage hängt von μ ab, und μ bleibt gleich.','Die Fläche unter dem Graphen bleibt 1: Wird er schmäler, muss er höher werden.','Die Dichtefunktion hängt von σ ab.'],pkt:1,lsg:'Kleineres σ: Die Werte streuen weniger um μ. Der Graph wird schmäler und, weil die Fläche 1 bleibt, höher.'}
+],hint:'Quantil: P(X ≤ m) = Anteil links von m. „Überschreiten“ meint die rechte Seite.',lsg:''},
+{id:'m8-ws-pk-nv-param',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.4, WS 3.5',ti:'Normalverteilung mit Parametern (Typ 2, reduzierter Kontext)',
+ text:'X ist normalverteilt mit dem Erwartungswert μ und der Standardabweichung σ. Für eine Zahl a > 0 gilt P(X ≤ μ + a) = 0,8. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',vars:{s:{w:[5,10,2,15]}},teile:[
+ {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['P(X ≥ μ − a) = 0,8','P(μ − a ≤ X ≤ μ + a) = 0,6','P(X ≤ μ − a) = 0,8','P(μ ≤ X ≤ μ + a) = 0,8','P(X ≥ μ + a) = 0,8'],fb:['','','Links von μ − a liegen nur 20 %: P(X ≤ μ − a) = 0,2.','Links von μ liegen schon 50 %: P(μ ≤ X ≤ μ + a) = 0,8 − 0,5 = 0,3.','Rechts von μ + a liegen 1 − 0,8 = 0,2.'],pkt:1,lsg:'Rechts von μ + a liegen 0,2. Wegen der Symmetrie liegen auch links von μ − a 0,2.\nP(X ≥ μ − a) = 1 − 0,2 = 0,8\nP(μ − a ≤ X ≤ μ + a) = 1 − 0,2 − 0,2 = 0,6'},
+ {text:'Es ist σ = {s}. Berechne a. Runde auf zwei Nachkommastellen.',f:'normQ(0,s,0.8)',u:'',dez:2,tol:0.002,pkt:1,lsg:'P(X ≤ μ + a) = 0,8: μ + a ist das 80-%-Quantil\na ≈ 0,8416 · σ = 0,8416 · {s} ≈ {=ERG}',err:[['s','a ist nicht σ: P(X ≤ μ + σ) ≈ 0,84, nicht 0,8.'],['normQ(0,s,0.9)','Das wäre richtig, wenn zwischen μ − a und μ + a 80 % lägen. Hier liegen 80 % links von μ + a.']]},
+ {typ:'luecke',text:'Wird σ größer und bleiben μ und a gleich, dann wird P(X ≤ μ + a) {{kleiner|größer|nicht verändert}}, und der Hochpunkt des Graphen der Dichtefunktion liegt {{tiefer|höher|gleich hoch}}.',pkt:1,lsg:'Bei größerem σ liegt μ + a weniger als 0,8416 · σ über μ: Die Fläche links davon wird kleiner (Richtung 0,5).\nDer Graph wird breiter, die Fläche bleibt 1: Der Hochpunkt liegt tiefer.'}
+],hint:'Die Glockenkurve ist symmetrisch um μ. Die Fläche rechts von μ + a ist gleich groß wie die Fläche links von μ − a.',lsg:''}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -1443,7 +1620,8 @@ const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
   /* patch38: negative Zahlen mit echtem Minuszeichen (−) */
-  return String(str||'').replace(/\{=([^}]+)\}/g,(m,e)=>{try{return fmt(ev(e,sc)).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
+  /* patch81: {=Ausdruck;N} = mit N Nachkommastellen; {=ERG} folgt dem Feld dez der Aufgabe (sc._dez) */
+  return String(str||'').replace(/\{=([^};]+)(?:;(\d))?\}/g,(m,e,d)=>{try{const v=ev(e,sc);if(d==null&&e.trim()==='ERG'&&sc._dez!=null)d=sc._dez;return fmtN(v,d).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
 function check(t,I,input,tol){
@@ -1574,7 +1752,7 @@ function renderTeacher(){
 function stats(p){const sub=realAbg().filter(a=>a.pakete?.[p.id]);return{started:sub.length,done:sub.filter(a=>a.pakete[p.id].abgegeben).length}}
 function paketList(){if(st.wahl?.was==='pk')return wahlHTML('pk');
   if(!st.pakete.length)return`<div class="empty"><p>Noch keine Aufgabenpakete.</p><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>`;
-  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>
+  return`<div class="row" style="margin-bottom:14px"><h2 style="margin:0">Aufgabenpakete</h2><span class="sp"></span><button class="pri" data-act="wahl" data-v="pk">+ Aufgabenpaket</button></div>${pkVorlagenUpdHTML()}
   <div class="grid">${st.pakete.map(p=>{const k=klasseById(p.klasse);const s=stats(p);const late=p.frist&&p.frist<today();return`<div class="card${p.versteckt?' aus':''}">
    <div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span>${ausChip(p)}<span>${p.frist?(late?'Frist vorbei: ':'Frist: ')+dateDe(p.frist):'ohne Frist'}</span></div>
    <h3 style="margin-top:10px">${esc(p.titel)}</h3>
@@ -1651,7 +1829,7 @@ function lsgIn0(t,I){
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tplL(t.lsg||'',I.vals,{}))}`;
-  return`<b>Lösungsweg</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span>`;
+  return`<b>Lösungsweg</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})}<br><span class="mut small">Ergebnis: ${fmtE(t,I.ERG)} ${esc(prettyU(t._disp))}</span>`;
 }
 function preview(t){
   let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
@@ -1817,6 +1995,8 @@ const H={
   wahl:v=>{st.wahl={was:v,von:st.ltab};st.ltab=v==='pf'?'pfade':'pakete';st.editPf=null;st.editP=null;st.delAsk=null;render();window.scrollTo({top:0})},
   wahlZu:()=>{const z=st.wahl?.von;st.wahl=null;if(z)st.ltab=z;render()},
   ltab:v=>{st.ltab=v;st.wahl=null;st.delAsk=null;if(v==='test')syncTest();render()},
+  pkVorlageUpd:async v=>{const p=st.pakete.find(x=>x.id===v);const t=p&&PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!t)return;const o={...p,titel:t.titel,aufgaben:[...t.aufgaben],vorlageV:t.v||1};try{await dset('pakete/'+o.id,o);Object.assign(p,o);toast('Aufgabenpaket aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlageUpdAlle:async()=>{const us=pkVorlagenNeu();let n=0;try{for(const {p,t} of us){const o={...p,titel:t.titel,aufgaben:[...t.aufgaben],vorlageV:t.v||1};await dset('pakete/'+o.id,o);Object.assign(p,o);n++}toast(n+' Aufgabenpakete aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pkVorlage:async v=>{if(await zurHol('pk',v)){render();return}const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.push(o);lzOrdne();toast('Paket übernommen. Eine Abgabefrist kannst du unter „Bearbeiten“ setzen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pkVorlageAlle:async()=>{for(const t of pkVorlagen())await zurHol('pk',t.id,1);const vs=pkVorlagen();if(!vs.length){toast('Alle Pakete sind wieder im Kurs.');render();return}const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.push(...neu);lzOrdne();toast(neu.length+' Pakete übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newP:()=>{st.wahl=null;st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
@@ -1824,7 +2004,7 @@ const H={
   cancelP:()=>{st.editP=null;render()},
   pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
-  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage,vorlageV:p.vorlageV||1}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
   ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   zurPf:v=>zurLeg('pf',v),zurP:v=>zurLeg('pk',v),
@@ -5447,194 +5627,237 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-zahlen",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Zahlen, Terme und Formeln",
-  "beschr": "Passt zum Lernpfad „Zahlen, Terme und Formeln“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Zahlen, Terme und Formeln“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-pot-regeln",
    "m8-ag-hue-rational",
    "m8-ag-hue-formel",
    "m8-ag-hue-term-kosten",
    "m8-ag-hue-umformung",
-   "m8-ag-komplex",
-   "m-pot-regeln"
+   "m8-ag-pk-batterien",
+   "m8-ag-pk-kegel"
   ]
  },
  {
   "id": "pk-m8-gleichungen",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Lineare Gleichungen und Ungleichungen",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungen und Ungleichungen“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen und Ungleichungen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-g-schritt",
+   "m8-ag-hue-gl-kontext",
    "m8-ag-hue-intervall",
    "m8-ag-hue-faelle-zuord",
-   "m8-ag-hue-gl-kontext",
-   "m-g-linear",
-   "m-g-schritt"
+   "m8-ag-pk-pizza",
+   "m8-ag-pk-ungl-param"
   ]
  },
  {
   "id": "pk-m8-funktionen",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Funktionen und lineare Funktionen",
-  "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-lf-graph",
+   "m8-fa-hue-kerze",
    "m8-fa-hue-kd-zuord",
    "m8-fa-hue-mehrere",
-   "m8-fa-hue-kerze",
-   "m-lf-graph",
-   "m-lf-k"
+   "m8-fa-pk-temperatur",
+   "m8-fa-pk-lin-param"
   ]
  },
  {
   "id": "pk-m8-lgs",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Lineare Gleichungssysteme",
-  "beschr": "Passt zum Lernpfad „Lineare Gleichungssysteme“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungssysteme“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ag-hue-lgs-kontext",
+   "m8-fa-hue-schnitt-rechnen",
    "m8-ag-hue-lgs-geo",
    "m8-ag-hue-lgs-zuord",
-   "m8-fa-hue-schnitt-rechnen"
+   "m8-ag-pk-weinhandel",
+   "m8-ag-pk-lgs-param"
   ]
  },
  {
   "id": "pk-m8-quadratisch",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Quadratische Gleichungen und Funktionen",
-  "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-qg-diskr",
    "m8-ag-hue-qg-text",
    "m8-ag-hue-qg-vieta",
-   "m-qg-loesen",
-   "m-qg-diskr",
-   "m-qf-luecke"
+   "m8-fa-pk-steinwurf",
+   "m8-ag-pk-qg-param"
   ]
  },
  {
   "id": "pk-m8-polynome",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Potenz- und Polynomfunktionen",
-  "beschr": "Passt zum Lernpfad „Potenz- und Polynomfunktionen“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Potenz- und Polynomfunktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-ip-graph",
    "m8-fa-hue-poly-graph",
    "m8-fa-hue-wuerfel",
    "m8-fa-hue-poly-nullst",
-   "m-ip-arbeiter",
-   "m-ip-graph"
+   "m8-fa-pk-schaukelstuhl",
+   "m8-fa-pk-poly-param"
   ]
  },
  {
   "id": "pk-m8-exponential",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Exponentialfunktionen, Wachstum und Zerfall",
-  "beschr": "Passt zum Lernpfad „Exponentialfunktionen, Wachstum und Zerfall“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen, Wachstum und Zerfall“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-exp-graph",
    "m8-fa-hue-exp-bakterien",
    "m8-fa-hue-exp-relativ",
    "m8-fa-hue-exp-t2",
-   "m-exp-zins",
-   "m-exp-graph"
+   "m8-fa-pk-vitamin",
+   "m8-fa-pk-exp-param"
   ]
  },
  {
   "id": "pk-m8-vektoren",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Vektoren und Geraden",
-  "beschr": "Passt zum Lernpfad „Vektoren und Geraden“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Vektoren und Geraden“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m8-ag-hue-vek-zuord",
-   "m8-ag-hue-vek-laenge",
-   "m8-ag-hue-ger-normalform",
-   "m-vek-betrag",
    "m-ger-param",
-   "m-3d-windschief"
+   "m8-ag-hue-vek-laenge",
+   "m8-ag-hue-vek-zuord",
+   "m8-ag-hue-ger-normalform",
+   "m8-ag-pk-pyramide",
+   "m8-ag-pk-ger-param"
   ]
  },
  {
   "id": "pk-m8-trigonometrie",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Trigonometrie und Sinusfunktion",
-  "beschr": "Passt zum Lernpfad „Trigonometrie und Sinusfunktion“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Trigonometrie und Sinusfunktion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m8-fa-hue-sin-ableitung",
-   "m8-fa-hue-sin-periode",
-   "m8-ag-hue-trig-baum",
-   "m-trig-sin",
    "m-trig-tan",
-   "m-wf-werte"
+   "m8-ag-hue-trig-baum",
+   "m8-fa-hue-sin-ableitung",
+   "m8-ag-pk-ek-param",
+   "m8-ag-pk-warte",
+   "m8-fa-pk-sin-param"
   ]
  },
  {
   "id": "pk-m8-ableitung",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Änderungsraten und Ableitung",
-  "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m6-ae-2aus5",
    "m6-d-potenz",
+   "m6-ae-2aus5",
    "m6-ar-st-2aus5",
-   "m6-d-zuord",
    "m6-w-deuten",
-   "m6-ae-bevoelkerung"
+   "m6-ae-bevoelkerung",
+   "m8-an-pk-autofahrt",
+   "m8-an-pk-dq-param"
   ]
  },
  {
   "id": "pk-m8-kurvendiskussion",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Kurvendiskussion",
-  "beschr": "Passt zum Lernpfad „Kurvendiskussion“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Kurvendiskussion“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
+   "m-d-graph-achsen",
    "m8-an-hue-wende",
    "m8-an-hue-fstrich-tab",
-   "m-d-graph-achsen",
-   "m6-d-tangente",
-   "m6-w-gewinnmax",
-   "m6-t2-rad"
+   "m6-t2-rad",
+   "m8-an-pk-skatepark",
+   "m8-an-pk-kd-param"
   ]
  },
  {
   "id": "pk-m8-integral",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Integral",
-  "beschr": "Passt zum Lernpfad „Integral“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Integral“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-an-hue-int-berechnen",
-   "m8-an-hue-int-zwei",
    "m8-an-hue-int-weg",
    "m8-an-hue-stamm-zuord",
-   "m8-an-hue-int-t2"
+   "m8-an-pk-int-deuten",
+   "m8-an-hue-int-t2",
+   "m8-an-pk-silo",
+   "m8-an-pk-int-param"
   ]
  },
  {
   "id": "pk-m8-statistik",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m8-ws-hue-boxplot-luecke",
-   "m8-ws-hue-laplace",
    "m8-ws-baum",
-   "m6-v-erwartung",
+   "m8-ws-hue-laplace",
+   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
-   "m6-t2-raten"
+   "m6-t2-raten",
+   "m8-ws-pk-wuerfel",
+   "m8-ws-pk-mindestens"
   ]
  },
  {
   "id": "pk-m8-normalverteilung",
   "m": 8,
+  "v": 2,
+  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Normalverteilung",
-  "beschr": "Passt zum Lernpfad „Normalverteilung“, im Maturaformat.",
+  "beschr": "Passt zum Lernpfad „Normalverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
-   "m8-ws-hue-nv-quantil",
+   "m-nv-sigma",
    "m8-ws-hue-nv-intervall",
    "m8-ws-hue-nv-graph",
    "m8-ws-hue-nv-luecke",
    "m8-ws-hue-nv-t2",
-   "m-nv-sigma"
+   "m8-ws-pk-broetchen",
+   "m8-ws-pk-nv-param"
   ]
  }
 ];
 const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
-const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
+const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,vorlageV:t.v||1,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
+/* patch80 (23.12.2026): Fertige Aufgabenpakete haben wie Lernpfade eine Fassung v. Ist die Vorlage neuer als die Kopie im Kurs, erscheint „Neue Fassung verfügbar“. */
+const pkVorlagenNeu=()=>{const k=defKl();return st.pakete.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PK_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
+function pkVorlagenUpdHTML(){const us=pkVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Neue Fassung verfügbar</h3>${us.length>1?'<button data-act="pkVorlageUpdAlle">Alle aktualisieren</button>':''}</div>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pkVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt die Aufgaben der neuen Fassung. Frist, Toleranz und Versuche bleiben, eigene Änderungen an der Aufgabenliste gehen verloren. Bisherige Antworten bleiben gespeichert.</p></div>`:''}
 const istZur=(was,vid,k)=>(was==='pf'?st.pfZ:st.pkZ||[])?.some(z=>z.vorlage===vid&&(!k||z.klasse===k.id));
 const zurMark=was=>` <span class="lzzur" title="Du hast ${was==='pf'?'diesen Lernpfad':'dieses Aufgabenpaket'} zurückgelegt. Zurückholen bringt ${was==='pf'?'ihn':'es'} mit allen Fortschritten wieder in den Kurs.">zurückgelegt</span>`;
 function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Aufgabenpakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>{const zr=istZur('pk',v.id,k);return`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b>${zr?zurMark('pk'):''}<br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">${zr?'Zurückholen':'Übernehmen'}</button></div>`}).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind gleich für Studierende sichtbar und haben noch keine Abgabefrist. Die Frist setzt du unter „Bearbeiten“. Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.</p></div>`}
@@ -6449,14 +6672,14 @@ function testEditor(){queueMicrotask(teVorPos);
   ${tt.length?(teV()==='kompakt'?kompaktBlatt(x):testPaper(x,g,teV()==='lsg')):'<div class="empty">Hier erscheint die Vorschau der Schularbeit.</div>'}</div></div>`;
 }
 /* patch69: kompaktes Lösungsblatt: je Aufgabe (Teil) eine Zeile, je Gruppe eine Spalte, Ergebnis fett, wichtige Zwischenergebnisse klein */
-const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
+const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
 function kSol(t,I){
   if(isOffen(t))return{e:'Erwartungshorizont',z:tplRaw(t.lsg||'',I.vals,{}).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
   if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join(' · '),z:[]}}
   if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+' = ':'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
   if(t.typ==='mc'){const s=t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / ');return{e:mcSol(t,I)+(s.length<=40?' '+s:''),z:kZw(t,I)}}
   if(t.typ==='zuord'||t.typ==='einordnen'||t.typ==='klick')return{e:docxSol(t,I)[0],z:kZw(t,I)};
-  return{e:`${fmt(I.ERG)} ${prettyU(t._disp)}`.trim(),z:kZw(t,I)};
+  return{e:`${fmtE(t,I.ERG)} ${prettyU(t._disp)}`.trim(),z:kZw(t,I)};
 }
 function kRows(x){const G=GR.slice(0,x.gruppen).split('');const R=[];testTasks(x).forEach((a,i)=>{const Is=G.map(g=>testInst(x,g,a.t));
   if(a.t.typ==='teile')a.t.teile.forEach((tp,j)=>R.push({nr:(i+1)+L8[j],p:tp.pkt||'',c:Is.map(I=>kSol(tp,I.parts[j]))}));
@@ -6520,7 +6743,7 @@ function paperL0(t,I){
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
-  return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}`;
+  return`<b>Lösung: ${fmtE(t,I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})}`;
 }
 function docxQ(t,I,img,ind){let x='';if(PLATZ&&t&&platzArt(t)==='sonst')for(let k=0;k<plN('sonst',ind);k++)x+=wp('',{line:1,after:240,...(ind?{ind}:{})});return docxQ0(t,I,img,ind)+x+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
 function docxQ0(t,I,img,ind){
@@ -6546,7 +6769,7 @@ function docxSol(t,I){
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];
-  return[`${fmt(I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG})];
+  return[`${fmtE(t,I.ERG)} ${prettyU(t._disp)}`,tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez})];
 }
 function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teTitel').value;const nk=$('#teKlasse').value;if(klasseById(nk)?.modul!==klasseById(x.klasse)?.modul)x.aufg=[];x.klasse=nk;x.datum=$('#teDatum').value;x.dauer=+$('#teDauer').value||50;x.gruppen=+$('#teGruppen').value;x.aufg.forEach((a,i)=>{const e=$('#te-pk-'+i);if(e)a.pkt=+String(e.value).replace(',','.')||0});x.noten=NOTEN.map((_,i)=>+$('#te-no-'+i).value||0);if($('#teN'))st.testN=+$('#teN').value;if($('#tePlatz'))x.platz=$('#tePlatz').value}
 const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||t.typ==='einordnen'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
@@ -6766,6 +6989,8 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns">${pr?`<button class="sm" data-act="${pr}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">▶ Präsentieren</button>`:''}${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${kind&&aus?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="Wieder für Studierende sichtbar machen">Einblenden</button>`:''}<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu"><button data-act="${act}" data-v="${esc(v)}">Bearbeiten</button>${kind&&!aus?`<button data-act="aus${kind}" data-v="${esc(v)}" title="Vor Studierenden verbergen">Ausblenden</button>`:''}${zur?zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Aufgabenpaketen')+'<'):''}</div></details></span></li>`;
   /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
   const neu=pfVorlagenNeu();
+  /* Neue Fassungen fertiger Aufgabenpakete (patch80, 23.12.) */
+  const neuPk=typeof pkVorlagenNeu==='function'?pkVorlagenNeu():[];
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
      Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
   return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
@@ -6775,7 +7000,7 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   </div>
   <div class="lzgrid">
    <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
   </div>`}
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
