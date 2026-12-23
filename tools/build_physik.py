@@ -61,8 +61,7 @@ h2.lzh{font-size:17px;margin:0 0 10px}
 .lzqa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .lzqa button,.lzqa a.btn{min-height:40px;padding:7px 14px;font-size:15px;font-weight:600}
 .lzqa .sp{flex:1}
-.lzvorl,.lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
-.lzvorl{background:#eaf0fb;border:1px solid #b3c3e6}
+.lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
 .lzneu{background:#fff6dd;border:1px solid #e2c77e}
 .lzgrid{display:grid;gap:14px;align-items:start}
 @media(min-width:1000px){.lzgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.lzgrid .lzbtns{flex-wrap:nowrap;flex-shrink:0}.lzgrid .lzlist li>span:first-child{min-width:0}}
@@ -185,8 +184,7 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
   const li=(t,s,act,v,test,was,aus,kind,pr,pre)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
-  /* Fertige Vorlagen auffällig (Johannes 23.12., 17:05: „das ist unscheinbar“); „+ Lernpfad“ und dieser Knopf öffnen die Auswahl (H.wahl) */
-  const vorl=(vs,was,w)=>vs.length?`<div class="lzvorl"><span style="flex:1"><b>${vs.length} ${vs.length===1?was[0]:was[1]}</b> für diesen Kurs${vs.length<=3?': '+vs.map(v=>esc(v.titel)).join(', '):', mit einem Klick übernommen'}</span><button class="pri sm" data-act="wahl" data-v="${w}">Fertige ansehen</button></div>`:'';
+  /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
   const neu=pfVorlagenNeu();
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
      Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
@@ -198,8 +196,8 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <span class="sp"></span><a class="small" href="./#kurs=${esc(k.id)}">${n} ${n===1?'Person':'Personen'} im Kurs · Verwalten →</a>
   </div>
   <div class="lzgrid">
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1,pfNrB(pf))).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}${vorl(pfVorlagen(),['fertiger Lernpfad','fertige Lernpfade'],'pf')}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${vorl(pkVorlagen(),['fertiges Übungspaket','fertige Übungspakete'],'pk')}</div>
+   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1,pfNrB(pf))).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
   </div>`}
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oPkV:()=>{st.ltab='pakete';st.editP=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
