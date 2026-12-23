@@ -315,10 +315,11 @@ T('Das Wichtigste auf einen Blick', """> Funktion: jedem x genau ein y (senkrech
 **Matura-Tipp:** Bei „Deute k im Kontext“ immer mit Einheit antworten: „Pro Kilometer wird die Fahrt um 2 € teurer.“""")
 
 A(TK, ['m8-fa-kontext-holz'])
-A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop'])
+A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-punkte', 'm8-fa-lin-param-zuord'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.',
-     ['m8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-hue-kerze', 'm-lf-graph', 'm-lf-k'])
+     ['m8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-hue-kerze', 'm-lf-graph', 'm-lf-k'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 4 Lineare Gleichungssysteme
 T('Gleichungssysteme lösen', """Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**
@@ -551,11 +552,11 @@ T('Das Wichtigste auf einen Blick', """> Produkt-Null-Satz: x · (x − 4) = 0 �
 **Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen.""", [g_par])
 
 A(TK, ['m8-fa-kontext-blobbing'])
-A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke'])
+A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke', 'm8-fa-qf-zuord-m', 'm8-ag-qg-vieta-param'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.',
-     ['m8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'], v=5,
-     neu='Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
+     ['m8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'], v=6,
+     neu='Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
 
 # ---------------------------------------------------------------- 6 Potenz- und Polynomfunktionen
 g_pot = {'x': 'x', 'y': 'f(x)', 'xmin': -2, 'xmax': 3, 'ymin': -3, 'ymax': 5, 'xstep': 1, 'ystep': 1,
@@ -622,10 +623,11 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 **Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.""", [g_pot])
 
 A(TK, ['m8-fa-kontext-bus'])
-A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5'])
+A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5', 'm8-fa-pot-zuord-m'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
-     ['m8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm-ip-arbeiter', 'm-ip-graph'])
+     ['m8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm-ip-arbeiter', 'm-ip-graph'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Exponentialfunktionen
 g_linexp = {'x': 't in Jahren', 'y': 'Guthaben in €', 'xmin': 0, 'xmax': 15, 'ymin': 0, 'ymax': 4500, 'xstep': 1, 'ystep': 500,
@@ -694,10 +696,11 @@ T('Das Wichtigste auf einen Blick', """> f(t) = a · bᵗ: a = Startwert, b = Fa
 **Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear.""")
 
 A(TK, ['m8-fa-kontext-iod'])
-A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung'])
+A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung', 'm8-fa-exp-zwei-jahre', 'm8-fa-exp-param-t'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
-     ['m8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm-exp-zins', 'm-exp-graph'])
+     ['m8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm-exp-zins', 'm-exp-graph'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
 g_vadd = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 7.02, 'ymin': -0.5, 'ymax': 3.5, 'xstep': 1, 'ystep': 1, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7], 'yticks': [0, 1, 2, 3],
@@ -979,10 +982,11 @@ T('Das Wichtigste auf einen Blick', """> | | > 0 | = 0 mit Vorzeichenwechsel | <
 **Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut.""")
 
 A(TK, ['m8-an-kontext-rutsche'])
-A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph'])
+A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph', 'm8-an-param-extrem'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
-     ['m8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm-d-graph', 'm6-d-tangente', 'm6-w-gewinnmax', 'm6-t2-rad'])
+     ['m8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm-d-graph', 'm6-d-tangente', 'm6-w-gewinnmax', 'm6-t2-rad'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Integral
 g_vt = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2,
@@ -1062,10 +1066,11 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 **Matura-Tipp:** Einheiten helfen beim Deuten: Liter pro Minute mal Minuten ergibt Liter. Das Integral der Rate ist also eine Menge.""", [g_riemann])
 
 A(TK, ['m8-an-kontext-gondel'])
-A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten'])
+A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-int-param'])
 PFAD('integral', 'Integral',
      'Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.',
-     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-zwei', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-hue-int-t2'])
+     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-zwei', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-hue-int-t2'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 13 Statistik, Wahrscheinlichkeit, Binomialverteilung
 g_box = {'x': 'Lernzeit in Stunden pro Woche', 'y': '', 'xmin': 0, 'xmax': 12, 'ymin': 0, 'ymax': 2, 'xstep': 1, 'ystep': 2,
@@ -1127,10 +1132,11 @@ T('Das Wichtigste auf einen Blick', """> Mittel reagiert auf Ausreißer, der Med
 **Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?""")
 
 A(TK, ['m8-ws-kontext-heuschnupfen'])
-A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw'])
+A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw', 'm8-ws-binom-param'])
 PFAD('statistik', 'Statistik, Wahrscheinlichkeit und Binomialverteilung',
      'Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
-     ['m8-ws-hue-boxplot-luecke', 'm8-ws-hue-laplace', 'm8-ws-baum', 'm6-v-erwartung', 'm6-b-hoechstens', 'm6-t2-raten'])
+     ['m8-ws-hue-boxplot-luecke', 'm8-ws-hue-laplace', 'm8-ws-baum', 'm6-v-erwartung', 'm6-b-hoechstens', 'm6-t2-raten'], v=4,
+     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 g_nv = {'x': 'Füllmenge in g', 'y': 'Dichte', 'xmin': 486, 'xmax': 514, 'ymin': 0, 'ymax': 0.11, 'xstep': 4, 'ystep': 0.02,
