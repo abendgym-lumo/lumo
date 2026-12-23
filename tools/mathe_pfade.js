@@ -3,8 +3,8 @@
  {
   "id": "v-m6-aenderungsraten",
   "m": 6,
-  "v": 7,
-  "neu": "Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
+  "v": 8,
+  "neu": "Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.",
   "titel": "Änderungsraten",
   "beschr": "Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.",
   "schritte": [
@@ -188,7 +188,7 @@
    {
     "typ": "text",
     "titel": "Vom Mittelwert zum Augenblick: der Grenzwert",
-    "text": "In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | 8 | 7 | 6,1 | 6,01 | 6,001 |\n\nGenau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.\n\n[[Grafik 1]]\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\n\n[[Klick]]\n\nDann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):\n\nv(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Und am Graphen?**\n\n[[Klick]]\n\nRückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.\n\n**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.\n\n> **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:\n> f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).\n\nIn der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:\nf′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\nManche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.\n\n**Was bedeutet f′(a) im Kontext?**\n\n[[Klick]]\n\nBeim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.\n\n**Geht das auch schneller?**\n\n[[Klick]]\n\nJedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].",
+    "text": "In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.\n\n| Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |\n| mittlere Geschwindigkeit in m/s | 8 | 7 | 6,1 | 6,01 | 6,001 |\n\nGenau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.\n\n**Frage: Warum setzt man nicht einfach b = 3 ein?**\n\n[[Klick]]\n\nDann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):\n\nv(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s\n\nGelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.\n\n**Und am Graphen?**\n\n[[Klick]]\n\nRückt B immer näher an A heran, dreht sich die Sekante. Solange B ≠ A ist, bleibt sie eine Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.\n\n[[Grafik 1]]\n\n**Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.\n\n> **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:\n> f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]\n> Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).\n\nIn der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:\nf′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]\nManche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.\n\n**Was bedeutet f′(a) im Kontext?**\n\n[[Klick]]\n\nBeim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.\n\n**Geht das auch schneller?**\n\n[[Klick]]\n\nJedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].",
     "graphs": [
      {
       "x": "t in s",
@@ -197,50 +197,30 @@
       "xmax": 6,
       "xstep": 1,
       "ymin": 0,
-      "ymax": 30,
-      "ystep": 5,
+      "ymax": 36,
+      "ystep": 4,
       "kurven": [
        {
         "name": "s",
-        "f": "x^2",
-        "von": 0,
-        "bis": 5.4
-       },
-       {
-        "f": "8*x-15",
-        "von": 2,
-        "bis": 5.5
-       },
-       {
-        "f": "7*x-12",
-        "von": 2,
-        "bis": 5.7
-       },
-       {
-        "f": "6*x-9",
-        "von": 1.5,
-        "bis": 6
+        "f": "x^2"
        }
       ],
-      "marken": [
-       {
-        "x": 3,
-        "y": 9,
-        "t": "(3 | 9)",
-        "pos": "r"
-       },
-       {
-        "x": 5,
-        "y": 25,
-        "punkt": true
-       },
-       {
-        "x": 4,
-        "y": 16,
-        "punkt": true
-       }
-      ],
-      "unter": "Blau: s(t) = t². Rot gestrichelt: Sekante von 3 s bis 5 s (Steigung 8). Grün gepunktet: Sekante von 3 s bis 4 s (Steigung 7). Lila: Tangente bei t = 3 (Steigung 6). Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente."
+      "sekante": {
+       "a": 3,
+       "b": 4,
+       "von": 0,
+       "bis": 6,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "s",
+       "ab": "v",
+       "ex": "s",
+       "ey": "m",
+       "er": "m/s",
+       "was": "Mittlere Geschwindigkeit im Zeitintervall",
+       "grenz": true
+      },
+      "unter": "Zieh B immer näher an A: Die Sekante dreht sich und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Grenzlage: die Tangente, mit dem Limes geschrieben."
      }
     ]
    },

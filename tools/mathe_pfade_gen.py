@@ -139,14 +139,16 @@ g_tan={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':30,
   'kurven':[{'name':'s','f':'x^2','von':0,'bis':5.4},{'f':'8*x-15','von':2,'bis':5.5},{'f':'7*x-12','von':2,'bis':5.7},{'f':'6*x-9','von':1.5,'bis':6}],
   'marken':[{'x':3,'y':9,'t':'(3 | 9)','pos':'r'},{'x':5,'y':25,'punkt':True},{'x':4,'y':16,'punkt':True}],
   'unter':'Blau: s(t) = t². Rot gestrichelt: Sekante von 3 s bis 5 s (Steigung 8). Grün gepunktet: Sekante von 3 s bis 4 s (Steigung 7). Lila: Tangente bei t = 3 (Steigung 6). Je näher b an 3 rückt, desto mehr gleicht die Sekante der Tangente.'}
+g_grenz={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
+  'kurven':[{'name':'s','f':'x^2'}],
+  'sekante':{'a':3,'b':4,'von':0,'bis':6,'schritt':0.1,'var':'t','fn':'s','ab':'v','ex':'s','ey':'m','er':'m/s','was':'Mittlere Geschwindigkeit im Zeitintervall','grenz':True},
+  'unter':'Zieh B immer näher an A: Die Sekante dreht sich und ihre Steigung nähert sich 6. Setzt du B genau auf A, zeigt Lumo die Grenzlage: die Tangente, mit dem Limes geschrieben.'}
 T('Vom Mittelwert zum Augenblick: der Grenzwert',"""In der Tabelle hast du gesehen: Je kürzer das Zeitintervall, desto näher liegt die mittlere Geschwindigkeit bei 6 m/s.
 
 | Zeitintervall | [3; 5] | [3; 4] | [3; 3,1] | [3; 3,01] | [3; 3,001] |
 | mittlere Geschwindigkeit in m/s | 8 | 7 | 6,1 | 6,01 | 6,001 |
 
 Genau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 · 3,6 = 21,6 km/h. Das zeigt der Tacho in diesem Augenblick.
-
-[[Grafik 1]]
 
 **Frage: Warum setzt man nicht einfach b = 3 ein?**
 
@@ -162,7 +164,9 @@ Gelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.
 
 [[Klick]]
 
-Rückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.
+Rückt B immer näher an A heran, dreht sich die Sekante. Solange B ≠ A ist, bleibt sie eine Sekante. Ihre Grenzlage ist die **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.
+
+[[Grafik 1]]
 
 **Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.
 
@@ -184,7 +188,7 @@ Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt da
 
 [[Klick]]
 
-Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].""",[g_tan])
+Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].""",[g_grenz])
 
 A('Übung 3: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-fall','m6-ae-limes','m6-ae-mittel-momentan','m6-d-deuten'])
 
@@ -376,7 +380,7 @@ Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die m
 A('Selbsttest',['m6-ar-st-2aus5','m6-ar-st-wurf','m6-ar-st-drohne'])
 ableitungsregeln=schritte
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':7,'neu':'Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':8,'neu':'Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':5,'neu':'Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.','schritte':ableitungsregeln}]

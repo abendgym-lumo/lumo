@@ -639,7 +639,7 @@ const einEnd=(e,drop)=>{const D=einDrag;if(!D.on)return;D.on=false;if(!D.g)retur
 document.addEventListener('pointerup',e=>einEnd(e,true));document.addEventListener('pointercancel',e=>einEnd(e,false));
 document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if(!box)return;const id=box.dataset.gk,G=GK[id];if(!G||G.locked)return;const svg=box.querySelector('svg'),r=svg?.getBoundingClientRect();if(!r?.width)return;
   let px=(e.clientX-r.left)/r.width*560,py=(e.clientY-r.top)/r.height*340;if(px<50||px>544||py<28||py>298)return;px=Math.max(58,Math.min(536,px));py=Math.max(36,Math.min(290,py));const S=gSkala(G.t.graph);TVAL[id]=[S.iX(px),S.iY(py)];LKSEL[id]={st:'neu'};box.innerHTML=klickSVG(id)});
-const sekSnap=(S,a,b)=>S.schnapp!==0&&Math.abs(b-a)>1e-12&&Math.abs(b-a)<(+S.schnapp||0.15);
+const sekSnap=(S,a,b)=>!!S.grenz&&Math.abs(b-a)<1e-9;
 function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
   const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
   const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
@@ -649,9 +649,11 @@ function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=s
   /* patch34: sekante.weiter = Satz unter der Box, {p} = Stelle, {m} = Steigung (z. B. „Würde das Auto ab t = {p} s so weiterfahren, käme es in jeder Sekunde {m} m weiter.“) */
 function sekOut(id){if(ISEK[id].g.sekante.modus==='tangente')return tanOut(id);const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals);const a=+S.a,b=sekB(id),fn=S.fn||'f',bn=S.bn||'b';
   const ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'',er=S.er?' '+S.er:'';const n=sekN,fr=(z,d)=>`<span class="frac"><span>${esc(z)}</span><span>${esc(d)}</span></span>`;
+  const lim=`<span class="lim"><span>lim</span><span>${esc(bn)} → ${n(a)}</span></span>`;
+  if(Math.abs(b-a)<1e-12&&S.grenz){const h=1e-6,mt=(F(a+h)-F(a-h))/(2*h);return`B liegt genau auf A. Einsetzen geht nicht, denn ${fr(`${fn}(${n(a)}) − ${fn}(${n(a)})`,`${n(a)} − ${n(a)}`)} = ${fr('0','0')}. Die Sekanten nähern sich aber einer Grenzlage, der <b style="color:#7d3c98">Tangente</b> (lila):<br>${esc(S.ab||fn+'′')}(${n(a)}) = ${lim} ${fr(`${fn}(${bn}) − ${fn}(${n(a)})`,`${bn} − ${n(a)}`)} = <b>${n(mt)}${esc(er)}</b>`}
   if(Math.abs(b-a)<1e-12)return`<b>${esc(bn)} = ${n(a)} geht nicht:</b> ${fr(`${fn}(${n(a)}) − ${fn}(${n(a)})`,`${n(a)} − ${n(a)}`)} = ${fr('0','0')}. Durch 0 kann man nicht dividieren. Darum lässt man ${esc(bn)} nur immer näher an ${n(a)} heranrücken.`;
   const fa=F(a),fb=F(b);if(!isFinite(fb))return'Für diesen Wert ist die Funktion nicht definiert.';
-  const p=Math.min(a,b),q=Math.max(a,b);const sn=sekSnap(S,a,b)?`<br><span style="color:#7d3c98"><b>So kurz ist das Intervall, dass die Sekante von der Tangente nicht mehr zu unterscheiden ist.</b> Lila: die Tangente bei ${esc(S.var||'x')} = ${n(a)}.</span>`:'';
+  const p=Math.min(a,b),q=Math.max(a,b);const sn=S.grenz&&Math.abs(b-a)<=0.2?`<br>Das ist noch eine Sekante. Setz B genau auf A (${esc(bn)} = ${n(a)}): Dann siehst du, wohin die Sekanten streben.`:'';
   return`${esc(S.was||'Steigung der Sekante im Intervall')} [${n(p)}; ${n(q)}]:<br>${fr(`${fn}(${n(b)}) − ${fn}(${n(a)})`,`${n(b)} − ${n(a)}`)} = ${fr(`${n(fb)}${ey} − ${n(fa)}${ey}`,`${n(b)}${ex} − ${n(a)}${ex}`)} = ${fr(`${n(fb-fa)}${ey}`,`${n(b-a)}${ex}`)} = <b>${n((fb-fa)/(b-a))}${esc(er)}</b>${sn}`}
 function sekUpd(id,fromDrag){document.querySelectorAll(`.isek[data-isek="${id}"]`).forEach(box=>{const {g,vals}=ISEK[id];box.querySelector('.isek-svg').innerHTML=graphSVG(g,vals,{b:sekB(id),tan:ISEKT[id]});box.querySelector('.isek-out').innerHTML=sekOut(id);const inp=box.querySelector('[data-isekb]');if(fromDrag&&inp)inp.value=sekN(sekB(id)).replace('−','-')})}
 function sekMove(e){const {id,el}=ISEKDRAG;const {g}=ISEK[id];const S=g.sekante;const r=el.getBoundingClientRect();if(!r.width)return;const px=(e.clientX-r.left)/r.width*560;const x0=+g.xmin||0,x1=+g.xmax;
