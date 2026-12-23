@@ -1287,6 +1287,7 @@ function inst(t,seed,fixed){
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
 }
 const tpl=(str,vals,extra)=>rT(esc(tplRaw(str,vals,extra)));
+const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^(\d+\. Weg\b[^:]*:)/,'<b>$1</b>')).join('<br>');
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
   /* patch38: negative Zahlen mit echtem Minuszeichen (−) */
@@ -1476,15 +1477,15 @@ function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near?'warn':'bad');
 const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
 function lsgHTML(t,I){return`<div class="lsg">${lsgIn(t,I)}</div>`}
 function lsgIn(t,I){
-  if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tpl(t.lsg,I.vals,{})}</div>`:''}`;
-  if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tpl(t.lsg||'',I.vals,{})}`;
-  if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
-  if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tpl(t.lsg,I.vals,{})):''}`;
-  if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
-  if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tpl(t.lsg,I.vals,{})):''}`;
-  if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tpl(t.lsg,I.vals,{}):''}`;
-  if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tpl(t.lsg||'',I.vals,{}))}`;
-  return`<b>Lösungsweg</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span>`;
+  if(t.typ==='teile')return`<b>Lösung</b>${t.teile.map((x,j)=>`<div style="margin-top:8px"><b>${L8[j]})</b> ${lsgIn(x,I.parts[j])}</div>`).join('')}${t.lsg?`<div style="margin-top:8px">${tplL(t.lsg,I.vals,{})}</div>`:''}`;
+  if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tplL(t.lsg||'',I.vals,{})}`;
+  if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tplL(t.lsg,I.vals,{})):''}`;
+  if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
+  if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
+  if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
+  if(t.typ==='mc')return`<b>Richtig ist:</b> ${t.opts.slice(0,+t.n||1).map(o=>rT(tpl(o,I.vals,{}))).join(' <i>und</i> ')}<br>${rT(tplL(t.lsg||'',I.vals,{}))}`;
+  return`<b>Lösungsweg</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}<br><span class="mut small">Ergebnis: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</span>`;
 }
 function preview(t){
   let I;try{I=inst(t,st.prevSeed+t.id)}catch(e){return`<div class="fb bad">Fehler in der Aufgabe: ${esc(e.message)}</div>`}
@@ -3846,14 +3847,14 @@ function paperQ0(t,I){
 const mcSol=(t,I)=>{const n=+t.n||1;return[...Array(n).keys()].map(k=>L8[I.order.indexOf(k)]).sort().map(c=>c+')').join(', ')};
 function paperL(t,I){
   if(t.typ==='teile')return t.teile.map((x,j)=>`<div><b>${L8[j]})</b> ${paperL(x,I.parts[j])}</div>`).join('');
-  if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tpl(t.lsg||'',I.vals,{})}`;
+  if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
   if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
   if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
-  return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tpl(t.lsg||'',I.vals,{ERG:I.ERG})}`;
+  return`<b>Lösung: ${fmt(I.ERG)} ${esc(prettyU(t._disp))}</b><br>${tplL(t.lsg||'',I.vals,{ERG:I.ERG})}`;
 }
 function docxQ(t,I,img,ind){return docxQ0(t,I,img,ind)+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
 function docxQ0(t,I,img,ind){
