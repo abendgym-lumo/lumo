@@ -61,6 +61,8 @@ h2.lzh{font-size:17px;margin:0 0 10px}
 .lzqa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .lzqa button,.lzqa a.btn{min-height:40px;padding:7px 14px;font-size:15px;font-weight:600}
 .lzqa .sp{flex:1}
+.lzmehr{position:relative}.lzmehr summary{list-style:none;cursor:pointer;min-height:34px;min-width:34px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:700;font-size:16px;line-height:24px;text-align:center}.lzmehr summary::-webkit-details-marker{display:none}.lzmehr[open] summary{border-color:#1d2b53}
+.lzmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:6px;width:max-content;max-width:80vw}.lzmenu button{display:block;width:100%;text-align:left;min-height:36px;font-size:14px;white-space:normal}
 .lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
 .lzneu{background:#fff6dd;border:1px solid #e2c77e}
 .lzgrid{display:grid;gap:14px;align-items:start}
@@ -123,7 +125,7 @@ bridge = r'''<script>
     $i('lzName').textContent=K?K.name.replace(' (archiviert)',''):LZFACH;
     $i('lzInfo').textContent=K?[K.label,K.archiviert?'archiviert':''].filter(Boolean).join(' · '):'Noch kein Kurs';
     if(s.schule)$i('lzSchule').textContent=s.schule;
-    if($i('ns'))$i('ns').textContent=window.LZ_B.l;
+    if($i('ns'))$i('ns').textContent=window.LZ_B.l==='Studierende'?'Studierendenansicht':'Ansicht '+window.LZ_B.l; /* Johannes 23.12., 17:24 */
     $i('lzWho').textContent=s.email;
     document.title=(K?K.name+' – ':'')+'Lumo';
     if(s.lehrkraft&&window.LUMO_KL.length>1){
@@ -183,7 +185,7 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.p
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
-  const li=(t,s,act,v,test,was,aus,kind,pr,pre)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
+  const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}${zur?`<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu">${zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Übungspaketen')+'<')}</div></details>`:''}</span></li>`;
   /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
   const neu=pfVorlagenNeu();
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
@@ -191,14 +193,16 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
   return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
    <button data-act="wahl" data-v="pf">+ Lernpfad</button>
    <button data-act="wahl" data-v="pk">+ Aufgabenpaket</button>
-   <a class="btn" href="./#kurs=${esc(k.id)}&hinzu">Studierende hinzufügen</a>
-   <button data-act="role" data-v="schueler">Als Studierende:r ansehen</button>
+   <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
    <span class="sp"></span><a class="small" href="./#kurs=${esc(k.id)}">${n} ${n===1?'Person':'Personen'} im Kurs · Verwalten →</a>
   </div>
   <div class="lzgrid">
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1,pfNrB(pf))).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
+   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1,pfNrB(pf),pf.vorlage)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P',0,'',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}</div>
   </div>`}
+/* Menü ⋯ schließt beim Klick daneben und mit Esc */
+document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.lzmehr[open]').forEach(d=>{d.removeAttribute('open');d.querySelector('summary')?.focus()})});
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oPkV:()=>{st.ltab='pakete';st.editP=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Physik-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Physik-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */""")
