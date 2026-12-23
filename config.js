@@ -87,7 +87,22 @@ window.LUMO_CONFIG = {
       kuerzel: "M", werkzeuge: "mathe.html", pruefung: "Schularbeit", pruefungen: "Schularbeiten",
       beschreibung: "Aufgabenpakete, Lernpfade, Testgenerator, Aufgabenbank, Auswertung und Diagnose.",
       wiederholung: ["8"],   // Abendgymnasium: Modul 8 = Wiederholung, bekommt standardmäßig alle Themen von M1–M7
+      // Module des Abendgymnasiums nach der „Lehrstoffverteilung Mathematik M1 bis M8“ (BG und BRG für Berufstätige Linz)
       module: {
+        "1": ["Zahlen und Rechengesetze", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Prozentrechnen", "Geometrische Figuren"],
+        "2": ["Reelle und komplexe Zahlen", "Potenzen", "Binomische Formeln und Herausheben", "Formelumwandlungen", "Lineare Ungleichungen", "Satz des Pythagoras", "Kreis", "Geometrische Körper", "Kugel"],
+        "3": ["Lineare Funktionen", "Lineare Gleichungssysteme", "Quadratische Gleichungen", "Quadratische Funktionen", "Potenzfunktionen", "Polynomfunktionen", "Indirekte Proportionalität", "Trigonometrie", "Einheitskreis"],
+        "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Logarithmus", "Winkelfunktionen"],
+        "5": ["Vektoren und Geraden in 3D", "Ebenen im Raum", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"],
+        "6": ["Kreisgleichung", "Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"],
+        "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung", "Schätzbereiche und Konfidenzintervalle"],
+        "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]   // Matura-Wiederholung nach dem Grundkompetenzkatalog (wie in Johannes' OneNote M8)
+      },
+      // Stand des Themenkatalogs: Kurse und Beitrittslinks merken ihn sich (Feld ks). Bei geänderter Themenliste erhöhen und „bisher“ anpassen.
+      stand: 2,
+      umbenannt: {},
+      // Standardthemen bis Dezember 2026: Ein älterer Kurs, der sie alle hat, bekommt einmal die neuen Standardthemen
+      bisher: {
         "1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"],
         "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"],
         "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Trigonometrie"],
@@ -95,7 +110,7 @@ window.LUMO_CONFIG = {
         "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"],
         "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"],
         "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"],
-        "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]   // Matura-Wiederholung nach dem Grundkompetenzkatalog (wie in Johannes' OneNote M8)
+        "8": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel", "Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Trigonometrie", "Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis", "Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung", "Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung", "Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung", "Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]
       },
       klassen: {
         sek1: {
