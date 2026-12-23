@@ -595,15 +595,15 @@
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Zahlenmengen",
-    "text": "**Ist 0,333… ein Bruch? Und √2?**\n\n[[Klick]]\n\n0,333… = [[1 | 3]], also ja. √2 = 1,41421356… hat unendlich viele Nachkommastellen ohne Periode: Das ist kein Bruch.\n\n[[Bild zahlenmengen]]\n\n> **ℕ natürliche Zahlen:** 0, 1, 2, 3, …\n> **ℤ ganze Zahlen:** dazu die negativen, z. B. −5\n> **ℚ rationale Zahlen:** alle Brüche, also alle endlichen und periodischen Dezimalzahlen, z. B. [[3 | 7]] oder 0,25\n> **ℝ reelle Zahlen:** dazu die irrationalen Zahlen, z. B. √2 und π\n> **ℂ komplexe Zahlen:** dazu Wurzeln aus negativen Zahlen, z. B. √(−16) = 4i, denn i² = −1"
+    "text": "**Ist 0,333… ein Bruch? Und √2?**\n\n[[Klick]]\n\n0,333… = [[1 | 3]], also ja. √2 = 1,41421356… hat unendlich viele Nachkommastellen ohne Periode: Das ist kein Bruch.\n\n**Schreibweise:** 0,333… = 0,[[.3]]. Der Punkt über der 3 zeigt die **Periode**: Diese Ziffer wiederholt sich ohne Ende. In Matura-Lösungen steht oft z. B. 0,666… mit drei Punkten. Das heißt nur „es geht weiter“. Dass sich eine Ziffer wiederholt, zeigt erst der Punkt.\n\n**Und wie schreibt man [[1 | 6]] als Dezimalzahl?**\n\n[[Klick]]\n\n1 : 6 = 0,1666… = 0,1[[.6]]. Nur die 6 wiederholt sich, darum steht der Punkt nur über der 6.\n\n[[Bild zahlenmengen]]\n\n> **ℕ natürliche Zahlen:** 0, 1, 2, 3, …\n> **ℤ ganze Zahlen:** dazu die negativen, z. B. −5\n> **ℚ rationale Zahlen:** alle Brüche, also alle endlichen und periodischen Dezimalzahlen, z. B. [[3 | 7]], 0,25 oder [[1 | 3]] = 0,[[.3]]\n> **ℝ reelle Zahlen:** dazu die irrationalen Zahlen, z. B. √2 und π\n> **ℂ komplexe Zahlen:** dazu Wurzeln aus negativen Zahlen, z. B. √(−16) = 4i, denn i² = −1"
    },
    {
     "typ": "text",

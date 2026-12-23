@@ -17,6 +17,7 @@
   function h(tag, attrs) {
     var el = document.createElement(tag);
     if (attrs) for (var k in attrs) {
+      if (attrs[k] == null) continue;
       if (k === "text") el.textContent = attrs[k];
       else if (k === "on") for (var ev in attrs.on) el.addEventListener(ev, attrs.on[ev]);
       else el.setAttribute(k, attrs[k]);
@@ -53,16 +54,34 @@
         });
       }
     }
+    // Kursseiten (Studierende, Einstellungen): Kurskopf in den blauen Seitenkopf, wie auf der Werkzeug-Seite
+    var oben = document.querySelector("header.top");
+    if (oben) Array.prototype.forEach.call(oben.querySelectorAll(".kursteil"), function (x) { x.remove(); });
+    var band = app.querySelector(".kurskopf .band");
+    document.body.classList.toggle("imkurs", !!(band && oben));
+    if (band && oben) {
+      var zr = band.querySelector("a.zurueck"), ti = band.querySelector(".titel"), br = oben.querySelector(".brand");
+      if (zr) { zr.classList.add("kursteil"); if (br) br.after(zr); else oben.prepend(zr); }
+      if (ti) { ti.classList.add("kursteil"); oben.appendChild(ti); }
+      band.remove();
+    }
   }
   // Sprunglink „Zum Inhalt“: ohne Hash-Wechsel (der Hash steuert die Ansichten)
   var skip = document.querySelector(".lz-skip");
   if (skip) skip.addEventListener("click", function (e) { e.preventDefault(); app.setAttribute("tabindex", "-1"); app.focus(); });
   // Nach einem Ansichtswechsel steht der Tastaturfokus auf der Überschrift (Screenreader liest sie vor)
   function fokusAufAnsicht() {
-    var z = app.querySelector("h1");
+    var z = app.querySelector("h1") || document.querySelector("header.top h1");
     if (!z) return;
     z.setAttribute("tabindex", "-1");
     try { z.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // Abmelde-Symbol (Tür mit Pfeil); der Knopf heißt für Screenreader weiterhin „Abmelden“
+  function abmeldeSymbol() {
+    var NS = "http://www.w3.org/2000/svg", s = document.createElementNS(NS, "svg");
+    [["viewBox", "0 0 24 24"], ["class", "absym"], ["aria-hidden", "true"], ["fill", "none"], ["stroke", "currentColor"], ["stroke-width", "2"], ["stroke-linecap", "round"], ["stroke-linejoin", "round"]].forEach(function (a) { s.setAttribute(a[0], a[1]); });
+    ["M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4", "M15 16l4-4-4-4", "M19 12H9"].forEach(function (d) { var p = document.createElementNS(NS, "path"); p.setAttribute("d", d); s.appendChild(p); });
+    return s;
   }
   function msLogo() {
     var s = document.createElementNS("http://www.w3.org/2000/svg", "svg");
@@ -112,7 +131,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612231735";   // Version gegen den Seiten-Cache
+  var WV = "202612231753";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -455,7 +474,7 @@
     if (mk) mk.textContent = sn;
     if (fu) fu.textContent = "Lumo · Testversion 0.3 · " + sn;
     document.title = "Lumo – " + sn;
-    who.replaceChildren(h("span", { text: konto.username + (rolle ? " · " + rolle : "") }), h("button", { class: "sec", text: "Abmelden", on: { click: abmeldenUndAufraeumen } }));
+    who.replaceChildren(h("span", { text: konto.username + (rolle ? " · " + rolle : "") }), h("button", { class: "sec abmelden", type: "button", title: "Abmelden", on: { click: abmeldenUndAufraeumen } }, abmeldeSymbol(), h("span", { class: "abtext", text: "Abmelden" })));
   }
   function vorname() { return (profil && profil.givenName) || (konto.name || "").split(" ")[0] || ""; }
   function meldungBox(m) { return m ? h("div", { class: "msg " + (m.ok ? "ok" : "warn"), text: m.text }) : null; }
@@ -773,16 +792,17 @@
   function kursEinstieg(k) { var w = werkzeugLink(k); return w ? w + "&tab=start" : "#kurs=" + k.id; }
   function kursKopf(k, aktiv) {
     var w = werkzeugLink(k), reiter = [];
-    if (w) [["start", "Übersicht"], ["pakete", "Aufgabenpakete"], ["pfade", "Lernpfade"], ["test", pruefungen(k.fach)], ["bank", "Aufgabenbank"], ["auswertung", "Auswertung"], ["diagnose", "Diagnose"]]
+    if (w) [["start", "Übersicht"], ["pfade", "Lernpfade"], ["pakete", "Aufgabenpakete"], ["test", pruefungen(k.fach)], ["bank", "Aufgabenbank"], ["auswertung", "Ergebnisse"]]
       .forEach(function (t) { reiter.push(h("a", { href: w + "&tab=" + t[0], text: t[1] })); });
-    reiter.push(h("a", { href: "#kurs=" + k.id, text: B(kursSa(k)).lernende + " (" + beitritte(k.id).length + ")", class: aktiv === "studierende" ? "aktiv" : "" }));
-    reiter.push(h("a", { href: "#einstellungen=" + k.id, text: "Einstellungen", class: aktiv === "einstellungen" ? "aktiv" : "" }));
+    reiter.push(h("a", { href: "#kurs=" + k.id, text: B(kursSa(k)).lernende + " (" + beitritte(k.id).length + ")", class: aktiv === "studierende" ? "aktiv" : "", "aria-current": aktiv === "studierende" ? "page" : null }));
+    reiter.push(h("a", { href: "#einstellungen=" + k.id, title: "Einstellungen", class: "zahnrad" + (aktiv === "einstellungen" ? " aktiv" : ""), "aria-current": aktiv === "einstellungen" ? "page" : null },
+      h("span", { "aria-hidden": "true", text: "⚙" }), h("span", { class: "sr-only", text: "Einstellungen" })));
     return h("div", { class: "kurskopf" },
       h("div", { class: "band" },
         h("a", { class: "zurueck", href: "#", text: "← Alle Kurse" }),
         h("div", { class: "titel" },
           h("div", { class: "fach", text: k.fach }),
-          h("h1", null, k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
+          h("h1", null, w ? h("a", { class: "kursname", href: werkzeugLink(k, "&tab=start"), title: "Zur Übersicht des Kurses", text: k.name }) : k.name, k.archiviert ? h("span", { class: "badge", text: "archiviert" }) : null),
           h("p", { class: "info", text: kursInfo(k) + " · Kurscode " + k.id }))),
       h("nav", { class: "lztabs", "aria-label": "Bereiche des Kurses" }, ...reiter));
   }
@@ -879,6 +899,7 @@
       return hauptSeite(await beitrittAusfuehren(p));
     }
     var hs = location.hash, m;
+    if (hs === "#abmelden") { history.replaceState(null, "", APP_URL); return abmeldenUndAufraeumen(); }
     if (istLehrkraft() && hs !== "#studierende") {
       if (!profilZeile() || hs === "#faecher") return faecherWahl();
       if ((m = /^#kurs=([A-Z0-9]+)(&hinzu)?$/.exec(hs))) { if (m[2]) hinzuOffen = m[1]; return kursSeite(m[1]); }

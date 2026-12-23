@@ -49,11 +49,19 @@ T('Zahlenmengen', """**Ist 0,333… ein Bruch? Und √2?**
 
 0,333… = [[1 | 3]], also ja. √2 = 1,41421356… hat unendlich viele Nachkommastellen ohne Periode: Das ist kein Bruch.
 
+**Schreibweise:** 0,333… = 0,[[.3]]. Der Punkt über der 3 zeigt die **Periode**: Diese Ziffer wiederholt sich ohne Ende. In Matura-Lösungen steht oft z. B. 0,666… mit drei Punkten. Das heißt nur „es geht weiter“. Dass sich eine Ziffer wiederholt, zeigt erst der Punkt.
+
+**Und wie schreibt man [[1 | 6]] als Dezimalzahl?**
+
+[[Klick]]
+
+1 : 6 = 0,1666… = 0,1[[.6]]. Nur die 6 wiederholt sich, darum steht der Punkt nur über der 6.
+
 [[Bild zahlenmengen]]
 
 > **ℕ natürliche Zahlen:** 0, 1, 2, 3, …
 > **ℤ ganze Zahlen:** dazu die negativen, z. B. −5
-> **ℚ rationale Zahlen:** alle Brüche, also alle endlichen und periodischen Dezimalzahlen, z. B. [[3 | 7]] oder 0,25
+> **ℚ rationale Zahlen:** alle Brüche, also alle endlichen und periodischen Dezimalzahlen, z. B. [[3 | 7]], 0,25 oder [[1 | 3]] = 0,[[.3]]
 > **ℝ reelle Zahlen:** dazu die irrationalen Zahlen, z. B. √2 und π
 > **ℂ komplexe Zahlen:** dazu Wurzeln aus negativen Zahlen, z. B. √(−16) = 4i, denn i² = −1""")
 
@@ -160,8 +168,8 @@ A(TK, ['m8-ag-kontext-woerter'])
 A(MT, ['m8-ag-zahlen-aussagen', 'm8-ag-aequiv-gl', 'm8-ag-formel-wurzel', 'm8-ag-term-prozent', 'm8-ag-term-verein'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.',
-     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'], v=4,
-     neu='Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. ' + NEU)
+     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'], v=5,
+     neu='Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. ' + NEU)
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen und Ungleichungen
 g_tarif = {'x': 'Minuten', 'y': 'Kosten in €', 'xmin': 0, 'xmax': 200, 'ymin': 0, 'ymax': 40, 'xstep': 20, 'ystep': 5,
