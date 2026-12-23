@@ -122,7 +122,11 @@ So viel Euro zahlen die Erwachsenen mehr, als wenn sie Kinderkarten hätten: 4 
 
 T('Formeln umformen', """[[Bild kegel]]
 
-Ein kegelförmiges Glas soll 1 Liter fassen, sein Radius ist 5 cm. **Wie hoch muss es sein?** Dazu formt man die Formel für das Volumen nach h um:
+Ein kegelförmiges Glas soll 1 Liter fassen, sein Radius ist 5 cm. **Wie hoch muss es sein?**
+
+[[Klick]]
+
+Dazu formt man die Formel für das Volumen nach h um:
 
 ~ V = [[r² · π · h | 3]] | · 3
 ~ 3 · V = r² · π · h | : (r² · π)
@@ -156,7 +160,8 @@ A(TK, ['m8-ag-kontext-woerter'])
 A(MT, ['m8-ag-zahlen-aussagen', 'm8-ag-aequiv-gl', 'm8-ag-formel-wurzel', 'm8-ag-term-prozent', 'm8-ag-term-verein'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.',
-     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'])
+     ['m8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-komplex', 'm-pot-regeln'], v=4,
+     neu='Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. ' + NEU)
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen und Ungleichungen
 g_tarif = {'x': 'Minuten', 'y': 'Kosten in €', 'xmin': 0, 'xmax': 200, 'ymin': 0, 'ymax': 40, 'xstep': 20, 'ystep': 5,
@@ -173,6 +178,8 @@ T('Lineare Gleichungen lösen', """**Tarif A:** 10 € Grundgebühr und 0,10 �
 [[Grafik 1]]
 
 Zuerst: Wann sind beide gleich teuer?
+
+[[Klick]]
 
 ~ 10 + 0,1 · x = 0,2 · x | − 0,1 · x
 ~ 10 = 0,1 · x | : 0,1
@@ -245,8 +252,8 @@ A(TK, ['m8-ag-kontext-lampen'])
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-hue-gl-kontext', 'm-g-linear', 'm-g-schritt'], v=4,
-     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-hue-gl-kontext', 'm-g-linear', 'm-g-schritt'], v=5,
+     neu='Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],

@@ -45,11 +45,17 @@ g_nuklid = {'x': 'Protonenzahl Z', 'y': 'Neutronenzahl N', 'xmax': 100, 'ymax': 
 
 T('Ein Schuss auf eine Goldfolie', """[[Animation rutherford]]
 
-**Wie sieht ein Atom innen aus?** Ist es massiv wie eine Billardkugel? Um 1900 stellte man es sich wie einen **Rosinenkuchen** vor: eine gleichmäßig verteilte, positiv geladene Masse, in der die negativen Elektronen stecken wie Rosinen (Modell von Thomson).
+**Wie sieht ein Atom innen aus?** Ist es massiv wie eine Billardkugel?
+
+[[Klick]]
+
+Um 1900 stellte man es sich wie einen **Rosinenkuchen** vor: eine gleichmäßig verteilte, positiv geladene Masse, in der die negativen Elektronen stecken wie Rosinen (Modell von Thomson).
 
 Ernest Rutherford wollte das 1909 bis 1911 mit Hans Geiger und Ernest Marsden prüfen. Sie schossen **α-Teilchen** (kleine, schnelle, positiv geladene Teilchen) auf eine hauchdünne **Goldfolie**.
 
 **Probier es aus:** Stell zuerst „Erwartung: Rosinenkuchen“ ein, dann „Wirklichkeit: Atomkern“. Wie viele Teilchen prallen zurück?
+
+[[Klick]]
 
 **Erwartung:** Alle α-Teilchen fliegen fast ungestört durch, so wie eine Gewehrkugel durch einen Kuchen.
 **Beobachtung:** Fast alle flogen tatsächlich geradeaus. Aber ganz wenige wurden stark abgelenkt, einige prallten sogar zurück! Rutherford war verblüfft: als ob eine Kanonenkugel von einem Blatt Papier abprallt.
@@ -64,7 +70,11 @@ Rutherfords Idee wird bis heute verwendet: Am CERN in Genf schießt man Teilchen
 
 T('Protonen und Neutronen', """[[Animation kern]]
 
-**Warum ist Gold Gold und Blei Blei?** Beide sind schwere Metalle, und doch sind sie ganz verschieden. Den Unterschied macht der Atomkern.
+**Warum ist Gold Gold und Blei Blei?** Beide sind schwere Metalle, und doch sind sie ganz verschieden.
+
+[[Klick]]
+
+Den Unterschied macht der Atomkern.
 
 Der Kern besteht aus zwei Sorten von Teilchen: **Protonen** (positiv geladen) und **Neutronen** (ohne Ladung). Beide sind fast gleich schwer. Zusammen heißen sie **Nukleonen**, also Kernteilchen.
 
@@ -74,6 +84,8 @@ Der Kern besteht aus zwei Sorten von Teilchen: **Protonen** (positiv geladen) un
 > **Schreibweise:** ²³⁵₉₂U heißt Uran-235: oben die Massenzahl A = 235, unten die Protonenzahl Z = 92, also N = 235 − 92 = 143 Neutronen.
 
 **Probier es im Kernbaukasten aus:** Mach aus C-12 ein C-14. Gib dann ein Proton dazu. Was wird aus dem Kohlenstoff?
+
+[[Klick]]
 
 Kerne desselben Elements können verschieden viele Neutronen haben. Sie heißen **Isotope**. Chemisch verhalten sie sich gleich, nur ihre Masse ist verschieden, und manche sind radioaktiv.
 
@@ -88,11 +100,15 @@ T('Was hält den Kern zusammen?', """[[Animation kernkraft]]
 
 Im Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**
 
+[[Klick]]
+
 Die Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren, drücken einander mit rund **230 N** weg. So stark zieht die Erde an einem Koffer mit 23 kg, und das bei winzigen Teilchen!
 
 Es muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.
 
 **Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.
+
+[[Klick]]
 
 > | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |
 > | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |
@@ -104,7 +120,11 @@ Die schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität un
 
 T('Welche Kerne sind stabil?', """[[Grafik 1]]
 
-**Kann man beliebig viele Neutronen in einen Kern stopfen?** Nein. Man kennt über 3000 verschiedene Kernsorten, aber nur rund **250** davon sind stabil. Alle anderen sind **radioaktiv**: Sie wandeln sich früher oder später von selbst um.
+**Kann man beliebig viele Neutronen in einen Kern stopfen?**
+
+[[Klick]]
+
+Nein. Man kennt über 3000 verschiedene Kernsorten, aber nur rund **250** davon sind stabil. Alle anderen sind **radioaktiv**: Sie wandeln sich früher oder später von selbst um.
 
 In der Grafik ist jeder stabile Kern ein Punkt. Bei leichten Kernen liegen die Punkte auf der Linie N = Z: gleich viele Neutronen wie Protonen, zum Beispiel C-12 mit 6 und 6.
 
@@ -132,7 +152,11 @@ bindung, T, A = pfad()
 
 T('Ein Kern wiegt weniger als seine Teile', """[[Animation waage]]
 
-**Du baust aus vier Legosteinen ein kleines Haus. Ist das Haus leichter als die vier Steine?** Natürlich nicht. Bei Atomkernen ist es aber genau so!
+**Du baust aus vier Legosteinen ein kleines Haus. Ist das Haus leichter als die vier Steine?**
+
+[[Klick]]
+
+Natürlich nicht. Bei Atomkernen ist es aber genau so!
 
 Ein Heliumkern besteht aus 2 Protonen und 2 Neutronen. Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.
 
@@ -150,7 +174,11 @@ Massen von Kernen misst man in der **atomaren Masseneinheit u**. Ein Nukleon hat
 
 Das klingt nach wenig: 0,030 u von 4,032 u, also weniger als 1 %. Aber diese Masse steckt in einer riesigen Energie, wie der nächste Schritt zeigt.""")
 
-T('E = m · c²', """**Wohin ist die Masse verschwunden?** Die Antwort fand Albert Einstein schon 1905: Masse und Energie sind zwei Formen derselben Sache. Masse kann sich in Energie verwandeln und umgekehrt.
+T('E = m · c²', """**Wohin ist die Masse verschwunden?**
+
+[[Klick]]
+
+Die Antwort fand Albert Einstein schon 1905: Masse und Energie sind zwei Formen derselben Sache. Masse kann sich in Energie verwandeln und umgekehrt.
 
 > **Einsteins Formel:** E = m · c²
 > E … Energie, m … Masse, c … Lichtgeschwindigkeit (300 000 km/s = 3 · 10⁸ m/s)
@@ -170,7 +198,11 @@ g_bind = bind_g([{'x': 2, 'y': 1.11, 't': 'Deuterium', 'pos': 'r'}, {'x': 4, 'y'
 
 T('Das Bindungsenergiediagramm', """[[Grafik 1]]
 
-**Welcher Kern ist am festesten gebunden?** Dazu teilt man die Bindungsenergie durch die Zahl der Nukleonen: die **Bindungsenergie pro Nukleon**. Je größer sie ist, desto fester hält der Kern zusammen.
+**Welcher Kern ist am festesten gebunden?**
+
+[[Klick]]
+
+Dazu teilt man die Bindungsenergie durch die Zahl der Nukleonen: die **Bindungsenergie pro Nukleon**. Je größer sie ist, desto fester hält der Kern zusammen.
 
 Im Diagramm ist sie nach unten aufgetragen. So sieht es aus wie ein **Tal**: Je tiefer ein Kern liegt, desto stabiler ist er. Ganz unten, am tiefsten Punkt, liegen **Eisen und Nickel** mit fast 8,8 MeV pro Nukleon.
 
@@ -184,6 +216,8 @@ Wie eine Kugel, die ins Tal rollt, gibt ein Kern Energie ab, wenn er weiter nach
 Darum ist Eisen auch die Endstation in den Sternen: Bis zum Eisen erzeugen sie ihre Energie durch Fusion, dann geht es nicht mehr weiter.""", [g_bind])
 
 T('Wie viel Energie liefert eine Uranspaltung?', """**Lohnt sich das überhaupt?** Lies im Diagramm grob ab:
+
+[[Klick]]
 
 | | Bindungsenergie pro Nukleon |
 | Uran-235 | rund 7,6 MeV |
@@ -218,6 +252,8 @@ T('Ein Kraftwerk, das nie lief', """[[Animation spaltung]]
 
 In **Zwentendorf** an der Donau steht ein fertig gebautes Kernkraftwerk, das nie Strom geliefert hat. Bei der Volksabstimmung am 5. November 1978 stimmten **50,47 %** dagegen. **Woher hätte es seine Energie bekommen?**
 
+[[Klick]]
+
 Aus der **Kernspaltung**. Entdeckt wurde sie 1938 in Berlin: Otto Hahn und Fritz Straßmann beschossen Uran mit Neutronen und fanden danach **Barium**, ein viel leichteres Element. Erklären konnte das die Wiener Physikerin **Lise Meitner**, die nach Schweden fliehen musste: Der Urankern war in zwei Teile zerplatzt.
 
 **Schau dir in der Animation an, was passiert:** Ein langsames Neutron trifft einen Uran-235-Kern. Der Kern wird zu Uran-236, gerät ins Schwingen wie ein Wassertropfen, schnürt sich ein und zerplatzt.
@@ -229,9 +265,15 @@ Aus der **Kernspaltung**. Entdeckt wurde sie 1938 in Berlin: Otto Hahn und Fritz
 
 T('Die Kettenreaktion', """[[Animation kette]]
 
-**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?** Dann werden es immer mehr: eine **Kettenreaktion**.
+**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?**
+
+[[Klick]]
+
+Dann werden es immer mehr: eine **Kettenreaktion**.
 
 **Probier es aus:** Schieß ein Neutron ab, zuerst ohne, dann mit Steuerstäben.
+
+[[Klick]]
 
 Entscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.
 
@@ -246,9 +288,15 @@ A('Übung 1: Spaltung und Kettenreaktion', ['kp-spaltung-tab', 'kp-meitner-lueck
 
 T('Wie funktioniert ein Kernkraftwerk?', """[[Animation reaktor]]
 
-**Ein Kernkraftwerk ist eigentlich eine riesige Dampfmaschine. Was heißt das?** Die Kernspaltung erzeugt Wärme. Mit der Wärme macht man Dampf, der Dampf treibt eine Turbine, und die Turbine dreht einen Generator. Nur die Wärmequelle ist anders als in einem Kohlekraftwerk.
+**Ein Kernkraftwerk ist eigentlich eine riesige Dampfmaschine. Was heißt das?**
+
+[[Klick]]
+
+Die Kernspaltung erzeugt Wärme. Mit der Wärme macht man Dampf, der Dampf treibt eine Turbine, und die Turbine dreht einen Generator. Nur die Wärmequelle ist anders als in einem Kohlekraftwerk.
 
 **Probier es aus:** Fahr die Steuerstäbe weiter ein und wieder aus. Drück dann auf „Notabschaltung“.
+
+[[Klick]]
 
 > | Teil | Aufgabe |
 > | Brennstäbe | enthalten Uran, angereichert auf 3 bis 5 % U-235 |
@@ -272,6 +320,8 @@ T('Auch abgeschaltet wird es heiß', """[[Grafik 1]]
 
 **Nach einer Notabschaltung stoppt die Kettenreaktion sofort. Warum muss der Reaktor trotzdem weiter gekühlt werden?**
 
+[[Klick]]
+
 Die Bruchstücke der Spaltung sind radioaktiv. Sie zerfallen weiter und erzeugen dabei Wärme, die **Nachzerfallswärme**. Gleich nach dem Abschalten sind das noch rund 6 % der vollen Leistung, nach einer Stunde rund 1 %, nach einem Tag rund 0,4 %. Bei einem großen Kraftwerk sind 1 % immer noch so viel wie tausende Heizlüfter.
 
 > **Nachzerfallswärme:** Auch ein abgeschalteter Reaktor muss noch tage- und wochenlang gekühlt werden.
@@ -284,7 +334,11 @@ Die Bruchstücke der Spaltung sind radioaktiv. Sie zerfallen weiter und erzeugen
 
 **Österreich:** Zwentendorf ging nie ans Netz. Seit 1999 steht ein „atomfreies Österreich“ in der Verfassung. In den Nachbarländern laufen aber Kernkraftwerke, zum Beispiel Temelín (Tschechien) und Mochovce (Slowakei).""", [g_nach])
 
-T('Reaktor oder Atombombe?', """**Kann ein Kernkraftwerk explodieren wie eine Atombombe?** Nein. In einer Bombe muss die Kettenreaktion in einem winzigen Augenblick lawinenartig wachsen (k deutlich größer als 1).
+T('Reaktor oder Atombombe?', """**Kann ein Kernkraftwerk explodieren wie eine Atombombe?**
+
+[[Klick]]
+
+Nein. In einer Bombe muss die Kettenreaktion in einem winzigen Augenblick lawinenartig wachsen (k deutlich größer als 1).
 
 Dafür braucht man eine **kritische Masse**: genug spaltbares Material auf einem Haufen, damit nicht zu viele Neutronen durch die Oberfläche entkommen. Bei reinem U-235 sind das etwa **50 kg**, eine Kugel von nur rund 17 cm Durchmesser. In der Bombe werden zwei kleinere Stücke durch Sprengstoff blitzschnell zusammengeschossen.
 
@@ -297,7 +351,11 @@ Ein Reaktor kann also nicht wie eine Atombombe explodieren. Gefährlich sind abe
 
 A('Übung 2: Kernkraftwerk und Atombombe', ['kp-moderator-mc', 'kp-steuerstaebe', 'kp-kraftwerk-zuord', 'kp-kreislauf-luecke', 'kp-nachzerfall-mc', 'kp-bombe-mc', 'kp-zwentendorf-luecke'])
 
-T('Pro und Contra, das Wichtigste', """**Soll man Kernkraftwerke bauen?** Darüber wird seit Zwentendorf gestritten. Hier die wichtigsten Argumente:
+T('Pro und Contra, das Wichtigste', """**Soll man Kernkraftwerke bauen?**
+
+[[Klick]]
+
+Darüber wird seit Zwentendorf gestritten. Hier die wichtigsten Argumente:
 
 | Pro | Contra |
 | kaum CO₂ im Betrieb, gut für das Klima | Unfallrisiko (Tschernobyl, Fukushima) |
@@ -320,6 +378,8 @@ T('Was brennt in der Sonne?', """[[Animation fusion]]
 
 Die Sonne leuchtet seit rund 4,6 Milliarden Jahren. Bestünde sie aus Kohle, wäre sie nach einigen tausend Jahren ausgebrannt. **Was brennt da?**
 
+[[Klick]]
+
 Im Inneren der Sonne ist es rund **15 Millionen Grad** heiß, und der Druck ist riesig. Die Wasserstoffkerne (Protonen) sind dort so schnell, dass sie zusammenstoßen und **verschmelzen**. Aus vier Wasserstoffkernen wird in mehreren Schritten ein Heliumkern.
 
 > **Kernfusion:** Leichte Kerne verschmelzen zu einem schwereren Kern. Dabei wird Energie frei.
@@ -331,9 +391,15 @@ Der Heliumkern ist etwas leichter als die vier Wasserstoffkerne zusammen. Diese 
 
 T('Warum ist Fusion so schwierig?', """[[Animation fusionstemp]]
 
-**Warum verschmelzen die Wasserstoffkerne in einem Glas Wasser nicht?** Beide Kerne sind positiv geladen und stoßen einander ab. Erst wenn sie ganz nahe zusammenkommen, kann die Kernkraft sie packen. Dafür müssen sie extrem schnell sein, und das heißt: extrem heiß.
+**Warum verschmelzen die Wasserstoffkerne in einem Glas Wasser nicht?**
+
+[[Klick]]
+
+Beide Kerne sind positiv geladen und stoßen einander ab. Erst wenn sie ganz nahe zusammenkommen, kann die Kernkraft sie packen. Dafür müssen sie extrem schnell sein, und das heißt: extrem heiß.
 
 **Probier es aus:** Stell die Temperatur ein. Ab wie vielen Millionen Grad verschmelzen die Kerne?
+
+[[Klick]]
 
 Bei solchen Temperaturen werden alle Elektronen von den Kernen gerissen. Es entsteht ein **Plasma**, ein Gas aus Kernen und freien Elektronen.
 
@@ -342,11 +408,17 @@ Bei solchen Temperaturen werden alle Elektronen von den Kernen gerissen. Es ents
 > genügend hohe **Dichte** (viele Kerne auf engem Raum),
 > lange genug **zusammenhalten** (Einschlusszeit).
 
-**Und warum schafft es die Sonne mit „nur“ 15 Millionen Grad?** Sie ist riesig und der Druck in ihrem Inneren ist gewaltig. Unter den unvorstellbar vielen Kernen verschmelzen immer wieder einige, auch wenn ein einzelner Kern dafür im Mittel Milliarden Jahre warten muss. Darum brennt die Sonne so langsam und so lange.""")
+**Und warum schafft es die Sonne mit „nur“ 15 Millionen Grad?**
+
+[[Klick]]
+
+Sie ist riesig und der Druck in ihrem Inneren ist gewaltig. Unter den unvorstellbar vielen Kernen verschmelzen immer wieder einige, auch wenn ein einzelner Kern dafür im Mittel Milliarden Jahre warten muss. Darum brennt die Sonne so langsam und so lange.""")
 
 A('Übung 1: Fusion in der Sonne', ['kp-fusion-bed-luecke', 'kp-sonne-energie-mc', 'kp-stahl-mc'])
 
 T('Fusion auf der Erde', """**Kein Gefäß hält 100 Millionen Grad aus. Wie kann man das Plasma trotzdem einsperren?**
+
+[[Klick]]
 
 Auf der Erde verwendet man nicht gewöhnlichen Wasserstoff, sondern seine schweren Isotope:
 
@@ -361,7 +433,11 @@ Auf der Erde verwendet man nicht gewöhnlichen Wasserstoff, sondern seine schwer
 
 **Die Vorteile wären groß:** Brennstoff fast unbegrenzt, kein CO₂, kein langlebiger Atommüll (nur die Reaktorwände werden radioaktiv) und keine Kettenreaktion, die außer Kontrolle geraten kann. Bei einer Störung kühlt das Plasma ab und die Fusion erlischt von selbst.""")
 
-T('Spaltung und Fusion im Vergleich', """**Was ist besser: Kernspaltung oder Kernfusion?** Beide gewinnen Energie aus Atomkernen, aber auf entgegengesetzten Wegen.
+T('Spaltung und Fusion im Vergleich', """**Was ist besser: Kernspaltung oder Kernfusion?**
+
+[[Klick]]
+
+Beide gewinnen Energie aus Atomkernen, aber auf entgegengesetzten Wegen.
 
 > | | Kernspaltung | Kernfusion |
 > | Was passiert? | ein schwerer Kern zerplatzt in zwei mittelschwere | leichte Kerne verschmelzen zu einem schwereren |
@@ -390,7 +466,11 @@ radio, T, A = pfad()
 
 T('Wie alt ist Ötzi?', """1991 entdeckten zwei Wanderer in den Ötztaler Alpen einen Toten im Eis. Zuerst dachte man an einen verunglückten Bergsteiger. Heute weiß man: Ötzi lebte vor rund **5300 Jahren**.
 
-**Aber woher weiß man das so genau?** Ötzi hatte ja keinen Ausweis dabei. Die Antwort steckt in seinen Atomkernen: Ein winziger Teil davon ist **radioaktiv** und wirkt wie eine Uhr, die seit seinem Tod läuft.
+**Aber woher weiß man das so genau?** Ötzi hatte ja keinen Ausweis dabei.
+
+[[Klick]]
+
+Die Antwort steckt in seinen Atomkernen: Ein winziger Teil davon ist **radioaktiv** und wirkt wie eine Uhr, die seit seinem Tod läuft.
 
 Entdeckt hat die Radioaktivität **Henri Becquerel** 1896 durch Zufall: Ein Uransalz, das in einer Schublade lag, schwärzte eine Fotoplatte, ganz ohne Licht. **Marie Curie** untersuchte das genauer, gab der Erscheinung ihren Namen und entdeckte die Elemente Polonium und Radium. Sie bekam dafür zwei Nobelpreise.
 
@@ -400,7 +480,11 @@ In diesem Lernpfad erfährst du, welche Strahlung aus dem Kern kommt, was die Ha
 
 T('Was fliegt aus dem Kern?', """[[Animation zerfallsarten]]
 
-**Was passiert, wenn ein radioaktiver Kern zerfällt?** Er schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier die vier Möglichkeiten in der Animation aus.
+**Was passiert, wenn ein radioaktiver Kern zerfällt?**
+
+[[Klick]]
+
+Er schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier die vier Möglichkeiten in der Animation aus.
 
 > | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? | Z | A |
 > | α (Alpha) | Heliumkern: 2 Protonen + 2 Neutronen | ein anderes Element, 2 Plätze weiter vorne | − 2 | − 4 |
@@ -419,7 +503,11 @@ A('Übung 1: Zerfallsarten', ['kp-strahlen-zuord', 'kp-zerfall-tab', 'kp-c14-lue
 
 T('Wie weit kommt die Strahlung?', """[[Animation magnetfeld]]
 
-**Wie kann man die drei Strahlungsarten auseinanderhalten?** Man schickt sie durch ein Magnetfeld. Schalte es in der Animation ein.
+**Wie kann man die drei Strahlungsarten auseinanderhalten?**
+
+[[Klick]]
+
+Man schickt sie durch ein Magnetfeld. Schalte es in der Animation ein.
 
 • **α-Teilchen** sind positiv und schwer: Sie werden nur wenig abgelenkt.
 • **β⁻-Teilchen** (Elektronen) sind negativ und sehr leicht: Sie werden stark in die andere Richtung abgelenkt.
@@ -427,7 +515,11 @@ T('Wie weit kommt die Strahlung?', """[[Animation magnetfeld]]
 
 [[Animation abschirmung]]
 
-**Kann ein Blatt Papier vor radioaktiver Strahlung schützen?** Bei einer Strahlungsart schon! Probier aus, welche Strahlung wo hängen bleibt.
+**Kann ein Blatt Papier vor radioaktiver Strahlung schützen?**
+
+[[Klick]]
+
+Bei einer Strahlungsart schon! Probier aus, welche Strahlung wo hängen bleibt.
 
 > | Strahlung | Reichweite in Luft | wird aufgehalten von |
 > | α | wenige Zentimeter | einem Blatt Papier oder der obersten Hautschicht |
@@ -440,7 +532,11 @@ A('Übung 2: Strahlung erkennen und abschirmen', ['kp-magnet-mc', 'kp-strahlung'
 
 T('Halbwertszeit: die Uhr im Atomkern', """[[Animation zerfall]]
 
-**Wann zerfällt ein bestimmter C-14-Kern?** Morgen? In 10 000 Jahren? Das kann niemand vorhersagen. Der Zerfall eines einzelnen Kerns ist **reiner Zufall**.
+**Wann zerfällt ein bestimmter C-14-Kern?** Morgen? In 10 000 Jahren?
+
+[[Klick]]
+
+Das kann niemand vorhersagen. Der Zerfall eines einzelnen Kerns ist **reiner Zufall**.
 
 Bei sehr vielen Kernen gibt es aber eine feste Regel. Starte die Animation und schau, wie viele Kerne nach jeder Halbwertszeit noch übrig sind.
 
@@ -485,7 +581,11 @@ Seit Ötzis Tod sind etwa 5300 Jahre vergangen, also noch nicht ganz eine Halbwe
 
 A('Übung 4: Altersbestimmung', ['kp-oetzi-klick', 'kp-alter', 'kp-tscherno-tab', 'kp-dino-mc'])
 
-T('Wie wirkt Strahlung auf den Körper?', """**Warum ist radioaktive Strahlung gefährlich?** Sie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerstört chemische Bindungen. Am schlimmsten sind Schäden an der Erbsubstanz **DNA**. Viele Schäden kann die Zelle reparieren, aber nicht alle.
+T('Wie wirkt Strahlung auf den Körper?', """**Warum ist radioaktive Strahlung gefährlich?**
+
+[[Klick]]
+
+Sie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerstört chemische Bindungen. Am schlimmsten sind Schäden an der Erbsubstanz **DNA**. Viele Schäden kann die Zelle reparieren, aber nicht alle.
 
 • **Strahlenkrankheit:** Nach einer sehr hohen Dosis in kurzer Zeit (ab etwa 1 Sv) wird man krank: Übelkeit, Haarausfall, Blutbildung gestört. Ab etwa 5 Sv ist sie oft tödlich. Je höher die Dosis, desto schwerer die Krankheit.
 • **Spätschäden** (Krebs, Erbschäden): Sie können schon bei kleinen Dosen auftreten. Die Dosis bestimmt hier nicht, wie schwer die Krankheit ist, sondern **wie wahrscheinlich** sie ist.
@@ -498,7 +598,11 @@ T('Wie wirkt Strahlung auf den Körper?', """**Warum ist radioaktive Strahlung g
 
 **Erstaunlich:** Eine tödliche Dosis von 5 Gy sind bei 70 kg Körpermasse nur 350 J. So viel Energie nimmt man mit einem Schluck warmem Tee auf! Gefährlich ist nicht die Energiemenge, sondern dass die Strahlung gezielt einzelne Moleküle zerstört.""")
 
-T('Strahlung im Alltag und Strahlenschutz', """**Wie viel Strahlung bekommst du ohnehin jedes Jahr ab?** In Österreich sind es im Mittel rund **4,5 mSv pro Jahr**:
+T('Strahlung im Alltag und Strahlenschutz', """**Wie viel Strahlung bekommst du ohnehin jedes Jahr ab?**
+
+[[Klick]]
+
+In Österreich sind es im Mittel rund **4,5 mSv pro Jahr**:
 • **natürliche Strahlung**, etwa 2,8 mSv: Mehr als die Hälfte davon kommt vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.
 • **Medizin**, etwa 1,7 mSv: vor allem Computertomografie (CT) und Röntgen. Tschernobyl trägt heute weniger als 0,01 mSv bei.
 
@@ -536,19 +640,19 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 **Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre.""")
 
 v = [
- {'id': 'v-ph2-atomkern', 'm': 2, 'v': 1, 'titel': 'Der Atomkern',
+ {'id': 'v-ph2-atomkern', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
   'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
   'schritte': atomkern},
- {'id': 'v-ph2-bindung', 'm': 2, 'v': 1, 'titel': 'Bindungsenergie und Massendefekt',
+ {'id': 'v-ph2-bindung', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',
   'schritte': bindung},
- {'id': 'v-ph2-spaltung', 'm': 2, 'v': 1, 'titel': 'Kernspaltung',
+ {'id': 'v-ph2-spaltung', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',
   'beschr': 'Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.',
   'schritte': spaltung},
- {'id': 'v-ph2-fusion', 'm': 2, 'v': 1, 'titel': 'Kernfusion',
+ {'id': 'v-ph2-fusion', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernfusion',
   'beschr': 'Was in der Sonne brennt, warum Fusion so heiß sein muss, Tokamak und Laserfusion, Vergleich mit der Kernspaltung. Mit zwei Animationen. Etwa 35 Minuten.',
   'schritte': fusion},
- {'id': 'v-ph2-radioaktivitaet', 'm': 2, 'v': 1, 'titel': 'Radioaktivität und Strahlenschutz',
+ {'id': 'v-ph2-radioaktivitaet', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Radioaktivität und Strahlenschutz',
   'beschr': 'Wie alt ist Ötzi? α-, β- und γ-Strahlung, Halbwertszeit und C-14-Methode, Wirkung auf den Körper, Strahlung im Alltag und Strahlenschutz. Mit vier Animationen, ohne Zerfallsgesetz. Etwa 60 Minuten.',
   'schritte': radio},
 ]

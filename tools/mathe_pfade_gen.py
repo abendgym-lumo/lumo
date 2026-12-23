@@ -15,6 +15,8 @@ A=lambda titel,ids: schritte.append({'typ':'aufgaben','titel':titel,'aufgaben':i
 
 T('Worum geht es?',"""Dein Monatsticket wird teurer, am Vormittag wird es wärmer, ein Auto wird schneller. Überall ändert sich etwas. **Aber wie beschreibt man, wie stark?**
 
+[[Klick]]
+
 In diesem Lernpfad lernst du vier Antworten auf diese Frage kennen:
 1. Um wie viel hat sich etwas geändert? (absolute Änderung)
 2. Um wie viel Prozent? (relative Änderung)
@@ -26,25 +28,41 @@ Die momentane Änderungsrate ist die Grundidee der Differenzialrechnung. Am Ende
 T('Absolute und relative Änderung',"""Ein Monatsticket kostete bisher 40 €. Jetzt kostet es 50 €.
 
 **Frage 1: Um wie viel Euro ist das Ticket teurer geworden?**
+
+[[Klick]]
+
 50 € − 40 € = 10 €
 Das ist die **absolute Änderung**. Sie hat dieselbe Einheit wie die Größe selbst, hier Euro.
 
 **Frage 2: Um wie viel Prozent ist das Ticket teurer geworden?**
+
+[[Klick]]
+
 Dazu vergleichst du die 10 € mit dem alten Preis: [[10 € | 40 €]] = 0,25 = 25 %
 Das ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in Prozent an.
 
 > **Absolute Änderung** = neuer Wert − alter Wert   (Einheit wie die Größe, z. B. €)
 > **Relative Änderung** = [[neuer Wert − alter Wert | alter Wert]]   (ohne Einheit, meist in %)
 
-**Warum braucht man beide?** 10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € wären es nur [[10 € | 400 €]] = 2,5 %. Die relative Änderung macht Änderungen vergleichbar.
+**Warum braucht man beide?**
+
+[[Klick]]
+
+10 € mehr sind bei einem Ticket um 40 € viel. Bei einer Jahreskarte um 400 € wären es nur [[10 € | 400 €]] = 2,5 %. Die relative Änderung macht Änderungen vergleichbar.
 
 **Und umgekehrt?** Das Ticket wird wieder billiger, von 50 € auf 40 €.
+
+[[Klick]]
 
 | | vorher | nachher | absolute Änderung | relative Änderung |
 | teurer | 40 € | 50 € | +10 € | [[10 | 40]] = +25 % |
 | billiger | 50 € | 40 € | −10 € | [[−10 | 50]] = −20 % |
 
-Das Minus zeigt die Abnahme. **Aber warum −20 % und nicht −25 %?** Jetzt ist 50 € der Anfangswert. Geteilt wird immer durch den Anfangswert.""")
+Das Minus zeigt die Abnahme. **Aber warum −20 % und nicht −25 %?**
+
+[[Klick]]
+
+Jetzt ist 50 € der Anfangswert. Geteilt wird immer durch den Anfangswert.""")
 
 A('Übung 1: absolut und relativ',['m6-ae-absolut','m6-ae-relativ','m6-ae-luecke'])
 
@@ -58,12 +76,19 @@ T('Mittlere Änderungsrate (Differenzenquotient)',"""An einem Frühlingstag wird
 | Temperatur in °C | 10 | 11 | 12 | 15 | 18 |
 
 **Frage: Wie schnell ist es zwischen 8 und 12 Uhr wärmer geworden?**
+
+[[Klick]]
+
 „8 °C wärmer“ ist die absolute Änderung. Sie sagt aber nicht, wie schnell das ging: in 4 Stunden oder in 4 Tagen? Darum teilst du durch die vergangene Zeit:
 [[18 °C − 10 °C | 12 h − 8 h]] = [[8 °C | 4 h]] = 2 °C pro Stunde
 
 [[Grafik 1]]
 
-**Was heißt „im Mittel“?** In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.
+**Was heißt „im Mittel“?**
+
+[[Klick]]
+
+In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer, danach schnell. Die mittlere Änderungsrate tut so, als wäre es gleichmäßig gegangen. Das zeigt die rote Gerade, die **Sekante**. Ihre Steigung liest du am grünen Steigungsdreieck ab: [[8 °C | 4 h]] = 2 °C pro Stunde.
 
 **Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. In unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2
 
@@ -80,9 +105,16 @@ g_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36
 T('Momentane Änderungsrate: Wie schnell genau jetzt?',"""Ein Auto fährt auf der Autobahn in 2 Stunden 180 km. Im Mittel sind das [[180 km | 2 h]] = 90 km/h.
 
 **Frage: Was zeigt der Tacho genau jetzt, in dem Moment, in dem du hinschaust?**
+
+[[Klick]]
+
 Vielleicht 130 km/h, vielleicht 60 km/h im Baustellenbereich. Die 90 km/h sind eine mittlere Geschwindigkeit für zwei Stunden. Der Tacho zeigt die Geschwindigkeit in einem Augenblick: die **momentane Geschwindigkeit**.
 
-**Kann man die ausrechnen?** Wir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:
+**Kann man die ausrechnen?**
+
+[[Klick]]
+
+Wir schauen uns ein Auto an, das an der Ampel losfährt und dabei immer schneller wird. Gemessen wird der Weg s, den es nach t Sekunden zurückgelegt hat:
 
 | t in s | 0 | 1 | 2 | 3 | 4 | 5 |
 | s in m | 0 | 1 | 4 | 9 | 16 | 25 |
@@ -92,6 +124,9 @@ Der Weg ist also s(t) = t².
 [[Grafik 1]]
 
 **Wie schnell ist das Auto genau 3 Sekunden nach dem Start?**
+
+[[Klick]]
+
 Ein erster Versuch ist die mittlere Geschwindigkeit zwischen 3 s und 5 s:
 [[s(5) − s(3) | 5 − 3]] = [[25 m − 9 m | 5 s − 3 s]] = [[16 m | 2 s]] = 8 m/s
 Das ist aber ein Durchschnitt über 2 Sekunden, und das Auto wird in dieser Zeit immer schneller. Genau bei 3 s ist es also langsamer als 8 m/s.
@@ -114,13 +149,20 @@ Genau 3 Sekunden nach dem Start fährt das Auto also mit **6 m/s**. Das sind 6 �
 [[Grafik 1]]
 
 **Frage: Warum setzt man nicht einfach b = 3 ein?**
+
+[[Klick]]
+
 Dann wäre das Zeitintervall 0 Sekunden lang: [[s(3) − s(3) | 3 − 3]] = [[0 | 0]]. Durch 0 kann man nicht dividieren. Darum lässt man b nur immer näher an 3 heranrücken, ohne dass b gleich 3 wird. Man sagt: b **strebt gegen** 3, kurz b → 3. Die Zahl, der die Ergebnisse dabei immer näher kommen, heißt **Grenzwert** oder **Limes** (lateinisch für Grenze):
 
 v(3) = [[lim b → 3]] [[s(b) − s(3) | b − 3]] = 6 m/s
 
 Gelesen: „Limes für b gegen 3 von s(b) minus s(3) durch b minus 3“.
 
-**Und am Graphen?** Rückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.
+**Und am Graphen?**
+
+[[Klick]]
+
+Rückt B immer näher an A heran, dreht sich die Sekante und wird zur **Tangente** im Punkt (3 | 9). Die momentane Geschwindigkeit ist die Steigung dieser Tangente.
 
 **Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.
 
@@ -132,9 +174,17 @@ In der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal m
 f′(x) = [[lim x₁ → x]] [[f(x₁) − f(x) | x₁ − x]]     oder     f′(x) = [[lim Δx → 0]] [[f(x + Δx) − f(x) | Δx]]
 Manche Bücher schreiben „Differentialquotient“ mit t. Beides ist richtig.
 
-**Was bedeutet f′(a) im Kontext?** Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.
+**Was bedeutet f′(a) im Kontext?**
 
-**Geht das auch schneller?** Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].""",[g_tan])
+[[Klick]]
+
+Beim Auto ist s′(3) = 6. Das heißt: Genau 3 Sekunden nach dem Start fährt das Auto mit 6 m/s. Die Einheit ist wie bei der mittleren Änderungsrate „Einheit von f pro Einheit von x“, hier Meter pro Sekunde.
+
+**Geht das auch schneller?**
+
+[[Klick]]
+
+Jedes Mal mit immer kürzeren Intervallen zu rechnen, ist mühsam. Mit den **Ableitungsregeln** bekommst du f′(a) in einer Zeile. Die lernst du im [[Lernpfad: Ableitungsregeln]].""",[g_tan])
 
 A('Übung 3: momentane Änderungsrate',['m6-ae-tangente-ablesen','m6-ae-fall','m6-ae-limes','m6-ae-mittel-momentan','m6-d-deuten'])
 
@@ -160,6 +210,8 @@ T('Worum geht es?',"""Im [[Lernpfad: Änderungsraten]] hast du ausgerechnet, wie
 
 **Frage: Und wie schnell fährt es nach 4 Sekunden? Nach 10 Sekunden? Musst du jedes Mal von vorne anfangen?**
 
+[[Klick]]
+
 Zum Glück nicht. In diesem Lernpfad findest du heraus:
 1. Die Ableitung ist selbst eine Funktion: die **Ableitungsfunktion** f′.
 2. Für Potenzen wie x², x³ oder x⁵ gibt es eine einfache Regel.
@@ -178,11 +230,21 @@ Das Auto fährt wieder an der Ampel los, sein Weg ist s(t) = t² (s in Metern, t
 
 [[Grafik 1]]
 
+[[Klick]]
+
 Die Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach rechts und Δs Meter nach oben. Die Geschwindigkeit ist [[Δs | Δt]], zum Beispiel bei t = 2: [[8 m | 2 s]] = 4 m/s.
 
-**Was bedeutet die Tangente?** Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann führe es entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.
+**Was bedeutet die Tangente?**
 
-**Was fällt dir auf?** Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)
+[[Klick]]
+
+Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann führe es entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.
+
+**Was fällt dir auf?**
+
+[[Klick]]
+
+Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)
 
 > **Ableitungsfunktion:** f′ gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.
 > Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.
@@ -204,6 +266,9 @@ T('Die Potenzregel',"""In der Übung hast du zwei Muster gefunden:
 | f′(x) | 2 · x | 3 · x² |
 
 **Frage: Was ist dann wohl die Ableitung von x⁴?**
+
+[[Klick]]
+
 Schau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner. Also ist (x⁴)′ = 4 · x³.
 
 > **Potenzregel:** f(x) = xⁿ   →   f′(x) = n · xⁿ⁻¹
@@ -218,7 +283,11 @@ In der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt d
 | f(x) | x⁵ | x¹⁰ | x² | x |
 | f′(x) | 5x⁴ | 10x⁹ | 2x | 1 |
 
-**Und warum ist (x)′ = 1?** x ist x¹. Nach der Regel ergibt das 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.""",[g_x3])
+**Und warum ist (x)′ = 1?**
+
+[[Klick]]
+
+x ist x¹. Nach der Regel ergibt das 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.""",[g_x3])
 
 A('Übung 2: Potenzregel',['m6-ar-potenz-luecke','m6-ar-x3-wert','m-d-steigung'])
 
@@ -233,7 +302,11 @@ g_konst={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':3
   'marken':[{'x':3,'y':9,'t':'(3 | 9)','pos':'r'},{'x':3,'y':19,'t':'(3 | 19)','pos':'ol'}],
   'unter':'Blau: Auto A mit s(t) = t². Rot: Auto B mit s(t) = t² + 10, startet 10 m weiter vorne. Lila: die Tangenten bei t = 3. Sie sind parallel, beide haben die Steigung 6.'}
 T('Faktoren und Konstanten',"""**Frage: Wie schnell ist ein fallender Stein nach 2 Sekunden?**
-Ein Stein fällt von einer Brücke. Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen (mit g = 10 m/s²). Im Lernpfad Änderungsraten hast du das mit immer kürzeren Intervallen bestimmt: 20 m/s. Jetzt geht es in einer Zeile:
+Ein Stein fällt von einer Brücke. Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen (mit g = 10 m/s²).
+
+[[Klick]]
+
+Im Lernpfad Änderungsraten hast du das mit immer kürzeren Intervallen bestimmt: 20 m/s. Jetzt geht es in einer Zeile:
 
 v(t) = s′(t) = 5 · 2t = 10t, also v(2) = 10 · 2 = 20 m/s
 
@@ -249,6 +322,8 @@ Aus der Physik kennst du das Ergebnis: v = g · t = 10 · t.
 **Frage: Was ändert sich, wenn ein Auto 10 m weiter vorne startet?**
 Auto A fährt an der Ampel los: s(t) = t². Auto B startet zur gleichen Zeit 10 m weiter vorne: s(t) = t² + 10. Auto B ist immer 10 m voraus. Ist es deshalb auch schneller?
 
+[[Klick]]
+
 [[Grafik 2]]
 
 Nein. Der Graph von B ist nur um 10 nach oben verschoben. Die Tangenten bei t = 3 sind parallel, beide Autos fahren gerade 6 m/s.
@@ -263,7 +338,10 @@ g_summe={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':5
 T('Die Summenregel',"""**Frage: Ein Auto fährt mit 5 m/s über die Haltelinie, als die Ampel grün wird, und gibt dann Gas. Wie schnell ist es nach 3 Sekunden?**
 Sein Weg setzt sich aus zwei Teilen zusammen: 5 · t vom gleichmäßigen Fahren und t² vom Gasgeben.
 s(t) = 5t + t²
+
 [[Grafik 1]]
+
+[[Klick]]
 
 Jeder Teil wird für sich abgeleitet, dann wird addiert:
 v(t) = s′(t) = 5 + 2t, also v(3) = 5 + 6 = 11 m/s
@@ -298,9 +376,9 @@ Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die m
 A('Selbsttest',['m6-ar-st-2aus5','m6-ar-st-wurf','m6-ar-st-drohne'])
 ableitungsregeln=schritte
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':6,'neu':'Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':7,'neu':'Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':4,'neu':'Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':5,'neu':'Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.','schritte':ableitungsregeln}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
