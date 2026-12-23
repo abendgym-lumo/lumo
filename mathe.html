@@ -6134,7 +6134,7 @@ ANIM.rutherford={unter:'Stark vergrößert: eine Reihe Goldatome aus der Folie. 
   const W=560,H=330,FX=300;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Simulation des Streuversuchs von Rutherford: α-Teilchen fliegen auf Goldatome');
   const AT=[52,104,156,208,260];let kern=true,ps=[],sp=0,z=[0,0,0];const r=aRnd(Date.now()%100000+11);
   const d=animCtl(box);const b1=animBtn(d,'Erwartung: Rosinenkuchen',()=>setM(false)),b2=animBtn(d,'Wirklichkeit: Atomkern',()=>setM(true));animBtn(d,'↺ Zähler auf 0',()=>{z=[0,0,0]});
-  function setM(k){kern=k;ps=[];z=[0,0,0];b1.classList.toggle('pri',!k);b2.classList.toggle('pri',k)}setM(true);
+  function setM(k){kern=k;ps=[];z=[0,0,0];b1.classList.toggle('pri',!k);b2.classList.toggle('pri',k)}setM(false);
   /* Ablenkung nach Rutherford: tan(θ/2) = KC / b (b = Abstand der Flugbahn vom Kern in Pixeln) */
   const KC=0.6,V=230;
   animLoop(box,(dt,t)=>{sp-=dt;if(sp<=0){sp=0.08;ps.push({x:-4,y:32+r()*252,vx:V,vy:0})}
@@ -6538,6 +6538,44 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
+  unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
+  svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
+   const cx=190,cy=188,R=128;s+=svgT(16,26,'Rosinenkuchenmodell (Thomson, 1904)',{s:18,b:1});
+   s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="url(#rkG)" stroke="#d68a2e" stroke-width="2"/>`;
+   for(let gy=-100;gy<=100;gy+=34)for(let gx=-110;gx<=110;gx+=34){const ox=(Math.round(gy/34)%2)*17;const px=gx+ox,py=gy;if(Math.hypot(px,py)<R-16)s+=svgT(cx+px,cy+py+6,'+',{s:17,b:1,c:'#e65100',a:'middle'}).replace('<text','<text fill-opacity=".55"')}
+   const E=[[-70,-62],[8,-84],[72,-50],[-96,6],[-28,-12],[44,10],[96,26],[-62,62],[10,72],[66,82],[-8,118-14],[-104,-40]];
+   E.forEach(([a,b])=>{s+=`<circle cx="${cx+a}" cy="${cy+b}" r="10" fill="#1f6feb" stroke="#0b3a8a" stroke-width="1"/>`+svgT(cx+a,cy+b+5,'−',{s:16,b:1,c:'#fff',a:'middle'})});
+   s+=`<line x1="${cx+72+10}" y1="${cy-50-4}" x2="350" y2="102" stroke="#555" stroke-width="1.2"/><line x1="${cx+96-8}" y1="${cy+26+40}" x2="350" y2="236" stroke="#555" stroke-width="1.2"/>`;
+   s+=svgT(356,96,'Elektronen',{s:15,b:1,c:'#1f4e9e'})+svgT(356,115,'negativ geladen, stecken',{s:13})+svgT(356,132,'darin wie Rosinen',{s:13});
+   s+=svgT(356,230,'positive Ladung und Masse',{s:15,b:1,c:'#b45309'})+svgT(356,249,'gleichmäßig über das',{s:13})+svgT(356,266,'ganze Atom verteilt',{s:13});
+   s+=svgT(16,334,'Insgesamt ist das Atom elektrisch neutral.',{s:14,c:'#333'});return s}},
+ rutherford_aufbau:{alt:'Aufbau des Versuchs von oben: Ein radioaktiver Stoff in einem Bleiblock sendet durch einen schmalen Kanal einen Strahl α-Teilchen auf eine hauchdünne Goldfolie. Ein Leuchtschirm mit Mikroskop lässt sich im Kreis um die Folie drehen; man zählt die Lichtblitze unter verschiedenen Winkeln. Alles befindet sich im Vakuum.',
+  unter:'Versuch von Geiger und Marsden unter Rutherford (1909 bis 1911), von oben gesehen, nicht maßstäblich. Jedes α-Teilchen, das auf den Leuchtschirm trifft, erzeugt einen winzigen Lichtblitz.',
+  svg(){let s='';const fx=318,fy=190,R=112;s+=svgT(16,26,'Aufbau des Versuchs (von oben gesehen)',{s:18,b:1});
+   s+=`<rect x="8" y="44" width="544" height="270" rx="16" fill="#f4f7fb" stroke="#b0bec5" stroke-dasharray="6 4"/>`+svgT(20,64,'Vakuum',{s:13,c:'#546e7a'});
+   /* Bleiblock mit Quelle und Kanal */
+   s+=`<rect x="34" y="152" width="96" height="76" rx="4" fill="#78909c" stroke="#455a64" stroke-width="1.5"/><rect x="58" y="186" width="72" height="8" fill="#f4f7fb"/><circle cx="58" cy="190" r="10" fill="#ff8a65" stroke="#bf360c" stroke-width="1.5"/>`;
+   s+=svgT(82,146,'Bleiblock',{s:13,b:1,c:'#37474f',a:'middle'})+svgT(82,246,'radioaktiver Stoff',{s:13,c:'#bf360c',a:'middle'})+svgT(82,262,'(α-Strahler)',{s:13,c:'#bf360c',a:'middle'});
+   /* Strahl */
+   s+=`<line x1="132" y1="190" x2="${fx-8}" y2="190" stroke="#c62828" stroke-width="3"/><polygon points="${fx-6},190 ${fx-18},184 ${fx-18},196" fill="#c62828"/>`+svgT(168,180,'α-Strahl',{s:14,b:1,c:'#c62828',a:'middle'});
+   /* Weg des drehbaren Schirms */
+   s+=`<circle cx="${fx}" cy="${fy}" r="${R}" fill="none" stroke="#9e9e9e" stroke-width="1.3" stroke-dasharray="5 5"/>`;
+   /* Goldfolie */
+   s+=`<rect x="${fx-2}" y="${fy-38}" width="4" height="76" fill="#f9a825" stroke="#a66b00" stroke-width="1"/>`+svgT(fx,fy+60,'hauchdünne',{s:13,b:1,c:'#8a5a00',a:'middle'})+svgT(fx,fy+76,'Goldfolie',{s:13,b:1,c:'#8a5a00',a:'middle'});
+   s+=svgT(fx+32,fy+8,'?',{s:28,b:1,c:'#c62828',a:'middle'});
+   /* Leuchtschirm mit Mikroskop bei -40° */
+   const w=-40*Math.PI/180,sx=fx+R*Math.cos(w),sy=fy+R*Math.sin(w),a1=w-0.2,a2=w+0.2;
+   s+=`<path d="M${(fx+R*Math.cos(a1)).toFixed(1)} ${(fy+R*Math.sin(a1)).toFixed(1)} A${R} ${R} 0 0 1 ${(fx+R*Math.cos(a2)).toFixed(1)} ${(fy+R*Math.sin(a2)).toFixed(1)}" fill="none" stroke="#7cb342" stroke-width="7" stroke-linecap="round"/>`;
+   const mx=fx+(R+10)*Math.cos(w),my=fy+(R+10)*Math.sin(w),ex=fx+(R+44)*Math.cos(w),ey=fy+(R+44)*Math.sin(w);
+   s+=`<line x1="${mx.toFixed(1)}" y1="${my.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}" stroke="#37474f" stroke-width="11" stroke-linecap="round"/><line x1="${ex.toFixed(1)}" y1="${ey.toFixed(1)}" x2="${(ex+8*Math.cos(w)).toFixed(1)}" y2="${(ey+8*Math.sin(w)).toFixed(1)}" stroke="#263238" stroke-width="7" stroke-linecap="round"/>`;
+   /* Drehpfeil entlang des Kreises */
+   const b1=-5*Math.PI/180,b2=-25*Math.PI/180,r2=R+16;s+=`<path d="M${(fx+r2*Math.cos(b1)).toFixed(1)} ${(fy+r2*Math.sin(b1)).toFixed(1)} A${r2} ${r2} 0 0 0 ${(fx+r2*Math.cos(b2)).toFixed(1)} ${(fy+r2*Math.sin(b2)).toFixed(1)}" fill="none" stroke="#1565c0" stroke-width="2"/>`;
+   const tx=fx+r2*Math.cos(b1),ty=fy+r2*Math.sin(b1);s+=`<polygon points="${tx.toFixed(1)},${(ty+7).toFixed(1)} ${(tx-5).toFixed(1)},${(ty-3).toFixed(1)} ${(tx+6).toFixed(1)},${(ty-2).toFixed(1)}" fill="#1565c0"/>`;
+   s+=svgT(452,248,'Leuchtschirm',{s:13,b:1,c:'#558b2f'})+svgT(452,264,'mit Mikroskop,',{s:13})+svgT(452,280,'um die Folie',{s:13})+svgT(452,296,'drehbar',{s:13});
+   s+=`<line x1="${(sx+4).toFixed(1)}" y1="${(sy+10).toFixed(1)}" x2="470" y2="236" stroke="#555"/>`;
+   s+=svgT(16,334,'Gezählt werden die Lichtblitze unter verschiedenen Winkeln.',{s:13,c:'#333'});return s}},
+
  strahlenbelastung:{alt:'Balken: mittlere Strahlenbelastung in Österreich, rund 6 mSv pro Person und Jahr. Natürlich 4,3 mSv: Radon 3,0 mSv, Weltall und Gestein 1,0 mSv, Nahrung und Trinkwasser 0,3 mSv. Künstlich 1,7 mSv: Medizin, vor allem CT und Röntgen. Tschernobyl, Kernwaffentests und Technik zusammen unter 0,03 mSv.',
   unter:'Mittelwerte für Österreich (Daten: BMK, Radioaktivität und Strahlung in Österreich 2023). Radon wird seit 2021 neu berechnet, ältere Quellen nennen 1,5 mSv für Radon und 4,5 mSv insgesamt. Wer viel fliegt, auf Granit wohnt oder ein CT bekommt, hat mehr.',
   svg(){const k=520/6,x0=20,seg=[['Radon 3,0',3.0,'#b84a00'],['1,0',1.0,'#6a4c93'],['0,3',0.3,'#2e7d32'],['Medizin 1,7',1.7,'#1565c0']];let s='',xa=x0;const mx=[];

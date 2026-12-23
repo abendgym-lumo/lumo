@@ -43,21 +43,34 @@ g_nuklid = {'x': 'Protonenzahl Z', 'y': 'Neutronenzahl N', 'xmax': 100, 'ymax': 
                {'x': 82, 'y': 126, 't': 'Pb-208', 'pos': 'r'}, {'x': 92, 'y': 146, 't': 'U-238 (radioaktiv)', 'pos': 'l'}],
     'unter': 'Vereinfacht: Jeder grüne Punkt ist ein stabiler Kern. Schwere Kerne brauchen mehr Neutronen als Protonen.'}
 
-T('Ein Schuss auf eine Goldfolie', """[[Animation rutherford]]
-
-**Wie sieht ein Atom innen aus?** Ist es massiv wie eine Billardkugel?
+T('Ein Schuss auf eine Goldfolie', """**Wie sieht ein Atom innen aus?** Ist es massiv wie eine Billardkugel?
 
 [[Klick]]
 
+[[Bild rosinenkuchen]]
+
 Um 1900 stellte man es sich wie einen **Rosinenkuchen** vor: eine gleichmäßig verteilte, positiv geladene Masse, in der die negativen Elektronen stecken wie Rosinen (Modell von Thomson).
 
-Ernest Rutherford wollte das 1909 bis 1911 mit Hans Geiger und Ernest Marsden prüfen. Sie schossen **α-Teilchen** (kleine, schnelle, positiv geladene Teilchen) auf eine hauchdünne **Goldfolie**.
+[[Klick]]
+
+[[Bild rutherford_aufbau]]
+
+Ernest Rutherford wollte das 1909 bis 1911 mit Hans Geiger und Ernest Marsden prüfen. Sie schossen **α-Teilchen** (kleine, schnelle, positiv geladene Teilchen) auf eine hauchdünne **Goldfolie**. Wo ein α-Teilchen auf den Leuchtschirm traf, blitzte er kurz auf.
+
+**Was erwartest du nach dem Rosinenkuchenmodell?** Wohin fliegen die α-Teilchen?
+
+[[Klick]]
+
+**Erwartung:** Alle α-Teilchen fliegen fast ungestört durch, so wie eine Gewehrkugel durch einen Kuchen.
+
+[[Klick]]
+
+[[Animation rutherford]]
 
 **Probier es aus:** Stell zuerst „Erwartung: Rosinenkuchen“ ein, dann „Wirklichkeit: Atomkern“. Wie viele Teilchen prallen zurück?
 
 [[Klick]]
 
-**Erwartung:** Alle α-Teilchen fliegen fast ungestört durch, so wie eine Gewehrkugel durch einen Kuchen.
 **Beobachtung:** Fast alle flogen tatsächlich geradeaus. Aber ganz wenige wurden stark abgelenkt, einige prallten sogar zurück! Rutherford war verblüfft: als ob eine Kanonenkugel von einem Blatt Papier abprallt.
 
 > **Atommodell von Rutherford:** Das Atom ist fast leer.
@@ -674,7 +687,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 **Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre.""")
 
 v = [
- {'id': 'v-ph2-atomkern', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
+ {'id': 'v-ph2-atomkern', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
   'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
   'schritte': atomkern},
  {'id': 'v-ph2-bindung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
