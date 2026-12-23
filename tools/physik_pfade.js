@@ -3,8 +3,8 @@
  {
   "id": "v-ph2-atomkern",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Der Atomkern",
   "beschr": "Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.",
   "schritte": [
@@ -33,7 +33,7 @@
    {
     "typ": "text",
     "titel": "Was hält den Kern zusammen?",
-    "text": "[[Animation kernkraft]]\n\nIm Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**\n\n[[Klick]]\n\nDie Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren, drücken einander mit rund **230 N** weg. So stark zieht die Erde an einem Koffer mit 23 kg, und das bei winzigen Teilchen!\n\nEs muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.\n\n**Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.\n\n[[Klick]]\n\n> | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |\n> | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |\n> | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |\n> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |\n> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |\n\nDie schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen."
+    "text": "[[Animation kernkraft]]\n\nIm Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**\n\n[[Klick]]\n\nDie Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren (ihre Mittelpunkte sind etwa 1,7 · 10⁻¹⁵ m voneinander entfernt), drücken einander mit rund **80 N** weg. So stark zieht die Erde an einem Koffer mit 8 kg, und das bei winzigen Teilchen!\n\nEs muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.\n\n**Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.\n\n[[Klick]]\n\nSobald sich die grünen Bereiche nicht mehr überschneiden (ab etwa 2 · 10⁻¹⁵ m), ist die Kernkraft weg. Zwischen zwei Protonen bleibt die elektrische Abstoßung übrig, zwischen Proton und Neutron wirkt dann gar keine Kraft mehr. Die Kernkraft wirkt also nur zwischen Nukleonen, die sich fast berühren.\n\n> | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |\n> | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |\n> | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |\n> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |\n> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |\n\nDie schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen."
    },
    {
     "typ": "text",

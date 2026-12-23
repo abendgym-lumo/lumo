@@ -102,13 +102,15 @@ Im Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einande
 
 [[Klick]]
 
-Die Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren, drücken einander mit rund **230 N** weg. So stark zieht die Erde an einem Koffer mit 23 kg, und das bei winzigen Teilchen!
+Die Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren (ihre Mittelpunkte sind etwa 1,7 · 10⁻¹⁵ m voneinander entfernt), drücken einander mit rund **80 N** weg. So stark zieht die Erde an einem Koffer mit 8 kg, und das bei winzigen Teilchen!
 
 Es muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.
 
 **Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.
 
 [[Klick]]
+
+Sobald sich die grünen Bereiche nicht mehr überschneiden (ab etwa 2 · 10⁻¹⁵ m), ist die Kernkraft weg. Zwischen zwei Protonen bleibt die elektrische Abstoßung übrig, zwischen Proton und Neutron wirkt dann gar keine Kraft mehr. Die Kernkraft wirkt also nur zwischen Nukleonen, die sich fast berühren.
 
 > | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |
 > | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |
@@ -672,7 +674,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 **Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre.""")
 
 v = [
- {'id': 'v-ph2-atomkern', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
+ {'id': 'v-ph2-atomkern', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
   'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
   'schritte': atomkern},
  {'id': 'v-ph2-bindung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',

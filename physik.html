@@ -176,7 +176,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .pgraph{margin:8px 0 14px}
-.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#1e8449;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
+.anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#17703d;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
 @media(min-width:900px){.tevor{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding-right:4px}}
 .tevor:focus-visible{outline:3px solid #1f4e9e;outline-offset:2px}
 .ktab{width:100%;border-collapse:collapse;font-size:13.5px}.ktab th,.ktab td{border:1px solid #bbb;padding:5px 7px;vertical-align:top;text-align:left}.ktab thead th{background:#f1f3f8}.ktab tbody th{white-space:nowrap}.ktab .kz{color:#555;font-size:12px;margin-top:3px;line-height:1.35}
@@ -1876,8 +1876,8 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
  {
   "id": "v-ph2-atomkern",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Der Atomkern",
   "beschr": "Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.",
   "schritte": [
@@ -1906,7 +1906,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was hält den Kern zusammen?",
-    "text": "[[Animation kernkraft]]\n\nIm Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**\n\n[[Klick]]\n\nDie Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren, drücken einander mit rund **230 N** weg. So stark zieht die Erde an einem Koffer mit 23 kg, und das bei winzigen Teilchen!\n\nEs muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.\n\n**Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.\n\n[[Klick]]\n\n> | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |\n> | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |\n> | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |\n> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |\n> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |\n\nDie schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen."
+    "text": "[[Animation kernkraft]]\n\nIm Urankern sitzen 92 Protonen dicht gedrängt. Gleiche Ladungen stoßen einander ab. **Warum fliegt der Kern nicht auseinander?**\n\n[[Klick]]\n\nDie Abstoßung ist gewaltig: Zwei Protonen, die sich im Kern berühren (ihre Mittelpunkte sind etwa 1,7 · 10⁻¹⁵ m voneinander entfernt), drücken einander mit rund **80 N** weg. So stark zieht die Erde an einem Koffer mit 8 kg, und das bei winzigen Teilchen!\n\nEs muss also eine noch stärkere Anziehung geben: die **Kernkraft** (starke Wechselwirkung). Sie zieht Protonen und Neutronen gleich stark an, reicht aber nur bis zum nächsten Nachbarn, also etwa 2 · 10⁻¹⁵ m weit.\n\n**Probier es aus:** Zieh die beiden Protonen mit dem Regler langsam auseinander. Ab welchem Abstand ist die Kernkraft weg? Was bleibt übrig? Vergleiche dann mit „Proton – Neutron“.\n\n[[Klick]]\n\nSobald sich die grünen Bereiche nicht mehr überschneiden (ab etwa 2 · 10⁻¹⁵ m), ist die Kernkraft weg. Zwischen zwei Protonen bleibt die elektrische Abstoßung übrig, zwischen Proton und Neutron wirkt dann gar keine Kraft mehr. Die Kernkraft wirkt also nur zwischen Nukleonen, die sich fast berühren.\n\n> | Kraft | wirkt zwischen | Reichweite | Rolle im Atomkern |\n> | Kernkraft (starke Wechselwirkung) | allen Nukleonen | nur bis zum Nachbarn | hält den Kern zusammen |\n> | elektrische Kraft | Ladungen | sehr weit | stößt die Protonen ab |\n> | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |\n> | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |\n\nDie schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen."
    },
    {
     "typ": "text",
@@ -3336,12 +3336,12 @@ function kernPunkte(A,Z){if(!KP3[A]){const Rb=0.8*Math.sqrt(A)+0.2,rn=Rb*Math.cb
   const K=KP3[A];return K.Q.map((q,i)=>({x:q[0],y:q[1],z:q[2],rn:K.rn,p:Math.floor((i+1)*Z/A)>Math.floor(i*Z/A)}))}
 /* patch84: Nukleon als Kugel: Glanzpunkt links oben, dunkler Rand; dk (0 vorne … 1 hinten) dunkelt hintere Nukleonen ab */
 const NUK_F={p:['#ffe5e2','#ef5350','#b71c1c','#5c0d0d'],n:['#ffffff','#d5dde3','#7d8b96','#36414a'],g:['#fffde7','#ffee58','#f9a825','#8a5a00']};
-function nukleon(x,px,py,R,p,gelb,dk){const F=NUK_F[gelb?'g':p?'p':'n'],g=x.createRadialGradient(px-R*.38,py-R*.42,R*.04,px+R*.08,py+R*.1,R*1.02);
+function nukleon(x,px,py,R,p,gelb,dk,plus){const F=NUK_F[gelb?'g':p?'p':'n'],g=x.createRadialGradient(px-R*.38,py-R*.42,R*.04,px+R*.08,py+R*.1,R*1.02);
   g.addColorStop(0,F[0]);g.addColorStop(.38,F[1]);g.addColorStop(.82,F[2]);g.addColorStop(1,F[3]);
   x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();
   if(dk>0.02){x.fillStyle=`rgba(12,18,32,${(dk*0.5).toFixed(3)})`;x.beginPath();x.arc(px,py,R,0,7);x.fill()}
   x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=.7;x.beginPath();x.arc(px,py,R,0,7);x.stroke();
-  if(p&&R>=7&&!(dk>0.55))aTxt(x,'+',px,py+.5,{s:Math.round(R*1.15),b:1,c:dk>0.3?'rgba(255,255,255,.7)':'#fff',a:'center',bl:'middle'})}
+  if(p&&plus!==false&&R>=7&&!(dk>0.55))aTxt(x,'+',px,py+.5,{s:Math.round(Math.min(R*1.15,28)),b:1,c:dk>0.3?'rgba(255,255,255,.7)':'#fff',a:'center',bl:'middle'})}
 /* kernProj: dreht den Kern langsam um die senkrechte Achse (leicht von oben gesehen), Perspektive, sortiert von hinten nach vorne.
    Markierte (gelb) Nukleonen kommen zuletzt, damit man sie sieht. */
 function kernProj(P,t){const a=(t||0)*0.35,ca=Math.cos(a),sa=Math.sin(a),b=0.42,cb=Math.cos(b),sb=Math.sin(b);let Rb=0.5;
@@ -3589,36 +3589,41 @@ ANIM.rutherford={unter:'Stark vergrößert: eine Reihe Goldatome aus der Folie. 
     aTxt(x,`geradeaus: ${z[0]}`,10,318,{s:17,b:1,c:'#1e8449'});aTxt(x,`stark abgelenkt: ${z[1]}`,175,318,{s:17,b:1,c:'#b26a00'});aTxt(x,`zurückgeprallt: ${z[2]}`,385,318,{s:17,b:1,c:'#c0392b'})})}};
 
 /* ---------- Kernkraft und elektrische Abstoßung ---------- */
-ANIM.kernkraft={unter:'Verändere den Abstand. Die Pfeile zeigen die Kräfte auf jedes der beiden Teilchen: Sie wirken entlang der Verbindungslinie der Mittelpunkte (damit man sie gut sieht, beginnen sie am Rand der Teilchen). Blau: elektrische Abstoßung (vom anderen Teilchen weg), grün: Kernkraft (zum anderen Teilchen hin). Der grüne Pfeil ist gekürzt: Die Kernkraft ist in Wirklichkeit noch viel stärker.',init(box){
-  /* Kräfte als Pfeile auf der Verbindungslinie der Mittelpunkte (Zentralkräfte; Wirkungslinie durch den Mittelpunkt, zur besseren Sichtbarkeit am Rand des Teilchens begonnen), auf beide Teilchen gleich groß und entgegengesetzt.
-     Maßstab: 140 px = 10⁻¹⁵ m. Blau proportional zur Kraft (230 N ≈ 37 px), Grün fest (gekürzt) und an der Reichweitengrenze schwächer. */
-  const W=560,H=228,PX=140,RW=2,CY=84,R=14;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Kernkraft und elektrische Abstoßung zwischen zwei Nukleonen');
-  let D=1,art='pp';const d=animCtl(box);
+ANIM.kernkraft={unter:'Maßstäblich gezeichnet: Ein Nukleon hat einen Radius von etwa 0,85 · 10⁻¹⁵ m. Grün: Wirkungsbereich der Kernkraft. Sie wirkt nur, solange sich die grünen Bereiche überschneiden, also bis etwa 2 · 10⁻¹⁵ m Abstand der Mittelpunkte. Die Pfeile zeigen die Kräfte auf jedes Teilchen: Sie greifen im Mittelpunkt an und liegen auf der Verbindungslinie. Blau: elektrische Abstoßung (vom anderen Teilchen weg), grün: Kernkraft (zum anderen hin). Der grüne Pfeil ist gekürzt: Die Kernkraft ist noch viel stärker.',init(box){
+  /* patch86 (Johannes 24.12., 00:13): Nukleonen maßstäblich (Radius 0,84 · 10⁻¹⁵ m), Wirkungsbereich als Kreis (Radius = halbe Reichweite, überschneiden ⇔ Abstand < 2 · 10⁻¹⁵ m).
+     Maßstab: 80 px = 10⁻¹⁵ m. Abstand 1,7 (berühren) bis 4 · 10⁻¹⁵ m. Kräfte im Mittelpunkt, auf der Verbindungslinie, auf beide Teilchen gleich groß und entgegengesetzt.
+     Elektrische Abstoßung F = k · e² / r²: 80 N bei 1,7 · 10⁻¹⁵ m; blau 0,6 px/N. Grün fest 58 px (gekürzt, immer länger als Blau), solange sich die Bereiche überschneiden, ab 2,0 null (vereinfachte Reichweite). */
+  const W=560,H=300,PX=80,RW=2,CY=140,R=Math.round(0.84*PX),RH=RW/2*PX;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Zwei Nukleonen, maßstäblich, mit dem Wirkungsbereich der Kernkraft als grünem Kreis. Die Kernkraft wirkt nur, solange sich die Kreise überschneiden. Zwischen zwei Protonen wirkt zusätzlich die elektrische Abstoßung.');
+  let D=1.7,art='pp';const d=animCtl(box);
   const bt={pp:animBtn(d,'Proton – Proton',()=>setA('pp')),pn:animBtn(d,'Proton – Neutron',()=>setA('pn')),nn:animBtn(d,'Neutron – Neutron',()=>setA('nn'))};
-  animSlider(d,'Abstand',1,3.5,0.1,D,v=>`Abstand: ${de(v.toFixed(1))} · 10⁻¹⁵ m`,v=>{D=v;upd()});const info=animInfo(box);
-  /* elektrische Abstoßung zweier Protonen: 230 N bei 10⁻¹⁵ m, nimmt mit 1/Abstand² ab. Kernkraft: sehr stark bis 1,7, bei 2 · 10⁻¹⁵ m vorbei */
-  const fEl=()=>art==='pp'?230/(D*D):0,fK=()=>D<=1.7?1:D>=RW?0:(RW-D)/(RW-1.7);
+  animSlider(d,'Abstand der Mittelpunkte',1.7,4,0.1,D,v=>`Abstand: ${de(v.toFixed(1))} · 10⁻¹⁵ m`,v=>{D=v;upd()});const info=animInfo(box);
+  const fEl=()=>art==='pp'?230.7/(D*D):0,fK=()=>D<RW-1e-9?1:0;
   function setA(a){art=a;Object.entries(bt).forEach(([k,b])=>b.classList.toggle('pri',k===a));upd()}
   function upd(){const e=fEl(),k=fK();
-    info.textContent=k>0?(art==='pp'?'Die Kernkraft ist viel stärker als die Abstoßung: Die Protonen halten zusammen.':'Die Kernkraft zieht die beiden Teilchen zusammen.')
-      :art==='pp'?`Hier wirkt nur die elektrische Abstoßung: ${de(Math.round(e))} N, so viel wie die Gewichtskraft von ${de(Math.max(1,Math.round(e/10)))} kg. Die Protonen fliegen auseinander.`
-      :'Keine Kraft: Die Kernkraft reicht nicht so weit, und ein Neutron hat keine Ladung.'}
+    info.textContent=k>0?(art==='pp'?`Die grünen Bereiche überschneiden sich: Die Kernkraft ist viel stärker als die Abstoßung (${de(Math.round(e))} N). Die Protonen halten zusammen.`:'Die grünen Bereiche überschneiden sich: Die Kernkraft zieht die beiden Teilchen zusammen.')
+      :art==='pp'?`Die grünen Bereiche überschneiden sich nicht mehr: Hier wirkt nur die elektrische Abstoßung, ${de(Math.round(e))} N, so viel wie die Gewichtskraft von ${de(Math.max(1,Math.round(e/10)))} kg. Die Protonen fliegen auseinander.`
+      :'Die grünen Bereiche überschneiden sich nicht mehr: keine Kraft. Die Kernkraft reicht nicht so weit, und ein Neutron hat keine Ladung.'}
   setA('pp');
-  /* Pfeil mit weißem Rand, damit er auch auf dem Teilchen gut sichtbar ist */
   const kp=(x0,x1,col)=>{pfeil(x,x0,CY,x1,CY,'#fff',9);pfeil(x,x0,CY,x1,CY,col,5)};
+  const leg=(px,typ,txt,col)=>{if(typ==='k'){x.fillStyle='rgba(30,132,73,.16)';x.strokeStyle='#1e8449';x.lineWidth=1.3;x.setLineDash([4,3]);x.beginPath();x.arc(px+8,15,8,0,7);x.fill();x.stroke();x.setLineDash([])}else pfeil(x,px,15,px+22,15,col,4);aTxt(x,txt,px+28,20,{s:13,c:col})};
   animLoop(box,(dt,t)=>{x.clearRect(0,0,W,H);const h=D*PX/2,j=fK()>0?0:0.7,x1=W/2-h+Math.sin(t*5)*j,x2=W/2+h+Math.cos(t*5)*j,p1=art!=='nn',p2=art==='pp',e=fEl(),k=fK();
+    leg(12,'b','elektrische Abstoßung','#1f6feb');leg(196,'g','Kernkraft','#1e8449');leg(312,'k','Wirkungsbereich der Kernkraft','#1e8449');
+    /* Maßstab */
+    x.strokeStyle='#555';x.lineWidth=1.5;x.beginPath();x.moveTo(W-12-PX,44);x.lineTo(W-12,44);x.moveTo(W-12-PX,39);x.lineTo(W-12-PX,49);x.moveTo(W-12,39);x.lineTo(W-12,49);x.stroke();aTxt(x,'1 · 10⁻¹⁵ m',W-18-PX,48,{s:12,c:'#555',a:'right'});
+    /* Wirkungsbereiche (überlappen ⇔ Abstand < 2 · 10⁻¹⁵ m) */
+    [x1,x2].forEach(px=>{x.fillStyle=k>0?'rgba(30,132,73,.17)':'rgba(30,132,73,.09)';x.beginPath();x.arc(px,CY,RH,0,7);x.fill()});
+    if(k>0){x.save();x.beginPath();x.arc(x1,CY,RH,0,7);x.clip();x.fillStyle='rgba(30,132,73,.28)';x.beginPath();x.arc(x2,CY,RH,0,7);x.fill();x.restore()}
+    x.strokeStyle='#1e8449';x.lineWidth=1.5;x.setLineDash([6,4]);[x1,x2].forEach(px=>{x.beginPath();x.arc(px,CY,RH,0,7);x.stroke()});x.setLineDash([]);
     /* Verbindungslinie der Mittelpunkte */
-    x.setLineDash([3,4]);x.strokeStyle='#9aa3b5';x.lineWidth=1;x.beginPath();x.moveTo(x1,CY);x.lineTo(x2,CY);x.stroke();x.setLineDash([]);
-    /* Reichweite der Kernkraft, vom linken Teilchen aus gemessen */
-    const ry=CY+60,re=x1+RW*PX;x.strokeStyle='#1e8449';x.lineWidth=1.5;x.setLineDash([6,4]);x.beginPath();x.moveTo(x1,ry);x.lineTo(re,ry);x.stroke();x.setLineDash([]);
-    x.beginPath();x.moveTo(x1,ry-6);x.lineTo(x1,ry+6);x.moveTo(re,ry-6);x.lineTo(re,ry+6);x.stroke();
-    aTxt(x,'Reichweite der Kernkraft (2 · 10⁻¹⁵ m)',Math.min(x1+8,W-300),ry+20,{s:13,c:'#1e8449'});
-    nukleon(x,x1,CY,R,p1);nukleon(x,x2,CY,R,p2);
-    /* Kräfte auf beide Teilchen: gleich groß, entgegengesetzt, Angriffspunkt im Mittelpunkt */
-    if(e>0){const L=Math.max(6,e*0.16);kp(x1-R-2,x1-R-2-L,'#1f6feb');kp(x2+R+2,x2+R+2+L,'#1f6feb');aTxt(x,'Abstoßung',x1-R-Math.max(L,40)/2,CY-22,{s:14,b:1,a:'center',c:'#1f6feb'});aTxt(x,'Abstoßung',x2+R+Math.max(L,40)/2,CY-22,{s:14,b:1,a:'center',c:'#1f6feb'})}
-    if(k>0){const L=Math.min(62,h-R-8)*k;if(L>3){kp(x1+R+2,x1+R+2+L,'#1e8449');kp(x2-R-2,x2-R-2-L,'#1e8449')}aTxt(x,'Kernkraft',W/2,CY-30,{s:14,b:1,a:'center',c:'#1e8449'})}
-    aTxt(x,p1?'Proton':'Neutron',x1,CY+R+20,{s:14,a:'center'});aTxt(x,p2?'Proton':'Neutron',x2,CY+R+20,{s:14,a:'center'});
-    x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,H-34,W,34);
+    nukleon(x,x1,CY,R,p1,false,0,false);nukleon(x,x2,CY,R,p2,false,0,false);
+    x.setLineDash([3,4]);x.strokeStyle='rgba(40,40,60,.55)';x.lineWidth=1;x.beginPath();x.moveTo(x1,CY);x.lineTo(x2,CY);x.stroke();x.setLineDash([]);
+    [[x1,p1],[x2,p2]].forEach(([px,p])=>{if(p)aTxt(x,'+',px,CY-R*0.5,{s:26,b:1,c:'#fff',a:'center',bl:'middle'})});
+    /* Kräfte im Mittelpunkt: gleich groß, entgegengesetzt */
+    if(e>0){const L=Math.max(10,e*0.6);kp(x1,x1-L,'#1f6feb');kp(x2,x2+L,'#1f6feb')}
+    if(k>0){const L=58*k;if(L>3){kp(x1,x1+L,'#1e8449');kp(x2,x2-L,'#1e8449')}}
+    x.fillStyle='#222';[x1,x2].forEach(px=>{x.beginPath();x.arc(px,CY,2.2,0,7);x.fill()});
+    aTxt(x,p1?'Proton':'Neutron',x1,CY+RH+22,{s:14,a:'center'});aTxt(x,p2?'Proton':'Neutron',x2,CY+RH+22,{s:14,a:'center'});
+    x.fillStyle='rgba(255,255,255,.92)';x.fillRect(0,H-34,W,34);
     aTxt(x,'elektrische Abstoßung:',12,H-12,{s:15,c:'#1f6feb'});aTxt(x,e>0?`${de(Math.round(e))} N`:'keine',178,H-12,{s:15,b:1,c:'#1f6feb'});
     aTxt(x,'Kernkraft:',300,H-12,{s:15,c:'#1e8449'});aTxt(x,k>=1?'sehr stark':k>0?'stark':'reicht nicht so weit',376,H-12,{s:15,b:1,c:'#1e8449'})})}};
 
@@ -4087,7 +4092,7 @@ function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.u
 function rich(s,graphs){graphs=graphs||[];const used=new Set();
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
-      return`<div class="scroll"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+      return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
@@ -4120,7 +4125,7 @@ function pfadList(){if(st.wahl?.was==='pf')return wahlHTML('pf');
   const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Lernpfade</h2><span class="sp"></span><button data-act="kpOpen">Mit KI erstellen</button><button class="pri" data-act="wahl" data-v="pf">+ Lernpfad</button></div><p class="mut" style="margin-top:0">Ein Lernpfad führt Schritt für Schritt durch ein Thema: Video, kurze Erklärung, dann Übungsaufgaben mit sofortiger Rückmeldung.</p>`;
   if(!st.pfade.length)return head+pfVorlagenUpdHTML()+`<div class="empty">Noch keine Lernpfade.<br><button class="pri" data-act="wahl" data-v="pf" style="margin-top:12px">+ Lernpfad</button></div>`;
   return head+pfVorlagenUpdHTML()+`<div class="grid">${st.pfade.map(pf=>{const k=klasseById(pf.klasse);const subs=pfadSubs(pf);return`<div class="card${pf.versteckt?' aus':''}"><div class="row small mut"><span class="chip">${esc(k?.name||'ohne Klasse')}</span>${ausChip(pf)}<span>${pf.schritte.length} Schritte</span></div>
-   <h3 style="margin-top:10px">${pfNrB(pf)}${esc(pf.titel)}</h3><p class="small mut" style="margin:0 0 10px">${pf.schritte.map(x=>STEPTYP[x.typ]).join(' → ')||'noch leer'}</p>
+   <h3 style="margin-top:10px;margin-bottom:10px">${pfNrB(pf)}${esc(pf.titel)}</h3>
    <div class="kpis" style="margin:0 0 12px"><div><span>begonnen</span><b>${subs.length}</b></div><div><span>fertig</span><b>${subs.filter(a=>pfDone(pf,a.pfade[pf.id])).length}</b></div></div>
    <div class="row"><button data-act="editPf" data-v="${esc(pf.id)}">Bearbeiten</button><button data-act="testPf" data-v="${esc(pf.id)}">Testen</button><button data-act="praesPf" data-v="${esc(pf.id)}" title="Am Beamer zeigen: ganzer Bildschirm, große Schrift, weiter mit den Pfeiltasten">Präsentieren</button>${skBtn(pf)}${ausBtn(pf,'Pf')}${zurBtn(pf,'Pf')}${subs.length?`<button data-act="fortPf" data-v="${esc(pf.id)}">${st.fortPf===pf.id?'Fortschritt ausblenden':'Fortschritt'}</button>`:''}${delBtn(pf.id,'Pf')}</div>
    ${st.fortPf===pf.id?`<div class="scroll" style="margin-top:12px"><table class="ev"><thead><tr><th>Name</th>${pf.schritte.map((s,i)=>`<th title="${esc(s.titel)}">${i+1}</th>`).join('')}</tr></thead><tbody>${subs.map(a=>`<tr><td>${esc(a.name||'ohne Namen')}</td>${pf.schritte.map((_,i)=>a.pfade[pf.id].done?.[i]?'<td class="c ok1">✓</td>':'<td class="c open">–</td>').join('')}</tr>`).join('')}</tbody></table></div>`:''}</div>`}).join('')}</div>`;
