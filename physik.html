@@ -4369,13 +4369,15 @@ function skBtn(pf, cls) {
   return pf.schritte.some(s => skAufg(s).length) ? `<button${cls ? ` class="${cls}"` : ''} data-act="skAuf" data-v="${esc(pf.id)}" title="Angaben mit Platz zum Rechnen ausdrucken oder als PDF speichern">Skriptum drucken</button>` : '';
 }
 
-/* Platz zum Rechnen in mm je Aufgabenart (Stufe „normal“) */
+/* Platz in mm je Aufgabenart (Stufe „normal“). Jede Aufgabe bekommt mindestens ein kleines Notizfeld
+   (Johannes, 23.12.: Auch bei Lückentexten will man etwas dazuschreiben). */
+const SK_NOTIZ = 15;
 function skMm(t) {
-  if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick') return 0;
+  if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return 20;
-  /* Verständnisfragen in Physik brauchen keinen Rechenplatz, außer alle Antworten sind Zahlen */
-  if (t.typ === 'mc') return window.LZFACH === 'Mathematik' || t.opts.every(o => /\d/.test(o) && o.length < 20) ? 20 : 0;
-  if (t.typ === 'zuord') return window.LZFACH === 'Mathematik' ? 20 : 0;
+  /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
+  if (t.typ === 'mc') return window.LZFACH === 'Mathematik' || t.opts.every(o => /\d/.test(o) && o.length < 20) ? 20 : SK_NOTIZ;
+  if (t.typ === 'zuord') return window.LZFACH === 'Mathematik' ? 20 : SK_NOTIZ;
   return 30;
 }
 const SK_F = { kein: 0, normal: 1, viel: 1.8 };
@@ -4388,7 +4390,7 @@ const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${rT(tpl(t.text, I.vals, {}))}</div>${graphHTML(t, I)}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div><div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div></div>`;
+  return `<div>${rT(tpl(t.text, I.vals, {}))}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div><div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div></div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
@@ -4404,7 +4406,7 @@ function skFrage(t, I) {
   if (t.typ === 'tabelle' && !t.graph) return `<div>${rT(tpl(t.text, I.vals, {}))}</div><div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
-  return h + (t.typ === 'mc' && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
+  return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
 }
 /* Merksätze: der Schritt „Das Wichtigste …“; ohne ihn die Merkboxen der Erklärungen */
 function skMerk(pf) {
@@ -4421,7 +4423,7 @@ function skBlatt() {
     if (!ts.length) return '';
     return `<section><h2>${esc(s.titel || STEPTYP[s.typ])}</h2>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id);
-      return `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${nr ? nr + '.' + (i + 1) + '.' + (j + 1) : (i + 1) + '.' + (j + 1)}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' : skFrage(t, I) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
+      return `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${nr ? nr + '.' + (i + 1) + '.' + (j + 1) : (i + 1) + '.' + (j + 1)}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skFrage(t, I) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
     }).join('')}</section>`;
   }).join('');
   return `<div class="sk-titel"><h1>${nr ? nr + '&ensp;' : ''}${esc(pf.titel)}</h1><span>${esc((klasseById(pf.klasse)?.name || '').replace(' (archiviert)', ''))}</span><span class="sk-name">Name:</span></div>
@@ -4433,7 +4435,7 @@ function skLeiste() {
   return `<div class="row"><button type="button" class="link" data-act="skZu">← Zurück</button><b>Angabenskriptum</b><span class="sp"></span><span class="small" id="skSeiten" role="status"></span><button type="button" class="pri" data-act="skDruck">Drucken oder als PDF speichern</button></div>
     <div class="sk-opt"><label class="sk-l"><input type="checkbox" data-sk="merk"${SK.merk ? ' checked' : ''}> Merksätze und Formeln</label>
     ${pf.schritte.map((s, i) => { const n = skAufg(s).length; return n ? `<label class="sk-l"><input type="checkbox" data-sk="${i}"${SK.aus.includes(i) ? '' : ' checked'}> ${esc(s.titel || STEPTYP[s.typ])} (${n})</label>` : ''; }).join('')}
-    <label class="sk-l">Platz zum Rechnen <select data-sk="platz">${wahl('kein', 'keiner, ich rechne im Heft')}${wahl('normal', 'normal')}${wahl('viel', 'viel')}</select></label></div>
+    <label class="sk-l">Platz für Rechnung und Notizen <select data-sk="platz">${wahl('kein', 'keiner, ich rechne im Heft')}${wahl('normal', 'normal')}${wahl('viel', 'viel')}</select></label></div>
     ${vars ? `<p class="small mut">${S.canTeach ? 'Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen die Zahlen aus der Präsentation. Wer selbst in Lumo druckt, bekommt die eigenen.' : 'Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen deine, dieselben wie am Bildschirm.'}</p>` : ''}`;
 }
 /* Seitenzahl schätzen: Höhe bei Druckbreite, geteilt durch die nutzbare Höhe einer A4-Seite (297 − 24 mm Rand) */
