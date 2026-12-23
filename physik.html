@@ -3673,8 +3673,8 @@ const BILDER={
    let o=cube(50,280,80,1)+cube(250,280,160,2);
    o+=svgT(90,306,'a',{s:17,b:1,a:'middle'})+svgT(36,244,'a',{s:17,b:1,a:'middle'})+svgT(330,306,'2a',{s:17,b:1,a:'middle'})+svgT(230,204,'2a',{s:17,b:1,a:'middle'});
    o+=svgT(95,150,'V = a³',{s:18,b:1,a:'middle'})+svgT(360,52,'V = (2a)³ = 8 · a³',{s:18,b:1,a:'middle'});return o}},
- dreieck:{alt:'Rechtwinkeliges Dreieck mit rechtem Winkel bei C und Winkel α bei A. Gegenüber von α liegt die Gegenkathete, an α liegt die Ankathete, gegenüber vom rechten Winkel die Hypotenuse.',
-  unter:'Welche Kathete Gegen- oder Ankathete ist, hängt vom Winkel ab. Bei der Rampe ist die Ankathete 12 m, die Gegenkathete 1 m lang (Skizze nicht maßstäblich).',
+ dreieck:{alt:'Rechtwinkeliges Dreieck mit rechtem Winkel bei C und Winkel α bei A. Gegenüber von α liegt die Gegenkathete von α, an α liegt die Ankathete von α, gegenüber vom rechten Winkel die Hypotenuse.',
+  unter:'Welche Kathete Ankathete und welche Gegenkathete ist, hängt vom Winkel ab. Bei der Rampe ist die Ankathete von α 12 m, die Gegenkathete von α 1 m lang (Skizze nicht maßstäblich).',
   svg(){const A=[60,285],B=[470,85],C=[470,285];let o=svgP([A,B,C],'#f7f9fc');
    o+=svgL(...A,...C,'#1f4e9e',5)+svgL(...C,...B,'#c0392b',5)+svgL(...A,...B,'#1e8449',5);
    o+=`<path d="M448 285 V263 H470" fill="none" stroke="#222" stroke-width="2"/><circle cx="460" cy="275" r="2.5" fill="#222"/>`;

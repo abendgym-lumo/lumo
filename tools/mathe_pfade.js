@@ -2087,15 +2087,15 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Winkelfunktionen im rechtwinkeligen Dreieck",
-    "text": "Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. **Wie groß ist der Steigungswinkel?**\n\n[[Bild dreieck]]\n\n[[Klick]]\n\ntan α = [[Gegenkathete | Ankathete]] = [[1 | 12]], also α ≈ 4,8°\n\n> Im rechtwinkeligen Dreieck gilt für den Winkel α:\n> sin α = [[Gegenkathete | Hypotenuse]]\n> cos α = [[Ankathete | Hypotenuse]]\n> tan α = [[Gegenkathete | Ankathete]]\n> Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!)."
+    "text": "Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. **Wie groß ist der Steigungswinkel?**\n\n[[Bild dreieck]]\n\n[[Klick]]\n\ntan α = [[Gegenkathete von α | Ankathete von α]] = [[1 | 12]], also α ≈ 4,8°\n\n> Im rechtwinkeligen Dreieck gilt für den Winkel α:\n> sin α = [[Gegenkathete von α | Hypotenuse]]\n> cos α = [[Ankathete von α | Hypotenuse]]\n> tan α = [[Gegenkathete von α | Ankathete von α]]\n> Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel: Die Gegenkathete von α ist die Ankathete von β, dem Winkel bei B.\n> Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!)."
    },
    {
     "typ": "text",
@@ -2267,7 +2267,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> sin = [[GK | H]], cos = [[AK | H]], tan = [[GK | AK]]\n> Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α\n> a · sin(b · x): Amplitude a, Periode [[2π | b]]\n> [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)\n\n**Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]]."
+    "text": "> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)\n> Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α\n> a · sin(b · x): Amplitude a, Periode [[2π | b]]\n> [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)\n\n**Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]]."
    },
    {
     "typ": "aufgaben",

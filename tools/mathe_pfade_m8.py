@@ -806,12 +806,13 @@ T('Winkelfunktionen im rechtwinkeligen Dreieck', """Eine Rollstuhlrampe überwin
 
 [[Klick]]
 
-tan α = [[Gegenkathete | Ankathete]] = [[1 | 12]], also α ≈ 4,8°
+tan α = [[Gegenkathete von α | Ankathete von α]] = [[1 | 12]], also α ≈ 4,8°
 
 > Im rechtwinkeligen Dreieck gilt für den Winkel α:
-> sin α = [[Gegenkathete | Hypotenuse]]
-> cos α = [[Ankathete | Hypotenuse]]
-> tan α = [[Gegenkathete | Ankathete]]
+> sin α = [[Gegenkathete von α | Hypotenuse]]
+> cos α = [[Ankathete von α | Hypotenuse]]
+> tan α = [[Gegenkathete von α | Ankathete von α]]
+> Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel: Die Gegenkathete von α ist die Ankathete von β, dem Winkel bei B.
 > Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!).""")
 
 g_ek = {'x': 'x', 'y': 'y', 'xmin': -2.26, 'xmax': 2.26, 'ymin': -1.2, 'ymax': 1.2, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -852,7 +853,7 @@ T('Die Sinusfunktion', """[[Grafik 1]]
 Amplitude 4, Periode [[2π | 0,5]] = 4π. Der Graph ist viermal so hoch und doppelt so lang wie sin(x).""", [g_sin])
 
 A(KC, ['m8-ag-trig-rampe', 'm8-ag-trig-dreieck', 'm8-ag-ek-vorzeichen'], praes=False)
-T('Das Wichtigste auf einen Blick', """> sin = [[GK | H]], cos = [[AK | H]], tan = [[GK | AK]]
+T('Das Wichtigste auf einen Blick', """> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)
 > Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α
 > a · sin(b · x): Amplitude a, Periode [[2π | b]]
 > [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)
@@ -863,7 +864,8 @@ A(TK, ['m8-ag-kontext-leiter'])
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
-     ['m8-fa-hue-sin-ableitung', 'm8-fa-hue-sin-periode', 'm8-ag-hue-trig-baum', 'm-trig-sin', 'm-trig-tan', 'm-wf-werte'])
+     ['m8-fa-hue-sin-ableitung', 'm8-fa-hue-sin-periode', 'm8-ag-hue-trig-baum', 'm-trig-sin', 'm-trig-tan', 'm-wf-werte'], v=4,
+     neu='Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
