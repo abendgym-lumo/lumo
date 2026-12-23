@@ -227,6 +227,12 @@ rep('<span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</s
 rep("""data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`""",
     """data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button> ${skBtn(pf)}</div>`""")
 rep(">Präsentieren</button>${ausBtn(pf,'Pf')}", ">Präsentieren</button>${skBtn(pf)}${ausBtn(pf,'Pf')}")
+# Dasselbe für Aufgabenpakete
+rep('<span class="sp"></span><span class="small mut">${okN} von ${tasks.length} gelöst</span></div>',
+    '<span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${tasks.length} gelöst</span></div>')
+rep("""data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button></div>`""",
+    """data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`""")
+rep("""data-act="testP" data-v="${esc(p.id)}">Testen</button>${ausBtn(p,'P')}""", """data-act="testP" data-v="${esc(p.id)}">Testen</button>${skBtnP(p)}${ausBtn(p,'P')}""")
 rep("</style>", "\n" + pathlib.Path("tools/skript.css").read_text(encoding="utf-8") + "</style>")
 
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.

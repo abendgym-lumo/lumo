@@ -19,4 +19,4 @@ Daten liegen in der SharePoint-Liste „LumoDaten“ auf /sites/Lumo (Studierend
 Die Anmeldung kommt aus Lumo (`localStorage["lumo.sitzung"]`). Daten liegen vorerst im Browser.
 
 ## Angabenskriptum
-`tools/skript.js` und `tools/skript.css` bauen aus einem Lernpfad ein A4-Skriptum zum Ausdrucken (Angaben mit Nummern, Platz zum Rechnen, Merksätze). `build_physik.py` setzt beide ein, `mathe.html` erbt sie.
+`tools/skript.js` und `tools/skript.css` bauen aus einem Lernpfad oder Aufgabenpaket ein A4-Skriptum zum Ausdrucken (Angaben mit Nummern, Platz zum Rechnen, Merksätze). `build_physik.py` setzt beide ein, `mathe.html` erbt sie.
