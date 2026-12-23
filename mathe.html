@@ -550,10 +550,16 @@ const f1=v=>(+v).toFixed(1);
 function wBogen(P,A,B,o){o=o||{};const r=o.r||32;let ta=Math.atan2(A[1]-P[1],A[0]-P[0]),tb=Math.atan2(B[1]-P[1],B[0]-P[0]),d;
   if(o.ccw){d=ta-tb;while(d<0)d+=2*Math.PI;while(d>=2*Math.PI)d-=2*Math.PI;d=-d}else{d=tb-ta;while(d>Math.PI)d-=2*Math.PI;while(d<=-Math.PI)d+=2*Math.PI}
   if(Math.abs(d)<1e-3)return'';const c=o.farbe||'#b7791f',e=ta+d,sx=P[0]+r*Math.cos(ta),sy=P[1]+r*Math.sin(ta),ex=P[0]+r*Math.cos(e),ey=P[1]+r*Math.sin(e),sw=d>0?1:0,lg=Math.abs(d)>Math.PI?1:0;
-  let s=`<path d="M${f1(P[0])} ${f1(P[1])} L${f1(sx)} ${f1(sy)} A${r} ${r} 0 ${lg} ${sw} ${f1(ex)} ${f1(ey)} Z" fill="${o.fill||'rgba(244,180,0,.24)'}"/><path d="M${f1(sx)} ${f1(sy)} A${r} ${r} 0 ${lg} ${sw} ${f1(ex)} ${f1(ey)}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
-  if(o.pfeil){const g=Math.sign(d),tx=-Math.sin(e)*g,ty=Math.cos(e)*g,nx=Math.cos(e),ny=Math.sin(e),k=8;s+=`<path d="M${f1(ex+tx*k)} ${f1(ey+ty*k)} L${f1(ex-tx*k*.35+nx*k*.6)} ${f1(ey-ty*k*.35+ny*k*.6)} L${f1(ex-tx*k*.35-nx*k*.6)} ${f1(ey-ty*k*.35-ny*k*.6)} Z" fill="${c}"/>`}
+  /* patch82: mit Pfeil endet die Spitze genau am Schenkel (Bogenende), der Strich hört unter der Spitze auf */
+  const pa=o.pfeil?wPfeilA(r,Math.abs(d),8):null,es=pa?e-Math.sign(d)*pa.a*.5:e,esx=P[0]+r*Math.cos(es),esy=P[1]+r*Math.sin(es),lgs=Math.abs(d)-(pa?pa.a*.5:0)>Math.PI?1:0;
+  let s=`<path d="M${f1(P[0])} ${f1(P[1])} L${f1(sx)} ${f1(sy)} A${r} ${r} 0 ${lg} ${sw} ${f1(ex)} ${f1(ey)} Z" fill="${o.fill||'rgba(244,180,0,.24)'}"/><path d="M${f1(sx)} ${f1(sy)} A${r} ${r} 0 ${lgs} ${sw} ${f1(esx)} ${f1(esy)}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+  if(pa){const eb=e-Math.sign(d)*pa.a;s+=wPfeilS([ex,ey],[P[0]+r*Math.cos(eb),P[1]+r*Math.sin(eb)],pa.h,c)}
   if(o.t){const m=ta+d*(o.tpos??0.5),rl=r+(o.tr??(Math.abs(d)<0.5?24:Math.abs(d)<1?18:15));s+=`<text x="${f1(P[0]+rl*Math.cos(m))}" y="${f1(P[1]+rl*Math.sin(m)+5)}" text-anchor="middle" font-size="${o.s||15}" font-weight="700" fill="${o.tc||'#7a4a00'}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(o.t)}</text>`}
   return s}
+/* patch82: Pfeilspitze am Bogen. wPfeilA: Länge als Winkel a (rad) und halbe Breite h; wPfeilS: Dreieck mit Spitze T, Grundseite um B */
+function wPfeilA(r,dAbs,k){let L=k*1.4;if(dAbs*r*.8<L)L=Math.max(3,dAbs*r*.8);return{a:L/r,h:k*.6*L/(k*1.4)}}
+function wPfeilS(T,B,h,c){let ux=T[0]-B[0],uy=T[1]-B[1];const l=Math.hypot(ux,uy)||1;ux/=l;uy/=l;const nx=-uy,ny=ux;
+  return`<path d="M${f1(T[0])} ${f1(T[1])} L${f1(B[0]+nx*h)} ${f1(B[1]+ny*h)} L${f1(B[0]-nx*h)} ${f1(B[1]-ny*h)} Z" fill="${c}"/>`}
 function wRecht(P,A,B,o){const z=(o&&o.s)||13,u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;u[0]/=lu;u[1]/=lu;v[0]/=lv;v[1]/=lv;
   return`<path d="M${f1(P[0]+u[0]*z)} ${f1(P[1]+u[1]*z)} L${f1(P[0]+(u[0]+v[0])*z)} ${f1(P[1]+(u[1]+v[1])*z)} L${f1(P[0]+v[0]*z)} ${f1(P[1]+v[1]*z)}" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="${f1(P[0]+(u[0]+v[0])*z/2)}" cy="${f1(P[1]+(u[1]+v[1])*z/2)}" r="2" fill="#333"/>`}
 function skizzeSVG(s,vals,ex){if(!s)return'';const V=vals||{},tx=x=>tplRaw(String(x??''),V,ex||{});const P=s.pkt||{};
@@ -4187,8 +4193,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
@@ -4210,7 +4216,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Sinusfunktion",
-    "text": "[[Animation sinus]]\n\n**Schieb an a und an b.** Was ändert sich am Graphen, was bleibt gleich?\n\n[[Klick]]\n\na streckt den Graphen in die Höhe (bei negativem a gespiegelt), die Periode bleibt gleich. b staucht ihn waagrecht: Im Intervall [0; 2π] liegen genau b Schwingungen. Größeres b, mehr Schwingungen, kürzere Periode, die Höhe bleibt gleich.\n\n> **f(x) = a · sin(b · x)**\n> a = **Amplitude** (für a > 0): größter Funktionswert, der Graph geht von −a bis a.\n> b = **Anzahl der Schwingungen im Intervall [0; 2π]**: sin(2 · x) schwingt dort zweimal, sin(0,5 · x) nur eine halbe Schwingung.\n> **Periode** p = [[2π | b]]: Größeres b, mehr Schwingungen, kürzere Periode.\n> **In der Physik** schreibt man eine Schwingung als y(t) = A · sin(ω · t): A ist die Amplitude, ω die **Kreisfrequenz** (statt b), T = [[2π | ω]] die **Periodendauer**.\n> cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.\n> Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)\n\n**Kurz nachgedacht:** Welche Amplitude und welche Periode hat f(x) = 4 · sin(0,5 · x)?\n\n[[Klick]]\n\nAmplitude 4, Periode [[2π | 0,5]] = 4π. Wegen b = 0,5 liegt in [0; 2π] nur eine halbe Schwingung. Der Graph ist viermal so hoch und doppelt so lang wie sin(x)."
+    "text": "[[Animation sinus]]\n\n**Schieb an a und an b.** Was ändert sich am Graphen, was bleibt gleich?\n\n[[Klick]]\n\na streckt den Graphen in die Höhe (bei negativem a gespiegelt), die Periode bleibt gleich. b staucht ihn waagrecht: Im Intervall [0; 2π] liegen genau b Schwingungen. Größeres b, mehr Schwingungen, kürzere Periode, die Höhe bleibt gleich.\n\n> **f(x) = a · sin(b · x)**\n> a = **Amplitude** (für a > 0): größter Funktionswert, der Graph geht von −a bis a.\n> b = **Anzahl der Schwingungen im Intervall [0; 2π]**: sin(2 · x) schwingt dort zweimal, sin(0,5 · x) nur eine halbe Schwingung.\n> **Periode** p = [[2π | b]]: Größeres b, mehr Schwingungen, kürzere Periode.\n> **In der Physik** schreibt man eine Schwingung als y(t) = r · sin(ω · t): r ist die Amplitude, ω die **Kreisfrequenz** (statt b), T = [[2π | ω]] die **Periodendauer**.\n> cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.\n> Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)\n\n**Kurz nachgedacht:** Welche Amplitude und welche Periode hat f(x) = 4 · sin(0,5 · x)?\n\n[[Klick]]\n\nAmplitude 4, Periode [[2π | 0,5]] = 4π. Wegen b = 0,5 liegt in [0; 2π] nur eine halbe Schwingung. Der Graph ist viermal so hoch und doppelt so lang wie sin(x)."
    },
    {
     "typ": "aufgaben",
@@ -4235,7 +4241,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)\n> Steigung und Steigungswinkel: k = tan φ, bei Funktionen tan φ = f′(x₀)\n> Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α\n> a · sin(b · x): Amplitude a, b Schwingungen in [0; 2π], Periode [[2π | b]]; in der Physik y(t) = A · sin(ω · t) mit T = [[2π | ω]]\n> [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)\n\n**Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]]."
+    "text": "> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)\n> Steigung und Steigungswinkel: k = tan φ, bei Funktionen tan φ = f′(x₀)\n> Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α\n> a · sin(b · x): Amplitude a, b Schwingungen in [0; 2π], Periode [[2π | b]]; in der Physik y(t) = r · sin(ω · t) mit T = [[2π | ω]]\n> [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)\n\n**Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]]."
    },
    {
     "typ": "aufgaben",
@@ -6257,9 +6263,10 @@ ANIM.einheitskreis={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer
   /* Bogen von 0° bis g (gegen den Uhrzeigersinn) mit Pfeilspitze am Ende */
   const bogen=(g,r,c,w,fill)=>{if(g<0.5)return'';const e=Math.min(g,359.5),ex=cx+r*Math.cos(rad(e)),ey=cy-r*Math.sin(rad(e)),gr=e>180?1:0;
     let o=fill?`<path d="M${cx} ${cy} L${cx+r} ${cy} A${r} ${r} 0 ${gr} 0 ${ex.toFixed(1)} ${ey.toFixed(1)} Z" fill="${fill}"/>`:'';
-    o+=`<path d="M${cx+r} ${cy} A${r} ${r} 0 ${gr} 0 ${ex.toFixed(1)} ${ey.toFixed(1)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
-    const tx=-Math.sin(rad(e)),ty=-Math.cos(rad(e)),nx=Math.cos(rad(e)),ny=-Math.sin(rad(e)),k=w*3.2;
-    o+=`<path d="M${(ex+tx*k).toFixed(1)} ${(ey+ty*k).toFixed(1)} L${(ex-tx*k*.4+nx*k*.6).toFixed(1)} ${(ey-ty*k*.4+ny*k*.6).toFixed(1)} L${(ex-tx*k*.4-nx*k*.6).toFixed(1)} ${(ey-ty*k*.4-ny*k*.6).toFixed(1)} Z" fill="${c}"/>`;return o};
+    /* patch82: Spitze genau am Schenkel (Bogenende), Strich endet unter der Spitze */
+    const pa=wPfeilA(r,rad(e),w*3.2),aD=pa.a*180/Math.PI,es=e-aD*.5,eb=e-aD;
+    o+=`<path d="M${cx+r} ${cy} A${r} ${r} 0 ${es>180?1:0} 0 ${(cx+r*Math.cos(rad(es))).toFixed(1)} ${(cy-r*Math.sin(rad(es))).toFixed(1)}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+    o+=wPfeilS([ex,ey],[cx+r*Math.cos(rad(eb)),cy-r*Math.sin(rad(eb))],pa.h,c);return o};
   const quad=g=>g%90===0?0:Math.floor(g/90)%4+1;
   const pLab=(c,s,txt,col)=>{const px=X(c)+c*20,py=Y(s)-s*20+(s<-0.3?12:s>0.3?-2:5);return T(px,py,txt,{a:c>0.25?'start':c<-0.25?'end':'middle',b:1,c:col,s:15})};
   function mal(sprich){const Ad=Math.round(A),g=((Ad%360)+360)%360,c=Math.cos(rad(Ad)),s=Math.sin(rad(Ad)),q=quad(g);
@@ -6292,7 +6299,7 @@ ANIM.einheitskreis={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer
   animLoop(box,dt=>{if(!run)return;A+=dt*40;if(A>=360)A-=360;S.i.value=Math.round(A);if(S.i.nextSibling)S.i.nextSibling.textContent='α = '+Math.round(A)+'°';mal()})}};
 
 /* ---------- Sinusfunktion a · sin(b · x) mit Reglern (patch77) ---------- */
-ANIM.sinus={unter:'f(x) = a · sin(b · x): a ist die Amplitude, b die Anzahl der Schwingungen in [0; 2π], die Periode ist p = [[2π | b]]. In der Physik: y(t) = A · sin(ω · t) mit der Kreisfrequenz ω und der Periodendauer T = [[2π | ω]]. Grau gestrichelt: sin(x) zum Vergleich.',init(box){
+ANIM.sinus={unter:'f(x) = a · sin(b · x): a ist die Amplitude, b die Anzahl der Schwingungen in [0; 2π], die Periode ist p = [[2π | b]]. In der Physik: y(t) = r · sin(ω · t) mit der Kreisfrequenz ω und der Periodendauer T = [[2π | ω]]. Grau gestrichelt: sin(x) zum Vergleich.',init(box){
   box.classList.add('par');let a=2,b=1,ref=true;const P2=2*Math.PI;
   const G={x:'x',y:'f(x)',xmin:0,xmax:2*P2,ymin:-4.2,ymax:4,xstep:1,ystep:1,xticks:[0,Math.PI,P2,3*Math.PI,2*P2],xlab:['0','π','2π','3π','4π'],yticks:[-3,-2,-1,0,1,2,3]};
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);

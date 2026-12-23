@@ -879,7 +879,7 @@ a streckt den Graphen in die Höhe (bei negativem a gespiegelt), die Periode ble
 > a = **Amplitude** (für a > 0): größter Funktionswert, der Graph geht von −a bis a.
 > b = **Anzahl der Schwingungen im Intervall [0; 2π]**: sin(2 · x) schwingt dort zweimal, sin(0,5 · x) nur eine halbe Schwingung.
 > **Periode** p = [[2π | b]]: Größeres b, mehr Schwingungen, kürzere Periode.
-> **In der Physik** schreibt man eine Schwingung als y(t) = A · sin(ω · t): A ist die Amplitude, ω die **Kreisfrequenz** (statt b), T = [[2π | ω]] die **Periodendauer**.
+> **In der Physik** schreibt man eine Schwingung als y(t) = r · sin(ω · t): r ist die Amplitude, ω die **Kreisfrequenz** (statt b), T = [[2π | ω]] die **Periodendauer**.
 > cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.
 > Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)
 
@@ -894,7 +894,7 @@ A('Übung: Steigung und Steigungswinkel', ['m8-ag-steig-winkel', 'm8-ag-steig-pa
 T('Das Wichtigste auf einen Blick', """> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)
 > Steigung und Steigungswinkel: k = tan φ, bei Funktionen tan φ = f′(x₀)
 > Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α
-> a · sin(b · x): Amplitude a, b Schwingungen in [0; 2π], Periode [[2π | b]]; in der Physik y(t) = A · sin(ω · t) mit T = [[2π | ω]]
+> a · sin(b · x): Amplitude a, b Schwingungen in [0; 2π], Periode [[2π | b]]; in der Physik y(t) = r · sin(ω · t) mit T = [[2π | ω]]
 > [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)
 
 **Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]].""")
@@ -903,8 +903,8 @@ A(TK, ['m8-ag-kontext-leiter'])
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
-     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=5,
-     neu='Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
+     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=6,
+     neu='Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
