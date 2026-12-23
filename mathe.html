@@ -6915,7 +6915,8 @@ Object.assign(H, {
     let alt = {}; try { alt = JSON.parse(localStorage.getItem(SK_LS) || '{}') || {}; } catch (e) {}
     /* Kurz-Checks sind leicht und werden am Bildschirm sofort geprüft: anfangs abgewählt, außer es gäbe sonst nichts */
     const ue = pf.schritte.map((s, i) => i).filter(i => skAufg(pf.schritte[i]).length), kurz = ue.filter(i => pf.schritte[i].praes === false);
-    SK = { id, y: window.scrollY, merk: alt.merk !== false, platz: alt.platz in SK_F ? alt.platz : 'normal', aus: kurz.length < ue.length ? kurz : [] };
+    SK = { id, y: window.scrollY, /* Pakete: Merksätze nur auf Wunsch, sie stehen schon im Skriptum des Lernpfads (Johannes, 23.12.) */
+      merk: pf.paket ? alt.merkP === true : alt.merk !== false, platz: alt.platz in SK_F ? alt.platz : 'normal', aus: kurz.length < ue.length ? kurz : [] };
     $('#skript')?.remove(); $('#skPage')?.remove();
     const d = document.createElement('div'); d.id = 'skript'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Angabenskriptum');
     d.innerHTML = '<div id="skLeiste"></div><div id="skBlatt"></div>'; document.body.appendChild(d);
@@ -6935,7 +6936,7 @@ document.addEventListener('change', e => {
   if (k === 'merk') SK.merk = e.target.checked;
   else if (k === 'platz') SK.platz = e.target.value;
   else SK.aus = e.target.checked ? SK.aus.filter(i => i !== +k) : [...SK.aus, +k];
-  try { localStorage.setItem(SK_LS, JSON.stringify({ merk: SK.merk, platz: SK.platz })); } catch (_) {}
+  try { localStorage.setItem(SK_LS, JSON.stringify({ ...JSON.parse(localStorage.getItem(SK_LS) || '{}'), [skPf().paket ? 'merkP' : 'merk']: SK.merk, platz: SK.platz })); } catch (_) {}
   skZeig(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK) skZu(); });
