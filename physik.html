@@ -1055,11 +1055,11 @@ const BANK=[
 {id:'kp-radon-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Die größte Strahlenquelle',text:'Woher kommt in Österreich der größte Teil der Strahlung, die ein Mensch pro Jahr abbekommt?',
  opts:['vom radioaktiven Gas Radon aus dem Boden','von Kernkraftwerken in den Nachbarländern','vom Unfall in Tschernobyl','von Handys und WLAN'],
  fb:['','Kernkraftwerke im Normalbetrieb tragen nur einen winzigen Teil bei.','Tschernobyl trägt heute weniger als 0,01 mSv pro Jahr bei.','Handy und WLAN senden keine ionisierende Strahlung.'],
- lsg:'Radon ist die größte Quelle (etwas mehr als die Hälfte der natürlichen Strahlung), besonders in Granitgebieten wie dem Mühlviertel. Danach kommt die Medizin (Röntgen, CT).'},
-{id:'kp-abstand-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Abstand halten',text:'Du stehst 1 m von einer γ-Quelle entfernt und gehst auf 3 m zurück. Wie ändert sich die Strahlung, die dich trifft?',
+ lsg:'Radon ist die größte Quelle: rund 3 der 6 mSv pro Jahr, das sind mehr als zwei Drittel der natürlichen Strahlung. Besonders viel Radon gibt es in Granitgebieten wie dem Mühlviertel. Danach kommt die Medizin (Röntgen, CT) mit rund 1,7 mSv.'},
+{id:'kp-abstand-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Abstand halten',text:'Eine kleine γ-Quelle strahlt gleichmäßig in alle Richtungen. Du stehst 1 m von ihr entfernt und gehst auf 3 m zurück. Wie ändert sich die Strahlung, die dich trifft?',
  opts:['Sie sinkt auf ein Neuntel.','Sie sinkt auf ein Drittel.','Sie bleibt gleich, γ-Strahlung reicht sehr weit.','Sie sinkt auf ein Sechstel.'],
  fb:['','Die Strahlung verteilt sich auf eine Kugelfläche. Dreifacher Abstand heißt neunfache Fläche.','γ-Strahlung reicht weit, verteilt sich aber auf eine immer größere Fläche.','Doppelter Abstand: ein Viertel. Dreifacher Abstand: 3 · 3 = 9, also ein Neuntel.'],
- hint:'Doppelter Abstand: nur noch ein Viertel.',lsg:'Die Strahlung verteilt sich auf eine Kugelfläche, die mit dem Quadrat des Abstands wächst. Dreifacher Abstand: 3 · 3 = 9-fache Fläche, also ein Neuntel der Strahlung.'},
+ hint:'Die Strahlung verteilt sich auf eine Kugelfläche. Doppelter Abstand: nur noch ein Viertel.',lsg:'Weil die Quelle gleichmäßig in alle Richtungen strahlt, verteilt sich die Strahlung auf eine Kugelfläche, die mit dem Quadrat des Abstands wächst. Dreifacher Abstand: 3 · 3 = 9-fache Fläche, also ein Neuntel der Strahlung. Die Luft schwächt γ-Strahlung auf diesen paar Metern kaum ab.'},
 {id:'kp-jod-mc',typ:'mc',m:2,th:'Kernphysik',ti:'Jodtabletten',text:'Warum verteilt man bei einem Reaktorunfall Jodtabletten?',
  opts:['Die Schilddrüse wird mit normalem Jod gefüllt und nimmt das radioaktive Jod-131 nicht mehr auf.','Jod schirmt die γ-Strahlung ab.','Jod macht radioaktive Stoffe unschädlich.','Jod heilt die Strahlenkrankheit.'],
  fb:['','Eine Tablette schirmt keine Strahlung ab.','Jod verändert die radioaktiven Kerne nicht.','Jodtabletten schützen nur die Schilddrüse vor radioaktivem Jod.'],
@@ -1359,7 +1359,7 @@ const BANK=[
 {id:'t-at-offen',typ:'offen',nurTest:true,m:2,th:'Atom- und Quantenphysik',ti:'Linienspektrum (Test)',text:'Erkläre mit dem Bohrschen Atommodell, warum leuchtendes Natriumgas nur Licht ganz bestimmter Farben aussendet.',lsg:'Elektronen haben nur bestimmte Energieniveaus. Beim Sprung auf ein niedrigeres Niveau wird ein Photon mit genau der Energiedifferenz E = h · f ausgesandt. Nur bestimmte Differenzen sind möglich, also nur bestimmte Farben.',pkt:3},
 {id:'t-at-mc',typ:'mc',nurTest:true,m:2,th:'Atom- und Quantenphysik',ti:'Photonenenergie (Test)',text:'Welches Licht hat die größte Energie pro Photon?',opts:['violettes Licht','rotes Licht','grünes Licht','alle gleich'],lsg:'E = h · f: Violett hat unter den sichtbaren Farben die höchste Frequenz.'},
 {id:'t-kp-graph',typ:'mc',nurTest:true,m:2,th:'Kernphysik',ti:'Zwei Präparate (Test)',text:'Das Diagramm zeigt den Zerfall von zwei radioaktiven Präparaten A und B. Welche Aussage stimmt?',graph:{x:'t in min',y:'N',xmax:20,ymax:1000,xstep:2,ystep:100,kurven:[{name:'A',f:'1000*0.5^(x/2)',at:20},{name:'B',f:'1000*0.5^(x/8)'}]},opts:['A hat die kürzere Halbwertszeit (etwa 2 min).','B hat die kürzere Halbwertszeit.','Beide haben dieselbe Halbwertszeit.','A hat eine Halbwertszeit von etwa 8 min.'],lsg:'A ist nach 2 min auf 500 gesunken, B erst nach 8 min. A zerfällt schneller.'},
-{id:'t-kp-offen',typ:'offen',nurTest:true,m:2,th:'Kernphysik',ti:'Strahlenschutz (Test)',text:'Nenne drei Grundregeln des Strahlenschutzes und erkläre jeweils kurz, warum sie wirken.',lsg:'Abstand (Intensität nimmt mit dem Quadrat der Entfernung ab), Abschirmung (Material absorbiert Strahlung), Aufenthaltsdauer kurz halten (Dosis wächst mit der Zeit). Optional: Aufnahme in den Körper vermeiden.',pkt:3},
+{id:'t-kp-offen',typ:'offen',nurTest:true,m:2,th:'Kernphysik',ti:'Strahlenschutz (Test)',text:'Nenne drei Grundregeln des Strahlenschutzes und erkläre jeweils kurz, warum sie wirken.',lsg:'Abstand (strahlt eine kleine Quelle gleichmäßig in alle Richtungen, nimmt die Intensität mit dem Quadrat der Entfernung ab), Abschirmung (Material absorbiert Strahlung), Aufenthaltsdauer kurz halten (Dosis wächst mit der Zeit). Optional: Aufnahme in den Körper vermeiden.',pkt:3},
 {id:'t-as-luecke',typ:'luecke',nurTest:true,m:2,th:'Astrophysik',ti:'Leben eines Sterns (Test)',text:'Die Sonne gewinnt ihre Energie durch {{Kernfusion|Kernspaltung|Verbrennung}}. Am Ende ihres Lebens wird sie zu einem {{Roten Riesen|Schwarzen Loch|Neutronenstern}} und schließlich zu einem {{Weißen Zwerg|Überriesen|Quasar}}.',lsg:'Fusion von Wasserstoff zu Helium; die Sonne bläht sich zum Roten Riesen auf und endet als Weißer Zwerg. Für Neutronenstern oder Schwarzes Loch ist sie zu leicht.'},
 {id:'t-as-offen',typ:'offen',nurTest:true,m:2,th:'Astrophysik',ti:'Blick in die Vergangenheit (Test)',text:'Die Andromedagalaxie ist etwa 2,5 Millionen Lichtjahre entfernt. Erkläre, warum wir sie so sehen, wie sie vor 2,5 Millionen Jahren war.',lsg:'Ein Lichtjahr ist die Strecke, die Licht in einem Jahr zurücklegt. Das Licht war 2,5 Millionen Jahre unterwegs; wir sehen den Zustand zum Zeitpunkt der Aussendung.',pkt:2},
 {id:'as-rotverschiebung',typ:'mc',m:2,th:'Astrophysik',ti:'Rotverschiebung',text:'Das Licht weit entfernter Galaxien ist zum roten Ende des Spektrums verschoben. Was bedeutet das?',opts:['Die Galaxien entfernen sich von uns; das Universum dehnt sich aus.','Die Galaxien bestehen aus roten Sternen.','Die Galaxien kommen auf uns zu.','Das Licht wird unterwegs heißer.'],fb:['','Die Verschiebung betrifft alle Spektrallinien, unabhängig von der Farbe der Sterne.','Dann wäre das Licht blauverschoben.','Heißer würde blauer bedeuten, nicht röter.'],hint:'Doppler-Effekt beim Licht',lsg:'Rotverschiebung heißt längere Wellenlängen. Je weiter eine Galaxie entfernt ist, desto stärker (Hubble). Daraus folgt die Expansion des Universums.'}
@@ -3152,8 +3152,8 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
  {
   "id": "v-ph2-radioaktivitaet",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: β-Zerfall als Teilchenbild (n → p + e⁻ + Antineutrino, p → n + e⁺ + Neutrino), auch in der Animation; Kerne räumlich; Animation „Strahlenwirkung“ (α, β, γ bei gleicher Energiedosis); Bild zur Strahlenbelastung mit den aktuellen Werten für Österreich (rund 6 mSv, Radon seit 2021 neu berechnet); Abstandsregel mit Voraussetzung (Quelle strahlt gleichmäßig in alle Richtungen). Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Radioaktivität und Strahlenschutz",
   "beschr": "Wie alt ist Ötzi? α-, β- und γ-Strahlung, Halbwertszeit und C-14-Methode, Wirkung auf den Körper, Strahlung im Alltag und Strahlenschutz. Mit vier Animationen, ohne Zerfallsgesetz. Etwa 60 Minuten.",
   "schritte": [
@@ -3165,7 +3165,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Was fliegt aus dem Kern?",
-    "text": "[[Animation zerfallsarten]]\n\n**Was passiert, wenn ein radioaktiver Kern zerfällt?**\n\n[[Klick]]\n\nEr schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier die vier Möglichkeiten in der Animation aus.\n\n> | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? | Z | A |\n> | α (Alpha) | Heliumkern: 2 Protonen + 2 Neutronen | ein anderes Element, 2 Plätze weiter vorne | − 2 | − 4 |\n> | β⁻ (Beta-minus) | Elektron | ein Neutron wird zum Proton | + 1 | gleich |\n> | β⁺ (Beta-plus) | Positron (wie ein Elektron, aber positiv) | ein Proton wird zum Neutron | − 1 | gleich |\n> | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie, das Element bleibt gleich | gleich | gleich |\n\n**Beispiele:**\n• Kohlenstoff-14 ist ein **β⁻-Strahler**: Aus 6 Protonen werden 7, aus Kohlenstoff wird Stickstoff-14.\n• Radium-226 ist ein **α-Strahler**: Es wird zu Radon-222 (88 − 2 = 86 Protonen, 226 − 4 = 222 Nukleonen).\n• Fluor-18 ist ein **β⁺-Strahler**. Man verwendet es in der Medizin für die PET-Untersuchung.\n\nBeim β-Zerfall verwandelt die schwache Wechselwirkung ein Neutron in ein Proton oder umgekehrt. Dabei fliegt noch ein fast unsichtbares Teilchen mit weg, das **Neutrino**."
+    "text": "[[Animation zerfallsarten]]\n\n**Was passiert, wenn ein radioaktiver Kern zerfällt?**\n\n[[Klick]]\n\nEr schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier die vier Möglichkeiten in der Animation aus.\n\n> | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? | Z | A |\n> | α (Alpha) | Heliumkern: 2 Protonen + 2 Neutronen | ein anderes Element, 2 Plätze weiter vorne | − 2 | − 4 |\n> | β⁻ (Beta-minus) | Elektron (und ein Antineutrino) | ein Neutron wird zum Proton | + 1 | gleich |\n> | β⁺ (Beta-plus) | Positron (wie ein Elektron, aber positiv) und ein Neutrino | ein Proton wird zum Neutron | − 1 | gleich |\n> | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie, das Element bleibt gleich | gleich | gleich |\n\n**Beispiele:**\n• Kohlenstoff-14 ist ein **β⁻-Strahler**: Aus 6 Protonen werden 7, aus Kohlenstoff wird Stickstoff-14.\n• Radium-226 ist ein **α-Strahler**: Es wird zu Radon-222 (88 − 2 = 86 Protonen, 226 − 4 = 222 Nukleonen).\n• Fluor-18 ist ein **β⁺-Strahler**. Man verwendet es in der Medizin für die PET-Untersuchung.\n\nBeim β-Zerfall verwandelt die schwache Wechselwirkung im Kern ein Neutron in ein Proton oder umgekehrt. Dabei fliegt noch ein fast unsichtbares Teilchen mit weg: beim β⁻-Zerfall ein **Antineutrino**, beim β⁺-Zerfall ein **Neutrino**.\n\n[[Bild betazerfall]]"
    },
    {
     "typ": "aufgaben",
@@ -3263,12 +3263,12 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Wie wirkt Strahlung auf den Körper?",
-    "text": "**Warum ist radioaktive Strahlung gefährlich?**\n\n[[Klick]]\n\nSie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerstört chemische Bindungen. Am schlimmsten sind Schäden an der Erbsubstanz **DNA**. Viele Schäden kann die Zelle reparieren, aber nicht alle.\n\n• **Strahlenkrankheit:** Nach einer sehr hohen Dosis in kurzer Zeit (ab etwa 1 Sv) wird man krank: Übelkeit, Haarausfall, Blutbildung gestört. Ab etwa 5 Sv ist sie oft tödlich. Je höher die Dosis, desto schwerer die Krankheit.\n• **Spätschäden** (Krebs, Erbschäden): Sie können schon bei kleinen Dosen auftreten. Die Dosis bestimmt hier nicht, wie schwer die Krankheit ist, sondern **wie wahrscheinlich** sie ist.\n\n> **Energiedosis:** D = [[E | m]], gemessen in **Gray (Gy)**: die Strahlungsenergie, die 1 kg Körper aufnimmt.\n> **Äquivalentdosis:** H = q · D, gemessen in **Sievert (Sv)**: berücksichtigt, wie schädlich die Strahlungsart ist.\n> Qualitätsfaktor q: β und γ q = 1, α q = 20. Im Alltag rechnet man in Millisievert (1 mSv = 0,001 Sv).\n\nα-Strahlung schädigt bei gleicher Energiedosis rund 20-mal so stark, weil sie ihre ganze Energie auf einem winzigen Stück Gewebe abgibt.\n\n**Erstaunlich:** Eine tödliche Dosis von 5 Gy sind bei 70 kg Körpermasse nur 350 J. So viel Energie nimmt man mit einem Schluck warmem Tee auf! Gefährlich ist nicht die Energiemenge, sondern dass die Strahlung gezielt einzelne Moleküle zerstört."
+    "text": "**Warum ist radioaktive Strahlung gefährlich?**\n\n[[Klick]]\n\nSie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerstört chemische Bindungen. Am schlimmsten sind Schäden an der Erbsubstanz **DNA**. Viele Schäden kann die Zelle reparieren, aber nicht alle.\n\n• **Strahlenkrankheit:** Nach einer sehr hohen Dosis in kurzer Zeit (ab etwa 1 Sv) wird man krank: Übelkeit, Haarausfall, Blutbildung gestört. Ab etwa 5 Sv ist sie oft tödlich. Je höher die Dosis, desto schwerer die Krankheit.\n• **Spätschäden** (Krebs, Erbschäden): Sie können schon bei kleinen Dosen auftreten. Die Dosis bestimmt hier nicht, wie schwer die Krankheit ist, sondern **wie wahrscheinlich** sie ist.\n\n> **Energiedosis:** D = [[E | m]], gemessen in **Gray (Gy)**: die Strahlungsenergie, die 1 kg Körper aufnimmt.\n> **Äquivalentdosis:** H = q · D, gemessen in **Sievert (Sv)**: berücksichtigt, wie schädlich die Strahlungsart ist.\n> Qualitätsfaktor q: β und γ q = 1, α q = 20. Im Alltag rechnet man in Millisievert (1 mSv = 0,001 Sv).\n\n[[Animation ionisation]]\n\n**Probier es aus:** Starte nacheinander α-, β- und γ-Strahlung. Was ist jedes Mal gleich, was ist anders?\n\n[[Klick]]\n\nGleich ist die Zahl der Ionisationen, denn die Energiedosis ist gleich. Aber α-Strahlung gibt ihre ganze Energie auf einem winzigen Stück Gewebe ab. Die Ionisationen liegen so dicht, dass die DNA oft an beiden Strängen bricht. Das kann die Zelle schwer reparieren. Darum schädigt α-Strahlung bei gleicher Energiedosis rund 20-mal so stark.\n\n**Erstaunlich:** Eine tödliche Dosis von 5 Gy sind bei 70 kg Körpermasse nur 350 J. So viel Energie nimmt man mit einem Schluck warmem Tee auf! Gefährlich ist nicht die Energiemenge, sondern dass die Strahlung gezielt einzelne Moleküle zerstört."
    },
    {
     "typ": "text",
     "titel": "Strahlung im Alltag und Strahlenschutz",
-    "text": "**Wie viel Strahlung bekommst du ohnehin jedes Jahr ab?**\n\n[[Klick]]\n\nIn Österreich sind es im Mittel rund **4,5 mSv pro Jahr**:\n• **natürliche Strahlung**, etwa 2,8 mSv: Mehr als die Hälfte davon kommt vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.\n• **Medizin**, etwa 1,7 mSv: vor allem Computertomografie (CT) und Röntgen. Tschernobyl trägt heute weniger als 0,01 mSv bei.\n\n| Strahlenbelastung | Äquivalentdosis |\n| Röntgenbild der Lunge | 0,02 mSv |\n| Flug Wien – New York | etwa 0,05 mSv |\n| Grenzwert für zusätzliche Belastung der Bevölkerung | 1 mSv pro Jahr |\n| mittlere Belastung in Österreich | 4,5 mSv pro Jahr |\n| CT des Bauchraums | etwa 10 mSv |\n| Grenzwert für Menschen, die beruflich mit Strahlung arbeiten | 20 mSv pro Jahr |\n| akute Strahlenkrankheit | ab etwa 1000 mSv |\n\n> **Regeln des Strahlenschutzes:**\n> **Abstand halten:** Bei doppeltem Abstand trifft nur noch ein Viertel der Strahlung.\n> **Abschirmen:** Papier gegen α, Aluminium gegen β, Blei und Beton gegen γ.\n> **Aufenthaltsdauer kurz halten:** Die Dosis wächst mit der Zeit.\n> **Nicht aufnehmen:** Radioaktive Stoffe nicht einatmen, essen oder trinken.\n\nGegen Radon hilft regelmäßiges **Lüften** und ein dichter Keller. **Jodtabletten** bei einem Reaktorunfall füllen die Schilddrüse mit normalem Jod, damit sie das radioaktive Jod-131 nicht mehr aufnimmt.\n\n**Strahlung kann auch nützen:** Strahlentherapie gegen Tumore, Sterilisieren von Verbandsmaterial, PET-Untersuchung mit Fluor-18, Altersbestimmung und Prüfen von Schweißnähten."
+    "text": "**Wie viel Strahlung bekommst du ohnehin jedes Jahr ab?**\n\n[[Klick]]\n\nIn Österreich sind es im Mittel rund **6 mSv pro Jahr**:\n• **natürliche Strahlung**, etwa 4,3 mSv: Mehr als zwei Drittel davon (rund 3 mSv) kommen vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.\n• **Medizin**, etwa 1,7 mSv: vor allem Computertomografie (CT) und Röntgen. Tschernobyl trägt heute weniger als 0,01 mSv bei.\n\n[[Bild strahlenbelastung]]\n\nÄltere Bücher nennen 4,5 mSv. Seit 2021 wird die Dosis durch Radon mit neuen Daten berechnet: Sie ist doppelt so hoch wie früher angegeben (3 statt 1,5 mSv).\n\n| Strahlenbelastung | Äquivalentdosis |\n| Röntgenbild der Lunge | 0,02 mSv |\n| Flug Wien – New York | etwa 0,05 mSv |\n| Grenzwert für zusätzliche Belastung der Bevölkerung | 1 mSv pro Jahr |\n| mittlere Belastung in Österreich | rund 6 mSv pro Jahr |\n| CT des Bauchraums | etwa 10 mSv |\n| Grenzwert für Menschen, die beruflich mit Strahlung arbeiten | 20 mSv pro Jahr |\n| akute Strahlenkrankheit | ab etwa 1000 mSv |\n\n> **Regeln des Strahlenschutzes:**\n> **Abstand halten:** Strahlt eine kleine Quelle gleichmäßig in alle Richtungen, trifft bei doppeltem Abstand nur noch ein Viertel der Strahlung.\n> **Abschirmen:** Papier gegen α, Aluminium gegen β, Blei und Beton gegen γ.\n> **Aufenthaltsdauer kurz halten:** Die Dosis wächst mit der Zeit.\n> **Nicht aufnehmen:** Radioaktive Stoffe nicht einatmen, essen oder trinken.\n\nGegen Radon hilft regelmäßiges **Lüften** und ein dichter Keller. **Jodtabletten** bei einem Reaktorunfall füllen die Schilddrüse mit normalem Jod, damit sie das radioaktive Jod-131 nicht mehr aufnimmt.\n\n**Strahlung kann auch nützen:** Strahlentherapie gegen Tumore, Sterilisieren von Verbandsmaterial, PET-Untersuchung mit Fluor-18, Altersbestimmung und Prüfen von Schweißnähten."
    },
    {
     "typ": "aufgaben",
@@ -3286,7 +3286,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Radioaktivität | instabile Kerne wandeln sich von selbst um und senden Strahlung aus |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | β⁻: Elektronen (Neutron → Proton), β⁺: Positronen (Proton → Neutron); Aluminium hält sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |\n> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 4,5 mSv pro Jahr, am meisten durch Radon |\n> | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
+    "text": "> | Begriff | Das Wichtigste |\n> | Radioaktivität | instabile Kerne wandeln sich von selbst um und senden Strahlung aus |\n> | α-Strahlung | Heliumkerne; Papier hält sie auf; im Körper sehr gefährlich |\n> | β-Strahlung | β⁻: Elektronen (Neutron → Proton), β⁺: Positronen (Proton → Neutron); Aluminium hält sie auf |\n> | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |\n> | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |\n> | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |\n> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 6 mSv pro Jahr, am meisten durch Radon |\n> | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |\n\n**Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre."
    }
   ]
  }
@@ -3324,11 +3324,31 @@ function animChk(d,text,on,fn){const l=document.createElement('label');const i=d
 function aTxt(x,s,px,py,o){o=o||{};x.font=`${o.b?'bold ':''}${o.s||15}px Arial,Helvetica,sans-serif`;x.fillStyle=o.c||'#222';x.textAlign=o.a||'left';x.textBaseline=o.bl||'alphabetic';x.fillText(s,px,py)}
 const aRnd=seed=>{let z=seed||7;return()=>(z=(z*16807)%2147483647)/2147483647};
 /* Atomkern: A Nukleonen dicht gepackt (Sonnenblumen-Muster), davon Z Protonen gleichmäßig verteilt */
-function kernPunkte(A,Z){const P=[];for(let i=0;i<A;i++){const r=Math.sqrt(i+0.5),w=i*2.39996;P.push({x:r*Math.cos(w),y:r*Math.sin(w),p:Math.floor((i+1)*Z/A)>Math.floor(i*Z/A)})}return P}
-function nukleon(x,px,py,R,p,gelb){const g=x.createRadialGradient(px-R*.35,py-R*.35,R*.15,px,py,R);g.addColorStop(0,gelb?'#fff59d':p?'#ff8a80':'#e3e8ee');g.addColorStop(1,gelb?'#f9a825':p?'#c62828':'#7b8794');
-  x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();x.strokeStyle='rgba(0,0,0,.25)';x.lineWidth=.8;x.stroke();
-  if(p&&R>=7)aTxt(x,'+',px,py+.5,{s:Math.round(R*1.2),b:1,c:'#fff',a:'center',bl:'middle'})}
-function kernMalen(x,P,cx,cy,R,t,zit){const s=R*1.12;P.map((q,i)=>[q,i]).reverse().forEach(([q,i])=>{const w=(zit||0.6)*Math.sin(t*3+i*1.7),v=(zit||0.6)*Math.cos(t*2.6+i*1.3);nukleon(x,cx+q.x*s+w,cy+q.y*s+v,R,q.p,q.gelb)})}
+/* patch84: Kerne räumlich. kernPunkte legt A Nukleonen in eine Kugel (Radius 0,8 · √A Einheiten, Einheit = 1,12 · R Pixel),
+   rn = Radius eines Nukleons in Einheiten. Lage einmal je A berechnet (Abstoßung, bis sie sich kaum mehr überlappen). */
+const KP3={};
+function kernPunkte(A,Z){if(!KP3[A]){const Rb=0.8*Math.sqrt(A)+0.2,rn=Rb*Math.cbrt(0.5/Math.max(A,1)),Q=[];
+    for(let i=0;i<A;i++){const u=(i+0.5)/A,rho=(Rb-rn)*Math.cbrt(u)*(A>1?1:0),zd=1-2*(((i*0.6180339887+0.31)%1)),w=i*2.39996323,sr=Math.sqrt(Math.max(0,1-zd*zd));Q.push([rho*sr*Math.cos(w),rho*sr*Math.sin(w),rho*zd])}
+    const dm=2*rn*0.96,Rm=Math.max(0,Rb-rn);
+    for(let it=0;it<90;it++){for(let i=0;i<A;i++)for(let j=i+1;j<A;j++){const a=Q[i],b=Q[j],dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],dd=Math.hypot(dx,dy,dz)||1e-6;if(dd<dm){const f=(dm-dd)/dd*0.5;a[0]-=dx*f;a[1]-=dy*f;a[2]-=dz*f;b[0]+=dx*f;b[1]+=dy*f;b[2]+=dz*f}}
+      Q.forEach(a=>{const l=Math.hypot(...a);if(l>Rm){const f=Rm/l;a[0]*=f;a[1]*=f;a[2]*=f}})}
+    KP3[A]={Q,rn}}
+  const K=KP3[A];return K.Q.map((q,i)=>({x:q[0],y:q[1],z:q[2],rn:K.rn,p:Math.floor((i+1)*Z/A)>Math.floor(i*Z/A)}))}
+/* patch84: Nukleon als Kugel: Glanzpunkt links oben, dunkler Rand; dk (0 vorne … 1 hinten) dunkelt hintere Nukleonen ab */
+const NUK_F={p:['#ffe5e2','#ef5350','#b71c1c','#5c0d0d'],n:['#ffffff','#d5dde3','#7d8b96','#36414a'],g:['#fffde7','#ffee58','#f9a825','#8a5a00']};
+function nukleon(x,px,py,R,p,gelb,dk){const F=NUK_F[gelb?'g':p?'p':'n'],g=x.createRadialGradient(px-R*.38,py-R*.42,R*.04,px+R*.08,py+R*.1,R*1.02);
+  g.addColorStop(0,F[0]);g.addColorStop(.38,F[1]);g.addColorStop(.82,F[2]);g.addColorStop(1,F[3]);
+  x.fillStyle=g;x.beginPath();x.arc(px,py,R,0,7);x.fill();
+  if(dk>0.02){x.fillStyle=`rgba(12,18,32,${(dk*0.5).toFixed(3)})`;x.beginPath();x.arc(px,py,R,0,7);x.fill()}
+  x.strokeStyle='rgba(0,0,0,.28)';x.lineWidth=.7;x.beginPath();x.arc(px,py,R,0,7);x.stroke();
+  if(p&&R>=7&&!(dk>0.55))aTxt(x,'+',px,py+.5,{s:Math.round(R*1.15),b:1,c:dk>0.3?'rgba(255,255,255,.7)':'#fff',a:'center',bl:'middle'})}
+/* kernProj: dreht den Kern langsam um die senkrechte Achse (leicht von oben gesehen), Perspektive, sortiert von hinten nach vorne.
+   Markierte (gelb) Nukleonen kommen zuletzt, damit man sie sieht. */
+function kernProj(P,t){const a=(t||0)*0.35,ca=Math.cos(a),sa=Math.sin(a),b=0.42,cb=Math.cos(b),sb=Math.sin(b);let Rb=0.5;
+  P.forEach(q=>{Rb=Math.max(Rb,Math.hypot(q.x,q.y,q.z||0)+(q.rn||1))});const D=Rb*5;
+  return P.map((q,i)=>{const z=q.z||0,X1=q.x*ca+z*sa,Z1=-q.x*sa+z*ca,Y2=q.y*cb-Z1*sb,Z2=q.y*sb+Z1*cb,k=D/(D-Z2);
+    return{X:X1*k,Y:Y2*k,Z:Z2,k,d:Math.max(0,Math.min(1,(Rb-Z2)/(2*Rb))),rn:q.rn||0.9,p:q.p,gelb:q.gelb,i}}).sort((u,v)=>((u.gelb?1:0)-(v.gelb?1:0))||(u.Z-v.Z))}
+function kernMalen(x,P,cx,cy,R,t,zit){const s=R*1.12;kernProj(P,t).forEach(q=>{const w=(zit||0.6)*Math.sin(t*3+q.i*1.7),v=(zit||0.6)*Math.cos(t*2.6+q.i*1.3);nukleon(x,cx+q.X*s+w,cy+q.Y*s+v,q.rn*s*q.k,q.p,q.gelb,q.gelb?0:q.d*0.9)})}
 function glow(x,px,py,r,col,a){const g=x.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,col);g.addColorStop(1,'rgba(255,255,255,0)');x.globalAlpha=a??1;x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill();x.globalAlpha=1}
 function welle(x,x0,x1,py,amp,lam,col,ph){x.strokeStyle=col;x.lineWidth=2.6;x.beginPath();for(let q=x0;q<=x1;q+=2){const f=Math.min(1,(q-x0)/20,(x1-q)/20);const y=py+amp*f*Math.sin((q-ph)/lam*6.283);q===x0?x.moveTo(q,y):x.lineTo(q,y)}x.stroke()}
 
@@ -3355,10 +3375,21 @@ ANIM.kern={unter:'**Kernbaukasten:** Gib Protonen und Neutronen dazu oder nimm w
     if(k==='s')zl('stabil','zerfällt nicht');else if(k)zl('radioaktiv','Halbwertszeit: '+k);else zl('gibt es praktisch nicht','zerfällt sofort')})}};
 
 /* ---------- Zerfallsarten α, β, γ ---------- */
-ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem Kern fliegt und wie sich der Kern verändert.',init(box){
+ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem Kern fliegt und wie sich der Kern verändert. Beim β-Zerfall fliegt außer dem Elektron (Positron) ein fast unsichtbares Antineutrino (Neutrino) weg (gestrichelt).',init(box){
   const {c,x}=animCanvas(box,560,260);let m='',T=0;const d=animCtl(box);c.setAttribute('aria-label','Animation der Zerfallsarten');
   const go=k=>{m=k;T=0};animBtn(d,'α-Zerfall',()=>go('a'));animBtn(d,'β⁻-Zerfall',()=>go('b'));animBtn(d,'β⁺-Zerfall',()=>go('p'));animBtn(d,'γ-Strahlung',()=>go('g'));
   const ease=u=>u<0?0:u>1?1:u*u*(3-2*u);
+  /* patch84: (Anti-)Neutrino als gestrichelter Kreis; Teilchengleichung im Kern (n → p + e⁻ + ν̄ bzw. p → n + e⁺ + ν) */
+  const nuSym=(px,py,anti,r)=>{x.setLineDash([3,2.5]);x.strokeStyle='#546e7a';x.lineWidth=1.6;x.fillStyle='rgba(236,239,241,.9)';x.beginPath();x.arc(px,py,r,0,7);x.fill();x.stroke();x.setLineDash([]);
+    aTxt(x,'ν',px,py+1,{s:Math.round(r*1.45),b:1,c:'#37474f',a:'center',bl:'middle'});if(anti){x.strokeStyle='#37474f';x.lineWidth=1.4;x.beginPath();x.moveTo(px-r*.35,py-r*.62);x.lineTo(px+r*.35,py-r*.62);x.stroke()}};
+  const neutrino=(px,py,anti,lab)=>{if(px>575||py<-15)return;nuSym(px,py,anti,6);if(lab)aTxt(x,anti?'Antineutrino':'Neutrino',px,py-13,{s:15,a:'center',c:'#546e7a'})};
+  const lep=(px,py,plus)=>{glow(x,px,py,13,plus?'rgba(230,81,0,.35)':'rgba(31,111,235,.35)');x.fillStyle=plus?'#e65100':'#1f6feb';x.beginPath();x.arc(px,py,7,0,7);x.fill();aTxt(x,plus?'+':'−',px,py+.5,{s:12,b:1,c:'#fff',a:'center',bl:'middle'})};
+  const tGl=plus=>{const y=178,L=plus?['Proton','Neutron','Positron','Neutrino']:['Neutron','Proton','Elektron','Antineutrino'];
+    x.fillStyle='rgba(255,248,225,.95)';x.fillRect(258,136,298,72);x.strokeStyle='#ffcc80';x.lineWidth=1;x.strokeRect(258.5,136.5,297,71);
+    aTxt(x,'Im Kern wandelt sich um:',268,153,{s:14,b:1,c:'#7a4a00'});
+    nukleon(x,292,y,12,plus);aTxt(x,'→',328,y+6,{s:20,b:1,a:'center'});nukleon(x,364,y,12,!plus);aTxt(x,'+',398,y+6,{s:20,b:1,a:'center'});
+    lep(432,y,plus);aTxt(x,'+',466,y+6,{s:20,b:1,a:'center'});nuSym(500,y,!plus,9);
+    [292,364,432,500].forEach((px,i)=>aTxt(x,L[i],px,y+26,{s:12,a:'center',c:'#455a64'}))};
   animLoop(box,(dt,t)=>{T+=dt;x.clearRect(0,0,560,260);const cx=130,cy=125;const zit=m&&T<0.9?0.6+T*3:0.6;
     if(!m){kernMalen(x,kernPunkte(24,11),cx,cy,12,t);aTxt(x,'Ein instabiler Atomkern.',250,112,{s:19});aTxt(x,'Klick unten auf eine Zerfallsart.',250,142,{s:19,c:'#667'});return}
     if(m==='a'){const P=kernPunkte(T<0.9?24:20,T<0.9?11:9);kernMalen(x,P,cx,cy,12,t,zit);
@@ -3366,15 +3397,17 @@ ANIM.zerfallsarten={unter:'Klick auf eine Zerfallsart und beobachte, was aus dem
         if(T>1.3)aTxt(x,'α-Teilchen = Heliumkern',ax,ay-30,{s:17,b:1,a:'center',c:'#c62828'}),aTxt(x,'2 Protonen + 2 Neutronen',ax,ay+40,{s:16,a:'center',c:'#c62828'})}
       aTxt(x,'α-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Radium-226  →  Radon-222 + α',16,226,{s:18,b:1});aTxt(x,'2 Protonen und 2 Neutronen weniger: ein anderes Element',16,250,{s:16})}}
     if(m==='b'){const P=kernPunkte(24,11);let k=P.length-1;while(k>0&&P[k].p)k--;if(T>=0.9){P[k].p=true;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
-      if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy-10+u*-20;glow(x,ex,ey,14,'rgba(31,111,235,.5)');x.fillStyle='#1f6feb';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
-        if(T>1.2)aTxt(x,'Elektron (β⁻-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}
+      if(T>=0.9){const u=(T-0.9)/1.4,ex=cx+55+u*250,ey=cy-10+u*-20;if(ex<580){glow(x,ex,ey,14,'rgba(31,111,235,.5)');x.fillStyle='#1f6feb';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
+        if(T>1.2&&u<1.15)aTxt(x,'Elektron (β⁻-Teilchen)',ex,ey-18,{s:17,b:1,a:'center',c:'#1f6feb'})}neutrino(cx+50+u*230,cy-20-u*80,true,T>1.9&&u<1.15)}
       if(T>=0.9&&T<2.4)aTxt(x,'Ein Neutron wird zum Proton',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
-      aTxt(x,'β⁻-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
+      if(T>3.1)tGl(false);
+      aTxt(x,'β⁻-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Kohlenstoff-14  →  Stickstoff-14 + Elektron + Antineutrino',16,226,{s:18,b:1});aTxt(x,'1 Proton mehr, 1 Neutron weniger: ein anderes Element',16,250,{s:16})}}
     if(m==='p'){const P=kernPunkte(24,11);let k=0;while(k<P.length-1&&!P[k].p)k++;if(T>=0.9){P[k].p=false;if(T<1.5)P[k].gelb=true}kernMalen(x,P,cx,cy,12,t,zit);
-      if(T>=0.9){const u=ease((T-0.9)/1.4),ex=cx+55+u*250,ey=cy+10+u*20;glow(x,ex,ey,14,'rgba(230,81,0,.45)');x.fillStyle='#e65100';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
-        if(T>1.2)aTxt(x,'Positron (β⁺-Teilchen)',ex,ey+28,{s:17,b:1,a:'center',c:'#e65100'})}
+      if(T>=0.9){const u=(T-0.9)/1.4,ex=cx+55+u*250,ey=cy+10+u*20;if(ex<580){glow(x,ex,ey,14,'rgba(230,81,0,.45)');x.fillStyle='#e65100';x.beginPath();x.arc(ex,ey,5,0,7);x.fill();
+        if(T>1.2&&u<1.15)aTxt(x,'Positron (β⁺-Teilchen)',ex,ey+28,{s:17,b:1,a:'center',c:'#e65100'})}neutrino(cx+50+u*230,cy-20-u*80,false,T>1.9&&u<1.15)}
       if(T>=0.9&&T<2.4)aTxt(x,'Ein Proton wird zum Neutron',cx+20,cy+84,{s:17,b:1,a:'center',c:'#b26a00'});
-      aTxt(x,'β⁺-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Fluor-18  →  Sauerstoff-18 + Positron',16,226,{s:18,b:1});aTxt(x,'1 Proton weniger, 1 Neutron mehr: ein anderes Element',16,250,{s:16})}}
+      if(T>3.1)tGl(true);
+      aTxt(x,'β⁺-Zerfall',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Fluor-18  →  Sauerstoff-18 + Positron + Neutrino',16,226,{s:18,b:1});aTxt(x,'1 Proton weniger, 1 Neutron mehr: ein anderes Element',16,250,{s:16})}}
     if(m==='g'){if(T<1)glow(x,cx,cy,70,'rgba(255,193,7,.75)',1-T);kernMalen(x,kernPunkte(24,11),cx,cy,12,t,zit);
       if(T>=0.8){const h=cx+50+(T-0.8)*260;welle(x,Math.max(cx+50,h-110),Math.min(560,h),cy,11,22,'#7d3c98',h);if(T>1.3)aTxt(x,'γ-Strahlung: reine Energie',Math.min(440,h-55),cy-28,{s:17,b:1,a:'center',c:'#7d3c98'})}
       aTxt(x,'γ-Strahlung',16,28,{s:20,b:1});if(T>2.4){aTxt(x,'Der Kern gibt nur Energie ab.',16,226,{s:18,b:1});aTxt(x,'Protonen und Neutronen bleiben gleich: dasselbe Element',16,250,{s:16})}}})}};
@@ -3480,7 +3513,7 @@ ANIM.kette={unter:'Grau: Brennstäbe mit Uran-235, blau: Wasser als Moderator. N
     S.hs.forEach(f=>{x.globalAlpha=1-f.t/0.35;x.fillStyle='#1e88e5';x.beginPath();x.arc(f.x,f.y,2.5+f.t*12,0,7);x.fill();x.globalAlpha=1});
     S.ab.forEach(f=>{x.globalAlpha=1-f.t/0.5;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(f.x,f.y,3+f.t*14,0,7);x.stroke();x.globalAlpha=1});
     S.fx.forEach(f=>glow(x,f.x,f.y,10+f.t*55,'rgba(255,193,7,.9)',1-f.t/0.6));
-    const rk=S.rK;S.K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-2,k.y-2,1,k.x,k.y,rk);g.addColorStop(0,'#81c784');g.addColorStop(1,'#2e7d32');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,rk,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:9,b:1,c:'#fff',a:'center',bl:'middle'})});
+    const rk=S.rK;S.K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-rk*.38,k.y-rk*.42,rk*.05,k.x+rk*.08,k.y+rk*.1,rk*1.02);g.addColorStop(0,'#e8f5e9');g.addColorStop(.4,'#66bb6a');g.addColorStop(.82,'#2e7d32');g.addColorStop(1,'#174d1a');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,rk,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:9,b:1,c:'#fff',a:'center',bl:'middle'})});
     S.fr.forEach(f=>{x.globalAlpha=Math.max(0,1-f.t/1.2);x.fillStyle='#ef6c00';x.beginPath();x.arc(f.x,f.y,5,0,7);x.fill();x.globalAlpha=1});
     S.ns.forEach(n=>{if(n.s){const l=Math.hypot(n.vx,n.vy)||1;x.strokeStyle='rgba(229,57,53,.45)';x.lineWidth=2;x.beginPath();x.moveTo(n.x,n.y);x.lineTo(n.x-n.vx/l*12,n.y-n.vy/l*12);x.stroke();x.fillStyle='#e53935';x.beginPath();x.arc(n.x,n.y,3.5,0,7);x.fill()}
       else{x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.6;x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill();x.stroke()}});
@@ -3620,9 +3653,9 @@ ANIM.spaltung={unter:'Ein langsames Neutron trifft einen Uran-235-Kern. Der Kern
   const NS=[-0.55,2.6,1.9].map(w=>({w}));
   animLoop(box,(dt,t)=>{if(run&&T<9)T+=dt;x.clearRect(0,0,W,H);
     const kopf=(a,b)=>{aTxt(x,a,12,24,{s:18,b:1});if(b)aTxt(x,b,12,46,{s:15,c:'#555'})};
-    if(T<1.4){const nx=20+(CX-78-20)*Math.min(1,T/1.4);kernMalen(x,PU.slice(1),CX,CY,R,t,0.3);nukleon(x,nx,CY,8,false);aTxt(x,'langsames Neutron',nx,CY-18,{s:14,a:'center'});kopf('Uran-235','92 Protonen, 143 Neutronen')}
+    if(T<1.4){const nx=20+(CX-68-20)*Math.min(1,T/1.4);kernMalen(x,PU.slice(1),CX,CY,R,t,0.3);nukleon(x,nx,CY,8,false);aTxt(x,'langsames Neutron',nx,CY-18,{s:14,a:'center'});kopf('Uran-235','92 Protonen, 143 Neutronen')}
     else if(T<3.0){const v=T-1.4,e=ease((v-0.7)/0.9)*14,w=Math.sin(v*14)*0.10*Math.min(1,v*2);
-      PU.map((q,i)=>[q,i]).reverse().forEach(([q,i])=>{const sx=1+w+e/90,sy=1-w-e/160;nukleon(x,CX+q.x*s*sx+(q.x<0?-e:e),CY+q.y*s*sy*(1-0.25*Math.exp(-((q.x)**2)/8)*e/24),R,q.p)});
+      kernProj(PU,t).forEach(q=>{const sx=1+w+e/90,sy=1-w-e/160;nukleon(x,CX+q.X*s*sx+(q.X<0?-e:e),CY+q.Y*s*sy*(1-0.25*Math.exp(-((q.X)**2)/8)*e/24),q.rn*s*q.k,q.p,false,q.d*0.9)});
       kopf('Uran-236','schwingt wie ein Wassertropfen und schnürt sich ein')}
     else{const v=T-3.0,u=ease(v/1.3),dx=u*150;if(v<0.8)glow(x,CX,CY,30+v*200,'rgba(255,214,0,.95)',1-v/0.8);
       kernMalen(x,PB,CX-60-dx,CY-u*10,R,t,0.3);kernMalen(x,PK,CX+50+dx,CY+u*10,R,t,0.3);
@@ -3845,6 +3878,69 @@ ANIM.steigung={unter:'Gerade mit der Steigung k und Steigungsdreieck (Δx = 1, �
   mal()}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
+/* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
+   α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
+   γ: Photonen gehen großteils durch, vereinzelt Compton-Stoß (Photon wird abgelenkt, Elektron ionisiert).
+   DNA-Treffer je Zellkern: 1 = Einzelstrangbruch (wird repariert), ab 2 = Doppelstrangbruch. */
+ANIM.ionisation={unter:'Vereinfacht und nicht maßstäblich: ein Stück Gewebe, in jedem Zellkern die DNA. Jedes Mal gibt die Strahlung gleich viel Energie ab, das sind etwa gleich viele Ionisationen (gelb). Entscheidend ist, wie dicht sie liegen.',init(box){
+  const W=560,H=300,{c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Animation: α-, β- und γ-Strahlung geben gleich viel Energie im Gewebe ab, also etwa gleich viele Ionisationen. α ionisiert dicht auf einer kurzen Spur und bricht die DNA oft an beiden Strängen. β und γ ionisieren weit verteilt: meist nur einzelne Schäden, die die Zelle repariert.');
+  const d=animCtl(box),YD=132,Y0=50,Y1=214,N=24,CEL=[0,1,2,3,4].map(i=>({x:40+i*100,w:96,cx:88+i*100}));let m='',T=0,B=[],tEnd=0,dmg=null,rr=aRnd(5);
+  const aufDNA=(px,py)=>CEL.findIndex(z=>Math.abs(px-z.cx)<30&&Math.abs(py-YD)<9);
+  /* Spur: Polylinie (mit Wackeln bei Elektronen), Bogenlängen S, Start t0, Geschwindigkeit v, Ionisationen dots */
+  const spur=(art,A,E,t0,v,wack)=>{const L=Math.hypot(E[0]-A[0],E[1]-A[1]),n=Math.max(2,Math.ceil(L/6)),ph=rr()*6.3,nx=-(E[1]-A[1])/L,ny=(E[0]-A[0])/L,P=[];
+    for(let k=0;k<=n;k++){const u=k/n,o=wack&&k&&k<n?wack*Math.sin(u*L/16+ph):0;P.push([A[0]+(E[0]-A[0])*u+nx*o,A[1]+(E[1]-A[1])*u+ny*o])}
+    const S=[0];for(let k=1;k<P.length;k++)S.push(S[k-1]+Math.hypot(P[k][0]-P[k-1][0],P[k][1]-P[k-1][1]));return{art,P,S,L:S[S.length-1],t0,v,dots:[]}};
+  const punkt=(b,s)=>{let k=1;while(k<b.S.length-1&&b.S[k]<s)k++;const u=Math.max(0,Math.min(1,(s-b.S[k-1])/((b.S[k]-b.S[k-1])||1)));return[b.P[k-1][0]+(b.P[k][0]-b.P[k-1][0])*u,b.P[k-1][1]+(b.P[k][1]-b.P[k-1][1])*u]};
+  const sBei=(b,px)=>{for(let k=1;k<b.P.length;k++)if((b.P[k-1][0]-px)*(b.P[k][0]-px)<=0){const u=(px-b.P[k-1][0])/((b.P[k][0]-b.P[k-1][0])||1);return b.S[k-1]+(b.S[k]-b.S[k-1])*u}return null};
+  /* Gerade durch (px|py) mit Winkel w, auf Gewebe [14;546] × [Y0;Y1] beschnitten */
+  const durch=(px,py,w)=>{const cx=Math.cos(w),cy=Math.sin(w);let a=-1e9,e=1e9;
+    [[14,546,px,cx],[Y0+2,Y1-2,py,cy]].forEach(([lo,hi,p0,dd])=>{if(Math.abs(dd)<1e-9)return;let t1=(lo-p0)/dd,t2=(hi-p0)/dd;if(t1>t2)[t1,t2]=[t2,t1];a=Math.max(a,t1);e=Math.min(e,t2)});
+    return[[px+cx*a,py+cy*a],[px+cx*e,py+cy*e]]};
+  /* n Ionisationen auf der Spur verteilen, nicht auf der DNA, mit Mindestabstand; ziel = x-Stelle, an der die Spur die DNA trifft */
+  const verteile=(b,n,ziel,s0)=>{if(ziel!=null){const s=sBei(b,ziel);if(s!=null){b.dots.push({s});n--}}
+    let g=0;while(n>0&&g<600){g++;const s=(s0||8)+rr()*(b.L-(s0||8)-4),q=punkt(b,s);if(aufDNA(q[0],q[1])>=0)continue;if(b.dots.some(o=>Math.abs(o.s-s)<14))continue;b.dots.push({s});n--}
+    b.dots.forEach(o=>{const q=punkt(b,o.s);o.x=q[0];o.y=q[1]})};
+  const start=k=>{m=k;T=0;B=[];dmg=null;rr=aRnd(5+Math.floor(Math.random()*1000));
+    if(k==='a'){const b=spur('a',[16,YD-22],[206,YD+30],0,62,0);for(let i=0;i<N;i++){const u=i/(N-1),s=14+176*(1-Math.pow(1-u,1.35)),q=punkt(b,s);b.dots.push({s,x:q[0],y:q[1]+(rr()-.5)*5})}B.push(b)}
+    if(k==='b'){const ziele=[1,null,3,null,null,4,null,null];ziele.forEach((zi,i)=>{let A,E;
+        if(zi!=null){const w=(rr()<.5?-1:1)*(0.22+rr()*0.25);[A,E]=durch(CEL[zi].cx,YD,w)}else{A=[14,62+rr()*140];E=[546,62+rr()*140];if(Math.abs(A[1]-YD)<14)A[1]+=30}
+        const b=spur('e',A,E,i*0.32,250,4);verteile(b,3,zi!=null?CEL[zi].cx:null);B.push(b)})}
+    if(k==='g'){const ys=[62,92,118,148,178,204],wech={1:0,3:2,4:3};ys.forEach((y,i)=>{const t0=i*0.28;
+        if(wech[i]==null){B.push(spur('g',[14,y],[556,y],t0,380,0));return}
+        const z=CEL[wech[i]],sx=z.cx-44,dy=YD-y,sg=dy>0?1:-1,g1=spur('g',[14,y],[sx,y],t0,380,0),t1=t0+(sx-14)/380;
+        const yE=Math.max(Y0+4,Math.min(Y1-4,y-sg*70)),g2=spur('g',[sx,y],[556,yE],t1,380,0);
+        const [A2,E2]=durch(sx,y,Math.atan2(dy,44));const e=spur('e',[sx,y],E2,t1,200,3);verteile(e,8,z.cx,4);B.push(g1,g2,e)})}
+    tEnd=Math.max(...B.map(b=>b.t0+b.L/b.v))};
+  animBtn(d,'α-Strahlung',()=>start('a'));animBtn(d,'β-Strahlung',()=>start('b'));animBtn(d,'γ-Strahlung',()=>start('g'));
+  const fit=(s,px,py,o)=>{let z=o.s;x.font=`${o.b?'bold ':''}${z}px Arial,Helvetica,sans-serif`;while(z>11&&x.measureText(s).width>W-px-12){z--;x.font=`${o.b?'bold ':''}${z}px Arial,Helvetica,sans-serif`}aTxt(x,s,px,py,{...o,s:z})};
+  const stern=(px,py)=>{glow(x,px,py,8,'rgba(255,214,0,.6)');x.fillStyle='#ffd600';x.strokeStyle='#8d6e00';x.lineWidth=.8;x.beginPath();x.arc(px,py,3.2,0,7);x.fill();x.stroke()};
+  const dna=z=>{for(const st of [0,1]){x.strokeStyle=st?'#6a1b9a':'#1565c0';x.lineWidth=2;x.beginPath();for(let px=z.cx-30;px<=z.cx+30;px+=2){const py=YD+(st?-1:1)*6*Math.sin((px-z.cx)/6.5);px===z.cx-30?x.moveTo(px,py):x.lineTo(px,py)}x.stroke()}
+    x.strokeStyle='rgba(120,120,160,.5)';x.lineWidth=1;for(let px=z.cx-27;px<=z.cx+27;px+=6.5){const a=6*Math.sin((px-z.cx)/6.5);x.beginPath();x.moveTo(px,YD-a);x.lineTo(px,YD+a);x.stroke()}};
+  const bruch=(px,doppelt,heil)=>{if(heil){x.strokeStyle='#2e7d32';x.lineWidth=2.4;x.beginPath();x.moveTo(px-5,YD-13);x.lineTo(px-1,YD-9);x.lineTo(px+6,YD-18);x.stroke();return}
+    glow(x,px,YD,doppelt?18:10,doppelt?'rgba(211,47,47,.5)':'rgba(239,108,0,.45)');x.fillStyle='#f7e4f4';x.fillRect(px-3,YD-(doppelt?10:9),6,doppelt?20:8);
+    x.strokeStyle=doppelt?'#c62828':'#ef6c00';x.lineWidth=2.2;const kz=(y0,y1)=>{x.beginPath();x.moveTo(px-4,y0);x.lineTo(px+4,y1);x.moveTo(px+4,y0);x.lineTo(px-4,y1);x.stroke()};kz(YD-10,YD-3);if(doppelt)kz(YD+3,YD+10)};
+  const etikett=(zeilen,cx,y,col)=>{x.font='bold 12px Arial,Helvetica,sans-serif';const bw=Math.max(...zeilen.map(z=>x.measureText(z).width))+8;x.fillStyle='rgba(255,255,255,.9)';rund(cx-bw/2,y-12,bw,zeilen.length*14+4,4);x.fill();
+    zeilen.forEach((z,i)=>aTxt(x,z,cx,y+i*14,{s:12,b:1,c:col,a:'center'}))};
+  const rund=(a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r??14);else x.rect(a,b,w,h)};
+  animLoop(box,(dt)=>{if(m)T+=dt;x.clearRect(0,0,W,H);
+    CEL.forEach(z=>{x.fillStyle='#fff3f0';x.strokeStyle='#e8b4ab';x.lineWidth=1.5;rund(z.x,Y0-2,z.w,Y1-Y0+4);x.fill();x.stroke();x.fillStyle='#f7e4f4';x.strokeStyle='#d7a8d0';x.beginPath();x.ellipse(z.cx,YD,36,30,0,0,7);x.fill();x.stroke();dna(z)});
+    if(!m){aTxt(x,'Zelle',CEL[4].x+48,Y0+16,{s:12,c:'#8a4d45',a:'center'});aTxt(x,'Zellkern mit DNA',CEL[4].cx,YD+46,{s:11,c:'#7a4672',a:'center'});aTxt(x,'Wähle eine Strahlungsart.',16,30,{s:17,b:1});aTxt(x,'Jedes Mal gibt die Strahlung gleich viel Energie im Gewebe ab.',16,244,{s:15});aTxt(x,'Gelb: eine Ionisation (ein Elektron wird aus einem Molekül geschlagen).',16,268,{s:14,c:'#555'});return}
+    let n=0;B.forEach(b=>{const s=Math.min(b.L,(T-b.t0)*b.v);if(s<=0)return;
+      x.strokeStyle=b.art==='a'?'rgba(198,40,40,.55)':b.art==='g'?'rgba(123,31,162,.5)':'rgba(31,111,235,.5)';x.lineWidth=b.art==='a'?3:1.6;if(b.art==='g')x.setLineDash([7,5]);
+      x.beginPath();x.moveTo(b.P[0][0],b.P[0][1]);for(let k=1;k<b.P.length&&b.S[k-1]<s;k++){const q=b.S[k]<=s?b.P[k]:punkt(b,s);x.lineTo(q[0],q[1])}x.stroke();x.setLineDash([]);
+      b.dots.forEach(o=>{if(o.s<=s){stern(o.x,o.y);n++}});
+      if(s<b.L||b.art==='a'){const q=punkt(b,s);if(b.art==='a'){nukleon(x,q[0]-4,q[1]-4,4.5,true);nukleon(x,q[0]+4,q[1]-4,4.5,false);nukleon(x,q[0]-4,q[1]+4,4.5,false);nukleon(x,q[0]+4,q[1]+4,4.5,true)}
+        else if(b.art==='e'){x.fillStyle='#1f6feb';x.beginPath();x.arc(q[0],q[1],3.5,0,7);x.fill()}else{glow(x,q[0],q[1],7,'rgba(156,39,176,.5)');x.fillStyle='#7b1fa2';x.beginPath();x.arc(q[0],q[1],3,0,7);x.fill()}}});
+    if(T>tEnd+0.3&&!dmg){dmg=CEL.map(z=>{const h=[];B.forEach(b=>b.dots.forEach(o=>{if(Math.abs(o.x-z.cx)<30&&Math.abs(o.y-YD)<9)h.push(o.x)}));return h})}
+    const heil=T>tEnd+2.2;if(dmg)dmg.forEach((h,i)=>{if(!h.length)return;const cx=CEL[i].cx;
+      if(h.length>=2){bruch(h.reduce((a,b2)=>a+b2,0)/h.length,true,false);etikett(['Doppel-','strangbruch'],cx,YD+56,'#c62828')}
+      else{bruch(h[0],false,heil);if(heil)etikett(['repariert'],cx,YD+56,'#2e7d32');else etikett(['Einzel-','strangbruch'],cx,YD+56,'#e65100')}});
+    const tit={a:'α-Strahlung: dichte Spur, nach wenigen Zellen gestoppt',b:'β-Strahlung: schnelle Elektronen, Ionisationen weit verteilt',g:'γ-Strahlung: Photonen schlagen vereinzelt Elektronen heraus'}[m];
+    fit(tit,16,24,{s:15,b:1,c:m==='a'?'#b71c1c':m==='b'?'#1f4e9e':'#6a1b9a'});aTxt(x,`Ionisationen (gelb): ${n} von ${N}`,W-12,42,{s:13,c:'#555',a:'right'});
+    if(dmg&&T>tEnd+0.6){if(m==='a'){fit('Die Ionisationen liegen dicht: Die DNA bricht oft an beiden Strängen.',16,244,{s:15,b:1,c:'#b71c1c'});fit('Das kann die Zelle schwer reparieren. Darum q = 20 für α-Strahlung.',16,268,{s:15})}
+      else{fit('Die Ionisationen sind weit verteilt: meist nur einzelne Schäden an der DNA.',16,244,{s:15,b:1,c:'#1b5e20'});fit(heil?'Die kann die Zelle gut reparieren. Darum q = 1 für β- und γ-Strahlung.':'Die Zelle repariert …',16,268,{s:15})}}});
+}};
+
 ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch ein Magnetfeld. Das Feld zeigt in den Bildschirm hinein (×). Schalte es ein und aus.',init(box){
   const W=560,H=260,X0=64,Y0=130,FX=110;const {c,x}=animCanvas(box,W,H);c.setAttribute('aria-label','Alpha-, Beta- und Gammastrahlung im Magnetfeld');
   let feld=true,ps=[],sp=0;const r=aRnd(9);const d=animCtl(box);animChk(d,'Magnetfeld ein',true,v=>{feld=v;ps=[]});
@@ -3871,6 +3967,51 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ strahlenbelastung:{alt:'Balken: mittlere Strahlenbelastung in Österreich, rund 6 mSv pro Person und Jahr. Natürlich 4,3 mSv: Radon 3,0 mSv, Weltall und Gestein 1,0 mSv, Nahrung und Trinkwasser 0,3 mSv. Künstlich 1,7 mSv: Medizin, vor allem CT und Röntgen. Tschernobyl, Kernwaffentests und Technik zusammen unter 0,03 mSv.',
+  unter:'Mittelwerte für Österreich (Daten: BMK, Radioaktivität und Strahlung in Österreich 2023). Radon wird seit 2021 neu berechnet, ältere Quellen nennen 1,5 mSv für Radon und 4,5 mSv insgesamt. Wer viel fliegt, auf Granit wohnt oder ein CT bekommt, hat mehr.',
+  svg(){const k=520/6,x0=20,seg=[['Radon 3,0',3.0,'#b84a00'],['1,0',1.0,'#6a4c93'],['0,3',0.3,'#2e7d32'],['Medizin 1,7',1.7,'#1565c0']];let s='',xa=x0;const mx=[];
+   s+=svgT(16,26,'Woher kommen die rund 6 mSv pro Jahr?',{s:18,b:1})+svgT(16,46,'Mittelwert pro Person in Österreich, in mSv',{s:13,c:'#555'});
+   seg.forEach(([t,v,c],i)=>{const w=v*k;s+=`<rect x="${xa.toFixed(1)}" y="82" width="${w.toFixed(1)}" height="46" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;s+=svgT(xa+w/2,111,t,{s:i===2?12:15,b:1,c:'#fff',a:'middle'});mx.push(xa+w/2);xa+=w});
+   const xn=x0+4.3*k;s+=`<path d="M${x0} 78 V70 H${(xn-2).toFixed(1)} V78 M${(xn+2).toFixed(1)} 78 V70 H540 V78" fill="none" stroke="#444" stroke-width="1.5"/>`;
+   s+=svgT((x0+xn)/2,64,'natürlich: 4,3 mSv',{s:14,b:1,a:'middle'})+svgT((xn+540)/2,64,'künstlich: 1,7 mSv',{s:14,b:1,a:'middle'});
+   const ic=[120,262,372,478];ic.forEach((cx,i)=>{s+=`<line x1="${mx[i].toFixed(1)}" y1="129" x2="${cx}" y2="146" stroke="#999" stroke-width="1.2"/>`});
+   /* Radon: Haus mit Keller, Gas steigt aus dem Boden */
+   s+=`<rect x="56" y="212" width="128" height="30" fill="#d7ccc8"/><line x1="56" y1="212" x2="184" y2="212" stroke="#6d4c41" stroke-width="2"/><rect x="88" y="212" width="64" height="22" fill="#efebe9" stroke="#8d6e63"/>
+     <rect x="88" y="176" width="64" height="36" fill="#fff" stroke="#5d4037" stroke-width="1.5"/><polygon points="80,178 120,150 160,178" fill="#a1887f" stroke="#5d4037" stroke-width="1.5"/><rect x="112" y="188" width="16" height="14" fill="#bbdefb" stroke="#5d4037"/>`;
+   [[66,236],[78,226],[98,228],[118,222],[140,230],[170,234],[104,206],[136,196],[96,186]].forEach(([a,b])=>{s+=`<circle cx="${a}" cy="${b}" r="3.6" fill="#ef6c00" stroke="#8a3a00" stroke-width=".8"/>`});
+   [[66,230,216],[170,228,214]].forEach(([a,b,c])=>{s+=`<path d="M${a} ${b} V${c} m-4 5 l4 -5 l4 5" fill="none" stroke="#ef6c00" stroke-width="1.6"/>`});
+   /* Weltall und Gestein */
+   const st=(a,b,r)=>`<polygon points="${a},${b-r} ${a+r*.3},${b-r*.3} ${a+r},${b} ${a+r*.3},${b+r*.3} ${a},${b+r} ${a-r*.3},${b+r*.3} ${a-r},${b} ${a-r*.3},${b-r*.3}" fill="#6a4c93"/>`;
+   s+=st(236,160,8)+st(262,152,10)+st(290,162,7);
+   [[236,170,248,196],[262,164,262,190],[290,170,278,196]].forEach(([a,b,c,dd])=>{s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${dd}" stroke="#6a4c93" stroke-width="1.5" stroke-dasharray="4 3"/>`});
+   s+=`<polygon points="214,240 244,204 258,220 276,196 310,240" fill="#9e9e9e" stroke="#616161" stroke-width="1.5"/>`;
+   [[244,214,232,204],[276,206,292,198]].forEach(([a,b,c,dd])=>{s+=`<line x1="${a}" y1="${b}" x2="${c}" y2="${dd}" stroke="#6a4c93" stroke-width="1.5" stroke-dasharray="4 3"/>`});
+   /* Nahrung und Trinkwasser */
+   s+=`<circle cx="358" cy="212" r="17" fill="#e53935" stroke="#8e1b18"/><line x1="358" y1="196" x2="360" y2="186" stroke="#5d4037" stroke-width="2"/><ellipse cx="367" cy="189" rx="7" ry="3.5" fill="#43a047" transform="rotate(-25 367 189)"/>
+     <path d="M382 186 L404 186 L401 230 L385 230 Z" fill="#e3f2fd" stroke="#64b5f6" stroke-width="1.5"/><path d="M383.5 200 L402.5 200 L401 230 L385 230 Z" fill="#90caf9"/>`;
+   /* Medizin: CT */
+   s+=`<rect x="428" y="216" width="100" height="6" rx="2" fill="#607d8b"/><circle cx="478" cy="196" r="30" fill="none" stroke="#b0bec5" stroke-width="14"/><circle cx="478" cy="196" r="37" fill="none" stroke="#78909c" stroke-width="1.2"/>
+     <rect x="440" y="204" width="76" height="11" rx="5" fill="#ffcc80" stroke="#b77b2f"/><circle cx="448" cy="203" r="7" fill="#ffcc80" stroke="#b77b2f"/>`;
+   const lab=(cx,a,b,c,col)=>svgT(cx,262,a,{s:14,b:1,c:col,a:'middle'})+svgT(cx,279,b,{s:12,c:'#333',a:'middle'})+(c?svgT(cx,294,c,{s:12,c:'#333',a:'middle'}):'');
+   s+=lab(120,'Radon','Gas aus dem Boden','in Keller und Wohnung','#b84a00')+lab(262,'Weltall, Gestein','Strahlung von außen','','#6a4c93')+lab(372,'Nahrung','und Trinkwasser','(z. B. Kalium-40)','#2e7d32')+lab(478,'Medizin','vor allem CT','und Röntgen','#1565c0');
+   s+=svgT(16,322,'Tschernobyl, Kernwaffentests und Technik: zusammen unter 0,03 mSv',{s:12,c:'#555'});
+   return s}},
+
+ betazerfall:{alt:'β-Zerfall als Teilchenbild. Oben β⁻: Neutron wird zu Proton, Elektron und Antineutrino; das Proton bleibt im Kern, Elektron und Antineutrino fliegen weg; Ladung 0 = +1 − 1 + 0. Unten β⁺: Proton wird zu Neutron, Positron und Neutrino; Ladung +1 = 0 + 1 + 0.',
+  unter:'Beim β-Zerfall wandelt sich im Kern ein Nukleon um. Die Ladung bleibt insgesamt gleich. Das (Anti-)Neutrino ist fast unsichtbar: Es durchdringt sogar die ganze Erde.',
+  svg(){const def=`<defs><radialGradient id="bzP" cx="38%" cy="36%" r="66%"><stop offset="0" stop-color="#ffe5e2"/><stop offset=".38" stop-color="#ef5350"/><stop offset=".82" stop-color="#b71c1c"/><stop offset="1" stop-color="#5c0d0d"/></radialGradient>
+    <radialGradient id="bzN" cx="38%" cy="36%" r="66%"><stop offset="0" stop-color="#fff"/><stop offset=".38" stop-color="#d5dde3"/><stop offset=".82" stop-color="#7d8b96"/><stop offset="1" stop-color="#36414a"/></radialGradient></defs>`;
+   const nuk=(x,y,p)=>`<circle cx="${x}" cy="${y}" r="24" fill="url(#${p?'bzP':'bzN'})" stroke="rgba(0,0,0,.3)"/>`+(p?svgT(x,y+8,'+',{s:24,b:1,c:'#fff',a:'middle'}):'');
+   const lep=(x,y,pl)=>`<circle cx="${x}" cy="${y}" r="18" fill="${pl?'#e65100':'#1f6feb'}" fill-opacity=".18"/><circle cx="${x}" cy="${y}" r="10" fill="${pl?'#e65100':'#1f6feb'}"/>`+svgT(x,y+5,pl?'+':'−',{s:15,b:1,c:'#fff',a:'middle'});
+   const nu=(x,y,anti)=>`<circle cx="${x}" cy="${y}" r="13" fill="#eceff1" stroke="#546e7a" stroke-width="1.8" stroke-dasharray="4 3"/>`+svgT(x,y+6,'ν',{s:18,b:1,c:'#37474f',a:'middle'})+(anti?`<line x1="${x-5}" y1="${y-9}" x2="${x+5}" y2="${y-9}" stroke="#37474f" stroke-width="1.6"/>`:'');
+   const pf=(x1,x2,y)=>`<line x1="${x1}" y1="${y}" x2="${x2-10}" y2="${y}" stroke="#333" stroke-width="2.4"/><path d="M${x2} ${y} l-12 -6 v12 z" fill="#333"/>`;
+   const reihe=(y0,minus)=>{const y=y0+52,L=minus?['Neutron','Proton','Elektron','Antineutrino']:['Proton','Neutron','Positron','Neutrino'];
+     let o=svgT(16,y0+18,minus?'β⁻-Zerfall: Ein Neutron wird zum Proton':'β⁺-Zerfall: Ein Proton wird zum Neutron',{s:18,b:1});
+     o+=nuk(60,y,!minus)+pf(96,150,y)+nuk(186,y,minus)+svgT(238,y+8,'+',{s:26,b:1,a:'middle'})+lep(282,y,!minus)+svgT(324,y+8,'+',{s:26,b:1,a:'middle'})+nu(366,y,minus);
+     [60,186,282,366].forEach((x,i)=>{o+=svgT(x,y+44,L[i],{s:14,a:'middle',c:'#37474f'})});
+     o+=svgT(186,y+64,'bleibt im Kern',{s:13,a:'middle',c:'#7a4a00'})+`<path d="M266 ${y+52} v6 h116 v-6" fill="none" stroke="#7a4a00" stroke-width="1.2"/>`+svgT(324,y+74,'fliegen aus dem Kern',{s:13,a:'middle',c:'#7a4a00'});
+     o+=svgT(420,y-8,'Ladung:',{s:14,c:'#555'})+svgT(420,y+14,minus?'0 = +1 − 1 + 0':'+1 = 0 + 1 + 0',{s:17,b:1,c:'#333'});return o};
+   return def+reihe(4,true)+`<line x1="16" y1="168" x2="544" y2="168" stroke="#e0e0e0"/>`+reihe(172,false)}},
  zahlenmengen:{alt:'Zahlenmengen als ineinander liegende Rechtecke: ℕ liegt in ℤ, ℤ in ℚ, ℚ in ℝ, ℝ in ℂ, jeweils mit Beispielzahlen.',
   unter:'ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ: Jede Zahlenmenge liegt in der nächsten. Jede Zahl gehört auch zu allen größeren Mengen.',
   svg(){const B=[['ℂ','komplexe Zahlen','#7d3c98','#f5eef8',6,6,548,328],['ℝ','reelle Zahlen','#1f4e9e','#eaf1fb',18,58,444,266],['ℚ','rationale Zahlen','#1e8449','#e9f7ef',30,110,340,204],['ℤ','ganze Zahlen','#a04000','#fef5e7',42,162,236,142],['ℕ','natürliche Zahlen','#c0392b','#fdedec',54,214,132,80]];

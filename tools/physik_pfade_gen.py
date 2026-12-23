@@ -508,8 +508,8 @@ Er schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier 
 
 > | Strahlung | Was fliegt weg? | Was passiert mit dem Kern? | Z | A |
 > | α (Alpha) | Heliumkern: 2 Protonen + 2 Neutronen | ein anderes Element, 2 Plätze weiter vorne | − 2 | − 4 |
-> | β⁻ (Beta-minus) | Elektron | ein Neutron wird zum Proton | + 1 | gleich |
-> | β⁺ (Beta-plus) | Positron (wie ein Elektron, aber positiv) | ein Proton wird zum Neutron | − 1 | gleich |
+> | β⁻ (Beta-minus) | Elektron (und ein Antineutrino) | ein Neutron wird zum Proton | + 1 | gleich |
+> | β⁺ (Beta-plus) | Positron (wie ein Elektron, aber positiv) und ein Neutrino | ein Proton wird zum Neutron | − 1 | gleich |
 > | γ (Gamma) | energiereiche Strahlung wie Licht, nur viel stärker | nur Energie, das Element bleibt gleich | gleich | gleich |
 
 **Beispiele:**
@@ -517,7 +517,9 @@ Er schleudert etwas heraus und wird dabei oft zu einem anderen Element. Probier 
 • Radium-226 ist ein **α-Strahler**: Es wird zu Radon-222 (88 − 2 = 86 Protonen, 226 − 4 = 222 Nukleonen).
 • Fluor-18 ist ein **β⁺-Strahler**. Man verwendet es in der Medizin für die PET-Untersuchung.
 
-Beim β-Zerfall verwandelt die schwache Wechselwirkung ein Neutron in ein Proton oder umgekehrt. Dabei fliegt noch ein fast unsichtbares Teilchen mit weg, das **Neutrino**.""")
+Beim β-Zerfall verwandelt die schwache Wechselwirkung im Kern ein Neutron in ein Proton oder umgekehrt. Dabei fliegt noch ein fast unsichtbares Teilchen mit weg: beim β⁻-Zerfall ein **Antineutrino**, beim β⁺-Zerfall ein **Neutrino**.
+
+[[Bild betazerfall]]""")
 
 A('Übung 1: Zerfallsarten', ['kp-strahlen-zuord', 'kp-zerfall-tab', 'kp-c14-luecke', 'kp-alpha-tab', 'kp-betaplus-mc'])
 
@@ -614,7 +616,13 @@ Sie schlägt in den Zellen Elektronen aus Atomen und Molekülen heraus und zerst
 > **Äquivalentdosis:** H = q · D, gemessen in **Sievert (Sv)**: berücksichtigt, wie schädlich die Strahlungsart ist.
 > Qualitätsfaktor q: β und γ q = 1, α q = 20. Im Alltag rechnet man in Millisievert (1 mSv = 0,001 Sv).
 
-α-Strahlung schädigt bei gleicher Energiedosis rund 20-mal so stark, weil sie ihre ganze Energie auf einem winzigen Stück Gewebe abgibt.
+[[Animation ionisation]]
+
+**Probier es aus:** Starte nacheinander α-, β- und γ-Strahlung. Was ist jedes Mal gleich, was ist anders?
+
+[[Klick]]
+
+Gleich ist die Zahl der Ionisationen, denn die Energiedosis ist gleich. Aber α-Strahlung gibt ihre ganze Energie auf einem winzigen Stück Gewebe ab. Die Ionisationen liegen so dicht, dass die DNA oft an beiden Strängen bricht. Das kann die Zelle schwer reparieren. Darum schädigt α-Strahlung bei gleicher Energiedosis rund 20-mal so stark.
 
 **Erstaunlich:** Eine tödliche Dosis von 5 Gy sind bei 70 kg Körpermasse nur 350 J. So viel Energie nimmt man mit einem Schluck warmem Tee auf! Gefährlich ist nicht die Energiemenge, sondern dass die Strahlung gezielt einzelne Moleküle zerstört.""")
 
@@ -622,21 +630,25 @@ T('Strahlung im Alltag und Strahlenschutz', """**Wie viel Strahlung bekommst du 
 
 [[Klick]]
 
-In Österreich sind es im Mittel rund **4,5 mSv pro Jahr**:
-• **natürliche Strahlung**, etwa 2,8 mSv: Mehr als die Hälfte davon kommt vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.
+In Österreich sind es im Mittel rund **6 mSv pro Jahr**:
+• **natürliche Strahlung**, etwa 4,3 mSv: Mehr als zwei Drittel davon (rund 3 mSv) kommen vom **Radon**, einem radioaktiven Gas aus dem Uran im Boden. Es steigt durch Ritzen in Keller und Erdgeschoß, besonders in Granitgebieten wie dem **Mühlviertel** und dem Waldviertel. Dazu kommen Strahlung aus dem Weltall (im Flugzeug und auf Bergen stärker), aus dem Gestein und aus der Nahrung.
 • **Medizin**, etwa 1,7 mSv: vor allem Computertomografie (CT) und Röntgen. Tschernobyl trägt heute weniger als 0,01 mSv bei.
+
+[[Bild strahlenbelastung]]
+
+Ältere Bücher nennen 4,5 mSv. Seit 2021 wird die Dosis durch Radon mit neuen Daten berechnet: Sie ist doppelt so hoch wie früher angegeben (3 statt 1,5 mSv).
 
 | Strahlenbelastung | Äquivalentdosis |
 | Röntgenbild der Lunge | 0,02 mSv |
 | Flug Wien – New York | etwa 0,05 mSv |
 | Grenzwert für zusätzliche Belastung der Bevölkerung | 1 mSv pro Jahr |
-| mittlere Belastung in Österreich | 4,5 mSv pro Jahr |
+| mittlere Belastung in Österreich | rund 6 mSv pro Jahr |
 | CT des Bauchraums | etwa 10 mSv |
 | Grenzwert für Menschen, die beruflich mit Strahlung arbeiten | 20 mSv pro Jahr |
 | akute Strahlenkrankheit | ab etwa 1000 mSv |
 
 > **Regeln des Strahlenschutzes:**
-> **Abstand halten:** Bei doppeltem Abstand trifft nur noch ein Viertel der Strahlung.
+> **Abstand halten:** Strahlt eine kleine Quelle gleichmäßig in alle Richtungen, trifft bei doppeltem Abstand nur noch ein Viertel der Strahlung.
 > **Abschirmen:** Papier gegen α, Aluminium gegen β, Blei und Beton gegen γ.
 > **Aufenthaltsdauer kurz halten:** Die Dosis wächst mit der Zeit.
 > **Nicht aufnehmen:** Radioaktive Stoffe nicht einatmen, essen oder trinken.
@@ -654,7 +666,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | γ-Strahlung | energiereiche Strahlung; Blei oder Beton schwächen sie ab |
 > | Halbwertszeit | Zeit, nach der die Hälfte der Kerne zerfallen ist |
 > | Aktivität | Zerfälle pro Sekunde in Becquerel (Bq) |
-> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 4,5 mSv pro Jahr, am meisten durch Radon |
+> | Dosis | Energiedosis in Gray, Äquivalentdosis in Sievert; Österreich rund 6 mSv pro Jahr, am meisten durch Radon |
 > | Strahlenschutz | Abstand, Abschirmen, kurze Aufenthaltsdauer, nicht aufnehmen |
 
 **Ötzi in drei Sätzen:** Nach seinem Tod hat Ötzi kein neues C-14 mehr aufgenommen. Das vorhandene C-14 zerfällt mit einer Halbwertszeit von rund 5700 Jahren. In seinen Knochen ist noch etwas mehr als die Hälfte davon übrig, also ist er etwas jünger als 5700 Jahre: rund 5300 Jahre.""")
@@ -672,7 +684,7 @@ v = [
  {'id': 'v-ph2-fusion', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernfusion',
   'beschr': 'Was in der Sonne brennt, warum Fusion so heiß sein muss, Tokamak und Laserfusion, Vergleich mit der Kernspaltung. Mit zwei Animationen. Etwa 35 Minuten.',
   'schritte': fusion},
- {'id': 'v-ph2-radioaktivitaet', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Radioaktivität und Strahlenschutz',
+ {'id': 'v-ph2-radioaktivitaet', 'm': 2, 'v': 3, 'neu': 'Fassung 3: β-Zerfall als Teilchenbild (n → p + e⁻ + Antineutrino, p → n + e⁺ + Neutrino), auch in der Animation; Kerne räumlich; Animation „Strahlenwirkung“ (α, β, γ bei gleicher Energiedosis); Bild zur Strahlenbelastung mit den aktuellen Werten für Österreich (rund 6 mSv, Radon seit 2021 neu berechnet); Abstandsregel mit Voraussetzung (Quelle strahlt gleichmäßig in alle Richtungen). Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Radioaktivität und Strahlenschutz',
   'beschr': 'Wie alt ist Ötzi? α-, β- und γ-Strahlung, Halbwertszeit und C-14-Methode, Wirkung auf den Körper, Strahlung im Alltag und Strahlenschutz. Mit vier Animationen, ohne Zerfallsgesetz. Etwa 60 Minuten.',
   'schritte': radio},
 ]
