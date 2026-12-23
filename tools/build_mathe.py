@@ -31,11 +31,16 @@ AG, FA, AN, WS = module["8"]
 kapitel = {
     AG: ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Prozentrechnen", "Potenzen",
          "Formelumwandlungen", "Kreis", "Kugel", "Quadratische Gleichungen", "Trigonometrie", "Vektoren",
-         "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D"],
-    FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Exponentialfunktionen", "Winkelfunktionen"],
+         "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D",
+         "Zahlen und Rechengesetze", "Reelle und komplexe Zahlen", "Binomische Formeln und Herausheben",
+         "Lineare Ungleichungen", "Satz des Pythagoras", "Geometrische Körper", "Lineare Gleichungssysteme",
+         "Ebenen im Raum", "Kreisgleichung"],
+    FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Exponentialfunktionen", "Winkelfunktionen",
+         "Potenzfunktionen", "Polynomfunktionen", "Logarithmus"],
     AN: ["Differentialrechnung", "Wirtschaftsanwendungen", "Integralrechnung"],
     WS: ["Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung", "Faktorielle und Binomialkoeffizient",
-         "Diskrete Verteilungen", "Binomialverteilung", "Stetige Zufallsvariablen", "Normalverteilung"],
+         "Diskrete Verteilungen", "Binomialverteilung", "Stetige Zufallsvariablen", "Normalverteilung",
+         "Schätzbereiche und Konfidenzintervalle"],
 }
 von = {th: b for b, ths in kapitel.items() for th in ths}
 fehlt = [th for m, ths in module.items() if m != "8" for th in ths if th not in von]

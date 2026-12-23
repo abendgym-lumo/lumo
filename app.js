@@ -131,7 +131,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612232158";   // Version gegen den Seiten-Cache
+  var WV = "202612232215";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 
@@ -271,10 +271,18 @@
     if ((k.themen || []).join("|") !== standardThemen(k.fach, k.modul, sa).join("|")) {
       var alle = alleThemen(k.fach, sa);
       o.t = (k.themen || []).map(function (th) { return alle.indexOf(th); }).filter(function (i) { return i >= 0; });
+      if (F[k.fach] && F[k.fach].stand) o.ks = F[k.fach].stand;
     }
     return o;
   }
   function beitrittsLink(k) { return APP_URL + "#k=" + b64(JSON.stringify(linkDaten(k))); }
+  // Themenliste, auf die sich die Nummern in einem Link beziehen: ältere Links zählen nach dem früheren Katalog („bisher“)
+  function linkThemen(o, sa) {
+    var f = F[o.f], alt = f.bisher || {}, a = [];
+    if (!f.stand || o.ks === f.stand || istKlasse(sa)) return alleThemen(o.f, sa);
+    Object.keys(alt).forEach(function (m) { alt[m].forEach(function (th) { if (a.indexOf(th) < 0) a.push(th); }); });
+    return a;
+  }
   function linkLesen(s) {
     try {
       var o = JSON.parse(unb64(s));
@@ -283,7 +291,8 @@
       return { id: o.i, fach: o.f, modul: String(o.m), name: o.n.slice(0, 80), semester: String(o.s || "").slice(0, 20), schulart: sa,
         variante: /^[A-Za-z]?$/.test(o.v || "") ? String(o.v || "") : "",
         lehrer: { name: String(o.l || "").slice(0, 80) },
-        themen: Array.isArray(o.t) ? o.t.slice(0, 60).map(function (i) { return alleThemen(o.f, sa)[i]; }).filter(Boolean) : standardThemen(o.f, o.m, sa) };
+        themen: Array.isArray(o.t) ? o.t.slice(0, 60).map(function (i) { return linkThemen(o, sa)[i]; }).filter(Boolean) : standardThemen(o.f, o.m, sa),
+        ks: Array.isArray(o.t) ? o.ks : F[o.f].stand };
     } catch (e) { return null; }
   }
   // Aus „Max Muster“, „Muster, Max“ oder einer Adresse wird eine Schuladresse
@@ -339,11 +348,14 @@
   function themenAlt(k) {
     var u = k && F[k.fach] && F[k.fach].umbenannt;
     if (!u || !Array.isArray(k.themen)) return;
-    var sa = kursSa(k), a = [], erlaubt = alleThemen(k.fach, sa), alt = !istKlasse(sa) && (F[k.fach].bisher || {})[String(k.modul)], themen = k.themen;
+    var stand = F[k.fach].stand, sa = kursSa(k), a = [], erlaubt = alleThemen(k.fach, sa), themen = k.themen;
+    // Mit „stand“ läuft die Umstellung nur einmal; danach abgewählte Themen bleiben abgewählt
+    var alt = !istKlasse(sa) && !(stand && k.ks === stand) && (F[k.fach].bisher || {})[String(k.modul)];
     if (alt && alt.every(function (th) { return themen.indexOf(th) >= 0; }))
       themen = standardThemen(k.fach, k.modul, sa).concat(themen.filter(function (th) { return alt.indexOf(th) < 0; }));
     themen.forEach(function (th) { (erlaubt.indexOf(th) >= 0 ? [th] : u[th] || [th]).forEach(function (x) { if (a.indexOf(x) < 0 && (!erlaubt.length || erlaubt.indexOf(x) >= 0)) a.push(x); }); });
     k.themen = a;
+    if (stand) k.ks = stand;
   }
   async function zeileNeu(art, kurs, inhalt) {
     if (lokal()) {
@@ -399,7 +411,7 @@
   async function beitreten(k) {
     if (meineBeitritte().some(function (b) { return b.kurs === k.id; })) return { ok: true, text: "Sie sind bereits im Kurs „" + k.name + "“." };
     try {
-      var kopie = { id: k.id, fach: k.fach, modul: k.modul, name: k.name, semester: k.semester || "", schulart: kursSa(k), variante: k.variante || "", themen: k.themen || [], lehrer: { name: (k.lehrer && k.lehrer.name) || "" }, archiviert: !!k.archiviert };
+      var kopie = { id: k.id, fach: k.fach, modul: k.modul, name: k.name, semester: k.semester || "", schulart: kursSa(k), variante: k.variante || "", themen: k.themen || [], ks: k.ks, lehrer: { name: (k.lehrer && k.lehrer.name) || "" }, archiviert: !!k.archiviert };
       await zeileNeu("beitritt", k.id, { name: meinName(), email: konto.username, kurs: kopie });
       return { ok: true, text: "Willkommen im Kurs „" + k.name + "“!" + (lokal() ? " (vorerst nur in diesem Browser gespeichert)" : "") };
     } catch (e) {
@@ -737,7 +749,7 @@
       if (!s.themen.length) { fehler.textContent = "Bitte wählen Sie mindestens ein Themengebiet."; fehler.hidden = false; return; }
       var basis = std0();
       var neu = Object.assign({}, k || {}, { fach: s.fach, modul: s.modul, variante: s.variante, semester: s.semester, name: s.name, schulart: sa,
-        themen: basis.concat(s.themen.filter(function (th) { return basis.indexOf(th) < 0; })).filter(function (th) { return s.themen.indexOf(th) >= 0; }) });
+        themen: basis.concat(s.themen.filter(function (th) { return basis.indexOf(th) < 0; })).filter(function (th) { return s.themen.indexOf(th) >= 0; }), ks: F[s.fach].stand });
       try {
         if (z) await zeileAendern(z, neu);
         else {
