@@ -1645,7 +1645,7 @@ function renderStudent(){
   const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
   const dot=x=>{const q=rec.tasks[x.id];if(!q?.v)return'';if(q.ok)return'ok';if(max&&q.v>=max)return'bad';return'try'};
   const okN=tasks.filter(x=>rec.tasks[x.id]?.ok).length;
-  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closeP">← Übersicht</button><h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${tasks.length} gelöst</span></div>
+  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closeP">${zurTxt()}</button><h2 style="margin:0">${esc(p.titel)}</h2><span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${tasks.length} gelöst</span></div>
   <div class="two st"><div class="tlist">${tasks.map((x,i)=>`<button class="titem" data-act="goT" data-v="${i}" aria-current="${i===st.curT}"><span class="dot ${dot(x)}">${i+1}</span><span class="small">${esc(x.ti)}</span></button>`).join('')}
    <div style="margin-top:10px">${rec.abgegeben?`<p class="small"><b>Abgegeben</b> am ${dateDe(rec.abgegeben.slice(0,10))}</p>`:st.askSubmit?`<p class="small">${okN<tasks.length?`Noch ${tasks.length-okN} Aufgaben offen. `:''}Danach kannst du nichts mehr ändern.</p><button class="pri" data-act="submit">Jetzt abgeben</button><button class="link" data-act="noSubmit">Abbrechen</button>`:klasseById(st.stud.klasse)?.archiviert?'':`<button data-act="askSubmit">Paket abgeben</button>`}</div></div>
   <div class="card"><div class="row small mut"><span class="chip">Aufgabe ${st.curT+1}</span><span class="chip">${esc(t.th)}</span><span class="sp"></span>${max?`<span>Versuch ${Math.min(r.v+ (locked?0:1),max)} von ${max}</span>`:r.v?`<span>${r.v} Versuche</span>`:''}${inkBtn(ik)}</div>
@@ -1700,7 +1700,7 @@ async function openStudent(name,klasse,test){
   LS.setItem('phys:lastName',name);LS.setItem('phys:login',JSON.stringify({name,klasse}));
 }
 const H={
-  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
+  role:async v=>{st.testVon=null;st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
   wahl:v=>{st.wahl={was:v,von:st.ltab};st.ltab=v==='pf'?'pfade':'pakete';st.editPf=null;st.editP=null;st.delAsk=null;render();window.scrollTo({top:0})},
   wahlZu:()=>{const z=st.wahl?.von;st.wahl=null;if(z)st.ltab=z;render()},
   ltab:v=>{st.ltab=v;st.wahl=null;st.delAsk=null;if(v==='test')syncTest();render()},
@@ -1717,7 +1717,7 @@ const H={
   zurPf:v=>zurLeg('pf',v),zurP:v=>zurLeg('pk',v),
   ausPf:async v=>{const p=st.pfade.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pfade/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Lernpfad ausgeblendet: Studierende sehen ihn nicht mehr.':'Lernpfad eingeblendet: Studierende sehen ihn wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delP:async v=>{try{await ddel('pakete/'+v);st.pakete=st.pakete.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
-  testP:async v=>{const p=st.pakete.find(x=>x.id===v);await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.curP=v;st.curT=0;ensureRec();render()},
+  testP:async v=>{if(st.role==='lehrer')st.testVon={ltab:st.ltab};const p=st.pakete.find(x=>x.id===v);await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.curP=v;st.curT=0;ensureRec();render()},
   ausw:v=>{st.aus=v;st.ltab='auswertung';render()},
   reload:async()=>{await loadTeacher();render();toast('Aktualisiert.')},
   bm:v=>{st.bm=+v;st.bth='';st.sel=null;render()},
@@ -1738,7 +1738,7 @@ const H={
   login:async()=>{const name=$('#sName').value.trim(),code=$('#sCode').value.trim().toUpperCase();const k=st.klassen.find(x=>x.code.toUpperCase()===code);if(!name){$('#loginErr').textContent='Bitte gib deinen Namen ein.';return}if(!k){$('#loginErr').textContent='Diesen Klassencode gibt es nicht.';return}await openStudent(name,k.id);render()},
   logout:()=>{location.href='./'},
   openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
-  closeP:()=>{st.curP=null;render()},
+  closeP:async()=>{st.curP=null;if(st.testVon)return H.backTeacher();render()},
   goT:v=>{st.curT=+v;st.askSubmit=false;render();window.scrollTo({top:0,behavior:'smooth'})},
   sHint:()=>{const t=curTask();const r=curRec(t);if(!r.h){r.h=1;saveStudent()}render()},
   sShowL:()=>{const t=curTask();st.showL[t.id]=1;const r=curRec(t);r.l=1;saveStudent();render()},
@@ -3835,10 +3835,11 @@ function inkInit(){inkPlace();document.querySelectorAll('canvas.ink').forEach(cv
   const up=e=>{if(!cur||(e&&e.pointerId!==cur.id))return;const c=cur;cur=null;if(c.ln&&Math.hypot(c.p[1][0]-c.p[0][0],c.p[1][1]-c.p[0][1])<4){inkDraw(cv,x,d);return}if(!c.er){d.s.push({c:c.c,w:c.w,p:c.p});const my=Math.max(...c.p.map(q=>q[1]));if(my+30>d.h)d.h=Math.min(3000,my+60)}inkDraw(cv,x,d);inkSave(k)};
   cv.onpointerup=up;cv.onpointercancel=up;cv.onlostpointercapture=up})}
 window.addEventListener('resize',()=>{clearTimeout(INKT);INKT=setTimeout(inkInit,150)});
+const zurTxt=()=>{const v=st.testVon?.ltab;return v==='pfade'?'← Zurück zu den Lernpfaden':v==='pakete'?'← Zurück zu den Aufgabenpaketen':'← Zurück zur Übersicht'};
 function renderPfad(){{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk&&st.virt.id===st.curPf?st.virt:null);if(pf0)inkPre(pf0.id+'|')}
   const pf=curPfad();if(!pf){st.curPf=null;return renderStudent()}
   const rec=pfRec(pf.id);const n=pf.schritte.length;const dn=pf.schritte.filter((_,i)=>rec.done[i]).length;
-  if(!n)return`<button class="link" data-act="closePf">← Übersicht</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
+  if(!n)return`<button class="wzu" data-act="closePf">${zurTxt()}</button><div class="empty">Dieser Lernpfad hat noch keine Schritte.</div>`;
   const i=Math.min(st.curS,n-1),s=pf.schritte[i];
   let main=st.praes?`<h3>${esc(s.titel||STEPTYP[s.typ])}</h3>`:`<div class="row small mut"><span class="chip">Schritt ${i+1} von ${n}</span><span class="chip">${STEPTYP[s.typ]}</span></div><h3 style="margin-top:10px">${esc(s.titel||STEPTYP[s.typ])}</h3>`;
   if(s.typ==='video'){const u=safeUrl(s.url);main+=(s.text?para(s.text):'')+(u?`<p><a class="btn pri" href="${esc(u)}" target="_blank" rel="noopener">Video öffnen ↗</a></p><p class="small mut">Das Video öffnet sich in einem neuen Fenster. Komm danach hierher zurück.</p>`:'<p class="mut">Für diesen Schritt ist noch kein Video-Link hinterlegt.</p>')+(st.praes?'':rec.done[i]?'<div class="fb ok"><b>Erledigt</b></div>':`<button data-act="pfOk" data-v="${i}">Video angesehen</button>`)}
@@ -3850,7 +3851,7 @@ function renderPfad(){{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk
     if(ts.length&&rec.done[i]&&!st.praes)main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
   if(st.praes)return praesHTML(pf,i,n,main);
   main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
-  return`<div class="row" style="margin-bottom:16px"><button class="link" data-act="closePf">← Übersicht</button><h2 style="margin:0">${pfNrB(pf)}${esc(pf.titel)}</h2>${st.sdoc?.test&&S.canTeach&&praesIdx(pf).length?`<button class="sm" style="order:1" data-act="praesAb" data-v="${esc(pf.id)}" title="Präsentation ab diesem Schritt">▶ Präsentieren</button>`:''}<span class="sp"></span>${skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>
+  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closePf">${zurTxt()}</button><h2 style="margin:0">${pfNrB(pf)}${esc(pf.titel)}</h2>${st.sdoc?.test&&S.canTeach&&praesIdx(pf).length?`<button class="sm" style="order:1" data-act="praesAb" data-v="${esc(pf.id)}" title="Präsentation ab diesem Schritt">▶ Präsentieren</button>`:''}<span class="sp"></span>${skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>
   <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
 }
 function praesIdx(pf){const l=pf.schritte.map((_,k)=>k).filter(k=>pf.schritte[k].praes!==false);return l.length?l:pf.schritte.map((_,k)=>k)}
@@ -4034,15 +4035,15 @@ Object.assign(H,{
     try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.push(o):st.pfade[i]=o;pfNrSync();lzOrdne();st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
-  praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=praesIdx(pf)[0]||0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
+  praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;if(st.role==='lehrer')st.testVon={ltab:st.ltab};st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=praesIdx(pf)[0]||0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
   praesZ:v=>{st.praesZ=Math.min(2,Math.max(0.6,Math.round(((st.praesZ||1)+0.1*(+v))*10)/10));try{localStorage.setItem('lumo.praesZ',String(st.praesZ))}catch(e){}render()},
-  praesPk:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const ids=(p.aufgaben||[]).filter(id=>taskById(id));if(!ids.length)return toast('Dieses Paket hat noch keine Aufgaben.');st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.virt={id:'pkp-'+p.id,pk:p.id,titel:p.titel,klasse:p.klasse,schritte:ids.map((id,j)=>({typ:'aufgaben',titel:'Aufgabe '+(j+1),aufgaben:[id]}))};st.curPf=st.virt.id;st.curS=0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
+  praesPk:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;if(st.role==='lehrer')st.testVon={ltab:st.ltab};const ids=(p.aufgaben||[]).filter(id=>taskById(id));if(!ids.length)return toast('Dieses Paket hat noch keine Aufgaben.');st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',p.klasse,true);st.role='schueler';st.virt={id:'pkp-'+p.id,pk:p.id,titel:p.titel,klasse:p.klasse,schritte:ids.map((id,j)=>({typ:'aufgaben',titel:'Aufgabe '+(j+1),aufgaben:[id]}))};st.curPf=st.virt.id;st.curS=0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
   praesEnd:async()=>{if(st.virt?.pk)st.virt=null;st.praes=false;st.praesFs=false;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});await H.backTeacher()},
-  testPf:async v=>{const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
+  testPf:async v=>{if(st.role==='lehrer')st.testVon={ltab:st.ltab};const pf=st.pfade.find(x=>x.id===v);await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=0;render()},
   praesTest:()=>{if(!st.praes)return;st.praes=false;st.praesFs=false;st.praesK=0;if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});render();requestAnimationFrame(()=>{const c=document.querySelector('.two.st > .card');window.scrollTo({top:c?Math.max(0,c.getBoundingClientRect().top+window.scrollY-8):0})})},
   praesAb:async v=>{const s0=st.curS;if(st.virt?.pk&&st.virt.id===v)await H.praesPk(st.virt.pk);else await H.praesPf(v);const pf=curPfad();if(!pf)return;const ix=praesIdx(pf);st.curS=ix.find(k=>k>=s0)??ix[ix.length-1]??0;render()},
   openPf:v=>{st.curPf=v;st.curS=0;st.pfFb={};render()},
-  closePf:()=>{st.curPf=null;render()},
+  closePf:async()=>{st.curPf=null;if(st.virt?.pk)st.virt=null;if(st.testVon)return H.backTeacher();render()},
   praesNext:()=>{const pf=curPfad();if(!pf)return;const nx0=praesIdx(pf).find(k=>k>st.curS);const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
     if(K<mx){st.praesK=K+1;els.filter(e=>+e.dataset.k===st.praesK).forEach(e=>e.setAttribute('data-auf','1'));const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=!(nx0!==undefined||st.praesK<mx);if(pv)pv.disabled=false;els.find(e=>+e.dataset.k===st.praesK)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}
     if(nx0!==undefined)H.pfGo(nx0)},
@@ -4141,7 +4142,7 @@ Object.assign(H,{
     const pick=[...shuffle(pool.filter(t=>!solved(t.id)),Math.random),...shuffle(pool.filter(t=>solved(t.id)),Math.random)].slice(0,4).map(t=>t.id);
     const id='ueben-'+uid();st.virt={id,titel:'Üben: '+v,klasse:k.id,schritte:[{typ:'aufgaben',titel:'Übung '+v,aufgaben:pick}]};const r=pfRec(id);r.aufg=pick;r.titel=st.virt.titel;st.curPf=id;st.curS=0;st.pfFb={};saveStudent();render()},
   testMode:async()=>{const k=st.klassen[0];if(!k)return;await openStudent('Testschüler:in',k.id,true);st.role='schueler';st.curP=null;st.curPf=null;render()},
-  backTeacher:async()=>{st.role='lehrer';await loadTeacher();render()},
+  backTeacher:async()=>{st.testVon=null;st.role='lehrer';await loadTeacher();render()},
   copyJoin:async v=>{const k=klasseById(v);try{await navigator.clipboard.writeText(joinUrl(k));toast('Beitrittslink kopiert.')}catch(e){toast(joinUrl(k))}},
   qr:v=>{st.qr=v||null;render();if(v)drawQR()},
   delTestData:async()=>{const t=st.abgaben.filter(a=>a.test);let n=0;for(const a of t){try{await ddel('abgaben/'+a.key);n++}catch(e){}}st.delAsk=null;await loadTeacher();toast(n+' Testdatensätze gelöscht.');render()}
