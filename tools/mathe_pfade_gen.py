@@ -96,7 +96,7 @@ In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer
 > [[f(b) − f(a) | b − a]]
 > Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)). Einheit: „Einheit von f pro Einheit von x“, hier °C pro Stunde.""",[g_temp])
 
-A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-d-mittlere','m6-ae-sekante','m6-ae-abkuehlen','m6-ae-einheit'])
+A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-d-mittlere','m6-ae-sekante','m6-ae-abkuehlen','m6-ae-einheit','m6-ae-param'])
 
 g_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
@@ -226,7 +226,7 @@ Am Ende weißt du zum Beispiel sofort, wie schnell ein fallender Stein nach 2 Se
 g_tan_auto={'x':'t in s','y':'s in m','xmin':0,'xmax':6,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'s','f':'x^2'}],
   'sekante':{'modus':'tangente','b':3,'von':0,'bis':5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Momentane Geschwindigkeit',
-    'weiter':'Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, käme es entlang der Tangente in jeder Sekunde {m} m weiter.'},
+    'weiter':'Würde das Auto ab t = {p} s mit dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Es käme in jeder Sekunde {m} m weiter.'},
   'unter':'Blau: der Weg s(t) = t². Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck mit Δt (nach rechts) und Δs (nach oben). Zieh P entlang der Kurve.'}
 T('Die Ableitungsfunktion',"""**Frage: Wie schnell ist das Auto 1, 2, 3, 4 und 5 Sekunden nach dem Start?**
 
@@ -242,7 +242,9 @@ Die Steigung liest du am grünen Steigungsdreieck ab: Es geht Δt Sekunden nach 
 
 [[Klick]]
 
-Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann führe es entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.
+Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, also nicht mehr schneller werden, dann verliefe sein Weg-Zeit-Graph ab P entlang der Tangente: In 2 weiteren Sekunden käme es 8 m weiter, in jeder Sekunde also 4 m. Das sind 4 m/s.
+
+**Achtung:** Die Tangente zeigt nicht, wohin das Auto fährt. Sie liegt im Weg-Zeit-Diagramm. Das Auto fährt die ganze Zeit auf derselben geraden Straße.
 
 **Was fällt dir auf?**
 
@@ -298,7 +300,7 @@ A('Übung 2: Potenzregel',['m6-ar-potenz-luecke','m6-ar-x3-wert','m-d-steigung']
 g_stein={'x':'t in s','y':'s in m','xmin':0,'xmax':3.5,'xstep':0.5,'ymin':0,'ymax':60,'ystep':10,
   'kurven':[{'name':'s','f':'5*x^2','bis':3.4}],
   'sekante':{'modus':'tangente','b':2,'von':0,'bis':2.5,'schritt':0.1,'var':'t','fn':'s','ab':'v','bn':'t','ex':'s','ey':'m','er':'m/s','was':'Geschwindigkeit des Steins',
-    'weiter':'Würde der Stein ab t = {p} s nicht mehr schneller werden, fiele er entlang der Tangente in jeder Sekunde {m} m weiter.'},
+    'weiter':'Würde der Stein ab t = {p} s nicht mehr schneller werden, verliefe sein Graph ab P entlang der Tangente: Er fiele in jeder Sekunde {m} m weiter.'},
   'unter':'Blau: der Fallweg s(t) = 5 · t². Zieh P und vergleiche mit v(t) = 10t: bei t = 1 sind es 10 m/s, bei t = 2 sind es 20 m/s.'}
 g_konst={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':36,'ystep':4,
   'kurven':[{'name':'A','f':'x^2','farbe':'#1f4e9e','strich':''},{'name':'B','f':'x^2+10','bis':5,'farbe':'#c0392b','strich':''},
@@ -306,7 +308,7 @@ g_konst={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':3
   'marken':[{'x':3,'y':9,'t':'(3 | 9)','pos':'r'},{'x':3,'y':19,'t':'(3 | 19)','pos':'ol'}],
   'unter':'Blau: Auto A mit s(t) = t². Rot: Auto B mit s(t) = t² + 10, startet 10 m weiter vorne. Lila: die Tangenten bei t = 3. Sie sind parallel, beide haben die Steigung 6.'}
 T('Faktoren und Konstanten',"""**Frage: Wie schnell ist ein fallender Stein nach 2 Sekunden?**
-Ein Stein fällt von einer Brücke. Nach t Sekunden ist er s(t) = 5 · t² Meter tief gefallen (mit g = 10 m/s²).
+Ein Stein fällt von einer Brücke. Mit g ≈ 10 m/s² ist er nach t Sekunden s(t) = 5 · t² Meter tief gefallen.
 
 [[Klick]]
 
@@ -321,7 +323,7 @@ Der Faktor 5 bleibt beim Ableiten einfach stehen.
 > **Faktorregel:** g(x) = k · f(x)   →   g′(x) = k · f′(x)
 > Ein Faktor bleibt beim Ableiten stehen. Beispiel: (5t²)′ = 5 · 2t = 10t
 
-Aus der Physik kennst du das Ergebnis: v = g · t = 10 · t.
+Aus der Physik kennst du das Ergebnis: v = g · t ≈ 10 · t.
 
 **Frage: Was ändert sich, wenn ein Auto 10 m weiter vorne startet?**
 Auto A fährt an der Ampel los: s(t) = t². Auto B startet zur gleichen Zeit 10 m weiter vorne: s(t) = t² + 10. Auto B ist immer 10 m voraus. Ist es deshalb auch schneller?
@@ -365,13 +367,15 @@ f′(x) = 6x² − 8x + 3
 
 A('Übung 3: Regeln anwenden',['m6-ar-faktor-fall','m6-ar-konstante','m6-ar-summe','m-d-ableitung','m6-d-zuord','m6-d-potenz'])
 
+A('Übung 4: Mit Parametern',['m6-ar-param-fall','m6-ar-param-abc','m6-ar-param-wert','m6-ar-param-stelle'])
+
 g_bruchwurzel={'x':'x','y':'y','xmin':0,'xmax':9,'xstep':1,'ymin':0,'ymax':4,'ystep':0.5,
   'kurven':[{'name':'f','f':'1/x','von':0.25,'bis':9},{'name':'g','f':'sqrt(x)','von':0,'bis':9,'strich':''}],
   'unter':'Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher.'}
 T('Brüche und Wurzeln ableiten',"""Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Der Trick: Schreib die Funktion zuerst als Potenz.
 
-| Funktion | [[1 | x]] | [[1 | x²]] | √x |
-| als Potenz | x⁻¹ | x⁻² | x[[^½]] |
+| Funktion | [[1 | x]] | [[1 | x²]] | √x | ³√x | ⁿ√x |
+| als Potenz | x⁻¹ | x⁻² | x[[^½]] | x[[^1/3]] | x[[^1/n]] |
 
 [[Grafik 1]]
 
@@ -393,8 +397,17 @@ g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]
 
 Die neue Hochzahl ist ½ − 1 = −½, und die negative Hochzahl wird wieder ein Bruch. g steigt, aber immer flacher: g′(x) wird kleiner, je größer x ist.
 
+**Und bei der dritten Wurzel, h(x) = ³√x?**
+
+[[Klick]]
+
+h(x) = ³√x = x[[^1/3]]
+h′(x) = [[1 | 3]] · x[[^−2/3]]
+
+Die neue Hochzahl ist [[1 | 3]] − 1 = −[[2 | 3]]. Genauso geht jede Wurzel: ⁿ√x = x[[^1/n]] und ⁿ√(xᵐ) = x[[^m/n]].
+
 > **Potenzregel für alle Hochzahlen:** (x[[^q]])′ = q · x[[^q − 1]], auch für q = −1, −2, ½ …
-> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und √x = x[[^½]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]
+> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]] und ⁿ√x = x[[^1/n]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]
 
 **Matura-Tipp:** Solche Ableitungen kommen selten vor, und mit Technologie geht es schneller. Merk dir vor allem den Trick: Bruch oder Wurzel zuerst als Potenz schreiben.""",[g_bruchwurzel])
 
@@ -423,14 +436,14 @@ An der Stelle 4 ist die Tangente waagrecht. Händisch geht das auch: [[4 | x]] =
 
 **Tipp:** Schreib zur Technologie-Lösung kurz dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise, z. B. f′(4) = 0.""")
 
-A('Übung 4: Brüche und Wurzeln',['m6-ar-bruch','m6-ar-wurzel'])
+A('Übung 5: Brüche und Wurzeln',['m6-ar-bruch','m6-ar-wurzel','m6-ar-nwurzel'])
 
 T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispiel |
 > | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |
 > | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |
 > | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |
 > | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |
-> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |
+> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |
 
 Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.
 
@@ -441,9 +454,9 @@ Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die m
 A('Selbsttest',['m6-ar-st-2aus5','m6-ar-st-wurf','m6-ar-st-drohne'])
 ableitungsregeln=schritte
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':8,'neu':'Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':6,'neu':'Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':7,'neu':'Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
