@@ -221,10 +221,18 @@ rep("toast('Download ist in dieser Ansicht nicht verfügbar. Öffne die App auf 
 # Fertige Lernpfade (Vorlagen) für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*VORLAGEN*/ braucht build_mathe.py.
 rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("tools/physik_pfade.js").read_text(encoding="utf-8").strip() + "/*VORLAGEN*/;")
 
+# Angabenskriptum zum Ausdrucken: Knopf im Lernpfad, auf der Karte der Studierenden und in der Liste der Lehrkraft. Siehe tools/skript.js.
+rep('<span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>',
+    '<span class="sp"></span>${skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>')
+rep("""data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`""",
+    """data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button> ${skBtn(pf)}</div>`""")
+rep(">Präsentieren</button>${ausBtn(pf,'Pf')}", ">Präsentieren</button>${skBtn(pf)}${ausBtn(pf,'Pf')}")
+rep("</style>", "\n" + pathlib.Path("tools/skript.css").read_text(encoding="utf-8") + "</style>")
+
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")
