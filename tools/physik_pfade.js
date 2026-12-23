@@ -1124,8 +1124,8 @@
  {
   "id": "v-ph2-spaltung",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Kernspaltung",
   "beschr": "Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.",
   "schritte": [
@@ -1137,7 +1137,7 @@
    {
     "typ": "text",
     "titel": "Die Kettenreaktion",
-    "text": "[[Animation kette]]\n\n**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?**\n\n[[Klick]]\n\nDann werden es immer mehr: eine **Kettenreaktion**.\n\n**Probier es aus:** Schieß ein Neutron ab, zuerst ohne, dann mit Steuerstäben.\n\n[[Klick]]\n\nEntscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.\n\n> | k | Was passiert? | Wo? |\n> | k < 1 | Die Kettenreaktion erlischt (unterkritisch). | Reaktor nach dem Abschalten |\n> | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |\n> | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |\n\nIm Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen."
+    "text": "[[Animation kette]]\n\n**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?**\n\n[[Klick]]\n\nDann werden es immer mehr: eine **Kettenreaktion**.\n\n**Probier es aus:** Schieß ein Neutron ab, zuerst ohne Steuerstäbe. Fahr die Steuerstäbe dann etwa zur Hälfte ein, sobald die Kette läuft. Schalte zum Schluss den Moderator aus.\n\n[[Klick]]\n\nOhne Steuerstäbe wächst die Zahl der Spaltungen lawinenartig. Mit halb eingefahrenen Stäben läuft die Kette eine Weile ungefähr gleichmäßig. Ohne Moderator hört sie nach wenigen Spaltungen auf.\n\nEntscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.\n\n> | k | Was passiert? | Wo? |\n> | k < 1 | Die Kettenreaktion erlischt (unterkritisch). | Reaktor nach dem Abschalten |\n> | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |\n> | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |\n\nIm Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen. Eine **Regelung** fährt sie ein Stück hinein, wenn es zu viele Neutronen werden, und ein Stück heraus, wenn es zu wenige werden.\n\n**Probier „Automatisch regeln“ aus. Warum wandern die Steuerstäbe mit der Zeit heraus?**\n\n[[Klick]]\n\nDas Uran-235 wird verbraucht. Damit k trotzdem bei 1 bleibt, müssen die Stäbe weniger Neutronen schlucken. Ein echter Brennstab enthält so unvorstellbar viele Urankerne, dass ein Brennelement mehrere Jahre im Reaktor bleibt.\n\n> **Moderator:** Die Neutronen aus einer Spaltung sind sehr schnell und spalten Uran-235 kaum. Das Wasser bremst sie ab: Sie stoßen mit Wasserstoffkernen zusammen, die etwa gleich schwer sind wie ein Neutron. Langsame Neutronen spalten Uran-235 viel leichter.\n> Fehlt das Wasser, bleiben die Neutronen schnell, und die Kettenreaktion hört auf."
    },
    {
     "typ": "aufgaben",

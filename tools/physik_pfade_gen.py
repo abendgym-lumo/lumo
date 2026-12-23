@@ -280,9 +280,11 @@ T('Die Kettenreaktion', """[[Animation kette]]
 
 Dann werden es immer mehr: eine **Kettenreaktion**.
 
-**Probier es aus:** Schieß ein Neutron ab, zuerst ohne, dann mit Steuerstäben.
+**Probier es aus:** Schieß ein Neutron ab, zuerst ohne Steuerstäbe. Fahr die Steuerstäbe dann etwa zur Hälfte ein, sobald die Kette läuft. Schalte zum Schluss den Moderator aus.
 
 [[Klick]]
+
+Ohne Steuerstäbe wächst die Zahl der Spaltungen lawinenartig. Mit halb eingefahrenen Stäben läuft die Kette eine Weile ungefähr gleichmäßig. Ohne Moderator hört sie nach wenigen Spaltungen auf.
 
 Entscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.
 
@@ -291,7 +293,16 @@ Entscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. 
 > | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |
 > | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |
 
-Im Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen.""")
+Im Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen. Eine **Regelung** fährt sie ein Stück hinein, wenn es zu viele Neutronen werden, und ein Stück heraus, wenn es zu wenige werden.
+
+**Probier „Automatisch regeln“ aus. Warum wandern die Steuerstäbe mit der Zeit heraus?**
+
+[[Klick]]
+
+Das Uran-235 wird verbraucht. Damit k trotzdem bei 1 bleibt, müssen die Stäbe weniger Neutronen schlucken. Ein echter Brennstab enthält so unvorstellbar viele Urankerne, dass ein Brennelement mehrere Jahre im Reaktor bleibt.
+
+> **Moderator:** Die Neutronen aus einer Spaltung sind sehr schnell und spalten Uran-235 kaum. Das Wasser bremst sie ab: Sie stoßen mit Wasserstoffkernen zusammen, die etwa gleich schwer sind wie ein Neutron. Langsame Neutronen spalten Uran-235 viel leichter.
+> Fehlt das Wasser, bleiben die Neutronen schnell, und die Kettenreaktion hört auf.""")
 
 A('Übung 1: Spaltung und Kettenreaktion', ['kp-spaltung-tab', 'kp-meitner-luecke', 'kp-kette', 'kp-k-zuord'])
 
@@ -655,7 +666,7 @@ v = [
  {'id': 'v-ph2-bindung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',
   'schritte': bindung},
- {'id': 'v-ph2-spaltung', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',
+ {'id': 'v-ph2-spaltung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',
   'beschr': 'Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.',
   'schritte': spaltung},
  {'id': 'v-ph2-fusion', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernfusion',

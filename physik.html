@@ -2997,8 +2997,8 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
  {
   "id": "v-ph2-spaltung",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Kernspaltung",
   "beschr": "Von Zwentendorf über die Entdeckung der Kernspaltung und die Kettenreaktion bis zum Kernkraftwerk, zu Unfällen und zur Atombombe. Mit drei Animationen. Etwa 45 Minuten.",
   "schritte": [
@@ -3010,7 +3010,7 @@ const PF_VORLAGEN=/*VORLAGEN*//* Fertige Lernpfade (Vorlagen) für Physik. Nicht
    {
     "typ": "text",
     "titel": "Die Kettenreaktion",
-    "text": "[[Animation kette]]\n\n**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?**\n\n[[Klick]]\n\nDann werden es immer mehr: eine **Kettenreaktion**.\n\n**Probier es aus:** Schieß ein Neutron ab, zuerst ohne, dann mit Steuerstäben.\n\n[[Klick]]\n\nEntscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.\n\n> | k | Was passiert? | Wo? |\n> | k < 1 | Die Kettenreaktion erlischt (unterkritisch). | Reaktor nach dem Abschalten |\n> | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |\n> | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |\n\nIm Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen."
+    "text": "[[Animation kette]]\n\n**Bei jeder Spaltung entstehen 2 bis 3 neue Neutronen. Was passiert, wenn jedes davon wieder einen Kern spaltet?**\n\n[[Klick]]\n\nDann werden es immer mehr: eine **Kettenreaktion**.\n\n**Probier es aus:** Schieß ein Neutron ab, zuerst ohne Steuerstäbe. Fahr die Steuerstäbe dann etwa zur Hälfte ein, sobald die Kette läuft. Schalte zum Schluss den Moderator aus.\n\n[[Klick]]\n\nOhne Steuerstäbe wächst die Zahl der Spaltungen lawinenartig. Mit halb eingefahrenen Stäben läuft die Kette eine Weile ungefähr gleichmäßig. Ohne Moderator hört sie nach wenigen Spaltungen auf.\n\nEntscheidend ist, wie viele der neuen Neutronen wieder eine Spaltung auslösen. Diese Zahl heißt **Multiplikationsfaktor k**.\n\n> | k | Was passiert? | Wo? |\n> | k < 1 | Die Kettenreaktion erlischt (unterkritisch). | Reaktor nach dem Abschalten |\n> | k = 1 | Die Zahl der Spaltungen bleibt gleich (kritisch). | Kernkraftwerk im Betrieb |\n> | k > 1 | Die Zahl der Spaltungen wächst lawinenartig (überkritisch). | Atombombe |\n\nIm Kernkraftwerk muss k also genau bei 1 gehalten werden. Dafür sorgen die **Steuerstäbe**: Sie schlucken Neutronen. Eine **Regelung** fährt sie ein Stück hinein, wenn es zu viele Neutronen werden, und ein Stück heraus, wenn es zu wenige werden.\n\n**Probier „Automatisch regeln“ aus. Warum wandern die Steuerstäbe mit der Zeit heraus?**\n\n[[Klick]]\n\nDas Uran-235 wird verbraucht. Damit k trotzdem bei 1 bleibt, müssen die Stäbe weniger Neutronen schlucken. Ein echter Brennstab enthält so unvorstellbar viele Urankerne, dass ein Brennelement mehrere Jahre im Reaktor bleibt.\n\n> **Moderator:** Die Neutronen aus einer Spaltung sind sehr schnell und spalten Uran-235 kaum. Das Wasser bremst sie ab: Sie stoßen mit Wasserstoffkernen zusammen, die etwa gleich schwer sind wie ein Neutron. Langsame Neutronen spalten Uran-235 viel leichter.\n> Fehlt das Wasser, bleiben die Neutronen schnell, und die Kettenreaktion hört auf."
    },
    {
     "typ": "aufgaben",
@@ -3421,32 +3421,88 @@ ANIM.zerfall={unter:'Jeder Punkt ist ein Atomkern. Drück auf Start. Welcher Ker
     x.strokeStyle='#e65100';x.lineWidth=2.8;x.beginPath();hist.forEach((h,i)=>i?x.lineTo(gx(h[0]),gy(h[1])):x.moveTo(gx(h[0]),gy(h[1])));x.stroke()})}};
 
 /* ---------- Kettenreaktion ---------- */
-ANIM.kette={unter:'Schieß ein Neutron auf die Uran-235-Kerne. Probier es dann mit Steuerstäben: Sie schlucken viele Neutronen, die Kettenreaktion läuft viel langsamer oder hört auf.',init(box){
-  const {c,x}=animCanvas(box,560,320);c.setAttribute('aria-label','Simulation einer Kettenreaktion bei der Kernspaltung');
-  const d=animCtl(box);let K,ns,fr,fx,stab=false,sp=0;const r=aRnd(Date.now()%100000+9);const X0=120,Y0=40,DX=40,DY=40;
-  const RODS=[1,4,7,10].map(i=>X0+(i+0.5)*DX).filter(v=>v<550);
-  const neu=()=>{const q=aRnd(4);K=[];for(let i=0;i<11;i++)for(let j=0;j<7;j++)K.push({x:X0+i*DX+(q()-.5)*12,y:Y0+j*DY+(q()-.5)*12,ok:true});ns=[];fr=[];fx=[];sp=0};
-  const schuss=()=>{const z=K.filter(k=>k.ok&&k.x<X0+DX);const T0=z.length?z[Math.floor(r()*z.length)]:{x:300,y:160};const a=Math.atan2(T0.y-160,T0.x-20);ns.push({x:20,y:160,vx:170*Math.cos(a),vy:170*Math.sin(a)})};
-  animBtn(d,'Neutron abschießen',schuss);animBtn(d,'↺ Neu',()=>neu());animChk(d,'Steuerstäbe',false,v=>{stab=v});neu();
-  animLoop(box,(dt)=>{ns.forEach(n=>{n.x+=n.vx*dt;n.y+=n.vy*dt;
-      const imStab=stab&&RODS.some(rx=>Math.abs(n.x-rx)<6);if(imStab&&!n.durch){if(r()<0.7){n.tot=true;return}n.durch=true}if(!imStab)n.durch=false;
-      for(const k of K)if(k.ok&&(n.x-k.x)**2+(n.y-k.y)**2<196){k.ok=false;n.tot=true;sp++;fx.push({x:k.x,y:k.y,t:0});const w=r()*6.283;
-        fr.push({x:k.x,y:k.y,vx:Math.cos(w)*60,vy:Math.sin(w)*60,t:0},{x:k.x,y:k.y,vx:-Math.cos(w)*60,vy:-Math.sin(w)*60,t:0});
-        /* 2 bis 3 neue Neutronen; die der ersten Spaltung fliegen nach vorne, damit die Kette sicher anläuft */
-        const z=r()<0.5?2:3,erst=sp===1;for(let i=0;i<z;i++){const a=erst?(r()-.5)*2.6:r()*6.283;ns.push({x:k.x+Math.cos(a)*14,y:k.y+Math.sin(a)*14,vx:Math.cos(a)*170,vy:Math.sin(a)*170})}break}});
-    ns=ns.filter(n=>!n.tot&&n.x>-10&&n.x<570&&n.y>-10&&n.y<330);fr.forEach(f=>{f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt});fr=fr.filter(f=>f.t<1.4);fx.forEach(f=>f.t+=dt);fx=fx.filter(f=>f.t<0.6);
-    x.clearRect(0,0,560,320);
-    if(stab)RODS.forEach(rx=>{x.fillStyle='#37474f';x.fillRect(rx-5,22,10,270)});
-    fx.forEach(f=>glow(x,f.x,f.y,12+f.t*60,'rgba(255,193,7,.9)',1-f.t/0.6));
-    K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-3,k.y-3,2,k.x,k.y,11);g.addColorStop(0,'#81c784');g.addColorStop(1,'#2e7d32');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,11,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:11,b:1,c:'#fff',a:'center',bl:'middle'})});
-    fr.forEach(f=>{x.globalAlpha=Math.max(0,1-f.t/1.4);x.fillStyle='#ef6c00';x.beginPath();x.arc(f.x,f.y,7,0,7);x.fill();x.globalAlpha=1});
-    ns.forEach(n=>{x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.8;x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill();x.stroke()});
-    x.fillStyle='#263238';x.beginPath();x.moveTo(4,148);x.lineTo(20,160);x.lineTo(4,172);x.fill();
-    x.fillStyle='rgba(255,255,255,.9)';x.fillRect(0,0,560,25);x.fillRect(0,298,560,22);
-    aTxt(x,`Spaltungen: ${sp}`,12,314,{s:17,b:1});aTxt(x,`freie Neutronen: ${ns.length}`,200,314,{s:17,b:1,c:'#455a64'});
-    x.fillStyle='#fff';x.strokeStyle='#263238';x.beginPath();x.arc(14,14,4,0,7);x.fill();x.stroke();aTxt(x,'Neutron',24,19,{s:14});
-    x.fillStyle='#2e7d32';x.beginPath();x.arc(104,14,6,0,7);x.fill();aTxt(x,'Uran-235',115,19,{s:14});x.fillStyle='#ef6c00';x.beginPath();x.arc(204,14,6,0,7);x.fill();aTxt(x,'Bruchstück',215,19,{s:14});
-    if(stab){x.fillStyle='#37474f';x.fillRect(310,8,10,14);aTxt(x,'Steuerstab',326,19,{s:14})}})}};
+/* patch83: Kettenreaktion mit Moderator und Steuerstäben (Johannes 23.12., 23:12).
+   Brennstäbe (grau, Uran-235) wechseln mit Wasserkanälen (blau, Moderator). Neue Neutronen sind schnell und spalten U-235 nicht;
+   im Wasser stoßen sie mit Wasserstoffkernen und werden langsam; nur langsame Neutronen spalten. Ohne Moderator keine Kette.
+   Steuerstäbe in den Wasserkanälen, 0–100 % eingefahren, schlucken jedes Neutron, das sie treffen. ketteSim ist ohne Zeichnen testbar. */
+function ketteSim(r,P){P=Object.assign({ziel:15,kP:0.3,kI:0.1,kD:0.8,tG:0.4,vStab:0.3,reflTB:0.5,mfpU:40,pAbsS:0.1,refl:0.7,rw:14,vS:300,vL:55,mfpS:9,mfpL:13,pAbsW:0.003,pAbsL:0.02,rSp:9.5,vMin:80,nc:4,nr:13},P||{});
+  const S={K:[],ns:[],fr:[],fx:[],hs:[],ab:[],sp:0,t:0,mod:true,tief:0,hist:[],spT:[],P};
+  const XL=30,WW=P.WW||42,FW=(520-4*(P.WW||42))/5,Y1=26,Y2=297;S.Y1=Y1;S.Y2=Y2;S.W=[];S.F=[];let xx=XL;
+  for(let i=0;i<9;i++){const w=i%2?WW:FW;(i%2?S.W:S.F).push([xx,xx+w]);xx+=w}
+  S.RODS=S.W.map(w=>(w[0]+w[1])/2);const NC=P.nc||3,NR=P.nr||11,dc=(FW-22)/(NC-1),dr=(Y2-Y1-24)/(NR-1);S.rK=P.rK||7;
+  S.neu=()=>{S.K=[];S.F.forEach(f=>{for(let c=0;c<NC;c++)for(let j=0;j<NR;j++)S.K.push({x:f[0]+11+c*dc,y:Y1+12+j*dr,ok:true})});
+    S.ns=[];S.fr=[];S.fx=[];S.hs=[];S.ab=[];S.sp=0;S.spT=[];S.hist=[];S.t=0;S.tH=0};
+  S.inW=x=>S.W.some(w=>x>=w[0]&&x<w[1]);
+  S.stabTief=()=>Y1+S.tief*(Y2-Y1);
+  S.schuss=y=>{if(y==null){const z=S.K.filter(k=>k.ok&&k.x<S.F[0][1]&&Math.abs(k.y-(Y1+Y2)/2)<60);y=z.length?z[Math.floor(r()*z.length)].y:161}S.ns.push({x:4,y,vx:P.vL*1.6,vy:0,v:P.vL*1.6,s:false,frei:true,q:true})};
+  const dreh=(n,v)=>{const a=r()*6.283;n.vx=Math.cos(a)*v;n.vy=Math.sin(a)*v;n.v=v};
+  /* Regelung wie im Kraftwerk: Steuerstäbe rein, wenn es mehr Neutronen werden als das Ziel, raus, wenn es weniger werden */
+  S.regel=false;S.ziel=P.ziel||12;S.nG=0;
+  S.rI=0;S.nV=0;S.regeln=dt=>{const n0=S.nG;S.nG+=(S.ns.length-S.nG)*Math.min(1,dt/P.tG);S.nV+=((S.nG-n0)/Math.max(dt,1e-3)-S.nV)*Math.min(1,dt/P.tG);
+    const e=Math.max(-1,Math.min(2,(S.nG-S.ziel)/S.ziel)),dv=Math.max(-1,Math.min(2,S.nV/S.ziel));S.rI=Math.max(0,Math.min(1,S.rI+dt*P.kI*e));const soll=Math.max(0,Math.min(1,S.rI+P.kP*e+P.kD*dv)),vm=P.vStab*dt;S.tief+=Math.max(-vm,Math.min(vm,soll-S.tief))};
+  S.step=dt=>{S.t+=dt;const neu=[];if(S.regel&&S.ns.length)S.regeln(dt);
+    for(const n of S.ns){const ds=n.v*dt,m=Math.max(1,Math.ceil(ds/3)),h=dt/m;
+      for(let q=0;q<m&&!n.tot;q++){n.x+=n.vx*h;n.y+=n.vy*h;const d=n.v*h;
+        /* links und rechts: Reflektor wirft einen Teil der Neutronen zurück, die anderen entweichen; oben und unten geht der Reaktor weiter */
+        if(!n.frei&&(n.x<XL||n.x>XL+520)){if(r()>P.refl){n.tot=true;n.weg=true;break}n.x=n.x<XL?2*XL-n.x:2*(XL+520)-n.x;n.vx=-n.vx}
+        if(n.y<Y1||n.y>Y2){if(r()>P.reflTB){n.tot=true;n.weg=true;break}n.y=n.y<Y1?2*Y1-n.y:2*Y2-n.y;n.vy=-n.vy}
+        if(n.frei&&n.x>S.F[0][0])n.frei=false;
+        if(S.tief>0&&n.y<S.stabTief()&&S.RODS.some(rx=>Math.abs(n.x-rx)<P.rw)){n.tot=true;S.ab.push({x:n.x,y:n.y,t:0});break}
+        if(!n.frei&&S.mod&&S.inW(n.x)){if(r()<d/(n.s?P.mfpS:P.mfpL)){S.hs.push({x:n.x,y:n.y,t:0});
+            if(n.s){const v=n.v*0.5;if(v<=P.vMin){n.s=false;dreh(n,P.vL)}else dreh(n,v)}else{if(r()<P.pAbsW){n.tot=true;break}dreh(n,P.vL)}}}
+        if(!n.frei&&r()<(n.s?P.pAbsS:P.pAbsL)*h){n.tot=true;break}
+        else if(n.s&&!S.inW(n.x)&&r()<d/P.mfpU)dreh(n,n.v);/* im Brennstab: schnelle Neutronen prallen ab, ohne langsamer zu werden */
+        if(!n.s){for(const k of S.K)if(k.ok&&(n.x-k.x)**2+(n.y-k.y)**2<P.rSp*P.rSp){if(!P.keep)k.ok=false;n.tot=true;S.sp++;S.spT.push(S.t);S.fx.push({x:k.x,y:k.y,t:0});
+          const w=r()*6.283;S.fr.push({x:k.x,y:k.y,vx:Math.cos(w)*50,vy:Math.sin(w)*50,t:0},{x:k.x,y:k.y,vx:-Math.cos(w)*50,vy:-Math.sin(w)*50,t:0});
+          const z=n.q||r()<0.5?3:2;S.geb=(S.geb||0)+z;for(let i=0;i<z;i++){const a=n.q?(r()-.5)*2.4:r()*6.283;/* nach dem eingeschossenen Neutron fliegen die neuen nach innen, damit die Kette sicher anläuft */neu.push({x:k.x+Math.cos(a)*10,y:k.y+Math.sin(a)*10,vx:Math.cos(a)*P.vS,vy:Math.sin(a)*P.vS,v:P.vS,s:true})}break}}}}
+    S.ns=S.ns.filter(n=>!n.tot).concat(neu);
+    S.fr.forEach(f=>{f.t+=dt;f.x+=f.vx*dt;f.y+=f.vy*dt});S.fr=S.fr.filter(f=>f.t<1.2);
+    [S.fx,S.hs,S.ab].forEach(L=>L.forEach(f=>f.t+=dt));S.fx=S.fx.filter(f=>f.t<0.6);S.hs=S.hs.filter(f=>f.t<0.35);S.ab=S.ab.filter(f=>f.t<0.5);
+    S.tH=(S.tH||0)+dt;if(S.tH>=0.5){S.tH-=0.5;while(S.spT.length&&S.spT[0]<S.t-2)S.spT.shift();S.hist.push(S.spT.length/2);if(S.hist.length>60)S.hist.shift()}};
+  S.neu();return S}
+ANIM.kette={unter:'Grau: Brennstäbe mit Uran-235, blau: Wasser als Moderator. Neue Neutronen sind schnell (rot) und spalten Uran-235 kaum. Im Wasser stoßen sie mit Wasserstoffkernen zusammen und werden langsam (weiß); erst dann spalten sie. Die Steuerstäbe (dunkel) schlucken Neutronen.',init(box){
+  const HH=420,{c,x}=animCanvas(box,560,HH);c.setAttribute('aria-label','Simulation einer Kettenreaktion im Reaktor: Brennstäbe mit Uran-235, dazwischen Wasser als Moderator, Steuerstäbe zum Einfahren, darunter der Verlauf der Spaltungen pro Sekunde');
+  const d=animCtl(box);const r=aRnd(Date.now()%100000+9);const S=ketteSim(r);const P=S.P,Y1=S.Y1,Y2=S.Y2;let gunY=161,tS=0;
+  animBtn(d,'Neutron abschießen',()=>{const n0=S.ns.length;S.schuss();if(S.ns.length>n0)gunY=S.ns[S.ns.length-1].y});
+  animBtn(d,'↺ Neu',()=>{S.neu()});
+  let auto=false;const sl=animSlider(d,'Steuerstäbe',0,100,5,0,v=>`Steuerstäbe zu ${v} % eingefahren`,v=>{S.tief=v/100;if(!auto){S.regel=false;if(au)au.checked=false}});
+  const au=animChk(d,'Automatisch regeln (Kette konstant halten)',false,v=>{S.regel=v;S.rI=S.tief;S.nG=S.ns.length});
+  animChk(d,'Moderator (Wasser)',true,v=>{S.mod=v});
+  const slTxt=sl.i.parentNode.querySelector('span');
+  animLoop(box,(dt)=>{S.step(dt);
+    if(S.regel){tS+=dt;if(tS>0.2){tS=0;auto=true;const v=Math.round(S.tief*100);sl.i.value=Math.round(v/5)*5;slTxt.textContent=`Steuerstäbe zu ${v} % eingefahren (automatisch)`;auto=false}}
+    x.clearRect(0,0,560,HH);
+    /* Brennstäbe und Wasserkanäle */
+    S.F.forEach(f=>{x.fillStyle='#eceff1';x.fillRect(f[0],Y1,f[1]-f[0],Y2-Y1)});
+    S.W.forEach(w=>{if(S.mod){x.fillStyle='#d3e9fb';x.fillRect(w[0],Y1,w[1]-w[0],Y2-Y1)}else{x.setLineDash([4,4]);x.strokeStyle='#b0bec5';x.lineWidth=1;x.strokeRect(w[0]+.5,Y1+.5,w[1]-w[0]-1,Y2-Y1-1);x.setLineDash([])}});
+    x.fillStyle='#78909c';x.fillRect(26,Y1,4,Y2-Y1);x.fillRect(550,Y1,4,Y2-Y1);
+    if(S.tief>0){const yt=S.stabTief();S.RODS.forEach(rx=>{x.fillStyle='#37474f';x.fillRect(rx-P.rw,Y1-4,2*P.rw,yt-Y1+4);x.fillStyle='#263238';x.fillRect(rx-P.rw,yt-3,2*P.rw,3)})}
+    S.hs.forEach(f=>{x.globalAlpha=1-f.t/0.35;x.fillStyle='#1e88e5';x.beginPath();x.arc(f.x,f.y,2.5+f.t*12,0,7);x.fill();x.globalAlpha=1});
+    S.ab.forEach(f=>{x.globalAlpha=1-f.t/0.5;x.strokeStyle='#fff';x.lineWidth=2;x.beginPath();x.arc(f.x,f.y,3+f.t*14,0,7);x.stroke();x.globalAlpha=1});
+    S.fx.forEach(f=>glow(x,f.x,f.y,10+f.t*55,'rgba(255,193,7,.9)',1-f.t/0.6));
+    const rk=S.rK;S.K.forEach(k=>{if(!k.ok)return;const g=x.createRadialGradient(k.x-2,k.y-2,1,k.x,k.y,rk);g.addColorStop(0,'#81c784');g.addColorStop(1,'#2e7d32');x.fillStyle=g;x.beginPath();x.arc(k.x,k.y,rk,0,7);x.fill();aTxt(x,'U',k.x,k.y+.5,{s:9,b:1,c:'#fff',a:'center',bl:'middle'})});
+    S.fr.forEach(f=>{x.globalAlpha=Math.max(0,1-f.t/1.2);x.fillStyle='#ef6c00';x.beginPath();x.arc(f.x,f.y,5,0,7);x.fill();x.globalAlpha=1});
+    S.ns.forEach(n=>{if(n.s){const l=Math.hypot(n.vx,n.vy)||1;x.strokeStyle='rgba(229,57,53,.45)';x.lineWidth=2;x.beginPath();x.moveTo(n.x,n.y);x.lineTo(n.x-n.vx/l*12,n.y-n.vy/l*12);x.stroke();x.fillStyle='#e53935';x.beginPath();x.arc(n.x,n.y,3.5,0,7);x.fill()}
+      else{x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.6;x.beginPath();x.arc(n.x,n.y,4,0,7);x.fill();x.stroke()}});
+    x.fillStyle='#263238';x.beginPath();x.moveTo(4,gunY-11);x.lineTo(19,gunY);x.lineTo(4,gunY+11);x.fill();
+    /* Legende oben, Zähler unten */
+    x.fillStyle='rgba(255,255,255,.95)';x.fillRect(0,0,560,Y1-4);x.fillRect(0,Y2,560,27);
+    x.fillStyle='#e53935';x.beginPath();x.arc(12,12,4,0,7);x.fill();aTxt(x,'schnelles Neutron',21,17,{s:13});
+    x.fillStyle='#fff';x.strokeStyle='#263238';x.lineWidth=1.6;x.beginPath();x.arc(146,12,4,0,7);x.fill();x.stroke();aTxt(x,'langsames Neutron',155,17,{s:13});
+    x.fillStyle='#2e7d32';x.beginPath();x.arc(288,12,6,0,7);x.fill();aTxt(x,'Uran-235',298,17,{s:13});
+    x.fillStyle='#ef6c00';x.beginPath();x.arc(370,12,5,0,7);x.fill();aTxt(x,'Bruchstück',380,17,{s:13});
+    x.fillStyle='#37474f';x.fillRect(462,5,9,14);aTxt(x,'Steuerstab',476,17,{s:13});
+    aTxt(x,`Spaltungen: ${S.sp}`,8,Y2+19,{s:15,b:1});aTxt(x,`freie Neutronen: ${S.ns.length}`,150,Y2+19,{s:15,b:1,c:'#455a64'});
+    if(S.mod){x.fillStyle='#d3e9fb';x.fillRect(362,Y2+7,14,14);x.strokeStyle='#90caf9';x.lineWidth=1;x.strokeRect(362.5,Y2+7.5,13,13);aTxt(x,'Wasser = Moderator',382,Y2+19,{s:13})}
+    else aTxt(x,'Ohne Wasser: Neutronen bleiben schnell',552,Y2+19,{s:13,b:1,c:'#b71c1c',a:'right'});
+    /* Verlauf: Spaltungen pro Sekunde der letzten 30 s */
+    const G0=Y2+30,GX=40,GW=505,GB=HH-14,GT=G0+18,h=S.hist,mx=Math.max(10,Math.ceil(Math.max(0,...h)/5)*5);
+    x.fillStyle='#fafafa';x.fillRect(0,G0,560,HH-G0);aTxt(x,'Spaltungen pro Sekunde (letzte 30 s)',GX,G0+13,{s:13,b:1,c:'#37474f'});
+    x.strokeStyle='#cfd8dc';x.lineWidth=1;x.beginPath();x.moveTo(GX,GT);x.lineTo(GX+GW,GT);x.moveTo(GX,(GT+GB)/2);x.lineTo(GX+GW,(GT+GB)/2);x.stroke();
+    x.strokeStyle='#455a64';x.beginPath();x.moveTo(GX,GT-4);x.lineTo(GX,GB);x.lineTo(GX+GW,GB);x.stroke();
+    aTxt(x,String(mx),GX-6,GT+4,{s:11,a:'right',c:'#546e7a'});aTxt(x,'0',GX-6,GB+4,{s:11,a:'right',c:'#546e7a'});aTxt(x,'jetzt',GX+GW,HH-2,{s:11,a:'right',c:'#546e7a'});aTxt(x,'vor 30 s',GX,HH-2,{s:11,c:'#546e7a'});
+    if(h.length>1){x.strokeStyle='#ef6c00';x.lineWidth=2.4;x.beginPath();h.forEach((v,i)=>{const px=GX+GW-(h.length-1-i)*GW/59,py=GB-v/mx*(GB-GT);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()}
+  })}};
 
 /* ---------- Kernfusion ---------- */
 ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne (Protonen) in mehreren Schritten zu einem Heliumkern. Dabei wird Energie frei.',init(box){
