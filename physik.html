@@ -3987,7 +3987,7 @@ Object.assign(H,{
   praesPrev:()=>{const pf=curPfad();const pv0=pf?praesIdx(pf).filter(k=>k<st.curS).pop():undefined;const els=[...document.querySelectorAll('.praes-main [data-k]')];const mx=Math.max(0,...els.map(e=>+e.dataset.k));const K=Math.min(st.praesK||0,mx);
     if(K>0){els.filter(e=>+e.dataset.k===K).forEach(e=>e.removeAttribute('data-auf'));st.praesK=K-1;const nx=document.querySelector('.praes-bar [data-act="praesNext"]'),pv=document.querySelector('.praes-bar [data-act="praesPrev"]');if(nx)nx.disabled=false;if(pv)pv.disabled=!(pv0!==undefined||st.praesK>0);return}
     if(pv0!==undefined){H.pfGo(pv0);st.praesK=999;render()}},
-  pfGo:v=>{st.curS=+v;st.pfFb={};st.praesK=0;render();window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.praes')?.scrollTo(0,0)},
+  pfGo:v=>{st.curS=+v;st.pfFb={};st.praesK=0;render();const pr=document.querySelector('.praes'),c=document.querySelector('.two.st > .card');if(pr||!c){window.scrollTo({top:0,behavior:'smooth'});pr?.scrollTo(0,0);return}window.scrollTo({top:Math.max(0,c.getBoundingClientRect().top+window.scrollY-8),behavior:'smooth'})},
   pfOk:v=>{pfRec(st.curPf).done[+v]=true;saveStudent();render()},
   pfHint:v=>{st.pfHint[v]=1;render()},
   pfShowL:v=>{st.pfShow[v]=1;render()},
