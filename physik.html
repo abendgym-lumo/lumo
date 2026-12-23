@@ -527,10 +527,11 @@ const W0=536;/* rechter Rand der Zeichenfläche (W − R) */
 const sekF=(g,vals)=>{const k=(g.kurven||[])[g.sekante.kurve||0];return x=>{try{return ev(k.f,{...(vals||{}),x})}catch(e){return NaN}}};
 const sekN=v=>de(+(+v).toPrecision(9)).replace(/^-/,'−');
 /* Breite des Steigungsdreiecks: so viele ganze Einheiten nach rechts, dass die senkrechte Seite mindestens 40 Pixel hoch ist */
-const tanD=(g,p,fp,m)=>{const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax,ppu=254/(y1-y0),Xp=x=>58+(x-x0)/(x1-x0)*478;
+/* Steigungsdreieck immer vom Tangentenpunkt nach rechts (Johannes 23.12.): in Erklärungen Δx = 1, in Übungen (selbst:true) darf es breiter sein (z. B. Δt = 2, „da müssen die Schüler mitdenken“); sekante.dx setzt die Breite fest */
+const tanD=(g,p,fp,m)=>{if(g.sekante.dx)return+g.sekante.dx;if(!g.sekante.selbst)return 1;const x0=+g.xmin||0,x1=+g.xmax,y0=+g.ymin||0,y1=+g.ymax,ppu=254/(y1-y0),Xp=x=>58+(x-x0)/(x1-x0)*478;
   /* Steigungsdreieck: ganze Einheiten, senkrechte Seite möglichst ≥ 40 Pixel, Beschriftung muss Platz haben; am rechten Rand nach links */
-  const ok=k=>{const q=p+k,e=fp+m*k;return q>=x0-1e-9&&q<=x1+1e-9&&e>=y0-1e-9&&e<=y1+1e-9};if(!m)return ok(1)?1:-1;
-  const ks=[];for(let k=1;k<=Math.ceil(x1-x0);k++)for(const z of[1,-1])if(ok(z*k))ks.push(z*k);if(!ks.length)return p+1<=x1?1:-1;
+  const ok=k=>{const q=p+k,e=fp+m*k;return q>=x0-1e-9&&q<=x1+1e-9&&e>=y0-1e-9&&e<=y1+1e-9};if(!m)return 1;
+  const ks=[];for(let k=1;k<=Math.ceil(x1-x0);k++)for(const z of[1])if(ok(z*k))ks.push(z*k);if(!ks.length)return 1;
   const h=k=>Math.abs(m*k)*ppu,fit=k=>Xp(k>0?p+k:p)<465;
   const sc=k=>(h(k)>=40?0:h(k)>=28?100-h(k)/10:200-h(k)/10)+(fit(k)?0:150)+(k>0?0:10)+Math.abs(k);
   return ks.sort((a,b)=>sc(a)-sc(b))[0]};
@@ -553,7 +554,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
   o+=d>0?`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fp).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`
     :`<polyline points="${X(p).toFixed(1)},${Y(fp).toFixed(1)} ${X(p).toFixed(1)},${Y(fq).toFixed(1)} ${X(q).toFixed(1)},${Y(fq).toFixed(1)}" fill="none" stroke="#1e8449" stroke-width="2.2" stroke-dasharray="6 4"/>`;
   o+=lab((X(p)+X(q))/2,Y(hy)+(m>=0?20:-10),`Δ${v} = ${sekN(D)}${S.ex?' '+S.ex:''}`,'middle','#1e8449');
-  const re=X(vx)<465;if(Math.abs(Y(fq)-Y(fp))>20)o+=lab(X(vx)+(re?10:-10),(Y(fp)+Y(fq))/2+5,`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`,re?'start':'end','#1e8449');
+  const re=X(vx)<465,dfT=`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`;if(Math.abs(Y(fq)-Y(fp))>20)o+=re?lab(X(vx)+10,(Y(fp)+Y(fq))/2+5,dfT,'start','#1e8449'):lab((X(p)+X(q))/2,Y(hy)+(m>=0?40:-30),dfT,'middle','#1e8449');
   const py=Y(Math.max(y0,Math.min(y1,fp)));o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+lab(X(p)<100?X(p)+12:X(p)-12,py-12,`P(${sekN(p)} | ${sekN(fp)})`,X(p)<100?'start':'end','#d35400');
   return o}
 function sekSVG(g,vals,opt,c){if(g.sekante.modus==='tangente')return tanSVG(g,vals,opt,c);const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}=c;const a=+S.a,b=opt&&opt.b!=null?+opt.b:+S.b,fa=F(a),fb=F(b);let o='';
