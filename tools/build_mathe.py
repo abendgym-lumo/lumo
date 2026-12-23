@@ -87,6 +87,8 @@ rep("titel:'1. Test'", "titel:'1. Schularbeit'")
 rep("x.titel||'Test'", "x.titel||'Schularbeit'", 0)
 rep("nur im Test auf Papier", "nur in der Schularbeit auf Papier")
 rep("Vorschau des Testblatts.", "Vorschau der Schularbeit.")
+rep("TW={e:'Test'", "TW={e:'Schularbeit'")
+rep("passen nur in einen Test.'", "passen nur in eine Schularbeit.'")
 # Fertige Lernpfade (Vorlagen)
 # Physik-Vorlagen (zwischen /*VORLAGEN*/) durch die Mathe-Vorlagen ersetzen
 _v = pathlib.Path("tools/mathe_pfade.js").read_text(encoding="utf-8").strip()
