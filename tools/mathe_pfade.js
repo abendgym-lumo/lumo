@@ -254,10 +254,10 @@
  {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
-  "v": 5,
-  "neu": "Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
+  "v": 6,
+  "neu": "Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
-  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.",
+  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -317,7 +317,7 @@
    {
     "typ": "text",
     "titel": "Die Potenzregel",
-    "text": "In der Übung hast du zwei Muster gefunden:\n\n| f(x) | x² | x³ |\n| f′(x) | 2 · x | 3 · x² |\n\n**Frage: Was ist dann wohl die Ableitung von x⁴?**\n\n[[Klick]]\n\nSchau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner. Also ist (x⁴)′ = 4 · x³.\n\n> **Potenzregel:** f(x) = xⁿ   →   f′(x) = n · xⁿ⁻¹\n> Hochzahl als Faktor nach vorne, neue Hochzahl um 1 kleiner. Beispiel: (x⁴)′ = 4x³\n\n[[Grafik 1]]\n\nIm Bild siehst du f und f′ gemeinsam. Die rote Kurve zeigt an jeder Stelle, wie steil die blaue ist.\n\nIn der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt dort auch für Hochzahlen wie −1 oder ½.\n\n| f(x) | x⁵ | x¹⁰ | x² | x |\n| f′(x) | 5x⁴ | 10x⁹ | 2x | 1 |\n\n**Und warum ist (x)′ = 1?**\n\n[[Klick]]\n\nx ist x¹. Nach der Regel ergibt das 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.",
+    "text": "In der Übung hast du zwei Muster gefunden:\n\n| f(x) | x² | x³ |\n| f′(x) | 2 · x | 3 · x² |\n\n**Frage: Was ist dann wohl die Ableitung von x⁴?**\n\n[[Klick]]\n\nSchau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner. Also ist (x⁴)′ = 4 · x³.\n\n> **Potenzregel:** f(x) = xⁿ   →   f′(x) = n · xⁿ⁻¹\n> Hochzahl als Faktor nach vorne, neue Hochzahl um 1 kleiner. Beispiel: (x⁴)′ = 4x³\n\n[[Grafik 1]]\n\nIm Bild siehst du f und f′ gemeinsam. Die rote Kurve zeigt an jeder Stelle, wie steil die blaue ist.\n\nIn der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt dort auch für Hochzahlen wie −1 oder ½. Wie das geht, kommt nach Übung 3.\n\n| f(x) | x⁵ | x¹⁰ | x² | x |\n| f′(x) | 5x⁴ | 10x⁹ | 2x | 1 |\n\n**Und warum ist (x)′ = 1?**\n\n[[Klick]]\n\nx ist x¹. Nach der Regel ergibt das 1 · x⁰ = 1. Das passt: Die Gerade y = x hat überall die Steigung 1.",
     "graphs": [
      {
       "x": "x",
@@ -532,8 +532,54 @@
    },
    {
     "typ": "text",
+    "titel": "Brüche und Wurzeln ableiten",
+    "text": "Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Der Trick: Schreib die Funktion zuerst als Potenz.\n\n| Funktion | [[1 | x]] | [[1 | x²]] | √x |\n| als Potenz | x⁻¹ | x⁻² | x[[^½]] |\n\n[[Grafik 1]]\n\n**Was ist dann die Ableitung von f(x) = [[1 | x]]?**\n\n[[Klick]]\n\nf(x) = [[1 | x]] = x⁻¹\nf′(x) = −1 · x⁻² = −[[1 | x²]]\n\nDie neue Hochzahl ist −1 − 1 = −2. Das passt zum Graphen: f fällt überall, also ist f′(x) immer negativ.\n\n**Und die Ableitung von g(x) = √x?**\n\n[[Klick]]\n\ng(x) = √x = x[[^½]]\ng′(x) = ½ · x[[^−½]] = [[1 | 2√x]]\n\nDie neue Hochzahl ist ½ − 1 = −½, und die negative Hochzahl wird wieder ein Bruch. g steigt, aber immer flacher: g′(x) wird kleiner, je größer x ist.\n\n> **Potenzregel für alle Hochzahlen:** (x[[^q]])′ = q · x[[^q − 1]], auch für q = −1, −2, ½ …\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und √x = x[[^½]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]\n\n**Matura-Tipp:** Solche Ableitungen kommen selten vor, und mit Technologie geht es schneller. Merk dir vor allem den Trick: Bruch oder Wurzel zuerst als Potenz schreiben.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 9,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 4,
+      "ystep": 0.5,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "1/x",
+        "von": 0.25,
+        "bis": 9
+       },
+       {
+        "name": "g",
+        "f": "sqrt(x)",
+        "von": 0,
+        "bis": 9,
+        "strich": ""
+       }
+      ],
+      "unter": "Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ableiten mit Technologie",
+    "text": "Bei der Matura darfst du Technologie verwenden, dann ist eine Ableitung eine Zeile. Die Regeln brauchst du trotzdem: zum Kontrollieren und um das Ergebnis zu verstehen.\n\n**GeoGebra** (Eingabezeile oder CAS, englisch Derivative): Hochzahlen mit ^, Wurzeln mit sqrt, Dezimalzahlen mit Punkt.\n\n| Eingabe | Ergebnis |\n| Ableitung(2x^3 - 5x + 7) | 6x² − 5 |\n| f(x) = 2x^3 - 5x + 7, dann f'(x) | f′(x) = 6x² − 5 |\n| f'(2) | 19, die Steigung an der Stelle 2 |\n| Ableitung(1/x) | −[[1 | x²]] |\n| Ableitung(sqrt(x)) | [[1 | 2√x]] |\n\n**TI-Nspire CAS** (Calculator): Im Menü Analysis die Vorlage Ableitung wählen oder d(2x^3 - 5x + 7, x) tippen, das liefert 6x² − 5. Den Wert an einer Stelle bekommst du mit dem senkrechten Strich (gelesen „mit“): d(2x^3 - 5x + 7, x) | x = 2 ergibt 19.\n\n**Probier es aus:** Leite f(x) = [[4 | x]] + √x mit Technologie ab. Wie steil ist der Graph an der Stelle x = 4?\n\n[[Klick]]\n\nGeoGebra: f(x) = 4/x + sqrt(x), dann f'(x) und f'(4)\nf′(x) = −[[4 | x²]] + [[1 | 2√x]]\nf′(4) = −[[4 | 16]] + [[1 | 4]] = 0\n\nAn der Stelle 4 ist die Tangente waagrecht. Händisch geht das auch: [[4 | x]] = 4x⁻¹ und √x = x[[^½]].\n\n**Tipp:** Schreib zur Technologie-Lösung kurz dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise, z. B. f′(4) = 0."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4: Brüche und Wurzeln",
+    "aufgaben": [
+     "m6-ar-bruch",
+     "m6-ar-wurzel"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
    },
    {
     "typ": "aufgaben",
@@ -2233,8 +2279,8 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
@@ -2381,7 +2427,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative).\n\n[[Grafik 1]]",
+    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |\n> | √x = x[[^½]] | ½ · x[[^−½]] = [[1 | 2√x]] |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative). Am TI-Nspire: d(2x^3 - 5x + 7, x) oder die Vorlage Ableitung im Menü Analysis.\n\n[[Grafik 1]]",
     "graphs": [
      {
       "x": "x",

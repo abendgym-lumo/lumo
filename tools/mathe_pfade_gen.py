@@ -282,7 +282,7 @@ Schau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochza
 
 Im Bild siehst du f und f′ gemeinsam. Die rote Kurve zeigt an jeder Stelle, wie steil die blaue ist.
 
-In der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt dort auch für Hochzahlen wie −1 oder ½.
+In der Formelsammlung zur Matura heißt die Hochzahl q statt n. Die Regel gilt dort auch für Hochzahlen wie −1 oder ½. Wie das geht, kommt nach Übung 3.
 
 | f(x) | x⁵ | x¹⁰ | x² | x |
 | f′(x) | 5x⁴ | 10x⁹ | 2x | 1 |
@@ -365,15 +365,76 @@ f′(x) = 6x² − 8x + 3
 
 A('Übung 3: Regeln anwenden',['m6-ar-faktor-fall','m6-ar-konstante','m6-ar-summe','m-d-ableitung','m6-d-zuord','m6-d-potenz'])
 
+g_bruchwurzel={'x':'x','y':'y','xmin':0,'xmax':9,'xstep':1,'ymin':0,'ymax':4,'ystep':0.5,
+  'kurven':[{'name':'f','f':'1/x','von':0.25,'bis':9},{'name':'g','f':'sqrt(x)','von':0,'bis':9,'strich':''}],
+  'unter':'Blau: f(x) = 1/x fällt überall. Rot: Die Wurzelfunktion g steigt, wird aber immer flacher.'}
+T('Brüche und Wurzeln ableiten',"""Die Potenzregel gilt auch für negative Hochzahlen und für Brüche als Hochzahl. Der Trick: Schreib die Funktion zuerst als Potenz.
+
+| Funktion | [[1 | x]] | [[1 | x²]] | √x |
+| als Potenz | x⁻¹ | x⁻² | x[[^½]] |
+
+[[Grafik 1]]
+
+**Was ist dann die Ableitung von f(x) = [[1 | x]]?**
+
+[[Klick]]
+
+f(x) = [[1 | x]] = x⁻¹
+f′(x) = −1 · x⁻² = −[[1 | x²]]
+
+Die neue Hochzahl ist −1 − 1 = −2. Das passt zum Graphen: f fällt überall, also ist f′(x) immer negativ.
+
+**Und die Ableitung von g(x) = √x?**
+
+[[Klick]]
+
+g(x) = √x = x[[^½]]
+g′(x) = ½ · x[[^−½]] = [[1 | 2√x]]
+
+Die neue Hochzahl ist ½ − 1 = −½, und die negative Hochzahl wird wieder ein Bruch. g steigt, aber immer flacher: g′(x) wird kleiner, je größer x ist.
+
+> **Potenzregel für alle Hochzahlen:** (x[[^q]])′ = q · x[[^q − 1]], auch für q = −1, −2, ½ …
+> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ und √x = x[[^½]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]
+
+**Matura-Tipp:** Solche Ableitungen kommen selten vor, und mit Technologie geht es schneller. Merk dir vor allem den Trick: Bruch oder Wurzel zuerst als Potenz schreiben.""",[g_bruchwurzel])
+
+T('Ableiten mit Technologie',"""Bei der Matura darfst du Technologie verwenden, dann ist eine Ableitung eine Zeile. Die Regeln brauchst du trotzdem: zum Kontrollieren und um das Ergebnis zu verstehen.
+
+**GeoGebra** (Eingabezeile oder CAS, englisch Derivative): Hochzahlen mit ^, Wurzeln mit sqrt, Dezimalzahlen mit Punkt.
+
+| Eingabe | Ergebnis |
+| Ableitung(2x^3 - 5x + 7) | 6x² − 5 |
+| f(x) = 2x^3 - 5x + 7, dann f'(x) | f′(x) = 6x² − 5 |
+| f'(2) | 19, die Steigung an der Stelle 2 |
+| Ableitung(1/x) | −[[1 | x²]] |
+| Ableitung(sqrt(x)) | [[1 | 2√x]] |
+
+**TI-Nspire CAS** (Calculator): Im Menü Analysis die Vorlage Ableitung wählen oder d(2x^3 - 5x + 7, x) tippen, das liefert 6x² − 5. Den Wert an einer Stelle bekommst du mit dem senkrechten Strich (gelesen „mit“): d(2x^3 - 5x + 7, x) | x = 2 ergibt 19.
+
+**Probier es aus:** Leite f(x) = [[4 | x]] + √x mit Technologie ab. Wie steil ist der Graph an der Stelle x = 4?
+
+[[Klick]]
+
+GeoGebra: f(x) = 4/x + sqrt(x), dann f'(x) und f'(4)
+f′(x) = −[[4 | x²]] + [[1 | 2√x]]
+f′(4) = −[[4 | 16]] + [[1 | 4]] = 0
+
+An der Stelle 4 ist die Tangente waagrecht. Händisch geht das auch: [[4 | x]] = 4x⁻¹ und √x = x[[^½]].
+
+**Tipp:** Schreib zur Technologie-Lösung kurz dazu, was du eingegeben hast, und das Ergebnis in der üblichen Schreibweise, z. B. f′(4) = 0.""")
+
+A('Übung 4: Brüche und Wurzeln',['m6-ar-bruch','m6-ar-wurzel'])
+
 T('Das Wichtigste auf einen Blick',"""> | Regel | Funktion | Ableitung | Beispiel |
 > | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |
 > | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |
 > | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |
 > | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |
+> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |
 
 Die Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.
 
-**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg.
+**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.
 
 **Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat.""")
 
@@ -382,8 +443,8 @@ ableitungsregeln=schritte
 
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':8,'neu':'Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':5,'neu':'Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
-   'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 60 Minuten.','schritte':ableitungsregeln}]
+  {'id':'v-m6-ableitungsregeln','m':6,'v':6,'neu':'Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+   'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.','schritte':ableitungsregeln}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE

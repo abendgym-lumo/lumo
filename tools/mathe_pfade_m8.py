@@ -901,6 +901,8 @@ T('Ableitungsregeln', """Alle Regeln stehen in der Formelsammlung. Üben musst d
 
 > | Funktion | Ableitung |
 > | xⁿ | n · xⁿ⁻¹ |
+> | [[1 | x]] = x⁻¹ | −x⁻² = −[[1 | x²]] |
+> | √x = x[[^½]] | ½ · x[[^−½]] = [[1 | 2√x]] |
 > | k · f(x) | k · f′(x) |
 > | f(x) ± g(x) | f′(x) ± g′(x) |
 > | Zahl k | 0 |
@@ -915,7 +917,7 @@ T('Ableitungsregeln', """Alle Regeln stehen in der Formelsammlung. Üben musst d
 
 f′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.
 
-**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative).
+**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative). Am TI-Nspire: d(2x^3 - 5x + 7, x) oder die Vorlage Ableitung im Menü Analysis.
 
 [[Grafik 1]]""", [g_abl])
 
@@ -931,8 +933,8 @@ A(TK, ['m8-an-kontext-foerderband'])
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
-     ['m6-ae-2aus5', 'm6-d-potenz', 'm6-ar-st-2aus5', 'm6-d-zuord', 'm6-w-deuten', 'm6-ae-bevoelkerung'], v=4,
-     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m6-ae-2aus5', 'm6-d-potenz', 'm6-ar-st-2aus5', 'm6-d-zuord', 'm6-w-deuten', 'm6-ae-bevoelkerung'], v=5,
+     neu='Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Kurvendiskussion
 g_weg = {'x': 'Weg in km', 'y': 'Höhe in m', 'xmin': 0, 'xmax': 6.5, 'ymin': 0, 'ymax': 950, 'xstep': 1, 'ystep': 100,
