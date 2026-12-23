@@ -182,6 +182,8 @@ Zuerst: Wann sind beide gleich teuer?
 
 Ab mehr als 100 Minuten ist Tarif A billiger.
 
+**Mit Technologie:** In GeoGebra liefert Löse(10 + 0.1x = 0.2x) die Lösung x = 100. Dezimalzahlen tippt man mit Punkt. Auf Englisch heißt der Befehl Solve, am TI-Nspire solve(10 + 0.1x = 0.2x, x).
+
 > **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.
 > **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100""", [g_tarif])
 
@@ -243,7 +245,8 @@ A(TK, ['m8-ag-kontext-lampen'])
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-hue-gl-kontext', 'm-g-linear', 'm-g-schritt'])
+     ['m8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-hue-gl-kontext', 'm-g-linear', 'm-g-schritt'], v=4,
+     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -343,6 +346,8 @@ II: k + 2u = 13
 
 Dann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.
 
+**Mit Technologie:** Löse({2k + u = 11, k + 2u = 13}, {k, u}) liefert k = 3 und u = 5. Gleichungen und Variablen stehen jeweils in geschwungenen Klammern.
+
 > **Lösen** eines linearen Gleichungssystems mit zwei Variablen:
 > **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen
 > **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen
@@ -401,7 +406,8 @@ A(TK, ['m8-ag-kontext-alm'])
 A(MT, ['m8-ag-lgs-theater', 'm8-ag-lgs-graph', 'm8-ag-lgs-param', 'm8-ag-lgs-loesung', 'm8-fa-schnitt-deuten'])
 PFAD('lgs', 'Lineare Gleichungssysteme',
      'Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.',
-     ['m8-ag-hue-lgs-kontext', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-fa-hue-schnitt-rechnen'])
+     ['m8-ag-hue-lgs-kontext', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-fa-hue-schnitt-rechnen'], v=4,
+     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 5 Quadratische Gleichungen und Funktionen
 g_wurf = {'x': 't in s', 'y': 'h in m', 'xmin': 0, 'xmax': 4.5, 'ymin': 0, 'ymax': 25, 'xstep': 0.5, 'ystep': 5,
@@ -448,6 +454,8 @@ T('Die Lösungsformel', """Nicht jede quadratische Gleichung lässt sich so sch�
 p = −6 und q = 8:
 D = (−3)² − 8 = 9 − 8 = 1 > 0, also zwei Lösungen:
 x = 3 ± √1 = 3 ± 1, also x₁ = 2 und x₂ = 4
+
+**Mit Technologie:** Löse(x^2 - 6x + 8 = 0) liefert x = 2 und x = 4.
 
 Mit der großen Formel (a = 1, b = −6, c = 8) ist D = (−6)² − 4 · 1 · 8 = 4. Die Zahl ist eine andere, das Vorzeichen aber immer dasselbe.""", [g_lf])
 
@@ -555,8 +563,8 @@ A(TK, ['m8-fa-kontext-blobbing'])
 A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke', 'm8-fa-qf-zuord-m', 'm8-ag-qg-vieta-param'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.',
-     ['m8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'], v=6,
-     neu='Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
+     ['m8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm-qg-loesen', 'm-qg-diskr', 'm-qf-luecke'], v=7,
+     neu='Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
 
 # ---------------------------------------------------------------- 6 Potenz- und Polynomfunktionen
 g_pot = {'x': 'x', 'y': 'f(x)', 'xmin': -2, 'xmax': 3, 'ymin': -3, 'ymax': 5, 'xstep': 1, 'ystep': 1,
@@ -685,6 +693,8 @@ T('Halbwertszeit und Verdoppelungszeit', """Von einem Medikament wird in 4 Stun
 > **Verdoppelungszeit:** Zeit, in der sich die Menge verdoppelt.
 > Berechnen aus f(t) = a · bᵗ: bᵀ = [[1 | 2]] bzw. bᵀ = 2, also T = [[ln(0,5) | ln(b)]] bzw. T = [[ln(2) | ln(b)]]
 
+**Mit Technologie:** Wann sind nur noch 10 % da? Alle 4 Stunden halbiert sich die Menge, also gilt 0,5^(t/4) = 0,1. NLöse(0.5^(t/4) = 0.1) liefert t ≈ 13,3, also nach gut 13 Stunden. NLöse rechnet näherungsweise (englisch NSolve).
+
 Das Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion.""", [g_hw])
 
 A(KC, ['m8-fa-exp-erkennen', 'm8-fa-exp-faktor', 'm8-fa-exp-halbwert'], praes=False)
@@ -699,8 +709,8 @@ A(TK, ['m8-fa-kontext-iod'])
 A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung', 'm8-fa-exp-zwei-jahre', 'm8-fa-exp-param-t'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
-     ['m8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm-exp-zins', 'm-exp-graph'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm-exp-zins', 'm-exp-graph'], v=5,
+     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
 g_vadd = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 7.02, 'ymin': -0.5, 'ymax': 3.5, 'xstep': 1, 'ystep': 1, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7], 'yticks': [0, 1, 2, 3],
@@ -898,6 +908,8 @@ T('Ableitungsregeln', """Alle Regeln stehen in der Formelsammlung. Üben musst d
 
 f′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.
 
+**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative).
+
 [[Grafik 1]]""", [g_abl])
 
 A(KC, ['m6-ae-luecke', 'm6-d-mittlere', 'm8-an-abl-2aus5'], praes=False)
@@ -912,7 +924,8 @@ A(TK, ['m8-an-kontext-foerderband'])
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
-     ['m6-ae-2aus5', 'm6-d-potenz', 'm6-ar-st-2aus5', 'm6-d-zuord', 'm6-w-deuten', 'm6-ae-bevoelkerung'])
+     ['m6-ae-2aus5', 'm6-d-potenz', 'm6-ar-st-2aus5', 'm6-d-zuord', 'm6-w-deuten', 'm6-ae-bevoelkerung'], v=4,
+     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Kurvendiskussion
 g_weg = {'x': 'Weg in km', 'y': 'Höhe in m', 'xmin': 0, 'xmax': 6.5, 'ymin': 0, 'ymax': 950, 'xstep': 1, 'ystep': 100,
@@ -1033,6 +1046,8 @@ x³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.
 
 F(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9
 
+**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.
+
 [[Grafik 1]]""", [g_stamm])
 
 g_fl = {'x': 'x', 'y': 'f(x)', 'xmin': -0.5, 'xmax': 2.5, 'ymin': -1.5, 'ymax': 3.5, 'xstep': 0.5, 'ystep': 0.5,
@@ -1069,8 +1084,8 @@ A(TK, ['m8-an-kontext-gondel'])
 A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-int-param'])
 PFAD('integral', 'Integral',
      'Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.',
-     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-zwei', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-hue-int-t2'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-zwei', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-hue-int-t2'], v=5,
+     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 13 Statistik, Wahrscheinlichkeit, Binomialverteilung
 g_box = {'x': 'Lernzeit in Stunden pro Woche', 'y': '', 'xmin': 0, 'xmax': 12, 'ymin': 0, 'ymax': 2, 'xstep': 1, 'ystep': 2,
@@ -1118,6 +1133,8 @@ T('Binomialverteilung', """Jemand rät bei einem Test mit 10 Fragen und je 4 Ant
 
 E(X) = n · p = 10 · 0,25 = 2,5
 
+**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).
+
 > **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p
 > P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ
 > Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))
@@ -1135,8 +1152,8 @@ A(TK, ['m8-ws-kontext-heuschnupfen'])
 A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw', 'm8-ws-binom-param'])
 PFAD('statistik', 'Statistik, Wahrscheinlichkeit und Binomialverteilung',
      'Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
-     ['m8-ws-hue-boxplot-luecke', 'm8-ws-hue-laplace', 'm8-ws-baum', 'm6-v-erwartung', 'm6-b-hoechstens', 'm6-t2-raten'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-ws-hue-boxplot-luecke', 'm8-ws-hue-laplace', 'm8-ws-baum', 'm6-v-erwartung', 'm6-b-hoechstens', 'm6-t2-raten'], v=5,
+     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 g_nv = {'x': 'Füllmenge in g', 'y': 'Dichte', 'xmin': 486, 'xmax': 514, 'ymin': 0, 'ymax': 0.11, 'xstep': 4, 'ystep': 0.02,
@@ -1186,7 +1203,7 @@ T('Rechnen mit Technologie', """**Wie wahrscheinlich enthält eine Packung wenig
 
 [[Grafik 1]]
 
-Mit Technologie (z. B. GeoGebra, Wahrscheinlichkeitsrechner): P(X < 498) ≈ 0,309, also etwa 31 %.
+**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.
 
 > P(X ≤ a): Fläche **links** von a
 > P(X ≥ a) = 1 − P(X ≤ a)
@@ -1212,4 +1229,5 @@ A(TK, ['m8-ws-kontext-led'])
 A(MT, ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen', 'm8-ws-nv-regeln', 'm8-ws-nv-2aus5', 'm8-ws-nv-technik'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.',
-     ['m8-ws-hue-nv-quantil', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm-nv-sigma'])
+     ['m8-ws-hue-nv-quantil', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm-nv-sigma'], v=4,
+     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)

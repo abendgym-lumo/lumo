@@ -3734,11 +3734,11 @@ function inkBox(k,nr,auf){if(!st.inkOpen?.[k])return'';const del=st.inkDel===k,B
   <canvas class="ink" data-ink="${esc(k)}" role="img" aria-label="${S.canTeach?'Handschriftliche Nebenrechnung der Lehrkraft':'Deine handschriftliche Nebenrechnung'}${nr?' zu Aufgabe '+nr:''}"></canvas></div>`}
 /* Platz der Flächen: bei Aufgaben unter die Angabe (Standard) oder daneben; in Erklär-Folien unter Absätze mit Frage oder Arbeitsauftrag
    (oder an [[Schreibfläche]]). Läuft nach jedem Zeichnen, darf mehrfach laufen. */
-const INK_Q=/\?|(^|[.:!]\s+)(Berechne|Bestimme|Löse|Ermittle|Zeige|Gib|Skizziere|Zeichne)\b/;
+const INK_Q=/\?|(^|[.:!]\s+)(Berechne|Bestimme|Löse|Ermittle|Zeige|Gib|Skizziere|Zeichne|Rechne)\b|Probier es aus|Kurz nachgedacht/,INK_NQ=/^\s*Mit Technologie/;
 function inkPlace(){
   document.querySelectorAll('.inkbox.inkauf').forEach(bx=>{const stp=bx.parentElement;if(stp.classList.contains('inkon'))return;const t=stp.querySelector('.task');if(!t)return;let a=t;while(a.nextElementSibling&&a.nextElementSibling!==bx&&/graph|gtw|fig|quelle/.test(a.nextElementSibling.className||''))a=a.nextElementSibling;a.after(bx)});
   if(!S.canTeach)return;const pf=st.pfade.find(x=>x.id===st.curPf);if(!pf)return;const i=Math.min(st.curS,pf.schritte.length-1);if(pf.schritte[i]?.typ!=='text')return;
-  document.querySelectorAll('.task.rtx').forEach(rt=>{const ank=[...rt.querySelectorAll('.inkanker')];const ps=ank.length?ank:[...rt.querySelectorAll('p')].filter(q=>!q.closest('.merke')&&INK_Q.test(q.textContent));const all=[...rt.querySelectorAll('p,.inkanker')];
+  document.querySelectorAll('.task.rtx').forEach(rt=>{const ank=[...rt.querySelectorAll('.inkanker')];const ps=ank.length?ank:[...rt.querySelectorAll('p')].filter(q=>!q.closest('.merke')&&INK_Q.test(q.textContent)&&!INK_NQ.test(q.textContent));const all=[...rt.querySelectorAll('p,.inkanker')];
     ps.forEach(q=>{if(q.dataset.inkdone)return;q.dataset.inkdone='1';const k=pf.id+'|'+i+'|p'+all.indexOf(q);if(st.inkOpen?.[k])q.insertAdjacentHTML('afterend',inkBox(k,''));
       const h=inkBtn(k).replace('class="inkbtn"','class="inkbtn inkq"');if(q.classList.contains('inkanker'))q.insertAdjacentHTML('afterbegin',h);else q.insertAdjacentHTML('beforeend',h)})})}
 function inkBarUpd(){document.querySelectorAll('.inkbar').forEach(b=>{b.querySelectorAll('[data-act="inkC"]').forEach(x=>x.setAttribute('aria-pressed',String(!INKC.er&&INKC.c===x.dataset.v)));const e=b.querySelector('[data-act="inkE"]');if(e)e.setAttribute('aria-pressed',String(INKC.er));const l=b.querySelector('[data-act="inkL"]');if(l)l.setAttribute('aria-pressed',String(INKC.ln&&!INKC.er))})}

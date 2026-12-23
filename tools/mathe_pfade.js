@@ -632,15 +632,15 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Lineare Gleichungen lösen",
-    "text": "**Tarif A:** 10 € Grundgebühr und 0,10 € pro Minute.\n**Tarif B:** keine Grundgebühr, 0,20 € pro Minute.\n\n**Ab wie vielen Minuten ist A billiger?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst: Wann sind beide gleich teuer?\n\n~ 10 + 0,1 · x = 0,2 · x | − 0,1 · x\n~ 10 = 0,1 · x | : 0,1\n~ 100 = x\n\n[[Klick]]\n\nAb mehr als 100 Minuten ist Tarif A billiger.\n\n> **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.\n> **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100",
+    "text": "**Tarif A:** 10 € Grundgebühr und 0,10 € pro Minute.\n**Tarif B:** keine Grundgebühr, 0,20 € pro Minute.\n\n**Ab wie vielen Minuten ist A billiger?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nZuerst: Wann sind beide gleich teuer?\n\n~ 10 + 0,1 · x = 0,2 · x | − 0,1 · x\n~ 10 = 0,1 · x | : 0,1\n~ 100 = x\n\n[[Klick]]\n\nAb mehr als 100 Minuten ist Tarif A billiger.\n\n**Mit Technologie:** In GeoGebra liefert Löse(10 + 0.1x = 0.2x) die Lösung x = 100. Dezimalzahlen tippt man mit Punkt. Auf Englisch heißt der Befehl Solve, am TI-Nspire solve(10 + 0.1x = 0.2x, x).\n\n> **Lineare Gleichung** lösen: alle x auf eine Seite, die Zahlen auf die andere, dann durch den Faktor vor x dividieren.\n> **Probe:** Lösung in die Ausgangsgleichung einsetzen. 10 + 0,1 · 100 = 20 = 0,2 · 100",
     "graphs": [
      {
       "x": "Minuten",
@@ -1023,15 +1023,15 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Gleichungssysteme lösen",
-    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
+    "text": "Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**\n\n[[Bild kaffee]]\n\n[[Klick]]\n\nk = Preis eines Kaffees, u = Preis eines Kuchens:\nI: 2k + u = 11\nII: k + 2u = 13\n\n**Einsetzen:** Aus I folgt u = 11 − 2k. Das setzt man in II ein:\n\n~ k + 2 · (11 − 2k) = 13 | ausmultiplizieren\n~ 22 − 3k = 13 | − 22\n~ −3k = −9 | : (−3)\n~ k = 3\n\n[[Klick]]\n\nDann ist u = 11 − 2 · 3 = 5. Ein Kaffee kostet 3 €, ein Kuchen 5 €.\n\n**Mit Technologie:** Löse({2k + u = 11, k + 2u = 13}, {k, u}) liefert k = 3 und u = 5. Gleichungen und Variablen stehen jeweils in geschwungenen Klammern.\n\n> **Lösen** eines linearen Gleichungssystems mit zwei Variablen:\n> **Einsetzen:** eine Gleichung nach einer Variablen auflösen und in die andere einsetzen\n> **Gleichsetzen:** beide Gleichungen nach derselben Variablen auflösen und gleichsetzen\n> **Addieren:** Gleichungen so vervielfachen, dass beim Addieren eine Variable wegfällt\n> **Probe** in beiden Gleichungen: 2 · 3 + 5 = 11 und 3 + 2 · 5 = 13"
    },
    {
     "typ": "text",
@@ -1154,8 +1154,8 @@
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.",
   "schritte": [
@@ -1201,7 +1201,7 @@
    {
     "typ": "text",
     "titel": "Die Lösungsformel",
-    "text": "Nicht jede quadratische Gleichung lässt sich so schön zerlegen. Für alle gibt es die **Lösungsformel**:\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D = der Term unter der Wurzel:\n> kleine Formel: D = ([[p | 2]])² − q, große Formel: D = b² − 4ac\n> D > 0: zwei Lösungen, D = 0: genau eine Lösung, D < 0: keine reelle Lösung\n\n**Probier es aus:** x² − 6x + 8 = 0\n\n[[Klick]]\n\n[[Grafik 1]]\n\np = −6 und q = 8:\nD = (−3)² − 8 = 9 − 8 = 1 > 0, also zwei Lösungen:\nx = 3 ± √1 = 3 ± 1, also x₁ = 2 und x₂ = 4\n\nMit der großen Formel (a = 1, b = −6, c = 8) ist D = (−6)² − 4 · 1 · 8 = 4. Die Zahl ist eine andere, das Vorzeichen aber immer dasselbe.",
+    "text": "Nicht jede quadratische Gleichung lässt sich so schön zerlegen. Für alle gibt es die **Lösungsformel**:\n\n> **Kleine Lösungsformel** für x² + p · x + q = 0:\n> x = −[[p | 2]] ± √(([[p | 2]])² − q)\n> **Große Lösungsformel** für a · x² + b · x + c = 0:\n> x = [[−b ± √(b² − 4ac) | 2a]]\n> **Diskriminante** D = der Term unter der Wurzel:\n> kleine Formel: D = ([[p | 2]])² − q, große Formel: D = b² − 4ac\n> D > 0: zwei Lösungen, D = 0: genau eine Lösung, D < 0: keine reelle Lösung\n\n**Probier es aus:** x² − 6x + 8 = 0\n\n[[Klick]]\n\n[[Grafik 1]]\n\np = −6 und q = 8:\nD = (−3)² − 8 = 9 − 8 = 1 > 0, also zwei Lösungen:\nx = 3 ± √1 = 3 ± 1, also x₁ = 2 und x₂ = 4\n\n**Mit Technologie:** Löse(x^2 - 6x + 8 = 0) liefert x = 2 und x = 4.\n\nMit der großen Formel (a = 1, b = −6, c = 8) ist D = (−6)² − 4 · 1 · 8 = 4. Die Zahl ist eine andere, das Vorzeichen aber immer dasselbe.",
     "graphs": [
      {
       "x": "x",
@@ -1546,8 +1546,8 @@
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
@@ -1611,7 +1611,7 @@
    {
     "typ": "text",
     "titel": "Halbwertszeit und Verdoppelungszeit",
-    "text": "Von einem Medikament wird in 4 Stunden die Hälfte abgebaut. **Wie viel ist nach 12 Stunden noch im Körper?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n12 Stunden sind 3 Halbwertszeiten: [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] der Anfangsmenge.\n\n> **Halbwertszeit T:** Zeit, in der sich die Menge halbiert. Sie hängt nicht vom Startzeitpunkt ab.\n> **Verdoppelungszeit:** Zeit, in der sich die Menge verdoppelt.\n> Berechnen aus f(t) = a · bᵗ: bᵀ = [[1 | 2]] bzw. bᵀ = 2, also T = [[ln(0,5) | ln(b)]] bzw. T = [[ln(2) | ln(b)]]\n\nDas Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion.",
+    "text": "Von einem Medikament wird in 4 Stunden die Hälfte abgebaut. **Wie viel ist nach 12 Stunden noch im Körper?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\n12 Stunden sind 3 Halbwertszeiten: [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] der Anfangsmenge.\n\n> **Halbwertszeit T:** Zeit, in der sich die Menge halbiert. Sie hängt nicht vom Startzeitpunkt ab.\n> **Verdoppelungszeit:** Zeit, in der sich die Menge verdoppelt.\n> Berechnen aus f(t) = a · bᵗ: bᵀ = [[1 | 2]] bzw. bᵀ = 2, also T = [[ln(0,5) | ln(b)]] bzw. T = [[ln(2) | ln(b)]]\n\n**Mit Technologie:** Wann sind nur noch 10 % da? Alle 4 Stunden halbiert sich die Menge, also gilt 0,5^(t/4) = 0,1. NLöse(0.5^(t/4) = 0.1) liefert t ≈ 13,3, also nach gut 13 Stunden. NLöse rechnet näherungsweise (englisch NSolve).\n\nDas Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion.",
     "graphs": [
      {
       "x": "t in Stunden",
@@ -2253,8 +2253,8 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
@@ -2401,7 +2401,7 @@
    {
     "typ": "text",
     "titel": "Ableitungsregeln",
-    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n[[Grafik 1]]",
+    "text": "Alle Regeln stehen in der Formelsammlung. Üben musst du, sie sicher anzuwenden.\n\n> | Funktion | Ableitung |\n> | xⁿ | n · xⁿ⁻¹ |\n> | k · f(x) | k · f′(x) |\n> | f(x) ± g(x) | f′(x) ± g′(x) |\n> | Zahl k | 0 |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> | f(k · x) | k · f′(k · x) |\n\n**Probier es aus:** Was ist die Ableitung von f(x) = 2x³ − 5x + 7?\n\n[[Klick]]\n\nf′(x) = 6x² − 5. Die 7 fällt weg, sie ändert nichts an der Steigung.\n\n**Mit Technologie:** Ableitung(2x^3 - 5x + 7) liefert 6x² − 5 (englisch Derivative).\n\n[[Grafik 1]]",
     "graphs": [
      {
       "x": "x",
@@ -2689,8 +2689,8 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
@@ -2753,7 +2753,7 @@
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n[[Grafik 1]]",
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.\n\n[[Grafik 1]]",
     "graphs": [
      {
       "x": "x",
@@ -3099,8 +3099,8 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -3265,7 +3265,7 @@
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -3362,8 +3362,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -3483,7 +3483,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Technologie",
-    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\nMit Technologie (z. B. GeoGebra, Wahrscheinlichkeitsrechner): P(X < 498) ≈ 0,309, also etwa 31 %.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.",
+    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.",
     "graphs": [
      {
       "x": "Füllmenge in g",
