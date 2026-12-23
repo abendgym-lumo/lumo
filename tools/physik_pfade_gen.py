@@ -188,7 +188,16 @@ Weil c so groß ist, steckt in einer winzigen Masse eine riesige Energie: **1 Gr
 
 Für die kleinen Energien im Atomkern verwendet man die Einheit **Megaelektronvolt (MeV)**. Beim Zusammenbau eines Heliumkerns werden rund **28 MeV** frei, also rund **7 MeV pro Nukleon**.
 
-Zum Vergleich: Beim Verbrennen von Kohle oder Benzin (einer chemischen Reaktion) werden pro Atom nur einige **Elektronvolt** frei. Kernreaktionen liefern also rund **eine Million Mal so viel** Energie.""")
+Zum Vergleich: Beim Verbrennen von Kohle oder Benzin (einer chemischen Reaktion) werden pro Atom nur einige **Elektronvolt** frei. Kernreaktionen liefern also rund **eine Million Mal so viel** Energie.
+
+**Warum ist der Unterschied so groß?**
+
+[[Klick]]
+
+> **Chemie spielt sich nur in der Atomhülle ab.** Bei einer chemischen Reaktion ordnen sich nur die Elektronen neu, die Atomkerne bleiben unverändert. Darum stehen in einer chemischen Gleichung links genauso viele Kohlenstoffkerne C-12 wie rechts, zum Beispiel bei C + O₂ → CO₂.
+> **Kernreaktionen verändern den Kern selbst.** Dort halten die Kernkräfte die Nukleonen auf winzigem Raum viel fester zusammen als die elektrische Kraft die Elektronen in der Hülle.
+
+Fast die gesamte Masse eines Atoms (über 99,9 %) steckt im winzigen Kern, die Elektronenhülle ist fast masselos. Bei Kernreaktionen verwandelt sich ein messbarer Teil dieser Masse in Energie: beim Heliumkern rund 0,7 %. Beim Verbrennen von Kohle ist es nur rund ein Zehnmilliardstel der Masse, das kann man nicht messen.""")
 
 A('Übung 1: Massendefekt', ['kp-massendefekt-tab', 'kp-defekt-mc', 'kp-zerlegen-mc'])
 
@@ -243,7 +252,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Kernspaltung | schwere Kerne → mittelschwere: rund 200 MeV pro Spaltung |
 > | Kernfusion | leichte Kerne → schwerere: pro Nukleon noch mehr Energie |
 
-Kernreaktionen liefern rund eine Million Mal so viel Energie wie chemische Reaktionen. Weiter geht es mit [[Lernpfad: Kernspaltung]].""")
+Kernreaktionen liefern rund eine Million Mal so viel Energie wie chemische Reaktionen: Sie verändern den Kern selbst, die Chemie ordnet nur die Elektronen in der Hülle neu. Weiter geht es mit [[Lernpfad: Kernspaltung]].""")
 
 # ---------------------------------------------------------------- 3. Kernspaltung
 spaltung, T, A = pfad()
@@ -643,7 +652,7 @@ v = [
  {'id': 'v-ph2-atomkern', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
   'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
   'schritte': atomkern},
- {'id': 'v-ph2-bindung', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
+ {'id': 'v-ph2-bindung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',
   'schritte': bindung},
  {'id': 'v-ph2-spaltung', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',

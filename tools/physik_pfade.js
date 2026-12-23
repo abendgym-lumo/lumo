@@ -890,8 +890,8 @@
  {
   "id": "v-ph2-bindung",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Bindungsenergie und Massendefekt",
   "beschr": "Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.",
   "schritte": [
@@ -903,7 +903,7 @@
    {
     "typ": "text",
     "titel": "E = m · c²",
-    "text": "**Wohin ist die Masse verschwunden?**\n\n[[Klick]]\n\nDie Antwort fand Albert Einstein schon 1905: Masse und Energie sind zwei Formen derselben Sache. Masse kann sich in Energie verwandeln und umgekehrt.\n\n> **Einsteins Formel:** E = m · c²\n> E … Energie, m … Masse, c … Lichtgeschwindigkeit (300 000 km/s = 3 · 10⁸ m/s)\n> **Bindungsenergie:** die Energie, die beim Zusammenbau eines Kerns frei wird. Genauso viel Energie braucht man, um den Kern wieder in seine Teile zu zerlegen.\n\nWeil c so groß ist, steckt in einer winzigen Masse eine riesige Energie: **1 Gramm** Masse entspricht rund 90 Billionen Joule. Damit könnte man etwa **7000 Haushalte ein ganzes Jahr** lang mit Strom versorgen.\n\nFür die kleinen Energien im Atomkern verwendet man die Einheit **Megaelektronvolt (MeV)**. Beim Zusammenbau eines Heliumkerns werden rund **28 MeV** frei, also rund **7 MeV pro Nukleon**.\n\nZum Vergleich: Beim Verbrennen von Kohle oder Benzin (einer chemischen Reaktion) werden pro Atom nur einige **Elektronvolt** frei. Kernreaktionen liefern also rund **eine Million Mal so viel** Energie."
+    "text": "**Wohin ist die Masse verschwunden?**\n\n[[Klick]]\n\nDie Antwort fand Albert Einstein schon 1905: Masse und Energie sind zwei Formen derselben Sache. Masse kann sich in Energie verwandeln und umgekehrt.\n\n> **Einsteins Formel:** E = m · c²\n> E … Energie, m … Masse, c … Lichtgeschwindigkeit (300 000 km/s = 3 · 10⁸ m/s)\n> **Bindungsenergie:** die Energie, die beim Zusammenbau eines Kerns frei wird. Genauso viel Energie braucht man, um den Kern wieder in seine Teile zu zerlegen.\n\nWeil c so groß ist, steckt in einer winzigen Masse eine riesige Energie: **1 Gramm** Masse entspricht rund 90 Billionen Joule. Damit könnte man etwa **7000 Haushalte ein ganzes Jahr** lang mit Strom versorgen.\n\nFür die kleinen Energien im Atomkern verwendet man die Einheit **Megaelektronvolt (MeV)**. Beim Zusammenbau eines Heliumkerns werden rund **28 MeV** frei, also rund **7 MeV pro Nukleon**.\n\nZum Vergleich: Beim Verbrennen von Kohle oder Benzin (einer chemischen Reaktion) werden pro Atom nur einige **Elektronvolt** frei. Kernreaktionen liefern also rund **eine Million Mal so viel** Energie.\n\n**Warum ist der Unterschied so groß?**\n\n[[Klick]]\n\n> **Chemie spielt sich nur in der Atomhülle ab.** Bei einer chemischen Reaktion ordnen sich nur die Elektronen neu, die Atomkerne bleiben unverändert. Darum stehen in einer chemischen Gleichung links genauso viele Kohlenstoffkerne C-12 wie rechts, zum Beispiel bei C + O₂ → CO₂.\n> **Kernreaktionen verändern den Kern selbst.** Dort halten die Kernkräfte die Nukleonen auf winzigem Raum viel fester zusammen als die elektrische Kraft die Elektronen in der Hülle.\n\nFast die gesamte Masse eines Atoms (über 99,9 %) steckt im winzigen Kern, die Elektronenhülle ist fast masselos. Bei Kernreaktionen verwandelt sich ein messbarer Teil dieser Masse in Energie: beim Heliumkern rund 0,7 %. Beim Verbrennen von Kohle ist es nur rund ein Zehnmilliardstel der Masse, das kann man nicht messen."
    },
    {
     "typ": "aufgaben",
@@ -1117,7 +1117,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Begriff | Das Wichtigste |\n> | Massendefekt | Ein Kern ist leichter als seine Protonen und Neutronen zusammen. |\n> | E = m · c² | Masse und Energie lassen sich ineinander umwandeln. Eine winzige Masse ist eine riesige Energie. |\n> | Bindungsenergie | wird beim Zusammenbau frei; genauso viel braucht man zum Zerlegen |\n> | Bindungsenergie pro Nukleon | am größten bei Eisen und Nickel (fast 8,8 MeV): am tiefsten im Diagramm |\n> | Kernspaltung | schwere Kerne → mittelschwere: rund 200 MeV pro Spaltung |\n> | Kernfusion | leichte Kerne → schwerere: pro Nukleon noch mehr Energie |\n\nKernreaktionen liefern rund eine Million Mal so viel Energie wie chemische Reaktionen. Weiter geht es mit [[Lernpfad: Kernspaltung]]."
+    "text": "> | Begriff | Das Wichtigste |\n> | Massendefekt | Ein Kern ist leichter als seine Protonen und Neutronen zusammen. |\n> | E = m · c² | Masse und Energie lassen sich ineinander umwandeln. Eine winzige Masse ist eine riesige Energie. |\n> | Bindungsenergie | wird beim Zusammenbau frei; genauso viel braucht man zum Zerlegen |\n> | Bindungsenergie pro Nukleon | am größten bei Eisen und Nickel (fast 8,8 MeV): am tiefsten im Diagramm |\n> | Kernspaltung | schwere Kerne → mittelschwere: rund 200 MeV pro Spaltung |\n> | Kernfusion | leichte Kerne → schwerere: pro Nukleon noch mehr Energie |\n\nKernreaktionen liefern rund eine Million Mal so viel Energie wie chemische Reaktionen: Sie verändern den Kern selbst, die Chemie ordnet nur die Elektronen in der Hülle neu. Weiter geht es mit [[Lernpfad: Kernspaltung]]."
    }
   ]
  },
