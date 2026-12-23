@@ -282,6 +282,12 @@ button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
 .lztabs .sp{flex:1}
 .lztabs button[aria-current=page]{color:var(--ink);border-bottom-color:#1d2b53;font-weight:600}
 h2.lzh{font-size:17px;margin:0 0 10px}
+.lzqa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
+.lzqa button,.lzqa a.btn{min-height:40px;padding:7px 14px;font-size:15px;font-weight:600}
+.lzqa .sp{flex:1}
+.lzgrid{display:grid;gap:14px;align-items:start}
+@media(min-width:1000px){.lzgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.lzgrid .lzbtns{flex-wrap:nowrap;flex-shrink:0}.lzgrid .lzlist li>span:first-child{min-width:0}}
+@media(max-width:640px){.lzgrid .lzlist li{flex-direction:column;align-items:stretch}.lzgrid .lzbtns{justify-content:flex-start}}
 .qa{display:grid;gap:10px}
 .qa button,.qa a{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none;font:inherit;min-height:0;width:100%}
 .qa button:hover,.qa a:hover{border-color:#2c3e7a}
@@ -1321,7 +1327,7 @@ async function loadTeacher(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
   st.testIds=tp?.ids||[];
   st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));pfNrSync();
-  try{st.tests=S.canTeach?(await dlist('tests')).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)):[]}catch(e){st.tests=[]}
+  try{st.tests=S.canTeach?await dlist('tests'):[]}catch(e){st.tests=[]}lzOrdne();
   try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}
   await lumoKopie();
   lumoFilter();
@@ -1329,7 +1335,7 @@ async function loadTeacher(){
 async function loadPublic(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
   st.testIds=tp?.ids||[];
-  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));
+  st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk;st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf;lzOrdne();
 }
 
 /* ---------- Rendern ---------- */
@@ -1595,14 +1601,14 @@ async function openStudent(name,klasse,test){
 const H={
   role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
   ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
-  pkVorlage:async v=>{const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.unshift(o);toast('Paket übernommen. Es ist noch ausgeblendet: Frist setzen und einblenden, wenn du es ausgibst.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
-  pkVorlageAlle:async()=>{const vs=pkVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+vs.length-i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.unshift(...neu);toast(neu.length+' Pakete übernommen. Sie sind noch ausgeblendet.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlage:async v=>{const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.push(o);lzOrdne();toast('Paket übernommen. Es ist noch ausgeblendet: Frist setzen und einblenden, wenn du es ausgibst.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlageAlle:async()=>{const vs=pkVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.push(...neu);lzOrdne();toast(neu.length+' Pakete übernommen. Sie sind noch ausgeblendet.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
   editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},
   cancelP:()=>{st.editP=null;render()},
   pickT:v=>{syncP();const a=st.editP.aufgaben;const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);render()},
   mvT:(v,el)=>{syncP();const a=st.editP.aufgaben,i=+v,j=i+(+el.dataset.d);[a[i],a[j]]=[a[j],a[i]];render()},
-  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.unshift(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveP:async()=>{syncP();const p=st.editP;if(!p.titel.trim()){toast('Bitte einen Titel eingeben.');return}if(!p.aufgaben.length){toast('Bitte mindestens eine Aufgabe auswählen.');return}const o={id:p.id,...(p.vorlage?{vorlage:p.vorlage}:{}),titel:p.titel.trim(),klasse:p.klasse,frist:p.frist,tol:+p.tol,versuche:+p.versuche,aufgaben:p.aufgaben,erstellt:p.erstellt||Date.now(),...(p.versteckt?{versteckt:true}:{})};try{await dset('pakete/'+o.id,o);const i=st.pakete.findIndex(x=>x.id===o.id);i<0?st.pakete.push(o):st.pakete[i]=o;st.editP=null;toast('Paket gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delAskP:v=>{st.delAsk=v;render()},delAskT:v=>{st.delAsk=v;render()},delAskK:v=>{st.delAsk=v;render()},delNo:()=>{st.delAsk=null;render()},
   ausP:async v=>{const p=st.pakete.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pakete/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Paket ausgeblendet: Studierende sehen es nicht mehr.':'Paket eingeblendet: Studierende sehen es wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   ausPf:async v=>{const p=st.pfade.find(x=>x.id===v);if(!p)return;const o={...p};if(o.versteckt)delete o.versteckt;else o.versteckt=true;try{await dset('pfade/'+o.id,o);Object.assign(p,o);if(!o.versteckt)delete p.versteckt;toast(o.versteckt?'Lernpfad ausgeblendet: Studierende sehen ihn nicht mehr.':'Lernpfad eingeblendet: Studierende sehen ihn wieder.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
@@ -6035,6 +6041,11 @@ function pfNrs(kl){const l=st.pfade.filter(p=>p.klasse===kl);let mx=Math.max(0,.
   l.forEach(p=>{if(p.nr)o[p.id]=+p.nr});l.filter(p=>!p.nr).sort((a,b)=>Math.floor((a.erstellt||0)/6e4)-Math.floor((b.erstellt||0)/6e4)||vi(a)-vi(b)||(a.erstellt||0)-(b.erstellt||0)).forEach(p=>{o[p.id]=++mx});return o}
 const pfNr=pf=>pf?(pfNrs(pf.klasse)[pf.id]||''):'';
 const pfNrB=pf=>{const n=pfNr(pf);return n?`<span class="pfnr" aria-label="Lernpfad ${n}">${n}</span>`:''};
+/* patch41: Reihenfolge überall: Neues kommt ans Ende. Lernpfade nach ihrer Nummer, Pakete und Tests nach Erstellung;
+   ein Stapel „Alle übernehmen“ (gleiche Minute) in der Reihenfolge der Vorlagen. */
+function lzOrdne(){const alt=(a,b)=>(a.erstellt||0)-(b.erstellt||0),mi=x=>Math.floor((x.erstellt||0)/6e4),vk=x=>{const k=PK_VORLAGEN.findIndex(v=>v.id===x.vorlage);return k<0?1e4:k};
+  st.pakete.sort((a,b)=>mi(a)-mi(b)||vk(a)-vk(b)||alt(a,b));if(st.tests)st.tests.sort(alt);
+  const m={};[...new Set(st.pfade.map(x=>x.klasse))].forEach(kl=>Object.assign(m,pfNrs(kl)));st.pfade.sort((a,b)=>(m[a.id]||1e9)-(m[b.id]||1e9)||alt(a,b))}
 function pfNrSync(){if(!S.canTeach)return;const neu=[];[...new Set(st.pfade.map(p=>p.klasse))].forEach(kl=>{const o=pfNrs(kl);st.pfade.filter(p=>p.klasse===kl&&!p.nr).forEach(p=>{p.nr=o[p.id];neu.push(p)})});
   neu.forEach(p=>Promise.resolve().then(()=>dset('pfade/'+p.id,p)).catch(()=>{}))}
 function renderPfad(){
@@ -6219,9 +6230,9 @@ async function testDocx(x){
 Object.assign(H,{
   fk:(v,el)=>{syncP();syncTest();const k=el.dataset.k,a=fkA(st.fk[k]);st.fk={...st.fk,[k]:v===''?[]:a.includes(v)?a.filter(x=>x!==v):[...a,v]};render()},
   delAsk:v=>{st.delAsk=v;render()},
-  pfVorlageAlle:async()=>{const vs=pfVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>{const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;delete o.neu;return Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:now+vs.length-i})});try{for(const o of neu)await dset('pfade/'+o.id,o);st.pfade.unshift(...neu);pfNrSync();st.ltab='pfade';toast(neu.length+' Lernpfade übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pfVorlageAlle:async()=>{const vs=pfVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>{const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;delete o.neu;return Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:now+i})});try{for(const o of neu)await dset('pfade/'+o.id,o);st.pfade.push(...neu);pfNrSync();lzOrdne();st.ltab='pfade';toast(neu.length+' Lernpfade übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   pfVorlageUpd:async v=>{const p=st.pfade.find(x=>x.id===v);const t=p&&PF_VORLAGEN.find(x=>x.id===p.vorlage);if(!t)return;const n=JSON.parse(JSON.stringify(t));const o={...p,titel:n.titel,beschr:n.beschr||'',schritte:n.schritte,vorlageV:t.v||1};try{await dset('pfade/'+o.id,o);Object.assign(p,o);toast('Lernpfad aktualisiert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
-  pfVorlage:async v=>{const t=PF_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:Date.now()});try{await dset('pfade/'+o.id,o);st.pfade.unshift(o);pfNrSync();st.ltab='pfade';toast('Lernpfad übernommen. Du kannst ihn jetzt anpassen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pfVorlage:async v=>{const t=PF_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=JSON.parse(JSON.stringify(t));delete o.m;delete o.v;Object.assign(o,{id:'pf'+uid(),vorlage:t.id,vorlageV:t.v||1,klasse:k,erstellt:Date.now()});try{await dset('pfade/'+o.id,o);st.pfade.push(o);pfNrSync();lzOrdne();st.ltab='pfade';toast('Lernpfad übernommen. Du kannst ihn jetzt anpassen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newPf:()=>{st.editPf={id:'pf'+uid(),neu:true,titel:'',klasse:defKl(),beschr:'',schritte:[{typ:'video',titel:'',url:'',text:''},{typ:'text',titel:'',text:''},{typ:'aufgaben',titel:'Übung',aufgaben:[]}]};render()},
   editPf:v=>{st.editPf=JSON.parse(JSON.stringify(st.pfade.find(p=>p.id===v)));render()},
   cancelPf:()=>{st.editPf=null;render()},
@@ -6233,7 +6244,7 @@ Object.assign(H,{
     /* Diagramme nur neu lesen, wenn der Text geändert wurde (Vorlagen-Diagramme haben mehr Angaben, als das Textformat kennt) */
     for(const [i,x] of pf.schritte.entries()){if(x.typ!=='text'||x._gr===undefined)continue;if(x._gr.trim()!==grText(x.graphs).trim()){try{x.graphs=x._gr.split(/\n\s*-{3,}\s*\n/).map(textToGraph).filter(Boolean)}catch(e){toast('Schritt '+(i+1)+', Diagramm: '+e.message);return}}delete x._gr}if(!pf.titel.trim()){toast('Bitte einen Titel eingeben.');return}const bad=pf.schritte.find(s=>s.typ==='video'&&s.url&&!safeUrl(s.url));if(bad){toast('Video-Links müssen mit https:// beginnen.');return}
     const o={id:pf.id,...(pf.nr?{nr:pf.nr}:{}),...(pf.vorlage?{vorlage:pf.vorlage,vorlageV:pf.vorlageV||1}:{}),titel:pf.titel.trim(),klasse:pf.klasse,beschr:pf.beschr||'',schritte:pf.schritte.map(s=>({...(s.typ==='aufgaben'?{typ:s.typ,titel:s.titel||'',aufgaben:s.aufgaben||[]}:{typ:s.typ,titel:s.titel||'',text:s.text||'',...(s.typ==='video'?{url:s.url||''}:{}),...(s.typ==='text'&&s.graphs?.length?{graphs:s.graphs}:{})}),...(s.praes===false?{praes:false}:{})})),erstellt:pf.erstellt||Date.now(),...(pf.versteckt?{versteckt:true}:{})};
-    try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.unshift(o):st.pfade[i]=o;pfNrSync();st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+    try{await dset('pfade/'+o.id,o);const i=st.pfade.findIndex(x=>x.id===o.id);i<0?st.pfade.push(o):st.pfade[i]=o;pfNrSync();lzOrdne();st.editPf=null;toast('Lernpfad gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delPf:async v=>{try{await ddel('pfade/'+v);st.pfade=st.pfade.filter(p=>p.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   fortPf:v=>{st.fortPf=st.fortPf===v?null:v;render()},
   praesPf:async v=>{const pf=st.pfade.find(x=>x.id===v);if(!pf)return;st.praesK=0;st.praesFs=false;try{const r=document.documentElement.requestFullscreen?.();if(r)r.then(()=>{st.praesFs=true}).catch(()=>{})}catch(e){}await openStudent('Testschüler:in',pf.klasse,true);st.role='schueler';st.curPf=v;st.curS=praesIdx(pf)[0]||0;st.pfFb={};st.praes=true;if(!st.praesZ){const z=+(localStorage.getItem('lumo.praesZ')||1);st.praesZ=z>=0.6&&z<=2?z:1}render()},
@@ -6267,7 +6278,7 @@ Object.assign(H,{
   teTh:v=>{syncTest();const a=st.teThs||[];st.teThs=!v?[]:a.includes(v)?a.filter(q=>q!==v):[...a,v];render()},
   teSeed:()=>{syncTest();st.test.seed=uid();render()},
   teG:v=>{syncTest();st.testG=v;render()},
-  saveTest:async()=>{syncTest();const x=st.test;const o={id:x.id,titel:x.titel.trim()||'Test',klasse:x.klasse,datum:x.datum,dauer:x.dauer,gruppen:x.gruppen,aufg:x.aufg,noten:x.noten,seed:x.seed,erstellt:x.erstellt||Date.now()};try{await dset('tests/'+o.id,o);const i=st.tests.findIndex(y=>y.id===o.id);i<0?st.tests.unshift(o):st.tests[i]=o;st.test={...o};toast('Schularbeit gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  saveTest:async()=>{syncTest();const x=st.test;const o={id:x.id,titel:x.titel.trim()||'Test',klasse:x.klasse,datum:x.datum,dauer:x.dauer,gruppen:x.gruppen,aufg:x.aufg,noten:x.noten,seed:x.seed,erstellt:x.erstellt||Date.now()};try{await dset('tests/'+o.id,o);const i=st.tests.findIndex(y=>y.id===o.id);i<0?st.tests.push(o):st.tests[i]=o;st.test={...o};toast('Schularbeit gespeichert.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   delTest:async v=>{try{await ddel('tests/'+v);st.tests=st.tests.filter(x=>x.id!==v)}catch(e){toast('Löschen fehlgeschlagen.')}st.delAsk=null;render()},
   docxTest:async()=>{syncTest();const x=st.test;try{const dl=await window.claude?.use?.('downloads');if(!dl){toast('Download ist nicht verfügbar.');return}const blob=await testDocx(x);const name=(x.titel||'Schularbeit').replace(/[\\/:*?"<>|]+/g,'-')+(x.gruppen>1?' (Gruppen '+GR.slice(0,x.gruppen).split('').join(', ')+')':'')+'.docx';await dl.save({filename:name,data:blob});toast('Word-Datei gespeichert.')}catch(e){if(e?.code==='declined')return;toast('Word-Datei konnte nicht erstellt werden: '+(e?.message||e?.code||e))}}
 });
@@ -6358,26 +6369,28 @@ async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){cons
   try{for(const p of ps){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:uid(),klasse:k.id,frist:''});await dset('pakete/'+o.id,o);neuP.push(o)}
    for(const p of pfs){const o=JSON.parse(JSON.stringify(p));Object.assign(o,{id:'pf'+uid(),klasse:k.id});await dset('pfade/'+o.id,o);neuPf.push(o)}
    await dset('kopie/'+k.id,{von,ts:Date.now(),pakete:neuP.length,pfade:neuPf.length})}catch(e){toast('Übernehmen fehlgeschlagen: '+(e?.message||e));return}
-  st.pakete.push(...neuP);st.pfade.push(...neuPf);const by=(a,b)=>(b.erstellt||0)-(a.erstellt||0);st.pakete.sort(by);st.pfade.sort(by);
+  st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
   if(k.id===window.LUMO_KURS){const q=klasseById(von);const n1=neuP.length,n2=neuPf.length;
    setTimeout(()=>toast(n1||n2?`Aus „${q.name.replace(' (archiviert)','')}“ übernommen: ${n1} ${n1===1?'Aufgabenpaket':'Aufgabenpakete'} und ${n2} ${n2===1?'Lernpfad':'Lernpfade'}.`:`„${q.name.replace(' (archiviert)','')}“ hat noch keine Aufgabenpakete oder Lernpfade.`),400)}}}
 function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.pakete=st.pakete.filter(p=>p.klasse===k);st.pfade=st.pfade.filter(p=>p.klasse===k);st.tests=st.tests.filter(x=>x.klasse===k);st.diagK=k}
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
-  const li=(t,s,act,v,test,was,aus,kind,pr)=>`<li${aus?' class="aus"':''}><span><b>${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
+  const li=(t,s,act,v,test,was,aus,kind,pr,pre)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}</span></li>`;
   const vorl=(vs,was,act,alle)=>vs.length>3?`<div class="row" style="margin-top:10px"><span class="small" style="flex:1"><b>${vs.length} fertige ${was}</b> für diesen Kurs</span><button class="link" data-act="${alle}">Ansehen</button></div>`:vs.map(v=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Fertige Vorlage: <b>${esc(v.titel)}</b></span><button class="link" data-act="${act}" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('');
-  return`<div class="two"><div class="card"><h2 class="lzh">Schnellaktionen</h2><div class="qa">
-   <button data-act="qa" data-v="pakete"><b>Aufgabenpaket erstellen</b><span>Aufgaben aus der Bank zusammenstellen, z. B. als Hausübung.</span></button>
-   <button data-act="qa" data-v="pfade"><b>Lernpfad erstellen</b><span>Video, Erklärung und Übung, Schritt für Schritt.</span></button>
-   <button data-act="qa" data-v="test"><b>Schularbeit erstellen</b><span>Gruppen A–D mit Lösungsschlüssel als Word-Datei.</span></button>
-   <a href="./#kurs=${esc(k.id)}&hinzu"><b>Studierende hinzufügen</b><span>Per QR-Code, Link oder Namen.</span></a>
-   <button data-act="role" data-v="schueler"><b>Als Studierende:r ansehen</b><span>So sieht der Kurs für Studierende aus (Testmodus).</span></button>
-  </div></div>
-  <div style="display:grid;gap:14px"><div class="card"><div class="row"><h2 class="lzh" style="margin:0">Studierende</h2><span class="sp"></span><a href="./#kurs=${esc(k.id)}" class="small">Verwalten →</a></div><p class="kpi">${n}</p><p class="small mut" style="margin:0">${n===1?'Person ist':'Personen sind'} im Kurs.</p></div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.slice(0,5).map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${vorl(pkVorlagen(),'Übungspakete','pkVorlage','oPkV')}</div>
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.slice(0,5).map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${vorl(pfVorlagen(),'Lernpfade','pfVorlage','oPfUpd')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
-   <div class="card"><h2 class="lzh">Schularbeiten</h2>${st.tests.length?`<ul class="lzlist">${st.tests.slice(0,5).map(x=>li(x.titel,dateDe(x.datum)+' · '+testTasks(x).length+' Aufgaben · '+testTot(x)+' Punkte','oT',x.id,'','Test')).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Schularbeiten.</p>'}</div></div></div>`}
+  /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
+     Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
+  return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
+   <button data-act="qa" data-v="pfade">+ Lernpfad</button>
+   <button data-act="qa" data-v="pakete">+ Aufgabenpaket</button>
+   <a class="btn" href="./#kurs=${esc(k.id)}&hinzu">Studierende hinzufügen</a>
+   <button data-act="role" data-v="schueler">Als Studierende:r ansehen</button>
+   <span class="sp"></span><a class="small" href="./#kurs=${esc(k.id)}">${n} ${n===1?'Person':'Personen'} im Kurs · Verwalten →</a>
+  </div>
+  <div class="lzgrid">
+   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf',1,pfNrB(pf))).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${vorl(pfVorlagen(),'Lernpfade','pfVorlage','oPfUpd')}${pfVorlagenNeu().map(({p})=>`<div class="row" style="margin-top:10px"><span class="small" style="flex:1">Neue Fassung: <b>${esc(p.titel)}</b></span><button class="link" data-act="oPfUpd" data-v="${esc(p.id)}">Ansehen</button></div>`).join('')}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P')}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${vorl(pkVorlagen(),'Übungspakete','pkVorlage','oPkV')}</div>
+  </div>`}
 Object.assign(H,{oP:v=>{st.ltab='pakete';H.editP(v)},oPf:v=>{st.ltab='pfade';H.editPf(v)},oPfUpd:()=>{st.ltab='pfade';st.editPf=null;render()},oPkV:()=>{st.ltab='pakete';st.editP=null;render()},oT:v=>{st.ltab='test';H.editTest(v)},qa:v=>{st.ltab=v;if(v==='pakete')return H.newP();if(v==='pfade')return H.newPf();if(v==='test')return H.newTest();render()}});
 function lumoKurse(){return`<h2>Kurse</h2><p class="mut">Ihre Mathe-Kurse verwalten Sie in Lumo: anlegen, Themengebiete wählen, Studierende hinzufügen (QR-Code, Link oder Namen) und am Semesterende archivieren.</p><p><a class="btn pri" href="./">Zur Kursverwaltung in Lumo →</a></p>${st.klassen.length?`<div class="grid">${st.klassen.map(k=>`<div class="card"><h3>${esc(k.name)}</h3><p class="small mut" style="margin:0 0 10px">${esc(k.label||'Modul '+k.modul)} · ${k.themen.length||THEMEN[k.modul]?.length||0} Themengebiete</p><a class="btn" href="./#kurs=${esc(k.id)}">In Lumo öffnen</a></div>`).join('')}</div>`:'<div class="empty">Noch keine Mathe-Kurse.</div>'}`}
 /* ---------- Kurszuordnung ---------- */
