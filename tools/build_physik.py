@@ -189,7 +189,7 @@ rep("""  const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','
 rep('<h2 style="margin:0">Auswertung</h2>', '<h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2>')
 rep('<h2 style="margin:0">Diagnose</h2>', '<h2 class="sr-only">Lernstand je Thema</h2>')
 rep("  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n}",
-    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoKopie();\n  lumoFilter();\n}")
+    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoKopie();\n  await lumoTitel();\n  lumoFilter();\n}")
 
 # Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
 rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
@@ -207,6 +207,9 @@ rep("function klassenView(){", """function klassenView(){if(window.LUMO_SITZUNG)
 rep("/* ---------- Kurszuordnung ---------- */", """/* ---------- Kurse in Lumo ---------- */
 /* Neuer Kurs mit „Inhalte übernehmen aus …“: Pakete und Lernpfade des alten Kurses einmal kopieren.
    Abgabefristen werden geleert. Studierende, Abgaben und Tests bleiben im alten Kurs. */
+/* Fertige Aufgabenpakete hießen bis 23.12. „Hausübung: …“, jetzt „Übung: …“ (Johannes: wird auch in der Schule gerechnet).
+   Übernommene Kopien mit unverändertem alten Titel einmal mitziehen. */
+async function lumoTitel(){if(!S.canTeach||typeof PK_VORLAGEN==='undefined')return;for(const p of [...st.pakete,...(st.pkZ||[])]){if(!p.vorlage||!/^Hausübung: /.test(p.titel||''))continue;const v=PK_VORLAGEN.find(x=>x.id===p.vorlage);if(!v||!/^Übung: /.test(v.titel)||p.titel!=='Hausübung: '+v.titel.slice(7))continue;p.titel=v.titel;try{await dset('pakete/'+p.id,p)}catch(e){}}}
 async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){const von=k.kopieVon;if(!von||von===k.id||!klasseById(von))continue;
   let fertig=null;try{fertig=await dget('kopie/'+k.id)}catch(e){}if(fertig)continue;
   const ps=st.pakete.filter(p=>p.klasse===von),pfs=st.pfade.filter(p=>p.klasse===von),neuP=[],neuPf=[];
@@ -220,7 +223,7 @@ function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.p
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
-  const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}${zur?`<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu">${zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Übungspaketen')+'<')}</div></details>`:''}</span></li>`;
+  const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns"><button class="sm" data-act="${act}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ bearbeiten')}">Bearbeiten</button>${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${pr?`<button class="sm" data-act="praesPf" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">Präsentieren</button>`:''}${kind?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="${aus?'Wieder für Studierende sichtbar machen':'Vor Studierenden verbergen'}">${aus?'Einblenden':'Ausblenden'}</button>`:''}${zur?`<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu">${zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Aufgabenpaketen')+'<')}</div></details>`:''}</span></li>`;
   /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
   const neu=pfVorlagenNeu();
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.

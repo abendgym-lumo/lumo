@@ -1,4 +1,4 @@
-"""Kompakte Matura-Lernpfade für Mathematik M8 (8. Semester, Wiederholung) und die passenden Übungspakete (Hausübungen).
+"""Kompakte Matura-Lernpfade für Mathematik M8 (8. Semester, Wiederholung) und die passenden Aufgabenpakete (Übungen).
 
 Wird von tools/mathe_pfade_gen.py importiert. Auftrag von Johannes (22.12.2026): nach Themen, nicht nach Einheiten;
 sehr kompakt, im Unterricht am Beamer präsentierbar (Präsentationsmodus: ein Schritt = eine Folie).
@@ -30,10 +30,10 @@ def A(titel, ids, praes=True):
 
 
 def PFAD(kurz, titel, beschr, hue, v=3, neu=NEU):
-    """Schließt den Lernpfad ab und legt das Übungspaket (Hausübung) dazu an."""
+    """Schließt den Lernpfad ab und legt das Aufgabenpaket (Übung) dazu an."""
     global _s
     PFADE.append({'id': 'v-m8-' + kurz, 'm': 8, 'v': v, **({'neu': neu} if neu else {}), 'titel': titel, 'beschr': beschr, 'schritte': _s})
-    PAKETE.append({'id': 'pk-m8-' + kurz, 'm': 8, 'titel': 'Hausübung: ' + titel,
+    PAKETE.append({'id': 'pk-m8-' + kurz, 'm': 8, 'titel': 'Übung: ' + titel,
                    'beschr': 'Passt zum Lernpfad „' + titel + '“, im Maturaformat.', 'aufgaben': hue})
     _s = []
 

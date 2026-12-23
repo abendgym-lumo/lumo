@@ -94,7 +94,7 @@ rep("passen nur in einen Test.'", "passen nur in eine Schularbeit.'")
 _v = pathlib.Path("tools/mathe_pfade.js").read_text(encoding="utf-8").strip()
 out, _n = re.subn(r"const PF_VORLAGEN=/\*VORLAGEN\*/.*?/\*VORLAGEN\*/;", lambda m: "const PF_VORLAGEN=" + _v + ";", out, count=1, flags=re.S)
 if _n != 1: sys.exit("PF_VORLAGEN nicht gefunden")
-# Fertige Übungspakete (Hausübungen zu den Lernpfaden), erzeugt von tools/mathe_pfade_gen.py
+# Fertige Aufgabenpakete (Übungen zu den Lernpfaden), erzeugt von tools/mathe_pfade_gen.py
 _pk = pathlib.Path("tools/mathe_pakete.js").read_text(encoding="utf-8").strip()
 rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=" + _pk + ";")
 rep("Sie erscheinen nur im Testgenerator.", "Sie erscheinen nur bei den Schularbeiten.")

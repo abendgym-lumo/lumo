@@ -2,7 +2,7 @@
  {
   "id": "pk-m8-zahlen",
   "m": 8,
-  "titel": "Hausübung: Zahlen, Terme und Formeln",
+  "titel": "Übung: Zahlen, Terme und Formeln",
   "beschr": "Passt zum Lernpfad „Zahlen, Terme und Formeln“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-rational",
@@ -16,7 +16,7 @@
  {
   "id": "pk-m8-gleichungen",
   "m": 8,
-  "titel": "Hausübung: Lineare Gleichungen und Ungleichungen",
+  "titel": "Übung: Lineare Gleichungen und Ungleichungen",
   "beschr": "Passt zum Lernpfad „Lineare Gleichungen und Ungleichungen“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-intervall",
@@ -29,7 +29,7 @@
  {
   "id": "pk-m8-funktionen",
   "m": 8,
-  "titel": "Hausübung: Funktionen und lineare Funktionen",
+  "titel": "Übung: Funktionen und lineare Funktionen",
   "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“, im Maturaformat.",
   "aufgaben": [
    "m8-fa-hue-kd-zuord",
@@ -42,7 +42,7 @@
  {
   "id": "pk-m8-lgs",
   "m": 8,
-  "titel": "Hausübung: Lineare Gleichungssysteme",
+  "titel": "Übung: Lineare Gleichungssysteme",
   "beschr": "Passt zum Lernpfad „Lineare Gleichungssysteme“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-lgs-kontext",
@@ -54,7 +54,7 @@
  {
   "id": "pk-m8-quadratisch",
   "m": 8,
-  "titel": "Hausübung: Quadratische Gleichungen und Funktionen",
+  "titel": "Übung: Quadratische Gleichungen und Funktionen",
   "beschr": "Passt zum Lernpfad „Quadratische Gleichungen und Funktionen“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-qg-text",
@@ -67,7 +67,7 @@
  {
   "id": "pk-m8-polynome",
   "m": 8,
-  "titel": "Hausübung: Potenz- und Polynomfunktionen",
+  "titel": "Übung: Potenz- und Polynomfunktionen",
   "beschr": "Passt zum Lernpfad „Potenz- und Polynomfunktionen“, im Maturaformat.",
   "aufgaben": [
    "m8-fa-hue-poly-graph",
@@ -80,7 +80,7 @@
  {
   "id": "pk-m8-exponential",
   "m": 8,
-  "titel": "Hausübung: Exponentialfunktionen, Wachstum und Zerfall",
+  "titel": "Übung: Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Passt zum Lernpfad „Exponentialfunktionen, Wachstum und Zerfall“, im Maturaformat.",
   "aufgaben": [
    "m8-fa-hue-exp-bakterien",
@@ -93,7 +93,7 @@
  {
   "id": "pk-m8-vektoren",
   "m": 8,
-  "titel": "Hausübung: Vektoren und Geraden",
+  "titel": "Übung: Vektoren und Geraden",
   "beschr": "Passt zum Lernpfad „Vektoren und Geraden“, im Maturaformat.",
   "aufgaben": [
    "m8-ag-hue-vek-zuord",
@@ -107,7 +107,7 @@
  {
   "id": "pk-m8-trigonometrie",
   "m": 8,
-  "titel": "Hausübung: Trigonometrie und Sinusfunktion",
+  "titel": "Übung: Trigonometrie und Sinusfunktion",
   "beschr": "Passt zum Lernpfad „Trigonometrie und Sinusfunktion“, im Maturaformat.",
   "aufgaben": [
    "m8-fa-hue-sin-ableitung",
@@ -121,7 +121,7 @@
  {
   "id": "pk-m8-ableitung",
   "m": 8,
-  "titel": "Hausübung: Änderungsraten und Ableitung",
+  "titel": "Übung: Änderungsraten und Ableitung",
   "beschr": "Passt zum Lernpfad „Änderungsraten und Ableitung“, im Maturaformat.",
   "aufgaben": [
    "m6-ae-2aus5",
@@ -135,7 +135,7 @@
  {
   "id": "pk-m8-kurvendiskussion",
   "m": 8,
-  "titel": "Hausübung: Kurvendiskussion",
+  "titel": "Übung: Kurvendiskussion",
   "beschr": "Passt zum Lernpfad „Kurvendiskussion“, im Maturaformat.",
   "aufgaben": [
    "m8-an-hue-wende",
@@ -149,7 +149,7 @@
  {
   "id": "pk-m8-integral",
   "m": 8,
-  "titel": "Hausübung: Integral",
+  "titel": "Übung: Integral",
   "beschr": "Passt zum Lernpfad „Integral“, im Maturaformat.",
   "aufgaben": [
    "m8-an-hue-int-berechnen",
@@ -162,7 +162,7 @@
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "titel": "Hausübung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
+  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“, im Maturaformat.",
   "aufgaben": [
    "m8-ws-hue-boxplot-luecke",
@@ -176,7 +176,7 @@
  {
   "id": "pk-m8-normalverteilung",
   "m": 8,
-  "titel": "Hausübung: Normalverteilung",
+  "titel": "Übung: Normalverteilung",
   "beschr": "Passt zum Lernpfad „Normalverteilung“, im Maturaformat.",
   "aufgaben": [
    "m8-ws-hue-nv-quantil",
