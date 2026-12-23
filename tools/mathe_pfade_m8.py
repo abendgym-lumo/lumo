@@ -815,6 +815,24 @@ tan α = [[Gegenkathete von α | Ankathete von α]] = [[1 | 12]], also α ≈ 4,
 > Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel: Die Gegenkathete von α ist die Ankathete von β, dem Winkel bei B.
 > Winkel aus dem Seitenverhältnis: mit sin⁻¹, cos⁻¹ oder tan⁻¹ am Taschenrechner (auf Grad stellen!).""")
 
+T('Steigung und Steigungswinkel', """Eine Gerade hat die Steigung k = 0,5. **Unter welchem Winkel φ steigt sie gegenüber der x-Achse an?**
+
+[[Klick]]
+
+[[Animation steigung]]
+
+Im Steigungsdreieck ist Δy die Gegenkathete von φ und Δx die Ankathete von φ. Also ist tan φ = [[Δy | Δx]] = k = 0,5 und φ = tan⁻¹(0,5) ≈ 26,6°.
+
+> **Steigung und Steigungswinkel:** k = tan φ und φ = tan⁻¹(k)
+> φ wird von der positiven x-Richtung aus gemessen. Bei k < 0 fällt die Gerade, φ ist dann negativ.
+> **Bei Funktionen** ist f′(x₀) die Steigung der Tangente an der Stelle x₀: tan φ = f′(x₀). So sieht man, wie steil der Graph dort ist.
+
+**Kurz nachgedacht:** Eine Straße steigt unter dem Winkel 5° an. Wie groß ist ihre Steigung in Prozent?
+
+[[Klick]]
+
+k = tan(5°) ≈ 0,087, also rund 8,7 % Steigung.""")
+
 g_ek = {'x': 'x', 'y': 'y', 'xmin': -2.26, 'xmax': 2.26, 'ymin': -1.2, 'ymax': 1.2, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
         'kurven': [{'f': 'sqrt(1-x^2)', 'von': -1, 'bis': 1, 'farbe': '#888', 'strich': ''}, {'f': '-sqrt(1-x^2)', 'von': -1, 'bis': 1, 'farbe': '#888', 'strich': ''},
                    {'p': [[0, 0], [0.866, 0.5]], 'farbe': '#1f4e9e', 'strich': ''}, {'p': [[0, 0], [-0.866, 0.5]], 'farbe': '#c0392b', 'strich': ''},
@@ -825,24 +843,38 @@ T('Der Einheitskreis', """Ein rechtwinkeliges Dreieck hat keinen Winkel von 150�
 
 [[Klick]]
 
-[[Grafik 1]]
+[[Animation einheitskreis]]
 
-Am **Einheitskreis** (Radius 1) gehört zu jedem Winkel ein Punkt P. Seine Koordinaten sind der Cosinus und der Sinus. Der Punkt zu 150° liegt genauso hoch wie der zu 30°.
+Am **Einheitskreis** (Radius 1) gehört zu jedem Winkel ein Punkt P. Seine Koordinaten sind der Cosinus und der Sinus. **Der Winkel beginnt immer an der positiven x-Achse** und dreht gegen den Uhrzeigersinn. Der Punkt zu 150° liegt genauso hoch wie der zu 30°.
+
+**Schieb an α.** In welchen Quadranten ist sin α negativ?
+
+[[Klick]]
+
+Im 3. und 4. Quadranten, also für 180° < α < 360°: Dort liegt P unter der x-Achse.
 
 > P = (cos α | sin α): **cos** ist die x-Koordinate, **sin** die y-Koordinate.
 > sin(180° − α) = sin α und cos(180° − α) = −cos α
 > Vorzeichen: im 1. Quadranten beide positiv, im 2. Quadranten cos negativ, im 3. beide negativ, im 4. sin negativ.
-> **Bogenmaß:** 180° = π, 90° = [[π | 2]], 360° = 2π""", [g_ek])
+> **Bogenmaß:** 180° = π, 90° = [[π | 2]], 360° = 2π""")
 
 g_sin = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 6.2832, 'ymin': -2.5, 'ymax': 2.5, 'xstep': 1, 'ystep': 1,
          'xticks': [0, 1.5708, 3.1416, 4.7124, 6.2832], 'xlab': ['0', 'π/2', 'π', '3π/2', '2π'],
          'kurven': [{'name': 'sin(x)', 'f': 'sin(x)', 'at': 60}, {'name': '2 · sin(x)', 'f': '2*sin(x)', 'at': 50}, {'name': 'sin(2x)', 'f': 'sin(2*x)', 'at': 130}],
          'unter': 'a = 2 macht den Graphen doppelt so hoch, b = 2 halbiert die Periode.'}
-T('Die Sinusfunktion', """[[Grafik 1]]
+T('Die Sinusfunktion', """[[Animation sinus]]
+
+**Schieb an a und an b.** Was ändert sich am Graphen, was bleibt gleich?
+
+[[Klick]]
+
+a streckt den Graphen in die Höhe (bei negativem a gespiegelt), die Periode bleibt gleich. b staucht ihn waagrecht: Im Intervall [0; 2π] liegen genau b Schwingungen. Größeres b, mehr Schwingungen, kürzere Periode, die Höhe bleibt gleich.
 
 > **f(x) = a · sin(b · x)**
-> a = **Amplitude**: größter Funktionswert, der Graph geht von −a bis a.
-> b bestimmt die **Periode**: p = [[2π | b]]. Größeres b, kürzere Periode, mehr Wellen.
+> a = **Amplitude** (für a > 0): größter Funktionswert, der Graph geht von −a bis a.
+> b = **Anzahl der Schwingungen im Intervall [0; 2π]**: sin(2 · x) schwingt dort zweimal, sin(0,5 · x) nur eine halbe Schwingung.
+> **Periode** p = [[2π | b]]: Größeres b, mehr Schwingungen, kürzere Periode.
+> **In der Physik** schreibt man eine Schwingung als y(t) = A · sin(ω · t): A ist die Amplitude, ω die **Kreisfrequenz** (statt b), T = [[2π | ω]] die **Periodendauer**.
 > cos(x) = sin(x + [[π | 2]]): Der Cosinus ist der verschobene Sinus.
 > Ableitungen: [sin(x)]′ = cos(x) und [cos(x)]′ = −sin(x)
 
@@ -850,12 +882,14 @@ T('Die Sinusfunktion', """[[Grafik 1]]
 
 [[Klick]]
 
-Amplitude 4, Periode [[2π | 0,5]] = 4π. Der Graph ist viermal so hoch und doppelt so lang wie sin(x).""", [g_sin])
+Amplitude 4, Periode [[2π | 0,5]] = 4π. Wegen b = 0,5 liegt in [0; 2π] nur eine halbe Schwingung. Der Graph ist viermal so hoch und doppelt so lang wie sin(x).""")
 
 A(KC, ['m8-ag-trig-rampe', 'm8-ag-trig-dreieck', 'm8-ag-ek-vorzeichen'], praes=False)
+A('Übung: Steigung und Steigungswinkel', ['m8-ag-steig-winkel', 'm8-ag-steig-param', 'm8-ag-steig-prozent', 'm8-an-steig-tangente'])
 T('Das Wichtigste auf einen Blick', """> sin α = [[GK | H]], cos α = [[AK | H]], tan α = [[GK | AK]] (GK = Gegenkathete von α, AK = Ankathete von α, H = Hypotenuse)
+> Steigung und Steigungswinkel: k = tan φ, bei Funktionen tan φ = f′(x₀)
 > Einheitskreis: P = (cos α | sin α), sin(180° − α) = sin α, cos(180° − α) = −cos α
-> a · sin(b · x): Amplitude a, Periode [[2π | b]]
+> a · sin(b · x): Amplitude a, b Schwingungen in [0; 2π], Periode [[2π | b]]; in der Physik y(t) = A · sin(ω · t) mit T = [[2π | ω]]
 > [sin(x)]′ = cos(x), [cos(x)]′ = −sin(x)
 
 **Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]].""")
@@ -864,8 +898,8 @@ A(TK, ['m8-ag-kontext-leiter'])
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
-     ['m8-fa-hue-sin-ableitung', 'm8-fa-hue-sin-periode', 'm8-ag-hue-trig-baum', 'm-trig-sin', 'm-trig-tan', 'm-wf-werte'], v=4,
-     neu='Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
+     ['m8-fa-hue-sin-ableitung', 'm8-fa-hue-sin-periode', 'm8-ag-hue-trig-baum', 'm-trig-sin', 'm-trig-tan', 'm-wf-werte'], v=5,
+     neu='Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
