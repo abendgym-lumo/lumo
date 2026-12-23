@@ -131,7 +131,7 @@
     cache: { cacheLocation: "localStorage" }
   });
   var SCOPES = ["User.Read"];                    // reicht für die Anmeldung, ohne Admin-Freigabe
-  var WV = "202612231829";   // Version gegen den Seiten-Cache
+  var WV = "202612231832";   // Version gegen den Seiten-Cache
   var SP_SCOPES = ["Sites.Selected"];            // nur die Lumo-Site; braucht Admin-Zustimmung + Site-Freigabe
   var konto = null, profil = null, profilFehler = false;
 

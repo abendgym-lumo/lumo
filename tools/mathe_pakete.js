@@ -140,7 +140,7 @@
   "aufgaben": [
    "m8-an-hue-wende",
    "m8-an-hue-fstrich-tab",
-   "m-d-graph",
+   "m-d-graph-achsen",
    "m6-d-tangente",
    "m6-w-gewinnmax",
    "m6-t2-rad"

@@ -1015,7 +1015,7 @@ A(TK, ['m8-an-kontext-rutsche'])
 A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph', 'm8-an-param-extrem'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
-     ['m8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm-d-graph', 'm6-d-tangente', 'm6-w-gewinnmax', 'm6-t2-rad'], v=4,
+     ['m8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm-d-graph-achsen', 'm6-d-tangente', 'm6-w-gewinnmax', 'm6-t2-rad'], v=4,
      neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Integral
