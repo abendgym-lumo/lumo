@@ -1336,6 +1336,7 @@ async function loadTeacher(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
   st.testIds=tp?.ids||[];
   st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));st.eigene=eg.map(x=>({...x,eigen:true}));st.pfade=pf.sort((a,b)=>(b.erstellt||0)-(a.erstellt||0));pfNrSync();
+  if(S.canTeach)try{if(!await dget('config/pksichtbar')){const zs=st.pakete.filter(x=>x.vorlage&&x.versteckt&&!x.frist);for(const x of zs){delete x.versteckt;await dset('pakete/'+x.id,x)}await dset('config/pksichtbar',{ts:Date.now(),n:zs.length})}}catch(e){}
   try{st.tests=S.canTeach?await dlist('tests'):[]}catch(e){st.tests=[]}lzOrdne();
   try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}
   await lumoKopie();
@@ -1620,8 +1621,8 @@ async function openStudent(name,klasse,test){
 const H={
   role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else{try{await loadTeacher()}catch(e){}}render()},
   ltab:v=>{st.ltab=v;st.delAsk=null;if(v==='test')syncTest();render()},
-  pkVorlage:async v=>{const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.push(o);lzOrdne();toast('Paket übernommen. Es ist noch ausgeblendet: Frist setzen und einblenden, wenn du es ausgibst.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
-  pkVorlageAlle:async()=>{const vs=pkVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.push(...neu);lzOrdne();toast(neu.length+' Pakete übernommen. Sie sind noch ausgeblendet.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlage:async v=>{const t=PK_VORLAGEN.find(x=>x.id===v);const k=defKl();if(!t||!k)return;const o=pkAusVorlage(t,k,Date.now());try{await dset('pakete/'+o.id,o);st.pakete.push(o);lzOrdne();toast('Paket übernommen. Eine Abgabefrist kannst du unter „Bearbeiten“ setzen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
+  pkVorlageAlle:async()=>{const vs=pkVorlagen();const k=defKl();if(!k||!vs.length)return;const now=Date.now();const neu=vs.map((t,i)=>pkAusVorlage(t,k,now+i));try{for(const o of neu)await dset('pakete/'+o.id,o);st.pakete.push(...neu);lzOrdne();toast(neu.length+' Pakete übernommen.')}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}render()},
   newP:()=>{st.editP={id:uid(),neu:true,titel:'',klasse:defKl(),frist:'',tol:2,versuche:3,aufgaben:[]};render()},
   editP:v=>{st.editP=JSON.parse(JSON.stringify(st.pakete.find(p=>p.id===v)));render()},
   cancelP:()=>{st.editP=null;render()},
@@ -5327,7 +5328,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   ]
  }
 ];
-/* Fertige Übungspakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind zuerst ausgeblendet und ohne Frist. */
+/* Fertige Übungspakete (z. B. Hausübungen zu den Matura-Lernpfaden). Übernommene Pakete sind gleich eingeblendet und ohne Frist. */
 const PK_VORLAGEN=[
  {
   "id": "pk-m8-zahlen",
@@ -5519,8 +5520,8 @@ const PK_VORLAGEN=[
  }
 ];
 const pkVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PK_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pakete.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
-const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts,versteckt:true});
-function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Übungspakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind zuerst ausgeblendet und haben keine Frist. Wenn du eines als Hausübung ausgibst: Frist unter „Bearbeiten“ setzen und „Einblenden“.</p></div>`}
+const pkAusVorlage=(t,k,ts)=>({id:uid(),vorlage:t.id,titel:t.titel,klasse:k,frist:'',tol:2,versuche:3,aufgaben:[...t.aufgaben],erstellt:ts});
+function pkVorlagenHTML(){const vs=pkVorlagen();if(!vs.length)return'';const k=klasseById(defKl());return`<div class="card" style="margin-bottom:16px"><div class="row"><h3 style="margin:0;flex:1">Fertige Übungspakete für ${esc(k.name)}</h3>${vs.length>1?'<button data-act="pkVorlageAlle">Alle übernehmen</button>':''}</div>${vs.map(v=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(v.titel)}</b><br><span class="small mut">${esc(v.beschr||'')} ${v.aufgaben.length} Aufgaben.</span></div><button class="pri" data-act="pkVorlage" data-v="${esc(v.id)}">Übernehmen</button></div>`).join('')}<p class="small mut" style="margin:0">Übernommene Pakete sind gleich für Studierende sichtbar und haben noch keine Abgabefrist. Die Frist setzt du unter „Bearbeiten“. Mit „Ausblenden“ verbirgst du ein Paket, bis du es ausgibst.</p></div>`}
 const pfVorlagen=()=>{const k=klasseById(defKl());return k&&(kSek(k)===2||st.oberst)?PF_VORLAGEN.filter(v=>+v.m===+k.modul&&!st.pfade.some(p=>p.vorlage===v.id&&p.klasse===k.id)):[]};
 const pfVorlagenNeu=()=>{const k=defKl();return st.pfade.filter(p=>p.klasse===k&&p.vorlage).map(p=>({p,t:PF_VORLAGEN.find(x=>x.id===p.vorlage)})).filter(x=>x.t&&(x.t.v||1)>(x.p.vorlageV||1))};
 function pfVorlagenUpdHTML(){const us=pfVorlagenNeu();return us.length?`<div class="card" style="margin-bottom:16px"><h3 style="margin-top:0">Neue Fassung verfügbar</h3>${us.map(({p,t})=>`<div class="row" style="margin:10px 0;align-items:flex-start"><div style="flex:1"><b>${esc(p.titel)}</b><br><span class="small mut">${esc(t.neu||'Die Vorlage wurde überarbeitet.')}</span></div><button class="pri" data-act="pfVorlageUpd" data-v="${esc(p.id)}">Aktualisieren</button></div>`).join('')}<p class="small mut" style="margin:0">Aktualisieren übernimmt Texte und Aufgaben der neuen Fassung. Eigene Änderungen an diesem Lernpfad (z. B. ein Video-Link) gehen dabei verloren. Der Lernstand bleibt erhalten.</p></div>`:''}
