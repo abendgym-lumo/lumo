@@ -4446,8 +4446,11 @@ ANIM.parameterwahl={unter:'Mit den Reglern änderst du die Parameter. Ein Punkt 
     const o=abFeld({W,L,R,T,B,xa:F.x[0],xb:F.x[1],ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id,ex:F.ex,ey:F.ey});let s=o.s;
     s+=abKurve(x=>F.f(x,p),o.X,o.Y,Math.max(F.x[0],F.von),F.x[1],id,'#1f4e9e',3.6);
     const alle=F.pkt.every(ok);
-    F.pkt.forEach((q,i)=>{const g=ok(q),px=o.X(q.x),py=o.Y(q.y),re=px>W-150;
-      s+=abPkt(px,py,g?'#1e8449':'#c0392b',8)+abT(px+(re?-12:12),py-12,'('+abZ(q.x,2)+' | '+abZ(q.y,2)+')',{a:re?'end':'start',c:g?'#1e8449':'#c0392b',s:14})});
+    /* Beschriftung der Punkte: die Lage, die den Graphen nicht überdeckt (gLabBest, Johannes 24.12., 10:21) */
+    const cc={X:o.X,Y:o.Y,x0:F.x[0],x1:F.x[1],y0:F.y[0],y1:F.y[1]},OB=[],TK=[];F.pkt.forEach(q=>{for(let k=0;k<12;k++)OB.push([o.X(q.x)+10*Math.cos(k*0.52),o.Y(q.y)+10*Math.sin(k*0.52)])});
+    F.pkt.forEach((q,i)=>{const g=ok(q),px=o.X(q.x),py=o.Y(q.y),re=px>W-150,lt='('+abZ(q.x,2)+' | '+abZ(q.y,2)+')',a1=re?'end':'start',a2=re?'start':'end',d=re?-12:12;
+      const c=gLabBest([x=>x<F.von?NaN:F.f(x,p)],cc,[[px+d,py-12,lt,a1],[px-d,py-12,lt,a2],[px+d,py+26,lt,a1],[px-d,py+26,lt,a2],[px,py-20,lt,'middle'],[px,py+32,lt,'middle']],OB,TK);
+      s+=abPkt(px,py,g?'#1e8449':'#c0392b',8)+abT(c[0],c[1],lt,{a:c[3],c:g?'#1e8449':'#c0392b',s:14})});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term(p))} mit ${F.pkt.length===1?'dem Punkt':'den Punkten'} ${F.pkt.map(q=>'('+abZ(q.x,2)+' | '+abZ(q.y,2)+')').join(', ')}.">${s}</svg>`;
     pf.textContent=F.term(p);
     pg.innerHTML=F.pkt.map(q=>{const v=F.f(q.x,p),g=ok(q);return`<p class="${g?'pw-ok':'pw-no'}">${esc((()=>{const e=q.ein(p),w=abZ(v,2),z=F.fn+'('+abZ(q.x,2)+') = '+(e===w?'':e+abGl(v,2));return g?z+w+' ✓':z+w+' ≠ '+abZ(q.y,2)})())}</p>`}).join('');
