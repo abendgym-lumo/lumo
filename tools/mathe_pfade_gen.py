@@ -929,6 +929,7 @@ Solche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen.
 2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)
 3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)
 4. Wo liegen Wendepunkte? (mit f″)
+5. Wann wird jedes weitere Stück billiger, wann teurer? (Kosten, mit K″)
 
 Das Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.""",[g_grippe])
 
@@ -1091,6 +1092,63 @@ Keine Extremstellen gibt es, wenn f′(x) = 0 keine Lösung hat: Der Graph von f
 > 4. Die y-Koordinaten mit f berechnen.
 > 5. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren.""")
 
+g_kosten_tan={'x':'x in Stück','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':600,'ystep':100,
+  'kurven':[{'name':'K','f':'0.01*x^3-0.6*x^2+15*x+100','von':0,'bis':50}],
+  'sekante':{'modus':'tangente','b':5,'von':0,'bis':40,'schritt':1,'dx':10,'var':'x','fn':'K','bn':'x','ex':'Stück','ey':'€','er':'€ pro Stück','was':'Grenzkosten',
+    'weiter':'Bei {p} T-Shirts pro Tag kostet ein weiteres T-Shirt ungefähr {m} € zusätzlich.'},
+  'unter':'Blau: die Kosten K(x) für x T-Shirts pro Tag. Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve.'}
+g_kosten={'x':'x in Stück','y':'K(x) in €','xmin':0,'xmax':50,'xstep':10,'ymin':0,'ymax':600,'ystep':100,
+  'kurven':[{'name':'degressiv','f':'0.01*x^3-0.6*x^2+15*x+100','von':0,'bis':20,'farbe':'#d35400','strich':''},{'name':'progressiv','f':'0.01*x^3-0.6*x^2+15*x+100','von':20,'bis':50,'farbe':'#1f6fb2','strich':''}],
+  'marken':[{'x':20,'y':240,'t':'Kostenkehre (20 | 240)','pos':'u'},{'x':0,'y':100,'t':'Fixkosten 100 €','pos':'r'}],
+  'unter':'Orange: degressiv, die Kosten steigen immer langsamer (Rechtskurve). Blau: progressiv, sie steigen immer schneller (Linkskurve). Dazwischen liegt die Kostenkehre.'}
+T('Kosten: degressiv oder progressiv?',"""Eine kleine Druckerei bedruckt T-Shirts. Die Kosten in Euro für x T-Shirts pro Tag sind K(x) = 0,01x³ − 0,6x² + 15x + 100 (0 ≤ x ≤ 50). Die 100 € sind **Fixkosten** wie Miete und Maschine: Sie fallen auch an, wenn kein einziges T-Shirt bedruckt wird.
+
+**Kostet jedes weitere T-Shirt gleich viel?**
+
+[[Grafik 1]]
+
+Zieh P entlang der Kurve. Die Steigung der Tangente ist K′(x). Sie heißt **Grenzkosten** und gibt ungefähr an, wie viel ein weiteres T-Shirt zusätzlich kostet.
+
+[[Klick]]
+
+| T-Shirts pro Tag x | 0 | 10 | 20 | 30 | 40 |
+| Grenzkosten K′(x) in € | 15 | 6 | 3 | 6 | 15 |
+
+Nein. Die Kosten steigen immer, aber bis 20 T-Shirts kostet jedes weitere weniger als das vorige: Die Maschine ist eingestellt, die Farbe ist angerührt. Danach kostet jedes weitere mehr: Es braucht Überstunden, und die Maschine muss öfter gereinigt werden.
+
+[[Grafik 2]]
+
+> **Kostenverlauf**
+> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, K″(x) < 0, der Graph ist rechtsgekrümmt.
+> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, K″(x) > 0, der Graph ist linksgekrümmt.
+> **Kostenkehre:** der Wendepunkt von K, also K″(x) = 0. Dort sind die Grenzkosten am kleinsten.
+
+**Wo liegt die Kostenkehre der Druckerei, und wie viel kostet dort ein weiteres T-Shirt?**
+
+[[Klick]]
+
+~ K′(x) = 0,03x² − 1,2x + 15
+~ K″(x) = 0,06x − 1,2
+
+Die Kostenkehre ist die Nullstelle von K″:
+
+~ 0,06x − 1,2 = 0 | + 1,2
+~ 0,06x = 1,2 | : 0,06
+~ x = 20
+
+K″ wechselt bei x = 20 das Vorzeichen. Jetzt noch die Kosten und die Grenzkosten an dieser Stelle:
+
+~ K(20) = 80 − 240 + 300 + 100 = 240
+~ K′(20) = 12 − 24 + 15 = 3
+
+Die Kostenkehre liegt bei (20 | 240): 20 T-Shirts kosten zusammen 240 €. Ein weiteres T-Shirt kostet dort nur ungefähr 3 €, so wenig wie bei keiner anderen Stückzahl.
+
+**Mit dem Auto:** Auf der Kostenstraße fährst du zuerst eine Rechtskurve (degressiv). In der Kostenkehre steht das Lenkrad kurz gerade, danach kommt eine Linkskurve (progressiv).
+
+Steigen die Kosten gleichmäßig, etwa bei K(x) = 5x + 100, kostet jedes weitere Stück gleich viel, nämlich 5 €. Dann ist K″(x) = 0, der Kostenverlauf ist **linear**: weder degressiv noch progressiv.""",[g_kosten_tan,g_kosten])
+
+A('Übung 3: Kosten',['m6-kd-kosten-deuten','m6-kd-kosten-kehre','m6-kd-kosten-graph'])
+
 T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
 | streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |
 | streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |
@@ -1099,6 +1157,8 @@ T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
 | linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |
 | rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |
 | Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |
+
+**Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten.
 
 **Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.
 
@@ -1402,8 +1462,8 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':2,'neu':'Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
-   'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), Kostenkehre im Selbsttest, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
+  {'id':'v-m6-kurvendiskussion','m':6,'v':3,'neu':'Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (T-Shirt-Druckerei: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+   'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen}]
 import pathlib
