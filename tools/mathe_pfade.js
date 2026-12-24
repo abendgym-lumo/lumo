@@ -258,7 +258,7 @@
   "v": 8,
   "neu": "Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
-  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
+  "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 80 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -726,6 +726,171 @@
      "m6-ar-st-2aus5",
      "m6-ar-st-wurf",
      "m6-ar-st-drohne"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m6-ableitung-anwenden",
+  "m": 6,
+  "v": 1,
+  "titel": "Mit der Ableitung arbeiten",
+  "beschr": "Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "[[Bild sonnenblume]]\n\nEine junge Sonnenblume wird jede Woche gemessen. In der 2. Woche wächst sie 20 cm, in der 3. Woche 26 cm.\n\n**Wie schnell wächst sie genau 2 Wochen nach dem Keimen? Mit 20 cm pro Woche, mit 26 cm pro Woche oder ganz anders?**\n\n[[Klick]]\n\nDie wöchentlichen Messungen sagen das nicht genau, denn die Sonnenblume wird ständig schneller. Die Antwort liefert die Ableitung. In diesem Lernpfad siehst du, was man mit der Ableitungsfunktion alles anfangen kann:\n1. Wie schnell ändert sich etwas genau jetzt? Das ist f′(a), mit Einheit und im Satz gedeutet.\n2. Wann ändert es sich genau so schnell? Das ist eine Stelle mit vorgegebener Steigung.\n3. Wie ginge es weiter, wenn es ab jetzt gleichmäßig weiterginge? Das ist die Tangente, eine lineare Näherung.\n\nDazu siehst du, was die Ableitung bei Kosten, Wasser, Straßen und Bakterien bedeutet. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie schnell wächst sie genau jetzt?",
+    "text": "Für die ersten 5 Wochen beschreibt diese Funktion die Höhe der Sonnenblume recht gut:\nh(t) = 9t² − t³ (h in cm, t in Wochen nach dem Keimen, 0 ≤ t ≤ 5)\n\n[[Grafik 1]]\n\n**Zieh P auf t = 2. Wie steil ist die Tangente dort?**\n\n[[Klick]]\n\nDas Steigungsdreieck zeigt 24 cm pro Woche. Mit der Ableitung geht es schneller, und zwar für jeden Zeitpunkt:\nh′(t) = 18t − 3t²\nh′(2) = 18 · 2 − 3 · 2² = 36 − 12 = 24\n\n**Was bedeutet h′(2) = 24 im Zusammenhang?**\n\n[[Klick]]\n\nGenau 2 Wochen nach dem Keimen wächst die Sonnenblume momentan mit 24 cm pro Woche. Das liegt zwischen den 20 cm der 2. Woche und den 26 cm der 3. Woche.\n\n> **f′(a) deuten:** f′(a) ist die momentane Änderungsrate von f an der Stelle a.\n> Die Einheit von f′ ist „Einheit von f pro Einheit von x“, hier cm pro Woche.\n> Ist f′(a) > 0, nimmt f an der Stelle a zu. Ist f′(a) < 0, nimmt f ab.\n\n**Achtung, zwei typische Fehler:** h′(2) = 24 heißt nicht, dass die Sonnenblume 24 cm hoch ist. Sie ist h(2) = 36 − 8 = 28 cm hoch. Es heißt auch nicht, dass sie in der 3. Woche genau 24 cm wächst. Sie wird ja schneller und wächst h(3) − h(2) = 54 − 28 = 26 cm.",
+    "graphs": [
+     {
+      "x": "t in Wochen",
+      "y": "h in cm",
+      "xmin": 0,
+      "xmax": 5,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 120,
+      "ystep": 20,
+      "kurven": [
+       {
+        "name": "h",
+        "f": "9*x^2-x^3"
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "b": 1,
+       "von": 0,
+       "bis": 5,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "h",
+       "bn": "t",
+       "ex": "Woche",
+       "ey": "cm",
+       "er": "cm pro Woche",
+       "was": "Wachstumsgeschwindigkeit",
+       "weiter": "Würde die Sonnenblume ab t = {p} gleichmäßig weiterwachsen, verliefe ihr Graph ab P entlang der Tangente: Sie wüchse {m} cm pro Woche."
+      },
+      "unter": "Blau: die Höhe h(t) = 9t² − t³. Lila: die Tangente im Punkt P. Grün: das Steigungsdreieck. Zieh P entlang der Kurve."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Graph der Ableitungsfunktion",
+    "text": "Zu jedem Zeitpunkt t gehört genau eine Wachstumsgeschwindigkeit h′(t). Die Ableitung ist also selbst eine Funktion, und sie hat einen Graphen.\n\n**Wie sieht der Graph der Wachstumsgeschwindigkeit aus?**\n\n[[Klick]]\n\n[[Animation ableitungsgraph]]\n\n**Probier es aus:** Zieh den Regler langsam von links nach rechts oder drück „Abspielen“. Die grüne Strecke ist so lang, wie die Tangente in 1 Woche steigt. Genau so hoch liegt der Punkt Q. Q zeichnet den Graphen von h′.\n\n**Wann wächst die Sonnenblume am schnellsten?**\n\n[[Klick]]\n\nAm höchsten Punkt des Graphen von h′: nach 3 Wochen, mit h′(3) = 54 − 27 = 27 cm pro Woche. Dort ist die Tangente an h am steilsten.\nDas kannst du auch ohne Bild begründen: h′(t) = 3t · (6 − t) ist eine nach unten offene Parabel mit den Nullstellen 0 und 6. Ihr Scheitel liegt genau in der Mitte, bei t = 3.\n\n> **Graph von f und Graph von f′:** Q(x | f′(x)) gehört zu P(x | f(x)): gleiche x-Koordinate, die y-Koordinate von Q ist die Steigung in P.\n> Die Tangente steigt: f′(x) > 0, Q liegt über der x-Achse.\n> Die Tangente fällt: f′(x) < 0, Q liegt unter der x-Achse.\n> Die Tangente ist waagrecht: f′(x) = 0, Q liegt auf der x-Achse.\n\n**Das geht bei jeder Funktion.** Wähl in der Animation x² − 4x. Für welche x liegt der Graph von f′ unter der x-Achse?\n\n[[Klick]]\n\nFür x < 2, denn dort fällt die Tangente: f′(x) = 2x − 4 < 0. Bei x = 2 ist die Tangente waagrecht. Und bei sin(x) entsteht als Graph von f′ der Graph von cos(x), wie im [[Lernpfad: Ableitungsregeln]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bedeutet f′ in anderen Zusammenhängen?",
+    "text": "[[Bild strasse]]\n\nDie Ableitung ist immer eine momentane Änderungsrate. Was das genau heißt, hängt vom Zusammenhang ab:\n\n| Funktion | f′ bedeutet | Einheit von f′ |\n| Weg s(t) in m, t in s | Geschwindigkeit v(t) = s′(t) | m/s |\n| Geschwindigkeit v(t) in m/s | Beschleunigung a(t) = v′(t) | m/s² |\n| Wassermenge V(t) in Litern, t in Minuten | Zufluss (bei V′ < 0: Abfluss) | Liter pro Minute |\n| Kosten K(x) in € für x Stück | Grenzkosten: etwa die Mehrkosten für ein weiteres Stück | € pro Stück |\n| Höhe h(x) einer Straße, x waagrecht, beides in m | Steigung der Straße, mal 100 in Prozent | m pro m |\n| Anzahl N(t) von Bakterien, t in Stunden | Zunahme pro Stunde in diesem Moment | Bakterien pro Stunde |\n\n**In einem Becken sind V(t) Liter Wasser, t in Minuten. Was bedeutet V′(10) = −8?**\n\n[[Klick]]\n\n10 Minuten nach Beobachtungsbeginn nimmt die Wassermenge momentan um 8 Liter pro Minute ab: Es fließt Wasser ab. Das Minus zeigt die Abnahme, die 8 die Stärke.\n\n**K(x) sind die Kosten in € für x Stück. Was bedeutet K′(100) = 7?**\n\n[[Klick]]\n\nBei 100 Stück steigen die Kosten momentan um 7 € pro Stück. Das 101. Stück kostet also ungefähr 7 € zusätzlich. Warum nur ungefähr, siehst du später bei der linearen Näherung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Ableitung berechnen und deuten",
+    "aufgaben": [
+     "m6-aa-deuten-sonne",
+     "m6-aa-kosten",
+     "m6-aa-param-bakterien"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wann wächst sie mit 24 cm pro Woche?",
+    "text": "Jetzt umgekehrt: Die Geschwindigkeit ist gegeben, gesucht ist der Zeitpunkt.\n\n**Wann wächst die Sonnenblume momentan mit 24 cm pro Woche?**\n\n[[Klick]]\n\n[[Animation steigungsuche]]\n\nUnten schneidet die grüne Gerade y = k den Graphen von h′. Genau darüber hat die Tangente an h die Steigung k. **Stell den Regler auf k = 24.**\n\n[[Klick]]\n\nEs gibt zwei Zeitpunkte: t = 2 und t = 4. Die beiden Tangenten sind parallel, beide steigen um 24 cm pro Woche. Vor t = 3 wird die Sonnenblume schneller, danach langsamer.\n\n**Rechnerisch:** Setze h′(t) = 24 und löse die quadratische Gleichung.\n\n~ 18t − 3t² = 24 | − 24\n~ −3t² + 18t − 24 = 0 | : (−3)\n~ t² − 6t + 8 = 0 | kleine Lösungsformel\n~ t = 3 ± √(9 − 8)\n~ t = 3 ± 1\n\nAlso t₁ = 2 und t₂ = 4. Beide liegen im Bereich 0 ≤ t ≤ 5 des Modells.\n\n**Das geht bei jeder Funktion: Wo hat der Graph von f(x) = x² − 4x die Steigung −2?**\n\n[[Klick]]\n\n~ f′(x) = 2x − 4\n~ 2x − 4 = −2 | + 4\n~ 2x = 2 | : 2\n~ x = 1\n\nDen Punkt bekommst du mit f, nicht mit f′: f(1) = 1 − 4 = −3, also P(1 | −3). Wähl in der Animation x² − 4x und prüfe es.\n\n> **Stelle mit vorgegebener Steigung k:**\n> 1. Ableitung f′(x) bestimmen.\n> 2. Gleichung f′(x) = k lösen. Es kann keine, eine oder mehrere Lösungen geben.\n> 3. Den Punkt mit f(x) berechnen. Im Kontext prüfen, ob die Lösung im erlaubten Bereich liegt.\n> Sonderfall k = 0: Dort ist die Tangente waagrecht.\n\n**Mit Technologie:** In GeoGebra h(t) = 9t^2 − t^3 eingeben, dann Löse(h'(t) = 24, t). Am TI-Nspire: solve(d(9t^2 − t^3, t) = 24, t). Beide liefern t = 2 und t = 4."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Stellen mit vorgegebener Steigung",
+    "aufgaben": [
+     "m6-aa-steigung-minus2",
+     "m6-aa-strasse",
+     "m6-aa-param-stelle"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was wäre, wenn sie gleichmäßig weiterwächst?",
+    "text": "Nach 2 Wochen ist die Sonnenblume 28 cm hoch und wächst momentan mit 24 cm pro Woche.\n\n**Wie hoch wäre sie nach 3 Wochen, wenn sie ab t = 2 gleichmäßig mit 24 cm pro Woche weiterwüchse?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDann käme sie in der 3. Woche 24 cm dazu: 28 + 24 = 52 cm. Ihr Graph verliefe ab P(2 | 28) entlang der Tangente. Die Tangente ist eine Gerade y = k · t + d, ihre Gleichung stellst du so auf:\n\n~ k = h′(2) = 24\n~ 28 = 24 · 2 + d | − 48\n~ d = −20\n\nTangente: y = 24t − 20. Probe für t = 3: y = 24 · 3 − 20 = 52 ✓\n\n> **Tangente an f an der Stelle a:** eine Gerade y = k · x + d mit\n> k = f′(a), der Steigung von f an der Stelle a,\n> d aus dem Punkt P(a | f(a)): f(a) = k · a + d.\n> Kurz geschrieben: y = f(a) + f′(a) · (x − a)\n\n**Achtung:** Die Tangente zeigt nicht, wie die Sonnenblume wirklich wächst. Sie zeigt, wie es wäre, wenn sie ab P gleichmäßig weiterwüchse. Ein Auto mit Tempomat macht genau das: Ab dem Einschalten fährt es gleich schnell weiter, sein Weg-Zeit-Graph verläuft dann wirklich entlang der Tangente.\n\n**Mit Technologie:** Tangente(2, h) in GeoGebra, tangentLine(9t^2 − t^3, t, 2) am TI-Nspire.",
+    "graphs": [
+     {
+      "x": "t in Wochen",
+      "y": "h in cm",
+      "xmin": 0,
+      "xmax": 5,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 120,
+      "ystep": 20,
+      "kurven": [
+       {
+        "name": "h",
+        "f": "9*x^2-x^3"
+       },
+       {
+        "f": "24*x-20",
+        "von": 0.83,
+        "farbe": "#7d3c98",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 28,
+        "t": "P(2 | 28)",
+        "pos": "ol"
+       },
+       {
+        "x": 3,
+        "y": 52,
+        "t": "(3 | 52)",
+        "pos": "ur"
+       },
+       {
+        "x": 4.2,
+        "y": 66,
+        "t": "Tangente",
+        "pos": "r",
+        "punkt": false
+       }
+      ],
+      "unter": "Blau: das Modell h(t) = 9t² − t³. Lila: die Tangente in P(2 | 28). So würde es weitergehen, wenn die Sonnenblume ab t = 2 gleichmäßig mit 24 cm pro Woche wüchse."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie gut ist die lineare Näherung?",
+    "text": "Laut Modell ist die Sonnenblume nach 3 Wochen h(3) = 81 − 27 = 54 cm hoch, die Tangente sagt 52 cm.\n\n**Ist die Tangente eine gute Schätzung? Und wovon hängt das ab?**\n\n[[Klick]]\n\n[[Animation linearisierung]]\n\nVergrößere den Schritt Δt und beobachte die rote Strecke. Schalte dann die Lupe ein.\n\n[[Klick]]\n\n| ab t = 2 | Tangente | Modell | Unterschied |\n| Δt = 0,5 | 40 cm | 40,625 cm | 0,625 cm |\n| Δt = 1 | 52 cm | 54 cm | 2 cm |\n| Δt = 2 | 76 cm | 80 cm | 4 cm |\n\nDie Tangente rechnet 28 + 24 · Δt, das Modell h(2 + Δt).\n\nJe kleiner der Schritt, desto besser die Schätzung. Die Lupe zeigt den Grund: Ganz nah bei P sieht jeder glatte Graph fast aus wie eine Gerade, nämlich wie die Tangente.\n\n> **Lineare Näherung:** In der Nähe der Stelle a gilt f(a + Δx) ≈ f(a) + f′(a) · Δx.\n> Die Änderung ist also ungefähr Δf ≈ f′(a) · Δx.\n> Je kleiner Δx, desto besser stimmt die Näherung.\n\n**Um wie viel wächst die Sonnenblume ungefähr in der halben Woche nach t = 2?**\n\n[[Klick]]\n\nΔh ≈ h′(2) · Δt = 24 · 0,5 = 12 cm. Genau sind es h(2,5) − h(2) = 40,625 − 28 = 12,625 cm.\nGenauso bei den Kosten: K′(100) = 7 heißt, das 101. Stück kostet ungefähr 7 € · 1 = 7 € mehr."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Tangente und lineare Näherung",
+    "aufgaben": [
+     "m6-aa-tangente-sonne1",
+     "m6-aa-bakterien",
+     "m6-aa-param-tangente"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "> | Frage | So geht es | Beispiel Sonnenblume |\n> | Wie schnell ändert sich f an der Stelle a? | f′(a) berechnen, Einheit: Einheit von f pro Einheit von x | h′(2) = 24 cm pro Woche |\n> | Wo hat f die Steigung k? | Gleichung f′(x) = k lösen, Lösungen im Kontext prüfen | h′(t) = 24 bei t = 2 und t = 4 |\n> | Wo ändert sich f am stärksten? | am höchsten Punkt des Graphen von f′ | h′(3) = 27 cm pro Woche |\n> | Wie ginge es gleichmäßig weiter? | Tangente y = k · x + d mit k = f′(a), sie geht durch den Punkt von f an der Stelle a | y = 24t − 20 |\n> | Wie groß ist die Änderung ungefähr? | Δf ≈ f′(a) · Δx, gut für kleine Δx | Δh ≈ 24 · 0,5 = 12 cm |\n\n**Typische Fehler bei der Matura:** f(a) und f′(a) verwechseln (Höhe statt Geschwindigkeit), die momentane mit der mittleren Änderungsrate verwechseln, beim Punkt in f′ statt in f einsetzen, die Einheit vergessen.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-aa-st-2aus5",
+     "m6-aa-st-graph",
+     "m6-aa-st-pegel"
     ]
    }
   ]
