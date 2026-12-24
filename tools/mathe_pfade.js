@@ -896,6 +896,242 @@
   ]
  },
  {
+  "id": "v-m6-graphisch-ableiten",
+  "m": 6,
+  "v": 1,
+  "titel": "Graphisch ableiten",
+  "beschr": "Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "[[Grafik 1]]\n\nDie Wander-App zeigt das Höhenprofil einer Wanderung. Eine Freundin meint: „Am Gipfel ist es am steilsten, dort ist man ja am höchsten.“\n\n**Stimmt das?**\n\n[[Klick]]\n\nNein. Am Gipfel geht es weder bergauf noch bergab: Die Tangente ist waagrecht, die Steigung ist h′(2) = 0. Die Höhe h(x) und die Steigung h′(x) sind zwei verschiedene Dinge.\n\nIn diesem Lernpfad liest du nur aus Graphen ab, ganz ohne Funktionsterm:\n1. Aus dem Graphen von f den Graphen von f′ skizzieren.\n2. Aus dem Graphen von f′ auf den Graphen von f schließen.\n3. Die Graphen von f und f′ einander zuordnen, wie bei der Matura.\n\nAm Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
+    "graphs": [
+     {
+      "x": "x in km",
+      "y": "h in m",
+      "xmin": 0,
+      "xmax": 8,
+      "xstep": 1,
+      "ymin": 750,
+      "ymax": 1000,
+      "ystep": 50,
+      "kurven": [
+       {
+        "name": "h",
+        "f": "5*x^3-60*x^2+180*x+800",
+        "farbe": "#6d4c41"
+       }
+      ],
+      "marken": [
+       {
+        "x": 2,
+        "y": 960,
+        "t": "Gipfel",
+        "pos": "o"
+       },
+       {
+        "x": 6,
+        "y": 800,
+        "t": "Tal",
+        "pos": "u"
+       }
+      ],
+      "unter": "Höhenprofil einer Wanderung: x ist der Weg in km, h(x) die Seehöhe in m. Die Hochachse beginnt bei 750 m."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bergauf, bergab: Was zeigt h′?",
+    "text": "Geh in Gedanken das Profil von vorhin entlang.\n\n**Wo ist die Steigung h′ positiv, wo negativ, wo null? Und wo geht es am steilsten bergab?**\n\n[[Klick]]\n\n[[Animation wanderung]]\n\nBis km 2 geht es bergauf: h′ > 0. Am Gipfel (km 2) und im Tal (km 6) ist die Tangente waagrecht: h′ = 0. Dazwischen geht es bergab: h′ < 0. Am steilsten bergab geht es bei km 4. Dort hat der Graph von h′ seinen Tiefpunkt: h′(4) = −60 m pro km, also 6 % Gefälle.\n\n> **Vom Graphen von f zum Graphen von f′**\n> f steigt: f′ > 0, der Graph von f′ liegt über der x-Achse.\n> f fällt: f′ < 0, der Graph von f′ liegt unter der x-Achse.\n> Waagrechte Tangente, zum Beispiel im Hoch- oder Tiefpunkt: f′ = 0, der Graph von f′ hat dort eine Nullstelle.\n> Wo f am steilsten steigt oder fällt, hat der Graph von f′ einen Hoch- oder Tiefpunkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Graphen von f′ skizzieren: vier Schritte",
+    "text": "Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:\n\n[[Grafik 1]]\n\n**Wie sieht der Graph von f′ aus?**\n\n[[Klick]]\n\n**1. Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.\n\n**2. Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.\n\n**3. Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.\n\n**4. Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).\n\n[[Grafik 2]]\n\n> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.\n> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).\n\nBei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu in der Kurvendiskussion.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -2.5,
+      "xmax": 2.5,
+      "xstep": 0.5,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3-3*x"
+       }
+      ],
+      "marken": [
+       {
+        "x": -1,
+        "y": 2,
+        "t": "H",
+        "pos": "o"
+       },
+       {
+        "x": 1,
+        "y": -2,
+        "t": "T",
+        "pos": "u"
+       }
+      ],
+      "unter": "Nur der Graph von f ist gegeben, kein Funktionsterm."
+     },
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2.5,
+      "xmax": 2.5,
+      "xstep": 0.5,
+      "ymin": -4,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3-3*x",
+        "farbe": "#9aa9c7"
+       },
+       {
+        "name": "t",
+        "f": "-3*x",
+        "farbe": "#7d3c98",
+        "strich": "6 5",
+        "von": -1.2,
+        "bis": 1.2
+       },
+       {
+        "name": "f′",
+        "f": "3*x^2-3",
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": -1,
+        "y": 0,
+        "t": "(−1 | 0)",
+        "pos": "ol"
+       },
+       {
+        "x": 1,
+        "y": 0,
+        "t": "(1 | 0)",
+        "pos": "or"
+       },
+       {
+        "x": 0,
+        "y": -3,
+        "t": "Tiefpunkt von f′",
+        "pos": "ur"
+       }
+      ],
+      "unter": "Hellblau: f. Lila: die Tangente t an der Stelle 0 mit der Steigung −3. Rot: der skizzierte Graph von f′."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Jetzt zeichnest du",
+    "text": "Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.\n\n[[Animation fskizze]]\n\nProbier auch f(x) = x³. **Wo liegt hier der Haken?**\n\n[[Klick]]\n\nBei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So eine Stelle heißt **Sattelpunkt** (auch Terrassenpunkt)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vom Graphen von f zum Graphen von f′",
+    "aufgaben": [
+     "m6-ga-ablesen",
+     "m6-ga-zuord-f",
+     "m6-ga-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Graphen von f′ zurück zu f",
+    "text": "Für eine zweite Wanderung zeigt die App nur den Graphen der Steigung h′:\n\n[[Grafik 1]]\n\n**Wo ist der höchste Punkt der Wanderung? Und wie hoch liegt er?**\n\n[[Klick]]\n\nBis km 1 ist h′ < 0: Es geht bergab. Bei km 1 wechselt h′ von − nach +: Dort ist das Tal. Dann geht es bergauf, bei km 5 wechselt h′ von + nach −: Dort ist der Gipfel. Am steilsten bergauf geht es bei km 3, im Hochpunkt von h′.\n\n**Wie hoch** der Gipfel liegt, verrät h′ nicht: Die Steigung sagt nur, wie es weitergeht, nicht, wo man startet. Zieh den Regler für die Höhe am Start:\n\n[[Animation fausfstrich]]\n\nBei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte Höhe, zum Beispiel am Start, legt das Profil fest.\n\n> **Vom Graphen von f′ zum Graphen von f**\n> f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.\n> Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).\n> Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).\n> Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).\n> Hoch- oder Tiefpunkt von f′: Wendestelle von f.\n> Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.\n\n**Typische Fehler bei der Matura:** den Hochpunkt von f′ für einen Hochpunkt von f halten, Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3), den Vorzeichenwechsel nicht prüfen.",
+    "graphs": [
+     {
+      "x": "x in km",
+      "y": "h′ in m pro km",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": -90,
+      "ymax": 90,
+      "ystep": 30,
+      "kurven": [
+       {
+        "name": "h′",
+        "f": "-15*(x-1)*(x-5)",
+        "farbe": "#c0392b"
+       }
+      ],
+      "unter": "Graph der Steigung h′ einer zweiten Wanderung. Das Höhenprofil selbst zeigt die App nicht."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Vom Graphen von f′ auf f schließen",
+    "aufgaben": [
+     "m6-ga-fstrich-2aus5",
+     "m6-ga-sattel",
+     "m6-ga-param-linear"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wer ist f, wer ist f′?",
+    "text": "Bei der Matura stehen manchmal beide Graphen in einem Bild, ohne zu sagen, welcher welcher ist.\n\n[[Grafik 1]]\n\n**Welcher Graph gehört zu f, welcher zu f′?**\n\n[[Klick]]\n\nPrüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.\n\nUmgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.\n\n**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1,
+      "xmax": 3.5,
+      "xstep": 0.5,
+      "ymin": -2,
+      "ymax": 3,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "A",
+        "f": "-x^2+2*x",
+        "farbe": "#1f4e9e"
+       },
+       {
+        "name": "B",
+        "f": "-x^3/3+x^2+1",
+        "farbe": "#7d3c98",
+        "strich": "7 5"
+       }
+      ],
+      "unter": "Einer der beiden Graphen ist f, der andere f′."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Graph von f | Graph von f′ |\n| steigt | liegt über der x-Achse (f′ > 0) |\n| fällt | liegt unter der x-Achse (f′ < 0) |\n| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |\n| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |\n| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |\n| Wendestelle | Hoch- oder Tiefpunkt |\n| Polynom vom Grad n | Polynom vom Grad n − 1 |\n| nach oben oder unten verschoben | bleibt gleich |\n\n**So gehst du vor:** zuerst die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).\n\n**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-ga-st-zuord",
+     "m6-ga-st-wer",
+     "m6-ga-st-freibad"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,

@@ -759,12 +759,162 @@ T('Das Wichtigste auf einen Blick',"""> | Frage | So geht es | Beispiel Sonnenbl
 A('Selbsttest',['m6-aa-st-2aus5','m6-aa-st-graph','m6-aa-st-pegel'])
 ableitung_anwenden=schritte
 
+# ================= Lernpfad 4: Graphisch ableiten (M6) =================
+# Johannes 24.12.2026, 09:10: Lernpfad mit graphischem Ableiten (AN 3.2), „da bieten sich natürlich wieder schöne Animationen an“.
+# Aufbau nach dem Vorbild „Ableitungsregeln“: roter Faden Wanderung, entdecken mit Animationen, Merkboxen, kurze Übungen, Selbsttest.
+schritte=[]
+g_profil={'x':'x in km','y':'h in m','xmin':0,'xmax':8,'xstep':1,'ymin':750,'ymax':1000,'ystep':50,
+  'kurven':[{'name':'h','f':'5*x^3-60*x^2+180*x+800','farbe':'#6d4c41'}],
+  'marken':[{'x':2,'y':960,'t':'Gipfel','pos':'o'},{'x':6,'y':800,'t':'Tal','pos':'u'}],
+  'unter':'Höhenprofil einer Wanderung: x ist der Weg in km, h(x) die Seehöhe in m. Die Hochachse beginnt bei 750 m.'}
+T('Worum geht es?',"""[[Grafik 1]]
+
+Die Wander-App zeigt das Höhenprofil einer Wanderung. Eine Freundin meint: „Am Gipfel ist es am steilsten, dort ist man ja am höchsten.“
+
+**Stimmt das?**
+
+[[Klick]]
+
+Nein. Am Gipfel geht es weder bergauf noch bergab: Die Tangente ist waagrecht, die Steigung ist h′(2) = 0. Die Höhe h(x) und die Steigung h′(x) sind zwei verschiedene Dinge.
+
+In diesem Lernpfad liest du nur aus Graphen ab, ganz ohne Funktionsterm:
+1. Aus dem Graphen von f den Graphen von f′ skizzieren.
+2. Aus dem Graphen von f′ auf den Graphen von f schließen.
+3. Die Graphen von f und f′ einander zuordnen, wie bei der Matura.
+
+Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.""",[g_profil])
+
+T('Bergauf, bergab: Was zeigt h′?',"""Geh in Gedanken das Profil von vorhin entlang.
+
+**Wo ist die Steigung h′ positiv, wo negativ, wo null? Und wo geht es am steilsten bergab?**
+
+[[Klick]]
+
+[[Animation wanderung]]
+
+Bis km 2 geht es bergauf: h′ > 0. Am Gipfel (km 2) und im Tal (km 6) ist die Tangente waagrecht: h′ = 0. Dazwischen geht es bergab: h′ < 0. Am steilsten bergab geht es bei km 4. Dort hat der Graph von h′ seinen Tiefpunkt: h′(4) = −60 m pro km, also 6 % Gefälle.
+
+> **Vom Graphen von f zum Graphen von f′**
+> f steigt: f′ > 0, der Graph von f′ liegt über der x-Achse.
+> f fällt: f′ < 0, der Graph von f′ liegt unter der x-Achse.
+> Waagrechte Tangente, zum Beispiel im Hoch- oder Tiefpunkt: f′ = 0, der Graph von f′ hat dort eine Nullstelle.
+> Wo f am steilsten steigt oder fällt, hat der Graph von f′ einen Hoch- oder Tiefpunkt.""")
+
+g_kub={'x':'x','y':'f(x)','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
+  'kurven':[{'name':'f','f':'x^3-3*x'}],'marken':[{'x':-1,'y':2,'t':'H','pos':'o'},{'x':1,'y':-2,'t':'T','pos':'u'}],
+  'unter':'Nur der Graph von f ist gegeben, kein Funktionsterm.'}
+g_kub2={'x':'x','y':'y','xmin':-2.5,'xmax':2.5,'xstep':0.5,'ymin':-4,'ymax':4,'ystep':1,
+  'kurven':[{'name':'f','f':'x^3-3*x','farbe':'#9aa9c7'},{'name':'t','f':'-3*x','farbe':'#7d3c98','strich':'6 5','von':-1.2,'bis':1.2},{'name':'f′','f':'3*x^2-3','farbe':'#c0392b','strich':''}],
+  'marken':[{'x':-1,'y':0,'t':'(−1 | 0)','pos':'ol'},{'x':1,'y':0,'t':'(1 | 0)','pos':'or'},{'x':0,'y':-3,'t':'Tiefpunkt von f′','pos':'ur'}],
+  'unter':'Hellblau: f. Lila: die Tangente t an der Stelle 0 mit der Steigung −3. Rot: der skizzierte Graph von f′.'}
+T('Den Graphen von f′ skizzieren: vier Schritte',"""Das geht bei jeder Funktion, auch ohne Funktionsterm. Gegeben ist nur der Graph von f:
+
+[[Grafik 1]]
+
+**Wie sieht der Graph von f′ aus?**
+
+[[Klick]]
+
+**1. Waagrechte Tangenten suchen:** im Hochpunkt bei x = −1 und im Tiefpunkt bei x = 1. Dort hat f′ Nullstellen.
+
+**2. Steigen und Fallen:** Links von −1 und rechts von 1 steigt f, dort ist f′ > 0. Dazwischen fällt f, dort ist f′ < 0.
+
+**3. Steilste Stelle:** Zwischen −1 und 1 fällt f bei x = 0 am steilsten. Dort hat f′ einen Tiefpunkt. Ein Steigungsdreieck an der Tangente liefert f′(0) = −3.
+
+**4. Verbinden:** eine nach oben offene Parabel durch (−1 | 0) und (1 | 0) mit dem Tiefpunkt (0 | −3).
+
+[[Grafik 2]]
+
+> **Grad um 1 kleiner:** Ist f eine Polynomfunktion vom Grad n, dann ist f′ eine Polynomfunktion vom Grad n − 1.
+> Grad 3 → Parabel, Parabel → Gerade, Gerade → waagrechte Gerade (die Steigung ist konstant).
+
+Bei x = 0 wechselt der Graph von f von einer Rechtskurve in eine Linkskurve. So eine Stelle heißt **Wendestelle**: Dort hat f′ einen Hoch- oder Tiefpunkt. Mehr dazu in der Kurvendiskussion.""",[g_kub,g_kub2])
+
+T('Jetzt zeichnest du',"""Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.
+
+[[Animation fskizze]]
+
+Probier auch f(x) = x³. **Wo liegt hier der Haken?**
+
+[[Klick]]
+
+Bei x = 0 ist die Tangente waagrecht: f′(0) = 0. Trotzdem steigt der Graph links und rechts von 0. Der Graph von f′(x) = 3x² berührt die x-Achse nur und bleibt sonst über ihr. Eine waagrechte Tangente bedeutet also nicht immer einen Hoch- oder Tiefpunkt. So eine Stelle heißt **Sattelpunkt** (auch Terrassenpunkt).""")
+
+A('Übung 1: Vom Graphen von f zum Graphen von f′',['m6-ga-ablesen','m6-ga-zuord-f','m6-ga-param'])
+
+g_hstrich={'x':'x in km','y':'h′ in m pro km','xmin':0,'xmax':6,'xstep':1,'ymin':-90,'ymax':90,'ystep':30,
+  'kurven':[{'name':'h′','f':'-15*(x-1)*(x-5)','farbe':'#c0392b'}],
+  'unter':'Graph der Steigung h′ einer zweiten Wanderung. Das Höhenprofil selbst zeigt die App nicht.'}
+T('Vom Graphen von f′ zurück zu f',"""Für eine zweite Wanderung zeigt die App nur den Graphen der Steigung h′:
+
+[[Grafik 1]]
+
+**Wo ist der höchste Punkt der Wanderung? Und wie hoch liegt er?**
+
+[[Klick]]
+
+Bis km 1 ist h′ < 0: Es geht bergab. Bei km 1 wechselt h′ von − nach +: Dort ist das Tal. Dann geht es bergauf, bei km 5 wechselt h′ von + nach −: Dort ist der Gipfel. Am steilsten bergauf geht es bei km 3, im Hochpunkt von h′.
+
+**Wie hoch** der Gipfel liegt, verrät h′ nicht: Die Steigung sagt nur, wie es weitergeht, nicht, wo man startet. Zieh den Regler für die Höhe am Start:
+
+[[Animation fausfstrich]]
+
+Bei jeder Starthöhe liegt der Gipfel 125 m über dem Start. Erst eine bekannte Höhe, zum Beispiel am Start, legt das Profil fest.
+
+> **Vom Graphen von f′ zum Graphen von f**
+> f′ > 0: f ist streng monoton steigend. f′ < 0: f ist streng monoton fallend.
+> Nullstelle von f′ mit Vorzeichenwechsel von + nach −: Hochpunkt (lokale Maximumstelle).
+> Nullstelle von f′ mit Vorzeichenwechsel von − nach +: Tiefpunkt (lokale Minimumstelle).
+> Nullstelle von f′ ohne Vorzeichenwechsel: waagrechte Tangente, aber kein Extremum (Sattelpunkt).
+> Hoch- oder Tiefpunkt von f′: Wendestelle von f.
+> Der Graph von f′ legt f nur bis auf eine Verschiebung nach oben oder unten fest.
+
+**Typische Fehler bei der Matura:** den Hochpunkt von f′ für einen Hochpunkt von f halten, Werte von f′ als Funktionswerte von f lesen (f′(0) = −3 heißt nicht f(0) = −3), den Vorzeichenwechsel nicht prüfen.""",[g_hstrich])
+
+A('Übung 2: Vom Graphen von f′ auf f schließen',['m6-ga-fstrich-2aus5','m6-ga-sattel','m6-ga-param-linear'])
+
+g_wer={'x':'x','y':'y','xmin':-1,'xmax':3.5,'xstep':0.5,'ymin':-2,'ymax':3,'ystep':1,
+  'kurven':[{'name':'A','f':'-x^2+2*x','farbe':'#1f4e9e'},{'name':'B','f':'-x^3/3+x^2+1','farbe':'#7d3c98','strich':'7 5'}],
+  'unter':'Einer der beiden Graphen ist f, der andere f′.'}
+T('Wer ist f, wer ist f′?',"""Bei der Matura stehen manchmal beide Graphen in einem Bild, ohne zu sagen, welcher welcher ist.
+
+[[Grafik 1]]
+
+**Welcher Graph gehört zu f, welcher zu f′?**
+
+[[Klick]]
+
+Prüfe die waagrechten Tangenten: B hat bei x = 0 einen Tiefpunkt und bei x = 2 einen Hochpunkt. Genau dort hat A Nullstellen. Zwischen 0 und 2 steigt B, dort liegt A über der x-Achse. Also ist A der Graph von f′ und B der Graph von f.
+
+Umgekehrt passt es nicht: A hat bei x = 1 einen Hochpunkt, B ist dort aber nicht null.
+
+**Mit Technologie kontrollieren:** In GeoGebra zeichnet nach der Eingabe f(x) = −x^3/3 + x^2 + 1 der Befehl Ableitung(f) den Graphen von f′ (englisch Derivative(f)). Am TI-Nspire gibst du im Graphs-Fenster f1(x) = −x^3/3 + x^2 + 1 ein und f2(x) mit der Vorlage für die Ableitung als d/dx(f1(x)).""",[g_wer])
+
+T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
+| steigt | liegt über der x-Achse (f′ > 0) |
+| fällt | liegt unter der x-Achse (f′ < 0) |
+| Hochpunkt | Nullstelle mit Vorzeichenwechsel von + nach − |
+| Tiefpunkt | Nullstelle mit Vorzeichenwechsel von − nach + |
+| Sattelpunkt | Nullstelle ohne Vorzeichenwechsel (berührt die x-Achse) |
+| Wendestelle | Hoch- oder Tiefpunkt |
+| Polynom vom Grad n | Polynom vom Grad n − 1 |
+| nach oben oder unten verschoben | bleibt gleich |
+
+**So gehst du vor:** zuerst die waagrechten Tangenten (Nullstellen von f′), dann Steigen und Fallen (Vorzeichen von f′), dann die steilsten Stellen (Extremstellen von f′).
+
+**Wie geht es weiter?** In der Kurvendiskussion berechnest du Hoch-, Tief- und Wendepunkte mit f′ und f″.""")
+
+A('Selbsttest',['m6-ga-st-zuord','m6-ga-st-wer','m6-ga-st-freibad'])
+graphisch_ableiten=schritte
+
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 80 Minuten.','schritte':ableitungsregeln},
   {'id':'v-m6-ableitung-anwenden','m':6,'v':1,
-   'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden}]
+   'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
+  {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
+   'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
