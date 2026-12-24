@@ -1037,6 +1037,22 @@ In der Rechtskurve ist f″(x) < 0, das Lenkrad ist nach rechts gedreht. In der 
 > f″ > 0 ist positiv, der Mund lacht ∪: Der Graph ist eine Linkskurve.
 > f″ < 0 ist negativ, der Mund ist traurig ∩: Der Graph ist eine Rechtskurve.
 
+**Hochpunkt oder Tiefpunkt: Wie erkennst du das mit f″, ohne den Graphen zu sehen?**
+
+[[Klick]]
+
+Mit f′(x) = 3x² − 3 = 0 liegen die Extremstellen bei x = −1 und x = 1. Setze sie in f″(x) = 6x ein:
+
+~ f″(−1) = 6 · (−1) = −6 < 0
+~ f″(1) = 6 · 1 = 6 > 0
+
+Bei x = −1 ist eine Rechtskurve, der Mund ist traurig ∩: Oben auf dem ∩ liegt der **Hochpunkt** H(−1 | 2). Bei x = 1 ist eine Linkskurve, der Mund lacht ∪: Unten im ∪ liegt der **Tiefpunkt** T(1 | −2).
+
+> **Hoch- oder Tiefpunkt? Die zweite Ableitung entscheidet**
+> f′(x₀) = 0 und f″(x₀) < 0: Hochpunkt (Rechtskurve ∩).
+> f′(x₀) = 0 und f″(x₀) > 0: Tiefpunkt (Linkskurve ∪).
+> f′(x₀) = 0 und f″(x₀) = 0: Das entscheidet nichts. Prüfe den Vorzeichenwechsel von f′ (bei x³ ist an der Stelle 0 ein Sattelpunkt, bei x⁴ ein Tiefpunkt).
+
 Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.""")
 
 g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
@@ -1095,7 +1111,7 @@ T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funk
 
 Keine Extremstellen gibt es, wenn f′(x) = 0 keine Lösung hat: Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Gibt es einen Hoch- und einen Tiefpunkt, liegt der Wendepunkt genau in der Mitte dazwischen. Der Graph einer Polynomfunktion 3. Grades ist punktsymmetrisch zu seinem Wendepunkt.
 
-**Die Art einer Extremstelle mit f″:** Ist f′(x₀) = 0 und f″(x₀) < 0, ist bei x₀ ein Hochpunkt (Rechtskurve). Ist f″(x₀) > 0, ist dort ein Tiefpunkt (Linkskurve). Bei der Grippewelle ist E″(10) = −60 < 0, also ein Hochpunkt. Mit dem Smiley-Trick: f″ < 0 ist der traurige Mund ∩, und oben auf dem ∩ liegt der Hochpunkt. Ist f″(x₀) = 0, hilft nur der Vorzeichenwechsel von f′.
+**Die Art einer Extremstelle** prüfst du mit f″ wie beim Auto: Bei der Grippewelle ist E″(10) = −60 < 0, eine Rechtskurve, also ein Hochpunkt.
 
 > **Kurvendiskussion in Schritten**
 > 1. f′ und f″ bestimmen.
@@ -1778,7 +1794,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':7,'neu':'Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':8,'neu':'Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
