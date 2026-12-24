@@ -1134,8 +1134,8 @@
  {
   "id": "v-m6-kurvendiskussion",
   "m": 6,
-  "v": 4,
-  "neu": "Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "v": 5,
+  "neu": "Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -1168,12 +1168,12 @@
    {
     "typ": "text",
     "titel": "Steigt oder fällt? Die Monotonie",
-    "text": "Die Zahl der Erkrankten wächst, solange ihre Änderungsrate E′(t) positiv ist.\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Klick]]\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).\n\n[[Klick]]\n\nE′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.\n\n> **Monotonie**\n> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.\n> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.\n> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).\n\n**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus."
+    "text": "Die Zahl der Erkrankten E(t) = −2t³ + 30t² wächst, solange ihre Änderungsrate E′(t) positiv ist.\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Klick]]\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).\n\n[[Klick]]\n\nE′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.\n\n**Probier es aus:** Drück in der Animation „E′ einblenden“. Wo der Graph von E′ die t-Achse schneidet, liegt eine waagrechte Tangente von E.\n\n> **Monotonie**\n> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.\n> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.\n> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).\n\n**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus."
    },
    {
     "typ": "text",
     "titel": "Hoch- und Tiefpunkte berechnen",
-    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0 | Produkt-Null-Satz\n~ t₁ = 0 oder t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 1000 + 30 · 100 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).\n\nUnd t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.\n\n**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.\n\n**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).\n\n**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.",
+    "text": "Bei der Grippewelle ist E(t) = −2t³ + 30t² die Zahl der Erkrankten am Tag t (0 ≤ t ≤ 15). **An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht. Mit E′(t) = −6t² + 60t heißt das E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0 | Produkt-Null-Satz\n~ t₁ = 0 oder t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 1000 + 30 · 100 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).\n\nUnd t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.\n\n**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.\n\n**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).\n\n**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -1224,7 +1224,7 @@
    {
     "typ": "text",
     "titel": "Linkskurve oder Rechtskurve? Die Krümmung",
-    "text": "Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Klick]]\n\n[[Animation kruemmung]]\n\nBis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.\n\nOb f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nE″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt.\n\n> **Krümmung**\n> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.\n> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.\n> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve."
+    "text": "Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Klick]]\n\n[[Animation kruemmung]]\n\nBis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.\n\nOb f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nE″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.\n\n> **Krümmung**\n> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.\n> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.\n> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve."
    },
    {
     "typ": "text",
@@ -1234,7 +1234,7 @@
    {
     "typ": "text",
     "titel": "Wendepunkte",
-    "text": "Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\nGesucht ist der Hochpunkt von E′, also eine Nullstelle von E″:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nE″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.\n\n~ E(5) = −250 + 750 = 500\n~ E′(5) = −150 + 300 = 150\n\n[[Grafik 1]]\n\nWendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum.\n\n**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.\n\n**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.\n\n**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.",
+    "text": "Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\nGesucht ist der Hochpunkt von E′, also eine Nullstelle von E″(t) = −12t + 60:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nE″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.\n\n~ E(5) = −250 + 750 = 500\n~ E′(5) = −150 + 300 = 150\n\n[[Grafik 1]]\n\nWendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n[[Grafik 2]]\n\n**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum: f steigt davor und danach. Links von 0 ist der Graph rechtsgekrümmt, rechts davon linksgekrümmt, und f″(0) = 0.\n\n**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.\n\n**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.\n\n**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -1270,6 +1270,41 @@
        }
       ],
       "unter": "Im Wendepunkt W steigt der Graph am steilsten: Die Wendetangente hat die Steigung E′(5) = 150."
+     },
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -2,
+      "xmax": 2,
+      "xstep": 0.5,
+      "ymin": -6,
+      "ymax": 6,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3",
+        "von": -1.82,
+        "bis": 1.82
+       },
+       {
+        "name": "Tangente",
+        "f": "0",
+        "von": -1.3,
+        "bis": 1.3,
+        "farbe": "#8e44ad",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 0,
+        "t": "S(0 | 0)",
+        "pos": "o"
+       }
+      ],
+      "unter": "Sattelpunkt von f(x) = x³: Die Tangente in S ist waagrecht, aber f steigt davor und danach."
      }
     ]
    },

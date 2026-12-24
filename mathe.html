@@ -3680,8 +3680,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-kurvendiskussion",
   "m": 6,
-  "v": 4,
-  "neu": "Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "v": 5,
+  "neu": "Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -3714,12 +3714,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Steigt oder fällt? Die Monotonie",
-    "text": "Die Zahl der Erkrankten wächst, solange ihre Änderungsrate E′(t) positiv ist.\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Klick]]\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).\n\n[[Klick]]\n\nE′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.\n\n> **Monotonie**\n> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.\n> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.\n> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).\n\n**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus."
+    "text": "Die Zahl der Erkrankten E(t) = −2t³ + 30t² wächst, solange ihre Änderungsrate E′(t) positiv ist.\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Klick]]\n\n[[Animation monotonie]]\n\nDrück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).\n\n[[Klick]]\n\nE′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.\n\n**Probier es aus:** Drück in der Animation „E′ einblenden“. Wo der Graph von E′ die t-Achse schneidet, liegt eine waagrechte Tangente von E.\n\n> **Monotonie**\n> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.\n> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.\n> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).\n\n**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus."
    },
    {
     "typ": "text",
     "titel": "Hoch- und Tiefpunkte berechnen",
-    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0 | Produkt-Null-Satz\n~ t₁ = 0 oder t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 1000 + 30 · 100 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).\n\nUnd t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.\n\n**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.\n\n**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).\n\n**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.",
+    "text": "Bei der Grippewelle ist E(t) = −2t³ + 30t² die Zahl der Erkrankten am Tag t (0 ≤ t ≤ 15). **An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht. Mit E′(t) = −6t² + 60t heißt das E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0 | Produkt-Null-Satz\n~ t₁ = 0 oder t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 1000 + 30 · 100 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).\n\nUnd t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.\n\n**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.\n\n**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).\n\n**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -3770,7 +3770,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Linkskurve oder Rechtskurve? Die Krümmung",
-    "text": "Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Klick]]\n\n[[Animation kruemmung]]\n\nBis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.\n\nOb f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nE″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt.\n\n> **Krümmung**\n> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.\n> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.\n> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve."
+    "text": "Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Klick]]\n\n[[Animation kruemmung]]\n\nBis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.\n\nOb f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nE″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.\n\n> **Krümmung**\n> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.\n> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.\n> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve."
    },
    {
     "typ": "text",
@@ -3780,7 +3780,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wendepunkte",
-    "text": "Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\nGesucht ist der Hochpunkt von E′, also eine Nullstelle von E″:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nE″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.\n\n~ E(5) = −250 + 750 = 500\n~ E′(5) = −150 + 300 = 150\n\n[[Grafik 1]]\n\nWendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum.\n\n**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.\n\n**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.\n\n**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.",
+    "text": "Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\nGesucht ist der Hochpunkt von E′, also eine Nullstelle von E″(t) = −12t + 60:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nE″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.\n\n~ E(5) = −250 + 750 = 500\n~ E′(5) = −150 + 300 = 150\n\n[[Grafik 1]]\n\nWendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n[[Grafik 2]]\n\n**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum: f steigt davor und danach. Links von 0 ist der Graph rechtsgekrümmt, rechts davon linksgekrümmt, und f″(0) = 0.\n\n**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.\n\n**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.\n\n**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -3816,6 +3816,41 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
        }
       ],
       "unter": "Im Wendepunkt W steigt der Graph am steilsten: Die Wendetangente hat die Steigung E′(5) = 150."
+     },
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -2,
+      "xmax": 2,
+      "xstep": 0.5,
+      "ymin": -6,
+      "ymax": 6,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "x^3",
+        "von": -1.82,
+        "bis": 1.82
+       },
+       {
+        "name": "Tangente",
+        "f": "0",
+        "von": -1.3,
+        "bis": 1.3,
+        "farbe": "#8e44ad",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 0,
+        "t": "S(0 | 0)",
+        "pos": "o"
+       }
+      ],
+      "unter": "Sattelpunkt von f(x) = x³: Die Tangente in S ist waagrecht, aber f steigt davor und danach."
      }
     ]
    },
@@ -8576,9 +8611,9 @@ function bilderSVG(bl,vals){const n=bl.length,c=n>4?3:2,r=Math.ceil(n/c),cw=340,
    kruemmung: Ein Auto fährt auf einer Straße entlang des Graphen (von oben gesehen), Lenkrad und Smiley-Trick oben; unten f′ mit Marke: f′ steigt = Linkskurve.
    kurvendiskussion: Regler a, b, c, d für f(x) = a·x³ + b·x² + c·x + d, darunter f′ und f″, Hoch-, Tief- und Wendepunkte live. */
 const KRF={
- grippe:{knopf:'Grippewelle',f:t=>-2*t*t*t+30*t*t,d:t=>-6*t*t+60*t,dd:t=>-12*t+60,x:[0,15,1],y:[0,1100,200],dy:[-400,200,100],fn:'E',v:'t',ex:'t in Tagen',ey:'E(t) Erkrankte',edy:'E′(t) pro Tag',term:'E(t) = −2t³ + 30t²',w:[5]},
- kub:{knopf:'x³ − 3x',f:x=>x*x*x-3*x,d:x=>3*x*x-3,dd:x=>6*x,x:[-2.3,2.3,0.5],y:[-4,4,1],dy:[-4,12,2],fn:'f',v:'x',term:'f(x) = x³ − 3x',w:[0]},
- vier:{knopf:'x⁴ − 4x³',f:x=>x**4-4*x**3,d:x=>4*x**3-12*x*x,dd:x=>12*x*x-24*x,x:[-1.2,4.2,0.5],y:[-30,15,5],dy:[-20,20,5],fn:'f',v:'x',term:'f(x) = x⁴ − 4x³',w:[0,2]}
+ grippe:{knopf:'Grippewelle',f:t=>-2*t*t*t+30*t*t,d:t=>-6*t*t+60*t,dd:t=>-12*t+60,x:[0,15,1],y:[0,1100,200],dy:[-400,200,100],ddy:[-120,60,30],fn:'E',v:'t',ex:'t in Tagen',ey:'E(t) Erkrankte',edy:'E′(t) pro Tag',eddy:'E″(t)',term:'E(t) = −2t³ + 30t²',w:[5]},
+ kub:{knopf:'x³ − 3x',f:x=>x*x*x-3*x,d:x=>3*x*x-3,dd:x=>6*x,x:[-2.3,2.3,0.5],y:[-4,4,1],dy:[-4,12,2],ddy:[-15,15,5],fn:'f',v:'x',term:'f(x) = x³ − 3x',w:[0]},
+ vier:{knopf:'x⁴ − 4x³',f:x=>x**4-4*x**3,d:x=>4*x**3-12*x*x,dd:x=>12*x*x-24*x,x:[-1.2,4.2,0.5],y:[-30,15,5],dy:[-20,20,5],ddy:[-20,120,20],fn:'f',v:'x',term:'f(x) = x⁴ − 4x³',w:[0,2]}
 };
 function krAuto(x,y,ang,lenk,k){/* Auto von oben: Fahrtrichtung ang, Vorderräder um den Lenkwinkel gedreht (SVG: positiv = im Uhrzeigersinn = rechts) */
   k=k||1;const g=180/Math.PI,rad=(u,v,l)=>`<g transform="translate(${u} ${v}) rotate(${f1(l*g)})"><rect x="-4.6" y="-2.3" width="9.2" height="4.6" rx="1.6" fill="#1b1b1b"/></g>`;
@@ -8609,10 +8644,11 @@ ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph
     const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(F.x[1],x0+(F.x[1]-F.x[0])/9*dt);S.set(v);if(v>=F.x[1]){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
   bSp.setAttribute('aria-pressed','false');bSp.classList.add('pri');
   const S=animSlider(d2,'Stelle',F.x[0],F.x[1],0.1,x0,v=>F.v+' = '+abZ(v,1),v=>{x0=v;mal()});
+  let zeigD=false;const bD=animBtn(d2,'',()=>{zeigD=!zeigD;bDt();mal()});const bDt=()=>{bD.textContent=F.fn+'″ '+(zeigD?'ausblenden':'einblenden');bD.setAttribute('aria-pressed',String(zeigD))};bDt();
   {const tip=document.createElement('span');tip.className='small mut';tip.textContent='oder das Auto ziehen';d2.appendChild(tip)}
   abZiehen(gd,560,62,24,()=>[F.x[0],F.x[1]],v=>S.set(v),()=>{if(spiel)halt()});
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Losfahren';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
-  const d3=animCtl(box);abPresets(d3,Object.entries(KRF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=KRF[k];S.i.min=F.x[0];S.i.max=F.x[1];S.set(k==='grippe'?1:F.x[0]+0.2)});
+  const d3=animCtl(box);abPresets(d3,Object.entries(KRF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=KRF[k];bDt();S.i.min=F.x[0];S.i.max=F.x[1];S.set(k==='grippe'?1:F.x[0]+0.2)});
   const LI='#1f6fb2',RE='#d35400';
   /* gestrichelte Verbindung zwischen oben und unten, mit Lücke bei den Zahlen der x-Achse (Beschriftung nicht stören) */
   const krStrich=(x,ya,yb,c)=>{const a=Math.min(ya,yb),b=Math.max(ya,yb),g1=318+3,g2=318+23,l=(u,v)=>v-u>1?`<line x1="${f1(x)}" y1="${f1(u)}" x2="${f1(x)}" y2="${f1(v)}" stroke="${c}" stroke-width="1.4" stroke-dasharray="4 4"/>`:'';return l(a,Math.min(b,g1))+l(Math.max(a,g2),b)};
@@ -8638,9 +8674,16 @@ ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph
     /* unten: Punkt auf f′ und kurze Tangente an f′ (zeigt, ob f′ steigt oder fällt) */
     const qy=Y2(m);s+=krStrich(px,py,qy,'#999');
     const dx=(F.x[1]-F.x[0])*0.08;s+=`<line x1="${f1(X(x0-dx))}" y1="${f1(Y2(m-k*dx))}" x2="${f1(X(x0+dx))}" y2="${f1(Y2(m+k*dx))}" stroke="#222" stroke-width="2.4" clip-path="url(#${id}u)"/>`+abPkt(px,qy,li?LI:re?RE:'#7d3c98',6);
-    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)}, ein Auto fährt darauf an der Stelle ${v} = ${abZ(x0,1)}, ${li?'Linkskurve':re?'Rechtskurve':'Wendepunkt'}. Darunter der Graph von ${fn}′.">${s}</svg>`;
+    /* patch95: Graph von f″ ganz unten; blau über, orange unter der Achse; Nullstelle bei der Wendestelle */
+    if(zeigD){const T3=B2+66,B3=T3+150,o3=abFeld({W,L,R,T:T3,B:B3,xa:F.x[0],xb:F.x[1],ya:F.ddy[0],yb:F.ddy[1],xs:F.x[2],ys:F.ddy[2],id:id+'d',ey:F.eddy||'f″(x)',ex:F.ex||'x'}),Y3=o3.Y;s+=o3.s;
+      s+=abT(W-R,T3-12,'Krümmung '+fn+'″',{a:'end',c:'#222',s:15});
+      for(let i=0;i<gr.length-1;i++){const a=gr[i],b=gr[i+1],l2=F.dd((a+b)/2)>0;s+=abKurve(F.dd,X,Y3,a,b,id+'d',l2?LI:RE,3.4)}
+      const st2=(x,ya,yb,c)=>{const a=Math.min(ya,yb),b=Math.max(ya,yb),g1=B2+3,g2=B2+23,l=(u,w)=>w-u>1?`<line x1="${f1(x)}" y1="${f1(u)}" x2="${f1(x)}" y2="${f1(w)}" stroke="${c}" stroke-width="1.4" stroke-dasharray="4 4"/>`:'';return l(a,Math.min(b,g1))+l(Math.max(a,g2),b)};
+      F.w.forEach(w=>{if(w<=F.x[0]||w>=F.x[1])return;s+=st2(X(w),Y2(F.d(w)),Y3(0),'#7d3c98')+abPkt(X(w),Y3(0),'#7d3c98',5.5)});
+      s+=st2(px,qy,Y3(k),'#999')+abPkt(px,Y3(k),li?LI:re?RE:'#7d3c98',6)}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${zeigD?H+250:H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)}, ein Auto fährt darauf an der Stelle ${v} = ${abZ(x0,1)}, ${li?'Linkskurve':re?'Rechtskurve':'Wendepunkt'}. Darunter der Graph von ${fn}′${zeigD?' und der Graph von '+fn+'″':''}.">${s}</svg>`;
     pf.textContent=fn+'′('+abZ(x0,1)+')'+abGl(m,1)+abZ(m,1)+',   '+fn+'″('+abZ(x0,1)+')'+abGl(k,1)+abZ(k,1);
-    let t,c;if(!li&&!re){t='Wendepunkt: Hier wechselt die Krümmung, das Lenkrad steht kurz gerade. '+fn+'″ = 0, und '+fn+'′ hat hier einen Hoch- oder Tiefpunkt.';c='eins'}
+    let t,c;if(!li&&!re){t='Wendepunkt: Hier wechselt die Krümmung, das Lenkrad steht kurz gerade. '+fn+'″ = 0, und '+fn+'′ hat hier einen Hoch- oder Tiefpunkt.'+(zeigD?' Der Graph von '+fn+'″ schneidet hier die '+F.v+'-Achse.':'');c='eins'}
     else if(li){t='Linkskurve: '+fn+'″ > 0, die Steigung '+fn+'′ nimmt zu.'+(F===KRF.grippe?' Die Zahl der Erkrankten wächst immer schneller.':'');c='ok'}
     else{t='Rechtskurve: '+fn+'″ < 0, die Steigung '+fn+'′ nimmt ab.'+(F===KRF.grippe?(x0<10?' Die Zahl der Erkrankten wächst noch, aber immer langsamer.':' Die Zahl der Erkrankten nimmt ab, immer schneller.'):'');c='kein'}
     pd.className='par-d '+c;pd.textContent=t}
@@ -8706,9 +8749,9 @@ function abZiehen(gd,W,L,R,rng,set,start){gd.style.touchAction='pan-y';gd.style.
 
 /* patch92: Monotonie mit mitlaufendem Tangentenstück (Johannes 24.12., 10:23: „Tangentenstückerl mitlaufen lassen? Bringt das didaktisch was?“).
    Das Tangentenstück ist grün, solange f′ > 0, rot bei f′ < 0 und waagrecht (violett) bei f′ = 0. Darunter entsteht die Vorzeichenleiste von f′. */
-const MOF={grippe:{knopf:'Grippewelle',f:t=>-2*t**3+30*t**2,d:t=>-6*t*t+60*t,x:[0,15,1],y:[0,1100,100],v:'t',fn:'E',ex:'t in Tagen',ey:'E(t) Erkrankte',n:[10],term:'E(t) = −2t³ + 30t²'},
-  x3:{knopf:'x³ − 3x',f:x=>x**3-3*x,d:x=>3*x*x-3,x:[-2.5,2.5,0.5],y:[-6,6,2],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[-1,1],term:'f(x) = x³ − 3x'},
-  sattel:{knopf:'x³',f:x=>x**3,d:x=>3*x*x,x:[-2,2,0.5],y:[-8,8,2],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[0],term:'f(x) = x³'}};
+const MOF={grippe:{knopf:'Grippewelle',f:t=>-2*t**3+30*t**2,d:t=>-6*t*t+60*t,x:[0,15,1],y:[0,1100,100],dy:[-450,150,150],edy:'E′(t) pro Tag',v:'t',fn:'E',ex:'t in Tagen',ey:'E(t) Erkrankte',n:[10],term:'E(t) = −2t³ + 30t²'},
+  x3:{knopf:'x³ − 3x',f:x=>x**3-3*x,d:x=>3*x*x-3,x:[-2.5,2.5,0.5],y:[-6,6,2],dy:[-4,16,4],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[-1,1],term:'f(x) = x³ − 3x'},
+  sattel:{knopf:'x³',f:x=>x**3,d:x=>3*x*x,x:[-2,2,0.5],y:[-8,8,2],dy:[-2,12,2],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[0],term:'f(x) = x³'}};
 ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang. Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt. Violett: waagrechte Tangente. Darunter entsteht die Vorzeichenleiste der Ableitung.',init(box){
   box.classList.add('par');const id='ab'+(++AB_N);let F=MOF.grippe,x0=F.x[0],bis=F.x[0],spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
@@ -8719,10 +8762,11 @@ ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang.
       S.set(v);if(v>=F.x[1]){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
   bSp.classList.add('pri');bSp.setAttribute('aria-pressed','false');
   const S=animSlider(dc,'Stelle',F.x[0],F.x[1],0.1,x0,v=>F.v+' = '+abZ(v,1),v=>{x0=v;bis=Math.max(bis,v);mal()});
+  let zeigD=false;const bD=animBtn(dc,'',()=>{zeigD=!zeigD;bDt();mal()});const bDt=()=>{bD.textContent=F.fn+'′ '+(zeigD?'ausblenden':'einblenden');bD.setAttribute('aria-pressed',String(zeigD))};bDt();
   const tip=document.createElement('span');tip.className='small mut';tip.textContent='oder den Punkt am Graphen ziehen';dc.appendChild(tip);
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
-  const d3=animCtl(box);abPresets(d3,Object.entries(MOF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=MOF[k];S.i.min=F.x[0];S.i.max=F.x[1];bis=F.x[0];S.set(F.x[0])});
+  const d3=animCtl(box);abPresets(d3,Object.entries(MOF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=MOF[k];bDt();S.i.min=F.x[0];S.i.max=F.x[1];bis=F.x[0];S.set(F.x[0])});
   const W=560,L=62,R=24,T=40,B=300,SY=346,SH=28,Hh=400,GR='#1e8449',RO='#c0392b',VI='#7d3c98';
   abZiehen(gd,W,L,R,()=>[F.x[0],F.x[1]],v=>S.set(v),()=>{if(spiel)halt()});
   function mal(){const fn=F.fn,v=F.v,y=F.f(x0),m=F.d(x0),xa=F.x[0],xb=F.x[1];
@@ -8748,11 +8792,18 @@ ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang.
     s+=`<line x1="${f1(px-ux/nn*hl)}" y1="${f1(py-uy/nn*hl)}" x2="${f1(px+ux/nn*hl)}" y2="${f1(py+uy/nn*hl)}" stroke="${col}" stroke-width="5" stroke-linecap="round" clip-path="url(#${id}o)"/>`;
     s+=`<circle cx="${f1(px)}" cy="${f1(py)}" r="15" fill="${col}" fill-opacity=".18"/>`+abPkt(px,py,col,7);
     s+=`<line x1="${f1(px)}" y1="${f1(py)}" x2="${f1(px)}" y2="${B}" stroke="#888" stroke-width="1.2" stroke-dasharray="3 4"/><path d="M${f1(px-7)} ${SY-9}L${f1(px+7)} ${SY-9}L${f1(px)} ${SY-1}Z" fill="${col}"/>`;
-    gd.innerHTML=`<svg viewBox="0 0 ${W} ${Hh}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)} mit einem Tangentenstück an der Stelle ${v} = ${abZ(x0,1)}, Steigung ${abZ(m,1)}. Darunter die Vorzeichenleiste von ${fn}′.">${s}</svg>`;
+    /* patch95: Graph von f′ unter der Vorzeichenleiste; der schon durchlaufene Teil grün/rot wie oben */
+    if(zeigD){const T2=SY+SH+52,B2=T2+150,o2=abFeld({W,L,R,T:T2,B:B2,xa,xb,ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||fn+'′('+v+')',ex:F.ex}),Y2=o2.Y;s+=o2.s;
+      s+=abT(W-R,T2-12,'Graph der Ableitung '+fn+'′',{a:'end',s:15});
+      s+=abKurve(F.d,X,Y2,xa,xb,id+'u','#a9b2b9',3);
+      for(let i=0;i<gr.length-1;i++){const a=gr[i],b=gr[i+1];if(b-a<1e-9)continue;s+=abKurve(F.d,X,Y2,a,b,id+'u',F.d((a+b)/2)>0?GR:RO,4)}
+      F.n.forEach(z=>{if(z>bis+1e-9||z<xa||z>xb)return;s+=`<line x1="${f1(X(z))}" y1="${SY+SH}" x2="${f1(X(z))}" y2="${f1(Y2(0))}" stroke="${VI}" stroke-width="1.4" stroke-dasharray="4 4"/>`+abPkt(X(z),Y2(0),VI,5.5)});
+      s+=`<line x1="${f1(px)}" y1="${SY+SH}" x2="${f1(px)}" y2="${f1(Y2(m))}" stroke="#888" stroke-width="1.2" stroke-dasharray="3 4"/>`+abPkt(px,Y2(m),col,6)}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${zeigD?Hh+232:Hh}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)} mit einem Tangentenstück an der Stelle ${v} = ${abZ(x0,1)}, Steigung ${abZ(m,1)}. Darunter die Vorzeichenleiste von ${fn}′${zeigD?' und der Graph von '+fn+'′':''}.">${s}</svg>`;
     pf.textContent=fn+'′('+abZ(x0,1)+')'+abGl(m,1)+abZ(m,1)+(nul?'':m>0?' > 0':' < 0');
     const inn=F.n.find(z=>Math.abs(z-x0)<1e-6);let t,c;
     if(inn!=null){const zl=F.d(inn-1e-3)>0,zr=F.d(inn+1e-3)>0;c='eins';
-      t=zl&&!zr?'Waagrechte Tangente, und '+fn+'′ wechselt von + nach −: Hochpunkt.'+(F===MOF.grippe?' Am Tag 10 sind die meisten Personen krank.':''):!zl&&zr?'Waagrechte Tangente, und '+fn+'′ wechselt von − nach +: Tiefpunkt.':'Waagrechte Tangente, aber '+fn+'′ wechselt das Vorzeichen nicht: kein Extremum, sondern ein Sattelpunkt. '+fn+' steigt davor und danach.'}
+      t=(zl&&!zr?'Waagrechte Tangente, und '+fn+'′ wechselt von + nach −: Hochpunkt.'+(F===MOF.grippe?' Am Tag 10 sind die meisten Personen krank.':''):!zl&&zr?'Waagrechte Tangente, und '+fn+'′ wechselt von − nach +: Tiefpunkt.':'Waagrechte Tangente, aber '+fn+'′ wechselt das Vorzeichen nicht: kein Extremum, sondern ein Sattelpunkt. '+fn+' steigt davor und danach.')+(zeigD?(zl!==zr?' Der Graph von '+fn+'′ schneidet hier die '+F.v+'-Achse.':' Der Graph von '+fn+'′ berührt hier die '+F.v+'-Achse.'):'')}
     else if(nul){c='eins';t='Waagrechte Tangente am Rand: '+fn+'′('+abZ(x0,1)+') = 0. Drück ▶ Abspielen.'}
     else if(m>0){c='ok';t='Die Tangente steigt: '+fn+'′ > 0, also steigt '+fn+'.'+(F===MOF.grippe?' Die Zahl der Erkrankten wächst.':'')}
     else{c='kein';t='Die Tangente fällt: '+fn+'′ < 0, also fällt '+fn+'.'+(F===MOF.grippe?' Die Zahl der Erkrankten nimmt ab.':'')}
