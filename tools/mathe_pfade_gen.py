@@ -949,14 +949,18 @@ Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange
 
 [[Klick]]
 
-E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.
+E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also bis Tag 10 und nimmt danach ab. Mathematisch geschrieben:
+
+**E ist streng monoton steigend in [0; 10] und streng monoton fallend in [10; 15].**
+
+**Gehört 10 zu beiden Intervallen?** Ja. Monotonie vergleicht immer zwei Stellen eines Intervalls: Für t₁ < t₂ aus [0; 10] gilt E(t₁) < E(t₂), auch für t₂ = 10. An der einzelnen Stelle 10 steigt oder fällt nichts. Auch (0; 10) ist richtig, aber nicht das größte Intervall. Die Matura-Lösungen schreiben die Grenzen mit, etwa „im Intervall [−1; 1] streng monoton steigend“.
 
 **Probier es aus:** Drück in der Animation „E′ einblenden“. Wo der Graph von E′ die t-Achse schneidet, liegt eine waagrechte Tangente von E.
 
 > **Monotonie**
 > Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.
 > Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.
-> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).
+> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs). Eine Grenze gehört zu beiden Nachbarintervallen.
 
 **Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus.""")
 
@@ -1012,7 +1016,7 @@ Ob f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Si
 ~ E′(t) = −6t² + 60t
 ~ E″(t) = −12t + 60
 
-E″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.
+E″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Kurz: **E ist linksgekrümmt in [0; 5] und rechtsgekrümmt in [5; 15].** Die Wendestelle 5 gehört wie bei der Monotonie zu beiden Intervallen. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.
 
 > **Krümmung**
 > f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.
@@ -1774,7 +1778,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':6,'neu':'Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':7,'neu':'Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},

@@ -94,6 +94,7 @@ label.inl input{width:auto;min-height:22px}
 .f3{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .two.st{grid-template-columns:minmax(200px,270px) minmax(0,1fr)}
 @media(max-width:880px){.two,.two.st{grid-template-columns:minmax(0,1fr)}}
+.anim-mb{margin:10px 0 0;padding:10px 14px;border:1px solid #c9d0d6;border-left:5px solid #7d3c98;border-radius:10px;background:#fff;color:#1b1b1b}.anim-mb[hidden]{display:none}.anim-mb h4{margin:0 0 4px;font-size:1em}.anim-mb p{margin:2px 0}.anim-mb .mbn{color:#555;font-size:.92em;margin-top:6px}
 @media(min-width:881px){.two.st>.tlist{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:3px 6px 3px 3px;margin:-3px -6px -3px -3px;scrollbar-width:thin;align-content:start}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
@@ -4237,10 +4238,11 @@ function bilderSVG(bl,vals){const n=bl.length,c=n>4?3:2,r=Math.ceil(n/c),cw=340,
 /* patch90: M6 „Kurvendiskussion“ (AN 3.3, Johannes 24.12., 09:17: „schöne Bilder, Animationen, Aufgaben mit Zwischenergebnissen“).
    kruemmung: Ein Auto fährt auf einer Straße entlang des Graphen (von oben gesehen), Lenkrad und Smiley-Trick oben; unten f′ mit Marke: f′ steigt = Linkskurve.
    kurvendiskussion: Regler a, b, c, d für f(x) = a·x³ + b·x² + c·x + d, darunter f′ und f″, Hoch-, Tief- und Wendepunkte live. */
+const MBG='#1e8449',MBR='#b03a2e',MBL='#1f6fb2',MBO='#a04000';
 const KRF={
- grippe:{knopf:'Grippewelle',f:t=>-2*t*t*t+30*t*t,d:t=>-6*t*t+60*t,dd:t=>-12*t+60,x:[0,15,1],y:[0,1100,200],dy:[-400,200,100],ddy:[-120,60,30],fn:'E',v:'t',ex:'t in Tagen',ey:'E(t) Erkrankte',edy:'E′(t) pro Tag',eddy:'E″(t)',term:'E(t) = −2t³ + 30t²',w:[5]},
- kub:{knopf:'x³ − 3x',f:x=>x*x*x-3*x,d:x=>3*x*x-3,dd:x=>6*x,x:[-2.3,2.3,0.5],y:[-4,4,1],dy:[-4,12,2],ddy:[-15,15,5],fn:'f',v:'x',term:'f(x) = x³ − 3x',w:[0]},
- vier:{knopf:'x⁴ − 4x³',f:x=>x**4-4*x**3,d:x=>4*x**3-12*x*x,dd:x=>12*x*x-24*x,x:[-1.2,4.2,0.5],y:[-30,15,5],dy:[-20,20,5],ddy:[-20,120,20],fn:'f',v:'x',term:'f(x) = x⁴ − 4x³',w:[0,2]}
+ grippe:{knopf:'Grippewelle',f:t=>-2*t*t*t+30*t*t,d:t=>-6*t*t+60*t,dd:t=>-12*t+60,x:[0,15,1],y:[0,1100,200],dy:[-400,200,100],ddy:[-120,60,30],fn:'E',v:'t',ex:'t in Tagen',ey:'E(t) Erkrankte',edy:'E′(t) pro Tag',eddy:'E″(t)',term:'E(t) = −2t³ + 30t²',w:[5],kb:{z:[[['E ist '],['linksgekrümmt',MBL],[' in [0; 5].']],[['E ist '],['rechtsgekrümmt',MBO],[' in [5; 15].']]],n:'Die Wendestelle 5 gehört zu beiden Intervallen.'}},
+ kub:{knopf:'x³ − 3x',f:x=>x*x*x-3*x,d:x=>3*x*x-3,dd:x=>6*x,x:[-2.3,2.3,0.5],y:[-4,4,1],dy:[-4,12,2],ddy:[-15,15,5],fn:'f',v:'x',term:'f(x) = x³ − 3x',w:[0],kb:{z:[[['f ist '],['rechtsgekrümmt',MBO],[' in (−∞; 0].']],[['f ist '],['linksgekrümmt',MBL],[' in [0; ∞).']]],n:'Die Wendestelle 0 gehört zu beiden Intervallen.'}},
+ vier:{knopf:'x⁴ − 4x³',f:x=>x**4-4*x**3,d:x=>4*x**3-12*x*x,dd:x=>12*x*x-24*x,x:[-1.2,4.2,0.5],y:[-30,15,5],dy:[-20,20,5],ddy:[-20,120,20],fn:'f',v:'x',term:'f(x) = x⁴ − 4x³',w:[0,2],kb:{z:[[['f ist '],['linksgekrümmt',MBL],[' in (−∞; 0] und in [2; ∞).']],[['f ist '],['rechtsgekrümmt',MBO],[' in [0; 2].']]],n:'f″(x) = 12x · (x − 2): Wendestellen 0 und 2.'}}
 };
 function krAuto(x,y,ang,lenk,k){/* Auto von oben: Fahrtrichtung ang, Vorderräder um den Lenkwinkel gedreht (SVG: positiv = im Uhrzeigersinn = rechts) */
   k=k||1;const g=180/Math.PI,rad=(u,v,l)=>`<g transform="translate(${u} ${v}) rotate(${f1(l*g)})"><rect x="-4.6" y="-2.3" width="9.2" height="4.6" rx="1.6" fill="#1b1b1b"/></g>`;
@@ -4262,20 +4264,20 @@ function krSmiley(cx,cy,typ,r){/* Smiley-Trick: typ 1 = lachender Mund ∪ (f″
   r=r||17;const m=typ>0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.22)} Q${f1(cx)} ${f1(cy+r*0.85)} ${f1(cx+r*0.5)} ${f1(cy+r*0.22)}`:typ<0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.62)} Q${f1(cx)} ${f1(cy+r*0.02)} ${f1(cx+r*0.5)} ${f1(cy+r*0.62)}`:`M${f1(cx-r*0.45)} ${f1(cy+r*0.4)} L${f1(cx+r*0.45)} ${f1(cy+r*0.4)}`;
   return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#ffd54f" stroke="#a17700" stroke-width="1.8"/><circle cx="${f1(cx-r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><circle cx="${f1(cx+r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><path d="${m}" fill="none" stroke="#3e2723" stroke-width="${f1(r*0.13)}" stroke-linecap="round"/>`}
 ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph verläuft, von links nach rechts (von oben gesehen). Blau: Linkskurve (linksgekrümmt), orange: Rechtskurve (rechtsgekrümmt). Unten der Graph der Steigung f′: In einer Linkskurve steigt f′, in einer Rechtskurve fällt f′.',init(box){
-  box.classList.add('par');const id='ab'+(++AB_N);let F=KRF.grippe,x0=1,spiel=null;
+  box.classList.add('par');const id='ab'+(++AB_N);let F=KRF.grippe,x0=1,mx=1,spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
-  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);const kbB=abBereiche(box);
   /* patch92: Knopf und Regler gleich unter dem Bild (Johannes 24.12., 10:29: Regler übersehen), Auto auch ziehbar */
   const d2=animCtl(box);d2.classList.add('anim-haupt');box.insertBefore(d2,inf);
   const bSp=animBtn(d2,'▶ Losfahren',()=>{if(spiel){halt();return}if(x0>=F.x[1]-1e-9)S.set(F.x[0]);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
     const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(F.x[1],x0+(F.x[1]-F.x[0])/9*dt);S.set(v);if(v>=F.x[1]){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
   bSp.setAttribute('aria-pressed','false');bSp.classList.add('pri');
-  const S=animSlider(d2,'Stelle',F.x[0],F.x[1],0.1,x0,v=>F.v+' = '+abZ(v,1),v=>{x0=v;mal()});
+  const S=animSlider(d2,'Stelle',F.x[0],F.x[1],0.1,x0,v=>F.v+' = '+abZ(v,1),v=>{x0=v;mx=Math.max(mx,v);mal()});
   let zeigD=false;const bD=animBtn(d2,'',()=>{zeigD=!zeigD;bDt();mal()});const bDt=()=>{bD.textContent=F.fn+'″ '+(zeigD?'ausblenden':'einblenden');bD.setAttribute('aria-pressed',String(zeigD))};bDt();
   {const tip=document.createElement('span');tip.className='small mut';tip.textContent='oder das Auto ziehen';d2.appendChild(tip)}
   abZiehen(gd,560,62,24,()=>[F.x[0],F.x[1]],v=>S.set(v),()=>{if(spiel)halt()});
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Losfahren';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
-  const d3=animCtl(box);abPresets(d3,Object.entries(KRF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=KRF[k];bDt();S.i.min=F.x[0];S.i.max=F.x[1];S.set(k==='grippe'?1:F.x[0]+0.2)});
+  const d3=animCtl(box);abPresets(d3,Object.entries(KRF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=KRF[k];bDt();S.i.min=F.x[0];S.i.max=F.x[1];mx=-1e9;S.set(k==='grippe'?1:F.x[0]+0.2)});
   const LI='#1f6fb2',RE='#d35400';
   /* gestrichelte Verbindung zwischen oben und unten, mit Lücke bei den Zahlen der x-Achse (Beschriftung nicht stören) */
   const krStrich=(x,ya,yb,c)=>{const a=Math.min(ya,yb),b=Math.max(ya,yb),g1=318+3,g2=318+23,l=(u,v)=>v-u>1?`<line x1="${f1(x)}" y1="${f1(u)}" x2="${f1(x)}" y2="${f1(v)}" stroke="${c}" stroke-width="1.4" stroke-dasharray="4 4"/>`:'';return l(a,Math.min(b,g1))+l(Math.max(a,g2),b)};
@@ -4313,7 +4315,7 @@ ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph
     let t,c;if(!li&&!re){t='Wendepunkt: Hier wechselt die Krümmung, das Lenkrad steht kurz gerade. '+fn+'″ = 0, und '+fn+'′ hat hier einen Hoch- oder Tiefpunkt.'+(zeigD?' Der Graph von '+fn+'″ schneidet hier die '+F.v+'-Achse.':'');c='eins'}
     else if(li){t='Linkskurve: '+fn+'″ > 0, die Steigung '+fn+'′ nimmt zu.'+(F===KRF.grippe?' Die Zahl der Erkrankten wächst immer schneller.':'');c='ok'}
     else{t='Rechtskurve: '+fn+'″ < 0, die Steigung '+fn+'′ nimmt ab.'+(F===KRF.grippe?(x0<10?' Die Zahl der Erkrankten wächst noch, aber immer langsamer.':' Die Zahl der Erkrankten nimmt ab, immer schneller.'):'');c='kein'}
-    pd.className='par-d '+c;pd.textContent=t}
+    pd.className='par-d '+c;pd.textContent=t;kbB('Krümmungsbereiche',F.kb,mx>=F.x[1]-1e-9)}
   mal()}};
 
 /* Kurvendiskussion mit Reglern: f(x) = a·x³ + b·x² + c·x + d */
@@ -4376,9 +4378,11 @@ function abZiehen(gd,W,L,R,rng,set,start){gd.style.touchAction='pan-y';gd.style.
 
 /* patch92: Monotonie mit mitlaufendem Tangentenstück (Johannes 24.12., 10:23: „Tangentenstückerl mitlaufen lassen? Bringt das didaktisch was?“).
    Das Tangentenstück ist grün, solange f′ > 0, rot bei f′ < 0 und waagrecht (violett) bei f′ = 0. Darunter entsteht die Vorzeichenleiste von f′. */
-const MOF={grippe:{knopf:'Grippewelle',f:t=>-2*t**3+30*t**2,d:t=>-6*t*t+60*t,x:[0,15,1],y:[0,1100,100],dy:[-450,150,150],edy:'E′(t) pro Tag',v:'t',fn:'E',ex:'t in Tagen',ey:'E(t) Erkrankte',n:[10],term:'E(t) = −2t³ + 30t²'},
-  x3:{knopf:'x³ − 3x',f:x=>x**3-3*x,d:x=>3*x*x-3,x:[-2.5,2.5,0.5],y:[-6,6,2],dy:[-4,16,4],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[-1,1],term:'f(x) = x³ − 3x'},
-  sattel:{knopf:'x³',f:x=>x**3,d:x=>3*x*x,x:[-2,2,0.5],y:[-8,8,2],dy:[-2,12,2],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[0],term:'f(x) = x³'}};
+function abBereiche(box,vor){/* patch97: Kasten mit den Bereichen, erscheint nach dem Durchlauf */const d=document.createElement('div');d.className='anim-mb';d.hidden=true;d.setAttribute('aria-live','polite');if(vor)box.insertBefore(d,vor);else box.appendChild(d);
+  return (ti,B,zeig)=>{if(!B){d.hidden=true;return}const h='<h4>'+esc(ti)+'</h4>'+B.z.map(z=>'<p>'+z.map(([t,c])=>c?'<b style="color:'+c+'">'+esc(t)+'</b>':esc(t)).join('')+'</p>').join('')+(B.n?'<p class="mbn">'+esc(B.n)+'</p>':'');if(d.innerHTML!==h)d.innerHTML=h;d.hidden=!zeig}}
+const MOF={grippe:{knopf:'Grippewelle',f:t=>-2*t**3+30*t**2,d:t=>-6*t*t+60*t,x:[0,15,1],y:[0,1100,100],dy:[-450,150,150],edy:'E′(t) pro Tag',v:'t',fn:'E',ex:'t in Tagen',ey:'E(t) Erkrankte',n:[10],term:'E(t) = −2t³ + 30t²',mb:{z:[[['E ist '],['streng monoton steigend',MBG],[' in [0; 10].']],[['E ist '],['streng monoton fallend',MBR],[' in [10; 15].']]],n:'Die Extremstelle 10 gehört zu beiden Intervallen.'}},
+  x3:{knopf:'x³ − 3x',f:x=>x**3-3*x,d:x=>3*x*x-3,x:[-2.5,2.5,0.5],y:[-6,6,2],dy:[-4,16,4],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[-1,1],term:'f(x) = x³ − 3x',mb:{z:[[['f ist '],['streng monoton steigend',MBG],[' in (−∞; −1] und in [1; ∞).']],[['f ist '],['streng monoton fallend',MBR],[' in [−1; 1].']]],n:'Nicht (−∞; −1] ∪ [1; ∞) schreiben: −1 < 1, aber f(−1) = 2 > f(1) = −2.'}},
+  sattel:{knopf:'x³',f:x=>x**3,d:x=>3*x*x,x:[-2,2,0.5],y:[-8,8,2],dy:[-2,12,2],v:'x',fn:'f',ex:'x',ey:'f(x)',n:[0],term:'f(x) = x³',mb:{z:[[['f ist '],['streng monoton steigend',MBG],[' in ℝ.']]],n:'Auch über die Stelle 0 hinweg, obwohl f′(0) = 0 ist: Aus x₁ < x₂ folgt x₁³ < x₂³.'}}};
 ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang. Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt. Violett: waagrechte Tangente. Darunter entsteht die Vorzeichenleiste der Ableitung.',init(box){
   box.classList.add('par');const id='ab'+(++AB_N);let F=MOF.grippe,x0=F.x[0],bis=F.x[0],spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
@@ -4392,7 +4396,7 @@ ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang.
   let zeigD=false;const bD=animBtn(dc,'',()=>{zeigD=!zeigD;bDt();mal()});const bDt=()=>{bD.textContent=F.fn+'′ '+(zeigD?'ausblenden':'einblenden');bD.setAttribute('aria-pressed',String(zeigD))};bDt();
   const tip=document.createElement('span');tip.className='small mut';tip.textContent='oder den Punkt am Graphen ziehen';dc.appendChild(tip);
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
-  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);const mbB=abBereiche(box);
   const d3=animCtl(box);abPresets(d3,Object.entries(MOF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=MOF[k];bDt();S.i.min=F.x[0];S.i.max=F.x[1];bis=F.x[0];S.set(F.x[0])});
   const W=560,L=62,R=24,T=40,B=300,SY=346,SH=28,Hh=400,GR='#1e8449',RO='#c0392b',VI='#7d3c98';
   abZiehen(gd,W,L,R,()=>[F.x[0],F.x[1]],v=>S.set(v),()=>{if(spiel)halt()});
@@ -4434,7 +4438,7 @@ ANIM.monotonie={unter:'Ein kurzes Stück der Tangente läuft am Graphen entlang.
     else if(nul){c='eins';t='Waagrechte Tangente am Rand: '+fn+'′('+abZ(x0,1)+') = 0. Drück ▶ Abspielen.'}
     else if(m>0){c='ok';t='Die Tangente steigt: '+fn+'′ > 0, also steigt '+fn+'.'+(F===MOF.grippe?' Die Zahl der Erkrankten wächst.':'')}
     else{c='kein';t='Die Tangente fällt: '+fn+'′ < 0, also fällt '+fn+'.'+(F===MOF.grippe?' Die Zahl der Erkrankten nimmt ab.':'')}
-    pd.className='par-d '+c;pd.textContent=t}
+    pd.className='par-d '+c;pd.textContent=t;mbB('Monotoniebereiche',F.mb,bis>=F.x[1]-1e-9)}
   mal()}};
 
 /* patch91: M6 „Aufsuchen von Funktionen“ (Johannes 24.12., 10:08: Parameter bestimmen, auch k · √x, c/x, Exponentialfunktion, Symmetrie, leichter Einstieg mit P(x) = k · x).
