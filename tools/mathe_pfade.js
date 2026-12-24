@@ -1134,15 +1134,15 @@
  {
   "id": "v-m6-kurvendiskussion",
   "m": 6,
-  "v": 3,
-  "neu": "Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (T-Shirt-Druckerei: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "v": 4,
+  "neu": "Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "[[Grafik 1]]\n\nIn einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“\n\n**Widerspricht sich das?**\n\n[[Klick]]\n\nNein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.\n\nSolche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:\n1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)\n2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)\n3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)\n4. Wo liegen Wendepunkte? (mit f″)\n5. Wann wird jedes weitere Stück billiger, wann teurer? (Kosten, mit K″)\n\nDas Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
+    "text": "[[Grafik 1]]\n\nIn einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“\n\n**Widerspricht sich das?**\n\n[[Klick]]\n\nNein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.\n\nSolche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:\n1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)\n2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)\n3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)\n4. Wo liegen Wendepunkte? (mit f″)\n5. Wann wird jede weitere Tonne billiger, wann teurer? (Kosten, mit K″)\n\nDas Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -1290,21 +1290,21 @@
    {
     "typ": "text",
     "titel": "Kosten: degressiv oder progressiv?",
-    "text": "Eine kleine Druckerei bedruckt T-Shirts. Die Kosten in Euro für x T-Shirts pro Tag sind K(x) = 0,01x³ − 0,6x² + 15x + 100 (0 ≤ x ≤ 50). Die 100 € sind **Fixkosten** wie Miete und Maschine: Sie fallen auch an, wenn kein einziges T-Shirt bedruckt wird.\n\n**Kostet jedes weitere T-Shirt gleich viel?**\n\n[[Grafik 1]]\n\nZieh P entlang der Kurve. Die Steigung der Tangente ist K′(x). Sie heißt **Grenzkosten** und gibt ungefähr an, wie viel ein weiteres T-Shirt zusätzlich kostet.\n\n[[Klick]]\n\n| T-Shirts pro Tag x | 0 | 10 | 20 | 30 | 40 |\n| Grenzkosten K′(x) in € | 15 | 6 | 3 | 6 | 15 |\n\nNein. Die Kosten steigen immer, aber bis 20 T-Shirts kostet jedes weitere weniger als das vorige: Die Maschine ist eingestellt, die Farbe ist angerührt. Danach kostet jedes weitere mehr: Es braucht Überstunden, und die Maschine muss öfter gereinigt werden.\n\n[[Grafik 2]]\n\n> **Kostenverlauf**\n> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, K″(x) < 0, der Graph ist rechtsgekrümmt.\n> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, K″(x) > 0, der Graph ist linksgekrümmt.\n> **Kostenkehre:** der Wendepunkt von K, also K″(x) = 0. Dort sind die Grenzkosten am kleinsten.\n\n**Wo liegt die Kostenkehre der Druckerei, und wie viel kostet dort ein weiteres T-Shirt?**\n\n[[Klick]]\n\n~ K′(x) = 0,03x² − 1,2x + 15\n~ K″(x) = 0,06x − 1,2\n\nDie Kostenkehre ist die Nullstelle von K″:\n\n~ 0,06x − 1,2 = 0 | + 1,2\n~ 0,06x = 1,2 | : 0,06\n~ x = 20\n\nK″ wechselt bei x = 20 das Vorzeichen. Jetzt noch die Kosten und die Grenzkosten an dieser Stelle:\n\n~ K(20) = 80 − 240 + 300 + 100 = 240\n~ K′(20) = 12 − 24 + 15 = 3\n\nDie Kostenkehre liegt bei (20 | 240): 20 T-Shirts kosten zusammen 240 €. Ein weiteres T-Shirt kostet dort nur ungefähr 3 €, so wenig wie bei keiner anderen Stückzahl.\n\n**Mit dem Auto:** Auf der Kostenstraße fährst du zuerst eine Rechtskurve (degressiv). In der Kostenkehre steht das Lenkrad kurz gerade, danach kommt eine Linkskurve (progressiv).\n\nSteigen die Kosten gleichmäßig, etwa bei K(x) = 5x + 100, kostet jedes weitere Stück gleich viel, nämlich 5 €. Dann ist K″(x) = 0, der Kostenverlauf ist **linear**: weder degressiv noch progressiv.",
+    "text": "Ein kleines Kieswerk baggert Kies ab und wäscht ihn. Die Kosten in Euro für x Tonnen Kies pro Tag sind K(x) = 0,02x³ − 1,2x² + 30x + 200 (0 ≤ x ≤ 50). Die Menge x kann jeden Wert annehmen, zum Beispiel 12,5 t, darum passt eine Funktion ohne Lücken. Die 200 € sind **Fixkosten** wie Pacht und Bagger: Sie fallen auch an, wenn an einem Tag gar kein Kies abgebaut wird.\n\n**Kostet jede weitere Tonne gleich viel?**\n\n[[Grafik 1]]\n\nZieh P entlang der Kurve. Die Steigung der Tangente ist K′(x). Sie heißt **Grenzkosten** und gibt ungefähr an, wie viel eine weitere Tonne zusätzlich kostet.\n\n[[Klick]]\n\n| Kies pro Tag x in t | 0 | 10 | 20 | 30 | 40 |\n| Grenzkosten K′(x) in € pro t | 30 | 12 | 6 | 12 | 30 |\n\nNein. Die Kosten steigen immer, aber bis 20 t kostet jede weitere Tonne weniger: Bagger und Waschanlage laufen sowieso, sie werden immer besser ausgelastet. Danach kostet jede weitere Tonne mehr: Es braucht Überstunden, und die Anlage läuft an ihrer Grenze.\n\n[[Grafik 2]]\n\n> **Kostenverlauf**\n> **degressiv:** Die Kosten steigen immer langsamer. Die Grenzkosten K′ fallen, K″(x) < 0, der Graph ist rechtsgekrümmt.\n> **progressiv:** Die Kosten steigen immer schneller. Die Grenzkosten K′ steigen, K″(x) > 0, der Graph ist linksgekrümmt.\n> **Kostenkehre:** der Wendepunkt von K, also K″(x) = 0. Dort sind die Grenzkosten am kleinsten.\n\n**Wo liegt die Kostenkehre des Kieswerks, und wie viel kostet dort eine weitere Tonne?**\n\n[[Klick]]\n\n~ K′(x) = 0,06x² − 2,4x + 30\n~ K″(x) = 0,12x − 2,4\n\nDie Kostenkehre ist die Nullstelle von K″:\n\n~ 0,12x − 2,4 = 0 | + 2,4\n~ 0,12x = 2,4 | : 0,12\n~ x = 20\n\nK″ wechselt bei x = 20 das Vorzeichen. Jetzt noch die Kosten und die Grenzkosten an dieser Stelle:\n\n~ K(20) = 160 − 480 + 600 + 200 = 480\n~ K′(20) = 24 − 48 + 30 = 6\n\nDie Kostenkehre liegt bei (20 | 480): 20 t Kies kosten zusammen 480 €. Eine weitere Tonne kostet dort nur ungefähr 6 €, so wenig wie bei keiner anderen Menge.\n\n**Mit dem Auto:** Auf der Kostenstraße fährst du zuerst eine Rechtskurve (degressiv). In der Kostenkehre steht das Lenkrad kurz gerade, danach kommt eine Linkskurve (progressiv).\n\nSteigen die Kosten gleichmäßig, etwa bei K(x) = 10x + 200, kostet jede weitere Tonne gleich viel, nämlich 10 €. Dann ist K″(x) = 0, der Kostenverlauf ist **linear**: weder degressiv noch progressiv.",
     "graphs": [
      {
-      "x": "x in Stück",
+      "x": "x in t",
       "y": "K(x) in €",
       "xmin": 0,
       "xmax": 50,
       "xstep": 10,
       "ymin": 0,
-      "ymax": 600,
-      "ystep": 100,
+      "ymax": 1200,
+      "ystep": 200,
       "kurven": [
        {
         "name": "K",
-        "f": "0.01*x^3-0.6*x^2+15*x+100",
+        "f": "0.02*x^3-1.2*x^2+30*x+200",
         "von": 0,
         "bis": 50
        }
@@ -1314,32 +1314,32 @@
        "b": 5,
        "von": 0,
        "bis": 40,
-       "schritt": 1,
+       "schritt": 0.5,
        "dx": 10,
        "var": "x",
        "fn": "K",
        "bn": "x",
-       "ex": "Stück",
+       "ex": "t",
        "ey": "€",
-       "er": "€ pro Stück",
+       "er": "€ pro t",
        "was": "Grenzkosten",
-       "weiter": "Bei {p} T-Shirts pro Tag kostet ein weiteres T-Shirt ungefähr {m} € zusätzlich."
+       "weiter": "Bei {p} t Kies pro Tag kostet eine weitere Tonne ungefähr {m} € zusätzlich."
       },
-      "unter": "Blau: die Kosten K(x) für x T-Shirts pro Tag. Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve."
+      "unter": "Blau: die Kosten K(x) für x Tonnen Kies pro Tag. Lila: die Tangente in P, ihre Steigung sind die Grenzkosten K′(x). Zieh P entlang der Kurve."
      },
      {
-      "x": "x in Stück",
+      "x": "x in t",
       "y": "K(x) in €",
       "xmin": 0,
       "xmax": 50,
       "xstep": 10,
       "ymin": 0,
-      "ymax": 600,
-      "ystep": 100,
+      "ymax": 1200,
+      "ystep": 200,
       "kurven": [
        {
         "name": "degressiv",
-        "f": "0.01*x^3-0.6*x^2+15*x+100",
+        "f": "0.02*x^3-1.2*x^2+30*x+200",
         "von": 0,
         "bis": 20,
         "farbe": "#d35400",
@@ -1347,7 +1347,7 @@
        },
        {
         "name": "progressiv",
-        "f": "0.01*x^3-0.6*x^2+15*x+100",
+        "f": "0.02*x^3-1.2*x^2+30*x+200",
         "von": 20,
         "bis": 50,
         "farbe": "#1f6fb2",
@@ -1357,14 +1357,14 @@
       "marken": [
        {
         "x": 20,
-        "y": 240,
-        "t": "Kostenkehre (20 | 240)",
+        "y": 480,
+        "t": "Kostenkehre (20 | 480)",
         "pos": "u"
        },
        {
         "x": 0,
-        "y": 100,
-        "t": "Fixkosten 100 €",
+        "y": 200,
+        "t": "Fixkosten 200 €",
         "pos": "r"
        }
       ],
