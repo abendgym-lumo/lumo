@@ -942,7 +942,11 @@ T('Steigt oder fällt? Die Monotonie',"""Die Zahl der Erkrankten wächst, solang
 
 [[Klick]]
 
-[[Grafik 1]]
+[[Animation monotonie]]
+
+Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Solange es grün ist, steigt es, die Steigung E′(t) ist positiv. Bei t = 10 liegt es waagrecht, danach fällt es (rot).
+
+[[Klick]]
 
 E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.
 
@@ -951,7 +955,7 @@ E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parab
 > Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.
 > Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).
 
-**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht.""",[g_mono])
+**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus.""")
 
 g_hoch={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Tangente','f':'1000','von':6.5,'bis':13.5,'farbe':'#c0392b','strich':'7 5'}],
@@ -982,7 +986,11 @@ Und t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells 
 > 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.
 > 3. Die y-Koordinate mit f berechnen, nicht mit f′.
 
-**Mit Technologie:** In GeoGebra liefert Extremum(f) die Hoch- und Tiefpunkte einer Polynomfunktion. Am TI-Nspire löst solve(d(f(x), x) = 0, x) die Gleichung f′(x) = 0.""",[g_hoch])
+**Mit Technologie: GeoGebra CAS.** Im CAS-Fenster die Funktion E als f eingeben: f(t) := -2t^3 + 30t^2. Dann Löse(f'(t) = 0, t). Das liefert {t = 0, t = 10}. Mit f(10) = 1000 bekommst du die y-Koordinate. Den Vorzeichenwechsel prüfst du mit f'(9) = 54 > 0 und f'(11) = −66 < 0.
+
+**Am TI-Nspire CAS:** Define f(t) = -2t^3 + 30t^2, dann solve(d(f(t), t) = 0, t).
+
+**Schnelltrick nur zum Kontrollieren:** Der GeoGebra-Befehl Extremum(f) zeigt die Hoch- und Tiefpunkte sofort an, hier auch (0 | 0), obwohl das im Modell nur der Rand ist. Er ersetzt nicht den Weg über f′(t) = 0.""",[g_hoch])
 
 A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
 
@@ -1056,7 +1064,11 @@ Wendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, 
 
 **Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum.
 
-**Mit Technologie:** In GeoGebra liefert Wendepunkt(f) die Wendepunkte (englisch InflectionPoint(f)). Am TI-Nspire löst solve(d(f(x), x, 2) = 0, x) die Gleichung f″(x) = 0.""",[g_wende])
+**Mit Technologie: GeoGebra CAS.** Mit dem f(t) von vorhin: Löse(f''(t) = 0, t) liefert {t = 5}. Dann f(5) = 500 für die y-Koordinate und f'(5) = 150 für die Steigung im Wendepunkt.
+
+**Am TI-Nspire CAS:** solve(d(f(t), t, 2) = 0, t), die 2 steht für die zweite Ableitung.
+
+**Schnelltrick nur zum Kontrollieren:** Wendepunkt(f) (englisch InflectionPoint(f)) zeigt den Wendepunkt sofort an. Er ersetzt nicht die Rechnung mit f″(t) = 0.""",[g_wende])
 
 A('Übung 2: Krümmung und Wendepunkte',['m6-kd-wende','m6-kd-kruemmung','m6-kd-param-wende'])
 
@@ -1095,6 +1107,293 @@ T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
 A('Selbsttest',['m6-kd-st-2aus5','m6-kd-st-zuord','m6-kd-st-kosten'])
 kurvendiskussion=schritte
 
+# ================= Lernpfad 6: Aufsuchen von Funktionen (M6) =================
+# Johannes 24.12.2026, 10:08: Parameter a, b, c, d bestimmen, nicht nur Polynomfunktionen (k · √x, c/x, Exponentialfunktion),
+# ganz leichter Einstieg mit direkter Proportionalität (8 kg kosten 10 €), Symmetrie ausnutzen (c + a · x²).
+# 10:16: Technologiekomponente: Gleichungssysteme effizient mit GeoGebra und TI-Nspire lösen.
+schritte=[]
+g_apfel={'x':'x in kg','y':'P(x) in €','xmin':0,'xmax':10,'xstep':1,'ymin':0,'ymax':14,'ystep':2,
+  'kurven':[{'name':'P','f':'1.25*x','von':0,'bis':10}],
+  'marken':[{'x':8,'y':10,'t':'(8 | 10)','pos':'ol'}],
+  'unter':'P(x) = 1,25 · x: eine Gerade durch den Ursprung und durch den Punkt (8 | 10).'}
+T('Worum geht es?',"""Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.
+
+**Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Direkt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Die Information „8 kg kosten 10 €“ ist der Punkt (8 | 10), also P(8) = 10:
+
+~ k · 8 = 10 | : 8
+~ k = 1,25
+
+Also P(x) = 1,25 · x: Ein Kilogramm kostet 1,25 €, 3 kg kosten P(3) = 3,75 €.
+
+Das ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter nicht. Jede Information wird zu einer Gleichung für die Parameter. In diesem Lernpfad:
+1. ein Parameter: k · x, k · √x und [[c | x]]
+2. zwei Parameter: lineare Funktionen und Exponentialfunktionen
+3. Symmetrie ausnutzen: a · x² + c
+4. Bedingungen mit der Ableitung, zum Beispiel eine waagrechte Tangente
+5. Gleichungssysteme mit GeoGebra und TI-Nspire lösen
+
+Wie man Hoch- und Wendepunkte berechnet, kennst du aus dem Lernpfad [[Lernpfad: Kurvendiskussion]]. Hier geht es umgekehrt: Aus den Eigenschaften wird die Funktion.""",[g_apfel])
+
+T('Ein Parameter verändert den Graphen',"""Jeder Wert von k gibt einen anderen Graphen. Nur einer davon geht durch den Punkt.
+
+**Probier es aus:** Stelle mit dem Regler k so ein, dass der Graph durch den Punkt (8 | 10) geht. Probiere dann die anderen Funktionstypen. Bei c · aˣ und a · x² + c gibt es zwei Regler.
+
+[[Klick]]
+
+[[Animation parameterwahl]]
+
+Unter dem Graphen steht die Gleichung mit den eingestellten Zahlen. Der Punkt wird **genau dann** grün, wenn die Gleichung stimmt. Darum muss man nicht probieren: Man kann die Gleichung lösen.
+
+> **Grundprinzip: Funktionen aufsuchen**
+> 1. Den Funktionstyp mit Parametern aufschreiben, zum Beispiel f(x) = k · √x.
+> 2. Jede Information als Gleichung schreiben: Punkt (x | y) einsetzen heißt f(x) = y.
+> 3. Man braucht so viele Gleichungen wie Parameter.
+> 4. Die Gleichungen lösen, die Funktion angeben und die Probe machen.""")
+
+g_pendel={'x':'l in m','y':'T(l) in s','xmin':0,'xmax':3,'xstep':0.5,'ymin':0,'ymax':4,'ystep':1,
+  'kurven':[{'name':'T','f':'2*sqrt(x)','von':0,'bis':3}],
+  'marken':[{'x':2.25,'y':3,'t':'(2,25 | 3)','pos':'ol'},{'x':0.25,'y':1,'t':'(0,25 | 1)','pos':'r'}],
+  'unter':'T(l) = 2 · √l: Ein 2,25 m langes Pendel braucht 3 s, ein 25 cm langes Pendel 1 s.'}
+g_fahrt={'x':'v in km/h','y':'t(v) in h','xmin':0,'xmax':150,'xstep':30,'ymin':0,'ymax':6,'ystep':1,
+  'kurven':[{'name':'t','f':'180/x','von':25,'bis':150}],
+  'marken':[{'x':90,'y':2,'t':'(90 | 2)','pos':'o'},{'x':120,'y':1.5,'t':'(120 | 1,5)','pos':'o'}],
+  'unter':'t(v) = [[180 | v]]: doppelt so schnell heißt halb so lang (indirekt proportional).'}
+T('Ein Parameter: Wurzel und Hyperbel',"""Ein Pendel braucht für eine Hin- und Herschwingung die Zeit T. Sie hängt von der Länge l ab: T(l) = k · √l (l in m, T in s). Ein 2,25 m langes Pendel braucht 3 s.
+
+**Wie lang muss ein Pendel sein, das für eine Schwingung genau 1 s braucht?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Zuerst k aus dem Punkt (2,25 | 3):
+
+~ k · √2,25 = 3 | √2,25 = 1,5
+~ k · 1,5 = 3 | : 1,5
+~ k = 2
+
+Also T(l) = 2 · √l. Jetzt wird T(l) = 1 gesetzt:
+
+~ 2 · √l = 1 | : 2
+~ √l = 0,5 | quadrieren
+~ l = 0,25
+
+Ein 25 cm langes Pendel schwingt in 1 s hin und her. Das passt zur Physik: Dort gilt T = 2π · √(l : g) ≈ 2,0 · √l.
+
+Ein Bus braucht für eine Strecke bei durchschnittlich 90 km/h genau 2 Stunden. Die Fahrzeit hängt von der Geschwindigkeit ab: t(v) = [[c | v]].
+
+**Wie lange dauert die Fahrt mit 120 km/h?**
+
+[[Klick]]
+
+[[Grafik 2]]
+
+~ [[c | 90]] = 2 | · 90
+~ c = 180
+
+c = 180 ist die Länge der Strecke in km. t(120) = [[180 | 120]] = 1,5: Die Fahrt dauert 1,5 Stunden.
+
+> **Ein Parameter: Ein Punkt genügt**
+> k · x: direkt proportional zu x. k · √x: direkt proportional zu √x.
+> [[c | x]]: indirekt proportional (doppelt so groß, halb so viel).
+> Punkt einsetzen und die Gleichung nach dem Parameter lösen.""",[g_pendel,g_fahrt])
+
+A('Übung 1: Ein Parameter',['m6-fa-sicht','m6-fa-pumpen','m6-fa-param-k'])
+
+g_taxi={'x':'x in km','y':'P(x) in €','xmin':0,'xmax':12,'xstep':1,'ymin':0,'ymax':25,'ystep':5,
+  'kurven':[{'name':'P','f':'1.5*x+5','von':0,'bis':12}],
+  'marken':[{'x':4,'y':11,'t':'(4 | 11)','pos':'ol'},{'x':10,'y':20,'t':'(10 | 20)','pos':'ol'},{'x':0,'y':5,'t':'Grundgebühr 5 €','pos':'r'}],
+  'unter':'P(x) = 1,5 · x + 5: 5 € Grundgebühr und 1,50 € pro km.'}
+g_bakt={'x':'t in h','y':'N(t)','xmin':0,'xmax':4,'xstep':1,'ymin':0,'ymax':3000,'ystep':500,
+  'kurven':[{'name':'N','f':'300*2^x','von':0,'bis':4}],
+  'marken':[{'x':1,'y':600,'t':'(1 | 600)','pos':'ol'},{'x':3,'y':2400,'t':'(3 | 2400)','pos':'ol'},{'x':0,'y':300,'t':'Anfang: 300','pos':'r'}],
+  'unter':'N(t) = 300 · 2ᵗ: Die Zahl der Bakterien verdoppelt sich jede Stunde.'}
+T('Zwei Parameter: zwei Informationen',"""Eine Taxifahrt kostet eine Grundgebühr und einen festen Betrag pro km. 4 km kosten 11 €, 10 km kosten 20 €.
+
+**Wie hoch sind die Grundgebühr und der Preis pro km?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Der Ansatz ist eine lineare Funktion P(x) = k · x + d. Zwei Parameter brauchen zwei Gleichungen:
+
+~ 4k + d = 11 | (I)
+~ 10k + d = 20 | (II)
+
+Subtrahierst du (I) von (II), fällt d weg:
+
+~ 6k = 9 | : 6
+~ k = 1,5
+
+In (I) eingesetzt: 6 + d = 11, also d = 5. Die Grundgebühr ist 5 €, jeder km kostet 1,50 €: P(x) = 1,5 · x + 5.
+
+Eine Bakterienkultur wächst exponentiell: N(t) = c · aᵗ (t in Stunden). Nach 1 Stunde sind es 600 Bakterien, nach 3 Stunden 2400.
+
+**Wie viele waren es am Anfang, und mit welchem Faktor wächst die Kultur pro Stunde?**
+
+[[Klick]]
+
+[[Grafik 2]]
+
+~ c · a = 600 | (I)
+~ c · a³ = 2400 | (II)
+
+Hier hilft **Dividieren**: (II) : (I), dann fällt c weg.
+
+~ a² = 4 | √ (a > 0)
+~ a = 2
+
+In (I) eingesetzt: c · 2 = 600, also c = 300. Am Anfang waren es 300 Bakterien, ihre Zahl verdoppelt sich jede Stunde: N(t) = 300 · 2ᵗ.
+
+> **Zwei Parameter: zwei Gleichungen**
+> Lineare Funktion k · x + d: die Gleichungen subtrahieren, d fällt weg.
+> Exponentialfunktion c · aˣ: die Gleichungen dividieren, c fällt weg.""",[g_taxi,g_bakt])
+
+g_tor={'x':'x in m','y':'f(x) in m','xmin':-4,'xmax':4,'xstep':1,'ymin':0,'ymax':5,'ystep':1,
+  'kurven':[{'name':'f','f':'-0.5*x^2+4.5','von':-3,'bis':3},{'name':'Lkw','p':[[-1.25,0],[-1.25,4],[1.25,4],[1.25,0]],'farbe':'#c0392b'}],
+  'marken':[{'x':0,'y':4.5,'t':'S(0 | 4,5)','pos':'o'},{'x':3,'y':0,'t':'(3 | 0)','pos':'or'},{'x':-3,'y':0,'t':'(−3 | 0)','pos':'ol'},{'x':1.25,'y':3.72,'t':'f(1,25) ≈ 3,72','pos':'r'}],
+  'unter':'Die y-Achse liegt in der Symmetrieachse des Tores: f(x) = −0,5 · x² + 4,5. Am Rand des Lkw ist das Tor nur 3,72 m hoch.'}
+T('Symmetrie ausnutzen',"""[[Bild torbogen]]
+
+Ein Tor hat die Form einer Parabel: unten 6 m breit, in der Mitte 4,5 m hoch.
+
+**Passt ein Lkw durch, der 4 m hoch und 2,5 m breit ist, wenn er genau in der Mitte fährt?**
+
+[[Klick]]
+
+Zuerst brauchst du die Funktion. Lege die y-Achse in die Symmetrieachse des Tores. Dann ist die Parabel symmetrisch zur y-Achse, es kommen nur gerade Hochzahlen vor: f(x) = a · x² + c. Statt drei Parametern (a · x² + b · x + c) bleiben nur zwei.
+
+[[Grafik 1]]
+
+Der Scheitel S(0 | 4,5) liefert sofort c = 4,5. Der rechte Fuß (3 | 0) liefert a:
+
+~ a · 9 + 4,5 = 0 | − 4,5
+~ 9a = −4,5 | : 9
+~ a = −0,5
+
+Also f(x) = −0,5 · x² + 4,5. Der Lkw reicht von x = −1,25 bis x = 1,25. Dort ist das Tor nur f(1,25) = −0,5 · 1,5625 + 4,5 ≈ 3,72 m hoch. **Der 4 m hohe Lkw passt nicht durch**, obwohl das Tor 4,5 m hoch ist.
+
+> **Symmetrie ausnutzen**
+> Das Koordinatensystem geschickt legen: die y-Achse in die Symmetrieachse.
+> Symmetrisch zur y-Achse: nur gerade Hochzahlen, zum Beispiel f(x) = a · x² + c oder a · x⁴ + b · x² + c.
+> Symmetrisch zum Ursprung: nur ungerade Hochzahlen, zum Beispiel f(x) = a · x³ + c · x.""",[g_tor])
+
+A('Übung 2: Zwei Parameter und Symmetrie',['m6-fa-wasser','m6-fa-algen','m6-fa-bruecke'])
+
+T('Bedingungen mit der Ableitung',"""[[Bild skaterampe]]
+
+Eine Skaterampe soll 4 m lang und 2 m hoch werden. Unten soll sie ohne Knick aus dem Boden kommen und oben ohne Knick in die Plattform übergehen.
+
+**Welche Informationen stecken in dieser Beschreibung? Schreibe sie als Gleichungen.**
+
+[[Klick]]
+
+Für das Profil nimmt man eine Polynomfunktion 3. Grades mit dem Start bei x = 0:
+
+~ f(x) = a · x³ + b · x² + c · x + d
+~ f′(x) = 3a · x² + 2b · x + c
+
+„Ohne Knick“ heißt: Die Tangente ist dort waagrecht, die Ableitung ist 0.
+
+| Information | Gleichung | eingesetzt |
+| Start am Boden | f(0) = 0 | d = 0 |
+| unten waagrecht | f′(0) = 0 | c = 0 |
+| oben 2 m hoch | f(4) = 2 | 64a + 16b + 4c + d = 2 |
+| oben waagrecht | f′(4) = 0 | 48a + 8b + c = 0 |
+
+Vier Parameter, vier Gleichungen: Das passt.
+
+> **Eigenschaften in Gleichungen übersetzen**
+> Der Graph geht durch P(2 | 5): f(2) = 5.
+> Hoch- oder Tiefpunkt, waagrechte Tangente bei x = 1: f′(1) = 0.
+> Steigung 3 an der Stelle 1: f′(1) = 3.
+> Wendestelle bei x = 2: f″(2) = 0.
+> Ein Hochpunkt H(1 | 4) liefert zwei Gleichungen: f(1) = 4 und f′(1) = 0.""")
+
+T('Jede Bedingung schränkt ein',"""**Probier es aus:** Schalte die Bedingungen der Skaterampe nacheinander ein. Wie viele Graphen passen nach jeder Bedingung noch?
+
+[[Klick]]
+
+[[Animation bedingungen]]
+
+Mit jeder Bedingung bleibt ein Parameter weniger frei. Erst mit vier Bedingungen gibt es genau eine Funktion. Beim Torbogen (drei Parameter) genügen drei Bedingungen, und b = 0 ergibt sich von selbst.
+
+**Berechne die Funktion der Skaterampe.**
+
+[[Klick]]
+
+Mit c = 0 und d = 0 bleiben zwei Gleichungen:
+
+~ 64a + 16b = 2 | (I)
+~ 48a + 8b = 0 | (II)
+
+Aus (II) folgt b = −6a. In (I) eingesetzt:
+
+~ 64a − 96a = 2
+~ −32a = 2 | : (−32)
+~ a = −0,0625
+
+und b = −6 · (−0,0625) = 0,375. Das Profil der Rampe ist f(x) = −0,0625 · x³ + 0,375 · x².
+
+**Probe:** f(4) = −4 + 6 = 2 ✓ und f′(4) = −3 + 3 = 0 ✓""")
+
+T('Gleichungssysteme mit Technologie',"""Bei vier Gleichungen wird das Lösen per Hand mühsam. Die Arbeitsteilung ist klar: **Das Übersetzen machst du, das Lösen darf die Technologie übernehmen.** Bei der Matura schreibst du die Gleichungen als Ansatz auf, das Ergebnis darf der Rechner liefern.
+
+**GeoGebra** (CAS-Ansicht)
+1. Funktion mit Parametern festlegen: f(x) := a*x^3 + b*x^2 + c*x + d
+2. Jede Bedingung in eine eigene Zeile: f(0) = 0, f'(0) = 0, f(4) = 2, f'(4) = 0 (die Ableitung schreibst du mit Strich: f').
+3. Die vier Zeilen markieren und auf „Löse“ (x =) klicken. Oder alles in einer Zeile: Löse({f(0) = 0, f'(0) = 0, f(4) = 2, f'(4) = 0}, {a, b, c, d})
+
+Ergebnis: a = −[[1 | 16]], b = [[3 | 8]], c = 0, d = 0, also a = −0,0625 und b = 0,375.
+
+**TI-Nspire CAS** (Calculator)
+1. Define f(x)=a*x^3+b*x^2+c*x+d
+2. Die Ableitung als eigene Funktion: Define f1(x)=derivative(f(x),x) (f1 steht für f′)
+3. solve(f(0)=0 and f1(0)=0 and f(4)=2 and f1(4)=0,{a,b,c,d})
+
+Statt „and“ geht auch die Vorlage für Gleichungssysteme (Menü Algebra, „Gleichungssystem lösen“): Dort trägst du jede Bedingung in eine eigene Zeile ein.
+
+> **Technologie-Tipps**
+> Das Mal-Zeichen nie weglassen: a*x, nicht ax. Sonst ist „ax“ eine neue Variable.
+> Am TI-Nspire vorher alte Werte löschen (Menü Aktionen, „Lösche a–z“), sonst rechnet er mit gespeicherten Zahlen.
+> So viele Bedingungen eingeben, wie es Parameter gibt.
+> Bei Exponentialfunktionen liefert der Rechner auch a = −2. Nur a > 0 ist sinnvoll: Am TI-Nspire hilft der Zusatz „| a>0“ hinter solve(…).
+
+**Probier es aus:** Gesucht ist eine Polynomfunktion 3. Grades mit dem Hochpunkt H(−1 | 4) und dem Tiefpunkt T(1 | 0). Gib die Gleichungen in GeoGebra oder am TI-Nspire ein.
+
+[[Klick]]
+
+Die vier Bedingungen sind f(−1) = 4, f′(−1) = 0, f(1) = 0 und f′(1) = 0. Löse({f(−1) = 4, f'(−1) = 0, f(1) = 0, f'(1) = 0}, {a, b, c, d}) liefert a = 1, b = 0, c = −3 und d = 2, also f(x) = x³ − 3x + 2.""")
+
+A('Übung 3: Bedingungen und Technologie',['m6-fa-zuord','m6-fa-hochpunkt','m6-fa-symm3','m6-fa-tech'])
+
+T('Das Wichtigste auf einen Blick',"""| Funktionstyp | Parameter | so findest du sie |
+| k · x, k · √x, [[c | x]] | 1 | einen Punkt einsetzen |
+| k · x + d (linear) | 2 | zwei Punkte, Gleichungen subtrahieren |
+| c · aˣ (exponentiell) | 2 | zwei Punkte, Gleichungen dividieren |
+| a · x² + c (symmetrisch) | 2 | Scheitel und ein weiterer Punkt |
+| a · x³ + b · x² + c · x + d | 4 | vier Bedingungen, auch mit f′ und f″ |
+
+| Information | Gleichung |
+| Punkt P(2 | 5) liegt auf dem Graphen | f(2) = 5 |
+| schneidet die y-Achse bei 3 | f(0) = 3 |
+| Nullstelle bei 4 | f(4) = 0 |
+| Extremstelle (waagrechte Tangente) bei 1 | f′(1) = 0 |
+| Steigung 3 an der Stelle 1 | f′(1) = 3 |
+| Wendestelle bei 2 | f″(2) = 0 |
+
+**Typische Fehler:** beim Hochpunkt nur f′(1) = 0 aufschreiben und f(1) = 4 vergessen, x und y vertauschen (f(5) = 2 statt f(2) = 5), weniger Gleichungen als Parameter, bei Exponentialfunktionen subtrahieren statt dividieren, am Rechner „ax“ ohne Mal-Zeichen.""")
+
+A('Selbsttest',['m6-fa-st-param','m6-fa-st-wende','m6-fa-st-temperatur'])
+funktionen_aufsuchen=schritte
+
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
@@ -1103,8 +1402,10 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':1,
-   'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), Kostenkehre im Selbsttest, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion}]
+  {'id':'v-m6-kurvendiskussion','m':6,'v':2,'neu':'Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+   'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), Kostenkehre im Selbsttest, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
+  {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
+   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
