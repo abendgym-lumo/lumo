@@ -94,6 +94,7 @@ label.inl input{width:auto;min-height:22px}
 .f3{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
 .two.st{grid-template-columns:minmax(200px,270px) minmax(0,1fr)}
 @media(max-width:880px){.two,.two.st{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:881px){.two.st>.tlist{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow-y:auto;overscroll-behavior:contain;padding:3px 6px 3px 3px;margin:-3px -6px -3px -3px;scrollbar-width:thin;align-content:start}}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .sp{flex:1}
 .mut{color:var(--mut)}.small{font-size:14px}
@@ -1448,13 +1449,20 @@ const BANK=[
  fb:['','Degressiv heißt nicht fallend: Die Kosten steigen weiter, nur immer langsamer.','Linksgekrümmt (K″ > 0) ist progressiv. Degressiv ist eine Rechtskurve.','Das ist progressiv. Degressiv kostet jeder weitere Liter weniger als der vorige.','Die Kosten steigen, also sind die Grenzkosten positiv. Sie werden nur kleiner.'],
  hint:'Degressiv: Die Kosten steigen immer langsamer.',
  lsg:'Degressiv heißt: K steigt (K′(x) > 0), aber immer langsamer.\nDie Grenzkosten K′ nehmen ab, also ist K″(x) < 0.\nDer Graph von K ist dort rechtsgekrümmt.'},
-{id:'m6-kd-kosten-kehre',typ:'tabelle',m:6,th:'Wirtschaftsanwendungen',stufe:'training',gk:'AN 3.3',ti:'Kostenkehre berechnen',text:'Ein Betrieb produziert x Mengeneinheiten (ME) eines Produkts. Die Kosten in Geldeinheiten (GE) sind K(x) = 0,01x³ − 0,6x² + 15x + 100 (0 ≤ x ≤ 50). Bestimme die Kostenkehre und die kleinsten Grenzkosten. Hochzahlen tippst du mit ^, zum Beispiel x^2.',
- tab:[['K′(x) =','?T:x:0.03*x^2-1.2*x+15'],['K″(x) =','?T:x:0.06*x-1.2'],['Kostenkehre bei x =','?20'],['kleinste Grenzkosten K′(20) in GE pro ME','?3']],
+{id:'m6-kd-kosten-begriffe',typ:'tabelle',m:6,th:'Wirtschaftsanwendungen',stufe:'training',gk:'AN 1.3',ti:'Apfelsaft aus der Mosterei',text:'Eine Mosterei presst x Liter Apfelsaft pro Tag. Die Kosten in Euro sind K(x) = 0,0001x³ − 0,03x² + 4x + 300 (0 ≤ x ≤ 300). Die Fixkosten K(0) fallen auch an, wenn nichts gepresst wird. Der Rest, K(x) − K(0), heißt variable Kosten. Die Stückkosten (Durchschnittskosten) [[K(x) | x]] geben an, wie viel ein Liter im Durchschnitt kostet, die Grenzkosten K′(x), wie viel ein weiterer Liter ungefähr zusätzlich kostet. Verkauft wird der Liter um 6 €. Der Erlös (Umsatz) ist dann E(x) = 6x und der Gewinn G(x) = E(x) − K(x).',
+ tab:[['Fixkosten in €:','?300'],['variable Kosten bei 100 Litern in €:','?200'],['Stückkosten bei 100 Litern in € pro Liter:','?5'],['Grenzkosten bei 100 Litern in € pro Liter:','?1'],['Gewinn bei 100 Litern in €:','?100']],
+ fol:{2:'(c0+c1)/100',4:'600-(c0+c1)'},
+ fb:['K(0): Alle Summanden mit x fallen weg.','K(100) = 100 − 300 + 400 + 300 = 500, davon die Fixkosten abziehen.','Stückkosten = [[K(100) | 100]]','K′(x) = 0,0003x² − 0,06x + 4, dann x = 100 einsetzen.','Erlös E(100) = 6 · 100 = 600, davon die Kosten K(100) abziehen.'],
+ fe:{0:[['0','K(0) ist nicht 0: Die Fixkosten fallen auch an, wenn nichts gepresst wird.']],1:[['500','Das sind die gesamten Kosten K(100). Die variablen Kosten sind K(100) − K(0).']],2:[['2','[[200 | 100]] verteilt nur die variablen Kosten. Die Stückkosten enthalten auch die Fixkosten: [[500 | 100]].'],['1','Das sind die Grenzkosten K′(100). Die Stückkosten sind K(100) : 100.']],3:[['5','Das sind die Stückkosten, also der Durchschnitt. Die Grenzkosten sind K′(100).'],['500','Das sind die gesamten Kosten K(100). Gesucht ist K′(100).']],4:[['600','Das ist der Erlös E(100) = 6 · 100. Gewinn = Erlös − Kosten.'],['-100','Umgekehrt: Gewinn = Erlös − Kosten = 600 − 500.'],['1','So viel bleibt pro Liter (6 € − 5 €). Für 100 Liter mal 100.']]},
+ hint:'Fixkosten: x = 0 einsetzen. Stückkosten: Kosten durch Menge. Grenzkosten: K′ an der Stelle 100. Gewinn: Erlös minus Kosten.',
+ lsg:'Fixkosten: K(0) = 300 €\nK(100) = 0,0001 · 1 000 000 − 0,03 · 10 000 + 4 · 100 + 300 = 100 − 300 + 400 + 300 = 500\nvariable Kosten: 500 − 300 = 200 €\nStückkosten: [[500 | 100]] = 5 € pro Liter\nK′(x) = 0,0003x² − 0,06x + 4, also K′(100) = 3 − 6 + 4 = 1 € pro Liter\nIm Durchschnitt kostet ein Liter 5 €, ein weiterer Liter aber nur etwa 1 €: Die Fixkosten sind schon bezahlt.\nErlös: E(100) = 6 · 100 = 600 €\nGewinn: G(100) = E(100) − K(100) = 600 − 500 = 100 €\nKürzer: Pro Liter bleiben 6 € − 5 € = 1 €, bei 100 Litern also 100 €.'},
+{id:'m6-kd-kosten-kehre',typ:'tabelle',m:6,th:'Wirtschaftsanwendungen',stufe:'training',gk:'AN 3.3',ti:'Kostenkehre berechnen',text:'Ein Betrieb produziert x Mengeneinheiten (ME) eines Produkts. Die Kosten in Geldeinheiten (GE) sind K(x) = 0,01x³ − 0,6x² + 15x + 100 (0 ≤ x ≤ 50). Bestimme die Kostenkehre, die kleinsten Grenzkosten und die Stückkosten an dieser Stelle. Stückkosten sind die Kosten pro ME im Durchschnitt, also [[K(x) | x]]. Hochzahlen tippst du mit ^, zum Beispiel x^2.',
+ tab:[['K′(x) =','?T:x:0.03*x^2-1.2*x+15'],['K″(x) =','?T:x:0.06*x-1.2'],['Kostenkehre bei x =','?20'],['kleinste Grenzkosten K′(20) in GE pro ME','?3'],['Stückkosten bei 20 ME in GE pro ME','?12']],
  fol:{2:'-c1(0)/(c1(1)-c1(0))',3:'c0(c2)'},
- fb:['Leite Summand für Summand ab: (0,01x³)′ = 0,03x², die Fixkosten 100 fallen weg.','Leite K′ noch einmal ab.','Kostenkehre = Wendestelle: Setze K″(x) = 0 und löse nach x.','Setze x = 20 in K′ ein, nicht in K.'],
- fe:{0:[['0.03*x^2-0.6*x+15','Bei −0,6x² kommt die Hochzahl 2 als Faktor nach vorne: −0,6 · 2x = −1,2x.'],['0.03*x^2-1.2*x+15+100','Die Fixkosten 100 sind eine Konstante, ihre Ableitung ist 0.']],1:[['0.06*x','−1,2x abgeleitet ergibt −1,2. Das fällt nicht weg.']],2:[['0.05','Du hast 0,06 : 1,2 gerechnet. Aus 0,06x = 1,2 folgt x = 1,2 : 0,06 = 20.']],3:[['240','Das sind die Gesamtkosten K(20) = 80 − 240 + 300 + 100. Gesucht sind die Grenzkosten K′(20).'],['12','Das sind die Durchschnittskosten [[K(20) | 20]]. Gesucht sind die Grenzkosten K′(20).']]},
+ fb:['Leite Summand für Summand ab: (0,01x³)′ = 0,03x², die Fixkosten 100 fallen weg.','Leite K′ noch einmal ab.','Kostenkehre = Wendestelle: Setze K″(x) = 0 und löse nach x.','Setze x = 20 in K′ ein, nicht in K.','K(20) = 240, dann durch die Menge 20 dividieren.'],
+ fe:{0:[['0.03*x^2-0.6*x+15','Bei −0,6x² kommt die Hochzahl 2 als Faktor nach vorne: −0,6 · 2x = −1,2x.'],['0.03*x^2-1.2*x+15+100','Die Fixkosten 100 sind eine Konstante, ihre Ableitung ist 0.']],1:[['0.06*x','−1,2x abgeleitet ergibt −1,2. Das fällt nicht weg.']],2:[['0.05','Du hast 0,06 : 1,2 gerechnet. Aus 0,06x = 1,2 folgt x = 1,2 : 0,06 = 20.']],3:[['240','Das sind die Gesamtkosten K(20) = 80 − 240 + 300 + 100. Gesucht sind die Grenzkosten K′(20).'],['12','Das sind die Stückkosten [[K(20) | 20]]. Gesucht sind die Grenzkosten K′(20).']],4:[['3','Das sind die Grenzkosten K′(20). Die Stückkosten sind [[K(20) | 20]].'],['240','Das sind die gesamten Kosten K(20). Dividiere noch durch die Menge 20.']]},
  hint:'Kostenkehre = Wendestelle von K: K″(x) = 0. Dort sind die Grenzkosten K′ am kleinsten.',
- lsg:'K′(x) = 0,03x² − 1,2x + 15\nK″(x) = 0,06x − 1,2\n0,06x − 1,2 = 0 | + 1,2\n0,06x = 1,2 | : 0,06\nx = 20 (K″ wechselt dort das Vorzeichen)\nK′(20) = 0,03 · 400 − 1,2 · 20 + 15 = 12 − 24 + 15 = 3\nBei 20 ME kostet eine weitere ME nur ungefähr 3 GE zusätzlich.'},
+ lsg:'K′(x) = 0,03x² − 1,2x + 15\nK″(x) = 0,06x − 1,2\n0,06x − 1,2 = 0 | + 1,2\n0,06x = 1,2 | : 0,06\nx = 20 (K″ wechselt dort das Vorzeichen)\nK′(20) = 0,03 · 400 − 1,2 · 20 + 15 = 12 − 24 + 15 = 3\nBei 20 ME kostet eine weitere ME nur ungefähr 3 GE zusätzlich.\nStückkosten: [[K(20) | 20]] = [[240 | 20]] = 12 GE pro ME. Im Durchschnitt kostet eine ME also viel mehr, weil die Fixkosten mitgezählt werden.'},
 {id:'m6-kd-kosten-graph',typ:'luecke',m:6,th:'Wirtschaftsanwendungen',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Kostenverlauf am Graphen',text:'Die Abbildung zeigt den Graphen der Kostenfunktion K eines Betriebs (x in ME, K(x) in GE). Die Kostenkehre liegt bei x = 30. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Für x > 30 ist der Kostenverlauf {{progressiv|degressiv|linear}}, denn dort gilt {{K″(x) > 0|K″(x) < 0|K′(x) < 0}}.',
  graph:{x:'x in ME',y:'K(x) in GE',xmin:0,xmax:60,xstep:10,ymin:0,ymax:500,ystep:100,kurven:[{name:'K',f:'0.005*x^3-0.45*x^2+15*x+100',von:0,bis:60}],marken:[{x:30,y:280,t:'Kostenkehre',pos:'u'}]},
  fb:['Rechts von der Kostenkehre ist der Graph eine Linkskurve: Die Kosten steigen immer schneller.','Linkskurve heißt K″(x) > 0. K′(x) < 0 würde heißen, dass die Kosten fallen.'],
@@ -2176,6 +2184,11 @@ function render(){
   if(op.length){const ds=app.querySelectorAll('details');op.forEach(i=>{if(ds[i])ds[i].open=true});window.scrollTo(0,sy)}
   fqApply();
 }
+{const _rd=render;render=function(){const o=document.querySelector('.two.st>.tlist'),k=o?o.children.length+'|'+(o.firstElementChild?.textContent||''):'',y=o?o.scrollTop:0;
+ const r=_rd.apply(this,arguments);const n=document.querySelector('.two.st>.tlist');
+ if(n&&getComputedStyle(n).position==='sticky'){if(k&&k===n.children.length+'|'+(n.firstElementChild?.textContent||''))n.scrollTop=y;
+  const c=n.querySelector('[aria-current=true]');if(c){const R=n.getBoundingClientRect(),q=c.getBoundingClientRect(),b=Math.min(R.bottom,innerHeight);if(q.top<R.top)n.scrollTop-=R.top-q.top+6;else if(q.bottom>b)n.scrollTop+=q.bottom-b+6}}
+ return r}}
 function renderTeacher(){
   const ERG=st.ltab==='auswertung'||st.ltab==='diagnose';if(ERG)st.ergT=st.ltab;
   const tabs=[['start','Übersicht'],['pfade','Lernpfade'],['pakete','Aufgabenpakete'],['test','Schularbeiten'],['bank','Aufgabenbank'],[st.ergT||'auswertung','Ergebnisse']];
@@ -2478,7 +2491,7 @@ const H={
   logout:()=>{location.href='./'},
   openP:v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();render()},
   closeP:async()=>{st.curP=null;if(st.testVon)return H.backTeacher();render()},
-  goT:v=>{st.curT=+v;st.askSubmit=false;render();window.scrollTo({top:0,behavior:'smooth'})},
+  goT:v=>{st.curT=+v;st.askSubmit=false;render();const c=document.querySelector('.two.st > .card');window.scrollTo({top:c?Math.max(0,c.getBoundingClientRect().top+window.scrollY-8):0,behavior:'smooth'})},
   sHint:()=>{const t=curTask();const r=curRec(t);if(!r.h){r.h=1;saveStudent()}render()},
   sShowL:()=>{const t=curTask();st.showL[t.id]=1;const r=curRec(t);r.l=1;saveStudent();render()},
   sCheck:()=>{const p=st.pakete.find(x=>x.id===st.curP);const t=curTask();const r=curRec(t);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);
@@ -3680,8 +3693,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-kurvendiskussion",
   "m": 6,
-  "v": 5,
-  "neu": "Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "v": 6,
+  "neu": "Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -3958,6 +3971,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 3: Kosten",
     "aufgaben": [
      "m6-kd-kosten-deuten",
+     "m6-kd-kosten-begriffe",
      "m6-kd-kosten-kehre",
      "m6-kd-kosten-graph"
     ]
@@ -3965,7 +3979,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Eigenschaft | Bedingung | Grippewelle |\n| streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |\n| streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |\n| Hochpunkt | f′ = 0, Wechsel von + nach − (oder f″ < 0) | Tag 10, 1000 Erkrankte |\n| Tiefpunkt | f′ = 0, Wechsel von − nach + (oder f″ > 0) | keiner im Inneren, E(0) = 0 am Rand |\n| linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |\n| rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |\n| Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |\n\n**Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten.\n\n**Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.\n\n**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0."
+    "text": "| Eigenschaft | Bedingung | Grippewelle |\n| streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |\n| streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |\n| Hochpunkt | f′ = 0, Wechsel von + nach − (oder f″ < 0) | Tag 10, 1000 Erkrankte |\n| Tiefpunkt | f′ = 0, Wechsel von − nach + (oder f″ > 0) | keiner im Inneren, E(0) = 0 am Rand |\n| linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |\n| rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |\n| Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |\n\n**Bei Kosten:** degressiv heißt K″(x) < 0, die Grenzkosten fallen. Progressiv heißt K″(x) > 0, die Grenzkosten steigen. Die Kostenkehre ist der Wendepunkt von K, dort sind die Grenzkosten am kleinsten. Fixkosten K(0), variable Kosten K(x) − K(0), Stückkosten [[K(x) | x]], Grenzkosten K′(x), Gewinn = Erlös − Kosten.\n\n**Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.\n\n**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0."
    },
    {
     "typ": "aufgaben",
@@ -10306,7 +10320,7 @@ async function start(){
   render();
 }
 H.openP=v=>{st.curP=v;st.curT=0;st.fb={};st.askSubmit=false;ensureRec();presetSim();render()};
-H.goT=v=>{st.curT=+v;st.askSubmit=false;presetSim();render();window.scrollTo({top:0,behavior:'smooth'})};
+H.goT=v=>{st.curT=+v;st.askSubmit=false;presetSim();render();const c=document.querySelector('.two.st > .card');window.scrollTo({top:c?Math.max(0,c.getBoundingClientRect().top+window.scrollY-8):0,behavior:'smooth'})};
 const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({role:st.role,ltab:st.ltab,bm:st.bm,bth:st.bth,sel:st.sel,aus:st.aus,curP:st.curP,curT:st.curT,stud:st.stud?{name:st.stud.name,klasse:st.stud.klasse}:null}));
 async function boot(d){d=d||{};await start();Object.assign(st,{ltab:d.ltab||st.ltab,bm:d.bm||st.bm,bth:d.bth||'',sel:d.sel||null,aus:d.aus||null});if(d.role&&(d.role!=='lehrer'||S.canTeach))st.role=d.role;if(d.stud&&klasseById(d.stud.klasse)){await openStudent(d.stud.name,d.stud.klasse);if(d.curP&&st.pakete.some(p=>p.id===d.curP)){st.curP=d.curP;st.curT=d.curT||0;ensureRec()}}render()}
