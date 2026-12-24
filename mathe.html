@@ -1195,6 +1195,64 @@ const BANK=[
  {text:'Berechne B′(10) in Personen pro Stunde.',f:'160',u:'',pkt:1,lsg:'B′(10) = −16 · (10 − 8) · (10 − 15) = −16 · 2 · (−5) = 160\nUm 10 Uhr nimmt die Anzahl der Personen im Bad momentan um 160 Personen pro Stunde zu.',err:[['-160','Vorzeichen: −16 · 2 · (−5) = +160.']]},
  {typ:'mc',text:'Was gilt um 17 Uhr?',opts:['B′(17) < 0: Es verlassen mehr Personen das Bad, als neue kommen.','B(17) < 0: Es sind weniger als null Personen im Bad.','Um 17 Uhr kommen keine Personen mehr ins Bad.','Um 17 Uhr ist das Bad leer.'],fb:['','Negativ ist die Änderungsrate B′(17), nicht die Anzahl B(17).','B′ ist die Bilanz aus Kommen und Gehen. B′ < 0 heißt nur: Es gehen mehr, als kommen.','Die Anzahl nimmt ab, aber leer ist das Bad erst gegen Schluss. Ein negativer Wert von B′ sagt nur, dass es weniger werden.'],pkt:1,lsg:'B′(17) = −16 · 9 · 2 = −288 < 0 (auch am Graphen ablesbar).\nDie Anzahl der Personen nimmt um 17 Uhr ab: Es gehen mehr, als kommen.\nWie viele Personen im Bad sind, kann man aus dem Graphen von B′ nicht ablesen.'}],
  hint:'B′ ist die Änderungsrate: B′ > 0 heißt, die Anzahl wächst. Der höchste Stand ist dort, wo B′ von + nach − wechselt. Am schnellsten wächst B im Hochpunkt von B′.'},
+/* --- Kurvendiskussion (Johannes 24.12.2026, AN 3.3: Monotonie, lokale Extrema, Krümmung, Wendestellen; Aufgaben mit Zwischenergebnissen) --- */
+{id:'m6-kd-extrem',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.3',ti:'Hoch- und Tiefpunkt berechnen',text:'Gegeben ist die Funktion f mit f(x) = x³ − 6x² + 9x + 1. Berechne die lokalen Extrempunkte. Gib zuerst f′(x) an.',
+ tab:[['f′(x) =','?T:x:3*x^2-12*x+9'],['Hochpunkt: x =','?1'],['Hochpunkt: y = f(x) =','?5'],['Tiefpunkt: x =','?3'],['Tiefpunkt: y = f(x) =','?1']],
+ fol:{2:'c1^3-6*c1^2+9*c1+1',4:'c3^3-6*c3^2+9*c3+1'},
+ fb:['Potenzregel für jeden Summanden, die Konstante fällt weg.','f′(x) = 0 lösen: 3x² − 12x + 9 = 0, durch 3 dividieren.','In f einsetzen, nicht in f′.','Die zweite Lösung von f′(x) = 0.','In f einsetzen, nicht in f′.'],
+ fe:{0:[['3*x^2-12*x+10','Die Konstante 1 fällt beim Ableiten weg.'],['3*x^2-6*x+9','(−6x²)′ = −12x.']],1:[['3','Bei x = 3 wechselt f′ von − nach +: Das ist der Tiefpunkt.']],2:[['0','f′(1) = 0 ist die Steigung. Die y-Koordinate ist f(1) = 1 − 6 + 9 + 1.']],3:[['1','Bei x = 1 wechselt f′ von + nach −: Das ist der Hochpunkt.']],4:[['0','f′(3) = 0 ist die Steigung. Die y-Koordinate ist f(3) = 27 − 54 + 27 + 1.']]},
+ hint:'f′(x) = 0 lösen. Dann mit dem Vorzeichenwechsel von f′ entscheiden, was Hoch- und was Tiefpunkt ist. Die y-Koordinaten kommen aus f.',
+ lsg:'f′(x) = 3x² − 12x + 9\n3x² − 12x + 9 = 0 | : 3\nx² − 4x + 3 = 0\nx = 2 ± √(4 − 3) = 2 ± 1, also x₁ = 1 und x₂ = 3\nf′ ist eine nach oben offene Parabel: + vor 1, − zwischen 1 und 3, + nach 3\nBei x = 1 von + nach −: Hochpunkt, f(1) = 1 − 6 + 9 + 1 = 5, also H(1 | 5)\nBei x = 3 von − nach +: Tiefpunkt, f(3) = 27 − 54 + 27 + 1 = 1, also T(3 | 1)'},
+{id:'m6-kd-monotonie',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Monotonieintervall',text:'Gegeben ist die Funktion f mit f(x) = x³ − 3x². In welchem Intervall ist f streng monoton fallend?',
+ opts:['[0; 2]','[0; 3]','[1; 2]','(−∞; 0] und [2; ∞)','[−2; 0]'],
+ fb:['','0 und 3 sind die Nullstellen von f. Für die Monotonie brauchst du die Nullstellen von f′.','Bei x = 1 ist die Wendestelle. f fällt schon ab x = 0.','Dort ist f′(x) > 0: f steigt.','f′(−1) = 3 + 6 = 9 > 0: Dort steigt f.'],
+ hint:'Berechne f′(x) und seine Nullstellen. Wo ist f′(x) < 0?',
+ lsg:'f′(x) = 3x² − 6x = 3x · (x − 2)\nNullstellen von f′: x = 0 und x = 2\nf′ ist eine nach oben offene Parabel, zwischen 0 und 2 negativ.\nAlso ist f in [0; 2] streng monoton fallend.'},
+{id:'m6-kd-param-extrem',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Extremstellen mit Parameter',text:'Gegeben ist die Funktion f mit f(x) = x³ − 3a² · x und einem Parameter a > 0. Welche Aussage über die lokalen Extremstellen von f ist richtig?',
+ opts:['Hochpunkt bei x = −a, Tiefpunkt bei x = a','Hochpunkt bei x = a, Tiefpunkt bei x = −a','Hochpunkt bei x = −a², Tiefpunkt bei x = a²','f hat nur eine Extremstelle, bei x = 0.','Hochpunkt bei x = −√3 · a, Tiefpunkt bei x = √3 · a'],
+ fb:['','f′ ist eine nach oben offene Parabel: + vor −a, − zwischen −a und a. Bei −a wechselt f′ von + nach −: Hochpunkt.','3x² = 3a² ergibt x² = a², also x = ±a, nicht ±a².','x = 0 ist eine Nullstelle von f und die Wendestelle, aber f′(0) = −3a² ≠ 0.','±√3 · a sind Nullstellen von f, denn x³ − 3a² · x = x · (x² − 3a²). Gesucht sind die Nullstellen von f′.'],
+ hint:'Leite ab: a ist eine Zahl, (3a² · x)′ = 3a². Löse dann f′(x) = 0.',
+ lsg:'f′(x) = 3x² − 3a²\n3x² − 3a² = 0 | + 3a²\n3x² = 3a² | : 3\nx² = a² | ±√\nx = ±a\nf′ ist eine nach oben offene Parabel: + für x < −a, − zwischen −a und a, + für x > a.\nHochpunkt bei x = −a, Tiefpunkt bei x = a.\nMit f″(x) = 6x: f″(−a) = −6a < 0 bestätigt den Hochpunkt.'},
+{id:'m6-kd-wende',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 3.3',ti:'Wendepunkt und Wendetangente',text:'Weiter mit f(x) = x³ − 6x² + 9x + 1 und f′(x) = 3x² − 12x + 9. Berechne den Wendepunkt und die Gleichung der Wendetangente y = k · x + d.',
+ tab:[['f″(x) =','?T:x:6*x-12'],['Wendestelle: x =','?2'],['y-Koordinate: f(x) =','?3'],['Steigung im Wendepunkt: k = f′(x) =','?-3'],['Wendetangente: d =','?9']],
+ fol:{2:'c1^3-6*c1^2+9*c1+1',3:'3*c1^2-12*c1+9',4:'c2-c3*c1'},
+ fb:['Leite f′(x) = 3x² − 12x + 9 noch einmal ab.','f″(x) = 0 lösen.','In f einsetzen.','In f′ einsetzen.','Setze den Wendepunkt in y = k · x + d ein und löse nach d.'],
+ fe:{0:[['6*x+9','Die Konstante 9 fällt beim Ableiten weg, aus −12x wird −12.'],['3*x^2-12*x+9','Das ist f′(x). Leite noch einmal ab.']],1:[['1','Bei x = 1 ist der Hochpunkt (f′ = 0). Für die Wendestelle löse f″(x) = 0.']],2:[['0','f″(2) = 0. Die y-Koordinate ist f(2) = 8 − 24 + 18 + 1.']],3:[['0','Im Wendepunkt ist die Tangente nicht waagrecht: f′(2) = 12 − 24 + 9.']],4:[['3','3 ist die y-Koordinate des Wendepunkts. Setze W in y = −3x + d ein: 3 = −6 + d.'],['-3','d = y − k · x = 3 − (−3) · 2.']]},
+ hint:'Wendestelle: f″(x) = 0. Die Steigung der Wendetangente ist f′ an der Wendestelle.',
+ lsg:'f″(x) = 6x − 12\n6x − 12 = 0 | + 12\n6x = 12 | : 6\nx = 2 (f″ wechselt dort das Vorzeichen)\nf(2) = 8 − 24 + 18 + 1 = 3, also W(2 | 3)\nk = f′(2) = 12 − 24 + 9 = −3\n3 = −3 · 2 + d, also d = 9\nWendetangente: y = −3x + 9\nDer Wendepunkt liegt genau in der Mitte zwischen H(1 | 5) und T(3 | 1).'},
+{id:'m6-kd-kruemmung',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Krümmung am Graphen',text:'Abgebildet ist der Graph einer Polynomfunktion f dritten Grades mit dem Tiefpunkt bei x = −1 und dem Hochpunkt bei x = 3. Welche zwei Aussagen sind richtig?',
+ graph:{x:'x',y:'f(x)',xmin:-2.5,xmax:4.5,xstep:1,ymin:-3,ymax:8,ystep:1,kurven:[{name:'f',f:'-0.25*x^3+0.75*x^2+2.25*x'}]},
+ opts:['f ist im Intervall (−∞; 1] linksgekrümmt.','f″(3) < 0','f ist im Intervall [−1; 3] rechtsgekrümmt.','f′(1) = 0','f″(−1) < 0'],
+ fb:['','','Bei x = 1 wechselt die Krümmung: Von −1 bis 1 ist der Graph eine Linkskurve, erst danach eine Rechtskurve.','Bei x = 1 ist der Graph am steilsten (Wendestelle), die Tangente ist dort nicht waagrecht.','Im Tiefpunkt ist der Graph eine Linkskurve: f″(−1) > 0.'],
+ hint:'Im Tiefpunkt ist der Graph eine Linkskurve (f″ > 0), im Hochpunkt eine Rechtskurve (f″ < 0). Dazwischen liegt die Wendestelle.',
+ lsg:'Eine Polynomfunktion 3. Grades hat genau eine Wendestelle, hier in der Mitte zwischen −1 und 3: x = 1.\nLinks davon, auch im Tiefpunkt, ist der Graph linksgekrümmt ✓\nRechts davon, auch im Hochpunkt, ist er rechtsgekrümmt: f″(3) < 0 ✓\nIn [−1; 3] wechselt die Krümmung bei x = 1.\nBei x = 1 ist die Steigung am größten, f′(1) ≠ 0.\nIm Tiefpunkt ist f″(−1) > 0.'},
+{id:'m6-kd-param-wende',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Wendestelle mit Parametern',text:'Gegeben ist die Funktion f mit f(x) = a · x³ + b · x² und a ≠ 0. An welcher Stelle hat f seine Wendestelle?',
+ opts:['x = −[[b | 3a]]','x = −[[2b | 3a]]','x = −[[b | a]]','x = [[b | 3a]]','x = 0'],
+ fb:['','Dort ist f′(x) = 0: Das ist eine Extremstelle. Für die Wendestelle brauchst du f″(x) = 0.','Das ist eine Nullstelle von f, denn a · x³ + b · x² = x² · (a · x + b).','Vorzeichen: 6a · x + 2b = 0 ergibt 6a · x = −2b.','Bei x = 0 ist f′(0) = 0, also eine Extremstelle. f″(0) = 2b ist nur für b = 0 null.'],
+ hint:'f′(x) = 3a · x² + 2b · x. Bilde f″(x) und löse f″(x) = 0.',
+ lsg:'f′(x) = 3a · x² + 2b · x\nf″(x) = 6a · x + 2b\n6a · x + 2b = 0 | − 2b\n6a · x = −2b | : (6a)\nx = −[[2b | 6a]] = −[[b | 3a]]\nf″ ist eine Gerade mit der Steigung 6a ≠ 0, wechselt also das Vorzeichen: Wendestelle.'},
+{id:'m6-kd-st-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Eigenschaften einer Polynomfunktion',text:'Gegeben ist die Funktion f mit f(x) = x⁴ − 4x³. Welche zwei Aussagen sind richtig?',
+ opts:['f hat genau eine lokale Extremstelle.','f hat an den Stellen x = 0 und x = 2 Wendestellen.','f hat an der Stelle x = 0 eine lokale Maximumstelle.','f ist im Intervall [0; 2] linksgekrümmt.','Der Tiefpunkt von f ist T(3 | 0).'],
+ fb:['','','f′(x) = 4x² · (x − 3): Bei x = 0 ist f′ links und rechts negativ, es gibt keinen Vorzeichenwechsel. Das ist ein Sattelpunkt.','f″(x) = 12x · (x − 2) ist zwischen 0 und 2 negativ: rechtsgekrümmt.','f′(3) = 0 ist die Steigung. Die y-Koordinate ist f(3) = 81 − 108 = −27.'],
+ hint:'f′ und f″ bestimmen und herausheben. Bei jeder Nullstelle von f′ den Vorzeichenwechsel prüfen.',
+ lsg:'f′(x) = 4x³ − 12x² = 4x² · (x − 3)\nNullstellen von f′: x = 0 (doppelt, kein Vorzeichenwechsel: Sattelpunkt) und x = 3 (von − nach +: Tiefpunkt)\nAlso genau eine Extremstelle ✓, mit T(3 | −27)\nf″(x) = 12x² − 24x = 12x · (x − 2)\nNullstellen x = 0 und x = 2, jeweils mit Vorzeichenwechsel: zwei Wendestellen ✓\nZwischen 0 und 2 ist f″ < 0: rechtsgekrümmt.'},
+{id:'m6-kd-st-zuord',typ:'zuord',fest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Monotonie und Krümmung zuordnen',text:'Ordne den beiden Beschreibungen jeweils den passenden Graphen aus A bis D zu. Die Bedingungen gelten im ganzen abgebildeten Bereich.',
+ bilder:[{t:'A',alt:'steigt und wird immer steiler',g:{xmin:0,xmax:4,ymin:0,ymax:4,xstep:1,ystep:1,x:'x',kurven:[{f:'0.25*x^2'}]}},
+  {t:'B',alt:'fällt und wird immer flacher',g:{xmin:0,xmax:4,ymin:0,ymax:4,xstep:1,ystep:1,x:'x',kurven:[{f:'0.25*(x-4)^2'}]}},
+  {t:'C',alt:'steigt und wird immer flacher',g:{xmin:0,xmax:4,ymin:0,ymax:4,xstep:1,ystep:1,x:'x',kurven:[{f:'4-0.25*(x-4)^2'}]}},
+  {t:'D',alt:'fällt und wird immer steiler',g:{xmin:0,xmax:4,ymin:0,ymax:4,xstep:1,ystep:1,x:'x',kurven:[{f:'4-0.25*x^2'}]}}],
+ paare:[['f′(x) > 0 und f″(x) < 0','C'],['f′(x) < 0 und f″(x) > 0','B']],extra:['A','D'],
+ hint:'f′ > 0: Der Graph steigt. f″ > 0: Linkskurve, die Steigung nimmt zu. f″ < 0: Rechtskurve, die Steigung nimmt ab.',
+ lsg:'f′ > 0: Der Graph steigt (A oder C). f″ < 0: Rechtskurve, die Steigung nimmt ab: C.\nf′ < 0: Der Graph fällt (B oder D). f″ > 0: Linkskurve, die Steigung nimmt zu, der Graph wird flacher: B.\nA steigt immer steiler (f′ > 0, f″ > 0), D fällt immer steiler (f′ < 0, f″ < 0).'},
+{id:'m6-kd-st-kosten',typ:'teile',m:6,th:'Wirtschaftsanwendungen',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Kosten einer Lampenproduktion (Kontext)',
+ text:'Ein Betrieb stellt Fahrradlampen her. Die Kosten in Euro für x Lampen pro Tag beschreibt K(x) = 0,001x³ − 0,09x² + 4x + 200 (0 ≤ x ≤ 80). Die Ableitung K′ heißt Grenzkosten: Sie gibt ungefähr an, wie viel eine zusätzliche Lampe kostet. Gib bei Rechnungen nur die Zahl ein.',
+ graph:{x:'x in Stück',y:'K(x) in €',xmin:0,xmax:80,xstep:10,ymin:0,ymax:500,ystep:100,kurven:[{name:'K',f:'0.001*x^3-0.09*x^2+4*x+200',von:0,bis:80}]},teile:[
+ {text:'Berechne die Grenzkosten bei 10 Lampen pro Tag, K′(10), in Euro pro Lampe.',f:'2.5',u:'',pkt:1,lsg:'K′(x) = 0,003x² − 0,18x + 4\nK′(10) = 0,3 − 1,8 + 4 = 2,5\nBei 10 Lampen kostet eine zusätzliche Lampe ungefähr 2,50 €.',err:[['232','Das sind die Gesamtkosten K(10) = 1 − 9 + 40 + 200. Gesucht sind die Grenzkosten K′(10).'],['2.2','(4x)′ = 4: K′(10) = 0,3 − 1,8 + 4.']]},
+ {text:'Bei welcher Stückzahl liegt die Kostenkehre, also die Wendestelle von K?',f:'30',u:'',pkt:1,lsg:'K″(x) = 0,006x − 0,18\n0,006x − 0,18 = 0 | + 0,18\n0,006x = 0,18 | : 0,006\nx = 30 (K″ wechselt dort das Vorzeichen)',err:[['1.3','1,30 € pro Lampe sind die Grenzkosten an der Kostenkehre. Gesucht ist die Stückzahl.'],['266','Das sind die Kosten K(30). Gesucht ist die Stückzahl.']]},
+ {typ:'mc',text:'Was bedeutet das für 0 < x < 30?',opts:['K ist rechtsgekrümmt: Die Kosten steigen, aber jede weitere Lampe kostet weniger als die vorige.','K ist linksgekrümmt: Jede weitere Lampe kostet mehr als die vorige.','K fällt: Mehr Lampen kosten insgesamt weniger.','Die Grenzkosten K′ sind dort negativ.'],fb:['','K″(x) < 0 für x < 30: Das ist eine Rechtskurve. Linksgekrümmt (immer teurer) ist K erst ab 30 Stück.','K′(x) > 0: Die Gesamtkosten steigen mit jeder Lampe.','K′(10) = 2,5 > 0. Die Grenzkosten werden nur kleiner, bleiben aber positiv.'],pkt:1,lsg:'K″(x) = 0,006x − 0,18 < 0 für x < 30: rechtsgekrümmt.\nDie Grenzkosten K′ nehmen ab: Jede weitere Lampe kostet etwas weniger als die vorige (degressiver Kostenverlauf).\nAb 30 Stück ist K linksgekrümmt: Jede weitere Lampe kostet mehr (progressiv).'},
+ {text:'Berechne die kleinsten Grenzkosten in Euro pro Lampe.',f:'1.3',u:'',pkt:1,lsg:'Die Grenzkosten sind an der Kostenkehre am kleinsten (Tiefpunkt von K′):\nK′(30) = 0,003 · 900 − 0,18 · 30 + 4 = 2,7 − 5,4 + 4 = 1,3\nEine zusätzliche Lampe kostet dort ungefähr 1,30 €.',err:[['266','Das sind die Gesamtkosten K(30) = 27 − 81 + 120 + 200. Gesucht sind die Grenzkosten K′(30).'],['30','30 ist die Stückzahl. Gesucht sind die Grenzkosten K′(30).']]},
+ {typ:'mc',text:'Warum hat K keine lokale Extremstelle?',opts:['Die Gleichung K′(x) = 0 hat keine Lösung, denn die Diskriminante ist negativ.','Weil die Gleichung K″(x) = 0 nur eine Lösung hat.','Weil K(0) = 200 nicht null ist.','Weil K eine Polynomfunktion 3. Grades ist.'],fb:['','K″(x) = 0 liefert die Wendestelle. Für Extremstellen brauchst du K′(x) = 0.','K(0) ist der Schnittpunkt mit der y-Achse (Fixkosten). Mit Extremstellen hat das nichts zu tun.','x³ − 3x hat auch Grad 3 und zwei Extremstellen. Entscheidend ist, ob K′(x) = 0 eine Lösung hat.'],pkt:1,lsg:'0,003x² − 0,18x + 4 = 0 | : 0,003\nx² − 60x + [[4000 | 3]] = 0\nx = 30 ± √(900 − [[4000 | 3]]): Unter der Wurzel steht eine negative Zahl, es gibt keine Lösung.\nK′ ist immer positiv: Die Kosten steigen mit jeder Lampe, ein Hoch- oder Tiefpunkt kommt nicht vor.'}],
+ hint:'Grenzkosten: K′(x). Kostenkehre: K″(x) = 0. Extremstellen: K′(x) = 0.'},
 /* ===== M7 ===== */
 {id:'m-i-stamm',stufe:'basis',typ:'mc',m:7,th:'Integralrechnung',ti:'Stammfunktion',text:'Welche Funktion ist eine Stammfunktion von f(x) = 3x²?',opts:['F(x) = x³ + 5','F(x) = 6x','F(x) = 3x³','F(x) = [[x³ | 3]]'],fb:['','Das ist die Ableitung von f, nicht die Stammfunktion.','Leite zur Kontrolle ab: (3x³)′ = 9x².','Leite zur Kontrolle ab: ([[x³ | 3]])′ = x².'],hint:'Probe: Die Ableitung von F muss f ergeben. Eine Konstante darf dazukommen.',lsg:'(x³ + 5)′ = 3x². Jede Funktion x³ + c ist eine Stammfunktion.'},
 {id:'m-i-berechnen',stufe:'training',m:7,th:'Integralrechnung',ti:'Bestimmtes Integral',text:'Berechne das Integral von 0 bis {b} über f(x) = 2x.',vars:{b:{w:[2,3,4,5]}},f:'b^2',u:'',hint:'Stammfunktion F(x) = x². Dann F({b}) − F(0).',lsg:'F(x) = x²: F({b}) − F(0) = {=b*b} − 0 = {=ERG}',err:[['2*b','Das ist f({b}). Du brauchst die Stammfunktion F(x) = x².']]},
@@ -3325,6 +3383,217 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-ga-st-zuord",
      "m6-ga-st-wer",
      "m6-ga-st-freibad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m6-kurvendiskussion",
+  "m": 6,
+  "v": 1,
+  "titel": "Kurvendiskussion",
+  "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), Kostenkehre im Selbsttest, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "[[Grafik 1]]\n\nIn einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“\n\n**Widerspricht sich das?**\n\n[[Klick]]\n\nNein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.\n\nSolche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:\n1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)\n2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)\n3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)\n4. Wo liegen Wendepunkte? (mit f″)\n\nDas Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
+    "graphs": [
+     {
+      "x": "t in Tagen",
+      "y": "E(t) Erkrankte",
+      "xmin": 0,
+      "xmax": 15,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 1100,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "E",
+        "f": "-2*x^3+30*x^2",
+        "von": 0,
+        "bis": 15
+       }
+      ],
+      "unter": "Modell einer Grippewelle: E(t) = −2t³ + 30t² ist die Zahl der Erkrankten, t die Zeit in Tagen nach dem Ausbruch (0 ≤ t ≤ 15)."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Steigt oder fällt? Die Monotonie",
+    "text": "Die Zahl der Erkrankten wächst, solange ihre Änderungsrate E′(t) positiv ist.\n\n**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.\n\n> **Monotonie**\n> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.\n> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.\n> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).\n\n**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht.",
+    "graphs": [
+     {
+      "x": "t in Tagen",
+      "y": "E(t) Erkrankte",
+      "xmin": 0,
+      "xmax": 15,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 1100,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "E steigt",
+        "f": "-2*x^3+30*x^2",
+        "von": 0,
+        "bis": 10,
+        "farbe": "#1e8449",
+        "strich": "",
+        "at": 120
+       },
+       {
+        "name": "E fällt",
+        "f": "-2*x^3+30*x^2",
+        "von": 10,
+        "bis": 15,
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 10,
+        "y": 1000,
+        "t": "H(10 | 1000)",
+        "pos": "o"
+       }
+      ],
+      "unter": "Grün: E steigt, E′(t) > 0. Rot: E fällt, E′(t) < 0. Dazwischen der Hochpunkt."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Hoch- und Tiefpunkte berechnen",
+    "text": "**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIm Hochpunkt ist die Tangente waagrecht, also E′(t) = 0:\n\n~ −6t² + 60t = 0 | herausheben\n~ 6t · (10 − t) = 0 | Produkt-Null-Satz\n~ t₁ = 0 oder t₂ = 10\n\nBei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:\n\n~ E(10) = −2 · 1000 + 30 · 100 = 1000\n\nAm Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).\n\nUnd t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.\n\n> **Lokale Extremstellen berechnen**\n> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.\n> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.\n> 3. Die y-Koordinate mit f berechnen, nicht mit f′.\n\n**Mit Technologie:** In GeoGebra liefert Extremum(f) die Hoch- und Tiefpunkte einer Polynomfunktion. Am TI-Nspire löst solve(d(f(x), x) = 0, x) die Gleichung f′(x) = 0.",
+    "graphs": [
+     {
+      "x": "t in Tagen",
+      "y": "E(t) Erkrankte",
+      "xmin": 0,
+      "xmax": 15,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 1100,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "E",
+        "f": "-2*x^3+30*x^2",
+        "von": 0,
+        "bis": 15
+       },
+       {
+        "name": "Tangente",
+        "f": "1000",
+        "von": 6.5,
+        "bis": 13.5,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 10,
+        "y": 1000,
+        "t": "H(10 | 1000)",
+        "pos": "u"
+       }
+      ],
+      "unter": "Im Hochpunkt ist die Tangente waagrecht: E′(10) = 0."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Monotonie, Hoch- und Tiefpunkte",
+    "aufgaben": [
+     "m6-kd-extrem",
+     "m6-kd-monotonie",
+     "m6-kd-param-extrem"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Linkskurve oder Rechtskurve? Die Krümmung",
+    "text": "Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.\n\n**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**\n\n[[Klick]]\n\n[[Animation kruemmung]]\n\nBis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.\n\nOb f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.\n\n~ E′(t) = −6t² + 60t\n~ E″(t) = −12t + 60\n\nE″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt.\n\n> **Krümmung**\n> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.\n> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.\n> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit dem Auto durch die Kurven",
+    "text": "Eine Straße verläuft wie der Graph von f(x) = x³ − 3x: zuerst eine Rechtskurve, dann eine Linkskurve.\n\n**Wie dreht die Fahrerin das Lenkrad? Gibt es eine Stelle, an der es gerade steht?**\n\n[[Klick]]\n\n[[Bild kurvenauto]]\n\nIn der Rechtskurve ist f″(x) < 0, das Lenkrad ist nach rechts gedreht. In der Linkskurve ist f″(x) > 0, das Lenkrad ist nach links gedreht. Dazwischen gibt es eine Stelle ohne Kurve: Das Lenkrad steht kurz gerade, weil die Krümmung wechselt. Dort ist f″(x) = 0. Diese Stelle heißt **Wendestelle**, der Punkt auf dem Graphen **Wendepunkt**.\n\n> **Smiley-Trick**\n> f″ > 0 ist positiv, der Mund lacht ∪: Der Graph ist eine Linkskurve.\n> f″ < 0 ist negativ, der Mund ist traurig ∩: Der Graph ist eine Rechtskurve.\n\nProbier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße."
+   },
+   {
+    "typ": "text",
+    "titel": "Wendepunkte",
+    "text": "Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.\n\n**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**\n\n[[Klick]]\n\nGesucht ist der Hochpunkt von E′, also eine Nullstelle von E″:\n\n~ −12t + 60 = 0 | + 12t\n~ 60 = 12t | : 12\n~ t = 5\n\nE″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.\n\n~ E(5) = −250 + 750 = 500\n~ E′(5) = −150 + 300 = 150\n\n[[Grafik 1]]\n\nWendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.\n\n> **Wendestellen berechnen**\n> 1. f″(x) = 0 lösen.\n> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).\n> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.\n\n**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum.\n\n**Mit Technologie:** In GeoGebra liefert Wendepunkt(f) die Wendepunkte (englisch InflectionPoint(f)). Am TI-Nspire löst solve(d(f(x), x, 2) = 0, x) die Gleichung f″(x) = 0.",
+    "graphs": [
+     {
+      "x": "t in Tagen",
+      "y": "E(t) Erkrankte",
+      "xmin": 0,
+      "xmax": 15,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 1100,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "E",
+        "f": "-2*x^3+30*x^2",
+        "von": 0,
+        "bis": 15
+       },
+       {
+        "name": "Wendetangente",
+        "f": "150*x-250",
+        "von": 2,
+        "bis": 8.3,
+        "farbe": "#8e44ad",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 5,
+        "y": 500,
+        "t": "W(5 | 500)",
+        "pos": "r"
+       }
+      ],
+      "unter": "Im Wendepunkt W steigt der Graph am steilsten: Die Wendetangente hat die Steigung E′(5) = 150."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Krümmung und Wendepunkte",
+    "aufgaben": [
+     "m6-kd-wende",
+     "m6-kd-kruemmung",
+     "m6-kd-param-wende"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Alles zusammen: die Kurvendiskussion",
+    "text": "Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.\n\n[[Animation kurvendiskussion]]\n\n**Probier es aus:** Stelle b und c so ein, dass f gar keine Extremstellen hat. Und was fällt dir am Wendepunkt auf, wenn es einen Hoch- und einen Tiefpunkt gibt?\n\n[[Klick]]\n\nKeine Extremstellen gibt es, wenn f′(x) = 0 keine Lösung hat: Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Gibt es einen Hoch- und einen Tiefpunkt, liegt der Wendepunkt genau in der Mitte dazwischen. Der Graph einer Polynomfunktion 3. Grades ist punktsymmetrisch zu seinem Wendepunkt.\n\n**Die Art einer Extremstelle mit f″:** Ist f′(x₀) = 0 und f″(x₀) < 0, ist bei x₀ ein Hochpunkt (Rechtskurve). Ist f″(x₀) > 0, ist dort ein Tiefpunkt (Linkskurve). Bei der Grippewelle ist E″(10) = −60 < 0, also ein Hochpunkt. Mit dem Smiley-Trick: f″ < 0 ist der traurige Mund ∩, und oben auf dem ∩ liegt der Hochpunkt. Ist f″(x₀) = 0, hilft nur der Vorzeichenwechsel von f′.\n\n> **Kurvendiskussion in Schritten**\n> 1. f′ und f″ bestimmen.\n> 2. Extremstellen: f′(x) = 0 lösen, die Art mit f″ oder dem Vorzeichenwechsel von f′ prüfen.\n> 3. Wendestellen: f″(x) = 0 lösen, den Vorzeichenwechsel von f″ prüfen.\n> 4. Die y-Koordinaten mit f berechnen.\n> 5. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Eigenschaft | Bedingung | Grippewelle |\n| streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |\n| streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |\n| Hochpunkt | f′ = 0, Wechsel von + nach − (oder f″ < 0) | Tag 10, 1000 Erkrankte |\n| Tiefpunkt | f′ = 0, Wechsel von − nach + (oder f″ > 0) | keiner im Inneren, E(0) = 0 am Rand |\n| linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |\n| rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |\n| Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |\n\n**Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.\n\n**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-kd-st-2aus5",
+     "m6-kd-st-zuord",
+     "m6-kd-st-kosten"
     ]
    }
   ]
@@ -7365,6 +7634,118 @@ function bilderSVG(bl,vals){const n=bl.length,c=n>4?3:2,r=Math.ceil(n/c),cw=340,
   bl.forEach((b,i)=>{const x=(i%c)*cw,y=Math.floor(i/c)*ch;o+=`<text x="${x+10}" y="${y+22}" font-size="18" font-weight="700">${esc(b.t)}</text>`+miniG(b.g,vals,b.alt).replace('<svg ',`<svg x="${x+10}" y="${y+30}" `)});
   return`<svg xmlns="http://www.w3.org/2000/svg" data-multi="1" viewBox="0 0 ${c*cw} ${r*ch}" width="${c*cw}" height="${r*ch}" font-family="Arial,Helvetica,sans-serif"><rect width="${c*cw}" height="${r*ch}" fill="#fff"/>${o}</svg>`}
 
+/* patch90: M6 „Kurvendiskussion“ (AN 3.3, Johannes 24.12., 09:17: „schöne Bilder, Animationen, Aufgaben mit Zwischenergebnissen“).
+   kruemmung: Ein Auto fährt auf einer Straße entlang des Graphen (von oben gesehen), Lenkrad und Smiley-Trick oben; unten f′ mit Marke: f′ steigt = Linkskurve.
+   kurvendiskussion: Regler a, b, c, d für f(x) = a·x³ + b·x² + c·x + d, darunter f′ und f″, Hoch-, Tief- und Wendepunkte live. */
+const KRF={
+ grippe:{knopf:'Grippewelle',f:t=>-2*t*t*t+30*t*t,d:t=>-6*t*t+60*t,dd:t=>-12*t+60,x:[0,15,1],y:[0,1100,200],dy:[-400,200,100],fn:'E',v:'t',ex:'t in Tagen',ey:'E(t) Erkrankte',edy:'E′(t) pro Tag',term:'E(t) = −2t³ + 30t²',w:[5]},
+ kub:{knopf:'x³ − 3x',f:x=>x*x*x-3*x,d:x=>3*x*x-3,dd:x=>6*x,x:[-2.3,2.3,0.5],y:[-4,4,1],dy:[-4,12,2],fn:'f',v:'x',term:'f(x) = x³ − 3x',w:[0]},
+ vier:{knopf:'x⁴ − 4x³',f:x=>x**4-4*x**3,d:x=>4*x**3-12*x*x,dd:x=>12*x*x-24*x,x:[-1.2,4.2,0.5],y:[-30,15,5],dy:[-20,20,5],fn:'f',v:'x',term:'f(x) = x⁴ − 4x³',w:[0,2]}
+};
+function krAuto(x,y,ang,lenk,k){/* Auto von oben: Fahrtrichtung ang, Vorderräder um den Lenkwinkel gedreht (SVG: positiv = im Uhrzeigersinn = rechts) */
+  k=k||1;const g=180/Math.PI,rad=(u,v,l)=>`<g transform="translate(${u} ${v}) rotate(${f1(l*g)})"><rect x="-4.6" y="-2.3" width="9.2" height="4.6" rx="1.6" fill="#1b1b1b"/></g>`;
+  return`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(ang*g)}) scale(${k})">`+rad(-9,-7.6,0)+rad(-9,7.6,0)+rad(9.5,-7.6,lenk)+rad(9.5,7.6,lenk)+
+   `<rect x="-15.5" y="-7.2" width="31" height="14.4" rx="4.6" fill="#c0392b" stroke="#7b241c" stroke-width="1.2"/><path d="M2.5 -5.8 L9 -4.8 L9 4.8 L2.5 5.8 Z" fill="#d6e9f8" stroke="#7b241c" stroke-width=".8"/><rect x="-12" y="-5.2" width="4.6" height="10.4" rx="1.5" fill="#d6e9f8"/><circle cx="14.2" cy="-4.6" r="1.7" fill="#ffe082"/><circle cx="14.2" cy="4.6" r="1.7" fill="#ffe082"/></g>`}
+function krLenkrad(cx,cy,lenk,r){/* Lenkrad: dreht sich mit dem Lenkwinkel (Anzeige bis 90°) */
+  r=r||20;const a=Math.max(-1.57,Math.min(1.57,lenk/0.55*1.57)),sp=w=>{const q=a+w;return`<line x1="${f1(cx)}" y1="${f1(cy)}" x2="${f1(cx+r*0.86*Math.sin(q))}" y2="${f1(cy-r*0.86*Math.cos(q))}" stroke="#263238" stroke-width="${f1(r*0.17)}" stroke-linecap="round"/>`};
+  const P=Math.PI;/* Speichen links, rechts und unten wie bei einem echten Lenkrad, rote Marke oben zeigt die Drehung */
+  return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#fff" stroke="#263238" stroke-width="${f1(r*0.22)}"/>${sp(P/2)}${sp(-P/2)}${sp(P)}<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(r*0.24)}" fill="#263238"/><circle cx="${f1(cx+r*Math.sin(a))}" cy="${f1(cy-r*Math.cos(a))}" r="${f1(r*0.16)}" fill="#e53935"/>`}
+function krSmiley(cx,cy,typ,r){/* Smiley-Trick: typ 1 = lachender Mund ∪ (f″ > 0), −1 = trauriger Mund ∩ (f″ < 0), 0 = gerader Mund */
+  r=r||17;const m=typ>0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.22)} Q${f1(cx)} ${f1(cy+r*0.85)} ${f1(cx+r*0.5)} ${f1(cy+r*0.22)}`:typ<0?`M${f1(cx-r*0.5)} ${f1(cy+r*0.62)} Q${f1(cx)} ${f1(cy+r*0.02)} ${f1(cx+r*0.5)} ${f1(cy+r*0.62)}`:`M${f1(cx-r*0.45)} ${f1(cy+r*0.4)} L${f1(cx+r*0.45)} ${f1(cy+r*0.4)}`;
+  return`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${r}" fill="#ffd54f" stroke="#a17700" stroke-width="1.8"/><circle cx="${f1(cx-r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><circle cx="${f1(cx+r*0.33)}" cy="${f1(cy-r*0.25)}" r="${f1(r*0.11)}" fill="#3e2723"/><path d="${m}" fill="none" stroke="#3e2723" stroke-width="${f1(r*0.13)}" stroke-linecap="round"/>`}
+ANIM.kruemmung={unter:'Oben fährt ein Auto auf einer Straße, die wie der Graph verläuft, von links nach rechts (von oben gesehen). Blau: Linkskurve (linksgekrümmt), orange: Rechtskurve (rechtsgekrümmt). Unten der Graph der Steigung f′: In einer Linkskurve steigt f′, in einer Rechtskurve fällt f′.',init(box){
+  box.classList.add('par');const id='ab'+(++AB_N);let F=KRF.grippe,x0=1,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'Stelle',F.x[0],F.x[1],0.1,x0,v=>F.v+' = '+abZ(v,1),v=>{x0=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Losfahren',()=>{if(spiel){halt();return}if(x0>=F.x[1]-1e-9)S.set(F.x[0]);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(F.x[1],x0+(F.x[1]-F.x[0])/9*dt);S.set(v);if(v>=F.x[1]){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Losfahren';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
+  const d3=animCtl(box);abPresets(d3,Object.entries(KRF).map(([k,v])=>[v.knopf,k]),'grippe',k=>{halt();F=KRF[k];S.i.min=F.x[0];S.i.max=F.x[1];S.set(k==='grippe'?1:F.x[0]+0.2)});
+  const LI='#1f6fb2',RE='#d35400';
+  function mal(){const W=560,L=62,R=24,T1=92,B1=318,T2=378,B2=572,H=608,fn=F.fn,v=F.v,y=F.f(x0),m=F.d(x0),k=F.dd(x0);
+    const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.y[0],yb:F.y[1],xs:F.x[2],ys:F.y[2],id:id+'o',ey:F.ey||'f(x)',ex:F.ex||'x'}),
+      o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.dy[0],yb:F.dy[1],xs:F.x[2],ys:F.dy[2],id:id+'u',ey:F.edy||'f′(x)',ex:F.ex||'x'});
+    const X=o1.X,Y1=o1.Y,Y2=o2.Y;let s=o1.s+o2.s;
+    s+=abT(W-R,T2-12,'Steigung '+fn+'′',{a:'end',c:'#222',s:15});
+    /* Kurve in Abschnitten: blau links-, orange rechtsgekrümmt; Grenzen = Wendestellen */
+    const gr=[F.x[0],...F.w.filter(w=>w>F.x[0]&&w<F.x[1]),F.x[1]];
+    for(let i=0;i<gr.length-1;i++){const a=gr[i],b=gr[i+1],li=F.dd((a+b)/2)>0;s+=abKurve(F.f,X,Y1,a,b,id+'o',li?LI:RE,29)+abKurve(F.d,X,Y2,a,b,id+'u',li?LI:RE,3.4)}
+    s+=abKurve(F.f,X,Y1,F.x[0],F.x[1],id+'o','#5f6a72',22)+abKurve(F.f,X,Y1,F.x[0],F.x[1],id+'o','#fff',1.6,'9 8');
+    F.w.forEach(w=>{if(w<=F.x[0]||w>=F.x[1])return;const aw=Math.atan2(F.d(w)*(Y1(1)-Y1(0)),X(1)-X(0));s+=abPkt(X(w),Y1(F.f(w)),'#7d3c98',6)+abT(X(w)-27*Math.sin(aw)+4,Y1(F.f(w))+27*Math.cos(aw)+6,'W',{a:'start',c:'#7d3c98',s:15})+`<line x1="${f1(X(w))}" y1="${f1(Y1(F.f(w)))}" x2="${f1(X(w))}" y2="${f1(Y2(F.d(w)))}" stroke="#7d3c98" stroke-width="1.4" stroke-dasharray="4 4"/>`+abPkt(X(w),Y2(F.d(w)),'#7d3c98',5)});
+    /* Rad: Richtung = Tangente am Bildschirm, Lenkwinkel aus der Krümmung */
+    const px=X(x0),py=Y1(y),sx=(X(F.x[1])-X(F.x[0]))/(F.x[1]-F.x[0]),sy=(Y1(F.y[1])-Y1(F.y[0]))/(F.y[1]-F.y[0]);
+    const ang=Math.atan2(m*sy,sx),kap=k*sy/sx/Math.pow(1+(m*sy/sx)**2,1.5)/sx;/* Bildschirm-Krümmung (y nach unten) */
+    const lenk=Math.max(-0.55,Math.min(0.55,kap*120));
+    const li=k>1e-9,re=k<-1e-9;
+    if(Y1(y)>T1-20&&Y1(y)<B1+20)s+=krAuto(px,py,ang,lenk,1.25);
+    /* Kopfzeile: Lenkrad und Smiley-Trick */
+    const kc=li?LI:re?RE:'#7d3c98';
+    s+=krLenkrad(40,40,lenk,21)+abT(72,46,li?'Lenkrad nach links':re?'Lenkrad nach rechts':'Lenkrad geradeaus',{a:'start',c:kc,s:15})+krSmiley(318,40,li?1:re?-1:0,18)+abT(344,46,li?fn+'″ > 0: lachender Mund ∪':re?fn+'″ < 0: trauriger Mund ∩':fn+'″ = 0: keine Kurve',{a:'start',c:kc,s:15});
+    /* unten: Punkt auf f′ und kurze Tangente an f′ (zeigt, ob f′ steigt oder fällt) */
+    const qy=Y2(m);s+=`<line x1="${f1(px)}" y1="${f1(py)}" x2="${f1(px)}" y2="${f1(qy)}" stroke="#999" stroke-width="1.4" stroke-dasharray="4 4"/>`;
+    const dx=(F.x[1]-F.x[0])*0.08;s+=`<line x1="${f1(X(x0-dx))}" y1="${f1(Y2(m-k*dx))}" x2="${f1(X(x0+dx))}" y2="${f1(Y2(m+k*dx))}" stroke="#222" stroke-width="2.4" clip-path="url(#${id}u)"/>`+abPkt(px,qy,li?LI:re?RE:'#7d3c98',6);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von ${esc(F.term)}, ein Auto fährt darauf an der Stelle ${v} = ${abZ(x0,1)}, ${li?'Linkskurve':re?'Rechtskurve':'Wendepunkt'}. Darunter der Graph von ${fn}′.">${s}</svg>`;
+    pf.textContent=fn+'′('+abZ(x0,1)+')'+abGl(m,1)+abZ(m,1)+',   '+fn+'″('+abZ(x0,1)+')'+abGl(k,1)+abZ(k,1);
+    let t,c;if(!li&&!re){t='Wendepunkt: Hier wechselt die Krümmung, das Lenkrad steht kurz gerade. '+fn+'″ = 0, und '+fn+'′ hat hier einen Hoch- oder Tiefpunkt.';c='eins'}
+    else if(li){t='Linkskurve: '+fn+'″ > 0, die Steigung '+fn+'′ nimmt zu.'+(F===KRF.grippe?' Die Zahl der Erkrankten wächst immer schneller.':'');c='ok'}
+    else{t='Rechtskurve: '+fn+'″ < 0, die Steigung '+fn+'′ nimmt ab.'+(F===KRF.grippe?(x0<10?' Die Zahl der Erkrankten wächst noch, aber immer langsamer.':' Die Zahl der Erkrankten nimmt ab, immer schneller.'):'');c='kein'}
+    pd.className='par-d '+c;pd.textContent=t}
+  mal()}};
+
+/* Kurvendiskussion mit Reglern: f(x) = a·x³ + b·x² + c·x + d */
+const kdTerm=(k,v)=>{/* k = Koeffizienten von der höchsten Potenz abwärts */const n=k.length-1;let s='';
+  k.forEach((c,i)=>{const p=n-i;if(Math.abs(c)<1e-12)return;const a=Math.abs(c),neg=c<0;const z=(a===1&&p>0)?'':abZ(a,2);const pot=p===0?'':p===1?v:v+'¹²³⁴'[p-1];s+=(s?(neg?' − ':' + '):(neg?'−':''))+z+pot});return s||'0'};
+ANIM.kurvendiskussion={unter:'Oben der Graph von f mit Hochpunkt H, Tiefpunkt T und Wendepunkt W, darunter f′ und f″. Die gestrichelten Linien verbinden die Stellen: Extremstellen von f sind Nullstellen von f′, Wendestellen von f sind Nullstellen von f″.',init(box){
+  box.classList.add('par');const id='ab'+(++AB_N);let a=1,b=-3,c=0,dd=2,mono=false,krue=false;
+  const gd=document.createElement('div');gd.className='par-g ab2 kd3';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const SA=animSlider(d,'a',-2,2,0.25,a,v=>'a = '+abZ(v,2),v=>{a=v;mal()}),SB=animSlider(d,'b',-4,4,0.25,b,v=>'b = '+abZ(v,2),v=>{b=v;mal()});
+  const d1=animCtl(box);d1.classList.add('par-sl');
+  const SC=animSlider(d1,'c',-6,6,0.25,c,v=>'c = '+abZ(v,2),v=>{c=v;mal()}),SD=animSlider(d1,'d',-4,4,0.25,dd,v=>'d = '+abZ(v,2),v=>{dd=v;mal()});
+  const d2=animCtl(box);
+  const tg=(t,fn)=>{const q=animBtn(d2,t,()=>{fn();q.setAttribute('aria-pressed',String(t.startsWith('Monotonie')?mono:krue));mal()});q.setAttribute('aria-pressed','false');return q};
+  tg('Monotonie färben',()=>{mono=!mono;if(mono)krue=false;syncB()});tg('Krümmung färben',()=>{krue=!krue;if(krue)mono=false;syncB()});
+  function syncB(){[...d2.querySelectorAll('button')].forEach(q=>q.setAttribute('aria-pressed',String(q.textContent.startsWith('Monotonie')?mono:krue)))}
+  animBtn(d2,'Zurücksetzen',()=>{SA.set(1);SB.set(-3);SC.set(0);SD.set(2)});
+  function mal(){const W=560,L=50,R=20,H=652,P=[[30,250],[300,440],[492,610]];
+    const f=x=>((a*x+b)*x+c)*x+dd,f1d=x=>(3*a*x+2*b)*x+c,f2d=x=>6*a*x+2*b;
+    const os=[[-10,10,2,'f(x)'],[-10,10,5,'f′(x)'],[-12,12,6,'f″(x)']].map((r,i)=>abFeld({W,L,R,T:P[i][0],B:P[i][1],xa:-4,xb:4,ya:r[0],yb:r[1],xs:1,ys:r[2],id:id+i,ey:r[3],ex:i===2?'x':'',xlab:i===2}));
+    let s=os.map(o=>o.s).join('');const X=os[0].X,Y=os.map(o=>o.Y);
+    /* Extremstellen: f′ = 0 */
+    let ex=[];const A=3*a,B=2*b,C=c;let Dk=null;
+    if(Math.abs(A)>1e-12){Dk=B*B-4*A*C;if(Dk>1e-12){const r=Math.sqrt(Dk);ex=[(-B-r)/(2*A),(-B+r)/(2*A)].sort((p,q)=>p-q)}else if(Math.abs(Dk)<=1e-12)ex=[-B/(2*A)]}
+    else if(Math.abs(B)>1e-12)ex=[-C/B];
+    const pk=ex.map(x=>{const k=f2d(x);return{x,y:f(x),t:Math.abs(k)<1e-9?'S':k<0?'H':'T'}});
+    const we=Math.abs(a)>1e-12?[-b/(3*a)]:[];const wp=we.map(x=>({x,y:f(x)}));
+    /* Färbung */
+    const kur=(F,Yi,i,w,dash)=>{if(!mono&&!krue)return abKurve(F,X,Yi,-4,4,id+i,['#1f4e9e','#c0392b','#1e8449'][i],w,dash);
+      const gr=[-4,...(mono?ex:we).filter(x=>x>-4&&x<4),4];let o='';for(let j=0;j<gr.length-1;j++){const m=(gr[j]+gr[j+1])/2,pos=mono?f1d(m)>0:f2d(m)>0;o+=abKurve(F,X,Yi,gr[j],gr[j+1],id+i,mono?(pos?'#1e8449':'#c0392b'):(pos?'#1f6fb2':'#d35400'),w,dash)}return o};
+    s+=kur(f,Y[0],0,3.6)+abKurve(f1d,X,Y[1],-4,4,id+1,'#c0392b',3)+abKurve(f2d,X,Y[2],-4,4,id+2,'#1e8449',3);
+    s+=abT(W-R,P[0][0]-10,'f',{a:'end',c:'#1f4e9e',s:15})+abT(W-R,P[1][0]-10,'f′',{a:'end',c:'#c0392b',s:15})+abT(W-R,P[2][0]-10,'f″',{a:'end',c:'#1e8449',s:15});
+    const vis=(y,i)=>y>=[-10,-10,-12][i]&&y<=[10,10,12][i];
+    pk.forEach(p=>{if(p.x<-4||p.x>4)return;const y0=Y[0](Math.max(-10,Math.min(10,p.y)));s+=`<line x1="${f1(X(p.x))}" y1="${f1(y0)}" x2="${f1(X(p.x))}" y2="${f1(Y[1](0))}" stroke="#999" stroke-width="1.3" stroke-dasharray="4 4"/>`+abPkt(X(p.x),Y[1](0),'#c0392b',5);
+      if(vis(p.y,0))s+=abPkt(X(p.x),Y[0](p.y),p.t==='H'?'#d35400':p.t==='T'?'#1f4e9e':'#7d3c98',6.5)+abT(X(p.x),Y[0](p.y)+(p.t==='H'?-12:22),p.t,{s:14})});
+    wp.forEach(p=>{if(p.x<-4||p.x>4)return;const y0=Y[0](Math.max(-10,Math.min(10,p.y)));s+=`<line x1="${f1(X(p.x))}" y1="${f1(y0)}" x2="${f1(X(p.x))}" y2="${f1(Y[2](0))}" stroke="#7d3c98" stroke-width="1.3" stroke-dasharray="2 4"/>`+abPkt(X(p.x),Y[2](0),'#1e8449',5);
+      if(vis(p.y,0)&&!pk.some(q=>q.t==='S'))s+=abPkt(X(p.x),Y[0](p.y),'#7d3c98',6)+abT(X(p.x)+9,Y[0](p.y)+5,'W',{a:'start',c:'#7d3c98',s:14})});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graphen von f, f′ und f″ untereinander für f(x) = ${esc(kdTerm([a,b,c,dd],'x'))}.">${s}</svg>`;
+    const P2=p=>'('+abZ(p.x,2)+' | '+abZ(p.y,2)+')';
+    pf.textContent='f(x) = '+kdTerm([a,b,c,dd],'x');ps.textContent='f′(x) = '+kdTerm([3*a,2*b,c],'x')+',   f″(x) = '+kdTerm([6*a,2*b],'x');
+    let t=[];const H_=pk.filter(p=>p.t==='H'),T_=pk.filter(p=>p.t==='T'),S_=pk.filter(p=>p.t==='S');
+    if(H_.length)t.push('Hochpunkt H'+P2(H_[0]));if(T_.length)t.push('Tiefpunkt T'+P2(T_[0]));if(S_.length)t.push('Sattelpunkt S'+P2(S_[0])+' (waagrechte Tangente, kein Extremum)');
+    if(wp.length&&!S_.length)t.push('Wendepunkt W'+P2(wp[0]));
+    let k='ok',z='';
+    if(Math.abs(a)<1e-12){if(Math.abs(b)<1e-12){z=' f ist linear, f′ ist konstant: keine Extremstellen, keine Wendestellen.';k='eins'}else z=' Mit a = 0 ist f eine Parabel: ein Extremum, aber keine Wendestelle (f″ = '+abZ(2*b,2)+' ist konstant).'}
+    else if(!pk.length){z=' Keine Extremstellen: f′(x) = 0 hat keine Lösung, der Graph von f′ berührt oder schneidet die x-Achse nicht.';k='eins'}
+    else if(S_.length)z=' Der Graph von f′ berührt die x-Achse nur: Sattelpunkt, zugleich Wendepunkt.';
+    else if(H_.length&&T_.length&&wp.length)z=' W liegt genau in der Mitte zwischen H und T: x = '+abZ(wp[0].x,2)+' = ('+abZ(Math.min(H_[0].x,T_[0].x),2)+' + '+abZ(Math.max(H_[0].x,T_[0].x),2)+') : 2.';
+    pd.className='par-d '+k;pd.textContent=(t.join(',  ')||'')+(t.length?'.':'')+z}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -7491,6 +7872,23 @@ const BILDER={
    s+=svgT(300,70,'h′(60) = 0,002 · 60 = 0,12',{s:16,b:1,a:'middle'})+svgT(300,94,'Steigung 3 : 25 = 0,12 = 12 %',{s:15,a:'middle'})+svgT(300,116,'auf 100 m waagrecht 12 m hinauf',{s:14,a:'middle',c:'#555'});
    return s}},
 
+ kurvenauto:{alt:'Eine Straße verläuft wie der Graph von f(x) = x³ − 3x. Ein Auto fährt von links nach rechts: zuerst durch eine Rechtskurve (Lenkrad nach rechts, f″(x) < 0, trauriger Smiley), dann durch den Wendepunkt (Lenkrad geradeaus, f″(x) = 0), dann durch eine Linkskurve (Lenkrad nach links, f″(x) > 0, lachender Smiley).',
+  unter:'Die Straße verläuft wie der Graph von f(x) = x³ − 3x. Orange: Rechtskurve, blau: Linkskurve. Der Smiley lacht bei f″ > 0 und ist traurig bei f″ < 0.',
+  svg(){const X=x=>280+x*111.6,Y=y=>120-y*27.8,f=x=>x*x*x-3*x,d=x=>3*x*x-3,LI='#1f6fb2',RE='#d35400',WP='#7d3c98';
+   const weg=(a,b)=>{let p='';for(let j=0;j<=160;j++){const x=a+(b-a)*j/160;p+=(j?' L':'M')+X(x).toFixed(1)+' '+Y(f(x)).toFixed(1)}return p};
+   let s=svgT(16,26,'Mit dem Auto durch die Kurven',{s:17,b:1});
+   s+=`<path d="${weg(-2.15,0)}" fill="none" stroke="${RE}" stroke-width="30" stroke-linejoin="round"/><path d="${weg(0,2.15)}" fill="none" stroke="${LI}" stroke-width="30" stroke-linejoin="round"/>`;
+   s+=`<path d="${weg(-2.15,2.15)}" fill="none" stroke="#5f6a72" stroke-width="22" stroke-linejoin="round"/><path d="${weg(-2.15,2.15)}" fill="none" stroke="#fff" stroke-width="1.8" stroke-dasharray="10 9"/>`;
+   const ang=x=>Math.atan2(-d(x)*27.8,111.6);
+   /* Kästchen unten mit Hinweislinie zum Auto */
+   const box=(bx,cx,cy,col,t1,t2,t3,lenk,smi)=>{const mx=bx+86;
+     return`<line x1="${mx}" y1="242" x2="${f1(cx)}" y2="${f1(cy)}" stroke="${col}" stroke-width="1.6" stroke-dasharray="5 4"/><rect x="${bx}" y="242" width="172" height="92" rx="10" fill="#fff" stroke="${col}" stroke-width="2"/>`+
+      krLenkrad(bx+24,294,lenk,15)+(smi?krSmiley(bx+148,294,smi,15):'')+svgT(mx,264,t1,{s:15,b:1,a:'middle',c:col})+svgT(mx,299,t2,{s:16,b:1,a:'middle'})+svgT(mx,326,t3,{s:13,a:'middle'})};
+   s+=box(14,X(-1)-6,Y(f(-1))+16,RE,'Rechtskurve','f″(x) < 0','Lenkrad nach rechts',0.45,-1);
+   s+=box(194,X(0),Y(0)+20,WP,'Wendepunkt','f″(x) = 0','Lenkrad geradeaus',0,0);
+   s+=box(374,X(1)+6,Y(f(1))+16,LI,'Linkskurve','f″(x) > 0','Lenkrad nach links',-0.45,1);
+   s+=krAuto(X(-1),Y(f(-1)),ang(-1),0.45,1.15)+krAuto(X(0),Y(0),ang(0),0,1.15)+krAuto(X(1),Y(f(1)),ang(1),-0.45,1.15);
+   return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -7699,7 +8097,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

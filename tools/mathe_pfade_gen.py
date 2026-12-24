@@ -907,6 +907,194 @@ T('Das Wichtigste auf einen Blick',"""| Graph von f | Graph von f′ |
 A('Selbsttest',['m6-ga-st-zuord','m6-ga-st-wer','m6-ga-st-freibad'])
 graphisch_ableiten=schritte
 
+# ================= Lernpfad 5: Kurvendiskussion (M6) =================
+# Johannes 24.12.2026, 09:17: Lernpfad zur Kurvendiskussion (AN 3.3: Monotonie, lokale Extrema, Links- und Rechtskrümmung, Wendestellen),
+# „schöne Bilder, Animationen, Aufgaben mit Zwischenergebnissen, wie gehabt“. Roter Faden: Grippewelle E(t) = −2t³ + 30t².
+schritte=[]
+g_grippe={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
+  'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15}],
+  'unter':'Modell einer Grippewelle: E(t) = −2t³ + 30t² ist die Zahl der Erkrankten, t die Zeit in Tagen nach dem Ausbruch (0 ≤ t ≤ 15).'}
+T('Worum geht es?',"""[[Grafik 1]]
+
+In einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“
+
+**Widerspricht sich das?**
+
+[[Klick]]
+
+Nein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.
+
+Solche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:
+1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)
+2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)
+3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)
+4. Wo liegen Wendepunkte? (mit f″)
+
+Das Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.""",[g_grippe])
+
+g_mono={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
+  'kurven':[{'name':'E steigt','f':'-2*x^3+30*x^2','von':0,'bis':10,'farbe':'#1e8449','strich':'','at':120},{'name':'E fällt','f':'-2*x^3+30*x^2','von':10,'bis':15,'farbe':'#c0392b','strich':''}],
+  'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'o'}],
+  'unter':'Grün: E steigt, E′(t) > 0. Rot: E fällt, E′(t) < 0. Dazwischen der Hochpunkt.'}
+T('Steigt oder fällt? Die Monotonie',"""Die Zahl der Erkrankten wächst, solange ihre Änderungsrate E′(t) positiv ist.
+
+**In welchem Zeitraum wächst die Zahl der Erkrankten, wann nimmt sie ab?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10, dazwischen ist E′(t) > 0. Die Zahl der Erkrankten wächst also im Intervall [0; 10] und nimmt im Intervall [10; 15] ab.
+
+> **Monotonie**
+> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.
+> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.
+> Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs).
+
+**Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht.""",[g_mono])
+
+g_hoch={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
+  'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Tangente','f':'1000','von':6.5,'bis':13.5,'farbe':'#c0392b','strich':'7 5'}],
+  'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'u'}],
+  'unter':'Im Hochpunkt ist die Tangente waagrecht: E′(10) = 0.'}
+T('Hoch- und Tiefpunkte berechnen',"""**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Im Hochpunkt ist die Tangente waagrecht, also E′(t) = 0:
+
+~ −6t² + 60t = 0 | herausheben
+~ 6t · (10 − t) = 0 | Produkt-Null-Satz
+~ t₁ = 0 oder t₂ = 10
+
+Bei t = 10 wechselt E′ von + nach −: Die Zahl steigt zuerst und fällt dann, das ist ein Hochpunkt. Die y-Koordinate kommt aus E, nicht aus E′:
+
+~ E(10) = −2 · 1000 + 30 · 100 = 1000
+
+Am Tag 10 sind die meisten Personen krank, nämlich 1000: H(10 | 1000).
+
+Und t₁ = 0? Dort beginnt die Welle mit E(0) = 0. Das ist der Rand des Modells (0 ≤ t ≤ 15), also kein Tiefpunkt im Inneren. Auf ganz ℝ hätte die Polynomfunktion dort einen Tiefpunkt.
+
+> **Lokale Extremstellen berechnen**
+> 1. f′(x) = 0 lösen: Dort ist die Tangente waagrecht.
+> 2. Vorzeichenwechsel von f′ prüfen: von + nach − ist ein Hochpunkt, von − nach + ein Tiefpunkt, ohne Wechsel ein Sattelpunkt.
+> 3. Die y-Koordinate mit f berechnen, nicht mit f′.
+
+**Mit Technologie:** In GeoGebra liefert Extremum(f) die Hoch- und Tiefpunkte einer Polynomfunktion. Am TI-Nspire löst solve(d(f(x), x) = 0, x) die Gleichung f′(x) = 0.""",[g_hoch])
+
+A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
+
+T('Linkskurve oder Rechtskurve? Die Krümmung',"""Stell dir vor, du fährst mit dem Auto auf einer Straße, die genau wie der Graph verläuft, von links nach rechts.
+
+**Wohin musst du am Anfang der Grippewelle lenken, wohin am Tag 8?**
+
+[[Klick]]
+
+[[Animation kruemmung]]
+
+Bis Tag 5 lenkst du nach links: Der Graph ist **linksgekrümmt** (eine Linkskurve). Danach lenkst du nach rechts: Er ist **rechtsgekrümmt**. In einer Linkskurve wird die Tangente immer steiler, die Steigung f′ nimmt zu. In einer Rechtskurve nimmt f′ ab.
+
+Ob f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Sie heißt **zweite Ableitung** f″.
+
+~ E′(t) = −6t² + 60t
+~ E″(t) = −12t + 60
+
+E″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt.
+
+> **Krümmung**
+> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.
+> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.
+> Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve.""")
+
+T('Mit dem Auto durch die Kurven',"""Eine Straße verläuft wie der Graph von f(x) = x³ − 3x: zuerst eine Rechtskurve, dann eine Linkskurve.
+
+**Wie dreht die Fahrerin das Lenkrad? Gibt es eine Stelle, an der es gerade steht?**
+
+[[Klick]]
+
+[[Bild kurvenauto]]
+
+In der Rechtskurve ist f″(x) < 0, das Lenkrad ist nach rechts gedreht. In der Linkskurve ist f″(x) > 0, das Lenkrad ist nach links gedreht. Dazwischen gibt es eine Stelle ohne Kurve: Das Lenkrad steht kurz gerade, weil die Krümmung wechselt. Dort ist f″(x) = 0. Diese Stelle heißt **Wendestelle**, der Punkt auf dem Graphen **Wendepunkt**.
+
+> **Smiley-Trick**
+> f″ > 0 ist positiv, der Mund lacht ∪: Der Graph ist eine Linkskurve.
+> f″ < 0 ist negativ, der Mund ist traurig ∩: Der Graph ist eine Rechtskurve.
+
+Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.""")
+
+g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
+  'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Wendetangente','f':'150*x-250','von':2,'bis':8.3,'farbe':'#8e44ad','strich':'7 5'}],
+  'marken':[{'x':5,'y':500,'t':'W(5 | 500)','pos':'r'}],
+  'unter':'Im Wendepunkt W steigt der Graph am steilsten: Die Wendetangente hat die Steigung E′(5) = 150.'}
+T('Wendepunkte',"""Im Wendepunkt wechselt die Krümmung, und die Steigung f′ hat dort einen Hoch- oder Tiefpunkt. Bei der Grippewelle wächst die Zahl der Erkrankten im Wendepunkt am schnellsten.
+
+**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
+
+[[Klick]]
+
+Gesucht ist der Hochpunkt von E′, also eine Nullstelle von E″:
+
+~ −12t + 60 = 0 | + 12t
+~ 60 = 12t | : 12
+~ t = 5
+
+E″ wechselt bei t = 5 das Vorzeichen, also ist dort eine Wendestelle.
+
+~ E(5) = −250 + 750 = 500
+~ E′(5) = −150 + 300 = 150
+
+[[Grafik 1]]
+
+Wendepunkt W(5 | 500): Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
+
+> **Wendestellen berechnen**
+> 1. f″(x) = 0 lösen.
+> 2. Prüfen, ob f″ dort das Vorzeichen wechselt (bei Polynomfunktionen 3. Grades immer).
+> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.
+
+**Sonderfall Sattelpunkt:** ein Wendepunkt mit waagrechter Tangente, zum Beispiel bei f(x) = x³ an der Stelle 0. Dort ist f′(0) = 0, aber kein Extremum.
+
+**Mit Technologie:** In GeoGebra liefert Wendepunkt(f) die Wendepunkte (englisch InflectionPoint(f)). Am TI-Nspire löst solve(d(f(x), x, 2) = 0, x) die Gleichung f″(x) = 0.""",[g_wende])
+
+A('Übung 2: Krümmung und Wendepunkte',['m6-kd-wende','m6-kd-kruemmung','m6-kd-param-wende'])
+
+T('Alles zusammen: die Kurvendiskussion',"""Mit den Reglern änderst du die Funktion f(x) = a · x³ + b · x² + c · x + d. Darunter siehst du f′ und f″.
+
+[[Animation kurvendiskussion]]
+
+**Probier es aus:** Stelle b und c so ein, dass f gar keine Extremstellen hat. Und was fällt dir am Wendepunkt auf, wenn es einen Hoch- und einen Tiefpunkt gibt?
+
+[[Klick]]
+
+Keine Extremstellen gibt es, wenn f′(x) = 0 keine Lösung hat: Der Graph von f′ liegt dann ganz über oder ganz unter der x-Achse. Gibt es einen Hoch- und einen Tiefpunkt, liegt der Wendepunkt genau in der Mitte dazwischen. Der Graph einer Polynomfunktion 3. Grades ist punktsymmetrisch zu seinem Wendepunkt.
+
+**Die Art einer Extremstelle mit f″:** Ist f′(x₀) = 0 und f″(x₀) < 0, ist bei x₀ ein Hochpunkt (Rechtskurve). Ist f″(x₀) > 0, ist dort ein Tiefpunkt (Linkskurve). Bei der Grippewelle ist E″(10) = −60 < 0, also ein Hochpunkt. Mit dem Smiley-Trick: f″ < 0 ist der traurige Mund ∩, und oben auf dem ∩ liegt der Hochpunkt. Ist f″(x₀) = 0, hilft nur der Vorzeichenwechsel von f′.
+
+> **Kurvendiskussion in Schritten**
+> 1. f′ und f″ bestimmen.
+> 2. Extremstellen: f′(x) = 0 lösen, die Art mit f″ oder dem Vorzeichenwechsel von f′ prüfen.
+> 3. Wendestellen: f″(x) = 0 lösen, den Vorzeichenwechsel von f″ prüfen.
+> 4. Die y-Koordinaten mit f berechnen.
+> 5. Monotonie und Krümmung in Intervallen angeben, den Graphen skizzieren.""")
+
+T('Das Wichtigste auf einen Blick',"""| Eigenschaft | Bedingung | Grippewelle |
+| streng monoton steigend | f′(x) > 0 | im Intervall [0; 10] |
+| streng monoton fallend | f′(x) < 0 | im Intervall [10; 15] |
+| Hochpunkt | f′ = 0, Wechsel von + nach − (oder f″ < 0) | Tag 10, 1000 Erkrankte |
+| Tiefpunkt | f′ = 0, Wechsel von − nach + (oder f″ > 0) | keiner im Inneren, E(0) = 0 am Rand |
+| linksgekrümmt | f″(x) > 0 | im Intervall [0; 5] |
+| rechtsgekrümmt | f″(x) < 0 | im Intervall [5; 15] |
+| Wendepunkt | f″ = 0 mit Vorzeichenwechsel | Tag 5, 500 Erkrankte, Zunahme 150 pro Tag |
+
+**Typische Fehler bei der Matura:** die y-Koordinate mit f′ statt mit f berechnen, Extremstelle und Wendestelle verwechseln, jede Stelle mit f′(x) = 0 für einen Hoch- oder Tiefpunkt halten (Sattelpunkt!), Links- und Rechtskrümmung vertauschen.
+
+**Smiley-Trick:** f″ > 0 ist positiv, der Mund lacht ∪: Linkskurve, das Lenkrad zeigt nach links. f″ < 0 ist negativ, der Mund ist traurig ∩: Rechtskurve, das Lenkrad zeigt nach rechts. Im Wendepunkt (f″ = 0) steht das Lenkrad gerade. Auch der Hochpunkt passt dazu: Er liegt oben im traurigen Mund ∩, also f″ < 0.""")
+
+A('Selbsttest',['m6-kd-st-2aus5','m6-kd-st-zuord','m6-kd-st-kosten'])
+kurvendiskussion=schritte
+
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
@@ -914,7 +1102,9 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
   {'id':'v-m6-ableitung-anwenden','m':6,'v':1,
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
-   'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten}]
+   'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
+  {'id':'v-m6-kurvendiskussion','m':6,'v':1,
+   'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), Kostenkehre im Selbsttest, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
