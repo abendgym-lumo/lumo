@@ -1454,6 +1454,191 @@ T('Das Wichtigste auf einen Blick',"""| Funktionstyp | Parameter | so findest du
 A('Selbsttest',['m6-fa-st-param','m6-fa-st-wende','m6-fa-st-temperatur'])
 funktionen_aufsuchen=schritte
 
+# ================= Lernpfad: Zufallsvariable und Wahrscheinlichkeitsverteilung (M6, WS 3.1, WS 2.2) =================
+# Johannes 24.12.2026, 11:38: diskrete Wahrscheinlichkeitsrechnung, zuerst Zufallsvariable, dann Erwartungswert und Varianz.
+# 11:38 kurze Pseudo-Simulationen, 11:42 auch eine Verteilung, die keine Gleichverteilung ist, 11:43 Würfeln als Einstieg,
+# Gesetz der großen Zahlen intuitiv, nebenbei kurz Wahrscheinlichkeit und relative Häufigkeit verbinden.
+# 12:16 Ideen aus seinem Skriptum „Diskrete Verteilungen“ (Wertemenge, roter und blauer Würfel, Gegenereignis, Kirtag-Spiel,
+# Skalarprodukt/dotP). 12:20: Pfad kompakt halten (Übersicht für Studierende, effizienter Vortrag).
+schritte=[]
+T('Worum geht es?',"""Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**
+
+[[Klick]]
+
+Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Zufallsvariablen und ihre Verteilungen kennen, auch wenn nicht alle Werte gleich wahrscheinlich sind.""")
+
+T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.
+
+[[Animation wuerfeln]]
+
+[[Klick]]
+
+Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.
+
+> **Gesetz der großen Zahlen**
+> Die relative Häufigkeit h = [[Anzahl der Treffer | Anzahl n der Versuche]] pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie.
+> Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.
+
+**So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.
+
+**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis.""")
+
+A('Übung 1: Häufigkeit und Wahrscheinlichkeit',['m6-zv-gdgz','m6-zv-kronkorken'])
+
+g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':0.2,'ystep':0.05,
+  'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
+  'unter':'Stabdiagramm der Augensumme X zweier Würfel: ein Dach mit der Spitze bei 7'}
+T('Zufallsvariable und Verteilung',"""Man wirft zwei Würfel und addiert die Augen. **Sind alle Augensummen von 2 bis 12 gleich wahrscheinlich?**
+
+[[Klick]]
+
+Nein. Ein roter und ein blauer Würfel ergeben 36 gleich wahrscheinliche Paare (Zeile: rot, Spalte: blau):
+
+[[Grafik 1]]
+
+| + | 1 | 2 | 3 | 4 | 5 | 6 |
+| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+| 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+| 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+| 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+
+Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem: P(X = 7) = [[6 | 36]] = [[1 | 6]], aber P(X = 2) = [[1 | 36]].
+
+> **Zufallsvariable und Wahrscheinlichkeitsverteilung**
+> Eine Zufallsvariable X ordnet jedem Ergebnis eine Zahl zu, hier die Augensumme. Ihre möglichen Werte bilden die Wertemenge W = {2, 3, …, 12}.
+> Die Verteilung gibt für jeden Wert k die Wahrscheinlichkeit P(X = k) an, als Tabelle oder Stabdiagramm. Alle zusammen ergeben 1.
+> Sind alle Werte gleich wahrscheinlich, wie beim einzelnen Würfel, heißt die Verteilung Gleichverteilung.
+
+**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die blauen Säulen auch das Dach?
+
+[[Animation augensumme]]
+
+**Mehrere Werte:** Wahrscheinlichkeiten addieren. Oft ist der Weg über das Gegenereignis kürzer.
+
+~ P(X ≤ 4) = [[1 + 2 + 3 | 36]] = [[1 | 6]]
+~ P(X ≥ 5) = 1 − P(X ≤ 4) = [[5 | 6]]""",[g_summe])
+
+T('Das Glücksrad',"""Auch beim Glücksrad sind nicht alle Werte gleich wahrscheinlich. X ist die Auszahlung in Euro.
+
+[[Bild gluecksrad]]
+
+**Wie wahrscheinlich sind 0 €, 3 € und 6 €?**
+
+[[Klick]]
+
+Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:
+
+~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]
+~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]
+~ P(X = 6) = [[60° | 360°]] = [[1 | 6]]
+
+Probe: [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = 1. Ob sich das Spiel bei 2,50 € Einsatz lohnt, klärt der [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]].""")
+
+A('Übung 2: Verteilungen',['m6-zv-summe','m6-zv-rad','m6-zv-param'])
+
+T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
+| relative Häufigkeit h | Anzahl der Treffer : Anzahl der Versuche |
+| Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |
+| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu, ihre Werte bilden die Wertemenge W |
+| Verteilung | P(X = k) für jeden Wert k, alle zusammen ergeben 1 |
+| Gleichverteilung | Alle Werte sind gleich wahrscheinlich. |
+
+**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, bei P(X ≤ k) den Wert k vergessen, die Augensummen für gleich wahrscheinlich halten.""")
+
+A('Selbsttest',['m6-zv-st-2aus5','m6-zv-st-zuord','m6-zv-st-tetraeder'])
+zufallsvariable=schritte
+
+# ================= Lernpfad: Erwartungswert, Varianz und Standardabweichung (M6, WS 3.1) =================
+schritte=[]
+T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund meint: „Auf der halben Scheibe gibt es Geld, und 6 € sind mehr als das Doppelte vom Einsatz.“
+
+[[Bild gluecksrad]]
+
+**Lohnt sich das Spiel auf lange Sicht?**
+
+[[Klick]]
+
+Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung kennst du schon: P(X = 0) = [[1 | 2]], P(X = 3) = [[1 | 3]], P(X = 6) = [[1 | 6]].""")
+
+T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefähr zurück?**
+
+[[Klick]]
+
+Etwa 300-mal 0 €, 200-mal 3 € und 100-mal 6 €, zusammen 1200 €. Das sind 1200 € : 600 = 2 € pro Drehung. Kürzer: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und addieren.
+
+~ E(X) = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
+
+> **Erwartungswert**
+> E(X) = μ = x₁ · P(X = x₁) + … + xₙ · P(X = xₙ)
+> E(X) ist der Mittelwert auf lange Sicht. Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.
+
+**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?
+
+[[Animation mittelwert]]
+
+[[Klick]]
+
+Bei 2 €. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5.""")
+
+T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
+
+~ E(Gewinn) = E(X) − 2,50 = 2 − 2,50 = −0,50
+
+Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
+
+> **Faires Spiel**
+> Ein Spiel ist fair, wenn E(Gewinn) = 0 ist, also wenn die erwartete Auszahlung gleich dem Einsatz ist.
+
+**Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?
+
+[[Klick]]
+
+~ 0 · [[1 | 2]] + 3 · [[1 | 3]] + a · [[1 | 6]] = 2,5
+~ 1 + [[a | 6]] = 2,5 | − 1
+~ [[a | 6]] = 1,5 | · 6
+~ a = 9""")
+
+A('Übung 1: Erwartungswert',['m6-ew-kirtag','m6-v-spiel','m6-ew-fair-param'])
+
+T('Varianz und Standardabweichung',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?**
+
+[[Klick]]
+
+Auf lange Sicht ja, aber bei B gewinnt man selten und dann viel: Die Werte **streuen** stärker um 2 €. Drehe A und B je 1000-mal und vergleiche das orange Band μ ± σ.
+
+[[Animation streuung]]
+
+Gemessen wird die Streuung so: Abstände zum Erwartungswert quadrieren (damit sich plus und minus nicht aufheben) und mit den Wahrscheinlichkeiten gewichten. Bei A liegen 0, 3 und 6 um −2, 1 und 4 neben μ = 2, quadriert 4, 1 und 16:
+
+~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
+
+Also ist σ(A) = √5 ≈ 2,24 €. Bei B liegen die Werte 0 und 12 um −2 und 10 neben μ:
+
+~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
+
+σ(B) = √20 ≈ 4,47 €, doppelt so viel wie bei A.
+
+> **Varianz und Standardabweichung**
+> V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
+> σ = √(V(X)) hat dieselbe Einheit wie X und gibt an, wie weit die Werte typischerweise von μ entfernt liegen.
+
+**Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk).""")
+
+A('Übung 2: Streuung',['m6-ew-rubbellos','m6-v-varianz','m6-ew-vergleich'])
+
+T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
+| Erwartungswert E(X) | Summe aus Wert mal Wahrscheinlichkeit, Mittelwert auf lange Sicht |
+| faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
+| Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
+| Standardabweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
+
+**Typische Fehler:** die Werte ohne Wahrscheinlichkeiten mitteln ((0 + 3 + 6) : 3 = 3 ist falsch), E(X) für den häufigsten Wert halten, beim Gewinn den Einsatz vergessen, Varianz und Standardabweichung verwechseln.""")
+
+A('Selbsttest',['m6-ew-st-luecke','m6-ew-st-param','m6-ew-st-versicherung'])
+erwartungswert=schritte
+
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
@@ -1465,7 +1650,11 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
   {'id':'v-m6-kurvendiskussion','m':6,'v':4,'neu':'Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
-   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen}]
+   'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
+  {'id':'v-m6-zufallsvariable','m':6,'v':1,
+   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung: relative Häufigkeit und Gesetz der großen Zahlen (intuitiv, mit Simulation im Zeitraffer), Wahrscheinlichkeiten schätzen, Zufallsvariable, Wertemenge und Wahrscheinlichkeitsverteilung als Tabelle und Stabdiagramm. Auch ohne Gleichverteilung: Augensumme zweier Würfel, Glücksrad mit Winkeln. Etwa 45 Minuten.','schritte':zufallsvariable},
+  {'id':'v-m6-erwartungswert','m':6,'v':1,
+   'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
