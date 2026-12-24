@@ -165,7 +165,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wz.wzx{padding-left:.8em}.wzx .wzs{left:.18em}.wzn{position:absolute;left:0;bottom:50%;font-size:.58em;line-height:1}
 .wzt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
-.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
+.binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
 .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
@@ -475,7 +476,7 @@ const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-'
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
-const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -486,9 +487,9 @@ const wzO=n=>({2:'zweite',3:'dritte',4:'vierte',5:'fünfte',6:'sechste',7:'siebt
 function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+s.slice(i);let seg=s.slice(i,j);const r=wzSplit(s,j);if(!r){o+=seg+'√';i=j+1;continue}
   const ix=seg.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+$/);let n='';if(ix){seg=seg.slice(0,-ix[0].length);n=[...ix[0]].map(c=>WZN[c]).join('')}o+=seg;
   o+=`<span class="wz${n?' wzx':''}">${n?`<span class="wzn" aria-hidden="true">${n}</span>`:''}<svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">${n?wzO(n)+' ':''}Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
-const rT=h=>wzH(String(h)).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+const rT=h=>wzH(String(h)).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
-const pT=s=>String(s).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>String(s).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
@@ -4616,6 +4617,111 @@ ANIM.augensumme={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','summe
 ANIM.gluecksrad={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','rad')}};
 ANIM.streuung={unter:'Das orange Band reicht vom Erwartungswert μ eine Standardabweichung σ nach links und nach rechts. Vergleiche Glücksrad A und Glücksrad B: gleicher Erwartungswert, aber verschieden starke Streuung.',init(box){zvSim(box,'mittelwert','rad',true)}};
 
+/* patch94: M6 Kombinatorik (Johannes 24.12., 12:48: Lernpfad Fakultät und Binomialkoeffizient, „Ziel ist eigentlich nur der Binomialkoeffizient“,
+   „Vielleicht kann man einen kleinen Binomialkoeffizienten simulieren?“).
+   auswahl: k von n Personen werden nacheinander gezogen. Jede Reihenfolge landet im Kästchen ihres Teams; so sieht man,
+   dass jedes Team k!-mal vorkommt: (n über k) = n · (n − 1) · … : k!. Schalter „Wer nicht dabei ist“ zeigt die Symmetrie.
+   minilotto: Mini-Lotto 3 aus 6 zufällig ziehen; jeder der 20 Tipps kommt etwa gleich oft, auch 1, 2, 3. */
+const KB_FARBE=['#c0392b','#1f6fb2','#1e8449','#9c640c','#7d3c98','#117a65'];
+const KB_NAME=['Anna','Ben','Cem','Dora','Emil','Fiona'];
+const kbFak=n=>n<=1?1:n*kbFak(n-1);
+const kbNcr=(n,k)=>kbFak(n)/(kbFak(k)*kbFak(n-k));
+/* alle k-Teilmengen von {0,…,n−1} in lexikografischer Reihenfolge */
+function kbTeams(n,k){const o=[];const r=(s,a)=>{if(a.length===k){o.push(a.slice());return}for(let i=s;i<n;i++){a.push(i);r(i+1,a);a.pop()}};r(0,[]);return o}
+/* alle geordneten Auswahlen (Variationen) in lexikografischer Reihenfolge */
+function kbFolgen(n,k){const o=[];const r=a=>{if(a.length===k){o.push(a.slice());return}for(let i=0;i<n;i++)if(!a.includes(i)){a.push(i);r(a);a.pop()}};r([]);return o}
+const kbKey=a=>a.slice().sort((x,y)=>x-y).join(',');
+function kbSim(box,modus,opt){opt=opt||{};
+  box.classList.add('par');const lotto=modus==='minilotto',weg=modus==='weglassen';let n=lotto?6:5,k=3,zeigOhne=weg,busy=false;
+  let teams,folgen,ti,pos=0,gesehen,hits,last=null,ziehN=0,ballZ=k;
+  const gd=document.createElement('div');gd.className='par-g kb-g';box.appendChild(gd);
+  const d1=animCtl(box);d1.classList.add('anim-haupt');
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='zv-d';inf.append(pf,pd);box.appendChild(inf);
+  const d2=animCtl(box);
+  const ruhig=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lab=i=>lotto?String(i+1):String.fromCharCode(65+i);
+  function neu(){teams=kbTeams(n,k);folgen=kbFolgen(n,k);ti=new Map(teams.map((t,i)=>[t.join(','),i]));pos=0;gesehen=teams.map(()=>[]);hits=teams.map(()=>0);last=null;ziehN=0;ballZ=k}
+  const B=[];
+  let kN,kA,kR,sN,sK;
+  if(weg){
+    sN=animSlider(d1,'Anzahl n der Personen',2,6,1,n,v=>'n = '+v+' Personen',v=>{n=v;if(k>n)sK.set(n);else reset()});
+    sK=animSlider(d1,'Anzahl k der Ausgewählten',0,6,1,k,v=>'k = '+v+' ausgewählt',v=>{if(v>n){sK.set(n);return}k=v;reset()});
+  }else if(!lotto){
+    kN=animBtn(d1,'Nächste Reihenfolge',()=>los(1));kN.classList.add('pri');
+    kA=animBtn(d1,'Alle zeigen',()=>los(1e9));
+    kR=animBtn(d1,'Neu starten',()=>{if(busy)return;reset()});
+    sN=animSlider(d2,'Anzahl n der Personen',2,6,1,n,v=>'n = '+v+' Personen',v=>{if(busy){sN.i.value=n;return}n=v;if(k>n)sK.set(n);else reset()});
+    sK=animSlider(d2,'Anzahl k der Ausgewählten',1,3,1,k,v=>'k = '+v+' ausgewählt',v=>{if(busy){sK.i.value=k;return}if(v>n){sK.set(n);return}k=v;reset()});
+    animChk(d2,'Wer nicht dabei ist',zeigOhne,v=>{zeigOhne=v;mal()});
+  }else{
+    const knopf=(t,z,pri)=>{const b=animBtn(d1,t,()=>los(z));if(pri)b.classList.add('pri');B.push([b,z]);return b};
+    knopf('1-mal ziehen',1,true);knopf('100-mal',100);knopf('1 000-mal',1000);
+    kR=animBtn(d1,'Neu starten',()=>{if(busy)return;reset()});
+  }
+  function reset(){neu();sperre(false);mal()}
+  const sperre=v=>{busy=v;if(weg)return;if(lotto)B.forEach(([b,z])=>{b.disabled=v||ziehN+z>20000});else{kN.disabled=v||pos>=folgen.length;kA.disabled=v||pos>=folgen.length}kR.disabled=v};
+  const schritt=()=>{if(lotto){const a=[0,1,2,3,4,5];for(let i=5;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}const f=a.slice(0,3);const t=ti.get(kbKey(f));hits[t]++;ziehN++;last={f,t};return}
+    const f=folgen[pos++];const t=ti.get(kbKey(f));gesehen[t].push(f);last={f,t}};
+  function los(z){if(busy)return;if(!lotto&&pos>=folgen.length)return;sperre(true);
+    if(z===1&&!ruhig()){schritt();ballZ=0;const t0=performance.now();const st=now=>{const q=Math.floor((now-t0)/220);ballZ=Math.min(k,q+1);if(ballZ<k){mal(true);requestAnimationFrame(st)}else{ballZ=k;sperre(false);mal()}};mal(true);requestAnimationFrame(st);return}
+    if(ruhig()){const m=lotto?z:Math.min(z,folgen.length-pos);for(let j=0;j<m;j++)schritt();ballZ=k;sperre(false);mal();return}
+    let rest=lotto?z:folgen.length-pos;const pro=Math.max(1,Math.ceil(rest/(lotto?40:45)));
+    const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)schritt();ballZ=k;mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
+  /* farbige Buchstaben einer Reihenfolge */
+  const farbig=(f,x,y,s,a,sep)=>`<text x="${f1(x)}" y="${f1(y)}" font-size="${s}" font-weight="700"${a?` text-anchor="${a}"`:''}>${f.map(i=>`<tspan fill="${lotto?'#1b2631':KB_FARBE[i]}">${lab(i)}</tspan>`).join(sep?'<tspan fill="#1b2631">, </tspan>':'')}</text>`;
+  function mal(lauf){const W=560,P=10;let s='';const T=teams.length,kf=kbFak(k),N=folgen.length;
+    /* oben: Personen bzw. Kugeln, die gezogenen mit Platznummer */
+    const r=lotto?17:18,gx=lotto?44:52,x0=P+r+4,y0=44;
+    s+=`<text x="${P}" y="16" font-size="13" fill="#34495e">${lotto?'Kugeln':'Personen'}</text>`;
+    for(let i=0;i<n;i++){const X=x0+i*gx,pl=last?last.f.slice(0,ballZ).indexOf(i):-1,an=pl>=0;
+      s+=`<circle cx="${f1(X)}" cy="${y0}" r="${r}" fill="${an?(lotto?'#f8c471':KB_FARBE[i]):'#fff'}" stroke="${lotto?'#9c640c':KB_FARBE[i]}" stroke-width="2.5"/>`;
+      s+=`<text x="${f1(X)}" y="${y0+6}" text-anchor="middle" font-size="17" font-weight="700" fill="${an&&!lotto?'#fff':'#1b2631'}">${lab(i)}</text>`;
+      if(an)s+=`<circle cx="${f1(X+r*0.8)}" cy="${f1(y0-r*0.8)}" r="9" fill="#1b2631"/><text x="${f1(X+r*0.8)}" y="${f1(y0-r*0.8+4)}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${pl+1}.</text>`}
+    /* rechts oben: Zähler */
+    const xr=W-P;
+    if(lotto){s+=svgT(xr,36,'Ziehungen: '+abZ(ziehN,0),{s:17,b:1,a:'end'});
+      if(last&&ballZ>=k)s+=svgT(xr,60,'gezogen: '+last.f.map(lab).join(', ')+'  →  Tipp '+teams[last.t].map(lab).join(', '),{s:13,a:'end'})}
+    else if(weg)s+=svgT(xr,36,'Teams: '+T,{s:17,b:1,a:'end'});else{s+=svgT(xr,30,'Reihenfolgen: '+pos+' von '+N,{s:16,b:1,a:'end'});s+=svgT(xr,52,'Teams: '+T,{s:15,a:'end',c:'#34495e'})}
+    /* Kästchen: ein Team bzw. ein Tipp */
+    const cols=T<=3?T:T<=6?3:T<=12?4:(lotto?5:4),rows=Math.ceil(T/cols),gap=8,tw=(W-2*P-(cols-1)*gap)/cols;
+    const cw=lotto?0:Math.max(28,k*9+9),cpr=lotto?0:Math.max(1,Math.min(kf,Math.floor((tw-10+4)/(cw+4)))),crow=lotto?0:Math.ceil(kf/cpr);
+    const th=lotto?58:weg?46:24+(zeigOhne?17:0)+crow*21+6,Y0=88;
+    teams.forEach((t,i)=>{const c=i%cols,rr=Math.floor(i/cols),x=P+c*(tw+gap),y=Y0+rr*(th+gap),voll=!lotto&&gesehen[i].length===kf,akt=last&&last.t===i&&ballZ>=k,mein=lotto&&i===0;
+      s+=`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(tw)}" height="${th}" rx="7" fill="${voll?'#e9f7ef':mein?'#fef5e7':'#fff'}" stroke="${akt?'#1f6fb2':voll?'#1e8449':'#aab7b8'}" stroke-width="${akt?3:1.5}"/>`;
+      if(lotto){s+=farbig(t,x+8,y+19,14,'',1);if(mein)s+=svgT(x+tw-7,y+19,'★',{s:16,a:'end',c:'#b9770e'});
+        const h=ziehN?hits[i]/ziehN:0,bx=x+8,bw=tw-16,by=y+30;
+        s+=`<rect x="${f1(bx)}" y="${by}" width="${f1(bw)}" height="10" fill="#f2f3f4" stroke="#d5d8dc"/>`;
+        if(h>0)s+=`<rect x="${f1(bx)}" y="${by}" width="${f1(Math.min(1,h/0.1)*bw)}" height="10" fill="#7fb3d5"/>`;
+        s+=`<line x1="${f1(bx+bw/2)}" y1="${by-3}" x2="${f1(bx+bw/2)}" y2="${by+13}" stroke="#1b2631" stroke-width="2.5"/>`;
+        s+=svgT(x+8,y+th-5,hits[i]+'-mal',{s:12,c:'#34495e'})}
+      else{s+=t.length?farbig(t,x+8,y+17,15,'',1):svgT(x+8,y+17,'niemand',{s:14,b:1,c:'#7f8c8d'});
+        if(voll)s+=svgT(x+tw-6,y+17,kf+'-mal ✓',{s:12,a:'end',c:'#1e8449',b:1});
+        if(zeigOhne){const o=[...Array(n).keys()].filter(j=>!t.includes(j));s+=svgT(x+8,y+35,o.length?'ohne '+o.map(lab).join(', '):'ohne niemanden',{s:12,c:'#7f8c8d'})}
+        if(weg)return;const yc=y+24+(zeigOhne?17:0);
+        const bis=last&&last.t===i&&ballZ<k?gesehen[i].length-1:gesehen[i].length;
+        gesehen[i].slice(0,bis).forEach((f,j)=>{const cx=x+6+(j%cpr)*(cw+4),cy=yc+Math.floor(j/cpr)*21,neuF=akt&&j===gesehen[i].length-1;
+          s+=`<rect x="${f1(cx)}" y="${f1(cy)}" width="${cw}" height="18" rx="4" fill="${neuF?'#fcf3cf':'#f4f6f7'}" stroke="${neuF?'#d4ac0d':'#d5d8dc'}"/>`+farbig(f,cx+cw/2,cy+14,13,'middle')});
+        for(let j=bis;j<kf;j++){const cx=x+6+(j%cpr)*(cw+4),cy=yc+Math.floor(j/cpr)*21;s+=`<rect x="${f1(cx)}" y="${f1(cy)}" width="${cw}" height="18" rx="4" fill="none" stroke="#d5d8dc" stroke-dasharray="3 3"/>`}}});
+    let H=Y0+rows*(th+gap)+4;
+    if(lotto){s+=`<rect x="${P}" y="${H+4}" width="22" height="10" fill="#7fb3d5"/>`+svgT(P+28,H+14,'relative Häufigkeit',{s:12})+`<line x1="${P+160}" y1="${H+1}" x2="${P+160}" y2="${H+17}" stroke="#1b2631" stroke-width="2.5"/>`+svgT(P+168,H+14,'Wahrscheinlichkeit 1/20 = 0,05',{s:12})+svgT(P+390,H+15,'★',{s:15,c:'#b9770e'})+svgT(P+406,H+14,'dein Tipp',{s:12});H+=24}
+    const al=weg?`${k} von ${n} Personen auswählen: ${T} Teams. Bei jedem Team steht, wer nicht dabei ist.`:lotto?`Mini-Lotto 3 aus 6: ${ziehN} Ziehungen. `+(ziehN?`Tipp 1, 2, 3: ${hits[0]}-mal. Häufigster Tipp ${Math.max(...hits)}-mal, seltenster ${Math.min(...hits)}-mal.`:'Noch keine Ziehung.')
+      :`${k} von ${n} Personen auswählen: ${pos} von ${N} Reihenfolgen gezeigt, ${T} Teams, jedes Team kommt ${kf}-mal vor.`;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    if(lauf)return;
+    if(lotto){if(!ziehN){pf.textContent='Noch keine Ziehung. Drück einen der Knöpfe.'}else pf.textContent=`Nach ${abZ(ziehN,0)} ${ziehN===1?'Ziehung':'Ziehungen'}: Tipp 1, 2, 3 kam ${hits[0]}-mal, relative Häufigkeit ${abZ(hits[0]/ziehN,3)}`;
+      pd.innerHTML=`Es gibt ${richInline('[[6 über 3]]')} = 20 Tipps. Jeder hat die Wahrscheinlichkeit ${richInline('[[1 | 20]]')} = 0,05`+(ziehN>=1000?'. Auch 1, 2, 3 kommt nicht seltener als die anderen Tipps.':'');return}
+    if(weg){pf.textContent=`${T} ${T===1?'Team':'Teams'} aus ${k} von ${n} Personen. Grau steht, wer nicht dabei ist.`;const m=n-k;
+      pd.innerHTML=richInline(`[[${n} über ${k}]] = ${T}`)+(m!==k?`. Stell k = ${m} ein und vergleiche.`:'.');return}
+    const prod=[...Array(k).keys()].map(j=>n-j).join(' · ');
+    if(!last){pf.textContent=`${k} von ${n} Personen werden nacheinander gezogen. Drück „Nächste Reihenfolge“.`}
+    else pf.textContent=`Reihenfolge ${pos} von ${N}: ${last.f.map(i=>KB_NAME[i]).join(', ')} → Team ${teams[last.t].map(lab).join(', ')}`;
+    pd.innerHTML=pos>=N?`Jedes Team kommt ${k}! = ${kf}-mal vor: ${richInline(`[[${n} über ${k}]] = [[${prod} | ${k}!]] = [[${N} | ${kf}]] = ${T}`)}`
+      :`Geordnet gibt es ${prod} = ${N} Reihenfolgen. Wie oft kommt jedes Team vor?`}
+  reset()}
+ANIM.auswahl={unter:'Oben die Personen: Die gezogenen sind gefärbt, die kleine Zahl zeigt, als wievielte sie gezogen wurden. Jede Reihenfolge landet im Kästchen ihres Teams. Ein Team ist voll, wenn alle seine Reihenfolgen da sind.',init(box){kbSim(box,'auswahl')}};
+ANIM.weglassen={unter:'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist. Ändere k und vergleiche die Anzahl der Teams, auch für k = 0 und k = n.',init(box){kbSim(box,'weglassen')}};
+ANIM.minilotto={unter:'Mini-Lotto 3 aus 6: Drei der sechs Kugeln werden gezogen. Jedes Kästchen ist ein Tipp, der blaue Balken zeigt, wie oft er bisher gezogen wurde (relative Häufigkeit), der schwarze Strich die Wahrscheinlichkeit.',init(box){kbSim(box,'minilotto')}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -4818,6 +4924,28 @@ const BILDER={
    s+=svgT(340,70,'Glücksrad A',{s:18,b:1});
    [['0 €','180° von 360°'],['3 €','120° von 360°'],['6 €','60° von 360°']].forEach(([w,g],i)=>{s+=`<rect x="340" y="${96+i*44}" width="22" height="22" rx="4" fill="${F[i][2]}" stroke="#34495e"/>`+svgT(372,113+i*44,w,{s:17,b:1})+svgT(420,113+i*44,g,{s:16})});
    s+=svgT(340,250,'Wahrscheinlichkeit',{s:15,c:'#34495e'})+svgT(340,272,'= Winkel des Feldes : 360°',{s:15,c:'#34495e'});
+   return s}},
+ lottoschein:{alt:'Zwei Lotto-Tipps nebeneinander, jeweils ein Feld mit den Zahlen 1 bis 45. Tipp A: angekreuzt sind 1, 2, 3, 4, 5 und 6. Tipp B: angekreuzt sind 3, 12, 17, 28, 33 und 41.',
+  unter:'Lotto „6 aus 45“: Auf einem Tipp kreuzt man 6 der 45 Zahlen an.',
+  svg(){let s='';const c=30,cols=7;
+   const feld=(x0,y0,name,tipp)=>{s+=svgT(x0+cols*c/2,y0-12,name,{s:18,b:1,a:'middle'});
+     s+=`<rect x="${x0-6}" y="${y0-4}" width="${cols*c+12}" height="${7*c+8}" rx="8" fill="#fef9e7" stroke="#d4ac0d" stroke-width="2"/>`;
+     for(let z=1;z<=45;z++){const i=(z-1)%cols,j=Math.floor((z-1)/cols),x=x0+i*c,y=y0+j*c;
+       s+=`<rect x="${x+2}" y="${y+2}" width="${c-4}" height="${c-4}" rx="3" fill="#fff" stroke="#e5c07b"/>`+svgT(x+c/2,y+c/2+5,z,{s:13,a:'middle',c:'#7d6608'});
+       if(tipp.includes(z))s+=`<path d="M${x+5} ${y+5} L${x+c-5} ${y+c-5} M${x+c-5} ${y+5} L${x+5} ${y+c-5}" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" opacity="0.8"/>`}};
+   feld(28,58,'Tipp A',[1,2,3,4,5,6]);feld(322,58,'Tipp B',[3,12,17,28,33,41]);
+   s+=svgT(280,318,'Welcher Tipp hat die besseren Chancen auf einen Sechser?',{s:16,a:'middle',c:'#34495e'});return s}},
+ wurffolgen:{alt:'Eine Münze wird 4-mal geworfen. Alle 6 Wurffolgen mit genau 2-mal Kopf: KKZZ, KZKZ, KZZK, ZKKZ, ZKZK und ZZKK. Rechts steht jeweils, auf welchen Plätzen Kopf liegt: 1 und 2, 1 und 3, 1 und 4, 2 und 3, 2 und 4, 3 und 4.',
+  unter:'Jede Wurffolge mit genau 2-mal Kopf ist festgelegt, sobald man weiß, auf welchen 2 der 4 Plätze Kopf liegt.',
+  svg(){let s='';const x0=70,dx=56,y0=58,dy=44;
+   s+=svgT(20,30,'Wurf',{s:14,c:'#34495e'});[1,2,3,4].forEach(i=>{s+=svgT(x0+(i-1)*dx,30,i+'.',{s:15,b:1,a:'middle',c:'#34495e'})});
+   s+=svgT(330,30,'Kopf auf den Plätzen',{s:14,c:'#34495e'});
+   const F=['KKZZ','KZKZ','KZZK','ZKKZ','ZKZK','ZZKK'];
+   F.forEach((f,j)=>{const y=y0+j*dy;[...f].forEach((m,i)=>{const x=x0+i*dx,k=m==='K';
+       s+=`<circle cx="${x}" cy="${y}" r="17" fill="${k?'#f8c471':'#d5d8dc'}" stroke="${k?'#9c640c':'#7f8c8d'}" stroke-width="2.5"/>`+svgT(x,y+6,m,{s:17,b:1,a:'middle',c:k?'#7e5109':'#34495e'})});
+     const pl=[...f].map((m,i)=>m==='K'?i+1:0).filter(Boolean);s+=svgT(330,y+6,pl.join(' und '),{s:17,b:1,c:'#7e5109'})});
+   s+=svgT(530,y0+2.5*dy+6,'6 Folgen',{s:16,b:1,a:'end',c:'#1f6fb2'});
+   s+=`<path d="M300 ${y0-14} L306 ${y0-14} L306 ${y0+5*dy+14} L300 ${y0+5*dy+14}" fill="none" stroke="#aab7b8" stroke-width="1.5"/>`;
    return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
@@ -5027,7 +5155,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -5312,8 +5440,8 @@ function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(t.trim())}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;
   const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
-  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){

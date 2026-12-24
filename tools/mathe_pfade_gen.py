@@ -1639,6 +1639,125 @@ T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 A('Selbsttest',['m6-ew-st-luecke','m6-ew-st-param','m6-ew-st-versicherung'])
 erwartungswert=schritte
 
+# --- M6 Kombinatorik: Fakultät und Binomialkoeffizient (Johannes 24.12., 12:48: „Ziel ist eigentlich nur der Binomialkoeffizient“,
+#     Technologie dezent, kleinen Binomialkoeffizienten simulieren) ---
+schritte=[]
+T('Worum geht es?',"""Beim Lotto „6 aus 45“ kreuzt man 6 der 45 Zahlen an. **Wie viele verschiedene Tipps gibt es? Schätze: eher tausend, eine Million oder eine Milliarde?**
+
+[[Bild lottoschein]]
+
+[[Klick]]
+
+Es sind über 8 Millionen. Alle aufzuschreiben ist aussichtslos. Hier lernst du, Möglichkeiten zu **zählen, ohne sie aufzulisten**: zuerst Reihenfolgen (Fakultät), dann Auswahlen (Binomialkoeffizient). Die Frage im Bild klärst du am Ende auch.""")
+
+T('Reihenfolgen: die Fakultät',"""Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**
+
+[[Klick]]
+
+Für den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:
+
+~ 4 · 3 · 2 · 1 = 24
+
+> **Fakultät**
+> n! = n · (n − 1) · … · 2 · 1, gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)
+> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.
+
+Die Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.
+
+**Nur die ersten Plätze:** Laufen 8 Personen um Gold, Silber und Bronze, gibt es 8 · 7 · 6 = 336 Möglichkeiten. Man hört nach 3 Faktoren auf, weil nur 3 Plätze vergeben werden.""")
+
+T('Auswählen: der Binomialkoeffizient',"""Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**
+
+Zieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.
+
+**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?
+
+[[Animation auswahl]]
+
+[[Klick]]
+
+Jedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.
+
+~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10
+
+Weil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:
+
+> **Binomialkoeffizient**
+> [[n über k]] = [[n! | k! · (n − k)!]], gelesen „n über k“
+> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.
+
+**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3).""")
+
+T('Auswählen heißt auch weglassen',"""**Gibt es aus den 5 Personen mehr 3er-Teams oder mehr 2er-Teams?** Stell in der Simulation k = 2 ein.
+
+[[Animation weglassen]]
+
+[[Klick]]
+
+Gleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sind, und umgekehrt.
+
+~ [[5 über 3]] = [[5 über 2]] = 10
+
+> **Rechenregeln**
+> [[n über k]] = [[n über n − k]]: k auswählen ist dasselbe wie n − k weglassen.
+> [[n über 0]] = [[n über n]] = 1 und [[n über 1]] = n.
+
+Das spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190.""")
+
+A('Übung 1',['m6-kb-verein','m6-kb-turnier','m6-f-2aus5'])
+
+T('Zurück zum Lotto',"""Ein Tipp ist eine Auswahl von 6 aus 45 Zahlen, die Reihenfolge der Ziehung spielt keine Rolle:
+
+~ [[45 über 6]] = [[45 · 44 · 43 · 42 · 41 · 40 | 6!]] = 8 145 060
+
+Mit Technologie geht es schneller: nCr(45, 6) liefert 8 145 060.
+
+**Und die Frage vom Anfang: Hat der Tipp 1, 2, 3, 4, 5, 6 schlechtere Chancen?**
+
+[[Klick]]
+
+Nein. Jede der 8 145 060 Auswahlen wird gleich wahrscheinlich gezogen, also hat jeder Tipp dieselbe Chance auf einen Sechser:
+
+~ P(Sechser) = [[1 | 8 145 060]] ≈ 0,000 000 12
+
+Das ist etwa 1 zu 8 Millionen.
+
+**Probier es im Kleinen aus:** Beim Mini-Lotto „3 aus 6“ gibt es [[6 über 3]] = 20 Tipps. Ziehe 1000-mal.
+
+[[Animation minilotto]]
+
+[[Klick]]
+
+Der Tipp 1, 2, 3 kommt etwa gleich oft wie jeder andere, ungefähr 50-mal. Er wirkt nur besonders, weil er auffällt.""")
+
+T('Plätze auswählen',"""Der Binomialkoeffizient zählt nicht nur Teams. **Eine Münze wird 4-mal geworfen. Wie viele Wurffolgen haben genau 2-mal Kopf?**
+
+[[Klick]]
+
+[[Bild wurffolgen]]
+
+Eine Folge steht fest, sobald man weiß, auf welchen 2 der 4 Plätze Kopf liegt. Man wählt also 2 Plätze aus 4 aus: [[4 über 2]] = 6.
+
+> **Plätze auswählen**
+> Bei n Versuchen gibt es [[n über k]] Folgen mit genau k Treffern: Man wählt die k Plätze der Treffer aus den n Plätzen aus.
+
+Das brauchst du später bei der Binomialverteilung: Bei 10 Würfen mit einem Würfel gibt es [[10 über 2]] = 45 Folgen mit genau 2 Sechsern.""")
+
+A('Übung 2',['m6-kb-quiz','m6-kb-49','m6-kb-muenze'])
+
+T('Das Wichtigste auf einen Blick',"""| Was wird gezählt? | Anzahl |
+| n Dinge in eine Reihe ordnen | n! = n · (n − 1) · … · 2 · 1 |
+| nur die ersten k Plätze besetzen | n · (n − 1) · … mit k Faktoren |
+| k aus n auswählen, Reihenfolge egal | [[n über k]] |
+| Folgen mit genau k Treffern bei n Versuchen | [[n über k]] |
+
+Rechenregeln: [[n über k]] = [[n über n − k]], [[n über 0]] = [[n über n]] = 1. Technologie: n! und nCr(n, k).
+
+**Typische Fehler:** bei einer Auswahl die Reihenfolge mitzählen (nicht durch k! dividiert), bei einer Reihenfolge wie dem Siegerpodest durch k! dividieren, [[n über k]] mit dem Bruch [[n | k]] verwechseln.""")
+
+A('Selbsttest',['m6-kb-st-folgen','m6-kb-st-zuord','m6-kb-st-pruefung'])
+kombinatorik=schritte
+
 v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
   {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
@@ -1654,7 +1773,9 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
   {'id':'v-m6-zufallsvariable','m':6,'v':1,
    'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung: relative Häufigkeit und Gesetz der großen Zahlen (intuitiv, mit Simulation im Zeitraffer), Wahrscheinlichkeiten schätzen, Zufallsvariable, Wertemenge und Wahrscheinlichkeitsverteilung als Tabelle und Stabdiagramm. Auch ohne Gleichverteilung: Augensumme zweier Würfel, Glücksrad mit Winkeln. Etwa 45 Minuten.','schritte':zufallsvariable},
   {'id':'v-m6-erwartungswert','m':6,'v':1,
-   'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert}]
+   'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
+  {'id':'v-m6-kombinatorik','m':6,'v':1,
+   'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE

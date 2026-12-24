@@ -1920,6 +1920,77 @@
   ]
  },
  {
+  "id": "v-m6-kombinatorik",
+  "m": 6,
+  "v": 1,
+  "titel": "Kombinatorik: Fakultät und Binomialkoeffizient",
+  "beschr": "Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Lotto „6 aus 45“ kreuzt man 6 der 45 Zahlen an. **Wie viele verschiedene Tipps gibt es? Schätze: eher tausend, eine Million oder eine Milliarde?**\n\n[[Bild lottoschein]]\n\n[[Klick]]\n\nEs sind über 8 Millionen. Alle aufzuschreiben ist aussichtslos. Hier lernst du, Möglichkeiten zu **zählen, ohne sie aufzulisten**: zuerst Reihenfolgen (Fakultät), dann Auswahlen (Binomialkoeffizient). Die Frage im Bild klärst du am Ende auch."
+   },
+   {
+    "typ": "text",
+    "titel": "Reihenfolgen: die Fakultät",
+    "text": "Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**\n\n[[Klick]]\n\nFür den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:\n\n~ 4 · 3 · 2 · 1 = 24\n\n> **Fakultät**\n> n! = n · (n − 1) · … · 2 · 1, gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)\n> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.\n\nDie Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.\n\n**Nur die ersten Plätze:** Laufen 8 Personen um Gold, Silber und Bronze, gibt es 8 · 7 · 6 = 336 Möglichkeiten. Man hört nach 3 Faktoren auf, weil nur 3 Plätze vergeben werden."
+   },
+   {
+    "typ": "text",
+    "titel": "Auswählen: der Binomialkoeffizient",
+    "text": "Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**\n\nZieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.\n\n**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?\n\n[[Animation auswahl]]\n\n[[Klick]]\n\nJedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.\n\n~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10\n\nWeil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:\n\n> **Binomialkoeffizient**\n> [[n über k]] = [[n! | k! · (n − k)!]], gelesen „n über k“\n> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.\n\n**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3)."
+   },
+   {
+    "typ": "text",
+    "titel": "Auswählen heißt auch weglassen",
+    "text": "**Gibt es aus den 5 Personen mehr 3er-Teams oder mehr 2er-Teams?** Stell in der Simulation k = 2 ein.\n\n[[Animation weglassen]]\n\n[[Klick]]\n\nGleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sind, und umgekehrt.\n\n~ [[5 über 3]] = [[5 über 2]] = 10\n\n> **Rechenregeln**\n> [[n über k]] = [[n über n − k]]: k auswählen ist dasselbe wie n − k weglassen.\n> [[n über 0]] = [[n über n]] = 1 und [[n über 1]] = n.\n\nDas spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m6-kb-verein",
+     "m6-kb-turnier",
+     "m6-f-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück zum Lotto",
+    "text": "Ein Tipp ist eine Auswahl von 6 aus 45 Zahlen, die Reihenfolge der Ziehung spielt keine Rolle:\n\n~ [[45 über 6]] = [[45 · 44 · 43 · 42 · 41 · 40 | 6!]] = 8 145 060\n\nMit Technologie geht es schneller: nCr(45, 6) liefert 8 145 060.\n\n**Und die Frage vom Anfang: Hat der Tipp 1, 2, 3, 4, 5, 6 schlechtere Chancen?**\n\n[[Klick]]\n\nNein. Jede der 8 145 060 Auswahlen wird gleich wahrscheinlich gezogen, also hat jeder Tipp dieselbe Chance auf einen Sechser:\n\n~ P(Sechser) = [[1 | 8 145 060]] ≈ 0,000 000 12\n\nDas ist etwa 1 zu 8 Millionen.\n\n**Probier es im Kleinen aus:** Beim Mini-Lotto „3 aus 6“ gibt es [[6 über 3]] = 20 Tipps. Ziehe 1000-mal.\n\n[[Animation minilotto]]\n\n[[Klick]]\n\nDer Tipp 1, 2, 3 kommt etwa gleich oft wie jeder andere, ungefähr 50-mal. Er wirkt nur besonders, weil er auffällt."
+   },
+   {
+    "typ": "text",
+    "titel": "Plätze auswählen",
+    "text": "Der Binomialkoeffizient zählt nicht nur Teams. **Eine Münze wird 4-mal geworfen. Wie viele Wurffolgen haben genau 2-mal Kopf?**\n\n[[Klick]]\n\n[[Bild wurffolgen]]\n\nEine Folge steht fest, sobald man weiß, auf welchen 2 der 4 Plätze Kopf liegt. Man wählt also 2 Plätze aus 4 aus: [[4 über 2]] = 6.\n\n> **Plätze auswählen**\n> Bei n Versuchen gibt es [[n über k]] Folgen mit genau k Treffern: Man wählt die k Plätze der Treffer aus den n Plätzen aus.\n\nDas brauchst du später bei der Binomialverteilung: Bei 10 Würfen mit einem Würfel gibt es [[10 über 2]] = 45 Folgen mit genau 2 Sechsern."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m6-kb-quiz",
+     "m6-kb-49",
+     "m6-kb-muenze"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was wird gezählt? | Anzahl |\n| n Dinge in eine Reihe ordnen | n! = n · (n − 1) · … · 2 · 1 |\n| nur die ersten k Plätze besetzen | n · (n − 1) · … mit k Faktoren |\n| k aus n auswählen, Reihenfolge egal | [[n über k]] |\n| Folgen mit genau k Treffern bei n Versuchen | [[n über k]] |\n\nRechenregeln: [[n über k]] = [[n über n − k]], [[n über 0]] = [[n über n]] = 1. Technologie: n! und nCr(n, k).\n\n**Typische Fehler:** bei einer Auswahl die Reihenfolge mitzählen (nicht durch k! dividiert), bei einer Reihenfolge wie dem Siegerpodest durch k! dividieren, [[n über k]] mit dem Bruch [[n | k]] verwechseln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-kb-st-folgen",
+     "m6-kb-st-zuord",
+     "m6-kb-st-pruefung"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,
