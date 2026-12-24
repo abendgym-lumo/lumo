@@ -1103,6 +1103,12 @@ const BANK=[
  {text:'Die Drohne darf höchstens mit 10 m/s steigen. Bis zu welchem Zeitpunkt (in Sekunden) ist das erfüllt?',f:'8',u:'',pkt:1,lsg:'h′(t) = t + 2 ≤ 10, also t ≤ 8 s',err:[['10','Gesucht ist, wann die Geschwindigkeit h′(t) = 10 m/s erreicht, nicht die Höhe.'],['2.9','Du hast h(t) = 10 gelöst. Die Geschwindigkeit ist h′(t).']]},
  {typ:'mc',text:'Was gibt h′(6) = 8 im Sachzusammenhang an?',opts:['Nach 6 Sekunden steigt die Drohne mit 8 m/s.','Nach 6 Sekunden ist die Drohne 8 m hoch.','In den ersten 6 Sekunden steigt die Drohne im Mittel mit 8 m/s.','Nach 8 Sekunden ist die Drohne 6 m hoch.','Die Drohne wird jede Sekunde um 8 m/s schneller.'],fb:['','Die Höhe ist h(6) = 30 m. h′ ist die Geschwindigkeit.','Das wäre die mittlere Geschwindigkeit [[h(6) − h(0) | 6]] = 5 m/s.','h′(6) gehört zum Zeitpunkt 6 s und ist eine Geschwindigkeit.','h′(6) ist die Geschwindigkeit nach 6 Sekunden, nicht ihre Zunahme pro Sekunde.'],pkt:1,lsg:'h′(6) ist die momentane Änderungsrate der Höhe, also die Geschwindigkeit nach 6 Sekunden: 8 m/s.'}],
  hint:'Mittlere Geschwindigkeit: Differenzenquotient. Momentane Geschwindigkeit: h′(t).'},
+/* --- Regel für f(k · x), eˣ, sin, cos (Johannes 24.12.2026: AN 2.1 vollständig in M6) --- */
+{id:'m6-ar-kx-zwei-wege',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 2.1',ti:'Zwei Wege zur Ableitung',text:'Gegeben ist g(x) = (3x)². Leite g auf zwei Wegen ab. Hochzahlen tippst du mit ^, zum Beispiel x^2 für x².',tab:[['1. Weg: ausmultipliziert ist g(x) =','?T:x:9*x^2'],['abgeleitet: g′(x) =','?T:x:18*x'],['2. Weg mit der Regel: g′(x) = 3 · f′(3x) mit f(x) = x². Wie groß ist g′(1)?','?18']],fb:['(3x)² = 3x · 3x: Die 3 wird auch quadriert.','Potenzregel: (9x²)′ = 9 · 2x.','f′(x) = 2x, also f′(3x) = 2 · 3x = 6x. Dann mal 3: g′(x) = 18x, also g′(1) = 18.'],fe:{0:[['3*x^2','Die 3 wird mitquadriert: (3x)² = 3² · x² = 9x².'],['6*x^2','(3x)² = 3x · 3x = 9x², nicht 6x².']],1:[['9*x','Aus x² wird 2x: (9x²)′ = 9 · 2x = 18x.'],['6*x','Erst ausmultiplizieren: (3x)² = 9x², dann ableiten: 18x.']],2:[['6','Das ist f′(3x) = 6x an der Stelle 1. Die Regel verlangt noch den Faktor 3: 3 · 6 = 18.'],['2','f′(x) = 2x, aber an der Stelle 3x und mal 3: 3 · 2 · 3 = 18.']]},hint:'1. Weg: (3x)² = 9x². 2. Weg: Regel für f(k · x): g′(x) = k · f′(k · x).',lsg:'1. Weg: g(x) = (3x)² = 9x²\ng′(x) = 9 · 2x = 18x\n2. Weg: f(x) = x², f′(x) = 2x\ng′(x) = 3 · f′(3x) = 3 · 2 · 3x = 18x\ng′(1) = 18'},
+{id:'m6-ar-kx-exp',typ:'mc',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 2.1',ti:'e hoch 2x ableiten',text:'Wie lautet die Ableitung von f(x) = e[[^2x]]?',opts:['f′(x) = 2 · e[[^2x]]','f′(x) = e[[^2x]]','f′(x) = 2x · e[[^2x − 1]]','f′(x) = 2 · eˣ','f′(x) = e[[^2]]'],fb:['','Die Ableitung von eˣ ist eˣ. Bei e[[^2x]] kommt durch die Regel für f(k · x) noch der Faktor 2 dazu.','Die Potenzregel gilt für xⁿ, nicht für eˣ. Hier ist x in der Hochzahl.','Die Hochzahl 2x bleibt erhalten: f′(x) = 2 · e[[^2x]].','x darf nicht verloren gehen. f′(x) = 2 · e[[^2x]].'],hint:'(eˣ)′ = eˣ, dazu die Regel für f(k · x) mit k = 2.',lsg:'f(x) = e[[^2x]] ist eˣ an der Stelle 2x.\n(eˣ)′ = eˣ\nRegel für f(k · x): f′(x) = 2 · e[[^2x]]'},
+{id:'m6-ar-kx-exp-wert',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'basis',gk:'AN 2.1',ti:'Steigung bei x = 0',text:'Der Graph von f(x) = e[[^0,5 · x]] schneidet die y-Achse. Wo schneidet er sie, und wie steil ist er dort?',tab:[['f(0) =','?1'],['f′(0) =','?0,5']],fb:['e⁰ = 1','f′(x) = 0,5 · e[[^0,5 · x]], also f′(0) = 0,5 · e⁰ = 0,5 · 1.'],fe:{0:[['0','Jede Zahl hoch 0 ist 1, also e⁰ = 1.']],1:[['1','So steil ist eˣ bei 0. Hier kommt der Faktor 0,5 dazu: f′(x) = 0,5 · e[[^0,5 · x]].'],['0','f′(0) = 0,5 · e⁰, und e⁰ ist 1, nicht 0.']]},hint:'f(0) = e⁰. Für f′ die Regel für f(k · x) mit k = 0,5.',lsg:'f(0) = e⁰ = 1, Schnittpunkt (0 | 1)\nf′(x) = 0,5 · e[[^0,5 · x]]\nf′(0) = 0,5 · e⁰ = 0,5'},
+{id:'m6-ar-kx-cos-param',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1',ti:'Cosinus mit Parameter',text:'Gegeben ist f(x) = cos(k · x) mit einer Konstanten k > 0. Wie lautet f′(x)?',opts:['f′(x) = −k · sin(k · x)','f′(x) = k · sin(k · x)','f′(x) = −sin(k · x)','f′(x) = −k · sin(x)','f′(x) = −k · cos(k · x)'],fb:['','Das Minus fehlt: (cos x)′ = −sin x.','Der Faktor k aus der Regel für f(k · x) fehlt.','Im Sinus bleibt k · x stehen: Die Ableitung wird an der Stelle k · x genommen.','Aus cos wird beim Ableiten −sin, nicht −cos.'],hint:'(cos x)′ = −sin x, dazu die Regel für f(k · x).',lsg:'(cos x)′ = −sin x\nRegel für f(k · x): f′(x) = k · (−sin(k · x))\n= −k · sin(k · x)'},
+{id:'m6-ar-kx-schwingung',typ:'mc',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 2.1',ti:'Geschwindigkeit einer Schwingung',text:'Ein Körper an einer Feder schwingt auf und ab. Seine Auslenkung ist y(t) = r · sin(ω · t), dabei sind r und ω Konstanten. Welcher Term beschreibt seine Geschwindigkeit v(t) = y′(t)?',opts:['v(t) = r · ω · cos(ω · t)','v(t) = r · cos(ω · t)','v(t) = ω · cos(ω · t)','v(t) = −r · ω · cos(ω · t)','v(t) = r · ω · sin(ω · t)'],fb:['','Der Faktor ω aus der Regel für f(k · x) fehlt.','Der Faktor r bleibt beim Ableiten stehen (Faktorregel).','Ein Minus entsteht erst beim Ableiten von cos, nicht von sin.','Aus sin wird beim Ableiten cos.'],hint:'r bleibt stehen (Faktorregel), (sin x)′ = cos x, dazu die Regel für f(k · x) mit k = ω.',lsg:'Faktorregel: r bleibt stehen.\n(sin x)′ = cos x\nRegel für f(k · x): [sin(ω · t)]′ = ω · cos(ω · t)\nv(t) = r · ω · cos(ω · t)\nAm schnellsten ist der Körper in der Mitte: v = r · ω.'},
 /* ===== M7 ===== */
 {id:'m-i-stamm',stufe:'basis',typ:'mc',m:7,th:'Integralrechnung',ti:'Stammfunktion',text:'Welche Funktion ist eine Stammfunktion von f(x) = 3x²?',opts:['F(x) = x³ + 5','F(x) = 6x','F(x) = 3x³','F(x) = [[x³ | 3]]'],fb:['','Das ist die Ableitung von f, nicht die Stammfunktion.','Leite zur Kontrolle ab: (3x³)′ = 9x².','Leite zur Kontrolle ab: ([[x³ | 3]])′ = x².'],hint:'Probe: Die Ableitung von F muss f ergeben. Eine Konstante darf dazukommen.',lsg:'(x³ + 5)′ = 3x². Jede Funktion x³ + c ist eine Stammfunktion.'},
 {id:'m-i-berechnen',stufe:'training',m:7,th:'Integralrechnung',ti:'Bestimmtes Integral',text:'Berechne das Integral von 0 bis {b} über f(x) = 2x.',vars:{b:{w:[2,3,4,5]}},f:'b^2',u:'',hint:'Stammfunktion F(x) = x². Dann F({b}) − F(0).',lsg:'F(x) = x²: F({b}) − F(0) = {=b*b} − 0 = {=ERG}',err:[['2*b','Das ist f({b}). Du brauchst die Stammfunktion F(x) = x².']]},
@@ -2361,15 +2367,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
-  "v": 7,
-  "neu": "Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
+  "v": 8,
+  "neu": "Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.",
   "titel": "Ableitungsregeln",
   "beschr": "Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 70 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Im [[Lernpfad: Änderungsraten]] hast du ausgerechnet, wie schnell das Auto an der Ampel 3 Sekunden nach dem Start fährt: 6 m/s. Dafür hast du die Sekante immer näher an die Tangente geschoben.\n\n**Frage: Und wie schnell fährt es nach 4 Sekunden? Nach 10 Sekunden? Musst du jedes Mal von vorne anfangen?**\n\n[[Klick]]\n\nZum Glück nicht. In diesem Lernpfad findest du heraus:\n1. Die Ableitung ist selbst eine Funktion: die **Ableitungsfunktion** f′.\n2. Für Potenzen wie x², x³ oder x⁵ gibt es eine einfache Regel.\n3. Mit drei weiteren Regeln leitest du jede Polynomfunktion in einer Zeile ab.\n\nAm Ende weißt du zum Beispiel sofort, wie schnell ein fallender Stein nach 2 Sekunden ist."
+    "text": "Im [[Lernpfad: Änderungsraten]] hast du ausgerechnet, wie schnell das Auto an der Ampel 3 Sekunden nach dem Start fährt: 6 m/s. Dafür hast du die Sekante immer näher an die Tangente geschoben.\n\n**Frage: Und wie schnell fährt es nach 4 Sekunden? Nach 10 Sekunden? Musst du jedes Mal von vorne anfangen?**\n\n[[Klick]]\n\nZum Glück nicht. In diesem Lernpfad findest du heraus:\n1. Die Ableitung ist selbst eine Funktion: die **Ableitungsfunktion** f′.\n2. Für Potenzen wie x², x³ oder x⁵ gibt es eine einfache Regel.\n3. Mit drei weiteren Regeln leitest du jede Polynomfunktion in einer Zeile ab.\n4. Auch eˣ, sin(x) und cos(x) lassen sich ableiten, mit einer letzten Regel sogar e[[^2x]] oder sin(3x).\n\nAm Ende weißt du zum Beispiel sofort, wie schnell ein fallender Stein nach 2 Sekunden ist."
    },
    {
     "typ": "text",
@@ -2696,8 +2702,134 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
+    "titel": "Die Ableitung von f(k · x)",
+    "text": "**Frage: Ein Video vom Auto an der Ampel läuft doppelt so schnell ab. Wie schnell sieht das Auto im Video nach 3 Sekunden aus?**\nDas Auto fährt wieder s(t) = t². Im Video ist nach t Sekunden schon so viel passiert wie in Wirklichkeit nach 2 · t Sekunden. Der Weg im Video ist also g(t) = s(2t) = (2t)².\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**1. Weg: ausmultiplizieren.** g(t) = (2t)² = 4t², also g′(t) = 8t. Nach 3 Sekunden: g′(3) = 8 · 3 = 24 m/s.\n\n**2. Weg: überlegen.** Nach 3 Sekunden Video sind in Wirklichkeit 2 · 3 = 6 Sekunden vergangen. Dann fährt das Auto s′(6) = 2 · 6 = 12 m/s. Im Video läuft alles doppelt so schnell ab, das Auto sieht also 2 · 12 = 24 m/s schnell aus.\n\nBeide Wege geben dasselbe. Der 2. Weg ist eine Regel: zuerst die Ableitung an der Stelle 2t, dann mal 2.\ng′(t) = 2 · s′(2t) = 2 · 2 · (2t) = 8t\n\n> **Regel für f(k · x):** g(x) = f(k · x)   →   g′(x) = k · f′(k · x)\n> Die Zahl k vor dem x kommt als Faktor nach vorne. Beispiel: [(3x)²]′ = 3 · 2 · (3x) = 18x\n> Probe: (3x)² = 9x², und (9x²)′ = 18x.\n\n**Wozu die Regel, wenn man auch ausmultiplizieren kann?**\n\n[[Klick]]\n\nBei eˣ, sin(x) und cos(x) geht das nicht. Dort brauchst du sie, gleich im nächsten Schritt.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "Weg in m",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 64,
+      "ystep": 8,
+      "kurven": [
+       {
+        "name": "s",
+        "f": "x^2"
+       },
+       {
+        "name": "g",
+        "f": "(2*x)^2",
+        "bis": 4,
+        "farbe": "#c0392b",
+        "strich": ""
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "kurve": 1,
+       "b": 3,
+       "von": 0.5,
+       "bis": 3,
+       "schritt": 0.1,
+       "var": "t",
+       "fn": "g",
+       "bn": "t",
+       "ex": "s",
+       "ey": "m",
+       "er": "m/s",
+       "was": "Geschwindigkeit im Video"
+      },
+      "unter": "Blau: der Weg in Wirklichkeit, s(t) = t². Rot: der Weg im Video, g(t) = (2t)². Zieh P auf dem roten Graphen: Bei t = 3 ist die Tangente 24 m/s steil."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "eˣ, sin und cos ableiten",
+    "text": "**Frage: Gibt es eine Funktion, deren Steigung überall genau so groß ist wie ihr Funktionswert?**\n\n[[Grafik 1]]\n\n**Probier es aus:** Zieh P an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Funktionswert f(x).\n\n[[Klick]]\n\nBei f(x) = eˣ sind beide immer gleich groß: Die Ableitung von eˣ ist wieder eˣ. Das macht die Zahl e ≈ 2,718 so besonders.\n\n**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.\n\n[[Grafik 2]]\n\n[[Klick]]\n\nDie Steigung von sin(x) ist genau cos(x). Bei x = 0 steigt der Sinus am steilsten, mit der Steigung 1 = cos(0). Bei x = [[π | 2]] ≈ 1,57 liegt sein Hochpunkt, dort ist die Steigung 0 = cos([[π | 2]]).\n\n> **Ableitungen aus der Formelsammlung:**\n> | f(x) | f′(x) |\n> | eˣ | eˣ |\n> | sin(x) | cos(x) |\n> | cos(x) | −sin(x) |\n> x im Bogenmaß (am Taschenrechner RAD).\n\n**Jetzt mit der Regel für f(k · x):**\n• (e[[^2x]])′ = 2 · e[[^2x]]\n• [sin(3x)]′ = 3 · cos(3x)\n• [cos(0,5x)]′ = −0,5 · sin(0,5x)\n\n**Aus der Physik:** Ein Körper an einer Feder schwingt auf und ab: y(t) = r · sin(ω · t). **Wie schnell ist er?**\n\n[[Klick]]\n\nv(t) = y′(t) = r · ω · cos(ω · t)\nDer Faktor r bleibt stehen (Faktorregel), ω kommt durch die Regel für f(k · x) dazu. Am schnellsten ist der Körper in der Mitte, dort ist er r · ω schnell.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2.5,
+      "xstep": 0.5,
+      "ymin": 0,
+      "ymax": 10,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "exp(x)"
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "b": 1,
+       "von": -1.5,
+       "bis": 1.5,
+       "schritt": 0.1,
+       "var": "x",
+       "fn": "f",
+       "bn": "x",
+       "was": "Steigung"
+      },
+      "unter": "Blau: f(x) = eˣ. Zieh P und vergleiche die Steigung der Tangente mit dem Funktionswert, der zweiten Koordinate von P."
+     },
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 6.5,
+      "xstep": 1,
+      "ymin": -1.5,
+      "ymax": 1.5,
+      "ystep": 0.5,
+      "kurven": [
+       {
+        "name": "sin",
+        "f": "sin(x)"
+       },
+       {
+        "name": "cos",
+        "f": "cos(x)",
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "b": 0,
+       "von": 0,
+       "bis": 6.2,
+       "schritt": 0.1,
+       "var": "x",
+       "fn": "sin",
+       "bn": "x",
+       "was": "Steigung von sin"
+      },
+      "unter": "Blau: sin(x), rot gestrichelt: cos(x), x im Bogenmaß. Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 6: f(k · x), eˣ, sin und cos",
+    "aufgaben": [
+     "m6-ar-kx-zwei-wege",
+     "m6-ar-kx-exp",
+     "m6-ar-kx-exp-wert",
+     "m6-ar-kx-cos-param",
+     "m6-ar-kx-schwingung"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
+    "text": "> | Regel | Funktion | Ableitung | Beispiel |\n> | Potenzregel | f(x) = xⁿ | f′(x) = n · xⁿ⁻¹ | (x⁵)′ = 5x⁴ |\n> | Konstante | f(x) = k | f′(x) = 0 | (7)′ = 0 |\n> | Faktorregel | g(x) = k · f(x) | g′(x) = k · f′(x) | (5t²)′ = 10t |\n> | Summenregel | h(x) = f(x) ± g(x) | h′(x) = f′(x) ± g′(x) | (5t + t²)′ = 5 + 2t |\n> | Brüche, Wurzeln | [[1 | x]] = x⁻¹, √x = x[[^½]], ⁿ√x = x[[^1/n]] | zuerst als Potenz schreiben | (√x)′ = [[1 | 2√x]] |\n> | e-Funktion | f(x) = eˣ | f′(x) = eˣ | (eˣ)′ = eˣ |\n> | Sinus, Cosinus | sin(x), cos(x) | cos(x), −sin(x) | (sin x)′ = cos x |\n> | Regel für f(k · x) | g(x) = f(k · x) | g′(x) = k · f′(k · x) | (e[[^2x]])′ = 2 · e[[^2x]] |\n\nDie Ableitung f′ gibt an jeder Stelle die Steigung der Tangente an, also die momentane Änderungsrate. Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.\n\n**Tipp für die Matura:** Die Regeln stehen in der Formelsammlung, die Potenzregel mit q statt n. Wichtig ist, dass du sie sicher anwendest: Hochzahl nach vorne, Hochzahl um 1 kleiner, Faktoren bleiben stehen, Zahlen ohne x fallen weg. Mit Technologie: Ableitung(…) in GeoGebra, d(…, x) am TI-Nspire.\n\n**Wie geht es weiter?** Mit der Ableitung findest du heraus, wo ein Graph steigt oder fällt und wo er seinen höchsten oder tiefsten Punkt hat."
    },
    {
     "typ": "aufgaben",
