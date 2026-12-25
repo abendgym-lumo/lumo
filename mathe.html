@@ -169,6 +169,10 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rech .rbt{font-size:clamp(.65em,2.2vw,.85em);line-height:1.25;width:min(10em,25vw);white-space:normal}
 .rspalten{display:flex;flex-wrap:wrap;gap:.2em 3.5em;align-items:flex-start;margin:.2em 0 .3em}
 .rsp{min-width:0}
+.rtx .scroll,.rtx .rech,.task .scroll{position:relative}
+.rspalten.rsp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:.4em 2.4em;align-items:start;margin:.4em 0 .6em;clear:both}
+.rtx .rspalten.rsp2 .pgraph{float:none;clear:none;width:auto;max-width:100%;margin:8px 0 14px}
+.merke .rech.mformel{display:grid;width:max-content;max-width:100%;margin:.55em auto .75em;font-size:1.08em}
 .rech .ro{align-self:stretch;display:flex;align-items:center;border-left:2px solid currentColor;padding-left:.55em;margin-left:.7em;color:var(--acc);font-weight:600;min-height:1.2em}
 .klk{display:flow-root;container-type:inline-size}
 .praes [data-k]:not([data-auf]){visibility:hidden}
@@ -188,6 +192,9 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
+.ptab th~th{text-align:center}
+.task .atx{display:block}
+.task .atab{margin:8px 0}
 .pgraph{margin:8px 0 14px}
 .anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#17703d;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
 @media(min-width:900px){.tevor{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding-right:4px}}
@@ -1100,12 +1107,12 @@ const BANK=[
  {text:'Die 3 Fragen werden nacheinander gestellt. Wie viele verschiedene Abläufe gibt es, wenn auch die Reihenfolge der Fragen zählt?',f:'1320',u:'',pkt:1,lsg:'12 · 11 · 10 = 1320\nOder: Jede der 220 Kombinationen lässt sich auf 3! = 6 Arten anordnen: 220 · 6 = 1320',err:[['220','Das sind die Kombinationen ohne Reihenfolge. Jede lässt sich noch auf 3! = 6 Arten anordnen.'],['1728','12 · 12 · 12 würde erlauben, dass dieselbe Frage mehrmals gestellt wird.']]}],
  hint:'Reihenfolge egal: Binomialkoeffizient. Wahrscheinlichkeit: [[günstige | mögliche]].'},
 /* --- Diskrete Verteilungen --- */
-{id:'m6-v-fehlend',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Fehlende Wahrscheinlichkeit',text:'X nimmt die Werte 0, 1 und 2 an. Es gilt P(X = 0) = {a} und P(X = 1) = {b}. Berechne P(X = 2).',vars:{a:{w:[0.1,0.2,0.3]},b:{w:[0.3,0.4,0.5]}},f:'1-a-b',u:'',hint:'Alle Wahrscheinlichkeiten zusammen ergeben 1.',lsg:'P(X = 2) = 1 − {a} − {b} = {=ERG}',err:[['a+b','Das ist P(X ≤ 1). Gesucht ist der Rest auf 1.']]},
-{id:'m6-v-erwartung',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Erwartungswert berechnen',text:'X nimmt die Werte 1, 2 und 3 an mit P(X = 1) = {p1}, P(X = 2) = {p2} und P(X = 3) = {=1-p1-p2}. Berechne E(X).',vars:{p1:{w:[0.2,0.3,0.5]},p2:{w:[0.2,0.4]}},bed:'p1+p2<1',f:'p1+2*p2+3*(1-p1-p2)',u:'',hint:'E(X) = 1 · P(X = 1) + 2 · P(X = 2) + 3 · P(X = 3)',lsg:'E(X) = 1 · {p1} + 2 · {p2} + 3 · {=1-p1-p2} = {=ERG}',err:[['2','Das ist der Mittelwert von 1, 2 und 3 ohne Gewichtung.']]},
+{id:'m6-v-fehlend',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Fehlende Wahrscheinlichkeit',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Eine Wahrscheinlichkeit fehlt.\n| k | 0 | 1 | 2 |\n| P(X = k) | {a} | {b} | ? |\nBerechne P(X = 2).',vars:{a:{w:[0.1,0.2,0.3]},b:{w:[0.3,0.4,0.5]}},f:'1-a-b',u:'',hint:'Alle Wahrscheinlichkeiten zusammen ergeben 1.',lsg:'P(X = 2) = 1 − {a} − {b} = {=ERG}',err:[['a+b','Das ist P(X ≤ 1). Gesucht ist der Rest auf 1.']]},
+{id:'m6-v-erwartung',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Erwartungswert berechnen',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X.\n| k | 1 | 2 | 3 |\n| P(X = k) | {p1} | {p2} | {=1-p1-p2} |\nBerechne E(X).',vars:{p1:{w:[0.2,0.3,0.5]},p2:{w:[0.2,0.4]}},bed:'p1+p2<1',f:'p1+2*p2+3*(1-p1-p2)',u:'',hint:'E(X) = 1 · P(X = 1) + 2 · P(X = 2) + 3 · P(X = 3)',lsg:'E(X) = 1 · {p1} + 2 · {p2} + 3 · {=1-p1-p2} = {=ERG}',err:[['2','Das ist der Mittelwert von 1, 2 und 3 ohne Gewichtung.']]},
 {id:'m6-v-spiel',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Würfelspiel',text:'Ein Spiel kostet 2 € Einsatz. Man würfelt einmal: Bei einer Sechs bekommt man {aus} € ausbezahlt, sonst nichts. Berechne den Erwartungswert des Gewinns (Auszahlung minus Einsatz) in €.',vars:{aus:{w:[6,9,12]}},f:'aus/6-2',u:'',hint:'E(Gewinn) = E(Auszahlung) − Einsatz. E(Auszahlung) = {aus} · [[1 | 6]].',lsg:'E(Auszahlung) = {aus} · [[1 | 6]] = {=aus/6} €. E(Gewinn) = {=aus/6} − 2 = {=ERG} €. Ist der Wert 0, ist das Spiel fair.',err:[['aus/6','Das ist die erwartete Auszahlung. Der Einsatz muss noch abgezogen werden.']]},
 {id:'m6-v-fair',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Faires Spiel',text:'Wann heißt ein Glücksspiel fair?',opts:['wenn der Erwartungswert des Gewinns 0 ist','wenn man genauso oft gewinnt wie verliert','wenn jeder Ausgang gleich wahrscheinlich ist','wenn der Einsatz kleiner ist als der Hauptgewinn'],fb:['','Man kann selten gewinnen und trotzdem fair spielen, wenn der Gewinn entsprechend hoch ist.','Das beschreibt ein Laplace-Experiment, nicht ein faires Spiel.','Auch dann kann man auf lange Sicht Geld verlieren.'],hint:'Denke an „auf lange Sicht“.',lsg:'Fair heißt: Auf lange Sicht gewinnt und verliert niemand etwas, E(Gewinn) = 0.'},
 {id:'m6-v-stab',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Stabdiagramm lesen',text:'Das Stabdiagramm zeigt die Wahrscheinlichkeitsverteilung von X. Berechne P(X ≥ 2).',graph:{x:'k',y:'P(X = k)',xmin:-0.5,xmax:4,ymax:0.5,xstep:1,ystep:0.1,kurven:[{stab:true,p:[[0,0.1],[1,0.3],[2,0.4],[3,0.2]]}]},f:'0.6',u:'',hint:'P(X ≥ 2) = P(X = 2) + P(X = 3)',lsg:'P(X ≥ 2) = 0,4 + 0,2 = 0,6',err:[['0.4','Das ist nur P(X = 2). „≥ 2“ heißt 2 oder mehr.'],['0.9','Das ist P(X ≥ 1).']]},
-{id:'m6-v-varianz',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Varianz berechnen',text:'X nimmt die Werte 0, 1 und 2 mit den Wahrscheinlichkeiten 0,25; 0,5 und 0,25 an. Der Erwartungswert ist E(X) = 1. Berechne die Varianz V(X).',f:'0.5',u:'',hint:'V(X) = Summe aus (Wert − E(X))² · Wahrscheinlichkeit',lsg:'V(X) = (0 − 1)² · 0,25 + (1 − 1)² · 0,5 + (2 − 1)² · 0,25 = 0,5. σ = √0,5 ≈ 0,71.',err:[['sqrt(0.5)','Das ist die Standardabweichung σ. Gefragt ist die Varianz σ².'],['1','Das ist der Erwartungswert.']]},
+{id:'m6-v-varianz',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Varianz berechnen',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X.\n| k | 0 | 1 | 2 |\n| P(X = k) | 0,25 | 0,5 | 0,25 |\nDer Erwartungswert ist E(X) = 1. Berechne die Varianz V(X).',f:'0.5',u:'',hint:'V(X) = Summe aus (Wert − E(X))² · Wahrscheinlichkeit',lsg:'V(X) = (0 − 1)² · 0,25 + (1 − 1)² · 0,5 + (2 − 1)² · 0,25 = 0,5. σ = √0,5 ≈ 0,71.',err:[['sqrt(0.5)','Das ist die Standardabweichung σ. Gefragt ist die Varianz σ².'],['1','Das ist der Erwartungswert.']]},
 {id:'m6-v-begriffe',typ:'luecke',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Begriffe',text:'Die Summe aller Wahrscheinlichkeiten einer Verteilung ist {{1|0|100}}. Der Erwartungswert ist der {{Mittelwert auf lange Sicht|häufigste Wert|größte Wert}}. Die Standardabweichung misst die {{Streuung um den Erwartungswert|Anzahl der Werte|Summe der Werte}}.',hint:'',lsg:'Summe = 1. E(X) = Mittelwert bei sehr vielen Wiederholungen. σ = Streuung um E(X).'},
 {id:'m6-v-wuerfel-2aus5',typ:'mc',n:2,m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Augenzahl eines Würfels',text:'X ist die Augenzahl beim Wurf eines fairen Würfels. Welche zwei Aussagen sind richtig?',opts:['E(X) = 3,5','P(X ≤ 2) = [[1 | 3]]','E(X) ist die Augenzahl, die am häufigsten fällt.','P(X = 7) = [[1 | 6]]','σ(X) = 0, weil alle Augenzahlen gleich wahrscheinlich sind.'],fb:['','','Alle Augenzahlen sind gleich häufig, und 3,5 kann gar nicht fallen.','Eine 7 ist unmöglich, P(X = 7) = 0.','Die Werte streuen von 1 bis 6, also ist σ > 0.'],hint:'E(X) = [[1 + 2 + … + 6 | 6]]',lsg:'E(X) = [[21 | 6]] = 3,5. P(X ≤ 2) = [[2 | 6]] = [[1 | 3]].'},
 /* --- M6 Zufallsvariable und Verteilung (Johannes 24.12., 11:38): Würfeln, Gesetz der großen Zahlen, relative Häufigkeit --- */
@@ -1122,25 +1129,40 @@ const BANK=[
  hint:'Bei vielen Würfen ist die Wahrscheinlichkeit ungefähr die relative Häufigkeit, P ≈ h.',
  lsg:'h = [[260 | 400]] = 0,65\nP(Zacken oben) ≈ 0,65, also P(Zacken unten) ≈ 1 − 0,65 = 0,35\nBei 2000 Würfen erwartet man ungefähr 2000 · 0,65 = 1300-mal „Zacken oben“.'},
 {id:'m6-zv-summe',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Augensumme zweier Würfel',text:'X ist die Augensumme beim Wurf zweier fairer Würfel. Berechne die Wahrscheinlichkeiten. Du kannst Brüche mit / eingeben, zum Beispiel 4/36.',
- tab:[['P(X = 9) =','?0,1111'],['P(X ≥ 10) =','?0,1667'],['P(X < 7) =','?0,4167'],['P(X ≠ 7) =','?0,8333']],gen:0.003,
- fb:['Zähle die Paare mit Augensumme 9 und teile durch 36.','„≥ 10“ heißt 10, 11 oder 12.','„< 7“ heißt 2, 3, 4, 5 oder 6, ohne die 7.','Gegenereignis: 1 − P(X = 7).'],
- fe:{0:[['1/11','Die 11 Augensummen 2 bis 12 sind nicht gleich wahrscheinlich. Zähle die 36 Paare ab.']],1:[['3/36','Das ist nur P(X = 10). Dazu kommen 11 und 12.']],2:[['21/36','Das ist P(X ≤ 7). „< 7“ heißt ohne die 7.']],3:[['6/36','Das ist P(X = 7). Gesucht ist die Gegenwahrscheinlichkeit.']]},
+ tab:[['P(X = 9) =','?0,1111'],['P(X ≥ 10) =','?0,1667'],['P(X < 7) =','?0,4167'],['P(4 ≤ X ≤ 6) =','?0,3333']],gen:0.003,
+ fb:['Zähle die Paare mit Augensumme 9 und teile durch 36.','„≥ 10“ heißt 10, 11 oder 12.','„< 7“ heißt 2, 3, 4, 5 oder 6, ohne die 7.','„4 ≤ X ≤ 6“ heißt 4, 5 oder 6. Beide Grenzen gehören dazu.'],
+ fe:{0:[['1/11','Die 11 Augensummen 2 bis 12 sind nicht gleich wahrscheinlich. Zähle die 36 Paare ab.']],1:[['3/36','Das ist nur P(X = 10). Dazu kommen 11 und 12.']],2:[['21/36','Das ist P(X ≤ 7). „< 7“ heißt ohne die 7.']],3:[['8/36','Du hast nur die Grenzen 4 und 6 genommen. Die 5 liegt dazwischen und gehört auch dazu.'],['5/36','Das ist nur P(X = 5). Die Grenzen 4 und 6 gehören auch dazu.']]},
  hint:'36 gleich wahrscheinliche Paare. Augensumme 9: 3 + 6, 4 + 5, 5 + 4, 6 + 3.',
- lsg:'P(X = 9) = [[4 | 36]] ≈ 0,111\nP(X ≥ 10) = [[3 + 2 + 1 | 36]] = [[6 | 36]] ≈ 0,167\nP(X < 7) = [[1 + 2 + 3 + 4 + 5 | 36]] = [[15 | 36]] ≈ 0,417\nP(X ≠ 7) = 1 − [[6 | 36]] = [[30 | 36]] ≈ 0,833'},
-{id:'m6-zv-rad',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Glücksrad mit Winkeln',text:'Ein Glücksrad hat drei Felder: ein rotes mit 150°, ein blaues mit 120° und ein grünes mit 90°. Rot zahlt 0 € aus, Blau 1 € und Grün 4 €. X ist die Auszahlung in Euro. Gib die Wahrscheinlichkeiten auf drei Nachkommastellen an oder als Bruch.',
- tab:[['P(X = 0) =','?0,4167'],['P(X = 1) =','?0,3333'],['P(X = 4) =','?0,25'],['erwartete Anzahl der 4-€-Gewinne bei 120 Drehungen ≈','?30']],gen:[0.003,0.003,0.003,0.5],
- fol:{3:'120*c2'},
- fb:['P = [[Winkel des Feldes | 360°]]','[[120° | 360°]] kürzen.','[[90° | 360°]] kürzen.','n · P'],
- fe:{0:[['150','Das ist der Winkel. Teile noch durch 360°.'],['1/3','Bei drei Feldern ist nicht jedes gleich wahrscheinlich. Entscheidend ist der Winkel.']],2:[['90','Das ist der Winkel. Teile noch durch 360°.']],3:[['4','Das ist der Betrag. Gesucht ist, wie oft Grün ungefähr kommt.']]},
+ lsg:'P(X = 9) = [[4 | 36]] ≈ 0,111\nP(X ≥ 10) = [[3 + 2 + 1 | 36]] = [[6 | 36]] ≈ 0,167\nP(X < 7) = [[1 + 2 + 3 + 4 + 5 | 36]] = [[15 | 36]] ≈ 0,417\nP(4 ≤ X ≤ 6) = [[3 + 4 + 5 | 36]] = [[12 | 36]] ≈ 0,333'},
+{id:'m6-zv-rad',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Glücksrad mit Winkeln',text:'Ein Glücksrad hat drei Felder. X ist die Auszahlung in Euro.\n| Feld | rot | blau | grün |\n| Winkel | 150° | 120° | 90° |\n| Auszahlung | 0 € | 1 € | 4 € |\nErgänze die Wahrscheinlichkeitsverteilung von X und mache den Summencheck. Gib die Wahrscheinlichkeiten als Bruch oder auf drei Nachkommastellen an.',
+ tab:[['k','0','1','4','Summe'],['P(X = k)','?0,4167','?0,3333','?0,25','?1']],gen:0.003,
+ fb:['[[150° | 360°]] kürzen.','[[120° | 360°]] kürzen.','[[90° | 360°]] kürzen.','Alle Wahrscheinlichkeiten zusammen ergeben 1.'],
+ fe:{0:[['150','Das ist der Winkel. Teile noch durch 360°.'],['1/3','Bei drei Feldern ist nicht jedes gleich wahrscheinlich. Entscheidend ist der Winkel.']],1:[['120','Das ist der Winkel. Teile noch durch 360°.']],2:[['90','Das ist der Winkel. Teile noch durch 360°.']],3:[['360','Addiert werden die Wahrscheinlichkeiten, nicht die Winkel.']]},
  hint:'Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis: Winkel : 360°.',
- lsg:'P(X = 0) = [[150 | 360]] = [[5 | 12]] ≈ 0,417\nP(X = 1) = [[120 | 360]] = [[1 | 3]] ≈ 0,333\nP(X = 4) = [[90 | 360]] = [[1 | 4]] = 0,25\nProbe: [[5 | 12]] + [[4 | 12]] + [[3 | 12]] = 1\nBei 120 Drehungen kommt Grün ungefähr 120 · [[1 | 4]] = 30-mal.'},
-{id:'m6-zv-param',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Verteilung mit Parameter',text:'Eine Zufallsvariable X nimmt die Werte 0, 1, 2 und 3 an. Es gilt P(X = 0) = 0,1, P(X = 1) = a, P(X = 2) = 2a und P(X = 3) = 0,3. Bestimme a.',
+ lsg:'P(X = 0) = [[150 | 360]] = [[5 | 12]] ≈ 0,417\nP(X = 1) = [[120 | 360]] = [[1 | 3]] ≈ 0,333\nP(X = 4) = [[90 | 360]] = [[1 | 4]] = 0,25\nSummencheck: [[5 | 12]] + [[4 | 12]] + [[3 | 12]] = [[12 | 12]] = 1'},
+{id:'m6-zv-param',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Verteilung mit Parameter',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Dabei ist a eine Zahl.\n| k | 0 | 1 | 2 | 3 |\n| P(X = k) | 0,1 | a | 2a | 0,3 |\nBestimme a.',
  tab:[['a + 2a = 3a =','?0,6'],['a =','?0,2'],['P(X = 2) =','?0,4'],['P(X ≥ 2) =','?0,7']],
  fol:{1:'c0/3',2:'2*c1',3:'c2+0.3'},
  fb:['Alle Wahrscheinlichkeiten zusammen ergeben 1: 0,1 + 3a + 0,3 = 1.','Teile durch 3.','P(X = 2) = 2a','P(X ≥ 2) = P(X = 2) + P(X = 3)'],
  fe:{0:[['1.4','Die bekannten Wahrscheinlichkeiten werden von 1 abgezogen: 3a = 1 − 0,1 − 0,3.']],1:[['0.6','Das ist 3a. Teile noch durch 3.']],2:[['0.2','Das ist a. Gesucht ist P(X = 2) = 2a.']],3:[['0.4','Das ist nur P(X = 2). Dazu kommt P(X = 3) = 0,3.']]},
  hint:'Die Summe aller Wahrscheinlichkeiten ist 1.',
  lsg:'0,1 + a + 2a + 0,3 = 1 | − 0,4\n3a = 0,6 | : 3\na = 0,2\nP(X = 2) = 2a = 0,4\nP(X ≥ 2) = 0,4 + 0,3 = 0,7'},
+{id:'m6-zv-wertemenge',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'basis',gk:'WS 3.1',ti:'Wertemenge angeben',text:'Eine Münze wird dreimal geworfen. X ist die Anzahl der Würfe mit „Kopf“. Welche Menge ist die Wertemenge W von X?',
+ opts:['W = {0, 1, 2, 3}','W = {1, 2, 3}','W = {Kopf, Zahl}','W = {1, 2, …, 8}','W = {3}'],
+ fb:['','X = 0 ist auch möglich: dreimal Zahl.','Das sind die Ergebnisse eines einzelnen Wurfs. X ist eine Zahl, nämlich die Anzahl der Köpfe.','Es gibt 8 mögliche Wurffolgen, aber X zählt nur die Köpfe, also höchstens 3.','X kann auch kleiner als 3 sein, zum Beispiel bei einmal Kopf und zweimal Zahl.'],
+ hint:'Wie oft kann „Kopf“ höchstens kommen, wie oft mindestens?',
+ lsg:'Kopf kann 0-, 1-, 2- oder 3-mal kommen, also W = {0, 1, 2, 3}.'},
+{id:'m6-zv-mindestens',typ:'mc',n:2,m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Mehrere Werte zusammenfassen',text:'X ist die Augensumme beim Wurf zweier fairer Würfel. Welche zwei Rechnungen ergeben die Wahrscheinlichkeit, dass die Augensumme mindestens 10 beträgt?',
+ opts:['[[3 + 2 + 1 | 36]]','P(X = 10) + P(X = 11) + P(X = 12)','P(X = 11) + P(X = 12)','3 · [[1 | 11]]','[[3 | 36]]'],
+ fb:['','','„Mindestens 10“ heißt 10 oder mehr. Die 10 gehört dazu.','Die Augensummen sind nicht gleich wahrscheinlich, mit [[1 | 11]] darf man nicht rechnen.','Das ist nur P(X = 10). Dazu kommen 11 und 12.'],
+ hint:'„mindestens 10“ heißt X ≥ 10, also 10, 11 oder 12.',
+ lsg:'P(X ≥ 10) = P(X = 10) + P(X = 11) + P(X = 12) = [[3 + 2 + 1 | 36]] = [[6 | 36]] = [[1 | 6]]'},
+{id:'m6-zv-gegen',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Mit dem Gegenereignis rechnen',text:'X ist die Augensumme beim Wurf zweier fairer Würfel. Berechne die Wahrscheinlichkeiten mit dem Gegenereignis. Du kannst Brüche mit / eingeben, zum Beispiel 33/36.',
+ tab:[['P(X ≠ 7) =','?0,8333'],['P(X ≤ 10) =','?0,9167'],['P(X ≥ 3) =','?0,9722'],['P(mindestens ein Würfel zeigt eine Sechs) =','?0,3056']],gen:0.003,
+ fb:['Gegenereignis: X = 7.','Gegenereignis: X ≥ 11, also 11 oder 12.','Gegenereignis: X ≤ 2, also nur X = 2.','Gegenereignis: keine Sechs. Ohne Sechs hat jeder Würfel 5 Möglichkeiten, das sind 5 · 5 = 25 Paare.'],
+ fe:{0:[['6/36','Das ist P(X = 7). Gesucht ist das Gegenteil: 1 − P(X = 7).']],1:[['3/36','Das ist P(X ≥ 11), die Wahrscheinlichkeit des Gegenereignisses. Rechne noch 1 minus.'],['30/36','Das Gegenereignis von X ≤ 10 ist X ≥ 11. Die 10 gehört nicht dazu.']],2:[['1/36','Das ist P(X = 2), die Wahrscheinlichkeit des Gegenereignisses. Rechne noch 1 minus.'],['33/36','Das Gegenereignis von X ≥ 3 ist X ≤ 2, also nur X = 2. Die 3 gehört nicht dazu.']],3:[['25/36','Das ist P(keine Sechs). Gesucht ist das Gegenteil: 1 − [[25 | 36]].'],['12/36','So zählst du das Paar „6, 6“ doppelt. Rechne mit dem Gegenereignis „keine Sechs“.'],['10/36','Das sind die Paare mit genau einer Sechs. Das Paar „6, 6“ gehört auch dazu.']]},
+ hint:'P(Ereignis) = 1 − P(Gegenereignis). Überlege zuerst, welche Werte zum Gegenereignis gehören.',
+ lsg:'P(X ≠ 7) = 1 − [[6 | 36]] = [[30 | 36]] ≈ 0,833\nP(X ≤ 10) = 1 − P(X ≥ 11) = 1 − [[3 | 36]] = [[33 | 36]] ≈ 0,917\nP(X ≥ 3) = 1 − P(X = 2) = 1 − [[1 | 36]] = [[35 | 36]] ≈ 0,972\nP(mindestens eine Sechs) = 1 − P(keine Sechs) = 1 − [[25 | 36]] = [[11 | 36]] ≈ 0,306'},
 {id:'m6-zv-st-2aus5',typ:'mc',n:2,m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Stabdiagramm deuten',text:'Das Stabdiagramm zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Welche zwei Aussagen sind richtig?',
  graph:{x:'k',y:'P(X = k)',xmin:0,xmax:6,xstep:1,ymin:0,ymax:0.5,ystep:0.1,kurven:[{stab:true,p:[[1,0.1],[2,0.25],[3,0.4],[4,0.2],[5,0.05]]}]},
  opts:['P(X ≤ 2) = 0,35','P(X > 3) = 0,25','P(2 ≤ X ≤ 3) = 0,4','X ist gleichverteilt, weil jeder Wert von 1 bis 5 vorkommen kann.','P(X ≥ 4) = 1 − P(X ≤ 4)'],
@@ -1159,7 +1181,7 @@ const BANK=[
  {typ:'mc',text:'Bei 80 Würfen kam die Augensumme 2 genau 8-mal vor. Welche Aussage ist richtig?',opts:['Bei nur 80 Würfen schwankt die Anzahl noch stark. 8-mal statt etwa 5-mal ist kein sicherer Hinweis auf gezinkte Würfel.','Die Würfel sind sicher gezinkt, denn bei 80 Würfen muss die Augensumme 2 genau 5-mal kommen.','Die Augensumme 2 ist jetzt „verbraucht“ und kommt in den nächsten Würfen seltener.','Nach dem Gesetz der großen Zahlen kommt die Augensumme 2 bei 160 Würfen genau 10-mal.'],fb:['','5-mal ist nur ein ungefährer Wert. Die Anzahl schwankt zufällig.','Die Würfel haben kein Gedächtnis. Bei jedem Wurf bleibt P(X = 2) = [[1 | 16]].','Das Gesetz der großen Zahlen sagt nur: Die relative Häufigkeit pendelt sich bei sehr vielen Würfen ein. Genaue Anzahlen sagt es nicht voraus.'],pkt:1,lsg:'Erwartet sind etwa 5-mal. Bei 80 Würfen sind Abweichungen um ein paar Würfe normal.\nErst bei sehr vielen Würfen würde eine deutlich zu große relative Häufigkeit auf gezinkte Würfel hindeuten.'}],
  hint:'Schreibe die 16 Paare in eine 4 × 4-Tabelle.'},
 /* --- M6 Erwartungswert, Varianz und Standardabweichung (Johannes 24.12., 11:38) --- */
-{id:'m6-ew-kirtag',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Würfelspiel am Kirtag',text:'Am Kirtag zahlt man 1 € Einsatz und wirft drei Würfel. Für jeden Sechser bekommt man 1 € Gewinn und den Einsatz zurück. Ohne Sechser ist der Einsatz weg. Der Gewinn G in Euro hat diese Verteilung: P(G = −1) = [[125 | 216]], P(G = 1) = [[75 | 216]], P(G = 2) = [[15 | 216]] und P(G = 3) = [[1 | 216]]. Der Betreiber wirbt: „Jeder zweite Spieler gewinnt!“ Du kannst Brüche mit / eingeben.',
+{id:'m6-ew-kirtag',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Würfelspiel am Kirtag',text:'Am Kirtag zahlt man 1 € Einsatz und wirft drei Würfel. Für jeden Sechser bekommt man 1 € Gewinn und den Einsatz zurück. Ohne Sechser ist der Einsatz weg. Der Gewinn G in Euro hat diese Wahrscheinlichkeitsverteilung:\n| Anzahl der Sechser | 0 | 1 | 2 | 3 |\n| Gewinn g in € | −1 | 1 | 2 | 3 |\n| P(G = g) | [[125 | 216]] | [[75 | 216]] | [[15 | 216]] | [[1 | 216]] |\nDer Betreiber wirbt: „Jeder zweite Spieler gewinnt!“ Du kannst Brüche mit / eingeben.',
  tab:[['P(G > 0) =','?0,4213'],['E(G) in € ≈','?−0,0787'],['Verlust einer Person in 1000 Runden in €, ungefähr','?78,7']],gen:[0.003,0.002,1.5],
  fol:{2:'-1000*c1'},
  fb:['G > 0 heißt mindestens ein Sechser: P(G = 1) + P(G = 2) + P(G = 3).','E(G) = (−1) · [[125 | 216]] + 1 · [[75 | 216]] + 2 · [[15 | 216]] + 3 · [[1 | 216]]','Nach dem Gesetz der großen Zahlen verliert man pro Runde im Mittel ungefähr |E(G)|.'],
@@ -1173,14 +1195,14 @@ const BANK=[
  fe:{0:[['8/6+a/6-2','Das ist schon der Gewinn. Gefragt ist zuerst die Auszahlung E(X).'],['8+a','Jeder Betrag wird mit seiner Wahrscheinlichkeit [[1 | 6]] multipliziert.']],1:[['0','E(Gewinn) = 0 ist richtig gedacht. Für die Auszahlung X heißt das E(X) = Einsatz.']],2:[['12','Die 8 € bei einer Sechs zählen mit: [[8 | 6]] + [[a | 6]] = 2.']],3:[['1.5','Das ist die erwartete Auszahlung. Ziehe noch den Einsatz von 2 € ab.'],['0.5','Man verliert im Mittel, der Gewinn ist also negativ: −0,5.']]},
  hint:'Fair: E(Gewinn) = 0, also E(X) = Einsatz.',
  lsg:'E(X) = 8 · [[1 | 6]] + a · [[1 | 6]] = [[8 + a | 6]]\nFair: [[8 + a | 6]] = 2 | · 6\n8 + a = 12 | − 8\na = 4\nMit a = 1: E(X) = [[9 | 6]] = 1,5, E(Gewinn) = 1,5 − 2 = −0,5. Man verliert im Mittel 0,50 € pro Spiel.'},
-{id:'m6-ew-rubbellos',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Rubbellos',text:'Ein Rubbellos kostet 2 €. X ist der Betrag, der auf dem Los steht: 0 € mit der Wahrscheinlichkeit 0,7, 2 € mit 0,2 und 10 € mit 0,1. Du darfst Technologie verwenden.',
+{id:'m6-ew-rubbellos',typ:'tabelle',m:6,th:'Diskrete Verteilungen',stufe:'training',gk:'WS 3.1',ti:'Rubbellos',text:'Ein Rubbellos kostet 2 €. X ist der Betrag in Euro, der auf dem Los steht. Er hat diese Wahrscheinlichkeitsverteilung:\n| k | 0 | 2 | 10 |\n| P(X = k) | 0,7 | 0,2 | 0,1 |\nDu darfst Technologie verwenden.',
  tab:[['E(X) in € =','?1,4'],['E(Gewinn) = E(X) − Einsatz in € =','?−0,6'],['V(X) =','?8,84'],['σ in €, auf zwei Nachkommastellen ≈','?2,97']],gen:[0.01,0.01,0.05,0.01],
  fol:{1:'c0-2',2:'(0-c0)^2*0.7+(2-c0)^2*0.2+(10-c0)^2*0.1',3:'sqrt(c2)'},
  fb:['E(X) = 0 · 0,7 + 2 · 0,2 + 10 · 0,1','Ziehe den Einsatz ab.','V(X) = (0 − 1,4)² · 0,7 + (2 − 1,4)² · 0,2 + (10 − 1,4)² · 0,1','σ = √(V(X))'],
  fe:{0:[['4','(0 + 2 + 10) : 3 = 4 ist der Mittelwert ohne Wahrscheinlichkeiten. Multipliziere jeden Betrag mit seiner Wahrscheinlichkeit.']],1:[['0.6','Man verliert im Mittel, der Gewinn ist also negativ.']],2:[['2.973','Das ist schon σ. Die Varianz ist σ², ohne Wurzel.'],['0','Ohne Quadrat heben sich die Abweichungen auf. Quadriere jede Abweichung (x − μ).']],3:[['8.84','Das ist die Varianz. σ ist die Wurzel daraus.']]},
  hint:'Mit GeoGebra CAS: werte := {0, 2, 10}, wk := {0.7, 0.2, 0.1}, dann Skalarprodukt(werte, wk) und Skalarprodukt((werte - 1.4)^2, wk).',
  lsg:'E(X) = 0 · 0,7 + 2 · 0,2 + 10 · 0,1 = 0,4 + 1 = 1,4\nE(Gewinn) = 1,4 − 2 = −0,6: Man verliert im Mittel 0,60 € pro Los.\nV(X) = 1,96 · 0,7 + 0,36 · 0,2 + 73,96 · 0,1 = 1,372 + 0,072 + 7,396 = 8,84\nσ = √8,84 ≈ 2,97 €'},
-{id:'m6-ew-vergleich',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Zwei Spiele vergleichen',text:'X und Y sind die Auszahlungen zweier Glücksspiele in Euro. X ist 1 € oder 3 €, jeweils mit der Wahrscheinlichkeit 0,5. Y ist 0 € oder 4 €, ebenfalls jeweils mit 0,5. Welche Aussage ist richtig?',
+{id:'m6-ew-vergleich',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Zwei Spiele vergleichen',text:'X und Y sind die Auszahlungen zweier Glücksspiele in Euro:\n| x | 1 | 3 |\n| P(X = x) | 0,5 | 0,5 |\n\n| y | 0 | 4 |\n| P(Y = y) | 0,5 | 0,5 |\nWelche Aussage ist richtig?',
  opts:['E(X) = E(Y), aber σ(Y) ist größer als σ(X).','E(Y) ist größer als E(X), weil bei Y bis zu 4 € möglich sind.','σ(X) = σ(Y), weil beide Spiele denselben Erwartungswert haben.','V(Y) = 2 · V(X), weil die Abstände von μ doppelt so groß sind.','Bei Y bekommt man auf lange Sicht mehr Geld, weil Y stärker streut.'],
  fb:['','E(Y) = 0 · 0,5 + 4 · 0,5 = 2 = E(X).','Gleicher Erwartungswert heißt nicht gleiche Streuung: Die Werte von Y liegen 2 € von μ entfernt, die von X nur 1 €.','Die Abstände werden quadriert: V(X) = 1, V(Y) = 4, also viermal so groß. Doppelt so groß ist σ.','Was man auf lange Sicht bekommt, sagt der Erwartungswert. Er ist bei beiden 2 €.'],
  hint:'Berechne zuerst beide Erwartungswerte, dann die Abstände der Werte vom Erwartungswert.',
@@ -1188,7 +1210,7 @@ const BANK=[
 {id:'m6-ew-st-luecke',typ:'luecke',m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Erwartungswert und σ deuten',text:'Die Zufallsvariable X beschreibt den Gewinn bei einem Glücksspiel in Euro. Es gilt E(X) = −0,4 und σ = 3. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Wer dieses Spiel sehr oft spielt, {{verliert im Mittel etwa 0,40 € pro Spiel|verliert bei jedem Spiel genau 0,40 €|gewinnt im Mittel 3 € pro Spiel}}, und die Gewinne der einzelnen Spiele {{weichen typischerweise um einige Euro von −0,40 € ab|liegen immer zwischen −3 € und 3 €|sind bei jedem Spiel gleich groß}}.',
  hint:'E(X) ist der Mittelwert auf lange Sicht, σ die typische Abweichung davon.',
  lsg:'E(X) = −0,4: Auf lange Sicht verliert man im Mittel 0,40 € pro Spiel. Bei einem einzelnen Spiel kann man aber gewinnen oder verlieren.\nσ = 3 €: Die einzelnen Gewinne liegen typischerweise einige Euro von −0,40 € entfernt. σ ist keine feste Grenze.'},
-{id:'m6-ew-st-param',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Unbekannter Wert',text:'Eine Zufallsvariable X nimmt die Werte 1, 2 und k an, mit P(X = 1) = 0,5, P(X = 2) = 0,3 und P(X = k) = 0,2. Es gilt E(X) = 2,5. Welchen Wert hat k?',
+{id:'m6-ew-st-param',typ:'mc',m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Unbekannter Wert',text:'Eine Zufallsvariable X hat diese Wahrscheinlichkeitsverteilung, dabei ist k eine unbekannte Zahl:\n| x | 1 | 2 | k |\n| P(X = x) | 0,5 | 0,3 | 0,2 |\nEs gilt E(X) = 2,5. Welchen Wert hat k?',
  opts:['k = 7','k = 4,5','k = 8,5','k = 12,5','k = 1,4'],
  fb:['','Das wäre der Mittelwert ohne Wahrscheinlichkeiten: (1 + 2 + k) : 3 = 2,5.','Du hast 0,5 + 0,3 abgezogen. Abziehen musst du 1 · 0,5 + 2 · 0,3 = 1,1.','Die Werte 1 und 2 zählen auch zum Erwartungswert: 1 · 0,5 + 2 · 0,3 + k · 0,2 = 2,5.','Das ist 0,2 · k. Teile noch durch 0,2.'],
  hint:'Setze in die Formel für E(X) ein und löse nach k.',
@@ -1229,7 +1251,7 @@ const BANK=[
 {id:'t6-ableit-zuord',typ:'zuord',nurTest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 2.1',ti:'Ableitungen zuordnen (SA)',text:'Ordnen Sie den beiden Funktionen jeweils die richtige Ableitungsfunktion aus A bis D zu.',paare:[['f(x) = x³ − x','3x² − 1'],['f(x) = 2x⁴','8x³']],extra:['3x²','8x⁴'],lsg:'(x³ − x)′ = 3x² − 1 und (2x⁴)′ = 8x³.'},
 {id:'t6-gewinn',nurTest:true,m:6,th:'Wirtschaftsanwendungen',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Gewinnmaximale Menge (SA)',text:'Die Gewinnfunktion eines Unternehmens lautet G(x) = −0,5x² + {b}x − 800 (x in Stück, G in €). Berechnen Sie die Stückzahl, bei der der Gewinn maximal ist.',vars:{b:{w:[40,60,80]}},f:'b',u:'',lsg:'G′(x) = −x + {b} = 0 → x = {=ERG} Stück'},
 {id:'t6-binko',nurTest:true,m:6,th:'Faktorielle und Binomialkoeffizient',stufe:'matura',format:'typ1',gk:'WS 2.4',ti:'Auswahlmöglichkeiten (SA)',text:'Aus {n} Bewerbungen werden {k} zu einem Gespräch eingeladen. Geben Sie die Anzahl der Möglichkeiten an.',vars:{n:{w:[10,12,15]},k:{w:[3,4]}},f:'nCr(n,k)',u:'',lsg:'[[{n} über {k}]] = {=ERG}'},
-{id:'t6-erwartung',nurTest:true,m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Erwartungswert (SA)',text:'Die Zufallsvariable X nimmt die Werte 0, 2 und 5 an. Es gilt P(X = 0) = 0,5 und P(X = 2) = {p2}. Berechnen Sie E(X).',vars:{p2:{w:[0.2,0.3,0.4]}},f:'2*p2+5*(0.5-p2)',u:'',lsg:'P(X = 5) = {=0.5-p2}. E(X) = 0 · 0,5 + 2 · {p2} + 5 · {=0.5-p2} = {=ERG}'},
+{id:'t6-erwartung',nurTest:true,m:6,th:'Diskrete Verteilungen',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Erwartungswert (SA)',text:'Die Tabelle zeigt die Wahrscheinlichkeitsverteilung einer Zufallsvariablen X. Eine Wahrscheinlichkeit fehlt.\n| k | 0 | 2 | 5 |\n| P(X = k) | 0,5 | {p2} | ? |\nBerechnen Sie E(X).',vars:{p2:{w:[0.2,0.3,0.4]}},f:'2*p2+5*(0.5-p2)',u:'',lsg:'P(X = 5) = {=0.5-p2}. E(X) = 0 · 0,5 + 2 · {p2} + 5 · {=0.5-p2} = {=ERG}'},
 {id:'t6-mind',typ:'mc',nurTest:true,m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Mindestens ein Treffer (SA)',text:'Ein Basketballspieler trifft bei jedem Freiwurf unabhängig mit der Wahrscheinlichkeit 0,9. Er wirft 8-mal. Kreuzen Sie den Term an, der die Wahrscheinlichkeit für mindestens einen Fehlwurf angibt.',opts:['1 − 0,9⁸','0,1⁸','1 − 0,1⁸','8 · 0,1 · 0,9⁷','0,9⁸'],lsg:'Gegenereignis von „mindestens ein Fehlwurf“ ist „alle 8 treffen“: 0,9⁸. Also 1 − 0,9⁸.'},
 {id:'t6-modell',typ:'mc',n:2,nurTest:true,m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.3',ti:'Voraussetzungen (SA)',text:'Welche beiden Voraussetzungen müssen erfüllt sein, damit die Anzahl der Erfolge bei n Versuchen binomialverteilt ist?',opts:['Die einzelnen Versuche sind voneinander unabhängig.','Die Erfolgswahrscheinlichkeit p ist bei jedem Versuch gleich.','Die Erfolgswahrscheinlichkeit beträgt p = 0,5.','Die Anzahl der Versuche ist größer als 30.','Jeder Versuch hat mindestens drei mögliche Ausgänge.'],lsg:'Unabhängigkeit und konstantes p (dazu: feste Anzahl n und zwei Ausgänge).'},
 {id:'t6-t2-pflanze',typ:'teile',nurTest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Pflanzenwachstum (SA, Typ 2)',text:'Die Höhe einer Pflanze wird durch h(t) = −0,1t³ + 1,5t² + 2 beschrieben (t in Wochen, h in cm, 0 ≤ t ≤ 10).',teile:[
@@ -2082,6 +2104,12 @@ function inst(t,seed,fixed){
   const V=ev(t.f,vals);return{vals,V,ERG:V/t._du.f};
 }
 const tpl=(str,vals,extra)=>rT(esc(tplRaw(str,vals,extra)));
+/* patch99: Zeilen mit | am Anfang im Aufgabentext = Tabelle (z. B. Wahrscheinlichkeitsverteilung), Brüche [[a | b]] bleiben in einer Zelle */
+const tGruppen=s=>{const g=[];for(const l of String(s).split('\n')){const k=/^\s*\|/.test(l)?1:0;if(g.length&&g[g.length-1].t===k)g[g.length-1].ls.push(l);else g.push({t:k,ls:[l]})}return g};
+const tZellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+const hatTab=s=>/(^|\n)\s*\|/.test(String(s));
+function tT(t,I){const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return rT(esc(s));
+  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${rT(esc(g.ls.join('\n').trim()))}</span>`).join('')}
 const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^(\d+\. Weg\b[^:]*:)/,'<b>$1</b>')).join('<br>');
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
@@ -2268,20 +2296,20 @@ const quelleHTML=t=>t&&t.quelle?`<p class="small mut quelle">${esc(t.quelle)}</p
 function taskBody(t,...a){return taskBody0(t,...a)+quelleHTML(t)}
 function taskBody0(t,I,key,locked,fb,showL){
   let h;
-  if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
-  if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tpl(t.text,I.vals,{})}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
-  if(t.typ==='einordnen')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
-  if(t.typ==='klick')return`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
+  if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
+  if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
+  if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
-  h=`<div class="task">${rT(tpl(t.text,I.vals,{}))}</div>`+graphHTML(t,I);
+  h=`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
   else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>`;
   return h;
 }
-function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
+function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
 const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
 function lsgHTML(t,I){return`<div class="lsg">${lsgIn(t,I)}</div>`}
 function lsgIn(t,I){return lsgIn0(t,I)+(t?.lsgSkizze?skizzeHTML(t.lsgSkizze,I?.vals,{ERG:I?.ERG}):'')}
@@ -2358,7 +2386,7 @@ function validateTask(o){
   for(const x of [t.ziel,t.anz])if(x){let a,b;try{a=parseUnit(x);b=parseUnit(t.u)}catch(e){throw new Error('Einheit nicht lesbar: '+x)}if(!sameDim(a.d,b.d))throw new Error(`„${x}“ passt nicht zur SI-Einheit „${t.u}“.`)}
   const I=inst(t,'test');if(!isFinite(I.V))throw new Error('Die Formel liefert keinen Zahlenwert.');
   for(const e of t.err||[])ev(e[0],I.vals);
-  tpl(t.text,I.vals,{});return t;
+  tT(t,I);return t;
 }
 function auswertung(){
   if(!st.pakete.length)return`<div class="empty">Noch keine Pakete.</div>`;
@@ -2504,7 +2532,7 @@ const H={
   sCheck:()=>{const p=st.pakete.find(x=>x.id===st.curP);const t=curTask();const r=curRec(t);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);
     let res,ans;if(isCh(t)){res=mcCheck(t,'s',I,(+p.tol||2)/100);if(res.code==='format'){toast(res.msg);return}ans=res.ans}
     else{ans=$('#ans-s').value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,(+p.tol||2)/100)}
-    if(!res.ok&&(res.code==='format'||res.code==='einheit-unbekannt')){st.fb[t.id]=res;render();if($('#ans-s'))$('#ans-s').value=ans;return}
+    if(!res.ok&&(res.code==='format'||res.code==='einheit-unbekannt'||res.code==='teiloffen')){st.fb[t.id]=res;render();if($('#ans-s'))$('#ans-s').value=ans;return}
     r.v=(r.v||0)+1;r.a=chText(t,ans);if(res.ok)r.ok=true;else{r.f=[...(r.f||[]),res.code]}
     st.fb[t.id]=res;saveStudent();render();if(!res.ok&&$('#ans-s'))$('#ans-s').value=ans},
   askSubmit:()=>{st.askSubmit=true;render()},noSubmit:()=>{st.askSubmit=false;render()},
@@ -2512,13 +2540,20 @@ const H={
   simGo:()=>simGo()
 };
 function mcCheck(t,key,I,tol){
-  if(t.typ==='teile'){prep(t);const res=t.teile.map((x,j)=>{const k=key+'-'+j;if(isOffen(x))return null;if(isCh(x))return mcCheck(x,k,I?.parts?.[j],tol);const e=$('#ans-'+k);const v=e?e.value.trim():'';TVAL[k+'|'+x.id]=v;if(!v)return{ok:false,code:'format',msg:'Bitte eine Antwort eingeben.'};return check(x,I.parts[j],v,tol||0.02)});
+  if(t.typ==='teile'){prep(t);const leer=[];
+    /* patch99: ein Teil ohne Eingabe ist „offen“; geprüft werden nur die ausgefüllten Teile */
+    const tLeer=k=>{const re=new RegExp('^(mc|ans|tb|lk|zu)-'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(-|$)');return![...document.querySelectorAll('input,select,textarea')].some(e=>re.test(e.id||'')&&(e.type==='radio'||e.type==='checkbox'?e.checked:String(e.value||'').trim()!==''))};
+    const res=t.teile.map((x,j)=>{const k=key+'-'+j;if(isOffen(x))return null;if(isCh(x)){const r=mcCheck(x,k,I?.parts?.[j],tol);if(r.code==='format'&&tLeer(k)){leer.push(j);return null}return r}
+      const e=$('#ans-'+k);const v=e?e.value.trim():'';TVAL[k+'|'+x.id]=v;if(!v){leer.push(j);return null}return check(x,I.parts[j],v,tol||0.02)});
     const fe=res.findIndex(r=>r&&!r.ok&&(r.code==='format'||r.code==='einheit-unbekannt'));
     if(fe>=0)return{ok:false,code:'format',msg:`Teil ${L8[fe]}): ${res[fe].msg}`};
-    TSEL[key+'|'+t.id]={fb:res};
     const chk=res.filter(Boolean),okN=chk.filter(r=>r.ok).length;
-    const ans=t.teile.map((x,j)=>L8[j]+') '+(res[j]?(isCh(x)?chText(x,res[j].ans):TVAL[key+'-'+j+'|'+x.id]):'(offen)')).join('; ');
+    if(!chk.length&&leer.length)return{ok:false,code:'format',msg:'Bitte zuerst mindestens einen Teil beantworten.'};
+    TSEL[key+'|'+t.id]={fb:res};
+    const ans=t.teile.map((x,j)=>L8[j]+') '+(res[j]?(isCh(x)?chText(x,res[j].ans):TVAL[key+'-'+j+'|'+x.id]):leer.includes(j)?'(leer)':'(offen)')).join('; ');
     const off=t.teile.some(isOffen)?' Offene Teile vergleichst du selbst mit der Lösung.':'';
+    if(leer.length){const lt=(leer.length===1?'Teil ':'Teile ')+leer.map(j=>L8[j]+')').join(', ')+(leer.length===1?' ist':' sind')+' noch offen.';
+      return{ok:false,offen:true,ans,code:'teiloffen',msg:(chk.length===1?(okN?'Der beantwortete Teil stimmt.':'Der beantwortete Teil stimmt noch nicht.'):`${okN} von ${chk.length} beantworteten Teilen ${okN===1?'stimmt':'stimmen'}.`)+' '+lt+(okN<chk.length?' Die Rückmeldung steht bei jedem Teil.':'')+off}}
     if(okN===chk.length)return{ok:true,ans,msg:off};
     const w=res.findIndex(r=>r&&!r.ok);
     return{ok:false,ans,code:'t'+w+':'+res[w].code,msg:`${okN} von ${chk.length} Teilen ${okN===1?'stimmt':'stimmen'}. Die Rückmeldung steht bei jedem Teil.`+off}}
@@ -4339,19 +4374,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-zufallsvariable",
   "m": 6,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
   "titel": "Zufallsvariable und Wahrscheinlichkeitsverteilung",
-  "beschr": "Vom Würfeln zur Verteilung: relative Häufigkeit und Gesetz der großen Zahlen (intuitiv, mit Simulation im Zeitraffer), Wahrscheinlichkeiten schätzen, Zufallsvariable, Wertemenge und Wahrscheinlichkeitsverteilung als Tabelle und Stabdiagramm. Auch ohne Gleichverteilung: Augensumme zweier Würfel, Glücksrad mit Winkeln. Etwa 45 Minuten.",
+  "beschr": "Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**\n\n[[Klick]]\n\nFast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Zufallsvariablen und ihre Verteilungen kennen, auch wenn nicht alle Werte gleich wahrscheinlich sind."
+    "text": "Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**\n\n[[Klick]]\n\nFast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Schritt für Schritt Zufallsvariablen und ihre Verteilungen kennen: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln."
    },
    {
     "typ": "text",
     "titel": "Würfeln im Zeitraffer",
-    "text": "**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.\n\n[[Animation wuerfeln]]\n\n[[Klick]]\n\nNach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.\n\n> **Gesetz der großen Zahlen**\n> Die relative Häufigkeit h = [[Anzahl der Treffer | Anzahl n der Versuche]] pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie.\n> Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\n**So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.\n\n**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis."
+    "text": "**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.\n\n[[Animation wuerfeln]]\n\n[[Klick]]\n\nNach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.\n\n> **Gesetz der großen Zahlen**\n> Die relative Häufigkeit\n> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]\n> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\n**So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.\n\n**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis."
    },
    {
     "typ": "aufgaben",
@@ -4363,8 +4399,32 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Zufallsvariable und Verteilung",
-    "text": "Man wirft zwei Würfel und addiert die Augen. **Sind alle Augensummen von 2 bis 12 gleich wahrscheinlich?**\n\n[[Klick]]\n\nNein. Ein roter und ein blauer Würfel ergeben 36 gleich wahrscheinliche Paare (Zeile: rot, Spalte: blau):\n\n[[Grafik 1]]\n\n| + | 1 | 2 | 3 | 4 | 5 | 6 |\n| 1 | 2 | 3 | 4 | 5 | 6 | 7 |\n| 2 | 3 | 4 | 5 | 6 | 7 | 8 |\n| 3 | 4 | 5 | 6 | 7 | 8 | 9 |\n| 4 | 5 | 6 | 7 | 8 | 9 | 10 |\n| 5 | 6 | 7 | 8 | 9 | 10 | 11 |\n| 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n\nDie Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem: P(X = 7) = [[6 | 36]] = [[1 | 6]], aber P(X = 2) = [[1 | 36]].\n\n> **Zufallsvariable und Wahrscheinlichkeitsverteilung**\n> Eine Zufallsvariable X ordnet jedem Ergebnis eine Zahl zu, hier die Augensumme. Ihre möglichen Werte bilden die Wertemenge W = {2, 3, …, 12}.\n> Die Verteilung gibt für jeden Wert k die Wahrscheinlichkeit P(X = k) an, als Tabelle oder Stabdiagramm. Alle zusammen ergeben 1.\n> Sind alle Werte gleich wahrscheinlich, wie beim einzelnen Würfel, heißt die Verteilung Gleichverteilung.\n\n**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die blauen Säulen auch das Dach?\n\n[[Animation augensumme]]\n\n**Mehrere Werte:** Wahrscheinlichkeiten addieren. Oft ist der Weg über das Gegenereignis kürzer.\n\n~ P(X ≤ 4) = [[1 + 2 + 3 | 36]] = [[1 | 6]]\n~ P(X ≥ 5) = 1 − P(X ≤ 4) = [[5 | 6]]",
+    "titel": "Ein Würfel: die Zufallsvariable",
+    "text": "Du würfelst einmal mit einem fairen Würfel. Die Augenzahl nennen wir kurz **X**. **Welche Werte kann X annehmen? Und wie wahrscheinlich ist jeder Wert?**\n\n[[Klick]]\n\nX kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:\n\n| k | 1 | 2 | 3 | 4 | 5 | 6 |\n| P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] |\n\nP(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt.\n\n**Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:\n\n~ [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] = [[6 | 6]] = 1\n\n> **Zufallsvariable und Wertemenge**\n> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu, hier die Augenzahl.\n> Die Wertemenge W enthält alle Werte, die X annehmen kann."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Glücksrad: die Verteilung",
+    "text": "Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.\n\n[[Bild gluecksrad]]\n\n**Welche Werte kann X annehmen, und wie wahrscheinlich ist jeder?**\n\n[[Klick]]\n\nDie Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:\n\n~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]\n~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]\n~ P(X = 6) = [[60° | 360°]] = [[1 | 6]]\n\nWieder in einer Tabelle:\n\n| k | 0 | 3 | 6 |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |\n\n**Summencheck:** Der Zeiger bleibt sicher auf einem Feld stehen.\n\n~ [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = [[3 | 6]] + [[2 | 6]] + [[1 | 6]] = 1\n\n> **Wahrscheinlichkeitsverteilung**\n> Die Tabelle mit allen Werten k von X und ihren Wahrscheinlichkeiten P(X = k) heißt Wahrscheinlichkeitsverteilung von X. Man zeichnet sie auch als Stabdiagramm (Höhe des Stabs = Wahrscheinlichkeit).\n> **Summencheck:**\n> ~ Summe aller Wahrscheinlichkeiten = 1\n> Beim Würfel sind alle Werte gleich wahrscheinlich (Gleichverteilung), beim Glücksrad nicht.\n\nOb sich das Spiel bei 2,50 € Einsatz lohnt, erfährst du hier: [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wertemenge und Verteilung",
+    "aufgaben": [
+     "m6-zv-wertemenge",
+     "m6-zv-rad",
+     "m6-v-fehlend"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Würfel: 36 Paare",
+    "text": "Jetzt wirfst du zwei Würfel und addierst die Augen. X ist die Augensumme. **Welche Werte kann X annehmen? Sind alle gleich wahrscheinlich?**\n\n[[Klick]]\n\nDie Wertemenge ist W = {2, 3, …, 12}. Gleich wahrscheinlich sind diese 11 Werte aber nicht. Gleich wahrscheinlich sind die **Paare**: Damit man sie unterscheiden kann, denken wir uns einen roten und einen blauen Würfel. „Rot 1, blau 2“ ist ein anderes Paar als „rot 2, blau 1“. Das ergibt 6 · 6 = 36 Paare, jedes mit der Wahrscheinlichkeit [[1 | 36]].\n\n[[Bild augenpaare]]\n\nDie Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):\n\n~ P(X = 7) = [[6 | 36]] = [[1 | 6]]\n~ P(X = 2) = [[1 | 36]]\n\n**Denkfalle:** Mit [[1 | 11]] für jede Augensumme zu rechnen, ist falsch."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Verteilung der Augensumme",
+    "text": "**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**\n\n[[Klick]]\n\nJe 3 Paare (rot, blau): Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählst du im Raster für jede Augensumme die Paare ab und teilst durch 36. Das ergibt die Wahrscheinlichkeitsverteilung von X:\n\n| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |\n| Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |\n| P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] |\n\n**Summencheck:**\n\n~ [[1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1 | 36]] = [[36 | 36]] = 1\n\nIm Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7.\n\n[[Grafik 1]]\n\n**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die Säulen der relativen Häufigkeiten auch das Dach?\n\n[[Animation augensumme]]",
     "graphs": [
      {
       "x": "k",
@@ -4432,22 +4492,34 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Das Glücksrad",
-    "text": "Auch beim Glücksrad sind nicht alle Werte gleich wahrscheinlich. X ist die Auszahlung in Euro.\n\n[[Bild gluecksrad]]\n\n**Wie wahrscheinlich sind 0 €, 3 € und 6 €?**\n\n[[Klick]]\n\nDie Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:\n\n~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]\n~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]\n~ P(X = 6) = [[60° | 360°]] = [[1 | 6]]\n\nProbe: [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = 1. Ob sich das Spiel bei 2,50 € Einsatz lohnt, klärt der [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]]."
+    "titel": "Mehrere Werte: addieren",
+    "text": "**Wie wahrscheinlich ist eine Augensumme von höchstens 4?**\n\n[[Klick]]\n\n„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten aus der Tabelle werden addiert:\n\n~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)\n~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]] = [[6 | 36]] = [[1 | 6]]\n\nGenauso bei „zwischen 5 und 7“: Beide Grenzen gehören dazu.\n\n~ P(5 ≤ X ≤ 7) = [[4 + 5 + 6 | 36]] = [[15 | 36]] = [[5 | 12]]\n\n> **Mehrere Werte zusammenfassen**\n> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:\n> | in Worten | kurz | Werte bei zwei Würfeln |\n> | höchstens 4 | X ≤ 4 | 2, 3, 4 |\n> | weniger als 4 | X < 4 | 2, 3 |\n> | mindestens 10 | X ≥ 10 | 10, 11, 12 |\n> | mehr als 10 | X > 10 | 11, 12 |\n> | zwischen 5 und 7 | 5 ≤ X ≤ 7 | 5, 6, 7 |"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Verteilungen",
+    "titel": "Übung 3: Mehrere Werte",
     "aufgaben": [
      "m6-zv-summe",
-     "m6-zv-rad",
+     "m6-zv-mindestens",
      "m6-zv-param"
     ]
    },
    {
     "typ": "text",
+    "titel": "Zum Schluss: das Gegenereignis",
+    "text": "**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**\n\n[[Klick]]\n\nAddieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.\n\n~ P(X ≤ 3) = [[1 + 2 | 36]] = [[3 | 36]]\n~ P(X ≥ 4) = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]\n\nWarum 1 minus? Wegen des Summenchecks: Alle Wahrscheinlichkeiten zusammen ergeben 1. Was nicht zu „höchstens 3“ gehört, gehört zu „mindestens 4“.\n\n> **Gegenereignis**\n> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:\n> ~ P(Ereignis) = 1 − P(Gegenereignis)\n> | Ereignis | Gegenereignis |\n> | X ≥ 4 | X ≤ 3 |\n> | X ≠ 7 | X = 7 |\n> | mindestens eine Sechs | keine Sechs |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4: Gegenereignis",
+    "aufgaben": [
+     "m6-zv-gegen"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung |\n| relative Häufigkeit h | Anzahl der Treffer : Anzahl der Versuche |\n| Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |\n| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu, ihre Werte bilden die Wertemenge W |\n| Verteilung | P(X = k) für jeden Wert k, alle zusammen ergeben 1 |\n| Gleichverteilung | Alle Werte sind gleich wahrscheinlich. |\n\n**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, bei P(X ≤ k) den Wert k vergessen, die Augensummen für gleich wahrscheinlich halten."
+    "text": "| Begriff | Bedeutung |\n| relative Häufigkeit h | Anzahl der Treffer : Anzahl der Versuche |\n| Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |\n| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |\n| Wertemenge W | alle Werte, die X annehmen kann |\n| Wahrscheinlichkeitsverteilung | Tabelle (oder Stabdiagramm) mit allen Werten k und P(X = k) |\n| Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |\n| Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |\n| mehrere Werte | Wahrscheinlichkeiten addieren |\n| Gegenereignis | P(Ereignis) = 1 − P(Gegenereignis) |\n\n**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, die Augensummen für gleich wahrscheinlich halten ([[1 | 11]]), bei „höchstens 4“ die 4 vergessen, beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3)."
    },
    {
     "typ": "aufgaben",
@@ -4463,24 +4535,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-erwartungswert",
   "m": 6,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.",
   "titel": "Erwartungswert, Varianz und Standardabweichung",
   "beschr": "Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Schulfest kostet eine Drehung 2,50 €. Dein Freund meint: „Auf der halben Scheibe gibt es Geld, und 6 € sind mehr als das Doppelte vom Einsatz.“\n\n[[Bild gluecksrad]]\n\n**Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nNein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung kennst du schon: P(X = 0) = [[1 | 2]], P(X = 3) = [[1 | 3]], P(X = 6) = [[1 | 6]]."
+    "text": "Am Schulfest kostet eine Drehung 2,50 €. Dein Freund meint: „Auf der halben Scheibe gibt es Geld, und 6 € sind mehr als das Doppelte vom Einsatz.“\n\n[[Bild gluecksrad]]\n\n**Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nNein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:\n\n| k | 0 | 3 | 6 |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |"
    },
    {
     "typ": "text",
     "titel": "Der Erwartungswert",
-    "text": "**Wie viel Geld bekommt man bei 600 Drehungen ungefähr zurück?**\n\n[[Klick]]\n\nEtwa 300-mal 0 €, 200-mal 3 € und 100-mal 6 €, zusammen 1200 €. Das sind 1200 € : 600 = 2 € pro Drehung. Kürzer: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und addieren.\n\n~ E(X) = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\n> **Erwartungswert**\n> E(X) = μ = x₁ · P(X = x₁) + … + xₙ · P(X = xₙ)\n> E(X) ist der Mittelwert auf lange Sicht. Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.\n\n**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?\n\n[[Animation mittelwert]]\n\n[[Klick]]\n\nBei 2 €. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5."
+    "text": "**Wie viel Geld bekommt man bei 600 Drehungen ungefähr zurück?**\n\n[[Klick]]\n\nJeder Wert kommt ungefähr 600 · P(X = k)-mal:\n\n| k | 0 | 3 | 6 |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |\n| Anzahl bei 600 Drehungen | 300 | 200 | 100 |\n\nDie gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:\n\n~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]] = [[1200 | 600]] = 2\n\n**Geht das auch ohne die 600?**\n\n[[Klick]]\n\nJa. Teile jeden Summanden einzeln durch 600 und kürze. Aus [[300 | 600]] wird [[1 | 2]], also genau die Wahrscheinlichkeit:\n\n~ Mittelwert = 0 · [[300 | 600]] + 3 · [[200 | 600]] + 6 · [[100 | 600]]\n~  = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2\n\nDie 600 hat sich weggekürzt. Übrig bleibt: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und alles addieren. Das gilt für jede Anzahl von Drehungen.\n\n> **Erwartungswert**\n> ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)\n> Dabei sind x₁, x₂, …, xₙ die Werte von X. E(X) ist der Mittelwert auf lange Sicht. Statt E(X) schreibt man auch μ (griechischer Buchstabe „mü“).\n> Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.\n\n**Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?\n\n[[Animation mittelwert]]\n\n[[Klick]]\n\nBei 2 €. **Achtung:** E(X) ist nicht der häufigste Wert (das ist 0 €) und muss gar kein möglicher Wert sein: Beim Würfel ist E(X) = 3,5."
    },
    {
     "typ": "text",
     "titel": "Faire Spiele",
-    "text": "Der Gewinn ist Auszahlung minus Einsatz:\n\n~ E(Gewinn) = E(X) − 2,50 = 2 − 2,50 = −0,50\n\nIm Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.\n\n> **Faires Spiel**\n> Ein Spiel ist fair, wenn E(Gewinn) = 0 ist, also wenn die erwartete Auszahlung gleich dem Einsatz ist.\n\n**Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?\n\n[[Klick]]\n\n~ 0 · [[1 | 2]] + 3 · [[1 | 3]] + a · [[1 | 6]] = 2,5\n~ 1 + [[a | 6]] = 2,5 | − 1\n~ [[a | 6]] = 1,5 | · 6\n~ a = 9"
+    "text": "Der Gewinn ist Auszahlung minus Einsatz:\n\n~ E(Gewinn) = E(X) − 2,50 = 2 − 2,50 = −0,50\n\nIm Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.\n\n> **Faires Spiel**\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist:\n> ~ E(Gewinn) = 0\n> Dann ist die erwartete Auszahlung gleich dem Einsatz.\n\n**Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?\n\n[[Klick]]\n\n~ 0 · [[1 | 2]] + 3 · [[1 | 3]] + a · [[1 | 6]] = 2,5\n~ 1 + [[a | 6]] = 2,5 | − 1\n~ [[a | 6]] = 1,5 | · 6\n~ a = 9"
    },
    {
     "typ": "aufgaben",
@@ -4493,8 +4566,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
+    "titel": "Streuung: Glücksrad A gegen B",
+    "text": "Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?** Drehe beide je 100-mal und vergleiche die Kurven ganz unten.\n\n[[Spalten]]\n\n**Glücksrad A**\n\n| k | 0 | 3 | 6 |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |\n\n[[Animation streuung-a]]\n\n[[Spalte]]\n\n**Glücksrad B**\n\n| k | 0 | 12 |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] |\n\n[[Animation streuung-b]]\n\n[[/Spalten]]\n\n[[Klick]]\n\nAuf lange Sicht zahlen beide 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.\n\n> **Streuung**\n> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Bei B streuen die Auszahlungen stärker als bei A. Wie stark, misst man im nächsten Schritt mit einer Zahl."
+   },
+   {
+    "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?**\n\n[[Klick]]\n\nAuf lange Sicht ja, aber bei B gewinnt man selten und dann viel: Die Werte **streuen** stärker um 2 €. Drehe A und B je 1000-mal und vergleiche das orange Band μ ± σ.\n\n[[Animation streuung]]\n\nGemessen wird die Streuung so: Abstände zum Erwartungswert quadrieren (damit sich plus und minus nicht aufheben) und mit den Wahrscheinlichkeiten gewichten. Bei A liegen 0, 3 und 6 um −2, 1 und 4 neben μ = 2, quadriert 4, 1 und 16:\n\n~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5\n\nAlso ist σ(A) = √5 ≈ 2,24 €. Bei B liegen die Werte 0 und 12 um −2 und 10 neben μ:\n\n~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20\n\nσ(B) = √20 ≈ 4,47 €, doppelt so viel wie bei A.\n\n> **Varianz und Standardabweichung**\n> V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)\n> σ = √(V(X)) hat dieselbe Einheit wie X und gibt an, wie weit die Werte typischerweise von μ entfernt liegen.\n\n**Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk)."
+    "text": "**Wie kann man mit einer Zahl angeben, wie stark die Auszahlungen streuen?**\n\n[[Klick]]\n\nMan nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).\n\n[[Spalten]]\n\n**Glücksrad A**\n\n| k | 0 | 3 | 6 |\n| k − μ | −2 | 1 | 4 |\n| (k − μ)² | 4 | 1 | 16 |\n| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |\n\n~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5\n\n[[Spalte]]\n\n**Glücksrad B**\n\n| k | 0 | 12 |\n| k − μ | −2 | 10 |\n| (k − μ)² | 4 | 100 |\n| P(X = k) | [[5 | 6]] | [[1 | 6]] |\n\n~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20\n\n[[/Spalten]]\n\n[[Klick]]\n\nWeil quadriert wurde, hat die Varianz die Einheit €². Darum zieht man noch die Wurzel. Das Ergebnis heißt **Standardabweichung** und wird mit dem griechischen Buchstaben σ („sigma“) geschrieben:\n\n~ σ(A) = √5 ≈ 2,24 €\n~~\n~ σ(B) = √20 ≈ 4,47 €\n\nDie Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 € entfernt, die von B etwa 4,47 €, also doppelt so weit.\n\n> **Varianz und Standardabweichung**\n> ~ V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)\n> ~ σ = √(V(X))\n> Die Standardabweichung σ („sigma“) hat dieselbe Einheit wie X. Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert μ entfernt liegen.\n\n**Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk)."
    },
    {
     "typ": "aufgaben",
@@ -4524,7 +4602,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-kombinatorik",
   "m": 6,
-  "v": 1,
+  "v": 2,
+  "neu": "Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.",
   "titel": "Kombinatorik: Fakultät und Binomialkoeffizient",
   "beschr": "Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.",
   "schritte": [
@@ -4536,17 +4615,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Reihenfolgen: die Fakultät",
-    "text": "Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**\n\n[[Klick]]\n\nFür den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:\n\n~ 4 · 3 · 2 · 1 = 24\n\n> **Fakultät**\n> n! = n · (n − 1) · … · 2 · 1, gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)\n> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.\n\nDie Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.\n\n**Nur die ersten Plätze:** Laufen 8 Personen um Gold, Silber und Bronze, gibt es 8 · 7 · 6 = 336 Möglichkeiten. Man hört nach 3 Faktoren auf, weil nur 3 Plätze vergeben werden."
+    "text": "Anna, Ben, Cem und Dora stellen sich für ein Foto in eine Reihe. **Auf wie viele Arten geht das?**\n\n[[Klick]]\n\nFür den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2, dann 1:\n\n~ 4 · 3 · 2 · 1 = 24\n\n> **Fakultät**\n> ~ n! = n · (n − 1) · … · 2 · 1\n> gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)\n> So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.\n\nDie Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.\n\n**Nur die ersten Plätze:** Laufen 8 Personen um Gold, Silber und Bronze, gibt es 8 · 7 · 6 = 336 Möglichkeiten. Man hört nach 3 Faktoren auf, weil nur 3 Plätze vergeben werden."
    },
    {
     "typ": "text",
     "titel": "Auswählen: der Binomialkoeffizient",
-    "text": "Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**\n\nZieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.\n\n**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?\n\n[[Animation auswahl]]\n\n[[Klick]]\n\nJedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.\n\n~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10\n\nWeil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:\n\n> **Binomialkoeffizient**\n> [[n über k]] = [[n! | k! · (n − k)!]], gelesen „n über k“\n> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.\n\n**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3)."
+    "text": "Aus Anna, Ben, Cem, Dora und Emil wird ein Team aus 3 Personen gebildet. **Wie viele Teams gibt es?**\n\nZieht man die 3 nacheinander, gibt es 5 · 4 · 3 = 60 Reihenfolgen. Aber Cem, Anna, Emil ist dasselbe Team wie Anna, Cem, Emil.\n\n**Probier es aus:** Lass dir die Reihenfolgen zeigen. Wie oft kommt jedes Team vor?\n\n[[Animation auswahl]]\n\n[[Klick]]\n\nJedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gibt es 60 : 6 = 10 Teams.\n\n~ [[5 über 3]] = [[5 · 4 · 3 | 3!]] = [[60 | 6]] = 10\n\nWeil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:\n\n> **Binomialkoeffizient**\n> ~ [[n über k]] = [[n! | k! · (n − k)!]]\n> gelesen „n über k“\n> So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.\n\n**Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3)."
    },
    {
     "typ": "text",
     "titel": "Auswählen heißt auch weglassen",
-    "text": "**Gibt es aus den 5 Personen mehr 3er-Teams oder mehr 2er-Teams?** Stell in der Simulation k = 2 ein.\n\n[[Animation weglassen]]\n\n[[Klick]]\n\nGleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sind, und umgekehrt.\n\n~ [[5 über 3]] = [[5 über 2]] = 10\n\n> **Rechenregeln**\n> [[n über k]] = [[n über n − k]]: k auswählen ist dasselbe wie n − k weglassen.\n> [[n über 0]] = [[n über n]] = 1 und [[n über 1]] = n.\n\nDas spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190."
+    "text": "**Gibt es aus den 5 Personen mehr 3er-Teams oder mehr 2er-Teams?** Stell in der Simulation k = 2 ein.\n\n[[Animation weglassen]]\n\n[[Klick]]\n\nGleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sind, und umgekehrt.\n\n~ [[5 über 3]] = [[5 über 2]] = 10\n\n> **Rechenregeln**\n> ~ [[n über k]] = [[n über n − k]]\n> k auswählen ist dasselbe wie n − k weglassen. Außerdem gilt:\n> ~ [[n über 0]] = [[n über n]] = 1\n> ~ [[n über 1]] = n\n\nDas spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190."
    },
    {
     "typ": "aufgaben",
@@ -8957,7 +9036,7 @@ function zvRad(F,cx,cy,r,rho){const pt=(phi,rr)=>[cx+rr*Math.sin(phi*Math.PI/180
   o+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#34495e" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="4" fill="#34495e"/>`;
   o+=`<path d="M${cx-9} ${cy-r-12} L${cx+9} ${cy-r-12} L${cx} ${cy-r+6} Z" fill="#c0392b" stroke="#fff" stroke-width="1.5"/>`;return o}
 const zvNice=n=>[10,20,50,100,200,500,1000,2000,5000,10000,20000].find(v=>v>=n)||20000;
-function zvSim(box,modus,start,bandStart){
+function zvSim(box,modus,start,bandStart,opt){opt=opt||{};
   box.classList.add('par');const id='zv'+(++AB_N),idb=id+'b';let F=ZVF[start||(modus==='mittelwert'?'rad':'wuerfel')],n=0,cnt=[],sum=0,hist=[],last=null,rho=0,busy=false,band=!!bandStart;
   const gd=document.createElement('div');gd.className='par-g zv-g';box.appendChild(gd);
   const d1=animCtl(box);d1.classList.add('anim-haupt');
@@ -8982,10 +9061,11 @@ function zvSim(box,modus,start,bandStart){
     let rest=k;const pro=Math.max(1,Math.ceil(k/40));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();
       if(F.dev==='rad'&&last){let a=0;for(let j=0;j<last.i;j++)a+=360*F.z[j]/F.nen;rho=(360-(a+180*F.z[last.i]/F.nen))%360}
       mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
-  const vor=document.createElement('span');vor.className='par-bsp';vor.textContent='Zufallsexperiment:';d2.appendChild(vor);
+  if(!opt.fest){const vor=document.createElement('span');vor.className='par-bsp';vor.textContent='Zufallsexperiment:';d2.appendChild(vor)}
   const liste=modus==='mittelwert'?[['Glücksrad A','rad'],['Glücksrad B','radB'],['Würfel','wuerfel']]:[['Würfel','wuerfel'],['Augensumme zweier Würfel','summe'],['Glücksrad','rad']];
-  const PB=[];liste.forEach(([t,k])=>{const b=animBtn(d2,t,()=>{if(busy)return;F=ZVF[k];PB.forEach(q=>q.setAttribute('aria-pressed',String(q===b)));neu();rho=0;texte();mal()});b.setAttribute('aria-pressed',String(ZVF[k]===F));PB.push(b)});
-  if(modus==='mittelwert')animChk(d2,'μ ± σ zeigen',band,v=>{band=v;mal()});
+  const PB=[];(opt.fest?[]:liste).forEach(([t,k])=>{const b=animBtn(d2,t,()=>{if(busy)return;F=ZVF[k];PB.forEach(q=>q.setAttribute('aria-pressed',String(q===b)));neu();rho=0;texte();mal()});b.setAttribute('aria-pressed',String(ZVF[k]===F));PB.push(b)});
+  if(modus==='mittelwert'&&opt.sigma!==false)animChk(d2,'μ ± σ zeigen',band,v=>{band=v;mal()});
+  if(!d2.children.length)d2.remove();
   function texte(){k1.textContent='1-mal '+F.vb}
   function mal(lauf){const W=560,L=62,R=24,mw=modus==='mittelwert',mu=zvMu(F),sg=zvSig(F),ip=F.w.indexOf(F.spur),[pz,pn]=zvKurz(F.z[ip],F.nen);
     let s='';const ger=n===1?F.ger[0]:F.ger[1];
@@ -9014,7 +9094,7 @@ function zvSim(box,modus,start,bandStart){
     s+=`<rect x="${L}" y="128" width="14" height="12" fill="#7fb3d5" stroke="#1f6fb2"/>`+svgT(L+19,139,'relative Häufigkeit',{s:13})+`<line x1="${L+156}" y1="134" x2="${L+178}" y2="134" stroke="#1b2631" stroke-width="3.5"/>`+svgT(L+184,139,'Wahrscheinlichkeit',{s:13});
     /* Unten: Verlauf über n */
     const T2=mw?440:424,B2=T2+130,xb2=zvNice(Math.max(n,10));
-    const ya2=mw?wmin:0,yb2=mw?wmax:0.5,ys2=mw?(wmax-wmin>6?2:1):0.1,ziel=mw?mu:pz/pn;
+    const ya2=mw?(opt.y2?opt.y2[0]:wmin):0,yb2=mw?(opt.y2?opt.y2[1]:wmax):0.5,ys2=mw?(yb2-ya2>6?2:1):0.1,ziel=mw?mu:pz/pn;
     const o2=abFeld({W,L,R,T:T2,B:B2,xa:0,xb:xb2,ya:ya2,yb:yb2,xs:xb2/5,ys:ys2,id:idb,ex:'Anzahl n der '+F.ger[1],ey:mw?'Mittelwert der Ergebnisse'+(F.einh?' in €':''):'relative Häufigkeit der '+F.sname});s+=o2.s;
     s+=`<line x1="${L}" y1="${f1(o2.Y(ziel))}" x2="${W-R}" y2="${f1(o2.Y(ziel))}" stroke="#1b2631" stroke-width="2" stroke-dasharray="7 5"/>`;
     if(hist.length){const st=Math.max(1,Math.ceil(hist.length/600));let d='';for(let j=0;j<hist.length;j+=st)d+=(d?' L':'M')+f1(o2.X(j+1))+' '+f1(o2.Y(hist[j]));d+=' L'+f1(o2.X(hist.length))+' '+f1(o2.Y(hist[hist.length-1]));
@@ -9026,14 +9106,16 @@ function zvSim(box,modus,start,bandStart){
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
     if(lauf)return;const gerD=n===1?F.ger[0]:F.ger[2];
     if(!n){pf.textContent='Noch kein Versuch. Drück einen der Knöpfe.';pd.innerHTML=mw?`Erwartungswert E(X) = ${esc(abZ(mu,2)+F.einh)}`:`Wahrscheinlichkeit für ${esc(F.stext)}: ${zvFr(pz,pn)} ≈ ${abZ(pz/pn,3)}`;return}
-    if(mw){pf.textContent=`Nach ${abZ(n,0)} ${gerD}: Mittelwert ${abZ(sum/n,2)}${F.einh}`;pd.innerHTML=`Erwartungswert E(X) = ${esc(abZ(mu,2)+F.einh)}, Standardabweichung σ ≈ ${esc(abZ(sg,2)+F.einh)}`+(n>=1000?'. Je mehr Versuche, desto näher liegt der Mittelwert meist beim Erwartungswert.':'')}
+    if(mw){pf.textContent=`Nach ${abZ(n,0)} ${gerD}: Mittelwert ${abZ(sum/n,2)}${F.einh}`;pd.innerHTML=`Erwartungswert E(X) = ${esc(abZ(mu,2)+F.einh)}`+(opt.sigma===false?'':`, Standardabweichung σ ≈ ${esc(abZ(sg,2)+F.einh)}`)+(n>=1000?'. Je mehr Versuche, desto näher liegt der Mittelwert meist beim Erwartungswert.':'')}
     else{const c=cnt[ip];pf.textContent=`Nach ${abZ(n,0)} ${gerD}: ${c}-mal ${F.stext}, relative Häufigkeit ${abZ(c/n,3)}`;
       pd.innerHTML=`Wahrscheinlichkeit ${zvFr(pz,pn)} ≈ ${abZ(pz/pn,3)}`+(n>=1000?'. Bei so vielen Versuchen liegt die relative Häufigkeit meist nahe bei der Wahrscheinlichkeit.':'')}}
   neu();texte();mal()}
 ANIM.wuerfeln={unter:'Oben das Zufallsgerät. In der Mitte die blauen Säulen: die relativen Häufigkeiten deiner Simulation, die schwarzen Striche: die Wahrscheinlichkeiten. Unten: Wie entwickelt sich die relative Häufigkeit eines Werts, je öfter du es versuchst? Gestrichelt die Wahrscheinlichkeit.',init(box){zvSim(box,'wuerfeln')}};
-ANIM.mittelwert={unter:'Oben das Glücksrad mit den Auszahlungen. In der Mitte die relativen Häufigkeiten (blau) und die Wahrscheinlichkeiten (schwarz), das Dreieck markiert den Erwartungswert. Unten der Mittelwert aller bisherigen Auszahlungen, gestrichelt der Erwartungswert.',init(box){zvSim(box,'mittelwert')}};
+ANIM.mittelwert={unter:'Oben das Glücksrad mit den Auszahlungen. In der Mitte die relativen Häufigkeiten (blau) und die Wahrscheinlichkeiten (schwarz), das Dreieck markiert den Erwartungswert. Unten der Mittelwert aller bisherigen Auszahlungen, gestrichelt der Erwartungswert.',init(box){zvSim(box,'mittelwert',undefined,false,{sigma:false})}};
 ANIM.augensumme={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','summe')}};
 ANIM.gluecksrad={unter:ANIM.wuerfeln.unter,init(box){zvSim(box,'wuerfeln','rad')}};
+ANIM['streuung-a']={unter:'Glücksrad A. Unten der Mittelwert aller bisherigen Auszahlungen, gestrichelt der Erwartungswert 2 €.',init(box){zvSim(box,'mittelwert','rad',false,{fest:true,sigma:false,y2:[0,12]})}};
+ANIM['streuung-b']={unter:'Glücksrad B, dieselben Diagramme und dieselbe Skala wie bei A.',init(box){zvSim(box,'mittelwert','radB',false,{fest:true,sigma:false,y2:[0,12]})}};
 ANIM.streuung={unter:'Das orange Band reicht vom Erwartungswert μ eine Standardabweichung σ nach links und nach rechts. Vergleiche Glücksrad A und Glücksrad B: gleicher Erwartungswert, aber verschieden starke Streuung.',init(box){zvSim(box,'mittelwert','rad',true)}};
 
 /* patch94: M6 Kombinatorik (Johannes 24.12., 12:48: Lernpfad Fakultät und Binomialkoeffizient, „Ziel ist eigentlich nur der Binomialkoeffizient“,
@@ -9366,6 +9448,28 @@ const BILDER={
    s+=svgT(530,y0+2.5*dy+6,'6 Folgen',{s:16,b:1,a:'end',c:'#1f6fb2'});
    s+=`<path d="M300 ${y0-14} L306 ${y0-14} L306 ${y0+5*dy+14} L300 ${y0+5*dy+14}" fill="none" stroke="#aab7b8" stroke-width="1.5"/>`;
    return s}},
+ augenpaare:{alt:'Raster mit 6 mal 6 Feldern. Links stehen untereinander die Augenzahlen 1 bis 6 des roten Würfels, oben nebeneinander die Augenzahlen 1 bis 6 des blauen Würfels. In jedem Feld steht die Augensumme, von 2 links oben bis 12 rechts unten. Die sechs Felder mit der Augensumme 7 liegen auf der Diagonale von rechts oben nach links unten und sind gelb markiert.',
+  unter:'Zwei Würfel: Jedes der 36 Felder ist ein Paar (rot, blau) mit der Wahrscheinlichkeit [[1 | 36]].',
+  svg(){const c=40,x0=20,y0=22,R='#c0392b',B='#1f5f99';let s='';
+   /* Würfelseite mit weißen Augen */
+   const wuerfel=(x,y,w,n,f)=>{const a=w*0.26,m=w/2,P={1:[[m,m]],2:[[a,a],[w-a,w-a]],3:[[a,a],[m,m],[w-a,w-a]],4:[[a,a],[w-a,a],[a,w-a],[w-a,w-a]],5:[[a,a],[w-a,a],[m,m],[a,w-a],[w-a,w-a]],6:[[a,a],[w-a,a],[a,m],[w-a,m],[a,w-a],[w-a,w-a]]}[n];
+     return`<rect x="${x}" y="${y}" width="${w}" height="${w}" rx="${(w*0.18).toFixed(1)}" fill="${f}"/>`+P.map(([u,v])=>`<circle cx="${(x+u).toFixed(1)}" cy="${(y+v).toFixed(1)}" r="${(w*0.09).toFixed(1)}" fill="#fff"/>`).join('')};
+   for(let i=0;i<=6;i++)for(let j=0;j<=6;j++){const x=x0+j*c,y=y0+i*c;
+     if(i===0&&j===0){s+=svgT(x+c/2,y+c/2+8,'+',{s:24,b:1,a:'middle',c:'#34495e'});continue}
+     if(i===0){s+=wuerfel(x+5,y+5,c-10,j,B);continue}
+     if(j===0){s+=wuerfel(x+5,y+5,c-10,i,R);continue}
+     const sieben=i+j===7;
+     s+=`<rect x="${x}" y="${y}" width="${c}" height="${c}" fill="${sieben?'#f9e79f':'#fff'}" stroke="#95a5a6" stroke-width="1"/>`;
+     s+=svgT(x+c/2,y+c/2+6,i+j,{s:17,a:'middle',b:sieben?1:0})}
+   s+=`<rect x="${x0+c}" y="${y0+c}" width="${6*c}" height="${6*c}" fill="none" stroke="#34495e" stroke-width="2"/>`;
+   /* Legende rechts */
+   const lx=330;
+   s+=wuerfel(lx,40,26,3,R)+svgT(lx+38,59,'roter Würfel: Zeilen',{s:16});
+   s+=wuerfel(lx,82,26,3,B)+svgT(lx+38,101,'blauer Würfel: Spalten',{s:16});
+   s+=`<rect x="${lx}" y="124" width="26" height="26" fill="#f9e79f" stroke="#95a5a6"/>`+svgT(lx+38,143,'Augensumme 7: 6 Paare',{s:16,b:1});
+   s+=svgT(lx,190,'Jedes Feld ist ein Paar,',{s:15,c:'#34495e'})+svgT(lx,212,'zum Beispiel rot 2, blau 5.',{s:15,c:'#34495e'});
+   s+=svgT(lx,248,'Gleiche Augensummen liegen',{s:15,c:'#34495e'})+svgT(lx,270,'auf einer Diagonale.',{s:15,c:'#34495e'});
+   return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -9521,7 +9625,9 @@ const BILDER={
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
-function rich(s,graphs){graphs=graphs||[];const used=new Set();
+/* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
+const relAt=t=>{let d=0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
+function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
@@ -9529,10 +9635,10 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
   const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
-    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const m=t.match(/^(.*?)\s(=|<|>|≤|≥|≈|⇔)\s(.*)$/);return m?[un(m[1]),m[2],un(m[3]),un(op)]:['','',un(t),un(op)]});
-    const ks=rows.map((_,i)=>i?++K:0);const kl=ks[ks.length-1];
+    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,q-1)),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
+    const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
-    return`<div class="rech${br?' rechb':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
+    return`<div class="rech${br?' rechb':''}${MK?' mformel':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
   /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
   const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
   const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
@@ -9542,9 +9648,11 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();
     const bm=b.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i);if(bm)return bildHTML(bm[1].toLowerCase());
     if(/^\[\[Schreibfläche\]\]$/i.test(b.trim()))return'<div class="inkanker"></div>';
     if(ls.some(l=>/^\s*~~\s*$/.test(l)))return spalten(ls);
-    if(ls.every(l=>/^\s*>/.test(l)))return`<div class="merke">${blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()))}</div>`;
+    if(ls.every(l=>/^\s*>/.test(l))){MK=1;const mh=blk(ls.map(l=>l.replace(/^\s*>\s?/,'')).filter(l=>l.trim()));MK=0;return`<div class="merke">${mh}</div>`}
     return blk(ls)}).join('');
-  const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${seg(x)}</div>`:seg(x)).join('');
+  const segS=x=>{const re=/(?:^|\n{2,})\s*\[\[Spalten\]\]\s*\n+([\s\S]*?)\n+\s*\[\[\/Spalten\]\]\s*(?=\n{2,}|$)/g;let o='',a=0,m;const sg=y=>y.trim()?seg(y.replace(/^\n+|\n+$/g,'')):'';
+    while((m=re.exec(x))){o+=sg(x.slice(a,m.index));o+=`<div class="rspalten rsp2">${m[1].split(/\n+\s*\[\[Spalte\]\]\s*\n+/).map(c=>`<div class="rsp">${sg(c)}</div>`).join('')}</div>`;a=re.lastIndex}return o+sg(x.slice(a))};
+  const out=String(s||'').split(/(?:^|\n{2,})\s*\[\[Klick\]\]\s*(?:\n{2,}|$)/).map((x,i)=>i?`<div class="klk" data-k="${++K}">${segS(x)}</div>`:segS(x)).join('');
   return out+graphs.map((g,i)=>used.has(i)?'':richGraph(g)).join('')}
 const para=s=>'<p>'+esc(s||'').replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')+'</p>';
 const delBtn=(id,kind)=>st.delAsk===id?`<button class="dng" data-act="del${kind}" data-v="${esc(id)}">Wirklich löschen</button><button class="link" data-act="delNo">Abbrechen</button>`:`<button class="link dng" data-act="delAsk" data-v="${esc(id)}">Löschen</button>`;
@@ -9816,9 +9924,9 @@ const plDiv=n=>n?`<div class="lines" style="height:${n*23}px"></div>`:'';
 const teV=()=>st.testV||(st.testL?'lsg':'blatt');
 function paperQ(t,I,teil){return paperQ0(t,I,teil)+(PLATZ&&platzArt(t)==='sonst'?plDiv(plN('sonst',teil)):'')+quelleHTML(t)}
 function paperQ0(t,I,teil){
-  if(t.typ==='teile')return`<div>${tpl(t.text,I.vals,{})}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j],1)}</div>`).join('')}`;
+  if(t.typ==='teile')return`<div>${tT(t,I)}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j],1)}</div>`).join('')}`;
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
-  const h=`<div>${rT(tpl(t.text,I.vals,{}))}</div>${graphHTML(t,I)}`;
+  const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';
   if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
@@ -9843,9 +9951,9 @@ function paperL0(t,I){
 function docxQ(t,I,img,ind){let x='';if(PLATZ&&t&&platzArt(t)==='sonst')for(let k=0;k<plN('sonst',ind);k++)x+=wp('',{line:1,after:240,...(ind?{ind}:{})});return docxQ0(t,I,img,ind)+x+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
 function docxQ0(t,I,img,ind){
   let b='';const o=ind?{ind}:{};const in2=(ind||0)+360;
-  if(t.typ==='teile'){b+=wp(tplRaw(t.text,I.vals,{}),{keep:1});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
+  if(t.typ==='teile'){b+=wpT(t,I,{});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));return b}
-  b+=wp(tplRaw(t.text,I.vals,{}),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));
+  b+=wpT(t,I,o);if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
@@ -9889,6 +9997,8 @@ function wp(text,o={}){
   const runs=String(text).split('\n').map((l,k)=>(k?`<w:r>${rpr}<w:br/></w:r>`:'')+wSeg(l,rpr,o.sz||22)).join('');
   return`<w:p>${ppr}${runs}</w:p>`;
 }
+function wpT(t,I,o){o=o||{};const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return wp(s,{keep:1,...o});
+  return tGruppen(s).map(g=>g.t?wtab(g.ls.map(tZellen),{ind:o.ind}):g.ls.join('').trim()?wp(g.ls.join('\n').trim(),{keep:1,...o}):'').join('')}
 function wtab(rows,o={}){const n=Math.max(...rows.map(r=>r.length));const tot=8600-(o.ind||0);const w0=n>2?Math.min(3000,Math.round(tot*0.34)):Math.round(tot/n);const w=n>1?Math.round((tot-w0)/(n-1)):tot;const cw=j=>j===0?w0:w;
   const bd='<w:tblBorders>'+['top','left','bottom','right','insideH','insideV'].map(x=>`<w:${x} w:val="single" w:sz="4" w:space="0" w:color="888888"/>`).join('')+'</w:tblBorders>';
   return`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${o.ind?`<w:tblInd w:w="${o.ind}" w:type="dxa"/>`:''}${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${[...Array(n).keys()].map(j=>`<w:gridCol w:w="${cw(j)}"/>`).join('')}</w:tblGrid>${rows.map((r,i)=>`<w:tr><w:trPr><w:trHeight w:val="440"/></w:trPr>${[...Array(n).keys()].map(j=>`<w:tc><w:tcPr><w:tcW w:w="${cw(j)}" w:type="dxa"/></w:tcPr>${wp(r[j]??'',{b:(i===0&&rows.length>1)||j===0,before:40,after:40})}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`+wp('',{after:80})}
@@ -9965,7 +10075,7 @@ Object.assign(H,{
   pfShowL:v=>{st.pfShow[v]=1;render()},
   pfCheck:v=>{const pf=curPfad();const s=pf.schritte[st.curS];const t=taskById(s.aufgaben[+v]);const key='pf'+v;const I=inst(t,st.stud.key+'|'+pf.id+'|'+t.id);const rec=pfRec(pf.id);const r=rec.tasks[t.id]||(rec.tasks[t.id]={v:0});
     let res,ans;if(isCh(t)){res=mcCheck(t,key,I,0.02);if(res.code==='format'){toast(res.msg);return}}else{ans=$('#ans-'+key).value.trim();if(!ans){toast('Bitte eine Antwort eingeben.');return}res=check(t,I,ans,0.02)}
-    if(res.code!=='format'&&res.code!=='einheit-unbekannt'){r.v++;if(res.ok)r.ok=true;else r.f=[...(r.f||[]),res.code]}
+    if(res.code!=='format'&&res.code!=='einheit-unbekannt'&&res.code!=='teiloffen'){r.v++;if(res.ok)r.ok=true;else r.f=[...(r.f||[]),res.code]}
     st.pfFb[t.id]=res;const all=s.aufgaben.map(taskById).filter(Boolean);if(all.length&&all.every(x=>rec.tasks[x.id]?.ok))rec.done[st.curS]=true;saveStudent();render();if(!res.ok&&ans&&$('#ans-'+key))$('#ans-'+key).value=ans},
   newTest:()=>{st.test=newTest();st.testG='A';render()},
   editTest:v=>{st.test=JSON.parse(JSON.stringify(st.tests.find(x=>x.id===v)));st.testG='A';render()},
@@ -10242,7 +10352,7 @@ function kiView(){
 function kiCard(p,i){
   if(p.taken)return`<div class="card" style="margin-bottom:12px"><b>${esc(p.t.ti)}</b><p class="small" style="margin:6px 0 0;color:var(--ok)">In den Pool übernommen (${esc(p.t.th)}).</p></div>`;
   const t=p.t;let body='';
-  if(p.ok){const I=inst(p.ok,'ki-vorschau');body=`<div class="task" style="font-size:17px">${tpl(t.text,I.vals,{})}</div>`+(t.typ==='mc'?`<ol type="a" class="small">${t.opts.map((o,j)=>`<li>${esc(o)}${j===0?' <b>(richtig)</b>':''}</li>`).join('')}</ol>`:'')+lsgHTML(p.ok,I)+(t.err?.length?`<details class="small"><summary>Typische Fehler (${t.err.length})</summary><ul>${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul></details>`:'')+(t.typ!=='mc'?`<p class="small mut">Beispielwerte; jede Person bekommt eigene Zahlen.</p>`:'')}
+  if(p.ok){const I=inst(p.ok,'ki-vorschau');body=`<div class="task" style="font-size:17px">${tT(t,I)}</div>`+(t.typ==='mc'?`<ol type="a" class="small">${t.opts.map((o,j)=>`<li>${esc(o)}${j===0?' <b>(richtig)</b>':''}</li>`).join('')}</ol>`:'')+lsgHTML(p.ok,I)+(t.err?.length?`<details class="small"><summary>Typische Fehler (${t.err.length})</summary><ul>${t.err.map(e=>`<li>${esc(e[1])}</li>`).join('')}</ul></details>`:'')+(t.typ!=='mc'?`<p class="small mut">Beispielwerte; jede Person bekommt eigene Zahlen.</p>`:'')}
   else body=`<div class="task" style="font-size:16px">${esc(t.text||'')}</div><div class="fb bad"><b>Nicht übernehmbar</b>${esc(p.err)}</div>`;
   return`<div class="card" style="margin-bottom:12px"><div class="row small mut"><span class="chip">KI-Vorschlag</span><span class="chip">${esc(t.th)}</span>${p.ok&&t.typ!=='mc'?'<span class="chip" style="color:var(--ok)">Formel und Einheit geprüft</span>':''}</div><h3 style="margin-top:10px">${esc(t.ti||'Ohne Titel')}</h3>${body}
   <div class="row" style="margin-top:12px">${p.ok?`<button class="pri" data-act="kiTake" data-v="${i}">In den Pool übernehmen</button>`:''}<button data-act="kiEdit" data-v="${i}">Bearbeiten</button><button class="link dng" data-act="kiDrop" data-v="${i}">Verwerfen</button></div></div>`;

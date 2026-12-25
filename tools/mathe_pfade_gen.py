@@ -1488,12 +1488,15 @@ funktionen_aufsuchen=schritte
 # Gesetz der großen Zahlen intuitiv, nebenbei kurz Wahrscheinlichkeit und relative Häufigkeit verbinden.
 # 12:16 Ideen aus seinem Skriptum „Diskrete Verteilungen“ (Wertemenge, roter und blauer Würfel, Gegenereignis, Kirtag-Spiel,
 # Skalarprodukt/dotP). 12:20: Pfad kompakt halten (Übersicht für Studierende, effizienter Vortrag).
+# Fassung 2 (25.12., 16:19): „zuerst mit einem Würfel oder einem Glücksrad anfangen und daran die Begriffe klären - immer auch
+# mit Tabelle und zum Schluss Summencheck … Erst dann das Beispiel mit den zwei Würfeln … Dann mehrere Ausgänge (summen) üben
+# und erst im letzten Schritt das Gegenereignis“. Grundregel: nicht zu viele Begriffe auf einmal. 16:22: Verteilungen als Tabelle.
 schritte=[]
 T('Worum geht es?',"""Du würfelst 60-mal mit einem fairen Würfel. **Kommt dann jede Augenzahl genau 10-mal?**
 
 [[Klick]]
 
-Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Zufallsvariablen und ihre Verteilungen kennen, auch wenn nicht alle Werte gleich wahrscheinlich sind.""")
+Fast sicher nicht (die Wahrscheinlichkeit dafür ist kleiner als 0,01 %), denn der Zufall schwankt. Was bedeutet dann „die Wahrscheinlichkeit für eine Sechs ist [[1 | 6]]“? Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt. Danach lernst du Schritt für Schritt Zufallsvariablen und ihre Verteilungen kennen: zuerst mit einem Würfel und einem Glücksrad, dann mit zwei Würfeln.""")
 
 T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.
 
@@ -1504,8 +1507,9 @@ T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1
 Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.
 
 > **Gesetz der großen Zahlen**
-> Die relative Häufigkeit h = [[Anzahl der Treffer | Anzahl n der Versuche]] pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie.
-> Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.
+> Die relative Häufigkeit
+> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]
+> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.
 
 **So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.
 
@@ -1513,67 +1517,155 @@ Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen 
 
 A('Übung 1: Häufigkeit und Wahrscheinlichkeit',['m6-zv-gdgz','m6-zv-kronkorken'])
 
-g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':0.2,'ystep':0.05,
-  'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
-  'unter':'Stabdiagramm der Augensumme X zweier Würfel: ein Dach mit der Spitze bei 7'}
-T('Zufallsvariable und Verteilung',"""Man wirft zwei Würfel und addiert die Augen. **Sind alle Augensummen von 2 bis 12 gleich wahrscheinlich?**
+T('Ein Würfel: die Zufallsvariable',"""Du würfelst einmal mit einem fairen Würfel. Die Augenzahl nennen wir kurz **X**. **Welche Werte kann X annehmen? Und wie wahrscheinlich ist jeder Wert?**
 
 [[Klick]]
 
-Nein. Ein roter und ein blauer Würfel ergeben 36 gleich wahrscheinliche Paare (Zeile: rot, Spalte: blau):
+X kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:
 
-[[Grafik 1]]
+| k | 1 | 2 | 3 | 4 | 5 | 6 |
+| P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] |
 
-| + | 1 | 2 | 3 | 4 | 5 | 6 |
-| 1 | 2 | 3 | 4 | 5 | 6 | 7 |
-| 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-| 3 | 4 | 5 | 6 | 7 | 8 | 9 |
-| 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-| 5 | 6 | 7 | 8 | 9 | 10 | 11 |
-| 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt.
 
-Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem: P(X = 7) = [[6 | 36]] = [[1 | 6]], aber P(X = 2) = [[1 | 36]].
+**Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:
 
-> **Zufallsvariable und Wahrscheinlichkeitsverteilung**
-> Eine Zufallsvariable X ordnet jedem Ergebnis eine Zahl zu, hier die Augensumme. Ihre möglichen Werte bilden die Wertemenge W = {2, 3, …, 12}.
-> Die Verteilung gibt für jeden Wert k die Wahrscheinlichkeit P(X = k) an, als Tabelle oder Stabdiagramm. Alle zusammen ergeben 1.
-> Sind alle Werte gleich wahrscheinlich, wie beim einzelnen Würfel, heißt die Verteilung Gleichverteilung.
+~ [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] = [[6 | 6]] = 1
 
-**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die blauen Säulen auch das Dach?
+> **Zufallsvariable und Wertemenge**
+> Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu, hier die Augenzahl.
+> Die Wertemenge W enthält alle Werte, die X annehmen kann.""")
 
-[[Animation augensumme]]
-
-**Mehrere Werte:** Wahrscheinlichkeiten addieren. Oft ist der Weg über das Gegenereignis kürzer.
-
-~ P(X ≤ 4) = [[1 + 2 + 3 | 36]] = [[1 | 6]]
-~ P(X ≥ 5) = 1 − P(X ≤ 4) = [[5 | 6]]""",[g_summe])
-
-T('Das Glücksrad',"""Auch beim Glücksrad sind nicht alle Werte gleich wahrscheinlich. X ist die Auszahlung in Euro.
+T('Das Glücksrad: die Verteilung',"""Beim Glücksrad am Schulfest ist X die Auszahlung in Euro. Hier sind die Werte nicht gleich wahrscheinlich.
 
 [[Bild gluecksrad]]
 
-**Wie wahrscheinlich sind 0 €, 3 € und 6 €?**
+**Welche Werte kann X annehmen, und wie wahrscheinlich ist jeder?**
 
 [[Klick]]
 
-Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:
+Die Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein Anteil am Kreis, also Winkel : 360°:
 
 ~ P(X = 0) = [[180° | 360°]] = [[1 | 2]]
 ~ P(X = 3) = [[120° | 360°]] = [[1 | 3]]
 ~ P(X = 6) = [[60° | 360°]] = [[1 | 6]]
 
-Probe: [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = 1. Ob sich das Spiel bei 2,50 € Einsatz lohnt, klärt der [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]].""")
+Wieder in einer Tabelle:
 
-A('Übung 2: Verteilungen',['m6-zv-summe','m6-zv-rad','m6-zv-param'])
+| k | 0 | 3 | 6 |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+
+**Summencheck:** Der Zeiger bleibt sicher auf einem Feld stehen.
+
+~ [[1 | 2]] + [[1 | 3]] + [[1 | 6]] = [[3 | 6]] + [[2 | 6]] + [[1 | 6]] = 1
+
+> **Wahrscheinlichkeitsverteilung**
+> Die Tabelle mit allen Werten k von X und ihren Wahrscheinlichkeiten P(X = k) heißt Wahrscheinlichkeitsverteilung von X. Man zeichnet sie auch als Stabdiagramm (Höhe des Stabs = Wahrscheinlichkeit).
+> **Summencheck:**
+> ~ Summe aller Wahrscheinlichkeiten = 1
+> Beim Würfel sind alle Werte gleich wahrscheinlich (Gleichverteilung), beim Glücksrad nicht.
+
+Ob sich das Spiel bei 2,50 € Einsatz lohnt, erfährst du hier: [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]]""")
+
+A('Übung 2: Wertemenge und Verteilung',['m6-zv-wertemenge','m6-zv-rad','m6-v-fehlend'])
+
+T('Zwei Würfel: 36 Paare',"""Jetzt wirfst du zwei Würfel und addierst die Augen. X ist die Augensumme. **Welche Werte kann X annehmen? Sind alle gleich wahrscheinlich?**
+
+[[Klick]]
+
+Die Wertemenge ist W = {2, 3, …, 12}. Gleich wahrscheinlich sind diese 11 Werte aber nicht. Gleich wahrscheinlich sind die **Paare**: Damit man sie unterscheiden kann, denken wir uns einen roten und einen blauen Würfel. „Rot 1, blau 2“ ist ein anderes Paar als „rot 2, blau 1“. Das ergibt 6 · 6 = 36 Paare, jedes mit der Wahrscheinlichkeit [[1 | 36]].
+
+[[Bild augenpaare]]
+
+Die Summe 7 entsteht aus 6 Paaren, die Summe 2 nur aus einem (rot 1, blau 1):
+
+~ P(X = 7) = [[6 | 36]] = [[1 | 6]]
+~ P(X = 2) = [[1 | 36]]
+
+**Denkfalle:** Mit [[1 | 11]] für jede Augensumme zu rechnen, ist falsch.""")
+
+g_summe={'x':'k','y':'P(X = k)','xmin':1,'xmax':13,'xstep':1,'ymin':0,'ymax':0.2,'ystep':0.05,
+  'kurven':[{'stab':True,'p':[[2,1/36],[3,2/36],[4,3/36],[5,4/36],[6,5/36],[7,6/36],[8,5/36],[9,4/36],[10,3/36],[11,2/36],[12,1/36]]}],
+  'unter':'Stabdiagramm der Augensumme X zweier Würfel: ein Dach mit der Spitze bei 7'}
+T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4, wie viele zur Augensumme 10?**
+
+[[Klick]]
+
+Je 3 Paare (rot, blau): Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählst du im Raster für jede Augensumme die Paare ab und teilst durch 36. Das ergibt die Wahrscheinlichkeitsverteilung von X:
+
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
+| Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
+| P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] |
+
+**Summencheck:**
+
+~ [[1 + 2 + 3 + 4 + 5 + 6 + 5 + 4 + 3 + 2 + 1 | 36]] = [[36 | 36]] = 1
+
+Im Stabdiagramm bilden die Stäbe ein Dach mit der Spitze bei 7.
+
+[[Grafik 1]]
+
+**Probier es aus:** Würfle 1000-mal mit zwei Würfeln. Bilden die Säulen der relativen Häufigkeiten auch das Dach?
+
+[[Animation augensumme]]""",[g_summe])
+
+T('Mehrere Werte: addieren',"""**Wie wahrscheinlich ist eine Augensumme von höchstens 4?**
+
+[[Klick]]
+
+„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten aus der Tabelle werden addiert:
+
+~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)
+~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]] = [[6 | 36]] = [[1 | 6]]
+
+Genauso bei „zwischen 5 und 7“: Beide Grenzen gehören dazu.
+
+~ P(5 ≤ X ≤ 7) = [[4 + 5 + 6 | 36]] = [[15 | 36]] = [[5 | 12]]
+
+> **Mehrere Werte zusammenfassen**
+> Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:
+> | in Worten | kurz | Werte bei zwei Würfeln |
+> | höchstens 4 | X ≤ 4 | 2, 3, 4 |
+> | weniger als 4 | X < 4 | 2, 3 |
+> | mindestens 10 | X ≥ 10 | 10, 11, 12 |
+> | mehr als 10 | X > 10 | 11, 12 |
+> | zwischen 5 und 7 | 5 ≤ X ≤ 7 | 5, 6, 7 |""")
+
+A('Übung 3: Mehrere Werte',['m6-zv-summe','m6-zv-mindestens','m6-zv-param'])
+
+T('Zum Schluss: das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens 4?**
+
+[[Klick]]
+
+Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
+
+~ P(X ≤ 3) = [[1 + 2 | 36]] = [[3 | 36]]
+~ P(X ≥ 4) = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]
+
+Warum 1 minus? Wegen des Summenchecks: Alle Wahrscheinlichkeiten zusammen ergeben 1. Was nicht zu „höchstens 3“ gehört, gehört zu „mindestens 4“.
+
+> **Gegenereignis**
+> Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
+> ~ P(Ereignis) = 1 − P(Gegenereignis)
+> | Ereignis | Gegenereignis |
+> | X ≥ 4 | X ≤ 3 |
+> | X ≠ 7 | X = 7 |
+> | mindestens eine Sechs | keine Sechs |""")
+
+A('Übung 4: Gegenereignis',['m6-zv-gegen'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
 | relative Häufigkeit h | Anzahl der Treffer : Anzahl der Versuche |
 | Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |
-| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu, ihre Werte bilden die Wertemenge W |
-| Verteilung | P(X = k) für jeden Wert k, alle zusammen ergeben 1 |
-| Gleichverteilung | Alle Werte sind gleich wahrscheinlich. |
+| Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |
+| Wertemenge W | alle Werte, die X annehmen kann |
+| Wahrscheinlichkeitsverteilung | Tabelle (oder Stabdiagramm) mit allen Werten k und P(X = k) |
+| Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |
+| Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |
+| mehrere Werte | Wahrscheinlichkeiten addieren |
+| Gegenereignis | P(Ereignis) = 1 − P(Gegenereignis) |
 
-**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, bei P(X ≤ k) den Wert k vergessen, die Augensummen für gleich wahrscheinlich halten.""")
+**Typische Fehler:** an ein „fälliges“ Ergebnis glauben, die Augensummen für gleich wahrscheinlich halten ([[1 | 11]]), bei „höchstens 4“ die 4 vergessen, beim Gegenereignis die Grenze falsch setzen (das Gegenteil von X ≥ 4 ist X ≤ 3).""")
 
 A('Selbsttest',['m6-zv-st-2aus5','m6-zv-st-zuord','m6-zv-st-tetraeder'])
 zufallsvariable=schritte
@@ -1588,19 +1680,40 @@ T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund mei
 
 [[Klick]]
 
-Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung kennst du schon: P(X = 0) = [[1 | 2]], P(X = 3) = [[1 | 3]], P(X = 6) = [[1 | 6]].""")
+Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:
+
+| k | 0 | 3 | 6 |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |""")
 
 T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefähr zurück?**
 
 [[Klick]]
 
-Etwa 300-mal 0 €, 200-mal 3 € und 100-mal 6 €, zusammen 1200 €. Das sind 1200 € : 600 = 2 € pro Drehung. Kürzer: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und addieren.
+Jeder Wert kommt ungefähr 600 · P(X = k)-mal:
 
-~ E(X) = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
+| k | 0 | 3 | 6 |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+| Anzahl bei 600 Drehungen | 300 | 200 | 100 |
+
+Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:
+
+~ Mittelwert = [[0 · 300 + 3 · 200 + 6 · 100 | 600]] = [[1200 | 600]] = 2
+
+**Geht das auch ohne die 600?**
+
+[[Klick]]
+
+Ja. Teile jeden Summanden einzeln durch 600 und kürze. Aus [[300 | 600]] wird [[1 | 2]], also genau die Wahrscheinlichkeit:
+
+~ Mittelwert = 0 · [[300 | 600]] + 3 · [[200 | 600]] + 6 · [[100 | 600]]
+~  = 0 · [[1 | 2]] + 3 · [[1 | 3]] + 6 · [[1 | 6]] = 2
+
+Die 600 hat sich weggekürzt. Übrig bleibt: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und alles addieren. Das gilt für jede Anzahl von Drehungen.
 
 > **Erwartungswert**
-> E(X) = μ = x₁ · P(X = x₁) + … + xₙ · P(X = xₙ)
-> E(X) ist der Mittelwert auf lange Sicht. Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.
+> ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
+> Dabei sind x₁, x₂, …, xₙ die Werte von X. E(X) ist der Mittelwert auf lange Sicht. Statt E(X) schreibt man auch μ (griechischer Buchstabe „mü“).
+> Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.
 
 **Probier es aus:** Drehe 1000-mal. Wo pendelt sich der Mittelwert ein?
 
@@ -1617,7 +1730,9 @@ T('Faire Spiele',"""Der Gewinn ist Auszahlung minus Einsatz:
 Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 > **Faires Spiel**
-> Ein Spiel ist fair, wenn E(Gewinn) = 0 ist, also wenn die erwartete Auszahlung gleich dem Einsatz ist.
+> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist:
+> ~ E(Gewinn) = 0
+> Dann ist die erwartete Auszahlung gleich dem Einsatz.
 
 **Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?
 
@@ -1630,29 +1745,82 @@ Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 A('Übung 1: Erwartungswert',['m6-ew-kirtag','m6-v-spiel','m6-ew-fair-param'])
 
-T('Varianz und Standardabweichung',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?**
+T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Auch hier ist E(X) = 0 · [[5 | 6]] + 12 · [[1 | 6]] = 2 €. **Ist B also gleich gut wie A?** Drehe beide je 100-mal und vergleiche die Kurven ganz unten.
+
+[[Spalten]]
+
+**Glücksrad A**
+
+| k | 0 | 3 | 6 |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+
+[[Animation streuung-a]]
+
+[[Spalte]]
+
+**Glücksrad B**
+
+| k | 0 | 12 |
+| P(X = k) | [[5 | 6]] | [[1 | 6]] |
+
+[[Animation streuung-b]]
+
+[[/Spalten]]
 
 [[Klick]]
 
-Auf lange Sicht ja, aber bei B gewinnt man selten und dann viel: Die Werte **streuen** stärker um 2 €. Drehe A und B je 1000-mal und vergleiche das orange Band μ ± σ.
+Auf lange Sicht zahlen beide 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
 
-[[Animation streuung]]
+> **Streuung**
+> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Bei B streuen die Auszahlungen stärker als bei A. Wie stark, misst man im nächsten Schritt mit einer Zahl.""")
 
-Gemessen wird die Streuung so: Abstände zum Erwartungswert quadrieren (damit sich plus und minus nicht aufheben) und mit den Wahrscheinlichkeiten gewichten. Bei A liegen 0, 3 und 6 um −2, 1 und 4 neben μ = 2, quadriert 4, 1 und 16:
+T('Varianz und Standardabweichung',"""**Wie kann man mit einer Zahl angeben, wie stark die Auszahlungen streuen?**
+
+[[Klick]]
+
+Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
+
+[[Spalten]]
+
+**Glücksrad A**
+
+| k | 0 | 3 | 6 |
+| k − μ | −2 | 1 | 4 |
+| (k − μ)² | 4 | 1 | 16 |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
 
 ~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
 
-Also ist σ(A) = √5 ≈ 2,24 €. Bei B liegen die Werte 0 und 12 um −2 und 10 neben μ:
+[[Spalte]]
+
+**Glücksrad B**
+
+| k | 0 | 12 |
+| k − μ | −2 | 10 |
+| (k − μ)² | 4 | 100 |
+| P(X = k) | [[5 | 6]] | [[1 | 6]] |
 
 ~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
 
-σ(B) = √20 ≈ 4,47 €, doppelt so viel wie bei A.
+[[/Spalten]]
+
+[[Klick]]
+
+Weil quadriert wurde, hat die Varianz die Einheit €². Darum zieht man noch die Wurzel. Das Ergebnis heißt **Standardabweichung** und wird mit dem griechischen Buchstaben σ („sigma“) geschrieben:
+
+~ σ(A) = √5 ≈ 2,24 €
+~~
+~ σ(B) = √20 ≈ 4,47 €
+
+Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 € entfernt, die von B etwa 4,47 €, also doppelt so weit.
 
 > **Varianz und Standardabweichung**
-> V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
-> σ = √(V(X)) hat dieselbe Einheit wie X und gibt an, wie weit die Werte typischerweise von μ entfernt liegen.
+> ~ V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
+> ~ σ = √(V(X))
+> Die Standardabweichung σ („sigma“) hat dieselbe Einheit wie X. Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert μ entfernt liegen.
 
 **Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk).""")
+
 
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-v-varianz','m6-ew-vergleich'])
 
@@ -1687,7 +1855,8 @@ Für den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2,
 ~ 4 · 3 · 2 · 1 = 24
 
 > **Fakultät**
-> n! = n · (n − 1) · … · 2 · 1, gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)
+> ~ n! = n · (n − 1) · … · 2 · 1
+> gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)
 > So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.
 
 Die Fakultät wächst sehr schnell: 5! = 120, aber 10! = 3 628 800. In GeoGebra und am TI-Nspire tippst du einfach 10! ein.
@@ -1711,7 +1880,8 @@ Jedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gi
 Weil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:
 
 > **Binomialkoeffizient**
-> [[n über k]] = [[n! | k! · (n − k)!]], gelesen „n über k“
+> ~ [[n über k]] = [[n! | k! · (n − k)!]]
+> gelesen „n über k“
 > So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.
 
 **Mit Technologie:** In GeoGebra nCr(5, 3) oder BinomialKoeffizient(5, 3), am TI-Nspire nCr(5,3).""")
@@ -1727,8 +1897,10 @@ Gleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sin
 ~ [[5 über 3]] = [[5 über 2]] = 10
 
 > **Rechenregeln**
-> [[n über k]] = [[n über n − k]]: k auswählen ist dasselbe wie n − k weglassen.
-> [[n über 0]] = [[n über n]] = 1 und [[n über 1]] = n.
+> ~ [[n über k]] = [[n über n − k]]
+> k auswählen ist dasselbe wie n − k weglassen. Außerdem gilt:
+> ~ [[n über 0]] = [[n über n]] = 1
+> ~ [[n über 1]] = n
 
 Das spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190.""")
 
@@ -1798,11 +1970,11 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
-  {'id':'v-m6-zufallsvariable','m':6,'v':1,
-   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung: relative Häufigkeit und Gesetz der großen Zahlen (intuitiv, mit Simulation im Zeitraffer), Wahrscheinlichkeiten schätzen, Zufallsvariable, Wertemenge und Wahrscheinlichkeitsverteilung als Tabelle und Stabdiagramm. Auch ohne Gleichverteilung: Augensumme zweier Würfel, Glücksrad mit Winkeln. Etwa 45 Minuten.','schritte':zufallsvariable},
-  {'id':'v-m6-erwartungswert','m':6,'v':1,
+  {'id':'v-m6-zufallsvariable','m':6,'v':2,'neu':'Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
+   'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
+  {'id':'v-m6-erwartungswert','m':6,'v':2,'neu':'Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
-  {'id':'v-m6-kombinatorik','m':6,'v':1,
+  {'id':'v-m6-kombinatorik','m':6,'v':2,'neu':'Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik}]
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
