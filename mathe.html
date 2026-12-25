@@ -2276,6 +2276,81 @@ const BANK=[
  {text:'Welcher Temperatur nähert sich der Kaffee nach sehr langer Zeit (in °C)?',f:'20',u:'°C',std:'°C',pkt:1,lsg:'Für große t wird e[[^−0,05t]] beliebig klein, also nähert sich T(t) dem Wert 20 °C. Das ist die Raumtemperatur.',err:[['0','e[[^−0,05t]] geht gegen 0, aber T(t) = 20 + 60 · e[[^−0,05t]] geht gegen 20.'],['80','80 °C ist die Anfangstemperatur.']]},
  {typ:'mc',text:'Es gilt T′(0) = −3. Welche Aussage beschreibt diesen Wert im Sachzusammenhang richtig?',opts:['Zu Beginn sinkt die Temperatur des Kaffees um etwa 3 °C pro Minute.','In der ersten Minute sinkt die Temperatur genau um 3 °C.','Nach 3 Minuten ist der Kaffee abgekühlt.','Der Kaffee hat zu Beginn eine Temperatur von −3 °C.'],fb:['','Die Änderungsrate wird ständig kleiner. In der ersten Minute sinkt die Temperatur nur um T(0) − T(1) ≈ 2,93 °C.','T′(0) ist eine Änderungsrate in °C pro Minute, kein Zeitpunkt.','T′(0) ist die Änderungsrate, nicht die Temperatur. Zu Beginn hat der Kaffee 80 °C.'],pkt:1,lsg:'T′(0) = −3 °C pro Minute ist die momentane Änderungsrate zu Beginn: Der Kaffee kühlt anfangs um etwa 3 °C pro Minute ab. Weil die Rate kleiner wird, sinkt die Temperatur in der ersten Minute nicht genau um 3 °C.'}],
  hint:'T ist eine Stammfunktion von T′. Regel für f(k · x) mit k = −0,05, dann C aus T(0) = 80.'},
+
+/* --- Bestimmtes Integral (v-m7-bestimmtes-integral) --- */
+{id:'m7-bi-kette',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Bestimmtes Integral Schritt für Schritt',text:'Berechne das bestimmte Integral [[∫ 1 bis 2]] (3x² + 2x) dx. Trag zuerst eine Stammfunktion ein, dann die beiden Funktionswerte und die Differenz.',
+ formel:true,tab:[['F(x) =','?S:x:x^3+x^2§x³ + x²'],['F(2) =','?12'],['F(1) =','?2'],['Integral = F(2) − F(1) =','?10']],gen:0,
+ fol:{1:'c0(2)',2:'c0(1)',3:'c1-c2'},
+ fb:['Potenzregel: 3x² wird zu x³, 2x wird zu x².','Setz x = 2 in deine Stammfunktion ein.','Setz x = 1 in deine Stammfunktion ein.','Obere Grenze minus untere Grenze: F(2) − F(1).'],
+ fe:{0:[['6*x+2','Das ist die Ableitung. Gesucht ist eine Stammfunktion.'],['3*x^3+2*x^2','Beim Integrieren durch die neue Hochzahl dividieren: 3x² wird zu [[3x³ | 3]] = x³.']],1:[['16','Das ist f(2) = 12 + 4. Einsetzen musst du in die Stammfunktion F.']],3:[['-10','Umgekehrt: obere Grenze minus untere Grenze, also F(2) − F(1).'],['14','F(1) wird abgezogen, nicht addiert.']]},
+ hint:'Stammfunktion mit der Potenzregel, dann F(2) − F(1). Die Konstante C darfst du weglassen, sie hebt sich weg.',
+ lsg:'F(x) = x³ + x²\nF(2) = 8 + 4 = 12\nF(1) = 1 + 1 = 2\n[[∫ 1 bis 2]] (3x² + 2x) dx = F(2) − F(1) = 12 − 2 = 10'},
+{id:'m7-bi-nullstellen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Fläche zwischen den Nullstellen',text:'Der Graph von f(x) = 6x − 3x² schließt mit der x-Achse eine Fläche ein. Berechne die Nullstellen (die kleinere zuerst) und den Inhalt der Fläche.',
+ formel:true,tab:[['linke Nullstelle: x₁ =','?0'],['rechte Nullstelle: x₂ =','?2'],['Flächeninhalt A =','?4']],gen:0,
+ fol:{2:'abs(3*c1^2-c1^3-(3*c0^2-c0^3))'},
+ fb:['Setz f(x) = 0 und heb 3x heraus: 3x · (2 − x) = 0.','Setz f(x) = 0 und heb 3x heraus: 3x · (2 − x) = 0.','Integriere von der kleineren zur größeren Nullstelle: F(x) = 3x² − x³.'],
+ fe:{1:[['-2','f(−2) = −12 − 12 ≠ 0. Aus 3x · (2 − x) = 0 folgt x = 0 oder x = 2.']],2:[['0','Beim Integrieren durch die neue Hochzahl dividieren: 6x wird zu 3x², 3x² wird zu x³.'],['-4','Der Graph liegt zwischen 0 und 2 über der x-Achse (f(1) = 3), das Integral ist positiv. Rechne F(2) − F(0).']]},
+ hint:'Die Nullstellen sind die Grenzen. Dann F(x) = 3x² − x³ und F(x₂) − F(x₁).',
+ lsg:'6x − 3x² = 3x · (2 − x) = 0, also x₁ = 0 und x₂ = 2\nF(x) = 3x² − x³\nA = F(2) − F(0) = (12 − 8) − 0 = 4'},
+{id:'m7-bi-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche',text:'Die Abbildung zeigt den Graphen einer Funktion f und eine markierte Fläche. F ist eine Stammfunktion von f. Welcher Ausdruck gibt den Inhalt der markierten Fläche an?',
+ graph:{x:'x',y:'f(x)',xmin:0,xmax:5,xstep:1,ymin:0,ymax:5,ystep:1,kurven:[{name:'f',f:'0.5*x^2-2*x+3',von:0,bis:5,fuell:{von:1,bis:4,farbe:'#2ecc71',deck:0.35}}]},
+ opts:['[[∫ 1 bis 4]] f(x) dx','F(1) − F(4)','[[∫ 1 bis 4]] F(x) dx','f(4) − f(1)','[[∫ 0 bis 4]] f(x) dx'],
+ fb:['','Die Reihenfolge stimmt nicht: obere minus untere Grenze, also F(4) − F(1). F(1) − F(4) ist hier negativ.','Integriert wird die Funktion f, deren Graph die Fläche begrenzt, nicht die Stammfunktion F.','f(4) − f(1) ist die Änderung der Funktionswerte, keine Fläche.','Die markierte Fläche beginnt bei x = 1, nicht bei 0.'],
+ hint:'Lies die Grenzen ab. Welche Funktion begrenzt die Fläche oben?',
+ lsg:'Die Fläche liegt zwischen x = 1 und x = 4 über der x-Achse und wird oben vom Graphen von f begrenzt:\nA = [[∫ 1 bis 4]] f(x) dx = F(4) − F(1)'},
+{id:'m7-bi-negativ',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Integral und Fläche unter der x-Achse',text:'Gegeben ist f(x) = x² − 6x. Zwischen den Nullstellen 0 und 6 liegt der Graph unter der x-Achse. Berechne das Integral und den Inhalt der Fläche zwischen Graph und x-Achse.',
+ formel:true,tab:[['[[∫ 0 bis 6]] (x² − 6x) dx =','?-36'],['Flächeninhalt A =','?36']],gen:0,
+ fol:{1:'abs(c0)'},
+ fb:['F(x) = [[x³ | 3]] − 3x², dann F(6) − F(0).','Der Flächeninhalt ist der Betrag des Integrals.'],
+ fe:{0:[['36','Der Graph liegt unter der x-Achse, das Integral ist negativ: F(6) − F(0) = 72 − 108.'],['-108','F(6) = [[6³ | 3]] − 3 · 6² = 72 − 108 = −36.']],1:[['-36','Ein Flächeninhalt ist nie negativ. Nimm den Betrag des Integrals.']]},
+ hint:'Erst das Integral mit F(6) − F(0), dann der Flächeninhalt als Betrag.',
+ lsg:'F(x) = [[x³ | 3]] − 3x²\nF(6) = 72 − 108 = −36, F(0) = 0\n[[∫ 0 bis 6]] (x² − 6x) dx = −36\nFlächeninhalt: A = 36'},
+{id:'m7-bi-regeln',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Mit Integralen rechnen',text:'Von einer Funktion f weiß man: [[∫ 0 bis 3]] f(x) dx = 4. Welche zwei Aussagen sind sicher richtig?',
+ opts:['[[∫ 0 bis 3]] 3 · f(x) dx = 12','[[∫ 3 bis 0]] f(x) dx = −4','[[∫ 0 bis 3]] (f(x) + 2) dx = 6','[[∫ 0 bis 6]] f(x) dx = 8','[[∫ 0 bis 3]] (f(x))² dx = 16'],
+ fb:['','','Auch die 2 wird integriert: [[∫ 0 bis 3]] 2 dx = 6. Zusammen sind es 4 + 6 = 10.','Über f zwischen 3 und 6 weißt du nichts. Doppelte Breite heißt nicht doppelte Fläche.','Für Quadrate gibt es keine solche Regel. Beispiel: f(x) = [[4 | 3]] hat [[∫ 0 bis 3]] f(x) dx = 4, aber [[∫ 0 bis 3]] (f(x))² dx = [[16 | 3]].'],
+ hint:'Faktoren bleiben stehen, Summen werden gliedweise integriert, beim Vertauschen der Grenzen dreht sich das Vorzeichen um.',
+ lsg:'[[∫ 0 bis 3]] 3 · f(x) dx = 3 · 4 = 12 ✓\n[[∫ 3 bis 0]] f(x) dx = −[[∫ 0 bis 3]] f(x) dx = −4 ✓\n[[∫ 0 bis 3]] (f(x) + 2) dx = 4 + 2 · 3 = 10, nicht 6\nÜber [[∫ 0 bis 6]] f(x) dx und [[∫ 0 bis 3]] (f(x))² dx kann man nichts sagen.'},
+{id:'m7-bi-grenze',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Obere Grenze gesucht',text:'Für welche obere Grenze b > 0 gilt [[∫ 0 bis b]] 2x dx = 16? Berechne zuerst das Integral in Abhängigkeit von b.',
+ formel:true,tab:[['[[∫ 0 bis b]] 2x dx =','?T:b:b^2§b²'],['b =','?4']],gen:0,
+ fol:{1:'4+4*(abs(c0(8)-16)<1e-9)'},
+ fb:['Stammfunktion x², dann obere minus untere Grenze: b² − 0².','Löse b² = 16 mit b > 0.'],
+ fe:{0:[['2*b','Das ist der Integrand mit b statt x. Integriere zuerst: 2x wird zu x².']],1:[['-4','b = −4 löst zwar b² = 16, gesucht ist aber b > 0.'],['8','Aus b² = 16 folgt b = √16 = 4, nicht 16 : 2.'],['16','16 ist der Wert des Integrals. Gesucht ist b mit b² = 16.']]},
+ hint:'Stammfunktion von 2x ist x². Setz die Grenzen b und 0 ein und löse die Gleichung.',
+ lsg:'[[∫ 0 bis b]] 2x dx = b² − 0² = b²\nb² = 16, also b = ±4\nWegen b > 0 ist b = 4.'},
+{id:'m7-bi-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2, AN 4.3',ti:'Parameter in der Funktion gesucht',text:'Gegeben ist f(x) = a · x · (4 − x) mit a > 0. Bestimme a so, dass der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 einschließt.',
+ formel:true,tab:[['rechte Nullstelle: x₂ =','?4'],['[[∫ 0 bis 4]] a · x · (4 − x) dx =','?T:a:32/3*a§32a/3'],['a =','?3']],gen:0,
+ fol:{2:'32/c1(1)'},
+ fb:['Aus a · x · (4 − x) = 0 folgt x = 0 oder x = 4, egal welches a.','Multipliziere aus: a · (4x − x²). Stammfunktion a · (2x² − [[x³ | 3]]), dann von 0 bis 4.','Setz dein Integral gleich 32 und löse nach a.'],
+ fe:{1:[['a*128/3','4x integriert ergibt 2x², nicht 4x².'],['32*a','Der Term [[x³ | 3]] fehlt: a · (2 · 4² − [[4³ | 3]]) = a · (32 − [[64 | 3]]).']]},
+ hint:'Die Nullstellen hängen hier nicht von a ab. Integral in Abhängigkeit von a berechnen, gleich 32 setzen, nach a lösen.',
+ lsg:'Nullstellen: x = 0 und x = 4\nF(x) = a · (2x² − [[x³ | 3]])\nF(4) − F(0) = a · (32 − [[64 | 3]]) = [[32 | 3]] · a\n[[32 | 3]] · a = 32, also a = 3'},
+{id:'m7-bi-param2',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.2, AN 4.3',ti:'Parabel mit vorgegebener Fläche',text:'Gegeben ist f(x) = a − 3x² mit a > 0. Für welches a schließt der Graph von f mit der x-Achse eine Fläche mit dem Inhalt 32 ein?',
+ formel:true,tab:[['a =','?12']],gen:[0.01],
+ fe:{0:[['19.05','Das wäre die halbe Fläche von 0 bis zur rechten Nullstelle. Die Fläche reicht von der linken bis zur rechten Nullstelle.'],['32','32 ist der Flächeninhalt, nicht der Parameter.']]},
+ hint:'Die Nullstellen ±√([[a | 3]]) sind die Grenzen. Integral in Abhängigkeit von a gleich 32 setzen und lösen. Technologie darfst du verwenden.',
+ lsg:'Nullstellen: a − 3x² = 0, also x = ±√([[a | 3]]). Kurz r = √([[a | 3]]), dann ist a = 3r².\nF(x) = a · x − x³\nF(r) − F(−r) = 2a · r − 2r³ = 6r³ − 2r³ = 4r³\n4r³ = 32, also r³ = 8, r = 2 und a = 3 · 2² = 12\nProbe: [[∫ −2 bis 2]] (12 − 3x²) dx = (24 − 8) − (−24 + 8) = 32 ✓\nMit Technologie: Löse(Integral(a - 3x^2, -sqrt(a/3), sqrt(a/3)) = 32, a)'},
+{id:'m7-bi-st-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Flächen über und unter der x-Achse',text:'Der Graph der Funktion f schneidet die x-Achse bei 0, 2 und 4. Die beiden markierten Flächen haben jeweils den Inhalt 3. Welche zwei Aussagen sind richtig?',
+ graph:{x:'x',y:'f(x)',xmin:-0.5,xmax:4.5,xstep:1,ymin:-3,ymax:3,ystep:1,kurven:[{name:'f',f:'0.75*x*(x-2)*(x-4)',von:-0.3,bis:4.3,fuell:[{von:0,bis:2,farbe:'#2ecc71',deck:0.35},{von:2,bis:4,farbe:'#e74c3c',deck:0.3}]}],marken:[{x:1,y:0.9,t:'3',punkt:false},{x:3,y:-0.9,t:'3',punkt:false}]},
+ opts:['[[∫ 0 bis 2]] f(x) dx = 3','[[∫ 4 bis 2]] f(x) dx = 3','[[∫ 2 bis 4]] f(x) dx = 3','[[∫ 2 bis 0]] f(x) dx = 3','[[∫ 0 bis 2]] (f(x) + 1) dx = 4'],
+ fb:['','','Zwischen 2 und 4 liegt der Graph unter der x-Achse: [[∫ 2 bis 4]] f(x) dx = −3.','Beim Vertauschen der Grenzen dreht sich das Vorzeichen um: [[∫ 2 bis 0]] f(x) dx = −3.','Auch die 1 wird integriert: 3 + 1 · 2 = 5.'],
+ hint:'Fläche über der x-Achse zählt positiv, unter der x-Achse negativ. Vertauschte Grenzen drehen das Vorzeichen um.',
+ lsg:'[[∫ 0 bis 2]] f(x) dx = 3 (über der x-Achse) ✓\n[[∫ 2 bis 4]] f(x) dx = −3 (unter der x-Achse), also [[∫ 4 bis 2]] f(x) dx = 3 ✓\n[[∫ 2 bis 0]] f(x) dx = −3\n[[∫ 0 bis 2]] (f(x) + 1) dx = 3 + 2 = 5'},
+{id:'m7-bi-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2, AN 4.3',ti:'Bestimmte Integrale ergänzen',text:'Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Es gilt [[∫ 0 bis 2]] a · x² dx = 16 für a = {{6|4|2}}. Der Graph von g(x) = x² − 4 schließt mit der x-Achse eine Fläche mit dem Inhalt von rund {{10,67|−10,67|5,33}} ein.',
+ fb:['[[∫ 0 bis 2]] a · x² dx = a · [[8 | 3]]. Aus a · [[8 | 3]] = 16 folgt a = 6.','g liegt zwischen den Nullstellen −2 und 2 unter der x-Achse. Das Integral ist −[[32 | 3]], der Flächeninhalt sein Betrag.'],
+ hint:'Erst das Integral mit dem Parameter ausrechnen. Bei der Fläche: Wo liegen die Nullstellen, liegt der Graph darüber oder darunter?',
+ lsg:'[[∫ 0 bis 2]] a · x² dx = a · [[2³ | 3]] = [[8a | 3]] = 16, also a = 6\nAuf a = 4 kommt man, wenn man f(2) = 4a statt der Stammfunktion einsetzt, auf a = 2, wenn man nicht durch 3 dividiert.\n[[∫ −2 bis 2]] (x² − 4) dx = ([[8 | 3]] − 8) − (−[[8 | 3]] + 8) = −[[32 | 3]] ≈ −10,67\nDer Flächeninhalt ist der Betrag: rund 10,67. 5,33 ist nur die Hälfte von 0 bis 2.'},
+{id:'m7-bi-st-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrale und ihre Werte',text:'Ordne den beiden Integralen jeweils ihren Wert aus A bis D zu.',
+ paare:[['[[∫ 0 bis 2]] x³ dx','4'],['[[∫ −1 bis 1]] (1 − x²) dx','[[4 | 3]]']],extra:['16','[[2 | 3]]'],
+ hint:'Stammfunktion, obere Grenze einsetzen, untere Grenze einsetzen, subtrahieren.',
+ lsg:'[[∫ 0 bis 2]] x³ dx = [[2⁴ | 4]] − 0 = 4\n[[∫ −1 bis 1]] (1 − x²) dx = (1 − [[1 | 3]]) − (−1 + [[1 | 3]]) = [[4 | 3]]\n16 entsteht, wenn man bei x⁴ nicht durch 4 dividiert. [[2 | 3]] ist nur die Fläche von 0 bis 1.'},
+{id:'m7-bi-st-bauplatz',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.2, AN 4.3',ti:'Bauplatz am Bach (Kontext)',
+ text:'Ein Bauplatz liegt zwischen einer geraden Straße und einem Bach. In einem Koordinatensystem (x und y in m) liegt die Straße auf der x-Achse, die seitlichen Grenzen verlaufen bei x = 0 und x = 30. Der Bach verläuft entlang des Graphen von f(x) = 20 + 0,6x − 0,02x².',
+ graph:{x:'x in m',y:'y in m',xmin:0,xmax:32,xstep:5,ymin:0,ymax:30,ystep:5,kurven:[{name:'Bach',f:'20+0.6*x-0.02*x^2',von:0,bis:32,fuell:{von:0,bis:30,farbe:'#2ecc71',deck:0.3}}]},teile:[
+ {text:'Berechne den Flächeninhalt des Bauplatzes (in m²).',f:'690',u:'',tol:0.001,pkt:1,lsg:'F(x) = 20x + 0,3x² − [[0,02 | 3]] · x³\nA = F(30) − F(0) = 600 + 270 − 180 = 690 m²',err:[['600','Das ist nur das Rechteck 30 m · 20 m. Der Bach verläuft nicht gerade.'],['870','Der Term −0,02x² wird beim Integrieren zu −[[0,02 | 3]] · x³, das sind bei x = 30 genau −180.'],['24.5','Das ist f(15), die Tiefe des Bauplatzes in der Mitte, kein Flächeninhalt.']]},
+ {text:'Der Quadratmeter kostet 180 €. Berechne den Preis des Bauplatzes (in €).',f:'690*180',u:'',tol:0.001,dez:0,pkt:1,lsg:'690 · 180 = 124 200 €',err:[['600*180','Hier wurde nur mit dem Rechteck 30 m · 20 m gerechnet.']]},
+ {text:'Der Bauplatz wird durch eine Grenze bei x = b in zwei gleich große Teile geteilt. Berechne b (in m).',f:'15',u:'',tol:0.002,pkt:1,lsg:'Gesucht ist b mit [[∫ 0 bis b]] f(x) dx = 345, der halben Fläche.\nDer Graph von f ist eine Parabel mit dem Scheitel bei x = 15 (f(0) = f(30) = 20), also symmetrisch zu x = 15. Darum ist b = 15.\nKontrolle: F(15) = 300 + 67,5 − 22,5 = 345 ✓',err:[['345','345 m² ist die halbe Fläche. Gesucht ist die Stelle x = b, bis zu der 345 m² liegen.']]},
+ {typ:'mc',text:'Was gibt [[∫ 10 bis 20]] f(x) dx im Sachzusammenhang an?',opts:['den Flächeninhalt des Teils des Bauplatzes zwischen x = 10 und x = 20 in m²','die Länge des Bachufers zwischen x = 10 und x = 20 in m','den Unterschied der Tiefe des Bauplatzes bei x = 20 und bei x = 10 in m','den Preis des Teils des Bauplatzes zwischen x = 10 und x = 20 in €'],fb:['','Die Länge der Kurve ist kein Integral von f. Das Integral misst die Fläche zwischen Bach und Straße.','Das wäre f(20) − f(10).','Für den Preis musst du den Flächeninhalt noch mit 180 € pro m² multiplizieren.'],pkt:1,lsg:'Zwischen x = 10 und x = 20 liegt der Bach über der Straße (x-Achse), also ist das Integral der Flächeninhalt dieses Teils in m².'}],
+ hint:'Der Flächeninhalt ist [[∫ 0 bis 30]] f(x) dx. Für die Teilung: Wo liegt der Scheitel der Parabel?'},
 /* ===== M8 Matura-Wiederholung (Dez 2026): Aufgaben zu den kompakten Lernpfaden, Grundkompetenzkatalog AHS (Stand Nov. 2024).
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
@@ -5883,6 +5958,206 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-ir-st-luecke",
      "m7-ir-st-zuord",
      "m7-ir-st-kaffee"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-bestimmtes-integral",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.",
+  "titel": "Bestimmtes Integral",
+  "beschr": "Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Das Tor einer alten Scheune hat die Form eines Parabelbogens: unten 4 m breit, in der Mitte 4 m hoch. Für ein neues Holztor braucht der Tischler den Flächeninhalt der Öffnung.\n\n[[Bild scheune]]\n\nDas Tor passt genau in ein Quadrat mit 4 m · 4 m = 16 m². **Schätze: Ist die Toröffnung größer oder kleiner als die Hälfte davon?**\n\n[[Klick]]\n\nGrößer: Der Bogen ist oben breit. Wie groß genau, sagt dir das **bestimmte Integral**. Rechtecke und Dreiecke kannst du schon berechnen. Für den krummen Rand brauchst du die Stammfunktion. In diesem Lernpfad berechnest du Flächen zwischen einem Graphen und der x-Achse, auch unterhalb der x-Achse, und suchst Grenzen und Parameter, sodass eine Fläche einen vorgegebenen Inhalt hat."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Flächenfunktion",
+    "text": "Lass die rechte Grenze wandern: **A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:\n\n| f(x) | Form der Fläche | A(x) | A′(x) |\n| 2 | Rechteck, 2 hoch, x breit | 2 · x | 2 |\n| x | Dreieck, x hoch, x breit | [[x · x | 2]] = [[x² | 2]] | x |\n\n**Vergleiche A′(x) mit f(x). Was fällt dir auf?**\n\n[[Klick]]\n\nEs gilt A′(x) = f(x): Die Flächenfunktion ist eine **Stammfunktion** von f.\n\n[[Animation flaechenfkt]]\n\nPrüfe es in der Animation auch bei f(x) = x², wo der Rand krumm ist: Die Tangente an den Graphen von A hat an jeder Stelle die Steigung f(x₀). Die Fläche wächst umso schneller, je höher der Graph von f ist. Für f(x) = x² ist A(x) = [[x³ | 3]], zum Beispiel A(3) = 9.\n\n> **Flächenfunktion**\n> A(x) = Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x\n> ~ A′(x) = f(x)\n> Die Flächenfunktion ist eine Stammfunktion von f. Das gilt für jede Funktion, deren Graph keine Sprünge hat (**Hauptsatz der Differential- und Integralrechnung**)."
+   },
+   {
+    "typ": "text",
+    "titel": "Das bestimmte Integral",
+    "text": "Wie groß ist die Fläche unter f(x) = x² zwischen x = 1 und x = 3?\n\n[[Grafik 1]]\n\nVon der Fläche bis 3 ziehst du die Fläche bis 1 ab: A(3) − A(1) = 9 − [[1 | 3]] = [[26 | 3]] ≈ 8,67.\n\n[[Klick]]\n\nStatt A darfst du **jede** Stammfunktion F nehmen. F unterscheidet sich von A nur um eine Konstante C, und die hebt sich beim Subtrahieren weg: F(3) − F(1) = (A(3) + C) − (A(1) + C) = A(3) − A(1).\n\n> **Bestimmtes Integral**\n> ~ [[∫ a bis b]] f(x) dx = F(b) − F(a)\n> F ist irgendeine Stammfunktion von f. a heißt untere Grenze, b obere Grenze.\n> Liegt der Graph von f zwischen a und b über der x-Achse, ist das bestimmte Integral der Inhalt der Fläche zwischen Graph und x-Achse.\n\nDas Zeichen ∫ kennst du vom unbestimmten Integral. Beim bestimmten Integral kommt aber eine **Zahl** heraus, kein Term. Die Konstante C lässt du weg.\n\n**Mit Technologie:** GeoGebra Integral(x^2, 1, 3), TI-Nspire ∫(x^2,x,1,3). Beide liefern [[26 | 3]] ≈ 8,67.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": 0,
+      "xmax": 3.5,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 10,
+      "ystep": 2,
+      "kurven": [
+       {
+        "name": "f(x) = x²",
+        "f": "x^2",
+        "von": 0,
+        "bis": 3.5,
+        "fuell": [
+         {
+          "von": 0,
+          "bis": 1,
+          "farbe": "#95a5a6",
+          "deck": 0.35
+         },
+         {
+          "von": 1,
+          "bis": 3,
+          "farbe": "#2ecc71",
+          "deck": 0.35
+         }
+        ]
+       }
+      ],
+      "unter": "Grau: A(1), die Fläche von 0 bis 1. Grün: die Fläche von 1 bis 3, also A(3) − A(1)."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Scheunentor",
+    "text": "Leg das Koordinatensystem so, dass der Boden auf der x-Achse liegt und die y-Achse durch die Mitte des Tors geht. Dann beschreibt f(x) = 4 − x² den Bogen (x und f(x) in m). Die Nullstellen −2 und 2 sind die Grenzen.\n\n[[Grafik 1]]\n\n**Berechne den Inhalt der Toröffnung.**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Stammfunktion | F(x) = 4x − [[x³ | 3]] |\n| obere Grenze | F(2) = 8 − [[8 | 3]] = [[16 | 3]] |\n| untere Grenze | F(−2) = −8 + [[8 | 3]] = −[[16 | 3]] |\n| Differenz | F(2) − F(−2) = [[16 | 3]] + [[16 | 3]] = [[32 | 3]] |\n\nDie Toröffnung hat [[32 | 3]] ≈ 10,67 m².\n\n[[Klick]]\n\n**F(−2) ist negativ. Ist da etwas falsch?**\n\n[[Klick]]\n\nNein. F(−2) ist keine Fläche, sondern nur ein Wert der Stammfunktion. Erst die Differenz F(2) − F(−2) ist die Fläche. Achte beim Einsetzen negativer Zahlen auf Klammern: (−2)³ = −8.\n\nUnd deine Schätzung? [[32 | 3]] ist genau [[2 | 3]] von 16. Jeder Parabelbogen füllt [[2 | 3]] des Rechtecks, in das er genau hineinpasst. Das wusste schon Archimedes vor über 2200 Jahren.",
+    "graphs": [
+     {
+      "x": "x in m",
+      "y": "f(x) in m",
+      "xmin": -3,
+      "xmax": 3,
+      "xstep": 1,
+      "ymin": -1,
+      "ymax": 5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = 4 − x²",
+        "f": "4-x^2",
+        "von": -2.6,
+        "bis": 2.6,
+        "fuell": {
+         "von": -2,
+         "bis": 2,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": -2,
+        "y": 0,
+        "t": "−2",
+        "pos": "u"
+       },
+       {
+        "x": 2,
+        "y": 0,
+        "t": "2",
+        "pos": "u"
+       },
+       {
+        "x": 0,
+        "y": 4,
+        "t": "(0 | 4)",
+        "pos": "r"
+       }
+      ],
+      "unter": "Das Scheunentor im Koordinatensystem: Boden auf der x-Achse, die y-Achse in der Mitte des Tors."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-bi-kette",
+     "m7-bi-nullstellen",
+     "m7-bi-ausdruck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fläche unter der x-Achse",
+    "text": "**Kann ein bestimmtes Integral negativ sein?** Berechne [[∫ 0 bis 4]] (x² − 4x) dx.\n\n[[Grafik 1]]\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Stammfunktion | F(x) = [[x³ | 3]] − 2x² |\n| Differenz | F(4) − F(0) = [[64 | 3]] − 32 − 0 = −[[32 | 3]] |\n\nDas Integral ist −[[32 | 3]] ≈ −10,67, also negativ: Alle Funktionswerte zwischen 0 und 4 sind negativ.\n\n[[Klick]]\n\nDer Graph ist das Scheunentor, an der x-Achse gespiegelt und um 2 nach rechts verschoben. Die Fläche ist also wieder [[32 | 3]] ≈ 10,67. Eine Fläche ist nie negativ: Sie ist der **Betrag** des Integrals.\n\n> **Graph unter der x-Achse**\n> Liegt der Graph von f zwischen a und b unter der x-Achse, ist [[∫ a bis b]] f(x) dx negativ.\n> Der Flächeninhalt ist dann der Betrag des Integrals, also das Integral ohne Minus.\n\nIn den Bildern ist eine Fläche, die im Integral positiv zählt, grün, eine Fläche, die negativ zählt, rot. In diesem Lernpfad liegt die Fläche zwischen a und b immer ganz über oder ganz unter der x-Achse. Was passiert, wenn der Graph dazwischen die x-Achse schneidet, lernst du im Lernpfad „Flächenberechnung“.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -1,
+      "xmax": 5,
+      "xstep": 1,
+      "ymin": -5,
+      "ymax": 2,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = x² − 4x",
+        "f": "x^2-4*x",
+        "von": -0.6,
+        "bis": 4.6,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "farbe": "#e74c3c",
+         "deck": 0.3
+        }
+       }
+      ],
+      "unter": "Zwischen 0 und 4 liegt der Graph unter der x-Achse. Diese Fläche zählt im Integral negativ (rot)."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Rechenregeln",
+    "text": "Für bestimmte Integrale gelten dieselben Regeln wie beim Integrieren. Dazu kommen zwei Regeln für die Grenzen:\n\n| Regel | Beispiel |\n| Faktor bleibt stehen | [[∫ 0 bis 3]] 5x² dx = 5 · [[∫ 0 bis 3]] x² dx = 5 · 9 = 45 |\n| Summe gliedweise | [[∫ 0 bis 3]] (x² + 1) dx = 9 + 3 = 12 |\n| Grenzen vertauschen | [[∫ 3 bis 0]] x² dx = −9 |\n| gleiche Grenzen | [[∫ 2 bis 2]] x² dx = 0 |\n\nBeim Vertauschen der Grenzen rechnest du F(a) − F(b) statt F(b) − F(a): Das Vorzeichen dreht sich um.\n\n**Es gilt [[∫ 1 bis 4]] f(x) dx = 6. Berechne [[∫ 1 bis 4]] (2 · f(x) + 1) dx.**\n\n[[Klick]]\n\n2 · 6 + [[∫ 1 bis 4]] 1 dx = 12 + 3 = 15. Achtung: Auch die 1 wird integriert. [[∫ 1 bis 4]] 1 dx = 4 − 1 = 3 ist die Fläche eines Rechtecks, 1 hoch und 3 breit."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-bi-negativ",
+     "m7-bi-regeln"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Grenze ist gesucht",
+    "text": "In der Animation zur Flächenfunktion war für f(x) = x² die Fläche von 0 bis 3 genau 9. Jetzt umgekehrt:\n\n**Wo muss die obere Grenze b liegen, damit [[∫ 0 bis b]] x² dx = 72 ist?**\n\n[[Klick]]\n\nRechne das Integral mit b als oberer Grenze aus: [[∫ 0 bis b]] x² dx = [[b³ | 3]] − 0 = [[b³ | 3]]. Diesen Term setzt du gleich 72:\n\n~ [[b³ | 3]] = 72 | · 3\n~ b³ = 216 | ∛\n~ b = 6\n\nProbe: [[6³ | 3]] = [[216 | 3]] = 72 ✓. Doppelte Grenze, achtfache Fläche: 9 · 8 = 72.\n\n> **Grenze gesucht**\n> Integral mit der Grenze b als Variable ausrechnen,\n> gleich dem vorgegebenen Wert setzen und die Gleichung nach b lösen.\n> Nur Lösungen nehmen, die zur Aufgabe passen, z. B. b > 0.\n\n**Mit Technologie:** GeoGebra Löse(Integral(x^2, 0, b) = 72, b), TI-Nspire solve(∫(x^2,x,0,b)=72,b)."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Parameter ist gesucht",
+    "text": "Jetzt steckt der Parameter in der Funktion: f(x) = a − x² mit a > 0. **Für welches a schließt der Graph mit der x-Achse eine Fläche mit dem Inhalt 36 ein?** Probier zuerst mit dem Regler.\n\n[[Animation paramflaeche]]\n\n[[Klick]]\n\nDie Grenzen sind die Nullstellen. Sie hängen von a ab: a − x² = 0, also x = ±√a.\n\n| Schritt | Rechnung |\n| Stammfunktion | F(x) = a · x − [[x³ | 3]] |\n| obere Grenze | F(√a) = a · √a − [[a · √a | 3]] = [[2 | 3]] · a · √a |\n| untere Grenze | F(−√a) = −[[2 | 3]] · a · √a |\n| Integral | [[4 | 3]] · a · √a |\n\n[[Klick]]\n\nJetzt die Gleichung lösen: [[4 | 3]] · a · √a = 36, also a · √a = 27. Wegen 9 · √9 = 9 · 3 = 27 ist **a = 9**. Probe: f(x) = 9 − x² hat die Nullstellen ±3 und [[∫ −3 bis 3]] (9 − x²) dx = 18 − (−18) = 36 ✓\n\n> **Parameter gesucht**\n> 1. Grenzen bestimmen, oft die Nullstellen (sie können vom Parameter abhängen)\n> 2. Integral mit dem Parameter ausrechnen\n> 3. gleich dem vorgegebenen Flächeninhalt setzen und nach dem Parameter lösen\n\n**Mit Technologie:** GeoGebra Löse(Integral(a - x^2, -sqrt(a), sqrt(a)) = 36, a) liefert a = 9."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-bi-grenze",
+     "m7-bi-param",
+     "m7-bi-param2"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Flächenfunktion | A(x) = Fläche von 0 bis x, A′(x) = f(x) |\n| bestimmtes Integral | [[∫ a bis b]] f(x) dx = F(b) − F(a), eine Zahl |\n| Graph über der x-Achse | Integral = Flächeninhalt |\n| Graph unter der x-Achse | Integral negativ, Flächeninhalt = Betrag |\n| Faktor, Summe | wie beim Integrieren, Konstanten mitintegrieren |\n| Grenzen vertauschen | Vorzeichen dreht sich um |\n| Grenze gesucht | Integral mit b ausrechnen, gleich dem Wert setzen, lösen |\n| Parameter gesucht | Grenzen (Nullstellen) mit Parameter, Integral gleich dem Wert setzen, lösen |\n\n**Technologie:** GeoGebra Integral(f, a, b), TI-Nspire ∫(f(x),x,a,b).\n\n**Typische Fehler:** F(a) − F(b) statt F(b) − F(a), in f statt in F eingesetzt, Vorzeichenfehler bei negativen Grenzen wie F(−2), negatives Integral als Flächeninhalt angegeben, Konstante nicht mitintegriert ([[∫ 1 bis 4]] 1 dx = 3, nicht 1)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-bi-st-2aus5",
+     "m7-bi-st-luecke",
+     "m7-bi-st-zuord",
+     "m7-bi-st-bauplatz"
     ]
    }
   ]
@@ -10924,7 +11199,7 @@ ANIM.paramflaeche={unter:'Graph von f(x) = a − x², grün die Fläche zwischen
     s+=abFlaeche(f,X,Y,-r,r,id,'#2ecc71',0.38);
     s+=abKurve(f,X,Y,-4,4,id,'#1f4e9e',3);
     s+=abPkt(X(-r),Y(0),'#d35400',5.5)+abPkt(X(r),Y(0),'#d35400',5.5);
-    s+=abT(X(r)+8,Y(0)+20,'√a ≈ '+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
+    s+=abT(X(r)+8,Y(0)+20,(Math.abs(r-Math.round(r))<1e-9?'√a = ':'√a ≈ ')+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
     s+=abT(X(0),Math.min(Y(0)-12,(Y(0)+Y(a))/2+6),'A ≈ '+abZ(A),{c:'#1e6b3a',s:16});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von f(x) = ${abZ(a,1)} − x², Nullstellen bei ±${abZ(r)}, grüne Fläche ${abZ(A)}.">${s}</svg>`;
     pf.textContent='f(x) = '+abZ(a,1)+' − x²   Nullstellen: x = ±√'+abZ(a,1)+(abGl(r)===' = '?' = ±':' ≈ ±')+abZ(r);

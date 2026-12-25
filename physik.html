@@ -5111,7 +5111,7 @@ ANIM.paramflaeche={unter:'Graph von f(x) = a − x², grün die Fläche zwischen
     s+=abFlaeche(f,X,Y,-r,r,id,'#2ecc71',0.38);
     s+=abKurve(f,X,Y,-4,4,id,'#1f4e9e',3);
     s+=abPkt(X(-r),Y(0),'#d35400',5.5)+abPkt(X(r),Y(0),'#d35400',5.5);
-    s+=abT(X(r)+8,Y(0)+20,'√a ≈ '+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
+    s+=abT(X(r)+8,Y(0)+20,(Math.abs(r-Math.round(r))<1e-9?'√a = ':'√a ≈ ')+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
     s+=abT(X(0),Math.min(Y(0)-12,(Y(0)+Y(a))/2+6),'A ≈ '+abZ(A),{c:'#1e6b3a',s:16});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von f(x) = ${abZ(a,1)} − x², Nullstellen bei ±${abZ(r)}, grüne Fläche ${abZ(A)}.">${s}</svg>`;
     pf.textContent='f(x) = '+abZ(a,1)+' − x²   Nullstellen: x = ±√'+abZ(a,1)+(abGl(r)===' = '?' = ±':' ≈ ±')+abZ(r);
