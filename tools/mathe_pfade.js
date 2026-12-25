@@ -2368,7 +2368,7 @@
    {
     "typ": "text",
     "titel": "Graph von f und Graph von F",
-    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
    },
    {
     "typ": "aufgaben",
@@ -2391,6 +2391,238 @@
      "m7-sf-st-luecke",
      "m7-sf-st-zuord",
      "m7-sf-st-speicher"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-integrationsregeln",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Potenzregel für negative und gebrochene Hochzahlen (Baum), Sonderfall 1/x mit Tangenten-Werkzeug, eˣ, sin und cos (Animation), Regel für f(k · x) am Atmen, Umformen vor dem Integrieren, Selbsttest mit abkühlendem Kaffee.",
+  "titel": "Integrationsregeln",
+  "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Polynome kannst du schon integrieren. Viele Änderungsraten sind aber keine Polynome:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Der Reihe nach kommen Wurzeln und Brüche, der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Wurzeln und Brüche",
+    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nSchreib die Wurzel als Potenz: √t = t[[^½]], also [[1 | √t]] = t[[^−½]]. Jetzt hilft die Potenzregel: Hochzahl um 1 erhöhen, −½ + 1 = ½. Durch die neue Hochzahl ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Potenzregel für alle Hochzahlen außer −1**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]]. In der Formelsammlung heißt die Hochzahl q.\n\n| Integral | als Potenz | Stammfunktion |\n| ∫ [[1 | x²]] dx | ∫ x⁻² dx | [[x⁻¹ | −1]] = −[[1 | x]] |\n| ∫ √x dx | ∫ x[[^½]] dx | [[2 | 3]] · x[[^3/2]] = [[2 | 3]] · √(x³) |\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
+    "graphs": [
+     {
+      "x": "t in Jahren",
+      "y": "w in cm pro Jahr",
+      "xmin": 0,
+      "xmax": 25,
+      "xstep": 5,
+      "ymin": 0,
+      "ymax": 35,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "w(t)",
+        "f": "30/sqrt(x)",
+        "von": 1,
+        "bis": 25
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": 30,
+        "t": "(1 | 30)",
+        "pos": "r"
+       },
+       {
+        "x": 25,
+        "y": 6,
+        "t": "(25 | 6)",
+        "pos": "o"
+       }
+      ],
+      "unter": "Wachstumsrate des Baums: Im 1. Jahr wächst er 30 cm pro Jahr, nach 25 Jahren nur mehr 6 cm pro Jahr."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-ir-potenz",
+     "m7-ir-baum",
+     "m7-ir-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Sonderfall 1/x",
+    "text": "Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.\n\n**Probier es aus:** Zieh den Punkt P auf dem Graphen von ln(x) an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Wert von [[1 | x]] (rote Kurve) an derselben Stelle.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nBei x = 2 ist die Steigung 0,5 = [[1 | 2]], bei x = 4 ist sie 0,25 = [[1 | 4]]. Die Steigung von ln(x) ist überall genau [[1 | x]]: (ln x)′ = [[1 | x]].\n\n> **Stammfunktion von [[1 | x]]**\n> ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)\n> In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.\n\nTypischer Fehler: ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": -2,
+      "ymax": 3,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "ln",
+        "f": "ln(x)",
+        "von": 0.13,
+        "bis": 6
+       },
+       {
+        "name": "1/x",
+        "f": "1/x",
+        "von": 0.34,
+        "bis": 6,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "b": 2,
+       "von": 0.5,
+       "bis": 5.5,
+       "schritt": 0.1,
+       "var": "x",
+       "fn": "ln",
+       "bn": "x",
+       "was": "Steigung von ln",
+       "nk": 3
+      },
+      "unter": "Blau: ln(x), rot gestrichelt: 1/x. Zieh P und vergleiche die Steigung von ln mit dem Wert der roten Kurve an derselben Stelle."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "eˣ, sin und cos integrieren",
+    "text": "Aus der Differentialrechnung kennst du (eˣ)′ = eˣ und (sin x)′ = cos x. Rückwärts gelesen: Eine Stammfunktion von eˣ ist eˣ, eine Stammfunktion von cos(x) ist sin(x).\n\n**Und welche Funktion ergibt abgeleitet sin(x)?** Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.\n\n[[Animation stammregeln]]\n\n[[Klick]]\n\nF(x) = −cos(x). Am Anfang ist sin(x) > 0, also muss F steigen: cos(x) fällt dort, −cos(x) steigt. Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓\n\n> **Grundintegrale aus der Formelsammlung**\n> | f(x) | Stammfunktion F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | [[1 | x]] | ln(x) für x > 0 |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> x im Bogenmaß. Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Merkhilfe:** Beim Ableiten geht es im Kreis sin → cos → −sin → −cos → sin. Beim Integrieren gehst du den Kreis rückwärts. Beispiel: ∫ (eˣ − 2 · sin x) dx = eˣ + 2 · cos(x) + C"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-ir-grund",
+     "m7-ir-2aus5",
+     "m7-ir-sinpunkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Regel für f(k · x)",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "z in L pro s",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": -0.75,
+      "ymax": 0.75,
+      "ystep": 0.25,
+      "kurven": [
+       {
+        "name": "z(t) = 0,5 · sin(2t)",
+        "f": "0.5*sin(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0.79,
+        "y": 0.5,
+        "t": "einatmen",
+        "pos": "o",
+        "punkt": false
+       },
+       {
+        "x": 2.36,
+        "y": -0.5,
+        "t": "ausatmen",
+        "pos": "u",
+        "punkt": false
+       }
+      ],
+      "unter": "Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen."
+     },
+     {
+      "x": "t in s",
+      "y": "V in L",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": 2.25,
+      "ymax": 3.25,
+      "ystep": 0.25,
+      "kurven": [
+       {
+        "name": "V(t) = 2,75 − 0,25 · cos(2t)",
+        "f": "2.75-0.25*cos(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 2.5,
+        "t": "2,5 L",
+        "pos": "r"
+       },
+       {
+        "x": 1.57,
+        "y": 3,
+        "t": "3 L",
+        "pos": "o"
+       }
+      ],
+      "unter": "Luft in der Lunge: zwischen 2,5 L und 3 L, bei jedem Atemzug 0,5 L. Die y-Achse beginnt bei 2,25."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-ir-kx",
+     "m7-ir-kx-param",
+     "m7-ir-laufen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zuerst umformen",
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel. Ein häufiger Fehler: ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]], denn das ergibt abgeleitet x³ und nicht x².\n\n**Wie integrierst du ∫ (x + 1)² dx?**\n\n[[Klick]]\n\nZuerst so umformen, dass eine Summe von Potenzen dasteht, dann gliedweise integrieren:\n\n| Integral | umformen | integriert |\n| ∫ (x + 1)² dx | x² + 2x + 1 | [[x³ | 3]] + x² + x + C |\n| ∫ x · (x − 3) dx | x² − 3x | [[x³ | 3]] − [[3x² | 2]] + C |\n| ∫ [[x³ + 2x | x]] dx | x² + 2 | [[x³ | 3]] + 2x + C |\n| ∫ [[6 | √x]] dx | 6 · x[[^−½]] | 12 · √x + C |\n\nProbe jeweils durch Ableiten. Kontrollieren kannst du wie gewohnt mit Technologie.\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. GeoGebra antwortet mit einer Sonderfunktion. Wie man solche Integrale trotzdem berechnet, lernst du am Ende des Kapitels im Lernpfad „Numerisches Integrieren“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4",
+    "aufgaben": [
+     "m7-ir-umformen",
+     "m7-ir-fehler"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Funktion bzw. Regel | Stammfunktion |\n| xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n| [[1 | x²]], √x, ³√x | zuerst als Potenz: x⁻², x[[^½]], x[[^1/3]] |\n| [[1 | x]] | ln(x) für x > 0 |\n| eˣ | eˣ |\n| sin(x) | −cos(x) |\n| cos(x) | sin(x) |\n| f(k · x) | [[1 | k]] · F(k · x) |\n| Produkte, Quotienten | zuerst umformen |\n\n**Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-ir-st-2aus5",
+     "m7-ir-st-luecke",
+     "m7-ir-st-zuord",
+     "m7-ir-st-kaffee"
     ]
    }
   ]

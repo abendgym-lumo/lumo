@@ -248,7 +248,7 @@ Probier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F 
 > | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |
 > | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |
 > | Hoch- oder Tiefpunkt | Wendepunkt |
-> | Polynom vom Grad n | Polynom vom Grad n + 1 |
+> | Polynom vom Grad n | Polynom vom Grad n + 1 |
 
 Das kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′.""")
 
@@ -275,4 +275,183 @@ PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 1,
               'neu': 'Fassung 1: Regenwassertank mit Durchflussmesser als roter Faden, Stammfunktion durch Rückwärts-Ableiten, alle Stammfunktionen (Animation), Schreibweise, Potenz-, Faktor- und Summenregel für Polynome, Stammfunktion durch einen Punkt, Graph von f und F (Animation).',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Von der Änderungsrate zurück zur Funktion: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Polynome integrieren, Zusammenhang der Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
+              'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
+# 2  Integrationsregeln (AN 4.2): Potenzregel für alle Hochzahlen ≠ −1, 1/x, eˣ, sin, cos, f(k · x), Umformen.
+#    Kontexte: Baum (Wurzel), Atmung (f(k · x)), Kaffee im Selbsttest (e-Funktion).
+# ---------------------------------------------------------------------------
+g_baum = {'x': 't in Jahren', 'y': 'w in cm pro Jahr', 'xmin': 0, 'xmax': 25, 'xstep': 5, 'ymin': 0, 'ymax': 35, 'ystep': 5,
+          'kurven': [{'name': 'w(t)', 'f': '30/sqrt(x)', 'von': 1, 'bis': 25}],
+          'marken': [{'x': 1, 'y': 30, 't': '(1 | 30)', 'pos': 'r'}, {'x': 25, 'y': 6, 't': '(25 | 6)', 'pos': 'o'}],
+          'unter': 'Wachstumsrate des Baums: Im 1. Jahr wächst er 30 cm pro Jahr, nach 25 Jahren nur mehr 6 cm pro Jahr.'}
+g_ln = {'x': 'x', 'y': 'y', 'xmin': 0, 'xmax': 6, 'xstep': 1, 'ymin': -2, 'ymax': 3, 'ystep': 1,
+        'kurven': [{'name': 'ln', 'f': 'ln(x)', 'von': 0.13, 'bis': 6}, {'name': '1/x', 'f': '1/x', 'von': 0.34, 'bis': 6, 'farbe': '#c0392b', 'strich': '7 5'}],
+        'sekante': {'modus': 'tangente', 'b': 2, 'von': 0.5, 'bis': 5.5, 'schritt': 0.1, 'var': 'x', 'fn': 'ln', 'bn': 'x', 'was': 'Steigung von ln', 'nk': 3},
+        'unter': 'Blau: ln(x), rot gestrichelt: 1/x. Zieh P und vergleiche die Steigung von ln mit dem Wert der roten Kurve an derselben Stelle.'}
+g_atem = {'x': 't in s', 'y': 'z in L pro s', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': -0.75, 'ymax': 0.75, 'ystep': 0.25,
+          'kurven': [{'name': 'z(t) = 0,5 · sin(2t)', 'f': '0.5*sin(2*x)'}],
+          'marken': [{'x': 0.79, 'y': 0.5, 't': 'einatmen', 'pos': 'o', 'punkt': False}, {'x': 2.36, 'y': -0.5, 't': 'ausatmen', 'pos': 'u', 'punkt': False}],
+          'unter': 'Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen.'}
+g_lunge = {'x': 't in s', 'y': 'V in L', 'xmin': 0, 'xmax': 7, 'xstep': 1, 'ymin': 2.25, 'ymax': 3.25, 'ystep': 0.25,
+           'kurven': [{'name': 'V(t) = 2,75 − 0,25 · cos(2t)', 'f': '2.75-0.25*cos(2*x)'}],
+           'marken': [{'x': 0, 'y': 2.5, 't': '2,5 L', 'pos': 'r'}, {'x': 1.57, 'y': 3, 't': '3 L', 'pos': 'o'}],
+           'unter': 'Luft in der Lunge: zwischen 2,5 L und 3 L, bei jedem Atemzug 0,5 L. Die y-Achse beginnt bei 2,25.'}
+
+_s = []
+T('Worum geht es?', """Polynome kannst du schon integrieren. Viele Änderungsraten sind aber keine Polynome:
+
+[[Bild regelkontexte]]
+
+| Situation | Änderungsrate |
+| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |
+| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |
+| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |
+
+Gesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.
+
+**Wie findest du zu solchen Funktionen eine Stammfunktion?**
+
+[[Klick]]
+
+Mit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Der Reihe nach kommen Wurzeln und Brüche, der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren.""")
+
+T('Wurzeln und Brüche', """Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.
+
+[[Grafik 1]]
+
+**Wie integrierst du [[30 | √t]]?**
+
+[[Klick]]
+
+Schreib die Wurzel als Potenz: √t = t[[^½]], also [[1 | √t]] = t[[^−½]]. Jetzt hilft die Potenzregel: Hochzahl um 1 erhöhen, −½ + 1 = ½. Durch die neue Hochzahl ½ dividieren heißt mal 2:
+
+~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C
+~ = 60 · √t + C
+
+Probe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.
+
+> **Potenzregel für alle Hochzahlen außer −1**
+> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
+> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]]. In der Formelsammlung heißt die Hochzahl q.
+
+| Integral | als Potenz | Stammfunktion |
+| ∫ [[1 | x²]] dx | ∫ x⁻² dx | [[x⁻¹ | −1]] = −[[1 | x]] |
+| ∫ √x dx | ∫ x[[^½]] dx | [[2 | 3]] · x[[^3/2]] = [[2 | 3]] · √(x³) |
+
+Für n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.""", [g_baum])
+
+A('Übung 1', ['m7-ir-potenz', 'm7-ir-baum', 'm7-ir-param'])
+
+T('Der Sonderfall 1/x', """Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.
+
+**Probier es aus:** Zieh den Punkt P auf dem Graphen von ln(x) an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Wert von [[1 | x]] (rote Kurve) an derselben Stelle.
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Bei x = 2 ist die Steigung 0,5 = [[1 | 2]], bei x = 4 ist sie 0,25 = [[1 | 4]]. Die Steigung von ln(x) ist überall genau [[1 | x]]: (ln x)′ = [[1 | x]].
+
+> **Stammfunktion von [[1 | x]]**
+> ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)
+> In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.
+
+Typischer Fehler: ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.""", [g_ln])
+
+T('eˣ, sin und cos integrieren', """Aus der Differentialrechnung kennst du (eˣ)′ = eˣ und (sin x)′ = cos x. Rückwärts gelesen: Eine Stammfunktion von eˣ ist eˣ, eine Stammfunktion von cos(x) ist sin(x).
+
+**Und welche Funktion ergibt abgeleitet sin(x)?** Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.
+
+[[Animation stammregeln]]
+
+[[Klick]]
+
+F(x) = −cos(x). Am Anfang ist sin(x) > 0, also muss F steigen: cos(x) fällt dort, −cos(x) steigt. Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓
+
+> **Grundintegrale aus der Formelsammlung**
+> | f(x) | Stammfunktion F(x) |
+> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |
+> | [[1 | x]] | ln(x) für x > 0 |
+> | eˣ | eˣ |
+> | sin(x) | −cos(x) |
+> | cos(x) | sin(x) |
+> x im Bogenmaß. Faktoren bleiben stehen, Summen werden gliedweise integriert.
+
+**Merkhilfe:** Beim Ableiten geht es im Kreis sin → cos → −sin → −cos → sin. Beim Integrieren gehst du den Kreis rückwärts. Beispiel: ∫ (eˣ − 2 · sin x) dx = eˣ + 2 · cos(x) + C""")
+
+A('Übung 2', ['m7-ir-grund', 'm7-ir-2aus5', 'm7-ir-sinpunkt'])
+
+T('Die Regel für f(k · x)', """Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.
+
+[[Grafik 1]]
+
+**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).
+
+[[Klick]]
+
+Erster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:
+[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)
+Das ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:
+
+~ V(t) = −0,25 · cos(2t) + C
+
+Probe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓
+
+> **Regel für f(k · x)**
+> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C
+> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.
+> Beispiele:
+> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C
+> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C
+
+[[Grafik 2]]
+
+Am Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.""", [g_atem, g_lunge])
+
+A('Übung 3', ['m7-ir-kx', 'm7-ir-kx-param', 'm7-ir-laufen'])
+
+T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Integrationsregel. Ein häufiger Fehler: ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]], denn das ergibt abgeleitet x³ und nicht x².
+
+**Wie integrierst du ∫ (x + 1)² dx?**
+
+[[Klick]]
+
+Zuerst so umformen, dass eine Summe von Potenzen dasteht, dann gliedweise integrieren:
+
+| Integral | umformen | integriert |
+| ∫ (x + 1)² dx | x² + 2x + 1 | [[x³ | 3]] + x² + x + C |
+| ∫ x · (x − 3) dx | x² − 3x | [[x³ | 3]] − [[3x² | 2]] + C |
+| ∫ [[x³ + 2x | x]] dx | x² + 2 | [[x³ | 3]] + 2x + C |
+| ∫ [[6 | √x]] dx | 6 · x[[^−½]] | 12 · √x + C |
+
+Probe jeweils durch Ableiten. Kontrollieren kannst du wie gewohnt mit Technologie.
+
+**Kann man jede Funktion so integrieren?**
+
+[[Klick]]
+
+Nein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. GeoGebra antwortet mit einer Sonderfunktion. Wie man solche Integrale trotzdem berechnet, lernst du am Ende des Kapitels im Lernpfad „Numerisches Integrieren“.""")
+
+A('Übung 4', ['m7-ir-umformen', 'm7-ir-fehler'])
+
+T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
+| xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |
+| [[1 | x²]], √x, ³√x | zuerst als Potenz: x⁻², x[[^½]], x[[^1/3]] |
+| [[1 | x]] | ln(x) für x > 0 |
+| eˣ | eˣ |
+| sin(x) | −cos(x) |
+| cos(x) | sin(x) |
+| f(k · x) | [[1 | k]] · F(k · x) |
+| Produkte, Quotienten | zuerst umformen |
+
+**Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf.""")
+
+A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-luecke', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
+
+PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 1,
+              'neu': 'Fassung 1: Potenzregel für negative und gebrochene Hochzahlen (Baum), Sonderfall 1/x mit Tangenten-Werkzeug, eˣ, sin und cos (Animation), Regel für f(k · x) am Atmen, Umformen vor dem Integrieren, Selbsttest mit abkühlendem Kaffee.',
+              'titel': 'Integrationsregeln',
+              'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
