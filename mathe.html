@@ -189,7 +189,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
 .paper .isek-ctl,.paper .isek-out{display:none}
-.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}
+.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
@@ -496,8 +496,11 @@ const tbShow=(c,I)=>{const T=tbTerm(c);return T?prettyT(tplRaw(T.e,I?.vals||{},{
 const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
-function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=(i===0&&R.length>1)||j===0;const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
-const tbLabel=(t,i,j)=>{const a=t.tab[i]?.[0],b=t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+/* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
+const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
+const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>r.map(c=>/^\?/.test(String(c))?f(c):tplRaw(String(c),I.vals,{})).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim());
+const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -1228,11 +1231,82 @@ const BANK=[
 {id:'m6-b-erwartung',m:6,th:'Binomialverteilung',stufe:'basis',gk:'WS 3.2',ti:'Erwartungswert',text:'Bei einer Maschine ist jedes Stück mit {pp} % Wahrscheinlichkeit fehlerhaft. Es werden {n} Stück geprüft. Wie viele fehlerhafte Stücke erwartet man?',vars:{n:{w:[20,50,100]},pp:{w:[10,20,30]}},f:'n*pp/100',u:'',hint:'E(X) = n · p',lsg:'E(X) = {n} · {=pp/100} = {=ERG}',err:[['n*pp','p = {pp} % = {=pp/100}.']]},
 {id:'m6-b-sigma',m:6,th:'Binomialverteilung',stufe:'training',gk:'WS 3.2',ti:'Standardabweichung',text:'X ist binomialverteilt mit n = {n} und p = {p}. Berechne die Standardabweichung σ.',vars:{n:{w:[100,400]},p:{w:[0.1,0.2,0.5]}},f:'sqrt(n*p*(1-p))',u:'',hint:'σ = √(n · p · (1 − p))',lsg:'σ = √({n} · {p} · {=1-p}) = √{=n*p*(1-p)} = {=ERG}',err:[['n*p*(1-p)','Das ist die Varianz. Die Wurzel fehlt noch.'],['sqrt(n*p)','Der Faktor (1 − p) fehlt.']]},
 {id:'m6-b-mindestens',m:6,th:'Binomialverteilung',stufe:'training',gk:'WS 3.2',ti:'Mindestens ein Erfolg',text:'Ein Glücksrad zeigt mit Wahrscheinlichkeit {p} „Gewinn“. Es wird {n}-mal gedreht. Berechne die Wahrscheinlichkeit für mindestens einen Gewinn auf drei Nachkommastellen.',vars:{n:{w:[3,4,5]},p:{w:[0.1,0.2]}},f:'1-(1-p)^n',u:'',hint:'Gegenereignis: kein einziger Gewinn.',lsg:'P(X ≥ 1) = 1 − P(X = 0) = 1 − {=1-p}^{n} ≈ {=ERG}',err:[['(1-p)^n','Das ist P(X = 0). Gesucht ist das Gegenereignis.'],['n*p','Wahrscheinlichkeiten für „mindestens einmal“ darf man nicht einfach addieren.']]},
-{id:'m6-b-hoechstens',m:6,th:'Binomialverteilung',stufe:'matura',gk:'WS 3.2',ti:'Höchstens zwei',text:'In einer großen Lieferung sind {pp} % der Äpfel beschädigt. Es werden 10 Äpfel zufällig entnommen. Berechne die Wahrscheinlichkeit, dass höchstens 2 davon beschädigt sind, auf drei Nachkommastellen (Technologie erlaubt).',vars:{pp:{w:[10,20,30]}},f:'binF(10,pp/100,2)',u:'',hint:'P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2)',lsg:'X ~ B(10; {=pp/100}). P(X ≤ 2) ≈ {=ERG}',err:[['binP(10,pp/100,2)','Das ist nur P(X = 2). „Höchstens 2“ heißt 0, 1 oder 2.'],['1-binF(10,pp/100,2)','Das ist P(X ≥ 3), das Gegenereignis.']]},
-{id:'m6-b-term',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Term deuten',text:'Bei einem Gewinnspiel gewinnt jedes Los mit Wahrscheinlichkeit 0,2. Jemand kauft 10 Lose. Was gibt der Term [[10 über 3]] · 0,2³ · 0,8⁷ an?',opts:['die Wahrscheinlichkeit, dass genau 3 der 10 Lose gewinnen','die Wahrscheinlichkeit, dass höchstens 3 Lose gewinnen','die Wahrscheinlichkeit, dass die ersten 3 Lose gewinnen und die anderen nicht','die erwartete Anzahl der Gewinnlose','die Wahrscheinlichkeit, dass mindestens 3 Lose gewinnen'],fb:['','Für „höchstens 3“ müsste man P(X = 0) bis P(X = 3) addieren.','Dafür bräuchte man keinen Binomialkoeffizienten: 0,2³ · 0,8⁷.','Der Erwartungswert ist 10 · 0,2 = 2.','Für „mindestens 3“ müsste man P(X = 3) bis P(X = 10) addieren.'],hint:'[[10 über 3]] zählt, an welchen Stellen die 3 Gewinne liegen können.',lsg:'Der Term ist P(X = 3) für X ~ B(10; 0,2).'},
+{id:'m6-b-hoechstens',m:6,th:'Binomialverteilung',stufe:'matura',gk:'WS 3.2',ti:'Höchstens zwei',text:'In einer großen Lieferung sind {pp} % der Äpfel beschädigt. Es werden 10 Äpfel zufällig entnommen. Berechne die Wahrscheinlichkeit, dass höchstens 2 davon beschädigt sind, auf drei Nachkommastellen (Technologie erlaubt).',vars:{pp:{w:[10,20,30]}},f:'binF(10,pp/100,2)',u:'',hint:'P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2)',lsg:'X ~ Bin(n = 10, p = {=pp/100}). P(X ≤ 2) ≈ {=ERG}',err:[['binP(10,pp/100,2)','Das ist nur P(X = 2). „Höchstens 2“ heißt 0, 1 oder 2.'],['1-binF(10,pp/100,2)','Das ist P(X ≥ 3), das Gegenereignis.']]},
+{id:'m6-b-term',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Term deuten',text:'Bei einem Gewinnspiel gewinnt jedes Los mit Wahrscheinlichkeit 0,2. Jemand kauft 10 Lose. Was gibt der Term [[10 über 3]] · 0,2³ · 0,8⁷ an?',opts:['die Wahrscheinlichkeit, dass genau 3 der 10 Lose gewinnen','die Wahrscheinlichkeit, dass höchstens 3 Lose gewinnen','die Wahrscheinlichkeit, dass die ersten 3 Lose gewinnen und die anderen nicht','die erwartete Anzahl der Gewinnlose','die Wahrscheinlichkeit, dass mindestens 3 Lose gewinnen'],fb:['','Für „höchstens 3“ müsste man P(X = 0) bis P(X = 3) addieren.','Dafür bräuchte man keinen Binomialkoeffizienten: 0,2³ · 0,8⁷.','Der Erwartungswert ist 10 · 0,2 = 2.','Für „mindestens 3“ müsste man P(X = 3) bis P(X = 10) addieren.'],hint:'[[10 über 3]] zählt, an welchen Stellen die 3 Gewinne liegen können.',lsg:'Der Term ist P(X = 3) für X ~ Bin(n = 10, p = 0,2).'},
 {id:'m6-b-modell',typ:'mc',n:2,m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.3',ti:'Binomialverteilung als Modell',text:'In welchen zwei Situationen kann X als binomialverteilt angenommen werden?',opts:['X = Anzahl der Sechsen bei 20 Würfen eines fairen Würfels','X = Anzahl der defekten Stücke unter 50 zufällig entnommenen Stücken aus einer sehr großen Produktion mit 3 % Ausschuss','X = Anzahl der Asse unter 5 Karten, die ohne Zurücklegen aus einem Kartenspiel mit 52 Karten gezogen werden','X = Augensumme bei zwei Würfen eines Würfels','X = Anzahl der Würfe, bis zum ersten Mal eine Sechs fällt'],fb:['','','Ohne Zurücklegen ändert sich die Wahrscheinlichkeit nach jedem Zug, und die Stichprobe ist im Vergleich groß.','Hier wird nicht gezählt, wie oft ein Ereignis eintritt.','Die Anzahl der Versuche n steht nicht fest.'],hint:'Binomial: feste Anzahl n, unabhängige Versuche, zwei Ausgänge, gleiches p.',lsg:'Würfeln (n = 20, p = [[1 | 6]]) und die Stichprobe aus einer sehr großen Produktion (n = 50, p ≈ 0,03) passen. Die anderen verletzen eine Bedingung.'},
 {id:'m6-b-stab',typ:'mc',m:6,th:'Binomialverteilung',stufe:'training',gk:'WS 3.2',ti:'Welche Verteilung?',text:'Das Stabdiagramm zeigt eine Binomialverteilung. Welche Parameter passen?',graph:{x:'k',y:'P(X = k)',xmin:-0.5,xmax:5,ymax:0.4,xstep:1,ystep:0.1,kurven:[{stab:true,p:[[0,0.0625],[1,0.25],[2,0.375],[3,0.25],[4,0.0625]]}]},opts:['n = 4, p = 0,5','n = 4, p = 0,25','n = 5, p = 0,5','n = 4, p = 0,8'],fb:['','Bei p = 0,25 läge der höchste Stab bei k = 1.','Bei n = 5 gäbe es Stäbe von 0 bis 5.','Bei p = 0,8 wäre die Verteilung nach rechts verschoben.'],hint:'Wie viele Stäbe gibt es, und ist das Diagramm symmetrisch?',lsg:'Werte von 0 bis 4, also n = 4. Symmetrisch um 2, also E(X) = n · p = 2 und p = 0,5.'},
 {id:'m6-b-begriffe',typ:'luecke',m:6,th:'Binomialverteilung',stufe:'basis',gk:'WS 3.2',ti:'Was bedeuten n, p und k?',text:'In P(X = k) = [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ ist n die Anzahl der {{Versuche|Erfolge}}, p die Wahrscheinlichkeit für {{einen Erfolg bei einem Versuch|alle Erfolge zusammen}} und k die Anzahl der {{Erfolge|Versuche}}.',hint:'',lsg:'n: Anzahl der Versuche. p: Erfolgswahrscheinlichkeit pro Versuch. k: Anzahl der Erfolge.'},
+/* --- M6 Lernpfad Binomialverteilung (Johannes 25.12., 20:23: Basketball, p = 0,6, n = 10; 20:40: wesentliche Zwischenschritte abfragen) --- */
+{id:'m6-bv-einsetzen',typ:'tabelle',m:6,th:'Binomialverteilung',stufe:'training',gk:'WS 3.2',ti:'Glücksrad: n und p erkennen',text:'Ein Glücksrad hat 5 gleich große Felder, 2 davon sind Gewinnfelder. Es wird 8-mal gedreht. X ist die Anzahl der Gewinne. Gib die Verteilung von X an und berechne damit die Wahrscheinlichkeit für genau 3 Gewinne.',
+ formel:true,tab:[['X ~ Bin(n =','?8',', p =','?0,4',')'],['P(X = 3) ≈','?0,279']],gen:[0,0.001,0.002],
+ fol:{2:'nCr(c0,3)*c1^3*(1-c1)^(c0-3)'},
+ fb:['n ist die Anzahl der Drehungen.','p ist die Wahrscheinlichkeit für einen Gewinn bei einer Drehung: [[2 | 5]].','Bernoulli-Formel mit k = 3: P(X = 3) = [[8 über 3]] · p³ · (1 − p)⁵'],
+ fe:{0:[['5','5 ist die Anzahl der Felder. n ist die Anzahl der Drehungen.']],1:[['2','p ist eine Wahrscheinlichkeit: 2 von 5 Feldern, also [[2 | 5]] = 0,4.'],['0.6','0,6 ist die Wahrscheinlichkeit für keinen Gewinn. Der Erfolg ist hier ein Gewinn.']],2:[['0.4^3*0.6^5','Das ist nur ein einzelner Pfad. Der Binomialkoeffizient [[8 über 3]] = 56 fehlt.'],['56*0.4^5*0.6^3','Die Hochzahlen sind vertauscht: 3 Gewinne mit 0,4, 5 Drehungen ohne Gewinn mit 0,6.']]},
+ hint:'Erfolg = Gewinn. n = Anzahl der Drehungen, p = Gewinnwahrscheinlichkeit pro Drehung.',
+ lsg:'X ~ Bin(n = 8, p = [[2 | 5]]), also p = 0,4. Gesucht sind k = 3 Gewinne.\nP(X = 3) = [[8 über 3]] · 0,4³ · 0,6⁵ = 56 · 0,064 · 0,07776 ≈ 0,279'},
+{id:'m6-bv-param',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Genau ein Misserfolg',text:'Ein Versuch mit der Erfolgswahrscheinlichkeit p wird n-mal unabhängig wiederholt. X ist die Anzahl der Erfolge. Welcher Term gibt P(X = n − 1) an, also die Wahrscheinlichkeit für genau einen Misserfolg?',
+ opts:['n · p[[^n − 1]] · (1 − p)','p[[^n − 1]] · (1 − p)','n · p · (1 − p)[[^n − 1]]','(n − 1) · p[[^n − 1]] · (1 − p)','1 − p[[^n]]'],
+ fb:['','Das ist nur ein einzelner Pfad. Der Misserfolg kann bei jedem der n Versuche passieren.','Das ist P(X = 1), also genau ein Erfolg.','Der eine Misserfolg kann an n Stellen liegen, nicht an n − 1: [[n über n − 1]] = n.','Das ist die Wahrscheinlichkeit für mindestens einen Misserfolg.'],
+ hint:'Bernoulli-Formel mit k = n − 1. Es gilt [[n über n − 1]] = n.',
+ lsg:'P(X = n − 1) = [[n über n − 1]] · p[[^n − 1]] · (1 − p)[[^1]] = n · p[[^n − 1]] · (1 − p)\nDer eine Misserfolg kann bei jedem der n Versuche passieren. Jeder dieser n Pfade hat die Wahrscheinlichkeit p[[^n − 1]] · (1 − p).'},
+{id:'m6-bv-worte',typ:'zuord',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Höchstens oder weniger als',text:'Ben wirft 10 Freiwürfe, X ist die Anzahl der Treffer. Ordne den beiden Ereignissen jeweils die passende Wahrscheinlichkeit aus A bis D zu.',
+ paare:[['Ben trifft höchstens 7-mal.','1 − P(X ≥ 8)'],['Ben trifft weniger als 7-mal.','1 − P(X ≥ 7)']],extra:['1 − P(X ≤ 7)','P(X ≤ 7) − P(X ≤ 6)'],
+ hint:'„Höchstens 7“ heißt 0 bis 7, „weniger als 7“ heißt 0 bis 6. Was ist jeweils das Gegenereignis?',
+ lsg:'Höchstens 7: X ≤ 7, das Gegenereignis ist X ≥ 8, also 1 − P(X ≥ 8).\nWeniger als 7: X ≤ 6, das Gegenereignis ist X ≥ 7, also 1 − P(X ≥ 7).\n1 − P(X ≤ 7) = P(X ≥ 8) heißt „mehr als 7“, P(X ≤ 7) − P(X ≤ 6) = P(X = 7) heißt „genau 7“.'},
+{id:'m6-bv-marie',typ:'tabelle',m:6,th:'Binomialverteilung',stufe:'matura',gk:'WS 3.2',ti:'Vorname Marie',text:'Im Jahr 2022 hatten 1,6 % aller in Österreich geborenen Mädchen den Vornamen Marie. Eine Zufallsstichprobe von 10 in diesem Jahr geborenen Mädchen wird untersucht. X ist die Anzahl der Mädchen mit dem Vornamen Marie und modellhaft binomialverteilt. Berechne die Wahrscheinlichkeit, dass mindestens 1 Mädchen der Stichprobe Marie heißt.',
+ tab:[['P(X ≥ 1) ≈','?0,149']],gen:[0.002],
+ fb:['„Mindestens 1“ ist das Gegenereignis von „keine“. Jedes der 10 Mädchen heißt mit der Wahrscheinlichkeit 1 − 0,016 = 0,984 nicht Marie.'],
+ fe:{0:[['0.984^10','Das ist P(X = 0), also: Keines der Mädchen heißt Marie. Gesucht ist das Gegenereignis: 1 − 0,984¹⁰.'],['0.16','10 · 0,016 = 0,16 ist falsch: Für „mindestens 1“ darf man die Wahrscheinlichkeiten nicht einfach addieren.'],['1-0.016^10','Das Gegenereignis von „mindestens eine heißt Marie“ ist „keine heißt Marie“: 0,984¹⁰, nicht 0,016¹⁰.'],['0.016','Das gilt für ein einzelnes Mädchen. Es sind 10 Mädchen.']]},
+ hint:'n = 10, p = 0,016. Gegenereignis: Kein Mädchen heißt Marie.',
+ lsg:'P(X = 0) = 0,984¹⁰ ≈ 0,851\nP(X ≥ 1) = 1 − P(X = 0) = 1 − 0,984¹⁰ ≈ 0,149\nDie Wahrscheinlichkeit beträgt rund 15 %.',
+ quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m6-bv-wieoft',typ:'tabelle',m:6,th:'Binomialverteilung',stufe:'matura',gk:'WS 3.2',ti:'Wie oft drehen?',text:'Ein Glücksrad zeigt bei jeder Drehung mit der Wahrscheinlichkeit 0,2 „Gewinn“. Wie oft muss man mindestens drehen, damit man mit einer Wahrscheinlichkeit von mindestens 95 % wenigstens einmal gewinnt? Löse Schritt für Schritt.',
+ tab:[['Aus 1 − 0,8ⁿ ≥ 0,95 folgt: 0,8ⁿ ≤','?0,05'],['n ≥ (auf zwei Nachkommastellen)','?13,43'],['Man muss mindestens so oft drehen:','?14']],gen:[0.0001,0.02,0],
+ fol:{1:'ln(c0)/ln(0.8)',2:'ceil(c1)'},
+ fb:['Gegenereignis: keine Gewinne, also 0,8ⁿ. Bring 1 − 0,8ⁿ ≥ 0,95 auf die Form 0,8ⁿ ≤ …','Logarithmieren und durch ln 0,8 dividieren. ln 0,8 ist negativ, das Zeichen dreht sich um.','Die Anzahl der Drehungen ist ganzzahlig: aufrunden.'],
+ fe:{0:[['0.95','Das ist die Wahrscheinlichkeit für mindestens einen Gewinn. Für das Gegenereignis gilt 0,8ⁿ ≤ 1 − 0,95.']],1:[['ln(0.95)/ln(0.8)','Du hast mit 0,95 statt mit 0,05 gerechnet. Es gilt 0,8ⁿ ≤ 0,05.'],['ln(0.05)/ln(0.2)','Die Basis ist 0,8, die Wahrscheinlichkeit für keinen Gewinn bei einer Drehung.']],2:[['13','Abrunden reicht nicht: Bei 13 Drehungen ist P = 1 − 0,8¹³ ≈ 0,945, also weniger als 0,95. Immer aufrunden.']]},
+ hint:'P(mindestens ein Gewinn) = 1 − 0,8ⁿ. Löse 1 − 0,8ⁿ ≥ 0,95 nach n.',
+ lsg:'1 − 0,8ⁿ ≥ 0,95, also 0,8ⁿ ≤ 0,05\nn · ln 0,8 ≤ ln 0,05, durch ln 0,8 < 0 dividieren: n ≥ [[ln 0,05 | ln 0,8]] ≈ 13,43\nAufrunden: mindestens 14 Drehungen.\nKontrolle: 1 − 0,8¹³ ≈ 0,945 (zu wenig), 1 − 0,8¹⁴ ≈ 0,956.'},
+{id:'m6-bv-wieoft-param',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Ungleichung für „wie oft“',text:'Ein Versuch hat die Erfolgswahrscheinlichkeit p und wird n-mal unabhängig wiederholt. Gesucht ist die kleinste Anzahl n, für die mit einer Wahrscheinlichkeit von mindestens 90 % wenigstens ein Erfolg eintritt. Welche Ungleichung muss man dafür lösen?',
+ opts:['1 − (1 − p)[[^n]] ≥ 0,9','(1 − p)[[^n]] ≥ 0,9','1 − p[[^n]] ≥ 0,9','n · p ≥ 0,9','1 − (1 − p)[[^n]] ≤ 0,9'],
+ fb:['','(1 − p)[[^n]] ist die Wahrscheinlichkeit für keinen einzigen Erfolg. Die soll klein sein, nicht groß.','p[[^n]] ist die Wahrscheinlichkeit, dass alle n Versuche Erfolge sind. Das Gegenereignis von „wenigstens ein Erfolg“ ist „kein Erfolg“.','n · p ist der Erwartungswert, keine Wahrscheinlichkeit.','Die Wahrscheinlichkeit soll mindestens 0,9 sein, also ≥.'],
+ hint:'Gegenereignis von „wenigstens ein Erfolg“ ist „kein Erfolg“ mit der Wahrscheinlichkeit (1 − p)[[^n]].',
+ lsg:'P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]\nDas soll mindestens 0,9 sein: 1 − (1 − p)[[^n]] ≥ 0,9'},
+{id:'m6-bv-training',typ:'tabelle',m:6,th:'Binomialverteilung',stufe:'training',gk:'WS 3.2',ti:'Ben nach dem Training',text:'Nach dem Training trifft Ben einen Freiwurf mit der Wahrscheinlichkeit 0,8. Er wirft eine Serie von 20 Freiwürfen, X ist die Anzahl der Treffer. Berechne Erwartungswert, Varianz und Standardabweichung von X.',
+ tab:[['E(X) =','?16'],['V(X) =','?3,2'],['σ ≈','?1,79']],gen:[0,0.01,0.01],
+ fol:{2:'sqrt(c1)'},
+ fb:['E(X) = n · p','V(X) = n · p · (1 − p)','σ = √V(X)'],
+ fe:{0:[['0.8','0,8 ist die Trefferwahrscheinlichkeit eines Wurfs. Gesucht ist die mittlere Anzahl der Treffer bei 20 Würfen.']],1:[['12.8','Der letzte Faktor ist 1 − p = 0,2, nicht p = 0,8.'],['16','Das ist der Erwartungswert. Für die Varianz kommt noch der Faktor 1 − p = 0,2 dazu.']],2:[['3.2','Das ist die Varianz. σ ist die Wurzel daraus.'],['4','√16 = 4 ist die Wurzel aus E(X). σ ist die Wurzel aus V(X).']]},
+ hint:'n = 20, p = 0,8, 1 − p = 0,2',
+ lsg:'E(X) = 20 · 0,8 = 16\nV(X) = 20 · 0,8 · 0,2 = 3,2\nσ = √3,2 ≈ 1,79\nBen trifft im Mittel 16-mal, die Trefferzahlen streuen typischerweise um knapp 2 darum.'},
+{id:'m6-bv-tennis',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.3',ti:'Tennis in der Gruppe',text:'In einer Gruppe von 20 Personen spielen genau 2 Personen regelmäßig Tennis. Aus der Gruppe werden 4 verschiedene Personen nach dem Zufallsprinzip ausgewählt. Jemand berechnet P(„keine der 4 Personen spielt Tennis“) = ([[18 | 20]])[[^4]]. Welche Aussage ist richtig?',
+ opts:['Die Berechnung ist falsch, weil ohne Zurücklegen ausgewählt wird. Richtig ist [[18 | 20]] · [[17 | 19]] · [[16 | 18]] · [[15 | 17]].','Die Berechnung ist richtig, weil jede Person mit der Wahrscheinlichkeit [[18 | 20]] nicht Tennis spielt.','Die Berechnung ist falsch. Richtig ist 1 − ([[2 | 20]])[[^4]].','Die Berechnung ist falsch. Richtig ist ([[2 | 20]])[[^4]].','Die Berechnung ist richtig, weil 4 Personen im Vergleich zu 20 Personen wenige sind.'],
+ fb:['','Nach jeder Auswahl ändern sich die Anteile: Spielt die erste Person nicht Tennis, bleiben 17 von 19.','1 − ([[2 | 20]])[[^4]] ist die Gegenwahrscheinlichkeit zu „alle 4 spielen Tennis“ und rechnet außerdem mit Zurücklegen.','Das wäre, mit Zurücklegen gerechnet, die Wahrscheinlichkeit, dass alle 4 Tennis spielen.','4 von 20 ist ein großer Anteil. Modellhaft binomial rechnet man nur bei sehr großen Mengen.'],
+ hint:'Kann dieselbe Person zweimal ausgewählt werden? Bleibt der Anteil der Personen ohne Tennis bei jeder Auswahl gleich?',
+ lsg:'Ausgewählt wird ohne Zurücklegen: Niemand kommt zweimal dran.\nNach jeder Person ohne Tennis bleiben weniger Personen ohne Tennis übrig: [[18 | 20]], [[17 | 19]], [[16 | 18]], [[15 | 17]].\nP = [[18 | 20]] · [[17 | 19]] · [[16 | 18]] · [[15 | 17]] = [[12 | 19]] ≈ 0,632, nicht 0,9⁴ ≈ 0,656.',
+ quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m6-bv-st-2aus5',typ:'mc',n:2,m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Aussagen über Bin(n = 8, p = 0,25)',text:'Es gilt X ~ Bin(n = 8, p = 0,25). Welche zwei Aussagen sind richtig?',
+ opts:['E(X) = 2','P(X = 8) = 0,25[[^8]]','P(X ≥ 1) = 1 − 0,25[[^8]]','P(X = 1) = 0,25 · 0,75[[^7]]','σ(X) = 8 · 0,25 · 0,75'],
+ fb:['','','Das Gegenereignis von X ≥ 1 ist X = 0 mit P(X = 0) = 0,75[[^8]]. Also gilt P(X ≥ 1) = 1 − 0,75[[^8]].','Der eine Erfolg kann bei jedem der 8 Versuche passieren: P(X = 1) = 8 · 0,25 · 0,75[[^7]].','Das ist die Varianz V(X) = 1,5. Die Standardabweichung ist σ = √1,5 ≈ 1,22.'],
+ hint:'Bernoulli-Formel, E(X) = n · p, σ = √(n · p · (1 − p))',
+ lsg:'E(X) = 8 · 0,25 = 2 (richtig)\nP(X = 8) = [[8 über 8]] · 0,25[[^8]] · 0,75[[^0]] = 0,25[[^8]] (richtig)\nFalsch sind die anderen: P(X ≥ 1) = 1 − 0,75[[^8]], P(X = 1) = 8 · 0,25 · 0,75[[^7]], σ = √1,5 ≈ 1,22.'},
+{id:'m6-bv-st-luecke',typ:'luecke',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Größere Erfolgswahrscheinlichkeit',text:'X ist binomialverteilt mit n = 20. Ergänze die Lücken so, dass eine richtige Aussage entsteht: Wird p von 0,5 auf 0,8 erhöht, dann wird der Erwartungswert von X {{größer|kleiner|nicht verändert}} und die Standardabweichung von X {{kleiner|größer|nicht verändert}}.',
+ hint:'Berechne E(X) = n · p und σ = √(n · p · (1 − p)) für beide Werte von p.',
+ lsg:'p = 0,5: E(X) = 10, σ = √(20 · 0,5 · 0,5) = √5 ≈ 2,24\np = 0,8: E(X) = 16, σ = √(20 · 0,8 · 0,2) = √3,2 ≈ 1,79\nDer Erwartungswert wird größer, die Standardabweichung kleiner. Bei p = 0,5 streut die Anzahl der Erfolge am stärksten.'},
+{id:'m6-bv-st-kugeln',typ:'mc',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ1',gk:'WS 3.2',ti:'Kugeln ziehen',text:'In einem Säckchen sind 1 rote, 4 gelbe und 5 weiße Kugeln. Es werden 3 Kugeln nach dem Zufallsprinzip mit Zurücklegen gezogen. Was gibt der Term [[3 über 2]] · ([[4 | 10]])[[^2]] · (1 − [[4 | 10]])[[^1]] = 0,288 im Sachzusammenhang an?',
+ opts:['die Wahrscheinlichkeit, dass genau 2 gelbe Kugeln gezogen werden','die Wahrscheinlichkeit, dass mindestens 2 gelbe Kugeln gezogen werden','die Wahrscheinlichkeit, dass die ersten beiden Kugeln gelb sind und die dritte nicht','die Wahrscheinlichkeit, dass genau 2 weiße Kugeln gezogen werden','die Wahrscheinlichkeit, dass genau 1 gelbe Kugel gezogen wird'],
+ fb:['','Für „mindestens 2“ käme noch die Wahrscheinlichkeit für 3 gelbe Kugeln dazu, 0,4³.','Dafür bräuchte man den Faktor [[3 über 2]] nicht: 0,4² · 0,6 = 0,096.','Weiß hat die Wahrscheinlichkeit [[5 | 10]], nicht [[4 | 10]].','Die Hochzahl 2 gehört zu [[4 | 10]], also zu 2 gelben Kugeln.'],
+ hint:'Welche Farbe hat die Wahrscheinlichkeit [[4 | 10]]? Was zählt der Binomialkoeffizient?',
+ lsg:'Mit Zurücklegen ist X = Anzahl der gelben Kugeln binomialverteilt mit n = 3 und p = [[4 | 10]] = 0,4.\nDer Term ist P(X = 2) = [[3 über 2]] · 0,4² · 0,6 = 0,288.\nDie Wahrscheinlichkeit, dass genau 2 gelbe Kugeln gezogen werden, beträgt 28,8 %.',
+ quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m6-bv-st-wuerfel',typ:'teile',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ2',gk:'WS 3.2, WS 3.3',ti:'Brettspiel (Kontext)',
+ text:'Bei einem Brettspiel wird mit einem fairen 6-seitigen Würfel gespielt. Gib Wahrscheinlichkeiten als Dezimalzahl auf drei Nachkommastellen oder als Bruch ein.',teile:[
+ {text:'Man darf mit dem Spiel beginnen, wenn man in höchstens 3 Versuchen einen Sechser wirft. Berechne die Wahrscheinlichkeit dafür.',f:'1-(5/6)^3',u:'',pkt:1,lsg:'Gegenereignis: 3 Versuche ohne Sechser, nach dem Produktsatz ([[5 | 6]])³.\nP = 1 − ([[5 | 6]])³ = 1 − [[125 | 216]] = [[91 | 216]] ≈ 0,421',err:[['(5/6)^3','Das ist die Wahrscheinlichkeit für keinen Sechser in 3 Versuchen. Gesucht ist das Gegenereignis.'],['3/6','Die Wahrscheinlichkeiten der Versuche darf man nicht einfach addieren. Rechne mit dem Gegenereignis.'],['(1/6)^3','Das wäre dreimal hintereinander ein Sechser.']]},
+ {typ:'mc',text:'Der Würfel wird 10-mal geworfen. X ist die Anzahl der geworfenen Sechser. Warum ist X binomialverteilt?',opts:['Es gibt 10 voneinander unabhängige Würfe, und bei jedem ist die Wahrscheinlichkeit für einen Sechser [[1 | 6]].','Weil jede Augenzahl gleich wahrscheinlich ist.','Weil X die Werte 0 bis 10 annehmen kann.','Weil der Würfel genau 6 Seiten hat.'],fb:['','Gleich wahrscheinliche Augenzahlen allein reichen nicht. Entscheidend sind feste Anzahl, Unabhängigkeit und gleiches p.','Auch Zufallsvariablen, die nicht binomialverteilt sind, können diese Werte haben.','Die Anzahl der Seiten bestimmt nur p = [[1 | 6]].'],pkt:1,lsg:'n = 10 feste, voneinander unabhängige Würfe, zwei Ausgänge (Sechser oder kein Sechser) und bei jedem Wurf p = [[1 | 6]].'},
+ {text:'Berechne die Wahrscheinlichkeit, dass bei 10 Würfen mindestens 2 Sechser geworfen werden.',f:'1-(5/6)^10-10*(1/6)*(5/6)^9',u:'',pkt:1,lsg:'P(X ≥ 2) = 1 − P(X = 0) − P(X = 1)\nP(X = 0) = ([[5 | 6]])[[^10]] ≈ 0,1615\nP(X = 1) = 10 · [[1 | 6]] · ([[5 | 6]])[[^9]] ≈ 0,3230\nP(X ≥ 2) ≈ 1 − 0,1615 − 0,3230 ≈ 0,515',err:[['1-(5/6)^10','Das ist P(X ≥ 1). Für „mindestens 2“ muss auch P(X = 1) abgezogen werden.'],['1-(5/6)^10-(1/6)*(5/6)^9','Bei P(X = 1) fehlt der Faktor [[10 über 1]] = 10: Der Sechser kann bei jedem der 10 Würfe fallen.'],['45*(1/6)^2*(5/6)^8','Das ist nur P(X = 2). „Mindestens 2“ heißt 2, 3, …, 10.']]},
+ {text:'Bei 60 Würfen erwartet man 60 · [[1 | 6]] = 10 Sechser. Berechne die Standardabweichung der Anzahl der Sechser bei 60 Würfen.',f:'sqrt(60*(1/6)*(5/6))',u:'',pkt:1,lsg:'σ = √(n · p · (1 − p)) = √(60 · [[1 | 6]] · [[5 | 6]]) = √([[25 | 3]]) ≈ 2,89',err:[['60*(1/6)*(5/6)','Das ist die Varianz. σ ist die Wurzel daraus.'],['sqrt(10)','Der Faktor 1 − p = [[5 | 6]] fehlt.']]}],
+ hint:'Mindestens: mit dem Gegenereignis rechnen. Genau k Sechser: Bernoulli-Formel mit p = [[1 | 6]].',
+ quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2025/26 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 /* --- Typ 2 zum Üben --- */
 {id:'m6-t2-rad',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.3, AN 3.3',ti:'Fahrradtour (Typ 2)',text:'Bei einer Radtour wird der zurückgelegte Weg durch s(t) = −t³ + 6t² beschrieben (t in Stunden, s in Kilometern, 0 ≤ t ≤ 4).',graph:{x:'t in h',y:'s in km',xmax:4,ymax:35,xstep:0.5,ystep:5,kurven:[{f:'-x^3+6*x^2'}]},teile:[
  {text:'Berechne den Weg, der nach 2 Stunden zurückgelegt ist (in km).',f:'16',u:'',pkt:1,lsg:'s(2) = −8 + 24 = {=ERG} km'},
@@ -1245,7 +1319,7 @@ const BANK=[
  {text:'Berechne den Erwartungswert von X.',f:'2.5',u:'',pkt:1,lsg:'E(X) = 10 · 0,25 = {=ERG}'},
  {text:'Berechne die Wahrscheinlichkeit, dass keine Antwort richtig ist (auf drei Nachkommastellen).',f:'0.75^10',u:'',pkt:1,lsg:'P(X = 0) = 0,75¹⁰ ≈ {=ERG}',err:[['0.25^10','Das ist die Wahrscheinlichkeit, dass alle richtig sind.']]},
  {text:'Zum Bestehen braucht man mindestens 5 richtige Antworten. Berechne die Wahrscheinlichkeit, durch Raten zu bestehen (auf drei Nachkommastellen).',f:'1-binF(10,0.25,4)',u:'',pkt:1,lsg:'P(X ≥ 5) = 1 − P(X ≤ 4) ≈ {=ERG}',err:[['binP(10,0.25,5)','Das ist nur P(X = 5). Mindestens 5 heißt 5, 6, …, 10.'],['1-binF(10,0.25,5)','Das ist P(X ≥ 6). Das Gegenereignis von „mindestens 5“ ist „höchstens 4“.']]}
-],hint:'X ~ B(10; 0,25)',lsg:''},
+],hint:'X ~ Bin(n = 10, p = 0,25)',lsg:''},
 /* --- Schularbeit (nur Testpool) --- */
 {id:'t6-fstrich',typ:'mc',n:2,nurTest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 3.3',ti:'Graph der Ableitung (SA)',text:'Abgebildet ist der Graph der Ableitungsfunktion f′ einer Funktion f. Kreuzen Sie die beiden zutreffenden Aussagen an.',graph:{x:'x',y:'f′(x)',xmin:-2,xmax:5,ymin:-3,ymax:4,xstep:1,ystep:1,kurven:[{name:'f′',f:'2-x',at:20}]},opts:['f hat an der Stelle x = 2 einen Hochpunkt.','f ist für x < 2 streng monoton steigend.','f hat an der Stelle x = 2 einen Tiefpunkt.','Der Graph von f ist linksgekrümmt.','f hat an der Stelle x = 0 eine Nullstelle.'],lsg:'f′ wechselt bei x = 2 von + nach −: Hochpunkt. Für x < 2 ist f′ > 0. f″ = −1 < 0: rechtsgekrümmt. Über Nullstellen von f sagt f′ nichts aus.'},
 {id:'t6-diffq',typ:'mc',nurTest:true,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.3',ti:'Differenzenquotient deuten (SA)',text:'N(t) ist die Anzahl der Besucher:innen in einem Museum t Stunden nach Öffnung. Es gilt [[N(5) − N(2) | 3]] = 40. Kreuzen Sie die zutreffende Aussage an.',opts:['Zwischen der 2. und der 5. Stunde nach Öffnung nimmt die Besucherzahl im Mittel um 40 Personen pro Stunde zu.','5 Stunden nach Öffnung sind 40 Personen im Museum.','Zum Zeitpunkt t = 5 nimmt die Besucherzahl momentan um 40 Personen pro Stunde zu.','Zwischen der 2. und der 5. Stunde kommen insgesamt 40 Personen dazu.','Zwischen der 2. und der 5. Stunde nach Öffnung steigt die Besucherzahl um 40 %.'],lsg:'Der Differenzenquotient ist die mittlere Änderungsrate im Intervall [2; 5]: 40 Personen pro Stunde (insgesamt 120 Personen mehr).'},
@@ -1964,11 +2038,11 @@ const BANK=[
  fb:['','','[[n über 1]] = n: Es gibt n Möglichkeiten, 1 aus n auszuwählen.','[[5 über 2]] = [[5 · 4 | 2]] = 10. 20 wäre die Anzahl mit Reihenfolge.','[[n über n]] = 1: Alle n auszuwählen geht nur auf eine Art.'],
  hint:'[[n über k]] = [[n! | k! · (n − k)!]]. Wer 3 von 8 auswählt, lässt 5 übrig.',
  lsg:'[[n über 2]] = [[n! | 2! · (n − 2)!]] = [[n · (n − 1) | 2]] ✓\nWer 3 von 8 auswählt, legt zugleich die 5 fest, die übrig bleiben: [[8 über 3]] = [[8 über 5]] = 56 ✓\n[[n über 1]] = n, [[5 über 2]] = 10, [[n über n]] = 1'},
-{id:'m6-pk-kb-lotto',typ:'tabelle',m:6,th:'Faktorielle und Binomialkoeffizient',stufe:'matura',format:'typ1',gk:'WS 2.4',ti:'Lotto 6 aus 45',text:'Beim Lotto „6 aus 45“ kreuzt man 6 der Zahlen 1 bis 45 an. Dann werden 6 Gewinnzahlen gezogen (die Zusatzzahl beachten wir hier nicht). Verwende Technologie.',
- tab:[['Anzahl aller möglichen Tipps','?8145060'],['Anzahl der Tipps mit genau 5 richtigen Zahlen','?234'],['Chance auf genau 5 Richtige: 1 zu','?34808']],gen:[1,0.5,5],fol:{2:'c0/c1'},
- fb:['Die Reihenfolge zählt nicht: [[45 über 6]].','5 der 6 Gewinnzahlen und 1 der 39 anderen Zahlen.','Dividiere die Anzahl aller Tipps durch die Anzahl der günstigen.'],
- fe:{0:[['45*44*43*42*41*40','Das zählt die Reihenfolge mit. Beim Lotto ist sie egal: Dividiere noch durch 6!.']],1:[['6','[[6 über 5]] = 6 wählt nur die 5 richtigen Zahlen. Die 6. Zahl ist eine der 39 falschen: 6 · 39.']]},
- hint:'Genau 5 Richtige: [[6 über 5]] · [[39 über 1]].',
+{id:'m6-pk-kb-lotto',typ:'tabelle',m:6,th:'Faktorielle und Binomialkoeffizient',stufe:'matura',format:'typ1',gk:'WS 2.4',ti:'Lotto 6 aus 45',text:'Beim Lotto „6 aus 45“ kreuzt man 6 der Zahlen 1 bis 45 an. Dann werden 6 Gewinnzahlen gezogen (die Zusatzzahl beachten wir hier nicht). Wie groß ist die Chance, mit einem Tipp genau 5 Richtige zu haben? Gib sie in der Form „1 zu …“ an. Verwende Technologie.',
+ tab:[['Chance auf genau 5 Richtige: 1 zu','?34808']],gen:[5],
+ fb:['Zähle alle möglichen Tipps (die Reihenfolge zählt nicht) und die Tipps mit genau 5 Richtigen. Dividiere dann die Anzahl aller Tipps durch die Anzahl der günstigen.'],
+ fe:{0:[['8145060/6','Du hast nur die 5 richtigen Zahlen ausgewählt ([[6 über 5]] = 6). Die 6. angekreuzte Zahl ist eine der 39 falschen: 6 · 39 = 234 günstige Tipps.'],['8145060','Das ist die Chance auf 6 Richtige: Dafür gibt es nur einen günstigen Tipp. Für genau 5 Richtige gibt es 6 · 39 = 234.'],['45*44*43*42*41*40/234','Das zählt die Reihenfolge mit. Beim Lotto ist sie egal: Alle Tipps sind [[45 über 6]] = 8 145 060.']]},
+ hint:'Alle Tipps: [[45 über 6]]. Genau 5 Richtige: [[6 über 5]] · [[39 über 1]].',
  lsg:'Alle Tipps: [[45 über 6]] = 8 145 060\nGenau 5 Richtige: [[6 über 5]] · [[39 über 1]] = 6 · 39 = 234\nChance: [[8 145 060 | 234]] ≈ 34 808, also etwa 1 zu 34 808'},
 {id:'m6-pk-kb-fuenf',m:6,th:'Faktorielle und Binomialkoeffizient',stufe:'matura',format:'typ1',gk:'WS 2.4',ti:'Vier gleiche bei fünf Würfeln',text:'Sabrina würfelt einmal mit 5 fairen Würfeln. Berechne die Wahrscheinlichkeit, dass genau 4 der 5 Würfel dieselbe Augenzahl zeigen. Gib das Ergebnis als Dezimalzahl oder als Bruch an.',f:'150/7776',u:'',tol:0.01,
  hint:'Zähle die günstigen Ausgänge: Welche Augenzahl kommt viermal vor? Welcher Würfel tanzt aus der Reihe? Welche Augenzahl zeigt er?',
@@ -2988,7 +3062,7 @@ function mcCheck(t,key,I,tol){
     const wrong=cs.map((c,n)=>{if(TT[n])return termGleich(TF[n],tW(n))?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termGleich(TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x))});const tip=fe?fe[1]:t.fb?.[w0];
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termGleich(TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=fe?fe[1]:t.fb?.[w0];
     return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
@@ -5075,6 +5149,186 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m6-kb-st-folgen",
      "m6-kb-st-zuord",
      "m6-kb-st-pruefung"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m6-binomialverteilung",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Produktsatz, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
+  "titel": "Binomialverteilung",
+  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Produktsatz (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ben spielt Basketball. Bei Freiwürfen trifft er 60 % seiner Würfe. Im Training wirft er Serien zu je 10 Freiwürfen. **Wie viele Treffer schafft Ben in einer Serie? Probier ein paar Serien aus.**\n\n[[Animation basketball]]\n\n[[Klick]]\n\nMal 5, mal 7, selten 9 oder 10. Die Anzahl der Treffer X ist eine Zufallsvariable mit der Wertemenge {0, 1, 2, …, 10}. Hier lernst du, wie wahrscheinlich jeder dieser Werte ist, zum Beispiel **genau 9 Treffer**, und wie viele Treffer Ben im Mittel schafft."
+   },
+   {
+    "typ": "text",
+    "titel": "Lauter Treffer: der Produktsatz",
+    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Produktsatz**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
+   },
+   {
+    "typ": "text",
+    "titel": "Genau 9 Treffer",
+    "text": "**Wie wahrscheinlich sind genau 9 Treffer?**\n\nBei 9 Treffern geht genau ein Wurf daneben. Das kann der 1., der 2., … oder der 10. Wurf sein. Im Baum sind das 10 Pfade:\n\n[[Bild baum10b]]\n\n[[Klick]]\n\nAuf jedem dieser Pfade steht 9-mal 0,6 und einmal 0,4. Beim Multiplizieren spielt die Reihenfolge der Faktoren keine Rolle, also hat jeder dieser Pfade dieselbe Wahrscheinlichkeit 0,6[[^9]] · 0,4. Die Wahrscheinlichkeiten der 10 Pfade werden addiert:\n\n~ P(X = 9) = 10 · 0,6[[^9]] · 0,4 ≈ 0,040\n\nDie 10 ist die Anzahl der Möglichkeiten, den einen Fehlwurf auf die 10 Würfe zu verteilen."
+   },
+   {
+    "typ": "text",
+    "titel": "Genau 8 Treffer",
+    "text": "**Und genau 8 Treffer?** Jetzt gehen 2 der 10 Würfe daneben. Wie viele Pfade gibt es?\n\n[[Klick]]\n\nSo viele, wie es Möglichkeiten gibt, die 8 Treffer auf die 10 Würfe zu verteilen. Das zählt der Binomialkoeffizient (wie bei „Plätze auswählen“ im [[Lernpfad: Kombinatorik: Fakultät und Binomialkoeffizient]]):\n\n~ [[10 über 8]] = [[10 über 2]] = [[10 · 9 | 2]] = 45\n\nJeder dieser 45 Pfade hat die Wahrscheinlichkeit 0,6[[^8]] · 0,4[[^2]]:\n\n~ P(X = 8) = [[10 über 8]] · 0,6[[^8]] · 0,4[[^2]] ≈ 0,121\n\n**Probier es aus:** Wirf eine Serie. Unter jedem Wurf steht sein Faktor, unten die Wahrscheinlichkeit genau deiner Folge. Wie viele Folgen mit derselben Trefferzahl gibt es?\n\n[[Animation basketball-pfad]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Bernoulli-Formel",
+    "text": "Genauso geht es für jede Trefferzahl k:\n\n| k | P(X = k) |\n| 10 | [[10 über 10]] · 0,6[[^10]] · 0,4[[^0]] = 0,6[[^10]] |\n| 9 | [[10 über 9]] · 0,6[[^9]] · 0,4[[^1]] |\n| 8 | [[10 über 8]] · 0,6[[^8]] · 0,4[[^2]] |\n| 7 | [[10 über 7]] · 0,6[[^7]] · 0,4[[^3]] |\n| … | … |\n| 1 | [[10 über 1]] · 0,6[[^1]] · 0,4[[^9]] |\n| 0 | [[10 über 0]] · 0,6[[^0]] · 0,4[[^10]] = 0,4[[^10]] |\n\nDie beiden Hochzahlen ergeben zusammen immer 10. Das gilt für jede solche Serie:\n\n> **Bernoulli-Formel**\n> Ein Versuch mit zwei Ausgängen (Erfolg mit der Wahrscheinlichkeit p, Misserfolg mit 1 − p) wird n-mal unabhängig wiederholt. X ist die Anzahl der Erfolge. Dann gilt:\n> ~ P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]]\n> | Faktor | Bedeutung |\n> | p[[^k]] | k Erfolge |\n> | (1 − p)[[^n − k]] | n − k Misserfolge |\n> | [[n über k]] | Anzahl der Möglichkeiten, k Erfolge auf n Versuche zu verteilen |\n> X heißt dann **binomialverteilt** mit n und p, kurz X ~ Bin(n, p).\n\nDie Formel ist nach Jakob Bernoulli (1655–1705) benannt. Bens Trefferzahl ist binomialverteilt: X ~ Bin(n = 10, p = 0,6)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m6-b-begriffe",
+     "m6-bv-einsetzen",
+     "m6-bv-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bens ganze Verteilung",
+    "text": "Mit der Bernoulli-Formel bekommst du die ganze Verteilung von X ~ Bin(n = 10, p = 0,6). **Welche Trefferzahl ist am wahrscheinlichsten?**\n\n[[Spalten]]\n\n| k | P(X = k) |\n| 0 | 0,0001 |\n| 1 | 0,0016 |\n| 2 | 0,0106 |\n| 3 | 0,0425 |\n| 4 | 0,1115 |\n| 5 | 0,2007 |\n| 6 | 0,2508 |\n| 7 | 0,2150 |\n| 8 | 0,1209 |\n| 9 | 0,0403 |\n| 10 | 0,0060 |\n\n[[Spalte]]\n\n[[Grafik 1]]\n\n[[/Spalten]]\n\n**Summencheck:**\n\n~ 0,0001 + 0,0016 + … + 0,0060 = 1\n\n[[Klick]]\n\nAm wahrscheinlichsten sind 6 Treffer, aber auch das nur mit rund 25 %: In drei von vier Serien trifft Ben eben nicht genau 6-mal.\n\n**Probier es aus:** Lass Ben 1000 Serien werfen. Passen die blauen Säulen zu den schwarzen Strichen? Stell danach p = 0,5 ein. Was fällt dir auf?\n\n[[Animation basketball-verteilung]]\n\n[[Klick]]\n\nBei p = 0,5 ist die Verteilung symmetrisch um 5. Bei kleinem p liegen die hohen Stäbe links, bei großem p rechts.",
+    "graphs": [
+     {
+      "x": "k",
+      "y": "P(X = k)",
+      "xmin": -1,
+      "xmax": 11,
+      "xstep": 1,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "ymin": 0,
+      "ymax": 0.3,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "stab": true,
+        "p": [
+         [
+          0,
+          0.0001
+         ],
+         [
+          1,
+          0.0016
+         ],
+         [
+          2,
+          0.0106
+         ],
+         [
+          3,
+          0.0425
+         ],
+         [
+          4,
+          0.1115
+         ],
+         [
+          5,
+          0.2007
+         ],
+         [
+          6,
+          0.2508
+         ],
+         [
+          7,
+          0.215
+         ],
+         [
+          8,
+          0.1209
+         ],
+         [
+          9,
+          0.0403
+         ],
+         [
+          10,
+          0.006
+         ]
+        ]
+       }
+      ],
+      "unter": "Stabdiagramm von X ~ Bin(n = 10, p = 0,6): Anzahl der Treffer bei Bens 10 Freiwürfen"
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Höchstens und mindestens",
+    "text": "**Wie wahrscheinlich trifft Ben höchstens 8-mal?**\n\n[[Klick]]\n\n„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:\n\n~ P(X ≤ 8) = 1 − P(X = 9) − P(X = 10)\n~  ≈ 1 − 0,0403 − 0,0060 ≈ 0,954\n\n| in Worten | kurz | Werte |\n| höchstens 8 | X ≤ 8 | 0, 1, …, 8 |\n| mindestens 8 | X ≥ 8 | 8, 9, 10 |\n| weniger als 8 | X < 8 | 0, 1, …, 7 |\n| mehr als 8 | X > 8 | 9, 10 |\n\n> **Mindestens ein Erfolg**\n> ~ P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]\n> Bei Ben: P(X ≥ 1) = 1 − 0,4[[^10]] ≈ 0,9999\n\n**Mit Technologie** musst du nichts addieren:\n\n| gesucht | GeoGebra | TI-Nspire |\n| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) |\n| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |\n| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |\n\n„true“ heißt in GeoGebra: alle Werte bis k zusammen. Binomial(10, 0.6) zeichnet das Stabdiagramm, der Wahrscheinlichkeitsrechner zeigt die Werte auch direkt an. Achtung: Dezimalpunkt statt Komma."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie oft muss Ben werfen?",
+    "text": "Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**\n\n[[Klick]]\n\n„Wenigstens einmal treffen“ heißt X ≥ 1. Mit dem Gegenereignis „kein Treffer“ ist P(X ≥ 1) = 1 − 0,4[[^n]]. Das soll mindestens 0,99 sein:\n\n~ 1 − 0,4[[^n]] ≥ 0,99 | − 1\n~ −0,4[[^n]] ≥ −0,01 | · (−1)\n~ 0,4[[^n]] ≤ 0,01 | ln\n~ n · ln 0,4 ≤ ln 0,01 | : ln 0,4\n~ n ≥ [[ln 0,01 | ln 0,4]] ≈ 5,03\n\nAchtung: ln 0,4 ist negativ. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.\n\nDie Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht mindestens 6 Würfe.** Die Kontrolle zeigt, warum 5 nicht reicht:\n\n| n | P(X ≥ 1) = 1 − 0,4[[^n]] |\n| 5 | 0,9898, also zu wenig |\n| 6 | 0,9959, das reicht |\n\n> **„Wie oft“-Aufgaben**\n> Wie oft muss man einen Versuch mindestens wiederholen, damit mit einer Wahrscheinlichkeit von mindestens q wenigstens ein Erfolg eintritt?\n> ~ 1 − (1 − p)[[^n]] ≥ q\n> Nach n auflösen (mit dem Logarithmus, Ungleichheitszeichen beachten) und auf die nächste ganze Zahl **aufrunden**.\n\n**Mit Technologie:** Löse die Gleichung und runde auf: in GeoGebra CAS Löse(1 - 0.4^n = 0.99, n), am TI-Nspire solve(1-0.4^n=0.99,n). Beide liefern n ≈ 5,03, also 6 Würfe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m6-bv-worte",
+     "m6-bv-marie",
+     "m6-bv-wieoft",
+     "m6-bv-wieoft-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Erwartungswert und Standardabweichung",
+    "text": "**Wie viele Treffer schafft Ben im Mittel pro Serie?**\n\n[[Klick]]\n\nEigentlich logisch: Er trifft 60 % seiner Würfe, also im Mittel 60 % von 10 Würfen:\n\n~ E(X) = n · p = 10 · 0,6 = 6\n\nMit der Formel aus dem [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]] und der Tabelle kommt genau dasselbe heraus, nur viel mühsamer. Auch für die Varianz gibt es bei der Binomialverteilung eine kurze Formel:\n\n> **Erwartungswert und Standardabweichung der Binomialverteilung**\n> ~ E(X) = μ = n · p\n> ~ V(X) = n · p · (1 − p)\n> ~ σ = √(n · p · (1 − p))\n\nBei Ben ist σ = √(10 · 0,6 · 0,4) = √2,4 ≈ 1,55. Die Standardabweichung σ („sigma“) misst, wie stark die Trefferzahlen um den Erwartungswert μ („mü“) streuen.\n\n**Probier es aus:** Lass Ben 1000 Serien werfen. In wie vielen Serien liegt X im orangen Band zwischen μ − σ ≈ 4,45 und μ + σ ≈ 7,55?\n\n[[Animation basketball-sigma]]\n\n[[Klick]]\n\nIn rund zwei Dritteln der Serien trifft Ben 5-, 6- oder 7-mal: P(5 ≤ X ≤ 7) ≈ 0,67.\n\n**Und wenn Ben trainiert und 80 % trifft?** Dann ist E(X) = 8 und σ = √1,6 ≈ 1,26: Er trifft öfter, und die Trefferzahlen streuen weniger. Stell es in der Simulation ein."
+   },
+   {
+    "typ": "text",
+    "titel": "Wann ist X binomialverteilt?",
+    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Der Produktsatz gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m6-bv-training",
+     "m6-b-modell",
+     "m6-bv-tennis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Produktsatz | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-bv-st-2aus5",
+     "m6-bv-st-luecke",
+     "m6-bv-st-kugeln",
+     "m6-bv-st-wuerfel"
     ]
    }
   ]
@@ -9802,6 +10056,178 @@ ANIM.auswahl={unter:'Oben die Personen: Die gezogenen sind gefärbt, die kleine 
 ANIM.weglassen={unter:'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist. Ändere k und vergleiche die Anzahl der Teams, auch für k = 0 und k = n.',init(box){kbSim(box,'weglassen')}};
 ANIM.minilotto={unter:'Mini-Lotto 3 aus 6: Drei der sechs Kugeln werden gezogen. Jedes Kästchen ist ein Tipp, der blaue Balken zeigt, wie oft er bisher gezogen wurde (relative Häufigkeit), der schwarze Strich die Wahrscheinlichkeit.',init(box){kbSim(box,'minilotto')}};
 
+/* patch101: M6 Binomialverteilung (Johannes 25.12., 20:23: „Kannst du da vielleicht einen Basketballspieler lustig simulieren?“,
+   Unterrichtsnotizen: Trefferquote p = 0,6, n = 10 Würfe, X = Anzahl der Treffer).
+   basketball:            Ben wirft eine Serie von 10 Freiwürfen, der Ball fliegt, Treffer rauscht durchs Netz, Fehlwurf prallt ab.
+                          Unten die Folge aus T und F und die Anzahl der Treffer X.
+   basketball-pfad:       dazu unter jedem Wurf der Faktor 0,6 oder 0,4 und die Wahrscheinlichkeit genau dieser Folge (Produktsatz),
+                          im Text die Anzahl der Folgen mit genau k Treffern und P(X = k).
+   basketball-verteilung: viele Serien; Säulen = relative Häufigkeiten von X, Striche = Bin(n; p); Regler n und p.
+   basketball-sigma:      dazu Mittelwert aller Serien, E(X) = n · p und das Band μ ± σ. */
+const bbHoch=k=>String(k).split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[+c]).join('');
+const bbSup=(t,fs)=>String(t).replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>`<tspan dy="${f1(-fs*0.42)}" font-size="${f1(fs*0.72)}">${[...m].map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'.indexOf(c)).join('')}</tspan><tspan dy="${f1(fs*0.42)}">​</tspan>`);
+const bbPot=(b,k)=>k===0?'':k===1?b:b+bbHoch(k);
+const bbProd=(p,n,k)=>{const a=bbPot(abZ(p,2),k),b=bbPot(abZ(1-p,2),n-k);return a&&b?a+' · '+b:a||b};
+const bbBin=(n,p,k)=>nCr(n,k)*Math.pow(p,k)*Math.pow(1-p,n-k);
+const bbW=(v,s)=>v<1e-4?'≈ '+abZ(v,6):'≈ '+abZ(v,s==null?4:s);
+const bbZuf=a=>a[Math.floor(Math.random()*a.length)];
+/* Ben, Korb und Ball (oberer Teil, 560 × 214) */
+function bbSzene(z){let s='';
+  s+=`<rect x="0" y="0" width="560" height="214" fill="#fbfcfc"/><rect x="0" y="200" width="560" height="14" fill="#f0d9b5"/><line x1="0" y1="200" x2="560" y2="200" stroke="#b9770e" stroke-width="2"/>`;
+  s+=`<line x1="150" y1="200" x2="150" y2="214" stroke="#fff" stroke-width="3"/>`;
+  /* Korbanlage */
+  s+=`<rect x="513" y="58" width="9" height="142" fill="#95a5a6"/><rect x="499" y="62" width="16" height="6" fill="#95a5a6"/>`;
+  s+=`<rect x="493" y="30" width="7" height="80" fill="#fff" stroke="#34495e" stroke-width="2"/><rect x="494" y="70" width="5" height="20" fill="none" stroke="#c0392b" stroke-width="1.5"/>`;
+  const w=z.netz||0,nz=[];for(let i=0;i<=6;i++){const xo=440+i*(52/6),xu=452+i*(28/6)+w*Math.sin(i*1.7)*4;nz.push([xo,xu])}
+  const netz=`<g stroke="#bdc3c7" stroke-width="1.6" fill="none">${nz.map(([xo,xu],i)=>`<line x1="${f1(xo)}" y1="96" x2="${f1(xu)}" y2="${f1(128+w*6)}"/>`+(i<6?`<line x1="${f1(xo)}" y1="96" x2="${f1(nz[i+1][1])}" y2="${f1(128+w*6)}"/>`:'')).join('')}<line x1="446" y1="112" x2="486" y2="112"/></g>`;
+  const ring=`<ellipse cx="466" cy="96" rx="26" ry="5" fill="none" stroke="#e67e22" stroke-width="3.5"/>`;
+  const ball=b=>b?`<g transform="translate(${f1(b.x)} ${f1(b.y)}) rotate(${f1(b.r||0)})"><circle r="10" fill="#e67e22" stroke="#873600" stroke-width="1.5"/><path d="M-10 0 H10 M0 -10 V10 M-7 -7 Q0 0 -7 7 M7 -7 Q0 0 7 7" stroke="#6e2c00" stroke-width="1.1" fill="none"/></g>`:'';
+  const imNetz=z.ball&&z.ball.x>436&&z.ball.x<496&&z.ball.y>96&&z.ball.y<134;
+  s+=imNetz?ball(z.ball)+netz+ring:netz+ring;
+  /* Ben */
+  const x=92,haut='#f5cba7';
+  s+=`<line x1="85" y1="170" x2="82" y2="198" stroke="${haut}" stroke-width="7" stroke-linecap="round"/><line x1="99" y1="170" x2="103" y2="198" stroke="${haut}" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<ellipse cx="80" cy="199" rx="9" ry="4" fill="#1b2631"/><ellipse cx="106" cy="199" rx="9" ry="4" fill="#1b2631"/>`;
+  const oben=z.arme==='oben',hl=oben?[88,62]:[108,134],hr=oben?[112,60]:[124,128];
+  if(oben)s+=`<line x1="78" y1="116" x2="${hl[0]}" y2="${hl[1]}" stroke="${haut}" stroke-width="7" stroke-linecap="round"/><line x1="106" y1="116" x2="${hr[0]}" y2="${hr[1]}" stroke="${haut}" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<rect x="76" y="154" width="32" height="20" rx="4" fill="#1b4f72"/><path d="M75 112 Q92 104 109 112 L110 160 L74 160 Z" fill="#2e86c1" stroke="#1b4f72" stroke-width="1.5"/>`;
+  s+=svgT(x,145,'7',{s:20,b:1,a:'middle',c:'#fff'});
+  s+=`<circle cx="${x}" cy="90" r="16" fill="${haut}" stroke="#a04000" stroke-width="1.2"/><path d="M76 86 Q78 70 92 72 Q106 70 108 86 Q100 78 92 79 Q84 78 76 86 Z" fill="#6e2c00"/>`;
+  if(!oben)s+=`<line x1="78" y1="116" x2="${hl[0]}" y2="${hl[1]}" stroke="${haut}" stroke-width="7" stroke-linecap="round"/><line x1="106" y1="116" x2="${hr[0]}" y2="${hr[1]}" stroke="${haut}" stroke-width="7" stroke-linecap="round"/>`;
+  s+=`<circle cx="86" cy="91" r="2" fill="#1b2631"/><circle cx="98" cy="91" r="2" fill="#1b2631"/>`;
+  s+=z.ges==='froh'?`<path d="M85 97 Q92 105 99 97" stroke="#78281f" stroke-width="2" fill="none" stroke-linecap="round"/>`:z.ges==='traurig'?`<path d="M85 102 Q92 96 99 102" stroke="#78281f" stroke-width="2" fill="none" stroke-linecap="round"/>`:`<line x1="86" y1="99" x2="98" y2="99" stroke="#78281f" stroke-width="2" stroke-linecap="round"/>`;
+  if(!imNetz)s+=ball(z.ball||(z.arme==='oben'?null:{x:122,y:122}));
+  if(z.blase){const bw=Math.max(70,z.blase.length*8.6+22);s+=`<path d="M126 70 L138 56 L138 30 Q138 18 150 18 L${f1(138+bw)} 18 Q${f1(150+bw)} 18 ${f1(150+bw)} 30 L${f1(150+bw)} 44 Q${f1(150+bw)} 56 ${f1(138+bw)} 56 L150 56 Z" fill="#fff" stroke="#566573" stroke-width="1.5"/>`+svgT(144+bw/2,43,esc(z.blase),{s:16,b:1,a:'middle',c:'#1b2631'})}
+  return s}
+/* Flugbahnen: Treffer (Ring Mitte, dann durchs Netz), Ring vorne (prallt zurück), Brett (zu weit) */
+function bbBahn(art,t,u){const x0=104,y0=50;
+  const flug=(x1,y1,H)=>({x:x0+(x1-x0)*t,y:y0+(y1-y0)*t-H*4*t*(1-t),r:t*540});
+  if(u==null){if(art==='treffer')return flug(466,90,42);if(art==='ring')return flug(442,88,42);return flug(486,64,46)}
+  if(art==='treffer')return{x:466-6*u,y:90+100*u*u,r:540+u*90};
+  if(art==='ring')return{x:442-95*u,y:88+102*u-60*4*u*(1-u)*0.6,r:540-u*360};
+  return{x:486-70*u,y:64+126*u*u,r:540-u*300}}
+function bbSim(box,modus){
+  box.classList.add('par');const id='bb'+(++AB_N),pfad=modus==='pfad',vert=modus==='verteilung'||modus==='sigma',sig=modus==='sigma';
+  let n=10,p=0.6,folge=[],serien=[],busy=false,szene={arme:'unten',ges:'neutral',blase:'',ball:null,netz:0},cnt=[],summe=0;
+  const gd=document.createElement('div');gd.className='par-g bb-g';box.appendChild(gd);
+  const d1=animCtl(box);d1.classList.add('anim-haupt');
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='zv-d';inf.append(pf,pd);box.appendChild(inf);
+  const ruhig=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wurf=()=>Math.random()<p;
+  const B=[];const knopf=(t,fn,pri)=>{const b=animBtn(d1,t,fn);if(pri)b.classList.add('pri');B.push(b);return b};
+  const sperre=v=>{busy=v;B.forEach(b=>{b.disabled=v})};
+  if(!vert){
+    /* eine Serie, Wurf für Wurf */
+    const kw=knopf('Werfen',()=>{if(busy)return;if(folge.length>=n)neueSerie();werfe(false)},true);
+    const ks=knopf('Ganze Serie werfen',()=>{if(busy)return;if(folge.length>=n)neueSerie();serie()});
+    const neueSerie=()=>{folge=[];szene={arme:'unten',ges:'neutral',blase:'',ball:null,netz:0}};
+    const fertig=()=>{const x=folge.filter(Boolean).length;serien.push(x);
+      szene.blase=x===n?'Perfekt! 10 von 10!':x>=8?'Heute läuft’s!':x<=2?'Heute ist nicht mein Tag …':x<=4?'Hm, da geht mehr.':'Ganz okay!';szene.ges=x>=6?'froh':x<=4?'traurig':'neutral'};
+    function werfe(schnell,weiter){sperre(true);const tr=wurf(),art=tr?'treffer':bbZuf(['ring','ring','brett']);
+      const ende=()=>{folge.push(tr);szene.arme='unten';szene.ball=tr?{x:456,y:190,r:0}:{x:art==='ring'?347:416,y:190,r:0};szene.netz=0;
+        szene.ges=tr?'froh':'traurig';szene.blase=tr?bbZuf(['Swish!','Treffer!','Nichts als Netz!']):art==='ring'?bbZuf(['Klonk!','Mist, der Ring!','Daneben!']):bbZuf(['Ups, zu weit!','Brett, aber kein Korb.']);
+        if(folge.length>=n)fertig();if(weiter&&folge.length<n){mal();setTimeout(()=>werfe(true,true),schnell?120:250);return}
+        sperre(false);kw.textContent=folge.length>=n?'Neue Serie':'Werfen';ks.textContent=folge.length>=n?'Neue ganze Serie':'Ganze Serie werfen';mal()};
+      if(ruhig()){ende();return}
+      const ta=schnell?380:700,tb=schnell?240:480,t0=performance.now();szene.arme='oben';szene.blase='';szene.ges='neutral';
+      const st=now=>{const q=(now-t0)/ta;if(q<1){szene.ball=bbBahn(art,q);mal(true);requestAnimationFrame(st);return}
+        const u=Math.min(1,(now-t0-ta)/tb);szene.ball=bbBahn(art,1,u);szene.netz=art==='treffer'&&u<0.7?Math.sin(u*14)*(1-u):0;mal(true);
+        if(u<1)requestAnimationFrame(st);else ende()};requestAnimationFrame(st)}
+    function serie(){if(ruhig()){while(folge.length<n){folge.push(wurf())}fertig();szene.ball=null;kw.textContent='Neue Serie';ks.textContent='Neue ganze Serie';mal();return}werfe(true,true)}
+  }else{
+    /* viele Serien: relative Häufigkeiten gegen die Binomialverteilung */
+    const eineSerie=()=>{let x=0;folge=[];for(let i=0;i<n;i++){const t=wurf();folge.push(t);if(t)x++}cnt[x]++;summe+=x;serien.push(x)};
+    const los=k=>{if(busy)return;if(ruhig()||k===1){for(let j=0;j<k;j++)eineSerie();mal();return}
+      sperre(true);let rest=k;const pro=Math.max(1,Math.ceil(k/40));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eineSerie();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)};
+    knopf('1 Serie',()=>los(1),true);knopf('100 Serien',()=>los(100));knopf('1 000 Serien',()=>los(1000));
+    knopf('Neu starten',()=>{if(busy)return;neu();mal()});
+    const d2=animCtl(box);
+    animSlider(d2,'Würfe pro Serie n',1,20,1,n,v=>'n = '+v+' Würfe pro Serie',v=>{if(n===v)return;n=v;neu();mal()});
+    animSlider(d2,'Trefferquote p',0.05,0.95,0.05,p,v=>'p = '+abZ(v,2)+' Trefferquote',v=>{if(Math.abs(p-v)<1e-9)return;p=v;neu();mal()});
+  }
+  const neu=()=>{cnt=Array(n+1).fill(0);summe=0;serien=[];folge=[]};
+  function malSerie(){const W=560;let s=bbSzene(szene);
+    const bw=40,gap=8,x0=(W-(n*bw+(n-1)*gap))/2,yb=224;
+    for(let i=0;i<n;i++){const x=x0+i*(bw+gap),v=folge[i];
+      if(v==null)s+=`<rect x="${f1(x)}" y="${yb}" width="${bw}" height="36" rx="6" fill="#fff" stroke="#aab7b8" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+      else s+=`<rect x="${f1(x)}" y="${yb}" width="${bw}" height="36" rx="6" fill="${v?'#abebc6':'#f5b7b1'}" stroke="${v?'#1e8449':'#b03a2e'}" stroke-width="2"/>`+svgT(x+bw/2,yb+25,v?'T':'F',{s:19,b:1,a:'middle',c:v?'#145a32':'#78281f'});
+      s+=svgT(x+bw/2,yb+54,pfad&&v!=null?(v?'0,6':'0,4'):String(i+1),{s:13,a:'middle',c:pfad&&v!=null?(v?'#145a32':'#78281f'):'#7f8c8d',b:pfad&&v!=null?1:0})}
+    const k=folge.filter(Boolean).length,m=folge.length;
+    s+=svgT(x0,304,!m?'Noch kein Wurf':m<n?esc('Treffer bisher: '+k+' von '+m+(m===1?' Wurf':' Würfen')):esc('X = '+k+' Treffer'),{s:17,b:1,c:'#1b2631'});
+    s+=svgT(W-x0,304,'T = Treffer, F = Fehlwurf',{s:13,a:'end',c:'#566573'});
+    if(pfad&&m===n)s+=svgT(x0,330,bbSup(esc('Wahrscheinlichkeit genau dieser Folge: '+bbProd(p,n,k)+' '+bbW(Math.pow(p,k)*Math.pow(1-p,n-k),6)),15),{s:15,c:'#1f6fb2',b:1});
+    const al='Ben wirft Freiwürfe mit der Trefferquote 0,6. '+(m?'Würfe: '+folge.map(v=>v?'T':'F').join(', ')+'. ':'Noch kein Wurf. ')+(m===n?'X = '+k+' Treffer.':'');
+    gd.innerHTML=`<svg viewBox="0 0 ${W} 340" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;return{k,m}}
+  function malVert(lauf){const W=560,L=62,R=24,S=serien.length,mu=n*p,sg=Math.sqrt(n*p*(1-p));let s='';
+    /* oben: die letzte Serie als Punkte */
+    const dx=Math.min(26,(W-L-R-150)/n),r=Math.min(11,dx*0.44);
+    s+=svgT(L-50,30,esc(S?'Serie '+abZ(S,0)+':':'Noch keine Serie'),{s:15,b:1});
+    if(S){folge.forEach((v,i)=>{const cx=L+60+i*dx;s+=`<circle cx="${f1(cx)}" cy="25" r="${f1(r)}" fill="${v?'#abebc6':'#f5b7b1'}" stroke="${v?'#1e8449':'#b03a2e'}" stroke-width="1.5"/>`+(r>=9?svgT(cx,30,v?'T':'F',{s:12,b:1,a:'middle',c:v?'#145a32':'#78281f'}):'')});
+      s+=svgT(L+60+n*dx+6,30,esc('X = '+serien[S-1]),{s:15,b:1,c:'#1b2631'})}
+    if(sig&&S)s+=svgT(L-50,58,esc('Mittelwert aller Serien: '+abZ(summe/S,2)+' Treffer'),{s:15,b:1,c:'#1f6fb2'});
+    /* Säulen und Striche */
+    const T1=sig?108:92,B1=T1+212,P=[];for(let k=0;k<=n;k++)P.push(bbBin(n,p,k));
+    const hmax=S?Math.max(...cnt.map(c=>c/S)):0,pm=Math.max(...P),yb=Math.min(1,Math.ceil(Math.max(pm,hmax)*10+0.3)/10);
+    const o=abFeld({W,L,R,T:T1,B:B1,xa:0,xb:n+1.8,ya:0,yb,xs:1e6,ys:yb>0.5?0.2:0.1,id,ey:'relative Häufigkeit / Wahrscheinlichkeit',xlab:false});s+=o.s;
+    const Xk=k=>o.X(k+0.9),slot=o.X(1)-o.X(0),bw=Math.max(6,Math.min(36,slot*0.6));
+    if(sig){const xl=Math.max(L,Xk(mu-sg)),xr=Math.min(W-R,Xk(mu+sg));s+=`<rect x="${f1(xl)}" y="${T1}" width="${f1(xr-xl)}" height="${B1-T1}" fill="#f5b041" opacity="0.22"/>`;
+      s+=abT(xl+3,T1+15,'μ − σ',{a:'start',s:13,c:'#9c640c'})+abT(xr-3,T1+15,'μ + σ',{a:'end',s:13,c:'#9c640c'})}
+    const jede=n>12?2:1;
+    for(let k=0;k<=n;k++){const X=Xk(k),h=S?cnt[k]/S:0;
+      if(h>0)s+=`<rect x="${f1(X-bw/2)}" y="${f1(o.Y(h))}" width="${f1(bw)}" height="${f1(B1-o.Y(h))}" fill="#7fb3d5" stroke="#1f6fb2" stroke-width="1.3"/>`;
+      s+=`<line x1="${f1(X-bw/2-4)}" y1="${f1(o.Y(P[k]))}" x2="${f1(X+bw/2+4)}" y2="${f1(o.Y(P[k]))}" stroke="#1b2631" stroke-width="3"/>`;
+      if(k%jede===0)s+=`<text x="${f1(X)}" y="${B1+17}" text-anchor="middle" font-size="13">${k}</text>`}
+    s+=`<text x="${W-R}" y="${B1+(sig?52:34)}" text-anchor="end" font-size="13" font-style="italic">Anzahl der Treffer k</text>`;
+    if(sig){const X=Xk(mu);s+=`<path d="M${f1(X)} ${B1+21} L${f1(X-8)} ${B1+35} L${f1(X+8)} ${B1+35} Z" fill="#1b2631"/>`+abT(X,B1+52,'E(X) = '+abZ(mu,2),{s:13})}
+    s+=`<rect x="${L}" y="${T1-36}" width="14" height="12" fill="#7fb3d5" stroke="#1f6fb2"/>`+svgT(L+19,T1-25,'relative Häufigkeit',{s:13})+`<line x1="${L+156}" y1="${T1-30}" x2="${L+178}" y2="${T1-30}" stroke="#1b2631" stroke-width="3"/>`+svgT(L+184,T1-25,'Wahrscheinlichkeit P(X = k)',{s:13});
+    const H=B1+(sig?64:46);
+    const al=`Simulation: ${abZ(S,0)} Serien mit je ${n} Würfen, Trefferquote ${abZ(p,2)}. `+(S?'Relative Häufigkeiten: '+cnt.map((c,k)=>k+': '+abZ(c/S,3)).join(', ')+'.':'Noch keine Serie.');
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    return{S,mu,sg}}
+  function mal(lauf){
+    if(!vert){const {k,m}=malSerie();if(lauf)return;
+      if(!m){pf.textContent='Ben trifft bei 60 % seiner Freiwürfe. Drück „Werfen“ oder „Ganze Serie werfen“.';pd.textContent=serien.length?'Bisherige Serien: X = '+serien.slice(-12).join(', ')+(serien.length>12?' …':''):'Eine Serie hat 10 Würfe. X ist die Anzahl der Treffer.';return}
+      if(m<n){pf.textContent=`Wurf ${m}: ${folge[m-1]?'Treffer':'Fehlwurf'}. Bisher ${k} ${k===1?'Treffer':'Treffer'} in ${m} ${m===1?'Wurf':'Würfen'}.`;pd.textContent=serien.length?'Bisherige Serien: X = '+serien.slice(-12).join(', ')+(serien.length>12?' …':''):'Eine Serie hat 10 Würfe. X ist die Anzahl der Treffer.';return}
+      pf.textContent=`Serie fertig: ${k} Treffer und ${n-k} Fehlwürfe, also X = ${k}.`;
+      if(pfad){const a=nCr(n,k);pd.innerHTML=`Jede Folge mit genau ${k} Treffern hat die Wahrscheinlichkeit ${esc(bbProd(p,n,k))}. Solche Folgen gibt es ${richInline(`[[${n} über ${k}]]`)} = ${abZ(a,0)}. Also P(X = ${k}) = ${abZ(a,0)} · ${esc(bbProd(p,n,k))} ${esc(bbW(bbBin(n,p,k),3))}.`}
+      else pd.textContent='Bisherige Serien: X = '+serien.slice(-12).join(', ')+(serien.length>12?' …':'');return}
+    const {S,mu,sg}=malVert(lauf);if(lauf)return;
+    if(!S){pf.textContent=`Noch keine Serie. Eine Serie hat ${n} Würfe mit der Trefferquote ${abZ(p,2)}.`;pd.textContent=sig?`Erwartungswert E(X) = n · p = ${abZ(mu,2)}, Standardabweichung σ ${bbW(sg,2)}`:'Die schwarzen Striche zeigen die Wahrscheinlichkeiten nach der Bernoulli-Formel.';return}
+    const x=serien[S-1];pf.textContent=`${abZ(S,0)} ${S===1?'Serie':'Serien'}, zuletzt X = ${x}.`;
+    if(sig){const lo=Math.ceil(mu-sg-1e-9),hi=Math.floor(mu+sg+1e-9);let im=0;for(let k=Math.max(0,lo);k<=Math.min(n,hi);k++)im+=cnt[k];
+      pd.textContent=`Mittelwert ${abZ(summe/S,2)}, Erwartungswert E(X) = ${abZ(mu,2)}, σ ${bbW(sg,2)}. Im Band (X von ${Math.max(0,lo)} bis ${Math.min(n,hi)}) lagen ${abZ(100*im/S,0)} % der Serien.`}
+    else{let km=0;cnt.forEach((c,k)=>{if(c>cnt[km])km=k});pd.textContent=`Am häufigsten war bisher X = ${km} (relative Häufigkeit ${abZ(cnt[km]/S,3)}).`+(S>=1000?' Bei so vielen Serien liegen die Säulen meist nahe bei den Strichen.':'')}}
+  neu();mal()}
+ANIM.basketball={unter:'Ben wirft eine Serie von 10 Freiwürfen. Er trifft jeden Wurf mit der Wahrscheinlichkeit 0,6. Unten steht für jeden Wurf T (Treffer) oder F (Fehlwurf).',init(box){bbSim(box,'serie')}};
+ANIM['basketball-pfad']={unter:'Unter jedem Wurf steht seine Wahrscheinlichkeit: 0,6 für einen Treffer, 0,4 für einen Fehlwurf. Nach dem Produktsatz ist das Produkt die Wahrscheinlichkeit genau dieser Folge.',init(box){bbSim(box,'pfad')}};
+ANIM['basketball-verteilung']={unter:'Jede Serie liefert einen Wert von X. Blaue Säulen: relative Häufigkeiten deiner Serien. Schwarze Striche: Wahrscheinlichkeiten nach der Bernoulli-Formel. Mit den Reglern änderst du n und p.',init(box){bbSim(box,'verteilung')}};
+ANIM['basketball-sigma']={unter:'Das Dreieck markiert den Erwartungswert E(X) = n · p. Das orange Band reicht von μ − σ bis μ + σ. Oben der Mittelwert der Trefferzahlen aller bisherigen Serien.',init(box){bbSim(box,'sigma')}};
+/* Unvollständiger Baum für 10 Würfe, wächst von links nach rechts (Johannes 25.12., 20:29).
+   a: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen; b: dazu die 10 Pfade mit genau einem Fehlwurf. */
+function bbBaum(v){let s='';const X=j=>30+j*40,Y0=44,Yr=r=>44+r*26;
+  const knoten=(x,y,t)=>`<circle cx="${f1(x)}" cy="${f1(y)}" r="9.5" fill="${t?'#abebc6':'#f5b7b1'}" stroke="${t?'#1e8449':'#b03a2e'}" stroke-width="1.8"/>`+svgT(x,y+4.5,t?'T':'F',{s:12,b:1,a:'middle',c:t?'#145a32':'#78281f'});
+  const kante=(x1,y1,x2,y2)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#566573" stroke-width="1.6"/>`;
+  const stummel=(x,y,auf)=>`<line x1="${f1(x+7)}" y1="${f1(y+(auf?-7:7))}" x2="${f1(x+19)}" y2="${f1(y+(auf?-16:16))}" stroke="#aab7b8" stroke-width="1.5" stroke-dasharray="3 3"/>`;
+  s+=svgT(X(0),20,'Wurf',{s:12,a:'middle',c:'#7f8c8d'});for(let j=1;j<=10;j++)s+=svgT(X(j),20,j+'.',{s:12,a:'middle',c:'#7f8c8d'});
+  let k='',n='';
+  const reihe=(j0,y,t,stub,auf)=>{for(let j=j0;j<10;j++){k+=kante(X(j),y,X(j+1),y);if(stub)n+=stummel(X(j+1),y,auf)}for(let j=j0+1;j<=10;j++)n+=knoten(X(j),y,t)};
+  /* oben: lauter Treffer */
+  for(let j=0;j<10;j++)k+=kante(X(j),Y0,X(j+1),Y0);
+  if(v==='a'){for(let j=1;j<10;j++)n+=stummel(X(j),Y0,false);
+    k+=kante(X(0),Y0,X(1),Yr(10));n+=knoten(X(1),Yr(10),false);reihe(1,Yr(10),false,false);for(let j=1;j<10;j++)n+=stummel(X(j),Yr(10),true);
+    s+=svgT(X(5),Yr(5)+5,'… weitere Pfade, nicht gezeichnet …',{s:14,a:'middle',c:'#95a5a6'});
+    s+=svgT(X(10)+16,Yr(10)+5,bbSup('0,4¹⁰',15),{s:15,b:1,c:'#b03a2e'})}
+  else{for(let j=1;j<=10;j++){const r=11-j,y=Yr(r);k+=kante(X(j-1),Y0,X(j),y);n+=knoten(X(j),y,false);
+      for(let i=j;i<10;i++){k+=kante(X(i),y,X(i+1),y);n+=knoten(X(i+1),y,true)}
+      for(let i=j;i<10;i++)n+=stummel(X(i),y,false);s+=svgT(X(10)+16,y+5,bbSup('0,6⁹ · 0,4',14),{s:14,b:1,c:'#1f6fb2'})}}
+  for(let j=1;j<=10;j++)n+=knoten(X(j),Y0,true);
+  s+=svgT(X(10)+16,Y0+5,bbSup('0,6¹⁰',15),{s:15,b:1,c:'#1e8449'});
+  s+=k+`<circle cx="${X(0)}" cy="${Y0}" r="4.5" fill="#1b2631"/>`+n;
+  s+=svgT((X(0)+X(1))/2,Y0-7,'0,6',{s:11,a:'middle',c:'#1e8449',b:1});
+  s+=svgT(X(0)+4,106,'0,4',{s:11,a:'end',c:'#b03a2e',b:1});
+  s+=svgT(20,334,'T: Treffer (Wahrscheinlichkeit 0,6)',{s:13,c:'#566573'})+svgT(290,334,'F: Fehlwurf (Wahrscheinlichkeit 0,4)',{s:13,c:'#566573'});
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -10049,6 +10475,29 @@ const BILDER={
    s+=svgT(lx,190,'Jedes Feld ist ein Paar,',{s:15,c:'#34495e'})+svgT(lx,212,'zum Beispiel rot 2, blau 5.',{s:15,c:'#34495e'});
    s+=svgT(lx,248,'Gleiche Augensummen liegen',{s:15,c:'#34495e'})+svgT(lx,270,'auf einer Diagonale.',{s:15,c:'#34495e'});
    return s}},
+ baum10a:{alt:'Unvollständiges Baumdiagramm für 10 Würfe, es wächst von links nach rechts. Oben der Pfad mit 10 Treffern T, T, …, T, rechts daneben 0,6 hoch 10. Unten der Pfad mit 10 Fehlwürfen F, F, …, F, rechts daneben 0,4 hoch 10. Alle anderen Pfade sind nur angedeutet.',
+  unter:'Unvollständiger Baum für Bens 10 Würfe: nur der Pfad mit lauter Treffern und der Pfad mit lauter Fehlwürfen sind gezeichnet. T: Treffer (0,6), F: Fehlwurf (0,4).',
+  svg(){return bbBaum('a')}},
+ baum10b:{alt:'Unvollständiges Baumdiagramm für 10 Würfe, von links nach rechts. Oben der Pfad mit 10 Treffern. Von jeder Stufe dieses Pfades zweigt ein Fehlwurf F ab, danach folgen nur noch Treffer. So entstehen 10 Pfade mit genau einem Fehlwurf, der Fehlwurf liegt beim 10., 9., …, 1. Wurf. Jeder dieser Pfade hat die Wahrscheinlichkeit 0,6 hoch 9 mal 0,4.',
+  unter:'Die 10 Pfade mit genau 9 Treffern: Der Fehlwurf F kann beim 1., 2., … oder 10. Wurf passieren. Gestrichelt: Pfade mit weiteren Fehlwürfen (nicht gezeichnet).',
+  svg(){return bbBaum('b')}},
+ urnen:{alt:'Zwei gleiche Urnen mit 6 roten und 4 weißen Kugeln. Links: Ziehen mit Zurücklegen, die Kugel kommt nach jedem Zug zurück, die Wahrscheinlichkeit für Rot ist bei jedem Zug 6 von 10. Rechts: Ziehen ohne Zurücklegen, wenn jedes Mal Rot gezogen wird, ist die Wahrscheinlichkeit für Rot beim 1. Zug 6 von 10, beim 2. Zug 5 von 9 und beim 3. Zug 4 von 8.',
+  unter:'Eine Urne mit 6 roten und 4 weißen Kugeln, dreimal ziehen. Darunter die Wahrscheinlichkeit für Rot bei jedem Zug, wenn bisher immer Rot gezogen wurde.',
+  svg(){let s='';const rot='#e74c3c',weiss='#fdfefe';
+   const fr=(x,y,a,b,c)=>svgT(x,y-5,a,{s:17,b:1,a:'middle',c})+`<line x1="${x-13}" y1="${y}" x2="${x+13}" y2="${y}" stroke="${c}" stroke-width="1.8"/>`+svgT(x,y+17,b,{s:17,b:1,a:'middle',c});
+   const kugel=(x,y,f)=>`<circle cx="${x}" cy="${y}" r="11" fill="${f}" stroke="${f===rot?'#922b21':'#7f8c8d'}" stroke-width="1.8"/>`;
+   const urne=(cx,anz)=>{let o=`<path d="M${cx-62} 52 Q${cx-66} 160 ${cx-40} 168 L${cx+40} 168 Q${cx+66} 160 ${cx+62} 52" fill="#eaf2f8" stroke="#34495e" stroke-width="2.5"/><line x1="${cx-70}" y1="52" x2="${cx+70}" y2="52" stroke="#34495e" stroke-width="3"/>`;
+     const pos=[[-36,146],[-12,146],[12,146],[36,146],[-24,124],[0,124],[24,124],[-36,102],[-12,102],[12,102],[36,102]];
+     let i=0;for(let r=0;r<anz;r++)o+=kugel(cx+pos[i][0],pos[i++][1],rot);for(let w=0;w<4;w++)o+=kugel(cx+pos[i][0],pos[i++][1],weiss);return o};
+   s+=`<line x1="280" y1="14" x2="280" y2="326" stroke="#d5d8dc" stroke-width="2"/>`;
+   s+=svgT(140,30,'Mit Zurücklegen',{s:18,b:1,a:'middle',c:'#1e8449'})+svgT(420,30,'Ohne Zurücklegen',{s:18,b:1,a:'middle',c:'#b03a2e'});
+   s+=urne(140,6);s+=`<path d="M214 118 C252 104 252 52 214 40" fill="none" stroke="#1e8449" stroke-width="2.2"/><path d="M214 40 L226 38 L220 49 Z" fill="#1e8449"/>`+svgT(258,90,'zurück',{s:13,a:'end',c:'#1e8449',r:-90});
+   s+=urne(420,3);[0,1,2].forEach(j=>{s+=kugel(500+(j%2)*24,92+j*26,rot)});s+=svgT(536,72,'gezogen',{s:13,a:'end',c:'#b03a2e'});
+   [-70,0,70].forEach((d,j)=>{s+=svgT(140+d,200,(j+1)+'. Zug',{s:14,a:'middle',c:'#34495e'})+fr(140+d,236,'6','10','#1e8449');
+     s+=svgT(420+d,200,(j+1)+'. Zug',{s:14,a:'middle',c:'#34495e'})+fr(420+d,236,String(6-j),String(10-j),'#b03a2e')});
+   s+=svgT(140,290,'P(rot) bleibt gleich',{s:15,b:1,a:'middle',c:'#1e8449'})+svgT(420,290,'P(rot) ändert sich',{s:15,b:1,a:'middle',c:'#b03a2e'});
+   s+=svgT(140,316,'→ binomialverteilt',{s:15,a:'middle',c:'#1e8449'})+svgT(420,316,'→ nicht binomialverteilt',{s:15,a:'middle',c:'#b03a2e'});
+   return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -10281,7 +10730,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -10458,7 +10907,8 @@ const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez}).split('\n').map
 function kSol(t,I){
   if(isOffen(t))return{e:'Erwartungshorizont',z:tplRaw(t.lsg||'',I.vals,{}).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
   if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join(' · '),z:[]}}
-  if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+' = ':'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
+  if(t.typ==='tabelle'&&t.formel)return{e:tbZeilen(t,I,c=>String(tbShow(c,I)).replace(/^-(?=\d)/,'−')).join('; '),z:[]};
+  if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+(/[≈≤≥<>]$/.test(l)?' ':' = '):'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
   if(t.typ==='mc'){const s=t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / ');return{e:mcSol(t,I)+(s.length<=40?' '+s:''),z:kZw(t,I)}}
   if(t.typ==='zuord'||t.typ==='einordnen'||t.typ==='klick')return{e:docxSol(t,I)[0],z:kZw(t,I)};
   return{e:`${fmtE(t,I.ERG)} ${prettyU(t._disp)}`.trim(),z:kZw(t,I)};
@@ -10533,6 +10983,7 @@ function docxQ0(t,I,img,ind){
   if(t.typ==='teile'){b+=wpT(t,I,{});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
   if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));return b}
   b+=wpT(t,I,o);if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));
+  if(t.typ==='tabelle'&&t.formel)return b+tbZeilen(t,I,()=>'__________').map(s=>wp(s,{ind})).join('');
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
@@ -10548,6 +10999,7 @@ function docxSol(t,I){
   if(t.typ==='luecke')return[lkFilled(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='klick')return[t.zt?tplRaw(t.zt,I.vals,{}):'siehe Diagramm',tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='einordnen')return[einSol(t,I,false),tplRaw(t.lsg||'',I.vals,{})];
+  if(t.typ==='tabelle'&&t.formel)return[tbZeilen(t,I,c=>tbShow(c,I)).join('; '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='tabelle')return[tbCells(t).map(c=>tbShow(t.tab[c[0]][c[1]],I)).join(' | '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='mc')return[mcSol(t,I)+' '+t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / '),tplRaw(t.lsg||'',I.vals,{})];
   if(t.typ==='zuord')return[t.paare.map((p,i)=>tplRaw(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', '),tplRaw(t.lsg||'',I.vals,{})];

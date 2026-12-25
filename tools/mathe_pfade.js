@@ -2072,6 +2072,186 @@
   ]
  },
  {
+  "id": "v-m6-binomialverteilung",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Produktsatz, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
+  "titel": "Binomialverteilung",
+  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Produktsatz (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ben spielt Basketball. Bei Freiwürfen trifft er 60 % seiner Würfe. Im Training wirft er Serien zu je 10 Freiwürfen. **Wie viele Treffer schafft Ben in einer Serie? Probier ein paar Serien aus.**\n\n[[Animation basketball]]\n\n[[Klick]]\n\nMal 5, mal 7, selten 9 oder 10. Die Anzahl der Treffer X ist eine Zufallsvariable mit der Wertemenge {0, 1, 2, …, 10}. Hier lernst du, wie wahrscheinlich jeder dieser Werte ist, zum Beispiel **genau 9 Treffer**, und wie viele Treffer Ben im Mittel schafft."
+   },
+   {
+    "typ": "text",
+    "titel": "Lauter Treffer: der Produktsatz",
+    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Produktsatz**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
+   },
+   {
+    "typ": "text",
+    "titel": "Genau 9 Treffer",
+    "text": "**Wie wahrscheinlich sind genau 9 Treffer?**\n\nBei 9 Treffern geht genau ein Wurf daneben. Das kann der 1., der 2., … oder der 10. Wurf sein. Im Baum sind das 10 Pfade:\n\n[[Bild baum10b]]\n\n[[Klick]]\n\nAuf jedem dieser Pfade steht 9-mal 0,6 und einmal 0,4. Beim Multiplizieren spielt die Reihenfolge der Faktoren keine Rolle, also hat jeder dieser Pfade dieselbe Wahrscheinlichkeit 0,6[[^9]] · 0,4. Die Wahrscheinlichkeiten der 10 Pfade werden addiert:\n\n~ P(X = 9) = 10 · 0,6[[^9]] · 0,4 ≈ 0,040\n\nDie 10 ist die Anzahl der Möglichkeiten, den einen Fehlwurf auf die 10 Würfe zu verteilen."
+   },
+   {
+    "typ": "text",
+    "titel": "Genau 8 Treffer",
+    "text": "**Und genau 8 Treffer?** Jetzt gehen 2 der 10 Würfe daneben. Wie viele Pfade gibt es?\n\n[[Klick]]\n\nSo viele, wie es Möglichkeiten gibt, die 8 Treffer auf die 10 Würfe zu verteilen. Das zählt der Binomialkoeffizient (wie bei „Plätze auswählen“ im [[Lernpfad: Kombinatorik: Fakultät und Binomialkoeffizient]]):\n\n~ [[10 über 8]] = [[10 über 2]] = [[10 · 9 | 2]] = 45\n\nJeder dieser 45 Pfade hat die Wahrscheinlichkeit 0,6[[^8]] · 0,4[[^2]]:\n\n~ P(X = 8) = [[10 über 8]] · 0,6[[^8]] · 0,4[[^2]] ≈ 0,121\n\n**Probier es aus:** Wirf eine Serie. Unter jedem Wurf steht sein Faktor, unten die Wahrscheinlichkeit genau deiner Folge. Wie viele Folgen mit derselben Trefferzahl gibt es?\n\n[[Animation basketball-pfad]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Bernoulli-Formel",
+    "text": "Genauso geht es für jede Trefferzahl k:\n\n| k | P(X = k) |\n| 10 | [[10 über 10]] · 0,6[[^10]] · 0,4[[^0]] = 0,6[[^10]] |\n| 9 | [[10 über 9]] · 0,6[[^9]] · 0,4[[^1]] |\n| 8 | [[10 über 8]] · 0,6[[^8]] · 0,4[[^2]] |\n| 7 | [[10 über 7]] · 0,6[[^7]] · 0,4[[^3]] |\n| … | … |\n| 1 | [[10 über 1]] · 0,6[[^1]] · 0,4[[^9]] |\n| 0 | [[10 über 0]] · 0,6[[^0]] · 0,4[[^10]] = 0,4[[^10]] |\n\nDie beiden Hochzahlen ergeben zusammen immer 10. Das gilt für jede solche Serie:\n\n> **Bernoulli-Formel**\n> Ein Versuch mit zwei Ausgängen (Erfolg mit der Wahrscheinlichkeit p, Misserfolg mit 1 − p) wird n-mal unabhängig wiederholt. X ist die Anzahl der Erfolge. Dann gilt:\n> ~ P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]]\n> | Faktor | Bedeutung |\n> | p[[^k]] | k Erfolge |\n> | (1 − p)[[^n − k]] | n − k Misserfolge |\n> | [[n über k]] | Anzahl der Möglichkeiten, k Erfolge auf n Versuche zu verteilen |\n> X heißt dann **binomialverteilt** mit n und p, kurz X ~ Bin(n, p).\n\nDie Formel ist nach Jakob Bernoulli (1655–1705) benannt. Bens Trefferzahl ist binomialverteilt: X ~ Bin(n = 10, p = 0,6)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m6-b-begriffe",
+     "m6-bv-einsetzen",
+     "m6-bv-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bens ganze Verteilung",
+    "text": "Mit der Bernoulli-Formel bekommst du die ganze Verteilung von X ~ Bin(n = 10, p = 0,6). **Welche Trefferzahl ist am wahrscheinlichsten?**\n\n[[Spalten]]\n\n| k | P(X = k) |\n| 0 | 0,0001 |\n| 1 | 0,0016 |\n| 2 | 0,0106 |\n| 3 | 0,0425 |\n| 4 | 0,1115 |\n| 5 | 0,2007 |\n| 6 | 0,2508 |\n| 7 | 0,2150 |\n| 8 | 0,1209 |\n| 9 | 0,0403 |\n| 10 | 0,0060 |\n\n[[Spalte]]\n\n[[Grafik 1]]\n\n[[/Spalten]]\n\n**Summencheck:**\n\n~ 0,0001 + 0,0016 + … + 0,0060 = 1\n\n[[Klick]]\n\nAm wahrscheinlichsten sind 6 Treffer, aber auch das nur mit rund 25 %: In drei von vier Serien trifft Ben eben nicht genau 6-mal.\n\n**Probier es aus:** Lass Ben 1000 Serien werfen. Passen die blauen Säulen zu den schwarzen Strichen? Stell danach p = 0,5 ein. Was fällt dir auf?\n\n[[Animation basketball-verteilung]]\n\n[[Klick]]\n\nBei p = 0,5 ist die Verteilung symmetrisch um 5. Bei kleinem p liegen die hohen Stäbe links, bei großem p rechts.",
+    "graphs": [
+     {
+      "x": "k",
+      "y": "P(X = k)",
+      "xmin": -1,
+      "xmax": 11,
+      "xstep": 1,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8,
+       9,
+       10
+      ],
+      "ymin": 0,
+      "ymax": 0.3,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "stab": true,
+        "p": [
+         [
+          0,
+          0.0001
+         ],
+         [
+          1,
+          0.0016
+         ],
+         [
+          2,
+          0.0106
+         ],
+         [
+          3,
+          0.0425
+         ],
+         [
+          4,
+          0.1115
+         ],
+         [
+          5,
+          0.2007
+         ],
+         [
+          6,
+          0.2508
+         ],
+         [
+          7,
+          0.215
+         ],
+         [
+          8,
+          0.1209
+         ],
+         [
+          9,
+          0.0403
+         ],
+         [
+          10,
+          0.006
+         ]
+        ]
+       }
+      ],
+      "unter": "Stabdiagramm von X ~ Bin(n = 10, p = 0,6): Anzahl der Treffer bei Bens 10 Freiwürfen"
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Höchstens und mindestens",
+    "text": "**Wie wahrscheinlich trifft Ben höchstens 8-mal?**\n\n[[Klick]]\n\n„Höchstens 8“ heißt X ≤ 8, das sind die 9 Werte 0 bis 8. Schneller geht es mit dem Gegenereignis X ≥ 9, also 9 oder 10 Treffer:\n\n~ P(X ≤ 8) = 1 − P(X = 9) − P(X = 10)\n~  ≈ 1 − 0,0403 − 0,0060 ≈ 0,954\n\n| in Worten | kurz | Werte |\n| höchstens 8 | X ≤ 8 | 0, 1, …, 8 |\n| mindestens 8 | X ≥ 8 | 8, 9, 10 |\n| weniger als 8 | X < 8 | 0, 1, …, 7 |\n| mehr als 8 | X > 8 | 9, 10 |\n\n> **Mindestens ein Erfolg**\n> ~ P(X ≥ 1) = 1 − P(X = 0) = 1 − (1 − p)[[^n]]\n> Bei Ben: P(X ≥ 1) = 1 − 0,4[[^10]] ≈ 0,9999\n\n**Mit Technologie** musst du nichts addieren:\n\n| gesucht | GeoGebra | TI-Nspire |\n| P(X = 9) | Binomial(10, 0.6, 9, false) | binomPdf(10, 0.6, 9) |\n| P(X ≤ 8) | Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 0, 8) |\n| P(X ≥ 9) | 1 − Binomial(10, 0.6, 8, true) | binomCdf(10, 0.6, 9, 10) |\n\n„true“ heißt in GeoGebra: alle Werte bis k zusammen. Binomial(10, 0.6) zeichnet das Stabdiagramm, der Wahrscheinlichkeitsrechner zeigt die Werte auch direkt an. Achtung: Dezimalpunkt statt Komma."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie oft muss Ben werfen?",
+    "text": "Jetzt ist die Anzahl n der Würfe gesucht. **Wie oft muss Ben mindestens werfen, damit er mit einer Wahrscheinlichkeit von mindestens 99 % wenigstens einmal trifft?**\n\n[[Klick]]\n\n„Wenigstens einmal treffen“ heißt X ≥ 1. Mit dem Gegenereignis „kein Treffer“ ist P(X ≥ 1) = 1 − 0,4[[^n]]. Das soll mindestens 0,99 sein:\n\n~ 1 − 0,4[[^n]] ≥ 0,99 | − 1\n~ −0,4[[^n]] ≥ −0,01 | · (−1)\n~ 0,4[[^n]] ≤ 0,01 | ln\n~ n · ln 0,4 ≤ ln 0,01 | : ln 0,4\n~ n ≥ [[ln 0,01 | ln 0,4]] ≈ 5,03\n\nAchtung: ln 0,4 ist negativ. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Ungleichheitszeichen um.\n\nDie Anzahl der Würfe ist eine ganze Zahl, also wird **aufgerundet: Ben braucht mindestens 6 Würfe.** Die Kontrolle zeigt, warum 5 nicht reicht:\n\n| n | P(X ≥ 1) = 1 − 0,4[[^n]] |\n| 5 | 0,9898, also zu wenig |\n| 6 | 0,9959, das reicht |\n\n> **„Wie oft“-Aufgaben**\n> Wie oft muss man einen Versuch mindestens wiederholen, damit mit einer Wahrscheinlichkeit von mindestens q wenigstens ein Erfolg eintritt?\n> ~ 1 − (1 − p)[[^n]] ≥ q\n> Nach n auflösen (mit dem Logarithmus, Ungleichheitszeichen beachten) und auf die nächste ganze Zahl **aufrunden**.\n\n**Mit Technologie:** Löse die Gleichung und runde auf: in GeoGebra CAS Löse(1 - 0.4^n = 0.99, n), am TI-Nspire solve(1-0.4^n=0.99,n). Beide liefern n ≈ 5,03, also 6 Würfe."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m6-bv-worte",
+     "m6-bv-marie",
+     "m6-bv-wieoft",
+     "m6-bv-wieoft-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Erwartungswert und Standardabweichung",
+    "text": "**Wie viele Treffer schafft Ben im Mittel pro Serie?**\n\n[[Klick]]\n\nEigentlich logisch: Er trifft 60 % seiner Würfe, also im Mittel 60 % von 10 Würfen:\n\n~ E(X) = n · p = 10 · 0,6 = 6\n\nMit der Formel aus dem [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]] und der Tabelle kommt genau dasselbe heraus, nur viel mühsamer. Auch für die Varianz gibt es bei der Binomialverteilung eine kurze Formel:\n\n> **Erwartungswert und Standardabweichung der Binomialverteilung**\n> ~ E(X) = μ = n · p\n> ~ V(X) = n · p · (1 − p)\n> ~ σ = √(n · p · (1 − p))\n\nBei Ben ist σ = √(10 · 0,6 · 0,4) = √2,4 ≈ 1,55. Die Standardabweichung σ („sigma“) misst, wie stark die Trefferzahlen um den Erwartungswert μ („mü“) streuen.\n\n**Probier es aus:** Lass Ben 1000 Serien werfen. In wie vielen Serien liegt X im orangen Band zwischen μ − σ ≈ 4,45 und μ + σ ≈ 7,55?\n\n[[Animation basketball-sigma]]\n\n[[Klick]]\n\nIn rund zwei Dritteln der Serien trifft Ben 5-, 6- oder 7-mal: P(5 ≤ X ≤ 7) ≈ 0,67.\n\n**Und wenn Ben trainiert und 80 % trifft?** Dann ist E(X) = 8 und σ = √1,6 ≈ 1,26: Er trifft öfter, und die Trefferzahlen streuen weniger. Stell es in der Simulation ein."
+   },
+   {
+    "typ": "text",
+    "titel": "Wann ist X binomialverteilt?",
+    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Der Produktsatz gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m6-bv-training",
+     "m6-b-modell",
+     "m6-bv-tennis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Produktsatz | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-bv-st-2aus5",
+     "m6-bv-st-luecke",
+     "m6-bv-st-kugeln",
+     "m6-bv-st-wuerfel"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,
