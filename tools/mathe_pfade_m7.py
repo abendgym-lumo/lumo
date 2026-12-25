@@ -268,6 +268,17 @@ Bei x = −2. Bis dahin ist f > 0, also steigt F. Danach ist f < 0, also fällt 
 > | Hoch- oder Tiefpunkt | Wendepunkt |
 > | Polynom vom Grad n | Polynom vom Grad n\u00a0+\u00a01 |
 
+[[Klick]]
+
+**Der NEW-Trick:** Schreib unter den Graphen von f das Wort **NEW** für **N**ullstelle, **E**xtremstelle und **W**endestelle. Bei F rückt das Wort um einen Platz nach links:
+
+| Graph von F | **N** | **E** | **W** | |
+| Graph von f | | **N** | **E** | **W** |
+
+Senkrecht gelesen: Wo f eine Nullstelle mit Vorzeichenwechsel hat, hat F eine Extremstelle. Wo f eine Extremstelle hat, hat F eine Wendestelle. Bei f(x) = x² − 4: Nullstellen −2 und 2, also Extremstellen von F; Tiefpunkt bei 0, also Wendestelle von F.
+
+Über dem N von F steht bei f nichts: Wo F Nullstellen hat, verrät dir f nicht, denn F ist nur bis auf + C festgelegt.
+
 Das kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′.""")
 
 A('Übung 4', ['m7-ir-potenz', 'm7-sf-graph'])
@@ -284,6 +295,7 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 | f > 0 bzw. f < 0 | F steigt bzw. F fällt |
 | Vorzeichenwechsel von f | Extremstelle von F |
 | Extremstelle von f | Wendestelle von F |
+| NEW-Trick | bei F rückt NEW um einen Platz nach links |
 
 **Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.
 
@@ -291,8 +303,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-luecke', 'm7-sf-st-zuord', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 6,
-              'neu': 'Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 7,
+              'neu': 'Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
