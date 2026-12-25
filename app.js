@@ -112,7 +112,17 @@
   // ---------- 1) Antwort von Microsoft? Dann nur die Redirect-Bridge ausführen ----------
   var url = location.search + location.hash;
   if (/[?#&](code|error)=/.test(url) && /[?#&]state=/.test(url)) {
-    window.msalRedirectBridge.broadcastResponseToMainFrame().catch(function (e) {
+    // Zurück zur Ausgangsseite. Unterscheidet sie sich nur im #-Teil (Beitrittslink, #kurs=…), springt der Browser bloß zum Anker
+    // und lädt nicht neu; Lumo bliebe dann 30 s bei „Lumo wird geladen“ hängen. Darum Adresse setzen und ausdrücklich neu laden.
+    var zurueck = {
+      navigateInternal: function (ziel) {
+        var z = new URL(ziel, location.href);
+        if (z.origin === location.origin && z.pathname === location.pathname && z.search === location.search) { history.replaceState(null, "", z.href); location.reload(); }
+        else location.replace(z.href);
+        return new Promise(function () {});
+      }
+    };
+    window.msalRedirectBridge.broadcastResponseToMainFrame(zurueck).catch(function (e) {
       show(h("div", { class: "card" }, h("h2", { text: "Anmeldung fehlgeschlagen" }), h("p", { class: "muted", text: String(e && e.message || e) }),
         h("a", { class: "btn", href: APP_URL, text: "Zurück zu Lumo" })));
     });
@@ -149,11 +159,12 @@
     pca.logoutRedirect({ account: konto });
   }
 
+  function freigabeFehler() { var f = new Error("Die Freigabe für SharePoint fehlt noch (Administrator-Zustimmung)."); f.status = 403; f.freigabe = true; return f; }
   async function token(scopes) {
     if (scopes) {
       // SharePoint-Zugriff nur still anfragen: fehlt die Freigabe, arbeitet Lumo lokal weiter statt die Anmeldung zu blockieren
       try { return (await pca.acquireTokenSilent({ scopes: scopes, account: konto })).accessToken; }
-      catch (e) { var f = new Error("Die Freigabe für SharePoint fehlt noch (Administrator-Zustimmung)."); f.status = 403; f.freigabe = true; throw f; }
+      catch (e) { throw freigabeFehler(); }
     }
     try {
       return (await pca.acquireTokenSilent({ scopes: SCOPES, account: konto })).accessToken;
@@ -333,8 +344,10 @@
     } catch (e) {
       console.warn(e); spFehler = e; daten = ldbLesen();
     }
-    daten.forEach(function (d) { if (d.inhalt) { themenAlt(d.inhalt); if (d.inhalt.kurs) themenAlt(d.inhalt.kurs); } });
+    speicherMerken(spFehler);
+    themenAltAlle();
   }
+  function themenAltAlle() { daten.forEach(function (d) { if (d.inhalt) { themenAlt(d.inhalt); if (d.inhalt.kurs) themenAlt(d.inhalt.kurs); } }); }
   // Umbenannte Themengebiete (z. B. Physik nach den Matura-Themenpools 2026): alte Namen ersetzen, Themen außerhalb des Plans der Schulart weglassen
   function themenAlt(k) {
     var u = k && F[k.fach] && F[k.fach].umbenannt;
@@ -344,6 +357,29 @@
       themen = standardThemen(k.fach, k.modul, sa).concat(themen.filter(function (th) { return alt.indexOf(th) < 0; }));
     themen.forEach(function (th) { (erlaubt.indexOf(th) >= 0 ? [th] : u[th] || [th]).forEach(function (x) { if (a.indexOf(x) < 0 && (!erlaubt.length || erlaubt.indexOf(x) >= 0)) a.push(x); }); });
     k.themen = a;
+  }
+  // Solange die SharePoint-Freigabe fehlt, liegen alle Daten im Browser. Lumo merkt sich das und zeigt die Seite sofort,
+  // statt bei jedem Öffnen auf eine Anfrage zu warten, die nicht gelingen kann (nach einem Tag Pause bis zu 20 s).
+  // Im Hintergrund wird weiter geprüft: Ist die Freigabe da, verwendet Lumo ab dem nächsten Öffnen SharePoint.
+  var SPM = "lumo.speicher", SPM_TAGE = 7;
+  function ohneFreigabeGemerkt() {
+    try { var m = JSON.parse(localStorage.getItem(SPM)); return !!m && m.art === "lokal" && Date.now() - m.ts < SPM_TAGE * 864e5; } catch (e) { return false; }
+  }
+  function speicherMerken(f) {
+    try {
+      var alt = JSON.parse(localStorage.getItem(SPM));
+      if (!f) localStorage.setItem(SPM, JSON.stringify({ art: "sp", ts: Date.now() }));
+      // War SharePoint in diesem Browser schon einmal verbunden, ist ein Fehler nur vorübergehend: nie auf „lokal“ zurückfallen
+      else if (f.freigabe && !(alt && alt.art === "sp")) localStorage.setItem(SPM, JSON.stringify({ art: "lokal", ts: Date.now() }));
+    } catch (e) {}
+  }
+  // Name aus dem Microsoft-Profil dieses Kontos (für die Begrüßung), wird beim Abmelden gelöscht
+  var PROFIL = "lumo.profil";
+  function profilGemerkt() { try { var p = JSON.parse(localStorage.getItem(PROFIL)); return p && p.konto === ich() ? p.profil : null; } catch (e) { return null; } }
+  function profilMerken() { try { localStorage.setItem(PROFIL, JSON.stringify({ konto: ich(), profil: { displayName: profil.displayName, givenName: profil.givenName } })); } catch (e) {} }
+  function lokalStarten() {
+    spFehler = freigabeFehler(); daten = ldbLesen(); themenAltAlle();
+    token(SP_SCOPES).then(function () { speicherMerken(null); }, function () {});
   }
   async function zeileNeu(art, kurs, inhalt) {
     if (lokal()) {
@@ -461,7 +497,7 @@
       kurse: kurse.map(function (k) { var o = kursKurz(k); if (alsLehrkraft) o.n = beitritte(k.id).length; return o; }), ts: Date.now()
     }));
   }
-  function abmeldenUndAufraeumen() { localStorage.removeItem("lumo.sitzung"); abmelden(); }
+  function abmeldenUndAufraeumen() { localStorage.removeItem("lumo.sitzung"); localStorage.removeItem(PROFIL); abmelden(); }
   function werkzeugLink(k, extra) {
     var w = F[k.fach] && F[k.fach].werkzeuge;
     if (!w) return null;
@@ -943,10 +979,13 @@
       if (!konto) return startSeite("Die Anmeldung hat nicht geklappt: " + (e.errorMessage || e.message || e));
     }
     if (!konto) return route();
+    if (ohneFreigabeGemerkt() && (profil = profilGemerkt())) { lokalStarten(); return route(); }
     show(h("p", { class: "muted", text: "Daten werden geladen …" }));
-    try { profil = await graph("/me?$select=displayName,givenName,surname,mail"); }
-    catch (e) { console.warn(e); profil = null; profilFehler = true; }
-    await laden();
+    // Profil und Daten gleichzeitig holen, nicht nacheinander
+    await Promise.all([
+      graph("/me?$select=displayName,givenName,surname,mail").then(function (p) { profil = p; profilMerken(); }, function (e) { console.warn(e); profilFehler = true; }),
+      laden()
+    ]);
     route();
   })();
 })();
