@@ -226,5 +226,176 @@
    "m8-ws-pk-broetchen",
    "m8-ws-pk-nv-param"
   ]
+ },
+ {
+  "id": "pk-m6-aenderungsraten",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Änderungsraten",
+  "beschr": "Passt zum Lernpfad „Änderungsraten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-ae-tank",
+   "m6-ae-bevoelkerung",
+   "m6-pk-ae-ballon",
+   "m6-pk-ae-zuord",
+   "m6-pk-ae-graph",
+   "m6-pk-ae-luecke",
+   "m6-pk-ae-param",
+   "m6-pk-ae-woelfe",
+   "m6-pk-ae-param-t2"
+  ]
+ },
+ {
+  "id": "pk-m6-ableitungsregeln",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Ableitungsregeln",
+  "beschr": "Passt zum Lernpfad „Ableitungsregeln“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-ar-ableiten",
+   "m6-pk-ar-wert",
+   "m6-pk-ar-2aus5",
+   "m6-pk-ar-zuord",
+   "m6-pk-ar-sin",
+   "m6-pk-ar-luecke",
+   "m6-pk-ar-bruch",
+   "m6-pk-ar-ski",
+   "m6-pk-ar-efkt"
+  ]
+ },
+ {
+  "id": "pk-m6-ableitung-anwenden",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Mit der Ableitung arbeiten",
+  "beschr": "Passt zum Lernpfad „Mit der Ableitung arbeiten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-d-tangente",
+   "m6-w-deuten",
+   "m6-pk-aa-teich",
+   "m6-pk-aa-stelle",
+   "m6-pk-aa-tangente",
+   "m6-pk-aa-naeherung",
+   "m6-pk-aa-k",
+   "m6-pk-aa-getraenk",
+   "m6-pk-aa-param"
+  ]
+ },
+ {
+  "id": "pk-m6-graphisch-ableiten",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Graphisch ableiten",
+  "beschr": "Passt zum Lernpfad „Graphisch ableiten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-ga-luecke",
+   "m6-pk-ga-ablesen",
+   "m6-d-fstrich-graph",
+   "m6-pk-ga-zuord",
+   "m6-pk-ga-2aus5",
+   "m6-pk-ga-wende",
+   "m6-pk-ga-gleich",
+   "m6-pk-ga-stausee"
+  ]
+ },
+ {
+  "id": "pk-m6-kurvendiskussion",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Kurvendiskussion",
+  "beschr": "Passt zum Lernpfad „Kurvendiskussion“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-d-kruemmung",
+   "m6-d-hochpunkt",
+   "m6-pk-kd-2aus5",
+   "m6-pk-kd-zuord",
+   "m6-pk-kd-param",
+   "m6-pk-kd-x4",
+   "m6-pk-kd-blutzucker",
+   "m6-pk-kd-kosten",
+   "m6-pk-kd-skipiste",
+   "m6-pk-kd-param-t2"
+  ]
+ },
+ {
+  "id": "pk-m6-funktionen-aufsuchen",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Aufsuchen von Funktionen",
+  "beschr": "Passt zum Lernpfad „Aufsuchen von Funktionen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-af-prop",
+   "m6-pk-af-handwerker",
+   "m6-pk-af-gewitter",
+   "m6-pk-af-bakterien",
+   "m6-pk-af-symm",
+   "m6-pk-af-zuord",
+   "m6-pk-af-erloes",
+   "m6-pk-af-radweg",
+   "m6-pk-af-t2"
+  ]
+ },
+ {
+  "id": "pk-m6-zufallsvariable",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Zufallsvariable und Wahrscheinlichkeitsverteilung",
+  "beschr": "Passt zum Lernpfad „Zufallsvariable und Wahrscheinlichkeitsverteilung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-zv-muenzen",
+   "m6-v-stab",
+   "m6-pk-zv-wuerfel123",
+   "m6-pk-zv-2aus5",
+   "m6-pk-zv-zuord",
+   "m6-pk-zv-luecke",
+   "m6-pk-zv-werte",
+   "m6-pk-zv-wuerfeln",
+   "m6-pk-zv-rad"
+  ]
+ },
+ {
+  "id": "pk-m6-erwartungswert",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Erwartungswert, Varianz und Standardabweichung",
+  "beschr": "Passt zum Lernpfad „Erwartungswert, Varianz und Standardabweichung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-v-fair",
+   "m6-v-erwartung",
+   "m6-v-wuerfel-2aus5",
+   "m6-pk-ew-spielwuerfel",
+   "m6-pk-ew-transform",
+   "m6-pk-ew-sigma",
+   "m6-pk-ew-fair",
+   "m6-pk-ew-quiz",
+   "m6-pk-ew-lotterie"
+  ]
+ },
+ {
+  "id": "pk-m6-kombinatorik",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Kombinatorik: Fakultät und Binomialkoeffizient",
+  "beschr": "Passt zum Lernpfad „Kombinatorik: Fakultät und Binomialkoeffizient“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-f-kuerzen",
+   "m6-f-auswahl",
+   "m6-f-team",
+   "m6-pk-kb-zuord",
+   "m6-pk-kb-2aus5",
+   "m6-pk-kb-lotto",
+   "m6-pk-kb-fuenf",
+   "m6-pk-kb-antwort",
+   "m6-pk-kb-pizza"
+  ]
  }
 ]

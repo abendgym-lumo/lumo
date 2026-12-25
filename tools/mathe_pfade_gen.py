@@ -1992,7 +1992,24 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':10,'neu':'Fassung 10: Formeln in den M
 import pathlib
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
-pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+# M6: Aufgabenpakete (Hausübung für etwa eine Woche) zu jedem Lernpfad, Johannes 25.12.2026, 17:05
+PKV_M6 = 1
+PKNEU_M6 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.'
+PAKETE_M6 = []
+for _kurz, _titel, _ids in [
+  ('aenderungsraten', 'Änderungsraten', ['m6-pk-ae-tank', 'm6-ae-bevoelkerung', 'm6-pk-ae-ballon', 'm6-pk-ae-zuord', 'm6-pk-ae-graph', 'm6-pk-ae-luecke', 'm6-pk-ae-param', 'm6-pk-ae-woelfe', 'm6-pk-ae-param-t2']),
+  ('ableitungsregeln', 'Ableitungsregeln', ['m6-pk-ar-ableiten', 'm6-pk-ar-wert', 'm6-pk-ar-2aus5', 'm6-pk-ar-zuord', 'm6-pk-ar-sin', 'm6-pk-ar-luecke', 'm6-pk-ar-bruch', 'm6-pk-ar-ski', 'm6-pk-ar-efkt']),
+  ('ableitung-anwenden', 'Mit der Ableitung arbeiten', ['m6-d-tangente', 'm6-w-deuten', 'm6-pk-aa-teich', 'm6-pk-aa-stelle', 'm6-pk-aa-tangente', 'm6-pk-aa-naeherung', 'm6-pk-aa-k', 'm6-pk-aa-getraenk', 'm6-pk-aa-param']),
+  ('graphisch-ableiten', 'Graphisch ableiten', ['m6-pk-ga-luecke', 'm6-pk-ga-ablesen', 'm6-d-fstrich-graph', 'm6-pk-ga-zuord', 'm6-pk-ga-2aus5', 'm6-pk-ga-wende', 'm6-pk-ga-gleich', 'm6-pk-ga-stausee']),
+  ('kurvendiskussion', 'Kurvendiskussion', ['m6-d-kruemmung', 'm6-d-hochpunkt', 'm6-pk-kd-2aus5', 'm6-pk-kd-zuord', 'm6-pk-kd-param', 'm6-pk-kd-x4', 'm6-pk-kd-blutzucker', 'm6-pk-kd-kosten', 'm6-pk-kd-skipiste', 'm6-pk-kd-param-t2']),
+  ('funktionen-aufsuchen', 'Aufsuchen von Funktionen', ['m6-pk-af-prop', 'm6-pk-af-handwerker', 'm6-pk-af-gewitter', 'm6-pk-af-bakterien', 'm6-pk-af-symm', 'm6-pk-af-zuord', 'm6-pk-af-erloes', 'm6-pk-af-radweg', 'm6-pk-af-t2']),
+  ('zufallsvariable', 'Zufallsvariable und Wahrscheinlichkeitsverteilung', ['m6-pk-zv-muenzen', 'm6-v-stab', 'm6-pk-zv-wuerfel123', 'm6-pk-zv-2aus5', 'm6-pk-zv-zuord', 'm6-pk-zv-luecke', 'm6-pk-zv-werte', 'm6-pk-zv-wuerfeln', 'm6-pk-zv-rad']),
+  ('erwartungswert', 'Erwartungswert, Varianz und Standardabweichung', ['m6-v-fair', 'm6-v-erwartung', 'm6-v-wuerfel-2aus5', 'm6-pk-ew-spielwuerfel', 'm6-pk-ew-transform', 'm6-pk-ew-sigma', 'm6-pk-ew-fair', 'm6-pk-ew-quiz', 'm6-pk-ew-lotterie']),
+  ('kombinatorik', 'Kombinatorik: Fakultät und Binomialkoeffizient', ['m6-f-kuerzen', 'm6-f-auswahl', 'm6-f-team', 'm6-pk-kb-zuord', 'm6-pk-kb-2aus5', 'm6-pk-kb-lotto', 'm6-pk-kb-fuenf', 'm6-pk-kb-antwort', 'm6-pk-kb-pizza'])]:
+    PAKETE_M6.append({'id': 'pk-m6-' + _kurz, 'm': 6, 'v': PKV_M6, 'neu': PKNEU_M6, 'titel': 'Übung: ' + _titel,
+                      'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, '
+                                'dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.', 'aufgaben': _ids})
+pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + PAKETE_M6, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */\n'+json.dumps(v,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print('ok', len(aenderungsraten), len(ableitungsregeln), len(ableitung_anwenden))
