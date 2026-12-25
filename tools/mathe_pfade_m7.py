@@ -128,19 +128,25 @@ Das Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines G
 
 Beim Auto heißt das: v(t) = ∫ a(t) dt und s(t) = ∫ v(t) dt.""")
 
-T('Die Potenzregel', """Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:
+T('Die Potenzregel entdecken', """Bei x² hast du durch Probieren eine Stammfunktion gefunden. Jetzt probierst du systematisch: Wähle f(x) = x, dann x² und x³, und tippe einen Term für F(x) ein. Lumo leitet ihn sofort ab. Du hast es, wenn die Probe F′(x) = f(x) zeigt.
+
+[[Animation stammprobe]]
+
+Wer schnell ist, probiert auch f(x) = x⁷.
+
+**Was passiert beim Integrieren mit der Hochzahl, und durch welche Zahl dividierst du?**""")
+
+T('Die Potenzregel', """Deine Ergebnisse aus dem Probierfeld im Überblick:
 
 | f(x) | F(x) | Probe |
 | x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |
 | x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |
 | x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |
 
-**Was passiert mit der Hochzahl?**
-
 [[Klick]]
 
 > **Potenzregel fürs Integrieren**
-> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
+> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
 > Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.
 
 Beispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓
@@ -281,8 +287,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-luecke', 'm7-sf-st-zuord', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
@@ -343,7 +349,7 @@ Wie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz
 Probe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.
 
 > **Zur Erinnerung: Potenzregel**
-> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
+> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)
 > Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.
 
 Für n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.""", [g_baum])
@@ -456,8 +462,8 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-luecke', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
 
-PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 2,
-              'neu': 'Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 3,
+              'neu': 'Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})

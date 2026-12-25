@@ -184,7 +184,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
 .binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
-.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.sp-ein{flex-wrap:wrap;align-items:center}.anim-ctl label.sp-l{font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.praes .anim-ctl label.sp-l{font-size:.85em}.praes .sp-tip{font-size:.6em!important}.sprob .par-info{margin-bottom:8px}.sp-in{font:inherit;font-weight:400;font-size:1.05em;padding:6px 10px;width:min(260px,60vw);border:2px solid #1f4e9e;border-radius:8px;background:#fff;color:#111}.sp-in:focus{outline:3px solid #f1c40f;outline-offset:1px}.sp-tip{margin:4px 0 0;flex-basis:100%;font-size:.85em;color:#555}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
@@ -5601,8 +5601,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-stammfunktion",
   "m": 7,
-  "v": 3,
-  "neu": "Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
+  "v": 4,
+  "neu": "Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
   "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
@@ -5637,8 +5637,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
+    "titel": "Die Potenzregel entdecken",
+    "text": "Bei x² hast du durch Probieren eine Stammfunktion gefunden. Jetzt probierst du systematisch: Wähle f(x) = x, dann x² und x³, und tippe einen Term für F(x) ein. Lumo leitet ihn sofort ab. Du hast es, wenn die Probe F′(x) = f(x) zeigt.\n\n[[Animation stammprobe]]\n\nWer schnell ist, probiert auch f(x) = x⁷.\n\n**Was passiert beim Integrieren mit der Hochzahl, und durch welche Zahl dividierst du?**"
+   },
+   {
+    "typ": "text",
     "titel": "Die Potenzregel",
-    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nFür n = 0 gilt ∫ 1 dx = x + C. Die Regel gilt auch für negative und gebrochene Hochzahlen, das übst du weiter hinten. Nur für n = −1 geht sie nicht: Dann müsstest du durch n + 1 = 0 dividieren. Für [[1 | x]] = x⁻¹ gibt es eine eigene Regel im Lernpfad „Integrationsregeln“."
+    "text": "Deine Ergebnisse aus dem Probierfeld im Überblick:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nFür n = 0 gilt ∫ 1 dx = x + C. Die Regel gilt auch für negative und gebrochene Hochzahlen, das übst du weiter hinten. Nur für n = −1 geht sie nicht: Dann müsstest du durch n + 1 = 0 dividieren. Für [[1 | x]] = x⁻¹ gibt es eine eigene Regel im Lernpfad „Integrationsregeln“."
    },
    {
     "typ": "text",
@@ -5734,8 +5739,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-integrationsregeln",
   "m": 7,
-  "v": 2,
-  "neu": "Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
+  "v": 3,
+  "neu": "Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
@@ -5747,7 +5752,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wiederholung: Wurzeln beim Baum",
-    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nWie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz schreiben, [[1 | √t]] = t[[^−½]]. Dann die Potenzregel: −½ + 1 = ½, durch ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
+    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nWie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz schreiben, [[1 | √t]] = t[[^−½]]. Dann die Potenzregel: −½ + 1 = ½, durch ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -11235,6 +11240,125 @@ ANIM.stammfamilie={unter:'Alle Funktionen F(x) = x² + C haben die Ableitung 2x.
 ANIM.stammgraph2={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken).',
  liste:[['x² − 4','quad'],['x','lin']],start:'quad',init:ANIM.stammgraph.init};
 
+/* ---------- patch107: Probierfeld stammprobe („experimentelle Mathematik“, Johannes 25.12., 22:30) ----------
+   Studierende tippen F(x) ein, Lumo leitet sofort ab (Probe mit Zwischenschritt) und zeichnet F′ über f.
+   Rechnet exakt mit Brüchen: Summen von Potenzen c · xᵉ (auch negative und gebrochene Hochzahlen). */
+const SPQ={
+ g:(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){[a,b]=[b,a%b]}return a||1},
+ q(n,d){if(d===undefined)d=1;if(!d)throw'div0';if(d<0){n=-n;d=-d}const g=SPQ.g(n,d);n/=g;d/=g;if(!isFinite(n)||Math.abs(n)>1e12||d>1e12)throw'gross';return{n:n||0,d}},
+ add:(a,b)=>SPQ.q(a.n*b.d+b.n*a.d,a.d*b.d),
+ mul:(a,b)=>SPQ.q(a.n*b.n,a.d*b.d),
+ inv:a=>SPQ.q(a.d,a.n),
+ neg:a=>({n:-a.n||0,d:a.d}),
+ eq:(a,b)=>a.n===b.n&&a.d===b.d,
+ k:a=>a.n+'/'+a.d
+};
+const SPP={
+ mono:(c,e)=>{const m=new Map();if(c.n)m.set(SPQ.k(e),{e,c});return m},
+ add(a,b){const m=new Map();for(const[k,v]of a)m.set(k,{e:v.e,c:v.c});for(const[k,v]of b){const o=m.get(k);const c=o?SPQ.add(o.c,v.c):v.c;if(c.n)m.set(k,{e:v.e,c});else m.delete(k)}return m},
+ neg(a){const m=new Map();for(const[k,v]of a)m.set(k,{e:v.e,c:SPQ.neg(v.c)});return m},
+ mul(a,b){let m=new Map();for(const v of a.values())for(const w of b.values())m=SPP.add(m,SPP.mono(SPQ.mul(v.c,w.c),SPQ.add(v.e,w.e)));return m},
+ konst(a){if(!a.size)return SPQ.q(0);if(a.size===1&&a.has('0/1'))return a.get('0/1').c;return null},
+ pow(a,k){if(k.d===1&&k.n>=0&&k.n<=8){let r=SPP.mono(SPQ.q(1),SPQ.q(0));for(let i=0;i<k.n;i++)r=SPP.mul(r,a);return r}
+  if(a.size!==1)throw'pot';const v=[...a.values()][0];let c=SPQ.q(1);
+  if(k.d===1){const b=k.n<0?SPQ.inv(v.c):v.c;for(let i=0;i<Math.abs(k.n);i++)c=SPQ.mul(c,b)}else{if(!(v.c.n===1&&v.c.d===1))throw'pot'}
+  return SPP.mono(c,SPQ.mul(v.e,k))},
+ div(a,b){if(b.size!==1)throw'div';const v=[...b.values()][0];return SPP.mul(a,SPP.mono(SPQ.inv(v.c),SPQ.neg(v.e)))},
+ abl(a){let m=new Map();for(const v of a.values())if(v.e.n)m=SPP.add(m,SPP.mono(SPQ.mul(v.c,v.e),SPQ.add(v.e,SPQ.q(-1))));return m},
+ eq(a,b){if(a.size!==b.size)return false;for(const[k,v]of a){const w=b.get(k);if(!w||!SPQ.eq(v.c,w.c))return false}return true},
+ terme:a=>[...a.values()].sort((u,v)=>v.e.n/v.e.d-u.e.n/u.e.d),
+ fn:a=>{const T=[...a.values()];return x=>T.reduce((s,v)=>s+v.c.n/v.c.d*Math.pow(x,v.e.n/v.e.d),0)}
+};
+const SPH='⁻⁰¹²³⁴⁵⁶⁷⁸⁹';
+function spParse(src){
+ let s=String(src).replace(/^\s*F\s*\(\s*x\s*\)\s*=/i,'').replace(/[·×⋅]/g,'*').replace(/:/g,'/').replace(/[−–]/g,'-').replace(/,/g,'.').replace(/\s+/g,'')
+  .replace(/½/g,'(1/2)').replace(/⅓/g,'(1/3)').replace(/⅔/g,'(2/3)').replace(/¼/g,'(1/4)').replace(/¾/g,'(3/4)')
+  .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,m=>'^('+[...m].map(c=>{const j=SPH.indexOf(c);return j===0?'-':String(j-1)}).join('')+')')
+  .replace(/sqrt/gi,'√').replace(/X/g,'x');
+ if(!s)return null;
+ if(/[a-wyzA-WYZ]/.test(s))throw'var';
+ let i=0;const pk=()=>s[i];
+ const startF=c=>c!==undefined&&/[0-9.x(√]/.test(c);
+ const expr=()=>{let a=term();while(pk()==='+'||pk()==='-'){const o=s[i++];const b=term();a=o==='+'?SPP.add(a,b):SPP.add(a,SPP.neg(b))}return a};
+ const term=()=>{let a=unary();for(;;){const c=pk();if(c==='*'){i++;a=SPP.mul(a,unary())}else if(c==='/'){i++;a=SPP.div(a,unary())}else if(startF(c))a=SPP.mul(a,power());else return a}};
+ const unary=()=>{if(pk()==='-'){i++;return SPP.neg(unary())}if(pk()==='+'){i++;return unary()}return power()};
+ const hz=()=>{if(pk()==='-'){i++;return SPP.neg(hz())}if(pk()==='+'){i++;return hz()}return atom()};
+ const power=()=>{let b=atom();if(pk()==='^'){i++;const e=SPP.konst(hz());if(!e)throw'hz';b=SPP.pow(b,e)}return b};
+ const atom=()=>{const c=pk();
+  if(c==='('){i++;const a=expr();if(pk()!==')')throw'klammer';i++;return a}
+  if(c==='x'){i++;return SPP.mono(SPQ.q(1),SPQ.q(1))}
+  if(c==='√'){i++;return SPP.pow(atom(),SPQ.q(1,2))}
+  const m=/^(\d+\.?\d*|\.\d+)/.exec(s.slice(i));if(m){i+=m[0].length;const[g,f='']=m[0].split('.');return SPP.mono(SPQ.q(+((g||'0')+f),Math.pow(10,f.length)),SPQ.q(0))}
+  throw'zeichen'};
+ const r=expr();if(i<s.length)throw pk()===')'?'klammer':'rest';return r}
+const spP10=q=>q>1&&/^10*$/.test(String(q));
+const spZahl=(p,q)=>q===1?String(p):spP10(q)?String(p/q).replace('.',','):`[[${p} | ${q}]]`;
+const spX=e=>{if(!e.n)return'';if(e.d===1)return e.n===1?'x':'x'+(e.n<0?'⁻':'')+String(Math.abs(e.n)).split('').map(c=>SPH[+c+1]).join('');
+ const u={'1/2':'½','-1/2':'−½'}[e.n+'/'+e.d];return'x[[^'+(u||(e.n<0?'−':'')+Math.abs(e.n)+'/'+e.d)+']]'};
+function spTerm(c,e){const p=Math.abs(c.n),q=c.d,xs=spX(e);
+ if(!xs)return spZahl(p,q);
+ if(q===1)return(p===1?'':p)+xs;
+ if(spP10(q))return spZahl(p,q)+xs;
+ if(e.d!==1)return spZahl(p,q)+' · '+xs;
+ return`[[${p===1?'':p}${xs} | ${q}]]`}
+const spJoin=L=>L.length?L.map((o,j)=>(o.neg?(j?' − ':'−'):(j?' + ':''))+o.s).join(''):'0';
+const spFmt=P=>spJoin(SPP.terme(P).map(v=>({neg:v.c.n<0,s:spTerm(v.c,v.e)})));
+/* Ableitung mit sichtbarem Zwischenschritt, z. B. (x³/3)′ = 3x²/3 */
+function spZw(P){return spJoin(SPP.terme(P).map(v=>{
+  if(!v.e.n)return{neg:false,s:'0'};
+  const c=SPQ.mul(v.c,v.e),ex=SPQ.add(v.e,SPQ.q(-1));
+  if(v.e.d!==1||v.e.n===1)return{neg:c.n<0,s:spTerm(c,ex)};
+  const e=v.e.n,p=v.c.n,q=v.c.d,xs=spX(ex),ap=Math.abs(p);
+  if(q!==1&&!spP10(q))return{neg:e*p<0,s:`[[${Math.abs(e*p)}${xs} | ${q}]]`};
+  if(ap!==1||q!==1)return{neg:e*p<0,s:Math.abs(e)+' · '+spTerm(SPQ.q(ap,q),ex)};
+  return{neg:e*p<0,s:(Math.abs(e)===1?'':Math.abs(e))+xs}}))}
+const spText=s=>String(s).replace(/\[\[\^([^\]]+)\]\]/g,'^$1').replace(/\[\[([^\[\]|]+?)\s*\|\s*([^\[\]]+?)\]\]/g,'($1)/($2)');
+const spHz=e=>e.d===1?(e.n<0?'−':'')+Math.abs(e.n):({'1/2':'½','-1/2':'−½'}[e.n+'/'+e.d]||(e.n<0?'−':'')+Math.abs(e.n)+'/'+e.d);
+function spRueck(F,D,T){
+ if(SPP.eq(D,T)){const k=F.get('0/1');return['ok','Passt: F′(x) = f(x). Also ist F eine Stammfunktion von f.'+(k?' Die Zahl '+(k.c.n<0?'−':'')+spZahl(Math.abs(k.c.n),k.c.d)+' fällt beim Ableiten weg. Mit jeder anderen Zahl klappt es auch.':'')]}
+ if(!D.size)return['eins','F′(x) = 0: Eine Zahl allein fällt beim Ableiten weg. In F muss x vorkommen.'];
+ const t=[...T.values()][0];
+ if(D.size===1){const v=[...D.values()][0];
+  if(SPQ.eq(v.e,t.e)){const k=SPQ.mul(v.c,SPQ.inv(t.c));
+   if(k.n<0)return['eins','Die Hochzahl passt, das Vorzeichen noch nicht. Ändere das Vorzeichen von F.'];
+   if(k.d===1)return['eins',`Die Hochzahl passt. F′(x) ist aber ${k.n}-mal so groß wie f(x). Durch welche Zahl musst du F noch dividieren?`];
+   if(k.n===1)return['eins',`Die Hochzahl passt. F′(x) ist aber ${k.d}-mal zu klein. Mit welcher Zahl musst du F noch multiplizieren?`];
+   return['eins','Die Hochzahl passt, die Zahl davor noch nicht. Vergleiche die Zahl vor x in F′(x) und in f(x).']}
+  if(!v.e.n)return['eins',`F′(x) ist eine Zahl ohne x, f(x) hat die Hochzahl ${spHz(t.e)}. Beim Ableiten wird die Hochzahl um 1 kleiner. Welche Hochzahl braucht F?`];
+  return['eins',`Die Hochzahl stimmt noch nicht: F′(x) hat die Hochzahl ${spHz(v.e)}, f(x) hat ${spHz(t.e)}. Beim Ableiten wird die Hochzahl um 1 kleiner. Welche Hochzahl braucht F?`]}
+ return['eins','F′(x) hat mehrere Summanden, f(x) nur einen. Probier eine einzelne Potenz von x, eventuell mit einer Zahl davor.']}
+const SPZ={1:{t:'x',xa:-3,xb:3,ya:-3,yb:3,xs:1,ys:1},2:{t:'x²',xa:-3,xb:3,ya:-2,yb:9,xs:1,ys:1},3:{t:'x³',xa:-2,xb:2,ya:-8,yb:8,xs:1,ys:2},7:{t:'x⁷',xa:-1.5,xb:1.5,ya:-6,yb:6,xs:0.5,ys:2}};
+const SPFEHL={var:'Verwende x als Variable.',div:'Dividiere nur durch Zahlen oder Potenzen von x.',klammer:'Da fehlt eine Klammer.',hz:'Die Hochzahl muss eine Zahl sein.',div0:'Durch 0 kann man nicht dividieren.'};
+ANIM.stammprobe={unter:'Probierfeld: Tippe einen Term für F(x) ein. Lumo leitet ihn sofort ab (Probe). Wenn F′(x) = f(x) ist, liegt die blaue Kurve genau auf der grünen.',init(box){
+  box.classList.add('par','sprob');const id='sp'+(++AB_N);let z='1';const ein={},ok={};
+  const gd=document.createElement('div');gd.className='par-g';
+  const d0=animCtl(box);const B=abPresets(d0,Object.keys(SPZ).map(k=>[SPZ[k].t,k]),'1',k=>{ein[z]=inp.value;z=k;inp.value=ein[k]||'';mal()});
+  B.forEach(b=>b.setAttribute('aria-label','f(x) = '+b.textContent));d0.querySelector('.par-bsp').textContent='f(x) =';
+  const d1=animCtl(box);d1.classList.add('sp-ein');
+  const lab=document.createElement('label');lab.className='sp-l';lab.append('F(x) = ');
+  const inp=document.createElement('input');inp.type='text';inp.className='sp-in';inp.autocomplete='off';inp.spellcheck=false;inp.setAttribute('autocapitalize','off');inp.placeholder='z. B. x^3';
+  lab.appendChild(inp);d1.appendChild(lab);
+  const tip=document.createElement('p');tip.className='sp-tip';tip.textContent='Hochzahl mit ^ (x^3), Bruch mit / (x^3/3)';d1.appendChild(tip);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(ps,pf,pd);box.appendChild(inf);box.appendChild(gd);
+  inp.addEventListener('input',mal);
+  function mal(){const Z=SPZ[z],n=+z,T=SPP.mono(SPQ.q(1),SPQ.q(n)),f=x=>Math.pow(x,n);let F=null,D=null,fehl='';
+    try{F=spParse(inp.value);if(F)D=SPP.abl(F)}catch(e){fehl=SPFEHL[e]||'Das kann ich noch nicht lesen. Schreib zum Beispiel x^3 oder x^3/3.'}
+    const W=560,L=46,R=20,T0=42,Bt=290,H=328;
+    const o=abFeld({W,L,R,T:T0,B:Bt,xa:Z.xa,xb:Z.xb,ya:Z.ya,yb:Z.yb,xs:Z.xs,ys:Z.ys,id,ey:'',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    s+=abKurve(f,X,Y,Z.xa,Z.xb,id,'#58d68d',9,null,0.85);
+    if(D)s+=abKurve(SPP.fn(D),X,Y,Z.xa,Z.xb,id,'#1f4e9e',3);
+    s+=`<line x1="${L}" y1="18" x2="${L+30}" y2="18" stroke="#58d68d" stroke-width="9" opacity=".85"/>`+abT(L+38,23,'f(x) = '+Z.t,{a:'start',c:'#1e8449',s:15});
+    s+=`<line x1="${L+190}" y1="18" x2="${L+220}" y2="18" stroke="#1f4e9e" stroke-width="3"/>`+abT(L+228,23,'F′(x), deine Probe',{a:'start',c:'#1f4e9e',s:15});
+    const dTxt=D?spFmt(D):'';
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von f(x) = '+Z.t+' (grün)'+(D?' und F′(x) = '+spText(dTxt)+' (blau)':''))}">${s}</svg>`;
+    if(fehl||!F){pf.innerHTML='Probe: F′(x) = ?';ps.textContent='';pd.className='par-d';pd.textContent=fehl||'Tippe einen Term für F(x) ein. Die Probe rechnet sofort mit.';return}
+    const zw=spZw(F);
+    ps.innerHTML=rT('Deine Eingabe: F(x) = '+spFmt(F));
+    pf.innerHTML=rT('Probe: F′(x) = '+(zw!==dTxt?zw+' = ':'')+dTxt);
+    const[k,txt]=spRueck(F,D,T);pd.className='par-d '+k;pd.textContent=(k==='ok'?'✓ ':'')+txt;
+    if(k==='ok'&&!ok[z]){ok[z]=1;const b=B.find(b=>b.textContent===Z.t);if(b)b.textContent=Z.t+' ✓'}}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -11824,7 +11948,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
