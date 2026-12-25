@@ -173,6 +173,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .rspalten.rsp2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:.4em 2.4em;align-items:start;margin:.4em 0 .6em;clear:both}
 .rtx .rspalten.rsp2 .pgraph{float:none;clear:none;width:auto;max-width:100%;margin:8px 0 14px}
 .merke .rech.mformel{display:grid;width:max-content;max-width:100%;margin:.55em auto .75em;font-size:1.08em}
+@media (max-width:640px){.merke .rech.mformel{display:block;width:auto;text-align:center;overflow-x:visible;line-height:1.5}.merke .rech.mformel>span{display:inline;white-space:normal;padding:0}.merke .rech.mformel>span.rr:not(:empty)::before{content:"\00a0"}.merke .rech.mformel>span.rr:not(:empty)::after{content:" "}.merke .rech.mformel>span.rx::after{content:"\A";white-space:pre}}
 .rech .ro{align-self:stretch;display:flex;align-items:center;border-left:2px solid currentColor;padding-left:.55em;margin-left:.7em;color:var(--acc);font-weight:600;min-height:1.2em}
 .klk{display:flow-root;container-type:inline-size}
 .praes [data-k]:not([data-auf]){visibility:hidden}

@@ -41,8 +41,11 @@ Das ist die **absolute Änderung**. Sie hat dieselbe Einheit wie die Größe sel
 Dazu vergleichst du die 10 € mit dem alten Preis: [[10 € | 40 €]] = 0,25 = 25 %
 Das ist die **relative Änderung**. Sie hat keine Einheit, meist gibt man sie in Prozent an.
 
-> **Absolute Änderung** = neuer Wert − alter Wert   (Einheit wie die Größe, z. B. €)
-> **Relative Änderung** = [[neuer Wert − alter Wert | alter Wert]]   (ohne Einheit, meist in %)
+> **Absolute und relative Änderung**
+> ~ absolute Änderung = neuer Wert − alter Wert
+> Die absolute Änderung hat dieselbe Einheit wie die Größe, hier €.
+> ~ relative Änderung = [[neuer Wert − alter Wert | alter Wert]]
+> Die relative Änderung hat keine Einheit, meist gibt man sie in % an.
 
 **Warum braucht man beide?**
 
@@ -93,7 +96,7 @@ In der Tabelle und im Graphen siehst du: Bis 10 Uhr wurde es nur langsam wärmer
 **Allgemein:** Beschreibt eine Funktion f die Temperatur, dann ist a = 8 der Anfang und b = 12 das Ende des Zeitintervalls. In unserem Beispiel: [[f(12) − f(8) | 12 − 8]] = [[18 − 10 | 4]] = 2
 
 > **Mittlere Änderungsrate (Differenzenquotient)** von f im Intervall [a; b]:
-> [[f(b) − f(a) | b − a]]
+> ~ [[f(b) − f(a) | b − a]]
 > Am Graphen: die **Steigung der Sekante** durch (a | f(a)) und (b | f(b)). Einheit: „Einheit von f pro Einheit von x“, hier °C pro Stunde.""",[g_temp])
 
 A('Übung 2: mittlere Änderungsrate',['m6-ae-tabelle','m6-d-mittlere','m6-ae-sekante','m6-ae-abkuehlen','m6-ae-einheit','m6-ae-param'])
@@ -171,7 +174,7 @@ Rückt B immer näher an A heran, dreht sich die Sekante. Solange B ≠ A ist, b
 **Das geht bei jeder Funktion.** Für eine Funktion f an der Stelle a heißt dieser Grenzwert **Differenzialquotient** oder **momentane Änderungsrate**. Man schreibt f′(a), gesprochen „f Strich von a“.
 
 > **Momentane Änderungsrate (Differenzialquotient)** von f an der Stelle a:
-> f′(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
+> ~ f′⁠(a) = [[lim b → a]] [[f(b) − f(a) | b − a]]
 > Am Graphen: die **Steigung der Tangente** im Punkt (a | f(a)).
 
 In der Formelsammlung zur Matura steht dasselbe mit anderen Buchstaben, einmal mit x₁ statt b und einmal mit der Intervalllänge Δx:
@@ -254,7 +257,8 @@ Würde das Auto ab t = 2 s mit genau dieser Geschwindigkeit weiterfahren, als
 Je später, desto steiler die Tangente und desto schneller das Auto. Zu jedem Zeitpunkt t gehört genau eine Geschwindigkeit. Die Geschwindigkeit ist also selbst eine Funktion von t: v(t) = s′(t)
 
 > **Ableitungsfunktion:** f′ gibt für jede Stelle x die Steigung der Tangente an, also die momentane Änderungsrate von f.
-> Ist s(t) ein Weg, dann ist s′(t) = v(t) die Geschwindigkeit.
+> Ist s(t) ein Weg, dann ist die Ableitung die Geschwindigkeit:
+> ~ s′⁠(t) = v(t)
 
 Das Berechnen von f′ heißt **Ableiten** oder **Differenzieren**, f′ heißt kurz die **Ableitung**.
 
@@ -278,7 +282,8 @@ T('Die Potenzregel',"""In der Übung hast du zwei Muster gefunden:
 
 Schau genau hin: Die Hochzahl wandert als Faktor nach vorne, und die neue Hochzahl ist um 1 kleiner. Also ist (x⁴)′ = 4 · x³.
 
-> **Potenzregel:** f(x) = xⁿ   →   f′(x) = n · xⁿ⁻¹
+> **Potenzregel**
+> ~ f(x) = xⁿ    → f′⁠(x) = n · xⁿ⁻¹
 > Hochzahl als Faktor nach vorne, neue Hochzahl um 1 kleiner. Beispiel: (x⁴)′ = 4x³
 
 [[Grafik 1]]
@@ -321,7 +326,8 @@ v(t) = s′(t) = 5 · 2t = 10t, also v(2) = 10 · 2 = 20 m/s
 
 Der Faktor 5 bleibt beim Ableiten einfach stehen.
 
-> **Faktorregel:** g(x) = k · f(x)   →   g′(x) = k · f′(x)
+> **Faktorregel**
+> ~ g(x) = k · f(x)    → g′⁠(x) = k · f′⁠(x)
 > Ein Faktor bleibt beim Ableiten stehen. Beispiel: (5t²)′ = 5 · 2t = 10t
 
 Aus der Physik kennst du das Ergebnis: v = g · t ≈ 10 · t.
@@ -335,7 +341,8 @@ Auto A fährt an der Ampel los: s(t) = t². Auto B startet zur gleichen Zeit 10 
 
 Nein. Der Graph von B ist nur um 10 nach oben verschoben. Die Tangenten bei t = 3 sind parallel, beide Autos fahren gerade 6 m/s.
 
-> **Konstante:** f(x) = k   →   f′(x) = 0
+> **Konstante**
+> ~ f(x) = k    → f′⁠(x) = 0
 > Eine Zahl ohne x fällt beim Ableiten weg. Am Graphen: Die waagrechte Gerade y = k hat überall die Steigung 0.""",[g_stein,g_konst])
 
 g_summe={'x':'t in s','y':'s in m','xmin':0,'xmax':5,'xstep':1,'ymin':0,'ymax':50,'ystep':5,
@@ -353,7 +360,8 @@ s(t) = 5t + t²
 Jeder Teil wird für sich abgeleitet, dann wird addiert:
 v(t) = s′(t) = 5 + 2t, also v(3) = 5 + 6 = 11 m/s
 
-> **Summenregel:** h(x) = f(x) ± g(x)   →   h′(x) = f′(x) ± g′(x)
+> **Summenregel**
+> ~ h(x) = f(x) ± g(x)    → h′⁠(x) = f′⁠(x) ± g′⁠(x)
 > Jeder Teil wird für sich abgeleitet, auch bei Differenzen. Beispiel: (5t + t²)′ = 5 + 2t
 
 **Alle Regeln zusammen.** Jetzt kannst du jede Polynomfunktion ableiten, Teil für Teil:
@@ -407,8 +415,9 @@ h′(x) = [[1 | 3]] · x[[^−2/3]]
 
 Die neue Hochzahl ist [[1 | 3]] − 1 = −[[2 | 3]]. Genauso geht jede Wurzel: ⁿ√x = x[[^1/n]] und ⁿ√(xᵐ) = x[[^m/n]].
 
-> **Potenzregel für alle Hochzahlen:** (x[[^q]])′ = q · x[[^q − 1]], auch für q = −1, −2, ½ …
-> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]] und ⁿ√x = x[[^1/n]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]
+> **Potenzregel für alle Hochzahlen**
+> ~ (x[[^q]])′ = q · x[[^q − 1]]
+> Sie gilt auch für q = −1, −2, ½ … Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]] und ⁿ√x = x[[^1/n]]. Damit: ([[1 | x]])′ = −[[1 | x²]] und (√x)′ = [[1 | 2√x]]
 
 **Matura-Tipp:** Solche Ableitungen kommen selten vor, und mit Technologie geht es schneller. Merk dir vor allem den Trick: Bruch oder Wurzel zuerst als Potenz schreiben.""",[g_bruchwurzel])
 
@@ -457,7 +466,8 @@ Das Auto fährt wieder s(t) = t². Im Video ist nach t Sekunden schon so viel pa
 Beide Wege geben dasselbe. Der 2. Weg ist eine Regel: zuerst die Ableitung an der Stelle 2t, dann mal 2.
 g′(t) = 2 · s′(2t) = 2 · 2 · (2t) = 8t
 
-> **Regel für f(k · x):** g(x) = f(k · x)   →   g′(x) = k · f′(k · x)
+> **Regel für f(k · x)**
+> ~ g(x) = f(k · x)    → g′⁠(x) = k · f′⁠(k · x)
 > Die Zahl k vor dem x kommt als Faktor nach vorne. Beispiel: [(3x)²]′ = 3 · 2 · (3x) = 18x
 > Probe: (3x)² = 9x², und (9x²)′ = 18x.
 
@@ -702,10 +712,11 @@ Dann käme sie in der 3. Woche 24 cm dazu: 28 + 24 = 52 cm. Ihr Graph verliefe a
 
 Tangente: y = 24t − 20. Probe für t = 3: y = 24 · 3 − 20 = 52 ✓
 
-> **Tangente an f an der Stelle a:** eine Gerade y = k · x + d mit
-> k = f′(a), der Steigung von f an der Stelle a,
-> d aus dem Punkt P(a | f(a)): f(a) = k · a + d.
-> Kurz geschrieben: y = f(a) + f′(a) · (x − a)
+> **Tangente an f an der Stelle a**
+> ~ y = k · x + d
+> Dabei ist k = f′(a) die Steigung von f an der Stelle a. d bekommst du aus dem Punkt P(a | f(a)): f(a) = k · a + d.
+> Kurz geschrieben:
+> ~ y = f(a) + f′⁠(a) · (x − a)
 
 **Achtung:** Die Tangente zeigt nicht, wie die Sonnenblume wirklich wächst. Sie zeigt, wie es wäre, wenn sie ab P gleichmäßig weiterwüchse. Ein Auto mit Tempomat macht genau das: Ab dem Einschalten fährt es gleich schnell weiter, sein Weg-Zeit-Graph verläuft dann wirklich entlang der Tangente.
 
@@ -732,8 +743,10 @@ Die Tangente rechnet 28 + 24 · Δt, das Modell h(2 + Δt).
 
 Je kleiner der Schritt, desto besser die Schätzung. Die Lupe zeigt den Grund: Ganz nah bei P sieht jeder glatte Graph fast aus wie eine Gerade, nämlich wie die Tangente.
 
-> **Lineare Näherung:** In der Nähe der Stelle a gilt f(a + Δx) ≈ f(a) + f′(a) · Δx.
-> Die Änderung ist also ungefähr Δf ≈ f′(a) · Δx.
+> **Lineare Näherung:** In der Nähe der Stelle a gilt
+> ~ f(a + Δx) ≈ f(a) + f′⁠(a) · Δx
+> Die Änderung ist also ungefähr
+> ~ Δf ≈ f′⁠(a) · Δx
 > Je kleiner Δx, desto besser stimmt die Näherung.
 
 **Um wie viel wächst die Sonnenblume ungefähr in der halben Woche nach t = 2?**
@@ -957,9 +970,9 @@ E′(t) = −6t² + 60t = 6t · (10 − t). Das ist eine nach unten offene Parab
 
 **Probier es aus:** Drück in der Animation „E′ einblenden“. Wo der Graph von E′ die t-Achse schneidet, liegt eine waagrechte Tangente von E.
 
-> **Monotonie**
-> Ist f′(x) > 0 für alle x eines Intervalls, dann ist f dort streng monoton steigend.
-> Ist f′(x) < 0 für alle x eines Intervalls, dann ist f dort streng monoton fallend.
+> **Monotonie:** Für alle x eines Intervalls gilt
+> ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend
+> ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
 > Die Grenzen der Intervalle findest du mit f′(x) = 0 (und an den Rändern des Definitionsbereichs). Eine Grenze gehört zu beiden Nachbarintervallen.
 
 **Achtung:** f(x) = x³ ist überall streng monoton steigend, obwohl f′(0) = 0 ist. Eine einzelne Stelle mit waagrechter Tangente stört nicht. Probier es in der Animation mit dem Knopf x³ aus.""")
@@ -1018,9 +1031,9 @@ Ob f′ zu- oder abnimmt, sagt wieder eine Ableitung, die Ableitung von f′. Si
 
 E″(t) > 0 für t < 5: linksgekrümmt, die Zahl der Erkrankten wächst immer schneller. E″(t) < 0 für t > 5: rechtsgekrümmt. Kurz: **E ist linksgekrümmt in [0; 5] und rechtsgekrümmt in [5; 15].** Die Wendestelle 5 gehört wie bei der Monotonie zu beiden Intervallen. Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.
 
-> **Krümmung**
-> f″(x) > 0 in einem Intervall: f ist dort linksgekrümmt, f′ steigt.
-> f″(x) < 0 in einem Intervall: f ist dort rechtsgekrümmt, f′ fällt.
+> **Krümmung:** Für alle x eines Intervalls gilt
+> ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt, f′ steigt
+> ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt, f′ fällt
 > Im Tiefpunkt ist der Graph eine Linkskurve, im Hochpunkt eine Rechtskurve.""")
 
 T('Mit dem Auto durch die Kurven',"""Eine Straße verläuft wie der Graph von f(x) = x³ − 3x: zuerst eine Rechtskurve, dann eine Linkskurve.
@@ -1049,8 +1062,8 @@ Mit f′(x) = 3x² − 3 = 0 liegen die Extremstellen bei x = −1 und x = 1. Se
 Bei x = −1 ist eine Rechtskurve, der Mund ist traurig ∩: Oben auf dem ∩ liegt der **Hochpunkt** H(−1 | 2). Bei x = 1 ist eine Linkskurve, der Mund lacht ∪: Unten im ∪ liegt der **Tiefpunkt** T(1 | −2).
 
 > **Hoch- oder Tiefpunkt? Die zweite Ableitung entscheidet**
-> f′(x₀) = 0 und f″(x₀) < 0: Hochpunkt (Rechtskurve ∩).
-> f′(x₀) = 0 und f″(x₀) > 0: Tiefpunkt (Linkskurve ∪).
+> ~ f′⁠(x₀) = 0 und f″⁠(x₀) < 0    ⇒ Hochpunkt (Rechtskurve ∩)
+> ~ f′⁠(x₀) = 0 und f″⁠(x₀) > 0    ⇒ Tiefpunkt (Linkskurve ∪)
 > f′(x₀) = 0 und f″(x₀) = 0: Das entscheidet nichts. Prüfe den Vorzeichenwechsel von f′ (bei x³ ist an der Stelle 0 ein Sattelpunkt, bei x⁴ ein Tiefpunkt).
 
 Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.""")
@@ -1508,7 +1521,7 @@ Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen 
 
 > **Gesetz der großen Zahlen**
 > Die relative Häufigkeit
-> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]
+> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]
 > pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.
 
 **So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.
@@ -1562,7 +1575,7 @@ Wieder in einer Tabelle:
 > **Wahrscheinlichkeitsverteilung**
 > Die Tabelle mit allen Werten k von X und ihren Wahrscheinlichkeiten P(X = k) heißt Wahrscheinlichkeitsverteilung von X. Man zeichnet sie auch als Stabdiagramm (Höhe des Stabs = Wahrscheinlichkeit).
 > **Summencheck:**
-> ~ Summe aller Wahrscheinlichkeiten = 1
+> ~ Summe aller Wahrscheinlichkeiten = 1
 > Beim Würfel sind alle Werte gleich wahrscheinlich (Gleichverteilung), beim Glücksrad nicht.
 
 Ob sich das Spiel bei 2,50 € Einsatz lohnt, erfährst du hier: [[Lernpfad: Erwartungswert, Varianz und Standardabweichung]]""")
@@ -1646,7 +1659,7 @@ Warum 1 minus? Wegen des Summenchecks: Alle Wahrscheinlichkeiten zusammen ergebe
 
 > **Gegenereignis**
 > Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
-> ~ P(Ereignis) = 1 − P(Gegenereignis)
+> ~ P(Ereignis) = 1 − P(Gegenereignis)
 > | Ereignis | Gegenereignis |
 > | X ≥ 4 | X ≤ 3 |
 > | X ≠ 7 | X = 7 |
@@ -1711,7 +1724,7 @@ Ja. Teile jeden Summanden einzeln durch 600 und kürze. Aus [[300 | 600]] wird [
 Die 600 hat sich weggekürzt. Übrig bleibt: jeden Wert mit seiner Wahrscheinlichkeit multiplizieren und alles addieren. Das gilt für jede Anzahl von Drehungen.
 
 > **Erwartungswert**
-> ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
+> ~ E(X) = x₁ · P(X = x₁) + x₂ · P(X = x₂) + … + xₙ · P(X = xₙ)
 > Dabei sind x₁, x₂, …, xₙ die Werte von X. E(X) ist der Mittelwert auf lange Sicht. Statt E(X) schreibt man auch μ (griechischer Buchstabe „mü“).
 > Beim Mittelwert einer Liste gewichtet man mit den relativen Häufigkeiten, beim Erwartungswert mit den Wahrscheinlichkeiten.
 
@@ -1731,7 +1744,7 @@ Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 
 > **Faires Spiel**
 > Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist:
-> ~ E(Gewinn) = 0
+> ~ E(Gewinn) = 0
 > Dann ist die erwartete Auszahlung gleich dem Einsatz.
 
 **Mit Parameter:** Welcher Betrag a muss auf dem 60°-Feld stehen, damit das Spiel bei 2,50 € Einsatz fair ist?
@@ -1815,8 +1828,8 @@ Weil quadriert wurde, hat die Varianz die Einheit €². Darum zieht man noch di
 Die Auszahlungen von A liegen typischerweise etwa 2,24 € vom Erwartungswert 2 € entfernt, die von B etwa 4,47 €, also doppelt so weit.
 
 > **Varianz und Standardabweichung**
-> ~ V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
-> ~ σ = √(V(X))
+> ~ V(X) = (x₁ − μ)² · P(X = x₁) + … + (xₙ − μ)² · P(X = xₙ)
+> ~ σ = √(V(X))
 > Die Standardabweichung σ („sigma“) hat dieselbe Einheit wie X. Sie gibt an, wie weit die Werte typischerweise vom Erwartungswert μ entfernt liegen.
 
 **Mit Technologie** (Listen in geschwungenen Klammern, Dezimalzahlen mit Punkt): In GeoGebra CAS werte := {0, 3, 6} und wk := {1/2, 1/3, 1/6}, dann liefert Skalarprodukt(werte, wk) den Erwartungswert 2 und Skalarprodukt((werte - 2)^2, wk) die Varianz 5. Am TI-Nspire genauso mit werte:={0,3,6}, wk:={1/2,1/3,1/6}, dotP(werte,wk) und dotP((werte-2)^2,wk).""")
@@ -1855,7 +1868,7 @@ Für den 1. Platz gibt es 4 Möglichkeiten, für den 2. Platz bleiben 3, dann 2,
 ~ 4 · 3 · 2 · 1 = 24
 
 > **Fakultät**
-> ~ n! = n · (n − 1) · … · 2 · 1
+> ~ n! = n · (n − 1) · … · 2 · 1
 > gelesen „n Fakultät“ (in Österreich auch „n Faktorielle“)
 > So viele Arten gibt es, n verschiedene Dinge in eine Reihe zu ordnen. Außerdem ist 0! = 1.
 
@@ -1880,7 +1893,7 @@ Jedes Team kommt 3! = 6-mal vor, so oft lassen sich 3 Personen anordnen. Also gi
 Weil 5 · 4 · 3 = [[5! | 2!]] ist, kann man auch [[5! | 3! · 2!]] schreiben. So steht es in der Formelsammlung:
 
 > **Binomialkoeffizient**
-> ~ [[n über k]] = [[n! | k! · (n − k)!]]
+> ~ [[n über k]] = [[n! | k! · (n − k)!]]
 > gelesen „n über k“
 > So viele Arten gibt es, k von n verschiedenen Dingen auszuwählen, wenn die Reihenfolge keine Rolle spielt.
 
@@ -1897,10 +1910,10 @@ Gleich viele: Jedes 3er-Team legt genau die 2 Personen fest, die nicht dabei sin
 ~ [[5 über 3]] = [[5 über 2]] = 10
 
 > **Rechenregeln**
-> ~ [[n über k]] = [[n über n − k]]
+> ~ [[n über k]] = [[n über n − k]]
 > k auswählen ist dasselbe wie n − k weglassen. Außerdem gilt:
-> ~ [[n über 0]] = [[n über n]] = 1
-> ~ [[n über 1]] = n
+> ~ [[n über 0]] = [[n über n]] = 1
+> ~ [[n über 1]] = n
 
 Das spart Arbeit: [[20 über 18]] = [[20 über 2]] = [[20 · 19 | 2]] = 190.""")
 
@@ -1958,15 +1971,15 @@ Rechenregeln: [[n über k]] = [[n über n − k]], [[n über 0]] = [[n über n]]
 A('Selbsttest',['m6-kb-st-folgen','m6-kb-st-zuord','m6-kb-st-pruefung'])
 kombinatorik=schritte
 
-v=[{'id':'v-m6-aenderungsraten','m':6,'v':9,'neu':'Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
+v=[{'id':'v-m6-aenderungsraten','m':6,'v':10,'neu':'Fassung 10: Formeln in den Merkboxen zentriert in eigener Zeile. Fassung 9: Übung 2 mit einer kurzen Aufgabe mit Parametern (mittlere Änderungsrate von x² zwischen a und b). Fassung 8: Die Sekante bleibt eine Sekante, solange B nicht auf A liegt. Tangente und Limes-Schreibweise kommen erst beim Grenzwert, dort mit verschiebbarem Punkt B. Fassung 7: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 6: Selbsttest mit einer Aufgabe auf Kompensationsprüfungsniveau (Temperatur an einem Sommertag, Teile a bis d). Rechnungen wie 3*4^2 zählen als Antwort. Davor (Fassung 5): Wichtige Ergebnisse stehen in farbigen Merkboxen, Diagramme am PC neben dem Text. Übungen fragen Zwischenschritte ab (f(a), f(b), Δx, Δf), neue Aufgabe mit negativer Änderungsrate.',
    'titel':'Änderungsraten','beschr':'Von der absoluten und relativen Änderung über die mittlere Änderungsrate (Sekante) zur momentanen Änderungsrate (Tangente, Grenzwert). Etwa 75 Minuten.','schritte':aenderungsraten},
-  {'id':'v-m6-ableitungsregeln','m':6,'v':8,'neu':'Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
+  {'id':'v-m6-ableitungsregeln','m':6,'v':9,'neu':'Fassung 9: Die Regeln stehen in den Merkboxen zentriert in eigener Zeile. Fassung 8: Neue Folien „Die Ableitung von f(k · x)“ (Video vom Auto, doppelt so schnell) und „eˣ, sin und cos ableiten“ (mit Tangenten-Werkzeug), Übung 6 mit 5 Aufgaben (auch mit Parametern, Schwingung); Merkbox ergänzt. Damit ist AN 2.1 vollständig. Fassung 7: Neue Übung 4 mit Parametern (freier Fall mit g, a · x² + b · x + c, Steigung 0 bei x² − k · x), Potenzregel auch für die n-te Wurzel, Tangente genauer erklärt (der Graph verläuft entlang der Tangente, nicht das Auto), g ≈ 10 m/s². Fassung 6: Kurz dazu: Potenzregel für Brüche und Wurzeln (negative und gebrochene Hochzahlen) und Ableiten mit Technologie (GeoGebra, TI-Nspire), Übung 4 mit zwei Aufgaben. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 4: Ableitungen werden als ganzer Term eingetippt (z. B. 3x^2), Rechnungen wie 3*4^2 zählen als Antwort, Selbsttest auf Kompensationsprüfungsniveau (Drohne). Fassung 3: Die Tangente wird als „Weiterfahren mit gleicher Geschwindigkeit“ erklärt, auch live im Werkzeug beim Ziehen von P. Davor (Fassung 2): Merkboxen, gut lesbares Steigungsdreieck, Zwischenschritte in den Übungen.',
    'titel':'Ableitungsregeln','beschr':'Von der Ableitungsfunktion zu den Regeln für Potenzen, Faktoren, Konstanten und Summen, dazu f(k · x), eˣ, sin und cos, kurz auch Brüche, Wurzeln und Ableiten mit Technologie. Mit Auto, fallendem Stein und senkrechtem Wurf. Etwa 80 Minuten.','schritte':ableitungsregeln},
-  {'id':'v-m6-ableitung-anwenden','m':6,'v':1,
+  {'id':'v-m6-ableitung-anwenden','m':6,'v':2,'neu':'Fassung 2: Tangente und lineare Näherung stehen in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':1,
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':8,'neu':'Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':9,'neu':'Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
