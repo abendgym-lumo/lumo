@@ -63,11 +63,12 @@ button.pri{background:#1d2b53;border-color:#1d2b53;color:#fff}
 .lzseg button.pri{background:#1d2b53;color:#fff;font-weight:600}
 .lztabs button[aria-current=page]{color:var(--ink);border-bottom-color:#1d2b53;font-weight:600}
 h2.lzh{font-size:17px;margin:0 0 10px}
+.lzgrid .thh{font-size:15px}.lzgrid .thgr{margin:0 0 10px}
 .lzqa{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}
 .lzqa button,.lzqa a.btn{min-height:40px;padding:7px 14px;font-size:15px;font-weight:600}
 .lzqa .sp{flex:1}
 .lzmehr{position:relative}.lzmehr summary{list-style:none;cursor:pointer;min-height:34px;min-width:34px;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:700;font-size:16px;line-height:24px;text-align:center}.lzmehr summary::-webkit-details-marker{display:none}.lzmehr[open] summary{border-color:#1d2b53}
-.lzmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:6px;width:max-content;max-width:80vw}.lzmenu button{display:block;width:100%;text-align:left;min-height:36px;font-size:14px;white-space:normal}
+.lzmenu{position:absolute;right:0;top:calc(100% + 4px);z-index:5;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.14);padding:6px;width:max-content;max-width:80vw}.lzmenu button{display:block;width:100%;text-align:left;min-height:36px;font-size:14px;white-space:normal}.lzmenu button:not(.dng){border-color:transparent;background:transparent}.lzmenu button:not(.dng):hover{background:#eef1f8}
 .lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
 .lzneu{background:#fff6dd;border:1px solid #e2c77e}
 .lzgrid{display:grid;gap:14px;align-items:start}
@@ -238,8 +239,8 @@ function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div clas
    <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
   </div>
   <div class="lzgrid">
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?`<ul class="lzlist">${st.pfade.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?`<ul class="lzlist">${st.pakete.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`:'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
+   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?lzGruppen(st.pfade,'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<ul class="lzlist">${L.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
+   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?lzGruppen(st.pakete,'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<ul class="lzlist">${L.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
   </div>`}
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
@@ -274,13 +275,12 @@ rep('<span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</s
     '<span class="sp"></span>${skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>')
 rep("""data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button></div>`""",
     """data-act="openPf" data-v="${esc(pf.id)}">${r?'Weiter':'Starten'}</button> ${skBtn(pf)}</div>`""")
-rep(">Präsentieren</button>${ausBtn(pf,'Pf')}", ">Präsentieren</button>${skBtn(pf)}${ausBtn(pf,'Pf')}")
+# Kacheln in den Reitern Lernpfade/Aufgabenpakete rufen skBtn/skBtnP selbst auf (Master patch98, Menü ⋯)
 # Dasselbe für Aufgabenpakete
 rep('<span class="sp"></span><span class="small mut">${okN} von ${tasks.length} gelöst</span></div>',
     '<span class="sp"></span>${skBtnP(p,"sm")}<span class="small mut">${okN} von ${tasks.length} gelöst</span></div>')
 rep("""data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button></div>`""",
     """data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`""")
-rep("""data-act="testP" data-v="${esc(p.id)}">Testen</button>${ausBtn(p,'P')}""", """data-act="testP" data-v="${esc(p.id)}">Testen</button>${skBtnP(p)}${ausBtn(p,'P')}""")
 rep("</style>", "\n" + pathlib.Path("tools/skript.css").read_text(encoding="utf-8") + "</style>")
 
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
