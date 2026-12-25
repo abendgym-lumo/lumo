@@ -2285,6 +2285,8 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':10,'neu':'Fassung 10: Formeln in den M
   {'id':'v-m6-binomialverteilung','m':6,'v':1,'neu':'Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Produktsatz, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
    'titel':'Binomialverteilung','beschr':'Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Produktsatz (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.','schritte':binomialverteilung}]
 import pathlib
+import mathe_pfade_m7  # M7: Integralrechnung (Stammfunktion, …)
+v += mathe_pfade_m7.PFADE
 import mathe_pfade_m8  # M8: 14 kompakte Matura-Lernpfade und die passenden Hausübungen (Übungspakete)
 v += mathe_pfade_m8.PFADE
 # M6: Aufgabenpakete (Hausübung für etwa eine Woche) zu jedem Lernpfad, Johannes 25.12.2026, 17:05

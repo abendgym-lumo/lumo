@@ -2252,6 +2252,150 @@
   ]
  },
  {
+  "id": "v-m7-stammfunktion",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Regenwassertank mit Durchflussmesser als roter Faden, Stammfunktion durch Rückwärts-Ableiten, alle Stammfunktionen (Animation), Schreibweise, Potenz-, Faktor- und Summenregel für Polynome, Stammfunktion durch einen Punkt, Graph von f und F (Animation).",
+  "titel": "Stammfunktion und unbestimmtes Integral",
+  "beschr": "Von der Änderungsrate zurück zur Funktion: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Polynome integrieren, Zusammenhang der Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Nach einem Gewitter will Familie Huber wissen, wie viel Regenwasser in ihrem Tank ist. Der Tank hat keine Füllstandsanzeige. Am Fallrohr sitzt aber ein Durchflussmesser. Er misst die **Zuflussrate** z, also wie viele Liter pro Minute gerade in den Tank fließen.\n\n[[Bild regentank]]\n\n**Kann man aus der Zuflussrate die Wassermenge W im Tank berechnen?**\n\n[[Klick]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge, also ihre Ableitung: z(t) = W′(t). In der Differentialrechnung hast du aus einer Funktion die Ableitung berechnet. Jetzt gehst du den umgekehrten Weg: **von der Ableitung zurück zur Funktion.**"
+   },
+   {
+    "typ": "text",
+    "titel": "Konstanter Zufluss",
+    "text": "Zuerst regnet es gleichmäßig. Der Durchflussmesser zeigt die ganze Zeit 30 L pro Minute: z(t) = 30.\n\n**Wie viel Wasser fließt in t Minuten in den Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIn jeder Minute 30 L, in t Minuten also 30 · t Liter. Das ist Unterstufen-Rechnen: Zuflussrate mal Zeit. Waren am Anfang schon 200 L im Tank, dann gilt:\n\n> ~ W(t) = 30t + 200\n\n[[Klick]]\n\nProbe durch Ableiten: W′(t) = 30 ✓. Die 200 fällt beim Ableiten weg. **Die Zuflussrate verrät also nicht, wie viel Wasser am Anfang im Tank war.**",
+    "graphs": [
+     {
+      "x": "t in min",
+      "y": "W in L",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 600,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "W(t) = 30t + 200",
+        "f": "30*x+200"
+       },
+       {
+        "name": "W(t) = 30t",
+        "f": "30*x",
+        "strich": true
+       }
+      ],
+      "unter": "Gleicher Zufluss von 30 L pro Minute: Mit 200 L am Anfang liegt die Gerade um 200 höher. Beide Geraden haben die Steigung 30."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Regen wird stärker",
+    "text": "Jetzt regnet es immer stärker. Der Durchflussmesser zeigt z(t) = 4t (t in Minuten, z in Litern pro Minute): nach 1 Minute 4 L pro Minute, nach 5 Minuten schon 20 L pro Minute.\n\nEinfach multiplizieren geht nicht mehr, die Rate ändert sich ja dauernd. Wir suchen eine Funktion W mit **W′(t) = 4t**.\n\n**Welche Funktion ergibt abgeleitet 4t?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nEin Term mit t² ergibt abgeleitet etwas mit t. Probieren wir:\n\n| Versuch | Ableitung | passt? |\n| W(t) = t² | 2t | nur halb so viel |\n| W(t) = 4t² | 8t | doppelt so viel |\n| W(t) = 2t² | 4t | ✓ |\n\n[[Klick]]\n\nMit 200 L am Anfang ist W(t) = 2t² + 200. Probe: W′(t) = 4t ✓",
+    "graphs": [
+     {
+      "x": "t in min",
+      "y": "W in L",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 500,
+      "ystep": 100,
+      "kurven": [
+       {
+        "name": "W(t) = 2t² + 200",
+        "f": "2*x^2+200"
+       }
+      ],
+      "unter": "Der Regen wird stärker (z(t) = 4t): Die Wassermenge steigt immer schneller, der Graph wird immer steiler."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Stammfunktion",
+    "text": "Was du gerade gemacht hast, heißt **integrieren**: zu einer Funktion f eine Funktion F suchen, deren Ableitung f ist.\n\n> **Stammfunktion**\n> F heißt Stammfunktion von f, wenn gilt:\n> ~ F′(x) = f(x)\n> Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.\n\nDie Frage lautet also immer: **Was ergibt abgeleitet f(x)?**\n\n| f(x) | eine Stammfunktion F(x) | Probe |\n| 3x² | x³ | (x³)′ = 3x² ✓ |\n| 2x | x² | (x²)′ = 2x ✓ |\n| 5 | 5x | (5x)′ = 5 ✓ |\n| x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |\n\n[[Klick]]\n\n**Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-sf-erkennen",
+     "m7-sf-rueckwaerts",
+     "m7-sf-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Unendlich viele Stammfunktionen",
+    "text": "Zurück zum Tank mit z(t) = 4t. Zu W′(t) = 4t passt W(t) = 2t² + 200, aber genauso 2t² oder 2t² + 350. Alle haben die Ableitung 4t. Probier es mit den Reglern aus.\n\n[[Animation stammschar]]\n\n**Was haben alle diese Graphen gemeinsam?**\n\n[[Klick]]\n\nSie sind nur nach oben oder unten verschoben. An jeder Stelle haben sie dieselbe Steigung, die Tangenten sind parallel.\n\n> **Alle Stammfunktionen**\n> Ist F eine Stammfunktion von f, dann ist auch F + C eine Stammfunktion, C ist eine beliebige Zahl:\n> ~ (F(x) + C)′ = F′(x) + 0 = f(x)\n> Die Graphen aller Stammfunktionen entstehen durch Verschieben in Richtung der y-Achse."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Schreibweise ∫ f(x) dx",
+    "text": "Für „alle Stammfunktionen von f“ gibt es eine kurze Schreibweise.\n\n> **Unbestimmtes Integral**\n> ~ ∫ f(x) dx = F(x) + C\n> Gelesen: „Integral von f von x dx“. C heißt **Integrationskonstante**.\n\nDas Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:\n\n| Integral | Ergebnis | Probe |\n| ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |\n| ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |\n| ∫ 7 dx | 7x + C | (7x + C)′ = 7 |\n\nBeim Tank heißt das: W(t) = ∫ z(t) dt = ∫ 4t dt = 2t² + C."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Potenzregel",
+    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nDie Regel gilt hier für n = 0, 1, 2, … (für n = 0 ist ∫ 1 dx = x + C). Negative und gebrochene Hochzahlen kommen im Lernpfad „Integrationsregeln“."
+   },
+   {
+    "typ": "text",
+    "titel": "Faktoren und Summen",
+    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:\n\n| Summand | integriert |\n| 6x² | 6 · [[x³ | 3]] = 2x³ |\n| 4x | 4 · [[x² | 2]] = 2x² |\n| −5 | −5x |\n\nZusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-sf-integrale",
+     "m7-sf-zuord",
+     "m7-sf-param2"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viel Wasser ist im Tank?",
+    "text": "Zurück zur Einstiegsfrage. Der Regen wird stärker, z(t) = 4t. Alle Stammfunktionen sind W(t) = 2t² + C.\n\nFamilie Huber weiß: Beim Start der Messung waren 200 L im Tank, also W(0) = 200. Damit kann man C berechnen:\n\n~ W(0) = 2 · 0² + C = 200\n~ C = 200\n\n[[Klick]]\n\n**Wie viel Wasser ist nach 10 Minuten im Tank?**\n\n[[Klick]]\n\nW(10) = 2 · 10² + 200 = 400. Nach 10 Minuten sind 400 L im Tank.\n\n> **Stammfunktion durch einen gegebenen Punkt**\n> Zuerst alle Stammfunktionen F(x) + C anschreiben.\n> Dann den bekannten Punkt einsetzen und C berechnen.\n\nEin Beispiel ohne Tank: Gesucht ist f mit f′(x) = x², deren Graph durch P(3 | 5) geht.\n\n~ f(x) = [[x³ | 3]] + C\n~ f(3) = 9 + C = 5\n~ C = −4\n\nAlso ist f(x) = [[x³ | 3]] − 4. Probe: f′(x) = x² ✓, f(3) = 9 − 4 = 5 ✓"
+   },
+   {
+    "typ": "text",
+    "titel": "Graph von f und Graph von F",
+    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-sf-punkt",
+     "m7-sf-graph"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| durch einen Punkt | F(x) + C anschreiben, Punkt einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Funktionswerte von f mit Funktionswerten von F verwechselt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-sf-st-2aus5",
+     "m7-sf-st-luecke",
+     "m7-sf-st-zuord",
+     "m7-sf-st-speicher"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,
