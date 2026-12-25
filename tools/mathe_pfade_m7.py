@@ -183,7 +183,9 @@ T('Von der Beschleunigung zum Weg', """Jetzt siehst du, wozu das Integrieren gut
 
 **Geschwindigkeit:** v ist eine Stammfunktion von a.
 
-~ v(t) = 6t − 0,3t² + C₁
+~ v(t) = ∫ a(t) dt
+~ = ∫ (6 − 0,6t) dt
+~ = 6t − 0,3t² + C₁
 
 Das Auto fährt aus dem Stand los, also v(0) = 0. Eingesetzt: 0 + C₁ = 0, also C₁ = 0.
 
@@ -195,7 +197,9 @@ v(10) = 60 − 30 = 30 m/s, das sind 30 · 3,6 = 108 km/h.
 
 **Weg:** s ist eine Stammfunktion von v.
 
-~ s(t) = 3t² − 0,1t³ + C₂
+~ s(t) = ∫ v(t) dt
+~ = ∫ (6t − 0,3t²) dt
+~ = 3t² − 0,1t³ + C₂
 
 Am Start ist s(0) = 0, also C₂ = 0. Nach 10 s: s(10) = 300 − 100 = 200 m.
 
@@ -287,8 +291,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-luecke', 'm7-sf-st-zuord', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 4,
-              'neu': 'Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 5,
+              'neu': 'Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
