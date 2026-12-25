@@ -72,6 +72,7 @@ h2.lzh{font-size:17px;margin:0 0 10px}
 .lzneu{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-top:12px;padding:10px 12px;border-radius:10px;font-size:15px}
 .lzneu{background:#fff6dd;border:1px solid #e2c77e}
 .lzgrid{display:grid;gap:14px;align-items:start}
+.lzverf{margin-top:14px}.lzverf .card{background:#fff;border:1px dashed #b9c0d4}.lzverf h3.lzvq{font-size:15px;margin:14px 0 4px;color:var(--mut)}.lzverf .lzvk{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:6px}.lzverf .lzvk h2{margin:0;flex:1}.lzverf .lzvk button.sm{min-height:34px;padding:6px 12px;font-size:14px}.lzverf .lzvinf{flex:1 1 100%;margin:0}.lzverf .lzlist li{background:#f8f9fc}.lzleer{margin:0}
 @media(min-width:1000px){.lzgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}.lzgrid .lzbtns{flex-wrap:nowrap;flex-shrink:0}.lzgrid .lzlist li>span:first-child{min-width:0;flex:1 1 200px}
 .lzlist li{flex-wrap:wrap}}
 @media(max-width:640px){.lzgrid .lzlist li{flex-direction:column;align-items:stretch}.lzgrid .lzbtns{justify-content:flex-start}}
@@ -196,6 +197,11 @@ rep("  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[
 # Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
 rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
 rep("Für deine Klasse gibt es noch keine Aufgabenpakete.", "Für diesen Kurs gibt es noch keine Aufgabenpakete.")
+# Zurückgelegtes steht in der Übersicht unter „Verfügbar“
+rep("Über „+ ${pf?'Lernpfad':'Aufgabenpaket'}“ holst du ${pf?'ihn':'es'} mit",
+    "In der Übersicht unter „Verfügbare ${pf?'Lernpfade':'Aufgabenpakete'}“ holst du ${pf?'ihn':'es'} mit")
+rep("bleiben gespeichert, „+ ${kind==='Pf'?'Lernpfad':'Aufgabenpaket'}“ holt ${kind==='Pf'?'ihn':'es'} zurück.",
+    "bleiben gespeichert. Zurückholen geht in der Übersicht unter „Verfügbare ${kind==='Pf'?'Lernpfade':'Aufgabenpakete'}“.")
 # Kein Namen-und-Code-Formular: Wer in Lumo angemeldet ist, ist schon eingeschrieben
 rep("  role:async v=>{st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}}else",
     "  role:async v=>{st.testVon=null;st.role=v;if(v!=='lehrer'){try{await loadPublic()}catch(e){}if(v==='schueler'&&!st.stud){const kk=klasseById(st.lumoKurs)||st.klassen.find(x=>!x.archiviert)||st.klassen[0];if(kk)await openStudent(LUMO_SITZUNG.name||LUMO_SITZUNG.email,kk.id,S.canTeach)}}else")
@@ -221,27 +227,57 @@ async function lumoKopie(){if(!S.canTeach)return;for(const k of st.klassen){cons
   st.pakete.push(...neuP);st.pfade.push(...neuPf);lzOrdne();
   if(k.id===window.LUMO_KURS){const q=klasseById(von);const n1=neuP.length,n2=neuPf.length;
    setTimeout(()=>toast(n1||n2?`Aus „${q.name.replace(' (archiviert)','')}“ übernommen: ${n1} ${n1===1?'Aufgabenpaket':'Aufgabenpakete'} und ${n2} ${n2===1?'Lernpfad':'Lernpfade'}.`:`„${q.name.replace(' (archiviert)','')}“ hat noch keine Aufgabenpakete oder Lernpfade.`),400)}}}
-function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;st.pakete=st.pakete.filter(p=>p.klasse===k);st.pfade=st.pfade.filter(p=>p.klasse===k);st.tests=st.tests.filter(x=>x.klasse===k);st.diagK=k}
+function lumoFilter(){const k=window.LUMO_KURS;if(!k||!klasseById(k))return;
+  /* Selbst erstellte Inhalte der anderen Kurse merken: Sie stehen in der Übersicht unter „Verfügbar“ */
+  const eig=L=>L.filter(x=>x.klasse!==k&&!x.vorlage&&klasseById(x.klasse));st.eigPf=eig(st.pfade);st.eigPk=eig(st.pakete);
+  st.pakete=st.pakete.filter(p=>p.klasse===k);st.pfade=st.pfade.filter(p=>p.klasse===k);st.tests=st.tests.filter(x=>x.klasse===k);st.diagK=k}
+/* Verfügbar (Johannes 25.12., 20:37): Was es für das Modul schon gibt, steht in der Übersicht unter dem Hinzugefügten.
+   Zwei Quellen: von Lumo (Vorlagen) und eigene aus anderen Kursen mit demselben Modul. Inhalte von Kolleg:innen
+   brauchen den gemeinsamen Speicher der Schule und kämen hier als dritte Quelle dazu. */
+function verfEigene(was){const k=klasseById(window.LUMO_KURS);if(!k)return[];const da=was==='pf'?st.pfade:st.pakete,nm=x=>(x.titel||'').trim().toLowerCase(),seen=new Set();
+  return((was==='pf'?st.eigPf:st.eigPk)||[]).filter(x=>{const q=klasseById(x.klasse);return q&&kSek(q)===kSek(k)&&(kSek(k)===1?+q.nr===+k.nr:+q.modul===+k.modul)})
+   .filter(x=>!da.some(d=>d.quelle===x.id||nm(d)===nm(x))).sort((a,b)=>(b.erstellt||0)-(a.erstellt||0)).filter(x=>!seen.has(nm(x))&&seen.add(nm(x)))}
+function verfHTML(was){const pf=was==='pf',k=klasseById(window.LUMO_KURS),V=pf?pfVorlagen():pkVorlagen(),E=verfEigene(was),W=pf?'Lernpfade':'Aufgabenpakete',n=x=>{const z=(pf?x.schritte:x.aufgaben)?.length||0;return z+(pf?(z===1?' Schritt':' Schritte'):(z===1?' Aufgabe':' Aufgaben'))},dau=x=>{const m=/(?:Etwa|etwa) (\\d+) Minuten/.exec(x.beschr||'');return m?' · etwa '+m[1]+' Minuten':''};
+  const zeile=(x,info,q)=>{const zr=q==='l'&&istZur(was,x.id,k),w=zr?'Zurückholen':'+ Hinzufügen',ik=was+'|'+q+'|'+x.id,auf=st.verfInf===ik;return`<li><span><b>${esc(x.titel)}</b>${zr?zurMark(was):''}<br><span class="small mut">${esc(info)}</span></span><span class="lzbtns">${x.beschr?`<button class="sm" data-act="verfInf" data-v="${esc(ik)}" aria-expanded="${auf}" aria-label="${esc('Worum geht es in „'+x.titel+'“?')}">Info</button>`:''}<button class="sm" data-act="verfHol" data-v="${esc(was+'|'+q+'|'+x.id)}" aria-label="${esc('„'+x.titel+'“ '+(zr?'zurückholen':'hinzufügen'))}">${w}</button></span>${auf?`<p class="small lzvinf">${esc(x.beschr)}</p>`:''}</li>`};
+  const lumo=V.length?`<h3 class="lzvq">Von Lumo vorbereitet</h3>`+lzGruppen(V,was).map(([th,L])=>lzGruppe('v'+was,th,L.length,L.length===1?W.slice(0,-1):W,`<ul class="lzlist">${L.map(x=>zeile(x,n(x)+dau(x),'l')).join('')}</ul>`,4)).join(''):'';
+  const eig=E.length?`<h3 class="lzvq">Eigene aus anderen Kursen</h3><ul class="lzlist">${E.map(x=>zeile(x,'aus '+klasseById(x.klasse).name+' · '+n(x),'e')).join('')}</ul>`:'';
+  const hat=(pf?st.pfade:st.pakete).some(x=>x.vorlage);
+  return`<div class="card" id="verf-${was}"><div class="lzvk"><h2 class="lzh" tabindex="-1">Verfügbare ${W}</h2>${V.length>1?`<button class="sm" data-act="verfAlle" data-v="${was}" aria-label="Alle ${V.length} ${W} von Lumo hinzufügen">Alle von Lumo hinzufügen</button>`:''}</div>${lumo+eig||`<p class="small mut lzleer">${hat?`Alle verfügbaren ${W} sind schon im Kurs.`:`Für diesen Kurs gibt es noch keine vorbereiteten ${W}. Mit „+ ${pf?'Eigener Lernpfad':'Eigenes Aufgabenpaket'}“ erstellst du selbst ${pf?'einen':'eines'}.`}</p>`}</div>`}
+/* Nach dem Hinzufügen in der Übersicht bleiben, die Liste unten steht still (oben kommt eine Zeile dazu), Fokus auf den nächsten Knopf */
+let verfLauf=false;
+async function verfTun(was,fn){if(verfLauf)return;verfLauf=true;const id='verf-'+was,el=()=>document.getElementById(id),y0=el()?.getBoundingClientRect().top||0,sy=window.scrollY,i=[...(el()?.querySelectorAll('[data-act=verfHol]')||[])].indexOf(document.activeElement);
+  try{await fn()}finally{verfLauf=false}
+  st.ltab='start';render();const n=el();if(!n)return;window.scrollTo(0,sy);window.scrollBy(0,n.getBoundingClientRect().top-y0);
+  const B=n.querySelectorAll('[data-act=verfHol]');(i>=0&&B[Math.min(i,B.length-1)]||n.querySelector('h2')).focus({preventScroll:true})}
+Object.assign(H,{
+  verfInf:v=>{st.verfInf=st.verfInf===v?null:v;const y=window.scrollY;render();window.scrollTo(0,y);document.querySelector(`[data-act=verfInf][data-v="${CSS.escape(v)}"]`)?.focus({preventScroll:true})},
+  verfAlle:was=>verfTun(was,()=>was==='pf'?H.pfVorlageAlle():H.pkVorlageAlle()),
+  verfHol:v=>{const [was,q,...r]=v.split('|'),id=r.join('|'),pf=was==='pf';return verfTun(was,async()=>{
+    if(q==='l'){const zr=istZur(was,id,klasseById(defKl()));await(pf?H.pfVorlage(id):H.pkVorlage(id));const o=(pf?st.pfade:st.pakete).find(x=>x.vorlage===id);if(o&&!zr)toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`);return}
+    const x=((pf?st.eigPf:st.eigPk)||[]).find(y=>y.id===id);if(!x)return;
+    const o=JSON.parse(JSON.stringify(x));['nr','versteckt','zv','zurueck'].forEach(f=>delete o[f]);Object.assign(o,{id:(pf?'pf':'')+uid(),klasse:defKl(),quelle:x.id,erstellt:Date.now()});if(!pf)o.frist='';
+    try{await dset((pf?'pfade/':'pakete/')+o.id,o);(pf?st.pfade:st.pakete).push(o);if(pf)pfNrSync();lzOrdne();toast(`„${o.titel}“ ist jetzt im Kurs und für Studierende sichtbar.`)}catch(e){toast('Speichern fehlgeschlagen: '+(e?.message||e))}})}});
 function lumoStart(){const k=klasseById(window.LUMO_KURS);if(!k)return`<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
   const info=(window.LUMO_SITZUNG.kurse||[]).find(x=>x.id===k.id)||{};const n=info.n||0;
   /* Jede Zeile: Bearbeiten (Editor) und, wo es geht, Testen (so wie Studierende es sehen, im Testmodus) */
   /* Zeile in der Übersicht (Johannes 23.12., 18:10): Präsentieren zuerst (am häufigsten), Bearbeiten selten, darum im Menü ⋯ */
   const li=(t,s,act,v,test,was,aus,kind,pr,pre,zur)=>`<li${aus?' class="aus"':''}><span><b>${pre||''}${esc(t)}</b>${aus?' <span class="chip aus" title="Studierende sehen das nicht">ausgeblendet</span>':''}<br><span class="small mut">${s}</span></span><span class="lzbtns">${pr?`<button class="sm" data-act="${pr}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ am Beamer präsentieren')}">▶ Präsentieren</button>`:''}${test?`<button class="sm" data-act="${test}" data-v="${esc(v)}" aria-label="${esc(was+' „'+t+'“ testen')}">Testen</button>`:''}${kind&&aus?`<button class="sm" data-act="aus${kind}" data-v="${esc(v)}" title="Wieder für Studierende sichtbar machen">Einblenden</button>`:''}<details class="lzmehr"><summary title="Weitere Aktionen" aria-label="${esc('Weitere Aktionen zu „'+t+'“')}">⋯</summary><div class="lzmenu"><button data-act="${act}" data-v="${esc(v)}">Bearbeiten</button>${kind&&!aus?`<button data-act="aus${kind}" data-v="${esc(v)}" title="Vor Studierenden verbergen">Ausblenden</button>`:''}${zur?zurBtn({id:v,vorlage:zur},kind).replace('>Zurücklegen<','>Zurücklegen zu den fertigen '+(kind==='Pf'?'Lernpfaden':'Aufgabenpaketen')+'<'):''}</div></details></span></li>`;
-  /* Fertige Vorlagen erreicht man nur über „+ Lernpfad“/„+ Aufgabenpaket“ (Johannes 23.12., 17:13: „Da reicht eines“) */
+  /* Oben das Hinzugefügte, unten das Verfügbare (verfHTML). Die Knöpfe oben erstellen darum gleich etwas Eigenes. */
   const neu=pfVorlagenNeu();
   /* Neue Fassungen fertiger Aufgabenpakete (patch80, 23.12.) */
   const neuPk=typeof pkVorlagenNeu==='function'?pkVorlagenNeu():[];
   /* Übersicht (23.12.): schmale Knopfleiste oben, darunter Lernpfade und Aufgabenpakete nebeneinander, Neues jeweils unten.
      Tests/Schularbeiten stehen bewusst nicht in der Übersicht, nur im eigenen Reiter. */
   return`<div class="lzqa" role="group" aria-label="Schnellaktionen">
-   <button data-act="wahl" data-v="pf">+ Lernpfad</button>
-   <button data-act="wahl" data-v="pk">+ Aufgabenpaket</button>
+   <button data-act="qa" data-v="pfade">+ Eigener Lernpfad</button>
+   <button data-act="qa" data-v="pakete">+ Eigenes Aufgabenpaket</button>
    <a class="btn" href="./#kurs=${esc(k.id)}&hinzu" title="Studierende hinzufügen">+ Studierende</a>
   </div>
   <div class="lzgrid">
-   <div class="card"><h2 class="lzh">Lernpfade</h2>${st.pfade.length?lzGruppen(st.pfade,'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<ul class="lzlist">${L.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Lernpfade.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
-   <div class="card"><h2 class="lzh">Aufgabenpakete</h2>${st.pakete.length?lzGruppen(st.pakete,'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<ul class="lzlist">${L.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Pakete.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
-  </div>`}
+   <div class="card"><h2 class="lzh">Hinzugefügte Lernpfade</h2>${st.pfade.length?lzGruppen(st.pfade,'pf').map(([th,L])=>lzGruppe('pf',th,L.length,L.length===1?'Lernpfad':'Lernpfade',`<ul class="lzlist">${L.map(pf=>li(pf.titel,pf.schritte.length+' Schritte','oPf',pf.id,'testPf','Lernpfad',pf.versteckt,'Pf','praesPf',pfNrB(pf),pf.vorlage)).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Lernpfade im Kurs. Hol dir unten einen mit „+ Hinzufügen“ oder erstelle einen eigenen.</p>'}${neu.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neu.length===1?'für':'für '+neu.length+' Lernpfade:'} ${neu.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPfUpd">Ansehen</button></div>`:''}</div>
+   <div class="card"><h2 class="lzh">Hinzugefügte Aufgabenpakete</h2>${st.pakete.length?lzGruppen(st.pakete,'pk').map(([th,L])=>lzGruppe('pk',th,L.length,L.length===1?'Aufgabenpaket':'Aufgabenpakete',`<ul class="lzlist">${L.map(p=>{const s=stats(p);return li(p.titel,(p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist')+' · '+s.done+' abgegeben','oP',p.id,'testP','Aufgabenpaket',p.versteckt,'P','praesPk','',p.vorlage)}).join('')}</ul>`)).join(''):'<p class="small mut" style="margin:0">Noch keine Aufgabenpakete im Kurs. Hol dir unten eines mit „+ Hinzufügen“ oder erstelle ein eigenes.</p>'}${neuPk.length?`<div class="lzneu"><span style="flex:1"><b>Neue Fassung</b> ${neuPk.length===1?'für':'für '+neuPk.length+' Aufgabenpakete:'} ${neuPk.map(({p})=>esc(p.titel)).join(', ')}</span><button class="sm" data-act="oPkV">Ansehen</button></div>`:''}</div>
+  </div>
+  <div class="lzgrid lzverf">${verfHTML('pf')}${verfHTML('pk')}</div>`}
 /* Menü ⋯ schließt beim Klick daneben und mit Esc */
 document.addEventListener('click',e=>{document.querySelectorAll('details.lzmehr[open]').forEach(d=>{if(!d.contains(e.target))d.removeAttribute('open')})});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('details.lzmehr[open]').forEach(d=>{d.removeAttribute('open');d.querySelector('summary')?.focus()})});
