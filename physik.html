@@ -492,7 +492,7 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
-const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{})))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
+const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?(T.d?tplRaw(T.d,I?.vals||{},{}):tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{}))))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
 const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
@@ -716,7 +716,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
   const re=X(vx)<465,dfT=`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`,my=(Y(fp)+Y(fq))/2+5,ya=Math.min(Y(fp),Y(fq)),yb=Math.max(Y(fp),Y(fq));
   const sR=[my,ya+16,yb-4].map(y=>[X(vx)+10,y,dfT,'start']),sL=[my,ya+16,yb-4].map(y=>[X(vx)-10,y,dfT,'end']);
   if(Math.abs(Y(fq)-Y(fp))>20)o+=L2(re?[...sR,...sL,[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']]:[[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],...sL,[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']],'#1e8449');
-  const pT=`P(${sekN(p)} | ${sekN(fp)})`,pl=X(p)<100,sa=pl?1:-1,an=pl?'start':'end',ab=pl?'end':'start';
+  const pT=`P(${sekN(p)} | ${S.nk!=null?sekN(+(+fp).toFixed(S.nk)):sekN(fp)})`,pl=X(p)<100,sa=pl?1:-1,an=pl?'start':'end',ab=pl?'end':'start';
   const oP=L2([[X(p)+12*sa,py-12,pT,an],[X(p)-12*sa,py-12,pT,ab],[X(p)+12*sa,py+26,pT,an],[X(p)-12*sa,py+26,pT,ab],[X(p),py-20,pT,'middle'],[X(p),py+30,pT,'middle'],[X(p)+12*sa,py-28,pT,an],[X(p)+12*sa,py+42,pT,an],[X(p)-12*sa,py-28,pT,ab],[X(p)-12*sa,py+42,pT,ab],[X(p)+12*sa,py+58,pT,an],[X(p)-12*sa,py+58,pT,ab],[X(p)+12*sa,py-44,pT,an]],'#d35400');
   if(TC.length)o+=L2(TC,'#7d3c98');
   o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+oP;
@@ -814,7 +814,7 @@ document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if
 const sekSnap=(S,a,b)=>!!S.grenz&&Math.abs(b-a)<1e-9;
 function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
   const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
-  const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
+  const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${S.nk!=null?n(+(+fp).toFixed(S.nk)):n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
   /* selbst:true (Übung): Lumo zeichnet das Steigungsdreieck, die Lernenden lesen ab und rechnen selbst */
   if(S.selbst)return`${kopf}<b>?</b><br><span class="small mut">Lies Δ${esc(v)} und Δ${esc(fn)} am grünen Steigungsdreieck ab und rechne selbst.</span>`;
   const D=Math.abs(d);return`${kopf}${fr(esc(n(m*D)+ey),esc(n(D)+ex))} = <b>${n(m)}${esc(er)}</b><br><span class="small mut">Am grünen Steigungsdreieck: Δ${esc(v)} = ${n(D)}${esc(ex)}, Δ${esc(fn)} = ${n(m*D)}${esc(ey)}.</span>${S.weiter?`<br><span class="small tanw">${esc(String(S.weiter).replace(/\{p\}/g,n(p)).replace(/\{m\}/g,n(m)))}</span>`:''}`}
@@ -874,24 +874,33 @@ const supToCaret=s=>s.replace(SUPRE,m=>'^'+m.split('').map(c=>Object.keys(SUPM).
 /* patch35: Taschenrechner- und Term-Eingabe. calcFn(s,vn) liest + − · * × : / ^ ( ) √ π, Dezimalkomma, Hochzahlen ² ³ und „mal“ ohne Zeichen
    (3x, 2π, 3(x + 1)); vn = Name der Variablen (z. B. 'x') oder ''. Ergebnis: Funktion z => Wert, oder null, wenn die Eingabe nicht lesbar ist. */
 function calcFn(raw,vn){
-  let s=supToCaret(String(raw||'').replace(/\u00a0/g,' ')).replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/:/g,'/').toLowerCase().replace(/sqrt/g,'√').replace(/pi/g,'π');
+  const IX='⁰¹²³⁴⁵⁶⁷⁸⁹',wz=(m,d,a)=>'(('+a+')^(1/'+IX.indexOf(d)+'))';
+  let s=String(raw||'').replace(/\u00a0/g,' ').replace(/[½⅓⅔¼¾]/g,c=>'('+{'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4'}[c]+')').replace(/∛/g,'³√').replace(/(?<![\w)⁰¹²³⁴⁵⁶⁷⁸⁹])([²³⁴⁵⁶⁷⁸⁹])√\(([^()]*)\)/g,wz).replace(/(?<![\w)⁰¹²³⁴⁵⁶⁷⁸⁹])([²³⁴⁵⁶⁷⁸⁹])√([A-Za-z0-9.,]+)/g,wz);
+  s=supToCaret(s).replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/:/g,'/').toLowerCase().replace(/sqrt/g,'√').replace(/pi/g,'π');
   s=s.replace(/(\d) (?=\d{3}(?!\d))/g,'$1');if(/[\d.,]\s+[\d.,]/.test(s))return null;s=s.replace(/\s+/g,'').replace(/,/g,'.');if(!s)return null;
-  let i=0;const P=()=>s[i],isV=()=>!!vn&&s.startsWith(vn,i);
-  const num=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw 0;i+=m[0].length;const v=+m[0];return()=>v};
+  /* patch104: Funktionen und die Eulersche Zahl e */
+  const FM={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,ln:Math.log},FN=['sin','cos','tan','exp','ln'];
+  let i=0;const P=()=>s[i],fnAt=()=>FN.find(n=>s.startsWith(n,i)),isV=()=>!!vn&&s.startsWith(vn,i)&&!fnAt(),isE=()=>s[i]==='e'&&vn!=='e'&&!fnAt();
+  const num=()=>{const m=s.slice(i).match(vn?/^(\d+\.?\d*|\.\d+)/:/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/);if(!m)throw 0;i+=m[0].length;const v=+m[0];return()=>v};
+  const arg=()=>{if(P()==='('||P()==='|')return prim();let ng=false;if(P()==='-'){i++;ng=true}else if(P()==='+')i++;
+    let a=pw();while(P()==='π'||isV()||isE()){const x=a,b=pw();a=z=>x(z)*b(z)}return ng?z=>-a(z):a};
   const prim=()=>{const c=P();if(c==='('){i++;const e=add();if(P()!==')')throw 0;i++;return e}
-    if(c==='√'){i++;const e=una();return z=>Math.sqrt(e(z))}if(c==='π'){i++;return()=>Math.PI}if(isV()){i+=vn.length;return z=>z}return num()};
-  const pw=()=>{const b=prim();if(P()==='^'){i++;const e=una();return z=>Math.pow(b(z),e(z))}return b};
+    if(c==='|'){i++;const e=add();if(P()!=='|')throw 0;i++;return z=>Math.abs(e(z))}
+    if(c==='√'){i++;const e=una();return z=>Math.sqrt(e(z))}if(c==='π'){i++;return()=>Math.PI}
+    const f=fnAt();if(f){i+=f.length;const g=FM[f],a=arg();return z=>g(a(z))}
+    if(isV()){i+=vn.length;return z=>z}if(isE()){i++;return()=>Math.E}return num()};
+  const pw=()=>{const b=prim();if(P()==='^'){i++;const st=i;let e=una();if(isV()&&/^[-+]?[\d.]+$/.test(s.slice(st,i))){i+=vn.length;const k=e;e=z=>k(z)*z}return z=>Math.pow(b(z),e(z))}return b};
   const una=()=>{if(P()==='-'){i++;const e=una();return z=>-e(z)}if(P()==='+'){i++;return una()}return pw()};
   const mul=()=>{let a=una();for(;;){const c=P(),x=a;
       if(c==='*'||c==='/'){i++;const b=una();a=c==='*'?z=>x(z)*b(z):z=>x(z)/b(z);continue}
-      if(c==='('||c==='√'||c==='π'||isV()){const b=pw();a=z=>x(z)*b(z);continue}
+      if(c==='('||c==='√'||c==='π'||isV()||fnAt()||isE()){const b=pw();a=z=>x(z)*b(z);continue}
       return a}};
   const add=()=>{let a=mul();while(P()==='+'||P()==='-'){const c=s[i++],x=a,b=mul();a=c==='+'?z=>x(z)+b(z):z=>x(z)-b(z)}return a};
   try{const f=add();return i===s.length?f:null}catch(_){return null}}
 const calcNum=s=>{const f=calcFn(s,'');if(!f)return NaN;const v=f(0);return isFinite(v)?v:NaN};
 const ohneGl=s=>String(s||'').replace(/^[^=]*=/,'').trim();
 /* Term-Feld in Tabellen: '?T:x:3*x^2' (Variable x). Richtig ist jeder gleichwertige Term (3x², 3·x^2 …), geprüft an sechs Stellen. */
-const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);return m?{k:m[1],v:m[2],e:m[3]}:null};
+const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2],e,d}};
 /* patch103: S = Stammfunktion (bis auf eine Konstante), I = unbestimmtes Integral (mit + C). Ein „+ C“ am Ende wird vor dem Lesen entfernt. */
 const tbRoh=(x,T)=>{const s=ohneGl(x);return T&&T.k!=='T'?s.replace(/\+\s*[cC]\s*$/,'').trim():s};
 const tbHatC=x=>/\+\s*[cC]\s*$/.test(ohneGl(x));
@@ -4993,7 +5002,7 @@ ANIM.stammschar={unter:'Regentank: Alle Funktionen W(t) = 2t² + C haben die Abl
     pd.className='par-d ok';pd.textContent='Wassermenge nach '+abZ(t0,1)+' min: W('+abZ(t0,1)+') = '+abZ(y0,0)+' L. Aus der Zuflussrate allein kann man die Anfangsmenge C nicht ablesen.'}
   mal()}};
 ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unten entsteht der Graph einer Stammfunktion F: Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken).',init(box){
-  box.classList.add('par');const id='sg'+(++AB_N);let F=STF.tank,x0=F.x0,ganz=false,spiel=null;
+  box.classList.add('par');const ME=this||{},id='sg'+(++AB_N);let F=STF[ME.start||'tank'],x0=F.x0,ganz=false,spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
   const d=animCtl(box);d.classList.add('par-sl');
@@ -5004,7 +5013,7 @@ ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unt
   bSp.setAttribute('aria-pressed','false');
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const bG=animBtn(d2,'Ganzen Graphen von F zeigen',()=>{ganz=!ganz;bG.setAttribute('aria-pressed',String(ganz));mal()});bG.setAttribute('aria-pressed','false');bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';
-  const d3=animCtl(box);abPresets(d3,[['Regentank','tank'],['x','lin'],['x² − 4','quad']],'tank',k=>{halt();F=STF[k];S.i.min=F.x[0];S.i.max=F.x[1];bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';S.set(F.x0)});
+  const d3=animCtl(box);abPresets(d3,ME.liste||[['Regentank','tank'],['x','lin'],['x² − 4','quad']],ME.start||'tank',k=>{halt();F=STF[k];S.i.min=F.x[0];S.i.max=F.x[1];bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';S.set(F.x0)});
   function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.f(x0),y=F.F(x0),fn=F.fn,Fn=F.Fn,v=F.v;
     const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.fy[0],yb:F.fy[1],xs:F.x[2],ys:F.fy[2],id:id+'o',ey:F.efy||fn+'('+v+')',ex:F.ex||v}),
       o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.Fy[0],yb:F.Fy[1],xs:F.x[2],ys:F.Fy[2],id:id+'u',ey:F.eFy||Fn+'('+v+')',ex:F.ex||v});
@@ -5033,6 +5042,17 @@ ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unt
     if((a-m)*(b-m)>0&&Math.abs(a-b)<1e-6+Math.abs(a-m)*0.5)txt+=` ${fn} hat hier einen ${a>m?'Tiefpunkt':'Hochpunkt'}, also hat ${Fn} einen Wendepunkt.`;
     pd.className='par-d '+kl;pd.textContent=(F.satz?F.satz(x0,m)+' ':'')+txt}
   mal()}};
+
+/* ---------- patch104: M7 Integrationsregeln (Johannes 25.12., 20:39) ----------
+   stammregeln: wie stammgraph, aber mit √x, eˣ, sin(x), cos(x): oben f, unten entsteht eine Stammfunktion F. */
+Object.assign(STF,{
+ wurzel:{f:x=>Math.sqrt(x),F:x=>2/3*Math.pow(x,1.5),fn:'f',Fn:'F',v:'x',fterm:'f(x) = √x',Fterm:'F(x) = ⅔ · √x³',x:[0,6,1],fy:[0,3,1],Fy:[0,10,2],x0:1},
+ exp:{f:Math.exp,F:Math.exp,fn:'f',Fn:'F',v:'x',fterm:'f(x) = eˣ',Fterm:'F(x) = eˣ',x:[-3,2,1],fy:[0,8,2],Fy:[0,8,2],x0:-2},
+ sin:{f:Math.sin,F:x=>-Math.cos(x),fn:'f',Fn:'F',v:'x',fterm:'f(x) = sin(x)',Fterm:'F(x) = −cos(x)',x:[0,6.5,1],fy:[-1.5,1.5,0.5],Fy:[-1.5,1.5,0.5],x0:0.5},
+ cos:{f:Math.cos,F:Math.sin,fn:'f',Fn:'F',v:'x',fterm:'f(x) = cos(x)',Fterm:'F(x) = sin(x)',x:[0,6.5,1],fy:[-1.5,1.5,0.5],Fy:[-1.5,1.5,0.5],x0:0.5}
+});
+ANIM.stammregeln={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken). x im Bogenmaß.',
+ liste:[['sin(x)','sin'],['cos(x)','cos'],['eˣ','exp'],['√x','wurzel']],start:'sin',init:ANIM.stammgraph.init};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -5332,6 +5352,33 @@ const BILDER={
    s+=svgT(450,236,'Regenwassertank',{s:13,b:1,a:'middle',c:'#2e4053'});
    s+=`<line x1="20" y1="320" x2="540" y2="320" stroke="#7d6608" stroke-width="3"/>`;
    return s}},
+ regelkontexte:{alt:'Drei Bilder nebeneinander. Links ein junger Baum mit einem Pfeil für seine Höhe, er wächst immer langsamer. In der Mitte eine Lunge mit Luftröhre, Pfeile zeigen die Luft beim Einatmen und Ausatmen. Rechts eine dampfende Tasse Kaffee mit einem Thermometer, der Kaffee kühlt ab.',
+  unter:'Drei Änderungsraten, die keine Polynome sind: Wachstumsrate eines Baums, Luftstrom beim Atmen, Abkühlrate von Kaffee.',
+  svg(){let s='';
+   const box=(x,t)=>`<rect x="${x}" y="8" width="176" height="324" rx="14" fill="#f8f9fb" stroke="#d5dbe5" stroke-width="2"/>`+svgT(x+88,40,t,{s:19,b:1,a:'middle',c:'#1c2833'});
+   s+=box(4,'Ein Baum wächst')+box(192,'Atmen')+box(380,'Kaffee kühlt ab');
+   /* Baum */
+   s+=`<line x1="20" y1="300" x2="168" y2="300" stroke="#7d6608" stroke-width="3"/>`;
+   s+=`<rect x="80" y="196" width="18" height="104" fill="#8e5b34" stroke="#5d3a1f" stroke-width="2"/>`;
+   s+=`<circle cx="89" cy="150" r="46" fill="#58a55c" stroke="#2e6b31" stroke-width="2.5"/><circle cx="62" cy="178" r="26" fill="#6dbb6f" stroke="#2e6b31" stroke-width="2"/><circle cx="116" cy="176" r="28" fill="#6dbb6f" stroke="#2e6b31" stroke-width="2"/>`;
+   s+=`<line x1="150" y1="298" x2="150" y2="110" stroke="#1f4e9e" stroke-width="3"/><polygon points="150,98 143,114 157,114" fill="#1f4e9e"/><line x1="142" y1="298" x2="158" y2="298" stroke="#1f4e9e" stroke-width="3"/>`;
+   s+=svgT(144,94,'h = ?',{s:18,b:1,a:'end',c:'#1f4e9e'});
+      /* Lunge */
+   s+=`<path d="M280 70 L280 150" stroke="#b03a2e" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+   s+=`<path d="M280 150 Q266 160 256 176 M280 150 Q294 160 304 176" stroke="#b03a2e" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+   s+=`<path d="M270 140 C240 130 214 170 214 220 C214 262 228 286 252 288 C268 290 274 276 274 260 L274 158 Z" fill="#f1948a" stroke="#943126" stroke-width="2.5"/>`;
+   s+=`<path d="M290 140 C320 130 346 170 346 220 C346 262 332 286 308 288 C292 290 286 276 286 260 L286 158 Z" fill="#f1948a" stroke="#943126" stroke-width="2.5"/>`;
+   s+=`<line x1="250" y1="58" x2="250" y2="108" stroke="#1e8449" stroke-width="3.5"/><polygon points="250,118 243,104 257,104" fill="#1e8449"/>`;
+   s+=`<line x1="310" y1="112" x2="310" y2="62" stroke="#c0392b" stroke-width="3.5"/><polygon points="310,52 303,66 317,66" fill="#c0392b"/>`;
+   s+=svgT(244,86,'ein',{s:17,b:1,a:'end',c:'#1e8449'})+svgT(316,86,'aus',{s:17,b:1,a:'start',c:'#c0392b'});
+      /* Kaffee */
+   s+=`<path d="M408 170 L420 286 Q450 298 480 286 L492 170 Z" fill="#fdfefe" stroke="#566573" stroke-width="3"/>`;
+   s+=`<ellipse cx="450" cy="170" rx="42" ry="10" fill="#6e4b2a" stroke="#566573" stroke-width="3"/>`;
+   s+=`<path d="M491 190 C516 190 516 238 486 242" fill="none" stroke="#566573" stroke-width="5"/>`;
+   for(const x of [432,450,468])s+=`<path d="M${x} 150 C${x-10} 136 ${x+10} 124 ${x} 108 C${x-10} 94 ${x+6} 84 ${x} 72" fill="none" stroke="#aab7b8" stroke-width="3" stroke-linecap="round"/>`;
+   s+=`<rect x="520" y="96" width="14" height="160" rx="7" fill="#fff" stroke="#566573" stroke-width="2.5"/><circle cx="527" cy="268" r="14" fill="#e74c3c" stroke="#566573" stroke-width="2.5"/><rect x="523" y="150" width="6" height="110" fill="#e74c3c"/>`;
+   s+=`<line x1="380" y1="300" x2="556" y2="300" stroke="#7d6608" stroke-width="3"/>`;
+      return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -5564,7 +5611,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -5742,7 +5789,7 @@ function testEditor(){queueMicrotask(teVorPos);
 const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
 function kSol(t,I){
   if(isOffen(t))return{e:'Erwartungshorizont',z:tplRaw(t.lsg||'',I.vals,{}).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
-  if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join(' · '),z:[]}}
+  if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join('; '),z:[]}}
   if(t.typ==='tabelle'&&t.formel)return{e:tbZeilen(t,I,c=>String(tbShow(c,I)).replace(/^-(?=\d)/,'−')).join('; '),z:[]};
   if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+(/[≈≤≥<>]$/.test(l)?' ':' = '):'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
   if(t.typ==='mc'){const s=t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / ');return{e:mcSol(t,I)+(s.length<=40?' '+s:''),z:kZw(t,I)}}
@@ -5790,7 +5837,7 @@ const teV=()=>st.testV||(st.testL?'lsg':'blatt');
 function paperQ(t,I,teil){return paperQ0(t,I,teil)+(PLATZ&&platzArt(t)==='sonst'?plDiv(plN('sonst',teil)):'')+quelleHTML(t)}
 function paperQ0(t,I,teil){
   if(t.typ==='teile')return`<div>${tT(t,I)}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j],1)}</div>`).join('')}`;
-  if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
+  if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+rT(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';

@@ -492,7 +492,7 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
 /* patch11: 'tabelle' (Tabelle ausfüllen). tab = Zeilen; eine Zelle mit ? am Anfang ist ein Eingabefeld mit dem richtigen Wert (z. B. '?6,01').
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
-const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{})))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
+const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?(T.d?tplRaw(T.d,I?.vals||{},{}):tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{}))))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
 const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
@@ -716,7 +716,7 @@ function tanSVG(g,vals,opt,c){const S=g.sekante,F=sekF(g,vals),{X,Y,x0,x1,y0,y1}
   const re=X(vx)<465,dfT=`Δ${fn} = ${sekN(m*D)}${S.ey?' '+S.ey:''}`,my=(Y(fp)+Y(fq))/2+5,ya=Math.min(Y(fp),Y(fq)),yb=Math.max(Y(fp),Y(fq));
   const sR=[my,ya+16,yb-4].map(y=>[X(vx)+10,y,dfT,'start']),sL=[my,ya+16,yb-4].map(y=>[X(vx)-10,y,dfT,'end']);
   if(Math.abs(Y(fq)-Y(fp))>20)o+=L2(re?[...sR,...sL,[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']]:[[mx,Y(hy)+(m>=0?40:-30),dfT,'middle'],...sL,[mx,Y(hy)+(m>=0?56:-46),dfT,'middle'],[mx,Y(hy)+(m>=0?70:-60),dfT,'middle']],'#1e8449');
-  const pT=`P(${sekN(p)} | ${sekN(fp)})`,pl=X(p)<100,sa=pl?1:-1,an=pl?'start':'end',ab=pl?'end':'start';
+  const pT=`P(${sekN(p)} | ${S.nk!=null?sekN(+(+fp).toFixed(S.nk)):sekN(fp)})`,pl=X(p)<100,sa=pl?1:-1,an=pl?'start':'end',ab=pl?'end':'start';
   const oP=L2([[X(p)+12*sa,py-12,pT,an],[X(p)-12*sa,py-12,pT,ab],[X(p)+12*sa,py+26,pT,an],[X(p)-12*sa,py+26,pT,ab],[X(p),py-20,pT,'middle'],[X(p),py+30,pT,'middle'],[X(p)+12*sa,py-28,pT,an],[X(p)+12*sa,py+42,pT,an],[X(p)-12*sa,py-28,pT,ab],[X(p)-12*sa,py+42,pT,ab],[X(p)+12*sa,py+58,pT,an],[X(p)-12*sa,py+58,pT,ab],[X(p)+12*sa,py-44,pT,an]],'#d35400');
   if(TC.length)o+=L2(TC,'#7d3c98');
   o+=`<circle cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="16" fill="#d35400" fill-opacity=".18"/><circle class="isek-h" cx="${X(p).toFixed(1)}" cy="${py.toFixed(1)}" r="8" fill="#d35400" stroke="#fff" stroke-width="2"/>`+oP;
@@ -814,7 +814,7 @@ document.addEventListener('pointerdown',e=>{const box=e.target.closest('.gk');if
 const sekSnap=(S,a,b)=>!!S.grenz&&Math.abs(b-a)<1e-9;
 function tanOut(id){const {g,vals}=ISEK[id];const S=g.sekante,F=sekF(g,vals),p=sekB(id),fp=F(p),n=sekN;if(!isFinite(fp))return'Für diesen Wert ist die Funktion nicht definiert.';
   const m=tanM(F,p),fn=S.fn||'f',v=S.var||'x',er=S.er?' '+S.er:'',ex=S.ex?' '+S.ex:'',ey=S.ey?' '+S.ey:'';const d=tanD(g,p,fp,m);
-  const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
+  const fr=(z,q)=>`<span class="frac"><span>${z}</span><span>${q}</span></span>`,kopf=`${esc(S.was||'Steigung der Tangente')} im Punkt P(${n(p)} | ${S.nk!=null?n(+(+fp).toFixed(S.nk)):n(fp)}):<br>${S.ab?esc(S.ab)+'('+n(p)+') = ':''}${esc(fn)}′(${n(p)}) = ${fr('Δ'+esc(fn),'Δ'+esc(v))} = `;
   /* selbst:true (Übung): Lumo zeichnet das Steigungsdreieck, die Lernenden lesen ab und rechnen selbst */
   if(S.selbst)return`${kopf}<b>?</b><br><span class="small mut">Lies Δ${esc(v)} und Δ${esc(fn)} am grünen Steigungsdreieck ab und rechne selbst.</span>`;
   const D=Math.abs(d);return`${kopf}${fr(esc(n(m*D)+ey),esc(n(D)+ex))} = <b>${n(m)}${esc(er)}</b><br><span class="small mut">Am grünen Steigungsdreieck: Δ${esc(v)} = ${n(D)}${esc(ex)}, Δ${esc(fn)} = ${n(m*D)}${esc(ey)}.</span>${S.weiter?`<br><span class="small tanw">${esc(String(S.weiter).replace(/\{p\}/g,n(p)).replace(/\{m\}/g,n(m)))}</span>`:''}`}
@@ -874,24 +874,33 @@ const supToCaret=s=>s.replace(SUPRE,m=>'^'+m.split('').map(c=>Object.keys(SUPM).
 /* patch35: Taschenrechner- und Term-Eingabe. calcFn(s,vn) liest + − · * × : / ^ ( ) √ π, Dezimalkomma, Hochzahlen ² ³ und „mal“ ohne Zeichen
    (3x, 2π, 3(x + 1)); vn = Name der Variablen (z. B. 'x') oder ''. Ergebnis: Funktion z => Wert, oder null, wenn die Eingabe nicht lesbar ist. */
 function calcFn(raw,vn){
-  let s=supToCaret(String(raw||'').replace(/\u00a0/g,' ')).replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/:/g,'/').toLowerCase().replace(/sqrt/g,'√').replace(/pi/g,'π');
+  const IX='⁰¹²³⁴⁵⁶⁷⁸⁹',wz=(m,d,a)=>'(('+a+')^(1/'+IX.indexOf(d)+'))';
+  let s=String(raw||'').replace(/\u00a0/g,' ').replace(/[½⅓⅔¼¾]/g,c=>'('+{'½':'1/2','⅓':'1/3','⅔':'2/3','¼':'1/4','¾':'3/4'}[c]+')').replace(/∛/g,'³√').replace(/(?<![\w)⁰¹²³⁴⁵⁶⁷⁸⁹])([²³⁴⁵⁶⁷⁸⁹])√\(([^()]*)\)/g,wz).replace(/(?<![\w)⁰¹²³⁴⁵⁶⁷⁸⁹])([²³⁴⁵⁶⁷⁸⁹])√([A-Za-z0-9.,]+)/g,wz);
+  s=supToCaret(s).replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/:/g,'/').toLowerCase().replace(/sqrt/g,'√').replace(/pi/g,'π');
   s=s.replace(/(\d) (?=\d{3}(?!\d))/g,'$1');if(/[\d.,]\s+[\d.,]/.test(s))return null;s=s.replace(/\s+/g,'').replace(/,/g,'.');if(!s)return null;
-  let i=0;const P=()=>s[i],isV=()=>!!vn&&s.startsWith(vn,i);
-  const num=()=>{const m=s.slice(i).match(/^(\d+\.?\d*|\.\d+)/);if(!m)throw 0;i+=m[0].length;const v=+m[0];return()=>v};
+  /* patch104: Funktionen und die Eulersche Zahl e */
+  const FM={sin:Math.sin,cos:Math.cos,tan:Math.tan,exp:Math.exp,ln:Math.log},FN=['sin','cos','tan','exp','ln'];
+  let i=0;const P=()=>s[i],fnAt=()=>FN.find(n=>s.startsWith(n,i)),isV=()=>!!vn&&s.startsWith(vn,i)&&!fnAt(),isE=()=>s[i]==='e'&&vn!=='e'&&!fnAt();
+  const num=()=>{const m=s.slice(i).match(vn?/^(\d+\.?\d*|\.\d+)/:/^(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/);if(!m)throw 0;i+=m[0].length;const v=+m[0];return()=>v};
+  const arg=()=>{if(P()==='('||P()==='|')return prim();let ng=false;if(P()==='-'){i++;ng=true}else if(P()==='+')i++;
+    let a=pw();while(P()==='π'||isV()||isE()){const x=a,b=pw();a=z=>x(z)*b(z)}return ng?z=>-a(z):a};
   const prim=()=>{const c=P();if(c==='('){i++;const e=add();if(P()!==')')throw 0;i++;return e}
-    if(c==='√'){i++;const e=una();return z=>Math.sqrt(e(z))}if(c==='π'){i++;return()=>Math.PI}if(isV()){i+=vn.length;return z=>z}return num()};
-  const pw=()=>{const b=prim();if(P()==='^'){i++;const e=una();return z=>Math.pow(b(z),e(z))}return b};
+    if(c==='|'){i++;const e=add();if(P()!=='|')throw 0;i++;return z=>Math.abs(e(z))}
+    if(c==='√'){i++;const e=una();return z=>Math.sqrt(e(z))}if(c==='π'){i++;return()=>Math.PI}
+    const f=fnAt();if(f){i+=f.length;const g=FM[f],a=arg();return z=>g(a(z))}
+    if(isV()){i+=vn.length;return z=>z}if(isE()){i++;return()=>Math.E}return num()};
+  const pw=()=>{const b=prim();if(P()==='^'){i++;const st=i;let e=una();if(isV()&&/^[-+]?[\d.]+$/.test(s.slice(st,i))){i+=vn.length;const k=e;e=z=>k(z)*z}return z=>Math.pow(b(z),e(z))}return b};
   const una=()=>{if(P()==='-'){i++;const e=una();return z=>-e(z)}if(P()==='+'){i++;return una()}return pw()};
   const mul=()=>{let a=una();for(;;){const c=P(),x=a;
       if(c==='*'||c==='/'){i++;const b=una();a=c==='*'?z=>x(z)*b(z):z=>x(z)/b(z);continue}
-      if(c==='('||c==='√'||c==='π'||isV()){const b=pw();a=z=>x(z)*b(z);continue}
+      if(c==='('||c==='√'||c==='π'||isV()||fnAt()||isE()){const b=pw();a=z=>x(z)*b(z);continue}
       return a}};
   const add=()=>{let a=mul();while(P()==='+'||P()==='-'){const c=s[i++],x=a,b=mul();a=c==='+'?z=>x(z)+b(z):z=>x(z)-b(z)}return a};
   try{const f=add();return i===s.length?f:null}catch(_){return null}}
 const calcNum=s=>{const f=calcFn(s,'');if(!f)return NaN;const v=f(0);return isFinite(v)?v:NaN};
 const ohneGl=s=>String(s||'').replace(/^[^=]*=/,'').trim();
 /* Term-Feld in Tabellen: '?T:x:3*x^2' (Variable x). Richtig ist jeder gleichwertige Term (3x², 3·x^2 …), geprüft an sechs Stellen. */
-const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);return m?{k:m[1],v:m[2],e:m[3]}:null};
+const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2],e,d}};
 /* patch103: S = Stammfunktion (bis auf eine Konstante), I = unbestimmtes Integral (mit + C). Ein „+ C“ am Ende wird vor dem Lesen entfernt. */
 const tbRoh=(x,T)=>{const s=ohneGl(x);return T&&T.k!=='T'?s.replace(/\+\s*[cC]\s*$/,'').trim():s};
 const tbHatC=x=>/\+\s*[cC]\s*$/.test(ohneGl(x));
@@ -2161,6 +2170,97 @@ const BANK=[
  {text:'Berechne, nach wie vielen Stunden am meisten Wasser im Teich ist.',f:'20',u:'',pkt:1,lsg:'W′(t) = z(t) = 40 − 2t = 0 ergibt t = 20.\nVorher ist z > 0 (W steigt), nachher z < 0 (W fällt): Nach 20 Stunden ist am meisten Wasser im Teich, W(20) = 500 m³.',err:[['500','Das ist die größte Wassermenge in m³. Gesucht ist der Zeitpunkt.'],['40','z(0) = 40 ist die Änderungsrate am Anfang. Am meisten Wasser ist dort, wo z das Vorzeichen wechselt.']]},
  {typ:'mc',text:'Es gilt z(25) = −10. Welche Aussage beschreibt diesen Wert im Sachzusammenhang richtig?',opts:['25 Stunden nach Beginn nimmt die Wassermenge um 10 m³ pro Stunde ab.','Nach 25 Stunden sind 10 m³ weniger im Teich als zu Beginn.','Nach 25 Stunden sind noch 10 m³ im Teich.','In den ersten 25 Stunden sind insgesamt 10 m³ abgeflossen.'],fb:['','z ist eine Änderungsrate, keine Wassermenge. Tatsächlich sind nach 25 Stunden W(25) = 475 m³ im Teich.','z(25) gibt an, wie schnell sich die Wassermenge ändert, nicht wie viel Wasser im Teich ist.','z(25) ist eine momentane Änderungsrate in m³ pro Stunde, keine Gesamtmenge.'],pkt:1,lsg:'z(25) = −10 m³ pro Stunde: Zu diesem Zeitpunkt wird mehr entnommen als zufließt. Die Wassermenge nimmt momentan um 10 m³ pro Stunde ab.'}],
  hint:'W ist eine Stammfunktion von z. Am meisten Wasser ist dort, wo z von + nach − wechselt.'},
+/* --- Integrationsregeln (v-m7-integrationsregeln) --- */
+{id:'m7-ir-potenz',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Wurzeln und Brüche integrieren',text:'Schreib zuerst als Potenz und integriere dann. Vergiss nicht auf + C.',
+ tab:[['∫ [[1 | x³]] dx =','?I:x:-1/(2*x^2)§−1/(2x²)'],['∫ √x dx =','?I:x:2/3*x^(3/2)§⅔ · √(x³)'],['∫ [[4 | x²]] dx =','?I:x:-4/x§−4/x'],['∫ ³√x dx =','?I:x:3/4*x^(4/3)§¾ · ³√(x⁴)']],
+ fb:['[[1 | x³]] = x⁻³. Hochzahl um 1 erhöhen: −3 + 1 = −2, dann durch −2 dividieren.','√x = x[[^½]]. Neue Hochzahl [[3 | 2]], durch [[3 | 2]] dividieren heißt mal [[2 | 3]].','[[4 | x²]] = 4 · x⁻². Neue Hochzahl −1, durch −1 dividieren.','³√x = x[[^1/3]]. Neue Hochzahl [[4 | 3]], durch [[4 | 3]] dividieren heißt mal [[3 | 4]].'],
+ fe:{0:[['ln(x^3)','Nur [[1 | x]] ergibt den Logarithmus. Schreib [[1 | x³]] = x⁻³ und verwende die Potenzregel.'],['-3/x^4','Das ist die Ableitung. Beim Integrieren wird die Hochzahl um 1 größer: −3 + 1 = −2.'],['1/(2*x^2)','Fast: Du dividierst durch die neue Hochzahl −2, das Ergebnis ist negativ.'],['-1/(4*x^4)','Die Hochzahl wird um 1 größer, nicht kleiner: −3 + 1 = −2.']],
+  1:[['1/(2*sqrt(x))','Das ist die Ableitung von √x. Gesucht ist eine Funktion, deren Ableitung √x ist.'],['x^(3/2)','Dividiere noch durch die neue Hochzahl [[3 | 2]], also mal [[2 | 3]].'],['3/2*x^(3/2)','Durch [[3 | 2]] dividieren heißt mal [[2 | 3]], nicht mal [[3 | 2]].']],
+  2:[['4/x','Das Vorzeichen stimmt nicht: Du dividierst durch die neue Hochzahl −1.'],['-8/x^3','Das ist die Ableitung. Beim Integrieren wird die Hochzahl um 1 größer.'],['4*ln(x^2)','Nur [[1 | x]] ergibt den Logarithmus. [[4 | x²]] = 4 · x⁻² integrierst du mit der Potenzregel.']],
+  3:[['x^(4/3)','Dividiere noch durch die neue Hochzahl [[4 | 3]], also mal [[3 | 4]].'],['4/3*x^(4/3)','Durch [[4 | 3]] dividieren heißt mal [[3 | 4]].']]},
+ hint:'[[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ³√x = x[[^1/3]]. Dann Potenzregel: Hochzahl um 1 erhöhen, durch die neue Hochzahl dividieren. Eingabe zum Beispiel -1/(2x^2) oder 2/3x^(3/2).',
+ lsg:'∫ x⁻³ dx = [[x⁻² | −2]] + C = −[[1 | 2x²]] + C\n∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C = [[2 | 3]] · √(x³) + C\n∫ 4 · x⁻² dx = 4 · [[x⁻¹ | −1]] + C = −[[4 | x]] + C\n∫ x[[^1/3]] dx = [[3 | 4]] · x[[^4/3]] + C = [[3 | 4]] · ³√(x⁴) + C\nProbe jeweils durch Ableiten.'},
+{id:'m7-ir-baum',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1',ti:'Wie hoch ist der Baum?',text:'Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] (t in Jahren, w(t) in cm pro Jahr, t ≥ 1). Für seine Höhe gilt h(t) = 60 · √t + C.',
+ tab:[['Konstante C =','?20'],['Höhe nach 16 Jahren in cm: h(16) =','?260']],gen:[0,0],
+ fb:['Setz t = 1 und h(1) = 80 in h(t) = 60 · √t + C ein.','Setz t = 16 in h(t) = 60 · √t + C mit deinem C ein.'],
+ fe:{0:[['80','80 ist h(1). Es gilt 60 · √1 + C = 80.'],['140','Aus 60 + C = 80 folgt C = 80 − 60.']],1:[['240','Die Konstante C = 20 fehlt: h(16) = 60 · 4 + 20.'],['7.5','Das ist w(16), die Wachstumsrate nach 16 Jahren in cm pro Jahr, keine Höhe.'],['980','√16 = 4, also h(16) = 60 · 4 + 20.']]},fol:{1:'60*4+c0'},
+ hint:'h ist eine Stammfunktion von w. Zuerst C aus h(1) = 80 bestimmen, dann t = 16 einsetzen.',
+ lsg:'h(1) = 60 · √1 + C = 80, also C = 20\nh(t) = 60 · √t + 20\nh(16) = 60 · 4 + 20 = 260 cm\nProbe: h′(t) = 60 · [[1 | 2√t]] = [[30 | √t]] ✓'},
+{id:'m7-ir-param',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 3.1',ti:'Stammfunktion mit Parameter',text:'Gegeben ist f(x) = [[3 | √x]] für x > 0. Für welchen Wert von a ist F(x) = a · √x eine Stammfunktion von f?',
+ opts:['a = 6','a = 3','a = 1,5','a = 2','a = [[2 | 3]]'],
+ fb:['','Probe: (3√x)′ = [[3 | 2√x]], das ist nur die Hälfte von f(x).','Probe: (1,5√x)′ = [[1,5 | 2√x]], das ist nur ein Viertel von f(x).','Probe: (2√x)′ = [[1 | √x]], das ist nur ein Drittel von f(x).','Das wäre der Faktor beim Integrieren von √x, nicht von [[1 | √x]].'],
+ hint:'Leite a · √x ab und vergleiche mit f(x). (√x)′ = [[1 | 2√x]].',
+ lsg:'F′(x) = a · [[1 | 2√x]] = [[a | 2√x]]\n[[a | 2√x]] = [[3 | √x]] gilt für a = 6.\nOder integrieren: ∫ 3 · x[[^−½]] dx = 3 · 2 · x[[^½]] + C = 6 · √x + C'},
+{id:'m7-ir-grund',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'eˣ, sin, cos und 1/x integrieren',text:'Berechne die unbestimmten Integrale (für x > 0). Vergiss nicht auf + C.',
+ tab:[['∫ (eˣ + 2x) dx =','?I:x:exp(x)+x^2§eˣ + x²'],['∫ 3 · cos(x) dx =','?I:x:3*sin(x)§3 · sin(x)'],['∫ 2 · sin(x) dx =','?I:x:-2*cos(x)§−2 · cos(x)'],['∫ [[5 | x]] dx =','?I:x:5*ln(x)§5 · ln(x)']],
+ fb:['(eˣ)′ = eˣ, und 2x ergibt integriert x².','Welche Funktion ergibt abgeleitet cos(x)?','Welche Funktion ergibt abgeleitet sin(x)? Achte auf das Vorzeichen.','[[5 | x]] = 5 · [[1 | x]]. Welche Funktion hat die Ableitung [[1 | x]]?'],
+ fe:{0:[['exp(x)+2','Das ist die Ableitung. Beim Integrieren wird aus 2x der Term x².'],['x*exp(x)+x^2','eˣ ist keine Potenz von x. Es gilt (eˣ)′ = eˣ, also ist eˣ selbst eine Stammfunktion.']],
+  1:[['-3*sin(x)','Probe: (−3 · sin x)′ = −3 · cos x. Integrieren von cos ergibt +sin.'],['-3*cos(x)','Probe: Ableiten ergibt 3 · sin x. Integrieren von cos ergibt sin.']],
+  2:[['2*cos(x)','Probe: (2 · cos x)′ = −2 · sin x. Integrieren von sin ergibt −cos.'],['-2*sin(x)','Probe: Ableiten ergibt −2 · cos x. Integrieren von sin ergibt −cos.']],
+  3:[['-5/x^2','Das ist die Ableitung von [[5 | x]]. Gesucht ist eine Funktion mit der Ableitung [[5 | x]].'],['ln(5*x)','Probe: (ln(5x))′ = [[1 | x]]. Der Faktor 5 bleibt stehen: 5 · ln(x).']]},
+ hint:'∫ eˣ dx = eˣ + C, ∫ cos(x) dx = sin(x) + C, ∫ sin(x) dx = −cos(x) + C, ∫ [[1 | x]] dx = ln(x) + C. Eingabe zum Beispiel e^x, 3sin(x), 5ln(x).',
+ lsg:'∫ (eˣ + 2x) dx = eˣ + x² + C\n∫ 3 · cos(x) dx = 3 · sin(x) + C\n∫ 2 · sin(x) dx = 2 · (−cos(x)) + C = −2 · cos(x) + C\n∫ [[5 | x]] dx = 5 · ln(x) + C\nProbe jeweils durch Ableiten.'},
+{id:'m7-ir-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Richtig integriert?',text:'Welche zwei Rechnungen sind richtig?',
+ opts:['∫ sin(x) dx = −cos(x) + C','∫ [[1 | x]] dx = ln(x) + C für x > 0','∫ [[1 | x²]] dx = ln(x²) + C','∫ cos(x) dx = −sin(x) + C','∫ √x dx = [[1 | 2√x]] + C'],
+ fb:['','','Nur [[1 | x]] ergibt den Logarithmus. [[1 | x²]] = x⁻², also ∫ x⁻² dx = −[[1 | x]] + C.','Probe: (−sin x)′ = −cos x. Richtig ist ∫ cos(x) dx = sin(x) + C.','[[1 | 2√x]] ist die Ableitung von √x. Richtig ist [[2 | 3]] · √(x³) + C.'],
+ hint:'Mach bei jeder Rechnung die Probe durch Ableiten.',
+ lsg:'(−cos x)′ = sin x ✓\n(ln x)′ = [[1 | x]] ✓\n(ln(x²))′ = [[2 | x]], nicht [[1 | x²]]\n(−sin x)′ = −cos x, nicht cos x\n([[1 | 2√x]])′ ist nicht √x: [[1 | 2√x]] ist die Ableitung von √x.'},
+{id:'m7-ir-sinpunkt',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1',ti:'Funktion mit cos als Ableitung',text:'Von einer Funktion f kennt man die Ableitung f′(x) = cos(x). Der Graph von f geht durch den Punkt P(0 | 2). Bestimme f.',
+ tab:[['f(x) =','?T:x:sin(x)+2§sin(x) + 2']],
+ fe:{0:[['sin(x)','sin(x) hat die richtige Ableitung, geht aber durch (0 | 0). Bestimme noch C aus f(0) = 2.'],['-sin(x)+2','Probe: (−sin x)′ = −cos x. Integrieren von cos ergibt +sin.'],['sin(x)+1','Rechne nach: sin(0) = 0, also f(0) = C = 2.']]},
+ hint:'f(x) = sin(x) + C, dann den Punkt P(0 | 2) einsetzen. sin(0) = 0.',
+ lsg:'f(x) = sin(x) + C\nf(0) = sin(0) + C = 0 + C = 2, also C = 2\nf(x) = sin(x) + 2\nProbe: f′(x) = cos(x) ✓ und f(0) = 2 ✓'},
+{id:'m7-ir-kx',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Die Regel für f(k · x) anwenden',text:'Berechne die unbestimmten Integrale. Vergiss nicht auf + C.',
+ tab:[['∫ e[[^3x]] dx =','?I:x:exp(3*x)/3§⅓ · e³ˣ'],['∫ cos(2x) dx =','?I:x:sin(2*x)/2§½ · sin(2x)'],['∫ sin(0,5x) dx =','?I:x:-2*cos(0.5*x)§−2 · cos(0,5x)'],['∫ e[[^−x]] dx =','?I:x:-exp(-x)§−e⁻ˣ']],
+ fb:['k = 3: Stammfunktion von eˣ an der Stelle 3x, dann durch 3 dividieren.','k = 2: sin(2x), dann durch 2 dividieren.','k = 0,5: −cos(0,5x), dann durch 0,5 dividieren, das heißt mal 2.','k = −1: e⁻ˣ, dann durch −1 dividieren.'],
+ fe:{0:[['3*exp(3*x)','Das ist die Ableitung. Beim Integrieren dividierst du durch k = 3.'],['exp(3*x)','Probe: (e³ˣ)′ = 3 · e³ˣ, das ist dreimal so viel. Dividiere durch 3.']],
+  1:[['2*sin(2*x)','Du hast mit k = 2 multipliziert. Beim Integrieren dividierst du durch k.'],['sin(2*x)','Probe: (sin(2x))′ = 2 · cos(2x), das ist doppelt so viel. Dividiere durch 2.'],['-sin(2*x)/2','Integrieren von cos ergibt +sin.']],
+  2:[['-0.5*cos(0.5*x)','Du hast mit k = 0,5 multipliziert. Durch 0,5 dividieren heißt mal 2.'],['2*cos(0.5*x)','Integrieren von sin ergibt −cos. Achte auf das Vorzeichen.'],['-cos(0.5*x)','Probe: (−cos(0,5x))′ = 0,5 · sin(0,5x), nur die Hälfte. Dividiere durch 0,5.']],
+  3:[['exp(-x)','Probe: (e⁻ˣ)′ = −e⁻ˣ. Dividiere durch k = −1.']]},
+ hint:'∫ f(k · x) dx = [[1 | k]] · F(k · x) + C: Stammfunktion an der Stelle k · x, dann durch k dividieren. Eingabe zum Beispiel 1/3e^(3x) oder -2cos(0,5x).',
+ lsg:'∫ e³ˣ dx = [[1 | 3]] · e³ˣ + C\n∫ cos(2x) dx = [[1 | 2]] · sin(2x) + C\n∫ sin(0,5x) dx = [[1 | 0,5]] · (−cos(0,5x)) + C = −2 · cos(0,5x) + C\n∫ e⁻ˣ dx = [[1 | −1]] · e⁻ˣ + C = −e⁻ˣ + C\nProbe jeweils mit der Regel für f(k · x).'},
+{id:'m7-ir-kx-param',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Cosinus mit Parameter integrieren',text:'Gegeben ist f(x) = cos(k · x) mit einer Konstanten k > 0. Welcher Ausdruck ist ∫ f(x) dx?',
+ opts:['[[1 | k]] · sin(k · x) + C','k · sin(k · x) + C','sin(k · x) + C','−[[1 | k]] · sin(k · x) + C','[[1 | k]] · sin(x) + C'],
+ fb:['','Das ergibt abgeleitet k² · cos(k · x). Beim Integrieren dividierst du durch k.','Probe: (sin(k · x))′ = k · cos(k · x), das ist k-mal so viel.','Integrieren von cos ergibt +sin, nicht −sin.','Im Sinus muss k · x stehen bleiben.'],
+ hint:'Regel für f(k · x): ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C, mit F = sin.',
+ lsg:'∫ cos(k · x) dx = [[1 | k]] · sin(k · x) + C\nProbe: ([[1 | k]] · sin(k · x))′ = [[1 | k]] · cos(k · x) · k = cos(k · x) ✓'},
+{id:'m7-ir-laufen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1, AN 4.2',ti:'Atmen beim Laufen',text:'Beim Laufen atmet Lena schneller und tiefer. Der Luftstrom in ihre Lunge ist z(t) = 1,5 · sin(3t) (t in Sekunden, z(t) in Liter pro Sekunde). Gib eine Stammfunktion V von z an. Wie viel Liter Luft atmet Lena bei einem Atemzug ein?',
+ tab:[['V(t) =','?S:t:-0.5*cos(3*t)§−0,5 · cos(3t)'],['Luft pro Atemzug in Liter:','?1']],gen:[0,0.02],
+ fb:['k = 3: −cos(3t), dann durch 3 dividieren, der Faktor 1,5 bleibt stehen.','V schwankt zwischen dem kleinsten und dem größten Wert von −0,5 · cos(3t) + C. Die Differenz ist die Luft pro Atemzug.'],
+ fe:{0:[['-4.5*cos(3*t)','Du hast mit k = 3 multipliziert. Beim Integrieren dividierst du durch 3.'],['0.5*cos(3*t)','Integrieren von sin ergibt −cos. Achte auf das Vorzeichen.'],['-1.5*cos(3*t)','Probe: Ableiten ergibt 4,5 · sin(3t), dreimal zu viel. Dividiere durch k = 3.']],1:[['0.5','0,5 ist nur der Abstand vom Mittelwert. Die Luftmenge schwankt zwischen C − 0,5 und C + 0,5.'],['1.5','1,5 ist der größte Luftstrom in Liter pro Sekunde, keine Luftmenge.']]},
+ hint:'Regel für f(k · x): ∫ sin(3t) dt = −[[1 | 3]] · cos(3t) + C. Der Cosinus schwankt zwischen −1 und 1.',
+ lsg:'V(t) = 1,5 · [[1 | 3]] · (−cos(3t)) + C = −0,5 · cos(3t) + C\nProbe: V′(t) = −0,5 · (−sin(3t)) · 3 = 1,5 · sin(3t) ✓\n−0,5 · cos(3t) schwankt zwischen −0,5 und 0,5. Lena atmet bei jedem Atemzug 0,5 − (−0,5) = 1 Liter ein.'},
+{id:'m7-ir-umformen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Zuerst umformen',text:'Forme zuerst um und integriere dann. Vergiss nicht auf + C.',
+ tab:[['∫ (x + 2)² dx =','?I:x:x^3/3+2*x^2+4*x§x³/3 + 2x² + 4x'],['∫ x · (x − 4) dx =','?I:x:x^3/3-2*x^2§x³/3 − 2x²'],['∫ [[x³ + 2x | x]] dx =','?I:x:x^3/3+x^2§x³/3 + x²'],['∫ [[3 | √x]] dx =','?I:x:6*sqrt(x)§6 · √x']],
+ fb:['Ausmultiplizieren: (x + 2)² = x² + 4x + 4.','Ausmultiplizieren: x · (x − 4) = x² − 4x.','Gliedweise kürzen: [[x³ + 2x | x]] = x² + 2.','[[3 | √x]] = 3 · x[[^−½]]. Neue Hochzahl ½, durch ½ dividieren heißt mal 2.'],
+ fe:{0:[['x^3/3+4','Rechne (x + 2)² mit der binomischen Formel aus: x² + 4x + 4, nicht x² + 4.']],1:[['x^2/2*(x^2/2-4*x)','Produkte darfst du nicht faktorweise integrieren. Multipliziere zuerst aus: x² − 4x.']],2:[['(x^4/4+x^2)/(x^2/2)','Brüche darfst du nicht in Zähler und Nenner getrennt integrieren. Kürze zuerst: x² + 2.']],3:[['3*ln(sqrt(x))','Nur [[1 | x]] ergibt den Logarithmus. Schreib [[3 | √x]] = 3 · x[[^−½]].'],['1.5*sqrt(x)','Durch ½ dividieren heißt mal 2, nicht mal ½.']]},
+ hint:'Für Produkte und Quotienten gibt es keine einfache Regel. Forme zuerst in eine Summe von Potenzen um.',
+ lsg:'∫ (x² + 4x + 4) dx = [[x³ | 3]] + 2x² + 4x + C\n∫ (x² − 4x) dx = [[x³ | 3]] − 2x² + C\n∫ (x² + 2) dx = [[x³ | 3]] + 2x + C\n∫ 3 · x[[^−½]] dx = 3 · 2 · x[[^½]] + C = 6 · √x + C\nProbe jeweils durch Ableiten.'},
+{id:'m7-ir-fehler',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Wo stimmt die Rechnung?',text:'Welche Rechnung ist richtig?',
+ opts:['∫ (2x − 1)² dx = [[4x³ | 3]] − 2x² + x + C','∫ x · (x + 1) dx = [[x² | 2]] · ([[x² | 2]] + x) + C','∫ [[x² + 1 | x²]] dx = x + [[1 | x]] + C','∫ [[1 | 2x]] dx = ln(x²) + C','∫ [[4 | √x]] dx = 2 · √x + C'],
+ fb:['','Produkte darf man nicht faktorweise integrieren. Richtig: ∫ (x² + x) dx = [[x³ | 3]] + [[x² | 2]] + C.','[[x² + 1 | x²]] = 1 + x⁻², und ∫ x⁻² dx = −[[1 | x]]. Das Vorzeichen stimmt nicht.','Probe: (ln(x²))′ = [[2 | x]]. Richtig: ∫ [[1 | 2x]] dx = [[1 | 2]] · ln(x) + C.','Probe: (2√x)′ = [[1 | √x]]. Richtig: 4 · x[[^−½]] ergibt 4 · 2 · √x = 8 · √x.'],
+ hint:'Forme jeweils zuerst um und mach die Probe durch Ableiten.',
+ lsg:'(2x − 1)² = 4x² − 4x + 1, integriert [[4x³ | 3]] − 2x² + x + C ✓\nx · (x + 1) = x² + x, integriert [[x³ | 3]] + [[x² | 2]] + C\n[[x² + 1 | x²]] = 1 + x⁻², integriert x − [[1 | x]] + C\n[[1 | 2x]] = [[1 | 2]] · [[1 | x]], integriert [[1 | 2]] · ln(x) + C\n[[4 | √x]] = 4 · x[[^−½]], integriert 8 · √x + C'},
+{id:'m7-ir-st-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Stammfunktionen einer Summe',text:'Gegeben ist f(x) = e[[^2x]] + [[1 | x²]] für x > 0. Welche zwei Funktionen sind Stammfunktionen von f?',
+ opts:['F(x) = [[1 | 2]] · e[[^2x]] − [[1 | x]]','F(x) = 0,5 · e[[^2x]] − [[1 | x]] + 3','F(x) = 2 · e[[^2x]] − [[1 | x]]','F(x) = [[1 | 2]] · e[[^2x]] + ln(x²)','F(x) = [[1 | 2]] · e[[^2x]] + [[1 | x]]'],
+ fb:['','','Probe: (2 · e²ˣ)′ = 4 · e²ˣ. Bei f(k · x) dividierst du durch k = 2.','Nur [[1 | x]] ergibt den Logarithmus. [[1 | x²]] = x⁻² integriert ergibt −[[1 | x]].','Probe: ([[1 | x]])′ = −[[1 | x²]]. Das Vorzeichen stimmt nicht.'],
+ hint:'Gliedweise integrieren: e²ˣ mit der Regel für f(k · x), [[1 | x²]] = x⁻² mit der Potenzregel. Stammfunktionen unterscheiden sich nur um eine Konstante.',
+ lsg:'∫ e²ˣ dx = [[1 | 2]] · e²ˣ und ∫ x⁻² dx = [[x⁻¹ | −1]] = −[[1 | x]]\nAlso F(x) = [[1 | 2]] · e²ˣ − [[1 | x]] + C, zum Beispiel mit C = 0 oder C = 3 ✓'},
+{id:'m7-ir-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Integrationsregeln ergänzen',text:'Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Es gilt ∫ cos(3x) dx = {{⅓ · sin(3x)|3 · sin(3x)|−⅓ · sin(3x)}} + C, und für x > 0 gilt ∫ [[2 | x]] dx = {{2 · ln(x)|−2 · x⁻²|½ · ln(x)}} + C.',
+ fb:['Regel für f(k · x): durch k = 3 dividieren. Integrieren von cos ergibt +sin.','[[2 | x]] = 2 · [[1 | x]]. Der Faktor 2 bleibt stehen.'],
+ hint:'Probe durch Ableiten.',
+ lsg:'(⅓ · sin(3x))′ = ⅓ · cos(3x) · 3 = cos(3x) ✓\n(2 · ln(x))′ = [[2 | x]] ✓\n−2 · x⁻² ist die Ableitung von [[2 | x]], keine Stammfunktion.\n(½ · ln(x))′ = [[1 | 2x]]: Hier wurde durch 2 dividiert statt mit 2 multipliziert.'},
+{id:'m7-ir-st-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.2',ti:'Stammfunktion zuordnen',text:'Ordne den beiden Funktionen f jeweils eine Stammfunktion F aus A bis D zu.',
+ paare:[['f(x) = sin(2x)','F(x) = −0,5 · cos(2x)'],['f(x) = cos(2x)','F(x) = 0,5 · sin(2x)']],extra:['F(x) = −2 · cos(2x)','F(x) = 2 · sin(2x)'],
+ hint:'Leite die Angebote mit der Regel für f(k · x) ab.',
+ lsg:'(−0,5 · cos(2x))′ = −0,5 · (−sin(2x)) · 2 = sin(2x)\n(0,5 · sin(2x))′ = 0,5 · cos(2x) · 2 = cos(2x)\n−2 · cos(2x) und 2 · sin(2x) ergeben abgeleitet 4 · sin(2x) bzw. 4 · cos(2x): Hier wurde mit k multipliziert statt dividiert.'},
+{id:'m7-ir-st-kaffee',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 3.1, AN 4.2',ti:'Kaffee kühlt ab (Kontext)',
+ text:'Ein frisch eingeschenkter Kaffee hat eine Temperatur von 80 °C. Er kühlt ab, die Änderungsrate seiner Temperatur ist T′(t) = −3 · e[[^−0,05t]] mit t in Minuten und T′(t) in °C pro Minute. T(t) ist die Temperatur des Kaffees nach t Minuten in °C.',teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt die Temperatur T(t)?',opts:['T(t) = 20 + 60 · e[[^−0,05t]]','T(t) = 140 − 60 · e[[^−0,05t]]','T(t) = 60 · e[[^−0,05t]] + 80','T(t) = 80 · e[[^−0,05t]]'],fb:['','Probe: Ableiten ergibt +3 · e[[^−0,05t]]. Die Temperatur würde steigen.','Diese Funktion hat die richtige Ableitung, aber T(0) = 140. Bestimme C aus T(0) = 80.','T(0) = 80 stimmt, aber Ableiten ergibt −4 · e[[^−0,05t]].'],pkt:1,lsg:'∫ −3 · e[[^−0,05t]] dt = −3 · [[1 | −0,05]] · e[[^−0,05t]] + C = 60 · e[[^−0,05t]] + C\nT(0) = 60 + C = 80, also C = 20\nT(t) = 20 + 60 · e[[^−0,05t]]'},
+ {text:'Berechne die Temperatur des Kaffees nach 10 Minuten (in °C, auf eine Nachkommastelle gerundet).',f:'20+60*exp(-0.5)',u:'°C',std:'°C',tol:0.003,pkt:1,lsg:'T(10) = 20 + 60 · e[[^−0,5]] ≈ 20 + 60 · 0,607 ≈ 56,4 °C',err:[['36.4','Das ist nur 60 · e[[^−0,5]]. Die 20 kommen dazu.'],['77','Das ist 80 − 3: Die Änderungsrate ist nicht 10 Minuten lang −3 °C pro Minute, sie wird kleiner.'],['50','80 − 3 · 10 = 50 stimmt nicht: Die Änderungsrate ist nicht konstant.']]},
+ {text:'Welcher Temperatur nähert sich der Kaffee nach sehr langer Zeit (in °C)?',f:'20',u:'°C',std:'°C',pkt:1,lsg:'Für große t wird e[[^−0,05t]] beliebig klein, also nähert sich T(t) dem Wert 20 °C. Das ist die Raumtemperatur.',err:[['0','e[[^−0,05t]] geht gegen 0, aber T(t) = 20 + 60 · e[[^−0,05t]] geht gegen 20.'],['80','80 °C ist die Anfangstemperatur.']]},
+ {typ:'mc',text:'Es gilt T′(0) = −3. Welche Aussage beschreibt diesen Wert im Sachzusammenhang richtig?',opts:['Zu Beginn sinkt die Temperatur des Kaffees um etwa 3 °C pro Minute.','In der ersten Minute sinkt die Temperatur genau um 3 °C.','Nach 3 Minuten ist der Kaffee abgekühlt.','Der Kaffee hat zu Beginn eine Temperatur von −3 °C.'],fb:['','Die Änderungsrate wird ständig kleiner. In der ersten Minute sinkt die Temperatur nur um T(0) − T(1) ≈ 2,93 °C.','T′(0) ist eine Änderungsrate in °C pro Minute, kein Zeitpunkt.','T′(0) ist die Änderungsrate, nicht die Temperatur. Zu Beginn hat der Kaffee 80 °C.'],pkt:1,lsg:'T′(0) = −3 °C pro Minute ist die momentane Änderungsrate zu Beginn: Der Kaffee kühlt anfangs um etwa 3 °C pro Minute ab. Weil die Rate kleiner wird, sinkt die Temperatur in der ersten Minute nicht genau um 3 °C.'}],
+ hint:'T ist eine Stammfunktion von T′. Regel für f(k · x) mit k = −0,05, dann C aus T(0) = 80.'},
 /* ===== M8 Matura-Wiederholung (Dez 2026): Aufgaben zu den kompakten Lernpfaden, Grundkompetenzkatalog AHS (Stand Nov. 2024).
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
@@ -5525,7 +5625,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Graph von f und Graph von F",
-    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
    },
    {
     "typ": "aufgaben",
@@ -5548,6 +5648,238 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-sf-st-luecke",
      "m7-sf-st-zuord",
      "m7-sf-st-speicher"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-integrationsregeln",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Potenzregel für negative und gebrochene Hochzahlen (Baum), Sonderfall 1/x mit Tangenten-Werkzeug, eˣ, sin und cos (Animation), Regel für f(k · x) am Atmen, Umformen vor dem Integrieren, Selbsttest mit abkühlendem Kaffee.",
+  "titel": "Integrationsregeln",
+  "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Polynome kannst du schon integrieren. Viele Änderungsraten sind aber keine Polynome:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Der Reihe nach kommen Wurzeln und Brüche, der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Wurzeln und Brüche",
+    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nSchreib die Wurzel als Potenz: √t = t[[^½]], also [[1 | √t]] = t[[^−½]]. Jetzt hilft die Potenzregel: Hochzahl um 1 erhöhen, −½ + 1 = ½. Durch die neue Hochzahl ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Potenzregel für alle Hochzahlen außer −1**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]]. In der Formelsammlung heißt die Hochzahl q.\n\n| Integral | als Potenz | Stammfunktion |\n| ∫ [[1 | x²]] dx | ∫ x⁻² dx | [[x⁻¹ | −1]] = −[[1 | x]] |\n| ∫ √x dx | ∫ x[[^½]] dx | [[2 | 3]] · x[[^3/2]] = [[2 | 3]] · √(x³) |\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
+    "graphs": [
+     {
+      "x": "t in Jahren",
+      "y": "w in cm pro Jahr",
+      "xmin": 0,
+      "xmax": 25,
+      "xstep": 5,
+      "ymin": 0,
+      "ymax": 35,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "w(t)",
+        "f": "30/sqrt(x)",
+        "von": 1,
+        "bis": 25
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": 30,
+        "t": "(1 | 30)",
+        "pos": "r"
+       },
+       {
+        "x": 25,
+        "y": 6,
+        "t": "(25 | 6)",
+        "pos": "o"
+       }
+      ],
+      "unter": "Wachstumsrate des Baums: Im 1. Jahr wächst er 30 cm pro Jahr, nach 25 Jahren nur mehr 6 cm pro Jahr."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-ir-potenz",
+     "m7-ir-baum",
+     "m7-ir-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Sonderfall 1/x",
+    "text": "Mit der Potenzregel wäre ∫ x⁻¹ dx = [[x⁰ | 0]]. Durch 0 kann man aber nicht dividieren. Es muss eine andere Funktion sein, die abgeleitet [[1 | x]] ergibt.\n\n**Probier es aus:** Zieh den Punkt P auf dem Graphen von ln(x) an verschiedene Stellen. Vergleiche die Steigung der Tangente mit dem Wert von [[1 | x]] (rote Kurve) an derselben Stelle.\n\n[[Grafik 1]]\n\n[[Klick]]\n\nBei x = 2 ist die Steigung 0,5 = [[1 | 2]], bei x = 4 ist sie 0,25 = [[1 | 4]]. Die Steigung von ln(x) ist überall genau [[1 | x]]: (ln x)′ = [[1 | x]].\n\n> **Stammfunktion von [[1 | x]]**\n> ~ ∫ [[1 | x]] dx = ln(x) + C   (für x > 0)\n> In der Formelsammlung steht der Logarithmus vom Betrag von x, dann gilt die Regel auch für negative x.\n\nTypischer Fehler: ∫ [[1 | x²]] dx ist nicht ln(x²). Nur [[1 | x]] ergibt den Logarithmus, [[1 | x²]] = x⁻² integrierst du mit der Potenzregel.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": 0,
+      "xmax": 6,
+      "xstep": 1,
+      "ymin": -2,
+      "ymax": 3,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "ln",
+        "f": "ln(x)",
+        "von": 0.13,
+        "bis": 6
+       },
+       {
+        "name": "1/x",
+        "f": "1/x",
+        "von": 0.34,
+        "bis": 6,
+        "farbe": "#c0392b",
+        "strich": "7 5"
+       }
+      ],
+      "sekante": {
+       "modus": "tangente",
+       "b": 2,
+       "von": 0.5,
+       "bis": 5.5,
+       "schritt": 0.1,
+       "var": "x",
+       "fn": "ln",
+       "bn": "x",
+       "was": "Steigung von ln",
+       "nk": 3
+      },
+      "unter": "Blau: ln(x), rot gestrichelt: 1/x. Zieh P und vergleiche die Steigung von ln mit dem Wert der roten Kurve an derselben Stelle."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "eˣ, sin und cos integrieren",
+    "text": "Aus der Differentialrechnung kennst du (eˣ)′ = eˣ und (sin x)′ = cos x. Rückwärts gelesen: Eine Stammfunktion von eˣ ist eˣ, eine Stammfunktion von cos(x) ist sin(x).\n\n**Und welche Funktion ergibt abgeleitet sin(x)?** Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.\n\n[[Animation stammregeln]]\n\n[[Klick]]\n\nF(x) = −cos(x). Am Anfang ist sin(x) > 0, also muss F steigen: cos(x) fällt dort, −cos(x) steigt. Probe: (−cos x)′ = −⁠(−sin x) = sin x ✓\n\n> **Grundintegrale aus der Formelsammlung**\n> | f(x) | Stammfunktion F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | [[1 | x]] | ln(x) für x > 0 |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> x im Bogenmaß. Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Merkhilfe:** Beim Ableiten geht es im Kreis sin → cos → −sin → −cos → sin. Beim Integrieren gehst du den Kreis rückwärts. Beispiel: ∫ (eˣ − 2 · sin x) dx = eˣ + 2 · cos(x) + C"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-ir-grund",
+     "m7-ir-2aus5",
+     "m7-ir-sinpunkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Regel für f(k · x)",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "z in L pro s",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": -0.75,
+      "ymax": 0.75,
+      "ystep": 0.25,
+      "kurven": [
+       {
+        "name": "z(t) = 0,5 · sin(2t)",
+        "f": "0.5*sin(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0.79,
+        "y": 0.5,
+        "t": "einatmen",
+        "pos": "o",
+        "punkt": false
+       },
+       {
+        "x": 2.36,
+        "y": -0.5,
+        "t": "ausatmen",
+        "pos": "u",
+        "punkt": false
+       }
+      ],
+      "unter": "Luftstrom beim ruhigen Atmen: z > 0 heißt einatmen, z < 0 heißt ausatmen."
+     },
+     {
+      "x": "t in s",
+      "y": "V in L",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": 2.25,
+      "ymax": 3.25,
+      "ystep": 0.25,
+      "kurven": [
+       {
+        "name": "V(t) = 2,75 − 0,25 · cos(2t)",
+        "f": "2.75-0.25*cos(2*x)"
+       }
+      ],
+      "marken": [
+       {
+        "x": 0,
+        "y": 2.5,
+        "t": "2,5 L",
+        "pos": "r"
+       },
+       {
+        "x": 1.57,
+        "y": 3,
+        "t": "3 L",
+        "pos": "o"
+       }
+      ],
+      "unter": "Luft in der Lunge: zwischen 2,5 L und 3 L, bei jedem Atemzug 0,5 L. Die y-Achse beginnt bei 2,25."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-ir-kx",
+     "m7-ir-kx-param",
+     "m7-ir-laufen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zuerst umformen",
+    "text": "Für Produkte und Quotienten gibt es keine einfache Integrationsregel. Ein häufiger Fehler: ∫ x · x dx ist nicht [[x² | 2]] · [[x² | 2]], denn das ergibt abgeleitet x³ und nicht x².\n\n**Wie integrierst du ∫ (x + 1)² dx?**\n\n[[Klick]]\n\nZuerst so umformen, dass eine Summe von Potenzen dasteht, dann gliedweise integrieren:\n\n| Integral | umformen | integriert |\n| ∫ (x + 1)² dx | x² + 2x + 1 | [[x³ | 3]] + x² + x + C |\n| ∫ x · (x − 3) dx | x² − 3x | [[x³ | 3]] − [[3x² | 2]] + C |\n| ∫ [[x³ + 2x | x]] dx | x² + 2 | [[x³ | 3]] + 2x + C |\n| ∫ [[6 | √x]] dx | 6 · x[[^−½]] | 12 · √x + C |\n\nProbe jeweils durch Ableiten. Kontrollieren kannst du wie gewohnt mit Technologie.\n\n**Kann man jede Funktion so integrieren?**\n\n[[Klick]]\n\nNein. Zu f(x) = e[[^−x²]], der Glockenkurve, gibt es zwar Stammfunktionen, man kann sie aber nicht mit den bekannten Funktionen hinschreiben. GeoGebra antwortet mit einer Sonderfunktion. Wie man solche Integrale trotzdem berechnet, lernst du am Ende des Kapitels im Lernpfad „Numerisches Integrieren“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4",
+    "aufgaben": [
+     "m7-ir-umformen",
+     "m7-ir-fehler"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Funktion bzw. Regel | Stammfunktion |\n| xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n| [[1 | x²]], √x, ³√x | zuerst als Potenz: x⁻², x[[^½]], x[[^1/3]] |\n| [[1 | x]] | ln(x) für x > 0 |\n| eˣ | eˣ |\n| sin(x) | −cos(x) |\n| cos(x) | sin(x) |\n| f(k · x) | [[1 | k]] · F(k · x) |\n| Produkte, Quotienten | zuerst umformen |\n\n**Typische Fehler:** ∫ [[1 | x²]] dx = ln(x²), Vorzeichen bei sin und cos vertauscht, bei f(k · x) mit k multipliziert statt dividiert, Produkte faktorweise integriert. Die **Probe durch Ableiten** deckt alle diese Fehler auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-ir-st-2aus5",
+     "m7-ir-st-luecke",
+     "m7-ir-st-zuord",
+     "m7-ir-st-kaffee"
     ]
    }
   ]
@@ -10481,7 +10813,7 @@ ANIM.stammschar={unter:'Regentank: Alle Funktionen W(t) = 2t² + C haben die Abl
     pd.className='par-d ok';pd.textContent='Wassermenge nach '+abZ(t0,1)+' min: W('+abZ(t0,1)+') = '+abZ(y0,0)+' L. Aus der Zuflussrate allein kann man die Anfangsmenge C nicht ablesen.'}
   mal()}};
 ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unten entsteht der Graph einer Stammfunktion F: Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken).',init(box){
-  box.classList.add('par');const id='sg'+(++AB_N);let F=STF.tank,x0=F.x0,ganz=false,spiel=null;
+  box.classList.add('par');const ME=this||{},id='sg'+(++AB_N);let F=STF[ME.start||'tank'],x0=F.x0,ganz=false,spiel=null;
   const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
   const d=animCtl(box);d.classList.add('par-sl');
@@ -10492,7 +10824,7 @@ ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unt
   bSp.setAttribute('aria-pressed','false');
   function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
   const bG=animBtn(d2,'Ganzen Graphen von F zeigen',()=>{ganz=!ganz;bG.setAttribute('aria-pressed',String(ganz));mal()});bG.setAttribute('aria-pressed','false');bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';
-  const d3=animCtl(box);abPresets(d3,[['Regentank','tank'],['x','lin'],['x² − 4','quad']],'tank',k=>{halt();F=STF[k];S.i.min=F.x[0];S.i.max=F.x[1];bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';S.set(F.x0)});
+  const d3=animCtl(box);abPresets(d3,ME.liste||[['Regentank','tank'],['x','lin'],['x² − 4','quad']],ME.start||'tank',k=>{halt();F=STF[k];S.i.min=F.x[0];S.i.max=F.x[1];bG.textContent='Ganzen Graphen von '+F.Fn+' zeigen';S.set(F.x0)});
   function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.f(x0),y=F.F(x0),fn=F.fn,Fn=F.Fn,v=F.v;
     const o1=abFeld({W,L,R,T:T1,B:B1,xa:F.x[0],xb:F.x[1],ya:F.fy[0],yb:F.fy[1],xs:F.x[2],ys:F.fy[2],id:id+'o',ey:F.efy||fn+'('+v+')',ex:F.ex||v}),
       o2=abFeld({W,L,R,T:T2,B:B2,xa:F.x[0],xb:F.x[1],ya:F.Fy[0],yb:F.Fy[1],xs:F.x[2],ys:F.Fy[2],id:id+'u',ey:F.eFy||Fn+'('+v+')',ex:F.ex||v});
@@ -10521,6 +10853,17 @@ ANIM.stammgraph={unter:'Oben der Graph der Änderungsrate f mit dem Punkt P. Unt
     if((a-m)*(b-m)>0&&Math.abs(a-b)<1e-6+Math.abs(a-m)*0.5)txt+=` ${fn} hat hier einen ${a>m?'Tiefpunkt':'Hochpunkt'}, also hat ${Fn} einen Wendepunkt.`;
     pd.className='par-d '+kl;pd.textContent=(F.satz?F.satz(x0,m)+' ':'')+txt}
   mal()}};
+
+/* ---------- patch104: M7 Integrationsregeln (Johannes 25.12., 20:39) ----------
+   stammregeln: wie stammgraph, aber mit √x, eˣ, sin(x), cos(x): oben f, unten entsteht eine Stammfunktion F. */
+Object.assign(STF,{
+ wurzel:{f:x=>Math.sqrt(x),F:x=>2/3*Math.pow(x,1.5),fn:'f',Fn:'F',v:'x',fterm:'f(x) = √x',Fterm:'F(x) = ⅔ · √x³',x:[0,6,1],fy:[0,3,1],Fy:[0,10,2],x0:1},
+ exp:{f:Math.exp,F:Math.exp,fn:'f',Fn:'F',v:'x',fterm:'f(x) = eˣ',Fterm:'F(x) = eˣ',x:[-3,2,1],fy:[0,8,2],Fy:[0,8,2],x0:-2},
+ sin:{f:Math.sin,F:x=>-Math.cos(x),fn:'f',Fn:'F',v:'x',fterm:'f(x) = sin(x)',Fterm:'F(x) = −cos(x)',x:[0,6.5,1],fy:[-1.5,1.5,0.5],Fy:[-1.5,1.5,0.5],x0:0.5},
+ cos:{f:Math.cos,F:Math.sin,fn:'f',Fn:'F',v:'x',fterm:'f(x) = cos(x)',Fterm:'F(x) = sin(x)',x:[0,6.5,1],fy:[-1.5,1.5,0.5],Fy:[-1.5,1.5,0.5],x0:0.5}
+});
+ANIM.stammregeln={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken). x im Bogenmaß.',
+ liste:[['sin(x)','sin'],['cos(x)','cos'],['eˣ','exp'],['√x','wurzel']],start:'sin',init:ANIM.stammgraph.init};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -10820,6 +11163,33 @@ const BILDER={
    s+=svgT(450,236,'Regenwassertank',{s:13,b:1,a:'middle',c:'#2e4053'});
    s+=`<line x1="20" y1="320" x2="540" y2="320" stroke="#7d6608" stroke-width="3"/>`;
    return s}},
+ regelkontexte:{alt:'Drei Bilder nebeneinander. Links ein junger Baum mit einem Pfeil für seine Höhe, er wächst immer langsamer. In der Mitte eine Lunge mit Luftröhre, Pfeile zeigen die Luft beim Einatmen und Ausatmen. Rechts eine dampfende Tasse Kaffee mit einem Thermometer, der Kaffee kühlt ab.',
+  unter:'Drei Änderungsraten, die keine Polynome sind: Wachstumsrate eines Baums, Luftstrom beim Atmen, Abkühlrate von Kaffee.',
+  svg(){let s='';
+   const box=(x,t)=>`<rect x="${x}" y="8" width="176" height="324" rx="14" fill="#f8f9fb" stroke="#d5dbe5" stroke-width="2"/>`+svgT(x+88,40,t,{s:19,b:1,a:'middle',c:'#1c2833'});
+   s+=box(4,'Ein Baum wächst')+box(192,'Atmen')+box(380,'Kaffee kühlt ab');
+   /* Baum */
+   s+=`<line x1="20" y1="300" x2="168" y2="300" stroke="#7d6608" stroke-width="3"/>`;
+   s+=`<rect x="80" y="196" width="18" height="104" fill="#8e5b34" stroke="#5d3a1f" stroke-width="2"/>`;
+   s+=`<circle cx="89" cy="150" r="46" fill="#58a55c" stroke="#2e6b31" stroke-width="2.5"/><circle cx="62" cy="178" r="26" fill="#6dbb6f" stroke="#2e6b31" stroke-width="2"/><circle cx="116" cy="176" r="28" fill="#6dbb6f" stroke="#2e6b31" stroke-width="2"/>`;
+   s+=`<line x1="150" y1="298" x2="150" y2="110" stroke="#1f4e9e" stroke-width="3"/><polygon points="150,98 143,114 157,114" fill="#1f4e9e"/><line x1="142" y1="298" x2="158" y2="298" stroke="#1f4e9e" stroke-width="3"/>`;
+   s+=svgT(144,94,'h = ?',{s:18,b:1,a:'end',c:'#1f4e9e'});
+      /* Lunge */
+   s+=`<path d="M280 70 L280 150" stroke="#b03a2e" stroke-width="10" stroke-linecap="round" fill="none"/>`;
+   s+=`<path d="M280 150 Q266 160 256 176 M280 150 Q294 160 304 176" stroke="#b03a2e" stroke-width="7" fill="none" stroke-linecap="round"/>`;
+   s+=`<path d="M270 140 C240 130 214 170 214 220 C214 262 228 286 252 288 C268 290 274 276 274 260 L274 158 Z" fill="#f1948a" stroke="#943126" stroke-width="2.5"/>`;
+   s+=`<path d="M290 140 C320 130 346 170 346 220 C346 262 332 286 308 288 C292 290 286 276 286 260 L286 158 Z" fill="#f1948a" stroke="#943126" stroke-width="2.5"/>`;
+   s+=`<line x1="250" y1="58" x2="250" y2="108" stroke="#1e8449" stroke-width="3.5"/><polygon points="250,118 243,104 257,104" fill="#1e8449"/>`;
+   s+=`<line x1="310" y1="112" x2="310" y2="62" stroke="#c0392b" stroke-width="3.5"/><polygon points="310,52 303,66 317,66" fill="#c0392b"/>`;
+   s+=svgT(244,86,'ein',{s:17,b:1,a:'end',c:'#1e8449'})+svgT(316,86,'aus',{s:17,b:1,a:'start',c:'#c0392b'});
+      /* Kaffee */
+   s+=`<path d="M408 170 L420 286 Q450 298 480 286 L492 170 Z" fill="#fdfefe" stroke="#566573" stroke-width="3"/>`;
+   s+=`<ellipse cx="450" cy="170" rx="42" ry="10" fill="#6e4b2a" stroke="#566573" stroke-width="3"/>`;
+   s+=`<path d="M491 190 C516 190 516 238 486 242" fill="none" stroke="#566573" stroke-width="5"/>`;
+   for(const x of [432,450,468])s+=`<path d="M${x} 150 C${x-10} 136 ${x+10} 124 ${x} 108 C${x-10} 94 ${x+6} 84 ${x} 72" fill="none" stroke="#aab7b8" stroke-width="3" stroke-linecap="round"/>`;
+   s+=`<rect x="520" y="96" width="14" height="160" rx="7" fill="#fff" stroke="#566573" stroke-width="2.5"/><circle cx="527" cy="268" r="14" fill="#e74c3c" stroke="#566573" stroke-width="2.5"/><rect x="523" y="150" width="6" height="110" fill="#e74c3c"/>`;
+   s+=`<line x1="380" y1="300" x2="556" y2="300" stroke="#7d6608" stroke-width="3"/>`;
+      return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -11052,7 +11422,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -11230,7 +11600,7 @@ function testEditor(){queueMicrotask(teVorPos);
 const kZw=(t,I)=>tplRaw(t.lsg||'',I.vals,{ERG:I.ERG,_dez:t.dez}).split('\n').map(s=>s.trim()).filter(s=>s.includes('=')&&/[0-9a-zA-Z]/.test(s)&&s.length<=90).slice(0,3);
 function kSol(t,I){
   if(isOffen(t))return{e:'Erwartungshorizont',z:tplRaw(t.lsg||'',I.vals,{}).split('\n').map(s=>s.trim()).filter(Boolean).slice(0,3)};
-  if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join(' · '),z:[]}}
+  if(t.typ==='luecke'){prep(t);return{e:t._lk.gaps.map(g=>g[0]).join('; '),z:[]}}
   if(t.typ==='tabelle'&&t.formel)return{e:tbZeilen(t,I,c=>String(tbShow(c,I)).replace(/^-(?=\d)/,'−')).join('; '),z:[]};
   if(t.typ==='tabelle'){const mc=(t.tab[0]||[]).length>2;return{e:tbCells(t).map(([i,j])=>{const r=tplRaw(String(t.tab[i]?.[0]??''),I.vals,{}).replace(/\s*[=:]\s*$/,'').trim();const c=mc&&i>0?tplRaw(String(t.tab[0][j]??''),I.vals,{}).trim():'';const l=(r&&!/^\?/.test(r)?r:'')+(c&&!/^\?/.test(c)?(r?' ':'')+c:'');return(l?l+(/[≈≤≥<>]$/.test(l)?' ':' = '):'')+String(tbShow(t.tab[i][j],I)).replace(/^-(?=\d)/,'−')}).join('; '),z:[]}}
   if(t.typ==='mc'){const s=t.opts.slice(0,+t.n||1).map(o=>tplRaw(o,I.vals,{})).join(' / ');return{e:mcSol(t,I)+(s.length<=40?' '+s:''),z:kZw(t,I)}}
@@ -11278,7 +11648,7 @@ const teV=()=>st.testV||(st.testL?'lsg':'blatt');
 function paperQ(t,I,teil){return paperQ0(t,I,teil)+(PLATZ&&platzArt(t)==='sonst'?plDiv(plN('sonst',teil)):'')+quelleHTML(t)}
 function paperQ0(t,I,teil){
   if(t.typ==='teile')return`<div>${tT(t,I)}</div>${graphHTML(t,I)}${t.teile.map((x,j)=>`<div class="pteil"><b>${L8[j]})</b>${x.pkt?` <span class="small">(${x.pkt} P.)</span>`:''} ${paperQ(x,I.parts[j],1)}</div>`).join('')}`;
-  if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+esc(lkPaper(t,I))+'</div>'+graphHTML(t,I);
+  if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+rT(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+'<div class="small"><i>Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.</i></div>';
