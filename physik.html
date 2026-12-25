@@ -184,7 +184,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
 .binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
-.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
@@ -501,7 +501,7 @@ function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
 const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>r.map(c=>/^\?/.test(String(c))?f(c):tplRaw(String(c),I.vals,{})).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim());
-const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -512,9 +512,9 @@ const wzO=n=>({2:'zweite',3:'dritte',4:'vierte',5:'fünfte',6:'sechste',7:'siebt
 function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+s.slice(i);let seg=s.slice(i,j);const r=wzSplit(s,j);if(!r){o+=seg+'√';i=j+1;continue}
   const ix=seg.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+$/);let n='';if(ix){seg=seg.slice(0,-ix[0].length);n=[...ix[0]].map(c=>WZN[c]).join('')}o+=seg;
   o+=`<span class="wz${n?' wzx':''}">${n?`<span class="wzn" aria-hidden="true">${n}</span>`:''}<svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">${n?wzO(n)+' ':''}Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
-const rT=h=>wzH(String(h)).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+const rT=h=>wzH(String(h)).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
-const pT=s=>String(s).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>String(s).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
@@ -5055,6 +5055,98 @@ Object.assign(STF,{
 ANIM.stammregeln={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken). x im Bogenmaß.',
  liste:[['sin(x)','sin'],['cos(x)','cos'],['eˣ','exp'],['√x','wurzel']],start:'sin',init:ANIM.stammgraph.init};
 
+/* ---------- patch105: M7 Bestimmtes Integral (Johannes 25.12., 20:58) ----------
+   flaechenfkt: oben f mit grüner Fläche von 0 bis x₀, unten entsteht die Flächenfunktion A als Spur; die Tangente in Q hat die Steigung f(x₀).
+   paramflaeche: f(x) = a − x², Regler a, grüne Fläche zwischen den Nullstellen ±√a, Ziel 36. */
+const FLF={
+ rechteck:{f:x=>2,A:x=>2*x,fterm:'f(x) = 2',Aterm:'A(x) = 2 · x',form:'Rechteck',fy:[0,4,1],Ay:[0,8,2]},
+ dreieck:{f:x=>x,A:x=>x*x/2,fterm:'f(x) = x',Aterm:'A(x) = x² : 2',form:'Dreieck',fy:[0,4,1],Ay:[0,6,1]},
+ parabel:{f:x=>x*x,A:x=>x*x*x/3,fterm:'f(x) = x²',Aterm:'A(x) = x³ : 3',form:'krummer Rand',fy:[0,10,2],Ay:[0,10,2]}
+};
+const abFlaeche=(F,X,Y,a,b,id,col,op)=>{if(b-a<1e-9)return'';let p=`M${f1(X(a))} ${f1(Y(0))}`;const N=120;for(let j=0;j<=N;j++){const x=a+(b-a)*j/N;p+=` L${f1(X(x))} ${f1(Math.max(-2000,Math.min(4000,Y(F(x)))))}`}
+  return`<path d="${p} L${f1(X(b))} ${f1(Y(0))} Z" fill="${col}" fill-opacity="${op??0.3}" stroke="none" clip-path="url(#${id})"/>`};
+ANIM.flaechenfkt={unter:'Oben der Graph von f, grün die Fläche von 0 bis x₀. Unten entsteht der Graph der Flächenfunktion A: Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P.',init(box){
+  box.classList.add('par');const id='ff'+(++AB_N);let F=FLF.rechteck,x0=1.5,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'rechte Grenze',0,3,0.1,x0,v=>'x₀ = '+abZ(v,1),v=>{x0=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Abspielen',()=>{if(spiel){halt();return}if(x0>=3-1e-9)S.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(3,x0+3/8*dt);S.set(v);if(v>=3){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
+  const d3=animCtl(box);abPresets(d3,[['2','rechteck'],['x','dreieck'],['x²','parabel']],'rechteck',k=>{halt();F=FLF[k];S.set(k==='parabel'?2:1.5)});
+  function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.f(x0),y=F.A(x0);
+    const o1=abFeld({W,L,R,T:T1,B:B1,xa:0,xb:3.2,ya:F.fy[0],yb:F.fy[1],xs:1,ys:F.fy[2],id:id+'o',ey:'f(x)',ex:'x'}),
+      o2=abFeld({W,L,R,T:T2,B:B2,xa:0,xb:3.2,ya:F.Ay[0],yb:F.Ay[1],xs:1,ys:F.Ay[2],id:id+'u',ey:'A(x)',ex:'x'});
+    let s=o1.s+o2.s;const X=o1.X,Y1=o1.Y,Y2=o2.Y;
+    s+=abT(W-R,T1-12,'Graph von f',{a:'end',c:'#1f4e9e',s:15})+abT(W-R,T2-12,'Graph der Flächenfunktion A',{a:'end',c:'#7d3c98',s:15});
+    s+=abFlaeche(F.f,X,Y1,0,x0,id+'o','#2ecc71',0.38);
+    s+=abKurve(F.f,X,Y1,0,3.2,id+'o','#1f4e9e',3);
+    if(x0>0.25)s+=abT((X(0)+X(x0))/2,Math.min(B1-10,(Y1(0)+Y1(F.f(x0/2)))/2+6),'A = '+abZ(y),{c:'#1e6b3a',s:15});
+    if(x0>1e-9)s+=abKurve(F.A,X,Y2,0,x0,id+'u','#7d3c98',3.4);
+    s+=abGerade({x:[0,3.2]},x0,y,m,X,Y2,id+'u','#d35400',2.6,'8 5');
+    if(x0+1<=3.2+1e-9){const A=[X(x0),Y2(y)],Bq=[X(x0+1),Y2(y)],C=[X(x0+1),Y2(y+m)];s+=`<g clip-path="url(#${id}u)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
+      s+=abT((A[0]+Bq[0])/2,A[1]+18,'Δx = 1',{c:'#1e8449',s:13});if(m>1e-9)s+=abT(Bq[0]+6,Math.max(T2+14,Math.min(B2-6,(Bq[1]+C[1])/2+5)),'ΔA = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+    const py=Math.max(T1,Math.min(B1,Y1(m))),qy=Math.max(T2,Math.min(B2,Y2(y)));
+    s+=`<line x1="${f1(X(x0))}" y1="${f1(Y1(0))}" x2="${f1(X(x0))}" y2="${f1(py)}" stroke="#1e8449" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+    s+=`<line x1="${f1(X(x0))}" y1="${f1(py)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+    const re=x0>1.6;
+    s+=abPkt(X(x0),py,'#1f4e9e');s+=abT(X(x0)+(re?-12:12),py-10,'P('+abZ(x0,1)+' | '+abZ(m)+')',{a:re?'end':'start',c:'#1f4e9e',s:14});
+    s+=abPkt(X(x0),qy,'#d35400');s+=abT(X(x0)-10,qy-12,'Q',{a:'end',c:'#d35400',s:15});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Oben der Graph von ${esc(F.fterm)}, grün die Fläche von 0 bis ${abZ(x0,1)}, sie beträgt ${abZ(y)}. Unten der Graph der Flächenfunktion ${esc(F.Aterm)} mit der Tangente im Punkt Q, Steigung ${abZ(m)}.">${s}</svg>`;
+    pf.textContent='A('+abZ(x0,1)+')'+abGl(y)+abZ(y)+'   (grüne Fläche von 0 bis '+abZ(x0,1)+', '+F.form+')';
+    ps.textContent='Steigung der Tangente in Q: A′('+abZ(x0,1)+') = '+abZ(m)+'   Höhe von P: f('+abZ(x0,1)+') = '+abZ(m);
+    pd.className='par-d ok';pd.textContent='A′(x₀) = f(x₀): Die Fläche wächst umso schneller, je höher der Graph von f ist.'+(F===FLF.parabel?' Hier gilt A(x) = x³ : 3.':'')}
+  mal()}};
+ANIM.paramflaeche={unter:'Graph von f(x) = a − x², grün die Fläche zwischen Graph und x-Achse. Verändere a: Die Nullstellen ±√a wandern mit, die Fläche wächst.',init(box){
+  box.classList.add('par');const id='pa'+(++AB_N);let a=4;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Parameter a',1,12,0.5,a,v=>'a = '+abZ(v,1),v=>{a=v;mal()});
+  function mal(){const W=560,L=50,R=24,T=34,B=318,H=360,f=x=>a-x*x,r=Math.sqrt(a),A=4/3*a*r;
+    const o=abFeld({W,L,R,T,B,xa:-4,xb:4,ya:-2,yb:13,xs:1,ys:2,id,ey:'f(x)',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    s+=abFlaeche(f,X,Y,-r,r,id,'#2ecc71',0.38);
+    s+=abKurve(f,X,Y,-4,4,id,'#1f4e9e',3);
+    s+=abPkt(X(-r),Y(0),'#d35400',5.5)+abPkt(X(r),Y(0),'#d35400',5.5);
+    s+=abT(X(r)+8,Y(0)+20,'√a ≈ '+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
+    s+=abT(X(0),Math.min(Y(0)-12,(Y(0)+Y(a))/2+6),'A ≈ '+abZ(A),{c:'#1e6b3a',s:16});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von f(x) = ${abZ(a,1)} − x², Nullstellen bei ±${abZ(r)}, grüne Fläche ${abZ(A)}.">${s}</svg>`;
+    pf.textContent='f(x) = '+abZ(a,1)+' − x²   Nullstellen: x = ±√'+abZ(a,1)+(abGl(r)===' = '?' = ±':' ≈ ±')+abZ(r);
+    ps.textContent='Fläche zwischen Graph und x-Achse'+abGl(A)+abZ(A);
+    const ok=Math.abs(A-36)<1e-6;pd.className='par-d '+(ok?'ok':'eins');pd.textContent=ok?'Genau 36: Das passiert bei a = 9.':A<36?'Die Fläche ist kleiner als 36: a muss größer werden.':'Die Fläche ist größer als 36: a muss kleiner werden.'}
+  mal()}};
+
+/* patch105: Lernpfad „Stammfunktion“ Fassung 2 ohne Regentank (Johannes 25.12., 21:57)
+   stammfamilie: F(x) = x² + C, Regler C und x₀, alle Graphen verschoben, parallele Tangenten. stammgraph2: wie stammgraph mit x² − 4 und x. */
+ANIM.stammfamilie={unter:'Alle Funktionen F(x) = x² + C haben die Ableitung 2x. Ihre Graphen sind nur nach oben oder unten verschoben, an jeder Stelle x₀ sind die Tangenten parallel.',init(box){
+  box.classList.add('par');const id='sf'+(++AB_N);let C=0,x0=1;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Konstante C',-4,4,0.5,C,v=>'C = '+abZ(v,1),v=>{C=v;mal()});
+  animSlider(d,'Stelle',-2.5,2.5,0.5,x0,v=>'x₀ = '+abZ(v,1),v=>{x0=v;mal()});
+  function mal(){const W=560,L=50,R=64,T=34,B=318,H=360,F=(c=>x=>x*x+c),m=2*x0;
+    const o=abFeld({W,L,R,T,B,xa:-3,xb:3,ya:-5,yb:11,xs:1,ys:2,id,ey:'F(x)',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    const seg=(c,col,w)=>{const y=F(c)(x0),a=x0-1.1,b=x0+1.1;return`<line x1="${f1(X(a))}" y1="${f1(Y(y+m*(a-x0)))}" x2="${f1(X(b))}" y2="${f1(Y(y+m*(b-x0)))}" stroke="${col}" stroke-width="${w}" clip-path="url(#${id})"/>`};
+    [-4,-2,0,2,4].forEach(c=>{if(Math.abs(c-C)<1e-9)return;s+=abKurve(F(c),X,Y,-3,3,id,'#8aa6d6',1.8,'6 5');s+=seg(c,'#b58fc9',2);
+      const ye=F(c)(3);if(ye<=11)s+=abT(W-R+6,Y(ye)+5,'C = '+abZ(c),{a:'start',c:'#7f8fa6',s:12});s+=abPkt(X(x0),Y(F(c)(x0)),'#b58fc9',4.5)});
+    s+=abKurve(F(C),X,Y,-3,3,id,'#1f4e9e',3.4);s+=seg(C,'#7d3c98',3);
+    const y0=F(C)(x0);
+    if(x0+1<=3+1e-9){const A=[X(x0),Y(y0)],Bq=[X(x0+1),Y(y0)],Cq=[X(x0+1),Y(y0+m)];s+=`<g clip-path="url(#${id})"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${Cq.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
+      s+=abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δx = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,Math.max(T+14,Math.min(B-6,(Bq[1]+Cq[1])/2+5)),'ΔF = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+    const ye=F(C)(3);s+=abT(W-R+6,(ye<=11?Y(ye):T+12)+5,'C = '+abZ(C),{a:'start',c:'#1f4e9e',s:13});
+    s+=abPkt(X(x0),Y(y0),'#d35400');
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graphen von F(x) = x² + C für C = −4, −2, 0, 2 und 4, hervorgehoben C = ${abZ(C)}. An der Stelle x₀ = ${abZ(x0,1)} haben alle Graphen parallele Tangenten mit der Steigung ${abZ(m)}.">${s}</svg>`;
+    pf.textContent='F(x) = x²'+(C?(C>0?' + ':' − ')+abZ(Math.abs(C),1):'')+', abgeleitet F′(x) = 2x';
+    ps.textContent='Steigung bei x₀ = '+abZ(x0,1)+': F′('+abZ(x0,1)+') = 2 · '+abZ(x0,1)+' = '+abZ(m)+', bei jedem C gleich.';
+    pd.className='par-d ok';pd.textContent='Die Konstante C verschiebt den Graphen nach oben oder unten. Beim Ableiten fällt sie weg.'}
+  mal()}};
+ANIM.stammgraph2={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken).',
+ liste:[['x² − 4','quad'],['x','lin']],start:'quad',init:ANIM.stammgraph.init};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -5380,6 +5472,38 @@ const BILDER={
    s+=`<rect x="520" y="96" width="14" height="160" rx="7" fill="#fff" stroke="#566573" stroke-width="2.5"/><circle cx="527" cy="268" r="14" fill="#e74c3c" stroke="#566573" stroke-width="2.5"/><rect x="523" y="150" width="6" height="110" fill="#e74c3c"/>`;
    s+=`<line x1="380" y1="300" x2="556" y2="300" stroke="#7d6608" stroke-width="3"/>`;
       return s}},
+ scheune:{alt:'Eine rote Holzscheune mit Satteldach. Vorne ist ein Tor in Form eines Parabelbogens, unten 4 m breit und in der Mitte 4 m hoch. Ein blau gestricheltes Quadrat mit 4 m mal 4 m umschließt das Tor genau. In der Toröffnung steht: Fläche = ?',
+  unter:'Das Scheunentor ist ein Parabelbogen, 4 m breit und 4 m hoch. Es passt genau in ein Quadrat mit 16 m².',
+  svg(){let s='';
+   /* Wiese und Himmel */
+   s+=`<rect x="0" y="0" width="560" height="340" fill="#eef6fc"/><rect x="0" y="318" width="560" height="22" fill="#7dbb5a"/>`;
+   /* Scheunenwand mit Giebel und Brettern */
+   s+=`<polygon points="96,320 96,150 280,52 464,150 464,320" fill="#b03a2e" stroke="#6e2318" stroke-width="3"/>`;
+   for(let x=120;x<460;x+=24)s+=`<line x1="${x}" y1="${x<280?Math.max(52,150-(x-96)*98/184):Math.max(52,150-(464-x)*98/184)}" x2="${x}" y2="320" stroke="#8e2c22" stroke-width="2"/>`;
+   s+=`<polyline points="78,160 280,44 482,160" fill="none" stroke="#4d2a14" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`;
+   s+=`<rect x="262" y="84" width="36" height="30" fill="#f5e6c8" stroke="#6e2318" stroke-width="2.5"/>`;
+   /* Tor: Parabelbogen, quadratische Bézierkurve mit Kontrollpunkt auf doppelter Höhe = exakte Parabel */
+   s+=`<path d="M200 320 Q280 0 360 320 Z" fill="#3d2b1f" stroke="#f0d9a8" stroke-width="5" stroke-linejoin="round"/>`;
+   s+=`<path d="M232 320 Q240 300 252 298 Q264 296 270 320 Z M292 320 Q298 302 312 300 Q326 300 330 320 Z" fill="#d4ac0d" opacity=".55"/>`;
+   s+=svgT(280,258,'Fläche = ?',{s:17,b:1,a:'middle',c:'#ffffff'});
+   /* Quadrat 4 m × 4 m */
+   s+=`<rect x="200" y="160" width="160" height="160" fill="none" stroke="#1f4e9e" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+   s+=`<line x1="200" y1="332" x2="360" y2="332" stroke="#1f4e9e" stroke-width="2"/><line x1="200" y1="326" x2="200" y2="338" stroke="#1f4e9e" stroke-width="2"/><line x1="360" y1="326" x2="360" y2="338" stroke="#1f4e9e" stroke-width="2"/>`;
+   s+=`<rect x="262" y="323" width="36" height="16" fill="#7dbb5a"/>`+svgT(280,336,'4 m',{s:15,b:1,a:'middle',c:'#1f4e9e'});
+   s+=`<line x1="376" y1="160" x2="376" y2="320" stroke="#1f4e9e" stroke-width="2"/><line x1="370" y1="160" x2="382" y2="160" stroke="#1f4e9e" stroke-width="2"/><line x1="370" y1="320" x2="382" y2="320" stroke="#1f4e9e" stroke-width="2"/>`;
+   s+=`<rect x="384" y="230" width="40" height="20" rx="4" fill="#fff" opacity=".9"/>`+svgT(386,246,'4 m',{s:15,b:1,a:'start',c:'#1f4e9e'});
+   return s}},
+ umkehrung:{h:250,alt:'Drei Kästchen nebeneinander: Weg s(t) = t², Geschwindigkeit v(t) = 2t, Beschleunigung a(t) = 2. Oben führen blaue Pfeile von links nach rechts, beschriftet mit ableiten. Unten führen grüne Pfeile von rechts nach links zurück, beschriftet mit integrieren.',
+  unter:'Auto an der Ampel: Ableiten führt vom Weg zur Geschwindigkeit und zur Beschleunigung. Der Rückweg heißt integrieren.',
+  svg(){let s='';
+   const box=(x,t1,t2)=>`<rect x="${x-82}" y="96" width="164" height="72" rx="14" fill="#f8f9fb" stroke="#1c2833" stroke-width="2.5"/>`+svgT(x,126,t1,{s:20,b:1,a:'middle',c:'#1c2833'})+svgT(x,152,t2,{s:14,a:'middle',c:'#566573'});
+   s+=box(92,'s(t) = t²','Weg in m')+box(280,'v(t) = 2t','Geschwindigkeit in m/s')+box(468,'a(t) = 2','Beschleunigung in m/s²');
+   const pf=(x1,x2,y,c,oben,t)=>{const k=oben?-1:1,ym=y+k*44,d=x2>x1?1:-1;
+     return`<path d="M${x1} ${y} Q${(x1+x2)/2} ${ym} ${x2-d*6} ${y+k*4}" fill="none" stroke="${c}" stroke-width="3.5"/>`+
+       `<polygon points="${x2},${y} ${x2-d*15},${y+k*1} ${x2-d*7},${y+k*13}" fill="${c}"/>`+svgT((x1+x2)/2,ym+(oben?-6:20),t,{s:16,b:1,a:'middle',c})};
+   s+=pf(132,236,92,'#1f4e9e',1,'ableiten')+pf(320,424,92,'#1f4e9e',1,'ableiten');
+   s+=pf(236,132,172,'#1e8449',0,'integrieren')+pf(424,320,172,'#1e8449',0,'integrieren');
+   return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -5533,7 +5657,7 @@ const BILDER={
    o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
-  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
+  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${b.h||340}" width="560" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -5612,7 +5736,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -5902,8 +6026,8 @@ function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(t.trim())}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;
   const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
-  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){

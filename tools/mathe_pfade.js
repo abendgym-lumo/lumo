@@ -2254,73 +2254,20 @@
  {
   "id": "v-m7-stammfunktion",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Regenwassertank mit Durchflussmesser als roter Faden, Stammfunktion durch Rückwärts-Ableiten, alle Stammfunktionen (Animation), Schreibweise, Potenz-, Faktor- und Summenregel für Polynome, Stammfunktion durch einen Punkt, Graph von f und F (Animation).",
+  "v": 2,
+  "neu": "Fassung 2: Einstieg über Umkehrungen und s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
-  "beschr": "Von der Änderungsrate zurück zur Funktion: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Polynome integrieren, Zusammenhang der Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
+  "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Nach einem Gewitter will Familie Huber wissen, wie viel Regenwasser in ihrem Tank ist. Der Tank hat keine Füllstandsanzeige. Am Fallrohr sitzt aber ein Durchflussmesser. Er misst die **Zuflussrate** z, also wie viele Liter pro Minute gerade in den Tank fließen.\n\n[[Bild regentank]]\n\n**Kann man aus der Zuflussrate die Wassermenge W im Tank berechnen?**\n\n[[Klick]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge, also ihre Ableitung: z(t) = W′(t). In der Differentialrechnung hast du aus einer Funktion die Ableitung berechnet. Jetzt gehst du den umgekehrten Weg: **von der Ableitung zurück zur Funktion.**"
-   },
-   {
-    "typ": "text",
-    "titel": "Konstanter Zufluss",
-    "text": "Zuerst regnet es gleichmäßig. Der Durchflussmesser zeigt die ganze Zeit 30 L pro Minute: z(t) = 30.\n\n**Wie viel Wasser fließt in t Minuten in den Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIn jeder Minute 30 L, in t Minuten also 30 · t Liter. Das ist Unterstufen-Rechnen: Zuflussrate mal Zeit. Waren am Anfang schon 200 L im Tank, dann gilt:\n\n> ~ W(t) = 30t + 200\n\n[[Klick]]\n\nProbe durch Ableiten: W′(t) = 30 ✓. Die 200 fällt beim Ableiten weg. **Die Zuflussrate verrät also nicht, wie viel Wasser am Anfang im Tank war.**",
-    "graphs": [
-     {
-      "x": "t in min",
-      "y": "W in L",
-      "xmin": 0,
-      "xmax": 10,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 600,
-      "ystep": 100,
-      "kurven": [
-       {
-        "name": "W(t) = 30t + 200",
-        "f": "30*x+200"
-       },
-       {
-        "name": "W(t) = 30t",
-        "f": "30*x",
-        "strich": true
-       }
-      ],
-      "unter": "Gleicher Zufluss von 30 L pro Minute: Mit 200 L am Anfang liegt die Gerade um 200 höher. Beide Geraden haben die Steigung 30."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Der Regen wird stärker",
-    "text": "Jetzt regnet es immer stärker. Der Durchflussmesser zeigt z(t) = 4t (t in Minuten, z in Litern pro Minute): nach 1 Minute 4 L pro Minute, nach 5 Minuten schon 20 L pro Minute.\n\nEinfach multiplizieren geht nicht mehr, die Rate ändert sich ja dauernd. Wir suchen eine Funktion W mit **W′(t) = 4t**.\n\n**Welche Funktion ergibt abgeleitet 4t?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nEin Term mit t² ergibt abgeleitet etwas mit t. Probieren wir:\n\n| Versuch | Ableitung | passt? |\n| W(t) = t² | 2t | nur halb so viel |\n| W(t) = 4t² | 8t | doppelt so viel |\n| W(t) = 2t² | 4t | ✓ |\n\n[[Klick]]\n\nMit 200 L am Anfang ist W(t) = 2t² + 200. Probe: W′(t) = 4t ✓",
-    "graphs": [
-     {
-      "x": "t in min",
-      "y": "W in L",
-      "xmin": 0,
-      "xmax": 10,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 500,
-      "ystep": 100,
-      "kurven": [
-       {
-        "name": "W(t) = 2t² + 200",
-        "f": "2*x^2+200"
-       }
-      ],
-      "unter": "Der Regen wird stärker (z(t) = 4t): Die Wassermenge steigt immer schneller, der Graph wird immer steiler."
-     }
-    ]
+    "text": "In der Mathematik sucht man zu jeder Rechnung die **Umkehrung**:\n\n| Rechnung | Umkehrung |\n| addieren: 5 + 3 = 8 | subtrahieren: 8 − 3 = 5 |\n| potenzieren: 3² = 9 | Wurzel ziehen: √9 = 3 |\n| differenzieren: (x²)′ = 2x | **integrieren**: von 2x zurück zu x² |\n\nEin Beispiel aus der Differentialrechnung: Ein Auto fährt bei Grün an der Ampel los, sein Weg ist s(t) = t² (t in s, s in m). Ableiten liefert die Geschwindigkeit, nochmals ableiten die Beschleunigung.\n\n[[Bild umkehrung]]\n\n**Ein Beschleunigungssensor misst nur a(t). Wie kommst du zur Geschwindigkeit und zum Weg?**\n\n[[Klick]]\n\nDu gehst die Pfeile zurück: von a(t) zu v(t) und von v(t) zu s(t). Diesen Rückweg nennt man **integrieren**. In diesem Lernpfad lernst du, wie das geht, und berechnest damit den Weg eines anfahrenden Autos."
    },
    {
     "typ": "text",
     "titel": "Die Stammfunktion",
-    "text": "Was du gerade gemacht hast, heißt **integrieren**: zu einer Funktion f eine Funktion F suchen, deren Ableitung f ist.\n\n> **Stammfunktion**\n> F heißt Stammfunktion von f, wenn gilt:\n> ~ F′(x) = f(x)\n> Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.\n\nDie Frage lautet also immer: **Was ergibt abgeleitet f(x)?**\n\n| f(x) | eine Stammfunktion F(x) | Probe |\n| 3x² | x³ | (x³)′ = 3x² ✓ |\n| 2x | x² | (x²)′ = 2x ✓ |\n| 5 | 5x | (5x)′ = 5 ✓ |\n| x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |\n\n[[Klick]]\n\n**Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion."
+    "text": "Integrieren heißt: Zu einer Funktion f suchst du eine Funktion F, deren Ableitung f ist.\n\n**Welche Funktion ergibt abgeleitet 4x?**\n\n[[Klick]]\n\nEin Term mit x² ergibt abgeleitet etwas mit x. Probieren wir:\n\n| Versuch | Ableitung | passt? |\n| x² | 2x | nur halb so viel |\n| 4x² | 8x | doppelt so viel |\n| 2x² | 4x | ✓ |\n\n> **Stammfunktion**\n> F heißt Stammfunktion von f, wenn gilt:\n> ~ F′(x) = f(x)\n> Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.\n\n| f(x) | eine Stammfunktion F(x) | Probe |\n| 3x² | x³ | (x³)′ = 3x² ✓ |\n| 5 | 5x | (5x)′ = 5 ✓ |\n| x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |\n\n[[Klick]]\n\n**Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion."
    },
    {
     "typ": "aufgaben",
@@ -2334,22 +2281,22 @@
    {
     "typ": "text",
     "titel": "Unendlich viele Stammfunktionen",
-    "text": "Zurück zum Tank mit z(t) = 4t. Zu W′(t) = 4t passt W(t) = 2t² + 200, aber genauso 2t² oder 2t² + 350. Alle haben die Ableitung 4t. Probier es mit den Reglern aus.\n\n[[Animation stammschar]]\n\n**Was haben alle diese Graphen gemeinsam?**\n\n[[Klick]]\n\nSie sind nur nach oben oder unten verschoben. An jeder Stelle haben sie dieselbe Steigung, die Tangenten sind parallel.\n\n> **Alle Stammfunktionen**\n> Ist F eine Stammfunktion von f, dann ist auch F + C eine Stammfunktion, C ist eine beliebige Zahl:\n> ~ (F(x) + C)′ = F′(x) + 0 = f(x)\n> Die Graphen aller Stammfunktionen entstehen durch Verschieben in Richtung der y-Achse."
+    "text": "Zu f(x) = 2x passt F(x) = x². Aber auch x² + 3 oder x² − 4 haben die Ableitung 2x, denn eine Konstante fällt beim Ableiten weg. Probier es mit den Reglern aus.\n\n[[Animation stammfamilie]]\n\n**Was haben alle diese Graphen gemeinsam?**\n\n[[Klick]]\n\nSie sind nur nach oben oder unten verschoben. An jeder Stelle haben sie dieselbe Steigung, die Tangenten sind parallel.\n\n> **Alle Stammfunktionen**\n> Ist F eine Stammfunktion von f, dann ist auch F + C eine Stammfunktion, C ist eine beliebige Zahl:\n> ~ (F(x) + C)′ = F′(x) + 0 = f(x)\n> Die Graphen aller Stammfunktionen entstehen durch Verschieben in Richtung der y-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Schreibweise ∫ f(x) dx",
-    "text": "Für „alle Stammfunktionen von f“ gibt es eine kurze Schreibweise.\n\n> **Unbestimmtes Integral**\n> ~ ∫ f(x) dx = F(x) + C\n> Gelesen: „Integral von f von x dx“. C heißt **Integrationskonstante**.\n\nDas Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:\n\n| Integral | Ergebnis | Probe |\n| ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |\n| ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |\n| ∫ 7 dx | 7x + C | (7x + C)′ = 7 |\n\nBeim Tank heißt das: W(t) = ∫ z(t) dt = ∫ 4t dt = 2t² + C."
+    "text": "Für „alle Stammfunktionen von f“ gibt es eine kurze Schreibweise.\n\n> **Unbestimmtes Integral**\n> ~ ∫ f(x) dx = F(x) + C\n> Gelesen: „Integral von f von x dx“. C heißt **Integrationskonstante**.\n\nDas Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:\n\n| Integral | Ergebnis | Probe |\n| ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |\n| ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |\n| ∫ 7 dx | 7x + C | (7x + C)′ = 7 |\n\nBeim Auto heißt das: v(t) = ∫ a(t) dt und s(t) = ∫ v(t) dt."
    },
    {
     "typ": "text",
     "titel": "Die Potenzregel",
-    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nDie Regel gilt hier für n = 0, 1, 2, … (für n = 0 ist ∫ 1 dx = x + C). Negative und gebrochene Hochzahlen kommen im Lernpfad „Integrationsregeln“."
+    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nFür n = 0 gilt ∫ 1 dx = x + C. Die Regel gilt auch für negative und gebrochene Hochzahlen, das übst du weiter hinten. Nur für n = −1 geht sie nicht: Dann müsstest du durch n + 1 = 0 dividieren. Für [[1 | x]] = x⁻¹ gibt es eine eigene Regel im Lernpfad „Integrationsregeln“."
    },
    {
     "typ": "text",
     "titel": "Faktoren und Summen",
-    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:\n\n| Summand | integriert |\n| 6x² | 6 · [[x³ | 3]] = 2x³ |\n| 4x | 4 · [[x² | 2]] = 2x² |\n| −5 | −5x |\n\nZusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
+    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:\n\n| Summand | integriert |\n| 6x² | 6 · [[x³ | 3]] = 2x³ |\n| 4x | 4 · [[x² | 2]] = 2x² |\n| −5 | −5x |\n\nZusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
    },
    {
     "typ": "aufgaben",
@@ -2362,26 +2309,68 @@
    },
    {
     "typ": "text",
-    "titel": "Wie viel Wasser ist im Tank?",
-    "text": "Zurück zur Einstiegsfrage. Der Regen wird stärker, z(t) = 4t. Alle Stammfunktionen sind W(t) = 2t² + C.\n\nFamilie Huber weiß: Beim Start der Messung waren 200 L im Tank, also W(0) = 200. Damit kann man C berechnen:\n\n~ W(0) = 2 · 0² + C = 200\n~ C = 200\n\n[[Klick]]\n\n**Wie viel Wasser ist nach 10 Minuten im Tank?**\n\n[[Klick]]\n\nW(10) = 2 · 10² + 200 = 400. Nach 10 Minuten sind 400 L im Tank.\n\n> **Stammfunktion durch einen gegebenen Punkt**\n> Zuerst alle Stammfunktionen F(x) + C anschreiben.\n> Dann den bekannten Punkt einsetzen und C berechnen.\n\nEin Beispiel ohne Tank: Gesucht ist f mit f′(x) = x², deren Graph durch P(3 | 5) geht.\n\n~ f(x) = [[x³ | 3]] + C\n~ f(3) = 9 + C = 5\n~ C = −4\n\nAlso ist f(x) = [[x³ | 3]] − 4. Probe: f′(x) = x² ✓, f(3) = 9 − 4 = 5 ✓"
-   },
-   {
-    "typ": "text",
-    "titel": "Graph von f und Graph von F",
-    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+    "titel": "Von der Beschleunigung zum Weg",
+    "text": "Jetzt siehst du, wozu das Integrieren gut ist. Ein Auto fährt aus dem Stand los. Sein Beschleunigungssensor misst a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): Am Anfang beschleunigt es stark, dann immer schwächer.\n\n**Wie schnell ist das Auto nach 10 Sekunden, und welchen Weg hat es dann zurückgelegt?**\n\n[[Klick]]\n\n**Geschwindigkeit:** v ist eine Stammfunktion von a.\n\n~ v(t) = 6t − 0,3t² + C₁\n\nDas Auto fährt aus dem Stand los, also v(0) = 0. Eingesetzt: 0 + C₁ = 0, also C₁ = 0.\n\nv(10) = 60 − 30 = 30 m/s, das sind 30 · 3,6 = 108 km/h.\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Weg:** s ist eine Stammfunktion von v.\n\n~ s(t) = 3t² − 0,1t³ + C₂\n\nAm Start ist s(0) = 0, also C₂ = 0. Nach 10 s: s(10) = 300 − 100 = 200 m.\n\nProbe durch Ableiten: s′(t) = 6t − 0,3t² = v(t) ✓ und v′(t) = 6 − 0,6t = a(t) ✓\n\n> **Anfangsbedingungen**\n> Bei jedem Integrieren entsteht eine Konstante C.\n> Bekannte Werte wie v(0) = 0 oder s(0) = 0 legen sie fest: einsetzen und C berechnen.\n\nDasselbe geht ohne Kontext: Der Graph von f mit f′(x) = x² soll durch P(3 | 5) gehen. Aus f(x) = [[x³ | 3]] + C und f(3) = 9 + C = 5 folgt C = −4, also f(x) = [[x³ | 3]] − 4.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 35,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "v(t) = 6t − 0,3t²",
+        "f": "6*x-0.3*x^2",
+        "von": 0,
+        "bis": 10
+       }
+      ],
+      "marken": [
+       {
+        "x": 10,
+        "y": 30,
+        "t": "(10 | 30)",
+        "pos": "u"
+       }
+      ],
+      "unter": "Geschwindigkeit des Autos: Sie nimmt immer langsamer zu. Nach 10 s sind es 30 m/s, das sind 108 km/h."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-sf-punkt",
+     "m7-sf-anfahren",
+     "m7-sf-punkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche und Wurzeln",
+    "text": "Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:\n\n| Term | als Potenz |\n| [[1 | x²]] | x⁻² |\n| √x | x[[^½]] |\n| ³√x | x[[^1/3]] |\n| [[1 | √x]] | x[[^−½]] |\n\n**Wie integrierst du [[1 | x²]]?**\n\n[[Klick]]\n\nHochzahl um 1 erhöhen: −2 + 1 = −1. Dann durch −1 dividieren:\n\n~ ∫ x⁻² dx = [[x⁻¹ | −1]] + C\n~ = −[[1 | x]] + C\n\n**Und wie integrierst du √x?**\n\n[[Klick]]\n\nHochzahl um 1 erhöhen: ½ + 1 = [[3 | 2]]. Durch [[3 | 2]] dividieren heißt mal [[2 | 3]]:\n\n~ ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C\n~ = [[2 | 3]] · √(x³) + C\n\nProbe: ([[2 | 3]] · x[[^3/2]])′ = [[2 | 3]] · [[3 | 2]] · x[[^½]] = √x ✓\n\n> **Brüche und Wurzeln integrieren**\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].\n> Dann die Potenzregel verwenden und zum Schluss wieder als Bruch oder Wurzel schreiben."
+   },
+   {
+    "typ": "text",
+    "titel": "Graph von f und Graph von F",
+    "text": "Weil F′ = f gilt, kannst du am Graphen von f ablesen, wie der Graph einer Stammfunktion F verläuft. In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.\n\n[[Animation stammgraph2]]\n\n**Wo hat F einen Hochpunkt?**\n\n[[Klick]]\n\nBei x = −2. Bis dahin ist f > 0, also steigt F. Danach ist f < 0, also fällt F. f wechselt bei x = −2 von + nach −, also hat F dort einen Hochpunkt. Bei x = 2 wechselt f von − nach +, dort hat F einen Tiefpunkt.\n\n[[Klick]]\n\n**Was macht F an der Stelle x = 0, an der f einen Tiefpunkt hat?** Probier in der Animation auch f(x) = x aus.\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4",
+    "aufgaben": [
+     "m7-ir-potenz",
      "m7-sf-graph"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| durch einen Punkt | F(x) + C anschreiben, Punkt einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Funktionswerte von f mit Funktionswerten von F verwechselt."
+    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Brüche, Wurzeln | zuerst als Potenz schreiben |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
    },
    {
     "typ": "aufgaben",
@@ -2390,7 +2379,7 @@
      "m7-sf-st-2aus5",
      "m7-sf-st-luecke",
      "m7-sf-st-zuord",
-     "m7-sf-st-speicher"
+     "m7-sf-st-sbahn"
     ]
    }
   ]
@@ -2398,20 +2387,20 @@
  {
   "id": "v-m7-integrationsregeln",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Potenzregel für negative und gebrochene Hochzahlen (Baum), Sonderfall 1/x mit Tangenten-Werkzeug, eˣ, sin und cos (Animation), Regel für f(k · x) am Atmen, Umformen vor dem Integrieren, Selbsttest mit abkühlendem Kaffee.",
+  "v": 2,
+  "neu": "Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Polynome kannst du schon integrieren. Viele Änderungsraten sind aber keine Polynome:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Der Reihe nach kommen Wurzeln und Brüche, der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
+    "text": "Mit der Potenzregel kannst du Polynome, Brüche wie [[1 | x²]] und Wurzeln integrieren. In Anwendungen kommen aber auch andere Funktionen vor:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Zuerst wendest du die Potenzregel beim Baum an, dann kommen der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
    },
    {
     "typ": "text",
-    "titel": "Wurzeln und Brüche",
-    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nSchreib die Wurzel als Potenz: √t = t[[^½]], also [[1 | √t]] = t[[^−½]]. Jetzt hilft die Potenzregel: Hochzahl um 1 erhöhen, −½ + 1 = ½. Durch die neue Hochzahl ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Potenzregel für alle Hochzahlen außer −1**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]]. In der Formelsammlung heißt die Hochzahl q.\n\n| Integral | als Potenz | Stammfunktion |\n| ∫ [[1 | x²]] dx | ∫ x⁻² dx | [[x⁻¹ | −1]] = −[[1 | x]] |\n| ∫ √x dx | ∫ x[[^½]] dx | [[2 | 3]] · x[[^3/2]] = [[2 | 3]] · √(x³) |\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
+    "titel": "Wiederholung: Wurzeln beim Baum",
+    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nWie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz schreiben, [[1 | √t]] = t[[^−½]]. Dann die Potenzregel: −½ + 1 = ½, durch ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -2452,7 +2441,6 @@
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ir-potenz",
      "m7-ir-baum",
      "m7-ir-param"
     ]
@@ -2520,7 +2508,7 @@
    {
     "typ": "text",
     "titel": "Die Regel für f(k · x)",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
     "graphs": [
      {
       "x": "t in s",

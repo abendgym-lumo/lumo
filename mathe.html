@@ -184,7 +184,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
 .binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
-.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}
+.lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
@@ -501,7 +501,7 @@ function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
 const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>r.map(c=>/^\?/.test(String(c))?f(c):tplRaw(String(c),I.vals,{})).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim());
-const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -512,9 +512,9 @@ const wzO=n=>({2:'zweite',3:'dritte',4:'vierte',5:'fünfte',6:'sechste',7:'siebt
 function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+s.slice(i);let seg=s.slice(i,j);const r=wzSplit(s,j);if(!r){o+=seg+'√';i=j+1;continue}
   const ix=seg.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+$/);let n='';if(ix){seg=seg.slice(0,-ix[0].length);n=[...ix[0]].map(c=>WZN[c]).join('')}o+=seg;
   o+=`<span class="wz${n?' wzx':''}">${n?`<span class="wzn" aria-hidden="true">${n}</span>`:''}<svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">${n?wzO(n)+' ':''}Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
-const rT=h=>wzH(String(h)).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+const rT=h=>wzH(String(h)).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
-const pT=s=>String(s).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>String(s).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
@@ -2141,6 +2141,13 @@ const BANK=[
  fe:{0:[['2','Setz x = 1 ein: 1³ − 4 · 1 + C = 2, also −3 + C = 2.'],['-1','Aus −3 + C = 2 folgt C = 2 + 3.'],['-3','−3 ist der Wert von x³ − 4x bei x = 1. Es gilt −3 + C = 2.']],1:[['x^3-4*x','Die Konstante C = 5 fehlt.'],['6*x','Das ist f″(x). Gesucht ist f, eine Stammfunktion von f′.']]},
  hint:'Zuerst eine Stammfunktion mit + C anschreiben, dann den Punkt einsetzen.',
  lsg:'f(x) = x³ − 4x + C\nf(1) = 2: 1 − 4 + C = 2, also C = 5\nf(x) = x³ − 4x + 5\nProbe: f′(x) = 3x² − 4 ✓ und f(1) = 1 − 4 + 5 = 2 ✓'},
+{id:'m7-sf-anfahren',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 3.1, AN 4.2',ti:'E-Scooter fährt an',text:'Ein E-Scooter fährt aus dem Stand los. Seine Beschleunigung ist a(t) = 2 − 0,4t (t in s, a in m/s², 0 ≤ t ≤ 5). Zu Beginn gilt v(0) = 0 und s(0) = 0. Bestimme v(t) und s(t) und berechne damit die Geschwindigkeit nach 5 s und den Weg in den ersten 5 s.',
+ tab:[['v(t) =','?T:t:2*t-0.2*t^2§2t − 0,2t²'],['v(5) in m/s =','?5'],['s(t) =','?T:t:t^2-t^3/15§t² − t³/15'],['s(5) in m ≈','?16,67']],gen:[0,0,0,0.05],
+ fol:{1:'c0(5)',3:'c2(5)'},
+ fb:['v ist eine Stammfunktion von a. Wegen v(0) = 0 ist die Konstante 0.','Setz t = 5 in v(t) ein.','s ist eine Stammfunktion von v. Wegen s(0) = 0 ist die Konstante 0.','Setz t = 5 in s(t) ein.'],
+ fe:{0:[['2*t-0.4*t^2','Beim Integrieren durch die neue Hochzahl dividieren: 0,4t wird zu 0,2t².'],['-0.4+0*t','Das ist die Ableitung von a. Gesucht ist eine Stammfunktion.']],2:[['t^2-0.2*t^3','0,2t² integriert ergibt 0,2 · [[t³ | 3]] = [[t³ | 15]].'],['2-0.4*t','Das ist a(t). Gesucht ist eine Stammfunktion von v.']],3:[['25','Der Term −[[t³ | 15]] fehlt: s(5) = 25 − [[125 | 15]].']]},
+ hint:'Zweimal integrieren: v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt. Wegen v(0) = 0 und s(0) = 0 sind beide Konstanten 0.',
+ lsg:'v(t) = ∫ (2 − 0,4t) dt = 2t − 0,2t² + C₁, v(0) = 0, also C₁ = 0\nv(5) = 10 − 5 = 5 m/s, das sind 18 km/h\ns(t) = ∫ (2t − 0,2t²) dt = t² − [[t³ | 15]] + C₂, s(0) = 0, also C₂ = 0\ns(5) = 25 − [[125 | 15]] ≈ 25 − 8,33 = 16,67 m'},
 {id:'m7-sf-graph',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 3.2',ti:'Vom Graphen von f auf F schließen',text:'Abgebildet ist der Graph der Funktion f. F ist eine Stammfunktion von f. Welche zwei Aussagen sind richtig?',
  graph:{x:'x',y:'f(x)',xmin:-2,xmax:4,xstep:1,ymin:-5,ymax:5,ystep:1,kurven:[{name:'f',f:'-x^2+2*x+3',von:-2,bis:4}]},
  opts:['F ist im Intervall [−1; 3] streng monoton steigend.','F hat an der Stelle x = 3 eine lokale Maximumstelle.','F hat an der Stelle x = 1 eine lokale Maximumstelle.','F hat an der Stelle x = −1 eine lokale Maximumstelle.','F(0) = 3'],
@@ -2171,6 +2178,13 @@ const BANK=[
  {text:'Berechne, nach wie vielen Stunden am meisten Wasser im Teich ist.',f:'20',u:'',pkt:1,lsg:'W′(t) = z(t) = 40 − 2t = 0 ergibt t = 20.\nVorher ist z > 0 (W steigt), nachher z < 0 (W fällt): Nach 20 Stunden ist am meisten Wasser im Teich, W(20) = 500 m³.',err:[['500','Das ist die größte Wassermenge in m³. Gesucht ist der Zeitpunkt.'],['40','z(0) = 40 ist die Änderungsrate am Anfang. Am meisten Wasser ist dort, wo z das Vorzeichen wechselt.']]},
  {typ:'mc',text:'Es gilt z(25) = −10. Welche Aussage beschreibt diesen Wert im Sachzusammenhang richtig?',opts:['25 Stunden nach Beginn nimmt die Wassermenge um 10 m³ pro Stunde ab.','Nach 25 Stunden sind 10 m³ weniger im Teich als zu Beginn.','Nach 25 Stunden sind noch 10 m³ im Teich.','In den ersten 25 Stunden sind insgesamt 10 m³ abgeflossen.'],fb:['','z ist eine Änderungsrate, keine Wassermenge. Tatsächlich sind nach 25 Stunden W(25) = 475 m³ im Teich.','z(25) gibt an, wie schnell sich die Wassermenge ändert, nicht wie viel Wasser im Teich ist.','z(25) ist eine momentane Änderungsrate in m³ pro Stunde, keine Gesamtmenge.'],pkt:1,lsg:'z(25) = −10 m³ pro Stunde: Zu diesem Zeitpunkt wird mehr entnommen als zufließt. Die Wassermenge nimmt momentan um 10 m³ pro Stunde ab.'}],
  hint:'W ist eine Stammfunktion von z. Am meisten Wasser ist dort, wo z von + nach − wechselt.'},
+{id:'m7-sf-st-sbahn',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 3.1, AN 4.2',ti:'S-Bahn fährt an (Kontext)',
+ text:'Eine S-Bahn fährt aus dem Bahnhof ab. Ihre Beschleunigung ist a(t) = 1,2 − 0,03t mit t in Sekunden und a(t) in m/s² (0 ≤ t ≤ 40). Zu Beginn steht die S-Bahn, es gilt v(0) = 0 und s(0) = 0. v(t) ist ihre Geschwindigkeit in m/s, s(t) der zurückgelegte Weg in m.',teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt die Geschwindigkeit v(t)?',opts:['v(t) = 1,2t − 0,015t²','v(t) = 1,2t − 0,03t²','v(t) = −0,03','v(t) = 1,2t − 0,015t² + 1,2'],fb:['','Ableiten ergibt 1,2 − 0,06t. Beim Integrieren von 0,03t durch die neue Hochzahl 2 dividieren.','Das ist die Ableitung von a(t), keine Stammfunktion.','Diese Funktion hat die richtige Ableitung, aber v(0) = 1,2. Die S-Bahn steht zu Beginn.'],pkt:1,lsg:'v(t) = ∫ (1,2 − 0,03t) dt = 1,2t − 0,015t² + C\nv(0) = 0, also C = 0'},
+ {text:'Berechne die Geschwindigkeit der S-Bahn nach 40 s (in m/s).',f:'24',u:'m/s',std:'m/s',tol:0.002,pkt:1,lsg:'v(40) = 1,2 · 40 − 0,015 · 40² = 48 − 24 = 24 m/s, das sind 24 · 3,6 = 86,4 km/h.',err:[['48','Der Term −0,015t² fehlt: v(40) = 48 − 0,015 · 1600 = 24.'],['0','Das ist a(40). Gefragt ist die Geschwindigkeit v(40).'],['86.4','Das ist die Geschwindigkeit in km/h. Gefragt sind m/s.']]},
+ {text:'Berechne den Weg, den die S-Bahn in den ersten 40 s zurücklegt (in m).',f:'640',u:'m',std:'m',tol:0.002,pkt:1,lsg:'s(t) = ∫ (1,2t − 0,015t²) dt = 0,6t² − 0,005t³ + C, s(0) = 0, also C = 0\ns(40) = 0,6 · 1600 − 0,005 · 64000 = 960 − 320 = 640 m',err:[['960','Der Term −0,005t³ fehlt: s(40) = 960 − 320.'],['960-640','Rechne nach: s(40) = 0,6 · 40² − 0,005 · 40³.'],['24','Das ist v(40), eine Geschwindigkeit.']]},
+ {typ:'mc',text:'Es gilt a(40) = 0. Welche Aussage beschreibt diesen Wert im Sachzusammenhang richtig?',opts:['Nach 40 s nimmt die Geschwindigkeit der S-Bahn nicht mehr zu.','Nach 40 s steht die S-Bahn.','Nach 40 s hat die S-Bahn keinen Weg zurückgelegt.','Die Geschwindigkeit ist 40 s lang gleich groß.'],fb:['','Die Geschwindigkeit ist dann am größten: v(40) = 24 m/s. a(40) = 0 heißt nur, dass sie sich gerade nicht ändert.','a ist die Beschleunigung, nicht der Weg. In 40 s fährt die S-Bahn 640 m.','In den 40 s nimmt die Geschwindigkeit zu, weil a(t) > 0 ist. Erst danach bleibt sie gleich, wenn a = 0 bleibt.'],pkt:1,lsg:'a ist die Änderungsrate der Geschwindigkeit. a(40) = 0 heißt: Nach 40 s ändert sich die Geschwindigkeit gerade nicht mehr, sie hat ihren größten Wert v(40) = 24 m/s erreicht.'}],
+ hint:'Zweimal integrieren: v(t) = ∫ a(t) dt und s(t) = ∫ v(t) dt. Die Konstanten folgen aus v(0) = 0 und s(0) = 0.'},
 /* --- Integrationsregeln (v-m7-integrationsregeln) --- */
 {id:'m7-ir-potenz',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.2',ti:'Wurzeln und Brüche integrieren',text:'Schreib zuerst als Potenz und integriere dann. Vergiss nicht auf + C.',
  tab:[['∫ [[1 | x³]] dx =','?I:x:-1/(2*x^2)§−1/(2x²)'],['∫ √x dx =','?I:x:2/3*x^(3/2)§⅔ · √(x³)'],['∫ [[4 | x²]] dx =','?I:x:-4/x§−4/x'],['∫ ³√x dx =','?I:x:3/4*x^(4/3)§¾ · ³√(x⁴)']],
@@ -5512,73 +5526,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-stammfunktion",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Regenwassertank mit Durchflussmesser als roter Faden, Stammfunktion durch Rückwärts-Ableiten, alle Stammfunktionen (Animation), Schreibweise, Potenz-, Faktor- und Summenregel für Polynome, Stammfunktion durch einen Punkt, Graph von f und F (Animation).",
+  "v": 2,
+  "neu": "Fassung 2: Einstieg über Umkehrungen und s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.",
   "titel": "Stammfunktion und unbestimmtes Integral",
-  "beschr": "Von der Änderungsrate zurück zur Funktion: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Polynome integrieren, Zusammenhang der Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
+  "beschr": "Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Nach einem Gewitter will Familie Huber wissen, wie viel Regenwasser in ihrem Tank ist. Der Tank hat keine Füllstandsanzeige. Am Fallrohr sitzt aber ein Durchflussmesser. Er misst die **Zuflussrate** z, also wie viele Liter pro Minute gerade in den Tank fließen.\n\n[[Bild regentank]]\n\n**Kann man aus der Zuflussrate die Wassermenge W im Tank berechnen?**\n\n[[Klick]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge, also ihre Ableitung: z(t) = W′(t). In der Differentialrechnung hast du aus einer Funktion die Ableitung berechnet. Jetzt gehst du den umgekehrten Weg: **von der Ableitung zurück zur Funktion.**"
-   },
-   {
-    "typ": "text",
-    "titel": "Konstanter Zufluss",
-    "text": "Zuerst regnet es gleichmäßig. Der Durchflussmesser zeigt die ganze Zeit 30 L pro Minute: z(t) = 30.\n\n**Wie viel Wasser fließt in t Minuten in den Tank?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nIn jeder Minute 30 L, in t Minuten also 30 · t Liter. Das ist Unterstufen-Rechnen: Zuflussrate mal Zeit. Waren am Anfang schon 200 L im Tank, dann gilt:\n\n> ~ W(t) = 30t + 200\n\n[[Klick]]\n\nProbe durch Ableiten: W′(t) = 30 ✓. Die 200 fällt beim Ableiten weg. **Die Zuflussrate verrät also nicht, wie viel Wasser am Anfang im Tank war.**",
-    "graphs": [
-     {
-      "x": "t in min",
-      "y": "W in L",
-      "xmin": 0,
-      "xmax": 10,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 600,
-      "ystep": 100,
-      "kurven": [
-       {
-        "name": "W(t) = 30t + 200",
-        "f": "30*x+200"
-       },
-       {
-        "name": "W(t) = 30t",
-        "f": "30*x",
-        "strich": true
-       }
-      ],
-      "unter": "Gleicher Zufluss von 30 L pro Minute: Mit 200 L am Anfang liegt die Gerade um 200 höher. Beide Geraden haben die Steigung 30."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Der Regen wird stärker",
-    "text": "Jetzt regnet es immer stärker. Der Durchflussmesser zeigt z(t) = 4t (t in Minuten, z in Litern pro Minute): nach 1 Minute 4 L pro Minute, nach 5 Minuten schon 20 L pro Minute.\n\nEinfach multiplizieren geht nicht mehr, die Rate ändert sich ja dauernd. Wir suchen eine Funktion W mit **W′(t) = 4t**.\n\n**Welche Funktion ergibt abgeleitet 4t?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nEin Term mit t² ergibt abgeleitet etwas mit t. Probieren wir:\n\n| Versuch | Ableitung | passt? |\n| W(t) = t² | 2t | nur halb so viel |\n| W(t) = 4t² | 8t | doppelt so viel |\n| W(t) = 2t² | 4t | ✓ |\n\n[[Klick]]\n\nMit 200 L am Anfang ist W(t) = 2t² + 200. Probe: W′(t) = 4t ✓",
-    "graphs": [
-     {
-      "x": "t in min",
-      "y": "W in L",
-      "xmin": 0,
-      "xmax": 10,
-      "xstep": 1,
-      "ymin": 0,
-      "ymax": 500,
-      "ystep": 100,
-      "kurven": [
-       {
-        "name": "W(t) = 2t² + 200",
-        "f": "2*x^2+200"
-       }
-      ],
-      "unter": "Der Regen wird stärker (z(t) = 4t): Die Wassermenge steigt immer schneller, der Graph wird immer steiler."
-     }
-    ]
+    "text": "In der Mathematik sucht man zu jeder Rechnung die **Umkehrung**:\n\n| Rechnung | Umkehrung |\n| addieren: 5 + 3 = 8 | subtrahieren: 8 − 3 = 5 |\n| potenzieren: 3² = 9 | Wurzel ziehen: √9 = 3 |\n| differenzieren: (x²)′ = 2x | **integrieren**: von 2x zurück zu x² |\n\nEin Beispiel aus der Differentialrechnung: Ein Auto fährt bei Grün an der Ampel los, sein Weg ist s(t) = t² (t in s, s in m). Ableiten liefert die Geschwindigkeit, nochmals ableiten die Beschleunigung.\n\n[[Bild umkehrung]]\n\n**Ein Beschleunigungssensor misst nur a(t). Wie kommst du zur Geschwindigkeit und zum Weg?**\n\n[[Klick]]\n\nDu gehst die Pfeile zurück: von a(t) zu v(t) und von v(t) zu s(t). Diesen Rückweg nennt man **integrieren**. In diesem Lernpfad lernst du, wie das geht, und berechnest damit den Weg eines anfahrenden Autos."
    },
    {
     "typ": "text",
     "titel": "Die Stammfunktion",
-    "text": "Was du gerade gemacht hast, heißt **integrieren**: zu einer Funktion f eine Funktion F suchen, deren Ableitung f ist.\n\n> **Stammfunktion**\n> F heißt Stammfunktion von f, wenn gilt:\n> ~ F′(x) = f(x)\n> Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.\n\nDie Frage lautet also immer: **Was ergibt abgeleitet f(x)?**\n\n| f(x) | eine Stammfunktion F(x) | Probe |\n| 3x² | x³ | (x³)′ = 3x² ✓ |\n| 2x | x² | (x²)′ = 2x ✓ |\n| 5 | 5x | (5x)′ = 5 ✓ |\n| x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |\n\n[[Klick]]\n\n**Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion."
+    "text": "Integrieren heißt: Zu einer Funktion f suchst du eine Funktion F, deren Ableitung f ist.\n\n**Welche Funktion ergibt abgeleitet 4x?**\n\n[[Klick]]\n\nEin Term mit x² ergibt abgeleitet etwas mit x. Probieren wir:\n\n| Versuch | Ableitung | passt? |\n| x² | 2x | nur halb so viel |\n| 4x² | 8x | doppelt so viel |\n| 2x² | 4x | ✓ |\n\n> **Stammfunktion**\n> F heißt Stammfunktion von f, wenn gilt:\n> ~ F′(x) = f(x)\n> Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.\n\n| f(x) | eine Stammfunktion F(x) | Probe |\n| 3x² | x³ | (x³)′ = 3x² ✓ |\n| 5 | 5x | (5x)′ = 5 ✓ |\n| x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |\n\n[[Klick]]\n\n**Achtung, typischer Fehler:** Die Ableitung ist **keine** Stammfunktion. Zu f(x) = 3x² ist 6x die Ableitung und x³ eine Stammfunktion."
    },
    {
     "typ": "aufgaben",
@@ -5592,22 +5553,22 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Unendlich viele Stammfunktionen",
-    "text": "Zurück zum Tank mit z(t) = 4t. Zu W′(t) = 4t passt W(t) = 2t² + 200, aber genauso 2t² oder 2t² + 350. Alle haben die Ableitung 4t. Probier es mit den Reglern aus.\n\n[[Animation stammschar]]\n\n**Was haben alle diese Graphen gemeinsam?**\n\n[[Klick]]\n\nSie sind nur nach oben oder unten verschoben. An jeder Stelle haben sie dieselbe Steigung, die Tangenten sind parallel.\n\n> **Alle Stammfunktionen**\n> Ist F eine Stammfunktion von f, dann ist auch F + C eine Stammfunktion, C ist eine beliebige Zahl:\n> ~ (F(x) + C)′ = F′(x) + 0 = f(x)\n> Die Graphen aller Stammfunktionen entstehen durch Verschieben in Richtung der y-Achse."
+    "text": "Zu f(x) = 2x passt F(x) = x². Aber auch x² + 3 oder x² − 4 haben die Ableitung 2x, denn eine Konstante fällt beim Ableiten weg. Probier es mit den Reglern aus.\n\n[[Animation stammfamilie]]\n\n**Was haben alle diese Graphen gemeinsam?**\n\n[[Klick]]\n\nSie sind nur nach oben oder unten verschoben. An jeder Stelle haben sie dieselbe Steigung, die Tangenten sind parallel.\n\n> **Alle Stammfunktionen**\n> Ist F eine Stammfunktion von f, dann ist auch F + C eine Stammfunktion, C ist eine beliebige Zahl:\n> ~ (F(x) + C)′ = F′(x) + 0 = f(x)\n> Die Graphen aller Stammfunktionen entstehen durch Verschieben in Richtung der y-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Schreibweise ∫ f(x) dx",
-    "text": "Für „alle Stammfunktionen von f“ gibt es eine kurze Schreibweise.\n\n> **Unbestimmtes Integral**\n> ~ ∫ f(x) dx = F(x) + C\n> Gelesen: „Integral von f von x dx“. C heißt **Integrationskonstante**.\n\nDas Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:\n\n| Integral | Ergebnis | Probe |\n| ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |\n| ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |\n| ∫ 7 dx | 7x + C | (7x + C)′ = 7 |\n\nBeim Tank heißt das: W(t) = ∫ z(t) dt = ∫ 4t dt = 2t² + C."
+    "text": "Für „alle Stammfunktionen von f“ gibt es eine kurze Schreibweise.\n\n> **Unbestimmtes Integral**\n> ~ ∫ f(x) dx = F(x) + C\n> Gelesen: „Integral von f von x dx“. C heißt **Integrationskonstante**.\n\nDas Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:\n\n| Integral | Ergebnis | Probe |\n| ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |\n| ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |\n| ∫ 7 dx | 7x + C | (7x + C)′ = 7 |\n\nBeim Auto heißt das: v(t) = ∫ a(t) dt und s(t) = ∫ v(t) dt."
    },
    {
     "typ": "text",
     "titel": "Die Potenzregel",
-    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nDie Regel gilt hier für n = 0, 1, 2, … (für n = 0 ist ∫ 1 dx = x + C). Negative und gebrochene Hochzahlen kommen im Lernpfad „Integrationsregeln“."
+    "text": "Bei x² hilft Probieren. Bei x⁷ wird es mühsam. Schau dir das Muster an:\n\n| f(x) | F(x) | Probe |\n| x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |\n| x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |\n| x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |\n\n**Was passiert mit der Hochzahl?**\n\n[[Klick]]\n\n> **Potenzregel fürs Integrieren**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Hochzahl um 1 erhöhen, dann durch die neue Hochzahl dividieren.\n\nBeispiel: ∫ x⁷ dx = [[x⁸ | 8]] + C. Probe: ([[x⁸ | 8]])′ = [[8x⁷ | 8]] = x⁷ ✓\n\nFür n = 0 gilt ∫ 1 dx = x + C. Die Regel gilt auch für negative und gebrochene Hochzahlen, das übst du weiter hinten. Nur für n = −1 geht sie nicht: Dann müsstest du durch n + 1 = 0 dividieren. Für [[1 | x]] = x⁻¹ gibt es eine eigene Regel im Lernpfad „Integrationsregeln“."
    },
    {
     "typ": "text",
     "titel": "Faktoren und Summen",
-    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:\n\n| Summand | integriert |\n| 6x² | 6 · [[x³ | 3]] = 2x³ |\n| 4x | 4 · [[x² | 2]] = 2x² |\n| −5 | −5x |\n\nZusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
+    "text": "Beim Ableiten bleiben konstante Faktoren stehen, und Summen leitest du gliedweise ab. Beim Integrieren ist es genauso, es ist ja die Umkehrung.\n\n> **Faktorregel und Summenregel**\n> ~ ∫ k · f(x) dx = k · ∫ f(x) dx\n> ~ ∫ (f(x) ± g(x)) dx = ∫ f(x) dx ± ∫ g(x) dx\n> Konstante Faktoren bleiben stehen, Summen werden gliedweise integriert.\n\n**Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:\n\n| Summand | integriert |\n| 6x² | 6 · [[x³ | 3]] = 2x³ |\n| 4x | 4 · [[x² | 2]] = 2x² |\n| −5 | −5x |\n\nZusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C\n\nProbe: (2x³ + 2x² − 5x + C)′ = 6x² + 4x − 5 ✓\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Integral(6x^2+4x-5) das Ergebnis 2x³ + 2x² − 5x + c₁. Am TI-Nspire nimmst du die Integral-Vorlage ∫(6x^2+4x-5,x), das Ergebnis kommt ohne + C. Rechne zuerst selbst und kontrolliere dann mit Technologie."
    },
    {
     "typ": "aufgaben",
@@ -5620,26 +5581,68 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Wie viel Wasser ist im Tank?",
-    "text": "Zurück zur Einstiegsfrage. Der Regen wird stärker, z(t) = 4t. Alle Stammfunktionen sind W(t) = 2t² + C.\n\nFamilie Huber weiß: Beim Start der Messung waren 200 L im Tank, also W(0) = 200. Damit kann man C berechnen:\n\n~ W(0) = 2 · 0² + C = 200\n~ C = 200\n\n[[Klick]]\n\n**Wie viel Wasser ist nach 10 Minuten im Tank?**\n\n[[Klick]]\n\nW(10) = 2 · 10² + 200 = 400. Nach 10 Minuten sind 400 L im Tank.\n\n> **Stammfunktion durch einen gegebenen Punkt**\n> Zuerst alle Stammfunktionen F(x) + C anschreiben.\n> Dann den bekannten Punkt einsetzen und C berechnen.\n\nEin Beispiel ohne Tank: Gesucht ist f mit f′(x) = x², deren Graph durch P(3 | 5) geht.\n\n~ f(x) = [[x³ | 3]] + C\n~ f(3) = 9 + C = 5\n~ C = −4\n\nAlso ist f(x) = [[x³ | 3]] − 4. Probe: f′(x) = x² ✓, f(3) = 9 − 4 = 5 ✓"
-   },
-   {
-    "typ": "text",
-    "titel": "Graph von f und Graph von F",
-    "text": "Nach dem Regen läuft die Gartenpumpe. Jetzt gilt z(t) = 20 − 4t: Zuerst fließt mehr zu, als abgepumpt wird (z > 0). Ab t = 5 wird mehr abgepumpt (z < 0). Am Anfang waren 300 L im Tank.\n\n[[Animation stammgraph]]\n\n**Wann ist am meisten Wasser im Tank?**\n\n[[Klick]]\n\nBei t = 5. Bis dahin steigt W, weil z > 0 ist. Danach fällt W, weil z < 0 ist. z wechselt bei t = 5 von + nach −, also hat W dort einen Hochpunkt.\n\n[[Klick]]\n\nProbier in der Animation auch die Funktionen x und x² − 4 aus. **Was macht F an der Stelle, an der f einen Tiefpunkt hat?**\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+    "titel": "Von der Beschleunigung zum Weg",
+    "text": "Jetzt siehst du, wozu das Integrieren gut ist. Ein Auto fährt aus dem Stand los. Sein Beschleunigungssensor misst a(t) = 6 − 0,6t (t in s, a in m/s², 0 ≤ t ≤ 10): Am Anfang beschleunigt es stark, dann immer schwächer.\n\n**Wie schnell ist das Auto nach 10 Sekunden, und welchen Weg hat es dann zurückgelegt?**\n\n[[Klick]]\n\n**Geschwindigkeit:** v ist eine Stammfunktion von a.\n\n~ v(t) = 6t − 0,3t² + C₁\n\nDas Auto fährt aus dem Stand los, also v(0) = 0. Eingesetzt: 0 + C₁ = 0, also C₁ = 0.\n\nv(10) = 60 − 30 = 30 m/s, das sind 30 · 3,6 = 108 km/h.\n\n[[Grafik 1]]\n\n[[Klick]]\n\n**Weg:** s ist eine Stammfunktion von v.\n\n~ s(t) = 3t² − 0,1t³ + C₂\n\nAm Start ist s(0) = 0, also C₂ = 0. Nach 10 s: s(10) = 300 − 100 = 200 m.\n\nProbe durch Ableiten: s′(t) = 6t − 0,3t² = v(t) ✓ und v′(t) = 6 − 0,6t = a(t) ✓\n\n> **Anfangsbedingungen**\n> Bei jedem Integrieren entsteht eine Konstante C.\n> Bekannte Werte wie v(0) = 0 oder s(0) = 0 legen sie fest: einsetzen und C berechnen.\n\nDasselbe geht ohne Kontext: Der Graph von f mit f′(x) = x² soll durch P(3 | 5) gehen. Aus f(x) = [[x³ | 3]] + C und f(3) = 9 + C = 5 folgt C = −4, also f(x) = [[x³ | 3]] − 4.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 35,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "v(t) = 6t − 0,3t²",
+        "f": "6*x-0.3*x^2",
+        "von": 0,
+        "bis": 10
+       }
+      ],
+      "marken": [
+       {
+        "x": 10,
+        "y": 30,
+        "t": "(10 | 30)",
+        "pos": "u"
+       }
+      ],
+      "unter": "Geschwindigkeit des Autos: Sie nimmt immer langsamer zu. Nach 10 s sind es 30 m/s, das sind 108 km/h."
+     }
+    ]
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3",
     "aufgaben": [
-     "m7-sf-punkt",
+     "m7-sf-anfahren",
+     "m7-sf-punkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche und Wurzeln",
+    "text": "Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:\n\n| Term | als Potenz |\n| [[1 | x²]] | x⁻² |\n| √x | x[[^½]] |\n| ³√x | x[[^1/3]] |\n| [[1 | √x]] | x[[^−½]] |\n\n**Wie integrierst du [[1 | x²]]?**\n\n[[Klick]]\n\nHochzahl um 1 erhöhen: −2 + 1 = −1. Dann durch −1 dividieren:\n\n~ ∫ x⁻² dx = [[x⁻¹ | −1]] + C\n~ = −[[1 | x]] + C\n\n**Und wie integrierst du √x?**\n\n[[Klick]]\n\nHochzahl um 1 erhöhen: ½ + 1 = [[3 | 2]]. Durch [[3 | 2]] dividieren heißt mal [[2 | 3]]:\n\n~ ∫ x[[^½]] dx = [[2 | 3]] · x[[^3/2]] + C\n~ = [[2 | 3]] · √(x³) + C\n\nProbe: ([[2 | 3]] · x[[^3/2]])′ = [[2 | 3]] · [[3 | 2]] · x[[^½]] = √x ✓\n\n> **Brüche und Wurzeln integrieren**\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]].\n> Dann die Potenzregel verwenden und zum Schluss wieder als Bruch oder Wurzel schreiben."
+   },
+   {
+    "typ": "text",
+    "titel": "Graph von f und Graph von F",
+    "text": "Weil F′ = f gilt, kannst du am Graphen von f ablesen, wie der Graph einer Stammfunktion F verläuft. In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.\n\n[[Animation stammgraph2]]\n\n**Wo hat F einen Hochpunkt?**\n\n[[Klick]]\n\nBei x = −2. Bis dahin ist f > 0, also steigt F. Danach ist f < 0, also fällt F. f wechselt bei x = −2 von + nach −, also hat F dort einen Hochpunkt. Bei x = 2 wechselt f von − nach +, dort hat F einen Tiefpunkt.\n\n[[Klick]]\n\n**Was macht F an der Stelle x = 0, an der f einen Tiefpunkt hat?** Probier in der Animation auch f(x) = x aus.\n\n> **Graph von f und Graph einer Stammfunktion F (weil F′ = f)**\n> | Graph von f | Graph von F |\n> | f(x) > 0 | streng monoton steigend |\n> | f(x) < 0 | streng monoton fallend |\n> | Nullstelle mit Vorzeichen­wechsel + → − | Hochpunkt |\n> | Nullstelle mit Vorzeichen­wechsel − → + | Tiefpunkt |\n> | Hoch- oder Tiefpunkt | Wendepunkt |\n> | Polynom vom Grad n | Polynom vom Grad n + 1 |\n\nDas kennst du vom [[Lernpfad: Graphisch ableiten]]: f spielt hier die Rolle von F′."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 4",
+    "aufgaben": [
+     "m7-ir-potenz",
      "m7-sf-graph"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| durch einen Punkt | F(x) + C anschreiben, Punkt einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Funktionswerte von f mit Funktionswerten von F verwechselt."
+    "text": "| Was? | Formel oder Regel |\n| Stammfunktion | F′(x) = f(x), Probe durch Ableiten |\n| alle Stammfunktionen | F(x) + C, Graphen in y-Richtung verschoben |\n| unbestimmtes Integral | ∫ f(x) dx = F(x) + C |\n| Potenzregel | ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C für n ≠ −1 |\n| Faktor und Summe | Faktoren bleiben stehen, Summen gliedweise |\n| Brüche, Wurzeln | zuerst als Potenz schreiben |\n| Bewegungen | v(t) = ∫ a(t) dt, s(t) = ∫ v(t) dt |\n| Anfangsbedingung | bekannten Wert einsetzen, C berechnen |\n| f > 0 bzw. f < 0 | F steigt bzw. F fällt |\n| Vorzeichenwechsel von f | Extremstelle von F |\n| Extremstelle von f | Wendestelle von F |\n\n**Technologie:** GeoGebra Integral(f), TI-Nspire ∫(f(x),x). Beide geben eine Stammfunktion an, GeoGebra-CAS mit c₁.\n\n**Typische Fehler:** abgeleitet statt integriert, nicht durch die neue Hochzahl dividiert, Konstante vergessen (∫ 5 dx = 5x, nicht 5), + C beim unbestimmten Integral vergessen, Anfangsbedingung nicht verwendet."
    },
    {
     "typ": "aufgaben",
@@ -5648,7 +5651,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-sf-st-2aus5",
      "m7-sf-st-luecke",
      "m7-sf-st-zuord",
-     "m7-sf-st-speicher"
+     "m7-sf-st-sbahn"
     ]
    }
   ]
@@ -5656,20 +5659,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m7-integrationsregeln",
   "m": 7,
-  "v": 1,
-  "neu": "Fassung 1: Potenzregel für negative und gebrochene Hochzahlen (Baum), Sonderfall 1/x mit Tangenten-Werkzeug, eˣ, sin und cos (Animation), Regel für f(k · x) am Atmen, Umformen vor dem Integrieren, Selbsttest mit abkühlendem Kaffee.",
+  "v": 2,
+  "neu": "Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.",
   "titel": "Integrationsregeln",
   "beschr": "Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Polynome kannst du schon integrieren. Viele Änderungsraten sind aber keine Polynome:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Der Reihe nach kommen Wurzeln und Brüche, der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
+    "text": "Mit der Potenzregel kannst du Polynome, Brüche wie [[1 | x²]] und Wurzeln integrieren. In Anwendungen kommen aber auch andere Funktionen vor:\n\n[[Bild regelkontexte]]\n\n| Situation | Änderungsrate |\n| Ein junger Baum wächst immer langsamer. | w(t) = [[30 | √t]] cm pro Jahr |\n| Beim Atmen wechselt der Luftstrom die Richtung. | z(t) = 0,5 · sin(2t) Liter pro Sekunde |\n| Kaffee kühlt ab, zuerst schnell, dann langsam. | T′(t) = −3 · e[[^−0,05t]] °C pro Minute |\n\nGesucht ist jeweils die Größe selbst: die Höhe des Baums, die Luft in der Lunge, die Temperatur.\n\n**Wie findest du zu solchen Funktionen eine Stammfunktion?**\n\n[[Klick]]\n\nMit derselben Idee wie bisher: Jede Ableitungsregel ist, rückwärts gelesen, eine Integrationsregel. Mit der Probe durch Ableiten kontrollierst du jedes Ergebnis selbst. Zuerst wendest du die Potenzregel beim Baum an, dann kommen der Sonderfall [[1 | x]], eˣ, sin und cos, die Regel für f(k · x) und das Umformen vor dem Integrieren."
    },
    {
     "typ": "text",
-    "titel": "Wurzeln und Brüche",
-    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nSchreib die Wurzel als Potenz: √t = t[[^½]], also [[1 | √t]] = t[[^−½]]. Jetzt hilft die Potenzregel: Hochzahl um 1 erhöhen, −½ + 1 = ½. Durch die neue Hochzahl ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Potenzregel für alle Hochzahlen außer −1**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Zuerst als Potenz schreiben: [[1 | xⁿ]] = x⁻ⁿ, √x = x[[^½]], ⁿ√x = x[[^1/n]]. In der Formelsammlung heißt die Hochzahl q.\n\n| Integral | als Potenz | Stammfunktion |\n| ∫ [[1 | x²]] dx | ∫ x⁻² dx | [[x⁻¹ | −1]] = −[[1 | x]] |\n| ∫ √x dx | ∫ x[[^½]] dx | [[2 | 3]] · x[[^3/2]] = [[2 | 3]] · √(x³) |\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
+    "titel": "Wiederholung: Wurzeln beim Baum",
+    "text": "Ein junger Baum ist 1 Jahr nach dem Pflanzen 80 cm hoch. Danach wächst er mit der Rate w(t) = [[30 | √t]] cm pro Jahr (t in Jahren, t ≥ 1). Für seine Höhe h brauchst du eine Stammfunktion von w.\n\n[[Grafik 1]]\n\n**Wie integrierst du [[30 | √t]]?**\n\n[[Klick]]\n\nWie im Lernpfad „Stammfunktion und unbestimmtes Integral“: zuerst als Potenz schreiben, [[1 | √t]] = t[[^−½]]. Dann die Potenzregel: −½ + 1 = ½, durch ½ dividieren heißt mal 2:\n\n~ ∫ 30 · t[[^−½]] dt = 30 · 2 · t[[^½]] + C\n~ = 60 · √t + C\n\nProbe: (60 · t[[^½]])′ = 60 · ½ · t[[^−½]] = [[30 | √t]] ✓. Wie hoch der Baum nach 16 Jahren ist, rechnest du gleich in der Übung aus.\n\n> **Zur Erinnerung: Potenzregel**\n> ~ ∫ xⁿ dx = [[xⁿ⁺¹ | n + 1]] + C   (n ≠ −1)\n> Brüche und Wurzeln zuerst als Potenz schreiben. In der Formelsammlung heißt die Hochzahl q.\n\nFür n = −1 müsstest du durch 0 dividieren. Diesen Sonderfall schaust du dir nach der Übung an.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -5710,7 +5713,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1",
     "aufgaben": [
-     "m7-ir-potenz",
      "m7-ir-baum",
      "m7-ir-param"
     ]
@@ -5778,7 +5780,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Regel für f(k · x)",
-    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
+    "text": "Beim ruhigen Atmen strömt Luft mit der Rate z(t) = 0,5 · sin(2t) in die Lunge (t in Sekunden, z in Liter pro Sekunde). Ist z > 0, atmest du ein, ist z < 0, atmest du aus.\n\n[[Grafik 1]]\n\n**Welche Funktion V beschreibt die Luft in der Lunge?** Gesucht ist eine Stammfunktion von 0,5 · sin(2t).\n\n[[Klick]]\n\nErster Versuch: −0,5 · cos(2t). Probe mit der Regel für f(k · x) aus der Differentialrechnung:\n[−0,5 · cos(2t)]′ = −0,5 · (−sin(2t)) · 2 = sin(2t)\nDas ist doppelt so viel wie z(t). Beim Ableiten kommt k = 2 als Faktor dazu, also dividierst du beim Integrieren durch 2:\n\n~ V(t) = −0,25 · cos(2t) + C\n\nProbe: [−0,25 · cos(2t)]′ = −0,25 · (−sin(2t)) · 2 = 0,5 · sin(2t) ✓\n\n> **Regel für f(k · x)**\n> ~ ∫ f(k · x) dx = [[1 | k]] · F(k · x) + C\n> Beim Ableiten kommt k als Faktor dazu, beim Integrieren dividierst du durch k.\n> Beispiele:\n> ~ ∫ e[[^2x]] dx = [[1 | 2]] · e[[^2x]] + C\n> ~ ∫ cos(3x) dx = [[1 | 3]] · sin(3x) + C\n\n[[Grafik 2]]\n\nAm Ende des Ausatmens sind etwa 2,5 L Luft in der Lunge: V(0) = −0,25 + C = 2,5, also C = 2,75. Die Luftmenge schwankt zwischen 2,5 L und 3 L, bei jedem Atemzug atmest du 0,5 L ein. Ein Atemzug dauert π ≈ 3,1 Sekunden, das sind etwa 19 Atemzüge pro Minute.",
     "graphs": [
      {
       "x": "t in s",
@@ -10866,6 +10868,98 @@ Object.assign(STF,{
 ANIM.stammregeln={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken). x im Bogenmaß.',
  liste:[['sin(x)','sin'],['cos(x)','cos'],['eˣ','exp'],['√x','wurzel']],start:'sin',init:ANIM.stammgraph.init};
 
+/* ---------- patch105: M7 Bestimmtes Integral (Johannes 25.12., 20:58) ----------
+   flaechenfkt: oben f mit grüner Fläche von 0 bis x₀, unten entsteht die Flächenfunktion A als Spur; die Tangente in Q hat die Steigung f(x₀).
+   paramflaeche: f(x) = a − x², Regler a, grüne Fläche zwischen den Nullstellen ±√a, Ziel 36. */
+const FLF={
+ rechteck:{f:x=>2,A:x=>2*x,fterm:'f(x) = 2',Aterm:'A(x) = 2 · x',form:'Rechteck',fy:[0,4,1],Ay:[0,8,2]},
+ dreieck:{f:x=>x,A:x=>x*x/2,fterm:'f(x) = x',Aterm:'A(x) = x² : 2',form:'Dreieck',fy:[0,4,1],Ay:[0,6,1]},
+ parabel:{f:x=>x*x,A:x=>x*x*x/3,fterm:'f(x) = x²',Aterm:'A(x) = x³ : 3',form:'krummer Rand',fy:[0,10,2],Ay:[0,10,2]}
+};
+const abFlaeche=(F,X,Y,a,b,id,col,op)=>{if(b-a<1e-9)return'';let p=`M${f1(X(a))} ${f1(Y(0))}`;const N=120;for(let j=0;j<=N;j++){const x=a+(b-a)*j/N;p+=` L${f1(X(x))} ${f1(Math.max(-2000,Math.min(4000,Y(F(x)))))}`}
+  return`<path d="${p} L${f1(X(b))} ${f1(Y(0))} Z" fill="${col}" fill-opacity="${op??0.3}" stroke="none" clip-path="url(#${id})"/>`};
+ANIM.flaechenfkt={unter:'Oben der Graph von f, grün die Fläche von 0 bis x₀. Unten entsteht der Graph der Flächenfunktion A: Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P.',init(box){
+  box.classList.add('par');const id='ff'+(++AB_N);let F=FLF.rechteck,x0=1.5,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'rechte Grenze',0,3,0.1,x0,v=>'x₀ = '+abZ(v,1),v=>{x0=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Abspielen',()=>{if(spiel){halt();return}if(x0>=3-1e-9)S.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=t=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(t-last)/1000);last=t;const v=Math.min(3,x0+3/8*dt);S.set(v);if(v>=3){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.1';S.set(Math.round(x0*10)/10)}
+  const d3=animCtl(box);abPresets(d3,[['2','rechteck'],['x','dreieck'],['x²','parabel']],'rechteck',k=>{halt();F=FLF[k];S.set(k==='parabel'?2:1.5)});
+  function mal(){const W=560,L=58,R=24,T1=36,B1=262,T2=334,B2=524,H=562,m=F.f(x0),y=F.A(x0);
+    const o1=abFeld({W,L,R,T:T1,B:B1,xa:0,xb:3.2,ya:F.fy[0],yb:F.fy[1],xs:1,ys:F.fy[2],id:id+'o',ey:'f(x)',ex:'x'}),
+      o2=abFeld({W,L,R,T:T2,B:B2,xa:0,xb:3.2,ya:F.Ay[0],yb:F.Ay[1],xs:1,ys:F.Ay[2],id:id+'u',ey:'A(x)',ex:'x'});
+    let s=o1.s+o2.s;const X=o1.X,Y1=o1.Y,Y2=o2.Y;
+    s+=abT(W-R,T1-12,'Graph von f',{a:'end',c:'#1f4e9e',s:15})+abT(W-R,T2-12,'Graph der Flächenfunktion A',{a:'end',c:'#7d3c98',s:15});
+    s+=abFlaeche(F.f,X,Y1,0,x0,id+'o','#2ecc71',0.38);
+    s+=abKurve(F.f,X,Y1,0,3.2,id+'o','#1f4e9e',3);
+    if(x0>0.25)s+=abT((X(0)+X(x0))/2,Math.min(B1-10,(Y1(0)+Y1(F.f(x0/2)))/2+6),'A = '+abZ(y),{c:'#1e6b3a',s:15});
+    if(x0>1e-9)s+=abKurve(F.A,X,Y2,0,x0,id+'u','#7d3c98',3.4);
+    s+=abGerade({x:[0,3.2]},x0,y,m,X,Y2,id+'u','#d35400',2.6,'8 5');
+    if(x0+1<=3.2+1e-9){const A=[X(x0),Y2(y)],Bq=[X(x0+1),Y2(y)],C=[X(x0+1),Y2(y+m)];s+=`<g clip-path="url(#${id}u)"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${C.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
+      s+=abT((A[0]+Bq[0])/2,A[1]+18,'Δx = 1',{c:'#1e8449',s:13});if(m>1e-9)s+=abT(Bq[0]+6,Math.max(T2+14,Math.min(B2-6,(Bq[1]+C[1])/2+5)),'ΔA = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+    const py=Math.max(T1,Math.min(B1,Y1(m))),qy=Math.max(T2,Math.min(B2,Y2(y)));
+    s+=`<line x1="${f1(X(x0))}" y1="${f1(Y1(0))}" x2="${f1(X(x0))}" y2="${f1(py)}" stroke="#1e8449" stroke-width="5" stroke-linecap="round" opacity=".85"/>`;
+    s+=`<line x1="${f1(X(x0))}" y1="${f1(py)}" x2="${f1(X(x0))}" y2="${f1(qy)}" stroke="#777" stroke-width="1.6" stroke-dasharray="4 4"/>`;
+    const re=x0>1.6;
+    s+=abPkt(X(x0),py,'#1f4e9e');s+=abT(X(x0)+(re?-12:12),py-10,'P('+abZ(x0,1)+' | '+abZ(m)+')',{a:re?'end':'start',c:'#1f4e9e',s:14});
+    s+=abPkt(X(x0),qy,'#d35400');s+=abT(X(x0)-10,qy-12,'Q',{a:'end',c:'#d35400',s:15});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Oben der Graph von ${esc(F.fterm)}, grün die Fläche von 0 bis ${abZ(x0,1)}, sie beträgt ${abZ(y)}. Unten der Graph der Flächenfunktion ${esc(F.Aterm)} mit der Tangente im Punkt Q, Steigung ${abZ(m)}.">${s}</svg>`;
+    pf.textContent='A('+abZ(x0,1)+')'+abGl(y)+abZ(y)+'   (grüne Fläche von 0 bis '+abZ(x0,1)+', '+F.form+')';
+    ps.textContent='Steigung der Tangente in Q: A′('+abZ(x0,1)+') = '+abZ(m)+'   Höhe von P: f('+abZ(x0,1)+') = '+abZ(m);
+    pd.className='par-d ok';pd.textContent='A′(x₀) = f(x₀): Die Fläche wächst umso schneller, je höher der Graph von f ist.'+(F===FLF.parabel?' Hier gilt A(x) = x³ : 3.':'')}
+  mal()}};
+ANIM.paramflaeche={unter:'Graph von f(x) = a − x², grün die Fläche zwischen Graph und x-Achse. Verändere a: Die Nullstellen ±√a wandern mit, die Fläche wächst.',init(box){
+  box.classList.add('par');const id='pa'+(++AB_N);let a=4;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Parameter a',1,12,0.5,a,v=>'a = '+abZ(v,1),v=>{a=v;mal()});
+  function mal(){const W=560,L=50,R=24,T=34,B=318,H=360,f=x=>a-x*x,r=Math.sqrt(a),A=4/3*a*r;
+    const o=abFeld({W,L,R,T,B,xa:-4,xb:4,ya:-2,yb:13,xs:1,ys:2,id,ey:'f(x)',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    s+=abFlaeche(f,X,Y,-r,r,id,'#2ecc71',0.38);
+    s+=abKurve(f,X,Y,-4,4,id,'#1f4e9e',3);
+    s+=abPkt(X(-r),Y(0),'#d35400',5.5)+abPkt(X(r),Y(0),'#d35400',5.5);
+    s+=abT(X(r)+8,Y(0)+20,'√a ≈ '+abZ(r),{a:'start',c:'#d35400',s:13})+abT(X(-r)-8,Y(0)+20,'−√a',{a:'end',c:'#d35400',s:13});
+    s+=abT(X(0),Math.min(Y(0)-12,(Y(0)+Y(a))/2+6),'A ≈ '+abZ(A),{c:'#1e6b3a',s:16});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graph von f(x) = ${abZ(a,1)} − x², Nullstellen bei ±${abZ(r)}, grüne Fläche ${abZ(A)}.">${s}</svg>`;
+    pf.textContent='f(x) = '+abZ(a,1)+' − x²   Nullstellen: x = ±√'+abZ(a,1)+(abGl(r)===' = '?' = ±':' ≈ ±')+abZ(r);
+    ps.textContent='Fläche zwischen Graph und x-Achse'+abGl(A)+abZ(A);
+    const ok=Math.abs(A-36)<1e-6;pd.className='par-d '+(ok?'ok':'eins');pd.textContent=ok?'Genau 36: Das passiert bei a = 9.':A<36?'Die Fläche ist kleiner als 36: a muss größer werden.':'Die Fläche ist größer als 36: a muss kleiner werden.'}
+  mal()}};
+
+/* patch105: Lernpfad „Stammfunktion“ Fassung 2 ohne Regentank (Johannes 25.12., 21:57)
+   stammfamilie: F(x) = x² + C, Regler C und x₀, alle Graphen verschoben, parallele Tangenten. stammgraph2: wie stammgraph mit x² − 4 und x. */
+ANIM.stammfamilie={unter:'Alle Funktionen F(x) = x² + C haben die Ableitung 2x. Ihre Graphen sind nur nach oben oder unten verschoben, an jeder Stelle x₀ sind die Tangenten parallel.',init(box){
+  box.classList.add('par');const id='sf'+(++AB_N);let C=0,x0=1;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Konstante C',-4,4,0.5,C,v=>'C = '+abZ(v,1),v=>{C=v;mal()});
+  animSlider(d,'Stelle',-2.5,2.5,0.5,x0,v=>'x₀ = '+abZ(v,1),v=>{x0=v;mal()});
+  function mal(){const W=560,L=50,R=64,T=34,B=318,H=360,F=(c=>x=>x*x+c),m=2*x0;
+    const o=abFeld({W,L,R,T,B,xa:-3,xb:3,ya:-5,yb:11,xs:1,ys:2,id,ey:'F(x)',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    const seg=(c,col,w)=>{const y=F(c)(x0),a=x0-1.1,b=x0+1.1;return`<line x1="${f1(X(a))}" y1="${f1(Y(y+m*(a-x0)))}" x2="${f1(X(b))}" y2="${f1(Y(y+m*(b-x0)))}" stroke="${col}" stroke-width="${w}" clip-path="url(#${id})"/>`};
+    [-4,-2,0,2,4].forEach(c=>{if(Math.abs(c-C)<1e-9)return;s+=abKurve(F(c),X,Y,-3,3,id,'#8aa6d6',1.8,'6 5');s+=seg(c,'#b58fc9',2);
+      const ye=F(c)(3);if(ye<=11)s+=abT(W-R+6,Y(ye)+5,'C = '+abZ(c),{a:'start',c:'#7f8fa6',s:12});s+=abPkt(X(x0),Y(F(c)(x0)),'#b58fc9',4.5)});
+    s+=abKurve(F(C),X,Y,-3,3,id,'#1f4e9e',3.4);s+=seg(C,'#7d3c98',3);
+    const y0=F(C)(x0);
+    if(x0+1<=3+1e-9){const A=[X(x0),Y(y0)],Bq=[X(x0+1),Y(y0)],Cq=[X(x0+1),Y(y0+m)];s+=`<g clip-path="url(#${id})"><polyline points="${A.map(f1)} ${Bq.map(f1)} ${Cq.map(f1)}" fill="none" stroke="#1e8449" stroke-width="3" stroke-dasharray="7 4"/></g>`;
+      s+=abT((A[0]+Bq[0])/2,m>=0?A[1]+18:A[1]-9,'Δx = 1',{c:'#1e8449',s:13});if(Math.abs(m)>1e-9)s+=abT(Bq[0]+6,Math.max(T+14,Math.min(B-6,(Bq[1]+Cq[1])/2+5)),'ΔF = '+abZ(m),{a:'start',c:'#1e8449',s:13})}
+    const ye=F(C)(3);s+=abT(W-R+6,(ye<=11?Y(ye):T+12)+5,'C = '+abZ(C),{a:'start',c:'#1f4e9e',s:13});
+    s+=abPkt(X(x0),Y(y0),'#d35400');
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Graphen von F(x) = x² + C für C = −4, −2, 0, 2 und 4, hervorgehoben C = ${abZ(C)}. An der Stelle x₀ = ${abZ(x0,1)} haben alle Graphen parallele Tangenten mit der Steigung ${abZ(m)}.">${s}</svg>`;
+    pf.textContent='F(x) = x²'+(C?(C>0?' + ':' − ')+abZ(Math.abs(C),1):'')+', abgeleitet F′(x) = 2x';
+    ps.textContent='Steigung bei x₀ = '+abZ(x0,1)+': F′('+abZ(x0,1)+') = 2 · '+abZ(x0,1)+' = '+abZ(m)+', bei jedem C gleich.';
+    pd.className='par-d ok';pd.textContent='Die Konstante C verschiebt den Graphen nach oben oder unten. Beim Ableiten fällt sie weg.'}
+  mal()}};
+ANIM.stammgraph2={unter:'Oben der Graph von f mit dem Punkt P, unten entsteht der Graph einer Stammfunktion F. Die Tangente in Q hat die Steigung f(x₀), das ist die Höhe von P (grüner Balken).',
+ liste:[['x² − 4','quad'],['x','lin']],start:'quad',init:ANIM.stammgraph.init};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -11191,6 +11285,38 @@ const BILDER={
    s+=`<rect x="520" y="96" width="14" height="160" rx="7" fill="#fff" stroke="#566573" stroke-width="2.5"/><circle cx="527" cy="268" r="14" fill="#e74c3c" stroke="#566573" stroke-width="2.5"/><rect x="523" y="150" width="6" height="110" fill="#e74c3c"/>`;
    s+=`<line x1="380" y1="300" x2="556" y2="300" stroke="#7d6608" stroke-width="3"/>`;
       return s}},
+ scheune:{alt:'Eine rote Holzscheune mit Satteldach. Vorne ist ein Tor in Form eines Parabelbogens, unten 4 m breit und in der Mitte 4 m hoch. Ein blau gestricheltes Quadrat mit 4 m mal 4 m umschließt das Tor genau. In der Toröffnung steht: Fläche = ?',
+  unter:'Das Scheunentor ist ein Parabelbogen, 4 m breit und 4 m hoch. Es passt genau in ein Quadrat mit 16 m².',
+  svg(){let s='';
+   /* Wiese und Himmel */
+   s+=`<rect x="0" y="0" width="560" height="340" fill="#eef6fc"/><rect x="0" y="318" width="560" height="22" fill="#7dbb5a"/>`;
+   /* Scheunenwand mit Giebel und Brettern */
+   s+=`<polygon points="96,320 96,150 280,52 464,150 464,320" fill="#b03a2e" stroke="#6e2318" stroke-width="3"/>`;
+   for(let x=120;x<460;x+=24)s+=`<line x1="${x}" y1="${x<280?Math.max(52,150-(x-96)*98/184):Math.max(52,150-(464-x)*98/184)}" x2="${x}" y2="320" stroke="#8e2c22" stroke-width="2"/>`;
+   s+=`<polyline points="78,160 280,44 482,160" fill="none" stroke="#4d2a14" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/>`;
+   s+=`<rect x="262" y="84" width="36" height="30" fill="#f5e6c8" stroke="#6e2318" stroke-width="2.5"/>`;
+   /* Tor: Parabelbogen, quadratische Bézierkurve mit Kontrollpunkt auf doppelter Höhe = exakte Parabel */
+   s+=`<path d="M200 320 Q280 0 360 320 Z" fill="#3d2b1f" stroke="#f0d9a8" stroke-width="5" stroke-linejoin="round"/>`;
+   s+=`<path d="M232 320 Q240 300 252 298 Q264 296 270 320 Z M292 320 Q298 302 312 300 Q326 300 330 320 Z" fill="#d4ac0d" opacity=".55"/>`;
+   s+=svgT(280,258,'Fläche = ?',{s:17,b:1,a:'middle',c:'#ffffff'});
+   /* Quadrat 4 m × 4 m */
+   s+=`<rect x="200" y="160" width="160" height="160" fill="none" stroke="#1f4e9e" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+   s+=`<line x1="200" y1="332" x2="360" y2="332" stroke="#1f4e9e" stroke-width="2"/><line x1="200" y1="326" x2="200" y2="338" stroke="#1f4e9e" stroke-width="2"/><line x1="360" y1="326" x2="360" y2="338" stroke="#1f4e9e" stroke-width="2"/>`;
+   s+=`<rect x="262" y="323" width="36" height="16" fill="#7dbb5a"/>`+svgT(280,336,'4 m',{s:15,b:1,a:'middle',c:'#1f4e9e'});
+   s+=`<line x1="376" y1="160" x2="376" y2="320" stroke="#1f4e9e" stroke-width="2"/><line x1="370" y1="160" x2="382" y2="160" stroke="#1f4e9e" stroke-width="2"/><line x1="370" y1="320" x2="382" y2="320" stroke="#1f4e9e" stroke-width="2"/>`;
+   s+=`<rect x="384" y="230" width="40" height="20" rx="4" fill="#fff" opacity=".9"/>`+svgT(386,246,'4 m',{s:15,b:1,a:'start',c:'#1f4e9e'});
+   return s}},
+ umkehrung:{h:250,alt:'Drei Kästchen nebeneinander: Weg s(t) = t², Geschwindigkeit v(t) = 2t, Beschleunigung a(t) = 2. Oben führen blaue Pfeile von links nach rechts, beschriftet mit ableiten. Unten führen grüne Pfeile von rechts nach links zurück, beschriftet mit integrieren.',
+  unter:'Auto an der Ampel: Ableiten führt vom Weg zur Geschwindigkeit und zur Beschleunigung. Der Rückweg heißt integrieren.',
+  svg(){let s='';
+   const box=(x,t1,t2)=>`<rect x="${x-82}" y="96" width="164" height="72" rx="14" fill="#f8f9fb" stroke="#1c2833" stroke-width="2.5"/>`+svgT(x,126,t1,{s:20,b:1,a:'middle',c:'#1c2833'})+svgT(x,152,t2,{s:14,a:'middle',c:'#566573'});
+   s+=box(92,'s(t) = t²','Weg in m')+box(280,'v(t) = 2t','Geschwindigkeit in m/s')+box(468,'a(t) = 2','Beschleunigung in m/s²');
+   const pf=(x1,x2,y,c,oben,t)=>{const k=oben?-1:1,ym=y+k*44,d=x2>x1?1:-1;
+     return`<path d="M${x1} ${y} Q${(x1+x2)/2} ${ym} ${x2-d*6} ${y+k*4}" fill="none" stroke="${c}" stroke-width="3.5"/>`+
+       `<polygon points="${x2},${y} ${x2-d*15},${y+k*1} ${x2-d*7},${y+k*13}" fill="${c}"/>`+svgT((x1+x2)/2,ym+(oben?-6:20),t,{s:16,b:1,a:'middle',c})};
+   s+=pf(132,236,92,'#1f4e9e',1,'ableiten')+pf(320,424,92,'#1f4e9e',1,'ableiten');
+   s+=pf(236,132,172,'#1e8449',0,'integrieren')+pf(424,320,172,'#1e8449',0,'integrieren');
+   return s}},
  rosinenkuchen:{alt:'Rosinenkuchenmodell von Thomson: eine große Kugel aus gleichmäßig verteilter positiver Ladung und Masse, darin stecken einzelne negativ geladene Elektronen wie Rosinen in einem Kuchen. Insgesamt ist das Atom elektrisch neutral.',
   unter:'So stellte man sich das Atom um 1900 vor. Ladung und Masse sind gleichmäßig verteilt, nirgends gibt es etwas Kleines, Dichtes.',
   svg(){let s=`<defs><radialGradient id="rkG" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fff3e0"/><stop offset=".7" stop-color="#ffd59e"/><stop offset="1" stop-color="#f6b968"/></radialGradient></defs>`;
@@ -11344,7 +11470,7 @@ const BILDER={
    o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
-  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
+  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${b.h||340}" width="560" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -11423,7 +11549,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -11713,8 +11839,8 @@ function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(t.trim())}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;
   const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
-  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){
