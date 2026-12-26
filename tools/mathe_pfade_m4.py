@@ -1053,6 +1053,126 @@ PFADE.append({'id': 'v-m4-formen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Seilbahn m
               'schritte': _s})
 
 
+# ---------------------------------------------------------------------------
+# 9  Lagebeziehungen und Gleichungssysteme (AG 2.5, AG 3.4): Schnittpunkt zweier Geraden in Gleichungsform, die drei
+#    Lösungsfälle geometrisch, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden.
+#    Roter Faden: Stadtplan (1 Kästchen = 100 m), Bahnlinie b: x − y = 1, Radweg r: 2x + y = 11, Bahnübergang S = (4 | 3),
+#    Radweg q: 2x + y = 5 (parallel), alter Plan 4x + 2y = 22 (ident), Radweg p: a · x + 3y = c (a = 6, c = 33 ident),
+#    Radfahrerin X = (1 | 9) + t · (1; −2), t in Minuten, erreicht S nach 3 Minuten.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**
+
+[[Klick]]
+
+[[Bild stadtplan]]
+
+Der Bahnübergang S liegt auf beiden Geraden. Seine Koordinaten erfüllen also beide Gleichungen zugleich. Zusammen bilden die beiden Gleichungen ein **lineares Gleichungssystem** mit den Variablen x und y:
+
+~ I: x − y = 1
+~ II: 2x + y = 11
+
+Aus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.
+
+In diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch.""")
+
+T('Das Gleichungssystem lösen', """Ablesen ist oft ungenau. **Wie berechnet man S?**
+
+[[Klick]]
+
+Addiert man die beiden Gleichungen, fällt y weg:
+
+~ I + II: 3x = 12 | : 3
+~ x = 4
+
+Dann setzt man x = 4 in I ein:
+
+~ 4 − y = 1 | − 4
+~ −y = −3 | · (−1)
+~ y = 3
+
+Die Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).
+
+Man kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.
+
+> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y).""")
+
+A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-pruef', 'm4-lb-einsetzen'])
+
+T('Keine oder unendlich viele Lösungen', """Neben r verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**
+
+[[Klick]]
+
+[[Bild radwege]]
+
+Subtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:
+
+~ I: 2x + y = 11
+~ II: 2x + y = 5
+~ I − II: 0 = 6
+
+0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.
+
+In einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.
+
+> **Lösungsfälle**
+> | Lage | Lösungen | beim Rechnen |
+> | schneidend | genau eine | x = …, y = … |
+> | parallel | keine | falsche Aussage wie 0 = 6 |
+> | ident | unendlich viele | wahre Aussage 0 = 0 |""")
+
+T('Lösungsfälle mit Parameter', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zu r oder sogar ident mit r?**
+
+[[Klick]]
+
+Man vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.
+
+| a und c | Lage von p zu r | Lösungen |
+| a ≠ 6 | schneidend | genau eine |
+| a = 6, c ≠ 33 | parallel | keine |
+| a = 6, c = 33 | ident | unendlich viele |
+
+Mit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.
+
+> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).
+
+[[Animation lgsparam]]""")
+
+T('Parameterform trifft Gleichung', """Eine Radfahrerin fährt auf dem Radweg r: X = (1 | 9) + t · [[vek 1; −2]], t in Minuten. **Nach wie vielen Minuten erreicht sie den Bahnübergang?**
+
+[[Klick]]
+
+Ein Punkt der Parameterform hat die Koordinaten x = 1 + t und y = 9 − 2t. Diese setzt man in die Gleichung der Bahnlinie b: x − y = 1 ein:
+
+~ (1 + t) − (9 − 2t) = 1 | vereinfachen
+~ 3t − 8 = 1 | + 8
+~ 3t = 9 | : 3
+~ t = 3
+
+Nach 3 Minuten erreicht sie den Bahnübergang: (1 | 9) + 3 · [[vek 1; −2]] = (4 | 3) = S.
+
+> **Parameterform und Gleichung:** x und y aus der Parameterform in die Gleichung einsetzen, nach t lösen und t in die Parameterform einsetzen.""")
+
+A('Übung 2: Lösungsfälle und Parameterform', ['m4-lb-fall', 'm4-lb-param', 'm4-lb-paramgl'])
+
+T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
+| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |
+| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |
+| keine Lösung | falsche Aussage wie 0 = 6: parallel |
+| unendlich viele | wahre Aussage 0 = 0: ident |
+| Parameterform und Gleichung | x und y einsetzen, nach t lösen |
+
+**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; t statt des Schnittpunkts angeben.""")
+
+A('Selbsttest', ['m4-lb-st-2aus5', 'm4-lb-st-luecke', 'm4-lb-st-laser'])
+
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.',
+              'titel': 'Lagebeziehungen und Gleichungssysteme',
+              'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
+                        'Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.',
+              'schritte': _s})
+
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 1
 PKNEU_M4 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -1080,6 +1200,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m4-pk-nv-aufstellen', 'm4-pk-nv-achsen', 'm4-pk-nv-2aus5', 'm4-pk-nv-luecke', 'm4-pk-nv-param', 'm4-pk-nv-zuord', 'm4-pk-nv-fehlt', 'm4-pk-nv-t2']),
   ('formen', 'Darstellungsformen von Geraden',
    'Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-df-pgl', 'm4-pk-df-kd', 'm4-pk-df-2aus5', 'm4-pk-df-luecke', 'm4-pk-df-param', 'm4-pk-df-zuord', 'm4-pk-df-normale', 'm4-pk-df-t2'])]:
+   ['m4-pk-df-pgl', 'm4-pk-df-kd', 'm4-pk-df-2aus5', 'm4-pk-df-luecke', 'm4-pk-df-param', 'm4-pk-df-zuord', 'm4-pk-df-normale', 'm4-pk-df-t2']),
+  ('lgs', 'Lagebeziehungen und Gleichungssysteme',
+   'Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-zuord', 'm4-pk-lb-paramgl', 'm4-pk-lb-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

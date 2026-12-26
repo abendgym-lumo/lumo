@@ -1813,6 +1813,92 @@ const BANK=[
  {text:'Der Landeplatz liegt auf 400 m Seehöhe. Berechne die waagrechte Entfernung vom Startplatz zum Landeplatz in km.',f:'9.6',u:'',tol:0.002,pkt:1,lsg:'y = 4: x + 32 = 128, also x = 96\n96 · 100 m = 9 600 m = 9,6 km',err:[['96','Das ist x in 100 m: 96 · 100 m = 9,6 km.'],['12.8','Das ist der Schnittpunkt mit der x-Achse (y = 0). Der Landeplatz liegt auf y = 4.']]},
  {typ:'mc',text:'Ein zweiter Paragleiter startet 200 m tiefer, direkt unter S, und gleitet parallel zum ersten. Welche Gleichung hat seine Flugbahn?',opts:['x + 8y = 112','x + 8y = 126','8x − y = −14','x + 8y = 14'],fb:['','200 m sind 2 Einheiten: Der Start ist (0 | 14), also c = 8 · 14 = 112.','Diese Gerade steht normal auf die Flugbahn.','c = 1 · 0 + 8 · 14 = 112.'],pkt:1,lsg:'Parallel: derselbe Normalvektor [[vek 1; 8]]. Durch (0 | 14): c = 8 · 14 = 112'}],
  hint:'Normalvektor kippen ergibt einen Richtungsvektor. Nach y umformen ergibt k. Parallel: derselbe Normalvektor.'},
+/* --- Lernpfad „Lagebeziehungen und Gleichungssysteme“ (v-m4-lgs): Stadtplan mit Bahnlinie und Radwegen, Übungen mit eigenen Kontexten --- */
+{id:'m4-lb-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 2.5, AG 3.4',ti:'Schnittpunkt durch Addieren',text:'Berechne den Schnittpunkt der Geraden g: x + 2y = 8 und h: 3x − 2y = 8. Addiere dazu die beiden Gleichungen.',
+ tab:[['','Wert'],['x (aus I + II)','?4'],['y','?2']],gen:0,fol:{1:'(8-c0)/2'},
+ fb:['I + II: 4x = 16','x in I einsetzen: x + 2y = 8'],
+ fe:{0:[['16','Das ist 4x. Noch durch 4 dividieren: x = 4.']],1:[['4','Das ist 2y. Noch durch 2 dividieren: y = 2.']]},
+ hint:'Beim Addieren fällt y weg: x + 3x = 4x und 8 + 8 = 16. Dann x in eine der beiden Gleichungen einsetzen.',
+ lsg:'I + II: 4x = 16, also x = 4\n4 + 2y = 8, also 2y = 4 und y = 2\nSchnittpunkt (4 | 2)'},
+{id:'m4-lb-pruef',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Welcher Punkt ist der Schnittpunkt?',text:'Welcher Punkt ist der Schnittpunkt der Geraden g: 2x − y = 3 und h: x + y = 6?',
+ opts:['(3 | 3)','(2 | 1)','(4 | 2)','(1 | 5)','(3 | 6)'],
+ fb:['','(2 | 1) liegt auf g, aber nicht auf h: 2 + 1 = 3 und nicht 6.','(4 | 2) liegt auf h, aber nicht auf g: 8 − 2 = 6 und nicht 3.','(1 | 5) liegt auf h, aber nicht auf g: 2 − 5 = −3.','(3 | 6) liegt auf keiner der beiden Geraden.'],
+ hint:'Der Schnittpunkt muss beide Gleichungen erfüllen. Oder: Addiere die Gleichungen.',
+ lsg:'I + II: 3x = 9, also x = 3\n3 + y = 6, also y = 3\nProbe: 2 · 3 − 3 = 3 ✓'},
+{id:'m4-lb-einsetzen',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Schnittpunkt durch Einsetzen',text:'Die Gerade g: y = 2x − 1 schneidet die Gerade h: 3x + y = 14. Berechne die x-Koordinate des Schnittpunkts.',
+ f:'3',u:'',tol:0.002,
+ hint:'Setze y = 2x − 1 in die Gleichung von h ein.',
+ lsg:'3x + (2x − 1) = 14\n5x − 1 = 14, also 5x = 15 und x = 3',
+ err:[['2.6','Vorzeichen: 3x + 2x − 1 = 14 ergibt 5x = 15, also x = 3.'],['5','Das ist die y-Koordinate: y = 2 · 3 − 1 = 5. Gefragt ist x = 3.']]},
+{id:'m4-lb-fall',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Lösungsfälle',text:'Ordne den beiden Gleichungssystemen jeweils die passende Aussage aus A bis D zu.',
+ paare:[['I: x + 2y = 4, II: 2x + 4y = 8','unendlich viele Lösungen, die Geraden sind ident'],['I: x + 2y = 4, II: 2x + 4y = 6','keine Lösung, die Geraden sind parallel']],extra:['genau eine Lösung, die Geraden schneiden einander','genau eine Lösung, die Geraden sind parallel'],
+ hint:'Vergleiche die Normalvektoren und prüfe, ob die ganze Gleichung ein Vielfaches ist.',
+ lsg:'2x + 4y = 8 ist das Doppelte von x + 2y = 4: ident, unendlich viele Lösungen\n2x + 4y = 6: Normalvektoren Vielfache, aber 2 · 4 = 8 und nicht 6: parallel, keine Lösung'},
+{id:'m4-lb-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Keine Lösung für welches a?',text:'Für welchen Wert von a hat das Gleichungssystem I: 3x − y = 2, II: a · x + 2y = 7 keine Lösung?',
+ f:'-6',u:'',tol:0.002,
+ hint:'Keine Lösung heißt: Die Geraden sind parallel, die Normalvektoren [[vek 3; −1]] und [[vek a; 2]] sind Vielfache.',
+ lsg:'[[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6\nProbe: −2 · I ergibt −6x + 2y = −4 und nicht 7: parallel, keine Lösung',
+ err:[['6','Vorzeichen: [[vek a; 2]] = −2 · [[vek 3; −1]] = [[vek −6; 2]], also a = −6.'],['2/3','Bei a = [[2 | 3]] stehen die Normalvektoren normal aufeinander. Keine Lösung heißt parallel.']]},
+{id:'m4-lb-paramgl',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Parameterform trifft Gleichung',text:'Die Gerade g: X = (1 | 2) + t · [[vek 2; 1]] schneidet die Gerade h: x + y = 9. Welcher Punkt ist der Schnittpunkt?',
+ opts:['(5 | 4)','(2 | 7)','(3 | 3)','(7 | 2)','(4 | 5)'],
+ fb:['','(2 | 7) liegt auf h, aber nicht auf g.','(3 | 3) liegt auf g (t = 1), aber 3 + 3 = 6 und nicht 9.','(7 | 2) liegt auf h, aber nicht auf g.','Die Koordinaten sind vertauscht: t = 2 ergibt x = 1 + 4 = 5 und y = 2 + 2 = 4.'],
+ hint:'Setze x = 1 + 2t und y = 2 + t in die Gleichung von h ein und löse nach t.',
+ lsg:'(1 + 2t) + (2 + t) = 9\n3t + 3 = 9, also t = 2\n(1 | 2) + 2 · [[vek 2; 1]] = (5 | 4)'},
+{id:'m4-lb-st-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem mit Parameter',text:'Gegeben ist das Gleichungssystem I: 2x − 3y = 6, II: 4x − 6y = c. Welche zwei Aussagen sind richtig?',
+ opts:['Für c = 12 hat das System unendlich viele Lösungen.','Für c = 0 hat das System keine Lösung.','Für c = 12 hat das System genau eine Lösung.','Für jedes c hat das System genau eine Lösung.','Für c = 6 sind die beiden Geraden ident.'],
+ fb:['','','Für c = 12 ist II das Doppelte von I: unendlich viele Lösungen.','Die Normalvektoren [[vek 2; −3]] und [[vek 4; −6]] sind Vielfache: Es gibt nie genau eine Lösung.','Ident wären sie nur für c = 2 · 6 = 12.'],
+ hint:'Die linke Seite von II ist das Doppelte der linken Seite von I. Entscheidend ist, ob auch c das Doppelte von 6 ist.',
+ lsg:'c = 12: II = 2 · I, unendlich viele Lösungen\nc ≠ 12, zum Beispiel c = 0: 2 · I − II ergibt 0 = 12 − c, eine falsche Aussage, keine Lösung'},
+{id:'m4-lb-st-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Eine Lösung',text:'Das Gleichungssystem I: x + y = 5, II: x − y = 1 hat {{genau eine Lösung|keine Lösung|unendlich viele Lösungen}}, nämlich x = {{3|2|6}} und y = 2.',
+ fb:['Die Normalvektoren [[vek 1; 1]] und [[vek 1; −1]] sind keine Vielfachen: Die Geraden schneiden einander.','I + II: 2x = 6, also x = 3.'],
+ lsg:'I + II: 2x = 6, also x = 3\n3 + y = 5, also y = 2'},
+{id:'m4-lb-st-laser',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 2.5, AG 3.4, AG 3.5',ti:'Lasershow (Typ 2)',
+ text:'Bei einer Lasershow werden Laserstrahlen über die Bühne gelenkt (Draufsicht, Angaben in m). Strahl 1 verläuft entlang g: x − 2y = −2, Strahl 2 entlang h: 3x + 2y = 18.',teile:[
+ {text:'Die beiden Strahlen kreuzen einander im Punkt S. Berechne die x-Koordinate von S.',f:'4',u:'',tol:0.002,pkt:1,lsg:'I + II: 4x = 16, also x = 4',err:[['16','Das ist 4x. Noch durch 4 dividieren: x = 4.'],['3','Das ist die y-Koordinate von S.']]},
+ {text:'Berechne die y-Koordinate von S.',f:'3',u:'',tol:0.002,pkt:1,lsg:'4 − 2y = −2, also −2y = −6 und y = 3\nS = (4 | 3)',err:[['-3','Vorzeichen: −2y = −6 ergibt y = 3.'],['4','Das ist die x-Koordinate von S.']]},
+ {typ:'mc',text:'Strahl 3 verläuft entlang x − 2y = 6. Welche Aussage ist richtig?',opts:['Strahl 3 ist parallel zu Strahl 1, die beiden treffen einander nie.','Strahl 3 kreuzt Strahl 1 im Punkt S.','Strahl 3 ist mit Strahl 1 ident.','Strahl 3 steht normal auf Strahl 1.'],fb:['','S liegt nicht auf Strahl 3: 4 − 2 · 3 = −2 und nicht 6.','Die rechten Seiten −2 und 6 passen nicht zusammen: Die Gleichungen sind keine Vielfachen.','Beide haben den Normalvektor [[vek 1; −2]]: Die Strahlen sind parallel.'],pkt:1,lsg:'Gleicher Normalvektor [[vek 1; −2]], aber −2 ≠ 6: parallel, kein gemeinsamer Punkt'},
+ {text:'Strahl 2 wird gedreht und verläuft dann entlang a · x + 2y = 18. Für welchen Wert von a ist er parallel zu Strahl 1?',f:'-1',u:'',tol:0.002,pkt:1,lsg:'[[vek a; 2]] = −1 · [[vek 1; −2]] = [[vek −1; 2]], also a = −1',err:[['1','Vorzeichen: [[vek a; 2]] = −1 · [[vek 1; −2]] = [[vek −1; 2]], also a = −1.'],['4','Bei a = 4 stehen die Normalvektoren normal aufeinander (4 − 4 = 0). Parallel heißt: Vielfaches.']]}],
+ hint:'Addieren: y fällt weg. Parallel: Die Normalvektoren sind Vielfache.'},
+/* --- Übung: Lagebeziehungen und Gleichungssysteme (Aufgabenpaket) --- */
+{id:'m4-pk-lb-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 2.5, AG 3.4',ti:'Schnittpunkt berechnen',text:'Berechne den Schnittpunkt der Geraden g: 2x + y = 7 und h: x − y = 2.',
+ tab:[['','Wert'],['x','?3'],['y','?1']],gen:0,fol:{1:'c0-2'},
+ fe:{0:[['9','Das ist 3x. Noch durch 3 dividieren: x = 3.']],1:[['-1','Aus 3 − y = 2 folgt y = 1.']]},
+ hint:'Addiere die beiden Gleichungen: y fällt weg.',
+ lsg:'I + II: 3x = 9, also x = 3\n3 − y = 2, also y = 1\nSchnittpunkt (3 | 1)'},
+{id:'m4-pk-lb-einsetzen',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 2.5, AG 3.4',ti:'Einsetzen',text:'Die Gerade g: y = 3x − 2 schneidet die Gerade h: 2x + y = 8. Berechne die y-Koordinate des Schnittpunkts.',
+ f:'4',u:'',tol:0.002,
+ hint:'Setze y = 3x − 2 in die Gleichung von h ein, berechne x und dann y.',
+ lsg:'2x + 3x − 2 = 8, also 5x = 10 und x = 2\ny = 3 · 2 − 2 = 4',
+ err:[['2','Das ist die x-Koordinate. y = 3 · 2 − 2 = 4.']]},
+{id:'m4-pk-lb-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Keine Lösung',text:'Welche zwei Gleichungssysteme haben keine Lösung?',
+ opts:['I: x + y = 3, II: x + y = 5','I: 2x − y = 1, II: 4x − 2y = 3','I: x + y = 3, II: 2x + 2y = 6','I: x − y = 2, II: x + y = 2','I: 2x + y = 4, II: x + 2y = 4'],
+ fb:['','','II ist das Doppelte von I: unendlich viele Lösungen.','Die Normalvektoren [[vek 1; −1]] und [[vek 1; 1]] sind keine Vielfachen: genau eine Lösung, x = 2 und y = 0.','Die Normalvektoren [[vek 2; 1]] und [[vek 1; 2]] sind keine Vielfachen: genau eine Lösung.'],
+ hint:'Keine Lösung: Die linken Seiten sind Vielfache, die rechten Seiten passen nicht dazu.',
+ lsg:'x + y = 3 und x + y = 5: 0 = 2, falsch\n2 · I = 4x − 2y = 2 und nicht 3: 0 = 1, falsch'},
+{id:'m4-pk-lb-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Lösungsfälle mit c',text:'Das Gleichungssystem I: 3x + 2y = 6, II: 6x + 4y = c hat für c = 12 {{unendlich viele Lösungen|keine Lösung|genau eine Lösung}}. Für c = 10 hat es {{keine Lösung|unendlich viele Lösungen|genau eine Lösung}}.',
+ fb:['Für c = 12 ist II das Doppelte von I: Die Geraden sind ident.','Für c = 10 ergibt 2 · I − II die falsche Aussage 0 = 2: Die Geraden sind parallel.'],
+ lsg:'c = 12: II = 2 · I, unendlich viele Lösungen\nc = 10: 2 · I − II ergibt 0 = 2, keine Lösung'},
+{id:'m4-pk-lb-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5, AG 3.4',ti:'Unlösbar für welches b?',text:'Für welchen Wert von b hat das Gleichungssystem I: 2x + 5y = 1, II: 4x + b · y = 3 keine Lösung?',
+ f:'10',u:'',tol:0.002,
+ hint:'Keine Lösung: Die Normalvektoren [[vek 2; 5]] und [[vek 4; b]] sind Vielfache.',
+ lsg:'[[vek 4; b]] = 2 · [[vek 2; 5]] = [[vek 4; 10]], also b = 10\nProbe: 2 · I ergibt 4x + 10y = 2 und nicht 3: keine Lösung',
+ err:[['5','Die Normalvektoren müssen Vielfache sein: [[vek 4; b]] = 2 · [[vek 2; 5]], also b = 10.'],['-1.6','Bei b = −1,6 stehen die Normalvektoren normal aufeinander. Keine Lösung heißt parallel.']]},
+{id:'m4-pk-lb-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 2.5',ti:'Gleichungssystem und Lösung',text:'Ordne den beiden Gleichungssystemen jeweils die passende Aussage aus A bis D zu.',
+ paare:[['I: x + y = 3, II: x − y = 1','genau eine Lösung: x = 2, y = 1'],['I: x + y = 3, II: 3x + 3y = 9','unendlich viele Lösungen']],extra:['keine Lösung','genau eine Lösung: x = 1, y = 2'],
+ hint:'Prüfe, ob eine Gleichung ein Vielfaches der anderen ist. Sonst addieren.',
+ lsg:'x + y = 3 und x − y = 1: 2x = 4, x = 2, y = 1\n3x + 3y = 9 ist das Dreifache von x + y = 3: unendlich viele Lösungen'},
+{id:'m4-pk-lb-paramgl',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Schnittpunkt mit Parameterform',text:'Die Gerade g: X = (2 | 0) + t · [[vek 1; 3]] schneidet die Gerade h: 2x + y = 14. Berechne die x-Koordinate des Schnittpunkts.',
+ f:'4',u:'',tol:0.002,
+ hint:'Setze x = 2 + t und y = 3t in die Gleichung von h ein, löse nach t und setze t in g ein.',
+ lsg:'2 · (2 + t) + 3t = 14\n4 + 5t = 14, also t = 2\nx = 2 + 2 = 4, Schnittpunkt (4 | 6)',
+ err:[['2','Das ist der Parameter t. Eingesetzt: x = 2 + 2 = 4.'],['6','Das ist die y-Koordinate: y = 3 · 2 = 6.']]},
+{id:'m4-pk-lb-t2',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 2.5, FA 2.2',ti:'Carsharing (Typ 2)',
+ text:'Anbieter A verlangt für Carsharing 5 € Grundgebühr und 0,30 € pro km, Anbieter B 9 € Grundgebühr und 0,20 € pro km. x ist die gefahrene Strecke in km, y sind die Kosten in Euro.',teile:[
+ {typ:'mc',text:'Welches Gleichungssystem beschreibt die Kosten der beiden Anbieter?',opts:['I: y = 0,3x + 5, II: y = 0,2x + 9','I: y = 5x + 0,3, II: y = 9x + 0,2','I: y = 0,3x + 9, II: y = 0,2x + 5','I: x = 0,3y + 5, II: x = 0,2y + 9'],fb:['','Grundgebühr und Preis pro km sind vertauscht: Die Grundgebühr ist d, der Preis pro km ist k.','Die Grundgebühren sind vertauscht: A kostet 5 €, B 9 € Grundgebühr.','x und y sind vertauscht: Die Kosten y hängen von der Strecke x ab.'],pkt:1,lsg:'Kosten = Preis pro km · x + Grundgebühr\nA: y = 0,3x + 5, B: y = 0,2x + 9'},
+ {text:'Berechne, bei wie vielen gefahrenen Kilometern beide gleich viel kosten.',f:'40',u:'',tol:0.002,pkt:1,lsg:'0,3x + 5 = 0,2x + 9\n0,1x = 4, also x = 40 km',err:[['4','0,1x = 4 ergibt x = 40, nicht 4.'],['17','Das sind die Kosten in Euro. Gefragt ist die Strecke: 40 km.']]},
+ {text:'Berechne die Kosten in Euro für diese Strecke.',f:'17',u:'',tol:0.002,pkt:1,lsg:'0,3 · 40 + 5 = 17\nProbe: 0,2 · 40 + 9 = 17',err:[['40','Das ist die Strecke in km. Kosten: 0,3 · 40 + 5 = 17 €.']]},
+ {typ:'mc',text:'Anbieter C verlangt 6 € Grundgebühr und 0,20 € pro km. Welche Aussage über B und C ist richtig?',opts:['Die Geraden von B und C sind parallel: C ist immer um 3 € billiger als B.','Die Geraden von B und C schneiden einander bei 30 km.','B und C kosten bei 40 km gleich viel.','Die Geraden von B und C sind ident.'],fb:['','B und C haben dieselbe Steigung 0,2: Die Geraden schneiden einander nie.','Bei 40 km kostet B 17 €, C aber 14 €.','Die Grundgebühren 9 € und 6 € sind verschieden: parallel, nicht ident.'],pkt:1,lsg:'B: y = 0,2x + 9, C: y = 0,2x + 6\nGleiche Steigung, verschiedenes d: parallel, C ist immer um 3 € billiger.'}],
+ hint:'Kosten = Preis pro km · Strecke + Grundgebühr. Gleich viel kosten heißt gleichsetzen. Gleiche Steigung heißt parallel.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -6099,6 +6185,73 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-df-st-zuord",
      "m4-df-st-luecke",
      "m4-df-st-lift"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-lgs",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.",
+  "titel": "Lagebeziehungen und Gleichungssysteme",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**\n\n[[Klick]]\n\n[[Bild stadtplan]]\n\nDer Bahnübergang S liegt auf beiden Geraden. Seine Koordinaten erfüllen also beide Gleichungen zugleich. Zusammen bilden die beiden Gleichungen ein **lineares Gleichungssystem** mit den Variablen x und y:\n\n~ I: x − y = 1\n~ II: 2x + y = 11\n\nAus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.\n\nIn diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Gleichungssystem lösen",
+    "text": "Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nAddiert man die beiden Gleichungen, fällt y weg:\n\n~ I + II: 3x = 12 | : 3\n~ x = 4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schnittpunkte berechnen",
+    "aufgaben": [
+     "m4-lb-schnitt",
+     "m4-lb-pruef",
+     "m4-lb-einsetzen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Keine oder unendlich viele Lösungen",
+    "text": "Neben r verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen | beim Rechnen |\n> | schneidend | genau eine | x = …, y = … |\n> | parallel | keine | falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele | wahre Aussage 0 = 0 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungsfälle mit Parameter",
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zu r oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | Lage von p zu r | Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).\n\n[[Animation lgsparam]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Parameterform trifft Gleichung",
+    "text": "Eine Radfahrerin fährt auf dem Radweg r: X = (1 | 9) + t · [[vek 1; −2]], t in Minuten. **Nach wie vielen Minuten erreicht sie den Bahnübergang?**\n\n[[Klick]]\n\nEin Punkt der Parameterform hat die Koordinaten x = 1 + t und y = 9 − 2t. Diese setzt man in die Gleichung der Bahnlinie b: x − y = 1 ein:\n\n~ (1 + t) − (9 − 2t) = 1 | vereinfachen\n~ 3t − 8 = 1 | + 8\n~ 3t = 9 | : 3\n~ t = 3\n\nNach 3 Minuten erreicht sie den Bahnübergang: (1 | 9) + 3 · [[vek 1; −2]] = (4 | 3) = S.\n\n> **Parameterform und Gleichung:** x und y aus der Parameterform in die Gleichung einsetzen, nach t lösen und t in die Parameterform einsetzen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Lösungsfälle und Parameterform",
+    "aufgaben": [
+     "m4-lb-fall",
+     "m4-lb-param",
+     "m4-lb-paramgl"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| Parameterform und Gleichung | x und y einsetzen, nach t lösen |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; t statt des Schnittpunkts angeben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-lb-st-2aus5",
+     "m4-lb-st-luecke",
+     "m4-lb-st-laser"
     ]
    }
   ]
@@ -13848,6 +14001,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-lgs",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Lagebeziehungen und Gleichungssysteme",
+  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-lb-schnitt",
+   "m4-pk-lb-einsetzen",
+   "m4-pk-lb-2aus5",
+   "m4-pk-lb-luecke",
+   "m4-pk-lb-param",
+   "m4-pk-lb-zuord",
+   "m4-pk-lb-paramgl",
+   "m4-pk-lb-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -17100,6 +17271,57 @@ ANIM.seilkd={unter:'Seilbahn mit der Talstation T = (0 | d) und der Steigung k. 
     pe.innerHTML=richInline('Gleichung: '+G.s+' mit dem Normalvektor [[vek '+abZ(G.a)+'; '+vkZ(G.b)+']].')}
   mal()}};
 
+/* ---------- M4 Lagebeziehungen und Gleichungssysteme (patch131): Stadtplan mit Bahnlinie und Radwegen ----------
+   1 Kästchen = 100 m. Bahnlinie b: x − y = 1, Radweg r: 2x + y = 11, Bahnübergang S = (4 | 3).
+   Radweg q: 2x + y = 5 (parallel zu r), q trifft b in (2 | 1). Alter Plan 4x + 2y = 22 (ident mit r).
+   ANIM.lgsparam: r fest, p: a · x + 3y = c mit Reglern a (0 bis 9) und c (12 bis 42), 3 · I − II: (6 − a) · x = 33 − c. */
+function vkStadtG(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:11,u:20,ox:30,oy:258,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=2;x<=10;x+=2)s+=svgT(X(x),Y(0)+14,abZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=2;y<=10;y+=2)s+=svgT(X(0)-5,Y(y)+4,abZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+14,'0',{s:10,a:'end',c:'#555'});return{s,X,Y}}
+function vkBahn(X,Y,a,b){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l;let s=svgL(x1,y1,x2,y2,'#555',3.2);
+  for(let d=6;d<l-3;d+=9){const cx=x1+ux*d,cy=y1+uy*d;s+=svgL(cx-uy*5,cy+ux*5,cx+uy*5,cy-ux*5,'#555',1.6)}return s}
+function vkStadt(art){const F=vkStadtG(),X=F.X,Y=F.Y;let s=F.s;
+  s+=vkBahn(X,Y,[0.6,-0.4],[11,10]);
+  s+=svgL(X(0),Y(11),X(5.7),Y(-0.4),'#1e8449',3.2);
+  s+=abT(X(9.6),Y(7.6),'b',{s:15,c:'#555'})+abT(X(0.75),Y(10.6),'r',{s:15,c:'#1e8449',a:'start'});
+  if(art==='stadtplan'){s+=vkPkt(X,Y,[4,3],'S','#c0392b','r');
+    s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'});
+    s+=svgT(300,110,'Bahnübergang S = (4 | 3)',{s:13,b:1,c:'#c0392b'})+svgT(300,132,'S liegt auf beiden Geraden.',{s:13,c:'#333'});
+    s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+  /* radwege: q parallel zu r */
+  s+=svgL(X(0),Y(5),X(2.7),Y(-0.4),'#1e8449',3,'8 6');s+=abT(X(0.45),Y(5.5),'q',{s:15,c:'#1e8449',a:'start'});
+  s+=vkPkt(X,Y,[4,3],'S','#c0392b','r')+vkPkt(X,Y,[2,1],'','#555');
+  s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,92,'Radweg q: 2x + y = 5',{s:13,b:1,c:'#1e8449'});
+  s+=svgT(300,130,'q und r sind parallel:',{s:13,c:'#333'})+svgT(300,148,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
+  s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = c (blau). Verändere a und c mit den Reglern: Rechts steht, was beim Lösen des Gleichungssystems herauskommt.',init(box){
+  box.classList.add('par');let a=3,c=24;const cid='lgsc'+Math.random().toString(36).slice(2,8);
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sa=animSlider(c1,'a',0,9,1,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['schneidend',3,24],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
+  function mal(){const F=vkStadtG(),X=F.X,Y=F.Y,m=6-a,rs=33-c;let s=F.s;
+    const fy=x=>(c-a*x)/3,id=m===0&&rs===0;
+    s+=`<clipPath id="${cid}"><rect x="${f1(X(-1))}" y="${f1(Y(11))}" width="${f1(X(11)-X(-1))}" height="${f1(Y(-0.4)-Y(11))}"/></clipPath>`;
+    s+=`<g clip-path="url(#${cid})">`+svgL(X(-1),Y(13),X(11),Y(-11),'#1e8449',id?6:3.2)+svgL(X(-1),Y(fy(-1)),X(11),Y(fy(11)),'#1f4e9e',2.6,id?'7 6':'')+'</g>';
+    let txt,st,kurz;
+    if(m!==0){const x=rs/m,y=11-2*x;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=vkPkt(X,Y,[x,y],'S','#c0392b',x>8?'ol':'r');
+      kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander in S = ('+abZ(x)+' | '+abZ(y)+').'}
+    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel.'}
+    else{st='unendlich viele Lösungen';kurz='0 = 0 ist wahr';txt='II ist das Dreifache von I: Beide Gleichungen beschreiben dieselbe Gerade.'}
+    const II=(a===0?'':(a===1?'':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
+    const col=m!==0?'#c0392b':rs!==0?'#d35400':'#1e8449';
+    s+=svgT(300,44,'I: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,68,'II: '+II,{s:13,b:1,c:'#1f4e9e'});
+    s+=svgT(300,104,'3 · I − II:',{s:13})+svgT(300,124,lh+' = '+vkZ(rs),{s:13,b:1});
+    s+=svgT(300,160,kurz,{s:13,c:col})+svgT(300,184,st,{s:14,b:1,c:col});
+    s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Gleichungssystem I: 2x plus y gleich 11, II: ${II.replace('+','plus')}. ${st}.">${s}</svg>`;
+    pf.textContent=st[0].toUpperCase()+st.slice(1)+': '+kurz;pd.textContent=txt}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -17190,6 +17412,9 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
+ stadtplan:{h:280,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
+ radwege:{h:280,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
  /* M4 Darstellungsformen von Geraden (patch130) */
  seilbahn:{h:280,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
  seilsteigung:{h:280,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
@@ -17934,7 +18159,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18872,6 +19097,7 @@ const SK_FOTO = {
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
+  lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

@@ -6536,6 +6536,57 @@ ANIM.seilkd={unter:'Seilbahn mit der Talstation T = (0 | d) und der Steigung k. 
     pe.innerHTML=richInline('Gleichung: '+G.s+' mit dem Normalvektor [[vek '+abZ(G.a)+'; '+vkZ(G.b)+']].')}
   mal()}};
 
+/* ---------- M4 Lagebeziehungen und Gleichungssysteme (patch131): Stadtplan mit Bahnlinie und Radwegen ----------
+   1 Kästchen = 100 m. Bahnlinie b: x − y = 1, Radweg r: 2x + y = 11, Bahnübergang S = (4 | 3).
+   Radweg q: 2x + y = 5 (parallel zu r), q trifft b in (2 | 1). Alter Plan 4x + 2y = 22 (ident mit r).
+   ANIM.lgsparam: r fest, p: a · x + 3y = c mit Reglern a (0 bis 9) und c (12 bis 42), 3 · I − II: (6 − a) · x = 33 − c. */
+function vkStadtG(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:11,u:20,ox:30,oy:258,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=2;x<=10;x+=2)s+=svgT(X(x),Y(0)+14,abZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=2;y<=10;y+=2)s+=svgT(X(0)-5,Y(y)+4,abZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+14,'0',{s:10,a:'end',c:'#555'});return{s,X,Y}}
+function vkBahn(X,Y,a,b){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),l=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/l,uy=(y2-y1)/l;let s=svgL(x1,y1,x2,y2,'#555',3.2);
+  for(let d=6;d<l-3;d+=9){const cx=x1+ux*d,cy=y1+uy*d;s+=svgL(cx-uy*5,cy+ux*5,cx+uy*5,cy-ux*5,'#555',1.6)}return s}
+function vkStadt(art){const F=vkStadtG(),X=F.X,Y=F.Y;let s=F.s;
+  s+=vkBahn(X,Y,[0.6,-0.4],[11,10]);
+  s+=svgL(X(0),Y(11),X(5.7),Y(-0.4),'#1e8449',3.2);
+  s+=abT(X(9.6),Y(7.6),'b',{s:15,c:'#555'})+abT(X(0.75),Y(10.6),'r',{s:15,c:'#1e8449',a:'start'});
+  if(art==='stadtplan'){s+=vkPkt(X,Y,[4,3],'S','#c0392b','r');
+    s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'});
+    s+=svgT(300,110,'Bahnübergang S = (4 | 3)',{s:13,b:1,c:'#c0392b'})+svgT(300,132,'S liegt auf beiden Geraden.',{s:13,c:'#333'});
+    s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+  /* radwege: q parallel zu r */
+  s+=svgL(X(0),Y(5),X(2.7),Y(-0.4),'#1e8449',3,'8 6');s+=abT(X(0.45),Y(5.5),'q',{s:15,c:'#1e8449',a:'start'});
+  s+=vkPkt(X,Y,[4,3],'S','#c0392b','r')+vkPkt(X,Y,[2,1],'','#555');
+  s+=svgT(300,44,'Bahnlinie b: x − y = 1',{s:13,b:1,c:'#555'})+svgT(300,68,'Radweg r: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,92,'Radweg q: 2x + y = 5',{s:13,b:1,c:'#1e8449'});
+  s+=svgT(300,130,'q und r sind parallel:',{s:13,c:'#333'})+svgT(300,148,'kein gemeinsamer Punkt.',{s:13,c:'#333'});
+  s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = c (blau). Verändere a und c mit den Reglern: Rechts steht, was beim Lösen des Gleichungssystems herauskommt.',init(box){
+  box.classList.add('par');let a=3,c=24;const cid='lgsc'+Math.random().toString(36).slice(2,8);
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sa=animSlider(c1,'a',0,9,1,a,v=>'a = '+abZ(+v),v=>{a=+v;mal()}),Sc=animSlider(c1,'c',12,42,3,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['schneidend',3,24],['parallel',6,21],['ident',6,33]].forEach(([n,x,y])=>animBtn(c2,n,()=>{Sa.set(x);Sc.set(y)}));
+  function mal(){const F=vkStadtG(),X=F.X,Y=F.Y,m=6-a,rs=33-c;let s=F.s;
+    const fy=x=>(c-a*x)/3,id=m===0&&rs===0;
+    s+=`<clipPath id="${cid}"><rect x="${f1(X(-1))}" y="${f1(Y(11))}" width="${f1(X(11)-X(-1))}" height="${f1(Y(-0.4)-Y(11))}"/></clipPath>`;
+    s+=`<g clip-path="url(#${cid})">`+svgL(X(-1),Y(13),X(11),Y(-11),'#1e8449',id?6:3.2)+svgL(X(-1),Y(fy(-1)),X(11),Y(fy(11)),'#1f4e9e',2.6,id?'7 6':'')+'</g>';
+    let txt,st,kurz;
+    if(m!==0){const x=rs/m,y=11-2*x;if(x>=-1&&x<=11&&y>=-1&&y<=11)s+=vkPkt(X,Y,[x,y],'S','#c0392b',x>8?'ol':'r');
+      kurz='x = '+abZ(x)+', y = '+abZ(y);st='genau eine Lösung';txt='Die Geraden schneiden einander in S = ('+abZ(x)+' | '+abZ(y)+').'}
+    else if(rs!==0){st='keine Lösung';kurz='0 = '+vkZ(rs)+' ist falsch';txt='Die Normalvektoren sind Vielfache, die Gleichungen aber nicht: Die Geraden sind parallel.'}
+    else{st='unendlich viele Lösungen';kurz='0 = 0 ist wahr';txt='II ist das Dreifache von I: Beide Gleichungen beschreiben dieselbe Gerade.'}
+    const II=(a===0?'':(a===1?'':abZ(a))+'x + ')+'3y = '+abZ(c),lh=m===0?'0':(m===1?'':m===-1?'−':vkZ(m))+'x';
+    const col=m!==0?'#c0392b':rs!==0?'#d35400':'#1e8449';
+    s+=svgT(300,44,'I: 2x + y = 11',{s:13,b:1,c:'#1e8449'})+svgT(300,68,'II: '+II,{s:13,b:1,c:'#1f4e9e'});
+    s+=svgT(300,104,'3 · I − II:',{s:13})+svgT(300,124,lh+' = '+vkZ(rs),{s:13,b:1});
+    s+=svgT(300,160,kurz,{s:13,c:col})+svgT(300,184,st,{s:14,b:1,c:col});
+    s+=svgT(300,250,'1 Kästchen = 100 m',{s:12,c:'#555'});
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Gleichungssystem I: 2x plus y gleich 11, II: ${II.replace('+','plus')}. ${st}.">${s}</svg>`;
+    pf.textContent=st[0].toUpperCase()+st.slice(1)+': '+kurz;pd.textContent=txt}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6626,6 +6677,9 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
+ stadtplan:{h:280,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
+ radwege:{h:280,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
  /* M4 Darstellungsformen von Geraden (patch130) */
  seilbahn:{h:280,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
  seilsteigung:{h:280,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
@@ -7370,7 +7424,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -8308,6 +8362,7 @@ const SK_FOTO = {
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
+  lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

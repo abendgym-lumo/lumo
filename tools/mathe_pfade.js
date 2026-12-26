@@ -577,6 +577,73 @@
   ]
  },
  {
+  "id": "v-m4-lgs",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.",
+  "titel": "Lagebeziehungen und Gleichungssysteme",
+  "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf dem Stadtplan (1 Kästchen = 100 m) verläuft die Bahnlinie b: x − y = 1. Ein neuer Radweg r: 2x + y = 11 soll sie überqueren. **Wo muss der Bahnübergang gebaut werden?**\n\n[[Klick]]\n\n[[Bild stadtplan]]\n\nDer Bahnübergang S liegt auf beiden Geraden. Seine Koordinaten erfüllen also beide Gleichungen zugleich. Zusammen bilden die beiden Gleichungen ein **lineares Gleichungssystem** mit den Variablen x und y:\n\n~ I: x − y = 1\n~ II: 2x + y = 11\n\nAus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.\n\nIn diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Gleichungssystem lösen",
+    "text": "Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nAddiert man die beiden Gleichungen, fällt y weg:\n\n~ I + II: 3x = 12 | : 3\n~ x = 4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schnittpunkte berechnen",
+    "aufgaben": [
+     "m4-lb-schnitt",
+     "m4-lb-pruef",
+     "m4-lb-einsetzen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Keine oder unendlich viele Lösungen",
+    "text": "Neben r verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen | beim Rechnen |\n> | schneidend | genau eine | x = …, y = … |\n> | parallel | keine | falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele | wahre Aussage 0 = 0 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungsfälle mit Parameter",
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zu r oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | Lage von p zu r | Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).\n\n[[Animation lgsparam]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Parameterform trifft Gleichung",
+    "text": "Eine Radfahrerin fährt auf dem Radweg r: X = (1 | 9) + t · [[vek 1; −2]], t in Minuten. **Nach wie vielen Minuten erreicht sie den Bahnübergang?**\n\n[[Klick]]\n\nEin Punkt der Parameterform hat die Koordinaten x = 1 + t und y = 9 − 2t. Diese setzt man in die Gleichung der Bahnlinie b: x − y = 1 ein:\n\n~ (1 + t) − (9 − 2t) = 1 | vereinfachen\n~ 3t − 8 = 1 | + 8\n~ 3t = 9 | : 3\n~ t = 3\n\nNach 3 Minuten erreicht sie den Bahnübergang: (1 | 9) + 3 · [[vek 1; −2]] = (4 | 3) = S.\n\n> **Parameterform und Gleichung:** x und y aus der Parameterform in die Gleichung einsetzen, nach t lösen und t in die Parameterform einsetzen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Lösungsfälle und Parameterform",
+    "aufgaben": [
+     "m4-lb-fall",
+     "m4-lb-param",
+     "m4-lb-paramgl"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Schnittpunkt | Gleichungssystem lösen (addieren oder einsetzen) |\n| genau eine Lösung | Normalvektoren keine Vielfachen: schneidend |\n| keine Lösung | falsche Aussage wie 0 = 6: parallel |\n| unendlich viele | wahre Aussage 0 = 0: ident |\n| Parameterform und Gleichung | x und y einsetzen, nach t lösen |\n\n**Typische Fehler:** beim Addieren eine Seite vergessen; nach x die y-Koordinate nicht berechnen; 0 = 0 als „keine Lösung“ deuten; t statt des Schnittpunkts angeben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-lb-st-2aus5",
+     "m4-lb-st-luecke",
+     "m4-lb-st-laser"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,

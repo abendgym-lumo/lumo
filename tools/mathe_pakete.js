@@ -373,6 +373,24 @@
   ]
  },
  {
+  "id": "pk-m4-lgs",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Lagebeziehungen und Gleichungssysteme",
+  "beschr": "Passt zum Lernpfad „Lagebeziehungen und Gleichungssysteme“. Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-lb-schnitt",
+   "m4-pk-lb-einsetzen",
+   "m4-pk-lb-2aus5",
+   "m4-pk-lb-luecke",
+   "m4-pk-lb-param",
+   "m4-pk-lb-zuord",
+   "m4-pk-lb-paramgl",
+   "m4-pk-lb-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
