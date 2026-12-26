@@ -247,6 +247,23 @@
   ]
  },
  {
+  "id": "pk-m6-differenzengleichungen",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Differenzengleichungen",
+  "beschr": "Passt zum Lernpfad „Differenzengleichungen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-dg-werte",
+   "m6-pk-dg-messwerte",
+   "m6-pk-dg-2aus5",
+   "m6-pk-dg-zuord",
+   "m6-pk-dg-tee",
+   "m6-pk-dg-hirsche",
+   "m6-pk-dg-kredit"
+  ]
+ },
+ {
   "id": "pk-m6-ableitungsregeln",
   "m": 6,
   "v": 1,

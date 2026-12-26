@@ -1319,7 +1319,7 @@ const BANK=[
  quelle:'Nach einer Aufgabe der Kompensationsprüfung Mathematik AHS, Haupttermin 2024/25 (adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m6-bv-st-wuerfel',typ:'teile',m:6,th:'Binomialverteilung',stufe:'matura',format:'typ2',gk:'WS 3.2, WS 3.3',ti:'Brettspiel (Kontext)',
  text:'Bei einem Brettspiel wird mit einem fairen 6-seitigen Würfel gespielt. Gib Wahrscheinlichkeiten als Dezimalzahl auf drei Nachkommastellen oder als Bruch ein.',teile:[
- {text:'Man darf mit dem Spiel beginnen, wenn man in höchstens 3 Versuchen einen Sechser wirft. Berechne die Wahrscheinlichkeit dafür.',f:'1-(5/6)^3',u:'',pkt:1,lsg:'Gegenereignis: 3 Versuche ohne Sechser, nach dem Produktsatz ([[5 | 6]])³.\nP = 1 − ([[5 | 6]])³ = 1 − [[125 | 216]] = [[91 | 216]] ≈ 0,421',err:[['(5/6)^3','Das ist die Wahrscheinlichkeit für keinen Sechser in 3 Versuchen. Gesucht ist das Gegenereignis.'],['3/6','Die Wahrscheinlichkeiten der Versuche darf man nicht einfach addieren. Rechne mit dem Gegenereignis.'],['(1/6)^3','Das wäre dreimal hintereinander ein Sechser.']]},
+ {text:'Man darf mit dem Spiel beginnen, wenn man in höchstens 3 Versuchen einen Sechser wirft. Berechne die Wahrscheinlichkeit dafür.',f:'1-(5/6)^3',u:'',pkt:1,lsg:'Gegenereignis: 3 Versuche ohne Sechser, nach der Multiplikationsregel ([[5 | 6]])³.\nP = 1 − ([[5 | 6]])³ = 1 − [[125 | 216]] = [[91 | 216]] ≈ 0,421',err:[['(5/6)^3','Das ist die Wahrscheinlichkeit für keinen Sechser in 3 Versuchen. Gesucht ist das Gegenereignis.'],['3/6','Die Wahrscheinlichkeiten der Versuche darf man nicht einfach addieren. Rechne mit dem Gegenereignis.'],['(1/6)^3','Das wäre dreimal hintereinander ein Sechser.']]},
  {typ:'mc',text:'Der Würfel wird 10-mal geworfen. X ist die Anzahl der geworfenen Sechser. Warum ist X binomialverteilt?',opts:['Es gibt 10 voneinander unabhängige Würfe, und bei jedem ist die Wahrscheinlichkeit für einen Sechser [[1 | 6]].','Weil jede Augenzahl gleich wahrscheinlich ist.','Weil X die Werte 0 bis 10 annehmen kann.','Weil der Würfel genau 6 Seiten hat.'],fb:['','Gleich wahrscheinliche Augenzahlen allein reichen nicht. Entscheidend sind feste Anzahl, Unabhängigkeit und gleiches p.','Auch Zufallsvariablen, die nicht binomialverteilt sind, können diese Werte haben.','Die Anzahl der Seiten bestimmt nur p = [[1 | 6]].'],pkt:1,lsg:'n = 10 feste, voneinander unabhängige Würfe, zwei Ausgänge (Sechser oder kein Sechser) und bei jedem Wurf p = [[1 | 6]].'},
  {text:'Berechne die Wahrscheinlichkeit, dass bei 10 Würfen mindestens 2 Sechser geworfen werden.',f:'1-(5/6)^10-10*(1/6)*(5/6)^9',u:'',pkt:1,lsg:'P(X ≥ 2) = 1 − P(X = 0) − P(X = 1)\nP(X = 0) = ([[5 | 6]])[[^10]] ≈ 0,1615\nP(X = 1) = 10 · [[1 | 6]] · ([[5 | 6]])[[^9]] ≈ 0,3230\nP(X ≥ 2) ≈ 1 − 0,1615 − 0,3230 ≈ 0,515',err:[['1-(5/6)^10','Das ist P(X ≥ 1). Für „mindestens 2“ muss auch P(X = 1) abgezogen werden.'],['1-(5/6)^10-(1/6)*(5/6)^9','Bei P(X = 1) fehlt der Faktor [[10 über 1]] = 10: Der Sechser kann bei jedem der 10 Würfe fallen.'],['45*(1/6)^2*(5/6)^8','Das ist nur P(X = 2). „Mindestens 2“ heißt 2, 3, …, 10.']]},
  {text:'Bei 60 Würfen erwartet man 60 · [[1 | 6]] = 10 Sechser. Berechne die Standardabweichung der Anzahl der Sechser bei 60 Würfen.',f:'sqrt(60*(1/6)*(5/6))',u:'',pkt:1,lsg:'σ = √(n · p · (1 − p)) = √(60 · [[1 | 6]] · [[5 | 6]]) = √([[25 | 3]]) ≈ 2,89',err:[['60*(1/6)*(5/6)','Das ist die Varianz. σ ist die Wurzel daraus.'],['sqrt(10)','Der Faktor 1 − p = [[5 | 6]] fehlt.']]}],
@@ -2122,6 +2122,91 @@ const BANK=[
  {typ:'mc',text:'n = 10 bleibt gleich, p wird von 0,7 auf 0,5 verkleinert. Wie ändert sich die Standardabweichung σ?',opts:['σ wird größer.','σ wird kleiner.','σ bleibt gleich.','σ wird 0.'],fb:['','p · (1 − p) ist bei p = 0,5 am größten: 0,25 statt 0,21.','σ hängt von p ab.','σ = 0 nur bei p = 0 oder p = 1.'],pkt:1,lsg:'σ = √(10 · 0,7 · 0,3) ≈ 1,45 und σ = √(10 · 0,5 · 0,5) ≈ 1,58: σ wird größer.'},
  {text:'Für eine andere Anzahl n und p = 0,5 soll σ = 3 sein. Bestimme n.',f:'36',u:'',tol:0,pkt:1,lsg:'σ² = n · 0,5 · 0,5 = 0,25n = 9\nn = 36',err:[['12','Quadriere σ: σ² = 9 = 0,25 · n.']]}],
  hint:'P(X = n) = pⁿ. σ = √(n · p · (1 − p)).'},
+
+/* ===== M6 Lernpfad Differenzengleichungen (AN 1.4, Johannes 26.12.2026, 07:38) ===== */
+{id:'m6-dg-chlor',typ:'tabelle',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.4',ti:'Chlor im Pool',text:'Im Wasser eines Pools zerfallen pro Tag 20 % des Chlors. Jeden Abend werden 30 g Chlor nachgefüllt. xₙ ist die Chlormenge in g am Abend des Tages n nach dem Nachfüllen. Es gilt xₙ₊₁ = 0,8 · xₙ + 30 mit x₀ = 100. Berechne x₁, x₂ und x₃.',
+ tab:[['','Chlor in g'],['x₁','?110'],['x₂','?118'],['x₃','?124,4']],gen:[0,0,0.05],
+ fol:{1:'0.8*c0+30',2:'0.8*c1+30'},
+ fb:['x₁ = 0,8 · x₀ + 30','x₂ = 0,8 · x₁ + 30','x₃ = 0,8 · x₂ + 30'],
+ fe:{0:[['50','Es zerfallen 20 %, also bleiben 80 %: 0,8 · 100. Du hast mit den 20 % gerechnet.'],['130','Du hast den Zerfall vergessen: Von 100 g bleiben 0,8 · 100 = 80 g, dann kommen 30 g dazu.']]},
+ hint:'Setze den vorigen Wert ein: x₁ = 0,8 · x₀ + 30, dann x₂ = 0,8 · x₁ + 30.',
+ lsg:'x₁ = 0,8 · 100 + 30 = 110\nx₂ = 0,8 · 110 + 30 = 118\nx₃ = 0,8 · 118 + 30 = 124,4\nDie Chlormenge wächst, aber immer langsamer.'},
+{id:'m6-dg-rehe',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Rehe im Revier',text:'Für die Anzahl der Rehe in einem Revier gilt xₙ₊₁ = 1,05 · xₙ − 40. Dabei ist xₙ die Anzahl nach n Jahren. Welche Aussage passt zu dieser Differenzengleichung?',
+ opts:['Jedes Jahr wächst der Bestand um 5 %, danach werden 40 Rehe erlegt.','Jedes Jahr wächst der Bestand um 105 %, danach werden 40 Rehe erlegt.','Jedes Jahr werden zuerst 40 Rehe erlegt, danach wächst der Rest um 5 %.','Der Bestand nimmt jedes Jahr um 40 Rehe ab.','Bei 1\u00a0000 Rehen bleibt der Bestand gleich.'],
+ fb:['','1,05 · xₙ heißt 100 % + 5 %: Der Bestand wächst um 5 %.','Dann wäre xₙ₊₁ = 1,05 · (xₙ − 40). In der Gleichung wird zuerst mit 1,05 multipliziert und dann 40 abgezogen.','Die Änderung ist xₙ₊₁ − xₙ = 0,05 · xₙ − 40. Sie hängt vom Bestand ab.','Bei 1\u00a0000 Rehen ist x₁ = 1\u00a0050 − 40 = 1\u00a0010. Gleich bleibt der Bestand, wenn 0,05 · x = 40 ist, also bei 800 Rehen.'],
+ hint:'1,05 = 1 + 0,05. Achte auf die Reihenfolge: zuerst multiplizieren, dann subtrahieren.',
+ lsg:'1,05 · xₙ: Der Bestand wächst um 5 %.\n− 40: Danach werden 40 Rehe erlegt.'},
+{id:'m6-dg-dosis',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.4',ti:'Die richtige Tagesdosis',text:'Ein Patient nimmt jeden Morgen dieselbe Dosis b eines Medikaments. Bis zum nächsten Morgen baut sein Körper die Hälfte des Wirkstoffs ab. Für die Wirkstoffmenge in mg direkt nach der Einnahme gilt also xₙ₊₁ = 0,5 · xₙ + b. Wie groß muss die Tagesdosis b in mg sein, damit sich die Menge bei 300 mg einpendelt?',
+ f:'150',u:'',
+ hint:'Im Gleichgewicht ändert sich nichts mehr: Setze xₙ₊₁ = xₙ = 300 ein.',
+ lsg:'300 = 0,5 · 300 + b\n300 = 150 + b\nb = 150 mg\nDann werden jeden Tag 150 mg abgebaut, und 150 mg kommen dazu.',
+ err:[['300','300 mg ist das Gleichgewicht. Gesucht ist die Dosis b: 300 = 0,5 · 300 + b.'],['600','Setze ein: 300 = 0,5 · 300 + b, also b = 300 − 150.']]},
+{id:'m6-dg-kredit',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Ein Kredit wird abbezahlt',text:'Ein Kredit über 10\u00a0000 € wird mit 4 % pro Jahr verzinst. Am Ende jedes Jahres werden nach der Verzinsung 1\u00a0500 € zurückgezahlt. xₙ ist die Restschuld in € nach n Jahren. Welche Differenzengleichung beschreibt die Restschuld?',
+ opts:['xₙ₊₁ = 1,04 · xₙ − 1\u00a0500','xₙ₊₁ = 0,04 · xₙ − 1\u00a0500','xₙ₊₁ = 1,04 · (xₙ − 1\u00a0500)','xₙ₊₁ = 1,4 · xₙ − 1\u00a0500','xₙ₊₁ = xₙ + 400 − 1\u00a0500'],
+ fb:['','0,04 · xₙ sind nur die Zinsen. Die Schuld selbst bleibt auch: xₙ + 0,04 · xₙ = 1,04 · xₙ.','So würde zuerst zurückgezahlt und dann verzinst. Hier wird zuerst verzinst.','4 % = 0,04, der Faktor ist also 1,04 und nicht 1,4.','400 € sind die Zinsen von 10\u00a0000 €. Die Zinsen werden aber jedes Jahr von der aktuellen Restschuld berechnet.'],
+ hint:'Zinsen dazu: xₙ + 0,04 · xₙ. Danach die Rückzahlung abziehen.',
+ lsg:'Nach der Verzinsung: xₙ + 0,04 · xₙ = 1,04 · xₙ\nNach der Rückzahlung: xₙ₊₁ = 1,04 · xₙ − 1\u00a0500'},
+{id:'m6-dg-aenderung',typ:'zuord',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4, AN 1.1',ti:'Absolute und relative Änderung',text:'Ordne den beiden Beschreibungen jeweils die passende Differenzengleichung aus A bis D zu.',
+ paare:[['Die absolute Änderung von Schritt zu Schritt ist immer gleich groß.','xₙ₊₁ − xₙ = 50'],['Die relative Änderung von Schritt zu Schritt ist immer gleich groß.','xₙ₊₁ − xₙ = 0,1 · xₙ']],extra:['xₙ₊₁ − xₙ = 0,1 · xₙ + 50','xₙ₊₁ − xₙ = 50 · n'],
+ hint:'Absolute Änderung: xₙ₊₁ − xₙ. Relative Änderung: [[xₙ₊₁ − xₙ | xₙ]].',
+ lsg:'xₙ₊₁ − xₙ = 50: Jeder Schritt bringt 50 dazu (linear).\nxₙ₊₁ − xₙ = 0,1 · xₙ: Die relative Änderung ist immer 0,1 = 10 % (exponentiell).'},
+{id:'m6-dg-param',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Das Gleichgewicht allgemein',text:'Für eine Differenzengleichung xₙ₊₁ = a · xₙ + b mit 0 < a < 1 nähern sich die Werte einem Gleichgewicht x. Welcher Ausdruck gibt x an?',
+ opts:['x = [[b | 1 − a]]','x = [[b | a]]','x = [[b | 1 + a]]','x = [[1 − a | b]]','x = b · (1 − a)'],
+ fb:['','Setze xₙ₊₁ = xₙ = x: Aus x = a · x + b folgt x − a · x = b.','Aus x = a · x + b folgt x − a · x = b. Beim Hinüberbringen dreht sich das Vorzeichen von a · x um.','Das ist der Kehrwert. Aus x · (1 − a) = b folgt x = b : (1 − a).','Aus x · (1 − a) = b muss man durch (1 − a) dividieren, nicht damit multiplizieren.'],
+ hint:'Im Gleichgewicht ist xₙ₊₁ = xₙ = x. Löse x = a · x + b nach x.',
+ lsg:'x = a · x + b, also x − a · x = b\nx · (1 − a) = b\nx = [[b | 1 − a]]\nProbe am Medikament: [[100 | 1 − 0,5]] = 200'},
+{id:'m6-dg-st-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Aussagen zu einer Differenzengleichung',text:'Gegeben ist die Differenzengleichung xₙ₊₁ = 0,9 · xₙ + 20 mit x₀ = 100. Welche zwei Aussagen sind richtig?',
+ opts:['x₂ = 119','Die Werte nähern sich langfristig 200.','Die Werte wachsen über alle Grenzen.','Von Schritt zu Schritt nimmt der Wert um 10 % ab.','Die absolute Änderung ist bei jedem Schritt 10.'],
+ fb:['','','Bei 200 ändert sich nichts mehr: 0,9 · 200 + 20 = 200. Darunter wachsen die Werte, kommen aber nie über 200.','Es gehen zwar 10 % weg, aber 20 kommen dazu: Von 100 auf 110 ist eine Zunahme.','x₁ − x₀ = 10, aber x₂ − x₁ = 9. Die Änderung 20 − 0,1 · xₙ wird immer kleiner.'],
+ hint:'Rechne x₁ und x₂ aus. Für das Gleichgewicht setze xₙ₊₁ = xₙ = x.',
+ lsg:'x₁ = 0,9 · 100 + 20 = 110, x₂ = 0,9 · 110 + 20 = 119 ✓\nGleichgewicht: x = 0,9 · x + 20, also 0,1 · x = 20 und x = 200 ✓'},
+{id:'m6-dg-st-luecke',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Streaming-Abos',text:'Für die Anzahl der Abonnements eines Streaming-Kanals gilt Aₙ₊₁ = 0,95 · Aₙ + 400 (n in Monaten). Jeden Monat {{werden 5 % der Abonnements gekündigt|werden 95 % der Abonnements gekündigt|kommen 5 % neue Abonnements dazu}}, und 400 neue kommen dazu. Die Anzahl bleibt gleich, wenn es {{8\u00a0000|400|7\u00a0600}} Abonnements sind.',
+ fb:['0,95 · Aₙ: 95 % bleiben, also kündigen 5 %.','Gleichgewicht: 0,05 · A = 400, also A = 8\u00a0000.'],
+ lsg:'0,95 · Aₙ: 95 % bleiben, 5 % werden gekündigt.\nGleichgewicht: A = 0,95 · A + 400, also 0,05 · A = 400 und A = 8\u00a0000.'},
+{id:'m6-dg-st-see',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.4',ti:'Phosphat im See (Typ 2)',
+ text:'Ein See enthält zu Beginn 50 Tonnen Phosphat. Jedes Jahr werden 20 % des Phosphats abgebaut oder abgeschwemmt, gleichzeitig gelangen 6 Tonnen neu in den See. xₙ ist die Phosphatmenge in Tonnen nach n Jahren.',teile:[
+ {text:'Stelle eine Differenzengleichung für xₙ₊₁ auf und berechne damit die Phosphatmenge nach 2 Jahren in Tonnen.',f:'42.8',u:'',tol:0.002,pkt:1,lsg:'xₙ₊₁ = 0,8 · xₙ + 6 mit x₀ = 50\nx₁ = 0,8 · 50 + 6 = 46\nx₂ = 0,8 · 46 + 6 = 42,8 Tonnen',err:[['32','Du hast die 6 Tonnen Zufluss vergessen: x₁ = 0,8 · 50 + 6.'],['46','Das ist x₁, die Menge nach einem Jahr.'],['9.2','Es werden 20 % abgebaut, es bleiben also 80 %: Faktor 0,8, nicht 0,2.']]},
+ {text:'Berechne, bei welcher Phosphatmenge in Tonnen sich der Gehalt langfristig einpendelt.',f:'30',u:'',tol:0.002,pkt:1,lsg:'x = 0,8 · x + 6\n0,2 · x = 6\nx = 30 Tonnen',err:[['7.5','Aus x = 0,8 · x + 6 folgt 0,2 · x = 6, also x = 6 : 0,2.']]},
+ {typ:'mc',text:'Eine neue Kläranlage halbiert den Zufluss auf 3 Tonnen pro Jahr. Welche Aussage ist dann richtig?',opts:['Der Gleichgewichtswert halbiert sich auf 15 Tonnen.','Der Gleichgewichtswert sinkt um 3 Tonnen auf 27 Tonnen.','Der Phosphatgehalt sinkt langfristig auf 0 Tonnen.','Der Gleichgewichtswert bleibt 30 Tonnen, er wird nur langsamer erreicht.'],fb:['','Neu gilt 0,2 · x = 3, also x = 15.','Solange Phosphat zufließt, bleibt etwas im See: Das Gleichgewicht ist 3 : 0,2 = 15 Tonnen.','Das Gleichgewicht hängt vom Zufluss ab: x = 3 : 0,2 = 15 Tonnen.'],pkt:1,lsg:'0,2 · x = 3, also x = 15 Tonnen: halber Zufluss, halbes Gleichgewicht.'},
+ {text:'Wie viel Prozent des Phosphats müssten jährlich abgebaut werden, damit sich bei 6 Tonnen Zufluss ein Gleichgewicht von 20 Tonnen einstellt?',f:'0.3',u:'',std:'%',tol:0.002,pkt:1,lsg:'Im Gleichgewicht wird genauso viel abgebaut, wie zufließt.\np · 20 = 6, also p = 0,3 = 30 %',err:[['0.003','Gefragt ist der Prozentsatz: 0,3 = 30 %.'],['0.7','70 % ist der Anteil, der bleibt. Abgebaut werden 30 %.']]}],
+ hint:'Es bleiben jedes Jahr 80 %, dazu kommen 6 Tonnen. Im Gleichgewicht ist xₙ₊₁ = xₙ.'},
+/* --- Übung: Differenzengleichungen (26.12.2026) --- */
+{id:'m6-pk-dg-werte',m:6,th:'Differentialrechnung',stufe:'training',gk:'AN 1.4',ti:'Zwei Schritte weiter',text:'Für die Größe einer Population gilt xₙ₊₁ = 1,2 · xₙ − 50 mit x₀ = 300. Berechne x₂.',
+ f:'322',u:'',
+ hint:'Zuerst x₁ = 1,2 · x₀ − 50, dann x₂ = 1,2 · x₁ − 50.',
+ lsg:'x₁ = 1,2 · 300 − 50 = 310\nx₂ = 1,2 · 310 − 50 = 322',
+ err:[['310','Das ist x₁. Rechne noch einen Schritt weiter: x₂ = 1,2 · 310 − 50.'],['432','Du hast die 50 vergessen, die bei jedem Schritt abgezogen werden.']]},
+{id:'m6-pk-dg-messwerte',typ:'mc',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Gleichung aus Messwerten',text:'Eine Größe wurde viermal gemessen:\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 200 | 140 | 110 | 95 |\nWelche Differenzengleichung passt zu allen Messwerten?',
+ opts:['xₙ₊₁ = 0,5 · xₙ + 40','xₙ₊₁ = 0,7 · xₙ','xₙ₊₁ = xₙ − 60','xₙ₊₁ = 0,6 · xₙ + 20','xₙ₊₁ = 0,5 · xₙ + 30'],
+ fb:['','Passt nur zum ersten Schritt: 0,7 · 140 = 98, nicht 110.','Passt nur zum ersten Schritt: 140 − 60 = 80, nicht 110.','Passt nur zum ersten Schritt: 0,6 · 140 + 20 = 104, nicht 110.','Schon der erste Schritt passt nicht: 0,5 · 200 + 30 = 130, nicht 140.'],
+ hint:'Setze Schritt für Schritt ein. Die richtige Gleichung muss alle drei Schritte liefern.',
+ lsg:'0,5 · 200 + 40 = 140 ✓\n0,5 · 140 + 40 = 110 ✓\n0,5 · 110 + 40 = 95 ✓'},
+{id:'m6-pk-dg-2aus5',typ:'mc',n:2,m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Weg vom Gleichgewicht',text:'Gegeben ist die Differenzengleichung xₙ₊₁ = 1,1 · xₙ − 30 mit x₀ = 200. Welche zwei Aussagen sind richtig?',
+ opts:['Die Werte nehmen von Schritt zu Schritt ab.','Mit dem Startwert x₀ = 300 bleiben alle Werte gleich.','Die Werte nähern sich langfristig 300.','Von Schritt zu Schritt wächst der Wert um 10 %.','x₂ = 182'],
+ fb:['','','Unter 300 ist die Änderung 0,1 · xₙ − 30 negativ: Die Werte entfernen sich immer weiter von 300.','Es kommen zwar 10 % dazu, aber 30 werden abgezogen: von 200 auf 190.','x₁ = 1,1 · 200 − 30 = 190, x₂ = 1,1 · 190 − 30 = 179.'],
+ hint:'Rechne einige Werte aus. Für das Gleichgewicht setze xₙ₊₁ = xₙ = x.',
+ lsg:'x₁ = 190, x₂ = 179, x₃ = 166,9: Die Werte nehmen ab ✓\nGleichgewicht: x = 1,1 · x − 30, also 0,1 · x = 30 und x = 300 ✓\nUnter 300 ist 0,1 · xₙ − 30 < 0: Die Werte fallen, und zwar immer schneller.'},
+{id:'m6-pk-dg-zuord',typ:'zuord',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Situationen und Gleichungen',text:'Ordne den beiden Situationen jeweils die passende Differenzengleichung aus A bis D zu.',
+ paare:[['Ein Guthaben in € wird jährlich mit 3 % verzinst. Am Jahresende werden nach der Verzinsung 500 € abgehoben.','xₙ₊₁ = 1,03 · xₙ − 500'],['Aus einem Teich verdunsten täglich 3 % des Wassers. Jeden Tag werden 500 Liter zugeleitet.','xₙ₊₁ = 0,97 · xₙ + 500']],extra:['xₙ₊₁ = 0,03 · xₙ + 500','xₙ₊₁ = 1,03 · (xₙ − 500)'],
+ hint:'3 % mehr: Faktor 1,03. 3 % weniger: Faktor 0,97. Achte auf die Reihenfolge.',
+ lsg:'Guthaben: 1,03 · xₙ (Zinsen), dann − 500\nTeich: 0,97 · xₙ (97 % bleiben), dann + 500'},
+{id:'m6-pk-dg-tee',typ:'luecke',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ1',gk:'AN 1.4',ti:'Der Tee kühlt ab',text:'Für die Temperatur Tₙ eines Tees in °C gilt näherungsweise Tₙ₊₁ = Tₙ − 0,1 · (Tₙ − 20), dabei ist n die Zeit in Minuten. Die Temperatur nähert sich {{20 °C|0 °C|10 °C}}. Je heißer der Tee ist, desto {{schneller|langsamer|gleichmäßiger}} kühlt er ab.',
+ fb:['Bei Tₙ = 20 ist die Änderung −0,1 · 0 = 0: Die Raumtemperatur 20 °C ist das Gleichgewicht.','Die Abnahme pro Minute ist 0,1 · (Tₙ − 20): Je größer der Abstand zu 20 °C, desto größer die Abnahme.'],
+ lsg:'Gleichgewicht bei Tₙ = 20 °C (Raumtemperatur)\nAbnahme pro Minute 0,1 · (Tₙ − 20): bei 90 °C sind es 7 °C, bei 40 °C nur 2 °C.'},
+{id:'m6-pk-dg-hirsche',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.4',ti:'Hirsche im Revier (Typ 2)',
+ text:'In einem Revier leben zu Beginn 480 Hirsche. Ohne Jagd würde der Bestand jedes Jahr um 25 % wachsen. Jedes Jahr werden nach dem Zuwachs 100 Hirsche erlegt. xₙ ist die Anzahl der Hirsche nach n Jahren.',teile:[
+ {text:'Stelle eine Differenzengleichung auf und berechne damit die Anzahl der Hirsche nach 2 Jahren.',f:'525',u:'',tol:0.001,pkt:1,lsg:'xₙ₊₁ = 1,25 · xₙ − 100 mit x₀ = 480\nx₁ = 1,25 · 480 − 100 = 500\nx₂ = 1,25 · 500 − 100 = 525',err:[['500','Das ist x₁, die Anzahl nach einem Jahr.'],['750','Du hast die erlegten Hirsche vergessen: x₁ = 1,25 · 480 − 100.']]},
+ {text:'Wie viele Hirsche müssten jährlich erlegt werden, damit der Bestand bei 480 Tieren bleibt?',f:'120',u:'',tol:0.001,pkt:1,lsg:'Gleich bleibt der Bestand, wenn genauso viele erlegt werden, wie dazukommen: 0,25 · 480 = 120',err:[['100','Mit 100 erlegten Hirschen wächst der Bestand: x₁ = 500.'],['600','600 = 1,25 · 480 ist der Bestand nach dem Zuwachs. Erlegt werden dürfen nur die dazugekommenen: 0,25 · 480.']]},
+ {typ:'mc',text:'Bei 100 erlegten Hirschen pro Jahr gibt es ein Gleichgewicht. Welche Aussage ist richtig?',opts:['Das Gleichgewicht liegt bei 400 Hirschen. Weil der Bestand darüber liegt, wächst er immer schneller.','Das Gleichgewicht liegt bei 400 Hirschen, der Bestand nähert sich diesem Wert.','Das Gleichgewicht liegt bei 80 Hirschen.','Das Gleichgewicht liegt bei 500 Hirschen, weil x₁ = 500 ist.'],fb:['','Über 400 ist die Änderung 0,25 · xₙ − 100 positiv und wird jedes Jahr größer: Der Bestand entfernt sich von 400.','Aus 0,25 · x = 100 folgt x = 400. 80 = 100 : 1,25 ist falsch umgeformt.','Bei 500 Hirschen ist x₁ = 1,25 · 500 − 100 = 525: Der Bestand ändert sich noch.'],pkt:1,lsg:'x = 1,25 · x − 100, also 0,25 · x = 100 und x = 400\nÜber 400 wächst der Bestand, der Zuwachs wird jedes Jahr größer: 500, 525, 556,25, …'},
+ {text:'Im ersten Jahr soll der Bestand um genau 30 Hirsche wachsen. Wie viele Hirsche dürfen dann erlegt werden?',f:'90',u:'',tol:0.001,pkt:1,lsg:'1,25 · 480 − E = 510\n600 − E = 510\nE = 90',err:[['120','Mit 120 erlegten Hirschen bleibt der Bestand gleich. Er soll aber um 30 wachsen.'],['150','Dann würde der Bestand um 30 sinken: 600 − 150 = 450.']]}],
+ hint:'Zuwachs um 25 %: Faktor 1,25. Im Gleichgewicht ist xₙ₊₁ = xₙ.'},
+{id:'m6-pk-dg-kredit',typ:'teile',m:6,th:'Differentialrechnung',stufe:'matura',format:'typ2',gk:'AN 1.4',ti:'Kredit (Typ 2, reduzierter Kontext)',
+ text:'Ein Kredit über S Euro wird jährlich mit dem Zinssatz i verzinst (i als Dezimalzahl, zum Beispiel 0,05 für 5 %). Am Ende jedes Jahres wird nach der Verzinsung die Rate R zurückgezahlt. xₙ ist die Restschuld nach n Jahren, x₀ = S.',teile:[
+ {text:'Es ist S = 20\u00a0000 €, i = 0,05 und R = 3\u00a0000 €. Berechne die Restschuld in € nach 2 Jahren.',f:'15900',u:'',tol:0.0005,pkt:1,lsg:'xₙ₊₁ = 1,05 · xₙ − 3\u00a0000\nx₁ = 1,05 · 20\u00a0000 − 3\u00a0000 = 18\u00a0000\nx₂ = 1,05 · 18\u00a0000 − 3\u00a0000 = 15\u00a0900 €',err:[['18000','Das ist x₁, die Restschuld nach einem Jahr.'],['14000','Du hast die Zinsen vergessen.'],['16050','Du hast 1,05² · 20\u00a0000 − 2 · 3\u00a0000 gerechnet. Verzinst wird aber die Restschuld nach dem ersten Jahr: x₂ = 1,05 · 18\u00a0000 − 3\u00a0000.']]},
+ {text:'Bei welcher Rate R in € bleibt eine Restschuld von 20\u00a0000 € bei i = 0,05 gleich?',f:'1000',u:'',tol:0.0005,pkt:1,lsg:'Die Rate muss genau die Zinsen decken: R = 0,05 · 20\u00a0000 = 1\u00a0000 €',err:[['21000','Dann wäre der Kredit samt Zinsen schon nach einem Jahr zurückgezahlt. Gleich bleibt die Schuld, wenn nur die Zinsen bezahlt werden.']]},
+ {typ:'mc',text:'Welche Bedingung muss gelten, damit die Restschuld im ersten Jahr sinkt?',opts:['R > i · S','R > S','R > (1 + i) · S','R < i · S'],fb:['','Dann wäre der Kredit schon nach einem Jahr zurückgezahlt. Es reicht, mehr als die Zinsen zu zahlen.','Dann wäre nach einem Jahr mehr als die ganze Schuld zurückgezahlt.','Dann zahlt man weniger als die Zinsen, und die Schuld wächst.'],pkt:1,lsg:'x₁ < x₀ bedeutet (1 + i) · S − R < S, also R > i · S: Die Rate muss größer sein als die Zinsen.'},
+ {text:'Für S = 50\u00a0000 € und R = 4\u00a0000 € sinkt die Restschuld im ersten Jahr um 1\u00a0500 €. Berechne den Zinssatz in Prozent.',f:'0.05',u:'',std:'%',tol:0.002,pkt:1,lsg:'Zinsen = 4\u00a0000 € − 1\u00a0500 € = 2\u00a0500 €\ni = 2\u00a0500 : 50\u00a0000 = 0,05 = 5 %',err:[['0.0005','Gefragt ist der Zinssatz in Prozent: 0,05 = 5 %.'],['0.03','Du hast 1\u00a0500 : 50\u00a0000 gerechnet. Die Zinsen sind aber 4\u00a0000 € − 1\u00a0500 € = 2\u00a0500 €.']]}],
+ hint:'Nach einem Jahr: x₁ = (1 + i) · S − R.'},
 /* ===== M7 ===== */
 {id:'m-i-stamm',stufe:'basis',typ:'mc',m:7,th:'Integralrechnung',ti:'Stammfunktion',text:'Welche Funktion ist eine Stammfunktion von f(x) = 3x²?',opts:['F(x) = x³ + 5','F(x) = 6x','F(x) = 3x³','F(x) = [[x³ | 3]]'],fb:['','Das ist die Ableitung von f, nicht die Stammfunktion.','Leite zur Kontrolle ab: (3x³)′ = 9x².','Leite zur Kontrolle ab: ([[x³ | 3]])′ = x².'],hint:'Probe: Die Ableitung von F muss f ergeben. Eine Konstante darf dazukommen.',lsg:'(x³ + 5)′ = 3x². Jede Funktion x³ + c ist eine Stammfunktion.'},
 {id:'m-i-berechnen',stufe:'training',m:7,th:'Integralrechnung',ti:'Bestimmtes Integral',text:'Berechne das Integral von 0 bis {b} über f(x) = 2x.',vars:{b:{w:[3,4,5,6]}},f:'b^2',u:'',hint:'Stammfunktion F(x) = x². Dann F({b}) − F(0).',lsg:'F(x) = x²: F({b}) − F(0) = {=b*b} − 0 = {=ERG}',err:[['2*b','Das ist f({b}). Du brauchst die Stammfunktion F(x) = x².']]},
@@ -4598,6 +4683,73 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   ]
  },
  {
+  "id": "v-m6-differenzengleichungen",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
+  "titel": "Differenzengleichungen",
+  "beschr": "Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Patientin bekommt ein Medikament: Jeden Morgen nimmt sie eine Tablette mit 100 mg Wirkstoff. Bis zum nächsten Morgen baut ihr Körper die Hälfte des Wirkstoffs ab.\n\n**Sie nimmt die Tablette jeden Tag. Sammelt sich der Wirkstoff in ihrem Körper immer weiter an?**\n\n[[Klick]]\n\nViele tippen auf Ja, schließlich kommen jeden Tag 100 mg dazu. Ob das stimmt, findest du in diesem Lernpfad heraus. Dazu beschreibst du die Entwicklung Schritt für Schritt mit einer **Differenzengleichung**, rechnest damit und deutest sie im Zusammenhang."
+   },
+   {
+    "typ": "text",
+    "titel": "Schritt für Schritt",
+    "text": "Am ersten Morgen (Tag 0) nimmt die Patientin die erste Tablette: Im Körper sind 100 mg. **Wie viel Wirkstoff ist am nächsten Morgen direkt nach der Einnahme im Körper?**\n\n[[Klick]]\n\nÜber Nacht wird die Hälfte abgebaut, es bleiben 50 mg. Dazu kommt die neue Tablette: 50 mg + 100 mg = 150 mg.\n\nSo geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.**\n\n| Tag n | Wirkstoff direkt nach der Einnahme in mg |\n| 0 | 100 |\n| 1 | 0,5 · 100 + 100 = 150 |\n| 2 | 0,5 · 150 + 100 = 175 |\n| 3 | 0,5 · 175 + 100 = 187,5 |\n| 4 | 0,5 · 187,5 + 100 = 193,75 |\n\nKurz schreibt man xₙ für die Menge am Tag n. Dann ist xₙ₊₁ (gelesen „x n plus 1“) die Menge am nächsten Tag. x₀ = 100 ist der Startwert.\n\n> **Differenzengleichung**\n> Eine Differenzengleichung sagt, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet:\n> ~ xₙ₊₁ = 0,5 · xₙ + 100\n> Mit dem Startwert, hier x₀ = 100, rechnet man Schritt für Schritt weiter.\n\n**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass sie die Änderung von einem Tag zum nächsten angibt, also die Differenz xₙ₊₁ − xₙ:\n\n~ xₙ₊₁ − xₙ = 100 − 0,5 · xₙ\n\nVon Tag 0 auf Tag 1 kommen 100 − 50 = 50 mg dazu, von Tag 1 auf Tag 2 nur mehr 100 − 75 = 25 mg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wohin führt das? Das Gleichgewicht",
+    "text": "Die Zunahme wird jeden Tag kleiner: 50 mg, 25 mg, 12,5 mg, … **Gibt es eine Menge, bei der sich gar nichts mehr ändert?**\n\n[[Klick]]\n\nDann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Nenne diesen Wert x und setze ihn ein:\n\n~ x = 0,5 · x + 100 | − 0,5 · x\n~ 0,5 · x = 100 | : 0,5\n~ x = 200\n\nBei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz. So soll es bei einem Medikament auch sein.\n\n> **Gleichgewicht**\n> Ändert sich der Wert nicht mehr, ist xₙ₊₁ = xₙ = x:\n> ~ x = 0,5 · x + 100 ⇒ x = 200\n> Liegt der Faktor vor xₙ zwischen 0 und 1, nähern sich die Werte dem Gleichgewicht.\n\n**Probier es aus:** Was passiert, wenn die Patientin 150 mg pro Tag nimmt (b = 150)? Und wenn ihr Körper über Nacht nur 40 % abbaut (a = 0,6)? Stell es mit den Reglern ein.\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nMit 150 mg pro Tag pendelt sich die Menge bei 300 mg ein. Baut der Körper nur 40 % ab, liegt das Gleichgewicht bei 250 mg: Aus x = 0,6 · x + 100 folgt 0,4 · x = 100."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m6-dg-chlor",
+     "m6-dg-rehe",
+     "m6-dg-dosis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Linear, exponentiell und dazwischen",
+    "text": "Lineares und exponentielles Wachstum kennst du schon. Auch sie lassen sich als Differenzengleichung schreiben. Der Unterschied steckt in der absoluten und der relativen Änderung (siehe [[Lernpfad: Änderungsraten]]):\n\n| Modell | Gleichung | Was bleibt gleich? |\n| linear | xₙ₊₁ = xₙ + d | Änderung d |\n| exponentiell | xₙ₊₁ = a · xₙ | Faktor a |\n| gemischt | xₙ₊₁ = a · xₙ + b | nichts |\n\nLinear bleibt die absolute Änderung gleich, exponentiell die relative. Beim gemischten Modell hängt die Änderung von xₙ ab.\n\n**Beispiele:** Ins Sparschwein kommen jede Woche 5 €: xₙ₊₁ = xₙ + 5. Bakterien vermehren sich um 10 % pro Stunde: xₙ₊₁ = 1,1 · xₙ. Beim Medikament wird halbiert, und 100 mg kommen dazu: xₙ₊₁ = 0,5 · xₙ + 100.\n\n**Probier es aus:** Wähle in der Animation „linear“, „exponentiell“ und „Abnahme“. Woran erkennst du die Modelle an den Punkten?\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nLinear: Die Punkte liegen auf einer Geraden, die Abstände sind immer gleich. Exponentiell: Die Abstände wachsen oder schrumpfen bei jedem Schritt mit demselben Faktor. Gemischt mit 0 < a < 1: Die Punkte nähern sich dem Gleichgewicht.\n\nBei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus dem Text aufstellen",
+    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Um 10 % mehr: Faktor 1,1. Um 10 % weniger: Faktor 0,9.\n> Feste Mengen dazu oder weg: + b oder − b.\n> Zuerst multiplizieren, dann addieren heißt a · xₙ + b. Auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m6-dg-kredit",
+     "m6-dg-aenderung",
+     "m6-dg-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | So geht es |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.\n\n**Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-dg-st-2aus5",
+     "m6-dg-st-luecke",
+     "m6-dg-st-see"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
   "v": 9,
@@ -6419,10 +6571,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-binomialverteilung",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Produktsatz, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
+  "v": 2,
+  "neu": "Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
   "titel": "Binomialverteilung",
-  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Produktsatz (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
+  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -6431,8 +6583,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Lauter Treffer: der Produktsatz",
-    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Produktsatz**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
+    "titel": "Lauter Treffer: die Multiplikationsregel",
+    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
    },
    {
     "typ": "text",
@@ -6568,7 +6720,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wann ist X binomialverteilt?",
-    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Der Produktsatz gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
+    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Die Multiplikationsregel gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
    },
    {
     "typ": "aufgaben",
@@ -6582,7 +6734,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Produktsatz | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
+    "text": "| Was? | Formel oder Regel |\n| Multiplikations­regel | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
    },
    {
     "typ": "aufgaben",
@@ -12056,6 +12208,23 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m6-differenzengleichungen",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Differenzengleichungen",
+  "beschr": "Passt zum Lernpfad „Differenzengleichungen“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-pk-dg-werte",
+   "m6-pk-dg-messwerte",
+   "m6-pk-dg-2aus5",
+   "m6-pk-dg-zuord",
+   "m6-pk-dg-tee",
+   "m6-pk-dg-hirsche",
+   "m6-pk-dg-kredit"
+  ]
+ },
+ {
   "id": "pk-m6-ableitungsregeln",
   "m": 6,
   "v": 1,
@@ -13954,7 +14123,7 @@ function bbSim(box,modus){
     else{let km=0;cnt.forEach((c,k)=>{if(c>cnt[km])km=k});pd.textContent=`Am häufigsten war bisher X = ${km} (relative Häufigkeit ${abZ(cnt[km]/S,3)}).`+(S>=1000?' Bei so vielen Serien liegen die Säulen meist nahe bei den Strichen.':'')}}
   neu();mal()}
 ANIM.basketball={unter:'Ben wirft eine Serie von 10 Freiwürfen. Er trifft jeden Wurf mit der Wahrscheinlichkeit 0,6. Unten steht für jeden Wurf T (Treffer) oder F (Fehlwurf).',init(box){bbSim(box,'serie')}};
-ANIM['basketball-pfad']={unter:'Unter jedem Wurf steht seine Wahrscheinlichkeit: 0,6 für einen Treffer, 0,4 für einen Fehlwurf. Nach dem Produktsatz ist das Produkt die Wahrscheinlichkeit genau dieser Folge.',init(box){bbSim(box,'pfad')}};
+ANIM['basketball-pfad']={unter:'Unter jedem Wurf steht seine Wahrscheinlichkeit: 0,6 für einen Treffer, 0,4 für einen Fehlwurf. Nach der Multiplikationsregel ist das Produkt die Wahrscheinlichkeit genau dieser Folge.',init(box){bbSim(box,'pfad')}};
 ANIM['basketball-verteilung']={unter:'Jede Serie liefert einen Wert von X. Blaue Säulen: relative Häufigkeiten deiner Serien. Schwarze Striche: Wahrscheinlichkeiten nach der Bernoulli-Formel. Mit den Reglern änderst du n und p.',init(box){bbSim(box,'verteilung')}};
 ANIM['basketball-sigma']={unter:'Das Dreieck markiert den Erwartungswert E(X) = n · p. Das orange Band reicht von μ − σ bis μ + σ. Oben der Mittelwert der Trefferzahlen aller bisherigen Serien.',init(box){bbSim(box,'sigma')}};
 /* Unvollständiger Baum für 10 Würfe, wächst von links nach rechts (Johannes 25.12., 20:29).
@@ -14633,6 +14802,48 @@ ANIM.nvrechner={unter:'Masse der Äpfel mit μ = 180 g und σ = 20 g: Wähle die
 ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze k wandert mit.',init(box){nvBox(box,'quantil')}};
 ANIM.nvintervall={unter:'Gib die Wahrscheinlichkeit γ des Bereichs um μ vor. Links und rechts bleibt jeweils die Hälfte des Rests.',init(box){nvBox(box,'nvintervall')}};
 
+/* ---------- patch115: M6 Differenzengleichungen (AN 1.4, Johannes 26.12., 07:38) ----------
+   differenzen: x(n+1) = a · x(n) + b mit Reglern für a, b, Startwert x0 und Anzahl der Schritte.
+   Punkte (keine Linie, die Werte gibt es nur für ganze n), Gleichgewicht b / (1 − a) orange gestrichelt. */
+const dgSub=n=>String(n).replace(/\d/g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
+function dgBox(box){
+  box.classList.add('par');const id='dg'+(++AB_N);let a=0.5,b=100,x0=100,N=10;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d0=animCtl(box);const S={};
+  abPresets(d0,[['Medikament',[0.5,100,100]],['linear',[1,20,50]],['exponentiell',[1.1,0,50]],['Abnahme',[0.8,0,400]]],null,v=>{S.a.set(v[0]);S.b.set(v[1]);S.x.set(v[2])});
+  d0.querySelector('.par-bsp').textContent='Beispiel:';d0.querySelector('button').setAttribute('aria-pressed','true');
+  const d1=animCtl(box);d1.classList.add('par-sl');
+  S.a=animSlider(d1,'Faktor a',0,1.3,0.05,a,v=>'a = '+abZ(v,2),v=>{a=v;mal()});
+  S.b=animSlider(d1,'Summand b',-100,200,10,b,v=>'b = '+abZ(v,0),v=>{b=v;mal()});
+  const d2=animCtl(box);d2.classList.add('par-sl');
+  S.x=animSlider(d2,'Startwert x₀',0,400,10,x0,v=>'x₀ = '+abZ(v,0),v=>{x0=v;mal()});
+  animSlider(d2,'Anzahl der Schritte',0,15,1,N,v=>'bis x'+dgSub(v),v=>{N=v;mal()});
+  function mal(){const W=560,H=330,F=abFeld({W,L:62,R:20,T:34,B:292,xa:0,xb:15,ya:0,yb:450,xs:1,ys:50,id,ex:'Schritt n',ey:'xₙ'});let q=F.s;const X=F.X,Y=F.Y;
+    const xs=[x0];for(let k=1;k<=15;k++)xs.push(a*xs[k-1]+b);
+    const gl=Math.abs(a-1)>1e-9?b/(1-a):null;
+    const zeigeGl=gl!=null&&Math.abs(b)>1e-9&&gl>=0&&gl<=450;
+    if(zeigeGl){q+=`<line x1="${f1(X(0))}" y1="${f1(Y(gl))}" x2="${f1(X(15))}" y2="${f1(Y(gl))}" stroke="#e67e22" stroke-width="2.4" stroke-dasharray="8 5"/>`;
+      q+=abT(X(0)+12,gl>400?Y(gl)+20:Y(gl)-9,'Gleichgewicht '+abZ(gl,1),{a:'start',c:'#b9600f',s:13})}
+    let raus=false;
+    for(let k=0;k<=N;k++){const v=xs[k];if(v<-1e-9||v>450+1e-9){raus=true;continue}q+=abPkt(X(k),Y(v),k===N?'#c0392b':'#1f4e9e',k===N?7:5.5)}
+    const yN=xs[N];if(yN>=0&&yN<=450){const nah=zeigeGl&&Math.abs(Y(yN)-Y(gl))<18,unten=yN>380||(nah&&yN<=gl);q+=abT(X(N)+(N>12?-10:10),Y(yN)+(unten?22:-12),'x'+dgSub(N)+' = '+abZ(yN,1),{a:N>12?'end':'start',c:'#c0392b',s:13})}
+    const term='xₙ₊₁ = '+(Math.abs(a-1)<1e-9?'':abZ(a,2)+' · ')+'xₙ'+(b>0?' + '+abZ(b,0):b<0?' − '+abZ(-b,0):'');
+    pf.textContent=term+',  x₀ = '+abZ(x0,0);
+    ps.textContent=[1,2,3].map(k=>'x'+dgSub(k)+' = '+abZ(xs[k],2)).join(',  ');
+    let t;
+    if(Math.abs(a-1)<1e-9)t=b>0?'Linear: Bei jedem Schritt kommen '+abZ(b,0)+' dazu.':b<0?'Linear: Bei jedem Schritt gehen '+abZ(-b,0)+' weg.':'Konstant: Der Wert ändert sich nicht.';
+    else if(Math.abs(b)<1e-9&&a>1e-9)t=a<1?'Exponentielle Abnahme: Bei jedem Schritt gehen '+abZ(100*(1-a),0)+' % weg, die Werte nähern sich 0.':'Exponentielles Wachstum: Bei jedem Schritt kommen '+abZ(100*(a-1),0)+' % dazu.';
+    else if(a<1e-9)t='Mit a = 0 zählt der alte Wert nicht: Ab x₁ sind alle Werte '+abZ(b,0)+'.';
+    else if(Math.abs(x0-gl)<1e-9)t='Der Startwert ist schon das Gleichgewicht: Alle Werte bleiben '+abZ(gl,1)+'.';
+    else if(a<1)t='Die Werte nähern sich dem Gleichgewicht '+abZ(gl,1)+', erreichen es aber nie ganz.';
+    else t='Die Werte entfernen sich vom Gleichgewicht '+abZ(gl,1)+(x0<gl?' nach unten.':' nach oben.');
+    if(raus)t+=' Einige Werte liegen außerhalb des Bildes.';
+    pd.className='par-d ok';pd.textContent=t;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Punkte x₀ bis x'+dgSub(N)+' für '+term+', x₀ = '+abZ(x0,0)+'. '+t)}">${q}</svg>`}
+  mal()}
+ANIM.differenzen={unter:'Stelle a, b und den Startwert x₀ ein. Die Punkte zeigen x₀, x₁, x₂, … Orange gestrichelt: das Gleichgewicht, bei dem sich der Wert nicht mehr ändert.',init(box){dgBox(box)}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -15241,7 +15452,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

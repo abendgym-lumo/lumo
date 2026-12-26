@@ -253,6 +253,73 @@
   ]
  },
  {
+  "id": "v-m6-differenzengleichungen",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Medikament mit täglicher Einnahme als roter Faden, Gleichgewicht, lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich), Animation mit Reglern.",
+  "titel": "Differenzengleichungen",
+  "beschr": "Schritt für Schritt rechnen (AN 1.4): Eine Patientin nimmt täglich 100 mg, über Nacht wird die Hälfte abgebaut. Differenzengleichung xₙ₊₁ = a · xₙ + b, Änderung pro Schritt, Gleichgewicht („sammelt sich der Wirkstoff an?“), lineare und exponentielle Modelle, Aufstellen aus dem Text (Fischteich, Kredit), mit Technologie. Eine Animation mit Reglern. Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Patientin bekommt ein Medikament: Jeden Morgen nimmt sie eine Tablette mit 100 mg Wirkstoff. Bis zum nächsten Morgen baut ihr Körper die Hälfte des Wirkstoffs ab.\n\n**Sie nimmt die Tablette jeden Tag. Sammelt sich der Wirkstoff in ihrem Körper immer weiter an?**\n\n[[Klick]]\n\nViele tippen auf Ja, schließlich kommen jeden Tag 100 mg dazu. Ob das stimmt, findest du in diesem Lernpfad heraus. Dazu beschreibst du die Entwicklung Schritt für Schritt mit einer **Differenzengleichung**, rechnest damit und deutest sie im Zusammenhang."
+   },
+   {
+    "typ": "text",
+    "titel": "Schritt für Schritt",
+    "text": "Am ersten Morgen (Tag 0) nimmt die Patientin die erste Tablette: Im Körper sind 100 mg. **Wie viel Wirkstoff ist am nächsten Morgen direkt nach der Einnahme im Körper?**\n\n[[Klick]]\n\nÜber Nacht wird die Hälfte abgebaut, es bleiben 50 mg. Dazu kommt die neue Tablette: 50 mg + 100 mg = 150 mg.\n\nSo geht es jeden Tag weiter: **die Hälfte vom Vortag plus 100 mg.**\n\n| Tag n | Wirkstoff direkt nach der Einnahme in mg |\n| 0 | 100 |\n| 1 | 0,5 · 100 + 100 = 150 |\n| 2 | 0,5 · 150 + 100 = 175 |\n| 3 | 0,5 · 175 + 100 = 187,5 |\n| 4 | 0,5 · 187,5 + 100 = 193,75 |\n\nKurz schreibt man xₙ für die Menge am Tag n. Dann ist xₙ₊₁ (gelesen „x n plus 1“) die Menge am nächsten Tag. x₀ = 100 ist der Startwert.\n\n> **Differenzengleichung**\n> Eine Differenzengleichung sagt, wie man aus einem Wert xₙ den nächsten Wert xₙ₊₁ berechnet:\n> ~ xₙ₊₁ = 0,5 · xₙ + 100\n> Mit dem Startwert, hier x₀ = 100, rechnet man Schritt für Schritt weiter.\n\n**Warum heißt sie Differenzengleichung?** Man kann sie auch so umschreiben, dass sie die Änderung von einem Tag zum nächsten angibt, also die Differenz xₙ₊₁ − xₙ:\n\n~ xₙ₊₁ − xₙ = 100 − 0,5 · xₙ\n\nVon Tag 0 auf Tag 1 kommen 100 − 50 = 50 mg dazu, von Tag 1 auf Tag 2 nur mehr 100 − 75 = 25 mg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wohin führt das? Das Gleichgewicht",
+    "text": "Die Zunahme wird jeden Tag kleiner: 50 mg, 25 mg, 12,5 mg, … **Gibt es eine Menge, bei der sich gar nichts mehr ändert?**\n\n[[Klick]]\n\nDann wäre die Menge am nächsten Tag gleich groß wie heute: xₙ₊₁ = xₙ. Nenne diesen Wert x und setze ihn ein:\n\n~ x = 0,5 · x + 100 | − 0,5 · x\n~ 0,5 · x = 100 | : 0,5\n~ x = 200\n\nBei 200 mg baut der Körper über Nacht genau 100 mg ab, und die neue Tablette bringt genau 100 mg. **Der Wirkstoff sammelt sich also nicht immer weiter an: Die Menge nähert sich 200 mg**, erreicht den Wert aber nie ganz. So soll es bei einem Medikament auch sein.\n\n> **Gleichgewicht**\n> Ändert sich der Wert nicht mehr, ist xₙ₊₁ = xₙ = x:\n> ~ x = 0,5 · x + 100 ⇒ x = 200\n> Liegt der Faktor vor xₙ zwischen 0 und 1, nähern sich die Werte dem Gleichgewicht.\n\n**Probier es aus:** Was passiert, wenn die Patientin 150 mg pro Tag nimmt (b = 150)? Und wenn ihr Körper über Nacht nur 40 % abbaut (a = 0,6)? Stell es mit den Reglern ein.\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nMit 150 mg pro Tag pendelt sich die Menge bei 300 mg ein. Baut der Körper nur 40 % ab, liegt das Gleichgewicht bei 250 mg: Aus x = 0,6 · x + 100 folgt 0,4 · x = 100."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m6-dg-chlor",
+     "m6-dg-rehe",
+     "m6-dg-dosis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Linear, exponentiell und dazwischen",
+    "text": "Lineares und exponentielles Wachstum kennst du schon. Auch sie lassen sich als Differenzengleichung schreiben. Der Unterschied steckt in der absoluten und der relativen Änderung (siehe [[Lernpfad: Änderungsraten]]):\n\n| Modell | Gleichung | Was bleibt gleich? |\n| linear | xₙ₊₁ = xₙ + d | Änderung d |\n| exponentiell | xₙ₊₁ = a · xₙ | Faktor a |\n| gemischt | xₙ₊₁ = a · xₙ + b | nichts |\n\nLinear bleibt die absolute Änderung gleich, exponentiell die relative. Beim gemischten Modell hängt die Änderung von xₙ ab.\n\n**Beispiele:** Ins Sparschwein kommen jede Woche 5 €: xₙ₊₁ = xₙ + 5. Bakterien vermehren sich um 10 % pro Stunde: xₙ₊₁ = 1,1 · xₙ. Beim Medikament wird halbiert, und 100 mg kommen dazu: xₙ₊₁ = 0,5 · xₙ + 100.\n\n**Probier es aus:** Wähle in der Animation „linear“, „exponentiell“ und „Abnahme“. Woran erkennst du die Modelle an den Punkten?\n\n[[Animation differenzen]]\n\n[[Klick]]\n\nLinear: Die Punkte liegen auf einer Geraden, die Abstände sind immer gleich. Exponentiell: Die Abstände wachsen oder schrumpfen bei jedem Schritt mit demselben Faktor. Gemischt mit 0 < a < 1: Die Punkte nähern sich dem Gleichgewicht.\n\nBei linearen und exponentiellen Modellen geht es auch ohne Schritt für Schritt: xₙ = x₀ + n · d bzw. xₙ = x₀ · aⁿ."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus dem Text aufstellen",
+    "text": "In einem Teich leben 1 000 Fische. Ohne Fischen würde der Bestand pro Jahr um 10 % wachsen. Jedes Jahr werden nach dem Zuwachs 150 Fische gefangen. **Stelle eine Differenzengleichung für die Anzahl xₙ nach n Jahren auf.**\n\n[[Klick]]\n\nZuerst der Zuwachs um 10 %, also Faktor 1,1, dann der Fang:\n\n~ xₙ₊₁ = 1,1 · xₙ − 150\n\nDer Startwert ist x₀ = 1 000. Die Reihenfolge zählt: Würde zuerst gefangen, wäre es xₙ₊₁ = 1,1 · (xₙ − 150).\n\n**Kann man auf Dauer jedes Jahr 150 Fische fangen?**\n\n[[Klick]]\n\n| n | 0 | 1 | 2 | 3 |\n| xₙ | 1 000 | 950 | 895 | 834,5 |\n\nDer Bestand sinkt, und zwar immer schneller. Das Gleichgewicht liegt bei 1 500 Fischen (aus x = 1,1 · x − 150 folgt 0,1 · x = 150). Weil der Faktor 1,1 größer als 1 ist, entfernen sich die Werte davon: Unter 1 500 Fischen ist der Zuwachs kleiner als der Fang. Im 12. Jahr wäre der Teich leer.\n\n> **Differenzengleichung aufstellen**\n> Um 10 % mehr: Faktor 1,1. Um 10 % weniger: Faktor 0,9.\n> Feste Mengen dazu oder weg: + b oder − b.\n> Zuerst multiplizieren, dann addieren heißt a · xₙ + b. Auf die Reihenfolge im Text achten.\n\n**Wie viele Fische darf man höchstens fangen, damit der Bestand nicht sinkt?**\n\n[[Klick]]\n\nHöchstens so viele, wie dazukommen: 10 % von 1 000, also 100 Fische pro Jahr.\n\n**Mit Technologie:** In GeoGebra liefert Iterationsliste(1.1x - 150, 1000, 12) die Werte x₀ bis x₁₂. Am TI-Nspire tippst du 1000 und Enter, dann 1.1·ans − 150 und drückst mehrmals Enter. In einer Tabellenkalkulation ziehst du die Formel =1,1*A1-150 nach unten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m6-dg-kredit",
+     "m6-dg-aenderung",
+     "m6-dg-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | So geht es |\n| Differenzen­gleichung | sagt, wie man aus xₙ den nächsten Wert xₙ₊₁ berechnet, z. B. xₙ₊₁ = 0,5 · xₙ + 100 |\n| Startwert | x₀, damit rechnet man Schritt für Schritt weiter |\n| Änderung pro Schritt | xₙ₊₁ − xₙ |\n| linear | xₙ₊₁ = xₙ + d: absolute Änderung konstant |\n| exponentiell | xₙ₊₁ = a · xₙ: relative Änderung konstant |\n| Gleichgewicht | xₙ₊₁ = xₙ = x setzen und nach x lösen |\n| Verhalten | 0 < a < 1: Die Werte nähern sich dem Gleichgewicht. a > 1: Sie entfernen sich davon. |\n| aufstellen | um 10 % mehr: Faktor 1,1, um 10 % weniger: Faktor 0,9, Reihenfolge beachten |\n\nTechnologie: GeoGebra Iterationsliste(Funktion, Startwert, Anzahl), am TI-Nspire mit ans, oder eine Tabellenkalkulation.\n\n**Typische Fehler:** mit dem Prozentsatz statt mit dem Faktor rechnen (0,2 statt 0,8), die Reihenfolge vertauschen (a · (xₙ + b) statt a · xₙ + b), den festen Summanden vergessen, beim zweiten Schritt wieder mit x₀ rechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m6-dg-st-2aus5",
+     "m6-dg-st-luecke",
+     "m6-dg-st-see"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-ableitungsregeln",
   "m": 6,
   "v": 9,
@@ -2074,10 +2141,10 @@
  {
   "id": "v-m6-binomialverteilung",
   "m": 6,
-  "v": 1,
-  "neu": "Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Produktsatz, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
+  "v": 2,
+  "neu": "Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.",
   "titel": "Binomialverteilung",
-  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Produktsatz (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
+  "beschr": "Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2086,8 +2153,8 @@
    },
    {
     "typ": "text",
-    "titel": "Lauter Treffer: der Produktsatz",
-    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Produktsatz**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
+    "titel": "Lauter Treffer: die Multiplikationsregel",
+    "text": "Jeder Freiwurf hat nur zwei Ausgänge: **Treffer T** mit der Wahrscheinlichkeit 0,6 oder **Fehlwurf F** mit der Wahrscheinlichkeit 1 − 0,6 = 0,4. Wir nehmen an, dass Ben bei jedem Wurf gleich gut trifft, egal wie der Wurf davor ausgegangen ist.\n\n**Wie wahrscheinlich ist eine perfekte Serie mit 10 Treffern?**\n\n[[Bild baum10a]]\n\nDer vollständige Baum hätte 2[[^10]] = 1024 Pfade. Gezeichnet sind nur zwei. Zur Erinnerung:\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n\n[[Klick]]\n\n~ P(X = 10) = 0,6 · 0,6 · … · 0,6 = 0,6[[^10]] ≈ 0,006\n\nNur in etwa 6 von 1000 Serien trifft Ben alle 10 Würfe. Auch zu 10 Fehlwürfen gehört nur ein Pfad:\n\n~ P(X = 0) = 0,4[[^10]] ≈ 0,0001"
    },
    {
     "typ": "text",
@@ -2223,7 +2290,7 @@
    {
     "typ": "text",
     "titel": "Wann ist X binomialverteilt?",
-    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Der Produktsatz gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
+    "text": "**Darf man die Bernoulli-Formel immer verwenden, wenn etwas gezählt wird?** Nur, wenn die Situation so aufgebaut ist wie Bens Serie:\n\n> **X ist binomialverteilt, wenn …**\n> | Bedingung | bei Ben |\n> | ein Versuch n-mal wiederholt wird, n steht fest | 10 Würfe |\n> | jeder Versuch nur zwei Ausgänge hat | Treffer oder Fehlwurf |\n> | die Erfolgswahrscheinlichkeit p immer gleich bleibt | immer 0,6 |\n> | sich die Versuche nicht beeinflussen (unabhängig) | Ben bleibt gleich gut |\n> X ist dabei die Anzahl der Erfolge.\n\nBei Ben ist das ein **Modell**: Wird er nervös oder müde, stimmt es nicht mehr ganz.\n\nTypisch ist das Ziehen aus einer Urne. Sie enthält 6 rote und 4 weiße Kugeln, also wieder p = 0,6 für Rot. Es wird 3-mal gezogen, X ist die Anzahl der roten Kugeln.\n\n[[Bild urnen]]\n\n[[Spalten]]\n\n**Mit Zurücklegen**\n\nDie Kugel kommt zurück, P(rot) ist bei jedem Zug 0,6. X ist binomialverteilt:\n\n~ P(X = 3) = 0,6[[^3]] = 0,216\n\n[[Spalte]]\n\n**Ohne Zurücklegen**\n\nNach jedem roten Zug sind weniger rote Kugeln in der Urne, p ändert sich. X ist **nicht** binomialverteilt. Die Multiplikationsregel gilt aber weiter:\n\n~ P(X = 3) = [[6 | 10]] · [[5 | 9]] · [[4 | 8]] = [[1 | 6]] ≈ 0,167\n\n[[/Spalten]]\n\n**Sehr große Mengen:** Werden 10 Mädchen aus allen Neugeborenen eines Jahres ausgewählt, ist das zwar ohne Zurücklegen, aber p ändert sich dabei praktisch nicht. Dann nimmt man X **modellhaft** als binomialverteilt an. So steht es auch in Matura-Aufgaben."
    },
    {
     "typ": "aufgaben",
@@ -2237,7 +2304,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Was? | Formel oder Regel |\n| Produktsatz | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
+    "text": "| Was? | Formel oder Regel |\n| Multiplikations­regel | Wahrscheinlich­keiten entlang eines Pfades multiplizieren |\n| genau k Erfolge | P(X = k) = [[n über k]] · p[[^k]] · (1 − p)[[^n − k]] |\n| kein Erfolg, lauter Erfolge | P(X = 0) = (1 − p)[[^n]], P(X = n) = p[[^n]] |\n| mindestens ein Erfolg | P(X ≥ 1) = 1 − (1 − p)[[^n]] |\n| Wie oft? | 1 − (1 − p)[[^n]] ≥ q nach n lösen, aufrunden |\n| Erwartungswert | E(X) = n · p |\n| Standard­abweichung | σ = √(n · p · (1 − p)) |\n| binomial­verteilt? | n fest, zwei Ausgänge, p gleich, unabhängig |\n| Urne | mit Zurücklegen binomialverteilt, ohne Zurücklegen nicht (außer bei sehr großen Mengen, modellhaft) |\n\nTechnologie: GeoGebra Binomial(n, p, k, false) für P(X = k) und Binomial(n, p, k, true) für P(X ≤ k), am TI-Nspire binomPdf und binomCdf.\n\n**Typische Fehler:** den Binomialkoeffizienten vergessen (das ist nur ein einzelner Pfad), „höchstens“ und „weniger als“ verwechseln, bei „mindestens einer“ Wahrscheinlichkeiten addieren statt mit dem Gegenereignis zu rechnen, bei „Wie oft“ abrunden oder das Ungleichheitszeichen nicht umdrehen, Varianz und Standardabweichung verwechseln, ohne Zurücklegen trotzdem mit der Binomialverteilung rechnen."
    },
    {
     "typ": "aufgaben",
