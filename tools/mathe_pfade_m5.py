@@ -973,8 +973,8 @@ Wie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minu
 
 Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 
-~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1)
-~ = (3 | 2 | 3) = L
+~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]
+~ = [[vek 3; 2; 3]] = L
 
 > **Vektor zwischen zwei Punkten**
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
@@ -1021,13 +1021,13 @@ Auch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL
 Sie ist um die Hälfte von [[→FL]] weitergekommen:
 
 ~ M = F + 0,5 · [[→FL]]
-~ = (4 − 0,5 | 4 − 1 | 2 + 0,5)
-~ = (3,5 | 3 | 2,5)
+~ = [[vek 4 − 0,5; 4 − 1; 2 + 0,5]]
+~ = [[vek 3,5; 3; 2,5]]
 
 Kürzer rechnet man mit dem Mittelwert der Koordinaten:
 
-~ M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2)
-~ = (3,5 | 3 | 2,5)
+~ M = (F + L) : 2 = [[vek 7 : 2; 6 : 2; 5 : 2]]
+~ = [[vek 3,5; 3; 2,5]]
 
 > **Rechnen mit Vektoren im Raum**
 > Man rechnet Koordinate für Koordinate:
@@ -1053,8 +1053,8 @@ Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum s
 Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
 
 ~ G = A + [[→a]] + [[→b]] + [[→c]]
-~ = (3 − 3 − 1 | 5 + 1 + 1 | 3)
-~ = (−1 | 7 | 3)
+~ = [[vek 3 − 3 − 1; 5 + 1 + 1; 3]]
+~ = [[vek −1; 7; 3]]
 
 > **Spat (Parallelepiped)**
 > Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus.""")
@@ -1100,7 +1100,7 @@ A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-s
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1119,7 +1119,7 @@ T('Worum geht es?', """In einem Ort am Land werden Pakete mit Drohnen zugestellt
 
 In 5 Sekunden kommt sie 5-mal so weit:
 
-~ X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15)
+~ X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]]
 
 Nach 5 Sekunden ist die Drohne 15 m hoch.
 
@@ -1139,7 +1139,7 @@ T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in
 
 Für jedes t gilt:
 
-~ g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]
+~ g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
 
 Setzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.
 
@@ -1155,14 +1155,14 @@ Als Richtungsvektor nimmt man [[→PQ]] = Q − P:
 
 ~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]
 
-~ h: X = (10 | 0 | 0) + s · [[vek 6; 18; 9]]
+~ h: X = [[vek 10; 0; 0]] + s · [[vek 6; 18; 9]]
 
 Für s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.
 
-Ist h eine andere Gerade als g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:
+Ist h eine andere Gerade als g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:
 
-~ g: X = (16 | 18 | 9) + t · [[vek 2; 6; 3]]
-~ g: X = (10 | 0 | 0) + t · [[vek −4; −12; −6]]
+~ g: X = [[vek 16; 18; 9]] + t · [[vek 2; 6; 3]]
+~ g: X = [[vek 10; 0; 0]] + t · [[vek −4; −12; −6]]
 
 Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.
 
@@ -1170,11 +1170,11 @@ Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für 
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
-T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
+T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
 
 [[Klick]]
 
-In X = (10 | 0 | 0) + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:
+In X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:
 
 ~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7
 
@@ -1194,17 +1194,17 @@ Nach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann
 
 > **Bewegung auf einer Geraden**
 > ~ X = P + t · [[→v]]
-> t ist die Zeit, P der Ort zur Zeit t = 0 und [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
+> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
 
 A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**
 
 [[Bild drohnekran]]
 
 [[Klick]]
 
-Man setzt den Punkt für X ein. Die Vektorgleichung (28 | 54 | 27) = (10 | 0 | 0) + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:
+Man setzt den Punkt für X ein. Die Vektorgleichung [[vek 28; 54; 27]] = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:
 
 | | Kran K | t |
 | I | 28 = 10 + 2t | 9 |
@@ -1237,11 +1237,11 @@ Ja: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist e
 | schneidend | nicht parallel, genau ein gemeinsamer Punkt |
 | windschief | nicht parallel, kein gemeinsamer Punkt |
 
-Zwei Beispiele zur Drohne A mit g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]:
+Zwei Beispiele zur Drohne A mit g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]:
 
-Drohne D fliegt auf X = (14 | 12 | 6) + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.
+Drohne D fliegt auf X = [[vek 14; 12; 6]] + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.
 
-Drohne E fliegt auf X = (0 | 10 | 5) + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.
+Drohne E fliegt auf X = [[vek 0; 10; 5]] + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.
 
 > **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**
 > Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.
@@ -1249,8 +1249,8 @@ Drohne E fliegt auf X = (0 | 10 | 5) + u · [[vek 4; 12; 6]]. Auch hier sind die
 
 T('Schneiden oder windschief?', """Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:
 
-~ B: X = (5 | 45 | 20) + t · [[vek 3; −3; 0]]
-~ C: X = (50 | 24 | 0) + t · [[vek −3; 3; 3]]
+~ B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]]
+~ C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]]
 
 Keiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**
 
@@ -1260,8 +1260,8 @@ Keiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kr
 
 Zum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:
 
-~ (10 | 0 | 0) + t · [[vek 2; 6; 3]]
-~ = (5 | 45 | 20) + s · [[vek 3; −3; 0]]
+~ [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]
+~ = [[vek 5; 45; 20]] + s · [[vek 3; −3; 0]]
 
 | | A und B |
 | I | 10 + 2t = 5 + 3s |
@@ -1283,7 +1283,7 @@ Aus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 u
 
 Probe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:
 
-~ S = (10 | 0 | 0) + 8 · [[vek 2; 6; 3]] = (26 | 48 | 24)
+~ S = [[vek 10; 0; 0]] + 8 · [[vek 2; 6; 3]] = [[vek 26; 48; 24]]
 
 Weil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.
 
@@ -1310,7 +1310,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
                         'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',

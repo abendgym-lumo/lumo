@@ -689,7 +689,7 @@ function skizzeSVG(s,vals,ex){if(!s)return'';const V=vals||{},tx=x=>tplRaw(Strin
   (s.namen||[]).forEach(n=>{const q=Q(n);let v=[q[0]-C[0],q[1]-C[1]];const L=Math.hypot(...v)||1;v=[v[0]/L,v[1]/L];lab.push(T(q[0]+v[0]*16,q[1]+v[1]*16+5,n,{s:16}))});
   (s.texte||[]).forEach(q=>{lab.push(T(X(q.x),Y(q.y),tx(q.t),{a:q.a,c:q.c,s:q.s,b:q.b}))});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(tx(s.alt||'Skizze'))}"><rect width="${W}" height="${H}" fill="#fff"/>${o}${lab.join('')}</svg>`}
-const skizzeHTML=(s,vals,ex)=>s?`<figure class="skizze">${skizzeSVG(s,vals,ex)}${s.unter?`<figcaption class="pcap">${tpl(s.unter,vals||{},ex||{})}</figcaption>`:''}</figure>`:'';
+const skizzeHTML=(s,vals,ex)=>s&&s.bild?bildTaskHTML(s.bild):s?`<figure class="skizze">${skizzeSVG(s,vals,ex)}${s.unter?`<figcaption class="pcap">${tpl(s.unter,vals||{},ex||{})}</figcaption>`:''}</figure>`:'';
 function graphSVG(g,vals,opt){
   if(!g)return'';
   const W=560,Hh=340,L=58,R=24,T=36,B=50;const {x0,x1,y0,y1,X,Y}=gSkala(g);
@@ -1920,7 +1920,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -2191,7 +2191,7 @@ function mcCheck(t,key,I,tol){
     return{ok:false,ans,code:'mc'+wrong.join('+'),msg:`${n-wrong.length} von ${n} Kreuzen ${n-wrong.length===1?'stimmt':'stimmen'}.`+(fbs.length?' '+fbs.join(' '):'')}}
   if(t.typ==='klick')return klickCheck(t,key,I);
   if(t.typ==='einordnen')return einCheck(t,key,I);
-  if(t.typ==='tabelle'){const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
+  if(t.typ==='tabelle'){if(t.pfeile){TVAL[key+'|'+t.id]=tbCells(t).map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});const pz=pfzCheck(t,key);if(pz)return pz}const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
     const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?calcFn(tbRoh(x,TT[n]),TT[n].v):null);const HC=v.map(tbHatC);
     const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
@@ -6181,9 +6181,9 @@ ANIM.pfeilkette={unter:'Beide Gruppen starten im Posten A = (1 | 2). Der Knopf z
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const TX=[['Start in A = (1 | 2)','Gruppe 1 läuft in zwei Stücken mit einem Richtungswechsel, Gruppe 2 geradlinig. Kommen beide am selben Punkt an?'],
-    ['B = A + [[vek 4; 2]] = (5 | 4)','Gruppe 1 läuft das erste Stück bis zum Posten B (blauer Pfeil).'],
-    ['C = B + [[vek −1; 3]] = (4 | 7)','Nach dem Richtungswechsel beginnt der gelbe Pfeil an der Spitze des blauen.'],
-    ['A + [[vek 3; 5]] = (4 | 7) = C','Gruppe 2 läuft geradlinig (roter Pfeil) und kommt auch in C an. Der rote Pfeil ist die Summe der beiden anderen.'],
+    ['B = A + [[vek 4; 2]] = [[vek 5; 4]]','Gruppe 1 läuft das erste Stück bis zum Posten B (blauer Pfeil).'],
+    ['C = B + [[vek −1; 3]] = [[vek 4; 7]]','Nach dem Richtungswechsel beginnt der gelbe Pfeil an der Spitze des blauen.'],
+    ['A + [[vek 3; 5]] = [[vek 4; 7]] = C','Gruppe 2 läuft geradlinig (roter Pfeil) und kommt auch in C an. Der rote Pfeil ist die Summe der beiden anderen.'],
     ['[[→AB]] + [[→BC]] + [[→CA]] = [[vek 0; 0]]','Wer von C wieder nach A zurückläuft, hat insgesamt keine Verschiebung: Die geschlossene Kette ergibt den Nullvektor.']];
   const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:36,ox:150,oy:310}),X=F.X,Y=F.Y;
   function mal(){let s=F.s;
@@ -6206,7 +6206,7 @@ ANIM.parallelogramm={unter:'Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) 
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const TX=[['Wo liegt D?','Im Parallelogramm ABCD liegen die Ecken der Reihe nach rundherum. D fehlt noch.'],
     ['[[→BC]] = C − B = [[vek −1; 3]]','Die Seite von B nach C ist ein gelber Pfeil.'],
-    ['D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)','Die gegenüberliegende Seite von A nach D ist ein Pfeil desselben Vektors. Man hängt ihn an A an.'],
+    ['D = A + [[→BC]] = [[vek 1 − 1; 2 + 3]] = [[vek 0; 5]]','Die gegenüberliegende Seite von A nach D ist ein Pfeil desselben Vektors. Man hängt ihn an A an.'],
     ['Probe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]]','Auch die beiden blauen Seiten gehören zum selben Vektor. ABCD ist ein Parallelogramm.']];
   const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:36,ox:150,oy:310}),X=F.X,Y=F.Y;
   function mal(){let s=F.s;
@@ -6221,6 +6221,75 @@ ANIM.parallelogramm={unter:'Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) 
     pf.innerHTML=richInline(TX[st][0]);pd.textContent=TX[st][1]}
   const LB=['▶ Pfeil von B nach C','▶ Denselben Pfeil an A hängen','▶ Probe','↺ Neu'];
   const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=3?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');mal()}};
+
+/* patch142 Teil 9 (Wunsch Johannes 26.12., 23:13): Tabellen-Aufgabe mit Zeichenfläche t.pfeile = {a, b, A, B, x:[x0,x1], y:[y0,y1]}.
+   Studierende hängen b an a an und zeichnen die Pfeile von a + b und a − b (Tippen: Anfangspunkt, dann Endpunkt; Tastatur: Pfeiltasten + Eingabe).
+   Auf Papier zeigt t.bild die Angabe, die Lösung lsgSkizze:{bild:…}. */
+const PFZ={},PFZ_T={};window.PFZ=PFZ;
+function pfzGeo(c){const cols=c.x[1]-c.x[0],rows=c.y[1]-c.y[0],u=Math.min(40,Math.floor(470/(cols+1))),ox=34,oy=16+rows*u;return{u,ox,oy,W:ox+cols*u+18,H:oy+30}}
+function pfzSt(t,key){const k=key+'|'+t.id;if(!PFZ[k])PFZ[k]={b0:t.pfeile.B.slice(),plus:null,minus:null,pend:null,mode:'b',cur:t.pfeile.A.slice(),kb:false,res:null};return PFZ[k]}
+const pfzAdd=(p,v,f)=>[p[0]+(f||1)*v[0],p[1]+(f||1)*v[1]];
+function pfzSVG(c,st,opt){opt=opt||{};const g=pfzGeo(c),F=vkGitter({x0:c.x[0],x1:c.x[1],y0:c.y[0],y1:c.y[1],u:g.u,ox:g.ox,oy:g.oy}),X=F.X,Y=F.Y;let s=F.s;
+  const A=c.A,Ae=pfzAdd(A,c.a),R=st?.res||{};
+  const B0=opt.lsg?Ae:(st?st.b0:c.B),Be=pfzAdd(B0,c.b);
+  const mk=(ok,x,y)=>ok==null?'':svgT(x,y,ok?'✓':'✗',{s:17,b:1,c:ok?'#1e8449':'#c0392b',bg:'#fff'});
+  s+=vkPf(X,Y,A,Ae,'#1f4e9e',3.4)+vkName((X(A[0])+X(Ae[0]))/2+(c.a[1]>=0?10:-10),(Y(A[1])+Y(Ae[1]))/2+(c.a[0]>=0?20:-8),'a',{s:16,c:'#1f4e9e',b:1});
+  s+=vkPf(X,Y,B0,Be,'#b7950b',3.4)+vkName((X(B0[0])+X(Be[0]))/2+14,(Y(B0[1])+Y(Be[1]))/2+4,'b',{s:16,c:'#8a6d00',b:1,a:'start'})+mk(R.an,X(Be[0])+12,Y(Be[1])-6);
+  if(opt.lsg){const P=pfzAdd(A,c.a),Q=pfzAdd(P,c.b,-1);
+    s+=vkPf(X,Y,A,pfzAdd(Ae,c.b),'#1e8449',3.6)+vkPf(X,Y,P,Q,'#7d3c98',2.6,'7 5')+vkPf(X,Y,A,Q,'#c0392b',3.6);
+    const S=pfzAdd(Ae,c.b);s+=vkName((X(A[0])+X(S[0]))/2-14,(Y(A[1])+Y(S[1]))/2-4,'a + b',{s:15,c:'#1e8449',b:1,a:'end'});
+    s+=svgT((X(P[0])+X(Q[0]))/2+10,(Y(P[1])+Y(Q[1]))/2+4,'−',{s:15,c:'#7d3c98',b:1,a:'start'})+vkName((X(P[0])+X(Q[0]))/2+20,(Y(P[1])+Y(Q[1]))/2+4,'b',{s:15,c:'#7d3c98',b:1,a:'start'});
+    s+=vkName((X(A[0])+X(Q[0]))/2+6,(Y(A[1])+Y(Q[1]))/2+22,'a − b',{s:15,c:'#c0392b',b:1,a:'start'})}
+  else if(st){
+    if(st.plus){s+=vkPf(X,Y,st.plus[0],st.plus[1],'#1e8449',3.6);const m=[(st.plus[0][0]+st.plus[1][0])/2,(st.plus[0][1]+st.plus[1][1])/2];s+=vkName(X(m[0])-12,Y(m[1])-6,'a + b',{s:15,c:'#1e8449',b:1,a:'end'})+mk(R.plus,X(st.plus[1][0])-14,Y(st.plus[1][1])-10)}
+    if(st.minus){s+=vkPf(X,Y,st.minus[0],st.minus[1],'#c0392b',3.6);const m=[(st.minus[0][0]+st.minus[1][0])/2,(st.minus[0][1]+st.minus[1][1])/2];s+=vkName(X(m[0])+10,Y(m[1])+22,'a − b',{s:15,c:'#c0392b',b:1,a:'start'})+mk(R.minus,X(st.minus[1][0])+12,Y(st.minus[1][1])+18)}
+    if(st.pend)s+=`<circle cx="${f1(X(st.pend[0]))}" cy="${f1(Y(st.pend[1]))}" r="7" fill="none" stroke="${st.mode==='plus'?'#1e8449':'#c0392b'}" stroke-width="3"/>`;
+    if(st.kb&&!opt.fest)s+=`<circle cx="${f1(X(st.cur[0]))}" cy="${f1(Y(st.cur[1]))}" r="11" fill="none" stroke="#222" stroke-width="2" stroke-dasharray="4 3"/>`}
+  s+=vkPkt(X,Y,A,'','#1f4e9e');
+  return s}
+function pfzSvgTag(c,st,opt,lab){const g=pfzGeo(c);return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${g.W} ${g.H}" width="${g.W}" height="${g.H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(lab)}">${pfzSVG(c,st,opt)}</svg>`}
+const PFZ_MODI=[['b','[[→b]] an [[→a]] hängen'],['plus','Pfeil [[→a]] + [[→b]]'],['minus','Pfeil [[→a]] − [[→b]]']];
+function pfzInfo(t,st){const p=st.pend?` Anfang (${abZ(st.pend[0])} | ${abZ(st.pend[1])}) gewählt, jetzt den Endpunkt.`:'';
+  return st.mode==='b'?'Tippe auf den Punkt, an dem [[→b]] beginnen soll. Der Pfeil wird dorthin verschoben.':st.mode==='plus'?'Tippe auf den Anfangspunkt und dann auf den Endpunkt des Pfeils von [[→a]] + [[→b]].'+p:'Tippe auf den Anfangspunkt und dann auf den Endpunkt des Pfeils von [[→a]] − [[→b]].'+p}
+function pfzLab(t,st){const c=t.pfeile,f=p=>`(${abZ(p[0])} | ${abZ(p[1])})`,Ae=pfzAdd(c.A,c.a);let l=`Gitter. Pfeil a von ${f(c.A)} nach ${f(Ae)}. Pfeil b von ${f(st.b0)} nach ${f(pfzAdd(st.b0,c.b))}.`;
+  if(st.plus)l+=` Pfeil a + b von ${f(st.plus[0])} nach ${f(st.plus[1])}.`;if(st.minus)l+=` Pfeil a − b von ${f(st.minus[0])} nach ${f(st.minus[1])}.`;return l}
+function pfzHTML(t,key,locked){const k=key+'|'+t.id,st=pfzSt(t,key);PFZ_T[k]=t;const c=t.pfeile;
+  if(locked)return`<div class="graph pfz-fest">${pfzSvgTag(c,st,{fest:1},pfzLab(t,st))}</div>`;
+  return`<div class="pfz" data-pfz="${esc(k)}"><div class="pfz-bar" role="group" aria-label="Was möchtest du zeichnen?">${PFZ_MODI.map(([m,l])=>`<button type="button" class="pfz-m${st.mode===m?' on':''}" data-pfzm="${m}" aria-pressed="${st.mode===m}">${richInline(l)}</button>`).join('')}</div>`+
+   `<div class="graph pfz-g" tabindex="0" role="application" aria-label="Zeichenfläche. Pfeiltasten bewegen den Punkt, Eingabe wählt ihn.">${pfzSvgTag(c,st,{},pfzLab(t,st))}</div>`+
+   `<p class="pfz-info small" aria-live="polite">${richInline(pfzInfo(t,st))}</p><p class="pfz-z small mut" style="margin:2px 0 8px"><button type="button" class="pfz-r" data-pfzm="reset">↺ Zeichnung zurücksetzen</button></p></div>`}
+function pfzNeu(el){const k=el.dataset.pfz,t=PFZ_T[k],st=PFZ[k];if(!t||!st)return;
+  el.querySelector('.pfz-g').innerHTML=pfzSvgTag(t.pfeile,st,{},pfzLab(t,st));el.querySelector('.pfz-info').innerHTML=richInline(pfzInfo(t,st));
+  el.querySelectorAll('.pfz-m').forEach(b=>{const on=b.dataset.pfzm===st.mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function pfzTipp(el,p){const k=el.dataset.pfz,t=PFZ_T[k],st=PFZ[k];if(!t||!st)return;const c=t.pfeile;
+  p=[Math.max(c.x[0],Math.min(c.x[1],p[0])),Math.max(c.y[0],Math.min(c.y[1],p[1]))];st.cur=p.slice();st.res=null;
+  if(st.mode==='b'){st.b0=p;st.pend=null}
+  else if(!st.pend)st.pend=p;
+  else{if(p[0]!==st.pend[0]||p[1]!==st.pend[1])st[st.mode]=[st.pend,p];st.pend=null}
+  pfzNeu(el)}
+if(!window.PFZ_EV){window.PFZ_EV=1;
+  document.head.insertAdjacentHTML('beforeend','<style>.pfz-bar{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.pfz-m{font-size:15px;padding:6px 12px;border-radius:8px;border:1.5px solid #c8cfdc;background:#fff;cursor:pointer}.pfz-m.on{background:#1f3a6e;color:#fff;border-color:#1f3a6e}.pfz-m.on .vk,.pfz-m.on svg{color:#fff}.pfz-g{cursor:crosshair;touch-action:manipulation;max-width:520px}.pfz-g:focus{outline:3px solid #f0b400;outline-offset:2px}.pfz-r{font-size:14px;padding:4px 10px;border-radius:8px;border:1px solid #c8cfdc;background:#fff;cursor:pointer}</style>');
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-pfzm]');if(b){const el=b.closest('.pfz'),k=el?.dataset.pfz,st=PFZ[k],t=PFZ_T[k];if(!st)return;
+      if(b.dataset.pfzm==='reset'){Object.assign(st,{b0:t.pfeile.B.slice(),plus:null,minus:null,pend:null,res:null})}else{st.mode=b.dataset.pfzm;st.pend=null}pfzNeu(el);return}
+    const sv=e.target.closest('.pfz-g svg');if(!sv)return;const el=sv.closest('.pfz'),t=PFZ_T[el.dataset.pfz];if(!t)return;
+    const pt=sv.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;const q=pt.matrixTransform(sv.getScreenCTM().inverse()),g=pfzGeo(t.pfeile);
+    PFZ[el.dataset.pfz].kb=false;pfzTipp(el,[Math.round((q.x-g.ox)/g.u)+t.pfeile.x[0],Math.round((g.oy-q.y)/g.u)+t.pfeile.y[0]])});
+  document.addEventListener('keydown',e=>{const gd=e.target.closest&&e.target.closest('.pfz-g');if(!gd)return;const el=gd.closest('.pfz'),k=el.dataset.pfz,st=PFZ[k],t=PFZ_T[k];if(!st)return;
+    const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];
+    if(d){e.preventDefault();st.kb=true;st.cur=[Math.max(t.pfeile.x[0],Math.min(t.pfeile.x[1],st.cur[0]+d[0])),Math.max(t.pfeile.y[0],Math.min(t.pfeile.y[1],st.cur[1]+d[1]))];pfzNeu(el);el.querySelector('.pfz-g').focus();return}
+    if(e.key==='Enter'||e.key===' '){e.preventDefault();st.kb=true;pfzTipp(el,st.cur.slice());el.querySelector('.pfz-g').focus()}})}
+/* Prüfen: null = Zeichnung stimmt, sonst Rückmeldung wie bei den anderen Aufgabentypen */
+function pfzCheck(t,key){const st=pfzSt(t,key),c=t.pfeile,Ae=pfzAdd(c.A,c.a),gl=(p,q)=>p[0]===q[0]&&p[1]===q[1],vek=pq=>[pq[1][0]-pq[0][0],pq[1][1]-pq[0][1]];
+  const an=gl(st.b0,Ae);
+  if(!st.plus||!st.minus){st.res=null;return{ok:false,code:'format',msg:!st.plus&&!st.minus?'Zeichne noch die Pfeile von [[→a]] + [[→b]] und [[→a]] − [[→b]] ein.':!st.plus?'Zeichne noch den Pfeil von [[→a]] + [[→b]] ein.':'Zeichne noch den Pfeil von [[→a]] − [[→b]] ein.'}}
+  const plus=gl(vek(st.plus),pfzAdd(c.a,c.b)),minus=gl(vek(st.minus),pfzAdd(c.a,c.b,-1));st.res={an,plus,minus};
+  const el=document.querySelector(`.pfz[data-pfz="${CSS.escape(key+'|'+t.id)}"]`);if(el)pfzNeu(el);
+  if(an&&plus&&minus)return null;
+  const m=[];if(!an)m.push('Hänge [[→b]] an [[→a]]: Der Schaft von [[→b]] muss an der Spitze von [[→a]] liegen.');
+  if(!plus)m.push('Der Pfeil von [[→a]] + [[→b]] stimmt noch nicht. Er führt vom Schaft von [[→a]] zur Spitze des angehängten [[→b]].');
+  if(!minus)m.push('Der Pfeil von [[→a]] − [[→b]] stimmt noch nicht. Denk an [[→a]] − [[→b]] = [[→a]] + (−[[→b]]): Hänge −[[→b]] an die Spitze von [[→a]].');
+  return{ok:false,code:'pfz'+(an?'':'a')+(plus?'':'p')+(minus?'':'m'),ans:'Zeichnung',msg:m.join(' ')}}
+const PFZ_SD1={a:[5,2],b:[-2,3],A:[1,1],B:[7,4],x:[0,9],y:[0,8]};
 
 ANIM.vielfach={unter:'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], gleich daneben der blaue Pfeil r · [[→a]]. Die weißen Striche zeigen, wie oft [[→a]] in den blauen Pfeil passt.',init(box){
   box.classList.add('par');const a=[2,1],P0=[4,3],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let r=2;
@@ -6266,7 +6335,7 @@ ANIM.teilung={unter:'Die Fähre fährt 40 Sekunden lang von A nach B. X = A + t 
     if(t>0)s+=`<line x1="${f1(X(A[0]))}" y1="${f1(Y(A[1]))}" x2="${f1(X(Xp[0]))}" y2="${f1(Y(Xp[1]))}" stroke="#c0392b" stroke-width="4"/>`;
     s+=vkPkt(X,Y,A,'A','#222','l')+vkPkt(X,Y,B,'B','#222','o')+vkBoot(X(Xp[0]),Y(Xp[1])-2,'#c0392b')+vkPkt(X,Y,Xp,'','#c0392b')+abT(X(Xp[0])+17,Y(Xp[1])+5,'X',{s:15,a:'start',c:'#c0392b'});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Fluss mit der Fähre im Punkt X gleich (${abZ(Xp[0])} | ${abZ(Xp[1])}) auf der Strecke von A nach B">${s}</svg>`;
-    pf.innerHTML=richInline(`X = A + ${abZ(t)} · [[→AB]] = (20 | 0) + [[vek ${abZ(t*80)}; ${abZ(t*120)}]] = (${abZ(Xp[0])} | ${abZ(Xp[1])})`);
+    pf.innerHTML=richInline(`X = A + ${abZ(t)} · [[→AB]] = [[vek 20; 0]] + [[vek ${abZ(t*80)}; ${abZ(t*120)}]] = [[vek ${abZ(Xp[0])}; ${abZ(Xp[1])}]]`);
     const z=Math.round(t*40*100)/100;
     pd.textContent=t===0?'t = 0: Die Fähre steht noch im Anleger A.':t===1?'t = 1: Die Fähre ist nach 40 s in B angekommen.':t===0.5?'t = 0,5: halber Weg nach 20 s, das ist der Mittelpunkt der Strecke AB.':
       `Nach ${abZ(z)} s hat die Fähre ${abZ(t*100)} % des Weges geschafft. Für jedes t zwischen 0 und 1 liegt X auf der Strecke AB.`}
@@ -6372,7 +6441,7 @@ ANIM.gerade={unter:'Das Segelboot startet um 10 Uhr in P = (2 | 1) und fährt in
     s+=svgT(300,50,'X = P + t ·',{s:15,b:1})+vkName(374,50,'r',{s:15,b:1,a:'start'})+svgT(300,84,'P = (2 | 1): Ort um 10 Uhr',{s:13})+vkName(300,108,'r',{s:14,a:'start'})+svgT(312,108,'= (3; 4): in jeder Stunde',{s:13});
     s+=svgT(300,150,'grau: frühere Werte von t',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="See mit dem Segelboot im Punkt X gleich (${abZ(x[0])} | ${abZ(x[1])}) für t gleich ${vkZ(t)}${ganz?', die ganze Gerade ist gestrichelt eingezeichnet':''}">${s}</svg>`;
-    pf.innerHTML=richInline(`X = (2 | 1) + ${vkKl(t)} · [[vek 3; 4]] = (${vkZ(x[0])} | ${vkZ(x[1])})`);
+    pf.innerHTML=richInline(`X = [[vek 2; 1]] + ${vkKl(t)} · [[vek 3; 4]] = [[vek ${vkZ(x[0])}; ${vkZ(x[1])}]]`);
     pd.textContent=t===0?'t = 0: X = P, das ist der Ort um 10 Uhr.':t<0?`t = ${vkZ(t)}: Das Boot war um ${vkUhr(t)} in (${vkZ(x[0])} | ${vkZ(x[1])}). Negative t gehören zu Zeiten vor 10 Uhr.`:
       `t = ${vkZ(t)}: Um ${vkUhr(t)} ist das Boot in (${vkZ(x[0])} | ${vkZ(x[1])}). Es ist ${vkZ(t)} · r von P aus gefahren.`}
   mal()}};
@@ -6459,7 +6528,7 @@ function vkZwei(art,z){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkS
   s+=svgT(300,46,'Uhrzeit: '+vkUhr(z),{s:15,b:1})+svgT(300,78,'rot: Segelboot',{s:13,c:'#c0392b'})+svgT(300,98,'blau: Motorboot',{s:13,c:'#1f4e9e'})+svgT(300,132,'S = (8 | 9): Kreuzung der Kurse',{s:13})+svgT(300,152,'grau gepunktet: Abstand',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});
   return{s,a,b}}
 
-ANIM.zweiboote={unter:'Rot das Segelboot X = (2 | 1) + t · [[vek 3; 4]], blau das Motorboot X = (6 | 13) + s · [[vek 2; −4]], beide ab 10 Uhr (in km und Stunden).',init(box){
+ANIM.zweiboote={unter:'Rot das Segelboot X = [[vek 2; 1]] + t · [[vek 3; 4]], blau das Motorboot X = [[vek 6; 13]] + s · [[vek 2; −4]], beide ab 10 Uhr (in km und Stunden).',init(box){
   box.classList.add('par');let z=0.5;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -7110,7 +7179,7 @@ const r3Bahn=(D,t0,t1)=>[r3Add(D.P,D.r,t0),r3Add(D.P,D.r,t1)];
 function r3DrohneAn(P,p,c,label){const q=P(p),g=P([p[0],p[1],0]);return svgL(q[0],q[1],g[0],g[1],'#7f8c8d',1.2,'3 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="7" ry="2.6" fill="#7f8c8d" opacity=".45"/>`+r3Drohne(q[0],q[1],1.15,c)+(label?abT(q[0]+16,q[1]-6,label,{s:14,a:'start',c}):'')}
 function r3Lauf(box,sl,get,set,ende,tempo){let lauf=false;return()=>{if(lauf){lauf=false;return}lauf=true;if(get()>=ende)sl.set(0);let last=performance.now();
   const f=n=>{if(!lauf||!box.isConnected)return;set(Math.min(ende,get()+(n-last)/1000*tempo));last=n;sl.i.value=get();sl.i.dispatchEvent(new Event('input'));if(get()<ende)requestAnimationFrame(f);else lauf=false};requestAnimationFrame(f)}}
-ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: X = (10 | 0 | 0) + t · (2; 6; 3), t in Sekunden, Koordinaten in Metern. Der Schatten zeigt, wo sie über dem Boden ist.',init(box){
+ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Koordinaten in Metern. Der Schatten zeigt, wo sie über dem Boden ist.',init(box){
   box.classList.add('par');let t=0,az=R3_DAZ,el=R3_DEL;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -7124,7 +7193,7 @@ ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt
   animBtn(c,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,2));
   [0,5,10].forEach(k=>animBtn(c,'t = '+k,()=>sl.set(k)));
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
-ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3), t in Sekunden, Angaben in Metern. Der Knopf führt Schritt für Schritt durch beide Paare.',init(box){
+ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], B: X = [[vek 5; 45; 20]] + t · [[vek 3; −3; 0]], C: X = [[vek 50; 24; 0]] + t · [[vek −3; 3; 3]], t in Sekunden, Angaben in Metern. Der Knopf führt Schritt für Schritt durch beide Paare.',init(box){
   box.classList.add('par');let st=0,t=0,az=R3_DAZ,el=R3_DEL,busy=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -7890,6 +7959,25 @@ const BILDER={
    s+=`<polyline points="${q.map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`;
    s+=vkName(X(3)+4,Y(1)+20,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+vkName(X(0.6)-8,Y(2.2),'b',{s:16,c:'#1e8449',b:1,a:'end'});
    s+=vkName(345,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(362,180,'·',{s:16,a:'start'})+vkName(373,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(389,180,'= 0',{s:16,a:'start'});return s}},
+ 'pz-sd1':{w:412,h:366,mw:412,alt:'Gitter von 0 bis 9 und 0 bis 8. Pfeil a von (1 | 1) nach (6 | 3), Pfeil b von (7 | 4) nach (5 | 7).',svg:()=>pfzSVG(PFZ_SD1,null)},
+ 'pz-sd1-lsg':{w:412,h:366,mw:412,alt:'Lösung: b hängt an der Spitze von a, von (6 | 3) nach (4 | 6). Grüner Pfeil a + b von (1 | 1) nach (4 | 6). Gestrichelt −b von (6 | 3) nach (8 | 0), roter Pfeil a − b von (1 | 1) nach (8 | 0).',svg:()=>pfzSVG(PFZ_SD1,null,{lsg:1})},
+ 'gp-param':{w:430,h:292,mw:430,alt:'Gitter. Gerade g durch P = (1 | 2) mit Richtungsvektor r = (2; 1). Auf g sind die Punkte A = (5 | 4), B = (−1 | 1), C = (2 | 2,5) und D = (7 | 5) markiert.',
+  svg:()=>{const F=vkGitter({x0:-2,x1:9,y0:-1,y1:6,u:36,ox:14,oy:272}),X=F.X,Y=F.Y;let s=F.s;
+   const g=t=>[1+2*t,2+t];const a=g(-2.6),b=g(3.8);
+   s+=svgL(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),'#555',2.2)+svgT(X(b[0])-4,Y(b[1])+18,'g',{s:16,b:1,c:'#555',a:'end'});
+   s+=vkPf(X,Y,[1.3,1.1],[3.3,2.1],'#1f4e9e',3.4)+vkName(X(2.6)+8,Y(1.45)+20,'r',{s:16,c:'#1f4e9e',b:1,a:'start'});
+   s+=vkPkt(X,Y,[1,2],'P','#1f4e9e','ol');
+   [['A',2,'ul'],['B',-1,'ul'],['C',0.5,'ol'],['D',3,'ul']].forEach(([n,t,pos])=>{s+=vkPkt(X,Y,g(t),n,'#c0392b',pos)});
+   return s}},
+ 'lage-pi':{w:480,h:318,mw:480,alt:'Zwei Skizzen. Links: g durch P = (2 | 1) und k durch K = (2 | 5) sind parallel, K liegt nicht auf g, kein Schnittpunkt. Rechts: m durch R = (5 | 5) liegt genau auf g, R liegt auf g, die Geraden sind ident und haben alle Punkte gemeinsam.',
+  svg:()=>{let s='';const pan=(ox,tit,unten,zweite)=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:8,u:26,ox,oy:250,lab:false}),X=F.X,Y=F.Y;let q=F.s;
+     q+=svgT(ox,18,tit,{s:14,b:1});
+     q+=svgL(X(1.25),Y(0),X(7),Y(7.667),'#1f4e9e',3)+svgT(X(7)-4,Y(7.667)+20,'g',{s:15,b:1,c:'#1f4e9e',a:'end'});
+     q+=vkPkt(X,Y,[2,1],'P','#1f4e9e','ul');
+     q+=zweite(X,Y);q+=unten.map((u,i)=>svgT(ox,276+18*i,u,{s:13,b:i===2?1:0})).join('');return q};
+   s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#d35400',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[2,5],'K','#d35400','ol'));
+   s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#d35400',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[5,5],'R','#d35400','ul'));
+   return s}},
  'olauf-kette':{h:320,alt:'Gitter mit den Posten A (1 | 2), B (5 | 4) und C (4 | 7). Blauer Pfeil von A nach B, gelber Pfeil von B nach C, roter Pfeil direkt von A nach C. Daneben die Rechnung 4, 2 plus minus 1, 3 gleich 3, 5.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7];
    s+=vkPf(X,Y,A,C,'#c0392b',3.4)+vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,B,C,'#b7950b',3.4);
@@ -9497,16 +9585,16 @@ const SK_FOTO = {
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
   betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
-  drohne3d: { k: ['t = 5'], t: 'Die Paketdrohne A nach 5 Sekunden: X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15), 15 m über dem Boden. Gestrichelt: der weitere Weg.' },
+  drohne3d: { k: ['t = 5'], t: 'Die Paketdrohne A nach 5 Sekunden: X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]], 15 m über dem Boden. Gestrichelt: der weitere Weg.' },
   zweidrohnen: { k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (orange) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
   pfeilkette: { k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
-  parallelogramm: { k: ['▶ Pfeil von B nach C', '▶ Denselben Pfeil an A hängen', '▶ Probe'], t: 'Parallelogramm ABCD: D = A + [[→BC]] = (1 | 2) + [[vek −1; 3]] = (0 | 5). Probe: [[→DC]] = [[vek 4; 2]] = [[→AB]].' },
+  parallelogramm: { k: ['▶ Pfeil von B nach C', '▶ Denselben Pfeil an A hängen', '▶ Probe'], t: 'Parallelogramm ABCD: D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]. Probe: [[→DC]] = [[vek 4; 2]] = [[→AB]].' },
   vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
-  teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },
+  teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
   pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
