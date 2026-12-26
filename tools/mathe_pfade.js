@@ -150,6 +150,78 @@
   ]
  },
  {
+  "id": "v-m4-rechnen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Fähre auf dem Fluss mit Strömung, Mittelpunkt und Teilungspunkte als Brücke zur Parameterform.",
+  "titel": "Rechnen mit Pfeilen",
+  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel (auch für Kräfte), Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in jeder Sekunde 3 m quer über den Fluss. Gleichzeitig treibt die Strömung sie in jeder Sekunde 2 m flussabwärts. **In welche Richtung bewegt sich die Fähre wirklich?**\n\n[[Klick]]\n\n[[Bild faehre]]\n\n[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die Pfeile aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:\n\n~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]\n\nGeschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Pfeilen: addieren, vervielfachen, subtrahieren und Punkte auf einer Strecke bestimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Parallelogrammregel",
+    "text": "Motor und Strömung wirken gleichzeitig an derselben Stelle. Darum zeichnet man ihre Pfeile oft vom selben Punkt aus. **Wo findet man dann die Summe?**\n\n[[Klick]]\n\n[[Bild paregel]]\n\nMan ergänzt die beiden Pfeile zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→s]] genau an der Spitze von [[→b]]. Die Summe ist darum die Diagonale vom gemeinsamen Schaft aus.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nGenauso setzt man in der Physik zwei Kräfte, die am selben Punkt ziehen, zu einer resultierenden Kraft zusammen."
+   },
+   {
+    "typ": "text",
+    "titel": "Vielfache als Pfeile",
+    "text": "In jeder Sekunde kommt die Fähre um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]]. Ein negatives r dreht die Richtung um.\n\n| Zahl r | Pfeil von r · [[→a]] |\n| r = 2 | gleiche Richtung, doppelt so lang |\n| r = 0,5 | gleiche Richtung, halb so lang |\n| r = −1 | Gegenvektor: gleich lang, Gegenrichtung |\n| r = −2 | Gegenrichtung, doppelt so lang |\n\n[[Animation vielfach]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Parallelogrammregel und Vielfache",
+    "aufgaben": [
+     "m4-rp-kraft",
+     "m4-rp-vielfach",
+     "m4-rp-gitter"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Subtrahieren",
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Mittelpunkt einer Strecke",
+    "text": "Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**\n\n[[Klick]]\n\nNach der halben Zeit hat sie den halben Weg geschafft:\n\n~ M = A + 0,5 · [[→AB]] = (20 | 0) + 0,5 · [[vek 80; 120]]\n~ = (20 | 0) + [[vek 40; 60]] = (60 | 60)\n\nKürzer geht es wie beim Mittelwert: (20 + 100) : 2 = 60 und (0 + 120) : 2 = 60.\n\n> **Mittelpunkt der Strecke AB**\n> ~ M = A + 0,5 · [[→AB]] = (A + B) : 2\n> Man nimmt von jeder Koordinate den Mittelwert."
+   },
+   {
+    "typ": "text",
+    "titel": "Teilungspunkte",
+    "text": "**Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = (20 | 0) + [[vek 20; 30]] = (40 | 30)\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n[[Animation teilung]]\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte",
+    "aufgaben": [
+     "m4-rp-differenz",
+     "m4-rp-mitte",
+     "m4-rp-teilung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], für r = 2 doppelt so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-rp-st-2aus5",
+     "m4-rp-st-luecke",
+     "m4-rp-st-faehre"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,

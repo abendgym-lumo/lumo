@@ -6158,6 +6158,62 @@ ANIM.pfeil={unter:'Pfeile des Vektors (4; 2) im Plan. Jeder Pfeil geht 4 Kästch
     sv.addEventListener('pointerup',()=>{zieh=false})}
   mal()}};
 
+/* ---------- M4 Rechnen mit Pfeilen (patch122): Animationen vielfach und teilung ----------
+   vkName schreibt einen Vektornamen mit Pfeil darüber (SVG kann [[→a]] nicht), vkFluss zeichnet einen Fluss mit Wellen.
+   ANIM.vielfach: r · a für a = (2; 1), Regler r von −2 bis 3. ANIM.teilung: Fähre von A = (20 | 0) nach B = (100 | 120),
+   X = A + t · AB mit 0 ≤ t ≤ 1 (Brücke zur Parameterform). */
+function vkName(x,y,t,o){o=o||{};const s=o.s||16,c=o.c||'#222',w=String(t).replace(/ /g,'').length*s*0.56,a=o.a||'middle',x0=a==='middle'?x-w/2:a==='end'?x-w:x,yy=y-s*0.95;
+  return svgT(x,y,t,{s,a,c,b:o.b,bg:'#fff'})+`<line x1="${f1(x0)}" y1="${f1(yy)}" x2="${f1(x0+w-3)}" y2="${f1(yy)}" stroke="${c}" stroke-width="1.4"/><path d="M${f1(x0+w+1)},${f1(yy)} l-5,-2.6 v5.2 z" fill="${c}"/>`}
+function vkFluss(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#e3f0fb"/>`+svgL(x,y,x+w,y,'#7fb3d5',2)+svgL(x,y+h,x+w,y+h,'#7fb3d5',2);
+  for(let i=0;i<5;i++){const yy=y+h*(i+0.5)/5;for(let j=0;j<4;j++){const xx=x+w*(j+0.2+(i%2)*0.4)/4;s+=`<path d="M${f1(xx)},${f1(yy)} q6,-4 12,0 t12,0" fill="none" stroke="#aed6f1" stroke-width="1.5"/>`}}return s}
+function vkBoot(x,y,c){return`<g transform="translate(${f1(x)},${f1(y)})"><path d="M-11,-3 L11,-3 L7,5 L-7,5 Z" fill="${c||'#c0392b'}" stroke="#7b241c" stroke-width="1"/><rect x="-5" y="-9" width="9" height="6" fill="#fff" stroke="#7b241c" stroke-width="1"/></g>`}
+const vkZ=v=>(v<0?'−':'')+abZ(Math.abs(v));
+
+ANIM.vielfach={unter:'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue r · [[→a]]. Beide beginnen im selben Punkt.',init(box){
+  box.classList.add('par');const a=[2,1],P0=[4,3],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let r=2;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');const S=animSlider(d,'Zahl r',-2,3,0.5,r,v=>'r = '+vkZ(v),v=>{r=v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['r = 2',2],['r = 0,5',0.5],['r = −1',-1],['r = −2',-2]].forEach(([t,v])=>animBtn(d2,t,()=>S.set(v)));
+  const F=vkGitter(G),X=F.X,Y=F.Y;
+  function mal(){let s=F.s;const Q=[P0[0]+r*a[0],P0[1]+r*a[1]],A=[P0[0]+a[0],P0[1]+a[1]];
+    s+=`<line x1="${f1(X(P0[0]-2.5*a[0]))}" y1="${f1(Y(P0[1]-2.5*a[1]))}" x2="${f1(X(P0[0]+3.5*a[0]))}" y2="${f1(Y(P0[1]+3.5*a[1]))}" stroke="#bbb" stroke-width="1.2" stroke-dasharray="5 5"/>`;
+    if(r!==0)s+=vkPf(X,Y,P0,Q,'#1f4e9e',4.5,null,0.9);
+    s+=vkPf(X,Y,P0,A,'#555',2.4);s+=vkPkt(X,Y,P0,'','#222');
+    s+=vkName(X(A[0])-10,Y(A[1])-24,'a',{s:15,c:'#555',a:'end'});
+    if(r!==0&&r!==1){const lx=X(Q[0])+(r>0?10:-46),ly=Y(Q[1])+(r>0?-10:24);s+=svgT(lx,ly,'r ·',{s:15,c:'#1f4e9e',bg:'#fff'})+vkName(lx+26,ly,'a',{s:15,c:'#1f4e9e',a:'start'})}
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Pfeil von a gleich (2; 1) in grau und Pfeil von ${vkZ(r)} mal a in blau, beide im selben Punkt beginnend">${s}</svg>`;
+    pf.innerHTML=richInline(`${vkZ(r)} · [[vek 2; 1]] = [[vek ${vkZ(r*2)}; ${vkZ(r)}]]`);
+    const ab=Math.abs(r),wie=ab===1?'gleich lang wie [[→a]]':ab===0.5?'halb so lang wie [[→a]]':abZ(ab)+'-mal so lang wie [[→a]]';
+    pd.innerHTML=richInline(r===0?'r = 0: Es entsteht der Nullvektor (0; 0), es gibt keinen Pfeil.':r===1?'r = 1: derselbe Vektor wie [[→a]].':r===-1?'r = −1: gleich lang, aber entgegengesetzt gerichtet. Das ist der Gegenvektor −[[→a]].':
+      r>0?`Der blaue Pfeil ist parallel zu [[→a]], ${wie} und zeigt in dieselbe Richtung.`:`Der blaue Pfeil ist parallel zu [[→a]], ${wie} und zeigt in die Gegenrichtung, weil r negativ ist.`)}
+  mal()}};
+
+ANIM.teilung={unter:'Die Fähre fährt 40 Sekunden lang von A nach B. X = A + t · [[→AB]] ist ihr Ort, wenn sie den Bruchteil t des Weges geschafft hat.',init(box){
+  box.classList.add('par');const A=[20,0],B=[100,120],AB=[80,120];let t=0.25;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');const S=animSlider(d,'Bruchteil t des Weges',0,1,0.05,t,v=>'t = '+abZ(v),v=>{t=v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['t = 0',0],['t = 0,25',0.25],['t = 0,5',0.5],['t = 1',1]].forEach(([tt,v])=>animBtn(d2,tt,()=>S.set(v)));
+  const L=70,Bo=300,k=2,X=x=>L+x*k,Y=y=>Bo-y*k;
+  function mal(){let s=vkFluss(L,Y(120),300,240);
+    for(let x=0;x<=150;x+=20){s+=svgL(X(x),Y(0),X(x),Y(120),'#c8dcea',0.8)+svgT(X(x),Y(0)+16,String(x),{s:11,a:'middle',c:'#555'})}
+    for(let y=0;y<=120;y+=20){s+=svgL(X(0),Y(y),X(150),Y(y),'#c8dcea',0.8)+svgT(X(0)-6,Y(y)+4,String(y),{s:11,a:'end',c:'#555'})}
+    s+=svgT(X(150),Y(0)+32,'x in m',{s:12,a:'end',c:'#555'})+svgT(L-40,Y(120)-12,'y in m',{s:12,c:'#555'});
+    s+=svgT(X(150)+8,Y(60)+4,'Strömung →',{s:12,c:'#2471a3'});
+    s+=svgL(X(A[0]),Y(A[1]),X(B[0]),Y(B[1]),'#888',1.6,'6 5');
+    const Xp=[A[0]+t*AB[0],A[1]+t*AB[1]];
+    if(t>0)s+=`<line x1="${f1(X(A[0]))}" y1="${f1(Y(A[1]))}" x2="${f1(X(Xp[0]))}" y2="${f1(Y(Xp[1]))}" stroke="#c0392b" stroke-width="4"/>`;
+    s+=vkPkt(X,Y,A,'A','#222','l')+vkPkt(X,Y,B,'B','#222','o')+vkBoot(X(Xp[0]),Y(Xp[1])-2,'#c0392b')+vkPkt(X,Y,Xp,'','#c0392b')+abT(X(Xp[0])+17,Y(Xp[1])+5,'X',{s:15,a:'start',c:'#c0392b'});
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Fluss mit der Fähre im Punkt X gleich (${abZ(Xp[0])} | ${abZ(Xp[1])}) auf der Strecke von A nach B">${s}</svg>`;
+    pf.innerHTML=richInline(`X = A + ${abZ(t)} · [[→AB]] = (20 | 0) + [[vek ${abZ(t*80)}; ${abZ(t*120)}]] = (${abZ(Xp[0])} | ${abZ(Xp[1])})`);
+    const z=Math.round(t*40*100)/100;
+    pd.textContent=t===0?'t = 0: Die Fähre steht noch im Anleger A.':t===1?'t = 1: Die Fähre ist nach 40 s in B angekommen.':t===0.5?'t = 0,5: halber Weg nach 20 s, das ist der Mittelpunkt der Strecke AB.':
+      `Nach ${abZ(z)} s hat die Fähre ${abZ(t*100)} % des Weges geschafft. Für jedes t zwischen 0 und 1 liegt X auf der Strecke AB.`}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6248,6 +6304,31 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Rechnen mit Pfeilen (patch122): Fähre auf dem Fluss, 1 Kästchen = 1 m/s */
+ faehre:{h:300,alt:'Fähre auf einem Fluss. Vom Anleger A zeigt ein gelber Pfeil b, die eigene Geschwindigkeit 0, 3 Meter pro Sekunde quer über den Fluss. An seiner Spitze hängt ein blauer Pfeil s, die Strömung 2, 0. Der rote Pfeil v von A zur Spitze von s ist die tatsächliche Geschwindigkeit 2, 3.',
+  svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:0,x1:4,y0:0,y1:4,u:52,ox:70,oy:258,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
+   s+=vkPf(X,Y,A,[2,3],'#c0392b',3.6)+vkPf(X,Y,A,[0,3],'#b7950b',3.6)+vkPf(X,Y,[0,3],[2,3],'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
+   s+=vkName(X(0)-12,Y(1.6),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(3)-12,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+14,Y(1.5)+6,'v',{s:17,c:'#c0392b',a:'start',b:1});
+   const zl=(y,n,c,v,t)=>{let o=vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16});const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(394,y+6,t,{s:13,c:'#333'})};
+   s+=svgT(318,52,'1 Kästchen = 1 m/s',{s:12,c:'#555'});
+   s+=zl(96,'b','#8a6d00',['0','3'],'eigene Geschwindigkeit')+zl(166,'s','#1f4e9e',['2','0'],'Strömung')+zl(236,'v','#c0392b',['2','3'],'tatsächlich');return s}},
+ paregel:{h:300,alt:'Parallelogrammregel: Die Pfeile b und s beginnen beide im Anleger A. Gestrichelte Kopien ergänzen sie zum Parallelogramm. Die Diagonale von A aus ist b plus s gleich v.',
+  svg:()=>{let s='';const F=vkGitter({x0:0,x1:4,y0:0,y1:4,u:52,ox:60,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0],b=[0,3],sv=[2,0],v=[2,3];
+   s+=`<polygon points="${[A,sv,v,b].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
+   s+=vkPf(X,Y,b,v,'#1f4e9e',2.4,'7 5')+vkPf(X,Y,sv,v,'#b7950b',2.4,'7 5')+vkPf(X,Y,A,v,'#c0392b',3.8)+vkPf(X,Y,A,b,'#b7950b',3.6)+vkPf(X,Y,A,sv,'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul');
+   s+=vkName(X(0)-12,Y(1.6),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1)+8,Y(1.5)-6,'v',{s:17,c:'#c0392b',a:'end',b:1});
+   s+=svgT(300,60,'Beide Pfeile beginnen in A.',{s:14})+svgT(300,82,'Gestrichelte Kopien ergänzen sie',{s:13,c:'#555'})+svgT(300,100,'zu einem Parallelogramm.',{s:13,c:'#555'});
+   s+=svgT(300,150,'Die Summe ist die Diagonale',{s:14})+svgT(300,170,'vom gemeinsamen Schaft A aus:',{s:14});
+   s+=vkName(318,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(338,222,'+',{s:18,a:'middle'})+vkName(358,222,'s',{s:18,c:'#1f4e9e',b:1})+svgT(380,222,'=',{s:18,a:'middle'})+vkName(402,222,'v',{s:18,c:'#c0392b',b:1});return s}},
+ quer:{h:300,alt:'Die Fähre soll genau quer fahren. Vom Anleger A zeigt der rote Pfeil v gleich 0, 4 nach oben, der blaue Pfeil s gleich 2, 0 nach rechts. Der gelbe Pfeil v minus s führt von der Spitze von s zur Spitze von v. Gestrichelt dieselbe Richtung von A aus: Die Fähre steuert schräg gegen die Strömung.',
+  svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:-2,x1:3,y0:0,y1:4,u:50,ox:40,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
+   s+=vkPf(X,Y,A,[-2,4],'#b7950b',2.6,'7 5')+vkPf(X,Y,A,[0,4],'#c0392b',3.6)+vkPf(X,Y,A,[2,0],'#1f4e9e',3.6)+vkPf(X,Y,[2,0],[0,4],'#b7950b',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
+   s+=vkName(X(0)-10,Y(2.4),'v',{s:17,c:'#c0392b',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1.2)+12,Y(2),'b',{s:17,c:'#8a6d00',a:'start',b:1});
+   s+=svgT(318,52,'gewünscht: genau quer',{s:14});
+   const zl=(y,n,c,v,t)=>{let o=vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16});const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(396,y+6,t,{s:13,c:'#333'})};
+   s+=zl(100,'v','#c0392b',['0','4'],'gewünscht')+zl(166,'s','#1f4e9e',['2','0'],'Strömung');
+   s+=vkName(324,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(344,222,'=',{s:18,a:'middle'})+vkName(364,222,'v',{s:18,c:'#c0392b',b:1})+svgT(384,222,'−',{s:18,a:'middle'})+vkName(404,222,'s',{s:18,c:'#1f4e9e',b:1});
+   s+=svgT(318,252,'Die Fähre steuert schräg',{s:13,c:'#555'})+svgT(318,270,'gegen die Strömung.',{s:13,c:'#555'});return s}},
  /* M4 Punkte und Pfeile (patch121): Orientierungslauf im Park, 1 Kästchen = 100 m */
  olauf:{h:300,alt:'Plan vom Park mit Koordinatengitter. Eingang O im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). Ein blauer Pfeil führt von A nach B, gestrichelt 4 Kästchen nach rechts und 2 nach oben. Daneben der Vektor 4, 2.',
   svg:()=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:6,u:38,ox:40,oy:270}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4];
@@ -6892,7 +6973,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -7817,6 +7898,8 @@ const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M4 */
+  vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang.' },
+  teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },
   pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */

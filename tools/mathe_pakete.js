@@ -264,6 +264,24 @@
   ]
  },
  {
+  "id": "pk-m4-rechnen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Rechnen mit Pfeilen",
+  "beschr": "Passt zum Lernpfad „Rechnen mit Pfeilen“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 mit Pfeilen im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-rp-linear",
+   "m4-pk-rp-mitte",
+   "m4-pk-rp-gitter",
+   "m4-pk-rp-2aus5",
+   "m4-pk-rp-luecke",
+   "m4-pk-rp-teilung",
+   "m4-pk-rp-param",
+   "m4-pk-rp-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
