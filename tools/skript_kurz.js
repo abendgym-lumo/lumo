@@ -9,7 +9,8 @@ const SK_KURZ = {
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
   'v-m5-mehrstufig': [
-    '¶**Klick dich Zug für Zug durch ein Spiel:**'
+    '¶**Klick dich Zug für Zug durch ein Spiel:**',
+    '¶**Klick dich Zug für Zug durch Toms Spiel:**'
   ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
@@ -126,6 +127,7 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M5 */
+  'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },

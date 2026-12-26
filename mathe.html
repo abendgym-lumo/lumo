@@ -189,7 +189,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
 .paper .isek-ctl,.paper .isek-out{display:none}
-.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
+.tbbaum{position:relative;max-width:440px;margin:8px 0 4px}.tbbaum svg{display:block;width:100%;height:auto}.tbbaum .tbz{position:absolute;transform:translate(-50%,-50%);line-height:1}.tbbaum .tbz input{width:3.9em;padding:4px 2px;font-size:15px;background:#fff}.tbbaum .tbz .leer{display:block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff}.tbbaum .tbz .lkok,.tbbaum .tbz b,.tbbaum .tbfix{background:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap}.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab.eng th,.ptab.eng td{padding:5px 6px}.ptab.eng th.nw{white-space:nowrap}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
@@ -568,7 +568,7 @@ const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)
 const tbNum0=x=>{if(/π|pi/i.test(String(x||'')))return NaN;const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{x=String(x??'').replace(/pi(?![a-z])/gi,'π');const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
-function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+function tbTab(t,I,cell){if(t.baum&&!t.formel&&typeof tbBaum==='function')return tbBaum(t,I,cell);let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
 const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>r.map(c=>/^\?/.test(String(c))?f(c):tplRaw(String(c),I.vals,{})).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim());
@@ -2006,13 +2006,15 @@ const BANK=[
  {text:'Die beiden Würfel werden 360-mal geworfen. Gib an, wie oft man ungefähr die Augensumme 5 erwarten kann.',f:'40',u:'',tol:0.002,pkt:1,lsg:'Aus a: P(A₅) = [[4 | 36]] = [[1 | 9]]\n360 · [[1 | 9]] = 40',err:[['33','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['32.73','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['10','Das ist 360 · [[1 | 36]]. Die Augensumme 5 haben 4 Paare.']]}],
  hint:'Zähle die günstigen Paare unter den 36. Bei n Versuchen erwartet man ungefähr n · P.'},
 /* --- Mehrstufige Zufallsexperimente (v-m5-mehrstufig), Johannes 26.12.2026, 07:44: Baumdiagramm, Multiplikationsregel, Additionsregel --- */
-{id:'m5-mz-glueck',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zweimal drehen',text:'Ein Glücksrad hat 10 gleich große Felder, 3 davon sind rot. Es wird zweimal gedreht. Ergänze die Tabelle.',
- tab:[['','Wahrscheinlichkeit'],['Rot bei einer Drehung','?0,3'],['nicht Rot bei einer Drehung','?0,7'],['zweimal Rot','?0,09'],['zuerst Rot, dann nicht Rot','?0,21']],gen:[0.002,0.002,0.002,0.002],
- fol:{1:'1-c0',2:'c0*c0',3:'c0*c1'},
- fb:['3 von 10 Feldern','1 − 0,3','Multiplikationsregel: 0,3 · 0,3','Multiplikationsregel: 0,3 · 0,7'],
- fe:{2:[['0.6','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,3.']],3:[['1','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,7.'],['0.42','Das wären beide Reihenfolgen. Hier ist die Reihenfolge fest: zuerst Rot, dann nicht Rot.']]},
- hint:'Zeichne einen Baum mit zwei Stufen. Entlang eines Pfades wird multipliziert.',
- lsg:'P(rot) = [[3 | 10]] = 0,3, P(nicht rot) = 1 − 0,3 = 0,7\nP(rot, rot) = 0,3 · 0,3 = 0,09\nP(rot, nicht rot) = 0,3 · 0,7 = 0,21'},
+{id:'m5-mz-glueck',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zweimal drehen',text:'Ein Glücksrad hat 10 gleich große Felder, 3 davon sind rot. Es wird zweimal gedreht. Ergänze das Baumdiagramm: zuerst die Wahrscheinlichkeiten an den Ästen, dann unter jedem Pfad seine Wahrscheinlichkeit.',
+ tab:[['','Wahrscheinlichkeit'],['1. Drehung: rot','?0,3'],['1. Drehung: nicht rot','?0,7'],['2. Drehung nach rot: rot','?0,3'],['2. Drehung nach rot: nicht rot','?0,7'],['2. Drehung nach nicht rot: rot','?0,3'],['2. Drehung nach nicht rot: nicht rot','?0,7'],
+  ['P(r, r)','?0,09'],['P(r, n)','?0,21'],['P(n, r)','?0,21'],['P(n, n)','?0,49']],gen:[0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002],
+ baum:{k:[['rot','nicht rot'],['rot','nicht rot']],kurz:[['r','n'],['r','n']],ast:{L:[1,1],R:[2,1],LL:[3,1],LR:[4,1],RL:[5,1],RR:[6,1]},end:{LL:[7,1],LR:[8,1],RL:[9,1],RR:[10,1]}},
+ fol:{1:'1-c0',3:'1-c2',5:'1-c4',6:'c0*c2',7:'c0*c3',8:'c1*c4',9:'c1*c5'},
+ fb:['3 von 10 Feldern','1 − 0,3','Bei der 2. Drehung ist das Rad wieder gleich: 3 von 10','1 − 0,3','wieder 3 von 10','1 − 0,3','Multiplikationsregel: 0,3 · 0,3','Multiplikationsregel: 0,3 · 0,7','Multiplikationsregel: 0,7 · 0,3','Multiplikationsregel: 0,7 · 0,7'],
+ fe:{6:[['0.6','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,3.']],7:[['1','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,7.']],8:[['1','Entlang des Pfades wird multipliziert, nicht addiert: 0,7 · 0,3.']],9:[['1.4','Entlang des Pfades wird multipliziert, nicht addiert: 0,7 · 0,7.']]},
+ hint:'An jeder Verzweigung ergeben die Äste zusammen 1. Entlang eines Pfades wird multipliziert.',
+ lsg:'P(rot) = [[3 | 10]] = 0,3, P(nicht rot) = 1 − 0,3 = 0,7, bei der 2. Drehung wieder 0,3 und 0,7\nP(r, r) = 0,3 · 0,3 = 0,09\nP(r, n) = 0,3 · 0,7 = 0,21\nP(n, r) = 0,7 · 0,3 = 0,21\nP(n, n) = 0,7 · 0,7 = 0,49\nProbe: 0,09 + 0,21 + 0,21 + 0,49 = 1'},
 {id:'m5-mz-muenzwuerfel',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Münze und Würfel',text:'Eine faire Münze wird geworfen und danach ein fairer Würfel. Wie groß ist die Wahrscheinlichkeit, zuerst „Kopf“ und dann einen Sechser zu erhalten?',
  opts:['[[1 | 12]]','[[2 | 3]]','[[1 | 8]]','[[1 | 6]]','[[1 | 36]]'],
  fb:['','Das ist [[1 | 2]] + [[1 | 6]]. Entlang eines Pfades wird multipliziert, nicht addiert.','Münze und Würfel haben zusammen 2 · 6 = 12 gleich wahrscheinliche Ausgänge, nicht 8.','Das ist nur die Wahrscheinlichkeit für den Sechser. Vorher muss auch noch „Kopf“ kommen.','Das wären zwei Sechser mit zwei Würfeln. Hier ist die erste Stufe eine Münze.'],
@@ -2027,10 +2029,14 @@ const BANK=[
  hint:'Welche Pfade gehören zu „genau einmal Rot“? Multipliziere entlang jedes Pfades und addiere dann.',
  lsg:'P(rot) = {=k/10}, P(nicht rot) = {=1-k/10}\nZwei Pfade: (rot, nicht rot) und (nicht rot, rot)\nP = {=k/10} · {=1-k/10} + {=1-k/10} · {=k/10} = {=ERG}',
  err:[['(k/10)*(1-k/10)','Das ist nur der Pfad (rot, nicht rot). Auch (nicht rot, rot) gehört dazu: Addiere beide Pfade.'],['1-(1-k/10)^2','Das ist „mindestens einmal Rot“. Zweimal Rot gehört nicht dazu.'],['2*k/10','Entlang eines Pfades wird multipliziert. Erst dann addierst du die beiden Pfade.']]},
-{id:'m5-mz-ohne',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Kekse aus der Dose',text:'In einer Dose liegen 10 Kekse: 3 mit Schokolade, 2 mit Marmelade und 5 Vanillekekse. Tom nimmt ohne hinzuschauen zwei Kekse und isst sie. Berechne die Wahrscheinlichkeit, dass beide Vanillekekse sind.',f:'5/10*4/9',u:'',
- hint:'Fasse Schokolade und Marmelade zu „kein Vanillekeks“ zusammen. Dann hat der Baum nur zwei Äste je Stufe.',
- lsg:'Zwei Äste je Stufe: V (Vanille) und nicht V\nP(V, V) = [[5 | 10]] · [[4 | 9]] = [[20 | 90]] = [[2 | 9]] ≈ 0,222',
- err:[['0.25','Das wäre mit Zurücklegen. Tom isst den ersten Keks: Beim zweiten Mal sind nur noch 9 Kekse und 4 Vanillekekse da.'],['5/10*5/9','Nach dem ersten Vanillekeks sind nur noch 4 Vanillekekse in der Dose.'],['5/10*4/10','Nach dem ersten Keks sind nur noch 9 Kekse in der Dose, nicht 10.']]},
+{id:'m5-mz-ohne',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Kekse aus der Dose',text:'In einer Dose liegen 10 Kekse: 3 mit Schokolade, 2 mit Marmelade und 5 Vanillekekse. Tom nimmt ohne hinzuschauen zwei Kekse und isst sie. Ergänze das Baumdiagramm mit V (Vanillekeks) und K (kein Vanillekeks) und berechne die Wahrscheinlichkeit, dass beide Vanillekekse sind. Online kannst du Brüche als 4/9 eingeben.',
+ tab:[['','Wahrscheinlichkeit'],['1. Keks: V','?5/10'],['1. Keks: K','?5/10'],['2. Keks nach V: V','?4/9'],['2. Keks nach V: K','?5/9'],['2. Keks nach K: V','?5/9'],['2. Keks nach K: K','?4/9'],['P(V, V)','?2/9']],gen:[0.002,0.002,0.006,0.006,0.006,0.006,0.006],
+ baum:{k:[['V','K'],['V','K']],kurz:[['V','K'],['V','K']],ast:{L:[1,1],R:[2,1],LL:[3,1],LR:[4,1],RL:[5,1],RR:[6,1]},end:{LL:[7,1]}},
+ fol:{6:'c0*c2'},
+ fb:['5 von 10 Keksen sind Vanillekekse','5 von 10 Keksen sind keine','Tom hat einen Vanillekeks gegessen: noch 4 Vanillekekse von 9 Keksen','noch 5 andere von 9 Keksen','Tom hat einen anderen Keks gegessen: noch 5 Vanillekekse von 9 Keksen','noch 4 andere von 9 Keksen','Multiplikationsregel: [[5 | 10]] · [[4 | 9]]'],
+ fe:{2:[['0.5','Das wäre mit Zurücklegen. Tom isst den ersten Keks: Es sind nur noch 4 Vanillekekse von 9 Keksen da.'],['4/10','Nach dem ersten Keks sind nur noch 9 Kekse in der Dose, nicht 10.']],6:[['0.25','Das wäre mit Zurücklegen. Beim zweiten Keks sind nur noch 4 Vanillekekse von 9 da.'],['5/10*5/9','Nach dem ersten Vanillekeks sind nur noch 4 Vanillekekse in der Dose.']]},
+ hint:'Fasse Schokolade und Marmelade zu K (kein Vanillekeks) zusammen. Nach dem ersten Keks sind nur noch 9 Kekse in der Dose.',
+ lsg:'1. Keks: P(V) = [[5 | 10]], P(K) = [[5 | 10]]\nnach V: noch 4 V und 5 K, also [[4 | 9]] und [[5 | 9]]\nnach K: noch 5 V und 4 K, also [[5 | 9]] und [[4 | 9]]\nP(V, V) = [[5 | 10]] · [[4 | 9]] = [[20 | 90]] = [[2 | 9]] ≈ 0,222'},
 {id:'m5-mz-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Ohne Zurücklegen',text:'In einer Schüssel liegen 3 rote und 2 gelbe Gummibärli. Zwei werden ohne Zurücklegen gezogen. War das erste rot, so ist das zweite mit der Wahrscheinlichkeit {{0,5|0,6|0,75}} ebenfalls rot. Die Wahrscheinlichkeit, dass beide rot sind, beträgt {{0,3|0,36|0,6}}.',
  fb:['Nach einem roten liegen noch 2 rote und 2 gelbe in der Schüssel: [[2 | 4]] = 0,5.','Multiplikationsregel: [[3 | 5]] · [[2 | 4]] = 0,6 · 0,5 = 0,3.'],
  lsg:'Nach dem ersten roten: 2 rote von 4, also [[2 | 4]] = 0,5\nP(rot, rot) = [[3 | 5]] · [[2 | 4]] = 0,3\nMit Zurücklegen wäre es 0,6 · 0,6 = 0,36.'},
@@ -6752,7 +6758,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m5-mehrstufig",
   "m": 5,
   "v": 4,
-  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
@@ -6783,7 +6789,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Ohne Zurücklegen",
-    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n[[Bild baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16.\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste."
+    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n**Klick dich Zug für Zug durch Toms Spiel:** Schau, was nach dem ersten Zug in der Schüssel fehlt.\n\n[[Animation baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusammen ergeben 1.\n\n~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste."
    },
    {
     "typ": "aufgaben",
@@ -18161,6 +18167,11 @@ function bmBaumAb(o){const L=o.L??120,R=o.R??540,y0=o.y0??40,dy=o.dy??80,fs=o.fs
    Schrittknopf (Johannes 26.12., 18:08: erst auf Tastendruck der nächste Zug): „▶ 1. Zug“ = Gummibärli auf „1. Zug“, Punkt fährt eine Stufe;
    „▶ zurücklegen“ bzw. „▶ Tom isst es“ (blasses Abbild bleibt im Feld); „▶ 2. Zug“ = Punkt fährt weiter.
    Nur ein Spiel Schritt für Schritt (ohne 10-, 100-, 1 000-mal). Unter dem Baum: Pfad und P. */
+function bmTom(x,y,r,mund){let o=`<circle cx="${x}" cy="${y}" r="${r}" fill="#f5cba7" stroke="#a0522d" stroke-width="1.4"/>`;
+  o+=`<path d="M${f1(x-r*0.95)},${f1(y-r*0.2)} A${r},${r} 0 0 1 ${f1(x+r*0.95)},${f1(y-r*0.2)} Q${f1(x+r*0.3)},${f1(y-r*0.62)} ${f1(x-r*0.2)},${f1(y-r*0.45)} Q${f1(x-r*0.6)},${f1(y-r*0.5)} ${f1(x-r*0.95)},${f1(y-r*0.2)}Z" fill="#6e2c00"/>`;
+  o+=`<circle cx="${f1(x-r*0.36)}" cy="${f1(y-r*0.08)}" r="${f1(r*0.1)}" fill="#222"/><circle cx="${f1(x+r*0.36)}" cy="${f1(y-r*0.08)}" r="${f1(r*0.1)}" fill="#222"/>`;
+  o+=`<circle cx="${f1(x-r*0.55)}" cy="${f1(y+r*0.25)}" r="${f1(r*0.13)}" fill="#f1948a" opacity=".7"/><circle cx="${f1(x+r*0.55)}" cy="${f1(y+r*0.25)}" r="${f1(r*0.13)}" fill="#f1948a" opacity=".7"/>`;
+  return o+(mund>0.05?`<ellipse cx="${x}" cy="${f1(y+r*0.4)}" rx="${f1(r*0.3)}" ry="${f1(r*0.32*mund+1)}" fill="#7b241c"/>`:`<path d="M${f1(x-r*0.32)},${f1(y+r*0.32)} Q${x},${f1(y+r*0.62)} ${f1(x+r*0.32)},${f1(y+r*0.32)}" fill="none" stroke="#7b241c" stroke-width="1.8" stroke-linecap="round"/>`)}
 function bmSimAb(box,ohne){
   box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const d1=animCtl(box);d1.classList.add('anim-haupt');
@@ -18194,7 +18205,13 @@ function bmSimAb(box,ohne){
     s+=svgT(64,52,ohne&&raus.size?'noch 9 Gummibärli':'4 rote, 6 gelbe',{s:13,a:'middle',c:'#555'});
     ['1. Zug','2. Zug'].forEach((t,k)=>{const [x,y]=SL[k];s+=`<rect x="${x-26}" y="${y-26}" width="52" height="52" rx="8" fill="#fff" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5 4"/>`+svgT(x,y-33,t,{s:13,a:'middle',b:1,c:'#555'});
       if(z[k]!=null&&!(ess&&k===0)){const b=bmBaer(x,y+6,14,rot(z[k])?GZ_R:GZ_Y);s+=alt[k]?`<g opacity="0.28">${b}</g>`+svgT(x,y+40,ohne?'gegessen':'zurückgelegt',{s:11,a:'middle',c:'#777'}):b}});
-    if(ess){const g=Math.max(0.01,1-ess.u);s+=bmBaer(SL[0][0],SL[0][1]+6,14*g,rot(z[0])?GZ_R:GZ_Y)+svgT(SL[0][0]+6,SL[0][1]-6-18*ess.u,'mampf!',{s:14,a:'middle',b:1,c:'#7b241c'})}
+    /* Tom (ohne Zurücklegen): Gesicht links unten; beim Essen fliegt das 1. Gummibärli in seinen Mund (Johannes 26.12., 18:22) */
+    if(ohne){const TF=[44,250];let mund=0,ex='';
+      if(ess){const u=ess.u,col=rot(z[0])?GZ_R:GZ_Y;
+        if(u<0.45){const e=u/0.45,ee=e<0.5?2*e*e:1-2*(1-e)*(1-e);mund=Math.min(1,e*1.6);
+          ex=bmBaer(SL[0][0]+(TF[0]-SL[0][0])*ee,SL[0][1]+6+(TF[1]+6-SL[0][1]-6)*ee-24*Math.sin(Math.PI*e),14-7*ee,col)}
+        else{const e=(u-0.45)/0.55;mund=0.85*Math.abs(Math.cos(e*Math.PI*3));ex=svgT(TF[0],TF[1]-30-16*e,'mampf!',{s:14,a:'middle',b:1,c:'#7b241c'})}}
+      s+=bmTom(TF[0],TF[1],20,mund)+svgT(TF[0]+28,TF[1]+5,'Tom',{s:13,c:'#555'})+ex}
     if(flug){const u=Math.min(1,flug.u),e=u<0.5?2*u*u:1-2*(1-u)*(1-u),x=flug.x0+(flug.x1-flug.x0)*e,y=flug.y0+(flug.y1-flug.y0)*e-30*Math.sin(Math.PI*u),g=flug.s0+(flug.s1-flug.s0)*e;s+=bmBaer(x,y,g,rot(flug.i)?GZ_R:GZ_Y)}
     /* Baum und Tabelle darunter */
     const t=baum();s+=bmBaumAb(Object.assign({},BO,t));const Lf=t.wurzel.c.flatMap(k=>k.c);
@@ -18227,7 +18244,7 @@ function bmSimAb(box,ohne){
       await fahre(gw,gk1,ga?BM_R:BM_G,D(700));weg=1;sch=1}
     else if(sch===1){
       if(ohne){text('Tom isst das 1. Gummibärli auf.','Jetzt sind nur noch 9 Gummibärli in der Schüssel, '+(ga?'davon 3 rote.':'davon 4 rote.'));
-        ess={u:0};await lauf(D(900),u=>{ess.u=u});ess=null;alt[0]=true}
+        ess={u:0};await lauf(D(1800),u=>{ess.u=u});ess=null;alt[0]=true}
       else{text(`${wer} legt das Gummibärli zurück.`,'In der Schüssel sind wieder 4 rote und 6 gelbe. Im Feld „1. Zug“ bleibt nur die notierte Farbe.');alt[0]=true;
         await fliege(gi,SL[0][0],SL[0][1]+6,14,SB[gi][0],SB[gi][1],6.3,D(1100));raus.delete(gi)}
       sch=2}
@@ -18470,6 +18487,56 @@ function r3BildLagen(){let s='';const Fx=[[10,10],[290,10],[10,175],[290,175]];
     else s+=abT(lg[0]+10,lg[1]+4,'g',{s:15,a:'start',c:'#2e86c1'})+abT(lh[0]+10,lh[1]+(k===0?14:4),'h',{s:15,a:'start',c:'#e67e22'});
     if(k===0){const S=P([1,1,0]);s+=`<circle cx="${f1(S[0])}" cy="${f1(S[1])}" r="4.5" fill="#c0392b"/>`+abT(S[0],S[1]+18,'S',{s:14,c:'#c0392b'})}});
   return s}
+/* Bilder für Aufgaben (M5 Vektoren im Raum): Spat mit a, b, c; Maibaum mit Seil; Glaspyramide */
+function r3Achsen(P,L,o){o=o||{};let s='';const ax=[[[L[0],0,0],'x'],[[0,L[1],0],'y'],[[0,0,L[2]],'z']];
+  ax.forEach(([q,n],i)=>{s+=r3Pf(P,[0,0,0],q,'#1b2631',1.5);const p=P(q);s+=abT(p[0]+(i===0?-6:i===1?12:0),p[1]+(i===0?16:i===1?5:-8),n,{s:15})});return s}
+function r3BildSpat(){const K=r3SpatEcken(),{a,b,c}=R3_SP,az=32,el=22,P=r3Fit(Object.values(K),az,el,[50,24,390,262]);let s=r3Spat(P,K.A,a,b,c,'#566573',1.8);
+  s+=r3Pf(P,K.A,K.B,'#c0392b',3.2)+r3Pf(P,K.A,K.D,'#1e8449',3.2)+r3Pf(P,K.A,K.E,'#2e86c1',3.2);
+  const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a','#c0392b',0,20);m(K.A,K.D,'b','#1e8449',-14,-6);m(K.A,K.E,'c','#2e86c1',-14,0);
+  Object.entries(K).forEach(([n,p])=>{const q=P(p),cx=P([0.5,3.5,1.5]);const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;s+=r3Pkt(P,p,'#1b2631',3.2)+abT(q[0]+dx/l*15,q[1]+dy/l*15+5,n,{s:15})});
+  return s}
+function r3BildMaibaum(){const S=[0,0,8],A=[4,8,0],az=38,el=18,pts=[[0,0,0],[9,0,0],[0,11,0],[0,0,10.4],A,[8,10,0]],P=r3Fit(pts,az,el,[30,34,410,292]);
+  let s=r3Poly(P,[[0,0,0],[8,0,0],[8,10,0],[0,10,0]],'#eaf4e4','#b7d3a8',1);
+  for(let k=2;k<8;k+=2)s+=r3L(P,[k,0,0],[k,10,0],'#d4e6c9',1);for(let k=2;k<10;k+=2)s+=r3L(P,[0,k,0],[8,k,0],'#d4e6c9',1);
+  s+=r3Achsen(P,[9,11.5,10.4]);
+  const o=P([0,0,0]),t=P(S),w=Math.max(4,P.sc*0.22);
+  s+=`<rect x="${f1(o[0]-w/2)}" y="${f1(t[1])}" width="${f1(w)}" height="${f1(o[1]-t[1])}" fill="#a0522d" stroke="#6e2c00" stroke-width="1"/>`;
+  for(let k=1;k<8;k++){const p=P([0,0,k]);s+=svgL(o[0]-w/2,p[1]+4,o[0]+w/2,p[1]-4,'#f4f6f7',2)}
+  s+=`<ellipse cx="${f1(t[0])}" cy="${f1(P([0,0,7])[1])}" rx="${f1(w*2.6)}" ry="${f1(w*0.9)}" fill="none" stroke="#1e8449" stroke-width="3.2"/>`;
+  s+=r3L(P,S,A,'#7d3c98',2.4)+r3L(P,A,[A[0],0,0],'#95a5a6',1,'4 4')+r3L(P,A,[0,A[1],0],'#95a5a6',1,'4 4');
+  s+=r3Pkt(P,S,'#7d3c98',4.5)+r3Pkt(P,A,'#7d3c98',4.5)+r3Pkt(P,[0,0,0],'#1b2631',3.5);
+  s+=r3Tx(P,S,'S = (0 | 0 | 8)',{dx:14,dy:-6,a:'start',c:'#7d3c98'})+r3Tx(P,A,'A = (4 | 8 | 0)',{dx:10,dy:20,a:'start',c:'#7d3c98'})+r3Tx(P,[0,0,0],'O',{dx:-12,dy:16});
+  return s+svgT(430,22,'Angaben in Metern',{s:11,a:'end',c:'#555'})}
+function r3BildPyramide(){const A=[0,0,0],B=[12,0,0],C=[12,12,0],D=[0,12,0],S=[6,6,7],az=24,el=17,P=r3Fit([A,B,C,D,S,[14,0,0],[0,14,0],[0,0,9.5]],az,el,[30,36,410,290]);
+  let s=r3Poly(P,[A,B,C,D],'#f2f3f4','#95a5a6',1)+r3Achsen(P,[14.5,14.5,9.5]);
+  /* hintere Flächen hell, vordere durchsichtig blau */
+  s+=r3Poly(P,[A,D,S],'#d6eaf8','none',0,0.55)+r3Poly(P,[D,C,S],'#d6eaf8','none',0,0.45)+r3Poly(P,[A,B,S],'#aed6f1','none',0,0.55)+r3Poly(P,[B,C,S],'#85c1e9','none',0,0.55);
+  [[A,B],[B,C],[A,S],[B,S],[C,S]].forEach(([p,q])=>{s+=r3L(P,p,q,'#1f4e79',2.2)});[[C,D],[D,A],[D,S]].forEach(([p,q])=>{s+=r3L(P,p,q,'#1f4e79',1.4,'5 4')});
+  [[A,'A',-14,2],[B,'B',14,14],[C,'C',12,16],[D,'D',-6,-12],[S,'S',0,-12]].forEach(([p,n,dx,dy])=>{s+=r3Pkt(P,p,'#1b2631',3.5)+r3Tx(P,p,n,{dx,dy,s:15})});
+  return s+svgT(430,22,'Angaben in Metern',{s:11,a:'end',c:'#555'})}
+
+/* ---------- patch139: Baum zum Ausfüllen in Tabellen-Aufgaben (Johannes 26.12., 18:18: bei den ersten Aufgaben einen Baum verlangen) ----------
+   t.baum = {k:[['rot','nicht rot'],['rot','nicht rot']], kurz:[['r','n'],['r','n']], ast:{L:[i,j],R:..,LL:..,LR:..,RL:..,RR:..}, end:{LL:[i,j],..}}
+   Jede Stelle verweist auf eine Zelle der Tabelle t.tab: ?-Zellen werden Eingabefelder (online), leere Kästchen (Druck) oder Werte (Lösung),
+   andere Zellen erscheinen als fester Text. Word bekommt weiterhin die Tabelle. Baum wächst von oben nach unten. */
+function tbBaum(t,I,cell){const b=t.baum,W=440,H=304,N={},P0=[220,18],P1={L:[110,112],R:[330,112]},P2={LL:[55,212],LR:[165,212],RL:[275,212],RR:[385,212]};
+  tbCells(t).forEach(([i,j],n)=>{N[i+','+j]=n});
+  const kn=(k,i,x,y)=>svgT(x,y+5,k,{s:15,a:'middle',b:1,bg:'#fff',c:i?'#555':'#b03a2e'});
+  let s='';const ast=(p,q)=>{s+=svgL(p[0],p[1]+9,q[0],q[1]-12,'#7f8c8d',1.8)};
+  ast(P0,P1.L);ast(P0,P1.R);['LL','LR','RL','RR'].forEach(k=>ast(P1[k[0]],P2[k]));
+  s+=`<circle cx="${P0[0]}" cy="${P0[1]}" r="5" fill="#1b2631"/>`;
+  const k1=b.k?.[0]||['',''],k2=b.k?.[1]||k1;
+  s+=kn(k1[0],0,P1.L[0],P1.L[1])+kn(k1[1],1,P1.R[0],P1.R[1]);['LL','LR','RL','RR'].forEach((k,i)=>{s+=kn(k2[i%2],i%2,P2[k][0],P2[k][1])});
+  const ku=b.kurz;if(ku)['LL','LR','RL','RR'].forEach((k,i)=>{s+=svgT(P2[k][0],292,`(${ku[0][i<2?0:1]}, ${ku[1][i%2]})`,{s:13,a:'middle',c:'#555'})});
+  /* Stellen der Felder: Äste seitlich neben der Astmitte, Pfadwahrscheinlichkeit unter dem Blatt */
+  const POS={L:[131,63],R:[309,63],LL:[50,160],LR:[170,160],RL:[270,160],RR:[390,160]};
+  let h='';const feld=(ij,x,y)=>{if(!ij)return;const [i,j]=ij,c=t.tab[i]?.[j];if(c==null)return;const n=N[i+','+j];
+    const inner=n!=null?cell(c,n,i,j):`<span class="tbfix">${rT(tpl(String(c),I?.vals||{},{}))}</span>`;
+    h+=`<div class="tbz" style="left:${f1(x/W*100)}%;top:${f1(y/H*100)}%">${inner}</div>`};
+  Object.entries(b.ast||{}).forEach(([k,ij])=>{const p=POS[k];if(p)feld(ij,p[0],p[1])});
+  Object.entries(b.end||{}).forEach(([k,ij])=>{const p=P2[k];if(p)feld(ij,p[0],258)});
+  const al=`Baumdiagramm mit zwei Stufen: ${k1.join(' oder ')}, dann ${k2.join(' oder ')}. An den Ästen und unter den Pfaden sind Felder zum Ausfüllen.`;
+  return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`}
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -18573,6 +18640,15 @@ const BILDER={
  lagen3d:{h:340,alt:'Vier Würfel, in jedem zwei Geraden g (blau) und h (orange). Schneidend: Die Geraden kreuzen einander am Boden im Punkt S. Windschief: g liegt am Boden, h oben quer dazu, sie treffen einander nicht und sind nicht parallel. Parallel: zwei Kanten in gleicher Richtung, eine unten, eine oben. Ident: beide Geraden liegen aufeinander.',
   unter:'Die vier Lagen zweier Geraden im Raum. Windschief gibt es nur im Raum: nicht parallel und trotzdem kein Schnittpunkt.',
   svg(){return r3BildLagen()}},
+ spat:{w:440,h:286,alt:'Ein Spat (Parallelepiped) ABCDEFGH, alle Seitenflächen sind Parallelogramme. Unten liegt ABCD, darüber EFGH, E über A. Von der Ecke A gehen die Kanten a nach B (rot), b nach D (grün) und c nach E (blau) aus.',
+  unter:'Spat ABCDEFGH mit den Kanten a, b und c an der Ecke A',
+  svg(){return r3BildSpat()}},
+ maibaum:{w:440,h:310,alt:'Ein Maibaum steht im Ursprung O und ist 8 m hoch, seine Spitze ist S = (0 | 0 | 8). Ein Seil führt von S schräg hinunter zur Verankerung A = (4 | 8 | 0) am Boden. Achsen x nach vorne, y nach rechts, z nach oben.',
+  unter:'Maibaum mit Spannseil von S zur Verankerung A',
+  svg(){return r3BildMaibaum()}},
+ glaspyramide:{w:440,h:310,alt:'Eine Glaspyramide mit quadratischer Grundfläche ABCD, 12 m mal 12 m, und der Spitze S genau über der Mitte, 7 m hoch. A liegt im Ursprung, B vorne auf der x-Achse, D rechts auf der y-Achse.',
+  unter:'Glaspyramide mit der Grundfläche ABCD und der Spitze S',
+  svg(){return r3BildPyramide()}},
  'portraet-laplace':{w:440,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
  'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
@@ -20144,7 +20220,8 @@ const SK_KURZ = {
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
   'v-m5-mehrstufig': [
-    '¶**Klick dich Zug für Zug durch ein Spiel:**'
+    '¶**Klick dich Zug für Zug durch ein Spiel:**',
+    '¶**Klick dich Zug für Zug durch Toms Spiel:**'
   ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
@@ -20261,6 +20338,7 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M5 */
+  'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
