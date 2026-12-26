@@ -331,7 +331,7 @@ rep("st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();\n}", "st.pfade=pf.filter(p=>!p
 rep("const taskById=id=>allTasks().find(t=>t.id===id);", "const taskById=id=>allTasks().find(t=>t.id===id)||INF_T.find(t=>t.id===id);")
 rep("Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${pfadCards()}", "Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${pfadCards()}")
 rep("""${locked?'disabled':''} aria-label="Antwort"></div>`;""", """${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;""")
-rep("""</div></div>`:TB)}""", """</div></div>`:TB)+infTipp(locked)}""")
+rep("""</div></div>`:(t.bild?bildTaskHTML(t.bild):'')+TB)}""", """</div></div>`:(t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}""")
 rep("${skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}", "${pf.info?'':skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}")
 rep("</style>", "\n" + pathlib.Path("tools/infos.css").read_text(encoding="utf-8") + "</style>")
 

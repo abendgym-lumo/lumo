@@ -42,7 +42,7 @@ const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
@@ -58,7 +58,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div><div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');

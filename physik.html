@@ -192,7 +192,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
-.ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
+.ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab.eng th,.ptab.eng td{padding:5px 6px}.ptab.eng th.nw{white-space:nowrap}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
 .ptab th~th{text-align:center}
 .task .atx{display:block}
 .task .atab{margin:8px 0}
@@ -741,7 +741,7 @@ function graphSVG(g,vals,opt){
   if(g.sekante)o+=sekSVG(g,vals,opt,{X,Y,x0,x1,y0,y1,nf});
   return`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Hh}" width="${W}" height="${Hh}" font-family="Arial,Helvetica,sans-serif" font-size="13" role="img" aria-label="Diagramm ${esc(g.y||'')} über ${esc(g.x||'')}"><rect width="${W}" height="${Hh}" fill="#fff"/>${o}</svg>`;
 }
-const graphHTML=(t,I,x)=>(t.bilder?bilderHTML(t.bilder,I?.vals):'')+(t.graph?`<div class="graph${t.graph.sekante?' gi':''}">${graphBox(t.graph,I?.vals,x)}</div>`:(x||''));
+const graphHTML=(t,I,x)=>(t.bild?bildTaskHTML(t.bild):'')+(t.bilder?bilderHTML(t.bilder,I?.vals):'')+(t.graph?`<div class="graph${t.graph.sekante?' gi':''}">${graphBox(t.graph,I?.vals,x)}</div>`:(x||''));
 /* patch11: Sekante zum Verschieben. graph.sekante = {a, b, kurve?, von?, bis?, schritt?, var?, fn?, bn?, ex?, ey?, er?, was?, tangente?}
    a fester Punkt, b Startwert des verschiebbaren Punkts B, kurve = Index der Funktionskurve (f), ex/ey/er = Einheiten von x, f und Steigung. */
 const ISEK={},ISEKB={},ISEKT={};let ISEKDRAG=null;
@@ -1726,7 +1726,7 @@ const tGruppen=s=>{const g=[];for(const l of String(s).split('\n')){const k=/^\s
 const tZellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
 const hatTab=s=>/(^|\n)\s*\|/.test(String(s));
 function tT(t,I){const s=tplRaw(t.text,I.vals,{});if(!hatTab(s))return rT(esc(s));
-  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${rT(esc(g.ls.join('\n').trim()))}</span>`).join('')}
+  return tGruppen(s).map(g=>g.t?`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab atab${Math.max(...g.ls.map(l=>tZellen(l).length))>=5?' eng':''}"><tbody>${g.ls.map((l,r)=>`<tr>${tZellen(l).map((c,j)=>(r===0&&g.ls.length>1)||j===0?`<th${tZellen(l).length>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${rT(esc(c))}</th>`:`<td>${rT(esc(c))}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:`<span class="atx">${rT(esc(g.ls.join('\n').trim()))}</span>`).join('')}
 const tplL=(str,vals,extra)=>tpl(str,vals,extra).split('\n').map(l=>l.replace(/^(\d+\. Weg\b[^:]*:)/,'<b>$1</b>')).join('<br>');
 function tplRaw(str,vals,extra){
   const sc={...vals,...extra};
@@ -1917,8 +1917,8 @@ function taskBody(t,...a){return taskBody0(t,...a)+quelleHTML(t)}
 function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
-  if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)+infTipp(locked)}
+  if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -6668,6 +6668,43 @@ ANIM.boxplot={unter:'Leas 20 Anfahrtszeiten als Punkte. Darunter entsteht Schrit
     pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
   mal()}};
 
+/* ---------- Glücksrad und Zufallsgeräte (patch134) ---------- */
+/* glRad(cx,cy,r,felder,o): Glücksrad mit Zeiger oben und Ständer. felder = [{t:'1',c:'#f4a6a6',w:1}, …], w = Anteil (gleich große Felder: alle 1).
+   Das erste Feld liegt mittig unter dem Zeiger, die weiteren folgen im Uhrzeigersinn. o.fs Schriftgröße, o.stand false ohne Ständer. */
+function glRad(cx,cy,r,felder,o={}){const W=felder.reduce((s,f)=>s+(f.w||1),0),fs=o.fs||Math.max(12,Math.min(22,r*0.24));let s='';
+  const pt=(a,rr)=>[cx+rr*Math.sin(a),cy-rr*Math.cos(a)];
+  if(o.stand!==false){const fy=cy+r+22;s+=svgP([[cx-7,cy],[cx+7,cy],[cx+11,fy],[cx-11,fy]],'#8a6d4b','#5e4a33',1.5)+`<rect x="${cx-r*0.62}" y="${fy}" width="${r*1.24}" height="9" rx="4" fill="#8a6d4b" stroke="#5e4a33" stroke-width="1.5"/>`}
+  s+=`<circle cx="${cx}" cy="${cy}" r="${r+5}" fill="#5e4a33"/>`;
+  let a=-Math.PI*(felder[0].w||1)/W;
+  felder.forEach(f=>{const d=2*Math.PI*(f.w||1)/W,p1=pt(a,r),p2=pt(a+d,r),m=pt(a+d/2,r*(o.tr||0.66));
+    s+=`<path d="M${cx},${cy} L${p1[0].toFixed(1)},${p1[1].toFixed(1)} A${r},${r} 0 ${d>Math.PI?1:0} 1 ${p2[0].toFixed(1)},${p2[1].toFixed(1)} Z" fill="${f.c}" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>`;
+    if(f.t)s+=svgT(m[0],m[1]+fs*0.36,f.t,{s:fs,a:'middle',b:1,c:f.tc||'#1d2b53'});a+=d});
+  /* Nägel am Rand, Nabe und Zeiger */
+  a=-Math.PI*(felder[0].w||1)/W;felder.forEach(f=>{const p=pt(a,r-1);s+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="2.6" fill="#ffd34d" stroke="#5e4a33" stroke-width="1"/>`;a+=2*Math.PI*(f.w||1)/W});
+  s+=`<circle cx="${cx}" cy="${cy}" r="${Math.max(6,r*0.1)}" fill="#ffd34d" stroke="#5e4a33" stroke-width="2"/>`;
+  s+=svgP([[cx-11,cy-r-17],[cx+11,cy-r-17],[cx,cy-r+9]],'#d62828','#7a1010',2);
+  return s}
+const GL_FARBEN=['#f6a5a5','#ffe08a','#a9d6f5','#b9e3b0'];
+const glAcht=()=>Array.from({length:8},(_,i)=>({t:String(i+1),c:GL_FARBEN[i%4]}));
+/* Münze mit Zahl bzw. Kopf (einfaches Profil) */
+function glMuenze(cx,cy,r,seite){let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2c94c" stroke="#a67c00" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="${r-6}" fill="none" stroke="#a67c00" stroke-width="1.2"/>`;
+  if(seite==='zahl')s+=svgT(cx,cy+r*0.36,'1',{s:r*1.05,a:'middle',b:1,c:'#7a5a00'});
+  else s+=`<path d="M${cx-r*0.12},${cy+r*0.62} C${cx-r*0.1},${cy+r*0.35} ${cx-r*0.42},${cy+r*0.3} ${cx-r*0.4},${cy} C${cx-r*0.38},${cy-r*0.42} ${cx-r*0.05},${cy-r*0.62} ${cx+r*0.22},${cy-r*0.45} C${cx+r*0.4},${cy-r*0.34} ${cx+r*0.36},${cy-r*0.14} ${cx+r*0.46},${cy+r*0.02} L${cx+r*0.3},${cy+r*0.1} C${cx+r*0.34},${cy+r*0.22} ${cx+r*0.24},${cy+r*0.34} ${cx+r*0.12},${cy+r*0.34} C${cx+r*0.1},${cy+r*0.46} ${cx+r*0.14},${cy+r*0.56} ${cx+r*0.2},${cy+r*0.62} Z" fill="#c9a227" stroke="#7a5a00" stroke-width="1.5" stroke-linejoin="round"/>`;
+  return s}
+/* Stoffsäckchen mit Spielsteinen davor */
+function glSack(cx,cy){const B='#c79a62',D='#7d5a30';let s=`<path d="M${cx-34},${cy+48} C${cx-52},${cy+10} ${cx-40},${cy-22} ${cx-14},${cy-30} L${cx-20},${cy-44} C${cx-8},${cy-38} ${cx+8},${cy-38} ${cx+20},${cy-44} L${cx+14},${cy-30} C${cx+40},${cy-22} ${cx+52},${cy+10} ${cx+34},${cy+48} Z" fill="${B}" stroke="${D}" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=`<path d="M${cx-16},${cy-30} Q${cx},${cy-24} ${cx+16},${cy-30}" fill="none" stroke="#d62828" stroke-width="3.5" stroke-linecap="round"/>`;
+  s+=`<path d="M${cx-22},${cy+8} q6,-10 14,-4 M${cx+6},${cy+22} q8,-8 16,0" fill="none" stroke="${D}" stroke-width="1.3" opacity=".6"/>`;
+  [[-36,56,'#e04b4b'],[-18,56,'#3a7bd5'],[0,56,'#f2c230'],[18,56,'#3a7bd5'],[36,56,'#f2c230'],[-36,73,'#f2c230'],[-18,73,'#e04b4b'],[0,73,'#f2c230'],[18,73,'#3a7bd5'],[36,73,'#f2c230']].forEach(([x,y,c])=>s+=`<circle cx="${cx+x}" cy="${cy+y}" r="8" fill="${c}" stroke="#333" stroke-width="1.2"/><circle cx="${cx+x-2.5}" cy="${cy+y-2.5}" r="2.2" fill="#fff" opacity=".7"/>`);
+  return s}
+/* Bild in einer Aufgabe (Feld bild:'name'): eigene Breite b.w, am Handy kleiner */
+function bildTaskHTML(n){const b=BILDER[n];if(!b)return'';const w=b.w||560,h=b.h||340;
+  return`<div class="graph tbild" style="max-width:${b.mw||w}px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></div>`}
+function bildTaskSVG(n){const b=BILDER[n];if(!b)return'';const w=b.w||560,h=b.h||340;
+  return`<svg xmlns="http://www.w3.org/2000/svg" data-bild="${w}" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" font-family="Arial,Helvetica,sans-serif"><rect width="${w}" height="${h}" fill="#fff"/>${b.svg()}</svg>`}
+/* Mengen als Antwortmöglichkeit einer Zuordnung: „A = {1, 2}“ statt „A {1, 2}“ */
+const zEq=s=>/^\s*\{/.test(String(s??''));
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6758,6 +6795,12 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M5 Grundbegriffe: Glücksrad (patch134) */
+ 'gluecksrad8':{w:240,h:236,mw:240,alt:'Glücksrad mit 8 gleich großen Feldern, beschriftet mit 1 bis 8, abwechselnd rot, gelb, blau und grün. Oben zeigt ein roter Zeiger auf das Feld 1. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,glAcht(),{fs:20})},
+ 'zufallsgeraete':{h:222,alt:'Drei Zufallsgeräte vom Spieleabend. Links zwei Münzen: eine zeigt einen Kopf, die andere die Zahl 1. In der Mitte ein Glücksrad mit 8 gleich großen Feldern 1 bis 8 und einem Zeiger oben. Rechts ein Stoffsäckchen, davor 2 rote, 3 blaue und 5 gelbe Spielsteine.',
+  svg:()=>glMuenze(62,92,28,'kopf')+glMuenze(128,92,28,'zahl')+svgT(62,140,'Kopf',{s:14,a:'middle'})+svgT(128,140,'Zahl',{s:14,a:'middle'})+svgT(95,212,'Münze',{s:15,a:'middle',b:1})
+   +glRad(280,86,64,glAcht(),{fs:15})+svgT(280,212,'Glücksrad',{s:15,a:'middle',b:1})
+   +glSack(462,76)+svgT(462,212,'Säckchen mit Spielsteinen',{s:15,a:'middle',b:1})},
  /* M5 Streuung und Boxplot (patch133) */
  'zweistreuung':{h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
  'quartile':{h:130,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe, in vier Farben zu je 5 Werten: 5, 8, 12, 14, 15 | 15, 18, 20, 22, 24 | 25, 25, 27, 28, 30 | 32, 35, 42, 48, 55. An den Grenzen stehen q₁ = (15 + 15) : 2 = 15, Median = (24 + 25) : 2 = 24,5 und q₃ = (30 + 32) : 2 = 31.',svg:()=>stQuartilListe()},
@@ -7440,7 +7483,7 @@ const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
-      return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+      const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
@@ -7745,7 +7788,7 @@ function paperQ0(t,I,teil){
   if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
   if(isOffen(t))return h+(PLATZ?plDiv(plN('offen',teil)):'<div class="lines"></div><div class="lines"></div>');
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
-  if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${t.bilder?'':I.zorder.map((o,j)=>G8[j]+': '+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
+  if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${t.bilder?'':I.zorder.map((o,j)=>G8[j]+(zEq(R[o])?' = ':': ')+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
   return h+(PLATZ?plDiv(plN('rech',teil)):'<div class="lines"></div>');
 }
 const mcSol=(t,I)=>{const n=+t.n||1;return[...Array(n).keys()].map(k=>L8[I.order.indexOf(k)]).sort().map(c=>c+')').join(', ')};
@@ -7764,16 +7807,16 @@ function paperL0(t,I){
 function docxQ(t,I,img,ind){let x='';if(PLATZ&&t&&platzArt(t)==='sonst')for(let k=0;k<plN('sonst',ind);k++)x+=wp('',{line:1,after:240,...(ind?{ind}:{})});return docxQ0(t,I,img,ind)+x+(t&&t.quelle&&!ind?wp(t.quelle,{after:120}):'')}
 function docxQ0(t,I,img,ind){
   let b='';const o=ind?{ind}:{};const in2=(ind||0)+360;
-  if(t.typ==='teile'){b+=wpT(t,I,{});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
-  if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));return b}
-  b+=wpT(t,I,o);if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));
+  if(t.typ==='teile'){b+=wpT(t,I,{});if(t.bild)b+=img(bildTaskSVG(t.bild));if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));t.teile.forEach((x,j)=>{b+=wp(L8[j]+')'+(x.pkt?`   (${x.pkt} P.)`:''),{b:1,keep:1,before:120,after:40});b+=docxQ(x,I.parts[j],img,360)});return b}
+  if(t.typ==='luecke'){b+=wp('Unterstreiche jeweils das richtige Wort.',{i:1,sz:20,keep:1,after:40,...o});b+=wp(lkPaper(t,I),{keep:1,...o});if(t.bild)b+=img(bildTaskSVG(t.bild));if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));return b}
+  b+=wpT(t,I,o);if(t.bild)b+=img(bildTaskSVG(t.bild));if(t.graph)b+=img(graphSVG(t.graph,I.vals));if(t.bilder)b+=img(bilderSVG(t.bilder,I.vals));
   if(t.typ==='tabelle'&&t.formel)return b+tbZeilen(t,I,()=>'__________').map(s=>wp(s,{ind})).join('');
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='klick')b+=wp('Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
   else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:40,...o});b+=wp(I.korder.map(i=>einNm(t,I,i)).join('   ·   '),{keep:1,after:80,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
-  else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}:  ${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
+  else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}${zEq(R[q])?' = ':':  '}${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<plN('rech',ind,ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
 }
@@ -7793,7 +7836,7 @@ function syncTest(){const x=st.test;if(!x||!$('#teTitel'))return;x.titel=$('#teT
 const defPkt=t=>t.pkt?t.pkt:t.typ==='tabelle'?Math.max(1,Math.ceil(tbCells(t).length/2)):t.typ==='teile'?t.teile.reduce((a,x)=>a+(+x.pkt||1),0):t.format==='typ1'||t.typ==='zuord'||t.typ==='klick'||t.typ==='einordnen'||isMulti(t)?1:t.typ==='mc'?1:t.typ==='luecke'?(prep(t),t._lk.gaps.length):3;
 const lkPaper=(t,I)=>{prep(t);return t._lk.parts.map((p,i)=>i<t._lk.gaps.length?tplRaw(p,I.vals,{}).replace(/\s+$/,'')+' ('+I.lorder[i].map(o=>t._lk.gaps[i][o]).join(' / ')+')':tplRaw(p,I.vals,{})).join('')};
 async function svgPng(svg){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=img.naturalWidth*2||1120;c.height=img.naturalHeight*2||660;const cx=c.getContext('2d');cx.fillStyle='#fff';cx.fillRect(0,0,c.width,c.height);cx.drawImage(img,0,0,c.width,c.height);const bl=await new Promise(r=>c.toBlob(r,'image/png'));return new Uint8Array(await bl.arrayBuffer())}
-function wpImg(rid,n,asp){const cx=asp?5600000:3600000,cy=Math.round(cx*(asp||340/560));return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
+function wpImg(rid,n,asp,bx){const cx=bx||(asp?5600000:3600000),cy=Math.round(cx*(asp||340/560));return`<w:p><w:pPr><w:keepNext/><w:spacing w:before="60" w:after="120"/></w:pPr><w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:docPr id="${n}" name="Diagramm ${n}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="${n}" name="diagramm${n}.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="${rid}"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>`}
 let zipP=null;
 function loadZip(){if(window.JSZip)return Promise.resolve(window.JSZip);return zipP||(zipP=new Promise((res,rej)=>{const s=document.createElement('script');s.src='vendor/jszip.min.js';s.onload=()=>res(window.JSZip);s.onerror=()=>{zipP=null;rej(new Error('JSZip konnte nicht geladen werden'))};document.head.append(s)}))}
 const xe=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -7819,7 +7862,7 @@ function wtab(rows,o={}){const n=Math.max(...rows.map(r=>r.length));const tot=86
   return`<w:tbl><w:tblPr><w:tblW w:w="0" w:type="auto"/>${o.ind?`<w:tblInd w:w="${o.ind}" w:type="dxa"/>`:''}${bd}<w:tblLayout w:type="fixed"/></w:tblPr><w:tblGrid>${[...Array(n).keys()].map(j=>`<w:gridCol w:w="${cw(j)}"/>`).join('')}</w:tblGrid>${rows.map((r,i)=>`<w:tr><w:trPr><w:trHeight w:val="440"/></w:trPr>${[...Array(n).keys()].map(j=>`<w:tc><w:tcPr><w:tcW w:w="${cw(j)}" w:type="dxa"/></w:tcPr>${wp(r[j]??'',{b:(i===0&&rows.length>1)||j===0,before:40,after:40})}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`+wp('',{after:80})}
 async function testDocx(x){
   const JZ=await loadZip();const tt=testTasks(x);const G=GR.slice(0,x.gruppen).split('');const tot=testTot(x);const kl=klasseById(x.klasse)?.name||'';let b='';const imgs=new Map();
-  let dn=10;const img=svg=>{if(!imgs.has(svg))imgs.set(svg,'rIdImg'+(imgs.size+1));const mv=svg.includes('data-multi')&&/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);return wpImg(imgs.get(svg),++dn,mv?mv[2]/mv[1]:0)};
+  let dn=10;const img=svg=>{if(!imgs.has(svg))imgs.set(svg,'rIdImg'+(imgs.size+1));const mv=svg.includes('data-multi')&&/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg),bw=/data-bild="(\d+)" viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(svg);return wpImg(imgs.get(svg),++dn,bw?bw[3]/bw[2]:mv?mv[2]/mv[1]:0,bw?Math.round(bw[1]*6350*1.2):0)};
   PLATZ=x.platz||'normal';try{
   G.forEach((g,gi)=>{
     b+=wp(x.titel+(x.gruppen>1?' – Gruppe '+g:''),{b:1,sz:32,br:gi>0,after:60});
@@ -8554,7 +8597,7 @@ const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
@@ -8570,7 +8613,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div><div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');

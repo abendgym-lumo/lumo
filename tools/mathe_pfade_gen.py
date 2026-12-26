@@ -1526,7 +1526,7 @@ Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen 
 > ~ P ≈ h
 > und bei n Versuchen erwartet man ungefähr n · P Treffer.
 
-**So schätzt man Wahrscheinlichkeiten:** Ein Klemmbaustein landet bei 500 Würfen 200-mal mit den Noppen nach oben, also ist P(Noppen oben) ≈ [[200 | 500]] = 0,4. Ausrechnen wie beim Würfel kann man das nicht. Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
+**So schätzt man Wahrscheinlichkeiten:** Ein Klemmbaustein landet bei 500 Würfen 175-mal auf den Noppen, also ist P(Noppen unten) ≈ [[175 | 500]] = 0,35. Ausrechnen wie beim Würfel kann man das nicht. Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
 
 **Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis.""")
 
@@ -1538,10 +1538,10 @@ T('Ein Würfel: die Zufallsvariable',"""Du würfelst einmal mit einem fairen Wü
 
 X kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:
 
-| k | 1 | 2 | 3 | 4 | 5 | 6 |
-| P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] |
+| k | 1 | 2 | 3 | 4 | 5 | 6 | Σ |
+| P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | 1 |
 
-P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt.
+P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe: Alle Wahrscheinlichkeiten zusammen ergeben 1, denn irgendeine Augenzahl fällt sicher.
 
 **Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:
 
@@ -1567,8 +1567,8 @@ Die Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein A
 
 Wieder in einer Tabelle:
 
-| k | 0 | 3 | 6 |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+| k | 0 | 3 | 6 | Σ |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
 
 **Summencheck:** Der Zeiger bleibt sicher auf einem Feld stehen.
 
@@ -1608,9 +1608,9 @@ T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4
 
 Je 3 Paare (rot, blau): Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählst du im Raster für jede Augensumme die Paare ab und teilst durch 36. Das ergibt die Wahrscheinlichkeitsverteilung von X:
 
-| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-| Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 |
-| P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] |
+| k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
+| Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 | 36 |
+| P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] | 1 |
 
 **Summencheck:**
 
@@ -1697,8 +1697,8 @@ T('Worum geht es?',"""Am Schulfest kostet eine Drehung 2,50 €. Dein Freund mei
 
 Nein: Wer oft spielt, verliert im Mittel 0,50 € pro Drehung. Hier lernst du, wie man das ohne tausend Drehungen berechnet und wie stark die Ergebnisse schwanken. Die Verteilung der Auszahlung X kennst du schon:
 
-| k | 0 | 3 | 6 |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |""")
+| k | 0 | 3 | 6 | Σ |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |""")
 
 T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefähr zurück?**
 
@@ -1706,9 +1706,9 @@ T('Der Erwartungswert',"""**Wie viel Geld bekommt man bei 600 Drehungen ungefäh
 
 Jeder Wert kommt ungefähr 600 · P(X = k)-mal:
 
-| k | 0 | 3 | 6 |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
-| Anzahl bei 600 Drehungen | 300 | 200 | 100 |
+| k | 0 | 3 | 6 | Σ |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
+| Anzahl bei 600 Drehungen | 300 | 200 | 100 | 600 |
 
 Die gesamte Auszahlung, geteilt durch die 600 Drehungen, ergibt den Mittelwert pro Drehung:
 
@@ -1766,8 +1766,8 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 **Glücksrad A**
 
-| k | 0 | 3 | 6 |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+| k | 0 | 3 | 6 | Σ |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
 
 [[Animation streuung-a]]
 
@@ -1775,8 +1775,8 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 
 **Glücksrad B**
 
-| k | 0 | 12 |
-| P(X = k) | [[5 | 6]] | [[1 | 6]] |
+| k | 0 | 12 | Σ |
+| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |
 
 [[Animation streuung-b]]
 
@@ -1799,10 +1799,10 @@ Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quad
 
 **Glücksrad A**
 
-| k | 0 | 3 | 6 |
-| k − μ | −2 | 1 | 4 |
-| (k − μ)² | 4 | 1 | 16 |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] |
+| k | 0 | 3 | 6 | Σ |
+| k − μ | −2 | 1 | 4 | |
+| (k − μ)² | 4 | 1 | 16 | |
+| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
 
 ~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
 
@@ -1810,10 +1810,10 @@ Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quad
 
 **Glücksrad B**
 
-| k | 0 | 12 |
-| k − μ | −2 | 10 |
-| (k − μ)² | 4 | 100 |
-| P(X = k) | [[5 | 6]] | [[1 | 6]] |
+| k | 0 | 12 | Σ |
+| k − μ | −2 | 10 | |
+| (k − μ)² | 4 | 100 | |
+| P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |
 
 ~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
 
@@ -2071,6 +2071,7 @@ TB('Die Bernoulli-Formel',"""Genauso geht es für jede Trefferzahl k:
 | … | … |
 | 1 | [[10 über 1]] · 0,6[[^1]] · 0,4[[^9]] |
 | 0 | [[10 über 0]] · 0,6[[^0]] · 0,4[[^10]] = 0,4[[^10]] |
+| Summe | 1 |
 
 Die beiden Hochzahlen ergeben zusammen immer 10. Das gilt für jede solche Serie:
 
@@ -2103,6 +2104,7 @@ TB('Bens ganze Verteilung',"""Mit der Bernoulli-Formel bekommst du die ganze Ver
 | 8 | 0,1209 |
 | 9 | 0,0403 |
 | 10 | 0,0060 |
+| Summe | 1 |
 
 [[Spalte]]
 
@@ -2418,13 +2420,13 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':10,'neu':'Fassung 10: Formeln in den M
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':1,
    'titel':'Aufsuchen von Funktionen','beschr':'Parameter aus Informationen bestimmen: vom leichten Einstieg mit direkter Proportionalität (8 kg Äpfel kosten 10 €) über k · √x, c : x, lineare und Exponentialfunktionen bis zu Symmetrie (Torbogen) und Bedingungen mit der Ableitung (Skaterampe). Gleichungssysteme mit GeoGebra CAS und TI-Nspire CAS, zwei Animationen (Parameter einstellen, Bedingungen einschalten). Etwa 70 Minuten.','schritte':funktionen_aufsuchen},
-  {'id':'v-m6-zufallsvariable','m':6,'v':3,'neu':'Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
+  {'id':'v-m6-zufallsvariable','m':6,'v':4,'neu':'Fassung 4: Verteilungstabellen mit Summenspalte (immer 1), Klemmbaustein landet am häufigsten auf den Noppen. Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.',
    'titel':'Zufallsvariable und Wahrscheinlichkeitsverteilung','beschr':'Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.','schritte':zufallsvariable},
-  {'id':'v-m6-erwartungswert','m':6,'v':2,'neu':'Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
+  {'id':'v-m6-erwartungswert','m':6,'v':3,'neu':'Fassung 3: Verteilungstabellen mit Summenspalte (immer 1). Fassung 2: Verteilungen als Tabelle, beim Erwartungswert die Rechnung mit 600 Drehungen und wie sie sich zur Formel kürzt. Streuung zweispaltig (Glücksrad A links, B rechts, je eigene Simulation), danach Varianz und Standardabweichung mit Tabelle der Abstände; μ und σ werden in Worten eingeführt. Formeln in den Merkboxen zentriert.',
    'titel':'Erwartungswert, Varianz und Standardabweichung','beschr':'Glücksrad am Schulfest: Erwartungswert als Mittelwert auf lange Sicht (Simulation), faire Spiele auch mit Parameter, Varianz und Standardabweichung als Maß der Streuung (Glücksrad A gegen B), Berechnung mit Skalarprodukt in GeoGebra CAS und dotP am TI-Nspire. Etwa 45 Minuten.','schritte':erwartungswert},
   {'id':'v-m6-kombinatorik','m':6,'v':2,'neu':'Fassung 2: Formeln in den Merkboxen zentriert in eigener Zeile.',
    'titel':'Kombinatorik: Fakultät und Binomialkoeffizient','beschr':'Zählen, ohne aufzulisten: Reihenfolgen mit der Fakultät, Auswahlen mit dem Binomialkoeffizienten (Simulation: jedes Team kommt k!-mal vor), Symmetrie (auswählen heißt weglassen), Lotto 6 aus 45 mit Mini-Lotto-Simulation, Plätze auswählen als Vorbereitung auf die Binomialverteilung. Mit n! und nCr in GeoGebra und am TI-Nspire. Etwa 40 Minuten.','schritte':kombinatorik},
-  {'id':'v-m6-binomialverteilung','m':6,'v':2,'neu':'Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
+  {'id':'v-m6-binomialverteilung','m':6,'v':3,'neu':'Fassung 3: Verteilungstabellen mit Summenzeile (immer 1). Fassung 2: „Produktsatz“ heißt jetzt wie im Grundkompetenzkatalog „Multiplikationsregel“. Fassung 1: Ben wirft Freiwürfe mit 60 % Trefferquote. Simulation, unvollständiger Baum mit Multiplikationsregel, Bernoulli-Formel Schritt für Schritt, Verteilung, Gegenereignis, „Wie oft“-Aufgaben, Erwartungswert und Standardabweichung, mit und ohne Zurücklegen.',
    'titel':'Binomialverteilung','beschr':'Ben wirft Serien von 10 Freiwürfen mit Trefferquote 60 % (Basketball-Simulation): unvollständiger Baum und Multiplikationsregel (10 Treffer, 9 Treffer, 8 Treffer), Bernoulli-Formel, ganze Verteilung als Tabelle und Stabdiagramm mit Simulation vieler Serien, höchstens und mindestens mit dem Gegenereignis, „Wie oft muss Ben werfen?“ (Mindestanzahl mit Logarithmus), Erwartungswert n · p und Standardabweichung, wann X binomialverteilt ist (mit und ohne Zurücklegen). Mit Binomial in GeoGebra und binomPdf/binomCdf am TI-Nspire. Etwa 50 Minuten.','schritte':binomialverteilung}]
 import pathlib
 import mathe_pfade_m5  # M5: Elementare Wahrscheinlichkeitsrechnung (26.12.2026)

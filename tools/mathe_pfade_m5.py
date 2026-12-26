@@ -83,7 +83,9 @@ Weitere Zufallsexperimente vom Spieleabend:
 | Zufallsexperiment | Grundraum Ω | |Ω| |
 | Münze werfen | {Kopf, Zahl} | 2 |
 | Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |
-| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |""")
+| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |
+
+[[Bild zufallsgeraete]]""")
 
 T('Ereignisse', """Bei einem Brettspiel darfst du nur starten, wenn du eine **gerade Zahl** würfelst. **Welche Ausgänge sind dafür günstig?**
 
@@ -153,16 +155,22 @@ Zu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 
 
 [[Bild augenpaare]]
 
-Die Augensumme 7 haben 6 Paare: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) und (6, 1). Die 12 hat nur das Paar (6, 6):
+Die Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:
 
-~ P(Augensumme 7) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %
-~ P(Augensumme 12) = [[1 | 36]] ≈ 2,8 %
+| Ereignis als Menge | Anzahl |
+| A₇\u00a0=\u00a0{(1,\u00a06), (2,\u00a05), (3,\u00a04), (4,\u00a03), (5,\u00a02), (6,\u00a01)} | 6 |
+| A₁₂\u00a0=\u00a0{(6,\u00a06)} | 1 |
+
+Damit gilt:
+
+~ P(A₇) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %
+~ P(A₁₂) = [[1 | 36]] ≈ 2,8 %
 
 Tom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide.""")
 
 A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch', 'm5-gb-laplace'])
 
-T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er mit den Noppen nach oben?**
+T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er auf den Noppen, also mit den Noppen nach unten?**
 
 [[Bild baustein]]
 
@@ -171,18 +179,20 @@ T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaus
 Abzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:
 
 | Lage | Anzahl | relative Häufigkeit |
-| Noppen oben | 19 | 0,38 |
-| Noppen unten | 8 | 0,16 |
-| lange Seite | 21 | 0,42 |
-| kurze Seite | 2 | 0,04 |
+| Noppen oben | 14 | 0,28 |
+| Noppen unten | 17 | 0,34 |
+| lange Seite | 15 | 0,30 |
+| kurze Seite | 4 | 0,08 |
+| Summe | 50 | 1 |
 
-Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[19 | 50]] = 0,38. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
+Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
+
+Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35. Das passt zur Physik: Auf den Noppen liegt der Schwerpunkt am tiefsten, weil die Oberseite mit den Noppen schwerer ist als die hohle Unterseite. Mit einem anderen Baustein oder einer anderen Unterlage kann der Wert etwas anders ausfallen.
 
 > **Relative Häufigkeit**
 > Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit
 > ~ h = [[k | n]]
-
-Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen oben“ bei 0,40 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen oben) ≈ 0,4. Mit einem anderen Baustein oder einer anderen Unterlage kann er etwas anders ausfallen.""")
+> Bei vielen Versuchen ist h ein guter Schätzwert für die Wahrscheinlichkeit P dieses Ausgangs.""")
 
 T('Das Gesetz der großen Zahlen', """Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
 
@@ -197,7 +207,7 @@ Nach 10 Würfen springt die relative Häufigkeit noch wild. Nach 1 000 Würfen l
 > ~ P ≈ h
 > und bei n Versuchen erwartet man ungefähr n · P Treffer.
 
-Beim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,4 = 400-mal mit den Noppen nach oben.
+Beim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,35 = 350-mal auf den Noppen.
 
 **Denkfalle:** Kam lange keine 7, ist sie trotzdem nicht „fällig“. Die Würfel haben kein Gedächtnis.""")
 
@@ -208,14 +218,14 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Grundraum Ω | Menge aller möglichen Ausgänge, beim Würfel {1, 2, 3, 4, 5, 6} mit |Ω| = 6 |
 | Ereignis E | Teilmenge von Ω, z. B. gerade Zahl: {2, 4, 6} |
 | Laplace-Wahrscheinlichkeit | P(E) = [[|E| | |Ω|]], nur bei gleich wahrscheinlichen Ausgängen, z. B. P(gerade Zahl) = [[3 | 6]] = 0,5 |
-| relative Häufigkeit | h = [[k | n]], Anteil der Versuche mit diesem Ausgang, z. B. 19 von 50: h = 0,38 |
-| Gesetz der großen Zahlen | bei sehr vielen Versuchen P ≈ h, z. B. P(Noppen oben) ≈ 0,4 |
+| relative Häufigkeit | h = [[k | n]], Anteil der Versuche mit diesem Ausgang, z. B. 17 von 50: h = 0,34 |
+| Gesetz der großen Zahlen | bei sehr vielen Versuchen P ≈ h, z. B. P(Noppen unten) ≈ 0,35 |
 
 **Typische Fehler:** „günstige durch mögliche“ rechnen, obwohl die Ausgänge nicht gleich wahrscheinlich sind (Farben, Augensummen); (3, 4) und (4, 3) nur einmal zählen; die relative Häufigkeit aus wenigen Versuchen für die Wahrscheinlichkeit halten; glauben, ein Ergebnis sei „fällig“.""")
 
 A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
 
-PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
               'titel': 'Grundbegriffe der Wahrscheinlichkeit',
               'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
                         'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '
@@ -398,7 +408,7 @@ T('Die Häufigkeitstabelle', """Lea zählt die Antworten aus der Urliste. **Wie 
 | Rad | 4 | [[4 | 20]] = 0,2 = 20 % |
 | Zug | 3 | [[3 | 20]] = 0,15 = 15 % |
 | zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |
-| zusammen | n = 20 | 1 = 100 % |
+| Summe | n = 20 | 1 = 100 % |
 
 > **Absolute und relative Häufigkeit**
 > Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:
@@ -456,6 +466,7 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 | [20; 30[ | 7 | 10 | 0,7 |
 | [30; 40[ | 3 | 10 | 0,3 |
 | [40; 60[ | 3 | 20 | 0,15 |
+| Summe | 20 | | |
 
 [[Animation histogramm]]
 
@@ -494,7 +505,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-luecke', 'm5-st-st-handy'])
 
-PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
+PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
               'titel': 'Daten darstellen',
               'beschr': 'Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, '
                         'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
@@ -579,6 +590,7 @@ Der **Modus** ist die Ausprägung, die am häufigsten vorkommt. Bei den Verkehrs
 | zufrieden | 4 |
 | wenig zufrieden | 6 |
 | gar nicht zufrieden | 3 |
+| Summe | 20 |
 
 Geordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Median. Der Modus ist „sehr zufrieden“. Ein Mittel kann man hier nicht berechnen.
 
@@ -599,7 +611,7 @@ Jeder Wert zählt so oft, wie er vorkommt:
 | 3 | 4 | 12 |
 | 4 | 10 | 40 |
 | 5 | 4 | 20 |
-| zusammen | 20 | 76 |
+| Summe | 20 | 76 |
 
 Also x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:
 
@@ -644,7 +656,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-pizza'])
 
-PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
               'titel': 'Mittelwert, Median und Modus',
               'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
                         'gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -816,6 +828,8 @@ PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Max mit 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 1
 PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
+# eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
+PKV_EIGEN = {'grundbegriffe': (2, 'Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 for _kurz, _titel, _zus, _ids in [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
@@ -832,5 +846,6 @@ for _kurz, _titel, _zus, _ids in [
   ('streuung', 'Streuung und Boxplot',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]:
-    PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': PKV_M5, 'neu': PKNEU_M5, 'titel': 'Übung: ' + _titel,
+    _pv, _pn = PKV_EIGEN.get(_kurz, (PKV_M5, PKNEU_M5))
+    PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': _pv, 'neu': _pn, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
