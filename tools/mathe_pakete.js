@@ -397,5 +397,186 @@
    "m6-pk-kb-antwort",
    "m6-pk-kb-pizza"
   ]
+ },
+ {
+  "id": "pk-m7-stammfunktion",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Stammfunktion und unbestimmtes Integral",
+  "beschr": "Passt zum Lernpfad „Stammfunktion und unbestimmtes Integral“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch mit Anfangsbedingung und reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-sf-finden",
+   "m7-pk-sf-1aus5",
+   "m7-pk-sf-2aus5",
+   "m7-pk-sf-zuord",
+   "m7-pk-sf-luecke",
+   "m7-pk-sf-bedingung",
+   "m7-sf-st-speicher",
+   "m7-pk-sf-param"
+  ]
+ },
+ {
+  "id": "pk-m7-integrationsregeln",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Integrationsregeln",
+  "beschr": "Passt zum Lernpfad „Integrationsregeln“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-ir-finden",
+   "m7-pk-ir-1aus5",
+   "m7-pk-ir-2aus5",
+   "m7-pk-ir-zuord",
+   "m7-pk-ir-luecke",
+   "m7-pk-ir-umformen",
+   "m7-pk-ir-tunnel",
+   "m7-pk-ir-param"
+  ]
+ },
+ {
+  "id": "pk-m7-bestimmtes-integral",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Bestimmtes Integral",
+  "beschr": "Passt zum Lernpfad „Bestimmtes Integral“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m-i-berechnen",
+   "m7-pk-bi-rechnen",
+   "m7-pk-bi-1aus5",
+   "m7-pk-bi-2aus5",
+   "m7-pk-bi-zuord",
+   "m7-pk-bi-luecke",
+   "m7-pk-bi-param",
+   "m7-pk-bi-keller",
+   "m7-pk-bi-param-t2"
+  ]
+ },
+ {
+  "id": "pk-m7-flaechenberechnung",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Flächenberechnung",
+  "beschr": "Passt zum Lernpfad „Flächenberechnung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-fb-leicht",
+   "m7-pk-fb-1aus5",
+   "m7-pk-fb-2aus5",
+   "m7-pk-fb-zuord",
+   "m7-pk-fb-luecke",
+   "m7-pk-fb-zwei",
+   "m7-pk-fb-logo",
+   "m7-pk-fb-param"
+  ]
+ },
+ {
+  "id": "pk-m7-wegintegrale",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Wegintegrale",
+  "beschr": "Passt zum Lernpfad „Wegintegrale“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-wi-leicht",
+   "m7-pk-wi-1aus5",
+   "m7-pk-wi-2aus5",
+   "m7-pk-wi-zuord",
+   "m7-pk-wi-luecke",
+   "m7-pk-wi-anfahren",
+   "m7-pk-wi-skikurs",
+   "m7-pk-wi-param"
+  ]
+ },
+ {
+  "id": "pk-m7-volumsintegrale",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Volumsintegrale",
+  "beschr": "Passt zum Lernpfad „Volumsintegrale“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-vi-leicht",
+   "m7-pk-vi-1aus5",
+   "m7-pk-vi-2aus5",
+   "m7-pk-vi-zuord",
+   "m7-pk-vi-luecke",
+   "m7-pk-vi-param",
+   "m7-pk-vi-vase",
+   "m7-pk-vi-param-t2"
+  ]
+ },
+ {
+  "id": "pk-m7-aenderungsraten",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Integrale über Änderungsraten",
+  "beschr": "Passt zum Lernpfad „Integrale über Änderungsraten“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach einer Kompensationsprüfung und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-ra-leicht",
+   "m7-pk-ra-1aus5",
+   "m7-pk-ra-2aus5",
+   "m7-pk-ra-zuord",
+   "m7-pk-ra-luecke",
+   "m7-pk-ra-seilzug",
+   "m7-pk-ra-herz",
+   "m7-pk-ra-param"
+  ]
+ },
+ {
+  "id": "pk-m7-numerisch",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Numerisches Integrieren",
+  "beschr": "Passt zum Lernpfad „Numerisches Integrieren“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, mit Messwerten und reduziertem Kontext.",
+  "aufgaben": [
+   "m7-pk-ni-leicht",
+   "m7-pk-ni-1aus5",
+   "m7-pk-ni-2aus5",
+   "m7-pk-ni-zuord",
+   "m7-pk-ni-luecke",
+   "m7-pk-ni-zisterne",
+   "m7-pk-ni-regen",
+   "m7-pk-ni-param"
+  ]
+ },
+ {
+  "id": "pk-m7-stetige-zv",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Stetige Zufallsvariablen",
+  "beschr": "Passt zum Lernpfad „Stetige Zufallsvariablen“. Kurze Hausübung: eine leichte Aufgabe zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe mit reduziertem Kontext.",
+  "aufgaben": [
+   "m-sz-luecke",
+   "m7-pk-sz-bus",
+   "m7-pk-sz-1aus5",
+   "m7-pk-sz-2aus5",
+   "m7-pk-sz-param",
+   "m7-pk-sz-t2"
+  ]
+ },
+ {
+  "id": "pk-m7-normalverteilung",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Normalverteilung",
+  "beschr": "Passt zum Lernpfad „Normalverteilung“. Größere Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg (Glockenkurven, σ-Regeln), dann Typ 1 und Typ 2 auf Maturaniveau mit Technologie, Quantilen, symmetrischen Bereichen und gesuchtem μ oder σ.",
+  "aufgaben": [
+   "m-nv-graph",
+   "m7-pk-nv-naegel",
+   "m7-pk-nv-1aus5",
+   "m7-pk-nv-2aus5",
+   "m7-pk-nv-zuord",
+   "m7-pk-nv-luecke",
+   "m7-pk-nv-technik",
+   "m7-pk-nv-quantil",
+   "m7-pk-nv-reaktion",
+   "m7-pk-nv-param"
+  ]
  }
 ]
