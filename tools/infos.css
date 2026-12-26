@@ -1,0 +1,16 @@
+/* Bereich „Start & Infos“, siehe tools/infos.js */
+.inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
+.inf .inft{flex:1 1 240px}.inf h3,.inf p{margin:0}.inf .infb{display:flex;flex-wrap:wrap;gap:8px}
+.inf.infneu{background:#fff6dd;border:1px solid #e2c77e;color:#1d2b53}
+.inf .inftx{flex:1 1 100%;background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 18px}.inf .inftx h4{margin:0 0 8px;font-size:18px}
+.inf .inftx .rtx,.infvor .rtx{max-width:70ch}
+.inftipp{margin-top:8px;font-size:15px}.inftipp summary{cursor:pointer;color:var(--acc);padding:6px 0;min-height:24px;width:fit-content}
+.infg{display:grid;gap:14px;align-items:start}@media(min-width:1000px){.infg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.infp{margin:-6px 0 12px}.infh{margin:18px 0 4px;font-size:16px}
+.infs{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.infs li{counter-increment:s;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.infs li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#1d2b53;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.infs li>div{flex:1}.infs .sm{flex:none;min-height:34px;padding:5px 10px;font-size:14px}
+.infg details{border-top:1px solid var(--line);padding:4px 0}.infg summary{cursor:pointer;padding:6px 0;font-weight:500}.infg details p{margin:0 0 8px}
+.lzlist li.infed{display:block}.infed textarea{min-height:240px}.infvor{border:1px dashed #8a90a3;border-radius:10px;padding:10px 14px;margin:12px 0}.infvor>p{margin:0 0 6px}
+@media(max-width:640px){.infg .lzlist li:not(.infed){flex-direction:column;align-items:stretch}.infs li{flex-wrap:wrap}.infs li>div{flex:1 1 70%}.infs li>.sm{margin-left:40px}}

@@ -182,17 +182,18 @@ rep('>Modul ${k.modul}</p>', ">${esc(k.label||'Modul '+k.modul)}</p>")
 rep("""  const tabs=[['pakete','Aufgabenpakete'],['pfade','Lernpfade'],['test','Testgenerator'],['bank','Aufgabenbank'],['auswertung','Auswertung'],['diagnose','Diagnose'],['klassen','Klassen']];
   let h=`<div class="row" role="tablist" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button role="tab" data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-selected="${st.ltab===k}">${l}</button>`).join('')}</div>`;""",
 """  const ERG=st.ltab==='auswertung'||st.ltab==='diagnose';if(ERG)st.ergT=st.ltab;
-  const tabs=[['start','Übersicht'],['pfade','Lernpfade'],['pakete','Aufgabenpakete'],['test','Tests'],['bank','Aufgabenbank'],[st.ergT||'auswertung','Ergebnisse']];
+  const tabs=[['start','Übersicht'],['infos','Start & Infos'],['pfade','Lernpfade'],['pakete','Aufgabenpakete'],['test','Tests'],['bank','Aufgabenbank'],[st.ergT||'auswertung','Ergebnisse']];
   const KZ=window.LUMO_KURS;
   const ist=k=>st.ltab===k||(ERG&&(k==='auswertung'||k==='diagnose'));
   let h=`<nav class="row lztabs" aria-label="Bereiche des Kurses" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${ist(k)?'pri':''}"${ist(k)?' aria-current="page"':''}>${l}</button>`).join('')}${KZ?`<a href="./#kurs=${esc(KZ)}">Studierende${(()=>{const n=((window.LUMO_SITZUNG||{}).kurse||[]).find(x=>x.id===KZ)?.n;return n!=null?` (${+n})`:''})()}</a><a class="lzgear" href="./#einstellungen=${esc(KZ)}" title="Einstellungen"><span aria-hidden="true">⚙</span><span class="sr-only">Einstellungen</span></a>`:''}</nav>`;
   if(ERG)h+=`<div class="lzseg" role="group" aria-label="Ergebnisse anzeigen">${[['auswertung','Je Aufgabenpaket'],['diagnose','Lernstand je Thema']].map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-pressed="${st.ltab===k}">${l}</button>`).join('')}</div>`;
   if(st.ltab==='start')return h+lumoStart();
+  if(st.ltab==='infos')return h+infLehrer();
   if(st.ltab==='klassen')st.ltab='start';""")
 rep('<h2 style="margin:0">Auswertung</h2>', '<h2 class="sr-only">Ergebnisse je Aufgabenpaket</h2>')
 rep('<h2 style="margin:0">Diagnose</h2>', '<h2 class="sr-only">Lernstand je Thema</h2>')
 rep("  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n}",
-    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoKopie();\n  await lumoTitel();\n  lumoFilter();\n}")
+    "  try{st.abgaben=S.canTeach?await dlist('abgaben'):[]}catch(e){st.abgaben=[]}\n  await lumoKopie();\n  await lumoTitel();\n  lumoFilter();\n  await infLaden();\n}")
 
 # Keine Demo-Pakete (sie gehören zu keinem Lumo-Kurs)
 rep("for(const p of DEMO)LS.setItem('phys:pakete/'+p.id,JSON.stringify(p))", "")
@@ -325,10 +326,19 @@ rep("""data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button></
     """data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`""")
 rep("</style>", "\n" + pathlib.Path("tools/skript.css").read_text(encoding="utf-8") + "</style>")
 
+# Start & Infos (26.12.2026): Einstieg, Vorwort, Beurteilung, Kurzanleitung. Siehe tools/infos.js.
+rep("st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();\n}", "st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();\n  await infLaden();\n}")
+rep("const taskById=id=>allTasks().find(t=>t.id===id);", "const taskById=id=>allTasks().find(t=>t.id===id)||INF_T.find(t=>t.id===id);")
+rep("Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${pfadCards()}", "Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${pfadCards()}")
+rep("""${locked?'disabled':''} aria-label="Antwort"></div>`;""", """${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;""")
+rep("""</div></div>`:TB)}""", """</div></div>`:TB)+infTipp(locked)}""")
+rep("${skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}", "${pf.info?'':skBtn(pf,\"sm\")}<span class=\"small mut\">${dn}")
+rep("</style>", "\n" + pathlib.Path("tools/infos.css").read_text(encoding="utf-8") + "</style>")
+
 # Barrierefreiheit (WCAG 2.1 AA): Fokus, Ansagen, Tastatur für „Klick ins Diagramm“, Animationen anhalten. Siehe tools/a11y.js.
 rep("</style>", "\n" + pathlib.Path("tools/a11y.css").read_text(encoding="utf-8") + "</style>")
 # Im selben Block wie die App, damit die Schicht GK, TVAL, animLoop usw. sieht
-rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
+rep("hot?.ready?hot.ready(boot):boot(hot?.data);\n}\n</script>", "hot?.ready?hot.ready(boot):boot(hot?.data);\n" + pathlib.Path("tools/skript.js").read_text(encoding="utf-8") + pathlib.Path("tools/infos.js").read_text(encoding="utf-8") + pathlib.Path("tools/a11y.js").read_text(encoding="utf-8") + "}\n</script>")
 
 pathlib.Path("physik.html").write_text(out, encoding="utf-8")
 print("physik.html geschrieben,", len(out), "Zeichen")
