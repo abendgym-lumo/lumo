@@ -13,18 +13,12 @@ var INF_T = [
   { id: 'lz-e-falsch', typ: 'mc', th: '', ti: 'Mach absichtlich einen Fehler', text: 'Wie viele Minuten hat eine Stunde? Wähle zuerst absichtlich eine falsche Antwort und klick auf „Prüfen“. Lies die Rückmeldung und wähle dann die richtige Antwort.',
     opts: ['60', '100', '24'], fb: ['', 'Genau so sieht eine Rückmeldung aus. 100 wäre schön einfach, stimmt aber nicht. Jetzt wähle die richtige Antwort und prüfe noch einmal.', 'Genau so sieht eine Rückmeldung aus. 24 ist die Zahl der Stunden an einem Tag. Jetzt wähle die richtige Antwort und prüfe noch einmal.'],
     hint: 'Das ist ein Hinweis. Er hilft dir weiter, ohne die Lösung zu verraten.', lsg: 'Eine Stunde hat 60 Minuten.' },
-  { id: 'lz-e-zahl', th: '', ti: 'Eine Zahl eintippen', text: 'Wie viel ist {a} + 1? Tipp dein Ergebnis mit Komma ein und klick auf „Prüfen“.', vars: { a: { w: [2.5, 3.5, 4.5] } }, f: 'a+1', u: '',
-    hint: 'Du kannst auch die ganze Rechnung eintippen: {a}+1. Lumo rechnet sie aus.', lsg: '{a} + 1 = {=ERG}' },
   INF_MA
-    ? { id: 'lz-e-form', typ: 'tabelle', th: '', ti: 'Bruch, Hochzahl und Wurzel eintippen', text: 'Tipp die Werte so ein, wie es in der Tabelle im vorigen Schritt steht. Ausrechnen musst du nichts.',
+    ? { id: 'lz-e-form', typ: 'tabelle', th: '', ti: 'Bruch, Hochzahl und Wurzel eintippen', text: 'Ausrechnen musst du nichts. Wie es geht, steht unter „Wie tippe ich das ein?“.',
         tab: [['ein Viertel', '?0,25'], ['3² (drei hoch zwei)', '?9'], ['√16 (Wurzel aus 16)', '?4']], fb: ['Tipp 1/4 oder 0,25.', 'Tipp 3^2. Das Zeichen ^ heißt „hoch“.', 'Tipp sqrt(16) oder gleich das Ergebnis.'],
         hint: 'Bruch: 1/4, Hochzahl: 3^2, Wurzel: sqrt(16)', lsg: '1/4 = 0,25 und 3^2 = 9 und sqrt(16) = 4. Lumo nimmt die Rechnung und das Ergebnis.' }
-    : { id: 'lz-e-form', th: '', ti: 'Ein Ergebnis mit Einheit eintippen', text: 'Ein Fahrrad fährt {s} m in 4 s. Wie schnell ist es? Tipp Zahl und Einheit ein.', vars: { s: { w: [20, 24, 40] } }, f: 's/4', u: 'm/s', std: 'm/s',
-        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' },
-  { id: 'lz-e-hilfe', typ: 'mc', th: '', ti: 'Du kommst nicht weiter', text: 'Du weißt bei einer Aufgabe nicht, wie du anfangen sollst. Was hilft dir, ohne dass du gleich die Lösung siehst?',
-    opts: ['„Hinweis“ anklicken', 'Die Seite schließen', '„Paket abgeben“ anklicken'], fb: ['', 'Damit geht nichts verloren, aber es hilft dir auch nicht weiter.', 'Damit gibst du das ganze Paket ab. Danach kannst du nichts mehr ändern.'], hint: 'Der Knopf steht gleich neben „Prüfen“.', lsg: 'Der Hinweis gibt dir einen Anstoß.' },
-  { id: 'lz-e-abgabe', typ: 'mc', th: '', ti: 'Vor dem Abgeben', text: 'Wann klickst du bei einem Aufgabenpaket auf „Paket abgeben“?',
-    opts: ['Wenn ich mit allem fertig bin', 'Nach jeder einzelnen Aufgabe', 'Wenn ich eine Pause mache'], fb: ['', 'Einzelne Aufgaben kontrollierst du mit „Prüfen“. Abgegeben wird nur einmal, am Schluss.', 'Für eine Pause musst du nichts tun. Schließ einfach die Seite.'], hint: 'Nach dem Abgeben kannst du nichts mehr ändern.', lsg: 'Abgegeben wird einmal, ganz am Schluss.' }
+    : { id: 'lz-e-form', th: '', ti: 'Ein Ergebnis mit Einheit eintippen', text: 'Ein Fahrrad fährt {s} m in 4 s. Wie schnell ist es? Tipp Zahl und Einheit ein. Hilfe findest du unter „Wie tippe ich das ein?“.', vars: { s: { w: [20, 24, 40] } }, f: 's/4', u: 'm/s', std: 'm/s',
+        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' }
 ];
 
 function infPfad(kl) {
@@ -38,31 +32,16 @@ function infPfad(kl) {
 | „Weiter“ | Du kommst zum nächsten Schritt. |
 
 **Jetzt du:** Klick unten zuerst auf „Verstanden“ und dann auf „Weiter“.`),
-    A('Antworten und prüfen', ['lz-e-falsch', 'lz-e-zahl']),
-    T('So tippst du Ergebnisse ein', `Manche Zeichen findest du nicht gleich auf der Tastatur. So geht es trotzdem:
-
-| Du meinst | Du tippst |
-${INF_TIPP.map(z => '| ' + z[0] + ' | ' + z[1] + ' |').join('\n')}
-
-Diese Tabelle musst du dir nicht merken. Bei jeder Aufgabe zum Eintippen findest du sie unter **„Wie tippe ich das ein?“**.`),
-    A('Eintippen üben', ['lz-e-form']),
-    T('Wenn du nicht weiterkommst', `**Fehler gehören dazu.** Du hast mehrere Möglichkeiten:
+    A('Antworten und prüfen', ['lz-e-falsch', 'lz-e-form']),
+    T('Hilfe holen und abgeben', `**Fehler gehören dazu.** Wenn du nicht weiterkommst:
 
 | Knopf | Das bekommst du |
-| „Hinweis“ | einen Anstoß, wie du anfangen kannst |
-| „Lösung ansehen“ | den ganzen Lösungsweg (erst nach deinem ersten Versuch) |
-| ✎ | eine Schreibfläche für deine Nebenrechnung |
+| „Hinweis“ | einen Anstoß für den Anfang |
+| „Lösung ansehen“ | den ganzen Lösungsweg (nach deinem ersten Versuch) |
 
-Du hast trotzdem noch eine Frage? Schreib dir die **Nummer der Aufgabe** auf, zum Beispiel Nr. 5.9.3, und frag im Unterricht nach.`),
-    T('Lernpfad oder Aufgabenpaket?', `In deinem Kurs gibt es beides:
+In **Lernpfaden** lernst du ein Thema kennen. In **Aufgabenpaketen** übst du und gibst am Schluss ab.
 
-| | Lernpfad | Aufgabenpaket |
-| Wozu? | ein Thema verstehen | selbständig üben |
-| Was ist drin? | Erklärungen und kurze Übungen | nur Aufgaben |
-| Abgeben? | nein | ja, einmal am Schluss |
-
-> **Nach „Paket abgeben“ kannst du nichts mehr ändern.** Eine Pause ist jederzeit möglich, ohne abzugeben.`),
-    A('Kurz-Check', ['lz-e-hilfe', 'lz-e-abgabe'])] };
+> **Nach „Paket abgeben“ kannst du nichts mehr ändern.** Für eine Pause schließt du einfach die Seite.`)] };
 }
 
 /* Die beiden Texte der Lehrkraft. Der Vorschlag ist nur ein Gerüst: Stellen mit […] muss die Lehrkraft ausfüllen, vorher lässt er sich nicht freigeben. */
@@ -83,6 +62,19 @@ Du kommst mit der Technik nicht zurecht? Melde dich bei mir: [… wie und wann d
 
 **Termine:** [… Termine]` }
 };
+/* Druckfassungen (Johannes, 25./26.12.). Die Lehrkraft wählt, womit im Kurs gearbeitet wird; Studierende sehen die Empfehlung.
+   infDruck() liefert die Wahl ('' = keine Vorgabe) auch für die Voreinstellung im Druckdialog (tools/skript.js). */
+var INF_DRUCK = {
+  skriptum: ['Skriptum', 'Erklärungen, Merksätze und Aufgaben', 'zum Mitlesen und Nachlesen'],
+  mitschrift: ['Mitschrift', 'Merksätze und Angaben', 'zum Ausfüllen im Unterricht'],
+  blatt: ['Aufgabenblatt', 'nur Aufgaben', 'zum Üben auf Papier'],
+  heft: ['Eigenes Heft', 'nichts drucken', 'Aufgabennummer und Rechnung ins Heft schreiben']
+};
+var infDruck = () => INF_DRUCK[st.infos?.druck] ? st.infos.druck : '';
+function infDruckHTML() {
+  const w = infDruck();
+  return `${w ? `<p><b>In diesem Kurs arbeiten wir mit: ${INF_DRUCK[w][0]}.</b></p>` : '<p>Such dir aus, was dir am besten hilft.</p>'}<div class="scroll" tabindex="0" role="region" aria-label="Fassungen"><table class="ptab"><tbody><tr><th>Fassung</th><th>Was ist das?</th></tr>${Object.entries(INF_DRUCK).map(([k, [t, i, z]]) => `<tr${k === w ? ' class="infw"' : ''}><th>${t}${k === w ? ' ✓' : ''}</th><td>${i}, ${z}</td></tr>`).join('')}</tbody></table></div><p class="small">Drucken kannst du bei jedem Lernpfad mit „Skriptum drucken“. Dort wählst du auch, wie viel Platz du zum Rechnen brauchst.</p>`;
+}
 var infOffen = t => /\[…[^\]]*\]/.test(t || '');
 
 async function infLaden() {
@@ -92,7 +84,7 @@ async function infLaden() {
   /* Kurs mit „Inhalte übernehmen aus …“: Texte kommen als Entwurf mit, damit niemand versehentlich alte Kriterien veröffentlicht */
   if (!d && S.canTeach && k.kopieVon) {
     let a = null; try { a = await dget('infos/' + k.kopieVon); } catch (e) {}
-    if (a) { d = { einAus: !!a.einAus }; for (const s in INF_SEITEN) if (a[s]?.text) d[s] = { text: a[s].text, sichtbar: false }; await infSichern(d, k.id).catch(() => {}); }
+    if (a) { d = { einAus: !!a.einAus, druck: a.druck || '' }; for (const s in INF_SEITEN) if (a[s]?.text) d[s] = { text: a[s].text, sichtbar: false }; await infSichern(d, k.id).catch(() => {}); }
   }
   st.infos = d || {};
 }
@@ -102,11 +94,11 @@ function infSichern(d, id) { d.id = d.klasse = id || window.LUMO_KURS; return ds
 function infStudent() {
   const I = st.infos || {}, pf = infPfad(st.stud.klasse), r = st.sdoc.pfade?.[INF_ID], n = pf.schritte.length, d = pf.schritte.filter((_, i) => r?.done?.[i]).length, fertig = d === n;
   const S_ = Object.keys(INF_SEITEN).filter(s => I[s]?.text && I[s].sichtbar), auf = S_.includes(st.infAuf) ? st.infAuf : null;
-  if (I.einAus && !S_.length) return '';
+  const dr = st.infAuf === 'druck';
   const start = I.einAus ? '' : `<button class="${fertig ? '' : 'pri'}" data-act="infStart">${fertig ? 'So arbeitest du mit Lumo' : d ? 'Weiter mit dem Einstieg' : 'Einstieg starten'}</button>`;
   return `<section class="card inf${fertig || I.einAus ? '' : ' infneu'}" aria-label="Start & Infos"><div class="inft">${fertig || I.einAus ? '<h3>Start & Infos</h3>' : `<h3>${d ? 'Dein Einstieg in Lumo' : 'Neu in Lumo? Fang hier an.'}</h3><p class="small">${d ? `${d} von ${n} Schritten` : `Probier in ${n} kurzen Schritten aus, wie Lumo funktioniert.`}</p>`}</div>
-  <div class="infb">${start}${S_.map(s => `<button data-act="infAuf" data-v="${s}" aria-expanded="${auf === s}">${INF_SEITEN[s].t}</button>`).join('')}</div>
-  ${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
+  <div class="infb">${start}${S_.map(s => `<button data-act="infAuf" data-v="${s}" aria-expanded="${auf === s}">${INF_SEITEN[s].t}</button>`).join('')}<button data-act="infAuf" data-v="druck" aria-expanded="${dr}">Skriptum</button></div>
+  ${dr ? `<div class="inftx"><h4>Skriptum oder Heft?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
 function infTipp(locked) {
@@ -135,7 +127,8 @@ function infLehrer() {
   const SA = INF_MA ? 'Schularbeit' : 'Test';
   return `<div class="infg"><div class="card"><h2 class="lzh">Für Studierende</h2><p class="small mut infp">Steht im Kurs ganz oben, vor den Lernpfaden.</p><ul class="lzlist">
    <li${I.einAus ? ' class="aus"' : ''}><span><b>So arbeitest du mit Lumo</b> ${I.einAus ? chip('ausgeblendet', 'aus') : ''}<br><span class="small mut">Lernpfad zum Ausprobieren · ${infPfad().schritte.length} kurze Schritte</span></span><span class="lzbtns"><button class="sm" data-act="praesPf" data-v="${INF_ID}" aria-label="Einstieg am Beamer präsentieren">▶ Präsentieren</button><button class="sm" data-act="testPf" data-v="${INF_ID}" aria-label="Einstieg testen">Testen</button><button class="sm" data-act="infEin" aria-label="Einstieg ${I.einAus ? 'einblenden' : 'ausblenden'}">${I.einAus ? 'Einblenden' : 'Ausblenden'}</button></span></li>
-   ${seite('vorwort')}${seite('beurteilung')}</ul></div>
+   ${seite('vorwort')}${seite('beurteilung')}
+   <li><span><b><label for="infDr">Womit arbeitet ihr im Unterricht?</label></b><br><span class="small mut">Studierende sehen deine Wahl unter „Skriptum“.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Vorgabe</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
   <div class="card"><h2 class="lzh">Kurzanleitung für Lehrkräfte</h2><p class="small mut infp">Diesen Teil sehen Studierende nicht.</p><ol class="infs">
    ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
    ${schritt('Lernpfad in den Kurs holen', 'In der Übersicht unter „Verfügbare Lernpfade“.', tab('start', 'Zur Übersicht'))}
@@ -146,7 +139,7 @@ function infLehrer() {
    ${frage('Was sehen Studierende genau?', 'Klick auf „Testen“ oder oben im Kopf auf „Studierendenansicht“. Mit „Zurück“ kommst du wieder zu deiner Ansicht.')}
    ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Im Menü ⋯ neben dem Lernpfad oder Aufgabenpaket auf „Ausblenden“.')}
    ${frage('Kann ich in der Präsentation mitschreiben?', 'Ja. Das Zeichen ✎ bei Fragen und Aufgaben öffnet eine Schreibfläche für Stift, Maus oder Finger.')}
-   ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ erstellt die Angaben mit Platz zum Rechnen.')}
+   ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ bietet drei Fassungen: Skriptum, Mitschrift und Aufgabenblatt.')}
    ${frage(`Wie erstelle ich ${INF_MA ? 'eine Schularbeit' : 'einen Test'}?`, `Im Reiter „${SA}${INF_MA ? 'en' : 's'}“. Lumo stellt Aufgaben zusammen und erstellt auch das Lösungsblatt.`)}
   </div></div>`;
 }
@@ -169,3 +162,5 @@ Object.assign(H, {
 /* Präsentieren und Testen des Einstiegs: Er steht nicht in st.pfade, darum kurz dazulegen und danach als virtueller Lernpfad weiterführen */
 ['praesPf', 'testPf'].forEach(n => { const alt = H[n]; H[n] = async v => { if (v !== INF_ID) return alt(v); const pf = infPfad(defKl()); st.pfade.push(pf); try { await alt(v); } finally { st.pfade = st.pfade.filter(x => x.id !== INF_ID); st.virt = pf; } render(); }; });
 document.addEventListener('input', e => { if (e.target.id !== 'infTx' || !st.infEd) return; st.infEd.text = e.target.value; $('#infVor').innerHTML = rich(e.target.value); $('#infWarn').hidden = !infOffen(e.target.value); });
+document.addEventListener('change', async e => { if (e.target.id !== 'infDr') return; const d = { ...(st.infos || {}), druck: e.target.value };
+  try { await infSichern(d); st.infos = d; toast(d.druck ? `Studierende sehen jetzt: ${INF_DRUCK[d.druck][0]}.` : 'Keine Vorgabe: Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
