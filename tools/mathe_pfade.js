@@ -3688,6 +3688,281 @@
   ]
  },
  {
+  "id": "v-m7-numerisch",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.",
+  "titel": "Numerisches Integrieren",
+  "beschr": "Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Glockenkurve f(x) = e[[^−x²]] begegnet dir bald wieder, bei der Normalverteilung. Dort sind Wahrscheinlichkeiten Flächen unter so einer Kurve. Gesucht ist die grüne Fläche:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx\n\n[[Grafik 1]]\n\n**Wie kannst du diese Fläche berechnen?**\n\n[[Klick]]\n\nMit einer Stammfunktion geht es nicht: Zu e[[^−x²]] kann man keine Stammfunktion mit den bekannten Funktionen hinschreiben. Das hat man bewiesen. Bei Messwerten, etwa einer Geschwindigkeit, die alle 10 Sekunden gemessen wird, gibt es nicht einmal einen Funktionsterm.\n\nDann rechnet man **numerisch**: Man nähert die Fläche durch Flächen an, die man leicht ausrechnen kann, zum Beispiel durch Rechtecke.\n\n**Zwischen welchen Werten liegt die Fläche sicher?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\nDas Rechteck mit der Höhe f(0) = 1 ragt über den Graphen hinaus, das Rechteck mit der Höhe f(1) = e[[^−1]] ≈ 0,37 liegt ganz darunter. Beide sind 1 breit:\n\n~ 0,37 < [[∫ 0 bis 1]] e[[^−x²]] dx < 1\n\nDas ist noch sehr ungenau. Mit schmaleren Rechtecken wird es besser.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -2,
+      "xmax": 2,
+      "xstep": 0.5,
+      "ymin": 0,
+      "ymax": 1.2,
+      "ystep": 0.2,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "exp(-x^2)",
+        "von": -2,
+        "bis": 2,
+        "fuell": {
+         "von": 0,
+         "bis": 1,
+         "farbe": "#2ecc71",
+         "deck": 0.4
+        }
+       }
+      ],
+      "unter": "Die Glockenkurve f(x) = e⁻ˣ². Gesucht ist die grüne Fläche von 0 bis 1."
+     },
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -0.5,
+      "xmax": 1.5,
+      "xstep": 0.5,
+      "ymin": 0,
+      "ymax": 1.2,
+      "ystep": 0.2,
+      "kurven": [
+       {
+        "name": "",
+        "f": "1",
+        "von": 0,
+        "bis": 1,
+        "farbe": "#b9770e",
+        "strich": "",
+        "fuell": {
+         "von": 0,
+         "bis": 1,
+         "farbe": "#f39c12",
+         "deck": 0.3
+        }
+       },
+       {
+        "name": "",
+        "f": "exp(-1)",
+        "von": 0,
+        "bis": 1,
+        "farbe": "#1e8449",
+        "strich": "",
+        "fuell": {
+         "von": 0,
+         "bis": 1,
+         "farbe": "#2ecc71",
+         "deck": 0.5
+        }
+       },
+       {
+        "name": "f",
+        "f": "exp(-x^2)",
+        "von": -0.5,
+        "bis": 1.5,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       }
+      ],
+      "marken": [
+       {
+        "x": 0.5,
+        "y": 0.18,
+        "t": "1 · 0,37",
+        "punkt": false
+       },
+       {
+        "x": 0.5,
+        "y": 1.08,
+        "t": "1 · 1",
+        "punkt": false
+       }
+      ],
+      "unter": "Das grüne Rechteck (Höhe f(1) ≈ 0,37) liegt unter dem Graphen, das orange (Höhe f(0) = 1) ragt darüber hinaus."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Untersumme und Obersumme",
+    "text": "Teile das Intervall [0; 1] in 4 gleich breite Streifen. Jeder Streifen ist Δx = 0,25 breit. In jedem Streifen gibt es ein Rechteck, das unter dem Graphen bleibt, und eines, das über den Graphen hinausragt.\n\n[[Animation streifen]]\n\nWeil f auf [0; 1] fällt, gehört zum niedrigen Rechteck der Funktionswert am rechten Rand, zum hohen der am linken Rand:\n\n| x | f(x) = e[[^−x²]] |\n| 0 | 1 |\n| 0,25 | 0,939 |\n| 0,5 | 0,779 |\n| 0,75 | 0,570 |\n| 1 | 0,368 |\n\n**Wie groß sind die Summen der niedrigen und der hohen Rechtecke?**\n\n[[Klick]]\n\n~ U = 0,25 · (0,939 + 0,779 + 0,570 + 0,368) ≈ 0,664\n~ O = 0,25 · (1 + 0,939 + 0,779 + 0,570) ≈ 0,822\n\nDie Fläche liegt also zwischen 0,664 und 0,822.\n\n> **Untersumme und Obersumme**\n> Teile [a; b] in n gleich breite Streifen. Jeder ist Δx = [[b − a | n]] breit.\n> **Untersumme U:** Summe der Rechtecke mit dem kleinsten Funktionswert im Streifen als Höhe.\n> **Obersumme O:** Summe der Rechtecke mit dem größten Funktionswert im Streifen als Höhe.\n> ~ U ≤ [[∫ a bis b]] f(x) dx ≤ O"
+   },
+   {
+    "typ": "text",
+    "titel": "Immer mehr Streifen",
+    "text": "Mit mehr Streifen werden die orangen Lücken kleiner. Mit Technologie kann man auch sehr viele Streifen ausrechnen:\n\n| n | Δx | U | O |\n| 4 | 0,25 | 0,664 | 0,822 |\n| 10 | 0,1 | 0,715 | 0,778 |\n| 100 | 0,01 | 0,744 | 0,750 |\n| 1000 | 0,001 | 0,7465 | 0,7471 |\n\n**Gegen welchen Wert gehen U und O?**\n\n[[Klick]]\n\nBeide gehen gegen dieselbe Zahl, das Integral:\n\n~ [[∫ 0 bis 1]] e[[^−x²]] dx ≈ 0,7468\n\n**Wie schnell kommen sich U und O näher?**\n\n[[Klick]]\n\n[[Animation streifensaeule]]\n\nSchiebt man die orangen Unterschiede nach links in den ersten Streifen, stapeln sie sich zu einer Säule. Sie ist Δx breit und f(0) − f(1) ≈ 0,632 hoch:\n\n~ O − U = Δx · (f(0) − f(1)) ≈ [[0,632 | n]]\n\nDoppelt so viele Streifen ergeben einen halb so großen Unterschied.\n\n> **Das Integral als Grenzwert**\n> Je mehr Streifen, desto näher liegen U und O beieinander. Für n → ∞ gehen beide gegen das Integral.\n> Bei einer monotonen Funktion gilt: O − U = Δx · (größter Funktionswert − kleinster Funktionswert)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-ni-summen",
+     "m7-ni-fallend",
+     "m7-ni-aussage"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Geheimnis der Schreibweise",
+    "text": "Schreib die Summe der Rechtecke für n Streifen aus. x₁, x₂, …, xₙ sind die Stellen, an denen die Rechteckhöhen abgelesen werden:\n\n~ f(x₁) · Δx + f(x₂) · Δx + … + f(xₙ) · Δx\n\nJeder Summand ist ein schmales Rechteck: Höhe mal Breite. Für n → ∞ wird Δx immer kleiner, und die Summe geht gegen das Integral.\n\n**Erkennst du jetzt, woher die Schreibweise [[∫ a bis b]] f(x) dx kommt?**\n\n[[Klick]]\n\n| Summe der Rechtecke | Integral |\n| Summe | ∫ (langes S) |\n| f(x) · Δx | f(x) dx |\n| Breite Δx | dx (Breite → 0) |\n\nGottfried Wilhelm Leibniz hat das Zeichen ∫ im Jahr 1675 eingeführt: ein langgezogenes S für „summa“, die Summe.\n\n> **Das Integral als Grenzwert einer Summe**\n> ~ [[∫ a bis b]] f(x) dx = [[lim n → ∞]] (f(x₁) · Δx + … + f(xₙ) · Δx)\n> Das ∫ ist ein langgezogenes S für Summe. Das dx erinnert an die Streifenbreite Δx, die gegen 0 geht."
+   },
+   {
+    "typ": "text",
+    "titel": "Jetzt verstehst du die Anwendungen",
+    "text": "In den Anwendungen hieß es immer: konstant multiplizieren, veränderlich integrieren. Jetzt siehst du, warum das zusammenpasst.\n\nAuf einem sehr schmalen Streifen ändert sich die Geschwindigkeit kaum. Dort gilt wie in der Unterstufe: Weg ≈ v · Δt. Das Integral addiert alle diese kleinen Wege:\n\n~ v(t₁) · Δt + v(t₂) · Δt + … + v(tₙ) · Δt → [[∫ a bis b]] v(t) dt\n\n**Wie sieht das bei den anderen Anwendungen aus?**\n\n[[Klick]]\n\n| Größe | ein Streifen | alle Streifen |\n| Weg | v · Δt | [[∫ a bis b]] v(t) dt |\n| Volumen | A · Δx | [[∫ a bis b]] A(x) dx |\n| Energie | P · Δt | [[∫ a bis b]] P(t) dt |\n| Arbeit | F · Δs | [[∫ a bis b]] F(s) ds |\n| Wasser | z · Δt | [[∫ a bis b]] z(t) dt |\n\n> **Im Kleinen multiplizieren, dann alles addieren**\n> Auf einem schmalen Streifen ist die veränderliche Größe fast konstant. Dort darfst du wie in der Unterstufe multiplizieren. Das Integral ist der Grenzwert der Summe dieser Produkte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-ni-schreibweise",
+     "m7-ni-bedeutung",
+     "m7-ni-genau"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Trapeze statt Rechtecke",
+    "text": "Eine Radfahrerin zeichnet mit dem Handy alle 10 Sekunden ihre Geschwindigkeit auf:\n\n| t in s | 0 | 10 | 20 | 30 | 40 |\n| v in m/s | 4 | 6 | 7 | 6 | 5 |\n\nEinen Funktionsterm gibt es nicht. Verbindet man die Messpunkte geradlinig, entstehen unter dem Graphen Trapeze.\n\n[[Grafik 1]]\n\n**Wie weit fährt sie in den 40 Sekunden ungefähr?**\n\n[[Klick]]\n\nEin Trapez hat die Fläche Breite · Mittelwert der beiden Höhen:\n\n| Zeitraum | Trapezfläche |\n| 0 bis 10 s | 10 · [[4 + 6 | 2]] = 50 |\n| 10 bis 20 s | 10 · [[6 + 7 | 2]] = 65 |\n| 20 bis 30 s | 10 · [[7 + 6 | 2]] = 65 |\n| 30 bis 40 s | 10 · [[6 + 5 | 2]] = 55 |\n\n~ s ≈ 50 + 65 + 65 + 55 = 235\n\nSie fährt ungefähr 235 m.\n\n[[Animation trapeze]]\n\nBei der Glockenkurve liefern schon 4 Trapeze 0,743, der genaue Wert ist 0,7468. Bei einer monotonen Funktion ist die Trapezsumme der Mittelwert von Untersumme und Obersumme: [[0,664 + 0,822 | 2]] = 0,743.\n\n> **Trapezsumme**\n> ~ T = Δx · ([[f(x₀) + f(x₁) | 2]] + [[f(x₁) + f(x₂) | 2]] + … + [[f(xₙ₋₁) + f(xₙ) | 2]])\n> Ist der Graph rechtsgekrümmt, liegen die Trapeze unter dem Graphen: T ist zu klein. Ist er linksgekrümmt, ist T zu groß.",
+    "graphs": [
+     {
+      "x": "t in s",
+      "y": "v in m/s",
+      "xmin": 0,
+      "xmax": 45,
+      "xstep": 5,
+      "ymin": 0,
+      "ymax": 8,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "",
+        "p": [
+         [
+          10,
+          0
+         ],
+         [
+          10,
+          6
+         ]
+        ],
+        "farbe": "#888",
+        "strich": "4 4"
+       },
+       {
+        "name": "",
+        "p": [
+         [
+          20,
+          0
+         ],
+         [
+          20,
+          7
+         ]
+        ],
+        "farbe": "#888",
+        "strich": "4 4"
+       },
+       {
+        "name": "",
+        "p": [
+         [
+          30,
+          0
+         ],
+         [
+          30,
+          6
+         ]
+        ],
+        "farbe": "#888",
+        "strich": "4 4"
+       },
+       {
+        "name": "",
+        "p": [
+         [
+          40,
+          0
+         ],
+         [
+          40,
+          5
+         ]
+        ],
+        "farbe": "#888",
+        "strich": "4 4"
+       },
+       {
+        "name": "v",
+        "p": [
+         [
+          0,
+          4
+         ],
+         [
+          10,
+          6
+         ],
+         [
+          20,
+          7
+         ],
+         [
+          30,
+          6
+         ],
+         [
+          40,
+          5
+         ]
+        ],
+        "punkte": true,
+        "farbe": "#1f4e9e",
+        "strich": ""
+       }
+      ],
+      "unter": "Messwerte alle 10 Sekunden, geradlinig verbunden. Unter dem Graphen entstehen vier Trapeze."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-ni-messwerte",
+     "m7-ni-trapez",
+     "m7-ni-kruemmung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Streifenbreite | Δx = [[b − a | n]] |\n| Untersumme U | Rechtecke mit dem kleinsten Funktionswert im Streifen |\n| Obersumme O | Rechtecke mit dem größten Funktionswert im Streifen |\n| Abschätzung | U ≤ [[∫ a bis b]] f(x) dx ≤ O |\n| Grenzwert | für n → ∞ gehen U und O gegen das Integral |\n| Genauigkeit (monoton) | O − U = Δx · (größter − kleinster Funktionswert) |\n| Trapezsumme | Δx · Summe der Mittelwerte benachbarter Funktionswerte |\n\n**Die Schreibweise:** [[∫ a bis b]] f(x) dx ist der Grenzwert der Summe f(x₁) · Δx + … + f(xₙ) · Δx. Das ∫ ist ein langgezogenes S für Summe, dx erinnert an die Streifenbreite.\n\n**Anwendungen:** Auf einem schmalen Streifen multiplizieren wie in der Unterstufe (v · Δt, A · Δx, P · Δt, F · Δs), dann alles addieren.\n\n**Technologie:** GeoGebra zeichnet mit Untersumme(f, 0, 1, 4), Obersumme(f, 0, 1, 4) und Trapezsumme(f, 0, 1, 4) die Streifen und gibt die Summe an. Integrale ohne hinschreibbare Stammfunktion rechnet GeoGebra-CAS mit Integral(exp(−x^2), x, 0, 1) und ≈ numerisch aus, TI-Nspire mit ∫(e^(−x^2),x,0,1) im Näherungsmodus: 0,7468.\n\n**Typische Fehler:** nicht mit der Breite Δx multipliziert, Unter- und Obersumme bei fallenden Funktionen verwechselt, beim Trapez den ersten und letzten Wert voll gezählt, die falsche Anzahl an Streifen genommen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-ni-st-2aus5",
+     "m7-ni-st-luecke",
+     "m7-ni-st-zuord",
+     "m7-ni-st-teich"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,

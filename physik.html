@@ -5493,6 +5493,54 @@ ANIM.zuabfluss={unter:'Links der Regenwassertank: Oben fließt Regenwasser zu, u
     pd.textContent='Wasser im Tank: 200 + '+abZ(gr,2)+(t>10?' − '+abZ(ro,2):'')+' = '+abZ(w,2)+' Liter'}
   mal()}};
 
+/* ---------- patch112: M7 Numerisches Integrieren (Johannes 25.12., 21:12: Ober- und Untersummen erst ganz am Schluss) ----------
+   streifen: Unter- und Obersumme für die Glockenkurve f(x) = e^(−x²) auf [0; 1], Regler n.
+   streifensaeule: dieselben Streifen; die Unterschiede O − U lassen sich nach links zu einer Säule zusammenschieben
+   (Breite Δx, Höhe f(0) − f(1)), daher O − U = Δx · (f(0) − f(1)).
+   trapeze: Untersumme, Obersumme und Trapezsumme im Vergleich. */
+const niF=x=>Math.exp(-x*x);
+function niSum(n,art){const dx=1/n;let s=0;for(let i=0;i<n;i++){const a=niF(i*dx),b=niF((i+1)*dx);s+=art==='o'?a:art==='u'?b:(a+b)/2}return s*dx}
+function niStreifen(box,o){
+  box.classList.add('par');const id='ni'+(++AB_N);let n=o.n||4,art=o.art||'b',k=0,zus=false,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  let bZ=null;
+  const S=animSlider(d,'Anzahl der Streifen n',1,50,1,n,v=>'n = '+Math.round(v)+(Math.round(v)===1?' Streifen':' Streifen'),v=>{n=Math.round(v);if(spiel){cancelAnimationFrame(spiel);spiel=null}if(k){k=0;zus=false;if(bZ)bZ.textContent='▶ Unterschiede nach links schieben'}mal()});
+  if(o.arten){const d2=animCtl(box);abPresets(d2,o.arten,art,key=>{art=key;mal()});const sp=d2.querySelector('.par-bsp');if(sp)sp.textContent='Zeigen:'}
+  if(o.saeule){const d3=animCtl(box);bZ=animBtn(d3,'▶ Unterschiede nach links schieben',()=>{if(spiel)return;const ziel=zus?0:1,k0=k,t0=performance.now();
+    const st=z=>{if(!box.isConnected){spiel=null;return}const u=Math.min(1,(z-t0)/900);k=k0+(ziel-k0)*u;mal();if(u<1){spiel=requestAnimationFrame(st);return}spiel=null;zus=ziel===1;bZ.textContent=zus?'◀ Zurückschieben':'▶ Unterschiede nach links schieben'};spiel=requestAnimationFrame(st)})}
+  function mal(){const W=560,H=336,F=abFeld({W,L:52,R:20,T:28,B:298,xa:0,xb:1.2,ya:0,yb:1.2,xs:0.2,ys:0.2,id,ex:'x',ey:'y'});let q=F.s;const X=F.X,Y=F.Y,dx=1/n,sw=n>25?0.5:1.2;
+    const R=(x,y0,w,h,c,st)=>h<=0?'':`<rect x="${f1(X(x))}" y="${f1(Y(y0+h))}" width="${f1(X(x+w)-X(x))}" height="${f1(Y(y0)-Y(y0+h))}" fill="${c}" fill-opacity=".45" stroke="${st}" stroke-width="${sw}"/>`;
+    const GR=['#2ecc71','#1e8449'],OR=['#f39c12','#b9770e'],BL=['#5dade2','#2e86c1'];
+    let diff='';
+    for(let i=0;i<n;i++){const a=i*dx,fa=niF(a),fb=niF(a+dx);
+      if(art==='o')q+=R(a,0,dx,fa,...OR);
+      if(art==='u'||art==='b')q+=R(a,0,dx,fb,...GR);
+      if(art==='b'){if(k>0)diff+=R(a*(1-k),fb,dx,fa-fb,'#fff','none').replace('fill-opacity=".45"','fill-opacity="'+f1(k)+'"');diff+=R(a*(1-k),fb,dx,fa-fb,...OR)}
+      if(art==='t')q+=`<path d="M${f1(X(a))} ${f1(Y(0))} L${f1(X(a))} ${f1(Y(fa))} L${f1(X(a+dx))} ${f1(Y(fb))} L${f1(X(a+dx))} ${f1(Y(0))} Z" fill="${BL[0]}" fill-opacity=".45" stroke="${BL[1]}" stroke-width="${sw}"/>`}
+    q+=diff;
+    q+=abKurve(niF,X,Y,0,1.2,id,'#1f4e9e',3);
+    q+=abT(X(1.13),Y(niF(1.13))-12,'f',{c:'#1f4e9e',s:15});
+    /* Legende */
+    const leg=[];if(art==='u'||art==='b')leg.push([GR,'Untersumme']);if(art==='o')leg.push([OR,'Obersumme']);if(art==='b')leg.push([OR,k>0.5?'Unterschiede, zusammengeschoben':'Unterschied O − U']);if(art==='t')leg.push([BL,'Trapezsumme']);
+    leg.forEach(([c,t],j)=>{const y=40+j*22;q+=`<rect x="300" y="${y}" width="16" height="14" fill="${c[0]}" fill-opacity=".55" stroke="${c[1]}"/>`+abT(322,y+12,t,{a:'start',s:13,c:'#333'})});
+    const U=niSum(n,'u'),O=niSum(n,'o'),T=niSum(n,'t');
+    const txt={u:'Untersumme U = '+abZ(U,4),o:'Obersumme O = '+abZ(O,4),b:'U = '+abZ(U,4)+'\u2003O = '+abZ(O,4),t:'Trapezsumme T = '+abZ(T,4)};
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Glockenkurve von 0 bis 1 mit '+n+' Streifen der Breite '+abZ(dx,4)+'. '+txt[art]+'.')}">${q}</svg>`;
+    pf.textContent=n+(n===1?' Streifen':' Streifen')+', Breite Δx = '+abZ(dx,4);
+    ps.textContent=txt[art];
+    pd.className='par-d eins';
+    if(art==='u')pd.textContent='Die Rechtecke bleiben unter dem Graphen: U ist kleiner als das Integral.';
+    else if(art==='o')pd.textContent='Die Rechtecke ragen über den Graphen hinaus: O ist größer als das Integral.';
+    else if(art==='t')pd.textContent='Zum Vergleich: Untersumme '+abZ(U,4)+', Obersumme '+abZ(O,4)+', genauer Wert 0,7468';
+    else if(o.saeule&&k>0.99){pd.className='par-d ok';pd.textContent='Säule: Breite Δx = '+abZ(dx,4)+', Höhe f(0) − f(1) ≈ 0,632, also O − U = '+abZ(O-U,4)}
+    else pd.textContent='Das Integral liegt zwischen '+abZ(U,4)+' und '+abZ(O,4)+'. O − U = '+abZ(O-U,4)}
+  mal()}
+ANIM.streifen={unter:'Die Fläche unter der Glockenkurve f(x) = e⁻ˣ² von 0 bis 1, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Orange der Teil, um den die Obersumme größer ist: Diese Rechtecke ragen über den Graphen hinaus. Zieh den Regler.',init(box){niStreifen(box,{n:4,art:'b',arten:[['Untersumme','u'],['Obersumme','o'],['beide','b']]})}};
+ANIM.streifensaeule={unter:'Grün die Untersumme, orange die Unterschiede zwischen Obersumme und Untersumme. Schieb die orangen Rechtecke nach links: Sie stapeln sich zu einer Säule der Breite Δx und der Höhe f(0) − f(1).',init(box){niStreifen(box,{n:4,art:'b',saeule:true})}};
+ANIM.trapeze={unter:'Untersumme, Obersumme und Trapezsumme für die Glockenkurve von 0 bis 1. Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.',init(box){niStreifen(box,{n:4,art:'t',arten:[['Untersumme','u'],['Obersumme','o'],['Trapeze','t']]})}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6101,7 +6149,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
