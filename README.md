@@ -22,3 +22,6 @@ Die Anmeldung kommt aus Lumo (`localStorage["lumo.sitzung"]`). Daten liegen vore
 `tools/skript.js` und `tools/skript.css` bauen aus einem Lernpfad drei A4-Fassungen (Skriptum mit Erklärungen, Mitschrift mit Fragen und Merksätzen, Aufgabenblatt nur mit Übungen), aus einem Aufgabenpaket ein Aufgabenblatt. `build_physik.py` setzt sie ein, `mathe.html` erbt sie.
 
 Alles entsteht beim Drucken aus dem aktuellen Text des Lernpfads. Wird ein Lernpfad korrigiert, stimmt auch das Skriptum. `tools/skript_kurz.js` nennt nur Stellen, die auf Papier wegbleiben (`SK_KURZ`), und die Einstellungen für die Standbilder der Animationen (`SK_FOTO`). `node tools/skript_pruef.js` (läuft am Ende von `build_mathe.py` mit) meldet Kürzungen, deren Text es im Lernpfad nicht mehr gibt. Bis zur Anpassung druckt Lumo dort den neuen Text ungekürzt.
+
+## Start & Infos
+`tools/infos.js` und `tools/infos.css`: Einstieg für Studierende, Vorwort und Beurteilung (von der Lehrkraft bearbeitbar), Empfehlung „Papier oder online“ und eine Kurzanleitung, die nur Lehrkräfte sehen.

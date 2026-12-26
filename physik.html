@@ -482,6 +482,25 @@ body.skript-an>*:not(#skript){display:none!important}
   html,body{background:#fff!important}
 }
 
+/* Bereich „Start & Infos“, siehe tools/infos.js */
+.inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
+.inf .inft{flex:1 1 240px}.inf h3,.inf p{margin:0}.inf .infb{display:flex;flex-wrap:wrap;gap:8px}
+.inf.infneu{background:#fff6dd;border:1px solid #e2c77e;color:#1d2b53}
+.inf .inftx{flex:1 1 100%;background:var(--bg);color:var(--ink);border-radius:10px;padding:14px 18px}.inf .inftx h4{margin:0 0 8px;font-size:18px}
+.inf .inftx .rtx,.infvor .rtx{max-width:70ch}
+.inftipp{margin-top:8px;font-size:15px}.inftipp summary{cursor:pointer;color:var(--acc);padding:6px 0;min-height:24px;width:fit-content}
+.infg{display:grid;gap:14px;align-items:start}@media(min-width:1000px){.infg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.infp{margin:-6px 0 12px}.infh{margin:18px 0 4px;font-size:16px}
+.infs{margin:0;padding:0;list-style:none;counter-reset:s;display:grid;gap:8px}
+.infs li{counter-increment:s;display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.infs li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:#1d2b53;color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.infs li>div{flex:1}.infs .sm{flex:none;min-height:34px;padding:5px 10px;font-size:14px}
+.infg details{border-top:1px solid var(--line);padding:4px 0}.infg summary{cursor:pointer;padding:6px 0;font-weight:500}.infg details p{margin:0 0 8px}
+.lzlist li.infed{display:block}.infed textarea{min-height:240px}.infvor{border:1px dashed #8a90a3;border-radius:10px;padding:10px 14px;margin:12px 0}.infvor>p{margin:0 0 6px}
+@media(max-width:640px){.infg .lzlist li:not(.infed){flex-direction:column;align-items:stretch}.infs li{flex-wrap:wrap}.infs li>div{flex:1 1 70%}.infs li>.sm{margin-left:40px}}
+.inf .ptab .infw>*{background:#fff6dd;color:#1d2b53;font-weight:700}.infg #infDr{width:auto;min-height:40px;padding:6px 10px}
+.lzlist label[for=infDr]{display:inline;margin:0;font-weight:inherit}
+
 /* Barrierefreiheit (eingesetzt von tools/build_physik.py) */
 .sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
 /* Fokusrahmen: dunkel auf hellem Grund, gelb im dunklen Kopf (Kontrast mind. 3:1) */
@@ -1765,7 +1784,7 @@ const DEMO=[{id:'demo1',titel:'Hausübung 1: Bewegungen',klasse:'k1',frist:'',to
 /* ---------- Zustand ---------- */
 const st={fk:{},role:'lehrer',ltab:'pakete',klassen:[],pakete:[],eigene:[],abgaben:[],bm:1,bth:'',sel:null,prevSeed:'vorschau',prevFb:null,prevShow:false,editP:null,editT:null,editErr:'',aus:null,delAsk:null,stud:null,sdoc:null,curP:null,curT:0,fb:{},showL:{},sim:{v:12,a:45,h:0},virt:null,allMod:false,ki:null,kiShow:false,showTest:false,qr:null,joinCode:null,diagK:null,pfade:[],tests:[],editPf:null,curPf:null,curS:0,fortPf:null,pfFb:{},pfHint:{},pfShow:{},test:null,testG:'A',testL:false,testTh:'',testN:3};
 const allTasks=()=>[...BANK,...st.eigene];
-const taskById=id=>allTasks().find(t=>t.id===id);
+const taskById=id=>allTasks().find(t=>t.id===id)||INF_T.find(t=>t.id===id);
 /* Testpool: eigene Aufgaben mit nurTest oder eingebaute, deren id in config/testpool steht. Studierende sehen sie nie. */
 const pvOn=k=>!!(st.pvs&&st.pvs[k]);const pvBtn=k=>`<button type="button" class="link small" data-act="pv" data-v="${esc(k)}" aria-expanded="${pvOn(k)}">${pvOn(k)?'Vorschau zu':'Vorschau'}</button>`; function pvBox(t,k){if(!pvOn(k))return'';let I;try{I=inst(t,'pv'+t.id)}catch(e){return''}return`<div class="card pvbox" style="grid-column:1/-1;margin:2px 0 8px"><div class="row small mut"><span class="chip">${esc(t.th)}</span><span class="chip">${typLabel(t)}</span>${katChips(t)}${isTestT(t)?'<span class="chip">🔒 Test</span>':''}</div><h3 style="margin-top:8px">${esc(t.ti)}</h3>${taskBody(t,I,'pv'+String(k).replace(/[^\w-]/g,'_'),true)}${lsgHTML(t,I)}</div>`}
 const isTestT=t=>!!t?.nurTest||!!st.testIds?.includes(t?.id);
@@ -1797,11 +1816,13 @@ async function loadTeacher(){
   await lumoKopie();
   await lumoTitel();
   lumoFilter();
+  await infLaden();
 }
 async function loadPublic(){
   const [kl,pk,eg,pf,tp]=await Promise.all([dget('config/klassen'),dlist('pakete'),dlist('aufgaben'),dlist('pfade'),dget('config/testpool')]);
   st.testIds=tp?.ids||[];
   st.klassen=window.LUMO_KL||kl?.list||DEF_KL;st.pakete=pk.filter(p=>!p.zurueck);st.eigene=eg.map(x=>({...x,eigen:true})).filter(x=>!x.nurTest);st.pfade=pf.filter(p=>!p.zurueck);lzOrdne();
+  await infLaden();
 }
 
 /* ---------- Rendern ---------- */
@@ -1825,12 +1846,13 @@ function render(){
  return r}}
 function renderTeacher(){
   const ERG=st.ltab==='auswertung'||st.ltab==='diagnose';if(ERG)st.ergT=st.ltab;
-  const tabs=[['start','Übersicht'],['pfade','Lernpfade'],['pakete','Aufgabenpakete'],['test','Tests'],['bank','Aufgabenbank'],[st.ergT||'auswertung','Ergebnisse']];
+  const tabs=[['start','Übersicht'],['infos','Start & Infos'],['pfade','Lernpfade'],['pakete','Aufgabenpakete'],['test','Tests'],['bank','Aufgabenbank'],[st.ergT||'auswertung','Ergebnisse']];
   const KZ=window.LUMO_KURS;
   const ist=k=>st.ltab===k||(ERG&&(k==='auswertung'||k==='diagnose'));
   let h=`<nav class="row lztabs" aria-label="Bereiche des Kurses" style="margin-bottom:20px">${tabs.map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${ist(k)?'pri':''}"${ist(k)?' aria-current="page"':''}>${l}</button>`).join('')}${KZ?`<a href="./#kurs=${esc(KZ)}">Studierende${(()=>{const n=((window.LUMO_SITZUNG||{}).kurse||[]).find(x=>x.id===KZ)?.n;return n!=null?` (${+n})`:''})()}</a><a class="lzgear" href="./#einstellungen=${esc(KZ)}" title="Einstellungen"><span aria-hidden="true">⚙</span><span class="sr-only">Einstellungen</span></a>`:''}</nav>`;
   if(ERG)h+=`<div class="lzseg" role="group" aria-label="Ergebnisse anzeigen">${[['auswertung','Je Aufgabenpaket'],['diagnose','Lernstand je Thema']].map(([k,l])=>`<button data-act="ltab" data-v="${k}" class="${st.ltab===k?'pri':''}" aria-pressed="${st.ltab===k}">${l}</button>`).join('')}</div>`;
   if(st.ltab==='start')return h+lumoStart();
+  if(st.ltab==='infos')return h+infLehrer();
   if(st.ltab==='klassen')st.ltab='start';
   if(window.LUMO_SITZUNG&&!st.klassen.length&&['pakete','pfade','test','auswertung','diagnose'].includes(st.ltab))return h+'<div class="empty">Legen Sie zuerst in Lumo einen Physik-Kurs an. <a href="./#neu=Physik">Kurs anlegen →</a></div>';
   if(st.ltab==='pakete')h+=st.editP?paketEditor():paketList();
@@ -1892,7 +1914,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   let h;
   if(t.typ==='teile'){prep(t);const sv=TSEL[key+'|'+t.id]||{};return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+t.teile.map((x,j)=>`<div class="teil"><div class="teilkopf"><b>${L8[j]})</b>${x.pkt?` <span class="small mut">${x.pkt} ${+x.pkt===1?'Punkt':'Punkte'}</span>`:''}</div>${taskBody(x,I.parts[j],key+'-'+j,locked)}${isOffen(x)&&!locked?'':sv.fb?.[j]?fbHTML(sv.fb[j]):''}</div>`).join('')}
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b> ${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
-  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)}
+  if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
@@ -1900,7 +1922,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
-  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>`;
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
@@ -2017,7 +2039,7 @@ function renderStudent(){
   const k=klasseById(st.stud.klasse);const ps=st.pakete.filter(p=>p.klasse===st.stud.klasse&&sichtbar(p)).sort((a,b)=>String(a.frist||'9').localeCompare(String(b.frist||'9')));
   if(st.curPf)return renderPfad();
   if(!st.curP)return`<div class="row" style="margin-bottom:16px"><h2 style="margin:0">Hallo ${esc(st.stud.name)}</h2><span class="sp"></span><span class="chip">${esc(k?.name||'')}</span>${st.sdoc.test?'<span class="chip a">Testmodus</span>':''}${st.sdoc.test&&S.canTeach?'<button data-act="backTeacher">Zur Lehrkraft-Ansicht</button>':''}<button class="link" data-act="logout">Abmelden</button></div>
-   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${pfadCards()}${ps.length?`<div class="grid">${ps.map(p=>{const r=st.sdoc.pakete[p.id];const n=p.aufgaben.length;const ok=r?p.aufgaben.filter(id=>r.tasks?.[id]?.ok).length:0;return`<div class="card"><p class="small mut" style="margin:0">${p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist'}</p><h3 style="margin-top:6px">${esc(p.titel)}</h3><div class="bar" style="margin:10px 0"><i style="width:${100*ok/n}%"></i></div><p class="small" style="margin:0 0 12px">${ok} von ${n} gelöst${r?.abgegeben?' · <b>abgegeben</b>':''}</p><button class="pri" data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`}).join('')}</div>`:'<div class="empty">Für diesen Kurs gibt es noch keine Aufgabenpakete.</div>'}<div style="margin-top:32px">${myLernstand()}</div>`;
+   ${k?.archiviert?'<div class="empty" style="margin-bottom:16px">Dieser Kurs ist archiviert. Alles bleibt zum Wiederholen da.</div>':''}${infStudent()}${pfadCards()}${ps.length?`<div class="grid">${ps.map(p=>{const r=st.sdoc.pakete[p.id];const n=p.aufgaben.length;const ok=r?p.aufgaben.filter(id=>r.tasks?.[id]?.ok).length:0;return`<div class="card"><p class="small mut" style="margin:0">${p.frist?'Abgabe bis '+dateDe(p.frist):'ohne Frist'}</p><h3 style="margin-top:6px">${esc(p.titel)}</h3><div class="bar" style="margin:10px 0"><i style="width:${100*ok/n}%"></i></div><p class="small" style="margin:0 0 12px">${ok} von ${n} gelöst${r?.abgegeben?' · <b>abgegeben</b>':''}</p><button class="pri" data-act="openP" data-v="${esc(p.id)}">${r?'Weiter':'Starten'}</button> ${skBtnP(p)}</div>`}).join('')}</div>`:'<div class="empty">Für diesen Kurs gibt es noch keine Aufgabenpakete.</div>'}<div style="margin-top:32px">${myLernstand()}</div>`;
   const p=st.pakete.find(x=>x.id===st.curP);if(!p){st.curP=null;return renderStudent()}ensureRec();const rec=st.sdoc.pakete[p.id];const tasks=p.aufgaben.map(taskById).filter(Boolean);
   const t=tasks[st.curT];const key=st.stud.key+'|'+p.id+'|'+t.id;const I=inst(t,key);const ik='pk|'+p.id+'|'+t.id;inkPre('pk|'+p.id+'|');const r=rec.tasks[t.id]||{v:0};
   const max=+p.versuche;const locked=!!rec.abgegeben||r.ok||(max&&r.v>=max);const showL=locked||st.showL[t.id];
@@ -5967,6 +5989,79 @@ function dgBox(box){
   mal()}
 ANIM.differenzen={unter:'Stelle a, b und den Startwert x₀ ein. Die Punkte zeigen x₀, x₁, x₂, … Orange gestrichelt: das Gleichgewicht, bei dem sich der Wert nicht mehr ändert.',init(box){dgBox(box)}};
 
+/* ---------- patch117: M5 Mehrstufige Zufallsexperimente (WS 2.3, Johannes 26.12., 07:44) ----------
+   bmBaum(o): Baumdiagramm von links nach rechts für Bilder und die Simulation baum-mit / baum-ohne.
+   o.wurzel = {c:[Knoten]}; Knoten = {t:'r', col, p:'0,4' oder ['4','10'], c:[…], hl:true (Pfad rot und fett), end:'0,16' oder ['12','90'], stub:true (Ast nur angedeutet)}.
+   o.kopf = Spaltenköpfe je Stufe, o.x0 = x der Wurzel, o.dx = Abstand der Stufen, o.T / o.B = Bereich der Blätter. */
+const BM_R='#c0392b',BM_G='#b7950b',BM_HL='#1f4e9e';
+function bmBaer(x,y,s,col,dunkel){const st=dunkel||'rgba(0,0,0,0.35)';const c=(cx,cy,r)=>`<circle cx="${(x+cx*s).toFixed(1)}" cy="${(y+cy*s).toFixed(1)}" r="${(r*s).toFixed(1)}"/>`,e=(cx,cy,rx,ry,rot)=>`<ellipse cx="${(x+cx*s).toFixed(1)}" cy="${(y+cy*s).toFixed(1)}" rx="${(rx*s).toFixed(1)}" ry="${(ry*s).toFixed(1)}"${rot?` transform="rotate(${rot} ${(x+cx*s).toFixed(1)} ${(y+cy*s).toFixed(1)})"`:''}/>`;
+  return `<g fill="${col}" stroke="${st}" stroke-width="${Math.max(0.8,s*0.08).toFixed(1)}">`+c(-0.34,-1.3,0.2)+c(0.34,-1.3,0.2)+e(-0.52,-0.3,0.17,0.34,35)+e(0.52,-0.3,0.17,0.34,-35)+c(-0.3,0.55,0.25)+c(0.3,0.55,0.25)+e(0,0,0.5,0.62)+c(0,-0.98,0.42)+`</g>`+
+    `<ellipse cx="${(x-0.14*s).toFixed(1)}" cy="${(y-0.2*s).toFixed(1)}" rx="${(0.12*s).toFixed(1)}" ry="${(0.25*s).toFixed(1)}" fill="#fff" opacity="0.35"/>`}
+function bmBaum(o){const T=o.T||48,B=o.B||300,x0=o.x0||28,dx=o.dx||150,fs=o.fs||15;let y=T;
+  const bl=k=>k.c&&k.c.length?k.c.reduce((s,c)=>s+bl(c),0):(k.stub?0.6:1);const sp=(B-T)/bl(o.wurzel);
+  const pos=(k,d)=>{k.d=d;k.x=x0+d*dx;if(k.c&&k.c.length){k.c.forEach(c=>pos(c,d+1));k.y=(k.c[0].y+k.c[k.c.length-1].y)/2}else{const w=k.stub?0.6:1;k.y=y+sp*w/2;y+=sp*w}};
+  pos(o.wurzel,0);let s='';
+  (o.kopf||[]).forEach((t,i)=>{s+=svgT(x0+(i+0.5)*dx,T-24,t,{s:13,a:'middle',c:'#555'})});
+  if(o.endKopf)s+=svgT(x0+(o.kopf||[]).length*dx+(o.endX||30),T-24,o.endKopf,{s:13,c:'#555'});
+  const lab=(k,col,b)=>svgT(k.x,k.y+5,k.t,{s:k.stub?fs-1:fs+1,a:'middle',b,c:col});
+  const ast=(a,k)=>{const x1=a.d===0?a.x+6:a.x+13,x2=k.x-13,y1=a.y,y2=k.y,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:'#7f8c8d';
+    s+=svgL(x1,y1,k.stub?x1+(x2-x1)*0.82:x2,k.stub?y1+(y2-y1)*0.82:y2,col,hl?3.6:1.8,k.stub?'5 5':'');
+    if(k.p!=null){const mx=(x1+x2)/2,my=(y1+y2)/2,auf=y2<y1-2,ab=y2>y1+2,pc=k.stub?'#7f8c8d':hl?BM_HL:'#222';
+      if(Array.isArray(k.p)){const cy=auf?my-16:ab?my+16:my-22,cx=mx+(auf?-10:ab?-10:0);s+=svgFr(cx,cy,k.p[0],k.p[1],{s:14,c:pc,b:hl?1:0})}
+      else{const ty=auf?my-8:ab?my+19:my-8,tx=mx+(auf?-8:ab?-8:0);s+=svgT(tx,ty,k.p,{s:14,a:'middle',c:pc,b:hl?1:0})}}
+    if(k.stub){s+=svgT(k.x-13+(x2-x1)*0.0,k.y+5,k.t,{s:fs-1,a:'middle',c:'#95a5a6'});return}
+    s+=lab(k,k.col||'#222',1);
+    if(k.c&&k.c.length)k.c.forEach(c=>ast(k,c));
+    else if(k.end!=null){const ex=k.x+(o.endX||30),ec=hl?BM_HL:'#222';
+      if(Array.isArray(k.end)){if(k.endV)s+=svgT(ex,k.y+5,k.endV,{s:14,c:ec,b:hl?1:0});s+=svgFr(ex+(k.endV?k.endV.length*7.6+16:14),k.y+1,k.end[0],k.end[1],{s:14,c:ec,b:hl?1:0})}
+      else s+=svgT(ex,k.y+5,k.end,{s:14,c:ec,b:hl?1:0})}};
+  s+=`<circle cx="${o.wurzel.x}" cy="${o.wurzel.y.toFixed(1)}" r="5" fill="#222"/>`;
+  o.wurzel.c.forEach(c=>ast(o.wurzel,c));return s}
+const bmK=(t,p,c,extra)=>Object.assign({t,p,c,col:t==='r'?BM_R:t==='g'?BM_G:t==='G'?'#1e8449':t==='N'?'#7b241c':'#222'},extra||{});
+
+/* Simulation: Nora zieht zwei Gummibärli (4 rote, 6 gelbe), mit oder ohne Zurücklegen. Zähler an jedem Pfad, h neben P. */
+function bmSim(box,ohne){
+  box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const d1=animCtl(box);d1.classList.add('anim-haupt');
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');inf.append(pf);box.appendChild(inf);
+  const ruhig=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const P1=0.4,P2=f=>ohne?(f?3/9:4/9):0.4;const pfade=[[1,1],[1,0],[0,1],[0,0]];
+  const P=pfade.map(([a,b])=>(a?P1:1-P1)*(b?P2(a):1-P2(a)));
+  const PT=ohne?[['12','90'],['24','90'],['24','90'],['30','90']]:['0,16','0,24','0,24','0,36'];
+  let n=0,cnt=[0,0,0,0],last=-1,busy=false,dot=null;
+  const zieh=()=>{const a=Math.random()<P1?1:0,b=Math.random()<P2(a)?1:0;return pfade.findIndex(q=>q[0]===a&&q[1]===b)};
+  const eins=()=>{const i=zieh();cnt[i]++;n++;last=i;return i};
+  const B=[];const kn=(t,k,pri)=>{const b=animBtn(d1,t,()=>los(k));if(pri)b.classList.add('pri');B.push([b,k])};
+  kn('1-mal spielen',1,true);kn('10-mal',10);kn('100-mal',100);kn('1 000-mal',1000);
+  const kr=animBtn(d1,'Neu starten',()=>{if(busy)return;n=0;cnt=[0,0,0,0];last=-1;mal()});
+  const sperre=v=>{busy=v;B.forEach(([b,k])=>{b.disabled=v||n+k>20000});kr.disabled=v};
+  const N=['(r, r)','(r, g)','(g, r)','(g, g)'],W=['zuerst rot, dann rot','zuerst rot, dann gelb','zuerst gelb, dann rot','zuerst gelb, dann gelb'];
+  function baum(){const h=i=>last===i&&!busy;const fr=(z,nn)=>ohne?[String(z),String(nn)]:abZ(z/nn,1);
+    return {wurzel:{c:[bmK('r',fr(4,10),[bmK('r',ohne?['3','9']:'0,4',null,{hl:h(0)}),bmK('g',ohne?['6','9']:'0,6',null,{hl:h(1)})],{hl:h(0)||h(1)}),
+      bmK('g',fr(6,10),[bmK('r',ohne?['4','9']:'0,4',null,{hl:h(2)}),bmK('g',ohne?['5','9']:'0,6',null,{hl:h(3)})],{hl:h(2)||h(3)})]}}}
+  function mal(q){const o={T:76,B:300,x0:26,dx:118,kopf:['1. Gummibärli','2. Gummibärli']},t=baum();let s=bmBaum(Object.assign(o,t));
+    const L=t.wurzel.c.flatMap(k=>k.c);const cx=[300,388,456,520];
+    s+=svgT(cx[0],52,'Pfad',{s:13,a:'middle',c:'#555'})+svgT(cx[1],52,'P',{s:13,a:'middle',c:'#555',b:1})+svgT(cx[2],52,'Anzahl',{s:13,a:'middle',c:'#555'})+svgT(cx[3],52,'h',{s:13,a:'middle',c:'#555',b:1});
+    s+=svgL(282,60,552,60,'#d5d8dc',1.2);
+    L.forEach((k,i)=>{const yy=k.y+5,hl=last===i&&!busy,c=hl?BM_HL:'#222';
+      s+=svgT(cx[0],yy,N[i],{s:14,a:'middle',c,b:hl?1:0});
+      s+=Array.isArray(PT[i])?svgFr(cx[1],k.y+1,PT[i][0],PT[i][1],{s:14,c}):svgT(cx[1],yy,PT[i],{s:14,a:'middle',c});
+      s+=svgT(cx[2],yy,abZ(cnt[i],0),{s:14,a:'middle',c,b:hl?1:0})+svgT(cx[3],yy,n?abZ(cnt[i]/n,3):'–',{s:14,a:'middle',c,b:hl?1:0})});
+    s+=svgT(20,22,'n = '+abZ(n,0)+(n===1?' Spiel':' Spiele'),{s:17,b:1});
+    if(dot)s+=`<circle cx="${dot[0].toFixed(1)}" cy="${dot[1].toFixed(1)}" r="8" fill="${dot[2]}" stroke="#222" stroke-width="1.5"/>`;
+    gd.innerHTML=`<svg viewBox="0 0 560 318" width="560" height="318" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Baumdiagramm mit vier Pfaden (r, r), (r, g), (g, r), (g, g). Neben jedem Pfad stehen seine Wahrscheinlichkeit P, die Anzahl in der Simulation und die relative Häufigkeit h.">${s}</svg>`;
+    pf.textContent=!n?'Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?':busy&&q?'Nora zieht …':last>=0&&n<=10?`Zuletzt ${W[last]}: Pfad ${N[last]}. Beide rot: ${cnt[0]} von ${n}.`:`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}. Die Multiplikationsregel sagt ${ohne?'12/90 ≈ 0,133':'0,16'}.`}
+  function los(k){if(busy)return;sperre(true);
+    if(k===1&&!ruhig()){const i=eins();const t=baum();const L=t.wurzel.c.flatMap(q=>q.c);bmBaum(Object.assign({T:76,B:300,x0:26,dx:118},t));
+      const a=t.wurzel,b=a.c[i<2?0:1],c=L[i],pts=[[a.x,a.y],[b.x,b.y],[c.x,c.y]],cols=[i<2?BM_R:BM_G,i%2===0?BM_R:BM_G];const t0=performance.now();
+      const st=now=>{const q=Math.min(1,(now-t0)/1100);const seg=q<0.5?0:1,u=q<0.5?q*2:(q-0.5)*2;const p0=pts[seg],p1=pts[seg+1];dot=[p0[0]+(p1[0]-p0[0])*u,p0[1]+(p1[1]-p0[1])*u,cols[seg]];
+        if(q<1){mal(true);requestAnimationFrame(st)}else{dot=null;sperre(false);mal()}};requestAnimationFrame(st);return}
+    if(ruhig()){for(let j=0;j<k;j++)eins();sperre(false);mal();return}
+    let rest=k;const pro=Math.max(1,Math.ceil(k/30));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
+  mal()}
+ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
+ANIM['baum-ohne']={unter:'Wie oben, aber ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.',init(box){bmSim(box,true)}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6057,6 +6152,32 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ schuessel:{h:200,alt:'Eine Glasschüssel mit 10 Gummibärli: 4 rote und 6 gelbe.',
+  unter:'Am Stand liegen 10 Gummibärli in der Schüssel: 4 rote und 6 gelbe. Nora zieht blind.',
+  svg(){const R='#d63a2f',Y='#f4c20d',cx=170;let o='';
+   o+=`<path d="M35 78 C40 150 100 190 ${cx} 190 C240 190 300 150 305 78 A135 20 0 0 0 35 78 Z" fill="#eaf2f8" stroke="#5499c7" stroke-width="2.5"/>`;
+   const reihe=(y,xs,cs)=>xs.forEach((x,i)=>{o+=bmBaer(x,y,15,cs[i]===1?R:Y)});
+   reihe(112,[92,136,180,224,262],[1,0,0,1,0]);reihe(150,[110,154,198,240],[0,1,0,0]);o+=bmBaer(170,176,13,R);
+   o+=`<path d="M305 78 A135 20 0 0 1 35 78" fill="none" stroke="#5499c7" stroke-width="2.5"/>`;
+   o+=`<path d="M52 100 C58 140 90 168 128 180" fill="none" stroke="#fff" stroke-width="4" opacity="0.7" stroke-linecap="round"/>`;
+   o+=svgT(360,46,'10 Gummibärli',{s:16,b:1});
+   o+=bmBaer(378,96,14,R)+svgT(404,104,'4 rote',{s:16});
+   o+=bmBaer(378,150,14,Y)+svgT(404,158,'6 gelbe',{s:16});return o}},
+ 'baum-genau1':{h:300,alt:'Baumdiagramm für zwei Gummibärli mit Zurücklegen. Erste Stufe: rot 0,4, gelb 0,6; zweite Stufe wieder rot 0,4, gelb 0,6. Die Pfade rot-gelb und gelb-rot sind blau markiert, beide mit 0,4 mal 0,6 gleich 0,24.',
+  unter:'Zu „genau ein rotes“ gehören die blau markierten Pfade (r, g) und (g, r). r steht für rot, g für gelb.',
+  svg(){return bmBaum({T:62,B:292,x0:28,dx:140,kopf:['1. Gummibärli','2. Gummibärli'],endKopf:'P(Pfad)',
+    wurzel:{c:[bmK('r','0,4',[bmK('r','0,4',null,{end:'0,4 · 0,4 = 0,16'}),bmK('g','0,6',null,{hl:true,end:'0,4 · 0,6 = 0,24'})],{hl:true}),
+               bmK('g','0,6',[bmK('r','0,4',null,{hl:true,end:'0,6 · 0,4 = 0,24'}),bmK('g','0,6',null,{end:'0,6 · 0,6 = 0,36'})],{hl:true})]}})}},
+ 'baum-ohne':{h:320,alt:'Baumdiagramm für zwei Gummibärli ohne Zurücklegen. Erste Stufe: rot 4 Zehntel, gelb 6 Zehntel. Nach rot: rot 3 Neuntel, gelb 6 Neuntel. Nach gelb: rot 4 Neuntel, gelb 5 Neuntel. Pfadwahrscheinlichkeiten 12, 24, 24 und 30 Neunzigstel. Der Pfad rot-rot ist blau markiert.',
+  unter:'Ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Probe: 12 + 24 + 24 + 30 = 90, alle Pfade zusammen ergeben 1.',
+  svg(){return bmBaum({T:66,B:310,x0:28,dx:150,kopf:['1. Gummibärli','2. Gummibärli'],endKopf:'P(Pfad)',endX:40,
+    wurzel:{c:[bmK('r',['4','10'],[bmK('r',['3','9'],null,{hl:true,end:['12','90']}),bmK('g',['6','9'],null,{end:['24','90']})],{hl:true}),
+               bmK('g',['6','10'],[bmK('r',['4','9'],null,{end:['24','90']}),bmK('g',['5','9'],null,{end:['30','90']})])]}})}},
+ 'baum-fest':{h:270,alt:'Unvollständiges Baumdiagramm für drei Stände: Dosenwerfen, Torwand, Ringwerfen. Gezeichnet sind nur die drei Pfade mit genau zwei Gewinnen: G G N mit 0,5 mal 0,4 mal 0,8 gleich 0,16, G N G mit 0,5 mal 0,6 mal 0,2 gleich 0,06 und N G G mit 0,5 mal 0,4 mal 0,2 gleich 0,04.',
+  unter:'Unvollständiger Baum: nur die Pfade mit genau zwei Gewinnen. G steht für Gewinn, N für kein Gewinn.',
+  svg(){return bmBaum({T:66,B:262,x0:22,dx:112,kopf:['Dosenwerfen','Torwand','Ringwerfen'],endKopf:'P(Pfad)',endX:26,
+    wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8 = 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2 = 0,06'})])]),
+               bmK('N','0,5',[bmK('G','0,4',[bmK('G','0,2',null,{end:'0,5 · 0,4 · 0,2 = 0,04'})])])]}})}},
  baustein:{h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
   unter:'Ein Klemmbaustein mit 2 × 4 Noppen kann auf vier Arten landen. Diese Lagen sind sicher nicht gleich wahrscheinlich.',
   svg(){const S=22,C=0.8660,r=0.3,hN=0.21;let s='';
@@ -6609,7 +6730,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -6718,7 +6839,7 @@ function renderPfad(){{const pf0=st.pfade.find(p=>p.id===st.curPf)||(st.virt?.pk
     if(ts.length&&rec.done[i]&&!st.praes)main+='<div class="fb ok"><b>Alle Aufgaben gelöst.</b>Weiter zum nächsten Schritt.</div>'}
   if(st.praes)return praesHTML(pf,i,n,main);
   main+=`<div class="row" style="margin-top:16px"><button data-act="pfGo" data-v="${i-1}" ${i?'':'disabled'}>Zurück</button><span class="sp"></span>${i<n-1?`<button class="${rec.done[i]?'pri':''}" data-act="pfGo" data-v="${i+1}">Weiter</button>`:dn===n?'<span class="chip a">Lernpfad abgeschlossen</span>':''}</div>`;
-  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closePf">${zurTxt()}</button><h2 style="margin:0">${pfNrB(pf)}${esc(pf.titel)}</h2>${st.sdoc?.test&&S.canTeach&&praesIdx(pf).length?`<button class="sm" style="order:1" data-act="praesAb" data-v="${esc(pf.id)}" title="Präsentation ab diesem Schritt">▶ Präsentieren</button>`:''}<span class="sp"></span>${skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>
+  return`<div class="row" style="margin-bottom:16px"><button class="wzu" data-act="closePf">${zurTxt()}</button><h2 style="margin:0">${pfNrB(pf)}${esc(pf.titel)}</h2>${st.sdoc?.test&&S.canTeach&&praesIdx(pf).length?`<button class="sm" style="order:1" data-act="praesAb" data-v="${esc(pf.id)}" title="Präsentation ab diesem Schritt">▶ Präsentieren</button>`:''}<span class="sp"></span>${pf.info?'':skBtn(pf,"sm")}<span class="small mut">${dn} von ${n} Schritten</span></div>
   <div class="two st"><div class="tlist">${pf.schritte.map((x,k)=>`<button class="titem" data-act="pfGo" data-v="${k}" aria-current="${k===i}"><span class="dot ${rec.done[k]?'ok':''}">${k+1}</span><span class="small">${esc(x.titel||STEPTYP[x.typ])}<br><span class="mut">${STEPTYP[x.typ]}</span></span></button>`).join('')}</div><div class="card">${main}</div></div>`;
 }
 function praesIdx(pf){const l=pf.schritte.map((_,k)=>k).filter(k=>pf.schritte[k].praes!==false);return l.length?l:pf.schritte.map((_,k)=>k)}
@@ -7864,6 +7985,174 @@ document.addEventListener('change', e => {
   skZeig(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK) skZu(); });
+/* Bereich „Start & Infos“ (Johannes, 26.12.2026): Einstieg für Studierende, Vorwort und Beurteilung der Lehrkraft, Kurzanleitung für Lehrkräfte.
+   Wird von tools/build_physik.py am Ende der Seite eingesetzt (wie skript.js) und gilt damit auch für mathe.html.
+   Gespeichert je Kurs unter infos/<Kurs-ID>: {id, klasse, einAus, vorwort:{text,sichtbar}, beurteilung:{text,sichtbar}}.
+   Der Einstieg ist ein eingebauter Lernpfad ohne Nummer (st.virt), damit sich die Aufgabennummern der echten Lernpfade nicht verschieben. */
+var INF_ID = 'lz-einstieg';
+var INF_MA = window.LZFACH === 'Mathematik';
+var INF_TIPP = INF_MA
+  ? [['2,5', '2,5'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['3² (drei hoch zwei)', '3^2'], ['√16 (Wurzel aus 16)', 'sqrt(16)']]
+  : [['2,5', '2,5'], ['5 Meter pro Sekunde', '5 m/s'], ['ein Viertel', '1/4 oder 0,25'], ['3 · 4', '3*4'], ['10⁴ (zehn hoch vier)', '10^4']];
+
+/* Übungen des Einstiegs. Sie stehen bewusst nicht in der Aufgabenbank und zählen nicht zum Lernstand. */
+var INF_T = [
+  { id: 'lz-e-falsch', typ: 'mc', th: '', ti: 'Mach absichtlich einen Fehler', text: 'Wie viele Minuten hat eine Stunde? Wähle zuerst absichtlich eine falsche Antwort und klick auf „Prüfen“. Lies die Rückmeldung und wähle dann die richtige Antwort.',
+    opts: ['60', '100', '24'], fb: ['', 'Genau so sieht eine Rückmeldung aus. 100 wäre schön einfach, stimmt aber nicht. Jetzt wähle die richtige Antwort und prüfe noch einmal.', 'Genau so sieht eine Rückmeldung aus. 24 ist die Zahl der Stunden an einem Tag. Jetzt wähle die richtige Antwort und prüfe noch einmal.'],
+    hint: 'Das ist ein Hinweis. Er hilft dir weiter, ohne die Lösung zu verraten.', lsg: 'Eine Stunde hat 60 Minuten.' },
+  INF_MA
+    ? { id: 'lz-e-form', typ: 'tabelle', th: '', ti: 'Bruch, Hochzahl und Wurzel eintippen', text: 'Ausrechnen musst du nichts. Wie es geht, steht unter „Wie tippe ich das ein?“.',
+        tab: [['ein Viertel', '?0,25'], ['3² (drei hoch zwei)', '?9'], ['√16 (Wurzel aus 16)', '?4']], fb: ['Tipp 1/4 oder 0,25.', 'Tipp 3^2. Das Zeichen ^ heißt „hoch“.', 'Tipp sqrt(16) oder gleich das Ergebnis.'],
+        hint: 'Bruch: 1/4, Hochzahl: 3^2, Wurzel: sqrt(16)', lsg: '1/4 = 0,25 und 3^2 = 9 und sqrt(16) = 4. Lumo nimmt die Rechnung und das Ergebnis.' }
+    : { id: 'lz-e-form', th: '', ti: 'Ein Ergebnis mit Einheit eintippen', text: 'Ein Fahrrad fährt {s} m in 4 s. Wie schnell ist es? Tipp Zahl und Einheit ein. Hilfe findest du unter „Wie tippe ich das ein?“.', vars: { s: { w: [20, 24, 40] } }, f: 's/4', u: 'm/s', std: 'm/s',
+        hint: 'Teile den Weg durch die Zeit. Die Einheit tippst du als m/s dazu.', lsg: '{s} m : 4 s = {=ERG} m/s' }
+];
+
+function infPfad(kl) {
+  const T = (titel, text) => ({ typ: 'text', titel, text }), A = (titel, ids) => ({ typ: 'aufgaben', titel, aufgaben: ids });
+  return { id: INF_ID, info: true, klasse: kl, titel: 'So arbeitest du mit Lumo', schritte: [
+    T('So funktioniert ein Lernpfad', `**Ein Lernpfad führt dich Schritt für Schritt durch ein Thema.** Hier probierst du das aus. Du kannst nichts kaputt machen.
+
+| Das siehst du | Das passiert |
+| Schrittliste | Ein Klick bringt dich zu diesem Schritt. |
+| „Verstanden“ | Der Schritt ist erledigt und wird grün. |
+| „Weiter“ | Du kommst zum nächsten Schritt. |
+
+**Jetzt du:** Klick unten zuerst auf „Verstanden“ und dann auf „Weiter“.`),
+    A('Antworten und prüfen', ['lz-e-falsch', 'lz-e-form']),
+    T('Hilfe holen und abgeben', `**Fehler gehören dazu.** Wenn du nicht weiterkommst:
+
+| Knopf | Das bekommst du |
+| „Hinweis“ | einen Anstoß für den Anfang |
+| „Lösung ansehen“ | den ganzen Lösungsweg (nach deinem ersten Versuch) |
+
+In **Lernpfaden** lernst du ein Thema kennen. In **Aufgabenpaketen** übst du und gibst am Schluss ab.
+
+> **Nach „Paket abgeben“ kannst du nichts mehr ändern.** Für eine Pause schließt du einfach die Seite.`)] };
+}
+
+/* Die beiden Texte der Lehrkraft. Der Vorschlag ist nur ein Gerüst: Stellen mit […] muss die Lehrkraft ausfüllen, vorher lässt er sich nicht freigeben. */
+var INF_SEITEN = {
+  vorwort: { t: 'Vorwort', knopf: 'Lesen', info: 'Ein paar persönliche Worte zum Kursstart', vorschlag: k => `**Willkommen im Kurs ${k}!**
+
+In Lumo findest du Lernpfade zum Verstehen und Aufgabenpakete zum Üben.
+
+[… Was ist dir in diesem Kurs wichtig? Ein bis zwei Sätze.]
+
+Du kommst mit der Technik nicht zurecht? Melde dich bei mir: [… wie und wann du erreichbar bist]
+
+[… dein Name]` },
+  beurteilung: { t: 'Beurteilung', knopf: 'Ansehen', info: 'Was zählt wie viel zur Note?', vorschlag: () => `| Was zählt? | Wie viel? |
+| ${INF_MA ? 'Schularbeiten' : 'Tests'} | [… Anzahl und Gewichtung] |
+| Mitarbeit | [… was dazugehört und Gewichtung] |
+| Übungen in Lumo | [… ob und wie sie zählen] |
+
+**Termine:** [… Termine]` }
+};
+/* Druckfassungen (Johannes, 25./26.12.). Am Abendgymnasium arbeitet jede:r anders (Heft, ausgedruckt, nur online; Johannes 26.12., 08:21):
+   Studierende wählen immer selbst, die Lehrkraft kann höchstens etwas empfehlen.
+   infDruck() liefert die Wahl ('' = keine Empfehlung) auch für die Voreinstellung im Druckdialog (tools/skript.js). */
+var INF_DRUCK = {
+  online: ['Nur online', 'alles am Bildschirm', 'Nebenrechnungen mit ✎ auf der Schreibfläche'],
+  heft: ['Eigenes Heft', 'nichts drucken', 'Aufgabennummer und Rechnung ins Heft schreiben'],
+  skriptum: ['Skriptum', 'Erklärungen, Merksätze und Aufgaben', 'zum Mitlesen und Nachlesen'],
+  mitschrift: ['Mitschrift', 'Merksätze und Angaben', 'zum Ausfüllen im Unterricht'],
+  blatt: ['Aufgabenblatt', 'nur Aufgaben', 'zum Üben auf Papier']
+};
+var infDruck = () => INF_DRUCK[st.infos?.druck] ? st.infos.druck : '';
+function infDruckHTML() {
+  const w = infDruck();
+  return `<p><b>Such dir aus, was zu dir passt.</b> Du kannst jederzeit wechseln.${w ? ` Deine Lehrkraft empfiehlt: ${INF_DRUCK[w][0]}.` : ''}</p><div class="scroll" tabindex="0" role="region" aria-label="Arbeitsweisen"><table class="ptab"><tbody><tr><th>So arbeitest du</th><th>Was ist das?</th></tr>${Object.entries(INF_DRUCK).map(([k, [t, i, z]]) => `<tr${k === w ? ' class="infw"' : ''}><th>${t}${k === w ? ' ✓' : ''}</th><td>${i}, ${z}</td></tr>`).join('')}</tbody></table></div><p class="small">Skriptum, Mitschrift und Aufgabenblatt findest du bei jedem Lernpfad unter „Skriptum drucken“.</p>`;
+}
+var infOffen = t => /\[…[^\]]*\]/.test(t || '');
+
+async function infLaden() {
+  const k = klasseById(window.LUMO_KURS);
+  if (!k) { st.infos = null; return; }
+  let d = null; try { d = await dget('infos/' + k.id); } catch (e) {}
+  /* Kurs mit „Inhalte übernehmen aus …“: Texte kommen als Entwurf mit, damit niemand versehentlich alte Kriterien veröffentlicht */
+  if (!d && S.canTeach && k.kopieVon) {
+    let a = null; try { a = await dget('infos/' + k.kopieVon); } catch (e) {}
+    if (a) { d = { einAus: !!a.einAus, druck: a.druck || '' }; for (const s in INF_SEITEN) if (a[s]?.text) d[s] = { text: a[s].text, sichtbar: false }; await infSichern(d, k.id).catch(() => {}); }
+  }
+  st.infos = d || {};
+}
+function infSichern(d, id) { d.id = d.klasse = id || window.LUMO_KURS; return dset('infos/' + d.id, d); }
+
+/* ---------- Studierende: kompakter Kasten ganz oben im Kurs ---------- */
+function infStudent() {
+  const I = st.infos || {}, pf = infPfad(st.stud.klasse), r = st.sdoc.pfade?.[INF_ID], n = pf.schritte.length, d = pf.schritte.filter((_, i) => r?.done?.[i]).length, fertig = d === n;
+  const S_ = Object.keys(INF_SEITEN).filter(s => I[s]?.text && I[s].sichtbar), auf = S_.includes(st.infAuf) ? st.infAuf : null;
+  const dr = st.infAuf === 'druck';
+  const start = I.einAus ? '' : `<button class="${fertig ? '' : 'pri'}" data-act="infStart">${fertig ? 'So arbeitest du mit Lumo' : d ? 'Weiter mit dem Einstieg' : 'Einstieg starten'}</button>`;
+  return `<section class="card inf${fertig || I.einAus ? '' : ' infneu'}" aria-label="Start & Infos"><div class="inft">${fertig || I.einAus ? '<h3>Start & Infos</h3>' : `<h3>${d ? 'Dein Einstieg in Lumo' : 'Neu in Lumo? Fang hier an.'}</h3><p class="small">${d ? `${d} von ${n} Schritten` : `Probier in ${n} kurzen Schritten aus, wie Lumo funktioniert.`}</p>`}</div>
+  <div class="infb">${start}${S_.map(s => `<button data-act="infAuf" data-v="${s}" aria-expanded="${auf === s}">${INF_SEITEN[s].t}</button>`).join('')}<button data-act="infAuf" data-v="druck" aria-expanded="${dr}">Papier oder online?</button></div>
+  ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
+}
+/* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
+function infTipp(locked) {
+  if (locked || st.role !== 'schueler' || st.praes) return '';
+  return `<details class="inftipp"><summary>Wie tippe ich das ein?</summary><table class="ptab"><tbody><tr><th>Du meinst</th><th>Du tippst</th></tr>${INF_TIPP.map(z => `<tr><td>${esc(z[0])}</td><td><b>${esc(z[1])}</b></td></tr>`).join('')}</tbody></table></details>`;
+}
+
+/* ---------- Lehrkraft: Reiter „Start & Infos“ ---------- */
+function infLehrer() {
+  const k = klasseById(window.LUMO_KURS);
+  if (!k) return `<div class="empty">Legen Sie zuerst in Lumo einen ${LZFACH}-Kurs an. <a href="./#neu=${esc(LZFACH)}">Kurs anlegen →</a></div>`;
+  const I = st.infos || {}, E = st.infEd;
+  const chip = (t, c) => `<span class="chip ${c || ''}">${t}</span>`;
+  const seite = s => {
+    const q = INF_SEITEN[s], x = I[s], da = !!x?.text;
+    if (E?.s === s) return `<li class="infed"><div><h3>${q.t}</h3>
+      <label>Text<textarea id="infTx" rows="11" data-inf>${esc(E.text)}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, Zeilen mit | am Anfang werden eine Tabelle.</span></label>
+      <p class="small" id="infWarn" ${infOffen(E.text) ? '' : 'hidden'}><b>Noch auszufüllen:</b> Ersetze oder lösche alle Stellen mit […]. Erst dann kannst du den Text für Studierende einblenden.</p>
+      <div class="infvor"><p class="small mut">So sehen es Studierende:</p><div class="rtx" id="infVor">${rich(E.text)}</div></div>
+      <div class="row"><button class="pri" data-act="infSave" data-v="1">Speichern und einblenden</button><button data-act="infSave" data-v="0">Als Entwurf speichern</button><button class="link" data-act="infZu">Abbrechen</button></div></div></li>`;
+    return `<li${da && !x.sichtbar ? ' class="aus"' : ''}><span><b>${q.t}</b> ${da ? x.sichtbar ? '' : chip('Entwurf', 'aus') : chip('noch leer', 'aus')}<br><span class="small mut">${da ? x.sichtbar ? q.info : 'Studierende sehen diesen Text noch nicht.' : q.info}</span></span><span class="lzbtns">${da ? `<button class="sm" data-act="infEd" data-v="${s}" aria-label="${q.t} bearbeiten">Bearbeiten</button>${x.sichtbar || !infOffen(x.text) ? `<button class="sm" data-act="infSicht" data-v="${s}" aria-label="${q.t} ${x.sichtbar ? 'ausblenden' : 'einblenden'}">${x.sichtbar ? 'Ausblenden' : 'Einblenden'}</button>` : ''}` : `<button class="sm" data-act="infEd" data-v="${s}" aria-label="${q.t} schreiben">Schreiben</button><button class="sm" data-act="infEd" data-v="${s}|v" aria-label="${q.t}: mit Vorlage beginnen">Mit Vorlage beginnen</button>`}</span></li>`;
+  };
+  const schritt = (t, tx, kn) => `<li><div><b>${t}</b><br><span class="small">${tx}</span></div>${kn}</li>`;
+  const tab = (v, t) => `<button class="sm" data-act="ltab" data-v="${v}">${t}</button>`;
+  const frage = (f, a) => `<details><summary>${f}</summary><p class="small">${a}</p></details>`;
+  const SA = INF_MA ? 'Schularbeit' : 'Test';
+  return `<div class="infg"><div class="card"><h2 class="lzh">Für Studierende</h2><p class="small mut infp">Steht im Kurs ganz oben, vor den Lernpfaden.</p><ul class="lzlist">
+   <li${I.einAus ? ' class="aus"' : ''}><span><b>So arbeitest du mit Lumo</b> ${I.einAus ? chip('ausgeblendet', 'aus') : ''}<br><span class="small mut">Lernpfad zum Ausprobieren · ${infPfad().schritte.length} kurze Schritte</span></span><span class="lzbtns"><button class="sm" data-act="praesPf" data-v="${INF_ID}" aria-label="Einstieg am Beamer präsentieren">▶ Präsentieren</button><button class="sm" data-act="testPf" data-v="${INF_ID}" aria-label="Einstieg testen">Testen</button><button class="sm" data-act="infEin" aria-label="Einstieg ${I.einAus ? 'einblenden' : 'ausblenden'}">${I.einAus ? 'Einblenden' : 'Ausblenden'}</button></span></li>
+   ${seite('vorwort')}${seite('beurteilung')}
+   <li><span><b><label for="infDr">Papier oder online: deine Empfehlung</label></b><br><span class="small mut">Freiwillig. Studierende wählen immer selbst.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Empfehlung</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
+  <div class="card"><h2 class="lzh">Kurzanleitung für Lehrkräfte</h2><p class="small mut infp">Diesen Teil sehen Studierende nicht.</p><ol class="infs">
+   ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
+   ${schritt('Lernpfad in den Kurs holen', 'In der Übersicht unter „Verfügbare Lernpfade“.', tab('start', 'Zur Übersicht'))}
+   ${schritt('Im Unterricht präsentieren', '„▶ Präsentieren“ zeigt den Lernpfad als Folien am Beamer.', tab('pfade', 'Zu den Lernpfaden'))}
+   ${schritt('Üben lassen', 'Ein Aufgabenpaket hinzufügen, auf Wunsch mit Abgabefrist.', tab('pakete', 'Zu den Paketen'))}
+   ${schritt('Ergebnisse ansehen', 'Wer hat was gelöst, und wo hakt es?', tab('auswertung', 'Zu den Ergebnissen'))}</ol>
+   <h3 class="infh">Häufige Fragen</h3>
+   ${frage('Was sehen Studierende genau?', 'Klick auf „Testen“ oder oben im Kopf auf „Studierendenansicht“. Mit „Zurück“ kommst du wieder zu deiner Ansicht.')}
+   ${frage('Wie verberge ich etwas, das noch nicht dran ist?', 'Im Menü ⋯ neben dem Lernpfad oder Aufgabenpaket auf „Ausblenden“.')}
+   ${frage('Kann ich in der Präsentation mitschreiben?', 'Ja. Das Zeichen ✎ bei Fragen und Aufgaben öffnet eine Schreibfläche für Stift, Maus oder Finger.')}
+   ${frage('Geht es auch auf Papier?', 'Ja. „Skriptum drucken“ im Menü ⋯ bietet drei Fassungen: Skriptum, Mitschrift und Aufgabenblatt.')}
+   ${frage(`Wie erstelle ich ${INF_MA ? 'eine Schularbeit' : 'einen Test'}?`, `Im Reiter „${SA}${INF_MA ? 'en' : 's'}“. Lumo stellt Aufgaben zusammen und erstellt auch das Lösungsblatt.`)}
+  </div></div>`;
+}
+
+Object.assign(H, {
+  infStart: () => { st.virt = infPfad(st.stud.klasse); H.openPf(INF_ID); const r = pfRec(INF_ID), o = st.virt.schritte.findIndex((_, i) => !r.done[i]); st.curS = o < 0 ? 0 : o; render(); window.scrollTo(0, 0); },
+  infAuf: v => { st.infAuf = st.infAuf === v ? null : v; render(); },
+  infEd: v => { const [s, vor] = v.split('|'); st.infEd = { s, text: vor ? INF_SEITEN[s].vorschlag(klasseById(window.LUMO_KURS).name) : st.infos?.[s]?.text || '' }; render(); $('#infTx')?.focus(); },
+  infZu: () => { st.infEd = null; render(); },
+  infSave: async v => {
+    const E = st.infEd; if (!E) return; E.text = $('#infTx').value.trim(); const sicht = v === '1' && !!E.text;
+    if (sicht && infOffen(E.text)) { toast('Es gibt noch Stellen mit […]. Fülle sie zuerst aus.'); render(); $('#infTx')?.focus(); return; }
+    const d = { ...(st.infos || {}) }; if (E.text) d[E.s] = { text: E.text, sichtbar: sicht }; else delete d[E.s];
+    try { await infSichern(d); st.infos = d; st.infEd = null; toast(!E.text ? 'Gespeichert. Der Text ist leer.' : sicht ? 'Gespeichert. Studierende sehen den Text jetzt.' : 'Als Entwurf gespeichert.'); } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); }
+    render();
+  },
+  infSicht: async s => { const x = st.infos?.[s]; if (!x) return; const d = { ...st.infos, [s]: { ...x, sichtbar: !x.sichtbar } }; try { await infSichern(d); st.infos = d; } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); } render(); },
+  infEin: async () => { const d = { ...(st.infos || {}), einAus: !st.infos?.einAus }; try { await infSichern(d); st.infos = d; } catch (e) { toast('Speichern fehlgeschlagen: ' + (e?.message || e)); } render(); }
+});
+/* Präsentieren und Testen des Einstiegs: Er steht nicht in st.pfade, darum kurz dazulegen und danach als virtueller Lernpfad weiterführen */
+['praesPf', 'testPf'].forEach(n => { const alt = H[n]; H[n] = async v => { if (v !== INF_ID) return alt(v); const pf = infPfad(defKl()); st.pfade.push(pf); try { await alt(v); } finally { st.pfade = st.pfade.filter(x => x.id !== INF_ID); st.virt = pf; } render(); }; });
+document.addEventListener('input', e => { if (e.target.id !== 'infTx' || !st.infEd) return; st.infEd.text = e.target.value; $('#infVor').innerHTML = rich(e.target.value); $('#infWarn').hidden = !infOffen(e.target.value); });
+document.addEventListener('change', async e => { if (e.target.id !== 'infDr') return; const d = { ...(st.infos || {}), druck: e.target.value };
+  try { await infSichern(d); st.infos = d; toast(d.druck ? `Empfehlung gespeichert: ${INF_DRUCK[d.druck][0]}.` : 'Keine Empfehlung. Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
 /* Barrierefreiheit (WCAG 2.1 AA) für physik.html und mathe.html.
    Wird von tools/build_physik.py am Ende der Seite eingesetzt und gilt damit für alle Werkzeug-Seiten.
    Die App zeichnet ihre Ansichten mit innerHTML neu. Diese Schicht ergänzt danach, was Tastatur und Screenreader brauchen:
