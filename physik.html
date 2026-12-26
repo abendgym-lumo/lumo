@@ -189,7 +189,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
 .paper .isek-ctl,.paper .isek-out{display:none}
-.tbbaum{position:relative;max-width:440px;margin:8px 0 4px}.tbbaum svg{display:block;width:100%;height:auto}.tbbaum .tbz{position:absolute;transform:translate(-50%,-50%);line-height:1}.tbbaum .tbz input{width:3.9em;padding:4px 2px;font-size:15px;background:#fff}.tbbaum .tbz .leer{display:block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff}.tbbaum .tbz .lkok,.tbbaum .tbz b,.tbbaum .tbfix{background:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap}.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
+.tbbaum{position:relative;max-width:440px;margin:8px 0 4px}.tbbaum svg{display:block;width:100%;height:auto}.tbbaum .tbz{position:absolute;transform:translate(-50%,-50%);line-height:1}.tbbaum .tbz input{width:3.9em;padding:4px 2px;font-size:15px;background:#fff}.tbbaum .tbz .leer{display:block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff}.tbbaum .tbz .lkok,.tbbaum .tbz b,.tbbaum .tbfix{background:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap}.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}
+@media (max-width:480px){.ptab.ttab th,.ptab.ttab td{padding:4px 5px}.ttab input{width:4.2em;padding:5px 3px}.ttab.tform td{padding:4px 2px}.ttab.tform input{width:3.6em;padding:5px 3px}.ttab input.tbT,.ttab.tform input.tbT{width:7em}}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab.eng th,.ptab.eng td{padding:5px 6px}.ptab.eng th.nw{white-space:nowrap}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
@@ -6994,25 +6995,28 @@ ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schieb
   r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Animation: Länge des Fadens |OF| in zwei Schritten mit Pythagoras */
 ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Fliege F = (4 | 4 | 2). Zwei rechtwinkelige Dreiecke liefern seine Länge: zuerst über den Boden, dann hinauf.',init(box){
-  box.classList.add('par');let st=1,az=28,el=18;
+  box.classList.add('par');let st=0,az=28,el=18;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
-  const TX={1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
+  const TX={0:['Wie lang ist der Faden?','Lotti sitzt in der Ecke O, die Fliege in F = (4 | 4 | 2). Der direkte Faden ist blass eingezeichnet. Seine Länge findet man über zwei rechtwinkelige Dreiecke.'],
+    1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
     2:['2 Hinauf','Von G geht es 2 m senkrecht hinauf zur Fliege. Das Dreieck O, G, F hat bei G einen rechten Winkel: |OF| = √(32 + 2²) = √36.'],
     3:['3 Der Faden','Zusammen: |OF| = √(4² + 4² + 2²) = √36 = 6. Lottis Faden ist 6 m lang.']};
   function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
     const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
     return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
   function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[4,4,0],F=[4,4,2],X=[4,0,0];
-    s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
     const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
+    if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
+    if(st>=1){s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
     t(O,X,'4','#c0392b',-8,16);t(X,G,'4','#1e8449',10,16);
-    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8);
+    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8)}
     if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'2','#2e86c1',12,0)}
     if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'6 m',{s:16,c:'#922b21'})}
-    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'})+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
+    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+(st>=1?r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'}):'')+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][1])}">${s}</svg>`;pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
-  const c=animCtl(box);[['1 Über den Boden',1],['2 Hinauf',2],['3 Der Faden',3]].forEach(([n,k])=>animBtn(c,n,()=>{st=k;mal()}));
+  const LB=['▶ Über den Boden','▶ Hinauf','▶ Der Faden','↺ Neu'];
+  const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=3?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Animation: Parallelepiped (Spat) ABCDEFGH aus a, b, c */
 const R3_SP={A:[3,0,0],a:[0,5,0],b:[-3,1,0],c:[-1,1,3]};
@@ -8262,12 +8266,12 @@ function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.u
 const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
-  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
-  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
@@ -9156,7 +9160,7 @@ const SK_KURZ = {
   ],
   'v-m5-vektoren3d': [
     '¶**Probier es aus:** Schick die Fliege',
-    ' Klick in der Animation der Reihe nach auf die drei Knöpfe.'
+    ' Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.'
   ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
@@ -9285,7 +9289,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
-  betrag3d: { k: '3 Der Faden', t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): am Boden √(4² + 4²) = √32, dann hinauf √(32 + 2²) = √36 = 6 m.' },
+  betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */

@@ -16,7 +16,7 @@ const SK_KURZ = {
   ],
   'v-m5-vektoren3d': [
     '¶**Probier es aus:** Schick die Fliege',
-    ' Klick in der Animation der Reihe nach auf die drei Knöpfe.'
+    ' Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.'
   ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
@@ -145,7 +145,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
-  betrag3d: { k: '3 Der Faden', t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): am Boden √(4² + 4²) = √32, dann hinauf √(32 + 2²) = √36 = 6 m.' },
+  betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */

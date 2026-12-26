@@ -923,14 +923,15 @@ Wie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minu
 
 ~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]
 
-| Koordinate | Wert | Bedeutung |
-| 1. | −1 | 1 m nach hinten |
-| 2. | −2 | 2 m nach links |
-| 3. | 1 | 1 m hinauf |
+| Koordinate | Bedeutung |
+| 1. Koordinate −1 | 1 m nach hinten |
+| 2. Koordinate −2 | 2 m nach links |
+| 3. Koordinate 1 | 1 m hinauf |
 
 Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 
-~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1) = (3 | 2 | 3) = L
+~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1)
+~ = (3 | 2 | 3) = L
 
 > **Vektor zwischen zwei Punkten**
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
@@ -941,12 +942,12 @@ T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen F
 
 [[Klick]]
 
-Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Klick in der Animation der Reihe nach auf die drei Knöpfe.
+Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.
 
 [[Animation betrag3d]]
 
-~ |OG| = √(4² + 4²) = √32
-~ |OF| = √(32 + 2²) = √36 = 6
+~ |[[→OG]]| = √(4² + 4²) = √32
+~ |[[→OF]]| = √(32 + 2²) = √36 = 6
 
 Der Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:
 
@@ -976,9 +977,14 @@ Auch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL
 
 Sie ist um die Hälfte von [[→FL]] weitergekommen:
 
-~ M = F + 0,5 · [[→FL]] = (4 − 0,5 | 4 − 1 | 2 + 0,5) = (3,5 | 3 | 2,5)
+~ M = F + 0,5 · [[→FL]]
+~ = (4 − 0,5 | 4 − 1 | 2 + 0,5)
+~ = (3,5 | 3 | 2,5)
 
-Kürzer rechnet man mit dem Mittelwert der Koordinaten: M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2) = (3,5 | 3 | 2,5).
+Kürzer rechnet man mit dem Mittelwert der Koordinaten:
+
+~ M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2)
+~ = (3,5 | 3 | 2,5)
 
 > **Rechnen mit Vektoren im Raum**
 > Man rechnet Koordinate für Koordinate:
@@ -1003,7 +1009,9 @@ Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum s
 
 Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
 
-~ G = A + [[→a]] + [[→b]] + [[→c]] = (3 + 0 − 3 − 1 | 0 + 5 + 1 + 1 | 0 + 0 + 0 + 3) = (−1 | 7 | 3)
+~ G = A + [[→a]] + [[→b]] + [[→c]]
+~ = (3 − 3 − 1 | 5 + 1 + 1 | 3)
+~ = (−1 | 7 | 3)
 
 > **Spat (Parallelepiped)**
 > Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus.""")
@@ -1031,10 +1039,10 @@ Im Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] 
 > ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0
 > Im Raum stehen auf einen Vektor unendlich viele Richtungen normal.""")
 
-A('Übung 2: Spat, Mittelpunkt, normal', ['m5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
+A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
-| Punkt | P = (p₁ | p₂ | p₃), z. B. F = (4 | 4 | 2) |
+| Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |
 | Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |
 | Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |
 | Rechnen | Koordinate für Koordinate |
@@ -1045,9 +1053,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Pfeilrichtung vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
 
-A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
+A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
 
-_V3_FERTIG = False  # 3D geparkt (Johannes 18:34: zuerst M3); vor dem Freischalten Tests laufen lassen
+_V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
   PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
@@ -1060,6 +1068,7 @@ PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
 PKV_EIGEN = {'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+             'vektoren3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
@@ -1079,8 +1088,8 @@ _PK_LISTE = [
    ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-k1', 'm5-pk-sb-k2', 'm5-pk-sb-k3', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]
 if _V3_FERTIG:
   _PK_LISTE.append(('vektoren3d', 'Vektoren im Raum',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).',
-   ['m5-pk-v3-punkt', 'm5-pk-v3-abstand', 'm5-pk-v3-2aus5', 'm5-pk-v3-zuord', 'm5-pk-v3-luecke', 'm5-pk-v3-karton', 'm5-pk-v3-param', 'm5-pk-v3-t2']))
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, drei klassische Trainingsaufgaben (Längen, Spat, Seile am Mast), dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).',
+   ['m5-pk-v3-punkt', 'm5-pk-v3-abstand', 'm5-pk-v3-k1', 'm5-pk-v3-k2', 'm5-pk-v3-k3', 'm5-pk-v3-2aus5', 'm5-pk-v3-zuord', 'm5-pk-v3-luecke', 'm5-pk-v3-karton', 'm5-pk-v3-param', 'm5-pk-v3-t2']))
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     _pv, _pn = PKV_EIGEN.get(_kurz, (PKV_M5, PKNEU_M5))
     PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': _pv, 'neu': _pn, 'titel': 'Übung: ' + _titel,

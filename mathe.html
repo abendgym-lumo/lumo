@@ -189,7 +189,8 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
 .isek-out{background:#fff6ec;border:1px solid #f1cfae;border-radius:10px;padding:8px 12px;line-height:2;font-size:16px}
 .paper .isek-ctl,.paper .isek-out{display:none}
-.tbbaum{position:relative;max-width:440px;margin:8px 0 4px}.tbbaum svg{display:block;width:100%;height:auto}.tbbaum .tbz{position:absolute;transform:translate(-50%,-50%);line-height:1}.tbbaum .tbz input{width:3.9em;padding:4px 2px;font-size:15px;background:#fff}.tbbaum .tbz .leer{display:block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff}.tbbaum .tbz .lkok,.tbbaum .tbz b,.tbbaum .tbfix{background:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap}.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
+.tbbaum{position:relative;max-width:440px;margin:8px 0 4px}.tbbaum svg{display:block;width:100%;height:auto}.tbbaum .tbz{position:absolute;transform:translate(-50%,-50%);line-height:1}.tbbaum .tbz input{width:3.9em;padding:4px 2px;font-size:15px;background:#fff}.tbbaum .tbz .leer{display:block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff}.tbbaum .tbz .lkok,.tbbaum .tbz b,.tbbaum .tbfix{background:#fff;padding:1px 4px;border-radius:4px;white-space:nowrap}.ttab input.tbT{width:9em;text-align:left}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}
+@media (max-width:480px){.ptab.ttab th,.ptab.ttab td{padding:4px 5px}.ttab input{width:4.2em;padding:5px 3px}.ttab.tform td{padding:4px 2px}.ttab.tform input{width:3.6em;padding:5px 3px}.ttab input.tbT,.ttab.tform input.tbT{width:7em}}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
 .ptab{border-collapse:collapse;margin:4px 0 12px;font-size:.95em}.ptab th,.ptab td{border:1px solid var(--line);padding:5px 12px;text-align:center}.ptab.eng th,.ptab.eng td{padding:5px 6px}.ptab.eng th.nw{white-space:nowrap}.ptab th{background:#f3f5fa;font-weight:600;text-align:left}
@@ -3109,6 +3110,126 @@ const BANK=[
  fe:{1:[['4','Das ist die Varianz s². Die Standardabweichung ist √4 = 2.']],3:[['26','Das ist die Varianz s². Die Standardabweichung ist √26 ≈ 5,10.']]},
  hint:'Abweichungen vom Mittel quadrieren, addieren, durch 5 dividieren, Wurzel ziehen.',
  lsg:'A: x̄ = 75 : 5 = 15, s² = (9 + 1 + 0 + 1 + 9) : 5 = 4, s = 2\nB: x̄ = 75 : 5 = 15, s² = (49 + 16 + 0 + 16 + 49) : 5 = 26, s = √26 ≈ 5,10\nGleiches Mittel, aber in Kurs B streuen die Punkte viel stärker.'},
+/* --- Lernpfad „Vektoren im Raum“ (v-m5-vektoren3d): Lottis Zimmer, Johannes 26.12.2026, 16:02 --- */
+{id:'m5-v3-ecken',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.1, AG 3.2',ti:'Ecken des Zimmers',bild:'zimmer',text:'Lottis Zimmer ist 6 m lang (x-Richtung), 5 m breit (y-Richtung) und 3 m hoch (z-Richtung). Lotti sitzt in O = (0 | 0 | 0), hinten links am Boden. Gib die Koordinaten der beiden Ecken an.',
+ tab:[['Ecke','x','y','z'],['vorne rechts an der Decke','?6','?5','?3'],['vorne links am Boden','?6','?0','?0']],gen:0,
+ fb:['ganz vorne','ganz rechts','an der Decke','ganz vorne','an der linken Wand','am Boden'],
+ fe:{0:[['0','Vorne heißt 6 m von der Rückwand weg, also x = 6.']],2:[['0','An der Decke ist man 3 m hoch: z = 3.']],3:[['0','Vorne heißt 6 m von der Rückwand weg, also x = 6.']],4:[['5','Links ist die Wand, an der Lotti sitzt: y = 0.']]},
+ hint:'x zählt nach vorne (0 bis 6), y nach rechts (0 bis 5), z nach oben (0 bis 3).',
+ lsg:'vorne rechts an der Decke: (6 | 5 | 3)\nvorne links am Boden: (6 | 0 | 0)'},
+{id:'m5-v3-pfeil',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Spitze minus Schaft im Raum',text:'Berechne den Vektor [[→AB]] für A = (1 | −2 | 3) und B = (3 | 1 | 9).',
+ tab:[['','[[→AB]]'],['1. Koordinate','?2'],['2. Koordinate','?3'],['3. Koordinate','?6']],gen:0,
+ fe:{0:[['-2','Spitze minus Schaft: B − A, also 3 − 1 = 2.']],1:[['-1','Achte auf das Vorzeichen: 1 − (−2) = 1 + 2 = 3.'],['-3','Spitze minus Schaft: 1 − (−2) = 3.']],2:[['-6','Spitze minus Schaft: B − A, also 9 − 3 = 6.']]},
+ hint:'[[→AB]] = B − A: Koordinaten der Spitze B minus Koordinaten des Schafts A.',
+ lsg:'[[→AB]] = B − A = [[vek 3 − 1; 1 − (−2); 9 − 3]] = [[vek 2; 3; 6]]'},
+{id:'m5-v3-laenge',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Länge im Raum',text:'Berechne die Länge des Vektors [[→AB]] = [[vek 2; 3; 6]] Schritt für Schritt.',
+ tab:[['','Wert'],['a₁² + a₂² + a₃²','?49'],['|[[→AB]]|','?7']],gen:[0,0.006],fol:{1:'sqrt(c0)'},
+ fb:['4 + 9 + 36','√49'],
+ fe:{0:[['11','Nicht die Koordinaten addieren, sondern ihre Quadrate: 4 + 9 + 36 = 49.']],1:[['49','Noch die Wurzel ziehen: √49 = 7.'],['11','Nicht die Koordinaten addieren: quadrieren, addieren, Wurzel ziehen.']]},
+ hint:'|[[→a]]| = √(a₁² + a₂² + a₃²)',
+ lsg:'2² + 3² + 6² = 4 + 9 + 36 = 49\n|[[→AB]]| = √49 = 7'},
+{id:'m5-v3-spat',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Weg im Spat',bild:'spat',text:'Im Spat ABCDEFGH gilt [[→AB]] = [[→a]], [[→AD]] = [[→b]] und [[→AE]] = [[→c]]. Welcher Ausdruck ist [[→HB]]?',
+ opts:['[[→a]] − [[→b]] − [[→c]]','[[→a]] + [[→b]] − [[→c]]','−[[→a]] + [[→b]] + [[→c]]','[[→a]] − [[→b]] + [[→c]]','[[→a]] + [[→b]] + [[→c]]'],
+ fb:['','Das ist [[→EC]]. Von H nach B geht man die Kante b zurück, nicht vorwärts.','Das ist [[→BH]], der Gegenvektor.','Von H nach B geht es hinunter, also − [[→c]].','Das ist die Raumdiagonale [[→AG]].'],
+ hint:'Geh von H über Kanten nach B: von H nach D, von D nach A, von A nach B. Gegen die Pfeilrichtung zählt eine Kante mit Minus.',
+ lsg:'H nach D: − [[→c]], D nach A: − [[→b]], A nach B: + [[→a]]\n[[→HB]] = [[→a]] − [[→b]] − [[→c]]'},
+{id:'m5-v3-mitte',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.3',ti:'Mittelpunkt im Raum',text:'Berechne den Mittelpunkt M der Strecke AB mit A = (2 | −4 | 5) und B = (6 | 0 | −1).',
+ tab:[['','M'],['x-Koordinate','?4'],['y-Koordinate','?−2'],['z-Koordinate','?2']],gen:0,
+ fe:{0:[['2','Das ist die halbe Differenz. Der Mittelpunkt ist (A + B) : 2, also (2 + 6) : 2 = 4.']],1:[['2','Das ist die halbe Differenz. Mittelpunkt: (−4 + 0) : 2 = −2.']],2:[['-3','Das ist die halbe Differenz. Mittelpunkt: (5 + (−1)) : 2 = 2.'],['3','(5 + (−1)) : 2 = 4 : 2 = 2.']]},
+ hint:'M = (A + B) : 2, Koordinate für Koordinate.',
+ lsg:'M = (A + B) : 2 = ((2 + 6) : 2 | (−4 + 0) : 2 | (5 − 1) : 2) = (4 | −2 | 2)'},
+{id:'m5-v3-normal',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Fehlende Koordinate',text:'Für welche Zahl k steht [[vek 3; k; 2]] normal auf [[vek 2; 4; −5]]?',
+ f:'1',u:'',tol:0.002,
+ hint:'Normal heißt: Skalarprodukt = 0. Stelle die Gleichung auf und löse sie nach k.',
+ lsg:'3 · 2 + k · 4 + 2 · (−5) = 0\n6 + 4k − 10 = 0\n4k = 4, also k = 1',
+ err:[['-4','2 · (−5) = −10, nicht +10: 6 + 4k − 10 = 0, also k = 1.'],['-1','Achte auf das Vorzeichen: 6 − 10 = −4, also 4k = 4 und k = 1.'],['4','Das ist 4k. Dividiere noch durch 4: k = 1.']]},
+/* Selbsttest */
+{id:'m5-v3-st-2aus5',typ:'mc',n:2,m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Zwei Punkte im Raum',text:'Gegeben sind die Punkte A = (1 | 2 | 0) und B = (3 | −2 | 4). Welche zwei Aussagen sind richtig?',
+ opts:['Der Abstand von A und B ist 6.','Der Mittelpunkt der Strecke AB ist (2 | 0 | 2).','[[→AB]] ist parallel zu [[vek 1; 2; 2]].','[[→AB]] steht normal auf [[vek 2; 1; 1]].','[[→BA]] = [[vek 2; −4; 4]]'],
+ fb:['','','[[→AB]] = [[vek 2; −4; 4]] = 2 · [[vek 1; −2; 2]]. Bei [[vek 1; 2; 2]] passt das Vorzeichen der 2. Koordinate nicht.','[[vek 2; −4; 4]] · [[vek 2; 1; 1]] = 4 − 4 + 4 = 4, nicht 0.','Das ist [[→AB]]. [[→BA]] = A − B = [[vek −2; 4; −4]].'],
+ hint:'Berechne zuerst [[→AB]] = B − A.',
+ lsg:'[[→AB]] = [[vek 2; −4; 4]], |[[→AB]]| = √(4 + 16 + 16) = √36 = 6 ✓\nM = ((1 + 3) : 2 | (2 − 2) : 2 | (0 + 4) : 2) = (2 | 0 | 2) ✓'},
+{id:'m5-v3-st-luecke',typ:'luecke',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Länge und Richtung',text:'Der Vektor [[→a]] = [[vek 4; 4; −2]] hat die Länge {{6|10|36}} und steht auf [[vek 1; −2; −2]] {{normal|parallel|weder normal noch parallel}}.',
+ fb:['√(16 + 16 + 4) = √36 = 6','4 · 1 + 4 · (−2) + (−2) · (−2) = 4 − 8 + 4 = 0'],
+ lsg:'|[[→a]]| = √(4² + 4² + (−2)²) = √36 = 6\n[[→a]] · [[vek 1; −2; −2]] = 4 − 8 + 4 = 0, also normal'},
+{id:'m5-v3-st-maibaum',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Maibaum (Typ 2)',bild:'maibaum',
+ text:'Ein Maibaum steht im Ursprung O = (0 | 0 | 0) und ist 8 m hoch. Von seiner Spitze S = (0 | 0 | 8) führt ein gespanntes Seil geradlinig zur Verankerung A = (4 | 8 | 0) am Boden. Die z-Achse zeigt nach oben, alle Angaben in Metern.',teile:[
+ {text:'Berechne die Länge des Seils in Metern.',f:'12',u:'',tol:0.002,pkt:1,lsg:'[[→SA]] = A − S = [[vek 4; 8; −8]]\n|[[→SA]]| = √(16 + 64 + 64) = √144 = 12 m',err:[['20','Nicht die Koordinaten addieren: √(4² + 8² + (−8)²) = √144 = 12.'],['144','Noch die Wurzel ziehen: √144 = 12.'],['sqrt(80)','Das ist nur der Weg am Boden von O nach A. Das Seil beginnt oben in S = (0 | 0 | 8).']]},
+ {text:'In der Mitte M des Seils hängt ein Kranz. Berechne den Abstand des Kranzes vom Fußpunkt O des Maibaums in Metern.',f:'6',u:'',tol:0.002,pkt:1,lsg:'M = (S + A) : 2 = (2 | 4 | 4)\n|[[→OM]]| = √(4 + 16 + 16) = √36 = 6 m',err:[['4','Das ist nur die Höhe des Kranzes. Gesucht ist der Abstand √(2² + 4² + 4²) = 6.']]},
+ {text:'Eine zweite Verankerung B = (8 | b | 0) soll so liegen, dass die Strecken OA und OB am Boden einen rechten Winkel bilden. Berechne b.',f:'-4',u:'',tol:0.002,pkt:1,lsg:'[[→OA]] · [[→OB]] = 0\n4 · 8 + 8 · b + 0 · 0 = 0\n32 + 8b = 0, also b = −4 und B = (8 | −4 | 0)',err:[['4','Achte auf das Vorzeichen: 32 + 8b = 0, also b = −4.']]},
+ {text:'Am Seil wird in 6 m Höhe eine Fahne befestigt. Berechne, wie weit die Fahne entlang des Seils von der Verankerung A entfernt ist.',f:'9',u:'',tol:0.002,pkt:1,lsg:'Von A nach S steigt das Seil um 8 m. 6 m Höhe erreicht es nach 6 : 8 = 0,75 des Weges.\nX = A + 0,75 · [[→AS]] = (4 | 8 | 0) + 0,75 · [[vek −4; −8; 8]] = (1 | 2 | 6)\nEntfernung von A: 0,75 · 12 = 9 m',err:[['3','Das ist die Entfernung von der Spitze S (0,25 · 12 m). Gesucht ist die Entfernung von A: 0,75 · 12 = 9.'],['6','6 m ist die Höhe. Entlang des schrägen Seils ist es weiter: 0,75 · 12 = 9 m.']]}],
+ hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0.'},
+/* --- Übung: Vektoren im Raum (Aufgabenpaket) --- */
+{id:'m5-pk-v3-punkt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Punkt plus Vektor im Raum',text:'Ein Pfeil des Vektors [[vek 3; 5; −6]] beginnt im Punkt P = (2 | −1 | 4). Berechne die Koordinaten seiner Spitze Q.',
+ tab:[['','Q'],['x-Koordinate','?5'],['y-Koordinate','?4'],['z-Koordinate','?−2']],gen:0,
+ fe:{0:[['-1','Spitze = Schaft + Vektor. Du hast subtrahiert: 2 + 3 = 5.']],1:[['-6','Spitze = Schaft + Vektor. Du hast subtrahiert: −1 + 5 = 4.']],2:[['10','Spitze = Schaft + Vektor. Du hast subtrahiert: 4 + (−6) = −2.']]},
+ hint:'Spitze = Schaft + Vektor: Q = P + [[vek 3; 5; −6]].',
+ lsg:'Q = P + [[vek 3; 5; −6]] = (2 + 3 | −1 + 5 | 4 − 6) = (5 | 4 | −2)'},
+{id:'m5-pk-v3-abstand',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Abstand zweier Punkte im Raum',text:'Berechne den Abstand der Punkte P = (1 | 3 | −2) und Q = (5 | −1 | 0).',
+ f:'6',u:'',tol:0.002,
+ hint:'Der Abstand ist die Länge von [[→PQ]] = Q − P.',
+ lsg:'[[→PQ]] = Q − P = [[vek 4; −4; 2]]\n|[[→PQ]]| = √(16 + 16 + 4) = √36 = 6',
+ err:[['10','Nicht die Beträge der Koordinaten addieren: quadrieren, addieren, Wurzel ziehen.'],['36','Noch die Wurzel ziehen: √36 = 6.'],['2','Die Koordinaten nicht einfach addieren (4 − 4 + 2): quadrieren, addieren, Wurzel ziehen.']]},
+{id:'m5-pk-v3-2aus5',typ:'mc',n:2,m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Vektor im Spat',bild:'spat',text:'Im Spat ABCDEFGH gilt [[→AB]] = [[→a]], [[→AD]] = [[→b]] und [[→AE]] = [[→c]]. Welche zwei Ausdrücke sind gleich [[→BH]]?',
+ opts:['−[[→a]] + [[→b]] + [[→c]]','[[→AD]] + [[→AE]] − [[→AB]]','[[→a]] − [[→b]] − [[→c]]','[[→b]] + [[→c]]','[[→a]] + [[→b]] + [[→c]]'],
+ fb:['','','Das ist [[→HB]], der Gegenvektor von [[→BH]].','Das ist [[→AH]]. Von B aus muss man zuerst die Kante a zurück.','Das ist die Raumdiagonale [[→AG]].'],
+ hint:'Geh von B über Kanten nach H: zuerst nach A zurück, dann b und c.',
+ lsg:'B nach A: − [[→a]], A nach D: + [[→b]], D nach H: + [[→c]]\n[[→BH]] = −[[→a]] + [[→b]] + [[→c]] = [[→AD]] + [[→AE]] − [[→AB]]'},
+{id:'m5-pk-v3-zuord',typ:'zuord',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Parallel oder normal',text:'Gegeben ist [[→a]] = [[vek 1; −2; 3]]. Ordne den beiden Vektoren jeweils die passende Aussage aus A bis D zu.',
+ paare:[['[[vek 2; −4; 6]]','ist parallel zu [[→a]]'],['[[vek 3; 0; −1]]','steht normal auf [[→a]]']],extra:['ist der Gegenvektor von [[→a]]','hat dieselbe Länge wie [[→a]]'],
+ hint:'Parallel: Vielfaches. Normal: Skalarprodukt 0.',
+ lsg:'[[vek 2; −4; 6]] = 2 · [[→a]]: parallel\n[[vek 3; 0; −1]] · [[→a]] = 3 + 0 − 3 = 0: normal'},
+{id:'m5-pk-v3-luecke',typ:'luecke',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Vielfaches eines Vektors',text:'Der Vektor [[vek −2; −4; −4]] ist im Vergleich zu [[→a]] = [[vek 1; 2; 2]] {{doppelt so lang|halb so lang|gleich lang}} und zeigt {{in die Gegenrichtung|in dieselbe Richtung|in eine Richtung normal dazu}}.',
+ fb:['[[vek −2; −4; −4]] = −2 · [[→a]]: Der Betrag von −2 ist 2, also doppelt so lang.','Der Faktor −2 ist negativ, also Gegenrichtung.'],
+ lsg:'[[vek −2; −4; −4]] = −2 · [[vek 1; 2; 2]]\nLänge 6 statt 3, Faktor negativ: Gegenrichtung'},
+{id:'m5-pk-v3-karton',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Raumdiagonale eines Kartons',text:'Ein Karton hat die Form eines Quaders. Er ist 4 dm lang, 3 dm breit und 12 dm hoch. Berechne die Länge der Raumdiagonale in dm.',
+ f:'13',u:'',tol:0.002,
+ hint:'Die Raumdiagonale gehört zum Vektor [[vek 4; 3; 12]].',
+ lsg:'Raumdiagonale: Länge von [[vek 4; 3; 12]]\n√(16 + 9 + 144) = √169 = 13 dm',
+ err:[['19','Nicht die Kanten addieren: quadrieren, addieren, Wurzel ziehen.'],['5','Das ist nur die Diagonale des Bodens: √(16 + 9) = 5. Mit der Höhe: √(25 + 144) = 13.'],['169','Noch die Wurzel ziehen: √169 = 13.']]},
+{id:'m5-pk-v3-param',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',gk:'AG 3.3',ti:'Parallele Vektoren mit Parametern',text:'Die Vektoren [[vek 2; −1; 4]] und [[vek u; 3; v]] sind parallel. Berechne u und v.',
+ tab:[['','Wert'],['u','?−6'],['v','?−12']],gen:0,
+ fe:{0:[['6','Aus −1 · r = 3 folgt r = −3, nicht 3. Also u = 2 · (−3) = −6.']],1:[['12','Aus −1 · r = 3 folgt r = −3, nicht 3. Also v = 4 · (−3) = −12.']]},
+ hint:'Parallel heißt [[vek u; 3; v]] = r · [[vek 2; −1; 4]]. Die 2. Koordinate liefert r.',
+ lsg:'[[vek u; 3; v]] = r · [[vek 2; −1; 4]]\n2. Koordinate: 3 = r · (−1), also r = −3\nu = 2 · (−3) = −6, v = 4 · (−3) = −12'},
+{id:'m5-pk-v3-t2',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Glaspyramide (Typ 2)',bild:'glaspyramide',
+ text:'Eine Glaspyramide hat die quadratische Grundfläche ABCD mit A = (0 | 0 | 0), B = (12 | 0 | 0), C = (12 | 12 | 0), D = (0 | 12 | 0) und die Spitze S = (6 | 6 | 7). Alle Angaben in Metern.',teile:[
+ {text:'Berechne die Länge der Kante AS in Metern.',f:'11',u:'',tol:0.002,pkt:1,lsg:'[[→AS]] = [[vek 6; 6; 7]]\n|[[→AS]]| = √(36 + 36 + 49) = √121 = 11 m',err:[['19','Nicht die Koordinaten addieren: √(6² + 6² + 7²) = √121 = 11.'],['121','Noch die Wurzel ziehen: √121 = 11.']]},
+ {typ:'mc',text:'Welcher Vektor ist [[→BS]]?',opts:['[[vek −6; 6; 7]]','[[vek 6; −6; 7]]','[[vek 6; −6; −7]]','[[vek 18; 6; 7]]'],fb:['','Bei der 1. und 2. Koordinate ist B − S gerechnet. Spitze minus Schaft: S − B.','Das ist [[→SB]] = B − S.','Das ist S + B. Spitze minus Schaft: S − B.'],pkt:1,lsg:'[[→BS]] = S − B = [[vek 6 − 12; 6 − 0; 7 − 0]] = [[vek −6; 6; 7]]'},
+ {typ:'mc',text:'Welche Aussage ist richtig?',opts:['Die Bodendiagonale [[→AC]] steht normal auf der Kante [[→BS]].','Die Bodendiagonale [[→AC]] ist parallel zur Kante [[→BS]].','Die Kanten [[→AS]] und [[→CS]] stehen normal aufeinander.','Die Bodendiagonale AC ist 24 m lang.'],fb:['','[[→AC]] = [[vek 12; 12; 0]] ist kein Vielfaches von [[vek −6; 6; 7]].','[[vek 6; 6; 7]] · [[vek −6; −6; 7]] = −36 − 36 + 49 = −23, nicht 0.','|[[→AC]]| = √(144 + 144) = √288 ≈ 16,97 m.'],pkt:1,lsg:'[[→AC]] · [[→BS]] = 12 · (−6) + 12 · 6 + 0 · 7 = −72 + 72 + 0 = 0'},
+ {text:'Eine Lichterkette führt vom Mittelpunkt M der Kante AS geradlinig zum Mittelpunkt N der Kante CS. Berechne ihre Länge in Metern. Runde auf zwei Nachkommastellen.',f:'sqrt(72)',u:'',tol:0.002,dez:2,pkt:1,lsg:'M = (A + S) : 2 = (3 | 3 | 3,5)\nN = (C + S) : 2 = (9 | 9 | 3,5)\n[[→MN]] = [[vek 6; 6; 0]], |[[→MN]]| = √72 ≈ 8,49 m',err:[['72','Noch die Wurzel ziehen: √72 ≈ 8,49.'],['12','Nicht die Koordinaten addieren: √(6² + 6² + 0²) = √72 ≈ 8,49.']]}],
+ hint:'Spitze minus Schaft, Länge mit √(a₁² + a₂² + a₃²), normal heißt Skalarprodukt 0, Mittelpunkt (A + B) : 2.'},
+{id:'m5-v3-rechnen',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.3',ti:'Rechentraining im Raum',text:'Gegeben sind [[→a]] = [[vek 2; −1; 3]] und [[→b]] = [[vek −1; 4; 0]]. Berechne a) [[→a]] + [[→b]]; b) [[→a]] − [[→b]]; c) 3 · [[→a]]; d) 2 · [[→a]] − [[→b]].',
+ tab:[['','1.','2.','3.'],['a)','?1','?3','?3'],['b)','?3','?−5','?3'],['c)','?6','?−3','?9'],['d)','?5','?−6','?6']],gen:0,
+ fb:['2 + (−1)','−1 + 4','3 + 0','2 − (−1)','−1 − 4','3 − 0','3 · 2','3 · (−1)','3 · 3','4 − (−1)','−2 − 4','6 − 0'],
+ fe:{3:[['1','2 − (−1) = 2 + 1 = 3.']],4:[['3','−1 − 4 = −5.']],9:[['3','2 · 2 − (−1) = 4 + 1 = 5.']]},
+ hint:'Koordinate für Koordinate rechnen, Vielfache zuerst.',
+ lsg:'a) [[vek 1; 3; 3]]\nb) [[vek 3; −5; 3]]\nc) [[vek 6; −3; 9]]\nd) [[vek 4; −2; 6]] − [[vek −1; 4; 0]] = [[vek 5; −6; 6]]'},
+{id:'m5-v3-st-serie',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Drei Punkte im Raum',text:'Gegeben sind A = (1 | 0 | 2), B = (3 | 4 | −2) und C = (−1 | 2 | 6). Berechne a) den Vektor [[→AB]]; b) die Länge von [[→AB]]; c) den Mittelpunkt M der Strecke BC.',
+ formel:true,tab:[['a) 1. Koordinate','?2'],['2. Koordinate','?4'],['3. Koordinate','?−4'],['b) |[[→AB]]| =','?6'],['c) M = (','?1','|','?3','|','?2',')']],gen:[0,0,0,0.006,0,0,0],
+ fol:{3:'sqrt(c0^2+c1^2+c2^2)'},
+ fb:['3 − 1','4 − 0','−2 − 2','√(4 + 16 + 16)','(3 + (−1)) : 2','(4 + 2) : 2','(−2 + 6) : 2'],
+ fe:{2:[['4','−2 − 2 = −4.']],3:[['2','Nicht die Koordinaten addieren: √(2² + 4² + (−4)²) = √36 = 6.'],['36','Noch die Wurzel ziehen: √36 = 6.']]},
+ hint:'[[→AB]] = B − A, Länge = √(a₁² + a₂² + a₃²), M = (B + C) : 2',
+ lsg:'a) [[→AB]] = [[vek 3 − 1; 4 − 0; −2 − 2]] = [[vek 2; 4; −4]]\nb) |[[→AB]]| = √(4 + 16 + 16) = √36 = 6\nc) M = ((3 − 1) : 2 | (4 + 2) : 2 | (−2 + 6) : 2) = (1 | 3 | 2)'},
+{id:'m5-pk-v3-k1',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Längen im Raum',text:'Berechne die Längen der Vektoren a) [[vek 1; 2; 2]]; b) [[vek 2; −3; 6]]; c) [[vek −4; 4; 7]]; d) [[vek 1; 1; 1]] (auf zwei Nachkommastellen).',
+ formel:true,tab:[['a)','?3'],['b)','?7'],['c)','?9'],['d) ≈','?1,73']],gen:[0,0,0,0.006],
+ fb:['√(1 + 4 + 4)','√(4 + 9 + 36)','√(16 + 16 + 49)','√3'],
+ fe:{0:[['5','Nicht die Koordinaten addieren: √(1 + 4 + 4) = √9 = 3.'],['9','Noch die Wurzel ziehen: √9 = 3.']],1:[['5','(−3)² = 9 ist positiv: √(4 + 9 + 36) = √49 = 7.'],['49','Noch die Wurzel ziehen: √49 = 7.']],3:[['3','Noch die Wurzel ziehen: √3 ≈ 1,73.']]},
+ hint:'|[[→a]]| = √(a₁² + a₂² + a₃²)',
+ lsg:'a) √(1 + 4 + 4) = √9 = 3\nb) √(4 + 9 + 36) = √49 = 7\nc) √(16 + 16 + 49) = √81 = 9\nd) √(1 + 1 + 1) = √3 ≈ 1,73'},
+{id:'m5-pk-v3-k2',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.3',ti:'Ecken eines Spats',text:'Ein Spat ABCDEFGH hat die Ecke A = (0 | 0 | 0) und die Kanten [[→AB]] = [[vek 4; 0; 0]], [[→AD]] = [[vek 1; 3; 0]] und [[→AE]] = [[vek 0; 1; 2]]. Dabei liegt E über A, F über B, G über C und H über D. Berechne die Ecken C, G und H.',
+ tab:[['','x','y','z'],['C','?5','?3','?0'],['G','?5','?4','?2'],['H','?1','?4','?2']],gen:0,
+ fb:['C = A + [[→AB]] + [[→AD]]','','','G = C + [[→AE]]','','','H = A + [[→AD]] + [[→AE]]','',''],
+ fe:{3:[['4','G liegt über C: G = C + [[→AE]] = (5 + 0 | 3 + 1 | 0 + 2).']]},
+ hint:'Gegenüberliegende Kanten gehören zum selben Vektor. Von A aus über die Kanten zur gesuchten Ecke gehen.',
+ lsg:'C = A + [[→AB]] + [[→AD]] = (4 + 1 | 0 + 3 | 0) = (5 | 3 | 0)\nG = C + [[→AE]] = (5 | 4 | 2)\nH = A + [[→AD]] + [[→AE]] = (1 | 4 | 2)'},
+{id:'m5-pk-v3-k3',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Seile am Mast',text:'Ein 6 m hoher Mast steht im Ursprung, seine Spitze ist S = (0 | 0 | 6). Drei Seile führen von S zu den Bodenankern A = (2 | 3 | 0), B = (−3 | 2 | 0) und C = (−2 | −3 | 0) (Angaben in m). a) Berechne die Länge des Seils SA. b) Berechne die Länge des Seils SB. c) Wie viel Meter Seil braucht man für alle drei Seile? d) Berechne den Mittelpunkt M des Seils SA.',
+ formel:true,tab:[['a) |[[→SA]]| =','?7','m'],['b) |[[→SB]]| =','?7','m'],['c)','?21','m'],['d) M = (','?1','|','?1,5','|','?3',')']],gen:0,
+ fb:['[[→SA]] = [[vek 2; 3; −6]]','[[→SB]] = [[vek −3; 2; −6]]','[[→SC]] = [[vek −2; −3; −6]] ist auch 7 m lang','(S + A) : 2'],
+ fe:{0:[['−1','Nicht die Koordinaten addieren: √(4 + 9 + 36) = √49 = 7.'],['49','Noch die Wurzel ziehen: √49 = 7.']],2:[['14','Auch das dritte Seil ist √(4 + 9 + 36) = 7 m lang: 3 · 7 = 21.']]},
+ hint:'Seil = Vektor von S zum Anker, Länge = √(a₁² + a₂² + a₃²).',
+ lsg:'a) [[→SA]] = A − S = [[vek 2; 3; −6]], |[[→SA]]| = √(4 + 9 + 36) = √49 = 7 m\nb) [[→SB]] = [[vek −3; 2; −6]], √(9 + 4 + 36) = 7 m\nc) [[→SC]] = [[vek −2; −3; −6]], ebenfalls 7 m; zusammen 21 m\nd) M = ((0 + 2) : 2 | (0 + 3) : 2 | (6 + 0) : 2) = (1 | 1,5 | 3)'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -8104,6 +8225,85 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m5-sb-st-zuord",
      "m5-sb-st-luecke",
      "m5-sb-st-kassen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m5-vektoren3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "titel": "Vektoren im Raum",
+  "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Spinne Lotti wohnt in der hinteren linken Ecke ihres Zimmers, ganz unten am Boden. Mitten im Zimmer schwirrt eine Fliege. **Wie kann Lotti mit Zahlen genau angeben, wo die Fliege ist?**\n\n[[Klick]]\n\n[[Bild zimmer]]\n\nIn der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).\n\nIn diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte im Raum",
+    "text": "Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**\n\n[[Klick]]\n\n| Achse | Richtung | Koordinate von F |\n| x-Achse | nach vorne | 4 |\n| y-Achse | nach rechts | 4 |\n| z-Achse | nach oben | 2 |\n\nZur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.\n\n**Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.\n\n[[Animation raum3d]]\n\n> **Punkte im Raum**\n> Ein Punkt im Raum hat drei Koordinaten:\n> ~ P = (p₁ | p₂ | p₃)\n> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0)."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Punkt zum Pfeil",
+    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\n| Koordinate | Bedeutung |\n| 1. Koordinate −1 | 1 m nach hinten |\n| 2. Koordinate −2 | 2 m nach links |\n| 3. Koordinate 1 | 1 m hinauf |\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1)\n~ = (3 | 2 | 3) = L\n\n> **Vektor zwischen zwei Punkten**\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)\n> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang ist der Faden?",
+    "text": "Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**\n\n[[Klick]]\n\nZwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.\n\n[[Animation betrag3d]]\n\n~ |[[→OG]]| = √(4² + 4²) = √32\n~ |[[→OF]]| = √(32 + 2²) = √36 = 6\n\nDer Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:\n\n~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45\n\nDie Fliege fliegt also etwa 2,45 m weit.\n\n> **Länge (Betrag) eines Vektors im Raum**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> Der Abstand zweier Punkte A und B ist die Länge von [[→AB]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte, Vektoren, Länge",
+    "aufgaben": [
+     "m5-v3-ecken",
+     "m5-v3-pfeil",
+     "m5-v3-laenge"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Vektoren",
+    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\nAuch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].\n\n**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + 0,5 · [[→FL]]\n~ = (4 − 0,5 | 4 − 1 | 2 + 0,5)\n~ = (3,5 | 3 | 2,5)\n\nKürzer rechnet man mit dem Mittelwert der Koordinaten:\n\n~ M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2)\n~ = (3,5 | 3 | 2,5)\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = (A + B) : 2"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Spat",
+    "text": "In Lottis Zimmer steht ein Regal, das beim Aufbauen schief geraten ist: Alle sechs Seitenflächen sind Parallelogramme statt Rechtecke. So ein schiefer Quader heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**\n\n[[Klick]]\n\n[[Animation spat]]\n\nGegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen ihre Pfeilrichtung, zählt sie mit Minus.\n\n| Weg | Vektor |\n| A nach C | [[→AC]] = [[→a]] + [[→b]] |\n| A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |\n| H nach F | [[→HF]] = [[→a]] − [[→b]] |\n| E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |\n\nHier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist\n\n~ G = A + [[→a]] + [[→b]] + [[→c]]\n~ = (3 − 3 − 1 | 5 + 1 + 1 | 3)\n~ = (−1 | 7 | 3)\n\n> **Spat (Parallelepiped)**\n> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder normal?",
+    "text": "Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**\n\n[[Klick]]\n\nDie Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.\n\n~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].\n\nIm Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0\n> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Rechnen, Spat, Mittelpunkt, normal",
+    "aufgaben": [
+     "m5-v3-rechnen",
+     "m5-v3-spat",
+     "m5-v3-mitte",
+     "m5-v3-normal"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |\n| Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |\n| Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |\n| Rechnen | Koordinate für Koordinate |\n| Mittelpunkt | M = (A + B) : 2 |\n| Spat | Weg über Kanten, gegen die Pfeilrichtung mit Minus |\n| parallel | [[→b]] = r · [[→a]] |\n| normal | [[→a]] · [[→b]] = 0 |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Pfeilrichtung vergessen; beim Skalarprodukt die dritte Koordinate vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-v3-st-serie",
+     "m5-v3-st-2aus5",
+     "m5-v3-st-luecke",
+     "m5-v3-st-maibaum"
     ]
    }
   ]
@@ -15865,6 +16065,27 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m5-vektoren3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "titel": "Übung: Vektoren im Raum",
+  "beschr": "Passt zum Lernpfad „Vektoren im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, drei klassische Trainingsaufgaben (Längen, Spat, Seile am Mast), dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).",
+  "aufgaben": [
+   "m5-pk-v3-punkt",
+   "m5-pk-v3-abstand",
+   "m5-pk-v3-k1",
+   "m5-pk-v3-k2",
+   "m5-pk-v3-k3",
+   "m5-pk-v3-2aus5",
+   "m5-pk-v3-zuord",
+   "m5-pk-v3-luecke",
+   "m5-pk-v3-karton",
+   "m5-pk-v3-param",
+   "m5-pk-v3-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
@@ -19520,25 +19741,28 @@ ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schieb
   r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Animation: Länge des Fadens |OF| in zwei Schritten mit Pythagoras */
 ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Fliege F = (4 | 4 | 2). Zwei rechtwinkelige Dreiecke liefern seine Länge: zuerst über den Boden, dann hinauf.',init(box){
-  box.classList.add('par');let st=1,az=28,el=18;
+  box.classList.add('par');let st=0,az=28,el=18;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
-  const TX={1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
+  const TX={0:['Wie lang ist der Faden?','Lotti sitzt in der Ecke O, die Fliege in F = (4 | 4 | 2). Der direkte Faden ist blass eingezeichnet. Seine Länge findet man über zwei rechtwinkelige Dreiecke.'],
+    1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
     2:['2 Hinauf','Von G geht es 2 m senkrecht hinauf zur Fliege. Das Dreieck O, G, F hat bei G einen rechten Winkel: |OF| = √(32 + 2²) = √36.'],
     3:['3 Der Faden','Zusammen: |OF| = √(4² + 4² + 2²) = √36 = 6. Lottis Faden ist 6 m lang.']};
   function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
     const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
     return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
   function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[4,4,0],F=[4,4,2],X=[4,0,0];
-    s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
     const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
+    if(st===0){const o=P(O),f=P(F);s+=`<line x1="${f1(o[0])}" y1="${f1(o[1])}" x2="${f1(f[0])}" y2="${f1(f[1])}" stroke="#922b21" stroke-width="2.4" stroke-dasharray="7 5" opacity="0.4"/>`+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'?',{s:18,c:'#922b21'})}
+    if(st>=1){s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
     t(O,X,'4','#c0392b',-8,16);t(X,G,'4','#1e8449',10,16);
-    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8);
+    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8)}
     if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'2','#2e86c1',12,0)}
     if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'6 m',{s:16,c:'#922b21'})}
-    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'})+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
+    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+(st>=1?r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'}):'')+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][1])}">${s}</svg>`;pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
-  const c=animCtl(box);[['1 Über den Boden',1],['2 Hinauf',2],['3 Der Faden',3]].forEach(([n,k])=>animBtn(c,n,()=>{st=k;mal()}));
+  const LB=['▶ Über den Boden','▶ Hinauf','▶ Der Faden','↺ Neu'];
+  const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=3?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Animation: Parallelepiped (Spat) ABCDEFGH aus a, b, c */
 const R3_SP={A:[3,0,0],a:[0,5,0],b:[-3,1,0],c:[-1,1,3]};
@@ -20788,12 +21012,12 @@ function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.u
 const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
-  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
+  const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
       const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
-  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
+  const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
@@ -21682,7 +21906,7 @@ const SK_KURZ = {
   ],
   'v-m5-vektoren3d': [
     '¶**Probier es aus:** Schick die Fliege',
-    ' Klick in der Animation der Reihe nach auf die drei Knöpfe.'
+    ' Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.'
   ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
@@ -21811,7 +22035,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
-  betrag3d: { k: '3 Der Faden', t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): am Boden √(4² + 4²) = √32, dann hinauf √(32 + 2²) = √36 = 6 m.' },
+  betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */

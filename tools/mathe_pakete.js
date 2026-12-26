@@ -595,6 +595,27 @@
   ]
  },
  {
+  "id": "pk-m5-vektoren3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "titel": "Übung: Vektoren im Raum",
+  "beschr": "Passt zum Lernpfad „Vektoren im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, drei klassische Trainingsaufgaben (Längen, Spat, Seile am Mast), dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).",
+  "aufgaben": [
+   "m5-pk-v3-punkt",
+   "m5-pk-v3-abstand",
+   "m5-pk-v3-k1",
+   "m5-pk-v3-k2",
+   "m5-pk-v3-k3",
+   "m5-pk-v3-2aus5",
+   "m5-pk-v3-zuord",
+   "m5-pk-v3-luecke",
+   "m5-pk-v3-karton",
+   "m5-pk-v3-param",
+   "m5-pk-v3-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

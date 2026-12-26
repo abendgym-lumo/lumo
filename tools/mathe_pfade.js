@@ -1348,6 +1348,85 @@
   ]
  },
  {
+  "id": "v-m5-vektoren3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "titel": "Vektoren im Raum",
+  "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Spinne Lotti wohnt in der hinteren linken Ecke ihres Zimmers, ganz unten am Boden. Mitten im Zimmer schwirrt eine Fliege. **Wie kann Lotti mit Zahlen genau angeben, wo die Fliege ist?**\n\n[[Klick]]\n\n[[Bild zimmer]]\n\nIn der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).\n\nIn diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte im Raum",
+    "text": "Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**\n\n[[Klick]]\n\n| Achse | Richtung | Koordinate von F |\n| x-Achse | nach vorne | 4 |\n| y-Achse | nach rechts | 4 |\n| z-Achse | nach oben | 2 |\n\nZur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.\n\n**Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.\n\n[[Animation raum3d]]\n\n> **Punkte im Raum**\n> Ein Punkt im Raum hat drei Koordinaten:\n> ~ P = (p₁ | p₂ | p₃)\n> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0)."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Punkt zum Pfeil",
+    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\n| Koordinate | Bedeutung |\n| 1. Koordinate −1 | 1 m nach hinten |\n| 2. Koordinate −2 | 2 m nach links |\n| 3. Koordinate 1 | 1 m hinauf |\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1)\n~ = (3 | 2 | 3) = L\n\n> **Vektor zwischen zwei Punkten**\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)\n> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie lang ist der Faden?",
+    "text": "Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**\n\n[[Klick]]\n\nZwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Der Knopf in der Animation zeigt die beiden Dreiecke nacheinander.\n\n[[Animation betrag3d]]\n\n~ |[[→OG]]| = √(4² + 4²) = √32\n~ |[[→OF]]| = √(32 + 2²) = √36 = 6\n\nDer Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:\n\n~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45\n\nDie Fliege fliegt also etwa 2,45 m weit.\n\n> **Länge (Betrag) eines Vektors im Raum**\n> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)\n> Der Abstand zweier Punkte A und B ist die Länge von [[→AB]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte, Vektoren, Länge",
+    "aufgaben": [
+     "m5-v3-ecken",
+     "m5-v3-pfeil",
+     "m5-v3-laenge"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Vektoren",
+    "text": "Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**\n\n[[Klick]]\n\n~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]\n\nMan addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**\n\nAuch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].\n\n**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**\n\n[[Klick]]\n\nSie ist um die Hälfte von [[→FL]] weitergekommen:\n\n~ M = F + 0,5 · [[→FL]]\n~ = (4 − 0,5 | 4 − 1 | 2 + 0,5)\n~ = (3,5 | 3 | 2,5)\n\nKürzer rechnet man mit dem Mittelwert der Koordinaten:\n\n~ M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2)\n~ = (3,5 | 3 | 2,5)\n\n> **Rechnen mit Vektoren im Raum**\n> Man rechnet Koordinate für Koordinate:\n> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]\n> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]\n> Mittelpunkt der Strecke AB:\n> ~ M = (A + B) : 2"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Spat",
+    "text": "In Lottis Zimmer steht ein Regal, das beim Aufbauen schief geraten ist: Alle sechs Seitenflächen sind Parallelogramme statt Rechtecke. So ein schiefer Quader heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**\n\n[[Klick]]\n\n[[Animation spat]]\n\nGegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen ihre Pfeilrichtung, zählt sie mit Minus.\n\n| Weg | Vektor |\n| A nach C | [[→AC]] = [[→a]] + [[→b]] |\n| A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |\n| H nach F | [[→HF]] = [[→a]] − [[→b]] |\n| E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |\n\nHier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist\n\n~ G = A + [[→a]] + [[→b]] + [[→c]]\n~ = (3 − 3 − 1 | 5 + 1 + 1 | 3)\n~ = (−1 | 7 | 3)\n\n> **Spat (Parallelepiped)**\n> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder normal?",
+    "text": "Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**\n\n[[Klick]]\n\nDie Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:\n\n~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]\n\n[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.\n\n~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0\n\nDas Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].\n\nIm Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.\n\n> **Parallel und normal im Raum**\n> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:\n> ~ [[→b]] = r · [[→a]]\n> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:\n> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0\n> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Rechnen, Spat, Mittelpunkt, normal",
+    "aufgaben": [
+     "m5-v3-rechnen",
+     "m5-v3-spat",
+     "m5-v3-mitte",
+     "m5-v3-normal"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | drei Koordinaten, z. B. F = (4 | 4 | 2) |\n| Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |\n| Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |\n| Rechnen | Koordinate für Koordinate |\n| Mittelpunkt | M = (A + B) : 2 |\n| Spat | Weg über Kanten, gegen die Pfeilrichtung mit Minus |\n| parallel | [[→b]] = r · [[→a]] |\n| normal | [[→a]] · [[→b]] = 0 |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Pfeilrichtung vergessen; beim Skalarprodukt die dritte Koordinate vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-v3-st-serie",
+     "m5-v3-st-2aus5",
+     "m5-v3-st-luecke",
+     "m5-v3-st-maibaum"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,
