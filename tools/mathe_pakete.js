@@ -229,6 +229,24 @@
   ]
  },
  {
+  "id": "pk-m3-qg-sonder",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Sonderfälle: Wurzelziehen und Herausheben",
+  "beschr": "Passt zum Lernpfad „Sonderfälle: Wurzelziehen und Herausheben“. Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Klippensprung, Grundstück, Ballwurf), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Springbrunnen).",
+  "aufgaben": [
+   "m3-pk-qg1-wurzel",
+   "m3-pk-qg1-heraus",
+   "m3-pk-qg1-klippe",
+   "m3-pk-qg1-grund",
+   "m3-pk-qg1-ball",
+   "m3-pk-qg1-2aus5",
+   "m3-pk-qg1-param",
+   "m3-pk-qg1-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,

@@ -7172,6 +7172,116 @@ function tbBaum(t,I,cell){const b=t.baum,W=440,H=304,N={},P0=[220,18],P1={L:[110
   const al=`Baumdiagramm mit zwei Stufen: ${k1.join(' oder ')}, dann ${k2.join(' oder ')}. An den Ästen und unter den Pfaden sind Felder zum Ausfüllen.`;
   return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`+(rest?`<div class="scroll"><table class="ptab ttab"><tbody>${rest}</tbody></table></div>`:'')}
 
+/* ---------- patch140: M3 Quadratische Gleichungen, Lernpfad 1 Sonderfälle (Johannes 26.12., 18:34) ----------
+   ANIM.qgfall: Mia lässt vom 45 m hohen Aussichtsturm einen Stein fallen, Fallweg ≈ 5 · t² (g ≈ 10 m/s², ohne Luftwiderstand).
+     Schritt für Schritt: „▶ 1. Sekunde“, „▶ 2. Sekunde“, „▶ 3. Sekunde“; blasse Abbilder bleiben mit Fallweg stehen, Tabelle t | 5 · t².
+   ANIM.qgwurf: Ball senkrecht nach oben mit 20 m/s (vom Boden gerechnet), Höhe ≈ 20 · t − 5 · t², Schritte t = 1 bis 4 s.
+   Kein Funktionsgraph (Johannes: „zuerst ohne Funktionen“), nur Turm, Maßstab und Tabelle. */
+function qgMia(x,y,s){/* Mia: Strichfigur mit Zopf, Fußpunkt (x | y) */s=s||1;const k='#1b2631',h=y-46*s;
+  return`<g stroke="${k}" stroke-width="${2.4*s}" stroke-linecap="round" fill="none">`+
+    `<line x1="${x}" y1="${y-20*s}" x2="${x-7*s}" y2="${y}"/><line x1="${x}" y1="${y-20*s}" x2="${x+7*s}" y2="${y}"/>`+
+    `<line x1="${x}" y1="${y-20*s}" x2="${x}" y2="${h+9*s}"/><line x1="${x}" y1="${y-34*s}" x2="${x+14*s}" y2="${y-40*s}"/><line x1="${x}" y1="${y-34*s}" x2="${x-10*s}" y2="${y-26*s}"/></g>`+
+    `<path d="M${x-8*s} ${y-20*s} L${x+8*s} ${y-20*s} L${x+5*s} ${y-36*s} L${x-5*s} ${y-36*s} Z" fill="#8e44ad"/>`+
+    `<circle cx="${x}" cy="${h}" r="${8*s}" fill="#fdebd0" stroke="${k}" stroke-width="${1.6*s}"/>`+
+    `<path d="M${x-8*s} ${h-2*s} Q${x} ${h-13*s} ${x+8*s} ${h-2*s}" fill="#784212"/><path d="M${x-7*s} ${h-1*s} q-6 6 -3 14" stroke="#784212" stroke-width="${3*s}" fill="none" stroke-linecap="round"/>`+
+    `<circle cx="${x+3*s}" cy="${h}" r="${1.2*s}" fill="${k}"/><path d="M${x+1*s} ${h+4*s} q3 2 5 0" stroke="${k}" stroke-width="1.2" fill="none"/>`}
+function qgStein(x,y,r,op){return`<g opacity="${op==null?1:op}"><ellipse cx="${x}" cy="${y}" rx="${r*1.15}" ry="${r}" fill="#7f8c8d" stroke="#424949" stroke-width="1.5"/><ellipse cx="${x-r*0.35}" cy="${y-r*0.35}" rx="${r*0.35}" ry="${r*0.22}" fill="#bfc9ca"/></g>`}
+function qgBall(x,y,r,op){return`<g opacity="${op==null?1:op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#e67e22" stroke="#a04000" stroke-width="1.5"/><path d="M${x-r} ${y} Q${x} ${y-r*0.5} ${x+r} ${y}" stroke="#a04000" stroke-width="1.2" fill="none"/></g>`}
+/* Tabelle rechts: Kopf und Zeilen [t, Wert, hervorgehoben] */
+function qgTab(x,y,kopf,zeilen,hell){let s='';const w1=58,w2=118,h=28;
+  s+=`<rect x="${x}" y="${y}" width="${w1+w2}" height="${h}" fill="#eaf2f8" stroke="#5d6d7e"/>`+svgT(x+w1/2,y+19,kopf[0],{s:14,a:'middle',b:1})+svgT(x+w1+w2/2,y+19,kopf[1],{s:14,a:'middle',b:1})+svgL(x+w1,y,x+w1,y+h,'#5d6d7e',1);
+  zeilen.forEach((z,i)=>{const yy=y+h*(i+1),hl=hell===i;s+=`<rect x="${x}" y="${yy}" width="${w1+w2}" height="${h}" fill="${hl?'#fdebd0':'#fff'}" stroke="#5d6d7e"/>`+svgL(x+w1,yy,x+w1,yy+h,'#5d6d7e',1)+
+    svgT(x+w1/2,yy+19,z[0],{s:15,a:'middle'})+(z[1]!=null?svgT(x+w1+w2/2,yy+19,z[1],{s:15,a:'middle',b:hl?1:0}):'')});
+  return s}
+const qgRuhig=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ANIM.qgfall={unter:'Mia lässt den Stein oben vom Aussichtsturm (45 m) fallen. Jeder Knopfdruck zeigt eine weitere Sekunde. Der Maßstab links misst den Fallweg von oben. Gerechnet mit g ≈ 10 m/s² und ohne Luftwiderstand.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const Y0=46,PX=6,XS=216;/* oben (Fallweg 0) bei y = 46, 6 px pro Meter, Boden bei 46 + 270 = 316 */
+  let k=0,tt=null,busy=false;
+  const yv=s=>Y0+s*PX;
+  function mal(){let s='';
+    s+=`<rect x="0" y="${yv(45)}" width="560" height="${330-yv(45)}" fill="#d5f5e3"/>`+svgL(0,yv(45),560,yv(45),'#1e8449',2);
+    /* Turm */
+    s+=`<rect x="126" y="${Y0+4}" width="56" height="${yv(45)-Y0-4}" fill="#f2f3f4" stroke="#7b7d7d" stroke-width="2"/>`;
+    for(let m=5;m<45;m+=5)s+=svgL(126,yv(m)+4,182,yv(m)+4,'#d0d3d4',1.2);
+    s+=`<path d="M126 ${Y0+4} L182 ${yv(45)} M182 ${Y0+4} L126 ${yv(45)}" stroke="#e5e7e9" stroke-width="1.5"/>`;
+    s+=`<rect x="112" y="${Y0}" width="${XS-112-12}" height="6" fill="#7b7d7d"/>`+svgL(114,Y0,114,Y0-22,'#7b7d7d',2)+svgL(114,Y0-22,150,Y0-22,'#7b7d7d',2);
+    s+=qgMia(186,Y0,0.9);
+    /* Maßstab: Fallweg von oben */
+    s+=svgL(82,yv(0),82,yv(45),'#1b2631',2);
+    for(let m=0;m<=45;m+=5){s+=svgL(76,yv(m),88,yv(m),'#1b2631',m%10===0||m===45?2:1.2);if(m%10===0||m===45||m===5)s+=svgT(70,yv(m)+(m===45?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,22,'Fallweg',{s:14,b:1,c:'#333'});
+    /* blasse Abbilder nach jeder ganzen Sekunde */
+    for(let i=1;i<=k;i++){const sw=5*i*i;if(i===k&&tt!=null)break;
+      s+=qgStein(XS,yv(sw)-(i===3?9:0),8,i===k?1:0.35)+svgL(90,yv(sw),XS-14,yv(sw),'#922b21',1.2,'4 4')+svgT(XS+16,yv(sw)+(i===3?-4:5),`nach ${i} s: ${sw} m`,{s:14,b:1,c:'#922b21',bg:'#fff'})}
+    if(k===0&&tt==null)s+=qgStein(XS,Y0-9,8,1);
+    if(tt!=null){const sw=5*tt*tt;s+=qgStein(XS,Math.min(yv(sw),yv(45)-9),8,1)}
+    /* Tabelle */
+    const Z=[0,1,2,3].map(i=>[String(i),i<=k&&!(i===k&&tt!=null)?String(5*i*i):(i===0?'0':null)]);
+    s+=svgT(452,40,'Fallweg ≈ 5 · t²',{s:15,a:'middle',b:1});
+    s+=qgTab(364,54,['t in s','Fallweg in m'],Z,k>0&&tt==null?k:-1);
+    const al=`Aussichtsturm, 45 m hoch. Mia lässt oben einen Stein fallen. `+(k?`Nach ${k} Sekunde${k>1?'n':''} ist er ${5*k*k} m tief gefallen.`:'Der Stein ist noch oben.')+' Tabelle: '+Z.filter(z=>z[1]!=null).map(z=>`t = ${z[0]} s: ${z[1]} m`).join(', ');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){if(!k){pf.textContent='Der Stein ist noch oben';pd.textContent='Drück „▶ 1. Sekunde“: Mia lässt los.';return}
+    pf.textContent=`Nach ${k} s: Fallweg ≈ 5 · ${k}² = ${5*k*k} m`;
+    pd.textContent=k===1?'In der ersten Sekunde fällt der Stein nur 5 m.':k===2?'Doppelte Zeit, vierfacher Fallweg: 5 · 2² = 20 m.':'Nach 3 Sekunden ist er unten: 5 · 3² = 45 m. Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ 1. Sekunde','▶ 2. Sekunde','▶ 3. Sekunde','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=3){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;const t1=k,t2=k+1;k=t2;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    const t0=performance.now(),D=1100;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=t1+u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
+ANIM.qgwurf={unter:'Mia wirft den Ball mit 20 m/s senkrecht nach oben. Wir rechnen so, als würde er am Boden starten. Jeder Knopfdruck zeigt eine weitere Sekunde. Blass bleiben die Orte nach jeder ganzen Sekunde, links beim Hinauf-, rechts beim Herunterfliegen.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const YB=306,PX=12,XA=200,XB=250;/* Boden bei y = 306, 12 px pro Meter, 20 m bei y = 66 */
+  let k=0,tt=null,busy=false;
+  const h=t=>20*t-5*t*t,yv=m=>YB-m*PX;
+  function mal(){let s='';
+    s+=`<rect x="0" y="${YB}" width="560" height="${330-YB}" fill="#d5f5e3"/>`+svgL(0,YB,560,YB,'#1e8449',2);
+    s+=qgMia(150,YB,0.7);
+    /* Maßstab: Höhe vom Boden */
+    s+=svgL(70,yv(0),70,yv(20),'#1b2631',2);
+    for(let m=0;m<=20;m+=5){s+=svgL(64,yv(m),76,yv(m),'#1b2631',1.6);s+=svgT(58,yv(m)+(m===0?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,28,'Höhe',{s:14,b:1,c:'#333'});
+    /* blasse Orte nach ganzen Sekunden: hinauf links (t = 1, 2), herunter rechts (t = 3, 4) */
+    const xo=i=>i<=2?XA:XB;
+    for(let i=1;i<=k;i++){if(i===k&&tt!=null)break;const m=h(i),aktuell=i===k;
+      s+=qgBall(xo(i),yv(m)-(m===0?10:0),10,aktuell?1:0.35);
+      s+=svgT(xo(i)+(i<=2?-16:16),yv(m)+(m===0?-6:5),`${i} s: ${m} m`,{s:14,b:1,c:'#a04000',a:i<=2?'end':'start',bg:'#fff'})}
+    if(k===0&&tt==null)s+=qgBall(XA,YB-10,10,1);
+    if(tt!=null){const m=h(tt);s+=qgBall(tt<=2?XA:XB,Math.max(yv(m)-(m<0.8?10*(1-m/0.8):0),yv(20)),10,1)}
+    if(k>=1)s+=`<path d="M${XA+16} ${yv(4)} L${XA+16} ${yv(16)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf)"/>`;
+    if(k>=3)s+=`<path d="M${XB-16} ${yv(16)} L${XB-16} ${yv(4)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf)"/>`;
+    /* Tabelle */
+    const Z=[0,1,2,3,4].map(i=>[String(i),i===0||i<k||(i===k&&tt==null)?String(h(i)):null]);
+    s+=svgT(450,30,'Höhe ≈ 20 · t − 5 · t²',{s:15,a:'middle',b:1});
+    s+=qgTab(362,44,['t in s','Höhe in m'],Z,k>0&&tt==null?k:-1);
+    const al='Mia wirft einen Ball mit 20 m/s senkrecht nach oben. '+(k?`Nach ${k} Sekunde${k>1?'n':''} ist er ${h(k)} m hoch.`:'Der Ball ist noch am Boden.')+' Tabelle: '+Z.filter(z=>z[1]!=null).map(z=>`t = ${z[0]} s: ${z[1]} m`).join(', ');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}"><defs><marker id="qgPf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a04000"/></marker></defs>${s}</svg>`}
+  function text(){if(!k){pf.textContent='Der Ball ist noch am Boden (t = 0)';pd.textContent='Drück „▶ 1. Sekunde“: Mia wirft.';return}
+    const m=h(k);pf.textContent=`Nach ${k} s: Höhe ≈ 20 · ${k} − 5 · ${k}² = ${m} m`;
+    pd.textContent=k===1?'Der Ball steigt, wird aber langsamer.':k===2?'Nach 2 s ist er am höchsten Punkt, 20 m hoch.':k===3?'Jetzt fällt er: nach 3 s wieder 15 m hoch, so hoch wie nach 1 s.':'Nach 4 s ist der Ball wieder am Boden: Die Höhe ist 0, wie beim Abwurf (t = 0). Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ 1. Sekunde','▶ 2. Sekunde','▶ 3. Sekunde','▶ 4. Sekunde','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=4){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;const t1=k;k=k+1;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    const t0=performance.now(),D=1100;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=t1+u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -8069,7 +8179,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -8882,6 +8992,10 @@ const SK_KURZ = {
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
+  'v-m5-vektoren3d': [
+    '¶**Probier es aus:** Schick die Fliege',
+    ' Klick in der Animation der Reihe nach auf die drei Knöpfe.'
+  ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
@@ -9000,8 +9114,14 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M3 */
+  qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
+  qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
+  raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
+  betrag3d: { k: '3 Der Faden', t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): am Boden √(4² + 4²) = √32, dann hinauf √(32 + 2²) = √36 = 6 m.' },
+  spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },

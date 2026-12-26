@@ -1,6 +1,81 @@
 /* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
  {
+  "id": "v-m3-qg-sonder",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
+  "titel": "Sonderfälle: Wurzelziehen und Herausheben",
+  "beschr": "Ausflug zum Aussichtsturm: Mia lässt einen Stein 45 m fallen (5 · t² = 45) und wirft einen Ball senkrecht nach oben (20 · t − 5 · t² = 0). Allgemeine Form und Koeffizienten, Wurzelziehen mit ±, zwei, eine oder keine Lösung, Herausheben, Produkt-Null-Satz, Produktform und Lösungen im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Mia steht oben auf einem Aussichtsturm, 45 m über der Wiese, und lässt einen Stein fallen. Ohne Luftwiderstand gilt für den Fallweg s (in m) nach t Sekunden ungefähr\n\n~ s ≈ 5 · t²\n\nDie 5 kommt aus der Physik: Mit der Fallbeschleunigung g ≈ 10 m/s² ist s = [[g | 2]] · t².\n\n**Wie lange fällt der Stein, bis er unten ist?**\n\n[[Klick]]\n\nUnten ist der Stein, wenn er 45 m gefallen ist. Gesucht ist also die Zeit t mit\n\n~ 5 · t² = 45\n\nProbieren wir Sekunde für Sekunde: Wie weit ist der Stein nach 1 s, nach 2 s und nach 3 s gefallen?\n\n[[Animation qgfall]]\n\nNach 3 s ist er unten. **Probe:** 5 · 3² = 5 · 9 = 45 ✓. Auffällig: Nach doppelter Zeit ist der Fallweg viermal so lang, denn die Zeit steht im Quadrat.\n\nIn der Gleichung 5 · t² = 45 kommt die Unbekannte im Quadrat vor. So eine Gleichung heißt **quadratische Gleichung**. Probieren klappt nur bei schönen Zahlen. In diesem Lernpfad lernst du zwei einfache Fälle, die man ohne Probieren sicher löst: **Wurzelziehen** und **Herausheben**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist eine quadratische Gleichung?",
+    "text": "Jede quadratische Gleichung kann man so umformen, dass rechts 0 steht. Bei Mias Stein:\n\n~ 5t² = 45 | − 45\n~ 5t² − 45 = 0\n\nLinks stehen dann höchstens drei Glieder: eines mit x² (hier t²), eines mit x allein und eines ohne x. Die Zahlen davor heißen **Koeffizienten** a, b und c:\n\n| Gleichung | a | b | c |\n| 2x² + 3x − 5 = 0 | 2 | 3 | −5 |\n| x² − 7x = 0 | 1 | −7 | 0 |\n| 5t² − 45 = 0 | 5 | 0 | −45 |\n| −x² + 4 = 0 | −1 | 0 | 4 |\n\nFehlt ein Glied, ist sein Koeffizient 0. Vor x² steht unsichtbar eine 1, vor −x² eine −1.\n\n> **Quadratische Gleichung (allgemeine Form)**\n> ~ a · x² + b · x + c = 0 mit a ≠ 0\n> a, b und c sind feste Zahlen, die Koeffizienten. c heißt auch konstantes Glied. Wäre a = 0, fiele x² weg, und die Gleichung wäre linear.\n\n**Kurz nachgedacht:** Ist (x + 1)² = x² + 5 eine quadratische Gleichung?\n\n[[Klick]]\n\nNein! Erst ausmultiplizieren und ordnen, dann entscheiden:\n\n~ x² + 2x + 1 = x² + 5 | − x²\n~ 2x + 1 = 5 | − 1\n~ 2x = 4 | : 2\n~ x = 2\n\nx² fällt weg, die Gleichung ist linear, L = {2}."
+   },
+   {
+    "typ": "text",
+    "titel": "Fall b = 0: Wurzelziehen",
+    "text": "Zurück zu Mias Stein. **Löse 5t² = 45 ohne Probieren.**\n\n[[Klick]]\n\nEs gibt kein Glied mit t allein (b = 0). Dann bringt man t² allein auf eine Seite und zieht auf beiden Seiten die Wurzel:\n\n~ 5t² = 45 | : 5\n~ t² = 9 | ±√\n~ t = ±3\n~ L = {−3; 3}\n\nWarum ±? Nicht nur 3² = 9, auch (−3)² = 9. Beim Wurzelziehen gibt es darum zwei Lösungen.\n\n**Probe:** 5 · (−3)² = 5 · 9 = 45 ✓ und 5 · 3² = 45 ✓\n\n**Lösungen deuten:** Mathematisch hat die Gleichung zwei Lösungen. Im Kontext ist t die Zeit nach dem Loslassen, also nicht negativ. Nur t = 3 passt: Der Stein ist nach 3 Sekunden unten.\n\n> **Wurzelziehen (b = 0)**\n> Bring x² allein auf eine Seite. Ist die Zahl d auf der anderen Seite positiv, gibt es zwei Lösungen:\n> ~ x² = d ⇔ x = ±√d\n> Vergiss das ± nicht!"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei, eine oder keine Lösung",
+    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\nBei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge ist leer. Wer schon auf der rechten Seite eine negative Zahl sieht, ist fertig: L = { }.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n\nDie Gleichung hat zwei Lösungen, L = {−2; 2}.\n\n> **Lösungsfälle bei x² = d**\n> Ist d positiv, gibt es zwei Lösungen, nämlich √d und −√d. Ist d = 0, gibt es nur die Lösung 0. Ist d negativ, gibt es keine reelle Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Allgemeine Form und Wurzelziehen",
+    "aufgaben": [
+     "m3-qg1-koeff",
+     "m3-qg1-wurzel",
+     "m3-qg1-serie1",
+     "m3-qg1-faelle"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fall c = 0: Herausheben",
+    "text": "Unten auf der Wiese wirft Mia einen Ball senkrecht nach oben, mit 20 m/s. Wir rechnen so, als würde er in Bodenhöhe starten. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr\n\n~ h ≈ 20 · t − 5 · t²\n\n**Wann ist der Ball wieder am Boden?**\n\n[[Klick]]\n\nAm Boden ist die Höhe 0. Gesucht ist t mit\n\n~ 20t − 5t² = 0\n\nWieder Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2, 3 und 4 Sekunden?\n\n[[Animation qgwurf]]\n\nNach 4 s ist die Höhe wieder 0, und auch bei t = 0, beim Abwurf.\n\n**Ohne Probieren:** Hier fehlt das konstante Glied (c = 0). Beide Glieder enthalten t, auch der Faktor 5 steckt in beiden. Man hebt 5t heraus:\n\n~ 20t − 5t² = 0\n~ 5t · (4 − t) = 0\n\nEin Produkt ist nur dann 0, wenn ein Faktor 0 ist:\n\n~ 5t = 0 oder 4 − t = 0\n~ t = 0 oder t = 4\n~ L = {0; 4}\n\n**Probe:** 20 · 4 − 5 · 4² = 80 − 80 = 0 ✓\n\n**Lösungen deuten:** t = 0 ist der Abwurf, t = 4 die Landung. Der Ball ist 4 Sekunden in der Luft.\n\n> **Produkt-Null-Satz**\n> Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist:\n> ~ A · B = 0 ⇔ A = 0 oder B = 0\n\n> **Herausheben (c = 0)**\n> Bei a · x² + b · x = 0 hebt man x heraus:\n> ~ x · (a · x + b) = 0\n> Mit dem Produkt-Null-Satz folgt x = 0 oder a · x + b = 0. Eine Lösung ist also immer 0.\n\n**Typischer Fehler:** durch t dividieren. Aus 20t − 5t² = 0 wird dann 20 − 5t = 0, also nur t = 4. Die Lösung t = 0 geht verloren! Durch t darf man nicht dividieren, weil t auch 0 sein kann."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen in Produktform",
+    "text": "**Löse (x − 3) · (x + 5) = 0. Musst du dafür ausmultiplizieren?**\n\n[[Klick]]\n\nNein! Links steht schon ein Produkt, rechts 0. Mit dem Produkt-Null-Satz:\n\n~ x − 3 = 0 oder x + 5 = 0\n~ x = 3 oder x = −5\n~ L = {−5; 3}\n\nAusmultipliziert wäre es x² + 2x − 15 = 0. Diese Gleichung lässt sich weder durch Wurzelziehen noch durch Herausheben lösen. Dafür gibt es die Lösungsformel, die du im nächsten Lernpfad kennenlernst.\n\n**Achtung:** Der Produkt-Null-Satz gilt nur, wenn auf der anderen Seite 0 steht. Bei (x − 3) · (x + 5) = 9 folgt nicht x − 3 = 9! Probe mit x = 12: 9 · 17 = 153, nicht 9.\n\nAuch bei x · (x − 5) = 2x muss man zuerst ausmultiplizieren und alles auf eine Seite bringen:\n\n~ x² − 5x = 2x | − 2x\n~ x² − 7x = 0\n~ x · (x − 7) = 0\n~ L = {0; 7}"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Herausheben und Produkt-Null-Satz",
+    "aufgaben": [
+     "m3-qg1-heraus",
+     "m3-qg1-serie2",
+     "m3-qg1-zahl",
+     "m3-qg1-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Fall | Vorgehen und Beispiel |\n| b = 0 | x² allein, dann ±√. 5t² = 45, t² = 9, L = {−3; 3} |\n| c = 0 | x herausheben, Produkt-Null-Satz. 20t − 5t² = 5t · (4 − t) = 0, L = {0; 4} |\n| Produkt = 0 | Produkt-Null-Satz direkt. (x − 3) · (x + 5) = 0, L = {−5; 3} |\n\n| Fall bei x² = d | Lösungsmenge |\n| d > 0 | zwei Lösungen, L = {−√d; √d} |\n| d = 0 | eine Lösung, L = {0} |\n| d < 0 | keine reelle Lösung, L = { } |\n\nIm Kontext prüfen, welche Lösungen passen: Eine Fallzeit ist nicht negativ, t = 0 ist oft der Start.\n\n**Typische Fehler:** beim Wurzelziehen das ± vergessen; durch x dividieren (die Lösung 0 geht verloren); den Produkt-Null-Satz verwenden, obwohl auf der anderen Seite nicht 0 steht; bei (x + 2)² das mittlere Glied der binomischen Formel vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg1-st-serie",
+     "m3-qg1-st-2aus5",
+     "m3-qg1-st-luecke",
+     "m3-qg1-st-brems"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m4-tupel",
   "m": 4,
   "v": 2,

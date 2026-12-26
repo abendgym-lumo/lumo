@@ -960,7 +960,7 @@ Die Fliege fliegt also etwa 2,45 m weit.
 
 A('Übung 1: Punkte, Vektoren, Länge', ['m5-v3-ecken', 'm5-v3-pfeil', 'm5-v3-laenge'])
 
-T('Rechnen mit Vektoren', """In der Animation kam die Fliege in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**
+T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**
 
 [[Klick]]
 
@@ -1001,7 +1001,7 @@ Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum s
 | H nach F | [[→HF]] = [[→a]] − [[→b]] |
 | E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |
 
-In der Animation ist A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
+Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
 
 ~ G = A + [[→a]] + [[→b]] + [[→c]] = (3 + 0 − 3 − 1 | 0 + 5 + 1 + 1 | 0 + 0 + 0 + 3) = (−1 | 7 | 3)
 
@@ -1047,7 +1047,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
 
-_V3_FERTIG = False  # erst nach den Tests freischalten
+_V3_FERTIG = False  # 3D geparkt (Johannes 18:34: zuerst M3); vor dem Freischalten Tests laufen lassen
 if _V3_FERTIG:
   PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
@@ -1061,7 +1061,7 @@ PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgab
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
 PKV_EIGEN = {'mehrstufig': (2, 'Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
              'grundbegriffe': (2, 'Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
-for _kurz, _titel, _zus, _ids in [
+_PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
    ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2']),
@@ -1076,7 +1076,12 @@ for _kurz, _titel, _zus, _ids in [
    ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),
   ('streuung', 'Streuung und Boxplot',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]:
+   ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]
+if _V3_FERTIG:
+  _PK_LISTE.append(('vektoren3d', 'Vektoren im Raum',
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).',
+   ['m5-pk-v3-punkt', 'm5-pk-v3-abstand', 'm5-pk-v3-2aus5', 'm5-pk-v3-zuord', 'm5-pk-v3-luecke', 'm5-pk-v3-karton', 'm5-pk-v3-param', 'm5-pk-v3-t2']))
+for _kurz, _titel, _zus, _ids in _PK_LISTE:
     _pv, _pn = PKV_EIGEN.get(_kurz, (PKV_M5, PKNEU_M5))
     PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': _pv, 'neu': _pn, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

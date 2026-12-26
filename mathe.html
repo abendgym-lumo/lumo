@@ -1099,6 +1099,124 @@ const BANK=[
 {id:'m-ip-graph',stufe:'basis',typ:'mc',m:3,th:'Indirekte Proportionalität',ti:'Zusammenhang erkennen',text:'Welcher Zusammenhang ist im Diagramm dargestellt?',graph:{x:'x',y:'y',xmin:0,xmax:12,ymin:0,ymax:12,xstep:2,ystep:2,kurven:[{f:'12/x',von:1,bis:12}]},opts:['indirekt proportional (y = [[12 | x]])','direkt proportional','linear fallend','quadratisch'],fb:['','Direkt proportional wäre eine Gerade durch den Ursprung.','Eine lineare Funktion hätte eine gerade Linie.','Eine Parabel hat einen Scheitel; diese Kurve fällt immer langsamer.'],hint:'Prüfe: Doppelt so großes x → halb so großes y?',lsg:'x · y ist immer 12 (z. B. 2 · 6, 3 · 4, 6 · 2). Das ist indirekte Proportionalität; der Graph ist eine Hyperbel.'},
 {id:'m-trig-sin',lsgSkizze:{alt:'Skizze: rechtwinkeliges Dreieck mit Hypotenuse c = {c} cm, Winkel α = 30° bei A, gesucht die Gegenkathete a von α.',pkt:{A:[0,0],C:[8,0],B:[8,4.62]},flaeche:[{p:['A','C','B']}],linien:[{von:'A',bis:'C',farbe:'#1f4e9e',t:'b'},{von:'C',bis:'B',farbe:'#c0392b',t:'a = ?'},{von:'A',bis:'B',farbe:'#1e8449',t:'c = {c} cm'}],recht:[{p:'C',a:'A',b:'B'}],winkel:[{p:'A',a:'C',b:'B',t:'30°',r:50}],namen:['A','B','C'],unter:'a ist die Gegenkathete von α, c die Hypotenuse: sin 30° = [[a | c]], also a = c · sin 30° = {c} · 0,5 = {=c/2} cm.'},stufe:'training',m:3,th:'Trigonometrie',ti:'Gegenkathete berechnen',text:'In einem rechtwinkeligen Dreieck ist die Hypotenuse c = {c} cm lang, der Winkel α beträgt 30°. Berechne die Gegenkathete a von α.',vars:{c:{w:[6,8,10,12,20]}},f:'c*sind(30)/100',u:'cm',std:'cm',hint:'sin α = Gegenkathete von α : Hypotenuse. sin 30° = 0,5.',lsg:'a = c · sin 30° = {c} · 0,5 = {=ERG} cm',err:[['c*cosd(30)/100','c · cos 30° ist die Ankathete von α. Zur Gegenkathete von α gehört der Sinus.'],['c*tand(30)/100','Der Tangens verbindet die beiden Katheten, nicht Kathete und Hypotenuse.']]},
 {id:'m-trig-tan',lsgSkizze:{alt:'Skizze: rechtwinkeliges Dreieck mit Winkel α, Ankathete von α unten, Gegenkathete von α rechts, Hypotenuse.',pad:[34,190,44,40],pkt:{A:[0,0],C:[8,0],B:[8,5]},flaeche:[{p:['A','C','B']}],linien:[{von:'A',bis:'C',farbe:'#1f4e9e',t:'Ankathete von α'},{von:'C',bis:'B',farbe:'#c0392b',t:'Gegenkathete von α'},{von:'A',bis:'B',farbe:'#1e8449',t:'Hypotenuse'}],recht:[{p:'C',a:'A',b:'B'}],winkel:[{p:'A',a:'C',b:'B',t:'α',r:46}],unter:'tan α = [[Gegenkathete von α | Ankathete von α]]. Beim Tangens kommt die Hypotenuse nicht vor.'},stufe:'basis',typ:'mc',m:3,th:'Trigonometrie',ti:'Was ist der Tangens?',text:'In einem rechtwinkeligen Dreieck ist tan α gleich …',opts:['Gegenkathete von α : Ankathete von α','Ankathete von α : Gegenkathete von α','Gegenkathete von α : Hypotenuse','Ankathete von α : Hypotenuse'],fb:['','Das ist der Kehrwert, also [[1 | tan α]].','Das ist sin α.','Das ist cos α.'],hint:'Beim Tangens kommt die Hypotenuse nicht vor.',lsg:'sin α = Gegenkathete von α : Hypotenuse\ncos α = Ankathete von α : Hypotenuse\ntan α = Gegenkathete von α : Ankathete von α'},
+/* ===== M3 Erweiterung (Dez 2026): Lernpfade Quadratische Gleichungen ===== */
+/* --- Sonderfälle: Wurzelziehen und Herausheben (v-m3-qg-sonder), Johannes 26.12.2026, 18:34. Bis M5 klassische Schularbeiten (17:51): mehr Trainingsaufgaben wie im Schulbuch --- */
+{id:'m3-qg1-koeff',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Allgemeine Form und Koeffizienten',text:'Bring die Gleichung (x + 2)² = 3x + 10 auf die allgemeine Form a · x² + b · x + c = 0 und lies die Koeffizienten a, b und c ab. Ergänze dazu die Rechnung.',
+ formel:true,tab:[['(x + 2)² = x² +','?4','· x +','?4'],['a =','?1'],['b =','?1'],['c =','?−6']],gen:0,
+ fol:{3:'c0-3',4:'c1-10'},
+ fb:['Binomische Formel: (x + 2)² = x² + 2 · x · 2 + 2².','Das letzte Glied der binomischen Formel ist 2² = 4.','a ist die Zahl vor x².','Bring 3x auf die linke Seite: 4x − 3x.','Bring 10 auf die linke Seite: 4 − 10.'],
+ fe:{0:[['2','Das mittlere Glied der binomischen Formel ist 2 · x · 2 = 4x.'],['0','(x + 2)² ist nicht x² + 4. Es fehlt das mittlere Glied 2 · x · 2 = 4x.']],1:[['2','Das letzte Glied ist 2² = 4.']],3:[['7','3x wird auf beiden Seiten abgezogen, nicht addiert: 4x − 3x = x.']],4:[['14','10 wird auf beiden Seiten abgezogen: 4 − 10 = −6.'],['6','4 − 10 ergibt −6, das Vorzeichen ist minus.']]},
+ hint:'Multipliziere zuerst (x + 2)² mit der binomischen Formel aus. Dann bring alles auf die linke Seite, sodass rechts 0 steht.',
+ lsg:'(x + 2)² = x² + 4x + 4\nx² + 4x + 4 = 3x + 10 | − 3x − 10\nx² + x − 6 = 0\na = 1, b = 1, c = −6'},
+{id:'m3-qg1-wurzel',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Lösen durch Wurzelziehen',text:'Löse die Gleichung 3x² − 75 = 0. Ergänze die Rechnung.',
+ formel:true,tab:[['3x² − 75 = 0','| + 75'],['3x² =','?75','| : 3'],['x² =','?25','| ±√'],['x = ±','?5'],['L = {','?−5',';','?5','}']],gen:0,
+ fol:{1:'c0/3',2:'sqrt(c1)',3:'-c2',4:'c2'},
+ fb:['Auf beiden Seiten + 75: Links fällt − 75 weg.','Auf beiden Seiten durch 3 dividieren.','Welche positive Zahl ergibt quadriert 25?','Die negative Lösung steht vorne.','Die positive Lösung steht hinten.'],
+ fe:{0:[['−75','Auf beiden Seiten + 75 rechnen: Rechts steht dann 0 + 75 = 75.']],1:[['72','Hier wird durch 3 dividiert, nicht 3 abgezogen: 75 : 3 = 25.'],['225','Durch 3 dividieren, nicht mit 3 multiplizieren.']],2:[['12.5','Wurzel ziehen heißt nicht halbieren: √25 = 5, denn 5 · 5 = 25.']],3:[['5','Die kleinere Lösung steht vorne, und sie ist negativ: Auch (−5)² = 25.']]},
+ hint:'Bring x² allein auf eine Seite. Beim Wurzelziehen gibt es zwei Lösungen, eine positive und eine negative.',
+ lsg:'3x² − 75 = 0 | + 75\n3x² = 75 | : 3\nx² = 25 | ±√\nx = ±5\nL = {−5; 5}\nProbe: 3 · (−5)² − 75 = 3 · 25 − 75 = 0 ✓'},
+{id:'m3-qg1-serie1',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Vier Gleichungen mit Wurzelziehen',text:'Löse die Gleichungen a) x² = 49; b) 2x² − 32 = 0; c) 4x² = 9; d) 3x² − 21 = 0. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst. Runde bei d) auf zwei Nachkommastellen.',
+ formel:true,tab:[['a) L = {','?−7',';','?7','}'],['b) L = {','?−4',';','?4','}'],['c) L = {','?−1,5',';','?1,5','}'],['d) L = {','?−2,65',';','?2,65','}']],gen:[0,0,0,0,0,0,0.01,0.01],
+ fb:['x² = 49 | ±√','x² = 49 | ±√','Zuerst 2x² = 32, dann x² = 16.','Zuerst 2x² = 32, dann x² = 16.','x² = 9 : 4 = 2,25','x² = 9 : 4 = 2,25','Zuerst 3x² = 21, dann x² = 7 und x = ±√7.','Zuerst 3x² = 21, dann x² = 7 und x = ±√7.'],
+ fe:{0:[['7','Die negative Lösung steht vorne: Auch (−7)² = 49.']],2:[['4','Die negative Lösung steht vorne: Auch (−4)² = 16.']],4:[['−2.25','Hier fehlt das Wurzelziehen: x² = 2,25, also x = ±1,5.'],['−4.5','x² = 9 : 4 = 2,25, dann die Wurzel: x = ±1,5.']],5:[['2.25','Hier fehlt das Wurzelziehen: x² = 2,25, also x = ±1,5.']],7:[['7','Das ist x². Gesucht ist x = √7 ≈ 2,65.']]},
+ hint:'Jedes Mal: x² allein auf eine Seite bringen, dann auf beiden Seiten ±√.',
+ lsg:'a) x² = 49 | ±√\nx = ±7, L = {−7; 7}\nb) 2x² − 32 = 0 | + 32\n2x² = 32 | : 2\nx² = 16 | ±√\nx = ±4, L = {−4; 4}\nc) 4x² = 9 | : 4\nx² = 2,25 | ±√\nx = ±1,5, L = {−1,5; 1,5}\nd) 3x² − 21 = 0 | + 21\n3x² = 21 | : 3\nx² = 7 | ±√\nx = ±√7, L = {−√7; √7} ≈ {−2,65; 2,65}'},
+{id:'m3-qg1-faelle',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Keine reelle Lösung',text:'Welche zwei der folgenden Gleichungen haben keine reelle Lösung?',
+ opts:['x² + 9 = 0','−3x² = 12','x² − 9 = 0','x² = 0','5 − x² = 1'],
+ fb:['','','x² − 9 = 0 ergibt x² = 9, also zwei Lösungen: x = ±3.','x = 0 ist eine Lösung. Die Gleichung hat genau eine Lösung.','Umgeformt ist x² = 4, also x = ±2. Das Minus vor x² täuscht.'],
+ hint:'Forme jede Gleichung zu x² = d um. Ist d negativ, gibt es keine reelle Lösung.',
+ lsg:'x² + 9 = 0 → x² = −9: keine reelle Lösung\n−3x² = 12 → x² = −4: keine reelle Lösung\nx² − 9 = 0 → x² = 9: L = {−3; 3}\nx² = 0: L = {0}\n5 − x² = 1 → x² = 4: L = {−2; 2}'},
+{id:'m3-qg1-heraus',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Lösen durch Herausheben',text:'Löse die Gleichung 3x² − 12x = 0 durch Herausheben. Ergänze die Rechnung.',
+ formel:true,tab:[['3x² − 12x = 0'],['3x · (x −','?4',') = 0'],['L = {','?0',';','?4','}']],gen:0,
+ fol:{2:'c0'},
+ fb:['Dividiere jedes Glied durch 3x: 12x : 3x = 4.','Der Faktor 3x ist null für x = 0.','Der Faktor x − 4 ist null für x = 4.'],
+ fe:{0:[['12','Beim Herausheben dividierst du jedes Glied durch 3x: 12x : 3x = 4.'],['−4','3x · (x + 4) wäre 3x² + 12x. Hier steht aber − 12x.']],1:[['4','Die kleinere Lösung steht vorne: 3x = 0 ergibt x = 0.']],2:[['−4','x − 4 = 0 ergibt x = 4, nicht −4.']]},
+ hint:'Beide Glieder enthalten 3x. Heb 3x heraus und verwende den Produkt-Null-Satz.',
+ lsg:'3x² − 12x = 0\n3x · (x − 4) = 0\n3x = 0 oder x − 4 = 0\nx = 0 oder x = 4\nL = {0; 4}\nProbe: 3 · 4² − 12 · 4 = 48 − 48 = 0 ✓'},
+{id:'m3-qg1-serie2',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Vier Gleichungen mit Herausheben',text:'Löse die Gleichungen a) x² − 6x = 0; b) 2x² + 10x = 0; c) (x − 2) · (x + 7) = 0; d) 4x² = 6x. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?0',';','?6','}'],['b) L = {','?−5',';','?0','}'],['c) L = {','?−7',';','?2','}'],['d) L = {','?0',';','?1,5','}']],gen:0,
+ fb:['x · (x − 6) = 0','x · (x − 6) = 0','2x · (x + 5) = 0','2x · (x + 5) = 0','x − 2 = 0 oder x + 7 = 0','x − 2 = 0 oder x + 7 = 0','Zuerst alles auf eine Seite: 4x² − 6x = 0, dann 2x · (2x − 3) = 0.','Zuerst alles auf eine Seite: 4x² − 6x = 0, dann 2x · (2x − 3) = 0.'],
+ fe:{1:[['−6','x − 6 = 0 ergibt x = 6, nicht −6.']],2:[['5','x + 5 = 0 ergibt x = −5.']],4:[['2','Die kleinere Lösung steht vorne: x + 7 = 0 ergibt x = −7.'],['7','x + 7 = 0 ergibt x = −7.']],5:[['−2','x − 2 = 0 ergibt x = 2.']],6:[['1.5','Auch x = 0 löst die Gleichung, sie steht vorne. Wer durch x dividiert, verliert sie.']]},
+ hint:'Alles auf eine Seite bringen, sodass rechts 0 steht. Dann x herausheben oder gleich den Produkt-Null-Satz verwenden.',
+ lsg:'a) x · (x − 6) = 0\nx = 0 oder x = 6, L = {0; 6}\nb) 2x · (x + 5) = 0\nx = 0 oder x = −5, L = {−5; 0}\nc) x − 2 = 0 oder x + 7 = 0\nx = 2 oder x = −7, L = {−7; 2}\nd) 4x² = 6x | − 6x\n4x² − 6x = 0\n2x · (2x − 3) = 0\nx = 0 oder 2x = 3, also x = 1,5\nL = {0; 1,5}'},
+{id:'m3-qg1-zahl',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Eine gesuchte Zahl',text:'Das Doppelte des Quadrats einer Zahl ist gleich dem Siebenfachen der Zahl. Stelle eine Gleichung auf und bestimme alle Zahlen, für die das stimmt. Die kleinere Zahl steht vorne.',
+ formel:true,tab:[['L = {','?0',';','?3,5','}']],gen:0,
+ fb:['Auch 0 erfüllt die Bedingung: 2 · 0² = 7 · 0.','2x² − 7x = x · (2x − 7) = 0, also 2x − 7 = 0.'],
+ fe:{0:[['3.5','Die kleinere Zahl steht vorne: Auch x = 0 passt, denn 2 · 0² = 0 = 7 · 0.']],1:[['7','2x − 7 = 0 ergibt x = 7 : 2 = 3,5.'],['2/7','2x − 7 = 0 ergibt x = 7 : 2, nicht 2 : 7.']]},
+ hint:'Die Gleichung lautet 2 · x² = 7 · x. Nicht durch x dividieren, sondern alles nach links bringen und x herausheben.',
+ lsg:'2x² = 7x | − 7x\n2x² − 7x = 0\nx · (2x − 7) = 0\nx = 0 oder 2x − 7 = 0, also x = 3,5\nL = {0; 3,5}\nProbe: 2 · 3,5² = 2 · 12,25 = 24,5 und 7 · 3,5 = 24,5 ✓'},
+{id:'m3-qg1-param',typ:'mc',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Gleichung mit Parameter',text:'Gegeben ist die Gleichung x² = a · x mit dem Parameter a ∈ ℝ, a ≠ 0. Welche Lösungsmenge hat die Gleichung?',
+ opts:['L = {0; a}','L = {a}','L = {−a; a}','L = {−a; 0}','L = {0; √a}'],
+ fb:['','Wer durch x dividiert, verliert die Lösung x = 0.','Das wäre die Lösungsmenge von x² = a². Hier steht aber a · x auf der rechten Seite.','x · (x − a) = 0 ergibt x − a = 0, also x = a und nicht −a.','Wurzelziehen hilft nur, wenn kein Glied mit x allein vorkommt. Hier hilft Herausheben.'],
+ hint:'Bring a · x nach links und heb x heraus.',
+ lsg:'x² = a · x | − a · x\nx² − a · x = 0\nx · (x − a) = 0\nx = 0 oder x = a\nL = {0; a}\nProbe mit a = 3: x² = 3x hat die Lösungen 0 und 3 ✓'},
+{id:'m3-qg1-st-serie',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gemischte Gleichungen',text:'Löse die Gleichungen a) 5x² − 80 = 0; b) x² + 8x = 0; c) (2x − 1) · (x + 3) = 0; d) x · (x − 5) = 2x. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?−4',';','?4','}'],['b) L = {','?−8',';','?0','}'],['c) L = {','?−3',';','?0,5','}'],['d) L = {','?0',';','?7','}']],gen:0,
+ fb:['5x² = 80, x² = 16','5x² = 80, x² = 16','x · (x + 8) = 0','x · (x + 8) = 0','2x − 1 = 0 oder x + 3 = 0','2x − 1 = 0 oder x + 3 = 0','Ausmultiplizieren und alles nach links: x² − 7x = 0.','Ausmultiplizieren und alles nach links: x² − 7x = 0.'],
+ fe:{0:[['4','Die negative Lösung steht vorne: Auch (−4)² = 16.']],1:[['8','x + 8 = 0 ergibt x = −8.']],3:[['1','2x − 1 = 0 ergibt 2x = 1, also x = 0,5.'],['−0.5','2x − 1 = 0 ergibt x = 0,5, nicht −0,5.']],7:[['5','Der Produkt-Null-Satz gilt nur, wenn rechts 0 steht. Erst ausmultiplizieren: x² − 5x = 2x, also x² − 7x = 0.'],['2','Der Produkt-Null-Satz gilt nur, wenn rechts 0 steht. Erst ausmultiplizieren: x² − 5x = 2x, also x² − 7x = 0.']],6:[['7','Auch x = 0 löst die Gleichung, sie steht vorne. Wer durch x dividiert, verliert sie.']]},
+ hint:'Bei jeder Gleichung zuerst entscheiden: Wurzelziehen, Herausheben oder Produkt-Null-Satz? Bei d) zuerst ausmultiplizieren.',
+ lsg:'a) 5x² − 80 = 0 | + 80\n5x² = 80 | : 5\nx² = 16 | ±√\nL = {−4; 4}\nb) x · (x + 8) = 0\nL = {−8; 0}\nc) 2x − 1 = 0 oder x + 3 = 0\nx = 0,5 oder x = −3, L = {−3; 0,5}\nd) x² − 5x = 2x | − 2x\nx² − 7x = 0\nx · (x − 7) = 0\nL = {0; 7}'},
+{id:'m3-qg1-st-2aus5',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Gleiche Lösungsmenge',text:'Welche zwei Gleichungen haben die Lösungsmenge L = {−4; 4}?',
+ opts:['x² − 16 = 0','3x² = 48','x² + 16 = 0','x² = 8','(x − 4)² = 0'],
+ fb:['','','x² = −16 hat keine reelle Lösung.','x² = 8 ergibt x = ±√8 ≈ ±2,83.','(x − 4)² = 0 hat nur die Lösung 4, denn x − 4 = 0.'],
+ hint:'Forme jede Gleichung um oder setze −4 und 4 ein (Probe).',
+ lsg:'x² − 16 = 0 → x² = 16 → x = ±4 ✓\n3x² = 48 → x² = 16 → x = ±4 ✓\nx² + 16 = 0 → x² = −16: keine reelle Lösung\nx² = 8 → x = ±√8\n(x − 4)² = 0 → x − 4 = 0 → L = {4}'},
+{id:'m3-qg1-st-luecke',typ:'luecke',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungsfälle mit Parametern',text:'Gegeben ist die Gleichung a · x² + c = 0 mit a, c ∈ ℝ und a ≠ 0. Die Gleichung hat genau dann zwei reelle Lösungen, wenn {{a und c verschiedene Vorzeichen haben|a und c dasselbe Vorzeichen haben|c gleich null ist}}. Ist c gleich null, so hat sie {{genau eine Lösung|zwei Lösungen|keine Lösung}}.',
+ fb:['Umgeformt: x² = −c : a. Das ist positiv, wenn a und c verschiedene Vorzeichen haben.','Mit c = 0 bleibt a · x² = 0, also x² = 0 und nur x = 0.'],
+ hint:'Forme zu x² = … um. Wann ist die rechte Seite positiv?',
+ lsg:'a · x² + c = 0 | − c\na · x² = −c | : a\nx² = −c : a\nZwei Lösungen gibt es, wenn −c : a > 0 ist, also wenn a und c verschiedene Vorzeichen haben (z. B. 2x² − 8 = 0, L = {−2; 2}).\nMit c = 0: x² = 0, L = {0}, genau eine Lösung.'},
+{id:'m3-qg1-st-brems',typ:'teile',m:3,th:'Quadratische Gleichungen',stufe:'training',format:'typ2',gk:'AG 2.3',ti:'Bremsweg (Typ 2)',
+ text:'In der Fahrschule lernt man eine Faustformel für den Bremsweg s (in m) eines Autos bei normaler Bremsung: s = (v : 10)². Dabei ist v die Geschwindigkeit in km/h vor dem Bremsen.',teile:[
+ {text:'Nach einem Unfall misst die Polizei einen Bremsweg von 36 m. Stelle eine Gleichung auf und berechne, wie schnell das Auto vor dem Bremsen war (in km/h).',f:'60',u:'',tol:0.01,pkt:1,lsg:'(v : 10)² = 36 | ±√\nv : 10 = ±6 | · 10\nv = ±60\nNur v = 60 passt, eine Geschwindigkeit ist hier positiv: Das Auto war 60 km/h schnell.',err:[['-60','Eine Geschwindigkeit ist hier positiv. Die Lösung −60 passt nicht zum Kontext.'],['6','v : 10 = 6, also v = 6 · 10 = 60.'],['360','Zuerst die Wurzel ziehen: v : 10 = 6, dann mal 10.']]},
+ {typ:'mc',text:'Wie ändert sich der Bremsweg nach dieser Faustformel, wenn man doppelt so schnell fährt?',opts:['Er wird viermal so lang.','Er wird doppelt so lang.','Er wird um 4 m länger.','Er bleibt gleich lang.','Er wird halb so lang.'],fb:['','Die Geschwindigkeit steht im Quadrat: (2 · v : 10)² = 4 · (v : 10)².','Es kommt auf das Vierfache an, nicht auf 4 m mehr.','Der Bremsweg hängt von v ab.','Schneller heißt längerer Bremsweg.'],pkt:1,lsg:'(2v : 10)² = 2² · (v : 10)² = 4 · (v : 10)²\nDoppelte Geschwindigkeit, vierfacher Bremsweg. Beispiel: 50 km/h → 25 m, 100 km/h → 100 m.'},
+ {text:'Auf nasser Straße rechnet man mit s = 1,5 · (v : 10)². Berechne, bei welcher Geschwindigkeit (in km/h) der Bremsweg auf nasser Straße 96 m beträgt.',f:'80',u:'',tol:0.01,pkt:1,lsg:'1,5 · (v : 10)² = 96 | : 1,5\n(v : 10)² = 64 | ±√\nv : 10 = ±8 | · 10\nv = ±80\nNur v = 80 passt: Bei 80 km/h beträgt der Bremsweg auf nasser Straße 96 m.',err:[['-80','Eine Geschwindigkeit ist hier positiv. Die Lösung −80 passt nicht zum Kontext.'],['98','Zuerst durch 1,5 dividieren: (v : 10)² = 64.'],['8','v : 10 = 8, also v = 80.']]},
+ {typ:'mc',text:'Ein Auto soll bei normaler Bremsung nach höchstens b Metern stehen. Mit welchem Ausdruck berechnet man die höchste Geschwindigkeit v (in km/h), die dafür erlaubt ist?',opts:['v = 10 · √b','v = √(10 · b)','v = √b : 10','v = 10 · b²','v = 100 · b'],fb:['','Die 10 steht nicht unter der Wurzel: Aus v : 10 = √b folgt v = 10 · √b.','Nach v : 10 = √b wird mit 10 multipliziert, nicht dividiert.','Statt die Wurzel zu ziehen, wurde quadriert.','Probe mit b = 36: 100 · 36 = 3 600 km/h kann nicht stimmen.'],pkt:1,lsg:'(v : 10)² = b | √ (v ist positiv)\nv : 10 = √b | · 10\nv = 10 · √b\nProbe mit b = 36: v = 10 · 6 = 60 ✓ (wie bei a)'}],
+ hint:'Setz den Bremsweg in die Formel ein und löse die Gleichung durch Wurzelziehen. Prüfe dann, welche Lösung zum Kontext passt.'},
+/* --- Übung: Sonderfälle quadratischer Gleichungen (Aufgabenpaket), mehr klassische Trainingsaufgaben (bis M5 klassische Schularbeiten) --- */
+{id:'m3-pk-qg1-wurzel',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichungen durch Wurzelziehen lösen',text:'Löse die Gleichungen a) 2x² = 72; b) x² − 0,25 = 0; c) 50 − 2x² = 0; d) (x + 1)² = 2x + 10. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?−6',';','?6','}'],['b) L = {','?−0,5',';','?0,5','}'],['c) L = {','?−5',';','?5','}'],['d) L = {','?−3',';','?3','}']],gen:0,
+ fb:['x² = 36','x² = 36','x² = 0,25','x² = 0,25','2x² = 50, x² = 25','2x² = 50, x² = 25','Ausmultiplizieren: x² + 2x + 1 = 2x + 10, also x² = 9.','Ausmultiplizieren: x² + 2x + 1 = 2x + 10, also x² = 9.'],
+ fe:{0:[['6','Die negative Lösung steht vorne: Auch (−6)² = 36.']],2:[['−0.125','Nicht halbieren, sondern die Wurzel ziehen: √0,25 = 0,5.']],3:[['0.125','Nicht halbieren, sondern die Wurzel ziehen: √0,25 = 0,5.']],7:[['9','Das ist x². Gesucht ist x = √9 = 3.']]},
+ hint:'x² allein auf eine Seite bringen, dann ±√. Bei d) zuerst ausmultiplizieren.',
+ lsg:'a) 2x² = 72 | : 2\nx² = 36 | ±√\nL = {−6; 6}\nb) x² − 0,25 = 0 | + 0,25\nx² = 0,25 | ±√\nL = {−0,5; 0,5}\nc) 50 − 2x² = 0 | + 2x²\n50 = 2x² | : 2\n25 = x² | ±√\nL = {−5; 5}\nd) x² + 2x + 1 = 2x + 10 | − 2x − 1\nx² = 9 | ±√\nL = {−3; 3}'},
+{id:'m3-pk-qg1-heraus',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichungen durch Herausheben lösen',text:'Löse die Gleichungen a) x² + 9x = 0; b) 5x² = 20x; c) (x + 4) · (3x − 6) = 0; d) x · (x + 2) = 5x. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?−9',';','?0','}'],['b) L = {','?0',';','?4','}'],['c) L = {','?−4',';','?2','}'],['d) L = {','?0',';','?3','}']],gen:0,
+ fb:['x · (x + 9) = 0','x · (x + 9) = 0','5x² − 20x = 5x · (x − 4) = 0','5x² − 20x = 5x · (x − 4) = 0','x + 4 = 0 oder 3x − 6 = 0','x + 4 = 0 oder 3x − 6 = 0','Ausmultiplizieren und alles nach links: x² − 3x = 0.','Ausmultiplizieren und alles nach links: x² − 3x = 0.'],
+ fe:{0:[['9','x + 9 = 0 ergibt x = −9.']],2:[['4','Auch x = 0 löst die Gleichung, sie steht vorne. Wer durch x dividiert, verliert sie.']],5:[['6','3x − 6 = 0 ergibt 3x = 6, also x = 2.']],7:[['5','Der Produkt-Null-Satz gilt nur, wenn rechts 0 steht. Erst ausmultiplizieren: x² + 2x = 5x, also x² − 3x = 0.']]},
+ hint:'Alles auf eine Seite bringen, sodass rechts 0 steht. Dann herausheben oder den Produkt-Null-Satz verwenden.',
+ lsg:'a) x · (x + 9) = 0\nL = {−9; 0}\nb) 5x² = 20x | − 20x\n5x² − 20x = 0\n5x · (x − 4) = 0\nL = {0; 4}\nc) x + 4 = 0 oder 3x − 6 = 0\nx = −4 oder x = 2, L = {−4; 2}\nd) x² + 2x = 5x | − 5x\nx² − 3x = 0\nx · (x − 3) = 0\nL = {0; 3}'},
+{id:'m3-pk-qg1-klippe',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Klippenspringen',text:'Eine Klippenspringerin springt aus 20 m Höhe ins Meer. Ihr Fallweg s (in m) nach t Sekunden ist ungefähr s = 5 · t² (ohne Luftwiderstand). Berechne, nach wie vielen Sekunden sie ins Wasser eintaucht.',f:'2',u:'',tol:0.01,
+ hint:'Der Fallweg ist 20 m: 5 · t² = 20. Welche Lösung passt zum Sprung?',
+ lsg:'5t² = 20 | : 5\nt² = 4 | ±√\nt = ±2\nNur t = 2 passt, die Zeit nach dem Absprung ist positiv. Sie taucht nach 2 Sekunden ein.',
+ err:[['-2','Eine Zeit nach dem Absprung ist positiv. −2 löst die Gleichung, passt aber nicht zum Sprung.'],['4','Das ist t². Zieh noch die Wurzel: t = 2.'],['100','Gesucht ist die Zeit, nicht der Fallweg. Löse 5 · t² = 20 nach t.']]},
+{id:'m3-pk-qg1-grund',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Ein rechteckiges Grundstück',text:'Ein rechteckiges Grundstück ist dreimal so lang wie breit und hat einen Flächeninhalt von 1\u00a0200 m². Stelle eine Gleichung auf und berechne die Breite und die Länge.',
+ formel:true,tab:[['Breite =','?20','m'],['Länge =','?60','m']],gen:0,
+ fol:{1:'3*c0'},
+ fb:['Mit der Breite x ist die Länge 3x: x · 3x = 1 200.','Die Länge ist dreimal die Breite.'],
+ fe:{0:[['400','Das ist x². Die Breite ist √400 = 20 m.'],['−20','Eine Länge ist positiv: −20 passt nicht zum Grundstück.']]},
+ hint:'Nenne die Breite x. Dann ist die Länge 3x und der Flächeninhalt x · 3x.',
+ lsg:'Breite x, Länge 3x\nx · 3x = 1 200\n3x² = 1 200 | : 3\nx² = 400 | ±√\nx = ±20\nNur x = 20 passt. Breite 20 m, Länge 3 · 20 = 60 m.\nProbe: 20 · 60 = 1 200 ✓'},
+{id:'m3-pk-qg1-ball',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Ball senkrecht nach oben',text:'Ein Ball wird aus Bodenhöhe mit 15 m/s senkrecht nach oben geworfen. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr h = 15 · t − 5 · t². Berechne, nach wie vielen Sekunden er wieder am Boden ist.',f:'3',u:'',tol:0.01,
+ hint:'Am Boden ist h = 0. Heb 5t heraus.',
+ lsg:'15t − 5t² = 0\n5t · (3 − t) = 0\n5t = 0 oder 3 − t = 0\nt = 0 oder t = 3\nt = 0 ist der Abwurf. Nach 3 Sekunden ist der Ball wieder am Boden.',
+ err:[['0','t = 0 ist der Abwurf. Gesucht ist die zweite Lösung.'],['-3','3 − t = 0 ergibt t = 3, nicht −3.'],['1.5','Nach 1,5 s ist der Ball am höchsten Punkt. Gesucht ist, wann h = 0 ist.']]},
+{id:'m3-pk-qg1-2aus5',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Welche Gleichungen sind quadratisch?',text:'Welche zwei der folgenden Gleichungen sind quadratische Gleichungen in x?',
+ opts:['x · (x − 1) = 5','(x + 2)² = 3x','x² + 3x = x² − 1','(x − 1)² = x² + 4','x³ + x = 2'],
+ fb:['','','x² fällt auf beiden Seiten weg: 3x = −1 ist linear.','Ausmultipliziert: x² − 2x + 1 = x² + 4, also −2x = 3. Das ist linear.','x kommt in der dritten Potenz vor.'],
+ hint:'Multipliziere aus und bring alles auf eine Seite. Bleibt x² stehen (und keine höhere Potenz)?',
+ lsg:'x · (x − 1) = 5 → x² − x − 5 = 0: quadratisch ✓\n(x + 2)² = 3x → x² + x + 4 = 0: quadratisch ✓\nx² + 3x = x² − 1 → 3x = −1: linear\n(x − 1)² = x² + 4 → −2x − 3 = 0: linear\nx³ + x = 2: dritte Potenz, nicht quadratisch'},
+{id:'m3-pk-qg1-param',typ:'mc',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Ein Parameter vor x²',text:'Gegeben ist die Gleichung a · x² = 9 mit dem Parameter a ∈ ℝ, a ≠ 0. Welche Aussage ist richtig?',
+ opts:['Für jedes a > 0 hat die Gleichung zwei reelle Lösungen.','Für a = 9 hat die Gleichung die Lösungsmenge L = {3}.','Für jedes a < 0 hat die Gleichung zwei reelle Lösungen.','Für jedes a ≠ 0 hat die Gleichung genau eine Lösung.','Für a = 1 hat die Gleichung die Lösungsmenge L = {−9; 9}.'],
+ fb:['','Für a = 9 ist x² = 1, also L = {−1; 1}.','Für a < 0 ist x² = 9 : a negativ: keine reelle Lösung.','Für a > 0 gibt es zwei Lösungen, für a < 0 keine.','Für a = 1 ist x² = 9, also L = {−3; 3}.'],
+ hint:'Dividiere durch a: x² = 9 : a. Wann ist das positiv?',
+ lsg:'a · x² = 9 | : a\nx² = 9 : a\nFür a > 0 ist 9 : a positiv, also gibt es zwei Lösungen ±√(9 : a).\nBeispiele: a = 1 → L = {−3; 3}, a = 9 → L = {−1; 1}, a = −1 → x² = −9, keine reelle Lösung.'},
+{id:'m3-pk-qg1-t2',typ:'teile',m:3,th:'Quadratische Gleichungen',stufe:'training',format:'typ2',gk:'AG 2.3',ti:'Springbrunnen (Typ 2)',
+ text:'Ein Springbrunnen spritzt Wasser senkrecht nach oben. Ein Wassertropfen verlässt die Düse mit 10 m/s. Für seine Höhe h über der Düse (in m) nach t Sekunden gilt ungefähr h = 10 · t − 5 · t² (ohne Luftwiderstand).',teile:[
+ {text:'Berechne, nach wie vielen Sekunden der Tropfen wieder auf der Höhe der Düse ist.',f:'2',u:'',tol:0.01,pkt:1,lsg:'10t − 5t² = 0\n5t · (2 − t) = 0\nt = 0 oder t = 2\nt = 0 ist der Austritt aus der Düse. Nach 2 Sekunden ist der Tropfen wieder auf Düsenhöhe.',err:[['0','t = 0 ist der Austritt aus der Düse. Gesucht ist die zweite Lösung.'],['-2','2 − t = 0 ergibt t = 2.']]},
+ {text:'Berechne, wie hoch (in m) der Tropfen nach 1 Sekunde über der Düse ist.',f:'5',u:'',tol:0.01,pkt:1,lsg:'h = 10 · 1 − 5 · 1² = 10 − 5 = 5\nNach 1 Sekunde ist der Tropfen 5 m über der Düse, das ist sein höchster Punkt (genau in der Mitte zwischen 0 s und 2 s).',err:[['15','5 · t² wird abgezogen: 10 − 5 = 5.']]},
+ {typ:'mc',text:'Die Gleichung 10 · t − 5 · t² = 0 hat die Lösung t = 0. Was bedeutet diese Lösung im Kontext?',opts:['Der Tropfen verlässt gerade die Düse.','Der Tropfen ist am höchsten Punkt.','Der Tropfen fällt nach 0 Sekunden ins Becken.','Die Lösung ist falsch, weil man durch t dividieren muss.','Der Tropfen ist nie auf Düsenhöhe.'],fb:['','Am höchsten Punkt ist h = 5, nicht h = 0.','Zum Zeitpunkt 0 beginnt die Bewegung erst.','Durch t zu dividieren ist gerade der Fehler: Dabei geht t = 0 verloren.','Er ist zweimal auf Düsenhöhe: beim Austritt und nach 2 s.'],pkt:1,lsg:'h = 0 heißt: auf Düsenhöhe. Zum Zeitpunkt t = 0 verlässt der Tropfen gerade die Düse.'},
+ {typ:'mc',text:'Bei stärkerem Druck verlässt das Wasser die Düse mit v₀ m/s (v₀ > 0). Dann gilt h = v₀ · t − 5 · t². Nach welcher Zeit t ist der Tropfen wieder auf Düsenhöhe?',opts:['t = v₀ : 5','t = 5 : v₀','t = 5 · v₀','t = v₀ − 5','t = √(v₀ : 5)'],fb:['','Probe mit v₀ = 10: 5 : 10 = 0,5 s, richtig wäre 2 s.','Probe mit v₀ = 10: 5 · 10 = 50 s, richtig wäre 2 s.','Probe mit v₀ = 10: 10 − 5 = 5 s, richtig wäre 2 s.','Hier hilft Herausheben, nicht Wurzelziehen: t · (v₀ − 5t) = 0.'],pkt:1,lsg:'v₀ · t − 5t² = 0\nt · (v₀ − 5t) = 0\nt = 0 oder v₀ − 5t = 0, also t = v₀ : 5\nProbe mit v₀ = 10: t = 2 ✓ (wie bei a)'}],
+ hint:'Auf Düsenhöhe ist h = 0. Heb t (oder 5t) heraus und verwende den Produkt-Null-Satz.'},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -6024,6 +6142,81 @@ function syncP(){if(!st.editP||!$('#pTitel'))return;const p=st.editP;p.titel=$('
 const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
 const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
+ {
+  "id": "v-m3-qg-sonder",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
+  "titel": "Sonderfälle: Wurzelziehen und Herausheben",
+  "beschr": "Ausflug zum Aussichtsturm: Mia lässt einen Stein 45 m fallen (5 · t² = 45) und wirft einen Ball senkrecht nach oben (20 · t − 5 · t² = 0). Allgemeine Form und Koeffizienten, Wurzelziehen mit ±, zwei, eine oder keine Lösung, Herausheben, Produkt-Null-Satz, Produktform und Lösungen im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Mia steht oben auf einem Aussichtsturm, 45 m über der Wiese, und lässt einen Stein fallen. Ohne Luftwiderstand gilt für den Fallweg s (in m) nach t Sekunden ungefähr\n\n~ s ≈ 5 · t²\n\nDie 5 kommt aus der Physik: Mit der Fallbeschleunigung g ≈ 10 m/s² ist s = [[g | 2]] · t².\n\n**Wie lange fällt der Stein, bis er unten ist?**\n\n[[Klick]]\n\nUnten ist der Stein, wenn er 45 m gefallen ist. Gesucht ist also die Zeit t mit\n\n~ 5 · t² = 45\n\nProbieren wir Sekunde für Sekunde: Wie weit ist der Stein nach 1 s, nach 2 s und nach 3 s gefallen?\n\n[[Animation qgfall]]\n\nNach 3 s ist er unten. **Probe:** 5 · 3² = 5 · 9 = 45 ✓. Auffällig: Nach doppelter Zeit ist der Fallweg viermal so lang, denn die Zeit steht im Quadrat.\n\nIn der Gleichung 5 · t² = 45 kommt die Unbekannte im Quadrat vor. So eine Gleichung heißt **quadratische Gleichung**. Probieren klappt nur bei schönen Zahlen. In diesem Lernpfad lernst du zwei einfache Fälle, die man ohne Probieren sicher löst: **Wurzelziehen** und **Herausheben**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist eine quadratische Gleichung?",
+    "text": "Jede quadratische Gleichung kann man so umformen, dass rechts 0 steht. Bei Mias Stein:\n\n~ 5t² = 45 | − 45\n~ 5t² − 45 = 0\n\nLinks stehen dann höchstens drei Glieder: eines mit x² (hier t²), eines mit x allein und eines ohne x. Die Zahlen davor heißen **Koeffizienten** a, b und c:\n\n| Gleichung | a | b | c |\n| 2x² + 3x − 5 = 0 | 2 | 3 | −5 |\n| x² − 7x = 0 | 1 | −7 | 0 |\n| 5t² − 45 = 0 | 5 | 0 | −45 |\n| −x² + 4 = 0 | −1 | 0 | 4 |\n\nFehlt ein Glied, ist sein Koeffizient 0. Vor x² steht unsichtbar eine 1, vor −x² eine −1.\n\n> **Quadratische Gleichung (allgemeine Form)**\n> ~ a · x² + b · x + c = 0 mit a ≠ 0\n> a, b und c sind feste Zahlen, die Koeffizienten. c heißt auch konstantes Glied. Wäre a = 0, fiele x² weg, und die Gleichung wäre linear.\n\n**Kurz nachgedacht:** Ist (x + 1)² = x² + 5 eine quadratische Gleichung?\n\n[[Klick]]\n\nNein! Erst ausmultiplizieren und ordnen, dann entscheiden:\n\n~ x² + 2x + 1 = x² + 5 | − x²\n~ 2x + 1 = 5 | − 1\n~ 2x = 4 | : 2\n~ x = 2\n\nx² fällt weg, die Gleichung ist linear, L = {2}."
+   },
+   {
+    "typ": "text",
+    "titel": "Fall b = 0: Wurzelziehen",
+    "text": "Zurück zu Mias Stein. **Löse 5t² = 45 ohne Probieren.**\n\n[[Klick]]\n\nEs gibt kein Glied mit t allein (b = 0). Dann bringt man t² allein auf eine Seite und zieht auf beiden Seiten die Wurzel:\n\n~ 5t² = 45 | : 5\n~ t² = 9 | ±√\n~ t = ±3\n~ L = {−3; 3}\n\nWarum ±? Nicht nur 3² = 9, auch (−3)² = 9. Beim Wurzelziehen gibt es darum zwei Lösungen.\n\n**Probe:** 5 · (−3)² = 5 · 9 = 45 ✓ und 5 · 3² = 45 ✓\n\n**Lösungen deuten:** Mathematisch hat die Gleichung zwei Lösungen. Im Kontext ist t die Zeit nach dem Loslassen, also nicht negativ. Nur t = 3 passt: Der Stein ist nach 3 Sekunden unten.\n\n> **Wurzelziehen (b = 0)**\n> Bring x² allein auf eine Seite. Ist die Zahl d auf der anderen Seite positiv, gibt es zwei Lösungen:\n> ~ x² = d ⇔ x = ±√d\n> Vergiss das ± nicht!"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei, eine oder keine Lösung",
+    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\nBei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge ist leer. Wer schon auf der rechten Seite eine negative Zahl sieht, ist fertig: L = { }.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n\nDie Gleichung hat zwei Lösungen, L = {−2; 2}.\n\n> **Lösungsfälle bei x² = d**\n> Ist d positiv, gibt es zwei Lösungen, nämlich √d und −√d. Ist d = 0, gibt es nur die Lösung 0. Ist d negativ, gibt es keine reelle Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Allgemeine Form und Wurzelziehen",
+    "aufgaben": [
+     "m3-qg1-koeff",
+     "m3-qg1-wurzel",
+     "m3-qg1-serie1",
+     "m3-qg1-faelle"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fall c = 0: Herausheben",
+    "text": "Unten auf der Wiese wirft Mia einen Ball senkrecht nach oben, mit 20 m/s. Wir rechnen so, als würde er in Bodenhöhe starten. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr\n\n~ h ≈ 20 · t − 5 · t²\n\n**Wann ist der Ball wieder am Boden?**\n\n[[Klick]]\n\nAm Boden ist die Höhe 0. Gesucht ist t mit\n\n~ 20t − 5t² = 0\n\nWieder Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2, 3 und 4 Sekunden?\n\n[[Animation qgwurf]]\n\nNach 4 s ist die Höhe wieder 0, und auch bei t = 0, beim Abwurf.\n\n**Ohne Probieren:** Hier fehlt das konstante Glied (c = 0). Beide Glieder enthalten t, auch der Faktor 5 steckt in beiden. Man hebt 5t heraus:\n\n~ 20t − 5t² = 0\n~ 5t · (4 − t) = 0\n\nEin Produkt ist nur dann 0, wenn ein Faktor 0 ist:\n\n~ 5t = 0 oder 4 − t = 0\n~ t = 0 oder t = 4\n~ L = {0; 4}\n\n**Probe:** 20 · 4 − 5 · 4² = 80 − 80 = 0 ✓\n\n**Lösungen deuten:** t = 0 ist der Abwurf, t = 4 die Landung. Der Ball ist 4 Sekunden in der Luft.\n\n> **Produkt-Null-Satz**\n> Ein Produkt ist genau dann null, wenn mindestens ein Faktor null ist:\n> ~ A · B = 0 ⇔ A = 0 oder B = 0\n\n> **Herausheben (c = 0)**\n> Bei a · x² + b · x = 0 hebt man x heraus:\n> ~ x · (a · x + b) = 0\n> Mit dem Produkt-Null-Satz folgt x = 0 oder a · x + b = 0. Eine Lösung ist also immer 0.\n\n**Typischer Fehler:** durch t dividieren. Aus 20t − 5t² = 0 wird dann 20 − 5t = 0, also nur t = 4. Die Lösung t = 0 geht verloren! Durch t darf man nicht dividieren, weil t auch 0 sein kann."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen in Produktform",
+    "text": "**Löse (x − 3) · (x + 5) = 0. Musst du dafür ausmultiplizieren?**\n\n[[Klick]]\n\nNein! Links steht schon ein Produkt, rechts 0. Mit dem Produkt-Null-Satz:\n\n~ x − 3 = 0 oder x + 5 = 0\n~ x = 3 oder x = −5\n~ L = {−5; 3}\n\nAusmultipliziert wäre es x² + 2x − 15 = 0. Diese Gleichung lässt sich weder durch Wurzelziehen noch durch Herausheben lösen. Dafür gibt es die Lösungsformel, die du im nächsten Lernpfad kennenlernst.\n\n**Achtung:** Der Produkt-Null-Satz gilt nur, wenn auf der anderen Seite 0 steht. Bei (x − 3) · (x + 5) = 9 folgt nicht x − 3 = 9! Probe mit x = 12: 9 · 17 = 153, nicht 9.\n\nAuch bei x · (x − 5) = 2x muss man zuerst ausmultiplizieren und alles auf eine Seite bringen:\n\n~ x² − 5x = 2x | − 2x\n~ x² − 7x = 0\n~ x · (x − 7) = 0\n~ L = {0; 7}"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Herausheben und Produkt-Null-Satz",
+    "aufgaben": [
+     "m3-qg1-heraus",
+     "m3-qg1-serie2",
+     "m3-qg1-zahl",
+     "m3-qg1-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Fall | Vorgehen und Beispiel |\n| b = 0 | x² allein, dann ±√. 5t² = 45, t² = 9, L = {−3; 3} |\n| c = 0 | x herausheben, Produkt-Null-Satz. 20t − 5t² = 5t · (4 − t) = 0, L = {0; 4} |\n| Produkt = 0 | Produkt-Null-Satz direkt. (x − 3) · (x + 5) = 0, L = {−5; 3} |\n\n| Fall bei x² = d | Lösungsmenge |\n| d > 0 | zwei Lösungen, L = {−√d; √d} |\n| d = 0 | eine Lösung, L = {0} |\n| d < 0 | keine reelle Lösung, L = { } |\n\nIm Kontext prüfen, welche Lösungen passen: Eine Fallzeit ist nicht negativ, t = 0 ist oft der Start.\n\n**Typische Fehler:** beim Wurzelziehen das ± vergessen; durch x dividieren (die Lösung 0 geht verloren); den Produkt-Null-Satz verwenden, obwohl auf der anderen Seite nicht 0 steht; bei (x + 2)² das mittlere Glied der binomischen Formel vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg1-st-serie",
+     "m3-qg1-st-2aus5",
+     "m3-qg1-st-luecke",
+     "m3-qg1-st-brems"
+    ]
+   }
+  ]
+ },
  {
   "id": "v-m4-tupel",
   "m": 4,
@@ -14461,6 +14654,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m3-qg-sonder",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Sonderfälle: Wurzelziehen und Herausheben",
+  "beschr": "Passt zum Lernpfad „Sonderfälle: Wurzelziehen und Herausheben“. Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Klippensprung, Grundstück, Ballwurf), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Springbrunnen).",
+  "aufgaben": [
+   "m3-pk-qg1-wurzel",
+   "m3-pk-qg1-heraus",
+   "m3-pk-qg1-klippe",
+   "m3-pk-qg1-grund",
+   "m3-pk-qg1-ball",
+   "m3-pk-qg1-2aus5",
+   "m3-pk-qg1-param",
+   "m3-pk-qg1-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,
@@ -18546,6 +18757,116 @@ function tbBaum(t,I,cell){const b=t.baum,W=440,H=304,N={},P0=[220,18],P1={L:[110
   const al=`Baumdiagramm mit zwei Stufen: ${k1.join(' oder ')}, dann ${k2.join(' oder ')}. An den Ästen und unter den Pfaden sind Felder zum Ausfüllen.`;
   return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`+(rest?`<div class="scroll"><table class="ptab ttab"><tbody>${rest}</tbody></table></div>`:'')}
 
+/* ---------- patch140: M3 Quadratische Gleichungen, Lernpfad 1 Sonderfälle (Johannes 26.12., 18:34) ----------
+   ANIM.qgfall: Mia lässt vom 45 m hohen Aussichtsturm einen Stein fallen, Fallweg ≈ 5 · t² (g ≈ 10 m/s², ohne Luftwiderstand).
+     Schritt für Schritt: „▶ 1. Sekunde“, „▶ 2. Sekunde“, „▶ 3. Sekunde“; blasse Abbilder bleiben mit Fallweg stehen, Tabelle t | 5 · t².
+   ANIM.qgwurf: Ball senkrecht nach oben mit 20 m/s (vom Boden gerechnet), Höhe ≈ 20 · t − 5 · t², Schritte t = 1 bis 4 s.
+   Kein Funktionsgraph (Johannes: „zuerst ohne Funktionen“), nur Turm, Maßstab und Tabelle. */
+function qgMia(x,y,s){/* Mia: Strichfigur mit Zopf, Fußpunkt (x | y) */s=s||1;const k='#1b2631',h=y-46*s;
+  return`<g stroke="${k}" stroke-width="${2.4*s}" stroke-linecap="round" fill="none">`+
+    `<line x1="${x}" y1="${y-20*s}" x2="${x-7*s}" y2="${y}"/><line x1="${x}" y1="${y-20*s}" x2="${x+7*s}" y2="${y}"/>`+
+    `<line x1="${x}" y1="${y-20*s}" x2="${x}" y2="${h+9*s}"/><line x1="${x}" y1="${y-34*s}" x2="${x+14*s}" y2="${y-40*s}"/><line x1="${x}" y1="${y-34*s}" x2="${x-10*s}" y2="${y-26*s}"/></g>`+
+    `<path d="M${x-8*s} ${y-20*s} L${x+8*s} ${y-20*s} L${x+5*s} ${y-36*s} L${x-5*s} ${y-36*s} Z" fill="#8e44ad"/>`+
+    `<circle cx="${x}" cy="${h}" r="${8*s}" fill="#fdebd0" stroke="${k}" stroke-width="${1.6*s}"/>`+
+    `<path d="M${x-8*s} ${h-2*s} Q${x} ${h-13*s} ${x+8*s} ${h-2*s}" fill="#784212"/><path d="M${x-7*s} ${h-1*s} q-6 6 -3 14" stroke="#784212" stroke-width="${3*s}" fill="none" stroke-linecap="round"/>`+
+    `<circle cx="${x+3*s}" cy="${h}" r="${1.2*s}" fill="${k}"/><path d="M${x+1*s} ${h+4*s} q3 2 5 0" stroke="${k}" stroke-width="1.2" fill="none"/>`}
+function qgStein(x,y,r,op){return`<g opacity="${op==null?1:op}"><ellipse cx="${x}" cy="${y}" rx="${r*1.15}" ry="${r}" fill="#7f8c8d" stroke="#424949" stroke-width="1.5"/><ellipse cx="${x-r*0.35}" cy="${y-r*0.35}" rx="${r*0.35}" ry="${r*0.22}" fill="#bfc9ca"/></g>`}
+function qgBall(x,y,r,op){return`<g opacity="${op==null?1:op}"><circle cx="${x}" cy="${y}" r="${r}" fill="#e67e22" stroke="#a04000" stroke-width="1.5"/><path d="M${x-r} ${y} Q${x} ${y-r*0.5} ${x+r} ${y}" stroke="#a04000" stroke-width="1.2" fill="none"/></g>`}
+/* Tabelle rechts: Kopf und Zeilen [t, Wert, hervorgehoben] */
+function qgTab(x,y,kopf,zeilen,hell){let s='';const w1=58,w2=118,h=28;
+  s+=`<rect x="${x}" y="${y}" width="${w1+w2}" height="${h}" fill="#eaf2f8" stroke="#5d6d7e"/>`+svgT(x+w1/2,y+19,kopf[0],{s:14,a:'middle',b:1})+svgT(x+w1+w2/2,y+19,kopf[1],{s:14,a:'middle',b:1})+svgL(x+w1,y,x+w1,y+h,'#5d6d7e',1);
+  zeilen.forEach((z,i)=>{const yy=y+h*(i+1),hl=hell===i;s+=`<rect x="${x}" y="${yy}" width="${w1+w2}" height="${h}" fill="${hl?'#fdebd0':'#fff'}" stroke="#5d6d7e"/>`+svgL(x+w1,yy,x+w1,yy+h,'#5d6d7e',1)+
+    svgT(x+w1/2,yy+19,z[0],{s:15,a:'middle'})+(z[1]!=null?svgT(x+w1+w2/2,yy+19,z[1],{s:15,a:'middle',b:hl?1:0}):'')});
+  return s}
+const qgRuhig=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+ANIM.qgfall={unter:'Mia lässt den Stein oben vom Aussichtsturm (45 m) fallen. Jeder Knopfdruck zeigt eine weitere Sekunde. Der Maßstab links misst den Fallweg von oben. Gerechnet mit g ≈ 10 m/s² und ohne Luftwiderstand.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const Y0=46,PX=6,XS=216;/* oben (Fallweg 0) bei y = 46, 6 px pro Meter, Boden bei 46 + 270 = 316 */
+  let k=0,tt=null,busy=false;
+  const yv=s=>Y0+s*PX;
+  function mal(){let s='';
+    s+=`<rect x="0" y="${yv(45)}" width="560" height="${330-yv(45)}" fill="#d5f5e3"/>`+svgL(0,yv(45),560,yv(45),'#1e8449',2);
+    /* Turm */
+    s+=`<rect x="126" y="${Y0+4}" width="56" height="${yv(45)-Y0-4}" fill="#f2f3f4" stroke="#7b7d7d" stroke-width="2"/>`;
+    for(let m=5;m<45;m+=5)s+=svgL(126,yv(m)+4,182,yv(m)+4,'#d0d3d4',1.2);
+    s+=`<path d="M126 ${Y0+4} L182 ${yv(45)} M182 ${Y0+4} L126 ${yv(45)}" stroke="#e5e7e9" stroke-width="1.5"/>`;
+    s+=`<rect x="112" y="${Y0}" width="${XS-112-12}" height="6" fill="#7b7d7d"/>`+svgL(114,Y0,114,Y0-22,'#7b7d7d',2)+svgL(114,Y0-22,150,Y0-22,'#7b7d7d',2);
+    s+=qgMia(186,Y0,0.9);
+    /* Maßstab: Fallweg von oben */
+    s+=svgL(82,yv(0),82,yv(45),'#1b2631',2);
+    for(let m=0;m<=45;m+=5){s+=svgL(76,yv(m),88,yv(m),'#1b2631',m%10===0||m===45?2:1.2);if(m%10===0||m===45||m===5)s+=svgT(70,yv(m)+(m===45?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,22,'Fallweg',{s:14,b:1,c:'#333'});
+    /* blasse Abbilder nach jeder ganzen Sekunde */
+    for(let i=1;i<=k;i++){const sw=5*i*i;if(i===k&&tt!=null)break;
+      s+=qgStein(XS,yv(sw)-(i===3?9:0),8,i===k?1:0.35)+svgL(90,yv(sw),XS-14,yv(sw),'#922b21',1.2,'4 4')+svgT(XS+16,yv(sw)+(i===3?-4:5),`nach ${i} s: ${sw} m`,{s:14,b:1,c:'#922b21',bg:'#fff'})}
+    if(k===0&&tt==null)s+=qgStein(XS,Y0-9,8,1);
+    if(tt!=null){const sw=5*tt*tt;s+=qgStein(XS,Math.min(yv(sw),yv(45)-9),8,1)}
+    /* Tabelle */
+    const Z=[0,1,2,3].map(i=>[String(i),i<=k&&!(i===k&&tt!=null)?String(5*i*i):(i===0?'0':null)]);
+    s+=svgT(452,40,'Fallweg ≈ 5 · t²',{s:15,a:'middle',b:1});
+    s+=qgTab(364,54,['t in s','Fallweg in m'],Z,k>0&&tt==null?k:-1);
+    const al=`Aussichtsturm, 45 m hoch. Mia lässt oben einen Stein fallen. `+(k?`Nach ${k} Sekunde${k>1?'n':''} ist er ${5*k*k} m tief gefallen.`:'Der Stein ist noch oben.')+' Tabelle: '+Z.filter(z=>z[1]!=null).map(z=>`t = ${z[0]} s: ${z[1]} m`).join(', ');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){if(!k){pf.textContent='Der Stein ist noch oben';pd.textContent='Drück „▶ 1. Sekunde“: Mia lässt los.';return}
+    pf.textContent=`Nach ${k} s: Fallweg ≈ 5 · ${k}² = ${5*k*k} m`;
+    pd.textContent=k===1?'In der ersten Sekunde fällt der Stein nur 5 m.':k===2?'Doppelte Zeit, vierfacher Fallweg: 5 · 2² = 20 m.':'Nach 3 Sekunden ist er unten: 5 · 3² = 45 m. Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ 1. Sekunde','▶ 2. Sekunde','▶ 3. Sekunde','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=3){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;const t1=k,t2=k+1;k=t2;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    const t0=performance.now(),D=1100;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=t1+u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
+ANIM.qgwurf={unter:'Mia wirft den Ball mit 20 m/s senkrecht nach oben. Wir rechnen so, als würde er am Boden starten. Jeder Knopfdruck zeigt eine weitere Sekunde. Blass bleiben die Orte nach jeder ganzen Sekunde, links beim Hinauf-, rechts beim Herunterfliegen.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const YB=306,PX=12,XA=200,XB=250;/* Boden bei y = 306, 12 px pro Meter, 20 m bei y = 66 */
+  let k=0,tt=null,busy=false;
+  const h=t=>20*t-5*t*t,yv=m=>YB-m*PX;
+  function mal(){let s='';
+    s+=`<rect x="0" y="${YB}" width="560" height="${330-YB}" fill="#d5f5e3"/>`+svgL(0,YB,560,YB,'#1e8449',2);
+    s+=qgMia(150,YB,0.7);
+    /* Maßstab: Höhe vom Boden */
+    s+=svgL(70,yv(0),70,yv(20),'#1b2631',2);
+    for(let m=0;m<=20;m+=5){s+=svgL(64,yv(m),76,yv(m),'#1b2631',1.6);s+=svgT(58,yv(m)+(m===0?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,28,'Höhe',{s:14,b:1,c:'#333'});
+    /* blasse Orte nach ganzen Sekunden: hinauf links (t = 1, 2), herunter rechts (t = 3, 4) */
+    const xo=i=>i<=2?XA:XB;
+    for(let i=1;i<=k;i++){if(i===k&&tt!=null)break;const m=h(i),aktuell=i===k;
+      s+=qgBall(xo(i),yv(m)-(m===0?10:0),10,aktuell?1:0.35);
+      s+=svgT(xo(i)+(i<=2?-16:16),yv(m)+(m===0?-6:5),`${i} s: ${m} m`,{s:14,b:1,c:'#a04000',a:i<=2?'end':'start',bg:'#fff'})}
+    if(k===0&&tt==null)s+=qgBall(XA,YB-10,10,1);
+    if(tt!=null){const m=h(tt);s+=qgBall(tt<=2?XA:XB,Math.max(yv(m)-(m<0.8?10*(1-m/0.8):0),yv(20)),10,1)}
+    if(k>=1)s+=`<path d="M${XA+16} ${yv(4)} L${XA+16} ${yv(16)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf)"/>`;
+    if(k>=3)s+=`<path d="M${XB-16} ${yv(16)} L${XB-16} ${yv(4)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf)"/>`;
+    /* Tabelle */
+    const Z=[0,1,2,3,4].map(i=>[String(i),i===0||i<k||(i===k&&tt==null)?String(h(i)):null]);
+    s+=svgT(450,30,'Höhe ≈ 20 · t − 5 · t²',{s:15,a:'middle',b:1});
+    s+=qgTab(362,44,['t in s','Höhe in m'],Z,k>0&&tt==null?k:-1);
+    const al='Mia wirft einen Ball mit 20 m/s senkrecht nach oben. '+(k?`Nach ${k} Sekunde${k>1?'n':''} ist er ${h(k)} m hoch.`:'Der Ball ist noch am Boden.')+' Tabelle: '+Z.filter(z=>z[1]!=null).map(z=>`t = ${z[0]} s: ${z[1]} m`).join(', ');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}"><defs><marker id="qgPf" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a04000"/></marker></defs>${s}</svg>`}
+  function text(){if(!k){pf.textContent='Der Ball ist noch am Boden (t = 0)';pd.textContent='Drück „▶ 1. Sekunde“: Mia wirft.';return}
+    const m=h(k);pf.textContent=`Nach ${k} s: Höhe ≈ 20 · ${k} − 5 · ${k}² = ${m} m`;
+    pd.textContent=k===1?'Der Ball steigt, wird aber langsamer.':k===2?'Nach 2 s ist er am höchsten Punkt, 20 m hoch.':k===3?'Jetzt fällt er: nach 3 s wieder 15 m hoch, so hoch wie nach 1 s.':'Nach 4 s ist der Ball wieder am Boden: Die Höhe ist 0, wie beim Abwurf (t = 0). Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ 1. Sekunde','▶ 2. Sekunde','▶ 3. Sekunde','▶ 4. Sekunde','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=4){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;const t1=k;k=k+1;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    const t0=performance.now(),D=1100;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=t1+u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -19443,7 +19764,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -20256,6 +20577,10 @@ const SK_KURZ = {
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
+  'v-m5-vektoren3d': [
+    '¶**Probier es aus:** Schick die Fliege',
+    ' Klick in der Animation der Reihe nach auf die drei Knöpfe.'
+  ],
   'v-m5-mehrstufig': [
     '¶**Klick dich Zug für Zug durch ein Spiel:**',
     '¶**Klick dich Zug für Zug durch Toms Spiel:**'
@@ -20374,8 +20699,14 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M3 */
+  qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
+  qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
+  raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
+  betrag3d: { k: '3 Der Faden', t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): am Boden √(4² + 4²) = √32, dann hinauf √(32 + 2²) = √36 = 6 m.' },
+  spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
