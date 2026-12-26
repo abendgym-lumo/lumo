@@ -5443,6 +5443,56 @@ ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entste
     pd.textContent=ful?'Querschnittsfläche: A('+abZ(x0,1)+') = π · '+abZ(r0,2)+'²'+abGl(A0)+abZ(A0,2):'Der orange Punkt läuft auf einem Kreis mit Radius f('+abZ(x0,1)+') um die x-Achse.'}
   mal()}};
 
+/* ---------- patch111: M7 Integrale über Änderungsraten (Johannes 25.12., 21:06 und 21:58) ----------
+   zuabfluss: Regenwassertank mit 200 L. Der Zufluss vom Dach lässt nach (30 − 2t L/min), eine Pumpe entnimmt 10 L/min.
+   Rechts die Änderungsrate r(t) = 20 − 2t: grün (Zunahme) bis t = 10, danach rot (Abnahme). Wasser = 200 + grün − rot. */
+const zaR=t=>20-2*t,zaW=t=>200+20*t-t*t;
+ANIM.zuabfluss={unter:'Links der Regenwassertank: Oben fließt Regenwasser zu, unten pumpt eine Pumpe 10 Liter pro Minute ab. Rechts die Änderungsrate r(t) der Wassermenge: grün die Fläche, solange r(t) positiv ist, rot die Fläche, wenn r(t) negativ ist. Zieh den Regler oder spiel ab.',init(box){
+  box.classList.add('par');const id='za'+(++AB_N);let t=6,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'Zeit t in Minuten',0,15,0.5,t,v=>'t = '+abZ(v,1)+' min',v=>{t=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Abspielen',()=>{if(spiel){halt();return}if(t>=15-1e-9)S.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=z=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(z-last)/1000);last=z;const v=Math.min(15,t+1.5*dt);S.set(v);if(v>=15){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Abspielen';bSp.setAttribute('aria-pressed','false');S.i.step='0.5';S.set(Math.round(t*2)/2)}
+  function mal(){const W=560,H=350,B=312,Ht=220,TX=58,TW=140,w=zaW(t),r=zaR(t),z=30-2*t,gr=Math.min(t,10)*20-Math.min(t,10)**2,ro=t>10?(t-10)**2:0;
+    const Yt=v=>B-v/400*Ht;let g='';
+    /* Skala in Litern */
+    g+=`<line x1="${TX-12}" y1="${B}" x2="${TX-12}" y2="${f1(Yt(400))}" stroke="#555" stroke-width="1.4"/>`;
+    for(let v=0;v<=400;v+=50){const y=Yt(v),lang=v%100===0;g+=`<line x1="${TX-12}" y1="${f1(y)}" x2="${TX-12-(lang?8:4)}" y2="${f1(y)}" stroke="#555" stroke-width="1.2"/>`;if(lang)g+=abT(TX-24,y+4,abZ(v),{a:'end',s:12,c:'#444'})}
+    g+=`<text x="${TX-44}" y="${f1(Yt(400)-14)}" font-size="13" font-style="italic">Liter</text>`;
+    /* Tank und Wasser */
+    g+=`<rect x="${TX}" y="${f1(Yt(w))}" width="${TW}" height="${f1(B-Yt(w))}" fill="#5dade2" fill-opacity=".6"/>`;
+    g+=`<line x1="${TX}" y1="${f1(Yt(w))}" x2="${TX+TW}" y2="${f1(Yt(w))}" stroke="#2e86c1" stroke-width="2"/>`;
+    g+=`<path d="M${TX} ${f1(Yt(400)-6)} V${B} H${TX+TW} V${f1(Yt(400)-6)}" fill="none" stroke="#2e4053" stroke-width="3"/>`;
+    g+=abT(TX+TW/2,Yt(w)+24,abZ(w,1)+' L',{c:'#1b4f72',s:15});
+    /* Zufluss oben */
+    g+=`<path d="M${TX-30} 44 H${TX+40} V66" fill="none" stroke="#95a5a6" stroke-width="10" stroke-linejoin="round"/>`;
+    if(z>0.05)g+=`<line x1="${TX+40}" y1="70" x2="${TX+40}" y2="${f1(Yt(w)-2)}" stroke="#3498db" stroke-width="${f1(1+z/4)}" stroke-linecap="round" opacity=".85"/>`;
+    g+=abT(TX+50,40,'Zufluss '+abZ(Math.max(0,z),1)+' L/min',{a:'start',c:'#1e8449',s:13});
+    /* Abfluss unten (Pumpe) */
+    g+=`<path d="M${TX+TW} ${B-12} H${TX+TW+34} V${B+8}" fill="none" stroke="#95a5a6" stroke-width="8" stroke-linejoin="round"/>`;
+    g+=`<line x1="${TX+TW+34}" y1="${B+12}" x2="${TX+TW+34}" y2="${B+30}" stroke="#3498db" stroke-width="3.5" stroke-linecap="round"/>`;
+    g+=abT(TX+TW+8,B+34,'Pumpe 10 L/min',{a:'end',c:'#c0392b',s:13});
+    /* Graph der Änderungsrate */
+    const o=abFeld({W,L:300,R:18,T:44,B:296,xa:0,xb:16,ya:-15,yb:25,xs:2,ys:5,id,ex:'t in min'});let q=o.s;const X=o.X,Y=o.Y;
+    q+=`<text x="258" y="30" font-size="13" font-style="italic">r in L/min</text>`;
+    q+=abFlaeche(zaR,X,Y,0,Math.min(t,10),id,'#2ecc71',0.4);
+    if(t>10)q+=abFlaeche(zaR,X,Y,10,t,id,'#e74c3c',0.35);
+    q+=abKurve(zaR,X,Y,0,15,id,'#1f4e9e',3);
+    if(t>2.5)q+=abT(X(Math.min(t,10)/2),Y(zaR(Math.min(t,10)/2)/2)+5,abZ(gr,1),{c:'#1e6b3a',s:14});
+    if(t>12.5)q+=abT(X((10+t)/2),Y(zaR((10+t)/2)/2)+16,abZ(ro,1),{c:'#a93226',s:14});
+    q+=abPkt(X(t),Y(r),'#1f4e9e',6);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Nach '+abZ(t,1)+' Minuten sind '+abZ(w,1)+' Liter im Tank. Die Änderungsrate ist '+abZ(r,1)+' Liter pro Minute. Grüne Fläche '+abZ(gr,1)+', rote Fläche '+abZ(ro,1)+'.')}">${g}${q}</svg>`;
+    pf.textContent='t = '+abZ(t,1)+' min:   r('+abZ(t,1)+') = '+abZ(r,1)+' L/min'+(r>1e-9?' (es fließt mehr zu als ab)':r<-1e-9?' (es fließt mehr ab als zu)':' (Zufluss = Abfluss)');
+    ps.textContent='grüne Fläche = '+abZ(gr,2)+(t>10?',   rote Fläche = '+abZ(ro,2):'');
+    pd.className='par-d '+(t>=15-1e-9?'ok':'eins');
+    pd.textContent='Wasser im Tank: 200 + '+abZ(gr,2)+(t>10?' − '+abZ(ro,2):'')+' = '+abZ(w,2)+' Liter'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -5714,7 +5764,7 @@ const BILDER={
    s+=svgT(140,316,'→ binomialverteilt',{s:15,a:'middle',c:'#1e8449'})+svgT(420,316,'→ nicht binomialverteilt',{s:15,a:'middle',c:'#b03a2e'});
    return s}},
  regentank:{alt:'Ein Haus mit Dach. Das Regenwasser läuft über die Dachrinne und ein Fallrohr in einen Regenwassertank. Am Fallrohr sitzt ein Durchflussmesser, seine Anzeige zeigt 30 Liter pro Minute. Der Tank hat keine Füllstandsanzeige, auf ihm steht ein Fragezeichen: Wie viel Wasser ist drin?',
-  unter:'Der Durchflussmesser misst nur die Zuflussrate z (Liter pro Minute). Gesucht ist die Wassermenge W im Tank.',
+  unter:'Der Durchflussmesser misst nur die Zuflussrate z (Liter pro Minute). Gesucht ist die Wassermenge im Tank.',
   svg(){let s='';
    /* Regen */
    for(let i=0;i<34;i++){const x=20+((i*53)%300),y=8+((i*37)%70);s+=`<line x1="${x}" y1="${y}" x2="${x-4}" y2="${y+12}" stroke="#5dade2" stroke-width="2" stroke-linecap="round"/>`}
@@ -5737,7 +5787,7 @@ const BILDER={
    s+=`<ellipse cx="450" cy="250" rx="70" ry="13" fill="#aed6f1" stroke="#2e4053" stroke-width="3"/>`;
    s+=`<path d="M383 292 Q450 304 517 292 L517 316 Q450 330 383 316 Z" fill="#5dade2" opacity=".75"/>`;
    s+=`<line x1="392" y1="262" x2="392" y2="290" stroke="#5dade2" stroke-width="5" stroke-dasharray="5 4"/>`;
-   s+=svgT(470,286,'W = ?',{s:20,b:1,a:'middle',c:'#1b4f72'});
+   s+=svgT(470,286,'? Liter',{s:20,b:1,a:'middle',c:'#1b4f72'});
    s+=svgT(450,236,'Regenwassertank',{s:13,b:1,a:'middle',c:'#2e4053'});
    s+=`<line x1="20" y1="320" x2="540" y2="320" stroke="#7d6608" stroke-width="3"/>`;
    return s}},
@@ -6051,7 +6101,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

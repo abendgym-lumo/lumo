@@ -1197,3 +1197,165 @@ PFADE.append({'id': 'v-m7-volumsintegrale', 'm': 7, 'v': 1,
               'titel': 'Volumsintegrale',
               'beschr': 'Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.',
               'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
+# 7  Integrale über Änderungsraten (AN 4.3): Energie = ∫ Leistung dt, Arbeit = ∫ Kraft ds, Wassermenge = ∫ Zuflussrate dt
+#    (Johannes 25.12., 21:06; Regentank „eher dann am Ende bei Integral über Zuflussraten“, 21:58). Roter Faden 21:07,
+#    ohne Streifen (21:12). Am Ende die ganze Tabelle „Unterstufe → jetzt“.
+# ---------------------------------------------------------------------------
+_s = []
+g_heiz = {'x': 't in h', 'y': 'P in kW', 'xmin': 0, 'xmax': 4, 'xstep': 1, 'ymin': 0, 'ymax': 3, 'ystep': 1,
+          'kurven': [{'name': 'P = 2', 'f': '2', 'von': 0, 'bis': 3, 'fuell': {'von': 0, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}}],
+          'marken': [{'x': 1.5, 'y': 1, 't': '2 · 3 = 6', 'punkt': False}],
+          'unter': 'Der Heizlüfter hat 3 Stunden lang dieselbe Leistung P = 2 kW.'}
+g_pv = {'x': 't in h ab 6 Uhr', 'y': 'P in kW', 'xmin': 0, 'xmax': 12, 'xstep': 2, 'ymin': 0, 'ymax': 8, 'ystep': 1,
+        'kurven': [{'name': 'P(t) = 0,2t · (12 − t)', 'f': '0.2*x*(12-x)', 'von': 0, 'bis': 12, 'fuell': {'von': 0, 'bis': 12, 'farbe': GRUEN, 'deck': 0.35}}],
+        'unter': 'Leistung der Photovoltaikanlage. Zu Mittag (t = 6, also 12 Uhr) ist sie mit 7,2 kW am größten.'}
+g_feder = {'x': 's in m', 'y': 'F in N', 'xmin': 0, 'xmax': 0.6, 'xstep': 0.1, 'ymin': 0, 'ymax': 250, 'ystep': 50,
+           'kurven': [{'name': 'F(s) = 400s', 'f': '400*x', 'von': 0, 'bis': 0.6, 'fuell': {'von': 0, 'bis': 0.5, 'farbe': GRUEN, 'deck': 0.35}}],
+           'unter': 'Die nötige Kraft wächst gleichmäßig mit der Dehnung s.'}
+g_regen = {'x': 't in min', 'y': 'z in L/min', 'xmin': 0, 'xmax': 22, 'xstep': 2, 'ymin': 0, 'ymax': 35, 'ystep': 5,
+           'kurven': [{'name': 'z(t) = 6t − 0,3t²', 'f': '6*x-0.3*x^2', 'von': 0, 'bis': 20, 'fuell': {'von': 0, 'bis': 20, 'farbe': GRUEN, 'deck': 0.35}}],
+           'unter': 'Zuflussrate während des Regenschauers. Nach 10 Minuten ist sie mit 30 Litern pro Minute am größten.'}
+
+T('Worum geht es?', """Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang. Aus der Unterstufe weißt du: Energie = Leistung · Zeit, also W = 2 kW · 3 h = 6 kWh.
+
+[[Grafik 1]]
+
+**Wo siehst du die 6 kWh im Leistung-Zeit-Diagramm?**
+
+[[Klick]]
+
+Als Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch, also 6.
+
+Das kennst du schon vom Weg (s = v · t) und vom Volumen (V = G · h). In diesem Lernpfad kommen Energie, Arbeit und Wassermengen dazu, jeweils mit veränderlicher Leistung, Kraft oder Zuflussrate. Am Ende siehst du: Es ist immer dasselbe.""", [g_heiz])
+
+T('Energie aus der Leistung', """Eine Photovoltaikanlage auf einem Hausdach liefert an einem sonnigen Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 0,2t · (12 − t) (t in Stunden ab 6 Uhr, P in kW). **Wie viel Energie liefert sie an diesem Tag?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Die Leistung gibt an, wie schnell Energie geliefert wird: P ist die Änderungsrate der Energie, W′(t) = P(t). Wie beim Weg ist die Energie also eine Stammfunktion der Leistung, und die Fläche unter dem Graphen ist die Energie. Mit P(t) = 2,4t − 0,2t² und der Stammfunktion W(t) = 1,2t² − [[t³ | 15]]:
+
+~ W = [[∫ 0 bis 12]] (2,4t − 0,2t²) dt
+~ = 172,8 − 115,2 − 0 = 57,6
+
+Die Anlage liefert an diesem Tag 57,6 kWh. Die Einheit passt: kW · h = kWh.
+
+[[Klick]]
+
+**Mit welcher gleichbleibenden Leistung hätte sie in den 12 Stunden gleich viel geliefert?**
+
+[[Klick]]
+
+57,6 kWh : 12 h = 4,8 kW. Das ist die **mittlere Leistung**. Ein Rechteck, 12 breit und 4,8 hoch, hat dieselbe Fläche wie die Fläche unter dem Graphen.
+
+> **Energie aus der Leistung**
+> | | Unter\u00adstufe | jetzt |
+> | P | konstant | verän\u00adderlich |
+> | W | P · t | [[∫ a bis b]] P(t) dt |
+> | Fläche | Rechteck | unter dem Graphen |""", [g_pv])
+
+A('Übung 1', ['m7-ra-laden', 'm7-ra-deutung', 'm7-ra-pvparam'])
+
+T('Arbeit aus der Kraft', """Auch die Arbeit ist in der Unterstufe ein Produkt: Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.
+
+Ein Expander (ein Trainingsgerät mit Federn) braucht für jeden Zentimeter Dehnung 4 N mehr Kraft: F(s) = 400s (s in m, F in N). **Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Am Ende sind es F(0,5) = 200 N. 200 N · 0,5 m = 100 J wäre aber zu viel: Am Anfang ist die Kraft viel kleiner. Die Kraft ist die Änderungsrate der Arbeit nach dem Weg, W′(s) = F(s). Wie bei Weg und Energie ist die Arbeit also die Fläche unter dem Graphen:
+
+~ W = [[∫ 0 bis 0,5]] 400s ds = 200 · 0,5² − 0 = 50
+
+Es sind 50 J. Das ist die Fläche des Dreiecks: [[0,5 · 200 | 2]] = 50. Die Einheit passt: N · m = J.
+
+[[Klick]]
+
+Allgemein, mit der Federkonstante k: W = [[∫ 0 bis s]] k · x dx = [[k · s² | 2]]. Diese Formel für die Spannenergie kennst du vielleicht aus der Physik.
+
+> **Arbeit aus der Kraft**
+> | | Unter\u00adstufe | jetzt |
+> | F | konstant | verän\u00adderlich |
+> | W | F · s | [[∫ a bis b]] F(s) ds |
+> | Fläche | Rechteck | unter dem Graphen |""", [g_feder])
+
+A('Übung 2', ['m7-ra-feder', 'm7-ra-bogen', 'm7-ra-einheit'])
+
+T('Wasser im Tank', """Am Fallrohr eines Hauses misst ein Durchflussmesser, wie viel Regenwasser pro Minute in einen Tank fließt: die **Zuflussrate** z(t).
+
+[[Bild regentank]]
+
+Bei einem Regenschauer ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20). Nach 10 Minuten zeigt der Durchflussmesser 30 Liter pro Minute, das ist der stärkste Zufluss. Vor dem Schauer sind 150 Liter im Tank. **Wie viel Wasser ist nach dem Schauer im Tank?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Die Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt also, wie viel Wasser dazukommt:
+
+~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 1200 − 800 − 0 = 400
+
+Es fließen 400 Liter zu, im Tank sind dann 150 + 400 = 550 Liter. Das Integral allein sagt nur, wie viel dazukommt. Wie viel insgesamt drin ist, hängt auch von der Anfangsmenge ab.
+
+> **Bestand aus der Änderungsrate**
+> ~ Menge zur Zeit b = Menge zur Zeit a + [[∫ a bis b]] z(t) dt
+> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.""", [g_regen])
+
+T('Zufluss und Abfluss', """Nach einem Gewitter lässt der Regen nach: Es fließen z(t) = 30 − 2t Liter pro Minute zu (0 ≤ t ≤ 15). Gleichzeitig pumpt eine Gartenpumpe 10 Liter pro Minute ab. Am Anfang sind 200 Liter im Tank. Die Wassermenge ändert sich also mit der Rate r(t) = 30 − 2t − 10 = 20 − 2t.
+
+[[Animation zuabfluss]]
+
+**Wann ist am meisten Wasser im Tank? Und wie viel ist nach 15 Minuten drin?**
+
+[[Klick]]
+
+Bis t = 10 ist r(t) positiv: Es fließt mehr zu als ab, die Menge nimmt zu (grün). Danach ist r(t) negativ, die Menge nimmt ab (rot). Am meisten Wasser ist also bei t = 10 im Tank:
+
+~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + 100 = 300
+
+[[Klick]]
+
+Von 10 bis 15 kommt ein negativer Beitrag dazu:
+
+~ [[∫ 10 bis 15]] (20 − 2t) dt = (300 − 225) − (200 − 100) = −25
+
+Nach 15 Minuten sind 300 − 25 = 275 Liter im Tank.
+
+> **Zufluss und Abfluss**
+> Ist die Änderungsrate positiv, nimmt der Bestand zu: Die Fläche zählt positiv. Ist sie negativ, nimmt er ab: Die Fläche zählt negativ.
+> Wechselt die Rate von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum. Das ist der NEW-Trick: Wo die Rate eine Nullstelle mit Vorzeichenwechsel hat, hat der Bestand eine Extremstelle.""")
+
+A('Übung 3', ['m7-ra-teich', 'm7-ra-speicher', 'm7-ra-ausdruck'])
+
+T('Das Wichtigste auf einen Blick', """**Immer dieselbe Idee:** Ist eine Größe die Änderungsrate einer anderen, ist ihr Integral die Gesamtänderung. Wo du in der Unterstufe multipliziert hast, integrierst du bei veränderlichen Größen.
+
+| Unterstufe (konstant) | jetzt (veränderlich) |
+| s = v · t | s = [[∫ a bis b]] v(t) dt |
+| V = G · h | V = [[∫ a bis b]] A(x) dx |
+| W = P · t | W = [[∫ a bis b]] P(t) dt |
+| W = F · s | W = [[∫ a bis b]] F(s) ds |
+| Menge = z · t | Menge = [[∫ a bis b]] z(t) dt |
+
+| Was? | Formel oder Regel |
+| Integral einer Änderungsrate | [[∫ a bis b]] f′(x) dx = f(b) − f(a), die Gesamtänderung |
+| Bestand | Bestand zur Zeit b = Bestand zur Zeit a + Integral der Rate |
+| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |
+| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh, N · m = J |
+| mittlere Leistung | [[1 | b − a]] · [[∫ a bis b]] P(t) dt |
+
+**Technologie:** GeoGebra-CAS Integral(P(t), t, a, b), TI-Nspire ∫(P(t),t,a,b).
+
+**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(b) − P(a) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh).""")
+
+A('Selbsttest', ['m7-ra-st-2aus5', 'm7-ra-st-luecke', 'm7-ra-st-zuord', 'm7-ra-st-becken'])
+
+PFADE.append({'id': 'v-m7-aenderungsraten', 'm': 7, 'v': 1,
+              'neu': 'Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.',
+              'titel': 'Integrale über Änderungsraten',
+              'beschr': 'Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).',
+              'schritte': _s})

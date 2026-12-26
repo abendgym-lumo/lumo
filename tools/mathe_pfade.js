@@ -3495,6 +3495,199 @@
   ]
  },
  {
+  "id": "v-m7-aenderungsraten",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Heizlüfter als Rechteck, Energie einer Photovoltaikanlage aus der Leistung, Arbeit beim Dehnen einer Feder, Regenwassertank mit Zuflussrate und Anfangsmenge, Zufluss und Abfluss mit Animation, ganze Tabelle „Unterstufe → jetzt“, Selbsttest mit Regenrückhaltebecken.",
+  "titel": "Integrale über Änderungsraten",
+  "beschr": "Das Integral einer Änderungsrate ist die Gesamtänderung: Energie aus der Leistung, Arbeit aus der Kraft, Wassermenge aus der Zuflussrate, Bestand mit Anfangswert, Zu- und Abfluss (AN 4.3).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Heizlüfter mit einer Leistung von 2 kW läuft 3 Stunden lang. Aus der Unterstufe weißt du: Energie = Leistung · Zeit, also W = 2 kW · 3 h = 6 kWh.\n\n[[Grafik 1]]\n\n**Wo siehst du die 6 kWh im Leistung-Zeit-Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 3 breit und 2 hoch, also 6.\n\nDas kennst du schon vom Weg (s = v · t) und vom Volumen (V = G · h). In diesem Lernpfad kommen Energie, Arbeit und Wassermengen dazu, jeweils mit veränderlicher Leistung, Kraft oder Zuflussrate. Am Ende siehst du: Es ist immer dasselbe.",
+    "graphs": [
+     {
+      "x": "t in h",
+      "y": "P in kW",
+      "xmin": 0,
+      "xmax": 4,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 3,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "P = 2",
+        "f": "2",
+        "von": 0,
+        "bis": 3,
+        "fuell": {
+         "von": 0,
+         "bis": 3,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 1.5,
+        "y": 1,
+        "t": "2 · 3 = 6",
+        "punkt": false
+       }
+      ],
+      "unter": "Der Heizlüfter hat 3 Stunden lang dieselbe Leistung P = 2 kW."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Energie aus der Leistung",
+    "text": "Eine Photovoltaikanlage auf einem Hausdach liefert an einem sonnigen Sommertag zwischen 6 und 18 Uhr die Leistung P(t) = 0,2t · (12 − t) (t in Stunden ab 6 Uhr, P in kW). **Wie viel Energie liefert sie an diesem Tag?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Leistung gibt an, wie schnell Energie geliefert wird: P ist die Änderungsrate der Energie, W′(t) = P(t). Wie beim Weg ist die Energie also eine Stammfunktion der Leistung, und die Fläche unter dem Graphen ist die Energie. Mit P(t) = 2,4t − 0,2t² und der Stammfunktion W(t) = 1,2t² − [[t³ | 15]]:\n\n~ W = [[∫ 0 bis 12]] (2,4t − 0,2t²) dt\n~ = 172,8 − 115,2 − 0 = 57,6\n\nDie Anlage liefert an diesem Tag 57,6 kWh. Die Einheit passt: kW · h = kWh.\n\n[[Klick]]\n\n**Mit welcher gleichbleibenden Leistung hätte sie in den 12 Stunden gleich viel geliefert?**\n\n[[Klick]]\n\n57,6 kWh : 12 h = 4,8 kW. Das ist die **mittlere Leistung**. Ein Rechteck, 12 breit und 4,8 hoch, hat dieselbe Fläche wie die Fläche unter dem Graphen.\n\n> **Energie aus der Leistung**\n> | | Unter­stufe | jetzt |\n> | P | konstant | verän­derlich |\n> | W | P · t | [[∫ a bis b]] P(t) dt |\n> | Fläche | Rechteck | unter dem Graphen |",
+    "graphs": [
+     {
+      "x": "t in h ab 6 Uhr",
+      "y": "P in kW",
+      "xmin": 0,
+      "xmax": 12,
+      "xstep": 2,
+      "ymin": 0,
+      "ymax": 8,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "P(t) = 0,2t · (12 − t)",
+        "f": "0.2*x*(12-x)",
+        "von": 0,
+        "bis": 12,
+        "fuell": {
+         "von": 0,
+         "bis": 12,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "unter": "Leistung der Photovoltaikanlage. Zu Mittag (t = 6, also 12 Uhr) ist sie mit 7,2 kW am größten."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-ra-laden",
+     "m7-ra-deutung",
+     "m7-ra-pvparam"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Arbeit aus der Kraft",
+    "text": "Auch die Arbeit ist in der Unterstufe ein Produkt: Wirkt eine konstante Kraft F in Wegrichtung, ist die Arbeit W = F · s. Beim Dehnen einer Feder wird die nötige Kraft aber immer größer.\n\nEin Expander (ein Trainingsgerät mit Federn) braucht für jeden Zentimeter Dehnung 4 N mehr Kraft: F(s) = 400s (s in m, F in N). **Wie viel Arbeit ist nötig, um ihn 0,5 m weit zu dehnen?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nAm Ende sind es F(0,5) = 200 N. 200 N · 0,5 m = 100 J wäre aber zu viel: Am Anfang ist die Kraft viel kleiner. Die Kraft ist die Änderungsrate der Arbeit nach dem Weg, W′(s) = F(s). Wie bei Weg und Energie ist die Arbeit also die Fläche unter dem Graphen:\n\n~ W = [[∫ 0 bis 0,5]] 400s ds = 200 · 0,5² − 0 = 50\n\nEs sind 50 J. Das ist die Fläche des Dreiecks: [[0,5 · 200 | 2]] = 50. Die Einheit passt: N · m = J.\n\n[[Klick]]\n\nAllgemein, mit der Federkonstante k: W = [[∫ 0 bis s]] k · x dx = [[k · s² | 2]]. Diese Formel für die Spannenergie kennst du vielleicht aus der Physik.\n\n> **Arbeit aus der Kraft**\n> | | Unter­stufe | jetzt |\n> | F | konstant | verän­derlich |\n> | W | F · s | [[∫ a bis b]] F(s) ds |\n> | Fläche | Rechteck | unter dem Graphen |",
+    "graphs": [
+     {
+      "x": "s in m",
+      "y": "F in N",
+      "xmin": 0,
+      "xmax": 0.6,
+      "xstep": 0.1,
+      "ymin": 0,
+      "ymax": 250,
+      "ystep": 50,
+      "kurven": [
+       {
+        "name": "F(s) = 400s",
+        "f": "400*x",
+        "von": 0,
+        "bis": 0.6,
+        "fuell": {
+         "von": 0,
+         "bis": 0.5,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "unter": "Die nötige Kraft wächst gleichmäßig mit der Dehnung s."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-ra-feder",
+     "m7-ra-bogen",
+     "m7-ra-einheit"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wasser im Tank",
+    "text": "Am Fallrohr eines Hauses misst ein Durchflussmesser, wie viel Regenwasser pro Minute in einen Tank fließt: die **Zuflussrate** z(t).\n\n[[Bild regentank]]\n\nBei einem Regenschauer ist z(t) = 6t − 0,3t² (t in min, z in Liter pro Minute, 0 ≤ t ≤ 20). Nach 10 Minuten zeigt der Durchflussmesser 30 Liter pro Minute, das ist der stärkste Zufluss. Vor dem Schauer sind 150 Liter im Tank. **Wie viel Wasser ist nach dem Schauer im Tank?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Zuflussrate ist die Änderungsrate der Wassermenge. Das Integral sagt also, wie viel Wasser dazukommt:\n\n~ [[∫ 0 bis 20]] (6t − 0,3t²) dt = 1200 − 800 − 0 = 400\n\nEs fließen 400 Liter zu, im Tank sind dann 150 + 400 = 550 Liter. Das Integral allein sagt nur, wie viel dazukommt. Wie viel insgesamt drin ist, hängt auch von der Anfangsmenge ab.\n\n> **Bestand aus der Änderungsrate**\n> ~ Menge zur Zeit b = Menge zur Zeit a + [[∫ a bis b]] z(t) dt\n> Das Integral einer Änderungsrate ist die **Änderung** der Größe, nicht die Größe selbst.",
+    "graphs": [
+     {
+      "x": "t in min",
+      "y": "z in L/min",
+      "xmin": 0,
+      "xmax": 22,
+      "xstep": 2,
+      "ymin": 0,
+      "ymax": 35,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "z(t) = 6t − 0,3t²",
+        "f": "6*x-0.3*x^2",
+        "von": 0,
+        "bis": 20,
+        "fuell": {
+         "von": 0,
+         "bis": 20,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "unter": "Zuflussrate während des Regenschauers. Nach 10 Minuten ist sie mit 30 Litern pro Minute am größten."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zufluss und Abfluss",
+    "text": "Nach einem Gewitter lässt der Regen nach: Es fließen z(t) = 30 − 2t Liter pro Minute zu (0 ≤ t ≤ 15). Gleichzeitig pumpt eine Gartenpumpe 10 Liter pro Minute ab. Am Anfang sind 200 Liter im Tank. Die Wassermenge ändert sich also mit der Rate r(t) = 30 − 2t − 10 = 20 − 2t.\n\n[[Animation zuabfluss]]\n\n**Wann ist am meisten Wasser im Tank? Und wie viel ist nach 15 Minuten drin?**\n\n[[Klick]]\n\nBis t = 10 ist r(t) positiv: Es fließt mehr zu als ab, die Menge nimmt zu (grün). Danach ist r(t) negativ, die Menge nimmt ab (rot). Am meisten Wasser ist also bei t = 10 im Tank:\n\n~ 200 + [[∫ 0 bis 10]] (20 − 2t) dt = 200 + 100 = 300\n\n[[Klick]]\n\nVon 10 bis 15 kommt ein negativer Beitrag dazu:\n\n~ [[∫ 10 bis 15]] (20 − 2t) dt = (300 − 225) − (200 − 100) = −25\n\nNach 15 Minuten sind 300 − 25 = 275 Liter im Tank.\n\n> **Zufluss und Abfluss**\n> Ist die Änderungsrate positiv, nimmt der Bestand zu: Die Fläche zählt positiv. Ist sie negativ, nimmt er ab: Die Fläche zählt negativ.\n> Wechselt die Rate von + nach −, hat der Bestand dort ein Maximum, von − nach + ein Minimum. Das ist der NEW-Trick: Wo die Rate eine Nullstelle mit Vorzeichenwechsel hat, hat der Bestand eine Extremstelle."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-ra-teich",
+     "m7-ra-speicher",
+     "m7-ra-ausdruck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "**Immer dieselbe Idee:** Ist eine Größe die Änderungsrate einer anderen, ist ihr Integral die Gesamtänderung. Wo du in der Unterstufe multipliziert hast, integrierst du bei veränderlichen Größen.\n\n| Unterstufe (konstant) | jetzt (veränderlich) |\n| s = v · t | s = [[∫ a bis b]] v(t) dt |\n| V = G · h | V = [[∫ a bis b]] A(x) dx |\n| W = P · t | W = [[∫ a bis b]] P(t) dt |\n| W = F · s | W = [[∫ a bis b]] F(s) ds |\n| Menge = z · t | Menge = [[∫ a bis b]] z(t) dt |\n\n| Was? | Formel oder Regel |\n| Integral einer Änderungsrate | [[∫ a bis b]] f′(x) dx = f(b) − f(a), die Gesamtänderung |\n| Bestand | Bestand zur Zeit b = Bestand zur Zeit a + Integral der Rate |\n| Rate negativ | Bestand nimmt ab, die Fläche zählt negativ |\n| Einheit des Integrals | Einheit der Rate · Einheit der Variablen, z. B. kW · h = kWh, N · m = J |\n| mittlere Leistung | [[1 | b − a]] · [[∫ a bis b]] P(t) dt |\n\n**Technologie:** GeoGebra-CAS Integral(P(t), t, a, b), TI-Nspire ∫(P(t),t,a,b).\n\n**Typische Fehler:** Anfangsbestand vergessen, das Integral als Bestand statt als Änderung gedeutet, P(b) − P(a) statt des Integrals gerechnet, Einheiten verwechselt (kW statt kWh)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-ra-st-2aus5",
+     "m7-ra-st-luecke",
+     "m7-ra-st-zuord",
+     "m7-ra-st-becken"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,
