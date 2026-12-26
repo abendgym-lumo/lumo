@@ -219,6 +219,89 @@
   ]
  },
  {
+  "id": "v-m3-qg-extra",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
+  "titel": "Extra: Vieta, Herleitung und komplexe Lösungen",
+  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, quadratisches Ergänzen als Flächenbild, Herleitung der Lösungsformel, Lösungen in den komplexen Zahlen bei D < 0. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**\n\n[[Klick]]\n\nEs sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung\n\n~ x² − 7x + 12 = 0\n\nProbe: 3² − 7 · 3 + 12 = 9 − 21 + 12 = 0 ✓ und 4² − 7 · 4 + 12 = 16 − 28 + 12 = 0 ✓\n\nDas ist kein Zufall. In diesem Extra-Lernpfad geht es um\n\n| Thema | Worum es geht |\n| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |\n| Quadratisches Ergänzen | Woher die Lösungsformel kommt |\n| Komplexe Zahlen | Was bei D < 0 trotzdem geht |\n\nDiese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Satz von Vieta",
+    "text": "**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**\n\n[[Klick]]\n\nDie Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:\n\n~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12\n\nDie Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:\n\n~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\n\nVergleicht man mit x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ x₁ + x₂ = −p und x₁ · x₂ = q"
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungen erraten und zerlegen",
+    "text": "**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**\n\n[[Klick]]\n\nGesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:\n\n| Zahlenpaar mit Produkt −15 | Summe |\n| 1 und −15 | −14 |\n| −1 und 15 | 14 |\n| 3 und −5 | −2 ✓ |\n| −3 und 5 | 2 |\n\nAlso L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.\n\nMit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:\n\n~ x² + 2x − 15 = (x + 5) · (x − 3)\n\nSteht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x² − x − 6)\n\nx² − x − 6 = 0 hat die Lösungen 3 und −2, also:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)\n> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vieta und Linearfaktoren",
+    "aufgaben": [
+     "m3-qg4-vieta",
+     "m3-qg4-raten",
+     "m3-qg4-zerlegen",
+     "m3-qg4-probe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Quadratisch ergänzen",
+    "text": "Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**\n\n[[Klick]]\n\nKlick dich durch:\n\n[[Animation qgergaenz]]\n\nDieselbe Rechnung ohne Bild:\n\n~ x² + 6x = 16 | + 9\n~ x² + 6x + 9 = 25\n~ (x + 3)² = 25 | ±√\n~ x + 3 = ±5 | − 3\n~ x = −3 ± 5\n\nAlso x₁ = 2 und x₂ = −8, L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.\n\nErgänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**."
+   },
+   {
+    "typ": "text",
+    "titel": "So entsteht die Lösungsformel",
+    "text": "**Was kommt heraus, wenn man x² + p · x + q = 0 allgemein ergänzt?**\n\n[[Klick]]\n\nZuerst q auf die rechte Seite bringen:\n\n~ x² + p · x + q = 0 | − q\n~ x² + p · x = −q\n\nAuf beiden Seiten das Quadrat der halben Zahl p addieren:\n\n~ x² + p · x + ([[p | 2]])² = ([[p | 2]])² − q\n\nLinks steht jetzt ein vollständiges Quadrat:\n\n~ (x + [[p | 2]])² = ([[p | 2]])² − q\n\nWurzel ziehen mit ±, dann [[p | 2]] abziehen:\n\n~ x + [[p | 2]] = ±√(([[p | 2]])² − q)\n~ x = −[[p | 2]] ± √(([[p | 2]])² − q)\n\nDas ist die kleine Lösungsformel. Die große entsteht genauso, wenn man vorher durch a dividiert.\n\n**Kurz nachgedacht:** Warum gibt es bei D < 0 keine reelle Lösung?\n\n[[Klick]]\n\nIn der Zeile (x + [[p | 2]])² = ([[p | 2]])² − q steht links ein Quadrat, und ein Quadrat ist nie negativ. Rechts steht D. Ist D negativ, kann die Gleichung für keine reelle Zahl x stimmen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Quadratisch ergänzen",
+    "aufgaben": [
+     "m3-qg4-ergaenz",
+     "m3-qg4-ergaenz2",
+     "m3-qg4-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungen in den komplexen Zahlen",
+    "text": "Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**\n\n[[Klick]]\n\nIn den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:\n\n~ x² + 4 = 0 | − 4\n~ x² = −4 | ±√\n~ x = ±2i\n\nIn ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:\n\n**Löse x² − 2x + 5 = 0 in ℂ.**\n\n~ x₁,₂ = 1 ± √(1 − 5) = 1 ± √(−4) = 1 ± 2i\n\nL = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 2 = −p und (1 + 2i) · (1 − 2i) = 1 − 4i² = 1 + 4 = 5 = q ✓\n\n| Diskriminante | Lösungen |\n| D > 0 | zwei reelle Lösungen |\n| D = 0 | eine reelle Lösung |\n| D < 0 | keine reelle Lösung, aber zwei komplexe Lösungen |\n\n> **Lösungen in ℂ**\n> Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:\n> ~ x₁,₂ = −[[p | 2]] ± √(−D) · i"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Komplexe Lösungen",
+    "aufgaben": [
+     "m3-qg4-komplex",
+     "m3-qg4-komplex-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Formel |\n| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Quadratisch ergänzen | auf beiden Seiten ([[p | 2]])² addieren |\n| Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |\n\n| Beispiel | Lösung |\n| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |\n| x² + 6x = 16 | (x + 3)² = 25: L = {−8; 2} |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Ergänzen nur links addieren; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg4-st-vieta",
+     "m3-qg4-st-zerlegen",
+     "m3-qg4-st-ergaenz",
+     "m3-qg4-st-komplex",
+     "m3-qg4-st-zahlen"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m4-tupel",
   "m": 4,
   "v": 2,

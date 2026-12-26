@@ -576,6 +576,183 @@ PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ball mi
 
 
 # ---------------------------------------------------------------------------
+# 4  Extra fürs Abendgymnasium (nicht im Maturakatalog): Vieta, Linearfaktoren, Herleitung, Lösungen in ℂ
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**
+
+[[Klick]]
+
+Es sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung
+
+~ x² − 7x + 12 = 0
+
+Probe: 3² − 7 · 3 + 12 = 9 − 21 + 12 = 0 ✓ und 4² − 7 · 4 + 12 = 16 − 28 + 12 = 0 ✓
+
+Das ist kein Zufall. In diesem Extra-Lernpfad geht es um
+
+| Thema | Worum es geht |
+| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |
+| Quadratisches Ergänzen | Woher die Lösungsformel kommt |
+| Komplexe Zahlen | Was bei D < 0 trotzdem geht |
+
+Diese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura.""")
+
+T('Der Satz von Vieta', """**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**
+
+[[Klick]]
+
+Die Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:
+
+~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12
+
+Die Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:
+
+~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂
+
+Vergleicht man mit x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).
+
+> **Satz von Vieta**
+> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt
+> ~ x₁ + x₂ = −p und x₁ · x₂ = q""")
+
+T('Lösungen erraten und zerlegen', """**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**
+
+[[Klick]]
+
+Gesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:
+
+| Zahlenpaar mit Produkt −15 | Summe |
+| 1 und −15 | −14 |
+| −1 und 15 | 14 |
+| 3 und −5 | −2 ✓ |
+| −3 und 5 | 2 |
+
+Also L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.
+
+Mit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:
+
+~ x² + 2x − 15 = (x + 5) · (x − 3)
+
+Steht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:
+
+~ 2x² − 2x − 12 = 2 · (x² − x − 6)
+
+x² − x − 6 = 0 hat die Lösungen 3 und −2, also:
+
+~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)
+
+> **Zerlegung in Linearfaktoren**
+> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt
+> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)
+> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren.""")
+
+A('Übung 1: Vieta und Linearfaktoren', ['m3-qg4-vieta', 'm3-qg4-raten', 'm3-qg4-zerlegen', 'm3-qg4-probe'])
+
+T('Quadratisch ergänzen', """Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**
+
+[[Klick]]
+
+Klick dich durch:
+
+[[Animation qgergaenz]]
+
+Dieselbe Rechnung ohne Bild:
+
+~ x² + 6x = 16 | + 9
+~ x² + 6x + 9 = 25
+~ (x + 3)² = 25 | ±√
+~ x + 3 = ±5 | − 3
+~ x = −3 ± 5
+
+Also x₁ = 2 und x₂ = −8, L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.
+
+Ergänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**.""")
+
+T('So entsteht die Lösungsformel', """**Was kommt heraus, wenn man x² + p · x + q = 0 allgemein ergänzt?**
+
+[[Klick]]
+
+Zuerst q auf die rechte Seite bringen:
+
+~ x² + p · x + q = 0 | − q
+~ x² + p · x = −q
+
+Auf beiden Seiten das Quadrat der halben Zahl p addieren:
+
+~ x² + p · x + ([[p | 2]])² = ([[p | 2]])² − q
+
+Links steht jetzt ein vollständiges Quadrat:
+
+~ (x + [[p | 2]])² = ([[p | 2]])² − q
+
+Wurzel ziehen mit ±, dann [[p | 2]] abziehen:
+
+~ x + [[p | 2]] = ±√(([[p | 2]])² − q)
+~ x = −[[p | 2]] ± √(([[p | 2]])² − q)
+
+Das ist die kleine Lösungsformel. Die große entsteht genauso, wenn man vorher durch a dividiert.
+
+**Kurz nachgedacht:** Warum gibt es bei D < 0 keine reelle Lösung?
+
+[[Klick]]
+
+In der Zeile (x + [[p | 2]])² = ([[p | 2]])² − q steht links ein Quadrat, und ein Quadrat ist nie negativ. Rechts steht D. Ist D negativ, kann die Gleichung für keine reelle Zahl x stimmen.""")
+
+A('Übung 2: Quadratisch ergänzen', ['m3-qg4-ergaenz', 'm3-qg4-ergaenz2', 'm3-qg4-luecke'])
+
+T('Lösungen in den komplexen Zahlen', """Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**
+
+[[Klick]]
+
+In den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:
+
+~ x² + 4 = 0 | − 4
+~ x² = −4 | ±√
+~ x = ±2i
+
+In ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:
+
+**Löse x² − 2x + 5 = 0 in ℂ.**
+
+~ x₁,₂ = 1 ± √(1 − 5) = 1 ± √(−4) = 1 ± 2i
+
+L = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 2 = −p und (1 + 2i) · (1 − 2i) = 1 − 4i² = 1 + 4 = 5 = q ✓
+
+| Diskriminante | Lösungen |
+| D > 0 | zwei reelle Lösungen |
+| D = 0 | eine reelle Lösung |
+| D < 0 | keine reelle Lösung, aber zwei komplexe Lösungen |
+
+> **Lösungen in ℂ**
+> Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:
+> ~ x₁,₂ = −[[p | 2]] ± √(−D) · i""")
+
+A('Übung 3: Komplexe Lösungen', ['m3-qg4-komplex', 'm3-qg4-komplex-mc'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
+| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |
+| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |
+| Quadratisch ergänzen | auf beiden Seiten ([[p | 2]])² addieren |
+| Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |
+
+| Beispiel | Lösung |
+| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |
+| x² + 6x = 16 | (x + 3)² = 25: L = {−8; 2} |
+| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |
+
+**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Ergänzen nur links addieren; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i.""")
+
+A('Selbsttest', ['m3-qg4-st-vieta', 'm3-qg4-st-zerlegen', 'm3-qg4-st-ergaenz', 'm3-qg4-st-komplex', 'm3-qg4-st-zahlen'])
+
+PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.',
+              'titel': 'Extra: Vieta, Herleitung und komplexe Lösungen',
+              'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, '
+                        'quadratisches Ergänzen als Flächenbild, Herleitung der Lösungsformel, Lösungen in den komplexen Zahlen bei D < 0. Etwa 45 Minuten.',
+              'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -591,6 +768,9 @@ _PK_LISTE = [
   ('qg-faelle', 'Lösungsfälle und Parameter',
    'Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).',
    ['m3-pk-qg3-d', 'm3-pk-qg3-serie', 'm3-pk-qg3-param', 'm3-pk-qg3-ball', 'm3-pk-qg3-produkt', 'm3-pk-qg3-2aus5', 'm3-pk-qg3-luecke', 'm3-pk-qg3-t2']),
+  ('qg-extra', 'Extra: Vieta, Herleitung und komplexe Lösungen',
+   'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
+   ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-ergaenz', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
 ]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,

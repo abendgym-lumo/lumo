@@ -7383,6 +7383,61 @@ ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach 
   const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   mal();text()}};
 
+/* ANIM.qgergaenz (M3 Extra-Lernpfad): Herleitung der Lösungsformel als Flächenbild (quadratisches Ergänzen) an x² + 6x = 16.
+   Schritte: Flächen x² und 6x, Streifen halbieren und umlegen, Ecke 3 · 3 ergänzen, großes Quadrat (x + 3)² = 25. */
+ANIM.qgergaenz={unter:'Die Gleichung x² + 6 · x = 16 als Flächen: ein Quadrat mit der Seite x (blau) und ein Streifen 6 mal x (orange), zusammen 16 Flächeneinheiten. Der Knopf halbiert den Streifen, legt eine Hälfte unter das Quadrat und ergänzt die fehlende Ecke 3 mal 3. So entsteht ein großes Quadrat mit der Seite x + 3 und der Fläche 16 + 9 = 25.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const U=36,X0=40,Y0=62,XW=2*U,DR=3*U;/* x wird 2 Einheiten lang gezeichnet, 3 sind 108 px */
+  let k=0,u=1,busy=false;
+  const rect=(x,y,w,h,f,st,o,da)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" fill-opacity="${o==null?1:o}" stroke="${st}" stroke-width="2"${da?` stroke-dasharray="${da}"`:''}/>`;
+  function mal(){let s='';const BL='#aed6f1',BLs='#1f618d',OR='#f8c471',ORs='#b9770e',GR='#abebc6',GRs='#1e8449';
+    /* Quadrat x² */
+    s+=rect(X0,Y0,XW,XW,BL,BLs)+svgT(X0+XW/2,Y0+XW/2+6,'x²',{s:17,b:1,a:'middle',c:'#154360'});
+    s+=svgT(X0+XW/2,Y0-10,'x',{s:15,b:1,a:'middle',c:BLs})+svgT(X0-10,Y0+XW/2+5,'x',{s:15,b:1,a:'end',c:BLs});
+    if(k===0){/* ganzer Streifen 6 · x */
+      s+=rect(X0+XW,Y0,2*DR,XW,OR,ORs)+svgT(X0+XW+DR,Y0+XW/2+6,'6 · x',{s:17,b:1,a:'middle',c:'#7e5109'});
+      s+=svgT(X0+XW+DR,Y0-10,'6',{s:15,b:1,a:'middle',c:ORs})}
+    else{/* rechter halber Streifen bleibt */
+      s+=rect(X0+XW,Y0,DR,XW,OR,ORs)+svgT(X0+XW+DR/2,Y0+XW/2+6,'3 · x',{s:17,b:1,a:'middle',c:'#7e5109'})+svgT(X0+XW+DR/2,Y0-10,'3',{s:15,b:1,a:'middle',c:ORs});
+      /* zweiter halber Streifen wandert unter das Quadrat und dreht sich */
+      const v=k===1?u:1,e=v*v*(3-2*v);
+      const cx0=X0+XW+DR+DR/2,cy0=Y0+XW/2,cx1=X0+XW/2,cy1=Y0+XW+DR/2;
+      const cx=cx0+(cx1-cx0)*e,cy=cy0+(cy1-cy0)*e,r=90*e;
+      if(k===1&&u<1)s+=rect(X0+XW+DR,Y0,DR,XW,'#fff',ORs,0,'5 5');
+      s+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${r.toFixed(1)})">${rect(-DR/2,-XW/2,DR,XW,OR,ORs)}</g>`;
+      if(v>=1){s+=svgT(cx1,cy1+6,'3 · x',{s:17,b:1,a:'middle',c:'#7e5109'})+svgT(X0-10,cy1+5,'3',{s:15,b:1,a:'end',c:ORs})}}
+    if(k>=2){/* Ecke ergänzen */
+      const o=k===2?u:1;
+      s+=`<g opacity="${o.toFixed(2)}">`+rect(X0+XW,Y0+XW,DR,DR,GR,GRs,1,'6 4')+svgT(X0+XW+DR/2,Y0+XW+DR/2+6,'3 · 3 = 9',{s:16,b:1,a:'middle',c:'#145a32'})+'</g>'}
+    if(k>=3){/* großes Quadrat */
+      const S=XW+DR;s+=`<rect x="${X0-4}" y="${Y0-4}" width="${S+8}" height="${S+8}" fill="none" stroke="#6c3483" stroke-width="3.5"/>`;
+      s+=svgT(X0+S/2,Y0+S+28,'Seite x + 3',{s:15,b:1,a:'middle',c:'#6c3483'})}
+    /* rechts: Gleichungen */
+    const X=345,Z=[];
+    if(k===0)Z.push(['x² + 6 · x = 16',1,'#1b2631'],['blau x², orange 6 · x',0,'#555'],['Fläche zusammen 16',0,'#555']);
+    if(k===1)Z.push(['x² + 3 · x + 3 · x = 16',1,'#1b2631'],['6 · x = 3 · x + 3 · x',0,'#555'],['Eine Hälfte kommt unter x².',0,'#555']);
+    if(k===2)Z.push(['x² + 6 · x + 9 = 16 + 9',1,'#1b2631'],['Die Ecke fehlt noch zum',0,'#555'],['Quadrat: 3 · 3 = 9.',0,'#555'],['Auf beiden Seiten + 9.',0,'#1e8449']);
+    if(k>=3)Z.push(['(x + 3)² = 25',1,'#6c3483'],['Seite: x + 3 = 5',0,'#1b2631'],['x = 2',1,'#1b2631'],['Probe: 2² + 6 · 2 = 16 ✓',0,'#1e8449'],['Rechnerisch auch',0,'#555'],['x + 3 = −5, also x = −8',0,'#555'],['L = {−8; 2}',1,'#1b2631']);
+    Z.forEach(([t,b,c],i)=>{s+=svgT(X,58+i*32,t,{s:15,b:b,c:c})});
+    const al=['Quadrat x² und Streifen 6 mal x, zusammen 16.','Der Streifen ist halbiert: 3 mal x rechts, 3 mal x unter dem Quadrat.','Die Ecke 3 mal 3 = 9 ist ergänzt. Links x² + 6x + 9, rechts 16 + 9.','Großes Quadrat mit Seite x + 3 und Fläche 25. Also x + 3 = 5 und x = 2; rechnerisch auch x = −8.'][k];
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  const TX=[['x² + 6 · x = 16 als Flächen','Wie lang ist x? Mit der Lösungsformel ginge es sofort. Das Bild zeigt, woher sie kommt.'],
+    ['Den Streifen halbieren','Eine Hälfte bleibt rechts, die andere kommt unter das Quadrat. Die Fläche bleibt 16.'],
+    ['Die Ecke ergänzen','Mit dem Eckquadrat 3 · 3 = 9 wird alles zu einem großen Quadrat. Damit die Gleichung stimmt, kommt auch rechts 9 dazu.'],
+    ['Großes Quadrat: (x + 3)² = 25','Die Seite ist 5, also x = 2. Die zweite Lösung x = −8 zeigt nur die Rechnung, denn eine Seite ist nie negativ. Mit „↺ Neu“ fängst du von vorne an.']];
+  function text(){pf.textContent=TX[k][0];pd.textContent=TX[k][1]}
+  const LB=['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=3){k=0;u=1;mal();text();bt.textContent=LB[0];return}
+    k++;bt.textContent=LB[k];text();
+    if(qgRuhig()||k===3){u=1;mal();return}
+    busy=true;const t0=performance.now(),D=k===1?1600:900;
+    const f=t=>{if(!box.isConnected){busy=false;return}u=Math.min(1,(t-t0)/D);mal();if(u<1)requestAnimationFrame(f);else busy=false};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -8280,7 +8335,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -9090,6 +9145,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m3-qg-extra': [
+    'Klick dich durch:'
+  ],
   'v-m3-qg-faelle': [
     '¶Schau zuerst zu: Der Knopf setzt'
   ],
@@ -9221,6 +9279,7 @@ const SK_FOTO = {
   /* M3 */
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
   qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mia wirft den Ball von der 15 m hohen Plattform senkrecht nach oben, Höhe ≈ 15 + 10 · t − 5 · t²: nach 1 s 20 m (höchster Punkt), nach 2 s wieder 15 m, nach 3 s auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
+  qgergaenz: { k: ['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat'], t: 'x² + 6 · x = 16 als Flächen: Der Streifen 6 · x wird halbiert, eine Hälfte kommt unter das Quadrat x², die Ecke 3 · 3 = 9 wird ergänzt. Das große Quadrat hat die Seite x + 3 und die Fläche 16 + 9 = 25, also x + 3 = 5 und x = 2.' },
   qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], t: 'Mias Ball (Höhe ≈ 20 · t − 5 · t²) erreicht die Höhe 15 m zweimal, nach 1 s und nach 3 s. Rechts: Die Gleichung t² − 4 · t + 3 = 0 hat die Diskriminante D = 1 > 0, also zwei Lösungen. In Lumo zeigt die Animation auch die Linien bei 20 m (eine Lösung) und 25 m (keine Lösung).' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */

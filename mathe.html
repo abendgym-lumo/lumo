@@ -1440,6 +1440,134 @@ const BANK=[
  {typ:'mc',text:'Gibt es ein Rechteck mit dem Umfang 20 cm und dem Flächeninhalt 26 cm²?',opts:['Nein, denn x² − 10x + 26 = 0 hat die Diskriminante D = 25 − 26 < 0.','Ja, mit den Seiten 2 cm und 13 cm.','Ja, mit den Seiten 5 cm und 5,2 cm.','Nein, weil 26 keine Quadratzahl ist.','Ja, weil jede quadratische Gleichung eine Lösung hat.'],fb:['','2 · (2 + 13) = 30, der Umfang wäre 30 cm.','2 · (5 + 5,2) = 20,4, der Umfang wäre 20,4 cm.','Auf Quadratzahlen kommt es nicht an, sondern auf D.','Eine quadratische Gleichung kann auch keine reelle Lösung haben.'],pkt:1,lsg:'x · (10 − x) = 26 führt auf x² − 10x + 26 = 0\nD = 25 − 26 = −1 < 0: keine Lösung, so ein Rechteck gibt es nicht.'},
  {text:'Berechne den größten Flächeninhalt (in cm²), den ein Rechteck mit dem Umfang 20 cm haben kann.',f:'25',u:'',tol:0.01,pkt:1,lsg:'x · (10 − x) = A führt auf x² − 10x + A = 0\nD = 25 − A\nEin Rechteck gibt es nur für D ≥ 0, also A ≤ 25.\nDer größte Flächeninhalt ist 25 cm² (das Quadrat aus Teil b).',err:[['26','Für 26 cm² gibt es kein Rechteck, das zeigt Teil c.'],['24','24 cm² geht, aber es geht noch mehr: beim Quadrat 25 cm².']]}],
  hint:'Stelle die Gleichung x · (10 − x) = A auf und untersuche die Diskriminante.'},
+/* --- Extra fürs Abendgymnasium (v-m3-qg-extra), nicht im Maturakatalog: Vieta, Linearfaktoren, quadratisches Ergänzen, Lösungen in ℂ --- */
+{id:'m3-qg4-vieta',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',ti:'Lösungen mit Vieta finden',text:'Die Gleichung x² − 9x + 20 = 0 hat zwei ganzzahlige Lösungen. Finde sie mit dem Satz von Vieta.',
+ formel:true,tab:[['x₁ + x₂ =','?9'],['x₁ · x₂ =','?20'],['L = {','?4',';','?5','}']],gen:0,
+ fb:['x₁ + x₂ = −p = −(−9)','x₁ · x₂ = q','Welche zwei Zahlen ergeben zusammen 9 und multipliziert 20?','Welche zwei Zahlen ergeben zusammen 9 und multipliziert 20?'],
+ fe:{0:[['−9','x₁ + x₂ = −p = −(−9) = 9.']],2:[['5','Die kleinere Lösung zuerst: L = {4; 5}.'],['−4','−4 und −5 ergeben zusammen −9, gesucht ist die Summe 9.']]},
+ hint:'p = −9 und q = 20. Es gilt x₁ + x₂ = −p und x₁ · x₂ = q.',
+ lsg:'x₁ + x₂ = −p = 9 und x₁ · x₂ = q = 20\n4 + 5 = 9 und 4 · 5 = 20, also L = {4; 5}\nProbe: 16 − 36 + 20 = 0 ✓ und 25 − 45 + 20 = 0 ✓'},
+{id:'m3-qg4-raten',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Lösungen erraten',text:'Errate die Lösungen mit dem Satz von Vieta: a) x² + x − 12 = 0; b) x² + 10x + 21 = 0; c) x² − 2x − 24 = 0; d) x² − 11x + 18 = 0. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?−4',';','?3','}'],['b) L = {','?−7',';','?−3','}'],['c) L = {','?−4',';','?6','}'],['d) L = {','?2',';','?9','}']],gen:0,
+ fb:['Produkt −12, Summe −1','Produkt −12, Summe −1','Produkt 21, Summe −10','Produkt 21, Summe −10','Produkt −24, Summe 2','Produkt −24, Summe 2','Produkt 18, Summe 11','Produkt 18, Summe 11'],
+ fe:{0:[['−3','−3 + 4 = 1, gesucht ist die Summe −p = −1: also −4 und 3.']],2:[['3','3 + 7 = 10, gesucht ist die Summe −p = −10: also −7 und −3.']],4:[['−6','−6 + 4 = −2, gesucht ist die Summe −p = 2: also −4 und 6.']]},
+ hint:'Gesucht sind zwei Zahlen mit dem Produkt q und der Summe −p. Ist q negativ, haben die Lösungen verschiedene Vorzeichen.',
+ lsg:'a) (−4) · 3 = −12 und −4 + 3 = −1 = −p, L = {−4; 3}\nb) (−7) · (−3) = 21 und −7 + (−3) = −10 = −p, L = {−7; −3}\nc) (−4) · 6 = −24 und −4 + 6 = 2 = −p, L = {−4; 6}\nd) 2 · 9 = 18 und 2 + 9 = 11 = −p, L = {2; 9}'},
+{id:'m3-qg4-zerlegen',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Zerlegen in Linearfaktoren',text:'Zerlege in Linearfaktoren. Bei b) die kleinere Zahl zuerst.',
+ formel:true,tab:[['a) x² − 2x − 8 = (x −','?4',') · (x +','?2',')'],['b) x² + 7x + 10 = (x +','?2',') · (x +','?5',')'],['c) 2x² − 2x − 12 =','?2','· (x −','?3',') · (x +','?2',')']],gen:0,
+ fb:['Lösungen von x² − 2x − 8 = 0: 4 und −2','Lösungen von x² − 2x − 8 = 0: 4 und −2','Lösungen von x² + 7x + 10 = 0: −2 und −5','Lösungen von x² + 7x + 10 = 0: −2 und −5','Zuerst a = 2 herausheben','2x² − 2x − 12 = 2 · (x² − x − 6)','2x² − 2x − 12 = 2 · (x² − x − 6)'],
+ fe:{0:[['2','Die Lösungen sind 4 und −2. Zur Lösung 4 gehört der Faktor (x − 4).']],1:[['4','Zur Lösung −2 gehört der Faktor (x + 2).']],4:[['1','Der Faktor a = 2 bleibt vorne stehen: 2 · (x − 3) · (x + 2).']]},
+ hint:'Sind x₁ und x₂ die Lösungen von a · x² + b · x + c = 0, dann gilt a · x² + b · x + c = a · (x − x₁) · (x − x₂).',
+ lsg:'a) Lösungen 4 und −2 (4 + (−2) = 2, 4 · (−2) = −8): x² − 2x − 8 = (x − 4) · (x + 2)\nb) Lösungen −2 und −5: x² + 7x + 10 = (x + 2) · (x + 5)\nc) 2x² − 2x − 12 = 2 · (x² − x − 6), Lösungen 3 und −2: 2 · (x − 3) · (x + 2)'},
+{id:'m3-qg4-probe',typ:'mc',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Probe mit Vieta',text:'Welche Lösungsmenge hat die Gleichung x² − 3x − 28 = 0? Entscheide mit dem Satz von Vieta.',
+ opts:['L = {−4; 7}','L = {−7; 4}','L = {−7; −4}','L = {4; 7}','L = {−2; 14}'],
+ fb:['','Das Produkt stimmt, aber −7 + 4 = −3. Gesucht ist die Summe −p = 3.','(−7) · (−4) = 28, gesucht ist das Produkt q = −28.','4 · 7 = 28, gesucht ist das Produkt q = −28.','Das Produkt stimmt, aber −2 + 14 = 12. Gesucht ist die Summe 3.'],
+ hint:'Die Summe der Lösungen ist −p = 3, das Produkt ist q = −28.',
+ lsg:'−4 + 7 = 3 = −p ✓ und (−4) · 7 = −28 = q ✓, also L = {−4; 7}'},
+{id:'m3-qg4-ergaenz',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',ti:'Quadratisch ergänzen',text:'Löse x² + 8x = 9 durch quadratisches Ergänzen. Ergänze die Rechnung.',
+ formel:true,tab:[['Auf beiden Seiten addieren:','?16'],['(x + 4)² =','?25'],['L = {','?−9',';','?1','}']],gen:0,
+ fol:{1:'9+c0'},
+ fb:['Das Quadrat der halben Zahl vor x: ([[8 | 2]])²','9 + 16','x + 4 = ±5','x + 4 = ±5'],
+ fe:{0:[['64','Ergänzt wird das Quadrat der halben Zahl: ([[8 | 2]])² = 4² = 16.'],['4','Ergänzt wird 4² = 16, nicht 4.']],1:[['9','Auch rechts kommt 16 dazu: 9 + 16 = 25.']],2:[['−1','x + 4 = −5 ergibt x = −9.']]},
+ hint:'Ergänze das Quadrat der halben Zahl vor x auf beiden Seiten. Links steht dann (x + 4)².',
+ lsg:'x² + 8x = 9 | + 16\nx² + 8x + 16 = 25\n(x + 4)² = 25 | ±√\nx + 4 = ±5 | − 4\nx = −4 ± 5, L = {−9; 1}'},
+{id:'m3-qg4-ergaenz2',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Noch einmal ergänzen',text:'Löse x² − 10x + 16 = 0 durch quadratisches Ergänzen. Gib die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['L = {','?2',';','?8','}']],gen:0,
+ fb:['(x − 5)² = 9','(x − 5)² = 9'],
+ fe:{0:[['−2','x − 5 = ±3 ergibt x = 5 − 3 = 2 und x = 5 + 3 = 8.'],['−8','x − 5 = ±3 ergibt x = 2 und x = 8.']]},
+ hint:'Bring zuerst 16 auf die rechte Seite. Ergänze dann ([[10 | 2]])² = 25.',
+ lsg:'x² − 10x + 16 = 0 | − 16\nx² − 10x = −16 | + 25\nx² − 10x + 25 = 9\n(x − 5)² = 9 | ±√\nx − 5 = ±3 | + 5\nx = 5 ± 3, L = {2; 8}'},
+{id:'m3-qg4-luecke',typ:'luecke',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Die Herleitung',text:'Beim quadratischen Ergänzen von x² + p · x = −q addiert man auf beiden Seiten {{das Quadrat der halben Zahl p|das Doppelte der Zahl p|das Quadrat der Zahl q}}. Ist danach die rechte Seite negativ, gibt es keine reelle Lösung, weil {{ein Quadrat nie negativ ist|man nicht durch null dividieren darf|die Gleichung dann linear ist}}.',
+ fb:['Ergänzt wird ([[p | 2]])². Dann steht links (x + [[p | 2]])².','Links steht (x + [[p | 2]])², und ein Quadrat ist nie negativ.'],
+ hint:'Denk an das Flächenbild: Welche Ecke fehlt zum großen Quadrat?',
+ lsg:'Man addiert ([[p | 2]])², das Quadrat der halben Zahl p. Dann gilt (x + [[p | 2]])² = ([[p | 2]])² − q. Links steht ein Quadrat, das nie negativ ist. Ist die rechte Seite negativ, gibt es keine reelle Lösung.'},
+{id:'m3-qg4-komplex',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Lösungen in ℂ',text:'Löse in der Menge der komplexen Zahlen: a) x² + 9 = 0; b) x² + 6x + 13 = 0.',
+ formel:true,tab:[['a) x = ±','?3','· i'],['b) x =','?−3','±','?2','· i']],gen:0,
+ fb:['x² = −9, und (3i)² = 9 · i² = −9','x = −3 ± √(9 − 13)','√(−4) = 2 · i'],
+ fe:{0:[['9','x = ±√(−9) = ±3i, denn (3i)² = −9.']],1:[['3','−[[p | 2]] = −3.']],2:[['4','√(−4) = 2i, nicht 4i.'],['−4','D = 9 − 13 = −4, und √(−4) = 2i.']]},
+ hint:'i² = −1, also ist √(−9) = 3i. Bei b) zuerst die kleine Lösungsformel.',
+ lsg:'a) x² = −9 | ±√\nx = ±3i, L = {−3i; 3i}\nb) x = −3 ± √(9 − 13) = −3 ± √(−4) = −3 ± 2i\nL = {−3 − 2i; −3 + 2i}'},
+{id:'m3-qg4-komplex-mc',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Reell oder komplex?',text:'Gegeben ist die Gleichung x² − 4x + 5 = 0. Welche zwei Aussagen sind richtig?',
+ opts:['Die Gleichung hat in ℝ keine Lösung.','In ℂ sind die Lösungen 2 + i und 2 − i.','In ℂ sind die Lösungen −2 + i und −2 − i.','Die Gleichung hat in ℂ genau eine Lösung.','Die Diskriminante ist 1.'],
+ fb:['','','−[[p | 2]] = −(−2) = 2, nicht −2.','Bei D < 0 gibt es in ℂ zwei Lösungen.','D = (−2)² − 5 = −1.'],
+ hint:'D = ([[p | 2]])² − q. Bei D < 0 hilft √(−1) = i.',
+ lsg:'D = 4 − 5 = −1 < 0: keine reelle Lösung\nIn ℂ: x = 2 ± √(−1) = 2 ± i'},
+{id:'m3-qg4-st-vieta',typ:'mc',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Gleichung zu den Lösungen',text:'Welche Gleichung hat die Lösungen −2 und 6?',
+ opts:['x² − 4x − 12 = 0','x² + 4x − 12 = 0','x² − 4x + 12 = 0','x² + 8x − 12 = 0','x² − 8x + 12 = 0'],
+ fb:['','p = −(x₁ + x₂) = −4, nicht 4.','q = x₁ · x₂ = −12, nicht 12.','−2 + 6 = 4, also p = −4.','Diese Gleichung hat die Lösungen 2 und 6.'],
+ hint:'p = −(x₁ + x₂) und q = x₁ · x₂',
+ lsg:'p = −(−2 + 6) = −4, q = (−2) · 6 = −12\nx² − 4x − 12 = 0'},
+{id:'m3-qg4-st-zerlegen',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Linearfaktoren',text:'Zerlege 3x² − 3x − 18 in Linearfaktoren.',
+ formel:true,tab:[['3x² − 3x − 18 =','?3','· (x −','?3',') · (x +','?2',')']],gen:0,
+ fb:['Zuerst 3 herausheben','3 · (x² − x − 6), Lösungen von x² − x − 6 = 0','3 · (x² − x − 6), Lösungen von x² − x − 6 = 0'],
+ fe:{1:[['2','Die Lösungen sind 3 und −2. Zur Lösung 3 gehört (x − 3).']]},
+ hint:'Heb 3 heraus und zerlege dann x² − x − 6.',
+ lsg:'3x² − 3x − 18 = 3 · (x² − x − 6)\nx² − x − 6 = 0 hat die Lösungen 3 und −2 (3 + (−2) = 1, 3 · (−2) = −6)\n3x² − 3x − 18 = 3 · (x − 3) · (x + 2)'},
+{id:'m3-qg4-st-ergaenz',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Ergänzen',text:'Löse x² + 4x = 21 durch quadratisches Ergänzen.',
+ formel:true,tab:[['(x + 2)² =','?25'],['L = {','?−7',';','?3','}']],gen:0,
+ fb:['Auf beiden Seiten + 4','x + 2 = ±5','x + 2 = ±5'],
+ fe:{0:[['21','Auch rechts kommt ([[4 | 2]])² = 4 dazu: 21 + 4 = 25.']]},
+ hint:'Ergänze auf beiden Seiten ([[4 | 2]])² = 4.',
+ lsg:'x² + 4x = 21 | + 4\n(x + 2)² = 25 | ±√\nx + 2 = ±5 | − 2\nx = −2 ± 5, L = {−7; 3}'},
+{id:'m3-qg4-st-komplex',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Komplexe Lösungen',text:'Löse x² − 4x + 13 = 0 in der Menge der komplexen Zahlen.',
+ formel:true,tab:[['x =','?2','±','?3','· i']],gen:0,
+ fb:['−[[p | 2]] = −(−2)','√(4 − 13) = √(−9)'],
+ fe:{0:[['−2','−[[p | 2]] = −(−2) = 2.']],1:[['9','√(−9) = 3i.']]},
+ hint:'Kleine Lösungsformel mit p = −4 und q = 13, dann √(−9) = 3i.',
+ lsg:'x = 2 ± √(4 − 13) = 2 ± √(−9) = 2 ± 3i\nL = {2 − 3i; 2 + 3i}'},
+{id:'m3-qg4-st-zahlen',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Summe und Produkt',text:'Zwei Zahlen haben die Summe 15 und das Produkt 56. Bestimme die beiden Zahlen.',
+ formel:true,tab:[['kleinere Zahl:','?7'],['größere Zahl:','?8']],gen:0,
+ fol:{1:'15-c0'},
+ fb:['Nach Vieta sind die Zahlen die Lösungen von x² − 15x + 56 = 0.','7 + 8 = 15'],
+ hint:'Nach Vieta sind die Zahlen die Lösungen von x² − 15x + 56 = 0.',
+ lsg:'x² − 15x + 56 = 0\nx = 7,5 ± √(56,25 − 56) = 7,5 ± 0,5\nDie Zahlen sind 7 und 8. Probe: 7 + 8 = 15, 7 · 8 = 56 ✓'},
+/* --- Übung: Extra (Aufgabenpaket) --- */
+{id:'m3-pk-qg4-raten',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Raten mit Vieta',text:'Löse mit dem Satz von Vieta: a) x² − 8x + 15 = 0; b) x² + 4x − 21 = 0; c) x² + 9x + 14 = 0; d) x² − x − 30 = 0. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?3',';','?5','}'],['b) L = {','?−7',';','?3','}'],['c) L = {','?−7',';','?−2','}'],['d) L = {','?−5',';','?6','}']],gen:0,
+ fb:['Produkt 15, Summe 8','Produkt 15, Summe 8','Produkt −21, Summe −4','Produkt −21, Summe −4','Produkt 14, Summe −9','Produkt 14, Summe −9','Produkt −30, Summe 1','Produkt −30, Summe 1'],
+ fe:{2:[['−3','−3 + 7 = 4, gesucht ist die Summe −p = −4: also −7 und 3.']],6:[['−6','−6 + 5 = −1, gesucht ist die Summe −p = 1: also −5 und 6.']]},
+ hint:'Zwei Zahlen mit dem Produkt q und der Summe −p',
+ lsg:'a) 3 · 5 = 15, 3 + 5 = 8: L = {3; 5}\nb) (−7) · 3 = −21, −7 + 3 = −4: L = {−7; 3}\nc) (−7) · (−2) = 14, −7 + (−2) = −9: L = {−7; −2}\nd) (−5) · 6 = −30, −5 + 6 = 1: L = {−5; 6}'},
+{id:'m3-pk-qg4-zweite',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Die zweite Lösung',text:'Die Gleichung x² + p · x + 24 = 0 hat die Lösung 4. Berechne die zweite Lösung und p.',
+ formel:true,tab:[['x₂ =','?6'],['p =','?−10']],gen:0,
+ fol:{1:'-(4+c0)'},
+ fb:['4 · x₂ = q = 24','p = −(x₁ + x₂)'],
+ fe:{1:[['10','p = −(4 + 6) = −10.']]},
+ hint:'Nach Vieta ist x₁ · x₂ = q und x₁ + x₂ = −p.',
+ lsg:'4 · x₂ = 24, also x₂ = 6\np = −(4 + 6) = −10\nProbe: x² − 10x + 24 = (x − 4) · (x − 6) ✓'},
+{id:'m3-pk-qg4-zerlegen',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'In Faktoren zerlegen',text:'Zerlege in Linearfaktoren. Bei c) die kleinere Zahl zuerst.',
+ formel:true,tab:[['a) x² + 2x − 15 = (x +','?5',') · (x −','?3',')'],['b) x² − 12x + 36 = (x −','?6',')²'],['c) 2x² + 10x + 12 =','?2','· (x +','?2',') · (x +','?3',')']],gen:0,
+ fb:['Lösungen von x² + 2x − 15 = 0: −5 und 3','Lösungen von x² + 2x − 15 = 0: −5 und 3','D = 36 − 36 = 0: Doppellösung 6','Zuerst 2 herausheben','2 · (x² + 5x + 6)','2 · (x² + 5x + 6)'],
+ fe:{0:[['3','Zur Lösung −5 gehört der Faktor (x + 5).']],3:[['1','Der Faktor 2 bleibt vorne stehen.']]},
+ hint:'a · x² + b · x + c = a · (x − x₁) · (x − x₂)',
+ lsg:'a) Lösungen −5 und 3: (x + 5) · (x − 3)\nb) Doppellösung 6: (x − 6)²\nc) 2 · (x² + 5x + 6), Lösungen −2 und −3: 2 · (x + 2) · (x + 3)'},
+{id:'m3-pk-qg4-ergaenz',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Quadratisches Ergänzen',text:'Löse durch quadratisches Ergänzen: a) x² + 6x = 7; b) x² − 4x − 5 = 0. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
+ formel:true,tab:[['a) L = {','?−7',';','?1','}'],['b) L = {','?−1',';','?5','}']],gen:0,
+ fb:['(x + 3)² = 16','(x + 3)² = 16','(x − 2)² = 9','(x − 2)² = 9'],
+ hint:'Ergänze das Quadrat der halben Zahl vor x auf beiden Seiten.',
+ lsg:'a) x² + 6x = 7 | + 9\n(x + 3)² = 16 | ±√\nx + 3 = ±4, L = {−7; 1}\nb) x² − 4x = 5 | + 4\n(x − 2)² = 9 | ±√\nx − 2 = ±3, L = {−1; 5}'},
+{id:'m3-pk-qg4-komplex',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Komplex lösen',text:'Löse in der Menge der komplexen Zahlen: a) x² + 25 = 0; b) x² − 2x + 10 = 0; c) x² + 4x + 5 = 0.',
+ formel:true,tab:[['a) x = ±','?5','· i'],['b) x =','?1','±','?3','· i'],['c) x =','?−2','±','?1','· i']],gen:0,
+ fb:['x² = −25','x = 1 ± √(1 − 10)','√(−9) = 3i','x = −2 ± √(4 − 5)','√(−1) = i'],
+ fe:{1:[['−1','−[[p | 2]] = −(−1) = 1.']],3:[['2','−[[p | 2]] = −2.']]},
+ hint:'Kleine Lösungsformel, dann √(−a) = √a · i für a > 0.',
+ lsg:'a) x² = −25, x = ±5i\nb) x = 1 ± √(1 − 10) = 1 ± √(−9) = 1 ± 3i\nc) x = −2 ± √(4 − 5) = −2 ± √(−1) = −2 ± i'},
+{id:'m3-pk-qg4-mc',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'p und q aus den Lösungen',text:'Die Gleichung x² + p · x + q = 0 hat die Lösungen 3 und −5. Welche zwei Aussagen sind richtig?',
+ opts:['p = 2','q = −15','p = −2','q = 15','p = 8'],
+ fb:['','','p = −(3 + (−5)) = −(−2) = 2.','q = 3 · (−5) = −15.','3 − (−5) = 8 ist die Differenz, p hängt mit der Summe zusammen.'],
+ hint:'p = −(x₁ + x₂) und q = x₁ · x₂',
+ lsg:'p = −(3 + (−5)) = 2 und q = 3 · (−5) = −15\nx² + 2x − 15 = (x − 3) · (x + 5)'},
+{id:'m3-pk-qg4-luecke',typ:'luecke',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Satz von Vieta',text:'Für die Lösungen x₁ und x₂ der Gleichung x² + p · x + q = 0 gilt: Die Summe x₁ + x₂ ist gleich {{der Gegenzahl von p|der Zahl p|der Zahl q}}, das Produkt x₁ · x₂ ist gleich {{der Zahl q|der Gegenzahl von q|der Zahl p}}.',
+ fb:['x₁ + x₂ = −p','x₁ · x₂ = q'],
+ hint:'Multipliziere (x − x₁) · (x − x₂) aus und vergleiche mit x² + p · x + q.',
+ lsg:'(x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\nAlso p = −(x₁ + x₂), d. h. x₁ + x₂ = −p, und q = x₁ · x₂.'},
+{id:'m3-pk-qg4-beet',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Beet mit Umfang und Fläche',text:'Ein rechteckiges Beet hat einen Umfang von 26 m und eine Fläche von 40 m². Berechne die beiden Seitenlängen.',
+ formel:true,tab:[['kürzere Seite (in m):','?5'],['längere Seite (in m):','?8']],gen:0,
+ fol:{1:'13-c0'},
+ fb:['Die beiden Seiten ergeben zusammen 13 und multipliziert 40.','5 + 8 = 13'],
+ fe:{0:[['13','13 ist die Summe der beiden Seiten (halber Umfang).']]},
+ hint:'Halber Umfang: Die Seiten ergeben zusammen 13 m. Nach Vieta sind sie die Lösungen von x² − 13x + 40 = 0.',
+ lsg:'a + b = 13 und a · b = 40\nx² − 13x + 40 = 0\nx = 6,5 ± √(42,25 − 40) = 6,5 ± 1,5\nDas Beet ist 5 m breit und 8 m lang. Probe: 2 · (5 + 8) = 26 ✓, 5 · 8 = 40 ✓'},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -6579,6 +6707,89 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg3-st-luecke",
      "m3-qg3-st-param",
      "m3-qg3-st-t2"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m3-qg-extra",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
+  "titel": "Extra: Vieta, Herleitung und komplexe Lösungen",
+  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, quadratisches Ergänzen als Flächenbild, Herleitung der Lösungsformel, Lösungen in den komplexen Zahlen bei D < 0. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**\n\n[[Klick]]\n\nEs sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung\n\n~ x² − 7x + 12 = 0\n\nProbe: 3² − 7 · 3 + 12 = 9 − 21 + 12 = 0 ✓ und 4² − 7 · 4 + 12 = 16 − 28 + 12 = 0 ✓\n\nDas ist kein Zufall. In diesem Extra-Lernpfad geht es um\n\n| Thema | Worum es geht |\n| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |\n| Quadratisches Ergänzen | Woher die Lösungsformel kommt |\n| Komplexe Zahlen | Was bei D < 0 trotzdem geht |\n\nDiese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Satz von Vieta",
+    "text": "**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**\n\n[[Klick]]\n\nDie Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:\n\n~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12\n\nDie Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:\n\n~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\n\nVergleicht man mit x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ x₁ + x₂ = −p und x₁ · x₂ = q"
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungen erraten und zerlegen",
+    "text": "**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**\n\n[[Klick]]\n\nGesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:\n\n| Zahlenpaar mit Produkt −15 | Summe |\n| 1 und −15 | −14 |\n| −1 und 15 | 14 |\n| 3 und −5 | −2 ✓ |\n| −3 und 5 | 2 |\n\nAlso L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.\n\nMit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:\n\n~ x² + 2x − 15 = (x + 5) · (x − 3)\n\nSteht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x² − x − 6)\n\nx² − x − 6 = 0 hat die Lösungen 3 und −2, also:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)\n> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vieta und Linearfaktoren",
+    "aufgaben": [
+     "m3-qg4-vieta",
+     "m3-qg4-raten",
+     "m3-qg4-zerlegen",
+     "m3-qg4-probe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Quadratisch ergänzen",
+    "text": "Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**\n\n[[Klick]]\n\nKlick dich durch:\n\n[[Animation qgergaenz]]\n\nDieselbe Rechnung ohne Bild:\n\n~ x² + 6x = 16 | + 9\n~ x² + 6x + 9 = 25\n~ (x + 3)² = 25 | ±√\n~ x + 3 = ±5 | − 3\n~ x = −3 ± 5\n\nAlso x₁ = 2 und x₂ = −8, L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.\n\nErgänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**."
+   },
+   {
+    "typ": "text",
+    "titel": "So entsteht die Lösungsformel",
+    "text": "**Was kommt heraus, wenn man x² + p · x + q = 0 allgemein ergänzt?**\n\n[[Klick]]\n\nZuerst q auf die rechte Seite bringen:\n\n~ x² + p · x + q = 0 | − q\n~ x² + p · x = −q\n\nAuf beiden Seiten das Quadrat der halben Zahl p addieren:\n\n~ x² + p · x + ([[p | 2]])² = ([[p | 2]])² − q\n\nLinks steht jetzt ein vollständiges Quadrat:\n\n~ (x + [[p | 2]])² = ([[p | 2]])² − q\n\nWurzel ziehen mit ±, dann [[p | 2]] abziehen:\n\n~ x + [[p | 2]] = ±√(([[p | 2]])² − q)\n~ x = −[[p | 2]] ± √(([[p | 2]])² − q)\n\nDas ist die kleine Lösungsformel. Die große entsteht genauso, wenn man vorher durch a dividiert.\n\n**Kurz nachgedacht:** Warum gibt es bei D < 0 keine reelle Lösung?\n\n[[Klick]]\n\nIn der Zeile (x + [[p | 2]])² = ([[p | 2]])² − q steht links ein Quadrat, und ein Quadrat ist nie negativ. Rechts steht D. Ist D negativ, kann die Gleichung für keine reelle Zahl x stimmen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Quadratisch ergänzen",
+    "aufgaben": [
+     "m3-qg4-ergaenz",
+     "m3-qg4-ergaenz2",
+     "m3-qg4-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungen in den komplexen Zahlen",
+    "text": "Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**\n\n[[Klick]]\n\nIn den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:\n\n~ x² + 4 = 0 | − 4\n~ x² = −4 | ±√\n~ x = ±2i\n\nIn ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:\n\n**Löse x² − 2x + 5 = 0 in ℂ.**\n\n~ x₁,₂ = 1 ± √(1 − 5) = 1 ± √(−4) = 1 ± 2i\n\nL = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 2 = −p und (1 + 2i) · (1 − 2i) = 1 − 4i² = 1 + 4 = 5 = q ✓\n\n| Diskriminante | Lösungen |\n| D > 0 | zwei reelle Lösungen |\n| D = 0 | eine reelle Lösung |\n| D < 0 | keine reelle Lösung, aber zwei komplexe Lösungen |\n\n> **Lösungen in ℂ**\n> Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:\n> ~ x₁,₂ = −[[p | 2]] ± √(−D) · i"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Komplexe Lösungen",
+    "aufgaben": [
+     "m3-qg4-komplex",
+     "m3-qg4-komplex-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Formel |\n| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Quadratisch ergänzen | auf beiden Seiten ([[p | 2]])² addieren |\n| Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |\n\n| Beispiel | Lösung |\n| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |\n| x² + 6x = 16 | (x + 3)² = 25: L = {−8; 2} |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Ergänzen nur links addieren; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg4-st-vieta",
+     "m3-qg4-st-zerlegen",
+     "m3-qg4-st-ergaenz",
+     "m3-qg4-st-komplex",
+     "m3-qg4-st-zahlen"
     ]
    }
   ]
@@ -15074,6 +15285,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m3-qg-extra",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Extra: Vieta, Herleitung und komplexe Lösungen",
+  "beschr": "Passt zum Lernpfad „Extra: Vieta, Herleitung und komplexe Lösungen“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.",
+  "aufgaben": [
+   "m3-pk-qg4-raten",
+   "m3-pk-qg4-zweite",
+   "m3-pk-qg4-zerlegen",
+   "m3-pk-qg4-ergaenz",
+   "m3-pk-qg4-komplex",
+   "m3-pk-qg4-mc",
+   "m3-pk-qg4-luecke",
+   "m3-pk-qg4-beet"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,
@@ -19370,6 +19599,61 @@ ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach 
   const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   mal();text()}};
 
+/* ANIM.qgergaenz (M3 Extra-Lernpfad): Herleitung der Lösungsformel als Flächenbild (quadratisches Ergänzen) an x² + 6x = 16.
+   Schritte: Flächen x² und 6x, Streifen halbieren und umlegen, Ecke 3 · 3 ergänzen, großes Quadrat (x + 3)² = 25. */
+ANIM.qgergaenz={unter:'Die Gleichung x² + 6 · x = 16 als Flächen: ein Quadrat mit der Seite x (blau) und ein Streifen 6 mal x (orange), zusammen 16 Flächeneinheiten. Der Knopf halbiert den Streifen, legt eine Hälfte unter das Quadrat und ergänzt die fehlende Ecke 3 mal 3. So entsteht ein großes Quadrat mit der Seite x + 3 und der Fläche 16 + 9 = 25.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const U=36,X0=40,Y0=62,XW=2*U,DR=3*U;/* x wird 2 Einheiten lang gezeichnet, 3 sind 108 px */
+  let k=0,u=1,busy=false;
+  const rect=(x,y,w,h,f,st,o,da)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" fill-opacity="${o==null?1:o}" stroke="${st}" stroke-width="2"${da?` stroke-dasharray="${da}"`:''}/>`;
+  function mal(){let s='';const BL='#aed6f1',BLs='#1f618d',OR='#f8c471',ORs='#b9770e',GR='#abebc6',GRs='#1e8449';
+    /* Quadrat x² */
+    s+=rect(X0,Y0,XW,XW,BL,BLs)+svgT(X0+XW/2,Y0+XW/2+6,'x²',{s:17,b:1,a:'middle',c:'#154360'});
+    s+=svgT(X0+XW/2,Y0-10,'x',{s:15,b:1,a:'middle',c:BLs})+svgT(X0-10,Y0+XW/2+5,'x',{s:15,b:1,a:'end',c:BLs});
+    if(k===0){/* ganzer Streifen 6 · x */
+      s+=rect(X0+XW,Y0,2*DR,XW,OR,ORs)+svgT(X0+XW+DR,Y0+XW/2+6,'6 · x',{s:17,b:1,a:'middle',c:'#7e5109'});
+      s+=svgT(X0+XW+DR,Y0-10,'6',{s:15,b:1,a:'middle',c:ORs})}
+    else{/* rechter halber Streifen bleibt */
+      s+=rect(X0+XW,Y0,DR,XW,OR,ORs)+svgT(X0+XW+DR/2,Y0+XW/2+6,'3 · x',{s:17,b:1,a:'middle',c:'#7e5109'})+svgT(X0+XW+DR/2,Y0-10,'3',{s:15,b:1,a:'middle',c:ORs});
+      /* zweiter halber Streifen wandert unter das Quadrat und dreht sich */
+      const v=k===1?u:1,e=v*v*(3-2*v);
+      const cx0=X0+XW+DR+DR/2,cy0=Y0+XW/2,cx1=X0+XW/2,cy1=Y0+XW+DR/2;
+      const cx=cx0+(cx1-cx0)*e,cy=cy0+(cy1-cy0)*e,r=90*e;
+      if(k===1&&u<1)s+=rect(X0+XW+DR,Y0,DR,XW,'#fff',ORs,0,'5 5');
+      s+=`<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) rotate(${r.toFixed(1)})">${rect(-DR/2,-XW/2,DR,XW,OR,ORs)}</g>`;
+      if(v>=1){s+=svgT(cx1,cy1+6,'3 · x',{s:17,b:1,a:'middle',c:'#7e5109'})+svgT(X0-10,cy1+5,'3',{s:15,b:1,a:'end',c:ORs})}}
+    if(k>=2){/* Ecke ergänzen */
+      const o=k===2?u:1;
+      s+=`<g opacity="${o.toFixed(2)}">`+rect(X0+XW,Y0+XW,DR,DR,GR,GRs,1,'6 4')+svgT(X0+XW+DR/2,Y0+XW+DR/2+6,'3 · 3 = 9',{s:16,b:1,a:'middle',c:'#145a32'})+'</g>'}
+    if(k>=3){/* großes Quadrat */
+      const S=XW+DR;s+=`<rect x="${X0-4}" y="${Y0-4}" width="${S+8}" height="${S+8}" fill="none" stroke="#6c3483" stroke-width="3.5"/>`;
+      s+=svgT(X0+S/2,Y0+S+28,'Seite x + 3',{s:15,b:1,a:'middle',c:'#6c3483'})}
+    /* rechts: Gleichungen */
+    const X=345,Z=[];
+    if(k===0)Z.push(['x² + 6 · x = 16',1,'#1b2631'],['blau x², orange 6 · x',0,'#555'],['Fläche zusammen 16',0,'#555']);
+    if(k===1)Z.push(['x² + 3 · x + 3 · x = 16',1,'#1b2631'],['6 · x = 3 · x + 3 · x',0,'#555'],['Eine Hälfte kommt unter x².',0,'#555']);
+    if(k===2)Z.push(['x² + 6 · x + 9 = 16 + 9',1,'#1b2631'],['Die Ecke fehlt noch zum',0,'#555'],['Quadrat: 3 · 3 = 9.',0,'#555'],['Auf beiden Seiten + 9.',0,'#1e8449']);
+    if(k>=3)Z.push(['(x + 3)² = 25',1,'#6c3483'],['Seite: x + 3 = 5',0,'#1b2631'],['x = 2',1,'#1b2631'],['Probe: 2² + 6 · 2 = 16 ✓',0,'#1e8449'],['Rechnerisch auch',0,'#555'],['x + 3 = −5, also x = −8',0,'#555'],['L = {−8; 2}',1,'#1b2631']);
+    Z.forEach(([t,b,c],i)=>{s+=svgT(X,58+i*32,t,{s:15,b:b,c:c})});
+    const al=['Quadrat x² und Streifen 6 mal x, zusammen 16.','Der Streifen ist halbiert: 3 mal x rechts, 3 mal x unter dem Quadrat.','Die Ecke 3 mal 3 = 9 ist ergänzt. Links x² + 6x + 9, rechts 16 + 9.','Großes Quadrat mit Seite x + 3 und Fläche 25. Also x + 3 = 5 und x = 2; rechnerisch auch x = −8.'][k];
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  const TX=[['x² + 6 · x = 16 als Flächen','Wie lang ist x? Mit der Lösungsformel ginge es sofort. Das Bild zeigt, woher sie kommt.'],
+    ['Den Streifen halbieren','Eine Hälfte bleibt rechts, die andere kommt unter das Quadrat. Die Fläche bleibt 16.'],
+    ['Die Ecke ergänzen','Mit dem Eckquadrat 3 · 3 = 9 wird alles zu einem großen Quadrat. Damit die Gleichung stimmt, kommt auch rechts 9 dazu.'],
+    ['Großes Quadrat: (x + 3)² = 25','Die Seite ist 5, also x = 2. Die zweite Lösung x = −8 zeigt nur die Rechnung, denn eine Seite ist nie negativ. Mit „↺ Neu“ fängst du von vorne an.']];
+  function text(){pf.textContent=TX[k][0];pd.textContent=TX[k][1]}
+  const LB=['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=3){k=0;u=1;mal();text();bt.textContent=LB[0];return}
+    k++;bt.textContent=LB[k];text();
+    if(qgRuhig()||k===3){u=1;mal();return}
+    busy=true;const t0=performance.now(),D=k===1?1600:900;
+    const f=t=>{if(!box.isConnected){busy=false;return}u=Math.min(1,(t-t0)/D);mal();if(u<1)requestAnimationFrame(f);else busy=false};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -20267,7 +20551,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -21077,6 +21361,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m3-qg-extra': [
+    'Klick dich durch:'
+  ],
   'v-m3-qg-faelle': [
     '¶Schau zuerst zu: Der Knopf setzt'
   ],
@@ -21208,6 +21495,7 @@ const SK_FOTO = {
   /* M3 */
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
   qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mia wirft den Ball von der 15 m hohen Plattform senkrecht nach oben, Höhe ≈ 15 + 10 · t − 5 · t²: nach 1 s 20 m (höchster Punkt), nach 2 s wieder 15 m, nach 3 s auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
+  qgergaenz: { k: ['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat'], t: 'x² + 6 · x = 16 als Flächen: Der Streifen 6 · x wird halbiert, eine Hälfte kommt unter das Quadrat x², die Ecke 3 · 3 = 9 wird ergänzt. Das große Quadrat hat die Seite x + 3 und die Fläche 16 + 9 = 25, also x + 3 = 5 und x = 2.' },
   qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], t: 'Mias Ball (Höhe ≈ 20 · t − 5 · t²) erreicht die Höhe 15 m zweimal, nach 1 s und nach 3 s. Rechts: Die Gleichung t² − 4 · t + 3 = 0 hat die Diskriminante D = 1 > 0, also zwei Lösungen. In Lumo zeigt die Animation auch die Linien bei 20 m (eine Lösung) und 25 m (keine Lösung).' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
