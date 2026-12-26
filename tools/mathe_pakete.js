@@ -264,6 +264,24 @@
   ]
  },
  {
+  "id": "pk-m5-daten",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Daten darstellen",
+  "beschr": "Passt zum Lernpfad „Daten darstellen“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-st-urliste",
+   "m5-pk-st-prozent",
+   "m5-pk-st-zuord",
+   "m5-pk-st-2aus5",
+   "m5-pk-st-luecke",
+   "m5-pk-st-hoehe",
+   "m5-pk-st-param",
+   "m5-pk-st-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

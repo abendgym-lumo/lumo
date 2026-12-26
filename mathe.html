@@ -1304,6 +1304,90 @@ const BANK=[
  {typ:'mc',text:'Aus einer Kiste mit 10 Maschinen, von denen 2 defekt sind, werden 2 Maschinen ohne Zurücklegen entnommen. Welcher Ausdruck gibt die Wahrscheinlichkeit an, dass keine der beiden defekt ist?',opts:['[[8 | 10]] · [[7 | 9]]','[[8 | 10]] · [[8 | 10]]','[[8 | 10]] · [[8 | 9]]','1 − [[2 | 10]] · [[1 | 9]]'],fb:['','Das wäre mit Zurücklegen.','Nach der ersten guten Maschine sind nur noch 7 gute unter 9.','Das ist „nicht beide defekt“. Dazu gehört auch „genau eine defekt“.'],pkt:1,lsg:'P(gut, gut) = [[8 | 10]] · [[7 | 9]] = [[56 | 90]] ≈ 0,622'},
  {text:'Der Elektrotest wird verbessert. Danach sollen 81 % der Maschinen beide Tests bestehen. Berechne, mit welcher Wahrscheinlichkeit eine Maschine den verbesserten Elektrotest bestehen muss.',f:'0.9',u:'',tol:0.002,pkt:1,lsg:'0,9 · p = 0,81\np = 0,81 : 0,9 = 0,9 = 90 %',err:[['0.729','Das Produkt 0,81 ist schon gegeben. Gesucht ist der fehlende Faktor: 0,9 · p = 0,81.'],['0.09','Nicht subtrahieren, sondern dividieren: p = 0,81 : 0,9.']]}],
  hint:'Multiplikationsregel entlang eines Pfades, Additionsregel für mehrere Pfade.'},
+/* --- Daten darstellen (v-m5-daten), Johannes 26.12.2026, 08:05: Beschreibende Statistik WS 1.1, WS 1.2 --- */
+{id:'m5-st-tabelle',typ:'tabelle',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.1, WS 1.2',ti:'Lieblingsjahreszeit',text:'Bei einer Umfrage nennen Personen ihre Lieblingsjahreszeit:\n| Jahreszeit | Anzahl |\n| Frühling | 6 |\n| Sommer | 10 |\n| Herbst | 4 |\n| Winter | 5 |\nErgänze die Tabelle.',
+ tab:[['','Wert'],['Stichprobenumfang n','?25'],['relative Häufigkeit von Sommer','?0,4'],['relative Häufigkeit von Herbst','?0,16'],['Winkel für Sommer im Kreisdiagramm (in Grad)','?144']],gen:[0,0.002,0.002,0.5],
+ fol:{1:'10/c0',2:'4/c0',3:'c1*360'},
+ fb:['6 + 10 + 4 + 5','10 : 25','4 : 25','0,4 · 360°'],
+ fe:{1:[['10','Gesucht ist der Anteil: 10 von 25, also 10 : 25.'],['0.25','Sommer ist zwar eine von 4 Jahreszeiten, aber 10 von 25 Antworten: 10 : 25.']],3:[['40','40 % sind der Anteil. Der ganze Kreis hat 360°: 0,4 · 360°.'],['90','Ein Viertel des Kreises wäre 90°. Sommer hat aber 40 % der Antworten.']]},
+ hint:'Relative Häufigkeit = absolute Häufigkeit : n. Der ganze Kreis hat 360°.',
+ lsg:'n = 6 + 10 + 4 + 5 = 25\nh(Sommer) = [[10 | 25]] = 0,4\nh(Herbst) = [[4 | 25]] = 0,16\nWinkel(Sommer) = 0,4 · 360° = 144°'},
+{id:'m5-st-ordinal',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Welches Merkmal ist ordinal?',text:'Welches der folgenden Merkmale ist ordinal?',
+ opts:['Zufriedenheit mit dem Kursangebot (sehr zufrieden, zufrieden, wenig zufrieden, unzufrieden)','Lieblingsfarbe','Körpergröße in cm','Postleitzahl des Wohnorts','Anzahl der Geschwister'],
+ fb:['','Farben haben keine Reihenfolge: nominal.','Mit Körpergrößen kann man sinnvoll rechnen: metrisch.','Postleitzahlen sind zwar Zahlen, sie dienen aber nur zur Unterscheidung: nominal.','Mit Anzahlen kann man sinnvoll rechnen: metrisch.'],
+ hint:'Ordinal: Die Ausprägungen haben eine Reihenfolge, aber die Abstände dazwischen sind nicht gleich.',
+ lsg:'Die Zufriedenheit hat eine Reihenfolge (sehr zufrieden vor zufrieden …), aber „zufrieden“ minus „wenig zufrieden“ kann man nicht ausrechnen: ordinal.'},
+{id:'m5-st-kreis',m:5,th:'Beschreibende Statistik',stufe:'training',gk:'WS 1.1',ti:'Vom Winkel zur Anzahl',text:'In einem Kreisdiagramm zu einer Umfrage unter 60 Personen hat der Sektor „Sommer“ einen Winkel von 108°. Berechne, wie viele Personen „Sommer“ genannt haben.',f:'18',u:'',tol:0.002,
+ hint:'Welcher Anteil des Kreises sind 108°? Dieser Anteil gilt auch für die Personen.',
+ lsg:'h = [[108° | 360°]] = 0,3\nAnzahl = 0,3 · 60 = 18',
+ err:[['30','Das ist der Anteil in Prozent. Gesucht ist die Anzahl: 0,3 · 60.'],['0.3','Das ist die relative Häufigkeit. Gesucht ist die Anzahl: 0,3 · 60.'],['1.8','Rechne zuerst den Anteil 108° : 360° = 0,3, dann 0,3 · 60.']]},
+{id:'m5-st-stengel',m:5,th:'Beschreibende Statistik',stufe:'training',gk:'WS 1.1',ti:'Stängel-Blatt-Diagramm lesen',text:'Das Stängel-Blatt-Diagramm zeigt die Punktezahlen von 15 Personen bei einem Quiz (Stängel = Zehnerziffer, Blätter = Einerziffern).\n| Stängel | Blätter |\n| 1 | 4 7 |\n| 2 | 0 3 3 6 8 |\n| 3 | 1 2 5 5 9 |\n| 4 | 2 6 |\n| 5 | 0 |\nGib an, wie viele Personen mindestens 35 Punkte erreicht haben.',f:'6',u:'',tol:0.002,
+ hint:'„Mindestens 35“ heißt 35 oder mehr. Lies die Werte ab: Stängel 3 und Blatt 5 bedeutet 35.',
+ lsg:'Werte ab 35: 35, 35, 39, 42, 46, 50\nDas sind 6 Personen.',
+ err:[['4','„Mindestens 35“ schließt 35 ein. Zähle 35, 35, 39, 42, 46 und 50.'],['3','Auch die Werte 35, 35 und 39 im Stängel 3 gehören dazu.']]},
+{id:'m5-st-histo',m:5,th:'Beschreibende Statistik',stufe:'training',gk:'WS 1.1',ti:'Fläche im Histogramm',text:'In einem Histogramm ist die Fläche jedes Rechtecks die absolute Häufigkeit. Das Rechteck der Klasse [20; 40[ (Wartezeit in Minuten) hat die Höhe 0,6. Berechne, wie viele Personen 20 bis unter 40 Minuten gewartet haben.',f:'12',u:'',tol:0.002,
+ hint:'Fläche = Breite · Höhe. Wie breit ist die Klasse von 20 bis 40?',
+ lsg:'Breite = 40 − 20 = 20\nAnzahl = Fläche = 20 · 0,6 = 12',
+ err:[['0.6','Die Höhe ist nicht die Anzahl. Die Fläche ist die Anzahl: Breite · Höhe = 20 · 0,6.'],['33.33','Multipliziere: Fläche = Breite · Höhe = 20 · 0,6.'],['24','Die Klasse ist 20 Minuten breit (von 20 bis 40), nicht 40.']]},
+{id:'m5-st-taeuschung',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.2',ti:'Abgeschnittene Achse',text:'Ein Säulendiagramm in einer Werbung zeigt den Absatz zweier Jahre: 2025 waren es 950 Stück, 2026 waren es 1\u00a0000 Stück. Die senkrechte Achse beginnt bei 900. Welche Aussage ist richtig?',
+ opts:['Die Säule für 2026 wirkt doppelt so hoch, der Absatz ist aber nur um etwa 5 % gestiegen.','Der Absatz hat sich verdoppelt.','Die beiden Säulen wirken gleich hoch.','Weil die Achse bei 900 beginnt, sind die Zahlen an der Achse falsch.','Der Absatz ist um 50 % gestiegen.'],
+ fb:['','Die Säule wirkt nur doppelt so hoch, weil die Achse erst bei 900 beginnt. Tatsächlich sind es 50 Stück mehr als 950.','Ab 900 gemessen ist die Säule für 2026 (100) doppelt so hoch wie die für 2025 (50).','Die Zahlen können stimmen. Das Problem ist der Eindruck: Die Höhen der Säulen sind nicht mehr proportional zu den Werten.','50 von 950 sind etwa 5 %, nicht 50 %.'],
+ hint:'Miss die Säulen ab 900: Wie hoch ist jede? Und um wie viel Prozent ist 1 000 größer als 950?',
+ lsg:'Ab 900 gemessen: 50 und 100, die Säule für 2026 wirkt doppelt so hoch.\nZunahme: [[50 | 950]] ≈ 0,053, also nur etwa 5 %.'},
+/* Selbsttest */
+{id:'m5-st-st-2aus5',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.2',ti:'Frühstücksgetränke',text:'40 Personen wurden nach ihrem Frühstücksgetränk gefragt:\n| Getränk | Anzahl |\n| Kaffee | 18 |\n| Tee | 10 |\n| Kakao | 8 |\n| nichts | 4 |\nWelche zwei Aussagen sind richtig?',
+ opts:['Die relative Häufigkeit von Tee beträgt 0,25.','Im Kreisdiagramm hat „Kakao“ einen Winkel von 72°.','Das Merkmal „Frühstücksgetränk“ ist metrisch.','In einem 20 cm langen Prozentstreifen ist der Abschnitt für Kaffee 18 cm lang.','Die relativen Häufigkeiten ergeben zusammen 40.'],
+ fb:['','','Getränke kann man nur unterscheiden, nicht ordnen oder damit rechnen: nominal.','Kaffee hat [[18 | 40]] = 0,45. Der Abschnitt ist 0,45 · 20 cm = 9 cm lang.','Die absoluten Häufigkeiten ergeben 40, die relativen zusammen 1.'],
+ hint:'h = Anzahl : 40. Winkel = h · 360°. Länge im Prozentstreifen = h · Gesamtlänge.',
+ lsg:'h(Tee) = [[10 | 40]] = 0,25 ✓\nh(Kakao) = [[8 | 40]] = 0,2, Winkel = 0,2 · 360° = 72° ✓'},
+{id:'m5-st-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Histogramm',text:'In einem Histogramm entspricht die {{Fläche|Höhe|Breite}} eines Rechtecks der absoluten Häufigkeit. Enthält eine doppelt so breite Klasse gleich viele Werte wie eine andere, so ist ihr Rechteck {{halb so hoch|gleich hoch|doppelt so hoch}}.',
+ fb:['Die Fläche zählt: Breite · Höhe = absolute Häufigkeit.','Gleiche Fläche bei doppelter Breite: halbe Höhe.'],
+ lsg:'Die Fläche entspricht der absoluten Häufigkeit.\nGleiche Fläche, doppelte Breite: Das Rechteck ist halb so hoch.'},
+{id:'m5-st-st-handy',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.2',ti:'Bildschirmzeit (Typ 2)',
+ text:'50 Personen haben angegeben, wie viele Stunden pro Tag sie am Handy verbringen:\n| Bildschirmzeit in Stunden | Anzahl |\n| [0; 1[ | 6 |\n| [1; 2[ | 14 |\n| [2; 4[ | 20 |\n| [4; 8[ | 10 |',teile:[
+ {text:'Berechne die relative Häufigkeit der Klasse [2; 4[.',f:'0.4',u:'',tol:0.002,pkt:1,lsg:'h = [[20 | 50]] = 0,4',err:[['20','Gesucht ist der Anteil: 20 von 50.'],['0.2','Die Klasse [2; 4[ hat 20 Personen, nicht 10: 20 : 50.']]},
+ {text:'Im Histogramm ist die Fläche jedes Rechtecks die absolute Häufigkeit. Berechne die Höhe des Rechtecks für die Klasse [4; 8[.',f:'2.5',u:'',tol:0.002,pkt:1,lsg:'Breite = 8 − 4 = 4\nHöhe = 10 : 4 = 2,5',err:[['10','Die Klasse ist 4 Stunden breit. Höhe = Anzahl : Breite = 10 : 4.'],['40','Höhe = Anzahl : Breite, nicht Anzahl · Breite.'],['1.25','Die Klasse reicht von 4 bis 8, ist also 4 Stunden breit, nicht 8.']]},
+ {typ:'mc',text:'Welches Rechteck ist im Histogramm am höchsten?',opts:['das Rechteck für [1; 2[','das Rechteck für [2; 4[','das Rechteck für [4; 8[','das Rechteck für [0; 1['],fb:['','[2; 4[ hat zwar die meisten Personen (20), ist aber 2 Stunden breit: Höhe 20 : 2 = 10.','Höhe 10 : 4 = 2,5.','Höhe 6 : 1 = 6.'],pkt:1,lsg:'Höhen: [0; 1[ 6, [1; 2[ 14, [2; 4[ 10, [4; 8[ 2,5\nAm höchsten ist [1; 2[.'},
+ {text:'Gib an, wie viel Prozent der Befragten mindestens 2 Stunden pro Tag am Handy verbringen.',f:'0.6',u:'',std:'%',tol:0.002,pkt:1,lsg:'20 + 10 = 30 von 50\n[[30 | 50]] = 0,6 = 60 %',err:[['0.006','Gib das Ergebnis in Prozent an: 0,6 = 60 %.'],['0.4','Das ist nur die Klasse [2; 4[. Auch [4; 8[ gehört zu „mindestens 2 Stunden“.']]}],
+ hint:'Relative Häufigkeit = Anzahl : 50. Im Histogramm: Höhe = Anzahl : Klassenbreite.'},
+/* --- Übung: Daten darstellen (Aufgabenpaket) --- */
+{id:'m5-pk-st-urliste',typ:'tabelle',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.2',ti:'Zehnmal gewürfelt',text:'Ein Würfel wurde zehnmal geworfen. Die Urliste lautet: 3, 5, 2, 6, 3, 1, 3, 4, 6, 2. Ergänze die Tabelle.',
+ tab:[['','Wert'],['absolute Häufigkeit der Augenzahl 3','?3'],['relative Häufigkeit der Augenzahl 3','?0,3'],['relative Häufigkeit der Augenzahl 6','?0,2']],gen:[0,0.002,0.002],
+ fol:{1:'c0/10'},fb:['Zähle die Dreier.','3 : 10','2 : 10'],
+ hint:'Relative Häufigkeit = absolute Häufigkeit : 10.',
+ lsg:'Die 3 kommt 3-mal vor: H = 3, h = [[3 | 10]] = 0,3\nDie 6 kommt 2-mal vor: h = [[2 | 10]] = 0,2'},
+{id:'m5-pk-st-prozent',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.2',ti:'Prozentstreifen zeichnen',text:'In einer Umfrage antworten 30 % mit „Ja“. Das Ergebnis soll in einem 12 cm langen Prozentstreifen dargestellt werden. Berechne, wie viele Zentimeter lang der Abschnitt für „Ja“ ist.',f:'3.6',u:'',tol:0.002,
+ hint:'Der ganze Streifen sind 100 %. 30 % davon sind 0,3 · 12 cm.',
+ lsg:'0,3 · 12 cm = 3,6 cm',
+ err:[['30','30 % sind der Anteil. Die Länge ist 0,3 · 12 cm.'],['4','Rechne genau: 0,3 · 12 = 3,6.'],['0.4','Rechne 0,3 · 12, nicht 12 : 30.']]},
+{id:'m5-pk-st-zuord',typ:'zuord',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.2',ti:'Welches Diagramm passt?',text:'Ordne den beiden Situationen jeweils die am besten passende Darstellung aus A bis D zu.',
+ paare:[['Es soll gezeigt werden, welchen Anteil am Ganzen jede Partei bei einer Wahl erreicht hat.','Kreisdiagramm'],['Wartezeiten werden in Klassen mit verschiedener Breite zusammengefasst.','Histogramm']],extra:['Stängel-Blatt-Diagramm','Liniendiagramm'],
+ hint:'Anteile am Ganzen zeigen Kreisdiagramm und Prozentstreifen. Klassen mit verschiedener Breite brauchen Rechtecke, deren Fläche zählt.',
+ lsg:'Anteile am Ganzen: Kreisdiagramm\nKlassen mit verschiedener Breite: Histogramm (Fläche = Häufigkeit)\nEin Liniendiagramm zeigt eher Entwicklungen über die Zeit, ein Stängel-Blatt-Diagramm einzelne Werte.'},
+{id:'m5-pk-st-2aus5',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1, WS 1.2',ti:'Notenspiegel',text:'Der Notenspiegel einer Schularbeit mit 25 Arbeiten:\n| Note | Anzahl |\n| 1 | 3 |\n| 2 | 6 |\n| 3 | 8 |\n| 4 | 5 |\n| 5 | 3 |\nWelche zwei Aussagen sind richtig?',
+ opts:['Das Merkmal „Note“ ist ordinal.','Die relative Häufigkeit der Note 3 beträgt 0,32.','Im Kreisdiagramm hat die Note 1 einen Winkel von 30°.','20 % der Arbeiten sind mit 5 beurteilt.','Die absolute Häufigkeit der Note 2 beträgt 0,24.'],
+ fb:['','','Note 1: [[3 | 25]] = 0,12, also 0,12 · 360° = 43,2°.','Note 5: [[3 | 25]] = 0,12 = 12 %.','0,24 ist die relative Häufigkeit der Note 2. Die absolute Häufigkeit ist 6.'],
+ hint:'Relative Häufigkeit = Anzahl : 25. Winkel = relative Häufigkeit · 360°.',
+ lsg:'Noten haben eine Reihenfolge, die Abstände sind aber nicht gleich: ordinal ✓\nh(3) = [[8 | 25]] = 0,32 ✓'},
+{id:'m5-pk-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Merkmalstypen',text:'Die Körpergröße in cm ist ein {{metrisches|ordinales|nominales}} Merkmal. Die Kleidergröße (S, M, L, XL) ist ein {{ordinales|metrisches|nominales}} Merkmal.',
+ fb:['Mit Körpergrößen kann man rechnen, zum Beispiel Unterschiede bilden: metrisch.','S, M, L, XL haben eine Reihenfolge, aber „L minus M“ kann man nicht ausrechnen: ordinal.'],
+ lsg:'Körpergröße: metrisch (sinnvoll rechnen)\nKleidergröße S, M, L, XL: ordinal (Reihenfolge, keine gleichen Abstände)'},
+{id:'m5-pk-st-hoehe',m:5,th:'Beschreibende Statistik',stufe:'training',gk:'WS 1.1',ti:'Höhe eines Rechtecks',text:'Bei einer Erhebung fallen 16 Werte in die Klasse [10; 30[. Im Histogramm ist die Fläche jedes Rechtecks die absolute Häufigkeit. Berechne die Höhe des Rechtecks für diese Klasse.',f:'0.8',u:'',tol:0.002,
+ hint:'Höhe = absolute Häufigkeit : Klassenbreite.',
+ lsg:'Breite = 30 − 10 = 20\nHöhe = 16 : 20 = 0,8',
+ err:[['16','16 ist die Fläche. Die Höhe ist 16 : Breite.'],['320','Höhe = Anzahl : Breite, nicht Anzahl · Breite.'],['0.53','Die Klasse reicht von 10 bis 30, ist also 20 breit, nicht 30.']]},
+{id:'m5-pk-st-param',typ:'mc',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.2',ti:'Winkel mit Parametern',text:'Von n Befragten wählen k die Antwort A. Welcher Ausdruck gibt den Winkel des Sektors A in einem Kreisdiagramm in Grad an?',
+ opts:['[[k | n]] · 360','[[n | k]] · 360','k · 360','[[k | 360]] · n','[[k | n]] · 100'],
+ fb:['','Das ist der Kehrwert des Anteils. Der Anteil ist [[k | n]].','Hier fehlt die Division durch n: Gesucht ist der Anteil k von n.','Erst den Anteil [[k | n]] bilden, dann mal 360.','Das ist der Anteil in Prozent, nicht der Winkel.'],
+ hint:'Erst den Anteil berechnen, dann den Anteil vom ganzen Kreis (360°).',
+ lsg:'Anteil: [[k | n]], Winkel: [[k | n]] · 360°\nProbe: k = 10, n = 40 ergibt 0,25 · 360° = 90°.'},
+{id:'m5-pk-st-t2',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.2',ti:'Wartezeiten in der Arztpraxis (Typ 2)',
+ text:'Eine Arztpraxis notiert an einem Vormittag die Wartezeiten von 20 Personen in Minuten:\n12, 25, 8, 31, 18, 22, 45, 15, 27, 19, 33, 11, 24, 9, 38, 21, 16, 29, 52, 26',teile:[
+ {text:'Gib an, wie viele Personen 30 Minuten oder länger gewartet haben.',f:'5',u:'',tol:0.002,pkt:1,lsg:'31, 33, 38, 45, 52: 5 Personen',err:[['15','Das sind die Personen mit weniger als 30 Minuten.']]},
+ {text:'Berechne die relative Häufigkeit der Klasse [20; 30[.',f:'0.35',u:'',tol:0.002,pkt:1,lsg:'21, 22, 24, 25, 26, 27, 29: 7 Werte\nh = [[7 | 20]] = 0,35',err:[['7','Gesucht ist der Anteil: 7 von 20.'],['0.3','Zähle noch einmal: 21, 22, 24, 25, 26, 27, 29 sind 7 Werte.']]},
+ {text:'Für ein Histogramm werden die Klassen [0; 10[, [10; 20[, [20; 30[ und [30; 60[ gebildet. Die Fläche jedes Rechtecks ist die absolute Häufigkeit. Berechne die Höhe des Rechtecks für die Klasse [30; 60[.',f:'5/30',u:'',tol:0.01,pkt:1,lsg:'In [30; 60[ liegen 31, 33, 38, 45, 52: 5 Werte\nBreite = 30, Höhe = [[5 | 30]] ≈ 0,167',err:[['5','5 ist die Fläche. Die Höhe ist 5 : Breite = 5 : 30.'],['0.5','Die Klasse ist 30 Minuten breit, nicht 10.']]},
+ {typ:'mc',text:'Die Praxis zeigt die Zahl der Personen je Klasse in einem Säulendiagramm, dessen senkrechte Achse erst bei 4 beginnt. Was bewirkt das?',opts:['Kleine Unterschiede zwischen den Säulen wirken größer, als sie sind.','Die Säulen werden genauer abgelesen.','Große Unterschiede wirken kleiner, als sie sind.','Die Summe aller Säulen bleibt 20 und wird dadurch sichtbar.'],fb:['','Ablesen wird nicht genauer, nur der Eindruck ändert sich.','Es ist umgekehrt: Ab 4 gemessen wirken die Unterschiede größer.','Mit der Summe hat die Achse nichts zu tun.'],pkt:1,lsg:'Die Säulenhöhen sind nicht mehr proportional zu den Werten: Kleine Unterschiede wirken größer.'}],
+ hint:'Ordne die Liste zuerst, zum Beispiel mit einem Stängel-Blatt-Diagramm.'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -4868,6 +4952,83 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m5-mz-st-2aus5",
      "m5-mz-st-luecke",
      "m5-mz-st-ampel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m5-daten",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "titel": "Daten darstellen",
+  "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:\n\n| Aufgabe | bei Lea |\n| Daten erheben | 20 Studierende befragen |\n| Daten auswerten | zählen und Anteile berechnen |\n| Daten darstellen | Tabellen und Diagramme |"
+   },
+   {
+    "typ": "text",
+    "titel": "Merkmale und Ausprägungen",
+    "text": "Lea fragt noch mehr: nach der Zufriedenheit mit dem Stundenplan und nach der Anfahrtszeit in Minuten. **Kann man mit allen Antworten gleich gut rechnen?**\n\n[[Klick]]\n\nWonach gefragt wird, heißt **Merkmal**. Die möglichen Antworten sind seine **Ausprägungen**. Je nach Art der Ausprägungen unterscheidet man drei Typen:\n\n| Merkmal (Ausprägungen) | Typ | Was geht? |\n| Verkehrsmittel (Bus, Auto, Rad, …) | nominal | zählen |\n| Zufriedenheit (sehr zufrieden, zufrieden, wenig, gar nicht) | ordinal | auch ordnen |\n| Anfahrtszeit (5 min, 8 min, …) | metrisch | auch rechnen |\n\nBei ordinalen Merkmalen sind die Abstände nicht gleich: „zufrieden“ minus „wenig zufrieden“ kann man nicht ausrechnen.\n\n**Vorsicht:** Auch Zahlen können nominal sein, zum Beispiel Postleitzahlen. Sie dienen nur zur Unterscheidung, mit ihnen zu rechnen ergibt keinen Sinn."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Häufigkeitstabelle",
+    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n| Verkehrsmittel | absolute Häufigkeit H | relative Häufigkeit h |\n| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |\n| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |\n| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |\n| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |\n| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |\n| zusammen | n = 20 | 1 = 100 % |\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Diagramme für Kategorien",
+    "text": "**Wie zeigt man Leas Tabelle als Diagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n| Diagramm | zeigt besonders gut |\n| Säulen- oder Balkendiagramm | die Häufigkeiten, gut zum Vergleichen |\n| Kreisdiagramm | die Anteile am Ganzen |\n| Prozentstreifen | die Anteile am Ganzen, platzsparend |\n\nIm Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 360°:\n\n> **Winkel im Kreisdiagramm**\n> ~ Winkel = h · 360°\n> Beim Bus: 0,35 · 360° = 126°.\n\nIm Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Häufigkeiten und Diagramme",
+    "aufgaben": [
+     "m5-st-tabelle",
+     "m5-st-ordinal",
+     "m5-st-kreis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Metrische Daten: das Stängel-Blatt-Diagramm",
+    "text": "Jetzt zur Anfahrtszeit. Leas Urliste in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Wie bekommt man hier schnell einen Überblick?**\n\n[[Klick]]\n\nIm **Stängel-Blatt-Diagramm** bildet die Zehnerziffer den Stängel, die Einerziffern sind die Blätter. Stängel 2 mit Blatt 4 bedeutet also 24 Minuten.\n\n| Stängel (Zehner) | Blätter (Einer) |\n| 0 | 5 8 |\n| 1 | 2 4 5 5 8 |\n| 2 | 0 2 4 5 5 7 8 |\n| 3 | 0 2 5 |\n| 4 | 2 8 |\n| 5 | 5 |\n\nVon oben nach unten gelesen ist das schon die geordnete Liste: 5, 8, 12, 14, … Und wie bei einem liegenden Säulendiagramm sieht man, wo sich die Werte häufen: zwischen 20 und 29 Minuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Klassen und Histogramm",
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | 0,2 |\n| [10; 20[ | 5 | 10 | 0,5 |\n| [20; 30[ | 7 | 10 | 0,7 |\n| [30; 40[ | 3 | 10 | 0,3 |\n| [40; 60[ | 3 | 20 | 0,15 |\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit, darum gilt\n> ~ Höhe = [[H | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch. Manchmal nimmt man statt H die relative Häufigkeit h. Dann ergeben alle Flächen zusammen 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Diagramme können täuschen",
+    "text": "Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Links beginnt die Achse erst bei 80 %. Darum ragt die Säule für 2026 um 6 Prozentpunkte über 80 % hinaus, die für 2025 nur um 2. Tatsächlich sind es nur 4 Prozentpunkte mehr.\n\n> **Diagramme kritisch lesen**\n> Beginnt die Achse bei 0? Sind die Abstände auf der Achse gleich? Wird bei Bildern nur die Höhe größer oder auch die Breite?\n\nWird ein Bild doppelt so hoch **und** doppelt so breit gezeichnet, hat es die vierfache Fläche und wirkt viel größer, als es der Wert rechtfertigt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Stängel-Blatt, Histogramm, Täuschung",
+    "aufgaben": [
+     "m5-st-stengel",
+     "m5-st-histo",
+     "m5-st-taeuschung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-st-st-2aus5",
+     "m5-st-st-luecke",
+     "m5-st-st-handy"
     ]
    }
   ]
@@ -12667,6 +12828,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m5-daten",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Daten darstellen",
+  "beschr": "Passt zum Lernpfad „Daten darstellen“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-st-urliste",
+   "m5-pk-st-prozent",
+   "m5-pk-st-zuord",
+   "m5-pk-st-2aus5",
+   "m5-pk-st-luecke",
+   "m5-pk-st-hoehe",
+   "m5-pk-st-param",
+   "m5-pk-st-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
@@ -15395,6 +15574,49 @@ function bmSim(box,ohne){
 ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
 ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Rechts: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSim(box,true)}};
 
+/* ---------- patch118: M5 Beschreibende Statistik, Lernpfad „Daten darstellen“ (WS 1.1, WS 1.2, Johannes 26.12., 08:05) ----------
+   Datensatz der Umfrage am Abendgymnasium: Anfahrtszeit von 20 Studierenden in Minuten (Mittel 25, Median 24,5, q₁ 15, q₃ 31).
+   stDiagramme: Säulen, Balken, Kreis, Prozentstreifen für Kategorien (Bilder). ANIM.histogramm: Klassenbreite wählen,
+   Höhe = H : Klassenbreite, damit die Fläche jedes Rechtecks die absolute Häufigkeit ist (wie in Johannes' Skriptum). */
+const ST_ZEIT=[5,8,12,14,15,15,18,20,22,24,25,25,27,28,30,32,35,42,48,55];
+const ST_WEG=[['Bus',7,'#2e86c1'],['Auto',5,'#e67e22'],['Rad',4,'#27ae60'],['Zug',3,'#8e44ad'],['zu Fuß',1,'#7f8c8d']];
+function stSaeulen(x0,y0,w,h,D,o){o=o||{};const mx=o.max||Math.max(...D.map(d=>d[1])),st=o.step||1,L=x0+30,B=y0+h-22,T=y0+8,bw=(x0+w-L)/D.length;let s='';
+  for(let v=0;v<=mx+1e-9;v+=st){const y=B-(v/mx)*(B-T);s+=svgL(L,y,x0+w,y,'#e3e3e3',1)+svgT(L-6,y+4,abZ(v),{s:11,a:'end',c:'#555'})}
+  D.forEach((d,i)=>{const hh=d[1]/mx*(B-T),x=L+i*bw+bw*0.18;s+=`<rect x="${f1(x)}" y="${f1(B-hh)}" width="${f1(bw*0.64)}" height="${f1(hh)}" fill="${d[2]}"/>`+svgT(x+bw*0.32,B+15,d[0],{s:11,a:'middle'})});
+  return s+svgL(L,B,x0+w,B,'#222',1.4)+svgL(L,B,L,T-4,'#222',1.4)+(o.ey?svgT(x0,y0,o.ey,{s:11,c:'#555'}):'')}
+function stBalken(x0,y0,w,h,D,o){o=o||{};const mx=o.max||Math.max(...D.map(d=>d[1])),L=x0+48,R=x0+w-6,T=y0+14,B=y0+h-20,bh=(B-T)/D.length;let s='';
+  for(let v=0;v<=mx+1e-9;v+=(o.step||1)){const x=L+v/mx*(R-L);s+=svgL(x,T,x,B,'#e3e3e3',1)+svgT(x,B+14,abZ(v),{s:11,a:'middle',c:'#555'})}
+  D.forEach((d,i)=>{const ww=d[1]/mx*(R-L),y=T+i*bh+bh*0.18;s+=`<rect x="${L}" y="${f1(y)}" width="${f1(ww)}" height="${f1(bh*0.64)}" fill="${d[2]}"/>`+svgT(L-6,y+bh*0.32+4,d[0],{s:11,a:'end'})});
+  return s+svgL(L,B,R,B,'#222',1.4)+svgL(L,T-4,L,B,'#222',1.4)}
+function stKreis(cx,cy,r,D,start){const n=D.reduce((a,d)=>a+d[1],0);let a=start==null?0:start,s='';
+  D.forEach(d=>{const w=d[1]/n*2*Math.PI,b=a+w,lg=w>Math.PI?1:0,P=t=>[cx+r*Math.cos(t),cy+r*Math.sin(t)],p=P(a),q=P(b);
+    s+=`<path d="M${cx} ${cy} L${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 ${lg} 1 ${f1(q[0])} ${f1(q[1])} Z" fill="${d[2]}" stroke="#fff" stroke-width="1.5"/>`;
+    const m=a+w/2,aus=w<0.5,tr=aus?r+14:r*0.62,tx=cx+tr*Math.cos(m),ty=cy+tr*Math.sin(m),pz=abZ(d[1]/n*100,0)+' %';
+    s+=aus?svgT(tx+(Math.cos(m)<0?-2:2),ty+4,d[0]+' '+pz,{s:11,a:Math.cos(m)<0?'end':'start'}):svgT(tx,ty,d[0],{s:11,a:'middle',c:'#fff',b:1})+svgT(tx,ty+13,pz,{s:11,a:'middle',c:'#fff'});a=b});return s}
+function stStreifen(x0,y0,w,h,D){const n=D.reduce((a,d)=>a+d[1],0);let x=x0,s='';
+  D.forEach(d=>{const ww=d[1]/n*w;s+=`<rect x="${f1(x)}" y="${y0}" width="${f1(ww)}" height="${h}" fill="${d[2]}" stroke="#fff" stroke-width="1.5"/>`;
+    const pz=abZ(d[1]/n*100,0)+' %';if(ww>34)s+=svgT(x+ww/2,y0+h/2-2,d[0],{s:11,a:'middle',c:'#fff',b:1})+svgT(x+ww/2,y0+h/2+12,pz,{s:11,a:'middle',c:'#fff'});
+    else s+=svgL(x+ww/2,y0+h,x+ww/2,y0+h+10,'#555',1)+svgT(x+ww/2,y0+h+22,d[0]+' '+pz,{s:11,a:'end'});x+=ww});return s}
+
+function stHistBox(box){
+  box.classList.add('par');const id='st'+(++AB_N);const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const d1=animCtl(box);const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');inf.append(pf);box.appendChild(inf);
+  const K={tab:[0,10,20,30,40,60],b5:[0,5,10,15,20,25,30,35,40,45,50,55,60],b10:[0,10,20,30,40,50,60],b20:[0,20,40,60]};let k='tab',sel=-1;
+  const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Klassen:';d1.appendChild(bs);const B=[];
+  [['wie in der Tabelle','tab'],['Breite 5 min','b5'],['Breite 10 min','b10'],['Breite 20 min','b20']].forEach(([t,key])=>{const b=animBtn(d1,t,()=>{k=key;sel=-1;B.forEach(q=>q.setAttribute('aria-pressed',String(q===b)));mal()});b.setAttribute('aria-pressed',String(key===k));B.push(b)});
+  function mal(){const g=K[k],W=560,F=abFeld({W,L:58,R:20,T:30,B:270,xa:0,xb:60,ya:0,yb:0.8,xs:10,ys:0.1,id,ex:'Anfahrtszeit in min',ey:''});let s=F.s;
+    const kl=g.slice(0,-1).map((a,i)=>{const b=g[i+1],H=ST_ZEIT.filter(v=>v>=a&&v<b).length;return{a,b,H,h:H/(b-a)}});
+    kl.forEach((c,i)=>{if(!c.H)return;const x1=F.X(c.a),x2=F.X(c.b),y=F.Y(c.h),on=i===sel;
+      s+=`<rect x="${f1(x1)}" y="${f1(y)}" width="${f1(x2-x1)}" height="${f1(F.Y(0)-y)}" fill="${on?'#f5b041':'#aed6f1'}" stroke="#1f618d" stroke-width="1.5" data-i="${i}" style="cursor:pointer"/>`;
+      if(x2-x1>=22)s+=svgT((x1+x2)/2,F.Y(0)-(F.Y(0)-y)/2+5,String(c.H),{s:14,a:'middle',b:1,c:'#1b2631'})});
+    s+=svgT(58,18,'Höhe = H : Klassenbreite (Personen pro Minute)',{s:13,c:'#555'});
+    gd.innerHTML=`<svg viewBox="0 0 560 318" width="560" height="318" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Histogramm der Anfahrtszeiten von 20 Studierenden. In jedem Rechteck steht die absolute Häufigkeit, sie ist gleich der Fläche des Rechtecks.">${s}</svg>`;
+    gd.querySelectorAll('rect[data-i]').forEach(r=>r.addEventListener('click',()=>{sel=+r.dataset.i;mal()}));
+    const c=kl[sel];pf.textContent=c?`Klasse [${c.a}; ${c.b}[: ${c.H} ${c.H===1?'Person':'Personen'}, Breite ${c.b-c.a} min, Höhe ${c.H} : ${c.b-c.a} = ${abZ(c.h,3)}. Fläche = ${c.b-c.a} · ${abZ(c.h,3)} = ${c.H}.`:
+      'Tippe auf ein Rechteck. Wechsle die Klassenbreite: Die Flächen zusammen ergeben immer 20 Personen.'}
+  mal()}
+ANIM.histogramm={unter:'Anfahrtszeiten von 20 Studierenden. Die Zahl in jedem Rechteck ist die absolute Häufigkeit H. Weil die Höhe H : Klassenbreite ist, ist die Fläche des Rechtecks genau H.',init(box){stHistBox(box)}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -15485,6 +15707,23 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ 'umfrage-diagramme':{h:410,alt:'Dieselben Umfragedaten viermal dargestellt: Säulendiagramm, Balkendiagramm, Kreisdiagramm und Prozentstreifen. Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 von 20 Studierenden.',
+  unter:'Dieselben Daten, vier Darstellungen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 (n = 20).',
+  svg(){let o='';const t=(x,y,s)=>svgT(x,y,s,{s:13,b:1,c:'#1b2631'});
+   o+=t(10,16,'Säulendiagramm')+stSaeulen(4,22,262,170,ST_WEG,{max:8,step:2});
+   o+=t(296,16,'Balkendiagramm')+stBalken(290,22,266,170,ST_WEG,{max:8,step:2});
+   o+=t(10,222,'Kreisdiagramm')+stKreis(128,318,78,ST_WEG);
+   o+=t(296,222,'Prozentstreifen')+stStreifen(296,262,256,44,ST_WEG);
+   o+=svgL(280,10,280,400,'#d5d8dc',1)+svgL(6,204,554,204,'#d5d8dc',1);return o}},
+ taeuschung:{h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
+  unter:'Dieselben Werte: 82 % (2025) und 86 % (2026). Links beginnt die Achse erst bei 80 %.',
+  svg(){let o='';const D=[['2025',82,'#5dade2'],['2026',86,'#2874a6']];
+   const sd=(x0,ya,yb,st,tit)=>{const L=x0+40,B=212,T=40,Y=v=>B-(v-ya)/(yb-ya)*(B-T);let s=svgT(x0+4,22,tit,{s:13,b:1,c:'#1b2631'});
+    for(let v=ya;v<=yb+1e-9;v+=st)s+=svgL(L,Y(v),x0+250,Y(v),'#e3e3e3',1)+svgT(L-6,Y(v)+4,v+' %',{s:11,a:'end',c:'#555'});
+    D.forEach((d,i)=>{const x=L+30+i*95;s+=`<rect x="${x}" y="${f1(Y(d[1]))}" width="60" height="${f1(B-Y(d[1]))}" fill="${d[2]}"/>`+svgT(x+30,Y(d[1])-6,d[1]+' %',{s:12,a:'middle',b:1})+svgT(x+30,B+16,d[0],{s:12,a:'middle'})});
+    return s+svgL(L,B,x0+250,B,'#222',1.4)+svgL(L,B,L,T-6,'#222',1.4)};
+   o+=sd(0,80,87,1,'Achse ab 80 %')+sd(290,0,100,20,'Achse ab 0 %');
+   o+=`<path d="M40 212 l-6 -5 l12 -6 l-12 -6 l6 -5" fill="none" stroke="#c0392b" stroke-width="2"/>`;return o}},
  schuessel:{h:200,alt:'Eine Glasschüssel mit 10 Gummibärli: 4 rote und 6 gelbe.',
   unter:'Am Stand liegen 10 Gummibärli in der Schüssel: 4 rote und 6 gelbe. Nora zieht blind.',
   svg(){const R='#d63a2f',Y='#f4c20d',cx=170;let o='';
@@ -16063,7 +16302,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -16987,6 +17226,7 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
+  histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   steigungsuche: { sl: [24] },

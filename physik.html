@@ -6062,6 +6062,49 @@ function bmSim(box,ohne){
 ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
 ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Rechts: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSim(box,true)}};
 
+/* ---------- patch118: M5 Beschreibende Statistik, Lernpfad „Daten darstellen“ (WS 1.1, WS 1.2, Johannes 26.12., 08:05) ----------
+   Datensatz der Umfrage am Abendgymnasium: Anfahrtszeit von 20 Studierenden in Minuten (Mittel 25, Median 24,5, q₁ 15, q₃ 31).
+   stDiagramme: Säulen, Balken, Kreis, Prozentstreifen für Kategorien (Bilder). ANIM.histogramm: Klassenbreite wählen,
+   Höhe = H : Klassenbreite, damit die Fläche jedes Rechtecks die absolute Häufigkeit ist (wie in Johannes' Skriptum). */
+const ST_ZEIT=[5,8,12,14,15,15,18,20,22,24,25,25,27,28,30,32,35,42,48,55];
+const ST_WEG=[['Bus',7,'#2e86c1'],['Auto',5,'#e67e22'],['Rad',4,'#27ae60'],['Zug',3,'#8e44ad'],['zu Fuß',1,'#7f8c8d']];
+function stSaeulen(x0,y0,w,h,D,o){o=o||{};const mx=o.max||Math.max(...D.map(d=>d[1])),st=o.step||1,L=x0+30,B=y0+h-22,T=y0+8,bw=(x0+w-L)/D.length;let s='';
+  for(let v=0;v<=mx+1e-9;v+=st){const y=B-(v/mx)*(B-T);s+=svgL(L,y,x0+w,y,'#e3e3e3',1)+svgT(L-6,y+4,abZ(v),{s:11,a:'end',c:'#555'})}
+  D.forEach((d,i)=>{const hh=d[1]/mx*(B-T),x=L+i*bw+bw*0.18;s+=`<rect x="${f1(x)}" y="${f1(B-hh)}" width="${f1(bw*0.64)}" height="${f1(hh)}" fill="${d[2]}"/>`+svgT(x+bw*0.32,B+15,d[0],{s:11,a:'middle'})});
+  return s+svgL(L,B,x0+w,B,'#222',1.4)+svgL(L,B,L,T-4,'#222',1.4)+(o.ey?svgT(x0,y0,o.ey,{s:11,c:'#555'}):'')}
+function stBalken(x0,y0,w,h,D,o){o=o||{};const mx=o.max||Math.max(...D.map(d=>d[1])),L=x0+48,R=x0+w-6,T=y0+14,B=y0+h-20,bh=(B-T)/D.length;let s='';
+  for(let v=0;v<=mx+1e-9;v+=(o.step||1)){const x=L+v/mx*(R-L);s+=svgL(x,T,x,B,'#e3e3e3',1)+svgT(x,B+14,abZ(v),{s:11,a:'middle',c:'#555'})}
+  D.forEach((d,i)=>{const ww=d[1]/mx*(R-L),y=T+i*bh+bh*0.18;s+=`<rect x="${L}" y="${f1(y)}" width="${f1(ww)}" height="${f1(bh*0.64)}" fill="${d[2]}"/>`+svgT(L-6,y+bh*0.32+4,d[0],{s:11,a:'end'})});
+  return s+svgL(L,B,R,B,'#222',1.4)+svgL(L,T-4,L,B,'#222',1.4)}
+function stKreis(cx,cy,r,D,start){const n=D.reduce((a,d)=>a+d[1],0);let a=start==null?0:start,s='';
+  D.forEach(d=>{const w=d[1]/n*2*Math.PI,b=a+w,lg=w>Math.PI?1:0,P=t=>[cx+r*Math.cos(t),cy+r*Math.sin(t)],p=P(a),q=P(b);
+    s+=`<path d="M${cx} ${cy} L${f1(p[0])} ${f1(p[1])} A${r} ${r} 0 ${lg} 1 ${f1(q[0])} ${f1(q[1])} Z" fill="${d[2]}" stroke="#fff" stroke-width="1.5"/>`;
+    const m=a+w/2,aus=w<0.5,tr=aus?r+14:r*0.62,tx=cx+tr*Math.cos(m),ty=cy+tr*Math.sin(m),pz=abZ(d[1]/n*100,0)+' %';
+    s+=aus?svgT(tx+(Math.cos(m)<0?-2:2),ty+4,d[0]+' '+pz,{s:11,a:Math.cos(m)<0?'end':'start'}):svgT(tx,ty,d[0],{s:11,a:'middle',c:'#fff',b:1})+svgT(tx,ty+13,pz,{s:11,a:'middle',c:'#fff'});a=b});return s}
+function stStreifen(x0,y0,w,h,D){const n=D.reduce((a,d)=>a+d[1],0);let x=x0,s='';
+  D.forEach(d=>{const ww=d[1]/n*w;s+=`<rect x="${f1(x)}" y="${y0}" width="${f1(ww)}" height="${h}" fill="${d[2]}" stroke="#fff" stroke-width="1.5"/>`;
+    const pz=abZ(d[1]/n*100,0)+' %';if(ww>34)s+=svgT(x+ww/2,y0+h/2-2,d[0],{s:11,a:'middle',c:'#fff',b:1})+svgT(x+ww/2,y0+h/2+12,pz,{s:11,a:'middle',c:'#fff'});
+    else s+=svgL(x+ww/2,y0+h,x+ww/2,y0+h+10,'#555',1)+svgT(x+ww/2,y0+h+22,d[0]+' '+pz,{s:11,a:'end'});x+=ww});return s}
+
+function stHistBox(box){
+  box.classList.add('par');const id='st'+(++AB_N);const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const d1=animCtl(box);const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');inf.append(pf);box.appendChild(inf);
+  const K={tab:[0,10,20,30,40,60],b5:[0,5,10,15,20,25,30,35,40,45,50,55,60],b10:[0,10,20,30,40,50,60],b20:[0,20,40,60]};let k='tab',sel=-1;
+  const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Klassen:';d1.appendChild(bs);const B=[];
+  [['wie in der Tabelle','tab'],['Breite 5 min','b5'],['Breite 10 min','b10'],['Breite 20 min','b20']].forEach(([t,key])=>{const b=animBtn(d1,t,()=>{k=key;sel=-1;B.forEach(q=>q.setAttribute('aria-pressed',String(q===b)));mal()});b.setAttribute('aria-pressed',String(key===k));B.push(b)});
+  function mal(){const g=K[k],W=560,F=abFeld({W,L:58,R:20,T:30,B:270,xa:0,xb:60,ya:0,yb:0.8,xs:10,ys:0.1,id,ex:'Anfahrtszeit in min',ey:''});let s=F.s;
+    const kl=g.slice(0,-1).map((a,i)=>{const b=g[i+1],H=ST_ZEIT.filter(v=>v>=a&&v<b).length;return{a,b,H,h:H/(b-a)}});
+    kl.forEach((c,i)=>{if(!c.H)return;const x1=F.X(c.a),x2=F.X(c.b),y=F.Y(c.h),on=i===sel;
+      s+=`<rect x="${f1(x1)}" y="${f1(y)}" width="${f1(x2-x1)}" height="${f1(F.Y(0)-y)}" fill="${on?'#f5b041':'#aed6f1'}" stroke="#1f618d" stroke-width="1.5" data-i="${i}" style="cursor:pointer"/>`;
+      if(x2-x1>=22)s+=svgT((x1+x2)/2,F.Y(0)-(F.Y(0)-y)/2+5,String(c.H),{s:14,a:'middle',b:1,c:'#1b2631'})});
+    s+=svgT(58,18,'Höhe = H : Klassenbreite (Personen pro Minute)',{s:13,c:'#555'});
+    gd.innerHTML=`<svg viewBox="0 0 560 318" width="560" height="318" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Histogramm der Anfahrtszeiten von 20 Studierenden. In jedem Rechteck steht die absolute Häufigkeit, sie ist gleich der Fläche des Rechtecks.">${s}</svg>`;
+    gd.querySelectorAll('rect[data-i]').forEach(r=>r.addEventListener('click',()=>{sel=+r.dataset.i;mal()}));
+    const c=kl[sel];pf.textContent=c?`Klasse [${c.a}; ${c.b}[: ${c.H} ${c.H===1?'Person':'Personen'}, Breite ${c.b-c.a} min, Höhe ${c.H} : ${c.b-c.a} = ${abZ(c.h,3)}. Fläche = ${c.b-c.a} · ${abZ(c.h,3)} = ${c.H}.`:
+      'Tippe auf ein Rechteck. Wechsle die Klassenbreite: Die Flächen zusammen ergeben immer 20 Personen.'}
+  mal()}
+ANIM.histogramm={unter:'Anfahrtszeiten von 20 Studierenden. Die Zahl in jedem Rechteck ist die absolute Häufigkeit H. Weil die Höhe H : Klassenbreite ist, ist die Fläche des Rechtecks genau H.',init(box){stHistBox(box)}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6152,6 +6195,23 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ 'umfrage-diagramme':{h:410,alt:'Dieselben Umfragedaten viermal dargestellt: Säulendiagramm, Balkendiagramm, Kreisdiagramm und Prozentstreifen. Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 von 20 Studierenden.',
+  unter:'Dieselben Daten, vier Darstellungen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 (n = 20).',
+  svg(){let o='';const t=(x,y,s)=>svgT(x,y,s,{s:13,b:1,c:'#1b2631'});
+   o+=t(10,16,'Säulendiagramm')+stSaeulen(4,22,262,170,ST_WEG,{max:8,step:2});
+   o+=t(296,16,'Balkendiagramm')+stBalken(290,22,266,170,ST_WEG,{max:8,step:2});
+   o+=t(10,222,'Kreisdiagramm')+stKreis(128,318,78,ST_WEG);
+   o+=t(296,222,'Prozentstreifen')+stStreifen(296,262,256,44,ST_WEG);
+   o+=svgL(280,10,280,400,'#d5d8dc',1)+svgL(6,204,554,204,'#d5d8dc',1);return o}},
+ taeuschung:{h:250,alt:'Zwei Säulendiagramme mit denselben Werten 82 % und 86 %. Links beginnt die Achse bei 80 %, die rechte Säule wirkt dreimal so hoch. Rechts beginnt die Achse bei 0 %, die Säulen sind fast gleich hoch.',
+  unter:'Dieselben Werte: 82 % (2025) und 86 % (2026). Links beginnt die Achse erst bei 80 %.',
+  svg(){let o='';const D=[['2025',82,'#5dade2'],['2026',86,'#2874a6']];
+   const sd=(x0,ya,yb,st,tit)=>{const L=x0+40,B=212,T=40,Y=v=>B-(v-ya)/(yb-ya)*(B-T);let s=svgT(x0+4,22,tit,{s:13,b:1,c:'#1b2631'});
+    for(let v=ya;v<=yb+1e-9;v+=st)s+=svgL(L,Y(v),x0+250,Y(v),'#e3e3e3',1)+svgT(L-6,Y(v)+4,v+' %',{s:11,a:'end',c:'#555'});
+    D.forEach((d,i)=>{const x=L+30+i*95;s+=`<rect x="${x}" y="${f1(Y(d[1]))}" width="60" height="${f1(B-Y(d[1]))}" fill="${d[2]}"/>`+svgT(x+30,Y(d[1])-6,d[1]+' %',{s:12,a:'middle',b:1})+svgT(x+30,B+16,d[0],{s:12,a:'middle'})});
+    return s+svgL(L,B,x0+250,B,'#222',1.4)+svgL(L,B,L,T-6,'#222',1.4)};
+   o+=sd(0,80,87,1,'Achse ab 80 %')+sd(290,0,100,20,'Achse ab 0 %');
+   o+=`<path d="M40 212 l-6 -5 l12 -6 l-12 -6 l6 -5" fill="none" stroke="#c0392b" stroke-width="2"/>`;return o}},
  schuessel:{h:200,alt:'Eine Glasschüssel mit 10 Gummibärli: 4 rote und 6 gelbe.',
   unter:'Am Stand liegen 10 Gummibärli in der Schüssel: 4 rote und 6 gelbe. Nora zieht blind.',
   svg(){const R='#d63a2f',Y='#f4c20d',cx=170;let o='';
@@ -6730,7 +6790,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -7654,6 +7714,7 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
+  histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   steigungsuche: { sl: [24] },

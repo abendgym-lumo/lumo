@@ -173,6 +173,83 @@
   ]
  },
  {
+  "id": "v-m5-daten",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "titel": "Daten darstellen",
+  "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:\n\nBus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto\n\n**Wie macht man daraus etwas, das man auf einen Blick versteht?**\n\n[[Klick]]\n\nGenau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:\n\n| Aufgabe | bei Lea |\n| Daten erheben | 20 Studierende befragen |\n| Daten auswerten | zählen und Anteile berechnen |\n| Daten darstellen | Tabellen und Diagramme |"
+   },
+   {
+    "typ": "text",
+    "titel": "Merkmale und Ausprägungen",
+    "text": "Lea fragt noch mehr: nach der Zufriedenheit mit dem Stundenplan und nach der Anfahrtszeit in Minuten. **Kann man mit allen Antworten gleich gut rechnen?**\n\n[[Klick]]\n\nWonach gefragt wird, heißt **Merkmal**. Die möglichen Antworten sind seine **Ausprägungen**. Je nach Art der Ausprägungen unterscheidet man drei Typen:\n\n| Merkmal (Ausprägungen) | Typ | Was geht? |\n| Verkehrsmittel (Bus, Auto, Rad, …) | nominal | zählen |\n| Zufriedenheit (sehr zufrieden, zufrieden, wenig, gar nicht) | ordinal | auch ordnen |\n| Anfahrtszeit (5 min, 8 min, …) | metrisch | auch rechnen |\n\nBei ordinalen Merkmalen sind die Abstände nicht gleich: „zufrieden“ minus „wenig zufrieden“ kann man nicht ausrechnen.\n\n**Vorsicht:** Auch Zahlen können nominal sein, zum Beispiel Postleitzahlen. Sie dienen nur zur Unterscheidung, mit ihnen zu rechnen ergibt keinen Sinn."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Häufigkeitstabelle",
+    "text": "Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**\n\n[[Klick]]\n\n| Verkehrsmittel | absolute Häufigkeit H | relative Häufigkeit h |\n| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |\n| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |\n| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |\n| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |\n| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |\n| zusammen | n = 20 | 1 = 100 % |\n\n> **Absolute und relative Häufigkeit**\n> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:\n> ~ h = [[H | n]]\n> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Diagramme für Kategorien",
+    "text": "**Wie zeigt man Leas Tabelle als Diagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n| Diagramm | zeigt besonders gut |\n| Säulen- oder Balkendiagramm | die Häufigkeiten, gut zum Vergleichen |\n| Kreisdiagramm | die Anteile am Ganzen |\n| Prozentstreifen | die Anteile am Ganzen, platzsparend |\n\nIm Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 360°:\n\n> **Winkel im Kreisdiagramm**\n> ~ Winkel = h · 360°\n> Beim Bus: 0,35 · 360° = 126°.\n\nIm Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Häufigkeiten und Diagramme",
+    "aufgaben": [
+     "m5-st-tabelle",
+     "m5-st-ordinal",
+     "m5-st-kreis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Metrische Daten: das Stängel-Blatt-Diagramm",
+    "text": "Jetzt zur Anfahrtszeit. Leas Urliste in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Wie bekommt man hier schnell einen Überblick?**\n\n[[Klick]]\n\nIm **Stängel-Blatt-Diagramm** bildet die Zehnerziffer den Stängel, die Einerziffern sind die Blätter. Stängel 2 mit Blatt 4 bedeutet also 24 Minuten.\n\n| Stängel (Zehner) | Blätter (Einer) |\n| 0 | 5 8 |\n| 1 | 2 4 5 5 8 |\n| 2 | 0 2 4 5 5 7 8 |\n| 3 | 0 2 5 |\n| 4 | 2 8 |\n| 5 | 5 |\n\nVon oben nach unten gelesen ist das schon die geordnete Liste: 5, 8, 12, 14, … Und wie bei einem liegenden Säulendiagramm sieht man, wo sich die Werte häufen: zwischen 20 und 29 Minuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Klassen und Histogramm",
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | 0,2 |\n| [10; 20[ | 5 | 10 | 0,5 |\n| [20; 30[ | 7 | 10 | 0,7 |\n| [30; 40[ | 3 | 10 | 0,3 |\n| [40; 60[ | 3 | 20 | 0,15 |\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit, darum gilt\n> ~ Höhe = [[H | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch. Manchmal nimmt man statt H die relative Häufigkeit h. Dann ergeben alle Flächen zusammen 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Diagramme können täuschen",
+    "text": "Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Links beginnt die Achse erst bei 80 %. Darum ragt die Säule für 2026 um 6 Prozentpunkte über 80 % hinaus, die für 2025 nur um 2. Tatsächlich sind es nur 4 Prozentpunkte mehr.\n\n> **Diagramme kritisch lesen**\n> Beginnt die Achse bei 0? Sind die Abstände auf der Achse gleich? Wird bei Bildern nur die Höhe größer oder auch die Breite?\n\nWird ein Bild doppelt so hoch **und** doppelt so breit gezeichnet, hat es die vierfache Fläche und wirkt viel größer, als es der Wert rechtfertigt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Stängel-Blatt, Histogramm, Täuschung",
+    "aufgaben": [
+     "m5-st-stengel",
+     "m5-st-histo",
+     "m5-st-taeuschung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-st-st-2aus5",
+     "m5-st-st-luecke",
+     "m5-st-st-handy"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,

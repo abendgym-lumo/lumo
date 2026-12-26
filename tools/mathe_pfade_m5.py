@@ -351,6 +351,155 @@ PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Schulf
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 3  Daten darstellen (Beschreibende Statistik, WS 1.1, WS 1.2), Johannes 26.12.2026, 08:05
+#    Aufbau nach seinem OneNote-Skriptum „Beschreibende Statistik“ (Kapitel 1), eigene Daten: Umfrage der
+#    Studierendenvertretung, 20 Studierende, Verkehrsmittel (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und
+#    Anfahrtszeit in Minuten (ST_ZEIT im Master: Mittel 25, Median 24,5, q1 15, q3 31 für die nächsten Lernpfade).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lea ist in der Studierendenvertretung. Sie fragt 20 Studierende: **Wie kommst du zur Abendschule?** Heraus kommt diese Liste:
+
+Bus, Auto, Bus, Rad, Zug, Bus, Auto, Rad, Bus, zu Fuß, Auto, Bus, Zug, Rad, Bus, Auto, Zug, Bus, Rad, Auto
+
+**Wie macht man daraus etwas, das man auf einen Blick versteht?**
+
+[[Klick]]
+
+Genau darum geht es in der **beschreibenden Statistik**. Eine solche ungeordnete Liste heißt **Urliste**. Danach geht es in drei Schritten weiter:
+
+| Aufgabe | bei Lea |
+| Daten erheben | 20 Studierende befragen |
+| Daten auswerten | zählen und Anteile berechnen |
+| Daten darstellen | Tabellen und Diagramme |""")
+
+T('Merkmale und Ausprägungen', """Lea fragt noch mehr: nach der Zufriedenheit mit dem Stundenplan und nach der Anfahrtszeit in Minuten. **Kann man mit allen Antworten gleich gut rechnen?**
+
+[[Klick]]
+
+Wonach gefragt wird, heißt **Merkmal**. Die möglichen Antworten sind seine **Ausprägungen**. Je nach Art der Ausprägungen unterscheidet man drei Typen:
+
+| Merkmal (Ausprägungen) | Typ | Was geht? |
+| Verkehrsmittel (Bus, Auto, Rad, …) | nominal | zählen |
+| Zufriedenheit (sehr zufrieden, zufrieden, wenig, gar nicht) | ordinal | auch ordnen |
+| Anfahrtszeit (5 min, 8 min, …) | metrisch | auch rechnen |
+
+Bei ordinalen Merkmalen sind die Abstände nicht gleich: „zufrieden“ minus „wenig zufrieden“ kann man nicht ausrechnen.
+
+**Vorsicht:** Auch Zahlen können nominal sein, zum Beispiel Postleitzahlen. Sie dienen nur zur Unterscheidung, mit ihnen zu rechnen ergibt keinen Sinn.""")
+
+T('Die Häufigkeitstabelle', """Lea zählt die Antworten aus der Urliste. **Wie viele kommen mit dem Bus, und welcher Anteil ist das?**
+
+[[Klick]]
+
+| Verkehrsmittel | absolute Häufigkeit H | relative Häufigkeit h |
+| Bus | 7 | [[7 | 20]] = 0,35 = 35 % |
+| Auto | 5 | [[5 | 20]] = 0,25 = 25 % |
+| Rad | 4 | [[4 | 20]] = 0,2 = 20 % |
+| Zug | 3 | [[3 | 20]] = 0,15 = 15 % |
+| zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |
+| zusammen | n = 20 | 1 = 100 % |
+
+> **Absolute und relative Häufigkeit**
+> Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:
+> ~ h = [[H | n]]
+> n heißt Stichprobenumfang. Alle relativen Häufigkeiten zusammen ergeben 1.""")
+
+T('Diagramme für Kategorien', """**Wie zeigt man Leas Tabelle als Diagramm?**
+
+[[Klick]]
+
+[[Bild umfrage-diagramme]]
+
+| Diagramm | zeigt besonders gut |
+| Säulen- oder Balkendiagramm | die Häufigkeiten, gut zum Vergleichen |
+| Kreisdiagramm | die Anteile am Ganzen |
+| Prozentstreifen | die Anteile am Ganzen, platzsparend |
+
+Im Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 360°:
+
+> **Winkel im Kreisdiagramm**
+> ~ Winkel = h · 360°
+> Beim Bus: 0,35 · 360° = 126°.
+
+Im Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang.""")
+
+A('Übung 1: Häufigkeiten und Diagramme', ['m5-st-tabelle', 'm5-st-ordinal', 'm5-st-kreis'])
+
+T('Metrische Daten: das Stängel-Blatt-Diagramm', """Jetzt zur Anfahrtszeit. Leas Urliste in Minuten:
+
+25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18
+
+**Wie bekommt man hier schnell einen Überblick?**
+
+[[Klick]]
+
+Im **Stängel-Blatt-Diagramm** bildet die Zehnerziffer den Stängel, die Einerziffern sind die Blätter. Stängel 2 mit Blatt 4 bedeutet also 24 Minuten.
+
+| Stängel (Zehner) | Blätter (Einer) |
+| 0 | 5 8 |
+| 1 | 2 4 5 5 8 |
+| 2 | 0 2 4 5 5 7 8 |
+| 3 | 0 2 5 |
+| 4 | 2 8 |
+| 5 | 5 |
+
+Von oben nach unten gelesen ist das schon die geordnete Liste: 5, 8, 12, 14, … Und wie bei einem liegenden Säulendiagramm sieht man, wo sich die Werte häufen: zwischen 20 und 29 Minuten.""")
+
+T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**
+
+[[Klick]]
+
+| Klasse | H | Breite | Höhe = H : Breite |
+| [0; 10[ | 2 | 10 | 0,2 |
+| [10; 20[ | 5 | 10 | 0,5 |
+| [20; 30[ | 7 | 10 | 0,7 |
+| [30; 40[ | 3 | 10 | 0,3 |
+| [40; 60[ | 3 | 20 | 0,15 |
+
+[[Animation histogramm]]
+
+> **Histogramm**
+> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit, darum gilt
+> ~ Höhe = [[H | Klassenbreite]]
+
+Die Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch. Manchmal nimmt man statt H die relative Häufigkeit h. Dann ergeben alle Flächen zusammen 1.""")
+
+T('Vorsicht: Diagramme können täuschen', """Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**
+
+[[Klick]]
+
+[[Bild taeuschung]]
+
+Nein. Links beginnt die Achse erst bei 80 %. Darum ragt die Säule für 2026 um 6 Prozentpunkte über 80 % hinaus, die für 2025 nur um 2. Tatsächlich sind es nur 4 Prozentpunkte mehr.
+
+> **Diagramme kritisch lesen**
+> Beginnt die Achse bei 0? Sind die Abstände auf der Achse gleich? Wird bei Bildern nur die Höhe größer oder auch die Breite?
+
+Wird ein Bild doppelt so hoch **und** doppelt so breit gezeichnet, hat es die vierfache Fläche und wirkt viel größer, als es der Wert rechtfertigt.""")
+
+A('Übung 2: Stängel-Blatt, Histogramm, Täuschung', ['m5-st-stengel', 'm5-st-histo', 'm5-st-taeuschung'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |
+| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |
+| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |
+| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |
+| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |
+| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |
+| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |
+| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |
+
+**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen.""")
+
+A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-luecke', 'm5-st-st-handy'])
+
+PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
+              'titel': 'Daten darstellen',
+              'beschr': 'Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, '
+                        'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 1
 PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -360,6 +509,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2']),
   ('mehrstufig', 'Mehrstufige Zufallsexperimente',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2'])]:
+   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
+  ('daten', 'Daten darstellen',
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2'])]:
     PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': PKV_M5, 'neu': PKNEU_M5, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
