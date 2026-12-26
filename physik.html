@@ -7590,18 +7590,20 @@ Du kommst mit der Technik nicht zurecht? Melde dich bei mir: [… wie und wann d
 
 **Termine:** [… Termine]` }
 };
-/* Druckfassungen (Johannes, 25./26.12.). Die Lehrkraft wählt, womit im Kurs gearbeitet wird; Studierende sehen die Empfehlung.
-   infDruck() liefert die Wahl ('' = keine Vorgabe) auch für die Voreinstellung im Druckdialog (tools/skript.js). */
+/* Druckfassungen (Johannes, 25./26.12.). Am Abendgymnasium arbeitet jede:r anders (Heft, ausgedruckt, nur online; Johannes 26.12., 08:21):
+   Studierende wählen immer selbst, die Lehrkraft kann höchstens etwas empfehlen.
+   infDruck() liefert die Wahl ('' = keine Empfehlung) auch für die Voreinstellung im Druckdialog (tools/skript.js). */
 var INF_DRUCK = {
+  online: ['Nur online', 'alles am Bildschirm', 'Nebenrechnungen mit ✎ auf der Schreibfläche'],
+  heft: ['Eigenes Heft', 'nichts drucken', 'Aufgabennummer und Rechnung ins Heft schreiben'],
   skriptum: ['Skriptum', 'Erklärungen, Merksätze und Aufgaben', 'zum Mitlesen und Nachlesen'],
   mitschrift: ['Mitschrift', 'Merksätze und Angaben', 'zum Ausfüllen im Unterricht'],
-  blatt: ['Aufgabenblatt', 'nur Aufgaben', 'zum Üben auf Papier'],
-  heft: ['Eigenes Heft', 'nichts drucken', 'Aufgabennummer und Rechnung ins Heft schreiben']
+  blatt: ['Aufgabenblatt', 'nur Aufgaben', 'zum Üben auf Papier']
 };
 var infDruck = () => INF_DRUCK[st.infos?.druck] ? st.infos.druck : '';
 function infDruckHTML() {
   const w = infDruck();
-  return `${w ? `<p><b>In diesem Kurs arbeiten wir mit: ${INF_DRUCK[w][0]}.</b></p>` : '<p>Such dir aus, was dir am besten hilft.</p>'}<div class="scroll" tabindex="0" role="region" aria-label="Fassungen"><table class="ptab"><tbody><tr><th>Fassung</th><th>Was ist das?</th></tr>${Object.entries(INF_DRUCK).map(([k, [t, i, z]]) => `<tr${k === w ? ' class="infw"' : ''}><th>${t}${k === w ? ' ✓' : ''}</th><td>${i}, ${z}</td></tr>`).join('')}</tbody></table></div><p class="small">Drucken kannst du bei jedem Lernpfad mit „Skriptum drucken“. Dort wählst du auch, wie viel Platz du zum Rechnen brauchst.</p>`;
+  return `<p><b>Such dir aus, was zu dir passt.</b> Du kannst jederzeit wechseln.${w ? ` Deine Lehrkraft empfiehlt: ${INF_DRUCK[w][0]}.` : ''}</p><div class="scroll" tabindex="0" role="region" aria-label="Arbeitsweisen"><table class="ptab"><tbody><tr><th>So arbeitest du</th><th>Was ist das?</th></tr>${Object.entries(INF_DRUCK).map(([k, [t, i, z]]) => `<tr${k === w ? ' class="infw"' : ''}><th>${t}${k === w ? ' ✓' : ''}</th><td>${i}, ${z}</td></tr>`).join('')}</tbody></table></div><p class="small">Skriptum, Mitschrift und Aufgabenblatt findest du bei jedem Lernpfad unter „Skriptum drucken“.</p>`;
 }
 var infOffen = t => /\[…[^\]]*\]/.test(t || '');
 
@@ -7625,8 +7627,8 @@ function infStudent() {
   const dr = st.infAuf === 'druck';
   const start = I.einAus ? '' : `<button class="${fertig ? '' : 'pri'}" data-act="infStart">${fertig ? 'So arbeitest du mit Lumo' : d ? 'Weiter mit dem Einstieg' : 'Einstieg starten'}</button>`;
   return `<section class="card inf${fertig || I.einAus ? '' : ' infneu'}" aria-label="Start & Infos"><div class="inft">${fertig || I.einAus ? '<h3>Start & Infos</h3>' : `<h3>${d ? 'Dein Einstieg in Lumo' : 'Neu in Lumo? Fang hier an.'}</h3><p class="small">${d ? `${d} von ${n} Schritten` : `Probier in ${n} kurzen Schritten aus, wie Lumo funktioniert.`}</p>`}</div>
-  <div class="infb">${start}${S_.map(s => `<button data-act="infAuf" data-v="${s}" aria-expanded="${auf === s}">${INF_SEITEN[s].t}</button>`).join('')}<button data-act="infAuf" data-v="druck" aria-expanded="${dr}">Skriptum</button></div>
-  ${dr ? `<div class="inftx"><h4>Skriptum oder Heft?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
+  <div class="infb">${start}${S_.map(s => `<button data-act="infAuf" data-v="${s}" aria-expanded="${auf === s}">${INF_SEITEN[s].t}</button>`).join('')}<button data-act="infAuf" data-v="druck" aria-expanded="${dr}">Papier oder online?</button></div>
+  ${dr ? `<div class="inftx"><h4>Papier oder online?</h4>${infDruckHTML()}</div>` : ''}${auf ? `<div class="inftx"><h4>${INF_SEITEN[auf].t}</h4><div class="rtx">${rich(I[auf].text)}</div></div>` : ''}</section>`;
 }
 /* Hilfe genau dort, wo man sie braucht: unter dem Eingabefeld */
 function infTipp(locked) {
@@ -7656,7 +7658,7 @@ function infLehrer() {
   return `<div class="infg"><div class="card"><h2 class="lzh">Für Studierende</h2><p class="small mut infp">Steht im Kurs ganz oben, vor den Lernpfaden.</p><ul class="lzlist">
    <li${I.einAus ? ' class="aus"' : ''}><span><b>So arbeitest du mit Lumo</b> ${I.einAus ? chip('ausgeblendet', 'aus') : ''}<br><span class="small mut">Lernpfad zum Ausprobieren · ${infPfad().schritte.length} kurze Schritte</span></span><span class="lzbtns"><button class="sm" data-act="praesPf" data-v="${INF_ID}" aria-label="Einstieg am Beamer präsentieren">▶ Präsentieren</button><button class="sm" data-act="testPf" data-v="${INF_ID}" aria-label="Einstieg testen">Testen</button><button class="sm" data-act="infEin" aria-label="Einstieg ${I.einAus ? 'einblenden' : 'ausblenden'}">${I.einAus ? 'Einblenden' : 'Ausblenden'}</button></span></li>
    ${seite('vorwort')}${seite('beurteilung')}
-   <li><span><b><label for="infDr">Womit arbeitet ihr im Unterricht?</label></b><br><span class="small mut">Studierende sehen deine Wahl unter „Skriptum“.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Vorgabe</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
+   <li><span><b><label for="infDr">Papier oder online: deine Empfehlung</label></b><br><span class="small mut">Freiwillig. Studierende wählen immer selbst.</span></span><span class="lzbtns"><select id="infDr"><option value="">Keine Empfehlung</option>${Object.entries(INF_DRUCK).map(([k, [t]]) => `<option value="${k}"${infDruck() === k ? ' selected' : ''}>${t}</option>`).join('')}</select></span></li></ul></div>
   <div class="card"><h2 class="lzh">Kurzanleitung für Lehrkräfte</h2><p class="small mut infp">Diesen Teil sehen Studierende nicht.</p><ol class="infs">
    ${schritt('Studierende hinzufügen', 'Mit QR-Code, Link oder Namen.', `<a class="btn sm" href="./#kurs=${esc(k.id)}&hinzu">Hinzufügen</a>`)}
    ${schritt('Lernpfad in den Kurs holen', 'In der Übersicht unter „Verfügbare Lernpfade“.', tab('start', 'Zur Übersicht'))}
@@ -7691,7 +7693,7 @@ Object.assign(H, {
 ['praesPf', 'testPf'].forEach(n => { const alt = H[n]; H[n] = async v => { if (v !== INF_ID) return alt(v); const pf = infPfad(defKl()); st.pfade.push(pf); try { await alt(v); } finally { st.pfade = st.pfade.filter(x => x.id !== INF_ID); st.virt = pf; } render(); }; });
 document.addEventListener('input', e => { if (e.target.id !== 'infTx' || !st.infEd) return; st.infEd.text = e.target.value; $('#infVor').innerHTML = rich(e.target.value); $('#infWarn').hidden = !infOffen(e.target.value); });
 document.addEventListener('change', async e => { if (e.target.id !== 'infDr') return; const d = { ...(st.infos || {}), druck: e.target.value };
-  try { await infSichern(d); st.infos = d; toast(d.druck ? `Studierende sehen jetzt: ${INF_DRUCK[d.druck][0]}.` : 'Keine Vorgabe: Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
+  try { await infSichern(d); st.infos = d; toast(d.druck ? `Empfehlung gespeichert: ${INF_DRUCK[d.druck][0]}.` : 'Keine Empfehlung. Studierende wählen selbst.'); } catch (x) { toast('Speichern fehlgeschlagen: ' + (x?.message || x)); } render(); });
 /* Barrierefreiheit (WCAG 2.1 AA) für physik.html und mathe.html.
    Wird von tools/build_physik.py am Ende der Seite eingesetzt und gilt damit für alle Werkzeug-Seiten.
    Die App zeichnet ihre Ansichten mit innerHTML neu. Diese Schicht ergänzt danach, was Tastatur und Screenreader brauchen:
