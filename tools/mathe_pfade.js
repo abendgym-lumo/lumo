@@ -459,8 +459,8 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
+  "v": 3,
+  "neu": "Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
   "titel": "Rechnen mit Pfeilen",
   "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -515,7 +515,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
+    "text": "[[Bild rp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
    },
    {
     "typ": "aufgaben",
@@ -531,8 +531,8 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 4,
+  "neu": "Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -592,7 +592,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern: [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+    "text": "[[Bild ln-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern: [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
    },
    {
     "typ": "aufgaben",
