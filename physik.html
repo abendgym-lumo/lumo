@@ -630,7 +630,9 @@ function graphSVG(g,vals,opt){
   const OBS=[],LBL=[],obsAdd=(sg,w)=>{for(let j=0;j<sg.length;j++){const a=sg[j];if(!j){OBS.push([a[0],a[1],w]);continue}const b=sg[j-1],n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/4));for(let k=1;k<=n;k++)OBS.push([b[0]+(a[0]-b[0])*k/n,b[1]+(a[1]-b[1])*k/n,w])}};
   obsAdd([[L,Y(ax0)],[W-R,Y(ax0)]],0.1);obsAdd([[axX,Hh-B],[axX,T]],0.1);
   (g.kurven||[]).forEach((k,i)=>{if(!k.f||!k.fuell)return;(Array.isArray(k.fuell)?k.fuell:[k.fuell]).forEach(F=>{const a=F.von??k.von??x0,b=F.bis??k.bis??x1,q=[];for(let j=0;j<=160;j++){const x=a+(b-a)*j/160;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))q.push([x,Math.max(y0,Math.min(y1,y))])}
-    if(q.length)o+=`<polygon points="${X(a).toFixed(1)},${Y(ax0).toFixed(1)} ${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')} ${X(b).toFixed(1)},${Y(ax0).toFixed(1)}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
+    let r0=`${X(a).toFixed(1)},${Y(ax0).toFixed(1)} `,r1=` ${X(b).toFixed(1)},${Y(ax0).toFixed(1)}`;
+    if(F.zu){const z=[];for(let j=160;j>=0;j--){const x=a+(b-a)*j/160;let y;try{y=ev(F.zu,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))z.push(X(x).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,y))).toFixed(1))}r0='';r1=' '+z.join(' ')}
+    if(q.length)o+=`<polygon points="${r0}${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')}${r1}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
     if(!pts?.length)return;
@@ -5266,6 +5268,34 @@ ANIM.stammprobe={unter:'Probierfeld: Tippe einen Term für F(x) ein. Lumo leitet
     if(k==='ok'&&!ok[z]){ok[z]=1;const b=B.find(b=>b.textContent===Z.t);if(b)b.textContent=Z.t+' ✓'}}
   mal()}};
 
+/* ---------- patch108: M7 Flächenberechnung (Johannes 25.12., 21:00) ----------
+   zwischenflaeche: f(x) = 4 − x² + c und g(x) = 0,5x² − 2 + c, Regler c verschiebt beide Graphen.
+   Die Fläche zwischen den Graphen bleibt 16, weil f − g = 6 − 1,5x² gleich bleibt. */
+const abZwischen=(F,G,X,Y,a,b,id,col,op)=>{const N=120;let p='';for(let j=0;j<=N;j++){const x=a+(b-a)*j/N;p+=(j?' L':'M')+f1(X(x))+' '+f1(Math.max(-2000,Math.min(4000,Y(F(x)))))}
+  for(let j=N;j>=0;j--){const x=a+(b-a)*j/N;p+=' L'+f1(X(x))+' '+f1(Math.max(-2000,Math.min(4000,Y(G(x)))))}
+  return`<path d="${p} Z" fill="${col}" fill-opacity="${op??0.3}" stroke="none" clip-path="url(#${id})"/>`};
+const zfK=v=>Math.abs(v)<1e-9?'':(v<0?' − ':' + ')+abZ(Math.abs(v),1);
+ANIM.zwischenflaeche={unter:'Grün: die Fläche zwischen f (oben) und g (unten), grau: die Fläche unter g, wenn g über der x-Achse liegt. Der Regler verschiebt beide Graphen gemeinsam nach oben oder unten.',init(box){
+  box.classList.add('par');const id='zf'+(++AB_N);let c=0;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Beide Graphen verschieben',-2,4,0.5,c,v=>'Verschiebung: '+(v>0?'+':'')+abZ(v,1),v=>{c=v;mal()});
+  function mal(){const W=560,L=50,R=24,T=30,B=318,H=360,f=x=>4-x*x+c,g=x=>0.5*x*x-2+c,If=32/3+4*c,Ig=-16/3+4*c,beide=c>=2-1e-9;
+    const o=abFeld({W,L,R,T,B,xa:-3,xb:3,ya:-4,yb:9,xs:1,ys:2,id,ey:'y',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    if(beide)s+=abFlaeche(g,X,Y,-2,2,id,'#95a5a6',0.35);
+    s+=abZwischen(f,g,X,Y,-2,2,id,'#2ecc71',0.42);
+    s+=abKurve(f,X,Y,-3,3,id,'#1f4e9e',3)+abKurve(g,X,Y,-3,3,id,'#c0392b',3);
+    s+=abT(X(0.3),Y(f(0))-10,'f',{a:'start',c:'#1f4e9e',s:17})+abT(X(2.62)+8,Y(g(2.62))+6,'g',{a:'start',c:'#c0392b',s:17});
+    s+=abPkt(X(-2),Y(f(-2)),'#d35400',5.5)+abPkt(X(2),Y(f(2)),'#d35400',5.5);
+    s+=abT(X(0),Math.max(T+16,Math.min(B-8,(Y(f(0))+Y(g(0)))/2+6)),'A = 16',{c:'#1e6b3a',s:16});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graphen von f(x) = '+abZ(4+c,1)+' − x² und g(x) = 0,5x²'+zfK(c-2)+', grüne Fläche zwischen den Schnittstellen −2 und 2 mit dem Inhalt 16.')}">${s}</svg>`;
+    pf.textContent='f(x) = '+abZ(4+c,1)+' − x² und g(x) = 0,5x²'+zfK(c-2);
+    ps.textContent='Fläche zwischen den Graphen: 16';
+    pd.className='par-d '+(beide?'ok':'eins');
+    pd.textContent=beide?'Zwischen −2 und 2 liegen beide Graphen über der x-Achse. Fläche unter f ≈ '+abZ(If)+', Fläche unter g (grau) ≈ '+abZ(Ig)+'. Differenz: 16.':'Zwischen −2 und 2 liegt g teilweise unter der x-Achse. Schieb die Graphen nach oben, bis dort beide über der x-Achse liegen.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -5779,7 +5809,7 @@ function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild �
   return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${b.h||340}" width="560" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
-const relAt=t=>{let d=0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
+const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
@@ -5788,7 +5818,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
   const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
-    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,q-1)),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
+    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
     return`<div class="rech${br?' rechb':''}${MK?' mformel':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
@@ -5855,7 +5885,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

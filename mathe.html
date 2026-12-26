@@ -630,7 +630,9 @@ function graphSVG(g,vals,opt){
   const OBS=[],LBL=[],obsAdd=(sg,w)=>{for(let j=0;j<sg.length;j++){const a=sg[j];if(!j){OBS.push([a[0],a[1],w]);continue}const b=sg[j-1],n=Math.max(1,Math.ceil(Math.hypot(a[0]-b[0],a[1]-b[1])/4));for(let k=1;k<=n;k++)OBS.push([b[0]+(a[0]-b[0])*k/n,b[1]+(a[1]-b[1])*k/n,w])}};
   obsAdd([[L,Y(ax0)],[W-R,Y(ax0)]],0.1);obsAdd([[axX,Hh-B],[axX,T]],0.1);
   (g.kurven||[]).forEach((k,i)=>{if(!k.f||!k.fuell)return;(Array.isArray(k.fuell)?k.fuell:[k.fuell]).forEach(F=>{const a=F.von??k.von??x0,b=F.bis??k.bis??x1,q=[];for(let j=0;j<=160;j++){const x=a+(b-a)*j/160;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))q.push([x,Math.max(y0,Math.min(y1,y))])}
-    if(q.length)o+=`<polygon points="${X(a).toFixed(1)},${Y(ax0).toFixed(1)} ${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')} ${X(b).toFixed(1)},${Y(ax0).toFixed(1)}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
+    let r0=`${X(a).toFixed(1)},${Y(ax0).toFixed(1)} `,r1=` ${X(b).toFixed(1)},${Y(ax0).toFixed(1)}`;
+    if(F.zu){const z=[];for(let j=160;j>=0;j--){const x=a+(b-a)*j/160;let y;try{y=ev(F.zu,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))z.push(X(x).toFixed(1)+','+Y(Math.max(y0,Math.min(y1,y))).toFixed(1))}r0='';r1=' '+z.join(' ')}
+    if(q.length)o+=`<polygon points="${r0}${q.map(v=>X(v[0]).toFixed(1)+','+Y(v[1]).toFixed(1)).join(' ')}${r1}" fill="${F.farbe||k.farbe||COL[i%4]}" fill-opacity="${F.deck??0.22}" stroke="none"/>`})});
   (g.kurven||[]).forEach((k,i)=>{let pts=k.p;
     if(!pts&&k.f){pts=[];const a=k.von??x0,b=k.bis??x1;for(let j=0;j<=200;j++){const x=a+(b-a)*j/200;let y;try{y=ev(k.f,{...(vals||{}),x})}catch(e){y=NaN}if(isFinite(y))pts.push([x,y])}}
     if(!pts?.length)return;
@@ -2355,6 +2357,88 @@ const BANK=[
  {text:'Der Bauplatz wird durch eine Grenze bei x = b in zwei gleich große Teile geteilt. Berechne b (in m).',f:'15',u:'',tol:0.002,pkt:1,lsg:'Gesucht ist b mit [[∫ 0 bis b]] f(x) dx = 345, der halben Fläche.\nDer Graph von f ist eine Parabel mit dem Scheitel bei x = 15 (f(0) = f(30) = 20), also symmetrisch zu x = 15. Darum ist b = 15.\nKontrolle: F(15) = 300 + 67,5 − 22,5 = 345 ✓',err:[['345','345 m² ist die halbe Fläche. Gesucht ist die Stelle x = b, bis zu der 345 m² liegen.']]},
  {typ:'mc',text:'Was gibt [[∫ 10 bis 20]] f(x) dx im Sachzusammenhang an?',opts:['den Flächeninhalt des Teils des Bauplatzes zwischen x = 10 und x = 20 in m²','die Länge des Bachufers zwischen x = 10 und x = 20 in m','den Unterschied der Tiefe des Bauplatzes bei x = 20 und bei x = 10 in m','den Preis des Teils des Bauplatzes zwischen x = 10 und x = 20 in €'],fb:['','Die Länge der Kurve ist kein Integral von f. Das Integral misst die Fläche zwischen Bach und Straße.','Das wäre f(20) − f(10).','Für den Preis musst du den Flächeninhalt noch mit 180 € pro m² multiplizieren.'],pkt:1,lsg:'Zwischen x = 10 und x = 20 liegt der Bach über der Straße (x-Achse), also ist das Integral der Flächeninhalt dieses Teils in m².'}],
  hint:'Der Flächeninhalt ist [[∫ 0 bis 30]] f(x) dx. Für die Teilung: Wo liegt der Scheitel der Parabel?'},
+/* --- Flächenberechnung (v-m7-flaechenberechnung) --- */
+{id:'m7-fb-teil',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Fläche über Nullstellen hinweg Schritt für Schritt',text:'Der Graph von f(x) = x³ − 4x schließt mit der x-Achse zwei Flächenstücke ein. Berechne die Nullstellen (von klein nach groß), eine Stammfunktion, die beiden Teilintegrale und den gesamten Flächeninhalt.',
+ graph:{x:'x',y:'f(x)',xmin:-3,xmax:3,xstep:1,ymin:-4,ymax:4,ystep:1,kurven:[{name:'f',f:'x^3-4*x',von:-2.4,bis:2.4,fuell:[{von:-2,bis:0,farbe:'#2ecc71',deck:0.35},{von:0,bis:2,farbe:'#e74c3c',deck:0.3}]}]},
+ formel:true,tab:[['Nullstellen: x₁ =','?-2'],['x₂ =','?0'],['x₃ =','?2'],['F(x) =','?S:x:x^4/4-2*x^2§0,25x⁴ − 2x²'],['I₁ (von x₁ bis x₂) =','?4'],['I₂ (von x₂ bis x₃) =','?-4'],['Flächeninhalt A =','?8']],gen:0,
+ fol:{4:'c3(c1)-c3(c0)',5:'c3(c2)-c3(c1)',6:'abs(c4)+abs(c5)'},
+ fb:['Setz f(x) = 0 und heb x heraus: x · (x² − 4) = 0.','Setz f(x) = 0 und heb x heraus: x · (x² − 4) = 0.','Setz f(x) = 0 und heb x heraus: x · (x² − 4) = 0.','Potenzregel: x³ wird zu [[x⁴ | 4]], 4x wird zu 2x².','Obere minus untere Grenze: F(0) − F(−2).','Obere minus untere Grenze: F(2) − F(0).','Addiere die Beträge der beiden Teilintegrale.'],
+ fe:{3:[['3*x^2-4','Das ist die Ableitung. Gesucht ist eine Stammfunktion.'],['x^4-4*x^2','Beim Integrieren durch die neue Hochzahl dividieren: x³ wird zu [[x⁴ | 4]].']],4:[['-4','Umgekehrt: obere minus untere Grenze, also F(0) − F(−2) = 0 − (4 − 8) = 4.']],6:[['0','0 ist das Integral von −2 bis 2: Die beiden Teile heben sich auf. Der Flächeninhalt ist die Summe der Beträge.']]},
+ hint:'Die Nullstellen sind die Teilungsstellen. Integriere von Nullstelle zu Nullstelle und addiere die Beträge.',
+ lsg:'x³ − 4x = x · (x² − 4) = 0, also x₁ = −2, x₂ = 0, x₃ = 2\nF(x) = [[x⁴ | 4]] − 2x²\nI₁ = F(0) − F(−2) = 0 − (4 − 8) = 4\nI₂ = F(2) − F(0) = (4 − 8) − 0 = −4\nA = 4 + 4 = 8'},
+{id:'m7-fb-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Markierte Fläche mit zwei Teilen',text:'Die Abbildung zeigt den Graphen einer Polynomfunktion f mit den Nullstellen −2, 0 und 3. Welcher Ausdruck gibt den Inhalt der markierten Fläche an?',
+ graph:{x:'x',y:'f(x)',xmin:-3,xmax:4,xstep:1,ymin:-5,ymax:3,ystep:1,kurven:[{name:'f',f:'0.5*x*(x+2)*(x-3)',von:-2.4,bis:3.4,fuell:[{von:-2,bis:0,farbe:'#95a5a6',deck:0.45},{von:0,bis:3,farbe:'#95a5a6',deck:0.45}]}]},
+ opts:['[[∫ −2 bis 0]] f(x) dx − [[∫ 0 bis 3]] f(x) dx','[[∫ −2 bis 3]] f(x) dx','[[∫ −2 bis 0]] f(x) dx + [[∫ 0 bis 3]] f(x) dx','[[∫ 0 bis 3]] f(x) dx − [[∫ −2 bis 0]] f(x) dx','[[∫ 3 bis −2]] f(x) dx'],
+ fb:['','Zwischen 0 und 3 liegt der Graph unter der x-Achse. Über die Nullstelle 0 hinweg heben sich die Teile teilweise auf.','Das zweite Teilintegral ist negativ. Für die Fläche zählt sein Betrag, du musst es also abziehen.','Hier ist das Vorzeichen genau verkehrt: Das Ergebnis ist negativ.','Vertauschte Grenzen drehen nur das Vorzeichen des ganzen Integrals um. Die Teile heben sich trotzdem teilweise auf.'],
+ hint:'Wo liegt der Graph über, wo unter der x-Achse? Welches Teilintegral ist negativ?',
+ lsg:'Von −2 bis 0 liegt der Graph über der x-Achse, das Integral ist positiv.\nVon 0 bis 3 liegt er darunter, das Integral ist negativ. Für die Fläche zählt sein Betrag, also −[[∫ 0 bis 3]] f(x) dx.\nA = [[∫ −2 bis 0]] f(x) dx − [[∫ 0 bis 3]] f(x) dx'},
+{id:'m7-fb-null',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Integral und Fläche über eine Nullstelle',text:'Gegeben ist f(x) = 3x² − 12. Berechne [[∫ 0 bis 3]] f(x) dx und den Inhalt der Fläche zwischen dem Graphen von f und der x-Achse im Intervall [0; 3].',
+ formel:true,tab:[['[[∫ 0 bis 3]] f(x) dx =','?-9'],['Flächeninhalt A =','?23']],gen:0,
+ fb:['F(x) = x³ − 12x, dann F(3) − F(0).','Bei x = 2 schneidet der Graph die x-Achse. Teile dort und addiere die Beträge.'],
+ fe:{0:[['9','Zwischen 0 und 2 liegt der Graph unter der x-Achse. Das Integral ist F(3) − F(0) = 27 − 36 = −9.']],1:[['9','Das ist nur der Betrag des ganzen Integrals. Der Graph schneidet die x-Achse bei x = 2: Teile dort.'],['-9','Ein Flächeninhalt ist nie negativ. Teile bei der Nullstelle 2 und addiere die Beträge.'],['16','Das ist nur die Fläche von 0 bis 2. Dazu kommt die Fläche von 2 bis 3.'],['7','Das ist nur die Fläche von 2 bis 3. Dazu kommt die Fläche von 0 bis 2.']]},
+ hint:'Erst das Integral mit F(3) − F(0). Für die Fläche: Wo hat f im Intervall eine Nullstelle?',
+ lsg:'F(x) = x³ − 12x\n[[∫ 0 bis 3]] f(x) dx = F(3) − F(0) = 27 − 36 = −9\nNullstelle im Intervall: 3x² = 12, also x = 2\nI₁ = F(2) − F(0) = 8 − 24 = −16, I₂ = F(3) − F(2) = −9 − (−16) = 7\nA = 16 + 7 = 23'},
+{id:'m7-fb-gerade',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Fläche zwischen Gerade und Parabel Schritt für Schritt',text:'Berechne den Inhalt der Fläche zwischen dem Graphen von f(x) = x + 2 und dem Graphen von g(x) = x². Trag zuerst die Schnittstellen ein (die kleinere zuerst), dann die Differenz, eine Stammfunktion davon und den Flächeninhalt.',
+ graph:{x:'x',y:'y',xmin:-2,xmax:3,xstep:1,ymin:-1,ymax:5,ystep:1,kurven:[{name:'f',f:'x+2',von:-2,bis:3,fuell:{von:-1,bis:2,zu:'x^2',farbe:'#2ecc71',deck:0.35}},{name:'g',f:'x^2',von:-2,bis:2.2}]},
+ formel:true,tab:[['Schnittstellen: x₁ =','?-1'],['x₂ =','?2'],['f(x) − g(x) =','?T:x:x+2-x^2§x + 2 − x²'],['Stammfunktion davon:','?S:x:x^2/2+2*x-x^3/3§0,5x² + 2x − x³/3'],['Flächeninhalt A =','?4,5']],gen:0,
+ fol:{4:'abs(c3(c1)-c3(c0))'},
+ fb:['Setz f(x) = g(x): x + 2 = x², also x² − x − 2 = 0.','Setz f(x) = g(x): x + 2 = x², also x² − x − 2 = 0.','Oben liegt die Gerade (bei x = 0: f(0) = 2, g(0) = 0). Rechne f(x) − g(x).','Integriere gliedweise mit der Potenzregel.','Setz die Schnittstellen ein: obere minus untere Grenze.'],
+ fe:{2:[['x^2-x-2','Oben liegt f (bei x = 0: f(0) = 2, g(0) = 0). Der obere Graph kommt zuerst: f(x) − g(x).']],4:[['-4.5','Negativ? Dann hast du g − f integriert. Der obere Graph kommt zuerst.']]},
+ hint:'Schnittstellen aus x + 2 = x². Oben liegt die Gerade. Integriere f − g von x₁ bis x₂.',
+ lsg:'x + 2 = x², also x² − x − 2 = 0: x₁ = −1, x₂ = 2\nOben liegt f: f(0) = 2 > g(0) = 0\nf(x) − g(x) = x + 2 − x²\nStammfunktion: [[x² | 2]] + 2x − [[x³ | 3]]\nA = (2 + 4 − [[8 | 3]]) − ([[1 | 2]] − 2 + [[1 | 3]]) = [[10 | 3]] + [[7 | 6]] = [[9 | 2]] = 4,5'},
+{id:'m7-fb-zwei',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Fläche zwischen zwei Parabeln',text:'Die Graphen von f(x) = 4x − x² und g(x) = x² − 2x schließen eine Fläche ein. Berechne die Schnittstellen (die kleinere zuerst) und den Flächeninhalt.',
+ formel:true,tab:[['Schnittstellen: x₁ =','?0'],['x₂ =','?3'],['Flächeninhalt A =','?9']],gen:0,
+ fol:{2:'abs((3*c1^2-2*c1^3/3)-(3*c0^2-2*c0^3/3))'},
+ fb:['Setz f(x) = g(x) und bring alles auf eine Seite: 2x² − 6x = 0.','Setz f(x) = g(x) und bring alles auf eine Seite: 2x² − 6x = 0.','Integriere f(x) − g(x) = 6x − 2x² von x₁ bis x₂.'],
+ fe:{2:[['-9','Negativ: Zwischen 0 und 3 liegt f oben. Rechne f(x) − g(x).'],['18','f(x) − g(x) = 4x − x² − (x² − 2x) = 6x − 2x². Das Minus vor der Klammer gilt für beide Glieder.']]},
+ hint:'Schnittstellen aus 4x − x² = x² − 2x. Welcher Graph liegt oben? Setz zum Beispiel x = 1 ein.',
+ lsg:'4x − x² = x² − 2x, also 2x² − 6x = 2x · (x − 3) = 0: x₁ = 0, x₂ = 3\nf(1) = 3 > g(1) = −1, also liegt f oben\nf(x) − g(x) = 6x − 2x², Stammfunktion 3x² − [[2x³ | 3]]\nA = (27 − 18) − 0 = 9'},
+{id:'m7-fb-oben',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Fläche zwischen zwei Graphen',text:'Die Abbildung zeigt die Graphen der Funktionen f und g. Sie schneiden einander an den Stellen 0 und 3. Welcher Ausdruck gibt den Inhalt der markierten Fläche an?',
+ graph:{x:'x',y:'y',xmin:-1,xmax:4,xstep:1,ymin:-1,ymax:5,ystep:1,kurven:[{name:'f',f:'(x-1)^2',von:-1,bis:3.2},{name:'g',f:'x+1',von:-1,bis:4,fuell:{von:0,bis:3,zu:'(x-1)^2',farbe:'#95a5a6',deck:0.45}}]},
+ opts:['[[∫ 0 bis 3]] (g(x) − f(x)) dx','[[∫ 0 bis 3]] (f(x) − g(x)) dx','[[∫ 0 bis 3]] g(x) dx','[[∫ 1 bis 3]] (g(x) − f(x)) dx','[[∫ 0 bis 3]] g(x) dx + [[∫ 0 bis 3]] f(x) dx'],
+ fb:['','Zwischen 0 und 3 liegt g oben. f(x) − g(x) ist dort negativ, das Integral auch.','Das ist die ganze Fläche unter g. Davon fehlt noch die Fläche unter f.','Die Fläche beginnt bei der Schnittstelle 0. Dass f bei 1 die x-Achse berührt, spielt keine Rolle.','Die Fläche unter f muss abgezogen werden, nicht addiert.'],
+ hint:'Welcher Graph liegt zwischen den Schnittstellen oben? Der kommt im Integral zuerst.',
+ lsg:'Die Graphen schneiden einander bei 0 und 3, dazwischen liegt g oben.\nA = [[∫ 0 bis 3]] (g(x) − f(x)) dx\nDass f bei x = 1 die x-Achse berührt, spielt keine Rolle: Es zählen nur die Schnittstellen der beiden Graphen.'},
+{id:'m7-fb-drei',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Drei Schnittstellen',text:'Die Graphen von f(x) = 0,75x³ − 1,5x² und g(x) = 6x schneiden einander an den Stellen −2, 0 und 4. Berechne [[∫ −2 bis 4]] (f(x) − g(x)) dx und den Inhalt der Fläche, die die beiden Graphen einschließen.',
+ graph:{x:'x',y:'y',xmin:-3,xmax:5,xstep:1,ymin:-15,ymax:25,ystep:5,kurven:[{name:'f',f:'0.75*x^3-1.5*x^2',von:-2.4,bis:4.4,fuell:[{von:-2,bis:0,zu:'6*x',farbe:'#95a5a6',deck:0.45},{von:0,bis:4,zu:'6*x',farbe:'#95a5a6',deck:0.45}]},{name:'g',f:'6*x',von:-2.5,bis:4.2}]},
+ formel:true,tab:[['[[∫ −2 bis 4]] (f(x) − g(x)) dx =','?-27'],['Flächeninhalt A =','?37']],gen:0,
+ fb:['f(x) − g(x) = 0,75x³ − 1,5x² − 6x. Stammfunktion, dann obere minus untere Grenze.','Teile an der mittleren Schnittstelle 0 und addiere die Beträge der beiden Teilintegrale.'],
+ fe:{1:[['27','Das ist nur der Betrag des ganzen Integrals. Die Teile von −2 bis 0 und von 0 bis 4 heben sich teilweise auf: Teile bei 0.'],['32','Das ist nur das Stück von 0 bis 4. Dazu kommt das Stück von −2 bis 0.'],['5','Das ist nur das Stück von −2 bis 0. Dazu kommt das Stück von 0 bis 4.']]},
+ hint:'Eine Stammfunktion von f − g ist H(x) = [[3 | 16]] x⁴ − 0,5x³ − 3x². Für die Fläche teilst du bei 0.',
+ lsg:'f(x) − g(x) = 0,75x³ − 1,5x² − 6x\nStammfunktion: H(x) = [[3 | 16]] x⁴ − 0,5x³ − 3x²\nH(−2) = 3 + 4 − 12 = −5, H(0) = 0, H(4) = 48 − 32 − 48 = −32\n[[∫ −2 bis 4]] (f(x) − g(x)) dx = −32 − (−5) = −27\nVon −2 bis 0: 0 − (−5) = 5, von 0 bis 4: −32 − 0 = −32\nA = 5 + 32 = 37'},
+{id:'m7-fb-zusammen',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Fläche aus zwei Teilen',text:'Die markierte Fläche wird vom Graphen von f(x) = 0,75x², vom Graphen von g(x) = −1,5x + 6 und von der x-Achse begrenzt. Berechne ihren Inhalt.',
+ graph:{x:'x',y:'y',xmin:-1,xmax:5,xstep:1,ymin:-1,ymax:7,ystep:1,kurven:[{name:'f',f:'0.75*x^2',von:-0.5,bis:2.9,fuell:{von:0,bis:2,farbe:'#95a5a6',deck:0.45}},{name:'g',f:'6-1.5*x',von:-0.3,bis:4.4,fuell:{von:2,bis:4,farbe:'#95a5a6',deck:0.45}}]},
+ formel:true,tab:[['Flächeninhalt A =','?5']],gen:0,
+ fe:{0:[['2','Das ist nur das Stück unter der Parabel von 0 bis 2. Dazu kommt das Dreieck unter der Geraden von 2 bis 4.'],['3','Das ist nur das Dreieck unter der Geraden. Dazu kommt das Stück unter der Parabel von 0 bis 2.'],['-4','Das ist das Integral von g − f von 0 bis 4. Die Fläche wird aber unten von der x-Achse begrenzt: Teile bei der Schnittstelle 2.'],['4','Das ist der Betrag des Integrals von g − f von 0 bis 4. Die Fläche wird aber unten von der x-Achse begrenzt: Teile bei der Schnittstelle 2.'],['7','Das ist die Fläche zwischen den beiden Graphen von 0 bis 2, nicht die markierte Fläche.']]},
+ hint:'Teile an der Schnittstelle der beiden Graphen. Links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.',
+ lsg:'Schnittstelle: 0,75x² = −1,5x + 6, also x² + 2x − 8 = 0, x = 2 (x = −4 liegt nicht im Bereich)\nNullstelle von g: −1,5x + 6 = 0, also x = 4\nA₁ = [[∫ 0 bis 2]] 0,75x² dx = 0,25 · 2³ = 2\nA₂ ist ein Dreieck mit Grundlinie 2 und Höhe g(2) = 3: [[2 · 3 | 2]] = 3\nA = 2 + 3 = 5'},
+{id:'m7-fb-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Parameter für eine vorgegebene Fläche',text:'Gegeben sind f(x) = a · x mit a > 0 und g(x) = x². Für welches a schließen die beiden Graphen eine Fläche mit dem Inhalt 36 ein? Berechne zuerst den Flächeninhalt in Abhängigkeit von a.',
+ formel:true,tab:[['A(a) =','?T:a:a^3/6§a³/6'],['a =','?6']],gen:0,
+ fb:['Schnittstellen x = 0 und x = a, oben liegt die Gerade. Integriere a · x − x² von 0 bis a.','Setz A(a) = 36 und löse nach a.'],
+ fe:{0:[['a^3/2','Das ist nur die Fläche unter der Geraden. Davon musst du die Fläche unter der Parabel, [[a³ | 3]], abziehen.'],['a^3/3','Das ist nur die Fläche unter der Parabel. Gesucht ist die Fläche zwischen Gerade und Parabel.'],['-a^3/6','Negativ: Du hast g − f integriert. Zwischen 0 und a liegt die Gerade oben.']],1:[['216','216 ist a³. Zieh noch die dritte Wurzel.'],['36','36 ist der Flächeninhalt, nicht der Parameter.']]},
+ hint:'Schnittstellen: x² = a · x ergibt x = 0 und x = a. Oben liegt die Gerade.',
+ lsg:'Schnittstellen: x² = a · x, also x · (x − a) = 0: x = 0 und x = a\nZwischen 0 und a liegt die Gerade oben.\nA(a) = [[∫ 0 bis a]] (a · x − x²) dx = [[a³ | 2]] − [[a³ | 3]] = [[a³ | 6]]\n[[a³ | 6]] = 36, also a³ = 216 und a = 6'},
+{id:'m7-fb-st-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Fläche zwischen zwei Graphen',text:'Die Graphen der Polynomfunktionen f und g schneiden einander genau an den Stellen a und b mit a < b. Für alle x zwischen a und b gilt f(x) > g(x). Welche zwei Aussagen sind richtig?',
+ opts:['Der Inhalt der Fläche zwischen den beiden Graphen ist [[∫ a bis b]] (f(x) − g(x)) dx.','Verschiebt man beide Graphen um 3 nach oben, ändert sich der Inhalt der Fläche zwischen ihnen nicht.','[[∫ a bis b]] (g(x) − f(x)) dx ist positiv.','Der Flächeninhalt ist nur dann [[∫ a bis b]] f(x) dx − [[∫ a bis b]] g(x) dx, wenn beide Graphen über der x-Achse liegen.','Hat f zwischen a und b eine Nullstelle, muss man für den Flächeninhalt dort teilen.'],
+ fb:['','','Zwischen a und b ist g(x) − f(x) negativ, das Integral also auch.','Die Differenz der Integrale ist immer gleich [[∫ a bis b]] (f(x) − g(x)) dx, egal wo die x-Achse liegt.','Für die Fläche zwischen zwei Graphen zählen nur die Schnittstellen von f und g. Nullstellen von f spielen keine Rolle.'],
+ hint:'Denk an die Animation mit dem Regler: Was passiert mit f − g, wenn man beide Graphen verschiebt?',
+ lsg:'Zwischen den Schnittstellen liegt f oben, also A = [[∫ a bis b]] (f(x) − g(x)) dx ✓\nBeim Verschieben um 3 bleibt f(x) − g(x) gleich, also auch die Fläche ✓\n[[∫ a bis b]] (g(x) − f(x)) dx ist negativ.\n[[∫ a bis b]] f(x) dx − [[∫ a bis b]] g(x) dx = [[∫ a bis b]] (f(x) − g(x)) dx gilt immer.\nNullstellen von f spielen für die Fläche zwischen den Graphen keine Rolle.'},
+{id:'m7-fb-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Integral und Flächeninhalt',text:'Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Für f(x) = x³ gilt [[∫ −2 bis 2]] f(x) dx = {{0|8|4}}. Der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse im Intervall [−2; 2] beträgt {{8|0|4}}.',
+ fb:['Von −2 bis 0 liegt der Graph unter der x-Achse, von 0 bis 2 darüber. Beide Teile sind gleich groß und heben sich im Integral auf.','Teile bei der Nullstelle 0: [[∫ 0 bis 2]] x³ dx = [[2⁴ | 4]] = 4, von −2 bis 0 ist das Integral −4. Zusammen 4 + 4 = 8.'],
+ hint:'Wo liegt der Graph von x³ unter, wo über der x-Achse? Für die Fläche teilst du bei der Nullstelle.',
+ lsg:'[[∫ −2 bis 2]] x³ dx = [[2⁴ | 4]] − [[(−2)⁴ | 4]] = 4 − 4 = 0\nFläche: von −2 bis 0 ist das Integral −4, von 0 bis 2 ist es 4, also A = 4 + 4 = 8\n4 ist nur eine der beiden Teilflächen. 0 ist das Integral, kein Flächeninhalt.'},
+{id:'m7-fb-st-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Integral oder Fläche?',text:'Gegeben ist f(x) = x² − 1. Ordne den beiden Größen jeweils ihren Wert aus A bis D zu.',
+ paare:[['[[∫ −1 bis 2]] f(x) dx','0'],['Inhalt der Fläche zwischen dem Graphen von f und der x-Achse im Intervall [−1; 2]','[[8 | 3]]']],extra:['[[4 | 3]]','−[[4 | 3]]'],
+ hint:'Die Nullstellen von f sind −1 und 1. Für die Fläche teilst du bei 1.',
+ lsg:'F(x) = [[x³ | 3]] − x, F(−1) = [[2 | 3]], F(1) = −[[2 | 3]], F(2) = [[2 | 3]]\n[[∫ −1 bis 2]] f(x) dx = F(2) − F(−1) = 0\nVon −1 bis 1: F(1) − F(−1) = −[[4 | 3]], von 1 bis 2: F(2) − F(1) = [[4 | 3]]\nA = [[4 | 3]] + [[4 | 3]] = [[8 | 3]]\n[[4 | 3]] ist nur eine Teilfläche, −[[4 | 3]] das Integral von −1 bis 1.'},
+{id:'m7-fb-st-teich',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.3, AN 3.3',ti:'Gartenteich (Kontext)',
+ text:'Ein Gartenteich wird im Plan von zwei Parabelbögen begrenzt. In einem Koordinatensystem (x und y in m) verläuft der eine Rand entlang des Graphen von f(x) = 4,5x − 0,5x², der andere entlang des Graphen von g(x) = 0,5x² − 1,5x.',
+ graph:{x:'x in m',y:'y in m',xmin:-1,xmax:7,xstep:1,ymin:-2,ymax:11,ystep:1,kurven:[{name:'f',f:'4.5*x-0.5*x^2',von:-0.3,bis:6.6,fuell:{von:0,bis:6,zu:'0.5*x^2-1.5*x',farbe:'#5dade2',deck:0.45}},{name:'g',f:'0.5*x^2-1.5*x',von:-0.4,bis:6.6}]},teile:[
+ {text:'Berechne den Flächeninhalt der Wasseroberfläche (in m²).',f:'36',u:'',tol:0.001,pkt:1,lsg:'Schnittstellen: 4,5x − 0,5x² = 0,5x² − 1,5x, also x² − 6x = x · (x − 6) = 0: x = 0 und x = 6\nf(1) = 4 > g(1) = −1, also liegt f oben\nf(x) − g(x) = 6x − x², Stammfunktion 3x² − [[x³ | 3]]\nA = [[∫ 0 bis 6]] (6x − x²) dx = 108 − 72 = 36 m²',err:[['-36','Negativ: Zwischen 0 und 6 liegt f oben. Rechne f(x) − g(x).'],['45','Das ist die Fläche zwischen f und der x-Achse. Gesucht ist die Fläche zwischen den beiden Graphen.'],['-18','Klammer vergessen: f(x) − g(x) = 4,5x − 0,5x² − (0,5x² − 1,5x) = 6x − x².']]},
+ {text:'Der Teich ist überall 0,8 m tief. Berechne, wie viele Liter Wasser er fasst.',f:'28800',u:'',tol:0.001,dez:0,pkt:1,lsg:'V = Grundfläche · Tiefe = 36 m² · 0,8 m = 28,8 m³\n1 m³ = 1000 Liter, also 28 800 Liter',err:[['28.8','Das sind m³. 1 m³ = 1000 Liter.'],['45*0.8*1000','Hier wurde mit der Fläche zwischen f und der x-Achse gerechnet. Die Wasseroberfläche hat 36 m².']]},
+ {text:'Berechne die größte Breite des Teichs in y-Richtung (in m).',f:'9',u:'',tol:0.002,pkt:1,lsg:'Breite in y-Richtung an der Stelle x: d(x) = f(x) − g(x) = 6x − x²\nd′(x) = 6 − 2x = 0, also x = 3\nd(3) = 18 − 9 = 9 m',err:[['3','x = 3 ist die Stelle, an der der Teich am breitesten ist. Gefragt ist die Breite d(3).'],['10.125','Das ist der höchste Punkt des Graphen von f. Die Breite ist der Abstand f(x) − g(x).']]},
+ {typ:'mc',text:'Es gilt [[∫ 0 bis 3]] (f(x) − g(x)) dx = 18. Was bedeutet das im Sachzusammenhang?',opts:['Der Teil der Wasseroberfläche zwischen x = 0 und x = 3 hat einen Flächeninhalt von 18 m².','Der Teich ist an der Stelle x = 3 genau 18 m breit.','Die ganze Wasseroberfläche hat einen Flächeninhalt von 18 m².','Zwischen x = 0 und x = 3 fasst der Teich 18 m³ Wasser.'],fb:['','Die Breite an der Stelle 3 ist d(3) = f(3) − g(3) = 9 m, kein Integral.','Die ganze Wasseroberfläche reicht von x = 0 bis x = 6 und hat 36 m².','Für das Volumen musst du noch mit der Tiefe 0,8 m multiplizieren: 18 · 0,8 = 14,4 m³.'],pkt:1,lsg:'Zwischen x = 0 und x = 3 liegt f oben, also ist das Integral der Flächeninhalt dieses Teils der Wasseroberfläche in m².'}],
+ hint:'Fläche zwischen zwei Graphen: Schnittstellen, oberer Graph, Integral der Differenz. Für die Breite: Abstand d(x) = f(x) − g(x) maximieren.'},
 /* ===== M8 Matura-Wiederholung (Dez 2026): Aufgaben zu den kompakten Lernpfaden, Grundkompetenzkatalog AHS (Stand Nov. 2024).
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
@@ -6167,6 +6251,296 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-bi-st-luecke",
      "m7-bi-st-zuord",
      "m7-bi-st-bauplatz"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-flaechenberechnung",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.",
+  "titel": "Flächenberechnung",
+  "beschr": "Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Im Lernpfad [[Lernpfad: Bestimmtes Integral]] lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.\n\n[[Grafik 1]]\n\nDu tippst in GeoGebra Integral(x^2 - 2x, 0, 3) ein und bekommst 0. **Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**\n\n[[Klick]]\n\nNein, im Bild siehst du zwei Flächen. Das Integral zählt die rote Fläche unter der x-Achse negativ und die grüne Fläche darüber positiv. Beide sind gleich groß, also heben sie sich auf.\n\nIn diesem Lernpfad berechnest du Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen und Flächen, die aus mehreren Teilen bestehen.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -1,
+      "xmax": 4,
+      "xstep": 1,
+      "ymin": -2,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = x² − 2x",
+        "f": "x^2-2*x",
+        "von": -0.7,
+        "bis": 3.2,
+        "fuell": [
+         {
+          "von": 0,
+          "bis": 2,
+          "farbe": "#e74c3c",
+          "deck": 0.3
+         },
+         {
+          "von": 2,
+          "bis": 3,
+          "farbe": "#2ecc71",
+          "deck": 0.35
+         }
+        ]
+       }
+      ],
+      "unter": "Rot: Diese Fläche zählt im Integral negativ. Grün: Diese Fläche zählt positiv. Beide sind gleich groß."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fläche über Nullstellen hinweg",
+    "text": "Für den Flächeninhalt teilst du an den Nullstellen und berechnest jede Teilfläche einzeln.\n\n[[Grafik 1]]\n\n**1. Nullstellen:** x² − 2x = x · (x − 2) = 0, also x = 0 und x = 2. Von 0 bis 2 liegt der Graph unter der x-Achse, von 2 bis 3 darüber.\n\n[[Klick]]\n\n**2. Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:\n\n~ I₁ = [[∫ 0 bis 2]] (x² − 2x) dx\n~ = F(2) − F(0) = [[8 | 3]] − 4 − 0 = −[[4 | 3]]\n~ I₂ = [[∫ 2 bis 3]] (x² − 2x) dx\n~ = F(3) − F(2) = 0 − (−[[4 | 3]]) = [[4 | 3]]\n\n[[Klick]]\n\n**3. Flächeninhalt:** Das negative Teilintegral zählt ohne Minus.\n\n~ A = [[4 | 3]] + [[4 | 3]] = [[8 | 3]] ≈ 2,67\n\n> **Fläche über Nullstellen hinweg**\n> 1. Nullstellen im Intervall berechnen und eine Skizze machen\n> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen\n> 3. die Beträge der Teilintegrale addieren (negative ohne Minus)\n\n**Mit Technologie:** GeoGebra-CAS Löse(x^2 - 2x = 0, x) für die Nullstellen, dann Integral(x^2 - 2x, 0, 2) und Integral(x^2 - 2x, 2, 3). Zum Kontrollieren liefert Integral(abs(x^2 - 2x), 0, 3) gleich den Flächeninhalt [[8 | 3]], am TI-Nspire ∫(abs(x^2-2x),x,0,3).",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "f(x)",
+      "xmin": -1,
+      "xmax": 4,
+      "xstep": 1,
+      "ymin": -2,
+      "ymax": 4,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = x² − 2x",
+        "f": "x^2-2*x",
+        "von": -0.7,
+        "bis": 3.2,
+        "fuell": [
+         {
+          "von": 0,
+          "bis": 2,
+          "farbe": "#e74c3c",
+          "deck": 0.3
+         },
+         {
+          "von": 2,
+          "bis": 3,
+          "farbe": "#2ecc71",
+          "deck": 0.35
+         }
+        ]
+       }
+      ],
+      "unter": "Rot: Diese Fläche zählt im Integral negativ. Grün: Diese Fläche zählt positiv. Beide sind gleich groß."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-fb-teil",
+     "m7-fb-ausdruck",
+     "m7-fb-null"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Fläche zwischen zwei Graphen",
+    "text": "Eine Firma lässt ihr Logo aus Blech schneiden. Es ist eine Linse zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm). **Wie viel Blech braucht ein Logo?**\n\n[[Animation zwischenflaeche]]\n\nDas Logo liegt teils über, teils unter der x-Achse. Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen. **Wie berechnest du dann die grüne Fläche?**\n\n[[Klick]]\n\nFläche unter f minus Fläche unter g (grau), also\n\n~ A = [[∫ −2 bis 2]] f(x) dx − [[∫ −2 bis 2]] g(x) dx\n~ = [[∫ −2 bis 2]] (f(x) − g(x)) dx\n\nBeim Verschieben bleibt f(x) − g(x) = 6 − 1,5x² gleich, also bleibt auch die grüne Fläche gleich groß. Darum gilt die Formel überall, auch unter der x-Achse.\n\n> **Fläche zwischen zwei Graphen**\n> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx\n> a und b sind die Schnittstellen der beiden Graphen, f ist zwischen a und b der obere Graph.\n> Wo die Graphen die x-Achse schneiden, spielt keine Rolle."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Logo berechnen",
+    "text": "[[Grafik 1]]\n\n**1. Schnittstellen:** Setz f(x) = g(x).\n\n~ 4 − x² = 0,5x² − 2 | + x² + 2\n~ 6 = 1,5x² | : 1,5\n~ 4 = x²\n~ x₁ = −2, x₂ = 2\n\n[[Klick]]\n\n**2. Oberer Graph:** f(0) = 4 und g(0) = −2, also liegt f oben.\n\n**3. Integral der Differenz:** f(x) − g(x) = 4 − x² − (0,5x² − 2) = 6 − 1,5x², eine Stammfunktion ist 6x − 0,5x³.\n\n~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx\n~ = (12 − 4) − (−12 + 4)\n~ = 8 − (−8) = 16\n\n[[Klick]]\n\nEin Logo braucht 16 cm² Blech.\n\n**Typischer Fehler:** Klammer vergessen. 4 − x² − 0,5x² − 2 ist falsch, denn das Minus vor g(x) dreht beide Vorzeichen um: −(0,5x² − 2) = −0,5x² + 2.\n\n**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).",
+    "graphs": [
+     {
+      "x": "x in cm",
+      "y": "y in cm",
+      "xmin": -3,
+      "xmax": 3,
+      "xstep": 1,
+      "ymin": -3,
+      "ymax": 5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = 4 − x²",
+        "f": "4-x^2",
+        "von": -2.8,
+        "bis": 2.8,
+        "fuell": {
+         "von": -2,
+         "bis": 2,
+         "zu": "0.5*x^2-2",
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       },
+       {
+        "name": "g(x) = 0,5x² − 2",
+        "f": "0.5*x^2-2",
+        "von": -3,
+        "bis": 3
+       }
+      ],
+      "marken": [
+       {
+        "x": -2,
+        "y": 0,
+        "t": "−2",
+        "pos": "ul"
+       },
+       {
+        "x": 2,
+        "y": 0,
+        "t": "2",
+        "pos": "ur"
+       }
+      ],
+      "unter": "Das Logo: die Linse zwischen dem Graphen von f (oben) und dem Graphen von g (unten). Die Graphen schneiden einander bei −2 und 2."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-fb-gerade",
+     "m7-fb-zwei",
+     "m7-fb-oben"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mehr als zwei Schnittstellen",
+    "text": "Die Graphen von f(x) = x³ und g(x) = x schneiden einander dreimal. **Welchen Wert hat [[∫ −1 bis 1]] (x³ − x) dx?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nSchnittstellen: x³ − x = x · (x² − 1) = 0, also x = −1, x = 0 und x = 1. Mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:\n\n| von … bis | Teilintegral von f − g | oben liegt |\n| −1 bis 0 | H(0) − H(−1) = 0 − (−[[1 | 4]]) = [[1 | 4]] | f |\n| 0 bis 1 | H(1) − H(0) = −[[1 | 4]] − 0 = −[[1 | 4]] | g |\n\n[[Klick]]\n\nDas ganze Integral ist [[1 | 4]] − [[1 | 4]] = 0, die Teile heben sich wieder auf. Der Flächeninhalt ist [[1 | 4]] + [[1 | 4]] = [[1 | 2]].\n\n> **Mehr als zwei Schnittstellen**\n> An einer Schnittstelle kann der obere Graph wechseln. Teile darum an allen Schnittstellen,\n> berechne jedes Teilintegral von f − g und addiere die Beträge.\n> Dann ist es egal, ob du f − g oder g − f integrierst.",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -1.5,
+      "xmax": 1.5,
+      "xstep": 0.5,
+      "ymin": -1.5,
+      "ymax": 1.5,
+      "ystep": 0.5,
+      "kurven": [
+       {
+        "name": "f(x) = x³",
+        "f": "x^3",
+        "von": -1.14,
+        "bis": 1.14,
+        "fuell": [
+         {
+          "von": -1,
+          "bis": 0,
+          "zu": "x",
+          "farbe": "#2ecc71",
+          "deck": 0.35
+         },
+         {
+          "von": 0,
+          "bis": 1,
+          "zu": "x",
+          "farbe": "#e74c3c",
+          "deck": 0.3
+         }
+        ]
+       },
+       {
+        "name": "g(x) = x",
+        "f": "x",
+        "von": -1.5,
+        "bis": 1.5
+       }
+      ],
+      "unter": "Grün: f liegt oben, das Integral von f − g ist positiv. Rot: g liegt oben, das Integral von f − g ist negativ."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zusammengesetzte Flächen",
+    "text": "Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt. **Warum ist [[∫ 0 bis 2]] (−x + 2 − x²) dx nicht ihr Flächeninhalt?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nDie Formel für die Fläche zwischen zwei Graphen gilt nur von Schnittstelle zu Schnittstelle der beiden Graphen. Diese Fläche wird aber unten von der x-Achse begrenzt, oben links von der Parabel und oben rechts von der Geraden. Das Integral aus der Frage ergibt sogar −[[2 | 3]].\n\n[[Klick]]\n\nTeile dort, wo die obere Begrenzung wechselt: beim Schnittpunkt der Graphen. Aus x² = −x + 2 folgt x² + x − 2 = 0, also x = 1 (x = −2 liegt nicht im Bild).\n\n~ A₁ = [[∫ 0 bis 1]] x² dx = [[1 | 3]]\n~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx = [[1 | 2]]\n~ A = [[1 | 3]] + [[1 | 2]] = [[5 | 6]] ≈ 0,83\n\nA₂ ist ein Dreieck mit Grundlinie 1 und Höhe 1. Das geht auch ohne Integral: [[1 · 1 | 2]] = [[1 | 2]].\n\n> **Zusammengesetzte Flächen**\n> 1. Skizze machen, Schnittpunkte und Nullstellen berechnen\n> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt\n> 3. Teilflächen einzeln berechnen und addieren (Dreiecke und Rechtecke auch ohne Integral)",
+    "graphs": [
+     {
+      "x": "x",
+      "y": "y",
+      "xmin": -0.5,
+      "xmax": 2.5,
+      "xstep": 0.5,
+      "ymin": -0.5,
+      "ymax": 2.5,
+      "ystep": 0.5,
+      "kurven": [
+       {
+        "name": "y = x²",
+        "f": "x^2",
+        "von": -0.4,
+        "bis": 1.55,
+        "fuell": {
+         "von": 0,
+         "bis": 1,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       },
+       {
+        "name": "y = −x + 2",
+        "f": "2-x",
+        "von": -0.3,
+        "bis": 2.4,
+        "fuell": {
+         "von": 1,
+         "bis": 2,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 1,
+        "y": 1,
+        "t": "(1 | 1)",
+        "pos": "l"
+       }
+      ],
+      "unter": "Die grüne Fläche: links begrenzt die Parabel, rechts die Gerade, unten die x-Achse."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-fb-drei",
+     "m7-fb-zusammen",
+     "m7-fb-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |\n| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |\n| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |\n| mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |\n| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |\n| Parameter gesucht | Fläche mit dem Parameter berechnen, gleich dem Wert setzen, lösen |\n\n**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).\n\n**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-fb-st-2aus5",
+     "m7-fb-st-luecke",
+     "m7-fb-st-zuord",
+     "m7-fb-st-teich"
     ]
    }
   ]
@@ -11363,6 +11737,34 @@ ANIM.stammprobe={unter:'Probierfeld: Tippe einen Term für F(x) ein. Lumo leitet
     if(k==='ok'&&!ok[z]){ok[z]=1;const b=B.find(b=>b.textContent===Z.t);if(b)b.textContent=Z.t+' ✓'}}
   mal()}};
 
+/* ---------- patch108: M7 Flächenberechnung (Johannes 25.12., 21:00) ----------
+   zwischenflaeche: f(x) = 4 − x² + c und g(x) = 0,5x² − 2 + c, Regler c verschiebt beide Graphen.
+   Die Fläche zwischen den Graphen bleibt 16, weil f − g = 6 − 1,5x² gleich bleibt. */
+const abZwischen=(F,G,X,Y,a,b,id,col,op)=>{const N=120;let p='';for(let j=0;j<=N;j++){const x=a+(b-a)*j/N;p+=(j?' L':'M')+f1(X(x))+' '+f1(Math.max(-2000,Math.min(4000,Y(F(x)))))}
+  for(let j=N;j>=0;j--){const x=a+(b-a)*j/N;p+=' L'+f1(X(x))+' '+f1(Math.max(-2000,Math.min(4000,Y(G(x)))))}
+  return`<path d="${p} Z" fill="${col}" fill-opacity="${op??0.3}" stroke="none" clip-path="url(#${id})"/>`};
+const zfK=v=>Math.abs(v)<1e-9?'':(v<0?' − ':' + ')+abZ(Math.abs(v),1);
+ANIM.zwischenflaeche={unter:'Grün: die Fläche zwischen f (oben) und g (unten), grau: die Fläche unter g, wenn g über der x-Achse liegt. Der Regler verschiebt beide Graphen gemeinsam nach oben oder unten.',init(box){
+  box.classList.add('par');const id='zf'+(++AB_N);let c=0;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Beide Graphen verschieben',-2,4,0.5,c,v=>'Verschiebung: '+(v>0?'+':'')+abZ(v,1),v=>{c=v;mal()});
+  function mal(){const W=560,L=50,R=24,T=30,B=318,H=360,f=x=>4-x*x+c,g=x=>0.5*x*x-2+c,If=32/3+4*c,Ig=-16/3+4*c,beide=c>=2-1e-9;
+    const o=abFeld({W,L,R,T,B,xa:-3,xb:3,ya:-4,yb:9,xs:1,ys:2,id,ey:'y',ex:'x'});let s=o.s;const X=o.X,Y=o.Y;
+    if(beide)s+=abFlaeche(g,X,Y,-2,2,id,'#95a5a6',0.35);
+    s+=abZwischen(f,g,X,Y,-2,2,id,'#2ecc71',0.42);
+    s+=abKurve(f,X,Y,-3,3,id,'#1f4e9e',3)+abKurve(g,X,Y,-3,3,id,'#c0392b',3);
+    s+=abT(X(0.3),Y(f(0))-10,'f',{a:'start',c:'#1f4e9e',s:17})+abT(X(2.62)+8,Y(g(2.62))+6,'g',{a:'start',c:'#c0392b',s:17});
+    s+=abPkt(X(-2),Y(f(-2)),'#d35400',5.5)+abPkt(X(2),Y(f(2)),'#d35400',5.5);
+    s+=abT(X(0),Math.max(T+16,Math.min(B-8,(Y(f(0))+Y(g(0)))/2+6)),'A = 16',{c:'#1e6b3a',s:16});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graphen von f(x) = '+abZ(4+c,1)+' − x² und g(x) = 0,5x²'+zfK(c-2)+', grüne Fläche zwischen den Schnittstellen −2 und 2 mit dem Inhalt 16.')}">${s}</svg>`;
+    pf.textContent='f(x) = '+abZ(4+c,1)+' − x² und g(x) = 0,5x²'+zfK(c-2);
+    ps.textContent='Fläche zwischen den Graphen: 16';
+    pd.className='par-d '+(beide?'ok':'eins');
+    pd.textContent=beide?'Zwischen −2 und 2 liegen beide Graphen über der x-Achse. Fläche unter f ≈ '+abZ(If)+', Fläche unter g (grau) ≈ '+abZ(Ig)+'. Differenz: 16.':'Zwischen −2 und 2 liegt g teilweise unter der x-Achse. Schieb die Graphen nach oben, bis dort beide über der x-Achse liegen.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -11876,7 +12278,7 @@ function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild �
   return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${b.h||340}" width="560" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
-const relAt=t=>{let d=0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
+const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>l.trim().replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
@@ -11885,7 +12287,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
   let K=0;
   const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>x.replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*\d[^()|\n]*\|[^()|\n]*\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
-    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,q-1)),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
+    const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
     const brH=br?`<span class="rb" style="grid-row:1 / span ${rows.length}"${kl?` data-k="${kl}"`:''}><svg viewBox="0 0 10 100" preserveAspectRatio="none" aria-hidden="true"><path d="M1,1 Q6,1 6,12 L6,40 Q6,50 10,50 Q6,50 6,60 L6,88 Q6,99 1,99" fill="none" stroke="currentColor" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="rbt">${richInline(br)}</span></span>`:'';
     return`<div class="rech${br?' rechb':''}${MK?' mformel':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
@@ -11952,7 +12354,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

@@ -692,3 +692,188 @@ PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 1,
               'titel': 'Bestimmtes Integral',
               'beschr': 'Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 4  Flächenberechnung (AN 4.3): Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen,
+#    mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht (Johannes 25.12., 21:00).
+#    Keine Streifen/Ober- und Untersummen (erst im Lernpfad „Numerisches Integrieren“).
+# ---------------------------------------------------------------------------
+_s = []
+GRAU = '#95a5a6'
+g_hook = {'x': 'x', 'y': 'f(x)', 'xmin': -1, 'xmax': 4, 'xstep': 1, 'ymin': -2, 'ymax': 4, 'ystep': 1,
+          'kurven': [{'name': 'f(x) = x² − 2x', 'f': 'x^2-2*x', 'von': -0.7, 'bis': 3.2,
+                      'fuell': [{'von': 0, 'bis': 2, 'farbe': ROT, 'deck': 0.3}, {'von': 2, 'bis': 3, 'farbe': GRUEN, 'deck': 0.35}]}],
+          'unter': 'Rot: Diese Fläche zählt im Integral negativ. Grün: Diese Fläche zählt positiv. Beide sind gleich groß.'}
+g_logo = {'x': 'x in cm', 'y': 'y in cm', 'xmin': -3, 'xmax': 3, 'xstep': 1, 'ymin': -3, 'ymax': 5, 'ystep': 1,
+          'kurven': [{'name': 'f(x) = 4 − x²', 'f': '4-x^2', 'von': -2.8, 'bis': 2.8,
+                      'fuell': {'von': -2, 'bis': 2, 'zu': '0.5*x^2-2', 'farbe': GRUEN, 'deck': 0.35}},
+                     {'name': 'g(x) = 0,5x² − 2', 'f': '0.5*x^2-2', 'von': -3, 'bis': 3}],
+          'marken': [{'x': -2, 'y': 0, 't': '−2', 'pos': 'ul'}, {'x': 2, 'y': 0, 't': '2', 'pos': 'ur'}],
+          'unter': 'Das Logo: die Linse zwischen dem Graphen von f (oben) und dem Graphen von g (unten). Die Graphen schneiden einander bei −2 und 2.'}
+g_drei = {'x': 'x', 'y': 'y', 'xmin': -1.5, 'xmax': 1.5, 'xstep': 0.5, 'ymin': -1.5, 'ymax': 1.5, 'ystep': 0.5,
+          'kurven': [{'name': 'f(x) = x³', 'f': 'x^3', 'von': -1.14, 'bis': 1.14,
+                      'fuell': [{'von': -1, 'bis': 0, 'zu': 'x', 'farbe': GRUEN, 'deck': 0.35}, {'von': 0, 'bis': 1, 'zu': 'x', 'farbe': ROT, 'deck': 0.3}]},
+                     {'name': 'g(x) = x', 'f': 'x', 'von': -1.5, 'bis': 1.5}],
+          'unter': 'Grün: f liegt oben, das Integral von f − g ist positiv. Rot: g liegt oben, das Integral von f − g ist negativ.'}
+g_zus = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 2.5, 'xstep': 0.5, 'ymin': -0.5, 'ymax': 2.5, 'ystep': 0.5,
+         'kurven': [{'name': 'y = x²', 'f': 'x^2', 'von': -0.4, 'bis': 1.55, 'fuell': {'von': 0, 'bis': 1, 'farbe': GRUEN, 'deck': 0.35}},
+                    {'name': 'y = −x + 2', 'f': '2-x', 'von': -0.3, 'bis': 2.4, 'fuell': {'von': 1, 'bis': 2, 'farbe': GRUEN, 'deck': 0.35}}],
+         'marken': [{'x': 1, 'y': 1, 't': '(1 | 1)', 'pos': 'l'}],
+         'unter': 'Die grüne Fläche: links begrenzt die Parabel, rechts die Gerade, unten die x-Achse.'}
+
+T('Worum geht es?', """Im Lernpfad [[Lernpfad: Bestimmtes Integral]] lag die Fläche immer ganz über oder ganz unter der x-Achse. Jetzt schneidet der Graph die x-Achse.
+
+[[Grafik 1]]
+
+Du tippst in GeoGebra Integral(x^2 - 2x, 0, 3) ein und bekommst 0. **Ist die Fläche zwischen dem Graphen und der x-Achse von 0 bis 3 wirklich 0?**
+
+[[Klick]]
+
+Nein, im Bild siehst du zwei Flächen. Das Integral zählt die rote Fläche unter der x-Achse negativ und die grüne Fläche darüber positiv. Beide sind gleich groß, also heben sie sich auf.
+
+In diesem Lernpfad berechnest du Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen und Flächen, die aus mehreren Teilen bestehen.""", [g_hook])
+
+T('Fläche über Nullstellen hinweg', """Für den Flächeninhalt teilst du an den Nullstellen und berechnest jede Teilfläche einzeln.
+
+[[Grafik 1]]
+
+**1. Nullstellen:** x² − 2x = x · (x − 2) = 0, also x = 0 und x = 2. Von 0 bis 2 liegt der Graph unter der x-Achse, von 2 bis 3 darüber.
+
+[[Klick]]
+
+**2. Teilintegrale** mit der Stammfunktion F(x) = [[x³ | 3]] − x²:
+
+~ I₁ = [[∫ 0 bis 2]] (x² − 2x) dx
+~ = F(2) − F(0) = [[8 | 3]] − 4 − 0 = −[[4 | 3]]
+~ I₂ = [[∫ 2 bis 3]] (x² − 2x) dx
+~ = F(3) − F(2) = 0 − (−[[4 | 3]]) = [[4 | 3]]
+
+[[Klick]]
+
+**3. Flächeninhalt:** Das negative Teilintegral zählt ohne Minus.
+
+~ A = [[4 | 3]] + [[4 | 3]] = [[8 | 3]] ≈ 2,67
+
+> **Fläche über Nullstellen hinweg**
+> 1. Nullstellen im Intervall berechnen und eine Skizze machen
+> 2. an den Nullstellen teilen und jedes Teilintegral einzeln berechnen
+> 3. die Beträge der Teilintegrale addieren (negative ohne Minus)
+
+**Mit Technologie:** GeoGebra-CAS Löse(x^2 - 2x = 0, x) für die Nullstellen, dann Integral(x^2 - 2x, 0, 2) und Integral(x^2 - 2x, 2, 3). Zum Kontrollieren liefert Integral(abs(x^2 - 2x), 0, 3) gleich den Flächeninhalt [[8 | 3]], am TI-Nspire ∫(abs(x^2-2x),x,0,3).""", [g_hook])
+
+A('Übung 1', ['m7-fb-teil', 'm7-fb-ausdruck', 'm7-fb-null'])
+
+T('Fläche zwischen zwei Graphen', """Eine Firma lässt ihr Logo aus Blech schneiden. Es ist eine Linse zwischen den Graphen von f(x) = 4 − x² und g(x) = 0,5x² − 2 (in cm). **Wie viel Blech braucht ein Logo?**
+
+[[Animation zwischenflaeche]]
+
+Das Logo liegt teils über, teils unter der x-Achse. Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen. **Wie berechnest du dann die grüne Fläche?**
+
+[[Klick]]
+
+Fläche unter f minus Fläche unter g (grau), also
+
+~ A = [[∫ −2 bis 2]] f(x) dx − [[∫ −2 bis 2]] g(x) dx
+~ = [[∫ −2 bis 2]] (f(x) − g(x)) dx
+
+Beim Verschieben bleibt f(x) − g(x) = 6 − 1,5x² gleich, also bleibt auch die grüne Fläche gleich groß. Darum gilt die Formel überall, auch unter der x-Achse.
+
+> **Fläche zwischen zwei Graphen**
+> ~ A = [[∫ a bis b]] (f(x) − g(x)) dx
+> a und b sind die Schnittstellen der beiden Graphen, f ist zwischen a und b der obere Graph.
+> Wo die Graphen die x-Achse schneiden, spielt keine Rolle.""")
+
+T('Das Logo berechnen', """[[Grafik 1]]
+
+**1. Schnittstellen:** Setz f(x) = g(x).
+
+~ 4 − x² = 0,5x² − 2 | + x² + 2
+~ 6 = 1,5x² | : 1,5
+~ 4 = x²
+~ x₁ = −2, x₂ = 2
+
+[[Klick]]
+
+**2. Oberer Graph:** f(0) = 4 und g(0) = −2, also liegt f oben.
+
+**3. Integral der Differenz:** f(x) − g(x) = 4 − x² − (0,5x² − 2) = 6 − 1,5x², eine Stammfunktion ist 6x − 0,5x³.
+
+~ A = [[∫ −2 bis 2]] (6 − 1,5x²) dx
+~ = (12 − 4) − (−12 + 4)
+~ = 8 − (−8) = 16
+
+[[Klick]]
+
+Ein Logo braucht 16 cm² Blech.
+
+**Typischer Fehler:** Klammer vergessen. 4 − x² − 0,5x² − 2 ist falsch, denn das Minus vor g(x) dreht beide Vorzeichen um: −(0,5x² − 2) = −0,5x² + 2.
+
+**Mit Technologie:** GeoGebra-CAS f(x) := 4 - x^2 und g(x) := 0.5x^2 - 2, dann Löse(f(x) = g(x), x) und Integral(f(x) - g(x), -2, 2). TI-Nspire: solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,-2,2).""", [g_logo])
+
+A('Übung 2', ['m7-fb-gerade', 'm7-fb-zwei', 'm7-fb-oben'])
+
+T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x schneiden einander dreimal. **Welchen Wert hat [[∫ −1 bis 1]] (x³ − x) dx?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Schnittstellen: x³ − x = x · (x² − 1) = 0, also x = −1, x = 0 und x = 1. Mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:
+
+| von … bis | Teilintegral von f − g | oben liegt |
+| −1 bis 0 | H(0) − H(−1) = 0 − (−[[1 | 4]]) = [[1 | 4]] | f |
+| 0 bis 1 | H(1) − H(0) = −[[1 | 4]] − 0 = −[[1 | 4]] | g |
+
+[[Klick]]
+
+Das ganze Integral ist [[1 | 4]] − [[1 | 4]] = 0, die Teile heben sich wieder auf. Der Flächeninhalt ist [[1 | 4]] + [[1 | 4]] = [[1 | 2]].
+
+> **Mehr als zwei Schnittstellen**
+> An einer Schnittstelle kann der obere Graph wechseln. Teile darum an allen Schnittstellen,
+> berechne jedes Teilintegral von f − g und addiere die Beträge.
+> Dann ist es egal, ob du f − g oder g − f integrierst.""", [g_drei])
+
+T('Zusammengesetzte Flächen', """Die grüne Fläche wird von der Parabel y = x², der Geraden y = −x + 2 und der x-Achse begrenzt. **Warum ist [[∫ 0 bis 2]] (−x + 2 − x²) dx nicht ihr Flächeninhalt?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Die Formel für die Fläche zwischen zwei Graphen gilt nur von Schnittstelle zu Schnittstelle der beiden Graphen. Diese Fläche wird aber unten von der x-Achse begrenzt, oben links von der Parabel und oben rechts von der Geraden. Das Integral aus der Frage ergibt sogar −[[2 | 3]].
+
+[[Klick]]
+
+Teile dort, wo die obere Begrenzung wechselt: beim Schnittpunkt der Graphen. Aus x² = −x + 2 folgt x² + x − 2\u00a0=\u00a00, also x = 1 (x = −2 liegt nicht im Bild).
+
+~ A₁ = [[∫ 0 bis 1]] x² dx = [[1 | 3]]
+~ A₂ = [[∫ 1 bis 2]] (−x + 2) dx = [[1 | 2]]
+~ A = [[1 | 3]] + [[1 | 2]] = [[5 | 6]] ≈ 0,83
+
+A₂ ist ein Dreieck mit Grundlinie 1 und Höhe 1. Das geht auch ohne Integral: [[1 · 1 | 2]] = [[1 | 2]].
+
+> **Zusammengesetzte Flächen**
+> 1. Skizze machen, Schnittpunkte und Nullstellen berechnen
+> 2. dort teilen, wo die obere oder die untere Begrenzung wechselt
+> 3. Teilflächen einzeln berechnen und addieren (Dreiecke und Rechtecke auch ohne Integral)""", [g_zus])
+
+A('Übung 3', ['m7-fb-drei', 'm7-fb-zusammen', 'm7-fb-param'])
+
+T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
+| Fläche über Nullstellen hinweg | an den Nullstellen teilen, Beträge der Teilintegrale addieren |
+| Fläche zwischen zwei Graphen | A = [[∫ a bis b]] (f(x) − g(x)) dx, a und b Schnittstellen, f oben |
+| Nullstellen von f und g | spielen für die Fläche zwischen den Graphen keine Rolle |
+| mehr als zwei Schnittstellen | an allen Schnittstellen teilen, Beträge addieren |
+| zusammengesetzte Fläche | teilen, wo die Begrenzung wechselt, Teilflächen addieren |
+| Parameter gesucht | Fläche mit dem Parameter berechnen, gleich dem Wert setzen, lösen |
+
+**Technologie:** GeoGebra-CAS Löse(f(x) = g(x), x) und Integral(f(x) - g(x), a, b), TI-Nspire solve(f(x)=g(x),x) und ∫(f(x)-g(x),x,a,b). Kontrolle: Integral(abs(f(x) - g(x)), a, b).
+
+**Typische Fehler:** über eine Nullstelle oder Schnittstelle hinweg integriert (die Teile heben sich auf), Klammer bei f(x) − g(x) vergessen, den unteren Graphen zuerst geschrieben (negatives Ergebnis), bei zusammengesetzten Flächen die Formel für zwei Graphen verwendet.""")
+
+A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-st-luecke', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
+
+PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 1,
+              'neu': 'Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+              'titel': 'Flächenberechnung',
+              'beschr': 'Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
+              'schritte': _s})
