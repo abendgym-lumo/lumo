@@ -4260,7 +4260,7 @@ const BANK=[
 {id:'m8-ag-hue-faelle-zuord',typ:'zuord',m:8,th:'Algebra und Geometrie (AG)',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Gleichung und Lösungsmenge',text:'Ordne den beiden Gleichungen (Grundmenge ℝ) jeweils ihre Lösungen aus A bis D zu.',paare:[['(x + 3)² = x² + 6x + 9','alle reellen Zahlen'],['x · (x + 2) = x² + 2x + 4','keine Lösung']],extra:['nur x = 0','genau zwei Lösungen'],hint:'Multipliziere zuerst aus und bring alles auf eine Seite. Achtung: (x + 3)² ist nicht x² + 9.',lsg:'(x + 3)² = x² + 6x + 9:\nLinks ausmultiplizieren ergibt x² + 6x + 9 = x² + 6x + 9. Das ist immer wahr: alle reellen Zahlen.\nAchtung: Wer (x + 3)² = x² + 9 rechnet, kommt fälschlich auf x = 0.\nx · (x + 2) = x² + 2x + 4:\nx² + 2x = x² + 2x + 4 ergibt 0 = 4. Das ist falsch: keine Lösung, obwohl x² vorkommt.'},
 {id:'m8-ag-hue-gl-kontext',m:8,th:'Algebra und Geometrie (AG)',stufe:'training',gk:'AG 2.2',ti:'Fahrradverleih',text:'Ein Fahrradverleih verlangt {g} € Grundgebühr und {p} € pro Stunde. Jemand zahlt {=g+p*h} €. Wie viele Stunden war das Rad ausgeliehen?',vars:{g:{w:[5,8,10]},p:{w:[3,4,6]},h:{w:[2,3,5]}},f:'(h)*3600',u:'h',std:'h',hint:'Grundgebühr + Preis pro Stunde · x = Gesamtpreis',lsg:'{g} + {p} · x = {=g+p*h} → {p} · x = {=p*h} → x = {=ERG} Stunden',err:[['((g+p*h)/p)*3600','Zieh zuerst die Grundgebühr ab, dann dividiere durch {p}.']]},
 /* --- L3 Funktionen und lineare Funktionen (FA 1, FA 2) --- */
-{id:'m8-fa-funktion-2aus5',typ:'mc',n:2,m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Ist das eine Funktion?',text:'In welchen zwei Fällen ist die Zuordnung eine Funktion?',opts:['Jeder Person einer Klasse wird ihre Körpergröße zugeordnet.','Jeder reellen Zahl x wird ihr Quadrat x² zugeordnet.','Jeder Körpergröße wird die Person mit dieser Größe zugeordnet.','Jeder positiven Zahl wird ihre positive und ihre negative Wurzel zugeordnet.','Jedem x-Wert des Kreises x² + y² = 1 werden alle passenden y-Werte zugeordnet.'],fb:['','','Zwei Personen können gleich groß sein. Einer Größe wären dann zwei Personen zugeordnet.','Zu 4 gehören 2 und −2: zwei Werte.','Zu x = 0 gehören y = 1 und y = −1.'],hint:'Funktion: Jedem Wert wird genau ein Wert zugeordnet.',lsg:'Jede Person hat genau eine Körpergröße, jede Zahl genau ein Quadrat.\nIn den anderen Fällen gibt es zu einem Wert zwei oder mehr zugeordnete Werte.'},
+{id:'m8-fa-funktion-2aus5',typ:'mc',n:2,m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Ist das eine Funktion?',text:'In welchen zwei Fällen ist die Zuordnung eine Funktion?',opts:['Jeder Person einer Klasse wird ihre Körpergröße in ganzen Zentimetern zugeordnet.','Jeder reellen Zahl x wird ihr Quadrat x² zugeordnet.','Jeder in der Klasse gemessenen Körpergröße in ganzen Zentimetern wird die Person mit dieser Größe zugeordnet.','Jeder positiven Zahl wird ihre positive und ihre negative Wurzel zugeordnet.','Jedem x-Wert des Kreises x² + y² = 1 werden alle passenden y-Werte zugeordnet.'],fb:['','','Auf ganze Zentimeter gerundet können zwei Personen gleich groß sein, zum Beispiel beide 172 cm. Dieser Größe wären dann zwei Personen zugeordnet.','Zu 4 gehören 2 und −2: zwei Werte.','Zu x = 0 gehören y = 1 und y = −1.'],hint:'Funktion: Jedem Wert wird genau ein Wert zugeordnet.',lsg:'Jede Person hat genau eine Körpergröße, jede Zahl genau ein Quadrat.\nIn den anderen Fällen gibt es zu einem Wert zwei oder mehr zugeordnete Werte.'},
 {id:'m8-fa-kd-ablesen',typ:'tabelle',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'basis',gk:'FA 2.2',ti:'k und d ablesen',text:'Abgebildet ist der Graph der linearen Funktion f(x) = k · x + d. Lies d und k ab.',graph:{x:'x',y:'f(x)',xmin:-1,xmax:4,ymin:-1,ymax:9,xstep:1,ystep:1,kurven:[{name:'f',f:'2*x+1'}]},tab:[['d =','?1'],['k =','?2']],fb:['d ist der Funktionswert bei x = 0: Dort schneidet der Graph die y-Achse.','Geh vom Punkt (0 | 1) eine Einheit nach rechts. Um wie viel steigt der Graph?'],fe:{1:[['0.5','Umgekehrt: k = [[Δy | Δx]], also Höhe durch Breite.']]},hint:'d: Schnittpunkt mit der y-Achse. k: Um wie viel steigt f, wenn x um 1 größer wird?',lsg:'d = 1 (Schnittpunkt mit der y-Achse).\nVon x = 0 nach x = 1 steigt f von 1 auf 3, also k = 2.'},
 {id:'m8-fa-kd-deuten',typ:'luecke',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.3',ti:'k und d im Kontext',text:'Eine Taxifahrt kostet K(x) = 2 · x + 4 (x in km, K in €). Die Zahl 4 gibt {{die Grundgebühr in €|den Preis pro km in €|die Länge der Fahrt in km}} an. Die Zahl 2 gibt an, {{um wie viel Euro die Fahrt pro zusätzlichem Kilometer teurer wird|wie viel Euro die ganze Fahrt kostet|wie viele Kilometer man für 4 € fährt}}.',hint:'d ist der Wert bei x = 0, k die Änderung pro Einheit von x.',lsg:'K(0) = 4: Grundgebühr 4 €. k = 2: Jeder Kilometer kostet 2 € mehr.'},
 {id:'m8-fa-lin-tabelle',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.1',ti:'Welche Tabelle ist linear?',text:'Welche Wertetabelle kann zu einer linearen Funktion gehören?',opts:['x = 0, 1, 2, 3  →  y = 5, 8, 11, 14','x = 0, 1, 2, 3  →  y = 1, 2, 4, 8','x = 0, 1, 2, 3  →  y = 0, 1, 4, 9','x = 0, 1, 2, 3  →  y = 5, 8, 10, 12','x = 0, 1, 2, 3  →  y = 12, 6, 4, 3'],fb:['','Hier wird verdoppelt: Das ist exponentiell.','Das sind Quadratzahlen: quadratisch.','Erst +3, dann +2: nicht gleichmäßig.','Die Abnahme ist nicht gleichmäßig (−6, −2, −1).'],hint:'Linear: Wenn x um 1 größer wird, ändert sich y immer um denselben Wert k.',lsg:'5, 8, 11, 14: Jedes Mal +3.\nAlso f(x) = 3x + 5.'},
@@ -4706,7 +4706,39 @@ const BANK=[
  {typ:'mc',n:2,text:'Welche zwei Aussagen sind richtig?',opts:['P(X ≥ μ − a) = 0,8','P(μ − a ≤ X ≤ μ + a) = 0,6','P(X ≤ μ − a) = 0,8','P(μ ≤ X ≤ μ + a) = 0,8','P(X ≥ μ + a) = 0,8'],fb:['','','Links von μ − a liegen nur 20 %: P(X ≤ μ − a) = 0,2.','Links von μ liegen schon 50 %: P(μ ≤ X ≤ μ + a) = 0,8 − 0,5 = 0,3.','Rechts von μ + a liegen 1 − 0,8 = 0,2.'],pkt:1,lsg:'Rechts von μ + a liegen 0,2. Wegen der Symmetrie liegen auch links von μ − a 0,2.\nP(X ≥ μ − a) = 1 − 0,2 = 0,8\nP(μ − a ≤ X ≤ μ + a) = 1 − 0,2 − 0,2 = 0,6'},
  {text:'Es ist σ = {s}. Berechne a. Runde auf zwei Nachkommastellen.',f:'normQ(0,s,0.8)',u:'',dez:2,tol:0.002,pkt:1,lsg:'P(X ≤ μ + a) = 0,8: μ + a ist das 80-%-Quantil\na ≈ 0,8416 · σ = 0,8416 · {s} ≈ {=ERG}',err:[['s','a ist nicht σ: P(X ≤ μ + σ) ≈ 0,84, nicht 0,8.'],['normQ(0,s,0.9)','Das wäre richtig, wenn zwischen μ − a und μ + a 80 % lägen. Hier liegen 80 % links von μ + a.']]},
  {typ:'luecke',text:'Wird σ größer und bleiben μ und a gleich, dann wird P(X ≤ μ + a) {{kleiner|größer|nicht verändert}}, und der Hochpunkt des Graphen der Dichtefunktion liegt {{tiefer|höher|gleich hoch}}.',pkt:1,lsg:'Bei größerem σ liegt μ + a weniger als 0,8416 · σ über μ: Die Fläche links davon wird kleiner (Richtung 0,5).\nDer Graph wird breiter, die Fläche bleibt 1: Der Hochpunkt liegt tiefer.'}
-],hint:'Die Glockenkurve ist symmetrisch um μ. Die Fläche rechts von μ + a ist gleich groß wie die Fläche links von μ − a.',lsg:''}
+],hint:'Die Glockenkurve ist symmetrisch um μ. Die Fläche rechts von μ + a ist gleich groß wie die Fläche links von μ − a.',lsg:''},
+/* --- L7 Exponentialfunktionen: Trainingsaufgaben (Johannes 26.12.2026, 11:13: Wachstumsfaktor aus %, Halbwertszeit, t berechnen, längere Typ 2 mit Wald) --- */
+{id:'m8-fa-exp-tr-faktor',typ:'tabelle',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Wachstumsfaktor aus mehreren Jahren',text:'Die Einwohnerzahl einer Stadt wächst exponentiell. In 5 Jahren nimmt sie um 20 % zu. Berechne den Wachstumsfaktor b pro Jahr (auf vier Nachkommastellen) und die Zunahme pro Jahr in Prozent (auf zwei Nachkommastellen).',
+ tab:[['','Wert'],['b⁵ =','?1,2'],['b =','?1,0371'],['Zunahme pro Jahr in %','?3,71']],gen:[0,0.0006,0.02],fol:{1:'c0^(1/5)',2:'100*(c1-1)'},
+ fb:['Nach 5 Jahren sind es 100 % + 20 % = 120 % der Einwohnerzahl.','b = ⁵√1,2 (Eingabe am Rechner: 1.2^(1/5))','Zunahme = (b − 1) · 100 %'],
+ fe:{1:[['1.04','Das wären 20 % : 5 = 4 % pro Jahr, also linear gedacht. Probe: 1,04⁵ ≈ 1,217, das wären 21,7 % in 5 Jahren.'],['0.24','Nicht 1,2 : 5. Gesucht ist die Zahl b mit b⁵ = 1,2, also b = ⁵√1,2.']],2:[['4','20 % : 5 = 4 % ist linear gedacht. Mit b ≈ 1,0371 sind es etwa 3,71 % pro Jahr.'],['103.71','103,71 % sind der Wert im Vergleich zum Vorjahr. Die Zunahme sind 3,71 %.']]},
+ hint:'Nach 5 Jahren ist die Einwohnerzahl das 1,2-Fache: b⁵ = 1,2.',
+ lsg:'b⁵ = 1,2\nb = ⁵√1,2 ≈ 1,0371\nZunahme pro Jahr: etwa 3,71 %\nNicht 20 % : 5 = 4 %, denn 1,04⁵ ≈ 1,217 wären 21,7 % in 5 Jahren.'},
+{id:'m8-fa-exp-tr-caesium',typ:'tabelle',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 5.3, FA 5.5',ti:'Abnahmefaktor aus der Halbwertszeit',text:'Caesium-137 hat eine Halbwertszeit von rund 30 Jahren. N(t) = N₀ · bᵗ beschreibt die Masse nach t Jahren. Berechne b (auf vier Nachkommastellen), die Abnahme pro Jahr in Prozent (auf zwei Nachkommastellen) und λ in der e-Form N(t) = N₀ · e^(λ · t) (auf vier Nachkommastellen).',
+ tab:[['','Wert'],['b =','?0,9772'],['Abnahme pro Jahr in %','?2,28'],['λ =','?−0,0231']],gen:[0.0006,0.02,0.00015],fol:{1:'100*(1-c0)'},
+ fe:{0:[['0.9833','Das wäre 0,5 : 30 pro Jahr abgezogen, also linear gedacht. Gesucht ist b mit b³⁰ = 0,5.'],['0.5','0,5 ist der Faktor für 30 Jahre. Pro Jahr: b³⁰ = 0,5, also b = ³⁰√0,5.']],2:[['0.0231','λ ist negativ, weil die Masse abnimmt.'],['-0.0228','Das ist −(1 − b). In der e-Form gilt e^λ = b, also λ = ln(b) ≈ −0,0231.']]},
+ hint:'Nach 30 Jahren ist die Hälfte da: b³⁰ = 0,5. Für die e-Form gilt e^λ = b.',
+ lsg:'b³⁰ = 0,5, also b = ³⁰√0,5 ≈ 0,9772\nAbnahme: 1 − 0,9772 = 0,0228, also etwa 2,28 % pro Jahr\ne^λ = b, also λ = ln(b) = [[ln 0,5 | 30]] ≈ −0,0231'},
+{id:'m8-fa-exp-tr-licht',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 5.2',ti:'Licht unter Wasser',text:'In einem klaren See nimmt die Lichtintensität pro Meter Wassertiefe um 20 % ab. Berechne, in welcher Tiefe nur mehr 10 % der Lichtintensität an der Wasseroberfläche vorhanden sind. Runde auf eine Nachkommastelle.',
+ f:'ln(0.1)/ln(0.8)',u:'m',std:'m',dez:1,
+ hint:'Pro Meter bleiben 80 % des Lichts: Faktor 0,8. Löse 0,8ˣ = 0,1.',
+ lsg:'I(x) = I₀ · 0,8ˣ (x in m)\n0,8ˣ = 0,1\nx = [[ln 0,1 | ln 0,8]] ≈ {=ERG} m\nMit Technologie: NLöse(0.8^x = 0.1)',
+ err:[['4.5','90 % : 20 % = 4,5 ist linear gedacht. Die 20 % gehen immer vom jeweils noch vorhandenen Licht verloren.'],['ln(0.9)/ln(0.8)','Gesucht ist die Tiefe, in der nur mehr 10 % da sind: 0,8ˣ = 0,1, nicht 0,9.'],['ln(0.1)/ln(0.2)','Pro Meter gehen 20 % verloren, es bleiben 80 %: 0,8ˣ = 0,1.']]},
+{id:'m8-fa-exp-tr-wald',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.2, FA 5.6',ti:'Holz im Wald (Typ 2)',
+ text:'In einem Wald stehen heute 40 000 m³ Holz. Ohne Schlägerung wächst der Holzbestand um 3 % pro Jahr. H(t) ist der Holzbestand in m³ nach t Jahren. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt H?',opts:['H(t) = 40 000 · 1,03ᵗ','H(t) = 40 000 · 0,03ᵗ','H(t) = 40 000 + 1 200 · t','H(t) = 40 000 · 1,3ᵗ','H(t) = 40 000 · 3ᵗ'],fb:['','Mit 0,03 blieben pro Jahr nur 3 % des Holzes übrig.','So kämen jedes Jahr gleich viele m³ dazu, nämlich 1 200 m³: Das ist linear.','1,3 wäre eine Zunahme um 30 % pro Jahr.','Mit 3 würde sich der Bestand jedes Jahr verdreifachen.'],pkt:1,lsg:'Pro Jahr 100 % + 3 % = 103 %: H(t) = 40 000 · 1,03ᵗ'},
+ {text:'Berechne den Holzbestand nach 5 Jahren. Runde auf ganze m³.',f:'40000*1.03^5',u:'',dez:0,tol:0.002,pkt:1,lsg:'H(5) = 40 000 · 1,03⁵ ≈ {=ERG} m³',err:[['40000+5*1200','Die 3 % kommen vom jeweils vorhandenen Bestand dazu, nicht jedes Jahr 1 200 m³.']]},
+ {text:'Nach 5 Jahren werden 15 000 m³ Holz geschlägert. Danach wächst der Bestand wieder um 3 % pro Jahr. Berechne, wie viele Jahre es ab der Schlägerung dauert, bis der Wald wieder 40 000 m³ Holz hat. Runde auf eine Nachkommastelle.',f:'ln(40000/(40000*1.03^5-15000))/ln(1.03)',u:'',dez:1,pkt:1,lsg:'Nach der Schlägerung: 46 371 − 15 000 = 31 371 m³\n31 371 · 1,03ˢ = 40 000\n1,03ˢ = [[40 000 | 31 371]] ≈ 1,2751\ns = [[ln 1,2751 | ln 1,03]] ≈ {=ERG} Jahre\nMit Technologie: NLöse(31371 · 1.03^s = 40000)',err:[['ln(40000/25000)/ln(1.03)','Der Wald ist vor der Schlägerung 5 Jahre gewachsen. Es bleiben 46 371 − 15 000 = 31 371 m³, nicht 25 000 m³.'],['15000/1200','So kämen jedes Jahr gleich viele 1 200 m³ dazu. Der Zuwachs sind aber 3 % vom jeweiligen Bestand.'],['5+ln(40000/(40000*1.03^5-15000))/ln(1.03)','Gefragt ist die Zeit ab der Schlägerung, nicht ab heute.']]},
+ {text:'Berechne, wie viel m³ Holz man nach 5 Jahren schlägern kann, damit der Wald genau 5 Jahre nach der Schlägerung wieder 40 000 m³ hat. Runde auf ganze m³.',f:'40000*1.03^5-40000/1.03^5',u:'',dez:0,pkt:1,lsg:'Rest R nach der Schlägerung: R · 1,03⁵ = 40 000\nR = [[40 000 | 1,03⁵]] ≈ 34 504 m³\nSchlägern: 46 371 − 34 504 ≈ {=ERG} m³',err:[['40000*1.03^5-40000','Dann wären nach der Schlägerung genau 40 000 m³ da und 5 Jahre später mehr. Gesucht ist der Rest R mit R · 1,03⁵ = 40 000.']]},
+ {typ:'mc',text:'Warum kann H den Holzbestand nicht für beliebig lange Zeit beschreiben?',opts:['Der Platz im Wald ist begrenzt, der Bestand kann nicht über alle Grenzen wachsen.','H(t) wird für große t negativ.','Eine Exponentialfunktion fällt nach einiger Zeit wieder.','3 % pro Jahr sind für einen Wald zu wenig.','H hat keine Nullstelle.'],fb:['','H(t) = 40 000 · 1,03ᵗ ist immer positiv.','Mit b = 1,03 > 1 steigt H immer weiter.','Nicht der Prozentsatz ist das Problem, sondern das Wachstum über alle Grenzen.','Dass H keine Nullstelle hat, passt gut zu einem Wald.'],pkt:1,lsg:'H wächst über alle Grenzen. Ein echter Wald hat aber nur begrenzt Platz, Licht und Nährstoffe.'}
+],hint:'Zunahme um 3 %: Faktor 1,03. Nach der Schlägerung beginnt das Wachstum beim Restbestand.',lsg:''},
+{id:'m8-fa-pk-exp-c14',typ:'teile',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ2',gk:'FA 5.2, FA 5.5',ti:'Radiokarbonmethode (Typ 2)',
+ text:'Mit der Radiokarbonmethode bestimmt man das Alter von Funden aus Holz, Knochen oder Stoff. Das radioaktive Kohlenstoff-Isotop C-14 hat eine Halbwertszeit von etwa 5 730 Jahren. N(t) = N₀ · e^(λ · t) beschreibt die Masse an C-14 in einem Fund t Jahre nach dem Tod des Lebewesens. Gib bei Rechnungen nur die Zahl ein.',teile:[
+ {text:'Berechne λ.',f:'ln(0.5)/5730',u:'',pkt:1,lsg:'e^(λ · 5 730) = 0,5\nλ · 5 730 = ln 0,5\nλ = [[ln 0,5 | 5 730]] ≈ −0,000121',err:[['-ln(0.5)/5730','λ ist negativ, weil C-14 zerfällt.'],['-0.5/5730','Aus e^(λ · 5 730) = 0,5 folgt λ = [[ln 0,5 | 5 730]], nicht [[−0,5 | 5 730]].']]},
+ {text:'Berechne, wie viel Prozent des ursprünglichen C-14 nach 10 000 Jahren noch vorhanden sind. Runde auf eine Nachkommastelle.',f:'100*0.5^(10000/5730)',u:'',dez:1,pkt:1,lsg:'[[N(10 000) | N₀]] = e^(λ · 10 000) = 0,5^([[10 000 | 5 730]]) ≈ 0,298\nEs sind noch etwa {=ERG} % vorhanden.',err:[['100-50*10000/5730','C-14 nimmt nicht jedes Jahr um dieselbe Menge ab, sondern um denselben Anteil.']]},
+ {text:'In Proben vom Mann aus dem Eis („Ötzi“) fand man noch etwa 53 % des ursprünglichen C-14. Berechne, vor wie vielen Jahren er gestorben ist. Runde auf ganze Jahre.',f:'5730*ln(0.53)/ln(0.5)',u:'',dez:0,pkt:1,lsg:'e^(λ · t) = 0,53\nt = [[ln 0,53 | λ]] = 5 730 · [[ln 0,53 | ln 0,5]] ≈ {=ERG} Jahre',err:[['5730*0.47/0.5','Das wäre eine Abnahme um immer dieselbe Menge. C-14 nimmt um denselben Anteil ab: e^(λ · t) = 0,53.'],['5730*ln(0.47)/ln(0.5)','47 % sind zerfallen, vorhanden sind noch 53 %: e^(λ · t) = 0,53.']]},
+ {typ:'mc',text:'Funde, die älter als etwa 50 000 Jahre sind, kann man mit der Radiokarbonmethode kaum mehr datieren. Welche Begründung ist richtig?',opts:['Nach 50 000 Jahren sind nur mehr etwa 0,2 % des ursprünglichen C-14 vorhanden. So wenig kann man kaum messen.','Nach 50 000 Jahren ist das C-14 vollständig zerfallen.','Die Halbwertszeit wird mit der Zeit länger.','Nach etwa 9 Halbwertszeiten wird N(t) negativ.','Nach 50 000 Jahren nimmt C-14 wieder zu.'],fb:['','Eine Exponentialfunktion wird nie 0. Es bleibt immer ein kleiner Rest.','Die Halbwertszeit ist immer gleich, egal wann man zu zählen beginnt.','N(t) = N₀ · e^(λ · t) ist immer positiv.','N ist streng monoton fallend, C-14 zerfällt nur.'],pkt:1,lsg:'[[N(50 000) | N₀]] = 0,5^([[50 000 | 5 730]]) ≈ 0,0024, also etwa 0,2 %.\nSo kleine Mengen kann man kaum genau messen.'}
+],hint:'Halbwertszeit 5 730 Jahre: e^(λ · 5 730) = 0,5.',lsg:''}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -11438,15 +11470,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "100 € mehr oder 10 % mehr?",
-    "text": "Zwei Angebote für dein Guthaben von 1000 €:\n**Angebot 1:** Jedes Jahr kommen 100 € dazu.\n**Angebot 2:** Jedes Jahr kommen 10 % dazu.\n\nWelches nimmst du?\n\n[[Klick]]\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 3 | 10 |\n| +100 € (linear) | 1000 | 1100 | 1200 | 1300 | 2000 |\n| +10 % (exponentiell) | 1000 | 1100 | 1210 | 1331 | 2594 |\n\nAm Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p.",
+    "text": "Zwei Angebote für dein Guthaben von 1000 €:\n**Angebot 1:** Jedes Jahr kommen 100 € dazu.\n**Angebot 2:** Jedes Jahr kommen 10 % dazu.\n\nWelches nimmst du?\n\n[[Klick]]\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 10 |\n| +100 € | 1000 | 1100 | 1200 | 2000 |\n| +10 % | 1000 | 1100 | 1210 | 2594 |\n\nAm Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -11564,13 +11596,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> f(t) = a · bᵗ: a = Startwert, b = Faktor pro Schritt\n> +p %: b = 1 + p, −p %: b = 1 − p (z. B. −20 % → b = 0,8)\n> f(t + 1) = b · f(t): gleicher Faktor statt gleicher Betrag\n> Halbwertszeit: bᵀ = 0,5. Verdoppelungszeit: bᵀ = 2\n\n**Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear."
+    "text": "| Gesucht | So geht es |\n| Funktion | f(t) = a · bᵗ mit Startwert a = f(0) und Faktor b pro Schritt |\n| b aus Prozent pro Schritt | +p %: b = 1 + p, −p %: b = 1 − p (−20 % → b = 0,8) |\n| b aus Prozent in n Schritten | bⁿ = 1 + p (+20 % in 5 Jahren: b⁵ = 1,2, also b = ⁵√1,2 ≈ 1,037) |\n| Halbwertszeit T | bᵀ = 0,5 |\n| Verdoppelungszeit T | bᵀ = 2 |\n| t | a · bᵗ = y lösen: t = [[ln(y : a) | ln(b)]] oder mit NLöse |\n\n> f(t + 1) = b · f(t): gleicher Faktor statt gleicher Betrag\n\n**Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear."
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-fa-kontext-iod"
+     "m8-fa-kontext-iod",
+     "m8-fa-exp-tr-faktor",
+     "m8-fa-exp-tr-caesium",
+     "m8-fa-exp-tr-licht",
+     "m8-fa-exp-tr-wald"
     ]
    },
    {
@@ -13476,8 +13512,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-exponential",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Passt zum Lernpfad „Exponentialfunktionen, Wachstum und Zerfall“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
@@ -13486,7 +13522,8 @@ const PK_VORLAGEN=[
    "m8-fa-hue-exp-relativ",
    "m8-fa-hue-exp-t2",
    "m8-fa-pk-vitamin",
-   "m8-fa-pk-exp-param"
+   "m8-fa-pk-exp-param",
+   "m8-fa-pk-exp-c14"
   ]
  },
  {

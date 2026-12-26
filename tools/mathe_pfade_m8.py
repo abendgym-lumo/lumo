@@ -29,11 +29,11 @@ def A(titel, ids, praes=True):
     _s.append({'typ': 'aufgaben', 'titel': titel, 'aufgaben': ids, **({} if praes else {'praes': False})})
 
 
-def PFAD(kurz, titel, beschr, hue, v=3, neu=NEU):
+def PFAD(kurz, titel, beschr, hue, v=3, neu=NEU, pkv=None, pkneu=None):
     """Schließt den Lernpfad ab und legt das Aufgabenpaket (Übung) dazu an."""
     global _s
     PFADE.append({'id': 'v-m8-' + kurz, 'm': 8, 'v': v, **({'neu': neu} if neu else {}), 'titel': titel, 'beschr': beschr, 'schritte': _s})
-    PAKETE.append({'id': 'pk-m8-' + kurz, 'm': 8, 'v': PKV, 'neu': PKNEU, 'titel': 'Übung: ' + titel,
+    PAKETE.append({'id': 'pk-m8-' + kurz, 'm': 8, 'v': pkv or PKV, 'neu': pkneu or PKNEU, 'titel': 'Übung: ' + titel,
                    'beschr': 'Passt zum Lernpfad „' + titel + '“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.', 'aufgaben': hue})
     _s = []
 
@@ -671,9 +671,9 @@ Welches nimmst du?
 
 [[Grafik 1]]
 
-| Jahr | 0 | 1 | 2 | 3 | 10 |
-| +100 € (linear) | 1000 | 1100 | 1200 | 1300 | 2000 |
-| +10 % (exponentiell) | 1000 | 1100 | 1210 | 1331 | 2594 |
+| Jahr | 0 | 1 | 2 | 10 |
+| +100 € | 1000 | 1100 | 1200 | 2000 |
+| +10 % | 1000 | 1100 | 1210 | 2594 |
 
 Am Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.
 
@@ -718,19 +718,25 @@ T('Halbwertszeit und Verdoppelungszeit', """Von einem Medikament wird in 4 Stun
 Das Zerfallsgesetz der Radioaktivität ist genau so eine Exponentialfunktion.""", [g_hw])
 
 A(KC, ['m8-fa-exp-erkennen', 'm8-fa-exp-faktor', 'm8-fa-exp-halbwert'], praes=False)
-T('Das Wichtigste auf einen Blick', """> f(t) = a · bᵗ: a = Startwert, b = Faktor pro Schritt
-> +p %: b = 1 + p, −p %: b = 1 − p (z. B. −20 % → b = 0,8)
+T('Das Wichtigste auf einen Blick', """| Gesucht | So geht es |
+| Funktion | f(t) = a · bᵗ mit Startwert a = f(0) und Faktor b pro Schritt |
+| b aus Prozent pro Schritt | +p %: b = 1 + p, −p %: b = 1 − p (−20 % → b = 0,8) |
+| b aus Prozent in n Schritten | bⁿ = 1 + p (+20 % in 5 Jahren: b⁵ = 1,2, also b = ⁵√1,2 ≈ 1,037) |
+| Halbwertszeit T | bᵀ = 0,5 |
+| Verdoppelungszeit T | bᵀ = 2 |
+| t | a · bᵗ = y lösen: t = [[ln(y : a) | ln(b)]] oder mit NLöse |
+
 > f(t + 1) = b · f(t): gleicher Faktor statt gleicher Betrag
-> Halbwertszeit: bᵀ = 0,5. Verdoppelungszeit: bᵀ = 2
 
 **Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear.""")
 
-A(TK, ['m8-fa-kontext-iod'])
+A('Trainingsaufgaben mit Kontext', ['m8-fa-kontext-iod', 'm8-fa-exp-tr-faktor', 'm8-fa-exp-tr-caesium', 'm8-fa-exp-tr-licht', 'm8-fa-exp-tr-wald'])
 A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung', 'm8-fa-exp-zwei-jahre', 'm8-fa-exp-param-t'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
-     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param'], v=5,
-     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14'], v=6,
+     pkv=3, pkneu='Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). ' + PKNEU,
+     neu='Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
 g_vadd = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 7.02, 'ymin': -0.5, 'ymax': 3.5, 'xstep': 1, 'ystep': 1, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7], 'yticks': [0, 1, 2, 3],

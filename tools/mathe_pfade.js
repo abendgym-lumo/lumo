@@ -6205,15 +6205,15 @@
  {
   "id": "v-m8-exponential",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Exponentialfunktionen, Wachstum und Zerfall",
   "beschr": "Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "100 € mehr oder 10 % mehr?",
-    "text": "Zwei Angebote für dein Guthaben von 1000 €:\n**Angebot 1:** Jedes Jahr kommen 100 € dazu.\n**Angebot 2:** Jedes Jahr kommen 10 % dazu.\n\nWelches nimmst du?\n\n[[Klick]]\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 3 | 10 |\n| +100 € (linear) | 1000 | 1100 | 1200 | 1300 | 2000 |\n| +10 % (exponentiell) | 1000 | 1100 | 1210 | 1331 | 2594 |\n\nAm Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p.",
+    "text": "Zwei Angebote für dein Guthaben von 1000 €:\n**Angebot 1:** Jedes Jahr kommen 100 € dazu.\n**Angebot 2:** Jedes Jahr kommen 10 % dazu.\n\nWelches nimmst du?\n\n[[Klick]]\n\n[[Grafik 1]]\n\n| Jahr | 0 | 1 | 2 | 10 |\n| +100 € | 1000 | 1100 | 1200 | 2000 |\n| +10 % | 1000 | 1100 | 1210 | 2594 |\n\nAm Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.\n\n> **Linear:** pro Schritt **gleicher Betrag** dazu: f(x + 1) = f(x) + k\n> **Exponentiell:** pro Schritt **gleicher Faktor**: f(x + 1) = b · f(x)\n> f(t) = a · bᵗ mit a = f(0) (Startwert). Zunahme um p: b = 1 + p. Abnahme um p: b = 1 − p.",
     "graphs": [
      {
       "x": "t in Jahren",
@@ -6331,13 +6331,17 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> f(t) = a · bᵗ: a = Startwert, b = Faktor pro Schritt\n> +p %: b = 1 + p, −p %: b = 1 − p (z. B. −20 % → b = 0,8)\n> f(t + 1) = b · f(t): gleicher Faktor statt gleicher Betrag\n> Halbwertszeit: bᵀ = 0,5. Verdoppelungszeit: bᵀ = 2\n\n**Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear."
+    "text": "| Gesucht | So geht es |\n| Funktion | f(t) = a · bᵗ mit Startwert a = f(0) und Faktor b pro Schritt |\n| b aus Prozent pro Schritt | +p %: b = 1 + p, −p %: b = 1 − p (−20 % → b = 0,8) |\n| b aus Prozent in n Schritten | bⁿ = 1 + p (+20 % in 5 Jahren: b⁵ = 1,2, also b = ⁵√1,2 ≈ 1,037) |\n| Halbwertszeit T | bᵀ = 0,5 |\n| Verdoppelungszeit T | bᵀ = 2 |\n| t | a · bᵗ = y lösen: t = [[ln(y : a) | ln(b)]] oder mit NLöse |\n\n> f(t + 1) = b · f(t): gleicher Faktor statt gleicher Betrag\n\n**Matura-Tipp:** Text mit „%“ pro Zeiteinheit oder „halbiert sich alle …“: exponentiell. Text mit „um … Liter pro Stunde“: linear."
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-fa-kontext-iod"
+     "m8-fa-kontext-iod",
+     "m8-fa-exp-tr-faktor",
+     "m8-fa-exp-tr-caesium",
+     "m8-fa-exp-tr-licht",
+     "m8-fa-exp-tr-wald"
     ]
    },
    {
