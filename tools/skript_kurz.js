@@ -10,7 +10,7 @@ const SK_KURZ = {
   ],
   'v-m5-mehrstufig': [
     '¶Spiel 100-mal und dann 1 000-mal',
-    '¶**Spiel 1-mal und schau zu:**'
+    '¶**Klick dich Zug für Zug durch ein Spiel:**'
   ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',

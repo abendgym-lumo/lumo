@@ -6751,20 +6751,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-mehrstufig",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "v": 4,
+  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\n**Probier es aus:** Spiel zuerst ein Spiel und schau Nora zu. Dann spiel 100-mal: Kommst du auch auf etwa 40 Spiele mit rotem erstem Gummibärli und etwa 16 mit Preis?\n\n[[Animation gummiziehen]]\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
+    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\n**Probier es aus:** Klick dich zuerst Zug für Zug durch ein Spiel und schau Nora zu. Dann spiel 100-mal: Kommst du auch auf etwa 40 Spiele mit rotem erstem Gummibärli und etwa 16 mit Preis?\n\n[[Animation gummiziehen]]\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
    },
    {
     "typ": "text",
     "titel": "Das Baumdiagramm und die Multiplikationsregel",
-    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von oben nach unten heißt **Pfad**. Er steht für einen Spielverlauf, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n**Spiel 1-mal und schau zu:** Bei jedem Zug geht der Punkt im Baum eine Stufe hinunter. Am Ende ist er am Pfad dieses Spiels angekommen.\n\n**Wie wahrscheinlich sind zwei rote?** Das ist der Pfad (r, r). Auf seinen Ästen stehen 0,4 und 0,4. Wie beim Hausverstand („40 % von 40 %“) multipliziert man:\n\n~ P(r, r) = 0,4 · 0,4 = 0,16\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten p₁, p₂, … an seinen Ästen:\n> ~ P(Pfad) = p₁ · p₂ · …\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
+    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von oben nach unten heißt **Pfad**. Er steht für einen Spielverlauf, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n**Klick dich Zug für Zug durch ein Spiel:** Bei jedem Zug geht der Punkt im Baum eine Stufe hinunter. Am Ende ist er am Pfad dieses Spiels angekommen.\n\n**Wie wahrscheinlich sind zwei rote?** Das ist der Pfad (r, r). Auf seinen Ästen stehen 0,4 und 0,4. Wie beim Hausverstand („40 % von 40 %“) multipliziert man:\n\n~ P(r, r) = 0,4 · 0,4 = 0,16\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten p₁, p₂, … an seinen Ästen:\n> ~ P(Pfad) = p₁ · p₂ · …\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
    },
    {
     "typ": "aufgaben",
@@ -18072,17 +18072,17 @@ const zEq=s=>/^\s*\{/.test(String(s??''));
 
 /* ---------- patch135: M5 Mehrstufige Zufallsexperimente, Einstieg (Johannes 26.12., 17:15 „Kannst du das animieren?“) ----------
    ANIM.gummiziehen: Nora zieht zweimal mit Zurücklegen aus der Schüssel (4 rote, 6 gelbe wie Bild schuessel).
-   „1 Spiel“: das Gummibärli springt aus der Schüssel auf das Feld „1. Zug“, wird zurückgelegt, dann der 2. Zug.
+   „▶ 1. Zug“, „▶ zurücklegen“, „▶ 2. Zug“: Schritt für Schritt auf Knopfdruck (blasses Abbild bleibt im Feld 1. Zug).
    „100 Spiele“: 100 Spiele schnell hintereinander, Raster 10 × 10 und Zähler (etwa 40 % erstes rot, etwa 16 % beide rot). */
 const GZ_B=[[92,112,1],[136,112,0],[180,112,0],[224,112,1],[262,112,0],[110,150,0],[154,150,1],[198,150,0],[240,150,0],[170,176,1]];
 const GZ_R='#d63a2f',GZ_Y='#f4c20d';
 function gzStern(cx,cy,r,f){let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*0.45:r;p+=(k?' ':'')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return`<polygon points="${p}" fill="${f||'#f7c948'}" stroke="#b9770e" stroke-width="1.5" stroke-linejoin="round"/>`}
-ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht noch eines. Mit „1 Spiel“ siehst du ein Spiel, mit „100 Spiele“ spielst du 100-mal. Im Raster ist jedes Spiel ein Kästchen.',init(box){
+ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht noch eines. Mit „▶ 1. Zug“ ziehst du Schritt für Schritt, mit „100 Spiele“ spielst du 100-mal. Im Raster ist jedes Spiel ein Kästchen.',init(box){
   box.classList.add('par');
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const ruhig=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let G=[],z1=null,z2=null,flug=null,busy=false,draussen=-1;
+  let G=[],z1=null,z2=null,flug=null,busy=false,draussen=-1,imFeld=false,sch=0,zi=-1,zj=-1;
   const rot=i=>GZ_B[i][2]===1,ziehe=()=>Math.floor(Math.random()*10);
   const SL=[[399,84],[501,84]];
   function mal(){let s='';
@@ -18091,7 +18091,7 @@ ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht n
     s+=`<path d="M305 78 A135 20 0 0 1 35 78" fill="none" stroke="#5499c7" stroke-width="2.5"/>`+`<path d="M52 100 C58 140 90 168 128 180" fill="none" stroke="#fff" stroke-width="4" opacity="0.7" stroke-linecap="round"/>`;
     s+=svgT(170,38,'4 rote, 6 gelbe',{s:15,a:'middle',c:'#555'});
     ['1. Zug','2. Zug'].forEach((t,k)=>{const [x,y]=SL[k];s+=`<rect x="${x-40}" y="${y-44}" width="80" height="86" rx="10" fill="#fff" stroke="#95a5a6" stroke-width="1.8" stroke-dasharray="6 4"/>`+svgT(x,y-52,t,{s:15,a:'middle',b:1,c:'#555'})});
-    if(z1!=null)s+=bmBaer(SL[0][0],SL[0][1]+8,24,rot(z1)?GZ_R:GZ_Y);
+    if(z1!=null){const b=bmBaer(SL[0][0],SL[0][1]+8,24,rot(z1)?GZ_R:GZ_Y);s+=imFeld?b:`<g opacity="0.28">${b}</g>`+svgT(SL[0][0],SL[0][1]+60,'zurückgelegt',{s:12,a:'middle',c:'#777'})}
     if(z2!=null)s+=bmBaer(SL[1][0],SL[1][1]+8,24,rot(z2)?GZ_R:GZ_Y);
     if(z1!=null&&z2!=null&&!flug){const p=rot(z1)&&rot(z2);s+=p?gzStern(392,160,13)+svgT(410,166,'Preis!',{s:18,b:1,c:'#b03a2e'}):svgT(450,166,'kein Preis',{s:17,c:'#555',a:'middle'})}
     if(flug){const u=Math.min(1,flug.u),e=u<0.5?2*u*u:1-2*(1-u)*(1-u),x=flug.x0+(flug.x1-flug.x0)*e,y=flug.y0+(flug.y1-flug.y0)*e-70*Math.sin(Math.PI*u),g=flug.s0+(flug.s1-flug.s0)*e;s+=bmBaer(x,y,g,rot(flug.i)?GZ_R:GZ_Y)}
@@ -18107,22 +18107,27 @@ ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht n
     const al=`Schüssel mit 4 roten und 6 gelben Gummibärli. ${n} Spiele, davon ${a}-mal das erste Gummibärli rot und ${b}-mal beide rot.`+(z1!=null?` Im letzten Spiel: 1. Zug ${rot(z1)?'rot':'gelb'}`+(z2!=null?`, 2. Zug ${rot(z2)?'rot':'gelb'}.`:'.'):'');
     gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
   function text(){const n=G.length,a=G.filter(g=>g[0]).length,b=G.filter(g=>g[0]&&g[1]).length;
-    if(!n){pf.textContent='Noch kein Spiel';pd.textContent='Drück „1 Spiel“ und schau zu, oder spiele gleich 100-mal.';return}
+    if(!n){pf.textContent='Noch kein Spiel';pd.textContent='Drück „▶ 1. Zug“ und dann Schritt für Schritt weiter. Oder spiele gleich 100-mal.';return}
     if(n===1||!pf.dataset.viele){const g=G[n-1];pf.textContent=g[0]&&g[1]?'Beide rot: Nora gewinnt!':'Kein Preis';pd.textContent=`1. Zug ${g[0]?'rot':'gelb'}, zurückgelegt, 2. Zug ${g[1]?'rot':'gelb'}. Bisher ${n} ${n===1?'Spiel':'Spiele'}, ${b}-mal Preis.`;return}
     pf.textContent=`${n} Spiele: ${b}-mal beide rot`;pd.textContent=`Bei ${a} von ${n} Spielen war das erste Gummibärli rot (${abZ(Math.round(a/n*100))} %), bei ${b} auch das zweite (${abZ(Math.round(b/n*100))} %). Vergleiche mit dem Hausverstand: etwa 40 % und etwa 16 %.`}
   function fliege(i,x0,y0,s0,x1,y1,s1,dauer){return new Promise(res=>{if(ruhig()){res();return}flug={i,x0,y0,s0,x1,y1,s1,u:0};const t0=performance.now();
     const f=t=>{if(!box.isConnected){res();return}flug.u=(t-t0)/dauer;mal();if(flug.u<1)requestAnimationFrame(f);else{flug=null;res()}};requestAnimationFrame(f)})}
   const warte=ms=>new Promise(r=>setTimeout(r,ruhig()?0:ms));
-  async function einSpiel(){if(busy)return;busy=true;delete pf.dataset.viele;z1=z2=null;
-    const i=ziehe(),j=ziehe();
-    draussen=i;await fliege(i,GZ_B[i][0],GZ_B[i][1],15,SL[0][0],SL[0][1]+8,24,650);draussen=-1;z1=i;mal();await warte(500);
-    draussen=i;await fliege(i,SL[0][0],SL[0][1]+8,24,GZ_B[i][0],GZ_B[i][1],15,450);draussen=-1;mal();await warte(150);
-    draussen=j;await fliege(j,GZ_B[j][0],GZ_B[j][1],15,SL[1][0],SL[1][1]+8,24,650);draussen=-1;z2=j;
-    G.push([rot(i),rot(j)]);mal();text();busy=false}
-  async function hundert(){if(busy)return;busy=true;pf.dataset.viele='1';
+  /* Schritt für Schritt (Johannes 26.12., 18:08): erst auf Knopfdruck kommt der nächste Zug */
+  const LB=['▶ 1. Zug','▶ zurücklegen','▶ 2. Zug'];
+  async function schritt(){if(busy)return;busy=true;
+    if(sch===0){delete pf.dataset.viele;z1=z2=null;imFeld=false;zi=ziehe();zj=ziehe();
+      draussen=zi;await fliege(zi,GZ_B[zi][0],GZ_B[zi][1],15,SL[0][0],SL[0][1]+8,24,650);draussen=-1;z1=zi;imFeld=true;mal();
+      pf.textContent=`1. Zug: ${rot(zi)?'rot':'gelb'}`;pd.textContent='Nora merkt sich die Farbe. Dann legt sie das Gummibärli zurück.';sch=1}
+    else if(sch===1){imFeld=false;draussen=zi;await fliege(zi,SL[0][0],SL[0][1]+8,24,GZ_B[zi][0],GZ_B[zi][1],15,1200);draussen=-1;mal();
+      pf.textContent='Zurückgelegt';pd.textContent='In der Schüssel sind wieder 4 rote und 6 gelbe Gummibärli. Im Feld „1. Zug“ bleibt nur die notierte Farbe.';sch=2}
+    else{draussen=zj;await fliege(zj,GZ_B[zj][0],GZ_B[zj][1],15,SL[1][0],SL[1][1]+8,24,650);draussen=-1;z2=zj;
+      G.push([rot(zi),rot(zj)]);mal();text();sch=0}
+    bt.textContent=LB[sch];busy=false}
+  async function hundert(){if(busy)return;busy=true;sch=0;imFeld=false;bt.textContent=LB[0];pf.dataset.viele='1';
     for(let k=0;k<100;k++){const i=ziehe(),j=ziehe();z1=i;z2=j;G.push([rot(i),rot(j)]);if(!ruhig()&&k%2===1){mal();text();await new Promise(r=>setTimeout(r,30));if(!box.isConnected)return}}
     mal();text();busy=false}
-  const c=animCtl(box);animBtn(c,'1 Spiel',einSpiel);animBtn(c,'100 Spiele',hundert);animBtn(c,'Neu starten',()=>{if(busy)return;G=[];z1=z2=null;delete pf.dataset.viele;mal();text()});
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');animBtn(c,'100 Spiele',hundert);animBtn(c,'Neu starten',()=>{if(busy)return;sch=0;imFeld=false;bt.textContent=LB[0];G=[];z1=z2=null;delete pf.dataset.viele;mal();text()});
   mal();text()}};
 
 /* ---------- patch136: Baumdiagramme von oben nach unten (Johannes 26.12., 17:38 „wie in den meisten Schulbüchern“; links → rechts nur, wo übersichtlicher, z. B. Bens Trefferfolgen in M6)
@@ -18153,7 +18158,8 @@ function bmBaumAb(o){const L=o.L??120,R=o.R??540,y0=o.y0??40,dy=o.dy??80,fs=o.fs
   o.wurzel.c.forEach(c=>ast(o.wurzel,c));return s}
 
 /* Simulation: Nora (mit Zurücklegen) bzw. Tom (ohne, er isst das erste) zieht zwei Gummibärli aus der Schüssel (4 rote, 6 gelbe, wie in der Animation gummiziehen).
-   „1-mal spielen“: Gummibärli springt auf „1. Zug“, der Punkt fährt im Baum eine Stufe hinunter, zurücklegen bzw. aufessen, 2. Zug, der Punkt fährt weiter, der Pfad zählt.
+   Schrittknopf (Johannes 26.12., 18:08: erst auf Tastendruck der nächste Zug): „▶ 1. Zug“ = Gummibärli auf „1. Zug“, Punkt fährt eine Stufe;
+   „▶ zurücklegen“ bzw. „▶ Tom isst es“ (blasses Abbild bleibt im Feld); „▶ 2. Zug“ = Punkt fährt weiter, der Pfad zählt.
    10-, 100-, 1 000-mal: schnell, ohne Flug. Unter dem Baum: Pfad, P, Anzahl, h. */
 function bmSimAb(box,ohne){
   box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -18166,14 +18172,16 @@ function bmSimAb(box,ohne){
   const N=['(r, r)','(r, g)','(g, r)','(g, g)'],W=['zuerst rot, dann rot','zuerst rot, dann gelb','zuerst gelb, dann rot','zuerst gelb, dann gelb'];
   /* Schüssel: Zeichnung wie gummiziehen, halb so groß; SB = Lage der Gummibärli im Bild */
   const TX=-8,TY=30,SK=0.42,SB=GZ_B.map(([x,y,r])=>[TX+SK*x,TY+SK*y,r]),SL=[[34,172],[94,172]],rot=i=>GZ_B[i][2]===1;
-  let n=0,cnt=[0,0,0,0],last=-1,busy=false,dot=null,weg=0,akt=-1,z=[null,null],alt=[false,false],raus=new Set(),flug=null,ess=null;
+  let sch=0,gi=-1,gj=-1,ga=0,gb=0,gw=null,gk1=null,n=0,cnt=[0,0,0,0],last=-1,busy=false,dot=null,weg=0,akt=-1,z=[null,null],alt=[false,false],raus=new Set(),flug=null,ess=null;
   const zieh=()=>{const a=Math.random()<P1?1:0,b=Math.random()<P2(a)?1:0;return pfade.findIndex(q=>q[0]===a&&q[1]===b)};
   const eins=()=>{const i=zieh();cnt[i]++;n++;last=i;return i};
   const B=[];const kn=(t,k,pri)=>{const b=animBtn(d1,t,()=>los(k));if(pri)b.classList.add('pri');B.push([b,k])};
-  kn('1-mal spielen',1,true);kn('10-mal',10);kn('100-mal',100);kn('1 000-mal',1000);
-  const kr=animBtn(d1,'Neu starten',()=>{if(busy)return;n=0;cnt=[0,0,0,0];last=-1;weg=0;akt=-1;z=[null,null];alt=[false,false];raus.clear();mal();text()});
+  const LB=()=>['▶ 1. Zug',ohne?'▶ Tom isst es':'▶ zurücklegen','▶ 2. Zug'][sch];
+  const bt=animBtn(d1,'▶ 1. Zug',()=>schritt());bt.classList.add('pri');
+  kn('10-mal',10);kn('100-mal',100);kn('1 000-mal',1000);
+  const kr=animBtn(d1,'Neu starten',()=>{if(busy)return;sch=0;bt.textContent=LB();n=0;cnt=[0,0,0,0];last=-1;weg=0;akt=-1;z=[null,null];alt=[false,false];raus.clear();mal();text()});
   const sperre=v=>{busy=v;B.forEach(([b,k])=>{b.disabled=v||n+k>20000});kr.disabled=v};
-  function baum(){const h1=j=>busy?(weg>=1&&Math.floor(akt/2)===j):(last>=0&&Math.floor(last/2)===j),h2=i=>busy?(weg>=2&&akt===i):last===i;
+  function baum(){const h1=j=>(busy||sch>0)?(weg>=1&&Math.floor(akt/2)===j):(last>=0&&Math.floor(last/2)===j),h2=i=>(busy||sch>0)?(weg>=2&&akt===i):last===i;
     const fr=(a,b)=>ohne?[String(a),String(b)]:abZ(a/b,1);
     return {wurzel:{c:[bmK('r',fr(4,10),[bmK('r',ohne?['3','9']:'0,4',null,{hl:h2(0)}),bmK('g',ohne?['6','9']:'0,6',null,{hl:h2(1)})],{hl:h1(0)}),
       bmK('g',fr(6,10),[bmK('r',ohne?['4','9']:'0,4',null,{hl:h2(2)}),bmK('g',ohne?['5','9']:'0,6',null,{hl:h2(3)})],{hl:h1(1)})]}}}
@@ -18186,7 +18194,7 @@ function bmSimAb(box,ohne){
     s+=`<g transform="translate(${TX},${TY}) scale(${SK})"><path d="M305 78 A135 20 0 0 1 35 78" fill="none" stroke="#5499c7" stroke-width="3"/></g>`;
     s+=svgT(64,52,ohne&&raus.size?'noch 9 Gummibärli':'4 rote, 6 gelbe',{s:13,a:'middle',c:'#555'});
     ['1. Zug','2. Zug'].forEach((t,k)=>{const [x,y]=SL[k];s+=`<rect x="${x-26}" y="${y-26}" width="52" height="52" rx="8" fill="#fff" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5 4"/>`+svgT(x,y-33,t,{s:13,a:'middle',b:1,c:'#555'});
-      if(z[k]!=null&&!(ess&&k===0)){const b=bmBaer(x,y+6,14,rot(z[k])?GZ_R:GZ_Y);s+=alt[k]?`<g opacity="0.3">${b}</g>`:b}});
+      if(z[k]!=null&&!(ess&&k===0)){const b=bmBaer(x,y+6,14,rot(z[k])?GZ_R:GZ_Y);s+=alt[k]?`<g opacity="0.28">${b}</g>`+svgT(x,y+40,ohne?'gegessen':'zurückgelegt',{s:11,a:'middle',c:'#777'}):b}});
     if(ess){const g=Math.max(0.01,1-ess.u);s+=bmBaer(SL[0][0],SL[0][1]+6,14*g,rot(z[0])?GZ_R:GZ_Y)+svgT(SL[0][0]+6,SL[0][1]-6-18*ess.u,'mampf!',{s:14,a:'middle',b:1,c:'#7b241c'})}
     if(flug){const u=Math.min(1,flug.u),e=u<0.5?2*u*u:1-2*(1-u)*(1-u),x=flug.x0+(flug.x1-flug.x0)*e,y=flug.y0+(flug.y1-flug.y0)*e-30*Math.sin(Math.PI*u),g=flug.s0+(flug.s1-flug.s0)*e;s+=bmBaer(x,y,g,rot(flug.i)?GZ_R:GZ_Y)}
     /* Baum und Tabelle darunter */
@@ -18194,7 +18202,7 @@ function bmSimAb(box,ohne){
     s+=svgL(100,214,466,214,'#d5d8dc',1.2);
     const RY={pfad:238,p:266,anz:296,h:324};
     s+=svgT(146,RY.pfad,'Pfad',{s:13,a:'end',c:'#555'})+svgT(146,RY.p,'P',{s:14,a:'end',c:'#555',b:1})+svgT(146,RY.anz,'Anzahl',{s:13,a:'end',c:'#555'})+svgT(146,RY.h,'h',{s:14,a:'end',c:'#555',b:1});
-    Lf.forEach((k,i)=>{const hl=busy?(weg>=2&&akt===i):last===i,c=hl?BM_HL:'#222';
+    Lf.forEach((k,i)=>{const hl=(busy||sch>0)?(weg>=2&&akt===i):last===i,c=hl?BM_HL:'#222';
       s+=svgT(k.x,RY.pfad,N[i],{s:14,a:'middle',c,b:hl?1:0});
       s+=Array.isArray(PT[i])?svgFr(k.x,RY.p-5,PT[i][0],PT[i][1],{s:13,c}):svgT(k.x,RY.p,PT[i],{s:14,a:'middle',c});
       s+=svgT(k.x,RY.anz,abZ(cnt[i],0),{s:14,a:'middle',c,b:hl?1:0})+svgT(k.x,RY.h,n?abZ(cnt[i]/n,3):'–',{s:14,a:'middle',c,b:hl?1:0})});
@@ -18202,33 +18210,36 @@ function bmSimAb(box,ohne){
     const al=`Schüssel mit 4 roten und 6 gelben Gummibärli, darunter die Felder 1. Zug und 2. Zug. Rechts ein Baumdiagramm von oben nach unten mit den Pfaden (r, r), (r, g), (g, r), (g, g); unter jedem Pfad seine Wahrscheinlichkeit P, die Anzahl in der Simulation und die relative Häufigkeit h. Bisher ${n} Spiele.`;
     gd.innerHTML=`<svg viewBox="0 0 470 336" width="470" height="336" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
   function text(a,b){if(a!=null){pf.textContent=a;pd.textContent=b||'';return}
-    if(!n){pf.textContent='Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?';pd.textContent='Drück „1-mal spielen“ und schau zu, wie der Punkt im Baum mitfährt.';return}
+    if(!n){pf.textContent='Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?';pd.textContent='Drück „▶ 1. Zug“ und dann Schritt für Schritt weiter. Schau, wie der Punkt im Baum mitfährt.';return}
     if(n<=10&&last>=0){pf.textContent=`Pfad ${N[last]}: ${W[last]}`;pd.textContent=`Bisher ${n} ${n===1?'Spiel':'Spiele'}, davon ${cnt[0]}-mal beide rot.`;return}
     pf.textContent=`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}`;pd.textContent=`Die Multiplikationsregel sagt P(r, r) = ${ohne?'12/90 ≈ 0,133':'0,16'}. Je mehr Spiele, desto näher liegt h bei P.`}
   const warte=ms=>new Promise(r=>setTimeout(r,ms));
   const lauf=(dauer,f)=>new Promise(res=>{const t0=performance.now();const st=now=>{if(!box.isConnected){res();return}const u=Math.min(1,(now-t0)/dauer);f(u);mal();if(u<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
   const fliege=(i,x0,y0,s0,x1,y1,s1,dauer)=>{flug={i,x0,y0,s0,x1,y1,s1,u:0};return lauf(dauer,u=>{flug.u=u}).then(()=>{flug=null})};
   const fahre=(p,q,col,dauer)=>lauf(dauer,u=>{const e=u<0.5?2*u*u:1-2*(1-u)*(1-u);dot=[p.x+(q.x-p.x)*e,p.y+(q.y-p.y)*e,col]}).then(()=>{dot=null});
-  async function einSpiel(){
-    raus.clear();z=[null,null];alt=[false,false];weg=0;akt=-1;
-    const i=Math.floor(Math.random()*10);let j=Math.floor(Math.random()*(ohne?9:10));if(ohne&&j>=i)j++;
-    const a=rot(i)?1:0,b=rot(j)?1:0,k=pfade.findIndex(q=>q[0]===a&&q[1]===b);akt=k;
-    const t=baum();bmBaumAb(Object.assign({},BO,t));const w=t.wurzel,k1=w.c[a?0:1],k2=k1.c[b?0:1];
-    text(`${wer} zieht das 1. Gummibärli …`);
-    raus.add(i);await fliege(i,SB[i][0],SB[i][1],6.3,SL[0][0],SL[0][1]+6,14,650);z[0]=i;mal();
-    text(`1. Zug: ${a?'rot':'gelb'}`,`Im Baum geht der Punkt den Ast ${ohne?(a?'4/10':'6/10'):(a?'0,4':'0,6')} hinunter zu ${a?'r':'g'}.`);await warte(250);
-    await fahre(w,k1,a?BM_R:BM_G,700);weg=1;mal();await warte(350);
-    if(ohne){text('Tom isst das 1. Gummibärli auf.','Jetzt sind nur noch 9 Gummibärli in der Schüssel, '+(a?'davon 3 rote.':'davon 4 rote.'));await warte(300);
-      ess={u:0};await lauf(650,u=>{ess.u=u});ess=null;alt[0]=true;mal()}
-    else{text(`${wer} legt das Gummibärli zurück.`,'In der Schüssel sind wieder 4 rote und 6 gelbe.');alt[0]=true;
-      await fliege(i,SL[0][0],SL[0][1]+6,14,SB[i][0],SB[i][1],6.3,450);raus.delete(i);mal()}
-    await warte(250);text(`${wer} zieht das 2. Gummibärli …`);
-    raus.add(j);await fliege(j,SB[j][0],SB[j][1],6.3,SL[1][0],SL[1][1]+6,14,650);z[1]=j;mal();
-    text(`2. Zug: ${b?'rot':'gelb'}`,'Der Punkt fährt eine Stufe weiter hinunter.');await warte(250);
-    await fahre(k1,k2,b?BM_R:BM_G,700);weg=2;cnt[k]++;n++;last=k;
-    if(!ohne)raus.delete(j);sperre(false);mal();text()}
-  function los(k){if(busy)return;sperre(true);
-    if(k===1&&!ruhig()){einSpiel();return}
+  const D=ms=>ruhig()?1:ms;
+  async function schritt(){if(busy)return;busy=true;B.forEach(([b])=>{b.disabled=true});kr.disabled=true;
+    if(sch===0){raus.clear();z=[null,null];alt=[false,false];weg=0;
+      gi=Math.floor(Math.random()*10);gj=Math.floor(Math.random()*(ohne?9:10));if(ohne&&gj>=gi)gj++;
+      ga=rot(gi)?1:0;gb=rot(gj)?1:0;akt=pfade.findIndex(q=>q[0]===ga&&q[1]===gb);
+      const t=baum();bmBaumAb(Object.assign({},BO,t));gw=t.wurzel;gk1=gw.c[ga?0:1];
+      text(`${wer} zieht das 1. Gummibärli …`);
+      raus.add(gi);await fliege(gi,SB[gi][0],SB[gi][1],6.3,SL[0][0],SL[0][1]+6,14,D(650));z[0]=gi;mal();
+      text(`1. Zug: ${ga?'rot':'gelb'}`,`Im Baum geht der Punkt den Ast ${ohne?(ga?'4/10':'6/10'):(ga?'0,4':'0,6')} hinunter zu ${ga?'r':'g'}.`);await warte(D(250));
+      await fahre(gw,gk1,ga?BM_R:BM_G,D(700));weg=1;sch=1}
+    else if(sch===1){
+      if(ohne){text('Tom isst das 1. Gummibärli auf.','Jetzt sind nur noch 9 Gummibärli in der Schüssel, '+(ga?'davon 3 rote.':'davon 4 rote.'));
+        ess={u:0};await lauf(D(900),u=>{ess.u=u});ess=null;alt[0]=true}
+      else{text(`${wer} legt das Gummibärli zurück.`,'In der Schüssel sind wieder 4 rote und 6 gelbe. Im Feld „1. Zug“ bleibt nur die notierte Farbe.');alt[0]=true;
+        await fliege(gi,SL[0][0],SL[0][1]+6,14,SB[gi][0],SB[gi][1],6.3,D(1100));raus.delete(gi)}
+      sch=2}
+    else{text(`${wer} zieht das 2. Gummibärli …`);
+      raus.add(gj);await fliege(gj,SB[gj][0],SB[gj][1],6.3,SL[1][0],SL[1][1]+6,14,D(650));z[1]=gj;mal();
+      text(`2. Zug: ${gb?'rot':'gelb'}`,'Der Punkt fährt eine Stufe weiter hinunter.');await warte(D(250));
+      await fahre(gk1,gk1.c[gb?0:1],gb?BM_R:BM_G,D(700));weg=2;cnt[akt]++;n++;last=akt;
+      if(!ohne)raus.delete(gj);sch=0}
+    bt.textContent=LB();sperre(false);mal();if(!sch)text()}
+  function los(k){if(busy)return;sch=0;bt.textContent=LB();sperre(true);
     raus.clear();z=[null,null];alt=[false,false];weg=0;akt=-1;
     if(ruhig()){for(let j=0;j<k;j++)eins();sperre(false);mal();text();return}
     let rest=k;const pro=Math.max(1,Math.ceil(k/30));text(`${wer} spielt ${abZ(k,0)}-mal …`);
@@ -18244,6 +18255,223 @@ function pmKarte(f,hb,name,jahre,zeilen,quelle){const W=140,H=Math.min(180,Math.
   s+=svgT(166,36,name,{s:18,b:1})+svgT(166,58,jahre,{s:14,c:'#555'});
   zeilen.forEach((z,i)=>{s+=svgT(166,90+i*21,z,{s:14})});
   return s+svgT(10,H+28,quelle,{s:11,c:'#7b7d7d'})}
+
+/* ---------- patch136: M5 Vektoren und Geraden im Raum (Johannes 26.12., 16:02; „anschaulich, ev. lustige Animationen“, 16:39) ----------
+   r3V: Parallelprojektion, Achsen x nach vorn (zum Betrachter, schräg links unten), y nach rechts, z nach oben.
+   az = Drehung um die z-Achse (0° = genau von vorn), el = Blick von oben. P(p) = Bildpunkt, P.d(p) = Tiefe (größer = näher).
+   r3Fit passt Maßstab und Lage so an, dass alle Punkte pts in den Rahmen passen. */
+function r3V(az,el,sc,ox,oy){const a=az*Math.PI/180,e=el*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),ce=Math.cos(e),se=Math.sin(e);
+  const P=p=>[ox+sc*(-p[0]*sa+p[1]*ca),oy-sc*(p[2]*ce-(p[0]*ca+p[1]*sa)*se)];
+  P.d=p=>(p[0]*ca+p[1]*sa)*ce+p[2]*se;P.sc=sc;return P}
+function r3Fit(pts,az,el,R){const Q=r3V(az,el,1,0,0),q=pts.map(Q),xs=q.map(v=>v[0]),ys=q.map(v=>v[1]);
+  const mx=Math.min(...xs),Mx=Math.max(...xs),my=Math.min(...ys),My=Math.max(...ys),sc=Math.min((R[2]-R[0])/(Mx-mx||1),(R[3]-R[1])/(My-my||1));
+  return r3V(az,el,sc,R[0]+((R[2]-R[0])-sc*(Mx-mx))/2-sc*mx,R[1]+((R[3]-R[1])-sc*(My-my))/2-sc*my)}
+const r3I=v=>v;
+const r3L=(P,a,b,c,w,d)=>{const p=P(a),q=P(b);return svgL(p[0],p[1],q[0],q[1],c,w,d)};
+const r3Pf=(P,a,b,c,w,d)=>vkPf(r3I,r3I,P(a),P(b),c,w,d);
+const r3Poly=(P,ps,f,c,w,op)=>`<polygon points="${ps.map(p=>P(p).map(f1).join(',')).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}"${op!=null?` fill-opacity="${op}"`:''} stroke-linejoin="round"/>`;
+const r3Add=(a,b,k)=>[a[0]+(k??1)*b[0],a[1]+(k??1)*b[1],a[2]+(k??1)*b[2]];
+const r3Pkt=(P,p,c,r)=>{const q=P(p);return`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="${r||4.5}" fill="${c||'#222'}"/>`};
+const r3Tx=(P,p,t,o)=>{const q=P(p);return abT(q[0]+(o?.dx||0),q[1]+(o?.dy||0),t,{s:o?.s||14,a:o?.a||'middle',c:o?.c||'#222'})};
+const r3P=p=>`(${p.map(v=>vkZ(v)).join(' | ')})`;
+/* Quader/Spat aus Ecke A und Kanten a, b, c: Kanten der fernsten Ecke gestrichelt */
+function r3Spat(P,A,a,b,c,col,w){const V=[A,r3Add(A,a),r3Add(r3Add(A,a),b),r3Add(A,b)];const T=V.map(p=>r3Add(p,c));const all=[...V,...T];
+  let k=0,dm=1e9;all.forEach((p,i)=>{const d=P.d(p);if(d<dm){dm=d;k=i}});
+  const E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];let s='';
+  E.forEach(([i,j])=>{const h=i===k||j===k;s+=r3L(P,all[i],all[j],h?'#95a5a6':col||'#566573',h?1.4:(w||1.8),h?'5 4':'')});return s}
+/* Figuren: Spinne Lotti, Fliege, Paketdrohne, Kran, Kirchturm mit Storchennest, „Bumm!“ */
+function r3Spinne(x,y,s){s=s||1;let o='';const L=(a,b,c,d)=>o+=`<polyline points="${f1(x+a[0]*s)},${f1(y+a[1]*s)} ${f1(x+b[0]*s)},${f1(y+b[1]*s)} ${f1(x+c[0]*s)},${f1(y+c[1]*s)}" fill="none" stroke="#1b2631" stroke-width="${f1(1.6*s)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  [[-1,-3],[-1,-1],[-1,1],[-1,3]].forEach(([q,v],i)=>{L([-4,v*0.8],[-10,v*2-3],[-13,v*3+2]);L([4,v*0.8],[10,v*2-3],[13,v*3+2])});
+  o+=`<ellipse cx="${f1(x)}" cy="${f1(y+2*s)}" rx="${f1(6*s)}" ry="${f1(7*s)}" fill="#1b2631"/><circle cx="${f1(x)}" cy="${f1(y-6*s)}" r="${f1(4.6*s)}" fill="#1b2631"/>`;
+  o+=`<circle cx="${f1(x-1.9*s)}" cy="${f1(y-6.8*s)}" r="${f1(1.9*s)}" fill="#fff"/><circle cx="${f1(x+1.9*s)}" cy="${f1(y-6.8*s)}" r="${f1(1.9*s)}" fill="#fff"/><circle cx="${f1(x-1.6*s)}" cy="${f1(y-6.4*s)}" r="${f1(0.9*s)}" fill="#111"/><circle cx="${f1(x+2.2*s)}" cy="${f1(y-6.4*s)}" r="${f1(0.9*s)}" fill="#111"/>`;
+  return o+`<path d="M${f1(x-2*s)},${f1(y-3.6*s)} q${f1(2*s)},${f1(1.6*s)} ${f1(4*s)},0" fill="none" stroke="#fff" stroke-width="${f1(0.9*s)}" stroke-linecap="round"/>`}
+function r3Fliege(x,y,s){s=s||1;return`<ellipse cx="${f1(x-5*s)}" cy="${f1(y-5*s)}" rx="${f1(6*s)}" ry="${f1(3.4*s)}" transform="rotate(-30 ${f1(x-5*s)} ${f1(y-5*s)})" fill="#d6eaf8" fill-opacity=".85" stroke="#85929e" stroke-width="${f1(0.8*s)}"/>`+
+  `<ellipse cx="${f1(x+5*s)}" cy="${f1(y-5*s)}" rx="${f1(6*s)}" ry="${f1(3.4*s)}" transform="rotate(30 ${f1(x+5*s)} ${f1(y-5*s)})" fill="#d6eaf8" fill-opacity=".85" stroke="#85929e" stroke-width="${f1(0.8*s)}"/>`+
+  `<ellipse cx="${f1(x)}" cy="${f1(y+1*s)}" rx="${f1(3.6*s)}" ry="${f1(5.4*s)}" fill="#34495e"/><circle cx="${f1(x-2*s)}" cy="${f1(y-4*s)}" r="${f1(2*s)}" fill="#c0392b"/><circle cx="${f1(x+2*s)}" cy="${f1(y-4*s)}" r="${f1(2*s)}" fill="#c0392b"/>`}
+function r3Drohne(x,y,s,col){s=s||1;col=col||'#2e86c1';let o=`<line x1="${f1(x)}" y1="${f1(y+3*s)}" x2="${f1(x)}" y2="${f1(y+8*s)}" stroke="#555" stroke-width="${f1(1*s)}"/><rect x="${f1(x-4*s)}" y="${f1(y+8*s)}" width="${f1(8*s)}" height="${f1(6*s)}" fill="#d4a373" stroke="#8d5524" stroke-width="${f1(0.9*s)}"/>`;
+  [[-11,-1],[11,-1]].forEach(([dx,dy])=>{o+=svgL(x,y,x+dx*s,y+dy*s,'#333',2.2*s)+`<ellipse cx="${f1(x+dx*s)}" cy="${f1(y+(dy-2.2)*s)}" rx="${f1(7*s)}" ry="${f1(1.6*s)}" fill="#aeb6bf" fill-opacity=".9"/>`});
+  return o+`<rect x="${f1(x-5.5*s)}" y="${f1(y-3*s)}" width="${f1(11*s)}" height="${f1(6*s)}" rx="${f1(2.5*s)}" fill="${col}" stroke="#1b2631" stroke-width="${f1(0.9*s)}"/>`}
+function r3Bumm(x,y,s){s=s||1;let p='';for(let k=0;k<16;k++){const a=k*Math.PI/8,r=(k%2?11:22)*s;p+=(k?' ':'')+f1(x+r*Math.cos(a))+','+f1(y+r*Math.sin(a))}
+  return`<polygon points="${p}" fill="#f9e79f" stroke="#e67e22" stroke-width="2.2" stroke-linejoin="round"/>`+svgT(x,y+5*s,'Bumm!',{s:13*s,a:'middle',b:1,c:'#c0392b'})}
+/* Ansicht drehen: Schieberegler und Ziehen mit Maus oder Finger (waagrecht) */
+function r3Dreh(gd,get,set){gd.style.touchAction='pan-y';gd.style.cursor='grab';let st=null;
+  gd.addEventListener('pointerdown',e=>{st=[e.clientX,e.clientY,...get()];gd.style.cursor='grabbing'});
+  window.addEventListener('pointermove',e=>{if(!st||!gd.isConnected)return;const dx=e.clientX-st[0],dy=e.clientY-st[1];set(Math.max(5,Math.min(85,st[2]-dx*0.35)),e.pointerType==='touch'?st[3]:Math.max(8,Math.min(80,st[3]+dy*0.3)))});
+  window.addEventListener('pointerup',()=>{st=null;gd.style.cursor='grab'})}
+/* das Zimmer 6 m × 4 m × 3 m, Lotti sitzt in der Ecke O */
+const R3_Z=[6,5,3];
+function r3Zimmer(P,o){o=o||{};const [X,Y,Z]=R3_Z;let s='';
+  s+=r3Poly(P,[[0,0,0],[X,0,0],[X,Y,0],[0,Y,0]],'#f6ead8','#d5c4a1',1);
+  s+=r3Poly(P,[[0,0,0],[0,Y,0],[0,Y,Z],[0,0,Z]],'#eef3f7','#c8d3dc',1);
+  s+=r3Poly(P,[[0,0,0],[X,0,0],[X,0,Z],[0,0,Z]],'#f4f6f7','#c8d3dc',1);
+  /* Fenster in der Rückwand (x = 0) */
+  s+=r3Poly(P,[[0,1.8,1.2],[0,3.4,1.2],[0,3.4,2.5],[0,1.8,2.5]],'#d6eaf8','#5d6d7e',1.6,0.9)+r3L(P,[0,2.6,1.2],[0,2.6,2.5],'#5d6d7e',1.2)+r3L(P,[0,1.8,1.85],[0,3.4,1.85],'#5d6d7e',1.2);
+  /* nur die hinteren Wände: Die vorderen sind weggelassen wie bei einem Puppenhaus */
+  [[X,0,0],[0,Y,0]].forEach(p=>s+=r3L(P,p,[p[0],p[1],Z],'#aab7b8',1.3));
+  s+=r3L(P,[0,0,Z],[X,0,Z],'#aab7b8',1.3)+r3L(P,[0,Y,Z],[0,0,Z],'#aab7b8',1.3)+r3L(P,[X,0,0],[X,Y,0],'#aab7b8',1.3)+r3L(P,[X,Y,0],[0,Y,0],'#aab7b8',1.3);
+  /* Lampe an der Decke */
+  if(o.lampe!==false){const l=P([3,2,3]);s+=svgL(l[0],l[1],l[0],l[1]+10,'#555',1.4)+`<path d="M${f1(l[0]-9)},${f1(l[1]+19)} L${f1(l[0]-4)},${f1(l[1]+10)} L${f1(l[0]+4)},${f1(l[1]+10)} L${f1(l[0]+9)},${f1(l[1]+19)} Z" fill="#f7dc6f" stroke="#9a7d0a" stroke-width="1.2"/>`}
+  /* Achsen mit Metermarken */
+  if(o.achsen!==false){const A=[[X+1,0,0,'x'],[0,Y+1,0,'y'],[0,0,Z+0.9,'z']];
+    A.forEach(([a,b,c,t])=>{s+=r3Pf(P,[0,0,0],[a,b,c],'#1b2631',1.8);const q=P([a,b,c]);s+=abT(q[0]+(t==='x'?-6:t==='y'?10:0),q[1]+(t==='z'?-8:t==='x'?16:5),t,{s:16,c:'#1b2631'})});
+    for(let k=1;k<=X;k++){const q=P([k,0,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+(k%2===0||o.alle?svgT(q[0]-4,q[1]+15,String(k),{s:11,a:'end',c:'#555'}):'')}
+    for(let k=1;k<=Y;k++){const q=P([0,k,0]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0],q[1]+15,String(k),{s:11,a:'middle',c:'#555'})}
+    for(let k=1;k<=Z;k++){const q=P([0,0,k]);s+=`<circle cx="${f1(q[0])}" cy="${f1(q[1])}" r="2" fill="#1b2631"/>`+svgT(q[0]-6,q[1]+4,String(k),{s:11,a:'end',c:'#555'})}}
+  return s}
+const r3ZimmerPts=()=>{const [X,Y,Z]=R3_Z;return[[0,0,0],[X+1,0,0],[0,Y+1,0],[0,0,Z+1],[X,Y,Z],[X,0,Z],[0,Y,Z],[X,Y,0]]};
+/* Bild: Lotti in der Ecke, die Fliege am Fenster */
+function r3BildZimmer(fl){const P=r3Fit(r3ZimmerPts(),28,18,[30,22,530,318]);let s=r3Zimmer(P);
+  const F=[4,4,2],o=P([0,0,0]),f=P(F),g=P([4,4,0]);
+  s+=svgL(f[0],f[1],g[0],g[1],'#922b21',1.2,'4 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="8" ry="3" fill="#7f8c8d" opacity=".45"/>`;
+  if(fl){const L=[3,2,2.75],l=P(L);s+=r3Pf(P,F,L,'#7d3c98',3.4)+abT(l[0]-14,l[1]+20,'L = (3 | 2 | 3)',{s:14,a:'end',c:'#7d3c98'})+abT((f[0]+l[0])/2+16,(f[1]+l[1])/2+14,'FL',{s:14,a:'start',c:'#7d3c98'})}
+  s+=r3Spinne(o[0]+2,o[1]-14,1.25)+abT(o[0]-30,o[1]-24,'Lotti in O',{s:13,c:'#1b2631'});
+  s+=r3Fliege(f[0],f[1],1.3)+abT(f[0]+12,f[1]-14,'F = (4 | 4 | 2)',{s:14,a:'start',c:'#922b21'});
+  const m=(a,b,t,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,{s:13,c:'#7d6608'})};
+  if(!fl){m([0,5,0],[6,5,0],'6 m',16,12);m([6,0,0],[6,5,0],'5 m',0,18);m([0,5,0],[0,5,3],'3 m',18,0)}
+  return s}
+/* Animation: Punkte im Zimmer */
+ANIM.raum3d={unter:'Lottis Zimmer, 6 m lang, 5 m breit, 3 m hoch. Mit den Schiebereglern fliegt die Fliege: zuerst x Meter nach vorn (rot), dann y Meter nach rechts (grün), dann z Meter hinauf (blau). Ziehen am Bild oder der unterste Regler dreht die Ansicht.',init(box){
+  box.classList.add('par');let x=4,y=4,z=2,az=28,el=18;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const o=P([0,0,0]);
+    s+=r3Spinne(o[0]+2,o[1]-14,1.1);
+    const A=[x,0,0],B=[x,y,0],F=[x,y,z];
+    if(x>0)s+=r3Pf(P,[0,0,0],A,'#c0392b',3.4);if(y>0)s+=r3Pf(P,A,B,'#1e8449',3.4);if(z>0)s+=r3Pf(P,B,F,'#2e86c1',3.4);
+    if(z>0)s+=r3L(P,F,B,'#2e86c1',1,'3 3');
+    const f=P(F);s+=r3Fliege(f[0],f[1],1.2)+abT(f[0]+12,f[1]-12,'F = '+r3P(F),{s:15,a:'start',c:'#922b21'});
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Zimmer mit Lotti in der Ecke O. Die Fliege ist im Punkt F = ${r3P(F)}: ${abZ(x)} m nach vorn, ${abZ(y)} m nach rechts, ${abZ(z)} m hinauf.">${s}</svg>`;
+    pf.textContent='F = '+r3P(F);pd.textContent=`${abZ(x)} m nach vorn (x), ${abZ(y)} m nach rechts (y), ${abZ(z)} m hinauf (z).`+(x===4&&y===4&&z===2?' Hier sitzt die Fliege.':x===3&&y===2&&z===3?' Das ist die Lampe an der Decke.':x===6&&y===5&&z===0?' Das ist die vordere rechte Ecke am Boden.':'')}
+  const c=animCtl(box);
+  const sx=animSlider(c,'x',0,6,0.5,x,v=>'x = '+abZ(v),v=>{x=v;mal()}),sy=animSlider(c,'y',0,5,0.5,y,v=>'y = '+abZ(v),v=>{y=v;mal()}),sz=animSlider(c,'z',0,3,0.5,z,v=>'z = '+abZ(v),v=>{z=v;mal()});
+  const c2=animCtl(box);[['Fliege (4 | 4 | 2)',[4,4,2]],['Lampe (3 | 2 | 3)',[3,2,3]],['Ecke (6 | 5 | 0)',[6,5,0]]].forEach(([t,p])=>animBtn(c2,t,()=>{sx.set(p[0]);sy.set(p[1]);sz.set(p[2])}));
+  const sa=animSlider(c2,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});
+  r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
+/* Animation: Länge des Fadens |OF| in zwei Schritten mit Pythagoras */
+ANIM.betrag3d={unter:'Lotti spannt einen Faden von der Ecke O zur Fliege F = (4 | 4 | 2). Zwei rechtwinkelige Dreiecke liefern seine Länge: zuerst über den Boden, dann hinauf.',init(box){
+  box.classList.add('par');let st=1,az=28,el=18;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const TX={1:['1 Über den Boden','Von O zum Punkt G = (4 | 4 | 0) unter der Fliege: Die Katheten sind 4 m und 4 m, also |OG| = √(4² + 4²) = √32 ≈ 5,66 m.'],
+    2:['2 Hinauf','Von G geht es 2 m senkrecht hinauf zur Fliege. Das Dreieck O, G, F hat bei G einen rechten Winkel: |OF| = √(32 + 2²) = √36.'],
+    3:['3 Der Faden','Zusammen: |OF| = √(4² + 4² + 2²) = √36 = 6. Lottis Faden ist 6 m lang.']};
+  function ecke(P,a,b,c){const A=P(a),B=P(b),C=P(c),u=[A[0]-B[0],A[1]-B[1]],v=[C[0]-B[0],C[1]-B[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1,k=11;
+    const p1=[B[0]+u[0]/lu*k,B[1]+u[1]/lu*k],p2=[B[0]+u[0]/lu*k+v[0]/lv*k,B[1]+u[1]/lu*k+v[1]/lv*k],p3=[B[0]+v[0]/lv*k,B[1]+v[1]/lv*k];
+    return`<polyline points="${[p1,p2,p3].map(p=>p.map(f1).join(',')).join(' ')}" fill="none" stroke="#555" stroke-width="1.3"/>`}
+  function mal(){const P=r3Fit(r3ZimmerPts(),az,el,[30,22,530,318]);let s=r3Zimmer(P);const O=[0,0,0],G=[4,4,0],F=[4,4,2],X=[4,0,0];
+    s+=r3Pf(P,O,X,'#c0392b',2.6)+r3Pf(P,X,G,'#1e8449',2.6)+ecke(P,O,X,G);
+    const t=(a,b,txt,c,dx,dy)=>{const p=P(a),q=P(b);s+=abT((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,txt,{s:14,c})};
+    t(O,X,'4','#c0392b',-8,16);t(X,G,'4','#1e8449',10,16);
+    s+=r3L(P,O,G,'#7d3c98',st===1?3.4:2.2,st===1?'':'6 4');t(O,G,'√32','#7d3c98',8,-8);
+    if(st>=2){s+=r3Pf(P,G,F,'#2e86c1',3)+ecke(P,O,G,F);t(G,F,'2','#2e86c1',12,0)}
+    if(st===3){const o=P(O),f=P(F);s+=svgL(o[0],o[1],f[0],f[1],'#922b21',3.4)+abT((o[0]+f[0])/2-6,(o[1]+f[1])/2-12,'6 m',{s:16,c:'#922b21'})}
+    const o=P(O),f=P(F),g=P(G);s+=r3Spinne(o[0]+2,o[1]-14,1.05)+r3Fliege(f[0],f[1],1.15)+r3Pkt(P,G,'#555',3.5)+abT(g[0]+12,g[1]+4,'G',{s:14,a:'start'})+abT(f[0]+12,f[1]-10,'F',{s:15,a:'start',c:'#922b21'});
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(TX[st][1])}">${s}</svg>`;pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
+  const c=animCtl(box);[['1 Über den Boden',1],['2 Hinauf',2],['3 Der Faden',3]].forEach(([n,k])=>animBtn(c,n,()=>{st=k;mal()}));
+  const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
+/* Animation: Parallelepiped (Spat) ABCDEFGH aus a, b, c */
+const R3_SP={A:[3,0,0],a:[0,5,0],b:[-3,1,0],c:[-1,1,3]};
+function r3SpatEcken(){const {A,a,b,c}=R3_SP,B=r3Add(A,a),C=r3Add(B,b),D=r3Add(A,b);return{A,B,C,D,E:r3Add(A,c),F:r3Add(B,c),G:r3Add(C,c),H:r3Add(D,c)}}
+ANIM.spat={unter:'Ein Spat (Parallelepiped) aus den Kanten a (rot), b (grün) und c (blau). Wähle einen Weg: Er setzt sich aus Kanten zusammen, und der lila Pfeil ist ihre Summe.',init(box){
+  box.classList.add('par');let w=0,az=32,el=22;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const K=r3SpatEcken(),{a,b,c}=R3_SP,CO={a:'#c0392b',b:'#1e8449',c:'#2e86c1'},neg=v=>v.map(x=>-x);
+  const W=[null,['A','C',[['a',a],['b',b]],'[[→AC]] = [[→a]] + [[→b]]','Von A nach C: zuerst a, dann b.'],
+    ['A','G',[['a',a],['b',b],['c',c]],'[[→AG]] = [[→a]] + [[→b]] + [[→c]]','Von A nach G, quer durch den Spat: a, dann b, dann c hinauf.'],
+    ['H','F',[['a',a],['−b',neg(b)]],'[[→HF]] = [[→a]] − [[→b]]','Von H nach F: a vorwärts, dann b rückwärts, also − b.'],
+    ['E','C',[['a',a],['b',b],['−c',neg(c)]],'[[→EC]] = [[→a]] + [[→b]] − [[→c]]','Von E nach C: a, b, dann c hinunter, also − c.']];
+  function mal(){const pts=Object.values(K);const P=r3Fit(pts,az,el,[60,30,500,310]);let s=r3Spat(P,K.A,a,b,c,'#566573',1.8);
+    /* Grundkanten a, b, c an A */
+    if(!w){s+=r3Pf(P,K.A,K.B,CO.a,3.2)+r3Pf(P,K.A,K.D,CO.b,3.2)+r3Pf(P,K.A,K.E,CO.c,3.2);
+      const m=(p,q,t,co,dx,dy)=>{const u=P(p),v=P(q);s+=vkName((u[0]+v[0])/2+dx,(u[1]+v[1])/2+dy,t,{s:17,c:co})};m(K.A,K.B,'a',CO.a,0,20);m(K.A,K.D,'b',CO.b,-14,-6);m(K.A,K.E,'c',CO.c,-14,0)}
+    else{const [p,q,st]=W[w];let cur=K[p];st.forEach(([n,v])=>{const nx=r3Add(cur,v),k=n.replace('−',''),u=P(cur),z=P(nx);s+=r3Pf(P,cur,nx,CO[k],3.2,n.startsWith('−')?'7 4':'');s+=vkName((u[0]+z[0])/2+10,(u[1]+z[1])/2-8,n,{s:16,c:CO[k]});cur=nx});
+      s+=r3Pf(P,K[p],K[q],'#7d3c98',3.6)}
+    Object.entries(K).forEach(([n,p])=>{const q=P(p),cx=P([0.5,3.5,1.5]);const dx=q[0]-cx[0],dy=q[1]-cx[1],l=Math.hypot(dx,dy)||1;s+=r3Pkt(P,p,'#1b2631',3.2)+abT(q[0]+dx/l*15,q[1]+dy/l*15+5,n,{s:15})});
+    const tx=w?W[w][4]:'Die Kanten a, b und c an der Ecke A bestimmen den ganzen Spat. Gegenüberliegende Kanten sind gleich lang und parallel.';
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Spat ABCDEFGH. ${esc(tx)}">${s}</svg>`;
+    pf.innerHTML=w?richInline(W[w][3]):'Die drei Kanten';pd.textContent=tx}
+  const ct=animCtl(box);[['Kanten',0],['A nach C',1],['A nach G',2],['H nach F',3],['E nach C',4]].forEach(([n,k])=>animBtn(ct,n,()=>{w=k;mal()}));
+  const sa=animSlider(ct,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a2,e)=>{az=a2;el=e;sa.i.value=a2;mal()});mal()}};
+/* Drohnen: Boden 50 m × 60 m, Höhe bis 30 m. Die Drohnen fliegen vor allem nach rechts (y), damit man das Steigen gut sieht. */
+const R3_DA={P:[10,0,0],r:[2,6,3],c:'#2e86c1',n:'A'},R3_DB={P:[5,45,20],r:[3,-3,0],c:'#e67e22',n:'B'},R3_DC={P:[50,24,0],r:[-3,3,3],c:'#8e44ad',n:'C'};
+const R3_DAZ=22,R3_DEL=16;
+const r3DPts=()=>[[0,0,0],[52,0,0],[0,62,0],[52,62,0],[0,0,32],[52,62,32],[0,62,32]];
+function r3Boden(P,oben){let s=r3Poly(P,[[0,0,0],[52,0,0],[52,62,0],[0,62,0]],'#eaf4e4','#b7d3a8',1);
+  for(let k=10;k<52;k+=10)s+=r3L(P,[k,0,0],[k,62,0],'#d4e6c9',1);for(let k=10;k<62;k+=10)s+=r3L(P,[0,k,0],[52,k,0],'#d4e6c9',1);
+  s+=r3Pf(P,[0,0,0],[56,0,0],'#1b2631',1.6)+r3Pf(P,[0,0,0],[0,66,0],'#1b2631',1.6)+r3Pf(P,[0,0,0],[0,0,34],'#1b2631',1.6);
+  const q=P([56,0,0]),r=P([0,66,0]),z=P([0,0,34]);s+=abT(q[0]-4,q[1]+16,'x',{s:15})+abT(r[0]+10,r[1]+5,'y',{s:15})+abT(z[0],z[1]-8,'z',{s:15});
+  if(!oben)[10,20,30].forEach(k=>{const p=P([0,0,k]);s+=svgL(p[0]-3,p[1],p[0]+3,p[1],'#1b2631',1.4)+svgT(p[0]-6,p[1]+4,String(k),{s:11,a:'end',c:'#555'})});
+  const e=P([52,62,0]);return s+svgT(e[0]-6,e[1]+18,'1 Kästchen = 10 m',{s:11,a:'end',c:'#555'})}
+const r3Bahn=(D,t0,t1)=>[r3Add(D.P,D.r,t0),r3Add(D.P,D.r,t1)];
+function r3DrohneAn(P,p,c,label){const q=P(p),g=P([p[0],p[1],0]);return svgL(q[0],q[1],g[0],g[1],'#7f8c8d',1.2,'3 3')+`<ellipse cx="${f1(g[0])}" cy="${f1(g[1])}" rx="7" ry="2.6" fill="#7f8c8d" opacity=".45"/>`+r3Drohne(q[0],q[1],1.15,c)+(label?abT(q[0]+16,q[1]-6,label,{s:14,a:'start',c}):'')}
+function r3Lauf(box,sl,get,set,ende,tempo){let lauf=false;return()=>{if(lauf){lauf=false;return}lauf=true;if(get()>=ende)sl.set(0);let last=performance.now();
+  const f=n=>{if(!lauf||!box.isConnected)return;set(Math.min(ende,get()+(n-last)/1000*tempo));last=n;sl.i.value=get();sl.i.dispatchEvent(new Event('input'));if(get()<ende)requestAnimationFrame(f);else lauf=false};requestAnimationFrame(f)}}
+ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: X = (10 | 0 | 0) + t · (2; 6; 3), t in Sekunden, Koordinaten in Metern. Der Schatten zeigt, wo sie über dem Boden ist.',init(box){
+  box.classList.add('par');let t=0,az=R3_DAZ,el=R3_DEL;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA,X=r3Add(D.P,D.r,t);
+    const [p0,p1]=r3Bahn(D,0,10);s+=r3L(P,p0,p1,D.c,1.4,'6 5')+r3L(P,p0,X,D.c,3)+r3Pkt(P,D.P,D.c,4);
+    const q0=P(D.P);s+=abT(q0[0],q0[1]+18,'Start (10 | 0 | 0)',{s:12,a:'middle',c:D.c});
+    s+=r3DrohneAn(P,X,D.c,'X('+abZ(t)+') = '+r3P(X));
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Paketdrohne nach ${abZ(t)} Sekunden im Punkt ${r3P(X)}, ${abZ(X[2])} m hoch.">${s}</svg>`;
+    pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`}
+  const c=animCtl(box);const sl=animSlider(c,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
+  animBtn(c,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,2));
+  [0,5,10].forEach(k=>animBtn(c,'t = '+k,()=>sl.set(k)));
+  const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
+ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3). Wähle ein Paar, schau von oben und von der Seite und lass die Zeit laufen.',init(box){
+  box.classList.add('par');let paar='B',t=0,az=R3_DAZ,el=R3_DEL;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P,el>70);const A=R3_DA,D=paar==='B'?R3_DB:R3_DC;
+    [A,D].forEach(Q=>{const [p0,p1]=r3Bahn(Q,0,10);s+=r3L(P,p0,p1,Q.c,2.6)+r3L(P,[p0[0],p0[1],0],[p1[0],p1[1],0],Q.c,1,'4 4')});
+    const XA=r3Add(A.P,A.r,t),XD=r3Add(D.P,D.r,t);
+    if(paar==='B'&&el<=70){const m=r3Add(A.P,A.r,5),n=r3Add(R3_DB.P,R3_DB.r,5);s+=r3L(P,m,n,'#c0392b',2,'4 3')+r3Pkt(P,m,'#c0392b',3.5)+r3Pkt(P,n,'#c0392b',3.5);const u=P(m),v=P(n);s+=abT(Math.min(u[0],v[0])-26,(u[1]+v[1])/2+5,'5 m',{s:14,a:'end',c:'#c0392b'})}
+    else{const S=r3Add(A.P,A.r,8);s+=r3Pkt(P,S,'#c0392b',4.5);const q=P(S);s+=abT(q[0]-16,q[1]+26,'S = (26 | 48 | 24)',{s:13,a:'end',c:'#c0392b'})}
+    const zus=paar==='C'&&Math.abs(t-8)<0.26;
+    s+=r3DrohneAn(P,XA,A.c,'A')+r3DrohneAn(P,XD,D.c,paar);
+    if(zus){const q=P(XA);s+=r3Bumm(q[0],q[1]-6,1.4)}
+    const TX=paar==='B'?(el>80?'Von oben sieht es aus, als würden sich die Bahnen kreuzen.':'Von der Seite sieht man: Über dem Kreuzungspunkt ist B 20 m hoch, A nur 15 m. Die Bahnen sind windschief.')
+      :(zus?'Zusammenstoß! Beide Drohnen sind nach 8 s im Punkt S = (26 | 48 | 24).':'Die Bahnen schneiden einander im Punkt S = (26 | 48 | 24). A ist nach t = 8 s dort, C auch nach 8 s.');
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Bahnen der Drohnen A und ${paar} nach ${abZ(t)} Sekunden. ${esc(TX)}">${s}</svg>`;
+    pf.textContent=paar==='B'?'A und B: windschief':'A und C: schneidend';pd.textContent=`t = ${abZ(t)} s: A in ${r3P(XA)}, ${paar} in ${r3P(XD)}. ${TX}`}
+  const c=animCtl(box);animBtn(c,'A und B',()=>{paar='B';mal()});animBtn(c,'A und C',()=>{paar='C';mal()});
+  const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});
+  animBtn(c,'Schräg',()=>{el=R3_DEL;az=R3_DAZ;sa.i.value=az;mal()});animBtn(c,'Von oben',()=>{el=89;mal()});animBtn(c,'Von der Seite',()=>{el=4;az=8;sa.i.value=8;mal()});
+  const c2=animCtl(box);const sl=animSlider(c2,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
+  animBtn(c2,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,1.6));
+  [5,8].forEach(k=>animBtn(c2,'t = '+k,()=>sl.set(k)));
+  r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
+/* Bild: Liegt der Kran oder das Storchennest auf der Bahn? */
+function r3BildKran(){const P=r3Fit(r3DPts(),R3_DAZ,R3_DEL,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA;
+  /* Kirchturm mit Storchennest N = (20 | 30 | 18) */
+  const N=[20,30,18],t0=P([20,30,0]),t1=P([20,30,15.5]),n=P(N);
+  s+=`<rect x="${f1(t0[0]-9)}" y="${f1(t1[1])}" width="18" height="${f1(t0[1]-t1[1])}" fill="#e5e8e8" stroke="#7b7d7d" stroke-width="1.2"/>`+`<path d="M${f1(t1[0]-11)},${f1(t1[1])} L${f1(t1[0])},${f1(t1[1]-16)} L${f1(t1[0]+11)},${f1(t1[1])} Z" fill="#a04000"/>`;
+  s+=`<ellipse cx="${f1(n[0])}" cy="${f1(n[1]+2)}" rx="11" ry="4" fill="#8d6e63" stroke="#5d4037"/>`+`<ellipse cx="${f1(n[0]+1)}" cy="${f1(n[1]-4)}" rx="6" ry="4" fill="#fff" stroke="#555"/>`+svgL(n[0]+6,n[1]-6,n[0]+12,n[1]-5,'#e74c3c',2);
+  /* Kran, Spitze K = (28 | 54 | 27), die Drohne ist nach t = 9 s dort */
+  const K=[28,54,27],k0=P([28,54,0]),k1=P(K),kj=P([28,40,27]),kg=P([28,60,27]);
+  s+=svgL(k0[0],k0[1],k1[0],k1[1],'#d4ac0d',5)+svgL(kj[0],kj[1],kg[0],kg[1],'#d4ac0d',4)+svgL(k1[0],k1[1]-16,kj[0],kj[1],'#9a7d0a',1.2)+svgL(k1[0],k1[1]-16,kg[0],kg[1],'#9a7d0a',1.2)+svgL(k1[0],k1[1],k1[0],k1[1]-16,'#d4ac0d',3);
+  const [p0,p1]=r3Bahn(D,0,10);s+=r3L(P,p0,p1,D.c,2.8)+r3Pkt(P,D.P,D.c,4);const q0=P(D.P);s+=abT(q0[0],q0[1]+18,'Start (10 | 0 | 0)',{s:12,c:D.c});
+  s+=r3Pkt(P,K,'#c0392b',4.5)+abT(k1[0]+10,k1[1]-22,'K = (28 | 54 | 27)',{s:13,a:'start',c:'#c0392b'});
+  const X5=r3Add(D.P,D.r,5);s+=r3Pkt(P,X5,D.c,4);const x5=P(X5);
+  s+=abT(n[0]-16,n[1]-12,'N = (20 | 30 | 18)',{s:13,a:'end',c:'#6e2c00'})+abT(x5[0]+14,x5[1]+18,'X(5) = (20 | 30 | 15)',{s:13,a:'start',c:D.c});
+  const q=P(r3Add(D.P,D.r,2.5));s+=r3Drohne(q[0],q[1],1.1,D.c);return s}
+/* Bild: die vier Lagen zweier Geraden im Raum, je in einem Würfel */
+function r3BildLagen(){let s='';const Fx=[[10,10],[290,10],[10,175],[290,175]];
+  const T=[['schneidend','g ∩ h = {S}'],['windschief','g ∩ h = { }'],['parallel','g ∩ h = { }'],['ident','g = h']];
+  const L=[[[[0,0,0],[2,2,0]],[[2,0,0],[0,2,0]]],[[[2,-0.4,0],[2,2.4,0]],[[-0.4,0,2],[2.4,0,2]]],[[[2,-0.4,0],[2,2.4,0]],[[0,-0.4,2],[0,2.4,2]]],[[[2,-0.4,0],[2,2.4,0]],[[2,-0.4,0],[2,2.4,0]]]];
+  Fx.forEach(([x0,y0],k)=>{const W=[];for(const a of [0,2])for(const b of [0,2])for(const c of [0,2])W.push([a,b,c]);L[k].forEach(l=>W.push(...l));
+    const P=r3Fit(W,30,20,[x0+60,y0+34,x0+226,y0+146]);
+    s+=`<rect x="${x0}" y="${y0}" width="260" height="155" rx="8" fill="#fff" stroke="#d5d8dc"/>`+svgT(x0+12,y0+22,T[k][0],{s:15,b:1})+svgT(x0+248,y0+22,T[k][1],{s:14,a:'end',c:'#555'});
+    s+=r3Spat(P,[0,0,0],[2,0,0],[0,2,0],[0,0,2],'#d5d8dc',1.2);
+    const [g,h]=L[k];s+=r3L(P,g[0],g[1],'#2e86c1',3);s+=r3L(P,h[0],h[1],'#e67e22',3,k===3?'8 6':'');
+    const lg=P(g[1]),lh=P(h[1]);
+    if(k===3)s+=abT(lg[0]+10,lg[1]+4,'g = h',{s:15,a:'start',c:'#2e86c1'});
+    else s+=abT(lg[0]+10,lg[1]+4,'g',{s:15,a:'start',c:'#2e86c1'})+abT(lh[0]+10,lh[1]+(k===0?14:4),'h',{s:15,a:'start',c:'#e67e22'});
+    if(k===0){const S=P([1,1,0]);s+=`<circle cx="${f1(S[0])}" cy="${f1(S[1])}" r="4.5" fill="#c0392b"/>`+abT(S[0],S[1]+18,'S',{s:14,c:'#c0392b'})}});
+  return s}
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -18335,6 +18563,18 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ zimmer:{w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
+  unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
+  svg(){return r3BildZimmer(false)}},
+ 'zimmer-flug':{w:560,h:340,mw:460,alt:'Lottis Zimmer. Ein lila Pfeil führt von der Fliege im Punkt F = (4 | 4 | 2) zur Lampe L = (3 | 2 | 3) an der Decke.',
+  unter:'Die Fliege fliegt von F zur Lampe L.',
+  svg(){return r3BildZimmer(true)}},
+ drohnekran:{h:340,alt:'Eine grüne Fläche von 50 m mal 60 m mit Achsen x, y und z. Die Paketdrohne fliegt geradlinig vom Start (10 | 0 | 0) nach rechts und schräg nach oben. Weiter hinten auf ihrer Bahn steht ein Kran mit der Spitze K = (28 | 54 | 27). Davor steht ein Kirchturm mit einem Storchennest N = (20 | 30 | 18); die Drohne ist nach 5 Sekunden im Punkt (20 | 30 | 15), also 3 m unter dem Nest.',
+  unter:'Trifft die Drohne den Kran K? Und das Storchennest N am Kirchturm?',
+  svg(){return r3BildKran()}},
+ lagen3d:{h:340,alt:'Vier Würfel, in jedem zwei Geraden g (blau) und h (orange). Schneidend: Die Geraden kreuzen einander am Boden im Punkt S. Windschief: g liegt am Boden, h oben quer dazu, sie treffen einander nicht und sind nicht parallel. Parallel: zwei Kanten in gleicher Richtung, eine unten, eine oben. Ident: beide Geraden liegen aufeinander.',
+  unter:'Die vier Lagen zweier Geraden im Raum. Windschief gibt es nur im Raum: nicht parallel und trotzdem kein Schnittpunkt.',
+  svg(){return r3BildLagen()}},
  'portraet-laplace':{w:440,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
  'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
@@ -19097,7 +19337,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -19907,7 +20147,7 @@ const SK_KURZ = {
   ],
   'v-m5-mehrstufig': [
     '¶Spiel 100-mal und dann 1 000-mal',
-    '¶**Spiel 1-mal und schau zu:**'
+    '¶**Klick dich Zug für Zug durch ein Spiel:**'
   ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
