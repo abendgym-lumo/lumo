@@ -318,20 +318,28 @@ T('Worum geht es?', """Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in
 
 Geschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Pfeilen: addieren, vervielfachen, subtrahieren und Punkte auf einer Strecke bestimmen.""")
 
-T('Die Parallelogrammregel', """Motor und Strömung wirken gleichzeitig an derselben Stelle. Darum zeichnet man ihre Pfeile oft vom selben Punkt aus. **Wo findet man dann die Summe?**
+T('Die Parallelogrammregel', """Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**
 
 [[Klick]]
 
-[[Bild paregel]]
+[[Bild tanker]]
 
-Man ergänzt die beiden Pfeile zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→s]] genau an der Spitze von [[→b]]. Die Summe ist darum die Diagonale vom gemeinsamen Schaft aus.
+Beide Kräfte greifen im selben Punkt an, darum zeichnet man ihre Pfeile von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:
+
+~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]
+
+Der Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.
 
 > **Parallelogrammregel**
 > Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.
 
-Genauso setzt man in der Physik zwei Kräfte, die am selben Punkt ziehen, zu einer resultierenden Kraft zusammen.""")
+Auch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck.
 
-T('Vielfache als Pfeile', """In jeder Sekunde kommt die Fähre um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**
+Bei mehr als zwei Kräften hängt man alle Pfeile aneinander: Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Pfeils.
+
+[[Bild kraefte3]]""")
+
+T('Vielfache als Pfeile', """Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**
 
 [[Klick]]
 
@@ -340,13 +348,14 @@ T('Vielfache als Pfeile', """In jeder Sekunde kommt die Fähre um [[→v]] = [[v
 Die Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.
 
 > **Vielfaches r · [[→a]]**
-> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]]. Ein negatives r dreht die Richtung um.
+> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.
 
-| Zahl r | Pfeil von r · [[→a]] |
-| r = 2 | gleiche Richtung, doppelt so lang |
-| r = 0,5 | gleiche Richtung, halb so lang |
-| r = −1 | Gegenvektor: gleich lang, Gegenrichtung |
-| r = −2 | Gegenrichtung, doppelt so lang |
+| r > 0: gleiche Richtung | r < 0: Gegenrichtung |
+| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |
+| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |
+| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |
+
+Für r = 0 entsteht der Nullvektor.
 
 [[Animation vielfach]]""")
 
@@ -366,7 +375,11 @@ Die Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwä
 
 > **Subtrahieren**
 > ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])
-> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.""")
+> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.
+
+[[Bild differenz2]]
+
+Links: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen.""")
 
 T('Der Mittelpunkt einer Strecke', """Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**
 
@@ -405,7 +418,7 @@ A('Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte', ['m4-rp-differenz', 'm4
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |
-| Vielfaches r · [[→a]] | parallel zu [[→a]], für r = 2 doppelt so lang, für negatives r in die Gegenrichtung |
+| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |
 | Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |
 | Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |
 | Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |
@@ -415,9 +428,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-luecke', 'm4-rp-st-faehre'])
 
-PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Fähre auf dem Fluss mit Strömung, Mittelpunkt und Teilungspunkte als Brücke zur Parameterform.',
+PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.',
               'titel': 'Rechnen mit Pfeilen',
-              'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel (auch für Kräfte), Vielfache mit Animation, Subtrahieren als zweite Diagonale '
+              'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale '
                         '(gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.',
               'schritte': _s})
 

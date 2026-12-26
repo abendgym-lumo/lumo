@@ -453,10 +453,10 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Fähre auf dem Fluss mit Strömung, Mittelpunkt und Teilungspunkte als Brücke zur Parameterform.",
+  "v": 2,
+  "neu": "Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
   "titel": "Rechnen mit Pfeilen",
-  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel (auch für Kräfte), Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -466,12 +466,12 @@
    {
     "typ": "text",
     "titel": "Die Parallelogrammregel",
-    "text": "Motor und Strömung wirken gleichzeitig an derselben Stelle. Darum zeichnet man ihre Pfeile oft vom selben Punkt aus. **Wo findet man dann die Summe?**\n\n[[Klick]]\n\n[[Bild paregel]]\n\nMan ergänzt die beiden Pfeile zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→s]] genau an der Spitze von [[→b]]. Die Summe ist darum die Diagonale vom gemeinsamen Schaft aus.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nGenauso setzt man in der Physik zwei Kräfte, die am selben Punkt ziehen, zu einer resultierenden Kraft zusammen."
+    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man ihre Pfeile von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nAuch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck.\n\nBei mehr als zwei Kräften hängt man alle Pfeile aneinander: Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Pfeils.\n\n[[Bild kraefte3]]"
    },
    {
     "typ": "text",
     "titel": "Vielfache als Pfeile",
-    "text": "In jeder Sekunde kommt die Fähre um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]]. Ein negatives r dreht die Richtung um.\n\n| Zahl r | Pfeil von r · [[→a]] |\n| r = 2 | gleiche Richtung, doppelt so lang |\n| r = 0,5 | gleiche Richtung, halb so lang |\n| r = −1 | Gegenvektor: gleich lang, Gegenrichtung |\n| r = −2 | Gegenrichtung, doppelt so lang |\n\n[[Animation vielfach]]"
+    "text": "Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |\n\nFür r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]"
    },
    {
     "typ": "aufgaben",
@@ -485,7 +485,7 @@
    {
     "typ": "text",
     "titel": "Subtrahieren",
-    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms."
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.\n\n[[Bild differenz2]]\n\nLinks: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen."
    },
    {
     "typ": "text",
@@ -509,7 +509,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], für r = 2 doppelt so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
    },
    {
     "typ": "aufgaben",

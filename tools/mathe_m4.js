@@ -177,7 +177,7 @@
  {text:'Ein Funkmast M liegt so, dass L, K₁, K₂ und M der Reihe nach ein Parallelogramm bilden. Berechne die x-Koordinate von M.',f:'-1',u:'',tol:0.002,pkt:1,lsg:'M = L + [[→K₁K₂]] = (2 − 3 | 1 + 2) = (−1 | 3)\nx-Koordinate: −1',err:[['5','[[→K₁K₂]] = [[vek −3; 2]]. M = L + [[→K₁K₂]], also 2 + (−3) = −1.'],['11','Das ergibt ein anderes Viereck. Im Parallelogramm L K₁ K₂ M gilt [[→LM]] = [[→K₁K₂]], also M = L + [[→K₁K₂]].']]}],
  hint:'Spitze minus Schaft, Punkt plus Vektor, gegenüberliegende Seiten im Parallelogramm sind derselbe Vektor.'},
 /* --- Lernpfad 3 „Rechnen mit Pfeilen“ (v-m4-rechnen): Fähre auf dem Fluss --- */
-{id:'m4-rp-kraft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Kräfte',text:'Zwei Kräfte [[→F₁]] = [[vek 30; 40]] und [[→F₂]] = [[vek 50; −10]] (in Newton) ziehen am selben Punkt. Nach der Parallelogrammregel ist die resultierende Kraft ihre Summe. Berechne sie.',
+{id:'m4-rp-kraft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Kräfte',bild:'kraefte',text:'Zwei Kräfte [[→F₁]] = [[vek 30; 40]] und [[→F₂]] = [[vek 50; −10]] (in Newton) ziehen am selben Punkt. Nach der Parallelogrammregel ist die resultierende Kraft ihre Summe. Berechne sie.',
  tab:[['','[[→F₁]] + [[→F₂]]'],['1. Koordinate','?80'],['2. Koordinate','?30']],gen:0,
  fb:['30 + 50','40 + (−10)'],
  fe:{1:[['50','Achte auf das Vorzeichen: 40 + (−10) = 30.']]},
@@ -211,7 +211,7 @@
  hint:'T = A + 0,25 · [[→AB]]',
  lsg:'[[→AB]] = B − A = [[vek 8; 4]]\nT = A + 0,25 · [[→AB]] = (1 | 2) + [[vek 2; 1]] = (3 | 3)'},
 /* Selbsttest */
-{id:'m4-rp-st-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Der Pfeil von r · a',text:'[[→a]] ist ein Vektor, der nicht der Nullvektor ist, r ist eine reelle Zahl. Welche zwei Aussagen sind richtig?',
+{id:'m4-rp-st-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Vielfache eines Vektors',text:'[[→a]] ist ein Vektor, der nicht der Nullvektor ist, r ist eine reelle Zahl. Welche zwei Aussagen sind richtig?',
  opts:['Für r = −1 erhält man den Gegenvektor von [[→a]].','Für 0 < r < 1 ist der Pfeil von r · [[→a]] kürzer als der von [[→a]] und zeigt in dieselbe Richtung.','Für r < 0 ist der Pfeil von r · [[→a]] nicht parallel zu dem von [[→a]].','Für r = 2 ist der Pfeil von r · [[→a]] doppelt so lang und entgegengesetzt gerichtet.','r · [[→a]] ist eine Zahl.'],
  fb:['','','Auch für negatives r ist der Pfeil parallel, er zeigt nur in die Gegenrichtung.','Für positives r bleibt die Richtung gleich.','Zahl mal Vektor ergibt einen Vektor.'],
  hint:'Denk an die Animation: Was passiert mit dem Pfeil, wenn r negativ oder kleiner als 1 ist?',

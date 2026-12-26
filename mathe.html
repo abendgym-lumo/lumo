@@ -1757,7 +1757,7 @@ const BANK=[
  {text:'Ein Funkmast M liegt so, dass L, K₁, K₂ und M der Reihe nach ein Parallelogramm bilden. Berechne die x-Koordinate von M.',f:'-1',u:'',tol:0.002,pkt:1,lsg:'M = L + [[→K₁K₂]] = (2 − 3 | 1 + 2) = (−1 | 3)\nx-Koordinate: −1',err:[['5','[[→K₁K₂]] = [[vek −3; 2]]. M = L + [[→K₁K₂]], also 2 + (−3) = −1.'],['11','Das ergibt ein anderes Viereck. Im Parallelogramm L K₁ K₂ M gilt [[→LM]] = [[→K₁K₂]], also M = L + [[→K₁K₂]].']]}],
  hint:'Spitze minus Schaft, Punkt plus Vektor, gegenüberliegende Seiten im Parallelogramm sind derselbe Vektor.'},
 /* --- Lernpfad 3 „Rechnen mit Pfeilen“ (v-m4-rechnen): Fähre auf dem Fluss --- */
-{id:'m4-rp-kraft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Kräfte',text:'Zwei Kräfte [[→F₁]] = [[vek 30; 40]] und [[→F₂]] = [[vek 50; −10]] (in Newton) ziehen am selben Punkt. Nach der Parallelogrammregel ist die resultierende Kraft ihre Summe. Berechne sie.',
+{id:'m4-rp-kraft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Zwei Kräfte',bild:'kraefte',text:'Zwei Kräfte [[→F₁]] = [[vek 30; 40]] und [[→F₂]] = [[vek 50; −10]] (in Newton) ziehen am selben Punkt. Nach der Parallelogrammregel ist die resultierende Kraft ihre Summe. Berechne sie.',
  tab:[['','[[→F₁]] + [[→F₂]]'],['1. Koordinate','?80'],['2. Koordinate','?30']],gen:0,
  fb:['30 + 50','40 + (−10)'],
  fe:{1:[['50','Achte auf das Vorzeichen: 40 + (−10) = 30.']]},
@@ -1791,7 +1791,7 @@ const BANK=[
  hint:'T = A + 0,25 · [[→AB]]',
  lsg:'[[→AB]] = B − A = [[vek 8; 4]]\nT = A + 0,25 · [[→AB]] = (1 | 2) + [[vek 2; 1]] = (3 | 3)'},
 /* Selbsttest */
-{id:'m4-rp-st-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Der Pfeil von r · a',text:'[[→a]] ist ein Vektor, der nicht der Nullvektor ist, r ist eine reelle Zahl. Welche zwei Aussagen sind richtig?',
+{id:'m4-rp-st-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Vielfache eines Vektors',text:'[[→a]] ist ein Vektor, der nicht der Nullvektor ist, r ist eine reelle Zahl. Welche zwei Aussagen sind richtig?',
  opts:['Für r = −1 erhält man den Gegenvektor von [[→a]].','Für 0 < r < 1 ist der Pfeil von r · [[→a]] kürzer als der von [[→a]] und zeigt in dieselbe Richtung.','Für r < 0 ist der Pfeil von r · [[→a]] nicht parallel zu dem von [[→a]].','Für r = 2 ist der Pfeil von r · [[→a]] doppelt so lang und entgegengesetzt gerichtet.','r · [[→a]] ist eine Zahl.'],
  fb:['','','Auch für negatives r ist der Pfeil parallel, er zeigt nur in die Gegenrichtung.','Für positives r bleibt die Richtung gleich.','Zahl mal Vektor ergibt einen Vektor.'],
  hint:'Denk an die Animation: Was passiert mit dem Pfeil, wenn r negativ oder kleiner als 1 ist?',
@@ -7454,10 +7454,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Fähre auf dem Fluss mit Strömung, Mittelpunkt und Teilungspunkte als Brücke zur Parameterform.",
+  "v": 2,
+  "neu": "Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
   "titel": "Rechnen mit Pfeilen",
-  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel (auch für Kräfte), Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
+  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -7467,12 +7467,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Parallelogrammregel",
-    "text": "Motor und Strömung wirken gleichzeitig an derselben Stelle. Darum zeichnet man ihre Pfeile oft vom selben Punkt aus. **Wo findet man dann die Summe?**\n\n[[Klick]]\n\n[[Bild paregel]]\n\nMan ergänzt die beiden Pfeile zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→s]] genau an der Spitze von [[→b]]. Die Summe ist darum die Diagonale vom gemeinsamen Schaft aus.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nGenauso setzt man in der Physik zwei Kräfte, die am selben Punkt ziehen, zu einer resultierenden Kraft zusammen."
+    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man ihre Pfeile von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nAuch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck.\n\nBei mehr als zwei Kräften hängt man alle Pfeile aneinander: Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Pfeils.\n\n[[Bild kraefte3]]"
    },
    {
     "typ": "text",
     "titel": "Vielfache als Pfeile",
-    "text": "In jeder Sekunde kommt die Fähre um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]]. Ein negatives r dreht die Richtung um.\n\n| Zahl r | Pfeil von r · [[→a]] |\n| r = 2 | gleiche Richtung, doppelt so lang |\n| r = 0,5 | gleiche Richtung, halb so lang |\n| r = −1 | Gegenvektor: gleich lang, Gegenrichtung |\n| r = −2 | Gegenrichtung, doppelt so lang |\n\n[[Animation vielfach]]"
+    "text": "Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |\n\nFür r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]"
    },
    {
     "typ": "aufgaben",
@@ -7486,7 +7486,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Subtrahieren",
-    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms."
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.\n\n[[Bild differenz2]]\n\nLinks: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen."
    },
    {
     "typ": "text",
@@ -7510,7 +7510,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], für r = 2 doppelt so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
    },
    {
     "typ": "aufgaben",
@@ -19138,7 +19138,7 @@ function vkFluss(x,y,w,h){let s=`<rect x="${x}" y="${y}" width="${w}" height="${
 function vkBoot(x,y,c){return`<g transform="translate(${f1(x)},${f1(y)})"><path d="M-11,-3 L11,-3 L7,5 L-7,5 Z" fill="${c||'#c0392b'}" stroke="#7b241c" stroke-width="1"/><rect x="-5" y="-9" width="9" height="6" fill="#fff" stroke="#7b241c" stroke-width="1"/></g>`}
 const vkZ=v=>(v<0?'−':'')+abZ(Math.abs(v));
 
-ANIM.vielfach={unter:'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue r · [[→a]]. Beide beginnen im selben Punkt.',init(box){
+ANIM.vielfach={unter:'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], gleich daneben der blaue Pfeil r · [[→a]]. Die weißen Striche zeigen, wie oft [[→a]] in den blauen Pfeil passt.',init(box){
   box.classList.add('par');const a=[2,1],P0=[4,3],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let r=2;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -19146,13 +19146,18 @@ ANIM.vielfach={unter:'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue r �
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
   [['r = 2',2],['r = 0,5',0.5],['r = −1',-1],['r = −2',-2]].forEach(([t,v])=>animBtn(d2,t,()=>S.set(v)));
   const F=vkGitter(G),X=F.X,Y=F.Y;
+  /* Der graue Pfeil liegt 15 px neben der Geraden (Normalrichtung nach links oben), damit er nie vom blauen verdeckt wird */
+  const ex=X(1)-X(0),ey=Y(1)-Y(0),dl=Math.hypot(2*ex,ey),nx=ey/dl*15,ny=-2*ex/dl*15,Xo=x=>X(x)+nx,Yo=y=>Y(y)+ny;
   function mal(){let s=F.s;const Q=[P0[0]+r*a[0],P0[1]+r*a[1]],A=[P0[0]+a[0],P0[1]+a[1]];
     s+=`<line x1="${f1(X(P0[0]-2.5*a[0]))}" y1="${f1(Y(P0[1]-2.5*a[1]))}" x2="${f1(X(P0[0]+3.5*a[0]))}" y2="${f1(Y(P0[1]+3.5*a[1]))}" stroke="#bbb" stroke-width="1.2" stroke-dasharray="5 5"/>`;
-    if(r!==0)s+=vkPf(X,Y,P0,Q,'#1f4e9e',4.5,null,0.9);
-    s+=vkPf(X,Y,P0,A,'#555',2.4);s+=vkPkt(X,Y,P0,'','#222');
-    s+=vkName(X(A[0])-10,Y(A[1])-24,'a',{s:15,c:'#555',a:'end'});
-    if(r!==0&&r!==1){const lx=X(Q[0])+(r>0?10:-46),ly=Y(Q[1])+(r>0?-10:24);s+=svgT(lx,ly,'r ·',{s:15,c:'#1f4e9e',bg:'#fff'})+vkName(lx+26,ly,'a',{s:15,c:'#1f4e9e',a:'start'})}
-    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Pfeil von a gleich (2; 1) in grau und Pfeil von ${vkZ(r)} mal a in blau, beide im selben Punkt beginnend">${s}</svg>`;
+    if(r!==0){s+=vkPf(X,Y,P0,Q,'#1f4e9e',4.5);
+      const sg=r>0?1:-1;for(let k=1;k<Math.abs(r)-0.01;k++){const px=X(P0[0]+sg*k*a[0]),py=Y(P0[1]+sg*k*a[1]);
+        s+=`<line x1="${f1(px-nx*0.5)}" y1="${f1(py-ny*0.5)}" x2="${f1(px+nx*0.5)}" y2="${f1(py+ny*0.5)}" stroke="#fff" stroke-width="2.6"/>`}}
+    s+=`<line x1="${f1(X(P0[0]))}" y1="${f1(Y(P0[1]))}" x2="${f1(Xo(P0[0]))}" y2="${f1(Yo(P0[1]))}" stroke="#777" stroke-width="1.2" stroke-dasharray="2 2"/>`;
+    s+=vkPf(Xo,Yo,P0,A,'#555',2.6);s+=vkPkt(X,Y,P0,'','#222');
+    s+=vkName(Xo((P0[0]+A[0])/2)-4,Yo((P0[1]+A[1])/2)-12,'a',{s:15,c:'#555',a:'end'});
+    if(r!==0&&r!==1){const lx=X(Q[0])+(r>0?10:8),ly=Y(Q[1])+(r>0?18:26);s+=svgT(lx,ly,'r ·',{s:15,c:'#1f4e9e',bg:'#fff'})+vkName(lx+22,ly,'a',{s:15,c:'#1f4e9e',a:'start'})}
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Grauer Pfeil von a gleich (2; 1) und gleich daneben blauer Pfeil von ${vkZ(r)} mal a, beide im selben Punkt beginnend">${s}</svg>`;
     pf.innerHTML=richInline(`${vkZ(r)} · [[vek 2; 1]] = [[vek ${vkZ(r*2)}; ${vkZ(r)}]]`);
     const ab=Math.abs(r),wie=ab===1?'gleich lang wie [[→a]]':ab===0.5?'halb so lang wie [[→a]]':abZ(ab)+'-mal so lang wie [[→a]]';
     pd.innerHTML=richInline(r===0?'r = 0: Es entsteht der Nullvektor (0; 0), es gibt keinen Pfeil.':r===1?'r = 1: derselbe Vektor wie [[→a]].':r===-1?'r = −1: gleich lang, aber entgegengesetzt gerichtet. Das ist der Gegenvektor −[[→a]].':
@@ -20639,14 +20644,67 @@ const BILDER={
    const zl=(y,n,c,v,t)=>{let o=vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16});const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(394,y+6,t,{s:13,c:'#333'})};
    s+=svgT(318,52,'1 Kästchen = 1 m/s',{s:12,c:'#555'});
    s+=zl(96,'b','#8a6d00',['0','3'],'eigene Geschwindigkeit')+zl(166,'s','#1f4e9e',['2','0'],'Strömung')+zl(236,'v','#c0392b',['2','3'],'tatsächlich');return s}},
- paregel:{h:300,alt:'Parallelogrammregel: Die Pfeile b und s beginnen beide im Anleger A. Gestrichelte Kopien ergänzen sie zum Parallelogramm. Die Diagonale von A aus ist b plus s gleich v.',
-  svg:()=>{let s='';const F=vkGitter({x0:0,x1:4,y0:0,y1:4,u:52,ox:60,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0],b=[0,3],sv=[2,0],v=[2,3];
+ paregel:{h:300,alt:'Parallelogrammregel: Die Pfeile b gleich minus 1, 3 (schräg gegen die Strömung) und s gleich 2, 0 beginnen beide im Anleger A. Gestrichelte Kopien ergänzen sie zu einem schiefen Parallelogramm. Die Diagonale von A aus ist b plus s gleich v gleich 1, 3.',
+  svg:()=>{let s='';const F=vkGitter({x0:-2,x1:3,y0:0,y1:4,u:52,ox:24,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0],b=[-1,3],sv=[2,0],v=[1,3];
    s+=`<polygon points="${[A,sv,v,b].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
    s+=vkPf(X,Y,b,v,'#1f4e9e',2.4,'7 5')+vkPf(X,Y,sv,v,'#b7950b',2.4,'7 5')+vkPf(X,Y,A,v,'#c0392b',3.8)+vkPf(X,Y,A,b,'#b7950b',3.6)+vkPf(X,Y,A,sv,'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul');
-   s+=vkName(X(0)-12,Y(1.6),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(1)+8,Y(1.5)-6,'v',{s:17,c:'#c0392b',a:'end',b:1});
-   s+=svgT(300,60,'Beide Pfeile beginnen in A.',{s:14})+svgT(300,82,'Gestrichelte Kopien ergänzen sie',{s:13,c:'#555'})+svgT(300,100,'zu einem Parallelogramm.',{s:13,c:'#555'});
-   s+=svgT(300,150,'Die Summe ist die Diagonale',{s:14})+svgT(300,170,'vom gemeinsamen Schaft A aus:',{s:14});
-   s+=vkName(318,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(338,222,'+',{s:18,a:'middle'})+vkName(358,222,'s',{s:18,c:'#1f4e9e',b:1})+svgT(380,222,'=',{s:18,a:'middle'})+vkName(402,222,'v',{s:18,c:'#c0392b',b:1});return s}},
+   s+=vkName(X(-0.5)-12,Y(1.5),'b',{s:17,c:'#8a6d00',a:'end',b:1})+vkName(X(1),Y(0)+24,'s',{s:17,c:'#1f4e9e',b:1})+vkName(X(0.5)+14,Y(1.5)+6,'v',{s:17,c:'#c0392b',a:'start',b:1});
+   s+=svgT(312,60,'Beide Pfeile beginnen in A.',{s:14})+svgT(312,82,'Gestrichelte Kopien ergänzen sie',{s:13,c:'#555'})+svgT(312,100,'zu einem Parallelogramm.',{s:13,c:'#555'});
+   s+=svgT(312,150,'Die Summe ist die Diagonale',{s:14})+svgT(312,170,'vom gemeinsamen Schaft A aus:',{s:14});
+   s+=vkName(330,222,'b',{s:18,c:'#8a6d00',b:1})+svgT(350,222,'+',{s:18,a:'middle'})+vkName(370,222,'s',{s:18,c:'#1f4e9e',b:1})+svgT(392,222,'=',{s:18,a:'middle'})+vkName(414,222,'v',{s:18,c:'#c0392b',b:1});return s}},
+ /* Aufgabe m4-rp-kraft (patch142): Kräfteparallelogramm, 1 Kästchen = 10 N */
+ kraefte:{w:300,h:252,alt:'Kräfteparallelogramm: Vom Punkt P zieht F1 gleich 30, 40 schräg nach oben und F2 gleich 50, minus 10 flach nach rechts unten. Gestrichelte Kopien ergänzen die beiden Pfeile zu einem Parallelogramm. Die resultierende Kraft F1 plus F2 ist die rote Diagonale von P aus. Ein Kästchen entspricht 10 N.',
+  svg:()=>{let s='';const F=vkGitter({x0:0,x1:9,y0:-2,y1:5,u:28,ox:24,oy:222,lab:false}),X=F.X,Y=F.Y;s+=F.s;const P=[0,0],f1v=[3,4],f2v=[5,-1],r=[8,3];
+   s+=`<polygon points="${[P,f2v,r,f1v].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
+   s+=vkPf(X,Y,f1v,r,'#1f4e9e',2.2,'7 5')+vkPf(X,Y,f2v,r,'#b7950b',2.2,'7 5')+vkPf(X,Y,P,r,'#c0392b',3.6)+vkPf(X,Y,P,f1v,'#b7950b',3.4)+vkPf(X,Y,P,f2v,'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','ul');
+   s+=vkName(X(1.5)-10,Y(2)-4,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2.5),Y(-0.5)+22,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.2),Y(1.1),'F₁',{s:15,c:'#c0392b',b:1})+svgT(X(5.2)+18,Y(1.1),'+',{s:15,a:'middle',c:'#c0392b'})+vkName(X(5.2)+36,Y(1.1),'F₂',{s:15,c:'#c0392b',b:1});
+   s+=svgT(24,246,'1 Kästchen = 10 N',{s:13,c:'#555'});return s}},
+ /* M4 Rechnen mit Pfeilen (patch142): Subtrahieren als Gegenvektor anhängen und als zweite Diagonale; mehrere Kräfte aneinanderhängen */
+ differenz2:{h:262,alt:'Links: Der Pfeil von a minus b entsteht, wenn man b umdreht und den Gegenvektor minus b an die Spitze von a hängt. Rechts: Parallelogramm ABCD mit a gleich Vektor AB und b gleich Vektor AD. Die Diagonale von A nach C ist a plus b, die Diagonale von D nach B ist a minus b.',
+  svg:()=>{let s='';const u=32,cb='#1f4e9e',cg='#b7950b',cs='#1e8449',cd='#c0392b',a=[4,1],b=[1,3];
+   const L=(ox,oy)=>[x=>ox+x*u,y=>oy-y*u];
+   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
+   const zwei=(x,y,t1,op,t2,c)=>nm(x,y,t1,c,{a:'start'})+svgT(x+18,y,op,{s:16,c,a:'start'})+nm(x+32,y,t2,c,{a:'start'});
+   let [X,Y]=L(40,170);
+   s+=svgT(20,24,'b umdrehen und an a hängen',{s:14});
+   s+=vkPf(X,Y,[0,0],b,cg,2,'5 4',0.55)+nm(X(0.5)-8,Y(1.5),'b',cg,{a:'end'});
+   s+=vkPf(X,Y,[0,0],[a[0]-b[0],a[1]-b[1]],cd,3.6)+vkPf(X,Y,[0,0],a,cb,3.4)+vkPf(X,Y,a,[a[0]-b[0],a[1]-b[1]],cg,3.4);
+   s+=nm(X(2),Y(0.5)-12,'a',cb)+svgT(X(3.5)+12,Y(-0.5)+4,'−',{s:16,c:'#8a6d00',a:'start'})+nm(X(3.5)+24,Y(-0.5)+4,'b',cg,{a:'start'})+zwei(X(1)-10,Y(-1)+26,'a','−','b',cd)+vkPkt(X,Y,[0,0],'','#222');
+   [X,Y]=L(300,170);const A=[0,0],B=a,D=b,C=[a[0]+b[0],a[1]+b[1]];
+   s+=svgT(290,24,'Beide Diagonalen',{s:14});
+   s+=`<polygon points="${[A,B,C,D].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#f4f6f7"/>`;
+   s+=vkPf(X,Y,D,C,cb,2,'6 4')+vkPf(X,Y,B,C,cg,2,'6 4')+vkPf(X,Y,A,B,cb,3)+vkPf(X,Y,A,D,cg,3)+vkPf(X,Y,A,C,cs,3.4)+vkPf(X,Y,D,B,cd,3.4);
+   s+=vkPkt(X,Y,A,'A','#222','ul')+vkPkt(X,Y,B,'B','#222','ur')+vkPkt(X,Y,C,'C','#222','or')+vkPkt(X,Y,D,'D','#222','ol');
+   s+=nm(X(2),Y(0.5)+24,'a',cb)+nm(X(0.5)-10,Y(1.5),'b',cg,{a:'end'})+svgT(290,222,'grün:',{s:13,c:cs,b:1})+zwei(334,222,'a','+','b',cs)+svgT(388,222,'von A nach C',{s:13,c:'#333'})+svgT(290,246,'rot:',{s:13,c:cd,b:1})+zwei(334,246,'a','−','b',cd)+svgT(388,246,'von D nach B',{s:13,c:'#333'});
+   return s}},
+ kraefte3:{h:250,alt:'Links: Drei Kräfte F1, F2 und F3 greifen im Punkt P an. Rechts: Dieselben drei Pfeile aneinandergehängt. Die Gesamtkraft führt vom Schaft des ersten Pfeils zur Spitze des letzten.',
+  svg:()=>{let s='';const u=27,c1='#b7950b',c2='#1f4e9e',c3='#8e44ad',cg='#c0392b',f1v=[1,3],f2v=[4,1],f3v=[1,-3];
+   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
+   let ox=48,oy=142,X=x=>ox+x*u,Y=y=>oy-y*u;
+   s+=svgT(20,24,'Drei Kräfte ziehen in P',{s:14});
+   s+=vkPf(X,Y,[0,0],[6,1],cg,3.2,'6 4',0.8)+vkPf(X,Y,[0,0],f1v,c1,3.2)+vkPf(X,Y,[0,0],f2v,c2,3.2)+vkPf(X,Y,[0,0],f3v,c3,3.2)+vkPkt(X,Y,[0,0],'P','#222','l');
+   s+=nm(X(0.5)-8,Y(1.8),'F₁',c1,{a:'end'})+nm(X(3.4),Y(1)-12,'F₂',c2)+nm(X(0.6)-8,Y(-2),'F₃',c3,{a:'end'})+nm(X(5)+4,Y(0.2)+24,'F',cg,{a:'start'})+svgT(X(5)+15,Y(0.2)+29,'ges',{s:11,c:cg,a:'start'});
+   s+=svgT(262,128,'⇔',{s:26,a:'middle',c:'#555'});
+   ox=300;oy=142;
+   s+=svgT(290,24,'Pfeile aneinanderhängen',{s:14});
+   const P1=f1v,P2=[5,4],P3=[6,1];
+   s+=vkPf(X,Y,[0,0],P3,cg,3.6)+vkPf(X,Y,[0,0],P1,c1,3.2)+vkPf(X,Y,P1,P2,c2,3.2)+vkPf(X,Y,P2,P3,c3,3.2)+vkPkt(X,Y,[0,0],'P','#222','l');
+   s+=nm(X(0.5)-8,Y(1.8),'F₁',c1,{a:'end'})+nm(X(3),Y(3.5)+24,'F₂',c2)+nm(X(5.5)+10,Y(2.5),'F₃',c3,{a:'start'})+nm(X(3.2),Y(0.55)+24,'F',cg)+svgT(X(3.2)+8,Y(0.55)+30,'ges',{s:11,c:cg,a:'start'});
+   return s}},
+ /* M4 Parallelogrammregel (patch142, Idee Johannes 26.12.): Tanker von zwei Schleppbooten gezogen, 1 Kästchen = 100 kN */
+ tanker:{w:470,h:262,alt:'Draufsicht: Ein Tanker liegt links, sein Bug ist der Punkt P. Zwei Schleppboote ziehen an Seilen: F1 gleich 300, 200 schräg nach oben, F2 gleich 400, minus 100 leicht nach unten. Gestrichelte Kopien ergänzen die Kraftpfeile zu einem Parallelogramm. Die Gesamtkraft F gleich 700, 100 ist die rote Diagonale von P aus. Ein Kästchen entspricht 100 kN.',
+  svg:()=>{let s='';const u=34,ox=176,oy=150,X=x=>ox+x*u,Y=y=>oy-y*u,P=[0,0],F1=[3,2],F2=[4,-1],F=[7,1];
+   for(let x=-5;x<=8;x++)s+=svgL(X(x),Y(-3),X(x),Y(4),'#eef2f4',1);for(let y=-3;y<=4;y++)s+=svgL(X(-5),Y(y),X(8),Y(y),'#eef2f4',1);
+   const pts=a=>a.map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ');
+   s+=`<polygon points="${pts([[-4.6,0.55],[-0.9,0.55],[0,0],[-0.9,-0.55],[-4.6,-0.55]])}" fill="#95a5a6" stroke="#5d6d7e" stroke-width="1.5"/>`;
+   s+=`<rect x="${f1(X(-4.3))}" y="${f1(Y(0.35))}" width="${f1(0.9*u)}" height="${f1(0.7*u)}" fill="#ecf0f1" stroke="#5d6d7e"/>`+svgT(X(-2.4),Y(0)+5,'Tanker',{s:12,a:'middle',c:'#fff',b:1});
+   const boot=(p,d)=>{const l=Math.hypot(d[0],d[1]),ux=d[0]/l,uy=d[1]/l,nx=-uy,ny=ux,q=(a,b)=>[p[0]+ux*a+nx*b,p[1]+uy*a+ny*b];
+     return svgL(X(0),Y(0),X(p[0]-ux*0.45),Y(p[1]-uy*0.45),'#7f8c8d',1.3,'3 3')+`<polygon points="${pts([q(-0.45,0.22),q(0.2,0.22),q(0.5,0),q(0.2,-0.22),q(-0.45,-0.22)])}" fill="#e67e22" stroke="#a04000" stroke-width="1.2"/>`};
+   s+=boot([F1[0]*1.45,F1[1]*1.45],F1)+boot([F2[0]*1.38,F2[1]*1.38],F2);
+   s+=`<polygon points="${pts([P,F1,F,F2])}" fill="#fdebd0" opacity=".55"/>`;
+   s+=vkPf(X,Y,F1,F,'#1f4e9e',2.2,'7 5')+vkPf(X,Y,F2,F,'#b7950b',2.2,'7 5')+vkPf(X,Y,P,F,'#c0392b',3.8)+vkPf(X,Y,P,F1,'#b7950b',3.4)+vkPf(X,Y,P,F2,'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','o');
+   s+=vkName(X(1.5)-8,Y(1)-10,'F₁',{s:16,c:'#8a6d00',a:'end',b:1})+vkName(X(2),Y(-0.5)+24,'F₂',{s:16,c:'#1f4e9e',b:1})+vkName(X(5.4),Y(0.77)+26,'F',{s:16,c:'#c0392b',b:1});
+   s+=svgT(X(-5),254,'1 Kästchen = 100 kN',{s:13,c:'#555'});return s}},
  quer:{h:300,alt:'Die Fähre soll genau quer fahren. Vom Anleger A zeigt der rote Pfeil v gleich 0, 4 nach oben, der blaue Pfeil s gleich 2, 0 nach rechts. Der gelbe Pfeil v minus s führt von der Spitze von s zur Spitze von v. Gestrichelt dieselbe Richtung von A aus: Die Fähre steuert schräg gegen die Strömung.',
   svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:-2,x1:3,y0:0,y1:4,u:50,ox:40,oy:262,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
    s+=vkPf(X,Y,A,[-2,4],'#b7950b',2.6,'7 5')+vkPf(X,Y,A,[0,4],'#c0392b',3.6)+vkPf(X,Y,A,[2,0],'#1f4e9e',3.6)+vkPf(X,Y,[2,0],[0,4],'#b7950b',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkBoot(X(0),Y(0)-8,'#c0392b');
@@ -22278,7 +22336,7 @@ const SK_FOTO = {
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
-  vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang.' },
+  vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },
   pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
