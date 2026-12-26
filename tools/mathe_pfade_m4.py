@@ -683,6 +683,124 @@ PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Segelboot a
                         'liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 6  Lage zweier Geraden (AG 3.4, AG 3.3): schneidend, parallel, ident, Schnittpunkt, Treffen bei Bewegungen, rechter Winkel
+#    Roter Faden: Segelboot g: X = (2 | 1) + t · (3; 4) und Motorboot h: X = (6 | 13) + s · (2; −4), Stunden nach 10 Uhr,
+#    Schnittpunkt S = (8 | 9) mit t = 2 (12 Uhr) und s = 1 (11 Uhr): kein Zusammenstoß. Kajak k parallel, Ruderboot m ident.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Auf dem See aus dem [[Lernpfad: Geraden in Parameterform]] ist um 10 Uhr auch ein Motorboot unterwegs. Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], das Motorboot auf h: X = (6 | 13) + s · [[vek 2; −4]], t und s jeweils in Stunden nach 10 Uhr. **Kreuzen sich die Kurse? Und stoßen die Boote zusammen?**
+
+[[Klick]]
+
+[[Bild zweiboote]]
+
+Die Kurse sind zwei Geraden. Ein gemeinsamer Punkt kann auf g zu einem anderen Parameterwert gehören als auf h. Darum verwendet man für die zweite Gerade einen anderen Buchstaben, hier s statt t.
+
+In diesem Lernpfad bestimmst du, wie zwei Geraden zueinander liegen, berechnest Schnittpunkte und prüfst, ob sich zwei Bewegungen wirklich treffen.""")
+
+T('Drei mögliche Lagen', """**Wie können zwei Geraden in der Ebene zueinander liegen?**
+
+[[Klick]]
+
+[[Bild lagen]]
+
+Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:
+
+| Richtungsvektoren | Liegt Q auf g? | Lage |
+| nicht parallel | nicht nötig | schneidend |
+| parallel | nein | parallel, nicht ident |
+| parallel | ja | ident |
+
+> **Lage zweier Geraden**
+> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt.
+
+Beim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander.""")
+
+T('Parallel oder ident?', """Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs g des Segelboots?**
+
+[[Klick]]
+
+Beide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Also prüft man, ob der Punkt auf g liegt:
+
+| Punkt | t aus beiden Koordinaten | Lage zu g |
+| (2 | 5) | t = 0 und t = 1 | parallel, nicht ident |
+| (5 | 5) | t = 1 und t = 1 | ident |
+
+Das Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung.""")
+
+A('Übung 1: Lage erkennen', ['m4-lg-pruef', 'm4-lg-parallel', 'm4-lg-2aus5'])
+
+T('Den Schnittpunkt berechnen', """**Wo kreuzen sich die Kurse von Segelboot und Motorboot?**
+
+[[Klick]]
+
+Im Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:
+
+~ (2 | 1) + t · [[vek 3; 4]] = (6 | 13) + s · [[vek 2; −4]]
+
+Jede Koordinate liefert eine Gleichung. Die Parameter kommen nach links, die Zahlen nach rechts:
+
+| Koordinate | Gleichung | geordnet |
+| x | 2 + 3t = 6 + 2s | 3t − 2s = 4 |
+| y | 1 + 4t = 13 − 4s | 4t + 4s = 12 |
+
+Mit dem Additionsverfahren: Die erste Gleichung mal 2 ergibt 6t − 4s = 8. Addiert man die zweite Gleichung, fällt s weg:
+
+~ 10t = 20 | : 10
+~ t = 2
+
+Aus 4t + 4s = 12 folgt 8 + 4s = 12, also s = 1. Eingesetzt in g:
+
+~ S = (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)
+
+Probe mit h: (6 | 13) + 1 · [[vek 2; −4]] = (8 | 9) ✓
+
+> **Schnittpunkt zweier Geraden**
+> Parameterdarstellungen gleichsetzen, das Gleichungssystem für t und s lösen und t in g einsetzen (oder s in h).""")
+
+T('Kreuzen oder zusammenstoßen?', """Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**
+
+[[Klick]]
+
+t und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.
+
+> **Treffen sich zwei bewegte Objekte?**
+> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.
+
+[[Animation zweiboote]]""")
+
+T('Schneiden im rechten Winkel', """Ein Rettungsboot fährt von S aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots im rechten Winkel?**
+
+[[Klick]]
+
+Man berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:
+
+~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0
+
+Die Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel.""")
+
+A('Übung 2: Schnittpunkt und Bewegungen', ['m4-lg-schnitt', 'm4-lg-treffen', 'm4-lg-normal'])
+
+T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
+| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |
+| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |
+| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |
+| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |
+| Schnittpunkt | gleichsetzen, Gleichungssystem für t und s lösen |
+| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |
+| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |
+
+**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln.""")
+
+A('Selbsttest', ['m4-lg-st-zuord', 'm4-lg-st-luecke', 'm4-lg-st-schiffe'])
+
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.',
+              'titel': 'Lage zweier Geraden',
+              'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
+                        'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 1
 PKNEU_M4 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -701,6 +819,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2']),
   ('param', 'Geraden in Parameterform',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-gp-punkte', 'm4-pk-gp-zwei', 'm4-pk-gp-2aus5', 'm4-pk-gp-luecke', 'm4-pk-gp-fehlt', 'm4-pk-gp-zuord', 'm4-pk-gp-strecke', 'm4-pk-gp-t2'])]:
+   ['m4-pk-gp-punkte', 'm4-pk-gp-zwei', 'm4-pk-gp-2aus5', 'm4-pk-gp-luecke', 'm4-pk-gp-fehlt', 'm4-pk-gp-zuord', 'm4-pk-gp-strecke', 'm4-pk-gp-t2']),
+  ('lage', 'Lage zweier Geraden',
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-lg-pruef', 'm4-pk-lg-schnitt', 'm4-pk-lg-2aus5', 'm4-pk-lg-luecke', 'm4-pk-lg-param', 'm4-pk-lg-zuord', 'm4-pk-lg-treffen', 'm4-pk-lg-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

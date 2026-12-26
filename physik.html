@@ -6380,6 +6380,44 @@ function m8Streifen(box){
   mal()}
 ANIM['m8-streifen']={unter:'Das Auto mit v(t) = 2t: Die Fläche unter dem Graphen von 0 bis 5 s, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Orange der Teil, um den die Obersumme größer ist. Zieh den Regler.',init(box){m8Streifen(box)}};
 
+/* ---------- M4 Lage zweier Geraden (patch125): Segelboot und Motorboot auf dem See ----------
+   Segelboot g: X = (2 | 1) + t · (3; 4), Motorboot h: X = (6 | 13) + s · (2; −4), t und s in Stunden nach 10 Uhr.
+   Die Kurse schneiden einander in S = (8 | 9): Motorboot um 11 Uhr (s = 1), Segelboot um 12 Uhr (t = 2), kein Zusammenstoß.
+   ANIM.zweiboote: Regler Zeit von 0 bis 3 h, beide Boote fahren, Abstand live. Bild lagen: die drei Lagen zweier Geraden. */
+function vkZwei(art,z){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkSeeG(G),X=F.X,Y=F.Y,P=[2,1],r=[3,4],Q=[6,13],v=[2,-4],S=[8,9];let s=F.s;
+  const A=u=>[P[0]+u*r[0],P[1]+u*r[1]],B=u=>[Q[0]+u*v[0],Q[1]+u*v[1]];
+  s+=svgL(X(A(-1.2)[0]),Y(A(-1.2)[1]),X(A(3.35)[0]),Y(A(3.35)[1]),'#c0392b',1.5,'6 5')+svgL(X(B(-0.4)[0]),Y(B(-0.4)[1]),X(B(3)[0]),Y(B(3)[1]),'#1f4e9e',1.5,'6 5');
+  if(art==='bild'){s+=`<circle cx="${f1(X(S[0])+16)}" cy="${f1(Y(S[1])-4)}" r="9" fill="#fff" stroke="#555" stroke-width="1.5"/>`+svgT(X(S[0])+16,Y(S[1])+1,'?',{s:14,a:'middle',c:'#555',b:1});
+    s+=vkPf(X,Y,P,A(1),'#c0392b',3.2)+vkPf(X,Y,Q,B(1),'#1f4e9e',3.2)+vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,Q,'Q','#222','l');
+    s+=vkBoot(X(P[0]),Y(P[1])-8,'#c0392b')+vkBoot(X(Q[0]),Y(Q[1])-8,'#1f4e9e');
+    s+=svgT(300,46,'Um 10 Uhr:',{s:14,b:1})+svgT(300,72,'Segelboot in P = (2 | 1)',{s:13,c:'#c0392b'})+svgT(300,92,'Motorboot in Q = (6 | 13)',{s:13,c:'#1f4e9e'});
+    const q1=vkSpalte(350,140,['3','4'],'#c0392b',15),q2=vkSpalte(350,206,['2','−4'],'#1f4e9e',15);
+    s+=vkName(300,146,'r',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(316,146,'=',{s:15})+q1.s+svgT(378,146,'pro Stunde',{s:13,c:'#333'});
+    s+=vkName(300,212,'v',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(316,212,'=',{s:15})+q2.s+svgT(378,212,'pro Stunde',{s:13,c:'#333'});
+    s+=svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
+  const a=A(z),b=B(z);
+  s+=`<line x1="${f1(X(P[0]))}" y1="${f1(Y(P[1]))}" x2="${f1(X(a[0]))}" y2="${f1(Y(a[1]))}" stroke="#c0392b" stroke-width="3.5"/><line x1="${f1(X(Q[0]))}" y1="${f1(Y(Q[1]))}" x2="${f1(X(b[0]))}" y2="${f1(Y(b[1]))}" stroke="#1f4e9e" stroke-width="3.5"/>`;
+  s+=`<circle cx="${f1(X(S[0]))}" cy="${f1(Y(S[1]))}" r="5" fill="#fff" stroke="#222" stroke-width="1.6"/>`+abT(X(S[0])+9,Y(S[1])+18,'S',{s:14,a:'start'});
+  s+=svgL(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),'#888',1.2,'3 3');
+  s+=vkBoot(X(a[0]),Y(a[1])-8,'#c0392b')+`<circle cx="${f1(X(a[0]))}" cy="${f1(Y(a[1]))}" r="4" fill="#c0392b"/>`+vkBoot(X(b[0]),Y(b[1])-8,'#1f4e9e')+`<circle cx="${f1(X(b[0]))}" cy="${f1(Y(b[1]))}" r="4" fill="#1f4e9e"/>`;
+  s+=svgT(300,46,'Uhrzeit: '+vkUhr(z),{s:15,b:1})+svgT(300,78,'rot: Segelboot',{s:13,c:'#c0392b'})+svgT(300,98,'blau: Motorboot',{s:13,c:'#1f4e9e'})+svgT(300,132,'S = (8 | 9): Kreuzung der Kurse',{s:13})+svgT(300,152,'grau gepunktet: Abstand',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});
+  return{s,a,b}}
+
+ANIM.zweiboote={unter:'Rot das Segelboot X = (2 | 1) + t · [[vek 3; 4]], blau das Motorboot X = (6 | 13) + s · [[vek 2; −4]], beide ab 10 Uhr (in km und Stunden).',init(box){
+  box.classList.add('par');let z=0.5;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');const Sl=animSlider(d,'Zeit in Stunden nach 10 Uhr',0,3,0.25,z,v=>vkUhr(+v),v=>{z=+v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['11 Uhr',1],['11:30 Uhr',1.5],['12 Uhr',2]].forEach(([n,v])=>animBtn(d2,n,()=>Sl.set(v)));
+  function mal(){const o=vkZwei('anim',z),ab=Math.hypot(o.a[0]-o.b[0],o.a[1]-o.b[1]);
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="See um ${vkUhr(z)}: Segelboot in (${vkZ(o.a[0])} | ${vkZ(o.a[1])}), Motorboot in (${vkZ(o.b[0])} | ${vkZ(o.b[1])})">${o.s}</svg>`;
+    pf.textContent=`${vkUhr(z)}: Segelboot in (${vkZ(o.a[0])} | ${vkZ(o.a[1])}), Motorboot in (${vkZ(o.b[0])} | ${vkZ(o.b[1])})`;
+    pd.textContent=z===1?'Um 11 Uhr ist das Motorboot in S, das Segelboot erst in (5 | 5). Die Boote sind '+abZ(Math.round(ab*10)/10)+' km voneinander entfernt.':
+      z===2?'Um 12 Uhr ist das Segelboot in S, das Motorboot ist schon in (10 | 5), '+abZ(Math.round(ab*10)/10)+' km entfernt.':
+      `Abstand der Boote: etwa ${abZ(Math.round(ab*10)/10)} km. Sie kommen zu verschiedenen Zeiten nach S und stoßen darum nicht zusammen.`}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6470,6 +6508,13 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Lage zweier Geraden (patch125) */
+ zweiboote:{h:300,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Pfeil r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Pfeil v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
+ lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
+  svg:()=>{let s='';const pan=(x0,ti,t2,f)=>{s+=`<rect x="${x0}" y="20" width="168" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>`+f(x0)+svgT(x0+84,196,ti,{s:14,a:'middle',b:1})+svgT(x0+84,216,t2,{s:12,a:'middle',c:'#555'})};
+   pan(8,'schneidend','genau ein Punkt S',x=>svgL(x+14,150,x+154,46,'#c0392b',3)+svgL(x+14,62,x+154,138,'#1f4e9e',3)+`<circle cx="${x+84}" cy="98" r="5" fill="#222"/>`+svgT(x+84,84,'S',{s:14,a:'middle',b:1}));
+   pan(196,'parallel','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
+   pan(384,'ident','alle Punkte gemeinsam',x=>svgL(x+14,140,x+154,50,'#c0392b',6)+svgL(x+14,140,x+154,50,'#1f4e9e',2.4,'10 8'));return s}},
  /* M8 Vektoren (patch127): Schreibweise wie in M4 */
  'm8-vadd':{h:270,alt:'Gitter mit drei Pfeilen. Blau a gleich 4, 1 vom Ursprung aus. Rot b gleich 1, 2 an der Spitze von a angehängt. Grün die Summe a plus b gleich 5, 3 vom Ursprung zur Spitze von b.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:4,u:48,ox:40,oy:240}),X=F.X,Y=F.Y;let s=F.s;const O=[0,0],A=[4,1],C=[5,3];
@@ -7200,7 +7245,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -8136,6 +8181,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
   'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },

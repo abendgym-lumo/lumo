@@ -366,6 +366,78 @@
   ]
  },
  {
+  "id": "v-m4-lage",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.",
+  "titel": "Lage zweier Geraden",
+  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf dem See aus dem [[Lernpfad: Geraden in Parameterform]] ist um 10 Uhr auch ein Motorboot unterwegs. Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], das Motorboot auf h: X = (6 | 13) + s · [[vek 2; −4]], t und s jeweils in Stunden nach 10 Uhr. **Kreuzen sich die Kurse? Und stoßen die Boote zusammen?**\n\n[[Klick]]\n\n[[Bild zweiboote]]\n\nDie Kurse sind zwei Geraden. Ein gemeinsamer Punkt kann auf g zu einem anderen Parameterwert gehören als auf h. Darum verwendet man für die zweite Gerade einen anderen Buchstaben, hier s statt t.\n\nIn diesem Lernpfad bestimmst du, wie zwei Geraden zueinander liegen, berechnest Schnittpunkte und prüfst, ob sich zwei Bewegungen wirklich treffen."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei mögliche Lagen",
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Richtungsvektoren | Liegt Q auf g? | Lage |\n| nicht parallel | nicht nötig | schneidend |\n| parallel | nein | parallel, nicht ident |\n| parallel | ja | ident |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder ident?",
+    "text": "Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs g des Segelboots?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Also prüft man, ob der Punkt auf g liegt:\n\n| Punkt | t aus beiden Koordinaten | Lage zu g |\n| (2 | 5) | t = 0 und t = 1 | parallel, nicht ident |\n| (5 | 5) | t = 1 und t = 1 | ident |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Lage erkennen",
+    "aufgaben": [
+     "m4-lg-pruef",
+     "m4-lg-parallel",
+     "m4-lg-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Den Schnittpunkt berechnen",
+    "text": "**Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ (2 | 1) + t · [[vek 3; 4]] = (6 | 13) + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Die Parameter kommen nach links, die Zahlen nach rechts:\n\n| Koordinate | Gleichung | geordnet |\n| x | 2 + 3t = 6 + 2s | 3t − 2s = 4 |\n| y | 1 + 4t = 13 − 4s | 4t + 4s = 12 |\n\nMit dem Additionsverfahren: Die erste Gleichung mal 2 ergibt 6t − 4s = 8. Addiert man die zweite Gleichung, fällt s weg:\n\n~ 10t = 20 | : 10\n~ t = 2\n\nAus 4t + 4s = 12 folgt 8 + 4s = 12, also s = 1. Eingesetzt in g:\n\n~ S = (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)\n\nProbe mit h: (6 | 13) + 1 · [[vek 2; −4]] = (8 | 9) ✓\n\n> **Schnittpunkt zweier Geraden**\n> Parameterdarstellungen gleichsetzen, das Gleichungssystem für t und s lösen und t in g einsetzen (oder s in h)."
+   },
+   {
+    "typ": "text",
+    "titel": "Kreuzen oder zusammenstoßen?",
+    "text": "Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**\n\n[[Klick]]\n\nt und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.\n\n> **Treffen sich zwei bewegte Objekte?**\n> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.\n\n[[Animation zweiboote]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Schneiden im rechten Winkel",
+    "text": "Ein Rettungsboot fährt von S aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Schnittpunkt und Bewegungen",
+    "aufgaben": [
+     "m4-lg-schnitt",
+     "m4-lg-treffen",
+     "m4-lg-normal"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |\n| Schnittpunkt | gleichsetzen, Gleichungssystem für t und s lösen |\n| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-lg-st-zuord",
+     "m4-lg-st-luecke",
+     "m4-lg-st-schiffe"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,

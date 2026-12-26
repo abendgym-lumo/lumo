@@ -319,6 +319,24 @@
   ]
  },
  {
+  "id": "pk-m4-lage",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Lage zweier Geraden",
+  "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-lg-pruef",
+   "m4-pk-lg-schnitt",
+   "m4-pk-lg-2aus5",
+   "m4-pk-lg-luecke",
+   "m4-pk-lg-param",
+   "m4-pk-lg-zuord",
+   "m4-pk-lg-treffen",
+   "m4-pk-lg-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,

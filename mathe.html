@@ -1552,6 +1552,93 @@ const BANK=[
  {typ:'mc',text:'Fährt das Schiff genau am Leuchtturm L = (−3 | 22) vorbei?',opts:['Ja, nach 2,5 Stunden.','Ja, nach 2 Stunden.','Nein, die beiden Koordinaten ergeben verschiedene t.','Nein, weil L eine negative Koordinate hat.'],fb:['','Aus −3 = 12 − 6t folgt t = 2,5.','Beide Koordinaten ergeben t = 2,5.','Negative Koordinaten sind kein Problem, entscheidend ist dasselbe t.'],pkt:1,lsg:'−3 = 12 − 6t ergibt t = 2,5\n22 = 2 + 8t ergibt t = 2,5 ✓'},
  {text:'Das Schiff überquert die y-Achse. Berechne die y-Koordinate dieses Punktes.',f:'18',u:'',tol:0.002,pkt:1,lsg:'Auf der y-Achse ist x = 0: 0 = 12 − 6t ergibt t = 2\ny = 2 + 8 · 2 = 18',err:[['2','Das ist der Parameter t. y = 2 + 8 · 2 = 18.']]}],
  hint:'Geschwindigkeit: Länge des Richtungsvektors. Auf der y-Achse ist die x-Koordinate 0.'},
+/* --- Lernpfad „Lage zweier Geraden“ (v-m4-lage): Segelboot und Motorboot, Übungen mit eigenen Kontexten --- */
+{id:'m4-lg-pruef',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Parallel oder ident prüfen',text:'Gegeben ist g: X = (1 | 2) + t · [[vek 2; 3]]. Die Geraden h₁: X = (5 | 5) + s · [[vek 4; 6]] und h₂: X = (7 | 11) + s · [[vek −2; −3]] haben zu g parallele Richtungsvektoren. Prüfe, ob der angegebene Punkt von h₁ bzw. h₂ auf g liegt. Berechne dafür t aus beiden Koordinaten.',
+ tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(5 | 5) von h₁','?2','?1'],['(7 | 11) von h₂','?3','?3']],gen:0,
+ fb:['5 = 1 + 2t','5 = 2 + 3t','7 = 1 + 2t','11 = 2 + 3t'],
+ fe:{0:[['3','Aus 5 = 1 + 2t folgt 4 = 2t, also t = 2.']],2:[['4','Aus 7 = 1 + 2t folgt 6 = 2t, also t = 3.']]},
+ hint:'Punkt für X in g einsetzen: Aus jeder Koordinate erhältst du ein t. Gleiches t heißt: Der Punkt liegt auf g.',
+ lsg:'h₁: t = 2 und t = 1, verschiedene t. (5 | 5) liegt nicht auf g: h₁ ist parallel zu g, aber nicht ident.\nh₂: t = 3 aus beiden Koordinaten. (7 | 11) liegt auf g: h₂ ist ident mit g.'},
+{id:'m4-lg-parallel',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Parallel, aber nicht ident',text:'Welche Gerade ist parallel zu g: X = (1 | 2) + t · [[vek 3; −1]], aber nicht ident mit g?',
+ opts:['X = (4 | 2) + s · [[vek −6; 2]]','X = (4 | 1) + s · [[vek 6; −2]]','X = (1 | 2) + s · [[vek 1; 3]]','X = (0 | 0) + s · [[vek 3; 1]]','X = (7 | 0) + s · [[vek −3; 1]]'],
+ fb:['','(4 | 1) liegt auf g (t = 1). Mit dem parallelen Richtungsvektor sind die Geraden ident.','[[vek 1; 3]] ist kein Vielfaches von [[vek 3; −1]]. Diese Gerade schneidet g, sogar im rechten Winkel.','[[vek 3; 1]] ist kein Vielfaches von [[vek 3; −1]]. Diese Gerade schneidet g.','(7 | 0) liegt auf g (t = 2). Mit dem parallelen Richtungsvektor sind die Geraden ident.'],
+ hint:'Zuerst: Ist der Richtungsvektor ein Vielfaches von [[vek 3; −1]]? Dann: Liegt der Punkt auf g?',
+ lsg:'[[vek −6; 2]] = −2 · [[vek 3; −1]]: parallele Richtungsvektoren\n(4 | 2): 4 = 1 + 3t ergibt t = 1, 2 = 2 − t ergibt t = 0. Verschiedene t: Der Punkt liegt nicht auf g.\nDie Geraden sind parallel und nicht ident.'},
+{id:'m4-lg-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Aussagen über zwei Geraden',text:'Gegeben sind zwei Geraden in der Ebene, g: X = P + t · [[→a]] und h: X = Q + s · [[→b]]. Welche zwei Aussagen sind richtig?',
+ opts:['Ist [[→b]] kein Vielfaches von [[→a]], so schneiden g und h einander in genau einem Punkt.','Ist [[→b]] = −3 · [[→a]] und liegt Q auf g, so sind g und h ident.','Ist [[→b]] = 2 · [[→a]], so sind g und h ident.','Ist [[→a]] · [[→b]] = 0, so sind g und h parallel.','Liegt P nicht auf h, so haben g und h keinen gemeinsamen Punkt.'],
+ fb:['','','Parallele Richtungsvektoren reichen nicht. Ein Punkt von h muss auch auf g liegen, sonst sind die Geraden parallel und verschieden.','Skalarprodukt 0 heißt: Die Richtungsvektoren stehen normal aufeinander. Die Geraden schneiden einander im rechten Winkel.','P kann ein anderer Punkt von g sein als der Schnittpunkt. Schneidende Geraden haben genau einen gemeinsamen Punkt.'],
+ hint:'Erst die Richtungsvektoren vergleichen, dann einen Punkt prüfen.',
+ lsg:'Nicht parallele Richtungsvektoren: genau ein Schnittpunkt ✓\nParallele Richtungsvektoren und ein gemeinsamer Punkt: ident ✓'},
+{id:'m4-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt berechnen',text:'Berechne den Schnittpunkt S der Geraden g: X = (1 | 1) + t · [[vek 2; 1]] und h: X = (4 | 5) + s · [[vek 1; −2]]. Gleichsetzen und Ordnen ergibt 2t − s = 3 und t + 2s = 4.',
+ tab:[['','Wert'],['Parameter t','?2'],['Parameter s','?1'],['x-Koordinate von S','?5'],['y-Koordinate von S','?3']],gen:0,fol:{2:'1+2*c0',3:'1+c0'},
+ fb:['Erste Gleichung mal 2 und die zweite dazu: 5t = 10','t + 2s = 4 mit t = 2','S = (1 | 1) + t · [[vek 2; 1]]','S = (1 | 1) + t · [[vek 2; 1]]'],
+ fe:{1:[['-1','Aus 2 + 2s = 4 folgt 2s = 2, also s = 1.']],2:[['3','Das ist 1 + 2 · s. In g gehört t = 2: 1 + 2 · 2 = 5.']],3:[['2','In g gehört t = 2: 1 + 2 = 3.']]},
+ hint:'Die erste Gleichung mal 2 ergibt 4t − 2s = 6. Addiere die zweite Gleichung, dann fällt s weg. t in g einsetzen.',
+ lsg:'4t − 2s = 6 und t + 2s = 4 addiert: 5t = 10, also t = 2\n2 + 2s = 4, also s = 1\nS = (1 | 1) + 2 · [[vek 2; 1]] = (5 | 3)\nProbe mit h: (4 | 5) + 1 · [[vek 1; −2]] = (5 | 3) ✓'},
+{id:'m4-lg-treffen',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Zusammenstoß?',text:'Zwei Boote fahren geradlinig. Ihre Orte t Stunden nach 8 Uhr sind A: X = (1 | 2) + t · [[vek 2; 1]] und B: X = (9 | 0) + t · [[vek −2; 2]] (Angaben in km). Welche Aussage ist richtig?',
+ opts:['Die Boote stoßen um 10 Uhr in (5 | 4) zusammen.','Die Kurse kreuzen sich, aber die Boote sind zu verschiedenen Zeiten im Kreuzungspunkt.','Die Kurse sind parallel, die Boote können sich nicht treffen.','Die Boote stoßen um 9 Uhr in (3 | 3) zusammen.','Die Boote stoßen um 12 Uhr zusammen.'],
+ fb:['','Hier messen beide Gleichungen dieselbe Zeit t. Aus beiden Koordinaten folgt t = 2: Beide Boote sind zur selben Zeit am selben Ort.','[[vek −2; 2]] ist kein Vielfaches von [[vek 2; 1]].','Um 9 Uhr (t = 1) ist A in (3 | 3), B aber in (7 | 2).','Aus 1 + 2t = 9 − 2t folgt 4t = 8, also t = 2, das ist 10 Uhr.'],
+ hint:'Beide Boote verwenden dieselbe Zeit t. Setze die Orte gleich und prüfe, ob beide Koordinaten dasselbe t ergeben.',
+ lsg:'1 + 2t = 9 − 2t ergibt t = 2\n2 + t = 0 + 2t ergibt t = 2 ✓\nUm 10 Uhr sind beide in (1 | 2) + 2 · [[vek 2; 1]] = (5 | 4): Die Boote stoßen zusammen.'},
+{id:'m4-lg-normal',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.4',ti:'Im rechten Winkel',text:'Welche Gerade schneidet g: X = (2 | 1) + t · [[vek 3; −2]] im rechten Winkel?',
+ opts:['X = (0 | 0) + s · [[vek 2; 3]]','X = (2 | 1) + s · [[vek 2; −3]]','X = (0 | 0) + s · [[vek 3; 2]]','X = (5 | −1) + s · [[vek 6; −4]]','X = (2 | 1) + s · [[vek −3; −2]]'],
+ fb:['','[[vek 3; −2]] · [[vek 2; −3]] = 6 + 6 = 12 ≠ 0. Nur Koordinaten vertauschen reicht nicht, ein Vorzeichen muss sich ändern.','[[vek 3; −2]] · [[vek 3; 2]] = 9 − 4 = 5 ≠ 0','[[vek 6; −4]] = 2 · [[vek 3; −2]] und (5 | −1) liegt auf g (t = 1). Das ist g selbst.','[[vek 3; −2]] · [[vek −3; −2]] = −9 + 4 = −5 ≠ 0'],
+ hint:'Rechter Winkel: Das Skalarprodukt der Richtungsvektoren ist 0.',
+ lsg:'[[vek 3; −2]] · [[vek 2; 3]] = 6 − 6 = 0\nDie Richtungsvektoren stehen normal aufeinander, die Geraden schneiden einander im rechten Winkel.'},
+{id:'m4-lg-st-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Lage zu g',text:'Gegeben ist g: X = (0 | 1) + t · [[vek 2; 1]]. Ordne den beiden Lagen jeweils die passende Gerade aus A bis D zu.',
+ paare:[['ident mit g','X = (4 | 3) + s · [[vek −4; −2]]'],['parallel zu g, aber nicht ident','X = (2 | 0) + s · [[vek 6; 3]]']],extra:['X = (0 | 1) + s · [[vek 1; 2]]','X = (2 | 2) + s · [[vek −1; 2]]'],
+ hint:'Ist der Richtungsvektor ein Vielfaches von [[vek 2; 1]]? Wenn ja: Liegt der Punkt auf g?',
+ lsg:'[[vek −4; −2]] = −2 · [[vek 2; 1]], (4 | 3) liegt auf g (t = 2): ident\n[[vek 6; 3]] = 3 · [[vek 2; 1]], (2 | 0) liegt nicht auf g (t = 1 und t = −1): parallel, nicht ident\nDie beiden anderen Geraden schneiden g, denn ihre Richtungsvektoren sind keine Vielfachen von [[vek 2; 1]].'},
+{id:'m4-lg-st-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Schneidende Geraden',text:'Die Geraden g: X = (1 | 0) + t · [[vek 1; 2]] und h: X = (0 | 4) + s · [[vek 1; −1]] schneiden einander, weil {{die Richtungsvektoren nicht parallel sind|die Punkte verschieden sind|die Parameter verschieden heißen}}. Der Schnittpunkt hat die x-Koordinate {{2|1|3}}.',
+ fb:['[[vek 1; −1]] ist kein Vielfaches von [[vek 1; 2]]. Verschiedene Punkte oder Buchstaben sagen nichts über die Lage aus.','1 + t = s und 2t = 4 − s ergeben t = 1 und s = 2. Der Schnittpunkt ist (2 | 2).'],
+ lsg:'Die Richtungsvektoren sind nicht parallel: genau ein Schnittpunkt.\n1 + t = s und 2t = 4 − s ergeben 3t = 3, also t = 1\nS = (1 | 0) + 1 · [[vek 1; 2]] = (2 | 2)'},
+{id:'m4-lg-st-schiffe',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3, AG 3.4',ti:'Fähre und Frachter (Typ 2)',
+ text:'Eine Fähre und ein Frachter fahren geradlinig auf einem See. Ihre Orte t bzw. s Stunden nach 9 Uhr sind Fähre: X = (0 | 2) + t · [[vek 4; 2]] und Frachter: X = (14 | −6) + s · [[vek −2; 4]] (Angaben in km).',teile:[
+ {typ:'mc',text:'Wie kreuzen sich die beiden Kurse?',opts:['im rechten Winkel, weil das Skalarprodukt der Richtungsvektoren 0 ist','im rechten Winkel, weil die Richtungsvektoren gleich lang sind','gar nicht, weil die Richtungsvektoren parallel sind','schräg, weil das Skalarprodukt der Richtungsvektoren 16 ist'],fb:['','Gleich lange Richtungsvektoren sagen nichts über den Winkel aus. Entscheidend ist das Skalarprodukt.','[[vek −2; 4]] ist kein Vielfaches von [[vek 4; 2]].','[[vek 4; 2]] · [[vek −2; 4]] = −8 + 8 = 0'],pkt:1,lsg:'[[vek 4; 2]] · [[vek −2; 4]] = −8 + 8 = 0: Die Kurse kreuzen sich im rechten Winkel.'},
+ {text:'Berechne die x-Koordinate des Schnittpunkts S der beiden Kurse.',f:'8',u:'',tol:0.002,pkt:1,lsg:'4t = 14 − 2s und 2 + 2t = −6 + 4s\nGeordnet: 2t + s = 7 und t − 2s = −4\nDie erste Gleichung mal 2 plus die zweite: 5t = 10, also t = 2 und s = 3\nS = (0 | 2) + 2 · [[vek 4; 2]] = (8 | 6)',err:[['2','Das ist der Parameter t. S = (0 | 2) + 2 · [[vek 4; 2]] = (8 | 6).'],['3','Das ist der Parameter s. S = (14 | −6) + 3 · [[vek −2; 4]] = (8 | 6).'],['12','In g gehört t = 2, nicht s = 3: S = (0 | 2) + 2 · [[vek 4; 2]].']]},
+ {typ:'mc',text:'Stoßen die Schiffe im Schnittpunkt S zusammen?',opts:['Nein. Die Fähre ist um 11 Uhr in S, der Frachter erst um 12 Uhr.','Ja, beide sind um 11 Uhr in S.','Ja, beide sind um 12 Uhr in S.','Nein, weil sich die Kurse nicht schneiden.'],fb:['','Der Frachter ist für s = 3 in S, also erst um 12 Uhr.','Die Fähre ist für t = 2 in S, also schon um 11 Uhr.','Die Kurse schneiden einander in S = (8 | 6).'],pkt:1,lsg:'Fähre: t = 2, also um 11 Uhr in S\nFrachter: s = 3, also um 12 Uhr in S\nDie Schiffe sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.'},
+ {text:'Berechne den Abstand der beiden Schiffe um 11 Uhr in km. Runde auf zwei Nachkommastellen.',f:'sqrt(20)',u:'',dez:2,pkt:1,lsg:'Fähre um 11 Uhr (t = 2): (8 | 6)\nFrachter um 11 Uhr (s = 2): (14 − 4 | −6 + 8) = (10 | 2)\nAbstand: √((10 − 8)² + (2 − 6)²) = √20 ≈ {=ERG} km',err:[['20','Noch die Wurzel ziehen: √20 ≈ 4,47.'],['6','Nicht die Koordinatendifferenzen addieren: √(2² + 4²) = √20.']]}],
+ hint:'Rechter Winkel: Skalarprodukt der Richtungsvektoren. Schnittpunkt: gleichsetzen. Zusammenstoß: Sind beide zur selben Uhrzeit in S? Abstand: Länge des Vektors zwischen den beiden Orten.'},
+/* --- Übung: Lage zweier Geraden (Aufgabenpaket) --- */
+{id:'m4-pk-lg-pruef',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = (2 | −1) + t · [[vek 1; 3]]. Die Geraden h₁: X = (4 | 5) + s · [[vek −2; −6]] und h₂: X = (5 | 5) + s · [[vek 3; 9]] haben zu g parallele Richtungsvektoren. Prüfe, ob der angegebene Punkt auf g liegt. Berechne dafür t aus beiden Koordinaten.',
+ tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(4 | 5) von h₁','?2','?2'],['(5 | 5) von h₂','?3','?2']],gen:0,
+ fe:{1:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']],3:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']]},
+ hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.',
+ lsg:'h₁: t = 2 aus beiden Koordinaten. (4 | 5) liegt auf g: h₁ ist ident mit g.\nh₂: t = 3 und t = 2. (5 | 5) liegt nicht auf g: h₂ ist parallel zu g, aber nicht ident.'},
+{id:'m4-pk-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt',text:'Berechne den Schnittpunkt S der Geraden g: X = (0 | 3) + t · [[vek 1; 1]] und h: X = (6 | 1) + s · [[vek −1; 1]].',
+ tab:[['','Wert'],['Parameter t','?2'],['Parameter s','?4'],['x-Koordinate von S','?2'],['y-Koordinate von S','?5']],gen:0,fol:{2:'c0',3:'3+c0'},
+ fe:{2:[['4','Das ist s. In g gehört t = 2: x = 0 + 2 = 2.']],3:[['7','In g gehört t = 2: y = 3 + 2 = 5.']]},
+ hint:'Gleichsetzen: t = 6 − s und 3 + t = 1 + s. Ordnen und addieren.',
+ lsg:'t + s = 6 und t − s = −2 addiert: 2t = 4, also t = 2 und s = 4\nS = (0 | 3) + 2 · [[vek 1; 1]] = (2 | 5)\nProbe mit h: (6 | 1) + 4 · [[vek −1; 1]] = (2 | 5) ✓'},
+{id:'m4-pk-lg-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Genau ein Schnittpunkt',text:'Welche zwei Geraden schneiden die Gerade g: X = (1 | 1) + t · [[vek 2; −4]] in genau einem Punkt?',
+ opts:['X = (0 | 0) + s · [[vek 1; 2]]','X = (3 | −3) + s · [[vek 2; 1]]','X = (0 | 0) + s · [[vek −1; 2]]','X = (2 | −1) + s · [[vek 1; −2]]','X = (1 | 1) + s · [[vek −4; 8]]'],
+ fb:['','','[[vek −1; 2]] ist ein Vielfaches von [[vek 2; −4]], und (0 | 0) liegt nicht auf g: parallel, kein gemeinsamer Punkt.','[[vek 1; −2]] ist ein Vielfaches von [[vek 2; −4]], und (2 | −1) liegt auf g (t = 0,5): ident.','[[vek −4; 8]] = −2 · [[vek 2; −4]], und der Punkt ist derselbe: ident.'],
+ hint:'Genau ein Schnittpunkt heißt: Der Richtungsvektor ist kein Vielfaches von [[vek 2; −4]].',
+ lsg:'[[vek 1; 2]] und [[vek 2; 1]] sind keine Vielfachen von [[vek 2; −4]] = 2 · [[vek 1; −2]].\nDiese beiden Geraden schneiden g in genau einem Punkt.'},
+{id:'m4-pk-lg-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident für einen Parameter',text:'Die Geraden g: X = (3 | 1) + t · [[vek 2; −1]] und h: X = (1 | a) + s · [[vek −4; 2]] sind für a = {{2|1|0}} ident. Für alle anderen Werte von a sind sie {{parallel und verschieden|schneidend|normal zueinander}}.',
+ fb:['(1 | a) liegt auf g: 1 = 3 + 2t ergibt t = −1, dann a = 1 − (−1) = 2.','[[vek −4; 2]] = −2 · [[vek 2; −1]]: Die Richtungsvektoren sind immer parallel.'],
+ lsg:'1 = 3 + 2t ergibt t = −1, y = 1 + 1 = 2: Für a = 2 liegt (1 | a) auf g, die Geraden sind ident.\nSonst: parallele Richtungsvektoren, aber kein gemeinsamer Punkt.'},
+{id:'m4-pk-lg-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Parallel für welches k?',text:'Für welchen Wert von k sind die Geraden g: X = (1 | 2) + t · [[vek 3; k]] und h: X = (0 | 0) + s · [[vek 6; 4]] parallel?',
+ f:'2',u:'',tol:0.002,
+ hint:'Parallel heißt: [[vek 6; 4]] ist ein Vielfaches von [[vek 3; k]].',
+ lsg:'[[vek 6; 4]] = 2 · [[vek 3; k]] gilt, wenn 4 = 2 · k ist, also k = 2.',
+ err:[['8','[[vek 6; 4]] = 2 · [[vek 3; k]] heißt 4 = 2 · k, also k = 2.'],['-4.5','Bei k = −4,5 stehen die Richtungsvektoren normal aufeinander. Parallel heißt: Vielfaches.']]},
+{id:'m4-pk-lg-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.4',ti:'Frage und Vorgehen',text:'Ordne den beiden Fragen jeweils das passende Vorgehen aus A bis D zu.',
+ paare:[['Schneiden g und h einander im rechten Winkel?','das Skalarprodukt der Richtungsvektoren berechnen'],['Sind die parallelen Geraden g und h ident?','prüfen, ob ein Punkt von h auf g liegt']],extra:['die Längen der Richtungsvektoren vergleichen','die Parameter t und s addieren'],
+ hint:'Normal: Skalarprodukt 0. Ident: Parallel reicht nicht, ein gemeinsamer Punkt muss dazukommen.',
+ lsg:'Rechter Winkel: Skalarprodukt der Richtungsvektoren = 0\nIdent: Bei parallelen Richtungsvektoren prüft man, ob ein Punkt von h auf g liegt.'},
+{id:'m4-pk-lg-treffen',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Treffen sich die Drohnen?',text:'Zwei Drohnen fliegen in gleicher Höhe geradlinig. Ihre Orte nach t Sekunden sind D₁: X = (0 | 0) + t · [[vek 3; 4]] und D₂: X = (20 | 5) + t · [[vek −2; 3]] (Angaben in m). Treffen sich die Drohnen?',
+ opts:['Nein. Aus der 1. Koordinate folgt t = 4, aus der 2. Koordinate t = 5.','Ja, nach 4 Sekunden.','Ja, nach 5 Sekunden.','Nein, weil die Bahnen parallel sind.','Ja, weil sich die Bahnen schneiden.'],
+ fb:['','Nach 4 Sekunden ist D₁ in (12 | 16), D₂ aber in (12 | 17).','Nach 5 Sekunden ist D₁ in (15 | 20), D₂ aber in (10 | 20).','[[vek −2; 3]] ist kein Vielfaches von [[vek 3; 4]].','Sich schneidende Bahnen reichen nicht. Die Drohnen müssen zur selben Zeit am selben Ort sein.'],
+ hint:'Beide Drohnen verwenden dieselbe Zeit t. Setze die Orte gleich und prüfe, ob beide Koordinaten dasselbe t ergeben.',
+ lsg:'3t = 20 − 2t ergibt t = 4\n4t = 5 + 3t ergibt t = 5\nVerschiedene t: Die Drohnen sind nie zur selben Zeit am selben Ort.'},
+{id:'m4-pk-lg-t2',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.4',ti:'Zwei Flugzeuge (Typ 2)',
+ text:'Zwei Flugzeuge fliegen in gleicher Höhe geradlinig. Auf dem Radarschirm sind ihre Orte t bzw. s Minuten nach 14 Uhr A: X = (0 | 0) + t · [[vek 8; 6]] und B: X = (34 | −12) + s · [[vek −6; 8]] (Angaben in km).',teile:[
+ {text:'Berechne die Geschwindigkeit von Flugzeug A in km/h.',f:'600',u:'',tol:0.002,pkt:1,lsg:'Länge des Richtungsvektors: √(8² + 6²) = √100 = 10, also 10 km pro Minute\n10 · 60 = {=ERG} km/h',err:[['10','Das ist die Geschwindigkeit in km pro Minute. Eine Stunde hat 60 Minuten: 600 km/h.'],['840','Nicht die Koordinaten addieren: √(64 + 36) = 10 km pro Minute.']]},
+ {text:'Berechne die x-Koordinate des Schnittpunkts S der beiden Flugbahnen.',f:'16',u:'',tol:0.002,pkt:1,lsg:'8t = 34 − 6s und 6t = −12 + 8s\nGeordnet: 4t + 3s = 17 und 3t − 4s = −6\nDie erste Gleichung mal 4, die zweite mal 3, addiert: 25t = 50, also t = 2 und s = 3\nS = (0 | 0) + 2 · [[vek 8; 6]] = (16 | 12)',err:[['2','Das ist der Parameter t. S = 2 · [[vek 8; 6]] = (16 | 12).'],['3','Das ist der Parameter s. S = (34 | −12) + 3 · [[vek −6; 8]] = (16 | 12).'],['24','In die Bahn von A gehört t = 2, nicht s = 3.']]},
+ {typ:'mc',text:'Wann sind die Flugzeuge im Schnittpunkt S?',opts:['A um 14:02 Uhr, B um 14:03 Uhr','beide um 14:02 Uhr','beide um 14:03 Uhr','A um 14:03 Uhr, B um 14:02 Uhr'],fb:['','B braucht bis S drei Minuten (s = 3).','A ist schon nach zwei Minuten in S (t = 2).','t = 2 gehört zu A, s = 3 zu B.'],pkt:1,lsg:'A: t = 2, also um 14:02 Uhr in S\nB: s = 3, also um 14:03 Uhr in S'},
+ {text:'Berechne den Abstand der beiden Flugzeuge um 14:02 Uhr in km.',f:'10',u:'',tol:0.002,pkt:1,lsg:'A um 14:02 Uhr: S = (16 | 12)\nB um 14:02 Uhr (s = 2): (34 − 12 | −12 + 16) = (22 | 4)\nAbstand: √((22 − 16)² + (4 − 12)²) = √(36 + 64) = {=ERG} km',err:[['100','Noch die Wurzel ziehen: √100 = 10.'],['14','Nicht die Koordinatendifferenzen addieren: √(6² + 8²) = 10.']]}],
+ hint:'Geschwindigkeit: Länge des Richtungsvektors pro Minute, mal 60. Schnittpunkt: gleichsetzen. Abstand: Orte zur selben Zeit berechnen, dann die Länge des Verbindungsvektors.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -5627,6 +5714,78 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-gp-st-2aus5",
      "m4-gp-st-luecke",
      "m4-gp-st-drohne"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-lage",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.",
+  "titel": "Lage zweier Geraden",
+  "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf dem See aus dem [[Lernpfad: Geraden in Parameterform]] ist um 10 Uhr auch ein Motorboot unterwegs. Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], das Motorboot auf h: X = (6 | 13) + s · [[vek 2; −4]], t und s jeweils in Stunden nach 10 Uhr. **Kreuzen sich die Kurse? Und stoßen die Boote zusammen?**\n\n[[Klick]]\n\n[[Bild zweiboote]]\n\nDie Kurse sind zwei Geraden. Ein gemeinsamer Punkt kann auf g zu einem anderen Parameterwert gehören als auf h. Darum verwendet man für die zweite Gerade einen anderen Buchstaben, hier s statt t.\n\nIn diesem Lernpfad bestimmst du, wie zwei Geraden zueinander liegen, berechnest Schnittpunkte und prüfst, ob sich zwei Bewegungen wirklich treffen."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei mögliche Lagen",
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Richtungsvektoren | Liegt Q auf g? | Lage |\n| nicht parallel | nicht nötig | schneidend |\n| parallel | nein | parallel, nicht ident |\n| parallel | ja | ident |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder ident?",
+    "text": "Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs g des Segelboots?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Also prüft man, ob der Punkt auf g liegt:\n\n| Punkt | t aus beiden Koordinaten | Lage zu g |\n| (2 | 5) | t = 0 und t = 1 | parallel, nicht ident |\n| (5 | 5) | t = 1 und t = 1 | ident |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Lage erkennen",
+    "aufgaben": [
+     "m4-lg-pruef",
+     "m4-lg-parallel",
+     "m4-lg-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Den Schnittpunkt berechnen",
+    "text": "**Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ (2 | 1) + t · [[vek 3; 4]] = (6 | 13) + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Die Parameter kommen nach links, die Zahlen nach rechts:\n\n| Koordinate | Gleichung | geordnet |\n| x | 2 + 3t = 6 + 2s | 3t − 2s = 4 |\n| y | 1 + 4t = 13 − 4s | 4t + 4s = 12 |\n\nMit dem Additionsverfahren: Die erste Gleichung mal 2 ergibt 6t − 4s = 8. Addiert man die zweite Gleichung, fällt s weg:\n\n~ 10t = 20 | : 10\n~ t = 2\n\nAus 4t + 4s = 12 folgt 8 + 4s = 12, also s = 1. Eingesetzt in g:\n\n~ S = (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)\n\nProbe mit h: (6 | 13) + 1 · [[vek 2; −4]] = (8 | 9) ✓\n\n> **Schnittpunkt zweier Geraden**\n> Parameterdarstellungen gleichsetzen, das Gleichungssystem für t und s lösen und t in g einsetzen (oder s in h)."
+   },
+   {
+    "typ": "text",
+    "titel": "Kreuzen oder zusammenstoßen?",
+    "text": "Die Kurse kreuzen sich in S = (8 | 9). **Stoßen die Boote dort zusammen?**\n\n[[Klick]]\n\nt und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 in S, also um 12 Uhr. Das Motorboot ist für s = 1 in S, also schon um 11 Uhr. Die Boote sind zu verschiedenen Zeiten in S und stoßen nicht zusammen.\n\n> **Treffen sich zwei bewegte Objekte?**\n> Messen t und s dieselbe Zeit, so treffen sich die Objekte nur, wenn sie zur selben Zeit im Schnittpunkt sind, also wenn t = s ist.\n\n[[Animation zweiboote]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Schneiden im rechten Winkel",
+    "text": "Ein Rettungsboot fährt von S aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Schnittpunkt und Bewegungen",
+    "aufgaben": [
+     "m4-lg-schnitt",
+     "m4-lg-treffen",
+     "m4-lg-normal"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |\n| Schnittpunkt | gleichsetzen, Gleichungssystem für t und s lösen |\n| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-lg-st-zuord",
+     "m4-lg-st-luecke",
+     "m4-lg-st-schiffe"
     ]
    }
   ]
@@ -13322,6 +13481,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-lage",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Lage zweier Geraden",
+  "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-lg-pruef",
+   "m4-pk-lg-schnitt",
+   "m4-pk-lg-2aus5",
+   "m4-pk-lg-luecke",
+   "m4-pk-lg-param",
+   "m4-pk-lg-zuord",
+   "m4-pk-lg-treffen",
+   "m4-pk-lg-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -16418,6 +16595,44 @@ function m8Streifen(box){
   mal()}
 ANIM['m8-streifen']={unter:'Das Auto mit v(t) = 2t: Die Fläche unter dem Graphen von 0 bis 5 s, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Orange der Teil, um den die Obersumme größer ist. Zieh den Regler.',init(box){m8Streifen(box)}};
 
+/* ---------- M4 Lage zweier Geraden (patch125): Segelboot und Motorboot auf dem See ----------
+   Segelboot g: X = (2 | 1) + t · (3; 4), Motorboot h: X = (6 | 13) + s · (2; −4), t und s in Stunden nach 10 Uhr.
+   Die Kurse schneiden einander in S = (8 | 9): Motorboot um 11 Uhr (s = 1), Segelboot um 12 Uhr (t = 2), kein Zusammenstoß.
+   ANIM.zweiboote: Regler Zeit von 0 bis 3 h, beide Boote fahren, Abstand live. Bild lagen: die drei Lagen zweier Geraden. */
+function vkZwei(art,z){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkSeeG(G),X=F.X,Y=F.Y,P=[2,1],r=[3,4],Q=[6,13],v=[2,-4],S=[8,9];let s=F.s;
+  const A=u=>[P[0]+u*r[0],P[1]+u*r[1]],B=u=>[Q[0]+u*v[0],Q[1]+u*v[1]];
+  s+=svgL(X(A(-1.2)[0]),Y(A(-1.2)[1]),X(A(3.35)[0]),Y(A(3.35)[1]),'#c0392b',1.5,'6 5')+svgL(X(B(-0.4)[0]),Y(B(-0.4)[1]),X(B(3)[0]),Y(B(3)[1]),'#1f4e9e',1.5,'6 5');
+  if(art==='bild'){s+=`<circle cx="${f1(X(S[0])+16)}" cy="${f1(Y(S[1])-4)}" r="9" fill="#fff" stroke="#555" stroke-width="1.5"/>`+svgT(X(S[0])+16,Y(S[1])+1,'?',{s:14,a:'middle',c:'#555',b:1});
+    s+=vkPf(X,Y,P,A(1),'#c0392b',3.2)+vkPf(X,Y,Q,B(1),'#1f4e9e',3.2)+vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,Q,'Q','#222','l');
+    s+=vkBoot(X(P[0]),Y(P[1])-8,'#c0392b')+vkBoot(X(Q[0]),Y(Q[1])-8,'#1f4e9e');
+    s+=svgT(300,46,'Um 10 Uhr:',{s:14,b:1})+svgT(300,72,'Segelboot in P = (2 | 1)',{s:13,c:'#c0392b'})+svgT(300,92,'Motorboot in Q = (6 | 13)',{s:13,c:'#1f4e9e'});
+    const q1=vkSpalte(350,140,['3','4'],'#c0392b',15),q2=vkSpalte(350,206,['2','−4'],'#1f4e9e',15);
+    s+=vkName(300,146,'r',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(316,146,'=',{s:15})+q1.s+svgT(378,146,'pro Stunde',{s:13,c:'#333'});
+    s+=vkName(300,212,'v',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(316,212,'=',{s:15})+q2.s+svgT(378,212,'pro Stunde',{s:13,c:'#333'});
+    s+=svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
+  const a=A(z),b=B(z);
+  s+=`<line x1="${f1(X(P[0]))}" y1="${f1(Y(P[1]))}" x2="${f1(X(a[0]))}" y2="${f1(Y(a[1]))}" stroke="#c0392b" stroke-width="3.5"/><line x1="${f1(X(Q[0]))}" y1="${f1(Y(Q[1]))}" x2="${f1(X(b[0]))}" y2="${f1(Y(b[1]))}" stroke="#1f4e9e" stroke-width="3.5"/>`;
+  s+=`<circle cx="${f1(X(S[0]))}" cy="${f1(Y(S[1]))}" r="5" fill="#fff" stroke="#222" stroke-width="1.6"/>`+abT(X(S[0])+9,Y(S[1])+18,'S',{s:14,a:'start'});
+  s+=svgL(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),'#888',1.2,'3 3');
+  s+=vkBoot(X(a[0]),Y(a[1])-8,'#c0392b')+`<circle cx="${f1(X(a[0]))}" cy="${f1(Y(a[1]))}" r="4" fill="#c0392b"/>`+vkBoot(X(b[0]),Y(b[1])-8,'#1f4e9e')+`<circle cx="${f1(X(b[0]))}" cy="${f1(Y(b[1]))}" r="4" fill="#1f4e9e"/>`;
+  s+=svgT(300,46,'Uhrzeit: '+vkUhr(z),{s:15,b:1})+svgT(300,78,'rot: Segelboot',{s:13,c:'#c0392b'})+svgT(300,98,'blau: Motorboot',{s:13,c:'#1f4e9e'})+svgT(300,132,'S = (8 | 9): Kreuzung der Kurse',{s:13})+svgT(300,152,'grau gepunktet: Abstand',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});
+  return{s,a,b}}
+
+ANIM.zweiboote={unter:'Rot das Segelboot X = (2 | 1) + t · [[vek 3; 4]], blau das Motorboot X = (6 | 13) + s · [[vek 2; −4]], beide ab 10 Uhr (in km und Stunden).',init(box){
+  box.classList.add('par');let z=0.5;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');const Sl=animSlider(d,'Zeit in Stunden nach 10 Uhr',0,3,0.25,z,v=>vkUhr(+v),v=>{z=+v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['11 Uhr',1],['11:30 Uhr',1.5],['12 Uhr',2]].forEach(([n,v])=>animBtn(d2,n,()=>Sl.set(v)));
+  function mal(){const o=vkZwei('anim',z),ab=Math.hypot(o.a[0]-o.b[0],o.a[1]-o.b[1]);
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="See um ${vkUhr(z)}: Segelboot in (${vkZ(o.a[0])} | ${vkZ(o.a[1])}), Motorboot in (${vkZ(o.b[0])} | ${vkZ(o.b[1])})">${o.s}</svg>`;
+    pf.textContent=`${vkUhr(z)}: Segelboot in (${vkZ(o.a[0])} | ${vkZ(o.a[1])}), Motorboot in (${vkZ(o.b[0])} | ${vkZ(o.b[1])})`;
+    pd.textContent=z===1?'Um 11 Uhr ist das Motorboot in S, das Segelboot erst in (5 | 5). Die Boote sind '+abZ(Math.round(ab*10)/10)+' km voneinander entfernt.':
+      z===2?'Um 12 Uhr ist das Segelboot in S, das Motorboot ist schon in (10 | 5), '+abZ(Math.round(ab*10)/10)+' km entfernt.':
+      `Abstand der Boote: etwa ${abZ(Math.round(ab*10)/10)} km. Sie kommen zu verschiedenen Zeiten nach S und stoßen darum nicht zusammen.`}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -16508,6 +16723,13 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Lage zweier Geraden (patch125) */
+ zweiboote:{h:300,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Pfeil r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Pfeil v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
+ lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
+  svg:()=>{let s='';const pan=(x0,ti,t2,f)=>{s+=`<rect x="${x0}" y="20" width="168" height="150" rx="8" fill="#fafafa" stroke="#ddd"/>`+f(x0)+svgT(x0+84,196,ti,{s:14,a:'middle',b:1})+svgT(x0+84,216,t2,{s:12,a:'middle',c:'#555'})};
+   pan(8,'schneidend','genau ein Punkt S',x=>svgL(x+14,150,x+154,46,'#c0392b',3)+svgL(x+14,62,x+154,138,'#1f4e9e',3)+`<circle cx="${x+84}" cy="98" r="5" fill="#222"/>`+svgT(x+84,84,'S',{s:14,a:'middle',b:1}));
+   pan(196,'parallel','kein gemeinsamer Punkt',x=>svgL(x+14,140,x+154,64,'#c0392b',3)+svgL(x+14,112,x+154,36,'#1f4e9e',3));
+   pan(384,'ident','alle Punkte gemeinsam',x=>svgL(x+14,140,x+154,50,'#c0392b',6)+svgL(x+14,140,x+154,50,'#1f4e9e',2.4,'10 8'));return s}},
  /* M8 Vektoren (patch127): Schreibweise wie in M4 */
  'm8-vadd':{h:270,alt:'Gitter mit drei Pfeilen. Blau a gleich 4, 1 vom Ursprung aus. Rot b gleich 1, 2 an der Spitze von a angehängt. Grün die Summe a plus b gleich 5, 3 vom Ursprung zur Spitze von b.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:4,u:48,ox:40,oy:240}),X=F.X,Y=F.Y;let s=F.s;const O=[0,0],A=[4,1],C=[5,3];
@@ -17238,7 +17460,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18174,6 +18396,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
   'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },
