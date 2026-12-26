@@ -1,7 +1,11 @@
-/* Angabenskriptum zum Ausdrucken (A4) für einen Lernpfad oder ein Aufgabenpaket: Angaben mit denselben Nummern wie am Bildschirm
-   (Lernpfad.Schritt.Aufgabe), Platz zum Rechnen und ein kurzer Kasten mit den Merksätzen.
+/* Drucken (A4) für Lernpfade und Aufgabenpakete. Drei Fassungen für Lernpfade (Johannes, 25.12.2026):
+     skriptum    Erklärungen gekürzt, Merkboxen, Standbilder der Animationen, Übungsangaben (nicht durchgerechnet)
+     mitschrift  wie ein Heft: Fragen und Beispielangaben mit Platz zum Ausfüllen, Merksätze, Übungsangaben
+     blatt       nur die Übungsangaben mit Platz
+   Alles entsteht beim Drucken aus dem aktuellen Text des Lernpfads, es gibt keine zweite Fassung zum Pflegen.
+   tools/skript_kurz.js nennt nur Stellen, die im Skriptum wegbleiben (SK_KURZ), und die Standbilder (SK_FOTO).
+   Nummern wie am Bildschirm (Lernpfad.Schritt.Aufgabe). Kurz-Checks (praes:false) nur auf Wunsch.
    Wird von tools/build_physik.py am Ende der Seite eingesetzt (wie a11y.js) und gilt damit auch für mathe.html.
-   Bewusst kompakt: Erklär-Folien kommen nicht hinein, Kurz-Checks (praes:false) nur auf Wunsch.
    Zahlen: Studierende bekommen ihre eigenen (gleicher Schlüssel wie renderPfad), Lehrkräfte die der Präsentation. */
 let SK = null;
 const SK_LS = 'lumo.skript';
@@ -13,7 +17,7 @@ const skVars = t => Object.keys(t.vars || {}).length > 0 || (t.typ === 'teile' &
 /* Knopf an den Stellen, wo Lernpfade angeboten werden (Einbau in build_physik.py) */
 const skBtnP = (p, cls) => skBtn(skHol(p.id), cls);
 function skBtn(pf, cls) {
-  return pf.schritte.some(s => skAufg(s).length) ? `<button${cls ? ` class="${cls}"` : ''} data-act="skAuf" data-v="${esc(pf.id)}" title="Angaben mit Platz zum Rechnen ausdrucken oder als PDF speichern">Skriptum drucken</button>` : '';
+  return pf.schritte.some(s => skAufg(s).length) ? `<button${cls ? ` class="${cls}"` : ''} data-act="skAuf" data-v="${esc(pf.id)}" title="${pf.paket ? 'Angaben mit Platz zum Rechnen' : 'Skriptum, Mitschrift oder Aufgabenblatt'} ausdrucken oder als PDF speichern">Skriptum drucken</button>` : '';
 }
 
 /* Platz in mm je Aufgabenart (Stufe „normal“). Jede Aufgabe bekommt mindestens ein kleines Notizfeld
@@ -27,9 +31,10 @@ function skMm(t) {
   if (t.typ === 'zuord') return window.LZFACH === 'Mathematik' ? 20 : SK_NOTIZ;
   return 30;
 }
-const SK_F = { kein: 0, normal: 1, viel: 1.8 };
-function skPlatz(t) {
-  const mm = Math.round(skMm(t) * SK_F[SK.platz] / 5) * 5;
+/* Im Skriptum ist „normal“ knapper, damit es nicht zu lang wird */
+const skF = () => ({ kein: 0, normal: SK.art === 'skriptum' ? .7 : 1, viel: 1.8 })[SK.platz] ?? 1;
+function skPlatz(t, basis) {
+  const mm = Math.round((basis || skMm(t)) * skF() / 5) * 5;
   return mm ? `<div class="sk-platz" style="min-height:${mm}mm"></div>` : '';
 }
 const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
@@ -37,20 +42,23 @@ const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${rT(tpl(t.text, I.vals, {}))}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div><div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div></div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>&ensp;${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
   const o = I.order.map((k, j) => `<li><span class="sk-kr" aria-hidden="true"></span><span>${rT(tpl(t.opts[k], I.vals, {}))}</span></li>`);
   const pl = t.graph ? '' : skPlatz(t);
   const lang = Math.max(...t.opts.map(x => tplRaw(x, I.vals, {}).replace(/\[\[|\]\]/g, '').length));
-  return `<div>${rT(tpl(t.text, I.vals, {}))}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? '<div class="sk-tab">' : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${isMulti(t) ? `<div class="sk-hin">Kreuze die ${t.n} zutreffenden Antworten an.</div>` : ''}${pl ? '<div class="sk-tab">' : ''}<ul class="sk-mc${lang <= 34 && !t.graph && !pl ? ' sk-2' : ''}">${o.join('')}</ul>${pl ? pl + '</div>' : ''}`;
 }
+/* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
+const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
+  .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
 function skFrage(t, I) {
   prep(t);
-  if (t.typ === 'teile') return `<div>${tpl(t.text, I.vals, {})}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
+  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${rT(tpl(t.text, I.vals, {}))}</div><div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div><div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
@@ -68,27 +76,143 @@ function skMerk(pf) {
   const box = (w.length ? w : tx).map(s => String(s.text).split(/\n{2,}/).filter(b => b.trim() && b.split('\n').every(l => /^\s*>/.test(l))).join('\n\n')).filter(Boolean).join('\n\n');
   return box ? rich(box, []) : '';
 }
+/* ---------- Erklärungen (Skriptum und Mitschrift) ---------- */
+const skWicht = s => /wichtigste/i.test(s.titel || '');
+const skAbs = x => String(x || '').split(/\n{2,}/).filter(b => b.trim());
+const skIstMerk = b => b.split('\n').every(l => /^\s*>/.test(l));
+const skHatMerk = pf => pf.schritte.some(s => s.typ === 'text' && !skWicht(s) && skAbs(s.text).some(skIstMerk));
+/* Text eines Schritts ohne die Stellen aus SK_KURZ: 'Text' = weglassen, ['alt','neu'] = ersetzen, '¶Anfang' = Absatz, der so beginnt, weglassen.
+   Findet sich eine Stelle nicht mehr (Lernpfad geändert), bleibt der Text des Lernpfads stehen; der Build meldet es (tools/skript_pruef.js). */
+function skKurz(pf, s) {
+  let x = String(s.text || '');
+  for (const k of SK_KURZ[pf.vorlage || pf.id] || []) {
+    if (typeof k === 'string' && k[0] === '¶') x = x.split(/\n{2,}/).filter(b => !b.startsWith(k.slice(1))).join('\n\n');
+    else { const [alt, neu] = Array.isArray(k) ? k : [k, '']; x = x.split(alt).join(neu); }
+  }
+  return x.replace(/ +\n/g, '\n').trim();
+}
+const skBeweglich = s => /\[\[Animation /i.test(s.text || '') || (s.graphs || []).some(g => g && g.sekante);
+const skProbier = /^\*\*Probier (es|sie)[^*]*\*\*/;
+/* Absätze fürs Papier: ohne Klick-Marken, ohne Aufforderungen zum Ausprobieren am Bildschirm */
+function skPapier(pf, s) {
+  const bew = skBeweglich(s);
+  return skAbs(skKurz(pf, s)).filter(b => !/^\s*\[\[Schreibfläche\]\]\s*$/i.test(b) && !(bew && skProbier.test(b)))
+    .map(b => b.replace(/^\*\*Probier es aus:\*\*/, '**Beispiel:**'));
+}
+/* Diagramme: rich() hängt nicht erwähnte Grafiken unten an. Grafiken aus weggelassenen Absätzen dürfen dort nicht auftauchen. */
+function skRich(bl, s, rest) {
+  const x = bl.join('\n\n'), im = t => new Set([...String(t).matchAll(/\[\[Grafik\s*(\d+)\]\]/gi)].map(m => +m[1] - 1)), da = im(x), orig = im(s.text);
+  const G = (s.graphs || []).map((g, i) => g && (da.has(i) || (rest && !orig.has(i))) ? { ...g, unter: [skOhneBed(g.unter), g.sekante ? '**▶ In Lumo zum Verschieben**' : ''].filter(Boolean).join(' ') } : null);
+  return rich(x, G).replace(/<button[^>]*class="link pflink"[^>]*>(.*?)( →)?<\/button>/g, '<b>$1</b>').replace(/Lernpfad(en)? <b>Lernpfad /g, 'Lernpfad$1 <b>')
+    .replace(/<(t[hd])([^>]*)>([^<]{1,8})<\/\1>/g, (m, a, b, c) => `<${a}${b}>${c.replace(/ /g, '\u00a0')}</${a}>`); /* „k < 1“ bricht nicht um */
+}
+/* Bildtexte ohne Bedienungshinweise (Zieh …, Drück …) */
+const SK_BEDIENUNG = /^(\*\*)?(Klick|Drück|Gib|Verändere|Stell|Schalte|Zieh|Nimm|Fahr|Wähl|Probier|Vergleiche|Ändere|Schieb|Tippe|Zeichne|Verbinde|Beobachte|Leg|Mit den? Regler|Mit dem Knopf|Probierfeld|Oben die Personen)|\?$|Regler|Knopf|Knöpfe|\bdrück|\bzieh/;
+const skOhneBed = x => String(x || '').split(/(?<=[.!?:])\s+(?=[A-ZÄÖÜ„*])/).filter(y => !SK_BEDIENUNG.test(y)).join(' ');
+const SK_FEHLER = /^\*\*Typische[rn]? Fehler[^*]*\*\*:?\s*/i;
+function skErkl(pf, s, nr) {
+  let bl = skPapier(pf, s).filter(b => !/^\s*\[\[Klick\]\]\s*$/i.test(b)), ti = s.titel || STEPTYP[s.typ];
+  if (skWicht(s) && skHatMerk(pf)) {
+    bl = bl.filter(b => SK_FEHLER.test(b));
+    if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
+  }
+  if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+}
+/* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
+function skHeft(pf, s, nr) {
+  if (skWicht(s) && skHatMerk(pf)) return '';
+  const bl = skPapier(pf, s), k = bl.findIndex(b => /^\s*\[\[Klick\]\]\s*$/i.test(b)), merk = bl.filter(skIstMerk);
+  const vor = k > 0 ? bl.slice(0, k).filter(b => !skIstMerk(b) && !/^\s*\[\[Animation /i.test(b)) : [];
+  /* „Zur Erinnerung:“ vor der Merkbox nicht über das Schreibfeld setzen; Sätze über ein Bild, das hier fehlt, weglassen */
+  while (vor.length && /:\s*$/.test(vor[vor.length - 1]) && !vor[vor.length - 1].includes('?')) vor.pop();
+  if (skBeweglich(s)) vor.forEach((b, i) => { vor[i] = b.replace(/ ?Im Bild (oben|unten|siehst)[^.?!]*\. ?/g, '').trim(); });
+  const frage = vor.some(b => b.includes('?'));
+  if (!merk.length && (!vor.length || !frage)) return '';
+  return `<section class="sk-e"><h2><b>${nr}</b> ${esc(s.titel || STEPTYP[s.typ])}</h2>${vor.length ? skRich(vor, s, true) + (frage ? skPlatz(null, 30) : '') : ''}${merk.length ? skRich(merk, s, !vor.length) : ''}</section>`;
+}
+/* ---------- Standbilder der Animationen ---------- */
+const SK_BILD = {};
+function skFoto(n) {
+  if (SK_BILD[n]) return SK_BILD[n];
+  const a = ANIM[n], f = SK_FOTO[n] || {};
+  if (!a || f.weg) return SK_BILD[n] = Promise.resolve('');
+  return SK_BILD[n] = (async () => {
+    const box = document.createElement('div'); box.className = 'anim-box sk-foto0'; $('#skript').appendChild(box);
+    /* fester Zufall und „weniger Bewegung“: Das Bild ist sofort fertig und bei jedem Ausdruck gleich */
+    const rnd = Math.random, mm = window.matchMedia; let z = 20261225, i = 0;
+    Math.random = () => f.z && i < f.z.length ? f.z[i++] : (z = (z * 1664525 + 1013904223) >>> 0) / 4294967296;
+    window.matchMedia = q => /reduced-motion/.test(q) ? { matches: true, addEventListener() {}, removeEventListener() {} } : mm.call(window, q);
+    try {
+      a.init(box);
+      [].concat(f.k || []).forEach(k => { const b = [...box.querySelectorAll('button')].find(b => b.textContent.replace(/\s/g, ' ').includes(k)); if (b) b.click(); });
+      (f.sl || []).forEach((v, j) => { const e = box.querySelectorAll('input[type=range]')[j]; if (v != null && e) { e.value = v; e.dispatchEvent(new Event('input', { bubbles: true })); } });
+      Math.random = rnd; window.matchMedia = mm;
+      await new Promise(r => setTimeout(r, f.ms || 150));
+      return [...box.querySelectorAll('canvas,svg')].filter(e => !e.closest('.anim-ctl,button') && !e.parentElement.closest('svg') && e.getBoundingClientRect().width > 120)
+        .map(e => { if (f.ohne) e.querySelectorAll('text').forEach(x => { if (x.textContent.trim() === f.ohne) x.remove(); }); return e; })
+        .map(e => e.tagName === 'CANVAS' ? `<img alt="${esc(e.getAttribute('aria-label') || '')}" src="${e.toDataURL('image/png')}">` : e.outerHTML).join('');
+    } catch (e) { console.warn('Standbild', n, e); return ''; } finally { Math.random = rnd; window.matchMedia = mm; box.remove(); }
+  })();
+}
+/* Bildtext: was das Bild zeigt, ohne Bedienungshinweise */
+const skBildText = n => SK_FOTO[n]?.t ?? skOhneBed(ANIM[n].unter);
+/* Animationen im Blatt durch ihr Standbild ersetzen; Pfeil und Nummer sagen, wo die Animation in Lumo ist */
+async function skBilder(b) {
+  await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
+    const n = el.dataset.anim, h = await skFoto(n); if (!el.isConnected) return;
+    const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
+    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer');
+    f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
+  }));
+}
+/* Ergebnisse ganz knapp, für Lehrkräfte */
+function skErg(t, I) {
+  const e = kSol(t, I).e;
+  if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
+  if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
+  if (t.typ === 'zuord') return [...e.matchAll(/→ ([A-H])/g)].map((m, i) => (i + 1) + '. ' + m[1]).join(', ') || e;
+  return e;
+}
+function skErgebnisse(pf, L) {
+  const z = L.flatMap(({ t, I, n }) => t.typ === 'teile' ? t.teile.map((x, k) => [n + ' ' + L8[k], skErg(x, I.parts[k])]) : [[n, skErg(t, I)]]);
+  return z.length ? `<section class="sk-lsg"><h2>Ergebnisse zum Vergleichen</h2><p>${z.map(e => `<span><b>${e[0]}</b> ${rT(esc(e[1]))}</span>`).join(' ')}</p></section>` : '';
+}
+const SK_ART = { skriptum: ['Skriptum', 'Erklärungen, Bilder, Merksätze und Übungen'], mitschrift: ['Mitschrift', 'wie im Heft: Fragen zum Ausfüllen, Merksätze und Übungen'], blatt: ['Aufgabenblatt', 'nur die Übungen'] };
 function skBlatt() {
   const pf = skPf(), nr = pf.paket ? '' : pfNr(pf), key = S.canTeach || !st.stud ? 'test-' + pf.klasse : st.stud.key;
-  const merk = SK.merk ? skMerk(pf) : '';
+  const merk = pf.paket && SK.merk ? skMerk(pf) : '', L = [], voll = SK.art === 'skriptum';
   const teile = pf.schritte.map((s, i) => {
+    const sn = (nr ? nr + '.' : '') + (i + 1);
+    if (s.typ !== 'aufgaben') return voll ? skErkl(pf, s, sn) : SK.art === 'mitschrift' ? skHeft(pf, s, sn) : '';
     const ts = SK.aus.includes(i) ? [] : skAufg(s);
     if (!ts.length) return '';
-    return `<section>${pf.paket ? '' : `<h2>${esc(s.titel || STEPTYP[s.typ])}</h2>`}${ts.map((t, j) => {
-      const I = inst(t, key + '|' + pf.id + '|' + t.id);
-      return `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${pf.paket ? j + 1 : (nr ? nr + '.' : '') + (i + 1) + '.' + (j + 1)}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skFrage(t, I) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
+    const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
+    return `<section>${ts.map((t, j) => {
+      const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I)) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
+      /* Überschrift und erste Aufgabe bleiben auf einer Seite */
+      return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
   }).join('');
-  return `<div class="sk-titel"><h1>${nr ? nr + '&ensp;' : ''}${esc(pf.titel)}</h1><span>${esc((klasseById(pf.klasse)?.name || '').replace(' (archiviert)', ''))}</span><span class="sk-name">Name:</span></div>
-    ${merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : ''}${teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>'}`;
+  const kurs = esc((klasseById(pf.klasse)?.name || '').replace(' (archiviert)', '')), ti = `${nr ? nr + '&ensp;' : ''}${esc(pf.titel)}`;
+  return (voll ? `<div class="sk-titel sk-gross"><div><span>Skriptum · ${esc(window.LZFACH || '')} · ${kurs}</span><h1>${ti}</h1><p>Die Nummern sind dieselben wie in Lumo. Wo ▶ steht, gibt es dort eine Animation zum Ausprobieren.</p></div><div class="sk-qr" id="skQr"></div></div>`
+    : `<div class="sk-titel"><h1>${ti}</h1><span>${kurs}</span><span class="sk-name">Name:</span></div>`)
+    + (merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : '') + (teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>') + (SK.erg && S.canTeach ? skErgebnisse(pf, L) : '');
+}
+/* QR-Code zur Startseite von Lumo. Einzelne Schritte haben noch keine eigene Adresse. */
+async function skQr() {
+  const o = $('#skQr'); if (!o) return;
+  try { const Q = await loadQR(), q = Q(0, 'M'); q.addData(new URL('./', location.href).href.replace(/[?#].*/, '')); q.make(); if (o.isConnected) o.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true }) + '<span>Lumo öffnen</span>'; } catch (e) { o.remove(); }
 }
 function skLeiste() {
   const pf = skPf(), wahl = (v, l) => `<option value="${v}"${SK.platz === v ? ' selected' : ''}>${l}</option>`;
   const vars = pf.schritte.some((s, i) => !SK.aus.includes(i) && skAufg(s).some(skVars));
-  return `<div class="row"><button type="button" class="link" data-act="skZu">← Zurück</button><b>Angabenskriptum</b><span class="sp"></span><span class="small" id="skSeiten" role="status"></span><button type="button" class="pri" data-act="skDruck">Drucken oder als PDF speichern</button></div>
-    <div class="sk-opt">${skMerk(pf) ? `<label class="sk-l"><input type="checkbox" data-sk="merk"${SK.merk ? ' checked' : ''}> Merksätze und Formeln</label>` : ''}
+  return `<div class="row"><button type="button" class="link" data-act="skZu">← Zurück</button><b>${pf.paket ? 'Aufgabenpaket drucken' : 'Lernpfad drucken'}</b><span class="sp"></span><span class="small" id="skSeiten" role="status"></span><button type="button" class="pri" data-act="skDruck">Drucken oder als PDF speichern</button></div>
+    ${pf.paket ? '' : `<fieldset class="sk-art"><legend class="wzt">Was möchtest du drucken?</legend>${Object.entries(SK_ART).map(([k, [n, b]]) => `<label${SK.art === k ? ' class="an"' : ''}><input type="radio" name="skart" data-sk="art" value="${k}"${SK.art === k ? ' checked' : ''}><span><b>${n}</b>${skVor() === k ? ' <i>Empfehlung deiner Lehrkraft</i>' : ''}<small>${b}</small></span></label>`).join('')}</fieldset>`}
+    <div class="sk-opt">${pf.paket && skMerk(pf) ? `<label class="sk-l"><input type="checkbox" data-sk="merk"${SK.merk ? ' checked' : ''}> Merksätze und Formeln</label>` : ''}
     ${pf.schritte.map((s, i) => { const n = skAufg(s).length; return n && !pf.paket ? `<label class="sk-l"><input type="checkbox" data-sk="${i}"${SK.aus.includes(i) ? '' : ' checked'}> ${esc(s.titel || STEPTYP[s.typ])} (${n})</label>` : ''; }).join('')}
-    <label class="sk-l">Platz für Rechnung und Notizen <select data-sk="platz">${wahl('kein', 'keiner, ich rechne im Heft')}${wahl('normal', 'normal')}${wahl('viel', 'viel')}</select></label></div>
+    <label class="sk-l">Platz für Rechnung und Notizen <select data-sk="platz">${wahl('kein', 'keiner, ich rechne im Heft')}${wahl('normal', 'normal')}${wahl('viel', 'viel')}</select></label>${S.canTeach ? `<label class="sk-l"><input type="checkbox" data-sk="erg"${SK.erg ? ' checked' : ''}> Ergebnisse klein am Schluss</label>` : ''}</div>
     ${vars ? `<p class="small mut">${S.canTeach ? `Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen die Zahlen aus ${pf.paket ? 'deinem Testmodus' : 'der Präsentation'}. Wer selbst in Lumo druckt, bekommt die eigenen.` : 'Einzelne Aufgaben haben für jede Person andere Zahlen. Hier stehen deine, dieselben wie am Bildschirm.'}</p>` : ''}`;
 }
 /* Seitenzahl schätzen: Höhe bei Druckbreite, geteilt durch die nutzbare Höhe einer A4-Seite (297 − 24 mm Rand) */
@@ -96,7 +220,7 @@ function skZaehle() {
   const b = $('#skBlatt'), o = $('#skSeiten'); if (!b || !o) return;
   const seite = 273 * 96 / 25.4, top = b.getBoundingClientRect().top + parseFloat(getComputedStyle(b).paddingTop);
   let n = 1, start = 0;
-  b.querySelectorAll('.sk-titel,.sk-merk,section>h2,.sk-q:not(.sk-lang),.sk-lang>*').forEach(e => {
+  b.querySelectorAll('.sk-titel,.sk-merk,section>h2,.sk-e>*,.sk-zus,:not(.sk-zus)>.sk-q:not(.sk-lang),.sk-lang>*,.sk-lsg').forEach(e => {
     /* Überschriften bleiben beim nächsten Block, stehen also nie allein am Seitenende */
     const f = e.matches('h2,.sk-kopf') && e.nextElementSibling, z = f && (f.matches('.sk-lang') ? f.children[1] : f) || e;
     const y = e.getBoundingClientRect().top - top, u = z.getBoundingClientRect().bottom - top;
@@ -104,33 +228,42 @@ function skZaehle() {
   });
   o.textContent = `ca. ${n} ${n === 1 ? 'Seite' : 'Seiten'}${n > 1 ? `, beidseitig ${Math.ceil(n / 2)} ${n < 3 ? 'Blatt' : 'Blätter'}` : ''}`;
 }
-function skZeig(leiste) {
+async function skZeig(leiste) {
   if (leiste !== false) $('#skLeiste').innerHTML = skLeiste();
-  $('#skBlatt').innerHTML = skBlatt();
+  const b = $('#skBlatt'); b.className = 'art-' + SK.art; b.innerHTML = skBlatt();
+  document.title = skName();
   skZaehle();
+  /* Drucken erst, wenn alle Standbilder da sind */
+  const d = $('[data-act="skDruck"]'), lauf = SK.lauf = {}; d.disabled = true;
+  await Promise.all([skBilder(b), skQr()]);
+  if (SK?.lauf === lauf) { d.disabled = false; skZaehle(); }
 }
+const skName = () => { const pf = skPf(); return ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – ' + (pf.paket ? 'Aufgaben' : SK_ART[SK.art][0])).replace(/[\\/:*?"<>|]/g, ' '); };
 function skZu() {
   if (!SK) return; const id = SK.id, y = SK.y; SK = null;
   $('#skript')?.remove(); $('#skPage')?.remove(); document.body.classList.remove('skript-an'); document.title = skTitel;
   window.scrollTo(0, y);
   [...document.querySelectorAll('[data-act="skAuf"]')].find(b => b.dataset.v === id)?.focus({ preventScroll: true });
 }
+const skVor = () => typeof infDruck === 'function' ? infDruck() : '';
 let skTitel = '';
 Object.assign(H, {
   skAuf: id => {
     const pf = skHol(id); if (!pf) return;
     let alt = {}; try { alt = JSON.parse(localStorage.getItem(SK_LS) || '{}') || {}; } catch (e) {}
+    /* Vorschlag aus „Start & Infos“ des Kurses, solange die Person selbst noch nichts gewählt hat */
+    const vor = pf.paket ? '' : skVor();
     /* Kurz-Checks sind leicht und werden am Bildschirm sofort geprüft: anfangs abgewählt, außer es gäbe sonst nichts */
     const ue = pf.schritte.map((s, i) => i).filter(i => skAufg(pf.schritte[i]).length), kurz = ue.filter(i => pf.schritte[i].praes === false);
-    SK = { id, y: window.scrollY, /* Pakete: Merksätze nur auf Wunsch, sie stehen schon im Skriptum des Lernpfads (Johannes, 23.12.) */
-      merk: pf.paket ? alt.merkP === true : alt.merk !== false, platz: alt.platz in SK_F ? alt.platz : 'normal', aus: kurz.length < ue.length ? kurz : [] };
+    SK = { id, y: window.scrollY, art: pf.paket ? 'blatt' : alt.art in SK_ART ? alt.art : vor in SK_ART ? vor : 'skriptum', erg: pf.paket ? alt.ergP === true : alt.erg !== false, /* Pakete: Merksätze nur auf Wunsch, sie stehen schon im Skriptum des Lernpfads (Johannes, 23.12.) */
+      merk: alt.merkP === true, platz: ['kein', 'normal', 'viel'].includes(alt.platz) ? alt.platz : 'normal', aus: kurz.length < ue.length ? kurz : [] };
     $('#skript')?.remove(); $('#skPage')?.remove();
-    const d = document.createElement('div'); d.id = 'skript'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Angabenskriptum');
+    const d = document.createElement('div'); d.id = 'skript'; d.setAttribute('role', 'region'); d.setAttribute('aria-label', 'Drucken');
     d.innerHTML = '<div id="skLeiste"></div><div id="skBlatt"></div>'; document.body.appendChild(d);
     /* Seitenränder und Seitenzahl nur, solange das Skriptum offen ist */
     const s = document.createElement('style'); s.id = 'skPage';
     s.textContent = '@page{size:A4;margin:12mm 14mm;@bottom-right{content:counter(page) " / " counter(pages);font:9pt system-ui,sans-serif;color:#555}}'; document.head.appendChild(s);
-    skTitel = document.title; document.title = ((!pf.paket && pfNr(pf) ? pfNr(pf) + ' ' : '') + pf.titel + ' – Skriptum').replace(/[\\/:*?"<>|]/g, ' ');
+    skTitel = document.title;
     document.body.classList.add('skript-an'); window.scrollTo(0, 0); skZeig();
     $('[data-act="skZu"]').focus({ preventScroll: true });
     document.fonts?.ready.then(() => { if (SK) skZaehle(); });
@@ -142,8 +275,10 @@ document.addEventListener('change', e => {
   const k = e.target.dataset?.sk; if (!k || !SK) return;
   if (k === 'merk') SK.merk = e.target.checked;
   else if (k === 'platz') SK.platz = e.target.value;
+  else if (k === 'art') { SK.art = e.target.value; document.querySelectorAll('.sk-art label').forEach(l => l.classList.toggle('an', l.contains(e.target))); }
+  else if (k === 'erg') SK.erg = e.target.checked;
   else SK.aus = e.target.checked ? SK.aus.filter(i => i !== +k) : [...SK.aus, +k];
-  try { localStorage.setItem(SK_LS, JSON.stringify({ ...JSON.parse(localStorage.getItem(SK_LS) || '{}'), [skPf().paket ? 'merkP' : 'merk']: SK.merk, platz: SK.platz })); } catch (_) {}
+  try { localStorage.setItem(SK_LS, JSON.stringify({ ...JSON.parse(localStorage.getItem(SK_LS) || '{}'), ...(skPf().paket ? { merkP: SK.merk, ergP: SK.erg } : { erg: SK.erg, ...(k === 'art' ? { art: SK.art } : {}) }), platz: SK.platz })); } catch (_) {}
   skZeig(false);
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && SK) skZu(); });
