@@ -124,6 +124,8 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
+  /* M4 */
+  pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },

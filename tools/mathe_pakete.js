@@ -246,6 +246,24 @@
   ]
  },
  {
+  "id": "pk-m4-pfeile",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Punkte und Pfeile",
+  "beschr": "Passt zum Lernpfad „Punkte und Pfeile“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 mit Pfeilen im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-pp-vektor",
+   "m4-pk-pp-schaft",
+   "m4-pk-pp-ablesen",
+   "m4-pk-pp-2aus5",
+   "m4-pk-pp-luecke",
+   "m4-pk-pp-zuord",
+   "m4-pk-pp-param",
+   "m4-pk-pp-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,

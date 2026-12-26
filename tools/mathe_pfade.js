@@ -73,6 +73,83 @@
   ]
  },
  {
+  "id": "v-m4-pfeile",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "titel": "Punkte und Pfeile",
+  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Orientierungslauf im Park bekommt jede Gruppe einen Plan mit Koordinatengitter. Ein Kästchen entspricht 100 m. Der Eingang O liegt im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). **Wie beschreibt man mit Zahlen, wie man von A nach B kommt?**\n\n[[Klick]]\n\n[[Bild olauf]]\n\nVon A nach B geht es 4 Kästchen nach rechts und 2 nach oben. Diese Verschiebung ist der Vektor [[vek 4; 2]]. Weil er von A nach B führt, schreibt man [[→AB]] = [[vek 4; 2]].\n\nIn diesem Lernpfad deutest du Vektoren mit zwei Koordinaten als Punkte und als Pfeile."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte und Vektoren",
+    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Schreibweise | Bedeutung |\n| Punkt | A = (1 | 2), waagrecht mit Strich | ein Ort im Plan |\n| Vektor | [[vek 4; 2]], senkrecht untereinander | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nTrotzdem hängen Punkte und Vektoren eng zusammen: Vom Eingang O = (0 | 0) zum Posten A geht es 1 nach rechts und 2 nach oben. Der Pfeil von O zu A hat also dieselben Koordinaten wie der Punkt A.\n\n> **Ortsvektor**\n> Der Pfeil vom Ursprung O zu einem Punkt heißt Ortsvektor des Punktes. Er hat dieselben Koordinaten wie der Punkt:\n> ~ A = (1 | 2), [[→OA]] = [[vek 1; 2]]\n> Darum darf man mit Punkten genauso rechnen wie mit Vektoren."
+   },
+   {
+    "typ": "text",
+    "titel": "Viele Pfeile, ein Vektor",
+    "text": "Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n[[Animation pfeil]]\n\nJa. Ein Pfeil hat einen Anfangspunkt, den **Schaft**, und einen Endpunkt, die **Spitze**. Wo der Schaft liegt, spielt für den Vektor keine Rolle. Es zählt nur die Verschiebung: wie weit nach rechts oder links und wie weit nach oben oder unten.\n\n> **Pfeil und Vektor**\n> Pfeile, die gleich lang und parallel sind und in dieselbe Richtung zeigen, stellen denselben Vektor dar. Ein Vektor hat also unendlich viele Pfeile."
+   },
+   {
+    "typ": "text",
+    "titel": "Spitze minus Schaft",
+    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vektoren ablesen und berechnen",
+    "aufgaben": [
+     "m4-pp-ablesen",
+     "m4-pp-spitze",
+     "m4-pp-gegen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Punkt plus Vektor",
+    "text": "Beim Posten C steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = (4 + 2 | 7 − 4) = (6 | 3)\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
+   },
+   {
+    "typ": "text",
+    "titel": "Pfeile aneinanderhängen",
+    "text": "Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Bild olauf-kette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelogramm ergänzen",
+    "text": "Die Posten A, B und C sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Bild parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm",
+    "aufgaben": [
+     "m4-pp-punkt",
+     "m4-pp-kette",
+     "m4-pp-parallelogramm"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |\n| Pfeil | von Schaft (Anfang) zu Spitze (Ende), gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-pp-st-zuord",
+     "m4-pp-st-luecke",
+     "m4-pp-st-olauf"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,

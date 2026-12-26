@@ -715,6 +715,7 @@ function graphSVG(g,vals,opt){
     if(k.nur){pts.forEach(q=>{if(q[0]<Math.min(x0,x1)||q[0]>Math.max(x0,x1)||q[1]<y0||q[1]>y1)return;OBS.push([X(q[0]),Y(q[1]),2]);o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="${k.r||3.5}" fill="${q[2]||k.farbe||COL[i%4]}" stroke="#555" stroke-width=".4"/>`});return}
     if(k.stab){pts.forEach(q=>o+=`<line x1="${X(q[0]).toFixed(1)}" y1="${Y(Math.max(y0,0)).toFixed(1)}" x2="${X(q[0]).toFixed(1)}" y2="${Y(Math.max(y0,Math.min(y1,q[1]))).toFixed(1)}" stroke="${(k.farbe||COL[i%4])}" stroke-width="12"/>`);return}
     gClip(pts,y0,y1,!!k.p).forEach(sg=>{obsAdd(sg.map(q=>[X(q[0]),Y(q[1])]),1);o+=`<polyline fill="none" stroke="${(k.farbe||COL[i%4])}" stroke-width="2.6" ${(k.strich??DASH[i%4])?`stroke-dasharray="${(k.strich??DASH[i%4])}"`:''} stroke-linejoin="round" points="${sg.map(q=>X(q[0]).toFixed(1)+','+Y(q[1]).toFixed(1)).join(' ')}"/>`});
+    if(k.pfeil&&pts.length>1){const a=pts[pts.length-2],b=pts[pts.length-1],x2=X(b[0]),y2=Y(b[1]),dx=x2-X(a[0]),dy=y2-Y(a[1]),l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,bx=x2-ux*14,by=y2-uy*14;o+=`<path d="M${x2.toFixed(1)},${y2.toFixed(1)} L${(bx-uy*6).toFixed(1)},${(by+ux*6).toFixed(1)} L${(bx+uy*6).toFixed(1)},${(by-ux*6).toFixed(1)} Z" fill="${(k.farbe||COL[i%4])}"/>`}
     if(k.punkte)pts.forEach(q=>o+=`<circle cx="${X(q[0]).toFixed(1)}" cy="${Y(q[1]).toFixed(1)}" r="3.5" fill="${(k.farbe||COL[i%4])}"/>`);
     if(k.name){const vis=pts.filter(q=>q[1]>=y0&&q[1]<=y1&&q[0]>=Math.min(x0,x1)&&q[0]<=Math.max(x0,x1)),q=k.at!=null?pts[k.at]:(vis[vis.length-1]||pts[pts.length-1]);const re=X(q[0])>W-R-12-9*String(k.name).length;
       /* Anker: zuerst der gewünschte Punkt, dann weitere Stellen der Kurve; je Anker mehrere Lagen */
@@ -1195,6 +1196,95 @@ const BANK=[
  {typ:'mc',text:'Welcher Ausdruck gibt die Einnahmen an beiden Tagen zusammen an?',opts:['([[→F]] + [[→S]]) · [[→P]]','[[→F]] + [[→S]] · [[→P]]','([[→F]] · [[→S]]) · [[→P]]','2 · ([[→S]] · [[→P]])'],fb:['','Hier wird zuerst [[→S]] · [[→P]] gerechnet, eine Zahl. Zum Vektor [[→F]] kann man keine Zahl addieren.','[[→F]] · [[→S]] (kg mal kg) hat keine sinnvolle Bedeutung.','Das wären zweimal die Einnahmen vom Samstag.'],pkt:1,lsg:'[[→F]] + [[→S]] = Mengen beider Tage, mal Preise: ([[→F]] + [[→S]]) · [[→P]] = 485 €'},
  {text:'Der Stand möchte am Samstag bei gleichen Mengen 300 € einnehmen und dafür nur den Preis der Zwetschken ändern. Berechne den neuen Preis der Zwetschken in Euro pro kg.',f:'4.5',u:'',tol:0.002,pkt:1,lsg:'60 · 2 + 30 · 3 + 20 · x = 300\n210 + 20 · x = 300\n20 · x = 90\nx = 4,5 €',err:[['0.5','Das ist die Preiserhöhung. Gefragt ist der neue Preis: 4 + 0,5.'],['5','Rechne genau: 20 · x = 90, also x = 4,5.']]}],
  hint:'Einnahmen = Skalarprodukt aus Mengen und Preisen.'},
+/* --- Lernpfad 2 „Punkte und Pfeile“ (v-m4-pfeile): Orientierungslauf im Park --- */
+{id:'m4-pp-ablesen',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2',ti:'Vektor ablesen',text:'Der Pfeil führt vom Punkt P zum Punkt Q. Lies die Koordinaten des Vektors [[→PQ]] ab.',
+ graph:{x:'x',y:'y',xmin:-1,xmax:14,ymin:-1,ymax:7,xstep:1,ystep:1,kurven:[{p:[[2,5],[7,3]],farbe:'#1f4e9e',strich:'',pfeil:true}],marken:[{x:2,y:5,t:'P',pos:'o',punkt:true},{x:7,y:3,t:'Q',pos:'u',punkt:true}]},
+ tab:[['','[[→PQ]]'],['1. Koordinate','?5'],['2. Koordinate','?−2']],gen:0,
+ fb:['Wie viele Kästchen geht der Pfeil nach rechts?','Nach unten heißt: negative Koordinate.'],
+ fe:{1:[['2','Der Pfeil geht nach unten, also ist die zweite Koordinate negativ: −2.']],0:[['7','Das ist die x-Koordinate der Spitze Q. Gefragt ist, wie weit der Pfeil nach rechts geht: 7 − 2 = 5.']]},
+ hint:'Zähle die Kästchen vom Schaft P zur Spitze Q: zuerst nach rechts oder links, dann nach oben oder unten.',
+ lsg:'P = (2 | 5), Q = (7 | 3)\n[[→PQ]] = Q − P = [[vek 7 − 2; 3 − 5]] = [[vek 5; −2]]: 5 nach rechts, 2 nach unten.'},
+{id:'m4-pp-spitze',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Spitze minus Schaft',text:'Berechne den Vektor [[→AB]] für A = (2 | −1) und B = (−3 | 4).',
+ tab:[['','[[→AB]]'],['1. Koordinate','?−5'],['2. Koordinate','?5']],gen:0,
+ fe:{0:[['5','Spitze minus Schaft: B − A, nicht A − B. Also −3 − 2 = −5.']],1:[['-5','Spitze minus Schaft: 4 − (−1) = 5.'],['3','Achte auf das Vorzeichen: 4 − (−1) = 4 + 1 = 5.']]},
+ hint:'[[→AB]] = B − A: Koordinaten der Spitze B minus Koordinaten des Schafts A.',
+ lsg:'[[→AB]] = B − A = [[vek −3 − 2; 4 − (−1)]] = [[vek −5; 5]]'},
+{id:'m4-pp-gegen',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2',ti:'Gegenvektor',text:'Für die Punkte A und B gilt [[→AB]] = [[vek 3; −2]]. Welcher Vektor ist [[→BA]]?',
+ opts:['[[vek −3; 2]]','[[vek 3; −2]]','[[vek −2; 3]]','[[vek 2; −3]]','[[vek 3; 2]]'],
+ fb:['','Das ist [[→AB]] selbst. Von B nach A geht es in die Gegenrichtung.','Die Koordinaten werden nicht vertauscht. Beide Vorzeichen ändern sich.','Die Koordinaten werden nicht vertauscht. Beide Vorzeichen ändern sich.','Beide Vorzeichen ändern sich, nicht nur eines.'],
+ hint:'Von B nach A ist der Gegenvektor: gleich lang, entgegengesetzt gerichtet.',
+ lsg:'[[→BA]] = −[[→AB]] = [[vek −3; 2]]: Beide Koordinaten wechseln das Vorzeichen.'},
+{id:'m4-pp-punkt',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Punkt plus Vektor',text:'Ein Pfeil des Vektors [[vek −5; 4]] beginnt im Punkt P = (3 | −2). Berechne die Koordinaten seiner Spitze Q.',
+ tab:[['','Q'],['x-Koordinate','?−2'],['y-Koordinate','?2']],gen:0,
+ fe:{0:[['8','Spitze = Schaft + Vektor. Du hast subtrahiert: 3 + (−5) = −2.']],1:[['-6','Spitze = Schaft + Vektor. Du hast subtrahiert: −2 + 4 = 2.']]},
+ hint:'Spitze = Schaft + Vektor: Q = P + [[vek −5; 4]].',
+ lsg:'Q = P + [[vek −5; 4]] = (3 − 5 | −2 + 4) = (−2 | 2)'},
+{id:'m4-pp-kette',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Pfeile aneinanderhängen',text:'A, B und C sind drei beliebige Punkte. Welche zwei Ausdrücke sind immer gleich [[→AC]]?',
+ opts:['[[→AB]] + [[→BC]]','C − A','A − C','[[→AB]] − [[→BC]]','[[→CB]] + [[→BA]]'],
+ fb:['','','Das ist [[→CA]], der Gegenvektor von [[→AC]].','Pfeile aneinanderhängen heißt addieren: [[→AB]] + [[→BC]].','Dieser Weg führt von C über B nach A, also ist das [[→CA]].'],
+ hint:'Spitze minus Schaft, und: Pfeile aneinanderhängen heißt addieren.',
+ lsg:'[[→AB]] + [[→BC]]: von A nach B, dann von B nach C, insgesamt von A nach C ✓\nC − A: Spitze minus Schaft ✓'},
+{id:'m4-pp-parallelogramm',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Parallelogramm ergänzen',text:'Die Punkte A = (−1 | 1), B = (4 | 0) und C = (6 | 3) sind Eckpunkte des Parallelogramms ABCD. Berechne die Koordinaten von D.',
+ tab:[['','D'],['x-Koordinate','?1'],['y-Koordinate','?4']],gen:0,
+ fe:{0:[['-3','[[→BC]] = C − B = [[vek 2; 3]], nicht B − C. Dann D = A + [[→BC]].'],['11','Das ergibt das Parallelogramm ABDC. In ABCD gilt [[→AD]] = [[→BC]], also D = A + [[→BC]].']],1:[['-2','[[→BC]] = C − B = [[vek 2; 3]], nicht B − C. Dann D = A + [[→BC]].'],['2','Das ergibt das Parallelogramm ABDC. In ABCD gilt [[→AD]] = [[→BC]], also D = A + [[→BC]].']]},
+ hint:'Im Parallelogramm ABCD gilt [[→AD]] = [[→BC]]. Also D = A + [[→BC]].',
+ lsg:'[[→BC]] = C − B = [[vek 6 − 4; 3 − 0]] = [[vek 2; 3]]\nD = A + [[→BC]] = (−1 + 2 | 1 + 3) = (1 | 4)\nProbe: [[→DC]] = C − D = [[vek 5; −1]] = [[→AB]] ✓'},
+/* Selbsttest */
+{id:'m4-pp-st-zuord',typ:'zuord',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Vektoren zwischen drei Punkten',text:'Gegeben sind die Punkte P = (1 | 1), Q = (4 | 3) und R = (2 | 5). Ordne den beiden Vektoren jeweils die passenden Koordinaten aus A bis D zu.',
+ paare:[['[[→PQ]]','[[vek 3; 2]]'],['[[→QR]]','[[vek −2; 2]]']],extra:['[[vek −3; −2]]','[[vek 1; 4]]'],
+ hint:'Spitze minus Schaft: [[→PQ]] = Q − P.',
+ lsg:'[[→PQ]] = Q − P = [[vek 4 − 1; 3 − 1]] = [[vek 3; 2]]\n[[→QR]] = R − Q = [[vek 2 − 4; 5 − 3]] = [[vek −2; 2]]'},
+{id:'m4-pp-st-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Von P nach Q',text:'Den Vektor vom Punkt P zum Punkt Q berechnet man, indem man {{P von Q subtrahiert|Q von P subtrahiert|P und Q addiert}}. Der Vektor von Q nach P ist dazu {{der Gegenvektor|derselbe Vektor|der Nullvektor}}.',
+ fb:['Spitze minus Schaft: Q ist die Spitze, P der Schaft, also Q − P.','Er ist gleich lang, zeigt aber in die Gegenrichtung.'],
+ lsg:'[[→PQ]] = Q − P (Spitze minus Schaft)\n[[→QP]] = P − Q = −[[→PQ]] ist der Gegenvektor.'},
+{id:'m4-pp-st-olauf',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Orientierungslauf (Typ 2)',
+ text:'Bei einem Orientierungslauf sind die Posten in einem Plan mit Koordinaten angegeben. Eine Einheit entspricht 100 m, die positive x-Richtung zeigt nach Osten, die positive y-Richtung nach Norden. Start ist S = (0 | 0), Posten P₁ liegt bei (3 | 4), Posten P₂ bei (7 | 1).',teile:[
+ {text:'Berechne, wie viele Meter Posten P₂ weiter östlich liegt als Posten P₁.',f:'400',u:'',tol:0.002,pkt:1,lsg:'[[→P₁P₂]] = P₂ − P₁ = [[vek 4; −3]]\n4 Einheiten nach Osten: 4 · 100 m = 400 m',err:[['4','Das sind 4 Einheiten. Eine Einheit sind 100 m.'],['-400','P₂ liegt östlich von P₁: 7 − 3 = 4 Einheiten, also 400 m.']]},
+ {text:'Vom Posten P₂ geht es mit dem Vektor [[vek −2; 5]] weiter zum Posten P₃. Gib die y-Koordinate von P₃ an.',f:'6',u:'',tol:0.002,pkt:1,lsg:'P₃ = P₂ + [[vek −2; 5]] = (7 − 2 | 1 + 5) = (5 | 6)\ny-Koordinate: 6',err:[['-4','Punkt plus Vektor: 1 + 5 = 6. Du hast subtrahiert.'],['5','Das ist die x-Koordinate von P₃. Gefragt ist die y-Koordinate: 1 + 5 = 6.']]},
+ {typ:'mc',text:'Welcher Vektor führt vom Posten P₃ zurück zum Start S?',opts:['[[vek −5; −6]]','[[vek 5; 6]]','[[vek −2; 5]]','[[vek 2; −5]]'],fb:['','Das ist der Vektor von S nach P₃. Zurück geht es in die Gegenrichtung.','Das ist der Vektor von P₂ nach P₃.','Das ist der Vektor von P₃ nach P₂.'],pkt:1,lsg:'P₃ = (5 | 6)\n[[→P₃S]] = S − P₃ = [[vek 0 − 5; 0 − 6]] = [[vek −5; −6]]'},
+ {typ:'mc',text:'Was ergibt [[→SP₁]] + [[→P₁P₂]] + [[→P₂P₃]] + [[→P₃S]]?',opts:['den Nullvektor','[[vek 5; 6]]','[[vek 10; 12]]','Das kann man ohne die Koordinaten der Posten nicht sagen.'],fb:['','Das ist [[→SP₃]]. Der Weg endet aber wieder beim Start S.','Der Weg endet wieder beim Start S. Insgesamt hat man sich nicht verschoben.','Man braucht keine Koordinaten: Die Pfeile hängen aneinander und der Weg endet wieder in S.'],pkt:1,lsg:'Die Pfeile hängen aneinander: S → P₁ → P₂ → P₃ → S. Man endet dort, wo man begonnen hat.\nSumme = [[→SS]] = [[vek 0; 0]], der Nullvektor.'}],
+ hint:'Spitze minus Schaft, Punkt plus Vektor, Pfeile aneinanderhängen.'},
+/* --- Übung: Punkte und Pfeile (Aufgabenpaket) --- */
+{id:'m4-pk-pp-vektor',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Vektor zwischen zwei Punkten',text:'Berechne den Vektor [[→AB]] für A = (−3 | 2) und B = (1 | −4).',
+ tab:[['','[[→AB]]'],['1. Koordinate','?4'],['2. Koordinate','?−6']],gen:0,
+ fe:{0:[['-4','Spitze minus Schaft: B − A, nicht A − B. Also 1 − (−3) = 4.'],['-2','Achte auf das Vorzeichen: 1 − (−3) = 1 + 3 = 4.']],1:[['6','Spitze minus Schaft: −4 − 2 = −6.']]},
+ hint:'[[→AB]] = B − A',
+ lsg:'[[→AB]] = B − A = [[vek 1 − (−3); −4 − 2]] = [[vek 4; −6]]'},
+{id:'m4-pk-pp-schaft',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Wo beginnt der Pfeil?',text:'Die Spitze eines Pfeils des Vektors [[vek 4; 3]] liegt im Punkt Q = (1 | 6). Berechne die Koordinaten des Schafts P.',
+ tab:[['','P'],['x-Koordinate','?−3'],['y-Koordinate','?3']],gen:0,
+ fe:{0:[['5','Das wäre die Spitze, wenn der Pfeil in Q beginnt. Der Schaft liegt um den Vektor zurück: 1 − 4 = −3.']],1:[['9','Der Schaft liegt um den Vektor zurück: 6 − 3 = 3.']]},
+ hint:'Spitze = Schaft + Vektor, also Schaft = Spitze − Vektor.',
+ lsg:'Q = P + [[vek 4; 3]], also P = Q − [[vek 4; 3]] = (1 − 4 | 6 − 3) = (−3 | 3)'},
+{id:'m4-pk-pp-ablesen',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2',ti:'Pfeil im Gitter',text:'Welcher Vektor gehört zum abgebildeten Pfeil von A nach B?',
+ graph:{x:'x',y:'y',xmin:-1,xmax:14,ymin:-1,ymax:7,xstep:1,ystep:1,kurven:[{p:[[1,4],[5,1]],farbe:'#1f4e9e',strich:'',pfeil:true}],marken:[{x:1,y:4,t:'A',pos:'o',punkt:true},{x:5,y:1,t:'B',pos:'u',punkt:true}]},
+ opts:['[[vek 4; −3]]','[[vek −3; 4]]','[[vek −4; 3]]','[[vek 4; 3]]','[[vek 5; 1]]'],
+ fb:['','Erst die Verschiebung nach rechts, dann die nach oben oder unten.','Das ist der Gegenvektor, der Pfeil von B nach A.','Der Pfeil geht nach unten, also ist die zweite Koordinate negativ.','Das sind die Koordinaten der Spitze B. Der Vektor ist Spitze minus Schaft.'],
+ hint:'Zähle vom Schaft A zur Spitze B: nach rechts, dann nach unten.',
+ lsg:'A = (1 | 4), B = (5 | 1)\n[[→AB]] = B − A = [[vek 4; −3]]'},
+{id:'m4-pk-pp-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2',ti:'Pfeile und Vektoren',text:'Welche zwei Aussagen sind für beliebige Punkte A und B richtig?',
+ opts:['Gleich lange, parallele und gleich gerichtete Pfeile stellen denselben Vektor dar.','[[→AB]] + [[→BA]] ist der Nullvektor.','[[→AB]] = A − B','Zwei Pfeile mit verschiedenem Schaft stellen immer verschiedene Vektoren dar.','[[→BA]] entsteht aus [[→AB]], indem man die beiden Koordinaten vertauscht.'],
+ fb:['','','Spitze minus Schaft: [[→AB]] = B − A.','Wo der Schaft liegt, ist egal. Gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor.','[[→BA]] ist der Gegenvektor: Beide Vorzeichen ändern sich, die Koordinaten werden nicht vertauscht.'],
+ hint:'Denk an den Orientierungslauf: von A nach B und wieder zurück.',
+ lsg:'Ein Vektor hat unendlich viele Pfeile ✓\nVon A nach B und zurück nach A: [[→AB]] + [[→BA]] = [[vek 0; 0]] ✓'},
+{id:'m4-pk-pp-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Punkt und Vektor',text:'Gegeben sind der Punkt A = (2 | 5) und der Vektor [[→AB]] = [[vek 3; −4]]. Die x-Koordinate von B ist {{5|−1|3}}, und der Vektor [[→BA]] hat die zweite Koordinate {{4|−4|−3}}.',
+ fb:['B = A + [[→AB]] = (2 + 3 | 5 − 4) = (5 | 1)','[[→BA]] = −[[→AB]] = [[vek −3; 4]]'],
+ lsg:'B = A + [[→AB]] = (5 | 1)\n[[→BA]] = −[[→AB]] = [[vek −3; 4]]'},
+{id:'m4-pk-pp-zuord',typ:'zuord',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2',ti:'Parallelogramm PQRS',text:'PQRS ist ein Parallelogramm, die Eckpunkte liegen der Reihe nach gegen den Uhrzeigersinn. Ordne den beiden Vektoren jeweils den gleichen Vektor aus A bis D zu.',
+ paare:[['[[→SR]]','[[→PQ]]'],['[[→RQ]]','[[→SP]]']],extra:['[[→QP]]','[[→PS]]'],
+ hint:'Gegenüberliegende Seiten sind gleich lang und parallel. Achte auf die Richtung der Pfeile.',
+ lsg:'[[→SR]] und [[→PQ]] sind gegenüberliegende Seiten in derselben Richtung.\n[[→RQ]] und [[→SP]] ebenso. [[→QP]] und [[→PS]] zeigen in die Gegenrichtung.'},
+{id:'m4-pk-pp-param',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.3',ti:'Vektor mit Parameter',text:'Gegeben sind die Punkte P = (p | 3) und Q = (5 | 1) mit einer reellen Zahl p. Welcher Vektor ist [[→PQ]]?',
+ opts:['[[vek 5 − p; −2]]','[[vek p − 5; 2]]','[[vek 5 + p; 4]]','[[vek 5 − p; 2]]','[[vek p − 5; −2]]'],
+ fb:['','Das ist P − Q, also [[→QP]].','Spitze minus Schaft, nicht plus.','Die zweite Koordinate ist 1 − 3 = −2.','Die erste Koordinate ist Spitze minus Schaft: 5 − p.'],
+ hint:'Spitze minus Schaft, auch mit p: [[→PQ]] = Q − P.',
+ lsg:'[[→PQ]] = Q − P = [[vek 5 − p; 1 − 3]] = [[vek 5 − p; −2]]'},
+{id:'m4-pk-pp-t2',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Lieferdrohne (Typ 2)',
+ text:'Eine Lieferdrohne startet im Lager L = (2 | 1). Eine Einheit entspricht 1 km, die positive x-Richtung zeigt nach Osten, die positive y-Richtung nach Norden. Zuerst fliegt sie geradlinig zur Kundin K₁ = (8 | 5).',teile:[
+ {text:'Berechne, wie viele Kilometer die Drohne auf dem Weg vom Lager zur Kundin K₁ nach Norden fliegt.',f:'4',u:'',tol:0.002,pkt:1,lsg:'[[→LK₁]] = K₁ − L = [[vek 6; 4]]\nNach Norden: 4 km',err:[['6','Das ist die Strecke nach Osten. Norden ist die y-Richtung: 5 − 1 = 4.'],['5','Das ist die y-Koordinate von K₁. Gefragt ist die Verschiebung: 5 − 1 = 4.']]},
+ {text:'Von K₁ fliegt die Drohne mit dem Vektor [[vek −3; 2]] weiter zum Kunden K₂. Gib die x-Koordinate von K₂ an.',f:'5',u:'',tol:0.002,pkt:1,lsg:'K₂ = K₁ + [[vek −3; 2]] = (8 − 3 | 5 + 2) = (5 | 7)',err:[['11','Punkt plus Vektor: 8 + (−3) = 5.'],['7','Das ist die y-Koordinate von K₂.']]},
+ {typ:'mc',text:'Mit welchem Vektor fliegt die Drohne von K₂ zurück ins Lager?',opts:['[[vek −3; −6]]','[[vek 3; 6]]','[[vek −3; 2]]','[[vek 7; 8]]'],fb:['','Das ist der Vektor vom Lager zu K₂. Zurück geht es in die Gegenrichtung.','Das ist der Vektor von K₁ nach K₂.','Das ist K₂ + L. Der Vektor ist Spitze minus Schaft: L − K₂.'],pkt:1,lsg:'[[→K₂L]] = L − K₂ = [[vek 2 − 5; 1 − 7]] = [[vek −3; −6]]'},
+ {text:'Ein Funkmast M liegt so, dass L, K₁, K₂ und M der Reihe nach ein Parallelogramm bilden. Berechne die x-Koordinate von M.',f:'-1',u:'',tol:0.002,pkt:1,lsg:'M = L + [[→K₁K₂]] = (2 − 3 | 1 + 2) = (−1 | 3)\nx-Koordinate: −1',err:[['5','[[→K₁K₂]] = [[vek −3; 2]]. M = L + [[→K₁K₂]], also 2 + (−3) = −1.'],['11','Das ergibt ein anderes Viereck. Im Parallelogramm L K₁ K₂ M gilt [[→LM]] = [[→K₁K₂]], also M = L + [[→K₁K₂]].']]}],
+ hint:'Spitze minus Schaft, Punkt plus Vektor, gegenüberliegende Seiten im Parallelogramm sind derselbe Vektor.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -4944,6 +5034,83 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-vt-st-2aus5",
      "m4-vt-st-luecke",
      "m4-vt-st-theater"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-pfeile",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "titel": "Punkte und Pfeile",
+  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Orientierungslauf im Park bekommt jede Gruppe einen Plan mit Koordinatengitter. Ein Kästchen entspricht 100 m. Der Eingang O liegt im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). **Wie beschreibt man mit Zahlen, wie man von A nach B kommt?**\n\n[[Klick]]\n\n[[Bild olauf]]\n\nVon A nach B geht es 4 Kästchen nach rechts und 2 nach oben. Diese Verschiebung ist der Vektor [[vek 4; 2]]. Weil er von A nach B führt, schreibt man [[→AB]] = [[vek 4; 2]].\n\nIn diesem Lernpfad deutest du Vektoren mit zwei Koordinaten als Punkte und als Pfeile."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte und Vektoren",
+    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Schreibweise | Bedeutung |\n| Punkt | A = (1 | 2), waagrecht mit Strich | ein Ort im Plan |\n| Vektor | [[vek 4; 2]], senkrecht untereinander | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nTrotzdem hängen Punkte und Vektoren eng zusammen: Vom Eingang O = (0 | 0) zum Posten A geht es 1 nach rechts und 2 nach oben. Der Pfeil von O zu A hat also dieselben Koordinaten wie der Punkt A.\n\n> **Ortsvektor**\n> Der Pfeil vom Ursprung O zu einem Punkt heißt Ortsvektor des Punktes. Er hat dieselben Koordinaten wie der Punkt:\n> ~ A = (1 | 2), [[→OA]] = [[vek 1; 2]]\n> Darum darf man mit Punkten genauso rechnen wie mit Vektoren."
+   },
+   {
+    "typ": "text",
+    "titel": "Viele Pfeile, ein Vektor",
+    "text": "Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n[[Animation pfeil]]\n\nJa. Ein Pfeil hat einen Anfangspunkt, den **Schaft**, und einen Endpunkt, die **Spitze**. Wo der Schaft liegt, spielt für den Vektor keine Rolle. Es zählt nur die Verschiebung: wie weit nach rechts oder links und wie weit nach oben oder unten.\n\n> **Pfeil und Vektor**\n> Pfeile, die gleich lang und parallel sind und in dieselbe Richtung zeigen, stellen denselben Vektor dar. Ein Vektor hat also unendlich viele Pfeile."
+   },
+   {
+    "typ": "text",
+    "titel": "Spitze minus Schaft",
+    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Vektoren ablesen und berechnen",
+    "aufgaben": [
+     "m4-pp-ablesen",
+     "m4-pp-spitze",
+     "m4-pp-gegen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Punkt plus Vektor",
+    "text": "Beim Posten C steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = (4 + 2 | 7 − 4) = (6 | 3)\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
+   },
+   {
+    "typ": "text",
+    "titel": "Pfeile aneinanderhängen",
+    "text": "Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Bild olauf-kette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelogramm ergänzen",
+    "text": "Die Posten A, B und C sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Bild parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm",
+    "aufgaben": [
+     "m4-pp-punkt",
+     "m4-pp-kette",
+     "m4-pp-parallelogramm"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |\n| Pfeil | von Schaft (Anfang) zu Spitze (Ende), gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-pp-st-zuord",
+     "m4-pp-st-luecke",
+     "m4-pp-st-olauf"
     ]
    }
   ]
@@ -12974,6 +13141,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-pfeile",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Punkte und Pfeile",
+  "beschr": "Passt zum Lernpfad „Punkte und Pfeile“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 mit Pfeilen im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-pp-vektor",
+   "m4-pk-pp-schaft",
+   "m4-pk-pp-ablesen",
+   "m4-pk-pp-2aus5",
+   "m4-pk-pp-luecke",
+   "m4-pk-pp-zuord",
+   "m4-pk-pp-param",
+   "m4-pk-pp-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -15799,6 +15984,55 @@ function stHistBox(box){
   mal()}
 ANIM.histogramm={unter:'Anfahrtszeiten von 20 Studierenden. Die Zahl in jedem Rechteck ist die absolute Häufigkeit H. Weil die Höhe H : Klassenbreite ist, ist die Fläche des Rechtecks genau H.',init(box){stHistBox(box)}};
 
+/* ---------- M4 Vektoren: Gitter-Helfer und Animation pfeil (patch121) ----------
+   vkGitter zeichnet ein Koordinatengitter mit gleichem Maßstab auf beiden Achsen, vkPf einen Pfeil mit Spitze,
+   vkPkt einen Punkt mit Namen, vkSpalte einen Spaltenvektor mit gezeichneten Klammern (für Bilder ohne rich()).
+   ANIM.pfeil: Viele Pfeile, ein Vektor. Tippen auf einen Gitterpunkt (oder Schieberegler) setzt den Schaft,
+   der alte Pfeil bleibt grau stehen. Der Vektor bleibt immer (4; 2). */
+function vkGitter(o){const {x0,x1,y0,y1,u,ox,oy}=o,X=x=>ox+(x-x0)*u,Y=y=>oy-(y-y0)*u;let s='';
+  for(let x=x0;x<=x1;x++){s+=svgL(X(x),Y(y0),X(x),Y(y1),'#e3e3e3',1);if(o.lab!==false&&x!==0)s+=svgT(X(x),Y(Math.max(y0,0))+15,abZ(x),{s:11,a:'middle',c:'#666'})}
+  for(let y=y0;y<=y1;y++){s+=svgL(X(x0),Y(y),X(x1),Y(y),'#e3e3e3',1);if(o.lab!==false&&y!==0)s+=svgT(X(Math.max(x0,0))-6,Y(y)+4,abZ(y),{s:11,a:'end',c:'#666'})}
+  if(y0<=0&&y1>=0)s+=svgL(X(x0),Y(0),X(x1)+8,Y(0),'#222',1.4)+`<path d="M${f1(X(x1)+12)},${f1(Y(0))} l-7,-3.5 v7 z" fill="#222"/>`;
+  if(x0<=0&&x1>=0)s+=svgL(X(0),Y(y0),X(0),Y(y1)-8,'#222',1.4)+`<path d="M${f1(X(0))},${f1(Y(y1)-12)} l-3.5,7 h7 z" fill="#222"/>`;
+  if(o.lab!==false&&x0<=0&&y0<=0)s+=svgT(X(0)-5,Y(0)+14,'0',{s:11,a:'end',c:'#666'});
+  return{s,X,Y}}
+function vkPf(X,Y,a,b,c,w,dash,op){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),dx=x2-x1,dy=y2-y1,l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,L=13,H=5.5,
+  bx=x2-ux*L,by=y2-uy*L;
+  return`<g${op!=null?` opacity="${op}"`:''}><line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(bx+ux*2)}" y2="${f1(by+uy*2)}" stroke="${c}" stroke-width="${w||3}"${dash?` stroke-dasharray="${dash}"`:''}/>`+
+    `<path d="M${f1(x2)},${f1(y2)} L${f1(bx-uy*H)},${f1(by+ux*H)} L${f1(bx+uy*H)},${f1(by-ux*H)} Z" fill="${c}"/></g>`}
+function vkPkt(X,Y,p,n,c,pos){const x=X(p[0]),y=Y(p[1]),d={o:[0,-10,'middle'],u:[0,20,'middle'],l:[-9,5,'end'],r:[9,5,'start'],ol:[-7,-8,'end'],or:[7,-8,'start'],ul:[-7,18,'end'],ur:[7,18,'start']}[pos||'ol'];
+  return`<circle cx="${f1(x)}" cy="${f1(y)}" r="4.5" fill="${c||'#222'}"/>`+(n?abT(x+d[0],y+d[1],n,{s:15,a:d[2],c:c||'#222'}):'')}
+function vkSpalte(x,y,v,c,s){s=s||15;const h=s*1.25*v.length,kl=(xx,r)=>`<path d="M${f1(xx+(r?-5:5))},${f1(y-h/2)} Q${f1(xx+(r?4:-4))},${f1(y)} ${f1(xx+(r?-5:5))},${f1(y+h/2)}" fill="none" stroke="${c||'#222'}" stroke-width="1.5"/>`;
+  const bw=Math.max(...v.map(t=>String(t).length))*s*0.62+20;let o=kl(x-bw/2,0)+kl(x+bw/2,1);
+  v.forEach((t,i)=>{o+=svgT(x,y-h/2+s*1.25*(i+0.5)+s*0.35,t,{s,a:'middle',c:c||'#222'})});return{s:o,w:bw+8}}
+
+ANIM.pfeil={unter:'Pfeile des Vektors (4; 2) im Plan. Jeder Pfeil geht 4 Kästchen nach rechts und 2 nach oben.',init(box){
+  box.classList.add('par');const V=[4,2],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let P=[1,2];let alt=[[6,0],[7,4]];let stufen=true;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-d';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S={x:animSlider(d,'Schaft, x-Koordinate',0,G.x1-V[0],1,P[0],v=>'Schaft: x = '+v,v=>{setz([+v,P[1]],true)}),y:animSlider(d,'Schaft, y-Koordinate',0,G.y1-V[1],1,P[1],v=>'Schaft: y = '+v,v=>{setz([P[0],+v],true)})};
+  const d2=animCtl(box);animChk(d2,'Kästchen zählen',true,v=>{stufen=v;mal()});animBtn(d2,'Graue Pfeile löschen',()=>{alt=[];mal()});
+  function setz(q,vonRegler){q=[Math.max(0,Math.min(G.x1-V[0],q[0])),Math.max(0,Math.min(G.y1-V[1],q[1]))];if(q[0]===P[0]&&q[1]===P[1])return;
+    if(!alt.some(a=>a[0]===P[0]&&a[1]===P[1]))alt.push(P);if(alt.length>6)alt.shift();P=q;
+    if(!vonRegler){S.x.set(P[0]);S.y.set(P[1])}mal()}
+  const F=vkGitter(G),X=F.X,Y=F.Y;
+  function mal(){let s=F.s;const Q=[P[0]+V[0],P[1]+V[1]];
+    alt.forEach(a=>{s+=vkPf(X,Y,a,[a[0]+V[0],a[1]+V[1]],'#8c8c8c',2.6)});
+    if(stufen){s+=svgL(X(P[0]),Y(P[1]),X(Q[0]),Y(P[1]),'#d35400',2,'6 4')+svgL(X(Q[0]),Y(P[1]),X(Q[0]),Y(Q[1]),'#d35400',2,'6 4');
+      s+=abT((X(P[0])+X(Q[0]))/2,Y(P[1])+18,'4 nach rechts',{s:13,c:'#a04000'})+abT(X(Q[0])+8,(Y(P[1])+Y(Q[1]))/2+5,'2 nach oben',{s:13,a:'start',c:'#a04000'})}
+    s+=vkPf(X,Y,P,Q,'#1f4e9e',3.4)+vkPkt(X,Y,P,'Schaft','#1f4e9e',P[1]>0?'ul':'ol')+vkPkt(X,Y,Q,'Spitze','#1f4e9e','o');
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Gitter mit dem blauen Pfeil vom Schaft (${P[0]} | ${P[1]}) zur Spitze (${Q[0]} | ${Q[1]}) und ${alt.length} grauen Pfeilen desselben Vektors" style="touch-action:manipulation;cursor:pointer">${s}</svg>`;
+    pf.textContent=`Schaft (${P[0]} | ${P[1]}), Spitze (${Q[0]} | ${Q[1]}): 4 nach rechts und 2 nach oben.`;
+    pd.textContent='Tippe auf einen Gitterpunkt: Dort beginnt der blaue Pfeil. Alle Pfeile sind gleich lang, parallel und zeigen in dieselbe Richtung. Sie stellen denselben Vektor (4; 2) dar.';
+    const sv=gd.querySelector('svg');let zieh=false;
+    const ort=e=>{const r=sv.getBoundingClientRect(),k=560/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;return[Math.round((x-G.ox)/G.u+G.x0),Math.round((G.oy-y)/G.u+G.y0)]};
+    sv.addEventListener('click',e=>setz(ort(e)));
+    sv.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0)zieh=true});
+    sv.addEventListener('pointermove',e=>{if(zieh&&e.buttons===1){const q=ort(e);const c=[Math.max(0,Math.min(G.x1-V[0],q[0])),Math.max(0,Math.min(G.y1-V[1],q[1]))];if(c[0]!==P[0]||c[1]!==P[1]){P=c;S.x.set(P[0]);S.y.set(P[1]);mal()}}});
+    sv.addEventListener('pointerup',()=>{zieh=false})}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -15889,6 +16123,32 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Punkte und Pfeile (patch121): Orientierungslauf im Park, 1 Kästchen = 100 m */
+ olauf:{h:300,alt:'Plan vom Park mit Koordinatengitter. Eingang O im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). Ein blauer Pfeil führt von A nach B, gestrichelt 4 Kästchen nach rechts und 2 nach oben. Daneben der Vektor 4, 2.',
+  svg:()=>{const F=vkGitter({x0:0,x1:7,y0:0,y1:6,u:38,ox:40,oy:270}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4];
+   s+=svgL(X(1),Y(2),X(5),Y(2),'#d35400',2,'6 4')+svgL(X(5),Y(2),X(5),Y(4),'#d35400',2,'6 4');
+   s+=abT(X(3),Y(2)+18,'4 nach rechts',{s:13,c:'#a04000'})+abT(X(5)+8,Y(3)+5,'2 nach oben',{s:13,a:'start',c:'#a04000'});
+   s+=vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPkt(X,Y,[0,0],'O','#222','or')+vkPkt(X,Y,A,'A','#222','ol')+vkPkt(X,Y,B,'B','#222','o');
+   s+=svgT(400,40,'Plan vom Park',{s:15,b:1})+svgT(400,62,'1 Kästchen = 100 m',{s:13,c:'#555'})+svgT(400,84,'O = Eingang',{s:13,c:'#555'});
+   s+=svgT(400,140,'Weg von A nach B:',{s:14});const v=vkSpalte(440,182,['4','2'],'#1f4e9e',17);s+=v.s;
+   s+=svgT(400,240,'4 nach rechts,',{s:13,c:'#555'})+svgT(400,258,'2 nach oben',{s:13,c:'#555'});return s}},
+ 'olauf-kette':{h:320,alt:'Gitter mit den Posten A (1 | 2), B (5 | 4) und C (4 | 7). Blauer Pfeil von A nach B, gelber Pfeil von B nach C, roter Pfeil direkt von A nach C. Daneben die Rechnung 4, 2 plus minus 1, 3 gleich 3, 5.',
+  svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7];
+   s+=vkPf(X,Y,A,C,'#c0392b',3.4)+vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,B,C,'#b7950b',3.4);
+   s+=vkPkt(X,Y,A,'A','#222','l')+vkPkt(X,Y,B,'B','#222','r')+vkPkt(X,Y,C,'C','#222','o');
+   s+=svgT(290,40,'Erst von A nach B, dann von B nach C:',{s:14})+svgT(290,60,'Man landet dort, wo der direkte Pfeil',{s:13,c:'#555'})+svgT(290,78,'von A nach C hinführt.',{s:13,c:'#555'});
+   const y=150;let x=312;const a=vkSpalte(x,y,['4','2'],'#1f4e9e',17);s+=a.s;x+=a.w/2+14;s+=svgT(x,y+6,'+',{s:18,a:'middle'});x+=14;
+   const b=vkSpalte(x+18,y,['−1','3'],'#b7950b',17);s+=b.s;x+=18+b.w/2+14;s+=svgT(x,y+6,'=',{s:18,a:'middle'});x+=14;const c=vkSpalte(x+18,y,['3','5'],'#c0392b',17);s+=c.s;
+   s+=svgT(290,226,'blau: von A nach B',{s:13,c:'#1f4e9e',b:1})+svgT(290,246,'gelb: von B nach C',{s:13,c:'#8a6d00',b:1})+svgT(290,266,'rot: direkt von A nach C',{s:13,c:'#c0392b',b:1});return s}},
+ parallelogramm:{h:320,alt:'Parallelogramm ABCD im Gitter: A (1 | 2), B (5 | 4), C (4 | 7), D (0 | 5). Die Seiten von A nach B und von D nach C sind blaue Pfeile desselben Vektors 4, 2. Die Seiten von B nach C und von A nach D sind gelbe Pfeile desselben Vektors minus 1, 3.',
+  svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7],D=[0,5];
+   s+=`<polygon points="${[A,B,C,D].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
+   s+=vkPf(X,Y,A,B,'#1f4e9e',3.2)+vkPf(X,Y,D,C,'#1f4e9e',3.2)+vkPf(X,Y,B,C,'#b7950b',3.2)+vkPf(X,Y,A,D,'#b7950b',3.2,'7 4');
+   s+=vkPkt(X,Y,A,'A','#222','ur')+vkPkt(X,Y,B,'B','#222','r')+vkPkt(X,Y,C,'C','#222','o')+vkPkt(X,Y,D,'D','#222','ul');
+   s+=svgT(290,40,'Gegenüberliegende Seiten sind',{s:14})+svgT(290,60,'Pfeile desselben Vektors.',{s:14});
+   s+=svgT(290,104,'Von A aus mit dem gelben Vektor nach D:',{s:13,c:'#555'});
+   const y=150;let x=290;s+=svgT(x,y+6,'D = (1 | 2) +',{s:16});x+=124;const b=vkSpalte(x,y,['−1','3'],'#b7950b',17);s+=b.s;x+=b.w/2+6;s+=svgT(x,y+6,'= (0 | 5)',{s:16});
+   s+=svgT(290,226,'blau: A nach B und D nach C',{s:13,c:'#1f4e9e',b:1})+svgT(290,246,'gelb: B nach C und A nach D',{s:13,c:'#8a6d00',b:1});return s}},
  /* M4 Vektoren als Zahlentupel (patch120) */
  kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt 40 mal 2 plus 15 mal 1 plus 12 mal 3 gleich 131.',
   svg:()=>{let s='';const kl=(x,y1,y2,r)=>`<path d="M${f1(x+(r?-7:7))},${f1(y1)} Q${f1(x+(r?5:-5))},${f1((y1+y2)/2)} ${f1(x+(r?-7:7))},${f1(y2)}" fill="none" stroke="#222" stroke-width="1.8"/>`;
@@ -16507,7 +16767,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -17431,6 +17691,8 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
+  /* M4 */
+  pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
