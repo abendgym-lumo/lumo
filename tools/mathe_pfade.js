@@ -5290,8 +5290,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -5419,7 +5419,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | genau eine Lösung | keine Lösung | unendlich viele |\n> | a · x = b | a ≠ 0 | a = 0, b ≠ 0 | a = 0, b = 0 |\n> | nach dem Vereinfachen | x = Zahl | falsche Aussage, z. B. 3 = 5 | wahre Aussage 0 = 0 |\n> Ungleichung: Mal oder durch eine negative Zahl dreht das Zeichen um.\n\n**Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen."
+    "text": "> | a · x = b | nach dem Vereinfachen | Lösungen |\n> | a ≠ 0 | x = Zahl | genau eine |\n> | a = 0, b ≠ 0 | falsche Aussage, z. B. 3 = 5 | keine |\n> | a = 0, b = 0 | wahre Aussage 0 = 0 | unendlich viele |\n> Ungleichung: Mal oder durch eine negative Zahl dreht das Zeichen um.\n\n**Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen."
    },
    {
     "typ": "aufgaben",
@@ -5681,8 +5681,8 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
@@ -5694,7 +5694,7 @@
    {
     "typ": "text",
     "titel": "Gleichungssysteme geometrisch",
-    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> | Lage der Geraden | Anzahl der Lösungen | beim Rechnen |\n> | schneiden einander | genau eine (Schnittpunkt) | x = …, y = … |\n> | parallel und verschieden | keine | falsche Aussage, z. B. 0 = 4 |\n> | ident (eine Gleichung ist ein Vielfaches der anderen) | unendlich viele | wahre Aussage 0 = 0 |\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
+    "text": "[[Grafik 1]]\n\nJede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.\n\n> | Lage der Geraden | Lösungen | beim Rechnen |\n> | schneiden einander | genau eine | x = …, y = … |\n> | parallel und verschieden | keine | falsche Aussage, z. B. 0 = 4 |\n> | ident (eine Gleichung ist ein Vielfaches der anderen) | unendlich viele | wahre Aussage 0 = 0 |\n\n**Kurz nachgedacht:** Wie viele Lösungen hat I: x + y = 3, II: 2x + 2y = 6?\n\n[[Klick]]\n\nUnendlich viele: II ist das Doppelte von I. Beide Gleichungen beschreiben dieselbe Gerade.",
     "graphs": [
      {
       "x": "x",
@@ -6020,8 +6020,8 @@
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -6141,7 +6141,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Grafik 1]]\n\n> | Funktion | Beispiel | Eigenschaft |\n> | Potenzfunktion | a · xᶻ | x mal c → f(x) mal cᶻ |\n> | indirekt proportional | [[a | x]] | x · f(x) = a, Hyperbel |\n> | Polynom Grad n | 0,5x³ − 2x | höchstens n Nullstellen, n − 1 Extrem-, n − 2 Wendestellen |\n\n**Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.",
+    "text": "[[Grafik 1]]\n\n> | Funktion | Beispiel | Eigenschaft |\n> | Potenz­funktion | a · xᶻ | x mal c → f(x) mal cᶻ |\n> | indirekt propor­tional | [[a | x]] | x · f(x) = a, Hyperbel |\n> | Polynom Grad n | 0,5x³ − 2x | höchstens n Nullstellen, n − 1 Extrem-, n − 2 Wendestellen |\n\n**Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.",
     "graphs": [
      {
       "x": "x",
@@ -6784,15 +6784,15 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Vier Änderungsmaße",
-    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n> | Änderungsmaß | Formel | Beispiel |\n> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |\n> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |\n> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |\n> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |",
+    "text": "2020 hatte eine Stadt 20 000 Einwohner:innen, 2025 waren es 23 000.\n„Sie ist um 3 000 gewachsen“, sagt die eine. „Um 15 %“, sagt der andere. „Um 600 pro Jahr“, sagt die dritte. **Wer hat recht?**\n\n[[Klick]]\n\nAlle drei. Sie verwenden verschiedene Änderungsmaße:\n\n[[Grafik 1]]\n\n| Änderungsmaß | Formel und Beispiel |\n| absolute Änderung | f(b) − f(a) = 3 000 Personen |\n| relative Änderung | [[f(b) − f(a) | f(a)]] = 15 % |\n| mittlere Änderungs­rate (Differenzen­quotient) | [[f(b) − f(a) | b − a]] = 600 Personen pro Jahr |\n| momentane Änderungs­rate (Differential­quotient) | f′(x): Zuwachs pro Jahr genau im Jahr x |",
     "graphs": [
      {
       "x": "t in Jahren ab 2020",
@@ -7001,125 +7001,20 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Monotonie und Krümmung",
-    "text": "Ein Wanderweg hat das Höhenprofil f(x) = −25x³ + 150x² (x in km, f(x) in m). **Woran erkennt man den Gipfel, ohne das Bild anzusehen?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nVor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht: f′(x) = 0.\n\n> **f′ zeigt die Monotonie:** f′(x) > 0: f steigt. f′(x) < 0: f fällt.\n> **Extremstelle:** f′(x) = 0 und f′ wechselt das Vorzeichen. Von + nach −: Maximum, von − nach +: Minimum.\n> **f″ zeigt die Krümmung:** f″(x) > 0: linksgekrümmt (positiv gekrümmt). f″(x) < 0: rechtsgekrümmt (negativ gekrümmt).\n> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung.",
-    "graphs": [
-     {
-      "x": "Weg in km",
-      "y": "Höhe in m",
-      "xmin": 0,
-      "xmax": 6.5,
-      "ymin": 0,
-      "ymax": 950,
-      "xstep": 1,
-      "ystep": 100,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "-25*x^3+150*x^2",
-        "von": 0,
-        "bis": 6,
-        "fuell": {
-         "deck": 0.12
-        }
-       }
-      ],
-      "marken": [
-       {
-        "x": 4,
-        "y": 800,
-        "t": "Gipfel: f′ = 0",
-        "pos": "o"
-       },
-       {
-        "x": 1.3,
-        "y": 198.6,
-        "t": "bergauf: f′ > 0",
-        "pos": "ol"
-       },
-       {
-        "x": 5.3,
-        "y": 491,
-        "t": "bergab: f′ < 0",
-        "pos": "r"
-       },
-       {
-        "x": 2,
-        "y": 400,
-        "t": "Wendepunkt: f″ = 0",
-        "pos": "r"
-       }
-      ],
-      "unter": "Höhenprofil f(x) = −25x³ + 150x². Am Wendepunkt ist der Weg am steilsten."
-     }
-    ]
+    "text": "Ein Wanderweg hat das Höhenprofil f(x) = −25x³ + 150x² (x in km, f(x) in m). **Woran erkennt man den Gipfel, ohne das Bild anzusehen?**\n\n[[Klick]]\n\nVor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht: f′(x) = 0. Am Wendepunkt ist der Weg am steilsten, dort wechselt die Krümmung. Die Leisten unter dem Graphen zeigen die Vorzeichen von f′ und f″.\n\n[[Bild kd-weg]]\n\n> **f′ zeigt die Monotonie:** f′(x) > 0: f steigt. f′(x) < 0: f fällt.\n> **Extremstelle:** f′(x) = 0 und f′ wechselt das Vorzeichen. Von + nach −: Maximum, von − nach +: Minimum.\n> **f″ zeigt die Krümmung:** f″(x) > 0: linksgekrümmt (positiv gekrümmt). f″(x) < 0: rechtsgekrümmt (negativ gekrümmt).\n> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung."
    },
    {
     "typ": "text",
     "titel": "f und f′ im Vergleich",
-    "text": "[[Grafik 1]]\n\n> **Nullstellen von f′** sind die möglichen Extremstellen von f (hier x = −1 und x = 1).\n> **Wo f′ über der x-Achse liegt**, steigt f. Wo f′ darunter liegt, fällt f.\n> **Extremstellen von f′** sind Wendestellen von f (hier x = 0).\n> Dasselbe gilt für F und f, wenn F eine Stammfunktion von f ist: F′ = f.\n\n**Kurz nachgedacht:** Wo hat f′ seinen kleinsten Wert, und was bedeutet das für f?\n\n[[Klick]]\n\nBei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -2.5,
-      "xmax": 2.5,
-      "ymin": -4,
-      "ymax": 6,
-      "xstep": 0.5,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^3-3*x",
-        "von": -2.19,
-        "bis": 2.35,
-        "at": 190
-       },
-       {
-        "name": "f′",
-        "f": "3*x^2-3",
-        "von": -1.73,
-        "bis": 1.73,
-        "at": 185
-       }
-      ],
-      "marken": [
-       {
-        "x": -1,
-        "y": 2,
-        "t": "H(−1 | 2)",
-        "pos": "o"
-       },
-       {
-        "x": 1,
-        "y": -2,
-        "t": "T(1 | −2)",
-        "pos": "u"
-       },
-       {
-        "x": -1,
-        "y": 0,
-        "t": "",
-        "pos": "o"
-       },
-       {
-        "x": 1,
-        "y": 0,
-        "t": "",
-        "pos": "o"
-       }
-      ],
-      "unter": "f(x) = x³ − 3x und f′(x) = 3x² − 3. Wo f′ die x-Achse schneidet, hat f Hoch- und Tiefpunkt."
-     }
-    ]
+    "text": "Gegeben ist f(x) = x³ − 3x mit der Ableitung f′(x) = 3x² − 3. **Woran erkennt man am Graphen von f′, wo f Hoch- und Tiefpunkte hat?**\n\n[[Klick]]\n\n[[Animation ableitung-kub]]\n\nDrück ▶ Abspielen: Der Punkt P läuft am Graphen von f entlang, unten entsteht der Graph von f′. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet der Graph von f′ die x-Achse.\n\n> **Nullstellen von f′** sind die möglichen Extremstellen von f (hier x = −1 und x = 1).\n> **Wo f′ über der x-Achse liegt**, steigt f. Wo f′ darunter liegt, fällt f.\n> **Extremstellen von f′** sind Wendestellen von f (hier x = 0).\n> Dasselbe gilt für F und f, wenn F eine Stammfunktion von f ist: F′ = f.\n\n**Kurz nachgedacht:** Wo hat f′ seinen kleinsten Wert, und was bedeutet das für f?\n\n[[Klick]]\n\nBei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f."
    },
    {
     "typ": "text",
@@ -7194,7 +7089,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | | > 0 | = 0 mit Vorzeichenwechsel | < 0 |\n> | f′ | f steigt | Extremstelle von f | f fällt |\n> | f″ | linksgekrümmt | Wendestelle von f | rechtsgekrümmt |\n> Punkt auf dem Graphen: f(x) = y. Extremum: f′ = 0. Wendepunkt: f″ = 0.\n\n**Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut."
+    "text": "> | Bedingung | Bedeutung für f |\n> | f′ > 0 | f steigt |\n> | f′ = 0 mit Vorzeichenwechsel | Extremstelle von f |\n> | f′ < 0 | f fällt |\n> | f″ > 0 | linksgekrümmt |\n> | f″ = 0 mit Vorzeichenwechsel | Wendestelle von f |\n> | f″ < 0 | rechtsgekrümmt |\n> Punkt auf dem Graphen: f(x) = y. Extremum: f′ = 0. Wendepunkt: f″ = 0.\n\n**Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut."
    },
    {
     "typ": "aufgaben",
@@ -7893,8 +7788,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -7979,7 +7874,7 @@
    {
     "typ": "text",
     "titel": "μ, σ und die σ-Regeln",
-    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrscheinlichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
+    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
     "graphs": [
      {
       "x": "x",

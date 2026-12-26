@@ -97,6 +97,9 @@ const SK_KURZ = {
     [', in der Animation sind es die roten Punkte', ', im Bild sind es die roten Punkte'],
     ['Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:', 'Drei Fälle, wie im Wahrscheinlichkeitsrechner:']
   ],
+  'v-m8-kurvendiskussion': [
+    ['Drück ▶ Abspielen: Der Punkt P läuft', 'Der Punkt P läuft']
+  ],
   'v-m8-quadratisch': [
     '**Schieb an a.** ',
     ['**Schieb an c.** Was ändert sich?', 'Was ändert sich, wenn man c verändert?'],
@@ -133,6 +136,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { sl: [24] },
   linearisierung: { sl: [2], t: 'Blau das Modell, lila die Tangente in P: So ginge es weiter, wenn es ab P gleichmäßig weiterginge. Rot der Unterschied nach dem Schritt Δt.' },
   wanderung: { sl: [7] },

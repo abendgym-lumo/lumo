@@ -254,9 +254,10 @@ Die Lösungsmenge ist ein Intervall: (−3; ∞). Die runde Klammer heißt: −3
 > „höchstens“ heißt ≤, „mindestens“ heißt ≥.""")
 
 A(KC, ['m8-ag-gl-tarif', 'm8-ag-gl-faelle', 'm8-ag-ungl-dreh'], praes=False)
-T('Das Wichtigste auf einen Blick', """> | | genau eine Lösung | keine Lösung | unendlich viele |
-> | a · x = b | a ≠ 0 | a = 0, b ≠ 0 | a = 0, b = 0 |
-> | nach dem Vereinfachen | x = Zahl | falsche Aussage, z. B. 3 = 5 | wahre Aussage 0 = 0 |
+T('Das Wichtigste auf einen Blick', """> | a · x = b | nach dem Vereinfachen | Lösungen |
+> | a ≠ 0 | x = Zahl | genau eine |
+> | a = 0, b ≠ 0 | falsche Aussage, z. B. 3 = 5 | keine |
+> | a = 0, b = 0 | wahre Aussage 0 = 0 | unendlich viele |
 > Ungleichung: Mal oder durch eine negative Zahl dreht das Zeichen um.
 
 **Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen.""")
@@ -265,8 +266,8 @@ A(TK, ['m8-ag-kontext-lampen'])
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=5,
-     neu='Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=6,
+     neu='Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -382,8 +383,8 @@ T('Gleichungssysteme geometrisch', """[[Grafik 1]]
 
 Jede lineare Gleichung mit x und y beschreibt eine **Gerade**. Die Lösung des Systems ist der gemeinsame Punkt.
 
-> | Lage der Geraden | Anzahl der Lösungen | beim Rechnen |
-> | schneiden einander | genau eine (Schnittpunkt) | x = …, y = … |
+> | Lage der Geraden | Lösungen | beim Rechnen |
+> | schneiden einander | genau eine | x = …, y = … |
 > | parallel und verschieden | keine | falsche Aussage, z. B. 0 = 4 |
 > | ident (eine Gleichung ist ein Vielfaches der anderen) | unendlich viele | wahre Aussage 0 = 0 |
 
@@ -426,8 +427,8 @@ A(TK, ['m8-ag-kontext-alm'])
 A(MT, ['m8-ag-lgs-theater', 'm8-ag-lgs-graph', 'm8-ag-lgs-param', 'm8-ag-lgs-loesung', 'm8-fa-schnitt-deuten', 'm8-fa-schnitt-ausserhalb'])
 PFAD('lgs', 'Lineare Gleichungssysteme',
      'Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.',
-     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=5,
-     neu='Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=6,
+     neu='Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 5 Quadratische Gleichungen und Funktionen
 g_wurf = {'x': 't in s', 'y': 'h in m', 'xmin': 0, 'xmax': 4.5, 'ymin': 0, 'ymax': 25, 'xstep': 0.5, 'ystep': 5,
@@ -644,8 +645,8 @@ A(KC, ['m8-fa-pot-zuord', 'm8-fa-ip-arbeit', 'm8-fa-poly-grad'], praes=False)
 T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 > | Funktion | Beispiel | Eigenschaft |
-> | Potenzfunktion | a · xᶻ | x mal c → f(x) mal cᶻ |
-> | indirekt proportional | [[a | x]] | x · f(x) = a, Hyperbel |
+> | Potenz­funktion | a · xᶻ | x mal c → f(x) mal cᶻ |
+> | indirekt propor­tional | [[a | x]] | x · f(x) = a, Hyperbel |
 > | Polynom Grad n | 0,5x³ − 2x | höchstens n Nullstellen, n − 1 Extrem-, n − 2 Wendestellen |
 
 **Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.""", [g_pot])
@@ -654,8 +655,8 @@ A(TK, ['m8-fa-kontext-bus'])
 A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5', 'm8-fa-pot-zuord-m'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
-     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=5,
+     neu='Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Exponentialfunktionen
 g_linexp = {'x': 't in Jahren', 'y': 'Guthaben in €', 'xmin': 0, 'xmax': 15, 'ymin': 0, 'ymax': 4500, 'xstep': 1, 'ystep': 500,
@@ -926,11 +927,11 @@ Alle drei. Sie verwenden verschiedene Änderungsmaße:
 
 [[Grafik 1]]
 
-> | Änderungsmaß | Formel | Beispiel |
-> | absolute Änderung | f(b) − f(a) | 23 000 − 20 000 = 3 000 Personen |
-> | relative Änderung | [[f(b) − f(a) | f(a)]] | [[3 000 | 20 000]] = 0,15 = 15 % |
-> | mittlere Änderungsrate (Differenzenquotient) | [[f(b) − f(a) | b − a]] | [[3 000 | 5]] = 600 Personen pro Jahr |
-> | momentane Änderungsrate (Differentialquotient) | f′(x) | Zuwachs pro Jahr genau im Jahr x |""", [g_stadt])
+| Änderungsmaß | Formel und Beispiel |
+| absolute Änderung | f(b) − f(a) = 3 000 Personen |
+| relative Änderung | [[f(b) − f(a) | f(a)]] = 15 % |
+| mittlere Änderungs­rate (Differenzen­quotient) | [[f(b) − f(a) | b − a]] = 600 Personen pro Jahr |
+| momentane Änderungs­rate (Differential­quotient) | f′(x): Zuwachs pro Jahr genau im Jahr x |""", [g_stadt])
 
 g_sek = {'x': 'x', 'y': 'f(x)', 'xmin': 0, 'xmax': 4, 'ymin': -1, 'ymax': 7, 'xstep': 1, 'ystep': 1,
          'kurven': [{'name': 'f', 'f': '0.5*x^2', 'bis': 3.74}, {'f': '2*x-1.5', 'von': 0.5, 'bis': 3.8}, {'f': '2*x-2', 'von': 0.8, 'bis': 4}],
@@ -988,8 +989,8 @@ A(TK, ['m8-an-kontext-foerderband'])
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
-     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=5,
-     neu='Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=6,
+     neu='Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Kurvendiskussion
 g_weg = {'x': 'Weg in km', 'y': 'Höhe in m', 'xmin': 0, 'xmax': 6.5, 'ymin': 0, 'ymax': 950, 'xstep': 1, 'ystep': 100,
@@ -1000,20 +1001,26 @@ T('Monotonie und Krümmung', """Ein Wanderweg hat das Höhenprofil f(x) = −25x
 
 [[Klick]]
 
-[[Grafik 1]]
+Vor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht: f′(x) = 0. Am Wendepunkt ist der Weg am steilsten, dort wechselt die Krümmung. Die Leisten unter dem Graphen zeigen die Vorzeichen von f′ und f″.
 
-Vor dem Gipfel geht es bergauf, danach bergab. Genau am Gipfel ist der Weg kurz waagrecht: f′(x) = 0.
+[[Bild kd-weg]]
 
 > **f′ zeigt die Monotonie:** f′(x) > 0: f steigt. f′(x) < 0: f fällt.
 > **Extremstelle:** f′(x) = 0 und f′ wechselt das Vorzeichen. Von + nach −: Maximum, von − nach +: Minimum.
 > **f″ zeigt die Krümmung:** f″(x) > 0: linksgekrümmt (positiv gekrümmt). f″(x) < 0: rechtsgekrümmt (negativ gekrümmt).
-> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung.""", [g_weg])
+> **Wendestelle:** f″(x) = 0 und f″ wechselt das Vorzeichen. Dort ändert sich die Krümmung.""")
 
 g_kd = {'x': 'x', 'y': 'y', 'xmin': -2.5, 'xmax': 2.5, 'ymin': -4, 'ymax': 6, 'xstep': 0.5, 'ystep': 1,
         'kurven': [{'name': 'f', 'f': 'x^3-3*x', 'von': -2.19, 'bis': 2.35, 'at': 190}, {'name': 'f′', 'f': '3*x^2-3', 'von': -1.73, 'bis': 1.73, 'at': 185}],
         'marken': [{'x': -1, 'y': 2, 't': 'H(−1 | 2)', 'pos': 'o'}, {'x': 1, 'y': -2, 't': 'T(1 | −2)', 'pos': 'u'}, {'x': -1, 'y': 0, 't': '', 'pos': 'o'}, {'x': 1, 'y': 0, 't': '', 'pos': 'o'}],
         'unter': 'f(x) = x³ − 3x und f′(x) = 3x² − 3. Wo f′ die x-Achse schneidet, hat f Hoch- und Tiefpunkt.'}
-T('f und f′ im Vergleich', """[[Grafik 1]]
+T('f und f′ im Vergleich', """Gegeben ist f(x) = x³ − 3x mit der Ableitung f′(x) = 3x² − 3. **Woran erkennt man am Graphen von f′, wo f Hoch- und Tiefpunkte hat?**
+
+[[Klick]]
+
+[[Animation ableitung-kub]]
+
+Drück ▶ Abspielen: Der Punkt P läuft am Graphen von f entlang, unten entsteht der Graph von f′. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet der Graph von f′ die x-Achse.
 
 > **Nullstellen von f′** sind die möglichen Extremstellen von f (hier x = −1 und x = 1).
 > **Wo f′ über der x-Achse liegt**, steigt f. Wo f′ darunter liegt, fällt f.
@@ -1024,7 +1031,7 @@ T('f und f′ im Vergleich', """[[Grafik 1]]
 
 [[Klick]]
 
-Bei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f.""", [g_kd])
+Bei x = 0. Dort fällt f am stärksten: Das ist die Wendestelle von f.""")
 
 g_hoch = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 3.5, 'ymin': 0, 'ymax': 6, 'xstep': 0.5, 'ystep': 1,
           'kurven': [{'name': 'f', 'f': '-0.5*x^3+1.5*x^2+3', 'von': -1, 'bis': 3.45}, {'p': [[1.2, 5], [2.8, 5]], 'farbe': '#c0392b', 'strich': '7 5'}],
@@ -1051,9 +1058,13 @@ Zwei: f(2) = 5 (der Punkt liegt auf dem Graphen) und f′(2) = 0 (dort ist ein E
 [[Grafik 1]]""", [g_hoch])
 
 A(KC, ['m6-d-hochpunkt', 'm6-d-kruemmung', 'm8-an-mono-luecke'], praes=False)
-T('Das Wichtigste auf einen Blick', """> | | > 0 | = 0 mit Vorzeichenwechsel | < 0 |
-> | f′ | f steigt | Extremstelle von f | f fällt |
-> | f″ | linksgekrümmt | Wendestelle von f | rechtsgekrümmt |
+T('Das Wichtigste auf einen Blick', """> | Bedingung | Bedeutung für f |
+> | f′ > 0 | f steigt |
+> | f′ = 0 mit Vorzeichenwechsel | Extremstelle von f |
+> | f′ < 0 | f fällt |
+> | f″ > 0 | linksgekrümmt |
+> | f″ = 0 mit Vorzeichenwechsel | Wendestelle von f |
+> | f″ < 0 | rechtsgekrümmt |
 > Punkt auf dem Graphen: f(x) = y. Extremum: f′ = 0. Wendepunkt: f″ = 0.
 
 **Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut.""")
@@ -1062,8 +1073,8 @@ A(TK, ['m8-an-kontext-rutsche'])
 A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph', 'm8-an-param-extrem'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
-     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=5,
+     neu='Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Integral
 g_vt = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2,
@@ -1252,7 +1263,7 @@ Ein größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie
 
 Wie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:
 
-> | Bereich | Wahrscheinlichkeit | Beispiel μ = 500 g, σ = 4 g |
+> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |
 > | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |
 > | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |
 > | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |""", [g_nv2])
@@ -1293,5 +1304,5 @@ A(TK, ['m8-ws-kontext-led'])
 A(MT, ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen', 'm8-ws-nv-regeln', 'm8-ws-nv-2aus5', 'm8-ws-nv-technik'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.',
-     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=4,
-     neu='Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=5,
+     neu='Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
