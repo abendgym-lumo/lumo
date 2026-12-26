@@ -228,6 +228,24 @@
   ]
  },
  {
+  "id": "pk-m4-tupel",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Vektoren als Zahlentupel",
+  "beschr": "Passt zum Lernpfad „Vektoren als Zahlentupel“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zum Deuten im Kontext, zu Rechenregeln und mit Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-vt-rechnen",
+   "m4-pk-vt-skalar",
+   "m4-pk-vt-deuten",
+   "m4-pk-vt-2aus5",
+   "m4-pk-vt-luecke",
+   "m4-pk-vt-mischung",
+   "m4-pk-vt-param",
+   "m4-pk-vt-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,

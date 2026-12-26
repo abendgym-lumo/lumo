@@ -183,7 +183,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .wzt{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wzi{display:inline-block;border-top:1.5px solid currentColor;padding:.12em .12em 0 .06em}
 .frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:2px .2em;line-height:1.25}.frac>span{white-space:nowrap}
-.binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
+.binom{display:inline-flex;align-items:stretch;vertical-align:middle;margin:2px .2em;line-height:1.25}.binom::before,.binom::after{content:'';flex:none;width:.32em}.binom::before{border-left:1.6px solid currentColor;border-radius:50% 0 0 50%/50% 0 0 50%}.binom::after{border-right:1.6px solid currentColor;border-radius:0 50% 50% 0/0 50% 50% 0}.binom .bi{display:inline-flex;flex-direction:column;text-align:center;padding:1px .08em}.binom .bi>span{white-space:nowrap;display:block}.vek .bi{padding:1px .12em}.vek .bi>span{line-height:1.2}.vpf{display:inline-block;position:relative;padding-top:.3em;line-height:1;white-space:nowrap;min-width:.62em;text-align:center}.vpf::before{content:'';position:absolute;left:.04em;right:.2em;top:.15em;border-top:1.4px solid currentColor}.vpf::after{content:'';position:absolute;right:0;top:.01em;border-left:.32em solid currentColor;border-top:.15em solid transparent;border-bottom:.15em solid transparent}.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 .25em 1px}.frac>span:last-child{padding:1px .25em 0}
 .lim{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.15;margin:0 .1em 0 .05em}.lim>span:last-child{font-size:.72em;white-space:nowrap}.sp-ein{flex-wrap:wrap;align-items:center}.anim-ctl label.sp-l{font-weight:700;font-size:17px;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}.praes .anim-ctl label.sp-l{font-size:.85em}.praes .sp-tip{font-size:.6em!important}.sprob .par-info{margin-bottom:8px}.sp-in{font:inherit;font-weight:400;font-size:1.05em;padding:6px 10px;width:min(260px,60vw);border:2px solid #1f4e9e;border-radius:8px;background:#fff;color:#111}.sp-in:focus{outline:3px solid #f1c40f;outline-offset:1px}.sp-tip{margin:4px 0 0;flex-basis:100%;font-size:.85em;color:#555}.intg{display:inline-flex;align-items:stretch;vertical-align:middle;margin:0 .1em 0 .04em;white-space:nowrap}.intg>.ints{font-family:'Cambria Math','STIX Two Math','Latin Modern Math','DejaVu Serif','Times New Roman',serif;font-size:1.55em;line-height:1.05;font-style:normal}.intg>.intl{display:inline-flex;flex-direction:column;justify-content:space-between;font-size:.64em;line-height:1;margin-left:.06em;padding:.1em 0 0}
 .isek-svg{touch-action:pan-y;cursor:pointer;user-select:none;-webkit-user-select:none}
 .isek-ctl{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;margin:10px 0 6px}.isek-ctl label{display:flex;gap:6px;align-items:center;margin:0;font-weight:600}.isek-ctl input[type=text]{width:6.5em;margin:0}.isek-ctl input[type=checkbox]{width:auto;margin:0}
@@ -572,7 +572,7 @@ function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
 const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>r.map(c=>/^\?/.test(String(c))?f(c):tplRaw(String(c),I.vals,{})).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim());
-const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+const tbLabel=(t,i,j)=>{const a=t.formel?tbLinks(t,i,j):t.tab[i]?.[0],b=t.formel?'':t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).map(x=>String(x).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'Vektor '+vkTeile(u).join(' und ')).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,'Vektor $1')).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -585,9 +585,12 @@ function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+
   o+=`<span class="wz${n?' wzx':''}">${n?`<span class="wzn" aria-hidden="true">${n}</span>`:''}<svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">${n?wzO(n)+' ':''}Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
 function absS(s){return String(s).replace(/\|([A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2})\|/g,'\u0002$1\u0002')}
 function absU(s){return String(s).replace(/\u0002/g,'|')}
-const rT=h=>absU(rT0(h)),rT0=h=>wzH(absS(String(h))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
+const vkTeile=s=>String(s).split(';').map(x=>x.trim());
+const vkH=h=>String(h).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>{const q=vkTeile(u);return`<span class="binom vek"><span class="bi" aria-hidden="true">${q.map(x=>`<span>${x}</span>`).join('')}</span><span class="sr-only"> Vektor mit den Koordinaten ${q.join(' und ')} </span></span>`}).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="vpf"><span class="sr-only">Vektor </span>${u.trim()}</span>`);
+const vkP=s=>String(s).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'('+vkTeile(u).join('; ')+')').replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,(m,u)=>{u=u.trim();return [...u].length===1?u+'\u20D7':'→'+u});
+const rT=h=>absU(rT0(h)),rT0=h=>wzH(absS(vkH(String(h)))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
-const pT=s=>absU(pT0(s)),pT0=s=>absS(String(s)).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
+const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
 const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
@@ -1103,6 +1106,95 @@ const BANK=[
 {id:'m-exp-graph',stufe:'basis',typ:'mc',m:4,th:'Exponentialfunktionen',ti:'Exponentielles Wachstum',text:'Der Graph zeigt f(x) = 2ˣ. Welche Aussage stimmt?',graph:{x:'x',y:'y',xmin:-3,xmax:4,ymin:0,ymax:16,xstep:1,ystep:2,kurven:[{f:'2^x'}]},opts:['Bei jedem Schritt um 1 nach rechts verdoppelt sich der Funktionswert.','Bei jedem Schritt um 1 nach rechts kommt 2 dazu.','Der Graph schneidet die x-Achse bei x = 0.','Für negative x ist der Funktionswert negativ.'],fb:['','Das wäre lineares Wachstum. Vergleiche f(3) = 8 und f(4) = 16.','Bei x = 0 ist f(0) = 1. Die x-Achse wird nie erreicht.','2ˣ ist immer positiv, z. B. 2⁻¹ = 0,5.'],hint:'Vergleiche f(1), f(2), f(3).',lsg:'f(1) = 2, f(2) = 4, f(3) = 8: Pro Schritt verdoppelt sich der Wert. Das ist exponentielles Wachstum.'},
 {id:'m-wf-werte',lsgSkizze:{alt:'Skizze: Einheitskreis mit den Punkten zu 30°, 90° und 180°, alle Winkel ab der positiven x-Achse gemessen.',w:560,h:400,pad:[30,150,30,150],pkt:{XL:[-1.3,0],XR:[1.3,0],YU:[0,-1.2],YO:[0,1.25],O:[0,0],E:[1,0],P1:[0.866,0.5],P2:[0,1],P3:[-1,0]},kreise:[{m:'O',r:1}],linien:[{von:'XL',bis:'XR',farbe:'#555',dick:1.6,pfeil:true},{von:'YU',bis:'YO',farbe:'#555',dick:1.6,pfeil:true},{von:'O',bis:'P1',farbe:'#1f4e9e',dick:2.4},{von:'O',bis:'P2',farbe:'#e67e22',dick:2.4},{von:'O',bis:'P3',farbe:'#7d3c98',dick:2.4}],winkel:[{p:'O',a:'E',b:'P1',t:'30°',r:74,ccw:true,pfeil:true},{p:'O',a:'E',b:'P2',t:'90°',r:50,ccw:true,pfeil:true,farbe:'#b35900',fill:'rgba(230,126,34,.10)'},{p:'O',a:'E',b:'P3',t:'180°',r:28,tpos:0.8,tr:14,ccw:true,pfeil:true,farbe:'#7d3c98',fill:'rgba(125,60,152,.08)'}],punkte:['P1','P2','P3'],texte:[{x:1.3,y:-0.14,t:'x',s:15,b:false,a:'end'},{x:-0.08,y:1.18,t:'y',s:15,b:false,a:'end'},{x:0.93,y:0.56,t:'(0,87 | 0,5)',a:'start'},{x:0.07,y:1.07,t:'(0 | 1)',a:'start'},{x:-1.05,y:0.07,t:'(−1 | 0)',a:'end'}],unter:'Am Einheitskreis ist cos die x-Koordinate und sin die y-Koordinate: sin 90° = 1, cos 90° = 0, cos 180° = −1, sin 30° = 0,5.'},stufe:'basis',typ:'luecke',m:4,th:'Winkelfunktionen',ti:'Besondere Werte',text:'sin 90° = {{1|0|−1}}. cos 180° = {{−1|0|1}}. sin 30° = {{0,5|√3/2|1}}. cos 90° = {{0|1|−1}}.',hint:'Denk an den Einheitskreis: cos = x-Koordinate, sin = y-Koordinate.',lsg:'90°: Punkt (0 | 1) → sin 90° = 1, cos 90° = 0. 180°: Punkt (−1 | 0) → cos 180° = −1. sin 30° = 0,5.'},
 {id:'m-ek-x',lsgSkizze:{alt:'Skizze: Einheitskreis, Punkt P zum Winkel α, cos α als x-Koordinate und sin α als y-Koordinate.',w:560,h:400,pad:[20,150,30,150],pkt:{XL:[-1.3,0],XR:[1.3,0],YU:[0,-1.2],YO:[0,1.25],O:[0,0],E:[1,0],P:[0.643,0.766],F:[0.643,0]},kreise:[{m:'O',r:1}],linien:[{von:'XL',bis:'XR',farbe:'#555',dick:1.6,pfeil:true},{von:'YU',bis:'YO',farbe:'#555',dick:1.6,pfeil:true},{von:'O',bis:'F',farbe:'#1f4e9e',dick:5,t:'cos α',seite:'l'},{von:'F',bis:'P',farbe:'#c0392b',dick:5,t:'sin α',seite:'l'},{von:'O',bis:'P',farbe:'#1e8449',t:'1',seite:'r'}],winkel:[{p:'O',a:'E',b:'P',t:'α',r:40,ccw:true,pfeil:true}],punkte:['P'],texte:[{x:1.3,y:-0.14,t:'x',s:15,b:false,a:'end'},{x:-0.08,y:1.18,t:'y',s:15,b:false,a:'end'},{x:0.7,y:0.83,t:'P(cos α | sin α)',a:'start'}],unter:'P = (cos α | sin α): Die x-Koordinate ist cos α (blau), die y-Koordinate ist sin α (rot), der Radius ist 1.'},stufe:'basis',typ:'mc',m:4,th:'Einheitskreis',ti:'Koordinaten am Einheitskreis',text:'Zum Winkel α gehört am Einheitskreis der Punkt P. Was ist die x-Koordinate von P?',opts:['cos α','sin α','tan α','1'],fb:['','sin α ist die y-Koordinate.','tan α = sin α : cos α ist eine Steigung, keine Koordinate.','1 ist der Radius, also der Abstand von P zum Ursprung.'],hint:'Merke: P(cos α | sin α).',lsg:'P = (cos α | sin α). Die x-Koordinate ist cos α, die y-Koordinate sin α.'},
+/* ===== M4-Erweiterung: Vektoren und Geraden in 2D (Johannes 26.12.2026, 08:44 und 08:49) =====
+   Lernpfad 1 „Vektoren als Zahlentupel“ (v-m4-tupel) und Paket pk-m4-tupel. Schreibweise seit patch119:
+   [[vek 3; −1]] = Spaltenvektor, [[→a]] = Vektorpfeil. Eigene Kontexte (Pausenbar, Theater, Obststand), keine Buchaufgaben. */
+{id:'m4-vt-summe',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.1, AG 3.3',ti:'Pausenbar: Mittwoch und Donnerstag',text:'Die Pausenbar verkauft am Mittwoch [[→a]] = [[vek 25; 20; 8]] und am Donnerstag [[→b]] = [[vek 45; 10; 14]] (Kaffee, Tee, Kuchen). Ergänze die Tabelle.',
+ tab:[['','[[→a]] + [[→b]]','[[→b]] − [[→a]]'],['Kaffee','?70','?20'],['Tee','?30','?−10'],['Kuchen','?22','?6']],gen:0,
+ fb:['25 + 45','45 − 25','20 + 10','10 − 20','8 + 14','14 − 8'],
+ fe:{1:[['-20','Reihenfolge beachten: [[→b]] − [[→a]], also Donnerstag minus Mittwoch: 45 − 25.']],3:[['10','Reihenfolge beachten: [[→b]] − [[→a]], also 10 − 20 = −10.']]},
+ hint:'Koordinatenweise rechnen: Kaffee mit Kaffee, Tee mit Tee, Kuchen mit Kuchen.',
+ lsg:'[[→a]] + [[→b]] = [[vek 25 + 45; 20 + 10; 8 + 14]] = [[vek 70; 30; 22]]\n[[→b]] − [[→a]] = [[vek 45 − 25; 10 − 20; 14 − 8]] = [[vek 20; −10; 6]]'},
+{id:'m4-vt-vielfach',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.1, AG 3.3',ti:'Trainingsplan',text:'Ein Trainingsplan legt für jeden Trainingstag [[→t]] = [[vek 10; 20; 15]] fest (Liegestütze, Kniebeugen, Minuten Laufen). Jemand trainiert in einer Woche an {k} Tagen genau nach Plan. Gib an, wie viele Kniebeugen das in dieser Woche sind.',
+ vars:{k:{w:[3,4,5]}},f:'20*k',u:'',tol:0.002,
+ hint:'Berechne {k} · [[→t]]. Die Kniebeugen stehen in der zweiten Koordinate.',
+ lsg:'{k} · [[vek 10; 20; 15]] = [[vek {=10*k}; {=20*k}; {=15*k}]]\nZweite Koordinate: {=20*k} Kniebeugen.',
+ err:[['10*k','Das sind die Liegestütze. Die Kniebeugen stehen in der zweiten Koordinate: {k} · 20.'],['45*k','Gefragt sind nur die Kniebeugen, also die zweite Koordinate von {k} · [[→t]].'],['20+k','Multipliziere: {k} · 20.']]},
+{id:'m4-vt-deuten',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.1',ti:'Verkaufszahlen deuten',text:'Ein Geschäft verkauft drei Produkte. Der Vektor [[→J]] gibt die Verkaufszahlen im Jänner an, der Vektor [[→F]] die im Februar (jeweils in Stück, gleiche Reihenfolge der Produkte). Was gibt der Vektor [[→F]] − [[→J]] an?',
+ opts:['um wie viele Stück sich die Verkaufszahl jedes Produkts vom Jänner zum Februar verändert hat','wie viele Stück jedes Produkts in beiden Monaten zusammen verkauft wurden','um wie viel Prozent sich die Verkaufszahl jedes Produkts verändert hat','wie viele Stück im Februar insgesamt verkauft wurden','die Einnahmen im Februar'],
+ fb:['','Das wäre [[→J]] + [[→F]].','Die Differenz gibt Stück an, keine Prozent. Für Prozent müsste man noch durch die Jänner-Werte dividieren.','Das ist eine einzige Zahl. [[→F]] − [[→J]] ist ein Vektor mit einer Koordinate je Produkt.','Für Einnahmen braucht man die Preise.'],
+ hint:'Koordinatenweise: Februar-Zahl minus Jänner-Zahl, für jedes Produkt.',
+ lsg:'[[→F]] − [[→J]] enthält für jedes Produkt die Differenz Februar minus Jänner, also die Veränderung in Stück (negativ = weniger verkauft).'},
+{id:'m4-vt-skalar',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Skalarprodukt berechnen',text:'Berechne das Skalarprodukt [[vek 3; −2]] · [[vek 4; {k}]].',
+ vars:{k:{w:[1,2,5]}},f:'12-2*k',u:'',tol:0.002,
+ hint:'Erste mal erste Koordinate plus zweite mal zweite Koordinate.',
+ lsg:'[[vek 3; −2]] · [[vek 4; {k}]] = 3 · 4 + (−2) · {k} = 12 − {=2*k} = {=ERG}',
+ err:[['12+2*k','Achte auf das Vorzeichen: (−2) · {k} = −{=2*k}.'],['12','Auch die zweiten Koordinaten werden multipliziert und dazu addiert: 3 · 4 + (−2) · {k}.'],['5+k','Beim Skalarprodukt wird multipliziert, nicht addiert: 3 · 4 + (−2) · {k}.']]},
+{id:'m4-vt-einnahmen',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.1, AG 3.3',ti:'Einnahmen der Pausenbar',text:'Am Donnerstag verkauft die Pausenbar [[→b]] = [[vek 45; 10; 14]] (Kaffee, Tee, Kuchen). Die Preise in Euro sind [[→p]] = [[vek 2; 1; 3]]. Berechne die Einnahmen an diesem Donnerstag in Euro.',
+ f:'142',u:'',tol:0.002,
+ hint:'Einnahmen = Menge mal Preis für jede Sorte, dann addieren: das Skalarprodukt [[→b]] · [[→p]].',
+ lsg:'[[→b]] · [[→p]] = 45 · 2 + 10 · 1 + 14 · 3 = 90 + 10 + 42 = 142\nDie Einnahmen betragen 142 €.',
+ err:[['69','Das ist die Anzahl aller verkauften Stück. Für die Einnahmen jede Menge mit ihrem Preis multiplizieren: 45 · 2 + 10 · 1 + 14 · 3.'],['6','Das ist die Summe der Preise. Rechne 45 · 2 + 10 · 1 + 14 · 3.']]},
+{id:'m4-vt-zuord',typ:'zuord',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.1',ti:'Schreibwaren',text:'Ein Schreibwarengeschäft verkauft Hefte, Stifte und Mappen. Der Vektor [[→S]] gibt die verkauften Stückzahlen an, der Vektor [[→P]] die Stückpreise in Euro. Ordne den beiden Ausdrücken jeweils die passende Bedeutung aus A bis D zu.',
+ paare:[['[[→S]] · [[→P]]','die Einnahmen in Euro'],['0,8 · [[→P]]','die Stückpreise nach einer Preissenkung um 20 %']],extra:['die Anzahl aller verkauften Stück','die Stückpreise nach einer Preissenkung um 80 %'],
+ hint:'Das Skalarprodukt ist eine Zahl. 0,8 · [[→P]] ist ein Vektor: Jeder Preis wird mit 0,8 multipliziert.',
+ lsg:'[[→S]] · [[→P]] = Stückzahl mal Preis, addiert über alle Produkte: die Einnahmen in Euro.\n0,8 · [[→P]]: Jeder Preis beträgt nur noch 80 %, also wurden die Preise um 20 % gesenkt.'},
+/* Selbsttest */
+{id:'m4-vt-st-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Rechnen mit zwei Vektoren',text:'Gegeben sind die Vektoren [[→a]] = [[vek 2; −1]] und [[→b]] = [[vek −3; 4]]. Welche zwei Aussagen sind richtig?',
+ opts:['[[→a]] + [[→b]] = [[vek −1; 3]]','[[→a]] · [[→b]] = −10','2 · [[→a]] = [[vek 4; −1]]','[[→a]] · [[→b]] ist ein Vektor.','[[→a]] − [[→b]] = [[vek −1; −5]]'],
+ fb:['','','Beide Koordinaten werden verdoppelt: 2 · [[vek 2; −1]] = [[vek 4; −2]].','Das Skalarprodukt ist eine Zahl, hier −10.','[[→a]] − [[→b]] = [[vek 2 − (−3); −1 − 4]] = [[vek 5; −5]].'],
+ hint:'Addieren und Subtrahieren koordinatenweise, Skalarprodukt: 2 · (−3) + (−1) · 4.',
+ lsg:'[[→a]] + [[→b]] = [[vek 2 − 3; −1 + 4]] = [[vek −1; 3]] ✓\n[[→a]] · [[→b]] = 2 · (−3) + (−1) · 4 = −6 − 4 = −10 ✓'},
+{id:'m4-vt-st-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Was kommt heraus?',text:'Für zwei Vektoren [[→a]] und [[→b]] mit zwei Koordinaten ist das Skalarprodukt [[→a]] · [[→b]] {{eine Zahl|ein Vektor|nicht definiert}}, der Ausdruck [[→a]] + 5 ist {{nicht definiert|ein Vektor|eine Zahl}}.',
+ fb:['Das Skalarprodukt a₁ · b₁ + a₂ · b₂ ist eine Zahl.','Zu einem Vektor kann man nur einen Vektor addieren, keine Zahl.'],
+ lsg:'[[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ ist eine Zahl.\n[[→a]] + 5 ist nicht definiert: Zu einem Vektor kann man nur einen Vektor addieren.'},
+{id:'m4-vt-st-theater',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.1, AG 3.3',ti:'Theaterkarten (Typ 2)',
+ text:'Ein Theater verkauft Karten in drei Preiskategorien. Die Vektoren [[→F]] = [[vek 120; 80; 50]] und [[→S]] = [[vek 150; 90; 60]] geben die Anzahl der verkauften Karten am Freitag und am Samstag an, der Vektor [[→P]] = [[vek 30; 20; 10]] die Kartenpreise in Euro (jeweils Kategorie 1, 2 und 3).',teile:[
+ {text:'Berechne, wie viele Karten der Kategorie 2 an beiden Tagen zusammen verkauft wurden.',f:'170',u:'',tol:0.002,pkt:1,lsg:'Zweite Koordinate von [[→F]] + [[→S]]: 80 + 90 = 170',err:[['80','Auch die Karten vom Samstag zählen dazu: 80 + 90.'],['90','Auch die Karten vom Freitag zählen dazu: 80 + 90.']]},
+ {text:'Berechne die Einnahmen am Freitag in Euro.',f:'5700',u:'',tol:0.002,pkt:1,lsg:'[[→F]] · [[→P]] = 120 · 30 + 80 · 20 + 50 · 10 = 3 600 + 1 600 + 500 = 5 700 €',err:[['250','Das ist die Anzahl der Karten am Freitag. Multipliziere jede Anzahl mit ihrem Preis.'],['60','Das ist die Summe der Preise. Rechne 120 · 30 + 80 · 20 + 50 · 10.']]},
+ {typ:'mc',text:'Was gibt der Ausdruck ([[→F]] + [[→S]]) · [[→P]] an?',opts:['die Einnahmen an beiden Tagen zusammen in Euro','die Anzahl der verkauften Karten an beiden Tagen','die Einnahmen je Kategorie an beiden Tagen','den durchschnittlichen Kartenpreis'],fb:['','Die Anzahl wäre [[→F]] + [[→S]], ohne die Preise.','Das wäre ein Vektor. ([[→F]] + [[→S]]) · [[→P]] ist ein Skalarprodukt, also eine Zahl.','Für einen Durchschnitt müsste man noch durch die Anzahl der Karten dividieren.'],pkt:1,lsg:'[[→F]] + [[→S]] = Karten beider Tage je Kategorie; mal Preis und addiert: Einnahmen an beiden Tagen in Euro.'},
+ {text:'Am Freitag werden alle Kartenpreise um 10 % gesenkt. Berechne, um wie viel Euro die Einnahmen am Freitag dadurch sinken, wenn gleich viele Karten verkauft werden.',f:'570',u:'',tol:0.002,pkt:1,lsg:'Neue Einnahmen: 0,9 · 5 700 = 5 130 €\nSie sinken um 5 700 − 5 130 = 570 €.',err:[['5130','Das sind die neuen Einnahmen. Gefragt ist, um wie viel sie sinken: 5 700 − 5 130.']]}],
+ hint:'Einnahmen = Skalarprodukt aus Kartenzahlen und Preisen.'},
+/* --- Übung: Vektoren als Zahlentupel (Aufgabenpaket) --- */
+{id:'m4-pk-vt-rechnen',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Addieren und Vervielfachen',text:'Berechne [[vek 3; −1]] + 2 · [[vek 1; 4]].',
+ tab:[['','1. Koordinate','2. Koordinate'],['Ergebnis','?5','?7']],gen:0,
+ fb:['3 + 2 · 1','−1 + 2 · 4'],
+ fe:{0:[['4','Zuerst 2 · [[vek 1; 4]] = [[vek 2; 8]], dann addieren: 3 + 2.']],1:[['3','Zuerst 2 · 4 = 8, dann −1 + 8.']]},
+ hint:'Zuerst 2 · [[vek 1; 4]] berechnen, dann koordinatenweise addieren.',
+ lsg:'2 · [[vek 1; 4]] = [[vek 2; 8]]\n[[vek 3; −1]] + [[vek 2; 8]] = [[vek 5; 7]]'},
+{id:'m4-pk-vt-skalar',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3',ti:'Skalarprodukt mit Vorzeichen',text:'Berechne das Skalarprodukt [[vek −2; 5]] · [[vek 4; 3]].',f:'7',u:'',tol:0.002,
+ hint:'(−2) · 4 + 5 · 3',
+ lsg:'[[vek −2; 5]] · [[vek 4; 3]] = (−2) · 4 + 5 · 3 = −8 + 15 = 7',
+ err:[['23','Achte auf das Vorzeichen: (−2) · 4 = −8.'],['10','Beim Skalarprodukt wird multipliziert: (−2) · 4 + 5 · 3.']]},
+{id:'m4-pk-vt-deuten',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.1',ti:'Futter im Tierheim',text:'Ein Tierheim braucht pro Tag die Futtermengen [[→m]] (in kg: Hundefutter, Katzenfutter, Kleintierfutter). Der Vektor [[→k]] gibt die Preise pro kg in Euro an. Was gibt der Ausdruck 7 · ([[→m]] · [[→k]]) an?',
+ opts:['die Futterkosten für eine Woche in Euro','die Futtermenge für eine Woche in kg','die Futterkosten pro Tag in Euro','die Preise pro kg nach einer Erhöhung um 7 %','die Futtermenge jeder Sorte für eine Woche'],
+ fb:['','Durch die Preise wird aus kg ein Betrag in Euro.','Das ist [[→m]] · [[→k]], ohne den Faktor 7.','Eine Erhöhung um 7 % wäre 1,07 · [[→k]].','Das wäre der Vektor 7 · [[→m]]. Das Skalarprodukt macht daraus eine Zahl in Euro.'],
+ hint:'[[→m]] · [[→k]] sind die Kosten für einen Tag. Was bedeutet dann der Faktor 7?',
+ lsg:'[[→m]] · [[→k]] = Futterkosten pro Tag in Euro, mal 7: Futterkosten für eine Woche.'},
+{id:'m4-pk-vt-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Rechenregeln',text:'[[→a]] und [[→b]] sind Vektoren mit zwei Koordinaten, r ist eine reelle Zahl. Welche zwei Aussagen sind immer richtig?',
+ opts:['[[→a]] · [[→b]] = [[→b]] · [[→a]]','r · ([[→a]] + [[→b]]) = r · [[→a]] + r · [[→b]]','[[→a]] · [[→b]] ist ein Vektor.','[[→a]] + r ist ein Vektor.','([[→a]] · [[→b]]) · [[→a]] ist eine Zahl.'],
+ fb:['','','Das Skalarprodukt ist eine Zahl.','Zu einem Vektor kann man nur einen Vektor addieren, keine Zahl.','[[→a]] · [[→b]] ist eine Zahl. Diese Zahl mal den Vektor [[→a]] ergibt einen Vektor.'],
+ hint:'Was kommt bei jeder Rechenart heraus: Zahl oder Vektor?',
+ lsg:'a₁ · b₁ + a₂ · b₂ = b₁ · a₁ + b₂ · a₂ ✓\nr · (a₁ + b₁) = r · a₁ + r · b₁, ebenso für die zweite Koordinate ✓'},
+{id:'m4-pk-vt-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Zwei Vektoren',text:'Gegeben sind [[→u]] = [[vek 4; −2]] und [[→v]] = [[vek 1; 2]]. Das Skalarprodukt [[→u]] · [[→v]] ist {{0|6|−8}}, die zweite Koordinate von 3 · [[→u]] − [[→v]] ist {{−8|−4|−7}}.',
+ fb:['4 · 1 + (−2) · 2 = 4 − 4 = 0','3 · (−2) − 2 = −6 − 2 = −8'],
+ lsg:'[[→u]] · [[→v]] = 4 · 1 + (−2) · 2 = 0\n3 · [[→u]] − [[→v]] = [[vek 12; −6]] − [[vek 1; 2]] = [[vek 11; −8]]'},
+{id:'m4-pk-vt-mischung',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.1, AG 3.3',ti:'Kaffeemischung',text:'Ein Café mischt zwei Kaffeesorten. Der Vektor [[→m]] = [[vek 3; 2]] gibt die Mengen in kg an (Sorte A, Sorte B), der Vektor [[→p]] = [[vek 12; 18]] die Preise in Euro pro kg. Berechne den Preis der Mischung pro kg in Euro.',f:'14.4',u:'',tol:0.002,
+ hint:'Die ganze Mischung kostet [[→m]] · [[→p]] Euro. Wie viele kg sind es insgesamt?',
+ lsg:'Kosten: [[→m]] · [[→p]] = 3 · 12 + 2 · 18 = 36 + 36 = 72 €\nMenge: 3 + 2 = 5 kg\nPreis pro kg: 72 : 5 = 14,40 €',
+ err:[['72','Das sind die Kosten für alle 5 kg. Pro kg: 72 : 5.'],['15','Der einfache Mittelwert der Preise passt nicht, weil die Mengen verschieden sind. Rechne 72 : 5.']]},
+{id:'m4-pk-vt-param',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.1, AG 3.3',ti:'Preiserhöhung um p %',text:'Der Vektor [[→S]] gibt die verkauften Stückzahlen dreier Produkte an, der Vektor [[→P]] die Stückpreise in Euro. Alle Preise steigen um p %. Welcher Ausdruck gibt die Einnahmen nach der Preiserhöhung an, wenn gleich viele Stück verkauft werden?',
+ opts:['(1 + [[p | 100]]) · ([[→S]] · [[→P]])','[[→S]] · [[→P]] + [[p | 100]]','[[p | 100]] · ([[→S]] · [[→P]])','(1 + p) · ([[→S]] · [[→P]])','[[→S]] · [[→P]] + p'],
+ fb:['','Hier werden nur [[p | 100]] Euro dazugezählt, nicht p % der Einnahmen.','Das ist nur die Zunahme, nicht die neuen Einnahmen.','p % bedeutet [[p | 100]], nicht p.','Hier werden p Euro dazugezählt, nicht p %.'],
+ hint:'Eine Erhöhung um p % bedeutet: mal (1 + [[p | 100]]).',
+ lsg:'Neue Preise: (1 + [[p | 100]]) · [[→P]]\nEinnahmen: [[→S]] · ((1 + [[p | 100]]) · [[→P]]) = (1 + [[p | 100]]) · ([[→S]] · [[→P]])'},
+{id:'m4-pk-vt-t2',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.1, AG 3.3',ti:'Obststand (Typ 2)',
+ text:'Ein Obststand verkauft Äpfel, Birnen und Zwetschken. Die Vektoren [[→F]] = [[vek 40; 25; 10]] und [[→S]] = [[vek 60; 30; 20]] geben die am Freitag bzw. am Samstag verkauften Mengen in kg an, der Vektor [[→P]] = [[vek 2; 3; 4]] die Preise in Euro pro kg.',teile:[
+ {text:'Berechne die Einnahmen am Samstag in Euro.',f:'290',u:'',tol:0.002,pkt:1,lsg:'[[→S]] · [[→P]] = 60 · 2 + 30 · 3 + 20 · 4 = 120 + 90 + 80 = 290 €',err:[['110','Das ist die verkaufte Menge in kg. Multipliziere jede Menge mit ihrem Preis.']]},
+ {text:'Berechne, um wie viel Euro die Einnahmen am Samstag höher waren als am Freitag.',f:'95',u:'',tol:0.002,pkt:1,lsg:'[[→F]] · [[→P]] = 80 + 75 + 40 = 195 €\n290 − 195 = 95 €\noder: ([[→S]] − [[→F]]) · [[→P]] = 20 · 2 + 5 · 3 + 10 · 4 = 95',err:[['195','Das sind die Einnahmen am Freitag. Gefragt ist der Unterschied: 290 − 195.'],['35','Das ist der Unterschied in kg. Gefragt ist der Unterschied in Euro.']]},
+ {typ:'mc',text:'Welcher Ausdruck gibt die Einnahmen an beiden Tagen zusammen an?',opts:['([[→F]] + [[→S]]) · [[→P]]','[[→F]] + [[→S]] · [[→P]]','([[→F]] · [[→S]]) · [[→P]]','2 · ([[→S]] · [[→P]])'],fb:['','Hier wird zuerst [[→S]] · [[→P]] gerechnet, eine Zahl. Zum Vektor [[→F]] kann man keine Zahl addieren.','[[→F]] · [[→S]] (kg mal kg) hat keine sinnvolle Bedeutung.','Das wären zweimal die Einnahmen vom Samstag.'],pkt:1,lsg:'[[→F]] + [[→S]] = Mengen beider Tage, mal Preise: ([[→F]] + [[→S]]) · [[→P]] = 485 €'},
+ {text:'Der Stand möchte am Samstag bei gleichen Mengen 300 € einnehmen und dafür nur den Preis der Zwetschken ändern. Berechne den neuen Preis der Zwetschken in Euro pro kg.',f:'4.5',u:'',tol:0.002,pkt:1,lsg:'60 · 2 + 30 · 3 + 20 · x = 300\n210 + 20 · x = 300\n20 · x = 90\nx = 4,5 €',err:[['0.5','Das ist die Preiserhöhung. Gefragt ist der neue Preis: 4 + 0,5.'],['5','Rechne genau: 20 · x = 90, also x = 4,5.']]}],
+ hint:'Einnahmen = Skalarprodukt aus Mengen und Preisen.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -4784,6 +4876,78 @@ function syncP(){if(!st.editP||!$('#pTitel'))return;const p=st.editP;p.titel=$('
 const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
 const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
+ {
+  "id": "v-m4-tupel",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Pausenbar am Abendgymnasium mit Verkauf am Montag und Dienstag und den Preisen.",
+  "titel": "Vektoren als Zahlentupel",
+  "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Pausenbar am Abendgymnasium verkauft Kaffee, Tee und Kuchen. Am Montag sind es 40 Kaffee, 15 Tee und 12 Stück Kuchen, am Dienstag 35 Kaffee, 20 Tee und 10 Stück Kuchen. **Wie kann man solche Zahlen kurz aufschreiben und mit ihnen rechnen?**\n\n[[Klick]]\n\nMan schreibt die Zahlen in einer festen Reihenfolge untereinander in eine Klammer. Für den Montag ist das [[→M]] = [[vek 40; 15; 12]], für den Dienstag [[→D]] = [[vek 35; 20; 10]].\n\nSo eine Zahlenliste heißt **Vektor**. Der Pfeil über dem Buchstaben zeigt, dass ein Vektor gemeint ist und keine einzelne Zahl. [[→M]] liest man „Vektor M“.\n\nIn diesem Lernpfad rechnest du mit solchen Vektoren: addieren, subtrahieren, vervielfachen und das Skalarprodukt bilden."
+   },
+   {
+    "typ": "text",
+    "titel": "Vektoren und Koordinaten",
+    "text": "**Ist [[vek 40; 15; 12]] dasselbe wie [[vek 15; 40; 12]]?**\n\n[[Klick]]\n\nNein. Bei der Pausenbar ist die erste Zahl immer Kaffee, die zweite Tee, die dritte Kuchen. [[vek 15; 40; 12]] hieße 15 Kaffee und 40 Tee.\n\n> **Vektor**\n> Ein Vektor ist eine Liste von Zahlen in fester Reihenfolge. Die Zahlen heißen **Koordinaten** des Vektors. Bei zwei Koordinaten:\n> ~ [[→a]] = [[vek a₁; a₂]]\n> a₁ ist die erste Koordinate, a₂ die zweite. Zwei Vektoren sind gleich, wenn alle Koordinaten der Reihe nach übereinstimmen.\n\n| Koordinaten | Name | Beispiel |\n| 2 | Zahlenpaar | [[vek 3; −1]] |\n| 3 | Zahlentripel | Verkauf am Montag [[vek 40; 15; 12]] |\n| n | n-Tupel | Stückzahlen von n Produkten |\n\nVektoren mit zwei Koordinaten kann man später auch als Punkte und Pfeile in der Ebene deuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Addieren und Subtrahieren",
+    "text": "**Wie viel wurde an beiden Tagen zusammen verkauft? Und wie hat sich der Verkauf vom Montag zum Dienstag verändert?**\n\n[[Klick]]\n\nMan rechnet Sorte für Sorte:\n\n~ [[→M]] + [[→D]] = [[vek 40 + 35; 15 + 20; 12 + 10]] = [[vek 75; 35; 22]]\n~ [[→D]] − [[→M]] = [[vek 35 − 40; 20 − 15; 10 − 12]] = [[vek −5; 5; −2]]\n\nAm Dienstag wurden also 5 Kaffee weniger, 5 Tee mehr und 2 Stück Kuchen weniger verkauft. Ein Minus bedeutet hier „weniger als am Montag“.\n\n> **Addieren und Subtrahieren**\n> Man rechnet koordinatenweise: erste Koordinate mit erster, zweite mit zweiter.\n> ~ [[vek a₁; a₂]] + [[vek b₁; b₂]] = [[vek a₁ + b₁; a₂ + b₂]]\n> ~ [[vek a₁; a₂]] − [[vek b₁; b₂]] = [[vek a₁ − b₁; a₂ − b₂]]\n> Das geht nur bei Vektoren mit gleich vielen Koordinaten."
+   },
+   {
+    "typ": "text",
+    "titel": "Vielfache eines Vektors",
+    "text": "Im Dezember hat die Pausenbar an 4 Montagen offen. Angenommen, jeden Montag wird gleich viel verkauft. **Wie viel ist das an allen 4 Montagen zusammen?**\n\n[[Klick]]\n\n~ 4 · [[→M]] = [[vek 4 · 40; 4 · 15; 4 · 12]] = [[vek 160; 60; 48]]\n\n> **Vielfaches eines Vektors**\n> Jede Koordinate wird mit derselben Zahl r multipliziert:\n> ~ r · [[vek a₁; a₂]] = [[vek r · a₁; r · a₂]]\n> Eine Zahl wie r heißt in der Vektorrechnung **Skalar**. Das Ergebnis ist wieder ein Vektor.\n\nDurch eine Zahl dividieren heißt mit ihrem Kehrwert multiplizieren. Wurden an 4 Montagen zusammen [[vek 160; 60; 48]] verkauft, sind das pro Montag im Durchschnitt [[1 | 4]] · [[vek 160; 60; 48]] = [[vek 40; 15; 12]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Addieren, Subtrahieren, Vielfache",
+    "aufgaben": [
+     "m4-vt-summe",
+     "m4-vt-vielfach",
+     "m4-vt-deuten"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Skalarprodukt",
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Im Maturakatalog heißt das Skalarprodukt auch **Skalarmultiplikation**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bedeutet welche Rechnung?",
+    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> Vektor plus oder minus Vektor ergibt einen Vektor. Zahl mal Vektor ergibt einen Vektor. Vektor mal Vektor (Skalarprodukt) ergibt eine Zahl."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Skalarprodukt und Deuten",
+    "aufgaben": [
+     "m4-vt-skalar",
+     "m4-vt-einnahmen",
+     "m4-vt-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren, Subtrahieren | koordinatenweise, z. B. [[→D]] − [[→M]] = [[vek −5; 5; −2]] |\n| Vielfaches r · [[→a]] | jede Koordinate mal r, das Ergebnis ist ein Vektor |\n| Skalarprodukt [[→a]] · [[→b]] | a₁ · b₁ + a₂ · b₂ + …, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-vt-st-2aus5",
+     "m4-vt-st-luecke",
+     "m4-vt-st-theater"
+    ]
+   }
+  ]
+ },
  {
   "id": "v-m5-grundbegriffe",
   "m": 5,
@@ -12792,6 +12956,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-tupel",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Vektoren als Zahlentupel",
+  "beschr": "Passt zum Lernpfad „Vektoren als Zahlentupel“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zum Deuten im Kontext, zu Rechenregeln und mit Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-vt-rechnen",
+   "m4-pk-vt-skalar",
+   "m4-pk-vt-deuten",
+   "m4-pk-vt-2aus5",
+   "m4-pk-vt-luecke",
+   "m4-pk-vt-mischung",
+   "m4-pk-vt-param",
+   "m4-pk-vt-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -15707,6 +15889,29 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Vektoren als Zahlentupel (patch120) */
+ kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt 40 mal 2 plus 15 mal 1 plus 12 mal 3 gleich 131.',
+  svg:()=>{let s='';const kl=(x,y1,y2,r)=>`<path d="M${f1(x+(r?-7:7))},${f1(y1)} Q${f1(x+(r?5:-5))},${f1((y1+y2)/2)} ${f1(x+(r?-7:7))},${f1(y2)}" fill="none" stroke="#222" stroke-width="1.8"/>`;
+   /* Bon */
+   const bx=14,by=16,bw=246,bh=226;let zz=`M${bx},${by} H${bx+bw} V${by+bh}`;for(let i=0;i<12;i++){const x0=bx+bw-i*bw/12;zz+=` L${f1(x0-bw/24)},${by+bh-7} L${f1(x0-bw/12)},${by+bh}`}zz+=' Z';
+   s+=`<path d="${zz}" fill="#fffdf5" stroke="#b9b29a" stroke-width="1.2"/>`;
+   s+=svgT(bx+bw/2,by+26,'Pausenbar',{a:'middle',b:1,s:16})+svgT(bx+bw/2,by+45,'Abendgymnasium · Montag',{a:'middle',s:12,c:'#666'});
+   s+=svgL(bx+14,by+58,bx+bw-14,by+58,'#b9b29a',1,'4 3');
+   const Z=[['40','Kaffee','2,00','80,00','#1f4e9e'],['15','Tee','1,00','15,00','#b7950b'],['12','Kuchen','3,00','36,00','#c0392b']];
+   Z.forEach((z,i)=>{const y=by+86+i*30;s+=svgT(bx+16,y,z[0]+' ×',{s:14,c:z[4],b:1})+svgT(bx+58,y,z[1],{s:14})+svgT(bx+118,y,'à '+z[2],{s:12,c:'#555'})+svgT(bx+bw-14,y,z[3]+' €',{a:'end',s:14})});
+   s+=svgL(bx+14,by+168,bx+bw-14,by+168,'#222',1.2);
+   s+=svgT(bx+16,by+194,'Summe',{s:15,b:1})+svgT(bx+bw-14,by+194,'131,00 €',{a:'end',s:15,b:1});
+   /* Skalarprodukt */
+   const x0=292,yt=58,dy=34;const col=(x,v,c)=>{let o=kl(x-21,yt-20,yt+2*dy+12,0)+kl(x+23,yt-20,yt+2*dy+12,1);v.forEach((w,i)=>{o+=svgT(x,yt+i*dy+5,w,{a:'middle',s:16,c:c?c[i]:'#222',b:!!c})});return o};
+   s+=svgT(x0-8,yt-30,'Menge',{s:12,c:'#666'})+svgT(x0+58,yt-30,'Preis in €',{s:12,c:'#666'});
+   s+=col(x0+12,['40','15','12'],Z.map(z=>z[4]))+svgT(x0+46,yt+dy+5,'·',{a:'middle',s:22,b:1})+col(x0+80,['2','1','3']);
+   s+=svgT(x0+118,yt+dy+5,'=',{a:'middle',s:18});
+   Z.forEach((z,i)=>{const y=yt+i*dy+5;s+=svgT(x0+150,y,z[0],{s:16,c:z[4],b:1})+svgT(x0+176,y,'· '+['2','1','3'][i],{s:16})+svgT(x0+214,y,'= '+z[3].replace(',00',''),{s:15,c:'#555'})});
+   s+=svgT(x0+136,yt+dy+5,'+',{s:16})+svgT(x0+136,yt+2*dy+5,'+',{s:16});
+   s+=svgL(x0+136,yt+2*dy+20,x0+256,yt+2*dy+20,'#222',1.2);
+   s+=svgT(x0+206,yt+2*dy+44,'= 131',{s:17,b:1});
+   s+=svgT(x0+124,yt+2*dy+92,'Zeile für Zeile multiplizieren,',{a:'middle',s:13,c:'#444'})+svgT(x0+124,yt+2*dy+110,'dann alles addieren: eine Zahl.',{a:'middle',s:13,c:'#444'});
+   return s}},
  'umfrage-diagramme':{h:410,alt:'Dieselben Umfragedaten viermal dargestellt: Säulendiagramm, Balkendiagramm, Kreisdiagramm und Prozentstreifen. Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 von 20 Studierenden.',
   unter:'Dieselben Daten, vier Darstellungen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 (n = 20).',
   svg(){let o='';const t=(x,y,s)=>svgT(x,y,s,{s:13,b:1,c:'#1b2631'});
@@ -16302,7 +16507,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -16592,8 +16797,8 @@ function wSeg(l,rpr,sz){
   const mr=t=>`<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/><w:sz w:val="${sz}"/></w:rPr><m:t xml:space="preserve">${xe(absU(t.trim()))}</m:t></m:r>`;
   const tr=t=>`<w:r>${rpr}<w:t xml:space="preserve">${xe(pT(t))}</w:t></w:r>`;l=absS(l);
   const wM=x=>{let o='',i=0,q;const rx=/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√/g;while((q=rx.exec(x))){if(q.index>i&&x.slice(i,q.index).trim())o+=mr(x.slice(i,q.index));if(q[0]==='√'){const r=wzSplit(x,q.index);if(r){o+=`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad>`;rx.lastIndex=r.end}else o+=mr('√')}else o+=`<m:f><m:num>${wM(q[1])}</m:num><m:den>${wM(q[2])}</m:den></m:f>`;i=rx.lastIndex}if(i<x.length&&x.slice(i).trim())o+=mr(x.slice(i));return o};
-  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
-  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
+  const re=/\[\[\^([^\[\]|]+?)\]\]|\[\[lim\s+([^\[\]|]+?)\]\]|\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]|√|\[\[\.[^\[\]|]+?\]\]|\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]|\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]|\[\[vek\s+([^\[\]|]+?)\]\]|\[\[→\s*([^\[\]|]+?)\]\]/g;let out='',last=0,m;const rsup=rpr?rpr.replace('</w:rPr>','<w:vertAlign w:val="superscript"/></w:rPr>'):'<w:rPr><w:vertAlign w:val="superscript"/></w:rPr>';
+  while((m=re.exec(l))){if(m.index>last)out+=tr(l.slice(last,m.index));if(m[0].startsWith('[[.')){out+='<m:oMath>'+[...m[0].slice(3,-2).trim()].map(c=>`<m:acc><m:accPr><m:chr m:val="\u0307"/></m:accPr><m:e>${mr(c)}</m:e></m:acc>`).join('')+'</m:oMath>';last=re.lastIndex;continue}if(m[9]!=null){out+=`<m:oMath><m:d><m:e><m:eqArr>${vkTeile(m[9]).map(x=>`<m:e>${wM(x)}</m:e>`).join('')}</m:eqArr></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[10]!=null){out+=`<m:oMath><m:acc><m:accPr><m:chr m:val="\u20D7"/></m:accPr><m:e>${mr(m[10])}</m:e></m:acc></m:oMath>`;last=re.lastIndex;continue}if(m[7]!=null){out+=`<m:oMath><m:sSubSup><m:e>${mr('∫')}</m:e><m:sub>${wM(m[7])}</m:sub><m:sup>${wM(m[8])}</m:sup></m:sSubSup></m:oMath>`;last=re.lastIndex;continue}if(m[5]!=null){out+=`<m:oMath><m:d><m:e><m:f><m:fPr><m:type m:val="noBar"/></m:fPr><m:num>${wM(m[5])}</m:num><m:den>${wM(m[6])}</m:den></m:f></m:e></m:d></m:oMath>`;last=re.lastIndex;continue}if(m[1]!=null){out+=`<w:r>${rsup}<w:t xml:space="preserve">${xe(m[1].trim())}</w:t></w:r>`;last=re.lastIndex;continue}if(m[0]==='√'){const r=wzSplit(l,m.index);if(!r){out+=tr('√');last=re.lastIndex;continue}out+=`<m:oMath><m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/><m:e>${wM(r.inner)}</m:e></m:rad></m:oMath>`;re.lastIndex=r.end;last=r.end;continue}out+=m[2]!=null?`<m:oMath><m:limLow><m:e>${mr('lim')}</m:e><m:lim>${mr(m[2])}</m:lim></m:limLow></m:oMath>`:`<m:oMath><m:f><m:num>${wM(m[3])}</m:num><m:den>${wM(m[4])}</m:den></m:f></m:oMath>`;last=re.lastIndex}
   if(last<l.length||!out)out+=tr(l.slice(last));return out;
 }
 function wp(text,o={}){

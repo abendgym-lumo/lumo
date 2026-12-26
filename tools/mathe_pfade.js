@@ -1,6 +1,78 @@
 /* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
  {
+  "id": "v-m4-tupel",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Pausenbar am Abendgymnasium mit Verkauf am Montag und Dienstag und den Preisen.",
+  "titel": "Vektoren als Zahlentupel",
+  "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Pausenbar am Abendgymnasium verkauft Kaffee, Tee und Kuchen. Am Montag sind es 40 Kaffee, 15 Tee und 12 Stück Kuchen, am Dienstag 35 Kaffee, 20 Tee und 10 Stück Kuchen. **Wie kann man solche Zahlen kurz aufschreiben und mit ihnen rechnen?**\n\n[[Klick]]\n\nMan schreibt die Zahlen in einer festen Reihenfolge untereinander in eine Klammer. Für den Montag ist das [[→M]] = [[vek 40; 15; 12]], für den Dienstag [[→D]] = [[vek 35; 20; 10]].\n\nSo eine Zahlenliste heißt **Vektor**. Der Pfeil über dem Buchstaben zeigt, dass ein Vektor gemeint ist und keine einzelne Zahl. [[→M]] liest man „Vektor M“.\n\nIn diesem Lernpfad rechnest du mit solchen Vektoren: addieren, subtrahieren, vervielfachen und das Skalarprodukt bilden."
+   },
+   {
+    "typ": "text",
+    "titel": "Vektoren und Koordinaten",
+    "text": "**Ist [[vek 40; 15; 12]] dasselbe wie [[vek 15; 40; 12]]?**\n\n[[Klick]]\n\nNein. Bei der Pausenbar ist die erste Zahl immer Kaffee, die zweite Tee, die dritte Kuchen. [[vek 15; 40; 12]] hieße 15 Kaffee und 40 Tee.\n\n> **Vektor**\n> Ein Vektor ist eine Liste von Zahlen in fester Reihenfolge. Die Zahlen heißen **Koordinaten** des Vektors. Bei zwei Koordinaten:\n> ~ [[→a]] = [[vek a₁; a₂]]\n> a₁ ist die erste Koordinate, a₂ die zweite. Zwei Vektoren sind gleich, wenn alle Koordinaten der Reihe nach übereinstimmen.\n\n| Koordinaten | Name | Beispiel |\n| 2 | Zahlenpaar | [[vek 3; −1]] |\n| 3 | Zahlentripel | Verkauf am Montag [[vek 40; 15; 12]] |\n| n | n-Tupel | Stückzahlen von n Produkten |\n\nVektoren mit zwei Koordinaten kann man später auch als Punkte und Pfeile in der Ebene deuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Addieren und Subtrahieren",
+    "text": "**Wie viel wurde an beiden Tagen zusammen verkauft? Und wie hat sich der Verkauf vom Montag zum Dienstag verändert?**\n\n[[Klick]]\n\nMan rechnet Sorte für Sorte:\n\n~ [[→M]] + [[→D]] = [[vek 40 + 35; 15 + 20; 12 + 10]] = [[vek 75; 35; 22]]\n~ [[→D]] − [[→M]] = [[vek 35 − 40; 20 − 15; 10 − 12]] = [[vek −5; 5; −2]]\n\nAm Dienstag wurden also 5 Kaffee weniger, 5 Tee mehr und 2 Stück Kuchen weniger verkauft. Ein Minus bedeutet hier „weniger als am Montag“.\n\n> **Addieren und Subtrahieren**\n> Man rechnet koordinatenweise: erste Koordinate mit erster, zweite mit zweiter.\n> ~ [[vek a₁; a₂]] + [[vek b₁; b₂]] = [[vek a₁ + b₁; a₂ + b₂]]\n> ~ [[vek a₁; a₂]] − [[vek b₁; b₂]] = [[vek a₁ − b₁; a₂ − b₂]]\n> Das geht nur bei Vektoren mit gleich vielen Koordinaten."
+   },
+   {
+    "typ": "text",
+    "titel": "Vielfache eines Vektors",
+    "text": "Im Dezember hat die Pausenbar an 4 Montagen offen. Angenommen, jeden Montag wird gleich viel verkauft. **Wie viel ist das an allen 4 Montagen zusammen?**\n\n[[Klick]]\n\n~ 4 · [[→M]] = [[vek 4 · 40; 4 · 15; 4 · 12]] = [[vek 160; 60; 48]]\n\n> **Vielfaches eines Vektors**\n> Jede Koordinate wird mit derselben Zahl r multipliziert:\n> ~ r · [[vek a₁; a₂]] = [[vek r · a₁; r · a₂]]\n> Eine Zahl wie r heißt in der Vektorrechnung **Skalar**. Das Ergebnis ist wieder ein Vektor.\n\nDurch eine Zahl dividieren heißt mit ihrem Kehrwert multiplizieren. Wurden an 4 Montagen zusammen [[vek 160; 60; 48]] verkauft, sind das pro Montag im Durchschnitt [[1 | 4]] · [[vek 160; 60; 48]] = [[vek 40; 15; 12]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Addieren, Subtrahieren, Vielfache",
+    "aufgaben": [
+     "m4-vt-summe",
+     "m4-vt-vielfach",
+     "m4-vt-deuten"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Skalarprodukt",
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Im Maturakatalog heißt das Skalarprodukt auch **Skalarmultiplikation**."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bedeutet welche Rechnung?",
+    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> Vektor plus oder minus Vektor ergibt einen Vektor. Zahl mal Vektor ergibt einen Vektor. Vektor mal Vektor (Skalarprodukt) ergibt eine Zahl."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Skalarprodukt und Deuten",
+    "aufgaben": [
+     "m4-vt-skalar",
+     "m4-vt-einnahmen",
+     "m4-vt-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren, Subtrahieren | koordinatenweise, z. B. [[→D]] − [[→M]] = [[vek −5; 5; −2]] |\n| Vielfaches r · [[→a]] | jede Koordinate mal r, das Ergebnis ist ein Vektor |\n| Skalarprodukt [[→a]] · [[→b]] | a₁ · b₁ + a₂ · b₂ + …, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-vt-st-2aus5",
+     "m4-vt-st-luecke",
+     "m4-vt-st-theater"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,
