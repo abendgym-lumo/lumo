@@ -44,7 +44,7 @@ PKNEU = ('Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu ein
          'und eine schwierigere mit reduziertem Kontext und Parametern.')
 
 MT = 'Matura-Training'
-TK = 'Trainingsaufgabe mit Kontext'
+TK = 'Trainingsaufgaben mit Kontext'
 KC = 'Kurz-Check'
 
 # ---------------------------------------------------------------- 1 Zahlen, Terme und Formeln
@@ -169,12 +169,12 @@ T('Das Wichtigste auf einen Blick', """> ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ
 
 **Matura-Tipp:** Bei „Term deuten“ hilft die Frage: Was steht im Zähler, was im Nenner, und welche Einheit kommt heraus?""")
 
-A(TK, ['m8-ag-kontext-woerter'])
+A(TK, ['m8-ag-kontext-woerter', 'm8-ag-zahlen-tr-handy', 'm8-ag-zahlen-tr-bmi', 'm8-ag-zahlen-tr-anhalteweg'])
 A(MT, ['m8-ag-zahlen-aussagen', 'm8-ag-aequiv-gl', 'm8-ag-formel-wurzel', 'm8-ag-term-prozent', 'm8-ag-term-verein'])
 PFAD('zahlen', 'Zahlen, Terme und Formeln',
      'Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.',
-     ['m-pot-regeln', 'm8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel'], v=5,
-     neu='Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. ' + NEU)
+     ['m-pot-regeln', 'm8-ag-hue-rational', 'm8-ag-hue-formel', 'm8-ag-hue-term-kosten', 'm8-ag-hue-umformung', 'm8-ag-pk-batterien', 'm8-ag-pk-kegel'], v=6,
+     neu='Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Handytarif, Body-Mass-Index, Typ 2 Anhalteweg), die Nummern davor bleiben. Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. ' + NEU)
 
 # ---------------------------------------------------------------- 2 Lineare Gleichungen und Ungleichungen
 g_tarif = {'x': 'Minuten', 'y': 'Kosten in €', 'xmin': 0, 'xmax': 200, 'ymin': 0, 'ymax': 40, 'xstep': 20, 'ystep': 5,
@@ -262,12 +262,12 @@ T('Das Wichtigste auf einen Blick', """> | a · x = b | nach dem Vereinfachen | 
 
 **Matura-Tipp:** Beim Aufstellen zuerst festlegen, wofür die Variable steht („x ist die Anzahl der Minuten“). Dann jede Angabe im Text in einen Term übersetzen.""")
 
-A(TK, ['m8-ag-kontext-lampen'])
+A(TK, ['m8-ag-kontext-lampen', 'm8-ag-gl-tr-taxi', 'm8-ag-ungl-tr-feier', 'm8-ag-gl-tr-strom'])
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=6,
-     neu='Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -338,12 +338,12 @@ T('Das Wichtigste auf einen Blick', """> Funktion: jedem x genau ein y (senkrech
 
 **Matura-Tipp:** Bei „Deute k im Kontext“ immer mit Einheit antworten: „Pro Kilometer wird die Fahrt um 2 € teurer.“""")
 
-A(TK, ['m8-fa-kontext-holz'])
+A(TK, ['m8-fa-kontext-holz', 'm8-fa-lin-tr-tank', 'm8-fa-fkt-tr-temperatur', 'm8-fa-lin-tr-akku'])
 A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-punkte', 'm8-fa-lin-param-zuord'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.',
-     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=4,
-     neu='Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=5,
+     neu='Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 4 Lineare Gleichungssysteme
 T('Gleichungssysteme lösen', """Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**
@@ -423,12 +423,12 @@ T('Das Wichtigste auf einen Blick', """> Lösen: Einsetzen, Gleichsetzen oder Ad
 
 **Matura-Tipp:** Keine Lösung erkennt man schnell: Die linken Seiten sind Vielfache voneinander, die rechten Seiten nicht im selben Verhältnis.""")
 
-A(TK, ['m8-ag-kontext-alm'])
+A(TK, ['m8-ag-kontext-alm', 'm8-ag-lgs-tr-bad', 'm8-ag-lgs-tr-tarife', 'm8-ag-lgs-tr-obst'])
 A(MT, ['m8-ag-lgs-theater', 'm8-ag-lgs-graph', 'm8-ag-lgs-param', 'm8-ag-lgs-loesung', 'm8-fa-schnitt-deuten', 'm8-fa-schnitt-ausserhalb'])
 PFAD('lgs', 'Lineare Gleichungssysteme',
      'Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.',
-     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=6,
-     neu='Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m8-ag-hue-lgs-kontext', 'm8-fa-hue-schnitt-rechnen', 'm8-ag-hue-lgs-geo', 'm8-ag-hue-lgs-zuord', 'm8-ag-pk-weinhandel', 'm8-ag-pk-lgs-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 5 Quadratische Gleichungen und Funktionen
 g_wurf = {'x': 't in s', 'y': 'h in m', 'xmin': 0, 'xmax': 4.5, 'ymin': 0, 'ymax': 25, 'xstep': 0.5, 'ystep': 5,
@@ -580,12 +580,12 @@ T('Das Wichtigste auf einen Blick', """> Produkt-Null-Satz: x · (x − 4) = 0 �
 
 **Matura-Tipp:** Fragen wie „Wie viele Lösungen?“ oder „Für welches c genau eine Lösung?“ löst du mit der Diskriminante, ohne die Gleichung fertig zu lösen. Gleichung zum Graphen finden: Öffnung (Vorzeichen von a), Schnitt mit der y-Achse (c) und Nullstellen prüfen.""", [g_par])
 
-A(TK, ['m8-fa-kontext-blobbing'])
+A(TK, ['m8-fa-kontext-blobbing', 'm8-ag-qg-tr-beet', 'm8-fa-qf-tr-ball', 'm8-fa-qf-tr-eis'])
 A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke', 'm8-fa-qf-zuord-m', 'm8-ag-qg-vieta-param'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.',
-     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm8-fa-pk-steinwurf', 'm8-ag-pk-qg-param'], v=7,
-     neu='Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
+     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm8-fa-pk-steinwurf', 'm8-ag-pk-qg-param'], v=8,
+     neu='Fassung 8: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Beet, Flugbahn eines Balls, Typ 2 Eisverkauf), die Nummern davor bleiben. Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
 
 # ---------------------------------------------------------------- 6 Potenz- und Polynomfunktionen
 g_pot = {'x': 'x', 'y': 'f(x)', 'xmin': -2, 'xmax': 3, 'ymin': -3, 'ymax': 5, 'xstep': 1, 'ystep': 1,
@@ -651,12 +651,12 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Bei „Grad mindestens“ Nullstellen und Extremstellen zählen: 3 Nullstellen brauchen mindestens Grad 3.""", [g_pot])
 
-A(TK, ['m8-fa-kontext-bus'])
+A(TK, ['m8-fa-kontext-bus', 'm8-fa-pot-tr-ballon', 'm8-fa-poly-tr-schachtel', 'm8-fa-poly-tr-huegel'])
 A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5', 'm8-fa-pot-zuord-m'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
-     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=5,
-     neu='Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=6,
+     neu='Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Luftballon, Schachtel aus Karton, Typ 2 Hügel im Bikepark), die Nummern davor bleiben. Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Exponentialfunktionen
 g_linexp = {'x': 't in Jahren', 'y': 'Guthaben in €', 'xmin': 0, 'xmax': 15, 'ymin': 0, 'ymax': 4500, 'xstep': 1, 'ystep': 500,
@@ -802,12 +802,12 @@ T('Das Wichtigste auf einen Blick', """> | Rechnung | Ergebnis | Bedeutung |
 
 **Matura-Tipp:** Bei Vektoren im Kontext (Stückzahlen, Preise) immer fragen: Was steht in den Koordinaten? Das Skalarprodukt aus Mengen und Preisen ist der Gesamtpreis.""")
 
-A(TK, ['m8-ag-kontext-billard'])
+A(TK, ['m8-ag-kontext-billard', 'm8-ag-vek-tr-kurse', 'm8-ag-ger-tr-boot', 'm8-ag-ger-tr-faehre'])
 A(MT, ['m8-ag-vek-deuten', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-ger-lage', 'm8-ag-ger-punkt'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.',
-     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=4,
-     neu='Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
+     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=5,
+     neu='Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
      pkv=3, pkneu='Fassung 3: Schreibweise wie in M4 (Spaltenvektoren), Glaspyramide ohne Winkelformel (der Maturakatalog verlangt beim Skalarprodukt geometrisch nur a · b = 0). ' + PKNEU)
 
 # ---------------------------------------------------------------- 9 Trigonometrie und Sinusfunktion
@@ -905,12 +905,12 @@ T('Das Wichtigste auf einen Blick', """> sin α = [[GK | H]], cos α = [[AK | H]
 
 **Matura-Tipp:** a und b aus dem Graphen: a ist der höchste Wert. Für b die Länge einer ganzen Welle ablesen (Periode p), dann b = [[2π | p]].""")
 
-A(TK, ['m8-ag-kontext-leiter'])
+A(TK, ['m8-ag-kontext-leiter', 'm8-ag-trig-tr-drachen', 'm8-ag-trig-tr-flugzeug', 'm8-fa-sin-tr-hafen'])
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
-     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=6,
-     neu='Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
+     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Drachen, Steigflug, Typ 2 Wasserstand im Hafen), die Nummern davor bleiben. Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
 g_stadt = {'x': 't in Jahren ab 2020', 'y': 'Einwohner:innen', 'xmin': 0, 'xmax': 6, 'ymin': 19000, 'ymax': 24000, 'xstep': 1, 'ystep': 1000,
@@ -984,12 +984,12 @@ T('Das Wichtigste auf einen Blick', """> absolute Änderung f(b) − f(a), relat
 
 **Matura-Tipp:** Bei „Deute im Kontext“ immer mit Einheit antworten: „f′(3) = 600 heißt: Im Jahr 3 wächst die Stadt momentan um 600 Personen pro Jahr.“""")
 
-A(TK, ['m8-an-kontext-foerderband'])
+A(TK, ['m8-an-kontext-foerderband', 'm8-an-ae-tr-ticket', 'm8-an-dq-tr-ballon', 'm8-an-tr-pool'])
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
-     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=6,
-     neu='Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Monatsticket, Heißluftballon, Typ 2 Pool ablassen), die Nummern davor bleiben. Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Kurvendiskussion
 g_weg = {'x': 'Weg in km', 'y': 'Höhe in m', 'xmin': 0, 'xmax': 6.5, 'ymin': 0, 'ymax': 950, 'xstep': 1, 'ystep': 100,
@@ -1068,12 +1068,12 @@ T('Das Wichtigste auf einen Blick', """> | Bedingung | Bedeutung für f |
 
 **Matura-Tipp:** Beim Graphen von f′ nicht nach Hoch- und Tiefpunkten suchen, sondern nach Nullstellen und Vorzeichen. Sie sagen, was f tut.""")
 
-A(TK, ['m8-an-kontext-rutsche'])
+A(TK, ['m8-an-kontext-rutsche', 'm8-an-kd-tr-freibad', 'm8-an-kd-tr-medikament', 'm8-an-kd-tr-garage'])
 A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph', 'm8-an-param-extrem'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
-     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=5,
-     neu='Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=6,
+     neu='Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, Medikament, Typ 2 Einfahrt in eine Tiefgarage), die Nummern davor bleiben. Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Integral
 g_vt = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2,
@@ -1164,12 +1164,12 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Einheiten helfen beim Deuten: Liter pro Minute mal Minuten ergibt Liter. Das Integral der Rate ist also eine Menge.""", [g_riemann])
 
-A(TK, ['m8-an-kontext-gondel'])
+A(TK, ['m8-an-kontext-gondel', 'm8-an-int-tr-zufluss', 'm8-an-int-tr-lift', 'm8-an-int-tr-kanal'])
 A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-int-param'])
 PFAD('integral', 'Integral',
      'Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.',
-     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-hue-int-t2', 'm8-an-pk-silo', 'm8-an-pk-int-param'], v=6,
-     neu='Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-hue-int-t2', 'm8-an-pk-silo', 'm8-an-pk-int-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Zufluss, Lift, Typ 2 Querschnitt eines Kanals), die Nummern davor bleiben. Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 13 Statistik, Wahrscheinlichkeit, Binomialverteilung
 g_box = {'x': 'Lernzeit in Stunden pro Woche', 'y': '', 'xmin': 0, 'xmax': 12, 'ymin': 0, 'ymax': 2, 'xstep': 1, 'ystep': 2,
@@ -1238,12 +1238,12 @@ T('Das Wichtigste auf einen Blick', """> Mittel reagiert auf Ausreißer, der Med
 
 **Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?""")
 
-A(TK, ['m8-ws-kontext-heuschnupfen'])
+A(TK, ['m8-ws-kontext-heuschnupfen', 'm8-ws-tr-verspaetung', 'm8-ws-tr-ampeln', 'm8-ws-tr-flug'])
 A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw', 'm8-ws-binom-param'])
 PFAD('statistik', 'Statistik, Wahrscheinlichkeit und Binomialverteilung',
      'Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
-     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-hue-boxplot-luecke', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=6,
-     neu='Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-hue-boxplot-luecke', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 g_nv = {'x': 'Füllmenge in g', 'y': 'Dichte', 'xmin': 486, 'xmax': 514, 'ymin': 0, 'ymax': 0.11, 'xstep': 4, 'ystep': 0.02,
@@ -1325,9 +1325,9 @@ T('Das Wichtigste auf einen Blick', """[[Grafik 1]]
 
 **Matura-Tipp:** Neu ab der Matura 2027. Zeichne bei jeder Aufgabe kurz die Glocke und schraffiere die gesuchte Fläche. Dann siehst du, ob links, rechts oder dazwischen gefragt ist.""", [g_bands])
 
-A(TK, ['m8-ws-kontext-led'])
+A(TK, ['m8-ws-kontext-led', 'm8-ws-nv-tr-zug', 'm8-ws-nv-tr-becher', 'm8-ws-nv-tr-aepfel'])
 A(MT, ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen', 'm8-ws-nv-regeln', 'm8-ws-nv-2aus5', 'm8-ws-nv-technik'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.',
-     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=6,
-     neu='Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=7,
+     neu='Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Fahrzeit eines Zuges, Kaffeebecher, Typ 2 Äpfel sortieren), die Nummern davor bleiben. Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)

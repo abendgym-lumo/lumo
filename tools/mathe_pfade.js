@@ -5659,8 +5659,8 @@
  {
   "id": "v-m8-zahlen",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Handytarif, Body-Mass-Index, Typ 2 Anhalteweg), die Nummern davor bleiben. Fassung 5: Schreibweise periodischer Zahlen auf der Folie „Zahlenmengen“: 0,333… = 0,3 mit Punkt über der 3 (Periode), dazu die Frage, wie man 1/6 als Dezimalzahl schreibt. Fassung 4: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Zahlen, Terme und Formeln",
   "beschr": "Zahlenmengen von ℕ bis ℂ, Term, Gleichung, Formel, Terme aufstellen, deuten und umformen (AG 1.1, AG 1.2, AG 2.1). Etwa 45 Minuten.",
   "schritte": [
@@ -5701,9 +5701,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ag-kontext-woerter"
+     "m8-ag-kontext-woerter",
+     "m8-ag-zahlen-tr-handy",
+     "m8-ag-zahlen-tr-bmi",
+     "m8-ag-zahlen-tr-anhalteweg"
     ]
    },
    {
@@ -5722,8 +5725,8 @@
  {
   "id": "v-m8-gleichungen",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungen und Ungleichungen",
   "beschr": "Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.",
   "schritte": [
@@ -5855,9 +5858,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ag-kontext-lampen"
+     "m8-ag-kontext-lampen",
+     "m8-ag-gl-tr-taxi",
+     "m8-ag-ungl-tr-feier",
+     "m8-ag-gl-tr-strom"
     ]
    },
    {
@@ -5876,8 +5882,8 @@
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.",
   "schritte": [
@@ -6090,9 +6096,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-fa-kontext-holz"
+     "m8-fa-kontext-holz",
+     "m8-fa-lin-tr-tank",
+     "m8-fa-fkt-tr-temperatur",
+     "m8-fa-lin-tr-akku"
     ]
    },
    {
@@ -6113,8 +6122,8 @@
  {
   "id": "v-m8-lgs",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, keine Lösung im Kontext, Typ 2 Obststand), die Nummern davor bleiben. Fassung 6: Tabelle „Gleichungssysteme geometrisch“ passt aufs Handy. Fassung 5: Neue Aufgabe am Ende des Matura-Trainings: Der Schnittpunkt zweier Tarife liegt außerhalb des Bildes, also Funktionsgleichungen ablesen und gleichsetzen. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Lineare Gleichungssysteme",
   "beschr": "Gleichungssysteme in zwei Variablen aufstellen und lösen, Lösungsfälle geometrisch, Schnittpunkte von Funktionsgraphen (AG 2.5, FA 1.6). Etwa 45 Minuten.",
   "schritte": [
@@ -6223,9 +6232,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ag-kontext-alm"
+     "m8-ag-kontext-alm",
+     "m8-ag-lgs-tr-bad",
+     "m8-ag-lgs-tr-tarife",
+     "m8-ag-lgs-tr-obst"
     ]
    },
    {
@@ -6245,8 +6257,8 @@
  {
   "id": "v-m8-quadratisch",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 8,
+  "neu": "Fassung 8: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Beet, Flugbahn eines Balls, Typ 2 Eisverkauf), die Nummern davor bleiben. Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Quadratische Gleichungen und Funktionen",
   "beschr": "Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.",
   "schritte": [
@@ -6429,9 +6441,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-fa-kontext-blobbing"
+     "m8-fa-kontext-blobbing",
+     "m8-ag-qg-tr-beet",
+     "m8-fa-qf-tr-ball",
+     "m8-fa-qf-tr-eis"
     ]
    },
    {
@@ -6452,8 +6467,8 @@
  {
   "id": "v-m8-polynome",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Luftballon, Schachtel aus Karton, Typ 2 Hügel im Bikepark), die Nummern davor bleiben. Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Potenz- und Polynomfunktionen",
   "beschr": "Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.",
   "schritte": [
@@ -6615,9 +6630,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-fa-kontext-bus"
+     "m8-fa-kontext-bus",
+     "m8-fa-pot-tr-ballon",
+     "m8-fa-poly-tr-schachtel",
+     "m8-fa-poly-tr-huegel"
     ]
    },
    {
@@ -6794,8 +6812,8 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 4,
-  "neu": "Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 5,
+  "neu": "Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
@@ -6831,9 +6849,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ag-kontext-billard"
+     "m8-ag-kontext-billard",
+     "m8-ag-vek-tr-kurse",
+     "m8-ag-ger-tr-boot",
+     "m8-ag-ger-tr-faehre"
     ]
    },
    {
@@ -6852,8 +6873,8 @@
  {
   "id": "v-m8-trigonometrie",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Drachen, Steigflug, Typ 2 Wasserstand im Hafen), die Nummern davor bleiben. Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Trigonometrie und Sinusfunktion",
   "beschr": "Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.",
   "schritte": [
@@ -6904,9 +6925,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ag-kontext-leiter"
+     "m8-ag-kontext-leiter",
+     "m8-ag-trig-tr-drachen",
+     "m8-ag-trig-tr-flugzeug",
+     "m8-fa-sin-tr-hafen"
     ]
    },
    {
@@ -6925,8 +6949,8 @@
  {
   "id": "v-m8-ableitung",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Monatsticket, Heißluftballon, Typ 2 Pool ablassen), die Nummern davor bleiben. Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Änderungsraten und Ableitung",
   "beschr": "Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.",
   "schritte": [
@@ -7121,9 +7145,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-an-kontext-foerderband"
+     "m8-an-kontext-foerderband",
+     "m8-an-ae-tr-ticket",
+     "m8-an-dq-tr-ballon",
+     "m8-an-tr-pool"
     ]
    },
    {
@@ -7142,8 +7169,8 @@
  {
   "id": "v-m8-kurvendiskussion",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, Medikament, Typ 2 Einfahrt in eine Tiefgarage), die Nummern davor bleiben. Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.",
   "schritte": [
@@ -7234,9 +7261,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-an-kontext-rutsche"
+     "m8-an-kontext-rutsche",
+     "m8-an-kd-tr-freibad",
+     "m8-an-kd-tr-medikament",
+     "m8-an-kd-tr-garage"
     ]
    },
    {
@@ -7256,8 +7286,8 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Zufluss, Lift, Typ 2 Querschnitt eines Kanals), die Nummern davor bleiben. Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
@@ -7617,9 +7647,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-an-kontext-gondel"
+     "m8-an-kontext-gondel",
+     "m8-an-int-tr-zufluss",
+     "m8-an-int-tr-lift",
+     "m8-an-int-tr-kanal"
     ]
    },
    {
@@ -7639,8 +7672,8 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -7891,9 +7924,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ws-kontext-heuschnupfen"
+     "m8-ws-kontext-heuschnupfen",
+     "m8-ws-tr-verspaetung",
+     "m8-ws-tr-ampeln",
+     "m8-ws-tr-flug"
     ]
    },
    {
@@ -7913,8 +7949,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 6,
-  "neu": "Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 7,
+  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Fahrzeit eines Zuges, Kaffeebecher, Typ 2 Äpfel sortieren), die Nummern davor bleiben. Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -8147,9 +8183,12 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Trainingsaufgabe mit Kontext",
+    "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
-     "m8-ws-kontext-led"
+     "m8-ws-kontext-led",
+     "m8-ws-nv-tr-zug",
+     "m8-ws-nv-tr-becher",
+     "m8-ws-nv-tr-aepfel"
     ]
    },
    {
