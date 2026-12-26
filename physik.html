@@ -5566,6 +5566,61 @@ ANIM.dichte={unter:'Histogramm der Zustellzeiten: Jede Säule ist so hoch, dass 
     pd.textContent='Zwischen 12 und 13 Uhr (x = 4 bis 5) kamen '+abZ(100*a/N,1)+' % der Pakete.'+(kurve?' Fläche unter f von 4 bis 5: 14,8 %':'')}
   mal()}};
 
+/* ---------- patch114: M7 Normalverteilung (Johannes 25.12., 23:02) ----------
+   Äpfel mit Masse X in g, normalverteilt. glocke: Regler μ und σ, Maximum bei μ, Wendestellen μ ± σ, Fläche immer 1.
+   sigmaregeln: Bereiche μ ± σ, μ ± 2σ, μ ± 3σ bei beliebigem σ. nvrechner: Fläche links von a, rechts von a, zwischen a und b.
+   quantil: Fläche links = p, Grenze k gesucht. nvintervall: symmetrischer Bereich um μ mit Wahrscheinlichkeit γ. */
+const nvD=(m,s,x)=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
+function nvBox(box,art){
+  box.classList.add('par');const id='nv'+(++AB_N);let mu=180,s=20,k=1,modus='links',a=150,b=200,p=0.9,g=0.9;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const gl=art==='glocke';
+  if(gl){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Erwartungswert μ',150,210,5,mu,v=>'μ = '+abZ(v,0)+' g',v=>{mu=v;mal()});
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',10,30,1,s,v=>'σ = '+abZ(v,0)+' g',v=>{s=v;mal()})}
+  if(art==='sigmaregeln'){const d=animCtl(box);abPresets(d,[['μ ± σ',1],['μ ± 2σ',2],['μ ± 3σ',3]],1,v=>{k=v;mal()});d.querySelector('.par-bsp').textContent='Bereich:';
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',10,25,1,s,v=>'σ = '+abZ(v,0)+' g',v=>{s=v;mal()})}
+  if(art==='nvrechner'){const d=animCtl(box);abPresets(d,[['links von a','links'],['rechts von a','rechts'],['zwischen a und b','zw']],'links',v=>{modus=v;sb.parentNode.style.display=modus==='zw'?'':'none';mal()});d.querySelector('.par-bsp').textContent='Fläche:';
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Grenze a',100,260,1,a,v=>'a = '+abZ(v,0)+' g',v=>{a=v;mal()});
+    var sb=animSlider(d2,'Grenze b',100,260,1,b,v=>'b = '+abZ(v,0)+' g',v=>{b=v;mal()}).i;sb.parentNode.style.display='none'}
+  if(art==='quantil'){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Fläche links p',0.01,0.99,0.01,p,v=>'p = '+abZ(v,2),v=>{p=v;mal()})}
+  if(art==='nvintervall'){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Wahrscheinlichkeit γ',0.5,0.99,0.01,g,v=>'γ = '+abZ(v,2),v=>{g=v;mal()})}
+  function mal(){const W=560,H=330,hoch=gl||art==='sigmaregeln',F=abFeld({W,L:62,R:20,T:34,B:292,xa:gl?60:100,xb:gl?300:260,ya:0,yb:hoch?0.045:0.025,xs:20,ys:0.01,id,ex:'Masse x in g',ey:'Dichte'});let q=F.s;const X=F.X,Y=F.Y,fx=x=>nvD(mu,s,x),x0=gl?60:100,x1=gl?300:260;
+    const strich=(x,t)=>{const d=x-mu,o=Math.abs(d)<0.5?{s:13}:{s:13,a:d<0?'end':'start'};return`<line x1="${f1(X(x))}" y1="${f1(Y(0))}" x2="${f1(X(x))}" y2="${f1(Y(fx(x)))}" stroke="#555" stroke-dasharray="4 3" stroke-width="1.4"/>`+(t?abT(X(x)+(Math.abs(d)<0.5?0:d<0?-7:7),Y(fx(x))-(Math.abs(d)<0.5?10:6),t,o):'')};
+    let lo,hi,P,txt,lab='';
+    if(gl){q+=abKurve(x=>nvD(180,20,x),X,Y,x0,x1,id,'#aaa',2,'6 4');q+=abFlaeche(fx,X,Y,x0,x1,id,'#2ecc71',0.3);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);
+      q+=strich(mu,'μ');[mu-s,mu+s].forEach(x=>{q+=`<circle cx="${f1(X(x))}" cy="${f1(Y(fx(x)))}" r="5" fill="#c0392b"/>`});
+      q+=abT(X(mu-s)-8,Y(fx(mu-s))+4,'μ − σ',{a:'end',s:13,c:'#c0392b'})+abT(X(mu+s)+8,Y(fx(mu+s))+4,'μ + σ',{a:'start',s:13,c:'#c0392b'});
+      pf.textContent='μ = '+abZ(mu,0)+' g, σ = '+abZ(s,0)+' g';ps.textContent='Maximum bei x = '+abZ(mu,0)+', Wendestellen bei '+abZ(mu-s,0)+' und '+abZ(mu+s,0);
+      pd.className='par-d eins';pd.textContent='Höhe des Maximums: '+abZ(nvD(mu,s,mu),4)+'. Die grüne Fläche ist immer 1. Grau gestrichelt: μ = 180 g, σ = 20 g.';
+      lab='Glockenkurve mit μ = '+abZ(mu,0)+' g und σ = '+abZ(s,0)+' g';}
+    else{
+      if(art==='sigmaregeln'){lo=mu-k*s;hi=mu+k*s;P=normF(mu,s,hi)-normF(mu,s,lo);const kk=k===1?'σ':k+'σ';
+        q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(lo,'μ − '+kk)+strich(hi,'μ + '+kk);
+        pf.textContent='σ = '+abZ(s,0)+' g: μ ± '+kk+' = '+abZ(lo,0)+' g bis '+abZ(hi,0)+' g';ps.textContent='Grüne Fläche = Anteil der Äpfel in diesem Bereich';
+        txt='P('+abZ(lo,0)+' ≤ X ≤ '+abZ(hi,0)+') ≈ '+abZ(100*P,1)+' %';}
+      if(art==='nvrechner'){let u=a,v=b;if(modus==='zw'&&u>v){u=b;v=a}
+        if(modus==='links'){lo=x0;hi=a;P=normF(mu,s,a);txt='P(X ≤ '+abZ(a,0)+') ≈ '+abZ(P,4)}
+        else if(modus==='rechts'){lo=a;hi=x1;P=1-normF(mu,s,a);txt='P(X ≥ '+abZ(a,0)+') = 1 − P(X ≤ '+abZ(a,0)+') ≈ '+abZ(P,4)}
+        else{lo=u;hi=v;P=normF(mu,s,v)-normF(mu,s,u);txt='P('+abZ(u,0)+' ≤ X ≤ '+abZ(v,0)+') = P(X ≤ '+abZ(v,0)+') − P(X ≤ '+abZ(u,0)+') ≈ '+abZ(P,4)}
+        q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ');
+        if(modus!=='zw')q+=strich(a,'a');else{q+=strich(a,'a');q+=strich(b,'b')}
+        pf.textContent='μ = 180 g, σ = 20 g';ps.textContent=modus==='links'?'Fläche links von a':modus==='rechts'?'Fläche rechts von a':'Fläche zwischen a und b';}
+      if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'k');
+        pf.textContent='Fläche links von k: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze k mit P(X ≤ k) = '+abZ(p,2);
+        txt='k ≈ '+abZ(hi,1)+' g';lo=x0}
+      if(art==='nvintervall'){lo=normQ(mu,s,(1-g)/2);hi=2*mu-lo;q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ')+strich(lo,'μ − k')+strich(hi,'μ + k');
+        pf.textContent='mittlere '+abZ(100*g,0)+' %: links und rechts bleiben je '+abZ(50*(1-g),1)+' %';ps.textContent='untere Grenze: Fläche links = '+abZ((1-g)/2,3);
+        txt=abZ(lo,1)+' g bis '+abZ(hi,1)+' g, also 180 ± '+abZ(mu-lo,1)+' g'}
+      pd.className='par-d ok';pd.textContent=txt;lab='Glockenkurve mit μ = '+abZ(mu,0)+' g und σ = '+abZ(s,0)+' g, grün gefärbt: '+(txt||'');}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(lab)}">${q}</svg>`}
+  mal()}
+ANIM.glocke={unter:'Masse von Äpfeln: Verändere μ und σ. Rot: die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.',init(box){nvBox(box,'glocke')}};
+ANIM.sigmaregeln={unter:'Wähle den Bereich und verändere σ. Der Anteil der Fläche im Bereich bleibt gleich.',init(box){nvBox(box,'sigmaregeln')}};
+ANIM.nvrechner={unter:'Masse der Äpfel mit μ = 180 g und σ = 20 g: Wähle die Fläche und verschiebe die Grenzen.',init(box){nvBox(box,'nvrechner')}};
+ANIM.quantil={unter:'Gib die Fläche p links vor. Die Grenze k wandert mit.',init(box){nvBox(box,'quantil')}};
+ANIM.nvintervall={unter:'Gib die Wahrscheinlichkeit γ des Bereichs um μ vor. Links und rechts bleibt jeweils die Hälfte des Rests.',init(box){nvBox(box,'nvintervall')}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6174,7 +6229,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

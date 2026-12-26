@@ -1705,3 +1705,263 @@ PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 1,
               'titel': 'Stetige Zufallsvariablen',
               'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
               'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 10  Normalverteilung und Arbeiten mit der Normalverteilung (WS 3.4, WS 3.5)
+#     Johannes 25.12., 23:02: Quantile, symmetrische Intervalle um μ mit Technologie, σ-Regeln laut Formelsammlung.
+#     Roter Faden: Masse von Äpfeln, X ~ N(μ = 180, σ = 20). Ideen aus Mathefern7\Skriptum2026\Normalverteilung.docx, nicht übernommen.
+# ---------------------------------------------------------------------------
+_s = []
+_hp = [[110, 0]]
+for _a, _h in [(110, 0.00011), (120, 0.00049), (130, 0.00165), (140, 0.00441), (150, 0.00918), (160, 0.01499), (170, 0.01915),
+               (180, 0.01915), (190, 0.01499), (200, 0.00918), (210, 0.00441), (220, 0.00165), (230, 0.00049), (240, 0.00011)]:
+    _hp += [[_a, _h], [_a + 10, _h]]
+_hp += [[250, 0]]
+g_aepfel = {'x': 'Masse x in g', 'y': 'Anteil pro g', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005,
+            'kurven': [{'name': '', 'p': _hp, 'farbe': '#5dade2', 'strich': ''},
+                       {'name': 'Glockenkurve', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'farbe': '#1f4e9e', 'strich': '', 'at': 131}],
+            'unter': 'Masse von 1 000 Äpfeln in Klassen zu 10 g: Die Fläche jeder Säule ist der Anteil der Äpfel. Die Säulen bilden eine Glocke.'}
+g_saft = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005,
+          'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 144, 'fuell': {'von': 100, 'bis': 150, 'farbe': GRUEN, 'deck': 0.5}}],
+          'marken': [{'x': 150, 'y': 0, 't': '150', 'pos': 'o'}],
+          'unter': 'Skizze: gesucht ist die Fläche links von 150 g.'}
+g_premium = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005,
+             'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 50, 'fuell': {'von': 210, 'bis': 260, 'farbe': GRUEN, 'deck': 0.5}}],
+             'marken': [{'x': 210, 'y': 0, 't': '210', 'pos': 'o'}],
+             'unter': 'Fläche rechts von 210 g = ganze Fläche 1 minus Fläche links von 210 g.'}
+g_schale = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005,
+            'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 156, 'fuell': {'von': 170, 'bis': 200, 'farbe': GRUEN, 'deck': 0.5}}],
+            'unter': 'Fläche zwischen 170 g und 200 g = Fläche links von 200 minus Fläche links von 170.'}
+g_geschenk = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 100, 'xmax': 260, 'xstep': 20, 'ymin': 0, 'ymax': 0.025, 'ystep': 0.005,
+              'kurven': [{'name': 'f', 'f': 'normD(180,20,x)', 'von': 100, 'bis': 260, 'at': 37, 'fuell': {'von': 205.6, 'bis': 260, 'farbe': GRUEN, 'deck': 0.5}}],
+              'marken': [{'x': 180, 'y': 0.006, 't': '90 %', 'punkt': False}, {'x': 232, 'y': 0.004, 't': '10 %', 'punkt': False}, {'x': 205.6, 'y': 0, 't': 'k', 'pos': 'o'}],
+              'unter': 'Die Grenze k ist gesucht: rechts davon 10 %, links davon 90 % der Fläche.'}
+
+g_brot = {'x': 'Masse x in g', 'y': 'Dichte', 'xmin': 960, 'xmax': 1100, 'xstep': 20, 'ymin': 0, 'ymax': 0.03, 'ystep': 0.01,
+          'kurven': [{'name': 'f', 'f': 'normD(1030.8,15,x)', 'von': 960, 'bis': 1100, 'at': 140, 'fuell': {'von': 960, 'bis': 1000, 'farbe': GRUEN, 'deck': 0.6}}],
+          'marken': [{'x': 1000, 'y': 0, 't': '1000', 'pos': 'o'}, {'x': 985, 'y': 0.004, 't': '2 %', 'punkt': False}],
+          'unter': 'Die Glocke ist so weit nach rechts geschoben, dass links von 1 000 g nur 2 % der Fläche liegen.'}
+
+T('Worum geht es?', """Ein Obstbauer wiegt 1 000 Äpfel seiner Ernte. Die meisten wiegen um die 180 g, sehr leichte und sehr schwere Äpfel sind selten.
+
+**Wie sieht das Histogramm der Massen aus?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Wie in [[Lernpfad: Stetige Zufallsvariablen]] ist jede Säule so hoch, dass ihre Fläche den Anteil der Äpfel angibt. Die Säulen bilden eine Glocke: hoch in der Mitte, auf beiden Seiten gleich, nach außen flach. Die glatte Kurve dazu heißt **Glockenkurve**, nach dem Mathematiker Carl Friedrich Gauß auch gaußsche Glockenkurve.
+
+Eine Glocke entsteht immer dann, wenn viele kleine, zufällige Einflüsse zusammenwirken: beim Apfel Sonne, Regen und der Platz am Baum. Genauso bei Körpergrößen, Füllmengen oder Messfehlern.
+
+> **Normalverteilung**
+> Eine stetige Zufallsvariable X heißt **normalverteilt**, wenn der Graph ihrer Dichtefunktion eine Glockenkurve ist.
+> Wahrscheinlichkeiten sind wieder Flächen unter dem Graphen, die ganze Fläche ist 1.""", [g_aepfel])
+
+T('Erwartungswert und Standardabweichung', """Jede Glockenkurve ist durch zwei Zahlen festgelegt, die du von diskreten Zufallsvariablen kennst. Der griechische Buchstabe μ, gesprochen „mü“, steht für den Erwartungswert. Der Buchstabe σ, gesprochen „sigma“, steht für die Standardabweichung.
+
+| Zahl | Bedeutung für die Glocke |
+| μ | Stelle des **Maximums** |
+| σ | Abstand von μ zu den **Wendestellen** |
+
+An den Wendestellen wechselt die Krümmung der Glocke, in der Animation sind es die roten Punkte.
+
+Bei den Äpfeln ist μ = 180 g und σ = 20 g. Man schreibt kurz X ~ N(μ = 180, σ = 20), gelesen: X ist normalverteilt mit μ = 180 und σ = 20.
+
+[[Animation glocke]]
+
+**Was passiert, wenn du μ veränderst? Und was, wenn du σ vergrößerst?**
+
+[[Klick]]
+
+μ verschiebt die Glocke nach links oder rechts, ihre Form bleibt gleich. Ein größeres σ macht die Glocke breiter und zugleich flacher, denn die Fläche darunter bleibt immer 1.
+
+> **Die Glockenkurve**
+> symmetrisch zur Geraden x = μ, Maximum bei x = μ
+> Wendestellen bei x = μ − σ und x = μ + σ
+> größeres σ: breiter und flacher, die Fläche bleibt 1""")
+
+T('Die σ-Regeln', """**Wie viel Prozent der Äpfel wiegen zwischen 160 g und 200 g?**
+
+Das ist der Bereich von μ − σ bis μ + σ.
+
+[[Klick]]
+
+Etwa 68,3 %, also gut zwei Drittel. Das Besondere: Dieser Anteil ist bei **jeder** Normalverteilung gleich, egal wie groß μ und σ sind. Genauso gibt es feste Anteile für 2σ und 3σ:
+
+> **σ-Regeln** (stehen in der Formelsammlung)
+> ~ P(μ − σ ≤ X ≤ μ + σ) ≈ 0,683
+> ~ P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 0,954
+> ~ P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 0,997
+
+Wähle einen Bereich und verändere σ: Der Anteil bleibt gleich.
+
+[[Animation sigmaregeln]]
+
+**Wie viele der 1 000 Äpfel wiegen mehr als 200 g?**
+
+[[Klick]]
+
+Außerhalb von 160 g bis 200 g liegen 1 − 0,683 = 0,317. Wegen der Symmetrie ist die Hälfte davon rechts:
+
+~ P(X > 200) ≈ [[1 − 0,683 | 2]] ≈ 0,16
+
+Etwa 16 % der Äpfel, also rund 160 Stück, wiegen mehr als 200 g. Fast alle Äpfel (99,7 %) wiegen zwischen 120 g und 240 g.""")
+
+A('Übung 1', ['m7-nv-pendler', 'm7-nv-ablesen', 'm7-nv-eigenschaft'])
+
+T('Wahrscheinlichkeiten mit Technologie', """Äpfel unter 150 g sind zu klein für den Verkauf und werden zu Saft gepresst. **Wie viel Prozent der Ernte sind das?**
+
+[[Klick]]
+
+150 g liegt 1,5σ unter μ, die σ-Regeln helfen hier nicht. Die Fläche ist ein Integral der Dichtefunktion. Ihre Gleichung steht in der Formelsammlung, sie ist eine verschobene und gestreckte Form von e[[^−x²]] aus [[Lernpfad: Numerisches Integrieren]]. Wie dort gibt es keine Stammfunktion zum Hinschreiben. Darum rechnet die Technologie.
+
+[[Grafik 1]]
+
+| Schritt | Äpfel unter 150 g |
+| Verteilung | N(μ = 180, σ = 20) |
+| Skizze | Fläche links von 150 |
+| gesucht | P(X ≤ 150) |
+| Technologie | ≈ 0,0668 |
+
+Etwa 6,7 % der Äpfel werden zu Saft.
+
+**Technologie:** In GeoGebra (CAS oder Eingabezeile) liefert Normal(180, 20, 150) die Fläche links von 150. Am TI-Nspire: normCdf(−∞, 150, 180, 20). Zur Kontrolle zeigt der Wahrscheinlichkeitsrechner von GeoGebra die Skizze gleich mit.
+
+> **So gehst du vor**
+> Verteilung angeben, Skizze mit der gesuchten Fläche, Wahrscheinlichkeit aufschreiben, mit Technologie berechnen, Antwortsatz.
+> ~ P(X ≤ a) = Normal(μ, σ, a)
+> Der Befehl liefert immer die Fläche **links** von a.""", [g_saft])
+
+T('Rechts von a und zwischen a und b', """Äpfel über 210 g verkauft der Obstbauer als Premium-Äpfel. **Wie viel Prozent sind das?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Die ganze Fläche ist 1. Rechts von 210 liegt, was links fehlt:
+
+~ P(X ≥ 210) = 1 − P(X ≤ 210)
+~ = 1 − Normal(180, 20, 210) ≈ 0,0668
+
+Genauso viel wie unter 150 g, denn 150 und 210 liegen gleich weit von μ = 180 entfernt.
+
+**Und wie viele Äpfel wiegen zwischen 170 g und 200 g?**
+
+[[Klick]]
+
+[[Grafik 2]]
+
+Von der Fläche links von 200 nimmst du die Fläche links von 170 weg:
+
+~ P(170 ≤ X ≤ 200) = P(X ≤ 200) − P(X ≤ 170)
+~ ≈ 0,8413 − 0,3085 ≈ 0,533
+
+Etwa 53 % der Äpfel wiegen zwischen 170 g und 200 g.
+
+> **Flächen unter der Glockenkurve**
+> ~ P(X ≥ a) = 1 − P(X ≤ a)
+> ~ P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)
+> Weil P(X = a) = 0 ist, ist es egal, ob du < oder ≤ schreibst.
+
+Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:
+
+[[Animation nvrechner]]""", [g_premium, g_schale])
+
+A('Übung 2', ['m7-nv-eier', 'm7-nv-fahrt', 'm7-nv-befehl'])
+
+T('Grenzen gesucht: Quantile', """Die schwersten 10 % der Äpfel kommen in eine Geschenkbox. **Ab welcher Masse ist ein Apfel dabei?**
+
+Jetzt ist die Fläche bekannt und die Grenze k gesucht.
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Rechts von k sollen 10 % liegen, also links davon 90 %:
+
+~ P(X ≤ k) = 0,9
+
+In GeoGebra: InversNormal(180, 20, 0.9) ≈ 205,6. Am TI-Nspire: invNorm(0.9, 180, 20). Äpfel ab etwa 206 g kommen in die Geschenkbox.
+
+> **Quantil**
+> Die Grenze k mit P(X ≤ k) = p heißt **p-Quantil**. Hier ist 205,6 g das 90-%-Quantil.
+> ~ k = InversNormal(μ, σ, p)
+> Auch hier zählt immer die Fläche **links** von k.
+
+[[Animation quantil]]
+
+**Typischer Fehler:** InversNormal(180, 20, 0.1) ≈ 154,4 ist die Grenze der **leichtesten** 10 %, nicht der schwersten.""", [g_geschenk])
+
+T('Symmetrische Bereiche um μ', """Der Obstbauer will angeben, in welchem Bereich um 180 g die mittleren 90 % seiner Äpfel liegen. **Wo sind die Grenzen?**
+
+Gesucht ist ein Bereich, der symmetrisch um μ liegt: von 180 − k bis 180 + k.
+
+[[Klick]]
+
+Außerhalb bleiben 10 %, wegen der Symmetrie links 5 % und rechts 5 %. Für die untere Grenze ist also die Fläche links 0,05:
+
+~ InversNormal(180, 20, 0.05) ≈ 147,1
+
+Die untere Grenze liegt 32,9 g unter 180, die obere genauso weit darüber: 180 + 32,9 = 212,9. Die mittleren 90 % der Äpfel wiegen zwischen etwa 147 g und 213 g.
+
+Die Wahrscheinlichkeit des Bereichs nennt man oft γ, griechisch „gamma“. Verändere γ:
+
+[[Animation nvintervall]]
+
+Für γ = 0,95 erhältst du 180 ± 39,2 g, das ist fast μ ± 2σ. Das passt zur σ-Regel mit 95,4 %.
+
+> **Symmetrischer Bereich um μ** mit Wahrscheinlichkeit γ
+> Links und rechts bleibt je [[1 − γ | 2]]. Die untere Grenze ist
+> ~ InversNormal(μ, σ, [[1 − γ | 2]])
+> Die obere Grenze liegt gleich weit über μ.""")
+
+T('μ oder σ gesucht', """Ein Bäcker bäckt Brote. Die Masse streut mit σ = 15 g. Höchstens 2 % der Brote dürfen weniger als 1 000 g wiegen. **Auf welchen Erwartungswert μ muss er die Maschine einstellen?**
+
+[[Klick]]
+
+Jetzt ist μ unbekannt. Schreibe die Bedingung als Gleichung auf und löse sie mit Technologie:
+
+~ P(X ≤ 1000) = 0,02
+
+[[Grafik 1]]
+
+In GeoGebra-CAS: NLöse(Normal(m, 15, 1000) = 0.02, m = 1000) ergibt m ≈ 1030,8. Dabei steht m für μ, und 1000 ist der Startwert für die Suche. Am TI-Nspire: nSolve(normCdf(−∞, 1000, m, 15) = 0.02, m).
+
+Ein größeres μ schiebt die Glocke nach rechts, dann liegen weniger Brote unter 1 000 g. Der Bäcker muss also mindestens μ ≈ 1 031 g einstellen.
+
+**Und wenn μ = 1 000 g fest ist?**
+
+[[Klick]]
+
+Dann muss die Maschine genauer arbeiten. Sollen höchstens 5 % der Brote unter 980 g wiegen, löst du Normal(1000, s, 980) = 0.05 nach s: σ ≈ 12,2 g. Die Standardabweichung darf höchstens 12,2 g sein.
+
+> **μ oder σ gesucht**
+> Bedingung als Gleichung aufschreiben, z. B. P(X ≤ 1000) = 0,02, und mit Technologie lösen (NLöse, nSolve).
+> Skizze zur Kontrolle: größeres μ schiebt die Glocke nach rechts, kleineres σ macht sie schmäler.""", [g_brot])
+
+A('Übung 3', ['m7-nv-quantil', 'm7-nv-intervall', 'm7-nv-param'])
+
+T('Das Wichtigste auf einen Blick', """| Was? | Regel |
+| Glockenkurve | symmetrisch um μ, Maximum bei μ, Wendestellen bei μ ± σ |
+| σ-Regeln | μ ± σ: 68,3 %, μ ± 2σ: 95,4 %, μ ± 3σ: 99,7 % |
+| links von a | P(X ≤ a) = Normal(μ, σ, a) |
+| rechts von a | P(X ≥ a) = 1 − P(X ≤ a) |
+| zwischen a und b | P(X ≤ b) − P(X ≤ a) |
+| Quantil | k mit P(X ≤ k) = p: InversNormal(μ, σ, p) |
+| symmetrisch um μ | untere Grenze: Fläche links [[1 − γ | 2]] |
+| μ oder σ gesucht | Gleichung mit NLöse lösen |
+
+**TI-Nspire:** normCdf(a, b, μ, σ), invNorm(p, μ, σ), nSolve.
+
+**Typische Fehler:** bei „mehr als“ das 1 − vergessen, bei InversNormal die Fläche rechts statt links eingesetzt, μ und σ im Befehl vertauscht, beim symmetrischen Bereich links den ganzen Rest statt der Hälfte genommen.
+
+**Matura-Tipp:** Zeichne bei jeder Aufgabe kurz die Glocke und färbe die gesuchte Fläche. Dann siehst du sofort, ob links, rechts oder dazwischen gefragt ist.""")
+
+A('Selbsttest', ['m7-nv-st-2aus5', 'm7-nv-st-luecke', 'm7-nv-st-zuord', 'm7-nv-st-kerze'])
+
+PFADE.append({'id': 'v-m7-normalverteilung', 'm': 7, 'v': 1,
+              'neu': 'Fassung 1: Glockenkurve aus dem Histogramm von Äpfeln, μ und σ mit Animation, σ-Regeln, Wahrscheinlichkeiten links, rechts und dazwischen mit Technologie, Quantile, symmetrische Bereiche um μ, μ oder σ gesucht, Selbsttest mit Kerzen.',
+              'titel': 'Normalverteilung',
+              'beschr': 'Glockenkurve, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie, symmetrische Bereiche um μ, Parameter gesucht (WS 3.4, WS 3.5).',
+              'schritte': _s})
