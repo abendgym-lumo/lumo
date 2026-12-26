@@ -141,6 +141,7 @@ const SK_FOTO = {
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
+  gummiziehen: { k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

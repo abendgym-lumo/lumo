@@ -6751,15 +6751,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-mehrstufig",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "v": 2,
+  "neu": "Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
+    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\n**Probier es aus:** Spiel zuerst ein Spiel und schau Nora zu. Dann spiel 100-mal: Kommst du auch auf etwa 40 Spiele mit rotem erstem Gummibärli und etwa 16 mit Preis?\n\n[[Animation gummiziehen]]\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
    },
    {
     "typ": "text",
@@ -18070,6 +18070,61 @@ function bildTaskSVG(n){const b=BILDER[n];if(!b)return'';const w=b.w||560,h=b.h|
 /* Mengen als Antwortmöglichkeit einer Zuordnung: „A = {1, 2}“ statt „A {1, 2}“ */
 const zEq=s=>/^\s*\{/.test(String(s??''));
 
+/* ---------- patch135: M5 Mehrstufige Zufallsexperimente, Einstieg (Johannes 26.12., 17:15 „Kannst du das animieren?“) ----------
+   ANIM.gummiziehen: Nora zieht zweimal mit Zurücklegen aus der Schüssel (4 rote, 6 gelbe wie Bild schuessel).
+   „1 Spiel“: das Gummibärli springt aus der Schüssel auf das Feld „1. Zug“, wird zurückgelegt, dann der 2. Zug.
+   „100 Spiele“: 100 Spiele schnell hintereinander, Raster 10 × 10 und Zähler (etwa 40 % erstes rot, etwa 16 % beide rot). */
+const GZ_B=[[92,112,1],[136,112,0],[180,112,0],[224,112,1],[262,112,0],[110,150,0],[154,150,1],[198,150,0],[240,150,0],[170,176,1]];
+const GZ_R='#d63a2f',GZ_Y='#f4c20d';
+function gzStern(cx,cy,r,f){let p='';for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r*0.45:r;p+=(k?' ':'')+(cx+rr*Math.cos(a)).toFixed(1)+','+(cy+rr*Math.sin(a)).toFixed(1)}return`<polygon points="${p}" fill="${f||'#f7c948'}" stroke="#b9770e" stroke-width="1.5" stroke-linejoin="round"/>`}
+ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht noch eines. Mit „1 Spiel“ siehst du ein Spiel, mit „100 Spiele“ spielst du 100-mal. Im Raster ist jedes Spiel ein Kästchen.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const ruhig=()=>window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let G=[],z1=null,z2=null,flug=null,busy=false,draussen=-1;
+  const rot=i=>GZ_B[i][2]===1,ziehe=()=>Math.floor(Math.random()*10);
+  const SL=[[399,84],[501,84]];
+  function mal(){let s='';
+    s+=`<path d="M35 78 C40 150 100 190 170 190 C240 190 300 150 305 78 A135 20 0 0 0 35 78 Z" fill="#eaf2f8" stroke="#5499c7" stroke-width="2.5"/>`;
+    GZ_B.forEach(([x,y,r],i)=>{if(i!==draussen)s+=bmBaer(x,y,i===9?13:15,r?GZ_R:GZ_Y)});
+    s+=`<path d="M305 78 A135 20 0 0 1 35 78" fill="none" stroke="#5499c7" stroke-width="2.5"/>`+`<path d="M52 100 C58 140 90 168 128 180" fill="none" stroke="#fff" stroke-width="4" opacity="0.7" stroke-linecap="round"/>`;
+    s+=svgT(170,38,'4 rote, 6 gelbe',{s:15,a:'middle',c:'#555'});
+    ['1. Zug','2. Zug'].forEach((t,k)=>{const [x,y]=SL[k];s+=`<rect x="${x-40}" y="${y-44}" width="80" height="86" rx="10" fill="#fff" stroke="#95a5a6" stroke-width="1.8" stroke-dasharray="6 4"/>`+svgT(x,y-52,t,{s:15,a:'middle',b:1,c:'#555'})});
+    if(z1!=null)s+=bmBaer(SL[0][0],SL[0][1]+8,24,rot(z1)?GZ_R:GZ_Y);
+    if(z2!=null)s+=bmBaer(SL[1][0],SL[1][1]+8,24,rot(z2)?GZ_R:GZ_Y);
+    if(z1!=null&&z2!=null&&!flug){const p=rot(z1)&&rot(z2);s+=p?gzStern(392,160,13)+svgT(410,166,'Preis!',{s:18,b:1,c:'#b03a2e'}):svgT(450,166,'kein Preis',{s:17,c:'#555',a:'middle'})}
+    if(flug){const u=Math.min(1,flug.u),e=u<0.5?2*u*u:1-2*(1-u)*(1-u),x=flug.x0+(flug.x1-flug.x0)*e,y=flug.y0+(flug.y1-flug.y0)*e-70*Math.sin(Math.PI*u),g=flug.s0+(flug.s1-flug.s0)*e;s+=bmBaer(x,y,g,rot(flug.i)?GZ_R:GZ_Y)}
+    /* Zähler unter der Schüssel */
+    const n=G.length,a=G.filter(g=>g[0]).length,b=G.filter(g=>g[0]&&g[1]).length,pz=(k)=>n?' ('+abZ(Math.round(k/n*100))+' %)':'';
+    s+=svgT(30,228,'Spiele: '+n,{s:17,b:1})+svgT(30,256,'1. Gummibärli rot: '+a+pz(a),{s:16,c:'#b03a2e'})+svgT(30,284,'beide rot (Preis): '+b+pz(b),{s:16,b:1,c:'#7b241c'});
+    /* Raster der letzten 100 Spiele */
+    const R=G.slice(-100),x0=395,y0=196,c=11;
+    if(n)s+=svgT(450,190,n>100?'die letzten 100 Spiele':'jedes Spiel ein Kästchen',{s:13,a:'middle',c:'#555'});
+    for(let k=0;k<100;k++){const x=x0+(k%10)*c,y=y0+Math.floor(k/10)*c,g=R[k];
+      const f=!g?'#f4f6f7':g[0]&&g[1]?'#922b21':g[0]?'#f5b7b1':'#d5d8dc';s+=`<rect x="${x}" y="${y}" width="${c-2}" height="${c-2}" rx="1.5" fill="${f}"${g&&g[0]&&g[1]?' stroke="#f1c40f" stroke-width="1.2"':''}/>`}
+    s+=`<rect x="352" y="312" width="10" height="10" fill="#922b21"/>`+svgT(366,321,'beide rot',{s:13})+`<rect x="428" y="312" width="10" height="10" fill="#f5b7b1"/>`+svgT(442,321,'nur 1. rot',{s:13})+`<rect x="504" y="312" width="10" height="10" fill="#d5d8dc"/>`+svgT(518,321,'sonst',{s:13});
+    const al=`Schüssel mit 4 roten und 6 gelben Gummibärli. ${n} Spiele, davon ${a}-mal das erste Gummibärli rot und ${b}-mal beide rot.`+(z1!=null?` Im letzten Spiel: 1. Zug ${rot(z1)?'rot':'gelb'}`+(z2!=null?`, 2. Zug ${rot(z2)?'rot':'gelb'}.`:'.'):'');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){const n=G.length,a=G.filter(g=>g[0]).length,b=G.filter(g=>g[0]&&g[1]).length;
+    if(!n){pf.textContent='Noch kein Spiel';pd.textContent='Drück „1 Spiel“ und schau zu, oder spiele gleich 100-mal.';return}
+    if(n===1||!pf.dataset.viele){const g=G[n-1];pf.textContent=g[0]&&g[1]?'Beide rot: Nora gewinnt!':'Kein Preis';pd.textContent=`1. Zug ${g[0]?'rot':'gelb'}, zurückgelegt, 2. Zug ${g[1]?'rot':'gelb'}. Bisher ${n} ${n===1?'Spiel':'Spiele'}, ${b}-mal Preis.`;return}
+    pf.textContent=`${n} Spiele: ${b}-mal beide rot`;pd.textContent=`Bei ${a} von ${n} Spielen war das erste Gummibärli rot (${abZ(Math.round(a/n*100))} %), bei ${b} auch das zweite (${abZ(Math.round(b/n*100))} %). Vergleiche mit dem Hausverstand: etwa 40 % und etwa 16 %.`}
+  function fliege(i,x0,y0,s0,x1,y1,s1,dauer){return new Promise(res=>{if(ruhig()){res();return}flug={i,x0,y0,s0,x1,y1,s1,u:0};const t0=performance.now();
+    const f=t=>{if(!box.isConnected){res();return}flug.u=(t-t0)/dauer;mal();if(flug.u<1)requestAnimationFrame(f);else{flug=null;res()}};requestAnimationFrame(f)})}
+  const warte=ms=>new Promise(r=>setTimeout(r,ruhig()?0:ms));
+  async function einSpiel(){if(busy)return;busy=true;delete pf.dataset.viele;z1=z2=null;
+    const i=ziehe(),j=ziehe();
+    draussen=i;await fliege(i,GZ_B[i][0],GZ_B[i][1],15,SL[0][0],SL[0][1]+8,24,650);draussen=-1;z1=i;mal();await warte(500);
+    draussen=i;await fliege(i,SL[0][0],SL[0][1]+8,24,GZ_B[i][0],GZ_B[i][1],15,450);draussen=-1;mal();await warte(150);
+    draussen=j;await fliege(j,GZ_B[j][0],GZ_B[j][1],15,SL[1][0],SL[1][1]+8,24,650);draussen=-1;z2=j;
+    G.push([rot(i),rot(j)]);mal();text();busy=false}
+  async function hundert(){if(busy)return;busy=true;pf.dataset.viele='1';
+    for(let k=0;k<100;k++){const i=ziehe(),j=ziehe();z1=i;z2=j;G.push([rot(i),rot(j)]);if(!ruhig()&&k%2===1){mal();text();await new Promise(r=>setTimeout(r,30));if(!box.isConnected)return}}
+    mal();text();busy=false}
+  const c=animCtl(box);animBtn(c,'1 Spiel',einSpiel);animBtn(c,'100 Spiele',hundert);animBtn(c,'Neu starten',()=>{if(busy)return;G=[];z1=z2=null;delete pf.dataset.viele;mal();text()});
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -18920,7 +18975,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -19861,6 +19916,7 @@ const SK_FOTO = {
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
+  gummiziehen: { k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
