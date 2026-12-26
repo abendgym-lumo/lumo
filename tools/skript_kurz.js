@@ -1,0 +1,173 @@
+/* Kürzungen und Standbilder für den Druck (tools/skript.js).
+   Das Skriptum entsteht immer aus dem aktuellen Text des Lernpfads. Hier steht nur, was auf Papier wegbleibt:
+     'Text'            genau dieser Text entfällt
+     '¶Anfang'         der Absatz, der so beginnt, entfällt
+     ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
+   Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
+const SK_KURZ = {
+  'v-m5-grundbegriffe': [
+    ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
+  ],
+  'v-m8-trigonometrie': [
+    '**Schieb an α.** ',
+    ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
+  ],
+  'v-m6-ableitungsregeln': [
+    ' Zieh den Punkt P entlang der Kurve. Lumo zeichnet die Tangente und rechnet ihre Steigung aus.',
+    '¶Im nächsten Schritt suchst du mit dem Werkzeug',
+    ['**Und beim Sinus?** Zieh P und vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.', '**Und beim Sinus?** Vergleiche die Steigung von sin mit dem Wert der roten Kurve an derselben Stelle.']
+  ],
+  'v-m6-ableitung-anwenden': [
+    ['**Zieh P auf t = 2. Wie steil ist die Tangente dort?**', '**Wie steil ist die Tangente an der Stelle t = 2?**'],
+    ['Wähl in der Animation x² − 4x. Für welche x liegt', 'Beispiel f(x) = x² − 4x: Für welche x liegt'],
+    [' **Stell den Regler auf k = 24.**', ' Im Bild ist k = 24.'],
+    ' Wähl in der Animation x² − 4x und prüfe es.',
+    '¶Vergrößere den Schritt Δt'
+  ],
+  'v-m6-graphisch-ableiten': [
+    ['Zeichne den Graphen von f′ selbst, mit Maus, Stift oder Finger: zuerst für f(x) = −x² + 4x, dann für x³ − 3x. Die Hilfen zeigen die waagrechten Tangenten und wo f steigt oder fällt. „Vergleichen“ zeigt den richtigen Graphen und eine Rückmeldung.', 'Zeichne den Graphen von f′ selbst.'],
+    ['Probier auch f(x) = x³. **Wo', 'Beispiel f(x) = x³: **Wo'],
+    ' Zieh den Regler für die Höhe am Start:'
+  ],
+  'v-m6-kurvendiskussion': [
+    ['Drück ▶ Abspielen: Ein Stück', 'Ein Stück'],
+    ' Probier es in der Animation mit dem Knopf x³ aus.',
+    '¶Mit den Reglern änderst du die Funktion',
+    'Probier es in der Animation auf der vorigen Folie aus: Mit „x³ − 3x“ fährt das Auto genau diese Straße.',
+    ['Zieh P entlang der Kurve. Die Steigung', 'Die Steigung'],
+    ' Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation: blau über, orange unter der t-Achse.'
+  ],
+  'v-m6-zufallsvariable': [
+    ' Das zeigt dir eine Simulation, die tausendmal in Sekunden würfelt.',
+    ' Würfle 10-mal, dann 100-mal, dann 1000-mal.'
+  ],
+  'v-m6-erwartungswert': [
+    ' Drehe beide je 100-mal und vergleiche die Kurven ganz unten.'
+  ],
+  'v-m6-funktionen-aufsuchen': [
+    ['Unter dem Graphen steht die Gleichung mit den eingestellten Zahlen. Der Punkt wird **genau dann** grün, wenn die Gleichung stimmt. Darum muss man', 'Der Punkt liegt **genau dann** auf dem Graphen, wenn die Gleichung stimmt. Darum muss man']
+  ],
+  'v-m6-kombinatorik': [
+    ' Stell in der Simulation k = 2 ein.',
+    ['**Probier es im Kleinen aus:** Beim', '**Im Kleinen:** Beim'],
+    [' = 20 Tipps. Ziehe 1000-mal.', ' = 20 Tipps.']
+  ],
+  'v-m6-binomialverteilung': [
+    ' Probier ein paar Serien aus.',
+    ' Stell es in der Simulation ein.',
+    '¶[[Animation basketball-pfad]]',
+    ['Genauso geht es für jede Trefferzahl k:', 'Genauso geht es für jede Trefferzahl k.'],
+    '¶| k | P(X = k) |\n| 10 |'
+  ],
+  'v-m7-stammfunktion': [
+    '¶Wer schnell ist, probiert',
+    ' Probier es mit den Reglern aus.',
+    ['In der Animation siehst du oben den Graphen von f(x) = x² − 4, unten entsteht der Graph einer Stammfunktion F.', 'Im Bild oben der Graph von f(x) = x² − 4, unten der Graph einer Stammfunktion F.'],
+    ' Probier in der Animation auch f(x) = x aus.',
+    '¶Bei x² hast du durch Probieren',
+    ['Deine Ergebnisse aus dem Probierfeld im Überblick:', 'Stammfunktionen von Potenzen, jeweils mit der Probe F′(x) = f(x):']
+  ],
+  'v-m7-integrationsregeln': [
+    ' Schau in der Animation zu, wie unten eine Stammfunktion F entsteht.'
+  ],
+  'v-m7-bestimmtes-integral': [
+    ['In der Animation zur Flächenfunktion war', 'Bei der Flächenfunktion war'],
+    ['Prüfe es in der Animation auch bei f(x) = x², wo der Rand krumm ist:', 'Das gilt auch bei f(x) = x², wo der Rand krumm ist:'],
+    ' Probier zuerst mit dem Regler.'
+  ],
+  'v-m7-flaechenberechnung': [
+    ['Schieb beide Graphen mit dem Regler nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen.', 'Schiebt man beide Graphen nach oben, bis zwischen den Schnittstellen beide über der x-Achse liegen, ändert sich die Fläche dazwischen nicht.']
+  ],
+  'v-m7-wegintegrale': [
+    ['Spiel die Fahrt ab. **', '**'],
+    ['In der Animation zeigt der Knopf „Rechteck mit gleicher Fläche“ das Rechteck 6 · 60 = 360. Es ist so groß', 'Das Rechteck 6 · 60 = 360 ist so groß']
+  ],
+  'v-m7-volumsintegrale': [
+    ' aus der Animation',
+    ['Spiel das Füllen ab. **', '**'],
+    'Dreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus. ',
+    ' In der Animation zum Drehkörper findest du es unter „Glas“.'
+  ],
+  'v-m7-normalverteilung': [
+    ' Verändere γ:',
+    ['Wähle einen Bereich und verändere σ: Der Anteil bleibt gleich.', 'Der Anteil bleibt bei jedem σ gleich:'],
+    [', in der Animation sind es die roten Punkte', ', im Bild sind es die roten Punkte'],
+    ['Probiere alle drei Fälle aus, wie im Wahrscheinlichkeitsrechner:', 'Drei Fälle, wie im Wahrscheinlichkeitsrechner:']
+  ],
+  'v-m8-quadratisch': [
+    '**Schieb an a.** ',
+    ['**Schieb an c.** Was ändert sich?', 'Was ändert sich, wenn man c verändert?'],
+    ['**Setz b = 0.** Was fällt dir auf?', 'Was gilt für b = 0?'],
+    ' Achte beim Schieben auf das farbige Feld.',
+    ['Kontrolle mit den Reglern auf der Folie davor: a = 1', 'Hier ist a = 1']
+  ],
+  'v-ph2-bindung': [
+    [' Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.', ' Die vier Teilchen kommen auf eine Waage und werden dann verbunden.']
+  ],
+  'v-ph2-spaltung': [
+    ['**Schau dir in der Animation an, was passiert:** Ein', 'Ein'],
+    ['**Probier „Automatisch regeln“ aus. Warum wandern die Steuerstäbe', '**Warum wandern die Steuerstäbe beim automatischen Regeln']
+  ],
+  'v-ph2-radioaktivitaet': [
+    ' Probier die vier Möglichkeiten in der Animation aus.',
+    ' Schalte es in der Animation ein.',
+    ' Probier aus, welche Strahlung wo hängen bleibt.',
+    ' Starte die Animation und schau, wie viele Kerne nach jeder Halbwertszeit noch übrig sind.'
+  ]
+};
+/* Standbilder: k = Knöpfe, die vorher gedrückt werden, sl = Werte der Schieberegler, z = feste Zufallszahlen, ms = Wartezeit,
+   Knöpfe zuerst, dann Regler.
+   t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
+const SK_FOTO = {
+  /* M6 */
+  ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  steigungsuche: { sl: [24] },
+  linearisierung: { sl: [2], t: 'Blau das Modell, lila die Tangente in P: So ginge es weiter, wenn es ab P gleichmäßig weiterginge. Rot der Unterschied nach dem Schritt Δt.' },
+  wanderung: { sl: [7] },
+  fskizze: { k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit den Stellen, an denen die Tangente waagrecht ist. Zeichne unten den Graphen von f′ ein.' },
+  monotonie: { sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt. Darunter die Vorzeichenleiste der Ableitung.' },
+  kruemmung: { sl: [3] },
+  parameterwahl: { sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
+  bedingungen: { k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0. Erst wenn es so viele Bedingungen wie Parameter gibt, bleibt genau eine Funktion übrig.' },
+  wuerfeln: { k: '1 000-mal', t: 'Nach 1000 Würfen: Die relativen Häufigkeiten (blau) liegen nahe bei den Wahrscheinlichkeiten (schwarz). Unten nähert sich die relative Häufigkeit der Sechser der Wahrscheinlichkeit an.' },
+  augensumme: { k: '1 000-mal', t: 'Nach 1000 Würfen mit zwei Würfeln: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz) der Augensummen.' },
+  mittelwert: { k: '1 000-mal', t: 'Nach 1000 Drehungen: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz). Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
+  'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
+  'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
+  auswahl: { k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams. Jedes Team kommt gleich oft vor.' },
+  minilotto: { k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Der blaue Balken zeigt die relative Häufigkeit, der schwarze Strich die Wahrscheinlichkeit.' },
+  basketball: { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
+  'basketball-pfad': { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern und 2 Fehlwürfen. Unter jedem Wurf steht seine Wahrscheinlichkeit.' },
+  'basketball-verteilung': { k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
+  'basketball-sigma': { k: '1 000 Serien', t: '1000 Serien: Das orange Band reicht von μ − σ bis μ + σ, das Dreieck markiert E(X).' },
+  /* M7 */
+  stammprobe: { weg: true },
+  stammgraph2: { k: 'Ganzen Graphen', sl: [3] },
+  stammregeln: { k: 'Ganzen Graphen', sl: [2] },
+  flaechenfkt: { k: 'x', sl: [2] },
+  drehkoerper: { k: 'Kegel', sl: [300, 4], t: 'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle.' },
+  vasefuellen: {},
+  trapeze: { t: 'Trapezsumme für die Glockenkurve von 0 bis 1: Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.' },
+  dichte: { k: ['½ h', 'Dichtefunktion'] },
+  glocke: { t: 'Masse von Äpfeln: Rot die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.' },
+  sigmaregeln: { t: 'Der Bereich μ ± σ. Bei jedem σ liegt darin derselbe Anteil der Fläche.' },
+  nvrechner: { t: 'Masse der Äpfel mit μ = 180 g und σ = 20 g. Grün: die Fläche links von a = 150 g.' },
+  quantil: { t: 'Links von der Grenze k liegen 90 % der Fläche.' },
+  nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
+  /* M8 */
+  einheitskreis: { ohne: '2. Quadrant' },
+  parabel: { t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  /* Physik */
+  rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
+  kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },
+  waage: { k: 'verbinden', ms: 3500, t: 'Gedachte, extrem genaue Waage (Neigung stark übertrieben): Der fertige Heliumkern ist leichter als seine vier Bausteine.' },
+  spaltung: { ms: 5000 },
+  kette: { k: 'abschießen', ms: 2500 },
+  fusion: { ms: 4000 },
+  fusionstemp: { sl: [150], ms: 300, t: 'Ein Deuterium- und ein Tritiumkern fliegen aufeinander zu. Je heißer das Gas, desto schneller sind sie (vereinfacht).' },
+  zerfallsarten: { k: 'α-Zerfall', ms: 1500, t: 'Beispiel α-Zerfall: Der Kern schleudert 2 Protonen und 2 Neutronen gemeinsam heraus.' },
+  magnetfeld: { ms: 4000 },
+  abschirmung: { ms: 5000, t: 'α-Strahlung bleibt im Papier hängen, β-Strahlung im Aluminium, γ-Strahlung wird erst von dickem Blei stark geschwächt.' },
+  zerfall: { k: 'Start', ms: 6000, t: 'Jeder Punkt ist ein Atomkern. Nach jeder Halbwertszeit ist rund die Hälfte der Kerne zerfallen.' },
+  ionisation: { k: 'α-Strahlung', ms: 5000, t: 'Beispiel α-Strahlung (vereinfacht, nicht maßstäblich): Die Ionisationen (gelb) liegen dicht beieinander, auch in der DNA.' }
+};
