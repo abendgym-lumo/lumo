@@ -500,6 +500,156 @@ PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Umfrage der
                         'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 4  Mittelwert, Median und Modus (Beschreibende Statistik, WS 1.3, WS 1.4), Johannes 26.12.2026 (zurückgestellt bis M4 fertig)
+#    Aufbau nach seinem OneNote-Skriptum, Kapitel 2 Zentralmaße. Leas Umfrage weiter: Anfahrtszeiten ST_ZEIT (Summe 500,
+#    Mittel 25, Median 24,5, Modi 15 und 25), Tippfehler 155 statt 55 (Mittel 30), Buffet ordinal (7, 4, 6, 3: Median
+#    zufrieden, Modus sehr zufrieden), Abende pro Woche (2: 2, 3: 4, 4: 10, 5: 4, Mittel 3,8), Stadt 8 mit 17,5 und Land 12 mit 30.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:
+
+25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18
+
+**Welche eine Zahl beschreibt diese Liste am besten?**
+
+[[Klick]]
+
+[[Bild zentral]]
+
+Es gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:
+
+| Zentralmaß | bei Lea | Idee |
+| arithmetisches Mittel | 25 min | gerecht aufteilen |
+| Median | 24,5 min | Mitte der geordneten Liste |
+| Modus | 15 min und 25 min | häufigster Wert |
+
+In diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt.""")
+
+T('Das arithmetische Mittel', """**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**
+
+[[Klick]]
+
+Alle Zeiten zusammen ergeben 500 Minuten. Gerecht auf 20 Personen aufgeteilt:
+
+~ 500 : 20 = 25
+
+Das ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (gesprochen „x quer“).
+
+> **Arithmetisches Mittel** von n Werten x₁, x₂, …, xₙ
+> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]
+> Umgekehrt gilt: Summe aller Werte = n · x̄.
+
+Alle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs.""")
+
+T('Der Median', """**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**
+
+[[Klick]]
+
+[[Bild medianliste]]
+
+Bei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.
+
+Bei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.
+
+> **Median:** die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.""")
+
+A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe'])
+
+T('Ausreißer', """Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**
+
+[[Klick]]
+
+Die Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.
+
+Ein Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.
+
+> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.
+
+[[Animation ausreisser]]""")
+
+T('Der Modus und die Wahl des Zentralmaßes', """Lea hat auch nach dem Verkehrsmittel gefragt (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und nach der Zufriedenheit mit dem Buffet. **Welches Zentralmaß passt zu welchem Merkmal?**
+
+[[Klick]]
+
+Der **Modus** ist die Ausprägung, die am häufigsten vorkommt. Bei den Verkehrsmitteln ist es der Bus. Mittel oder Median gibt es hier nicht, denn Verkehrsmittel kann man weder addieren noch ordnen. Der Modus muss nicht eindeutig sein: Bei den Anfahrtszeiten kommen 15 und 25 je zweimal vor.
+
+| Zufriedenheit mit dem Buffet | Anzahl |
+| sehr zufrieden | 7 |
+| zufrieden | 4 |
+| wenig zufrieden | 6 |
+| gar nicht zufrieden | 3 |
+
+Geordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Median. Der Modus ist „sehr zufrieden“. Ein Mittel kann man hier nicht berechnen.
+
+> **Welches Zentralmaß passt?**
+> | Merkmal | sinnvoll |
+> | nominal | Modus |
+> | ordinal | Median, Modus |
+> | metrisch | Mittel, Median, Modus; bei Ausreißern eher der Median |""")
+
+T('Mittel aus einer Häufigkeitstabelle', """Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**
+
+[[Klick]]
+
+Jeder Wert zählt so oft, wie er vorkommt:
+
+| Abende a | Anzahl H | a · H |
+| 2 | 2 | 4 |
+| 3 | 4 | 12 |
+| 4 | 10 | 40 |
+| 5 | 4 | 20 |
+| zusammen | 20 | 76 |
+
+Also x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:
+
+~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2 = 3,8
+
+Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewogenen arithmetischen Mittel**.
+
+> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den Häufigkeiten H₁, H₂, … bzw. h₁, h₂, …
+> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]] = a₁ · h₁ + a₂ · h₂ + …
+
+**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.""")
+
+T('Mittel aus Teilmitteln', """Von Leas 20 Befragten wohnen 8 in der Stadt. Sie brauchen im Mittel 17,5 min. Die 12 anderen kommen vom Land und brauchen im Mittel 30 min. **Ist das Gesamtmittel (17,5 + 30) : 2 = 23,75 min?**
+
+[[Klick]]
+
+Nein. Die Gruppe vom Land ist größer und zählt darum mehr. Man rechnet über die Summen:
+
+| Gruppe | n | Mittel | Summe = n · Mittel |
+| Stadt | 8 | 17,5 min | 140 min |
+| Land | 12 | 30 min | 360 min |
+| alle | 20 | 25 min | 500 min |
+
+Das Gesamtmittel ist 500 : 20 = 25 min, wie im Schritt „Das arithmetische Mittel“.
+
+> **Mittel aus Teilmitteln**
+> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ | n₁ + n₂]]
+> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der beiden Teilmittel.""")
+
+A('Übung 2: Ausreißer und gewogenes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |
+| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |
+| Modus | häufigste Ausprägung, z. B. Bus |
+| Ausreißer | verändern das Mittel stark, den Median kaum |
+| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |
+| Häufigkeitstabelle | x̄ = a₁ · h₁ + a₂ · h₂ + … |
+| Teilmittel | über die Summen n · x̄ rechnen |
+
+**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; Teilmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
+
+A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-pizza'])
+
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+              'titel': 'Mittelwert, Median und Modus',
+              'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
+                        'gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 1
 PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -512,6 +662,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
   ('daten', 'Daten darstellen',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2'])]:
+   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
+  ('zentral', 'Mittelwert, Median und Modus',
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2'])]:
     PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': PKV_M5, 'neu': PKNEU_M5, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

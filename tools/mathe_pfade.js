@@ -893,6 +893,83 @@
   ]
  },
  {
+  "id": "v-m5-zentral",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "titel": "Mittelwert, Median und Modus",
+  "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |\n\nIn diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt."
+   },
+   {
+    "typ": "text",
+    "titel": "Das arithmetische Mittel",
+    "text": "**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**\n\n[[Klick]]\n\nAlle Zeiten zusammen ergeben 500 Minuten. Gerecht auf 20 Personen aufgeteilt:\n\n~ 500 : 20 = 25\n\nDas ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (gesprochen „x quer“).\n\n> **Arithmetisches Mittel** von n Werten x₁, x₂, …, xₙ\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> Umgekehrt gilt: Summe aller Werte = n · x̄.\n\nAlle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Median",
+    "text": "**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\nBei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.\n\n> **Median:** die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Mittel und Median berechnen",
+    "aufgaben": [
+     "m5-zm-mittel",
+     "m5-zm-median",
+     "m5-zm-summe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ausreißer",
+    "text": "Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Modus und die Wahl des Zentralmaßes",
+    "text": "Lea hat auch nach dem Verkehrsmittel gefragt (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und nach der Zufriedenheit mit dem Buffet. **Welches Zentralmaß passt zu welchem Merkmal?**\n\n[[Klick]]\n\nDer **Modus** ist die Ausprägung, die am häufigsten vorkommt. Bei den Verkehrsmitteln ist es der Bus. Mittel oder Median gibt es hier nicht, denn Verkehrsmittel kann man weder addieren noch ordnen. Der Modus muss nicht eindeutig sein: Bei den Anfahrtszeiten kommen 15 und 25 je zweimal vor.\n\n| Zufriedenheit mit dem Buffet | Anzahl |\n| sehr zufrieden | 7 |\n| zufrieden | 4 |\n| wenig zufrieden | 6 |\n| gar nicht zufrieden | 3 |\n\nGeordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Median. Der Modus ist „sehr zufrieden“. Ein Mittel kann man hier nicht berechnen.\n\n> **Welches Zentralmaß passt?**\n> | Merkmal | sinnvoll |\n> | nominal | Modus |\n> | ordinal | Median, Modus |\n> | metrisch | Mittel, Median, Modus; bei Ausreißern eher der Median |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mittel aus einer Häufigkeitstabelle",
+    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| zusammen | 20 | 76 |\n\nAlso x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:\n\n~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2 = 3,8\n\nJeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewogenen arithmetischen Mittel**.\n\n> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den Häufigkeiten H₁, H₂, … bzw. h₁, h₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]] = a₁ · h₁ + a₂ · h₂ + …\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt."
+   },
+   {
+    "typ": "text",
+    "titel": "Mittel aus Teilmitteln",
+    "text": "Von Leas 20 Befragten wohnen 8 in der Stadt. Sie brauchen im Mittel 17,5 min. Die 12 anderen kommen vom Land und brauchen im Mittel 30 min. **Ist das Gesamtmittel (17,5 + 30) : 2 = 23,75 min?**\n\n[[Klick]]\n\nNein. Die Gruppe vom Land ist größer und zählt darum mehr. Man rechnet über die Summen:\n\n| Gruppe | n | Mittel | Summe = n · Mittel |\n| Stadt | 8 | 17,5 min | 140 min |\n| Land | 12 | 30 min | 360 min |\n| alle | 20 | 25 min | 500 min |\n\nDas Gesamtmittel ist 500 : 20 = 25 min, wie im Schritt „Das arithmetische Mittel“.\n\n> **Mittel aus Teilmitteln**\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ | n₁ + n₂]]\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der beiden Teilmittel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Ausreißer und gewogenes Mittel",
+    "aufgaben": [
+     "m5-zm-ausreisser",
+     "m5-zm-gewichtet",
+     "m5-zm-teil"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | x̄ = a₁ · h₁ + a₂ · h₂ + … |\n| Teilmittel | über die Summen n · x̄ rechnen |\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; Teilmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-zm-st-zuord",
+     "m5-zm-st-luecke",
+     "m5-zm-st-pizza"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,

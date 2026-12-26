@@ -2184,6 +2184,93 @@ const BANK=[
  {text:'Für ein Histogramm werden die Klassen [0; 10[, [10; 20[, [20; 30[ und [30; 60[ gebildet. Die Fläche jedes Rechtecks ist die absolute Häufigkeit. Berechne die Höhe des Rechtecks für die Klasse [30; 60[.',f:'5/30',u:'',tol:0.01,pkt:1,lsg:'In [30; 60[ liegen 31, 33, 38, 45, 52: 5 Werte\nBreite = 30, Höhe = [[5 | 30]] ≈ 0,167',err:[['5','5 ist die Fläche. Die Höhe ist 5 : Breite = 5 : 30.'],['0.5','Die Klasse ist 30 Minuten breit, nicht 10.']]},
  {typ:'mc',text:'Die Praxis zeigt die Zahl der Personen je Klasse in einem Säulendiagramm, dessen senkrechte Achse erst bei 4 beginnt. Was bewirkt das?',opts:['Kleine Unterschiede zwischen den Säulen wirken größer, als sie sind.','Die Säulen werden genauer abgelesen.','Große Unterschiede wirken kleiner, als sie sind.','Die Summe aller Säulen bleibt 20 und wird dadurch sichtbar.'],fb:['','Ablesen wird nicht genauer, nur der Eindruck ändert sich.','Es ist umgekehrt: Ab 4 gemessen wirken die Unterschiede größer.','Mit der Summe hat die Achse nichts zu tun.'],pkt:1,lsg:'Die Säulenhöhen sind nicht mehr proportional zu den Werten: Kleine Unterschiede wirken größer.'}],
  hint:'Ordne die Liste zuerst, zum Beispiel mit einem Stängel-Blatt-Diagramm.'},
+/* --- Lernpfad „Mittelwert, Median und Modus“ (v-m5-zentral): Leas Umfrage, Übungen mit eigenen Kontexten --- */
+{id:'m5-zm-mittel',typ:'tabelle',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.3',ti:'Arithmetisches Mittel',text:'Mia ist an fünf Tagen gelaufen: 6 km, 8 km, 5 km, 10 km und 6 km. Berechne das arithmetische Mittel der Laufstrecken.',
+ tab:[['','Wert'],['Summe aller Werte (km)','?35'],['Anzahl n','?5'],['x̄ = Summe : n (km)','?7']],gen:0,fol:{2:'c0/c1'},
+ fb:['6 + 8 + 5 + 10 + 6','Wie viele Tage?','35 : 5'],
+ fe:{2:[['6','6 ist der Median und der Modus. Das Mittel ist 35 : 5 = 7.']]},
+ hint:'Alle Werte addieren und durch ihre Anzahl dividieren.',
+ lsg:'Summe: 6 + 8 + 5 + 10 + 6 = 35\nx̄ = 35 : 5 = 7 km'},
+{id:'m5-zm-median',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.3',ti:'Median bei gerader Anzahl',text:'Die Wartezeiten in einer Arztpraxis betrugen an sechs Vormittagen 12, 5, 30, 8, 15 und 20 Minuten. Berechne den Median.',
+ f:'13.5',u:'',tol:0.002,
+ hint:'Zuerst der Größe nach ordnen. Bei 6 Werten ist der Median das Mittel der beiden mittleren Werte.',
+ lsg:'geordnet: 5, 8, 12, 15, 20, 30\nMedian = (12 + 15) : 2 = 13,5 Minuten',
+ err:[['19','Zuerst ordnen: 5, 8, 12, 15, 20, 30. Die beiden mittleren Werte sind 12 und 15.'],['15','15 ist das arithmetische Mittel (90 : 6). Der Median ist (12 + 15) : 2 = 13,5.']]},
+{id:'m5-zm-summe',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Eine Person kommt dazu',text:'Vier Personen sind im Mittel 170 cm groß. Eine fünfte Person mit 180 cm kommt dazu. Berechne das arithmetische Mittel der Körpergrößen aller fünf Personen in cm.',
+ f:'172',u:'',tol:0.002,
+ hint:'Summe = n · x̄. Berechne zuerst die Summe der vier Größen.',
+ lsg:'Summe der vier: 4 · 170 = 680\n(680 + 180) : 5 = 860 : 5 = 172 cm',
+ err:[['175','(170 + 180) : 2 ist falsch: Die vier Personen zählen viermal. (4 · 170 + 180) : 5 = 172.']]},
+{id:'m5-zm-ausreisser',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Gehälter in einer Firma',text:'In einer kleinen Firma verdienen neun Angestellte je 2 400 € im Monat, die Chefin verdient 12 000 €. Welche zwei Aussagen sind richtig?',
+ opts:['Der Median der zehn Gehälter beträgt 2 400 €.','Das arithmetische Mittel der zehn Gehälter beträgt 3 360 €.','Das arithmetische Mittel beschreibt ein typisches Gehalt besser als der Median.','Steigt das Gehalt der Chefin, steigt auch der Median.','Arithmetisches Mittel und Median sind gleich groß.'],
+ fb:['','','Neun von zehn verdienen viel weniger als 3 360 €. Wegen des Ausreißers passt der Median besser.','Der Median hängt nur von den mittleren Werten ab, und die bleiben 2 400 €.','Das Mittel ist 3 360 €, der Median 2 400 €.'],
+ hint:'Mittel: (9 · 2 400 + 12 000) : 10. Median: die beiden mittleren Werte der geordneten Liste.',
+ lsg:'Mittel: (21 600 + 12 000) : 10 = 3 360 €\nMedian: Der 5. und 6. Wert sind 2 400 €, also 2 400 €.'},
+{id:'m5-zm-gewichtet',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Personen pro Auto',text:'Bei einer Verkehrszählung wurde notiert, wie viele Personen in einem Auto sitzen: 12 Autos mit 1 Person, 5 Autos mit 2 Personen, 2 Autos mit 3 Personen und 1 Auto mit 4 Personen. Berechne die mittlere Anzahl der Personen pro Auto.',
+ f:'1.6',u:'',tol:0.002,
+ hint:'Jeder Wert zählt so oft, wie er vorkommt: Summe der Personen durch Anzahl der Autos.',
+ lsg:'Personen: 1 · 12 + 2 · 5 + 3 · 2 + 4 · 1 = 32\nAutos: 12 + 5 + 2 + 1 = 20\nx̄ = 32 : 20 = 1,6',
+ err:[['2.5','(1 + 2 + 3 + 4) : 4 zählt jeden Wert nur einmal. Richtig: 32 Personen : 20 Autos = 1,6.'],['8','Durch die Anzahl der Autos dividieren, also durch 20: 32 : 20 = 1,6.']]},
+{id:'m5-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittel aus Teilmitteln',text:'In Kurs A mit 10 Studierenden beträgt das mittlere Alter 24 Jahre, in Kurs B mit 15 Studierenden 34 Jahre. Berechne das mittlere Alter aller 25 Studierenden.',
+ f:'30',u:'',tol:0.002,
+ hint:'Rechne über die Summen: n · x̄ für jeden Kurs.',
+ lsg:'(10 · 24 + 15 · 34) : 25 = (240 + 510) : 25 = 750 : 25 = 30 Jahre',
+ err:[['29','(24 + 34) : 2 = 29 stimmt nur bei gleich großen Kursen. Richtig: (10 · 24 + 15 · 34) : 25 = 30.']]},
+{id:'m5-zm-st-zuord',typ:'zuord',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Passendes Zentralmaß',text:'Ordne den beiden Situationen jeweils die passende Aussage aus A bis D zu.',
+ paare:[['Die Lieblingsfarben von 30 Personen sollen mit einer Kennzahl beschrieben werden.','Nur der Modus ist sinnvoll, weil das Merkmal nominal ist.'],['Die Monatsmieten in einem Wohnhaus sollen beschrieben werden. Eine Penthouse-Wohnung kostet viel mehr als alle anderen.','Der Median ist besser geeignet, weil er gegen Ausreißer unempfindlich ist.']],
+ extra:['Nur das arithmetische Mittel ist sinnvoll, weil das Merkmal ordinal ist.','Das arithmetische Mittel ist besser geeignet, weil es gegen Ausreißer unempfindlich ist.'],
+ hint:'Farben kann man weder ordnen noch addieren. Eine sehr teure Wohnung ist ein Ausreißer.',
+ lsg:'Farben: nominal, nur der Modus\nMieten mit Ausreißer: Median, denn das Mittel reagiert stark auf Ausreißer'},
+{id:'m5-zm-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Median und Mittel',text:'Die Werte 2, 3, 3, 4, 8 haben den Median {{3|4|8}} und das arithmetische Mittel {{4|3|5}}.',
+ fb:['Die Liste ist geordnet, der 3. von 5 Werten ist 3.','Summe 20, also 20 : 5 = 4.'],
+ lsg:'Median: der 3. Wert, also 3\nMittel: (2 + 3 + 3 + 4 + 8) : 5 = 20 : 5 = 4'},
+{id:'m5-zm-st-pizza',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Lieferzeiten (Typ 2)',
+ text:'Ein Pizzaservice hat an 9 Abenden die Lieferzeit einer Bestellung notiert, geordnet in Minuten: 22, 25, 25, 28, 30, 31, 33, 35, 68.',teile:[
+ {text:'Berechne das arithmetische Mittel der Lieferzeiten.',f:'33',u:'',tol:0.002,pkt:1,lsg:'Summe: 297\nx̄ = 297 : 9 = 33 Minuten',err:[['30','30 ist der Median. Das Mittel ist 297 : 9 = 33.']]},
+ {text:'Gib den Median der Lieferzeiten an.',f:'30',u:'',tol:0.002,pkt:1,lsg:'9 Werte: Der Median ist der 5. Wert, 30 Minuten.',err:[['33','33 ist das arithmetische Mittel. Der Median ist der 5. von 9 geordneten Werten: 30.'],['25','25 ist der Modus. Der Median ist der mittlere Wert: 30.']]},
+ {typ:'mc',text:'Der Pizzaservice wirbt mit „durchschnittlich 33 Minuten Lieferzeit“. Welche Aussage ist richtig?',opts:['An 6 der 9 Abende war die Lieferung schneller als 33 Minuten. Der Wert 68 hebt das Mittel an.','An den meisten Abenden dauerte die Lieferung länger als 33 Minuten.','Der Median ist größer als das Mittel, weil 68 ein Ausreißer ist.','Ohne den Wert 68 wäre das Mittel größer.'],fb:['','Nur an 2 Abenden (35 und 68 Minuten) dauerte es länger.','Der Median 30 ist kleiner als das Mittel 33.','Ohne 68 ist das Mittel (297 − 68) : 8 ≈ 28,6, also kleiner.'],pkt:1,lsg:'22, 25, 25, 28, 30, 31 sind kleiner als 33: 6 Abende.\nDer Ausreißer 68 hebt das Mittel über den Median.'},
+ {text:'An einem 10. Abend wird wieder gemessen. Wie viele Minuten muss die Lieferung dauern, damit das Mittel aller 10 Abende 32 Minuten beträgt?',f:'23',u:'',tol:0.002,pkt:1,lsg:'Summe aller 10 Werte: 10 · 32 = 320\n320 − 297 = 23 Minuten',err:[['32','Dann bliebe das Mittel nicht 32. Summe aller 10 Werte: 10 · 32 = 320, bisher 297, also 23.'],['31','Rechne mit der Summe: 10 · 32 − 297 = 23.']]}],
+ hint:'Mittel = Summe : n, Summe = n · x̄. Der Median ist der mittlere Wert der geordneten Liste.'},
+/* --- Übung: Mittelwert, Median und Modus (Aufgabenpaket) --- */
+{id:'m5-pk-zm-mittel',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.3',ti:'Mittel mit negativen Werten',text:'Die Temperatur um 7 Uhr betrug an sechs Tagen 4 °C, −2 °C, 0 °C, 3 °C, 5 °C und 2 °C. Berechne das arithmetische Mittel in °C.',
+ f:'2',u:'',tol:0.002,
+ hint:'Alle sechs Werte addieren, auch die negativen und die 0, und durch 6 dividieren.',
+ lsg:'4 − 2 + 0 + 3 + 5 + 2 = 12\nx̄ = 12 : 6 = 2 °C',
+ err:[['2.6667','Die −2 zählt negativ: Summe 12, nicht 16. 12 : 6 = 2.'],['2.4','Auch 0 °C ist ein Wert: n = 6, also 12 : 6 = 2.']]},
+{id:'m5-pk-zm-median',m:5,th:'Beschreibende Statistik',stufe:'basis',gk:'WS 1.3',ti:'Median der Kaffeepreise',text:'Ein Kaffee kostet in acht Lokalen (in €): 3,20; 2,80; 3,50; 4,10; 2,90; 3,20; 3,80; 3,40. Berechne den Median in €.',
+ f:'3.3',u:'',tol:0.002,
+ hint:'Zuerst ordnen. Bei 8 Werten ist der Median das Mittel aus dem 4. und 5. Wert.',
+ lsg:'geordnet: 2,80; 2,90; 3,20; 3,20; 3,40; 3,50; 3,80; 4,10\nMedian = (3,20 + 3,40) : 2 = 3,30 €',
+ err:[['3.5','Zuerst ordnen. Die beiden mittleren Werte sind 3,20 und 3,40.'],['3.3625','Das ist das arithmetische Mittel. Der Median ist (3,20 + 3,40) : 2 = 3,30.']]},
+{id:'m5-pk-zm-2aus5',typ:'mc',n:2,m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Eigenschaften des Medians',text:'Welche zwei Aussagen über den Median sind richtig?',
+ opts:['Mindestens die Hälfte der Werte ist kleiner oder gleich dem Median.','Vergrößert man den größten Wert, ändert sich der Median nicht.','Der Median ist immer einer der Werte der Liste.','Der Median ist immer kleiner als das arithmetische Mittel.','Den Median kann man auch bei nominalen Merkmalen angeben.'],
+ fb:['','','Bei gerader Anzahl ist er oft das Mittel zweier Werte, zum Beispiel 13,5 bei 12 und 15.','Bei 1, 8, 9 ist der Median 8, das Mittel nur 6.','Nominale Ausprägungen kann man nicht ordnen, also gibt es keine Mitte.'],
+ hint:'Denk an die geordnete Liste und an Ausreißer.',
+ lsg:'Der Median teilt die geordnete Liste in zwei Hälften.\nDer größte Wert bleibt der größte, die Mitte ändert sich nicht.'},
+{id:'m5-pk-zm-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Summe und neues Mittel',text:'Acht Werte haben das arithmetische Mittel 5. Die Summe der acht Werte ist {{40|13|5}}. Kommt der Wert 14 dazu, ist das Mittel aller neun Werte {{6|9,5|5}}.',
+ fb:['Summe = n · x̄ = 8 · 5 = 40.','(40 + 14) : 9 = 54 : 9 = 6.'],
+ lsg:'Summe: 8 · 5 = 40\nneues Mittel: (40 + 14) : 9 = 6'},
+{id:'m5-pk-zm-gewichtet',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Autos pro Haushalt',text:'In einem Ort haben 20 % der Haushalte kein Auto, 45 % ein Auto, 30 % zwei Autos und 5 % drei Autos. Berechne die mittlere Anzahl der Autos pro Haushalt.',
+ f:'1.2',u:'',tol:0.002,
+ hint:'Gewogenes Mittel: jeden Wert mit seinem Anteil multiplizieren und addieren.',
+ lsg:'x̄ = 0 · 0,2 + 1 · 0,45 + 2 · 0,3 + 3 · 0,05\nx̄ = 0 + 0,45 + 0,6 + 0,15 = 1,2',
+ err:[['1.5','(0 + 1 + 2 + 3) : 4 berücksichtigt die Anteile nicht. Richtig: 0 · 0,2 + 1 · 0,45 + 2 · 0,3 + 3 · 0,05 = 1,2.'],['0.3','Mit relativen Häufigkeiten dividiert man nicht mehr. Das Mittel ist 1,2.']]},
+{id:'m5-pk-zm-zuord',typ:'zuord',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Kennzahlen einer Liste',text:'Gegeben ist die Liste 1, 1, 3, 7, 8. Ordne den beiden Kennzahlen jeweils den passenden Wert aus A bis D zu.',
+ paare:[['arithmetisches Mittel','4'],['Median','3']],extra:['1','7'],
+ hint:'Mittel: Summe durch Anzahl. Median: der mittlere Wert der geordneten Liste.',
+ lsg:'Mittel: 20 : 5 = 4\nMedian: der 3. Wert, also 3\n(1 ist der Modus.)'},
+{id:'m5-pk-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Gesamtdurchschnitt zweier Kurse',text:'Bei einem Test erreichten die 20 Studierenden von Kurs A im Mittel 72 Punkte, die 30 Studierenden von Kurs B im Mittel 62 Punkte. Berechne das Mittel aller 50 Studierenden.',
+ f:'66',u:'',tol:0.002,
+ hint:'Über die Summen rechnen: 20 · 72 und 30 · 62.',
+ lsg:'(20 · 72 + 30 · 62) : 50 = (1 440 + 1 860) : 50 = 3 300 : 50 = 66 Punkte',
+ err:[['67','(72 + 62) : 2 = 67 stimmt nur bei gleich großen Kursen. Richtig: 3 300 : 50 = 66.']]},
+{id:'m5-pk-zm-t2',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Fitnessstudio (Typ 2)',
+ text:'Ein Fitnessstudio zählt an sieben Tagen die Besucherinnen und Besucher: 40, 55, 48, 52, 60, 45 und 120. Am letzten Tag war ein Tag der offenen Tür.',teile:[
+ {text:'Berechne das arithmetische Mittel der sieben Tage.',f:'60',u:'',tol:0.002,pkt:1,lsg:'Summe: 420\nx̄ = 420 : 7 = 60',err:[['52','52 ist der Median. Das Mittel ist 420 : 7 = 60.']]},
+ {typ:'mc',text:'Welche Kennzahl beschreibt einen typischen Tag besser?',opts:['der Median 52, weil der Tag der offenen Tür ein Ausreißer ist','das Mittel 60, weil alle Werte eingehen','der Modus, weil er immer eindeutig ist','das Mittel 60, weil es gegen Ausreißer unempfindlich ist'],fb:['','Gerade weil alle Werte eingehen, hebt der Ausreißer 120 das Mittel an.','Hier kommt jeder Wert nur einmal vor, es gibt keinen sinnvollen Modus.','Es ist umgekehrt: Das Mittel reagiert stark auf Ausreißer.'],pkt:1,lsg:'geordnet: 40, 45, 48, 52, 55, 60, 120, Median 52\nDer Ausreißer 120 hebt das Mittel auf 60. Der Median beschreibt einen typischen Tag besser.'},
+ {text:'Wie viele Personen hätten am Tag der offenen Tür kommen müssen, damit das Mittel der sieben Tage 55 beträgt?',f:'85',u:'',tol:0.002,pkt:1,lsg:'Summe der sieben Tage: 7 · 55 = 385\nohne den letzten Tag: 300\n385 − 300 = 85',err:[['55','Rechne mit der Summe: 7 · 55 = 385, die anderen sechs Tage ergeben 300, also 85.']]},
+ {typ:'mc',text:'An einem achten Tag kommen 52 Personen. Wie ändern sich Median und Mittel?',opts:['Der Median bleibt 52, das Mittel sinkt auf 59.','Median und Mittel bleiben gleich.','Der Median steigt, das Mittel sinkt.','Der Median bleibt 52, das Mittel steigt.'],fb:['','Das Mittel ändert sich: (420 + 52) : 8 = 59.','Der 4. und 5. Wert der neuen Liste sind beide 52.','52 ist kleiner als das bisherige Mittel 60, also sinkt es.'],pkt:1,lsg:'geordnet: 40, 45, 48, 52, 52, 55, 60, 120: Median (52 + 52) : 2 = 52\nMittel: 472 : 8 = 59'}],
+ hint:'Mittel = Summe : n und Summe = n · x̄. Der Median hängt nur von den mittleren Werten ab.'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -6501,6 +6588,83 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m5-st-st-2aus5",
      "m5-st-st-luecke",
      "m5-st-st-handy"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m5-zentral",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "titel": "Mittelwert, Median und Modus",
+  "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lea will der Schulleitung in einem Satz sagen, wie lange die Anfahrt zur Abendschule typischerweise dauert. Das sind ihre 20 Anfahrtszeiten aus dem [[Lernpfad: Daten darstellen]] in Minuten:\n\n25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18\n\n**Welche eine Zahl beschreibt diese Liste am besten?**\n\n[[Klick]]\n\n[[Bild zentral]]\n\nEs gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie die Mitte der Daten beschreiben:\n\n| Zentralmaß | bei Lea | Idee |\n| arithmetisches Mittel | 25 min | gerecht aufteilen |\n| Median | 24,5 min | Mitte der geordneten Liste |\n| Modus | 15 min und 25 min | häufigster Wert |\n\nIn diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt."
+   },
+   {
+    "typ": "text",
+    "titel": "Das arithmetische Mittel",
+    "text": "**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**\n\n[[Klick]]\n\nAlle Zeiten zusammen ergeben 500 Minuten. Gerecht auf 20 Personen aufgeteilt:\n\n~ 500 : 20 = 25\n\nDas ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (gesprochen „x quer“).\n\n> **Arithmetisches Mittel** von n Werten x₁, x₂, …, xₙ\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> Umgekehrt gilt: Summe aller Werte = n · x̄.\n\nAlle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Median",
+    "text": "**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\nBei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.\n\n> **Median:** die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Mittel und Median berechnen",
+    "aufgaben": [
+     "m5-zm-mittel",
+     "m5-zm-median",
+     "m5-zm-summe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ausreißer",
+    "text": "Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Modus und die Wahl des Zentralmaßes",
+    "text": "Lea hat auch nach dem Verkehrsmittel gefragt (Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1) und nach der Zufriedenheit mit dem Buffet. **Welches Zentralmaß passt zu welchem Merkmal?**\n\n[[Klick]]\n\nDer **Modus** ist die Ausprägung, die am häufigsten vorkommt. Bei den Verkehrsmitteln ist es der Bus. Mittel oder Median gibt es hier nicht, denn Verkehrsmittel kann man weder addieren noch ordnen. Der Modus muss nicht eindeutig sein: Bei den Anfahrtszeiten kommen 15 und 25 je zweimal vor.\n\n| Zufriedenheit mit dem Buffet | Anzahl |\n| sehr zufrieden | 7 |\n| zufrieden | 4 |\n| wenig zufrieden | 6 |\n| gar nicht zufrieden | 3 |\n\nGeordnet liegen die 10. und die 11. Antwort bei „zufrieden“: Das ist der Median. Der Modus ist „sehr zufrieden“. Ein Mittel kann man hier nicht berechnen.\n\n> **Welches Zentralmaß passt?**\n> | Merkmal | sinnvoll |\n> | nominal | Modus |\n> | ordinal | Median, Modus |\n> | metrisch | Mittel, Median, Modus; bei Ausreißern eher der Median |"
+   },
+   {
+    "typ": "text",
+    "titel": "Mittel aus einer Häufigkeitstabelle",
+    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| zusammen | 20 | 76 |\n\nAlso x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:\n\n~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2 = 3,8\n\nJeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewogenen arithmetischen Mittel**.\n\n> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den Häufigkeiten H₁, H₂, … bzw. h₁, h₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]] = a₁ · h₁ + a₂ · h₂ + …\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt."
+   },
+   {
+    "typ": "text",
+    "titel": "Mittel aus Teilmitteln",
+    "text": "Von Leas 20 Befragten wohnen 8 in der Stadt. Sie brauchen im Mittel 17,5 min. Die 12 anderen kommen vom Land und brauchen im Mittel 30 min. **Ist das Gesamtmittel (17,5 + 30) : 2 = 23,75 min?**\n\n[[Klick]]\n\nNein. Die Gruppe vom Land ist größer und zählt darum mehr. Man rechnet über die Summen:\n\n| Gruppe | n | Mittel | Summe = n · Mittel |\n| Stadt | 8 | 17,5 min | 140 min |\n| Land | 12 | 30 min | 360 min |\n| alle | 20 | 25 min | 500 min |\n\nDas Gesamtmittel ist 500 : 20 = 25 min, wie im Schritt „Das arithmetische Mittel“.\n\n> **Mittel aus Teilmitteln**\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ | n₁ + n₂]]\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der beiden Teilmittel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Ausreißer und gewogenes Mittel",
+    "aufgaben": [
+     "m5-zm-ausreisser",
+     "m5-zm-gewichtet",
+     "m5-zm-teil"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | x̄ = a₁ · h₁ + a₂ · h₂ + … |\n| Teilmittel | über die Summen n · x̄ rechnen |\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; Teilmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-zm-st-zuord",
+     "m5-zm-st-luecke",
+     "m5-zm-st-pizza"
     ]
    }
   ]
@@ -14073,6 +14237,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m5-zentral",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Mittelwert, Median und Modus",
+  "beschr": "Passt zum Lernpfad „Mittelwert, Median und Modus“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-zm-mittel",
+   "m5-pk-zm-median",
+   "m5-pk-zm-2aus5",
+   "m5-pk-zm-luecke",
+   "m5-pk-zm-gewichtet",
+   "m5-pk-zm-zuord",
+   "m5-pk-zm-teil",
+   "m5-pk-zm-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
@@ -17322,6 +17504,44 @@ ANIM.lgsparam={unter:'Radweg r: 2x + y = 11 (grün) und Radweg p: a · x + 3y = 
     pf.textContent=st[0].toUpperCase()+st.slice(1)+': '+kurz;pd.textContent=txt}
   mal()}};
 
+/* ---------- patch132: M5 Beschreibende Statistik, Lernpfad „Mittelwert, Median und Modus“ (WS 1.3, WS 1.4) ----------
+   Leas Anfahrtszeiten ST_ZEIT (Summe 500, Mittel 25, Median 24,5, Modi 15 und 25).
+   stPunkte: Punktdiagramm mit gestapelten Punkten. ANIM.ausreisser: größter Wert 55 bis 155 min, Mittel wandert, Median bleibt. */
+function stPunkte(vals,X,y0,r,hl){const v=vals.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]),last=[];let s='';
+  v.forEach(([x,i])=>{const px=X(x);let l=0;while(last[l]!=null&&px-last[l]<2*r+1)l++;last[l]=px;const c=hl&&hl(x,i)||'#2e86c1';
+    s+=`<circle cx="${f1(px)}" cy="${f1(y0-r-1-l*(2*r+1))}" r="${r}" fill="${c}"/>`});return s}
+function stAchse(X,a,b,st,y,txt){let s=svgL(X(a)-4,y,X(b)+10,y,'#222',1.4)+`<path d="M${f1(X(b)+14)},${y} l-7,-3.5 v7 z" fill="#222"/>`;
+  for(let t=a;t<=b+1e-9;t+=st)s+=svgL(X(t),y,X(t),y+5,'#222',1.2)+svgT(X(t),y+18,abZ(t),{s:11,a:'middle',c:'#555'});
+  return s+(txt?svgT(X(b)+14,y+34,txt,{s:11,a:'end',c:'#555'}):'')}
+function stMarke(X,y,x,txt,c,unten){const px=X(x);return unten?`<path d="M${f1(px)},${y+3} l-7,12 h14 z" fill="${c}"/>`+abT(px,y+30,txt,{s:12,c}):
+  svgL(px,y,px,y-62,c,2,'5 4')+abT(px,y-68,txt,{s:12,c})}
+function stZentralBild(){const X=x=>40+x*8,y=120;let s=stAchse(X,0,60,10,y,'Anfahrtszeit in min');
+  s+=stPunkte(ST_ZEIT,X,y,3.6,x=>x===15||x===25?'#e67e22':null);
+  s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,25,'Mittel 25','#c0392b',true);
+  s+=abT(X(15),y-24,'Modus 15',{s:12,c:'#e67e22'})+abT(X(30.5),y-24,'Modus 25',{s:12,c:'#e67e22',a:'start'});return s}
+function stMedianListe(){const w=26,x0=20,y=46;let s='';
+  ST_ZEIT.forEach((v,i)=>{const x=x0+i*w,m=i===9||i===10;s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${m?'#1e8449':'#eaf2f8'}" stroke="${m?'#145a32':'#aed6f1'}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',b:m?1:0,c:m?'#fff':'#1b2631'})});
+  const kl=(a,b,yy,t)=>`<path d="M${a},${yy} q0,8 8,8 H${(a+b)/2-6} q6,0 6,8 q0,-8 6,-8 H${b-8} q8,0 8,-8" fill="none" stroke="#555" stroke-width="1.4"/>`+svgT((a+b)/2,yy+32,t,{s:12,a:'middle',c:'#555'});
+  s+=kl(x0,x0+10*w-5,y+32,'10 Werte')+kl(x0+10*w,x0+20*w-3,y+32,'10 Werte');
+  s+=svgT(x0,28,'geordnete Liste der 20 Anfahrtszeiten (min)',{s:12,c:'#555'});
+  s+=svgT(280,140,'Median = (24 + 25) : 2 = 24,5',{s:14,a:'middle',b:1,c:'#1e8449'});return s}
+ANIM.ausreisser={unter:'Leas 20 Anfahrtszeiten als Punkte. Ziehe den größten Wert nach rechts: Das Mittel (rotes Dreieck) wandert mit, der Median (grüne Linie) bleibt stehen.',init(box){
+  box.classList.add('par');let v=55;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const S=animSlider(c1,'größter Wert in Minuten',55,155,5,v,x=>'größter Wert: '+abZ(+x)+' min',x=>{v=+x;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['55 min (Leas Daten)',55],['105 min',105],['155 min',155]].forEach(([n,x])=>animBtn(c2,n,()=>S.set(x)));
+  function mal(){const X=x=>36+x*3,y=110,D=ST_ZEIT.slice(0,19).concat([v]),m=(445+v)/20;let s=stAchse(X,0,160,20,y,'Anfahrtszeit in min');
+    s+=stPunkte(D,X,y,3.6,(x,i)=>i===19?'#e67e22':null);
+    s+=stMarke(X,y,24.5,'Median 24,5','#1e8449')+stMarke(X,y,m,'Mittel '+abZ(m),'#c0392b',true);
+    s+=abT(X(v),y-18,abZ(v)+' min',{s:12,c:'#e67e22'});
+    gd.innerHTML=`<svg viewBox="0 0 560 160" width="560" height="160" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Punktdiagramm der Anfahrtszeiten, größter Wert ${abZ(v)} Minuten. Mittel ${abZ(m)} Minuten, Median 24,5 Minuten.">${s}</svg>`;
+    pf.textContent='Mittel '+abZ(m)+' min, Median 24,5 min';
+    pd.textContent=v===55?'Leas Daten: Die Summe ist 500 min, also Mittel 500 : 20 = 25 min.':'Die Summe wächst um '+abZ(v-55)+' min, das Mittel um '+abZ(v-55)+' : 20 = '+abZ((v-55)/20)+' min. Der Median bleibt 24,5 min, weil sich die beiden mittleren Werte 24 und 25 nicht ändern.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -17412,6 +17632,9 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M5 Mittelwert, Median und Modus (patch132) */
+ 'zentral':{h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind orange: die beiden Modi.',svg:()=>stZentralBild()},
+ 'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
  /* M4 Lagebeziehungen und Gleichungssysteme (patch131) */
  stadtplan:{h:280,alt:'Stadtplan im Koordinatensystem, 1 Kästchen 100 m. Die Bahnlinie b: x minus y gleich 1 steigt nach rechts an, der grüne Radweg r: 2 x plus y gleich 11 fällt. Sie kreuzen einander im Bahnübergang S gleich 4, 3.',svg:()=>vkStadt('stadtplan')},
  radwege:{h:280,alt:'Stadtplan mit der Bahnlinie b, dem Radweg r: 2 x plus y gleich 11 und dem gestrichelten Radweg q: 2 x plus y gleich 5. q und r sind parallel und haben keinen gemeinsamen Punkt. Beide kreuzen die Bahnlinie.',svg:()=>vkStadt('radwege')},
@@ -18159,7 +18382,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -19098,6 +19321,7 @@ const SK_FOTO = {
   nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
+  ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

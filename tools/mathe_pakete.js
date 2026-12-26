@@ -445,6 +445,24 @@
   ]
  },
  {
+  "id": "pk-m5-zentral",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Mittelwert, Median und Modus",
+  "beschr": "Passt zum Lernpfad „Mittelwert, Median und Modus“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-zm-mittel",
+   "m5-pk-zm-median",
+   "m5-pk-zm-2aus5",
+   "m5-pk-zm-luecke",
+   "m5-pk-zm-gewichtet",
+   "m5-pk-zm-zuord",
+   "m5-pk-zm-teil",
+   "m5-pk-zm-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
