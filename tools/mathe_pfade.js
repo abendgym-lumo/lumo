@@ -970,6 +970,83 @@
   ]
  },
  {
+  "id": "v-m5-streuung",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "titel": "Streuung und Boxplot",
+  "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:\n\n| | Mo | Di | Mi | Do | Fr |\n| Max | 23 | 17 | 21 | 19 | 20 |\n| Sara | 32 | 8 | 24 | 16 | 20 |\n\nBeide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**\n\n[[Klick]]\n\n[[Bild zweistreuung]]\n\nMax' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:\n\n| Streuungsmaß | misst |\n| Spannweite | Abstand vom kleinsten zum größten Wert |\n| Quartilsabstand | Breite der mittleren Hälfte der Werte |\n| Standardabweichung | typische Abweichung vom Mittel |\n\nIn diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Spannweite",
+    "text": "**Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**\n\n[[Klick]]\n\n| | kleinster Wert | größter Wert | Spannweite |\n| Max | 17 min | 23 min | 6 min |\n| Sara | 8 min | 32 min | 24 min |\n\n> **Spannweite**\n> ~ Spannweite = größter Wert − kleinster Wert\n\nBei Leas 20 Anfahrtszeiten ist die Spannweite 55 − 5 = 50 min.\n\nDie Spannweite ist schnell berechnet, hängt aber nur von zwei Werten ab. Mit Leas Tippfehler 155 statt 55 aus dem [[Lernpfad: Mittelwert, Median und Modus]] wäre sie 150 min, obwohl sich sonst nichts geändert hat."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Quartile",
+    "text": "**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**\n\n[[Klick]]\n\n[[Bild quartile]]\n\nDer Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:\n\n| Kennzahl | Berechnung | bei Lea |\n| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |\n| Median | Mitte der ganzen Liste | 24,5 min |\n| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |\n\nMindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule.\n\n> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.\n> ~ Quartilsabstand = q₃ − q₁\n> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte. Bei Lea ist der Quartilsabstand 31 − 15 = 16 min.\n\nBeispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Boxplot",
+    "text": "**Wie kann Lea ihre 20 Anfahrtszeiten mit nur fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Quartile und Boxplot",
+    "aufgaben": [
+     "m5-sb-quartile",
+     "m5-sb-ungerade",
+     "m5-sb-boxlesen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Boxplots vergleichen",
+    "text": "Im Jänner fragt Lea dieselben 20 Studierenden noch einmal. Es liegt Schnee. **Was hat sich bei der Anfahrt verändert?**\n\n[[Klick]]\n\n[[Bild boxvergleich]]\n\n| Kennzahl | Herbst | Winter |\n| Median | 24,5 min | 30 min |\n| Quartilsabstand | 16 min | 20 min |\n| Spannweite | 50 min | 60 min |\n\nIm Winter dauert die Anfahrt typischerweise länger, und die Zeiten streuen stärker. Im Herbst war etwa ein Viertel nach höchstens 15 min da, im Winter erst nach 20 min.\n\n> **Was man am Boxplot ablesen kann**\n> | ablesbar | nicht ablesbar |\n> | Median, Quartile, kleinster und größter Wert | die einzelnen Werte |\n> | Quartilsabstand und Spannweite | die Anzahl der Werte |\n> | Bereiche mit je etwa einem Viertel der Werte | das arithmetische Mittel |\n\n**Vorsicht:** Ein längerer Teil des Boxplots enthält nicht mehr Werte. Die Werte liegen dort nur weiter auseinander."
+   },
+   {
+    "typ": "text",
+    "titel": "Varianz und Standardabweichung",
+    "text": "**Wie weit liegen Max' Zeiten im Mittel von seinen 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | Abweichung xᵢ − x̄ | Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und Standardabweichung** von n Werten mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\n**Technologie:** Rechner zeigen oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx) und eine mit n − 1 (sx). In diesem Lernpfad ist immer die mit n gemeint."
+   },
+   {
+    "typ": "text",
+    "titel": "Werte verschieben und strecken",
+    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Streuung berechnen und vergleichen",
+    "aufgaben": [
+     "m5-sb-varianz",
+     "m5-sb-transform",
+     "m5-sb-vergleich"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| Varianz s² | Mittel der quadrierten Abweichungen vom Mittel |\n| Standardabweichung s | √s², in der Einheit der Daten |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-sb-st-zuord",
+     "m5-sb-st-luecke",
+     "m5-sb-st-kassen"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,

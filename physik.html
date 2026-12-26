@@ -6625,6 +6625,49 @@ ANIM.ausreisser={unter:'Leas 20 Anfahrtszeiten als Punkte. Ziehe den größten W
     pd.textContent=v===55?'Leas Daten: Die Summe ist 500 min, also Mittel 500 : 20 = 25 min.':'Die Summe wächst um '+abZ(v-55)+' min, das Mittel um '+abZ(v-55)+' : 20 = '+abZ((v-55)/20)+' min. Der Median bleibt 24,5 min, weil sich die beiden mittleren Werte 24 und 25 nicht ändern.'}
   mal()}};
 
+/* ---------- patch133: M5 Beschreibende Statistik, Lernpfad „Streuung und Boxplot“ (WS 1.1, WS 1.3, WS 1.4) ----------
+   Max (Bus) 23, 17, 21, 19, 20 und Sara (Auto) 32, 8, 24, 16, 20: beide Mittel 20 min, s = 2 bzw. 8 min.
+   Leas Anfahrtszeiten ST_ZEIT: 5 | 15 | 24,5 | 31 | 55 (Quartile als Mediane der Hälften). ANIM.boxplot baut den Boxplot auf. */
+const ST_MAX=[23,17,21,19,20],ST_SARA=[32,8,24,16,20],ST_FUENF=[5,15,24.5,31,55];
+function stBox(X,y,h,q,col,fill,teile){const [a,b,m,c,d]=q.map(X),t=h/2,C=teile||[col,col,col,col];
+  return svgL(a,y,b,y,C[0],2.2)+svgL(a,y-t*0.6,a,y+t*0.6,C[0],2.2)+svgL(c,y,d,y,C[3],2.2)+svgL(d,y-t*0.6,d,y+t*0.6,C[3],2.2)+
+    `<rect x="${f1(b)}" y="${f1(y-t)}" width="${f1(m-b)}" height="${h}" fill="${teile?C[1]+'33':fill}" stroke="${C[1]}" stroke-width="2.2"/>`+
+    `<rect x="${f1(m)}" y="${f1(y-t)}" width="${f1(c-m)}" height="${h}" fill="${teile?C[2]+'33':fill}" stroke="${C[2]}" stroke-width="2.2"/>`+svgL(m,y-t,m,y+t,teile?'#1b2631':col,3)}
+function stZweiStreuung(){const X=x=>110+x*10.5,y=165;let s=stAchse(X,0,40,5,y,'Anfahrtszeit in min');
+  s+=svgL(X(0),60,X(40),60,'#d5d8dc',1)+svgL(X(0),120,X(40),120,'#d5d8dc',1);
+  s+=svgT(10,64,'Max (Bus)',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Sara (Auto)',{s:13,b:1,c:'#e67e22'});
+  ST_MAX.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="60" r="5" fill="#1f4e9e"/>`);ST_SARA.forEach(v=>s+=`<circle cx="${f1(X(v))}" cy="120" r="5" fill="#e67e22"/>`);
+  s+=svgL(X(20),34,X(20),142,'#c0392b',2,'5 4')+abT(X(20),26,'Mittel 20',{s:12,c:'#c0392b'});return s}
+function stQuartilListe(){const w=26,x0=20,y=22,G=['#d6eaf8','#d5f5e3','#fdebd0','#f5eef8'],GS=['#85c1e9','#82e0aa','#f0b27a','#c39bd3'];let s=svgT(x0,14,'geordnete Liste der 20 Anfahrtszeiten (min)',{s:12,c:'#555'});
+  ST_ZEIT.slice().sort((a,b)=>a-b).forEach((v,i)=>{const x=x0+i*w,g=Math.floor(i/5);s+=`<rect x="${x}" y="${y}" width="${w-3}" height="26" rx="3" fill="${G[g]}" stroke="${GS[g]}"/>`+svgT(x+(w-3)/2,y+18,String(v),{s:12,a:'middle',c:'#1b2631'})});
+  for(let g=0;g<4;g++)s+=svgT(x0+(g*5+2.5)*w-1.5,y+44,'5 Werte',{s:11,a:'middle',c:'#555'});
+  const mk=(i,c,l1,l2)=>{const x=x0+i*w-1.5;return svgL(x,y-4,x,y+60,c,2.4,'5 3')+svgT(x,y+76,l1,{s:13,a:'middle',b:1,c})+(l2?svgT(x,y+93,l2,{s:12,a:'middle',c}):'')};
+  return s+mk(5,'#1f4e9e','q₁ = 15','(15 + 15) : 2')+mk(10,'#1e8449','Median = 24,5','(24 + 25) : 2')+mk(15,'#1f4e9e','q₃ = 31','(30 + 32) : 2')}
+function stBoxVergleich(){const X=x=>100+x*6.2,y=165;let s=stAchse(X,0,70,10,y,'Anfahrtszeit in min');
+  s+=svgT(10,54,'Herbst',{s:13,b:1,c:'#1f4e9e'})+svgT(10,124,'Winter',{s:13,b:1,c:'#e67e22'});
+  s+=stBox(X,50,30,ST_FUENF,'#1f4e9e','#d6eaf8')+stBox(X,120,30,[10,20,30,40,70],'#e67e22','#fdebd0');return s}
+ANIM.boxplot={unter:'Leas 20 Anfahrtszeiten als Punkte. Darunter entsteht Schritt für Schritt der Boxplot: Klicke nacheinander auf die Knöpfe 1 bis 4.',init(box){
+  box.classList.add('par');let st=1;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const c=animCtl(box);[['1 Fünf Kennzahlen',1],['2 Box',2],['3 Antennen',3],['4 Viertel',4]].forEach(([n,k])=>animBtn(c,n,()=>{st=k;mal()}));
+  const ord=ST_ZEIT.map((x,i)=>[x,i]).sort((a,b)=>a[0]-b[0]),rk=[];ord.forEach(([x,i],r)=>rk[i]=r);
+  const GC=['#2e86c1','#1e8449','#d35400','#7d3c98'];
+  const TX={1:['1 Fünf Kennzahlen','Kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55 (alle in Minuten).'],
+    2:['2 Box','Die Box reicht vom unteren Quartil 15 bis zum oberen Quartil 31. Der Strich in der Box ist der Median 24,5. Die Länge der Box ist der Quartilsabstand 31 − 15 = 16 min.'],
+    3:['3 Antennen','Die Antennen reichen von der Box bis zum kleinsten Wert 5 und bis zum größten Wert 55. Von einem Ende zum anderen misst man die Spannweite 55 − 5 = 50 min.'],
+    4:['4 Viertel','Jeder der vier Teile enthält 5 der 20 Werte, also ein Viertel. Die rechte Antenne ist lang, weil die fünf langsamsten Zeiten weit auseinanderliegen, nicht weil dort mehr Werte liegen.']};
+  function mal(){const X=x=>40+x*8,y=100,yb=158;let s=stAchse(X,0,60,10,y,'');
+    s+=stPunkte(ST_ZEIT,X,y,3.6,(x,i)=>st===4?GC[Math.floor(rk[i]/5)]:null);
+    const N=['Min 5','q₁ 15','Median 24,5','q₃ 31','Max 55'];
+    ST_FUENF.forEach((v,j)=>{const c=j===2?'#1e8449':'#555';s+=svgL(X(v),j===2?24:38,X(v),yb+20,c,1.4,'4 3')+abT(X(v),j===2?18:32,N[j],{s:12,c})});
+    if(st>=2){const q=ST_FUENF.map(X);s+=`<rect x="${f1(q[1])}" y="${yb-15}" width="${f1(q[3]-q[1])}" height="30" fill="${st===4?'none':'#d6eaf8'}" stroke="#1f4e9e" stroke-width="2.2"/>`+svgL(q[2],yb-15,q[2],yb+15,'#1b2631',3)}
+    if(st===3)s+=svgL(X(5),yb,X(15),yb,'#1f4e9e',2.2)+svgL(X(31),yb,X(55),yb,'#1f4e9e',2.2)+svgL(X(5),yb-9,X(5),yb+9,'#1f4e9e',2.2)+svgL(X(55),yb-9,X(55),yb+9,'#1f4e9e',2.2);
+    if(st===4){s+=stBox(X,yb,30,ST_FUENF,'#1f4e9e','#d6eaf8',GC);[[5,15],[15,24.5],[24.5,31],[31,55]].forEach(([a,b],g)=>s+=abT(X((a+b)/2),yb+34,'5 Werte',{s:12,c:GC[g]}))}
+    gd.innerHTML=`<svg viewBox="0 0 560 200" width="560" height="200" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Punktdiagramm der 20 Anfahrtszeiten mit Boxplot darunter, Stufe ${st} von 4: ${TX[st][1]}">${s}</svg>`;
+    pf.textContent=TX[st][0];pd.textContent=TX[st][1]}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6715,6 +6758,10 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M5 Streuung und Boxplot (patch133) */
+ 'zweistreuung':{h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
+ 'quartile':{h:130,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe, in vier Farben zu je 5 Werten: 5, 8, 12, 14, 15 | 15, 18, 20, 22, 24 | 25, 25, 27, 28, 30 | 32, 35, 42, 48, 55. An den Grenzen stehen q₁ = (15 + 15) : 2 = 15, Median = (24 + 25) : 2 = 24,5 und q₃ = (30 + 32) : 2 = 31.',svg:()=>stQuartilListe()},
+ 'boxvergleich':{h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
  /* M5 Mittelwert, Median und Modus (patch132) */
  'zentral':{h:170,alt:'Punktdiagramm der 20 Anfahrtszeiten von 5 bis 55 Minuten. Eine grüne Linie markiert den Median 24,5 Minuten, ein rotes Dreieck unter der Achse das Mittel 25 Minuten. Die Werte 15 und 25 kommen je zweimal vor und sind orange: die beiden Modi.',svg:()=>stZentralBild()},
  'medianliste':{h:160,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55. Die beiden mittleren Werte 24 und 25 sind grün hervorgehoben, links und rechts davon stehen je 10 Werte. Median gleich 24 plus 25 durch 2 gleich 24,5.',svg:()=>stMedianListe()},
@@ -7465,7 +7512,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -8405,6 +8452,7 @@ const SK_FOTO = {
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
+  boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

@@ -463,6 +463,24 @@
   ]
  },
  {
+  "id": "pk-m5-streuung",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Streuung und Boxplot",
+  "beschr": "Passt zum Lernpfad „Streuung und Boxplot“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-sb-spannweite",
+   "m5-pk-sb-quartile",
+   "m5-pk-sb-2aus5",
+   "m5-pk-sb-luecke",
+   "m5-pk-sb-boxplot",
+   "m5-pk-sb-zuord",
+   "m5-pk-sb-varianz",
+   "m5-pk-sb-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

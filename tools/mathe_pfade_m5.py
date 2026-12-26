@@ -650,6 +650,169 @@ PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Leas Umfr
                         'gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 5  Streuung und Boxplot (Beschreibende Statistik, WS 1.1, WS 1.3, WS 1.4), Johannes 26.12.2026 (zurückgestellt bis M4 fertig)
+#    Aufbau nach seinem OneNote-Skriptum, Kapitel 3 Streuungsmaße und 4 Quartile/Boxplot (ohne Verschiebungssatz, Abendgym-Extra).
+#    Max (Bus) 23, 17, 21, 19, 20 und Sara (Auto) 32, 8, 24, 16, 20: Mittel je 20 min, s = 2 bzw. 8 min.
+#    Leas Anfahrtszeiten ST_ZEIT: 5 | 15 | 24,5 | 31 | 55, Winter 10 | 20 | 30 | 40 | 70.
+#    Quartile als Mediane der Hälften (bei ungeradem n ohne Median); Aufgaben ohne n = 5, 9, 13, 17, 21.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lea befragt zwei Studierende genauer: Max kommt mit dem Bus, Sara mit dem Auto. Beide haben an fünf Abenden ihre Anfahrtszeit in Minuten notiert:
+
+| | Mo | Di | Mi | Do | Fr |
+| Max | 23 | 17 | 21 | 19 | 20 |
+| Sara | 32 | 8 | 24 | 16 | 20 |
+
+Beide sagen: „Ich brauche im Mittel 20 Minuten.“ Das stimmt, denn 100 : 5 = 20. **Wer kann sich besser darauf verlassen, nach 20 Minuten da zu sein?**
+
+[[Klick]]
+
+[[Bild zweistreuung]]
+
+Max' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel allein zeigt diesen Unterschied nicht. Dafür gibt es **Streuungsmaße**:
+
+| Streuungsmaß | misst |
+| Spannweite | Abstand vom kleinsten zum größten Wert |
+| Quartilsabstand | Breite der mittleren Hälfte der Werte |
+| Standardabweichung | typische Abweichung vom Mittel |
+
+In diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen.""")
+
+T('Die Spannweite', """**Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**
+
+[[Klick]]
+
+| | kleinster Wert | größter Wert | Spannweite |
+| Max | 17 min | 23 min | 6 min |
+| Sara | 8 min | 32 min | 24 min |
+
+> **Spannweite**
+> ~ Spannweite = größter Wert − kleinster Wert
+
+Bei Leas 20 Anfahrtszeiten ist die Spannweite 55 − 5 = 50 min.
+
+Die Spannweite ist schnell berechnet, hängt aber nur von zwei Werten ab. Mit Leas Tippfehler 155 statt 55 aus dem [[Lernpfad: Mittelwert, Median und Modus]] wäre sie 150 min, obwohl sich sonst nichts geändert hat.""")
+
+T('Die Quartile', """**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**
+
+[[Klick]]
+
+[[Bild quartile]]
+
+Der Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:
+
+| Kennzahl | Berechnung | bei Lea |
+| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |
+| Median | Mitte der ganzen Liste | 24,5 min |
+| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |
+
+Mindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule.
+
+> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.
+> ~ Quartilsabstand = q₃ − q₁
+> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte. Bei Lea ist der Quartilsabstand 31 − 15 = 16 min.
+
+Beispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11.""")
+
+T('Der Boxplot', """**Wie kann Lea ihre 20 Anfahrtszeiten mit nur fünf Zahlen zeichnen?**
+
+[[Klick]]
+
+Sie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.
+
+[[Animation boxplot]]
+
+> **Boxplot lesen**
+> | Teil | Bedeutung |
+> | Box | mittlere Hälfte der Werte |
+> | Strich in der Box | Median |
+> | Länge der Box | Quartilsabstand |
+> | ganze Länge | Spannweite |
+> | jeder der vier Teile | etwa ein Viertel der Werte |""")
+
+A('Übung 1: Quartile und Boxplot', ['m5-sb-quartile', 'm5-sb-ungerade', 'm5-sb-boxlesen'])
+
+T('Boxplots vergleichen', """Im Jänner fragt Lea dieselben 20 Studierenden noch einmal. Es liegt Schnee. **Was hat sich bei der Anfahrt verändert?**
+
+[[Klick]]
+
+[[Bild boxvergleich]]
+
+| Kennzahl | Herbst | Winter |
+| Median | 24,5 min | 30 min |
+| Quartilsabstand | 16 min | 20 min |
+| Spannweite | 50 min | 60 min |
+
+Im Winter dauert die Anfahrt typischerweise länger, und die Zeiten streuen stärker. Im Herbst war etwa ein Viertel nach höchstens 15 min da, im Winter erst nach 20 min.
+
+> **Was man am Boxplot ablesen kann**
+> | ablesbar | nicht ablesbar |
+> | Median, Quartile, kleinster und größter Wert | die einzelnen Werte |
+> | Quartilsabstand und Spannweite | die Anzahl der Werte |
+> | Bereiche mit je etwa einem Viertel der Werte | das arithmetische Mittel |
+
+**Vorsicht:** Ein längerer Teil des Boxplots enthält nicht mehr Werte. Die Werte liegen dort nur weiter auseinander.""")
+
+T('Varianz und Standardabweichung', """**Wie weit liegen Max' Zeiten im Mittel von seinen 20 Minuten entfernt?**
+
+[[Klick]]
+
+| Zeit xᵢ | Abweichung xᵢ − x̄ | Quadrat (xᵢ − x̄)² |
+| 23 | 3 | 9 |
+| 17 | −3 | 9 |
+| 21 | 1 | 1 |
+| 19 | −1 | 1 |
+| 20 | 0 | 0 |
+| Summe | 0 | 20 |
+
+Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:
+
+~ s² = 20 : 5 = 4
+
+Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.
+
+> **Empirische Varianz und Standardabweichung** von n Werten mit dem Mittel x̄
+> ~ s² = [[(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)² | n]]
+> ~ s = √s²
+
+**Technologie:** Rechner zeigen oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx) und eine mit n − 1 (sx). In diesem Lernpfad ist immer die mit n gemeint.""")
+
+T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**
+
+[[Klick]]
+
+Das Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.
+
+Bei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.
+
+> **Alle Werte verändern** (k > 0)
+> | Änderung | x̄ | s | s² |
+> | alle Werte + c | + c | gleich | gleich |
+> | alle Werte · k | · k | · k | · k² |""")
+
+A('Übung 2: Streuung berechnen und vergleichen', ['m5-sb-varianz', 'm5-sb-transform', 'm5-sb-vergleich'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |
+| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |
+| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |
+| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |
+| Varianz s² | Mittel der quadrierten Abweichungen vom Mittel |
+| Standardabweichung s | √s², in der Einheit der Daten |
+| alle Werte + c | s bleibt gleich |
+| alle Werte · k | s wird k-mal so groß |
+
+**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen.""")
+
+A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-luecke', 'm5-sb-st-kassen'])
+
+PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
+              'titel': 'Streuung und Boxplot',
+              'beschr': 'Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, '
+                        'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 1
 PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -665,6 +828,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
   ('zentral', 'Mittelwert, Median und Modus',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2'])]:
+   ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),
+  ('streuung', 'Streuung und Boxplot',
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]:
     PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': PKV_M5, 'neu': PKNEU_M5, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
