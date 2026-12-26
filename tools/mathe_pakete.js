@@ -411,8 +411,8 @@
  {
   "id": "pk-m5-mehrstufig",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Mehrstufige Zufallsexperimente",
   "beschr": "Passt zum Lernpfad „Mehrstufige Zufallsexperimente“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [

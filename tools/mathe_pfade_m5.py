@@ -322,7 +322,24 @@ Tom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusamme
 > **Ziehen ohne Zurücklegen**
 > Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.
 
-**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste.""")
+**Mehr als zwei Farben:** In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**
+
+[[Klick]]
+
+Mit allen drei Farben hat der Baum schon 9 Pfade:
+
+[[Bild baum-3farben]]
+
+Für „zwei rote“ zählt aber nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade:
+
+[[Bild baum-rot-nichtrot]]
+
+~ P(r, r) = 0,2 · 0,2 = 0,04
+
+Beide Bäume liefern dasselbe Ergebnis, der zweite ist viel einfacher.
+
+> **Tipp bei mehr als zwei Farben**
+> Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste.""")
 
 A('Übung 2: Additionsregel und ohne Zurücklegen', ['m5-mz-genau1', 'm5-mz-ohne', 'm5-mz-luecke'])
 
@@ -346,11 +363,19 @@ T('Das Gegenereignis', """**Wie wahrscheinlich gewinnt Nora an den drei Ständen
 
 [[Klick]]
 
-„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:
+„Mindestens einen“ heißt 1, 2 oder 3 Gewinne. Im vollständigen Baum sind das 7 der 8 Pfade:
+
+[[Bild baum-fest-voll]]
+
+Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad, als Menge {(N, N, N)}:
 
 ~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24
 
-Alle Pfade zusammen ergeben 1. Also gilt
+Alle 8 Pfade zusammen ergeben 1:
+
+~ 0,04 + 0,16 + 0,06 + 0,24 + 0,04 + 0,16 + 0,06 + 0,24 = 1
+
+Also gilt
 
 ~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76
 
@@ -379,7 +404,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-luecke', 'm5-mz-st-ampel'])
 
-PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 4, 'neu': 'Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
+PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 4, 'neu': 'Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
               'titel': 'Mehrstufige Zufallsexperimente',
               'beschr': 'Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, '
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',
@@ -853,11 +878,189 @@ PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Merkkast
                         'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 6  Vektoren im Raum (AG 3.1–3.3 im R³), Auftrag Johannes 26.12.2026, 16:02
+#    Roter Faden: Spinne Lotti in der Ecke O ihres Zimmers (6 m × 5 m × 3 m), Fliege F = (4 | 4 | 2), Lampe L = (3 | 2 | 3).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Die Spinne Lotti wohnt in der hinteren linken Ecke ihres Zimmers, ganz unten am Boden. Mitten im Zimmer schwirrt eine Fliege. **Wie kann Lotti mit Zahlen genau angeben, wo die Fliege ist?**
+
+[[Klick]]
+
+[[Bild zimmer]]
+
+In der Ebene genügen zwei Koordinaten. Im Raum braucht man eine dritte für die Höhe: Die Fliege ist 4 m vor Lottis Ecke, 4 m rechts davon und 2 m über dem Boden. Kurz geschrieben: F = (4 | 4 | 2).
+
+In diesem Lernpfad überträgst du, was du über Vektoren in der Ebene weißt, in den Raum: Punkte und Vektoren mit drei Koordinaten, ihre Länge, das Rechnen mit Vektoren, den Spat sowie parallele und normale Vektoren.""")
+
+T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort gehen drei Achsen aus, jede steht normal auf die beiden anderen. **Welche Koordinate gehört zu welcher Richtung?**
+
+[[Klick]]
+
+| Achse | Richtung | Koordinate von F |
+| x-Achse | nach vorne | 4 |
+| y-Achse | nach rechts | 4 |
+| z-Achse | nach oben | 2 |
+
+Zur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
+
+**Probier es aus:** Schick die Fliege mit den Schiebereglern zur Lampe L = (3 | 2 | 3) und in die Ecke (6 | 5 | 0). Dreh dann die Ansicht und schau, wo die drei Teilwege liegen.
+
+[[Animation raum3d]]
+
+> **Punkte im Raum**
+> Ein Punkt im Raum hat drei Koordinaten:
+> ~ P = (p₁ | p₂ | p₃)
+> p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0).""")
+
+T('Vom Punkt zum Pfeil', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**
+
+[[Klick]]
+
+[[Bild zimmer-flug]]
+
+Wie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:
+
+~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]
+
+| Koordinate | Wert | Bedeutung |
+| 1. | −1 | 1 m nach hinten |
+| 2. | −2 | 2 m nach links |
+| 3. | 1 | 1 m hinauf |
+
+Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
+
+~ F + [[→FL]] = (4 − 1 | 4 − 2 | 2 + 1) = (3 | 2 | 3) = L
+
+> **Vektor zwischen zwei Punkten**
+> ~ [[→AB]] = B − A (Spitze minus Schaft)
+> ~ B = A + [[→AB]] (Punkt plus Vektor)
+> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P.""")
+
+T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**
+
+[[Klick]]
+
+Zwei rechtwinkelige Dreiecke helfen: zuerst am Boden von O zum Punkt G = (4 | 4 | 0) unter der Fliege, dann von G senkrecht hinauf zu F. Klick in der Animation der Reihe nach auf die drei Knöpfe.
+
+[[Animation betrag3d]]
+
+~ |OG| = √(4² + 4²) = √32
+~ |OF| = √(32 + 2²) = √36 = 6
+
+Der Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² + 2²) = √36 = 6. Genauso erhält man die Länge des Flugs von F zur Lampe:
+
+~ |[[→FL]]| = √((−1)² + (−2)² + 1²) = √6 ≈ 2,45
+
+Die Fliege fliegt also etwa 2,45 m weit.
+
+> **Länge (Betrag) eines Vektors im Raum**
+> ~ |[[→a]]| = √(a₁² + a₂² + a₃²)
+> Der Abstand zweier Punkte A und B ist die Länge von [[→AB]].""")
+
+A('Übung 1: Punkte, Vektoren, Länge', ['m5-v3-ecken', 'm5-v3-pfeil', 'm5-v3-laenge'])
+
+T('Rechnen mit Vektoren', """In der Animation kam die Fliege in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**
+
+[[Klick]]
+
+~ [[vek 4; 0; 0]] + [[vek 0; 4; 0]] + [[vek 0; 0; 2]] = [[vek 4; 4; 2]] = [[→OF]]
+
+Man addiert Koordinate für Koordinate, wie in der Ebene. Der Umweg ist 4 + 4 + 2 = 10 m lang, der direkte Faden nur 6 m: **Vektoren darf man addieren, ihre Längen im Allgemeinen nicht.**
+
+Auch der ganze Weg der Fliege von O über F zur Lampe passt: [[→OF]] + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]] = [[vek 3; 2; 3]] = [[→OL]].
+
+**Wo ist die Fliege, wenn sie den halben Weg zur Lampe geschafft hat?**
+
+[[Klick]]
+
+Sie ist um die Hälfte von [[→FL]] weitergekommen:
+
+~ M = F + 0,5 · [[→FL]] = (4 − 0,5 | 4 − 1 | 2 + 0,5) = (3,5 | 3 | 2,5)
+
+Kürzer rechnet man mit dem Mittelwert der Koordinaten: M = (F + L) : 2 = (7 : 2 | 6 : 2 | 5 : 2) = (3,5 | 3 | 2,5).
+
+> **Rechnen mit Vektoren im Raum**
+> Man rechnet Koordinate für Koordinate:
+> ~ [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]]
+> ~ r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]]
+> Mittelpunkt der Strecke AB:
+> ~ M = (A + B) : 2""")
+
+T('Der Spat', """In Lottis Zimmer steht ein Regal, das beim Aufbauen schief geraten ist: Alle sechs Seitenflächen sind Parallelogramme statt Rechtecke. So ein schiefer Quader heißt **Spat** oder **Parallelepiped**. Er ist durch die drei Kanten [[→a]], [[→b]] und [[→c]] an einer Ecke A festgelegt. **Wie kommt man mit diesen Kanten von A zur gegenüberliegenden Ecke G?**
+
+[[Klick]]
+
+[[Animation spat]]
+
+Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen ihre Pfeilrichtung, zählt sie mit Minus.
+
+| Weg | Vektor |
+| A nach C | [[→AC]] = [[→a]] + [[→b]] |
+| A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |
+| H nach F | [[→HF]] = [[→a]] − [[→b]] |
+| E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |
+
+In der Animation ist A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
+
+~ G = A + [[→a]] + [[→b]] + [[→c]] = (3 + 0 − 3 − 1 | 0 + 5 + 1 + 1 | 0 + 0 + 0 + 3) = (−1 | 7 | 3)
+
+> **Spat (Parallelepiped)**
+> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus.""")
+
+T('Parallel oder normal?', """Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**
+
+[[Klick]]
+
+Die Kriterien aus der Ebene gelten auch im Raum, nur mit drei Koordinaten:
+
+~ [[→b]] = [[vek −4; 2; −4]] = −2 · [[vek 2; −1; 2]] = −2 · [[→a]]
+
+[[→b]] ist ein Vielfaches von [[→a]], also parallel: doppelt so lang, in die Gegenrichtung.
+
+~ [[→a]] · [[→c]] = 2 · 1 + (−1) · 4 + 2 · 1 = 2 − 4 + 2 = 0
+
+Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].
+
+Im Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.
+
+> **Parallel und normal im Raum**
+> [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:
+> ~ [[→b]] = r · [[→a]]
+> [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:
+> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0
+> Im Raum stehen auf einen Vektor unendlich viele Richtungen normal.""")
+
+A('Übung 2: Spat, Mittelpunkt, normal', ['m5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| Punkt | P = (p₁ | p₂ | p₃), z. B. F = (4 | 4 | 2) |
+| Vektor zwischen zwei Punkten | [[→AB]] = B − A, z. B. [[→FL]] = [[vek −1; −2; 1]] |
+| Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |
+| Rechnen | Koordinate für Koordinate |
+| Mittelpunkt | M = (A + B) : 2 |
+| Spat | Weg über Kanten, gegen die Pfeilrichtung mit Minus |
+| parallel | [[→b]] = r · [[→a]] |
+| normal | [[→a]] · [[→b]] = 0 |
+
+**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Pfeilrichtung vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
+
+A('Selbsttest', ['m5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
+
+_V3_FERTIG = False  # erst nach den Tests freischalten
+if _V3_FERTIG:
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+              'titel': 'Vektoren im Raum',
+              'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
+                        'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M5 = 1
 PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'grundbegriffe': (2, 'Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
+PKV_EIGEN = {'mehrstufig': (2, 'Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+             'grundbegriffe': (2, 'Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 for _kurz, _titel, _zus, _ids in [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
