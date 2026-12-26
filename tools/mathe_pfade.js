@@ -532,8 +532,8 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 6,
+  "neu": "Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -593,7 +593,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ln-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern: [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+    "text": "[[Bild ln-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern, z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] und [[vek 4; 3]] ⊥ [[vek 3; −4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
    },
    {
     "typ": "aufgaben",
@@ -826,20 +826,20 @@
  {
   "id": "v-m4-formen",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
+  "v": 3,
+  "neu": "Fassung 3: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor bei jeder Umwandlung, Steigungsdreieck zum Richtungsvektor, die Kipprichtung bleibt offen (jedes Vielfache zählt). Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
   "titel": "Darstellungsformen von Geraden",
   "beschr": "Seilbahn in der Seitenansicht: Parameterform, Gleichung a · x + b · y = c und y = k · x + d ineinander umwandeln, Steigung und Richtungsvektor, Parallele und Normale durch einen Punkt (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten:\n\n| Unterlage | Darstellung |\n| Technik | X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n| Plan | 3x − 4y = −24 |\n| Prospekt | y = 0,75x + 6 |\n\n**Beschreiben alle drei dasselbe Seil?**\n\n[[Klick]]\n\n[[Bild seilbahn]]\n\nJa. Die Bergstation B = (8 | 12) erfüllt alle drei: Mit t = 2 ergibt sich [[vek 0; 6]] + 2 · [[vek 4; 3]] = [[vek 8; 12]], im Plan ist 3 · 8 − 4 · 12 = −24 und im Prospekt 0,75 · 8 + 6 = 12. Auch T = (0 | 6) erfüllt alle drei. Zwei gemeinsame Punkte bedeuten: dieselbe Gerade.\n\nJede Darstellung verrät etwas anderes auf einen Blick:\n\n| Darstellung | sieht man direkt |\n| X = P + t · [[→r]] | einen Punkt und einen Richtungsvektor |\n| a · x + b · y = c | einen Normalvektor |\n| y = k · x + d | die Steigung k und den Punkt (0 | d) |\n\nIn diesem Lernpfad wechselst du zwischen den drei Darstellungen."
+    "text": "Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten:\n\n| Unterlage | Darstellung |\n| Technik | X = [[vek 0; 6]] + t · [[vek 4; 3]] |\n| Plan | 3x − 4y = −24 |\n| Prospekt | y = 0,75x + 6 |\n\n**Beschreiben alle drei dasselbe Seil?**\n\n[[Klick]]\n\n[[Bild seilbahn]]\n\nJa. Die Bergstation B = (8 | 12) erfüllt alle drei: Mit t = 2 ergibt sich [[vek 0; 6]] + 2 · [[vek 4; 3]] = [[vek 8; 12]], im Plan ist 3 · 8 − 4 · 12 = −24 und im Prospekt 0,75 · 8 + 6 = 12. Auch T = (0 | 6) erfüllt alle drei. Zwei gemeinsame Punkte bedeuten: dieselbe Gerade.\n\nJede Darstellung verrät etwas anderes auf einen Blick:\n\n| Darstellung | sieht man direkt |\n| X = P + t · [[→r]] | einen Punkt und einen Richtungsvektor |\n| a · x + b · y = c | einen Normalvektor |\n| y = k · x + d | die Steigung k und den Punkt (0 | d) |\n\nIn diesem Lernpfad wechselst du zwischen den drei Darstellungen. Dabei hilft eine kleine Skizze: eine Gerade, ein bekannter Punkt, ein Richtungsvektor und ein Normalvektor. Dann sieht man sofort, wann man kippen muss.\n\n[[Bild gerade-skizze]]"
    },
    {
     "typ": "text",
     "titel": "Von der Parameterform zur Gleichung",
-    "text": "Die Technik gibt das Seil als X = [[vek 0; 6]] + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**\n\n[[Klick]]\n\nFür die Gleichung braucht man einen Normalvektor. Man erhält ihn, indem man den Richtungsvektor kippt (Koordinaten vertauschen, ein Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]\n\nDann setzt man den Punkt T = (0 | 6) in die Normalvektorform ein, wie im [[Lernpfad: Normalvektorform und Geradengleichung]]:\n\n~ [[vek 3; −4]] · [[vek x; y]] = [[vek 3; −4]] · [[vek 0; 6]]\n~ 3x − 4y = −24\n\n> **Von der Parameterform zur Gleichung:** den Richtungsvektor kippen, das ergibt einen Normalvektor [[→n]]. Dann ausrechnen:\n> ~ [[→n]] · X = [[→n]] · P"
+    "text": "Die Technik gibt das Seil als X = [[vek 0; 6]] + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**\n\n[[Klick]]\n\nFür die Gleichung braucht man einen Normalvektor. Die Skizze zeigt: Er steht normal auf den Richtungsvektor. Man erhält ihn also, indem man den Richtungsvektor kippt (Koordinaten vertauschen, bei einer das Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n[[Bild df-p2g]]\n\n~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]\n\nDann setzt man den Punkt T = (0 | 6) in die Normalvektorform ein, wie im [[Lernpfad: Normalvektorform und Geradengleichung]]:\n\n~ [[vek 3; −4]] · [[vek x; y]] = [[vek 3; −4]] · [[vek 0; 6]]\n~ 3x − 4y = −24\n\nIn welche Richtung man kippt, ist egal: Mit [[vek −3; 4]] erhält man −3x + 4y = 24. Das ist dieselbe Gleichung, nur mit −1 multipliziert.\n\n> **Von der Parameterform zur Gleichung:** den Richtungsvektor kippen, das ergibt einen Normalvektor [[→n]]. Dann ausrechnen:\n> ~ [[→n]] · X = [[→n]] · P"
    },
    {
     "typ": "text",
@@ -858,17 +858,17 @@
    {
     "typ": "text",
     "titel": "Von y = k · x + d zum Richtungsvektor",
-    "text": "Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**\n\n[[Klick]]\n\nGeht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]]. Bei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:\n\n~ X = [[vek 0; 6]] + t · [[vek 1; 0,75]]\n\nKippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.\n\n> **Aus y = k · x + d abgelesen**\n> | Punkt | Richtungs­vektor | Normal­vektor |\n> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |\n\n[[Animation seilkd]]"
+    "text": "Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**\n\n[[Klick]]\n\nGeht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]].\n\n[[Bild kd-richtung]]\n\nBei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:\n\n~ X = [[vek 0; 6]] + t · [[vek 1; 0,75]]\n\nKippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.\n\n> **Aus y = k · x + d abgelesen**\n> | Punkt | Richtungs­vektor | Normal­vektor |\n> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |\n\n[[Animation seilkd]]"
    },
    {
     "typ": "text",
     "titel": "Von der Gleichung zur Parameterform",
-    "text": "Im Plan steht nur 3x − 4y = −24. **Wie findet man daraus eine Parameterform?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Normalvektor ablesen | [[vek 3; −4]] |\n| kippen: Richtungsvektor | [[vek 4; 3]] |\n| Punkt mit x = 0 | −4y = −24, also y = 6 |\n\n~ X = [[vek 0; 6]] + t · [[vek 4; 3]]\n\nErgibt x = 0 einen Bruch, setzt man y = 0 oder eine andere Zahl für x ein. Jeder Punkt der Geraden ist richtig.\n\n> **Von der Gleichung zur Parameterform:** den Normalvektor kippen, das ergibt einen Richtungsvektor. Einen Punkt findet man, indem man x = 0 oder y = 0 einsetzt."
+    "text": "Im Plan steht nur 3x − 4y = −24. **Wie findet man daraus eine Parameterform?**\n\n[[Klick]]\n\n[[Bild df-g2p]]\n\n| Schritt | Rechnung |\n| Normalvektor ablesen | [[vek 3; −4]] |\n| kippen: Richtungsvektor | [[vek 4; 3]] |\n| Punkt mit x = 0 | −4y = −24, also y = 6 |\n\n~ X = [[vek 0; 6]] + t · [[vek 4; 3]]\n\nErgibt x = 0 einen Bruch, setzt man y = 0 oder eine andere Zahl für x ein. Jeder Punkt der Geraden ist richtig.\n\n> **Von der Gleichung zur Parameterform:** den Normalvektor kippen, das ergibt einen Richtungsvektor. Einen Punkt findet man, indem man x = 0 oder y = 0 einsetzt."
    },
    {
     "typ": "text",
     "titel": "Parallele und Normale",
-    "text": "Für den Transport von Baumaterial wird eine Materialseilbahn m parallel zum Seil g gebaut. Sie beginnt beim Lager L = (2 | 7). **Wie lautet m in allen drei Darstellungen?**\n\n[[Klick]]\n\nParallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und dieselbe Steigung. Nur der Punkt ändert sich:\n\n| Darstellung | Seil g | Material­seilbahn m |\n| Parameter­form | [[vek 0; 6]] + t · [[vek 4; 3]] | [[vek 2; 7]] + t · [[vek 4; 3]] |\n| Gleichung | 3x − 4y = −24 | 3x − 4y = −22 |\n| k und d | y = 0,75x + 6 | y = 0,75x + 5,5 |\n\nFür m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.\n\nBei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.\n\n> **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.\n> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h."
+    "text": "Für den Transport von Baumaterial wird eine Materialseilbahn m parallel zum Seil g gebaut. Sie beginnt beim Lager L = (2 | 7). **Wie lautet m in allen drei Darstellungen?**\n\n[[Klick]]\n\nParallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und dieselbe Steigung. Nur der Punkt ändert sich:\n\n| Darstellung | Seil g | Material­seilbahn m |\n| Parameter­form | [[vek 0; 6]] + t · [[vek 4; 3]] | [[vek 2; 7]] + t · [[vek 4; 3]] |\n| Gleichung | 3x − 4y = −24 | 3x − 4y = −22 |\n| k und d | y = 0,75x + 6 | y = 0,75x + 5,5 |\n\nFür m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.\n\nBei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.\n\n[[Bild df-parnorm]]\n\n> **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.\n> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h."
    },
    {
     "typ": "aufgaben",
@@ -882,7 +882,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| von … zu … | so geht es |\n| Parameter­form → Gleichung | [[→r]] kippen ergibt [[→n]], dann [[→n]] · X = [[→n]] · P |\n| Gleichung → y = k · x + d | nach y umformen |\n| y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |\n| Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |\n| parallel | gleiche Vektoren und Steigung |\n| normal | [[→r]] von g ist [[→n]] von h |\n\n**Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen."
+    "text": "[[Bild gerade-skizze]]\n\n| von … zu … | so geht es |\n| Parameter­form → Gleichung | [[→r]] kippen ergibt [[→n]], dann [[→n]] · X = [[→n]] · P |\n| Gleichung → y = k · x + d | nach y umformen |\n| y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |\n| Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |\n| parallel | gleiche Vektoren und Steigung |\n| normal | [[→r]] von g ist [[→n]] von h |\n\n**Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen."
    },
    {
     "typ": "aufgaben",

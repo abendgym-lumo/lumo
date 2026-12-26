@@ -2200,7 +2200,8 @@ function mcCheck(t,key,I,tol){
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
     const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=TT[i]?TF[i]:x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
-    const wrong=cs.map((c,n)=>{if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
+    const VF={};(t.vf||[]).forEach((g,gi)=>{const o=Array.isArray(g)?{z:g}:g,W=o.z.map(n=>tbNum(tbShow(t.tab[cs[n][0]][cs[n][1]],I))),E=o.z.map(n=>nums[n]),r=W.findIndex(w=>Math.abs(w)>1e-12),lam=r<0?NaN:E[r]/W[r];let ok=isFinite(lam)&&Math.abs(lam)>1e-12&&W.every((w,i)=>near(E[i],lam*w,1e-9*Math.max(1,Math.abs(lam*w))));if(ok&&o.k)ok=o.k.some(k=>Math.abs(k-lam)<1e-9);const Q=o.nicht!=null?VF['v'+o.nicht]:null;if(ok&&Q&&Q.every((q,i)=>near(E[i],q,1e-9)))ok=false;o.z.forEach(n=>{VF[n]=ok});if(ok)VF['v'+gi]=E});
+    const wrong=cs.map((c,n)=>{if(n in VF)return VF[n]?-1:n;if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
     const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':fe?fe[1]:t.fb?.[w0];
@@ -6653,6 +6654,63 @@ function vkSeilbahn(art){const F=vkSeilG(true),X=F.X,Y=F.Y;let s=F.s;
   s+=abT(X(2),Y(6)+15,'400 m',{s:12,c:'#1f4e9e'})+abT(X(4)+6,Y(7.5)+4,'300 m',{s:12,c:'#1f4e9e',a:'start'});
   s+=svgT(262,104,'Steigungsdreieck:',{s:13,c:'#1f4e9e',b:1})+svgT(262,124,'400 m waagrecht, 300 m hinauf',{s:13,c:'#1f4e9e'});
   s+=svgT(262,158,'k = 300 : 400 = 0,75',{s:13,b:1})+svgT(262,178,'Steigung 75 %',{s:13,b:1})+svgT(262,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+/* M4 Darstellungsformen von Geraden (patch142 Teil 14, Johannes 26.12., 23:58): Skizzen mit Gerade, bekanntem Punkt,
+   Richtungsvektor (blau) und Normalvektor (grün) wie in seinem Heft. Seilbahn-Koordinaten: T = (0 | 6), r = (4; 3), n = (3; −4). */
+const DF_R='#1f4e9e',DF_N='#1e8449',DF_K='#c0392b';
+function vkDfG(){const F=vkGitter({x0:-1,x1:9,y0:0,y1:12,u:25,ox:36,oy:316,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=2;x<=8;x+=2)s+=svgT(X(x),Y(0)+15,abZ(x),{s:11,a:'middle',c:'#666'});
+  for(let y=2;y<=12;y+=2)s+=svgT(X(0)-6,Y(y)+4,abZ(y),{s:11,a:'end',c:'#666'});
+  s+=svgT(X(0)-5,Y(0)+15,'0',{s:11,a:'end',c:'#666'});return{s,X,Y}}
+function vkDfVek(x,y,txt,v,c,s){s=s||13;const V=vkSpalte(0,0,v,c,s);return svgT(x,y,txt,{s,c,b:1})+vkSpalte(x+txt.length*s*0.56+V.w/2+4,y-4,v,c,s).s}
+/* Pfeilname mit Spaltenvektor im Gitter: n = (3; −4), a = Anker links (start) oder rechts (end) */
+function vkDfLab(x,y,nm,v,c,a){const V=vkSpalte(0,0,v,c,14),w=22+V.w;if(a==='end')x-=w;
+  return`<rect x="${f1(x-3)}" y="${f1(y-22)}" width="${f1(w+4)}" height="40" rx="5" fill="#fff" opacity="0.85"/>`+vkName(x,y+5,nm,{s:16,c,b:1,a:'start'})+svgT(x+11,y+5,'=',{s:14,c})+vkSpalte(x+22+V.w/2,y,v,c,14).s}
+function vkDf(art){const F=vkDfG(),X=F.X,Y=F.Y,T=[0,6];let s=F.s;
+  if(art==='parnorm'){
+    s+=svgL(X(-1),Y(4.75),X(26/3),Y(12),'#8d6e63',2.6,'9 6');
+    s+=svgL(X(-1),Y(22/3),X(4.5),Y(0),DF_K,2.6);
+    s+=svgL(X(-1),Y(5.25),X(8),Y(12),'#333',2.8);
+    s+=vkRW(X,Y,T,[4,3],[3,-4],'#555');
+    s+=vkPf(X,Y,T,[4,9],DF_R,3.2)+vkPf(X,Y,[2,7],[6,10],DF_R,3.2);
+    s+=vkDfLab(X(0.9),Y(10.2),'r',['4','3'],DF_R);
+    s+=svgT(X(0.3),Y(11.6),'g: 3x − 4y = −24',{s:13,b:1,c:'#333',bg:'#fff'})+svgT(X(4.4),Y(7.2),'m: 3x − 4y = −22',{s:13,b:1,c:'#8d6e63',bg:'#fff'})+svgT(X(4.0),Y(1.4),'h: 4x + 3y = 18',{s:13,b:1,c:DF_K,bg:'#fff'});
+    s+=vkPkt(X,Y,T,'','#222')+abT(X(0)-16,Y(6)-5,'T',{s:15,a:'end'})+vkPkt(X,Y,[2,7],'L','#8d6e63','ur');return s}
+  s+=svgL(X(-1),Y(5.25),X(8),Y(12),'#333',2.8)+abT(X(7.4)+10,Y(11.55)+18,'g',{s:15,c:'#333',a:'start'});
+  s+=vkPf(X,Y,T,[4,9],DF_R,3.2)+vkDfLab(X(0.9),Y(10.2),'r',['4','3'],DF_R);
+  if(art==='kd'){
+    s+=svgL(X(0),Y(6),X(4),Y(6),DF_R,1.8,'5 4')+svgL(X(4),Y(6),X(4),Y(9),DF_R,1.8,'5 4');
+    s+=abT(X(2),Y(6)+16,'4',{s:13,c:DF_R})+abT(X(4)+7,Y(7.5)+5,'3',{s:13,c:DF_R,a:'start'});
+    s+=svgL(X(5),Y(9.75),X(6),Y(9.75),DF_K,1.8)+svgL(X(6),Y(9.75),X(6),Y(10.5),DF_K,1.8);
+    s+=abT(X(5.5),Y(9.75)+16,'1',{s:12,c:DF_K})+abT(X(6)+6,Y(10.12)+5,'0,75',{s:12,c:DF_K,a:'start'});
+    s+=vkPf(X,Y,[5,9.75],[6,10.5],DF_K,2.6);
+    s+=vkPf(X,Y,[4,9],[7,5],DF_N,3.2)+vkRW(X,Y,[4,9],[4,3],[3,-4],'#555')+vkDfLab(X(6.5),Y(4.2),'n',['3','−4'],DF_N,'end');
+    s+=vkPkt(X,Y,T,'T','#222','ol');return s}
+  s+=vkRW(X,Y,T,[4,3],[3,-4],'#555')+vkPf(X,Y,T,[3,2],DF_N,3.2)+vkDfLab(X(3.4),Y(2.4),'n',['3','−4'],DF_N);
+  const tg=(x,y,t,c)=>svgT(x,y,t,{s:12,c,bg:'#fff'});
+  s+=art==='p2g'?tg(X(0.9),Y(10.2)+32,'gegeben',DF_R)+tg(X(3.4),Y(2.4)+32,'gekippt',DF_N):tg(X(3.4),Y(2.4)+32,'gegeben',DF_N)+tg(X(0.9),Y(10.2)+32,'gekippt',DF_R);
+  s+=vkPkt(X,Y,T,'T','#222','ol');return s}
+/* Allgemeine Skizze ohne Gitter: Gerade g, Punkt P, r auf g, n normal dazu, −n gestrichelt (Kipprichtung ist egal) */
+function vkDfSkizze(){const I=v=>v,P=[175,150],u=[0.894,-0.447],v=[-0.447,-0.894],at=(d,l)=>[P[0]+d[0]*l,P[1]+d[1]*l];let s='';
+  const g0=at(u,-165),g1=at(u,175),r1=at(u,110),n1=at(v,90),m1=at(v,-90);
+  s+=svgL(g0[0],g0[1],g1[0],g1[1],'#333',2.8)+abT(g1[0]+8,g1[1]+6,'g',{s:16,c:'#333',a:'start'});
+  s+=vkPf(I,I,P,m1,DF_N,2.4,'7 5',0.55);
+  s+=vkRW(I,I,P,u,v,'#555');
+  s+=vkPf(I,I,P,r1,DF_R,3.4)+vkPf(I,I,P,n1,DF_N,3.4);
+  const R=60,A0=-34*Math.PI/180,A1=-108*Math.PI/180,p0=[P[0]+R*Math.cos(A0),P[1]+R*Math.sin(A0)],p1=[P[0]+R*Math.cos(A1),P[1]+R*Math.sin(A1)],dd=[Math.sin(A1),-Math.cos(A1)],b=[p1[0]-dd[0]*9,p1[1]-dd[1]*9];
+  s+=`<path d="M${f1(p0[0])},${f1(p0[1])} A${R},${R} 0 0 0 ${f1(b[0])},${f1(b[1])}" fill="none" stroke="#777" stroke-width="1.6"/>`+
+     `<path d="M${f1(p1[0])},${f1(p1[1])} L${f1(b[0]-dd[1]*4.5)},${f1(b[1]+dd[0]*4.5)} L${f1(b[0]+dd[1]*4.5)},${f1(b[1]-dd[0]*4.5)} Z" fill="#777"/>`;
+  s+=abT(P[0]+0.316*80,P[1]-0.949*80,'kippen',{s:13,c:'#555'});
+  s+=vkName(r1[0]-30,r1[1]+32,'r',{s:17,c:DF_R,b:1,a:'start'})+svgT(r1[0]-14,r1[1]+32,'Richtungsvektor',{s:13,c:DF_R,bg:'#fff'});
+  s+=vkName(n1[0]-10,n1[1]+6,'n',{s:17,c:DF_N,b:1,a:'end'})+svgT(n1[0]-10,n1[1]+26,'Normalvektor',{s:13,c:DF_N,a:'end',bg:'#fff'});
+  s+=svgT(m1[0]+10,m1[1]+4,'−',{s:16,c:DF_N,b:1,bg:'#fff'})+vkName(m1[0]+21,m1[1]+4,'n',{s:16,c:DF_N,b:1,a:'start'})+svgT(m1[0]+36,m1[1]+4,'geht auch',{s:13,c:DF_N,bg:'#fff'});
+  s+=`<circle cx="${P[0]}" cy="${P[1]}" r="4.5" fill="#222"/>`+abT(P[0]+16,P[1]+16,'P',{s:15,a:'start'});return s}
+/* Lösungsskizzen der Umwandlungsaufgaben (lsgSkizze:{bild:…}): Gerade, Punkt, Richtungs- und Normalvektor; die Rechnung steht in der Lösung */
+function vkDfL(o){const G=o.g,u=G.u,ox=34,oy=16+(G.y1-G.y0)*u,F=vkGitter({x0:G.x0,x1:G.x1,y0:G.y0,y1:G.y1,u,ox,oy}),X=F.X,Y=F.Y;let s=F.s;
+  const P=o.P,R=[P[0]+o.r[0],P[1]+o.r[1]],N=[P[0]+o.n[0],P[1]+o.n[1]];
+  s+=svgL(X(o.l[0][0]),Y(o.l[0][1]),X(o.l[1][0]),Y(o.l[1][1]),'#333',2.6)+abT(X(o.l[1][0])+o.gl[0],Y(o.l[1][1])+o.gl[1],'g',{s:15,c:'#333'});
+  s+=vkRW(X,Y,P,o.r,o.n,'#555')+vkPf(X,Y,P,R,DF_R,3)+vkPf(X,Y,P,N,DF_N,3);
+  s+=vkDfLab(X(o.rl[0]),Y(o.rl[1]),'r',o.rv,DF_R,o.rl[2])+vkDfLab(X(o.nl[0]),Y(o.nl[1]),'n',o.nv,DF_N,o.nl[2]);
+  s+=vkPkt(X,Y,P,'P','#222',o.pp||'ul');return s}
 function vkGlT(a,b,c){const ggt=(p,q)=>q?ggt(q,p%q):p,g=ggt(ggt(Math.abs(a),Math.abs(b)),Math.abs(c))||1;a/=g;b/=g;c/=g;if(a<0||(a===0&&b<0)){a=-a;b=-b;c=-c}
   let s='';if(a)s+=(a===1?'':abZ(a))+'x';if(b){const bb=Math.abs(b);s+=(s?(b<0?' − ':' + '):(b<0?'−':''))+(bb===1?'':abZ(bb))+'y'}
   return{s:s+' = '+vkZ(c),a,b}}
@@ -7756,6 +7814,21 @@ const BILDER={
  /* M4 Darstellungsformen von Geraden (patch130) */
  seilbahn:{h:280,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
  seilsteigung:{h:280,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
+ /* M4 Darstellungsformen: Skizzen mit Gerade, Punkt, Richtungs- und Normalvektor (patch142 Teil 14) */
+ 'gerade-skizze':{w:420,h:265,alt:'Skizze ohne Maßstab: eine Gerade g mit einem bekannten Punkt P. Von P zeigt ein blauer Pfeil r entlang der Geraden, das ist der Richtungsvektor. Ein grüner Pfeil n steht im rechten Winkel auf g, das ist der Normalvektor. Ein Bogen mit der Beschriftung kippen führt von r zu n. Gestrichelt zeigt minus n in die Gegenrichtung, auch das ist ein Normalvektor.',svg:()=>vkDfSkizze()},
+ 'df-p2g':{w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Von T zeigt der blaue Richtungsvektor 4, 3 entlang von g, der grüne Normalvektor 3, minus 4 steht im rechten Winkel darauf. Rechts: Richtungsvektor 4, 3, gekippt Normalvektor 3, minus 4, Gleichung 3 x minus 4 y gleich 3 mal 0 minus 4 mal 6, also 3 x minus 4 y gleich minus 24.',svg:()=>vkDf('p2g')},
+ 'df-g2p':{w:310,h:340,alt:'Gitter mit dem Seil g durch T gleich 0, 6. Gegeben ist 3 x minus 4 y gleich minus 24. Grün der Normalvektor 3, minus 4, im rechten Winkel zu g. Gekippt ergibt er den blauen Richtungsvektor 4, 3 entlang von g. Mit x gleich 0 folgt y gleich 6, also T gleich 0, 6. Parameterform X gleich 0, 6 plus t mal 4, 3.',svg:()=>vkDf('g2p')},
+ 'kd-richtung':{w:310,h:340,alt:'Gitter mit der Geraden y gleich 0,75 x plus 6. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,75 hinauf, mit dem Pfeil 1, 0,75. Ein großes blaues Steigungsdreieck von T gleich 0, 6 aus: 4 nach rechts, 3 hinauf, mit dem Pfeil 4, 3. An dessen Spitze steht der grüne Normalvektor 3, minus 4 im rechten Winkel auf g.',svg:()=>vkDf('kd')},
+ 'df-parnorm':{w:310,h:340,alt:'Gitter mit dem Seil g: 3 x minus 4 y gleich minus 24 durch T gleich 0, 6. Braun gestrichelt die Materialseilbahn m durch L gleich 2, 7, parallel zu g, beide mit dem blauen Richtungsvektor 4, 3. Rot die Gerade h durch T im rechten Winkel zu g: 4 x plus 3 y gleich 18. Der Richtungsvektor von g ist ein Normalvektor von h.',svg:()=>vkDf('parnorm')},
+ 'df-lsg-pgl':{w:300,h:316,alt:'Lösungsskizze: Gitter mit der Geraden g durch P gleich 1, 2. Blau der Richtungsvektor 2, 5 entlang von g, grün der gekippte Normalvektor 5, minus 2 im rechten Winkel. Rechts die Rechnung 5 x minus 2 y gleich 5 mal 1 minus 2 mal 2 gleich 1, auch minus 5 x plus 2 y gleich minus 1 ist richtig.',
+  svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[1,2],r:[2,5],n:[5,-2],l:[[-0.2,-1],[3.4,8]],gl:[12,14],rl:[2.2,6.3,'end'],rv:['2','5'],nl:[3.6,2.4],nv:['5','−2'],pp:'ul',
+   z:[{t:'Richtungsvektor',v:['2','5'],c:DF_R},{t:'gekippt:',v:['5','−2'],c:DF_N},{t:'5x − 2y = 5 · 1 − 2 · 2'},{t:'5x − 2y = 1',b:1,d:34},{t:'In die andere Richtung gekippt:',c:'#555'},{t:'−5x + 2y = −1, dieselbe Gerade',c:'#555'}]})},
+ 'df-lsg-pk-pgl':{w:310,h:266,alt:'Lösungsskizze: Gitter mit der Geraden g durch P gleich 3, minus 1. Blau der Richtungsvektor 4, 1 entlang von g, grün der gekippte Normalvektor 1, minus 4 im rechten Winkel. Rechts die Rechnung x minus 4 y gleich 3 minus 4 mal minus 1 gleich 7, auch minus x plus 4 y gleich minus 7 ist richtig.',
+  svg:()=>vkDfL({g:{x0:-1,x1:8,y0:-6,y1:2,u:28},P:[3,-1],r:[4,1],n:[1,-4],l:[[-1,-2],[8,0.25]],gl:[-4,-12],rl:[3.2,1.4],rv:['4','1'],nl:[4.6,-4.2],nv:['1','−4'],pp:'ul',
+   z:[{t:'Richtungsvektor',v:['4','1'],c:DF_R},{t:'gekippt:',v:['1','−4'],c:DF_N},{t:'x − 4y = 1 · 3 − 4 · (−1)'},{t:'x − 4y = 7',b:1,d:34},{t:'In die andere Richtung gekippt:',c:'#555'},{t:'−x + 4y = −7, dieselbe Gerade',c:'#555'}]})},
+ 'df-lsg-glparam':{w:300,h:316,alt:'Lösungsskizze: Gitter mit der Geraden g: 2 x plus 3 y gleich 12 durch P gleich 0, 4. Grün der Normalvektor 2, 3 im rechten Winkel zu g, blau der gekippte Richtungsvektor 3, minus 2 entlang von g. Rechts: x gleich 0 ergibt y gleich 4, Parameterform X gleich 0, 4 plus t mal 3, minus 2.',
+  svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[0,4],r:[3,-2],n:[2,3],l:[[7,-2/3],[-1,14/3]],gl:[2,-10],rl:[3.4,2.6],rv:['3','−2'],nl:[2.4,7.0],nv:['2','3'],pp:'ul',
+   z:[{t:'Gegeben: 2x + 3y = 12',b:1,d:30},{t:'Normalvektor',v:['2','3'],c:DF_N},{t:'gekippt:',v:['3','−2'],c:DF_R},{t:'x = 0: 3y = 12, also y = 4'},{t:'X = (0 | 4) + t · (3; −2)',b:1,d:34},{t:'Auch (−3; 2) oder ein anderes',c:'#555'},{t:'Vielfaches ist richtig.',c:'#555'}]})},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
