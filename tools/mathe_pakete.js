@@ -228,6 +228,24 @@
   ]
  },
  {
+  "id": "pk-m5-grundbegriffe",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Grundbegriffe der Wahrscheinlichkeit",
+  "beschr": "Passt zum Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.",
+  "aufgaben": [
+   "m5-pk-gb-grundraum",
+   "m5-pk-gb-tombola",
+   "m5-pk-gb-2aus5",
+   "m5-pk-gb-zuord",
+   "m5-pk-gb-luecke",
+   "m5-pk-gb-becher",
+   "m5-pk-gb-param",
+   "m5-pk-gb-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

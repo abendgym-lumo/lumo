@@ -1056,6 +1056,105 @@ const BANK=[
 {id:'m-stat-luecke',stufe:'basis',typ:'luecke',m:5,th:'Beschreibende Statistik',ti:'Median oder Mittelwert?',text:'Der Median ist {{unempfindlich|empfindlich}} gegenüber Ausreißern, das arithmetische Mittel ist {{empfindlich|unempfindlich}}. Bei Einkommen gibt man deshalb oft den {{Median|Mittelwert}} an.',hint:'Was passiert mit beiden Kennzahlen, wenn ein einzelner Wert riesig ist?',lsg:'Ein Ausreißer verschiebt den Mittelwert stark, den Median kaum. Bei Einkommen (wenige sehr hohe Werte) ist der Median aussagekräftiger.'},
 {id:'m-wk-urne',stufe:'basis',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',ti:'Laplace-Wahrscheinlichkeit',text:'In einer Urne liegen 3 rote und 7 blaue Kugeln. Eine Kugel wird zufällig gezogen. Wie groß ist P(rot)?',opts:['0,3','0,7','3/7','0,03'],fb:['','Das ist P(blau).','Im Nenner stehen alle Kugeln, also 10, nicht nur die blauen.','Das wären 3 %. Richtig sind 3 von 10, also 30 %.'],hint:'P = günstige Fälle : mögliche Fälle',lsg:'P(rot) = 3 : 10 = 0,3 = 30 %.'},
 {id:'m-wk-wuerfel',stufe:'training',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',ti:'Zweimal Sechs',text:'Ein fairer Würfel wird zweimal geworfen. Wie groß ist die Wahrscheinlichkeit, zweimal eine Sechs zu werfen? Gib das Ergebnis als Dezimalzahl auf drei Nachkommastellen an.',f:'1/36',u:'',hint:'Bei unabhängigen Würfen werden die Wahrscheinlichkeiten multipliziert (Pfadregel).',lsg:'P = [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 0,028',err:[['2/6','Du hast addiert. Für „und“ entlang eines Pfades wird multipliziert.'],['1/6','Das ist die Wahrscheinlichkeit für eine Sechs bei einem Wurf.']]},
+/* ===== M5 Erweiterung (Dez 2026): Lernpfade Elementare Wahrscheinlichkeitsrechnung ===== */
+/* --- Grundbegriffe der Wahrscheinlichkeit (v-m5-grundbegriffe), Johannes 26.12.2026, 07:44 --- */
+{id:'m5-gb-gluecksrad',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.1, WS 2.3',ti:'Glücksrad mit 8 Feldern',text:'Ein Glücksrad hat 8 gleich große Felder mit den Zahlen 1 bis 8. Es wird einmal gedreht. E ist das Ereignis „Die Zahl ist größer als 5“. Ergänze die Tabelle.',
+ tab:[['','Wert'],['Anzahl der möglichen Ausgänge |Ω|','?8'],['Anzahl der günstigen Ausgänge |E|','?3'],['Wahrscheinlichkeit P(E)','?0,375']],gen:[0,0,0.002],
+ fol:{2:'c1/c0'},
+ fb:['Ω = {1, 2, …, 8}','E = {6, 7, 8}','P(E) = |E| : |Ω|'],
+ fe:{1:[['4','„Größer als 5“ heißt 6, 7 oder 8. Die 5 gehört nicht dazu.']],2:[['0.625','Das ist die Wahrscheinlichkeit für „höchstens 5“. Günstig sind nur 6, 7 und 8.'],['0.5','Günstig sind 3 von 8 Feldern, nicht die Hälfte.']]},
+ hint:'Schreib zuerst Ω und E als Mengen auf und zähle die Elemente.',
+ lsg:'Ω = {1, 2, 3, 4, 5, 6, 7, 8}, |Ω| = 8\nE = {6, 7, 8}, |E| = 3\nP(E) = [[3 | 8]] = 0,375 = 37,5 %'},
+{id:'m5-gb-ereignis',typ:'zuord',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.1',ti:'Ereignisse beim Würfeln',text:'Ein fairer Würfel wird einmal geworfen. Ordne den beiden Ereignissen jeweils die passende Menge aus A bis D zu.',
+ paare:[['Die Augenzahl ist kleiner als 3.','{1, 2}'],['Die Augenzahl ist ungerade und größer als 1.','{3, 5}']],extra:['{1, 2, 3}','{1, 3, 5}'],
+ hint:'„Kleiner als 3“ schließt die 3 aus. Ungerade sind 1, 3 und 5.',
+ lsg:'Kleiner als 3: {1, 2}. Die 3 gehört nicht dazu.\nUngerade und größer als 1: {3, 5}. Die 1 ist zwar ungerade, aber nicht größer als 1.'},
+{id:'m5-gb-param',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Rote und blaue Spielsteine',text:'In einem Säckchen liegen r rote und b blaue Spielsteine (r, b > 0). Ein Stein wird zufällig gezogen. Welcher Ausdruck gibt die Wahrscheinlichkeit an, einen roten Stein zu ziehen?',
+ opts:['[[r | r + b]]','[[r | b]]','[[1 | r + b]]','[[r + b | r]]','[[1 | 2]]'],
+ fb:['','Im Nenner stehen alle Steine, nicht nur die blauen.','Günstig sind alle r roten Steine, nicht nur einer.','Das ist der Kehrwert. Die günstigen Ausgänge stehen im Zähler.','Rot und Blau sind nur gleich wahrscheinlich, wenn r = b ist.'],
+ hint:'Denk dir die Steine nummeriert: Wie viele gibt es insgesamt, wie viele davon sind rot?',
+ lsg:'Mögliche Ausgänge: alle r + b Steine. Günstig: die r roten.\nP(rot) = [[r | r + b]]\nProbe: 2 rote und 8 blaue ergeben [[2 | 10]] = 0,2.'},
+{id:'m5-gb-summe10',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Augensumme 10',text:'Zwei faire Würfel werden gleichzeitig geworfen. Berechne die Wahrscheinlichkeit, dass die Augensumme 10 beträgt.',f:'3/36',u:'',tol:0.01,
+ hint:'Schreib alle Paare (erster Würfel, zweiter Würfel) mit der Summe 10 auf. Es gibt 36 gleich wahrscheinliche Paare.',
+ lsg:'Paare mit der Summe 10: (4, 6), (5, 5), (6, 4), also |E| = 3\n|Ω| = 6 · 6 = 36\nP(Augensumme 10) = [[3 | 36]] = [[1 | 12]] ≈ 0,083 = 8,3 %',
+ err:[['1/11','Die 11 Augensummen 2 bis 12 sind nicht gleich wahrscheinlich. Zähle die Paare: Es gibt 36.'],['2/36','(4, 6) und (6, 4) sind zwei verschiedene Paare, und (5, 5) gehört auch dazu.'],['3/11','Im Nenner stehen die 36 Paare, nicht die 11 Augensummen.']]},
+{id:'m5-gb-pasch',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Ein Pasch',text:'Zwei faire Würfel werden geworfen. Zeigen beide dieselbe Augenzahl, nennt man das einen Pasch. Wie groß ist die Wahrscheinlichkeit für einen Pasch?',
+ opts:['[[1 | 6]]','[[1 | 36]]','[[1 | 12]]','[[6 | 11]]','[[1 | 2]]'],
+ fb:['','Das ist die Wahrscheinlichkeit für einen bestimmten Pasch, zum Beispiel (6, 6). Es gibt aber 6 Paschs.','Es gibt 6 günstige Paare: (1, 1), (2, 2), …, (6, 6). Das sind 6 von 36.','Im Nenner stehen die 36 gleich wahrscheinlichen Paare.','Gleich oder verschieden sind keine gleich wahrscheinlichen Ausgänge: Nur 6 der 36 Paare sind gleich.'],
+ hint:'Zähle die Paare (1, 1), (2, 2), … Wie viele Paare gibt es insgesamt?',
+ lsg:'Günstig: (1, 1), (2, 2), (3, 3), (4, 4), (5, 5), (6, 6), also |E| = 6\nP(Pasch) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %'},
+{id:'m5-gb-laplace',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Laplace-Experiment oder nicht?',text:'Ein Säckchen enthält 4 grüne und 6 weiße Kugeln. Wählt man als Grundraum die Farben {grün, weiß}, so sind die Ausgänge {{nicht gleich wahrscheinlich|gleich wahrscheinlich|unmöglich}}. Nummeriert man die Kugeln, ist die Wahrscheinlichkeit für eine grüne Kugel {{0,4|0,5|0,67}}.',
+ fb:['Es gibt mehr weiße als grüne Kugeln, darum sind die Farben nicht gleich wahrscheinlich.','Nummeriert sind es 10 gleich wahrscheinliche Kugeln, 4 davon grün: [[4 | 10]] = 0,4.'],
+ lsg:'Grün und Weiß sind nicht gleich wahrscheinlich, weil es mehr weiße Kugeln gibt.\nMit nummerierten Kugeln: |Ω| = 10, |E| = 4, P(grün) = [[4 | 10]] = 0,4.'},
+{id:'m5-gb-holzwuerfel',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.2',ti:'Ein selbst gebauter Würfel',text:'Ein selbst gebauter Holzwürfel wird 300-mal geworfen. Die Tabelle zeigt, wie oft jede Augenzahl gefallen ist.\n| Augenzahl | Anzahl |\n| 1 | 42 |\n| 2 | 48 |\n| 3 | 45 |\n| 4 | 51 |\n| 5 | 39 |\n| 6 | 75 |\nBerechne die relativen Häufigkeiten. Gib sie als Dezimalzahl ein.',
+ tab:[['','relative Häufigkeit'],['Sechs','?0,25'],['Eins','?0,14'],['gerade Augenzahl','?0,58']],gen:[0.002,0.002,0.002],
+ fb:['75 : 300','42 : 300','(48 + 51 + 75) : 300'],
+ fe:{0:[['75','Gesucht ist der Anteil: 75 von 300 Würfen, also 75 : 300.'],['1/6','Das ist die Wahrscheinlichkeit bei einem fairen Würfel. Gesucht ist der Anteil in diesen 300 Würfen.']],2:[['0.42','Gerade sind 2, 4 und 6, nicht 1, 3 und 5.']]},
+ hint:'Relative Häufigkeit = Anzahl : Anzahl aller Würfe.',
+ lsg:'h(Sechs) = [[75 | 300]] = 0,25\nh(Eins) = [[42 | 300]] = 0,14\nh(gerade) = [[48 + 51 + 75 | 300]] = [[174 | 300]] = 0,58\nBei einem fairen Würfel wäre P(Sechs) = [[1 | 6]] ≈ 0,167. Nach 300 Würfen ist 0,25 weit davon entfernt: Der Würfel ist wohl nicht fair.'},
+{id:'m5-gb-gesetz',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.2',ti:'Was sagt das Gesetz der großen Zahlen?',text:'Eine faire Münze wird geworfen. Welche Aussage folgt aus dem Gesetz der großen Zahlen?',
+ opts:['Bei 10\u00a0000 Würfen liegt der Anteil von „Kopf“ sehr wahrscheinlich nahe bei 0,5.','Bei 10 Würfen kommt genau 5-mal „Kopf“.','Nach fünfmal „Zahl“ hintereinander ist „Kopf“ wahrscheinlicher.','Bei 10\u00a0000 Würfen kommt genau 5\u00a0000-mal „Kopf“.','Je öfter man wirft, desto genauer gleicht sich die Anzahl von „Kopf“ und „Zahl“ aus.'],
+ fb:['','Bei wenigen Würfen schwankt die Anzahl stark. 3-mal oder 7-mal „Kopf“ ist nichts Besonderes.','Die Münze hat kein Gedächtnis: Jeder Wurf hat wieder die Wahrscheinlichkeit 0,5.','Genau gleich ist die relative Häufigkeit fast nie. Sie liegt nur nahe bei 0,5.','Der Anteil nähert sich 0,5, die Anzahlen selbst können sich aber um immer mehr unterscheiden (z. B. 5\u00a0060 zu 4\u00a0940).'],
+ hint:'Das Gesetz spricht über den Anteil (die relative Häufigkeit) bei sehr vielen Versuchen.',
+ lsg:'Bei sehr vielen Würfen pendelt sich die relative Häufigkeit bei der Wahrscheinlichkeit 0,5 ein. Genau 0,5 ist sie fast nie, und einzelne Würfe werden nicht vorhersagbar.'},
+{id:'m5-gb-erwartet',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.2, WS 2.3',ti:'Wie oft kommt die 7?',text:'Tom wirft zwei faire Würfel 360-mal. Mit wie vielen Würfen mit der Augensumme 7 kann er ungefähr rechnen?',f:'60',u:'',tol:0.002,
+ hint:'P(Augensumme 7) = [[6 | 36]]. Bei n Versuchen erwartet man ungefähr n · P Treffer.',
+ lsg:'P(Augensumme 7) = [[6 | 36]] = [[1 | 6]]\n360 · [[1 | 6]] = 60',
+ err:[['33','Das wäre mit Toms falscher Wahrscheinlichkeit [[1 | 11]]. Richtig ist [[6 | 36]] = [[1 | 6]].'],['32.73','Das wäre mit Toms falscher Wahrscheinlichkeit [[1 | 11]]. Richtig ist [[6 | 36]] = [[1 | 6]].'],['10','Das ist 360 · [[1 | 36]]. Die Augensumme 7 haben aber 6 Paare.']]},
+/* Selbsttest */
+{id:'m5-gb-st-2aus5',typ:'mc',n:2,m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.1, WS 2.2, WS 2.3',ti:'Glücksrad mit drei Farben',text:'Ein Glücksrad hat 10 gleich große Felder: 5 sind rot, 3 blau und 2 grün. Es wird einmal gedreht. Welche zwei Aussagen sind richtig?',
+ opts:['Die Wahrscheinlichkeit für Rot beträgt 50 %.','Die Wahrscheinlichkeit, dass Blau oder Grün kommt, beträgt 0,5.','Weil es drei Farben gibt, ist die Wahrscheinlichkeit für Blau [[1 | 3]].','Der Grundraum {rot, blau, grün} besteht aus gleich wahrscheinlichen Ausgängen.','Bei 100 Drehungen kommt genau 20-mal Grün.'],
+ fb:['','','Die Farben sind nicht gleich wahrscheinlich: Blau hat 3 von 10 Feldern, also 0,3.','Rot hat 5 Felder, Grün nur 2. Gleich wahrscheinlich sind die 10 Felder, nicht die Farben.','Man erwartet ungefähr 20-mal Grün. Genau 20-mal ist nicht sicher.'],
+ hint:'Gleich wahrscheinlich sind die 10 Felder. Zähle die günstigen Felder.',
+ lsg:'P(rot) = [[5 | 10]] = 0,5 = 50 % ✓\nP(Blau oder Grün) = [[3 + 2 | 10]] = 0,5 ✓'},
+{id:'m5-gb-st-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Augensumme 4',text:'Beim Werfen zweier fairer Würfel gibt es {{36|12|11}} gleich wahrscheinliche Paare. Die Wahrscheinlichkeit für die Augensumme 4 beträgt daher {{etwa 8,3 %|etwa 5,6 %|etwa 9,1 %}}.',
+ fb:['6 Augenzahlen des ersten Würfels mal 6 des zweiten: 36 Paare.','Augensumme 4: (1, 3), (2, 2), (3, 1), also [[3 | 36]] ≈ 8,3 %.'],
+ lsg:'|Ω| = 6 · 6 = 36\nAugensumme 4: (1, 3), (2, 2), (3, 1), also P = [[3 | 36]] ≈ 0,083 = 8,3 %.'},
+{id:'m5-gb-st-wuerfelspiel',typ:'teile',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ2',gk:'WS 2.1, WS 2.2, WS 2.3',ti:'Würfelspiel (Typ 2)',
+ text:'Bei einem Würfelspiel werden ein roter und ein blauer fairer Würfel gleichzeitig geworfen. Die Ausgänge werden als Paare (rot, blau) notiert, zum Beispiel (2, 5).',teile:[
+ {text:'Berechne die Wahrscheinlichkeit, dass die Augensumme höchstens 4 beträgt.',f:'6/36',u:'',tol:0.01,pkt:1,lsg:'Augensumme 2: (1, 1)\nAugensumme 3: (1, 2), (2, 1)\nAugensumme 4: (1, 3), (2, 2), (3, 1)\n|E| = 6, |Ω| = 36, P = [[6 | 36]] = [[1 | 6]] ≈ 0,167',err:[['3/11','Die Augensummen sind nicht gleich wahrscheinlich. Zähle die Paare unter den 36.'],['3/36','Das ist nur die Augensumme 4. „Höchstens 4“ heißt 2, 3 oder 4.'],['4/36','(1, 2) und (2, 1) sind verschiedene Paare, ebenso (1, 3) und (3, 1).']]},
+ {typ:'mc',text:'Lena behauptet: „Die Augensummen 6 und 8 sind gleich wahrscheinlich.“ Welche Begründung ist richtig?',opts:['Lena hat recht: Beide Augensummen entstehen aus je 5 Paaren.','Lena hat nicht recht: Für die 8 braucht man größere Augenzahlen, darum ist sie seltener.','Lena hat recht: Beide Augensummen haben je 3 Zerlegungen, nämlich 1 + 5, 2 + 4, 3 + 3 und 2 + 6, 3 + 5, 4 + 4.','Lena hat recht, weil alle Augensummen gleich wahrscheinlich sind.'],fb:['','Große Augenzahlen sind genauso wahrscheinlich wie kleine. Zähle die Paare: Für beide Summen sind es 5.','Das Ergebnis stimmt, die Begründung nicht: 1 + 5 und 5 + 1 sind verschiedene Paare. Gleich wahrscheinlich sind die 36 Paare, und jede der beiden Summen hat 5 davon.','Die Augensummen sind nicht gleich wahrscheinlich: Die 7 hat 6 Paare, die 12 nur eines.'],pkt:1,lsg:'Augensumme 6: (1, 5), (2, 4), (3, 3), (4, 2), (5, 1)\nAugensumme 8: (2, 6), (3, 5), (4, 4), (5, 3), (6, 2)\nJe 5 von 36 Paaren: Lena hat recht.'},
+ {text:'Statt der Summe wird nun das Produkt der beiden Augenzahlen betrachtet. Berechne die Wahrscheinlichkeit, dass das Produkt 12 beträgt.',f:'4/36',u:'',tol:0.01,pkt:1,lsg:'Produkt 12: (2, 6), (3, 4), (4, 3), (6, 2)\nP = [[4 | 36]] = [[1 | 9]] ≈ 0,111',err:[['2/36','(2, 6) und (6, 2) sind verschiedene Paare, ebenso (3, 4) und (4, 3).'],['3/36','(1, 12) geht nicht, aber (2, 6), (3, 4), (4, 3) und (6, 2) gehen: 4 Paare.']]},
+ {text:'Tom wirft die beiden Würfel 900-mal. Gib an, wie oft er ungefähr einen Pasch (beide Würfel zeigen dieselbe Augenzahl) erwarten kann.',f:'150',u:'',tol:0.002,pkt:1,lsg:'P(Pasch) = [[6 | 36]] = [[1 | 6]]\n900 · [[1 | 6]] = 150',err:[['25','Das ist 900 · [[1 | 36]], also nur ein bestimmter Pasch wie (6, 6). Es gibt 6 Paschs.']]}],
+ hint:'Zähle günstige Paare unter den 36 gleich wahrscheinlichen. Bei n Würfen erwartet man ungefähr n · P.'},
+/* --- Übung: Grundbegriffe der Wahrscheinlichkeit (Aufgabenpaket) --- */
+{id:'m5-pk-gb-grundraum',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.1',ti:'Zweimal eine Münze',text:'Eine Münze wird zweimal geworfen (K = Kopf, Z = Zahl). Welche Menge ist ein Grundraum aus gleich wahrscheinlichen Ausgängen?',
+ opts:['{KK, KZ, ZK, ZZ}','{KK, KZ, ZZ}','{K, Z}','{0, 1, 2} (Anzahl von Kopf)','{KK, ZZ}'],
+ fb:['','KZ und ZK sind verschiedene Ausgänge. „Einmal Kopf, einmal Zahl“ ist darum doppelt so wahrscheinlich wie KK.','Das ist der Grundraum für einen Wurf.','Einmal Kopf kommt auf zwei Arten (KZ, ZK), zweimal Kopf nur auf eine. Die Anzahlen sind nicht gleich wahrscheinlich.','Hier fehlen KZ und ZK. Ein Grundraum enthält alle möglichen Ausgänge.'],
+ hint:'Schreib die Ergebnisse als Folge: erster Wurf, zweiter Wurf.',
+ lsg:'Ω = {KK, KZ, ZK, ZZ}, |Ω| = 4. Jede Folge hat die Wahrscheinlichkeit [[1 | 4]].'},
+{id:'m5-pk-gb-tombola',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Tombola',text:'Bei einer Tombola gibt es 200 Lose: 10 Hauptgewinne, 40 Kleingewinne, der Rest sind Nieten. Du ziehst ein Los. Berechne die Wahrscheinlichkeit, irgendeinen Gewinn zu ziehen.',f:'0.25',u:'',tol:0.002,
+ hint:'Günstig sind alle Lose mit Gewinn.',
+ lsg:'Günstig: 10 + 40 = 50 Lose, möglich: 200 Lose\nP(Gewinn) = [[50 | 200]] = 0,25 = 25 %',
+ err:[['0.05','Das sind nur die Hauptgewinne. Gefragt ist irgendein Gewinn.'],['0.2','Das sind nur die Kleingewinne. Gefragt ist irgendein Gewinn.'],['2/3','Hauptgewinn, Kleingewinn und Niete sind nicht gleich wahrscheinlich. Gleich wahrscheinlich sind die 200 Lose.']]},
+{id:'m5-pk-gb-2aus5',typ:'mc',n:2,m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.2, WS 2.3',ti:'Glücksrad mit Sektoren',text:'Ein Glücksrad hat drei Sektoren: Rot mit 180°, Blau mit 120° und Grün mit 60°. Es wird einmal gedreht. Welche zwei Aussagen sind richtig?',
+ opts:['Die Wahrscheinlichkeit für Blau beträgt [[1 | 3]].','Die Wahrscheinlichkeit, dass nicht Rot kommt, beträgt 50 %.','Jede Farbe hat die Wahrscheinlichkeit [[1 | 3]].','Die Wahrscheinlichkeit für Grün beträgt 0,6.','Bei 60 Drehungen kommt genau 10-mal Grün.'],
+ fb:['','','Die Sektoren sind verschieden groß, darum sind die Farben nicht gleich wahrscheinlich.','Grün hat 60° von 360°, also [[60 | 360]] = [[1 | 6]] ≈ 0,167.','Man erwartet ungefähr 10-mal Grün, genau 10-mal ist nicht sicher.'],
+ hint:'Ein voller Kreis hat 360°. Teile den Winkel jedes Sektors durch 360°.',
+ lsg:'P(blau) = [[120 | 360]] = [[1 | 3]] ✓\nNicht Rot heißt Blau oder Grün: [[180 | 360]] = 0,5 = 50 % ✓'},
+{id:'m5-pk-gb-zuord',typ:'zuord',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.1',ti:'Ereignisse am Glücksrad',text:'Ein Glücksrad hat 10 gleich große Felder mit den Zahlen 1 bis 10. Ordne den beiden Ereignissen jeweils die passende Menge aus A bis D zu.',
+ paare:[['Die Zahl ist durch 3 teilbar.','{3, 6, 9}'],['Die Zahl ist eine Quadratzahl.','{1, 4, 9}']],extra:['{4, 9}','{0, 3, 6, 9}'],
+ hint:'Quadratzahlen sind 1 · 1, 2 · 2, 3 · 3, … Die 0 steht nicht auf dem Glücksrad.',
+ lsg:'Durch 3 teilbar: {3, 6, 9}\nQuadratzahlen: 1 = 1 · 1, 4 = 2 · 2, 9 = 3 · 3, also {1, 4, 9}'},
+{id:'m5-pk-gb-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Augensumme 9',text:'Zwei faire Würfel werden geworfen. Die Wahrscheinlichkeit für die Augensumme 9 beträgt {{etwa 11,1 %|etwa 8,3 %|etwa 9,1 %}}, und am wahrscheinlichsten ist die Augensumme {{7|6|12}}.',
+ fb:['Augensumme 9: (3, 6), (4, 5), (5, 4), (6, 3), also [[4 | 36]] ≈ 11,1 %.','Die 7 hat 6 Paare, so viele wie keine andere Augensumme.'],
+ lsg:'Augensumme 9: (3, 6), (4, 5), (5, 4), (6, 3), also P = [[4 | 36]] = [[1 | 9]] ≈ 11,1 %\nDie Augensumme 7 hat 6 Paare: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2), (6, 1). Keine andere hat so viele.'},
+{id:'m5-pk-gb-becher',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.2',ti:'Joghurtbecher',text:'Ein leerer Joghurtbecher wird 250-mal geworfen. Er landet 40-mal auf dem Boden, 15-mal auf der Öffnung und sonst auf der Seite. Schätze damit die Wahrscheinlichkeit, dass er auf der Seite landet.',f:'0.78',u:'',tol:0.002,
+ hint:'Wie oft landet er auf der Seite? Teile durch die Anzahl aller Würfe.',
+ lsg:'Auf der Seite: 250 − 40 − 15 = 195-mal\nh = [[195 | 250]] = 0,78\nAlso P(Seite) ≈ 0,78',
+ err:[['195','Das ist die Anzahl. Gesucht ist der Anteil: 195 : 250.'],['1/3','Die drei Lagen sind nicht gleich wahrscheinlich. Hier hilft nur die relative Häufigkeit.'],['0.22','Das ist der Anteil von Boden und Öffnung zusammen.']]},
+{id:'m5-pk-gb-param',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Glücksrad mit n Feldern',text:'Ein Glücksrad hat n gleich große Felder mit den Zahlen 1 bis n (n > 2). Es wird einmal gedreht. Welcher Ausdruck gibt die Wahrscheinlichkeit an, eine Zahl größer als 2 zu drehen?',
+ opts:['[[n − 2 | n]]','[[2 | n]]','[[n − 3 | n]]','[[n | n − 2]]','[[n − 2 | 2]]'],
+ fb:['','Das ist die Wahrscheinlichkeit für 1 oder 2, also „höchstens 2“.','Größer als 2 sind 3, 4, …, n. Das sind n − 2 Zahlen, nicht n − 3.','Das ist der Kehrwert und größer als 1. Eine Wahrscheinlichkeit ist nie größer als 1.','Im Nenner stehen alle n Felder.'],
+ hint:'Wie viele der Zahlen 1, 2, …, n sind größer als 2?',
+ lsg:'Günstig: 3, 4, …, n, das sind n − 2 Zahlen\nP = [[n − 2 | n]]\nProbe mit n = 8: [[6 | 8]] = 0,75'},
+{id:'m5-pk-gb-t2',typ:'teile',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ2',gk:'WS 2.1, WS 2.2, WS 2.3',ti:'Mindestens eine Sechs (Typ 2)',
+ text:'Zwei faire Würfel werden geworfen.',teile:[
+ {text:'Berechne die Wahrscheinlichkeit für die Augensumme 5.',f:'4/36',u:'',tol:0.01,pkt:1,lsg:'(1, 4), (2, 3), (3, 2), (4, 1)\nP = [[4 | 36]] = [[1 | 9]] ≈ 0,111',err:[['1/11','Die Augensummen sind nicht gleich wahrscheinlich. Zähle die Paare unter den 36.'],['2/36','(1, 4) und (4, 1) sind verschiedene Paare, ebenso (2, 3) und (3, 2).']]},
+ {text:'Berechne die Wahrscheinlichkeit, dass mindestens ein Würfel eine Sechs zeigt.',f:'11/36',u:'',tol:0.01,pkt:1,lsg:'Erster Würfel 6: (6, 1), …, (6, 6), das sind 6 Paare\nZweiter Würfel 6, erster nicht: (1, 6), …, (5, 6), das sind 5 Paare\n|E| = 11, P = [[11 | 36]] ≈ 0,306',err:[['12/36','(6, 6) hast du doppelt gezählt. Es sind 6 + 5 = 11 Paare.'],['1/36','Das ist „zwei Sechser“. Mindestens eine heißt eine oder zwei.']]},
+ {typ:'mc',text:'In einem Versuch mit 72 Würfen kam die Augensumme 5 genau 12-mal. Welche Aussage ist richtig?',opts:['Die relative Häufigkeit ist [[12 | 72]] ≈ 0,167. Sie weicht von [[1 | 9]] ≈ 0,111 ab, das ist bei nur 72 Würfen gut möglich.','Die Würfel sind sicher nicht fair, weil 12-mal mehr ist als erwartet.','Die Wahrscheinlichkeit für die Augensumme 5 ist jetzt [[12 | 72]].','In den nächsten 72 Würfen kommt die 5 seltener, damit es sich ausgleicht.'],fb:['','Erwartet sind ungefähr 72 · [[1 | 9]] = 8. 12-mal ist bei so wenigen Würfen keine Seltenheit.','Die Wahrscheinlichkeit ändert sich durch einen Versuch nicht. [[12 | 72]] ist nur die relative Häufigkeit.','Die Würfel haben kein Gedächtnis. Jeder Wurf hat wieder dieselben Wahrscheinlichkeiten.'],pkt:1,lsg:'h = [[12 | 72]] ≈ 0,167, P = [[1 | 9]] ≈ 0,111. Bei wenigen Versuchen schwankt die relative Häufigkeit stark, erst bei sehr vielen pendelt sie sich bei P ein.'},
+ {text:'Die beiden Würfel werden 360-mal geworfen. Gib an, wie oft man ungefähr die Augensumme 5 erwarten kann.',f:'40',u:'',tol:0.002,pkt:1,lsg:'360 · [[1 | 9]] = 40',err:[['33','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['32.73','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['10','Das ist 360 · [[1 | 36]]. Die Augensumme 5 haben 4 Paare.']]}],
+ hint:'Zähle die günstigen Paare unter den 36. Bei n Versuchen erwartet man ungefähr n · P.'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -4453,6 +4552,97 @@ const STEPTYP={video:'Video',text:'Erklärung',aufgaben:'Übung'};
 const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
  {
+  "id": "v-m5-grundbegriffe",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.",
+  "titel": "Grundbegriffe der Wahrscheinlichkeit",
+  "beschr": "Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), relative Häufigkeit am Klemmbaustein und Gesetz der großen Zahlen mit Würfel-Simulation. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensumme 7 wirft, bekommt einen Bonus. Tom überlegt: „Die Augensumme kann 2, 3, … oder 12 sein, das sind 11 Möglichkeiten. Also ist die Wahrscheinlichkeit für die 7 genau [[1 | 11]].“\n\n**Hat Tom recht?**\n\n[[Klick]]\n\nFür die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man Wahrscheinlichkeiten richtig begründet, lernst du hier Schritt für Schritt: zuerst die Begriffe an einem Würfel, dann die Laplace-Wahrscheinlichkeit, dann Toms zwei Würfel und zum Schluss, was man tut, wenn man nicht abzählen kann."
+   },
+   {
+    "typ": "text",
+    "titel": "Zufallsexperiment und Grundraum",
+    "text": "Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**\n\n[[Klick]]\n\nVorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.\n\nAlle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“.\n\n> **Grundraum**\n> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. Beim Würfel ist\n> ~ Ω = {1, 2, 3, 4, 5, 6}\n> ~ |Ω| = 6\n\nWeitere Zufallsexperimente vom Spieleabend:\n\n| Zufallsexperiment | Grundraum Ω | |Ω| |\n| Münze werfen | {Kopf, Zahl} | 2 |\n| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |\n| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ereignisse",
+    "text": "Bei einem Brettspiel darfst du nur starten, wenn du eine **gerade Zahl** würfelst. **Welche Ausgänge sind dafür günstig?**\n\n[[Klick]]\n\nGünstig sind 2, 4 und 6. Diese Ausgänge bilden das **Ereignis** E = {2, 4, 6}. Ein Ereignis ist also eine Teilmenge des Grundraums. Es **tritt ein**, wenn der Ausgang dazugehört: Bei einer 4 tritt E ein, bei einer 3 nicht. Die Anzahl der günstigen Ausgänge ist |E| = 3.\n\nEreignisse beschreibt man in Worten oder als Menge:\n\n| Ereignis in Worten | als Menge | |E| |\n| eine Sechs | {6} | 1 |\n| eine gerade Zahl | {2, 4, 6} | 3 |\n| mindestens 5 | {5, 6} | 2 |\n| eine Primzahl | {2, 3, 5} | 3 |\n| höchstens 6 | {1, 2, 3, 4, 5, 6} = Ω | 6 |\n| eine 7 | { } | 0 |\n\n> **Ereignis**\n> Ein Ereignis E ist eine Teilmenge des Grundraums Ω. Es tritt ein, wenn der Ausgang des Zufallsexperiments in E liegt.\n> Ω selbst tritt immer ein: das **sichere Ereignis**. Die leere Menge { } tritt nie ein: das **unmögliche Ereignis**."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Laplace-Wahrscheinlichkeit",
+    "text": "Bei einem fairen Würfel ist keine Augenzahl bevorzugt: Alle sechs Ausgänge sind **gleich wahrscheinlich**. **Wie wahrscheinlich ist dann eine gerade Zahl?**\n\n[[Klick]]\n\n3 der 6 gleich wahrscheinlichen Ausgänge sind günstig:\n\n~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %\n\nP steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.\n\n> **Laplace-Wahrscheinlichkeit**\n> Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:\n> ~ P(E) = [[|E| | |Ω|]] = [[Anzahl der günstigen Ausgänge | Anzahl der möglichen Ausgänge]]\n> Jede Wahrscheinlichkeit liegt zwischen 0 und 1, also zwischen 0 % und 100 %. Das sichere Ereignis hat die Wahrscheinlichkeit 1, das unmögliche 0.\n\n**Probier es aus:** Wie wahrscheinlich ist eine Primzahl? Und mindestens 5?\n\n[[Klick]]\n\n~ P(Primzahl) = [[3 | 6]] = 0,5\n~ P(mindestens 5) = [[2 | 6]] = [[1 | 3]] ≈ 33,3 %"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Grundraum, Ereignis, Laplace",
+    "aufgaben": [
+     "m5-gb-gluecksrad",
+     "m5-gb-ereignis",
+     "m5-gb-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Sind alle Ausgänge gleich wahrscheinlich?",
+    "text": "Im Säckchen liegen 2 rote, 3 blaue und 5 gelbe Spielsteine. Du ziehst einen, ohne hinzuschauen. Tom sagt: „Ω = {rot, blau, gelb}, also ist die Wahrscheinlichkeit für Rot [[1 | 3]].“ **Was meinst du?**\n\n[[Klick]]\n\nDas stimmt nicht: Es gibt viel mehr gelbe als rote Steine. Die drei Farben sind **nicht gleich wahrscheinlich**. Das ist kein Laplace-Experiment, „günstige durch mögliche“ ist hier falsch.\n\n**Der Trick:** Denk dir die Steine nummeriert, die roten haben die Nummern 1 und 2. Jeder einzelne Stein wird gleich wahrscheinlich gezogen. Jetzt ist Ω = {1, 2, …, 10} mit |Ω| = 10, und für Rot ist E = {1, 2} mit |E| = 2:\n\n~ P(rot) = [[2 | 10]] = 0,2 = 20 %\n\n> **Achtung**\n> „Günstige durch mögliche“ gilt nur, wenn alle Ausgänge gleich wahrscheinlich sind. Sonst wählt man den Grundraum so, dass seine Ausgänge gleich wahrscheinlich sind, zum Beispiel durch Nummerieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück zu Tom: zwei Würfel",
+    "text": "Jetzt kannst du Tom antworten. Die Augensummen 2 bis 12 sind **nicht** gleich wahrscheinlich. Gleich wahrscheinlich sind aber die **Paare**: Ein roter und ein blauer Würfel zeigen zum Beispiel (3, 4), also rot 3 und blau 4. **Wie viele solche Paare gibt es?**\n\n[[Klick]]\n\nZu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:\n\n~ Ω = {(1, 1), (1, 2), …, (6, 6)}\n~ |Ω| = 36\n\n[[Bild augenpaare]]\n\nDie Augensumme 7 haben 6 Paare: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) und (6, 1). Die 12 hat nur das Paar (6, 6):\n\n~ P(Augensumme 7) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %\n~ P(Augensumme 12) = [[1 | 36]] ≈ 2,8 %\n\nTom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zwei Würfel",
+    "aufgaben": [
+     "m5-gb-summe10",
+     "m5-gb-pasch",
+     "m5-gb-laplace"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn man nicht abzählen kann",
+    "text": "Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er mit den Noppen nach oben?**\n\n[[Bild baustein]]\n\n[[Klick]]\n\nAbzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:\n\n| Lage | Anzahl | relative Häufigkeit |\n| Noppen oben | 19 | 0,38 |\n| Noppen unten | 8 | 0,16 |\n| lange Seite | 21 | 0,42 |\n| kurze Seite | 2 | 0,04 |\n\nDie **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[19 | 50]] = 0,38. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.\n\n> **Relative Häufigkeit**\n> Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit\n> ~ h = [[k | n]]\n\nMia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen oben“ bei 0,40 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen oben) ≈ 0,4. Mit einem anderen Baustein oder einer anderen Unterlage kann er etwas anders ausfallen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Gesetz der großen Zahlen",
+    "text": "Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.\n\n[[Animation augensumme]]\n\n[[Klick]]\n\nNach 10 Würfen springt die relative Häufigkeit noch wild. Nach 1 000 Würfen liegt sie meist nahe bei 0,167, aber fast nie genau darauf.\n\n> **Gesetz der großen Zahlen**\n> Bei sehr vielen Versuchen pendelt sich die relative Häufigkeit h bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen\n> ~ P ≈ h\n> und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\nBeim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,4 = 400-mal mit den Noppen nach oben.\n\n**Denkfalle:** Kam lange keine 7, ist sie trotzdem nicht „fällig“. Die Würfel haben kein Gedächtnis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Relative Häufigkeit",
+    "aufgaben": [
+     "m5-gb-holzwuerfel",
+     "m5-gb-gesetz",
+     "m5-gb-erwartet"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Zufallsexperiment | Ausgang nicht vorhersagbar, beliebig oft wiederholbar, z. B. einmal würfeln |\n| Grundraum Ω | Menge aller möglichen Ausgänge, beim Würfel {1, 2, 3, 4, 5, 6} mit |Ω| = 6 |\n| Ereignis E | Teilmenge von Ω, z. B. gerade Zahl: {2, 4, 6} |\n| Laplace-Wahrscheinlichkeit | P(E) = [[|E| | |Ω|]], nur bei gleich wahrscheinlichen Ausgängen, z. B. P(gerade Zahl) = [[3 | 6]] = 0,5 |\n| relative Häufigkeit | h = [[k | n]], Anteil der Versuche mit diesem Ausgang, z. B. 19 von 50: h = 0,38 |\n| Gesetz der großen Zahlen | bei sehr vielen Versuchen P ≈ h, z. B. P(Noppen oben) ≈ 0,4 |\n\n**Typische Fehler:** „günstige durch mögliche“ rechnen, obwohl die Ausgänge nicht gleich wahrscheinlich sind (Farben, Augensummen); (3, 4) und (4, 3) nur einmal zählen; die relative Häufigkeit aus wenigen Versuchen für die Wahrscheinlichkeit halten; glauben, ein Ergebnis sei „fällig“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-gb-st-2aus5",
+     "m5-gb-st-luecke",
+     "m5-gb-st-wuerfelspiel"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,
@@ -5662,7 +5852,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "[[Grafik 1]]\n\nIn einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“\n\n**Widerspricht sich das?**\n\n[[Klick]]\n\nNein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.\n\nSolche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:\n1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)\n2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)\n3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)\n4. Wo liegen Wendepunkte? (mit f″)\n5. Wann wird jede weitere Tonne billiger, wann teurer? (Kosten, mit K″)\n\nDas Ablesen aus Graphen kennst du schon aus dem Lernpfad [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
+    "text": "[[Grafik 1]]\n\nIn einer Stadt bricht eine Grippewelle aus. Am Tag 6 schreibt die Zeitung: „Die Zahl der Erkrankten steigt zwar noch, aber die Welle ist schon gebrochen.“\n\n**Widerspricht sich das?**\n\n[[Klick]]\n\nNein. Die Zahl der Erkrankten steigt bis Tag 10, aber ab Tag 5 immer langsamer. Am Graphen sieht man das an der Krümmung: Bis Tag 5 ist er eine Linkskurve, danach eine Rechtskurve. Bei t = 5 liegt ein **Wendepunkt**.\n\nSolche Eigenschaften kannst du mit den Ableitungen berechnen, nicht nur ablesen. Das heißt **Kurvendiskussion**:\n1. Wo steigt der Graph, wo fällt er? (Monotonie, mit f′)\n2. Wo liegen Hoch- und Tiefpunkte? (lokale Extrema, mit f′)\n3. Wo ist er eine Links-, wo eine Rechtskurve? (Krümmung, mit f″)\n4. Wo liegen Wendepunkte? (mit f″)\n5. Wann wird jede weitere Tonne billiger, wann teurer? (Kosten, mit K″)\n\nDas Ablesen aus Graphen kennst du schon aus dem [[Lernpfad: Graphisch ableiten]]. Am Ende prüfst du dich mit einem Selbsttest im Maturaformat.",
     "graphs": [
      {
       "x": "t in Tagen",
@@ -5963,7 +6153,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.\n\n**Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDirekt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Die Information „8 kg kosten 10 €“ ist der Punkt (8 | 10), also P(8) = 10:\n\n~ k · 8 = 10 | : 8\n~ k = 1,25\n\nAlso P(x) = 1,25 · x: Ein Kilogramm kostet 1,25 €, 3 kg kosten P(3) = 3,75 €.\n\nDas ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter nicht. Jede Information wird zu einer Gleichung für die Parameter. In diesem Lernpfad:\n1. ein Parameter: k · x, k · √x und [[c | x]]\n2. zwei Parameter: lineare Funktionen und Exponentialfunktionen\n3. Symmetrie ausnutzen: a · x² + c\n4. Bedingungen mit der Ableitung, zum Beispiel eine waagrechte Tangente\n5. Gleichungssysteme mit GeoGebra und TI-Nspire lösen\n\nWie man Hoch- und Wendepunkte berechnet, kennst du aus dem Lernpfad [[Lernpfad: Kurvendiskussion]]. Hier geht es umgekehrt: Aus den Eigenschaften wird die Funktion.",
+    "text": "Am Bauernmarkt kosten 8 kg Äpfel 10 €. Der Preis ist direkt proportional zur Masse.\n\n**Wie lautet die Funktion P, die zu x kg Äpfeln den Preis in Euro angibt?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nDirekt proportional heißt P(x) = k · x. Unbekannt ist nur der **Parameter** k. Die Information „8 kg kosten 10 €“ ist der Punkt (8 | 10), also P(8) = 10:\n\n~ k · 8 = 10 | : 8\n~ k = 1,25\n\nAlso P(x) = 1,25 · x: Ein Kilogramm kostet 1,25 €, 3 kg kosten P(3) = 3,75 €.\n\nDas ist schon das ganze Prinzip des **Aufsuchens von Funktionen**: Der Funktionstyp ist bekannt, die Parameter nicht. Jede Information wird zu einer Gleichung für die Parameter. In diesem Lernpfad:\n1. ein Parameter: k · x, k · √x und [[c | x]]\n2. zwei Parameter: lineare Funktionen und Exponentialfunktionen\n3. Symmetrie ausnutzen: a · x² + c\n4. Bedingungen mit der Ableitung, zum Beispiel eine waagrechte Tangente\n5. Gleichungssysteme mit GeoGebra und TI-Nspire lösen\n\nWie man Hoch- und Wendepunkte berechnet, kennst du aus dem [[Lernpfad: Kurvendiskussion]]. Hier geht es umgekehrt: Aus den Eigenschaften wird die Funktion.",
     "graphs": [
      {
       "x": "x in kg",
@@ -6293,8 +6483,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m6-zufallsvariable",
   "m": 6,
-  "v": 2,
-  "neu": "Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
+  "v": 3,
+  "neu": "Fassung 3: Klemmbaustein statt Reißnagel, Gesetz der großen Zahlen wie im M5-Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Fassung 2: Schritt für Schritt neu aufgebaut. Zufallsvariable und Wertemenge zuerst an einem Würfel, die Verteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann zwei Würfel (Raster mit rotem und blauem Würfel, Verteilungstabelle), mehrere Werte addieren und erst zum Schluss das Gegenereignis. Neue Übungen.",
   "titel": "Zufallsvariable und Wahrscheinlichkeitsverteilung",
   "beschr": "Vom Würfeln zur Verteilung, Schritt für Schritt: relative Häufigkeit und Gesetz der großen Zahlen (Simulation im Zeitraffer), Zufallsvariable und Wertemenge an einem Würfel, Wahrscheinlichkeitsverteilung am Glücksrad, immer mit Tabelle und Summencheck. Dann die Augensumme zweier Würfel, mehrere Werte addieren und zuletzt das Gegenereignis. Etwa 60 Minuten.",
   "schritte": [
@@ -6306,7 +6496,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Würfeln im Zeitraffer",
-    "text": "**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.\n\n[[Animation wuerfeln]]\n\n[[Klick]]\n\nNach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.\n\n> **Gesetz der großen Zahlen**\n> Die relative Häufigkeit\n> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]\n> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen P ≈ h, und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\n**So schätzt man Wahrscheinlichkeiten:** Ein Reißnagel landet bei 500 Würfen 310-mal auf dem Kopf, also ist P(Kopf) ≈ [[310 | 500]] = 0,62. Ausrechnen wie beim Würfel kann man das nicht.\n\n**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis."
+    "text": "**Was erwartest du: Wie viele Sechser kommen bei 1000 Würfen ungefähr?** Würfle 10-mal, dann 100-mal, dann 1000-mal.\n\n[[Animation wuerfeln]]\n\n[[Klick]]\n\nNach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.\n\n> **Gesetz der großen Zahlen**\n> Die relative Häufigkeit\n> ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]\n> pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen\n> ~ P ≈ h\n> und bei n Versuchen erwartet man ungefähr n · P Treffer.\n\n**So schätzt man Wahrscheinlichkeiten:** Ein Klemmbaustein landet bei 500 Würfen 200-mal mit den Noppen nach oben, also ist P(Noppen oben) ≈ [[200 | 500]] = 0,4. Ausrechnen wie beim Würfel kann man das nicht. Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].\n\n**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis."
    },
    {
     "typ": "aufgaben",
@@ -12208,6 +12398,24 @@ const PK_VORLAGEN=[
    "m8-ws-hue-nv-t2",
    "m8-ws-pk-broetchen",
    "m8-ws-pk-nv-param"
+  ]
+ },
+ {
+  "id": "pk-m5-grundbegriffe",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Grundbegriffe der Wahrscheinlichkeit",
+  "beschr": "Passt zum Lernpfad „Grundbegriffe der Wahrscheinlichkeit“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.",
+  "aufgaben": [
+   "m5-pk-gb-grundraum",
+   "m5-pk-gb-tombola",
+   "m5-pk-gb-2aus5",
+   "m5-pk-gb-zuord",
+   "m5-pk-gb-luecke",
+   "m5-pk-gb-becher",
+   "m5-pk-gb-param",
+   "m5-pk-gb-t2"
   ]
  },
  {
