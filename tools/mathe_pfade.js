@@ -646,8 +646,8 @@
  {
   "id": "v-m5-grundbegriffe",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.",
+  "v": 3,
+  "neu": "Fassung 3: Merkkästen allgemein, das Beispiel steht davor. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.",
   "titel": "Grundbegriffe der Wahrscheinlichkeit",
   "beschr": "Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), relative Häufigkeit am Klemmbaustein und Gesetz der großen Zahlen mit Würfel-Simulation. Etwa 45 Minuten.",
   "schritte": [
@@ -659,7 +659,7 @@
    {
     "typ": "text",
     "titel": "Zufallsexperiment und Grundraum",
-    "text": "Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**\n\n[[Klick]]\n\nVorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.\n\nAlle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“.\n\n> **Grundraum**\n> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. Beim Würfel ist\n> ~ Ω = {1, 2, 3, 4, 5, 6}\n> ~ |Ω| = 6\n\nWeitere Zufallsexperimente vom Spieleabend:\n\n| Zufallsexperiment | Grundraum Ω | |Ω| |\n| Münze werfen | {Kopf, Zahl} | 2 |\n| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |\n| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |\n\n[[Bild zufallsgeraete]]"
+    "text": "Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**\n\n[[Klick]]\n\nVorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.\n\nAlle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“. Beim Würfel ist\n\n~ Ω = {1, 2, 3, 4, 5, 6}\n~ |Ω| = 6\n\n> **Grundraum**\n> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. |Ω| ist die Anzahl seiner Elemente.\n\nWeitere Zufallsexperimente vom Spieleabend:\n\n| Zufallsexperiment | Grundraum Ω | |Ω| |\n| Münze werfen | {Kopf, Zahl} | 2 |\n| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |\n| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |\n\n[[Bild zufallsgeraete]]"
    },
    {
     "typ": "text",
@@ -737,8 +737,8 @@
  {
   "id": "v-m5-mehrstufig",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "v": 3,
+  "neu": "Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
@@ -750,7 +750,7 @@
    {
     "typ": "text",
     "titel": "Das Baumdiagramm und die Multiplikationsregel",
-    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von links nach rechts heißt **Pfad**. Er steht für einen Ausgang, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n> ~ P(r, r) = 0,4 · 0,4 = 0,16\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
+    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von oben nach unten heißt **Pfad**. Er steht für einen Spielverlauf, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n**Spiel 1-mal und schau zu:** Bei jedem Zug geht der Punkt im Baum eine Stufe hinunter. Am Ende ist er am Pfad dieses Spiels angekommen.\n\n**Wie wahrscheinlich sind zwei rote?** Das ist der Pfad (r, r). Auf seinen Ästen stehen 0,4 und 0,4. Wie beim Hausverstand („40 % von 40 %“) multipliziert man:\n\n~ P(r, r) = 0,4 · 0,4 = 0,16\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten p₁, p₂, … an seinen Ästen:\n> ~ P(Pfad) = p₁ · p₂ · …\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
    },
    {
     "typ": "aufgaben",
@@ -764,7 +764,7 @@
    {
     "typ": "text",
     "titel": "Mehrere Pfade: die Additionsregel",
-    "text": "Nora fragt sich: **Wie wahrscheinlich ist genau ein rotes Gummibärli?**\n\n[[Klick]]\n\n[[Bild baum-genau1]]\n\nZu „genau ein rotes“ gehören zwei Pfade: (r, g) und (g, r). Sie können nicht beide gleichzeitig eintreten. Darum addiert man:\n\n> **Additionsregel**\n> Gehören zu einem Ereignis mehrere Pfade, addiert man ihre Wahrscheinlichkeiten.\n> ~ P(genau ein rotes) = 0,24 + 0,24 = 0,48\n\n| Ereignis | Pfade | P |\n| beide rot | (r, r) | 0,16 |\n| genau ein rotes | (r, g), (g, r) | 0,24 + 0,24 = 0,48 |\n| mindestens ein rotes | (r, r), (r, g), (g, r) | 0,16 + 0,48 = 0,64 |\n| kein rotes | (g, g) | 0,36 |"
+    "text": "Nora fragt sich: **Wie wahrscheinlich ist genau ein rotes Gummibärli?**\n\n[[Klick]]\n\n[[Bild baum-genau1]]\n\nZu „genau ein rotes“ gehören zwei Pfade, als Menge geschrieben {(r, g), (g, r)}. Die beiden Pfade können nicht gleichzeitig eintreten. Darum addiert man ihre Wahrscheinlichkeiten:\n\n~ P(genau ein rotes) = P(r, g) + P(g, r)\n~ = 0,4 · 0,6 + 0,6 · 0,4\n~ = 0,24 + 0,24 = 0,48\n\n> **Additionsregel**\n> Gehören zu einem Ereignis E mehrere Pfade, addiert man ihre Wahrscheinlichkeiten:\n> ~ P(E) = P(Pfad 1) + P(Pfad 2) + …\n\n| Ereignis | Pfade als Menge | P |\n| beide rot | {(r, r)} | 0,16 |\n| genau ein rotes | {(r, g), (g, r)} | 0,48 |\n| mindestens ein rotes | {(r, r), (r, g), (g, r)} | 0,64 |\n| kein rotes | {(g, g)} | 0,36 |\n\nBei „mindestens ein rotes“ addiert man drei Pfade: P(r, r) + P(r, g) + P(g, r) = 0,16 + 0,24 + 0,24 = 0,64."
    },
    {
     "typ": "text",
@@ -783,12 +783,12 @@
    {
     "typ": "text",
     "titel": "Drei Stufen: der unvollständige Baum",
-    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n[[Bild baum-fest]]\n\n~ P(genau zwei Gewinne) = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
+    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n[[Bild baum-fest]]\n\n~ P(genau zwei Gewinne) = P(G, G, N) + P(G, N, G) + P(N, G, G)\n~ = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
    },
    {
     "typ": "text",
     "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle Pfade zusammen ergeben 1. Also gilt P(mindestens ein Gewinn) = 1 − 0,24 = 0,76.\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
+    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle Pfade zusammen ergeben 1. Also gilt\n\n~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
    },
    {
     "typ": "aufgaben",
@@ -802,7 +802,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |\n| Multiplikations­regel | Wahrscheinlichkeit eines Pfades = Produkt entlang des Pfades, z. B. P(r, r) = 0,4 · 0,4 = 0,16 |\n| Additionsregel | mehrere Pfade: Wahrscheinlichkeiten addieren, z. B. P(genau ein rotes) = 0,24 + 0,24 = 0,48 |\n| ohne Zurücklegen | Wahrscheinlichkeiten auf der zweiten Stufe ändern sich, z. B. [[4 | 10]] · [[3 | 9]] |\n| unvollständiger Baum | nur die Pfade zeichnen, die zum Ereignis gehören |\n| Gegenereignis | P(Gegenereignis von E) = 1 − P(E), z. B. P(mindestens einmal) = 1 − P(keinmal) |\n\n**Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2)."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |\n| Multiplikations­regel | Wahrscheinlichkeit eines Pfades = Produkt entlang des Pfades, z. B. P(r, r) = 0,4 · 0,4 = 0,16 |\n| Additionsregel | mehrere Pfade: Wahrscheinlichkeiten addieren, z. B. P(genau ein rotes) = P(r, g) + P(g, r) = 0,24 + 0,24 = 0,48 |\n| ohne Zurücklegen | Wahrscheinlichkeiten auf der zweiten Stufe ändern sich, z. B. [[4 | 10]] · [[3 | 9]] |\n| unvollständiger Baum | nur die Pfade zeichnen, die zum Ereignis gehören |\n| Gegenereignis | P(Gegenereignis von E) = 1 − P(E), z. B. P(mindestens einmal) = 1 − P(keinmal) |\n\n**Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2)."
    },
    {
     "typ": "aufgaben",
@@ -818,8 +818,8 @@
  {
   "id": "v-m5-daten",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
+  "v": 3,
+  "neu": "Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.",
   "titel": "Daten darstellen",
   "beschr": "Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.",
   "schritte": [
@@ -841,7 +841,7 @@
    {
     "typ": "text",
     "titel": "Diagramme für Kategorien",
-    "text": "**Wie zeigt man Leas Tabelle als Diagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n| Diagramm | zeigt besonders gut |\n| Säulen- oder Balkendiagramm | die Häufigkeiten, gut zum Vergleichen |\n| Kreisdiagramm | die Anteile am Ganzen |\n| Prozentstreifen | die Anteile am Ganzen, platzsparend |\n\nIm Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 360°:\n\n> **Winkel im Kreisdiagramm**\n> ~ Winkel = h · 360°\n> Beim Bus: 0,35 · 360° = 126°.\n\nIm Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang."
+    "text": "**Wie zeigt man Leas Tabelle als Diagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n| Diagramm | zeigt besonders gut |\n| Säulen- oder Balkendiagramm | die Häufigkeiten, gut zum Vergleichen |\n| Kreisdiagramm | die Anteile am Ganzen |\n| Prozentstreifen | die Anteile am Ganzen, platzsparend |\n\nIm Kreisdiagramm gehört zu jeder Ausprägung ein Winkel, der ganze Kreis hat 360°. Den Bus nehmen 35 % der Befragten, also h = 0,35. Sein Winkel ist 35 % des ganzen Kreises:\n\n~ 0,35 · 360° = 126°\n\n> **Winkel im Kreisdiagramm**\n> Gehört zu einer Ausprägung die relative Häufigkeit h, dann ist ihr Winkel\n> ~ Winkel = h · 360°\n\nIm Prozentstreifen ist es genauso mit der Länge: Bei einem 10 cm langen Streifen ist der Abschnitt für den Bus 0,35 · 10 cm = 3,5 cm lang."
    },
    {
     "typ": "aufgaben",
@@ -972,8 +972,8 @@
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 2,
+  "neu": "Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
@@ -990,7 +990,7 @@
    {
     "typ": "text",
     "titel": "Die Quartile",
-    "text": "**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**\n\n[[Klick]]\n\n[[Bild quartile]]\n\nDer Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:\n\n| Kennzahl | Berechnung | bei Lea |\n| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |\n| Median | Mitte der ganzen Liste | 24,5 min |\n| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |\n\nMindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule.\n\n> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.\n> ~ Quartilsabstand = q₃ − q₁\n> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte. Bei Lea ist der Quartilsabstand 31 − 15 = 16 min.\n\nBeispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11."
+    "text": "**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**\n\n[[Klick]]\n\n[[Bild quartile]]\n\nDer Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:\n\n| Kennzahl | Berechnung | bei Lea |\n| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |\n| Median | Mitte der ganzen Liste | 24,5 min |\n| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |\n\nMindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule. Zwischen q₁ und q₃ liegt die mittlere Hälfte der Werte. Dieser Bereich heißt **Quartilsabstand**, bei Lea ist er\n\n~ 31 − 15 = 16 min\n\nBei einer ungeraden Anzahl gehört der Median zu keiner Hälfte. Beispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11.\n\n> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.\n> ~ Quartilsabstand = q₃ − q₁\n> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte."
    },
    {
     "typ": "text",

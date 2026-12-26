@@ -6065,8 +6065,8 @@ function bmSim(box,ohne){
     if(ruhig()){for(let j=0;j<k;j++)eins();sperre(false);mal();return}
     let rest=k;const pro=Math.max(1,Math.ceil(k/30));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
   mal()}
-ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
-ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Rechts: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSim(box,true)}};
+ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). „1-mal spielen“ zeigt ein Spiel Zug für Zug: Der Punkt fährt im Baum mit. Unter dem Baum: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad vorkam und seine relative Häufigkeit h.',init(box){bmSimAb(box,false)}};
+ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. „1-mal spielen“ zeigt ein Spiel Zug für Zug. Unter dem Baum: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSimAb(box,true)}};
 
 /* ---------- patch118: M5 Beschreibende Statistik, Lernpfad „Daten darstellen“ (WS 1.1, WS 1.2, Johannes 26.12., 08:05) ----------
    Datensatz der Umfrage am Abendgymnasium: Anfahrtszeit von 20 Studierenden in Minuten (Mittel 25, Median 24,5, q₁ 15, q₃ 31).
@@ -6760,6 +6760,116 @@ ANIM.gummiziehen={unter:'Nora zieht ein Gummibärli, legt es zurück und zieht n
   const c=animCtl(box);animBtn(c,'1 Spiel',einSpiel);animBtn(c,'100 Spiele',hundert);animBtn(c,'Neu starten',()=>{if(busy)return;G=[];z1=z2=null;delete pf.dataset.viele;mal();text()});
   mal();text()}};
 
+/* ---------- patch136: Baumdiagramme von oben nach unten (Johannes 26.12., 17:38 „wie in den meisten Schulbüchern“; links → rechts nur, wo übersichtlicher, z. B. Bens Trefferfolgen in M6)
+   und schrittweises Ziehen in baum-mit / baum-ohne (17:38: „Nora ziehen lassen, dann fährt der Punkt im Baum einen Schritt, dann 2. Bärli und Punkt fährt weiter“).
+   bmBaumAb(o): wie bmBaum, aber die Stufen liegen untereinander. o.L / o.R = Bereich der Blätter (waagrecht), o.y0 = Höhe der Wurzel, o.dy = Abstand der Stufen,
+   o.kopf = Namen der Stufen links (o.kx, o.ka = Ausrichtung), o.endKopf / o.endDy = Zeile unter den Blättern (end: Text, Text mit \n oder Bruch ['12','90']). */
+function bmBaumAb(o){const L=o.L??120,R=o.R??540,y0=o.y0??40,dy=o.dy??80,fs=o.fs||15,kx=o.kx??12,ka=o.ka||'start',eD=o.endDy??30;
+  const bl=k=>k.c&&k.c.length?k.c.reduce((s,c)=>s+bl(c),0):(k.stub?0.6:1);const sp=(R-L)/bl(o.wurzel);let acc=0,tief=0;
+  const pos=(k,d)=>{k.d=d;k.y=y0+d*dy;tief=Math.max(tief,d);if(k.c&&k.c.length){k.c.forEach(c=>pos(c,d+1));k.x=(k.c[0].x+k.c[k.c.length-1].x)/2}else{const w=k.stub?0.6:1;k.x=L+sp*(acc+w/2);acc+=w}};
+  pos(o.wurzel,0);let s='';
+  (o.kopf||[]).forEach((t,i)=>{s+=svgT(kx,y0+(i+1)*dy+5,t,{s:13,a:ka,c:'#555'})});
+  if(o.endKopf)s+=svgT(kx,y0+tief*dy+eD+5,o.endKopf,{s:13,a:ka,c:'#555'});
+  const ast=(a,k)=>{const y1=a.y+(a.d===0?6:12),y2=k.y-15,x1=a.x,x2=k.x,hl=k.hl,col=k.stub?'#aab7b8':hl?BM_HL:'#7f8c8d';
+    s+=svgL(x1,y1,k.stub?x1+(x2-x1)*0.82:x2,k.stub?y1+(y2-y1)*0.82:y2,col,hl?3.6:1.8,k.stub?'5 5':'');
+    if(k.p!=null){const mx=(x1+x2)/2,my=(y1+y2)/2,ri=x2>x1+2?1:x2<x1-2?-1:1,pc=k.stub?'#7f8c8d':hl?BM_HL:'#222',kk=(x2-x1)/((y2-y1)||1),fr=Array.isArray(k.p);
+      /* Beschriftung neben den Ast setzen, ohne ihn zu berühren: Kasten hw × hh, Abstand 5 */
+      const hw=fr?(Math.max(String(k.p[0]).length,String(k.p[1]).length)*14*0.56+8)/2:String(k.p).length*14*0.28,hh=fr?17:8,cy=my-(fr?0:2);
+      const X=y=>mx+kk*(y-my),lo=Math.min(X(cy-hh),X(cy+hh)),hi=Math.max(X(cy-hh),X(cy+hh)),cx=ri<0?lo-hw-5:hi+hw+5;
+      if(fr)s+=svgFr(cx,cy,k.p[0],k.p[1],{s:14,c:pc,b:hl?1:0});
+      else s+=svgT(cx,cy+5,k.p,{s:14,a:'middle',c:pc,b:hl?1:0})}
+    if(k.stub){s+=svgT(x1+(x2-x1)*0.9,k.y+2,k.t,{s:fs-1,a:'middle',c:'#95a5a6'});return}
+    s+=svgT(k.x,k.y+5,k.t,{s:fs+1,a:'middle',b:1,c:k.col||'#222'});
+    if(k.c&&k.c.length)k.c.forEach(c=>ast(k,c));
+    else if(k.end!=null){const ey=k.y+eD,ec=hl?BM_HL:'#222';
+      if(Array.isArray(k.end))s+=svgFr(k.x,ey,k.end[0],k.end[1],{s:14,c:ec,b:hl?1:0});
+      else String(k.end).split('\n').forEach((z,j)=>{s+=svgT(k.x,ey+5+j*18,z,{s:14,a:'middle',c:ec,b:hl?1:0})})}};
+  s+=`<circle cx="${o.wurzel.x.toFixed(1)}" cy="${o.wurzel.y}" r="5" fill="#222"/>`;
+  o.wurzel.c.forEach(c=>ast(o.wurzel,c));return s}
+
+/* Simulation: Nora (mit Zurücklegen) bzw. Tom (ohne, er isst das erste) zieht zwei Gummibärli aus der Schüssel (4 rote, 6 gelbe, wie in der Animation gummiziehen).
+   „1-mal spielen“: Gummibärli springt auf „1. Zug“, der Punkt fährt im Baum eine Stufe hinunter, zurücklegen bzw. aufessen, 2. Zug, der Punkt fährt weiter, der Pfad zählt.
+   10-, 100-, 1 000-mal: schnell, ohne Flug. Unter dem Baum: Pfad, P, Anzahl, h. */
+function bmSimAb(box,ohne){
+  box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const d1=animCtl(box);d1.classList.add('anim-haupt');
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const ruhig=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const wer=ohne?'Tom':'Nora',P1=0.4,P2=f=>ohne?(f?3/9:4/9):0.4,pfade=[[1,1],[1,0],[0,1],[0,0]];
+  const PT=ohne?[['12','90'],['24','90'],['24','90'],['30','90']]:['0,16','0,24','0,24','0,36'];
+  const N=['(r, r)','(r, g)','(g, r)','(g, g)'],W=['zuerst rot, dann rot','zuerst rot, dann gelb','zuerst gelb, dann rot','zuerst gelb, dann gelb'];
+  /* Schüssel: Zeichnung wie gummiziehen, halb so groß; SB = Lage der Gummibärli im Bild */
+  const TX=-8,TY=30,SK=0.42,SB=GZ_B.map(([x,y,r])=>[TX+SK*x,TY+SK*y,r]),SL=[[34,172],[94,172]],rot=i=>GZ_B[i][2]===1;
+  let n=0,cnt=[0,0,0,0],last=-1,busy=false,dot=null,weg=0,akt=-1,z=[null,null],alt=[false,false],raus=new Set(),flug=null,ess=null;
+  const zieh=()=>{const a=Math.random()<P1?1:0,b=Math.random()<P2(a)?1:0;return pfade.findIndex(q=>q[0]===a&&q[1]===b)};
+  const eins=()=>{const i=zieh();cnt[i]++;n++;last=i;return i};
+  const B=[];const kn=(t,k,pri)=>{const b=animBtn(d1,t,()=>los(k));if(pri)b.classList.add('pri');B.push([b,k])};
+  kn('1-mal spielen',1,true);kn('10-mal',10);kn('100-mal',100);kn('1 000-mal',1000);
+  const kr=animBtn(d1,'Neu starten',()=>{if(busy)return;n=0;cnt=[0,0,0,0];last=-1;weg=0;akt=-1;z=[null,null];alt=[false,false];raus.clear();mal();text()});
+  const sperre=v=>{busy=v;B.forEach(([b,k])=>{b.disabled=v||n+k>20000});kr.disabled=v};
+  function baum(){const h1=j=>busy?(weg>=1&&Math.floor(akt/2)===j):(last>=0&&Math.floor(last/2)===j),h2=i=>busy?(weg>=2&&akt===i):last===i;
+    const fr=(a,b)=>ohne?[String(a),String(b)]:abZ(a/b,1);
+    return {wurzel:{c:[bmK('r',fr(4,10),[bmK('r',ohne?['3','9']:'0,4',null,{hl:h2(0)}),bmK('g',ohne?['6','9']:'0,6',null,{hl:h2(1)})],{hl:h1(0)}),
+      bmK('g',fr(6,10),[bmK('r',ohne?['4','9']:'0,4',null,{hl:h2(2)}),bmK('g',ohne?['5','9']:'0,6',null,{hl:h2(3)})],{hl:h1(1)})]}}}
+  const BO={L:150,R:470,y0:36,dy:80};
+  function mal(){let s='';
+    s+=svgT(8,22,'n = '+abZ(n,0)+(n===1?' Spiel':' Spiele'),{s:17,b:1});
+    /* Schüssel */
+    s+=`<g transform="translate(${TX},${TY}) scale(${SK})"><path d="M35 78 C40 150 100 190 170 190 C240 190 300 150 305 78 A135 20 0 0 0 35 78 Z" fill="#eaf2f8" stroke="#5499c7" stroke-width="3"/></g>`;
+    SB.forEach(([x,y,r],i)=>{if(!raus.has(i))s+=bmBaer(x,y,i===9?5.5:6.3,r?GZ_R:GZ_Y)});
+    s+=`<g transform="translate(${TX},${TY}) scale(${SK})"><path d="M305 78 A135 20 0 0 1 35 78" fill="none" stroke="#5499c7" stroke-width="3"/></g>`;
+    s+=svgT(64,52,ohne&&raus.size?'noch 9 Gummibärli':'4 rote, 6 gelbe',{s:13,a:'middle',c:'#555'});
+    ['1. Zug','2. Zug'].forEach((t,k)=>{const [x,y]=SL[k];s+=`<rect x="${x-26}" y="${y-26}" width="52" height="52" rx="8" fill="#fff" stroke="#95a5a6" stroke-width="1.5" stroke-dasharray="5 4"/>`+svgT(x,y-33,t,{s:13,a:'middle',b:1,c:'#555'});
+      if(z[k]!=null&&!(ess&&k===0)){const b=bmBaer(x,y+6,14,rot(z[k])?GZ_R:GZ_Y);s+=alt[k]?`<g opacity="0.3">${b}</g>`:b}});
+    if(ess){const g=Math.max(0.01,1-ess.u);s+=bmBaer(SL[0][0],SL[0][1]+6,14*g,rot(z[0])?GZ_R:GZ_Y)+svgT(SL[0][0]+6,SL[0][1]-6-18*ess.u,'mampf!',{s:14,a:'middle',b:1,c:'#7b241c'})}
+    if(flug){const u=Math.min(1,flug.u),e=u<0.5?2*u*u:1-2*(1-u)*(1-u),x=flug.x0+(flug.x1-flug.x0)*e,y=flug.y0+(flug.y1-flug.y0)*e-30*Math.sin(Math.PI*u),g=flug.s0+(flug.s1-flug.s0)*e;s+=bmBaer(x,y,g,rot(flug.i)?GZ_R:GZ_Y)}
+    /* Baum und Tabelle darunter */
+    const t=baum();s+=bmBaumAb(Object.assign({},BO,t));const Lf=t.wurzel.c.flatMap(k=>k.c);
+    s+=svgL(100,214,466,214,'#d5d8dc',1.2);
+    const RY={pfad:238,p:266,anz:296,h:324};
+    s+=svgT(146,RY.pfad,'Pfad',{s:13,a:'end',c:'#555'})+svgT(146,RY.p,'P',{s:14,a:'end',c:'#555',b:1})+svgT(146,RY.anz,'Anzahl',{s:13,a:'end',c:'#555'})+svgT(146,RY.h,'h',{s:14,a:'end',c:'#555',b:1});
+    Lf.forEach((k,i)=>{const hl=busy?(weg>=2&&akt===i):last===i,c=hl?BM_HL:'#222';
+      s+=svgT(k.x,RY.pfad,N[i],{s:14,a:'middle',c,b:hl?1:0});
+      s+=Array.isArray(PT[i])?svgFr(k.x,RY.p-5,PT[i][0],PT[i][1],{s:13,c}):svgT(k.x,RY.p,PT[i],{s:14,a:'middle',c});
+      s+=svgT(k.x,RY.anz,abZ(cnt[i],0),{s:14,a:'middle',c,b:hl?1:0})+svgT(k.x,RY.h,n?abZ(cnt[i]/n,3):'–',{s:14,a:'middle',c,b:hl?1:0})});
+    if(dot)s+=`<circle cx="${dot[0].toFixed(1)}" cy="${dot[1].toFixed(1)}" r="8" fill="${dot[2]}" stroke="#222" stroke-width="1.5"/>`;
+    const al=`Schüssel mit 4 roten und 6 gelben Gummibärli, darunter die Felder 1. Zug und 2. Zug. Rechts ein Baumdiagramm von oben nach unten mit den Pfaden (r, r), (r, g), (g, r), (g, g); unter jedem Pfad seine Wahrscheinlichkeit P, die Anzahl in der Simulation und die relative Häufigkeit h. Bisher ${n} Spiele.`;
+    gd.innerHTML=`<svg viewBox="0 0 470 336" width="470" height="336" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(a,b){if(a!=null){pf.textContent=a;pd.textContent=b||'';return}
+    if(!n){pf.textContent='Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?';pd.textContent='Drück „1-mal spielen“ und schau zu, wie der Punkt im Baum mitfährt.';return}
+    if(n<=10&&last>=0){pf.textContent=`Pfad ${N[last]}: ${W[last]}`;pd.textContent=`Bisher ${n} ${n===1?'Spiel':'Spiele'}, davon ${cnt[0]}-mal beide rot.`;return}
+    pf.textContent=`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}`;pd.textContent=`Die Multiplikationsregel sagt P(r, r) = ${ohne?'12/90 ≈ 0,133':'0,16'}. Je mehr Spiele, desto näher liegt h bei P.`}
+  const warte=ms=>new Promise(r=>setTimeout(r,ms));
+  const lauf=(dauer,f)=>new Promise(res=>{const t0=performance.now();const st=now=>{if(!box.isConnected){res();return}const u=Math.min(1,(now-t0)/dauer);f(u);mal();if(u<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
+  const fliege=(i,x0,y0,s0,x1,y1,s1,dauer)=>{flug={i,x0,y0,s0,x1,y1,s1,u:0};return lauf(dauer,u=>{flug.u=u}).then(()=>{flug=null})};
+  const fahre=(p,q,col,dauer)=>lauf(dauer,u=>{const e=u<0.5?2*u*u:1-2*(1-u)*(1-u);dot=[p.x+(q.x-p.x)*e,p.y+(q.y-p.y)*e,col]}).then(()=>{dot=null});
+  async function einSpiel(){
+    raus.clear();z=[null,null];alt=[false,false];weg=0;akt=-1;
+    const i=Math.floor(Math.random()*10);let j=Math.floor(Math.random()*(ohne?9:10));if(ohne&&j>=i)j++;
+    const a=rot(i)?1:0,b=rot(j)?1:0,k=pfade.findIndex(q=>q[0]===a&&q[1]===b);akt=k;
+    const t=baum();bmBaumAb(Object.assign({},BO,t));const w=t.wurzel,k1=w.c[a?0:1],k2=k1.c[b?0:1];
+    text(`${wer} zieht das 1. Gummibärli …`);
+    raus.add(i);await fliege(i,SB[i][0],SB[i][1],6.3,SL[0][0],SL[0][1]+6,14,650);z[0]=i;mal();
+    text(`1. Zug: ${a?'rot':'gelb'}`,`Im Baum geht der Punkt den Ast ${ohne?(a?'4/10':'6/10'):(a?'0,4':'0,6')} hinunter zu ${a?'r':'g'}.`);await warte(250);
+    await fahre(w,k1,a?BM_R:BM_G,700);weg=1;mal();await warte(350);
+    if(ohne){text('Tom isst das 1. Gummibärli auf.','Jetzt sind nur noch 9 Gummibärli in der Schüssel, '+(a?'davon 3 rote.':'davon 4 rote.'));await warte(300);
+      ess={u:0};await lauf(650,u=>{ess.u=u});ess=null;alt[0]=true;mal()}
+    else{text(`${wer} legt das Gummibärli zurück.`,'In der Schüssel sind wieder 4 rote und 6 gelbe.');alt[0]=true;
+      await fliege(i,SL[0][0],SL[0][1]+6,14,SB[i][0],SB[i][1],6.3,450);raus.delete(i);mal()}
+    await warte(250);text(`${wer} zieht das 2. Gummibärli …`);
+    raus.add(j);await fliege(j,SB[j][0],SB[j][1],6.3,SL[1][0],SL[1][1]+6,14,650);z[1]=j;mal();
+    text(`2. Zug: ${b?'rot':'gelb'}`,'Der Punkt fährt eine Stufe weiter hinunter.');await warte(250);
+    await fahre(k1,k2,b?BM_R:BM_G,700);weg=2;cnt[k]++;n++;last=k;
+    if(!ohne)raus.delete(j);sperre(false);mal();text()}
+  function los(k){if(busy)return;sperre(true);
+    if(k===1&&!ruhig()){einSpiel();return}
+    raus.clear();z=[null,null];alt=[false,false];weg=0;akt=-1;
+    if(ruhig()){for(let j=0;j<k;j++)eins();sperre(false);mal();text();return}
+    let rest=k;const pro=Math.max(1,Math.ceil(k/30));text(`${wer} spielt ${abZ(k,0)}-mal …`);
+    const st=()=>{if(!box.isConnected)return;for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal();if(rest>0)requestAnimationFrame(st);else{sperre(false);mal();text()}};requestAnimationFrame(st)}
+  mal();text()}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -7043,21 +7153,21 @@ const BILDER={
    o+=svgT(360,46,'10 Gummibärli',{s:16,b:1});
    o+=bmBaer(378,96,14,R)+svgT(404,104,'4 rote',{s:16});
    o+=bmBaer(378,150,14,Y)+svgT(404,158,'6 gelbe',{s:16});return o}},
- 'baum-genau1':{h:300,alt:'Baumdiagramm für zwei Gummibärli mit Zurücklegen. Erste Stufe: rot 0,4, gelb 0,6; zweite Stufe wieder rot 0,4, gelb 0,6. Die Pfade rot-gelb und gelb-rot sind blau markiert, beide mit 0,4 mal 0,6 gleich 0,24.',
+ 'baum-genau1':{w:420,h:262,alt:'Baumdiagramm für zwei Gummibärli mit Zurücklegen, es wächst von oben nach unten. Erste Stufe: rot 0,4, gelb 0,6; zweite Stufe wieder rot 0,4, gelb 0,6. Die Pfade rot-gelb und gelb-rot sind blau markiert, beide mit 0,4 mal 0,6 gleich 0,24.',
   unter:'Zu „genau ein rotes“ gehören die blau markierten Pfade (r, g) und (g, r). r steht für rot, g für gelb.',
-  svg(){return bmBaum({T:62,B:292,x0:28,dx:140,kopf:['1. Gummibärli','2. Gummibärli'],endKopf:'P(Pfad)',
-    wurzel:{c:[bmK('r','0,4',[bmK('r','0,4',null,{end:'0,4 · 0,4 = 0,16'}),bmK('g','0,6',null,{hl:true,end:'0,4 · 0,6 = 0,24'})],{hl:true}),
-               bmK('g','0,6',[bmK('r','0,4',null,{hl:true,end:'0,6 · 0,4 = 0,24'}),bmK('g','0,6',null,{end:'0,6 · 0,6 = 0,36'})],{hl:true})]}})}},
- 'baum-ohne':{h:320,alt:'Baumdiagramm für zwei Gummibärli ohne Zurücklegen. Erste Stufe: rot 4 Zehntel, gelb 6 Zehntel. Nach rot: rot 3 Neuntel, gelb 6 Neuntel. Nach gelb: rot 4 Neuntel, gelb 5 Neuntel. Pfadwahrscheinlichkeiten 12, 24, 24 und 30 Neunzigstel. Der Pfad rot-rot ist blau markiert.',
+  svg(){return bmBaumAb({L:72,R:416,y0:30,dy:80,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:34,
+    wurzel:{c:[bmK('r','0,4',[bmK('r','0,4',null,{end:'0,4 · 0,4\n= 0,16'}),bmK('g','0,6',null,{hl:true,end:'0,4 · 0,6\n= 0,24'})],{hl:true}),
+               bmK('g','0,6',[bmK('r','0,4',null,{hl:true,end:'0,6 · 0,4\n= 0,24'}),bmK('g','0,6',null,{end:'0,6 · 0,6\n= 0,36'})],{hl:true})]}})}},
+ 'baum-ohne':{w:420,h:262,alt:'Baumdiagramm für zwei Gummibärli ohne Zurücklegen, es wächst von oben nach unten. Erste Stufe: rot 4 Zehntel, gelb 6 Zehntel. Nach rot: rot 3 Neuntel, gelb 6 Neuntel. Nach gelb: rot 4 Neuntel, gelb 5 Neuntel. Pfadwahrscheinlichkeiten 12, 24, 24 und 30 Neunzigstel. Der Pfad rot-rot ist blau markiert.',
   unter:'Ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Probe: 12 + 24 + 24 + 30 = 90, alle Pfade zusammen ergeben 1.',
-  svg(){return bmBaum({T:66,B:310,x0:28,dx:150,kopf:['1. Gummibärli','2. Gummibärli'],endKopf:'P(Pfad)',endX:40,
+  svg(){return bmBaumAb({L:72,R:416,y0:30,dy:84,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:40,
     wurzel:{c:[bmK('r',['4','10'],[bmK('r',['3','9'],null,{hl:true,end:['12','90']}),bmK('g',['6','9'],null,{end:['24','90']})],{hl:true}),
                bmK('g',['6','10'],[bmK('r',['4','9'],null,{end:['24','90']}),bmK('g',['5','9'],null,{end:['30','90']})])]}})}},
- 'baum-fest':{h:270,alt:'Unvollständiges Baumdiagramm für drei Stände: Dosenwerfen, Torwand, Ringwerfen. Gezeichnet sind nur die drei Pfade mit genau zwei Gewinnen: G G N mit 0,5 mal 0,4 mal 0,8 gleich 0,16, G N G mit 0,5 mal 0,6 mal 0,2 gleich 0,06 und N G G mit 0,5 mal 0,4 mal 0,2 gleich 0,04.',
+ 'baum-fest':{w:440,h:316,alt:'Unvollständiges Baumdiagramm für drei Stände, es wächst von oben nach unten: Dosenwerfen, Torwand, Ringwerfen. Gezeichnet sind nur die drei Pfade mit genau zwei Gewinnen: G G N mit 0,5 mal 0,4 mal 0,8 gleich 0,16, G N G mit 0,5 mal 0,6 mal 0,2 gleich 0,06 und N G G mit 0,5 mal 0,4 mal 0,2 gleich 0,04.',
   unter:'Unvollständiger Baum: nur die Pfade mit genau zwei Gewinnen. G steht für Gewinn, N für kein Gewinn.',
-  svg(){return bmBaum({T:66,B:262,x0:22,dx:112,kopf:['Dosenwerfen','Torwand','Ringwerfen'],endKopf:'P(Pfad)',endX:26,
-    wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8 = 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2 = 0,06'})])]),
-               bmK('N','0,5',[bmK('G','0,4',[bmK('G','0,2',null,{end:'0,5 · 0,4 · 0,2 = 0,04'})])])]}})}},
+  svg(){return bmBaumAb({L:96,R:436,y0:28,dy:72,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:34,
+    wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8\n= 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2\n= 0,06'})])]),
+               bmK('N','0,5',[bmK('G','0,4',[bmK('G','0,2',null,{end:'0,5 · 0,4 · 0,2\n= 0,04'})])])]}})}},
  baustein:{h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
   unter:'Ein Klemmbaustein mit 2 × 4 Noppen kann auf vier Arten landen. Diese Lagen sind sicher nicht gleich wahrscheinlich.',
   svg(){const S=22,C=0.8660,r=0.3,hN=0.21;let s='';
@@ -7478,15 +7588,11 @@ const BILDER={
    o+=svgT(265,316,'Ankathete von α',{s:17,b:1,a:'middle',c:'#1f4e9e'})+svgT(458,178,'Gegenkathete',{s:17,b:1,a:'end',c:'#c0392b'})+svgT(458,200,'von α',{s:17,b:1,a:'end',c:'#c0392b'});
    o+=svgT(255,168,'Hypotenuse',{s:17,b:1,a:'middle',c:'#1e8449',r:-26});
    o+=svgT(40,300,'A',{s:17,b:1})+svgT(482,302,'C',{s:17,b:1})+svgT(482,84,'B',{s:17,b:1});return o}},
- baum:{alt:'Baumdiagramm für zwei Würfe: Jeder Ast teilt sich in Sechs mit Wahrscheinlichkeit ein Sechstel und keine Sechs mit fünf Sechstel. Der Pfad Sechs und Sechs ist rot markiert.',
+ baum:{w:440,h:262,alt:'Baumdiagramm für zwei Würfe, es wächst von oben nach unten: Jeder Ast teilt sich in Sechs mit Wahrscheinlichkeit ein Sechstel und keine Sechs mit fünf Sechstel. Der Pfad Sechs und Sechs ist blau markiert, darunter ein Sechsunddreißigstel.',
   unter:'Entlang eines Pfades multiplizieren: P(zwei Sechser) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]].',
-  svg(){const g='#888',r='#c0392b';let o='';
-   o+=svgT(96,22,'1. Wurf',{s:14,a:'middle',c:'#555'})+svgT(330,22,'2. Wurf',{s:14,a:'middle',c:'#555'});
-   o+=svgL(44,175,200,95,r,4)+svgL(44,175,200,255,g,2)+svgL(226,90,404,52,r,4)+svgL(226,95,404,135,g,2)+svgL(272,250,404,212,g,2)+svgL(272,255,404,295,g,2);
-   o+=`<circle cx="40" cy="175" r="6" fill="#222"/>`;
-   o+=svgT(206,100,'6',{s:18,b:1,c:r})+svgT(206,260,'keine 6',{s:17})+svgT(410,58,'6',{s:18,b:1,c:r})+svgT(410,140,'keine 6',{s:17})+svgT(410,218,'6',{s:17})+svgT(410,300,'keine 6',{s:17});
-   o+=svgFr(100,118,'1','6',{s:15,c:r,b:1})+svgFr(100,246,'5','6',{s:15})+svgFr(306,56,'1','6',{s:15,c:r,b:1})+svgFr(296,140,'5','6',{s:15})+svgFr(330,210,'1','6',{s:15})+svgFr(330,296,'5','6',{s:15});
-   o+=svgT(440,58,'P =',{s:16,b:1,c:r})+svgFr(500,58,'1','36',{s:16,b:1,c:r});return o}},
+  svg(){return bmBaumAb({L:66,R:436,y0:30,dy:84,kopf:['1. Wurf','2. Wurf'],endKopf:'P',endDy:42,
+    wurzel:{c:[bmK('6',['1','6'],[bmK('6',['1','6'],null,{hl:true,end:['1','36']}),bmK('keine 6',['5','6'])],{hl:true}),
+               bmK('keine 6',['5','6'],[bmK('6',['1','6']),bmK('keine 6',['5','6'])])]}})}},
  pyramide:{alt:'Eine Pyramide mit quadratischer Grundfläche, 6 m lang und 6 m breit, und 6 m hoch. In der Höhe x ist sie waagrecht durchgeschnitten: Der Querschnitt ist ein orange gefärbtes Quadrat mit der Seitenlänge 6 − x.',
   unter:'Pyramide mit quadratischer Grundfläche 6 m × 6 m und Höhe 6 m. In der Höhe x ist der Querschnitt ein Quadrat mit der Seitenlänge 6 − x.',
   svg(){const s=36,P=(X,Y,Z)=>[280+s*(X+0.42*Y),284-s*(Z+0.28*Y)],A=P(-3,-3,0),B=P(3,-3,0),C=P(3,3,0),D=P(-3,3,0),S=P(0,0,6),O=P(0,0,0),z=2,a=P(-2,-2,z),b=P(2,-2,z),c=P(2,2,z),d=P(-2,2,z),M=P(0,0,z);
@@ -7531,7 +7637,7 @@ const BILDER={
    o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
-  return`<div class="pgraph graph bild"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 ${b.h||340}" width="560" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
+  return`<div class="pgraph graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
@@ -8419,7 +8525,8 @@ const SK_KURZ = {
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
   'v-m5-mehrstufig': [
-    '¶Spiel 100-mal und dann 1 000-mal'
+    '¶Spiel 100-mal und dann 1 000-mal',
+    '¶**Spiel 1-mal und schau zu:**'
   ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
@@ -8536,7 +8643,7 @@ const SK_KURZ = {
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
   /* M5 */
-  'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
+  'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Unter jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
