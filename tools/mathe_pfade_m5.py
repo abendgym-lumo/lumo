@@ -1056,27 +1056,27 @@ if _V3_FERTIG:
               'schritte': _s})
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
-PKV_M5 = 1
-PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
+PKV_M5 = 2
+PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'mehrstufig': (2, 'Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
-             'grundbegriffe': (2, 'Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
+PKV_EIGEN = {'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+             'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
   ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
-   ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
+   ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-k1', 'm5-pk-gb-k2', 'm5-pk-gb-k3', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2']),
   ('mehrstufig', 'Mehrstufige Zufallsexperimente',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-mz-muenze', 'm5-pk-mz-urne', 'm5-pk-mz-k1', 'm5-pk-mz-k2', 'm5-pk-mz-k3', 'm5-pk-mz-zuord', 'm5-pk-mz-2aus5', 'm5-pk-mz-luecke', 'm5-pk-mz-quiz', 'm5-pk-mz-param', 'm5-pk-mz-t2']),
   ('daten', 'Daten darstellen',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
   ('zentral', 'Mittelwert, Median und Modus',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-k1', 'm5-pk-zm-k2', 'm5-pk-zm-k3', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),
   ('streuung', 'Streuung und Boxplot',
-   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m5-pk-sb-spannweite', 'm5-pk-sb-quartile', 'm5-pk-sb-k1', 'm5-pk-sb-k2', 'm5-pk-sb-k3', 'm5-pk-sb-2aus5', 'm5-pk-sb-luecke', 'm5-pk-sb-boxplot', 'm5-pk-sb-zuord', 'm5-pk-sb-varianz', 'm5-pk-sb-t2'])]
 if _V3_FERTIG:
   _PK_LISTE.append(('vektoren3d', 'Vektoren im Raum',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten und Abständen im Raum, dann Typ 1 zu Spat, parallel und normal und eine Typ-2-Aufgabe auf Maturaniveau (Glaspyramide).',
