@@ -7063,35 +7063,51 @@ ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt
   function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA,X=r3Add(D.P,D.r,t);
     const [p0,p1]=r3Bahn(D,0,10);s+=r3L(P,p0,p1,D.c,1.4,'6 5')+r3L(P,p0,X,D.c,3)+r3Pkt(P,D.P,D.c,4);
     const q0=P(D.P);s+=abT(q0[0],q0[1]+18,'Start (10 | 0 | 0)',{s:12,a:'middle',c:D.c});
-    s+=r3DrohneAn(P,X,D.c,'X('+abZ(t)+') = '+r3P(X));
+    s+=r3DrohneAn(P,X,D.c,t>0?'X('+abZ(t)+') = '+r3P(X):'');
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Paketdrohne nach ${abZ(t)} Sekunden im Punkt ${r3P(X)}, ${abZ(X[2])} m hoch.">${s}</svg>`;
-    pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`}
+    pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=t>0?`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`:'Die Drohne steht am Start. Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher.'}
   const c=animCtl(box);const sl=animSlider(c,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
   animBtn(c,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,2));
   [0,5,10].forEach(k=>animBtn(c,'t = '+k,()=>sl.set(k)));
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
-ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3). Wähle ein Paar, schau von oben und von der Seite und lass die Zeit laufen.',init(box){
-  box.classList.add('par');let paar='B',t=0,az=R3_DAZ,el=R3_DEL;
+ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3), t in Sekunden, Angaben in Metern. Der Knopf führt Schritt für Schritt durch beide Paare.',init(box){
+  box.classList.add('par');let st=0,t=0,az=R3_DAZ,el=R3_DEL,busy=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
-  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P,el>70);const A=R3_DA,D=paar==='B'?R3_DB:R3_DC;
+  const paar=()=>st>=4?'C':'B';
+  const TX=[['A und B: Kreuzen sich die Bahnen?','Die Drohnen A (blau) und B (orange) starten gleichzeitig. Am Boden sind ihre Schatten-Bahnen gestrichelt.'],
+    ['A und B von oben','Von oben sieht es aus, als würden sich die Bahnen kreuzen.'],
+    ['A und B von der Seite','Von der Seite sieht man: Über dem Kreuzungspunkt der Schatten ist B 20 m hoch, A nur 15 m. Die Bahnen haben keinen gemeinsamen Punkt und sind nicht parallel: Sie sind windschief.'],
+    ['A und B fliegen','Nach 5 s fliegt B genau 5 m über A hinweg. Knapp, aber kein Zusammenstoß.'],
+    ['A und C: schneidend','Drohne C (lila) startet in (50 | 24 | 0). Ihre Bahn schneidet die Bahn von A im Punkt S = (26 | 48 | 24).'],
+    ['A und C fliegen','Zusammenstoß! Beide Drohnen sind nach 8 s im Punkt S = (26 | 48 | 24).']];
+  const LB=['▶ Von oben schauen','▶ Von der Seite schauen','▶ Zeit laufen lassen','▶ Drohne C dazu','▶ Zeit laufen lassen','↺ Neu'];
+  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P,el>70);const A=R3_DA,D=paar()==='B'?R3_DB:R3_DC;
     [A,D].forEach(Q=>{const [p0,p1]=r3Bahn(Q,0,10);s+=r3L(P,p0,p1,Q.c,2.6)+r3L(P,[p0[0],p0[1],0],[p1[0],p1[1],0],Q.c,1,'4 4')});
     const XA=r3Add(A.P,A.r,t),XD=r3Add(D.P,D.r,t);
-    if(paar==='B'&&el<=70){const m=r3Add(A.P,A.r,5),n=r3Add(R3_DB.P,R3_DB.r,5);s+=r3L(P,m,n,'#c0392b',2,'4 3')+r3Pkt(P,m,'#c0392b',3.5)+r3Pkt(P,n,'#c0392b',3.5);const u=P(m),v=P(n);s+=abT(Math.min(u[0],v[0])-26,(u[1]+v[1])/2+5,'5 m',{s:14,a:'end',c:'#c0392b'})}
-    else{const S=r3Add(A.P,A.r,8);s+=r3Pkt(P,S,'#c0392b',4.5);const q=P(S);s+=abT(q[0]-16,q[1]+26,'S = (26 | 48 | 24)',{s:13,a:'end',c:'#c0392b'})}
-    const zus=paar==='C'&&Math.abs(t-8)<0.26;
-    s+=r3DrohneAn(P,XA,A.c,'A')+r3DrohneAn(P,XD,D.c,paar);
+    if(paar()==='B'&&st>=2&&el<=70){const m=r3Add(A.P,A.r,5),n=r3Add(R3_DB.P,R3_DB.r,5);s+=r3L(P,m,n,'#c0392b',2,'4 3')+r3Pkt(P,m,'#c0392b',3.5)+r3Pkt(P,n,'#c0392b',3.5);const u=P(m),v=P(n);s+=abT(Math.min(u[0],v[0])-26,(u[1]+v[1])/2+5,'5 m',{s:14,a:'end',c:'#c0392b'})}
+    if(paar()==='C'){const S=r3Add(A.P,A.r,8);s+=r3Pkt(P,S,'#c0392b',4.5);const q=P(S);s+=abT(q[0]-16,q[1]+26,'S = (26 | 48 | 24)',{s:13,a:'end',c:'#c0392b'})}
+    const zus=paar()==='C'&&Math.abs(t-8)<0.26;
+    s+=r3DrohneAn(P,XA,A.c,'A')+r3DrohneAn(P,XD,D.c,paar());
     if(zus){const q=P(XA);s+=r3Bumm(q[0],q[1]-6,1.4)}
-    const TX=paar==='B'?(el>80?'Von oben sieht es aus, als würden sich die Bahnen kreuzen.':'Von der Seite sieht man: Über dem Kreuzungspunkt ist B 20 m hoch, A nur 15 m. Die Bahnen sind windschief.')
-      :(zus?'Zusammenstoß! Beide Drohnen sind nach 8 s im Punkt S = (26 | 48 | 24).':'Die Bahnen schneiden einander im Punkt S = (26 | 48 | 24). A ist nach t = 8 s dort, C auch nach 8 s.');
-    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Bahnen der Drohnen A und ${paar} nach ${abZ(t)} Sekunden. ${esc(TX)}">${s}</svg>`;
-    pf.textContent=paar==='B'?'A und B: windschief':'A und C: schneidend';pd.textContent=`t = ${abZ(t)} s: A in ${r3P(XA)}, ${paar} in ${r3P(XD)}. ${TX}`}
-  const c=animCtl(box);animBtn(c,'A und B',()=>{paar='B';mal()});animBtn(c,'A und C',()=>{paar='C';mal()});
+    const tx=TX[st][1];
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Bahnen der Drohnen A und ${paar()} nach ${abZ(t)} Sekunden. ${esc(tx)}">${s}</svg>`;
+    const tr=Math.round(t*10)/10,YA=r3Add(A.P,A.r,tr),YD=r3Add(D.P,D.r,tr);pf.textContent=TX[st][0];pd.textContent=`t = ${abZ(tr)} s: A in ${r3P(YA)}, ${paar()} in ${r3P(YD)}. ${tx}`}
+  /* weicher Übergang von Ansicht und Zeit, Dauer D ms */
+  function geh(z,D,fertig){const a0={t,az,el},t0=performance.now();busy=true;
+    const ende=()=>{t=z.t??t;az=z.az??az;el=z.el??el;sa.i.value=az;busy=false;mal();fertig&&fertig()};
+    if(qgRuhig()){ende();return}
+    const f=n=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(n-t0)/D),e=z.t!=null?u:u<.5?2*u*u:1-2*(1-u)*(1-u);
+      if(z.t!=null)t=a0.t+(z.t-a0.t)*e;if(z.az!=null)az=a0.az+(z.az-a0.az)*e;if(z.el!=null)el=a0.el+(z.el-a0.el)*e;sa.i.value=az;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  function schritt(){if(busy)return;const n=st>=5?0:st+1;st=n;bt.textContent=LB[st];
+    if(n===0){t=0;az=R3_DAZ;el=R3_DEL;sa.i.value=az;mal()}
+    else if(n===1)geh({el:89},1200);
+    else if(n===2)geh({el:4,az:8},1400);
+    else if(n===3)geh({el:R3_DEL,az:R3_DAZ},900,()=>geh({t:10},5000));
+    else if(n===4){t=0;mal()}
+    else geh({t:8},4200)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});
-  animBtn(c,'Schräg',()=>{el=R3_DEL;az=R3_DAZ;sa.i.value=az;mal()});animBtn(c,'Von oben',()=>{el=89;mal()});animBtn(c,'Von der Seite',()=>{el=4;az=8;sa.i.value=8;mal()});
-  const c2=animCtl(box);const sl=animSlider(c2,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
-  animBtn(c2,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,1.6));
-  [5,8].forEach(k=>animBtn(c2,'t = '+k,()=>sl.set(k)));
   r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Bild: Liegt der Kran oder das Storchennest auf der Bahn? */
 function r3BildKran(){const P=r3Fit(r3DPts(),R3_DAZ,R3_DEL,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA;
@@ -9291,6 +9307,8 @@ const SK_FOTO = {
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
   betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
+  drohne3d: { k: ['t = 5'], t: 'Die Paketdrohne A nach 5 Sekunden: X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15), 15 m über dem Boden. Gestrichelt: der weitere Weg.' },
+  zweidrohnen: { k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (orange) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },

@@ -3230,6 +3230,125 @@ const BANK=[
  fe:{0:[['−1','Nicht die Koordinaten addieren: √(4 + 9 + 36) = √49 = 7.'],['49','Noch die Wurzel ziehen: √49 = 7.']],2:[['14','Auch das dritte Seil ist √(4 + 9 + 36) = 7 m lang: 3 · 7 = 21.']]},
  hint:'Seil = Vektor von S zum Anker, Länge = √(a₁² + a₂² + a₃²).',
  lsg:'a) [[→SA]] = A − S = [[vek 2; 3; −6]], |[[→SA]]| = √(4 + 9 + 36) = √49 = 7 m\nb) [[→SB]] = [[vek −3; 2; −6]], √(9 + 4 + 36) = 7 m\nc) [[→SC]] = [[vek −2; −3; −6]], ebenfalls 7 m; zusammen 21 m\nd) M = ((0 + 2) : 2 | (0 + 3) : 2 | (6 + 0) : 2) = (1 | 1,5 | 3)'},
+/* ===== M5 Geraden im Raum (AG 3.4 im R³), Lernpfad v-m5-geraden3d, Johannes 26.12.2026 ===== */
+{id:'m5-g3-punkte',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Punkte einer Geraden',text:'Gegeben ist g: X = (1 | −2 | 4) + t · [[vek 2; 1; −3]]. Berechne die Punkte von g für t = 2 und für t = −1.',
+ tab:[['','x','y','z'],['t = 2','?5','?0','?−2'],['t = −1','?−1','?−3','?7']],gen:0,
+ fb:['1 + 2 · 2','−2 + 2 · 1','4 + 2 · (−3)','1 + (−1) · 2','−2 + (−1) · 1','4 + (−1) · (−3)'],
+ fe:{2:[['10','Achte auf das Vorzeichen: 4 + 2 · (−3) = 4 − 6 = −2.']],3:[['3','Für t = −1 wird der Richtungsvektor abgezogen: 1 + (−1) · 2 = −1.']],5:[['1','Minus mal minus ist plus: 4 + (−1) · (−3) = 4 + 3 = 7.']]},
+ hint:'Setze t ein und rechne Koordinate für Koordinate: X = (1 | −2 | 4) + t · [[vek 2; 1; −3]].',
+ lsg:'t = 2: X = (1 + 4 | −2 + 2 | 4 − 6) = (5 | 0 | −2)\nt = −1: X = (1 − 2 | −2 − 1 | 4 + 3) = (−1 | −3 | 7)'},
+{id:'m5-g3-zwei',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Gerade durch zwei Punkte',text:'Die Gerade g geht durch A = (2 | −1 | 3) und B = (5 | 1 | −1). Berechne den Richtungsvektor [[→AB]] und den Punkt X von g: X = A + t · [[→AB]] für t = 2.',
+ tab:[['','[[→AB]]','X für t = 2'],['x','?3','?8'],['y','?2','?3'],['z','?−4','?−5']],gen:0,fol:{1:'2+2*c0',3:'-1+2*c2',5:'3+2*c4'},
+ fb:['5 − 2','2 + 2 · 3','1 − (−1)','−1 + 2 · 2','−1 − 3','3 + 2 · (−4)'],
+ fe:{0:[['-3','Spitze minus Schaft: B − A = 5 − 2 = 3.']],2:[['0','1 − (−1) = 1 + 1 = 2.'],['-2','Spitze minus Schaft: B − A = 1 − (−1) = 2.']],4:[['4','Spitze minus Schaft: B − A = −1 − 3 = −4.'],['2','−1 − 3 = −4.']]},
+ hint:'Richtungsvektor: Spitze minus Schaft, [[→AB]] = B − A. Dann X = A + 2 · [[→AB]].',
+ lsg:'[[→AB]] = B − A = [[vek 5 − 2; 1 + 1; −1 − 3]] = [[vek 3; 2; −4]]\nX = (2 | −1 | 3) + 2 · [[vek 3; 2; −4]] = (8 | 3 | −5)'},
+{id:'m5-g3-landung',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.4',ti:'Landung einer Drohne',text:'Eine Drohne fliegt geradlinig: X = (0 | 0 | 30) + t · [[vek 4; 4; −2]], t in Sekunden, Angaben in Metern. a) Berechne ihre Geschwindigkeit v in m/s. b) Nach wie vielen Sekunden landet sie am Boden (z = 0)? c) Berechne den Landepunkt L.',
+ formel:true,tab:[['a) v =','?6'],['b) t =','?15'],['c) L = (','?60','|','?60','|','?0',')']],gen:0,fol:{2:'4*c1',3:'4*c1'},
+ fe:{0:[['10','Nicht die Koordinaten addieren: √(4² + 4² + (−2)²) = √36 = 6.'],['36','Noch die Wurzel ziehen: √36 = 6.']],1:[['-15','Die Höhe nimmt ab: 30 − 2t = 0, also t = 15.'],['60','Die Höhe nimmt pro Sekunde um 2 m ab: 30 − 2t = 0 ergibt t = 15.']]},
+ hint:'Geschwindigkeit = Länge des Geschwindigkeitsvektors. Am Boden ist die 3. Koordinate 30 − 2t = 0.',
+ lsg:'a) |[[vek 4; 4; −2]]| = √(16 + 16 + 4) = √36 = 6 m/s\nb) 30 − 2t = 0, also t = 15 s\nc) L = (0 | 0 | 30) + 15 · [[vek 4; 4; −2]] = (60 | 60 | 0)'},
+{id:'m5-g3-liegt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = (1 | 0 | 2) + t · [[vek 2; 1; −1]]. Prüfe, ob die Punkte P = (7 | 3 | −1) und Q = (5 | 2 | 1) auf g liegen. Berechne dafür t aus jeder der drei Gleichungen I, II und III.',
+ tab:[['','t aus I','t aus II','t aus III'],['P','?3','?3','?3'],['Q','?2','?2','?1']],gen:0,
+ fb:['7 = 1 + 2t','3 = 0 + t','−1 = 2 − t','5 = 1 + 2t','2 = 0 + t','1 = 2 − t'],
+ fe:{2:[['-3','Aus −1 = 2 − t folgt t = 2 + 1 = 3.']],5:[['-1','Aus 1 = 2 − t folgt t = 1.'],['3','Aus 1 = 2 − t folgt t = 2 − 1 = 1.']]},
+ hint:'Punkt für X einsetzen: drei Gleichungen, aus jeder ein t. Dreimal dasselbe t heißt: Der Punkt liegt auf g.',
+ lsg:'P: 7 = 1 + 2t ergibt t = 3, 3 = t ergibt t = 3, −1 = 2 − t ergibt t = 3. Dreimal t = 3: P liegt auf g.\nQ: 5 = 1 + 2t ergibt t = 2, 2 = t ergibt t = 2, aber 1 = 2 − t ergibt t = 1. Verschiedene t: Q liegt nicht auf g.'},
+{id:'m5-g3-lage',typ:'zuord',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = (1 | 2 | 0) + t · [[vek 1; −1; 2]]. Ordne den beiden Geraden jeweils ihre Lage zu g aus A bis D zu.',
+ paare:[['h₁: X = (3 | 0 | 4) + s · [[vek −2; 2; −4]]','ident mit g'],['h₂: X = (0 | 0 | 1) + s · [[vek 2; −2; 4]]','parallel zu g, aber nicht ident']],extra:['schneidet g in genau einem Punkt','windschief zu g'],
+ hint:'Beide Richtungsvektoren sind Vielfache von [[vek 1; −1; 2]]. Setze den Punkt der Geraden in g ein.',
+ lsg:'Beide Richtungsvektoren sind Vielfache von [[vek 1; −1; 2]] (das −2-Fache und das 2-Fache).\nh₁: (3 | 0 | 4) in g eingesetzt ergibt dreimal t = 2, also ident.\nh₂: (0 | 0 | 1) in g eingesetzt: I ergibt t = −1, II ergibt t = 2. Der Punkt liegt nicht auf g, also parallel.'},
+{id:'m5-g3-schnitt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt berechnen',text:'Berechne den Schnittpunkt S der Geraden g: X = (1 | 2 | 3) + t · [[vek 1; 0; 2]] und h: X = (4 | 0 | 5) + s · [[vek −1; 2; 2]]. Gleichsetzen ergibt I: 1 + t = 4 − s; II: 2 = 2s; III: 3 + 2t = 5 + 2s. Löse II und I und prüfe mit III.',
+ formel:true,tab:[['s =','?1'],['t =','?2'],['S = (','?3','|','?2','|','?7',')']],gen:0,fol:{1:'3-c0',2:'1+c1',4:'3+2*c1'},
+ fb:['2 = 2s','1 + t = 4 − 1','1 + 2','2 + 2 · 0','3 + 2 · 2'],
+ fe:{1:[['3','Aus 1 + t = 3 folgt t = 2.']],4:[['5','Setze t = 2 in g ein: 3 + 2 · 2 = 7.']]},
+ hint:'Aus II folgt sofort s. Dann t aus I. Probe in III, dann t in g einsetzen.',
+ lsg:'II: 2 = 2s, also s = 1\nI: 1 + t = 4 − 1, also t = 2\nProbe in III: 3 + 2 · 2 = 7 und 5 + 2 · 1 = 7 ✓\nS = (1 | 2 | 3) + 2 · [[vek 1; 0; 2]] = (3 | 2 | 7)'},
+{id:'m5-g3-windschief',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Schneiden sie einander?',text:'Prüfe, ob die Geraden g: X = (2 | 1 | 0) + t · [[vek 1; 2; 1]] und h: X = (0 | 4 | 1) + s · [[vek 2; −1; 1]] einander schneiden. Gleichsetzen ergibt I: 2 + t = 2s; II: 1 + 2t = 4 − s; III: t = 1 + s. Löse I und III, dann setze in II ein.',
+ tab:[['','Wert'],['t','?4'],['s','?3'],['II links: 1 + 2t','?9'],['II rechts: 4 − s','?1']],gen:0,fol:{2:'1+2*c0',3:'4-c1'},
+ fb:['2 + (1 + s) = 2s ergibt s = 3, dann t = 1 + 3','2 + 1 + s = 2s','1 + 2 · 4','4 − 3'],
+ fe:{0:[['3','Das ist s. Aus III folgt t = 1 + s = 4.']],1:[['4','Das ist t. Setze t = 1 + s in I ein: 3 + s = 2s, also s = 3.']]},
+ hint:'Setze t = 1 + s aus III in I ein.',
+ lsg:'III in I: 2 + 1 + s = 2s, also s = 3 und t = 4\nII: links 1 + 2 · 4 = 9, rechts 4 − 3 = 1\n9 ≠ 1: kein gemeinsamer Punkt. Die Richtungsvektoren sind keine Vielfachen voneinander, g und h sind windschief.'},
+{id:'m5-g3-st-serie',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Drei Fragen zu einer Geraden',text:'Gegeben ist g: X = (2 | 0 | −1) + t · [[vek 1; 3; 2]]. a) Berechne den Punkt von g für t = 3. b) Der Punkt P = (0 | p | −5) liegt auf g. Berechne p. c) In welchem Punkt B trifft g den Boden z = 0?',
+ formel:true,tab:[['a) (','?5','|','?9','|','?5',')'],['b) p =','?−6'],['c) B = (','?2,5','|','?1,5','|','?0',')']],gen:0,
+ fe:{3:[['6','Aus 0 = 2 + t folgt t = −2, also p = 3 · (−2) = −6.']],4:[['3','Aus −1 + 2t = 0 folgt t = 0,5, also x = 2 + 0,5 = 2,5.']]},
+ hint:'b) t aus der 1. Koordinate 0 = 2 + t. c) 3. Koordinate −1 + 2t = 0.',
+ lsg:'a) (2 + 3 | 0 + 9 | −1 + 6) = (5 | 9 | 5)\nb) 0 = 2 + t ergibt t = −2, Probe: −1 + 2 · (−2) = −5 ✓, p = 3 · (−2) = −6\nc) −1 + 2t = 0, also t = 0,5\nB = (2 + 0,5 | 1,5 | 0) = (2,5 | 1,5 | 0)'},
+{id:'m5-g3-st-2aus5',typ:'mc',n:2,m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Dieselbe Gerade',text:'Welche zwei Gleichungen beschreiben dieselbe Gerade wie g: X = (1 | 2 | 0) + t · [[vek 2; −1; 3]]?',
+ opts:['X = (3 | 1 | 3) + s · [[vek 2; −1; 3]]','X = (1 | 2 | 0) + s · [[vek −4; 2; −6]]','X = (2 | −1 | 3) + s · [[vek 1; 2; 0]]','X = (1 | 2 | 0) + s · [[vek 2; 1; 3]]','X = (5 | 0 | 5) + s · [[vek 2; −1; 3]]'],
+ fb:['','','Hier sind Punkt und Richtungsvektor vertauscht. [[vek 1; 2; 0]] ist kein Vielfaches von [[vek 2; −1; 3]].','[[vek 2; 1; 3]] ist kein Vielfaches von [[vek 2; −1; 3]]: Das Vorzeichen der 2. Koordinate passt nicht.','Die Richtung passt, aber (5 | 0 | 5) liegt nicht auf g: I und II ergeben t = 2, III ergibt 5 = 3t.'],
+ hint:'Dieselbe Gerade: Der Richtungsvektor ist ein Vielfaches, und der Punkt liegt auf g.',
+ lsg:'(3 | 1 | 3) liegt auf g (dreimal t = 1), der Richtungsvektor ist derselbe ✓\n[[vek −4; 2; −6]] = −2 · [[vek 2; −1; 3]], der Punkt ist derselbe ✓'},
+{id:'m5-g3-st-luecke',typ:'luecke',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Lage zweier Geraden',text:'Die Geraden g: X = (1 | 0 | 2) + t · [[vek 2; −1; 1]] und h: X = (5 | −2 | 4) + s · [[vek −4; 2; −2]] sind {{ident|parallel, aber nicht ident|windschief}}, denn ihre Richtungsvektoren sind {{Vielfache voneinander|normal zueinander|keine Vielfachen voneinander}}.',
+ fb:['(5 | −2 | 4) in g eingesetzt ergibt dreimal t = 2.','[[vek −4; 2; −2]] = −2 · [[vek 2; −1; 1]]'],
+ lsg:'[[vek −4; 2; −2]] = −2 · [[vek 2; −1; 1]]: parallele Richtungsvektoren\n(5 | −2 | 4) in g: 5 = 1 + 2t, −2 = −t, 4 = 2 + t ergibt dreimal t = 2\nDer Punkt liegt auf g, die Geraden sind ident.'},
+{id:'m5-g3-st-berg',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.4',ti:'Rettungsdrohne (Typ 2)',
+ text:'Eine Rettungsdrohne startet zur Zeit t = 0 bei einer Berghütte im Punkt H = (0 | 0 | 0) und fliegt geradlinig: X = (0 | 0 | 0) + t · [[vek 4; 8; 1]], t in Sekunden, Koordinaten in Metern, die z-Achse zeigt nach oben. Das Seil einer Materialseilbahn führt geradlinig von der Talstation T = (0 | 300 | 0) zur Bergstation B = (300 | 0 | 60).',teile:[
+ {text:'Berechne die Geschwindigkeit der Drohne in m/s.',f:'9',u:'',tol:0.002,pkt:1,lsg:'|[[vek 4; 8; 1]]| = √(16 + 64 + 1) = √81 = 9 m/s',err:[['13','Nicht die Koordinaten addieren: √(4² + 8² + 1²) = √81 = 9.'],['81','Noch die Wurzel ziehen: √81 = 9.']]},
+ {text:'Ein verletzter Wanderer wartet im Punkt W = (120 | 240 | 30). Berechne, nach wie vielen Sekunden die Drohne bei ihm ist.',f:'30',u:'',tol:0.002,pkt:1,lsg:'(120 | 240 | 30) = t · [[vek 4; 8; 1]]\nI: 120 = 4t, II: 240 = 8t, III: 30 = t ergibt dreimal t = 30\nNach 30 s ist die Drohne beim Wanderer.'},
+ {typ:'mc',text:'Das Seil liegt auf der Geraden s: X = T + u · [[→TB]] mit [[→TB]] = [[vek 300; −300; 60]]. Welche Aussage über die Bahn der Drohne und das Seil ist richtig?',opts:['Sie sind windschief.','Sie schneiden einander in genau einem Punkt.','Sie sind parallel, aber nicht ident.','Sie sind ident.'],fb:['','Gleichsetzen: I 4t = 300u, II 8t = 300 − 300u, III t = 60u. Aus I und III folgt 240u = 300u, also u = 0 und t = 0. Dann stimmt II nicht: 0 ≠ 300.','[[vek 300; −300; 60]] ist kein Vielfaches von [[vek 4; 8; 1]].','[[vek 300; −300; 60]] ist kein Vielfaches von [[vek 4; 8; 1]].'],pkt:1,lsg:'Die Richtungsvektoren sind keine Vielfachen voneinander.\nGleichsetzen: I 4t = 300u, II 8t = 300 − 300u, III t = 60u\nI und III: 240u = 300u, also u = 0 und t = 0; II: 0 = 300 stimmt nicht.\nKein gemeinsamer Punkt: windschief.'},
+ {text:'Von oben gesehen kreuzt die Drohne das Seil. Berechne, wie viele Meter sie dort über dem Seil fliegt.',f:'5',u:'',tol:0.002,pkt:1,lsg:'Von oben gesehen: gleiche x- und y-Koordinate\nI: 4t = 300u, II: 8t = 300 − 300u\nI in II eingesetzt: 8t = 300 − 4t, also t = 25 und u = [[1 | 3]]\nDrohne: z = 25 m, Seil: z = 60 · [[1 | 3]] = 20 m\nDie Drohne fliegt 5 m über dem Seil.',err:[['-5','Die Drohne ist dort höher als das Seil: 25 m − 20 m = 5 m.'],['25','Das ist die Höhe der Drohne. Das Seil ist dort 60 · [[1 | 3]] = 20 m hoch, der Unterschied ist 5 m.']]}],
+ hint:'Geschwindigkeit = Länge des Richtungsvektors. Punkt auf der Geraden: dreimal dasselbe t. Lage: Richtungsvektoren vergleichen, dann gleichsetzen.'},
+/* --- Übung: Geraden im Raum (Aufgabenpaket) --- */
+{id:'m5-pk-g3-punkte',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Punkt einer Geraden',text:'Gegeben ist g: X = (3 | −1 | 2) + t · [[vek 1; 2; −2]]. Berechne den Punkt von g für t = 4.',
+ formel:true,tab:[['X = (','?7','|','?7','|','?−6',')']],gen:0,
+ fe:{2:[['10','Achte auf das Vorzeichen: 2 + 4 · (−2) = 2 − 8 = −6.']]},
+ hint:'X = (3 | −1 | 2) + 4 · [[vek 1; 2; −2]]',
+ lsg:'X = (3 + 4 | −1 + 8 | 2 − 8) = (7 | 7 | −6)'},
+{id:'m5-pk-g3-liegt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt R auf g?',text:'Prüfe, ob der Punkt R = (1 | −5 | 7) auf der Geraden g: X = (3 | −1 | 2) + t · [[vek 1; 2; −2]] liegt. Berechne t aus jeder der drei Gleichungen.',
+ tab:[['','t'],['aus I','?−2'],['aus II','?−2'],['aus III','?−2,5']],gen:0,
+ fb:['1 = 3 + t','−5 = −1 + 2t','7 = 2 − 2t'],
+ fe:{1:[['2','Aus −5 = −1 + 2t folgt −4 = 2t, also t = −2.']],2:[['2.5','Aus 7 = 2 − 2t folgt 5 = −2t, also t = −2,5.']]},
+ hint:'R für X einsetzen, jede Gleichung nach t lösen.',
+ lsg:'I: 1 = 3 + t ergibt t = −2\nII: −5 = −1 + 2t ergibt t = −2\nIII: 7 = 2 − 2t ergibt t = −2,5\nVerschiedene t: R liegt nicht auf g.'},
+{id:'m5-pk-g3-k1',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Richtungsvektoren',text:'Berechne jeweils einen Richtungsvektor [[→AB]] der Geraden durch A und B: a) A = (1 | 2 | 3), B = (4 | 0 | 5); b) A = (−2 | 1 | 0), B = (0 | 1 | −3); c) A = (5 | 5 | 5), B = (2 | 8 | 5); d) A = (0 | −4 | 2), B = (−1 | −1 | −1).',
+ tab:[['','1.','2.','3.'],['a)','?3','?−2','?2'],['b)','?2','?0','?−3'],['c)','?−3','?3','?0'],['d)','?−1','?3','?−3']],gen:0,
+ fb:['4 − 1','0 − 2','5 − 3','0 − (−2)','1 − 1','−3 − 0','2 − 5','8 − 5','5 − 5','−1 − 0','−1 − (−4)','−1 − 2'],
+ fe:{0:[['-3','Spitze minus Schaft: B − A = 4 − 1 = 3.']],3:[['-2','0 − (−2) = 0 + 2 = 2.']],10:[['-5','−1 − (−4) = −1 + 4 = 3.']]},
+ hint:'Spitze minus Schaft: [[→AB]] = B − A, Koordinate für Koordinate.',
+ lsg:'a) [[vek 3; −2; 2]]\nb) [[vek 2; 0; −3]]\nc) [[vek −3; 3; 0]]\nd) [[vek −1; 3; −3]]\nJedes Vielfache davon ist auch ein Richtungsvektor, eingegeben wird hier B − A.'},
+{id:'m5-pk-g3-k2',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Lage untersuchen',
+ text:'Gegeben ist g: X = (1 | 1 | 0) + t · [[vek 1; 2; 2]]. Untersuche jeweils die Lage von g und h.',teile:[
+ {typ:'mc',text:'h: X = (3 | 5 | 4) + s · [[vek −2; −4; −4]]',opts:['ident','parallel, aber nicht ident','schneidend','windschief'],fb:['','(3 | 5 | 4) in g eingesetzt ergibt dreimal t = 2. Der Punkt liegt auf g.','Die Richtungsvektoren sind parallel: [[vek −2; −4; −4]] = −2 · [[vek 1; 2; 2]].','Die Richtungsvektoren sind parallel: [[vek −2; −4; −4]] = −2 · [[vek 1; 2; 2]].'],pkt:1,lsg:'[[vek −2; −4; −4]] = −2 · [[vek 1; 2; 2]]: parallel\n(3 | 5 | 4) in g: dreimal t = 2, also ident'},
+ {typ:'mc',text:'h: X = (0 | 0 | 1) + s · [[vek 3; 6; 6]]',opts:['parallel, aber nicht ident','ident','schneidend','windschief'],fb:['','(0 | 0 | 1) in g: I ergibt t = −1, II ergibt t = −0,5. Der Punkt liegt nicht auf g.','Die Richtungsvektoren sind parallel: [[vek 3; 6; 6]] = 3 · [[vek 1; 2; 2]].','Die Richtungsvektoren sind parallel: [[vek 3; 6; 6]] = 3 · [[vek 1; 2; 2]].'],pkt:1,lsg:'[[vek 3; 6; 6]] = 3 · [[vek 1; 2; 2]]: parallel\n(0 | 0 | 1) in g: I ergibt t = −1, II ergibt t = −0,5, also nicht ident'},
+ {typ:'mc',text:'h: X = (2 | 0 | 5) + s · [[vek 0; 1; −1]]',opts:['schneidend','windschief','parallel, aber nicht ident','ident'],fb:['','Gleichsetzen: I 1 + t = 2, II 1 + 2t = s, III 2t = 5 − s. Aus I und II: t = 1, s = 3. Probe III: 2 = 5 − 3 stimmt.','[[vek 0; 1; −1]] ist kein Vielfaches von [[vek 1; 2; 2]].','[[vek 0; 1; −1]] ist kein Vielfaches von [[vek 1; 2; 2]].'],pkt:1,lsg:'Gleichsetzen: I 1 + t = 2, II 1 + 2t = s, III 2t = 5 − s\nI: t = 1, II: s = 3, Probe III: 2 = 2 ✓\nSchnittpunkt S = (2 | 3 | 2)'},
+ {typ:'mc',text:'h: X = (0 | 4 | 0) + s · [[vek 1; 0; 1]]',opts:['windschief','schneidend','parallel, aber nicht ident','ident'],fb:['','Gleichsetzen: I 1 + t = s, II 1 + 2t = 4, III 2t = s. Aus II: t = 1,5, aus I: s = 2,5. Probe III: 3 ≠ 2,5.','[[vek 1; 0; 1]] ist kein Vielfaches von [[vek 1; 2; 2]].','[[vek 1; 0; 1]] ist kein Vielfaches von [[vek 1; 2; 2]].'],pkt:1,lsg:'Gleichsetzen: I 1 + t = s, II 1 + 2t = 4, III 2t = s\nII: t = 1,5, I: s = 2,5, Probe III: 3 ≠ 2,5\nKein Schnittpunkt, keine parallelen Richtungsvektoren: windschief'}],
+ hint:'Zuerst die Richtungsvektoren vergleichen. Parallel: Punkt einsetzen. Nicht parallel: gleichsetzen, zwei Gleichungen lösen, die dritte prüfen.'},
+{id:'m5-pk-g3-k3',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.2, AG 3.4',ti:'Zwei Kleinflugzeuge',text:'Zwei Kleinflugzeuge starten gleichzeitig und fliegen geradlinig in 2 km Höhe: F₁: X = (0 | 0 | 2) + t · [[vek 3; 4; 0]] und F₂: X = (17 | 6 | 2) + t · [[vek −4; 3; 0]], t in Minuten, Angaben in km. a) Berechne die Geschwindigkeit von F₁ in km/h. b) Berechne den Schnittpunkt S der beiden Flugbahnen. c) Nach wie vielen Minuten ist F₁ in S, nach wie vielen Minuten F₂? Stoßen die Flugzeuge zusammen?',
+ formel:true,tab:[['a) v =','?300'],['b) S = (','?9','|','?12','|','?2',')'],['c) F₁:','?3'],['F₂:','?2']],gen:0,
+ fe:{0:[['5','Das ist die Geschwindigkeit in km pro Minute. Mal 60: 300 km/h.']],5:[['3','Für F₂ gehört der eigene Parameter s = 2 dazu: Nach 2 min ist F₂ in S.']]},
+ hint:'Geschwindigkeit = Länge des Geschwindigkeitsvektors (km pro Minute). Für den Schnittpunkt bekommt F₂ einen eigenen Parameter s.',
+ lsg:'a) |[[vek 3; 4; 0]]| = √(9 + 16) = 5 km pro Minute, 5 · 60 = 300 km/h\nb) Gleichsetzen mit t und s: I 3t = 17 − 4s, II 4t = 6 + 3s, III 2 = 2\nI · 3 + II · 4: 25t = 75, also t = 3 und s = 2\nS = (0 | 0 | 2) + 3 · [[vek 3; 4; 0]] = (9 | 12 | 2)\nc) F₁ ist nach 3 min in S, F₂ schon nach 2 min. Sie stoßen nicht zusammen, F₂ ist eine Minute früher dort.'},
+{id:'m5-pk-g3-2aus5',typ:'mc',n:2,m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Aussagen über eine Gerade',text:'Gegeben ist g: X = (2 | −1 | 0) + t · [[vek 1; 1; −2]]. Welche zwei Aussagen sind richtig?',
+ opts:['Der Punkt (5 | 2 | −6) liegt auf g.','Die Gerade h: X = (0 | 0 | 0) + s · [[vek −2; −2; 4]] ist parallel zu g, aber nicht ident.','Der Punkt (3 | 0 | 2) liegt auf g.','g verläuft durch den Ursprung (0 | 0 | 0).','Der Richtungsvektor von g hat die Länge 2.'],
+ fb:['','','I und II ergeben t = 1, III ergibt 2 = −2t, also t = −1.','(0 | 0 | 0) in g: I ergibt t = −2, II ergibt t = 1.','|[[vek 1; 1; −2]]| = √(1 + 1 + 4) = √6 ≈ 2,45'],
+ hint:'Punkt einsetzen: dreimal dasselbe t? Parallel: Vielfaches des Richtungsvektors.',
+ lsg:'(5 | 2 | −6): dreimal t = 3 ✓\n[[vek −2; −2; 4]] = −2 · [[vek 1; 1; −2]], (0 | 0 | 0) liegt nicht auf g: parallel ✓'},
+{id:'m5-pk-g3-zuord',typ:'zuord',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.4',ti:'Drohnenflüge',text:'Ordne den beiden Drohnenflügen (t in Sekunden, Angaben in Metern) jeweils die passende Beschreibung aus A bis D zu.',
+ paare:[['X = (0 | 0 | 20) + t · [[vek 3; 4; 0]]','fliegt waagrecht mit 5 m/s'],['X = (0 | 0 | 40) + t · [[vek 2; 2; −1]]','sinkt und fliegt mit 3 m/s']],extra:['steigt und fliegt mit 5 m/s','sinkt und fliegt mit 5 m/s'],
+ hint:'Die 3. Koordinate des Geschwindigkeitsvektors zeigt steigen oder sinken, seine Länge die Geschwindigkeit.',
+ lsg:'[[vek 3; 4; 0]]: 3. Koordinate 0, waagrecht; Länge √(9 + 16) = 5 m/s\n[[vek 2; 2; −1]]: 3. Koordinate negativ, sinkt; Länge √(4 + 4 + 1) = 3 m/s'},
+{id:'m5-pk-g3-luecke',typ:'luecke',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.2, AG 3.4',ti:'Modellflugzeug',text:'Ein Modellflugzeug gleitet geradlinig: X = (4 | 0 | 6) + t · [[vek 2; 1; −3]], t in Sekunden, Angaben in Metern. Es landet nach {{2 Sekunden|3 Sekunden|6 Sekunden}} am Boden und fliegt mit einer Geschwindigkeit von {{etwa 3,7 m/s|6 m/s|14 m/s}}.',
+ fb:['Am Boden: 6 − 3t = 0, also t = 2.','√(2² + 1² + (−3)²) = √14 ≈ 3,74 m/s'],
+ lsg:'6 − 3t = 0 ergibt t = 2 s\n|[[vek 2; 1; −3]]| = √(4 + 1 + 9) = √14 ≈ 3,7 m/s'},
+{id:'m5-pk-g3-param',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',gk:'AG 3.4',ti:'Fehlende Koordinaten',text:'Der Punkt P = (a | 7 | b) liegt auf der Geraden g: X = (1 | 1 | 2) + t · [[vek 3; 2; −1]]. Berechne a und b.',
+ tab:[['','Wert'],['a','?10'],['b','?−1']],gen:0,
+ fe:{0:[['3','Das ist der Parameter t. Setze ihn ein: a = 1 + 3 · 3 = 10.']],1:[['5','b = 2 + 3 · (−1) = −1.']]},
+ hint:'Die 2. Koordinate liefert t: 7 = 1 + 2t.',
+ lsg:'7 = 1 + 2t ergibt t = 3\na = 1 + 3 · 3 = 10\nb = 2 + 3 · (−1) = −1'},
+{id:'m5-pk-g3-schnitt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Schnittpunkt zweier Geraden',text:'Berechne den Schnittpunkt S der Geraden g: X = (0 | 1 | 2) + t · [[vek 1; 1; 0]] und h: X = (2 | −1 | 0) + s · [[vek 0; 2; 1]].',
+ formel:true,tab:[['t =','?2'],['s =','?2'],['S = (','?2','|','?3','|','?2',')']],gen:0,fol:{2:'c0',3:'1+c0'},
+ fe:{3:[['1','Setze t = 2 in g ein: 1 + 2 = 3.']]},
+ hint:'Gleichsetzen: I t = 2, II 1 + t = −1 + 2s, III 2 = s. Zwei Gleichungen liefern t und s, die dritte ist die Probe.',
+ lsg:'I: t = 2, III: 2 = s\nProbe II: 1 + 2 = 3 und −1 + 2 · 2 = 3 ✓\nS = (0 | 1 | 2) + 2 · [[vek 1; 1; 0]] = (2 | 3 | 2)'},
+{id:'m5-pk-g3-t2',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.4',ti:'Flugsicherung (Typ 2)',
+ text:'Zwei Verkehrsflugzeuge fliegen geradlinig in gleichbleibender Höhe. Ihre Positionen t Minuten nach 12:00 Uhr sind A: X = (0 | 0 | 9) + t · [[vek 12; 9; 0]] und B: X = (60 | 0 | 10) + t · [[vek −8; 6; 0]]. Alle Angaben in km, die z-Achse zeigt nach oben.',teile:[
+ {text:'Berechne die Geschwindigkeit von A in km/h.',f:'900',u:'',tol:0.002,pkt:1,lsg:'|[[vek 12; 9; 0]]| = √(144 + 81) = √225 = 15 km pro Minute\n15 · 60 = 900 km/h',err:[['15','Das ist die Geschwindigkeit in km pro Minute. Mal 60: 900 km/h.'],['1260','Nicht die Koordinaten addieren: √(12² + 9²) = 15 km pro Minute, also 900 km/h.']]},
+ {typ:'mc',text:'Welche Aussage über die beiden Flugbahnen ist richtig?',opts:['Sie sind windschief.','Sie schneiden einander in genau einem Punkt.','Sie sind parallel, aber nicht ident.','Sie sind ident.'],fb:['','A fliegt immer in 9 km Höhe, B immer in 10 km Höhe. Die Bahnen haben keinen gemeinsamen Punkt.','[[vek −8; 6; 0]] ist kein Vielfaches von [[vek 12; 9; 0]].','[[vek −8; 6; 0]] ist kein Vielfaches von [[vek 12; 9; 0]].'],pkt:1,lsg:'Die Richtungsvektoren sind keine Vielfachen voneinander.\nA fliegt in 9 km Höhe, B in 10 km: kein gemeinsamer Punkt, also windschief.'},
+ {text:'Von oben gesehen kreuzen sich die Bahnen. Berechne, wie viele Minuten nach A das Flugzeug B über diese Stelle fliegt.',f:'1.25',u:'',tol:0.002,pkt:1,lsg:'Gleiche x- und y-Koordinate, B bekommt den eigenen Parameter s:\nI: 12t = 60 − 8s, II: 9t = 6s, also s = 1,5t\nIn I: 12t = 60 − 12t, also t = 2,5 und s = 3,75\nA ist nach 2,5 min dort, B nach 3,75 min: 1,25 min (75 s) später.',err:[['2.5','Das ist die Zeit von A. B ist nach 3,75 min dort, also 1,25 min später.'],['3.75','Das ist die Zeit von B. Gesucht ist der Unterschied zu A: 3,75 − 2,5 = 1,25 min.']]},
+ {text:'Berechne den Abstand der beiden Flugzeuge um 12:02 Uhr in km. Runde auf zwei Nachkommastellen.',f:'sqrt(437)',u:'',tol:0.002,dez:2,pkt:1,lsg:'A(2) = (24 | 18 | 9), B(2) = (44 | 12 | 10)\nVektor von A nach B: [[vek 20; −6; 1]]\nAbstand: √(400 + 36 + 1) = √437 ≈ 20,90 km',err:[['437','Noch die Wurzel ziehen: √437 ≈ 20,90.']]}],
+ hint:'Geschwindigkeit = Länge des Geschwindigkeitsvektors. Für die Kreuzungsstelle von oben nur x und y gleichsetzen, mit zwei Parametern. Abstand = Länge des Verbindungsvektors.'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -8304,6 +8423,85 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m5-v3-st-2aus5",
      "m5-v3-st-luecke",
      "m5-v3-st-maibaum"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m5-geraden3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "titel": "Geraden im Raum",
+  "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**\n\n[[Klick]]\n\nIn 5 Sekunden kommt sie 5-mal so weit:\n\n~ X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15)\n\nNach 5 Sekunden ist die Drohne 15 m hoch.\n\nIn diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Parameterdarstellung im Raum",
+    "text": "Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\n| t in s | Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\nFür jedes t gilt:\n\n~ g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> ~ g: X = P + t · [[→r]]\n> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden."
+   },
+   {
+    "typ": "text",
+    "titel": "Gerade durch zwei Punkte",
+    "text": "Die Drohne A soll ein Paket auf einem Balkon in Q = (16 | 18 | 9) abgeben. **Wie lautet eine Gleichung der Geraden durch die Startrampe P = (10 | 0 | 0) und den Balkon Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]] = Q − P:\n\n~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]\n\n~ h: X = (10 | 0 | 0) + s · [[vek 6; 18; 9]]\n\nFür s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.\n\nIst h eine andere Gerade als g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:\n\n~ g: X = (16 | 18 | 9) + t · [[vek 2; 6; 3]]\n~ g: X = (10 | 0 | 0) + t · [[vek −4; −12; −6]]\n\nEine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegungen im Raum",
+    "text": "**Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = (10 | 0 | 0) + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> t ist die Zeit, P der Ort zur Zeit t = 0 und [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte, Geraden und Bewegungen",
+    "aufgaben": [
+     "m5-g3-punkte",
+     "m5-g3-zwei",
+     "m5-g3-landung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Liegt der Punkt auf der Geraden?",
+    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). **Fliegt die Drohne A in den Kran oder ins Nest?**\n\n[[Bild drohnekran]]\n\n[[Klick]]\n\nMan setzt den Punkt für X ein. Die Vektorgleichung (28 | 54 | 27) = (10 | 0 | 0) + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:\n\n| | Kran K | t |\n| I | 28 = 10 + 2t | 9 |\n| II | 54 = 6t | 9 |\n| III | 27 = 3t | 9 |\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!\n\n| | Nest N | t |\n| I | 20 = 10 + 2t | 5 |\n| II | 30 = 6t | 5 |\n| III | 18 = 3t | 6 |\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie können zwei Geraden liegen?",
+    "text": "In der Ebene schneiden zwei Geraden einander, oder sie sind parallel. **Gibt es im Raum noch eine weitere Möglichkeit?**\n\n[[Klick]]\n\n[[Bild lagen3d]]\n\nJa: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist es bei einer Straße und einer Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.\n\n| Lage | Richtungsvektoren und gemeinsame Punkte |\n| ident | parallel, alle Punkte gemeinsam |\n| parallel | parallel, kein gemeinsamer Punkt |\n| schneidend | nicht parallel, genau ein gemeinsamer Punkt |\n| windschief | nicht parallel, kein gemeinsamer Punkt |\n\nZwei Beispiele zur Drohne A mit g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]:\n\nDrohne D fliegt auf X = (14 | 12 | 6) + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.\n\nDrohne E fliegt auf X = (0 | 10 | 5) + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.\n\n> **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**\n> Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.\n> Sind die Richtungsvektoren keine Vielfachen voneinander, schneiden die Geraden einander, oder sie sind windschief."
+   },
+   {
+    "typ": "text",
+    "titel": "Schneiden oder windschief?",
+    "text": "Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:\n\n~ B: X = (5 | 45 | 20) + t · [[vek 3; −3; 0]]\n~ C: X = (50 | 24 | 0) + t · [[vek −3; 3; 3]]\n\nKeiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\nZum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:\n\n~ (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n~ = (5 | 45 | 20) + s · [[vek 3; −3; 0]]\n\n| | A und B |\n| I | 10 + 2t = 5 + 3s |\n| II | 6t = 45 − 3s |\n| III | 3t = 20 |\n\nDrei Gleichungen, aber nur zwei Unbekannte. Man löst zwei davon und prüft mit der dritten. I und II addiert ergibt 10 + 8t = 50, also t = 5. Aus II folgt 30 = 45 − 3s, also s = 5.\n\nProbe in III: 3 · 5 = 15, aber rechts steht 20. Die dritte Gleichung stimmt nicht: Es gibt keinen gemeinsamen Punkt. Die Bahnen von A und B sind **windschief**. Von oben sieht es nur so aus, als würden sie sich kreuzen: Dort ist A 15 m hoch und B 20 m.\n\nJetzt A und C:\n\n| | A und C |\n| I | 10 + 2t = 50 − 3s |\n| II | 6t = 24 + 3s |\n| III | 3t = 3s |\n\nAus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 und s = 8.\n\nProbe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:\n\n~ S = (10 | 0 | 0) + 8 · [[vek 2; 6; 3]] = (26 | 48 | 24)\n\nWeil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern gleichsetzen (t und s). Zwei der drei Gleichungen lösen, mit der dritten prüfen.\n> Stimmt die dritte Gleichung, schneiden die Geraden einander: t in die erste Gerade einsetzen ergibt den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.\n> Messen t und s dieselbe Zeit, stoßen zwei Körper nur zusammen, wenn t = s ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Punkt und Gerade, Lage, Schnittpunkt",
+    "aufgaben": [
+     "m5-g3-liegt",
+     "m5-g3-lage",
+     "m5-g3-schnitt",
+     "m5-g3-windschief"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung |\n| Parameter­darstellung | X = P + t · [[→r]] |\n| Gerade durch A und B | X = A + t · [[→AB]] |\n| Strecke AB | dazu 0 ≤ t ≤ 1 |\n| Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |\n| Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |\n| ident oder parallel? | Punkt einsetzen |\n| schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |\n| Zusammenstoß | selber Ort, selbe Zeit (t = s) |\n\n**Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-g3-st-serie",
+     "m5-g3-st-2aus5",
+     "m5-g3-st-luecke",
+     "m5-g3-st-berg"
     ]
    }
   ]
@@ -16086,6 +16284,27 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m5-geraden3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "titel": "Übung: Geraden im Raum",
+  "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
+  "aufgaben": [
+   "m5-pk-g3-punkte",
+   "m5-pk-g3-liegt",
+   "m5-pk-g3-k1",
+   "m5-pk-g3-k2",
+   "m5-pk-g3-k3",
+   "m5-pk-g3-2aus5",
+   "m5-pk-g3-zuord",
+   "m5-pk-g3-luecke",
+   "m5-pk-g3-param",
+   "m5-pk-g3-schnitt",
+   "m5-pk-g3-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
@@ -19809,35 +20028,51 @@ ANIM.drohne3d={unter:'Die Paketdrohne A startet im Punkt (10 | 0 | 0) und fliegt
   function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA,X=r3Add(D.P,D.r,t);
     const [p0,p1]=r3Bahn(D,0,10);s+=r3L(P,p0,p1,D.c,1.4,'6 5')+r3L(P,p0,X,D.c,3)+r3Pkt(P,D.P,D.c,4);
     const q0=P(D.P);s+=abT(q0[0],q0[1]+18,'Start (10 | 0 | 0)',{s:12,a:'middle',c:D.c});
-    s+=r3DrohneAn(P,X,D.c,'X('+abZ(t)+') = '+r3P(X));
+    s+=r3DrohneAn(P,X,D.c,t>0?'X('+abZ(t)+') = '+r3P(X):'');
     gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Paketdrohne nach ${abZ(t)} Sekunden im Punkt ${r3P(X)}, ${abZ(X[2])} m hoch.">${s}</svg>`;
-    pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`}
+    pf.textContent=`t = ${abZ(t)} s: X = ${r3P(X)}`;pd.textContent=t>0?`Nach ${abZ(t)} s ist die Drohne ${abZ(X[2])} m hoch und hat ${abZ(7*t)} m zurückgelegt (7 m pro Sekunde).`:'Die Drohne steht am Start. Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher.'}
   const c=animCtl(box);const sl=animSlider(c,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
   animBtn(c,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,2));
   [0,5,10].forEach(k=>animBtn(c,'t = '+k,()=>sl.set(k)));
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
-ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3). Wähle ein Paar, schau von oben und von der Seite und lass die Zeit laufen.',init(box){
-  box.classList.add('par');let paar='B',t=0,az=R3_DAZ,el=R3_DEL;
+ANIM.zweidrohnen={unter:'Drei Drohnen starten gleichzeitig. A: X = (10 | 0 | 0) + t · (2; 6; 3), B: X = (5 | 45 | 20) + t · (3; −3; 0), C: X = (50 | 24 | 0) + t · (−3; 3; 3), t in Sekunden, Angaben in Metern. Der Knopf führt Schritt für Schritt durch beide Paare.',init(box){
+  box.classList.add('par');let st=0,t=0,az=R3_DAZ,el=R3_DEL,busy=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
-  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P,el>70);const A=R3_DA,D=paar==='B'?R3_DB:R3_DC;
+  const paar=()=>st>=4?'C':'B';
+  const TX=[['A und B: Kreuzen sich die Bahnen?','Die Drohnen A (blau) und B (orange) starten gleichzeitig. Am Boden sind ihre Schatten-Bahnen gestrichelt.'],
+    ['A und B von oben','Von oben sieht es aus, als würden sich die Bahnen kreuzen.'],
+    ['A und B von der Seite','Von der Seite sieht man: Über dem Kreuzungspunkt der Schatten ist B 20 m hoch, A nur 15 m. Die Bahnen haben keinen gemeinsamen Punkt und sind nicht parallel: Sie sind windschief.'],
+    ['A und B fliegen','Nach 5 s fliegt B genau 5 m über A hinweg. Knapp, aber kein Zusammenstoß.'],
+    ['A und C: schneidend','Drohne C (lila) startet in (50 | 24 | 0). Ihre Bahn schneidet die Bahn von A im Punkt S = (26 | 48 | 24).'],
+    ['A und C fliegen','Zusammenstoß! Beide Drohnen sind nach 8 s im Punkt S = (26 | 48 | 24).']];
+  const LB=['▶ Von oben schauen','▶ Von der Seite schauen','▶ Zeit laufen lassen','▶ Drohne C dazu','▶ Zeit laufen lassen','↺ Neu'];
+  function mal(){const P=r3Fit(r3DPts(),az,el,[20,18,540,322]);let s=r3Boden(P,el>70);const A=R3_DA,D=paar()==='B'?R3_DB:R3_DC;
     [A,D].forEach(Q=>{const [p0,p1]=r3Bahn(Q,0,10);s+=r3L(P,p0,p1,Q.c,2.6)+r3L(P,[p0[0],p0[1],0],[p1[0],p1[1],0],Q.c,1,'4 4')});
     const XA=r3Add(A.P,A.r,t),XD=r3Add(D.P,D.r,t);
-    if(paar==='B'&&el<=70){const m=r3Add(A.P,A.r,5),n=r3Add(R3_DB.P,R3_DB.r,5);s+=r3L(P,m,n,'#c0392b',2,'4 3')+r3Pkt(P,m,'#c0392b',3.5)+r3Pkt(P,n,'#c0392b',3.5);const u=P(m),v=P(n);s+=abT(Math.min(u[0],v[0])-26,(u[1]+v[1])/2+5,'5 m',{s:14,a:'end',c:'#c0392b'})}
-    else{const S=r3Add(A.P,A.r,8);s+=r3Pkt(P,S,'#c0392b',4.5);const q=P(S);s+=abT(q[0]-16,q[1]+26,'S = (26 | 48 | 24)',{s:13,a:'end',c:'#c0392b'})}
-    const zus=paar==='C'&&Math.abs(t-8)<0.26;
-    s+=r3DrohneAn(P,XA,A.c,'A')+r3DrohneAn(P,XD,D.c,paar);
+    if(paar()==='B'&&st>=2&&el<=70){const m=r3Add(A.P,A.r,5),n=r3Add(R3_DB.P,R3_DB.r,5);s+=r3L(P,m,n,'#c0392b',2,'4 3')+r3Pkt(P,m,'#c0392b',3.5)+r3Pkt(P,n,'#c0392b',3.5);const u=P(m),v=P(n);s+=abT(Math.min(u[0],v[0])-26,(u[1]+v[1])/2+5,'5 m',{s:14,a:'end',c:'#c0392b'})}
+    if(paar()==='C'){const S=r3Add(A.P,A.r,8);s+=r3Pkt(P,S,'#c0392b',4.5);const q=P(S);s+=abT(q[0]-16,q[1]+26,'S = (26 | 48 | 24)',{s:13,a:'end',c:'#c0392b'})}
+    const zus=paar()==='C'&&Math.abs(t-8)<0.26;
+    s+=r3DrohneAn(P,XA,A.c,'A')+r3DrohneAn(P,XD,D.c,paar());
     if(zus){const q=P(XA);s+=r3Bumm(q[0],q[1]-6,1.4)}
-    const TX=paar==='B'?(el>80?'Von oben sieht es aus, als würden sich die Bahnen kreuzen.':'Von der Seite sieht man: Über dem Kreuzungspunkt ist B 20 m hoch, A nur 15 m. Die Bahnen sind windschief.')
-      :(zus?'Zusammenstoß! Beide Drohnen sind nach 8 s im Punkt S = (26 | 48 | 24).':'Die Bahnen schneiden einander im Punkt S = (26 | 48 | 24). A ist nach t = 8 s dort, C auch nach 8 s.');
-    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Bahnen der Drohnen A und ${paar} nach ${abZ(t)} Sekunden. ${esc(TX)}">${s}</svg>`;
-    pf.textContent=paar==='B'?'A und B: windschief':'A und C: schneidend';pd.textContent=`t = ${abZ(t)} s: A in ${r3P(XA)}, ${paar} in ${r3P(XD)}. ${TX}`}
-  const c=animCtl(box);animBtn(c,'A und B',()=>{paar='B';mal()});animBtn(c,'A und C',()=>{paar='C';mal()});
+    const tx=TX[st][1];
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Bahnen der Drohnen A und ${paar()} nach ${abZ(t)} Sekunden. ${esc(tx)}">${s}</svg>`;
+    const tr=Math.round(t*10)/10,YA=r3Add(A.P,A.r,tr),YD=r3Add(D.P,D.r,tr);pf.textContent=TX[st][0];pd.textContent=`t = ${abZ(tr)} s: A in ${r3P(YA)}, ${paar()} in ${r3P(YD)}. ${tx}`}
+  /* weicher Übergang von Ansicht und Zeit, Dauer D ms */
+  function geh(z,D,fertig){const a0={t,az,el},t0=performance.now();busy=true;
+    const ende=()=>{t=z.t??t;az=z.az??az;el=z.el??el;sa.i.value=az;busy=false;mal();fertig&&fertig()};
+    if(qgRuhig()){ende();return}
+    const f=n=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(n-t0)/D),e=z.t!=null?u:u<.5?2*u*u:1-2*(1-u)*(1-u);
+      if(z.t!=null)t=a0.t+(z.t-a0.t)*e;if(z.az!=null)az=a0.az+(z.az-a0.az)*e;if(z.el!=null)el=a0.el+(z.el-a0.el)*e;sa.i.value=az;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  function schritt(){if(busy)return;const n=st>=5?0:st+1;st=n;bt.textContent=LB[st];
+    if(n===0){t=0;az=R3_DAZ;el=R3_DEL;sa.i.value=az;mal()}
+    else if(n===1)geh({el:89},1200);
+    else if(n===2)geh({el:4,az:8},1400);
+    else if(n===3)geh({el:R3_DEL,az:R3_DAZ},900,()=>geh({t:10},5000));
+    else if(n===4){t=0;mal()}
+    else geh({t:8},4200)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   const sa=animSlider(c,'Ansicht drehen',5,85,1,az,()=>'Ansicht drehen',v=>{az=v;mal()});
-  animBtn(c,'Schräg',()=>{el=R3_DEL;az=R3_DAZ;sa.i.value=az;mal()});animBtn(c,'Von oben',()=>{el=89;mal()});animBtn(c,'Von der Seite',()=>{el=4;az=8;sa.i.value=8;mal()});
-  const c2=animCtl(box);const sl=animSlider(c2,'Zeit t',0,10,0.5,t,v=>'t = '+abZ(v)+' s',v=>{t=v;mal()});
-  animBtn(c2,'▶ Abspielen',r3Lauf(box,sl,()=>t,v=>{t=v},10,1.6));
-  [5,8].forEach(k=>animBtn(c2,'t = '+k,()=>sl.set(k)));
   r3Dreh(gd,()=>[az,el],(a,e)=>{az=a;el=e;sa.i.value=a;mal()});mal()}};
 /* Bild: Liegt der Kran oder das Storchennest auf der Bahn? */
 function r3BildKran(){const P=r3Fit(r3DPts(),R3_DAZ,R3_DEL,[20,18,540,322]);let s=r3Boden(P);const D=R3_DA;
@@ -22037,6 +22272,8 @@ const SK_FOTO = {
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
   betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
+  drohne3d: { k: ['t = 5'], t: 'Die Paketdrohne A nach 5 Sekunden: X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15), 15 m über dem Boden. Gestrichelt: der weitere Weg.' },
+  zweidrohnen: { k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (orange) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },

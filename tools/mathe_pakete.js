@@ -616,6 +616,27 @@
   ]
  },
  {
+  "id": "pk-m5-geraden3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "titel": "Übung: Geraden im Raum",
+  "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
+  "aufgaben": [
+   "m5-pk-g3-punkte",
+   "m5-pk-g3-liegt",
+   "m5-pk-g3-k1",
+   "m5-pk-g3-k2",
+   "m5-pk-g3-k3",
+   "m5-pk-g3-2aus5",
+   "m5-pk-g3-zuord",
+   "m5-pk-g3-luecke",
+   "m5-pk-g3-param",
+   "m5-pk-g3-schnitt",
+   "m5-pk-g3-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

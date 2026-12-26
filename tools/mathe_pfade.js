@@ -1427,6 +1427,85 @@
   ]
  },
  {
+  "id": "v-m5-geraden3d",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "titel": "Geraden im Raum",
+  "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "In einem Ort am Land werden Pakete mit Drohnen zugestellt. Die Drohne A startet im Punkt (10 | 0 | 0) und fliegt geradlinig: Jede Sekunde kommt sie 2 m nach vorne, 6 m nach rechts und 3 m höher. **Wo ist sie nach 5 Sekunden?**\n\n[[Klick]]\n\nIn 5 Sekunden kommt sie 5-mal so weit:\n\n~ X = (10 | 0 | 0) + 5 · [[vek 2; 6; 3]] = (20 | 30 | 15)\n\nNach 5 Sekunden ist die Drohne 15 m hoch.\n\nIn diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Parameterdarstellung im Raum",
+    "text": "Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\n| t in s | Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\nFür jedes t gilt:\n\n~ g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> ~ g: X = P + t · [[→r]]\n> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden."
+   },
+   {
+    "typ": "text",
+    "titel": "Gerade durch zwei Punkte",
+    "text": "Die Drohne A soll ein Paket auf einem Balkon in Q = (16 | 18 | 9) abgeben. **Wie lautet eine Gleichung der Geraden durch die Startrampe P = (10 | 0 | 0) und den Balkon Q?**\n\n[[Klick]]\n\nAls Richtungsvektor nimmt man [[→PQ]] = Q − P:\n\n~ [[→PQ]] = [[vek 16 − 10; 18 − 0; 9 − 0]] = [[vek 6; 18; 9]]\n\n~ h: X = (10 | 0 | 0) + s · [[vek 6; 18; 9]]\n\nFür s = 0 ist man in P, für s = 1 in Q. Nur die Werte 0 ≤ s ≤ 1 ergeben die **Strecke** PQ.\n\nIst h eine andere Gerade als g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]? Nein: [[vek 6; 18; 9]] = 3 · [[vek 2; 6; 3]], und beide gehen durch P. Eine Gerade hat viele Parameterdarstellungen. Man darf einen anderen Punkt der Geraden nehmen oder ein Vielfaches des Richtungsvektors, zum Beispiel:\n\n~ g: X = (16 | 18 | 9) + t · [[vek 2; 6; 3]]\n~ g: X = (10 | 0 | 0) + t · [[vek −4; −12; −6]]\n\nEine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man die Strecke AB."
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegungen im Raum",
+    "text": "**Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = (10 | 0 | 0) + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> t ist die Zeit, P der Ort zur Zeit t = 0 und [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte, Geraden und Bewegungen",
+    "aufgaben": [
+     "m5-g3-punkte",
+     "m5-g3-zwei",
+     "m5-g3-landung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Liegt der Punkt auf der Geraden?",
+    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). **Fliegt die Drohne A in den Kran oder ins Nest?**\n\n[[Bild drohnekran]]\n\n[[Klick]]\n\nMan setzt den Punkt für X ein. Die Vektorgleichung (28 | 54 | 27) = (10 | 0 | 0) + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:\n\n| | Kran K | t |\n| I | 28 = 10 + 2t | 9 |\n| II | 54 = 6t | 9 |\n| III | 27 = 3t | 9 |\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!\n\n| | Nest N | t |\n| I | 20 = 10 + 2t | 5 |\n| II | 30 = 6t | 5 |\n| III | 18 = 3t | 6 |\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie können zwei Geraden liegen?",
+    "text": "In der Ebene schneiden zwei Geraden einander, oder sie sind parallel. **Gibt es im Raum noch eine weitere Möglichkeit?**\n\n[[Klick]]\n\n[[Bild lagen3d]]\n\nJa: Zwei Geraden können aneinander vorbeigehen, ohne parallel zu sein. So ist es bei einer Straße und einer Brücke, die quer darüber führt. Solche Geraden heißen **windschief**.\n\n| Lage | Richtungsvektoren und gemeinsame Punkte |\n| ident | parallel, alle Punkte gemeinsam |\n| parallel | parallel, kein gemeinsamer Punkt |\n| schneidend | nicht parallel, genau ein gemeinsamer Punkt |\n| windschief | nicht parallel, kein gemeinsamer Punkt |\n\nZwei Beispiele zur Drohne A mit g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]:\n\nDrohne D fliegt auf X = (14 | 12 | 6) + u · [[vek −4; −12; −6]]. Ihr Richtungsvektor ist −2 · [[vek 2; 6; 3]], also parallel. Der Punkt (14 | 12 | 6) liegt auf g (dreimal t = 2). Die Bahnen sind **ident**, D fliegt A entgegen.\n\nDrohne E fliegt auf X = (0 | 10 | 5) + u · [[vek 4; 12; 6]]. Auch hier sind die Richtungsvektoren parallel. Für (0 | 10 | 5) liefert I aber t = −5 und II t = [[5 | 3]]. Der Punkt liegt nicht auf g, die Bahnen sind **parallel**.\n\n> **Lage zweier Geraden im Raum: zuerst die Richtungsvektoren**\n> Sind die Richtungsvektoren Vielfache voneinander, setzt man einen Punkt der einen Geraden in die andere ein. Liegt er darauf, sind die Geraden ident, sonst parallel.\n> Sind die Richtungsvektoren keine Vielfachen voneinander, schneiden die Geraden einander, oder sie sind windschief."
+   },
+   {
+    "typ": "text",
+    "titel": "Schneiden oder windschief?",
+    "text": "Gleichzeitig mit A starten zwei weitere Drohnen. B fliegt vom Dach einer Lagerhalle los, C von einem Feld:\n\n~ B: X = (5 | 45 | 20) + t · [[vek 3; −3; 0]]\n~ C: X = (50 | 24 | 0) + t · [[vek −3; 3; 3]]\n\nKeiner der beiden Richtungsvektoren ist ein Vielfaches von [[vek 2; 6; 3]]. **Kreuzen sich die Bahnen mit der Bahn von A? Und stoßen Drohnen zusammen?**\n\n[[Klick]]\n\n[[Animation zweidrohnen]]\n\nZum Rechnen bekommt die zweite Gerade einen eigenen Parameter s. Man setzt die beiden Bahnen gleich, zuerst A und B:\n\n~ (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n~ = (5 | 45 | 20) + s · [[vek 3; −3; 0]]\n\n| | A und B |\n| I | 10 + 2t = 5 + 3s |\n| II | 6t = 45 − 3s |\n| III | 3t = 20 |\n\nDrei Gleichungen, aber nur zwei Unbekannte. Man löst zwei davon und prüft mit der dritten. I und II addiert ergibt 10 + 8t = 50, also t = 5. Aus II folgt 30 = 45 − 3s, also s = 5.\n\nProbe in III: 3 · 5 = 15, aber rechts steht 20. Die dritte Gleichung stimmt nicht: Es gibt keinen gemeinsamen Punkt. Die Bahnen von A und B sind **windschief**. Von oben sieht es nur so aus, als würden sie sich kreuzen: Dort ist A 15 m hoch und B 20 m.\n\nJetzt A und C:\n\n| | A und C |\n| I | 10 + 2t = 50 − 3s |\n| II | 6t = 24 + 3s |\n| III | 3t = 3s |\n\nAus III folgt t = s. In I eingesetzt: 10 + 2t = 50 − 3t, also 5t = 40, t = 8 und s = 8.\n\nProbe in II: 6 · 8 = 48 und 24 + 3 · 8 = 48. Alle drei Gleichungen stimmen, die Bahnen schneiden einander:\n\n~ S = (10 | 0 | 0) + 8 · [[vek 2; 6; 3]] = (26 | 48 | 24)\n\nWeil t und s hier dieselbe Zeit messen und t = s ist, sind beide Drohnen nach 8 Sekunden in S: Sie stoßen zusammen! Wäre t ≠ s, kämen sie zu verschiedenen Zeiten an diese Stelle.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse({10 + 2t = 50 − 3s, 6t = 24 + 3s, 3t = 3s}, {t, s}) die Lösung t = 8 und s = 8. Beim TI-Nspire CAS schreibt man solve(10 + 2t = 50 − 3s and 6t = 24 + 3s and 3t = 3s, {t, s}). Bei windschiefen Geraden gibt es keine Lösung: GeoGebra zeigt { }, der TI-Nspire „false“.\n\n> **Schnittpunkt zweier Geraden im Raum**\n> Die Geraden mit verschiedenen Parametern gleichsetzen (t und s). Zwei der drei Gleichungen lösen, mit der dritten prüfen.\n> Stimmt die dritte Gleichung, schneiden die Geraden einander: t in die erste Gerade einsetzen ergibt den Schnittpunkt. Stimmt sie nicht, sind die Geraden windschief.\n> Messen t und s dieselbe Zeit, stoßen zwei Körper nur zusammen, wenn t = s ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Punkt und Gerade, Lage, Schnittpunkt",
+    "aufgaben": [
+     "m5-g3-liegt",
+     "m5-g3-lage",
+     "m5-g3-schnitt",
+     "m5-g3-windschief"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung |\n| Parameter­darstellung | X = P + t · [[→r]] |\n| Gerade durch A und B | X = A + t · [[→AB]] |\n| Strecke AB | dazu 0 ≤ t ≤ 1 |\n| Bewegung | t Zeit, |[[→v]]| Geschwindigkeit |\n| Punkt auf der Geraden? | einsetzen, dreimal dasselbe t |\n| ident oder parallel? | Punkt einsetzen |\n| schneidend oder windschief? | gleichsetzen (t und s), mit der 3. Gleichung prüfen |\n| Zusammenstoß | selber Ort, selbe Zeit (t = s) |\n\n**Typische Fehler:** bei beiden Geraden denselben Parameter verwenden; nur zwei der drei Gleichungen prüfen; den Geschwindigkeitsvektor kürzen; Schnittpunkt und Zusammenstoß verwechseln; bei parallelen Richtungsvektoren vergessen zu prüfen, ob die Geraden ident sind."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-g3-st-serie",
+     "m5-g3-st-2aus5",
+     "m5-g3-st-luecke",
+     "m5-g3-st-berg"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,
