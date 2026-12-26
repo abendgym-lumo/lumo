@@ -3,8 +3,8 @@
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Pausenbar am Abendgymnasium mit Verkauf am Montag und Dienstag und den Preisen.",
+  "v": 2,
+  "neu": "Fassung 2: Hinweis zum Wort Skalarmultiplikation an den aktuellen Maturakatalog angepasst (dort heißt es Skalarprodukt).",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -40,7 +40,7 @@
    {
     "typ": "text",
     "titel": "Das Skalarprodukt",
-    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Im Maturakatalog heißt das Skalarprodukt auch **Skalarmultiplikation**."
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
    },
    {
     "typ": "text",
@@ -217,6 +217,83 @@
      "m4-rp-st-2aus5",
      "m4-rp-st-luecke",
      "m4-rp-st-faehre"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-normal",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "titel": "Länge, Parallelität und Orthogonalität",
+  "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf einer Wiese soll ein Spielfeld abgesteckt werden: ein Rechteck, 15 m lang und 10 m breit. Die lange Seite soll entlang des schrägen Weges verlaufen. Zwei Pflöcke stehen schon, A = (8 | 2) und B = (20 | 11), Angaben in m. **Ist AB wirklich 15 m lang? Ist AB parallel zum Weg? Und wo kommen die anderen zwei Pflöcke hin?**\n\n[[Klick]]\n\n[[Bild spielfeld]]\n\nDer Pfeil von A nach B ist\n\n~ [[→AB]] = B − A = [[vek 12; 9]]\n\nAlle drei Fragen lassen sich mit Vektoren beantworten. In diesem Lernpfad berechnest du die Länge eines Vektors und prüfst, ob zwei Pfeile parallel sind oder einen rechten Winkel bilden."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Länge eines Vektors",
+    "text": "**Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Pfeil von [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallele Vektoren",
+    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Pfeile entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Pfeilen]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Länge und Parallelität",
+    "aufgaben": [
+     "m4-ln-laenge",
+     "m4-ln-abstand",
+     "m4-ln-parallel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der rechte Winkel",
+    "text": "Für die kurze Seite des Spielfelds schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum gerade das Skalarprodukt?",
+    "text": "**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\nDie Pfeile von [[→a]] und [[→b]] beginnen im selben Punkt. Der Pfeil von [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kippregel",
+    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Spielfeld abstecken",
+    "text": "Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = (8 − 6 | 2 + 8) = (2 | 10) |\n| Pflock C | C = B + [[→AD]] = (20 − 6 | 11 + 8) = (14 | 19) |\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = (2 + 12 | 10 + 9) = (14 | 19)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Rechte Winkel und Kippregel",
+    "aufgaben": [
+     "m4-ln-normal",
+     "m4-ln-kipp",
+     "m4-ln-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ln-st-zuord",
+     "m4-ln-st-luecke",
+     "m4-ln-st-robot"
     ]
    }
   ]

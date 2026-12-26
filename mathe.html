@@ -583,7 +583,7 @@ const wzO=n=>({2:'zweite',3:'dritte',4:'vierte',5:'fünfte',6:'sechste',7:'siebt
 function wzH(s){let o='',i=0;for(;;){const j=s.indexOf('√',i);if(j<0)return o+s.slice(i);let seg=s.slice(i,j);const r=wzSplit(s,j);if(!r){o+=seg+'√';i=j+1;continue}
   const ix=seg.match(/[⁰¹²³⁴⁵⁶⁷⁸⁹ⁿ]+$/);let n='';if(ix){seg=seg.slice(0,-ix[0].length);n=[...ix[0]].map(c=>WZN[c]).join('')}o+=seg;
   o+=`<span class="wz${n?' wzx':''}">${n?`<span class="wzn" aria-hidden="true">${n}</span>`:''}<svg class="wzs" viewBox="0 0 10 24" preserveAspectRatio="none" aria-hidden="true"><path d="M0.6 14.2 L2.8 12.8 L5.4 22.6 L9.4 0.8 L10 0.8" fill="none" stroke="currentColor" stroke-width="1.5" vector-effect="non-scaling-stroke" stroke-linejoin="round"/></svg><span class="wzt">${n?wzO(n)+' ':''}Wurzel aus </span><span class="wzi">${wzH(r.inner)}</span></span>`;i=r.end}}
-function absS(s){return String(s).replace(/\|([A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2})\|/g,'\u0002$1\u0002')}
+function absS(s){return String(s).replace(/\|([A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2})\|/g,'\u0002$1\u0002').replace(/\|(\[\[(?:→|vek\s)[^\[\]|]*\]\](?:\s*[−+]\s*\[\[(?:→|vek\s)[^\[\]|]*\]\])*)\|/g,'\u0002$1\u0002')}
 function absU(s){return String(s).replace(/\u0002/g,'|')}
 const vkTeile=s=>String(s).split(';').map(x=>x.trim());
 const vkH=h=>String(h).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>{const q=vkTeile(u);return`<span class="binom vek"><span class="bi" aria-hidden="true">${q.map(x=>`<span>${x}</span>`).join('')}</span><span class="sr-only"> Vektor mit den Koordinaten ${q.join(' und ')} </span></span>`}).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="vpf"><span class="sr-only">Vektor </span>${u.trim()}</span>`);
@@ -1377,6 +1377,92 @@ const BANK=[
  {typ:'mc',text:'Das Ziel ist Z = (400 | 80). Wo ist das Flugzeug, wenn es drei Viertel des Weges von F nach Z geschafft hat?',opts:['(300 | 60)','(100 | 20)','(200 | 40)','(400 | 80)'],fb:['','Das ist erst ein Viertel des Weges.','Das ist der halbe Weg.','Das ist das Ziel selbst.'],pkt:1,lsg:'F + 0,75 · [[→FZ]] = (0 | 0) + 0,75 · [[vek 400; 80]] = (300 | 60)'},
  {text:'Bei gleichem Wind soll das Flugzeug mit [[vek 200; 0]] km/h genau nach Osten fliegen. Berechne die zweite Koordinate der dafür nötigen Eigengeschwindigkeit.',f:'20',u:'',tol:0.002,pkt:1,lsg:'[[→e]] + [[→w]] = [[vek 200; 0]]\n[[→e]] = [[vek 200; 0]] − [[vek 20; −20]] = [[vek 180; 20]]',err:[['-20','Das wäre [[vek 200; 0]] + [[→w]]. Subtrahiere den Wind: 0 − (−20) = 20.'],['0','Das Flugzeug muss den Wind nach Süden ausgleichen und etwas nach Norden steuern: 0 − (−20) = 20.']]}],
  hint:'Geschwindigkeiten addiert man wie Vektoren. In t Stunden kommt man um t · [[→v]] weiter.'},
+/* --- Lernpfad 4 „Länge, Parallelität und Orthogonalität“ (v-m4-normal): Spielfeld auf der Wiese. Betrag |[[→a]]| seit patch123. --- */
+{id:'m4-ln-laenge',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Länge eines Vektors',text:'Berechne die Länge des Vektors [[→a]] = [[vek 6; −8]] Schritt für Schritt.',
+ tab:[['','Wert'],['a₁²','?36'],['a₂²','?64'],['a₁² + a₂²','?100'],['|[[→a]]|','?10']],gen:0,fol:{2:'c0+c1',3:'sqrt(c2)'},
+ fb:['6 · 6','(−8) · (−8)','36 + 64','√100'],
+ fe:{1:[['-64','(−8)² = (−8) · (−8) = 64. Ein Quadrat ist nie negativ.']],3:[['100','Noch die Wurzel ziehen: √100 = 10.'],['-2','Nicht die Koordinaten addieren, sondern quadrieren, addieren und die Wurzel ziehen.'],['14','Nicht die Koordinaten addieren, sondern quadrieren, addieren und die Wurzel ziehen.']]},
+ hint:'Nach Pythagoras: |[[→a]]| = √(a₁² + a₂²).',
+ lsg:'Länge: |[[→a]]| = √(6² + (−8)²) = √(36 + 64) = √100 = 10'},
+{id:'m4-ln-abstand',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Abstand zweier Punkte',text:'Berechne den Abstand der Punkte P = (−1 | 2) und Q = (4 | 14).',
+ f:'13',u:'',tol:0.002,
+ hint:'Der Abstand ist die Länge von [[→PQ]] = Q − P.',
+ lsg:'[[→PQ]] = Q − P = [[vek 5; 12]]\nAbstand: |[[→PQ]]| = √(25 + 144) = √169 = 13',
+ err:[['17','Nicht die Koordinaten addieren: Quadrieren, addieren, Wurzel ziehen.'],['169','Noch die Wurzel ziehen: √169 = 13.'],['7','Zuerst [[→PQ]] = Q − P berechnen, dann die Länge: √(5² + 12²).']]},
+{id:'m4-ln-parallel',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Parallele Vektoren',text:'Welche zwei Vektoren sind parallel zu [[vek 2; −3]]?',
+ opts:['[[vek −4; 6]]','[[vek 6; −9]]','[[vek 3; −2]]','[[vek 4; 6]]','[[vek −2; −3]]'],
+ fb:['','','Die Koordinaten sind vertauscht: 3 : 2 = 1,5, aber (−2) : (−3) ≈ 0,67. Kein gemeinsamer Faktor.','4 : 2 = 2, aber 6 : (−3) = −2. Die Faktoren sind verschieden.','(−2) : 2 = −1, aber (−3) : (−3) = 1. Die Faktoren sind verschieden.'],
+ hint:'Gibt es eine Zahl r, mit der beide Koordinaten von [[vek 2; −3]] multipliziert den neuen Vektor ergeben?',
+ lsg:'[[vek −4; 6]] = −2 · [[vek 2; −3]] ✓\n[[vek 6; −9]] = 3 · [[vek 2; −3]] ✓'},
+{id:'m4-ln-normal',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Normal auf a',text:'Welche zwei Vektoren stehen normal auf [[→a]] = [[vek 3; −2]]?',
+ opts:['[[vek 2; 3]]','[[vek −4; −6]]','[[vek 3; 2]]','[[vek −2; 3]]','[[vek −3; 2]]'],
+ fb:['','','3 · 3 + (−2) · 2 = 5, nicht 0.','3 · (−2) + (−2) · 3 = −12, nicht 0.','Das ist der Gegenvektor −[[→a]]. Er ist parallel zu [[→a]], nicht normal.'],
+ hint:'Normal heißt: Das Skalarprodukt mit [[→a]] ist 0.',
+ lsg:'[[vek 3; −2]] · [[vek 2; 3]] = 6 − 6 = 0 ✓\n[[vek 3; −2]] · [[vek −4; −6]] = −12 + 12 = 0 ✓'},
+{id:'m4-ln-kipp',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3, AG 3.5',ti:'Kippen und Probe',text:'Kippe [[→a]] = [[vek 5; 2]] nach links: Vertausche die Koordinaten und ändere das Vorzeichen der neuen ersten Koordinate. Mach dann die Probe mit dem Skalarprodukt.',
+ tab:[['','Wert'],['1. Koordinate des Normalvektors','?−2'],['2. Koordinate des Normalvektors','?5'],['Probe: Skalarprodukt mit [[→a]]','?0']],gen:0,fol:{2:'5*c0+2*c1'},
+ fe:{0:[['2','Bei der neuen ersten Koordinate das Vorzeichen ändern: −2.'],['-5','Zuerst vertauschen: Die neue erste Koordinate ist 2, mit geändertem Vorzeichen −2.']],1:[['-5','Nur bei einer Koordinate das Vorzeichen ändern.'],['2','Zuerst vertauschen: Die neue zweite Koordinate ist 5.']]},
+ hint:'Nach links gekippt: [[vek a₁; a₂]] wird zu [[vek −a₂; a₁]].',
+ lsg:'Nach links gekippt: [[vek 5; 2]] wird zu [[vek −2; 5]]\nProbe: 5 · (−2) + 2 · 5 = −10 + 10 = 0 ✓'},
+{id:'m4-ln-param',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Fehlende Koordinate',text:'Für welche Zahl x stehen die Vektoren [[vek x; 3]] und [[vek 6; −4]] normal aufeinander?',
+ f:'2',u:'',tol:0.002,
+ hint:'Normal heißt: Skalarprodukt 0. Stelle die Gleichung auf und löse sie nach x.',
+ lsg:'[[vek x; 3]] · [[vek 6; −4]] = 6x − 12 = 0\nx = 2',
+ err:[['-2','Prüfe: 6 · (−2) + 3 · (−4) = −24, nicht 0. Aus 6x − 12 = 0 folgt x = 2.'],['-4.5','Das wäre die Bedingung für parallel. Normal heißt Skalarprodukt 0: 6x − 12 = 0.']]},
+/* Selbsttest */
+{id:'m4-ln-st-zuord',typ:'zuord',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.5',ti:'Normal oder parallel',text:'Gegeben ist [[→a]] = [[vek 4; −2]]. Ordne den beiden Beschreibungen jeweils den passenden Vektor aus A bis D zu.',
+ paare:[['ein Normalvektor von [[→a]]','[[vek 1; 2]]'],['ein Vektor, der parallel zu [[→a]] und doppelt so lang ist','[[vek 8; −4]]']],extra:['[[vek 2; 1]]','[[vek −2; 1]]'],
+ hint:'Normal: Skalarprodukt 0. Parallel: ein Vielfaches von [[→a]].',
+ lsg:'[[vek 4; −2]] · [[vek 1; 2]] = 4 − 4 = 0, also normal\n[[vek 8; −4]] = 2 · [[vek 4; −2]], also parallel und doppelt so lang'},
+{id:'m4-ln-st-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Parallel oder normal?',text:'Der Vektor [[vek 6; −2]] ist zu [[vek 1; 3]] {{normal|parallel|weder parallel noch normal}}, der Vektor [[vek −3; 1]] ist zu [[vek 6; −2]] {{parallel|normal|weder parallel noch normal}}.',
+ fb:['6 · 1 + (−2) · 3 = 0: Das Skalarprodukt ist 0.','[[vek −3; 1]] = −0,5 · [[vek 6; −2]]: ein Vielfaches.'],
+ lsg:'[[vek 6; −2]] · [[vek 1; 3]] = 6 − 6 = 0, also normal\n[[vek −3; 1]] = −0,5 · [[vek 6; −2]], also parallel'},
+{id:'m4-ln-st-robot',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3',ti:'Mähroboter (Typ 2)',
+ text:'Ein Mähroboter startet im Punkt S = (2 | 1) und fährt geradlinig mit der Geschwindigkeit [[→v]] = [[vek 0,6; 0,8]] (Angaben in m bzw. m/s).',teile:[
+ {text:'Berechne, wie viele Meter der Mähroboter in einer Sekunde zurücklegt.',f:'1',u:'',tol:0.002,pkt:1,lsg:'Länge von [[→v]]: √(0,6² + 0,8²) = √(0,36 + 0,64) = √1 = 1\nEr legt 1 m pro Sekunde zurück.',err:[['1.4','Nicht die Koordinaten addieren: √(0,36 + 0,64) = 1.']]},
+ {typ:'mc',text:'Wo ist der Mähroboter 10 Sekunden nach dem Start?',opts:['(8 | 9)','(6 | 8)','(2,6 | 1,8)','(12 | 11)'],fb:['','Das ist nur 10 · [[→v]]. Dazu kommt noch der Startpunkt S.','Das ist der Ort nach 1 Sekunde.','Zu S wird 10 · [[→v]] addiert, nicht 10 zu jeder Koordinate.'],pkt:1,lsg:'S + 10 · [[→v]] = (2 | 1) + [[vek 6; 8]] = (8 | 9)'},
+ {typ:'mc',text:'Dort erreicht er den Rand des Rasens und biegt um 90° nach links ab. Er fährt gleich schnell weiter. Welche Geschwindigkeit hat er jetzt?',opts:['[[vek −0,8; 0,6]]','[[vek 0,8; −0,6]]','[[vek −0,6; 0,8]]','[[vek −0,6; −0,8]]'],fb:['','Das ist um 90° nach rechts gekippt.','Nur ein Vorzeichen geändert, ohne zu vertauschen: Das Skalarprodukt mit [[→v]] ist 0,28, nicht 0.','Das ist der Gegenvektor: Der Roboter würde umkehren.'],pkt:1,lsg:'Nach links kippen: [[vek 0,6; 0,8]] wird zu [[vek −0,8; 0,6]]\nProbe: 0,6 · (−0,8) + 0,8 · 0,6 = 0 ✓, die Länge bleibt 1.'},
+ {text:'Berechne, wie viele Sekunden nach dem Abbiegen der Mähroboter im Punkt (4 | 12) ankommt.',f:'5',u:'',tol:0.002,pkt:1,lsg:'(8 | 9) + t · [[vek −0,8; 0,6]] = (4 | 12)\nx: 8 − 0,8 · t = 4, also t = 5\ny: 9 + 0,6 · t = 12, also t = 5 ✓',err:[['4','Der Roboter kommt pro Sekunde nur 0,8 m nach links: 8 − 0,8 · t = 4 ergibt t = 5.'],['3','Der Roboter kommt pro Sekunde nur 0,6 m nach oben: 9 + 0,6 · t = 12 ergibt t = 5.']]}],
+ hint:'Länge mit Pythagoras. Ort nach t Sekunden: Startpunkt + t · Geschwindigkeit. Nach links kippen: [[vek a₁; a₂]] wird zu [[vek −a₂; a₁]].'},
+/* --- Übung: Länge, Parallelität und Orthogonalität (Aufgabenpaket) --- */
+{id:'m4-pk-ln-laenge',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.2, AG 3.3',ti:'Zwei Längen',text:'Berechne die Längen der Vektoren [[→a]] = [[vek −5; 12]] und [[→b]] = [[vek 8; 6]].',
+ tab:[['','Länge'],['|[[→a]]|','?13'],['|[[→b]]|','?10']],gen:0,
+ fe:{0:[['7','Nicht die Koordinaten addieren: √(25 + 144) = 13.'],['17','Nicht die Koordinaten addieren: √(25 + 144) = 13.'],['169','Noch die Wurzel ziehen: √169 = 13.']],1:[['14','Nicht die Koordinaten addieren: √(64 + 36) = 10.'],['100','Noch die Wurzel ziehen: √100 = 10.']]},
+ hint:'Länge = √(1. Koordinate² + 2. Koordinate²)',
+ lsg:'Länge von [[→a]]: √(25 + 144) = √169 = 13\nLänge von [[→b]]: √(64 + 36) = √100 = 10'},
+{id:'m4-pk-ln-kipp',typ:'tabelle',m:4,th:'Vektoren',stufe:'basis',gk:'AG 3.3, AG 3.5',ti:'Nach links und nach rechts kippen',text:'Gib zu [[→a]] = [[vek 7; −3]] die beiden Normalvektoren an, die man mit der Kippregel erhält.',
+ tab:[['','nach links gekippt','nach rechts gekippt'],['1. Koordinate','?3','?−3'],['2. Koordinate','?7','?−7']],gen:0,
+ hint:'Nach links: [[vek −a₂; a₁]], nach rechts: [[vek a₂; −a₁]].',
+ lsg:'Nach links: [[vek −(−3); 7]] = [[vek 3; 7]]\nNach rechts: [[vek −3; −7]]\nProbe: 7 · 3 + (−3) · 7 = 0 ✓'},
+{id:'m4-pk-ln-2aus5',typ:'mc',n:2,m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.5',ti:'Aussagen über a',text:'Gegeben ist [[→a]] = [[vek 2; 5]]. Welche zwei Aussagen sind richtig?',
+ opts:['[[vek −5; 2]] ist ein Normalvektor von [[→a]].','[[vek 4; 10]] ist parallel zu [[→a]].','[[vek 5; 2]] ist ein Normalvektor von [[→a]].','Die Länge von [[→a]] ist 7.','[[→a]] · [[→a]] = 0'],
+ fb:['','','2 · 5 + 5 · 2 = 20, nicht 0. Beim Kippen muss man auch ein Vorzeichen ändern.','Die Länge ist √(4 + 25) = √29 ≈ 5,39. Die Koordinaten darf man nicht einfach addieren.','[[→a]] · [[→a]] = 4 + 25 = 29, das Quadrat der Länge.'],
+ hint:'Normal: Skalarprodukt 0. Parallel: Vielfaches. Länge: Pythagoras.',
+ lsg:'[[vek 2; 5]] · [[vek −5; 2]] = −10 + 10 = 0 ✓\n[[vek 4; 10]] = 2 · [[vek 2; 5]] ✓'},
+{id:'m4-pk-ln-param',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Parallel mit Parameter',text:'Für welche Zahl k sind die Vektoren [[vek k; 6]] und [[vek 2; 3]] parallel?',
+ f:'4',u:'',tol:0.002,
+ hint:'Parallel heißt: [[vek k; 6]] = r · [[vek 2; 3]]. Bestimme r aus der zweiten Koordinate.',
+ lsg:'6 = r · 3, also r = 2\nk = 2 · 2 = 4',
+ err:[['-9','Das wäre die Bedingung für normal: 2k + 18 = 0. Parallel heißt: [[vek k; 6]] = r · [[vek 2; 3]].'],['1','Der Faktor ist r = 6 : 3 = 2, also k = 2 · 2 = 4.']]},
+{id:'m4-pk-ln-rechteck',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Rechteck ergänzen',text:'ABCD ist ein Rechteck mit A = (1 | 1), B = (7 | 4) und D = (−1 | y). Berechne y und die Koordinaten von C.',
+ tab:[['','Wert'],['y','?5'],['x-Koordinate von C','?5'],['y-Koordinate von C','?8']],gen:0,fol:{2:'c0+3'},
+ fe:{0:[['-1','Prüfe: [[→AB]] · [[→AD]] muss 0 sein, weil bei A ein rechter Winkel ist.']],1:[['9','C = B + [[→AD]] mit [[→AD]] = D − A, die erste Koordinate von [[→AD]] ist −2.']]},
+ hint:'Bei A ist ein rechter Winkel: [[→AB]] · [[→AD]] = 0. Danach C = B + [[→AD]].',
+ lsg:'[[→AB]] = [[vek 6; 3]], [[→AD]] = [[vek −2; y − 1]]\n6 · (−2) + 3 · (y − 1) = 0\n−12 + 3y − 3 = 0, also y = 5\nC = B + [[→AD]] = (7 − 2 | 4 + 4) = (5 | 8)'},
+{id:'m4-pk-ln-zuord',typ:'zuord',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.5',ti:'Normalvektor und Gegenvektor',text:'Gegeben ist [[→a]] = [[vek 3; −1]]. Ordne den beiden Beschreibungen jeweils den passenden Vektor aus A bis D zu.',
+ paare:[['ein Normalvektor von [[→a]]','[[vek 1; 3]]'],['der Gegenvektor von 2 · [[→a]]','[[vek −6; 2]]']],extra:['[[vek 6; −2]]','[[vek −1; 3]]'],
+ hint:'Normal: Skalarprodukt 0. Gegenvektor: gleich lang, Gegenrichtung.',
+ lsg:'[[vek 3; −1]] · [[vek 1; 3]] = 3 − 3 = 0, also normal\n2 · [[→a]] = [[vek 6; −2]], der Gegenvektor ist [[vek −6; 2]]'},
+{id:'m4-pk-ln-luecke',typ:'luecke',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Zwei Werte für k',text:'Die Vektoren [[→a]] = [[vek 2; 3]] und [[→b]] = [[vek 6; k]] stehen für k = {{−4|4|9}} normal aufeinander und sind für k = {{9|−9|4}} parallel.',
+ fb:['2 · 6 + 3 · k = 0, also 12 + 3k = 0 und k = −4.','[[vek 6; k]] = 3 · [[vek 2; 3]], also k = 9.'],
+ lsg:'Normal: 12 + 3k = 0, also k = −4\nParallel: [[vek 6; k]] = 3 · [[vek 2; 3]], also k = 9'},
+{id:'m4-pk-ln-t2',typ:'teile',m:4,th:'Vektoren',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.3, AG 3.5',ti:'Schutzweg (Typ 2)',
+ text:'Der rechte Rand einer geraden, 10 m breiten Straße verläuft vom Kreisverkehr K = (0 | 0) aus in Richtung [[→r]] = [[vek 4; 3]] (Angaben in m). Ein Schutzweg soll die Straße im Punkt Z = (40 | 30) normal queren.',teile:[
+ {text:'Berechne, wie viele Meter der Punkt Z vom Kreisverkehr K entfernt ist.',f:'50',u:'',tol:0.002,pkt:1,lsg:'[[→KZ]] = [[vek 40; 30]]\nEntfernung: √(40² + 30²) = √2500 = 50 m',err:[['70','Nicht die Koordinaten addieren: √(1600 + 900) = 50.'],['2500','Noch die Wurzel ziehen: √2500 = 50.']]},
+ {typ:'mc',text:'Welcher Vektor gibt die Richtung des Schutzwegs an?',opts:['[[vek −3; 4]]','[[vek 4; 3]]','[[vek −4; 3]]','[[vek 3; 4]]'],fb:['','Das ist die Richtung der Straße selbst.','Nur ein Vorzeichen geändert, ohne zu vertauschen: 4 · (−4) + 3 · 3 = −7, nicht 0.','Nur vertauscht, ohne ein Vorzeichen zu ändern: 4 · 3 + 3 · 4 = 24, nicht 0.'],pkt:1,lsg:'Kippregel: [[vek 4; 3]] wird zu [[vek −3; 4]]\nProbe: 4 · (−3) + 3 · 4 = 0 ✓'},
+ {text:'Der Schutzweg führt von Z aus 10 m weit nach links über die Straße bis zum Punkt E. Berechne die y-Koordinate von E.',f:'38',u:'',tol:0.002,pkt:1,lsg:'[[vek −3; 4]] ist √(9 + 16) = 5 m lang, für 10 m verdoppeln: [[vek −6; 8]]\nE = Z + [[vek −6; 8]] = (34 | 38)',err:[['34','Der Vektor [[vek −3; 4]] ist nur 5 m lang. Für 10 m verdoppeln: E = Z + [[vek −6; 8]] = (34 | 38).'],['22','Nach links heißt mit [[vek −3; 4]], nicht mit [[vek 3; −4]].'],['40','Der Schutzweg verläuft schräg: E = Z + [[vek −6; 8]], die y-Koordinate wächst um 8.']]},
+ {typ:'mc',text:'Welche Rechnung zeigt, dass der Schutzweg von Z nach E normal zur Straße verläuft?',opts:['[[vek 4; 3]] · [[vek −6; 8]] = 0','[[vek −6; 8]] = 2 · [[vek −3; 4]]','√((−6)² + 8²) = 10','[[vek 4; 3]] + [[vek −6; 8]] = [[vek −2; 11]]'],fb:['','Das stimmt, zeigt aber nur, dass [[vek −6; 8]] parallel zu [[vek −3; 4]] ist.','Das ist die Länge des Schutzwegs, nicht der Winkel.','Die Summe sagt nichts über den Winkel aus.'],pkt:1,lsg:'Normal heißt Skalarprodukt 0: [[vek 4; 3]] · [[vek −6; 8]] = −24 + 24 = 0 ✓'}],
+ hint:'Entfernung: Länge des Vektors. Normalvektor mit der Kippregel. Auf eine bestimmte Länge bringen: zuerst die Länge berechnen, dann vervielfachen.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -5061,8 +5147,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Pausenbar am Abendgymnasium mit Verkauf am Montag und Dienstag und den Preisen.",
+  "v": 2,
+  "neu": "Fassung 2: Hinweis zum Wort Skalarmultiplikation an den aktuellen Maturakatalog angepasst (dort heißt es Skalarprodukt).",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -5098,7 +5184,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Skalarprodukt",
-    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Im Maturakatalog heißt das Skalarprodukt auch **Skalarmultiplikation**."
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
    },
    {
     "typ": "text",
@@ -5275,6 +5361,83 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-rp-st-2aus5",
      "m4-rp-st-luecke",
      "m4-rp-st-faehre"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-normal",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "titel": "Länge, Parallelität und Orthogonalität",
+  "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf einer Wiese soll ein Spielfeld abgesteckt werden: ein Rechteck, 15 m lang und 10 m breit. Die lange Seite soll entlang des schrägen Weges verlaufen. Zwei Pflöcke stehen schon, A = (8 | 2) und B = (20 | 11), Angaben in m. **Ist AB wirklich 15 m lang? Ist AB parallel zum Weg? Und wo kommen die anderen zwei Pflöcke hin?**\n\n[[Klick]]\n\n[[Bild spielfeld]]\n\nDer Pfeil von A nach B ist\n\n~ [[→AB]] = B − A = [[vek 12; 9]]\n\nAlle drei Fragen lassen sich mit Vektoren beantworten. In diesem Lernpfad berechnest du die Länge eines Vektors und prüfst, ob zwei Pfeile parallel sind oder einen rechten Winkel bilden."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Länge eines Vektors",
+    "text": "**Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Pfeil von [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallele Vektoren",
+    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Pfeile entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Pfeilen]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Länge und Parallelität",
+    "aufgaben": [
+     "m4-ln-laenge",
+     "m4-ln-abstand",
+     "m4-ln-parallel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der rechte Winkel",
+    "text": "Für die kurze Seite des Spielfelds schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Warum gerade das Skalarprodukt?",
+    "text": "**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\nDie Pfeile von [[→a]] und [[→b]] beginnen im selben Punkt. Der Pfeil von [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Kippregel",
+    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Spielfeld abstecken",
+    "text": "Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = (8 − 6 | 2 + 8) = (2 | 10) |\n| Pflock C | C = B + [[→AD]] = (20 − 6 | 11 + 8) = (14 | 19) |\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = (2 + 12 | 10 + 9) = (14 | 19)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Rechte Winkel und Kippregel",
+    "aufgaben": [
+     "m4-ln-normal",
+     "m4-ln-kipp",
+     "m4-ln-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ln-st-zuord",
+     "m4-ln-st-luecke",
+     "m4-ln-st-robot"
     ]
    }
   ]
@@ -13341,6 +13504,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-normal",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Länge, Parallelität und Orthogonalität",
+  "beschr": "Passt zum Lernpfad „Länge, Parallelität und Orthogonalität“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-ln-laenge",
+   "m4-pk-ln-kipp",
+   "m4-pk-ln-2aus5",
+   "m4-pk-ln-param",
+   "m4-pk-ln-rechteck",
+   "m4-pk-ln-zuord",
+   "m4-pk-ln-luecke",
+   "m4-pk-ln-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -16271,6 +16452,62 @@ ANIM.teilung={unter:'Die Fähre fährt 40 Sekunden lang von A nach B. X = A + t 
       `Nach ${abZ(z)} s hat die Fähre ${abZ(t*100)} % des Weges geschafft. Für jedes t zwischen 0 und 1 liegt X auf der Strecke AB.`}
   mal()}};
 
+/* ---------- M4 Länge, Parallelität und Orthogonalität (patch123): rechter Winkel, Animation normal ----------
+   vkRW zeichnet das Zeichen für einen rechten Winkel (Quadrat mit Punkt) im Punkt P zwischen den Richtungen d1 und d2.
+   ANIM.normal: [[→a]] = (4; 2) fest, [[→b]] wählbar (Tippen auf einen Gitterpunkt oder Regler), Skalarprodukt live,
+   bei a · b = 0 erscheint das Zeichen für den rechten Winkel. */
+function vkRW(X,Y,P,d1,d2,c,s){s=s||13;const p=[X(P[0]),Y(P[1])],e=d=>{const x=X(P[0]+d[0])-p[0],y=Y(P[1]+d[1])-p[1],l=Math.hypot(x,y)||1;return[x/l,y/l]},u=e(d1),v=e(d2);
+  return`<path d="M${f1(p[0]+u[0]*s)},${f1(p[1]+u[1]*s)} L${f1(p[0]+(u[0]+v[0])*s)},${f1(p[1]+(u[1]+v[1])*s)} L${f1(p[0]+v[0]*s)},${f1(p[1]+v[1]*s)}" fill="none" stroke="${c||'#222'}" stroke-width="1.6"/>`+
+    `<circle cx="${f1(p[0]+(u[0]+v[0])*s*0.5)}" cy="${f1(p[1]+(u[1]+v[1])*s*0.5)}" r="1.8" fill="${c||'#222'}"/>`}
+const vkKl=v=>v<0?'('+vkZ(v)+')':vkZ(v);
+
+ANIM.normal={unter:'Der graue Pfeil ist [[→a]] = [[vek 4; 2]], der rote [[→b]]. Beide beginnen im Ursprung.',init(box){
+  box.classList.add('par');const a=[4,2],G={x0:-5,x1:7,y0:-4,y1:6,u:30,ox:50,oy:322};let b=[1,3];
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S={x:animSlider(d,'erste Koordinate von b',G.x0,G.x1,1,b[0],v=>'b₁ = '+vkZ(v),v=>{setz([+v,b[1]],true)}),y:animSlider(d,'zweite Koordinate von b',G.y0,G.y1,1,b[1],v=>'b₂ = '+vkZ(v),v=>{setz([b[0],+v],true)})};
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [[-1,2],[1,3],[-2,4],[2,-4]].forEach(q=>animBtn(d2,'b = ('+vkZ(q[0])+'; '+vkZ(q[1])+')',()=>setz(q)));
+  function setz(q,vonRegler){q=[Math.max(G.x0,Math.min(G.x1,q[0])),Math.max(G.y0,Math.min(G.y1,q[1]))];if(q[0]===b[0]&&q[1]===b[1])return;b=q;
+    if(!vonRegler){S.x.set(b[0]);S.y.set(b[1])}mal()}
+  const F=vkGitter(G),X=F.X,Y=F.Y,O=[0,0];
+  const nm=(P,t,c)=>{const l=Math.hypot(P[0],P[1])||1,ex=P[0]/l,ey=P[1]/l;return vkName(X(P[0])+ex*18+(ex<-0.3?-4:ex>0.3?4:0),Y(P[1])-ey*18+7,t,{s:16,c,b:1,a:ex<-0.3?'end':ex>0.3?'start':'middle'})};
+  function mal(){let s=F.s;const sk=a[0]*b[0]+a[1]*b[1],null0=b[0]===0&&b[1]===0;
+    if(sk===0&&!null0)s+=vkRW(X,Y,O,a,b,'#c0392b',15);
+    s+=vkPf(X,Y,O,a,'#555',3.2);if(!null0)s+=vkPf(X,Y,O,b,'#c0392b',3.6);s+=vkPkt(X,Y,O,'','#222');
+    s+=nm(a,'a','#555');if(!null0)s+=nm(b,'b','#c0392b');
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Pfeil von a gleich (4; 2) in grau und Pfeil von b gleich (${vkZ(b[0])}; ${vkZ(b[1])}) in rot, beide im Ursprung${sk===0&&!null0?', mit Zeichen für den rechten Winkel':''}" style="touch-action:manipulation;cursor:pointer">${s}</svg>`;
+    pf.innerHTML=richInline(`[[→a]] · [[→b]] = 4 · ${vkKl(b[0])} + 2 · ${vkKl(b[1])} = ${vkZ(sk)}`);
+    pd.innerHTML=richInline(null0?'[[→b]] ist der Nullvektor. Er hat keinen Pfeil, darum gibt es auch keinen Winkel.':sk===0?'Das Skalarprodukt ist 0: Die Pfeile stehen normal aufeinander, sie bilden einen rechten Winkel.':
+      `Das Skalarprodukt ist ${vkZ(sk)}, nicht 0: Die Pfeile bilden keinen rechten Winkel.`);
+    const sv=gd.querySelector('svg');
+    sv.addEventListener('click',e=>{const r=sv.getBoundingClientRect(),k=560/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k;setz([Math.round((x-G.ox)/G.u+G.x0),Math.round((G.oy-y)/G.u+G.y0)])})}
+  mal()}};
+/* Bilder spielfeld und spielfeld2: Wiese 22 m × 20 m, Weg in Richtung (4; 3), Pflöcke A = (8 | 2), B = (20 | 11), D = (2 | 10), C = (14 | 19) */
+function vkFeld(fertig){const u=12.5,F=vkGitter({x0:0,x1:22,y0:0,y1:20,u,ox:36,oy:278,lab:false}),X=F.X,Y=F.Y,A=[8,2],B=[20,11],C=[14,19],D=[2,10];
+  let s=`<rect x="${f1(X(0))}" y="${f1(Y(20))}" width="${f1(22*u)}" height="${f1(20*u)}" fill="#eef7e6"/>`+F.s;
+  [5,10,15,20].forEach(v=>{s+=svgT(X(v),Y(0)+15,String(v),{s:11,a:'middle',c:'#555'});if(v<=20)s+=svgT(X(0)-6,Y(v)+4,String(v),{s:11,a:'end',c:'#555'})});
+  s+=svgT(X(0)-5,Y(0)+14,'0',{s:11,a:'end',c:'#555'})+svgT(X(22)+2,Y(0)-7,'x in m',{s:11,a:'end',c:'#555'})+svgT(X(0)+6,Y(20)-6,'y in m',{s:11,c:'#555'});
+  const wp=[[8.38,1.16],[20.98,10.61],[21.82,9.49],[9.22,0.04]];
+  s+=`<polygon points="${wp.map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#d9c7a3" stroke="#b39b6b" stroke-width="1"/>`;
+  s+=`<text x="${f1(X(17))}" y="${f1(Y(4.7))}" transform="rotate(-36.87 ${f1(X(17))} ${f1(Y(4.7))})" font-size="13" fill="#7a6438" text-anchor="middle">Weg</text>`;
+  const pg=[A,B,C,D].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ');
+  if(!fertig){s+=`<polygon points="${pg}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="6 5"/>`;
+    s+=`<circle cx="${f1(X(C[0]))}" cy="${f1(Y(C[1]))}" r="4" fill="#fff" stroke="#888" stroke-width="1.5"/><circle cx="${f1(X(D[0]))}" cy="${f1(Y(D[1]))}" r="4" fill="#fff" stroke="#888" stroke-width="1.5"/>`;
+    s+=svgT(X(C[0])+8,Y(C[1])-6,'C ?',{s:14,c:'#777',b:1})+svgT(X(D[0])+8,Y(D[1])-6,'D ?',{s:14,c:'#777',b:1});
+    s+=vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPkt(X,Y,A,'A','#222','ul')+vkPkt(X,Y,B,'B','#222','r');
+    s+=svgT(330,46,'Spielfeld 15 m × 10 m',{s:14,b:1})+svgT(330,80,'Pflöcke:',{s:13,c:'#555'})+svgT(330,102,'A = (8 | 2)',{s:14})+svgT(330,124,'B = (20 | 11)',{s:14});
+    const q=vkSpalte(452,168,['4','3'],'#7a6438',15);s+=svgT(330,174,'Weg:',{s:13,c:'#555'})+vkName(400,174,'w',{s:16,c:'#7a6438',b:1,a:'start'})+svgT(418,174,'=',{s:16})+q.s;
+    s+=svgT(330,224,'C = ?',{s:14,c:'#777'})+svgT(330,246,'D = ?',{s:14,c:'#777'})+svgT(330,284,'1 Kästchen = 1 m',{s:12,c:'#555'});return s}
+  s+=`<polygon points="${pg}" fill="#fdebd0" opacity=".9" stroke="#a04000" stroke-width="1.4"/>`;
+  s+=vkRW(X,Y,A,[1,0.75],[-0.75,1],'#222',12)+vkRW(X,Y,B,[-1,-0.75],[-0.75,1],'#222',12)+vkRW(X,Y,C,[-1,-0.75],[0.75,-1],'#222',12)+vkRW(X,Y,D,[1,0.75],[0.75,-1],'#222',12);
+  s+=vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,A,D,'#b7950b',3.4)+vkPkt(X,Y,A,'A','#222','ul')+vkPkt(X,Y,B,'B','#222','r')+vkPkt(X,Y,C,'C','#222','o')+vkPkt(X,Y,D,'D','#222','l');
+  s+=svgT(X(13.4),Y(7.6),'15 m',{s:13,a:'middle',c:'#1f4e9e',b:1})+svgT(X(6.4),Y(6.6),'10 m',{s:13,a:'middle',c:'#8a6d00',b:1});
+  s+=svgT(330,46,'Spielfeld 15 m × 10 m',{s:14,b:1})+svgT(330,80,'A = (8 | 2)',{s:14})+svgT(330,102,'B = (20 | 11)',{s:14})+svgT(330,124,'C = (14 | 19)',{s:14})+svgT(330,146,'D = (2 | 10)',{s:14});
+  const q=vkSpalte(420,196,['−6','8'],'#8a6d00',15);s+=vkName(330,202,'AD',{s:16,c:'#8a6d00',b:1,a:'start'})+svgT(362,202,'=',{s:16})+q.s;
+  s+=svgT(330,250,'rechte Winkel in allen Ecken',{s:13,c:'#555'})+svgT(330,284,'1 Kästchen = 1 m',{s:12,c:'#555'});return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -16361,6 +16598,35 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
+ spielfeld:{h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Pfeil führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
+  svg:()=>vkFeld(false)},
+ spielfeld2:{h:300,alt:'Das fertige Spielfeld: Rechteck mit A gleich 8, 2, B gleich 20, 11, C gleich 14, 19 und D gleich 2, 10. Der blaue Pfeil AB ist 15 Meter lang, der gelbe Pfeil AD gleich minus 6, 8 ist 10 Meter lang. Bei A ist ein rechter Winkel eingezeichnet.',
+  svg:()=>vkFeld(true)},
+ laenge:{h:270,alt:'Der Pfeil von A nach B mit den Koordinaten 12, 9. Gestrichelt 12 Meter nach rechts und 9 Meter nach oben. Zusammen mit dem Pfeil entsteht ein rechtwinkeliges Dreieck.',
+  svg:()=>{const F=vkGitter({x0:7,x1:21,y0:1,y1:12,u:20,ox:30,oy:250,lab:false}),X=F.X,Y=F.Y,A=[8,2],B=[20,11],E=[20,2];let s=F.s;
+   s+=`<polygon points="${[A,E,B].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".8"/>`;
+   s+=svgL(X(A[0]),Y(A[1]),X(E[0]),Y(E[1]),'#d35400',2.4,'7 5')+svgL(X(E[0]),Y(E[1]),X(B[0]),Y(B[1]),'#d35400',2.4,'7 5')+vkRW(X,Y,E,[-1,0],[0,1],'#a04000');
+   s+=vkPf(X,Y,A,B,'#1f4e9e',3.6)+vkPkt(X,Y,A,'A','#222','ul')+vkPkt(X,Y,B,'B','#222','o');
+   s+=svgT((X(A[0])+X(E[0]))/2,Y(2)+22,'12 m',{s:14,a:'middle',c:'#a04000',b:1})+svgT(X(20)+10,Y(6.5)+5,'9 m',{s:14,a:'start',c:'#a04000',b:1});
+   const q=vkSpalte(470,128,['12','9'],'#1f4e9e',15);
+   s+=vkName(390,134,'AB',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(424,134,'=',{s:16})+q.s;
+   s+=svgT(390,196,'12 m nach rechts,',{s:13,c:'#333'})+svgT(390,214,'9 m nach oben',{s:13,c:'#333'});return s}},
+ normdreieck:{h:250,alt:'Die Pfeile von a gleich 4, 2 und b gleich minus 1, 2 beginnen im selben Punkt und bilden einen rechten Winkel. Ein gestrichelter Pfeil b minus a verbindet die Spitze von a mit der Spitze von b. So entsteht ein rechtwinkeliges Dreieck.',
+  svg:()=>{const F=vkGitter({x0:-2,x1:5,y0:-1,y1:3,u:46,ox:40,oy:220,lab:false}),X=F.X,Y=F.Y,O=[0,0],a=[4,2],b=[-1,2];let s=F.s;
+   s+=`<polygon points="${[O,a,b].map(p=>f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".7"/>`;
+   s+=vkRW(X,Y,O,a,b,'#222',15)+vkPf(X,Y,a,b,'#b7950b',3,'8 5')+vkPf(X,Y,O,a,'#555',3.6)+vkPf(X,Y,O,b,'#c0392b',3.6)+vkPkt(X,Y,O,'','#222');
+   s+=vkName(X(2.4)+6,Y(1.2)+20,'a',{s:17,c:'#555',b:1,a:'start'})+vkName(X(-0.5)-10,Y(1)+4,'b',{s:17,c:'#c0392b',b:1,a:'end'});
+   s+=vkName(X(1.2),Y(2)-12,'b',{s:17,c:'#8a6d00',b:1,a:'end'})+svgT(X(1.2)+4,Y(2)-12,'−',{s:17,c:'#8a6d00',b:1})+vkName(X(1.2)+20,Y(2)-12,'a',{s:17,c:'#8a6d00',b:1,a:'start'});
+   s+=svgT(400,90,'Rechter Winkel',{s:14})+svgT(400,112,'zwischen',{s:14})+vkName(464,112,'a',{s:15,c:'#555',a:'start'})+svgT(480,112,'und',{s:14})+vkName(510,112,'b',{s:15,c:'#c0392b',a:'start'})+svgT(400,150,'Die gestrichelte Seite',{s:13,c:'#555'})+svgT(400,168,'liegt ihm gegenüber.',{s:13,c:'#555'});return s}},
+ kipp:{h:300,alt:'Kippregel: Der blaue Pfeil w gleich 4, 3 beginnt im Ursprung. Um 90 Grad nach links gekippt ergibt sich der gelbe Pfeil minus 3, 4, nach rechts gekippt der rote Pfeil 3, minus 4. Beide bilden mit w einen rechten Winkel.',
+  svg:()=>{const F=vkGitter({x0:-4,x1:5,y0:-5,y1:5,u:26,ox:30,oy:285,lab:false}),X=F.X,Y=F.Y,O=[0,0],a=[4,3],l=[-3,4],r=[3,-4];let s=F.s;
+   s+=vkRW(X,Y,O,a,l,'#8a6d00',17)+vkRW(X,Y,O,a,r,'#c0392b',17);
+   s+=vkPf(X,Y,O,a,'#1f4e9e',3.6)+vkPf(X,Y,O,l,'#b7950b',3.6)+vkPf(X,Y,O,r,'#c0392b',3.6)+vkPkt(X,Y,O,'','#222');
+   s+=vkName(X(4)+8,Y(3)+4,'w',{s:17,c:'#1f4e9e',b:1,a:'start'});
+   const zl=(y,n,c,v,t)=>{let o=(n?vkName(318,y+6,n,{s:17,c,b:1,a:'start'})+svgT(336,y+6,'=',{s:16}):'');const q=vkSpalte(372,y,v,c,15);return o+q.s+svgT(400,y+6,t,{s:13,c:'#333'})};
+   s+=zl(70,'w','#1f4e9e',['4','3'],'Ausgangsvektor')+zl(150,'','#8a6d00',['−3','4'],'nach links gekippt')+zl(230,'','#c0392b',['3','−4'],'nach rechts gekippt');
+   s+=svgT(318,275,'Koordinaten vertauschen, bei einer',{s:12,c:'#555'})+svgT(318,291,'das Vorzeichen ändern',{s:12,c:'#555'});return s}},
  /* M4 Rechnen mit Pfeilen (patch122): Fähre auf dem Fluss, 1 Kästchen = 1 m/s */
  faehre:{h:300,alt:'Fähre auf einem Fluss. Vom Anleger A zeigt ein gelber Pfeil b, die eigene Geschwindigkeit 0, 3 Meter pro Sekunde quer über den Fluss. An seiner Spitze hängt ein blauer Pfeil s, die Strömung 2, 0. Der rote Pfeil v von A zur Spitze von s ist die tatsächliche Geschwindigkeit 2, 3.',
   svg:()=>{let s=vkFluss(0,28,560,250);const F=vkGitter({x0:0,x1:4,y0:0,y1:4,u:52,ox:70,oy:258,lab:false}),X=F.X,Y=F.Y;s+=F.s;const A=[0,0];
@@ -16969,7 +17235,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
     return`<div class="rech${br?' rechb':''}${MK?' mformel':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
   /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
   const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\|)/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
@@ -17030,7 +17296,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -17955,6 +18221,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M4 */
+  normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
   vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang.' },
   teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },
   pfeil: { t: 'Drei Pfeile desselben Vektors (4; 2): Jeder geht 4 Kästchen nach rechts und 2 nach oben. Sie sind gleich lang, parallel und zeigen in dieselbe Richtung.' },

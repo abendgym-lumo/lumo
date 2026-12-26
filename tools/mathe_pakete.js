@@ -282,6 +282,24 @@
   ]
  },
  {
+  "id": "pk-m4-normal",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Länge, Parallelität und Orthogonalität",
+  "beschr": "Passt zum Lernpfad „Länge, Parallelität und Orthogonalität“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-ln-laenge",
+   "m4-pk-ln-kipp",
+   "m4-pk-ln-2aus5",
+   "m4-pk-ln-param",
+   "m4-pk-ln-rechteck",
+   "m4-pk-ln-zuord",
+   "m4-pk-ln-luecke",
+   "m4-pk-ln-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
