@@ -1767,6 +1767,22 @@ const BANK=[
  fe:{1:[['50','Achte auf das Vorzeichen: 40 + (−10) = 30.']]},
  hint:'Die resultierende Kraft ist die Diagonale des Parallelogramms, also [[→F₁]] + [[→F₂]]. Koordinatenweise addieren.',
  lsg:'[[→F₁]] + [[→F₂]] = [[vek 30 + 50; 40 − 10]] = [[vek 80; 30]]'},
+{id:'m4-rp-kraefte',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.2, AG 3.3',ti:'Kräfte aus dem Gitter',bild:'kraefte-gitter',text:'Zwei Personen ziehen mit Seilen an einer Kiste im Punkt P. Die Abbildung zeigt die beiden Kräfte von oben (1 Kästchen = 10 N). a) Lies [[→F₁]] und [[→F₂]] in Newton ab. b) Berechne die resultierende Kraft [[→R]] = [[→F₁]] + [[→F₂]]. c) Eine dritte Person soll so ziehen, dass sich die Kiste nicht bewegt. Gib ihre Kraft [[→F₃]] an. d) Ohne die dritte Person: Die zweite Person ändert ihre Kraft so, dass [[→R]] = [[vek 50; 50]] ist. Gib die neue Kraft [[→F₂]] an.',
+ tab:[['','1. Koordinate','2. Koordinate'],['a) [[→F₁]]','?40','?10'],['[[→F₂]]','?−10','?30'],['b) [[→R]]','?30','?40'],['c) [[→F₃]]','?−30','?−40'],['d) neues [[→F₂]]','?10','?40']],gen:0,
+ fol:{4:'c0+c2',5:'c1+c3',6:'0-c4',7:'0-c5',8:'50-c0',9:'50-c1'},
+ fb:['4 Kästchen nach rechts','1 Kästchen nach oben','1 Kästchen nach links','3 Kästchen nach oben','40 + (−10)','10 + 30','Gegenrichtung von [[→R]]','Gegenrichtung von [[→R]]','50 − 40','50 − 10'],
+ fe:{0:[['4','Ein Kästchen sind 10 N: 4 Kästchen nach rechts ergeben 40 N.']],2:[['10','Der Pfeil von [[→F₂]] zeigt nach links: Die 1. Koordinate ist negativ, −10 N.']],6:[['30','[[→F₃]] muss [[→R]] aufheben und zeigt in die Gegenrichtung: [[→F₃]] = −[[→R]].']],8:[['90','Gesucht ist [[→F₂]] mit [[→F₁]] + [[→F₂]] = [[→R]]. Also 40 + ? = 50.']]},
+ hint:'Ablesen: Kästchen nach rechts und nach oben zählen, mal 10 N. Die Kiste bleibt in Ruhe, wenn alle Kräfte zusammen den Nullvektor ergeben.',
+ lsg:'a) [[→F₁]] = [[vek 40; 10]], [[→F₂]] = [[vek −10; 30]] (in N)\nb) [[→R]] = [[vek 40 + (−10); 10 + 30]] = [[vek 30; 40]]\nc) [[→F₁]] + [[→F₂]] + [[→F₃]] = [[vek 0; 0]], also [[→F₃]] = −[[→R]] = [[vek −30; −40]]\nd) [[vek 40; 10]] + [[→F₂]] = [[vek 50; 50]], also [[→F₂]] = [[vek 10; 40]]'},
+{id:'m4-rp-sechseck',typ:'teile',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Diagonalen im Sechseck',bild:'sechseck-abc',
+ text:'Im Sechseck ABCDEF sind gegenüberliegende Seiten parallel und gleich lang. Es gilt [[→AB]] = [[→a]], [[→BC]] = [[→b]] und [[→CD]] = [[→c]]. Drücke die Vektoren durch [[→a]], [[→b]] und [[→c]] aus.',teile:[
+ {typ:'mc',text:'[[→DE]] =',opts:['−[[→a]]','[[→a]]','−[[→c]]','[[→b]] − [[→a]]'],fb:['','[[→DE]] ist parallel zu [[→a]] und gleich lang, zeigt aber in die Gegenrichtung (von D nach E nach links).','[[→DE]] liegt gegenüber von [[→AB]], nicht gegenüber von [[→CD]].','Gegenüberliegende Seiten sind gleich lang und parallel: [[→DE]] = −[[→a]].'],pkt:1,lsg:'DE liegt gegenüber von AB und zeigt in die Gegenrichtung: [[→DE]] = −[[→a]]'},
+ {typ:'mc',text:'[[→AC]] =',opts:['[[→a]] + [[→b]]','[[→a]] − [[→b]]','[[→b]] − [[→a]]','[[→a]] + [[→b]] + [[→c]]'],fb:['','Von A nach C geht man zuerst [[→a]], dann [[→b]]. Beide werden addiert.','Das wäre der Weg von B zurück nach A und weiter … Von A nach C: zuerst [[→a]], dann [[→b]].','[[→a]] + [[→b]] + [[→c]] führt von A bis D.'],pkt:1,lsg:'Von A über B nach C: [[→AC]] = [[→a]] + [[→b]]'},
+ {typ:'mc',text:'[[→AD]] =',opts:['[[→a]] + [[→b]] + [[→c]]','[[→a]] + [[→c]]','[[→a]] + [[→b]] − [[→c]]','−[[→a]] − [[→b]] − [[→c]]'],fb:['','Der Weg A → B → C → D braucht alle drei Pfeile [[→a]], [[→b]] und [[→c]].','[[→CD]] zeigt von C nach D, also kommt +[[→c]] dazu.','Das ist der Vektor [[→DA]], die Gegenrichtung.'],pkt:1,lsg:'Von A über B und C nach D: [[→AD]] = [[→a]] + [[→b]] + [[→c]]'},
+ {typ:'mc',text:'[[→BE]] =',opts:['[[→b]] + [[→c]] − [[→a]]','[[→a]] + [[→b]] + [[→c]]','[[→b]] + [[→c]]','[[→a]] − [[→b]] − [[→c]]'],fb:['','[[→a]] + [[→b]] + [[→c]] führt von A nach D, nicht von B nach E.','[[→b]] + [[→c]] führt nur von B bis D. Von D nach E fehlt noch [[→DE]] = −[[→a]].','Das ist die Gegenrichtung [[→EB]].'],pkt:1,lsg:'Von B über C und D nach E: [[→BE]] = [[→b]] + [[→c]] + [[→DE]] = [[→b]] + [[→c]] − [[→a]]'},
+ {typ:'mc',text:'[[→CE]] =',opts:['[[→c]] − [[→a]]','[[→a]] − [[→c]]','[[→a]] + [[→c]]','[[→c]] − [[→b]]'],fb:['','Das ist die Gegenrichtung [[→EC]].','[[→DE]] = −[[→a]], also wird [[→a]] abgezogen.','Von D nach E geht man −[[→a]], nicht −[[→b]].'],pkt:1,lsg:'Von C über D nach E: [[→CE]] = [[→c]] + [[→DE]] = [[→c]] − [[→a]]'}],
+ hint:'Einen Weg entlang der Seiten suchen und die Pfeile addieren. Gegenüberliegende Seiten: gleich lang, parallel, Gegenrichtung, also [[→DE]] = −[[→a]].',
+ lsg:'Man geht entlang der Seiten und addiert die Pfeile. Eine Seite in Gegenrichtung zählt mit Minus.'},
 {id:'m4-rp-vielfach',typ:'mc',m:4,th:'Vektoren',stufe:'matura',format:'typ1',gk:'AG 3.3',ti:'Halb so lang, Gegenrichtung',text:'Der Pfeil von [[→b]] ist parallel zum Pfeil von [[→a]], halb so lang und entgegengesetzt gerichtet. Welche Gleichung gilt?',
  opts:['[[→b]] = −0,5 · [[→a]]','[[→b]] = 0,5 · [[→a]]','[[→b]] = −2 · [[→a]]','[[→b]] = 2 · [[→a]]','[[→b]] = [[→a]] − 0,5'],
  fb:['','Mit 0,5 wird der Pfeil halb so lang, zeigt aber in dieselbe Richtung.','Mit −2 wird der Pfeil doppelt so lang, nicht halb so lang.','Mit 2 wird der Pfeil doppelt so lang und zeigt in dieselbe Richtung.','Von einem Vektor kann man keine Zahl subtrahieren.'],
@@ -7487,8 +7503,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
+  "v": 5,
+  "neu": "Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ (ablesen, Resultierende, Gleichgewicht) und „Diagonalen im Sechseck“ (durch Kantenvektoren ausdrücken). Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
   "titel": "Rechnen mit Pfeilen",
   "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -7511,7 +7527,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 1: Parallelogrammregel und Vielfache",
     "aufgaben": [
-     "m4-rp-kraft",
+     "m4-rp-kraefte",
      "m4-rp-vielfach",
      "m4-rp-gitter"
     ]
@@ -7535,7 +7551,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte",
     "aufgaben": [
-     "m4-rp-differenz",
+     "m4-rp-sechseck",
      "m4-rp-zeichnen",
      "m4-rp-mitte",
      "m4-rp-teilung"
@@ -7778,7 +7794,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m4-nvform",
   "m": 4,
   "v": 4,
-  "neu": "Fassung 4: Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "neu": "Fassung 4: Skizze mit g, P, X und n auch im Wichtigsten, Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -7838,7 +7854,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
    },
    {
     "typ": "aufgaben",
@@ -21011,6 +21027,21 @@ const BILDER={
    return s}},
  'nv-herleitung':{w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Pfeil n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Pfeil führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
  'nv-lage':{h:280,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
+ 'sechseck-abc':{w:360,h:252,mw:360,alt:'Sechseck A B C D E F, gegenüberliegende Seiten sind parallel und gleich lang. Rote Pfeil a von A nach B entlang der unteren Seite, blauer Pfeil b von B nach C, grüner Pfeil c von C nach D. Die Seiten D E, E F und F A sind grau.',
+  svg:()=>{const F=vkGitter({x0:-2.6,x1:5.6,y0:-0.7,y1:4.6,u:40,ox:16,oy:236,lab:false}),X=F.X,Y=F.Y,P={A:[0,0],B:[3,0],C:[5,2],D:[3,4],E:[0,4],F:[-2,2]};let s='';
+   s+=`<path d="M${['A','B','C','D','E','F'].map(k=>f1(X(P[k][0]))+','+f1(Y(P[k][1]))).join(' L')} Z" fill="#f3f6fb" stroke="none"/>`;
+   s+=svgL(X(3),Y(4),X(0),Y(4),'#8a8a8a',2.2)+svgL(X(0),Y(4),X(-2),Y(2),'#8a8a8a',2.2)+svgL(X(-2),Y(2),X(0),Y(0),'#8a8a8a',2.2);
+   s+=vkPf(X,Y,P.A,P.B,'#c0392b',3.2)+vkPf(X,Y,P.B,P.C,'#1f4e9e',3.2)+vkPf(X,Y,P.C,P.D,'#1e8449',3.2);
+   s+=vkName(X(1.5),Y(0)+28,'a',{s:17,c:'#c0392b',b:1})+vkName(X(4.1)+14,Y(1)+16,'b',{s:17,c:'#1f4e9e',b:1,a:'start'})+vkName(X(4.1)+14,Y(3)-2,'c',{s:17,c:'#1e8449',b:1,a:'start'});
+   s+=vkPkt(X,Y,P.A,'A','#222','ul')+vkPkt(X,Y,P.B,'B','#222','ur')+vkPkt(X,Y,P.C,'C','#222','r')+vkPkt(X,Y,P.D,'D','#222','or')+vkPkt(X,Y,P.E,'E','#222','ol')+vkPkt(X,Y,P.F,'F','#222','l');
+   return s}},
+ 'kraefte-gitter':{w:340,h:262,mw:340,alt:'Kiste im Punkt P, von oben gesehen, im Gitter, 1 Kästchen 10 Newton. Der rote Pfeil F1 geht von P 4 Kästchen nach rechts und 1 nach oben. Der blaue Pfeil F2 geht von P 1 Kästchen nach links und 3 nach oben.',
+  svg:()=>{const F=vkGitter({x0:-3,x1:6,y0:-1,y1:5,u:34,ox:16,oy:230,lab:false}),X=F.X,Y=F.Y,P=[0,0];let s=F.s;
+   s+=`<rect x="${f1(X(0)-11)}" y="${f1(Y(0)-11)}" width="22" height="22" fill="#d7b98e" stroke="#8d6e63" stroke-width="1.5"/>`;
+   s+=vkPf(X,Y,P,[4,1],'#c0392b',3.4)+vkPf(X,Y,P,[-1,3],'#1f4e9e',3.4);
+   s+=vkName(X(4)+8,Y(1)+6,'F₁',{s:17,c:'#c0392b',b:1,a:'start'})+vkName(X(-1)-6,Y(3)+2,'F₂',{s:17,c:'#1f4e9e',b:1,a:'end'});
+   s+=svgT(X(0)+14,Y(0)+26,'P',{s:15,b:1})+svgT(X(6),Y(-1)+22,'1 Kästchen = 10 N',{s:12,a:'end',c:'#555'});
+   return s}},
  'olauf-kette':{h:320,alt:'Gitter mit den Posten A (1 | 2), B (5 | 4) und C (4 | 7). Blauer Pfeil von A nach B, gelber Pfeil von B nach C, roter Pfeil direkt von A nach C. Daneben die Rechnung 4, 2 plus minus 1, 3 gleich 3, 5.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7];
    s+=vkPf(X,Y,A,C,'#c0392b',3.4)+vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,B,C,'#b7950b',3.4);

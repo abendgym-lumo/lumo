@@ -459,8 +459,8 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
+  "v": 5,
+  "neu": "Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ (ablesen, Resultierende, Gleichgewicht) und „Diagonalen im Sechseck“ (durch Kantenvektoren ausdrücken). Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
   "titel": "Rechnen mit Pfeilen",
   "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -483,7 +483,7 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Parallelogrammregel und Vielfache",
     "aufgaben": [
-     "m4-rp-kraft",
+     "m4-rp-kraefte",
      "m4-rp-vielfach",
      "m4-rp-gitter"
     ]
@@ -507,7 +507,7 @@
     "typ": "aufgaben",
     "titel": "Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte",
     "aufgaben": [
-     "m4-rp-differenz",
+     "m4-rp-sechseck",
      "m4-rp-zeichnen",
      "m4-rp-mitte",
      "m4-rp-teilung"
@@ -750,7 +750,7 @@
   "id": "v-m4-nvform",
   "m": 4,
   "v": 4,
-  "neu": "Fassung 4: Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "neu": "Fassung 4: Skizze mit g, P, X und n auch im Wichtigsten, Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -810,7 +810,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+    "text": "[[Bild nv-herleitung]]\n\n| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
    },
    {
     "typ": "aufgaben",

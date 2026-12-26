@@ -395,7 +395,7 @@ Für r = 0 entsteht der Nullvektor.
 
 [[Animation vielfach]]""")
 
-A('Übung 1: Parallelogrammregel und Vielfache', ['m4-rp-kraft', 'm4-rp-vielfach', 'm4-rp-gitter'])
+A('Übung 1: Parallelogrammregel und Vielfache', ['m4-rp-kraefte', 'm4-rp-vielfach', 'm4-rp-gitter'])
 
 T('Subtrahieren', """Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**
 
@@ -450,7 +450,7 @@ Der Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jede
 
 **Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden.""")
 
-A('Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte', ['m4-rp-differenz', 'm4-rp-zeichnen', 'm4-rp-mitte', 'm4-rp-teilung'])
+A('Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte', ['m4-rp-sechseck', 'm4-rp-zeichnen', 'm4-rp-mitte', 'm4-rp-teilung'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 
@@ -466,7 +466,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild rp-ueberblick]]
 
 A('Selbsttest', ['m4-rp-st-2aus5', 'm4-rp-st-luecke', 'm4-rp-st-faehre'])
 
-PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.',
+PFADE.append({'id': 'v-m4-rechnen', 'm': 4, 'v': 5, 'neu': 'Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ (ablesen, Resultierende, Gleichgewicht) und „Diagonalen im Sechseck“ (durch Kantenvektoren ausdrücken). Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.',
               'titel': 'Rechnen mit Pfeilen',
               'beschr': 'Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale '
                         '(gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.',
@@ -990,7 +990,9 @@ h ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man 
 
 A('Übung 2: Zeichnen und vergleichen', ['m4-nv-achsen', 'm4-nv-lage', 'm4-nv-param'])
 
-T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
+T('Das Wichtigste auf einen Blick', """[[Bild nv-herleitung]]
+
+| Frage | Vorgehen |
 | Normal­vektorform | [[→n]] · X = [[→n]] · P |
 | Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |
 | y = k · x + d | Geradengleichung nach y auflösen |
@@ -1004,7 +1006,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-nv-st-zuord', 'm4-nv-st-luecke', 'm4-nv-st-strasse'])
 
-PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.',
+PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Skizze mit g, P, X und n auch im Wichtigsten, Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.',
               'titel': 'Normalvektorform und Geradengleichung',
               'beschr': 'Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, '
                         'Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.',

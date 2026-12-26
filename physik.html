@@ -8002,6 +8002,21 @@ const BILDER={
    return s}},
  'nv-herleitung':{w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Pfeil n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Pfeil führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
  'nv-lage':{h:280,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
+ 'sechseck-abc':{w:360,h:252,mw:360,alt:'Sechseck A B C D E F, gegenüberliegende Seiten sind parallel und gleich lang. Rote Pfeil a von A nach B entlang der unteren Seite, blauer Pfeil b von B nach C, grüner Pfeil c von C nach D. Die Seiten D E, E F und F A sind grau.',
+  svg:()=>{const F=vkGitter({x0:-2.6,x1:5.6,y0:-0.7,y1:4.6,u:40,ox:16,oy:236,lab:false}),X=F.X,Y=F.Y,P={A:[0,0],B:[3,0],C:[5,2],D:[3,4],E:[0,4],F:[-2,2]};let s='';
+   s+=`<path d="M${['A','B','C','D','E','F'].map(k=>f1(X(P[k][0]))+','+f1(Y(P[k][1]))).join(' L')} Z" fill="#f3f6fb" stroke="none"/>`;
+   s+=svgL(X(3),Y(4),X(0),Y(4),'#8a8a8a',2.2)+svgL(X(0),Y(4),X(-2),Y(2),'#8a8a8a',2.2)+svgL(X(-2),Y(2),X(0),Y(0),'#8a8a8a',2.2);
+   s+=vkPf(X,Y,P.A,P.B,'#c0392b',3.2)+vkPf(X,Y,P.B,P.C,'#1f4e9e',3.2)+vkPf(X,Y,P.C,P.D,'#1e8449',3.2);
+   s+=vkName(X(1.5),Y(0)+28,'a',{s:17,c:'#c0392b',b:1})+vkName(X(4.1)+14,Y(1)+16,'b',{s:17,c:'#1f4e9e',b:1,a:'start'})+vkName(X(4.1)+14,Y(3)-2,'c',{s:17,c:'#1e8449',b:1,a:'start'});
+   s+=vkPkt(X,Y,P.A,'A','#222','ul')+vkPkt(X,Y,P.B,'B','#222','ur')+vkPkt(X,Y,P.C,'C','#222','r')+vkPkt(X,Y,P.D,'D','#222','or')+vkPkt(X,Y,P.E,'E','#222','ol')+vkPkt(X,Y,P.F,'F','#222','l');
+   return s}},
+ 'kraefte-gitter':{w:340,h:262,mw:340,alt:'Kiste im Punkt P, von oben gesehen, im Gitter, 1 Kästchen 10 Newton. Der rote Pfeil F1 geht von P 4 Kästchen nach rechts und 1 nach oben. Der blaue Pfeil F2 geht von P 1 Kästchen nach links und 3 nach oben.',
+  svg:()=>{const F=vkGitter({x0:-3,x1:6,y0:-1,y1:5,u:34,ox:16,oy:230,lab:false}),X=F.X,Y=F.Y,P=[0,0];let s=F.s;
+   s+=`<rect x="${f1(X(0)-11)}" y="${f1(Y(0)-11)}" width="22" height="22" fill="#d7b98e" stroke="#8d6e63" stroke-width="1.5"/>`;
+   s+=vkPf(X,Y,P,[4,1],'#c0392b',3.4)+vkPf(X,Y,P,[-1,3],'#1f4e9e',3.4);
+   s+=vkName(X(4)+8,Y(1)+6,'F₁',{s:17,c:'#c0392b',b:1,a:'start'})+vkName(X(-1)-6,Y(3)+2,'F₂',{s:17,c:'#1f4e9e',b:1,a:'end'});
+   s+=svgT(X(0)+14,Y(0)+26,'P',{s:15,b:1})+svgT(X(6),Y(-1)+22,'1 Kästchen = 10 N',{s:12,a:'end',c:'#555'});
+   return s}},
  'olauf-kette':{h:320,alt:'Gitter mit den Posten A (1 | 2), B (5 | 4) und C (4 | 7). Blauer Pfeil von A nach B, gelber Pfeil von B nach C, roter Pfeil direkt von A nach C. Daneben die Rechnung 4, 2 plus minus 1, 3 gleich 3, 5.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7];
    s+=vkPf(X,Y,A,C,'#c0392b',3.4)+vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,B,C,'#b7950b',3.4);
