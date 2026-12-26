@@ -118,6 +118,8 @@ T('Die Laplace-Wahrscheinlichkeit', """Bei einem fairen Würfel ist keine Augenz
 
 P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
 
+[[Bild portraet-laplace]]
+
 > **Laplace-Wahrscheinlichkeit**
 > Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:
 > ~ P(E) = [[|E| | |Ω|]] = [[Anzahl der günstigen Ausgänge | Anzahl der möglichen Ausgänge]]
@@ -226,7 +228,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
 
-PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkkästen allgemein, das Beispiel steht davor. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
               'titel': 'Grundbegriffe der Wahrscheinlichkeit',
               'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
                         'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '

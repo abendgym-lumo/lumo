@@ -6870,6 +6870,16 @@ function bmSimAb(box,ohne){
     const st=()=>{if(!box.isConnected)return;for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal();if(rest>0)requestAnimationFrame(st);else{sperre(false);mal();text()}};requestAnimationFrame(st)}
   mal();text()}
 
+/* ---------- patch137: Porträts von Mathematikern (Johannes 26.12., 16:49 „Bilder zu Mathematikern (Laplace, Euler, Bernoulli)“, „freie Bilder“; Download erlaubt 17:35)
+   Dateien in bilder/ (240 px breit, gemeinfrei, Wikimedia Commons). pmKarte(datei, Höhe der Datei bei 240 px Breite, Name, Lebensdaten, Zeilen, Quelle). */
+function pmKarte(f,hb,name,jahre,zeilen,quelle){const W=140,H=Math.min(180,Math.round(hb*W/240)),id='pm-'+f;let s='';
+  s+=`<defs><clipPath id="${id}"><rect x="10" y="10" width="${W}" height="${H}" rx="8"/></clipPath></defs>`;
+  s+=`<image href="bilder/${f}.jpg" x="10" y="10" width="${W}" height="${H}" preserveAspectRatio="xMidYMin slice" clip-path="url(#${id})"/>`;
+  s+=`<rect x="10" y="10" width="${W}" height="${H}" rx="8" fill="none" stroke="#aab7b8" stroke-width="1.2"/>`;
+  s+=svgT(166,36,name,{s:18,b:1})+svgT(166,58,jahre,{s:14,c:'#555'});
+  zeilen.forEach((z,i)=>{s+=svgT(166,90+i*21,z,{s:14})});
+  return s+svgT(10,H+28,quelle,{s:11,c:'#7b7d7d'})}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6960,6 +6970,12 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ 'portraet-laplace':{w:440,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
+  svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
+ 'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
+  svg(){return pmKarte('bernoulli',281,'Jakob Bernoulli','1655–1705, Basel (Schweiz)',['Professor für Mathematik in Basel.','Sein Buch „Ars Conjectandi“ (Kunst','des Vermutens) erschien 1713,','acht Jahre nach seinem Tod.'],'Gemälde von Niklaus Bernoulli, 1687 · gemeinfrei · Wikimedia Commons')}},
+ 'portraet-euler':{w:440,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
+  svg(){return pmKarte('euler',311,'Leonhard Euler','1707–1783, Basel, St. Petersburg, Berlin',['Einer der bedeutendsten Mathematiker.','Er führte die Schreibweisen e und f(x)','ein und machte π bekannt.'],'Pastellbild von J. E. Handmann, 1753 · gemeinfrei · Wikimedia Commons')}},
  /* M5 Grundbegriffe: Glücksrad (patch134) */
  'gluecksrad8':{w:240,h:236,mw:240,alt:'Glücksrad mit 8 gleich großen Feldern, beschriftet mit 1 bis 8, abwechselnd rot, gelb, blau und grün. Oben zeigt ein roter Zeiger auf das Feld 1. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,glAcht(),{fs:20})},
  'zufallsgeraete':{h:222,alt:'Drei Zufallsgeräte vom Spieleabend. Links zwei Münzen: eine zeigt einen Kopf, die andere die Zahl 1. In der Mitte ein Glücksrad mit 8 gleich großen Feldern 1 bis 8 und einem Zeiger oben. Rechts ein Stoffsäckchen, davor 2 rote, 3 blaue und 5 gelbe Spielsteine.',
