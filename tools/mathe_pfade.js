@@ -150,6 +150,75 @@
   ]
  },
  {
+  "id": "v-m3-qg-faelle",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.",
+  "titel": "Lösungsfälle und Parameter",
+  "beschr": "Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, Lösungen und Lösungsfälle im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Mia steht wieder auf der Wiese und wirft den Ball mit 20 m/s senkrecht nach oben. Für seine Höhe gilt\n\n~ h ≈ 20 · t − 5 · t²\n\nDie Plattform des Aussichtsturms ist 15 m hoch. **Wann ist der Ball auf Höhe der Plattform?**\n\n[[Klick]]\n\nGesucht ist t mit 20t − 5t² = 15:\n\n~ 20t − 5t² = 15 | − 15\n~ −5t² + 20t − 15 = 0 | : (−5)\n~ t² − 4t + 3 = 0\n\nMit der kleinen Lösungsformel:\n\n~ t₁,₂ = 2 ± √(4 − 3) = 2 ± 1\n~ t₁ = 1, t₂ = 3\n\nDer Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.\n\nEine quadratische Gleichung kann aber auch nur eine oder gar keine Lösung haben. Woran man das schon vor dem Fertigrechnen erkennt, lernst du in diesem Lernpfad."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Diskriminante",
+    "text": "**Wie oft ist der Ball 20 m hoch? Und wie oft 25 m?**\n\n[[Klick]]\n\nSchau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jedes Mal den Ball.\n\n[[Animation qghoehe]]\n\nRechnerisch geht es genauso wie bei 15 m. Entscheidend ist jeweils die Zahl unter der Wurzel:\n\n| Höhe | Normalform und Zahl unter der Wurzel |\n| 15 m | t² − 4t + 3 = 0: 2² − 3 = 1, zwei Lösungen (t = 2 ± 1) |\n| 20 m | t² − 4t + 4 = 0: 2² − 4 = 0, eine Lösung (t = 2 ± 0) |\n| 25 m | t² − 4t + 5 = 0: 2² − 5 = −1, keine Lösung (√(−1) gibt es nicht) |\n\nDie Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.\n\nBei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie.\n\n> **Diskriminante**\n> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D:\n> ~ D = ([[p | 2]])² − q bzw. D = b² − 4ac\n> Ist D > 0, gibt es zwei Lösungen. Ist D = 0, gibt es genau eine Lösung, x = −[[p | 2]] bzw. x = −[[b | 2a]]. Ist D < 0, gibt es keine reelle Lösung, L = { }."
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungsfälle schnell erkennen",
+    "text": "**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**\n\n[[Klick]]\n\n| Gleichung | Diskriminante |\n| x² − 6x + 9 = 0 | D = (−3)² − 9 = 0: eine Lösung, L = {3} |\n| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung, L = { } |\n\nFür die Anzahl der Lösungen reicht das Vorzeichen von D.\n\n**Kurz nachgedacht:** Haben a und c verschiedene Vorzeichen, zum Beispiel bei 3x² + 7x − 2 = 0, dann gibt es immer zwei Lösungen. Warum?\n\n[[Klick]]\n\nDann ist a · c negativ, also ist −4ac positiv. D = b² − 4ac ist dann eine Zahl, die nicht negativ ist (b²), plus eine positive Zahl. Also ist D > 0. Hier: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73.\n\nAuch die Sonderfälle aus dem ersten Lernpfad passen dazu: Bei x² + 16 = 0 ist p = 0 und q = 16, also D = 0 − 16 < 0, keine Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Diskriminante",
+    "aufgaben": [
+     "m3-qg3-d",
+     "m3-qg3-serie",
+     "m3-qg3-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Parameter",
+    "text": "**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².\n\n[[Klick]]\n\nDer Ball soll die Höhe 20 m genau einmal erreichen, an seinem höchsten Punkt. Die Gleichung v · t − 5t² = 20 soll also genau eine Lösung haben, das heißt D = 0:\n\n~ v · t − 5t² = 20 | − 20\n~ −5t² + v · t − 20 = 0 | · (−1)\n~ 5t² − v · t + 20 = 0\n\nGroße Formel mit a = 5, b = −v und c = 20:\n\n~ D = (−v)² − 4 · 5 · 20 = v² − 400\n\nGenau eine Lösung heißt D = 0:\n\n~ v² − 400 = 0 | + 400\n~ v² = 400 | ±√\n~ v = ±20\n\nNur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.\n\nOhne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = 9 − c:\n\n| Parameter c | Lösungen |\n| c < 9 | D > 0: zwei Lösungen |\n| c = 9 | D = 0: eine Lösung, x = 3 |\n| c > 9 | D < 0: keine Lösung |\n\n> **Parameter bestimmen**\n> Soll eine Gleichung genau eine Lösung haben, setzt man D = 0 und löst nach dem Parameter. Aus D > 0 bzw. D < 0 folgen die Werte für zwei bzw. keine Lösung."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichung zu gegebenen Lösungen",
+    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\n**Probe mit der Formel:** x = 1,5 ± √(2,25 + 10) = 1,5 ± 3,5, also −2 und 5 ✓\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\nEine Gleichung mit der einzigen Lösung 4 ist (x − 4) · (x − 4) = 0, also x² − 8x + 16 = 0. Ihre Diskriminante ist D = 16 − 16 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parameter und Gleichung zu Lösungen",
+    "aufgaben": [
+     "m3-qg3-param",
+     "m3-qg3-param2",
+     "m3-qg3-produkt",
+     "m3-qg3-ball"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Diskriminante | Lösungen und Beispiel |\n| D > 0 | zwei: t² − 4t + 3 = 0, D = 1, L = {1; 3} |\n| D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |\n| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −1, L = { } |\n\n| Begriff | Bedeutung |\n| Diskriminante | D = ([[p | 2]])² − q bzw. D = b² − 4ac |\n| Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |\n| Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |\n\n**Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.\n\n**Typische Fehler:** D mit falschem Vorzeichen von q berechnen; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg3-st-zuord",
+     "m3-qg3-st-luecke",
+     "m3-qg3-st-param",
+     "m3-qg3-st-t2"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m4-tupel",
   "m": 4,
   "v": 2,

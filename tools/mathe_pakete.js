@@ -265,6 +265,24 @@
   ]
  },
  {
+  "id": "pk-m3-qg-faelle",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Lösungsfälle und Parameter",
+  "beschr": "Passt zum Lernpfad „Lösungsfälle und Parameter“. Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).",
+  "aufgaben": [
+   "m3-pk-qg3-d",
+   "m3-pk-qg3-serie",
+   "m3-pk-qg3-param",
+   "m3-pk-qg3-ball",
+   "m3-pk-qg3-produkt",
+   "m3-pk-qg3-2aus5",
+   "m3-pk-qg3-luecke",
+   "m3-pk-qg3-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,

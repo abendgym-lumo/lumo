@@ -1331,6 +1331,115 @@ const BANK=[
  {text:'Auf dem Weg nach unten ist der Ball noch einmal 30 m hoch. Berechne, wann.',f:'2',u:'',tol:0.01,pkt:1,lsg:'20 + 15t − 5t² = 30 | − 30\n−5t² + 15t − 10 = 0 | : (−5)\nt² − 3t + 2 = 0\nt₁,₂ = 1,5 ± √(2,25 − 2) = 1,5 ± 0,5\nt₁ = 1 (hinauf), t₂ = 2 (hinunter)\nNach 2 Sekunden ist er auf dem Weg nach unten wieder 30 m hoch.',err:[['1','Nach 1 s ist der Ball auf dem Weg nach oben 30 m hoch. Gesucht ist der zweite Zeitpunkt.']]},
  {typ:'mc',text:'Die Gleichung 20 + 15 · t − 5 · t² = 0 hat auch die Lösung t = −1. Welche Aussage passt dazu?',opts:['Sie passt nicht zum Kontext, weil der Ball erst bei t = 0 geworfen wird.','Der Ball landet zweimal, nach 1 s und nach 4 s.','Der Ball ist nach 1 s am Boden.','Die Lösung zeigt einen Rechenfehler.','Der Ball fliegt 1 m unter die Wiese.'],fb:['','Nach 1 s ist der Ball 30 m hoch, nicht am Boden.','Nach 1 s ist er 30 m hoch.','t = −1 löst die Gleichung richtig, passt aber nicht zum Kontext.','t ist eine Zeit, keine Höhe.'],pkt:1,lsg:'t = −1 läge eine Sekunde vor dem Wurf. Die Formel gilt erst ab t = 0, darum passt nur t = 4.'}],
  hint:'Auf der Wiese ist h = 0. Ordne die Gleichung und dividiere durch −5.'},
+/* --- Lösungsfälle und Parameter (v-m3-qg-faelle), Johannes 26.12.2026: Diskriminante, Parameter, Gleichung zu Lösungen --- */
+{id:'m3-qg3-d',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Diskriminante und Anzahl der Lösungen',text:'Berechne die Diskriminante D und gib an, wie viele reelle Lösungen die Gleichung hat: a) x² − 6x + 9 = 0; b) x² + 2x − 8 = 0; c) x² − 4x + 7 = 0; d) 2x² + 3x + 2 = 0 (hier mit der großen Formel, D = b² − 4ac).',
+ formel:true,tab:[['a) D =','?0','Anzahl:','?1'],['b) D =','?9','Anzahl:','?2'],['c) D =','?−3','Anzahl:','?0'],['d) D =','?−7','Anzahl:','?0']],gen:0,
+ fol:{1:'(c0>0)*2+(c0==0)*1',3:'(c2>0)*2+(c2==0)*1',5:'(c4>0)*2+(c4==0)*1',7:'(c6>0)*2+(c6==0)*1'},
+ fb:['D = (−3)² − 9','D > 0: zwei, D = 0: eine, D < 0: keine Lösung','D = 1² − (−8)','D > 0: zwei, D = 0: eine, D < 0: keine Lösung','D = (−2)² − 7','D > 0: zwei, D = 0: eine, D < 0: keine Lösung','D = 3² − 4 · 2 · 2','D > 0: zwei, D = 0: eine, D < 0: keine Lösung'],
+ fe:{0:[['18','D = ([[p | 2]])² − q = 9 − 9. Hier wird q abgezogen.']],2:[['−7','Bei q = −8 wird addiert: 1 − (−8) = 9.']],4:[['11','q = 7 wird abgezogen: 4 − 7 = −3.']],6:[['25','4ac = 4 · 2 · 2 = 16 wird abgezogen: 9 − 16 = −7.'],['−0.4375','Das ist D der kleinen Formel nach dem Dividieren durch 2. Gesucht ist D = b² − 4ac = 9 − 16 = −7. Die Anzahl der Lösungen ist dieselbe.']]},
+ hint:'Kleine Formel: D = ([[p | 2]])² − q. Große Formel: D = b² − 4ac. Dann: D > 0 zwei, D = 0 eine, D < 0 keine Lösung.',
+ lsg:'a) D = (−3)² − 9 = 0: genau eine Lösung (x = 3)\nb) D = 1² − (−8) = 9 > 0: zwei Lösungen\nc) D = (−2)² − 7 = −3 < 0: keine reelle Lösung\nd) D = 3² − 4 · 2 · 2 = 9 − 16 = −7 < 0: keine reelle Lösung'},
+{id:'m3-qg3-serie',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Eine oder zwei Lösungen',text:'Löse die Gleichungen a) x² − 10x + 25 = 0; b) x² + 3x − 10 = 0; c) 4x² − 12x + 9 = 0. Gib jeweils die Lösungsmenge an, bei zwei Lösungen die kleinere zuerst.',
+ formel:true,tab:[['a) L = {','?5','}'],['b) L = {','?−5',';','?2','}'],['c) L = {','?1,5','}']],gen:0,
+ fb:['D = 25 − 25 = 0, also x = −[[p | 2]] = 5','x = −1,5 ± √(2,25 + 10)','x = −1,5 ± √(2,25 + 10)','D = 144 − 144 = 0, also x = [[12 | 8]]'],
+ fe:{0:[['−5','x = −[[p | 2]] = −(−5) = 5.']],3:[['3','Im Nenner steht 2a = 8: x = [[12 | 8]] = 1,5.'],['−1.5','−b = −(−12) = 12, also x = [[12 | 8]] = 1,5.']]},
+ hint:'Berechne zuerst D. Ist D = 0, gibt es nur die Lösung −[[p | 2]] bzw. −[[b | 2a]].',
+ lsg:'a) D = (−5)² − 25 = 0, x = 5, L = {5}\nb) x₁,₂ = −1,5 ± √(2,25 + 10) = −1,5 ± 3,5, L = {−5; 2}\nc) D = (−12)² − 4 · 4 · 9 = 144 − 144 = 0\nx = [[12 ± 0 | 8]] = 1,5, L = {1,5}'},
+{id:'m3-qg3-mc',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Genau eine Lösung',text:'Welche zwei der folgenden Gleichungen haben genau eine reelle Lösung?',
+ opts:['x² + 8x + 16 = 0','9x² − 6x + 1 = 0','x² + 8x + 15 = 0','x² + 16 = 0','x² − 8x = 0'],
+ fb:['','','D = 16 − 15 = 1 > 0: zwei Lösungen (−5 und −3).','x² = −16: keine reelle Lösung.','x · (x − 8) = 0: zwei Lösungen (0 und 8).'],
+ hint:'Berechne jeweils die Diskriminante. Genau eine Lösung gibt es bei D = 0.',
+ lsg:'x² + 8x + 16 = 0: D = 16 − 16 = 0 ✓ (x = −4)\n9x² − 6x + 1 = 0: D = 36 − 36 = 0 ✓ (x = [[1 | 3]])\nx² + 8x + 15 = 0: D = 1 > 0, zwei Lösungen\nx² + 16 = 0: D = −16 < 0, keine Lösung\nx² − 8x = 0: D = 16 > 0, zwei Lösungen'},
+{id:'m3-qg3-param',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'basis',gk:'AG 2.3',ti:'Parameter für genau eine Lösung',text:'Für welchen Wert von c hat die Gleichung x² + 8x + c = 0 genau eine Lösung? Ergänze die Rechnung.',
+ formel:true,tab:[['D = ([[p | 2]])² − q =','?16','− c'],['D = 0, also c =','?16'],['L = {','?−4','}']],gen:0,
+ fol:{1:'c0'},
+ fb:['([[p | 2]])² = 4²','16 − c = 0','Bei D = 0 ist x = −[[p | 2]].'],
+ fe:{0:[['64','([[p | 2]])² = 4² = 16, nicht 8².'],['4','([[p | 2]])² = 4² = 16.']],2:[['4','x = −[[p | 2]] = −4.']]},
+ hint:'p = 8, q = c. Genau eine Lösung heißt D = 0.',
+ lsg:'D = 4² − c = 16 − c\n16 − c = 0 | + c\nc = 16\nx = −[[8 | 2]] = −4, L = {−4}\nProbe: x² + 8x + 16 = (x + 4)² = 0 ✓'},
+{id:'m3-qg3-param2',typ:'mc',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Keine reelle Lösung',text:'Gegeben ist die Gleichung x² + k · x + 9 = 0 mit dem Parameter k ∈ ℝ. Für welche Werte von k hat die Gleichung keine reelle Lösung?',
+ opts:['für −6 < k < 6','für k < 6','für k > 6','nur für k = −6 und k = 6','für k < −6 oder k > 6'],
+ fb:['','Für k = −10 ist D = 25 − 9 = 16 > 0: zwei Lösungen.','Für k = 10 ist D = 25 − 9 = 16 > 0: zwei Lösungen.','Für k = ±6 ist D = 0: genau eine Lösung.','Das ist der Bereich mit zwei Lösungen (D > 0).'],
+ hint:'D = ([[k | 2]])² − 9. Wann ist das negativ?',
+ lsg:'D = ([[k | 2]])² − 9 = [[k² | 4]] − 9\nKeine Lösung: [[k² | 4]] − 9 < 0, also k² < 36\nDas gilt für −6 < k < 6.\nProbe mit k = 0: x² + 9 = 0 hat keine reelle Lösung ✓'},
+{id:'m3-qg3-produkt',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichung zu zwei Lösungen',text:'Gib eine Gleichung in Normalform x² + p · x + q = 0 an, die genau die Lösungen 3 und −4 hat. Bestimme p und q.',
+ formel:true,tab:[['p =','?1'],['q =','?−12']],gen:0,
+ fb:['(x − 3) · (x + 4) ausmultiplizieren: 4x − 3x','(x − 3) · (x + 4): (−3) · 4'],
+ fe:{0:[['−1','(x − 3) · (x + 4) = x² + 4x − 3x − 12 = x² + x − 12, also p = 1.'],['7','4x − 3x = x, also p = 1.']],1:[['12','(−3) · 4 = −12.']]},
+ hint:'Die Gleichung (x − 3) · (x + 4) = 0 hat genau diese Lösungen. Multipliziere aus.',
+ lsg:'(x − 3) · (x + 4) = 0\nx² + 4x − 3x − 12 = 0\nx² + x − 12 = 0, also p = 1, q = −12\nProbe: x = −0,5 ± √(0,25 + 12) = −0,5 ± 3,5, also −4 und 3 ✓'},
+{id:'m3-qg3-ball',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Wie lange über 30 m?',text:'Eine Ballmaschine schießt einen Ball mit 25 m/s senkrecht nach oben. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr h = 25 · t − 5 · t². Berechne, wie viele Sekunden lang der Ball höher als 30 m ist.',f:'1',u:'',tol:0.01,
+ hint:'Wann ist der Ball genau 30 m hoch? Es gibt zwei Zeitpunkte.',
+ lsg:'25t − 5t² = 30 | − 30\n−5t² + 25t − 30 = 0 | : (−5)\nt² − 5t + 6 = 0\nt₁,₂ = 2,5 ± √(6,25 − 6) = 2,5 ± 0,5\nt₁ = 2 (hinauf), t₂ = 3 (hinunter)\nDazwischen ist der Ball höher als 30 m: 3 − 2 = 1 Sekunde.',
+ err:[['2','Nach 2 s ist der Ball auf dem Weg hinauf 30 m hoch. Gesucht ist die Zeit bis zum zweiten Zeitpunkt.'],['3','Nach 3 s ist der Ball auf dem Weg hinunter 30 m hoch. Gesucht ist die Zeit zwischen den beiden Zeitpunkten.'],['5','Das ist die ganze Flugzeit. Gesucht ist nur die Zeit über 30 m.']]},
+{id:'m3-qg3-st-zuord',typ:'zuord',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungsfälle zuordnen',text:'Ordne den beiden Gleichungen jeweils die passende Aussage aus A bis D zu.',
+ paare:[['x² − 2x + 1 = 0','Die Gleichung hat genau eine Lösung.'],['x² − 2x + 3 = 0','Die Gleichung hat keine reelle Lösung.']],extra:['Die Gleichung hat zwei Lösungen mit verschiedenen Vorzeichen.','Die Gleichung hat die Lösungen 0 und 2.'],
+ hint:'Berechne jeweils D = ([[p | 2]])² − q.',
+ lsg:'x² − 2x + 1 = 0: D = 1 − 1 = 0, genau eine Lösung (x = 1)\nx² − 2x + 3 = 0: D = 1 − 3 = −2 < 0, keine reelle Lösung'},
+{id:'m3-qg3-st-luecke',typ:'luecke',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungsfälle allgemein',text:'Gegeben ist die Gleichung x² + p · x + q = 0 mit p, q ∈ ℝ. Ist q negativ, so hat die Gleichung {{immer zwei reelle Lösungen|nie eine reelle Lösung|genau eine Lösung}}. Ist p gleich null und q positiv, so hat sie {{keine reelle Lösung|zwei Lösungen|genau eine Lösung}}.',
+ fb:['D = ([[p | 2]])² − q: Ist q negativ, wird eine positive Zahl addiert, also D > 0.','Mit p = 0 ist x² = −q, und −q ist negativ.'],
+ hint:'D = ([[p | 2]])² − q. Was passiert, wenn q negativ ist?',
+ lsg:'D = ([[p | 2]])² − q. Ist q < 0, ist −q > 0, also D > 0: immer zwei Lösungen.\nMit p = 0 und q > 0: D = −q < 0, keine reelle Lösung (z. B. x² + 4 = 0).'},
+{id:'m3-qg3-st-param',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Genau eine Lösung',text:'Für welchen positiven Wert von k hat die Gleichung x² − k · x + 16 = 0 genau eine Lösung? Berechne k und die Lösung.',
+ formel:true,tab:[['k =','?8'],['L = {','?4','}']],gen:0,
+ fol:{1:'c0/2'},
+ fb:['D = ([[k | 2]])² − 16 = 0','Bei D = 0 ist x = −[[p | 2]] = [[k | 2]].'],
+ fe:{0:[['4','([[k | 2]])² = 16 ergibt [[k | 2]] = 4, also k = 8.'],['32','([[k | 2]])² = [[k² | 4]] = 16, also k² = 64 und k = 8.']],1:[['−4','p = −k = −8, also x = −[[p | 2]] = 4.']]},
+ hint:'p = −k und q = 16. Setz D = ([[p | 2]])² − q = 0.',
+ lsg:'D = ([[k | 2]])² − 16 = 0 | + 16\n[[k² | 4]] = 16 | · 4\nk² = 64 | ±√\nk = ±8, positiv: k = 8\nx² − 8x + 16 = (x − 4)² = 0, L = {4}'},
+{id:'m3-qg3-st-t2',typ:'teile',m:3,th:'Quadratische Gleichungen',stufe:'training',format:'typ2',gk:'AG 2.3',ti:'Wie hoch fliegt der Ball? (Typ 2)',
+ text:'Ein Ball wird aus 2 m Höhe mit 15 m/s senkrecht nach oben geworfen. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr h = 2 + 15 · t − 5 · t² (ohne Luftwiderstand).',teile:[
+ {text:'Berechne, nach wie vielen Sekunden der Ball auf dem Weg nach oben 12 m hoch ist.',f:'1',u:'',tol:0.01,pkt:1,lsg:'2 + 15t − 5t² = 12 | − 12\n−5t² + 15t − 10 = 0 | : (−5)\nt² − 3t + 2 = 0\nt₁,₂ = 1,5 ± √(2,25 − 2) = 1,5 ± 0,5\nt₁ = 1 (hinauf), t₂ = 2 (hinunter)\nAuf dem Weg nach oben ist er nach 1 s 12 m hoch.',err:[['2','Nach 2 s ist der Ball auf dem Weg nach unten 12 m hoch.']]},
+ {typ:'mc',text:'Erreicht der Ball eine Höhe von 15 m? Welche Aussage ist richtig?',opts:['Nein, denn die Gleichung 2 + 15 · t − 5 · t² = 15 hat eine negative Diskriminante.','Ja, nach 1,5 Sekunden.','Ja, zweimal, weil die Gleichung quadratisch ist.','Nein, weil 15 m mehr als 2 m sind.','Ja, nach 3 Sekunden.'],fb:['','Nach 1,5 s ist der Ball 2 + 22,5 − 11,25 = 13,25 m hoch.','Eine quadratische Gleichung kann auch keine Lösung haben.','Die Abwurfhöhe allein entscheidet nicht.','Nach 3 s ist der Ball nur 2 m hoch.'],pkt:1,lsg:'5t² − 15t + 13 = 0\nD = (−15)² − 4 · 5 · 13 = 225 − 260 = −35 < 0\nKeine Lösung: Der Ball erreicht 15 m nicht.'},
+ {text:'Berechne die größte Höhe (in m), die der Ball erreicht. Tipp: Für diese Höhe H hat die Gleichung 2 + 15 · t − 5 · t² = H genau eine Lösung.',f:'13.25',u:'',tol:0.002,pkt:1,lsg:'2 + 15t − 5t² = H\n5t² − 15t + (H − 2) = 0\nD = 225 − 4 · 5 · (H − 2) = 225 − 20H + 40 = 265 − 20H\nD = 0: 20H = 265, H = 13,25\nDie größte Höhe ist 13,25 m (nach 1,5 s).',err:[['11.25','Die Abwurfhöhe 2 m gehört dazu: 11,25 + 2 = 13,25.'],['15','15 m erreicht der Ball nicht, das zeigt Teil b.']]},
+ {typ:'mc',text:'Was bedeutet D = 0 bei der Gleichung 2 + 15 · t − 5 · t² = H im Kontext?',opts:['Der Ball erreicht die Höhe H genau einmal, an seinem höchsten Punkt.','Der Ball ist zweimal auf der Höhe H.','Der Ball erreicht die Höhe H nie.','Der Ball landet nach 0 Sekunden.','Der Ball wird mit 0 m/s geworfen.'],fb:['','Zweimal gilt bei D > 0, einmal hinauf und einmal hinunter.','Nie gilt bei D < 0.','D ist keine Zeit.','D ist keine Geschwindigkeit.'],pkt:1,lsg:'D = 0: Die Gleichung hat genau eine Lösung. Der Ball ist nur in einem Augenblick auf der Höhe H, am höchsten Punkt.'}],
+ hint:'Bring jede Gleichung auf die Form … = 0 und berechne die Diskriminante.'},
+/* --- Übung: Lösungsfälle und Parameter (Aufgabenpaket) --- */
+{id:'m3-pk-qg3-d',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Wie viele Lösungen?',text:'Berechne die Diskriminante D und gib die Anzahl der reellen Lösungen an: a) x² + 4x + 4 = 0; b) x² − 3x − 4 = 0; c) x² + 2x + 5 = 0; d) 3x² − 6x + 3 = 0 (hier D = b² − 4ac).',
+ formel:true,tab:[['a) D =','?0','Anzahl:','?1'],['b) D =','?6,25','Anzahl:','?2'],['c) D =','?−4','Anzahl:','?0'],['d) D =','?0','Anzahl:','?1']],gen:0,
+ fol:{1:'(c0>0)*2+(c0==0)*1',3:'(c2>0)*2+(c2==0)*1',5:'(c4>0)*2+(c4==0)*1',7:'(c6>0)*2+(c6==0)*1'},
+ fb:['D = 2² − 4','D > 0: zwei, D = 0: eine, D < 0: keine','D = 1,5² − (−4)','D > 0: zwei, D = 0: eine, D < 0: keine','D = 1² − 5','D > 0: zwei, D = 0: eine, D < 0: keine','D = (−6)² − 4 · 3 · 3','D > 0: zwei, D = 0: eine, D < 0: keine'],
+ fe:{2:[['−1.75','Bei q = −4 wird addiert: 2,25 + 4 = 6,25.']],6:[['72','4ac = 4 · 3 · 3 = 36 wird abgezogen: 36 − 36 = 0.']]},
+ hint:'D = ([[p | 2]])² − q bzw. D = b² − 4ac',
+ lsg:'a) D = 4 − 4 = 0: eine Lösung (x = −2)\nb) D = 2,25 + 4 = 6,25 > 0: zwei Lösungen\nc) D = 1 − 5 = −4 < 0: keine reelle Lösung\nd) D = 36 − 36 = 0: eine Lösung (x = 1)'},
+{id:'m3-pk-qg3-serie',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichungen lösen',text:'Löse die Gleichungen a) x² + 14x + 49 = 0; b) 4x² + 4x + 1 = 0; c) x² − x − 12 = 0. Gib jeweils die Lösungsmenge an, bei zwei Lösungen die kleinere zuerst.',
+ formel:true,tab:[['a) L = {','?−7','}'],['b) L = {','?−0,5','}'],['c) L = {','?−3',';','?4','}']],gen:0,
+ fb:['D = 49 − 49 = 0, x = −[[p | 2]]','D = 16 − 16 = 0, x = [[−4 | 8]]','x = 0,5 ± √(0,25 + 12)','x = 0,5 ± √(0,25 + 12)'],
+ fe:{0:[['7','x = −[[p | 2]] = −7.']],1:[['−1','Im Nenner steht 2a = 8: x = [[−4 | 8]] = −0,5.']]},
+ hint:'Berechne zuerst D. Bei D = 0 gibt es nur eine Lösung.',
+ lsg:'a) D = 49 − 49 = 0, x = −7, L = {−7}\nb) D = 4² − 4 · 4 · 1 = 0, x = [[−4 | 8]] = −0,5, L = {−0,5}\nc) x₁,₂ = 0,5 ± √(0,25 + 12) = 0,5 ± 3,5, L = {−3; 4}'},
+{id:'m3-pk-qg3-param',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Ein Parameter',text:'Für welchen Wert von c hat die Gleichung 2x² − 8x + c = 0 genau eine Lösung? Berechne c und die Lösung.',
+ formel:true,tab:[['c =','?8'],['L = {','?2','}']],gen:0,
+ fb:['D = (−8)² − 4 · 2 · c = 64 − 8c = 0','Bei D = 0 ist x = [[−b | 2a]] = [[8 | 4]].'],
+ fe:{0:[['16','D = 64 − 4 · 2 · c = 64 − 8c, nicht 64 − 4c.']],1:[['4','Im Nenner steht 2a = 4: x = [[8 | 4]] = 2.'],['−2','−b = −(−8) = 8, also x = [[8 | 4]] = 2.']]},
+ hint:'Große Formel: D = b² − 4ac mit a = 2, b = −8. Setz D = 0.',
+ lsg:'D = (−8)² − 4 · 2 · c = 64 − 8c\n64 − 8c = 0 | + 8c\n64 = 8c | : 8\nc = 8\nx = [[8 | 4]] = 2, L = {2}\nProbe: 2 · 2² − 8 · 2 + 8 = 8 − 16 + 8 = 0 ✓'},
+{id:'m3-pk-qg3-ball',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Wie lange über 40 m?',text:'Eine Ballmaschine schießt einen Ball mit 30 m/s senkrecht nach oben. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr h = 30 · t − 5 · t². Berechne, wie viele Sekunden lang der Ball höher als 40 m ist.',f:'2',u:'',tol:0.01,
+ hint:'Wann ist der Ball genau 40 m hoch? Es gibt zwei Zeitpunkte.',
+ lsg:'30t − 5t² = 40 | − 40\n−5t² + 30t − 40 = 0 | : (−5)\nt² − 6t + 8 = 0\nt₁,₂ = 3 ± √(9 − 8) = 3 ± 1\nt₁ = 2, t₂ = 4\nDer Ball ist 4 − 2 = 2 Sekunden lang höher als 40 m.',
+ err:[['4','Nach 4 s ist der Ball auf dem Weg hinunter 40 m hoch. Gesucht ist die Zeit zwischen den beiden Zeitpunkten.'],['6','Das ist die ganze Flugzeit. Gesucht ist nur die Zeit über 40 m.']]},
+{id:'m3-pk-qg3-produkt',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichung zu den Lösungen',text:'Gib eine Gleichung in Normalform x² + p · x + q = 0 an, die genau die Lösungen −3 und 7 hat. Bestimme p und q.',
+ formel:true,tab:[['p =','?−4'],['q =','?−21']],gen:0,
+ fb:['(x + 3) · (x − 7) ausmultiplizieren: −7x + 3x','(x + 3) · (x − 7): 3 · (−7)'],
+ fe:{0:[['4','(x + 3) · (x − 7) = x² − 7x + 3x − 21 = x² − 4x − 21, also p = −4.']],1:[['21','3 · (−7) = −21.']]},
+ hint:'Die Gleichung (x + 3) · (x − 7) = 0 hat genau diese Lösungen.',
+ lsg:'(x + 3) · (x − 7) = 0\nx² − 7x + 3x − 21 = 0\nx² − 4x − 21 = 0, also p = −4, q = −21\nProbe: x = 2 ± √(4 + 21) = 2 ± 5, also −3 und 7 ✓'},
+{id:'m3-pk-qg3-2aus5',typ:'mc',n:2,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Gleichung mit Parameter c',text:'Gegeben ist die Gleichung x² + 6x + c = 0 mit c ∈ ℝ. Welche zwei Aussagen sind richtig?',
+ opts:['Für c = 9 hat die Gleichung genau eine Lösung.','Für jedes c < 0 hat die Gleichung zwei Lösungen.','Für c = 10 hat die Gleichung zwei Lösungen.','Für c = 0 hat die Gleichung keine Lösung.','Für jedes c hat die Gleichung mindestens eine Lösung.'],
+ fb:['','','D = 9 − 10 = −1 < 0: keine Lösung.','x · (x + 6) = 0: zwei Lösungen, 0 und −6.','Für c > 9 ist D < 0: keine Lösung.'],
+ hint:'D = 3² − c = 9 − c',
+ lsg:'D = 9 − c\nc = 9: D = 0, eine Lösung ✓\nc < 0: D > 9 > 0, zwei Lösungen ✓\nc = 10: D = −1, keine Lösung\nc = 0: D = 9, zwei Lösungen (0 und −6)'},
+{id:'m3-pk-qg3-luecke',typ:'luecke',m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Lösungsfälle mit Parameter',text:'Die Gleichung x² + 4x + c = 0 hat für {{c kleiner als 4|c größer als 4|c gleich 5}} zwei reelle Lösungen. Für c gleich 4 hat sie {{genau eine Lösung|zwei Lösungen|keine Lösung}}.',
+ fb:['D = 2² − c = 4 − c ist positiv, wenn c kleiner als 4 ist.','D = 4 − 4 = 0: genau eine Lösung, x = −2.'],
+ hint:'D = ([[p | 2]])² − q = 4 − c',
+ lsg:'D = 4 − c\nZwei Lösungen: 4 − c > 0, also c < 4.\nc = 4: D = 0, genau eine Lösung (x = −2).'},
+{id:'m3-pk-qg3-t2',typ:'teile',m:3,th:'Quadratische Gleichungen',stufe:'training',format:'typ2',gk:'AG 2.3',ti:'Rechtecke mit Umfang 20 cm (Typ 2)',
+ text:'Ein Rechteck hat einen Umfang von 20 cm. Ist x (in cm) eine Seitenlänge, so ist die andere Seite 10 − x lang.',teile:[
+ {text:'Das Rechteck soll einen Flächeninhalt von 24 cm² haben. Berechne die kürzere Seitenlänge (in cm).',f:'4',u:'',tol:0.01,pkt:1,lsg:'x · (10 − x) = 24\n10x − x² = 24 | − 24\n−x² + 10x − 24 = 0 | · (−1)\nx² − 10x + 24 = 0\nx₁,₂ = 5 ± √(25 − 24) = 5 ± 1\nx₁ = 4, x₂ = 6\nDas Rechteck ist 4 cm mal 6 cm groß, die kürzere Seite ist 4 cm lang.',err:[['6','Das ist die längere Seite.']]},
+ {typ:'mc',text:'Für den Flächeninhalt 25 cm² hat die Gleichung x · (10 − x) = 25 genau eine Lösung. Was bedeutet das?',opts:['Das Rechteck ist ein Quadrat mit 5 cm Seitenlänge.','Es gibt zwei verschiedene Rechtecke.','Es gibt kein solches Rechteck.','Das Rechteck ist 25 cm lang.','Eine Seite ist 0 cm lang.'],fb:['','Zwei verschiedene gäbe es bei D > 0.','Kein Rechteck gäbe es bei D < 0.','x = 5, also 5 cm mal 5 cm.','x = 5, also sind beide Seiten 5 cm lang.'],pkt:1,lsg:'x² − 10x + 25 = (x − 5)² = 0, D = 0\nx = 5, die andere Seite ist 10 − 5 = 5: ein Quadrat mit 5 cm Seitenlänge.'},
+ {typ:'mc',text:'Gibt es ein Rechteck mit dem Umfang 20 cm und dem Flächeninhalt 26 cm²?',opts:['Nein, denn x² − 10x + 26 = 0 hat die Diskriminante D = 25 − 26 < 0.','Ja, mit den Seiten 2 cm und 13 cm.','Ja, mit den Seiten 5 cm und 5,2 cm.','Nein, weil 26 keine Quadratzahl ist.','Ja, weil jede quadratische Gleichung eine Lösung hat.'],fb:['','2 · (2 + 13) = 30, der Umfang wäre 30 cm.','2 · (5 + 5,2) = 20,4, der Umfang wäre 20,4 cm.','Auf Quadratzahlen kommt es nicht an, sondern auf D.','Eine quadratische Gleichung kann auch keine reelle Lösung haben.'],pkt:1,lsg:'x · (10 − x) = 26 führt auf x² − 10x + 26 = 0\nD = 25 − 26 = −1 < 0: keine Lösung, so ein Rechteck gibt es nicht.'},
+ {text:'Berechne den größten Flächeninhalt (in cm²), den ein Rechteck mit dem Umfang 20 cm haben kann.',f:'25',u:'',tol:0.01,pkt:1,lsg:'x · (10 − x) = A führt auf x² − 10x + A = 0\nD = 25 − A\nEin Rechteck gibt es nur für D ≥ 0, also A ≤ 25.\nDer größte Flächeninhalt ist 25 cm² (das Quadrat aus Teil b).',err:[['26','Für 26 cm² gibt es kein Rechteck, das zeigt Teil c.'],['24','24 cm² geht, aber es geht noch mehr: beim Quadrat 25 cm².']]}],
+ hint:'Stelle die Gleichung x · (10 − x) = A auf und untersuche die Diskriminante.'},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -6401,6 +6510,75 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg2-st-serie",
      "m3-qg2-st-mc",
      "m3-qg2-st-rahmen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m3-qg-faelle",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.",
+  "titel": "Lösungsfälle und Parameter",
+  "beschr": "Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, Lösungen und Lösungsfälle im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Mia steht wieder auf der Wiese und wirft den Ball mit 20 m/s senkrecht nach oben. Für seine Höhe gilt\n\n~ h ≈ 20 · t − 5 · t²\n\nDie Plattform des Aussichtsturms ist 15 m hoch. **Wann ist der Ball auf Höhe der Plattform?**\n\n[[Klick]]\n\nGesucht ist t mit 20t − 5t² = 15:\n\n~ 20t − 5t² = 15 | − 15\n~ −5t² + 20t − 15 = 0 | : (−5)\n~ t² − 4t + 3 = 0\n\nMit der kleinen Lösungsformel:\n\n~ t₁,₂ = 2 ± √(4 − 3) = 2 ± 1\n~ t₁ = 1, t₂ = 3\n\nDer Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.\n\nEine quadratische Gleichung kann aber auch nur eine oder gar keine Lösung haben. Woran man das schon vor dem Fertigrechnen erkennt, lernst du in diesem Lernpfad."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Diskriminante",
+    "text": "**Wie oft ist der Ball 20 m hoch? Und wie oft 25 m?**\n\n[[Klick]]\n\nSchau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jedes Mal den Ball.\n\n[[Animation qghoehe]]\n\nRechnerisch geht es genauso wie bei 15 m. Entscheidend ist jeweils die Zahl unter der Wurzel:\n\n| Höhe | Normalform und Zahl unter der Wurzel |\n| 15 m | t² − 4t + 3 = 0: 2² − 3 = 1, zwei Lösungen (t = 2 ± 1) |\n| 20 m | t² − 4t + 4 = 0: 2² − 4 = 0, eine Lösung (t = 2 ± 0) |\n| 25 m | t² − 4t + 5 = 0: 2² − 5 = −1, keine Lösung (√(−1) gibt es nicht) |\n\nDie Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.\n\nBei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie.\n\n> **Diskriminante**\n> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D:\n> ~ D = ([[p | 2]])² − q bzw. D = b² − 4ac\n> Ist D > 0, gibt es zwei Lösungen. Ist D = 0, gibt es genau eine Lösung, x = −[[p | 2]] bzw. x = −[[b | 2a]]. Ist D < 0, gibt es keine reelle Lösung, L = { }."
+   },
+   {
+    "typ": "text",
+    "titel": "Lösungsfälle schnell erkennen",
+    "text": "**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**\n\n[[Klick]]\n\n| Gleichung | Diskriminante |\n| x² − 6x + 9 = 0 | D = (−3)² − 9 = 0: eine Lösung, L = {3} |\n| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung, L = { } |\n\nFür die Anzahl der Lösungen reicht das Vorzeichen von D.\n\n**Kurz nachgedacht:** Haben a und c verschiedene Vorzeichen, zum Beispiel bei 3x² + 7x − 2 = 0, dann gibt es immer zwei Lösungen. Warum?\n\n[[Klick]]\n\nDann ist a · c negativ, also ist −4ac positiv. D = b² − 4ac ist dann eine Zahl, die nicht negativ ist (b²), plus eine positive Zahl. Also ist D > 0. Hier: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73.\n\nAuch die Sonderfälle aus dem ersten Lernpfad passen dazu: Bei x² + 16 = 0 ist p = 0 und q = 16, also D = 0 − 16 < 0, keine Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Diskriminante",
+    "aufgaben": [
+     "m3-qg3-d",
+     "m3-qg3-serie",
+     "m3-qg3-mc"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Parameter",
+    "text": "**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².\n\n[[Klick]]\n\nDer Ball soll die Höhe 20 m genau einmal erreichen, an seinem höchsten Punkt. Die Gleichung v · t − 5t² = 20 soll also genau eine Lösung haben, das heißt D = 0:\n\n~ v · t − 5t² = 20 | − 20\n~ −5t² + v · t − 20 = 0 | · (−1)\n~ 5t² − v · t + 20 = 0\n\nGroße Formel mit a = 5, b = −v und c = 20:\n\n~ D = (−v)² − 4 · 5 · 20 = v² − 400\n\nGenau eine Lösung heißt D = 0:\n\n~ v² − 400 = 0 | + 400\n~ v² = 400 | ±√\n~ v = ±20\n\nNur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.\n\nOhne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = 9 − c:\n\n| Parameter c | Lösungen |\n| c < 9 | D > 0: zwei Lösungen |\n| c = 9 | D = 0: eine Lösung, x = 3 |\n| c > 9 | D < 0: keine Lösung |\n\n> **Parameter bestimmen**\n> Soll eine Gleichung genau eine Lösung haben, setzt man D = 0 und löst nach dem Parameter. Aus D > 0 bzw. D < 0 folgen die Werte für zwei bzw. keine Lösung."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichung zu gegebenen Lösungen",
+    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\n**Probe mit der Formel:** x = 1,5 ± √(2,25 + 10) = 1,5 ± 3,5, also −2 und 5 ✓\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\nEine Gleichung mit der einzigen Lösung 4 ist (x − 4) · (x − 4) = 0, also x² − 8x + 16 = 0. Ihre Diskriminante ist D = 16 − 16 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parameter und Gleichung zu Lösungen",
+    "aufgaben": [
+     "m3-qg3-param",
+     "m3-qg3-param2",
+     "m3-qg3-produkt",
+     "m3-qg3-ball"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Diskriminante | Lösungen und Beispiel |\n| D > 0 | zwei: t² − 4t + 3 = 0, D = 1, L = {1; 3} |\n| D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |\n| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −1, L = { } |\n\n| Begriff | Bedeutung |\n| Diskriminante | D = ([[p | 2]])² − q bzw. D = b² − 4ac |\n| Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |\n| Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |\n\n**Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.\n\n**Typische Fehler:** D mit falschem Vorzeichen von q berechnen; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg3-st-zuord",
+     "m3-qg3-st-luecke",
+     "m3-qg3-st-param",
+     "m3-qg3-st-t2"
     ]
    }
   ]
@@ -14878,6 +15056,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m3-qg-faelle",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Lösungsfälle und Parameter",
+  "beschr": "Passt zum Lernpfad „Lösungsfälle und Parameter“. Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).",
+  "aufgaben": [
+   "m3-pk-qg3-d",
+   "m3-pk-qg3-serie",
+   "m3-pk-qg3-param",
+   "m3-pk-qg3-ball",
+   "m3-pk-qg3-produkt",
+   "m3-pk-qg3-2aus5",
+   "m3-pk-qg3-luecke",
+   "m3-pk-qg3-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,
@@ -19121,6 +19317,59 @@ ANIM.qgturm={unter:'Mia steht auf der Plattform des Aussichtsturms, 15 m über d
   const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   mal();text()}};
 
+/* ANIM.qghoehe (M3 Lernpfad 3): Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t².
+   Eine Höhenlinie bei 15, 20 und 25 m: zweimal, einmal oder nie auf dieser Höhe (D > 0, D = 0, D < 0). */
+ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t². Die gestrichelte Linie zeigt eine Höhe H: zuerst 15 m, dann 20 m, dann 25 m. Jeder Knopfdruck setzt die Linie und wirft den Ball. Blass bleibt der Ball dort, wo er die Linie erreicht. Rechts stehen die Gleichung 20 · t − 5 · t² = H in Normalform und ihre Diskriminante D.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const YB=302,PX=9,XA=196,XB=250,HS=[15,20,25];/* Boden bei y = 302, 9 px pro Meter, 25 m bei y = 77 */
+  let k=0,tt=null,busy=false;
+  const h=t=>20*t-5*t*t,yv=m=>YB-m*PX,H=()=>HS[Math.min(Math.max(k-1,0),2)];
+  const xb=t=>{const u=Math.min(1,Math.max(0,(t-1.6)/0.8));return XA+(XB-XA)*u*u*(3-2*u)};
+  const loes=Hh=>{const D=4-Hh/5;return D>0?[2-Math.sqrt(D),2+Math.sqrt(D)]:D===0?[2]:[]};
+  function mal(){let s='';const Hh=H(),fertig=k>0&&tt==null;
+    s+=`<rect x="0" y="${YB}" width="560" height="${330-YB}" fill="#d5f5e3"/>`+svgL(0,YB,560,YB,'#1e8449',2);
+    s+=qgMia(140,YB,0.7);
+    s+=svgL(70,yv(0),70,yv(25),'#1b2631',2);
+    for(let m=0;m<=25;m+=5){s+=svgL(64,yv(m),76,yv(m),'#1b2631',1.6);s+=svgT(58,yv(m)+(m===0?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,26,'Höhe',{s:14,b:1,c:'#333'});
+    /* Höhenlinie */
+    s+=svgL(78,yv(Hh),296,yv(Hh),'#2e86c1',2.5,'7 5')+svgT(300,yv(Hh)+5,`H = ${Hh} m`,{s:14,b:1,c:'#1f618d'});
+    /* Flugbahn blass (nach dem Wurf) */
+    if(k>0){const top=tt==null?20:Math.max(...[0,0.5,1,1.5,2].filter(x=>x<=tt).map(h),h(Math.min(tt,2)));
+      s+=svgL(XA,yv(0.8),XA,yv(Math.min(top,20)),'#f0b27a',2,'2 5');if(tt==null||tt>2)s+=svgL(XB,yv(20),XB,yv(tt==null?0.8:Math.max(h(tt),0.8)),'#f0b27a',2,'2 5')}
+    /* Treffpunkte mit der Linie */
+    if(k>0){loes(Hh).forEach(t=>{if(tt!=null&&tt<t)return;const x=t===2?xb(2):t<2?XA:XB;s+=qgBall(x,yv(Hh),10,0.4);
+      s+=svgT(x+(t<2?-16:16),yv(Hh)-14,`nach ${String(+t.toFixed(2)).replace('.',',')} s`,{s:13,b:1,c:'#a04000',a:t<2?'end':t===2?'middle':'start',bg:'#fff'})});
+      if(fertig&&!loes(Hh).length){s+=`<path d="M${xb(2)} ${yv(20)-14} L${xb(2)} ${yv(Hh)+6}" stroke="#c0392b" stroke-width="1.5" marker-end="url(#qgPf3)"/>`+svgT(xb(2)+10,yv(22.5)+5,'5 m fehlen',{s:13,b:1,c:'#c0392b',bg:'#fff'})}}
+    /* Ball */
+    if(tt!=null){const m=h(tt);s+=qgBall(xb(tt),yv(Math.max(m,0))-(m<0.8?10*(1-Math.max(m,0)/0.8):0),10,1)}
+    else if(k===0)s+=qgBall(XA,YB-10,10,1);
+    else s+=qgBall(XB,YB-10,10,1);
+    /* rechts: Gleichung und Diskriminante */
+    const X=380;s+=svgT(X,40,'Höhe ≈ 20 · t − 5 · t²',{s:15,b:1});
+    if(fertig){const q=Hh/5,D=4-q;const z=[[`20 · t − 5 · t² = ${Hh}`,0],['Normalform:',1],[`t² − 4 · t + ${q} = 0`,0],[`D = 2² − ${q} = ${String(D).replace('-','−')}`,0],
+        [D>0?'D > 0: zwei Lösungen':D===0?'D = 0: eine Lösung':'D < 0: keine Lösung',1],[D>0?'t = 1 s und t = 3 s':D===0?'t = 2 s':'nie 25 m hoch',0]];
+      z.forEach(([t,b],i)=>{s+=svgT(X,78+i*30,t,{s:15,b:b,c:i>=4?(D>0?'#1e8449':D===0?'#b9770e':'#c0392b'):'#1b2631'})})}
+    else s+=svgT(X,78,`Linie: H = ${Hh} m`,{s:15,c:'#1f618d'});
+    const al=`Ball mit 20 m/s senkrecht nach oben, höchster Punkt 20 m. Linie bei ${Hh} m. `+(fertig?(loes(Hh).length===2?'Der Ball ist zweimal auf dieser Höhe, nach 1 s und nach 3 s.':loes(Hh).length===1?'Der Ball erreicht diese Höhe genau einmal, nach 2 s.':'Der Ball erreicht diese Höhe nie.'):'');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}"><defs><marker id="qgPf3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#c0392b"/></marker></defs>${s}</svg>`}
+  function text(){if(!k){pf.textContent='Die Linie zeigt 15 m Höhe';pd.textContent='Drück den Knopf: Wie oft ist der Ball auf dieser Höhe?';return}
+    const Hh=H();pf.textContent=Hh===15?'H = 15 m: zweimal, nach 1 s und nach 3 s':Hh===20?'H = 20 m: genau einmal, nach 2 s':'H = 25 m: nie';
+    pd.textContent=Hh===15?'Einmal auf dem Weg hinauf, einmal hinunter. Die Gleichung hat zwei Lösungen, D > 0.':Hh===20?'Der Ball erreicht 20 m nur am höchsten Punkt. Die Gleichung hat genau eine Lösung, D = 0.':'Der Ball kommt nur 20 m hoch. Die Gleichung hat keine Lösung, D < 0. Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ Wurf (Linie bei 15 m)','▶ Linie auf 20 m und Wurf','▶ Linie auf 25 m und Wurf','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=3){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;k=k+1;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    pf.textContent=`Wurf mit der Linie bei ${H()} m …`;pd.textContent='';
+    const t0=performance.now(),D=2600;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=4*u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -20018,7 +20267,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -20828,6 +21077,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m3-qg-faelle': [
+    '¶Schau zuerst zu: Der Knopf setzt'
+  ],
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
@@ -20956,6 +21208,7 @@ const SK_FOTO = {
   /* M3 */
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
   qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mia wirft den Ball von der 15 m hohen Plattform senkrecht nach oben, Höhe ≈ 15 + 10 · t − 5 · t²: nach 1 s 20 m (höchster Punkt), nach 2 s wieder 15 m, nach 3 s auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
+  qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], t: 'Mias Ball (Höhe ≈ 20 · t − 5 · t²) erreicht die Höhe 15 m zweimal, nach 1 s und nach 3 s. Rechts: Die Gleichung t² − 4 · t + 3 = 0 hat die Diskriminante D = 1 > 0, also zwei Lösungen. In Lumo zeigt die Animation auch die Linien bei 20 m (eine Lösung) und 25 m (keine Lösung).' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },

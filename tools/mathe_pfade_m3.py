@@ -426,6 +426,156 @@ PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ballwur
 
 
 # ---------------------------------------------------------------------------
+# 3  Lösungsfälle und Parameter (AG 2.3)
+#    Roter Faden: Mia wirft den Ball mit 20 m/s von der Wiese hoch. Wann ist er 15 m, 20 m, 25 m hoch?
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Mia steht wieder auf der Wiese und wirft den Ball mit 20 m/s senkrecht nach oben. Für seine Höhe gilt
+
+~ h ≈ 20 · t − 5 · t²
+
+Die Plattform des Aussichtsturms ist 15 m hoch. **Wann ist der Ball auf Höhe der Plattform?**
+
+[[Klick]]
+
+Gesucht ist t mit 20t − 5t² = 15:
+
+~ 20t − 5t² = 15 | − 15
+~ −5t² + 20t − 15 = 0 | : (−5)
+~ t² − 4t + 3 = 0
+
+Mit der kleinen Lösungsformel:
+
+~ t₁,₂ = 2 ± √(4 − 3) = 2 ± 1
+~ t₁ = 1, t₂ = 3
+
+Der Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.
+
+Eine quadratische Gleichung kann aber auch nur eine oder gar keine Lösung haben. Woran man das schon vor dem Fertigrechnen erkennt, lernst du in diesem Lernpfad.""")
+
+T('Die Diskriminante', """**Wie oft ist der Ball 20 m hoch? Und wie oft 25 m?**
+
+[[Klick]]
+
+Schau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jedes Mal den Ball.
+
+[[Animation qghoehe]]
+
+Rechnerisch geht es genauso wie bei 15 m. Entscheidend ist jeweils die Zahl unter der Wurzel:
+
+| Höhe | Normalform und Zahl unter der Wurzel |
+| 15 m | t² − 4t + 3 = 0: 2² − 3 = 1, zwei Lösungen (t = 2 ± 1) |
+| 20 m | t² − 4t + 4 = 0: 2² − 4 = 0, eine Lösung (t = 2 ± 0) |
+| 25 m | t² − 4t + 5 = 0: 2² − 5 = −1, keine Lösung (√(−1) gibt es nicht) |
+
+Die Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.
+
+Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie.
+
+> **Diskriminante**
+> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D:
+> ~ D = ([[p | 2]])² − q bzw. D = b² − 4ac
+> Ist D > 0, gibt es zwei Lösungen. Ist D = 0, gibt es genau eine Lösung, x = −[[p | 2]] bzw. x = −[[b | 2a]]. Ist D < 0, gibt es keine reelle Lösung, L = { }.""")
+
+T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**
+
+[[Klick]]
+
+| Gleichung | Diskriminante |
+| x² − 6x + 9 = 0 | D = (−3)² − 9 = 0: eine Lösung, L = {3} |
+| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung, L = { } |
+
+Für die Anzahl der Lösungen reicht das Vorzeichen von D.
+
+**Kurz nachgedacht:** Haben a und c verschiedene Vorzeichen, zum Beispiel bei 3x² + 7x − 2 = 0, dann gibt es immer zwei Lösungen. Warum?
+
+[[Klick]]
+
+Dann ist a · c negativ, also ist −4ac positiv. D = b² − 4ac ist dann eine Zahl, die nicht negativ ist (b²), plus eine positive Zahl. Also ist D > 0. Hier: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73.
+
+Auch die Sonderfälle aus dem ersten Lernpfad passen dazu: Bei x² + 16 = 0 ist p = 0 und q = 16, also D = 0 − 16 < 0, keine Lösung.""")
+
+A('Übung 1: Diskriminante', ['m3-qg3-d', 'm3-qg3-serie', 'm3-qg3-mc'])
+
+T('Gleichungen mit Parameter', """**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².
+
+[[Klick]]
+
+Der Ball soll die Höhe 20 m genau einmal erreichen, an seinem höchsten Punkt. Die Gleichung v · t − 5t² = 20 soll also genau eine Lösung haben, das heißt D = 0:
+
+~ v · t − 5t² = 20 | − 20
+~ −5t² + v · t − 20 = 0 | · (−1)
+~ 5t² − v · t + 20 = 0
+
+Große Formel mit a = 5, b = −v und c = 20:
+
+~ D = (−v)² − 4 · 5 · 20 = v² − 400
+
+Genau eine Lösung heißt D = 0:
+
+~ v² − 400 = 0 | + 400
+~ v² = 400 | ±√
+~ v = ±20
+
+Nur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.
+
+Ohne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = 9 − c:
+
+| Parameter c | Lösungen |
+| c < 9 | D > 0: zwei Lösungen |
+| c = 9 | D = 0: eine Lösung, x = 3 |
+| c > 9 | D < 0: keine Lösung |
+
+> **Parameter bestimmen**
+> Soll eine Gleichung genau eine Lösung haben, setzt man D = 0 und löst nach dem Parameter. Aus D > 0 bzw. D < 0 folgen die Werte für zwei bzw. keine Lösung.""")
+
+T('Gleichung zu gegebenen Lösungen', """**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**
+
+[[Klick]]
+
+Rückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:
+
+~ (x + 2) · (x − 5) = 0
+~ x² − 5x + 2x − 10 = 0
+~ x² − 3x − 10 = 0
+
+**Probe mit der Formel:** x = 1,5 ± √(2,25 + 10) = 1,5 ± 3,5, also −2 und 5 ✓
+
+Es gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.
+
+Eine Gleichung mit der einzigen Lösung 4 ist (x − 4) · (x − 4) = 0, also x² − 8x + 16 = 0. Ihre Diskriminante ist D = 16 − 16 = 0.
+
+> **Gleichung zu gegebenen Lösungen**
+> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist
+> ~ (x − x₁) · (x − x₂) = 0""")
+
+A('Übung 2: Parameter und Gleichung zu Lösungen', ['m3-qg3-param', 'm3-qg3-param2', 'm3-qg3-produkt', 'm3-qg3-ball'])
+
+T('Das Wichtigste auf einen Blick', """| Diskriminante | Lösungen und Beispiel |
+| D > 0 | zwei: t² − 4t + 3 = 0, D = 1, L = {1; 3} |
+| D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |
+| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −1, L = { } |
+
+| Begriff | Bedeutung |
+| Diskriminante | D = ([[p | 2]])² − q bzw. D = b² − 4ac |
+| Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |
+| Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |
+
+**Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.
+
+**Typische Fehler:** D mit falschem Vorzeichen von q berechnen; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3).""")
+
+A('Selbsttest', ['m3-qg3-st-zuord', 'm3-qg3-st-luecke', 'm3-qg3-st-param', 'm3-qg3-st-t2'])
+
+PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.',
+              'titel': 'Lösungsfälle und Parameter',
+              'beschr': 'Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, '
+                        'Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, '
+                        'Lösungen und Lösungsfälle im Kontext deuten (AG 2.3). Etwa 45 Minuten.',
+              'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -438,6 +588,9 @@ _PK_LISTE = [
   ('qg-formel', 'Die Lösungsformel',
    'Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Ball vom Dach, Rechteck, Summe und Produkt), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Ball vom Turm).',
    ['m3-pk-qg2-serie1', 'm3-pk-qg2-serie2', 'm3-pk-qg2-dach', 'm3-pk-qg2-rechteck', 'm3-pk-qg2-zahlen', 'm3-pk-qg2-2aus5', 'm3-pk-qg2-luecke', 'm3-pk-qg2-t2']),
+  ('qg-faelle', 'Lösungsfälle und Parameter',
+   'Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).',
+   ['m3-pk-qg3-d', 'm3-pk-qg3-serie', 'm3-pk-qg3-param', 'm3-pk-qg3-ball', 'm3-pk-qg3-produkt', 'm3-pk-qg3-2aus5', 'm3-pk-qg3-luecke', 'm3-pk-qg3-t2']),
 ]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,
