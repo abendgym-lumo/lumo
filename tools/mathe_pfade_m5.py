@@ -522,10 +522,12 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 [[Animation histogramm]]
 
 > **Histogramm**
-> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit, darum gilt
-> ~ Höhe = [[H | Klassenbreite]]
+> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:
+> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]
 
-Die Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch. Manchmal nimmt man statt H die relative Häufigkeit h. Dann ergeben alle Flächen zusammen 1.""")
+Die Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.
+
+Es gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075.""")
 
 T('Vorsicht: Diagramme können täuschen', """Eine Grafik zeigt: 2025 waren 82 % der Studierenden mit dem Stundenplan zufrieden, 2026 sind es 86 %. Die Säule für 2026 ist dreimal so hoch. **Hat sich die Zufriedenheit verdreifacht?**
 
@@ -550,7 +552,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |
 | Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |
 | Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |
-| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |
+| Histogramm | Fläche = Häufigkeit (absolut oder relativ), Höhe = [[H | Klassenbreite]] bzw. [[h | Klassenbreite]] |
 
 **Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen.""")
 
@@ -588,7 +590,9 @@ Es gibt mehrere vernünftige Antworten. Sie heißen **Zentralmaße**, weil sie d
 
 In diesem Lernpfad berechnest du die drei Zentralmaße und entscheidest, welches wann passt.""")
 
-T('Das arithmetische Mittel', """**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**
+T('Das arithmetische Mittel', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.
+
+**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**
 
 [[Klick]]
 
@@ -604,7 +608,9 @@ Das ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (
 
 Alle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs.""")
 
-T('Der Median', """**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**
+T('Der Median', """Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.
+
+**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**
 
 [[Klick]]
 
@@ -614,11 +620,13 @@ Bei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 
 
 Bei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.
 
-> **Median:** die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.""")
+> **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.
+
+In der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“.""")
 
 A('Übung 1: Mittel und Median berechnen', ['m5-zm-mittel', 'm5-zm-median', 'm5-zm-summe'])
 
-T('Ausreißer', """Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**
+T('Ausreißer', """Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**
 
 [[Klick]]
 
@@ -664,35 +672,47 @@ Jeder Wert zählt so oft, wie er vorkommt:
 | 5 | 4 | 20 |
 | Summe | 20 | 76 |
 
-Also x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:
+~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]
+~ x̄ = [[76 | 20]] = 3,8
 
-~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2 = 3,8
+Also kommen die Studierenden im Mittel an 3,8 Abenden. Man kann die Division durch 20 auch auf jeden Summanden verteilen: 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]. Die Brüche [[2 | 20]] = 0,1, [[4 | 20]] = 0,2, … sind genau die relativen Häufigkeiten:
 
-Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewogenen arithmetischen Mittel**.
+~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2
+~ x̄ = 3,8
 
-> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den Häufigkeiten H₁, H₂, … bzw. h₁, h₂, …
-> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]] = a₁ · h₁ + a₂ · h₂ + …
+Jeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).
+
+> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …
+> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
+> ~ x̄ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …
+> ~ x̄ = a₁ · h₁ + a₂ · h₂ + …
+> Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.
 
 **Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt.""")
 
-T('Mittel aus Teilmitteln', """Von Leas 20 Befragten wohnen 8 in der Stadt. Sie brauchen im Mittel 17,5 min. Die 12 anderen kommen vom Land und brauchen im Mittel 30 min. **Ist das Gesamtmittel (17,5 + 30) : 2 = 23,75 min?**
+T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**
 
 [[Klick]]
 
-Nein. Die Gruppe vom Land ist größer und zählt darum mehr. Man rechnet über die Summen:
+Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:
 
-| Gruppe | n | Mittel | Summe = n · Mittel |
-| Stadt | 8 | 17,5 min | 140 min |
-| Land | 12 | 30 min | 360 min |
-| alle | 20 | 25 min | 500 min |
+| Gruppe | Anzahl · Mittel | Summe in € |
+| Büro | 150 · 3000 | 450 000 |
+| Produktion | 340 · 2000 | 680 000 |
+| Führung | 10 · 7000 | 70 000 |
+| alle | 500 | 1 200 000 |
 
-Das Gesamtmittel ist 500 : 20 = 25 min, wie im Schritt „Das arithmetische Mittel“.
+~ x̄ = 1 200 000 € : 500 = 2400 €
 
-> **Mittel aus Teilmitteln**
-> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ | n₁ + n₂]]
-> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der beiden Teilmittel.""")
+Das mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so: 0,3 · 3000 = 900, 0,68 · 2000 = 1360 und 0,02 · 7000 = 140, also
 
-A('Übung 2: Ausreißer und gewogenes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
+~ x̄ = 900 + 1360 + 140 = 2400
+
+> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …
+> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
+> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel.""")
+
+A('Übung 2: Ausreißer und gewichtetes Mittel', ['m5-zm-ausreisser', 'm5-zm-gewichtet', 'm5-zm-teil'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |
@@ -700,17 +720,26 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Modus | häufigste Ausprägung, z. B. Bus |
 | Ausreißer | verändern das Mittel stark, den Median kaum |
 | Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |
-| Häufigkeitstabelle | x̄ = a₁ · h₁ + a₂ · h₂ + … |
-| Teilmittel | über die Summen n · x̄ rechnen |
+| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |
+| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |
 
-**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; Teilmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
+Mittel aus einer Häufigkeitstabelle:
 
-A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-pizza'])
+~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]
+~ x̄ = a₁ · h₁ + a₂ · h₂ + …
 
-PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+Gewichtetes Mittel aus Gruppen:
+
+~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]
+
+**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind.""")
+
+A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
+
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
               'titel': 'Mittelwert, Median und Modus',
               'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
-                        'gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
+                        'gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -742,7 +771,7 @@ Max' Zeiten liegen dicht beim Mittel, Saras Zeiten **streuen** stark. Das Mittel
 
 In diesem Lernpfad berechnest du diese Maße und lernst, Boxplots zu zeichnen und zu lesen.""")
 
-T('Die Spannweite', """**Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**
+T('Die Spannweite', """Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, Sara mit dem Auto 32, 8, 24, 16 und 20 min. **Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**
 
 [[Klick]]
 
@@ -757,7 +786,9 @@ Bei Leas 20 Anfahrtszeiten ist die Spannweite 55 − 5 = 50 min.
 
 Die Spannweite ist schnell berechnet, hängt aber nur von zwei Werten ab. Mit Leas Tippfehler 155 statt 55 aus dem [[Lernpfad: Mittelwert, Median und Modus]] wäre sie 150 min, obwohl sich sonst nichts geändert hat.""")
 
-T('Die Quartile', """**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**
+T('Die Quartile', """Leas 20 Anfahrtszeiten, geordnet, in Minuten: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55.
+
+**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**
 
 [[Klick]]
 
@@ -780,7 +811,7 @@ Bei einer ungeraden Anzahl gehört der Median zu keiner Hälfte. Beispiel mit 7 
 > ~ Quartilsabstand = q₃ − q₁
 > Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte.""")
 
-T('Der Boxplot', """**Wie kann Lea ihre 20 Anfahrtszeiten mit nur fünf Zahlen zeichnen?**
+T('Der Boxplot', """Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**
 
 [[Klick]]
 
@@ -819,7 +850,7 @@ Im Winter dauert die Anfahrt typischerweise länger, und die Zeiten streuen stä
 
 **Vorsicht:** Ein längerer Teil des Boxplots enthält nicht mehr Werte. Die Werte liegen dort nur weiter auseinander.""")
 
-T('Varianz und Standardabweichung', """**Wie weit liegen Max' Zeiten im Mittel von seinen 20 Minuten entfernt?**
+T('Varianz und Standardabweichung', """Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**
 
 [[Klick]]
 
@@ -835,13 +866,17 @@ Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zu
 
 ~ s² = 20 : 5 = 4
 
-Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.
+Durch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.
 
-> **Empirische Varianz und Standardabweichung** von n Werten mit dem Mittel x̄
-> ~ s² = [[(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)² | n]]
+> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄
+> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
 > ~ s = √s²
 
-**Technologie:** Rechner zeigen oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx) und eine mit n − 1 (sx). In diesem Lernpfad ist immer die mit n gemeint.""")
+So heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.
+
+**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.
+
+**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint.""")
 
 T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**
 
@@ -850,6 +885,8 @@ T('Werte verschieben und strecken', """Max' Bus fährt eine Umleitung. Jede Fahr
 Das Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.
 
 Bei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.
+
+[[Bild verschieben]]
 
 > **Alle Werte verändern** (k > 0)
 > | Änderung | x̄ | s | s² |
@@ -863,16 +900,22 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |
 | Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |
 | Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |
-| Varianz s² | Mittel der quadrierten Abweichungen vom Mittel |
-| Standardabweichung s | √s², in der Einheit der Daten |
+| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |
+| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |
+| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |
 | alle Werte + c | s bleibt gleich |
 | alle Werte · k | s wird k-mal so groß |
+
+Die Formeln aus der Formelsammlung:
+
+~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]
+~ s = √s²
 
 **Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen.""")
 
 A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-luecke', 'm5-sb-st-kassen'])
 
-PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
+PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
               'titel': 'Streuung und Boxplot',
               'beschr': 'Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, '
                         'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -1082,7 +1125,7 @@ Nach 5 Sekunden ist die Drohne 15 m hoch.
 
 In diesem Lernpfad beschreibst du solche geraden Bahnen im Raum. Du prüfst, ob die Drohne in einen Baukran fliegt und ob zwei Drohnen zusammenstoßen können.""")
 
-T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. **Wo ist die Drohne nach t Sekunden?**
+T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. Die Drohne A startet in (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**
 
 [[Klick]]
 
@@ -1127,7 +1170,7 @@ Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für 
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
-T('Bewegungen im Raum', """**Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
+T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**
 
 [[Klick]]
 
@@ -1155,7 +1198,7 @@ Nach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann
 
 A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung'])
 
-T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). **Fliegt die Drohne A in den Kran oder ins Nest?**
+T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**
 
 [[Bild drohnekran]]
 
@@ -1292,7 +1335,7 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Merkmalstypen, Diagrammen und Histogramm und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-st-urliste', 'm5-pk-st-prozent', 'm5-pk-st-k1', 'm5-pk-st-k2', 'm5-pk-st-k3', 'm5-pk-st-zuord', 'm5-pk-st-2aus5', 'm5-pk-st-luecke', 'm5-pk-st-hoehe', 'm5-pk-st-param', 'm5-pk-st-t2']),
   ('zentral', 'Mittelwert, Median und Modus',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.',
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians und zum gewichteten Mittel und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m5-pk-zm-mittel', 'm5-pk-zm-median', 'm5-pk-zm-k1', 'm5-pk-zm-k2', 'm5-pk-zm-k3', 'm5-pk-zm-2aus5', 'm5-pk-zm-luecke', 'm5-pk-zm-gewichtet', 'm5-pk-zm-zuord', 'm5-pk-zm-teil', 'm5-pk-zm-t2']),
   ('streuung', 'Streuung und Boxplot',
    'Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Spannweite und Quartilen, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Boxplots, Varianz und Standardabweichung und eine Typ-2-Aufgabe auf Maturaniveau.',

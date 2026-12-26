@@ -376,8 +376,8 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Pfeile",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -413,17 +413,17 @@
    {
     "typ": "text",
     "titel": "Punkt plus Vektor",
-    "text": "Beim Posten C steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = (4 + 2 | 7 − 4) = (6 | 3)\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
+    "text": "Beim Posten C = (4 | 7) steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = (4 + 2 | 7 − 4) = (6 | 3)\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
    },
    {
     "typ": "text",
     "titel": "Pfeile aneinanderhängen",
-    "text": "Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Bild olauf-kette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+    "text": "Die Posten sind A = (1 | 2), B = (5 | 4) und C = (4 | 7). Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Bild olauf-kette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
    },
    {
     "typ": "text",
     "titel": "Parallelogramm ergänzen",
-    "text": "Die Posten A, B und C sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Bild parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+    "text": "Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Bild parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
    },
    {
     "typ": "aufgaben",
@@ -495,7 +495,7 @@
    {
     "typ": "text",
     "titel": "Teilungspunkte",
-    "text": "**Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = (20 | 0) + [[vek 20; 30]] = (40 | 30)\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n[[Animation teilung]]\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
+    "text": "Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = (20 | 0) + [[vek 20; 30]] = (40 | 30)\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n[[Animation teilung]]\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
    },
    {
     "typ": "aufgaben",
@@ -525,8 +525,8 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -538,12 +538,12 @@
    {
     "typ": "text",
     "titel": "Die Länge eines Vektors",
-    "text": "**Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Pfeil von [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
+    "text": "Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11), Angaben in m. **Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Pfeil von [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
    },
    {
     "typ": "text",
     "titel": "Parallele Vektoren",
-    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Pfeile entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Pfeilen]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
+    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Pfeile entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Pfeilen]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
    },
    {
     "typ": "aufgaben",
@@ -557,7 +557,7 @@
    {
     "typ": "text",
     "titel": "Der rechte Winkel",
-    "text": "Für die kurze Seite des Spielfelds schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
+    "text": "Die lange Seite des Spielfelds ist [[→AB]] = [[vek 12; 9]] mit A = (8 | 2). Für die kurze Seite schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
    },
    {
     "typ": "text",
@@ -572,7 +572,7 @@
    {
     "typ": "text",
     "titel": "Das Spielfeld abstecken",
-    "text": "Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = (8 − 6 | 2 + 8) = (2 | 10) |\n| Pflock C | C = B + [[→AD]] = (20 − 6 | 11 + 8) = (14 | 19) |\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = (2 + 12 | 10 + 9) = (14 | 19)."
+    "text": "Die Pflöcke A = (8 | 2) und B = (20 | 11) stehen, [[→AB]] = [[vek 12; 9]] ist 15 m lang. Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Richtung kürzen | [[→AB]] = [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| nach links kippen | [[vek −3; 4]] steht normal auf [[vek 4; 3]] |\n| Länge berechnen | √(9 + 16) = √25 = 5, also 5 m |\n| auf 10 m bringen | [[→AD]] = 2 · [[vek −3; 4]] = [[vek −6; 8]] |\n| Pflock D | D = A + [[→AD]] = (8 − 6 | 2 + 8) = (2 | 10) |\n| Pflock C | C = B + [[→AD]] = (20 − 6 | 11 + 8) = (14 | 19) |\n\n[[Bild spielfeld2]]\n\nDas ist genau der Vorschlag [[→AD]] = [[vek −6; 8]] von vorhin. Zur Kontrolle: C = D + [[→AB]] = (2 + 12 | 10 + 9) = (14 | 19)."
    },
    {
     "typ": "aufgaben",
@@ -602,8 +602,8 @@
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -620,7 +620,7 @@
    {
     "typ": "text",
     "titel": "Viele Darstellungen derselben Geraden",
-    "text": "**Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | verwendet |\n| X = (2 | 1) + t · [[vek 3; 4]] | P und [[→r]] |\n| X = (8 | 9) + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = (2 | 1) + t · [[vek −3; −4]] | P und −[[→r]] |\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Pfeilen]]."
+    "text": "Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | verwendet |\n| X = (2 | 1) + t · [[vek 3; 4]] | P und [[→r]] |\n| X = (8 | 9) + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = (2 | 1) + t · [[vek −3; −4]] | P und −[[→r]] |\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Pfeilen]]."
    },
    {
     "typ": "aufgaben",
@@ -634,12 +634,12 @@
    {
     "typ": "text",
     "titel": "Liegt ein Punkt auf der Geraden?",
-    "text": "**Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate:\n\n| | Boje B = (11 | 13) | Insel I = (5 | 7) |\n| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |\n| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |\n| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
+    "text": "Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate:\n\n| | Boje B = (11 | 13) | Insel I = (5 | 7) |\n| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |\n| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |\n| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
    },
    {
     "typ": "text",
     "titel": "Bewegungsaufgaben",
-    "text": "**Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Pfeil von [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Pfeils:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h. Ist t die Zeit, so ist der Richtungsvektor der Geschwindigkeitsvektor.\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+    "text": "Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Pfeil von [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Pfeils:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h. Ist t die Zeit, so ist der Richtungsvektor der Geschwindigkeitsvektor.\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
    },
    {
     "typ": "aufgaben",
@@ -669,8 +669,8 @@
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -687,7 +687,7 @@
    {
     "typ": "text",
     "titel": "Parallel oder ident?",
-    "text": "Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs g des Segelboots?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Also prüft man, ob der Punkt auf g liegt:\n\n| Punkt | t aus beiden Koordinaten | Lage zu g |\n| (2 | 5) | t = 0 und t = 1 | parallel, nicht ident |\n| (5 | 5) | t = 1 und t = 1 | ident |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "text": "Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = (2 | 1) + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Also prüft man, ob der Punkt auf g liegt:\n\n| Punkt | t aus beiden Koordinaten | Lage zu g |\n| (2 | 5) | t = 0 und t = 1 | parallel, nicht ident |\n| (5 | 5) | t = 1 und t = 1 | ident |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -701,7 +701,7 @@
    {
     "typ": "text",
     "titel": "Den Schnittpunkt berechnen",
-    "text": "**Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ (2 | 1) + t · [[vek 3; 4]] = (6 | 13) + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Die Parameter kommen nach links, die Zahlen nach rechts:\n\n| Koordinate | Gleichung | geordnet |\n| x | 2 + 3t = 6 + 2s | 3t − 2s = 4 |\n| y | 1 + 4t = 13 − 4s | 4t + 4s = 12 |\n\nMit dem Additionsverfahren: Die erste Gleichung mal 2 ergibt 6t − 4s = 8. Addiert man die zweite Gleichung, fällt s weg:\n\n~ 10t = 20 | : 10\n~ t = 2\n\nAus 4t + 4s = 12 folgt 8 + 4s = 12, also s = 1. Eingesetzt in g:\n\n~ S = (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)\n\nProbe mit h: (6 | 13) + 1 · [[vek 2; −4]] = (8 | 9) ✓\n\n> **Schnittpunkt zweier Geraden**\n> Parameterdarstellungen gleichsetzen, das Gleichungssystem für t und s lösen und t in g einsetzen (oder s in h)."
+    "text": "Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], das Motorboot auf h: X = (6 | 13) + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**\n\n[[Klick]]\n\nIm Schnittpunkt gelten beide Gleichungen. Man setzt sie gleich:\n\n~ (2 | 1) + t · [[vek 3; 4]] = (6 | 13) + s · [[vek 2; −4]]\n\nJede Koordinate liefert eine Gleichung. Die Parameter kommen nach links, die Zahlen nach rechts:\n\n| Koordinate | Gleichung | geordnet |\n| x | 2 + 3t = 6 + 2s | 3t − 2s = 4 |\n| y | 1 + 4t = 13 − 4s | 4t + 4s = 12 |\n\nMit dem Additionsverfahren: Die erste Gleichung mal 2 ergibt 6t − 4s = 8. Addiert man die zweite Gleichung, fällt s weg:\n\n~ 10t = 20 | : 10\n~ t = 2\n\nAus 4t + 4s = 12 folgt 8 + 4s = 12, also s = 1. Eingesetzt in g:\n\n~ S = (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)\n\nProbe mit h: (6 | 13) + 1 · [[vek 2; −4]] = (8 | 9) ✓\n\n> **Schnittpunkt zweier Geraden**\n> Parameterdarstellungen gleichsetzen, das Gleichungssystem für t und s lösen und t in g einsetzen (oder s in h)."
    },
    {
     "typ": "text",
@@ -711,7 +711,7 @@
    {
     "typ": "text",
     "titel": "Schneiden im rechten Winkel",
-    "text": "Ein Rettungsboot fährt von S aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
+    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = (2 | 1) + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
    },
    {
     "typ": "aufgaben",
@@ -741,8 +741,8 @@
  {
   "id": "v-m4-nvform",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Badesee mit geradem Ufer: Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -754,12 +754,12 @@
    {
     "typ": "text",
     "titel": "Die Normalvektorform",
-    "text": "X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**\n\n[[Klick]]\n\n[[→PX]] verläuft entlang des Ufers, steht also normal auf [[→n]]. Wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist dann das Skalarprodukt 0:\n\n~ [[→n]] · [[→PX]] = 0\n\nLiegt X nicht am Ufer, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | am Ufer? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |\n\nWegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren und [[→n]] · P auf die andere Seite bringen:\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n\n[[Animation nvform]]"
+    "text": "Das Ufer g geht durch den Kiosk P = (4 | 3), die Badestege zeigen in Richtung [[→n]] = [[vek 1; 2]], normal zum Ufer. X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**\n\n[[Klick]]\n\n[[→PX]] verläuft entlang des Ufers, steht also normal auf [[→n]]. Wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist dann das Skalarprodukt 0:\n\n~ [[→n]] · [[→PX]] = 0\n\nLiegt X nicht am Ufer, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | am Ufer? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |\n\nWegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren und [[→n]] · P auf die andere Seite bringen:\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n\n[[Animation nvform]]"
    },
    {
     "typ": "text",
     "titel": "Die Geradengleichung",
-    "text": "**Was erhält man, wenn man die Normalvektorform des Ufers mit X = (x | y) ausrechnet?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 4 + 6\n~ x + 2y = 10\n\nDas ist eine **Geradengleichung** des Ufers. Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+    "text": "Das Ufer hat die Normalvektorform [[→n]] · X = [[→n]] · P mit [[→n]] = [[vek 1; 2]] und P = (4 | 3). **Was erhält man, wenn man sie mit X = (x | y) ausrechnet?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 4 + 6\n~ x + 2y = 10\n\nDas ist eine **Geradengleichung** des Ufers. Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
    },
    {
     "typ": "aufgaben",
@@ -880,8 +880,8 @@
  {
   "id": "v-m4-lgs",
   "m": 4,
-  "v": 1,
-  "neu": "Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.",
+  "v": 2,
+  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.",
   "titel": "Lagebeziehungen und Gleichungssysteme",
   "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
@@ -893,7 +893,7 @@
    {
     "typ": "text",
     "titel": "Das Gleichungssystem lösen",
-    "text": "Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nAddiert man die beiden Gleichungen, fällt y weg:\n\n~ I + II: 3x = 12 | : 3\n~ x = 4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y)."
+    "text": "Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**\n\n[[Klick]]\n\nAddiert man die beiden Gleichungen, fällt y weg:\n\n~ I + II: 3x = 12 | : 3\n~ x = 4\n\nDann setzt man x = 4 in I ein:\n\n~ 4 − y = 1 | − 4\n~ −y = −3 | · (−1)\n~ y = 3\n\nDie Lösung x = 4, y = 3 ergibt den Bahnübergang S = (4 | 3).\n\nMan kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x + x − 1 = 11, also 3x = 12 und wieder x = 4.\n\n> **Schnittpunkt zweier Geraden in Gleichungsform:** das lineare Gleichungssystem lösen, zum Beispiel durch Addieren oder Einsetzen. Die Lösung x, y ergibt den Schnittpunkt (x | y)."
    },
    {
     "typ": "aufgaben",
@@ -907,12 +907,12 @@
    {
     "typ": "text",
     "titel": "Keine oder unendlich viele Lösungen",
-    "text": "Neben r verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen | beim Rechnen |\n> | schneidend | genau eine | x = …, y = … |\n> | parallel | keine | falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele | wahre Aussage 0 = 0 |"
+    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen | beim Rechnen |\n> | schneidend | genau eine | x = …, y = … |\n> | parallel | keine | falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele | wahre Aussage 0 = 0 |"
    },
    {
     "typ": "text",
     "titel": "Lösungsfälle mit Parameter",
-    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zu r oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | Lage von p zu r | Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).\n\n[[Animation lgsparam]]"
+    "text": "Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**\n\n[[Klick]]\n\nMan vergleicht die Normalvektoren wie im [[Lernpfad: Normalvektorform und Geradengleichung]]: [[vek a; 3]] muss ein Vielfaches von [[vek 2; 1]] sein. Das geht nur mit dem Faktor 3, also a = 6.\n\n| a und c | Lage von p zu r | Lösungen |\n| a ≠ 6 | schneidend | genau eine |\n| a = 6, c ≠ 33 | parallel | keine |\n| a = 6, c = 33 | ident | unendlich viele |\n\nMit a = 6 und c = 33 ist p: 6x + 3y = 33 das Dreifache von r: 2x + y = 11.\n\n> **Lösungsfälle erkennen:** Sind die Normalvektoren keine Vielfachen, gibt es genau eine Lösung. Sind sie Vielfache, gibt es keine Lösung (parallel) oder unendlich viele (ident, wenn die ganze Gleichung ein Vielfaches ist).\n\n[[Animation lgsparam]]"
    },
    {
     "typ": "text",
@@ -1161,7 +1161,7 @@
    {
     "typ": "text",
     "titel": "Klassen und Histogramm",
-    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | 0,2 |\n| [10; 20[ | 5 | 10 | 0,5 |\n| [20; 30[ | 7 | 10 | 0,7 |\n| [30; 40[ | 3 | 10 | 0,3 |\n| [40; 60[ | 3 | 20 | 0,15 |\n| Summe | 20 | | |\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die absolute Häufigkeit, darum gilt\n> ~ Höhe = [[H | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch. Manchmal nimmt man statt H die relative Häufigkeit h. Dann ergeben alle Flächen zusammen 1."
+    "text": "Bei metrischen Daten fasst man die Werte oft zu **Klassen** zusammen. [10; 20[ heißt: von 10 bis unter 20 Minuten. **Wie zeichnet man ein Diagramm, wenn die Klassen verschieden breit sind?**\n\n[[Klick]]\n\n| Klasse | H | Breite | Höhe = H : Breite |\n| [0; 10[ | 2 | 10 | 0,2 |\n| [10; 20[ | 5 | 10 | 0,5 |\n| [20; 30[ | 7 | 10 | 0,7 |\n| [30; 40[ | 3 | 10 | 0,3 |\n| [40; 60[ | 3 | 20 | 0,15 |\n| Summe | 20 | | |\n\n[[Animation histogramm]]\n\n> **Histogramm**\n> Die Rechtecke stehen ohne Lücke nebeneinander. Die Fläche jedes Rechtecks ist die Häufigkeit der Klasse, absolut oder relativ:\n> ~ Höhe = [[H | Klassenbreite]] bzw. Höhe = [[h | Klassenbreite]]\n\nDie Klasse [40; 60[ hat gleich viele Werte wie [30; 40[, ist aber doppelt so breit. Darum ist ihr Rechteck nur halb so hoch.\n\nEs gibt beide Arten von Histogrammen. Bei relativen Häufigkeiten ergeben alle Flächen zusammen 1. Für [40; 60[ ist dann h = [[3 | 20]] = 0,15 und die Höhe 0,15 : 20 = 0,0075."
    },
    {
     "typ": "text",
@@ -1180,7 +1180,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = absolute Häufigkeit, Höhe = [[H | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Urliste | die erhobenen Daten in der Reihenfolge der Erhebung |\n| Merkmal, Ausprägung | wonach gefragt wird (Verkehrsmittel) und die möglichen Antworten (Bus, Auto, …) |\n| nominal, ordinal, metrisch | nur unterscheiden, zusätzlich ordnen, zusätzlich sinnvoll rechnen |\n| absolute Häufigkeit H | wie oft eine Ausprägung vorkommt, z. B. Bus 7 |\n| relative Häufigkeit h | h = [[H | n]], z. B. Bus [[7 | 20]] = 0,35 |\n| Kreisdiagramm | Winkel = h · 360°, z. B. 0,35 · 360° = 126° |\n| Stängel-Blatt-Diagramm | Zehner als Stängel, Einer als Blätter, ergibt die geordnete Liste |\n| Histogramm | Fläche = Häufigkeit (absolut oder relativ), Höhe = [[H | Klassenbreite]] bzw. [[h | Klassenbreite]] |\n\n**Typische Fehler:** absolute und relative Häufigkeit verwechseln; beim Kreisdiagramm Prozent statt Grad nehmen; im Histogramm die Höhe als Anzahl lesen, obwohl die Klassen verschieden breit sind; eine abgeschnittene Achse übersehen."
    },
    {
     "typ": "aufgaben",
@@ -1196,10 +1196,10 @@
  {
   "id": "v-m5-zentral",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
+  "v": 3,
+  "neu": "Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.",
   "titel": "Mittelwert, Median und Modus",
-  "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewogenes Mittel aus einer Häufigkeitstabelle und Mittel aus Teilmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
+  "beschr": "Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1209,12 +1209,12 @@
    {
     "typ": "text",
     "titel": "Das arithmetische Mittel",
-    "text": "**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**\n\n[[Klick]]\n\nAlle Zeiten zusammen ergeben 500 Minuten. Gerecht auf 20 Personen aufgeteilt:\n\n~ 500 : 20 = 25\n\nDas ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (gesprochen „x quer“).\n\n> **Arithmetisches Mittel** von n Werten x₁, x₂, …, xₙ\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> Umgekehrt gilt: Summe aller Werte = n · x̄.\n\nAlle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs."
+    "text": "Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.\n\n**Wie lange bräuchte jede und jeder, wenn alle 20 gleich lang unterwegs wären und die Gesamtzeit gleich bliebe?**\n\n[[Klick]]\n\nAlle Zeiten zusammen ergeben 500 Minuten. Gerecht auf 20 Personen aufgeteilt:\n\n~ 500 : 20 = 25\n\nDas ist das **arithmetische Mittel**, kurz Mittelwert. Man schreibt dafür x̄ (gesprochen „x quer“).\n\n> **Arithmetisches Mittel** von n Werten x₁, x₂, …, xₙ\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> Umgekehrt gilt: Summe aller Werte = n · x̄.\n\nAlle Werte gehen in das Mittel ein. Kennt man das Mittel, kennt man auch die Summe: 20 Studierende mit durchschnittlich 25 min sind zusammen 500 min unterwegs."
    },
    {
     "typ": "text",
     "titel": "Der Median",
-    "text": "**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\nBei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.\n\n> **Median:** die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte."
+    "text": "Leas 20 Anfahrtszeiten in Minuten: 25, 12, 42, 8, 30, 15, 24, 55, 20, 28, 15, 35, 5, 22, 48, 27, 14, 32, 25, 18.\n\n**Welche Zeit liegt genau in der Mitte, wenn man die Werte der Größe nach ordnet?**\n\n[[Klick]]\n\n[[Bild medianliste]]\n\nBei 20 Werten gibt es nicht einen mittleren Wert, sondern zwei: den 10. und den 11. Der **Median** ist ihr Mittel, (24 + 25) : 2 = 24,5. Mindestens die Hälfte der Studierenden braucht höchstens 24,5 min, mindestens die Hälfte mindestens 24,5 min.\n\nBei einer ungeraden Anzahl gibt es genau einen mittleren Wert: Bei 5, 9, 12, 20, 31 ist der Median 12.\n\n> **Median** x̃: die Werte der Größe nach ordnen. Bei ungerader Anzahl ist der Median der mittlere Wert, bei gerader Anzahl das Mittel der beiden mittleren Werte.\n\nIn der Formelsammlung heißt der Median x̃. Weil er die geordnete Liste in zwei Hälften teilt, nennt man ihn auch **2. Quartil q₂**. Mehr zu den Quartilen q₁ und q₃ im Lernpfad „Streuung und Boxplot“."
    },
    {
     "typ": "aufgaben",
@@ -1228,7 +1228,7 @@
    {
     "typ": "text",
     "titel": "Ausreißer",
-    "text": "Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
+    "text": "Leas 20 Anfahrtszeiten haben das Mittel 25 min und den Median 24,5 min. Beim Abtippen vertippt sich Lea: Statt 55 min schreibt sie 155 min. **Wie ändern sich Mittel und Median?**\n\n[[Klick]]\n\nDie Summe steigt um 100 min auf 600 min. Das Mittel steigt also auf 600 : 20 = 30 min. Der Median bleibt 24,5 min, denn die beiden mittleren Werte 24 und 25 ändern sich nicht.\n\nEin Wert, der weit entfernt von den anderen liegt, heißt **Ausreißer**.\n\n> **Ausreißer:** Das arithmetische Mittel reagiert stark auf Ausreißer, der Median kaum.\n\n[[Animation ausreisser]]"
    },
    {
     "typ": "text",
@@ -1238,16 +1238,16 @@
    {
     "typ": "text",
     "titel": "Mittel aus einer Häufigkeitstabelle",
-    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| Summe | 20 | 76 |\n\nAlso x̄ = 76 : 20 = 3,8 Abende. Mit den relativen Häufigkeiten ist die Division schon erledigt:\n\n~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2 = 3,8\n\nJeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewogenen arithmetischen Mittel**.\n\n> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den Häufigkeiten H₁, H₂, … bzw. h₁, h₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]] = a₁ · h₁ + a₂ · h₂ + …\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt."
+    "text": "Lea fragt auch, an wie vielen Abenden pro Woche die Studierenden in die Schule kommen: 2 Personen an 2 Abenden, 4 Personen an 3 Abenden, 10 Personen an 4 Abenden und 4 Personen an 5 Abenden. **Wie berechnet man daraus das Mittel?**\n\n[[Klick]]\n\nJeder Wert zählt so oft, wie er vorkommt:\n\n| Abende a | Anzahl H | a · H |\n| 2 | 2 | 4 |\n| 3 | 4 | 12 |\n| 4 | 10 | 40 |\n| 5 | 4 | 20 |\n| Summe | 20 | 76 |\n\n~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]\n~ x̄ = [[76 | 20]] = 3,8\n\nAlso kommen die Studierenden im Mittel an 3,8 Abenden. Man kann die Division durch 20 auch auf jeden Summanden verteilen: 2 · [[2 | 20]] + 3 · [[4 | 20]] + 4 · [[10 | 20]] + 5 · [[4 | 20]]. Die Brüche [[2 | 20]] = 0,1, [[4 | 20]] = 0,2, … sind genau die relativen Häufigkeiten:\n\n~ x̄ = 2 · 0,1 + 3 · 0,2 + 4 · 0,5 + 5 · 0,2\n~ x̄ = 3,8\n\nJeder Wert wird mit seinem Anteil gewichtet. Man spricht vom **gewichteten arithmetischen Mittel** (auch gewogenes Mittel).\n\n> **Mittel aus einer Häufigkeitstabelle** mit den Werten a₁, a₂, … und den absoluten Häufigkeiten H₁, H₂, …\n> ~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n> ~ x̄ = a₁ · [[H₁ | n]] + a₂ · [[H₂ | n]] + …\n> ~ x̄ = a₁ · h₁ + a₂ · h₂ + …\n> Dabei ist h₁ = [[H₁ | n]] die relative Häufigkeit von a₁, h₂ = [[H₂ | n]] die von a₂ usw.\n\n**Vorsicht:** (2 + 3 + 4 + 5) : 4 = 3,5 ist falsch, weil dabei jeder Wert nur einmal zählt."
    },
    {
     "typ": "text",
-    "titel": "Mittel aus Teilmitteln",
-    "text": "Von Leas 20 Befragten wohnen 8 in der Stadt. Sie brauchen im Mittel 17,5 min. Die 12 anderen kommen vom Land und brauchen im Mittel 30 min. **Ist das Gesamtmittel (17,5 + 30) : 2 = 23,75 min?**\n\n[[Klick]]\n\nNein. Die Gruppe vom Land ist größer und zählt darum mehr. Man rechnet über die Summen:\n\n| Gruppe | n | Mittel | Summe = n · Mittel |\n| Stadt | 8 | 17,5 min | 140 min |\n| Land | 12 | 30 min | 360 min |\n| alle | 20 | 25 min | 500 min |\n\nDas Gesamtmittel ist 500 : 20 = 25 min, wie im Schritt „Das arithmetische Mittel“.\n\n> **Mittel aus Teilmitteln**\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ | n₁ + n₂]]\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der beiden Teilmittel."
+    "titel": "Das gewichtete Mittel",
+    "text": "In einer Firma arbeiten 150 Angestellte im Büro mit einem mittleren Monatsgehalt von 3000 €, 340 Beschäftigte in der Produktion mit 2000 € und 10 Führungskräfte mit 7000 €. **Ist das mittlere Gehalt aller 500 Beschäftigten (3000 + 2000 + 7000) : 3 = 4000 €?**\n\n[[Klick]]\n\nNein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:\n\n| Gruppe | Anzahl · Mittel | Summe in € |\n| Büro | 150 · 3000 | 450 000 |\n| Produktion | 340 · 2000 | 680 000 |\n| Führung | 10 · 7000 | 70 000 |\n| alle | 500 | 1 200 000 |\n\n~ x̄ = 1 200 000 € : 500 = 2400 €\n\nDas mittlere Gehalt ist 2400 €, nicht 4000 €. Die wenigen hohen Gehälter der Führungskräfte fallen kaum ins Gewicht. Mit den Anteilen 150 : 500 = 0,3, 340 : 500 = 0,68 und 10 : 500 = 0,02 geht es auch so: 0,3 · 3000 = 900, 0,68 · 2000 = 1360 und 0,02 · 7000 = 140, also\n\n~ x̄ = 900 + 1360 + 140 = 2400\n\n> **Gewichtetes Mittel** aus Gruppen mit n₁, n₂, … Personen und den Gruppenmitteln x̄₁, x̄₂, …\n> ~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]\n> Nur bei gleich großen Gruppen ist das Gesamtmittel das Mittel der Gruppenmittel."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Ausreißer und gewogenes Mittel",
+    "titel": "Übung 2: Ausreißer und gewichtetes Mittel",
     "aufgaben": [
      "m5-zm-ausreisser",
      "m5-zm-gewichtet",
@@ -1257,7 +1257,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | x̄ = a₁ · h₁ + a₂ · h₂ + … |\n| Teilmittel | über die Summen n · x̄ rechnen |\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; Teilmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| arithmetisches Mittel x̄ | Summe : n, z. B. 500 : 20 = 25 |\n| Median | Mitte der geordneten Liste, z. B. (24 + 25) : 2 = 24,5 |\n| Modus | häufigste Ausprägung, z. B. Bus |\n| Ausreißer | verändern das Mittel stark, den Median kaum |\n| Merkmalstyp | nominal: Modus; ordinal: auch Median; metrisch: auch Mittel |\n| Häufigkeitstabelle | jeder Wert zählt so oft, wie er vorkommt (Formel unten) |\n| gewichtetes Mittel | Gruppen nach ihrer Größe gewichten, z. B. Gehälter: 2400 € statt 4000 € |\n\nMittel aus einer Häufigkeitstabelle:\n\n~ x̄ = [[a₁ · H₁ + a₂ · H₂ + … | n]]\n~ x̄ = a₁ · h₁ + a₂ · h₂ + …\n\nGewichtetes Mittel aus Gruppen:\n\n~ x̄ = [[n₁ · x̄₁ + n₂ · x̄₂ + … | n₁ + n₂ + …]]\n\n**Typische Fehler:** den Median aus der ungeordneten Liste ablesen; bei gerader Anzahl nur einen mittleren Wert nehmen; in einer Häufigkeitstabelle jeden Wert nur einmal zählen; beim gewichteten Mittel die Gruppenmittel einfach mitteln, obwohl die Gruppen verschieden groß sind."
    },
    {
     "typ": "aufgaben",
@@ -1265,6 +1265,7 @@
     "aufgaben": [
      "m5-zm-st-zuord",
      "m5-zm-st-luecke",
+     "m5-zm-st-gewichtet",
      "m5-zm-st-pizza"
     ]
    }
@@ -1273,8 +1274,8 @@
  {
   "id": "v-m5-streuung",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
+  "v": 3,
+  "neu": "Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.",
   "titel": "Streuung und Boxplot",
   "beschr": "Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.",
   "schritte": [
@@ -1286,17 +1287,17 @@
    {
     "typ": "text",
     "titel": "Die Spannweite",
-    "text": "**Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**\n\n[[Klick]]\n\n| | kleinster Wert | größter Wert | Spannweite |\n| Max | 17 min | 23 min | 6 min |\n| Sara | 8 min | 32 min | 24 min |\n\n> **Spannweite**\n> ~ Spannweite = größter Wert − kleinster Wert\n\nBei Leas 20 Anfahrtszeiten ist die Spannweite 55 − 5 = 50 min.\n\nDie Spannweite ist schnell berechnet, hängt aber nur von zwei Werten ab. Mit Leas Tippfehler 155 statt 55 aus dem [[Lernpfad: Mittelwert, Median und Modus]] wäre sie 150 min, obwohl sich sonst nichts geändert hat."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, Sara mit dem Auto 32, 8, 24, 16 und 20 min. **Wie weit liegen die schnellste und die langsamste Fahrt auseinander?**\n\n[[Klick]]\n\n| | kleinster Wert | größter Wert | Spannweite |\n| Max | 17 min | 23 min | 6 min |\n| Sara | 8 min | 32 min | 24 min |\n\n> **Spannweite**\n> ~ Spannweite = größter Wert − kleinster Wert\n\nBei Leas 20 Anfahrtszeiten ist die Spannweite 55 − 5 = 50 min.\n\nDie Spannweite ist schnell berechnet, hängt aber nur von zwei Werten ab. Mit Leas Tippfehler 155 statt 55 aus dem [[Lernpfad: Mittelwert, Median und Modus]] wäre sie 150 min, obwohl sich sonst nichts geändert hat."
    },
    {
     "typ": "text",
     "titel": "Die Quartile",
-    "text": "**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**\n\n[[Klick]]\n\n[[Bild quartile]]\n\nDer Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:\n\n| Kennzahl | Berechnung | bei Lea |\n| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |\n| Median | Mitte der ganzen Liste | 24,5 min |\n| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |\n\nMindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule. Zwischen q₁ und q₃ liegt die mittlere Hälfte der Werte. Dieser Bereich heißt **Quartilsabstand**, bei Lea ist er\n\n~ 31 − 15 = 16 min\n\nBei einer ungeraden Anzahl gehört der Median zu keiner Hälfte. Beispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11.\n\n> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.\n> ~ Quartilsabstand = q₃ − q₁\n> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte."
+    "text": "Leas 20 Anfahrtszeiten, geordnet, in Minuten: 5, 8, 12, 14, 15, 15, 18, 20, 22, 24, 25, 25, 27, 28, 30, 32, 35, 42, 48, 55.\n\n**Bis zu welcher Zeit ist das schnellste Viertel von Leas 20 Befragten in der Schule?**\n\n[[Klick]]\n\n[[Bild quartile]]\n\nDer Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:\n\n| Kennzahl | Berechnung | bei Lea |\n| unteres Quartil q₁ | Median der unteren Hälfte | 15 min |\n| Median | Mitte der ganzen Liste | 24,5 min |\n| oberes Quartil q₃ | Median der oberen Hälfte | 31 min |\n\nMindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule. Zwischen q₁ und q₃ liegt die mittlere Hälfte der Werte. Dieser Bereich heißt **Quartilsabstand**, bei Lea ist er\n\n~ 31 − 15 = 16 min\n\nBei einer ungeraden Anzahl gehört der Median zu keiner Hälfte. Beispiel mit 7 Werten: 3, 5, 6, **8**, 10, 11, 15. Der Median ist 8. Die untere Hälfte 3, 5, 6 hat den Median q₁ = 5, die obere Hälfte 10, 11, 15 den Median q₃ = 11.\n\n> **Quartile:** q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte der geordneten Liste. Bei ungerader Anzahl gehört der Median zu keiner Hälfte.\n> ~ Quartilsabstand = q₃ − q₁\n> Im Bereich von q₁ bis q₃ liegt die mittlere Hälfte der Werte."
    },
    {
     "typ": "text",
     "titel": "Der Boxplot",
-    "text": "**Wie kann Lea ihre 20 Anfahrtszeiten mit nur fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
+    "text": "Leas 20 Anfahrtszeiten: kleinster Wert 5 min, q₁ = 15 min, Median 24,5 min, q₃ = 31 min, größter Wert 55 min. **Wie kann Lea ihre 20 Anfahrtszeiten mit nur diesen fünf Zahlen zeichnen?**\n\n[[Klick]]\n\nSie nimmt den kleinsten Wert, q₁, den Median, q₃ und den größten Wert. Über einer Zahlengeraden zeichnet sie eine **Box** von q₁ bis q₃ mit einem Strich beim Median. Zwei **Antennen** (auch Whisker) führen zum kleinsten und zum größten Wert. Das ist ein **Boxplot**, auf Deutsch Kastenschaubild.\n\n[[Animation boxplot]]\n\n> **Boxplot lesen**\n> | Teil | Bedeutung |\n> | Box | mittlere Hälfte der Werte |\n> | Strich in der Box | Median |\n> | Länge der Box | Quartilsabstand |\n> | ganze Länge | Spannweite |\n> | jeder der vier Teile | etwa ein Viertel der Werte |"
    },
    {
     "typ": "aufgaben",
@@ -1315,12 +1316,12 @@
    {
     "typ": "text",
     "titel": "Varianz und Standardabweichung",
-    "text": "**Wie weit liegen Max' Zeiten im Mittel von seinen 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | Abweichung xᵢ − x̄ | Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und Standardabweichung** von n Werten mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + (x₂ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\n**Technologie:** Rechner zeigen oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx) und eine mit n − 1 (sx). In diesem Lernpfad ist immer die mit n gemeint."
+    "text": "Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, im Mittel 20 min. **Wie weit liegen seine Zeiten im Mittel von den 20 Minuten entfernt?**\n\n[[Klick]]\n\n| Zeit xᵢ | Abweichung xᵢ − x̄ | Quadrat (xᵢ − x̄)² |\n| 23 | 3 | 9 |\n| 17 | −3 | 9 |\n| 21 | 1 | 1 |\n| 19 | −1 | 1 |\n| 20 | 0 | 0 |\n| Summe | 0 | 20 |\n\nDie Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:\n\n~ s² = 20 : 5 = 4\n\nDurch das Quadrieren hat s² die Einheit min². Die Wurzel daraus ist die **empirische Standardabweichung** s = √4 = 2 min, wieder in Minuten. Bei Sara ist s² = 320 : 5 = 64 und s = 8 min, viermal so viel wie bei Max.\n\n> **Empirische Varianz und empirische Standardabweichung** von n Werten x₁, …, xₙ mit dem Mittel x̄\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> ~ s = √s²\n\nSo heißen sie auch in der Formelsammlung. Dort steht die Summe kurz mit dem Summenzeichen Σ: s² = [[1 | n]] · Σ (xᵢ − x̄)², summiert über i = 1 bis n.\n\n**Stichprobe:** Will man aus einer Stichprobe auf eine größere Grundgesamtheit schließen, dividiert man durch n − 1 statt durch n. Die Formelsammlung schreibt dafür s²ₙ₋₁ und sₙ₋₁. Bei Max wäre s²ₙ₋₁ = 20 : 4 = 5.\n\n**Technologie:** Rechner zeigen darum oft zwei Standardabweichungen: eine mit Division durch n (am TI-Nspire σx, in GeoGebra Standardabweichung) und eine mit n − 1 (am TI-Nspire sx, in GeoGebra Stichproben­standard­abweichung). In diesem Lernpfad ist immer die mit n gemeint."
    },
    {
     "typ": "text",
     "titel": "Werte verschieben und strecken",
-    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
+    "text": "Max' Bus fährt eine Umleitung. Jede Fahrt dauert genau 5 min länger: 28, 22, 26, 24, 25. **Was passiert mit dem Mittel und mit der Standardabweichung?**\n\n[[Klick]]\n\nDas Mittel steigt um 5 auf 25 min. Die Abweichungen vom Mittel bleiben 3, −3, 1, −1 und 0, also bleibt s = 2 min. Alle Werte rücken gemeinsam, die Streuung ändert sich nicht.\n\nBei Glatteis braucht Sara für jede Fahrt doppelt so lang: 64, 16, 48, 32, 40. Jetzt verdoppeln sich das Mittel (40 min) und alle Abweichungen, also auch s = 16 min. Die Varianz wird viermal so groß: 256 = 4 · 64.\n\n[[Bild verschieben]]\n\n> **Alle Werte verändern** (k > 0)\n> | Änderung | x̄ | s | s² |\n> | alle Werte + c | + c | gleich | gleich |\n> | alle Werte · k | · k | · k | · k² |"
    },
    {
     "typ": "aufgaben",
@@ -1334,7 +1335,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| Varianz s² | Mittel der quadrierten Abweichungen vom Mittel |\n| Standardabweichung s | √s², in der Einheit der Daten |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Spannweite | größter − kleinster Wert, z. B. 55 − 5 = 50 |\n| Quartile q₁, q₃ | Mediane der unteren und oberen Hälfte, z. B. 15 und 31 |\n| Quartilsabstand | q₃ − q₁, Breite der mittleren Hälfte, z. B. 16 |\n| Boxplot | Box von q₁ bis q₃, Strich beim Median, Antennen bis zum kleinsten und größten Wert |\n| empirische Varianz s² | Mittel der quadrierten Abweichungen, z. B. Max: 20 : 5 = 4 |\n| empirische Standard­abweichung s | √s², in der Einheit der Daten, z. B. Max: 2 min |\n| Stichprobe | s²ₙ₋₁ und sₙ₋₁: durch n − 1 statt n dividieren |\n| alle Werte + c | s bleibt gleich |\n| alle Werte · k | s wird k-mal so groß |\n\nDie Formeln aus der Formelsammlung:\n\n~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n~ s = √s²\n\n**Typische Fehler:** Quartile aus der ungeordneten Liste bestimmen; bei ungerader Anzahl den Median in die Hälften nehmen; aus einer langen Antenne auf viele Werte schließen; die Abweichungen nicht quadrieren; bei der Standardabweichung die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
@@ -1442,7 +1443,7 @@
    {
     "typ": "text",
     "titel": "Die Parameterdarstellung im Raum",
-    "text": "Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\n| t in s | Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\nFür jedes t gilt:\n\n~ g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> ~ g: X = P + t · [[→r]]\n> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden."
+    "text": "Wie in der Ebene (Lernpfad **Geraden in Parameterform** in M4) beschreibt man die Bahn mit einem Startpunkt und einem Richtungsvektor. Die Drohne A startet in (10 | 0 | 0) und kommt jede Sekunde um [[vek 2; 6; 3]] weiter (in m). **Wo ist die Drohne nach t Sekunden?**\n\n[[Klick]]\n\n[[Animation drohne3d]]\n\n| t in s | Ort X der Drohne |\n| 0 | (10 | 0 | 0) |\n| 1 | (12 | 6 | 3) |\n| 5 | (20 | 30 | 15) |\n| 10 | (30 | 60 | 30) |\n\nFür jedes t gilt:\n\n~ g: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]\n\nSetzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.\n\n> **Parameterdarstellung einer Geraden im Raum**\n> ~ g: X = P + t · [[→r]]\n> P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden."
    },
    {
     "typ": "text",
@@ -1452,7 +1453,7 @@
    {
     "typ": "text",
     "titel": "Bewegungen im Raum",
-    "text": "**Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = (10 | 0 | 0) + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> t ist die Zeit, P der Ort zur Zeit t = 0 und [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+    "text": "Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = (10 | 0 | 0) + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> t ist die Zeit, P der Ort zur Zeit t = 0 und [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
    },
    {
     "typ": "aufgaben",
@@ -1466,7 +1467,7 @@
    {
     "typ": "text",
     "titel": "Liegt der Punkt auf der Geraden?",
-    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). **Fliegt die Drohne A in den Kran oder ins Nest?**\n\n[[Bild drohnekran]]\n\n[[Klick]]\n\nMan setzt den Punkt für X ein. Die Vektorgleichung (28 | 54 | 27) = (10 | 0 | 0) + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:\n\n| | Kran K | t |\n| I | 28 = 10 + 2t | 9 |\n| II | 54 = 6t | 9 |\n| III | 27 = 3t | 9 |\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!\n\n| | Nest N | t |\n| I | 20 = 10 + 2t | 5 |\n| II | 30 = 6t | 5 |\n| III | 18 = 3t | 6 |\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
+    "text": "Auf einer Baustelle steht ein Kran, seine Spitze ist in K = (28 | 54 | 27). Auf dem Kirchturm ist ein Storchennest in N = (20 | 30 | 18). Die Drohne fliegt auf A: X = (10 | 0 | 0) + t · [[vek 2; 6; 3]]. **Fliegt die Drohne A in den Kran oder ins Nest?**\n\n[[Bild drohnekran]]\n\n[[Klick]]\n\nMan setzt den Punkt für X ein. Die Vektorgleichung (28 | 54 | 27) = (10 | 0 | 0) + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:\n\n| | Kran K | t |\n| I | 28 = 10 + 2t | 9 |\n| II | 54 = 6t | 9 |\n| III | 27 = 3t | 9 |\n\nDreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!\n\n| | Nest N | t |\n| I | 20 = 10 + 2t | 5 |\n| II | 30 = 6t | 5 |\n| III | 18 = 3t | 6 |\n\nVerschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.\n\n> **Liegt ein Punkt auf einer Geraden?**\n> Den Punkt für X einsetzen und jede der drei Gleichungen I, II, III nach t lösen. Ergibt sich dreimal dasselbe t, liegt der Punkt auf der Geraden, sonst nicht."
    },
    {
     "typ": "text",

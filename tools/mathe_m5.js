@@ -312,7 +312,7 @@
  hint:'Jeder Wert zählt so oft, wie er vorkommt: Summe der Personen durch Anzahl der Autos.',
  lsg:'Personen: 1 · 12 + 2 · 5 + 3 · 2 + 4 · 1 = 32\nAutos: 12 + 5 + 2 + 1 = 20\nx̄ = 32 : 20 = 1,6',
  err:[['2.5','(1 + 2 + 3 + 4) : 4 zählt jeden Wert nur einmal. Richtig: 32 Personen : 20 Autos = 1,6.'],['8','Durch die Anzahl der Autos dividieren, also durch 20: 32 : 20 = 1,6.']]},
-{id:'m5-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittel aus Teilmitteln',text:'In Kurs A mit 10 Studierenden beträgt das mittlere Alter 24 Jahre, in Kurs B mit 15 Studierenden 34 Jahre. Berechne das mittlere Alter aller 25 Studierenden.',
+{id:'m5-zm-teil',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.4',ti:'Mittleres Alter zweier Kurse',text:'In Kurs A mit 10 Studierenden beträgt das mittlere Alter 24 Jahre, in Kurs B mit 15 Studierenden 34 Jahre. Berechne das mittlere Alter aller 25 Studierenden.',
  f:'30',u:'',tol:0.002,
  hint:'Rechne über die Summen: n · x̄ für jeden Kurs.',
  lsg:'(10 · 24 + 15 · 34) : 25 = (240 + 510) : 25 = 750 : 25 = 30 Jahre',
@@ -325,6 +325,12 @@
 {id:'m5-zm-st-luecke',typ:'luecke',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Median und Mittel',text:'Die Werte 2, 3, 3, 4, 8 haben den Median {{3|4|8}} und das arithmetische Mittel {{4|3|5}}.',
  fb:['Die Liste ist geordnet, der 3. von 5 Werten ist 3.','Summe 20, also 20 : 5 = 4.'],
  lsg:'Median: der 3. Wert, also 3\nMittel: (2 + 3 + 3 + 4 + 8) : 5 = 20 : 5 = 4'},
+{id:'m5-zm-st-gewichtet',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Notenschnitt zweier Kurse (Typ 2)',
+ text:'Zwei Kurse schreiben dieselbe Schularbeit. Kurs A hat 24 Studierende und den Notenschnitt 2,5. Kurs B hat 16 Studierende und den Notenschnitt 3,0.',teile:[
+ {text:'Berechne den Notenschnitt aller 40 Studierenden.',f:'2.7',u:'',tol:0.002,pkt:1,lsg:'Summe aller Noten: 24 · 2,5 + 16 · 3,0 = 60 + 48 = 108\nx̄ = 108 : 40 = 2,7',err:[['2.75','2,75 ist das Mittel der beiden Notenschnitte. Kurs A ist größer und zählt mehr: (24 · 2,5 + 16 · 3,0) : 40 = 2,7.']]},
+ {typ:'mc',text:'Jemand behauptet: „Der Gesamtschnitt ist (2,5 + 3,0) : 2 = 2,75.“ Welche Aussage dazu ist richtig?',opts:['Das stimmt nicht, weil Kurs A mehr Studierende hat und darum stärker ins Gewicht fällt.','Das stimmt, weil beide Kurse dieselbe Schularbeit geschrieben haben.','Das stimmt nicht, weil der Gesamtschnitt immer kleiner als beide Kursschnitte ist.','Das stimmt, weil man Mittelwerte von Gruppen immer einfach mitteln darf.'],fb:['','Dieselbe Schularbeit ändert nichts daran, dass Kurs A mehr Noten beiträgt.','Der Gesamtschnitt liegt immer zwischen den beiden Kursschnitten.','Nur bei gleich großen Gruppen darf man die Gruppenmittel einfach mitteln.'],pkt:1,lsg:'Kurs A hat 24, Kurs B nur 16 Studierende. Darum zählt der Schnitt von Kurs A mehr, das gewichtete Mittel ist 2,7.'},
+ {text:'Ein dritter Kurs C mit 10 Studierenden schreibt dieselbe Schularbeit. Der Notenschnitt aller 50 Studierenden beträgt dann 2,8. Berechne den Notenschnitt von Kurs C.',f:'3.2',u:'',tol:0.002,pkt:1,lsg:'Summe aller 50 Noten: 50 · 2,8 = 140\nSumme von Kurs C: 140 − 108 = 32\nNotenschnitt von Kurs C: 32 : 10 = 3,2',err:[['2.9','So wären alle drei Kurse gleich groß. Rechne mit den Summen: 50 · 2,8 − 108 = 32, also 32 : 10 = 3,2.'],['32','32 ist die Summe der Noten von Kurs C. Der Notenschnitt ist 32 : 10 = 3,2.']]}],
+ hint:'Gewichtetes Mittel: Summe = Anzahl · Mittel für jede Gruppe, dann alle Summen addieren und durch die Gesamtanzahl dividieren.'},
 {id:'m5-zm-st-pizza',typ:'teile',m:5,th:'Beschreibende Statistik',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Lieferzeiten (Typ 2)',
  text:'Ein Pizzaservice hat an 9 Abenden die Lieferzeit einer Bestellung notiert, geordnet in Minuten: 22, 25, 25, 28, 30, 31, 33, 35, 68.',teile:[
  {text:'Berechne das arithmetische Mittel der Lieferzeiten.',f:'33',u:'',tol:0.002,pkt:1,lsg:'Summe: 297\nx̄ = 297 : 9 = 33 Minuten',err:[['30','30 ist der Median. Das Mittel ist 297 : 9 = 33.']]},

@@ -232,7 +232,7 @@ In die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]
 
 A('Übung 1: Vektoren ablesen und berechnen', ['m4-pp-ablesen', 'm4-pp-spitze', 'm4-pp-gegen'])
 
-T('Punkt plus Vektor', """Beim Posten C steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**
+T('Punkt plus Vektor', """Beim Posten C = (4 | 7) steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**
 
 [[Klick]]
 
@@ -244,7 +244,7 @@ Man hängt den Vektor an den Punkt C an und addiert die Koordinaten:
 > ~ B = A + [[→AB]]
 > Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor.""")
 
-T('Pfeile aneinanderhängen', """Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**
+T('Pfeile aneinanderhängen', """Die Posten sind A = (1 | 2), B = (5 | 4) und C = (4 | 7). Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**
 
 [[Klick]]
 
@@ -261,7 +261,7 @@ Beide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von 
 
 Wer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**.""")
 
-T('Parallelogramm ergänzen', """Die Posten A, B und C sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**
+T('Parallelogramm ergänzen', """Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**
 
 [[Klick]]
 
@@ -294,7 +294,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m4-pp-st-zuord', 'm4-pp-st-luecke', 'm4-pp-st-olauf'])
 
-PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
+PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
               'titel': 'Punkte und Pfeile',
               'beschr': 'Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, '
                         'Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.',
@@ -396,7 +396,7 @@ Kürzer geht es wie beim Mittelwert: (20 + 100) : 2 = 60 und (0 + 120) : 2 = 60.
 > ~ M = A + 0,5 · [[→AB]] = (A + B) : 2
 > Man nimmt von jeder Koordinate den Mittelwert.""")
 
-T('Teilungspunkte', """**Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**
+T('Teilungspunkte', """Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**
 
 [[Klick]]
 
@@ -453,7 +453,7 @@ Der Pfeil von A nach B ist
 
 Alle drei Fragen lassen sich mit Vektoren beantworten. In diesem Lernpfad berechnest du die Länge eines Vektors und prüfst, ob zwei Pfeile parallel sind oder einen rechten Winkel bilden.""")
 
-T('Die Länge eines Vektors', """**Wie lang ist die Strecke von A nach B?**
+T('Die Länge eines Vektors', """Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11), Angaben in m. **Wie lang ist die Strecke von A nach B?**
 
 [[Klick]]
 
@@ -470,7 +470,7 @@ Die Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Läng
 > ~ |[[→a]]| = √(a₁² + a₂²)
 > a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B.""")
 
-T('Parallele Vektoren', """Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. **Ist die Seite AB parallel zum Weg?**
+T('Parallele Vektoren', """Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**
 
 [[Klick]]
 
@@ -491,7 +491,7 @@ Beide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die S
 
 A('Übung 1: Länge und Parallelität', ['m4-ln-laenge', 'm4-ln-abstand', 'm4-ln-parallel'])
 
-T('Der rechte Winkel', """Für die kurze Seite des Spielfelds schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**
+T('Der rechte Winkel', """Die lange Seite des Spielfelds ist [[→AB]] = [[vek 12; 9]] mit A = (8 | 2). Für die kurze Seite schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**
 
 [[Klick]]
 
@@ -546,7 +546,7 @@ Der Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; �
 > ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)
 > Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor.""")
 
-T('Das Spielfeld abstecken', """Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**
+T('Das Spielfeld abstecken', """Die Pflöcke A = (8 | 2) und B = (20 | 11) stehen, [[→AB]] = [[vek 12; 9]] ist 15 m lang. Die kurze Seite soll 10 m lang sein und von A aus nach links zeigen, also vom Weg weg. **Wo kommen die Pflöcke D und C hin?**
 
 [[Klick]]
 
@@ -575,7 +575,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m4-ln-st-zuord', 'm4-ln-st-luecke', 'm4-ln-st-robot'])
 
-PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
+PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
               'titel': 'Länge, Parallelität und Orthogonalität',
               'beschr': 'Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 '
                         'mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.',
@@ -622,7 +622,7 @@ Zu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch ne
 
 [[Animation gerade]]""")
 
-T('Viele Darstellungen derselben Geraden', """**Kann man den Kurs des Bootes auch anders beschreiben?**
+T('Viele Darstellungen derselben Geraden', """Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**
 
 [[Klick]]
 
@@ -641,7 +641,7 @@ Alle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere W
 
 A('Übung 1: Parameterdarstellung', ['m4-gp-punkte', 'm4-gp-zwei', 'm4-gp-gleich'])
 
-T('Liegt ein Punkt auf der Geraden?', """**Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**
+T('Liegt ein Punkt auf der Geraden?', """Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**
 
 [[Klick]]
 
@@ -659,7 +659,7 @@ Man setzt den Punkt für X ein und berechnet t aus jeder Koordinate:
 
 Mit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5.""")
 
-T('Bewegungsaufgaben', """**Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**
+T('Bewegungsaufgaben', """Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**
 
 [[Klick]]
 
@@ -690,7 +690,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m4-gp-st-2aus5', 'm4-gp-st-luecke', 'm4-gp-st-drohne'])
 
-PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
+PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
               'titel': 'Geraden in Parameterform',
               'beschr': 'Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, '
                         'liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.',
@@ -730,7 +730,7 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 
 Beim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander.""")
 
-T('Parallel oder ident?', """Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs g des Segelboots?**
+T('Parallel oder ident?', """Ein Kajak fährt auf k: X = (2 | 5) + u · [[vek 6; 8]], ein Ruderboot auf m: X = (5 | 5) + u · [[vek −3; −4]]. **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = (2 | 1) + t · [[vek 3; 4]]?**
 
 [[Klick]]
 
@@ -744,7 +744,7 @@ Das Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboo
 
 A('Übung 1: Lage erkennen', ['m4-lg-pruef', 'm4-lg-parallel', 'm4-lg-2aus5'])
 
-T('Den Schnittpunkt berechnen', """**Wo kreuzen sich die Kurse von Segelboot und Motorboot?**
+T('Den Schnittpunkt berechnen', """Das Segelboot fährt auf g: X = (2 | 1) + t · [[vek 3; 4]], das Motorboot auf h: X = (6 | 13) + s · [[vek 2; −4]]. **Wo kreuzen sich die Kurse von Segelboot und Motorboot?**
 
 [[Klick]]
 
@@ -783,7 +783,7 @@ t und s geben hier beide die Zeit nach 10 Uhr an. Das Segelboot ist für t = 2 i
 
 [[Animation zweiboote]]""")
 
-T('Schneiden im rechten Winkel', """Ein Rettungsboot fährt von S aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots im rechten Winkel?**
+T('Schneiden im rechten Winkel', """Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = (8 | 9) + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = (2 | 1) + t · [[vek 3; 4]], im rechten Winkel?**
 
 [[Klick]]
 
@@ -808,7 +808,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lg-st-zuord', 'm4-lg-st-luecke', 'm4-lg-st-schiffe'])
 
-PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.',
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.',
               'titel': 'Lage zweier Geraden',
               'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
@@ -831,7 +831,7 @@ Ein Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Gerade
 
 Im [[Lernpfad: Geraden in Parameterform]] hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, prüfst Punkte, zeichnest Geraden und vergleichst zwei Geraden.""")
 
-T('Die Normalvektorform', """X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**
+T('Die Normalvektorform', """Das Ufer g geht durch den Kiosk P = (4 | 3), die Badestege zeigen in Richtung [[→n]] = [[vek 1; 2]], normal zum Ufer. X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**
 
 [[Klick]]
 
@@ -852,7 +852,7 @@ Wegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren u
 
 [[Animation nvform]]""")
 
-T('Die Geradengleichung', """**Was erhält man, wenn man die Normalvektorform des Ufers mit X = (x | y) ausrechnet?**
+T('Die Geradengleichung', """Das Ufer hat die Normalvektorform [[→n]] · X = [[→n]] · P mit [[→n]] = [[vek 1; 2]] und P = (4 | 3). **Was erhält man, wenn man sie mit X = (x | y) ausrechnet?**
 
 [[Klick]]
 
@@ -923,7 +923,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-nv-st-zuord', 'm4-nv-st-luecke', 'm4-nv-st-strasse'])
 
-PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.',
+PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.',
               'titel': 'Normalvektorform und Geradengleichung',
               'beschr': 'Badesee mit geradem Ufer: Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, '
                         'Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.',
@@ -1089,7 +1089,7 @@ Aus dem Plan liest man S = (4 | 3) ab. Probe: 4 − 3 = 1 und 2 · 4 + 3 = 11.
 
 In diesem Lernpfad berechnest du Schnittpunkte mit Gleichungssystemen, erkennst die drei Lösungsfälle und deutest sie geometrisch.""")
 
-T('Das Gleichungssystem lösen', """Ablesen ist oft ungenau. **Wie berechnet man S?**
+T('Das Gleichungssystem lösen', """Die Bahnlinie b: x − y = 1 und der Radweg r: 2x + y = 11 kreuzen sich im Punkt S. Ablesen ist oft ungenau. **Wie berechnet man S?**
 
 [[Klick]]
 
@@ -1112,7 +1112,7 @@ Man kann auch einsetzen: Aus I folgt y = x − 1. In II eingesetzt ergibt das 2x
 
 A('Übung 1: Schnittpunkte berechnen', ['m4-lb-schnitt', 'm4-lb-pruef', 'm4-lb-einsetzen'])
 
-T('Keine oder unendlich viele Lösungen', """Neben r verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**
+T('Keine oder unendlich viele Lösungen', """Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**
 
 [[Klick]]
 
@@ -1134,7 +1134,7 @@ In einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimm
 > | parallel | keine | falsche Aussage wie 0 = 6 |
 > | ident | unendlich viele | wahre Aussage 0 = 0 |""")
 
-T('Lösungsfälle mit Parameter', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zu r oder sogar ident mit r?**
+T('Lösungsfälle mit Parameter', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**
 
 [[Klick]]
 
@@ -1179,7 +1179,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lb-st-2aus5', 'm4-lb-st-luecke', 'm4-lb-st-laser'])
 
-PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.',
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
                         'Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.',

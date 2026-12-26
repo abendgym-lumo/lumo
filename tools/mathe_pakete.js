@@ -558,7 +558,7 @@
   "v": 2,
   "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Mittelwert, Median und Modus",
-  "beschr": "Passt zum Lernpfad „Mittelwert, Median und Modus“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians, gewogenem Mittel und Teilmitteln und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "beschr": "Passt zum Lernpfad „Mittelwert, Median und Modus“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Eigenschaften des Medians und zum gewichteten Mittel und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
    "m5-pk-zm-mittel",
    "m5-pk-zm-median",

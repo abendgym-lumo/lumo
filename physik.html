@@ -7587,6 +7587,23 @@ const BILDER={
    +glRad(280,86,64,glAcht(),{fs:15})+svgT(280,212,'Glücksrad',{s:15,a:'middle',b:1})
    +glSack(462,76)+svgT(462,212,'Säckchen mit Spielsteinen',{s:15,a:'middle',b:1})},
  /* M5 Streuung und Boxplot (patch133) */
+ /* M5 Streuung (patch142, Wunsch Johannes 26.12.): Werte verschieben (+5) und strecken (· 2) als Punktdiagramme mit x̄ und Bereich x̄ ± s */
+ verschieben:{w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
+  svg:()=>{let s='';const cb='#1f4e9e',co='#d35400',L=88,Rr=416;
+   const achse=(a,b,st,y)=>{const X=v=>L+(v-a)/(b-a)*(Rr-L);let o=svgL(L,y,Rr,y,'#222',1.3);for(let v=a;v<=b;v+=st)o+=svgL(X(v),y-4,X(v),y+4,'#222',1.2)+svgT(X(v),y+17,String(v),{s:11,a:'middle',c:'#444'});return [X,o]};
+   const reihe=(X,y,werte,m,sd,c,txt)=>{let o=svgT(14,y+5,txt,{s:13,c:'#333',b:1});
+     o+=`<rect x="${f1(X(m-sd))}" y="${f1(y-8)}" width="${f1(X(m+sd)-X(m-sd))}" height="16" fill="${c}" opacity=".14" rx="3"/>`;
+     o+=svgL(L,y,Rr,y,'#ddd',1);werte.forEach(v=>o+=`<circle cx="${f1(X(v))}" cy="${y}" r="4.6" fill="${c}"/>`);
+     o+=svgL(X(m),y-12,X(m),y+12,'#c0392b',2.2)+svgT(Math.max(X(Math.max(...werte)),X(m+sd))+10,y+4,'s = '+sd,{s:12,c,a:'start',b:1});return o};
+   const pf=(x1,y1,x2,y2)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="#888" stroke-width="1.3" marker-end="url(#vsPf)"/>`;
+   s+=`<defs><marker id="vsPf" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#888"/></marker></defs>`;
+   let [X,o]=achse(10,35,5,104);s+=o;
+   s+=reihe(X,28,[17,19,20,21,23],20,2,cb,'Max')+reihe(X,70,[22,24,25,26,28],25,2,cb,'Max + 5')+pf(X(20),42,X(25)-2,56);
+   [X,o]=achse(0,70,10,236);s+=o;
+   s+=reihe(X,160,[8,16,20,24,32],20,8,co,'Sara')+reihe(X,202,[16,32,40,48,64],40,16,co,'Sara · 2')+pf(X(20),174,X(40)-2,188);
+   s+=svgT(Rr,137,'Zeit in min',{s:11,a:'end',c:'#444'})+svgT(Rr,269,'Zeit in min',{s:11,a:'end',c:'#444'});
+   s+=svgL(14,280,28,280,'#c0392b',2.2)+svgT(32,284,'Mittel x̄',{s:11,a:'start',c:'#444'})+`<rect x="104" y="275" width="22" height="10" fill="#999" opacity=".3" rx="2"/>`+svgT(130,284,'Bereich von x̄ − s bis x̄ + s',{s:11,a:'start',c:'#444'});
+   return s}},
  'zweistreuung':{h:205,alt:'Zwei Punktreihen über einer Zahlengeraden von 0 bis 40 Minuten. Max mit dem Bus: 17, 19, 20, 21 und 23 Minuten, dicht beisammen. Sara mit dem Auto: 8, 16, 20, 24 und 32 Minuten, weit gestreut. Eine rote gestrichelte Linie bei 20 Minuten zeigt das gemeinsame Mittel.',svg:()=>stZweiStreuung()},
  'quartile':{h:130,alt:'Die 20 Anfahrtszeiten geordnet in einer Reihe, in vier Farben zu je 5 Werten: 5, 8, 12, 14, 15 | 15, 18, 20, 22, 24 | 25, 25, 27, 28, 30 | 32, 35, 42, 48, 55. An den Grenzen stehen q₁ = (15 + 15) : 2 = 15, Median = (24 + 25) : 2 = 24,5 und q₃ = (30 + 32) : 2 = 31.',svg:()=>stQuartilListe()},
  'boxvergleich':{h:205,alt:'Zwei Boxplots der Anfahrtszeiten über einer Achse von 0 bis 70 Minuten. Herbst: kleinster Wert 5, unteres Quartil 15, Median 24,5, oberes Quartil 31, größter Wert 55. Winter: kleinster Wert 10, unteres Quartil 20, Median 30, oberes Quartil 40, größter Wert 70.',svg:()=>stBoxVergleich()},
