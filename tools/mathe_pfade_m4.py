@@ -1174,35 +1174,35 @@ PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Stadtplan mit
 
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
-PKV_M4 = 1
-PKNEU_M4 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
+PKV_M4 = 2
+PKNEU_M4 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 for _kurz, _titel, _zus, _ids in [
   ('tupel', 'Vektoren als Zahlentupel',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zum Deuten im Kontext, zu Rechenregeln und mit Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-vt-rechnen', 'm4-pk-vt-skalar', 'm4-pk-vt-deuten', 'm4-pk-vt-2aus5', 'm4-pk-vt-luecke', 'm4-pk-vt-mischung', 'm4-pk-vt-param', 'm4-pk-vt-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zum Deuten im Kontext, zu Rechenregeln und mit Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-vt-rechnen', 'm4-pk-vt-skalar', 'm4-pk-vt-k1', 'm4-pk-vt-k2', 'm4-pk-vt-k3', 'm4-pk-vt-deuten', 'm4-pk-vt-2aus5', 'm4-pk-vt-luecke', 'm4-pk-vt-mischung', 'm4-pk-vt-param', 'm4-pk-vt-t2']),
   ('pfeile', 'Punkte und Pfeile',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 mit Pfeilen im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-pp-vektor', 'm4-pk-pp-schaft', 'm4-pk-pp-ablesen', 'm4-pk-pp-2aus5', 'm4-pk-pp-luecke', 'm4-pk-pp-zuord', 'm4-pk-pp-param', 'm4-pk-pp-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Pfeilen im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-pp-vektor', 'm4-pk-pp-schaft', 'm4-pk-pp-k1', 'm4-pk-pp-k2', 'm4-pk-pp-k3', 'm4-pk-pp-ablesen', 'm4-pk-pp-2aus5', 'm4-pk-pp-luecke', 'm4-pk-pp-zuord', 'm4-pk-pp-param', 'm4-pk-pp-t2']),
   ('rechnen', 'Rechnen mit Pfeilen',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 mit Pfeilen im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-rp-linear', 'm4-pk-rp-mitte', 'm4-pk-rp-gitter', 'm4-pk-rp-2aus5', 'm4-pk-rp-luecke', 'm4-pk-rp-teilung', 'm4-pk-rp-param', 'm4-pk-rp-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Pfeilen im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-rp-linear', 'm4-pk-rp-mitte', 'm4-pk-rp-k1', 'm4-pk-rp-k2', 'm4-pk-rp-k3', 'm4-pk-rp-gitter', 'm4-pk-rp-2aus5', 'm4-pk-rp-luecke', 'm4-pk-rp-teilung', 'm4-pk-rp-param', 'm4-pk-rp-t2']),
   ('normal', 'Länge, Parallelität und Orthogonalität',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-k1', 'm4-pk-ln-k2', 'm4-pk-ln-k3', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2']),
   ('param', 'Geraden in Parameterform',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-gp-punkte', 'm4-pk-gp-zwei', 'm4-pk-gp-2aus5', 'm4-pk-gp-luecke', 'm4-pk-gp-fehlt', 'm4-pk-gp-zuord', 'm4-pk-gp-strecke', 'm4-pk-gp-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-gp-punkte', 'm4-pk-gp-zwei', 'm4-pk-gp-k1', 'm4-pk-gp-k2', 'm4-pk-gp-k3', 'm4-pk-gp-2aus5', 'm4-pk-gp-luecke', 'm4-pk-gp-fehlt', 'm4-pk-gp-zuord', 'm4-pk-gp-strecke', 'm4-pk-gp-t2']),
   ('lage', 'Lage zweier Geraden',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-lg-pruef', 'm4-pk-lg-schnitt', 'm4-pk-lg-2aus5', 'm4-pk-lg-luecke', 'm4-pk-lg-param', 'm4-pk-lg-zuord', 'm4-pk-lg-treffen', 'm4-pk-lg-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-lg-pruef', 'm4-pk-lg-schnitt', 'm4-pk-lg-k1', 'm4-pk-lg-k2', 'm4-pk-lg-k3', 'm4-pk-lg-2aus5', 'm4-pk-lg-luecke', 'm4-pk-lg-param', 'm4-pk-lg-zuord', 'm4-pk-lg-treffen', 'm4-pk-lg-t2']),
   ('nvform', 'Normalvektorform und Geradengleichung',
-   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Normalvektoren, Parallelität und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-nv-aufstellen', 'm4-pk-nv-achsen', 'm4-pk-nv-2aus5', 'm4-pk-nv-luecke', 'm4-pk-nv-param', 'm4-pk-nv-zuord', 'm4-pk-nv-fehlt', 'm4-pk-nv-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Punkten auf Geraden, Normalvektoren, Parallelität und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-nv-aufstellen', 'm4-pk-nv-achsen', 'm4-pk-nv-k1', 'm4-pk-nv-k2', 'm4-pk-nv-k3', 'm4-pk-nv-2aus5', 'm4-pk-nv-luecke', 'm4-pk-nv-param', 'm4-pk-nv-zuord', 'm4-pk-nv-fehlt', 'm4-pk-nv-t2']),
   ('formen', 'Darstellungsformen von Geraden',
-   'Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-df-pgl', 'm4-pk-df-kd', 'm4-pk-df-2aus5', 'm4-pk-df-luecke', 'm4-pk-df-param', 'm4-pk-df-zuord', 'm4-pk-df-normale', 'm4-pk-df-t2']),
+   'Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-df-pgl', 'm4-pk-df-kd', 'm4-pk-df-k1', 'm4-pk-df-k2', 'm4-pk-df-k3', 'm4-pk-df-2aus5', 'm4-pk-df-luecke', 'm4-pk-df-param', 'm4-pk-df-zuord', 'm4-pk-df-normale', 'm4-pk-df-t2']),
   ('lgs', 'Lagebeziehungen und Gleichungssysteme',
-   'Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-zuord', 'm4-pk-lb-paramgl', 'm4-pk-lb-t2'])]:
+   'Hausübung für etwa eine Woche: zwei leichte Schnittpunkte zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lösungsfällen, Parameter und Parameterform und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-k1', 'm4-pk-lb-k2', 'm4-pk-lb-k3', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-zuord', 'm4-pk-lb-paramgl', 'm4-pk-lb-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
