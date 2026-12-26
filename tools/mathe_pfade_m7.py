@@ -1574,3 +1574,134 @@ PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 1,
               'titel': 'Numerisches Integrieren',
               'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).',
               'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
+# 9  Stetige Zufallsvariablen (kurz; Johannes 25.12., 23:02): Unterschied zu diskret, Dichtefunktion,
+#    Wahrscheinlichkeiten als Flächen. Roter Faden: Wartezeit auf die Bim (gleich verteilt, Rechteck), dann Paketzustellung
+#    mit f(x) = 0,006x(10 − x) (Fläche = Integral).
+# ---------------------------------------------------------------------------
+_s = []
+g_bim = {'x': 'Wartezeit x in min', 'y': 'Höhe', 'xmin': 0, 'xmax': 12, 'xstep': 1, 'ymin': 0, 'ymax': 0.15, 'ystep': 0.05,
+         'kurven': [{'name': 'f', 'f': '0.1', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 3, 'farbe': GRUEN, 'deck': 0.45}}],
+         'marken': [{'x': 1.5, 'y': 0.05, 't': '3 · 0,1 = 0,3', 'punkt': False}],
+         'unter': 'Wartezeit auf die Bim: überall zwischen 0 und 10 gleich hoch. Die ganze Fläche ist 10 · 0,1 = 1.'}
+g_paket = {'x': 'x in h nach 8 Uhr', 'y': 'Dichte', 'xmin': 0, 'xmax': 10, 'xstep': 1, 'ymin': 0, 'ymax': 0.2, 'ystep': 0.05,
+           'kurven': [{'name': 'f', 'f': '0.006*x*(10-x)', 'von': 0, 'bis': 10, 'fuell': {'von': 0, 'bis': 4, 'farbe': GRUEN, 'deck': 0.45}}],
+           'unter': 'Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket vor 12 Uhr kommt.'}
+g_paket2 = {'x': 'x in h nach 8 Uhr', 'y': 'Dichte', 'xmin': 0, 'xmax': 10, 'xstep': 1, 'ymin': 0, 'ymax': 0.2, 'ystep': 0.05,
+            'kurven': [{'name': 'f', 'f': '0.006*x*(10-x)', 'von': 0, 'bis': 10, 'fuell': {'von': 4, 'bis': 6, 'farbe': GRUEN, 'deck': 0.45}}],
+            'unter': 'Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket zwischen 12 und 14 Uhr kommt.'}
+
+T('Worum geht es?', """Die Bim fährt alle 10 Minuten. Du kommst zu einer zufälligen Zeit zur Haltestelle, ohne auf den Fahrplan zu schauen. X ist deine Wartezeit in Minuten.
+
+Beim Würfeln kann die Augenzahl nur 1, 2, 3, 4, 5 oder 6 sein. Eine solche Zufallsvariable mit einzelnen Werten heißt **diskret**. Die Wartezeit dagegen kann jeden Wert zwischen 0 und 10 annehmen: 3 Minuten, 3,7 Minuten, 3,71 Minuten … Eine solche Zufallsvariable heißt **stetig**.
+
+**Wie groß ist die Wahrscheinlichkeit, genau 3 Minuten zu warten?**
+
+[[Klick]]
+
+Alle Wartezeiten zwischen 0 und 10 sind gleich wahrscheinlich, man sagt: X ist **gleichverteilt**. Zwischen 2,9 und 3,1 Minuten wartest du mit 2 % Wahrscheinlichkeit (0,2 von 10 Minuten), zwischen 2,99 und 3,01 nur mehr mit 0,2 %. Für genau 3,000… Minuten bleibt nichts übrig: P(X = 3) = 0.
+
+Sinnvoll sind also nur Fragen nach Intervallen: Höchstens 3 Minuten wartest du mit 30 % Wahrscheinlichkeit, denn 3 von 10 Minuten sind 30 %. P(X ≤ 3) = 0,3.
+
+**Wo siehst du die 0,3 im Diagramm?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Als Fläche: Die Höhe 0,1 ist so gewählt, dass die ganze Fläche 10 · 0,1 = 1 ist. Die grüne Fläche von 0 bis 3 ist 3 · 0,1 = 0,3. Bei stetigen Zufallsvariablen sind Wahrscheinlichkeiten Flächen.""", [g_bim])
+
+T('Die Dichtefunktion', """Nicht immer ist jeder Wert gleich wahrscheinlich. Ein Paketdienst stellt zwischen 8 und 18 Uhr zu, am häufigsten um die Mittagszeit. X ist die Zeit in Stunden nach 8 Uhr, zu der ein Paket ankommt.
+
+Für 10 000 Pakete wurde die Zeit notiert. Im Histogramm ist jede Säule so hoch gezeichnet, dass ihre **Fläche** den Anteil der Pakete in diesem Zeitraum angibt.
+
+[[Animation dichte]]
+
+**Was passiert, wenn die Klassen immer schmaler werden und es immer mehr Pakete sind?**
+
+[[Klick]]
+
+Die Säulen schmiegen sich an eine glatte Kurve, den Graphen der **Dichtefunktion**
+
+~ f(x) = 0,006x · (10 − x) für 0 ≤ x ≤ 10
+
+Außerhalb von [0; 10] ist f(x) = 0. Die Wahrscheinlichkeit für einen Zeitraum ist die Fläche unter dem Graphen von f. Auch die Bim hat eine Dichtefunktion: f(x) = 0,1 für 0 ≤ x ≤ 10, ein Rechteck.
+
+> **Dichtefunktion**
+> Eine stetige Zufallsvariable X wird durch eine Dichtefunktion f beschrieben:
+> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx
+> Dabei ist f(x) ≥ 0, und die Fläche unter dem ganzen Graphen ist 1.""")
+
+T('Wahrscheinlichkeiten berechnen', """**Wie wahrscheinlich kommt das Paket am Vormittag, also vor 12 Uhr?**
+
+[[Grafik 1]]
+
+[[Klick]]
+
+Vor 12 Uhr heißt 0 ≤ X ≤ 4. Eine Stammfunktion von f(x) = 0,06x − 0,006x² ist F(x) = 0,03x² − 0,002x³:
+
+~ P(X ≤ 4) = [[∫ 0 bis 4]] f(x) dx = F(4) − F(0)
+~ = 0,48 − 0,128 − 0 = 0,352
+
+Das Paket kommt mit etwa 35 % Wahrscheinlichkeit am Vormittag.
+
+**Und zwischen 12 und 14 Uhr?**
+
+[[Klick]]
+
+[[Grafik 2]]
+
+~ P(4 ≤ X ≤ 6) = F(6) − F(4) = 0,648 − 0,352 = 0,296
+
+Weil P(X = 4) = 0 ist, ist es egal, ob man < oder ≤ schreibt: P(X < 4) = P(X ≤ 4).
+
+f(5) = 0,15 heißt **nicht**, dass das Paket mit 15 % Wahrscheinlichkeit um 13 Uhr kommt. Für die 6 Minuten von 12:57 bis 13:03 Uhr ist die Fläche ungefähr ein Rechteck: 0,15 · 0,1 = 0,015, also 1,5 %.
+
+> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**
+> ~ P(a ≤ X ≤ b) = F(b) − F(a)
+> Dabei ist F eine Stammfunktion der Dichtefunktion f. Der Funktionswert f(x) selbst ist keine Wahrscheinlichkeit.""", [g_paket, g_paket2])
+
+A('Übung 1', ['m7-sz-ubahn', 'm7-sz-paket', 'm7-sz-genau'])
+
+T('Diskret und stetig im Vergleich', """| | diskret | stetig |
+| Beispiel | Augenzahl | Wartezeit |
+| Werte | einzelne | Intervall |
+| Bild | Stäbe | Dichte |
+| P(X = a) | auch > 0 | immer 0 |
+| P berechnen | Stäbe addieren | Fläche |
+| insgesamt | Summe 1 | Fläche 1 |
+
+**Muss die Dichte immer kleiner als 1 sein?**
+
+[[Klick]]
+
+Nein. Bei einem Sessellift kommt alle 30 Sekunden ein Sessel. Die Wartezeit liegt also zwischen 0 und 0,5 Minuten, alle Werte gleich wahrscheinlich. Damit die Fläche 1 ist, muss die Dichte 2 sein: 0,5 · 2 = 1. Nur die Flächen sind Wahrscheinlichkeiten, die Dichte darf größer als 1 sein.
+
+> **Gesamtfläche 1**
+> Die Fläche unter dem ganzen Graphen einer Dichtefunktion ist immer 1. Damit bestimmt man fehlende Parameter: Integral über den ganzen Bereich = 1.""")
+
+A('Übung 2', ['m7-sz-param', 'm7-sz-dichte', 'm7-sz-stetig'])
+
+T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
+| stetige Zufallsvariable | kann jeden Wert eines Intervalls annehmen |
+| Dichtefunktion f | f(x) ≥ 0, Fläche unter dem ganzen Graphen = 1 |
+| Wahrscheinlichkeit | P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a) |
+| einzelner Wert | P(X = a) = 0, daher P(X < a) = P(X ≤ a) |
+| gleichverteilt auf [a; b] | Dichte = [[1 | b − a]] (Rechteck) |
+| Funktionswert f(x) | keine Wahrscheinlichkeit, darf größer als 1 sein |
+
+**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.
+
+**Typische Fehler:** f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt F(b) − F(a) gerechnet, bei Parametern die Gesamtfläche nicht gleich 1 gesetzt.
+
+Die wichtigste stetige Verteilung, die Normalverteilung, lernst du als Nächstes kennen.""")
+
+A('Selbsttest', ['m7-sz-st-2aus5', 'm7-sz-st-luecke', 'm7-sz-st-zuord', 'm7-sz-st-akku'])
+
+PFADE.append({'id': 'v-m7-stetige-zv', 'm': 7, 'v': 1,
+              'neu': 'Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.',
+              'titel': 'Stetige Zufallsvariablen',
+              'beschr': 'Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.',
+              'schritte': _s})

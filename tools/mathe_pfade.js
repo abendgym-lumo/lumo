@@ -3963,6 +3963,156 @@
   ]
  },
  {
+  "id": "v-m7-stetige-zv",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
+  "titel": "Stetige Zufallsvariablen",
+  "beschr": "Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Bim fährt alle 10 Minuten. Du kommst zu einer zufälligen Zeit zur Haltestelle, ohne auf den Fahrplan zu schauen. X ist deine Wartezeit in Minuten.\n\nBeim Würfeln kann die Augenzahl nur 1, 2, 3, 4, 5 oder 6 sein. Eine solche Zufallsvariable mit einzelnen Werten heißt **diskret**. Die Wartezeit dagegen kann jeden Wert zwischen 0 und 10 annehmen: 3 Minuten, 3,7 Minuten, 3,71 Minuten … Eine solche Zufallsvariable heißt **stetig**.\n\n**Wie groß ist die Wahrscheinlichkeit, genau 3 Minuten zu warten?**\n\n[[Klick]]\n\nAlle Wartezeiten zwischen 0 und 10 sind gleich wahrscheinlich, man sagt: X ist **gleichverteilt**. Zwischen 2,9 und 3,1 Minuten wartest du mit 2 % Wahrscheinlichkeit (0,2 von 10 Minuten), zwischen 2,99 und 3,01 nur mehr mit 0,2 %. Für genau 3,000… Minuten bleibt nichts übrig: P(X = 3) = 0.\n\nSinnvoll sind also nur Fragen nach Intervallen: Höchstens 3 Minuten wartest du mit 30 % Wahrscheinlichkeit, denn 3 von 10 Minuten sind 30 %. P(X ≤ 3) = 0,3.\n\n**Wo siehst du die 0,3 im Diagramm?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAls Fläche: Die Höhe 0,1 ist so gewählt, dass die ganze Fläche 10 · 0,1 = 1 ist. Die grüne Fläche von 0 bis 3 ist 3 · 0,1 = 0,3. Bei stetigen Zufallsvariablen sind Wahrscheinlichkeiten Flächen.",
+    "graphs": [
+     {
+      "x": "Wartezeit x in min",
+      "y": "Höhe",
+      "xmin": 0,
+      "xmax": 12,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.15,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.1",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 0,
+         "bis": 3,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 1.5,
+        "y": 0.05,
+        "t": "3 · 0,1 = 0,3",
+        "punkt": false
+       }
+      ],
+      "unter": "Wartezeit auf die Bim: überall zwischen 0 und 10 gleich hoch. Die ganze Fläche ist 10 · 0,1 = 1."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Dichtefunktion",
+    "text": "Nicht immer ist jeder Wert gleich wahrscheinlich. Ein Paketdienst stellt zwischen 8 und 18 Uhr zu, am häufigsten um die Mittagszeit. X ist die Zeit in Stunden nach 8 Uhr, zu der ein Paket ankommt.\n\nFür 10 000 Pakete wurde die Zeit notiert. Im Histogramm ist jede Säule so hoch gezeichnet, dass ihre **Fläche** den Anteil der Pakete in diesem Zeitraum angibt.\n\n[[Animation dichte]]\n\n**Was passiert, wenn die Klassen immer schmaler werden und es immer mehr Pakete sind?**\n\n[[Klick]]\n\nDie Säulen schmiegen sich an eine glatte Kurve, den Graphen der **Dichtefunktion**\n\n~ f(x) = 0,006x · (10 − x) für 0 ≤ x ≤ 10\n\nAußerhalb von [0; 10] ist f(x) = 0. Die Wahrscheinlichkeit für einen Zeitraum ist die Fläche unter dem Graphen von f. Auch die Bim hat eine Dichtefunktion: f(x) = 0,1 für 0 ≤ x ≤ 10, ein Rechteck.\n\n> **Dichtefunktion**\n> Eine stetige Zufallsvariable X wird durch eine Dichtefunktion f beschrieben:\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n> Dabei ist f(x) ≥ 0, und die Fläche unter dem ganzen Graphen ist 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Wahrscheinlichkeiten berechnen",
+    "text": "**Wie wahrscheinlich kommt das Paket am Vormittag, also vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nVor 12 Uhr heißt 0 ≤ X ≤ 4. Eine Stammfunktion von f(x) = 0,06x − 0,006x² ist F(x) = 0,03x² − 0,002x³:\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] f(x) dx = F(4) − F(0)\n~ = 0,48 − 0,128 − 0 = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit am Vormittag.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = F(6) − F(4) = 0,648 − 0,352 = 0,296\n\nWeil P(X = 4) = 0 ist, ist es egal, ob man < oder ≤ schreibt: P(X < 4) = P(X ≤ 4).\n\nf(5) = 0,15 heißt **nicht**, dass das Paket mit 15 % Wahrscheinlichkeit um 13 Uhr kommt. Für die 6 Minuten von 12:57 bis 13:03 Uhr ist die Fläche ungefähr ein Rechteck: 0,15 · 0,1 = 0,015, also 1,5 %.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = F(b) − F(a)\n> Dabei ist F eine Stammfunktion der Dichtefunktion f. Der Funktionswert f(x) selbst ist keine Wahrscheinlichkeit.",
+    "graphs": [
+     {
+      "x": "x in h nach 8 Uhr",
+      "y": "Dichte",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.2,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.006*x*(10-x)",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "unter": "Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket vor 12 Uhr kommt."
+     },
+     {
+      "x": "x in h nach 8 Uhr",
+      "y": "Dichte",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.2,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.006*x*(10-x)",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 4,
+         "bis": 6,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "unter": "Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket zwischen 12 und 14 Uhr kommt."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-sz-ubahn",
+     "m7-sz-paket",
+     "m7-sz-genau"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Diskret und stetig im Vergleich",
+    "text": "| | diskret | stetig |\n| Beispiel | Augenzahl | Wartezeit |\n| Werte | einzelne | Intervall |\n| Bild | Stäbe | Dichte |\n| P(X = a) | auch > 0 | immer 0 |\n| P berechnen | Stäbe addieren | Fläche |\n| insgesamt | Summe 1 | Fläche 1 |\n\n**Muss die Dichte immer kleiner als 1 sein?**\n\n[[Klick]]\n\nNein. Bei einem Sessellift kommt alle 30 Sekunden ein Sessel. Die Wartezeit liegt also zwischen 0 und 0,5 Minuten, alle Werte gleich wahrscheinlich. Damit die Fläche 1 ist, muss die Dichte 2 sein: 0,5 · 2 = 1. Nur die Flächen sind Wahrscheinlichkeiten, die Dichte darf größer als 1 sein.\n\n> **Gesamtfläche 1**\n> Die Fläche unter dem ganzen Graphen einer Dichtefunktion ist immer 1. Damit bestimmt man fehlende Parameter: Integral über den ganzen Bereich = 1."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-sz-param",
+     "m7-sz-dichte",
+     "m7-sz-stetig"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| stetige Zufallsvariable | kann jeden Wert eines Intervalls annehmen |\n| Dichtefunktion f | f(x) ≥ 0, Fläche unter dem ganzen Graphen = 1 |\n| Wahrscheinlichkeit | P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a) |\n| einzelner Wert | P(X = a) = 0, daher P(X < a) = P(X ≤ a) |\n| gleichverteilt auf [a; b] | Dichte = [[1 | b − a]] (Rechteck) |\n| Funktionswert f(x) | keine Wahrscheinlichkeit, darf größer als 1 sein |\n\n**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.\n\n**Typische Fehler:** f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt F(b) − F(a) gerechnet, bei Parametern die Gesamtfläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung, die Normalverteilung, lernst du als Nächstes kennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-sz-st-2aus5",
+     "m7-sz-st-luecke",
+     "m7-sz-st-zuord",
+     "m7-sz-st-akku"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m8-zahlen",
   "m": 8,
   "v": 5,

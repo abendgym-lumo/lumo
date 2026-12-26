@@ -2735,6 +2735,65 @@ const BANK=[
  {typ:'mc',text:'Warum ist die Trapezsumme hier kleiner als der exakte Wert?',opts:['Der Graph von z ist rechtsgekrümmt, die Trapeze liegen unter dem Graphen.','Der Graph von z ist linksgekrümmt, die Trapeze liegen unter dem Graphen.','Die Funktion z ist im ganzen Intervall monoton steigend.','Die Trapeze liegen über dem Graphen.'],fb:['','z″(t) = −6 < 0: Der Graph ist rechtsgekrümmt, nicht linksgekrümmt.','z fällt ab t = 2,5. Und die Monotonie entscheidet nicht, ob T zu groß oder zu klein ist, sondern die Krümmung.','Dann wäre die Trapezsumme größer als der exakte Wert.'],pkt:1,lsg:'z″(t) = −6 < 0: Der Graph ist rechtsgekrümmt. Die geraden Trapezseiten liegen unter dem Graphen, die Trapezsumme ist zu klein.'},
  {text:'Berechne mit dem exakten Wert die mittlere Zuflussrate in diesen 4 Stunden (in m³ pro Stunde).',f:'34',u:'',tol:0.002,pkt:1,lsg:'mittlere Zuflussrate = [[136 | 4]] = 34 m³ pro Stunde',err:[['33.5','Das ist 134 : 4 mit der Trapezsumme. Nimm den exakten Wert 136 m³.'],['32','Das ist der Mittelwert der fünf Messwerte. Gesucht ist Wassermenge durch Zeit.']]}],
  hint:'Trapez = Breite · Mittelwert der beiden Höhen. Krümmung: Vorzeichen von z″.'},
+/* --- Stetige Zufallsvariablen (v-m7-stetige-zv) --- */
+{id:'m7-sz-ubahn',typ:'tabelle',m:7,th:'Stetige Zufallsvariablen',stufe:'training',gk:'WS 3.4',ti:'Warten auf die U-Bahn',text:'Eine U-Bahn fährt alle 5 Minuten. Du kommst zu einer zufälligen Zeit zur Station. X ist die Wartezeit in Minuten, alle Werte zwischen 0 und 5 sind gleich wahrscheinlich. Berechne die Höhe der Dichtefunktion und die beiden Wahrscheinlichkeiten.',
+ formel:true,tab:[['Höhe der Dichtefunktion =','?0,2'],['P(X ≤ 2) =','?0,4'],['P(1 ≤ X ≤ 4) =','?0,6']],gen:0,
+ fol:{1:'c0*2',2:'c0*3'},
+ fb:['Die Fläche 5 · Höhe muss 1 sein.','Rechteck von 0 bis 2: Breite 2 mal Höhe.','Rechteck von 1 bis 4: Breite 3 mal Höhe.'],
+ fe:{0:[['5','Die Breite ist 5. Die Höhe muss so sein, dass 5 · Höhe = 1 ist.']],1:[['2','2 ist die Wartezeit. Die Wahrscheinlichkeit ist die Fläche 2 · 0,2.']],2:[['0.2','0,2 ist die Höhe der Dichte. Gesucht ist die Fläche von 1 bis 4: Breite 3 mal Höhe.']]},
+ hint:'Gleichverteilt: Die Dichte ist ein Rechteck mit Fläche 1.',
+ lsg:'Höhe: 5 · h = 1, also h = 0,2\nP(X ≤ 2) = 2 · 0,2 = 0,4\nP(1 ≤ X ≤ 4) = 3 · 0,2 = 0,6'},
+{id:'m7-sz-paket',typ:'tabelle',m:7,th:'Stetige Zufallsvariablen',stufe:'training',gk:'WS 3.4',ti:'Paket am Vormittag',text:'Die Zeit X (in Stunden nach 8 Uhr), zu der ein Paket ankommt, hat die Dichtefunktion f(x) = 0,06x − 0,006x² für 0 ≤ x ≤ 10. Berechne die Wahrscheinlichkeit, dass das Paket zwischen 9 und 11 Uhr ankommt.',
+ graph:{x:'x in h nach 8 Uhr',y:'Dichte',xmin:0,xmax:10,xstep:1,ymin:0,ymax:0.2,ystep:0.05,kurven:[{name:'f',f:'0.06*x-0.006*x^2',von:0,bis:10,fuell:{von:1,bis:3,farbe:'#2ecc71',deck:0.45}}]},
+ formel:true,tab:[['F(x) =','?S:x:0.03*x^2-0.002*x^3§0,03x² − 0,002x³'],['F(3) =','?0,216'],['F(1) =','?0,028'],['P(1 ≤ X ≤ 3) =','?0,188']],gen:0.0005,
+ fol:{1:'c0(3)',2:'c0(1)',3:'c1-c2'},
+ fb:['Integriere gliedweise: 0,06x wird zu 0,03x², 0,006x² wird zu 0,002x³.','F(3) = 0,03 · 9 − 0,002 · 27.','F(1) = 0,03 − 0,002.','P(1 ≤ X ≤ 3) = F(3) − F(1).'],
+ fe:{3:[['0.216','Das ist P(X ≤ 3). Das Paket soll aber erst ab 9 Uhr kommen: F(1) abziehen.'],['0.072','Das ist f(3) − f(1). Wahrscheinlichkeiten sind Flächen: F(3) − F(1).']]},
+ hint:'9 Uhr ist x = 1, 11 Uhr ist x = 3. Wahrscheinlichkeit = Fläche = Integral.',
+ lsg:'9 bis 11 Uhr heißt 1 ≤ X ≤ 3.\nF(x) = 0,03x² − 0,002x³\nF(3) = 0,27 − 0,054 = 0,216\nF(1) = 0,03 − 0,002 = 0,028\nP(1 ≤ X ≤ 3) = 0,216 − 0,028 = 0,188'},
+{id:'m7-sz-genau',typ:'mc',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'Dichte richtig deuten',text:'Die Zeit X (in Stunden nach 8 Uhr), zu der ein Paket ankommt, hat die Dichtefunktion f(x) = 0,006x · (10 − x) für 0 ≤ x ≤ 10. Es gilt f(5) = 0,15. Welche Aussage ist richtig?',
+ opts:['P(X = 5) = 0','P(X = 5) = f(5) = 0,15','P(X < 4) ist kleiner als P(X ≤ 4).','Die Wahrscheinlichkeit, dass das Paket zwischen 12 und 14 Uhr kommt, ist f(6) − f(4).','P(X ≤ 10) = 0,5'],
+ fb:['','f(5) ist ein Funktionswert der Dichte, keine Wahrscheinlichkeit. Ein einzelner Wert hat die Wahrscheinlichkeit 0.','Der Unterschied ist P(X = 4) = 0. Beide Wahrscheinlichkeiten sind gleich.','Wahrscheinlichkeiten sind Flächen: F(6) − F(4) mit einer Stammfunktion F.','Bis 18 Uhr kommt das Paket sicher: P(X ≤ 10) = 1.'],
+ hint:'Wahrscheinlichkeiten sind Flächen. Welche Fläche hat ein einzelner Punkt?',
+ lsg:'Bei einer stetigen Zufallsvariable ist die Fläche über einem einzelnen Wert 0, also P(X = 5) = 0. f(5) = 0,15 ist nur die Höhe der Dichte.'},
+{id:'m7-sz-param',typ:'tabelle',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',gk:'WS 3.4',ti:'Dichte mit Parameter',text:'Die Funktion f mit f(x) = c · x für 0 ≤ x ≤ 4 (sonst f(x) = 0) ist die Dichtefunktion einer stetigen Zufallsvariable X. Berechne c und P(X ≤ 2).',
+ formel:true,tab:[['c =','?0,125'],['P(X ≤ 2) =','?0,25']],gen:0,
+ fol:{1:'c0*2'},
+ fb:['[[∫ 0 bis 4]] c · x dx = 8c muss 1 sein.','[[∫ 0 bis 2]] c · x dx = 2c.'],
+ fe:{0:[['0.25','Das wäre die Höhe einer Gleichverteilung auf [0; 4]. Hier ist die Fläche ein Dreieck: [[4 · 4c | 2]] = 8c.'],['0.0625','[[∫ 0 bis 4]] c · x dx = c · [[16 | 2]] = 8c, nicht 16c.']],1:[['0.5','2 ist die Mitte des Intervalls, aber die Dichte wächst: Links von 2 liegt weniger als die Hälfte der Fläche.']]},
+ hint:'Die Fläche unter dem ganzen Graphen muss 1 sein.',
+ lsg:'[[∫ 0 bis 4]] c · x dx = c · [[x² | 2]] von 0 bis 4 = 8c = 1, also c = [[1 | 8]] = 0,125\nP(X ≤ 2) = [[∫ 0 bis 2]] [[x | 8]] dx = [[4 | 16]] = 0,25'},
+{id:'m7-sz-dichte',typ:'mc',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'Ist das eine Dichtefunktion?',text:'Jede Funktion ist im angegebenen Intervall so definiert und außerhalb gleich 0. Welche Funktion ist eine Dichtefunktion?',
+ opts:['f(x) = 2 für 0 ≤ x ≤ 0,5','f(x) = 0,5 für 0 ≤ x ≤ 4','f(x) = x für 0 ≤ x ≤ 1','f(x) = 1 − x für 0 ≤ x ≤ 2','f(x) = 0,1x für 0 ≤ x ≤ 4'],
+ fb:['','Die Fläche ist 4 · 0,5 = 2, nicht 1.','Die Fläche ist ein Dreieck: [[1 · 1 | 2]] = 0,5.','Für x > 1 ist f(x) negativ. Eine Dichte darf nicht negativ sein.','Die Fläche ist [[4 · 0,4 | 2]] = 0,8, nicht 1.'],
+ hint:'Prüfe zwei Dinge: f(x) ≥ 0 und Fläche = 1. Die Dichte darf größer als 1 sein.',
+ lsg:'f(x) = 2 auf [0; 0,5]: nicht negativ, Fläche 0,5 · 2 = 1 ✓\nDie Dichte darf größer als 1 sein, nur die Fläche muss 1 sein.'},
+{id:'m7-sz-stetig',typ:'mc',n:2,m:7,th:'Stetige Zufallsvariablen',stufe:'basis',format:'typ1',gk:'WS 3.4',ti:'Diskret oder stetig?',text:'Welche zwei Zufallsvariablen sind stetig?',
+ opts:['die Körpergröße einer zufällig ausgewählten Person','die Zeit bis zum nächsten Anruf bei einer Hotline','die Anzahl der Sechser bei 10 Würfen','die Augensumme beim Werfen von zwei Würfeln','die Anzahl der Kinder in einer zufällig ausgewählten Familie'],
+ fb:['','','Die Anzahl kann nur 0, 1, …, 10 sein: einzelne Werte, also diskret.','Die Augensumme kann nur 2, 3, …, 12 sein: diskret.','Anzahlen sind einzelne Werte: diskret.'],
+ hint:'Kann die Größe jeden Wert eines Intervalls annehmen, oder nur einzelne Werte?',
+ lsg:'Körpergröße und Wartezeit können jeden Wert eines Intervalls annehmen: stetig.\nAnzahlen und Augensummen haben nur einzelne Werte: diskret.'},
+{id:'m7-sz-st-2aus5',typ:'mc',n:2,m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'Eigenschaften einer Dichtefunktion',text:'f ist die Dichtefunktion einer stetigen Zufallsvariable X. Welche zwei Aussagen sind richtig?',
+ opts:['[[∫ a bis b]] f(x) dx = P(a ≤ X ≤ b)','Die Fläche unter dem ganzen Graphen von f ist 1.','f(3) ist die Wahrscheinlichkeit P(X = 3).','Für alle x gilt f(x) ≤ 1.','P(X < 2) ist kleiner als P(X ≤ 2).'],
+ fb:['','','f(3) ist nur die Höhe der Dichte. P(X = 3) ist 0.','Die Dichte darf größer als 1 sein, zum Beispiel 2 auf [0; 0,5].','Der Unterschied ist P(X = 2) = 0. Beide sind gleich.'],
+ hint:'Wahrscheinlichkeiten sind Flächen unter der Dichte.',
+ lsg:'Wahrscheinlichkeit = Fläche = Integral der Dichte ✓\nGesamtfläche = 1 ✓'},
+{id:'m7-sz-st-luecke',typ:'luecke',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'Symmetrische Dichte',text:'Der Graph der Dichtefunktion f einer stetigen Zufallsvariable X ist symmetrisch zur Geraden x = 5. Es gilt P(X ≤ 3) = 0,2. Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: P(X ≥ 7) = {{0,2|0,8|0,3}} und P(3 ≤ X ≤ 7) = {{0,6|0,8|0,4}}.',
+ fb:['3 und 7 liegen gleich weit von 5 entfernt. Wegen der Symmetrie sind die Flächen links von 3 und rechts von 7 gleich groß.','Die Gesamtfläche ist 1: 1 − 0,2 − 0,2 = 0,6.'],
+ hint:'Skizziere eine symmetrische Glocke um 5 und markiere die Flächen links von 3 und rechts von 7.',
+ lsg:'Symmetrie zu x = 5: P(X ≥ 7) = P(X ≤ 3) = 0,2\nP(3 ≤ X ≤ 7) = 1 − 0,2 − 0,2 = 0,6'},
+{id:'m7-sz-st-zuord',typ:'zuord',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ1',gk:'WS 3.4',ti:'Ereignisse und Integrale',text:'Die Zeit X (in Stunden nach 8 Uhr), zu der ein Paket ankommt, hat die Dichtefunktion f (0 ≤ X ≤ 10). Ordne den beiden Ereignissen jeweils die passende Wahrscheinlichkeit aus A bis D zu.',
+ paare:[['Das Paket kommt vor 10 Uhr.','[[∫ 0 bis 2]] f(x) dx'],['Das Paket kommt nach 16 Uhr.','[[∫ 8 bis 10]] f(x) dx']],extra:['[[∫ 0 bis 10]] f(x) dx','f(2)'],
+ hint:'Rechne die Uhrzeiten in x um: x = Stunden nach 8 Uhr.',
+ lsg:'vor 10 Uhr: 0 ≤ X ≤ 2, also [[∫ 0 bis 2]] f(x) dx\nnach 16 Uhr: 8 ≤ X ≤ 10, also [[∫ 8 bis 10]] f(x) dx\n[[∫ 0 bis 10]] f(x) dx = 1, und f(2) ist keine Wahrscheinlichkeit.'},
+{id:'m7-sz-st-akku',typ:'teile',m:7,th:'Stetige Zufallsvariablen',stufe:'matura',format:'typ2',gk:'WS 3.4',ti:'Akku eines E-Scooters (Kontext)',
+ text:'Die Zeit X (in Stunden), die der Akku eines Leih-E-Scooters mit einer Ladung hält, hat die Dichtefunktion f(x) = c · (x − 2) · (8 − x) für 2 ≤ x ≤ 8, sonst f(x) = 0.',
+ graph:{x:'x in h',y:'Dichte',xmin:0,xmax:10,xstep:1,ymin:0,ymax:0.3,ystep:0.05,kurven:[{name:'f',f:'(x-2)*(8-x)/36',von:2,bis:8}]},teile:[
+ {text:'Berechne c.',f:'1/36',u:'',tol:0.01,dez:4,pkt:1,lsg:'[[∫ 2 bis 8]] (x − 2) · (8 − x) dx = [[∫ 2 bis 8]] (−x² + 10x − 16) dx = 36\n36c = 1, also c = [[1 | 36]] ≈ 0,0278',err:[['1/6','Das wäre die Höhe einer Gleichverteilung auf [2; 8]. Hier musst du das Integral gleich 1 setzen.'],['36','Das ist das Integral ohne c. Aus 36c = 1 folgt c = [[1 | 36]].']]},
+ {text:'Berechne die Wahrscheinlichkeit, dass der Akku höchstens 3 Stunden hält.',f:'2/27',u:'',tol:0.01,pkt:1,lsg:'P(X ≤ 3) = [[∫ 2 bis 3]] [[1 | 36]] · (−x² + 10x − 16) dx = [[1 | 36]] · [[8 | 3]] = [[2 | 27]] ≈ 0,074',err:[['5/36','Das ist f(3), keine Wahrscheinlichkeit. Gesucht ist die Fläche von 2 bis 3.'],['1/6','Das wäre bei einer Gleichverteilung richtig. Hier ist die Dichte am Anfang klein.']]},
+ {typ:'mc',text:'Welche Aussage über P(X ≥ 7) ist richtig?',opts:['P(X ≥ 7) = P(X ≤ 3), weil der Graph von f symmetrisch zur Geraden x = 5 ist.','P(X ≥ 7) = 1 − P(X ≤ 3)','P(X ≥ 7) = f(7)','P(X ≥ 7) = 0, weil 7 nahe am Ende des Intervalls liegt.'],fb:['','1 − P(X ≤ 3) ist P(X > 3), die Fläche rechts von 3.','f(7) ist keine Wahrscheinlichkeit.','Zwischen 7 und 8 liegt noch Fläche unter dem Graphen.'],pkt:1,lsg:'(x − 2) · (8 − x) hat die Nullstellen 2 und 8, der Graph ist symmetrisch zu x = 5. 3 und 7 liegen gleich weit von 5 entfernt, also P(X ≥ 7) = P(X ≤ 3).'},
+ {text:'Ein Verleih hat 200 solche E-Scooter. Berechne, wie viele Akkus voraussichtlich höchstens 3 Stunden halten.',f:'200*2/27',u:'',tol:0.04,dez:0,pkt:1,lsg:'200 · [[2 | 27]] ≈ 14,8, also etwa 15 Akkus',err:[['74','Du hast mit 7,4 statt mit 0,074 gerechnet. 7,4 % von 200 sind etwa 15.']]}],
+ hint:'Gesamtfläche 1 ergibt c. Wahrscheinlichkeit = Fläche. Achte auf die Symmetrie.'},
 /* ===== M8 Matura-Wiederholung (Dez 2026): Aufgaben zu den kompakten Lernpfaden, Grundkompetenzkatalog AHS (Stand Nov. 2024).
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
@@ -3708,7 +3767,7 @@ function mcCheck(t,key,I,tol){
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
     const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=TT[i]?TF[i]:x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
-    const wrong=cs.map((c,n)=>{if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
+    const wrong=cs.map((c,n)=>{if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
     const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':fe?fe[1]:t.fb?.[w0];
@@ -7689,6 +7748,156 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-ni-st-luecke",
      "m7-ni-st-zuord",
      "m7-ni-st-teich"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-stetige-zv",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: Wartezeit auf die Bim (P(X = 3) = 0, Wahrscheinlichkeit als Rechteck), vom Histogramm zur Dichtefunktion mit Animation, Wahrscheinlichkeiten bei der Paketzustellung als Integral, Vergleich diskret und stetig, Selbsttest mit E-Scooter-Akku.",
+  "titel": "Stetige Zufallsvariablen",
+  "beschr": "Unterschied zwischen diskreten und stetigen Zufallsvariablen, Dichtefunktion, Wahrscheinlichkeiten als Flächen unter dem Graphen der Dichtefunktion.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Die Bim fährt alle 10 Minuten. Du kommst zu einer zufälligen Zeit zur Haltestelle, ohne auf den Fahrplan zu schauen. X ist deine Wartezeit in Minuten.\n\nBeim Würfeln kann die Augenzahl nur 1, 2, 3, 4, 5 oder 6 sein. Eine solche Zufallsvariable mit einzelnen Werten heißt **diskret**. Die Wartezeit dagegen kann jeden Wert zwischen 0 und 10 annehmen: 3 Minuten, 3,7 Minuten, 3,71 Minuten … Eine solche Zufallsvariable heißt **stetig**.\n\n**Wie groß ist die Wahrscheinlichkeit, genau 3 Minuten zu warten?**\n\n[[Klick]]\n\nAlle Wartezeiten zwischen 0 und 10 sind gleich wahrscheinlich, man sagt: X ist **gleichverteilt**. Zwischen 2,9 und 3,1 Minuten wartest du mit 2 % Wahrscheinlichkeit (0,2 von 10 Minuten), zwischen 2,99 und 3,01 nur mehr mit 0,2 %. Für genau 3,000… Minuten bleibt nichts übrig: P(X = 3) = 0.\n\nSinnvoll sind also nur Fragen nach Intervallen: Höchstens 3 Minuten wartest du mit 30 % Wahrscheinlichkeit, denn 3 von 10 Minuten sind 30 %. P(X ≤ 3) = 0,3.\n\n**Wo siehst du die 0,3 im Diagramm?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nAls Fläche: Die Höhe 0,1 ist so gewählt, dass die ganze Fläche 10 · 0,1 = 1 ist. Die grüne Fläche von 0 bis 3 ist 3 · 0,1 = 0,3. Bei stetigen Zufallsvariablen sind Wahrscheinlichkeiten Flächen.",
+    "graphs": [
+     {
+      "x": "Wartezeit x in min",
+      "y": "Höhe",
+      "xmin": 0,
+      "xmax": 12,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.15,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.1",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 0,
+         "bis": 3,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 1.5,
+        "y": 0.05,
+        "t": "3 · 0,1 = 0,3",
+        "punkt": false
+       }
+      ],
+      "unter": "Wartezeit auf die Bim: überall zwischen 0 und 10 gleich hoch. Die ganze Fläche ist 10 · 0,1 = 1."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Dichtefunktion",
+    "text": "Nicht immer ist jeder Wert gleich wahrscheinlich. Ein Paketdienst stellt zwischen 8 und 18 Uhr zu, am häufigsten um die Mittagszeit. X ist die Zeit in Stunden nach 8 Uhr, zu der ein Paket ankommt.\n\nFür 10 000 Pakete wurde die Zeit notiert. Im Histogramm ist jede Säule so hoch gezeichnet, dass ihre **Fläche** den Anteil der Pakete in diesem Zeitraum angibt.\n\n[[Animation dichte]]\n\n**Was passiert, wenn die Klassen immer schmaler werden und es immer mehr Pakete sind?**\n\n[[Klick]]\n\nDie Säulen schmiegen sich an eine glatte Kurve, den Graphen der **Dichtefunktion**\n\n~ f(x) = 0,006x · (10 − x) für 0 ≤ x ≤ 10\n\nAußerhalb von [0; 10] ist f(x) = 0. Die Wahrscheinlichkeit für einen Zeitraum ist die Fläche unter dem Graphen von f. Auch die Bim hat eine Dichtefunktion: f(x) = 0,1 für 0 ≤ x ≤ 10, ein Rechteck.\n\n> **Dichtefunktion**\n> Eine stetige Zufallsvariable X wird durch eine Dichtefunktion f beschrieben:\n> ~ P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx\n> Dabei ist f(x) ≥ 0, und die Fläche unter dem ganzen Graphen ist 1."
+   },
+   {
+    "typ": "text",
+    "titel": "Wahrscheinlichkeiten berechnen",
+    "text": "**Wie wahrscheinlich kommt das Paket am Vormittag, also vor 12 Uhr?**\n\n[[Grafik 1]]\n\n[[Klick]]\n\nVor 12 Uhr heißt 0 ≤ X ≤ 4. Eine Stammfunktion von f(x) = 0,06x − 0,006x² ist F(x) = 0,03x² − 0,002x³:\n\n~ P(X ≤ 4) = [[∫ 0 bis 4]] f(x) dx = F(4) − F(0)\n~ = 0,48 − 0,128 − 0 = 0,352\n\nDas Paket kommt mit etwa 35 % Wahrscheinlichkeit am Vormittag.\n\n**Und zwischen 12 und 14 Uhr?**\n\n[[Klick]]\n\n[[Grafik 2]]\n\n~ P(4 ≤ X ≤ 6) = F(6) − F(4) = 0,648 − 0,352 = 0,296\n\nWeil P(X = 4) = 0 ist, ist es egal, ob man < oder ≤ schreibt: P(X < 4) = P(X ≤ 4).\n\nf(5) = 0,15 heißt **nicht**, dass das Paket mit 15 % Wahrscheinlichkeit um 13 Uhr kommt. Für die 6 Minuten von 12:57 bis 13:03 Uhr ist die Fläche ungefähr ein Rechteck: 0,15 · 0,1 = 0,015, also 1,5 %.\n\n> **Wahrscheinlichkeit = Fläche, nicht Funktionswert**\n> ~ P(a ≤ X ≤ b) = F(b) − F(a)\n> Dabei ist F eine Stammfunktion der Dichtefunktion f. Der Funktionswert f(x) selbst ist keine Wahrscheinlichkeit.",
+    "graphs": [
+     {
+      "x": "x in h nach 8 Uhr",
+      "y": "Dichte",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.2,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.006*x*(10-x)",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 0,
+         "bis": 4,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "unter": "Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket vor 12 Uhr kommt."
+     },
+     {
+      "x": "x in h nach 8 Uhr",
+      "y": "Dichte",
+      "xmin": 0,
+      "xmax": 10,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 0.2,
+      "ystep": 0.05,
+      "kurven": [
+       {
+        "name": "f",
+        "f": "0.006*x*(10-x)",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 4,
+         "bis": 6,
+         "farbe": "#2ecc71",
+         "deck": 0.45
+        }
+       }
+      ],
+      "unter": "Die grüne Fläche ist die Wahrscheinlichkeit, dass das Paket zwischen 12 und 14 Uhr kommt."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-sz-ubahn",
+     "m7-sz-paket",
+     "m7-sz-genau"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Diskret und stetig im Vergleich",
+    "text": "| | diskret | stetig |\n| Beispiel | Augenzahl | Wartezeit |\n| Werte | einzelne | Intervall |\n| Bild | Stäbe | Dichte |\n| P(X = a) | auch > 0 | immer 0 |\n| P berechnen | Stäbe addieren | Fläche |\n| insgesamt | Summe 1 | Fläche 1 |\n\n**Muss die Dichte immer kleiner als 1 sein?**\n\n[[Klick]]\n\nNein. Bei einem Sessellift kommt alle 30 Sekunden ein Sessel. Die Wartezeit liegt also zwischen 0 und 0,5 Minuten, alle Werte gleich wahrscheinlich. Damit die Fläche 1 ist, muss die Dichte 2 sein: 0,5 · 2 = 1. Nur die Flächen sind Wahrscheinlichkeiten, die Dichte darf größer als 1 sein.\n\n> **Gesamtfläche 1**\n> Die Fläche unter dem ganzen Graphen einer Dichtefunktion ist immer 1. Damit bestimmt man fehlende Parameter: Integral über den ganzen Bereich = 1."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-sz-param",
+     "m7-sz-dichte",
+     "m7-sz-stetig"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| stetige Zufallsvariable | kann jeden Wert eines Intervalls annehmen |\n| Dichtefunktion f | f(x) ≥ 0, Fläche unter dem ganzen Graphen = 1 |\n| Wahrscheinlichkeit | P(a ≤ X ≤ b) = [[∫ a bis b]] f(x) dx = F(b) − F(a) |\n| einzelner Wert | P(X = a) = 0, daher P(X < a) = P(X ≤ a) |\n| gleichverteilt auf [a; b] | Dichte = [[1 | b − a]] (Rechteck) |\n| Funktionswert f(x) | keine Wahrscheinlichkeit, darf größer als 1 sein |\n\n**Technologie:** GeoGebra-CAS Integral(f(x), x, a, b), TI-Nspire ∫(f(x),x,a,b), wie bei jedem bestimmten Integral.\n\n**Typische Fehler:** f(x) als Wahrscheinlichkeit gelesen, f(b) − f(a) statt F(b) − F(a) gerechnet, bei Parametern die Gesamtfläche nicht gleich 1 gesetzt.\n\nDie wichtigste stetige Verteilung, die Normalverteilung, lernst du als Nächstes kennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-sz-st-2aus5",
+     "m7-sz-st-luecke",
+     "m7-sz-st-zuord",
+     "m7-sz-st-akku"
     ]
    }
   ]
@@ -13158,6 +13367,31 @@ ANIM.streifen={unter:'Die Fläche unter der Glockenkurve f(x) = e⁻ˣ² von 0 b
 ANIM.streifensaeule={unter:'Grün die Untersumme, orange die Unterschiede zwischen Obersumme und Untersumme. Schieb die orangen Rechtecke nach links: Sie stapeln sich zu einer Säule der Breite Δx und der Höhe f(0) − f(1).',init(box){niStreifen(box,{n:4,art:'b',saeule:true})}};
 ANIM.trapeze={unter:'Untersumme, Obersumme und Trapezsumme für die Glockenkurve von 0 bis 1. Die Trapeze verbinden die Funktionswerte an den Streifenrändern geradlinig.',init(box){niStreifen(box,{n:4,art:'t',arten:[['Untersumme','u'],['Obersumme','o'],['Trapeze','t']]})}};
 
+/* ---------- patch113: M7 Stetige Zufallsvariablen (Johannes 25.12., 23:02) ----------
+   dichte: 10 000 Paketzustellungen (Zeit X in Stunden nach 8 Uhr, Dichte f(x) = 0,006x(10 − x), erzeugt als Median von drei
+   Zufallszahlen). Histogramm mit wählbarer Klassenbreite und Anzahl; jede Säulenfläche ist der Anteil der Pakete.
+   Mit schmalen Klassen und vielen Paketen schmiegen sich die Säulen an den Graphen der Dichtefunktion. */
+const szF=x=>0.006*x*(10-x);
+const szDaten=(()=>{let a=1279;const r=()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};const o=[];for(let i=0;i<10000;i++){const u=[r(),r(),r()].sort((p,q)=>p-q);o.push(10*u[1])}return o})();
+ANIM.dichte={unter:'Histogramm der Zustellzeiten: Jede Säule ist so hoch, dass ihre Fläche den Anteil der Pakete in diesem Zeitraum angibt. Wähle schmalere Klassen und mehr Pakete und blende dann die Dichtefunktion ein.',init(box){
+  box.classList.add('par');const id='sz'+(++AB_N);let w=1,N=1000,kurve=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d1=animCtl(box);abPresets(d1,[['2 h',2],['1 h',1],['½ h',0.5],['¼ h',0.25]],1,k=>{w=k;mal()});d1.querySelector('.par-bsp').textContent='Klassenbreite:';
+  const d2=animCtl(box);abPresets(d2,[['100',100],['1 000',1000],['10 000',10000]],1000,k=>{N=k;mal()});d2.querySelector('.par-bsp').textContent='Pakete:';
+  const d3=animCtl(box);const bK=animBtn(d3,'Dichtefunktion einblenden',()=>{kurve=!kurve;bK.setAttribute('aria-pressed',String(kurve));bK.textContent=kurve?'Dichtefunktion ausblenden':'Dichtefunktion einblenden';mal()});bK.setAttribute('aria-pressed','false');
+  function mal(){const W=560,H=330,F=abFeld({W,L:56,R:20,T:34,B:292,xa:0,xb:10,ya:0,yb:0.3,xs:1,ys:0.05,id,ex:'x in h nach 8 Uhr',ey:'Anteil pro Stunde'});let q=F.s;const X=F.X,Y=F.Y;
+    const k=Math.round(10/w),c=new Array(k).fill(0);for(let i=0;i<N;i++)c[Math.min(k-1,Math.floor(szDaten[i]/w))]++;
+    for(let j=0;j<k;j++){const h=c[j]/N/w;if(h<=0)continue;q+=`<rect x="${f1(X(j*w))}" y="${f1(Y(h))}" width="${f1(X((j+1)*w)-X(j*w))}" height="${f1(Y(0)-Y(h))}" fill="#5dade2" fill-opacity=".55" stroke="#2e86c1" stroke-width="${w<0.5?0.6:1.2}" clip-path="url(#${id})"/>`}
+    if(kurve){q+=abKurve(szF,X,Y,0,10,id,'#1f4e9e',3);q+=abT(X(8.6),Y(szF(8.6))-12,'f',{c:'#1f4e9e',s:15})}
+    let a=0;for(let i=0;i<N;i++)if(szDaten[i]>=4&&szDaten[i]<5)a++;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Histogramm von '+abZ(N,0)+' Zustellzeiten mit Klassenbreite '+abZ(w,2)+' Stunden'+(kurve?', dazu der Graph der Dichtefunktion':'')+'.')}">${q}</svg>`;
+    pf.textContent=abZ(N,0)+' Pakete, Klassenbreite '+abZ(w,2)+' h';
+    ps.textContent='Fläche einer Säule = Anteil der Pakete, alle Säulen zusammen = 1';
+    pd.className='par-d '+(kurve?'ok':'eins');
+    pd.textContent='Zwischen 12 und 13 Uhr (x = 4 bis 5) kamen '+abZ(100*a/N,1)+' % der Pakete.'+(kurve?' Fläche unter f von 4 bis 5: 14,8 %':'')}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -13766,7 +14000,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
