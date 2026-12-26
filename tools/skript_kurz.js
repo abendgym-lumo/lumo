@@ -153,7 +153,7 @@ const SK_FOTO = {
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
-  pfeilkette: { k: ['▶ Von A nach B', '▶ Von B nach C', '▶ Direkt von A nach C'], t: 'Pfeile aneinanderhängen: [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]] = [[→AC]].' },
+  pfeilkette: { k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
   parallelogramm: { k: ['▶ Pfeil von B nach C', '▶ Denselben Pfeil an A hängen', '▶ Probe'], t: 'Parallelogramm ABCD: D = A + [[→BC]] = (1 | 2) + [[vek −1; 3]] = (0 | 5). Probe: [[→DC]] = [[vek 4; 2]] = [[→AB]].' },
   vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },

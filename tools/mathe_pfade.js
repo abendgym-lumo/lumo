@@ -376,8 +376,8 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten; jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 3,
+  "neu": "Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, „Pfeile aneinanderhängen“ als echte Frage (Kommen beide Gruppen am selben Punkt an?), neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Pfeile",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen, Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -418,7 +418,7 @@
    {
     "typ": "text",
     "titel": "Pfeile aneinanderhängen",
-    "text": "Die Posten sind A = (1 | 2), B = (5 | 4) und C = (4 | 7). Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Animation pfeilkette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+    "text": "Zwei Gruppen starten beim Posten A = (1 | 2). Gruppe 1 läuft zuerst [[vek 4; 2]], also 4 Kästchen nach rechts und 2 nach oben. Dann wechselt sie die Richtung und läuft [[vek −1; 3]] weiter. Gruppe 2 läuft von A aus geradlinig [[vek 3; 5]]. **Kommen beide am selben Punkt an?**\n\n[[Klick]]\n\n[[Animation pfeilkette]]\n\nGruppe 1 kommt nach dem ersten Stück zum Posten B, dann zum Posten C:\n\n~ B = A + [[vek 4; 2]] = (5 | 4)\n~ C = B + [[vek −1; 3]] = (4 | 7)\n\nGruppe 2:\n\n~ A + [[vek 3; 5]] = (1 + 3 | 2 + 5) = (4 | 7)\n\nJa, beide kommen in C = (4 | 7) an. Die zwei Teilstücke zusammen ergeben genau den direkten Weg:\n\n~ [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AB]] + [[→BC]] = [[→AC]]\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
    },
    {
     "typ": "text",
