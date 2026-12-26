@@ -6824,15 +6824,15 @@
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Weg als Fläche",
-    "text": "Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt es?**\n\n[[Klick]]\n\n20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Grenzwert der Summe vieler schmaler Rechtecke f(xᵢ) · Δx\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
+    "text": "Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt es?**\n\n[[Klick]]\n\n20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.\n\n[[Klick]]\n\nOhne Dreiecksformel nähert man die Fläche mit schmalen Rechtecken an. Die Rechtecke der **Untersumme** U bleiben unter dem Graphen, die der **Obersumme** O ragen darüber hinaus. Je mehr Streifen, desto näher rücken U und O an 25 m.\n\n[[Animation m8-streifen]]\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Untersumme und Obersumme nähern sich bei immer schmaleren Streifen demselben Wert. Dieser Grenzwert ist das Integral.\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
     "graphs": [
      {
       "x": "t in s",
@@ -6888,34 +6888,7 @@
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.\n\n[[Grafik 1]]",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 3.5,
-      "ymin": 0,
-      "ymax": 12,
-      "xstep": 0.5,
-      "ystep": 2,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^2",
-        "von": 0,
-        "bis": 3.45,
-        "fuell": {
-         "von": 0,
-         "bis": 3,
-         "farbe": "#1e8449",
-         "deck": 0.3
-        }
-       }
-      ],
-      "unter": "∫₀³ x² dx = F(3) − F(0) = 9: So groß ist die grüne Fläche unter f(x) = x²."
-     }
-    ]
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.\n\n[[Klick]]\n\n**Warum liefert eine Stammfunktion die Fläche?** Die Fläche A(x) von 0 bis x wächst umso schneller, je höher der Graph von f ist: A′(x) = f(x). Die Flächenfunktion A ist also selbst eine Stammfunktion von f.\n\n[[Animation flaechenfkt-x2]]"
    },
    {
     "typ": "text",
@@ -7234,8 +7207,8 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -7400,7 +7373,7 @@
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -7411,6 +7384,17 @@
       "ymax": 0.3,
       "xstep": 1,
       "ystep": 0.05,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
       "kurven": [
        {
         "stab": true,
@@ -7497,8 +7481,8 @@
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -7583,7 +7567,7 @@
    {
     "typ": "text",
     "titel": "μ, σ und die σ-Regeln",
-    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
+    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n**Probier es aus:** Verschiebe μ und verändere σ.\n\n[[Animation nv8-glocke]]\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
     "graphs": [
      {
       "x": "x",
@@ -7618,7 +7602,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Technologie",
-    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.",
+    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.\n\n[[Klick]]\n\n**Probier es aus:** Wähle die Fläche links von a, rechts von a oder zwischen a und b und verschiebe die Grenzen.\n\n[[Animation nv8-rechner]]",
     "graphs": [
      {
       "x": "Füllmenge in g",

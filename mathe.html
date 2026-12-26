@@ -12090,15 +12090,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-integral",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Integral",
   "beschr": "Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Weg als Fläche",
-    "text": "Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt es?**\n\n[[Klick]]\n\n20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Grenzwert der Summe vieler schmaler Rechtecke f(xᵢ) · Δx\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
+    "text": "Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt es?**\n\n[[Klick]]\n\n20 · 10 = 200 m. Das ist die Rechtecksfläche unter dem v-t-Graphen.\n\n[[Klick]]\n\n[[Grafik 1]]\n\nUnd wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.\n\n[[Klick]]\n\nOhne Dreiecksformel nähert man die Fläche mit schmalen Rechtecken an. Die Rechtecke der **Untersumme** U bleiben unter dem Graphen, die der **Obersumme** O ragen darüber hinaus. Je mehr Streifen, desto näher rücken U und O an 25 m.\n\n[[Animation m8-streifen]]\n\n> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Untersumme und Obersumme nähern sich bei immer schmaleren Streifen demselben Wert. Dieser Grenzwert ist das Integral.\n> **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall\n> ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie",
     "graphs": [
      {
       "x": "t in s",
@@ -12154,34 +12154,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Stammfunktion und Hauptsatz",
-    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.\n\n[[Grafik 1]]",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": 0,
-      "xmax": 3.5,
-      "ymin": 0,
-      "ymax": 12,
-      "xstep": 0.5,
-      "ystep": 2,
-      "kurven": [
-       {
-        "name": "f",
-        "f": "x^2",
-        "von": 0,
-        "bis": 3.45,
-        "fuell": {
-         "von": 0,
-         "bis": 3,
-         "farbe": "#1e8449",
-         "deck": 0.3
-        }
-       }
-      ],
-      "unter": "∫₀³ x² dx = F(3) − F(0) = 9: So groß ist die grüne Fläche unter f(x) = x²."
-     }
-    ]
+    "text": "Rückwärts gedacht: **Welche Funktion hat die Ableitung 3x²?**\n\n[[Klick]]\n\nx³, aber auch x³ + 5 oder x³ − 2. Die Zahl fällt beim Ableiten weg.\n\n> **Stammfunktion:** F′(x) = f(x). Alle Stammfunktionen unterscheiden sich nur um eine Zahl C.\n> | f(x) | F(x) |\n> | xⁿ (n ≠ −1) | [[xⁿ⁺¹ | n + 1]] |\n> | k | k · x |\n> | eˣ | eˣ |\n> | sin(x) | −cos(x) |\n> | cos(x) | sin(x) |\n> **Hauptsatz:** ∫ₐᵇ f(x) dx = F(b) − F(a)\n\n**Probier es aus:** ∫₀³ x² dx = ?\n\n[[Klick]]\n\nF(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9\n\n**Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.\n\n[[Klick]]\n\n**Warum liefert eine Stammfunktion die Fläche?** Die Fläche A(x) von 0 bis x wächst umso schneller, je höher der Graph von f ist: A′(x) = f(x). Die Flächenfunktion A ist also selbst eine Stammfunktion von f.\n\n[[Animation flaechenfkt-x2]]"
    },
    {
     "typ": "text",
@@ -12500,8 +12473,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
   "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -12666,7 +12639,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -12677,6 +12650,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
       "ymax": 0.3,
       "xstep": 1,
       "ystep": 0.05,
+      "xticks": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5,
+       6,
+       7,
+       8
+      ],
       "kurven": [
        {
         "stab": true,
@@ -12763,8 +12747,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-normalverteilung",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Normalverteilung",
   "beschr": "Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -12849,7 +12833,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "μ, σ und die σ-Regeln",
-    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
+    "text": "[[Grafik 1]]\n\nDrei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**\n\n[[Klick]]\n\nEin größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.\n\n**Probier es aus:** Verschiebe μ und verändere σ.\n\n[[Animation nv8-glocke]]\n\n[[Klick]]\n\nWie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:\n\n> | Bereich | Wahrschein­lichkeit | Beispiel μ = 500 g, σ = 4 g |\n> | μ ± σ | ≈ 68,3 % | 496 g bis 504 g |\n> | μ ± 2σ | ≈ 95,4 % | 492 g bis 508 g |\n> | μ ± 3σ | ≈ 99,7 % | 488 g bis 512 g |",
     "graphs": [
      {
       "x": "x",
@@ -12884,7 +12868,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechnen mit Technologie",
-    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.",
+    "text": "**Wie wahrscheinlich enthält eine Packung weniger als 498 g?** (μ = 500 g, σ = 4 g)\n\n[[Klick]]\n\n[[Grafik 1]]\n\n**Mit Technologie:** P(X < 498) ≈ 0,309, also etwa 31 %. In GeoGebra: Normal(500, 4, 498, true) oder der Wahrscheinlichkeitsrechner. Quantile: InversNormal(500, 4, 0.95) ≈ 506,58.\n\n> P(X ≤ a): Fläche **links** von a\n> P(X ≥ a) = 1 − P(X ≤ a)\n> P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)\n> **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)\n> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.\n\n[[Klick]]\n\n**Probier es aus:** Wähle die Fläche links von a, rechts von a oder zwischen a und b und verschiebe die Grenzen.\n\n[[Animation nv8-rechner]]",
     "graphs": [
      {
       "x": "Füllmenge in g",
@@ -15233,9 +15217,10 @@ function bbBahn(art,t,u){const x0=104,y0=50;
   if(art==='treffer')return{x:466-6*u,y:90+100*u*u,r:540+u*90};
   if(art==='ring')return{x:442-95*u,y:88+102*u-60*4*u*(1-u)*0.6,r:540-u*360};
   return{x:486-70*u,y:64+126*u*u,r:540-u*300}}
-function bbSim(box,modus){
+function bbSim(box,modus,wo){
+  const WO=Object.assign({n:10,p:0.6,eine:'1 Serie',hundert:'100 Serien',tausend:'1 000 Serien',nName:'Würfe pro Serie n',nText:' Würfe pro Serie',pName:'Trefferquote p',pText:' Trefferquote',serie:'Serie',serien:'Serien',keine:'Noch keine Serie',hat:'Eine Serie hat',wuerfe:'Würfe',quote:'Trefferquote',ja:'T',nein:'F',formel:'nach der Bernoulli-Formel'},wo||{});
   box.classList.add('par');const id='bb'+(++AB_N),pfad=modus==='pfad',vert=modus==='verteilung'||modus==='sigma',sig=modus==='sigma';
-  let n=10,p=0.6,folge=[],serien=[],busy=false,szene={arme:'unten',ges:'neutral',blase:'',ball:null,netz:0},cnt=[],summe=0;
+  let n=WO.n,p=WO.p,folge=[],serien=[],busy=false,szene={arme:'unten',ges:'neutral',blase:'',ball:null,netz:0},cnt=[],summe=0;
   const gd=document.createElement('div');gd.className='par-g bb-g';box.appendChild(gd);
   const d1=animCtl(box);d1.classList.add('anim-haupt');
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='zv-d';inf.append(pf,pd);box.appendChild(inf);
@@ -15266,11 +15251,11 @@ function bbSim(box,modus){
     const eineSerie=()=>{let x=0;folge=[];for(let i=0;i<n;i++){const t=wurf();folge.push(t);if(t)x++}cnt[x]++;summe+=x;serien.push(x)};
     const los=k=>{if(busy)return;if(ruhig()||k===1){for(let j=0;j<k;j++)eineSerie();mal();return}
       sperre(true);let rest=k;const pro=Math.max(1,Math.ceil(k/40));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eineSerie();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)};
-    knopf('1 Serie',()=>los(1),true);knopf('100 Serien',()=>los(100));knopf('1 000 Serien',()=>los(1000));
+    knopf(WO.eine,()=>los(1),true);knopf(WO.hundert,()=>los(100));knopf(WO.tausend,()=>los(1000));
     knopf('Neu starten',()=>{if(busy)return;neu();mal()});
     const d2=animCtl(box);
-    animSlider(d2,'Würfe pro Serie n',1,20,1,n,v=>'n = '+v+' Würfe pro Serie',v=>{if(n===v)return;n=v;neu();mal()});
-    animSlider(d2,'Trefferquote p',0.05,0.95,0.05,p,v=>'p = '+abZ(v,2)+' Trefferquote',v=>{if(Math.abs(p-v)<1e-9)return;p=v;neu();mal()});
+    animSlider(d2,WO.nName,1,20,1,n,v=>'n = '+v+WO.nText,v=>{if(n===v)return;n=v;neu();mal()});
+    animSlider(d2,WO.pName,0.05,0.95,0.05,p,v=>'p = '+abZ(v,2)+WO.pText,v=>{if(Math.abs(p-v)<1e-9)return;p=v;neu();mal()});
   }
   const neu=()=>{cnt=Array(n+1).fill(0);summe=0;serien=[];folge=[]};
   function malSerie(){const W=560;let s=bbSzene(szene);
@@ -15288,10 +15273,10 @@ function bbSim(box,modus){
   function malVert(lauf){const W=560,L=62,R=24,S=serien.length,mu=n*p,sg=Math.sqrt(n*p*(1-p));let s='';
     /* oben: die letzte Serie als Punkte */
     const dx=Math.min(26,(W-L-R-150)/n),r=Math.min(11,dx*0.44);
-    s+=svgT(L-50,30,esc(S?'Serie '+abZ(S,0)+':':'Noch keine Serie'),{s:15,b:1});
-    if(S){folge.forEach((v,i)=>{const cx=L+60+i*dx;s+=`<circle cx="${f1(cx)}" cy="25" r="${f1(r)}" fill="${v?'#abebc6':'#f5b7b1'}" stroke="${v?'#1e8449':'#b03a2e'}" stroke-width="1.5"/>`+(r>=9?svgT(cx,30,v?'T':'F',{s:12,b:1,a:'middle',c:v?'#145a32':'#78281f'}):'')});
+    s+=svgT(L-50,30,esc(S?WO.serie+' '+abZ(S,0)+':':WO.keine),{s:15,b:1});
+    if(S){folge.forEach((v,i)=>{const cx=L+60+i*dx;s+=`<circle cx="${f1(cx)}" cy="25" r="${f1(r)}" fill="${v?'#abebc6':'#f5b7b1'}" stroke="${v?'#1e8449':'#b03a2e'}" stroke-width="1.5"/>`+(r>=9?svgT(cx,30,v?WO.ja:WO.nein,{s:12,b:1,a:'middle',c:v?'#145a32':'#78281f'}):'')});
       s+=svgT(L+60+n*dx+6,30,esc('X = '+serien[S-1]),{s:15,b:1,c:'#1b2631'})}
-    if(sig&&S)s+=svgT(L-50,58,esc('Mittelwert aller Serien: '+abZ(summe/S,2)+' Treffer'),{s:15,b:1,c:'#1f6fb2'});
+    if(sig&&S)s+=svgT(L-50,58,esc('Mittelwert aller '+WO.serien+': '+abZ(summe/S,2)+' Treffer'),{s:15,b:1,c:'#1f6fb2'});
     /* Säulen und Striche */
     const T1=sig?108:92,B1=T1+212,P=[];for(let k=0;k<=n;k++)P.push(bbBin(n,p,k));
     const hmax=S?Math.max(...cnt.map(c=>c/S)):0,pm=Math.max(...P),yb=Math.min(1,Math.ceil(Math.max(pm,hmax)*10+0.3)/10);
@@ -15308,7 +15293,7 @@ function bbSim(box,modus){
     if(sig){const X=Xk(mu);s+=`<path d="M${f1(X)} ${B1+21} L${f1(X-8)} ${B1+35} L${f1(X+8)} ${B1+35} Z" fill="#1b2631"/>`+abT(X,B1+52,'E(X) = '+abZ(mu,2),{s:13})}
     s+=`<rect x="${L}" y="${T1-36}" width="14" height="12" fill="#7fb3d5" stroke="#1f6fb2"/>`+svgT(L+19,T1-25,'relative Häufigkeit',{s:13})+`<line x1="${L+156}" y1="${T1-30}" x2="${L+178}" y2="${T1-30}" stroke="#1b2631" stroke-width="3"/>`+svgT(L+184,T1-25,'Wahrscheinlichkeit P(X = k)',{s:13});
     const H=B1+(sig?64:46);
-    const al=`Simulation: ${abZ(S,0)} Serien mit je ${n} Würfen, Trefferquote ${abZ(p,2)}. `+(S?'Relative Häufigkeiten: '+cnt.map((c,k)=>k+': '+abZ(c/S,3)).join(', ')+'.':'Noch keine Serie.');
+    const al=`Simulation: ${abZ(S,0)} ${WO.serien} mit je ${n} ${WO.wuerfe==='Würfe'?'Würfen':WO.wuerfe}, ${WO.quote} ${abZ(p,2)}. `+(S?'Relative Häufigkeiten: '+cnt.map((c,k)=>k+': '+abZ(c/S,3)).join(', ')+'.':WO.keine+'.');
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
     return{S,mu,sg}}
   function mal(lauf){
@@ -15319,11 +15304,11 @@ function bbSim(box,modus){
       if(pfad){const a=nCr(n,k);pd.innerHTML=`Jede Folge mit genau ${k} Treffern hat die Wahrscheinlichkeit ${esc(bbProd(p,n,k))}. Solche Folgen gibt es ${richInline(`[[${n} über ${k}]]`)} = ${abZ(a,0)}. Also P(X = ${k}) = ${abZ(a,0)} · ${esc(bbProd(p,n,k))} ${esc(bbW(bbBin(n,p,k),3))}.`}
       else pd.textContent='Bisherige Serien: X = '+serien.slice(-12).join(', ')+(serien.length>12?' …':'');return}
     const {S,mu,sg}=malVert(lauf);if(lauf)return;
-    if(!S){pf.textContent=`Noch keine Serie. Eine Serie hat ${n} Würfe mit der Trefferquote ${abZ(p,2)}.`;pd.textContent=sig?`Erwartungswert E(X) = n · p = ${abZ(mu,2)}, Standardabweichung σ ${bbW(sg,2)}`:'Die schwarzen Striche zeigen die Wahrscheinlichkeiten nach der Bernoulli-Formel.';return}
-    const x=serien[S-1];pf.textContent=`${abZ(S,0)} ${S===1?'Serie':'Serien'}, zuletzt X = ${x}.`;
+    if(!S){pf.textContent=`${WO.keine}. ${WO.hat} ${n} ${WO.wuerfe} mit der ${WO.quote} ${abZ(p,2)}.`;pd.textContent=sig?`Erwartungswert E(X) = n · p = ${abZ(mu,2)}, Standardabweichung σ ${bbW(sg,2)}`:'Die schwarzen Striche zeigen die Wahrscheinlichkeiten '+WO.formel+'.';return}
+    const x=serien[S-1];pf.textContent=`${abZ(S,0)} ${S===1?WO.serie:WO.serien}, zuletzt X = ${x}.`;
     if(sig){const lo=Math.ceil(mu-sg-1e-9),hi=Math.floor(mu+sg+1e-9);let im=0;for(let k=Math.max(0,lo);k<=Math.min(n,hi);k++)im+=cnt[k];
-      pd.textContent=`Mittelwert ${abZ(summe/S,2)}, Erwartungswert E(X) = ${abZ(mu,2)}, σ ${bbW(sg,2)}. Im Band (X von ${Math.max(0,lo)} bis ${Math.min(n,hi)}) lagen ${abZ(100*im/S,0)} % der Serien.`}
-    else{let km=0;cnt.forEach((c,k)=>{if(c>cnt[km])km=k});pd.textContent=`Am häufigsten war bisher X = ${km} (relative Häufigkeit ${abZ(cnt[km]/S,3)}).`+(S>=1000?' Bei so vielen Serien liegen die Säulen meist nahe bei den Strichen.':'')}}
+      pd.textContent=`Mittelwert ${abZ(summe/S,2)}, Erwartungswert E(X) = ${abZ(mu,2)}, σ ${bbW(sg,2)}. Im Band (X von ${Math.max(0,lo)} bis ${Math.min(n,hi)}) lagen ${abZ(100*im/S,0)} % der ${WO.serien}.`}
+    else{let km=0;cnt.forEach((c,k)=>{if(c>cnt[km])km=k});pd.textContent=`Am häufigsten war bisher X = ${km} (relative Häufigkeit ${abZ(cnt[km]/S,3)}).`+(S>=1000?' Bei so vielen '+WO.serien+' liegen die Säulen meist nahe bei den Strichen.':'')}}
   neu();mal()}
 ANIM.basketball={unter:'Ben wirft eine Serie von 10 Freiwürfen. Er trifft jeden Wurf mit der Wahrscheinlichkeit 0,6. Unten steht für jeden Wurf T (Treffer) oder F (Fehlwurf).',init(box){bbSim(box,'serie')}};
 ANIM['basketball-pfad']={unter:'Unter jedem Wurf steht seine Wahrscheinlichkeit: 0,6 für einen Treffer, 0,4 für einen Fehlwurf. Nach der Multiplikationsregel ist das Produkt die Wahrscheinlichkeit genau dieser Folge.',init(box){bbSim(box,'pfad')}};
@@ -15955,47 +15940,48 @@ ANIM.dichte={unter:'Histogramm der Zustellzeiten: Jede Säule ist so hoch, dass 
    sigmaregeln: Bereiche μ ± σ, μ ± 2σ, μ ± 3σ bei beliebigem σ. nvrechner: Fläche links von a, rechts von a, zwischen a und b.
    quantil: Fläche links = p, Grenze k gesucht. nvintervall: symmetrischer Bereich um μ mit Wahrscheinlichkeit γ. */
 const nvD=(m,s,x)=>Math.exp(-0.5*((x-m)/s)**2)/(s*Math.sqrt(2*Math.PI));
-function nvBox(box,art){
-  box.classList.add('par');const id='nv'+(++AB_N);let mu=180,s=20,k=1,modus='links',a=150,b=200,p=0.9,g=0.9;
+function nvBox(box,art,c){
+  const C=Object.assign({mu:180,s:20,a:150,b:200,glx:[60,300,20],gmu:[150,210,5],gs:[10,30,1],gyb:0.045,gys:0.01,x:[100,260,20],yb:0.025,ys:0.01,sig:[10,25,1],ar:[100,260,1],dez:0,ex:'Masse x in g',was:'Anteil der Äpfel'},c||{});
+  box.classList.add('par');const id='nv'+(++AB_N);let mu=C.mu,s=C.s,k=1,modus='links',a=C.a,b=C.b,p=0.9,g=0.9;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
   const gl=art==='glocke';
-  if(gl){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Erwartungswert μ',150,210,5,mu,v=>'μ = '+abZ(v,0)+' g',v=>{mu=v;mal()});
-    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',10,30,1,s,v=>'σ = '+abZ(v,0)+' g',v=>{s=v;mal()})}
+  if(gl){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Erwartungswert μ',C.gmu[0],C.gmu[1],C.gmu[2],mu,v=>'μ = '+abZ(v,C.dez)+' g',v=>{mu=v;mal()});
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',C.gs[0],C.gs[1],C.gs[2],s,v=>'σ = '+abZ(v,C.dez)+' g',v=>{s=v;mal()})}
   if(art==='sigmaregeln'){const d=animCtl(box);abPresets(d,[['μ ± σ',1],['μ ± 2σ',2],['μ ± 3σ',3]],1,v=>{k=v;mal()});d.querySelector('.par-bsp').textContent='Bereich:';
-    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',10,25,1,s,v=>'σ = '+abZ(v,0)+' g',v=>{s=v;mal()})}
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Standardabweichung σ',C.sig[0],C.sig[1],C.sig[2],s,v=>'σ = '+abZ(v,C.dez)+' g',v=>{s=v;mal()})}
   if(art==='nvrechner'){const d=animCtl(box);abPresets(d,[['links von a','links'],['rechts von a','rechts'],['zwischen a und b','zw']],'links',v=>{modus=v;sb.parentNode.style.display=modus==='zw'?'':'none';mal()});d.querySelector('.par-bsp').textContent='Fläche:';
-    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Grenze a',100,260,1,a,v=>'a = '+abZ(v,0)+' g',v=>{a=v;mal()});
-    var sb=animSlider(d2,'Grenze b',100,260,1,b,v=>'b = '+abZ(v,0)+' g',v=>{b=v;mal()}).i;sb.parentNode.style.display='none'}
+    const d2=animCtl(box);d2.classList.add('par-sl');animSlider(d2,'Grenze a',C.ar[0],C.ar[1],C.ar[2],a,v=>'a = '+abZ(v,C.dez)+' g',v=>{a=v;mal()});
+    var sb=animSlider(d2,'Grenze b',C.ar[0],C.ar[1],C.ar[2],b,v=>'b = '+abZ(v,C.dez)+' g',v=>{b=v;mal()}).i;sb.parentNode.style.display='none'}
   if(art==='quantil'){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Fläche links p',0.01,0.99,0.01,p,v=>'p = '+abZ(v,2),v=>{p=v;mal()})}
   if(art==='nvintervall'){const d=animCtl(box);d.classList.add('par-sl');animSlider(d,'Wahrscheinlichkeit γ',0.5,0.99,0.01,g,v=>'γ = '+abZ(v,2),v=>{g=v;mal()})}
-  function mal(){const W=560,H=330,hoch=gl||art==='sigmaregeln',F=abFeld({W,L:62,R:20,T:34,B:292,xa:gl?60:100,xb:gl?300:260,ya:0,yb:hoch?0.045:0.025,xs:20,ys:0.01,id,ex:'Masse x in g',ey:'Dichte'});let q=F.s;const X=F.X,Y=F.Y,fx=x=>nvD(mu,s,x),x0=gl?60:100,x1=gl?300:260;
+  function mal(){const W=560,H=330,hoch=gl||art==='sigmaregeln',F=abFeld({W,L:62,R:20,T:34,B:292,xa:gl?C.glx[0]:C.x[0],xb:gl?C.glx[1]:C.x[1],ya:0,yb:hoch?C.gyb:C.yb,xs:gl?C.glx[2]:C.x[2],ys:hoch?C.gys:C.ys,id,ex:C.ex,ey:'Dichte'});let q=F.s;const X=F.X,Y=F.Y,fx=x=>nvD(mu,s,x),x0=gl?C.glx[0]:C.x[0],x1=gl?C.glx[1]:C.x[1];
     const strich=(x,t)=>{const d=x-mu,o=Math.abs(d)<0.5?{s:13}:{s:13,a:d<0?'end':'start'};return`<line x1="${f1(X(x))}" y1="${f1(Y(0))}" x2="${f1(X(x))}" y2="${f1(Y(fx(x)))}" stroke="#555" stroke-dasharray="4 3" stroke-width="1.4"/>`+(t?abT(X(x)+(Math.abs(d)<0.5?0:d<0?-7:7),Y(fx(x))-(Math.abs(d)<0.5?10:6),t,o):'')};
     let lo,hi,P,txt,lab='';
-    if(gl){q+=abKurve(x=>nvD(180,20,x),X,Y,x0,x1,id,'#aaa',2,'6 4');q+=abFlaeche(fx,X,Y,x0,x1,id,'#2ecc71',0.3);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);
+    if(gl){q+=abKurve(x=>nvD(C.mu,C.s,x),X,Y,x0,x1,id,'#aaa',2,'6 4');q+=abFlaeche(fx,X,Y,x0,x1,id,'#2ecc71',0.3);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);
       q+=strich(mu,'μ');[mu-s,mu+s].forEach(x=>{q+=`<circle cx="${f1(X(x))}" cy="${f1(Y(fx(x)))}" r="5" fill="#c0392b"/>`});
       q+=abT(X(mu-s)-8,Y(fx(mu-s))+4,'μ − σ',{a:'end',s:13,c:'#c0392b'})+abT(X(mu+s)+8,Y(fx(mu+s))+4,'μ + σ',{a:'start',s:13,c:'#c0392b'});
-      pf.textContent='μ = '+abZ(mu,0)+' g, σ = '+abZ(s,0)+' g';ps.textContent='Maximum bei x = '+abZ(mu,0)+', Wendestellen bei '+abZ(mu-s,0)+' und '+abZ(mu+s,0);
-      pd.className='par-d eins';pd.textContent='Höhe des Maximums: '+abZ(nvD(mu,s,mu),4)+'. Die grüne Fläche ist immer 1. Grau gestrichelt: μ = 180 g, σ = 20 g.';
-      lab='Glockenkurve mit μ = '+abZ(mu,0)+' g und σ = '+abZ(s,0)+' g';}
+      pf.textContent='μ = '+abZ(mu,C.dez)+' g, σ = '+abZ(s,C.dez)+' g';ps.textContent='Maximum bei x = '+abZ(mu,C.dez)+', Wendestellen bei '+abZ(mu-s,C.dez)+' und '+abZ(mu+s,C.dez);
+      pd.className='par-d eins';pd.textContent='Höhe des Maximums: '+abZ(nvD(mu,s,mu),4)+'. Die grüne Fläche ist immer 1. Grau gestrichelt: μ = '+abZ(C.mu,C.dez)+' g, σ = '+abZ(C.s,C.dez)+' g.';
+      lab='Glockenkurve mit μ = '+abZ(mu,C.dez)+' g und σ = '+abZ(s,C.dez)+' g';}
     else{
       if(art==='sigmaregeln'){lo=mu-k*s;hi=mu+k*s;P=normF(mu,s,hi)-normF(mu,s,lo);const kk=k===1?'σ':k+'σ';
         q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(lo,'μ − '+kk)+strich(hi,'μ + '+kk);
-        pf.textContent='σ = '+abZ(s,0)+' g: μ ± '+kk+' = '+abZ(lo,0)+' g bis '+abZ(hi,0)+' g';ps.textContent='Grüne Fläche = Anteil der Äpfel in diesem Bereich';
-        txt='P('+abZ(lo,0)+' ≤ X ≤ '+abZ(hi,0)+') ≈ '+abZ(100*P,1)+' %';}
+        pf.textContent='σ = '+abZ(s,C.dez)+' g: μ ± '+kk+' = '+abZ(lo,C.dez)+' g bis '+abZ(hi,C.dez)+' g';ps.textContent='Grüne Fläche = '+C.was+' in diesem Bereich';
+        txt='P('+abZ(lo,C.dez)+' ≤ X ≤ '+abZ(hi,C.dez)+') ≈ '+abZ(100*P,1)+' %';}
       if(art==='nvrechner'){let u=a,v=b;if(modus==='zw'&&u>v){u=b;v=a}
-        if(modus==='links'){lo=x0;hi=a;P=normF(mu,s,a);txt='P(X ≤ '+abZ(a,0)+') ≈ '+abZ(P,4)}
-        else if(modus==='rechts'){lo=a;hi=x1;P=1-normF(mu,s,a);txt='P(X ≥ '+abZ(a,0)+') = 1 − P(X ≤ '+abZ(a,0)+') ≈ '+abZ(P,4)}
-        else{lo=u;hi=v;P=normF(mu,s,v)-normF(mu,s,u);txt='P('+abZ(u,0)+' ≤ X ≤ '+abZ(v,0)+') = P(X ≤ '+abZ(v,0)+') − P(X ≤ '+abZ(u,0)+') ≈ '+abZ(P,4)}
+        const z=v=>abZ(v,C.dez);if(modus==='links'){lo=x0;hi=a;P=normF(mu,s,a);txt='P(X ≤ '+z(a)+') ≈ '+abZ(P,4)}
+        else if(modus==='rechts'){lo=a;hi=x1;P=1-normF(mu,s,a);txt='P(X ≥ '+z(a)+') = 1 − P(X ≤ '+z(a)+') ≈ '+abZ(P,4)}
+        else{lo=u;hi=v;P=normF(mu,s,v)-normF(mu,s,u);txt='P('+z(u)+' ≤ X ≤ '+z(v)+') = P(X ≤ '+z(v)+') − P(X ≤ '+z(u)+') ≈ '+abZ(P,4)}
         q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ');
         if(modus!=='zw')q+=strich(a,'a');else{q+=strich(a,'a');q+=strich(b,'b')}
-        pf.textContent='μ = 180 g, σ = 20 g';ps.textContent=modus==='links'?'Fläche links von a':modus==='rechts'?'Fläche rechts von a':'Fläche zwischen a und b';}
+        pf.textContent='μ = '+abZ(C.mu,C.dez)+' g, σ = '+abZ(C.s,C.dez)+' g';ps.textContent=modus==='links'?'Fläche links von a':modus==='rechts'?'Fläche rechts von a':'Fläche zwischen a und b';}
       if(art==='quantil'){hi=normQ(mu,s,p);q+=abFlaeche(fx,X,Y,x0,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(hi,'k');
         pf.textContent='Fläche links von k: '+abZ(100*p,0)+' %';ps.textContent='Gesucht ist die Grenze k mit P(X ≤ k) = '+abZ(p,2);
         txt='k ≈ '+abZ(hi,1)+' g';lo=x0}
       if(art==='nvintervall'){lo=normQ(mu,s,(1-g)/2);hi=2*mu-lo;q+=abFlaeche(fx,X,Y,lo,hi,id,'#2ecc71',0.45);q+=abKurve(fx,X,Y,x0,x1,id,'#1f4e9e',3);q+=strich(mu,'μ')+strich(lo,'μ − k')+strich(hi,'μ + k');
         pf.textContent='mittlere '+abZ(100*g,0)+' %: links und rechts bleiben je '+abZ(50*(1-g),1)+' %';ps.textContent='untere Grenze: Fläche links = '+abZ((1-g)/2,3);
-        txt=abZ(lo,1)+' g bis '+abZ(hi,1)+' g, also 180 ± '+abZ(mu-lo,1)+' g'}
+        txt=abZ(lo,1)+' g bis '+abZ(hi,1)+' g, also '+abZ(mu,C.dez)+' ± '+abZ(mu-lo,1)+' g'}
       pd.className='par-d ok';pd.textContent=txt;lab='Glockenkurve mit μ = '+abZ(mu,0)+' g und σ = '+abZ(s,0)+' g, grün gefärbt: '+(txt||'');}
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(lab)}">${q}</svg>`}
   mal()}
@@ -16389,6 +16375,48 @@ function kdWeg(){const W=560,L=62,R=24,T=34,B=262,SH=28,S1=304,S2=342,GR='#1e844
   return s}
 ANIM['ableitung-kub']={unter:ANIM.ableitungsgraph.unter,init(box){
   ANIM.ableitungsgraph.init(box);const b=[...box.querySelectorAll('button')].find(x=>/x³\s*[−-]\s*3x/.test(x.textContent));if(b)b.click()}};
+
+/* ---------- patch128: M8 mit den Animationen aus M6 und M7 (Johannes 26.12., 11:15) ----------
+   nv8-glocke, nv8-rechner: nvBox mit der Füllmenge μ = 500 g, σ = 4 g aus dem M8-Lernpfad.
+   m8-streifen: Untersumme und Obersumme für v(t) = 2t von 0 bis 5 s (Auto aus „Weg als Fläche“), U = 25 · (1 − 1/n), O = 25 · (1 + 1/n).
+   flaechenfkt-x2: Flächenfunktion, Vorlage x², rechte Grenze 3 (A(3) = 9 wie im Text).
+   m8-raten: Simulation aus M6 mit dem Rate-Test (10 Fragen, p = 0,25). */
+const NV8={mu:500,s:4,a:498,b:504,glx:[480,520,5],gmu:[490,510,1],gs:[2,6,0.5],gyb:0.21,gys:0.05,x:[486,514,2],yb:0.11,ys:0.02,sig:[2,6,0.5],ar:[486,514,0.5],dez:1,ex:'Füllmenge x in g',was:'Anteil der Packungen'};
+ANIM['nv8-glocke']={unter:'Füllmenge von Packungen: Verändere μ und σ. Rot: die Wendepunkte. Die grüne Fläche unter der Glockenkurve ist immer 1.',init(box){nvBox(box,'glocke',NV8)}};
+ANIM['nv8-rechner']={unter:'Füllmenge mit μ = 500 g und σ = 4 g: Wähle die Fläche und verschiebe die Grenzen.',init(box){nvBox(box,'nvrechner',NV8)}};
+ANIM['flaechenfkt-x2']={unter:ANIM.flaechenfkt.unter,init(box){ANIM.flaechenfkt.init(box);const b=[...box.querySelectorAll('button')].find(e=>e.textContent.trim()==='x²');if(b)b.click();const r=box.querySelector('input[type=range]');if(r){r.value=3;r.dispatchEvent(new Event('input'))}}};
+ANIM['m8-raten']={unter:'Jeder Test liefert einen Wert von X, die Anzahl der richtig geratenen Antworten. Blaue Säulen: relative Häufigkeiten deiner Tests. Schwarze Striche: P(X = k) nach der Formel. Mit den Reglern änderst du n und p.',
+  init(box){bbSim(box,'verteilung',{n:10,p:0.25,eine:'1 Test',hundert:'100 Tests',tausend:'1 000 Tests',nName:'Fragen pro Test n',nText:' Fragen pro Test',pName:'Trefferwahrscheinlichkeit p',pText:' Trefferwahrscheinlichkeit',serie:'Test',serien:'Tests',keine:'Noch kein Test',hat:'Ein Test hat',wuerfe:'Fragen',quote:'Trefferwahrscheinlichkeit',ja:'R',nein:'F',formel:'P(X = k)'})}};
+function m8Streifen(box){
+  box.classList.add('par');const id='ms'+(++AB_N);let n=5,art='b';const v=t=>2*t,T=5;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  animSlider(d,'Anzahl der Streifen n',1,50,1,n,x=>'n = '+Math.round(x)+' Streifen',x=>{n=Math.round(x);mal()});
+  const d2=animCtl(box);abPresets(d2,[['Untersumme','u'],['Obersumme','o'],['beide','b']],art,k=>{art=k;mal()});const sp=d2.querySelector('.par-bsp');if(sp)sp.textContent='Zeigen:';
+  function mal(){const W=560,H=336,F=abFeld({W,L:52,R:20,T:28,B:298,xa:0,xb:5.6,ya:0,yb:12,xs:1,ys:2,id,ex:'t in s',ey:'v in m/s'});let q=F.s;const X=F.X,Y=F.Y,dx=T/n,sw=n>25?0.5:1.2;
+    const Rq=(x,y0,w,h,c,st)=>h<=0?'':`<rect x="${f1(X(x))}" y="${f1(Y(y0+h))}" width="${f1(X(x+w)-X(x))}" height="${f1(Y(y0)-Y(y0+h))}" fill="${c}" fill-opacity=".45" stroke="${st}" stroke-width="${sw}"/>`;
+    const GR=['#2ecc71','#1e8449'],OR=['#f39c12','#b9770e'];
+    for(let i=0;i<n;i++){const a=i*dx,fa=v(a),fb=v(a+dx);
+      if(art==='o')q+=Rq(a,0,dx,fb,...OR);
+      if(art==='u'||art==='b')q+=Rq(a,0,dx,fa,...GR);
+      if(art==='b')q+=Rq(a,fa,dx,fb-fa,...OR)}
+    q+=abKurve(v,X,Y,0,5.6,id,'#1f4e9e',3);
+    q+=`<line x1="${f1(X(T))}" y1="${f1(Y(0))}" x2="${f1(X(T))}" y2="${f1(Y(11.6))}" stroke="#555" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+    q+=abT(X(5.45),Y(v(5.45))+22,'v',{c:'#1f4e9e',s:15,a:'start'});
+    const leg=[];if(art==='u'||art==='b')leg.push([GR,'Untersumme U']);if(art==='o')leg.push([OR,'Obersumme O']);if(art==='b')leg.push([OR,'Unterschied O − U']);
+    leg.forEach(([c,t],j)=>{const y=40+j*22;q+=`<rect x="80" y="${y}" width="16" height="14" fill="${c[0]}" fill-opacity=".55" stroke="${c[1]}"/>`+abT(102,y+12,t,{a:'start',s:13,c:'#333'})});
+    const U=25*(1-1/n),O=25*(1+1/n);
+    const txt={u:'Untersumme U = '+abZ(U,2)+' m',o:'Obersumme O = '+abZ(O,2)+' m',b:'U = '+abZ(U,2)+' m\u2003O = '+abZ(O,2)+' m'};
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von v(t) = 2t von 0 bis 5 s mit '+n+' Streifen der Breite '+abZ(dx,3)+' s. '+txt[art]+'.')}">${q}</svg>`;
+    pf.textContent=n+' Streifen, Breite Δt = '+abZ(dx,3)+' s';
+    ps.textContent=txt[art];
+    pd.className='par-d eins';
+    if(art==='u')pd.textContent='Die Rechtecke bleiben unter dem Graphen: U ist kleiner als der Weg 25 m.';
+    else if(art==='o')pd.textContent='Die Rechtecke ragen über den Graphen hinaus: O ist größer als der Weg 25 m.';
+    else pd.textContent='Der Weg 25 m liegt zwischen U und O. O − U = '+abZ(O-U,2)+' m wird mit mehr Streifen immer kleiner.'}
+  mal()}
+ANIM['m8-streifen']={unter:'Das Auto mit v(t) = 2t: Die Fläche unter dem Graphen von 0 bis 5 s, angenähert durch n gleich breite Rechtecke. Grün die Untersumme: Die Rechtecke bleiben unter dem Graphen. Orange der Teil, um den die Obersumme größer ist. Zieh den Regler.',init(box){m8Streifen(box)}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -17210,7 +17238,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18146,6 +18174,11 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
+  'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
+  'm8-streifen': { k: 'beide', sl: [10], t: '10 Streifen: Untersumme U = 22,5 m, Obersumme O = 27,5 m. Der Weg 25 m liegt dazwischen.' },
+  'flaechenfkt-x2': { k: 'x²', sl: [3], t: 'Oben f(x) = x², grün die Fläche von 0 bis 3, sie beträgt 9. Unten der Graph der Flächenfunktion A(x) = x³ : 3. Die Tangente in Q hat die Steigung f(3) = 9.' },
+  'm8-raten': { k: '1 000 Tests', t: '1000 Rate-Tests mit je 10 Fragen und p = 0,25: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Wahrscheinlichkeiten P(X = k)).' },
   'ableitung-kub': { k: 'Ganzen Graphen', sl: [-1.5], t: 'Oben der Graph von f(x) = x³ − 3x mit der Tangente in P, unten der Graph von f′(x) = 3x² − 3. Bei x = −1 und x = 1 ist die Tangente waagrecht, dort schneidet f′ die x-Achse.' },
   steigungsuche: { sl: [24] },
   linearisierung: { sl: [2], t: 'Blau das Modell, lila die Tangente in P: So ginge es weiter, wenn es ab P gleichmäßig weiterginge. Rot der Unterschied nach dem Schritt Δt.' },

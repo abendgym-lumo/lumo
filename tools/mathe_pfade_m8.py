@@ -1092,7 +1092,13 @@ T('Weg als Fläche', """Ein Auto fährt 10 s lang mit 20 m/s. **Wie weit kommt 
 
 Und wenn die Geschwindigkeit nicht konstant ist? Dann ist der Weg immer noch die **Fläche unter dem Graphen**, im Bild 25 m.
 
-> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Grenzwert der Summe vieler schmaler Rechtecke f(xᵢ) · Δx
+[[Klick]]
+
+Ohne Dreiecksformel nähert man die Fläche mit schmalen Rechtecken an. Die Rechtecke der **Untersumme** U bleiben unter dem Graphen, die der **Obersumme** O ragen darüber hinaus. Je mehr Streifen, desto näher rücken U und O an 25 m.
+
+[[Animation m8-streifen]]
+
+> **Bestimmtes Integral** ∫ₐᵇ f(x) dx: Untersumme und Obersumme nähern sich bei immer schmaleren Streifen demselben Wert. Dieser Grenzwert ist das Integral.
 > **Im Kontext:** Integral einer Änderungsrate = Gesamtänderung im Intervall
 > ∫ v(t) dt = Weg, ∫ Zuflussrate dt = zugeflossene Menge, ∫ Leistung dt = Energie""", [g_vt])
 
@@ -1122,7 +1128,11 @@ F(x) = [[x³ | 3]], also [[3³ | 3]] − [[0³ | 3]] = 9
 
 **Mit Technologie:** Integral(x^2, 0, 3) liefert 9, Integral(x^2) eine Stammfunktion.
 
-[[Grafik 1]]""", [g_stamm])
+[[Klick]]
+
+**Warum liefert eine Stammfunktion die Fläche?** Die Fläche A(x) von 0 bis x wächst umso schneller, je höher der Graph von f ist: A′(x) = f(x). Die Flächenfunktion A ist also selbst eine Stammfunktion von f.
+
+[[Animation flaechenfkt-x2]]""")
 
 g_fl = {'x': 'x', 'y': 'f(x)', 'xmin': -0.5, 'xmax': 2.5, 'ymin': -1.5, 'ymax': 3.5, 'xstep': 0.5, 'ystep': 0.5,
         'kurven': [{'name': 'f', 'f': 'x^2-1', 'von': -0.3, 'bis': 2.12, 'fuell': [{'von': 0, 'bis': 1, 'farbe': '#c0392b', 'deck': 0.3}, {'von': 1, 'bis': 2, 'farbe': '#1e8449', 'deck': 0.3}]}, {'p': [[2, 0], [2, 3]], 'farbe': '#888', 'strich': '3 4'}],
@@ -1158,8 +1168,8 @@ A(TK, ['m8-an-kontext-gondel'])
 A(MT, ['m8-an-stamm-bed', 'm8-an-int-regeln', 'm8-an-int-teile', 'm8-an-int-flaeche', 'm8-an-int-deuten', 'm8-an-int-param'])
 PFAD('integral', 'Integral',
      'Integral als Fläche und als Gesamtänderung, Stammfunktionen, Hauptsatz, Flächen unter und zwischen Graphen (AN 4). Etwa 45 Minuten.',
-     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-hue-int-t2', 'm8-an-pk-silo', 'm8-an-pk-int-param'], v=5,
-     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-an-hue-int-berechnen', 'm8-an-hue-int-weg', 'm8-an-hue-stamm-zuord', 'm8-an-pk-int-deuten', 'm8-an-hue-int-t2', 'm8-an-pk-silo', 'm8-an-pk-int-param'], v=6,
+     neu='Fassung 6: Animationen wie in M7: Untersumme und Obersumme beim Auto, Flächenfunktion für x² (A′ = f). Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 13 Statistik, Wahrscheinlichkeit, Binomialverteilung
 g_box = {'x': 'Lernzeit in Stunden pro Woche', 'y': '', 'xmin': 0, 'xmax': 12, 'ymin': 0, 'ymax': 2, 'xstep': 1, 'ystep': 2,
@@ -1196,7 +1206,7 @@ Mindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 
 > **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.
 > **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)""")
 
-g_bin = {'x': 'k (richtig geraten)', 'y': 'P(X = k)', 'xmin': -0.5, 'xmax': 8.5, 'ymin': 0, 'ymax': 0.3, 'xstep': 1, 'ystep': 0.05,
+g_bin = {'x': 'k (richtig geraten)', 'y': 'P(X = k)', 'xmin': -0.5, 'xmax': 8.5, 'ymin': 0, 'ymax': 0.3, 'xstep': 1, 'ystep': 0.05, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7, 8],
          'kurven': [{'stab': True, 'p': [[0, 0.056], [1, 0.188], [2, 0.282], [3, 0.25], [4, 0.146], [5, 0.058], [6, 0.016], [7, 0.003], [8, 0.0004]]}],
          'unter': 'X ~ B(10; 0,25): 10 Fragen mit je 4 Antworten, alles geraten. E(X) = 10 · 0,25 = 2,5.'}
 T('Binomialverteilung', """Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**
@@ -1212,7 +1222,13 @@ E(X) = n · p = 10 · 0,25 = 2,5
 > **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p
 > P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ
 > Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))
-> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)""", [g_bin])
+> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)
+
+[[Klick]]
+
+**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).
+
+[[Animation m8-raten]]""", [g_bin])
 
 A(KC, ['m8-ws-mittel-median', 'm-stat-median', 'm8-ws-gegen'], praes=False)
 T('Das Wichtigste auf einen Blick', """> Mittel reagiert auf Ausreißer, der Median nicht. Boxplot: Min, q₁, Median, q₃, Max
@@ -1226,8 +1242,8 @@ A(TK, ['m8-ws-kontext-heuschnupfen'])
 A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm6-b-modell', 'm6-b-term', 'm8-ws-binom-erw', 'm8-ws-binom-param'])
 PFAD('statistik', 'Statistik, Wahrscheinlichkeit und Binomialverteilung',
      'Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.',
-     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-hue-boxplot-luecke', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=5,
-     neu='Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m8-ws-baum', 'm8-ws-hue-laplace', 'm8-ws-hue-boxplot-luecke', 'm6-b-hoechstens', 'm6-t2-raten', 'm8-ws-pk-wuerfel', 'm8-ws-pk-mindestens'], v=6,
+     neu='Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 14 Normalverteilung (neu ab Mai 2027)
 g_nv = {'x': 'Füllmenge in g', 'y': 'Dichte', 'xmin': 486, 'xmax': 514, 'ymin': 0, 'ymax': 0.11, 'xstep': 4, 'ystep': 0.02,
@@ -1258,6 +1274,10 @@ Drei Glockenkurven. **Was haben μ und σ mit ihrer Lage und Form zu tun?**
 
 Ein größeres μ verschiebt die Glocke nach rechts. Ein größeres σ macht sie breiter und flacher, denn die Fläche bleibt immer 1.
 
+**Probier es aus:** Verschiebe μ und verändere σ.
+
+[[Animation nv8-glocke]]
+
 [[Klick]]
 
 Wie viel Fläche in der Nähe von μ liegt, ist bei jeder Normalverteilung gleich:
@@ -1283,7 +1303,13 @@ T('Rechnen mit Technologie', """**Wie wahrscheinlich enthält eine Packung wenig
 > P(X ≥ a) = 1 − P(X ≤ a)
 > P(a ≤ X ≤ b) = P(X ≤ b) − P(X ≤ a)
 > **Quantil:** gesucht ist x mit P(X ≤ x) = q (z. B. „die größten 10 %“: q = 0,9)
-> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.""", [g_nv3])
+> **Symmetrisches Intervall** mit 90 %: links und rechts bleiben je 5 %. Grenzen μ ± 1,645 · σ, hier 493,42 g bis 506,58 g.
+
+[[Klick]]
+
+**Probier es aus:** Wähle die Fläche links von a, rechts von a oder zwischen a und b und verschiebe die Grenzen.
+
+[[Animation nv8-rechner]]""", [g_nv3])
 
 g_bands = {'x': '', 'y': 'Dichte', 'xmin': 486, 'xmax': 514, 'ymin': 0, 'ymax': 0.11, 'xstep': 4, 'ystep': 0.02,
            'xticks': [488, 492, 496, 500, 504, 508, 512], 'xlab': ['μ − 3σ', 'μ − 2σ', 'μ − σ', 'μ', 'μ + σ', 'μ + 2σ', 'μ + 3σ'],
@@ -1303,5 +1329,5 @@ A(TK, ['m8-ws-kontext-led'])
 A(MT, ['m8-ws-nv-param-zuord', 'm8-ws-nv-ablesen', 'm8-ws-nv-regeln', 'm8-ws-nv-2aus5', 'm8-ws-nv-technik'])
 PFAD('normalverteilung', 'Normalverteilung',
      'Neu ab der Matura 2027: Dichtefunktion, Bedeutung von μ und σ, σ-Regeln, Wahrscheinlichkeiten und Quantile mit Technologie (WS 3.4, WS 3.5). Etwa 45 Minuten.',
-     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=5,
-     neu='Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-nv-sigma', 'm8-ws-hue-nv-intervall', 'm8-ws-hue-nv-graph', 'm8-ws-hue-nv-luecke', 'm8-ws-hue-nv-t2', 'm8-ws-pk-broetchen', 'm8-ws-pk-nv-param'], v=6,
+     neu='Fassung 6: Animationen wie in M7: Glockenkurve mit Reglern für μ und σ, Flächenrechner links, rechts und zwischen. Fassung 5: Tabelle der σ-Regeln passt aufs Handy. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
