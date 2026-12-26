@@ -129,7 +129,7 @@ function skHeft(pf, s, nr) {
   if (skBeweglich(s)) vor.forEach((b, i) => { vor[i] = b.replace(/ ?Im Bild (oben|unten|siehst)[^.?!]*\. ?/g, '').trim(); });
   const frage = vor.some(b => b.includes('?'));
   if (!merk.length && (!vor.length || !frage)) return '';
-  return `<section class="sk-e"><h2><b>${nr}</b> ${esc(s.titel || STEPTYP[s.typ])}</h2>${vor.length ? skRich(vor, s, true) + (frage ? skPlatz(null, 30) : '') : ''}${merk.length ? skRich(merk, s, !vor.length) : ''}</section>`;
+  return `<section class="sk-e"><h2><b>${nr}</b> ${(typeof stTi === 'function' ? stTi : esc)(s.titel || STEPTYP[s.typ])}</h2>${vor.length ? skRich(vor, s, true) + (frage ? skPlatz(null, 30) : '') : ''}${merk.length ? skRich(merk, s, !vor.length) : ''}</section>`;
 }
 /* ---------- Standbilder der Animationen ---------- */
 const SK_BILD = {};

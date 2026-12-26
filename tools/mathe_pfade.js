@@ -377,9 +377,9 @@
   "id": "v-m4-pfeile",
   "m": 4,
   "v": 2,
-  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "neu": "Fassung 2: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten; jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Pfeile",
-  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.",
+  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen, Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -418,26 +418,32 @@
    {
     "typ": "text",
     "titel": "Pfeile aneinanderhängen",
-    "text": "Die Posten sind A = (1 | 2), B = (5 | 4) und C = (4 | 7). Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Bild olauf-kette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+    "text": "Die Posten sind A = (1 | 2), B = (5 | 4) und C = (4 | 7). Gruppe 1 läuft von A über B nach C, Gruppe 2 direkt von A nach C. **Haben beide am Ende dieselbe Verschiebung geschafft?**\n\n[[Klick]]\n\n[[Animation pfeilkette]]\n\n~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]\n\nBeide Wege enden in C. Die Summe der beiden Vektoren ist der direkte Vektor von A nach C.\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
    },
    {
     "typ": "text",
     "titel": "Parallelogramm ergänzen",
-    "text": "Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Bild parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+    "text": "Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Animation parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = (1 − 1 | 2 + 3) = (0 | 5)\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Fliesenmuster",
+    "text": "Ein Fliesenboden besteht aus lauter gleichen Sechsecken. Bekannt sind die Ecken A = (1 | 2), B = (3 | 1), C = (5 | 2) und F = (1 | 4). **Wie berechnet man D, E und G, ohne abzulesen?**\n\n[[Bild parkett]]\n\n[[Klick]]\n\nAlle Fliesen sind gleich und nur verschoben. Darum gehören gleich lange, parallele und gleich gerichtete Seiten zum selben Vektor. Drei Vektoren genügen:\n\n| Seite | Vektor |\n| von A nach B | [[→u]] = B − A = [[vek 2; −1]] |\n| von B nach C | [[→v]] = C − B = [[vek 2; 1]] |\n| von A nach F | [[→w]] = F − A = [[vek 0; 2]] |\n\nJetzt hängt man die passenden Vektoren an bekannte Punkte:\n\n~ D = C + [[→w]] = (5 + 0 | 2 + 2) = (5 | 4)\n~ E = F + [[→v]] = (1 + 2 | 4 + 1) = (3 | 5)\n~ G = C + [[→u]] = (5 + 2 | 2 − 1) = (7 | 1)\n\nProbe: [[→ED]] = D − E = [[vek 2; −1]] = [[→u]]. Die Seite von E nach D ist parallel zur Seite von A nach B.\n\n> **Punkte in Mustern berechnen**\n> Gleich lange, parallele und gleich gerichtete Seiten gehören zum selben Vektor. Neue Punkte erhält man mit Punkt plus Vektor."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm",
+    "titel": "Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm, Muster",
     "aufgaben": [
      "m4-pp-punkt",
      "m4-pp-kette",
-     "m4-pp-parallelogramm"
+     "m4-pp-parallelogramm",
+     "m4-pp-parkett"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |\n| Pfeil | von Schaft (Anfang) zu Spitze (Ende), gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |\n| Pfeil | von Schaft (Anfang) zu Spitze (Ende), gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
    },
    {
     "typ": "aufgaben",
@@ -525,8 +531,8 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 3,
+  "neu": "Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -561,13 +567,13 @@
    },
    {
     "typ": "text",
-    "titel": "Warum gerade das Skalarprodukt?",
-    "text": "**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\nDie Pfeile von [[→a]] und [[→b]] beginnen im selben Punkt. Der Pfeil von [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
+    "titel": "Für Interessierte: Warum gerade das Skalarprodukt?",
+    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor: [[→a]] und [[→b]] stehen genau dann normal aufeinander, wenn [[→a]] · [[→b]] = 0 ist.\n\n**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\nDie Pfeile von [[→a]] und [[→b]] beginnen im selben Punkt. Der Pfeil von [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
    },
    {
     "typ": "text",
     "titel": "Die Kippregel",
-    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
+    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> Man vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Der neue Vektor steht normal auf dem alten.\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
    },
    {
     "typ": "text",
@@ -586,7 +592,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |\n| parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |\n| normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |\n| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern: [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |\n| Normalvektor | ein Vektor, der normal auf [[→a]] steht |\n\n**Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal."
    },
    {
     "typ": "aufgaben",

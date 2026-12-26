@@ -248,7 +248,7 @@ T('Pfeile aneinanderhängen', """Die Posten sind A = (1 | 2), B = (5 | 4) und C 
 
 [[Klick]]
 
-[[Bild olauf-kette]]
+[[Animation pfeilkette]]
 
 ~ [[→AB]] + [[→BC]] = [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]
 ~ [[→AC]] = C − A = [[vek 4 − 1; 7 − 2]] = [[vek 3; 5]]
@@ -265,7 +265,7 @@ T('Parallelogramm ergänzen', """Die Posten A = (1 | 2), B = (5 | 4) und C = (4 
 
 [[Klick]]
 
-[[Bild parallelogramm]]
+[[Animation parallelogramm]]
 
 Im Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].
 
@@ -277,9 +277,35 @@ Probe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].
 > ~ D = A + [[→BC]]
 > Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn.""")
 
-A('Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm', ['m4-pp-punkt', 'm4-pp-kette', 'm4-pp-parallelogramm'])
+T('Ein Fliesenmuster', """Ein Fliesenboden besteht aus lauter gleichen Sechsecken. Bekannt sind die Ecken A = (1 | 2), B = (3 | 1), C = (5 | 2) und F = (1 | 4). **Wie berechnet man D, E und G, ohne abzulesen?**
 
-T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+[[Bild parkett]]
+
+[[Klick]]
+
+Alle Fliesen sind gleich und nur verschoben. Darum gehören gleich lange, parallele und gleich gerichtete Seiten zum selben Vektor. Drei Vektoren genügen:
+
+| Seite | Vektor |
+| von A nach B | [[→u]] = B − A = [[vek 2; −1]] |
+| von B nach C | [[→v]] = C − B = [[vek 2; 1]] |
+| von A nach F | [[→w]] = F − A = [[vek 0; 2]] |
+
+Jetzt hängt man die passenden Vektoren an bekannte Punkte:
+
+~ D = C + [[→w]] = (5 + 0 | 2 + 2) = (5 | 4)
+~ E = F + [[→v]] = (1 + 2 | 4 + 1) = (3 | 5)
+~ G = C + [[→u]] = (5 + 2 | 2 − 1) = (7 | 1)
+
+Probe: [[→ED]] = D − E = [[vek 2; −1]] = [[→u]]. Die Seite von E nach D ist parallel zur Seite von A nach B.
+
+> **Punkte in Mustern berechnen**
+> Gleich lange, parallele und gleich gerichtete Seiten gehören zum selben Vektor. Neue Punkte erhält man mit Punkt plus Vektor.""")
+
+A('Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm, Muster', ['m4-pp-punkt', 'm4-pp-kette', 'm4-pp-parallelogramm', 'm4-pp-parkett'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild pp-ueberblick]]
+
+| Begriff | Bedeutung und Beispiel |
 | Punkt | ein Ort, z. B. A = (1 | 2) |
 | Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |
 | Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |
@@ -289,15 +315,16 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Punkt plus Vektor | B = A + [[→AB]] |
 | Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |
 | Parallelogramm ABCD | D = A + [[→BC]] |
+| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |
 
 **Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen.""")
 
 A('Selbsttest', ['m4-pp-st-zuord', 'm4-pp-st-luecke', 'm4-pp-st-olauf'])
 
-PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
+PFADE.append({'id': 'v-m4-pfeile', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten; jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.',
               'titel': 'Punkte und Pfeile',
               'beschr': 'Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, '
-                        'Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen (AG 3.2, AG 3.3). Etwa 40 Minuten.',
+                        'Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen, Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -507,7 +534,9 @@ Das Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander,
 
 [[Animation normal]]""")
 
-T('Warum gerade das Skalarprodukt?', """**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**
+T('Für Interessierte: Warum gerade das Skalarprodukt?', """Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor: [[→a]] und [[→b]] stehen genau dann normal aufeinander, wenn [[→a]] · [[→b]] = 0 ist.
+
+**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**
 
 [[Klick]]
 
@@ -542,6 +571,7 @@ Man vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen
 Der Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.
 
 > **Kippregel**
+> Man vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Der neue Vektor steht normal auf dem alten.
 > ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)
 > ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)
 > Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor.""")
@@ -568,14 +598,14 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Länge (Betrag) | |[[→a]]| = √(a₁² + a₂²), z. B. |[[→AB]]| = √(12² + 9²) = 15 |
 | parallel | [[→b]] = r · [[→a]], z. B. [[vek 12; 9]] = 3 · [[vek 4; 3]] |
 | normal (orthogonal) | [[→a]] · [[→b]] = 0, z. B. [[vek 12; 9]] · [[vek −6; 8]] = 0 |
-| Kippregel | [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |
+| Kippregel | Koordinaten tauschen, bei einer das Vorzeichen ändern: [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]], z. B. [[vek 4; 3]] ⊥ [[vek −3; 4]] |
 | Normalvektor | ein Vektor, der normal auf [[→a]] steht |
 
 **Typische Fehler:** bei der Länge die Koordinaten addieren (12 + 9 statt √(12² + 9²)); (−8)² = −64 rechnen; beim Kippen nur das Vorzeichen ändern, ohne die Koordinaten zu vertauschen; parallel und normal verwechseln: Ein Vielfaches ist parallel, ein Skalarprodukt 0 bedeutet normal.""")
 
 A('Selbsttest', ['m4-ln-st-zuord', 'm4-ln-st-luecke', 'm4-ln-st-robot'])
 
-PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
+PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.',
               'titel': 'Länge, Parallelität und Orthogonalität',
               'beschr': 'Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 '
                         'mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.',
