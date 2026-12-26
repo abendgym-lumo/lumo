@@ -6426,6 +6426,33 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M8 Vektoren (patch127): Schreibweise wie in M4 */
+ 'm8-vadd':{h:270,alt:'Gitter mit drei Pfeilen. Blau a gleich 4, 1 vom Ursprung aus. Rot b gleich 1, 2 an der Spitze von a angehängt. Grün die Summe a plus b gleich 5, 3 vom Ursprung zur Spitze von b.',
+  svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:4,u:48,ox:40,oy:240}),X=F.X,Y=F.Y;let s=F.s;const O=[0,0],A=[4,1],C=[5,3];
+   s+=vkPf(X,Y,O,C,'#1e8449',3.2)+vkPf(X,Y,O,A,'#1f4e9e',3.2)+vkPf(X,Y,A,C,'#c0392b',3.2);
+   s+=vkName(X(2.3),Y(0.55)+22,'a',{s:16,c:'#1f4e9e',b:1})+vkName(X(4.5)+16,Y(2)+6,'b',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(X(2.2)-10,Y(1.4)-8,'Summe',{s:13,c:'#1e8449',b:1,a:'end'});
+   const q=(y,n,v,c)=>{const sp=vkSpalte(452,y,v,c,15);return vkName(384,y+6,n,{s:16,c,b:1,a:'start'})+svgT(404,y+6,'=',{s:15})+sp.s};
+   s+=q(50,'a',['4','1'],'#1f4e9e')+q(118,'b',['1','2'],'#c0392b');
+   s+=vkName(372,192,'a',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(390,192,'+',{s:15,c:'#1e8449'})+vkName(402,192,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(420,192,'=',{s:15})+vkSpalte(470,186,['5','3'],'#1e8449',15).s;
+   return s}},
+ 'm8-vpunkt':{h:270,alt:'Gitter mit den Punkten A(1 | 1) und B(4 | 3). Blauer Pfeil von A nach B, der Vektor AB gleich 3, 2. Rot gestrichelt von A aus der Normalvektor n gleich minus 2, 3, gekippt um 90 Grad.',
+  svg:()=>{const F=vkGitter({x0:-2,x1:5,y0:0,y1:5,u:42,ox:30,oy:240}),X=F.X,Y=F.Y;let s=F.s;const A=[1,1],B=[4,3],N=[-1,4];
+   s+=vkPf(X,Y,A,B,'#1f4e9e',3.2)+vkPf(X,Y,A,N,'#c0392b',2.6,'7 5')+vkRW(X,Y,A,[3,2],[-2,3],'#c0392b')+vkPkt(X,Y,A,'A','#222','ur')+vkPkt(X,Y,B,'B','#222','r');
+   s+=vkName(X(2.5)-8,Y(2)-8,'AB',{s:15,c:'#1f4e9e',b:1,a:'end'})+vkName(X(0)-6,Y(2.5)-4,'n',{s:16,c:'#c0392b',b:1,a:'end'});
+   const sp=(x,y,v,c)=>vkSpalte(x,y,v,c,15).s;
+   s+=vkName(350,58,'AB',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(378,58,'= B − A =',{s:15})+sp(478,52,['3','2'],'#1f4e9e');
+   s+=vkName(350,128,'n',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(366,128,'=',{s:15})+sp(410,122,['−2','3'],'#c0392b')+svgT(440,128,'(gekippt)',{s:13,c:'#555',a:'start'});
+   s+=vkName(350,200,'AB',{s:15,b:1,a:'start'})+svgT(374,200,'·',{s:15})+vkName(384,200,'n',{s:15,b:1,a:'start'})+svgT(400,200,'= 3 · (−2) + 2 · 3 = 0',{s:14,a:'start'});
+   return s}},
+ 'm8-gerade':{h:250,alt:'Gitter mit der Geraden g durch P(1 | 2) mit dem Richtungsvektor r gleich 2, 1. Die Punkte für t gleich 0, 1 und 2 liegen bei (1 | 2), (3 | 3) und (5 | 4).',
+  svg:()=>{const F=vkGitter({x0:-1,x1:7,y0:0,y1:5,u:36,ox:30,oy:220}),X=F.X,Y=F.Y;let s=F.s;const g=x=>0.5*x+1.5;
+   s+=svgL(X(-1),Y(g(-1)),X(7),Y(g(7)),'#1f4e9e',1.6,'7 5')+vkPf(X,Y,[1,2],[3,3],'#c0392b',3.2);
+   [[1,2,'t = 0'],[3,3,'t = 1'],[5,4,'t = 2']].forEach(([x,y,t])=>{s+=`<circle cx="${f1(X(x))}" cy="${f1(Y(y))}" r="4.5" fill="#1f4e9e"/>`+abT(X(x)+4,Y(y)+20,t,{s:13,a:'start'})});
+   s+=vkName(X(2)-2,Y(2.5)-10,'r',{s:16,c:'#c0392b',b:1})+abT(X(7)-4,Y(g(7))-10,'g',{s:15,a:'end',c:'#1f4e9e'});
+   s+=svgT(352,52,'g: X = P + t ·',{s:15,a:'start'})+vkName(460,52,'r',{s:16,c:'#c0392b',b:1,a:'start'});
+   s+=svgT(352,100,'P = (1 | 2)',{s:15,a:'start'})+vkName(352,150,'r',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(368,150,'=',{s:15})+vkSpalte(410,144,['2','1'],'#c0392b',15).s;
+   s+=svgT(352,206,'jedes t ∈ ℝ: ein Punkt',{s:13,a:'start',c:'#555'});
+   return s}},
  /* M8 Kurvendiskussion (patch126) */
  'kd-weg':{h:384,alt:'Höhenprofil f von x gleich 0 bis 6 km. Bis zum Gipfel H(4 | 800) ist der Graph grün (f steigt), danach rot (f fällt). Wendepunkt W(2 | 400). Darunter zwei Leisten: f′ ist plus von 0 bis 4, null bei 4 und minus von 4 bis 6. f″ ist plus von 0 bis 2 (linksgekrümmt), null bei 2 und minus von 2 bis 6 (rechtsgekrümmt).',svg:kdWeg},
  /* M4 Geraden in Parameterform (patch124): Segelboot auf dem See, 1 Kästchen = 1 km */

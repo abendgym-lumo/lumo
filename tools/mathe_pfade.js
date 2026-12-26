@@ -6362,316 +6362,25 @@
  {
   "id": "v-m8-vektoren",
   "m": 8,
-  "v": 3,
-  "neu": "Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 4,
+  "neu": "Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Vektoren und Geraden",
   "beschr": "Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Rechnen mit Vektoren",
-    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren:\nM = (20, 30, 10) und P = (12, 1, 8)\nM · P = 20 · 12 + 30 · 1 + 10 · 8 = 240 + 30 + 80 = 350 €\n\n[[Grafik 1]]\n\n> **Vektor:** Liste von Zahlen, z. B. (20, 30, 10). Gerechnet wird Koordinate für Koordinate.\n> **Addition:** (a₁, a₂) + (b₁, b₂) = (a₁ + b₁, a₂ + b₂)\n> **Vielfaches:** 2 · (3, 1) = (6, 2), gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** a · b = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -0.5,
-      "xmax": 7.02,
-      "ymin": -0.5,
-      "ymax": 3.5,
-      "xstep": 1,
-      "ystep": 1,
-      "xticks": [
-       0,
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7
-      ],
-      "yticks": [
-       0,
-       1,
-       2,
-       3
-      ],
-      "kurven": [
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          4,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          3.687,
-          1.065
-         ],
-         [
-          4,
-          1
-         ],
-         [
-          3.754,
-          0.795
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4,
-          1
-         ],
-         [
-          5,
-          3
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4.747,
-          2.805
-         ],
-         [
-          5,
-          3
-         ],
-         [
-          4.996,
-          2.68
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          0,
-          0
-         ],
-         [
-          5,
-          3
-         ]
-        ],
-        "farbe": "#1e8449",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4.681,
-          2.971
-         ],
-         [
-          5,
-          3
-         ],
-         [
-          4.825,
-          2.732
-         ]
-        ],
-        "farbe": "#1e8449",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": 2.2,
-        "y": 0.55,
-        "t": "a = (4, 1)",
-        "pos": "ur",
-        "punkt": false
-       },
-       {
-        "x": 4.55,
-        "y": 2,
-        "t": "b = (1, 2)",
-        "pos": "r",
-        "punkt": false
-       },
-       {
-        "x": 2.2,
-        "y": 1.45,
-        "t": "a + b = (5, 3)",
-        "pos": "ol",
-        "punkt": false
-       }
-      ],
-      "unter": "Vektoren addieren heißt Pfeile aneinanderhängen: (4, 1) + (1, 2) = (5, 3)."
-     }
-    ]
+    "text": "Ein Café bestellt 20 kg Kaffee, 30 kg Zucker und 10 kg Kakao. Die Preise pro kg sind 12 €, 1 € und 8 €. **Was kostet alles zusammen?**\n\n[[Klick]]\n\nMengen und Preise als Vektoren: [[→M]] = [[vek 20; 30; 10]] und [[→P]] = [[vek 12; 1; 8]]\n\n~ [[→M]] · [[→P]] = 20 · 12 + 30 · 1 + 10 · 8\n~ = 240 + 30 + 80 = 350\n\nAlles zusammen kostet 350 €. Geometrisch sind Vektoren in der Ebene Pfeile, Addieren heißt Pfeile aneinanderhängen:\n\n[[Bild m8-vadd]]\n\n> **Vektor:** Liste von Zahlen, z. B. [[vek 20; 30; 10]]. Gerechnet wird Koordinate für Koordinate.\n> **Addition:** [[vek a₁; a₂]] + [[vek b₁; b₂]] = [[vek a₁ + b₁; a₂ + b₂]]\n> **Vielfaches:** 2 · [[vek 3; 1]] = [[vek 6; 2]], gleiche Richtung, doppelte Länge\n> **Skalarprodukt:** [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + … Das Ergebnis ist eine **Zahl**, kein Vektor."
    },
    {
     "typ": "text",
     "titel": "Vom Punkt zum Vektor",
-    "text": "[[Grafik 1]]\n\n**Wie kommt man von A(1 | 1) nach B(4 | 3)?**\n\n[[Klick]]\n\n3 nach rechts, 2 nach oben: AB = B − A = (4 − 1, 3 − 1) = (3, 2)\n\n> **Vektor zwischen zwei Punkten:** AB = B − A („Spitze minus Schaft“)\n> **Länge (Betrag):** |AB| = √(3² + 2²) = √13 ≈ 3,61\n> **Mittelpunkt** der Strecke AB: M = [[1 | 2]] · (A + B)\n> **Normal** stehen zwei Vektoren, wenn a · b = 0. In ℝ²: (a₁, a₂) normal ist (−a₂, a₁). Zu (3, 2) also (−2, 3).",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -2,
-      "xmax": 8.35,
-      "ymin": -1,
-      "ymax": 4.5,
-      "xstep": 1,
-      "ystep": 1,
-      "xticks": [
-       -2,
-       -1,
-       0,
-       1,
-       2,
-       3,
-       4,
-       5,
-       6,
-       7,
-       8
-      ],
-      "kurven": [
-       {
-        "p": [
-         [
-          1,
-          1
-         ],
-         [
-          4,
-          3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          3.6,
-          2.97
-         ],
-         [
-          4,
-          3
-         ],
-         [
-          3.82,
-          2.64
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          1,
-          1
-         ],
-         [
-          -1,
-          4
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": "7 5"
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": 1,
-        "t": "A(1 | 1)",
-        "pos": "ur"
-       },
-       {
-        "x": 4,
-        "y": 3,
-        "t": "B(4 | 3)",
-        "pos": "r"
-       },
-       {
-        "x": 2.5,
-        "y": 2,
-        "t": "AB = (3, 2)",
-        "pos": "ol",
-        "punkt": false
-       },
-       {
-        "x": -0.2,
-        "y": 2.8,
-        "t": "(−2, 3)",
-        "pos": "r",
-        "punkt": false
-       }
-      ],
-      "unter": "Der Vektor AB = B − A = (3, 2). Rot gestrichelt: der Normalvektor (−2, 3)."
-     }
-    ]
+    "text": "**Wie kommt man von A = (1 | 1) nach B = (4 | 3)?**\n\n[[Klick]]\n\n3 nach rechts, 2 nach oben:\n\n~ [[→AB]] = B − A = [[vek 4 − 1; 3 − 1]] = [[vek 3; 2]]\n\nKippt man [[→AB]] um 90°, erhält man einen Normalvektor [[→n]] = [[vek −2; 3]]:\n\n[[Bild m8-vpunkt]]\n\n> **Vektor zwischen zwei Punkten:** [[→AB]] = B − A („Spitze minus Schaft“)\n> **Länge (Betrag):** |[[→AB]]| = √(3² + 2²) = √13 ≈ 3,61\n> **Mittelpunkt** der Strecke AB: M = [[1 | 2]] · (A + B)\n> **Normal** stehen zwei Vektoren, wenn [[→a]] · [[→b]] = 0. In ℝ² ist [[vek −a₂; a₁]] normal zu [[vek a₁; a₂]] (Kippregel)."
    },
    {
     "typ": "text",
     "titel": "Geraden",
-    "text": "[[Grafik 1]]\n\n> **Parameterform:** X = P + t · g mit Punkt P und Richtungsvektor g. Geht in ℝ² und in ℝ³.\n> **Normalvektorform** (nur in ℝ²): n · X = n · P. Mit n = (a, b) heißt das a · x + b · y = c.\n> Beispiel: n = (−1, 2) steht normal auf (2, 1). Mit P(1 | 2): −x + 2y = 3\n> **Lage zweier Geraden:** Richtungsvektoren parallel? Dann parallel oder ident (liegt ein Punkt der einen auf der anderen?). Sonst schneiden sie einander, in ℝ³ können sie auch **windschief** sein.\n\n**Kurz nachgedacht:** Liegt der Punkt Q(7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1, 2) + 3 · (2, 1) = (7, 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "y",
-      "xmin": -1,
-      "xmax": 7,
-      "ymin": -1,
-      "ymax": 5,
-      "xstep": 1,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "g",
-        "f": "0.5*x+1.5"
-       }
-      ],
-      "marken": [
-       {
-        "x": 1,
-        "y": 2,
-        "t": "t = 0",
-        "pos": "ul"
-       },
-       {
-        "x": 3,
-        "y": 3,
-        "t": "t = 1",
-        "pos": "ul"
-       },
-       {
-        "x": 5,
-        "y": 4,
-        "t": "t = 2",
-        "pos": "ul"
-       }
-      ],
-      "unter": "g: X = (1, 2) + t · (2, 1). Jeder Wert von t liefert einen Punkt der Geraden."
-     }
-    ]
+    "text": "[[Bild m8-gerade]]\n\n> **Parameterform:** X = P + t · [[→r]] mit Punkt P und Richtungsvektor [[→r]]. Geht in ℝ² und in ℝ³.\n> **Normalvektorform** (nur in ℝ²): [[→n]] · X = [[→n]] · P. Mit [[→n]] = [[vek a; b]] heißt das a · x + b · y = c.\n> Beispiel: [[→n]] = [[vek −1; 2]] steht normal auf [[vek 2; 1]]. Mit P = (1 | 2): −x + 2y = 3\n> **Lage zweier Geraden:** Richtungsvektoren parallel? Dann parallel oder ident (liegt ein Punkt der einen auf der anderen?). Sonst schneiden sie einander, in ℝ³ können sie auch **windschief** sein.\n\n**Kurz nachgedacht:** Liegt der Punkt Q = (7 | 5) auf g?\n\n[[Klick]]\n\nJa: Für t = 3 ist (1 | 2) + 3 · [[vek 2; 1]] = (7 | 5). Probe mit der Normalvektorform: −7 + 2 · 5 = 3"
    },
    {
     "typ": "aufgaben",
@@ -6686,7 +6395,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> | Rechnung | Ergebnis | Bedeutung |\n> | B − A | Vektor | von A nach B |\n> | √(v₁² + v₂²) | Zahl | Länge des Vektors |\n> | [[1 | 2]] · (A + B) | Punkt | Mittelpunkt von AB |\n> | a · b = 0 | | a und b stehen normal |\n> | X = P + t · g | Gerade | Parameterform |\n\n**Matura-Tipp:** Bei Vektoren im Kontext (Stückzahlen, Preise) immer fragen: Was steht in den Koordinaten? Das Skalarprodukt aus Mengen und Preisen ist der Gesamtpreis."
+    "text": "> | Rechnung | Ergebnis | Bedeutung |\n> | B − A | Vektor | von A nach B |\n> | √(v₁² + v₂²) | Zahl | Länge des Vektors |\n> | [[1 | 2]] · (A + B) | Punkt | Mittelpunkt von AB |\n> | [[→a]] · [[→b]] = 0 | | [[→a]] und [[→b]] stehen normal |\n> | X = P + t · [[→r]] | Gerade | Parameterform |\n\n**Matura-Tipp:** Bei Vektoren im Kontext (Stückzahlen, Preise) immer fragen: Was steht in den Koordinaten? Das Skalarprodukt aus Mengen und Preisen ist der Gesamtpreis."
    },
    {
     "typ": "aufgaben",
