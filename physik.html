@@ -7282,6 +7282,54 @@ ANIM.qgwurf={unter:'Mia wirft den Ball mit 20 m/s senkrecht nach oben. Wir rechn
   const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
   mal();text()}};
 
+/* ANIM.qgturm (M3 Lernpfad 2): Mia wirft den Ball von der Plattform (15 m) mit 10 m/s senkrecht nach oben,
+   er fällt am Turm vorbei auf die Wiese. Höhe ≈ 15 + 10 · t − 5 · t², Schritte t = 1 bis 3 s. */
+ANIM.qgturm={unter:'Mia steht auf der Plattform des Aussichtsturms, 15 m über der Wiese, und wirft den Ball mit 10 m/s senkrecht nach oben. Er fällt am Turm vorbei auf die Wiese. Jeder Knopfdruck zeigt eine weitere Sekunde. Blass bleiben die Orte nach jeder ganzen Sekunde, links beim Hinauf-, rechts beim Herunterfliegen. Gerechnet mit g ≈ 10 m/s² und ohne Luftwiderstand.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const YB=306,PX=12,XA=212,XB=262,TE=3;/* Boden bei y = 306, 12 px pro Meter, 20 m bei y = 66 */
+  let k=0,tt=null,busy=false;
+  const h=t=>15+10*t-5*t*t,yv=m=>YB-m*PX;
+  function mal(){let s='';
+    s+=`<rect x="0" y="${YB}" width="560" height="${330-YB}" fill="#d5f5e3"/>`+svgL(0,YB,560,YB,'#1e8449',2);
+    /* Turm bis 15 m, Plattform mit Geländer */
+    s+=`<rect x="104" y="${yv(15)+4}" width="52" height="${YB-yv(15)-4}" fill="#f2f3f4" stroke="#7b7d7d" stroke-width="2"/>`;
+    for(let m=2.5;m<15;m+=2.5)s+=svgL(104,yv(m),156,yv(m),'#d0d3d4',1.2);
+    s+=`<path d="M104 ${yv(15)+4} L156 ${YB} M156 ${yv(15)+4} L104 ${YB}" stroke="#e5e7e9" stroke-width="1.5"/>`;
+    s+=`<rect x="96" y="${yv(15)}" width="${XA-14-96}" height="5" fill="#7b7d7d"/>`+svgL(98,yv(15),98,yv(15)-18,'#7b7d7d',2)+svgL(98,yv(15)-18,128,yv(15)-18,'#7b7d7d',2);
+    s+=qgMia(170,yv(15),0.7);
+    /* Maßstab: Höhe über der Wiese */
+    s+=svgL(70,yv(0),70,yv(20),'#1b2631',2);
+    for(let m=0;m<=20;m+=5){s+=svgL(64,yv(m),76,yv(m),'#1b2631',1.6);s+=svgT(58,yv(m)+(m===0?-4:5),m+' m',{s:13,a:'end',c:'#333'})}
+    s+=svgT(20,28,'Höhe',{s:14,b:1,c:'#333'});
+    const xo=i=>i<=1?XA:XB;
+    for(let i=1;i<=k;i++){if(i===k&&tt!=null)break;const m=h(i),aktuell=i===k;
+      s+=qgBall(xo(i),yv(m)-(m===0?10:0),10,aktuell?1:0.35);
+      s+=svgT(xo(i)+(i<=1?-16:16),yv(m)+(m===0?-6:5),`${i} s: ${m} m`,{s:14,b:1,c:'#a04000',a:i<=1?'end':'start',bg:'#fff'})}
+    if(k===0&&tt==null)s+=qgBall(XA,yv(15)-10,10,1);
+    if(tt!=null){const m=h(tt),x=tt<=1?XA:tt<=2?XA+(XB-XA)*(tt-1):XB;s+=qgBall(x,Math.max(yv(m)-(m<0.8?10*(1-m/0.8):0),yv(20.5)),10,1)}
+    if(k>=1)s+=`<path d="M${XA+16} ${yv(15.5)} L${XA+16} ${yv(19.5)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf2)"/>`;
+    if(k>=2)s+=`<path d="M${XB-16} ${yv(19.5)} L${XB-16} ${yv(3)}" stroke="#a04000" stroke-width="1.5" marker-end="url(#qgPf2)"/>`;
+    const Z=[0,1,2,3].map(i=>[String(i),i===0||i<k||(i===k&&tt==null)?String(h(i)):null]);
+    s+=svgT(450,30,'Höhe ≈ 15 + 10 · t − 5 · t²',{s:15,a:'middle',b:1});
+    s+=qgTab(362,44,['t in s','Höhe in m'],Z,k>0&&tt==null?k:-1);
+    const al='Mia wirft einen Ball von der Plattform in 15 m Höhe mit 10 m/s senkrecht nach oben. '+(k?`Nach ${k} Sekunde${k>1?'n':''} ist er ${h(k)} m hoch.`:'Der Ball ist noch in Mias Hand.')+' Tabelle: '+Z.filter(z=>z[1]!=null).map(z=>`t = ${z[0]} s: ${z[1]} m`).join(', ');
+    gd.innerHTML=`<svg viewBox="0 0 560 330" width="560" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}"><defs><marker id="qgPf2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#a04000"/></marker></defs>${s}</svg>`}
+  function text(){if(!k){pf.textContent='Der Ball ist noch in Mias Hand, 15 m hoch (t = 0)';pd.textContent='Drück „▶ 1. Sekunde“: Mia wirft.';return}
+    const m=h(k);pf.textContent=`Nach ${k} s: Höhe ≈ 15 + 10 · ${k} − 5 · ${k}² = ${m} m`;
+    pd.textContent=k===1?'Der Ball ist am höchsten Punkt, 5 m über der Plattform.':k===2?'Er ist wieder auf Höhe der Plattform und fällt am Turm vorbei.':'Nach 3 s landet der Ball auf der Wiese. Mit „↺ Neu“ fängst du von vorne an.'}
+  const LB=['▶ 1. Sekunde','▶ 2. Sekunde','▶ 3. Sekunde','↺ Neu'];
+  function schritt(){if(busy)return;
+    if(k>=TE){k=0;tt=null;mal();text();bt.textContent=LB[0];return}
+    busy=true;const t1=k;k=k+1;
+    const ende=()=>{tt=null;busy=false;mal();text();bt.textContent=LB[k]};
+    if(qgRuhig()){ende();return}
+    const t0=performance.now(),D=1100;
+    const f=t=>{if(!box.isConnected){busy=false;return}const u=Math.min(1,(t-t0)/D);tt=t1+u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,LB[0],schritt);bt.classList.add('pri');
+  mal();text()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -8179,7 +8227,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -9116,6 +9164,7 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M3 */
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
+  qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mia wirft den Ball von der 15 m hohen Plattform senkrecht nach oben, Höhe ≈ 15 + 10 · t − 5 · t²: nach 1 s 20 m (höchster Punkt), nach 2 s wieder 15 m, nach 3 s auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },

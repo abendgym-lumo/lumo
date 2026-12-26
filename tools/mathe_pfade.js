@@ -76,6 +76,80 @@
   ]
  },
  {
+  "id": "v-m3-qg-formel",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.",
+  "titel": "Die Lösungsformel",
+  "beschr": "Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). Normalform, kleine Lösungsformel (p-q-Formel) und große Lösungsformel (a-b-c-Formel), der schnellste Lösungsweg, Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Mia steigt auf die Plattform des Aussichtsturms, 15 m über der Wiese. Von dort wirft sie einen Ball mit 10 m/s senkrecht nach oben. Er fällt danach am Turm vorbei auf die Wiese. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr\n\n~ h ≈ 15 + 10 · t − 5 · t²\n\n**Wann landet der Ball auf der Wiese?**\n\n[[Klick]]\n\nAuf der Wiese ist die Höhe 0:\n\n~ 15 + 10t − 5t² = 0\n\nMit den Sonderfällen kommt man hier nicht weiter: Wurzelziehen geht nicht, weil ein Glied mit t vorkommt. Herausheben geht nicht, weil 15 kein t enthält. Also wieder probieren, Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2 und 3 Sekunden?\n\n[[Animation qgturm]]\n\nNach 3 s landet er. **Probe:** 15 + 10 · 3 − 5 · 3² = 15 + 30 − 45 = 0 ✓\n\nWäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Für alle quadratischen Gleichungen gibt es darum eine **Lösungsformel**. Du lernst sie in zwei Formen kennen, einer kleinen und einer großen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalform",
+    "text": "**Kurz nachgedacht:** Kann man 15 + 10t − 5t² = 0 so umformen, dass vor t² eine 1 steht?\n\n[[Klick]]\n\nJa. Zuerst ordnen (t² nach vorne), dann durch die Zahl vor t² dividieren, hier durch −5:\n\n~ −5t² + 10t + 15 = 0 | : (−5)\n~ t² − 2t − 3 = 0\n\nJedes Glied wird durch −5 dividiert, die 0 rechts bleibt 0. Die Zahl vor t heißt p, die Zahl ohne t heißt q, beide mit Vorzeichen. Hier ist p = −2 und q = −3.\n\n| Gleichung | Normalform, p und q |\n| −5t² + 10t + 15 = 0 | t² − 2t − 3 = 0, p = −2, q = −3 |\n| 2x² + 8x − 10 = 0 | x² + 4x − 5 = 0, p = 4, q = −5 |\n| x² − 6x = −5 | x² − 6x + 5 = 0, p = −6, q = 5 |\n\n> **Normalform**\n> ~ x² + p · x + q = 0\n> Vor x² steht 1. Aus der allgemeinen Form a · x² + b · x + c = 0 entsteht sie, wenn man jedes Glied durch a dividiert."
+   },
+   {
+    "typ": "text",
+    "titel": "Die kleine Lösungsformel",
+    "text": "Für die Normalform gibt es eine fertige Formel. Sie steht auch in der Formelsammlung für die Matura. Woher sie kommt, zeigt der Extra-Lernpfad.\n\n~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n\n**Löse damit Mias Gleichung t² − 2t − 3 = 0.**\n\n[[Klick]]\n\nMit p = −2 und q = −3 ist [[p | 2]] = −1:\n\n~ t₁,₂ = −(−1) ± √((−1)² − (−3))\n~ t₁,₂ = 1 ± √(1 + 3)\n~ t₁,₂ = 1 ± 2\n~ t₁ = −1, t₂ = 3\n~ L = {−1; 3}\n\n**Achtung Vorzeichen:** Bei p = −2 ist −[[p | 2]] = +1. Bei q = −3 wird unter der Wurzel addiert: 1 − (−3) = 4.\n\n**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.\n\n**Schnelle Probe:** Die beiden Lösungen ergeben zusammen −p und multipliziert q: −1 + 3 = 2 = −p ✓ und (−1) · 3 = −3 = q ✓. Das ist der Satz von Vieta, mehr dazu im Extra-Lernpfad.\n\n**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(t^2 - 2t - 3 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(t^2-2*t-3=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.\n\n> **Kleine Lösungsformel (p-q-Formel)**\n> Die Gleichung x² + p · x + q = 0 hat die Lösungen\n> ~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Kleine Lösungsformel",
+    "aufgaben": [
+     "m3-qg2-pq",
+     "m3-qg2-norm",
+     "m3-qg2-serie1"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die große Lösungsformel",
+    "text": "**Löse 2x² + 3x − 2 = 0.**\n\n[[Klick]]\n\nFür die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 = 0. Es geht auch ohne Dividieren. Die **große Lösungsformel** arbeitet direkt mit a, b und c, hier a = 2, b = 3 und c = −2:\n\n~ x₁,₂ = [[−3 ± √(3² − 4 · 2 · (−2)) | 2 · 2]]\n~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± 5 | 4]]\n~ x₁ = [[−8 | 4]] = −2, x₂ = [[2 | 4]] = 0,5\n~ L = {−2; 0,5}\n\n**Probe:** 2 · 0,5² + 3 · 0,5 − 2 = 0,5 + 1,5 − 2 = 0 ✓\n\n> **Große Lösungsformel (a-b-c-Formel)**\n> Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n\nMias Gleichung −5t² + 10t + 15 = 0 geht auch so, mit a = −5, b = 10 und c = 15:\n\n~ t₁,₂ = [[−10 ± √(100 + 300) | −10]] = [[−10 ± 20 | −10]]\n~ t₁ = [[10 | −10]] = −1, t₂ = [[−30 | −10]] = 3\n\nDasselbe Ergebnis wie mit der kleinen Formel.\n\n| Zahl vor x² | passende Formel |\n| a = 1 | kleine Formel |\n| a ≠ 1 | große Formel, oder zuerst durch a dividieren und dann die kleine Formel |\n\nBeide Formeln stehen in der Formelsammlung. Nimm die, mit der du sicherer rechnest."
+   },
+   {
+    "typ": "text",
+    "titel": "Welcher Weg ist der schnellste?",
+    "text": "**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0\n\n[[Klick]]\n\n| Gleichung | schnellster Weg und Lösungsmenge |\n| 3x² = 27 | Wurzelziehen: x² = 9, L = {−3; 3} |\n| x² − 5x = 0 | Herausheben: x · (x − 5) = 0, L = {0; 5} |\n| (x + 1) · (x − 4) = 0 | Produkt-Null-Satz: L = {−1; 4} |\n| x² − 3x − 4 = 0 | Lösungsformel: x = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5, L = {−1; 4} |\n\nDie Lösungsformel funktioniert immer, auch wenn b = 0 oder c = 0 ist. Die Sonderfälle sind aber schneller.\n\n| Schritt | Was tun? |\n| 1 | Ausmultiplizieren und alles auf eine Seite bringen, sodass rechts 0 steht |\n| 2 | Fall erkennen: b = 0, c = 0, Produkt oder alle drei Glieder |\n| 3 | Lösen und die Lösungsmenge angeben |\n| 4 | Probe und, bei Textaufgaben, die Lösungen im Kontext deuten |"
+   },
+   {
+    "typ": "text",
+    "titel": "Textaufgaben",
+    "text": "Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. Sein Zaun ist 50 m lang, der Spielplatz hat 150 m². **Wie lang und wie breit ist er?**\n\n[[Klick]]\n\n| Schritt | Beim Spielplatz |\n| Variable wählen | Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang 25 m, also ist die Länge 25 − x. |\n| Gleichung aufstellen | Flächeninhalt: x · (25 − x) = 150 |\n| lösen | siehe unten |\n| deuten | Welche Lösungen passen zum Spielplatz? |\n\n~ x · (25 − x) = 150\n~ 25x − x² = 150 | − 150\n~ −x² + 25x − 150 = 0 | · (−1)\n~ x² − 25x + 150 = 0\n\nKleine Lösungsformel mit p = −25 und q = 150:\n\n~ x₁,₂ = 12,5 ± √(156,25 − 150)\n~ x₁,₂ = 12,5 ± 2,5\n~ x₁ = 10, x₂ = 15\n\n**Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.\n\n**Probe:** Umfang 2 · (10 + 15) = 50 ✓, Fläche 10 · 15 = 150 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Große Formel und Textaufgaben",
+    "aufgaben": [
+     "m3-qg2-abc",
+     "m3-qg2-weg",
+     "m3-qg2-beet",
+     "m3-qg2-zahl",
+     "m3-qg2-ball"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Formel |\n| Normalform | x² + p · x + q = 0 |\n| kleine Lösungsformel | x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q) |\n| große Lösungsformel | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |\n| schnelle Probe (Vieta) | x₁ + x₂ = −p und x₁ · x₂ = q |\n\n**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}. Die große Formel liefert direkt t = [[−10 ± 20 | −10]], dasselbe Ergebnis.\n\n**Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.\n\n**Typische Fehler:** p und q ohne Vorzeichen ablesen; −[[p | 2]] falsch, wenn p negativ ist; bei negativem q unter der Wurzel subtrahieren statt addieren; bei der großen Formel nur durch 2 statt durch 2a dividieren; vor dem Lösen nicht ordnen (rechts muss 0 stehen); eine negative Zeit oder Länge als Ergebnis angeben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qg2-st-serie",
+     "m3-qg2-st-mc",
+     "m3-qg2-st-rahmen"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m4-tupel",
   "m": 4,
   "v": 2,

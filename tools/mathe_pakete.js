@@ -247,6 +247,24 @@
   ]
  },
  {
+  "id": "pk-m3-qg-formel",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Die Lösungsformel",
+  "beschr": "Passt zum Lernpfad „Die Lösungsformel“. Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Ball vom Dach, Rechteck, Summe und Produkt), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Ball vom Turm).",
+  "aufgaben": [
+   "m3-pk-qg2-serie1",
+   "m3-pk-qg2-serie2",
+   "m3-pk-qg2-dach",
+   "m3-pk-qg2-rechteck",
+   "m3-pk-qg2-zahlen",
+   "m3-pk-qg2-2aus5",
+   "m3-pk-qg2-luecke",
+   "m3-pk-qg2-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 1,

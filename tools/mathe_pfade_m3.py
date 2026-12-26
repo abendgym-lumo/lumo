@@ -253,6 +253,179 @@ PFADE.append({'id': 'v-m3-qg-sonder', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ausflug
 
 
 # ---------------------------------------------------------------------------
+# 2  Die Lösungsformel (AG 2.3)
+#    Roter Faden: Mia wirft den Ball von der Plattform (15 m) hoch, er landet auf der Wiese (15 + 10 · t − 5 · t² = 0).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Mia steigt auf die Plattform des Aussichtsturms, 15 m über der Wiese. Von dort wirft sie einen Ball mit 10 m/s senkrecht nach oben. Er fällt danach am Turm vorbei auf die Wiese. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr
+
+~ h ≈ 15 + 10 · t − 5 · t²
+
+**Wann landet der Ball auf der Wiese?**
+
+[[Klick]]
+
+Auf der Wiese ist die Höhe 0:
+
+~ 15 + 10t − 5t² = 0
+
+Mit den Sonderfällen kommt man hier nicht weiter: Wurzelziehen geht nicht, weil ein Glied mit t vorkommt. Herausheben geht nicht, weil 15 kein t enthält. Also wieder probieren, Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2 und 3 Sekunden?
+
+[[Animation qgturm]]
+
+Nach 3 s landet er. **Probe:** 15 + 10 · 3 − 5 · 3² = 15 + 30 − 45 = 0 ✓
+
+Wäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Für alle quadratischen Gleichungen gibt es darum eine **Lösungsformel**. Du lernst sie in zwei Formen kennen, einer kleinen und einer großen.""")
+
+T('Die Normalform', """**Kurz nachgedacht:** Kann man 15 + 10t − 5t² = 0 so umformen, dass vor t² eine 1 steht?
+
+[[Klick]]
+
+Ja. Zuerst ordnen (t² nach vorne), dann durch die Zahl vor t² dividieren, hier durch −5:
+
+~ −5t² + 10t + 15 = 0 | : (−5)
+~ t² − 2t − 3 = 0
+
+Jedes Glied wird durch −5 dividiert, die 0 rechts bleibt 0. Die Zahl vor t heißt p, die Zahl ohne t heißt q, beide mit Vorzeichen. Hier ist p = −2 und q = −3.
+
+| Gleichung | Normalform, p und q |
+| −5t² + 10t + 15 = 0 | t² − 2t − 3 = 0, p = −2, q = −3 |
+| 2x² + 8x − 10 = 0 | x² + 4x − 5 = 0, p = 4, q = −5 |
+| x² − 6x = −5 | x² − 6x + 5 = 0, p = −6, q = 5 |
+
+> **Normalform**
+> ~ x² + p · x + q = 0
+> Vor x² steht 1. Aus der allgemeinen Form a · x² + b · x + c = 0 entsteht sie, wenn man jedes Glied durch a dividiert.""")
+
+T('Die kleine Lösungsformel', """Für die Normalform gibt es eine fertige Formel. Sie steht auch in der Formelsammlung für die Matura. Woher sie kommt, zeigt der Extra-Lernpfad.
+
+~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)
+
+**Löse damit Mias Gleichung t² − 2t − 3 = 0.**
+
+[[Klick]]
+
+Mit p = −2 und q = −3 ist [[p | 2]] = −1:
+
+~ t₁,₂ = −(−1) ± √((−1)² − (−3))
+~ t₁,₂ = 1 ± √(1 + 3)
+~ t₁,₂ = 1 ± 2
+~ t₁ = −1, t₂ = 3
+~ L = {−1; 3}
+
+**Achtung Vorzeichen:** Bei p = −2 ist −[[p | 2]] = +1. Bei q = −3 wird unter der Wurzel addiert: 1 − (−3) = 4.
+
+**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.
+
+**Schnelle Probe:** Die beiden Lösungen ergeben zusammen −p und multipliziert q: −1 + 3 = 2 = −p ✓ und (−1) · 3 = −3 = q ✓. Das ist der Satz von Vieta, mehr dazu im Extra-Lernpfad.
+
+**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(t^2 - 2t - 3 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(t^2-2*t-3=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.
+
+> **Kleine Lösungsformel (p-q-Formel)**
+> Die Gleichung x² + p · x + q = 0 hat die Lösungen
+> ~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)
+> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung.""")
+
+A('Übung 1: Kleine Lösungsformel', ['m3-qg2-pq', 'm3-qg2-norm', 'm3-qg2-serie1'])
+
+T('Die große Lösungsformel', """**Löse 2x² + 3x − 2 = 0.**
+
+[[Klick]]
+
+Für die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 = 0. Es geht auch ohne Dividieren. Die **große Lösungsformel** arbeitet direkt mit a, b und c, hier a = 2, b = 3 und c = −2:
+
+~ x₁,₂ = [[−3 ± √(3² − 4 · 2 · (−2)) | 2 · 2]]
+~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± 5 | 4]]
+~ x₁ = [[−8 | 4]] = −2, x₂ = [[2 | 4]] = 0,5
+~ L = {−2; 0,5}
+
+**Probe:** 2 · 0,5² + 3 · 0,5 − 2 = 0,5 + 1,5 − 2 = 0 ✓
+
+> **Große Lösungsformel (a-b-c-Formel)**
+> Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen
+> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]
+
+Mias Gleichung −5t² + 10t + 15 = 0 geht auch so, mit a = −5, b = 10 und c = 15:
+
+~ t₁,₂ = [[−10 ± √(100 + 300) | −10]] = [[−10 ± 20 | −10]]
+~ t₁ = [[10 | −10]] = −1, t₂ = [[−30 | −10]] = 3
+
+Dasselbe Ergebnis wie mit der kleinen Formel.
+
+| Zahl vor x² | passende Formel |
+| a = 1 | kleine Formel |
+| a ≠ 1 | große Formel, oder zuerst durch a dividieren und dann die kleine Formel |
+
+Beide Formeln stehen in der Formelsammlung. Nimm die, mit der du sicherer rechnest.""")
+
+T('Welcher Weg ist der schnellste?', """**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0
+
+[[Klick]]
+
+| Gleichung | schnellster Weg und Lösungsmenge |
+| 3x² = 27 | Wurzelziehen: x² = 9, L = {−3; 3} |
+| x² − 5x = 0 | Herausheben: x · (x − 5) = 0, L = {0; 5} |
+| (x + 1) · (x − 4) = 0 | Produkt-Null-Satz: L = {−1; 4} |
+| x² − 3x − 4 = 0 | Lösungsformel: x = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5, L = {−1; 4} |
+
+Die Lösungsformel funktioniert immer, auch wenn b = 0 oder c = 0 ist. Die Sonderfälle sind aber schneller.
+
+| Schritt | Was tun? |
+| 1 | Ausmultiplizieren und alles auf eine Seite bringen, sodass rechts 0 steht |
+| 2 | Fall erkennen: b = 0, c = 0, Produkt oder alle drei Glieder |
+| 3 | Lösen und die Lösungsmenge angeben |
+| 4 | Probe und, bei Textaufgaben, die Lösungen im Kontext deuten |""")
+
+T('Textaufgaben', """Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. Sein Zaun ist 50 m lang, der Spielplatz hat 150 m². **Wie lang und wie breit ist er?**
+
+[[Klick]]
+
+| Schritt | Beim Spielplatz |
+| Variable wählen | Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang 25 m, also ist die Länge 25 − x. |
+| Gleichung aufstellen | Flächeninhalt: x · (25 − x) = 150 |
+| lösen | siehe unten |
+| deuten | Welche Lösungen passen zum Spielplatz? |
+
+~ x · (25 − x) = 150
+~ 25x − x² = 150 | − 150
+~ −x² + 25x − 150 = 0 | · (−1)
+~ x² − 25x + 150 = 0
+
+Kleine Lösungsformel mit p = −25 und q = 150:
+
+~ x₁,₂ = 12,5 ± √(156,25 − 150)
+~ x₁,₂ = 12,5 ± 2,5
+~ x₁ = 10, x₂ = 15
+
+**Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.
+
+**Probe:** Umfang 2 · (10 + 15) = 50 ✓, Fläche 10 · 15 = 150 ✓""")
+
+A('Übung 2: Große Formel und Textaufgaben', ['m3-qg2-abc', 'm3-qg2-weg', 'm3-qg2-beet', 'm3-qg2-zahl', 'm3-qg2-ball'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
+| Normalform | x² + p · x + q = 0 |
+| kleine Lösungsformel | x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q) |
+| große Lösungsformel | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |
+| schnelle Probe (Vieta) | x₁ + x₂ = −p und x₁ · x₂ = q |
+
+**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}. Die große Formel liefert direkt t = [[−10 ± 20 | −10]], dasselbe Ergebnis.
+
+**Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.
+
+**Typische Fehler:** p und q ohne Vorzeichen ablesen; −[[p | 2]] falsch, wenn p negativ ist; bei negativem q unter der Wurzel subtrahieren statt addieren; bei der großen Formel nur durch 2 statt durch 2a dividieren; vor dem Lösen nicht ordnen (rechts muss 0 stehen); eine negative Zeit oder Länge als Ergebnis angeben.""")
+
+A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
+
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+              'titel': 'Die Lösungsformel',
+              'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
+                        'Normalform, kleine Lösungsformel (p-q-Formel) und große Lösungsformel (a-b-c-Formel), der schnellste Lösungsweg, '
+                        'Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.',
+              'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -262,6 +435,9 @@ _PK_LISTE = [
   ('qg-sonder', 'Sonderfälle: Wurzelziehen und Herausheben',
    'Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Klippensprung, Grundstück, Ballwurf), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Springbrunnen).',
    ['m3-pk-qg1-wurzel', 'm3-pk-qg1-heraus', 'm3-pk-qg1-klippe', 'm3-pk-qg1-grund', 'm3-pk-qg1-ball', 'm3-pk-qg1-2aus5', 'm3-pk-qg1-param', 'm3-pk-qg1-t2']),
+  ('qg-formel', 'Die Lösungsformel',
+   'Hausübung für etwa eine Woche: zwei Serien zum Lösen, drei Textaufgaben (Ball vom Dach, Rechteck, Summe und Produkt), zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Ball vom Turm).',
+   ['m3-pk-qg2-serie1', 'm3-pk-qg2-serie2', 'm3-pk-qg2-dach', 'm3-pk-qg2-rechteck', 'm3-pk-qg2-zahlen', 'm3-pk-qg2-2aus5', 'm3-pk-qg2-luecke', 'm3-pk-qg2-t2']),
 ]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,
