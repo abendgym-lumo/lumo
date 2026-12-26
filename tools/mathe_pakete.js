@@ -399,6 +399,25 @@
   ]
  },
  {
+  "id": "pk-m6-binomialverteilung",
+  "m": 6,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann viele auf Maturaniveau.",
+  "titel": "Übung: Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Binomialverteilung“. Hausübung für etwa eine Woche: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2 auf Maturaniveau, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m6-b-genau",
+   "m6-b-mindestens",
+   "m6-pk-bv-1aus5",
+   "m6-pk-bv-2aus5",
+   "m6-pk-bv-zuord",
+   "m6-pk-bv-luecke",
+   "m6-pk-bv-retour",
+   "m6-pk-bv-kino",
+   "m6-pk-bv-param"
+  ]
+ },
+ {
   "id": "pk-m7-stammfunktion",
   "m": 7,
   "v": 1,
