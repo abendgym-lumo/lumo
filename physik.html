@@ -7165,8 +7165,12 @@ function tbBaum(t,I,cell){const b=t.baum,W=440,H=304,N={},P0=[220,18],P1={L:[110
     h+=`<div class="tbz" style="left:${f1(x/W*100)}%;top:${f1(y/H*100)}%">${inner}</div>`};
   Object.entries(b.ast||{}).forEach(([k,ij])=>{const p=POS[k];if(p)feld(ij,p[0],p[1])});
   Object.entries(b.end||{}).forEach(([k,ij])=>{const p=P2[k];if(p)feld(ij,p[0],258)});
+  /* Felder, die nicht im Baum stehen, kommen als kleine Tabelle darunter */
+  const im=new Set([...Object.values(b.ast||{}),...Object.values(b.end||{})].map(x=>x.join(',')));let rest='';
+  (t.tab||[]).forEach((r,i)=>{if(!i)return;const q=r.map((c,j)=>[c,j]).filter(([c,j])=>j>0&&/^\?/.test(String(c))&&!im.has(i+','+j));if(!q.length)return;
+    rest+=`<tr><th>${rT(tpl(String(r[0]),I?.vals||{},{}))}</th>${q.map(([c,j])=>`<td>${cell(c,N[i+','+j],i,j)}</td>`).join('')}</tr>`});
   const al=`Baumdiagramm mit zwei Stufen: ${k1.join(' oder ')}, dann ${k2.join(' oder ')}. An den Ästen und unter den Pfaden sind Felder zum Ausfüllen.`;
-  return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`}
+  return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`+(rest?`<div class="scroll"><table class="ptab ttab"><tbody>${rest}</tbody></table></div>`:'')}
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -7493,6 +7497,30 @@ const BILDER={
   svg(){return bmBaumAb({L:96,R:436,y0:28,dy:72,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:34,
     wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8\n= 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2\n= 0,06'})])]),
                bmK('N','0,5',[bmK('G','0,4',[bmK('G','0,2',null,{end:'0,5 · 0,4 · 0,2\n= 0,04'})])])]}})}},
+ 'baum-fest-voll':{w:480,h:354,alt:'Vollständiges Baumdiagramm für drei Stände, von oben nach unten: Dosenwerfen G 0,5, N 0,5; Torwand G 0,4, N 0,6; Ringwerfen G 0,2, N 0,8. Unter den 8 Pfaden ihre Wahrscheinlichkeiten 0,04, 0,16, 0,06, 0,24, 0,04, 0,16, 0,06, 0,24. Die ersten 7 Pfade gehören zu mindestens ein Gewinn, zusammen 0,76. Der letzte Pfad N, N, N gehört zu kein Gewinn, 0,24. Alle 8 Pfade zusammen ergeben 1.',
+  unter:'Vollständiger Baum: 7 Pfade gehören zu „mindestens ein Gewinn“, nur (N, N, N) zu „kein Gewinn“. Alle 8 Pfade zusammen ergeben 1.',
+  svg(){const L=78,R=476,sp=(R-L)/8,lx=i=>L+sp*(i+0.5),y0=24,dy=68,yE=y0+3*dy+30;
+    const P={G:[0.5,0.4,0.2],N:[0.5,0.6,0.8]},z=v=>String(v).replace('.',',');const W=[];
+    const blatt=w=>{W.push(w);return bmK(w[2],z(P[w[2]][2]),null,{col:w==='NNN'?'#c0392b':undefined})};
+    const st2=(a,b)=>bmK(b,z(P[b][1]),[blatt(a+b+'G'),blatt(a+b+'N')]);
+    let s=bmBaumAb({L,R,y0,dy,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:30,
+      wurzel:{c:[bmK('G','0,5',[st2('G','G'),st2('G','N')]),bmK('N','0,5',[st2('N','G'),st2('N','N')])]}});
+    W.forEach((w,i)=>{const p=[...w].reduce((q,ch,k)=>q*P[ch][k],1);s+=svgT(lx(i),yE+5,abZ(Math.round(p*100)/100),{s:14,a:'middle',b:1,c:w==='NNN'?'#c0392b':BM_HL})});
+    const kl=(x1,x2,y,c)=>svgL(x1,y,x2,y,c,2)+svgL(x1,y-6,x1,y,c,2)+svgL(x2,y-6,x2,y,c,2);
+    s+=kl(lx(0)-18,lx(6)+18,yE+20,BM_HL)+svgT((lx(0)+lx(6))/2,yE+37,'mindestens ein Gewinn (7 Pfade)',{s:13,a:'middle',b:1,c:BM_HL})+svgT((lx(0)+lx(6))/2,yE+52,'zusammen 0,76',{s:13,a:'middle',b:1,c:BM_HL});
+    s+=kl(lx(7)-18,lx(7)+18,yE+20,'#c0392b')+svgT(lx(7),yE+37,'kein',{s:13,a:'middle',b:1,c:'#c0392b'})+svgT(lx(7),yE+52,'Gewinn',{s:13,a:'middle',b:1,c:'#c0392b'});
+    s+=kl(lx(0)-18,lx(7)+18,yE+68,'#1b2631')+svgT((lx(0)+lx(7))/2,yE+85,'alle 8 Pfade zusammen: 0,76 + 0,24 = 1',{s:13,a:'middle',b:1,c:'#1b2631'});
+    return s}},
+ 'baum-3farben':{w:480,h:236,alt:'Baumdiagramm für zwei Züge mit Zurücklegen aus einem Säckchen mit 2 roten, 5 blauen und 3 grünen Murmeln. Jede Stufe hat drei Äste: rot 0,2, blau 0,5, grün 0,3. Das ergibt 9 Pfade. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
+  unter:'Mit allen drei Farben: 9 Pfade. r = rot, b = blau, g = grün.',
+  svg(){const F=[['r','0,2','#c0392b'],['b','0,5','#2e86c1'],['g','0,3','#1e8449']],w=[0.2,0.5,0.3];
+    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
+    return bmBaumAb({L:10,R:476,y0:24,dy:78,endDy:30,wurzel:{c:F.map(k1)}})}},
+ 'baum-rot-nichtrot':{w:440,h:236,alt:'Derselbe Versuch, aber nur mit rot und nicht rot: Jede Stufe hat zwei Äste, rot 0,2 und nicht rot 0,8. Das ergibt 4 Pfade mit 0,04, 0,16, 0,16 und 0,64. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
+  unter:'Blau und Grün zusammengefasst zu n = nicht rot (0,5 + 0,3 = 0,8): nur 4 Pfade.',
+  svg(){const F=[['r','0,2','#c0392b'],['n','0,8','#555']],w=[0.2,0.8];
+    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
+    return bmBaumAb({L:84,R:436,y0:24,dy:78,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:30,wurzel:{c:F.map(k1)}})}},
  baustein:{h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
   unter:'Ein Klemmbaustein mit 2 × 4 Noppen kann auf vier Arten landen. Diese Lagen sind sicher nicht gleich wahrscheinlich.',
   svg(){const S=22,C=0.8660,r=0.3,hN=0.21;let s='';

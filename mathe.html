@@ -2030,14 +2030,17 @@ const BANK=[
  hint:'Welche Pfade gehören zu „genau einmal Rot“? Multipliziere entlang jedes Pfades und addiere dann.',
  lsg:'P(rot) = {=k/10}, P(nicht rot) = {=1-k/10}\nZwei Pfade: (rot, nicht rot) und (nicht rot, rot)\nP = {=k/10} · {=1-k/10} + {=1-k/10} · {=k/10} = {=ERG}',
  err:[['(k/10)*(1-k/10)','Das ist nur der Pfad (rot, nicht rot). Auch (nicht rot, rot) gehört dazu: Addiere beide Pfade.'],['1-(1-k/10)^2','Das ist „mindestens einmal Rot“. Zweimal Rot gehört nicht dazu.'],['2*k/10','Entlang eines Pfades wird multipliziert. Erst dann addierst du die beiden Pfade.']]},
-{id:'m5-mz-ohne',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Kekse aus der Dose',text:'In einer Dose liegen 10 Kekse: 3 mit Schokolade, 2 mit Marmelade und 5 Vanillekekse. Tom nimmt ohne hinzuschauen zwei Kekse und isst sie. Ergänze das Baumdiagramm mit V (Vanillekeks) und K (kein Vanillekeks) und berechne die Wahrscheinlichkeit, dass beide Vanillekekse sind. Online kannst du Brüche als 4/9 eingeben.',
- tab:[['','Wahrscheinlichkeit'],['1. Keks: V','?5/10'],['1. Keks: K','?5/10'],['2. Keks nach V: V','?4/9'],['2. Keks nach V: K','?5/9'],['2. Keks nach K: V','?5/9'],['2. Keks nach K: K','?4/9'],['P(V, V)','?2/9']],gen:[0.002,0.002,0.006,0.006,0.006,0.006,0.006],
- baum:{k:[['V','K'],['V','K']],kurz:[['V','K'],['V','K']],ast:{L:[1,1],R:[2,1],LL:[3,1],LR:[4,1],RL:[5,1],RR:[6,1]},end:{LL:[7,1]}},
- fol:{6:'c0*c2'},
- fb:['5 von 10 Keksen sind Vanillekekse','5 von 10 Keksen sind keine','Tom hat einen Vanillekeks gegessen: noch 4 Vanillekekse von 9 Keksen','noch 5 andere von 9 Keksen','Tom hat einen anderen Keks gegessen: noch 5 Vanillekekse von 9 Keksen','noch 4 andere von 9 Keksen','Multiplikationsregel: [[5 | 10]] · [[4 | 9]]'],
- fe:{2:[['0.5','Das wäre mit Zurücklegen. Tom isst den ersten Keks: Es sind nur noch 4 Vanillekekse von 9 Keksen da.'],['4/10','Nach dem ersten Keks sind nur noch 9 Kekse in der Dose, nicht 10.']],6:[['0.25','Das wäre mit Zurücklegen. Beim zweiten Keks sind nur noch 4 Vanillekekse von 9 da.'],['5/10*5/9','Nach dem ersten Vanillekeks sind nur noch 4 Vanillekekse in der Dose.']]},
+{id:'m5-mz-ohne',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Kekse aus der Dose',text:'In einer Dose liegen 10 Kekse: 3 mit Schokolade, 2 mit Marmelade und 5 Vanillekekse. Tom nimmt ohne hinzuschauen zwei Kekse und isst sie. Ergänze das Baumdiagramm mit V (Vanillekeks) und K (kein Vanillekeks). Berechne dann die Wahrscheinlichkeiten, dass Tom genau einen Vanillekeks isst und dass er keinen Vanillekeks isst. Online kannst du Brüche als 4/9 eingeben.',
+ tab:[['','Wahrscheinlichkeit'],['1. Keks: V','?5/10'],['1. Keks: K','?5/10'],['2. Keks nach V: V','?4/9'],['2. Keks nach V: K','?5/9'],['2. Keks nach K: V','?5/9'],['2. Keks nach K: K','?4/9'],
+  ['P(V, V)','?20/90'],['P(V, K)','?25/90'],['P(K, V)','?25/90'],['P(K, K)','?20/90'],['P(genau ein Vanillekeks)','?50/90'],['P(kein Vanillekeks)','?20/90']],gen:[0.002,0.002,0.006,0.006,0.006,0.006,0.006,0.006,0.006,0.006,0.006,0.006],
+ baum:{k:[['V','K'],['V','K']],kurz:[['V','K'],['V','K']],ast:{L:[1,1],R:[2,1],LL:[3,1],LR:[4,1],RL:[5,1],RR:[6,1]},end:{LL:[7,1],LR:[8,1],RL:[9,1],RR:[10,1]}},
+ fol:{1:'1-c0',3:'1-c2',5:'1-c4',6:'c0*c2',7:'c0*c3',8:'c1*c4',9:'c1*c5',10:'c7+c8',11:'c9'},
+ fb:['5 von 10 Keksen sind Vanillekekse','5 von 10 Keksen sind keine','Tom hat einen Vanillekeks gegessen: noch 4 Vanillekekse von 9 Keksen','noch 5 andere von 9 Keksen','Tom hat einen anderen Keks gegessen: noch 5 Vanillekekse von 9 Keksen','noch 4 andere von 9 Keksen',
+  'Multiplikationsregel: [[5 | 10]] · [[4 | 9]]','Multiplikationsregel: [[5 | 10]] · [[5 | 9]]','Multiplikationsregel: [[5 | 10]] · [[5 | 9]]','Multiplikationsregel: [[5 | 10]] · [[4 | 9]]','Zwei Pfade: P(V, K) + P(K, V)','Ein Pfad: P(K, K)'],
+ fe:{2:[['0.5','Das wäre mit Zurücklegen. Tom isst den ersten Keks: Es sind nur noch 4 Vanillekekse von 9 Keksen da.'],['4/10','Nach dem ersten Keks sind nur noch 9 Kekse in der Dose, nicht 10.']],6:[['0.25','Das wäre mit Zurücklegen. Beim zweiten Keks sind nur noch 4 Vanillekekse von 9 da.'],['5/10*5/9','Nach dem ersten Vanillekeks sind nur noch 4 Vanillekekse in der Dose.']],
+  10:[['25/90','Das ist nur ein Pfad. Zu „genau ein Vanillekeks“ gehören zwei Pfade, (V, K) und (K, V): Addiere sie.']],11:[['0.25','Das wäre mit Zurücklegen. Ohne Zurücklegen: [[5 | 10]] · [[4 | 9]].'],['70/90','Das ist „mindestens ein Vanillekeks“. Kein Vanillekeks ist nur der Pfad (K, K).']]},
  hint:'Fasse Schokolade und Marmelade zu K (kein Vanillekeks) zusammen. Nach dem ersten Keks sind nur noch 9 Kekse in der Dose.',
- lsg:'1. Keks: P(V) = [[5 | 10]], P(K) = [[5 | 10]]\nnach V: noch 4 V und 5 K, also [[4 | 9]] und [[5 | 9]]\nnach K: noch 5 V und 4 K, also [[5 | 9]] und [[4 | 9]]\nP(V, V) = [[5 | 10]] · [[4 | 9]] = [[20 | 90]] = [[2 | 9]] ≈ 0,222'},
+ lsg:'1. Keks: P(V) = [[5 | 10]], P(K) = [[5 | 10]]\nnach V: noch 4 V und 5 K, also [[4 | 9]] und [[5 | 9]]\nnach K: noch 5 V und 4 K, also [[5 | 9]] und [[4 | 9]]\nP(V, V) = [[5 | 10]] · [[4 | 9]] = [[20 | 90]], P(V, K) = [[5 | 10]] · [[5 | 9]] = [[25 | 90]], P(K, V) = [[25 | 90]], P(K, K) = [[20 | 90]]\ngenau ein Vanillekeks = {(V, K), (K, V)}: [[25 | 90]] + [[25 | 90]] = [[50 | 90]] = [[5 | 9]] ≈ 0,556\nkein Vanillekeks = {(K, K)}: [[20 | 90]] = [[2 | 9]] ≈ 0,222\nProbe: [[20 | 90]] + [[50 | 90]] + [[20 | 90]] = 1'},
 {id:'m5-mz-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Ohne Zurücklegen',text:'In einer Schüssel liegen 3 rote und 2 gelbe Gummibärli. Zwei werden ohne Zurücklegen gezogen. War das erste rot, so ist das zweite mit der Wahrscheinlichkeit {{0,5|0,6|0,75}} ebenfalls rot. Die Wahrscheinlichkeit, dass beide rot sind, beträgt {{0,3|0,36|0,6}}.',
  fb:['Nach einem roten liegen noch 2 rote und 2 gelbe in der Schüssel: [[2 | 4]] = 0,5.','Multiplikationsregel: [[3 | 5]] · [[2 | 4]] = 0,6 · 0,5 = 0,3.'],
  lsg:'Nach dem ersten roten: 2 rote von 4, also [[2 | 4]] = 0,5\nP(rot, rot) = [[3 | 5]] · [[2 | 4]] = 0,3\nMit Zurücklegen wäre es 0,6 · 0,6 = 0,36.'},
@@ -2075,10 +2078,10 @@ const BANK=[
  hint:'Baum mit drei Stufen. Dreimal Zahl ist ein einziger Pfad.',
  lsg:'P(Z, Z, Z) = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] = 0,125',
  err:[['1.5','Entlang des Pfades wird multipliziert, nicht addiert.'],['1/6','Es gibt 2 · 2 · 2 = 8 gleich wahrscheinliche Pfade, nicht 6.'],['3/8','Das ist „genau einmal Zahl“ oder „genau zweimal Zahl“. Dreimal Zahl ist nur ein Pfad.']]},
-{id:'m5-pk-mz-urne',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zwei schwarze Kugeln',text:'In einer Urne liegen 8 weiße und 2 schwarze Kugeln. Zwei Kugeln werden ohne Zurücklegen gezogen. Berechne die Wahrscheinlichkeit, dass beide schwarz sind.',f:'2/10*1/9',u:'',
- hint:'Nach der ersten schwarzen Kugel liegen nur noch 9 Kugeln in der Urne. Wie viele davon sind schwarz?',
- lsg:'P(s, s) = [[2 | 10]] · [[1 | 9]] = [[2 | 90]] = [[1 | 45]] ≈ 0,022',
- err:[['0.04','Das wäre mit Zurücklegen. Nach der ersten schwarzen Kugel ist nur noch eine schwarze unter 9 Kugeln.'],['2/10*2/9','Nach der ersten schwarzen Kugel ist nur noch eine schwarze in der Urne.']]},
+{id:'m5-pk-mz-urne',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Keine rote Kugel',text:'In einer Urne liegen 2 rote, 5 blaue und 3 grüne Kugeln. Zwei Kugeln werden ohne Zurücklegen gezogen. Berechne die Wahrscheinlichkeit, dass keine der beiden Kugeln rot ist.',f:'8/10*7/9',u:'',
+ hint:'Es geht nur um rot oder nicht rot: Fasse blau und grün zu „nicht rot“ zusammen. Dann hat jede Stufe nur zwei Äste.',
+ lsg:'Blau und Grün zusammengefasst: 8 nicht rote, 2 rote Kugeln\nP(n, n) = [[8 | 10]] · [[7 | 9]] = [[56 | 90]] = [[28 | 45]] ≈ 0,622',
+ err:[['0.64','Das wäre mit Zurücklegen. Nach der ersten nicht roten Kugel sind nur noch 7 nicht rote unter 9 Kugeln.'],['8/10*8/9','Nach der ersten nicht roten Kugel sind nur noch 7 nicht rote in der Urne.'],['5/10*4/9+3/10*2/9','Auch eine blaue und eine grüne Kugel zusammen sind „keine rote“. Fasse blau und grün zu „nicht rot“ zusammen: 8 von 10.']]},
 {id:'m5-pk-mz-zuord',typ:'zuord',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Zweimal spielen',text:'Bei einem Spiel gewinnt man mit der Wahrscheinlichkeit p. Es wird zweimal gespielt, die Spiele sind unabhängig voneinander. Ordne den beiden Ereignissen jeweils den passenden Term aus A bis D zu.',
  paare:[['Man gewinnt genau einmal.','2 · p · (1 − p)'],['Man gewinnt keinmal.','(1 − p)²']],extra:['p · (1 − p)','1 − p²'],
  hint:'„Genau einmal“ hat zwei Pfade, „keinmal“ einen.',
@@ -6759,7 +6762,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m5-mehrstufig",
   "m": 5,
   "v": 4,
-  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
@@ -6790,7 +6793,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Ohne Zurücklegen",
-    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n**Klick dich Zug für Zug durch Toms Spiel:** Schau, was nach dem ersten Zug in der Schüssel fehlt.\n\n[[Animation baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusammen ergeben 1.\n\n~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste."
+    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n**Klick dich Zug für Zug durch Toms Spiel:** Schau, was nach dem ersten Zug in der Schüssel fehlt.\n\n[[Animation baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusammen ergeben 1.\n\n~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Mehr als zwei Farben:** In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**\n\n[[Klick]]\n\nMit allen drei Farben hat der Baum schon 9 Pfade:\n\n[[Bild baum-3farben]]\n\nFür „zwei rote“ zählt aber nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade:\n\n[[Bild baum-rot-nichtrot]]\n\n~ P(r, r) = 0,2 · 0,2 = 0,04\n\nBeide Bäume liefern dasselbe Ergebnis, der zweite ist viel einfacher.\n\n> **Tipp bei mehr als zwei Farben**\n> Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste."
    },
    {
     "typ": "aufgaben",
@@ -6809,7 +6812,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Gegenereignis",
-    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle Pfade zusammen ergeben 1. Also gilt\n\n~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
+    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne. Im vollständigen Baum sind das 7 der 8 Pfade:\n\n[[Bild baum-fest-voll]]\n\nViel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad, als Menge {(N, N, N)}:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle 8 Pfade zusammen ergeben 1:\n\n~ 0,04 + 0,16 + 0,06 + 0,24 + 0,04 + 0,16 + 0,06 + 0,24 = 1\n\nAlso gilt\n\n~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
    },
    {
     "typ": "aufgaben",
@@ -14640,8 +14643,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m5-mehrstufig",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 2,
+  "neu": "Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Mehrstufige Zufallsexperimente",
   "beschr": "Passt zum Lernpfad „Mehrstufige Zufallsexperimente“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -18536,8 +18539,12 @@ function tbBaum(t,I,cell){const b=t.baum,W=440,H=304,N={},P0=[220,18],P1={L:[110
     h+=`<div class="tbz" style="left:${f1(x/W*100)}%;top:${f1(y/H*100)}%">${inner}</div>`};
   Object.entries(b.ast||{}).forEach(([k,ij])=>{const p=POS[k];if(p)feld(ij,p[0],p[1])});
   Object.entries(b.end||{}).forEach(([k,ij])=>{const p=P2[k];if(p)feld(ij,p[0],258)});
+  /* Felder, die nicht im Baum stehen, kommen als kleine Tabelle darunter */
+  const im=new Set([...Object.values(b.ast||{}),...Object.values(b.end||{})].map(x=>x.join(',')));let rest='';
+  (t.tab||[]).forEach((r,i)=>{if(!i)return;const q=r.map((c,j)=>[c,j]).filter(([c,j])=>j>0&&/^\?/.test(String(c))&&!im.has(i+','+j));if(!q.length)return;
+    rest+=`<tr><th>${rT(tpl(String(r[0]),I?.vals||{},{}))}</th>${q.map(([c,j])=>`<td>${cell(c,N[i+','+j],i,j)}</td>`).join('')}</tr>`});
   const al=`Baumdiagramm mit zwei Stufen: ${k1.join(' oder ')}, dann ${k2.join(' oder ')}. An den Ästen und unter den Pfaden sind Felder zum Ausfüllen.`;
-  return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`}
+  return`<div class="ttab tbbaum"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(al)}" font-family="Arial,Helvetica,sans-serif">${s}</svg>${h}</div>`+(rest?`<div class="scroll"><table class="ptab ttab"><tbody>${rest}</tbody></table></div>`:'')}
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -18864,6 +18871,30 @@ const BILDER={
   svg(){return bmBaumAb({L:96,R:436,y0:28,dy:72,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:34,
     wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8\n= 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2\n= 0,06'})])]),
                bmK('N','0,5',[bmK('G','0,4',[bmK('G','0,2',null,{end:'0,5 · 0,4 · 0,2\n= 0,04'})])])]}})}},
+ 'baum-fest-voll':{w:480,h:354,alt:'Vollständiges Baumdiagramm für drei Stände, von oben nach unten: Dosenwerfen G 0,5, N 0,5; Torwand G 0,4, N 0,6; Ringwerfen G 0,2, N 0,8. Unter den 8 Pfaden ihre Wahrscheinlichkeiten 0,04, 0,16, 0,06, 0,24, 0,04, 0,16, 0,06, 0,24. Die ersten 7 Pfade gehören zu mindestens ein Gewinn, zusammen 0,76. Der letzte Pfad N, N, N gehört zu kein Gewinn, 0,24. Alle 8 Pfade zusammen ergeben 1.',
+  unter:'Vollständiger Baum: 7 Pfade gehören zu „mindestens ein Gewinn“, nur (N, N, N) zu „kein Gewinn“. Alle 8 Pfade zusammen ergeben 1.',
+  svg(){const L=78,R=476,sp=(R-L)/8,lx=i=>L+sp*(i+0.5),y0=24,dy=68,yE=y0+3*dy+30;
+    const P={G:[0.5,0.4,0.2],N:[0.5,0.6,0.8]},z=v=>String(v).replace('.',',');const W=[];
+    const blatt=w=>{W.push(w);return bmK(w[2],z(P[w[2]][2]),null,{col:w==='NNN'?'#c0392b':undefined})};
+    const st2=(a,b)=>bmK(b,z(P[b][1]),[blatt(a+b+'G'),blatt(a+b+'N')]);
+    let s=bmBaumAb({L,R,y0,dy,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:30,
+      wurzel:{c:[bmK('G','0,5',[st2('G','G'),st2('G','N')]),bmK('N','0,5',[st2('N','G'),st2('N','N')])]}});
+    W.forEach((w,i)=>{const p=[...w].reduce((q,ch,k)=>q*P[ch][k],1);s+=svgT(lx(i),yE+5,abZ(Math.round(p*100)/100),{s:14,a:'middle',b:1,c:w==='NNN'?'#c0392b':BM_HL})});
+    const kl=(x1,x2,y,c)=>svgL(x1,y,x2,y,c,2)+svgL(x1,y-6,x1,y,c,2)+svgL(x2,y-6,x2,y,c,2);
+    s+=kl(lx(0)-18,lx(6)+18,yE+20,BM_HL)+svgT((lx(0)+lx(6))/2,yE+37,'mindestens ein Gewinn (7 Pfade)',{s:13,a:'middle',b:1,c:BM_HL})+svgT((lx(0)+lx(6))/2,yE+52,'zusammen 0,76',{s:13,a:'middle',b:1,c:BM_HL});
+    s+=kl(lx(7)-18,lx(7)+18,yE+20,'#c0392b')+svgT(lx(7),yE+37,'kein',{s:13,a:'middle',b:1,c:'#c0392b'})+svgT(lx(7),yE+52,'Gewinn',{s:13,a:'middle',b:1,c:'#c0392b'});
+    s+=kl(lx(0)-18,lx(7)+18,yE+68,'#1b2631')+svgT((lx(0)+lx(7))/2,yE+85,'alle 8 Pfade zusammen: 0,76 + 0,24 = 1',{s:13,a:'middle',b:1,c:'#1b2631'});
+    return s}},
+ 'baum-3farben':{w:480,h:236,alt:'Baumdiagramm für zwei Züge mit Zurücklegen aus einem Säckchen mit 2 roten, 5 blauen und 3 grünen Murmeln. Jede Stufe hat drei Äste: rot 0,2, blau 0,5, grün 0,3. Das ergibt 9 Pfade. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
+  unter:'Mit allen drei Farben: 9 Pfade. r = rot, b = blau, g = grün.',
+  svg(){const F=[['r','0,2','#c0392b'],['b','0,5','#2e86c1'],['g','0,3','#1e8449']],w=[0.2,0.5,0.3];
+    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
+    return bmBaumAb({L:10,R:476,y0:24,dy:78,endDy:30,wurzel:{c:F.map(k1)}})}},
+ 'baum-rot-nichtrot':{w:440,h:236,alt:'Derselbe Versuch, aber nur mit rot und nicht rot: Jede Stufe hat zwei Äste, rot 0,2 und nicht rot 0,8. Das ergibt 4 Pfade mit 0,04, 0,16, 0,16 und 0,64. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
+  unter:'Blau und Grün zusammengefasst zu n = nicht rot (0,5 + 0,3 = 0,8): nur 4 Pfade.',
+  svg(){const F=[['r','0,2','#c0392b'],['n','0,8','#555']],w=[0.2,0.8];
+    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
+    return bmBaumAb({L:84,R:436,y0:24,dy:78,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:30,wurzel:{c:F.map(k1)}})}},
  baustein:{h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
   unter:'Ein Klemmbaustein mit 2 × 4 Noppen kann auf vier Arten landen. Diese Lagen sind sicher nicht gleich wahrscheinlich.',
   svg(){const S=22,C=0.8660,r=0.3,hN=0.21;let s='';
