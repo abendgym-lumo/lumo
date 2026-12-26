@@ -494,9 +494,9 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
 const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?(T.d?tplRaw(T.d,I?.vals||{},{}):tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{}))))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
-const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+const tbNum0=x=>{if(/π|pi/i.test(String(x||'')))return NaN;const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
-const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
+const tbNum=x=>{x=String(x??'').replace(/pi(?![a-z])/gi,'π');const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
@@ -938,7 +938,7 @@ function parseUnit(str){
 }
 const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
 function parseAnswer(raw){
-  let s=supToCaret(String(raw||'').trim().replace(/−/g,'-').replace(/\u00a0/g,' '));
+  let s=supToCaret(String(raw||'').trim().replace(/(^|[^a-z])pi(?![a-z])/gi,'$1π').replace(/−/g,'-').replace(/\u00a0/g,' '));
   const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
   const opStart=m&&/^[*·×⋅\/:+\-^(√π]/.test(m[4].trim());
   if(m&&!opStart){let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);return{x,unit:m[4].trim()}}
@@ -2509,6 +2509,80 @@ const BANK=[
  {text:'Berechne den Weg, den die Drohne in den 6 Sekunden insgesamt zurücklegt (in m).',f:'16',u:'',tol:0.002,pkt:1,lsg:'Steigen: [[∫ 0 bis 2]] v(t) dt = 8\nSinken: [[∫ 2 bis 6]] v(t) dt = s(6) − s(2) = 0 − 8 = −8\nWeg = 8 + 8 = 16 m',err:[['0','0 ist die Ortsänderung. Beim Weg zählen Steigen und Sinken beide positiv.'],['8','Das ist nur das Steigen. Dazu kommt das Sinken.']]},
  {text:'Berechne die mittlere Geschwindigkeit der Drohne in den ersten 2 Sekunden (in m/s).',f:'4',u:'',tol:0.002,pkt:1,lsg:'mittlere Geschwindigkeit = [[1 | 2]] · [[∫ 0 bis 2]] v(t) dt = [[8 | 2]] = 4 m/s',err:[['4.5','Das ist der Mittelwert von v(0) = 9 und v(2) = 0. Die Geschwindigkeit nimmt aber nicht gleichmäßig ab: Rechne Weg durch Zeit.'],['9','9 m/s ist die Geschwindigkeit bei t = 0.']]}],
  hint:'Höhe = Anfangshöhe + Ortsänderung. Für den Weg an der Nullstelle von v teilen.'},
+/* --- Volumsintegrale (v-m7-volumsintegrale) --- */
+{id:'m7-vi-trog',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Pflanztrog Schritt für Schritt',text:'Ein Pflanztrog ist 60 cm lang und 40 cm hoch. Seine Breite nimmt von unten nach oben gleichmäßig zu: In der Höhe x ist er b(x) = 15 + 0,5x breit (x und b(x) in cm). Jeder waagrechte Querschnitt ist ein Rechteck. Berechne die Querschnittsfläche A(x), das Volumen in cm³ und das Volumen in Litern.',
+ formel:true,tab:[['A(x) =','?T:x:60*(15+0.5*x)§900 + 30x'],['Volumen in cm³ =','?60000'],['Volumen in Litern =','?60']],gen:0,
+ fol:{2:'c1/1000'},
+ fb:['Der Querschnitt ist ein Rechteck: Länge · Breite = 60 · (15 + 0,5x).','V = [[∫ 0 bis 40]] A(x) dx. Integriere gliedweise: 900 wird zu 900x, 30x wird zu 15x².','1 Liter = 1 dm³ = 1000 cm³.'],
+ fe:{0:[['15+0.5*x','Das ist die Breite. Die Querschnittsfläche ist Länge · Breite.']],1:[['36000','Das ist nur 900 · 40. Der Teil 30x wird beim Integrieren zu 15x², bei 40 sind das 24 000.'],['84000','Das wäre 60 · 35 · 40, als wäre der Trog überall so breit wie oben.']],2:[['60000','Das sind cm³. 1 Liter = 1000 cm³.'],['600','1 Liter = 1000 cm³: durch 1000 dividieren, nicht durch 100.']]},
+ hint:'Querschnitt = Rechteck mit der Länge 60 und der Breite b(x). Dann von 0 bis 40 integrieren.',
+ lsg:'A(x) = 60 · (15 + 0,5x) = 900 + 30x\nV = [[∫ 0 bis 40]] (900 + 30x) dx = 900 · 40 + 15 · 40² − 0 = 36 000 + 24 000 = 60 000 cm³\n60 000 cm³ = 60 dm³ = 60 Liter\nKontrolle wie in der Unterstufe: ein Prisma mit einem Trapez als Grundfläche, [[15 + 35 | 2]] · 40 · 60 = 60 000.'},
+{id:'m7-vi-silo',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Trichter eines Silos',text:'Der Trichter eines Getreidesilos hat die Form eines umgedrehten Pyramidenstumpfs: unten eine quadratische Öffnung mit 2 m × 2 m, oben 5 m × 5 m, dazwischen 3 m hoch. Die Seitenlänge des quadratischen Querschnitts nimmt von unten nach oben gleichmäßig zu. Berechne das Volumen des Trichters.',
+ formel:true,tab:[['Volumen in m³ =','?39']],gen:0,
+ fe:{0:[['10.5','Das ist das Integral der Seitenlänge. Der Querschnitt ist ein Quadrat: A(x) = (2 + x)².'],['21','(2 + x)² ist nicht 4 + x². Mit der binomischen Formel: (2 + x)² = 4 + 4x + x².'],['75','25 · 3 wäre ein Quader mit der oberen Fläche. Der Trichter wird nach unten schmäler.'],['25','Die Formel [[G · h | 3]] gilt für eine Pyramide mit Spitze, nicht für einen Stumpf.']]},
+ hint:'In der Höhe x über der unteren Öffnung ist die Seitenlänge 2 + x. Quadrieren, dann von 0 bis 3 integrieren.',
+ lsg:'Seitenlänge in der Höhe x: 2 + x (von 2 m auf 5 m in 3 m Höhe, also 1 m mehr pro Meter)\nA(x) = (2 + x)² = 4 + 4x + x²\nV = [[∫ 0 bis 3]] (4 + 4x + x²) dx = 12 + 18 + 9 − 0 = 39 m³'},
+{id:'m7-vi-ausdruck',typ:'mc',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Volumen eines Baumstamms',text:'Ein Baumstamm ist 8 m lang. A(x) ist die Fläche seines Querschnitts im Abstand x vom dicken Ende (x in m, A(x) in m²). Welcher Ausdruck gibt das Volumen des Stücks zwischen 2 m und 5 m an?',
+ opts:['[[∫ 2 bis 5]] A(x) dx','A(5) − A(2)','3 · A(2)','[[∫ 2 bis 5]] A′(x) dx','π · [[∫ 2 bis 5]] A(x)² dx'],
+ fb:['','Das ist die Änderung der Querschnittsfläche in m², kein Volumen.','Das stimmt nur, wenn der Stamm überall so dick ist wie bei 2 m. Er wird aber dünner.','Das Integral der Ableitung ist wieder A(5) − A(2), eine Änderung der Fläche.','A(x) ist schon die Querschnittsfläche. Quadrieren und mit π multiplizieren braucht man nur, wenn ein Radius gegeben ist.'],
+ hint:'Volumen = Integral der Querschnittsfläche über die Länge.',
+ lsg:'Das Volumen ist die Fläche unter dem Graphen von A von 2 bis 5:\nV = [[∫ 2 bis 5]] A(x) dx\nEinheit: m² · m = m³'},
+{id:'m7-vi-paraboloid',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Drehkörper Schritt für Schritt',text:'Der Graph von f(x) = √x dreht sich zwischen x = 0 und x = 4 um die x-Achse. Berechne f(x)², das Integral und das Volumen des Drehkörpers.',
+ graph:{x:'x',y:'y',xmin:-1,xmax:5,xstep:1,ymin:-3,ymax:3,ystep:1,kurven:[{name:'f',f:'sqrt(x)',von:0,bis:4},{f:'-sqrt(x)',von:0,bis:4,farbe:'#7f8c8d',strich:'6 4'}]},
+ formel:true,tab:[['f(x)² =','?T:x:x§x'],['[[∫ 0 bis 4]] f(x)² dx =','?8'],['V ≈','?25,13']],gen:[0,0,0.02],
+ fol:{2:'pi*c1'},
+ fb:['Quadrieren hebt die Wurzel auf: (√x)² = x.','Eine Stammfunktion von x ist [[x² | 2]].','V = π · Integral.'],
+ fe:{1:[['5.333','Du hast √x integriert. Zuerst quadrieren: f(x)² = x.'],['16','Eine Stammfunktion von x ist [[x² | 2]], bei 4 sind das 8.']],2:[['8','Du hast π vergessen: V = π · 8.'],['201.06','Das Integral wird nicht quadriert: V = π · 8.']]},
+ hint:'V = π · [[∫ 0 bis 4]] f(x)² dx',
+ lsg:'f(x)² = (√x)² = x\n[[∫ 0 bis 4]] x dx = [[4² | 2]] − 0 = 8\nV = 8π ≈ 25,13'},
+{id:'m7-vi-kugel',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'training',gk:'AN 4.3',ti:'Kugelvolumen mit dem Integral',text:'Dreht sich der Halbkreis f(x) = √(9 − x²), −3 ≤ x ≤ 3, um die x-Achse, entsteht eine Kugel mit dem Radius 3 cm. Berechne ihr Volumen mit dem Integral.',
+ formel:true,tab:[['Volumen in cm³ ≈','?113,1']],gen:0.1,
+ fe:{0:[['36','Du hast π vergessen: V = π · 36.'],['56.55','Das ist nur die halbe Kugel. Integriere von −3 bis 3.'],['44.41','Zuerst quadrieren: f(x)² = 9 − x². Dann integrieren.']]},
+ hint:'Beim Quadrieren fällt die Wurzel weg: f(x)² = 9 − x².',
+ lsg:'f(x)² = 9 − x²\n[[∫ −3 bis 3]] (9 − x²) dx = (27 − 9) − (−27 + 9) = 36\nV = 36π ≈ 113,1 cm³\nKontrolle mit der Formel aus der Unterstufe: [[4 | 3]] · 3³ · π = 36π'},
+{id:'m7-vi-formel',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Volumen eines Drehkörpers',text:'Der Graph von f dreht sich im Intervall [a; b] um die x-Achse. Welche zwei Ausdrücke geben das Volumen des Drehkörpers an?',
+ opts:['π · [[∫ a bis b]] f(x)² dx','[[∫ a bis b]] π · f(x)² dx','π · ([[∫ a bis b]] f(x) dx)²','π · [[∫ a bis b]] f(x) dx','2π · [[∫ a bis b]] f(x) dx'],
+ fb:['','','Hier wird erst integriert und dann quadriert. Quadriert wird aber f(x), vor dem Integrieren.','f(x) muss quadriert werden: Die Querschnittsfläche ist π · f(x)².','2π · f(x) ist der Umfang des Querschnitts, nicht seine Fläche.'],
+ hint:'Querschnitt an der Stelle x: ein Kreis mit dem Radius f(x). Den Faktor π darf man vor das Integral schreiben.',
+ lsg:'Die Querschnittsfläche ist A(x) = π · f(x)², also V = [[∫ a bis b]] π · f(x)² dx.\nDen konstanten Faktor π darf man vor das Integral schreiben: V = π · [[∫ a bis b]] f(x)² dx.'},
+{id:'m7-vi-fuellhoehe',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Cocktailglas',text:'Das Innere eines Cocktailglases ist ein Kegel. Er entsteht durch Drehung von f(x) = x, 0 ≤ x ≤ 6, um die x-Achse (x und f(x) in cm, x ist die Höhe über der Spitze). Berechne das Volumen des vollen Glases und die Füllhöhe, wenn 100 cm³ im Glas sind.',
+ formel:true,tab:[['volles Glas in cm³ ≈','?226,2'],['Füllhöhe bei 100 cm³ in cm ≈','?4,57']],gen:[0.2,0.02],
+ fb:['V = π · [[∫ 0 bis 6]] x² dx = π · [[6³ | 3]].','π · [[∫ 0 bis b]] x² dx = [[π · b³ | 3]] gleich 100 setzen und nach b lösen.'],
+ fe:{0:[['72','Du hast π vergessen: V = 72π.'],['678.6','Das wäre ein Zylinder, 6² · π · 6. Beim Kegel kommt der Faktor [[1 | 3]] dazu.']],1:[['2.65','Die Füllhöhe ist nicht proportional zum Volumen: Oben ist das Glas viel breiter als unten.'],['3.17','Beim Integrieren wird x² zu [[x³ | 3]]: [[π · b³ | 3]] = 100.'],['6.69','Du hast π vergessen. 6,69 cm wäre sogar höher als das Glas.']]},
+ hint:'Volumen bis zur Höhe b mit dem Integral ausrechnen und gleich 100 setzen.',
+ lsg:'volles Glas: V = π · [[∫ 0 bis 6]] x² dx = π · [[6³ | 3]] = 72π ≈ 226,2 cm³\nbis zur Höhe b: π · [[∫ 0 bis b]] x² dx = [[π · b³ | 3]]\n[[π · b³ | 3]] = 100, also b³ = [[300 | π]] ≈ 95,49\nb = ∛95,49 ≈ 4,57 cm'},
+{id:'m7-vi-param',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Kegel mit Parameter',text:'Der Graph von f(x) = a · x (a > 0) dreht sich zwischen x = 0 und x = 3 um die x-Achse. Berechne a so, dass der entstehende Kegel das Volumen 36π hat.',
+ formel:true,tab:[['a =','?2']],gen:0,
+ fe:{0:[['4','f(x)² = a² · x², nicht a · x². Dann ist 9π · a² = 36π.'],['-2','a soll positiv sein.']]},
+ hint:'π · [[∫ 0 bis 3]] (a · x)² dx in Abhängigkeit von a ausrechnen und gleich 36π setzen.',
+ lsg:'π · [[∫ 0 bis 3]] a² · x² dx = π · a² · [[3³ | 3]] = 9π · a²\n9π · a² = 36π, also a² = 4\na = 2 (wegen a > 0)'},
+{id:'m7-vi-fass',typ:'tabelle',m:7,th:'Integralrechnung',stufe:'matura',gk:'AN 4.3',ti:'Weinfass (Technologie)',text:'Ein Weinfass ist 1 m lang. Es entsteht durch Drehung von r(x) = 0,4 − 0,4x², −0,5 ≤ x ≤ 0,5, um die x-Achse (x und r(x) in m). Berechne mit Technologie, wie viele Liter in das Fass passen.',
+ graph:{x:'x in m',y:'y in m',xmin:-0.75,xmax:0.75,xstep:0.25,ymin:-0.5,ymax:0.5,ystep:0.1,kurven:[{name:'r',f:'0.4-0.4*x^2',von:-0.5,bis:0.5},{f:'-(0.4-0.4*x^2)',von:-0.5,bis:0.5,farbe:'#7f8c8d',strich:'6 4'}]},
+ formel:true,tab:[['Volumen in Litern ≈','?425']],gen:2,
+ fe:{0:[['0.425','Das sind m³. 1 m³ = 1000 Liter.'],['135.3','Du hast π vergessen.'],['502.7','Das wäre ein Zylinder mit 40 cm Radius. Das Fass ist an den Enden schmäler.']]},
+ hint:'V = π · [[∫ −0,5 bis 0,5]] r(x)² dx in m³, dann in Liter umrechnen.',
+ lsg:'GeoGebra-CAS: pi * Integral((0.4 - 0.4x^2)^2, x, -0.5, 0.5) ≈ 0,4252\nTI-Nspire: π·∫((0.4-0.4x^2)^2,x,-0.5,0.5) ≈ 0,4252\nV ≈ 0,425 m³ = 425 Liter'},
+{id:'m7-vi-st-2aus5',typ:'mc',n:2,m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Aussagen über Drehkörper',text:'Der Graph einer Funktion f dreht sich im Intervall [a; b] um die x-Achse. A(x) ist die Querschnittsfläche des Drehkörpers an der Stelle x. Welche zwei Aussagen sind richtig?',
+ opts:['A(x) = π · f(x)²','Das Volumen ist [[∫ a bis b]] A(x) dx.','Verdoppelt man alle Funktionswerte von f, verdoppelt sich auch das Volumen.','Liegt der Graph von f unter der x-Achse, ist das Volumen negativ.','Das Volumen ist π · ([[∫ a bis b]] f(x) dx)².'],
+ fb:['','','f(x)² wird dabei 4-mal so groß, also vervierfacht sich das Volumen.','f(x)² ist nie negativ. Auch ein Graph unter der x-Achse ergibt ein positives Volumen.','Quadriert wird f(x) vor dem Integrieren, nicht das Integral.'],
+ hint:'Der Querschnitt ist ein Kreis mit dem Radius f(x).',
+ lsg:'Der Querschnitt ist ein Kreis mit dem Radius f(x): A(x) = π · f(x)² ✓\nV = [[∫ a bis b]] A(x) dx = π · [[∫ a bis b]] f(x)² dx ✓\nDoppelte Funktionswerte: (2 · f(x))² = 4 · f(x)², das Volumen wird 4-mal so groß.'},
+{id:'m7-vi-st-luecke',typ:'luecke',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Ein Drehkörper',text:'Der Graph von f(x) = x dreht sich zwischen x = 0 und x = 3 um die x-Achse. Ergänze die Lücken so, dass zwei richtige Aussagen entstehen: Dabei entsteht ein {{Kegel|Zylinder|Kugel}}. Sein Volumen beträgt {{9π|27π|4,5π}}.',
+ fb:['Der Radius f(x) = x wächst gleichmäßig von 0 (Spitze) bis 3: ein Kegel.','π · [[∫ 0 bis 3]] x² dx = π · [[27 | 3]] = 9π.'],
+ hint:'Wie ändert sich der Radius f(x) entlang der x-Achse?',
+ lsg:'Der Radius f(x) = x wächst gleichmäßig von 0 auf 3: ein Kegel mit r = 3 und h = 3.\nV = π · [[∫ 0 bis 3]] x² dx = π · ([[3³ | 3]] − 0) = 9π\n27π wäre der Zylinder (ohne den Faktor [[1 | 3]]), 4,5π kommt heraus, wenn man f(x) nicht quadriert.'},
+{id:'m7-vi-st-zuord',typ:'zuord',m:7,th:'Integralrechnung',stufe:'matura',format:'typ1',gk:'AN 4.3',ti:'Drehkörper und Integrale',text:'Ordne den beiden Drehkörpern (Drehung um die x-Achse) jeweils das Integral aus A bis D zu, mit dem man ihr Volumen berechnet.',
+ paare:[['Zylinder mit Radius 2 und Höhe 3','π · [[∫ 0 bis 3]] 4 dx'],['Kegel mit Radius 2 und Höhe 3, Spitze im Ursprung','π · [[∫ 0 bis 3]] [[4 | 9]] · x² dx']],extra:['π · [[∫ 0 bis 3]] [[2 | 3]] · x dx','π · [[∫ 0 bis 2]] 9 dx'],
+ hint:'Welche Funktion beschreibt den Rand? Zylinder: f(x) = 2. Kegel: f(x) = [[2 | 3]] · x.',
+ lsg:'Zylinder: f(x) = 2, f(x)² = 4, V = π · [[∫ 0 bis 3]] 4 dx = 12π\nKegel: f(x) = [[2 | 3]] · x, f(x)² = [[4 | 9]] · x², V = π · [[∫ 0 bis 3]] [[4 | 9]] · x² dx = 4π\nBei π · [[∫ 0 bis 3]] [[2 | 3]] · x dx fehlt das Quadrat. π · [[∫ 0 bis 2]] 9 dx ist ein Zylinder mit Radius 3 und Höhe 2.'},
+{id:'m7-vi-st-glas',typ:'teile',m:7,th:'Integralrechnung',stufe:'matura',format:'typ2',gk:'AN 4.3',ti:'Trinkglas (Kontext)',
+ text:'Die Innenform eines Trinkglases entsteht durch Drehung des Graphen von f(x) = 3 + 0,02x², 0 ≤ x ≤ 10, um die x-Achse. Dabei ist x die Höhe über dem Glasboden und f(x) der Innenradius in dieser Höhe (x und f(x) in cm).',
+ graph:{x:'x in cm',y:'y in cm',xmin:0,xmax:12,xstep:2,ymin:-6,ymax:6,ystep:2,kurven:[{name:'f',f:'3+0.02*x^2',von:0,bis:10},{f:'-(3+0.02*x^2)',von:0,bis:10,farbe:'#7f8c8d',strich:'6 4'}]},teile:[
+ {text:'Berechne das Volumen des Glases in cm³.',f:'433.54',u:'',tol:0.002,dez:1,pkt:1,lsg:'f(x)² = (3 + 0,02x²)² = 9 + 0,12x² + 0,0004x⁴\n[[∫ 0 bis 10]] f(x)² dx = 90 + 40 + 8 = 138\nV = 138π ≈ 433,5 cm³',err:[['138','Du hast π vergessen: V = 138π.'],['307.88','(3 + 0,02x²)² ist nicht 9 + 0,0004x⁴: Es fehlt 2 · 3 · 0,02x² = 0,12x².'],['115.19','Zuerst quadrieren: V = π · [[∫ 0 bis 10]] f(x)² dx.']]},
+ {typ:'mc',text:'Was gibt π · [[∫ 0 bis 5]] f(x)² dx im Sachzusammenhang an?',opts:['das Volumen der Flüssigkeit, wenn das Glas 5 cm hoch gefüllt ist','das halbe Volumen des Glases','die Querschnittsfläche des Glases in 5 cm Höhe','das Volumen des oberen Teils des Glases, ab 5 cm Höhe'],fb:['','Das Glas ist oben breiter. Bis zur halben Höhe ist weniger als die Hälfte drin.','Die Querschnittsfläche in 5 cm Höhe ist π · f(5)², ohne Integral.','Der obere Teil wäre π · [[∫ 5 bis 10]] f(x)² dx.'],pkt:1,lsg:'π · [[∫ 0 bis 5]] f(x)² dx ist das Volumen von der Höhe 0 bis zur Höhe 5 cm, also so viel Flüssigkeit, wie bei 5 cm Füllhöhe im Glas ist.'},
+ {text:'Das Glas wird bis zur halben Höhe (5 cm) gefüllt. Berechne, wie viel Prozent des Glasvolumens dann im Glas sind.',f:'36.41',u:'',tol:0.003,pkt:1,lsg:'[[∫ 0 bis 5]] f(x)² dx = 45 + 5 + 0,25 = 50,25, also 50,25π ≈ 157,9 cm³\nAnteil: [[50,25π | 138π]] ≈ 0,364 = 36,4 %',err:[['50','Halbe Höhe heißt nicht halbes Volumen: Oben ist das Glas breiter.']]},
+ {text:'Ein zylindrisches Glas ist genauso hoch und fasst genauso viel. Berechne seinen Innenradius in cm.',f:'3.7148',u:'',tol:0.003,pkt:1,lsg:'Zylinder: r² · π · 10 = 138π\nr² = 13,8, also r = √13,8 ≈ 3,71 cm\nSeine konstante Querschnittsfläche π · 13,8 ergibt ein Rechteck mit derselben Fläche wie die Fläche unter dem Graphen von A, so wie bei der mittleren Geschwindigkeit.',err:[['4','4 cm ist der Mittelwert der Radien 3 cm und 5 cm. Der Radius wächst aber nicht gleichmäßig, und es kommt auf r² an.'],['13.8','13,8 ist r². Zieh noch die Wurzel.']]}],
+ hint:'V = π · [[∫ a bis b]] f(x)² dx. Zuerst (3 + 0,02x²)² ausmultiplizieren.'},
 /* ===== M8 Matura-Wiederholung (Dez 2026): Aufgaben zu den kompakten Lernpfaden, Grundkompetenzkatalog AHS (Stand Nov. 2024).
    Typ-1-Aufgaben im Format ab Mai 2027: 1 aus 5, 2 aus 5, Lückentext mit 2 Lücken zu je 3 Möglichkeiten, Zuordnung 2 zu 4. ===== */
 /* --- L1 Zahlen, Terme und Formeln (AG 1.1, AG 1.2, AG 2.1) --- */
@@ -6789,6 +6863,212 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m7-wi-st-luecke",
      "m7-wi-st-zuord",
      "m7-wi-st-drohne"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m7-volumsintegrale",
+  "m": 7,
+  "v": 1,
+  "neu": "Fassung 1: zylindrisches Glas als Rechteck unter dem Graphen der Querschnittsfläche, Vase füllen mit Animation (die Fläche wächst wie die Wassermenge), Pyramide (woher das Drittel kommt), Drehkörper mit Animation, Kegelformel hergeleitet, Füllhöhe im Weinglas, Selbsttest mit Trinkglas.",
+  "titel": "Volumsintegrale",
+  "beschr": "Volumen als Fläche unter dem Graphen der Querschnittsfläche: konstant multiplizieren, veränderlich integrieren, Pyramide und Kegel, Drehkörper bei Drehung um die x-Achse, Füllhöhen.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein zylindrisches Glas hat eine Grundfläche von 30 cm². Steht das Wasser 10 cm hoch, sind 30 cm² · 10 cm = 300 cm³ drin. Volumen = Grundfläche · Höhe, das kennst du aus der Unterstufe.\n\nSchneidest du das Glas in einer Höhe x waagrecht durch, ist die Schnittfläche immer 30 cm². Diese Fläche heißt **Querschnittsfläche** A(x). Das Diagramm zeigt sie für jede Höhe x.\n\n[[Grafik 1]]\n\n**Wo siehst du die 300 cm³ im Diagramm?**\n\n[[Klick]]\n\nAls Fläche: Unter dem Graphen liegt ein Rechteck, 10 breit und 30 hoch. Sein Flächeninhalt ist 10 · 30 = 300.\n\nEine Vase, eine Pyramide oder ein Fass ist aber nicht überall gleich breit. In diesem Lernpfad berechnest du Volumen bei veränderlicher Querschnittsfläche mit dem Integral, zum Schluss auch von Drehkörpern.",
+    "graphs": [
+     {
+      "x": "x in cm",
+      "y": "A in cm²",
+      "xmin": 0,
+      "xmax": 12,
+      "xstep": 2,
+      "ymin": 0,
+      "ymax": 40,
+      "ystep": 10,
+      "kurven": [
+       {
+        "name": "A = 30",
+        "f": "30",
+        "von": 0,
+        "bis": 10,
+        "fuell": {
+         "von": 0,
+         "bis": 10,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       }
+      ],
+      "marken": [
+       {
+        "x": 5,
+        "y": 15,
+        "t": "30 · 10 = 300",
+        "punkt": false
+       }
+      ],
+      "unter": "Das zylindrische Glas hat in jeder Höhe x dieselbe Querschnittsfläche A = 30 cm²."
+     }
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Volumen = Fläche unter dem Graphen",
+    "text": "Jetzt wird eine bauchige Vase gefüllt. Ihre Querschnittsfläche ändert sich mit der Höhe: Wo die Vase breit ist, ist auch die Wasseroberfläche groß.\n\n[[Animation vasefuellen]]\n\nSpiel das Füllen ab. **Was haben die grüne Fläche und das eingefüllte Wasser gemeinsam?**\n\n[[Klick]]\n\nSie sind immer gleich groß. Das ist kein Zufall: Steigt das Wasser um ein kleines Stück Δx, kommt eine dünne Wasserschicht dazu. Sie ist fast ein Zylinder mit der Grundfläche A(x), also ist ΔV ≈ A(x) · Δx und [[ΔV | Δx]] ≈ A(x). Für Δx → 0 wird daraus V′(x) = A(x): Das Volumen ist eine Stammfunktion der Querschnittsfläche. Nach dem Hauptsatz ist\n\n~ [[∫ a bis b]] A(x) dx = V(b) − V(a)\n\ndas Volumen zwischen den Höhen a und b.\n\n> **Volumen aus der Querschnittsfläche**\n> | | Unter­stufe | jetzt |\n> | A | konstant | verän­derlich |\n> | V | G · h | [[∫ a bis b]] A(x) dx |\n> | Fläche | Rechteck | unter dem Graphen |"
+   },
+   {
+    "typ": "text",
+    "titel": "Woher kommt das Drittel?",
+    "text": "Für das Volumen einer Pyramide hast du in der Unterstufe V = [[G · h | 3]] gelernt. **Woher kommt das Drittel?** Rechne nach, an einer Pyramide mit quadratischer Grundfläche 6 m × 6 m und der Höhe 6 m.\n\n[[Bild pyramide]]\n\n[[Klick]]\n\nIn der Höhe x ist der Querschnitt ein Quadrat. Seine Seitenlänge nimmt gleichmäßig ab, von 6 m am Boden bis 0 an der Spitze: Mit jedem Meter Höhe wird sie um 1 m kürzer, sie ist also 6 − x. Damit ist A(x) = (6 − x)² = 36 − 12x + x², und eine Stammfunktion ist V(x) = 36x − 6x² + [[x³ | 3]].\n\n~ V = [[∫ 0 bis 6]] (36 − 12x + x²) dx\n~ = 216 − 216 + 72 − 0 = 72\n\n[[Klick]]\n\nDie Pyramide hat 72 m³. Die Formel aus der Unterstufe gibt dasselbe: [[36 · 6 | 3]] = 72. Im Diagramm siehst du das Drittel: Die Fläche unter dem Graphen von A ist ein Drittel des Rechtecks 36 · 6 = 216. So viel hätte ein Quader mit derselben Grundfläche und Höhe.\n\n[[Grafik 1]]\n\n**Mit Technologie:** GeoGebra-CAS Integral((6 - x)^2, x, 0, 6), TI-Nspire ∫((6-x)^2,x,0,6).",
+    "graphs": [
+     {
+      "x": "x in m",
+      "y": "A in m²",
+      "xmin": 0,
+      "xmax": 7,
+      "xstep": 1,
+      "ymin": 0,
+      "ymax": 40,
+      "ystep": 5,
+      "kurven": [
+       {
+        "name": "A(x) = (6 − x)²",
+        "f": "(6-x)^2",
+        "von": 0,
+        "bis": 6,
+        "fuell": {
+         "von": 0,
+         "bis": 6,
+         "farbe": "#2ecc71",
+         "deck": 0.35
+        }
+       },
+       {
+        "name": "Quader",
+        "p": [
+         [
+          0,
+          36
+         ],
+         [
+          6,
+          36
+         ],
+         [
+          6,
+          0
+         ]
+        ],
+        "farbe": "#d35400",
+        "strich": "7 5"
+       }
+      ],
+      "marken": [
+       {
+        "x": 1.3,
+        "y": 8,
+        "t": "72",
+        "punkt": false
+       }
+      ],
+      "unter": "Grün: die Fläche unter dem Graphen von A, das Volumen der Pyramide (72). Orange gestrichelt: das Rechteck 36 · 6 = 216, das Volumen eines Quaders."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1",
+    "aufgaben": [
+     "m7-vi-trog",
+     "m7-vi-silo",
+     "m7-vi-ausdruck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drehkörper",
+    "text": "Dreht sich der Graph einer Funktion f um die x-Achse, entsteht ein **Drehkörper** (auch Rotationskörper). Aus der Geraden f(x) = 0,5x zwischen 0 und 6 wird so ein Kegel.\n\n[[Animation drehkoerper]]\n\nDreh den Graphen ganz herum und verschieb dann den Querschnitt. Probier auch die anderen Körper aus. **Welche Form hat der Querschnitt an der Stelle x, und wie groß ist seine Fläche?**\n\n[[Klick]]\n\nDer Punkt (x | f(x)) läuft auf einem Kreis um die x-Achse. Der Querschnitt ist also ein Kreis mit dem Radius f(x), seine Fläche ist A(x) = π · f(x)². Das setzt du in V = ∫ A(x) dx ein:\n\n> **Volumen eines Drehkörpers (Drehung um die x-Achse)**\n> ~ V = π · [[∫ a bis b]] f(x)² dx\n> Zuerst quadrieren, dann integrieren. Den Faktor π darfst du vor das Integral schreiben."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Kegel",
+    "text": "**Wie groß ist das Volumen des Kegels aus der Animation (f(x) = 0,5x, 0 ≤ x ≤ 6)?**\n\n[[Klick]]\n\n~ V = π · [[∫ 0 bis 6]] (0,5x)² dx\n~ = π · [[∫ 0 bis 6]] 0,25x² dx\n~ = π · ([[0,25 · 6³ | 3]] − 0)\n~ = 18π ≈ 56,55\n\nAchtung: (0,5x)² = 0,25x², nicht 0,5x². Der Kegel hat den Radius r = f(6) = 3 und die Höhe h = 6. Die Formel aus der Unterstufe gibt dasselbe: [[3² · π · 6 | 3]] = 18π.\n\n[[Klick]]\n\n**Das geht auch allgemein.** Ein Kegel mit Radius r und Höhe h entsteht durch Drehung von f(x) = [[r | h]] · x zwischen 0 und h:\n\n~ V = π · [[∫ 0 bis h]] [[r² | h²]] · x² dx\n~ = π · [[r² | h²]] · [[h³ | 3]]\n~ = [[r² · π · h | 3]]\n\nSo kommt das Drittel in die Kegelformel.\n\n**Mit Technologie:** GeoGebra-CAS pi * Integral((0.5x)^2, x, 0, 6), TI-Nspire π·∫((0.5x)^2,x,0,6)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2",
+    "aufgaben": [
+     "m7-vi-paraboloid",
+     "m7-vi-kugel",
+     "m7-vi-formel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wie hoch steht der Wein?",
+    "text": "Das Innere eines Weinglases entsteht durch Drehung von f(x) = √(2x) um die x-Achse, 0 ≤ x ≤ 8 (x und f(x) in cm). Stell dir das Glas aufgestellt vor: x ist die Höhe über dem tiefsten Punkt. In der Animation zum Drehkörper findest du es unter „Glas“. **Wie hoch steht der Wein, wenn das Glas halb voll ist?**\n\n[[Klick]]\n\nWegen f(x)² = 2x ist das Volumen bis zur Höhe b\n\n~ V(b) = π · [[∫ 0 bis b]] 2x dx = π · b²\n\nGanz voll sind es V(8) = 64π ≈ 201 cm³, halb voll also 32π:\n\n~ π · b² = 32π | : π\n~ b² = 32\n~ b = √32 ≈ 5,66\n\n[[Klick]]\n\nDer Wein steht etwa 5,7 cm hoch, deutlich höher als bei der halben Glashöhe 4 cm. Bei 4 cm wäre nur π · 4² = 16π im Glas, ein Viertel: Unten ist das Glas schmal, oben passt viel mehr hinein.\n\n[[Grafik 1]]",
+    "graphs": [
+     {
+      "x": "x in cm",
+      "y": "y in cm",
+      "xmin": 0,
+      "xmax": 9,
+      "xstep": 1,
+      "ymin": -5,
+      "ymax": 5,
+      "ystep": 1,
+      "kurven": [
+       {
+        "name": "f(x) = √(2x)",
+        "f": "sqrt(2*x)",
+        "von": 0,
+        "bis": 8,
+        "fuell": {
+         "von": 0,
+         "bis": 5.657,
+         "zu": "-sqrt(2*x)",
+         "farbe": "#8e44ad",
+         "deck": 0.3
+        }
+       },
+       {
+        "f": "-sqrt(2*x)",
+        "von": 0,
+        "bis": 8,
+        "farbe": "#7f8c8d",
+        "strich": "6 4"
+       }
+      ],
+      "unter": "Das Weinglas liegt hier auf der Seite, x ist die Höhe über dem tiefsten Punkt. Violett: das halbe Volumen, bis zur Höhe 5,66 cm."
+     }
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3",
+    "aufgaben": [
+     "m7-vi-fuellhoehe",
+     "m7-vi-param",
+     "m7-vi-fass"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Was? | Formel oder Regel |\n| Querschnitt konstant (Unterstufe) | V = G · h, Rechteck unter dem Graphen von A |\n| Querschnitt veränderlich | V = [[∫ a bis b]] A(x) dx, Fläche unter dem Graphen von A |\n| Pyramide, Kegel | das Drittel in V = [[G · h | 3]] kommt aus dem Integral |\n| Drehkörper um die x-Achse | Querschnitt ist ein Kreis: A(x) = π · f(x)², V = π · [[∫ a bis b]] f(x)² dx |\n| Füllhöhe gesucht | Volumen bis zur Höhe b gleich dem gegebenen Volumen setzen, nach b lösen |\n\n**Immer dieselbe Idee:** Wo du in der Unterstufe multipliziert hast, integrierst du jetzt bei veränderlichen Größen.\n\n| Unterstufe (konstant) | jetzt (veränderlich) |\n| s = v · t | s = [[∫ a bis b]] v(t) dt |\n| V = G · h | V = [[∫ a bis b]] A(x) dx |\n\n**Technologie:** GeoGebra-CAS Integral(A(x), x, a, b) bzw. pi * Integral(f(x)^2, x, a, b), TI-Nspire ∫(A(x),x,a,b) bzw. π·∫(f(x)^2,x,a,b).\n\n**Typische Fehler:** (0,5x)² als 0,5x² gerechnet, π vergessen, zuerst integriert und dann quadriert, cm³ und Liter verwechselt (1 l = 1 dm³ = 1000 cm³), „halbe Höhe = halbes Volumen“ angenommen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m7-vi-st-2aus5",
+     "m7-vi-st-luecke",
+     "m7-vi-st-zuord",
+     "m7-vi-st-glas"
     ]
    }
   ]
@@ -12056,6 +12336,110 @@ ANIM.bimfahrt={unter:'Oben fährt die Straßenbahn von Haltestelle A nach Haltes
     pd.textContent=end?'Die Bim steht in Haltestelle B: Sie ist 360 m gefahren, die Fläche unter dem Graphen ist 360.'+(mit?' Das orange Rechteck hat dieselbe Fläche: 6 · 60 = 360.':''):(mit?'Das orange Rechteck (6 m/s · 60 s = 360 m) hat dieselbe Fläche wie die ganze Fläche unter dem Graphen.':'Die grüne Fläche wächst genau so wie der Weg der Bim.')}
   mal()}};
 
+/* ---------- patch110: M7 Volumsintegrale (Johannes 25.12., 21:03 und 21:04) ----------
+   vasefuellen: Eine bauchige Vase wird gleichmäßig gefüllt. Links steigt das Wasser, rechts wächst die Fläche unter dem
+   Graphen der Querschnittsfläche A(x) genau wie die eingefüllte Wassermenge (V′(x) = A(x)).
+   drehkoerper: Der Graph von f dreht sich um die x-Achse. Der Punkt (x₀ | f(x₀)) läuft auf einem Kreis mit Radius f(x₀),
+   der Querschnitt ist ein Kreis mit der Fläche π · f(x₀)². */
+const vaseR=x=>2.8+3.6*Math.exp(-(((x-6)/4.2)**2))+0.9*Math.exp(-(((x-15)/1.6)**2)),vaseA=x=>Math.PI*vaseR(x)**2;
+const VASE=(()=>{const N=1500,h=15/N,V=[0];for(let j=1;j<=N;j++){const a=(j-1)*h,b=j*h;V.push(V[j-1]+(vaseA(a)+4*vaseA((a+b)/2)+vaseA(b))*h/6)}
+  return{tot:V[N],hoehe(v){if(v<=0)return 0;if(v>=V[N])return 15;let lo=0,hi=N;while(hi-lo>1){const m=(lo+hi)>>1;if(V[m]<v)lo=m;else hi=m}return(lo+(v-V[lo])/(V[hi]-V[lo]))*h},
+    vol(x){if(x<=0)return 0;if(x>=15)return V[N];const j=Math.floor(x/h);return V[j]+(V[j+1]-V[j])*(x/h-j)}}})();
+ANIM.vasefuellen={unter:'Links wird eine bauchige Vase gleichmäßig mit Wasser gefüllt. Rechts der Graph der Querschnittsfläche A(x): Das ist die Fläche der Wasseroberfläche, wenn das Wasser x cm hoch steht. Grün die Fläche von 0 bis zum Wasserstand. Zieh den Regler oder spiel das Füllen ab.',init(box){
+  box.classList.add('par');const id='vf'+(++AB_N);const VM=Math.floor(VASE.tot/10)*10;let v=600,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'eingefüllte Wassermenge in cm³',0,VM,10,v,z=>abZ(z,0)+' cm³',z=>{v=z;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Füllen',()=>{if(spiel){halt();return}if(v>=VM-1e-9)S.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=z=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(z-last)/1000);last=z;const nv=Math.min(VM,v+65*dt);S.set(nv);if(nv>=VM){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Füllen';bSp.setAttribute('aria-pressed','false');S.i.step='10';S.set(Math.round(v/10)*10)}
+  function mal(){const W=560,H=350,B=322,k=13.5,X0=128,h=VASE.hoehe(v),Yv=x=>B-x*k,voll=v>=VM-1e-9;
+    let g='';const xs=30;
+    /* Maßstab für den Wasserstand */
+    g+=`<line x1="${xs}" y1="${B}" x2="${xs}" y2="${f1(Yv(15))}" stroke="#555" stroke-width="1.4"/>`;
+    for(let j=0;j<=15;j++){const y=Yv(j),lang=j%5===0;g+=`<line x1="${xs}" y1="${f1(y)}" x2="${xs+(lang?9:5)}" y2="${f1(y)}" stroke="#555" stroke-width="1.2"/>`;if(lang)g+=abT(xs-5,y+4,abZ(j),{a:'end',s:12,c:'#444'})}
+    g+=`<text x="${xs-22}" y="${f1(Yv(15)-14)}" font-size="13" font-style="italic">x in cm</text>`;
+    /* Wasser */
+    if(h>0.005){let Lp='',Rp='';const n=60;for(let j=0;j<=n;j++){const x=h*j/n,r=vaseR(x)*k;Lp+=` L${f1(X0-r)} ${f1(Yv(x))}`;Rp=` L${f1(X0+r)} ${f1(Yv(x))}`+Rp}
+      g+=`<path d="M${X0} ${B}${Lp}${Rp} Z" fill="#5dade2" fill-opacity=".55"/>`;
+      const rs=vaseR(h)*k;g+=`<ellipse cx="${X0}" cy="${f1(Yv(h))}" rx="${f1(rs)}" ry="${f1(rs*0.2)}" fill="#aed6f1" stroke="#2e86c1" stroke-width="1.6"/>`;
+      g+=`<line x1="${xs+2}" y1="${f1(Yv(h))}" x2="${f1(X0-rs-2)}" y2="${f1(Yv(h))}" stroke="#2e86c1" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+      g+=abT(X0+rs+6,Yv(h)+5,'A(x)',{a:'start',c:'#2e86c1',s:13})}
+    /* Vase */
+    let pl='',pr='';const n=90;for(let j=0;j<=n;j++){const x=15*j/n,r=vaseR(x)*k;pl+=(j?' L':'M')+f1(X0-r)+' '+f1(Yv(x));pr+=(j?' L':'M')+f1(X0+r)+' '+f1(Yv(x))}
+    g+=`<path d="${pl}" fill="none" stroke="#34495e" stroke-width="3"/><path d="${pr}" fill="none" stroke="#34495e" stroke-width="3"/>`;
+    g+=`<line x1="${f1(X0-vaseR(0)*k)}" y1="${B}" x2="${f1(X0+vaseR(0)*k)}" y2="${B}" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>`;
+    const rt=vaseR(15)*k;g+=`<ellipse cx="${X0}" cy="${f1(Yv(15))}" rx="${f1(rt)}" ry="${f1(rt*0.2)}" fill="none" stroke="#34495e" stroke-width="2"/>`;
+    /* Wasserhahn */
+    g+=`<path d="M${X0+78} 40 H${X0+6} V62" fill="none" stroke="#7f8c8d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="${X0+56}" y="27" width="14" height="9" rx="2" fill="#566573"/>`;
+    if(spiel&&!voll)g+=`<line x1="${X0}" y1="70" x2="${X0}" y2="${f1(Yv(h)-2)}" stroke="#3498db" stroke-width="4" stroke-linecap="round" opacity=".85"/>`;
+    /* Graph der Querschnittsfläche */
+    const o=abFeld({W,L:300,R:18,T:44,B:300,xa:0,xb:15,ya:0,yb:140,xs:3,ys:20,id,ex:'x in cm'});let q=o.s;const X=o.X,Y=o.Y;
+    q+=`<text x="262" y="30" font-size="13" font-style="italic">A in cm²</text>`;
+    q+=abFlaeche(vaseA,X,Y,0,h,id,'#2ecc71',0.4);
+    q+=abKurve(vaseA,X,Y,0,15,id,'#1f4e9e',3);
+    if(h>2.2)q+=abT(X(h/2),Y(vaseA(h/2)/2)+5,abZ(v,0),{c:'#1e6b3a',s:15});
+    q+=abPkt(X(h),Y(vaseA(h)),'#1f4e9e',6);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('In der Vase sind '+abZ(v,0)+' cm³ Wasser, es steht '+abZ(h,1)+' cm hoch. Rechts der Graph der Querschnittsfläche A(x), die grüne Fläche von 0 bis '+abZ(h,1)+' ist ebenfalls etwa '+abZ(v,0)+'.')}">${g}${q}</svg>`;
+    pf.textContent='eingefüllt: '+abZ(v,0)+' cm³'+(voll?' (die Vase ist fast voll)':'');
+    ps.textContent='Wasserstand x ≈ '+abZ(h,1)+' cm,   grüne Fläche von 0 bis '+abZ(h,1)+' ≈ '+abZ(VASE.vol(h),0);
+    pd.className='par-d '+(voll?'ok':'eins');
+    pd.textContent=voll?'Die ganze Fläche unter dem Graphen ist so groß wie die Wassermenge in der Vase: rund '+abZ(VM,0)+' cm³.':'Die grüne Fläche wächst genau so wie die eingefüllte Wassermenge.'}
+  mal()}};
+const DK={zyl:{t:'f(x) = 2',f:()=>2,a:0,b:6,xa:-1,xb:8,ym:4,x0:3},kegel:{t:'f(x) = 0,5x',f:x=>0.5*x,a:0,b:6,xa:-1,xb:8,ym:4,x0:4},
+  kugel:{t:'f(x) = √(9 − x²)',f:x=>Math.sqrt(Math.max(0,9-x*x)),a:-3,b:3,xa:-5,xb:5,ym:4,x0:1},glas:{t:'f(x) = √(2x)',f:x=>Math.sqrt(Math.max(0,2*x)),a:0,b:8,xa:-1,xb:10,ym:5,x0:4.5}};
+ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle. Dreh den Graphen und verschieb dann den Querschnitt.',init(box){
+  box.classList.add('par');const id='dk'+(++AB_N);let F=DK.kegel,phi=0,x0=F.x0,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S1=animSlider(d,'Drehwinkel in Grad',0,360,5,0,v=>abZ(v,0)+'°',v=>{phi=v;mal()});
+  const S2=animSlider(d,'Querschnitt an der Stelle x',F.a,F.b,0.1,x0,v=>'x = '+abZ(v,1),v=>{x0=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Drehen',()=>{if(spiel){halt();return}if(phi>=360-1e-9)S1.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S1.i.step='any';let last=performance.now();
+    const st=z=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(z-last)/1000);last=z;const v=Math.min(360,phi+90*dt);S1.set(v);if(v>=360){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Drehen';bSp.setAttribute('aria-pressed','false');S1.i.step='5';S1.set(Math.round(phi/5)*5)}
+  const d3=d2;abPresets(d3,[['Zylinder','zyl'],['Kegel','kegel'],['Kugel','kugel'],['Glas','glas']],'kegel',key=>{halt();F=DK[key];S2.i.min=F.a;S2.i.max=F.b;x0=F.x0;S2.set(F.x0);S1.set(0)});
+  function mal(){const W=560,H=340,s=Math.min((W-70)/(F.xb-F.xa),(H-40)/(2*F.ym)),kk=0.32,Y0=170,Lx=(W-(F.xb-F.xa)*s)/2,X=x=>Lx+(x-F.xa)*s,ful=phi>=360-1e-9,ph=phi*Math.PI/180;
+    const P=(x,r,th)=>[X(x)+kk*r*s*Math.sin(th),Y0-r*s*Math.cos(th)],pt=p=>f1(p[0])+' '+f1(p[1]);
+    let g='';
+    /* Achsen */
+    const yT=Y0-F.ym*s-14,yB=Y0+F.ym*s+12;
+    g+=`<line x1="${f1(X(0))}" y1="${f1(yB)}" x2="${f1(X(0))}" y2="${f1(yT)}" stroke="#222" stroke-width="1.4"/><path d="M${f1(X(0)-5)} ${f1(yT+8)} L${f1(X(0))} ${f1(yT)} L${f1(X(0)+5)} ${f1(yT+8)}" fill="none" stroke="#222" stroke-width="1.4"/>`;
+    for(let j=-F.ym;j<=F.ym;j++){if(!j)continue;const y=Y0-j*s;g+=`<line x1="${f1(X(0)-4)}" y1="${f1(y)}" x2="${f1(X(0)+4)}" y2="${f1(y)}" stroke="#222" stroke-width="1.2"/>`+`<text x="${f1(X(0)-8)}" y="${f1(y+4)}" font-size="12" text-anchor="end" fill="#555">${abZ(j)}</text>`}
+    g+=`<line x1="${f1(X(F.xa))}" y1="${Y0}" x2="${f1(X(F.xb)+8)}" y2="${Y0}" stroke="#222" stroke-width="1.6" stroke-dasharray="14 4 3 4"/><path d="M${f1(X(F.xb))} ${Y0-5} L${f1(X(F.xb)+8)} ${Y0} L${f1(X(F.xb))} ${Y0+5}" fill="none" stroke="#222" stroke-width="1.6"/>`;
+    for(let j=Math.ceil(F.xa);j<=Math.floor(F.xb-0.5);j++){if(!j)continue;g+=`<line x1="${f1(X(j))}" y1="${Y0-4}" x2="${f1(X(j))}" y2="${Y0+4}" stroke="#222" stroke-width="1.2"/>`}
+    g+=`<text x="${f1(X(F.xb)+4)}" y="${Y0+22}" font-size="13" font-style="italic" text-anchor="end">x</text>`;
+    /* fertiger Körper: Umriss und Deckfläche */
+    const N=70,xsA=[];for(let j=0;j<=N;j++)xsA.push(F.a+(F.b-F.a)*j/N);
+    if(ful){g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')} L${xsA.slice().reverse().map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')} Z" fill="#aed6f1" fill-opacity=".45" stroke="none"/>`;
+      const rb=F.f(F.b);if(rb>0.05)g+=`<ellipse cx="${f1(X(F.b))}" cy="${Y0}" rx="${f1(kk*rb*s)}" ry="${f1(rb*s)}" fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.6"/>`}
+    /* Ringe und Mantellinien, so weit schon gedreht */
+    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
+      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"/>`}}
+    /* die sich drehende Fläche unter dem Graphen */
+    if(!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')} L${f1(X(F.b))} ${Y0} L${f1(X(F.a))} ${Y0} Z" fill="#2ecc71" fill-opacity=".35" stroke="none"/>`;
+    g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
+    if(ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')}" fill="none" stroke="#2e86c1" stroke-width="1.8"/>`;
+    if(phi>0.5&&!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
+    /* Querschnitt an der Stelle x0 */
+    const r0=F.f(x0),C=[X(x0),Y0];
+    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#f39c12" fill-opacity=".4" stroke="#d35400" stroke-width="2.6"/>`;
+      else if(phi>0.5){const m=Math.max(2,Math.ceil(phi/5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x0,r0,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#d35400" stroke-width="2.6"/>`}
+      const Q=P(x0,r0,ful?0:ph);g+=`<line x1="${f1(C[0])}" y1="${Y0}" x2="${f1(Q[0])}" y2="${f1(Q[1])}" stroke="#d35400" stroke-width="2.4"/>`+abPkt(C[0],Y0,'#d35400',3.5)+abPkt(Q[0],Q[1],'#d35400',6);
+      const M=[(C[0]+Q[0])/2,(Y0+Q[1])/2];g+=abT(M[0]-8,M[1]+5,'r = f(x)',{a:'end',c:'#b9770e',s:13})}
+    g+=abT(14,26,F.t,{a:'start',c:'#1f4e9e',s:15});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Der Graph von '+F.t+' zwischen '+abZ(F.a)+' und '+abZ(F.b)+' ist um '+abZ(phi,0)+' Grad um die x-Achse gedreht. Der Querschnitt an der Stelle x = '+abZ(x0,1)+' ist ein Kreis mit Radius '+abZ(r0,2)+'.')}">${g}</svg>`;
+    pf.textContent=F.t+',   Drehung um die x-Achse: '+abZ(phi,0)+'°';
+    ps.textContent='Querschnitt an der Stelle x = '+abZ(x0,1)+': Kreis mit Radius f('+abZ(x0,1)+')'+abGl(r0)+abZ(r0,2);
+    const A0=Math.PI*r0*r0;pd.className='par-d '+(ful?'ok':'eins');
+    pd.textContent=ful?'Querschnittsfläche: A('+abZ(x0,1)+') = π · '+abZ(r0,2)+'²'+abGl(A0)+abZ(A0,2):'Der orange Punkt läuft auf einem Kreis mit Radius f('+abZ(x0,1)+') um die x-Achse.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -12541,6 +12925,25 @@ const BILDER={
    o+=svgT(206,100,'6',{s:18,b:1,c:r})+svgT(206,260,'keine 6',{s:17})+svgT(410,58,'6',{s:18,b:1,c:r})+svgT(410,140,'keine 6',{s:17})+svgT(410,218,'6',{s:17})+svgT(410,300,'keine 6',{s:17});
    o+=svgFr(100,118,'1','6',{s:15,c:r,b:1})+svgFr(100,246,'5','6',{s:15})+svgFr(306,56,'1','6',{s:15,c:r,b:1})+svgFr(296,140,'5','6',{s:15})+svgFr(330,210,'1','6',{s:15})+svgFr(330,296,'5','6',{s:15});
    o+=svgT(440,58,'P =',{s:16,b:1,c:r})+svgFr(500,58,'1','36',{s:16,b:1,c:r});return o}},
+ pyramide:{alt:'Eine Pyramide mit quadratischer Grundfläche, 6 m lang und 6 m breit, und 6 m hoch. In der Höhe x ist sie waagrecht durchgeschnitten: Der Querschnitt ist ein orange gefärbtes Quadrat mit der Seitenlänge 6 − x.',
+  unter:'Pyramide mit quadratischer Grundfläche 6 m × 6 m und Höhe 6 m. In der Höhe x ist der Querschnitt ein Quadrat mit der Seitenlänge 6 − x.',
+  svg(){const s=36,P=(X,Y,Z)=>[280+s*(X+0.42*Y),284-s*(Z+0.28*Y)],A=P(-3,-3,0),B=P(3,-3,0),C=P(3,3,0),D=P(-3,3,0),S=P(0,0,6),O=P(0,0,0),z=2,a=P(-2,-2,z),b=P(2,-2,z),c=P(2,2,z),d=P(-2,2,z),M=P(0,0,z);
+   const L=(p,q,col,w,da)=>svgL(p[0],p[1],q[0],q[1],col,w,da),poly=(pts,f,op,st,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" fill-opacity="${op}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
+   let o=poly([A,B,S],'#f5deb3',0.45)+poly([B,C,S],'#e8c587',0.45);
+   o+=L(A,D,'#8d6e63',1.6,'6 5')+L(D,C,'#8d6e63',1.6,'6 5')+L(D,S,'#8d6e63',1.6,'6 5');
+   o+=poly([a,b,c,d],'#f39c12',0.55,'#d35400',2.2);
+   o+=L(S,O,'#c0392b',2,'7 5')+`<circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="3" fill="#c0392b"/><circle cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="3" fill="#c0392b"/>`;
+   o+=L(A,B,'#6d4c41',2.6)+L(B,C,'#6d4c41',2.6)+L(A,S,'#6d4c41',2.6)+L(B,S,'#6d4c41',2.6)+L(C,S,'#6d4c41',2.6);
+   /* Maß x neben der Höhe */
+   const xm=O[0]+16;o+=svgL(xm,O[1],xm,M[1],'#1f4e9e',1.8)+svgL(xm-5,O[1],xm+5,O[1],'#1f4e9e',1.8)+svgL(xm-5,M[1],xm+5,M[1],'#1f4e9e',1.8);
+   o+=svgT(xm+8,(O[1]+M[1])/2+12,'x',{s:20,b:1,c:'#1f4e9e',bg:'#fff'});
+   const hm=O[0]-16;o+=svgL(hm,O[1],hm,S[1],'#c0392b',1.8)+svgL(hm-5,O[1],hm+5,O[1],'#c0392b',1.8)+svgL(hm-5,S[1],hm+5,S[1],'#c0392b',1.8);
+   o+=svgT(hm-8,(O[1]+S[1])/2-4,'6 m',{s:16,b:1,a:'end',c:'#c0392b',bg:'#fff'});
+   o+=svgT((A[0]+B[0])/2,A[1]+22,'6 m',{s:16,b:1,a:'middle',bg:'#fff'})+svgT((B[0]+C[0])/2+12,(B[1]+C[1])/2+14,'6 m',{s:16,b:1,bg:'#fff'});
+   o+=svgT((a[0]+b[0])/2-14,a[1]+20,'6 − x',{s:17,b:1,a:'middle',c:'#b9530b',bg:'#fff'});
+   const q=[(a[0]+d[0])/2,(a[1]+d[1])/2];o+=svgL(118,q[1]-4,q[0]-4,q[1],'#b9530b',1.5)+svgT(22,q[1],'Querschnitt',{s:16,b:1,c:'#b9530b'});
+   return o}},
+
  kegel:{alt:'Kegel mit Radius r der Grundfläche und Höhe h von der Spitze zum Mittelpunkt der Grundfläche.',
   unter:'Kegel mit Radius r und Höhe h: V = [[r² · π · h | 3]]',
   svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -12645,7 +13048,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>

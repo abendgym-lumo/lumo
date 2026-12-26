@@ -494,9 +494,9 @@ const TYPN={mc:'Auswahl',luecke:'Lückentext',offen:'Offene Frage',zuord:'Zuordn
    Erste Zeile und erste Spalte sind Überschriften. gen = erlaubte Abweichung (sonst genau). */
 const tbCells=t=>{const o=[];(t.tab||[]).forEach((r,i)=>r.forEach((c,j)=>{if(/^\?/.test(String(c)))o.push([i,j])}));return o};
 const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)=>{const T=tbTerm(c);return T?(T.d?tplRaw(T.d,I?.vals||{},{}):tbPlus(prettyT(tplRaw(T.e,I?.vals||{},{}))))+(T.k==='I'?' + C':''):tplRaw(String(c).slice(1),I?.vals||{},{})};
-const tbNum0=x=>{const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
+const tbNum0=x=>{if(/π|pi/i.test(String(x||'')))return NaN;const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
-const tbNum=x=>{const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
+const tbNum=x=>{x=String(x??'').replace(/pi(?![a-z])/gi,'π');const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
 function tbTab(t,I,cell){let n=-1;const R=t.tab||[];return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(/^\?/.test(String(c))){n++;return`<td>${cell(c,n,i,j)}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
@@ -938,7 +938,7 @@ function parseUnit(str){
 }
 const sameDim=(a,b)=>a.every((x,i)=>Math.abs(x-b[i])<1e-9);
 function parseAnswer(raw){
-  let s=supToCaret(String(raw||'').trim().replace(/−/g,'-').replace(/\u00a0/g,' '));
+  let s=supToCaret(String(raw||'').trim().replace(/(^|[^a-z])pi(?![a-z])/gi,'$1π').replace(/−/g,'-').replace(/\u00a0/g,' '));
   const m=s.match(/^([+-]?(?:\d+(?:[.,]\d*)?|[.,]\d+))\s*(?:[eE]\s*([+-]?\d+)(?![A-Za-z])|[*·x×⋅]\s*10\s*\^\s*\(?\s*([+-]?\d+)\s*\)?)?\s*(.*)$/);
   const opStart=m&&/^[*·×⋅\/:+\-^(√π]/.test(m[4].trim());
   if(m&&!opStart){let x=parseFloat(m[1].replace(',','.'));const ex=m[2]??m[3];if(ex!=null)x*=Math.pow(10,+ex);return{x,unit:m[4].trim()}}
@@ -5339,6 +5339,110 @@ ANIM.bimfahrt={unter:'Oben fährt die Straßenbahn von Haltestelle A nach Haltes
     pd.textContent=end?'Die Bim steht in Haltestelle B: Sie ist 360 m gefahren, die Fläche unter dem Graphen ist 360.'+(mit?' Das orange Rechteck hat dieselbe Fläche: 6 · 60 = 360.':''):(mit?'Das orange Rechteck (6 m/s · 60 s = 360 m) hat dieselbe Fläche wie die ganze Fläche unter dem Graphen.':'Die grüne Fläche wächst genau so wie der Weg der Bim.')}
   mal()}};
 
+/* ---------- patch110: M7 Volumsintegrale (Johannes 25.12., 21:03 und 21:04) ----------
+   vasefuellen: Eine bauchige Vase wird gleichmäßig gefüllt. Links steigt das Wasser, rechts wächst die Fläche unter dem
+   Graphen der Querschnittsfläche A(x) genau wie die eingefüllte Wassermenge (V′(x) = A(x)).
+   drehkoerper: Der Graph von f dreht sich um die x-Achse. Der Punkt (x₀ | f(x₀)) läuft auf einem Kreis mit Radius f(x₀),
+   der Querschnitt ist ein Kreis mit der Fläche π · f(x₀)². */
+const vaseR=x=>2.8+3.6*Math.exp(-(((x-6)/4.2)**2))+0.9*Math.exp(-(((x-15)/1.6)**2)),vaseA=x=>Math.PI*vaseR(x)**2;
+const VASE=(()=>{const N=1500,h=15/N,V=[0];for(let j=1;j<=N;j++){const a=(j-1)*h,b=j*h;V.push(V[j-1]+(vaseA(a)+4*vaseA((a+b)/2)+vaseA(b))*h/6)}
+  return{tot:V[N],hoehe(v){if(v<=0)return 0;if(v>=V[N])return 15;let lo=0,hi=N;while(hi-lo>1){const m=(lo+hi)>>1;if(V[m]<v)lo=m;else hi=m}return(lo+(v-V[lo])/(V[hi]-V[lo]))*h},
+    vol(x){if(x<=0)return 0;if(x>=15)return V[N];const j=Math.floor(x/h);return V[j]+(V[j+1]-V[j])*(x/h-j)}}})();
+ANIM.vasefuellen={unter:'Links wird eine bauchige Vase gleichmäßig mit Wasser gefüllt. Rechts der Graph der Querschnittsfläche A(x): Das ist die Fläche der Wasseroberfläche, wenn das Wasser x cm hoch steht. Grün die Fläche von 0 bis zum Wasserstand. Zieh den Regler oder spiel das Füllen ab.',init(box){
+  box.classList.add('par');const id='vf'+(++AB_N);const VM=Math.floor(VASE.tot/10)*10;let v=600,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S=animSlider(d,'eingefüllte Wassermenge in cm³',0,VM,10,v,z=>abZ(z,0)+' cm³',z=>{v=z;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Füllen',()=>{if(spiel){halt();return}if(v>=VM-1e-9)S.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S.i.step='any';let last=performance.now();
+    const st=z=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(z-last)/1000);last=z;const nv=Math.min(VM,v+65*dt);S.set(nv);if(nv>=VM){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Füllen';bSp.setAttribute('aria-pressed','false');S.i.step='10';S.set(Math.round(v/10)*10)}
+  function mal(){const W=560,H=350,B=322,k=13.5,X0=128,h=VASE.hoehe(v),Yv=x=>B-x*k,voll=v>=VM-1e-9;
+    let g='';const xs=30;
+    /* Maßstab für den Wasserstand */
+    g+=`<line x1="${xs}" y1="${B}" x2="${xs}" y2="${f1(Yv(15))}" stroke="#555" stroke-width="1.4"/>`;
+    for(let j=0;j<=15;j++){const y=Yv(j),lang=j%5===0;g+=`<line x1="${xs}" y1="${f1(y)}" x2="${xs+(lang?9:5)}" y2="${f1(y)}" stroke="#555" stroke-width="1.2"/>`;if(lang)g+=abT(xs-5,y+4,abZ(j),{a:'end',s:12,c:'#444'})}
+    g+=`<text x="${xs-22}" y="${f1(Yv(15)-14)}" font-size="13" font-style="italic">x in cm</text>`;
+    /* Wasser */
+    if(h>0.005){let Lp='',Rp='';const n=60;for(let j=0;j<=n;j++){const x=h*j/n,r=vaseR(x)*k;Lp+=` L${f1(X0-r)} ${f1(Yv(x))}`;Rp=` L${f1(X0+r)} ${f1(Yv(x))}`+Rp}
+      g+=`<path d="M${X0} ${B}${Lp}${Rp} Z" fill="#5dade2" fill-opacity=".55"/>`;
+      const rs=vaseR(h)*k;g+=`<ellipse cx="${X0}" cy="${f1(Yv(h))}" rx="${f1(rs)}" ry="${f1(rs*0.2)}" fill="#aed6f1" stroke="#2e86c1" stroke-width="1.6"/>`;
+      g+=`<line x1="${xs+2}" y1="${f1(Yv(h))}" x2="${f1(X0-rs-2)}" y2="${f1(Yv(h))}" stroke="#2e86c1" stroke-width="1.4" stroke-dasharray="4 3"/>`;
+      g+=abT(X0+rs+6,Yv(h)+5,'A(x)',{a:'start',c:'#2e86c1',s:13})}
+    /* Vase */
+    let pl='',pr='';const n=90;for(let j=0;j<=n;j++){const x=15*j/n,r=vaseR(x)*k;pl+=(j?' L':'M')+f1(X0-r)+' '+f1(Yv(x));pr+=(j?' L':'M')+f1(X0+r)+' '+f1(Yv(x))}
+    g+=`<path d="${pl}" fill="none" stroke="#34495e" stroke-width="3"/><path d="${pr}" fill="none" stroke="#34495e" stroke-width="3"/>`;
+    g+=`<line x1="${f1(X0-vaseR(0)*k)}" y1="${B}" x2="${f1(X0+vaseR(0)*k)}" y2="${B}" stroke="#34495e" stroke-width="4" stroke-linecap="round"/>`;
+    const rt=vaseR(15)*k;g+=`<ellipse cx="${X0}" cy="${f1(Yv(15))}" rx="${f1(rt)}" ry="${f1(rt*0.2)}" fill="none" stroke="#34495e" stroke-width="2"/>`;
+    /* Wasserhahn */
+    g+=`<path d="M${X0+78} 40 H${X0+6} V62" fill="none" stroke="#7f8c8d" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><rect x="${X0+56}" y="27" width="14" height="9" rx="2" fill="#566573"/>`;
+    if(spiel&&!voll)g+=`<line x1="${X0}" y1="70" x2="${X0}" y2="${f1(Yv(h)-2)}" stroke="#3498db" stroke-width="4" stroke-linecap="round" opacity=".85"/>`;
+    /* Graph der Querschnittsfläche */
+    const o=abFeld({W,L:300,R:18,T:44,B:300,xa:0,xb:15,ya:0,yb:140,xs:3,ys:20,id,ex:'x in cm'});let q=o.s;const X=o.X,Y=o.Y;
+    q+=`<text x="262" y="30" font-size="13" font-style="italic">A in cm²</text>`;
+    q+=abFlaeche(vaseA,X,Y,0,h,id,'#2ecc71',0.4);
+    q+=abKurve(vaseA,X,Y,0,15,id,'#1f4e9e',3);
+    if(h>2.2)q+=abT(X(h/2),Y(vaseA(h/2)/2)+5,abZ(v,0),{c:'#1e6b3a',s:15});
+    q+=abPkt(X(h),Y(vaseA(h)),'#1f4e9e',6);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('In der Vase sind '+abZ(v,0)+' cm³ Wasser, es steht '+abZ(h,1)+' cm hoch. Rechts der Graph der Querschnittsfläche A(x), die grüne Fläche von 0 bis '+abZ(h,1)+' ist ebenfalls etwa '+abZ(v,0)+'.')}">${g}${q}</svg>`;
+    pf.textContent='eingefüllt: '+abZ(v,0)+' cm³'+(voll?' (die Vase ist fast voll)':'');
+    ps.textContent='Wasserstand x ≈ '+abZ(h,1)+' cm,   grüne Fläche von 0 bis '+abZ(h,1)+' ≈ '+abZ(VASE.vol(h),0);
+    pd.className='par-d '+(voll?'ok':'eins');
+    pd.textContent=voll?'Die ganze Fläche unter dem Graphen ist so groß wie die Wassermenge in der Vase: rund '+abZ(VM,0)+' cm³.':'Die grüne Fläche wächst genau so wie die eingefüllte Wassermenge.'}
+  mal()}};
+const DK={zyl:{t:'f(x) = 2',f:()=>2,a:0,b:6,xa:-1,xb:8,ym:4,x0:3},kegel:{t:'f(x) = 0,5x',f:x=>0.5*x,a:0,b:6,xa:-1,xb:8,ym:4,x0:4},
+  kugel:{t:'f(x) = √(9 − x²)',f:x=>Math.sqrt(Math.max(0,9-x*x)),a:-3,b:3,xa:-5,xb:5,ym:4,x0:1},glas:{t:'f(x) = √(2x)',f:x=>Math.sqrt(Math.max(0,2*x)),a:0,b:8,xa:-1,xb:10,ym:5,x0:4.5}};
+ANIM.drehkoerper={unter:'Der Graph von f dreht sich um die x-Achse, dabei entsteht ein Drehkörper. Orange: Der Punkt an der Stelle x läuft auf einem Kreis, das ist der Querschnitt an dieser Stelle. Dreh den Graphen und verschieb dann den Querschnitt.',init(box){
+  box.classList.add('par');const id='dk'+(++AB_N);let F=DK.kegel,phi=0,x0=F.x0,spiel=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';pd.setAttribute('aria-live','polite');inf.append(pf,ps,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const S1=animSlider(d,'Drehwinkel in Grad',0,360,5,0,v=>abZ(v,0)+'°',v=>{phi=v;mal()});
+  const S2=animSlider(d,'Querschnitt an der Stelle x',F.a,F.b,0.1,x0,v=>'x = '+abZ(v,1),v=>{x0=v;mal()});
+  const d2=animCtl(box);
+  const bSp=animBtn(d2,'▶ Drehen',()=>{if(spiel){halt();return}if(phi>=360-1e-9)S1.set(0);bSp.textContent='⏸ Anhalten';bSp.setAttribute('aria-pressed','true');S1.i.step='any';let last=performance.now();
+    const st=z=>{if(!spiel)return;if(!box.isConnected){spiel=null;return}const dt=Math.min(0.05,(z-last)/1000);last=z;const v=Math.min(360,phi+90*dt);S1.set(v);if(v>=360){halt();return}spiel=requestAnimationFrame(st)};spiel=requestAnimationFrame(st)});
+  bSp.setAttribute('aria-pressed','false');
+  function halt(){if(spiel)cancelAnimationFrame(spiel);spiel=null;bSp.textContent='▶ Drehen';bSp.setAttribute('aria-pressed','false');S1.i.step='5';S1.set(Math.round(phi/5)*5)}
+  const d3=d2;abPresets(d3,[['Zylinder','zyl'],['Kegel','kegel'],['Kugel','kugel'],['Glas','glas']],'kegel',key=>{halt();F=DK[key];S2.i.min=F.a;S2.i.max=F.b;x0=F.x0;S2.set(F.x0);S1.set(0)});
+  function mal(){const W=560,H=340,s=Math.min((W-70)/(F.xb-F.xa),(H-40)/(2*F.ym)),kk=0.32,Y0=170,Lx=(W-(F.xb-F.xa)*s)/2,X=x=>Lx+(x-F.xa)*s,ful=phi>=360-1e-9,ph=phi*Math.PI/180;
+    const P=(x,r,th)=>[X(x)+kk*r*s*Math.sin(th),Y0-r*s*Math.cos(th)],pt=p=>f1(p[0])+' '+f1(p[1]);
+    let g='';
+    /* Achsen */
+    const yT=Y0-F.ym*s-14,yB=Y0+F.ym*s+12;
+    g+=`<line x1="${f1(X(0))}" y1="${f1(yB)}" x2="${f1(X(0))}" y2="${f1(yT)}" stroke="#222" stroke-width="1.4"/><path d="M${f1(X(0)-5)} ${f1(yT+8)} L${f1(X(0))} ${f1(yT)} L${f1(X(0)+5)} ${f1(yT+8)}" fill="none" stroke="#222" stroke-width="1.4"/>`;
+    for(let j=-F.ym;j<=F.ym;j++){if(!j)continue;const y=Y0-j*s;g+=`<line x1="${f1(X(0)-4)}" y1="${f1(y)}" x2="${f1(X(0)+4)}" y2="${f1(y)}" stroke="#222" stroke-width="1.2"/>`+`<text x="${f1(X(0)-8)}" y="${f1(y+4)}" font-size="12" text-anchor="end" fill="#555">${abZ(j)}</text>`}
+    g+=`<line x1="${f1(X(F.xa))}" y1="${Y0}" x2="${f1(X(F.xb)+8)}" y2="${Y0}" stroke="#222" stroke-width="1.6" stroke-dasharray="14 4 3 4"/><path d="M${f1(X(F.xb))} ${Y0-5} L${f1(X(F.xb)+8)} ${Y0} L${f1(X(F.xb))} ${Y0+5}" fill="none" stroke="#222" stroke-width="1.6"/>`;
+    for(let j=Math.ceil(F.xa);j<=Math.floor(F.xb-0.5);j++){if(!j)continue;g+=`<line x1="${f1(X(j))}" y1="${Y0-4}" x2="${f1(X(j))}" y2="${Y0+4}" stroke="#222" stroke-width="1.2"/>`}
+    g+=`<text x="${f1(X(F.xb)+4)}" y="${Y0+22}" font-size="13" font-style="italic" text-anchor="end">x</text>`;
+    /* fertiger Körper: Umriss und Deckfläche */
+    const N=70,xsA=[];for(let j=0;j<=N;j++)xsA.push(F.a+(F.b-F.a)*j/N);
+    if(ful){g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')} L${xsA.slice().reverse().map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')} Z" fill="#aed6f1" fill-opacity=".45" stroke="none"/>`;
+      const rb=F.f(F.b);if(rb>0.05)g+=`<ellipse cx="${f1(X(F.b))}" cy="${Y0}" rx="${f1(kk*rb*s)}" ry="${f1(rb*s)}" fill="#d6eaf8" fill-opacity=".8" stroke="#2e86c1" stroke-width="1.6"/>`}
+    /* Ringe und Mantellinien, so weit schon gedreht */
+    if(phi>0.5){const nR=8;for(let i=0;i<=nR;i++){const x=F.a+(F.b-F.a)*i/nR,r=F.f(x);if(r<0.05)continue;const m=Math.max(2,Math.ceil(phi/7.5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x,r,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#5d6d7e" stroke-width="1.1" opacity=".7"/>`}
+      for(let th=30;th<phi-1e-9&&th<360;th+=30){const t=th*Math.PI/180;g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),t))).join(' L')}" fill="none" stroke="#85c1e9" stroke-width="1.3"/>`}}
+    /* die sich drehende Fläche unter dem Graphen */
+    if(!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')} L${f1(X(F.b))} ${Y0} L${f1(X(F.a))} ${Y0} Z" fill="#2ecc71" fill-opacity=".35" stroke="none"/>`;
+    g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),0))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
+    if(ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),Math.PI))).join(' L')}" fill="none" stroke="#2e86c1" stroke-width="1.8"/>`;
+    if(phi>0.5&&!ful)g+=`<path d="M${xsA.map(x=>pt(P(x,F.f(x),ph))).join(' L')}" fill="none" stroke="#1f4e9e" stroke-width="3"/>`;
+    /* Querschnitt an der Stelle x0 */
+    const r0=F.f(x0),C=[X(x0),Y0];
+    if(r0>0.01){if(ful)g+=`<ellipse cx="${f1(C[0])}" cy="${Y0}" rx="${f1(kk*r0*s)}" ry="${f1(r0*s)}" fill="#f39c12" fill-opacity=".4" stroke="#d35400" stroke-width="2.6"/>`;
+      else if(phi>0.5){const m=Math.max(2,Math.ceil(phi/5));let p='';for(let j=0;j<=m;j++)p+=(j?' L':'M')+pt(P(x0,r0,ph*j/m));g+=`<path d="${p}" fill="none" stroke="#d35400" stroke-width="2.6"/>`}
+      const Q=P(x0,r0,ful?0:ph);g+=`<line x1="${f1(C[0])}" y1="${Y0}" x2="${f1(Q[0])}" y2="${f1(Q[1])}" stroke="#d35400" stroke-width="2.4"/>`+abPkt(C[0],Y0,'#d35400',3.5)+abPkt(Q[0],Q[1],'#d35400',6);
+      const M=[(C[0]+Q[0])/2,(Y0+Q[1])/2];g+=abT(M[0]-8,M[1]+5,'r = f(x)',{a:'end',c:'#b9770e',s:13})}
+    g+=abT(14,26,F.t,{a:'start',c:'#1f4e9e',s:15});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Der Graph von '+F.t+' zwischen '+abZ(F.a)+' und '+abZ(F.b)+' ist um '+abZ(phi,0)+' Grad um die x-Achse gedreht. Der Querschnitt an der Stelle x = '+abZ(x0,1)+' ist ein Kreis mit Radius '+abZ(r0,2)+'.')}">${g}</svg>`;
+    pf.textContent=F.t+',   Drehung um die x-Achse: '+abZ(phi,0)+'°';
+    ps.textContent='Querschnitt an der Stelle x = '+abZ(x0,1)+': Kreis mit Radius f('+abZ(x0,1)+')'+abGl(r0)+abZ(r0,2);
+    const A0=Math.PI*r0*r0;pd.className='par-d '+(ful?'ok':'eins');
+    pd.textContent=ful?'Querschnittsfläche: A('+abZ(x0,1)+') = π · '+abZ(r0,2)+'²'+abGl(A0)+abZ(A0,2):'Der orange Punkt läuft auf einem Kreis mit Radius f('+abZ(x0,1)+') um die x-Achse.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -5824,6 +5928,25 @@ const BILDER={
    o+=svgT(206,100,'6',{s:18,b:1,c:r})+svgT(206,260,'keine 6',{s:17})+svgT(410,58,'6',{s:18,b:1,c:r})+svgT(410,140,'keine 6',{s:17})+svgT(410,218,'6',{s:17})+svgT(410,300,'keine 6',{s:17});
    o+=svgFr(100,118,'1','6',{s:15,c:r,b:1})+svgFr(100,246,'5','6',{s:15})+svgFr(306,56,'1','6',{s:15,c:r,b:1})+svgFr(296,140,'5','6',{s:15})+svgFr(330,210,'1','6',{s:15})+svgFr(330,296,'5','6',{s:15});
    o+=svgT(440,58,'P =',{s:16,b:1,c:r})+svgFr(500,58,'1','36',{s:16,b:1,c:r});return o}},
+ pyramide:{alt:'Eine Pyramide mit quadratischer Grundfläche, 6 m lang und 6 m breit, und 6 m hoch. In der Höhe x ist sie waagrecht durchgeschnitten: Der Querschnitt ist ein orange gefärbtes Quadrat mit der Seitenlänge 6 − x.',
+  unter:'Pyramide mit quadratischer Grundfläche 6 m × 6 m und Höhe 6 m. In der Höhe x ist der Querschnitt ein Quadrat mit der Seitenlänge 6 − x.',
+  svg(){const s=36,P=(X,Y,Z)=>[280+s*(X+0.42*Y),284-s*(Z+0.28*Y)],A=P(-3,-3,0),B=P(3,-3,0),C=P(3,3,0),D=P(-3,3,0),S=P(0,0,6),O=P(0,0,0),z=2,a=P(-2,-2,z),b=P(2,-2,z),c=P(2,2,z),d=P(-2,2,z),M=P(0,0,z);
+   const L=(p,q,col,w,da)=>svgL(p[0],p[1],q[0],q[1],col,w,da),poly=(pts,f,op,st,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" fill-opacity="${op}" stroke="${st||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
+   let o=poly([A,B,S],'#f5deb3',0.45)+poly([B,C,S],'#e8c587',0.45);
+   o+=L(A,D,'#8d6e63',1.6,'6 5')+L(D,C,'#8d6e63',1.6,'6 5')+L(D,S,'#8d6e63',1.6,'6 5');
+   o+=poly([a,b,c,d],'#f39c12',0.55,'#d35400',2.2);
+   o+=L(S,O,'#c0392b',2,'7 5')+`<circle cx="${O[0].toFixed(1)}" cy="${O[1].toFixed(1)}" r="3" fill="#c0392b"/><circle cx="${M[0].toFixed(1)}" cy="${M[1].toFixed(1)}" r="3" fill="#c0392b"/>`;
+   o+=L(A,B,'#6d4c41',2.6)+L(B,C,'#6d4c41',2.6)+L(A,S,'#6d4c41',2.6)+L(B,S,'#6d4c41',2.6)+L(C,S,'#6d4c41',2.6);
+   /* Maß x neben der Höhe */
+   const xm=O[0]+16;o+=svgL(xm,O[1],xm,M[1],'#1f4e9e',1.8)+svgL(xm-5,O[1],xm+5,O[1],'#1f4e9e',1.8)+svgL(xm-5,M[1],xm+5,M[1],'#1f4e9e',1.8);
+   o+=svgT(xm+8,(O[1]+M[1])/2+12,'x',{s:20,b:1,c:'#1f4e9e',bg:'#fff'});
+   const hm=O[0]-16;o+=svgL(hm,O[1],hm,S[1],'#c0392b',1.8)+svgL(hm-5,O[1],hm+5,O[1],'#c0392b',1.8)+svgL(hm-5,S[1],hm+5,S[1],'#c0392b',1.8);
+   o+=svgT(hm-8,(O[1]+S[1])/2-4,'6 m',{s:16,b:1,a:'end',c:'#c0392b',bg:'#fff'});
+   o+=svgT((A[0]+B[0])/2,A[1]+22,'6 m',{s:16,b:1,a:'middle',bg:'#fff'})+svgT((B[0]+C[0])/2+12,(B[1]+C[1])/2+14,'6 m',{s:16,b:1,bg:'#fff'});
+   o+=svgT((a[0]+b[0])/2-14,a[1]+20,'6 − x',{s:17,b:1,a:'middle',c:'#b9530b',bg:'#fff'});
+   const q=[(a[0]+d[0])/2,(a[1]+d[1])/2];o+=svgL(118,q[1]-4,q[0]-4,q[1],'#b9530b',1.5)+svgT(22,q[1],'Querschnitt',{s:16,b:1,c:'#b9530b'});
+   return o}},
+
  kegel:{alt:'Kegel mit Radius r der Grundfläche und Höhe h von der Spitze zum Mittelpunkt der Grundfläche.',
   unter:'Kegel mit Radius r und Höhe h: V = [[r² · π · h | 3]]',
   svg(){let o=`<path d="M280 40 L150 280 A130 34 0 0 0 410 280 Z" fill="#eaf1fb" stroke="#1f4e9e" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -5928,7 +6051,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
