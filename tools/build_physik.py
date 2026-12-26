@@ -305,6 +305,12 @@ rep("toast('Download ist in dieser Ansicht nicht verfügbar. Öffne die App auf 
 
 # Fertige Lernpfade (Vorlagen) für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*VORLAGEN*/ braucht build_mathe.py.
 rep("const PF_VORLAGEN=[];", "const PF_VORLAGEN=/*VORLAGEN*/" + pathlib.Path("tools/physik_pfade.js").read_text(encoding="utf-8").strip() + "/*VORLAGEN*/;")
+# Aufgaben für die fertigen Physik-Aufgabenpakete (tools/physik_kp_pakete.js) ans Ende der Aufgabenbank (26.12.2026)
+_a = out.index("const BANK=[")
+_b = out.index("\n];", _a)
+out = out[:_b] + ",\n" + pathlib.Path("tools/physik_kp_pakete.js").read_text(encoding="utf-8").strip().rstrip(",") + out[_b:]
+# Fertige Aufgabenpakete für Physik, erzeugt von tools/physik_pfade_gen.py. Die Marken /*PAKETE*/ braucht build_mathe.py.
+rep("const PK_VORLAGEN=[];", "const PK_VORLAGEN=/*PAKETE*/" + pathlib.Path("tools/physik_pakete.js").read_text(encoding="utf-8").strip() + "/*PAKETE*/;")
 
 # Angabenskriptum zum Ausdrucken: Knopf im Lernpfad, auf der Karte der Studierenden und in der Liste der Lehrkraft. Siehe tools/skript.js.
 rep('<span class="sp"></span><span class="small mut">${dn} von ${n} Schritten</span></div>',

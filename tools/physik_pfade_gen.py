@@ -703,6 +703,20 @@ v = [
   'beschr': 'Wie alt ist Ötzi? α-, β- und γ-Strahlung, Halbwertszeit und C-14-Methode, Wirkung auf den Körper, Strahlung im Alltag und Strahlenschutz. Mit vier Animationen, ohne Zerfallsgesetz. Etwa 60 Minuten.',
   'schritte': radio},
 ]
+# Aufgabenpakete (Hausübung) zu den Kernphysik-Lernpfaden, Johannes 25.12.2026, 23:03: „jeder von uns erstellte Lernpfad ein passendes Übungspaket“.
+# Die Aufgaben stehen in tools/physik_kp_pakete.js (build_physik.py hängt sie an die Aufgabenbank an).
+PKV = 1
+PKNEU = 'Fassung 1: Hausübung für etwa eine Woche, zuerst leichte Aufgaben, dann Verstehen, Abschätzen und Anwenden.'
+PAKETE = []
+for _kurz, _titel, _ids in [
+  ('atomkern', 'Der Atomkern', ['kp-pk-ak-aufbau', 'kp-pk-ak-begriffe', 'kp-pk-ak-isotop', 'kp-pk-ak-kraefte', 'kp-pk-ak-groesse', 'kp-pk-ak-elektronen', 'kp-pk-ak-dichte']),
+  ('bindung', 'Bindungsenergie und Massendefekt', ['kp-pk-bi-luecke', 'kp-pk-bi-einstein', 'kp-pk-bi-deuterium', 'kp-pk-bi-kurve', 'kp-pk-bi-kohle', 'kp-pk-bi-sonne']),
+  ('spaltung', 'Kernspaltung', ['kp-pk-sp-gleichung', 'kp-pk-sp-moderator', 'kp-pk-sp-anreichern', 'kp-pk-sp-neutronen', 'kp-pk-sp-kritisch', 'kp-pk-sp-leistung', 'kp-pk-sp-wirkungsgrad']),
+  ('fusion', 'Kernfusion', ['kp-pk-fu-gleichung', 'kp-pk-fu-sonne', 'kp-pk-fu-begriffe', 'kp-pk-fu-energie', 'kp-pk-fu-heiss', 'kp-pk-fu-brennstoff', 'kp-pk-fu-kraftwerk']),
+  ('radioaktivitaet', 'Radioaktivität und Strahlenschutz', ['kp-pk-ra-zerfall', 'kp-pk-ra-abschirmung', 'kp-pk-ra-technetium', 'kp-pk-ra-halbwert', 'kp-pk-ra-c14', 'kp-pk-ra-innen', 'kp-pk-ra-ct'])]:
+    PAKETE.append({'id': 'pk-ph2-' + _kurz, 'm': 2, 'v': PKV, 'neu': PKNEU, 'titel': 'Übung: ' + _titel,
+                   'beschr': 'Passt zum Lernpfad „' + _titel + '“. Hausübung für etwa eine Woche: zuerst leichte Aufgaben zum Einstieg, dann Aufgaben zum Verstehen, Abschätzen und Anwenden.', 'aufgaben': _ids})
+pathlib.Path(__file__).with_name('physik_pakete.js').write_text(json.dumps(PAKETE, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('physik_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Physik. Nicht von Hand ändern: erzeugt von tools/physik_pfade_gen.py */\n' + json.dumps(v, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 print('ok', [(p['titel'], len(p['schritte'])) for p in v])
