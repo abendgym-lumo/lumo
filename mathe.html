@@ -1726,6 +1726,93 @@ const BANK=[
  {typ:'mc',text:'Liegt der Leuchtturm L = (7 | 6) an der Küstenlinie?',opts:['Ja, denn 2 · 7 + 6 = 20.','Nein, denn 7 + 6 ≠ 20.','Nein, denn 2 · 6 + 7 = 19.','Das kann man ohne Zeichnung nicht entscheiden.'],fb:['','Vor x steht 2: 2 · 7 + 6 = 20.','x und y sind vertauscht. Richtig ist 2 · 7 + 6 = 20.','Einsetzen genügt: 2 · 7 + 6 = 20.'],pkt:1,lsg:'2 · 7 + 6 = 20 ✓: L liegt an der Küstenlinie.'},
  {text:'Ein Schiff fährt vom Leuchtturm L aus im rechten Winkel zur Küste aufs Meer hinaus. Seine Fahrlinie liegt auf der Geraden x − 2y = c. Berechne c.',f:'-5',u:'',tol:0.002,pkt:1,lsg:'Die Fahrlinie geht durch L = (7 | 6).\nc = 7 − 2 · 6 = −5\nProbe: [[vek 1; −2]] · [[vek 2; 1]] = 2 − 2 = 0, die Fahrlinie steht normal auf die Küste.',err:[['19','−2 · 6 = −12: c = 7 − 12 = −5.'],['5','Vorzeichen: 7 − 12 = −5.']]}],
  hint:'Die Zahlen vor x und y bilden einen Normalvektor. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
+/* --- Lernpfad „Darstellungsformen von Geraden“ (v-m4-formen): Seilbahn, Übungen mit eigenen Kontexten --- */
+{id:'m4-df-pgl',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Von der Parameterform zur Gleichung',text:'Wandle die Gerade g: X = (1 | 2) + t · [[vek 2; 5]] in eine Gleichung a · x + b · y = c um. Verwende als Normalvektor den nach rechts gekippten Richtungsvektor.',
+ tab:[['','Zahl'],['a (1. Koordinate von [[→n]])','?5'],['b (2. Koordinate von [[→n]])','?−2'],['c = [[→n]] · P','?1']],gen:0,fol:{2:'c0+2*c1'},
+ fb:['Nach rechts gekippt: [[vek 2; 5]] wird zu [[vek 5; −2]].','Nach rechts gekippt: [[vek 2; 5]] wird zu [[vek 5; −2]].','5 · 1 + (−2) · 2'],
+ fe:{0:[['2','Das ist die 1. Koordinate des Richtungsvektors. Beim Kippen werden die Koordinaten vertauscht.'],['-5','Das ist nach links gekippt. Nach rechts: [[vek 5; −2]].']],1:[['2','Beim Kippen ändert sich ein Vorzeichen: [[vek 5; −2]].'],['5','Beim Kippen werden die Koordinaten vertauscht: Die 2. Koordinate ist −2.']]},
+ hint:'Nach rechts kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]]. Dann [[→n]] · X = [[→n]] · P mit P = (1 | 2).',
+ lsg:'[[vek 2; 5]] nach rechts gekippt: [[→n]] = [[vek 5; −2]]\n5x − 2y = 5 · 1 − 2 · 2 = 1'},
+{id:'m4-df-kd',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, FA 2.2',ti:'Nach y umformen',text:'Forme die Gleichung der Geraden g: 2x − 5y = 10 in die Form y = k · x + d um.',
+ tab:[['','Zahl'],['k','?0,4'],['d','?−2']],gen:0,
+ fb:['−5y = −2x + 10, dann durch −5 dividieren.','−5y = −2x + 10, dann durch −5 dividieren.'],
+ fe:{0:[['-0.4','Dividiert man −2x durch −5, wird das Vorzeichen positiv: k = 0,4.'],['2','Noch durch −5 dividieren: k = 0,4.']],1:[['2','Dividiert man 10 durch −5, ergibt sich −2.'],['10','Noch durch −5 dividieren: d = −2.']]},
+ hint:'Bring 2x auf die rechte Seite und dividiere durch −5. Achte auf die Vorzeichen.',
+ lsg:'2x − 5y = 10 ergibt −5y = −2x + 10\nDurch −5 dividieren: y = 0,4x − 2'},
+{id:'m4-df-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Gleichung und Steigungsform',text:'Ordne den beiden Gleichungen jeweils die Darstellung derselben Geraden aus A bis D zu.',
+ paare:[['x − 2y = 4','y = 0,5x − 2'],['2x + y = 4','y = −2x + 4']],extra:['y = 2x − 4','y = −0,5x + 2'],
+ hint:'Forme jede Gleichung nach y um.',
+ lsg:'x − 2y = 4 ergibt −2y = −x + 4, also y = 0,5x − 2\n2x + y = 4 ergibt y = −2x + 4'},
+{id:'m4-df-kdparam',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Parameterform aus y = k · x + d',text:'Welche zwei Parameterdarstellungen beschreiben die Gerade y = 2x − 3?',
+ opts:['X = (0 | −3) + t · [[vek 1; 2]]','X = (1 | −1) + t · [[vek 2; 4]]','X = (0 | 2) + t · [[vek 1; −3]]','X = (0 | −3) + t · [[vek 2; 1]]','X = (−3 | 0) + t · [[vek 1; 2]]'],
+ fb:['','','Die Zahlen sind vertauscht: Der Punkt ist (0 | −3), der Richtungsvektor [[vek 1; 2]].','[[vek 2; 1]] steigt pro 2 nach rechts nur um 1, das wäre k = 0,5.','(−3 | 0) liegt nicht auf der Geraden: 2 · (−3) − 3 = −9 und nicht 0.'],
+ hint:'Aus y = k · x + d: Punkt (0 | d), Richtungsvektor [[vek 1; k]]. Auch Vielfache von [[vek 1; k]] und andere Punkte der Geraden sind richtig.',
+ lsg:'(0 | −3) mit [[vek 1; 2]]\n(1 | −1): 2 · 1 − 3 = −1 ✓, und [[vek 2; 4]] = 2 · [[vek 1; 2]]'},
+{id:'m4-df-glparam',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Von der Gleichung zur Parameterform',text:'Gib eine Parameterdarstellung der Geraden g: 2x + 3y = 12 an. Nimm den Punkt mit x = 0 und kippe den Normalvektor nach rechts.',
+ tab:[['','Wert'],['y-Koordinate des Punktes (0 | y)','?4'],['1. Koordinate von [[→r]]','?3'],['2. Koordinate von [[→r]]','?−2']],gen:0,
+ fb:['x = 0: 3y = 12','[[vek 2; 3]] nach rechts gekippt','[[vek 2; 3]] nach rechts gekippt'],
+ fe:{0:[['6','Mit x = 0: 3y = 12, also y = 4. (6 gehört zum Schnittpunkt mit der x-Achse.)']],1:[['2','Das ist der Normalvektor. Kippen: [[vek 3; −2]].']],2:[['2','Beim Kippen ändert sich ein Vorzeichen: [[vek 3; −2]].'],['3','Das ist der Normalvektor. Kippen: [[vek 3; −2]].']]},
+ hint:'x = 0 einsetzen ergibt den Punkt. Nach rechts kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]].',
+ lsg:'x = 0: 3y = 12, also y = 4: Punkt (0 | 4)\n[[vek 2; 3]] nach rechts gekippt: [[→r]] = [[vek 3; −2]]\ng: X = (0 | 4) + t · [[vek 3; −2]]'},
+{id:'m4-df-normale',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Normale durch einen Punkt',text:'Die Gerade h geht durch P = (2 | 1) und steht normal auf die Gerade g: X = (0 | 4) + t · [[vek 3; −1]]. Welche Gleichung hat h?',
+ opts:['3x − y = 5','x + 3y = 5','3x − y = −4','3x + y = 7','x − 3y = −1'],
+ fb:['','Das ist die Parallele zu g durch P: [[vek 1; 3]] steht normal auf [[vek 3; −1]].','c wurde mit dem Punkt (0 | 4) von g berechnet. h geht aber durch P.','Ein Vorzeichen fehlt: Der Normalvektor von h ist [[vek 3; −1]].','[[vek 1; −3]] ist kein Vielfaches von [[vek 3; −1]].'],
+ hint:'Normal auf g: Der Richtungsvektor von g ist ein Normalvektor von h.',
+ lsg:'[[→n]] = [[vek 3; −1]] (Richtungsvektor von g)\n3x − y = 3 · 2 − 1 = 5'},
+{id:'m4-df-st-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Dieselbe Gerade',text:'Ordne den beiden Geraden jeweils eine Darstellung derselben Geraden aus A bis D zu.',
+ paare:[['y = 3x + 1','X = (0 | 1) + t · [[vek 1; 3]]'],['4x − 2y = 6','y = 2x − 3']],extra:['X = (1 | 0) + t · [[vek 1; 3]]','y = −2x + 3'],
+ hint:'y = k · x + d: Punkt (0 | d), Richtungsvektor [[vek 1; k]]. Eine Gleichung nach y umformen.',
+ lsg:'y = 3x + 1: Punkt (0 | 1), Richtungsvektor [[vek 1; 3]]\n4x − 2y = 6 ergibt −2y = −4x + 6, also y = 2x − 3'},
+{id:'m4-df-st-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Steigung und Gleichung',text:'Die Gerade g: X = (2 | 1) + t · [[vek 1; 2]] hat die Steigung k = {{2|0,5|1}}. Eine Gleichung von g lautet 2x − y = {{3|0|5}}.',
+ fb:['Pro 1 nach rechts geht es 2 nach oben: k = 2.','[[vek 1; 2]] gekippt ergibt [[vek 2; −1]]. Mit P = (2 | 1): 2 · 2 − 1 = 3.'],
+ lsg:'k = 2 : 1 = 2\n2x − y = 2 · 2 − 1 = 3'},
+{id:'m4-df-st-lift',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.3, AG 3.4, FA 2.2',ti:'Sessellift (Typ 2)',
+ text:'Ein Sessellift führt von der Talstation A = (0 | 8) geradlinig zur Bergstation B = (10 | 12). Dabei ist x die waagrechte Entfernung und y die Seehöhe, beides in 100 m.',teile:[
+ {typ:'mc',text:'Welche Gleichung beschreibt das Seil?',opts:['2x − 5y = −40','5x − 2y = −16','2x + 5y = 40','2x − 5y = 40'],fb:['','Hier wurde der Richtungsvektor [[vek 5; 2]] statt eines Normalvektors verwendet.','B erfüllt diese Gleichung nicht: 2 · 10 + 5 · 12 = 80.','Die rechte Seite hat das falsche Vorzeichen: 2 · 0 − 5 · 8 = −40.'],pkt:1,lsg:'[[→AB]] = [[vek 10; 4]], gekürzt [[vek 5; 2]], gekippt [[→n]] = [[vek 2; −5]]\n2x − 5y = 2 · 0 − 5 · 8 = −40'},
+ {text:'Berechne die Steigung des Seils in Prozent.',f:'40',u:'',tol:0.002,pkt:1,lsg:'k = 4 : 10 = 0,4, also 40 %\n(oder: 2x − 5y = −40 ergibt y = 0,4x + 8)',err:[['250','Das ist 10 : 4. Steigung = Höhenunterschied : waagrechte Entfernung = 4 : 10 = 0,4 = 40 %.'],['0.4','Das ist k. In Prozent: 0,4 = 40 %.']]},
+ {text:'Bei x = 5 steht eine Stütze. Berechne, in welcher Seehöhe das Seil dort verläuft. Gib das Ergebnis in Metern an.',f:'1000',u:'',tol:0.002,pkt:1,lsg:'y = 0,4 · 5 + 8 = 10\n10 · 100 m = 1 000 m',err:[['10','Das ist die y-Koordinate in 100 m: 10 · 100 m = 1 000 m.'],['200','0,4 · 5 = 2, also 200 m, ist nur der Anstieg ab der Talstation. Dazu kommen 800 m: 1 000 m.']]},
+ {text:'Berechne die Länge des Seils von A nach B in Metern.',f:'100*sqrt(116)',u:'',dez:0,pkt:1,lsg:'|[[→AB]]| = √(10² + 4²) = √116 ≈ 10,77\nDas Seil ist etwa 1 077 m lang.',err:[['1000','Das ist nur die waagrechte Entfernung. Länge mit Pythagoras: √(10² + 4²) ≈ 10,77, also etwa 1 077 m.'],['1400','10 + 4 ist nicht die Länge. Mit Pythagoras: √(10² + 4²) ≈ 10,77.']]}],
+ hint:'Richtungsvektor kippen ergibt einen Normalvektor. Steigung = Höhenunterschied : waagrechte Entfernung. Länge mit Pythagoras.'},
+/* --- Übung: Darstellungsformen von Geraden (Aufgabenpaket) --- */
+{id:'m4-pk-df-pgl',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aus der Parameterform',text:'Wandle die Gerade g: X = (3 | −1) + t · [[vek 4; 1]] in eine Gleichung a · x + b · y = c um. Verwende als Normalvektor den nach rechts gekippten Richtungsvektor.',
+ tab:[['','Zahl'],['a (1. Koordinate von [[→n]])','?1'],['b (2. Koordinate von [[→n]])','?−4'],['c = [[→n]] · P','?7']],gen:0,fol:{2:'3*c0-c1'},
+ fe:{0:[['4','Beim Kippen werden die Koordinaten vertauscht: [[vek 1; −4]].']],2:[['-1','−4 · (−1) = +4: c = 3 + 4 = 7.']]},
+ hint:'Nach rechts kippen: [[vek a₁; a₂]] wird zu [[vek a₂; −a₁]]. Dann [[→n]] · X = [[→n]] · P.',
+ lsg:'[[vek 4; 1]] nach rechts gekippt: [[→n]] = [[vek 1; −4]]\nx − 4y = 3 − 4 · (−1) = 7'},
+{id:'m4-pk-df-kd',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, FA 2.2',ti:'Steigung und Achsenabschnitt',text:'Forme die Gleichung der Geraden g: 3x + 4y = 8 in die Form y = k · x + d um.',
+ tab:[['','Zahl'],['k','?−0,75'],['d','?2']],gen:0,
+ fe:{0:[['0.75','4y = −3x + 8: Die Steigung ist negativ, k = −0,75.'],['-3','Noch durch 4 dividieren: k = −0,75.']],1:[['8','Noch durch 4 dividieren: d = 2.']]},
+ hint:'Bring 3x auf die rechte Seite und dividiere durch 4.',
+ lsg:'4y = −3x + 8\ny = −0,75x + 2'},
+{id:'m4-pk-df-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Gleichungen einer Geraden',text:'Welche zwei Gleichungen beschreiben die Gerade y = 0,5x + 1?',
+ opts:['x − 2y = −2','2x − 4y = −4','x − 2y = 2','2x − y = −1','x + 2y = 2'],
+ fb:['','','Vorzeichen der rechten Seite: (0 | 1) einsetzen ergibt 0 − 2 · 1 = −2.','Diese Gerade hat die Steigung 2, nicht 0,5.','Diese Gerade fällt: Sie hat die Steigung −0,5.'],
+ hint:'Multipliziere y = 0,5x + 1 mit 2 und bring alles mit x und y auf eine Seite. Vielfache einer Gleichung beschreiben dieselbe Gerade.',
+ lsg:'2y = x + 2, also x − 2y = −2\n2x − 4y = −4 ist das Doppelte davon.'},
+{id:'m4-pk-df-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Steigung und Parallele',text:'Die Gerade g: 3x − y = 2 hat die Steigung k = {{3|2|1}}. Die zu g parallele Gerade durch den Ursprung hat die Darstellung y = {{3x|2x|x}}.',
+ fb:['3x − y = 2 ergibt y = 3x − 2, also k = 3.','Parallel: dieselbe Steigung 3. Durch den Ursprung: d = 0, also y = 3x.'],
+ lsg:'y = 3x − 2: k = 3\nParallele durch (0 | 0): y = 3x'},
+{id:'m4-pk-df-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, FA 2.2',ti:'Richtungsvektor zur Steigung',text:'Für welchen Wert von a beschreibt X = (0 | 1) + t · [[vek 2; a]] die Gerade y = 1,5x + 1?',
+ f:'3',u:'',tol:0.002,
+ hint:'Aus y = k · x + d: Richtungsvektor [[vek 1; k]]. Welches Vielfache hat die 1. Koordinate 2?',
+ lsg:'[[vek 1; 1,5]] · 2 = [[vek 2; 3]]\na = 3',
+ err:[['1.5','[[vek 1; 1,5]] ist ein Richtungsvektor. Mit 2 multipliziert: [[vek 2; 3]], also a = 3.'],['0.75','Pro 2 nach rechts geht es 2 · 1,5 = 3 nach oben, also a = 3.']]},
+{id:'m4-pk-df-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Parameterform und Gleichung',text:'Ordne den beiden Parameterdarstellungen jeweils die Gleichung derselben Geraden aus A bis D zu.',
+ paare:[['X = (1 | 1) + t · [[vek 2; 1]]','x − 2y = −1'],['X = (0 | 3) + t · [[vek 1; −1]]','x + y = 3']],extra:['2x + y = 3','x − 2y = 1'],
+ hint:'Richtungsvektor kippen ergibt einen Normalvektor, dann den Punkt einsetzen.',
+ lsg:'[[vek 2; 1]] gekippt: [[vek 1; −2]], 1 − 2 · 1 = −1\n[[vek 1; −1]] gekippt: [[vek 1; 1]], 0 + 3 = 3'},
+{id:'m4-pk-df-normale',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Normale aufstellen',text:'Die Gerade h geht durch P = (1 | 4) und steht normal auf die Gerade g: X = (2 | 0) + t · [[vek 2; −3]]. Sie hat eine Gleichung der Form 2x − 3y = c. Berechne c.',
+ f:'-10',u:'',tol:0.002,
+ hint:'Der Richtungsvektor von g ist ein Normalvektor von h. Setze P ein.',
+ lsg:'[[→n]] = [[vek 2; −3]]\nc = 2 · 1 − 3 · 4 = −10',
+ err:[['4','c wurde mit dem Punkt (2 | 0) von g berechnet. h geht durch P: 2 · 1 − 3 · 4 = −10.'],['14','−3 · 4 = −12: c = 2 − 12 = −10.']]},
+{id:'m4-pk-df-t2',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.4, AG 3.5, FA 2.2',ti:'Paragleiter (Typ 2)',
+ text:'Ein Paragleiter startet am Startplatz S = (0 | 16) und gleitet bei Windstille geradlinig ins Tal. Seine Flugbahn liegt auf der Geraden g: x + 8y = 128. Dabei ist x die waagrechte Entfernung und y die Seehöhe, beides in 100 m.',teile:[
+ {typ:'mc',text:'Welcher Vektor ist ein Richtungsvektor der Flugbahn?',opts:['[[vek 8; −1]]','[[vek 1; 8]]','[[vek 8; 1]]','[[vek −1; 8]]'],fb:['','Das ist ein Normalvektor: die Zahlen vor x und y.','[[vek 8; 1]] · [[vek 1; 8]] = 16, also nicht 0. Er zeigt nicht entlang der Flugbahn.','[[vek −1; 8]] · [[vek 1; 8]] = 63, also nicht 0. Er zeigt nicht entlang der Flugbahn.'],pkt:1,lsg:'Normalvektor [[vek 1; 8]] gekippt: [[vek 8; −1]]'},
+ {text:'Gib die Steigung k der Flugbahn an.',f:'-0.125',u:'',tol:0.002,pkt:1,lsg:'8y = −x + 128, also y = −0,125x + 16\nk = −0,125: Pro 100 m waagrecht verliert der Paragleiter 12,5 m Höhe.',err:[['0.125','Die Flugbahn fällt: k = −0,125.'],['-8','8y = −x + 128: Man dividiert durch 8, also k = −1 : 8 = −0,125.']]},
+ {text:'Der Landeplatz liegt auf 400 m Seehöhe. Berechne die waagrechte Entfernung vom Startplatz zum Landeplatz in km.',f:'9.6',u:'',tol:0.002,pkt:1,lsg:'y = 4: x + 32 = 128, also x = 96\n96 · 100 m = 9 600 m = 9,6 km',err:[['96','Das ist x in 100 m: 96 · 100 m = 9,6 km.'],['12.8','Das ist der Schnittpunkt mit der x-Achse (y = 0). Der Landeplatz liegt auf y = 4.']]},
+ {typ:'mc',text:'Ein zweiter Paragleiter startet 200 m tiefer, direkt unter S, und gleitet parallel zum ersten. Welche Gleichung hat seine Flugbahn?',opts:['x + 8y = 112','x + 8y = 126','8x − y = −14','x + 8y = 14'],fb:['','200 m sind 2 Einheiten: Der Start ist (0 | 14), also c = 8 · 14 = 112.','Diese Gerade steht normal auf die Flugbahn.','c = 1 · 0 + 8 · 14 = 112.'],pkt:1,lsg:'Parallel: derselbe Normalvektor [[vek 1; 8]]. Durch (0 | 14): c = 8 · 14 = 112'}],
+ hint:'Normalvektor kippen ergibt einen Richtungsvektor. Nach y umformen ergibt k. Parallel: derselbe Normalvektor.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -5940,6 +6027,78 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-nv-st-zuord",
      "m4-nv-st-luecke",
      "m4-nv-st-strasse"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-formen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Seilbahn mit Parameterform, Gleichung und y = k · x + d, Umwandlungen in alle Richtungen, Parallele und Normale.",
+  "titel": "Darstellungsformen von Geraden",
+  "beschr": "Seilbahn in der Seitenansicht: Parameterform, Gleichung a · x + b · y = c und y = k · x + d ineinander umwandeln, Steigung und Richtungsvektor, Parallele und Normale durch einen Punkt (AG 3.4, AG 3.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Seilbahn führt von der Talstation T zur Bergstation B. Drei Unterlagen beschreiben das Seil g auf drei verschiedene Arten:\n\n| Unterlage | Darstellung |\n| Technik | X = (0 | 6) + t · [[vek 4; 3]] |\n| Plan | 3x − 4y = −24 |\n| Prospekt | y = 0,75x + 6 |\n\n**Beschreiben alle drei dasselbe Seil?**\n\n[[Klick]]\n\n[[Bild seilbahn]]\n\nJa. Die Bergstation B = (8 | 12) erfüllt alle drei: Mit t = 2 ergibt sich (0 | 6) + 2 · [[vek 4; 3]] = (8 | 12), im Plan ist 3 · 8 − 4 · 12 = −24 und im Prospekt 0,75 · 8 + 6 = 12. Auch T = (0 | 6) erfüllt alle drei. Zwei gemeinsame Punkte bedeuten: dieselbe Gerade.\n\nJede Darstellung verrät etwas anderes auf einen Blick:\n\n| Darstellung | sieht man direkt |\n| X = P + t · [[→r]] | einen Punkt und einen Richtungsvektor |\n| a · x + b · y = c | einen Normalvektor |\n| y = k · x + d | die Steigung k und den Punkt (0 | d) |\n\nIn diesem Lernpfad wechselst du zwischen den drei Darstellungen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von der Parameterform zur Gleichung",
+    "text": "Die Technik gibt das Seil als X = (0 | 6) + t · [[vek 4; 3]] an. **Wie kommt man zur Gleichung im Plan?**\n\n[[Klick]]\n\nFür die Gleichung braucht man einen Normalvektor. Man erhält ihn, indem man den Richtungsvektor kippt (Koordinaten vertauschen, ein Vorzeichen ändern), wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 4; 3]] gekippt: [[→n]] = [[vek 3; −4]]\n\nDann setzt man den Punkt T = (0 | 6) in die Normalvektorform ein, wie im [[Lernpfad: Normalvektorform und Geradengleichung]]:\n\n~ [[vek 3; −4]] · [[vek x; y]] = [[vek 3; −4]] · [[vek 0; 6]]\n~ 3x − 4y = −24\n\n> **Von der Parameterform zur Gleichung:** den Richtungsvektor kippen, das ergibt einen Normalvektor [[→n]]. Dann ausrechnen:\n> ~ [[→n]] · X = [[→n]] · P"
+   },
+   {
+    "typ": "text",
+    "titel": "Von der Gleichung zu y = k · x + d",
+    "text": "**Wie steil ist das Seil? Forme die Gleichung 3x − 4y = −24 nach y um.**\n\n[[Klick]]\n\n~ 3x − 4y = −24 | − 3x\n~ −4y = −3x − 24 | : (−4)\n~ y = 0,75x + 6\n\nDie Steigung ist k = 0,75: Pro 100 m waagrecht steigt das Seil um 75 m, also um 75 %. Bei x = 0 ist y = d = 6: Die Talstation liegt auf 600 m Seehöhe.\n\n[[Bild seilsteigung]]\n\n> **Von der Gleichung zu y = k · x + d:** nach y umformen. k ist die Steigung, d gibt den Punkt (0 | d) auf der y-Achse an.\n\nFehlt y in der Gleichung, zum Beispiel x = 5, ist die Gerade parallel zur y-Achse. Sie ist kein Graph einer Funktion und hat keine Darstellung y = k · x + d."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gleichung aufstellen und umformen",
+    "aufgaben": [
+     "m4-df-pgl",
+     "m4-df-kd",
+     "m4-df-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Von y = k · x + d zum Richtungsvektor",
+    "text": "Im Prospekt steht nur y = 0,75x + 6. **Welcher Richtungsvektor passt zu dieser Steigung?**\n\n[[Klick]]\n\nGeht man 1 nach rechts, steigt die Gerade um k = 0,75. Also ist [[vek 1; 0,75]] ein Richtungsvektor, mit 4 multipliziert [[vek 4; 3]]. Bei x = 0 ist y = 6, also liegt (0 | 6) auf der Geraden:\n\n~ X = (0 | 6) + t · [[vek 1; 0,75]]\n\nKippt man [[vek 1; 0,75]], erhält man den Normalvektor [[vek 0,75; −1]], mit 4 multipliziert [[vek 3; −4]] wie im Plan.\n\n> **Aus y = k · x + d abgelesen**\n> | Punkt | Richtungs­vektor | Normal­vektor |\n> | (0 | d) | [[vek 1; k]] | [[vek k; −1]] |\n\n[[Animation seilkd]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Von der Gleichung zur Parameterform",
+    "text": "Im Plan steht nur 3x − 4y = −24. **Wie findet man daraus eine Parameterform?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| Normalvektor ablesen | [[vek 3; −4]] |\n| kippen: Richtungsvektor | [[vek 4; 3]] |\n| Punkt mit x = 0 | −4y = −24, also y = 6 |\n\n~ X = (0 | 6) + t · [[vek 4; 3]]\n\nErgibt x = 0 einen Bruch, setzt man y = 0 oder eine andere Zahl für x ein. Jeder Punkt der Geraden ist richtig.\n\n> **Von der Gleichung zur Parameterform:** den Normalvektor kippen, das ergibt einen Richtungsvektor. Einen Punkt findet man, indem man x = 0 oder y = 0 einsetzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallele und Normale",
+    "text": "Für den Transport von Baumaterial wird eine Materialseilbahn m parallel zum Seil g gebaut. Sie beginnt beim Lager L = (2 | 7). **Wie lautet m in allen drei Darstellungen?**\n\n[[Klick]]\n\nParallele Geraden haben denselben Richtungsvektor, denselben Normalvektor und dieselbe Steigung. Nur der Punkt ändert sich:\n\n| Darstellung | Seil g | Material­seilbahn m |\n| Parameter­form | (0 | 6) + t · [[vek 4; 3]] | (2 | 7) + t · [[vek 4; 3]] |\n| Gleichung | 3x − 4y = −24 | 3x − 4y = −22 |\n| k und d | y = 0,75x + 6 | y = 0,75x + 5,5 |\n\nFür m: 3 · 2 − 4 · 7 = −22 und 7 = 0,75 · 2 + d, also d = 5,5.\n\nBei einer Geraden h, die normal auf g steht, tauschen Richtungs- und Normalvektor die Rollen: Der Richtungsvektor [[vek 4; 3]] von g ist ein Normalvektor von h. Durch T = (0 | 6) ergibt das h: 4x + 3y = 18.\n\n> **Parallel zu g:** derselbe Richtungsvektor, derselbe Normalvektor, dieselbe Steigung.\n> **Normal auf g:** Der Richtungsvektor von g ist ein Normalvektor von h."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parameterform finden, parallel und normal",
+    "aufgaben": [
+     "m4-df-kdparam",
+     "m4-df-glparam",
+     "m4-df-normale"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| von … zu … | so geht es |\n| Parameter­form → Gleichung | [[→r]] kippen ergibt [[→n]], dann [[→n]] · X = [[→n]] · P |\n| Gleichung → y = k · x + d | nach y umformen |\n| y = k · x + d → Vektoren | (0 | d), [[vek 1; k]], [[vek k; −1]] |\n| Gleichung → Parameter­form | [[→n]] kippen ergibt [[→r]], Punkt mit x = 0 |\n| parallel | gleiche Vektoren und Steigung |\n| normal | [[→r]] von g ist [[→n]] von h |\n\n**Typische Fehler:** beim Kippen kein Vorzeichen ändern; beim Dividieren durch eine negative Zahl ein Vorzeichen vergessen; den Normalvektor als Richtungsvektor in die Parameterform schreiben; für x = 5 eine Darstellung y = k · x + d suchen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-df-st-zuord",
+     "m4-df-st-luecke",
+     "m4-df-st-lift"
     ]
    }
   ]
@@ -13671,6 +13830,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-formen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Darstellungsformen von Geraden",
+  "beschr": "Passt zum Lernpfad „Darstellungsformen von Geraden“. Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-df-pgl",
+   "m4-pk-df-kd",
+   "m4-pk-df-2aus5",
+   "m4-pk-df-luecke",
+   "m4-pk-df-param",
+   "m4-pk-df-zuord",
+   "m4-pk-df-normale",
+   "m4-pk-df-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -16866,6 +17043,63 @@ ANIM.nvform={unter:'Ufer g mit dem Kiosk P = (4 | 3) und dem Normalvektor [[→n
     pd.innerHTML=richInline(gl?'X = P: Der Kiosk liegt selbst am Ufer.':auf?'Das Skalarprodukt ist 0: [[→PX]] steht normal auf [[→n]], X liegt am Ufer g. Probe mit der Gleichung: '+vkZ(x)+' + 2 · '+vkZ(y)+' = 10.':'Das Skalarprodukt ist nicht 0: X liegt nicht am Ufer. In der Gleichung ergibt sich '+vkZ(x)+' + 2 · '+vkZ(y)+' = '+vkZ(x+2*y)+' statt 10.')}
   mal()}};
 
+/* ---------- M4 Darstellungsformen von Geraden (patch130): Seilbahn in der Seitenansicht ----------
+   x waagrecht, y Seehöhe, beides in 100 m. Talstation T = (0 | 6), Bergstation B = (8 | 12), Seil g:
+   X = (0 | 6) + t · (4; 3), 3x − 4y = −24, y = 0,75x + 6 (Steigung 75 %).
+   ANIM.seilkd: Regler k (0 bis 1,25) und d (2 bis 8), Steigungsdreieck 4 nach rechts und 4k nach oben, alle drei Darstellungen live. */
+function vkSeilG(gel){const F=vkGitter({x0:-1,x1:10,y0:0,y1:14,u:17,ox:34,oy:258,lab:false}),X=F.X,Y=F.Y;let s='';
+  if(gel){const P=[[-1,5.8],[0,6],[1,6.1],[2,6.4],[3,6.9],[4,7.6],[5,8.4],[6,9.4],[7,10.6],[8,12],[8.7,12.5],[9.4,12.1],[10,11.4]];
+    s+=`<path d="M${f1(X(-1))},${f1(Y(0))} `+P.map(p=>`L${f1(X(p[0]))},${f1(Y(p[1]))}`).join(' ')+` L${f1(X(10))},${f1(Y(0))} Z" fill="#ece4d3"/>`}
+  s+=F.s.replace(/#e3e3e3/g,gel?'#d9d4ca':'#e3e3e3');
+  for(let x=2;x<=10;x+=2)s+=svgT(X(x),Y(0)+14,abZ(x),{s:10,a:'middle',c:'#555'});
+  const lx=gel?X(0)-20:X(0)-5;for(let y=2;y<=14;y+=2)s+=svgT(lx,Y(y)+4,abZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+14,'0',{s:10,a:'end',c:'#555'});
+  return{s,X,Y}}
+function vkStation(X,Y,p,rechts){const x=X(p[0]),y=Y(p[1]),a=rechts?x-4:x-16;
+  return`<rect x="${f1(a)}" y="${f1(y-11)}" width="20" height="13" fill="#90a4ae" stroke="#455a64" stroke-width="1"/><path d="M${f1(a-2)},${f1(y-11)} L${f1(a+10)},${f1(y-19)} L${f1(a+22)},${f1(y-11)} Z" fill="#455a64"/>`}
+function vkKabine(X,Y,p){const x=X(p[0]),y=Y(p[1]);return svgL(x,y,x,y+7,'#333',1.5)+`<rect x="${f1(x-6)}" y="${f1(y+7)}" width="12" height="10" rx="2" fill="#c0392b"/>`}
+function vkSeilbahn(art){const F=vkSeilG(true),X=F.X,Y=F.Y;let s=F.s;
+  s+=svgL(X(0),Y(6),X(8),Y(12),'#3e2723',2.6);
+  s+=vkStation(X,Y,[0,6],false)+vkStation(X,Y,[8,12],true)+vkKabine(X,Y,[5.2,9.9]);
+  s+=abT(X(0)-6,Y(6)-24,'T',{s:15})+abT(X(8)+6,Y(12)-24,'B',{s:15});
+  s+=svgT(262,44,'Talstation T = (0 | 6)',{s:13,b:1})+svgT(262,66,'Bergstation B = (8 | 12)',{s:13,b:1});
+  if(art==='seilbahn'){s+=abT(X(1.6),Y(8.9),'Seil g',{s:13,c:'#3e2723'});
+    s+=svgT(262,104,'x: waagrechte Entfernung',{s:13})+svgT(262,124,'y: Seehöhe',{s:13})+svgT(262,160,'Talstation auf 600 m,',{s:13,c:'#333'})+svgT(262,178,'Bergstation auf 1 200 m',{s:13,c:'#333'})+svgT(262,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+  /* steigung: Steigungsdreieck von T aus */
+  s+=svgL(X(0),Y(6),X(4),Y(6),'#1f4e9e',2.4)+svgL(X(4),Y(6),X(4),Y(9),'#1f4e9e',2.4);
+  s+=abT(X(2),Y(6)+15,'400 m',{s:12,c:'#1f4e9e'})+abT(X(4)+6,Y(7.5)+4,'300 m',{s:12,c:'#1f4e9e',a:'start'});
+  s+=svgT(262,104,'Steigungsdreieck:',{s:13,c:'#1f4e9e',b:1})+svgT(262,124,'400 m waagrecht, 300 m hinauf',{s:13,c:'#1f4e9e'});
+  s+=svgT(262,158,'k = 300 : 400 = 0,75',{s:13,b:1})+svgT(262,178,'Steigung 75 %',{s:13,b:1})+svgT(262,250,'1 Kästchen = 100 m',{s:12,c:'#555'});return s}
+function vkGlT(a,b,c){const ggt=(p,q)=>q?ggt(q,p%q):p,g=ggt(ggt(Math.abs(a),Math.abs(b)),Math.abs(c))||1;a/=g;b/=g;c/=g;if(a<0||(a===0&&b<0)){a=-a;b=-b;c=-c}
+  let s='';if(a)s+=(a===1?'':abZ(a))+'x';if(b){const bb=Math.abs(b);s+=(s?(b<0?' − ':' + '):(b<0?'−':''))+(bb===1?'':abZ(bb))+'y'}
+  return{s:s+' = '+vkZ(c),a,b}}
+ANIM.seilkd={unter:'Seilbahn mit der Talstation T = (0 | d) und der Steigung k. Verändere k und d mit den Reglern: Das Steigungsdreieck zeigt den Richtungsvektor, darunter stehen alle drei Darstellungen des Seils.',init(box){
+  box.classList.add('par');let k=0.75,d=6;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 4px';const pe=document.createElement('p');pe.className='par-v';pe.style.margin='0 0 6px';inf.append(pf,pd,pe);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sk=animSlider(c1,'Steigung k',0,1.25,0.25,k,v=>'k = '+abZ(+v),v=>{k=+v;mal()}),Sd=animSlider(c1,'d, Höhe der Talstation',2,8,0.5,d,v=>'d = '+abZ(+v),v=>{d=+v;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['Unser Seil',0.75,6],['Steigung 100 %',1,4],['waagrecht',0,6]].forEach(([n,a,b])=>animBtn(c2,n,()=>{Sk.set(a);Sd.set(b)}));
+  function mal(){const F=vkSeilG(false),X=F.X,Y=F.Y,k4=Math.round(4*k);let s=F.s;
+    const xr=k>0?Math.min(10,(14-d)/k):10,xe=Math.min(8,xr);
+    s+=svgL(X(-1),Y(d-k),X(xr),Y(d+k*xr),'#8d6e63',1.4,'6 5');
+    s+=svgL(X(0),Y(d),X(xe),Y(d+k*xe),'#3e2723',3);
+    s+=svgL(X(0),Y(d),X(4),Y(d),'#1f4e9e',2.4);if(k4)s+=svgL(X(4),Y(d),X(4),Y(d+k4),'#1f4e9e',2.4);
+    s+=abT(X(2),Y(d)+15,'4',{s:13,c:'#1f4e9e'});if(k4)s+=abT(X(4)+6,Y(d+k4/2)+5,abZ(k4),{s:13,c:'#1f4e9e',a:'start'});
+    s+=vkPkt(X,Y,[0,d],'T','#222','ur');if(xe===8)s+=vkPkt(X,Y,[8,d+8*k],'B','#222','ol');
+    s+=svgT(262,44,'k = '+abZ(k)+' (Steigung '+abZ(100*k)+' %)',{s:13,b:1})+svgT(262,66,'d = '+abZ(d)+' (Talstation auf '+abZ(100*d,0)+' m)',{s:13,b:1});
+    s+=svgT(262,100,'Steigungsdreieck:',{s:13,c:'#1f4e9e',b:1})+svgT(262,120,k4?'4 nach rechts, '+abZ(k4)+' nach oben':'4 nach rechts, 0 nach oben',{s:13,c:'#1f4e9e'});
+    const q=vkSpalte(316,158,['4',abZ(k4)],'#1f4e9e',15);s+=vkName(262,164,'r',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(282,164,'=',{s:15})+q.s;
+    s+=svgT(262,250,'1 Kästchen = 100 m',{s:12,c:'#555'});
+    const G=k===0?{s:'y = '+abZ(d),a:0,b:1}:vkGlT(k4,-4,-4*d),fy=k===0?'y = '+abZ(d):'y = '+(k===1?'':abZ(k))+'x + '+abZ(d);
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Seilbahn: Gerade durch T gleich 0, ${abZ(d)} mit der Steigung ${abZ(k)}. Steigungsdreieck 4 nach rechts, ${abZ(k4)} nach oben.">${s}</svg>`;
+    pf.innerHTML=richInline(fy);
+    pd.innerHTML=richInline('Parameterform: X = (0 | '+abZ(d)+') + t · [[vek 4; '+abZ(k4)+']], denn [[vek 1; '+abZ(k)+']] mal 4 ergibt [[vek 4; '+abZ(k4)+']].');
+    pe.innerHTML=richInline('Gleichung: '+G.s+' mit dem Normalvektor [[vek '+abZ(G.a)+'; '+vkZ(G.b)+']].')}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -16956,6 +17190,9 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Darstellungsformen von Geraden (patch130) */
+ seilbahn:{h:280,alt:'Seitenansicht einer Seilbahn im Koordinatensystem, x waagrecht, y Seehöhe, 1 Kästchen 100 m. Die Talstation T liegt bei 0, 6, die Bergstation B auf dem Gipfel bei 8, 12. Das Seil g verbindet beide geradlinig, eine rote Kabine hängt am Seil.',svg:()=>vkSeilbahn('seilbahn')},
+ seilsteigung:{h:280,alt:'Seilbahn von der Talstation T gleich 0, 6 zur Bergstation B gleich 8, 12. Blaues Steigungsdreieck von T aus: 400 m waagrecht und 300 m hinauf. Rechts: k gleich 300 durch 400 gleich 0,75, Steigung 75 Prozent.',svg:()=>vkSeilbahn('steigung')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -17697,7 +17934,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18634,6 +18871,7 @@ const SK_FOTO = {
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
+  seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

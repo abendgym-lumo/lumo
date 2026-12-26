@@ -355,6 +355,24 @@
   ]
  },
  {
+  "id": "pk-m4-formen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Darstellungsformen von Geraden",
+  "beschr": "Passt zum Lernpfad „Darstellungsformen von Geraden“. Hausübung für etwa eine Woche: zwei leichte Umwandlungen zum Einstieg, dann Typ 1 zu Gleichung, Steigung, Parameterform, Parameter und Normale und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-df-pgl",
+   "m4-pk-df-kd",
+   "m4-pk-df-2aus5",
+   "m4-pk-df-luecke",
+   "m4-pk-df-param",
+   "m4-pk-df-zuord",
+   "m4-pk-df-normale",
+   "m4-pk-df-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
