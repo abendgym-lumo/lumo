@@ -438,6 +438,73 @@
   ]
  },
  {
+  "id": "v-m4-nvform",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "titel": "Normalvektorform und Geradengleichung",
+  "beschr": "Badesee mit geradem Ufer: Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht direkt am Ufer im Punkt P = (4 | 3). Alle Badestege werden im rechten Winkel zum Ufer gebaut, in Richtung [[→n]] = [[vek 1; 2]] (1 Kästchen = 10 m). **Wie kann man mit P und [[→n]] alle Punkte des Ufers beschreiben?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nEin Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden. [[→n]] ist ein Normalvektor des Ufers g.\n\nIm [[Lernpfad: Geraden in Parameterform]] hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, prüfst Punkte, zeichnest Geraden und vergleichst zwei Geraden."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalvektorform",
+    "text": "X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**\n\n[[Klick]]\n\n[[→PX]] verläuft entlang des Ufers, steht also normal auf [[→n]]. Wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist dann das Skalarprodukt 0:\n\n~ [[→n]] · [[→PX]] = 0\n\nLiegt X nicht am Ufer, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | am Ufer? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |\n\nWegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren und [[→n]] · P auf die andere Seite bringen:\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n\n[[Animation nvform]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Geradengleichung",
+    "text": "**Was erhält man, wenn man die Normalvektorform des Ufers mit X = (x | y) ausrechnet?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 4 + 6\n~ x + 2y = 10\n\nDas ist eine **Geradengleichung** des Ufers. Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Normalvektorform und Gleichung",
+    "aufgaben": [
+     "m4-nv-aufstellen",
+     "m4-nv-ablesen",
+     "m4-nv-fehlt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Gerade zeichnen",
+    "text": "Das Ufer g: x + 2y = 10 soll in einen Plan eingezeichnet werden. **Welche zwei Punkte findet man am schnellsten?**\n\n[[Klick]]\n\nDie Schnittpunkte mit den Achsen. Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0:\n\n| Achse | einsetzen | Punkt |\n| x-Achse | y = 0: x = 10 | (10 | 0) |\n| y-Achse | x = 0: 2y = 10, also y = 5 | (0 | 5) |\n\n[[Bild achsen]]\n\nFehlt x oder y in der Gleichung, ist die Gerade parallel zu einer Achse: y = 3 ist parallel zur x-Achse, x = 4 ist parallel zur y-Achse. Ist c = 0, geht die Gerade durch den Ursprung. Dann berechnet man einen zweiten Punkt, zum Beispiel mit x = 2.\n\n> **Gerade zeichnen:** zwei Punkte berechnen und verbinden. Am einfachsten sind die Schnittpunkte mit den Achsen: y = 0 bzw. x = 0 einsetzen."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder normal?",
+    "text": "Neben dem Ufer g: x + 2y = 10 verläuft der Radweg h: 2x + 4y = 12. Vom Kiosk führt der Steg s: 2x − y = 5 ins Wasser. **Wie liegen h und s zum Ufer?**\n\n[[Klick]]\n\n[[Bild ufer2]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Normal­vektor | Vergleich | Lage zu g |\n| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zeichnen und vergleichen",
+    "aufgaben": [
+     "m4-nv-achsen",
+     "m4-nv-lage",
+     "m4-nv-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-nv-st-zuord",
+     "m4-nv-st-luecke",
+     "m4-nv-st-strasse"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 1,

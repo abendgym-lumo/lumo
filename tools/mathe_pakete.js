@@ -337,6 +337,24 @@
   ]
  },
  {
+  "id": "pk-m4-nvform",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Normalvektorform und Geradengleichung",
+  "beschr": "Passt zum Lernpfad „Normalvektorform und Geradengleichung“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Normalvektoren, Parallelität und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-nv-aufstellen",
+   "m4-pk-nv-achsen",
+   "m4-pk-nv-2aus5",
+   "m4-pk-nv-luecke",
+   "m4-pk-nv-param",
+   "m4-pk-nv-zuord",
+   "m4-pk-nv-fehlt",
+   "m4-pk-nv-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,

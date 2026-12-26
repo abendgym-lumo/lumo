@@ -1639,6 +1639,93 @@ const BANK=[
  {typ:'mc',text:'Wann sind die Flugzeuge im Schnittpunkt S?',opts:['A um 14:02 Uhr, B um 14:03 Uhr','beide um 14:02 Uhr','beide um 14:03 Uhr','A um 14:03 Uhr, B um 14:02 Uhr'],fb:['','B braucht bis S drei Minuten (s = 3).','A ist schon nach zwei Minuten in S (t = 2).','t = 2 gehört zu A, s = 3 zu B.'],pkt:1,lsg:'A: t = 2, also um 14:02 Uhr in S\nB: s = 3, also um 14:03 Uhr in S'},
  {text:'Berechne den Abstand der beiden Flugzeuge um 14:02 Uhr in km.',f:'10',u:'',tol:0.002,pkt:1,lsg:'A um 14:02 Uhr: S = (16 | 12)\nB um 14:02 Uhr (s = 2): (34 − 12 | −12 + 16) = (22 | 4)\nAbstand: √((22 − 16)² + (4 − 12)²) = √(36 + 64) = {=ERG} km',err:[['100','Noch die Wurzel ziehen: √100 = 10.'],['14','Nicht die Koordinatendifferenzen addieren: √(6² + 8²) = 10.']]}],
  hint:'Geschwindigkeit: Länge des Richtungsvektors pro Minute, mal 60. Schnittpunkt: gleichsetzen. Abstand: Orte zur selben Zeit berechnen, dann die Länge des Verbindungsvektors.'},
+/* --- Lernpfad „Normalvektorform und Geradengleichung“ (v-m4-nvform): Badesee mit geradem Ufer, Übungen mit eigenen Kontexten --- */
+{id:'m4-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden g durch P = (2 | 5) mit dem Normalvektor [[→n]] = [[vek 3; −1]] auf. Die Gleichung hat die Form a · x + b · y = c.',
+ tab:[['','Zahl'],['a (vor x)','?3'],['b (vor y)','?−1'],['c = [[→n]] · P','?1']],gen:0,
+ fb:['Die Zahlen vor x und y sind die Koordinaten von [[→n]].','Die Zahlen vor x und y sind die Koordinaten von [[→n]].','3 · 2 + (−1) · 5'],
+ fe:{0:[['2','Das ist die x-Koordinate von P. Vor x steht die 1. Koordinate von [[→n]].']],1:[['5','Das ist die y-Koordinate von P. Vor y steht die 2. Koordinate von [[→n]].']],2:[['11','(−1) · 5 = −5, also 6 − 5 = 1.']]},
+ hint:'[[→n]] · X = [[→n]] · P: Links stehen die Koordinaten von [[→n]] vor x und y, rechts rechnest du [[→n]] · P aus.',
+ lsg:'[[vek 3; −1]] · [[vek x; y]] = [[vek 3; −1]] · [[vek 2; 5]]\n3x − y = 6 − 5 = 1'},
+{id:'m4-nv-ablesen',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.5',ti:'Normalvektor ablesen',text:'Welcher Vektor ist ein Normalvektor der Geraden g: 2x − 5y = 3?',
+ opts:['[[vek 2; −5]]','[[vek 5; 2]]','[[vek 2; 5]]','[[vek −5; 2]]','[[vek 2; 3]]'],
+ fb:['','Das ist ein Richtungsvektor von g: [[vek 2; −5]] · [[vek 5; 2]] = 10 − 10 = 0.','Das Vorzeichen vor y gehört dazu: Die 2. Koordinate ist −5.','Die Koordinaten sind vertauscht. [[vek −5; 2]] ist kein Vielfaches von [[vek 2; −5]].','Die 3 ist die rechte Seite c. Sie gehört nicht zum Normalvektor.'],
+ hint:'In a · x + b · y = c bilden die Zahlen vor x und y einen Normalvektor.',
+ lsg:'Die Zahlen vor x und y: 2 und −5\n[[→n]] = [[vek 2; −5]]'},
+{id:'m4-nv-fehlt',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Fehlende Koordinate',text:'Der Punkt Q = (x | 4) liegt auf der Geraden g: 3x − 2y = 4. Berechne x.',
+ f:'4',u:'',tol:0.002,
+ hint:'Setze y = 4 in die Gleichung ein und löse nach x.',
+ lsg:'3x − 2 · 4 = 4\n3x − 8 = 4, also 3x = 12 und x = 4',
+ err:[['-4/3','−2 · 4 = −8. Also 3x − 8 = 4, 3x = 12, x = 4.'],['12','Das ist 3x. Noch durch 3 dividieren: x = 4.']]},
+{id:'m4-nv-achsen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkte mit den Achsen',text:'Berechne die Schnittpunkte der Geraden g: 3x + 2y = 12 mit den Achsen.',
+ tab:[['','x','y'],['mit der x-Achse','?4','?0'],['mit der y-Achse','?0','?6']],gen:0,
+ fb:['y = 0: 3x = 12','Auf der x-Achse ist y = 0.','Auf der y-Achse ist x = 0.','x = 0: 2y = 12'],
+ fe:{0:[['6','Auf der x-Achse ist y = 0: 3x = 12, also x = 4.']],3:[['4','Auf der y-Achse ist x = 0: 2y = 12, also y = 6.']]},
+ hint:'Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0. Einsetzen und lösen.',
+ lsg:'x-Achse: y = 0, 3x = 12, x = 4: (4 | 0)\ny-Achse: x = 0, 2y = 12, y = 6: (0 | 6)'},
+{id:'m4-nv-lage',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Parallele Geraden',text:'Welche zwei Geraden sind parallel zur Geraden g: 2x − 3y = 6?',
+ opts:['4x − 6y = 5','−2x + 3y = 1','3x − 2y = 6','3x + 2y = 6','2x + 3y = 6'],
+ fb:['','','Der Normalvektor [[vek 3; −2]] ist kein Vielfaches von [[vek 2; −3]].','[[vek 2; −3]] · [[vek 3; 2]] = 6 − 6 = 0: Diese Gerade steht normal auf g.','Das Vorzeichen vor y ist anders: [[vek 2; 3]] ist kein Vielfaches von [[vek 2; −3]].'],
+ hint:'Parallel heißt: Die Normalvektoren sind Vielfache voneinander.',
+ lsg:'[[vek 4; −6]] = 2 · [[vek 2; −3]] und [[vek −2; 3]] = −1 · [[vek 2; −3]]\nBeide Geraden haben zu g parallele Normalvektoren.'},
+{id:'m4-nv-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.3, AG 3.5',ti:'Normal für welches a?',text:'Für welchen Wert von a steht die Gerade h: a · x + 6y = 1 normal auf die Gerade g: 2x + 3y = 5?',
+ f:'-9',u:'',tol:0.002,
+ hint:'Normal heißt: Das Skalarprodukt der Normalvektoren ist 0.',
+ lsg:'[[vek a; 6]] · [[vek 2; 3]] = 2a + 18 = 0\na = −9',
+ err:[['4','Bei a = 4 sind die Normalvektoren parallel. Normal heißt: 2a + 18 = 0.'],['9','Vorzeichen: 2a + 18 = 0 ergibt a = −9.']]},
+{id:'m4-nv-st-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Gleichung und Eigenschaft',text:'Ordne den beiden Eigenschaften jeweils die passende Gerade aus A bis D zu.',
+ paare:[['Die Gerade ist parallel zur x-Achse.','y = 4'],['Die Gerade geht durch den Ursprung.','3x − y = 0']],extra:['x = 4','x + y = 4'],
+ hint:'Parallel zur x-Achse: Die y-Koordinate ist überall gleich. Durch den Ursprung: (0 | 0) erfüllt die Gleichung.',
+ lsg:'y = 4: Jeder Punkt hat die y-Koordinate 4, die Gerade ist parallel zur x-Achse.\n3 · 0 − 0 = 0: (0 | 0) liegt auf der Geraden 3x − y = 0.\nx = 4 ist parallel zur y-Achse.'},
+{id:'m4-nv-st-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Gleichung und Richtungsvektor',text:'Die Gerade g durch P = (2 | 1) mit dem Normalvektor [[vek 3; −1]] hat die Gleichung 3x − y = {{5|7|1}}. Der Vektor [[vek 1; 3]] ist {{ein Richtungsvektor|ein Normalvektor|weder Richtungs- noch Normalvektor}} von g.',
+ fb:['c = [[vek 3; −1]] · [[vek 2; 1]] = 6 − 1 = 5','[[vek 1; 3]] · [[vek 3; −1]] = 3 − 3 = 0: [[vek 1; 3]] steht normal auf den Normalvektor, zeigt also entlang von g.'],
+ lsg:'3 · 2 − 1 = 5, also 3x − y = 5\n[[vek 1; 3]] · [[vek 3; −1]] = 0: ein Richtungsvektor von g'},
+{id:'m4-nv-st-strasse',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.4, AG 3.5',ti:'Straße und Schutzweg (Typ 2)',
+ text:'Auf einem Stadtplan (Angaben in Kästchen, 1 Kästchen = 10 m) verläuft eine gerade Straße entlang der Geraden g: 3x + 4y = 48.',teile:[
+ {typ:'mc',text:'Welcher Vektor zeigt im rechten Winkel zur Straße?',opts:['[[vek 3; 4]]','[[vek 4; −3]]','[[vek 4; 3]]','[[vek 48; 0]]'],fb:['','[[vek 4; −3]] ist ein Richtungsvektor, er zeigt entlang der Straße.','[[vek 4; 3]] ist kein Vielfaches von [[vek 3; 4]].','48 ist die rechte Seite der Gleichung und gehört nicht zum Normalvektor.'],pkt:1,lsg:'Die Zahlen vor x und y bilden einen Normalvektor: [[vek 3; 4]]'},
+ {text:'Berechne die x-Koordinate des Punktes, in dem die Straße die x-Achse schneidet.',f:'16',u:'',tol:0.002,pkt:1,lsg:'Auf der x-Achse ist y = 0: 3x = 48, also x = 16',err:[['12','Das ist der Schnittpunkt mit der y-Achse. Auf der x-Achse ist y = 0: 3x = 48, x = 16.']]},
+ {text:'Die Schule S = (8 | y) liegt an der Straße. Berechne y.',f:'6',u:'',tol:0.002,pkt:1,lsg:'3 · 8 + 4y = 48\n24 + 4y = 48, also 4y = 24 und y = 6',err:[['24','Das ist 4y. Noch durch 4 dividieren: y = 6.'],['18','3 · 8 = 24 muss man abziehen: 4y = 48 − 24 = 24, y = 6.']]},
+ {text:'Vor der Schule wird ein Schutzweg im rechten Winkel zur Straße markiert. Er liegt auf der Geraden 4x − 3y = c. Berechne c.',f:'14',u:'',tol:0.002,pkt:1,lsg:'Der Schutzweg geht durch S = (8 | 6).\nc = 4 · 8 − 3 · 6 = 32 − 18 = 14\nProbe: [[vek 4; −3]] · [[vek 3; 4]] = 12 − 12 = 0, der Schutzweg steht normal auf die Straße.',err:[['50','−3 · 6 = −18: c = 32 − 18 = 14.'],['0','Den Punkt S einsetzen: c = 4 · 8 − 3 · 6 = 14.']]}],
+ hint:'Die Zahlen vor x und y bilden einen Normalvektor. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
+/* --- Übung: Normalvektorform und Geradengleichung (Aufgabenpaket) --- */
+{id:'m4-pk-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden durch P = (−1 | 4) mit dem Normalvektor [[→n]] = [[vek 2; 5]] auf. Die Gleichung hat die Form a · x + b · y = c.',
+ tab:[['','Zahl'],['a (vor x)','?2'],['b (vor y)','?5'],['c = [[→n]] · P','?18']],gen:0,
+ fe:{0:[['-1','Das ist die x-Koordinate von P. Vor x steht die 1. Koordinate von [[→n]].']],2:[['22','2 · (−1) = −2, also −2 + 20 = 18.']]},
+ hint:'[[→n]] · X = [[→n]] · P',
+ lsg:'[[vek 2; 5]] · [[vek x; y]] = [[vek 2; 5]] · [[vek −1; 4]]\n2x + 5y = −2 + 20 = 18'},
+{id:'m4-pk-nv-achsen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Achsenschnittpunkte',text:'Berechne die Schnittpunkte der Geraden g: 5x − 2y = 10 mit den Achsen.',
+ tab:[['','x','y'],['mit der x-Achse','?2','?0'],['mit der y-Achse','?0','?−5']],gen:0,
+ fe:{0:[['-5','Auf der x-Achse ist y = 0: 5x = 10, also x = 2.']],3:[['5','Auf der y-Achse ist x = 0: −2y = 10, also y = −5.']]},
+ hint:'Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0.',
+ lsg:'x-Achse: 5x = 10, x = 2: (2 | 0)\ny-Achse: −2y = 10, y = −5: (0 | −5)'},
+{id:'m4-pk-nv-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Punkte auf g',text:'Welche zwei Punkte liegen auf der Geraden g: 2x + 3y = 12?',
+ opts:['(3 | 2)','(−3 | 6)','(2 | 3)','(6 | 1)','(0 | 6)'],
+ fb:['','','2 · 2 + 3 · 3 = 13 ≠ 12','2 · 6 + 3 · 1 = 15 ≠ 12','2 · 0 + 3 · 6 = 18 ≠ 12. Der Schnittpunkt mit der y-Achse ist (0 | 4).'],
+ hint:'Koordinaten einsetzen: Die Gleichung muss stimmen.',
+ lsg:'(3 | 2): 6 + 6 = 12 ✓\n(−3 | 6): −6 + 18 = 12 ✓'},
+{id:'m4-pk-nv-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident oder parallel',text:'Die Geraden g: x − 2y = 4 und h: 3x − 6y = c sind für c = {{12|4|8}} ident. Für c = 0 sind sie {{parallel und verschieden|schneidend|normal zueinander}}.',
+ fb:['Die Gleichung von h ist das Dreifache der Gleichung von g, wenn c = 3 · 4 = 12 ist.','Die Normalvektoren [[vek 1; −2]] und [[vek 3; −6]] sind parallel. Mit c = 0 ist h: x − 2y = 0, also nicht ident mit g.'],
+ lsg:'3 · (x − 2y) = 3 · 4 ergibt 3x − 6y = 12: ident für c = 12\nc = 0: parallele Normalvektoren, aber x − 2y = 0 statt 4: parallel und verschieden'},
+{id:'m4-pk-nv-param',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Parallel für welches k?',text:'Für welchen Wert von k sind die Geraden g: 4x − k · y = 3 und h: 2x + 3y = 7 parallel?',
+ f:'-6',u:'',tol:0.002,
+ hint:'Parallel heißt: Die Normalvektoren [[vek 4; −k]] und [[vek 2; 3]] sind Vielfache voneinander.',
+ lsg:'[[vek 4; −k]] = 2 · [[vek 2; 3]] = [[vek 4; 6]]\n−k = 6, also k = −6',
+ err:[['6','Vorzeichen: −k = 6, also k = −6.'],['8/3','Bei k = [[8 | 3]] stehen die Normalvektoren normal aufeinander (8 − 3k = 0). Parallel heißt: Vielfaches.']]},
+{id:'m4-pk-nv-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4, AG 3.5',ti:'Normal- und Richtungsvektor',text:'Gegeben ist die Gerade g: 3x + 2y = 6. Ordne den beiden Vektoren jeweils die passende Aussage aus A bis D zu.',
+ paare:[['[[vek 6; 4]]','ein Normalvektor von g'],['[[vek −2; 3]]','ein Richtungsvektor von g']],extra:['weder ein Normal- noch ein Richtungsvektor von g','der Ortsvektor des Schnittpunkts von g mit der x-Achse'],
+ hint:'Normalvektor: Vielfaches von [[vek 3; 2]]. Richtungsvektor: Skalarprodukt mit [[vek 3; 2]] ist 0.',
+ lsg:'[[vek 6; 4]] = 2 · [[vek 3; 2]]: ein Normalvektor\n[[vek −2; 3]] · [[vek 3; 2]] = −6 + 6 = 0: ein Richtungsvektor'},
+{id:'m4-pk-nv-fehlt',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Fehlende Koordinate',text:'Der Punkt Q = (x | −2) liegt auf der Geraden g: 5x + 3y = 9. Berechne x.',
+ f:'3',u:'',tol:0.002,
+ hint:'Setze y = −2 ein und löse nach x.',
+ lsg:'5x + 3 · (−2) = 9\n5x − 6 = 9, also 5x = 15 und x = 3',
+ err:[['0.6','3 · (−2) = −6. Also 5x − 6 = 9, 5x = 15, x = 3.'],['15','Das ist 5x. Noch durch 5 dividieren: x = 3.']]},
+{id:'m4-pk-nv-t2',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.4, AG 3.5',ti:'Küste und Leuchtturm (Typ 2)',
+ text:'Auf einer Seekarte (Angaben in km) verläuft eine gerade Küstenlinie entlang der Geraden g: 2x + y = 20.',teile:[
+ {typ:'mc',text:'Welcher Vektor zeigt im rechten Winkel zur Küste?',opts:['[[vek 2; 1]]','[[vek 1; −2]]','[[vek 1; 2]]','[[vek 20; 0]]'],fb:['','[[vek 1; −2]] ist ein Richtungsvektor, er zeigt entlang der Küste.','[[vek 1; 2]] ist kein Vielfaches von [[vek 2; 1]].','20 ist die rechte Seite der Gleichung und gehört nicht zum Normalvektor.'],pkt:1,lsg:'Die Zahlen vor x und y bilden einen Normalvektor: [[vek 2; 1]]'},
+ {text:'Der Hafen H liegt an der Küste auf der x-Achse. Berechne seine x-Koordinate.',f:'10',u:'',tol:0.002,pkt:1,lsg:'Auf der x-Achse ist y = 0: 2x = 20, also x = 10',err:[['20','Auf der x-Achse ist y = 0: 2x = 20, also x = 10. (20 ist der Schnittpunkt mit der y-Achse.)']]},
+ {typ:'mc',text:'Liegt der Leuchtturm L = (7 | 6) an der Küstenlinie?',opts:['Ja, denn 2 · 7 + 6 = 20.','Nein, denn 7 + 6 ≠ 20.','Nein, denn 2 · 6 + 7 = 19.','Das kann man ohne Zeichnung nicht entscheiden.'],fb:['','Vor x steht 2: 2 · 7 + 6 = 20.','x und y sind vertauscht. Richtig ist 2 · 7 + 6 = 20.','Einsetzen genügt: 2 · 7 + 6 = 20.'],pkt:1,lsg:'2 · 7 + 6 = 20 ✓: L liegt an der Küstenlinie.'},
+ {text:'Ein Schiff fährt vom Leuchtturm L aus im rechten Winkel zur Küste aufs Meer hinaus. Seine Fahrlinie liegt auf der Geraden x − 2y = c. Berechne c.',f:'-5',u:'',tol:0.002,pkt:1,lsg:'Die Fahrlinie geht durch L = (7 | 6).\nc = 7 − 2 · 6 = −5\nProbe: [[vek 1; −2]] · [[vek 2; 1]] = 2 − 2 = 0, die Fahrlinie steht normal auf die Küste.',err:[['19','−2 · 6 = −12: c = 7 − 12 = −5.'],['5','Vorzeichen: 7 − 12 = −5.']]}],
+ hint:'Die Zahlen vor x und y bilden einen Normalvektor. Auf der x-Achse ist y = 0. Ein Punkt der Geraden erfüllt die Gleichung.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -5786,6 +5873,73 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-lg-st-zuord",
      "m4-lg-st-luecke",
      "m4-lg-st-schiffe"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-nvform",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "titel": "Normalvektorform und Geradengleichung",
+  "beschr": "Badesee mit geradem Ufer: Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht direkt am Ufer im Punkt P = (4 | 3). Alle Badestege werden im rechten Winkel zum Ufer gebaut, in Richtung [[→n]] = [[vek 1; 2]] (1 Kästchen = 10 m). **Wie kann man mit P und [[→n]] alle Punkte des Ufers beschreiben?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nEin Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden. [[→n]] ist ein Normalvektor des Ufers g.\n\nIm [[Lernpfad: Geraden in Parameterform]] hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, prüfst Punkte, zeichnest Geraden und vergleichst zwei Geraden."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalvektorform",
+    "text": "X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**\n\n[[Klick]]\n\n[[→PX]] verläuft entlang des Ufers, steht also normal auf [[→n]]. Wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist dann das Skalarprodukt 0:\n\n~ [[→n]] · [[→PX]] = 0\n\nLiegt X nicht am Ufer, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | am Ufer? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |\n\nWegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren und [[→n]] · P auf die andere Seite bringen:\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n\n[[Animation nvform]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Die Geradengleichung",
+    "text": "**Was erhält man, wenn man die Normalvektorform des Ufers mit X = (x | y) ausrechnet?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 4 + 6\n~ x + 2y = 10\n\nDas ist eine **Geradengleichung** des Ufers. Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Normalvektorform und Gleichung",
+    "aufgaben": [
+     "m4-nv-aufstellen",
+     "m4-nv-ablesen",
+     "m4-nv-fehlt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Gerade zeichnen",
+    "text": "Das Ufer g: x + 2y = 10 soll in einen Plan eingezeichnet werden. **Welche zwei Punkte findet man am schnellsten?**\n\n[[Klick]]\n\nDie Schnittpunkte mit den Achsen. Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0:\n\n| Achse | einsetzen | Punkt |\n| x-Achse | y = 0: x = 10 | (10 | 0) |\n| y-Achse | x = 0: 2y = 10, also y = 5 | (0 | 5) |\n\n[[Bild achsen]]\n\nFehlt x oder y in der Gleichung, ist die Gerade parallel zu einer Achse: y = 3 ist parallel zur x-Achse, x = 4 ist parallel zur y-Achse. Ist c = 0, geht die Gerade durch den Ursprung. Dann berechnet man einen zweiten Punkt, zum Beispiel mit x = 2.\n\n> **Gerade zeichnen:** zwei Punkte berechnen und verbinden. Am einfachsten sind die Schnittpunkte mit den Achsen: y = 0 bzw. x = 0 einsetzen."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel oder normal?",
+    "text": "Neben dem Ufer g: x + 2y = 10 verläuft der Radweg h: 2x + 4y = 12. Vom Kiosk führt der Steg s: 2x − y = 5 ins Wasser. **Wie liegen h und s zum Ufer?**\n\n[[Klick]]\n\n[[Bild ufer2]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Normal­vektor | Vergleich | Lage zu g |\n| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zeichnen und vergleichen",
+    "aufgaben": [
+     "m4-nv-achsen",
+     "m4-nv-lage",
+     "m4-nv-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-nv-st-zuord",
+     "m4-nv-st-luecke",
+     "m4-nv-st-strasse"
     ]
    }
   ]
@@ -13499,6 +13653,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-nvform",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Normalvektorform und Geradengleichung",
+  "beschr": "Passt zum Lernpfad „Normalvektorform und Geradengleichung“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Normalvektoren, Parallelität und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-nv-aufstellen",
+   "m4-pk-nv-achsen",
+   "m4-pk-nv-2aus5",
+   "m4-pk-nv-luecke",
+   "m4-pk-nv-param",
+   "m4-pk-nv-zuord",
+   "m4-pk-nv-fehlt",
+   "m4-pk-nv-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -16633,6 +16805,67 @@ ANIM.zweiboote={unter:'Rot das Segelboot X = (2 | 1) + t · [[vek 3; 4]], blau d
       `Abstand der Boote: etwa ${abZ(Math.round(ab*10)/10)} km. Sie kommen zu verschiedenen Zeiten nach S und stoßen darum nicht zusammen.`}
   mal()}};
 
+/* ---------- M4 Normalvektorform und Geradengleichung (patch129): Badesee mit geradem Ufer ----------
+   Ufer g: x + 2y = 10, Kiosk P = (4 | 3), Stege in Richtung n = (1; 2). Wasser auf der Seite x + 2y > 10.
+   Radweg h: 2x + 4y = 12 (also x + 2y = 6, parallel), Steg s: 2x − y = 5 (normal, durch P).
+   ANIM.nvform: X mit zwei Reglern, Pfeil PX, Skalarprodukt n · PX live, rechter Winkel, wenn X am Ufer liegt. */
+function vkUferG(){const G={x0:-1,x1:11,y0:-1,y1:7,u:22,ox:34,oy:252},F=vkGitter({...G,lab:false}),X=F.X,Y=F.Y;let s='';
+  s+=`<path d="M${f1(X(-1))},${f1(Y(5.5))} L${f1(X(11))},${f1(Y(-0.5))} L${f1(X(11))},${f1(Y(7))} L${f1(X(-1))},${f1(Y(7))} Z" fill="#e3f0fb"/>`;
+  s+=`<path d="M${f1(X(-1))},${f1(Y(5.5))} L${f1(X(11))},${f1(Y(-0.5))} L${f1(X(11))},${f1(Y(-1))} L${f1(X(-1))},${f1(Y(-1))} Z" fill="#f6f1e4"/>`;
+  s+=F.s.replace(/#e3e3e3/g,'#d6dde3');
+  for(let x=-1;x<=11;x++)if(x%2===0&&x!==0)s+=svgT(X(x),Y(0)+13,vkZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=-1;y<=7;y++)if(y%2===0&&y!==0)s+=svgT(X(0)-5,Y(y)+4,vkZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+13,'0',{s:10,a:'end',c:'#555'});
+  s+=svgT(X(8.6),Y(5.6),'Wasser',{s:13,a:'middle',c:'#2e86c1',b:1})+svgT(X(1.4),Y(0.9),'Land',{s:13,a:'middle',c:'#8d6e63',b:1});
+  s+=svgL(X(-1),Y(5.5),X(11),Y(-0.5),'#6d4c41',3.5);
+  return{s,X,Y}}
+function vkKiosk(X,Y){const x=X(4),y=Y(3);return`<rect x="${f1(x-17)}" y="${f1(y+4)}" width="12" height="10" fill="#e67e22" stroke="#a04000" stroke-width="1"/><path d="M${f1(x-19)},${f1(y+5)} L${f1(x-11)},${f1(y-1)} L${f1(x-3)},${f1(y+5)} Z" fill="#a04000"/>`}
+function vkSteg(X,Y,p){const n=[1,2],l=Math.hypot(1,2),e=[p[0]+1.3*n[0]/l,p[1]+1.3*n[1]/l];return svgL(X(p[0]),Y(p[1]),X(e[0]),Y(e[1]),'#a1887f',6)}
+function vkUfer(art){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3];let s=F.s;
+  if(art==='ufer'){s+=vkSteg(X,Y,[0,5])+vkSteg(X,Y,[7,1.5]);
+    s+=vkPf(X,Y,P,[5,5],'#c0392b',3.2)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
+    s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ur');
+    s+=abT(X(9.2),Y(1.75),'Ufer g',{s:13,a:'middle',c:'#6d4c41',b:1});
+    s+=svgT(318,52,'Kiosk P = (4 | 3)',{s:13})+svgT(318,88,'Stege in Richtung',{s:13,c:'#c0392b'});
+    const q=vkSpalte(366,126,['1','2'],'#c0392b',15);s+=vkName(318,132,'n',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(336,132,'=',{s:15})+q.s;
+    s+=svgT(318,176,'Jeder Steg steht im',{s:13,c:'#333'})+svgT(318,194,'rechten Winkel zum Ufer.',{s:13,c:'#333'})+svgT(318,250,'1 Kästchen = 10 m',{s:12,c:'#555'});return s}
+  /* ufer2: Radweg h parallel, Steg s normal */
+  s+=svgL(X(-1),Y(3.5),X(8),Y(-1),'#1e8449',3,'9 6');
+  s+=svgL(X(2),Y(-1),X(6),Y(7),'#1f4e9e',3);
+  s+=vkRW(X,Y,P,[2,-1],[1,2],'#1f4e9e');
+  s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ur');
+  s+=abT(X(9.2),Y(1.75),'g',{s:15,a:'middle',c:'#6d4c41',b:1})+abT(X(7.2),Y(0.3),'h',{s:15,a:'middle',c:'#1e8449',b:1})+abT(X(6.35),Y(6.4),'s',{s:15,a:'start',c:'#1f4e9e',b:1});
+  s+=svgT(318,52,'Ufer g: x + 2y = 10',{s:13,c:'#6d4c41',b:1})+svgT(318,82,'Radweg h: 2x + 4y = 12',{s:13,c:'#1e8449',b:1})+svgT(318,112,'Steg s: 2x − y = 5',{s:13,c:'#1f4e9e',b:1});
+  s+=svgT(318,150,'h verläuft parallel zu g,',{s:13,c:'#333'})+svgT(318,168,'s steht normal auf g.',{s:13,c:'#333'})+svgT(318,250,'1 Kästchen = 10 m',{s:12,c:'#555'});return s}
+function vkAchsen(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:6,u:24,ox:30,oy:228,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=1;x<=10;x++)s+=svgT(X(x),Y(0)+15,abZ(x),{s:11,a:'middle',c:'#666'});for(let y=1;y<=6;y++)s+=svgT(X(0)-6,Y(y)+4,abZ(y),{s:11,a:'end',c:'#666'});s+=svgT(X(0)-5,Y(0)+14,'0',{s:11,a:'end',c:'#666'});
+  s+=svgL(X(-1),Y(5.5),X(11),Y(-0.5),'#6d4c41',3);
+  s+=vkPkt(X,Y,[10,0],'(10 | 0)','#c0392b','or')+vkPkt(X,Y,[0,5],'(0 | 5)','#c0392b','or');
+  s+=abT(X(6.4),Y(2.8),'g',{s:15,a:'middle',c:'#6d4c41',b:1});
+  s+=svgT(374,44,'g: x + 2y = 10',{s:14,b:1,c:'#6d4c41'})+svgT(374,78,'y = 0 einsetzen:',{s:13})+svgT(374,98,'x = 10, Punkt (10 | 0)',{s:13,c:'#c0392b'})+svgT(374,132,'x = 0 einsetzen:',{s:13})+svgT(374,152,'2y = 10, y = 5,',{s:13,c:'#c0392b'})+svgT(374,172,'Punkt (0 | 5)',{s:13,c:'#c0392b'});
+  return s}
+ANIM.nvform={unter:'Ufer g mit dem Kiosk P = (4 | 3) und dem Normalvektor [[→n]] = [[vek 1; 2]]. Verschiebe den Punkt X mit den Reglern: Das Skalarprodukt [[→n]] · [[→PX]] ist genau dann 0, wenn X am Ufer liegt.',init(box){
+  box.classList.add('par');let x=6,y=4;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const Sx=animSlider(d,'x-Koordinate von X',0,10,1,x,v=>'x = '+vkZ(+v),v=>{x=+v;mal()}),Sy=animSlider(d,'y-Koordinate von X',0,7,1,y,v=>'y = '+vkZ(+v),v=>{y=+v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['(8 | 1)',[8,1]],['(6 | 4)',[6,4]],['(0 | 5)',[0,5]]].forEach(([n,v])=>animBtn(d2,n,()=>{Sx.set(v[0]);Sy.set(v[1])}));
+  function mal(){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3],dx=x-4,dy=y-3,sk=dx+2*dy,auf=sk===0,gl=dx===0&&dy===0;let s=F.s;
+    s+=vkPf(X,Y,P,[5,5],'#c0392b',3)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
+    const c=auf?'#1e8449':'#d35400';
+    if(!gl){s+=vkPf(X,Y,P,[x,y],c,3);if(auf)s+=vkRW(X,Y,P,[1,2],[dx,dy],'#1e8449')}
+    s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,[x,y],'X',c,x>8?'ol':'or');
+    s+=svgT(318,48,'X = ('+vkZ(x)+' | '+vkZ(y)+')',{s:14,b:1,c});
+    const q=vkSpalte(372,94,[vkZ(dx),vkZ(dy)],c,15);s+=vkName(318,100,'PX',{s:15,c,b:1,a:'start'})+svgT(346,100,'=',{s:15})+q.s;
+    s+=svgT(318,146,'n · PX = '+vkZ(dx)+' + 2 · '+(dy<0?'('+vkZ(dy)+')':vkZ(dy))+' = '+vkZ(sk),{s:13});
+    s+=svgT(318,176,auf?'X liegt am Ufer.':'X liegt nicht am Ufer.',{s:14,b:1,c});
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Badesee mit geradem Ufer. Kiosk P gleich 4, 3, Normalvektor n gleich 1, 2. Punkt X gleich ${vkZ(x)}, ${vkZ(y)}. Skalarprodukt ${vkZ(sk)}, X liegt ${auf?'':'nicht '}am Ufer.">${s}</svg>`;
+    pf.innerHTML=richInline(`[[→n]] · [[→PX]] = 1 · ${vkKl(dx)} + 2 · ${vkKl(dy)} = ${vkZ(sk)}`);
+    pd.innerHTML=richInline(gl?'X = P: Der Kiosk liegt selbst am Ufer.':auf?'Das Skalarprodukt ist 0: [[→PX]] steht normal auf [[→n]], X liegt am Ufer g. Probe mit der Gleichung: '+vkZ(x)+' + 2 · '+vkZ(y)+' = 10.':'Das Skalarprodukt ist nicht 0: X liegt nicht am Ufer. In der Gleichung ergibt sich '+vkZ(x)+' + 2 · '+vkZ(y)+' = '+vkZ(x+2*y)+' statt 10.')}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -16723,6 +16956,10 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Normalvektorform und Geradengleichung (patch129) */
+ ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
+ ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
+ achsen:{h:260,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
  /* M4 Lage zweier Geraden (patch125) */
  zweiboote:{h:300,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Pfeil r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Pfeil v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
  lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
@@ -17460,7 +17697,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18396,6 +18633,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },

@@ -6418,6 +6418,67 @@ ANIM.zweiboote={unter:'Rot das Segelboot X = (2 | 1) + t · [[vek 3; 4]], blau d
       `Abstand der Boote: etwa ${abZ(Math.round(ab*10)/10)} km. Sie kommen zu verschiedenen Zeiten nach S und stoßen darum nicht zusammen.`}
   mal()}};
 
+/* ---------- M4 Normalvektorform und Geradengleichung (patch129): Badesee mit geradem Ufer ----------
+   Ufer g: x + 2y = 10, Kiosk P = (4 | 3), Stege in Richtung n = (1; 2). Wasser auf der Seite x + 2y > 10.
+   Radweg h: 2x + 4y = 12 (also x + 2y = 6, parallel), Steg s: 2x − y = 5 (normal, durch P).
+   ANIM.nvform: X mit zwei Reglern, Pfeil PX, Skalarprodukt n · PX live, rechter Winkel, wenn X am Ufer liegt. */
+function vkUferG(){const G={x0:-1,x1:11,y0:-1,y1:7,u:22,ox:34,oy:252},F=vkGitter({...G,lab:false}),X=F.X,Y=F.Y;let s='';
+  s+=`<path d="M${f1(X(-1))},${f1(Y(5.5))} L${f1(X(11))},${f1(Y(-0.5))} L${f1(X(11))},${f1(Y(7))} L${f1(X(-1))},${f1(Y(7))} Z" fill="#e3f0fb"/>`;
+  s+=`<path d="M${f1(X(-1))},${f1(Y(5.5))} L${f1(X(11))},${f1(Y(-0.5))} L${f1(X(11))},${f1(Y(-1))} L${f1(X(-1))},${f1(Y(-1))} Z" fill="#f6f1e4"/>`;
+  s+=F.s.replace(/#e3e3e3/g,'#d6dde3');
+  for(let x=-1;x<=11;x++)if(x%2===0&&x!==0)s+=svgT(X(x),Y(0)+13,vkZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=-1;y<=7;y++)if(y%2===0&&y!==0)s+=svgT(X(0)-5,Y(y)+4,vkZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+13,'0',{s:10,a:'end',c:'#555'});
+  s+=svgT(X(8.6),Y(5.6),'Wasser',{s:13,a:'middle',c:'#2e86c1',b:1})+svgT(X(1.4),Y(0.9),'Land',{s:13,a:'middle',c:'#8d6e63',b:1});
+  s+=svgL(X(-1),Y(5.5),X(11),Y(-0.5),'#6d4c41',3.5);
+  return{s,X,Y}}
+function vkKiosk(X,Y){const x=X(4),y=Y(3);return`<rect x="${f1(x-17)}" y="${f1(y+4)}" width="12" height="10" fill="#e67e22" stroke="#a04000" stroke-width="1"/><path d="M${f1(x-19)},${f1(y+5)} L${f1(x-11)},${f1(y-1)} L${f1(x-3)},${f1(y+5)} Z" fill="#a04000"/>`}
+function vkSteg(X,Y,p){const n=[1,2],l=Math.hypot(1,2),e=[p[0]+1.3*n[0]/l,p[1]+1.3*n[1]/l];return svgL(X(p[0]),Y(p[1]),X(e[0]),Y(e[1]),'#a1887f',6)}
+function vkUfer(art){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3];let s=F.s;
+  if(art==='ufer'){s+=vkSteg(X,Y,[0,5])+vkSteg(X,Y,[7,1.5]);
+    s+=vkPf(X,Y,P,[5,5],'#c0392b',3.2)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
+    s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ur');
+    s+=abT(X(9.2),Y(1.75),'Ufer g',{s:13,a:'middle',c:'#6d4c41',b:1});
+    s+=svgT(318,52,'Kiosk P = (4 | 3)',{s:13})+svgT(318,88,'Stege in Richtung',{s:13,c:'#c0392b'});
+    const q=vkSpalte(366,126,['1','2'],'#c0392b',15);s+=vkName(318,132,'n',{s:16,c:'#c0392b',b:1,a:'start'})+svgT(336,132,'=',{s:15})+q.s;
+    s+=svgT(318,176,'Jeder Steg steht im',{s:13,c:'#333'})+svgT(318,194,'rechten Winkel zum Ufer.',{s:13,c:'#333'})+svgT(318,250,'1 Kästchen = 10 m',{s:12,c:'#555'});return s}
+  /* ufer2: Radweg h parallel, Steg s normal */
+  s+=svgL(X(-1),Y(3.5),X(8),Y(-1),'#1e8449',3,'9 6');
+  s+=svgL(X(2),Y(-1),X(6),Y(7),'#1f4e9e',3);
+  s+=vkRW(X,Y,P,[2,-1],[1,2],'#1f4e9e');
+  s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ur');
+  s+=abT(X(9.2),Y(1.75),'g',{s:15,a:'middle',c:'#6d4c41',b:1})+abT(X(7.2),Y(0.3),'h',{s:15,a:'middle',c:'#1e8449',b:1})+abT(X(6.35),Y(6.4),'s',{s:15,a:'start',c:'#1f4e9e',b:1});
+  s+=svgT(318,52,'Ufer g: x + 2y = 10',{s:13,c:'#6d4c41',b:1})+svgT(318,82,'Radweg h: 2x + 4y = 12',{s:13,c:'#1e8449',b:1})+svgT(318,112,'Steg s: 2x − y = 5',{s:13,c:'#1f4e9e',b:1});
+  s+=svgT(318,150,'h verläuft parallel zu g,',{s:13,c:'#333'})+svgT(318,168,'s steht normal auf g.',{s:13,c:'#333'})+svgT(318,250,'1 Kästchen = 10 m',{s:12,c:'#555'});return s}
+function vkAchsen(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:6,u:24,ox:30,oy:228,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=1;x<=10;x++)s+=svgT(X(x),Y(0)+15,abZ(x),{s:11,a:'middle',c:'#666'});for(let y=1;y<=6;y++)s+=svgT(X(0)-6,Y(y)+4,abZ(y),{s:11,a:'end',c:'#666'});s+=svgT(X(0)-5,Y(0)+14,'0',{s:11,a:'end',c:'#666'});
+  s+=svgL(X(-1),Y(5.5),X(11),Y(-0.5),'#6d4c41',3);
+  s+=vkPkt(X,Y,[10,0],'(10 | 0)','#c0392b','or')+vkPkt(X,Y,[0,5],'(0 | 5)','#c0392b','or');
+  s+=abT(X(6.4),Y(2.8),'g',{s:15,a:'middle',c:'#6d4c41',b:1});
+  s+=svgT(374,44,'g: x + 2y = 10',{s:14,b:1,c:'#6d4c41'})+svgT(374,78,'y = 0 einsetzen:',{s:13})+svgT(374,98,'x = 10, Punkt (10 | 0)',{s:13,c:'#c0392b'})+svgT(374,132,'x = 0 einsetzen:',{s:13})+svgT(374,152,'2y = 10, y = 5,',{s:13,c:'#c0392b'})+svgT(374,172,'Punkt (0 | 5)',{s:13,c:'#c0392b'});
+  return s}
+ANIM.nvform={unter:'Ufer g mit dem Kiosk P = (4 | 3) und dem Normalvektor [[→n]] = [[vek 1; 2]]. Verschiebe den Punkt X mit den Reglern: Das Skalarprodukt [[→n]] · [[→PX]] ist genau dann 0, wenn X am Ufer liegt.',init(box){
+  box.classList.add('par');let x=6,y=4;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');
+  const Sx=animSlider(d,'x-Koordinate von X',0,10,1,x,v=>'x = '+vkZ(+v),v=>{x=+v;mal()}),Sy=animSlider(d,'y-Koordinate von X',0,7,1,y,v=>'y = '+vkZ(+v),v=>{y=+v;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['(8 | 1)',[8,1]],['(6 | 4)',[6,4]],['(0 | 5)',[0,5]]].forEach(([n,v])=>animBtn(d2,n,()=>{Sx.set(v[0]);Sy.set(v[1])}));
+  function mal(){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3],dx=x-4,dy=y-3,sk=dx+2*dy,auf=sk===0,gl=dx===0&&dy===0;let s=F.s;
+    s+=vkPf(X,Y,P,[5,5],'#c0392b',3)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
+    const c=auf?'#1e8449':'#d35400';
+    if(!gl){s+=vkPf(X,Y,P,[x,y],c,3);if(auf)s+=vkRW(X,Y,P,[1,2],[dx,dy],'#1e8449')}
+    s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,[x,y],'X',c,x>8?'ol':'or');
+    s+=svgT(318,48,'X = ('+vkZ(x)+' | '+vkZ(y)+')',{s:14,b:1,c});
+    const q=vkSpalte(372,94,[vkZ(dx),vkZ(dy)],c,15);s+=vkName(318,100,'PX',{s:15,c,b:1,a:'start'})+svgT(346,100,'=',{s:15})+q.s;
+    s+=svgT(318,146,'n · PX = '+vkZ(dx)+' + 2 · '+(dy<0?'('+vkZ(dy)+')':vkZ(dy))+' = '+vkZ(sk),{s:13});
+    s+=svgT(318,176,auf?'X liegt am Ufer.':'X liegt nicht am Ufer.',{s:14,b:1,c});
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Badesee mit geradem Ufer. Kiosk P gleich 4, 3, Normalvektor n gleich 1, 2. Punkt X gleich ${vkZ(x)}, ${vkZ(y)}. Skalarprodukt ${vkZ(sk)}, X liegt ${auf?'':'nicht '}am Ufer.">${s}</svg>`;
+    pf.innerHTML=richInline(`[[→n]] · [[→PX]] = 1 · ${vkKl(dx)} + 2 · ${vkKl(dy)} = ${vkZ(sk)}`);
+    pd.innerHTML=richInline(gl?'X = P: Der Kiosk liegt selbst am Ufer.':auf?'Das Skalarprodukt ist 0: [[→PX]] steht normal auf [[→n]], X liegt am Ufer g. Probe mit der Gleichung: '+vkZ(x)+' + 2 · '+vkZ(y)+' = 10.':'Das Skalarprodukt ist nicht 0: X liegt nicht am Ufer. In der Gleichung ergibt sich '+vkZ(x)+' + 2 · '+vkZ(y)+' = '+vkZ(x+2*y)+' statt 10.')}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -6508,6 +6569,10 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Normalvektorform und Geradengleichung (patch129) */
+ ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
+ ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
+ achsen:{h:260,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Sie schneidet die x-Achse im Punkt 10, 0 und die y-Achse im Punkt 0, 5. Rechts die Rechnung: y gleich 0 einsetzen ergibt x gleich 10, x gleich 0 einsetzen ergibt y gleich 5.',svg:()=>vkAchsen()},
  /* M4 Lage zweier Geraden (patch125) */
  zweiboote:{h:300,alt:'See mit zwei Kursen. Rot gestrichelt der Kurs des Segelboots von P gleich 2, 1 mit dem Pfeil r gleich 3, 4 pro Stunde. Blau gestrichelt der Kurs des Motorboots von Q gleich 6, 13 mit dem Pfeil v gleich 2, minus 4 pro Stunde. Wo sich die Kurse kreuzen, steht ein Fragezeichen.',svg:()=>vkZwei('bild')},
  lagen:{h:230,alt:'Drei Lagen zweier Geraden in der Ebene: links zwei Geraden, die einander in einem Punkt S schneiden; in der Mitte zwei parallele Geraden ohne gemeinsamen Punkt; rechts zwei Geraden, die genau aufeinander liegen, also ident sind.',
@@ -7245,7 +7310,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -8181,6 +8246,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
+  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   zweiboote: { k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
