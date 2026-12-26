@@ -131,7 +131,7 @@ Sobald sich die grünen Bereiche nicht mehr überschneiden (ab etwa 2 · 10⁻¹
 > | schwache Wechselwirkung | Nukleonen | noch kürzer | wandelt Neutronen in Protonen um (Radioaktivität) |
 > | Gravitation | allen Massen | sehr weit | im Kern viel zu schwach |
 
-Die schwache Wechselwirkung lernst du im Lernpfad [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen.""")
+Die schwache Wechselwirkung lernst du im [[Lernpfad: Radioaktivität und Strahlenschutz]] beim β-Zerfall kennen.""")
 
 T('Welche Kerne sind stabil?', """[[Grafik 1]]
 
@@ -160,7 +160,7 @@ T('Das Wichtigste auf einen Blick', """> | Begriff | Das Wichtigste |
 > | Kernkraft | sehr stark, aber nur bis zum Nachbarn; hält den Kern gegen die Abstoßung der Protonen zusammen |
 > | stabile Kerne | nur rund 250; schwere Kerne brauchen mehr Neutronen; ab 83 Protonen alle radioaktiv |
 
-**Wie geht es weiter?** Ein Atomkern wiegt weniger als seine einzelnen Teile. Wohin die Masse verschwindet und warum man damit Energie gewinnen kann, erfährst du im Lernpfad [[Lernpfad: Bindungsenergie und Massendefekt]].""")
+**Wie geht es weiter?** Ein Atomkern wiegt weniger als seine einzelnen Teile. Wohin die Masse verschwindet und warum man damit Energie gewinnen kann, erfährst du im [[Lernpfad: Bindungsenergie und Massendefekt]].""")
 
 # ---------------------------------------------------------------- 2. Bindungsenergie und Massendefekt
 bindung, T, A = pfad()
@@ -404,7 +404,7 @@ Darüber wird seit Zwentendorf gestritten. Hier die wichtigsten Argumente:
 > | Nachzerfallswärme | auch nach dem Abschalten weiter kühlen |
 > | Österreich | Zwentendorf nie in Betrieb, atomfrei laut Verfassung |
 
-Wie die Sonne Energie aus Atomkernen gewinnt, erfährst du im Lernpfad [[Lernpfad: Kernfusion]].""")
+Wie die Sonne Energie aus Atomkernen gewinnt, erfährst du im [[Lernpfad: Kernfusion]].""")
 
 # ---------------------------------------------------------------- 4. Kernfusion
 fusion, T, A = pfad()

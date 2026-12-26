@@ -1,0 +1,233 @@
+"""Lernpfade für Mathematik M5 (Elementare Wahrscheinlichkeitsrechnung). Wird von tools/mathe_pfade_gen.py importiert.
+
+Auftrag von Johannes (26.12.2026, 07:44): Lernpfad 1 Grundbegriffe, Grundraum, Laplace, Wahrscheinlichkeit und relative
+Häufigkeit (WS 2.1–2.3), Lernpfad 2 mehrstufige Zufallsexperimente (Baumdiagramm, Multiplikationsregel, Additionsregel).
+Quelle für den Aufbau: seine OneNote-Notizen M5 SS26 (Würfel → Urne nach Farben „kein Laplace-Experiment“ → nummerieren →
+Augensumme zweier Würfel mit 36 Paaren). 07:47: überall „Multiplikationsregel“, keine Beispiele aus dem Schulbuch
+(statt Reißnagel ein Klemmbaustein). 07:55: Gesetz der großen Zahlen schon in M5.
+Textformat wie in mathe_pfade_gen.py: **fett**, [[Zähler | Nenner]], Zeilen mit | = Tabelle, > = Merkbox,
+> ~ = zentrierte Formel, ~ = Rechnung, [[Klick]], [[Bild name]], [[Animation name]]. |Ω| und |E| gehen seit patch116 überall.
+"""
+
+PFADE = []
+PAKETE = []
+_s = []
+
+
+def _nb(text):
+    """> ~-Zeilen: geschützte Leerzeichen vor Operatoren und in Klammern (wie patch100)."""
+    out = []
+    for z in text.split('\n'):
+        if not z.startswith('> ~ '):
+            out.append(z)
+            continue
+        f = z[4:]
+        r = ''
+        tiefe = 0
+        for i, c in enumerate(f):
+            if c in '([{':
+                tiefe += 1
+            elif c in ')]}':
+                tiefe -= 1
+            if c != ' ':
+                r += c
+                continue
+            vor = f[i - 1] if i else ''
+            nach = f[i + 1] if i + 1 < len(f) else ''
+            if vor == '|' or nach == '|':
+                r += ' '
+            elif nach in '=·−+±<>≤≥≈' or vor in '·' or tiefe > 0:
+                r += '\u00a0'
+            else:
+                r += ' '
+        out.append('> ~ ' + r)
+    return '\n'.join(out)
+
+
+def T(titel, text):
+    _s.append({'typ': 'text', 'titel': titel, 'text': _nb(text)})
+
+
+def A(titel, ids):
+    _s.append({'typ': 'aufgaben', 'titel': titel, 'aufgaben': ids})
+
+
+# ---------------------------------------------------------------------------
+# 1  Grundbegriffe der Wahrscheinlichkeit (WS 2.1, WS 2.2, WS 2.3 Laplace)
+#    Roter Faden: Spieleabend. Tom glaubt, die Augensumme 7 habe die Wahrscheinlichkeit 1/11.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensumme 7 wirft, bekommt einen Bonus. Tom überlegt: „Die Augensumme kann 2, 3, … oder 12 sein, das sind 11 Möglichkeiten. Also ist die Wahrscheinlichkeit für die 7 genau [[1 | 11]].“
+
+**Hat Tom recht?**
+
+[[Klick]]
+
+Für die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man Wahrscheinlichkeiten richtig begründet, lernst du hier Schritt für Schritt: zuerst die Begriffe an einem Würfel, dann die Laplace-Wahrscheinlichkeit, dann Toms zwei Würfel und zum Schluss, was man tut, wenn man nicht abzählen kann.""")
+
+T('Zufallsexperiment und Grundraum', """Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**
+
+[[Klick]]
+
+Vorhersagen kann man es nicht, aber man weiß, was möglich ist: 1, 2, 3, 4, 5 oder 6. So einen Versuch nennt man **Zufallsexperiment**: Der Ausgang ist nicht vorhersagbar, und man kann den Versuch unter gleichen Bedingungen beliebig oft wiederholen.
+
+Alle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. Man schreibt ihn mit dem griechischen Buchstaben Ω („Omega“). Wie viele Elemente er hat, schreibt man mit zwei senkrechten Strichen: |Ω|, gelesen „Anzahl von Omega“.
+
+> **Grundraum**
+> Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. Beim Würfel ist
+> ~ Ω = {1, 2, 3, 4, 5, 6}
+> ~ |Ω| = 6
+
+Weitere Zufallsexperimente vom Spieleabend:
+
+| Zufallsexperiment | Grundraum Ω | |Ω| |
+| Münze werfen | {Kopf, Zahl} | 2 |
+| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |
+| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |""")
+
+T('Ereignisse', """Bei einem Brettspiel darfst du nur starten, wenn du eine **gerade Zahl** würfelst. **Welche Ausgänge sind dafür günstig?**
+
+[[Klick]]
+
+Günstig sind 2, 4 und 6. Diese Ausgänge bilden das **Ereignis** E = {2, 4, 6}. Ein Ereignis ist also eine Teilmenge des Grundraums. Es **tritt ein**, wenn der Ausgang dazugehört: Bei einer 4 tritt E ein, bei einer 3 nicht. Die Anzahl der günstigen Ausgänge ist |E| = 3.
+
+Ereignisse beschreibt man in Worten oder als Menge:
+
+| Ereignis in Worten | als Menge | |E| |
+| eine Sechs | {6} | 1 |
+| eine gerade Zahl | {2, 4, 6} | 3 |
+| mindestens 5 | {5, 6} | 2 |
+| eine Primzahl | {2, 3, 5} | 3 |
+| höchstens 6 | {1, 2, 3, 4, 5, 6} = Ω | 6 |
+| eine 7 | { } | 0 |
+
+> **Ereignis**
+> Ein Ereignis E ist eine Teilmenge des Grundraums Ω. Es tritt ein, wenn der Ausgang des Zufallsexperiments in E liegt.
+> Ω selbst tritt immer ein: das **sichere Ereignis**. Die leere Menge { } tritt nie ein: das **unmögliche Ereignis**.""")
+
+T('Die Laplace-Wahrscheinlichkeit', """Bei einem fairen Würfel ist keine Augenzahl bevorzugt: Alle sechs Ausgänge sind **gleich wahrscheinlich**. **Wie wahrscheinlich ist dann eine gerade Zahl?**
+
+[[Klick]]
+
+3 der 6 gleich wahrscheinlichen Ausgänge sind günstig:
+
+~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %
+
+P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
+
+> **Laplace-Wahrscheinlichkeit**
+> Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:
+> ~ P(E) = [[|E| | |Ω|]] = [[Anzahl der günstigen Ausgänge | Anzahl der möglichen Ausgänge]]
+> Jede Wahrscheinlichkeit liegt zwischen 0 und 1, also zwischen 0 % und 100 %. Das sichere Ereignis hat die Wahrscheinlichkeit 1, das unmögliche 0.
+
+**Probier es aus:** Wie wahrscheinlich ist eine Primzahl? Und mindestens 5?
+
+[[Klick]]
+
+~ P(Primzahl) = [[3 | 6]] = 0,5
+~ P(mindestens 5) = [[2 | 6]] = [[1 | 3]] ≈ 33,3 %""")
+
+A('Übung 1: Grundraum, Ereignis, Laplace', ['m5-gb-gluecksrad', 'm5-gb-ereignis', 'm5-gb-param'])
+
+T('Vorsicht: Sind alle Ausgänge gleich wahrscheinlich?', """Im Säckchen liegen 2 rote, 3 blaue und 5 gelbe Spielsteine. Du ziehst einen, ohne hinzuschauen. Tom sagt: „Ω = {rot, blau, gelb}, also ist die Wahrscheinlichkeit für Rot [[1 | 3]].“ **Was meinst du?**
+
+[[Klick]]
+
+Das stimmt nicht: Es gibt viel mehr gelbe als rote Steine. Die drei Farben sind **nicht gleich wahrscheinlich**. Das ist kein Laplace-Experiment, „günstige durch mögliche“ ist hier falsch.
+
+**Der Trick:** Denk dir die Steine nummeriert, die roten haben die Nummern 1 und 2. Jeder einzelne Stein wird gleich wahrscheinlich gezogen. Jetzt ist Ω = {1, 2, …, 10} mit |Ω| = 10, und für Rot ist E = {1, 2} mit |E| = 2:
+
+~ P(rot) = [[2 | 10]] = 0,2 = 20 %
+
+> **Achtung**
+> „Günstige durch mögliche“ gilt nur, wenn alle Ausgänge gleich wahrscheinlich sind. Sonst wählt man den Grundraum so, dass seine Ausgänge gleich wahrscheinlich sind, zum Beispiel durch Nummerieren.""")
+
+T('Zurück zu Tom: zwei Würfel', """Jetzt kannst du Tom antworten. Die Augensummen 2 bis 12 sind **nicht** gleich wahrscheinlich. Gleich wahrscheinlich sind aber die **Paare**: Ein roter und ein blauer Würfel zeigen zum Beispiel (3, 4), also rot 3 und blau 4. **Wie viele solche Paare gibt es?**
+
+[[Klick]]
+
+Zu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:
+
+~ Ω = {(1, 1), (1, 2), …, (6, 6)}
+~ |Ω| = 36
+
+[[Bild augenpaare]]
+
+Die Augensumme 7 haben 6 Paare: (1, 6), (2, 5), (3, 4), (4, 3), (5, 2) und (6, 1). Die 12 hat nur das Paar (6, 6):
+
+~ P(Augensumme 7) = [[6 | 36]] = [[1 | 6]] ≈ 16,7 %
+~ P(Augensumme 12) = [[1 | 36]] ≈ 2,8 %
+
+Tom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide.""")
+
+A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch', 'm5-gb-laplace'])
+
+T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er mit den Noppen nach oben?**
+
+[[Bild baustein]]
+
+[[Klick]]
+
+Abzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:
+
+| Lage | Anzahl | relative Häufigkeit |
+| Noppen oben | 19 | 0,38 |
+| Noppen unten | 8 | 0,16 |
+| lange Seite | 21 | 0,42 |
+| kurze Seite | 2 | 0,04 |
+
+Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[19 | 50]] = 0,38. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
+
+> **Relative Häufigkeit**
+> Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit
+> ~ h = [[k | n]]
+
+Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen oben“ bei 0,40 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen oben) ≈ 0,4. Mit einem anderen Baustein oder einer anderen Unterlage kann er etwas anders ausfallen.""")
+
+T('Das Gesetz der großen Zahlen', """Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
+
+[[Animation augensumme]]
+
+[[Klick]]
+
+Nach 10 Würfen springt die relative Häufigkeit noch wild. Nach 1 000 Würfen liegt sie meist nahe bei 0,167, aber fast nie genau darauf.
+
+> **Gesetz der großen Zahlen**
+> Bei sehr vielen Versuchen pendelt sich die relative Häufigkeit h bei der Wahrscheinlichkeit P ein. Genau gleich ist sie fast nie. Darum gilt bei vielen Versuchen
+> ~ P ≈ h
+> und bei n Versuchen erwartet man ungefähr n · P Treffer.
+
+Beim Baustein heißt das: Bei 1 000 Würfen landet er ungefähr 1 000 · 0,4 = 400-mal mit den Noppen nach oben.
+
+**Denkfalle:** Kam lange keine 7, ist sie trotzdem nicht „fällig“. Die Würfel haben kein Gedächtnis.""")
+
+A('Übung 3: Relative Häufigkeit', ['m5-gb-holzwuerfel', 'm5-gb-gesetz', 'm5-gb-erwartet'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| Zufallsexperiment | Ausgang nicht vorhersagbar, beliebig oft wiederholbar, z. B. einmal würfeln |
+| Grundraum Ω | Menge aller möglichen Ausgänge, beim Würfel {1, 2, 3, 4, 5, 6} mit |Ω| = 6 |
+| Ereignis E | Teilmenge von Ω, z. B. gerade Zahl: {2, 4, 6} |
+| Laplace-Wahrscheinlichkeit | P(E) = [[|E| | |Ω|]], nur bei gleich wahrscheinlichen Ausgängen, z. B. P(gerade Zahl) = [[3 | 6]] = 0,5 |
+| relative Häufigkeit | h = [[k | n]], Anteil der Versuche mit diesem Ausgang, z. B. 19 von 50: h = 0,38 |
+| Gesetz der großen Zahlen | bei sehr vielen Versuchen P ≈ h, z. B. P(Noppen oben) ≈ 0,4 |
+
+**Typische Fehler:** „günstige durch mögliche“ rechnen, obwohl die Ausgänge nicht gleich wahrscheinlich sind (Farben, Augensummen); (3, 4) und (4, 3) nur einmal zählen; die relative Häufigkeit aus wenigen Versuchen für die Wahrscheinlichkeit halten; glauben, ein Ergebnis sei „fällig“.""")
+
+A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
+
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 1, 'neu': 'Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+              'titel': 'Grundbegriffe der Wahrscheinlichkeit',
+              'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
+                        'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '
+                        'relative Häufigkeit am Klemmbaustein und Gesetz der großen Zahlen mit Würfel-Simulation. Etwa 45 Minuten.',
+              'schritte': _s})
+
+# Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
+PKV_M5 = 1
+PKNEU_M5 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
+for _kurz, _titel, _zus, _ids in [
+  ('grundbegriffe', 'Grundbegriffe der Wahrscheinlichkeit',
+   'Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 und eine Typ-2-Aufgabe auf Maturaniveau, auch mit Parameter und relativer Häufigkeit.',
+   ['m5-pk-gb-grundraum', 'm5-pk-gb-tombola', 'm5-pk-gb-2aus5', 'm5-pk-gb-zuord', 'm5-pk-gb-luecke', 'm5-pk-gb-becher', 'm5-pk-gb-param', 'm5-pk-gb-t2'])]:
+    PAKETE.append({'id': 'pk-m5-' + _kurz, 'm': 5, 'v': PKV_M5, 'neu': PKNEU_M5, 'titel': 'Übung: ' + _titel,
+                   'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
