@@ -1209,6 +1209,101 @@ const BANK=[
  {typ:'mc',text:'In einem Versuch mit 72 Würfen kam die Augensumme 5 genau 12-mal. Welche Aussage ist richtig?',opts:['Die relative Häufigkeit ist [[12 | 72]] ≈ 0,167. Sie weicht von [[1 | 9]] ≈ 0,111 ab, das ist bei nur 72 Würfen gut möglich.','Die Würfel sind sicher nicht fair, weil 12-mal mehr ist als erwartet.','Die Wahrscheinlichkeit für die Augensumme 5 ist jetzt [[12 | 72]].','In den nächsten 72 Würfen kommt die 5 seltener, damit es sich ausgleicht.'],fb:['','Erwartet sind ungefähr 72 · [[1 | 9]] = 8. 12-mal ist bei so wenigen Würfen keine Seltenheit.','Die Wahrscheinlichkeit ändert sich durch einen Versuch nicht. [[12 | 72]] ist nur die relative Häufigkeit.','Die Würfel haben kein Gedächtnis. Jeder Wurf hat wieder dieselben Wahrscheinlichkeiten.'],pkt:1,lsg:'h = [[12 | 72]] ≈ 0,167, P = [[1 | 9]] ≈ 0,111. Bei wenigen Versuchen schwankt die relative Häufigkeit stark, erst bei sehr vielen pendelt sie sich bei P ein.'},
  {text:'Die beiden Würfel werden 360-mal geworfen. Gib an, wie oft man ungefähr die Augensumme 5 erwarten kann.',f:'40',u:'',tol:0.002,pkt:1,lsg:'360 · [[1 | 9]] = 40',err:[['33','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['32.73','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['10','Das ist 360 · [[1 | 36]]. Die Augensumme 5 haben 4 Paare.']]}],
  hint:'Zähle die günstigen Paare unter den 36. Bei n Versuchen erwartet man ungefähr n · P.'},
+/* --- Mehrstufige Zufallsexperimente (v-m5-mehrstufig), Johannes 26.12.2026, 07:44: Baumdiagramm, Multiplikationsregel, Additionsregel --- */
+{id:'m5-mz-glueck',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zweimal drehen',text:'Ein Glücksrad hat 10 gleich große Felder, 3 davon sind rot. Es wird zweimal gedreht. Ergänze die Tabelle.',
+ tab:[['','Wahrscheinlichkeit'],['Rot bei einer Drehung','?0,3'],['nicht Rot bei einer Drehung','?0,7'],['zweimal Rot','?0,09'],['zuerst Rot, dann nicht Rot','?0,21']],gen:[0.002,0.002,0.002,0.002],
+ fol:{1:'1-c0',2:'c0*c0',3:'c0*c1'},
+ fb:['3 von 10 Feldern','1 − 0,3','Multiplikationsregel: 0,3 · 0,3','Multiplikationsregel: 0,3 · 0,7'],
+ fe:{2:[['0.6','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,3.']],3:[['1','Entlang des Pfades wird multipliziert, nicht addiert: 0,3 · 0,7.'],['0.42','Das wären beide Reihenfolgen. Hier ist die Reihenfolge fest: zuerst Rot, dann nicht Rot.']]},
+ hint:'Zeichne einen Baum mit zwei Stufen. Entlang eines Pfades wird multipliziert.',
+ lsg:'P(rot) = [[3 | 10]] = 0,3, P(nicht rot) = 1 − 0,3 = 0,7\nP(rot, rot) = 0,3 · 0,3 = 0,09\nP(rot, nicht rot) = 0,3 · 0,7 = 0,21'},
+{id:'m5-mz-muenzwuerfel',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Münze und Würfel',text:'Eine faire Münze wird geworfen und danach ein fairer Würfel. Wie groß ist die Wahrscheinlichkeit, zuerst „Kopf“ und dann einen Sechser zu erhalten?',
+ opts:['[[1 | 12]]','[[2 | 3]]','[[1 | 8]]','[[1 | 6]]','[[1 | 36]]'],
+ fb:['','Das ist [[1 | 2]] + [[1 | 6]]. Entlang eines Pfades wird multipliziert, nicht addiert.','Münze und Würfel haben zusammen 2 · 6 = 12 gleich wahrscheinliche Ausgänge, nicht 8.','Das ist nur die Wahrscheinlichkeit für den Sechser. Vorher muss auch noch „Kopf“ kommen.','Das wären zwei Sechser mit zwei Würfeln. Hier ist die erste Stufe eine Münze.'],
+ hint:'Baum mit zwei Stufen: zuerst die Münze, dann der Würfel. Multipliziere entlang des Pfades.',
+ lsg:'P(Kopf, Sechser) = [[1 | 2]] · [[1 | 6]] = [[1 | 12]] ≈ 0,083\nProbe mit Laplace: Es gibt 2 · 6 = 12 gleich wahrscheinliche Ausgänge, einer davon ist (Kopf, 6).'},
+{id:'m5-mz-param',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Ein Pfad mit Parameter',text:'Bei einem Glücksrad erscheint Rot mit der Wahrscheinlichkeit p. Es wird zweimal gedreht. Welcher Ausdruck gibt die Wahrscheinlichkeit an, dass zuerst Rot und dann nicht Rot erscheint?',
+ opts:['p · (1 − p)','p²','2 · p · (1 − p)','p + (1 − p)','1 − p²'],
+ fb:['','Das ist zweimal Rot.','Das sind beide Reihenfolgen, (rot, nicht rot) und (nicht rot, rot). Hier ist die Reihenfolge fest.','Das ergibt immer 1. Entlang eines Pfades wird multipliziert.','1 − p² gehört zu „nicht zweimal Rot“. Gesucht ist ein einziger Pfad.'],
+ hint:'Nicht Rot hat die Wahrscheinlichkeit 1 − p. Multipliziere entlang des Pfades.',
+ lsg:'Pfad (rot, nicht rot): p · (1 − p)\nProbe mit p = 0,3: 0,3 · 0,7 = 0,21'},
+{id:'m5-mz-genau1',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Genau einmal Rot',text:'Ein Glücksrad hat 10 gleich große Felder, {k} davon sind rot. Es wird zweimal gedreht. Berechne die Wahrscheinlichkeit, dass genau einmal Rot erscheint.',vars:{k:{w:[2,3]}},f:'2*(k/10)*(1-k/10)',u:'',
+ hint:'Welche Pfade gehören zu „genau einmal Rot“? Multipliziere entlang jedes Pfades und addiere dann.',
+ lsg:'P(rot) = {=k/10}, P(nicht rot) = {=1-k/10}\nZwei Pfade: (rot, nicht rot) und (nicht rot, rot)\nP = {=k/10} · {=1-k/10} + {=1-k/10} · {=k/10} = {=ERG}',
+ err:[['(k/10)*(1-k/10)','Das ist nur der Pfad (rot, nicht rot). Auch (nicht rot, rot) gehört dazu: Addiere beide Pfade.'],['1-(1-k/10)^2','Das ist „mindestens einmal Rot“. Zweimal Rot gehört nicht dazu.'],['2*k/10','Entlang eines Pfades wird multipliziert. Erst dann addierst du die beiden Pfade.']]},
+{id:'m5-mz-ohne',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Kekse aus der Dose',text:'In einer Dose liegen 10 Kekse: 3 mit Schokolade, 2 mit Marmelade und 5 Vanillekekse. Tom nimmt ohne hinzuschauen zwei Kekse und isst sie. Berechne die Wahrscheinlichkeit, dass beide Vanillekekse sind.',f:'5/10*4/9',u:'',
+ hint:'Fasse Schokolade und Marmelade zu „kein Vanillekeks“ zusammen. Dann hat der Baum nur zwei Äste je Stufe.',
+ lsg:'Zwei Äste je Stufe: V (Vanille) und nicht V\nP(V, V) = [[5 | 10]] · [[4 | 9]] = [[20 | 90]] = [[2 | 9]] ≈ 0,222',
+ err:[['0.25','Das wäre mit Zurücklegen. Tom isst den ersten Keks: Beim zweiten Mal sind nur noch 9 Kekse und 4 Vanillekekse da.'],['5/10*5/9','Nach dem ersten Vanillekeks sind nur noch 4 Vanillekekse in der Dose.'],['5/10*4/10','Nach dem ersten Keks sind nur noch 9 Kekse in der Dose, nicht 10.']]},
+{id:'m5-mz-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Ohne Zurücklegen',text:'In einer Schüssel liegen 3 rote und 2 gelbe Gummibärli. Zwei werden ohne Zurücklegen gezogen. War das erste rot, so ist das zweite mit der Wahrscheinlichkeit {{0,5|0,6|0,75}} ebenfalls rot. Die Wahrscheinlichkeit, dass beide rot sind, beträgt {{0,3|0,36|0,6}}.',
+ fb:['Nach einem roten liegen noch 2 rote und 2 gelbe in der Schüssel: [[2 | 4]] = 0,5.','Multiplikationsregel: [[3 | 5]] · [[2 | 4]] = 0,6 · 0,5 = 0,3.'],
+ lsg:'Nach dem ersten roten: 2 rote von 4, also [[2 | 4]] = 0,5\nP(rot, rot) = [[3 | 5]] · [[2 | 4]] = 0,3\nMit Zurücklegen wäre es 0,6 · 0,6 = 0,36.'},
+{id:'m5-mz-sechser',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Mindestens ein Sechser',text:'Ein fairer Würfel wird dreimal geworfen. Berechne die Wahrscheinlichkeit, mindestens einen Sechser zu werfen.',f:'1-(5/6)^3',u:'',
+ hint:'Das Gegenereignis von „mindestens ein Sechser“ ist „kein Sechser“. Das ist nur ein Pfad.',
+ lsg:'P(kein Sechser) = [[5 | 6]] · [[5 | 6]] · [[5 | 6]] = [[125 | 216]]\nP(mindestens ein Sechser) = 1 − [[125 | 216]] = [[91 | 216]] ≈ 0,421',
+ err:[['3/6','[[1 | 6]] + [[1 | 6]] + [[1 | 6]] zählt Würfe mit zwei oder drei Sechsern mehrfach. Rechne mit dem Gegenereignis „kein Sechser“.'],['(5/6)^3','Das ist die Wahrscheinlichkeit für „kein Sechser“. Gesucht ist das Gegenereignis: 1 − [[125 | 216]].'],['1/216','Das sind drei Sechser. „Mindestens einer“ heißt 1, 2 oder 3 Sechser.'],['3*(1/6)*(5/6)^2','Das ist „genau ein Sechser“. Auch zwei oder drei Sechser zählen.']]},
+{id:'m5-mz-muenze3',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Genau einmal Kopf',text:'Eine faire Münze wird dreimal geworfen. Wie groß ist die Wahrscheinlichkeit, genau einmal „Kopf“ zu erhalten?',
+ opts:['[[3 | 8]]','[[1 | 8]]','[[1 | 4]]','[[1 | 2]]','[[7 | 8]]'],
+ fb:['','Das ist nur ein Pfad, zum Beispiel (K, Z, Z). Kopf kann bei jedem der drei Würfe kommen: drei Pfade.','Die Anzahlen 0, 1, 2 und 3 sind nicht gleich wahrscheinlich: Zu 0-mal Kopf gehört ein Pfad, zu 1-mal Kopf gehören drei.','Das ist die Wahrscheinlichkeit für Kopf bei einem einzelnen Wurf.','Das ist „mindestens einmal Kopf“: 1 − [[1 | 8]].'],
+ hint:'Schreib alle Pfade mit genau einem K auf. Jeder Pfad hat [[1 | 2]] · [[1 | 2]] · [[1 | 2]].',
+ lsg:'Drei Pfade: (K, Z, Z), (Z, K, Z), (Z, Z, K), jeder mit [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]]\nP(genau einmal Kopf) = 3 · [[1 | 8]] = [[3 | 8]] = 0,375'},
+{id:'m5-mz-rueckwaerts',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'training',gk:'WS 2.3',ti:'Rückwärts gerechnet',text:'Beim Schulfest spielt Nora zuerst am Glücksrad und dann beim Nageln. Am Glücksrad gewinnt sie mit der Wahrscheinlichkeit 0,4. Das Nageln hängt nicht vom Glücksrad ab. Die Wahrscheinlichkeit, an beiden Ständen zu gewinnen, beträgt 0,1. Berechne die Gewinnwahrscheinlichkeit beim Nageln.',f:'0.25',u:'',tol:0.002,
+ hint:'Der Pfad (Gewinn, Gewinn) hat die Wahrscheinlichkeit 0,4 · p. Setze das gleich 0,1.',
+ lsg:'Multiplikationsregel: 0,4 · p = 0,1\np = 0,1 : 0,4 = 0,25',
+ err:[['0.04','Das Produkt 0,1 ist schon gegeben. Gesucht ist der zweite Faktor: 0,4 · p = 0,1.'],['0.3','Nicht subtrahieren: Entlang des Pfades wird multipliziert, also 0,4 · p = 0,1.'],['4','Umgekehrt dividiert: p = 0,1 : 0,4.']]},
+/* Selbsttest */
+{id:'m5-mz-st-2aus5',typ:'mc',n:2,m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Zwei Kugeln ohne Zurücklegen',text:'In einer Box liegen 2 rote und 3 blaue Kugeln. Es werden zwei Kugeln ohne Zurücklegen gezogen. Welche zwei Aussagen sind richtig?',
+ opts:['P(beide rot) = 0,1','P(genau eine rote Kugel) = 0,6','P(beide blau) = 0,36','P(mindestens eine rote Kugel) = 0,4','P(die zweite Kugel ist rot) = 0,25'],
+ fb:['','','Das wäre mit Zurücklegen (0,6 · 0,6). Ohne Zurücklegen: [[3 | 5]] · [[2 | 4]] = 0,3.','Das Gegenereignis von „mindestens eine rote“ ist „beide blau“: 1 − 0,3 = 0,7.','Die zweite Kugel ist rot über die Pfade (r, r) und (b, r): 0,1 + [[3 | 5]] · [[2 | 4]] = 0,1 + 0,3 = 0,4.'],
+ hint:'Zeichne den Baum mit den Brüchen. Auf der zweiten Stufe liegen nur noch 4 Kugeln in der Box.',
+ lsg:'P(r, r) = [[2 | 5]] · [[1 | 4]] = [[2 | 20]] = 0,1 ✓\nP(genau eine rote) = [[2 | 5]] · [[3 | 4]] + [[3 | 5]] · [[2 | 4]] = 0,3 + 0,3 = 0,6 ✓'},
+{id:'m5-mz-st-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Angeschlagene Eier',text:'Jedes Ei in einer Packung ist unabhängig von den anderen mit der Wahrscheinlichkeit 0,1 angeschlagen. Lisa nimmt zwei Eier. Beide Eier sind mit der Wahrscheinlichkeit {{0,81|0,9|0,8}} unbeschädigt. Mindestens eines ist mit der Wahrscheinlichkeit {{0,19|0,2|0,01}} angeschlagen.',
+ fb:['Multiplikationsregel: 0,9 · 0,9 = 0,81.','Gegenereignis von „beide unbeschädigt“: 1 − 0,81 = 0,19.'],
+ lsg:'P(beide unbeschädigt) = 0,9 · 0,9 = 0,81\nP(mindestens eines angeschlagen) = 1 − 0,81 = 0,19\n0,1 + 0,1 = 0,2 wäre falsch: Der Pfad mit zwei angeschlagenen Eiern würde doppelt gezählt.'},
+{id:'m5-mz-st-ampel',typ:'teile',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ2',gk:'WS 2.3',ti:'Drei Ampeln (Typ 2)',
+ text:'Lisa fährt mit dem Rad zur Abendschule und kommt an drei Ampeln vorbei, die unabhängig voneinander schalten. Bei ihrer Ankunft zeigt die erste Ampel mit der Wahrscheinlichkeit 0,5 Grün, die zweite mit 0,6 und die dritte mit 0,8.',teile:[
+ {text:'Berechne die Wahrscheinlichkeit, dass alle drei Ampeln Grün zeigen.',f:'0.24',u:'',tol:0.002,pkt:1,lsg:'P(grün, grün, grün) = 0,5 · 0,6 · 0,8 = 0,24',err:[['1.9','Entlang des Pfades wird multipliziert, nicht addiert.'],['0.04','Das ist „alle drei Rot“: 0,5 · 0,4 · 0,2.']]},
+ {text:'Berechne die Wahrscheinlichkeit, dass Lisa mindestens einmal bei Rot warten muss.',f:'0.76',u:'',tol:0.002,pkt:1,lsg:'Gegenereignis: alle drei Grün, P = 0,24\nP(mindestens einmal Rot) = 1 − 0,24 = 0,76',err:[['0.04','Das ist „dreimal Rot“. Mindestens einmal heißt 1-, 2- oder 3-mal. Das Gegenereignis ist „alle drei Grün“.'],['1.1','Die Wahrscheinlichkeiten für Rot (0,5 + 0,4 + 0,2) darf man nicht addieren. Rechne mit dem Gegenereignis „alle drei Grün“.']]},
+ {text:'Berechne die Wahrscheinlichkeit, dass Lisa genau einmal bei Rot warten muss.',f:'0.46',u:'',tol:0.002,pkt:1,lsg:'Drei Pfade (R = Rot, G = Grün):\nR G G: 0,5 · 0,6 · 0,8 = 0,24\nG R G: 0,5 · 0,4 · 0,8 = 0,16\nG G R: 0,5 · 0,6 · 0,2 = 0,06\nP(genau einmal Rot) = 0,24 + 0,16 + 0,06 = 0,46',err:[['0.24','Das ist nur ein Pfad. Rot kann an jeder der drei Ampeln sein: drei Pfade.'],['0.76','Das ist „mindestens einmal Rot“. Gesucht ist genau einmal.']]},
+ {text:'Die dritte Ampel wird umprogrammiert. Danach zeigen alle drei Ampeln nur noch mit der Wahrscheinlichkeit 0,15 Grün. Berechne, mit welcher Wahrscheinlichkeit die dritte Ampel jetzt Grün zeigt.',f:'0.5',u:'',tol:0.002,pkt:1,lsg:'0,5 · 0,6 · p = 0,15\n0,3 · p = 0,15\np = 0,15 : 0,3 = 0,5',err:[['0.045','Das Produkt 0,15 ist schon gegeben. Gesucht ist der fehlende Faktor p: 0,5 · 0,6 · p = 0,15.'],['2','Umgekehrt dividiert: p = 0,15 : 0,3.']]}],
+ hint:'Zeichne nur die Pfade, die du brauchst. Bei „mindestens einmal“ hilft das Gegenereignis.'},
+/* --- Übung: Mehrstufige Zufallsexperimente (Aufgabenpaket) --- */
+{id:'m5-pk-mz-muenze',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Dreimal Zahl',text:'Eine faire Münze wird dreimal geworfen. Berechne die Wahrscheinlichkeit, dreimal „Zahl“ zu erhalten.',f:'1/8',u:'',tol:0.002,
+ hint:'Baum mit drei Stufen. Dreimal Zahl ist ein einziger Pfad.',
+ lsg:'P(Z, Z, Z) = [[1 | 2]] · [[1 | 2]] · [[1 | 2]] = [[1 | 8]] = 0,125',
+ err:[['1.5','Entlang des Pfades wird multipliziert, nicht addiert.'],['1/6','Es gibt 2 · 2 · 2 = 8 gleich wahrscheinliche Pfade, nicht 6.'],['3/8','Das ist „genau einmal Zahl“ oder „genau zweimal Zahl“. Dreimal Zahl ist nur ein Pfad.']]},
+{id:'m5-pk-mz-urne',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zwei schwarze Kugeln',text:'In einer Urne liegen 8 weiße und 2 schwarze Kugeln. Zwei Kugeln werden ohne Zurücklegen gezogen. Berechne die Wahrscheinlichkeit, dass beide schwarz sind.',f:'2/10*1/9',u:'',
+ hint:'Nach der ersten schwarzen Kugel liegen nur noch 9 Kugeln in der Urne. Wie viele davon sind schwarz?',
+ lsg:'P(s, s) = [[2 | 10]] · [[1 | 9]] = [[2 | 90]] = [[1 | 45]] ≈ 0,022',
+ err:[['0.04','Das wäre mit Zurücklegen. Nach der ersten schwarzen Kugel ist nur noch eine schwarze unter 9 Kugeln.'],['2/10*2/9','Nach der ersten schwarzen Kugel ist nur noch eine schwarze in der Urne.']]},
+{id:'m5-pk-mz-zuord',typ:'zuord',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Zweimal spielen',text:'Bei einem Spiel gewinnt man mit der Wahrscheinlichkeit p. Es wird zweimal gespielt, die Spiele sind unabhängig voneinander. Ordne den beiden Ereignissen jeweils den passenden Term aus A bis D zu.',
+ paare:[['Man gewinnt genau einmal.','2 · p · (1 − p)'],['Man gewinnt keinmal.','(1 − p)²']],extra:['p · (1 − p)','1 − p²'],
+ hint:'„Genau einmal“ hat zwei Pfade, „keinmal“ einen.',
+ lsg:'Genau einmal: (G, N) und (N, G), also p · (1 − p) + (1 − p) · p = 2 · p · (1 − p)\nKeinmal: (N, N), also (1 − p) · (1 − p) = (1 − p)²'},
+{id:'m5-pk-mz-2aus5',typ:'mc',n:2,m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Dreimal drehen',text:'Ein Glücksrad zeigt mit der Wahrscheinlichkeit 0,2 „Gewinn“. Es wird dreimal gedreht. Welche zwei Aussagen sind richtig?',
+ opts:['P(dreimal Gewinn) = 0,008','P(kein Gewinn) = 0,512','P(mindestens ein Gewinn) = 0,6','P(genau ein Gewinn) = 0,2 · 0,8 · 0,8','P(höchstens zwei Gewinne) = 0,8'],
+ fb:['','','Das ist 0,2 + 0,2 + 0,2. Richtig: 1 − P(kein Gewinn) = 1 − 0,512 = 0,488.','Das ist nur ein Pfad. Der Gewinn kann bei jeder der drei Drehungen kommen: 3 · 0,2 · 0,8 · 0,8 = 0,384.','Das Gegenereignis von „höchstens zwei Gewinne“ ist „dreimal Gewinn“: 1 − 0,008 = 0,992.'],
+ hint:'Dreimal Gewinn und kein Gewinn sind je ein Pfad. Für „mindestens“ und „höchstens“ hilft das Gegenereignis.',
+ lsg:'P(dreimal Gewinn) = 0,2 · 0,2 · 0,2 = 0,008 ✓\nP(kein Gewinn) = 0,8 · 0,8 · 0,8 = 0,512 ✓'},
+{id:'m5-pk-mz-luecke',typ:'luecke',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'Murmeln in drei Farben',text:'In einem Säckchen sind 1 rote, 3 grüne und 6 blaue Murmeln. Zwei Murmeln werden ohne Zurücklegen gezogen. Für „beide blau“ zeichnet man am einfachsten einen Baum mit den Ästen {{blau und nicht blau|rot, grün und blau|rot und grün}}. Die Wahrscheinlichkeit für „beide blau“ beträgt etwa {{33 %|36 %|60 %}}.',
+ fb:['Rot und Grün fasst man zu „nicht blau“ zusammen. Dann hat jede Stufe nur zwei Äste.','[[6 | 10]] · [[5 | 9]] = [[30 | 90]] = [[1 | 3]] ≈ 33 %. 36 % wäre mit Zurücklegen.'],
+ lsg:'Äste: blau und nicht blau\nP(blau, blau) = [[6 | 10]] · [[5 | 9]] = [[30 | 90]] = [[1 | 3]] ≈ 33 %'},
+{id:'m5-pk-mz-quiz',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',gk:'WS 2.3',ti:'Raten beim Quiz',text:'Bei einem Quiz gibt es 3 Fragen mit je 4 Antworten, von denen jeweils genau eine richtig ist. Max rät bei allen Fragen. Berechne die Wahrscheinlichkeit, dass er mindestens eine Frage richtig beantwortet.',f:'1-(3/4)^3',u:'',
+ hint:'Gegenereignis: Max beantwortet keine Frage richtig.',
+ lsg:'P(keine richtig) = [[3 | 4]] · [[3 | 4]] · [[3 | 4]] = [[27 | 64]]\nP(mindestens eine richtig) = 1 − [[27 | 64]] = [[37 | 64]] ≈ 0,578',
+ err:[['3/4','[[1 | 4]] + [[1 | 4]] + [[1 | 4]] zählt Pfade mit mehreren richtigen Antworten mehrfach. Rechne mit dem Gegenereignis „keine richtig“.'],['27/64','Das ist „keine Frage richtig“. Gesucht ist das Gegenereignis.'],['1/64','Das ist „alle drei richtig“.']]},
+{id:'m5-pk-mz-param',typ:'mc',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ1',gk:'WS 2.3',ti:'n-mal würfeln',text:'Ein fairer Würfel wird n-mal geworfen. Welcher Ausdruck gibt die Wahrscheinlichkeit an, mindestens einen Sechser zu werfen?',
+ opts:['1 − ([[5 | 6]])ⁿ','([[5 | 6]])ⁿ','1 − ([[1 | 6]])ⁿ','n · [[1 | 6]]','([[1 | 6]])ⁿ'],
+ fb:['','Das ist „kein Sechser“, also das Gegenereignis.','([[1 | 6]])ⁿ gehört zu „lauter Sechser“. Das Gegenereignis von „mindestens ein Sechser“ ist „kein Sechser“.','Für n = 7 wäre das mehr als 1. Eine Wahrscheinlichkeit kann nicht größer als 1 sein.','Das ist „n Sechser hintereinander“.'],
+ hint:'Gegenereignis: kein Sechser, also n-mal hintereinander „keine 6“.',
+ lsg:'P(kein Sechser) = [[5 | 6]] · [[5 | 6]] · … · [[5 | 6]] = ([[5 | 6]])ⁿ\nP(mindestens ein Sechser) = 1 − ([[5 | 6]])ⁿ\nProbe mit n = 3: 1 − [[125 | 216]] ≈ 0,421'},
+{id:'m5-pk-mz-t2',typ:'teile',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'matura',format:'typ2',gk:'WS 2.3',ti:'Kaffeemaschinen im Test (Typ 2)',
+ text:'Eine Firma prüft jede Kaffeemaschine mit zwei Tests, die unabhängig voneinander sind. Den Dichtheitstest besteht eine Maschine mit der Wahrscheinlichkeit 0,9, den Elektrotest mit der Wahrscheinlichkeit 0,8.',teile:[
+ {text:'Berechne die Wahrscheinlichkeit, dass eine Maschine beide Tests besteht.',f:'0.72',u:'',tol:0.002,pkt:1,lsg:'0,9 · 0,8 = 0,72',err:[['1.7','Entlang des Pfades wird multipliziert, nicht addiert.'],['0.02','Das ist „keinen Test bestanden“: 0,1 · 0,2.']]},
+ {text:'Berechne die Wahrscheinlichkeit, dass eine Maschine genau einen der beiden Tests besteht.',f:'0.26',u:'',tol:0.002,pkt:1,lsg:'Dichtheit ja, Elektro nein: 0,9 · 0,2 = 0,18\nDichtheit nein, Elektro ja: 0,1 · 0,8 = 0,08\nP(genau einen) = 0,18 + 0,08 = 0,26',err:[['0.18','Das ist nur der Pfad „Dichtheitstest bestanden, Elektrotest nicht“. Auch der umgekehrte Pfad gehört dazu.'],['0.28','Das ist 1 − 0,72, also „nicht beide bestanden“. Dazu gehört auch „keinen bestanden“.']]},
+ {typ:'mc',text:'Aus einer Kiste mit 10 Maschinen, von denen 2 defekt sind, werden 2 Maschinen ohne Zurücklegen entnommen. Welcher Ausdruck gibt die Wahrscheinlichkeit an, dass keine der beiden defekt ist?',opts:['[[8 | 10]] · [[7 | 9]]','[[8 | 10]] · [[8 | 10]]','[[8 | 10]] · [[8 | 9]]','1 − [[2 | 10]] · [[1 | 9]]'],fb:['','Das wäre mit Zurücklegen.','Nach der ersten guten Maschine sind nur noch 7 gute unter 9.','Das ist „nicht beide defekt“. Dazu gehört auch „genau eine defekt“.'],pkt:1,lsg:'P(gut, gut) = [[8 | 10]] · [[7 | 9]] = [[56 | 90]] ≈ 0,622'},
+ {text:'Der Elektrotest wird verbessert. Danach sollen 81 % der Maschinen beide Tests bestehen. Berechne, mit welcher Wahrscheinlichkeit eine Maschine den verbesserten Elektrotest bestehen muss.',f:'0.9',u:'',tol:0.002,pkt:1,lsg:'0,9 · p = 0,81\np = 0,81 : 0,9 = 0,9 = 90 %',err:[['0.729','Das Produkt 0,81 ist schon gegeben. Gesucht ist der fehlende Faktor: 0,9 · p = 0,81.'],['0.09','Nicht subtrahieren, sondern dividieren: p = 0,81 : 0,9.']]}],
+ hint:'Multiplikationsregel entlang eines Pfades, Additionsregel für mehrere Pfade.'},
 /* ===== M6 ===== */
 {id:'m-d-ableitung',stufe:'basis',gk:'AN 2.1',typ:'mc',m:6,th:'Differentialrechnung',ti:'Ableitung bilden',text:'f(x) = x³ − 4x. Wie lautet f′(x)?',opts:['3x² − 4','3x² − 4x','x² − 4','3x³ − 4'],fb:['','Die Ableitung von 4x ist 4, das x fällt weg.','Die Hochzahl kommt als Faktor nach vorne: (x³)′ = 3x².','Die Hochzahl wird um 1 kleiner: aus x³ wird x².'],hint:'Potenzregel: (xⁿ)′ = n · xⁿ⁻¹',lsg:'(x³)′ = 3x², (4x)′ = 4. Also f′(x) = 3x² − 4.'},
 {id:'m-d-steigung',stufe:'basis',gk:'AN 3.1',m:6,th:'Differentialrechnung',ti:'Steigung der Tangente',text:'Gegeben ist f(x) = x². Wie groß ist die Steigung der Tangente an der Stelle x = {a}?',vars:{a:{w:[1,2,3,4,5]}},f:'2*a',u:'',hint:'Die Steigung der Tangente ist f′(a).',lsg:'f′(x) = 2x, also f′({a}) = 2 · {a} = {=ERG}',err:[['a^2','Das ist der Funktionswert f({a}), nicht die Steigung.']]},
@@ -4692,6 +4787,87 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m5-gb-st-2aus5",
      "m5-gb-st-luecke",
      "m5-gb-st-wuerfelspiel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m5-mehrstufig",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "titel": "Mehrstufige Zufallsexperimente",
+  "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Baumdiagramm und die Multiplikationsregel",
+    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von links nach rechts heißt **Pfad**. Er steht für einen Ausgang, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n> ~ P(r, r) = 0,4 · 0,4 = 0,16\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Multiplikationsregel",
+    "aufgaben": [
+     "m5-mz-glueck",
+     "m5-mz-muenzwuerfel",
+     "m5-mz-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Pfade: die Additionsregel",
+    "text": "Nora fragt sich: **Wie wahrscheinlich ist genau ein rotes Gummibärli?**\n\n[[Klick]]\n\n[[Bild baum-genau1]]\n\nZu „genau ein rotes“ gehören zwei Pfade: (r, g) und (g, r). Sie können nicht beide gleichzeitig eintreten. Darum addiert man:\n\n> **Additionsregel**\n> Gehören zu einem Ereignis mehrere Pfade, addiert man ihre Wahrscheinlichkeiten.\n> ~ P(genau ein rotes) = 0,24 + 0,24 = 0,48\n\n| Ereignis | Pfade | P |\n| beide rot | (r, r) | 0,16 |\n| genau ein rotes | (r, g), (g, r) | 0,24 + 0,24 = 0,48 |\n| mindestens ein rotes | (r, r), (r, g), (g, r) | 0,16 + 0,48 = 0,64 |\n| kein rotes | (g, g) | 0,36 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Zurücklegen",
+    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n[[Bild baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16.\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Additionsregel und ohne Zurücklegen",
+    "aufgaben": [
+     "m5-mz-genau1",
+     "m5-mz-ohne",
+     "m5-mz-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Stufen: der unvollständige Baum",
+    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n[[Bild baum-fest]]\n\n~ P(genau zwei Gewinne) = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Gegenereignis",
+    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle Pfade zusammen ergeben 1. Also gilt P(mindestens ein Gewinn) = 1 − 0,24 = 0,76.\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Drei Stufen und Gegenereignis",
+    "aufgaben": [
+     "m5-mz-sechser",
+     "m5-mz-muenze3",
+     "m5-mz-rueckwaerts"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |\n| Multiplikations­regel | Wahrscheinlichkeit eines Pfades = Produkt entlang des Pfades, z. B. P(r, r) = 0,4 · 0,4 = 0,16 |\n| Additionsregel | mehrere Pfade: Wahrscheinlichkeiten addieren, z. B. P(genau ein rotes) = 0,24 + 0,24 = 0,48 |\n| ohne Zurücklegen | Wahrscheinlichkeiten auf der zweiten Stufe ändern sich, z. B. [[4 | 10]] · [[3 | 9]] |\n| unvollständiger Baum | nur die Pfade zeichnen, die zum Ereignis gehören |\n| Gegenereignis | P(Gegenereignis von E) = 1 − P(E), z. B. P(mindestens einmal) = 1 − P(keinmal) |\n\n**Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-mz-st-2aus5",
+     "m5-mz-st-luecke",
+     "m5-mz-st-ampel"
     ]
    }
   ]
@@ -12473,6 +12649,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m5-mehrstufig",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Mehrstufige Zufallsexperimente",
+  "beschr": "Passt zum Lernpfad „Mehrstufige Zufallsexperimente“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-mz-muenze",
+   "m5-pk-mz-urne",
+   "m5-pk-mz-zuord",
+   "m5-pk-mz-2aus5",
+   "m5-pk-mz-luecke",
+   "m5-pk-mz-quiz",
+   "m5-pk-mz-param",
+   "m5-pk-mz-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,
@@ -15189,7 +15383,7 @@ function bmSim(box,ohne){
     s+=svgT(20,22,'n = '+abZ(n,0)+(n===1?' Spiel':' Spiele'),{s:17,b:1});
     if(dot)s+=`<circle cx="${dot[0].toFixed(1)}" cy="${dot[1].toFixed(1)}" r="8" fill="${dot[2]}" stroke="#222" stroke-width="1.5"/>`;
     gd.innerHTML=`<svg viewBox="0 0 560 318" width="560" height="318" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Baumdiagramm mit vier Pfaden (r, r), (r, g), (g, r), (g, g). Neben jedem Pfad stehen seine Wahrscheinlichkeit P, die Anzahl in der Simulation und die relative Häufigkeit h.">${s}</svg>`;
-    pf.textContent=!n?'Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?':busy&&q?'Nora zieht …':last>=0&&n<=10?`Zuletzt ${W[last]}: Pfad ${N[last]}. Beide rot: ${cnt[0]} von ${n}.`:`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}. Die Multiplikationsregel sagt ${ohne?'12/90 ≈ 0,133':'0,16'}.`}
+    pf.textContent=!n?'Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?':busy&&q?(ohne?'Tom':'Nora')+' zieht …':last>=0&&n<=10?`Zuletzt ${W[last]}: Pfad ${N[last]}. Beide rot: ${cnt[0]} von ${n}.`:`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}. Die Multiplikationsregel sagt ${ohne?'12/90 ≈ 0,133':'0,16'}.`}
   function los(k){if(busy)return;sperre(true);
     if(k===1&&!ruhig()){const i=eins();const t=baum();const L=t.wurzel.c.flatMap(q=>q.c);bmBaum(Object.assign({T:76,B:300,x0:26,dx:118},t));
       const a=t.wurzel,b=a.c[i<2?0:1],c=L[i],pts=[[a.x,a.y],[b.x,b.y],[c.x,c.y]],cols=[i<2?BM_R:BM_G,i%2===0?BM_R:BM_G];const t0=performance.now();
@@ -15199,7 +15393,7 @@ function bmSim(box,ohne){
     let rest=k;const pro=Math.max(1,Math.ceil(k/30));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
   mal()}
 ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
-ANIM['baum-ohne']={unter:'Wie oben, aber ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.',init(box){bmSim(box,true)}};
+ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Rechts: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSim(box,true)}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -16677,6 +16871,9 @@ const SK_KURZ = {
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
+  'v-m5-mehrstufig': [
+    '¶Spiel 100-mal und dann 1 000-mal'
+  ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
@@ -16788,6 +16985,8 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M5 */
+  'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   steigungsuche: { sl: [24] },

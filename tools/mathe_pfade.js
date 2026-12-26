@@ -92,6 +92,87 @@
   ]
  },
  {
+  "id": "v-m5-mehrstufig",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "titel": "Mehrstufige Zufallsexperimente",
+  "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**\n\n[[Bild schuessel]]\n\n[[Klick]]\n\n**Mit Hausverstand:** Stell dir 100 Spiele vor. Bei etwa 40 davon ist das erste Gummibärli rot. Von diesen 40 Spielen ist wieder bei etwa 40 % auch das zweite rot, das sind 16 Spiele. Also gewinnt Nora mit 40 % von 40 %, das ist 0,4 · 0,4 = 0,16 oder 16 %.\n\nSolche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Baumdiagramm und die Multiplikationsregel",
+    "text": "Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**\n\n[[Klick]]\n\n[[Animation baum-mit]]\n\nJede Stufe ist eine **Verzweigung**. An jeden Ast schreibt man seine Wahrscheinlichkeit. Weil Nora zurücklegt, steht auch auf der zweiten Stufe wieder 0,4 und 0,6. Ein Weg von links nach rechts heißt **Pfad**. Er steht für einen Ausgang, zum Beispiel (r, g): zuerst rot, dann gelb.\n\n> **Multiplikationsregel**\n> Die Wahrscheinlichkeit eines Pfades ist das Produkt der Wahrscheinlichkeiten entlang des Pfades.\n> ~ P(r, r) = 0,4 · 0,4 = 0,16\n\n**Probe:** An jeder Verzweigung ergeben die Äste zusammen 1. Auch alle Pfade zusammen ergeben 1: 0,16 + 0,24 + 0,24 + 0,36 = 1.\n\nSpiel 100-mal und dann 1 000-mal: Die relative Häufigkeit h jedes Pfades kommt seiner Wahrscheinlichkeit P immer näher."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Multiplikationsregel",
+    "aufgaben": [
+     "m5-mz-glueck",
+     "m5-mz-muenzwuerfel",
+     "m5-mz-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Pfade: die Additionsregel",
+    "text": "Nora fragt sich: **Wie wahrscheinlich ist genau ein rotes Gummibärli?**\n\n[[Klick]]\n\n[[Bild baum-genau1]]\n\nZu „genau ein rotes“ gehören zwei Pfade: (r, g) und (g, r). Sie können nicht beide gleichzeitig eintreten. Darum addiert man:\n\n> **Additionsregel**\n> Gehören zu einem Ereignis mehrere Pfade, addiert man ihre Wahrscheinlichkeiten.\n> ~ P(genau ein rotes) = 0,24 + 0,24 = 0,48\n\n| Ereignis | Pfade | P |\n| beide rot | (r, r) | 0,16 |\n| genau ein rotes | (r, g), (g, r) | 0,24 + 0,24 = 0,48 |\n| mindestens ein rotes | (r, r), (r, g), (g, r) | 0,16 + 0,48 = 0,64 |\n| kein rotes | (g, g) | 0,36 |"
+   },
+   {
+    "typ": "text",
+    "titel": "Ohne Zurücklegen",
+    "text": "Tom spielt auch. Er isst das erste Gummibärli aber gleich auf, bevor er das zweite zieht. **Ändert das etwas an seiner Chance auf zwei rote?**\n\n[[Klick]]\n\n[[Bild baum-ohne]]\n\nNach dem ersten Zug liegen nur noch 9 Gummibärli in der Schüssel. War das erste rot, sind noch 3 rote da: [[3 | 9]]. War es gelb, sind noch 4 rote da: [[4 | 9]]. Die Regeln bleiben gleich:\n\n~ P(r, r) = [[4 | 10]] · [[3 | 9]] = [[12 | 90]] ≈ 0,133\n\nTom gewinnt also seltener als Nora mit ihren 0,16.\n\n> **Ziehen ohne Zurücklegen**\n> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.\n\n**Tipp bei mehr als zwei Farben:** Interessiert nur eine Farbe, fasst man die anderen zusammen, zum Beispiel zu „blau“ und „nicht blau“. Dann hat jede Stufe nur zwei Äste."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Additionsregel und ohne Zurücklegen",
+    "aufgaben": [
+     "m5-mz-genau1",
+     "m5-mz-ohne",
+     "m5-mz-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Stufen: der unvollständige Baum",
+    "text": "Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**\n\n[[Klick]]\n\n**Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.\n\nEin vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:\n\n[[Bild baum-fest]]\n\n~ P(genau zwei Gewinne) = 0,16 + 0,06 + 0,04 = 0,26\n\n> **Unvollständiger Baum**\n> Zeichne nur die Pfade, die zum Ereignis gehören. Jeden Pfad rechnest du mit der Multiplikationsregel, die Pfade addierst du mit der Additionsregel."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Gegenereignis",
+    "text": "**Wie wahrscheinlich gewinnt Nora an den drei Ständen mindestens einen Preis?**\n\n[[Klick]]\n\n„Mindestens einen“ heißt 1, 2 oder 3 Gewinne, das sind 7 der 8 Pfade. Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einziger Pfad:\n\n~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24\n\nAlle Pfade zusammen ergeben 1. Also gilt P(mindestens ein Gewinn) = 1 − 0,24 = 0,76.\n\n> **Gegenereignis**\n> Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt\n> ~ P(Gegenereignis von E) = 1 − P(E)\n\n| Ereignis | Gegenereignis |\n| mindestens einmal | keinmal |\n| höchstens zweimal (bei drei Stufen) | dreimal |\n| mindestens zweimal | höchstens einmal |\n\n**Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Drei Stufen und Gegenereignis",
+    "aufgaben": [
+     "m5-mz-sechser",
+     "m5-mz-muenze3",
+     "m5-mz-rueckwaerts"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |\n| Multiplikations­regel | Wahrscheinlichkeit eines Pfades = Produkt entlang des Pfades, z. B. P(r, r) = 0,4 · 0,4 = 0,16 |\n| Additionsregel | mehrere Pfade: Wahrscheinlichkeiten addieren, z. B. P(genau ein rotes) = 0,24 + 0,24 = 0,48 |\n| ohne Zurücklegen | Wahrscheinlichkeiten auf der zweiten Stufe ändern sich, z. B. [[4 | 10]] · [[3 | 9]] |\n| unvollständiger Baum | nur die Pfade zeichnen, die zum Ereignis gehören |\n| Gegenereignis | P(Gegenereignis von E) = 1 − P(E), z. B. P(mindestens einmal) = 1 − P(keinmal) |\n\n**Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m5-mz-st-2aus5",
+     "m5-mz-st-luecke",
+     "m5-mz-st-ampel"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m6-aenderungsraten",
   "m": 6,
   "v": 10,

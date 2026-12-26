@@ -8,6 +8,9 @@ const SK_KURZ = {
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
+  'v-m5-mehrstufig': [
+    '¶Spiel 100-mal und dann 1 000-mal'
+  ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
@@ -119,6 +122,8 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M5 */
+  'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   steigungsuche: { sl: [24] },

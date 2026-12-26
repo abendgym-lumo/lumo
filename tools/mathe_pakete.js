@@ -246,6 +246,24 @@
   ]
  },
  {
+  "id": "pk-m5-mehrstufig",
+  "m": 5,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Mehrstufige Zufallsexperimente",
+  "beschr": "Passt zum Lernpfad „Mehrstufige Zufallsexperimente“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zum Einstieg, dann Typ 1 mit Parametern, Gegenereignis und ohne Zurücklegen und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m5-pk-mz-muenze",
+   "m5-pk-mz-urne",
+   "m5-pk-mz-zuord",
+   "m5-pk-mz-2aus5",
+   "m5-pk-mz-luecke",
+   "m5-pk-mz-quiz",
+   "m5-pk-mz-param",
+   "m5-pk-mz-t2"
+  ]
+ },
+ {
   "id": "pk-m6-aenderungsraten",
   "m": 6,
   "v": 1,

@@ -6050,7 +6050,7 @@ function bmSim(box,ohne){
     s+=svgT(20,22,'n = '+abZ(n,0)+(n===1?' Spiel':' Spiele'),{s:17,b:1});
     if(dot)s+=`<circle cx="${dot[0].toFixed(1)}" cy="${dot[1].toFixed(1)}" r="8" fill="${dot[2]}" stroke="#222" stroke-width="1.5"/>`;
     gd.innerHTML=`<svg viewBox="0 0 560 318" width="560" height="318" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Baumdiagramm mit vier Pfaden (r, r), (r, g), (g, r), (g, g). Neben jedem Pfad stehen seine Wahrscheinlichkeit P, die Anzahl in der Simulation und die relative Häufigkeit h.">${s}</svg>`;
-    pf.textContent=!n?'Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?':busy&&q?'Nora zieht …':last>=0&&n<=10?`Zuletzt ${W[last]}: Pfad ${N[last]}. Beide rot: ${cnt[0]} von ${n}.`:`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}. Die Multiplikationsregel sagt ${ohne?'12/90 ≈ 0,133':'0,16'}.`}
+    pf.textContent=!n?'Noch kein Spiel. Was erwartest du: Welcher Pfad kommt am häufigsten?':busy&&q?(ohne?'Tom':'Nora')+' zieht …':last>=0&&n<=10?`Zuletzt ${W[last]}: Pfad ${N[last]}. Beide rot: ${cnt[0]} von ${n}.`:`Nach ${abZ(n,0)} Spielen: beide rot ${abZ(cnt[0],0)}-mal, h = ${abZ(cnt[0]/n,3)}. Die Multiplikationsregel sagt ${ohne?'12/90 ≈ 0,133':'0,16'}.`}
   function los(k){if(busy)return;sperre(true);
     if(k===1&&!ruhig()){const i=eins();const t=baum();const L=t.wurzel.c.flatMap(q=>q.c);bmBaum(Object.assign({T:76,B:300,x0:26,dx:118},t));
       const a=t.wurzel,b=a.c[i<2?0:1],c=L[i],pts=[[a.x,a.y],[b.x,b.y],[c.x,c.y]],cols=[i<2?BM_R:BM_G,i%2===0?BM_R:BM_G];const t0=performance.now();
@@ -6060,7 +6060,7 @@ function bmSim(box,ohne){
     let rest=k;const pro=Math.max(1,Math.ceil(k/30));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
   mal()}
 ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Rechts: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad in der Simulation vorkam und seine relative Häufigkeit h.',init(box){bmSim(box,false)}};
-ANIM['baum-ohne']={unter:'Wie oben, aber ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.',init(box){bmSim(box,true)}};
+ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Rechts: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSim(box,true)}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -7538,6 +7538,9 @@ const SK_KURZ = {
   'v-m5-grundbegriffe': [
     ' Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.'
   ],
+  'v-m5-mehrstufig': [
+    '¶Spiel 100-mal und dann 1 000-mal'
+  ],
   'v-m8-trigonometrie': [
     '**Schieb an α.** ',
     ['**Schieb an a und an b.** Was ändert sich am Graphen, was', '**Was bewirken a und b?** Was ändert sich am Graphen, was']
@@ -7649,6 +7652,8 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M5 */
+  'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
   steigungsuche: { sl: [24] },
