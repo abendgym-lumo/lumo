@@ -551,7 +551,7 @@
  {typ:'mc',text:'Wann sind die Flugzeuge im Schnittpunkt S?',opts:['A um 14:02 Uhr, B um 14:03 Uhr','beide um 14:02 Uhr','beide um 14:03 Uhr','A um 14:03 Uhr, B um 14:02 Uhr'],fb:['','B braucht bis S drei Minuten (s = 3).','A ist schon nach zwei Minuten in S (t = 2).','t = 2 gehört zu A, s = 3 zu B.'],pkt:1,lsg:'A: t = 2, also um 14:02 Uhr in S\nB: s = 3, also um 14:03 Uhr in S'},
  {text:'Berechne den Abstand der beiden Flugzeuge um 14:02 Uhr in km.',f:'10',u:'',tol:0.002,pkt:1,lsg:'A um 14:02 Uhr: S = (16 | 12)\nB um 14:02 Uhr (s = 2): [[vek 34 − 12; −12 + 16]] = [[vek 22; 4]]\nAbstand: √((22 − 16)² + (4 − 12)²) = √(36 + 64) = {=ERG} km',err:[['100','Noch die Wurzel ziehen: √100 = 10.'],['14','Nicht die Koordinatendifferenzen addieren: √(6² + 8²) = 10.']]}],
  hint:'Geschwindigkeit: Länge des Richtungsvektors pro Minute, mal 60. Schnittpunkt: gleichsetzen. Abstand: Orte zur selben Zeit berechnen, dann die Länge des Verbindungsvektors.'},
-/* --- Lernpfad „Normalvektorform und Geradengleichung“ (v-m4-nvform): Badesee mit geradem Ufer, Übungen mit eigenen Kontexten --- */
+/* --- Lernpfad „Normalvektorform und Geradengleichung“ (v-m4-nvform): ohne Kontext, Übungen mit eigenen Kontexten --- */
 {id:'m4-nv-aufstellen',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4, AG 3.5',ti:'Gleichung aufstellen',text:'Stelle eine Gleichung der Geraden g durch P = (2 | 5) mit dem Normalvektor [[→n]] = [[vek 3; −1]] auf. Die Gleichung hat die Form a · x + b · y = c.',
  tab:[['','Zahl'],['a (vor x)','?3'],['b (vor y)','?−1'],['c = [[→n]] · P','?1']],gen:0,
  fb:['Die Zahlen vor x und y sind die Koordinaten von [[→n]].','Die Zahlen vor x und y sind die Koordinaten von [[→n]].','3 · 2 + (−1) · 5'],

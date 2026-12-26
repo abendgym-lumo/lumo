@@ -6582,7 +6582,29 @@ function vkAchsen(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:6,u:24,ox:30,oy:228,l
   s+=abT(X(6.4),Y(2.8),'g',{s:15,a:'middle',c:'#6d4c41',b:1});
   s+=svgT(374,44,'g: x + 2y = 10',{s:14,b:1,c:'#6d4c41'})+svgT(374,78,'y = 0 einsetzen:',{s:13})+svgT(374,98,'x = 10, Punkt (10 | 0)',{s:13,c:'#c0392b'})+svgT(374,132,'x = 0 einsetzen:',{s:13})+svgT(374,152,'2y = 10, y = 5,',{s:13,c:'#c0392b'})+svgT(374,172,'Punkt (0 | 5)',{s:13,c:'#c0392b'});
   return s}
-ANIM.nvform={unter:'Ufer g mit dem Kiosk P = (4 | 3) und dem Normalvektor [[→n]] = [[vek 1; 2]]. Verschiebe den Punkt X mit den Reglern: Das Skalarprodukt [[→n]] · [[→PX]] ist genau dann 0, wenn X am Ufer liegt.',init(box){
+/* patch142 Teil 11: Normalvektorform ohne Badesee (Johannes 26.12., 23:40: „ganz trocken mathematisch herleiten … ohne Häuschen und Ufer“).
+   vkNvG: Gitter mit g: x + 2y = 10; vkNvHer: Skizze zur Herleitung (P, n, X, PX); vkNvLage: g, h: 2x + 4y = 12, s: 2x − y = 5. */
+function vkNvG(){const F=vkGitter({x0:-1,x1:11,y0:-1,y1:7,u:22,ox:34,oy:252,lab:false}),X=F.X,Y=F.Y;let s=F.s;
+  for(let x=-1;x<=11;x++)if(x%2===0&&x!==0)s+=svgT(X(x),Y(0)+13,vkZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=-1;y<=7;y++)if(y%2===0&&y!==0)s+=svgT(X(0)-5,Y(y)+4,vkZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+13,'0',{s:10,a:'end',c:'#555'});
+  s+=svgL(X(-1),Y(5.5),X(11),Y(-0.5),'#333',3)+abT(X(10.2),Y(0.9),'g',{s:15,a:'middle',c:'#333',b:1});
+  return{s,X,Y}}
+function vkNvHer(){const F=vkGitter({x0:0,x1:10,y0:0,y1:6.4,u:34,ox:14,oy:232,lab:false}),X=F.X,Y=F.Y,P=[6,3.5],Xp=[2,1.5];let s='';
+  s+=svgL(X(0.4),Y(0.7),X(9.8),Y(5.4),'#333',3)+svgT(X(9.6),Y(5.4)+24,'g',{s:17,b:1,c:'#333'});
+  s+=vkPf(X,Y,P,[5,5.5],'#1e8449',3.2)+vkName(X(5)-10,Y(5.5)+6,'n',{s:17,c:'#1e8449',b:1,a:'end'});
+  s+=vkRW(X,Y,P,[-1,2],[-2,-1],'#1e8449');
+  s+=vkPf(X,Y,P,Xp,'#c0392b',3.2)+vkName(X(4)+4,Y(2.5)+30,'PX',{s:17,c:'#c0392b',b:1,a:'start'});
+  s+=vkPkt(X,Y,P,'P','#222','ur')+vkPkt(X,Y,Xp,'X','#c0392b','ul');
+  return s}
+function vkNvLage(){const F=vkNvG(),X=F.X,Y=F.Y,P=[4,3];let s=F.s;
+  s+=svgL(X(-1),Y(3.5),X(8),Y(-1),'#1e8449',3,'9 6');
+  s+=svgL(X(2),Y(-1),X(6),Y(7),'#1f4e9e',3);
+  s+=vkRW(X,Y,P,[2,-1],[1,2],'#1f4e9e');
+  s+=abT(X(7.2),Y(0.3),'h',{s:15,a:'middle',c:'#1e8449',b:1})+abT(X(6.35),Y(6.4),'s',{s:15,a:'start',c:'#1f4e9e',b:1});
+  s+=svgT(318,52,'g: x + 2y = 10',{s:13,c:'#333',b:1})+svgT(318,82,'h: 2x + 4y = 12',{s:13,c:'#1e8449',b:1})+svgT(318,112,'s: 2x − y = 5',{s:13,c:'#1f4e9e',b:1});
+  s+=svgT(318,150,'h ist parallel zu g,',{s:13,c:'#333'})+svgT(318,168,'s steht normal auf g.',{s:13,c:'#333'});return s}
+ANIM.nvform={unter:'Die Gerade g geht durch P = (4 | 3), der Vektor [[→n]] = [[vek 1; 2]] steht normal auf g. Verschiebe den Punkt X mit den Reglern: Das Skalarprodukt [[→n]] · [[→PX]] ist genau dann 0, wenn X auf g liegt.',init(box){
   box.classList.add('par');let x=6,y=4;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -6590,18 +6612,18 @@ ANIM.nvform={unter:'Ufer g mit dem Kiosk P = (4 | 3) und dem Normalvektor [[→n
   const Sx=animSlider(d,'x-Koordinate von X',0,10,1,x,v=>'x = '+vkZ(+v),v=>{x=+v;mal()}),Sy=animSlider(d,'y-Koordinate von X',0,7,1,y,v=>'y = '+vkZ(+v),v=>{y=+v;mal()});
   const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
   [['(8 | 1)',[8,1]],['(6 | 4)',[6,4]],['(0 | 5)',[0,5]]].forEach(([n,v])=>animBtn(d2,n,()=>{Sx.set(v[0]);Sy.set(v[1])}));
-  function mal(){const F=vkUferG(),X=F.X,Y=F.Y,P=[4,3],dx=x-4,dy=y-3,sk=dx+2*dy,auf=sk===0,gl=dx===0&&dy===0;let s=F.s;
+  function mal(){const F=vkNvG(),X=F.X,Y=F.Y,P=[4,3],dx=x-4,dy=y-3,sk=dx+2*dy,auf=sk===0,gl=dx===0&&dy===0;let s=F.s;
     s+=vkPf(X,Y,P,[5,5],'#c0392b',3)+vkName(X(5)+8,Y(5)+2,'n',{s:16,c:'#c0392b',b:1,a:'start'});
     const c=auf?'#1e8449':'#d35400';
     if(!gl){s+=vkPf(X,Y,P,[x,y],c,3);if(auf)s+=vkRW(X,Y,P,[1,2],[dx,dy],'#1e8449')}
-    s+=vkKiosk(X,Y)+vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,[x,y],'X',c,x>8?'ol':'or');
+    s+=vkPkt(X,Y,P,'P','#222','ul')+vkPkt(X,Y,[x,y],'X',c,x>8?'ol':'or');
     s+=svgT(318,48,'X = ('+vkZ(x)+' | '+vkZ(y)+')',{s:14,b:1,c});
     const q=vkSpalte(372,94,[vkZ(dx),vkZ(dy)],c,15);s+=vkName(318,100,'PX',{s:15,c,b:1,a:'start'})+svgT(346,100,'=',{s:15})+q.s;
     s+=svgT(318,146,'n · PX = '+vkZ(dx)+' + 2 · '+(dy<0?'('+vkZ(dy)+')':vkZ(dy))+' = '+vkZ(sk),{s:13});
-    s+=svgT(318,176,auf?'X liegt am Ufer.':'X liegt nicht am Ufer.',{s:14,b:1,c});
-    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Badesee mit geradem Ufer. Kiosk P gleich 4, 3, Normalvektor n gleich 1, 2. Punkt X gleich ${vkZ(x)}, ${vkZ(y)}. Skalarprodukt ${vkZ(sk)}, X liegt ${auf?'':'nicht '}am Ufer.">${s}</svg>`;
+    s+=svgT(318,176,auf?'X liegt auf g.':'X liegt nicht auf g.',{s:14,b:1,c});
+    gd.innerHTML=`<svg viewBox="0 0 560 280" width="560" height="280" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="Gerade g durch P gleich 4, 3 mit dem Normalvektor n gleich 1, 2. Punkt X gleich ${vkZ(x)}, ${vkZ(y)}. Skalarprodukt ${vkZ(sk)}, X liegt ${auf?'':'nicht '}auf g.">${s}</svg>`;
     pf.innerHTML=richInline(`[[→n]] · [[→PX]] = 1 · ${vkKl(dx)} + 2 · ${vkKl(dy)} = ${vkZ(sk)}`);
-    pd.innerHTML=richInline(gl?'X = P: Der Kiosk liegt selbst am Ufer.':auf?'Das Skalarprodukt ist 0: [[→PX]] steht normal auf [[→n]], X liegt am Ufer g. Probe mit der Gleichung: '+vkZ(x)+' + 2 · '+vkZ(y)+' = 10.':'Das Skalarprodukt ist nicht 0: X liegt nicht am Ufer. In der Gleichung ergibt sich '+vkZ(x)+' + 2 · '+vkZ(y)+' = '+vkZ(x+2*y)+' statt 10.')}
+    pd.innerHTML=richInline(gl?'X = P: Der Punkt P liegt selbst auf g.':auf?'Das Skalarprodukt ist 0: [[→PX]] steht normal auf [[→n]], X liegt auf g. Probe mit der Gleichung x + 2y = 10: '+vkZ(x)+' + 2 · '+vkZ(y)+' = 10.':'Das Skalarprodukt ist nicht 0: X liegt nicht auf g. In der Gleichung x + 2y = 10 ergibt sich '+vkZ(x)+' + 2 · '+vkZ(y)+' = '+vkZ(x+2*y)+' statt 10.')}
   mal()}};
 
 /* ---------- M4 Darstellungsformen von Geraden (patch130): Seilbahn in der Seitenansicht ----------
@@ -7978,6 +8000,8 @@ const BILDER={
    s+=pan(14,'parallel, nicht ident',['K liegt nicht auf g,','verschiedene t:','kein Schnittpunkt'],(X,Y)=>svgL(X(0),Y(2.333),X(4.25),Y(8),'#d35400',3)+svgT(X(4.25)+6,Y(8)+14,'k',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[2,5],'K','#d35400','ol'));
    s+=pan(256,'ident',['R liegt auf g,','gleiches t:','alle Punkte gemeinsam'],(X,Y)=>svgL(X(1.25),Y(0),X(7),Y(7.667),'#d35400',2.4,'8 6')+svgT(X(5.6)+10,Y(5.8)+4,'m',{s:15,b:1,c:'#d35400',a:'start'})+vkPkt(X,Y,[5,5],'R','#d35400','ul'));
    return s}},
+ 'nv-herleitung':{w:360,h:240,mw:360,alt:'Skizze ohne Koordinaten: eine Gerade g mit dem bekannten Punkt P. Von P zeigt ein grüner Pfeil n im rechten Winkel zur Geraden weg, der Normalvektor. Ein roter Pfeil führt von P entlang der Geraden zu einem beliebigen Punkt X auf g, der Vektor PX.',svg:()=>vkNvHer()},
+ 'nv-lage':{h:280,alt:'Koordinatensystem mit der Geraden g: x plus 2 y gleich 10. Grün gestrichelt die Gerade h: 2 x plus 4 y gleich 12, parallel zu g. Blau die Gerade s: 2 x minus y gleich 5, sie schneidet g im Punkt 4, 3 im rechten Winkel.',svg:()=>vkNvLage()},
  'olauf-kette':{h:320,alt:'Gitter mit den Posten A (1 | 2), B (5 | 4) und C (4 | 7). Blauer Pfeil von A nach B, gelber Pfeil von B nach C, roter Pfeil direkt von A nach C. Daneben die Rechnung 4, 2 plus minus 1, 3 gleich 3, 5.',
   svg:()=>{const F=vkGitter({x0:0,x1:6,y0:0,y1:8,u:33,ox:40,oy:296}),X=F.X,Y=F.Y;let s=F.s;const A=[1,2],B=[5,4],C=[4,7];
    s+=vkPf(X,Y,A,C,'#c0392b',3.4)+vkPf(X,Y,A,B,'#1f4e9e',3.4)+vkPf(X,Y,B,C,'#b7950b',3.4);
@@ -9599,7 +9623,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
-  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt am Ufer: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
+  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },

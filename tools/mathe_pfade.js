@@ -749,25 +749,35 @@
  {
   "id": "v-m4-nvform",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "v": 4,
+  "neu": "Fassung 4: Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
   "titel": "Normalvektorform und Geradengleichung",
-  "beschr": "Badesee mit geradem Ufer: Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
+  "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht direkt am Ufer im Punkt P = (4 | 3). Alle Badestege werden im rechten Winkel zum Ufer gebaut, in Richtung [[→n]] = [[vek 1; 2]] (1 Kästchen = 10 m). **Wie kann man mit P und [[→n]] alle Punkte des Ufers beschreiben?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nEin Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden. [[→n]] ist ein Normalvektor des Ufers g.\n\nIm [[Lernpfad: Geraden in Parameterform]] hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, prüfst Punkte, zeichnest Geraden und vergleichst zwei Geraden."
+    "text": "Am Badesee verläuft das Ufer schnurgerade. Der Kiosk steht am Ufer im Punkt P = (4 | 3). Alle Badestege stehen im rechten Winkel zum Ufer, in Richtung [[→n]] = [[vek 1; 2]]. **Legen der Kiosk und die Richtung der Stege das Ufer schon fest?**\n\n[[Klick]]\n\n[[Bild ufer]]\n\nJa. Durch P gibt es nur eine Gerade, die normal auf [[→n]] steht. Ein Vektor, der normal auf eine Gerade steht, heißt **Normalvektor** der Geraden.\n\nBisher hast du Geraden mit einem Punkt und einem Richtungsvektor beschrieben. In diesem Lernpfad beschreibst du sie mit einem Punkt und einem Normalvektor, zuerst ganz allgemein und ohne Badesee."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Punkt und ein Normalvektor",
+    "text": "Die Gerade g geht durch P = (4 | 3), der Vektor [[→n]] = [[vek 1; 2]] steht normal auf g. **Probier es aus: Für welche Punkte X ist das Skalarprodukt [[→n]] · [[→PX]] gleich 0?**\n\n[[Animation nvform]]\n\n[[Klick]]\n\nGenau für die Punkte X auf g. Dann verläuft [[→PX]] entlang der Geraden und steht normal auf [[→n]]. Liegt X neben g, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | auf g? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |"
    },
    {
     "typ": "text",
     "titel": "Die Normalvektorform",
-    "text": "Das Ufer g geht durch den Kiosk P = (4 | 3), die Badestege zeigen in Richtung [[→n]] = [[vek 1; 2]], normal zum Ufer. X ist ein beliebiger Punkt am Ufer g. **Was gilt für den Vektor [[→PX]] vom Kiosk zu X?**\n\n[[Klick]]\n\n[[→PX]] verläuft entlang des Ufers, steht also normal auf [[→n]]. Wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist dann das Skalarprodukt 0:\n\n~ [[→n]] · [[→PX]] = 0\n\nLiegt X nicht am Ufer, ist das Skalarprodukt nicht 0:\n\n| Punkt X | [[→PX]] = X − P | [[→n]] · [[→PX]] | am Ufer? |\n| (8 | 1) | [[vek 4; −2]] | 4 − 4 = 0 | ja |\n| (6 | 4) | [[vek 2; 1]] | 2 + 2 = 4 | nein |\n\nWegen [[→PX]] = X − P kann man [[→n]] · (X − P) = 0 ausmultiplizieren und [[→n]] · P auf die andere Seite bringen:\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n\n[[Animation nvform]]"
+    "text": "Von einer Geraden g kennt man einen Punkt P und einen Normalvektor [[→n]]. X ist ein beliebiger Punkt auf g. **Welche Gleichung erfüllt X?**\n\n[[Klick]]\n\n[[Bild nv-herleitung]]\n\n[[→PX]] steht normal auf [[→n]]. Nach dem Orthogonalitätskriterium aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]] ist das Skalarprodukt 0:\n\n~ [[→PX]] · [[→n]] = 0\n~ (X − P) · [[→n]] = 0\n~ X · [[→n]] − P · [[→n]] = 0 | + P · [[→n]]\n~ X · [[→n]] = P · [[→n]]\n\n> **Normalvektorform** der Geraden g durch den Punkt P mit dem Normalvektor [[→n]]\n> ~ [[→n]] · X = [[→n]] · P\n> In Worten: Normalvektor mal beliebiger Punkt ist gleich Normalvektor mal bekannter Punkt."
    },
    {
     "typ": "text",
     "titel": "Die Geradengleichung",
-    "text": "Das Ufer hat die Normalvektorform [[→n]] · X = [[→n]] · P mit [[→n]] = [[vek 1; 2]] und P = (4 | 3). **Was erhält man, wenn man sie mit X = (x | y) ausrechnet?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 4 + 6\n~ x + 2y = 10\n\nDas ist eine **Geradengleichung** des Ufers. Ein Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+    "text": "Die Normalvektorform [[→n]] · X = [[→n]] · P lautet mit [[→n]] = [[vek a; b]], P = (p₁ | p₂) und X = (x | y) ausgeschrieben [[vek a; b]] · [[vek x; y]] = [[vek a; b]] · [[vek p₁; p₂]]. **Was ergibt sich, wenn man die Skalarprodukte ausrechnet?**\n\n[[Klick]]\n\n~ a · x + b · y = a · p₁ + b · p₂\n\nRechts steht eine Zahl. Man nennt sie c:\n\n> **Geradengleichung** einer Geraden in der Ebene\n> ~ a · x + b · y = c\n> Die Zahlen vor x und y bilden einen Normalvektor [[→n]] = [[vek a; b]].\n\nUmgekehrt verrät jede Geradengleichung einen Normalvektor: 3x − 4y = 7 hat den Normalvektor [[vek 3; −4]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Beispiel",
+    "text": "**Wie lautet eine Gleichung der Geraden g durch P = (4 | 3) mit dem Normalvektor [[→n]] = [[vek 1; 2]]?**\n\n[[Klick]]\n\n~ [[vek 1; 2]] · [[vek x; y]] = [[vek 1; 2]] · [[vek 4; 3]]\n~ 1 · x + 2 · y = 1 · 4 + 2 · 3\n~ x + 2y = 10\n\nEin Punkt liegt genau dann auf g, wenn seine Koordinaten die Gleichung erfüllen:\n\n| Punkt | einsetzen | auf g? |\n| (8 | 1) | 8 + 2 · 1 = 10 | ja |\n| (6 | 4) | 6 + 2 · 4 = 14 | nein |\n\nLöst man die Gleichung nach y auf, erhält man die Form y = k · x + d, die du von den linearen Funktionen kennst:\n\n~ x + 2y = 10 | − x\n~ 2y = 10 − x | : 2\n~ y = 5 − 0,5 · x\n~ y = −0,5 · x + 5\n\nAlso ist k = −0,5 und d = 5: Die Gerade fällt um 0,5, wenn x um 1 zunimmt, und schneidet die y-Achse bei 5. Als Funktion geschrieben: g(x) = −0,5 · x + 5.\n\nZurück zum Badesee: Kiosk und Stegrichtung waren genau P = (4 | 3) und [[→n]] = [[vek 1; 2]]. Das Ufer hat also die Gleichung x + 2y = 10."
    },
    {
     "typ": "aufgaben",
@@ -781,12 +791,12 @@
    {
     "typ": "text",
     "titel": "Eine Gerade zeichnen",
-    "text": "Das Ufer g: x + 2y = 10 soll in einen Plan eingezeichnet werden. **Welche zwei Punkte findet man am schnellsten?**\n\n[[Klick]]\n\nDie Schnittpunkte mit den Achsen. Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0:\n\n| Achse | einsetzen | Punkt |\n| x-Achse | y = 0: x = 10 | (10 | 0) |\n| y-Achse | x = 0: 2y = 10, also y = 5 | (0 | 5) |\n\n[[Bild achsen]]\n\nFehlt x oder y in der Gleichung, ist die Gerade parallel zu einer Achse: y = 3 ist parallel zur x-Achse, x = 4 ist parallel zur y-Achse. Ist c = 0, geht die Gerade durch den Ursprung. Dann berechnet man einen zweiten Punkt, zum Beispiel mit x = 2.\n\n> **Gerade zeichnen:** zwei Punkte berechnen und verbinden. Am einfachsten sind die Schnittpunkte mit den Achsen: y = 0 bzw. x = 0 einsetzen."
+    "text": "Die Gerade g: x + 2y = 10 soll gezeichnet werden. **Welche zwei Punkte findet man am schnellsten?**\n\n[[Klick]]\n\nDie Schnittpunkte mit den Achsen. Auf der x-Achse ist y = 0, auf der y-Achse ist x = 0:\n\n| Achse | einsetzen | Punkt |\n| x-Achse | y = 0: x = 10 | (10 | 0) |\n| y-Achse | x = 0: 2y = 10, also y = 5 | (0 | 5) |\n\n[[Bild achsen]]\n\nFehlt x oder y in der Gleichung, ist die Gerade parallel zu einer Achse: y = 3 ist parallel zur x-Achse, x = 4 ist parallel zur y-Achse. Ist c = 0, geht die Gerade durch den Ursprung. Dann berechnet man einen zweiten Punkt, zum Beispiel mit x = 2.\n\n> **Gerade zeichnen:** zwei Punkte berechnen und verbinden. Am einfachsten sind die Schnittpunkte mit den Achsen: y = 0 bzw. x = 0 einsetzen."
    },
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Neben dem Ufer g: x + 2y = 10 verläuft der Radweg h: 2x + 4y = 12. Vom Kiosk führt der Steg s: 2x − y = 5 ins Wasser. **Wie liegen h und s zum Ufer?**\n\n[[Klick]]\n\n[[Bild ufer2]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Normal­vektor | Vergleich | Lage zu g |\n| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Normal­vektor | Vergleich | Lage zu g |\n| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
    },
    {
     "typ": "aufgaben",
@@ -800,7 +810,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
+    "text": "| Frage | Vorgehen |\n| Normal­vektorform | [[→n]] · X = [[→n]] · P |\n| Geraden­gleichung | a · x + b · y = c mit [[→n]] = [[vek a; b]] |\n| y = k · x + d | Geradengleichung nach y auflösen |\n| Punkt auf g? | einsetzen, die Gleichung muss stimmen |\n| Gerade zeichnen | Achsen­schnittpunkte: y = 0 bzw. x = 0 |\n| parallel | Normalvektoren parallel |\n| ident | Gleichungen sind Vielfache |\n| normal | Skalarprodukt der Normalvektoren 0 |\n\n**Typische Fehler:** die Koordinaten des Punktes statt des Normalvektors vor x und y schreiben; einen Richtungsvektor mit einem Normalvektor verwechseln; aus parallelen Normalvektoren sofort auf ident schließen."
    },
    {
     "typ": "aufgaben",
