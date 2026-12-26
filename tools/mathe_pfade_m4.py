@@ -568,6 +568,121 @@ PFADE.append({'id': 'v-m4-normal', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Spielfeld 
                         'mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 5  Geraden in Parameterform (AG 3.4): Parameterdarstellung, nicht eindeutig, Punkt auf der Geraden, Bewegungsaufgaben
+#    Roter Faden: Segelboot auf dem See, um 10 Uhr in P = (2 | 1), r = (3; 4) km pro Stunde (5 km/h), Boje B = (11 | 13) um 13 Uhr,
+#    Insel I = (5 | 7) nicht auf dem Kurs. Lage zweier Geraden kommt in einen eigenen Lernpfad (kompakt halten).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Segelboot fährt mit festem Kurs über einen See. Um 10 Uhr ist es im Punkt P = (2 | 1), in jeder Stunde kommt es um [[→r]] = [[vek 3; 4]] weiter (Angaben in km). **Wo ist das Boot um 12 Uhr? Und wo war es um 9 Uhr?**
+
+[[Klick]]
+
+[[Bild see]]
+
+Um 12 Uhr, also 2 Stunden nach 10 Uhr, ist es um 2 · [[→r]] weitergekommen. Um 9 Uhr war es eine Stunde zurück, also um (−1) · [[→r]]:
+
+~ (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)
+~ (2 | 1) + (−1) · [[vek 3; 4]] = (−1 | −3)
+
+Alle diese Orte liegen auf einer Geraden, dem Kurs des Bootes. In diesem Lernpfad beschreibst du Geraden mit Vektoren, prüfst, ob ein Punkt auf einer Geraden liegt, und löst Bewegungsaufgaben.""")
+
+T('Die Parameterdarstellung', """Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt
+
+~ X = P + t · [[→r]]
+
+**Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**
+
+[[Klick]]
+
+| t | Uhrzeit | Punkt X |
+| −1 | 9 Uhr | (−1 | −3) |
+| 0 | 10 Uhr | (2 | 1) = P |
+| 1,5 | 11:30 Uhr | (6,5 | 7) |
+| 2 | 12 Uhr | (8 | 9) |
+
+Zu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch negative Zahlen und Kommazahlen, so erhält man alle Punkte der Geraden g durch P in Richtung [[→r]].
+
+> **Parameterdarstellung einer Geraden**
+> ~ g: X = P + t · [[→r]] mit t ∈ ℝ
+> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen.
+
+[[Animation gerade]]""")
+
+T('Viele Darstellungen derselben Geraden', """**Kann man den Kurs des Bootes auch anders beschreiben?**
+
+[[Klick]]
+
+Ja. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].
+
+| Parameterdarstellung | verwendet |
+| X = (2 | 1) + t · [[vek 3; 4]] | P und [[→r]] |
+| X = (8 | 9) + t · [[vek 3; 4]] | Q und [[→r]] |
+| X = (2 | 1) + t · [[vek −3; −4]] | P und −[[→r]] |
+
+Alle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.
+
+> **Gerade durch zwei Punkte A und B**
+> ~ g: X = A + t · [[→AB]]
+> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Pfeilen]].""")
+
+A('Übung 1: Parameterdarstellung', ['m4-gp-punkte', 'm4-gp-zwei', 'm4-gp-gleich'])
+
+T('Liegt ein Punkt auf der Geraden?', """**Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**
+
+[[Klick]]
+
+[[Bild boje]]
+
+Man setzt den Punkt für X ein und berechnet t aus jeder Koordinate:
+
+| | Boje B = (11 | 13) | Insel I = (5 | 7) |
+| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |
+| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |
+| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |
+
+> **Punkt auf der Geraden**
+> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.
+
+Mit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5.""")
+
+T('Bewegungsaufgaben', """**Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**
+
+[[Klick]]
+
+In jeder Stunde legt das Boot den Pfeil von [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Pfeils:
+
+~ |[[→r]]| = √(3² + 4²) = √25 = 5
+
+Das Boot fährt 5 km/h. Ist t die Zeit, so ist der Richtungsvektor der Geschwindigkeitsvektor.
+
+| Frage | Rechnung |
+| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |
+| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |
+| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |
+| Wie schnell ist es? | Länge des Richtungsvektors |
+
+**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen.""")
+
+A('Übung 2: Punkte und Bewegungen', ['m4-gp-liegt', 'm4-gp-fehlt', 'm4-gp-tempo'])
+
+T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
+| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor |
+| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB |
+| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen |
+| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t |
+| Bewegung | t ist die Zeit, [[→r]] der Geschwindigkeits­vektor, |[[→r]]| die Geschwindigkeit |
+
+**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten.""")
+
+A('Selbsttest', ['m4-gp-st-2aus5', 'm4-gp-st-luecke', 'm4-gp-st-drohne'])
+
+PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
+              'titel': 'Geraden in Parameterform',
+              'beschr': 'Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, '
+                        'liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 1
 PKNEU_M4 = 'Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -583,6 +698,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m4-pk-rp-linear', 'm4-pk-rp-mitte', 'm4-pk-rp-gitter', 'm4-pk-rp-2aus5', 'm4-pk-rp-luecke', 'm4-pk-rp-teilung', 'm4-pk-rp-param', 'm4-pk-rp-t2']),
   ('normal', 'Länge, Parallelität und Orthogonalität',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2'])]:
+   ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2']),
+  ('param', 'Geraden in Parameterform',
+   'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.',
+   ['m4-pk-gp-punkte', 'm4-pk-gp-zwei', 'm4-pk-gp-2aus5', 'm4-pk-gp-luecke', 'm4-pk-gp-fehlt', 'm4-pk-gp-zuord', 'm4-pk-gp-strecke', 'm4-pk-gp-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

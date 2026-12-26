@@ -300,6 +300,24 @@
   ]
  },
  {
+  "id": "pk-m4-param",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Geraden in Parameterform",
+  "beschr": "Passt zum Lernpfad „Geraden in Parameterform“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-gp-punkte",
+   "m4-pk-gp-zwei",
+   "m4-pk-gp-2aus5",
+   "m4-pk-gp-luecke",
+   "m4-pk-gp-fehlt",
+   "m4-pk-gp-zuord",
+   "m4-pk-gp-strecke",
+   "m4-pk-gp-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,

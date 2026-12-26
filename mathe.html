@@ -1463,6 +1463,95 @@ const BANK=[
  {text:'Der Schutzweg führt von Z aus 10 m weit nach links über die Straße bis zum Punkt E. Berechne die y-Koordinate von E.',f:'38',u:'',tol:0.002,pkt:1,lsg:'[[vek −3; 4]] ist √(9 + 16) = 5 m lang, für 10 m verdoppeln: [[vek −6; 8]]\nE = Z + [[vek −6; 8]] = (34 | 38)',err:[['34','Der Vektor [[vek −3; 4]] ist nur 5 m lang. Für 10 m verdoppeln: E = Z + [[vek −6; 8]] = (34 | 38).'],['22','Nach links heißt mit [[vek −3; 4]], nicht mit [[vek 3; −4]].'],['40','Der Schutzweg verläuft schräg: E = Z + [[vek −6; 8]], die y-Koordinate wächst um 8.']]},
  {typ:'mc',text:'Welche Rechnung zeigt, dass der Schutzweg von Z nach E normal zur Straße verläuft?',opts:['[[vek 4; 3]] · [[vek −6; 8]] = 0','[[vek −6; 8]] = 2 · [[vek −3; 4]]','√((−6)² + 8²) = 10','[[vek 4; 3]] + [[vek −6; 8]] = [[vek −2; 11]]'],fb:['','Das stimmt, zeigt aber nur, dass [[vek −6; 8]] parallel zu [[vek −3; 4]] ist.','Das ist die Länge des Schutzwegs, nicht der Winkel.','Die Summe sagt nichts über den Winkel aus.'],pkt:1,lsg:'Normal heißt Skalarprodukt 0: [[vek 4; 3]] · [[vek −6; 8]] = −24 + 24 = 0 ✓'}],
  hint:'Entfernung: Länge des Vektors. Normalvektor mit der Kippregel. Auf eine bestimmte Länge bringen: zuerst die Länge berechnen, dann vervielfachen.'},
+/* --- Geraden Lernpfad 1 „Geraden in Parameterform“ (v-m4-param): Segelboot auf dem See --- */
+{id:'m4-gp-punkte',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Punkte einer Geraden',text:'Gegeben ist die Gerade g: X = (−1 | 3) + t · [[vek 2; −1]]. Berechne die Punkte für t = 2 und t = −1.',
+ tab:[['','x','y'],['t = 2','?3','?1'],['t = −1','?−3','?4']],gen:0,
+ fb:['−1 + 2 · 2','3 + 2 · (−1)','−1 + (−1) · 2','3 + (−1) · (−1)'],
+ fe:{0:[['4','Das ist nur 2 · 2. Dazu kommt die x-Koordinate von P: −1 + 4 = 3.']],1:[['-2','Das ist nur 2 · (−1). Dazu kommt die y-Koordinate von P: 3 − 2 = 1.']],3:[['2','(−1) · (−1) = +1, also 3 + 1 = 4.']]},
+ hint:'X = P + t · [[→r]]: t einsetzen, dann koordinatenweise rechnen.',
+ lsg:'t = 2: (−1 | 3) + 2 · [[vek 2; −1]] = (−1 + 4 | 3 − 2) = (3 | 1)\nt = −1: (−1 | 3) + (−1) · [[vek 2; −1]] = (−1 − 2 | 3 + 1) = (−3 | 4)'},
+{id:'m4-gp-zwei',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Gerade durch zwei Punkte',text:'Welche Gleichung ist eine Parameterdarstellung der Geraden durch A = (1 | 4) und B = (5 | 2)?',
+ opts:['X = (1 | 4) + t · [[vek 4; −2]]','X = (1 | 4) + t · [[vek 5; 2]]','X = (1 | 4) + [[vek 4; −2]]','X = (4 | −2) + t · [[vek 1; 4]]','X = (5 | 2) + t · [[vek 6; 6]]'],
+ fb:['','[[vek 5; 2]] ist der Ortsvektor von B, nicht der Vektor von A nach B.','Ohne den Parameter t erhält man nur einen einzigen Punkt, nämlich B.','Punkt und Richtungsvektor sind vertauscht.','[[vek 6; 6]] ist A + B und kein Richtungsvektor der Geraden.'],
+ hint:'Richtungsvektor: Spitze minus Schaft, [[→AB]] = B − A.',
+ lsg:'[[→AB]] = B − A = [[vek 4; −2]]\ng: X = A + t · [[→AB]] = (1 | 4) + t · [[vek 4; −2]]'},
+{id:'m4-gp-gleich',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Dieselbe Gerade',text:'Welche zwei Gleichungen beschreiben dieselbe Gerade wie g: X = (2 | 1) + t · [[vek 3; 4]]?',
+ opts:['X = (5 | 5) + t · [[vek 3; 4]]','X = (2 | 1) + t · [[vek −6; −8]]','X = (3 | 4) + t · [[vek 2; 1]]','X = (2 | 1) + t · [[vek 4; 3]]','X = (8 | 9) + t · [[vek 4; −3]]'],
+ fb:['','','Punkt und Richtungsvektor sind vertauscht.','[[vek 4; 3]] ist kein Vielfaches von [[vek 3; 4]].','(8 | 9) liegt zwar auf g, aber [[vek 4; −3]] ist kein Vielfaches von [[vek 3; 4]].'],
+ hint:'Der Punkt muss auf g liegen, und der Richtungsvektor muss ein Vielfaches von [[vek 3; 4]] sein.',
+ lsg:'(5 | 5) liegt auf g (t = 1), gleicher Richtungsvektor ✓\n[[vek −6; −8]] = −2 · [[vek 3; 4]], gleicher Punkt ✓'},
+{id:'m4-gp-liegt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = (1 | 3) + t · [[vek 3; −2]]. Prüfe, ob die Punkte R = (7 | −1) und S = (4 | 2) auf g liegen. Berechne dafür t aus beiden Koordinaten.',
+ tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['R = (7 | −1)','?2','?2'],['S = (4 | 2)','?1','?0,5']],gen:0,
+ fb:['7 = 1 + 3t','−1 = 3 − 2t','4 = 1 + 3t','2 = 3 − 2t'],
+ fe:{1:[['-2','Aus −1 = 3 − 2t folgt −4 = −2t, also t = 2.']],3:[['-0.5','Aus 2 = 3 − 2t folgt −1 = −2t, also t = 0,5.']]},
+ hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t. Gleiches t heißt: Der Punkt liegt auf g.',
+ lsg:'R: 7 = 1 + 3t ergibt t = 2, −1 = 3 − 2t ergibt t = 2. Gleiches t: R liegt auf g.\nS: 4 = 1 + 3t ergibt t = 1, 2 = 3 − 2t ergibt t = 0,5. Verschiedene t: S liegt nicht auf g.'},
+{id:'m4-gp-fehlt',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Fehlende Koordinate',text:'Der Punkt Q = (x | 9) liegt auf der Geraden g: X = (1 | 3) + t · [[vek 3; −2]]. Berechne x.',
+ f:'-8',u:'',tol:0.002,
+ hint:'Berechne t aus der 2. Koordinate und setze es in die 1. Koordinate ein.',
+ lsg:'9 = 3 − 2t ergibt t = −3\nx = 1 + 3 · (−3) = −8',
+ err:[['10','Aus 9 = 3 − 2t folgt t = −3, nicht 3. Dann ist x = 1 + 3 · (−3) = −8.'],['-3','Das ist der Parameter t. Setze ihn noch in die 1. Koordinate ein: x = 1 + 3 · (−3) = −8.']]},
+{id:'m4-gp-tempo',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'training',gk:'AG 3.2, AG 3.4',ti:'Radfahrer',text:'Ein Radfahrer fährt geradlinig. Sein Ort nach t Sekunden ist X = (0 | 0) + t · [[vek 4; 3]] (Angaben in m). Berechne seine Geschwindigkeit und den Weg, den er in einer Minute zurücklegt.',
+ tab:[['','Wert'],['Geschwindigkeit in m/s','?5'],['Weg in einer Minute in m','?300']],gen:0,fol:{1:'60*c0'},
+ fe:{0:[['7','Nicht die Koordinaten addieren: √(16 + 9) = 5.'],['25','Noch die Wurzel ziehen: √25 = 5.']]},
+ hint:'Geschwindigkeit = Länge des Richtungsvektors. Eine Minute hat 60 Sekunden.',
+ lsg:'Geschwindigkeit: √(4² + 3²) = √25 = 5 m/s\nIn 60 s: 60 · 5 = 300 m'},
+/* Selbsttest */
+{id:'m4-gp-st-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Aussagen über eine Parameterdarstellung',text:'Gegeben ist eine Gerade g: X = P + t · [[→r]] mit t ∈ ℝ. Welche zwei Aussagen sind richtig?',
+ opts:['Für t = 0 erhält man den Punkt P.','Ersetzt man [[→r]] durch 2 · [[→r]], so beschreibt die Gleichung dieselbe Gerade.','Für t = 1 erhält man den Vektor [[→r]].','Jede Gerade hat genau eine Parameterdarstellung.','Für 0 ≤ t ≤ 1 erhält man alle Punkte der Geraden.'],
+ fb:['','','Für t = 1 erhält man den Punkt P + [[→r]], die Spitze des Pfeils von [[→r]], der in P beginnt.','Jeder Punkt der Geraden und jedes Vielfache von [[→r]] außer dem Nullvektor passen. Es gibt unendlich viele Darstellungen.','Für 0 ≤ t ≤ 1 erhält man nur die Strecke von P bis zur Spitze des Pfeils von [[→r]].'],
+ hint:'Denk an die Animation: Welcher Punkt gehört zu t = 0, welcher zu t = 1?',
+ lsg:'t = 0: X = P ✓\n2 · [[→r]] ist parallel zu [[→r]], die Gerade bleibt gleich (nur t gehört zu anderen Punkten) ✓'},
+{id:'m4-gp-st-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Einsetzen und Geschwindigkeit',text:'Ein Punkt R liegt auf der Geraden g: X = P + t · [[→r]], wenn beim Einsetzen {{beide Koordinaten dasselbe t ergeben|mindestens eine Koordinate ein t ergibt|t positiv ist}}. Ist t die Zeit in Sekunden, so ist die Länge von [[→r]] {{die Geschwindigkeit|der zurückgelegte Weg|die Zeit}}.',
+ fb:['Nur wenn beide Gleichungen dasselbe t liefern, gibt es einen passenden Parameter.','In jeder Sekunde kommt man um [[→r]] weiter, die Länge von [[→r]] ist also der Weg pro Sekunde.'],
+ lsg:'Beide Koordinaten müssen dasselbe t ergeben.\nDie Länge von [[→r]] ist der Weg pro Sekunde, also die Geschwindigkeit.'},
+{id:'m4-gp-st-drohne',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.4',ti:'Drohne über dem Feld (Typ 2)',
+ text:'Eine Drohne fliegt in konstanter Höhe geradlinig über ein Feld. Ihr Ort nach t Sekunden ist X = (−4 | 2) + t · [[vek 6; 8]] (Angaben in m).',teile:[
+ {typ:'mc',text:'Wo ist die Drohne 2 Sekunden nach dem Start?',opts:['(8 | 18)','(12 | 16)','(2 | 10)','(−8 | 4)'],fb:['','Das ist nur 2 · [[vek 6; 8]]. Dazu kommt noch der Startpunkt (−4 | 2).','Das ist der Ort nach 1 Sekunde.','Hier wurde der Startpunkt verdoppelt statt des Richtungsvektors.'],pkt:1,lsg:'(−4 | 2) + 2 · [[vek 6; 8]] = (−4 + 12 | 2 + 16) = (8 | 18)'},
+ {text:'Berechne die Geschwindigkeit der Drohne in m/s.',f:'10',u:'',tol:0.002,pkt:1,lsg:'Länge des Richtungsvektors: √(6² + 8²) = √100 = 10, also 10 m/s',err:[['14','Nicht die Koordinaten addieren: √(36 + 64) = 10.'],['100','Noch die Wurzel ziehen: √100 = 10.']]},
+ {typ:'mc',text:'Fliegt die Drohne genau über den Baum B = (11 | 22)?',opts:['Ja, nach 2,5 Sekunden.','Ja, nach 3 Sekunden.','Nein, die beiden Koordinaten ergeben verschiedene t.','Nein, weil B nicht auf der Strecke vom Start bis (8 | 18) liegt.'],fb:['','Aus 11 = −4 + 6t folgt t = 2,5.','Beide Koordinaten ergeben t = 2,5: 11 = −4 + 6t und 22 = 2 + 8t.','Die Drohne fliegt weiter, ihr Weg endet nicht nach 2 Sekunden.'],pkt:1,lsg:'11 = −4 + 6t ergibt t = 2,5\n22 = 2 + 8t ergibt t = 2,5 ✓\nNach 2,5 Sekunden ist die Drohne genau über dem Baum.'},
+ {text:'Berechne die y-Koordinate des Ortes, an dem die Drohne die x-Koordinate 20 hat.',f:'34',u:'',tol:0.002,pkt:1,lsg:'20 = −4 + 6t ergibt t = 4\ny = 2 + 8 · 4 = 34',err:[['4','Das ist der Parameter t. Setze ihn noch in die 2. Koordinate ein: 2 + 8 · 4 = 34.']]}],
+ hint:'Ort nach t Sekunden: t einsetzen. Geschwindigkeit: Länge des Richtungsvektors. Liegt ein Punkt auf der Bahn? Beide Koordinaten müssen dasselbe t ergeben.'},
+/* --- Übung: Geraden in Parameterform (Aufgabenpaket) --- */
+{id:'m4-pk-gp-punkte',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Punkte berechnen',text:'Gegeben ist g: X = (3 | −2) + t · [[vek −1; 4]]. Berechne die Punkte für t = 3 und t = −2.',
+ tab:[['','x','y'],['t = 3','?0','?10'],['t = −2','?5','?−10']],gen:0,
+ fe:{0:[['6','3 · (−1) = −3, also 3 − 3 = 0.']],2:[['1','(−2) · (−1) = +2, also 3 + 2 = 5.']]},
+ hint:'t einsetzen und koordinatenweise rechnen.',
+ lsg:'t = 3: (3 − 3 | −2 + 12) = (0 | 10)\nt = −2: (3 + 2 | −2 − 8) = (5 | −10)'},
+{id:'m4-pk-gp-zwei',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Gerade durch A und B',text:'Stelle eine Parameterdarstellung der Geraden durch A = (−2 | 5) und B = (4 | 1) auf. Verwende A als Punkt und [[→AB]] als Richtungsvektor.',
+ tab:[['','1. Koordinate','2. Koordinate'],['Punkt A','?−2','?5'],['Richtungsvektor [[→AB]]','?6','?−4']],gen:0,
+ fe:{2:[['-6','Spitze minus Schaft: B − A, also 4 − (−2) = 6.'],['4','Das ist B selbst. Richtungsvektor: B − A = [[vek 6; −4]].']],3:[['4','Spitze minus Schaft: 1 − 5 = −4.'],['1','Das ist B selbst. Richtungsvektor: B − A = [[vek 6; −4]].']]},
+ hint:'[[→AB]] = B − A',
+ lsg:'[[→AB]] = B − A = [[vek 6; −4]]\ng: X = (−2 | 5) + t · [[vek 6; −4]]'},
+{id:'m4-pk-gp-2aus5',typ:'mc',n:2,m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Punkte auf g',text:'Welche zwei Punkte liegen auf der Geraden g: X = (2 | −1) + t · [[vek 4; 3]]?',
+ opts:['(10 | 5)','(−2 | −4)','(6 | 3)','(4 | 1)','(14 | 9)'],
+ fb:['','','Aus 6 = 2 + 4t folgt t = 1, dann ist y = −1 + 3 = 2, nicht 3.','Aus 4 = 2 + 4t folgt t = 0,5, dann ist y = −1 + 1,5 = 0,5, nicht 1.','Aus 14 = 2 + 4t folgt t = 3, dann ist y = −1 + 9 = 8, nicht 9.'],
+ hint:'Für jeden Punkt t aus beiden Koordinaten berechnen.',
+ lsg:'(10 | 5): t = 2 aus beiden Koordinaten ✓\n(−2 | −4): t = −1 aus beiden Koordinaten ✓'},
+{id:'m4-pk-gp-luecke',typ:'luecke',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Achse und Parameter',text:'Die Gerade g: X = (0 | 4) + t · [[vek 2; −1]] schneidet die x-Achse an der Stelle x = {{8|4|−8}}. Der Punkt (−4 | 6) gehört zum Parameter t = {{−2|2|−4}}.',
+ fb:['Auf der x-Achse ist y = 0: 4 − t = 0, also t = 4 und x = 2 · 4 = 8.','−4 = 0 + 2t ergibt t = −2, Probe: 4 − (−2) = 6 ✓'],
+ lsg:'x-Achse: 4 − t = 0, t = 4, x = 8\n(−4 | 6): −4 = 2t, t = −2, y = 4 + 2 = 6 ✓'},
+{id:'m4-pk-gp-fehlt',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Punkt auf der Geraden durch A und B',text:'Der Punkt Q = (5 | y) liegt auf der Geraden durch A = (−1 | 2) und B = (1 | 6). Berechne y.',
+ f:'14',u:'',tol:0.002,
+ hint:'Parameterdarstellung mit A und [[→AB]] aufstellen, t aus der 1. Koordinate berechnen.',
+ lsg:'[[→AB]] = [[vek 2; 4]], g: X = (−1 | 2) + t · [[vek 2; 4]]\n5 = −1 + 2t ergibt t = 3\ny = 2 + 4 · 3 = 14',
+ err:[['3','Das ist der Parameter t. Setze ihn noch ein: y = 2 + 4 · 3 = 14.'],['38','Der Richtungsvektor ist [[→AB]] = B − A = [[vek 2; 4]], nicht B selbst.']]},
+{id:'m4-pk-gp-zuord',typ:'zuord',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Eigenschaften von Geraden',text:'Ordne den beiden Eigenschaften jeweils die passende Gerade aus A bis D zu.',
+ paare:[['Die Gerade ist parallel zur x-Achse.','X = (0 | 3) + t · [[vek 1; 0]]'],['Die Gerade geht durch den Ursprung.','X = (2 | 4) + t · [[vek 1; 2]]']],extra:['X = (1 | 1) + t · [[vek 0; 1]]','X = (3 | 0) + t · [[vek 1; 1]]'],
+ hint:'Parallel zur x-Achse: Der Richtungsvektor zeigt nur nach rechts. Durch den Ursprung: Für ein t ist X = (0 | 0).',
+ lsg:'[[vek 1; 0]] zeigt waagrecht, die y-Koordinate bleibt immer 3: parallel zur x-Achse\n(2 | 4) + (−2) · [[vek 1; 2]] = (0 | 0): durch den Ursprung'},
+{id:'m4-pk-gp-strecke',typ:'mc',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Nur die Strecke',text:'A und B sind zwei verschiedene Punkte. Für welche Werte von t beschreibt X = A + t · [[→AB]] genau die Strecke AB?',
+ opts:['0 ≤ t ≤ 1','t ≥ 0','−1 ≤ t ≤ 1','0 < t < 1','alle reellen Zahlen t'],
+ fb:['','Für t > 1 liegt X über B hinaus.','Für negative t liegt X vor A.','A (t = 0) und B (t = 1) gehören zur Strecke dazu.','Das ergibt die ganze Gerade.'],
+ hint:'Welches t gehört zu A, welches zu B?',
+ lsg:'t = 0 ergibt A, t = 1 ergibt B, dazwischen liegen die Punkte der Strecke: 0 ≤ t ≤ 1'},
+{id:'m4-pk-gp-t2',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ2',gk:'AG 3.2, AG 3.4',ti:'Containerschiff (Typ 2)',
+ text:'Ein Containerschiff fährt geradlinig. Sein Ort t Stunden nach dem Start ist X = (12 | 2) + t · [[vek −6; 8]] (Angaben in km).',teile:[
+ {text:'Berechne die Geschwindigkeit des Schiffs in km/h.',f:'10',u:'',tol:0.002,pkt:1,lsg:'Länge des Richtungsvektors: √(36 + 64) = √100 = 10, also 10 km/h',err:[['14','Nicht die Koordinaten addieren: √(36 + 64) = 10.'],['2','Nicht die Koordinaten addieren: √(36 + 64) = 10.'],['100','Noch die Wurzel ziehen: √100 = 10.']]},
+ {typ:'mc',text:'Wo ist das Schiff 1,5 Stunden nach dem Start?',opts:['(3 | 14)','(−9 | 12)','(6 | 10)','(21 | −10)'],fb:['','Das ist nur 1,5 · [[vek −6; 8]]. Dazu kommt noch der Startpunkt.','Das ist der Ort nach 1 Stunde.','Das ist der Ort 1,5 Stunden vor dem Start.'],pkt:1,lsg:'(12 | 2) + 1,5 · [[vek −6; 8]] = (12 − 9 | 2 + 12) = (3 | 14)'},
+ {typ:'mc',text:'Fährt das Schiff genau am Leuchtturm L = (−3 | 22) vorbei?',opts:['Ja, nach 2,5 Stunden.','Ja, nach 2 Stunden.','Nein, die beiden Koordinaten ergeben verschiedene t.','Nein, weil L eine negative Koordinate hat.'],fb:['','Aus −3 = 12 − 6t folgt t = 2,5.','Beide Koordinaten ergeben t = 2,5.','Negative Koordinaten sind kein Problem, entscheidend ist dasselbe t.'],pkt:1,lsg:'−3 = 12 − 6t ergibt t = 2,5\n22 = 2 + 8t ergibt t = 2,5 ✓'},
+ {text:'Das Schiff überquert die y-Achse. Berechne die y-Koordinate dieses Punktes.',f:'18',u:'',tol:0.002,pkt:1,lsg:'Auf der y-Achse ist x = 0: 0 = 12 − 6t ergibt t = 2\ny = 2 + 8 · 2 = 18',err:[['2','Das ist der Parameter t. y = 2 + 8 · 2 = 18.']]}],
+ hint:'Geschwindigkeit: Länge des Richtungsvektors. Auf der y-Achse ist die x-Koordinate 0.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -5438,6 +5527,73 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-ln-st-zuord",
      "m4-ln-st-luecke",
      "m4-ln-st-robot"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-param",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "titel": "Geraden in Parameterform",
+  "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Segelboot fährt mit festem Kurs über einen See. Um 10 Uhr ist es im Punkt P = (2 | 1), in jeder Stunde kommt es um [[→r]] = [[vek 3; 4]] weiter (Angaben in km). **Wo ist das Boot um 12 Uhr? Und wo war es um 9 Uhr?**\n\n[[Klick]]\n\n[[Bild see]]\n\nUm 12 Uhr, also 2 Stunden nach 10 Uhr, ist es um 2 · [[→r]] weitergekommen. Um 9 Uhr war es eine Stunde zurück, also um (−1) · [[→r]]:\n\n~ (2 | 1) + 2 · [[vek 3; 4]] = (8 | 9)\n~ (2 | 1) + (−1) · [[vek 3; 4]] = (−1 | −3)\n\nAlle diese Orte liegen auf einer Geraden, dem Kurs des Bootes. In diesem Lernpfad beschreibst du Geraden mit Vektoren, prüfst, ob ein Punkt auf einer Geraden liegt, und löst Bewegungsaufgaben."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Parameterdarstellung",
+    "text": "Statt 2 oder −1 kann man jede Zahl t einsetzen: t Stunden nach 10 Uhr ist das Boot im Punkt\n\n~ X = P + t · [[→r]]\n\n**Welche Punkte erhält man, wenn t alle reellen Zahlen durchläuft?**\n\n[[Klick]]\n\n| t | Uhrzeit | Punkt X |\n| −1 | 9 Uhr | (−1 | −3) |\n| 0 | 10 Uhr | (2 | 1) = P |\n| 1,5 | 11:30 Uhr | (6,5 | 7) |\n| 2 | 12 Uhr | (8 | 9) |\n\nZu jedem t gehört genau ein Punkt X. Durchläuft t alle reellen Zahlen, auch negative Zahlen und Kommazahlen, so erhält man alle Punkte der Geraden g durch P in Richtung [[→r]].\n\n> **Parameterdarstellung einer Geraden**\n> ~ g: X = P + t · [[→r]] mit t ∈ ℝ\n> P ist ein Punkt der Geraden, [[→r]] ein Richtungsvektor, t heißt Parameter. ℝ steht für die reellen Zahlen.\n\n[[Animation gerade]]"
+   },
+   {
+    "typ": "text",
+    "titel": "Viele Darstellungen derselben Geraden",
+    "text": "**Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | verwendet |\n| X = (2 | 1) + t · [[vek 3; 4]] | P und [[→r]] |\n| X = (8 | 9) + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = (2 | 1) + t · [[vek −3; −4]] | P und −[[→r]] |\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Pfeilen]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Parameterdarstellung",
+    "aufgaben": [
+     "m4-gp-punkte",
+     "m4-gp-zwei",
+     "m4-gp-gleich"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Liegt ein Punkt auf der Geraden?",
+    "text": "**Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate:\n\n| | Boje B = (11 | 13) | Insel I = (5 | 7) |\n| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |\n| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |\n| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
+   },
+   {
+    "typ": "text",
+    "titel": "Bewegungsaufgaben",
+    "text": "**Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Pfeil von [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Pfeils:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h. Ist t die Zeit, so ist der Richtungsvektor der Geschwindigkeitsvektor.\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Punkte und Bewegungen",
+    "aufgaben": [
+     "m4-gp-liegt",
+     "m4-gp-fehlt",
+     "m4-gp-tempo"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor |\n| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB |\n| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen |\n| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t |\n| Bewegung | t ist die Zeit, [[→r]] der Geschwindigkeits­vektor, |[[→r]]| die Geschwindigkeit |\n\n**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-gp-st-2aus5",
+     "m4-gp-st-luecke",
+     "m4-gp-st-drohne"
     ]
    }
   ]
@@ -13522,6 +13678,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-param",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Geraden in Parameterform",
+  "beschr": "Passt zum Lernpfad „Geraden in Parameterform“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, dann Typ 1 zu Punkten auf Geraden, Achsenschnitt, Strecke und fehlender Koordinate und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "aufgaben": [
+   "m4-pk-gp-punkte",
+   "m4-pk-gp-zwei",
+   "m4-pk-gp-2aus5",
+   "m4-pk-gp-luecke",
+   "m4-pk-gp-fehlt",
+   "m4-pk-gp-zuord",
+   "m4-pk-gp-strecke",
+   "m4-pk-gp-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 1,
@@ -16508,6 +16682,55 @@ function vkFeld(fertig){const u=12.5,F=vkGitter({x0:0,x1:22,y0:0,y1:20,u,ox:36,o
   const q=vkSpalte(420,196,['−6','8'],'#8a6d00',15);s+=vkName(330,202,'AD',{s:16,c:'#8a6d00',b:1,a:'start'})+svgT(362,202,'=',{s:16})+q.s;
   s+=svgT(330,250,'rechte Winkel in allen Ecken',{s:13,c:'#555'})+svgT(330,284,'1 Kästchen = 1 m',{s:12,c:'#555'});return s}
 
+/* ---------- M4 Geraden in Parameterform (patch124): Segelboot auf dem See ----------
+   vkSee zeichnet den See mit Gitter (1 Kästchen = 1 km), Kurs des Bootes X = (2 | 1) + t · (3; 4), t in Stunden ab 10 Uhr.
+   ANIM.gerade: Regler t von −1 bis 3, das Boot fährt mit, frühere Orte bleiben als graue Punkte, „Ganze Gerade zeigen“. */
+function vkSeeG(G){const F=vkGitter({...G,lab:false}),X=F.X,Y=F.Y;let s='';
+  const L=[[-1.6,-3.6],[3,-3.9],[7.5,-2.2],[10.8,1],[12.4,5],[12.7,9.5],[12,13.2],[9,14.6],[4.5,14.3],[0.5,12.5],[-1.4,8],[-1.8,2]];
+  s+=`<path d="${L.map((p,i)=>(i?'L':'M')+f1(X(p[0]))+','+f1(Y(p[1]))).join(' ')} Z" fill="#e3f0fb" stroke="#7fb3d5" stroke-width="2" stroke-linejoin="round"/>`;
+  s+=F.s.replace(/#e3e3e3/g,'#d7e3ec');
+  for(let x=G.x0;x<=G.x1;x++)if(x%2===0&&x!==0)s+=svgT(X(x),Y(0)+14,vkZ(x),{s:10,a:'middle',c:'#555'});
+  for(let y=G.y0;y<=G.y1;y++)if(y%2===0&&y!==0)s+=svgT(X(0)-5,Y(y)+4,vkZ(y),{s:10,a:'end',c:'#555'});
+  s+=svgT(X(0)-5,Y(0)+13,'0',{s:10,a:'end',c:'#555'});return{s,X,Y}}
+const vkUhr=t=>{const m=Math.round(600+t*60),h=Math.floor(m/60),mm=m%60;return h+':'+String(mm).padStart(2,'0')+' Uhr'};
+function vkSee(art){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkSeeG(G),X=F.X,Y=F.Y,P=[2,1],r=[3,4],Q=t=>[P[0]+t*r[0],P[1]+t*r[1]];let s=F.s;
+  s+=svgL(X(Q(-1.2)[0]),Y(Q(-1.2)[1]),X(Q(3.35)[0]),Y(Q(3.35)[1]),'#888',1.6,'6 5');
+  if(art==='see'){[[-1,'9 Uhr','l'],[1,'11 Uhr','r'],[2,'12 Uhr','r']].forEach(([t,n,pos])=>{const q=Q(t);s+=`<circle cx="${f1(X(q[0]))}" cy="${f1(Y(q[1]))}" r="3.5" fill="#555"/>`+svgT(X(q[0])+(pos==='l'?-8:8),Y(q[1])+4,n,{s:12,a:pos==='l'?'end':'start',c:'#333',bg:'#e3f0fb'})});
+    s+=vkPf(X,Y,P,Q(1),'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','ul')+vkBoot(X(P[0]),Y(P[1])-8,'#c0392b')+vkName(X(3.5)+12,Y(2.6)+10,'r',{s:16,c:'#1f4e9e',b:1,a:'start'});
+    s+=svgT(300,50,'Kurs des Segelboots',{s:14,b:1})+svgT(300,84,'um 10 Uhr in P = (2 | 1)',{s:13});
+    const q=vkSpalte(350,130,['3','4'],'#1f4e9e',15);s+=vkName(300,136,'r',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(316,136,'=',{s:15})+q.s+svgT(376,136,'in jeder Stunde',{s:13,c:'#333'});
+    s+=svgT(300,190,'Punkte: Orte zu anderen Zeiten',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
+  const B=[11,13],I=[5,7];
+  s+=`<path d="M${f1(X(I[0])-10)},${f1(Y(I[1])+2)} q2,-10 11,-9 q9,1 8,8 q-1,6 -10,5 q-7,0 -9,-4 z" fill="#a9d18e" stroke="#6a9f4b" stroke-width="1.4"/>`;
+  s+=`<circle cx="${f1(X(B[0]))}" cy="${f1(Y(B[1]))}" r="6" fill="#f4d03f" stroke="#b7950b" stroke-width="1.6"/>`;
+  s+=svgT(X(B[0])+10,Y(B[1])-6,'Boje B',{s:13,c:'#7d6608',b:1,bg:'#e3f0fb'})+svgT(X(I[0])-14,Y(I[1])-10,'Insel I',{s:13,a:'end',c:'#3c6e23',b:1,bg:'#e3f0fb'});
+  s+=`<circle cx="${f1(X(I[0]))}" cy="${f1(Y(I[1]))}" r="3" fill="#3c6e23"/>`+vkPkt(X,Y,P,'P','#222','ul')+vkBoot(X(P[0]),Y(P[1])-8,'#c0392b');
+  s+=svgT(300,50,'Fährt das Boot an der Boje',{s:14,b:1})+svgT(300,70,'und an der Insel vorbei?',{s:14,b:1})+svgT(300,110,'B = (11 | 13)',{s:13})+svgT(300,132,'I = (5 | 7)',{s:13});
+  s+=svgT(300,172,'gestrichelt: Kurs des Bootes',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
+
+ANIM.gerade={unter:'Das Segelboot startet um 10 Uhr in P = (2 | 1) und fährt in jeder Stunde um [[→r]] = [[vek 3; 4]] weiter (in km). X = P + t · [[→r]] ist sein Ort t Stunden nach 10 Uhr.',init(box){
+  box.classList.add('par');const P=[2,1],r=[3,4],G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300};let t=1,spur=[1],ganz=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const d=animCtl(box);d.classList.add('par-sl');const S=animSlider(d,'Parameter t (Stunden nach 10 Uhr)',-1,3,0.25,t,v=>'t = '+vkZ(v),v=>{t=+v;if(!spur.includes(t)){spur.push(t);if(spur.length>14)spur.shift()}mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';d2.appendChild(bs);
+  [['t = −1',-1],['t = 0',0],['t = 1',1],['t = 2',2]].forEach(([n,v])=>animBtn(d2,n,()=>S.set(v)));
+  const d3=animCtl(box);animBtn(d3,'Ganze Gerade zeigen',b=>{ganz=!ganz;b.textContent=ganz?'Gerade ausblenden':'Ganze Gerade zeigen';b.setAttribute('aria-pressed',ganz);mal()});animBtn(d3,'Graue Punkte löschen',()=>{spur=[t];mal()});
+  const F=vkSeeG(G),X=F.X,Y=F.Y,Q=u=>[P[0]+u*r[0],P[1]+u*r[1]];
+  function mal(){let s=F.s;const x=Q(t);
+    if(ganz)s+=svgL(X(Q(-1.45)[0]),Y(Q(-1.45)[1]),X(Q(3.45)[0]),Y(Q(3.45)[1]),'#c0392b',1.6,'6 5');
+    spur.forEach(u=>{if(u!==t){const q=Q(u);s+=`<circle cx="${f1(X(q[0]))}" cy="${f1(Y(q[1]))}" r="3.5" fill="#8c8c8c"/>`}});
+    if(t!==0)s+=vkPf(X,Y,P,x,'#c0392b',2.6,null,0.85);
+    s+=vkPf(X,Y,P,Q(1),'#1f4e9e',3.4)+vkPkt(X,Y,P,'P','#222','ul')+vkName(X(3.5)-14,Y(2.6)-4,'r',{s:16,c:'#1f4e9e',b:1,a:'end'});
+    s+=vkBoot(X(x[0]),Y(x[1])-8,'#c0392b')+`<circle cx="${f1(X(x[0]))}" cy="${f1(Y(x[1]))}" r="4.5" fill="#c0392b"/>`+abT(X(x[0])+14,Y(x[1])+6,'X',{s:15,a:'start',c:'#c0392b'});
+    s+=svgT(300,50,'X = P + t ·',{s:15,b:1})+vkName(374,50,'r',{s:15,b:1,a:'start'})+svgT(300,84,'P = (2 | 1): Ort um 10 Uhr',{s:13})+vkName(300,108,'r',{s:14,a:'start'})+svgT(312,108,'= (3; 4): in jeder Stunde',{s:13});
+    s+=svgT(300,150,'grau: frühere Werte von t',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});
+    gd.innerHTML=`<svg viewBox="0 0 560 340" width="560" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="See mit dem Segelboot im Punkt X gleich (${abZ(x[0])} | ${abZ(x[1])}) für t gleich ${vkZ(t)}${ganz?', die ganze Gerade ist gestrichelt eingezeichnet':''}">${s}</svg>`;
+    pf.innerHTML=richInline(`X = (2 | 1) + ${vkKl(t)} · [[vek 3; 4]] = (${vkZ(x[0])} | ${vkZ(x[1])})`);
+    pd.textContent=t===0?'t = 0: X = P, das ist der Ort um 10 Uhr.':t<0?`t = ${vkZ(t)}: Das Boot war um ${vkUhr(t)} in (${vkZ(x[0])} | ${vkZ(x[1])}). Negative t gehören zu Zeiten vor 10 Uhr.`:
+      `t = ${vkZ(t)}: Um ${vkUhr(t)} ist das Boot in (${vkZ(x[0])} | ${vkZ(x[1])}). Es ist ${vkZ(t)} · r von P aus gefahren.`}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -16598,6 +16821,9 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* M4 Geraden in Parameterform (patch124): Segelboot auf dem See, 1 Kästchen = 1 km */
+ see:{h:300,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Pfeil r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
+ boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Boje B gleich 11, 13 liegt genau auf dem Kurs, die Insel I gleich 5, 7 daneben.',svg:()=>vkSee('boje')},
  /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
  spielfeld:{h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Pfeil führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
   svg:()=>vkFeld(false)},
@@ -17296,7 +17522,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -18221,6 +18447,7 @@ const SK_FOTO = {
   /* M5 */
   'baum-mit': { k: '1 000-mal', t: 'Nach 1000 Spielen: Neben jedem Pfad stehen seine Wahrscheinlichkeit P, wie oft er vorkam und seine relative Häufigkeit h. h liegt nahe bei P.' },
   /* M4 */
+  gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
   vielfach: { t: 'Der graue Pfeil ist [[→a]] = [[vek 2; 1]], der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang.' },
   teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = (40 | 30).' },
