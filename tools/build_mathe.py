@@ -106,3 +106,5 @@ rep("Sie erscheinen nur im Testgenerator.", "Sie erscheinen nur bei den Schularb
 
 pathlib.Path("mathe.html").write_text(out, encoding="utf-8")
 print("mathe.html geschrieben,", len(out), "Zeichen")
+# Druck: Passen die Kürzungen fürs Skriptum noch zu den Lernpfaden? (nur Meldung, bricht nicht ab)
+subprocess.run(["node", "tools/skript_pruef.js"])
