@@ -562,6 +562,24 @@
   ]
  },
  {
+  "id": "pk-m4-ex-log",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Logarithmus und Exponentialgleichungen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Zehnerlogarithmen ohne Taschenrechner, Gleichungen lösen, Kapital, Bakterien, Wertverlust), dann Typ 1 zu Lösungen von Exponentialgleichungen und eine Typ-2-Aufgabe.",
+  "aufgaben": [
+   "m4-pk-ex3-lg",
+   "m4-pk-ex3-gleichungen",
+   "m4-pk-ex3-kapital",
+   "m4-pk-ex3-bakterien",
+   "m4-pk-ex3-abnahme",
+   "m4-pk-ex3-2aus5",
+   "m4-pk-ex3-zuord",
+   "m4-pk-ex3-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,

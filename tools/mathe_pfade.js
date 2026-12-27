@@ -1304,6 +1304,77 @@
   ]
  },
  {
+  "id": "v-m4-ex-log",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
+  "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Im ersten Lernpfad haben wir durch Probieren herausgefunden: 20 000 € sind es nach 14 bis 15 Jahren. **Welche Gleichung muss man lösen, um die Zeit genau zu berechnen? Warum hilft keine der bekannten Umformungen?**\n\n[[Klick]]\n\n~ 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\n[[Bild lg-sparbuch]]\n\nDie Unbekannte t steht in der Hochzahl. Bisher hatten wir für jede Rechenart eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**.\n\nIn diesem kurzen Lernpfad lernst du den Zehnerlogarithmus kennen und löst damit Gleichungen, bei denen die Unbekannte in der Hochzahl steht."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Zehnerlogarithmus",
+    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3: lg 1 000 = 3. Die Zahl 500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert lg 500 ≈ 2,699, denn 10[[^2,699]] ≈ 500.\n\n| Zahl b | als Zehnerpotenz | lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Zahlen zwischen zwei Zehnerpotenzen haben einen Logarithmus zwischen den beiden Hochzahlen.\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nAuf dem Taschenrechner heißt lg meist log.\n\n**Kurz nachgedacht:** **Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10 000 = 10⁴ und 100 000 = 10⁵, also liegt lg 75 000 zwischen 4 und 5 (genau ≈ 4,875). 0,5 liegt zwischen 0,1 = 10⁻¹ und 1 = 10⁰, also liegt lg 0,5 zwischen −1 und 0 (genau ≈ −0,301)."
+   },
+   {
+    "typ": "text",
+    "titel": "Exponentialgleichungen lösen",
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei hilft eine Regel: Die Hochzahl wird zum Faktor.\n\n~ lg(aˣ) = x · lg a\n\nDamit:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €, wie beim Probieren.\n\n**Warum gilt die Regel?** Jede positive Zahl lässt sich als Zehnerpotenz schreiben: 1,05 ≈ 10[[^0,0212]], denn lg 1,05 ≈ 0,0212. Beim Potenzieren werden die Hochzahlen multipliziert: 1,05ᵗ ≈ (10[[^0,0212]])ᵗ = 10[[^0,0212 · t]]. Die Hochzahl von 10 ist also t · lg 1,05, und genau das ist lg(1,05ᵗ).\n\n> **Exponentialgleichung aˣ = b lösen**\n> Auf beiden Seiten lg anwenden, die Hochzahl wird zum Faktor: x · lg a = lg b.\n> ~ x = [[lg b | lg a]]  (a > 0, a ≠ 1, b > 0)\n> In Worten: Logarithmus der rechten Seite durch Logarithmus der Basis.\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05). Man darf die beiden Logarithmen nicht zusammenfassen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Logarithmus und einfache Gleichungen",
+    "aufgaben": [
+     "m4-ex3-lg",
+     "m4-ex3-zwischen",
+     "m4-ex3-loesen",
+     "m4-ex3-rechnung",
+     "m4-ex3-sparbuch"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Anfangswert",
+    "text": "Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg, Halbwertszeit 5 Stunden). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper. Beide Logarithmen sind negativ, der Quotient ist positiv.\n\n[[Bild lg-koffein]]\n\n> **Gleichung c · aˣ = b lösen**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]\n> ~ x = [[lg(b : c) | lg a]]\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Der natürliche Logarithmus und Technologie",
+    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im Lernpfad „Zeiten berechnen und die Basis e“. Die Regel gilt genauso, ln(aˣ) = x · ln a:\n\n~ t = [[ln 2 | ln 1,05]] ≈ [[0,6931 | 0,04879]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Für Gleichungen ist es egal, ob man lg oder ln verwendet. Nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n> Beide liefern dieselbe Lösung von aˣ = b.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(1.05^t = 2, t), dann mit ≈ als Dezimalzahl, oder NLöse(1.05^t = 2, t) |\n| TI-Nspire CAS | solve(1.05^t=2,t) |\n\nBeide liefern t ≈ 14,2. Zur Kontrolle kann man auch den Logarithmus zur Basis 1,05 direkt eingeben: in GeoGebra log(1.05, 2), im TI-Nspire mit der Vorlage für den Logarithmus mit Basis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Gleichungen mit Anfangswert",
+    "aufgaben": [
+     "m4-ex3-bakterien",
+     "m4-ex3-gleichungen",
+     "m4-ex3-umformung",
+     "m4-ex3-ln"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ex3-st-lg",
+     "m4-ex3-st-2aus5",
+     "m4-ex3-st-luecke",
+     "m4-ex3-st-oldtimer"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 3,

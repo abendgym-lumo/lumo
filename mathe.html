@@ -3094,6 +3094,123 @@ const BANK=[
  {text:'Um wie viel Uhr hatten laut Modell 25 Personen die Meldung geteilt?',f:'5',u:'',tol:0.001,pkt:1,lsg:'25 ist die Hälfte von 50: eine Verdopplungszeit vorher, also um 5 Uhr.'},
  {typ:'mc',text:'Welche Aussage beschreibt am besten, warum das Modell nicht beliebig lange passen kann?',opts:['Die Zahl der Menschen, die die Meldung sehen und teilen können, ist begrenzt.','Eine Verdopplungszeit von 3 Stunden ist für das Internet zu lang.','Exponentialfunktionen können nur abnehmen.','Das Modell liefert für spätere Uhrzeiten negative Zahlen.','Um 8 Uhr gab es mehr als 50 Personen.'],fb:['','Das ist kein Grund, warum das Modell später nicht mehr passt.','Mit a > 1 nehmen Exponentialfunktionen zu.','Für c > 0 liefert eine Exponentialfunktion nie negative Werte.','Das steht im Widerspruch zur Angabe.'],pkt:1,lsg:'Nach 3 Tagen wären es 50 · 2²⁴ ≈ 840 Millionen Personen. So viele Menschen erreicht eine Meldung kaum: Die Zahl ist begrenzt, das Wachstum wird langsamer.'}],
  hint:'Verdopplungszeit 3 Stunden. Für den Faktor pro Stunde gilt a³ = 2.'},
+/* --- Exponentialfunktionen 3: Logarithmus und Exponentialgleichungen (v-m4-ex-log), Johannes 26.12.2026, 16:37 („Log nur kurz“) --- */
+{id:'m4-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1, FA 5.5',ti:'Logarithmen ohne Taschenrechner',text:'Ergänze die Tabelle ohne Taschenrechner. Schreibe die Zahl b dazu als Zehnerpotenz.',
+ tab:[['Zahl b','lg b'],['10 000','?4'],['0,001','?−3'],['1','?0'],['100 000','?5'],['?0.1','−1'],['?1000000','6']],gen:0,
+ fb:['10 000 = 10⁴','0,001 = 10⁻³','1 = 10⁰','100 000 = 10⁵','10⁻¹ = 0,1','10⁶ = 1 000 000'],
+ fe:{1:[['3','Das Vorzeichen fehlt: 0,001 = 10⁻³, also lg 0,001 = −3.']],2:[['1','10¹ = 10, nicht 1. Es gilt 10⁰ = 1, also lg 1 = 0.']],4:[['-10','lg b = −1 heißt 10⁻¹ = b, also b = 0,1.']]},
+ hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
+ lsg:'10 000 = 10⁴: lg 10 000 = 4\n0,001 = 10⁻³: lg 0,001 = −3\n1 = 10⁰: lg 1 = 0\n100 000 = 10⁵: lg 100 000 = 5\nlg b = −1: b = 10⁻¹ = 0,1\nlg b = 6: b = 10⁶ = 1 000 000'},
+{id:'m4-ex3-zwischen',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwischen welchen Zahlen?',text:'lg 4 500 liegt zwischen {{3 und 4|4 und 5|2 und 3}}, lg 0,02 liegt zwischen {{−2 und −1|−1 und 0|1 und 2}}.',
+ fb:['4 500 liegt zwischen 1 000 = 10³ und 10 000 = 10⁴.','0,02 liegt zwischen 0,01 = 10⁻² und 0,1 = 10⁻¹.'],
+ hint:'Zwischen welchen Zehnerpotenzen liegt die Zahl?',
+ lsg:'1 000 < 4 500 < 10 000, also 3 < lg 4 500 < 4 (genau ≈ 3,653).\n0,01 < 0,02 < 0,1, also −2 < lg 0,02 < −1 (genau ≈ −1,699).'},
+{id:'m4-ex3-schritt',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Schritt für Schritt: 3ˣ = 50',
+ text:'Löse die Gleichung 3ˣ = 50 in Schritten mit dem Taschenrechner.',teile:[
+ {text:'Berechne lg 50. Runde auf vier Nachkommastellen.',f:'1.6990',u:'',tol:0.0002,pkt:1,lsg:'lg 50 ≈ 1,6990 (Taste log)',err:[['3.912','Das ist ln 50. Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
+ {text:'Berechne lg 3. Runde auf vier Nachkommastellen.',f:'0.4771',u:'',tol:0.0003,pkt:1,lsg:'lg 3 ≈ 0,4771',err:[['1.0986','Das ist ln 3. Hier ist der Zehnerlogarithmus gefragt, Taste log.']]},
+ {text:'Berechne x = lg 50 : lg 3. Runde auf drei Nachkommastellen.',f:'3.561',u:'',tol:0.0004,pkt:1,lsg:'x = lg 50 : lg 3 ≈ 1,6990 : 0,4771 ≈ 3,561\nProbe: 3 hoch 3,561 ≈ 50',err:[['1.222','Das ist lg(50 : 3). Richtig ist lg 50 : lg 3 ≈ 3,561.'],['16.667','50 : 3 ist ohne Logarithmus. Richtig ist x = lg 50 : lg 3 ≈ 3,561.']]}],
+ hint:'3ˣ = 50 | lg, dann x · lg 3 = lg 50, also x = lg 50 : lg 3.'},
+{id:'m4-ex3-loesen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Exponentialgleichungen',
+ text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
+ {text:'1,08ˣ = 3',f:'14.27',u:'',tol:0.0006,pkt:1,lsg:'x = lg 3 : lg 1,08 ≈ 14,27',err:[['0.44','Das ist lg(3 : 1,08). Richtig ist lg 3 : lg 1,08 ≈ 14,27.'],['2.78','3 : 1,08 ist ohne Logarithmus. Richtig ist x = lg 3 : lg 1,08 ≈ 14,27.']]},
+ {text:'0,5ˣ = 0,1',f:'3.32',u:'',tol:0.002,pkt:1,lsg:'x = lg 0,1 : lg 0,5 = (−1) : (−0,3010) ≈ 3,32',err:[['-3.32','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 3,32.'],['0.2','0,1 : 0,5 ist ohne Logarithmus. Richtig ist x = lg 0,1 : lg 0,5 ≈ 3,32.']]},
+ {text:'2ˣ = 1 000',f:'9.97',u:'',tol:0.0008,pkt:1,lsg:'x = lg 1 000 : lg 2 = 3 : 0,3010 ≈ 9,97\nKontrolle: 2¹⁰ = 1 024, also knapp unter 10.',err:[['500','1 000 : 2 ist ohne Logarithmus. Richtig ist x = lg 1 000 : lg 2 ≈ 9,97.'],['0.33','Das ist lg 2 : lg 1 000, verkehrt herum. Richtig ist lg 1 000 : lg 2 ≈ 9,97.']]}],
+ hint:'aˣ = b hat die Lösung x = lg b : lg a.'},
+{id:'m4-ex3-rechnung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Welche Rechnung?',text:'Mit welcher Rechnung erhält man die Lösung der Gleichung 1,2ˣ = 5?',
+ opts:['x = lg 5 : lg 1,2','x = lg(5 : 1,2)','x = lg 1,2 : lg 5','x = lg 5 : 1,2','x = 5 : 1,2'],
+ fb:['','Die beiden Logarithmen darf man nicht zusammenfassen: lg(5 : 1,2) ≈ 0,62 ist nicht die Lösung.','Verkehrt herum: Die rechte Seite kommt in den Zähler, die Basis in den Nenner.','Auch die Basis 1,2 braucht den Logarithmus: x · lg 1,2 = lg 5.','Das wäre die Lösung von 1,2 · x = 5. Hier steht x in der Hochzahl.'],
+ hint:'Wende auf beiden Seiten lg an. Die Hochzahl wird zum Faktor.',
+ lsg:'1,2ˣ = 5 | lg\nx · lg 1,2 = lg 5\nx = lg 5 : lg 1,2 ≈ 8,83'},
+{id:'m4-ex3-sparbuch',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Sparbuch',
+ text:'Tom legt 5 000 € mit 2,5 % Zinsen pro Jahr an. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 5 000 · 1,025ᵗ genau 8 000 €? Runde auf zwei Nachkommastellen.',f:'19.03',u:'',tol:0.0003,pkt:1,lsg:'5 000 · 1,025ᵗ = 8 000 | : 5 000\n1,025ᵗ = 1,6 | lg\nt = lg 1,6 : lg 1,025 ≈ 19,03',err:[['24','Das wären immer 125 € Zinsen pro Jahr, ohne Zinseszins. Mit Zinseszins: t = lg 1,6 : lg 1,025 ≈ 19,03.']]},
+ {text:'Nach wie vielen ganzen Jahren hat Tom zum ersten Mal mehr als 8 000 €?',f:'20',u:'',tol:0.001,pkt:1,lsg:'Nach 19 Jahren sind es 5 000 · 1,025¹⁹ ≈ 7 993 €, nach 20 Jahren ≈ 8 193 €.\nAlso nach 20 Jahren.',err:[['19','Nach 19 Jahren sind es erst etwa 7 993 €. Die Zinsen kommen am Jahresende, also erst nach 20 Jahren mehr als 8 000 €.']]}],
+ hint:'Zuerst durch 5 000 dividieren, dann lg anwenden.'},
+{id:'m4-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterien',
+ text:'Eine Bakterienkultur wird durch N(t) = 500 · 1,25ᵗ beschrieben (t in Stunden, N(t) Anzahl der Bakterien).',teile:[
+ {text:'Nach wie vielen Stunden sind es 5 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'10.32',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 5 000 | : 500\n1,25ᵗ = 10 | lg\nt = lg 10 : lg 1,25 = 1 : 0,0969 ≈ 10,32',err:[['8','5 000 : 500 : 1,25 = 8 ist ohne Logarithmus. Richtig: 1,25ᵗ = 10, t = lg 10 : lg 1,25 ≈ 10,32.'],['0.9','Das ist lg(10 : 1,25). Richtig ist lg 10 : lg 1,25 ≈ 10,32.']]},
+ {text:'Nach wie vielen Stunden sind es 1 Million Bakterien? Runde auf zwei Nachkommastellen.',f:'34.06',u:'',tol:0.0005,pkt:1,lsg:'500 · 1,25ᵗ = 1 000 000 | : 500\n1,25ᵗ = 2 000 | lg\nt = lg 2 000 : lg 1,25 ≈ 34,06'}],
+ hint:'Zuerst durch den Anfangswert 500 dividieren, dann lg anwenden.'},
+{id:'m4-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen mit Anfangswert',
+ text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
+ {text:'4 · 2ˣ = 100',f:'4.64',u:'',tol:0.001,pkt:1,lsg:'2ˣ = 25\nx = lg 25 : lg 2 ≈ 4,64',err:[['2.21','4 · 2 ist nicht 8 als Basis: Die Hochzahl gehört nur zu 2. Zuerst durch 4 dividieren: 2ˣ = 25, x ≈ 4,64.']]},
+ {text:'50 · 0,9ˣ = 20',f:'8.7',u:'',tol:0.001,pkt:1,lsg:'0,9ˣ = 0,4\nx = lg 0,4 : lg 0,9 ≈ 8,70',err:[['0.79','50 · 0,9 ist nicht 45 als Basis: Die Hochzahl gehört nur zu 0,9. Zuerst durch 50 dividieren: 0,9ˣ = 0,4, x ≈ 8,70.'],['-8.7','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 8,70.']]}],
+ hint:'Zuerst durch die Zahl vor der Potenz dividieren.'},
+{id:'m4-ex3-umformung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Der erste Schritt',text:'Welcher erste Umformungsschritt ist bei der Gleichung 5 · 1,2ˣ = 30 richtig?',
+ opts:['1,2ˣ = 6','6ˣ = 30','1,2ˣ = 25','5 · 1,2 · x = 30','1,2ˣ = 150'],
+ fb:['','5 · 1,2ˣ ist nicht 6ˣ: Die Hochzahl gehört nur zu 1,2.','Die 5 ist ein Faktor. Man dividiert durch 5, statt 5 abzuziehen.','x steht in der Hochzahl, nicht als Faktor.','Man dividiert durch 5, nicht multipliziert: 30 : 5 = 6.'],
+ hint:'Die Hochzahl gehört nur zu 1,2. Was macht man mit dem Faktor 5?',
+ lsg:'5 · 1,2ˣ = 30 | : 5\n1,2ˣ = 6\nx = lg 6 : lg 1,2 ≈ 9,83'},
+{id:'m4-ex3-ln',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Mit ln lösen',text:'Die Gleichung 7ˣ = 30 hat die Lösung x = {{ln 30 : ln 7|ln(30 : 7)|ln 7 : ln 30}}. Diese Lösung liegt zwischen {{1 und 2|2 und 3|4 und 5}}.',
+ fb:['Mit ln geht es genauso wie mit lg: x = ln 30 : ln 7 = lg 30 : lg 7.','7¹ = 7 und 7² = 49, und 30 liegt dazwischen. Genau: x ≈ 1,748.'],
+ hint:'Die Regel x = lg b : lg a gilt genauso mit ln.',
+ lsg:'x = ln 30 : ln 7 ≈ 3,401 : 1,946 ≈ 1,748\n7¹ = 7 < 30 < 49 = 7², also liegt x zwischen 1 und 2.'},
+{id:'m4-ex3-st-lg',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'lg 250',text:'Welche Aussage über lg 250 ist richtig?',
+ opts:['lg 250 liegt zwischen 2 und 3.','lg 250 = 2,5, denn 250 = 2,5 · 100.','lg 250 liegt zwischen 200 und 300.','lg 250 ist negativ, weil 250 keine Zehnerpotenz ist.','lg 250 = 25, denn 250 = 25 · 10.'],
+ fb:['','10 hoch 2,5 ≈ 316, nicht 250. Genau ist lg 250 ≈ 2,398.','lg 250 ist eine Hochzahl: 10² = 100 < 250 < 1 000 = 10³, also zwischen 2 und 3.','Negativ ist lg b nur für Zahlen zwischen 0 und 1.','10²⁵ ist eine riesige Zahl mit 26 Stellen. lg 250 liegt zwischen 2 und 3.'],
+ hint:'Zwischen welchen Zehnerpotenzen liegt 250?',
+ lsg:'100 = 10² < 250 < 10³ = 1 000, also 2 < lg 250 < 3 (genau ≈ 2,398).'},
+{id:'m4-ex3-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Aussagen über lg',text:'Welche zwei Aussagen sind richtig?',
+ opts:['lg 1 = 0','lg(10ˣ) = x für jede reelle Zahl x','lg(−10) = −1','lg 20 = 2 · lg 10','lg 0 = 0'],
+ fb:['10⁰ = 1, also lg 1 = 0.','lg fragt nach der Hochzahl von 10. Bei 10ˣ ist das x.','Für negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv. lg 0,1 = −1.','2 · lg 10 = 2 = lg 100. lg 20 ≈ 1,301.','10⁰ = 1, nicht 0. Für 0 gibt es keinen Logarithmus.'],
+ hint:'lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',
+ lsg:'Richtig: lg 1 = 0 (denn 10⁰ = 1) und lg(10ˣ) = x.\nlg(−10) und lg 0 gibt es nicht. lg 20 ≈ 1,301, aber 2 · lg 10 = 2.'},
+{id:'m4-ex3-st-luecke',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Ohne Taschenrechner',text:'Bei der Gleichung 2 · 5ˣ = 250 ist der erste Schritt {{5ˣ = 125|10ˣ = 250|5ˣ = 248}}. Die Lösung ist x = {{3|25|50}}.',
+ fb:['Durch 2 dividieren: 250 : 2 = 125. Die Hochzahl gehört nur zu 5.','5³ = 125, also x = 3.'],
+ hint:'Zuerst durch 2 dividieren. 5 hoch wie viel ist 125?',
+ lsg:'2 · 5ˣ = 250 | : 2\n5ˣ = 125 = 5³\nx = 3'},
+{id:'m4-ex3-st-oldtimer',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ2',gk:'FA 5.1, FA 5.5',ti:'Oldtimer (Typ 2)',
+ text:'Ein Oldtimer ist heute 30 000 € wert. Sein Wert steigt pro Jahr um 4 %. Der Wert wird durch W(t) = 30 000 · 1,04ᵗ beschrieben (t in Jahren ab heute, W(t) in €).',teile:[
+ {text:'Wie viel ist der Oldtimer laut Modell in 10 Jahren wert? Runde auf ganze Euro.',f:'44407',u:'',tol:0.0002,pkt:1,lsg:'W(10) = 30 000 · 1,04¹⁰ ≈ 44 407 €',err:[['42000','Das wären immer 1 200 € pro Jahr, ohne Zinseszins. Exponentiell: 30 000 · 1,04¹⁰ ≈ 44 407 €.']]},
+ {text:'Nach wie vielen Jahren hat sich der Wert verdoppelt? Runde auf zwei Nachkommastellen.',f:'17.67',u:'',tol:0.0004,pkt:1,lsg:'30 000 · 1,04ᵗ = 60 000 | : 30 000\n1,04ᵗ = 2\nt = lg 2 : lg 1,04 ≈ 17,67',err:[['25','Das wären immer 4 % von 30 000 €, also 1 200 € pro Jahr. Exponentiell: t = lg 2 : lg 1,04 ≈ 17,67.']]},
+ {text:'Vor wie vielen Jahren war der Oldtimer laut Modell 20 000 € wert? Runde auf eine Nachkommastelle.',f:'10.3',u:'',tol:0.005,pkt:1,lsg:'30 000 · 1,04ᵗ = 20 000 | : 30 000\n1,04ᵗ = 2 : 3\nt = lg(2 : 3) : lg 1,04 ≈ −10,3\nt ist negativ: Das war vor etwa 10,3 Jahren.',err:[['-10.3','Richtig gerechnet: t ≈ −10,3. Gefragt ist, vor wie vielen Jahren, also 10,3.']]},
+ {typ:'mc',text:'Mit welcher Gleichung berechnet man, wann der Wert um 50 % gestiegen ist?',opts:['30 000 · 1,04ᵗ = 45 000','30 000 · 1,04ᵗ = 15 000','1,04ᵗ = 50','30 000 · 1,5ᵗ = 45 000','30 000 + 1,04 · t = 45 000'],fb:['','15 000 € wären die Hälfte. Um 50 % gestiegen: 30 000 · 1,5 = 45 000.','50 ist keine Prozentangabe als Faktor. Um 50 % gestiegen heißt auf das 1,5-Fache: 1,04ᵗ = 1,5.','Der Faktor pro Jahr bleibt 1,04. Nur das Ziel ist 45 000 €.','Das Modell ist exponentiell: 30 000 · 1,04ᵗ.'],pkt:1,lsg:'Um 50 % gestiegen: 30 000 · 1,5 = 45 000 €.\n30 000 · 1,04ᵗ = 45 000 (Lösung t ≈ 10,34 Jahre)'}],
+ hint:'Gleichung W(t) = Zielwert aufstellen, durch 30 000 dividieren, dann lg anwenden.'},
+/* Paket pk-m4-ex-log */
+{id:'m4-pk-ex3-lg',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'AG 2.1',ti:'Zehnerlogarithmen',text:'Ergänze die Tabelle ohne Taschenrechner.',
+ tab:[['Zahl b','lg b'],['1 000 000','?6'],['0,0001','?−4'],['10⁷','?7'],['100','?2'],['?0.01','−2'],['?10','1']],gen:0,
+ fb:['1 000 000 = 10⁶','0,0001 = 10⁻⁴','Die Hochzahl ist der Logarithmus.','100 = 10²','10⁻² = 0,01','10¹ = 10'],
+ fe:{1:[['4','Das Vorzeichen fehlt: 0,0001 = 10⁻⁴, also lg 0,0001 = −4.'],['-3','Zähle die Stellen nach dem Komma: 0,0001 = 10⁻⁴.']],4:[['-100','lg b = −2 heißt 10⁻² = b, also b = 0,01.']]},
+ hint:'Schreibe die Zahl als Zehnerpotenz. Die Hochzahl ist der Logarithmus.',
+ lsg:'1 000 000 = 10⁶: lg = 6\n0,0001 = 10⁻⁴: lg = −4\nlg 10⁷ = 7\n100 = 10²: lg = 2\nlg b = −2: b = 0,01\nlg b = 1: b = 10'},
+{id:'m4-pk-ex3-gleichungen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Gleichungen lösen',
+ text:'Löse die Gleichungen. Runde auf zwei Nachkommastellen.',teile:[
+ {text:'2ˣ = 40',f:'5.32',u:'',tol:0.001,pkt:1,lsg:'x = lg 40 : lg 2 ≈ 5,32\nKontrolle: 2⁵ = 32 < 40 < 64 = 2⁶',err:[['20','40 : 2 ist ohne Logarithmus. Richtig: x = lg 40 : lg 2 ≈ 5,32.'],['1.3','Das ist lg(40 : 2). Richtig ist lg 40 : lg 2 ≈ 5,32.']]},
+ {text:'1,5ˣ = 10',f:'5.68',u:'',tol:0.001,pkt:1,lsg:'x = lg 10 : lg 1,5 = 1 : 0,1761 ≈ 5,68',err:[['0.18','Das ist lg 1,5 : lg 10, verkehrt herum. Richtig ist lg 10 : lg 1,5 ≈ 5,68.']]},
+ {text:'0,8ˣ = 0,2',f:'7.21',u:'',tol:0.001,pkt:1,lsg:'x = lg 0,2 : lg 0,8 ≈ 7,21',err:[['-7.21','Beide Logarithmen sind negativ, der Quotient ist positiv: x ≈ 7,21.'],['0.25','0,2 : 0,8 ist ohne Logarithmus. Richtig: x = lg 0,2 : lg 0,8 ≈ 7,21.']]}],
+ hint:'aˣ = b hat die Lösung x = lg b : lg a.'},
+{id:'m4-pk-ex3-kapital',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Kapital',
+ text:'Ein Kapital von 8 000 € wird mit 3 % pro Jahr verzinst. Die Zinsen werden am Ende jedes Jahres gutgeschrieben und mitverzinst.',teile:[
+ {text:'Nach wie vielen Jahren wären es laut K(t) = 8 000 · 1,03ᵗ genau 12 000 €? Runde auf zwei Nachkommastellen.',f:'13.72',u:'',tol:0.0004,pkt:1,lsg:'8 000 · 1,03ᵗ = 12 000 | : 8 000\n1,03ᵗ = 1,5 | lg\nt = lg 1,5 : lg 1,03 ≈ 13,72',err:[['16.67','Das wären immer 240 € Zinsen pro Jahr, ohne Zinseszins. Richtig: t = lg 1,5 : lg 1,03 ≈ 13,72.']]},
+ {text:'Nach wie vielen ganzen Jahren sind es zum ersten Mal mehr als 12 000 €?',f:'14',u:'',tol:0.001,pkt:1,lsg:'Nach 13 Jahren: 8 000 · 1,03¹³ ≈ 11 748 €, nach 14 Jahren ≈ 12 101 €.\nAlso nach 14 Jahren.',err:[['13','Nach 13 Jahren sind es erst etwa 11 748 €. Erst nach 14 Jahren sind es mehr als 12 000 €.']]}],
+ hint:'Zuerst durch 8 000 dividieren, dann lg anwenden.'},
+{id:'m4-pk-ex3-bakterien',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.5',ti:'Bakterienkultur',
+ text:'In einer Nährlösung sind zu Beginn 200 Bakterien. Ihre Anzahl wächst pro Stunde um 30 %.',teile:[
+ {text:'Wie viele Bakterien sind es nach 5 Stunden? Runde auf ganze Zahlen.',f:'743',u:'',tol:0.002,pkt:1,lsg:'N(t) = 200 · 1,3ᵗ\nN(5) = 200 · 1,3⁵ ≈ 743',err:[['500','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: 200 · 1,3⁵ ≈ 743.']]},
+ {text:'Nach wie vielen Stunden sind es 1 000 Bakterien? Runde auf zwei Nachkommastellen.',f:'6.13',u:'',tol:0.001,pkt:1,lsg:'200 · 1,3ᵗ = 1 000 | : 200\n1,3ᵗ = 5 | lg\nt = lg 5 : lg 1,3 ≈ 6,13',err:[['13.33','Das wären immer 60 Bakterien mehr pro Stunde. Exponentiell: t = lg 5 : lg 1,3 ≈ 6,13.']]}],
+ hint:'Wachstum um 30 %: Faktor 1,3. Für die Zeit zuerst durch 200 dividieren.'},
+{id:'m4-pk-ex3-abnahme',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Wertverlust',
+ text:'Ein neues Auto kostet 30 000 €. Sein Wert sinkt pro Jahr um 12 %.',teile:[
+ {text:'Nach wie vielen Jahren wäre das Auto laut W(t) = 30 000 · 0,88ᵗ genau 10 000 € wert? Runde auf zwei Nachkommastellen.',f:'8.59',u:'',tol:0.0006,pkt:1,lsg:'30 000 · 0,88ᵗ = 10 000 | : 30 000\n0,88ᵗ = 1 : 3 | lg\nt = lg(1 : 3) : lg 0,88 ≈ 8,59',err:[['5.56','Das wären immer 3 600 € Wertverlust pro Jahr. Exponentiell: t = lg(1 : 3) : lg 0,88 ≈ 8,59.'],['-8.59','Beide Logarithmen sind negativ, der Quotient ist positiv: t ≈ 8,59.']]},
+ {text:'Nach wie vielen ganzen Jahren ist das Auto zum ersten Mal weniger als 10 000 € wert?',f:'9',u:'',tol:0.001,pkt:1,lsg:'Nach 8 Jahren: 30 000 · 0,88⁸ ≈ 10 789 €, nach 9 Jahren ≈ 9 494 €.\nAlso nach 9 Jahren.',err:[['8','Nach 8 Jahren ist das Auto noch etwa 10 789 € wert. Erst nach 9 Jahren weniger als 10 000 €.']]}],
+ hint:'Abnahme um 12 %: Faktor 0,88. Zuerst durch 30 000 dividieren.'},
+{id:'m4-pk-ex3-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1, FA 5.5',ti:'Lösungen von Exponentialgleichungen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Die Gleichung 4ˣ = 64 hat die Lösung x = 3.','Die Lösung der Gleichung 0,5ˣ = 8 ist negativ.','Die Gleichung 2ˣ = −4 hat die Lösung x = −2.','Es gilt lg 50 : lg 2 = lg 25.','Die Lösung der Gleichung 10ˣ = 0,5 ist positiv.'],
+ fb:['4³ = 64.','0,5⁻³ = 2³ = 8, also x = −3.','2ˣ ist immer positiv, die Gleichung hat keine Lösung. 2⁻² = 0,25.','Man darf die Logarithmen nicht zusammenfassen: lg 50 : lg 2 ≈ 5,64, lg 25 ≈ 1,40.','0,5 liegt zwischen 0 und 1, darum ist lg 0,5 ≈ −0,30 negativ.'],
+ hint:'Prüfe mit Zehnerpotenzen oder durch Einsetzen.',
+ lsg:'Richtig: 4³ = 64, und 0,5⁻³ = 8 (Lösung x = −3).\n2ˣ = −4 hat keine Lösung. lg 50 : lg 2 ≈ 5,64 ≠ lg 25. 10ˣ = 0,5 hat die negative Lösung x ≈ −0,30.'},
+{id:'m4-pk-ex3-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'AG 2.1, FA 5.5',ti:'Gleichung und Lösung',text:'Ordne den beiden Gleichungen jeweils die passende Lösung aus A bis D zu.',
+ paare:[['0,5ˣ = 8','x = −3'],['10ˣ = 0,01','x = −2']],extra:['x = 3','x = 2'],
+ hint:'Schreibe die rechte Seite als Potenz derselben Basis.',
+ lsg:'0,5ˣ = 8: 0,5⁻³ = 2³ = 8, also x = −3\n10ˣ = 0,01 = 10⁻², also x = −2\nx = 3 und x = 2 wären Vorzeichenfehler.'},
+{id:'m4-pk-ex3-t2',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.3, FA 5.5',ti:'Wachsende Stadt (Typ 2)',
+ text:'Eine Stadt hatte Anfang 2025 genau 1,2 Millionen Einwohner. Die Einwohnerzahl wächst pro Jahr um 1,5 %. Sie wird durch E(t) = 1,2 · 1,015ᵗ beschrieben (t in Jahren ab Anfang 2025, E(t) in Millionen).',teile:[
+ {text:'Wie viele Millionen Einwohner sagt das Modell für Anfang 2035 voraus? Runde auf drei Nachkommastellen.',f:'1.393',u:'',tol:0.0004,pkt:1,lsg:'E(10) = 1,2 · 1,015¹⁰ ≈ 1,393 Millionen',err:[['1.38','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: 1,2 · 1,015¹⁰ ≈ 1,393.']]},
+ {text:'Nach wie vielen Jahren hat die Stadt laut Modell 1,5 Millionen Einwohner? Runde auf eine Nachkommastelle.',f:'15',u:'',tol:0.004,pkt:1,lsg:'1,2 · 1,015ᵗ = 1,5 | : 1,2\n1,015ᵗ = 1,25 | lg\nt = lg 1,25 : lg 1,015 ≈ 15,0\nAlso etwa Anfang 2040.',err:[['16.7','Das wären immer 18 000 Einwohner mehr pro Jahr. Exponentiell: t = lg 1,25 : lg 1,015 ≈ 15,0.']]},
+ {text:'Um wie viel Prozent pro Jahr müsste die Stadt wachsen, damit sie schon Anfang 2035 1,5 Millionen Einwohner hat? Runde auf zwei Nachkommastellen.',f:'2.26',u:'',tol:0.003,pkt:1,lsg:'1,2 · a¹⁰ = 1,5\na¹⁰ = 1,25\na = ¹⁰√1,25 ≈ 1,0226: etwa 2,26 % pro Jahr',err:[['2.5','25 % : 10 = 2,5 % ist zu viel: Mit Zinseszins reicht a = ¹⁰√1,25 ≈ 1,0226, also 2,26 %.']]},
+ {typ:'mc',text:'Was gibt der Wert 1,2 · 1,015⁻⁵ ≈ 1,114 im Sachzusammenhang an?',opts:['die Einwohnerzahl Anfang 2020 in Millionen, wenn das Modell auch rückwärts gilt','die Einwohnerzahl Anfang 2030 in Millionen','die Abnahme der Einwohnerzahl in 5 Jahren in Millionen','die jährliche Zunahme der Einwohnerzahl in Millionen','den Zeitpunkt, zu dem die Stadt 1,114 Millionen Einwohner haben wird'],fb:['','2030 wäre t = 5 mit positiver Hochzahl: 1,2 · 1,015⁵.','Das Ergebnis ist eine Einwohnerzahl, keine Abnahme.','Die jährliche Zunahme ist am Anfang 1,5 % von 1,2 Millionen, also 18 000.','t = −5 ist ein Zeitpunkt in der Vergangenheit, das Ergebnis ist eine Einwohnerzahl.'],pkt:1,lsg:'t = −5 ist Anfang 2020. 1,2 · 1,015⁻⁵ ≈ 1,114: Laut Modell hatte die Stadt damals etwa 1,114 Millionen Einwohner.'}],
+ hint:'t = 10 ist Anfang 2035. Für die Zeit zuerst durch 1,2 dividieren, dann lg anwenden.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -8862,6 +8979,77 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-ex2-st-2aus5",
      "m4-ex2-st-luecke",
      "m4-ex2-st-luftdruck"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-ex-log",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.",
+  "titel": "Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
+  "beschr": "Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, GeoGebra und TI-Nspire. Etwa 30 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Im ersten Lernpfad haben wir durch Probieren herausgefunden: 20 000 € sind es nach 14 bis 15 Jahren. **Welche Gleichung muss man lösen, um die Zeit genau zu berechnen? Warum hilft keine der bekannten Umformungen?**\n\n[[Klick]]\n\n~ 10 000 · 1,05ᵗ = 20 000 | : 10 000\n~ 1,05ᵗ = 2\n\n[[Bild lg-sparbuch]]\n\nDie Unbekannte t steht in der Hochzahl. Bisher hatten wir für jede Rechenart eine Umkehrung:\n\n| Gleichung | Umkehrung |\n| 5 + x = 9 | − 5 |\n| 3 · x = 12 | : 3 |\n| x² = 16 | √ |\n| 2ˣ = 16 | ? |\n\nBei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**.\n\nIn diesem kurzen Lernpfad lernst du den Zehnerlogarithmus kennen und löst damit Gleichungen, bei denen die Unbekannte in der Hochzahl steht."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Zehnerlogarithmus",
+    "text": "In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**\n\n[[Klick]]\n\n[[Animation lgleiter]]\n\n10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3: lg 1 000 = 3. Die Zahl 500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert lg 500 ≈ 2,699, denn 10[[^2,699]] ≈ 500.\n\n| Zahl b | als Zehnerpotenz | lg b |\n| 0,01 | 10⁻² | −2 |\n| 0,1 | 10⁻¹ | −1 |\n| 1 | 10⁰ | 0 |\n| 10 | 10¹ | 1 |\n| 100 | 10² | 2 |\n| 1 000 | 10³ | 3 |\n\n> **Zehnerlogarithmus**\n> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:\n> ~ lg b = x  ⇔  10ˣ = b  (b > 0)\n> Zahlen zwischen zwei Zehnerpotenzen haben einen Logarithmus zwischen den beiden Hochzahlen.\n> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.\n\nAuf dem Taschenrechner heißt lg meist log.\n\n**Kurz nachgedacht:** **Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**\n\n[[Klick]]\n\n75 000 liegt zwischen 10 000 = 10⁴ und 100 000 = 10⁵, also liegt lg 75 000 zwischen 4 und 5 (genau ≈ 4,875). 0,5 liegt zwischen 0,1 = 10⁻¹ und 1 = 10⁰, also liegt lg 0,5 zwischen −1 und 0 (genau ≈ −0,301)."
+   },
+   {
+    "typ": "text",
+    "titel": "Exponentialgleichungen lösen",
+    "text": "Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**\n\n[[Klick]]\n\nMan wendet auf beiden Seiten lg an. Dabei hilft eine Regel: Die Hochzahl wird zum Faktor.\n\n~ lg(aˣ) = x · lg a\n\nDamit:\n\n~ 1,05ᵗ = 2 | lg\n~ t · lg 1,05 = lg 2 | : lg 1,05\n~ t = [[lg 2 | lg 1,05]] ≈ 14,2\n\nNach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €, wie beim Probieren.\n\n**Warum gilt die Regel?** Jede positive Zahl lässt sich als Zehnerpotenz schreiben: 1,05 ≈ 10[[^0,0212]], denn lg 1,05 ≈ 0,0212. Beim Potenzieren werden die Hochzahlen multipliziert: 1,05ᵗ ≈ (10[[^0,0212]])ᵗ = 10[[^0,0212 · t]]. Die Hochzahl von 10 ist also t · lg 1,05, und genau das ist lg(1,05ᵗ).\n\n> **Exponentialgleichung aˣ = b lösen**\n> Auf beiden Seiten lg anwenden, die Hochzahl wird zum Faktor: x · lg a = lg b.\n> ~ x = [[lg b | lg a]]  (a > 0, a ≠ 1, b > 0)\n> In Worten: Logarithmus der rechten Seite durch Logarithmus der Basis.\n\n**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05). Man darf die beiden Logarithmen nicht zusammenfassen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Logarithmus und einfache Gleichungen",
+    "aufgaben": [
+     "m4-ex3-lg",
+     "m4-ex3-zwischen",
+     "m4-ex3-loesen",
+     "m4-ex3-rechnung",
+     "m4-ex3-sparbuch"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Anfangswert",
+    "text": "Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg, Halbwertszeit 5 Stunden). **Wann sind nur noch 10 mg Koffein im Körper?**\n\n[[Klick]]\n\n~ 100 · 0,8706ᵗ = 10 | : 100\n~ 0,8706ᵗ = 0,1 | lg\n~ t · lg 0,8706 = lg 0,1 | : lg 0,8706\n~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6\n\nNach etwa 16,6 Stunden sind nur noch 10 mg im Körper. Beide Logarithmen sind negativ, der Quotient ist positiv.\n\n[[Bild lg-koffein]]\n\n> **Gleichung c · aˣ = b lösen**\n> Zuerst durch c dividieren, dann lg anwenden:\n> ~ aˣ = [[b | c]]\n> ~ x = [[lg(b : c) | lg a]]\n\n**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Der natürliche Logarithmus und Technologie",
+    "text": "Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**\n\n[[Klick]]\n\nln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im Lernpfad „Zeiten berechnen und die Basis e“. Die Regel gilt genauso, ln(aˣ) = x · ln a:\n\n~ t = [[ln 2 | ln 1,05]] ≈ [[0,6931 | 0,04879]] ≈ 14,2\n\nDas Ergebnis ist dasselbe. Für Gleichungen ist es egal, ob man lg oder ln verwendet. Nur mischen darf man nicht.\n\n> **lg oder ln**\n> ~ x = [[lg b | lg a]] = [[ln b | ln a]]\n> Beide liefern dieselbe Lösung von aˣ = b.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(1.05^t = 2, t), dann mit ≈ als Dezimalzahl, oder NLöse(1.05^t = 2, t) |\n| TI-Nspire CAS | solve(1.05^t=2,t) |\n\nBeide liefern t ≈ 14,2. Zur Kontrolle kann man auch den Logarithmus zur Basis 1,05 direkt eingeben: in GeoGebra log(1.05, 2), im TI-Nspire mit der Vorlage für den Logarithmus mit Basis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Gleichungen mit Anfangswert",
+    "aufgaben": [
+     "m4-ex3-bakterien",
+     "m4-ex3-gleichungen",
+     "m4-ex3-umformung",
+     "m4-ex3-ln"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild lg-strahl]]\n\n| Begriff | Bedeutung |\n| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |\n| lg 1 000 = 3 | denn 10³ = 1 000 |\n| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |\n| ln b | Logarithmus zur Basis e ≈ 2,718 |\n| Regel | lg(aˣ) = x · lg a, ebenso mit ln |\n\n| Gleichung | Lösung |\n| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |\n| c · aˣ = b | zuerst durch c dividieren, dann wie oben |\n\n[[Bild lg-sparbuch]]\n\n**Typische Fehler:** lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ex3-st-lg",
+     "m4-ex3-st-2aus5",
+     "m4-ex3-st-luecke",
+     "m4-ex3-st-oldtimer"
     ]
    }
   ]
@@ -17152,6 +17340,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-ex-log",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Logarithmus und Exponentialgleichungen",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Logarithmus und Exponentialgleichungen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Zehnerlogarithmen ohne Taschenrechner, Gleichungen lösen, Kapital, Bakterien, Wertverlust), dann Typ 1 zu Lösungen von Exponentialgleichungen und eine Typ-2-Aufgabe.",
+  "aufgaben": [
+   "m4-pk-ex3-lg",
+   "m4-pk-ex3-gleichungen",
+   "m4-pk-ex3-kapital",
+   "m4-pk-ex3-bakterien",
+   "m4-pk-ex3-abnahme",
+   "m4-pk-ex3-2aus5",
+   "m4-pk-ex3-zuord",
+   "m4-pk-ex3-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
@@ -22133,6 +22339,64 @@ ANIM.extau={unter:'Graph von f(x) = c · aˣ. Stell den Faktor a und den Startpu
     pd.className='par-d '+(ab?'kein':'ok');pd.textContent=`Egal wo du startest: Nach ${ab?'einer Halbwertszeit ist der Wert halb so groß':'einer Verdopplungszeit ist der Wert doppelt so groß'}. Es gilt a^τ = ${ab?'0,5':'2'}.`}
   mal()}};
 
+/* ---------- patch147: M4 Exponentialfunktionen, Lernpfad 3 „Logarithmus: Exponentialgleichungen lösen“ (Johannes 26.12., 16:37) ----------
+   „Log nur kurz: wie man mit Log Gleichungen mit der Unbekannten im Exponenten löst, Zehnerlogarithmus schön erklären“.
+   Wie in seinem Heft (27.11.): Umkehroperationen 5 + x = 9 → x² = 16 → 2ˣ = 16, Logarithmus = Hochzahl, ln-Variante.
+   ANIM.lgleiter (Zehnerleiter: jede Sprosse mal 10, ein Kletterer zeigt lg b), Bilder lg-… (Graphen mit Lösung der Gleichung). */
+function lgZahl(b){if(b<=0)return '0';const e=Math.floor(Math.log10(b)+1e-9),d=Math.max(0,2-e),p=Math.pow(10,e-2),r=Math.round(b/p)*p;return abZ(r,d)}
+function lgBild(art){let s='';
+  if(art==='sparbuch'){const F=lfAx({x0:0,x1:20,y0:0,y1:30000,ux:13,uy:0.0078,ox:62,oy:262,gx:1,gy:2500,lx:5,ly:10000,fs:13,xn:'t in Jahren',yn:'K(t) in €'}),X=F.X,Y=F.Y;s=F.s;const t=Math.log(2)/Math.log(1.05);
+    s+=svgL(X(0),Y(20000),X(20),Y(20000),LF_R,2,'7 5')+abT(X(0.6),Y(20000)-8,'20 000 €',{s:13,c:LF_R,a:'start'});
+    s+=exKurve(X,Y,x=>10000*Math.pow(1.05,x),0,20,0,30000,LF_B,3);
+    s+=svgL(X(t),Y(20000),X(t),Y(0),'#555',1.5,'4 4')+lfP(X,Y,[t,20000],'#222',5)+abT(X(t)-6,Y(0)-10,'t ≈ 14,2',{s:13,a:'end'});
+    s+=abT(X(1),Y(25500),'K(t) = 10 000 · 1,05ᵗ',{s:13,c:LF_B,a:'start'});
+    return s}
+  if(art==='koffein'){const F=lfAx({x0:0,x1:24,y0:0,y1:110,ux:11.5,uy:2.1,ox:44,oy:262,gx:1,gy:10,lx:4,ly:25,fs:13,xn:'t in h',yn:'Koffein in mg'}),X=F.X,Y=F.Y;s=F.s;const t=Math.log(0.1)/Math.log(0.8706);
+    s+=svgL(X(0),Y(10),X(24),Y(10),LF_R,2,'7 5')+abT(X(0.5),Y(10)-8,'10 mg',{s:13,c:LF_R,a:'start'});
+    s+=exKurve(X,Y,x=>100*Math.pow(0.8706,x),0,24,0,110,LF_B,3);
+    s+=svgL(X(t),Y(10),X(t),Y(0),'#555',1.5,'4 4')+lfP(X,Y,[t,10],'#222',5)+abT(X(t)+6,Y(10)-12,'t ≈ 16,6',{s:13,a:'start'});
+    s+=abT(X(4.2),Y(100*Math.pow(0.8706,4.2))-14,'K(t) = 100 · 0,8706ᵗ',{s:13,c:LF_B,a:'start'});
+    return s}
+  if(art==='strahl'){const x0=24,dx=48,E=[-2,-1,0,1,2,3,4],Z=['0,01','0,1','1','10','100','1 000','10 000'],X=e=>x0+(e+2)*dx;
+    s+=svgT(8,22,'Zahl b',{s:13,b:1})+svgT(8,146,'lg b',{s:13,b:1});
+    s+=svgL(X(-2)-10,58,X(4)+16,58,'#333',1.6)+svgL(X(-2)-10,98,X(4)+16,98,'#333',1.6);
+    E.forEach((e,i)=>{s+=svgL(X(e),52,X(e),64,'#333',1.6)+svgL(X(e),92,X(e),104,'#333',1.6)+svgT(X(e),46,Z[i],{s:13,a:'middle'})+svgT(X(e),122,abZ(e,0),{s:14,a:'middle',b:1});
+      if(i<E.length-1)s+=exPfeil(X(e)+8,72,X(e+1)-8,72,LF_R,1.6)+abT(X(e)+dx/2,86,'· 10',{s:11,c:LF_R,a:'middle'})});
+    const k=Math.log10(500);s+=svgL(X(k),58,X(k),66,LF_B,2.2)+svgL(X(k),90,X(k),98,LF_B,2.2)+`<circle cx="${f1(X(k))}" cy="58" r="4.5" fill="${LF_B}"/><circle cx="${f1(X(k))}" cy="98" r="4.5" fill="${LF_B}"/>`;
+    s+=abT(X(k),146,'500 → lg 500 ≈ 2,7',{s:13,c:LF_B,a:'middle'});
+    return s}
+  return s}
+/* ---------- Animation: die Zehnerleiter ---------- */
+ANIM.lgleiter={unter:'Die Zehnerleiter: Jede Sprosse höher heißt mal 10. Stell mit dem Regler eine Zahl b ein. Der Kletterer steht auf der Höhe lg b, also bei der Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten.',init(box){
+  box.classList.add('par');let k=Math.log10(500);
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d ok';inf.append(pf,ps,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sk=animSlider(c1,'Zahl b',-2,5,0.001,k,v=>'b = '+lgZahl(Math.pow(10,+v)),v=>{k=+v;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['1 000',3],['500',Math.log10(500)],['2',Math.log10(2)],['0,1',-1],['75 000',Math.log10(75000)]].forEach(([n,v])=>animBtn(c2,n,()=>Sk.set(v)));
+  const Z=['0,01','0,1','1','10','100','1\u00a0000','10\u00a0000','100\u00a0000'],H=['10⁻²','10⁻¹','10⁰','10¹','10²','10³','10⁴','10⁵'];
+  function mal(){const Y=e=>318-(e+2)*41,xl=88,xr=130,xm=(xl+xr)/2;let s='';
+    s+=svgT(xl-10,18,'Zahl',{s:14,b:1,a:'end'})+svgT(xr+10,18,'Hochzahl',{s:14,b:1,a:'start'});
+    s+=svgL(xl,Y(-2)+14,xl,Y(5)-10,'#8d6e63',5)+svgL(xr,Y(-2)+14,xr,Y(5)-10,'#8d6e63',5);
+    for(let e=-2;e<=5;e++){s+=svgL(xl,Y(e),xr,Y(e),'#a1887f',4)+svgT(xl-10,Y(e)+5,Z[e+2],{s:15,a:'end'})+svgT(xr+10,Y(e)+5,H[e+2],{s:15,a:'start'});
+      if(e<5)s+=abT(xr+52,Y(e)-15,'· 10',{s:12,c:LF_R,a:'start'})+exPfeil(xr+46,Y(e)-6,xr+46,Y(e+1)+6,LF_R,1.4)}
+    const y=Y(k),b=Math.pow(10,k),ganz=Math.abs(k-Math.round(k))<0.0006;
+    s+=svgL(xl-4,y,xr+4,y,LF_B,2.4,'5 3');
+    /* Kletterer */
+    s+=`<g stroke="${LF_R}" stroke-width="3" stroke-linecap="round" fill="none"><path d="M${f1(xm)},${f1(y-6)} L${f1(xm)},${f1(y+10)}"/><path d="M${f1(xm)},${f1(y-2)} L${f1(xl+2)},${f1(y-9)} M${f1(xm)},${f1(y-2)} L${f1(xr-2)},${f1(y-9)}"/><path d="M${f1(xm)},${f1(y+10)} L${f1(xm-8)},${f1(y+21)} M${f1(xm)},${f1(y+10)} L${f1(xm+8)},${f1(y+21)}"/></g>`;
+    s+=`<circle cx="${f1(xm)}" cy="${f1(y-15)}" r="8.5" fill="#ffe0b2" stroke="#6d4c41" stroke-width="1.5"/><circle cx="${f1(xm-3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><circle cx="${f1(xm+3)}" cy="${f1(y-17)}" r="1.2" fill="#333"/><path d="M${f1(xm-3.5)},${f1(y-12.5)} Q${f1(xm)},${f1(y-9.5)} ${f1(xm+3.5)},${f1(y-12.5)}" fill="none" stroke="#333" stroke-width="1.2"/>`;
+    const yb=Math.max(30,Math.min(312,y));
+    s+=`<rect x="214" y="${f1(yb-24)}" width="112" height="48" rx="8" fill="#eef4fb" stroke="${LF_B}" stroke-width="1.6"/>`+svgT(222,yb-4,'b = '+lgZahl(b),{s:15,b:1,c:LF_B})+svgT(222,yb+17,(ganz?'lg b = ':'lg b ≈ ')+abZ(ganz?Math.round(k):k,2),{s:15,b:1,c:LF_B});
+    const al=`Zehnerleiter. Die Zahl ${lgZahl(b)} steht auf der Höhe ${abZ(k,2)}, also lg ${lgZahl(b)} ≈ ${abZ(k,2)}.`;
+    gd.innerHTML=`<svg viewBox="0 0 332 340" width="332" height="340" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    const z=lgZahl(b),u=Math.floor(k+1e-9);
+    pf.textContent=ganz?`lg ${z} = ${abZ(Math.round(k),0)}`:`lg ${z} ≈ ${abZ(k,2)}`;
+    ps.textContent=ganz?`${z} = 10 hoch ${abZ(Math.round(k),0)}: Die Zahl steht genau auf einer Sprosse.`:`10 hoch ${abZ(k,2)} ≈ ${z}. Die Zahl liegt zwischen ${Z[u+2]} und ${Z[u+3]}, darum liegt lg ${z} zwischen ${abZ(u,0)} und ${abZ(u+1,0)}.`;
+    pd.textContent='Jede Sprosse höher heißt mal 10. Der Logarithmus lg b sagt, auf welcher Höhe b auf der Zehnerleiter steht.'}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -22341,6 +22605,9 @@ const BILDER={
  'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
  'ex2-lsg-t-tau':{w:330,h:300,alt:'Lösungsskizze: c = 80 auf der senkrechten Achse. Bei 40 = 80 : 2 waagrecht zum Graphen und hinunter: t = 3, die Halbwertszeit. Bei 20 = 80 : 4 ist t = 6, also zwei Halbwertszeiten. Klammern: zweimal τ = 3.',svg:()=>ex2Bild('lsg-t-tau')},
  'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
+ 'lg-sparbuch':{w:340,h:300,alt:'Graph von K(t) = 10 000 · 1,05 hoch t für t von 0 bis 20 Jahre. Rot gestrichelt die waagrechte Linie bei 20 000 €. Der Graph schneidet sie bei t ≈ 14,2.',svg:()=>lgBild('sparbuch')},
+ 'lg-koffein':{w:340,h:300,alt:'Graph von K(t) = 100 · 0,8706 hoch t für t von 0 bis 24 Stunden. Rot gestrichelt die waagrechte Linie bei 10 mg. Der Graph schneidet sie bei t ≈ 16,6.',svg:()=>lgBild('koffein')},
+ 'lg-strahl':{w:340,h:156,alt:'Zwei Zahlenstrahlen untereinander. Oben die Zahlen 0,01; 0,1; 1; 10; 100; 1 000; 10 000 in gleichen Abständen, von einer zur nächsten jeweils mal 10. Unten ihre Zehnerlogarithmen −2, −1, 0, 1, 2, 3, 4. Blau markiert: 500 liegt zwischen 100 und 1 000, lg 500 ≈ 2,7.',svg:()=>lgBild('strahl')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -23257,7 +23524,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -24211,6 +24478,7 @@ const SK_FOTO = {
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
   extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
+  lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },

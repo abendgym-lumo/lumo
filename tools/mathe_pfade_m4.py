@@ -1704,6 +1704,159 @@ PFADE.append({'id': 'v-m4-ex-halbwert', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Schok
                         '(Tabelle zurückrechnen oder zwei Gleichungen dividieren), mit GeoGebra und TI-Nspire (FA 5.3, 5.5). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 12  Exponentialfunktionen 3: Logarithmus, Exponentialgleichungen lösen (FA 5.5 Werkzeug, AG 2.1 Anmerkung), Johannes 26.12.2026, 16:37
+#     („Log nur kurz: wie man mit Log Gleichungen mit der Unbekannten im Exponenten löst, Zehnerlogarithmus schön erklären, sonst nichts
+#     von log/ln“; Lernpfad 3 seiner Aufteilung, möglichst kurz). Aufbau wie OneNote M4Normal_Sicherung26 › 27.11. „1.6 Logarithmen“:
+#     Umkehroperationen 5 + x = 9 → x² = 16 → 2ˣ = 16, Logarithmus = Hochzahl, ln-Variante. Keine Rechenregeln außer lg(aˣ) = x · lg a.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lena hat 10 000 € mit 5 % Zinsen pro Jahr angelegt. Im ersten Lernpfad haben wir durch Probieren herausgefunden: 20 000 € sind es nach 14 bis 15 Jahren. **Welche Gleichung muss man lösen, um die Zeit genau zu berechnen? Warum hilft keine der bekannten Umformungen?**
+
+[[Klick]]
+
+~ 10 000 · 1,05ᵗ = 20 000 | : 10 000
+~ 1,05ᵗ = 2
+
+[[Bild lg-sparbuch]]
+
+Die Unbekannte t steht in der Hochzahl. Bisher hatten wir für jede Rechenart eine Umkehrung:
+
+| Gleichung | Umkehrung |
+| 5 + x = 9 | − 5 |
+| 3 · x = 12 | : 3 |
+| x² = 16 | √ |
+| 2ˣ = 16 | ? |
+
+Bei 2ˣ = 16 fragt man: 2 hoch wie viel ist 16? Die Antwort ist 4. Diese Frage nach der Hochzahl beantwortet der **Logarithmus**.
+
+In diesem kurzen Lernpfad lernst du den Zehnerlogarithmus kennen und löst damit Gleichungen, bei denen die Unbekannte in der Hochzahl steht.""")
+
+T('Der Zehnerlogarithmus', """In der Animation steht jede Zahl auf ihrer Höhe auf der „Zehnerleiter“. **Zehn hoch wie viel ist 1 000? Und zehn hoch wie viel ist 500?**
+
+[[Klick]]
+
+[[Animation lgleiter]]
+
+10³ = 1 000, also ist der Zehnerlogarithmus von 1 000 gleich 3: lg 1 000 = 3. Die Zahl 500 liegt zwischen 100 = 10² und 1 000 = 10³, also liegt lg 500 zwischen 2 und 3. Der Taschenrechner (Taste log) liefert lg 500 ≈ 2,699, denn 10[[^2,699]] ≈ 500.
+
+| Zahl b | als Zehnerpotenz | lg b |
+| 0,01 | 10⁻² | −2 |
+| 0,1 | 10⁻¹ | −1 |
+| 1 | 10⁰ | 0 |
+| 10 | 10¹ | 1 |
+| 100 | 10² | 2 |
+| 1 000 | 10³ | 3 |
+
+> **Zehnerlogarithmus**
+> lg b ist die Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten:
+> ~ lg b = x  ⇔  10ˣ = b  (b > 0)
+> Zahlen zwischen zwei Zehnerpotenzen haben einen Logarithmus zwischen den beiden Hochzahlen.
+> Für 0 und negative Zahlen gibt es keinen Logarithmus, denn 10ˣ ist immer positiv.
+
+Auf dem Taschenrechner heißt lg meist log.
+
+**Kurz nachgedacht:** **Zwischen welchen ganzen Zahlen liegen lg 75 000 und lg 0,5?**
+
+[[Klick]]
+
+75 000 liegt zwischen 10 000 = 10⁴ und 100 000 = 10⁵, also liegt lg 75 000 zwischen 4 und 5 (genau ≈ 4,875). 0,5 liegt zwischen 0,1 = 10⁻¹ und 1 = 10⁰, also liegt lg 0,5 zwischen −1 und 0 (genau ≈ −0,301).""")
+
+T('Exponentialgleichungen lösen', """Zurück zu Lena: 1,05ᵗ = 2. **Wie bekommt man t aus der Hochzahl heraus?**
+
+[[Klick]]
+
+Man wendet auf beiden Seiten lg an. Dabei hilft eine Regel: Die Hochzahl wird zum Faktor.
+
+~ lg(aˣ) = x · lg a
+
+Damit:
+
+~ 1,05ᵗ = 2 | lg
+~ t · lg 1,05 = lg 2 | : lg 1,05
+~ t = [[lg 2 | lg 1,05]] ≈ 14,2
+
+Nach etwa 14,2 Jahren wären es 20 000 €. Weil die Zinsen erst am Ende jedes Jahres dazukommen, sind es nach 15 Jahren zum ersten Mal mehr als 20 000 €, wie beim Probieren.
+
+**Warum gilt die Regel?** Jede positive Zahl lässt sich als Zehnerpotenz schreiben: 1,05 ≈ 10[[^0,0212]], denn lg 1,05 ≈ 0,0212. Beim Potenzieren werden die Hochzahlen multipliziert: 1,05ᵗ ≈ (10[[^0,0212]])ᵗ = 10[[^0,0212 · t]]. Die Hochzahl von 10 ist also t · lg 1,05, und genau das ist lg(1,05ᵗ).
+
+> **Exponentialgleichung aˣ = b lösen**
+> Auf beiden Seiten lg anwenden, die Hochzahl wird zum Faktor: x · lg a = lg b.
+> ~ x = [[lg b | lg a]]  (a > 0, a ≠ 1, b > 0)
+> In Worten: Logarithmus der rechten Seite durch Logarithmus der Basis.
+
+**Typischer Fehler:** [[lg 2 | lg 1,05]] ist nicht lg(2 : 1,05). Man darf die beiden Logarithmen nicht zusammenfassen.""")
+
+A('Übung 1: Logarithmus und einfache Gleichungen', ['m4-ex3-lg', 'm4-ex3-zwischen', 'm4-ex3-loesen', 'm4-ex3-rechnung', 'm4-ex3-sparbuch'])
+
+T('Gleichungen mit Anfangswert', """Koffein: K(t) = 100 · 0,8706ᵗ (t in Stunden, K(t) in mg, Halbwertszeit 5 Stunden). **Wann sind nur noch 10 mg Koffein im Körper?**
+
+[[Klick]]
+
+~ 100 · 0,8706ᵗ = 10 | : 100
+~ 0,8706ᵗ = 0,1 | lg
+~ t · lg 0,8706 = lg 0,1 | : lg 0,8706
+~ t = [[lg 0,1 | lg 0,8706]] ≈ 16,6
+
+Nach etwa 16,6 Stunden sind nur noch 10 mg im Körper. Beide Logarithmen sind negativ, der Quotient ist positiv.
+
+[[Bild lg-koffein]]
+
+> **Gleichung c · aˣ = b lösen**
+> Zuerst durch c dividieren, dann lg anwenden:
+> ~ aˣ = [[b | c]]
+> ~ x = [[lg(b : c) | lg a]]
+
+**Typischer Fehler:** 100 · 0,8706ᵗ ist nicht 87,06ᵗ. Die Hochzahl gehört nur zu 0,8706, darum zuerst durch 100 dividieren.""")
+
+T('Der natürliche Logarithmus und Technologie', """Auf dem Taschenrechner gibt es neben log auch ln. **Liefert ln für 1,05ᵗ = 2 dasselbe Ergebnis?**
+
+[[Klick]]
+
+ln ist der **natürliche Logarithmus**, der Logarithmus zur Basis e ≈ 2,718. Mehr zur Zahl e kommt im Lernpfad „Zeiten berechnen und die Basis e“. Die Regel gilt genauso, ln(aˣ) = x · ln a:
+
+~ t = [[ln 2 | ln 1,05]] ≈ [[0,6931 | 0,04879]] ≈ 14,2
+
+Das Ergebnis ist dasselbe. Für Gleichungen ist es egal, ob man lg oder ln verwendet. Nur mischen darf man nicht.
+
+> **lg oder ln**
+> ~ x = [[lg b | lg a]] = [[ln b | ln a]]
+> Beide liefern dieselbe Lösung von aˣ = b.
+
+| Werkzeug | Eingabe |
+| GeoGebra CAS | Löse(1.05^t = 2, t), dann mit ≈ als Dezimalzahl, oder NLöse(1.05^t = 2, t) |
+| TI-Nspire CAS | solve(1.05^t=2,t) |
+
+Beide liefern t ≈ 14,2. Zur Kontrolle kann man auch den Logarithmus zur Basis 1,05 direkt eingeben: in GeoGebra log(1.05, 2), im TI-Nspire mit der Vorlage für den Logarithmus mit Basis.""")
+
+A('Übung 2: Gleichungen mit Anfangswert', ['m4-ex3-bakterien', 'm4-ex3-gleichungen', 'm4-ex3-umformung', 'm4-ex3-ln'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild lg-strahl]]
+
+| Begriff | Bedeutung |
+| lg b | Hochzahl, mit der man 10 potenzieren muss, um b zu erhalten |
+| lg 1 000 = 3 | denn 10³ = 1 000 |
+| lg 1 = 0, lg 0,1 = −1 | denn 10⁰ = 1, 10⁻¹ = 0,1 |
+| ln b | Logarithmus zur Basis e ≈ 2,718 |
+| Regel | lg(aˣ) = x · lg a, ebenso mit ln |
+
+| Gleichung | Lösung |
+| aˣ = b | x = [[lg b | lg a]] = [[ln b | ln a]] |
+| c · aˣ = b | zuerst durch c dividieren, dann wie oben |
+
+[[Bild lg-sparbuch]]
+
+**Typische Fehler:** lg 2 : lg 1,05 zu lg(2 : 1,05) zusammenfassen. Bei c · aˣ den Anfangswert c mit a zusammenfassen. lg einer negativen Zahl oder von 0 berechnen wollen.""")
+
+A('Selbsttest', ['m4-ex3-st-lg', 'm4-ex3-st-2aus5', 'm4-ex3-st-luecke', 'm4-ex3-st-oldtimer'])
+
+PFADE.append({'id': 'v-m4-ex-log', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Zehnerleiter (Animation), Zehnerlogarithmus, Exponentialgleichungen mit lg, Anfangswert, ln und Technologie.',
+              'titel': 'Exponentialfunktionen: Logarithmus und Exponentialgleichungen',
+              'beschr': 'Kurz und nur das Nötige: Frage nach der Hochzahl (2ˣ = 16), Zehnerlogarithmus auf der Zehnerleiter (Animation), lg b zwischen zwei ganzen Zahlen, '
+                        'Regel lg(aˣ) = x · lg a, Exponentialgleichungen aˣ = b und c · aˣ = b lösen (Lenas 20 000 €, Koffein), natürlicher Logarithmus ln, '
+                        'GeoGebra und TI-Nspire. Etwa 30 Minuten.',
+              'schritte': _s})
+
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 2
@@ -1749,3 +1902,8 @@ PAKETE.append({'id': 'pk-m4-ex-halbwert', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hau
                'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
                          '(Halbwertszeit in der Tabelle, Verdopplung beim Sparen, Mietpreis, zwei Werte, Verdopplungszeit im Graphen), dann Typ 1 zu Halbwertszeit und Faktor und eine Typ-2-Aufgabe mit Modellkritik.',
                'aufgaben': ['m4-pk-ex2-caesium', 'm4-pk-ex2-sparen', 'm4-pk-ex2-preis', 'm4-pk-ex2-zweiwerte', 'm4-pk-ex2-graph', 'm4-pk-ex2-2aus5', 'm4-pk-ex2-luecke', 'm4-pk-ex2-t2']})
+PAKETE.append({'id': 'pk-m4-ex-log', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+               'titel': 'Übung: Exponentialfunktionen: Logarithmus und Exponentialgleichungen',
+               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Logarithmus und Exponentialgleichungen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
+                         '(Zehnerlogarithmen ohne Taschenrechner, Gleichungen lösen, Kapital, Bakterien, Wertverlust), dann Typ 1 zu Lösungen von Exponentialgleichungen und eine Typ-2-Aufgabe.',
+               'aufgaben': ['m4-pk-ex3-lg', 'm4-pk-ex3-gleichungen', 'm4-pk-ex3-kapital', 'm4-pk-ex3-bakterien', 'm4-pk-ex3-abnahme', 'm4-pk-ex3-2aus5', 'm4-pk-ex3-zuord', 'm4-pk-ex3-t2']})
