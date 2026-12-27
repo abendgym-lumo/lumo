@@ -4931,7 +4931,7 @@ const BANK=[
  {text:'Die beiden Würfel werden 360-mal geworfen. Gib an, wie oft man ungefähr die Augensumme 5 erwarten kann.',f:'40',u:'',tol:0.002,pkt:1,lsg:'Aus a: P(A₅) = [[4 | 36]] = [[1 | 9]]\n360 · [[1 | 9]] = 40',err:[['33','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['32.73','Das wäre mit [[1 | 11]]. Die Augensumme 5 hat 4 von 36 Paaren, also [[1 | 9]].'],['10','Das ist 360 · [[1 | 36]]. Die Augensumme 5 haben 4 Paare.']]}],
  hint:'Zähle die günstigen Paare unter den 36. Bei n Versuchen erwartet man ungefähr n · P.'},
 /* --- Mehrstufige Zufallsexperimente (v-m5-mehrstufig), Johannes 26.12.2026, 07:44: Baumdiagramm, Multiplikationsregel, Additionsregel --- */
-{id:'m5-mz-glueck',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zweimal drehen',text:'Ein Glücksrad hat 10 gleich große Felder, 3 davon sind rot. Es wird zweimal gedreht. Ergänze das Baumdiagramm: zuerst die Wahrscheinlichkeiten an den Ästen, dann unter jedem Pfad seine Wahrscheinlichkeit.',
+{id:'m5-mz-glueck',typ:'tabelle',m:5,th:'Elementare Wahrscheinlichkeitsrechnung',stufe:'basis',gk:'WS 2.3',ti:'Zweimal drehen',bild:'gluecksrad-3rot',text:'Ein Glücksrad hat 10 gleich große Felder, 3 davon sind rot. Es wird zweimal gedreht. Ergänze das Baumdiagramm: zuerst die Wahrscheinlichkeiten an den Ästen, dann unter jedem Pfad seine Wahrscheinlichkeit.',
  tab:[['','Wahrscheinlichkeit'],['1. Drehung: rot','?0,3'],['1. Drehung: nicht rot','?0,7'],['2. Drehung nach rot: rot','?0,3'],['2. Drehung nach rot: nicht rot','?0,7'],['2. Drehung nach nicht rot: rot','?0,3'],['2. Drehung nach nicht rot: nicht rot','?0,7'],
   ['P(r, r)','?0,09'],['P(r, n)','?0,21'],['P(n, r)','?0,21'],['P(n, n)','?0,49']],gen:[0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002,0.002],
  baum:{k:[['rot','nicht rot'],['rot','nicht rot']],kurz:[['r','n'],['r','n']],ast:{L:[1,1],R:[2,1],LL:[3,1],LR:[4,1],RL:[5,1],RR:[6,1]},end:{LL:[7,1],LR:[8,1],RL:[9,1],RR:[10,1]}},
@@ -11729,8 +11729,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-mehrstufig",
   "m": 5,
-  "v": 4,
-  "neu": "Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
+  "v": 5,
+  "neu": "Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.",
   "titel": "Mehrstufige Zufallsexperimente",
   "beschr": "Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.",
   "schritte": [
@@ -23029,8 +23029,8 @@ function bmSim(box,ohne){
     if(ruhig()){for(let j=0;j<k;j++)eins();sperre(false);mal();return}
     let rest=k;const pro=Math.max(1,Math.ceil(k/30));const st=()=>{for(let j=0;j<pro&&rest>0;j++,rest--)eins();mal(rest>0);if(rest>0)requestAnimationFrame(st);else{sperre(false);mal()}};requestAnimationFrame(st)}
   mal()}
-ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). „1-mal spielen“ zeigt ein Spiel Zug für Zug: Der Punkt fährt im Baum mit. Unter dem Baum: die Wahrscheinlichkeit P jedes Pfades nach der Multiplikationsregel, wie oft der Pfad vorkam und seine relative Häufigkeit h.',init(box){bmSimAb(box,false)}};
-ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. „1-mal spielen“ zeigt ein Spiel Zug für Zug. Unter dem Baum: P nach der Multiplikationsregel, Anzahl und relative Häufigkeit h jedes Pfades.',init(box){bmSimAb(box,true)}};
+ANIM['baum-mit']={unter:'Nora zieht zweimal mit Zurücklegen (4 rote, 6 gelbe Gummibärli). Die Knöpfe zeigen ein Spiel Zug für Zug: Der Punkt fährt im Baum mit. Unter dem Baum steht bei jedem Pfad die Rechnung nach der Multiplikationsregel, zum Beispiel P(r, r) = 0,4 · 0,4 = 0,16.',init(box){bmSimAb(box,false)}};
+ANIM['baum-ohne']={unter:'Tom zieht zweimal ohne Zurücklegen, er isst das erste Gummibärli. Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Die Knöpfe zeigen ein Spiel Zug für Zug. Unter dem Baum steht bei jedem Pfad die Rechnung nach der Multiplikationsregel, zum Beispiel P(r, r) = 4/10 · 3/9 = 12/90.',init(box){bmSimAb(box,true)}};
 
 /* ---------- patch118: M5 Beschreibende Statistik, Lernpfad „Daten darstellen“ (WS 1.1, WS 1.2, Johannes 26.12., 08:05) ----------
    Datensatz der Umfrage am Abendgymnasium: Anfahrtszeit von 20 Studierenden in Minuten (Mittel 25, Median 24,5, q₁ 15, q₃ 31).
@@ -23966,6 +23966,8 @@ function bmTom(x,y,r,mund){let o=`<circle cx="${x}" cy="${y}" r="${r}" fill="#f5
   o+=`<circle cx="${f1(x-r*0.55)}" cy="${f1(y+r*0.25)}" r="${f1(r*0.13)}" fill="#f1948a" opacity=".7"/><circle cx="${f1(x+r*0.55)}" cy="${f1(y+r*0.25)}" r="${f1(r*0.13)}" fill="#f1948a" opacity=".7"/>`;
   return o+(mund>0.05?`<ellipse cx="${x}" cy="${f1(y+r*0.4)}" rx="${f1(r*0.3)}" ry="${f1(r*0.32*mund+1)}" fill="#7b241c"/>`:`<path d="M${f1(x-r*0.32)},${f1(y+r*0.32)} Q${x},${f1(y+r*0.62)} ${f1(x+r*0.32)},${f1(y+r*0.32)}" fill="none" stroke="#7b241c" stroke-width="1.8" stroke-linecap="round"/>`)}
 function bmSimAb(box,ohne){
+  const F1=ohne?[['4','10'],['4','10'],['6','10'],['6','10']]:['0,4','0,4','0,6','0,6'],F2=ohne?[['3','9'],['6','9'],['4','9'],['5','9']]:['0,4','0,6','0,4','0,6'];
+  const RE=ohne?['4/10 · 3/9 = 12/90','4/10 · 6/9 = 24/90','6/10 · 4/9 = 24/90','6/10 · 5/9 = 30/90']:['0,4 · 0,4 = 0,16','0,4 · 0,6 = 0,24','0,6 · 0,4 = 0,24','0,6 · 0,6 = 0,36'],HB=ohne?322:300;
   box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const d1=animCtl(box);d1.classList.add('anim-haupt');
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
@@ -24013,14 +24015,17 @@ function bmSimAb(box,ohne){
     s+=svgT(146,RY.pfad,'Pfad',{s:13,a:'end',c:'#555'})+svgT(146,RY.p,'P',{s:14,a:'end',c:'#555',b:1});
     Lf.forEach((k,i)=>{const hl=(busy||sch>0)?(weg>=2&&akt===i):last===i,c=hl?BM_HL:'#222';
       s+=svgT(k.x,RY.pfad,N[i],{s:14,a:'middle',c,b:hl?1:0});
-      s+=Array.isArray(PT[i])?svgFr(k.x,RY.p-5,PT[i][0],PT[i][1],{s:13,c}):svgT(k.x,RY.p,PT[i],{s:14,a:'middle',c});
+      /* Rechnung unter jedem Pfad, darunter das Ergebnis (Johannes 27.12., 15:10) */
+      if(ohne){s+=svgFr(k.x-17,RY.p-5,F1[i][0],F1[i][1],{s:13,c})+svgT(k.x,RY.p-1,'·',{s:15,a:'middle',c})+svgFr(k.x+17,RY.p-5,F2[i][0],F2[i][1],{s:13,c});
+        s+=svgT(k.x-13,RY.p+34,'=',{s:14,a:'middle',c})+svgFr(k.x+9,RY.p+30,PT[i][0],PT[i][1],{s:13,c,b:hl?1:0})}
+      else s+=svgT(k.x,RY.p,F1[i]+' · '+F2[i],{s:13,a:'middle',c})+svgT(k.x,RY.p+24,'= '+PT[i],{s:14,a:'middle',c,b:hl?1:0});
       });
     if(dot)s+=`<circle cx="${dot[0].toFixed(1)}" cy="${dot[1].toFixed(1)}" r="8" fill="${dot[2]}" stroke="#222" stroke-width="1.5"/>`;
-    const al=`Schüssel mit 4 roten und 6 gelben Gummibärli, darunter die Felder 1. Zug und 2. Zug. Rechts ein Baumdiagramm von oben nach unten mit den Pfaden (r, r), (r, g), (g, r), (g, g); unter jedem Pfad seine Wahrscheinlichkeit P.`;
-    gd.innerHTML=`<svg viewBox="0 0 470 282" width="470" height="282" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+    const al=`Schüssel mit 4 roten und 6 gelben Gummibärli, darunter die Felder 1. Zug und 2. Zug. Rechts ein Baumdiagramm von oben nach unten mit den Pfaden (r, r), (r, g), (g, r), (g, g); unter jedem Pfad die Rechnung für seine Wahrscheinlichkeit P, zum Beispiel ${ohne?'4/10 · 3/9 = 12/90':'0,4 · 0,4 = 0,16'}.`;
+    gd.innerHTML=`<svg viewBox="0 0 470 ${HB}" width="470" height="${HB}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
   function text(a,b){if(a!=null){pf.textContent=a;pd.textContent=b||'';return}
     if(!n){pf.textContent='Ein Spiel Zug für Zug';pd.textContent='Drück „▶ 1. Zug“ und dann Schritt für Schritt weiter. Schau, wie der Punkt im Baum mitfährt.';return}
-    pf.textContent=`Pfad ${N[last]}: ${W[last]}`;pd.textContent=`Dieses Spiel ist ein Pfad im Baum. Mit „▶ 1. Zug“ beginnt ein neues Spiel.`}
+    pf.textContent=`Pfad ${N[last]}: ${W[last]}`;pd.textContent=`P${N[last]} = ${RE[last]}. Dieses Spiel ist ein Pfad im Baum. Mit „▶ 1. Zug“ beginnt ein neues Spiel.`}
   const warte=ms=>new Promise(r=>setTimeout(r,ms));
   const lauf=(dauer,f)=>new Promise(res=>{const t0=performance.now();const st=now=>{if(!box.isConnected){res();return}const u=Math.min(1,(now-t0)/dauer);f(u);mal();if(u<1)requestAnimationFrame(st);else res()};requestAnimationFrame(st)});
   const fliege=(i,x0,y0,s0,x1,y1,s1,dauer)=>{flug={i,x0,y0,s0,x1,y1,s1,u:0};return lauf(dauer,u=>{flug.u=u}).then(()=>{flug=null})};
@@ -26890,6 +26895,7 @@ const BILDER={
  'portraet-euler':{w:440,h:212,alt:'Porträt von Leonhard Euler, Pastellbild von Jakob Emanuel Handmann aus dem Jahr 1753: ein Mann mit Perücke in einem dunklen Rock.',
   svg(){return pmKarte('euler',311,'Leonhard Euler','1707–1783, Basel, St. Petersburg, Berlin',['Einer der bedeutendsten Mathematiker.','Er führte die Schreibweisen e und f(x)','ein und machte π bekannt.'],'Pastellbild von J. E. Handmann, 1753 · gemeinfrei · Wikimedia Commons')}},
  /* M5 Grundbegriffe: Glücksrad (patch134) */
+ 'gluecksrad-3rot':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: 3 Felder sind rot, die anderen 7 hellgrau. Oben zeigt ein Zeiger auf ein Feld. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>({c:[1,4,7].includes(i)?'#e05a4f':'#eceff1'})))},
  'gluecksrad8':{w:240,h:236,mw:240,alt:'Glücksrad mit 8 gleich großen Feldern, beschriftet mit 1 bis 8, abwechselnd rot, gelb, blau und grün. Oben zeigt ein roter Zeiger auf das Feld 1. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,glAcht(),{fs:20})},
  'zufallsgeraete':{h:222,alt:'Drei Zufallsgeräte vom Spieleabend. Links zwei Münzen: eine zeigt einen Kopf, die andere die Zahl 1. In der Mitte ein Glücksrad mit 8 gleich großen Feldern 1 bis 8 und einem Zeiger oben. Rechts ein Stoffsäckchen, davor 2 rote, 3 blaue und 5 gelbe Spielsteine.',
   svg:()=>glMuenze(62,92,28,'kopf')+glMuenze(128,92,28,'zahl')+svgT(62,140,'Kopf',{s:14,a:'middle'})+svgT(128,140,'Zahl',{s:14,a:'middle'})+svgT(95,212,'Münze',{s:15,a:'middle',b:1})
