@@ -754,7 +754,7 @@ Mengen und Preise als Vektoren: [[→M]] = [[vek 20; 30; 10]] und [[→P]] = [[v
 ~ [[→M]] · [[→P]] = 20 · 12 + 30 · 1 + 10 · 8
 ~ = 240 + 30 + 80 = 350
 
-Alles zusammen kostet 350 €. Geometrisch sind Vektoren in der Ebene Pfeile, Addieren heißt Pfeile aneinanderhängen:
+Alles zusammen kostet 350 €. Geometrisch zeichnet man Vektoren in der Ebene, Addieren heißt Vektoren aneinanderhängen:
 
 [[Bild m8-vadd]]
 
@@ -807,9 +807,9 @@ A(TK, ['m8-ag-kontext-billard', 'm8-ag-vek-tr-kurse', 'm8-ag-ger-tr-boot', 'm8-a
 A(MT, ['m8-ag-vek-deuten', 'm8-ag-vek-normal-a', 'm8-ag-vek-parallelogramm', 'm8-ag-ger-lage', 'm8-ag-ger-punkt'])
 PFAD('vektoren', 'Vektoren und Geraden',
      'Rechnen mit Vektoren im Kontext, Skalarprodukt, Länge, Normalvektor, Geraden in Parameter- und Normalvektorform (AG 3). Etwa 45 Minuten.',
-     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=5,
-     neu='Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
-     pkv=3, pkneu='Fassung 3: Schreibweise wie in M4 (Spaltenvektoren), Glaspyramide ohne Winkelformel (der Maturakatalog verlangt beim Skalarprodukt geometrisch nur a · b = 0). ' + PKNEU)
+     ['m-ger-param', 'm8-ag-hue-vek-laenge', 'm8-ag-hue-vek-zuord', 'm8-ag-hue-ger-normalform', 'm8-ag-pk-pyramide', 'm8-ag-pk-ger-param'], v=6,
+     neu='Fassung 6: „Vektor“ statt „Pfeil“, ohne „Ortsvektor“. Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Einnahmen aus Kursen, ferngesteuertes Boot, Typ 2 Fähre und Segelboot), die Nummern davor bleiben. Fassung 4: Schreibweise wie in M4 (Spaltenvektoren, Vektorpfeile, Punkte mit senkrechtem Strich), neue Bilder im Gitter, Normalvektor mit Kippregel. ' + NEU,
+     pkv=4, pkneu='Fassung 4: ohne „Ortsvektor“ in einer Rückmeldung der Glaspyramide. Fassung 3: Schreibweise wie in M4 (Spaltenvektoren), Glaspyramide ohne Winkelformel (der Maturakatalog verlangt beim Skalarprodukt geometrisch nur a · b = 0). ' + PKNEU)
 
 # ---------------------------------------------------------------- 9 Trigonometrie und Sinusfunktion
 T('Winkelfunktionen im rechtwinkeligen Dreieck', """Eine Rollstuhlrampe überwindet 1 m Höhe auf 12 m waagrechter Länge. **Wie groß ist der Steigungswinkel?**

@@ -271,7 +271,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
-A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter'])
+A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
 PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 1, 'neu': 'Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '

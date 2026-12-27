@@ -952,11 +952,12 @@ Zur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. 
 [[Animation raum3d]]
 
 > **Punkte im Raum**
+> [[Bild mb3-punkt]]
 > Ein Punkt im Raum hat drei Koordinaten:
 > ~ P = (p₁ | p₂ | p₃)
 > p₁ gehört zur x-Achse, p₂ zur y-Achse, p₃ zur z-Achse. Der Ursprung ist O = (0 | 0 | 0).""")
 
-T('Vom Punkt zum Pfeil', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**
+T('Vom Punkt zum Vektor', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**
 
 [[Klick]]
 
@@ -977,9 +978,10 @@ Umgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:
 ~ = [[vek 3; 2; 3]] = L
 
 > **Vektor zwischen zwei Punkten**
+> [[Bild mb3-vektor]]
 > ~ [[→AB]] = B − A (Spitze minus Schaft)
 > ~ B = A + [[→AB]] (Punkt plus Vektor)
-> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P.""")
+> Ein Vektor im Raum hat drei Koordinaten.""")
 
 T('Wie lang ist der Faden?', """Lotti will die Fliege fangen. Sie spannt einen Faden von ihrer Ecke O direkt zur Fliege F = (4 | 4 | 2). **Wie lang muss der Faden sein?**
 
@@ -999,12 +1001,13 @@ Der Faden ist 6 m lang. In einem Schritt gerechnet: |[[→OF]]| = √(4² + 4² 
 Die Fliege fliegt also etwa 2,45 m weit.
 
 > **Länge (Betrag) eines Vektors im Raum**
+> [[Bild mb3-laenge]]
 > ~ |[[→a]]| = √(a₁² + a₂² + a₃²)
 > Der Abstand zweier Punkte A und B ist die Länge von [[→AB]].""")
 
 A('Übung 1: Punkte, Vektoren, Länge', ['m5-v3-ecken', 'm5-v3-pfeil', 'm5-v3-laenge'])
 
-T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Pfeile aneinanderhängt?**
+T('Rechnen mit Vektoren', """Die Fliege kam in drei Teilwegen zur Stelle F: 4 m nach vorne, 4 m nach rechts, 2 m hinauf. **Was ergibt sich, wenn man die drei Vektoren aneinanderhängt?**
 
 [[Klick]]
 
@@ -1042,7 +1045,7 @@ T('Der Spat', """In Lottis Zimmer steht ein Regal, das beim Aufbauen schief gera
 
 [[Animation spat]]
 
-Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen ihre Pfeilrichtung, zählt sie mit Minus.
+Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
 
 | Weg | Vektor |
 | A nach C | [[→AC]] = [[→a]] + [[→b]] |
@@ -1057,7 +1060,8 @@ Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal
 ~ = [[vek −1; 7; 3]]
 
 > **Spat (Parallelepiped)**
-> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Pfeilrichtung mit Plus, gegen die Pfeilrichtung mit Minus.""")
+> [[Bild mb3-spat]]
+> Gegenüberliegende Kanten eines Spats gehören zum selben Vektor. Den Vektor zwischen zwei Ecken erhält man über einen Weg entlang der Kanten: in Richtung des Vektors mit Plus, gegen seine Richtung mit Minus.""")
 
 T('Parallel oder normal?', """Lotti spannt neue Fäden. Der erste hat die Richtung [[→a]] = [[vek 2; −1; 2]]. **Ist ein Faden mit der Richtung [[→b]] = [[vek −4; 2; −4]] parallel dazu? Und steht [[→c]] = [[vek 1; 4; 1]] normal auf [[→a]]?**
 
@@ -1076,10 +1080,12 @@ Das Skalarprodukt ist 0, also steht [[→c]] normal auf [[→a]].
 Im Raum gibt es viel mehr Normalvektoren als in der Ebene. Auch [[vek 1; 2; 0]] und [[vek 0; 2; 1]] stehen normal auf [[→a]], denn 2 − 2 + 0 = 0 und 0 − 2 + 2 = 0. Diese Vektoren sind nicht parallel zueinander: Zu [[→a]] gibt es unendlich viele Richtungen, die normal darauf stehen.
 
 > **Parallel und normal im Raum**
+> [[Bild mb3-parnormal]]
 > [[→a]] und [[→b]] sind parallel, wenn [[→b]] ein Vielfaches von [[→a]] ist:
 > ~ [[→b]] = r · [[→a]]
 > [[→a]] und [[→b]] stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist:
-> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃ = 0
+> ~ [[→a]] · [[→b]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃
+> ~ = 0
 > Im Raum stehen auf einen Vektor unendlich viele Richtungen normal.""")
 
 A('Übung 2: Rechnen, Spat, Mittelpunkt, normal', ['m5-v3-rechnen', 'm5-v3-spat', 'm5-v3-mitte', 'm5-v3-normal'])
@@ -1090,17 +1096,17 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Länge | |[[→a]]| = √(a₁² + a₂² + a₃²), z. B. √(4² + 4² + 2²) = 6 |
 | Rechnen | Koordinate für Koordinate |
 | Mittelpunkt | M = (A + B) : 2 |
-| Spat | Weg über Kanten, gegen die Pfeilrichtung mit Minus |
+| Spat | Weg über Kanten, gegen die Richtung mit Minus |
 | parallel | [[→b]] = r · [[→a]] |
 | normal | [[→a]] · [[→b]] = 0 |
 
-**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Pfeilrichtung vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
+**Typische Fehler:** bei der Länge die Koordinaten addieren (4 + 4 + 2 = 10 statt 6); (−1)² = −1 rechnen; Spitze und Schaft vertauschen; beim Spat das Minus gegen die Richtung des Vektors vergessen; beim Skalarprodukt die dritte Koordinate vergessen.""")
 
 A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-st-maibaum'])
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1144,6 +1150,7 @@ Für jedes t gilt:
 Setzt man für t alle reellen Zahlen ein, auch negative und Kommazahlen, erhält man alle Punkte der Geraden g.
 
 > **Parameterdarstellung einer Geraden im Raum**
+> [[Bild mb3-param]]
 > ~ g: X = P + t · [[→r]]
 > P ist ein Punkt der Geraden, [[→r]] ≠ [[→0]] ist ein Richtungsvektor und t ∈ ℝ der Parameter. Jedes t liefert einen Punkt X der Geraden.""")
 
@@ -1167,6 +1174,7 @@ Ist h eine andere Gerade als g: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]]? Nei
 Eine Gleichung ohne Parameter wie a · x + b · y = c in der Ebene gibt es für Geraden im Raum nicht: Auf einen Richtungsvektor stehen im Raum unendlich viele Richtungen normal.
 
 > **Gerade durch zwei Punkte A und B**
+> [[Bild mb3-zweipunkte]]
 > ~ g: X = A + t · [[→AB]]
 > Für 0 ≤ t ≤ 1 erhält man die Strecke AB.""")
 
@@ -1310,7 +1318,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
                         'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',
@@ -1320,7 +1328,7 @@ PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Punkte 
 PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
-PKV_EIGEN = {'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
+PKV_EIGEN = {'vektoren3d': (3, 'Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
              'geraden3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'vektoren3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
