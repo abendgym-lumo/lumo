@@ -1056,7 +1056,7 @@ function ev(expr,vars){
 /* ---------- Aufgabenbank ---------- */
 /* Module des Abendgymnasiums nach den Themenpools Physik 2026 (mündliche Matura). Optik mit Linsen, Wärmelehre und Grundlagen sind keine Pools:
    ihre Aufgaben bleiben für andere Schularten (TH_EXTRA). TH_ALT übersetzt alte Themennamen gespeicherter Kurse. */
-const THEMEN={"1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]};
+const THEMEN={"1": ["Zahlen und Rechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]};
 const TH_EXTRA={};
 const TH_ALT={};
 const thNeu=a=>[...new Set((a||[]).flatMap(th=>TH_ALT[th]||[th]))];
@@ -1081,6 +1081,217 @@ const BANK=[
 {id:'m-txt-tarif',stufe:'training',m:1,th:'Textaufgaben',ti:'Handytarif',text:'Ein Handytarif kostet {g} € Grundgebühr pro Monat und {p} Cent pro Minute. Die Monatsrechnung beträgt {=g+p*n/100} €. Wie viele Minuten wurde telefoniert?',vars:{g:{w:[5,8,10]},p:{w:[5,10,20]},n:{w:[50,80,100,150]}},f:'n',u:'min',std:'min',hint:'Ziehe zuerst die Grundgebühr ab. Der Rest sind die Minutenkosten.',lsg:'{=g+p*n/100} € − {g} € = {=p*n/100} €. {=p*n/100} € : {=p/100} € = {=ERG} Minuten.',err:[['(g+p*n/100)/(p/100)','Die Grundgebühr musst du zuerst abziehen.'],['p*n','Achtung: Cent und Euro. {p} Cent sind {=p/100} €.']]},
 {id:'m-geo-dreieck',stufe:'training',m:1,th:'Geometrische Figuren',ti:'Fläche eines rechtwinkeligen Dreiecks',text:'Ein rechtwinkeliges Dreieck hat die Katheten a = {a} cm und b = {b} cm. Berechne den Flächeninhalt.',vars:{a:{w:[3,4,6,8]},b:{w:[4,5,6,10]}},f:'a*b/2',u:'cm^2',std:'cm^2',hint:'Ein rechtwinkeliges Dreieck ist ein halbes Rechteck.',lsg:'A = [[a · b | 2]] = [[{a} · {b} | 2]] = {=ERG} cm²',err:[['a*b','Du hast die Rechtecksfläche berechnet. Das Dreieck ist nur die Hälfte davon.'],['a+b','Fläche heißt multiplizieren, nicht addieren.']]},
 {id:'m-geo-raute',stufe:'basis',typ:'mc',m:1,th:'Geometrische Figuren',ti:'Vierecke erkennen',text:'Welches Viereck hat vier gleich lange Seiten, aber nicht unbedingt rechte Winkel?',opts:['Raute','Rechteck','Trapez','Drachenviereck'],fb:['','Ein Rechteck hat rechte Winkel, aber nicht unbedingt gleich lange Seiten.','Ein Trapez hat nur ein Paar paralleler Seiten.','Beim Drachenviereck sind nur je zwei benachbarte Seiten gleich lang.'],hint:'Ein Quadrat ist der Sonderfall mit rechten Winkeln.',lsg:'Die Raute (Rhombus) hat vier gleich lange Seiten. Hat sie zusätzlich rechte Winkel, ist sie ein Quadrat.'},
+/* --- Rechnen mit ganzen Zahlen: Lernpfad v-m1-ganz (M1), Johannes 27.12.2026, 18:59 („Ja passt“) und 19:00 („Immer im Hinblick auf die Matura gestalten“) --- */
+/* Übung 1: Addieren, Subtrahieren, Änderungen */
+{id:'m1-gz1-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Plus und minus',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) −6 + 9 =','?3'],['b) −6 − 9 =','?−15'],['c) 4 − 11 =','?−7'],['d) 5 − (−3) =','?8'],['e) −2 + (−7) =','?−9'],['f) −8 − (−8) =','?0']],gen:0,
+ fb:['Start bei −6, 9 nach rechts.','Start bei −6, 9 nach links.','Start bei 4, 11 nach links.','5 − (−3) = 5 + 3','−2 + (−7) = −2 − 7','−8 − (−8) = −8 + 8'],
+ fe:{0:[['−3','Du gehst von −6 um 9 nach rechts und kommst über die Null hinaus: 3.'],['−15','Plus 9 heißt nach rechts, nicht nach links.']],1:[['15','Minus mal minus ist plus gilt hier nicht. Von −6 geht es um 9 weiter nach links: −15.'],['3','Das wäre −6 + 9. Hier wird 9 subtrahiert.']],2:[['7','11 ist größer als 4: Du kommst unter null, −7.']],3:[['2','Eine negative Zahl subtrahieren heißt addieren: 5 + 3 = 8.']],4:[['5','Eine negative Zahl addieren heißt subtrahieren: −2 − 7 = −9.'],['9','Von −2 geht es um 7 nach links: Das Ergebnis ist negativ.']],5:[['−16','−8 − (−8) = −8 + 8 = 0. Eine Zahl minus sich selbst ist immer null.']]},
+ hint:'Stehen zwei Zeichen hintereinander, schreib zuerst nur eines: + (−7) wird − 7, − (−3) wird + 3.',
+ lsg:'a) −6 + 9 = 3\nb) −6 − 9 = −15\nc) 4 − 11 = −7\nd) 5 − (−3) = 5 + 3 = 8\ne) −2 + (−7) = −2 − 7 = −9\nf) −8 − (−8) = −8 + 8 = 0'},
+{id:'m1-gz1-konto',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Kontostand verfolgen',text:'Am Monatsanfang steht das Konto auf −120 €. Berechne den Kontostand nach jeder Buchung (in €).',
+ tab:[['Buchung','Kontostand'],['Gutschrift 350 €','?230'],['Miete, Teilzahlung 280 €','?-50'],['Handy 35 €','?-85'],['Gutschrift 200 €','?115']],gen:0,
+ fol:{1:'c0-280',2:'c1-35',3:'c2+200'},
+ fb:['−120 + 350','Vom letzten Kontostand 280 abziehen.','Vom letzten Kontostand 35 abziehen.','Zum letzten Kontostand 200 addieren.'],
+ fe:{0:[['470','Das Konto war im Minus: −120 + 350, nicht 120 + 350.'],['-230','Die Gutschrift ist größer als das Minus, das Konto kommt ins Plus.']],1:[['50','280 ist mehr als 230: Das Konto rutscht ins Minus.']],2:[['-15','Eine Abbuchung macht das Minus größer: −50 − 35 = −85.']]},
+ hint:'Gutschrift heißt plus, Abbuchung heißt minus. Rechne immer mit dem letzten Kontostand weiter.',
+ lsg:'−120 + 350 = 230\n230 − 280 = −50\n−50 − 35 = −85\n−85 + 200 = 115'},
+{id:'m1-gz1-aenderung',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1, AN 1.1',ti:'Temperaturen im Jänner',
+ text:'An einem Jännertag hat es um 6 Uhr −4 °C, um 13 Uhr 7 °C und um 22 Uhr −2 °C.',teile:[
+ {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 13 Uhr (in °C).',f:'11',u:'',tol:0.001,pkt:1,lsg:'7 − (−4) = 7 + 4 = 11',err:[['3','7 − (−4) ist 7 + 4, nicht 7 − 4.'],['-11','Neu minus alt: 7 − (−4). Die Temperatur steigt, die Änderung ist positiv.']]},
+ {text:'Berechne die Änderung der Temperatur von 13 Uhr bis 22 Uhr (in °C).',f:'-9',u:'',tol:0.001,pkt:1,lsg:'−2 − 7 = −9',err:[['9','Neu minus alt: −2 − 7. Die Temperatur sinkt, die Änderung ist negativ.'],['-5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2.'],['5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2. Und sie sinkt.']]},
+ {typ:'mc',text:'Am nächsten Tag ist die Änderung von 6 Uhr bis 13 Uhr gleich −3 °C. Was bedeutet das?',opts:['Um 13 Uhr ist es um 3 °C kälter als um 6 Uhr.','Um 13 Uhr hat es −3 °C.','Um 6 Uhr hat es −3 °C.','Um 13 Uhr ist es um 3 °C wärmer als um 6 Uhr.'],
+  fb:['','Die Änderung sagt nur, um wie viel sich die Temperatur ändert, nicht wie hoch sie ist.','Die Änderung sagt nichts über die Temperatur um 6 Uhr.','Das Minus heißt: Die Temperatur ist gesunken.'],pkt:1,lsg:'Neu minus alt ist negativ: Der neue Wert ist um 3 °C kleiner.'}],
+ hint:'Änderung = neuer Wert − alter Wert. Setz negative Zahlen in Klammern.'},
+{id:'m1-gz1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine negative Zahl a',text:'Für eine negative ganze Zahl a ist −a {{positiv|negativ|gleich null}}. Die Zahl a − 5 ist {{kleiner als a|größer als a|immer gleich −5}}.',
+ fb:['−a ist die Gegenzahl von a. Für a = −4 ist −a = 4.','Minus 5 heißt: auf der Zahlengeraden 5 nach links, also immer kleiner.'],
+ hint:'Probier es mit einer Zahl aus, zum Beispiel a = −4.',
+ lsg:'Beispiel a = −4: −a = 4 ist positiv und a − 5 = −9 ist kleiner als −4.\nAllgemein: Die Gegenzahl einer negativen Zahl ist positiv. Wer 5 subtrahiert, geht nach links.'},
+/* Übung 2: Mal, durch, hoch */
+{id:'m1-gz2-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Mal und durch',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) −7 · 6 =','?−42'],['b) −8 · (−5) =','?40'],['c) 36 : (−4) =','?−9'],['d) −45 : (−9) =','?5'],['e) −1 · (−2) · (−3) =','?−6'],['f) 0 : (−6) =','?0']],gen:0,
+ fb:['Verschiedene Vorzeichen: negativ.','Gleiche Vorzeichen: positiv.','Verschiedene Vorzeichen: negativ.','Gleiche Vorzeichen: positiv.','Zuerst −1 · (−2) = 2, dann 2 · (−3).','Null durch eine andere Zahl ist null.'],
+ fe:{0:[['42','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']],1:[['−40','Minus mal minus ergibt plus.'],['−13','Hier wird multipliziert, nicht addiert.']],2:[['9','Die Vorzeichen sind verschieden: Das Ergebnis ist negativ.']],3:[['−5','Gleiche Vorzeichen: Das Ergebnis ist positiv.']],4:[['6','Drei negative Zahlen: −1 · (−2) = 2 und 2 · (−3) = −6.']],5:[['−6','0 : (−6) = 0, denn 0 · (−6) = 0.']]},
+ hint:'Bestimme zuerst das Vorzeichen, dann rechne ohne Vorzeichen.',
+ lsg:'a) −42\nb) 40\nc) −9\nd) 5\ne) −1 · (−2) = 2, dann 2 · (−3) = −6\nf) 0'},
+{id:'m1-gz2-hoch',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mit oder ohne Klammer?',text:'Berechne. Achte darauf, ob die negative Zahl in Klammern steht.',
+ formel:true,tab:[['a) (−5)² =','?25'],['b) −5² =','?−25'],['c) (−2)³ =','?−8'],['d) −2⁴ =','?−16'],['e) (−1)¹⁰ =','?1']],gen:0,
+ fb:['(−5) · (−5)','Zuerst 5² = 25, dann das Minus.','(−2) · (−2) · (−2)','Zuerst 2⁴ = 16, dann das Minus.','Die Hochzahl 10 ist gerade.'],
+ fe:{0:[['−25','Mit Klammer wird das Minus mitquadriert: (−5) · (−5) = 25.'],['−10','Hoch 2 heißt mal sich selbst, nicht mal 2.'],['10','Hoch 2 heißt mal sich selbst, nicht mal 2.']],1:[['25','Ohne Klammer gilt die Hochzahl nur für die 5: −(5 · 5) = −25.']],2:[['8','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−6','Hoch 3 heißt (−2) · (−2) · (−2), nicht −2 · 3.']],3:[['16','Ohne Klammer gilt die Hochzahl nur für die 2: −(2 · 2 · 2 · 2) = −16.'],['−8','2⁴ = 2 · 2 · 2 · 2 = 16.']],4:[['−1','Gerade Hochzahl: Das Ergebnis ist positiv.'],['−10','Hoch 10 heißt zehnmal mit sich selbst multiplizieren, nicht mal 10.'],['10','1 mal 1 bleibt 1, auch zehnmal.']]},
+ hint:'Die Hochzahl gilt nur für das, was direkt vor ihr steht.',
+ lsg:'a) (−5)² = (−5) · (−5) = 25\nb) −5² = −(5 · 5) = −25\nc) (−2)³ = 4 · (−2) = −8\nd) −2⁴ = −(2 · 2 · 2 · 2) = −16\ne) (−1)¹⁰ = 1, denn die Hochzahl ist gerade'},
+{id:'m1-gz2-abo',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Abos am Konto',
+ text:'Auf einem Konto liegen 200 €. Für Abos werden jeden Monat 65 € abgebucht, sonst passiert nichts.',teile:[
+ {text:'Berechne den Kontostand nach 4 Monaten (in €).',f:'-60',u:'',tol:0.001,pkt:1,lsg:'200 + 4 · (−65) = 200 − 260 = −60',err:[['60','260 ist mehr als 200: Das Konto ist im Minus.'],['540','Zuerst 4 · 65 = 260, dann 200 − 260.'],['-260','Das ist die Summe der Abbuchungen. Am Anfang lagen noch 200 € am Konto.']]},
+ {text:'Nach wie vielen Monaten liegt der Kontostand zum ersten Mal unter −300 €?',f:'8',u:'',tol:0.001,pkt:1,lsg:'Nach 7 Monaten: 200 − 455 = −255\nNach 8 Monaten: 200 − 520 = −320\nAlso nach 8 Monaten.',err:[['7','Nach 7 Monaten sind es 200 − 7 · 65 = −255 €. Das liegt noch über −300 €.'],['5','Beginne bei 200 €, nicht bei 0 €.']]}],
+ hint:'Rechne zuerst aus, wie viel insgesamt abgebucht wird. Bei der zweiten Frage hilft Probieren.'},
+{id:'m1-gz2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Sicher positiv',text:'Die Zahl a ist eine negative ganze Zahl. Welche zwei Ausdrücke sind auf jeden Fall positiv?',
+ opts:['a²','−3 · a','a³','−a²','a + 5'],
+ fb:['','','Drei negative Faktoren ergeben ein negatives Ergebnis, zum Beispiel (−2)³ = −8.','a² ist positiv, das Minus davor macht das Ergebnis negativ: Für a = −2 ist −a² = −4.','Das hängt von a ab: Für a = −2 ist a + 5 = 3, aber für a = −8 ist a + 5 = −3.'],
+ hint:'Probier mehrere negative Zahlen aus, zum Beispiel −2 und −8.',
+ lsg:'a² = a · a: minus mal minus ist plus ✓\n−3 · a: zwei negative Faktoren, also plus ✓\na³: drei negative Faktoren, also minus\n−a²: Gegenzahl einer positiven Zahl, also minus\na + 5: kann beides sein, für a = −8 ist es −3'},
+/* Übung 3: Reihenfolge und Einsetzen */
+{id:'m1-gz3-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Reihenfolge beachten',text:'Berechne ohne Technologie. Schreib dir die Zwischenschritte auf.',
+ formel:true,tab:[['a) 7 − 3 · 5 =','?−8'],['b) −4 + 18 : (−3) =','?−10'],['c) (−4 + 10) : (−3) =','?−2'],['d) 3 − (−2)³ =','?11'],['e) 2 · (−3)² − 20 =','?−2']],gen:0,
+ fb:['Zuerst 3 · 5 = 15.','Zuerst 18 : (−3) = −6.','Zuerst die Klammer: −4 + 10 = 6.','Zuerst (−2)³ = −8.','Zuerst (−3)² = 9, dann mal 2.'],
+ fe:{0:[['20','Mal kommt vor minus: zuerst 3 · 5 = 15, dann 7 − 15.'],['8','7 − 15 ist negativ.']],1:[['2','18 : (−3) ist −6, nicht 6.']],2:[['2','6 : (−3): verschiedene Vorzeichen, das Ergebnis ist negativ.']],3:[['−5','(−2)³ = −8, und minus (−8) wird plus 8: 3 + 8 = 11.'],['9','(−2)³ = (−2) · (−2) · (−2) = −8, nicht −6.']],4:[['16','Zuerst quadrieren: (−3)² = 9, dann 2 · 9 = 18.'],['−38','(−3)² = 9 ist positiv.']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
+ lsg:'a) 7 − 15 = −8\nb) −4 + (−6) = −10\nc) 6 : (−3) = −2\nd) 3 − (−8) = 3 + 8 = 11\ne) 2 · 9 − 20 = 18 − 20 = −2'},
+{id:'m1-gz3-einsetzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'In eine Formel einsetzen',text:'Setz die Zahlen für x in y = x² − 2 · x ein und berechne y.',
+ tab:[['x','y'],['−3','?15'],['−1','?3'],['0','?0'],['2','?0'],['5','?15']],gen:0,
+ fb:['(−3)² − 2 · (−3) = 9 + 6','(−1)² − 2 · (−1) = 1 + 2','0² − 2 · 0','2² − 2 · 2 = 4 − 4','5² − 2 · 5 = 25 − 10'],
+ fe:{0:[['3','−2 · (−3) ist +6, nicht −6: 9 + 6 = 15.'],['-3','Setz −3 in Klammern ein: (−3)² = 9.'],['-15','Setz −3 in Klammern ein: (−3)² = 9.']],1:[['-1','−2 · (−1) ist +2, nicht −2: 1 + 2 = 3.'],['1','Setz −1 in Klammern ein: (−1)² = 1.']],4:[['115','Zuerst 2 · 5 = 10, dann 25 − 10.']]},
+ hint:'Negative Zahlen immer in Klammern einsetzen: (−3)² − 2 · (−3).',
+ lsg:'x = −3: 9 + 6 = 15\nx = −1: 1 + 2 = 3\nx = 0: 0\nx = 2: 4 − 4 = 0\nx = 5: 25 − 10 = 15'},
+{id:'m1-gz3-richtig',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Welche Rechnung stimmt?',text:'Fünf Personen haben 8 − 3 · (−2)² berechnet. Welche Rechnung ist richtig?',
+ opts:['8 − 3 · 4 = 8 − 12 = −4','5 · 4 = 20','8 − 3 · (−4) = 8 + 12 = 20','8 + 6² = 8 + 36 = 44','8 − (−6)² = 8 − 36 = −28'],
+ fb:['','Hier wurde zuerst 8 − 3 gerechnet. Mal kommt aber vor minus.','(−2)² ist 4 und nicht −4.','Zuerst wird quadriert, dann mit 3 multipliziert.','Die Hochzahl gilt nur für −2, nicht für 3 · (−2).'],
+ hint:'Zuerst die Hochzahl, dann mal, dann minus.',
+ lsg:'(−2)² = 4\n3 · 4 = 12\n8 − 12 = −4'},
+{id:'m1-gz3-param',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Buchstaben durch Zahlen ersetzen',text:'Es ist a = −2 und b = 5. Berechne.',
+ formel:true,tab:[['a) a · b =','?−10'],['b) a − b =','?−7'],['c) b − a =','?7'],['d) a² − b =','?−1'],['e) (a − b)² =','?49']],gen:0,
+ fb:['(−2) · 5','−2 − 5','5 − (−2)','(−2)² − 5 = 4 − 5','(−2 − 5)² = (−7)²'],
+ fe:{0:[['10','Verschiedene Vorzeichen: negativ.']],1:[['3','−2 − 5: Von −2 geht es 5 nach links.'],['7','−2 − 5: Von −2 geht es 5 nach links, unter null.']],2:[['3','5 − (−2) = 5 + 2']],3:[['−9','Setz −2 in Klammern ein: (−2)² = 4.']],4:[['−49','(−7)² = (−7) · (−7) ist positiv.'],['9','a − b = −2 − 5 = −7, dann quadrieren.']]},
+ hint:'Schreib die Rechnung mit Klammern um die negative Zahl auf.',
+ lsg:'a) (−2) · 5 = −10\nb) −2 − 5 = −7\nc) 5 − (−2) = 7\nd) (−2)² − 5 = 4 − 5 = −1\ne) (−7)² = 49'},
+/* Selbsttest */
+{id:'m1-gz-st-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Ohne Technologie',text:'Berechne ohne Technologie.',
+ formel:true,tab:[['a) −9 − (−4) =','?−5'],['b) −3² + (−3)² =','?0'],['c) 4 − 6 · (−2) =','?16'],['d) (3 − 5)³ : 4 =','?−2'],['e) −1 − (2 − 7) =','?4']],gen:0,
+ fb:['−9 + 4','−9 + 9','4 − (−12) = 4 + 12','(−2)³ = −8','−1 − (−5) = −1 + 5'],
+ fe:{0:[['−13','Minus und minus hintereinander wird plus: −9 + 4.'],['5','−9 + 4 bleibt unter null.']],1:[['18','−3² ist −9: Ohne Klammer gilt die Hochzahl nur für die 3.'],['−18','(−3)² ist +9.']],2:[['4','Mal kommt vor minus: zuerst 6 · (−2).'],['−8','6 · (−2) = −12, und 4 − (−12) = 4 + 12.']],3:[['2','(−2)³ = −8 ist negativ.'],['−1.5','(−2)³ = (−2) · (−2) · (−2) = −8, nicht −6.']],4:[['−6','2 − 7 = −5, und −1 − (−5) = −1 + 5.']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
+ lsg:'a) −9 + 4 = −5\nb) −9 + 9 = 0\nc) 4 − (−12) = 4 + 12 = 16\nd) (−2)³ : 4 = −8 : 4 = −2\ne) −1 − (−5) = −1 + 5 = 4'},
+{id:'m1-gz-st-rechenop',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Rechenoperationen',text:'Für zwei ganze Zahlen a, b mit a < 0 und b < 0 gilt: b = 2 · a. Welche zwei der folgenden Berechnungen haben stets eine natürliche Zahl als Ergebnis?',
+ opts:['b : a','a · b','a + b','a : b','b − a'],
+ fb:['','','Die Summe zweier negativer Zahlen ist negativ, zum Beispiel −3 + (−6) = −9.','Hier kommt immer 0,5 heraus. Das ist keine natürliche Zahl.','b − a = 2 · a − a = a, und a ist negativ.'],
+ hint:'Wähl eine Zahl für a, zum Beispiel a = −3. Dann ist b = −6.',
+ lsg:'Beispiel a = −3, b = −6:\nb : a = 2 ✓ (immer 2, weil b doppelt so groß ist)\na · b = 18 ✓ (minus mal minus ist plus)\na + b = −9: negativ\na : b = 0,5: keine natürliche Zahl\nb − a = −6 − (−3) = −3: negativ',
+ quelle:'Aufgabe aus der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_686, Wortlaut leicht angepasst). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-gz-st-summe',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Summe und Produkt zweier Zahlen',text:'Für zwei Zahlen a und b gilt: a + b = a · b. Dann können a und b nicht beide negativ sein, denn sonst wäre a + b {{negativ|positiv|gleich null}} und a · b {{positiv|negativ|gleich null}}.',
+ fb:['Zwei negative Zahlen addieren heißt: auf der Zahlengeraden zweimal nach links.','Gleiche Vorzeichen: Das Produkt ist positiv.'],
+ hint:'Probier es mit zwei negativen Zahlen aus, zum Beispiel −2 und −3.',
+ lsg:'Beispiel a = −2, b = −3: a + b = −5, a · b = 6.\nAllgemein: Die Summe zweier negativer Zahlen ist negativ, das Produkt ist positiv. Beide können also nicht gleich sein.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_1244, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-gz-st-wetter',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1, AN 1.1',ti:'Wetterstation',
+ text:'Eine Wetterstation misst an einem Wintertag die Temperatur.\n\n| Uhrzeit | Temperatur in °C |\n| 6 Uhr | −8 |\n| 9 Uhr | −3 |\n| 12 Uhr | 2 |\n| 15 Uhr | 4 |\n| 18 Uhr | −1 |\n| 21 Uhr | −6 |',teile:[
+ {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 15 Uhr (in °C).',f:'12',u:'',tol:0.001,pkt:1,lsg:'4 − (−8) = 4 + 8 = 12',err:[['-4','4 − (−8) ist 4 + 8, nicht 4 − 8.'],['4','4 − (−8) ist 4 + 8.'],['-12','Neu minus alt: 4 − (−8). Die Temperatur steigt.']]},
+ {text:'Berechne den Durchschnitt der sechs Messwerte (in °C): Addiere alle Werte und dividiere durch ihre Anzahl.',f:'-2',u:'',tol:0.001,pkt:1,lsg:'−8 − 3 + 2 + 4 − 1 − 6 = −12\n−12 : 6 = −2',err:[['2','Die Summe ist −12, also ist auch der Durchschnitt negativ.'],['-12','Das ist die Summe. Dividiere noch durch 6.'],['4','Die Vorzeichen zählen mit: −8 − 3 + 2 + 4 − 1 − 6.']]},
+ {typ:'mc',text:'Jemand berechnet −6 − 4 = −10. Was gibt dieses Ergebnis an?',opts:['Von 15 Uhr bis 21 Uhr ist die Temperatur um 10 °C gesunken.','Um 21 Uhr hatte es −10 °C.','Von 15 Uhr bis 21 Uhr ist die Temperatur um 10 °C gestiegen.','Die tiefste Temperatur des Tages war −10 °C.'],
+  fb:['','Um 21 Uhr hatte es −6 °C. Gerechnet wurde ein Unterschied.','Das Ergebnis ist negativ: Die Temperatur ist gesunken.','Die tiefste gemessene Temperatur war −8 °C.'],pkt:1,lsg:'−6 °C ist der Wert um 21 Uhr, 4 °C der Wert um 15 Uhr. Neu minus alt ergibt −10: Die Temperatur ist um 10 °C gesunken.'}],
+ hint:'Änderung = neuer Wert − alter Wert. Negative Zahlen in Klammern setzen.'},
+/* --- Übung: Rechnen mit ganzen Zahlen (Hausübungspaket pk-m1-ganz) --- */
+{id:'m1-pk-gz-strich',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Plus und minus',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) −5 + 12 =','?7'],['b) −9 + 2 =','?−7'],['c) −4 − 8 =','?−12'],['d) 6 − (−7) =','?13'],['e) −3 + (−9) =','?−12'],['f) −10 − (−4) =','?−6']],gen:0,
+ fb:['Start bei −5, 12 nach rechts.','Start bei −9, 2 nach rechts.','Start bei −4, 8 nach links.','6 + 7','−3 − 9','−10 + 4'],
+ fe:{0:[['−7','Du kommst über die Null hinaus: 7.'],['−17','Plus 12 heißt nach rechts.']],1:[['7','2 nach rechts reicht nicht bis zur Null.'],['−11','Plus 2 heißt nach rechts.']],2:[['12','Von −4 geht es um 8 weiter nach links: −12.'],['4','Minus 8 heißt nach links: −12.']],3:[['−1','Eine negative Zahl subtrahieren heißt addieren: 6 + 7.']],4:[['6','Eine negative Zahl addieren heißt subtrahieren: −3 − 9.'],['12','−3 − 9 bleibt negativ.']],5:[['−14','Eine negative Zahl subtrahieren heißt addieren: −10 + 4.']]},
+ hint:'Stehen zwei Zeichen hintereinander, schreib zuerst nur eines.',
+ lsg:'a) 7\nb) −7\nc) −12\nd) 6 + 7 = 13\ne) −3 − 9 = −12\nf) −10 + 4 = −6'},
+{id:'m1-pk-gz-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Mal, durch und hoch',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) 9 · (−7) =','?−63'],['b) −6 · (−8) =','?48'],['c) −56 : 7 =','?−8'],['d) (−4)² =','?16'],['e) −4² =','?−16'],['f) (−3)³ =','?−27']],gen:0,
+ fb:['Verschiedene Vorzeichen: negativ.','Gleiche Vorzeichen: positiv.','Verschiedene Vorzeichen: negativ.','(−4) · (−4)','−(4 · 4)','(−3) · (−3) · (−3)'],
+ fe:{0:[['63','Verschiedene Vorzeichen: Das Ergebnis ist negativ.']],1:[['−48','Minus mal minus ergibt plus.']],2:[['8','Verschiedene Vorzeichen: Das Ergebnis ist negativ.']],3:[['−16','Mit Klammer wird das Minus mitquadriert.'],['−8','Hoch 2 heißt mal sich selbst, nicht mal 2.']],4:[['16','Ohne Klammer gilt die Hochzahl nur für die 4.']],5:[['27','Drei negative Faktoren: Das Ergebnis ist negativ.'],['−9','(−3)³ = 9 · (−3) = −27.']]},
+ hint:'Zuerst das Vorzeichen bestimmen, dann rechnen.',
+ lsg:'a) −63\nb) 48\nc) −8\nd) (−4) · (−4) = 16\ne) −(4 · 4) = −16\nf) 9 · (−3) = −27'},
+{id:'m1-pk-gz-reihe',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Alles gemischt',text:'Berechne ohne Technologie und schreib jeden Schritt in eine eigene Zeile.',
+ formel:true,tab:[['a) 12 − 4 · 5 =','?−8'],['b) −2 · (3 − 9) =','?12'],['c) (−6)² : (−9) =','?−4'],['d) 1 − 3 · (−2)² =','?−11'],['e) −5 − (4 − 2 · 7) =','?5']],gen:0,
+ fb:['12 − 20','−2 · (−6)','36 : (−9)','1 − 3 · 4','4 − 14 = −10, dann −5 + 10'],
+ fe:{0:[['40','Mal kommt vor minus: zuerst 4 · 5.'],['8','12 − 20 ist negativ.']],1:[['−12','Minus mal minus ergibt plus: −2 · (−6) = 12.'],['−15','Die Klammer kommt zuerst: 3 − 9 = −6.']],2:[['4','(−6)² = 36 ist positiv, 36 : (−9) ist negativ.']],3:[['13','(−2)² = 4 ist positiv.'],['−8','Mal kommt vor minus: 3 · 4 = 12, dann 1 − 12.']],4:[['−15','Minus vor der Klammer: −5 − (−10) = −5 + 10.'],['−19','In der Klammer kommt mal vor minus: 4 − 14 = −10.']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus. Auch in der Klammer gilt diese Reihenfolge.',
+ lsg:'a) 12 − 20 = −8\nb) −2 · (−6) = 12\nc) 36 : (−9) = −4\nd) 1 − 3 · 4 = 1 − 12 = −11\ne) −5 − (4 − 14) = −5 − (−10) = −5 + 10 = 5'},
+{id:'m1-pk-gz-lift',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Lift im Bürohaus',
+ text:'Ein Bürohaus hat Stockwerke von −4 (Tiefgarage) bis 9. Das Erdgeschoß hat die Nummer 0.',teile:[
+ {text:'Der Lift fährt von Stockwerk −3 zu Stockwerk 6. Um wie viele Stockwerke fährt er nach oben?',f:'9',u:'',tol:0.001,pkt:1,lsg:'6 − (−3) = 6 + 3 = 9',err:[['3','6 − (−3) ist 6 + 3.']]},
+ {text:'Jemand steigt in Stockwerk 5 ein, fährt 7 Stockwerke nach unten und dann 4 nach oben. In welchem Stockwerk ist diese Person jetzt?',f:'2',u:'',tol:0.001,pkt:1,lsg:'5 − 7 + 4 = −2 + 4 = 2',err:[['-2','Das ist der Zwischenhalt. Es geht noch 4 Stockwerke nach oben.'],['-6','Zuerst 5 − 7 = −2, dann + 4: von links nach rechts.']]},
+ {text:'Nach einer Fahrt um 8 Stockwerke nach unten steht der Lift in Stockwerk −2. Wo ist er gestartet?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Zurückrechnen: −2 + 8 = 6\nProbe: 6 − 8 = −2 ✓',err:[['-10','Rechne zurück: Der Start liegt 8 Stockwerke höher.'],['10','Vom Stockwerk −2 aus 8 nach oben: −2 + 8.']]}],
+ hint:'Nach oben heißt plus, nach unten heißt minus.'},
+{id:'m1-pk-gz-einsetzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Werte berechnen',text:'Setz die Zahlen für x in y = 4 − x² ein und berechne y.',
+ tab:[['x','y'],['−3','?-5'],['−2','?0'],['0','?4'],['1','?3'],['4','?-12']],gen:0,
+ fb:['4 − (−3)² = 4 − 9','4 − (−2)² = 4 − 4','4 − 0','4 − 1','4 − 16'],
+ fe:{0:[['13','(−3)² = 9 ist positiv, davor steht minus: 4 − 9.'],['5','4 − 9 ist negativ.'],['49','Zuerst quadrieren, dann subtrahieren: 4 − 9.']],1:[['8','(−2)² = 4 ist positiv, davor steht minus: 4 − 4.']],4:[['12','4 − 16 ist negativ.'],['0','Zuerst quadrieren: 4² = 16, dann 4 − 16.']]},
+ hint:'Zuerst quadrieren, dann von 4 abziehen. Negative Zahlen in Klammern einsetzen.',
+ lsg:'x = −3: 4 − 9 = −5\nx = −2: 4 − 4 = 0\nx = 0: 4\nx = 1: 3\nx = 4: 4 − 16 = −12'},
+{id:'m1-pk-gz-zuord',typ:'zuord',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Ausdrücke mit negativem a',text:'Die Zahl a ist eine negative ganze Zahl. Ordne den beiden Ausdrücken jeweils die Aussage zu, die für jedes solche a stimmt.',
+ paare:[['a − a²','Der Wert ist immer negativ.'],['a² − a','Der Wert ist immer positiv.']],extra:['Der Wert ist immer null.','Der Wert kann positiv oder negativ sein.'],
+ hint:'Setz a = −1 und a = −3 in Klammern ein und schau auf das Vorzeichen.',
+ lsg:'a = −3: a − a² = −3 − 9 = −12 und a² − a = 9 − (−3) = 12\nAllgemein: a² ist positiv und a ist negativ. a − a² ist negativ minus positiv, also negativ. a² − a ist positiv plus positiv, also positiv.'},
+{id:'m1-pk-gz-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Wieder eine natürliche Zahl',text:'Gegeben sind zwei natürliche Zahlen a und b, wobei gilt: b ≠ 0. Welche zwei Ausdrücke liefern auf jeden Fall eine natürliche Zahl als Ergebnis?',
+ opts:['a + b','a · b','a − b','a : b','a − 2 · b'],
+ fb:['','','Ist b größer als a, wird das Ergebnis negativ, zum Beispiel 2 − 5 = −3.','Das geht nicht immer auf, zum Beispiel 3 : 2 = 1,5.','Für a = 3 und b = 2 ergibt sich 3 − 4 = −1.'],
+ hint:'Such für jeden Ausdruck ein Beispiel, bei dem keine natürliche Zahl herauskommt.',
+ lsg:'a + b und a · b sind immer natürliche Zahlen ✓\na − b: 2 − 5 = −3 ist negativ\na : b: 3 : 2 = 1,5 ist keine ganze Zahl\na − 2 · b: 3 − 2 · 2 = −1 ist negativ',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_782, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-gz-differenz',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Differenz zweier natürlicher Zahlen',text:'Für zwei natürliche Zahlen n und m gilt: n ≠ m. Welche Beziehung muss zwischen n und m gelten, damit die Differenz n − m eine natürliche Zahl ist?',
+ opts:['n > m','n < m','n = 2 · m','n = m + 1','n = −m'],
+ fb:['','Dann ist die Differenz negativ, zum Beispiel 2 − 5 = −3.','Dann klappt es zwar, aber es muss nicht so sein: Auch 5 − 2 = 3 ist eine natürliche Zahl.','Dann klappt es zwar, aber es muss nicht so sein: Auch 5 − 2 = 3 ist eine natürliche Zahl.','n und m sind beide natürliche Zahlen, also nicht negativ.'],
+ hint:'Gesucht ist die Bedingung, die in jedem passenden Beispiel erfüllt ist.',
+ lsg:'n − m ist genau dann positiv, wenn n größer als m ist: n > m.\nn = 2 · m und n = m + 1 sind nur Sonderfälle davon.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_854, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-gz-t2',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1, AN 1.1',ti:'Gewinn und Verlust',
+ text:'Ein kleines Café notiert für jeden Monat den Gewinn in 1 000 €. Eine negative Zahl bedeutet Verlust.\n\n| Monat | Gewinn |\n| Jänner | −4 |\n| Februar | −6 |\n| März | 1 |\n| April | 5 |\n| Mai | 3 |\n| Juni | 7 |',teile:[
+ {text:'Berechne die Änderung des Gewinns von Februar auf April (in 1 000 €).',f:'11',u:'',tol:0.001,pkt:1,lsg:'5 − (−6) = 5 + 6 = 11',err:[['-1','5 − (−6) ist 5 + 6, nicht 5 − 6.'],['1','5 − (−6) ist 5 + 6.'],['-11','Neu minus alt: 5 − (−6). Der Gewinn steigt.']]},
+ {text:'Berechne den Gesamtgewinn im ersten Halbjahr (in 1 000 €).',f:'6',u:'',tol:0.001,pkt:1,lsg:'−4 − 6 + 1 + 5 + 3 + 7 = −10 + 16 = 6',err:[['26','Verluste zählen negativ: −4 − 6 + 1 + 5 + 3 + 7.'],['-6','Die Gewinne (16) sind größer als die Verluste (10).'],['1','Das ist der Durchschnitt pro Monat. Gefragt ist die Summe.']]},
+ {typ:'mc',text:'Im Juli ist die Änderung gegenüber Juni gleich −9 (in 1 000 €). Was folgt daraus für Juli?',opts:['Das Café macht im Juli 2 000 € Verlust.','Das Café macht im Juli 9 000 € Verlust.','Das Café macht im Juli 2 000 € Gewinn.','Das Café macht im Juli 16 000 € Gewinn.'],
+  fb:['','−9 ist die Änderung, nicht der Wert im Juli: 7 + (−9) = −2.','7 − 9 ist negativ, also ein Verlust.','Die Änderung ist negativ, der Gewinn wird kleiner.'],pkt:1,lsg:'7 + (−9) = −2: Das sind 2 000 € Verlust.'}],
+ hint:'Änderung = neuer Wert − alter Wert.'},
+/* --- Startcheck M1 (freiwillig, Paket pk-m1-start) --- */
+{id:'m1-sc-ganz',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Negative Zahlen',text:'Berechne.',
+ formel:true,tab:[['a) −7 + 4 =','?−3'],['b) 5 − (−3) =','?8']],gen:0,
+ fb:['Von −7 um 4 nach rechts.','5 + 3'],
+ fe:{0:[['3','4 reicht nicht bis zur Null: −3.'],['−11','Plus 4 heißt nach rechts.']],1:[['2','Eine negative Zahl subtrahieren heißt addieren.']]},
+ hint:'Denk an ein Thermometer.',
+ lsg:'a) −7 + 4 = −3\nb) 5 − (−3) = 5 + 3 = 8\nWar das schwierig? Das übst du im Lernpfad „Rechnen mit ganzen Zahlen“.'},
+{id:'m1-sc-reihe',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Was kommt zuerst?',text:'Berechne.',
+ formel:true,tab:[['a) 2 + 3 · 4 =','?14'],['b) (2 + 3)² =','?25']],gen:0,
+ fb:['Mal kommt vor plus.','Zuerst die Klammer.'],
+ fe:{0:[['20','Mal kommt vor plus: 2 + 12.']],1:[['13','Zuerst die Klammer: 5² = 25.'],['11','Zuerst die Klammer: 5² = 25.'],['10','5² heißt 5 · 5, nicht 5 · 2.']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
+ lsg:'a) 2 + 12 = 14\nb) 5² = 25\nWar das schwierig? Das übst du im Lernpfad „Rechnen mit ganzen Zahlen“.'},
+{id:'m1-sc-bruch',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Brüche addieren',text:'Wie viel ist [[1 | 2]] + [[1 | 4]]?',
+ opts:['[[3 | 4]]','[[2 | 6]]','[[1 | 6]]','[[2 | 4]]','[[1 | 8]]'],
+ fb:['','Zähler und Nenner darf man nicht einfach addieren. [[2 | 6]] wäre sogar weniger als [[1 | 2]].','[[1 | 6]] ist weniger als [[1 | 2]], das kann nicht stimmen.','[[2 | 4]] ist gleich viel wie [[1 | 2]]. Es fehlt das Viertel.','Das ist das Ergebnis von [[1 | 2]] · [[1 | 4]].'],
+ hint:'Denk an eine Pizza: eine halbe und noch eine Viertel.',
+ lsg:'[[1 | 2]] = [[2 | 4]], also [[2 | 4]] + [[1 | 4]] = [[3 | 4]]\nWar das schwierig? Brüche wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-dezimal',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Kommazahlen',text:'Berechne.',
+ formel:true,tab:[['a) 0,5 · 8 =','?4'],['b) 1,2 + 0,35 =','?1,55']],gen:0,
+ fb:['Die Hälfte von 8.','Komma unter Komma schreiben.'],
+ fe:{0:[['40','0,5 ist die Hälfte: Die Hälfte von 8 ist 4.']],1:[['0.47','Komma unter Komma: 1,20 + 0,35.'],['1.37','Komma unter Komma: 1,20 + 0,35.']]},
+ hint:'0,5 ist die Hälfte. 1,2 ist gleich viel wie 1,20.',
+ lsg:'a) Die Hälfte von 8 ist 4.\nb) 1,20 + 0,35 = 1,55\nWar das schwierig? Kommazahlen wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-prozent',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 1.1',ti:'Rabatt',text:'Eine Jacke kostet 80 €. Im Abverkauf gibt es 20 % Rabatt.',
+ tab:[['Gesucht','Betrag in €'],['Rabatt','?16'],['neuer Preis','?64']],gen:0,fol:{1:'80-c0'},
+ fb:['10 % sind 8 €, 20 % sind das Doppelte.','80 minus Rabatt'],
+ fe:{0:[['20','20 % sind nicht 20 €: 10 % von 80 € sind 8 €.'],['4','10 % von 80 € sind 8 €, 20 % das Doppelte.']],1:[['60','20 % sind nicht 20 €.'],['96','Der Rabatt wird abgezogen.']]},
+ hint:'Berechne zuerst 10 %.',
+ lsg:'10 % von 80 € sind 8 €, also sind 20 % 16 €.\n80 − 16 = 64\nWar das schwierig? Prozentrechnen wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-term',typ:'mc',m:1,th:'Termrechnen',stufe:'basis',gk:'AG 1.2',ti:'Mit Buchstaben rechnen',text:'Fasse zusammen: 3a + 2b − a + 4b',
+ opts:['2a + 6b','8ab','3 + 6b','2a − 6b','4a + 6b'],
+ fb:['','a und b sind verschieden, man kann sie nicht zusammenzählen.','3a − a sind 2a, nicht 3.','2b + 4b sind +6b.','Vor dem zweiten a steht minus: 3a − a = 2a.'],
+ hint:'Stell dir a als Äpfel und b als Birnen vor.',
+ lsg:'3a − a = 2a\n2b + 4b = 6b\nzusammen: 2a + 6b\nWar das schwierig? Terme wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-gleichung',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Gleichung lösen',text:'Für welche Zahl x stimmt die Gleichung 3 · x − 5 = 16?',
+ formel:true,tab:[['x =','?7']],gen:0,
+ fb:['3 · x = 21'],
+ fe:{0:[['21','Das ist 3 · x. Dividiere noch durch 3.'],['11/3','Addiere 5 auf beiden Seiten: 3 · x = 21.']]},
+ hint:'Welche Zahl minus 5 ergibt 16?',
+ lsg:'3 · x − 5 = 16 | + 5\n3 · x = 21 | : 3\nx = 7\nWar das schwierig? Gleichungen wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-text',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 2.2',ti:'Miete teilen',text:'Zwei Personen teilen sich 700 € Miete. Person A hat das größere Zimmer und zahlt um 100 € mehr als Person B. Wie viel zahlt jede Person?',
+ tab:[['Person','Betrag in €'],['A','?400'],['B','?300']],gen:0,
+ fb:['Um 100 € mehr als B.','Zieh zuerst die 100 € ab, dann teile durch 2.'],
+ fe:{0:[['450','Dann zahlt B 250 €. Der Unterschied wäre 200 €.'],['300','A zahlt mehr als B.']],1:[['250','Dann zahlt A 450 €. Der Unterschied wäre 200 €.'],['400','B zahlt weniger als A.']]},
+ hint:'Zusammen 700 €, Unterschied 100 €.',
+ lsg:'700 − 100 = 600\n600 : 2 = 300 für B\n300 + 100 = 400 für A\nWar das schwierig? Textaufgaben wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-rechteck',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Zimmer ausmessen',text:'Ein rechteckiges Zimmer ist 6 m lang und 4 m breit.',
+ tab:[['Gesucht','Wert'],['Fläche in m²','?24'],['Umfang in m','?20']],gen:0,
+ fb:['Länge mal Breite','Alle vier Seiten zusammenzählen.'],
+ fe:{0:[['20','Das ist der Umfang. Fläche ist Länge mal Breite.'],['10','Fläche ist Länge mal Breite, nicht plus.']],1:[['10','Das sind nur zwei Seiten. Das Zimmer hat vier.'],['24','Das ist die Fläche.']]},
+ hint:'Fläche: Wie viel Boden? Umfang: Wie lang sind alle Sesselleisten?',
+ lsg:'Fläche: 6 · 4 = 24 m²\nUmfang: 6 + 4 + 6 + 4 = 20 m\nWar das schwierig? Flächen wiederholen wir in M1 von Anfang an.'},
+{id:'m1-sc-winkel',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Winkel im Dreieck',text:'In einem Dreieck sind zwei Winkel 50° und 60° groß. Wie groß ist der dritte Winkel (in Grad)?',
+ formel:true,tab:[['Winkel:','?70','°']],gen:0,
+ fb:['Alle drei Winkel zusammen ergeben 180°.'],
+ fe:{0:[['110','Das ist die Summe der beiden bekannten Winkel. Zieh sie von 180° ab.'],['250','Im Dreieck ist die Winkelsumme 180°, nicht 360°.']]},
+ hint:'Die drei Winkel eines Dreiecks ergeben zusammen 180°.',
+ lsg:'180° − 50° − 60° = 70°\nWar das schwierig? Winkel und Dreiecke wiederholen wir in M1 von Anfang an.'},
 /* ===== M2 ===== */
 {id:'m-p-rabatt',stufe:'training',m:2,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
 {id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:2,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
@@ -9315,6 +9526,101 @@ const STI_RE=/^Für Interessierte:\s*/;function stTi(t){t=String(t||'');const m=
 
 const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
+ {
+  "id": "v-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "titel": "Rechnen mit ganzen Zahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf deinem Konto stehen −40 €. Du bekommst 100 € zurücküberwiesen, dann wird die Stromrechnung mit 85 € abgebucht. **Wie hoch ist dein Kontostand danach?**\n\n[[Klick]]\n\n| Buchung | Kontostand |\n| Anfang | −40 € |\n| + 100 € | 60 € |\n| − 85 € | −25 € |\n\nAm nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**\n\n[[Klick]]\n\nEr steigt um 20 €. Eine Schuld wegnehmen ist so gut wie Geld bekommen:\n\n~ −25 − (−20) = −25 + 20\n~ = −5\n\nIn diesem Lernpfad rechnest du mit negativen Zahlen, zuerst im Kopf, dann mit Technologie. Wir beginnen ganz von vorne, du brauchst kein Vorwissen.\n\n**Wo kommt das bei der Matura vor?** Es gibt eigene Aufgaben dazu (Grundkompetenz AG 1.1). Vor allem brauchst du es aber nebenbei: beim Einsetzen in Formeln und beim Berechnen von Änderungen. Ein falsches Vorzeichen kostet dort leicht den ganzen Punkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Negative Zahlen auf der Zahlengeraden",
+    "text": "**Was ist kleiner: −8 oder −3?** Denk an die Temperatur.\n\n[[Klick]]\n\n[[Bild gz-gerade]]\n\n−8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.\n\n| Begriff | Beispiel |\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … |\n| ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |\n| Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |\n| Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |\n\nFür den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.\n\n**Ist −a immer eine negative Zahl?**\n\n[[Klick]]\n\nNein. −a ist die Gegenzahl von a. Für a = −5 ist −a = 5, also positiv."
+   },
+   {
+    "typ": "text",
+    "titel": "Addieren und Subtrahieren",
+    "text": "Plus und Minus sind Wege auf der Zahlengeraden. **In welche Richtung gehst du bei 3 − (−4)?**\n\n[[Klick]]\n\n[[Animation zgerade]]\n\nDas Muster in der Tabelle zeigt, warum es nach rechts geht:\n\n| Rechnung | Ergebnis |\n| 5 − 2 | 3 |\n| 5 − 1 | 4 |\n| 5 − 0 | 5 |\n| 5 − (−1) | 6 |\n| 5 − (−2) | 7 |\n\nDu ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.\n\n> **Rechenzeichen und Vorzeichen**\n> ~ a + (−b) = a − b\n> ~ a − (−b) = a + b\n> In Worten: Eine negative Zahl addieren heißt subtrahieren. Eine negative Zahl subtrahieren heißt addieren.\n\n**Berechne −7 + 4 und −7 − 4.**\n\n[[Klick]]\n\n~ −7 + 4 = −3\n~ −7 − 4 = −11\n\nBei −7 − 4 gehst du von −7 aus noch weiter nach links. Das Ergebnis einer Addition heißt **Summe**, das Ergebnis einer Subtraktion heißt **Differenz**."
+   },
+   {
+    "typ": "text",
+    "titel": "Änderungen berechnen",
+    "text": "In der Früh hat es −6 °C, zu Mittag 3 °C. **Um wie viel Grad ist die Temperatur gestiegen?**\n\n[[Klick]]\n\n[[Bild gz-thermo]]\n\n~ 3 − (−6) = 3 + 6\n~ = 9\n\nDie Temperatur ist um 9 °C gestiegen.\n\n> **Änderung**\n> ~ Änderung = neuer Wert − alter Wert\n> Positiv heißt: Der Wert ist gestiegen. Negativ heißt: Der Wert ist gesunken.\n\nBis zum Abend sinkt die Temperatur von 3 °C auf −4 °C. **Berechne die Änderung.**\n\n[[Klick]]\n\n~ −4 − 3 = −7\n\nDie Temperatur ist um 7 °C gesunken.\n\n**Bei der Matura** heißt das „absolute Änderung“ (Grundkompetenz AN 1.1). Du rechnest dort genauso: neu minus alt. Die Reihenfolge ist wichtig, sonst stimmt das Vorzeichen nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Addieren, Subtrahieren, Änderungen",
+    "aufgaben": [
+     "m1-gz1-serie",
+     "m1-gz1-konto",
+     "m1-gz1-aenderung",
+     "m1-gz1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Multiplizieren und Dividieren",
+    "text": "Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**\n\n[[Klick]]\n\nSchau dir zuerst ein Muster mit kleineren Zahlen an:\n\n| Rechnung | Ergebnis |\n| 2 · (−3) | −6 |\n| 1 · (−3) | −3 |\n| 0 · (−3) | 0 |\n| (−1) · (−3) | 3 |\n| (−2) · (−3) | 6 |\n\nVon Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.\n\n> **Vorzeichenregel für mal und durch**\n> | Vorzeichen der beiden Zahlen | Ergebnis |\n> | gleich | positiv |\n> | verschieden | negativ |\n\n**Berechne (−12) : (−3) und 20 : (−5).**\n\n[[Klick]]\n\n~ (−12) : (−3) = 4\n~ 20 : (−5) = −4\n\nDie Regel gilt nur für mal und durch. Bei −2 − 3 = −5 hilft sie nicht, das ist ein Weg nach links.\n\n**Durch null kann man nicht dividieren.** Bei 5 : 0 müsste eine Zahl mal 0 wieder 5 ergeben, und die gibt es nicht. Umgekehrt geht es: 0 : 5 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Hochzahlen und Vorzeichen",
+    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3.\n\n| Rechnung | Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mal, durch, hoch",
+    "aufgaben": [
+     "m1-gz2-serie",
+     "m1-gz2-hoch",
+     "m1-gz2-abo",
+     "m1-gz2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt zuerst?",
+    "text": "Zwei Personen berechnen 2 + 3 · (−4). Eine bekommt −20, die andere −10. **Wer hat recht?**\n\n[[Klick]]\n\nRichtig ist −10, denn mal kommt vor plus: 2 + (−12) = −10.\n\n> **Reihenfolge**\n> | Schritt | Was? |\n> | 1 | Klammern |\n> | 2 | Hochzahlen |\n> | 3 | mal und durch, von links nach rechts |\n> | 4 | plus und minus, von links nach rechts |\n\n**Berechne 5 − 2 · (1 − 4)².** Schreib in jede Zeile nur einen Schritt.\n\n[[Klick]]\n\n~ 5 − 2 · (1 − 4)² = 5 − 2 · (−3)²\n~ = 5 − 2 · 9\n~ = 5 − 18\n~ = −13\n\nDer häufigste Fehler ist, mit 5 − 2 = 3 zu beginnen. Die 2 gehört aber zum Malzeichen.\n\n**Von links nach rechts** ist wichtig, wenn gleichrangige Zeichen vorkommen: 10 − 4 − 3 = 6 − 3 = 3 und 24 : 4 · 2 = 6 · 2 = 12."
+   },
+   {
+    "typ": "text",
+    "titel": "Einsetzen wie bei der Matura",
+    "text": "Bei der Matura setzt du oft eine Zahl in eine Formel ein. Ein Beispiel: y = x² − 3 · x + 1. **Berechne y für x = −2.**\n\n[[Klick]]\n\n~ y = (−2)² − 3 · (−2) + 1\n~ = 4 + 6 + 1\n~ = 11\n\n> **Einsetzen**\n> Ersetze den Buchstaben durch die Zahl. Eine negative Zahl setzt du immer in Klammern ein.\n\nOhne Klammern entsteht −2² = −4 statt (−2)² = 4, und das Ergebnis ist falsch.\n\nMit gerundeten Zahlen prüfst du ein Ergebnis im Kopf. Der Rechner zeigt für 19 · (−31) die Zahl 589. **Kann das stimmen?**\n\n[[Klick]]\n\nNein, denn 20 · (−30) = −600. Das Ergebnis muss negativ sein und in der Nähe von −600 liegen. Richtig ist −589."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Reihenfolge und Einsetzen",
+    "aufgaben": [
+     "m1-gz3-serie",
+     "m1-gz3-einsetzen",
+     "m1-gz3-richtig",
+     "m1-gz3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |\n| Änderung | neu minus alt: 3 − (−6) = 9 |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gz-st-serie",
+     "m1-gz-st-rechenop",
+     "m1-gz-st-summe",
+     "m1-gz-st-wetter"
+    ]
+   }
+  ]
+ },
  {
   "id": "v-m3-qg-sonder",
   "m": 3,
@@ -19639,6 +19945,45 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m1-start",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Startcheck für M1.",
+  "titel": "Startcheck M1 (freiwillig)",
+  "beschr": "Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.",
+  "aufgaben": [
+   "m1-sc-ganz",
+   "m1-sc-reihe",
+   "m1-sc-bruch",
+   "m1-sc-dezimal",
+   "m1-sc-prozent",
+   "m1-sc-term",
+   "m1-sc-gleichung",
+   "m1-sc-text",
+   "m1-sc-rechteck",
+   "m1-sc-winkel"
+  ]
+ },
+ {
+  "id": "pk-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Rechnen mit ganzen Zahlen",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "aufgaben": [
+   "m1-pk-gz-strich",
+   "m1-pk-gz-punkt",
+   "m1-pk-gz-reihe",
+   "m1-pk-gz-lift",
+   "m1-pk-gz-einsetzen",
+   "m1-pk-gz-zuord",
+   "m1-pk-gz-2aus5",
+   "m1-pk-gz-differenz",
+   "m1-pk-gz-t2"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,
@@ -26950,6 +27295,54 @@ function potBild(art){let s='';
     s+=fgP(X,Y,[12,900],QF_G,5.5)+fgP(X,Y,[20,2500],QF_R,5.5);return s}
   return s}
 
+/* ---------- M1 Rechnen mit ganzen Zahlen (patch165): ANIM.zgerade (Plus und Minus als Weg auf der Zahlengerade), Bilder gz-gerade, gz-thermo ---------- */
+const gzK=v=>v<0?'('+abZ(v)+')':abZ(v);
+/* Zahlengerade von x0 bis x1, Null bei ox; Striche bei jeder ganzen Zahl, Zahlen alle l */
+function gzAchse(ox,y,u,x0,x1,l){const X=x=>ox+x*u;let s=svgL(X(x0)-10,y,X(x1)+4,y,'#444',2)+`<path d="M${f1(X(x1)+13)} ${y}l-10 -5v10z" fill="#444"/>`;
+  for(let i=x0;i<=x1;i++){s+=svgL(X(i),y-(i?4:8),X(i),y+(i?4:8),'#444',i?1.4:2.4);if(i%l===0)s+=trTx(X(i),y+24,abZ(i),{s:12,c:i<0?QF_R:'#222',b:i===0})}return s}
+function gzPfeil(x1,x2,y,c){const d=x2-x1;if(Math.abs(d)<1)return'';const r=d>0?1:-1,k=Math.min(10,Math.abs(d));return svgL(x1,y,x2-r*k*0.8,y,c,4)+`<path d="M${f1(x2)} ${y}l${f1(-r*k)} -6v12z" fill="${c}"/>`}
+ANIM.zgerade={unter:'Blau: die Zahl, bei der du startest. Der Pfeil zeigt die Rechnung: grün nach rechts, orange nach links. Rot: das Ergebnis.',init(box){
+  box.classList.add('par');const W=350,H=128;let a=3,b=-4,op=-1,q=0,lauf=false,still=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const aufg=()=>abZ(a)+(op>0?' + ':' − ')+gzK(b);
+  function mal(){const w=op*b,e=a+w,u=13.2,ox=172,y=82,X=x=>ox+x*u,c=w>=0?QF_G:QF_O;let s=gzAchse(ox,y,u,-12,12,2);
+    if(q>0)s+=gzPfeil(X(a),X(a+w*q),y-24,c);
+    if(q>0&&w)s+=trTx((X(a)+X(a+w*q))/2,y-36,(w>0?'+':'−')+abZ(Math.abs(w)),{s:14,c});
+    if(q>=1)s+=svgL(X(e),y-24,X(e),y,QF_R,1.6,'4 3')+`<circle cx="${f1(X(e))}" cy="${y}" r="7" fill="${QF_R}"/>`;
+    s+=svgL(X(a),y-24,X(a),y,QF_B,1.6,'4 3')+`<circle cx="${f1(X(a))}" cy="${y}" r="${q>=1&&!w?4:6}" fill="${QF_B}"/>`;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Zahlengerade von −12 bis 12, Start bei '+abZ(a)+(q>=1?', Ergebnis '+abZ(e):''))}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    const kurz=abZ(a)+(w<0?' − ':' + ')+abZ(Math.abs(w)),lang=b<0;
+    pf.textContent=aufg()+(q>=1?(lang?' = '+kurz:'')+' = '+abZ(e):' = ?');
+    pd.textContent=q>=1?(b===0?'Null ändert nichts.':b<0?(op>0?'Eine negative Zahl addieren heißt: nach links gehen.':'Eine negative Zahl subtrahieren heißt: nach rechts gehen.'):(op>0?'Plus: nach rechts gehen.':'Minus: nach links gehen.')):'Überleg zuerst: Geht es nach rechts oder nach links?'}
+  const neu=()=>{lauf=false;q=0;bt.textContent='▶ Rechnen';mal()};
+  function los(){if(lauf)return;if(q>=1){neu();return}
+    const ende=()=>{q=1;lauf=false;bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=500+Math.abs(b)*250;
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}q=Math.max(0.001,Math.min(0.999,(t-t0)/D));if(t-t0<D){mal();requestAnimationFrame(g)}else ende()};requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Rechnen',los);bt.classList.add('pri');
+  const bo=animBtn(d2,'Rechenzeichen: −',()=>{op=-op;bo.textContent='Rechenzeichen: '+(op>0?'+':'−');neu()});
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  animSlider(cl,'Start',-6,6,1,a,v=>'Start: '+abZ(+v),v=>{a=+v;neu()});
+  animSlider(cl,'zweite Zahl',-6,6,1,b,v=>'zweite Zahl: '+abZ(+v),v=>{b=+v;neu()});
+  mal()}};
+function gzBild(art){let s='';
+  if(art==='gerade'){const u=17,ox=172,y=74,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
+    [[-8,QF_O],[-3,QF_B],[3,QF_B]].forEach(([x,c])=>s+=`<circle cx="${X(x)}" cy="${y}" r="6" fill="${c}"/>`);
+    s+=trTx(X(-8),y+24,'−8',{s:12,c:QF_O});s+=trTx(X(-3),y+24,'−3',{s:12,c:QF_B})+trTx(X(3),y+24,'3',{s:12,c:QF_B});
+    s+=gzPfeil(X(0),X(-3),y-20,QF_B)+gzPfeil(X(0),X(3),y-20,QF_B)+trTx(X(-1.5),y-30,'3',{s:13,c:QF_B})+trTx(X(1.5),y-30,'3',{s:13,c:QF_B});
+    s+=gzPfeil(X(0),X(-8),y-48,QF_O)+trTx(X(-4),y-57,'8',{s:13,c:QF_O});
+    s+=trTx(X(-6),y+48,'← wird kleiner',{s:12,c:'#555',b:false})+trTx(X(6),y+48,'wird größer →',{s:12,c:'#555',b:false});return s}
+  if(art==='thermo'){const Y=t=>112-t*11,x=110;s+=`<rect x="${x-9}" y="${Y(6)-8}" width="18" height="${Y(-9)-Y(6)+16}" rx="9" fill="#fff" stroke="#888" stroke-width="1.5"/>`;
+    for(let t=-8;t<=6;t+=2)s+=svgL(x+9,Y(t),x+15,Y(t),'#666',1.2)+trTx(x+38,Y(t)+4,abZ(t)+' °C',{s:11,c:t===0?'#222':'#666',b:t===0});
+    s+=svgL(x-14,Y(0),x+15,Y(0),'#222',1.6);
+    s+=`<rect x="${x-5}" y="${Y(-6)}" width="10" height="${Y(-9)-Y(-6)+4}" rx="4" fill="${QF_B}"/>`+`<rect x="${x-5}" y="${Y(3)}" width="10" height="${Y(-6)-Y(3)}" fill="${QF_R}" opacity=".45"/>`;
+    s+=svgL(x-14,Y(3),x+5,Y(3),QF_R,2)+svgL(x-14,Y(-6),x+5,Y(-6),QF_B,2)+trTx(x-20,Y(3)+5,'Mittag 3 °C',{s:12,c:QF_R,a:'end'})+trTx(x-20,Y(-6)+5,'Früh −6 °C',{s:12,c:QF_B,a:'end'});
+    const xp=184;s+=svgL(xp,Y(-6),xp,Y(3)+8,QF_G,3.5)+`<path d="M${xp} ${Y(3)}l-6 11h12z" fill="${QF_G}"/>`;
+    s+=trTx(xp+12,Y(1.5)+5,'3 Grad über 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-3)+5,'6 Grad bis 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-0.6)+5,'zusammen 9 Grad',{s:12,c:QF_G,a:'start'});return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -27296,6 +27689,9 @@ const BILDER={
  'pot-t-graph':{w:350,h:320,alt:'Graph einer Funktion f(x) = a · x³ + b in einem Raster mit Einheiten von 1.',svg:()=>potBild('t-graph')},
  'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
  'pot-l-kurve':{w:350,h:292,alt:'Kraft F(v) = 6,25 · v² in der Kurve: (12 | 900) und (20 | 2 500).',svg:()=>potBild('l-kurve')},
+ /* M1 Rechnen mit ganzen Zahlen (patch165) */
+ 'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
+ 'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -28219,7 +28615,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -28651,7 +29047,7 @@ Object.assign(H,{
 /* ---------- Diagnose ---------- */
 /* Module, deren Lernstand nur nach großen Bereichen gezeigt wird (Mathe M8: AG, FA, AN, WS). build_mathe.py setzt die Werte ein:
    {Modul:{th:[Bereiche],gk:{AG:Bereich},von:{Kapitel:Bereich}}} */
-const BEREICHE={"8": {"th": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"], "gk": {"AG": "Algebra und Geometrie (AG)", "FA": "Funktionale Abhängigkeiten (FA)", "AN": "Analysis (AN)", "WS": "Wahrscheinlichkeit und Statistik (WS)"}, "von": {"Termrechnen": "Algebra und Geometrie (AG)", "Einfache Gleichungen": "Algebra und Geometrie (AG)", "Textaufgaben": "Algebra und Geometrie (AG)", "Geometrische Figuren": "Algebra und Geometrie (AG)", "Prozentrechnen": "Algebra und Geometrie (AG)", "Potenzen": "Algebra und Geometrie (AG)", "Formelumwandlungen": "Algebra und Geometrie (AG)", "Kreis": "Algebra und Geometrie (AG)", "Kugel": "Algebra und Geometrie (AG)", "Quadratische Gleichungen": "Algebra und Geometrie (AG)", "Trigonometrie": "Algebra und Geometrie (AG)", "Vektoren": "Algebra und Geometrie (AG)", "Geraden (Parameterform, Normalvektor)": "Algebra und Geometrie (AG)", "Einheitskreis": "Algebra und Geometrie (AG)", "Vektoren und Geraden in 3D": "Algebra und Geometrie (AG)", "Lineare Funktionen": "Funktionale Abhängigkeiten (FA)", "Quadratische Funktionen": "Funktionale Abhängigkeiten (FA)", "Indirekte Proportionalität": "Funktionale Abhängigkeiten (FA)", "Potenzfunktionen": "Funktionale Abhängigkeiten (FA)", "Exponentialfunktionen": "Funktionale Abhängigkeiten (FA)", "Winkelfunktionen": "Funktionale Abhängigkeiten (FA)", "Differentialrechnung": "Analysis (AN)", "Wirtschaftsanwendungen": "Analysis (AN)", "Integralrechnung": "Analysis (AN)", "Beschreibende Statistik": "Wahrscheinlichkeit und Statistik (WS)", "Elementare Wahrscheinlichkeitsrechnung": "Wahrscheinlichkeit und Statistik (WS)", "Faktorielle und Binomialkoeffizient": "Wahrscheinlichkeit und Statistik (WS)", "Diskrete Verteilungen": "Wahrscheinlichkeit und Statistik (WS)", "Binomialverteilung": "Wahrscheinlichkeit und Statistik (WS)", "Stetige Zufallsvariablen": "Wahrscheinlichkeit und Statistik (WS)", "Normalverteilung": "Wahrscheinlichkeit und Statistik (WS)"}}};
+const BEREICHE={"8": {"th": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"], "gk": {"AG": "Algebra und Geometrie (AG)", "FA": "Funktionale Abhängigkeiten (FA)", "AN": "Analysis (AN)", "WS": "Wahrscheinlichkeit und Statistik (WS)"}, "von": {"Zahlen und Rechnen": "Algebra und Geometrie (AG)", "Termrechnen": "Algebra und Geometrie (AG)", "Einfache Gleichungen": "Algebra und Geometrie (AG)", "Textaufgaben": "Algebra und Geometrie (AG)", "Geometrische Figuren": "Algebra und Geometrie (AG)", "Prozentrechnen": "Algebra und Geometrie (AG)", "Potenzen": "Algebra und Geometrie (AG)", "Formelumwandlungen": "Algebra und Geometrie (AG)", "Kreis": "Algebra und Geometrie (AG)", "Kugel": "Algebra und Geometrie (AG)", "Quadratische Gleichungen": "Algebra und Geometrie (AG)", "Trigonometrie": "Algebra und Geometrie (AG)", "Vektoren": "Algebra und Geometrie (AG)", "Geraden (Parameterform, Normalvektor)": "Algebra und Geometrie (AG)", "Einheitskreis": "Algebra und Geometrie (AG)", "Vektoren und Geraden in 3D": "Algebra und Geometrie (AG)", "Lineare Funktionen": "Funktionale Abhängigkeiten (FA)", "Quadratische Funktionen": "Funktionale Abhängigkeiten (FA)", "Indirekte Proportionalität": "Funktionale Abhängigkeiten (FA)", "Potenzfunktionen": "Funktionale Abhängigkeiten (FA)", "Exponentialfunktionen": "Funktionale Abhängigkeiten (FA)", "Winkelfunktionen": "Funktionale Abhängigkeiten (FA)", "Differentialrechnung": "Analysis (AN)", "Wirtschaftsanwendungen": "Analysis (AN)", "Integralrechnung": "Analysis (AN)", "Beschreibende Statistik": "Wahrscheinlichkeit und Statistik (WS)", "Elementare Wahrscheinlichkeitsrechnung": "Wahrscheinlichkeit und Statistik (WS)", "Faktorielle und Binomialkoeffizient": "Wahrscheinlichkeit und Statistik (WS)", "Diskrete Verteilungen": "Wahrscheinlichkeit und Statistik (WS)", "Binomialverteilung": "Wahrscheinlichkeit und Statistik (WS)", "Stetige Zufallsvariablen": "Wahrscheinlichkeit und Statistik (WS)", "Normalverteilung": "Wahrscheinlichkeit und Statistik (WS)"}}};
 const kursBer=k=>k&&k.stufe!=='Klasse'&&kSek(k)!==1?BEREICHE[k.modul]:null;
 const berOf=(t,b)=>b.th.includes(t.th)?t.th:b.gk[String(t.gk||'').trim().slice(0,2)]||b.von[t.th];
 const lsThemen=k=>kursBer(k)?.th||kursThemen(k.id);
@@ -29215,6 +29611,7 @@ const SK_FOTO = {
   qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

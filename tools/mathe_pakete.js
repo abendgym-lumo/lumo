@@ -229,6 +229,45 @@
   ]
  },
  {
+  "id": "pk-m1-start",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Startcheck für M1.",
+  "titel": "Startcheck M1 (freiwillig)",
+  "beschr": "Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.",
+  "aufgaben": [
+   "m1-sc-ganz",
+   "m1-sc-reihe",
+   "m1-sc-bruch",
+   "m1-sc-dezimal",
+   "m1-sc-prozent",
+   "m1-sc-term",
+   "m1-sc-gleichung",
+   "m1-sc-text",
+   "m1-sc-rechteck",
+   "m1-sc-winkel"
+  ]
+ },
+ {
+  "id": "pk-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Rechnen mit ganzen Zahlen",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "aufgaben": [
+   "m1-pk-gz-strich",
+   "m1-pk-gz-punkt",
+   "m1-pk-gz-reihe",
+   "m1-pk-gz-lift",
+   "m1-pk-gz-einsetzen",
+   "m1-pk-gz-zuord",
+   "m1-pk-gz-2aus5",
+   "m1-pk-gz-differenz",
+   "m1-pk-gz-t2"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,
