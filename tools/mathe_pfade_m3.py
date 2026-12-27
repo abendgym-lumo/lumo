@@ -1895,6 +1895,165 @@ PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Sprung vo
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# I  Indirekte Proportionalität (FA 3.4, FA 3.2), Johannes 27.12.2026, 11:39 („Indirekte Proportionalitätsfkt.“).
+#     Roter Faden: Tanzfläche mit 24 m², y = 24 : x (Animation iprechteck, patch158). Eigene Kontexte, Bilder und Zahlen.
+#     Querverbindungen: Formeln als Funktionen (v-m3-fkt-grund, t(v) = 100 : v), Physik (Boyle-Mariotte).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Für das Schulfest wird eine rechteckige Tanzfläche aufgebaut. Sie soll genau 24 m² groß sein. Ist sie x Meter breit, dann ist sie y Meter lang. **Wie hängt die Länge von der Breite ab?**
+
+[[Klick]]
+
+[[Animation iprechteck]]
+
+| Breite x in m | Länge y in m |
+| 1 | 24 |
+| 2 | 12 |
+| 3 | 8 |
+| 4 | 6 |
+| 6 | 4 |
+| 8 | 3 |
+| 12 | 2 |
+
+Das Produkt ist immer gleich: x · y = 24. Also ist y = [[24 | x]]. Je breiter die Tanzfläche, desto kürzer ist sie, und zwar im selben Verhältnis: doppelte Breite, halbe Länge.
+
+Solche Zusammenhänge heißen **indirekt proportional**. In diesem Lernpfad lernst du, wie du sie an Tabelle, Formel und Graph erkennst und wie du mit ihnen rechnest.""")
+
+T('Direkt oder indirekt proportional?', """Direkt proportionale Zusammenhänge kennst du schon, zum Beispiel beim Einkaufen: doppelte Menge, doppelter Preis. **Woran erkennst du an einer Tabelle, ob ein Zusammenhang direkt oder indirekt proportional ist?**
+
+[[Klick]]
+
+[[Bild ip-faktor]]
+
+Bei der Tanzfläche gilt: Wird x verdoppelt, dann wird y halbiert. Von x = 2 zu x = 4 sinkt y von 12 auf 6, von x = 4 zu x = 8 noch einmal auf die Hälfte, von 6 auf 3. Wird x verdreifacht (von 1 auf 3), dann wird y durch 3 dividiert (von 24 auf 8).
+
+| direkt proportional | indirekt proportional |
+| x mal 2, dann y mal 2 | x mal 2, dann y durch 2 |
+| y : x bleibt gleich | x · y bleibt gleich |
+| Formel y = k · x | Formel y = a : x |
+| Graph: Gerade durch den Ursprung | Graph: Hyperbel |
+
+Probe in der Tabelle der Tanzfläche: 1 · 24 = 2 · 12 = 3 · 8 = 4 · 6 = 24.
+
+> **Indirekte Proportionalität**
+> ~ f(x) = [[a | x]] = a · x⁻¹
+> Dabei ist a eine feste Zahl, a ≠ 0, und x ≠ 0.
+> In Worten: Wird x mit einem Faktor multipliziert, dann wird f(x) durch denselben Faktor dividiert. Das Produkt x · f(x) = a ist immer gleich.
+
+Die Schreibweise a · x⁻¹ zeigt: Die indirekte Proportionalität ist eine **Potenzfunktion** mit der Hochzahl −1, denn x⁻¹ = [[1 | x]].""")
+
+A('Übung 1: Erkennen und berechnen', ['m3-ip1-tabelle', 'm3-ip1-erkennen', 'm3-ip1-faktor', 'm3-ip1-kontext'])
+
+T('Der Graph: eine Hyperbel', """Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn auch negative Zahlen für x erlaubt sind? **Was passiert bei x = 0?**
+
+[[Klick]]
+
+| x | f(x) = 6 : x |
+| −6 | −1 |
+| −2 | −3 |
+| −1 | −6 |
+| 1 | 6 |
+| 2 | 3 |
+| 3 | 2 |
+| 6 | 1 |
+
+Für x = 0 ist f nicht definiert, denn durch 0 kann man nicht dividieren. Der Graph besteht aus zwei getrennten Teilen, den **Ästen** der Hyperbel.
+
+[[Bild ip-hyperbel]]
+
+Die Hyperbel schneidet keine der beiden Achsen. Je größer x ist, desto näher kommt f(x) an 0, und je näher x an 0 liegt, desto größer wird der Betrag von f(x). Ist a negativ wie bei g(x) = [[−6 | x]], dann liegen die Äste im 2. und 4. Quadranten.
+
+> **Hyperbel**
+> Der Graph von f(x) = [[a | x]] heißt Hyperbel. Für x = 0 ist f nicht definiert.
+> In Worten: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Die Hyperbel kommt den Achsen beliebig nahe, schneidet sie aber nie.
+
+Probier es aus: Verändere a und beobachte, wo die Äste liegen und wie weit sie vom Ursprung entfernt sind.
+
+[[Animation ipa]]
+
+In Kontexten wie Längen, Zeiten oder Preisen ist x meistens positiv. Dann brauchst du nur den Ast im 1. Quadranten: Für a > 0 fällt er zuerst steil und dann immer flacher.
+
+**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x. Für x = 0 zeichnen beide nichts.""")
+
+T('a bestimmen und deuten', """Der Graph einer Funktion f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie groß ist a?**
+
+[[Klick]]
+
+Du setzt den Punkt ein: 1,5 = [[a | 4]]. Multiplizieren mit 4 ergibt a = 4 · 1,5 = 6. Kurz: a ist das Produkt der beiden Koordinaten.
+
+~ a = x · f(x) = 4 · 1,5 = 6
+
+[[Bild ip-punkt]]
+
+Im Bild ist das Rechteck unter P eingezeichnet: Es hat den Flächeninhalt 4 · 1,5 = 6, also genau a, wie die Tanzfläche. Besonders einfach ist der Punkt an der Stelle 1: f(1) = [[a | 1]] = a. Der Graph geht also immer durch (1 | a), hier durch (1 | 6).
+
+Im Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:
+
+| Kontext und Formel | a bedeutet |
+| Tanzfläche: y = 24 : x | Flächeninhalt 24 m² |
+| Fahrt über 120 km: t = 120 : v | Länge der Strecke, 120 km |
+| Bus um 300 € für x Personen: K = 300 : x | Gesamtkosten, 300 € |
+
+> **a bestimmen**
+> ~ a = x · f(x)
+> In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).
+
+Im Lernpfad „Funktionen: Grundlagen“ hast du mit t(v) = [[100 | v]] schon eine indirekt proportionale Funktion gesehen: Die Fahrzeit für 100 km halbiert sich, wenn die Geschwindigkeit verdoppelt wird.""")
+
+A('Übung 2: Graph und a', ['m3-ip2-ablesen', 'm3-ip2-punkt', 'm3-ip2-luecke', 'm3-ip2-zuord'])
+
+T('Druck und Volumen', """In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. **Wie groß ist der Druck, wenn die Luft nur noch 20 ml einnimmt?**
+
+[[Klick]]
+
+Bleibt die Temperatur gleich, ist der Druck p indirekt proportional zum Volumen V. Das ist das **Gesetz von Boyle und Mariotte** aus der Physik: p · V bleibt gleich.
+
+~ p · V = 1 · 60 = 60
+~ p(V) = [[60 | V]]
+~ p(20) = [[60 | 20]] = 3
+
+Auf ein Drittel des Volumens zusammengedrückt, hat die Luft den dreifachen Druck, 3 bar.
+
+[[Bild ip-boyle]]
+
+Vorsicht: Nicht jeder Zusammenhang nach dem Muster „je mehr, desto weniger“ ist indirekt proportional. Ein Wertkartenhandy hat 30 € Guthaben, jeden Tag werden 0,50 € abgebucht. Nach t Tagen ist das Guthaben G(t) = 30 − 0,5 · t.
+
+| t in Tagen | G(t) in € | t · G(t) |
+| 10 | 25 | 250 |
+| 20 | 20 | 400 |
+| 30 | 15 | 450 |
+
+Je mehr Tage, desto weniger Guthaben, aber das Produkt ändert sich: Bei doppelt so vielen Tagen ist das Guthaben nicht halb so groß. G ist eine lineare Funktion.
+
+> **Indirekt proportional prüfen**
+> Prüfe in der Tabelle, ob das Produkt x · y für alle Wertepaare gleich ist.
+> In Worten: „Je mehr, desto weniger“ reicht nicht. Doppelt so viel muss genau halb so viel ergeben.""")
+
+A('Übung 3: Anwendungen', ['m3-ip3-spritze', 'm3-ip3-pumpen', 'm3-ip3-prozent', 'm3-ip3-2aus5'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
+
+> **Indirekte Proportionalität**
+> ~ f(x) = [[a | x]] = a · x⁻¹
+> Dabei ist a ≠ 0 und x ≠ 0.
+> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich. Der Graph ist eine Hyperbel.
+
+| Frage | So gehst du vor |
+| Ist eine Tabelle indirekt proportional? | x · y für alle Wertepaare berechnen: immer gleich? |
+| a gesucht | a = x · f(x) mit einem Punkt, oder a = f(1) |
+| Wie ändert sich f(x), wenn x mit k multipliziert wird? | f(x) wird durch k dividiert |
+| Wo liegen die Äste? | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |
+
+Im Kontext ist a die feste Gesamtgröße, zum Beispiel eine Fläche, eine Strecke oder ein Gesamtpreis.""")
+
+A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-ip-st-becken'])
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Tanzfläche mit 24 m² (Animation), direkt und indirekt proportional, Hyperbel mit beiden Ästen (Animation zu a), a bestimmen und deuten, Druck und Volumen, Gegenbeispiel.',
+              'titel': 'Indirekte Proportionalität',
+              'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, '
+                        'Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # 7  Trigonometrie 1: Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck (AG 4.1), Johannes 27.12.2026, 11:31
 #    („Und dann mache den Bereich Trigonometrie. Verwende meine OneNote Mitschriften, Skriptum (falls ich eines habe).
 #    Ziel ist nur, die Schüler gut auf die Zentralmatura vorzubereiten.“ Katalog: einfache Kontexte, kein Sinus-/Cosinussatz).
@@ -2451,6 +2610,9 @@ _PK_LISTE = [
   ('qf-null', 'Quadratische Funktionen: Nullstellen und Anwendungen',
    'Hausübung für etwa eine Woche: Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte mit einer Geraden, größte Fläche, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
    ['m3-pk-qf2-null', 'm3-pk-qf2-anzahl', 'm3-pk-qf2-param', 'm3-pk-qf2-schnitt', 'm3-pk-qf2-flaeche', 'm3-pk-qf2-zuord', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
+  ('ip', 'Indirekte Proportionalität',
+   'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
+   ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
   ('tr-grund', 'Trigonometrie: Sinus, Cosinus und Tangens',
    'Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).',
    ['m3-pk-tr1-seiten', 'm3-pk-tr1-winkel', 'm3-pk-tr1-baum', 'm3-pk-tr1-rutsche', 'm3-pk-tr1-dreieck', 'm3-pk-tr1-zuord', 'm3-pk-tr1-2aus5', 'm3-pk-tr1-t2']),

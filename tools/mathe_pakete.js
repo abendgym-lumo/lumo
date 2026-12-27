@@ -391,6 +391,24 @@
   ]
  },
  {
+  "id": "pk-m3-ip",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Indirekte Proportionalität",
+  "beschr": "Passt zum Lernpfad „Indirekte Proportionalität“. Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).",
+  "aufgaben": [
+   "m3-pk-ip-tabelle",
+   "m3-pk-ip-punkt",
+   "m3-pk-ip-graph",
+   "m3-pk-ip-huette",
+   "m3-pk-ip-zuord",
+   "m3-pk-ip-2aus5",
+   "m3-pk-ip-luecke",
+   "m3-pk-ip-t2"
+  ]
+ },
+ {
   "id": "pk-m3-tr-grund",
   "m": 3,
   "v": 1,

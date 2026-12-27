@@ -746,6 +746,86 @@
   ]
  },
  {
+  "id": "v-m3-ip",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Tanzfläche mit 24 m² (Animation), direkt und indirekt proportional, Hyperbel mit beiden Ästen (Animation zu a), a bestimmen und deuten, Druck und Volumen, Gegenbeispiel.",
+  "titel": "Indirekte Proportionalität",
+  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Für das Schulfest wird eine rechteckige Tanzfläche aufgebaut. Sie soll genau 24 m² groß sein. Ist sie x Meter breit, dann ist sie y Meter lang. **Wie hängt die Länge von der Breite ab?**\n\n[[Klick]]\n\n[[Animation iprechteck]]\n\n| Breite x in m | Länge y in m |\n| 1 | 24 |\n| 2 | 12 |\n| 3 | 8 |\n| 4 | 6 |\n| 6 | 4 |\n| 8 | 3 |\n| 12 | 2 |\n\nDas Produkt ist immer gleich: x · y = 24. Also ist y = [[24 | x]]. Je breiter die Tanzfläche, desto kürzer ist sie, und zwar im selben Verhältnis: doppelte Breite, halbe Länge.\n\nSolche Zusammenhänge heißen **indirekt proportional**. In diesem Lernpfad lernst du, wie du sie an Tabelle, Formel und Graph erkennst und wie du mit ihnen rechnest."
+   },
+   {
+    "typ": "text",
+    "titel": "Direkt oder indirekt proportional?",
+    "text": "Direkt proportionale Zusammenhänge kennst du schon, zum Beispiel beim Einkaufen: doppelte Menge, doppelter Preis. **Woran erkennst du an einer Tabelle, ob ein Zusammenhang direkt oder indirekt proportional ist?**\n\n[[Klick]]\n\n[[Bild ip-faktor]]\n\nBei der Tanzfläche gilt: Wird x verdoppelt, dann wird y halbiert. Von x = 2 zu x = 4 sinkt y von 12 auf 6, von x = 4 zu x = 8 noch einmal auf die Hälfte, von 6 auf 3. Wird x verdreifacht (von 1 auf 3), dann wird y durch 3 dividiert (von 24 auf 8).\n\n| direkt proportional | indirekt proportional |\n| x mal 2, dann y mal 2 | x mal 2, dann y durch 2 |\n| y : x bleibt gleich | x · y bleibt gleich |\n| Formel y = k · x | Formel y = a : x |\n| Graph: Gerade durch den Ursprung | Graph: Hyperbel |\n\nProbe in der Tabelle der Tanzfläche: 1 · 24 = 2 · 12 = 3 · 8 = 4 · 6 = 24.\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a eine feste Zahl, a ≠ 0, und x ≠ 0.\n> In Worten: Wird x mit einem Faktor multipliziert, dann wird f(x) durch denselben Faktor dividiert. Das Produkt x · f(x) = a ist immer gleich.\n\nDie Schreibweise a · x⁻¹ zeigt: Die indirekte Proportionalität ist eine **Potenzfunktion** mit der Hochzahl −1, denn x⁻¹ = [[1 | x]]."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Erkennen und berechnen",
+    "aufgaben": [
+     "m3-ip1-tabelle",
+     "m3-ip1-erkennen",
+     "m3-ip1-faktor",
+     "m3-ip1-kontext"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Graph: eine Hyperbel",
+    "text": "Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn auch negative Zahlen für x erlaubt sind? **Was passiert bei x = 0?**\n\n[[Klick]]\n\n| x | f(x) = 6 : x |\n| −6 | −1 |\n| −2 | −3 |\n| −1 | −6 |\n| 1 | 6 |\n| 2 | 3 |\n| 3 | 2 |\n| 6 | 1 |\n\nFür x = 0 ist f nicht definiert, denn durch 0 kann man nicht dividieren. Der Graph besteht aus zwei getrennten Teilen, den **Ästen** der Hyperbel.\n\n[[Bild ip-hyperbel]]\n\nDie Hyperbel schneidet keine der beiden Achsen. Je größer x ist, desto näher kommt f(x) an 0, und je näher x an 0 liegt, desto größer wird der Betrag von f(x). Ist a negativ wie bei g(x) = [[−6 | x]], dann liegen die Äste im 2. und 4. Quadranten.\n\n> **Hyperbel**\n> Der Graph von f(x) = [[a | x]] heißt Hyperbel. Für x = 0 ist f nicht definiert.\n> In Worten: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Die Hyperbel kommt den Achsen beliebig nahe, schneidet sie aber nie.\n\nProbier es aus: Verändere a und beobachte, wo die Äste liegen und wie weit sie vom Ursprung entfernt sind.\n\n[[Animation ipa]]\n\nIn Kontexten wie Längen, Zeiten oder Preisen ist x meistens positiv. Dann brauchst du nur den Ast im 1. Quadranten: Für a > 0 fällt er zuerst steil und dann immer flacher.\n\n**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x. Für x = 0 zeichnen beide nichts."
+   },
+   {
+    "typ": "text",
+    "titel": "a bestimmen und deuten",
+    "text": "Der Graph einer Funktion f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie groß ist a?**\n\n[[Klick]]\n\nDu setzt den Punkt ein: 1,5 = [[a | 4]]. Multiplizieren mit 4 ergibt a = 4 · 1,5 = 6. Kurz: a ist das Produkt der beiden Koordinaten.\n\n~ a = x · f(x) = 4 · 1,5 = 6\n\n[[Bild ip-punkt]]\n\nIm Bild ist das Rechteck unter P eingezeichnet: Es hat den Flächeninhalt 4 · 1,5 = 6, also genau a, wie die Tanzfläche. Besonders einfach ist der Punkt an der Stelle 1: f(1) = [[a | 1]] = a. Der Graph geht also immer durch (1 | a), hier durch (1 | 6).\n\nIm Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:\n\n| Kontext und Formel | a bedeutet |\n| Tanzfläche: y = 24 : x | Flächeninhalt 24 m² |\n| Fahrt über 120 km: t = 120 : v | Länge der Strecke, 120 km |\n| Bus um 300 € für x Personen: K = 300 : x | Gesamtkosten, 300 € |\n\n> **a bestimmen**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).\n\nIm Lernpfad „Funktionen: Grundlagen“ hast du mit t(v) = [[100 | v]] schon eine indirekt proportionale Funktion gesehen: Die Fahrzeit für 100 km halbiert sich, wenn die Geschwindigkeit verdoppelt wird."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Graph und a",
+    "aufgaben": [
+     "m3-ip2-ablesen",
+     "m3-ip2-punkt",
+     "m3-ip2-luecke",
+     "m3-ip2-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Druck und Volumen",
+    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. **Wie groß ist der Druck, wenn die Luft nur noch 20 ml einnimmt?**\n\n[[Klick]]\n\nBleibt die Temperatur gleich, ist der Druck p indirekt proportional zum Volumen V. Das ist das **Gesetz von Boyle und Mariotte** aus der Physik: p · V bleibt gleich.\n\n~ p · V = 1 · 60 = 60\n~ p(V) = [[60 | V]]\n~ p(20) = [[60 | 20]] = 3\n\nAuf ein Drittel des Volumens zusammengedrückt, hat die Luft den dreifachen Druck, 3 bar.\n\n[[Bild ip-boyle]]\n\nVorsicht: Nicht jeder Zusammenhang nach dem Muster „je mehr, desto weniger“ ist indirekt proportional. Ein Wertkartenhandy hat 30 € Guthaben, jeden Tag werden 0,50 € abgebucht. Nach t Tagen ist das Guthaben G(t) = 30 − 0,5 · t.\n\n| t in Tagen | G(t) in € | t · G(t) |\n| 10 | 25 | 250 |\n| 20 | 20 | 400 |\n| 30 | 15 | 450 |\n\nJe mehr Tage, desto weniger Guthaben, aber das Produkt ändert sich: Bei doppelt so vielen Tagen ist das Guthaben nicht halb so groß. G ist eine lineare Funktion.\n\n> **Indirekt proportional prüfen**\n> Prüfe in der Tabelle, ob das Produkt x · y für alle Wertepaare gleich ist.\n> In Worten: „Je mehr, desto weniger“ reicht nicht. Doppelt so viel muss genau halb so viel ergeben."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Anwendungen",
+    "aufgaben": [
+     "m3-ip3-spritze",
+     "m3-ip3-pumpen",
+     "m3-ip3-prozent",
+     "m3-ip3-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a ≠ 0 und x ≠ 0.\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich. Der Graph ist eine Hyperbel.\n\n| Frage | So gehst du vor |\n| Ist eine Tabelle indirekt proportional? | x · y für alle Wertepaare berechnen: immer gleich? |\n| a gesucht | a = x · f(x) mit einem Punkt, oder a = f(1) |\n| Wie ändert sich f(x), wenn x mit k multipliziert wird? | f(x) wird durch k dividiert |\n| Wo liegen die Äste? | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |\n\nIm Kontext ist a die feste Gesamtgröße, zum Beispiel eine Fläche, eine Strecke oder ein Gesamtpreis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-ip-st-erkennen",
+     "m3-ip-st-graph",
+     "m3-ip-st-luecke",
+     "m3-ip-st-becken"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-tr-grund",
   "m": 3,
   "v": 1,
