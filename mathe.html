@@ -287,6 +287,16 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .quelle{font-size:12px;margin:10px 0 0}
 .praes .quelle{font-size:.55em}
 .praes-mehr{position:fixed;right:22px;bottom:16px;z-index:3;font-size:16px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--acc);color:var(--bg);border-color:var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.anim-sl>span[data-lang]{display:inline-grid;font-variant-numeric:tabular-nums}.anim-sl>span[data-lang]>span{grid-area:1/1}.anim-sl>span[data-lang]::after{content:attr(data-lang);grid-area:1/1;visibility:hidden}
+.praes .anim{position:relative}.praes .anim .anim-gb{position:absolute;top:-14px;right:-10px;z-index:1;min-width:44px;min-height:40px;padding:2px 10px;font-size:22px;line-height:1;border-radius:10px;background:#fff;color:#1d2b53;border:2px solid #1d2b53}
+.praes .anim.anim-gross{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box;padding:14px 20px;background:var(--bg);color:var(--ink);overflow:auto;float:none}
+.praes .anim.anim-gross .anim-gb{position:fixed;top:auto;bottom:14px;right:16px;font-size:17px;padding:6px 14px}.praes .anim-gross>.pcap{display:none}
+.praes .anim-gross .anim-box{width:var(--gw);max-width:100%;margin:0 auto}.praes .anim-gross .par-g svg,.praes .anim-gross .par-g.ab2 svg{width:100%;height:auto;max-height:none}
+.praes .anim-gross.anim-seite .anim-box{width:auto;display:grid;grid-template-columns:var(--gw) minmax(300px,1fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:22px;align-items:start}
+.praes .anim-seite .anim-box>*{grid-column:2;min-width:0}.praes .anim-seite .anim-box>canvas,.praes .anim-seite .anim-box>.par-g{grid-column:1;grid-row:1/-1}
+.praes .anim-seite .anim-box::after{content:'';grid-column:2;grid-row:10;align-self:end;height:46px}
+.praes .anim-gross .anim-box .anim-ctl button,.praes .anim-gross .anim-box .anim-ctl label{font-size:.75em}
+.praes .anim-gross:not(.anim-seite) .par-info,.praes .anim-gross:not(.anim-seite) .anim-info{margin-right:170px}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -21152,9 +21162,40 @@ const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).t
 const ANIM={};
 function animHTML(n){const a=ANIM[n];if(!a)return`<p class="small mut">Animation „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(ANIM).join(', ')}.</p>`;
   return`<div class="pgraph anim" data-anim="${esc(n)}"><div class="anim-box"></div>${a.unter?`<p class="pcap">${richInline(a.unter)}</p>`:''}</div>`}
-function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}})}
+function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}animRuhig(el);animGrossKnopf(el)})}
+/* ---------- patch_anim_gross (Johannes 27.12., 21:48) ----------
+   1. Bedienung ruhig: Regler und Knöpfe stehen direkt unter der Zeichnung, der veränderliche Text kommt danach (animRuhig).
+      So verschiebt ein länger werdender Text den Regler nicht. Die Texthöhe schrumpft nicht mehr (aTextRuhig).
+   2. In der Präsentation hat jede Animation einen Knopf „Vergrößern“. Dasselbe Element geht als Popover über den ganzen Bildschirm,
+      Reglerstand und Zeichnung bleiben daher erhalten. aGrossPass wählt die Anordnung (Bedienung unten oder rechts) mit der größeren Zeichnung. */
+const aTextRuhig=window.ResizeObserver?new ResizeObserver(L=>L.forEach(({target:e})=>{const w=e.clientWidth,h=e.offsetHeight;
+  if(Math.abs((e._w??w)-w)>1){e._h=0;e.style.minHeight=''}else if(h>(e._h||0)){e._h=h;e.style.minHeight=h+'px'}e._w=w})):null;
+function animRuhig(el){const box=el.querySelector('.anim-box');if(!box)return;
+  /* wächst die Zeichnung mit dem Regler (Teams, kb-g), steht der Regler darüber */
+  const kb=box.querySelector(':scope>.kb-g');if(kb)[...box.children].filter(e=>e.matches('.anim-ctl')&&e.querySelector('input[type=range]')).forEach(e=>box.insertBefore(e,kb));
+  const inf=[...box.children].filter(e=>e.matches('.par-info,.anim-info'));if(!inf.length)return;
+  [...box.children].filter(e=>e.matches('.anim-ctl')&&inf[0].compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING).forEach(e=>box.insertBefore(e,inf[0]));
+  inf.forEach(e=>aTextRuhig?.observe(e))}
+const aGross=()=>document.querySelector('.anim.anim-gross');
+function animGrossKnopf(el){if(!el.closest('.praes')||!el.showPopover)return;const b=document.createElement('button');b.type='button';b.className='anim-gb';
+  b.addEventListener('click',()=>el.classList.contains('anim-gross')?aGrossZu():aGrossAuf(el));el.prepend(b);aGrossText(b,false)}
+function aGrossText(b,auf){b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':'Animation vergrößern')}
+function aGrossAuf(el){if(aGross())return;const pr=el.closest('.praes'),b=el.querySelector('.anim-gb');
+  el._y=pr.scrollTop;const p=document.createElement('div');p.className='pgraph';p.style.height=el.offsetHeight+'px';p.setAttribute('aria-hidden','true');el.after(p);el._platz=p;
+  el._inert=[];for(let e=el;e!==pr;e=e.parentElement)[...e.parentElement.children].forEach(x=>{if(x!==e&&!x.inert){x.inert=true;el._inert.push(x)}});
+  el.popover='manual';el.classList.add('anim-gross');el.showPopover();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vergrößerte Animation');
+  aGrossText(b,true);aGrossPass();b.focus({preventScroll:true})}
+function aGrossZu(){const el=aGross();if(!el)return;const b=el.querySelector('.anim-gb');el.hidePopover();el.classList.remove('anim-gross','anim-seite');el.removeAttribute('popover');['role','aria-modal','aria-label'].forEach(a=>el.removeAttribute(a));
+  el.style.removeProperty('--gw');el._platz.remove();el._inert.forEach(x=>{x.inert=false});aGrossText(b,false);b.focus({preventScroll:true});el.closest('.praes').scrollTop=el._y}
+/* größte Breite --gw, bei der alles ohne Scrollen auf den Bildschirm passt */
+function aGrossPass(){const el=aGross();if(!el)return;const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas')?.getBoundingClientRect().width||0;
+  const passt=()=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&box.scrollWidth<=box.clientWidth+1;
+  const suche=seite=>{el.classList.toggle('anim-seite',seite);let a=240,z=el.clientWidth;const setz=w=>el.style.setProperty('--gw',w+'px');setz(a);if(!passt())return{w:a,b:0};
+    while(z-a>4){const m=(a+z)/2;setz(m);if(passt())a=m;else z=m}setz(a);return{w:a,b:bild()}};
+  const s=suche(true),u=suche(false),seite=s.b>u.b;el.classList.toggle('anim-seite',seite);el.style.setProperty('--gw',(seite?s:u).w+'px')}
+window.addEventListener('resize',aGrossPass);
 {let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
-function animCanvas(box,w,h){const c=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
+function animCanvas(box,w,h){const c=document.createElement('canvas'),r=box.closest('.praes')?3:Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
 function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
 function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
 function animBtn(d,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>fn(b));d.appendChild(b);return b}
@@ -21392,7 +21433,7 @@ ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne
    rutherford (Streuversuch), kernkraft (Abstandsregler), waage (Massendefekt), spaltung (eine Kernspaltung),
    reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld), parabel (Parabel mit Reglern für a, b, c). */
 function animSlider(d,name,min,max,step,val,text,fn){const l=document.createElement('label');l.className='anim-sl';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',name);
-  const s=document.createElement('span');const upd=()=>{s.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
+  const s=document.createElement('span'),t=document.createElement('span');s.appendChild(t);const upd=()=>{t.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();{let lang=t.textContent;const N=Math.min(400,Math.round((max-min)/step)||0);try{for(let k=0;k<=N;k++){const u=String(text(+(min+(max-min)*k/N).toFixed(6)));if(u.length>lang.length)lang=u}}catch(e){}s.dataset.lang=lang}l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
 const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
 function animInfo(box){const p=document.createElement('p');p.className='anim-info';p.setAttribute('aria-live','polite');box.appendChild(p);return p}
 function pfeil(x,x0,y0,x1,y1,col,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;const k=Math.min(12,L*.6);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w||4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1-Math.cos(a)*k*.8,y1-Math.sin(a)*k*.8);x.stroke();
@@ -29815,9 +29856,12 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=thOf(o.m,tSek(o))[0]||'';st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen',zuord:'zuord'})[$('#tTyp').value];st.editT=o}render()}
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
-document.addEventListener('keydown',e=>{if(!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
+document.addEventListener('keydown',e=>{if(st.praes&&aGross()){if(!e.defaultPrevented&&(e.key==='Escape'||!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))){e.preventDefault();aGrossZu()}return}
+  if(e.defaultPrevented||!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
   if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();H.praesNext()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();H.praesPrev()}else if(['ArrowDown','ArrowUp'].includes(e.key)&&!e.defaultPrevented&&!e.target.closest?.('[role=application],[role=slider],canvas')){e.preventDefault();document.querySelector('.praes')?.scrollBy({top:(e.key==='ArrowDown'?1:-1)*innerHeight*.3,behavior:'smooth'})}else if(e.key==='+')H.praesZ(1);else if(e.key==='-')H.praesZ(-1);else if(e.key==='Escape'&&!document.querySelector('.inkbox canvas.ink:focus')){e.preventDefault();H.praesTest()}});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.praes&&st.praesFs)H.praesTest()});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||!st.praes||!st.praesFs)return;if(!aGross())return H.praesTest();aGrossZu();st.praesFs=false;
+  const ab=new AbortController(),neu=e=>{if(e.type==='keydown'&&['Escape','Shift','Control','Alt','Meta','F11'].includes(e.key))return;ab.abort();if(st.praes&&!document.fullscreenElement&&!e.target.closest?.('[data-act=praesTest],[data-act=praesEnd]'))document.documentElement.requestFullscreen?.().then(()=>{st.praesFs=true}).catch(()=>{})};
+  ['click','keydown'].forEach(n=>document.addEventListener(n,neu,{capture:true,signal:ab.signal}))});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
 // Simulation auf Aufgabenwerte setzen
 function presetSim(){if(st.role!=='schueler'||!st.curP)return;const t=curTask();if(!t?.sim)return;const p=st.pakete.find(x=>x.id===st.curP);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);for(const k of ['v','a','h'])st.sim[k]=+ev(t.sim[k],I.vals)}
