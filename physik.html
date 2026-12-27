@@ -8061,6 +8061,122 @@ ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern
     pd.innerHTML=richInline(`c = ${abZ(c)}: Der Graph schneidet die senkrechte Achse im Punkt (0\u00a0|\u00a0${abZ(c)}). Die x-Achse erreicht er nie.`)}
   mal()}};
 
+/* ---------- patch146: M4 Exponentialfunktionen, Lernpfad 2 „Halbwertszeit, Verdopplungszeit und Faktor bestimmen“ (Johannes 26.12., 16:37) ----------
+   Wie in seinem Heft (16.12.): Halbwertszeit und Verdopplungszeit τ im Graphen (c, c/2, c/4), a als τ-te Wurzel aus 0,5 bzw. 2,
+   Faktor aus zwei Werten (Tabelle zurückrechnen oder zwei Gleichungen dividieren), Basis aus „in 15 Jahren um 30 % gewachsen“.
+   Eigene Kontexte und Zahlen. ANIM.exzerfall (Schokolinsen werfen, die mit Aufdruck oben werden gegessen) und ANIM.extau
+   (Regler a und Startzeit t₀: nach τ immer halb so viel bzw. doppelt so viel). Bilder ex2-…, Achsen mit lfAx (patch143). */
+const EX2_FARBEN=['#c0392b','#1f4e9e','#1e8449','#e67e22','#8e44ad','#b7950b'];
+function ex2Linse(x,y,col,lacht,op){let o=`<g${op!=null&&op<1?` opacity="${f1(op)}"`:''}><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="${col}" stroke="rgba(0,0,0,.25)" stroke-width="1"/>`;
+  if(lacht)o+=`<circle cx="${f1(x-2.7)}" cy="${f1(y-1.9)}" r="1.15" fill="#fff"/><circle cx="${f1(x+2.7)}" cy="${f1(y-1.9)}" r="1.15" fill="#fff"/><path d="M${f1(x-3.3)},${f1(y+1.3)} Q${f1(x)},${f1(y+5)} ${f1(x+3.3)},${f1(y+1.3)}" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`;
+  return o+'</g>'}
+/* waagrechte Klammer unter bzw. über einer Strecke von x1 bis x2 auf Höhe y, Text in der Mitte */
+function ex2Klammer(x1,x2,y,t,c,oben){const d=oben?-6:6;return `<path d="M${f1(x1)},${f1(y-d)} L${f1(x1)},${f1(y)} L${f1(x2)},${f1(y)} L${f1(x2)},${f1(y-d)}" fill="none" stroke="${c}" stroke-width="1.8"/>`+abT((x1+x2)/2,y+(oben?-6:17),t,{s:13,c,a:'middle'})}
+function ex2Bild(art){let s='';
+  if(art==='koffein'){const F=lfAx({x0:0,x1:20,y0:0,y1:110,ux:14,uy:2.1,ox:44,oy:262,gx:1,gy:10,lx:5,ly:25,fs:13,xn:'t in h',yn:'Koffein in mg'}),X=F.X,Y=F.Y;s=F.s;const f=t=>100*Math.pow(0.5,t/5);
+    for(let n=1;n<=3;n++){s+=(n<3?svgL(X(0),Y(f(5*n)),X(5*n),Y(f(5*n)),'#888',1.3,'4 4'):'')+svgL(X(5*n),Y(f(5*n)),X(5*n),Y(0),'#888',1.3,'4 4')}
+    s+=exKurve(X,Y,f,0,20,0,100,LF_B,3);
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[5*n,f(5*n)],LF_R,4.6);
+    s+=abT(X(0)+9,Y(100)+4,'100 mg',{s:13,c:LF_R,a:'start'})+abT(X(5)+7,Y(50)-7,'50 mg',{s:13,c:LF_R,a:'start'})+abT(X(10)+7,Y(25)-7,'25 mg',{s:13,c:LF_R,a:'start'})+abT(X(15)+7,Y(12.5)-7,'12,5 mg',{s:13,c:LF_R,a:'start'});
+    for(let n=0;n<3;n++)s+=ex2Klammer(X(5*n)+2,X(5*n+5)-2,Y(0)-16,'τ = 5 h',LF_G,true);
+    return s}
+  if(art==='teilung'){const R=[[0,'0 min','1 000'],[1,'20 min','2 000'],[2,'40 min','4 000'],[3,'60 min','8 000']],x0=212,y0=28,dy=54;
+    s+=svgT(10,14,'Zeit',{s:13,b:1})+svgT(84,14,'Bakterien',{s:13,b:1});
+    R.forEach(([i,t,n])=>{const y=y0+dy*i,k=Math.pow(2,i),w=Math.min(26,150/k-4);
+      s+=svgT(10,y+5,t,{s:14})+svgT(84,y+5,n,{s:14,b:1});
+      for(let j=0;j<k;j++){const x=x0+(j-(k-1)/2)*(w+5);s+=`<rect x="${f1(x-w/2)}" y="${f1(y-7)}" width="${f1(w)}" height="14" rx="7" fill="#7dcea0" stroke="${LF_G}" stroke-width="1.5"/>`}
+      if(i<3){s+=exPfeil(316,y+8,316,y+dy-8,LF_R,2)+abT(322,y+dy/2+5,'· 2',{s:13,c:LF_R,a:'start'})}});
+    s+=abT(10,y0+dy*3+36,'Alle 20 Minuten teilt sich jede Zelle: τ = 20 min.',{s:13,c:'#333',a:'start'});
+    return s}
+  if(art==='basis'){const bx=(x,y,t,c)=>`<rect x="${x}" y="${y-17}" width="78" height="30" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>`+svgT(x+39,y+4,t,{s:15,a:'middle',b:1,c});
+    s+=svgT(10,16,'In 15 Jahren um 30 % gewachsen:',{s:14,b:1});
+    s+=bx(8,52,'100 %',LF_B)+exPfeil(92,48,244,48,LF_B,2.2)+abT(168,40,'15-mal · 1,0176',{s:14,c:LF_B,a:'middle'})+bx(250,52,'130 %',LF_B)+abT(168,86,'a = ¹⁵√1,3 ≈ 1,0176, also +1,76 % pro Jahr ✓',{s:13,c:LF_B,a:'middle'});
+    s+=bx(8,130,'100 %',LF_R)+exPfeil(92,126,244,126,LF_R,2.2)+abT(168,118,'15-mal · 1,02',{s:14,c:LF_R,a:'middle'})+bx(250,130,'134,6 %',LF_R)+abT(168,164,'30 % : 15 = 2 % pro Jahr? Zu viel ✗',{s:13,c:LF_R,a:'middle'});
+    return s}
+  if(art==='zweiwerte'){const xa=86,xm=136,xb=236,top=8,hh=34,rh=40,R=[['0','c = ?'],['1','⋮'],['2','1 800'],['3','⋮'],['4','⋮'],['5','6 075']],yc=i=>top+hh+rh*i+rh/2;
+    s+=`<rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh+rh*R.length}" fill="#fff" stroke="#666"/><rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh}" fill="#eef2f7" stroke="#666"/>`;
+    s+=`<rect x="${xa}" y="${top+hh}" width="${xb-xa}" height="${rh}" fill="#fdf2e9"/>`;
+    for(let i=1;i<R.length;i++)s+=svgL(xa,top+hh+rh*i,xb,top+hh+rh*i,'#bbb',1);
+    s+=svgL(xm,top,xm,top+hh+rh*R.length,'#666',1);
+    s+=svgT((xa+xm)/2,top+22,'t',{s:15,a:'middle',b:1})+svgT((xm+xb)/2,top+22,'F(t)',{s:15,a:'middle',b:1});
+    R.forEach((r,i)=>{s+=svgT((xa+xm)/2,yc(i)+5,r[0],{s:15,a:'middle'})+svgT((xm+xb)/2,yc(i)+5,r[1],{s:15,a:'middle',b:i===0||r[1]!=='⋮'?1:0})});
+    s+=exBogen(xa-2,yc(2)+4,yc(5)-4,-34,LF_G,'+3')+exBogen(xb+2,yc(2)+4,yc(5)-4,34,LF_G,'· a³');
+    s+=exBogen(xa-2,yc(2)-4,yc(0)+4,-26,LF_R,'−2')+exBogen(xb+2,yc(2)-4,yc(0)+4,26,LF_R,': a²');
+    return s}
+  if(art==='t-tau'){const F=lfAx({x0:0,x1:10,y0:0,y1:90,ux:27,uy:2.5,ox:36,oy:254,gx:1,gy:10,lx:1,ly:10,fs:12,xn:'t in Tagen',yn:'Masse in g'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,t=>80*Math.pow(0.5,t/3),0,10,0,90,LF_B,3);return s}
+  if(art==='t-verdopplung'){const F=lfAx({x0:0,x1:7,y0:0,y1:40,ux:38,uy:5.6,ox:36,oy:254,gx:1,gy:5,lx:1,ly:5,fs:12,xn:'t in Stunden',yn:'Fläche in cm²'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,t=>5*Math.pow(2,t/2),0,7,0,40,LF_B,3);return s}
+  if(art==='lsg-t-tau'){const F=lfAx({x0:0,x1:10,y0:0,y1:90,ux:27,uy:2.5,ox:36,oy:254,gx:1,gy:10,lx:1,ly:10,fs:12,xn:'t in Tagen',yn:'Masse in g'}),X=F.X,Y=F.Y;s=F.s;const f=t=>80*Math.pow(0.5,t/3);
+    s+=svgL(X(0),Y(40),X(3),Y(40),LF_R,1.6,'5 4')+svgL(X(3),Y(40),X(3),Y(0),LF_R,1.6,'5 4')+svgL(X(0),Y(20),X(6),Y(20),LF_G,1.6,'5 4')+svgL(X(6),Y(20),X(6),Y(0),LF_G,1.6,'5 4');
+    s+=exKurve(X,Y,f,0,10,0,90,LF_B,3)+lfP(X,Y,[0,80],'#222',4.4)+lfP(X,Y,[3,40],LF_R,4.6)+lfP(X,Y,[6,20],LF_G,4.6);
+    s+=abT(X(0)+8,Y(80)-4,'c = 80',{s:13,a:'start'})+abT(X(3)+7,Y(40)-8,'40 = 80 : 2',{s:13,c:LF_R,a:'start'})+abT(X(6)+7,Y(20)-8,'20 = 80 : 4',{s:13,c:LF_G,a:'start'});
+    s+=ex2Klammer(X(0)+2,X(3)-2,Y(0)-14,'τ = 3',LF_R,true)+ex2Klammer(X(3)+2,X(6)-2,Y(0)-14,'τ = 3',LF_G,true);
+    return s}
+  if(art==='lsg-t-verdopplung'){const F=lfAx({x0:0,x1:7,y0:0,y1:40,ux:38,uy:5.6,ox:36,oy:254,gx:1,gy:5,lx:1,ly:5,fs:12,xn:'t in Stunden',yn:'Fläche in cm²'}),X=F.X,Y=F.Y;s=F.s;const f=t=>5*Math.pow(2,t/2);
+    s+=svgL(X(0),Y(10),X(2),Y(10),LF_R,1.6,'5 4')+svgL(X(2),Y(10),X(2),Y(0),LF_R,1.6,'5 4')+svgL(X(0),Y(20),X(4),Y(20),LF_G,1.6,'5 4')+svgL(X(4),Y(20),X(4),Y(0),LF_G,1.6,'5 4');
+    s+=exKurve(X,Y,f,0,7,0,40,LF_B,3)+lfP(X,Y,[0,5],'#222',4.4)+lfP(X,Y,[2,10],LF_R,4.6)+lfP(X,Y,[4,20],LF_G,4.6);
+    s+=abT(X(0)+8,Y(5)+16,'c = 5',{s:13,a:'start'})+abT(X(2)+7,Y(10)+16,'10 = 2 · 5',{s:13,c:LF_R,a:'start'})+abT(X(4)-7,Y(20)-8,'20 = 4 · 5',{s:13,c:LF_G,a:'end'});
+    s+=ex2Klammer(X(0)+2,X(2)-2,Y(0)+36,'τ = 2',LF_R,false)+ex2Klammer(X(2)+2,X(4)-2,Y(0)+36,'τ = 2',LF_G,false);
+    return s}
+  return s}
+/* ---------- Animation: Schokolinsen werfen (Zerfall mit Zufall) ---------- */
+ANIM.exzerfall={unter:'Bei jedem Wurf landet jede Schokolinse zufällig mit dem lachenden Aufdruck nach oben oder nach unten. Die mit dem Aufdruck oben werden gegessen, die anderen wieder geworfen. Unten: Anzahl nach jedem Wurf, grau gestrichelt genau die Hälfte.',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const N=128,NMAX=8;let da,oben,anz,phase=0,op=1,lauf=false;
+  function neu(){da=Array(N).fill(true);oben=Array(N).fill(false);anz=[N];phase=0;op=1}
+  function mal(){let s='';s+=`<rect x="4" y="2" width="352" height="164" rx="10" fill="#fbf6ee" stroke="#d9c7a7"/>`;
+    for(let i=0;i<N;i++){if(!da[i])continue;const x=22+(i%16)*21,y=14+Math.floor(i/16)*20;const weg=phase===2&&oben[i];
+      s+=ex2Linse(x,y,EX2_FARBEN[(i*5)%6],phase>=1&&oben[i],weg?op:1)}
+    const F=lfAx({x0:0,x1:NMAX,y0:0,y1:140,ux:36,uy:1.2,ox:44,oy:372,gx:1,gy:16,lx:1,ly:32,fs:12,xn:'Wurf',yn:'Anzahl'}),X=F.X,Y=F.Y;s+=F.s;
+    s+=exKurve(X,Y,x=>N*Math.pow(0.5,x),0,NMAX,0,N,'#999',2,'6 5');
+    s+=svgL(X(3.3),Y(122),X(4.2),Y(122),'#999',2,'6 5')+abT(X(4.4),Y(122)+5,'genau die Hälfte',{s:12,c:'#555',a:'start'});
+    anz.forEach((v,i)=>{s+=svgL(X(i),Y(0),X(i),Y(v),i===anz.length-1?'#e67e22':'#aec6e8',4)+lfP(X,Y,[i,v],i===anz.length-1?'#d35400':LF_B,i===anz.length-1?5.2:4)});
+    const m=anz.length-1,v=anz[m];s+=abT(X(m)+10,m?Y(v)-9:Y(v)+5,String(v),{s:14,c:'#a04000',a:'start'});
+    const al=`${v} Schokolinsen übrig nach ${m} ${m===1?'Wurf':'Würfen'}. Anzahlen: ${anz.join(', ')}.`;
+    gd.innerHTML=`<svg viewBox="0 0 360 408" width="360" height="408" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){const m=anz.length-1,v=anz[m];
+    if(!m){pf.textContent='Start: 128 Schokolinsen';pd.textContent='Drück „▶ Werfen“.';return}
+    pf.textContent=`Nach ${m} ${m===1?'Wurf':'Würfen'}: ${v} übrig`;
+    const ideal=abZ(N*Math.pow(0.5,m),2);
+    pd.textContent=fertig()?`Bei jedem Wurf blieb ungefähr die Hälfte übrig: 128 · 0,5${exSup(m)} = ${ideal}. Die Halbwertszeit ist 1 Wurf. Mit „↺ Neu“ fängst du von vorne an.`:`Genau die Hälfte wäre 128 · 0,5${m===1?'':exSup(m)} = ${ideal}. Gegessen wurden ${anz[m-1]-v}.`}
+  const fertig=()=>anz.length-1>=NMAX||anz[anz.length-1]<=1;
+  function wurf(){if(lauf)return;
+    if(fertig()){neu();mal();text();bt.textContent='▶ Werfen';return}
+    for(let i=0;i<N;i++)oben[i]=da[i]&&Math.random()<0.5;
+    const ende=()=>{for(let i=0;i<N;i++)if(oben[i])da[i]=false;oben.fill(false);phase=0;op=1;anz.push(da.filter(Boolean).length);lauf=false;mal();text();bt.textContent=fertig()?'↺ Neu':'▶ Nochmal werfen'};
+    if(qgRuhig()){ende();return}
+    lauf=true;phase=1;mal();const t0=performance.now();
+    const f=z=>{if(!box.isConnected){lauf=false;return}const u=z-t0;if(u<650){requestAnimationFrame(f);return}
+      phase=2;op=Math.max(0,1-(u-650)/450);mal();if(u<1100)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,'▶ Werfen',wurf);bt.classList.add('pri');
+  neu();mal();text()}};
+/* ---------- Animation: Halbwertszeit und Verdopplungszeit im Graphen ---------- */
+ANIM.extau={unter:'Graph von f(x) = c · aˣ. Stell den Faktor a und den Startpunkt t₀ ein. Die Klammern zeigen: Nach jeder Halbwertszeit (bei Wachstum Verdopplungszeit) ist der Funktionswert halb so groß (doppelt so groß), egal wo man startet.',init(box){
+  box.classList.add('par');let a=0.8,t0=1;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';inf.append(pf,ps,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sa=animSlider(c1,'Faktor a',0.5,2,0.05,a,v=>'a = '+abZ(+v),v=>{a=Math.round(+v*100)/100;mal()}),St=animSlider(c1,'Startpunkt t₀',0,6,0.5,t0,v=>'t₀ = '+abZ(+v),v=>{t0=+v;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['Abnahme',0.8,1],['Wachstum',1.25,0.5],['Halbieren pro Schritt',0.5,1]].forEach(([n,u,v])=>animBtn(c2,n,()=>{Sa.set(u);St.set(v)}));
+  function mal(){const F=lfAx({x0:0,x1:12,y0:0,y1:10,ux:25,uy:26,ox:30,oy:292,gx:1,gy:1,lx:1,ly:1,fs:12,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;let s=F.s;
+    const eins=Math.abs(a-1)<1e-9,ab=a<1,c=ab?8:1,f=x=>c*Math.pow(a,x),tau=eins?Infinity:Math.log(ab?0.5:2)/Math.log(a),wort=ab?'Halbwertszeit':'Verdopplungszeit';
+    s+=exKurve(X,Y,f,0,12,0,10,LF_B,3);
+    const P=[0,1,2].map(k=>t0+k*tau).filter(x=>x<=12&&f(x)<=10);
+    if(!eins){P.forEach((x,k)=>{const y=f(x),col=[LF_R,LF_G,'#8e44ad'][k];s+=svgL(X(0),Y(y),X(x),Y(y),col,1.3,'4 4')+svgL(X(x),Y(y),X(x),Y(0),col,1.3,'4 4')+lfP(X,Y,[x,y],col,4.6)+abT(X(x)+(ab?7:-7),Y(y)-8,abZ(y,2),{s:13,c:col,a:ab?'start':'end'})});
+      for(let k=0;k+1<P.length;k++)s+=ex2Klammer(X(P[k])+2,X(P[k+1])-2,Y(0)-14,'τ ≈ '+abZ(tau,1),k?LF_G:LF_R,true)}
+    pf.textContent='f(x) = '+(c===1?'':abZ(c)+' · ')+abZ(a)+'ˣ';
+    const al=`Graph von f(x) = ${pf.textContent.slice(7)}. `+(eins?'Waagrecht.':`${wort} etwa ${abZ(tau,1)}.`);
+    gd.innerHTML=`<svg viewBox="0 0 350 326" width="350" height="326" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    if(eins){ps.textContent='a = 1: f(x) bleibt immer gleich, es gibt keine Halbwertszeit und keine Verdopplungszeit.';pd.className='par-d lin';pd.textContent='Stell a kleiner oder größer als 1 ein.';return}
+    ps.textContent=`${wort} τ ≈ ${abZ(tau,1)}: `+(P.length>1?`Von x = ${abZ(P[0],1)} bis x = ${abZ(P[1],1)} ${ab?'sinkt':'steigt'} f(x) von ${abZ(f(P[0]),2)} auf ${abZ(f(P[1]),2)}, also auf ${ab?'die Hälfte':'das Doppelte'}.`:`Das ist länger, als das Bild ab t₀ zeigt. Wähle ein kleineres t₀ oder ein anderes a.`);
+    pd.className='par-d '+(ab?'kein':'ok');pd.textContent=`Egal wo du startest: Nach ${ab?'einer Halbwertszeit ist der Wert halb so groß':'einer Verdopplungszeit ist der Wert doppelt so groß'}. Es gilt a^τ = ${ab?'0,5':'2'}.`}
+  mal()}};
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -8261,6 +8377,14 @@ const BILDER={
  'ex-aufum':{w:330,h:190,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
  'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
+ 'ex2-koffein':{w:340,h:300,alt:'Koffein im Körper nach einer Tasse Kaffee: Graph von 100 mg fallend. Nach 5 Stunden 50 mg, nach 10 Stunden 25 mg, nach 15 Stunden 12,5 mg. Grüne Klammern über der Zeitachse: jeweils 5 Stunden, die Halbwertszeit.',svg:()=>ex2Bild('koffein')},
+ 'ex2-teilung':{w:340,h:240,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
+ 'ex2-basis':{w:340,h:176,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
+ 'ex2-zweiwerte':{w:330,h:290,alt:'Tabelle t und F(t): t = 0: c gesucht; t = 2: 1 800; t = 5: 6 075. Grüner Pfeil von t = 2 nach t = 5: plus 3, rechts mal a hoch 3. Roter Pfeil von t = 2 zurück nach t = 0: minus 2, rechts durch a hoch 2.',svg:()=>ex2Bild('zweiwerte')},
+ 'ex2-t-tau':{w:330,h:300,alt:'Graph einer fallenden Exponentialfunktion: Masse in Gramm abhängig von der Zeit t in Tagen, von t = 0 bis 10. Gitter in x-Richtung 1 Tag, in y-Richtung 10 g. Der Graph beginnt bei 80 g und geht durch die Gitterpunkte (3 | 40), (6 | 20) und (9 | 10).',svg:()=>ex2Bild('t-tau')},
+ 'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
+ 'ex2-lsg-t-tau':{w:330,h:300,alt:'Lösungsskizze: c = 80 auf der senkrechten Achse. Bei 40 = 80 : 2 waagrecht zum Graphen und hinunter: t = 3, die Halbwertszeit. Bei 20 = 80 : 4 ist t = 6, also zwei Halbwertszeiten. Klammern: zweimal τ = 3.',svg:()=>ex2Bild('lsg-t-tau')},
+ 'ex2-lsg-t-verdopplung':{w:330,h:316,alt:'Lösungsskizze: c = 5 auf der senkrechten Achse. Bei 10 = 2 · 5 ist t = 2, die Verdopplungszeit. Bei 20 = 4 · 5 ist t = 4. Klammern: zweimal τ = 2.',svg:()=>ex2Bild('lsg-t-verdopplung')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -9177,7 +9301,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -9987,6 +10111,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m4-ex-halbwert': [
+    ['In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange', '**Wie lange']
+  ],
   'v-m4-ex-grundlagen': [
     ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
   ],
@@ -10126,6 +10253,8 @@ const SK_KURZ = {
 const SK_FOTO = {
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
+  exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
+  extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },

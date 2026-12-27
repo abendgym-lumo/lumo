@@ -544,6 +544,24 @@
   ]
  },
  {
+  "id": "pk-m4-ex-halbwert",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Halbwertszeit in der Tabelle, Verdopplung beim Sparen, Mietpreis, zwei Werte, Verdopplungszeit im Graphen), dann Typ 1 zu Halbwertszeit und Faktor und eine Typ-2-Aufgabe mit Modellkritik.",
+  "aufgaben": [
+   "m4-pk-ex2-caesium",
+   "m4-pk-ex2-sparen",
+   "m4-pk-ex2-preis",
+   "m4-pk-ex2-zweiwerte",
+   "m4-pk-ex2-graph",
+   "m4-pk-ex2-2aus5",
+   "m4-pk-ex2-luecke",
+   "m4-pk-ex2-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,

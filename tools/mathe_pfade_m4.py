@@ -1492,6 +1492,219 @@ PFADE.append({'id': 'v-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Spa
               'schritte': _s})
 
 
+# ---------------------------------------------------------------------------
+# 11  Exponentialfunktionen 2: Halbwertszeit, Verdopplungszeit und Faktor bestimmen (FA 5.3, 5.5), Johannes 26.12.2026, 16:37
+#     (Lernpfad 2 seiner Aufteilung: „Anwendungen: Halbwertszeit/Verdopplungszeit, Basis aus Angaben (nach 15 Jahren um 30 % gewachsen)“).
+#     Aufbau wie OneNote M4Normal_Sicherung26 › Exponentialfunktionen (16.12.: τ im Graphen mit c/2, c/4, a = τ-te Wurzel aus 0,5,
+#     zwei Werte: Tabelle zurückrechnen oder Gleichungen dividieren). Zeiten mit Logarithmus erst in Lernpfad 4. Eigene Zahlen.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.
+
+**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**
+
+[[Klick]]
+
+[[Animation exzerfall]]
+
+Bei jedem Wurf landet ungefähr die Hälfte mit dem Gesicht nach oben. Es bleibt also jedes Mal ungefähr die Hälfte übrig:
+
+| Würfe | übrig (ungefähr) |
+| 0 | 128 |
+| 1 | 64 |
+| 2 | 32 |
+| 3 | 16 |
+| ⋮ | ⋮ |
+| 7 | 1 |
+
+~ N(n) = 128 · 0,5ⁿ
+
+Nach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine, denn 128 · 0,5⁷ = 1. Die Anzahl halbiert sich bei jedem Wurf: Die **Halbwertszeit** beträgt 1 Wurf. Beim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab.
+
+In diesem Lernpfad lernst du Halbwertszeit und Verdopplungszeit kennen und bestimmst den Faktor a aus Angaben wie „in 15 Jahren um 30 % gewachsen“.""")
+
+T('Halbwertszeit', """Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Vereinfacht gilt: Der Körper baut das Koffein so ab, dass sich die Menge alle 5 Stunden halbiert. **Wie viel Koffein ist nach 10 und nach 15 Stunden noch im Körper? Wer um 14 Uhr Kaffee trinkt: Wie viel ist um Mitternacht noch da?**
+
+[[Klick]]
+
+[[Bild ex2-koffein]]
+
+| Zeit seit dem Kaffee | Koffein |
+| 0 h | 100 mg |
+| 5 h | 50 mg |
+| 10 h | 25 mg |
+| 15 h | 12,5 mg |
+
+Von 14 Uhr bis Mitternacht sind es 10 Stunden, also 2 Halbwertszeiten. Ein Viertel ist noch da: 25 mg.
+
+> **Halbwertszeit**
+> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.
+> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.
+> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da: nach 2 Halbwertszeiten ein Viertel, nach 3 ein Achtel.
+
+Statt τ (griechisch „tau“) schreibt man oft auch T oder T½.
+
+**Kurz nachgedacht:** Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ **Stimmt das?**
+
+[[Klick]]
+
+Nein. Die zweite Halbwertszeit halbiert nur das, was noch da ist: 100 mg → 50 mg → 25 mg. Eine exponentiell abnehmende Größe wird nie ganz null, ihr Graph kommt der Zeitachse nur immer näher.""")
+
+T('Verdopplungszeit', """Bakterien vermehren sich unter guten Bedingungen sehr schnell: Manche Arten teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**
+
+[[Klick]]
+
+[[Bild ex2-teilung]]
+
+1 Stunde sind 3 Verdopplungszeiten: 1 000 · 2³ = 8 000. 2 Stunden sind 6 Verdopplungszeiten: 1 000 · 2⁶ = 64 000.
+
+250 ist ein Viertel von 1 000. Zwei Verdopplungszeiten früher, also 40 Minuten vorher, waren es 250 Bakterien.
+
+> **Verdopplungszeit**
+> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.
+> Auch sie hängt nicht vom Startzeitpunkt ab.
+> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen.
+
+| Zeit | Faktor |
+| τ | · 2 |
+| 2 τ | · 4 |
+| 3 τ | · 8 |
+| 10 τ | · 1 024 |
+
+Nach 10 Verdopplungszeiten ist eine Größe schon über tausendmal so groß. So schnell wächst exponentielles Wachstum.""")
+
+T('Vom τ zum Faktor a', """Koffein: Start 100 mg, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**
+
+[[Klick]]
+
+In 5 Stunden wird fünfmal mit a multipliziert. Insgesamt muss die Hälfte herauskommen:
+
+~ a⁵ = 0,5
+~ a = ⁵√0,5 ≈ 0,8706
+
+Pro Stunde wird die Menge mit 0,8706 multipliziert. Sie nimmt also um etwa 13 % ab:
+
+~ K(t) = 100 · 0,8706ᵗ  (t in h, K(t) in mg)
+
+Probe: K(5) = 100 · 0,8706⁵ ≈ 50 ✓
+
+**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wäre K(5) = 100 · 0,9⁵ ≈ 59 mg und nicht 50 mg.
+
+> **Faktor aus Halbwertszeit oder Verdopplungszeit**
+> | gegeben | Faktor a |
+> | Halbwertszeit τ | a^τ = 0,5, also a = τ-te Wurzel aus 0,5 |
+> | Verdopplungszeit τ | a^τ = 2, also a = τ-te Wurzel aus 2 |
+> In Worten: In der Zeit τ wird τ-mal mit a multipliziert. Insgesamt muss die Hälfte (das Doppelte) herauskommen.
+
+**Mit Technologie:** Wurzeln wie ⁵√0,5 rechnet man als Hochzahl 1/5.
+
+| Werkzeug | Eingabe |
+| GeoGebra CAS | Löse(a^5 = 0.5, a), schneller: 0.5^(1/5) |
+| TI-Nspire CAS | solve(a^5=0.5,a), schneller: 0.5^(1/5) |
+
+Beide liefern a ≈ 0,8706. Bei einer geraden Hochzahl wie a² = 4 zeigt der Rechner auch eine negative Lösung. Die passt nicht, denn a > 0.""")
+
+A('Übung 1: Halbwertszeit und Verdopplungszeit', ['m4-ex2-jod', 'm4-ex2-anteil', 'm4-ex2-faktor', 'm4-ex2-bakterien', 'm4-ex2-deuten'])
+
+T('Halbwertszeit im Graphen', """In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**
+
+[[Klick]]
+
+[[Animation extau]]
+
+Egal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.
+
+> **Halbwertszeit im Graphen ablesen**
+> Den Anfangswert c halbieren. Bei c : 2 waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.
+> Kontrolle: Bei 2τ ist der Funktionswert c : 4, bei 3τ ist er c : 8.
+> Verdopplungszeit genauso, mit 2 · c und 4 · c.
+
+Genau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“.""")
+
+T('Faktor aus einer Gesamtänderung', """Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist die Einwohnerzahl pro Jahr gewachsen?**
+
+[[Klick]]
+
+Um 30 % gewachsen heißt: auf 130 %, also auf das 1,3-Fache. In 15 Jahren wird 15-mal mit a multipliziert:
+
+~ a¹⁵ = 1,3
+~ a = ¹⁵√1,3 ≈ 1,0176
+
+Die Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.
+
+[[Bild ex2-basis]]
+
+**Typischer Fehler:** 30 % : 15 = 2 % pro Jahr. Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %.
+
+> **Faktor aus einer Gesamtänderung**
+> Ändert sich eine Größe in h Schritten insgesamt auf das q-Fache, gilt
+> ~ aʰ = q, also a = ʰ√q
+> Zuerst die Gesamtänderung als Faktor q schreiben: um 30 % mehr ergibt q = 1,3, um 40 % weniger ergibt q = 0,6.""")
+
+T('Faktor aus zwei Werten', """Mias Video-Kanal wächst exponentiell. 2 Wochen nach dem Start hat er 1 800 Follower, 5 Wochen nach dem Start 6 075. **Mit welchem Faktor wächst die Zahl pro Woche? Wie viele Follower hatte der Kanal beim Start?**
+
+[[Klick]]
+
+[[Bild ex2-zweiwerte]]
+
+Von Woche 2 bis Woche 5 sind es 3 Wochen, also wird dreimal mit a multipliziert:
+
+~ a³ = 6 075 : 1 800 = 3,375
+~ a = ³√3,375 = 1,5
+
+Pro Woche wächst die Zahl um 50 %. Zurück zum Start sind es 2 Wochen, also zweimal durch a dividieren:
+
+~ c = 1 800 : 1,5² = 800
+~ F(t) = 800 · 1,5ᵗ  (t in Wochen)
+
+Probe: F(5) = 800 · 1,5⁵ = 6 075 ✓
+
+**Dasselbe mit zwei Gleichungen:** Beide Werte in F(t) = c · aᵗ einsetzen und die zweite Gleichung durch die erste dividieren. Dabei fällt c weg:
+
+~ I: c · a² = 1 800
+~ II: c · a⁵ = 6 075
+~ II : I: a³ = 3,375, also a = 1,5
+
+Dann a in I einsetzen: c · 2,25 = 1 800, also c = 800.
+
+> **Exponentialfunktion aus zwei Werten**
+> | Schritt | Rechnung im Beispiel |
+> | Abstand der beiden Stellen | 5 − 2 = 3 |
+> | Quotient der Werte ist a hoch Abstand | a³ = 6 075 : 1 800 |
+> | a als Wurzel | a = ³√3,375 = 1,5 |
+> | zurück zur Stelle 0 | c = 1 800 : 1,5² = 800 |
+> Bei Jahreszahlen zuerst festlegen, welches Jahr t = 0 ist, zum Beispiel 2020.""")
+
+A('Übung 2: Ablesen und Faktor bestimmen', ['m4-ex2-graph', 'm4-ex2-gewachsen', 'm4-ex2-zweiwerte', 'm4-ex2-fehler', 'm4-ex2-steinbock'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild ex2-koffein]]
+
+| Begriff | Bedeutung |
+| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |
+| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |
+| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |
+| nach n Verdopplungszeiten | das 2ⁿ-Fache |
+
+[[Bild ex2-zweiwerte]]
+
+| gegeben | Faktor a |
+| Halbwertszeit τ | a^τ = 0,5, a = τ-te Wurzel aus 0,5 |
+| Verdopplungszeit τ | a^τ = 2, a = τ-te Wurzel aus 2 |
+| in h Schritten auf das q-Fache | aʰ = q, a = ʰ√q |
+| zwei Werte im Abstand h | aʰ = Quotient der Werte, dann zurück zu c |
+
+**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen. Die negative Lösung von a² = … nehmen.""")
+
+A('Selbsttest', ['m4-ex2-st-tau', 'm4-ex2-st-2aus5', 'm4-ex2-st-luecke', 'm4-ex2-st-luftdruck'])
+
+PFADE.append({'id': 'v-m4-ex-halbwert', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.',
+              'titel': 'Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen',
+              'beschr': 'Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien), nach n Halbwertszeiten 0,5ⁿ, '
+                        'Faktor a aus τ (a = ⁵√0,5), Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ und aus zwei Werten '
+                        '(Tabelle zurückrechnen oder zwei Gleichungen dividieren), mit GeoGebra und TI-Nspire (FA 5.3, 5.5). Etwa 45 Minuten.',
+              'schritte': _s})
+
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 2
 PKNEU_M4 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -1531,3 +1744,8 @@ PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: H
                'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
                          '(Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.',
                'aufgaben': ['m4-pk-ex1-tabelle', 'm4-pk-ex1-prozent', 'm4-pk-ex1-sparbuch', 'm4-pk-ex1-auto', 'm4-pk-ex1-sprung', 'm4-pk-ex1-2aus5', 'm4-pk-ex1-zuord', 'm4-pk-ex1-teich']})
+PAKETE.append({'id': 'pk-m4-ex-halbwert', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+               'titel': 'Übung: Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen',
+               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
+                         '(Halbwertszeit in der Tabelle, Verdopplung beim Sparen, Mietpreis, zwei Werte, Verdopplungszeit im Graphen), dann Typ 1 zu Halbwertszeit und Faktor und eine Typ-2-Aufgabe mit Modellkritik.',
+               'aufgaben': ['m4-pk-ex2-caesium', 'm4-pk-ex2-sparen', 'm4-pk-ex2-preis', 'm4-pk-ex2-zweiwerte', 'm4-pk-ex2-graph', 'm4-pk-ex2-2aus5', 'm4-pk-ex2-luecke', 'm4-pk-ex2-t2']})
