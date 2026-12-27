@@ -301,6 +301,24 @@
   ]
  },
  {
+  "id": "pk-m3-fkt-grund",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Funktionen: Grundlagen",
+  "beschr": "Passt zum Lernpfad „Funktionen: Grundlagen“. Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Regenwassertank, Wertetabelle, Stellen berechnen, Formel mit mehreren Größen und eine Typ-2-Aufgabe (Parkgarage).",
+  "aufgaben": [
+   "m3-pk-fg-zuord",
+   "m3-pk-fg-graphen",
+   "m3-pk-fg-tabgraph",
+   "m3-pk-fg-ablesen",
+   "m3-pk-fg-werte",
+   "m3-pk-fg-stellen",
+   "m3-pk-fg-typ",
+   "m3-pk-fg-t2"
+  ]
+ },
+ {
   "id": "pk-m3-lf-kd",
   "m": 3,
   "v": 1,

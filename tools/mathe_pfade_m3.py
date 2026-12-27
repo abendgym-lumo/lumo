@@ -753,6 +753,209 @@ PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra f�
 
 
 # ---------------------------------------------------------------------------
+# G  Funktionen: Grundlagen (FA 1.1–1.4), Johannes 27.12.2026, 11:43 (Katalog FA 1.1–1.6; FA 1.5/1.6 kommen bei den Funktionsarten)
+#    Ideen aus seinem Skriptum „Reelle Funktionen – Grundbegriffe“ (Einführungsbeispiel mit Term, Tabelle, Graph; Definitions- und
+#    Wertemenge; Pfeildiagramm; Funktionswert, Argument, Parameter ermitteln). Eigene Kontexte, Bilder und Zahlen.
+#    Roter Faden: Lena steckt mit 20 m Zaun ein rechteckiges Beet ab, A(x) = x · (10 − x) (Animation fkbeet).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lena hat 20 m Zaun und steckt damit ein rechteckiges Gemüsebeet ab. Je nach Breite x wird das Beet anders lang und anders groß. **Wie breit soll Lena das Beet machen, damit es möglichst groß wird?**
+
+[[Klick]]
+
+[[Animation fkbeet]]
+
+Breite und Länge ergeben zusammen den halben Zaun, also 10 m. Ist das Beet x Meter breit, ist es 10 − x Meter lang:
+
+| Breite x | Länge 10 − x | Fläche A(x) |
+| 1 m | 9 m | 9 m² |
+| 2 m | 8 m | 16 m² |
+| 3 m | 7 m | 21 m² |
+| 4 m | 6 m | 24 m² |
+| 5 m | 5 m | 25 m² |
+| 6 m | 4 m | 24 m² |
+| 8 m | 2 m | 16 m² |
+
+Am größten ist das Beet bei 5 m Breite: ein Quadrat mit 25 m². Der Graph zeigt es auch, er ist symmetrisch und hat bei x = 5 seinen höchsten Punkt.
+
+Zu jeder Breite gehört genau eine Fläche. So einen Zusammenhang nennt man **Funktion**. In diesem Lernpfad lernst du, was eine Funktion ist, wie man sie darstellt und wie man Werte abliest und deutet.""")
+
+T('Was ist eine Funktion?', """Ein 2 m breites Beet hat 16 m², ein 8 m breites auch. **Kann Lena aus der Fläche 16 m² eindeutig auf die Breite schließen?**
+
+[[Klick]]
+
+[[Bild fk-pfeil]]
+
+Nein. Von jeder Breite geht genau ein Pfeil zu einer Fläche. Von 16 m² gehen aber zwei Pfeile weg, zu 2 m und zu 8 m. Die Zuordnung Breite → Fläche ist eine Funktion, die Zuordnung Fläche → Breite nicht.
+
+> **Funktion**
+> Eine Funktion f ordnet jeder Zahl x aus der Definitionsmenge **genau eine** Zahl f(x) zu.
+> In Worten: Von jedem x geht genau ein Pfeil weg. Ein Funktionswert darf aber zu mehreren x gehören.
+
+| Begriff | beim Beet |
+| Stelle (Argument) x | Breite x in m |
+| Funktionswert f(x), gelesen „f von x“ | Fläche A(x) in m² |
+
+Stelle und Funktionswert zusammen bilden ein **Wertepaar**, zum Beispiel (2 | 16): Ein 2 m breites Beet hat 16 m².""")
+
+T('Funktion oder nicht?', """Nicht jeder Graph gehört zu einer Funktion. **Wie erkennst du am Graphen, ob jedem x genau ein Wert zugeordnet ist?**
+
+[[Klick]]
+
+[[Bild fk-senkrecht]]
+
+Zieh in Gedanken senkrechte Geraden durch den Graphen. Trifft eine davon den Graphen zweimal, gehören zu diesem x zwei Werte.
+
+> **Funktion am Graphen erkennen**
+> Ein Graph gehört genau dann zu einer Funktion, wenn jede senkrechte Gerade ihn höchstens einmal schneidet.
+> In Worten: Über jeder Stelle x liegt höchstens ein Punkt des Graphen.
+
+Bei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert genau einen Wert gibt:
+
+| Zuordnung | Funktion? |
+| jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |
+| jeder Person ihre Handynummern | nein, manche haben zwei oder keine |
+| jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |
+| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |
+
+**Kurz nachgedacht:** Eine Wertetabelle enthält die Wertepaare (1 | 4), (2 | 4), (3 | 7) und (3 | 9). Gehört sie zu einer Funktion?
+
+[[Klick]]
+
+Nein. Zur Stelle 3 gehören zwei verschiedene Werte, 7 und 9. Dass der Wert 4 zweimal vorkommt, ist dagegen erlaubt.""")
+
+A('Übung 1: Funktion oder nicht?', ['m3-fg1-zuord', 'm3-fg1-graphen', 'm3-fg1-tabelle'])
+
+T('Darstellungen, Definitionsmenge und Wertemenge', """Die Beet-Funktion A(x) = x · (10 − x) kennst du jetzt auf vier Arten: in Worten, als Formel, als Tabelle und als Graph. **Welche Breiten x sind beim Beet überhaupt sinnvoll?**
+
+[[Klick]]
+
+[[Bild fk-dw]]
+
+Sinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m².
+
+> **Definitionsmenge und Wertemenge**
+> Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.
+> Wertemenge W: alle Funktionswerte, die dabei vorkommen.
+> Beim Beet: D = [0; 10], also 0 ≤ x ≤ 10, und W = [0; 25].
+
+Kurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:
+
+~ A: [0; 10] → ℝ, x ↦ x · (10 − x)
+
+In Maturaaufgaben steht oft „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen.""")
+
+T('Von der Tabelle zum Graphen', """Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:
+
+| Zeit t in min | Temperatur T in °C |
+| 0 | 90 |
+| 5 | 69 |
+| 10 | 55 |
+| 15 | 45 |
+| 20 | 37 |
+| 30 | 29 |
+
+**Wie zeichnest du zu dieser Tabelle den Graphen?**
+
+[[Klick]]
+
+[[Animation fktee]]
+
+| Schritt | beim Tee |
+| Achsen | erste Spalte nach rechts (t in min), zweite nach oben (T in °C), mit Einheiten |
+| Maßstab | 1 Kästchen = 5 min bzw. 10 °C, damit alle Werte Platz haben |
+| Punkte | jede Zeile ein Punkt, zum Beispiel 10 nach rechts und 55 nach oben |
+| Verbinden | nur wenn Zwischenwerte Sinn ergeben: Die Temperatur sinkt ohne Sprünge, also glatte Kurve |
+
+> **Tabelle und Graph**
+> Jede Zeile der Tabelle ist ein Punkt des Graphen.
+> In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.
+
+Umgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an denen der Graph genau durch einen Gitterpunkt geht.
+
+Nicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen.""")
+
+T('Werte ablesen und deuten', """Zurück zum Beet mit A(x) = x · (10 − x). **Wie groß ist das Beet bei 3 m Breite, und bei welchen Breiten hat es 16 m²?**
+
+[[Klick]]
+
+[[Bild fk-ablesen]]
+
+**Funktionswert gesucht:** A(3) = 3 · (10 − 3) = 21. Am Graphen gehst du von x = 3 senkrecht zum Graphen und dann waagrecht zur senkrechten Achse.
+
+**Stellen gesucht:** A(x) = 16. Am Graphen gehst du von 16 waagrecht zum Graphen und dann senkrecht zur x-Achse. Rechnerisch ist das eine quadratische Gleichung:
+
+~ x · (10 − x) = 16
+~ 10 · x − x² = 16 | − 16
+~ −x² + 10 · x − 16 = 0 | · (−1)
+~ x² − 10 · x + 16 = 0
+~ x₁ = 2, x₂ = 8
+
+Das Beet hat bei 2 m und bei 8 m Breite 16 m². Die Lösungen bekommst du mit der Lösungsformel oder mit Technologie.
+
+> **Werte deuten**
+> A(3) = 21 bedeutet: Ein 3 m breites Beet hat 21 m².
+> In Worten: Sag immer, was x und was f(x) im Kontext bedeuten, mit Einheiten. Das Wertepaar (3 | 21) ist ein Punkt des Graphen.
+
+**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit A(x):=x*(10-x). Dann liefert A(3) den Wert 21 und Löse(A(x)=16) die Lösungen {x = 2, x = 8}. Im TI-Nspire (Calculator) schreibst du Define a(x)=x*(10-x), dann a(3) und solve(a(x)=16,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T.""")
+
+A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-deuten', 'm3-fg2-bremsweg'])
+
+T('Formeln als Funktionen', """In Formeln kommen oft mehrere Größen vor, zum Beispiel beim Weg s = v · t (Geschwindigkeit mal Zeit). **Wie wird aus einer Formel mit mehreren Größen eine Funktion?**
+
+[[Klick]]
+
+Du wählst eine Größe als Variable und hältst alle anderen fest. Aus s = v · t werden so zwei verschiedene Funktionen.
+
+Fährst du immer mit 50 km/h, hängt der Weg nur noch von der Zeit ab:
+
+~ s(t) = 50 · t
+
+Doppelte Zeit, doppelter Weg: s ist direkt proportional zu t, der Graph ist eine Gerade durch den Ursprung.
+
+Ist der Weg mit 100 km fest, hängt die Fahrzeit von der Geschwindigkeit ab:
+
+~ t(v) = [[100 | v]]
+
+Doppelte Geschwindigkeit, halbe Zeit: t ist indirekt proportional zu v, der Graph ist eine Hyperbel.
+
+[[Bild fk-typen]]
+
+> **Formel als Funktion**
+> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).
+> In Worten: Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp.
+
+| Variable x kommt vor als | Funktionstyp | Graph |
+| k · x + d | linear | Gerade |
+| a · x² | quadratisch | Parabel |
+| a : x | indirekt proportional | Hyperbel |
+
+Dieselbe Formel kann je nach Variable verschiedene Typen liefern. Bei der Bewegungsenergie E = [[m · v² | 2]] ist E(m) bei fester Geschwindigkeit linear: doppelte Masse, doppelte Energie. E(v) ist bei fester Masse quadratisch: doppelte Geschwindigkeit, vierfache Energie. Diese Funktionstypen lernst du in den nächsten Lernpfaden genauer kennen.""")
+
+A('Übung 3: Formeln als Funktionen', ['m3-fg3-typ', 'm3-fg3-energie', 'm3-fg3-saeule'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
+
+> **Funktion**
+> Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet.
+> Am Graphen: Jede senkrechte Gerade schneidet ihn höchstens einmal.
+
+| Aufgabe | So gehst du vor |
+| f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |
+| Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |
+| Tabelle → Graph | jede Zeile ist ein Punkt, Achsen mit Einheiten |
+| Formel mit mehreren Größen | eine Größe als Variable, die anderen fest |
+
+Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“.""")
+
+A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-formel', 'm3-fg-st-rakete'])
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+              'titel': 'Funktionen: Grundlagen',
+              'beschr': 'Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, '
+                        'Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # 5  Lineare Funktionen: k und d (FA 2.1–2.4), Johannes 27.12.2026, 00:04 (Katalog FA 2.1–2.6) und 00:05
 #    („verwende ruhig meine Mitschriften von M3-OneNote Notizbücher“: M3_WS25_26_NEU › Lineare Funktionen,
 #    Aufbau wie 7.1/7.2 dort: Tabelle mit +1 ↔ +k, normiertes Steigungsdreieck, rise over run, f(x + h) = f(x) + h · k,
@@ -1831,6 +2034,9 @@ _PK_LISTE = [
   ('qg-extra', 'Extra: Vieta, Herleitung und komplexe Lösungen',
    'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
    ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-ergaenz', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
+  ('fkt-grund', 'Funktionen: Grundlagen',
+   'Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Regenwassertank, Wertetabelle, Stellen berechnen, Formel mit mehreren Größen und eine Typ-2-Aufgabe (Parkgarage).',
+   ['m3-pk-fg-zuord', 'm3-pk-fg-graphen', 'm3-pk-fg-tabgraph', 'm3-pk-fg-ablesen', 'm3-pk-fg-werte', 'm3-pk-fg-stellen', 'm3-pk-fg-typ', 'm3-pk-fg-t2']),
   ('lf-kd', 'Lineare Funktionen: k und d',
    'Hausübung für etwa eine Woche: Tabelle vorwärts und zurück, Schnittpunkte mit den Achsen, Geraden durch zwei Punkte, Graph zeichnen, Rechnung vom Installateur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Pool abpumpen).',
    ['m3-pk-lf1-tabelle', 'm3-pk-lf1-achsen', 'm3-pk-lf1-zweipunkte', 'm3-pk-lf1-zeichnen', 'm3-pk-lf1-handwerker', 'm3-pk-lf1-2aus5', 'm3-pk-lf1-zuord', 'm3-pk-lf1-pool']),

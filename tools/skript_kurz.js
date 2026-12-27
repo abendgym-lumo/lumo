@@ -156,6 +156,8 @@ const SK_FOTO = {
   trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
+  fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
+  fktee: { k: ['▶ Punkte eintragen'], ms: 9000, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

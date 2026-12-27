@@ -302,6 +302,94 @@
   ]
  },
  {
+  "id": "v-m3-fkt-grund",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "titel": "Funktionen: Grundlagen",
+  "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena hat 20 m Zaun und steckt damit ein rechteckiges Gemüsebeet ab. Je nach Breite x wird das Beet anders lang und anders groß. **Wie breit soll Lena das Beet machen, damit es möglichst groß wird?**\n\n[[Klick]]\n\n[[Animation fkbeet]]\n\nBreite und Länge ergeben zusammen den halben Zaun, also 10 m. Ist das Beet x Meter breit, ist es 10 − x Meter lang:\n\n| Breite x | Länge 10 − x | Fläche A(x) |\n| 1 m | 9 m | 9 m² |\n| 2 m | 8 m | 16 m² |\n| 3 m | 7 m | 21 m² |\n| 4 m | 6 m | 24 m² |\n| 5 m | 5 m | 25 m² |\n| 6 m | 4 m | 24 m² |\n| 8 m | 2 m | 16 m² |\n\nAm größten ist das Beet bei 5 m Breite: ein Quadrat mit 25 m². Der Graph zeigt es auch, er ist symmetrisch und hat bei x = 5 seinen höchsten Punkt.\n\nZu jeder Breite gehört genau eine Fläche. So einen Zusammenhang nennt man **Funktion**. In diesem Lernpfad lernst du, was eine Funktion ist, wie man sie darstellt und wie man Werte abliest und deutet."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist eine Funktion?",
+    "text": "Ein 2 m breites Beet hat 16 m², ein 8 m breites auch. **Kann Lena aus der Fläche 16 m² eindeutig auf die Breite schließen?**\n\n[[Klick]]\n\n[[Bild fk-pfeil]]\n\nNein. Von jeder Breite geht genau ein Pfeil zu einer Fläche. Von 16 m² gehen aber zwei Pfeile weg, zu 2 m und zu 8 m. Die Zuordnung Breite → Fläche ist eine Funktion, die Zuordnung Fläche → Breite nicht.\n\n> **Funktion**\n> Eine Funktion f ordnet jeder Zahl x aus der Definitionsmenge **genau eine** Zahl f(x) zu.\n> In Worten: Von jedem x geht genau ein Pfeil weg. Ein Funktionswert darf aber zu mehreren x gehören.\n\n| Begriff | beim Beet |\n| Stelle (Argument) x | Breite x in m |\n| Funktionswert f(x), gelesen „f von x“ | Fläche A(x) in m² |\n\nStelle und Funktionswert zusammen bilden ein **Wertepaar**, zum Beispiel (2 | 16): Ein 2 m breites Beet hat 16 m²."
+   },
+   {
+    "typ": "text",
+    "titel": "Funktion oder nicht?",
+    "text": "Nicht jeder Graph gehört zu einer Funktion. **Wie erkennst du am Graphen, ob jedem x genau ein Wert zugeordnet ist?**\n\n[[Klick]]\n\n[[Bild fk-senkrecht]]\n\nZieh in Gedanken senkrechte Geraden durch den Graphen. Trifft eine davon den Graphen zweimal, gehören zu diesem x zwei Werte.\n\n> **Funktion am Graphen erkennen**\n> Ein Graph gehört genau dann zu einer Funktion, wenn jede senkrechte Gerade ihn höchstens einmal schneidet.\n> In Worten: Über jeder Stelle x liegt höchstens ein Punkt des Graphen.\n\nBei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert genau einen Wert gibt:\n\n| Zuordnung | Funktion? |\n| jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |\n| jeder Person ihre Handynummern | nein, manche haben zwei oder keine |\n| jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |\n| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |\n\n**Kurz nachgedacht:** Eine Wertetabelle enthält die Wertepaare (1 | 4), (2 | 4), (3 | 7) und (3 | 9). Gehört sie zu einer Funktion?\n\n[[Klick]]\n\nNein. Zur Stelle 3 gehören zwei verschiedene Werte, 7 und 9. Dass der Wert 4 zweimal vorkommt, ist dagegen erlaubt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Funktion oder nicht?",
+    "aufgaben": [
+     "m3-fg1-zuord",
+     "m3-fg1-graphen",
+     "m3-fg1-tabelle"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Darstellungen, Definitionsmenge und Wertemenge",
+    "text": "Die Beet-Funktion A(x) = x · (10 − x) kennst du jetzt auf vier Arten: in Worten, als Formel, als Tabelle und als Graph. **Welche Breiten x sind beim Beet überhaupt sinnvoll?**\n\n[[Klick]]\n\n[[Bild fk-dw]]\n\nSinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m².\n\n> **Definitionsmenge und Wertemenge**\n> Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.\n> Wertemenge W: alle Funktionswerte, die dabei vorkommen.\n> Beim Beet: D = [0; 10], also 0 ≤ x ≤ 10, und W = [0; 25].\n\nKurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:\n\n~ A: [0; 10] → ℝ, x ↦ x · (10 − x)\n\nIn Maturaaufgaben steht oft „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von der Tabelle zum Graphen",
+    "text": "Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:\n\n| Zeit t in min | Temperatur T in °C |\n| 0 | 90 |\n| 5 | 69 |\n| 10 | 55 |\n| 15 | 45 |\n| 20 | 37 |\n| 30 | 29 |\n\n**Wie zeichnest du zu dieser Tabelle den Graphen?**\n\n[[Klick]]\n\n[[Animation fktee]]\n\n| Schritt | beim Tee |\n| Achsen | erste Spalte nach rechts (t in min), zweite nach oben (T in °C), mit Einheiten |\n| Maßstab | 1 Kästchen = 5 min bzw. 10 °C, damit alle Werte Platz haben |\n| Punkte | jede Zeile ein Punkt, zum Beispiel 10 nach rechts und 55 nach oben |\n| Verbinden | nur wenn Zwischenwerte Sinn ergeben: Die Temperatur sinkt ohne Sprünge, also glatte Kurve |\n\n> **Tabelle und Graph**\n> Jede Zeile der Tabelle ist ein Punkt des Graphen.\n> In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.\n\nUmgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an denen der Graph genau durch einen Gitterpunkt geht.\n\nNicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen."
+   },
+   {
+    "typ": "text",
+    "titel": "Werte ablesen und deuten",
+    "text": "Zurück zum Beet mit A(x) = x · (10 − x). **Wie groß ist das Beet bei 3 m Breite, und bei welchen Breiten hat es 16 m²?**\n\n[[Klick]]\n\n[[Bild fk-ablesen]]\n\n**Funktionswert gesucht:** A(3) = 3 · (10 − 3) = 21. Am Graphen gehst du von x = 3 senkrecht zum Graphen und dann waagrecht zur senkrechten Achse.\n\n**Stellen gesucht:** A(x) = 16. Am Graphen gehst du von 16 waagrecht zum Graphen und dann senkrecht zur x-Achse. Rechnerisch ist das eine quadratische Gleichung:\n\n~ x · (10 − x) = 16\n~ 10 · x − x² = 16 | − 16\n~ −x² + 10 · x − 16 = 0 | · (−1)\n~ x² − 10 · x + 16 = 0\n~ x₁ = 2, x₂ = 8\n\nDas Beet hat bei 2 m und bei 8 m Breite 16 m². Die Lösungen bekommst du mit der Lösungsformel oder mit Technologie.\n\n> **Werte deuten**\n> A(3) = 21 bedeutet: Ein 3 m breites Beet hat 21 m².\n> In Worten: Sag immer, was x und was f(x) im Kontext bedeuten, mit Einheiten. Das Wertepaar (3 | 21) ist ein Punkt des Graphen.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit A(x):=x*(10-x). Dann liefert A(3) den Wert 21 und Löse(A(x)=16) die Lösungen {x = 2, x = 8}. Im TI-Nspire (Calculator) schreibst du Define a(x)=x*(10-x), dann a(3) und solve(a(x)=16,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Tabelle, Graph und Werte",
+    "aufgaben": [
+     "m3-fg2-tabelle",
+     "m3-fg2-ablesen",
+     "m3-fg2-deuten",
+     "m3-fg2-bremsweg"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Formeln als Funktionen",
+    "text": "In Formeln kommen oft mehrere Größen vor, zum Beispiel beim Weg s = v · t (Geschwindigkeit mal Zeit). **Wie wird aus einer Formel mit mehreren Größen eine Funktion?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Aus s = v · t werden so zwei verschiedene Funktionen.\n\nFährst du immer mit 50 km/h, hängt der Weg nur noch von der Zeit ab:\n\n~ s(t) = 50 · t\n\nDoppelte Zeit, doppelter Weg: s ist direkt proportional zu t, der Graph ist eine Gerade durch den Ursprung.\n\nIst der Weg mit 100 km fest, hängt die Fahrzeit von der Geschwindigkeit ab:\n\n~ t(v) = [[100 | v]]\n\nDoppelte Geschwindigkeit, halbe Zeit: t ist indirekt proportional zu v, der Graph ist eine Hyperbel.\n\n[[Bild fk-typen]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> In Worten: Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp.\n\n| Variable x kommt vor als | Funktionstyp | Graph |\n| k · x + d | linear | Gerade |\n| a · x² | quadratisch | Parabel |\n| a : x | indirekt proportional | Hyperbel |\n\nDieselbe Formel kann je nach Variable verschiedene Typen liefern. Bei der Bewegungsenergie E = [[m · v² | 2]] ist E(m) bei fester Geschwindigkeit linear: doppelte Masse, doppelte Energie. E(v) ist bei fester Masse quadratisch: doppelte Geschwindigkeit, vierfache Energie. Diese Funktionstypen lernst du in den nächsten Lernpfaden genauer kennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Formeln als Funktionen",
+    "aufgaben": [
+     "m3-fg3-typ",
+     "m3-fg3-energie",
+     "m3-fg3-saeule"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild fk-ueberblick]]\n\n> **Funktion**\n> Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet.\n> Am Graphen: Jede senkrechte Gerade schneidet ihn höchstens einmal.\n\n| Aufgabe | So gehst du vor |\n| f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |\n| Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |\n| Tabelle → Graph | jede Zeile ist ein Punkt, Achsen mit Einheiten |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen fest |\n\nDeute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-fg-st-funktion",
+     "m3-fg-st-ablesen",
+     "m3-fg-st-formel",
+     "m3-fg-st-rakete"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-lf-kd",
   "m": 3,
   "v": 1,

@@ -2273,6 +2273,141 @@ const BANK=[
  {typ:'mc',text:'Wie verändert sich die Fläche, wenn γ von 90° bis knapp 180° wächst?',opts:['Sie nimmt ab und geht gegen 0.','Sie nimmt weiter zu, weil der Winkel größer wird.','Sie bleibt gleich, weil die Kanten gleich lang bleiben.','Sie wird negativ, weil γ stumpf ist.'],fb:['','sin γ nimmt über 90° wieder ab: sin 120° ≈ 0,87, sin 150° = 0,5.','Die Fläche hängt von sin γ ab, und sin γ ändert sich.','Für 0° < γ < 180° ist sin γ > 0, die Fläche bleibt positiv.'],pkt:1,lsg:'Der größte Wert ist 6 m² bei γ = 90°. Danach wird sin γ kleiner, bei 180° wäre er 0.'}],
  hint:'A(γ) = 6 · sin γ: Es kommt auf den Sinus des Winkels an.',
  lsgSkizze:{alt:'Skizze: Sonnensegel als Dreieck mit den Kanten 4 m (unten) und 3 m (grün), dazwischen der Winkel γ. Die Höhe 3 · sin γ (rot) steht auf der 4-m-Kante.',pkt:{C:[0,0],B:[4,0],A:[1.03,2.82],F:[1.03,0]},flaeche:[{p:['A','B','C']}],linien:[{von:'C',bis:'B',farbe:'#34495e',dick:2.4,t:'4 m'},{von:'A',bis:'B',farbe:'#34495e',dick:2.4},{von:'C',bis:'F',farbe:'#1f4e9e'},{von:'A',bis:'F',farbe:'#c0392b',strich:'7 5'},{von:'C',bis:'A',farbe:'#1e8449',t:'3 m',seite:'l'}],recht:[{p:'F',a:'C',b:'A'}],winkel:[{p:'C',a:'B',b:'A',t:'γ',r:34}],texte:[{x:1.15,y:1.35,t:'h = 3 · sin γ',a:'start',c:'#c0392b'}],pad:[30,80,44,60]}},
+/* --- Funktionen: Grundlagen (v-m3-fkt-grund), Johannes 27.12.2026, 11:43 (FA 1.1–1.4). Graphen als Bilder fk-…, Lösungsskizzen als Bilder fk-l-… --- */
+{id:'m3-fg1-zuord',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Zuordnungen',text:'Welche zwei Zuordnungen sind Funktionen?',
+ opts:['Jedem Radius r eines Kreises wird der Flächeninhalt des Kreises zugeordnet.','Jedem Zeitpunkt einer Autofahrt wird die Geschwindigkeit des Autos zugeordnet.','Jedem Flächeninhalt werden die Seitenlängen aller Rechtecke mit diesem Flächeninhalt zugeordnet.','Jeder Zahl x > 0 werden die Zahlen zugeordnet, deren Quadrat x ist.','Jedem Tag im Jahr 2026 werden die Uhrzeiten zugeordnet, zu denen es in Linz genau 10 °C hatte.'],
+ fb:['','','Zu einem Flächeninhalt gibt es viele Rechtecke, zum Beispiel 2 × 6 und 3 × 4 bei 12 m².','Zu x = 9 gehören zwei Zahlen, 3 und −3.','An manchen Tagen gibt es mehrere solche Uhrzeiten, an anderen keine.'],
+ hint:'Gehört zu jedem Ausgangswert genau ein Wert?',
+ lsg:'Zu jedem Radius gibt es genau einen Flächeninhalt (r² · π).\nZu jedem Zeitpunkt hat das Auto genau eine Geschwindigkeit.'},
+{id:'m3-fg1-graphen',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Graphen',text:'Abgebildet sind fünf Graphen. Welche zwei gehören zu einer Funktion?',bild:'fk-t-graphen',
+ opts:['Graph A','Graph C','Graph B','Graph D','Graph E'],
+ fb:['','','Eine senkrechte Gerade schneidet den Kreis zweimal.','Über der Stelle x = 1,3 liegen unendlich viele Punkte.','Die Parabel ist nach rechts offen: Eine senkrechte Gerade rechts vom Scheitel schneidet sie zweimal.'],
+ hint:'Zeichne senkrechte Geraden ein. Schneidet eine den Graphen zweimal, ist es keine Funktion.',
+ lsg:'A: Jede senkrechte Gerade schneidet die Parabel genau einmal.\nC: Jede senkrechte Gerade schneidet die waagrechte Gerade genau einmal. Jedem x wird derselbe Wert zugeordnet, das ist erlaubt.',
+ lsgSkizze:{bild:'fk-l-graphen'}},
+{id:'m3-fg1-tabelle',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Wertepaare',text:'Eine Wertetabelle enthält die Wertepaare (1 | 5), (2 | 5), (3 | 6) und (3 | 8). Die Tabelle gehört {{zu keiner Funktion|zu einer Funktion|nur dann zu einer Funktion, wenn man die Punkte verbindet}}, weil {{zur Stelle 3 zwei verschiedene Werte gehören|der Wert 5 zweimal vorkommt|die Werte nicht immer größer werden}}.',
+ fb:['Prüfe, ob zu einer Stelle zwei verschiedene Werte gehören.','Ein Wert darf mehrmals vorkommen. Verboten sind zwei Werte an derselben Stelle.'],
+ hint:'Bei einer Funktion gehört zu jeder Stelle x genau ein Wert.',
+ lsg:'Zur Stelle 3 gehören die Werte 6 und 8. Darum ist es keine Funktion.\nDass 5 zweimal vorkommt (bei 1 und 2), wäre erlaubt.'},
+/* Übung 2: Tabelle, Graph und Werte */
+{id:'m3-fg2-tabelle',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.3',ti:'Temperatur am Frühlingstag',text:'Der Graph zeigt die Temperatur T(t) an einem Frühlingstag (t in Stunden ab Mitternacht, T in °C). Lies die Werte ab und trage sie in die Tabelle ein.',bild:'fk-t-temp',
+ tab:[['Uhrzeit t in h','T(t) in °C'],['0','?4'],['6','?2'],['12','?12'],['18','?10'],['24','?5']],gen:[0.3,0.3,0.3,0.3,0.3],
+ fb:['Um Mitternacht beginnt die Kurve bei 4 °C.','Um 6 Uhr ist der tiefste Punkt, 2 °C.','Um 12 Uhr geht die Kurve durch 12 °C.','Um 18 Uhr sind es 10 °C.','Um 24 Uhr endet die Kurve bei 5 °C.'],
+ fe:{1:[['6','Du hast die Uhrzeit eingetragen. Gesucht ist die Temperatur bei t = 6.']],3:[['15','Das ist die Uhrzeit des höchsten Punktes. Lies bei t = 18 senkrecht hinauf zur Kurve.']]},
+ hint:'Geh bei der Uhrzeit senkrecht hinauf zur Kurve und dann waagrecht zur Temperaturachse.',
+ lsg:'T(0) = 4, T(6) = 2, T(12) = 12, T(18) = 10, T(24) = 5',
+ lsgSkizze:{bild:'fk-l-temp-tab'}},
+{id:'m3-fg2-ablesen',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Höchster Wert und 8 °C',
+ text:'Der Graph zeigt die Temperatur T(t) an einem Frühlingstag (t in Stunden ab Mitternacht, T in °C).',bild:'fk-t-temp',teile:[
+ {text:'Wie hoch war die höchste Temperatur an diesem Tag (in °C)?',f:'14',u:'',tol:0.02,pkt:1,lsg:'Der höchste Punkt ist (15 | 14): um 15 Uhr 14 °C.',err:[['15','15 ist die Uhrzeit. Gesucht ist die Temperatur, also der Wert auf der senkrechten Achse.']]},
+ {text:'Es hatte zweimal genau 8 °C. Wann war das zum ersten Mal (Uhrzeit t in h)?',f:'10',u:'',tol:0.03,pkt:1,lsg:'Waagrecht bei 8 °C zur Kurve: Der erste Schnittpunkt liegt bei t = 10.',err:[['20','Das ist das zweite Mal. Gesucht ist das erste Mal.'],['8','8 ist die Temperatur. Gesucht ist die Uhrzeit.']]},
+ {text:'Wann hatte es zum zweiten Mal 8 °C (Uhrzeit t in h)?',f:'20',u:'',tol:0.02,pkt:1,lsg:'Der zweite Schnittpunkt mit der Linie bei 8 °C liegt bei t = 20.',err:[['10','Das ist das erste Mal.']]}],
+ hint:'Gesucht sind Stellen: Geh von 8 °C waagrecht zur Kurve und dann senkrecht hinunter.',
+ lsgSkizze:{bild:'fk-l-temp-ab'}},
+{id:'m3-fg2-deuten',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.4',ti:'Werte deuten',text:'Der Graph zeigt die Temperatur T(t) an einem Frühlingstag (t in Stunden ab Mitternacht, T in °C). T(12) = 12 bedeutet: {{Um 12 Uhr hatte es 12 °C.|Es hatte 12 Stunden lang 12 °C.|Bis 12 Uhr stieg die Temperatur um 12 °C.}} Die Gleichung T(t) = 3 hat im dargestellten Bereich {{zwei Lösungen|eine Lösung|keine Lösung}}.',bild:'fk-t-temp',
+ fb:['In T(12) ist 12 die Uhrzeit, der Funktionswert 12 die Temperatur.','Zieh bei 3 °C eine waagrechte Linie und zähle die Schnittpunkte mit der Kurve.'],
+ hint:'t ist die Uhrzeit, T(t) die Temperatur. Für T(t) = 3 suchst du Stellen.',
+ lsg:'T(12) = 12: Um 12 Uhr (t = 12) hatte es 12 °C.\nDie Linie bei 3 °C schneidet die Kurve zweimal: um 3 Uhr und um etwa 7 Uhr.',
+ lsgSkizze:{bild:'fk-l-temp-deu'}},
+{id:'m3-fg2-bremsweg',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Bremsweg',
+ text:'Für den Bremsweg eines Autos auf trockener Straße gilt näherungsweise b(v) = [[v² | 100]] (v in km/h, b(v) in m).',teile:[
+ {text:'Wie lang ist der Bremsweg bei 50 km/h (in m)?',f:'25',u:'',tol:0.001,pkt:1,lsg:'b(50) = [[50² | 100]] = [[2500 | 100]] = 25 m',err:[['1','Du hast 50 · 2 : 100 gerechnet. v² heißt 50 · 50.']]},
+ {text:'Bei welcher Geschwindigkeit ist der Bremsweg 36 m (in km/h)?',f:'60',u:'',tol:0.001,pkt:1,lsg:'[[v² | 100]] = 36 ⇒ v² = 3600 ⇒ v = 60 km/h (v = −60 ist im Kontext nicht sinnvoll)',err:[['-60','v = −60 löst zwar v² = 3600, eine Geschwindigkeit ist hier aber nicht negativ.'],['0.36','Du hast 36 durch 100 gerechnet. Gesucht ist v mit [[v² | 100]] = 36.']]},
+ {typ:'mc',text:'Was bedeutet b(100) = 4 · b(50) im Kontext?',opts:['Bei doppelter Geschwindigkeit ist der Bremsweg viermal so lang.','Bei 100 km/h ist der Bremsweg 4 m lang.','Pro km/h wird der Bremsweg um 4 m länger.','Bei 100 km/h dauert das Bremsen 4 Sekunden.'],
+  fb:['','b(100) = 100 m, das ist 4 · 25 m.','Der Bremsweg wächst nicht gleichmäßig, er hängt von v² ab.','b(v) ist ein Weg in Metern, keine Zeit.'],pkt:1,lsg:'b(100) = 100 m und b(50) = 25 m: doppelte Geschwindigkeit, vierfacher Bremsweg.'}],
+ hint:'Für den Bremsweg setzt du v ein. Für die Geschwindigkeit löst du die Gleichung b(v) = 36.',
+ lsgSkizze:{bild:'fk-l-bremsweg'}},
+/* Übung 3: Formeln als Funktionen */
+{id:'m3-fg3-typ',typ:'zuord',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp aus A bis D zu.',
+ paare:[['Flächeninhalt A eines Quadrats in Abhängigkeit von der Seitenlänge a','quadratische Funktion'],['Fahrzeit t für 30 km in Abhängigkeit von der Geschwindigkeit v','indirekte Proportionalität']],extra:['direkte Proportionalität','konstante Funktion'],
+ hint:'Schreib zuerst die Formel auf: A(a) = … und t(v) = …',
+ lsg:'A(a) = a²: Die Variable kommt quadriert vor, quadratische Funktion.\nt(v) = [[30 | v]]: doppelte Geschwindigkeit, halbe Zeit, indirekte Proportionalität.'},
+{id:'m3-fg3-energie',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Bewegungsenergie',text:'Für die Bewegungsenergie eines Körpers gilt E = [[m · v² | 2]] (m Masse, v Geschwindigkeit). Welche zwei Aussagen sind richtig?',
+ opts:['Bei fester Masse ist E eine quadratische Funktion von v.','Bei fester Geschwindigkeit verdoppelt sich E, wenn m verdoppelt wird.','Bei fester Masse verdoppelt sich E, wenn v verdoppelt wird.','Bei fester Geschwindigkeit ist E indirekt proportional zu m.','Bei fester Geschwindigkeit ist der Graph von E(m) eine Parabel.'],
+ fb:['','','v kommt quadriert vor: doppelte Geschwindigkeit, vierfache Energie.','E(m) = [[v² | 2]] · m ist direkt proportional zu m.','E(m) ist linear, der Graph ist eine Gerade durch den Ursprung.'],
+ hint:'Halte eine Größe fest und schau, wie die andere in der Formel vorkommt.',
+ lsg:'E(v) = [[m | 2]] · v²: quadratisch in v.\nE(m) = [[v² | 2]] · m: direkt proportional, doppelte Masse heißt doppelte Energie.'},
+{id:'m3-fg3-saeule',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Volumen einer Säule',text:'Für das Volumen einer quadratischen Säule mit der Grundkante a und der Höhe h gilt V = a² · h. Bei fester Grundkante a ist V(h) {{direkt proportional zu h|quadratisch in h|indirekt proportional zu h}}, bei fester Höhe h ist V(a) {{eine quadratische Funktion|direkt proportional zu a|indirekt proportional zu a}}.',
+ fb:['Bei festem a ist a² nur eine Zahl: V(h) = a² · h.','Bei festem h kommt a quadriert vor: V(a) = h · a².'],
+ hint:'Halte jeweils eine Größe fest und schreib die Funktion an.',
+ lsg:'a fest: V(h) = a² · h, doppelte Höhe heißt doppeltes Volumen.\nh fest: V(a) = h · a², eine quadratische Funktion.'},
+/* Selbsttest */
+{id:'m3-fg-st-funktion',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Aussagen über Funktionen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Jede waagrechte Gerade ist der Graph einer Funktion.','Bei einer Funktion kann derselbe Funktionswert an mehreren Stellen vorkommen.','Jede senkrechte Gerade ist der Graph einer Funktion.','Bei einer Funktion gehört zu jedem Funktionswert genau eine Stelle.','Ein Kreis um den Ursprung ist der Graph einer Funktion.'],
+ fb:['','','Über der Stelle der senkrechten Geraden liegen unendlich viele Punkte.','Das muss nicht sein: Beim Beet gehört 16 m² zu 2 m und zu 8 m.','Eine senkrechte Gerade schneidet den Kreis zweimal.'],
+ hint:'Denk an den Test mit senkrechten Geraden und an das Pfeildiagramm.',
+ lsg:'Eine waagrechte Gerade wird von jeder senkrechten Geraden genau einmal geschnitten: Funktion (jedem x derselbe Wert).\nEin Funktionswert darf zu mehreren Stellen gehören, zum Beispiel A(2) = A(8) = 16.'},
+{id:'m3-fg-st-ablesen',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.4',ti:'Graph einer Funktion',text:'Abgebildet ist der Graph einer Funktion f im Bereich 0 ≤ x ≤ 8. Welche zwei Aussagen sind richtig?',bild:'fk-st-graph',
+ opts:['f(1) = f(3)','Die Gleichung f(x) = 2 hat im dargestellten Bereich genau drei Lösungen.','f(4) = 0','Der größte Funktionswert im dargestellten Bereich ist 8.','Zum Funktionswert 1 gehört genau eine Stelle.'],
+ fb:['','','f(4) = 1. Den Wert 0 hat f an der Stelle 5.','8 ist die größte Stelle x. Der größte Funktionswert ist 4.','f(0) = f(4) = f(6) = 1: drei Stellen.'],
+ hint:'Funktionswerte liest du auf der senkrechten Achse ab, Stellen auf der x-Achse.',
+ lsg:'f(1) = 3 und f(3) = 3.\nDie Linie y = 2 schneidet den Graphen dreimal: zwischen 0 und 1, zwischen 3 und 4 und zwischen 6 und 7.',
+ lsgSkizze:{bild:'fk-l-st-graph'}},
+{id:'m3-fg-st-formel',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Stromstärke',text:'Für einen elektrischen Widerstand gilt U = R · I (U Spannung, R Widerstand, I Stromstärke). Bei festem Widerstand R ist I(U) {{direkt proportional zu U|indirekt proportional zu U|eine quadratische Funktion von U}}, bei fester Spannung U ist I(R) {{indirekt proportional zu R|direkt proportional zu R|eine quadratische Funktion von R}}.',
+ fb:['Forme nach I um: I = [[U | R]]. Bei festem R ist das [[1 | R]] · U.','Bei festem U ist I = [[U | R]]: doppelter Widerstand, halbe Stromstärke.'],
+ hint:'Forme zuerst nach I um.',
+ lsg:'I = [[U | R]]\nR fest: I(U) = [[1 | R]] · U, direkt proportional.\nU fest: I(R) = [[U | R]], indirekt proportional.'},
+{id:'m3-fg-st-rakete',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ2',gk:'FA 1.4',ti:'Wasserrakete',
+ text:'Eine Wasserrakete wird vom Boden senkrecht nach oben geschossen. Ihre Höhe ist näherungsweise h(t) = 20 · t − 5 · t² (t in s, h(t) in m). Nach 4 s landet sie wieder.',teile:[
+ {text:'Berechne h(1) (in m).',f:'15',u:'',tol:0.001,pkt:1,lsg:'h(1) = 20 · 1 − 5 · 1² = 15 m',err:[['25','Du hast + 5 · t² gerechnet. Es heißt 20 · t − 5 · t².']]},
+ {typ:'mc',text:'Was bedeutet h(1) = 15 im Kontext?',opts:['Eine Sekunde nach dem Start ist die Rakete 15 m hoch.','Die Rakete steigt in jeder Sekunde 15 m.','Nach 15 Sekunden ist die Rakete 1 m hoch.','Nach 1 s erreicht die Rakete ihre größte Höhe von 15 m.'],
+  fb:['','h(2) = 20 m: In der zweiten Sekunde steigt sie nur noch 5 m.','In h(1) ist 1 die Zeit und 15 die Höhe.','h(2) = 20 m ist höher als 15 m.'],pkt:1,lsg:'t = 1 s ist die Zeit, h(1) = 15 m die Höhe zu diesem Zeitpunkt.'},
+ {text:'Zu einem späteren Zeitpunkt ist die Rakete wieder 15 m hoch. Berechne diesen Zeitpunkt (in s).',f:'3',u:'',tol:0.001,pkt:1,lsg:'20 · t − 5 · t² = 15 | : (−5)\nt² − 4 · t + 3 = 0\nt₁ = 1, t₂ = 3: Nach 3 s ist sie wieder 15 m hoch (beim Herunterfallen).',err:[['1','Das ist der erste Zeitpunkt. Die Gleichung hat zwei Lösungen.']]},
+ {typ:'mc',text:'Welche Definitionsmenge ist im Kontext sinnvoll?',opts:['[0; 4]','ℝ','[0; 20]','[0; 2]'],
+  fb:['','Negative Zeiten und Zeiten nach der Landung passen nicht zur Formel.','20 m ist die größte Höhe, kein Zeitpunkt.','Nach 2 s ist die Rakete am höchsten, sie fliegt aber bis 4 s.'],pkt:1,lsg:'Die Formel beschreibt den Flug vom Start (t = 0) bis zur Landung (t = 4): D = [0; 4].'}],
+ hint:'Setz für t ein. Für „wieder 15 m hoch“ löst du h(t) = 15.',
+ lsgSkizze:{bild:'fk-l-rakete'}},
+/* --- Übung: Funktionen: Grundlagen (Aufgabenpaket), Hausübung zum Lernpfad v-m3-fkt-grund --- */
+{id:'m3-pk-fg-zuord',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Funktionen im Alltag',text:'Welche zwei Zuordnungen sind Funktionen?',
+ opts:['Jedem Zeitpunkt eines Fluges wird die Flughöhe des Flugzeugs zugeordnet.','Jeder Kantenlänge eines Würfels wird sein Volumen zugeordnet.','Jeder Flughöhe werden die Zeitpunkte zugeordnet, zu denen das Flugzeug in dieser Höhe ist.','Jedem Volumen werden alle Quader mit diesem Volumen zugeordnet.','Jedem Fußballspiel einer Saison werden die Torschützen zugeordnet.'],
+ fb:['','','Beim Steigen und beim Sinken ist das Flugzeug in derselben Höhe.','Zu einem Volumen gibt es viele verschiedene Quader.','Bei manchen Spielen treffen mehrere Spieler, bei einem 0 : 0 niemand.'],
+ hint:'Gehört zu jedem Ausgangswert genau ein Wert?',
+ lsg:'Zu jedem Zeitpunkt gibt es genau eine Flughöhe.\nZu jeder Kantenlänge a gibt es genau ein Volumen a³.'},
+{id:'m3-pk-fg-graphen',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Welche Graphen?',text:'Abgebildet sind fünf Graphen. Ein leerer Kreis bedeutet: Dieser Punkt gehört nicht zum Graphen. Welche zwei Graphen gehören zu einer Funktion?',bild:'fk-pk-graphen',
+ opts:['Graph A','Graph B','Graph C','Graph D','Graph E'],
+ fb:['','','An jeder Sprungstelle gehören zwei volle Punkte zur selben Stelle x.','Eine senkrechte Gerade rechts vom Scheitel schneidet die Parabel zweimal.','Eine senkrechte Gerade schneidet die Ellipse zweimal.'],
+ hint:'Zeichne senkrechte Geraden ein, auch genau an den Sprungstellen der Treppen.',
+ lsg:'A: Jede senkrechte Gerade schneidet die Welle genau einmal.\nB: An jeder Sprungstelle ist nur ein Punkt voll, der andere leer.',
+ lsgSkizze:{bild:'fk-pk-l-graphen'}},
+{id:'m3-pk-fg-tabgraph',typ:'mc',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.3',ti:'Tabelle und Graph',text:'Eine Funktion f hat die Wertepaare (0 | 4), (1 | 1), (2 | 0), (3 | 1) und (4 | 4). Welcher der abgebildeten Graphen A bis E passt dazu?',bild:'fk-pk-tabgraph',
+ opts:['Graph A','Graph B','Graph C','Graph D','Graph E'],
+ fb:['','B geht durch (0 | 2), nicht durch (0 | 4).','C geht durch (0 | 4), aber nicht durch (2 | 0).','D geht durch (0 | 4), (2 | 0) und (4 | 4), aber durch (1 | 2) statt (1 | 1).','E geht durch (2 | 4), nicht durch (2 | 0).'],
+ hint:'Prüfe alle fünf Wertepaare, nicht nur zwei.',
+ lsg:'Nur A geht durch alle fünf Punkte (0 | 4), (1 | 1), (2 | 0), (3 | 1) und (4 | 4).'},
+{id:'m3-pk-fg-ablesen',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Regenwassertank',
+ text:'Der Graph zeigt, wie viel Wasser V(t) in einem Regenwassertank ist (t in Tagen, V(t) in Liter).',bild:'fk-pk-tank',teile:[
+ {text:'Wie viel Wasser war am Tag 4 im Tank (in Liter)?',f:'300',u:'',tol:0.02,pkt:1,lsg:'V(4) = 300 Liter',err:[['4','4 ist der Tag. Gesucht ist der Funktionswert V(4).']]},
+ {text:'Um wie viele Liter nahm der Inhalt von Tag 4 bis Tag 6 zu?',f:'700',u:'',tol:0.03,pkt:1,lsg:'V(6) − V(4) = 1000 − 300 = 700 Liter',err:[['1000','Das ist V(6). Gesucht ist die Zunahme V(6) − V(4).']]},
+ {typ:'mc',text:'Was beschreibt der Graph zwischen Tag 6 und Tag 12 am besten?',opts:['Der Tank verliert Wasser, zum Beispiel weil der Garten gegossen wird.','Es regnet, der Tank wird voller.','Der Tank ist die ganze Zeit leer.','Der Inhalt bleibt gleich.'],
+  fb:['','Der Graph fällt: Der Inhalt nimmt ab.','V(t) liegt zwischen 500 und 1 000 Litern.','Der Graph fällt, der Inhalt ändert sich.'],pkt:1,lsg:'Von 1 000 Liter (Tag 6) auf 500 Liter (Tag 12): Der Tank verliert Wasser.'}],
+ hint:'Funktionswerte liest du auf der senkrechten Achse ab.',
+ lsgSkizze:{bild:'fk-pk-l-tank'}},
+{id:'m3-pk-fg-werte',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Wertetabelle',text:'Gegeben ist f(x) = x² − 4 · x + 3. Berechne die Funktionswerte.',
+ tab:[['x','f(x)'],['−1','?8'],['0','?3'],['1','?0'],['2','?-1'],['3','?0'],['5','?8']],gen:[0.001,0.001,0.001,0.001,0.001,0.001],
+ fb:['f(−1) = 1 + 4 + 3 = 8','f(0) = 3','f(1) = 1 − 4 + 3 = 0','f(2) = 4 − 8 + 3 = −1','f(3) = 9 − 12 + 3 = 0','f(5) = 25 − 20 + 3 = 8'],
+ fe:{0:[['0','(−1)² = +1 und −4 · (−1) = +4: f(−1) = 1 + 4 + 3 = 8.'],['-2','(−1)² ist +1, nicht −1.']]},
+ hint:'Setz für x ein, mit Klammern bei negativen Zahlen: f(−1) = (−1)² − 4 · (−1) + 3.',
+ lsg:'f(−1) = 8, f(0) = 3, f(1) = 0, f(2) = −1, f(3) = 0, f(5) = 8'},
+{id:'m3-pk-fg-stellen',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Stellen berechnen',
+ text:'Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = 2 · x² − 8.',teile:[
+ {text:'Berechne f(−3).',f:'10',u:'',tol:0.001,pkt:1,lsg:'f(−3) = 2 · 9 − 8 = 10',err:[['-26','(−3)² ist +9: f(−3) = 2 · 9 − 8 = 10.'],['28','Es heißt 2 · (−3)², nicht (2 · (−3))².']]},
+ {text:'Die Gleichung f(x) = 10 hat zwei Lösungen. Gib die positive an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'2 · x² − 8 = 10 | + 8\n2 · x² = 18 | : 2\nx² = 9 | ±√\nx = ±3, die positive Lösung ist 3.',err:[['-3','Das ist die negative Lösung.'],['9','Das ist x². Zieh noch die Wurzel.']]},
+ {text:'Berechne die positive Nullstelle von f.',f:'2',u:'',tol:0.001,pkt:1,lsg:'2 · x² − 8 = 0 | + 8\nx² = 4 | ±√\nx = ±2, die positive Nullstelle ist 2.',err:[['4','Das ist x². Die Nullstelle ist x = 2.'],['-8','Das ist f(0). Eine Nullstelle ist eine Stelle mit f(x) = 0.']]}],
+ hint:'Funktionswert: einsetzen. Stelle: Gleichung lösen.'},
+{id:'m3-pk-fg-typ',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Dichte',text:'Für die Dichte eines Körpers gilt ρ = m : V (m Masse, V Volumen). Bei fester Masse m ist ρ(V) {{indirekt proportional zu V|direkt proportional zu V|eine quadratische Funktion von V}}, bei festem Volumen V ist ρ(m) {{direkt proportional zu m|indirekt proportional zu m|eine quadratische Funktion von m}}.',
+ fb:['Doppeltes Volumen bei gleicher Masse heißt halbe Dichte.','ρ(m) = [[1 | V]] · m: doppelte Masse, doppelte Dichte.'],
+ hint:'Halte jeweils eine Größe fest. Was passiert, wenn du die andere verdoppelst?',
+ lsg:'m fest: ρ(V) = [[m | V]], indirekt proportional.\nV fest: ρ(m) = [[1 | V]] · m, direkt proportional.'},
+{id:'m3-pk-fg-t2',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ2',gk:'FA 1.4',ti:'Parkgarage',
+ text:'In einer Parkgarage kostet jede begonnene Stunde 2 €, pro Tag zahlt man aber höchstens 12 €. Die Funktion P ordnet jeder Parkdauer t (in h) die Gebühr P(t) (in €) zu. Abgebildet ist der Graph für 0 < t ≤ 8.',bild:'fk-t-park',teile:[
+ {text:'Wie viel kostet es, 2,5 Stunden zu parken (in €)?',f:'6',u:'',tol:0.001,pkt:1,lsg:'2,5 h sind drei begonnene Stunden: P(2,5) = 3 · 2 = 6 €',err:[['5','2,5 · 2 = 5 €, aber jede begonnene Stunde kostet voll: drei Stunden.'],['4','Die dritte Stunde hat schon begonnen und kostet mit.']]},
+ {typ:'mc',text:'Für welche Parkdauern zahlt man genau 6 €?',opts:['2 < t ≤ 3','2 ≤ t < 3','nur für t = 3','3 < t ≤ 4'],
+  fb:['','Bei genau 2 h sind erst zwei Stunden begonnen: 4 €.','Auch 2,5 h kosten 6 €.','Ab 3 h und einer Minute beginnt die vierte Stunde: 8 €.'],pkt:1,lsg:'Mehr als 2 h und höchstens 3 h: drei begonnene Stunden, 6 €.'},
+ {text:'Wie lange (in h) darf man höchstens parken, damit man weniger als 12 € zahlt?',f:'5',u:'',tol:0.001,pkt:1,lsg:'Bis t = 5 kostet es höchstens 5 · 2 = 10 €. Ab mehr als 5 h zahlt man den Höchstbetrag 12 €.',err:[['6','Bei 6 h zahlt man 12 €, das ist nicht weniger als 12 €.']]},
+ {typ:'mc',text:'Welche Aussage über den Graphen an der Stelle t = 3 ist richtig?',opts:['Der Punkt (3 | 6) gehört zum Graphen, der Punkt (3 | 8) nicht.','Die Punkte (3 | 6) und (3 | 8) gehören beide zum Graphen.','Der Punkt (3 | 8) gehört zum Graphen, der Punkt (3 | 6) nicht.','An der Stelle t = 3 ist P nicht definiert.'],
+  fb:['','Dann wäre P keine Funktion: Zur Stelle 3 gehören nicht zwei Werte.','Genau 3 h sind drei begonnene Stunden, also 6 €. Der leere Kreis bei (3 | 8) gehört nicht dazu.','Auch genau 3 h Parken kostet etwas, nämlich 6 €.'],pkt:1,lsg:'P(3) = 6: Der volle Punkt (3 | 6) gehört dazu, der leere Kreis (3 | 8) nicht. So gehört zu t = 3 genau ein Wert.'}],
+ hint:'Ein voller Punkt gehört zum Graphen, ein leerer Kreis nicht.',
+ lsgSkizze:{bild:'fk-l-park'}},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -8874,6 +9009,94 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-qg4-st-ergaenz",
      "m3-qg4-st-komplex",
      "m3-qg4-st-zahlen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m3-fkt-grund",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "titel": "Funktionen: Grundlagen",
+  "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena hat 20 m Zaun und steckt damit ein rechteckiges Gemüsebeet ab. Je nach Breite x wird das Beet anders lang und anders groß. **Wie breit soll Lena das Beet machen, damit es möglichst groß wird?**\n\n[[Klick]]\n\n[[Animation fkbeet]]\n\nBreite und Länge ergeben zusammen den halben Zaun, also 10 m. Ist das Beet x Meter breit, ist es 10 − x Meter lang:\n\n| Breite x | Länge 10 − x | Fläche A(x) |\n| 1 m | 9 m | 9 m² |\n| 2 m | 8 m | 16 m² |\n| 3 m | 7 m | 21 m² |\n| 4 m | 6 m | 24 m² |\n| 5 m | 5 m | 25 m² |\n| 6 m | 4 m | 24 m² |\n| 8 m | 2 m | 16 m² |\n\nAm größten ist das Beet bei 5 m Breite: ein Quadrat mit 25 m². Der Graph zeigt es auch, er ist symmetrisch und hat bei x = 5 seinen höchsten Punkt.\n\nZu jeder Breite gehört genau eine Fläche. So einen Zusammenhang nennt man **Funktion**. In diesem Lernpfad lernst du, was eine Funktion ist, wie man sie darstellt und wie man Werte abliest und deutet."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist eine Funktion?",
+    "text": "Ein 2 m breites Beet hat 16 m², ein 8 m breites auch. **Kann Lena aus der Fläche 16 m² eindeutig auf die Breite schließen?**\n\n[[Klick]]\n\n[[Bild fk-pfeil]]\n\nNein. Von jeder Breite geht genau ein Pfeil zu einer Fläche. Von 16 m² gehen aber zwei Pfeile weg, zu 2 m und zu 8 m. Die Zuordnung Breite → Fläche ist eine Funktion, die Zuordnung Fläche → Breite nicht.\n\n> **Funktion**\n> Eine Funktion f ordnet jeder Zahl x aus der Definitionsmenge **genau eine** Zahl f(x) zu.\n> In Worten: Von jedem x geht genau ein Pfeil weg. Ein Funktionswert darf aber zu mehreren x gehören.\n\n| Begriff | beim Beet |\n| Stelle (Argument) x | Breite x in m |\n| Funktionswert f(x), gelesen „f von x“ | Fläche A(x) in m² |\n\nStelle und Funktionswert zusammen bilden ein **Wertepaar**, zum Beispiel (2 | 16): Ein 2 m breites Beet hat 16 m²."
+   },
+   {
+    "typ": "text",
+    "titel": "Funktion oder nicht?",
+    "text": "Nicht jeder Graph gehört zu einer Funktion. **Wie erkennst du am Graphen, ob jedem x genau ein Wert zugeordnet ist?**\n\n[[Klick]]\n\n[[Bild fk-senkrecht]]\n\nZieh in Gedanken senkrechte Geraden durch den Graphen. Trifft eine davon den Graphen zweimal, gehören zu diesem x zwei Werte.\n\n> **Funktion am Graphen erkennen**\n> Ein Graph gehört genau dann zu einer Funktion, wenn jede senkrechte Gerade ihn höchstens einmal schneidet.\n> In Worten: Über jeder Stelle x liegt höchstens ein Punkt des Graphen.\n\nBei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert genau einen Wert gibt:\n\n| Zuordnung | Funktion? |\n| jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |\n| jeder Person ihre Handynummern | nein, manche haben zwei oder keine |\n| jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |\n| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |\n\n**Kurz nachgedacht:** Eine Wertetabelle enthält die Wertepaare (1 | 4), (2 | 4), (3 | 7) und (3 | 9). Gehört sie zu einer Funktion?\n\n[[Klick]]\n\nNein. Zur Stelle 3 gehören zwei verschiedene Werte, 7 und 9. Dass der Wert 4 zweimal vorkommt, ist dagegen erlaubt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Funktion oder nicht?",
+    "aufgaben": [
+     "m3-fg1-zuord",
+     "m3-fg1-graphen",
+     "m3-fg1-tabelle"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Darstellungen, Definitionsmenge und Wertemenge",
+    "text": "Die Beet-Funktion A(x) = x · (10 − x) kennst du jetzt auf vier Arten: in Worten, als Formel, als Tabelle und als Graph. **Welche Breiten x sind beim Beet überhaupt sinnvoll?**\n\n[[Klick]]\n\n[[Bild fk-dw]]\n\nSinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m².\n\n> **Definitionsmenge und Wertemenge**\n> Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.\n> Wertemenge W: alle Funktionswerte, die dabei vorkommen.\n> Beim Beet: D = [0; 10], also 0 ≤ x ≤ 10, und W = [0; 25].\n\nKurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:\n\n~ A: [0; 10] → ℝ, x ↦ x · (10 − x)\n\nIn Maturaaufgaben steht oft „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von der Tabelle zum Graphen",
+    "text": "Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:\n\n| Zeit t in min | Temperatur T in °C |\n| 0 | 90 |\n| 5 | 69 |\n| 10 | 55 |\n| 15 | 45 |\n| 20 | 37 |\n| 30 | 29 |\n\n**Wie zeichnest du zu dieser Tabelle den Graphen?**\n\n[[Klick]]\n\n[[Animation fktee]]\n\n| Schritt | beim Tee |\n| Achsen | erste Spalte nach rechts (t in min), zweite nach oben (T in °C), mit Einheiten |\n| Maßstab | 1 Kästchen = 5 min bzw. 10 °C, damit alle Werte Platz haben |\n| Punkte | jede Zeile ein Punkt, zum Beispiel 10 nach rechts und 55 nach oben |\n| Verbinden | nur wenn Zwischenwerte Sinn ergeben: Die Temperatur sinkt ohne Sprünge, also glatte Kurve |\n\n> **Tabelle und Graph**\n> Jede Zeile der Tabelle ist ein Punkt des Graphen.\n> In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.\n\nUmgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an denen der Graph genau durch einen Gitterpunkt geht.\n\nNicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen."
+   },
+   {
+    "typ": "text",
+    "titel": "Werte ablesen und deuten",
+    "text": "Zurück zum Beet mit A(x) = x · (10 − x). **Wie groß ist das Beet bei 3 m Breite, und bei welchen Breiten hat es 16 m²?**\n\n[[Klick]]\n\n[[Bild fk-ablesen]]\n\n**Funktionswert gesucht:** A(3) = 3 · (10 − 3) = 21. Am Graphen gehst du von x = 3 senkrecht zum Graphen und dann waagrecht zur senkrechten Achse.\n\n**Stellen gesucht:** A(x) = 16. Am Graphen gehst du von 16 waagrecht zum Graphen und dann senkrecht zur x-Achse. Rechnerisch ist das eine quadratische Gleichung:\n\n~ x · (10 − x) = 16\n~ 10 · x − x² = 16 | − 16\n~ −x² + 10 · x − 16 = 0 | · (−1)\n~ x² − 10 · x + 16 = 0\n~ x₁ = 2, x₂ = 8\n\nDas Beet hat bei 2 m und bei 8 m Breite 16 m². Die Lösungen bekommst du mit der Lösungsformel oder mit Technologie.\n\n> **Werte deuten**\n> A(3) = 21 bedeutet: Ein 3 m breites Beet hat 21 m².\n> In Worten: Sag immer, was x und was f(x) im Kontext bedeuten, mit Einheiten. Das Wertepaar (3 | 21) ist ein Punkt des Graphen.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit A(x):=x*(10-x). Dann liefert A(3) den Wert 21 und Löse(A(x)=16) die Lösungen {x = 2, x = 8}. Im TI-Nspire (Calculator) schreibst du Define a(x)=x*(10-x), dann a(3) und solve(a(x)=16,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Tabelle, Graph und Werte",
+    "aufgaben": [
+     "m3-fg2-tabelle",
+     "m3-fg2-ablesen",
+     "m3-fg2-deuten",
+     "m3-fg2-bremsweg"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Formeln als Funktionen",
+    "text": "In Formeln kommen oft mehrere Größen vor, zum Beispiel beim Weg s = v · t (Geschwindigkeit mal Zeit). **Wie wird aus einer Formel mit mehreren Größen eine Funktion?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Aus s = v · t werden so zwei verschiedene Funktionen.\n\nFährst du immer mit 50 km/h, hängt der Weg nur noch von der Zeit ab:\n\n~ s(t) = 50 · t\n\nDoppelte Zeit, doppelter Weg: s ist direkt proportional zu t, der Graph ist eine Gerade durch den Ursprung.\n\nIst der Weg mit 100 km fest, hängt die Fahrzeit von der Geschwindigkeit ab:\n\n~ t(v) = [[100 | v]]\n\nDoppelte Geschwindigkeit, halbe Zeit: t ist indirekt proportional zu v, der Graph ist eine Hyperbel.\n\n[[Bild fk-typen]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> In Worten: Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp.\n\n| Variable x kommt vor als | Funktionstyp | Graph |\n| k · x + d | linear | Gerade |\n| a · x² | quadratisch | Parabel |\n| a : x | indirekt proportional | Hyperbel |\n\nDieselbe Formel kann je nach Variable verschiedene Typen liefern. Bei der Bewegungsenergie E = [[m · v² | 2]] ist E(m) bei fester Geschwindigkeit linear: doppelte Masse, doppelte Energie. E(v) ist bei fester Masse quadratisch: doppelte Geschwindigkeit, vierfache Energie. Diese Funktionstypen lernst du in den nächsten Lernpfaden genauer kennen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Formeln als Funktionen",
+    "aufgaben": [
+     "m3-fg3-typ",
+     "m3-fg3-energie",
+     "m3-fg3-saeule"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild fk-ueberblick]]\n\n> **Funktion**\n> Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet.\n> Am Graphen: Jede senkrechte Gerade schneidet ihn höchstens einmal.\n\n| Aufgabe | So gehst du vor |\n| f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |\n| Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |\n| Tabelle → Graph | jede Zeile ist ein Punkt, Achsen mit Einheiten |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen fest |\n\nDeute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-fg-st-funktion",
+     "m3-fg-st-ablesen",
+     "m3-fg-st-formel",
+     "m3-fg-st-rakete"
     ]
    }
   ]
@@ -18523,6 +18746,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m3-fkt-grund",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Funktionen: Grundlagen",
+  "beschr": "Passt zum Lernpfad „Funktionen: Grundlagen“. Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Regenwassertank, Wertetabelle, Stellen berechnen, Formel mit mehreren Größen und eine Typ-2-Aufgabe (Parkgarage).",
+  "aufgaben": [
+   "m3-pk-fg-zuord",
+   "m3-pk-fg-graphen",
+   "m3-pk-fg-tabgraph",
+   "m3-pk-fg-ablesen",
+   "m3-pk-fg-werte",
+   "m3-pk-fg-stellen",
+   "m3-pk-fg-typ",
+   "m3-pk-fg-t2"
+  ]
+ },
+ {
   "id": "pk-m3-lf-kd",
   "m": 3,
   "v": 1,
@@ -24814,6 +25055,237 @@ function trBild3(art){let s='';const NB='\u00a0';
     return s}
   return s}
 
+/* ---------- patch155: M3 Grundlagen Funktionen (Johannes 27.12., 11:43, FA 1.1–1.4): ANIM.fkbeet, ANIM.fktee, Bilder fk-… ----------
+   Roter Faden: Lena steckt mit 20 m Zaun ein rechteckiges Beet ab, A(x) = x · (10 − x), D = [0; 10], W = [0; 25].
+   fgPchip: monotone kubische Interpolation (Fritsch-Carlson) durch Gitterpunkte; Extremwerte liegen genau auf den Knoten,
+   darum stimmen abgelesene Werte an den Knoten exakt. */
+const FG_B='#1f4e9e',FG_R='#c0392b',FG_G='#1e8449',FG_O='#d35400',FG_V='#7d3c98';
+function fgPchip(P){const n=P.length,h=[],d=[],m=[];
+  for(let i=0;i<n-1;i++){h[i]=P[i+1][0]-P[i][0];d[i]=(P[i+1][1]-P[i][1])/h[i]}
+  m[0]=d[0];m[n-1]=d[n-2];
+  for(let i=1;i<n-1;i++){if(d[i-1]*d[i]<=0)m[i]=0;else{const w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/d[i-1]+w2/d[i])}}
+  if(d[0]*m[0]<=0)m[0]=0;if(d[n-2]*m[n-1]<=0)m[n-1]=0;
+  return x=>{let i=0;while(i<n-2&&x>P[i+1][0])i++;const t=(x-P[i][0])/h[i],t2=t*t,t3=t2*t;
+    return(2*t3-3*t2+1)*P[i][1]+(t3-2*t2+t)*h[i]*m[i]+(-2*t3+3*t2)*P[i+1][1]+(t3-t2)*h[i]*m[i+1]}}
+/* Kurve als Pfad */
+function fgKurve(X,Y,f,a,b,o){o=o||{};const n=o.n||160;let d='';
+  for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x);if(!isFinite(y))continue;d+=(d?'L':'M')+f1(X(x))+' '+f1(Y(y))}
+  return`<path d="${d}" fill="none" stroke="${o.c||FG_B}" stroke-width="${o.w||2.8}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`}
+const fgP=(X,Y,p,c,r,leer)=>`<circle cx="${f1(X(p[0]))}" cy="${f1(Y(p[1]))}" r="${r||4.4}" fill="${leer?'#fff':(c||'#222')}" stroke="${c||'#222'}" stroke-width="${leer?2:0}"/>`;
+/* Ablese-Weg: von (x | 0) senkrecht zum Punkt, dann waagrecht zur senkrechten Achse (art 'xy'), oder umgekehrt ('yx') */
+function fgWeg(X,Y,P,x0,y0,c,art){const A=[X(P[0]),Y(y0)],B=[X(P[0]),Y(P[1])],C=[X(x0),Y(P[1])];
+  const pf=(a,b)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]);return`<path d="M${f1(b[0])} ${f1(b[1])} l${f1(-Math.cos(g-.45)*9)} ${f1(-Math.sin(g-.45)*9)} l${f1(Math.cos(g-.45)*9-Math.cos(g+.45)*9)} ${f1(Math.sin(g-.45)*9-Math.sin(g+.45)*9)} Z" fill="${c}"/>`};
+  if(art==='yx')return svgL(C[0],C[1],B[0],B[1],c,2,'6 4')+svgL(B[0],B[1],A[0],A[1],c,2,'6 4')+pf(B,A);
+  return svgL(A[0],A[1],B[0],B[1],c,2,'6 4')+svgL(B[0],B[1],C[0],C[1],c,2,'6 4')+pf(B,C)}
+const fgBeet=x=>x*(10-x);
+const FG_TEE=[[0,90],[5,69],[10,55],[15,45],[20,37],[30,29]];
+const FG_TEMP=[[0,4],[3,3],[6,2],[8,4],[10,8],[12,12],[15,14],[18,10],[20,8],[24,5]];
+const FG_ST=[[0,1],[1,3],[2,4],[3,3],[4,1],[5,0],[6,1],[7,3],[8,4]];
+const FG_TANK=[[0,600],[2,450],[4,300],[6,1000],[8,900],[10,700],[12,500]];
+/* Beet mit Zaun zeichnen: Mitte (cx | cy), Breite x m, u px pro m */
+function fgBeetBild(cx,cy,x,u,o){o=o||{};const NB='\u00a0',w=Math.max(x*u,1.5),h=Math.max((10-x)*u,1.5),L=cx-w/2,T=cy-h/2;let s='';
+  s+=`<rect x="${f1(L)}" y="${f1(T)}" width="${f1(w)}" height="${f1(h)}" fill="#a0522d" fill-opacity=".55" stroke="#6e3b0e" stroke-width="3" stroke-dasharray="7 3"/>`;
+  if(w>16&&h>16){for(let i=1;i<4;i++){const yy=T+h*i/4;s+=svgL(L+6,yy,L+w-6,yy,'#2e7d32',1.6,'2 5')}}
+  s+=trTx(cx,T+h+17,'x = '+abZ(x,1)+NB+'m',{s:13,c:FG_B});
+  s+=trTx(L+w+8,cy+5,'10 − x = '+abZ(10-x,1)+NB+'m',{s:13,c:FG_G,a:'start'});
+  if(o.flaeche!==false&&w>40&&h>26)s+=trTx(cx,cy+5,abZ(fgBeet(x),2)+NB+'m²',{s:14,c:'#fff',h:0});
+  return s}
+/* ---------- Animation: Beet mit 20 m Zaun ---------- */
+ANIM.fkbeet={unter:'Lena hat 20 m Zaun für ein rechteckiges Beet. Breite x und Länge 10 − x ergeben zusammen 10 m. Unten: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x).',init(box){
+  box.classList.add('par');const W=350,H=440,NB='\u00a0';let x=3,lauf=false,still=false,fertig=false;const besucht=new Set([3]);
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){let s=`<rect x="0" y="0" width="${W}" height="176" fill="#e8f5e9"/>`;
+    s+=fgBeetBild(150,84,x,15);
+    s+=trTx(8,18,'20 m Zaun',{s:13,c:'#6e3b0e',a:'start'});
+    const F=lfAx({x0:0,x1:10,y0:0,y1:25,ux:27,uy:8.6,ox:48,oy:410,gx:1,gy:5,lx:1,ly:5,xn:'x in m',yn:'A(x) in m²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    if(fertig)s+=fgKurve(X,Y,fgBeet,0,10,{c:FG_B,w:2.6});
+    [...besucht].forEach(v=>{if(Math.abs(v-x)>0.01)s+=fgP(X,Y,[v,fgBeet(v)],'#7f8c8d',3.6)});
+    const P=[x,fgBeet(x)];
+    s+=svgL(X(x),Y(0),X(x),Y(P[1]),FG_B,2,'5 4')+svgL(X(0),Y(P[1]),X(x),Y(P[1]),FG_R,2,'5 4');
+    s+=fgP(X,Y,P,FG_R,5.5);
+    s+=trTx(X(x)+(x>7?-8:8),Y(P[1])-10,'('+abZ(x,1)+' | '+abZ(P[1],2)+')',{s:13,c:FG_R,a:x>7?'end':'start'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Beet '+abZ(x,1)+' Meter breit und '+abZ(10-x,1)+' Meter lang, Fläche '+abZ(P[1],2)+' Quadratmeter. Im Graphen der Punkt ('+abZ(x,1)+' | '+abZ(P[1],2)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='x = '+abZ(x,1)+NB+'m: Länge 10 − '+abZ(x,1)+' = '+abZ(10-x,1)+NB+'m, A('+abZ(x,1)+') = '+abZ(x,1)+' · '+abZ(10-x,1)+' = '+abZ(P[1],2)+NB+'m²';
+    pd.textContent=fertig?'Alle Punkte zusammen ergeben den Graphen. Er ist symmetrisch, am höchsten Punkt ist x = 5: ein Quadrat mit 25 m².'
+      :Math.abs(x-5)<0.01?'x = 5: Das Beet ist ein Quadrat, die Fläche ist am größten.':(x<0.01||x>9.99)?'Das Beet ist nur noch ein Strich, die Fläche ist 0.':besucht.size>1?'Jede Breite liefert genau eine Fläche. Die grauen Punkte hast du schon besucht.':'Jede Breite liefert genau eine Fläche. Zieh am Regler oder starte mit ▶.'}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sx=animSlider(c,'Breite x in Meter',0,10,0.5,x,v=>'x = '+abZ(+v,1)+' m',v=>{if(still)return;lauf=false;x=+v;if(Math.abs(x-Math.round(x))<0.01)besucht.add(Math.round(x));bt.textContent=fertig?'↺ Neu':'▶ Breite verändern';mal()});
+  const setX=v=>{still=true;Sx.set(Math.round(v*2)/2);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;x=3;besucht.clear();besucht.add(3);setX(3);bt.textContent='▶ Breite verändern';mal();return}
+    const ende=()=>{x=5;lauf=false;fertig=true;for(let i=0;i<=10;i++)besucht.add(i);setX(5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;x=0;besucht.clear();const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/D);x=Math.round(100*k)/10;const r=Math.floor(x+1e-9);for(let i=0;i<=r;i++)besucht.add(i);setX(x);mal();if(k<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Breite verändern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: Messtabelle Tee wird zum Graphen ---------- */
+ANIM.fktee={unter:'Ein Becher Tee kühlt ab. Jede Zeile der Messtabelle wird ein Punkt: die Zeit nach rechts, die Temperatur nach oben. Am Ende verbindet eine glatte Kurve die Punkte.',init(box){
+  box.classList.add('par');const W=350,H=330,NB='\u00a0';let k=0,lauf=false,fertig=false,tm=null;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const fT=fgPchip(FG_TEE);
+  function mal(){const F=lfAx({x0:0,x1:30,y0:0,y1:100,ux:9.4,uy:2.6,ox:48,oy:292,gx:5,gy:10,lx:5,ly:10,xn:'t in min',yn:'T in °C',fs:12}),X=F.X,Y=F.Y;let s=F.s;
+    /* kleine Tabelle rechts oben */
+    const tx=212,ty=26,rh=17;s+=`<rect x="${tx-4}" y="${ty-15}" width="128" height="${rh*7+6}" rx="4" fill="#fff" stroke="#bbb"/>`;
+    s+=trTx(tx+26,ty,'t in min',{s:12,c:'#333'})+trTx(tx+90,ty,'T in °C',{s:12,c:'#333'});
+    FG_TEE.forEach((p,i)=>{const y=ty+rh*(i+1),akt=i===k-1;if(akt)s+=`<rect x="${tx-2}" y="${y-13}" width="124" height="${rh}" fill="#fdebd0"/>`;
+      const c=i<k?(akt?FG_R:'#222'):'#999';s+=trTx(tx+26,y,abZ(p[0],0),{s:12,c,b:akt,h:0})+trTx(tx+90,y,abZ(p[1],0),{s:12,c,b:akt,h:0})});
+    if(fertig)s+=fgKurve(X,Y,fT,0,30,{c:FG_B,w:2.4});
+    FG_TEE.slice(0,k).forEach((p,i)=>{const akt=i===k-1&&!fertig;
+      if(akt)s+=svgL(X(p[0]),Y(0),X(p[0]),Y(p[1]),FG_O,2,'5 4')+svgL(X(0),Y(p[1]),X(p[0]),Y(p[1]),FG_O,2,'5 4');
+      s+=fgP(X,Y,p,akt?FG_R:'#222',akt?5.5:4.4)});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(k?'Eingetragen: '+FG_TEE.slice(0,k).map(p=>p[0]+' Minuten '+p[1]+' Grad').join(', ')+(fertig?'. Die Punkte sind mit einer glatten Kurve verbunden.':''):'Leeres Koordinatensystem: Zeit in Minuten nach rechts, Temperatur in Grad Celsius nach oben.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    const p=FG_TEE[k-1];
+    pf.textContent=k?'t = '+p[0]+NB+'min, T = '+p[1]+NB+'°C: Punkt bei '+p[0]+' nach rechts und '+p[1]+' nach oben':'Achsen: t in min nach rechts, T in °C nach oben';
+    pd.textContent=fertig?'Die Temperatur sinkt ohne Sprünge. Darum darf man die Punkte mit einer glatten Kurve verbinden.':k?'Zeile '+k+' von 6.':'Maßstab: 1 Kästchen = 5 min nach rechts und 10 °C nach oben.'}
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;k=0;bt.textContent='▶ Punkte eintragen';mal();return}
+    const ende=()=>{k=6;lauf=false;fertig=true;bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;k=0;mal();
+    const schritt=()=>{if(!box.isConnected||!lauf){lauf=false;return}if(k<6){k++;mal();tm=setTimeout(schritt,1300)}else ende()};tm=setTimeout(schritt,500)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Punkte eintragen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+function fgPanel(x0,y0,w,h,lab,inhalt,o){o=o||{};let s=`<rect x="${x0}" y="${y0}" width="${w}" height="${h}" rx="6" fill="#fff" stroke="#ccc"/>`;
+  const M=[x0+w/2,y0+h/2+6],u=o.u||(w-24)/6;
+  s+=svgL(x0+8,M[1],x0+w-8,M[1],'#555',1.2)+svgL(M[0],y0+h-6,M[0],y0+20,'#555',1.2);
+  s+=`<path d="M${x0+w-6} ${M[1]} l-7 -3.5 v7 Z" fill="#555"/><path d="M${M[0]} ${y0+18} l-3.5 7 h7 Z" fill="#555"/>`;
+  s+=trTx(x0+12,y0+20,lab,{s:16,a:'start'});
+  const X=x=>M[0]+x*u,Y=y=>M[1]-y*u;s+=inhalt(X,Y,u,M);return s}
+function fgTreppe(X,Y,stufen,c,falsch){let s='';
+  stufen.forEach(([a,b,v])=>{s+=svgL(X(a),Y(v),X(b),Y(v),c,2.6);
+    s+=`<circle cx="${f1(X(a))}" cy="${f1(Y(v))}" r="3.6" fill="${falsch?c:'#fff'}" stroke="${c}" stroke-width="1.8"/><circle cx="${f1(X(b))}" cy="${f1(Y(v))}" r="3.6" fill="${c}"/>`});return s}
+function fgBild(art){let s='';const NB='\u00a0';
+  if(art==='pfeil'){
+    const oval=(cx,cy,rx,ry,c)=>`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${c}" stroke="#7f8c8d" stroke-width="1.4"/>`;
+    const pf=(a,b,c)=>{const g=Math.atan2(b[1]-a[1],b[0]-a[0]),e=[b[0]-Math.cos(g)*4,b[1]-Math.sin(g)*4];
+      return svgL(a[0],a[1],e[0],e[1],c,2)+`<path d="M${f1(e[0])} ${f1(e[1])} l${f1(-Math.cos(g-.4)*10)} ${f1(-Math.sin(g-.4)*10)} l${f1(Math.cos(g-.4)*10-Math.cos(g+.4)*10)} ${f1(Math.sin(g-.4)*10-Math.sin(g+.4)*10)} Z" fill="${c}"/>`};
+    /* links: Breite → Fläche */
+    s+=trTx(88,20,'Breite → Fläche',{s:14});
+    s+=oval(40,118,32,72,'#eaf2fb')+oval(136,118,34,72,'#fdf2e9');
+    const L1=[[40,72,'2'+NB+'m'],[40,118,'5'+NB+'m'],[40,164,'8'+NB+'m']],R1=[[136,92,'16'+NB+'m²'],[136,150,'25'+NB+'m²']];
+    s+=pf([58,72],[106,90],FG_B)+pf([58,118],[106,148],FG_B)+pf([58,164],[106,96],FG_B);
+    L1.forEach(p=>s+=trTx(p[0],p[1]+5,p[2],{s:13,c:FG_B}));R1.forEach(p=>s+=trTx(p[0],p[1]+5,p[2],{s:13,c:FG_O}));
+    s+=trTx(88,216,'Funktion',{s:14,c:FG_G})+trTx(88,234,'je x genau ein Pfeil',{s:11,c:'#555',b:false});
+    /* rechts: Fläche → Breite */
+    s+=svgL(176,30,176,236,'#ddd',1.2);
+    s+=trTx(264,20,'Fläche → Breite',{s:14});
+    s+=oval(216,118,34,72,'#fdf2e9')+oval(312,118,32,72,'#eaf2fb');
+    const L2=[[216,92,'16'+NB+'m²'],[216,150,'25'+NB+'m²']],R2=[[312,72,'2'+NB+'m'],[312,118,'5'+NB+'m'],[312,164,'8'+NB+'m']];
+    s+=pf([240,88],[292,72],FG_R)+pf([240,96],[292,160],FG_R)+pf([240,150],[292,121],'#555');
+    L2.forEach(p=>s+=trTx(p[0],p[1]+5,p[2],{s:13,c:FG_O}));R2.forEach(p=>s+=trTx(p[0],p[1]+5,p[2],{s:13,c:FG_B}));
+    s+=trTx(264,216,'keine Funktion',{s:14,c:FG_R})+trTx(264,234,'bei 16 m² zwei Pfeile',{s:11,c:'#555',b:false});
+    return s}
+  if(art==='senkrecht'){
+    s+=fgPanel(6,8,164,190,'',(X,Y)=>{let o=fgKurve(X,Y,x=>2.2-0.55*x*x,-2.4,2.4,{c:FG_B});o+=svgL(X(1.1),Y(-2.6),X(1.1),Y(2.8),FG_G,2,'6 4')+fgP(X,Y,[1.1,2.2-0.55*1.21],FG_G,5);return o},{u:26});
+    s+=trTx(88,216,'Funktion:',{s:13,c:FG_G})+trTx(88,232,'ein Schnittpunkt',{s:13,c:FG_G,b:false});
+    s+=fgPanel(180,8,164,190,'',(X,Y,u)=>{const M=[X(0),Y(0)];let o=`<circle cx="${f1(M[0])}" cy="${f1(M[1])}" r="${f1(2.2*u)}" fill="none" stroke="${FG_B}" stroke-width="2.8"/>`;
+      const xv=1.1,yv=Math.sqrt(2.2*2.2-xv*xv);o+=svgL(X(xv),Y(-2.8),X(xv),Y(2.8),FG_R,2,'6 4')+fgP(X,Y,[xv,yv],FG_R,5)+fgP(X,Y,[xv,-yv],FG_R,5);return o},{u:26});
+    s+=trTx(262,216,'keine Funktion:',{s:13,c:FG_R})+trTx(262,232,'zwei Schnittpunkte',{s:13,c:FG_R,b:false});
+    return s}
+  if(art==='t-graphen'||art==='l-graphen'||art==='pk-graphen'||art==='pk-l-graphen'){
+    const L=art.endsWith('l-graphen')&&art!=='pk-graphen',pk=art.startsWith('pk');
+    const pos=[[4,4],[121,4],[238,4],[62,124],[179,124]],labs=['A','B','C','D','E'];
+    const zeich=pk?[
+      (X,Y)=>fgKurve(X,Y,x=>1.3*Math.sin(1.6*x),-2.6,2.6,{c:FG_B}),
+      (X,Y)=>fgTreppe(X,Y,[[-2.4,-1.2,-1],[-1.2,0,0],[0,1.2,1],[1.2,2.4,2]],FG_B,false),
+      (X,Y)=>fgTreppe(X,Y,[[-2.4,-1.2,-1],[-1.2,0,0],[0,1.2,1],[1.2,2.4,2]],FG_B,true),
+      (X,Y)=>{let o='',d='';for(let i=0;i<=80;i++){const y=-2.3+4.6*i/80,x=0.45*y*y-1.6;d+=(d?'L':'M')+f1(X(x))+' '+f1(Y(y))}return`<path d="${d}" fill="none" stroke="${FG_B}" stroke-width="2.8"/>`},
+      (X,Y,u)=>`<ellipse cx="${f1(X(0.2))}" cy="${f1(Y(0.1))}" rx="${f1(2.2*u)}" ry="${f1(1.5*u)}" fill="none" stroke="${FG_B}" stroke-width="2.8"/>`]:[
+      (X,Y)=>fgKurve(X,Y,x=>0.5*x*x-1.6,-2.6,2.6,{c:FG_B}),
+      (X,Y,u)=>`<circle cx="${f1(X(0))}" cy="${f1(Y(0))}" r="${f1(1.9*u)}" fill="none" stroke="${FG_B}" stroke-width="2.8"/>`,
+      (X,Y)=>svgL(X(-2.6),Y(1.2),X(2.6),Y(1.2),FG_B,2.8),
+      (X,Y)=>svgL(X(1.3),Y(-2.3),X(1.3),Y(2.4),FG_B,2.8),
+      (X,Y)=>{let d='';for(let i=0;i<=80;i++){const y=-2.3+4.6*i/80,x=0.45*y*y-1.6;d+=(d?'L':'M')+f1(X(x))+' '+f1(Y(y))}return`<path d="${d}" fill="none" stroke="${FG_B}" stroke-width="2.8"/>`}];
+    const ok=pk?[true,true,false,false,false]:[true,false,true,false,false];
+    const prf=pk?[[0.6,[1.3*Math.sin(0.96)]],[0.6,[1]],[0,[0,1]],[-0.6,[Math.sqrt((-0.6+1.6)/0.45),-Math.sqrt((-0.6+1.6)/0.45)]],[0.9,[0.1+1.5*Math.sqrt(1-((0.9-0.2)/2.2)**2),0.1-1.5*Math.sqrt(1-((0.9-0.2)/2.2)**2)]]]
+      :[[1,[0.5-1.6]],[0.8,[Math.sqrt(1.9*1.9-0.64),-Math.sqrt(1.9*1.9-0.64)]],[0.8,[1.2]],[1.3,[]],[-0.6,[Math.sqrt((-0.6+1.6)/0.45),-Math.sqrt((-0.6+1.6)/0.45)]]];
+    pos.forEach((p,i)=>{s+=fgPanel(p[0],p[1],108,112,labs[i],(X,Y,u)=>{let o=zeich[i](X,Y,u);
+      if(L){const c=ok[i]?FG_G:FG_R,xv=prf[i][0];o+=svgL(X(xv),Y(-2.5),X(xv),Y(2.5),c,1.8,'5 3');prf[i][1].forEach(y=>o+=fgP(X,Y,[xv,y],c,4));
+        o+=trTx(p[0]+100,p[1]+20,ok[i]?'✓':'✗',{s:16,c,a:'end'})}
+      return o},{u:16})});
+    return s}
+  if(art==='ablesen'||art==='ueberblick'||art==='dw'){const ue=art!=='ablesen',dw=art==='dw';
+    const F=lfAx({x0:0,x1:10,y0:0,y1:25,ux:27,uy:8.4,ox:52,oy:ue?262:246,gx:1,gy:5,lx:1,ly:5,xn:'x in m',yn:'A(x) in m²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,fgBeet,0,10,{c:FG_B});
+    if(ue){s+=svgL(X(0),Y(0)+1,X(10),Y(0)+1,FG_G,6)+svgL(X(0)-1,Y(0),X(0)-1,Y(25),FG_O,6);
+      s+=trTx(X(5),Y(0)-8,'D = [0; 10]',{s:13,c:FG_G})+trTx(X(0)-34,Y(12.5),'W = [0; 25]',{s:13,c:FG_O,rot:-90});
+      if(dw){s+=trTx(X(5),Y(10),'A(x) = x · (10 − x)',{s:13,c:FG_B});return s}
+      s+=fgWeg(X,Y,[3,21],0,0,FG_R,'xy')+fgP(X,Y,[3,21],FG_R,5)+trTx(X(3)+8,Y(21)+18,'(3 | 21)',{s:13,c:FG_R,a:'start'});
+      s+=trTx(X(6.2),Y(10),'A(3) = 21 heißt:',{s:12,c:'#333'})+trTx(X(6.2),Y(10)+15,'3 m breit, 21 m² groß',{s:12,c:'#333',b:false});
+      s+=trTx(175,310,'Funktion: jedem x genau ein Wert A(x)',{s:13,c:'#222'});
+      return s}
+    s+=fgWeg(X,Y,[3,21],0,0,FG_R,'xy')+fgP(X,Y,[3,21],FG_R,5);
+    s+=fgWeg(X,Y,[2,16],0,0,FG_O,'yx')+fgWeg(X,Y,[8,16],0,0,FG_O,'yx')+fgP(X,Y,[2,16],FG_O,5)+fgP(X,Y,[8,16],FG_O,5);
+    s+=trTx(X(3)+8,Y(21)-10,'A(3) = 21',{s:13,c:FG_R,a:'start'});
+    s+=trTx(X(5),Y(16)-8,'A(x) = 16',{s:13,c:FG_O});
+    return s}
+  if(art==='typen'){
+    const zeile=(y0,ax,f,a,b,form,typ,typ2,c)=>{const xn=ax.xn;delete ax.xn;const F=lfAx({...ax,ox:34,oy:y0+104,lab:false}),X=F.X,Y=F.Y;let o=F.s+fgKurve(X,Y,f,a,b,{c});
+      o+=trTx(X(4)+8,Y(0)+18,xn,{s:14,c:'#222',a:'start',b:false});
+      o+=trTx(176,y0+38,form,{s:15,c,a:'start'})+trTx(176,y0+62,typ,{s:12,c:'#333',a:'start',b:false})+trTx(176,y0+80,typ2,{s:12,c:'#333',a:'start',b:false});return o};
+    s+=zeile(4,{x0:0,x1:4,y0:0,y1:4,ux:30,uy:21,xn:'t',yn:'s'},t=>t,0,4,'s(t) = 50 · t','direkt proportional:','Gerade durch (0 | 0)',FG_B);
+    s+=zeile(134,{x0:0,x1:4,y0:0,y1:4,ux:30,uy:21,xn:'r',yn:'A'},r=>r*r/4,0,4,'A(r) = r² · π','quadratisch:','halbe Parabel',FG_G);
+    s+=zeile(264,{x0:0,x1:4,y0:0,y1:4,ux:30,uy:21,xn:'v',yn:'t'},v=>0.9/v,0.24,4,'t(v) = 100 : v','indirekt proportional:','ein Ast der Hyperbel',FG_R);
+    return s}
+  if(art==='t-temp'||art.startsWith('l-temp')){const fT=fgPchip(FG_TEMP);
+    const F=lfAx({x0:0,x1:24,y0:0,y1:16,ux:12.2,uy:14.4,ox:44,oy:262,gx:1,gy:1,lx:3,ly:2,xn:'t in h',yn:'T(t) in °C',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,fT,0,24,{c:FG_B,n:240});
+    if(art==='l-temp-tab'){[[0,4],[6,2],[12,12],[18,10],[24,5]].forEach(p=>{s+=fgWeg(X,Y,p,0,0,FG_R,'xy')+fgP(X,Y,p,FG_R,4.6)})}
+    if(art==='l-temp-ab'){s+=fgWeg(X,Y,[15,14],0,0,FG_R,'xy')+fgP(X,Y,[15,14],FG_R,5)+trTx(X(15),Y(14)-10,'Maximum 14 °C',{s:12,c:FG_R});
+      s+=svgL(X(0),Y(8),X(24),Y(8),FG_O,1.8,'6 4');[[10,8],[20,8]].forEach(p=>{s+=svgL(X(p[0]),Y(8),X(p[0]),Y(0),FG_O,2,'6 4')+fgP(X,Y,p,FG_O,5)});
+      s+=trTx(X(10)-4,Y(0)-6,'10',{s:12,c:FG_O,a:'end'})+trTx(X(20)+4,Y(0)-6,'20',{s:12,c:FG_O,a:'start'})}
+    if(art==='l-temp-deu'){s+=fgWeg(X,Y,[12,12],0,0,FG_R,'xy')+fgP(X,Y,[12,12],FG_R,5)+trTx(X(12)-8,Y(12)-8,'(12 | 12)',{s:12,c:FG_R,a:'end'});
+      s+=svgL(X(0),Y(3),X(24),Y(3),FG_O,1.8,'6 4');let a=6,b=10;for(let j=0;j<50;j++){const m=(a+b)/2;if(fT(m)<3)a=m;else b=m}[3,(a+b)/2].forEach(t=>s+=fgP(X,Y,[t,3],FG_O,5));s+=trTx(X(24),Y(3)-6,'T = 3',{s:12,c:FG_O,a:'end'})}
+    return s}
+  if(art==='l-bremsweg'){const F=lfAx({x0:0,x1:80,y0:0,y1:60,ux:3.6,uy:3.6,ox:48,oy:250,gx:10,gy:5,lx:10,ly:10,xn:'v in km/h',yn:'b(v) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,v=>v*v/100,0,77,{c:FG_B});
+    s+=fgWeg(X,Y,[50,25],0,0,FG_R,'xy')+fgP(X,Y,[50,25],FG_R,5)+trTx(X(50)-8,Y(25)-8,'b(50) = 25',{s:12,c:FG_R,a:'end'});
+    s+=fgWeg(X,Y,[60,36],0,0,FG_O,'yx')+fgP(X,Y,[60,36],FG_O,5)+trTx(X(60)-10,Y(36)-10,'b(v) = 36: v = 60',{s:12,c:FG_O,a:'end'});
+    return s}
+  if(art==='st-graph'||art==='l-st-graph'){const fS=fgPchip(FG_ST);
+    const F=lfAx({x0:0,x1:8,y0:0,y1:5,ux:34,uy:34,ox:44,oy:200,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,fS,0,8,{c:FG_B,n:200})+trTx(X(7.6)+4,Y(fS(7.6))+16,'f',{s:15,c:FG_B,a:'start'});
+    if(art==='l-st-graph'){s+=svgL(X(0),Y(2),X(8),Y(2),FG_O,1.8,'6 4');
+      const nst=[];for(let i=0;i<8;i++){let a=i,b=i+1;if((fS(a)-2)*(fS(b)-2)<0){for(let j=0;j<50;j++){const m=(a+b)/2;if((fS(a)-2)*(fS(m)-2)<=0)b=m;else a=m}nst.push((a+b)/2)}}
+      nst.forEach(x=>s+=fgP(X,Y,[x,2],FG_O,5));
+      [[1,3],[3,3]].forEach(p=>s+=fgP(X,Y,p,FG_G,5));s+=svgL(X(1),Y(3),X(3),Y(3),FG_G,1.6,'3 3')+trTx(X(2),Y(4)-10,'f(1) = f(3) = 3',{s:12,c:FG_G})}
+    return s}
+  if(art==='l-rakete'){const F=lfAx({x0:0,x1:4,y0:0,y1:20,ux:68,uy:10.6,ox:48,oy:250,gx:0.5,gy:5,lx:1,ly:5,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,t=>20*t-5*t*t,0,4,{c:FG_B});
+    s+=svgL(X(0),Y(15),X(4),Y(15),FG_O,1.8,'6 4');[[1,15],[3,15]].forEach(p=>s+=fgP(X,Y,p,FG_O,5));
+    s+=trTx(X(1)-6,Y(15)-8,'(1 | 15)',{s:12,c:FG_O,a:'end'})+trTx(X(3)+6,Y(15)-8,'(3 | 15)',{s:12,c:FG_O,a:'start'});
+    s+=fgP(X,Y,[2,20],FG_R,5)+trTx(X(2),Y(20)-8,'(2 | 20)',{s:12,c:FG_R});
+    s+=svgL(X(0),Y(0)+1,X(4),Y(0)+1,FG_G,6)+trTx(X(2),Y(0)-8,'D = [0; 4]',{s:12,c:FG_G});
+    return s}
+  if(art==='pk-tank'||art==='pk-l-tank'){const fV=fgPchip(FG_TANK);
+    const F=lfAx({x0:0,x1:12,y0:0,y1:1000,ux:23.5,uy:0.215,ox:52,oy:250,gx:1,gy:100,lx:2,ly:200,xn:'t in Tagen',yn:'V(t) in Liter',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=fgKurve(X,Y,fV,0,12,{c:FG_B,n:200});
+    if(art==='pk-l-tank'){s+=fgWeg(X,Y,[4,300],0,0,FG_R,'xy')+fgP(X,Y,[4,300],FG_R,5)+fgP(X,Y,[6,1000],FG_O,5);
+      s+=svgL(X(6),Y(300),X(6),Y(1000),FG_O,2.4)+svgL(X(4),Y(300),X(6),Y(300),FG_O,1.6,'4 3')+trTx(X(6)+6,Y(650),'+ 700 L',{s:13,c:FG_O,a:'start'});
+      s+=trTx(X(6),Y(1000)-8,'höchster Stand',{s:12,c:FG_O})}
+    return s}
+  if(art==='pk-tabgraph'){const pos=[[4,4],[121,4],[238,4],[62,124],[179,124]],labs=['A','B','C','D','E'];
+    const fs=[x=>(x-2)**2,x=>0.5*(x-2)**2,x=>(x+2)**2,x=>2*Math.abs(x-2),x=>4-(x-2)**2];
+    pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="108" height="112" rx="6" fill="#fff" stroke="#ccc"/>`;
+      const F=lfAx({x0:-0.6,x1:4.8,y0:-0.6,y1:4.8,ux:15,uy:16,ox:p[0]+8,oy:p[1]+102,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
+      s+=fgKurve(X,Y,x=>{const y=fs[i](x);return y>4.8||y<-0.6?NaN:y},-0.6,4.8,{c:FG_B,w:2.4,n:240});
+      s+=trTx(X(1),Y(0)+12,'1',{s:10,c:'#555',b:false})+trTx(X(0)-5,Y(1)+4,'1',{s:10,c:'#555',a:'end',b:false});
+      s+=trTx(p[0]+102,p[1]+109,labs[i],{s:15,a:'end'})});
+    return s}
+  if(art==='t-park'||art==='l-park'){const F=lfAx({x0:0,x1:8,y0:0,y1:14,ux:36,uy:15,ox:44,oy:252,gx:1,gy:2,lx:1,ly:2,xn:'t in h',yn:'P(t) in €',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const st=[[0,1,2],[1,2,4],[2,3,6],[3,4,8],[4,5,10],[5,8,12]];
+    s+=fgTreppe(X,Y,st,FG_B,false);
+    if(art==='l-park'){s+=svgL(X(2),Y(6),X(3),Y(6),FG_O,5.5)+`<circle cx="${f1(X(2))}" cy="${f1(Y(6))}" r="4.2" fill="#fff" stroke="${FG_O}" stroke-width="2.2"/><circle cx="${f1(X(3))}" cy="${f1(Y(6))}" r="4.2" fill="${FG_O}"/>`;
+      s+=trTx(X(2.5),Y(6)-10,'2 < t ≤ 3',{s:12,c:FG_O});
+      s+=fgP(X,Y,[2.5,6],FG_R,4.5)+trTx(X(2.5),Y(6)+20,'P(2,5) = 6',{s:12,c:FG_R});
+      s+=svgL(X(5),Y(0),X(5),Y(12),FG_G,1.8,'5 4')+trTx(X(5)+4,Y(12)+28,'ab t > 5: 12 €',{s:12,c:FG_G,a:'start'})}
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -25080,6 +25552,30 @@ const BILDER={
  'tr3-stumpf':{w:350,h:250,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
  'tr3-ueberblick':{w:350,h:400,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
+ /* M3 Grundlagen Funktionen (patch155) */
+ 'fk-pfeil':{w:350,h:244,alt:'Zwei Pfeildiagramme. Links Breite → Fläche: 2 m → 16 m², 5 m → 25 m², 8 m → 16 m². Von jeder Breite geht genau ein Pfeil weg: Funktion. Rechts Fläche → Breite: Von 16 m² gehen zwei Pfeile weg, zu 2 m und zu 8 m: keine Funktion.',svg:()=>fgBild('pfeil')},
+ 'fk-senkrecht':{w:350,h:242,alt:'Links ein bogenförmiger Graph: Eine senkrechte Gerade schneidet ihn genau einmal, er gehört zu einer Funktion. Rechts ein Kreis: Die senkrechte Gerade schneidet ihn zweimal, er gehört zu keiner Funktion.',svg:()=>fgBild('senkrecht')},
+ 'fk-t-graphen':{w:350,h:244,alt:'Fünf Graphen A bis E: A eine nach oben offene Parabel, B ein Kreis um den Ursprung, C eine waagrechte Gerade, D eine senkrechte Gerade, E eine nach rechts offene Parabel.',svg:()=>fgBild('t-graphen')},
+ 'fk-l-graphen':{w:350,h:244,alt:'Lösung: In jedem der fünf Graphen eine senkrechte Gerade. Bei A (Parabel) und C (waagrechte Gerade) gibt es genau einen Schnittpunkt: Funktion. Beim Kreis B und bei der nach rechts offenen Parabel E gibt es zwei Schnittpunkte, die senkrechte Gerade D hat über einer Stelle unendlich viele Punkte: keine Funktion.',svg:()=>fgBild('l-graphen')},
+ 'fk-ablesen':{w:350,h:284,alt:'Graph der Beet-Funktion A(x) = x · (10 − x) von 0 bis 10 m. Rot: von x = 3 hinauf zum Graphen und nach links zu 21, also A(3) = 21. Orange: von 16 waagrecht zum Graphen, zwei Schnittpunkte, hinunter zu x = 2 und x = 8.',svg:()=>fgBild('ablesen')},
+ 'fk-typen':{w:350,h:398,alt:'Drei Graphen: s(t) = 50 · t ist direkt proportional, eine Gerade durch den Ursprung. A(r) = r² · π ist quadratisch, eine halbe Parabel. t(v) = 100 : v ist indirekt proportional, ein Ast einer Hyperbel.',svg:()=>fgBild('typen')},
+ 'fk-dw':{w:350,h:296,alt:'Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse.',svg:()=>fgBild('dw')},
+ 'fk-ueberblick':{w:350,h:318,alt:'Überblick: Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse. Der Punkt (3 | 21) mit Ablesepfeilen: 3 m breit, 21 m² groß. Darunter: Funktion: jedem x genau ein Wert A(x).',svg:()=>fgBild('ueberblick')},
+ 'fk-t-temp':{w:350,h:298,alt:'Temperaturverlauf an einem Frühlingstag, t in Stunden ab Mitternacht von 0 bis 24, T in °C von 0 bis 16. Die Kurve fällt von 4 °C um Mitternacht auf den tiefsten Wert um 6 Uhr, steigt bis zum Nachmittag auf den höchsten Wert und fällt dann bis Mitternacht wieder.',svg:()=>fgBild('t-temp')},
+ 'fk-l-temp-tab':{w:350,h:298,alt:'Lösung: Ablesewege bei 0, 6, 12, 18 und 24 Uhr. Die Punkte sind (0 | 4), (6 | 2), (12 | 12), (18 | 10) und (24 | 5).',svg:()=>fgBild('l-temp-tab')},
+ 'fk-l-temp-ab':{w:350,h:298,alt:'Lösung: Der höchste Punkt ist (15 | 14), also 14 °C um 15 Uhr. Die waagrechte Linie bei 8 °C schneidet die Kurve bei t = 10 und t = 20.',svg:()=>fgBild('l-temp-ab')},
+ 'fk-l-temp-deu':{w:350,h:298,alt:'Lösung: Der Punkt (12 | 12) bedeutet: um 12 Uhr 12 °C. Die waagrechte Linie bei 3 °C schneidet die Kurve zweimal, um etwa 3 Uhr und um etwa 7 Uhr.',svg:()=>fgBild('l-temp-deu')},
+ 'fk-l-bremsweg':{w:350,h:290,alt:'Graph von b(v) = v² : 100 für v von 0 bis 80 km/h. Rot abgelesen: b(50) = 25. Orange: Bei 36 m waagrecht zum Graphen und hinunter zu v = 60.',svg:()=>fgBild('l-bremsweg')},
+ 'fk-st-graph':{w:350,h:240,alt:'Graph einer Funktion f von x = 0 bis x = 8 mit Gitter. Er steigt von (0 | 1) über (1 | 3) bis (2 | 4), fällt über (3 | 3) und (4 | 1) bis (5 | 0) und steigt dann über (6 | 1) und (7 | 3) bis (8 | 4).',svg:()=>fgBild('st-graph')},
+ 'fk-l-st-graph':{w:350,h:240,alt:'Lösung: Die waagrechte Linie y = 2 schneidet den Graphen an drei Stellen. Grün markiert: f(1) = f(3) = 3.',svg:()=>fgBild('l-st-graph')},
+ 'fk-l-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s. Bei 15 m schneidet eine waagrechte Linie den Graphen in (1 | 15) und (3 | 15). Der höchste Punkt ist (2 | 20). Die Definitionsmenge D = [0; 4] ist grün markiert.',svg:()=>fgBild('l-rakete')},
+ 'fk-pk-graphen':{w:350,h:244,alt:'Fünf Graphen A bis E: A eine Wellenlinie, B eine Treppe, bei der an jeder Sprungstelle der linke Punkt leer und der rechte voll ist, C eine Treppe mit vollen Punkten an beiden Enden jeder Stufe, D eine nach rechts offene Parabel, E eine Ellipse.',svg:()=>fgBild('pk-graphen')},
+ 'fk-pk-l-graphen':{w:350,h:244,alt:'Lösung: senkrechte Geraden in den fünf Graphen. A (Welle) und B (Treppe mit leeren und vollen Punkten) werden höchstens einmal geschnitten. Bei C gehören an der Sprungstelle zwei volle Punkte zur selben Stelle, D und E werden zweimal geschnitten.',svg:()=>fgBild('pk-l-graphen')},
+ 'fk-pk-tabgraph':{w:350,h:244,alt:'Fünf Graphen A bis E im Gitter von −0,6 bis 4,8: A eine Parabel mit tiefstem Punkt (2 | 0) durch (0 | 4), B eine flachere Parabel mit tiefstem Punkt (2 | 0), C eine Parabel mit tiefstem Punkt (−2 | 0), D ein V-förmiger Knick mit Spitze (2 | 0), E eine nach unten offene Parabel mit höchstem Punkt (2 | 4).',svg:()=>fgBild('pk-tabgraph')},
+ 'fk-pk-tank':{w:350,h:290,alt:'Füllstand V(t) eines Regenwassertanks in Liter über 12 Tage. Er fällt von 600 Liter auf 300 Liter am Tag 4, steigt bis Tag 6 steil auf 1 000 Liter und fällt dann langsam bis auf 500 Liter am Tag 12.',svg:()=>fgBild('pk-tank')},
+ 'fk-pk-l-tank':{w:350,h:290,alt:'Lösung: Am Tag 4 sind 300 Liter im Tank, am Tag 6 der höchste Stand von 1 000 Liter, das sind 700 Liter mehr.',svg:()=>fgBild('pk-l-tank')},
+ 'fk-t-park':{w:350,h:292,alt:'Treppenfunktion P(t) der Parkgebühr für t von 0 bis 8 h: jede begonnene Stunde 2 €, höchstens 12 €. Jede Stufe hat links einen leeren und rechts einen vollen Punkt: 0 < t ≤ 1 kostet 2 €, 1 < t ≤ 2 kostet 4 €, bis 4 < t ≤ 5 kostet 10 €, ab t > 5 kostet es 12 €.',svg:()=>fgBild('t-park')},
+ 'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist orange hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -25996,7 +26492,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -26957,6 +27453,8 @@ const SK_FOTO = {
   trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
+  fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
+  fktee: { k: ['▶ Punkte eintragen'], ms: 9000, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
