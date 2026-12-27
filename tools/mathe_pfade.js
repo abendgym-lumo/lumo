@@ -100,7 +100,7 @@
   "id": "v-m1-bruch",
   "m": 1,
   "v": 3,
-  "neu": "Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "neu": "Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -112,7 +112,7 @@
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40."
    },
    {
     "typ": "text",
@@ -137,7 +137,7 @@
    {
     "typ": "text",
     "titel": "Brüche multiplizieren",
-    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
    },
    {
     "typ": "text",
@@ -177,7 +177,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
@@ -302,7 +302,7 @@
    {
     "typ": "text",
     "titel": "Anteil, Prozentwert, Grundwert",
-    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n„Von“ heißt „mal“, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
+    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n**„Von“ heißt „mal“**, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
    },
    {
     "typ": "text",

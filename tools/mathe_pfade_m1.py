@@ -316,6 +316,20 @@ Nein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die 
 
 T('Was ein Bruch bedeutet', """Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**
 
+[[Bild br-pz-ganz]]
+
+[[Klick]]
+
+Jede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:
+
+[[Bild br-pz-schnitt]]
+
+[[Klick]]
+
+Jede Person hat dann drei Stücke auf dem Teller:
+
+[[Bild br-pz-teller]]
+
 [[Klick]]
 
 Jede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:
@@ -340,7 +354,11 @@ Zuerst teilen, dann vervielfachen:
 ~ 2 400 : 4 = 600
 ~ 600 · 3 = 1 800
 
-[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800.""")
+[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.
+
+> **„von“ heißt „mal“**
+> ~ [[a | b]] von G = [[a | b]] · G
+> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40.""")
 
 T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
 
@@ -399,6 +417,8 @@ Eine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]].""")
 T('Brüche multiplizieren', """Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**
 
 [[Klick]]
+
+Gesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].
 
 [[Bild br-mal]]
 
@@ -501,7 +521,7 @@ A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
-| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |
+| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
 | mal | oben mal oben, unten mal unten |
@@ -511,7 +531,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -754,7 +774,7 @@ T('Anteil, Prozentwert, Grundwert', """**Wie viel sind 30 % von 60 €?**
 
 [[Klick]]
 
-„Von“ heißt „mal“, wie bei den Brüchen:
+**„Von“ heißt „mal“**, wie bei den Brüchen:
 
 ~ 0,3 · 60 € = 18 €
 
