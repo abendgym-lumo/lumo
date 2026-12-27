@@ -6219,10 +6219,10 @@ function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='
   if(n==='mb-addieren'){const F=mbF(30,14,156),A=[0.6,0.6],B=[5.4,1.2],C=[8.2,4.4];
     s+=pf(F,A,B,ca)+pf(F,B,C,cb)+pf(F,A,C,cg,3.6)+mbN(F.X(3)+4,F.Y(0.9)+22,['→AB'],ca,'middle')+mbN(F.X(6.8)+12,F.Y(2.8)+6,['→BC'],cbt,'start')+mbN(F.X(4.4)-10,F.Y(2.5)-12,['→AC'],cg,'end');
     s+=pk(F,A,'A','l')+pk(F,B,'B','r')+pk(F,C,'C','o');return s}
-  if(n==='mb-parallelogramm'){const F=mbF(30,14,156),A=[0.8,0.6],B=[5.6,1.0],C=[8.2,4.4],D=[3.4,4.0];
+  if(n==='mb-parallelogramm'){const F=mbF(30,14,152),A=[0.8,0.6],B=[5.6,1.0],C=[8.2,3.9],D=[3.4,3.5];
     s+=`<polygon points="${[A,B,C,D].map(p=>f1(F.X(p[0]))+','+f1(F.Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".75"/>`;
-    s+=pf(F,A,B,ca)+pf(F,D,C,ca,3,'8 5')+pf(F,B,C,cb)+pf(F,A,D,cb,3,'8 5');
-    s+=mbN(F.X(3.2),F.Y(0.8)+22,['→AB'],ca,'middle')+mbN(F.X(6.9)+12,F.Y(2.7)+6,['→BC'],cbt,'start')+mbN(F.X(2.1)-12,F.Y(2.3)+6,['→BC'],cbt,'end');
+    s+=pf(F,A,B,ca)+pf(F,D,C,ca)+pf(F,B,C,cb)+pf(F,A,D,cb);
+    s+=mbN(F.X(3.2),F.Y(0.8)+22,['→AB'],ca,'middle')+mbN(F.X(5.8),F.Y(3.7)-10,['→DC'],ca,'middle')+mbN(F.X(6.9)+12,F.Y(2.45)+6,['→BC'],cbt,'start')+mbN(F.X(2.1)-12,F.Y(2.05)+6,['→AD'],cbt,'end');
     s+=pk(F,A,'A','l')+pk(F,B,'B','r')+pk(F,C,'C','r')+pk(F,D,'D','o',cr);return s}
   if(n==='mb-pgregel'){const F=mbF(30,14,156),P=[0.6,0.6],a=[5.2,0.6],b=[2.2,3.4],A=ad(P,a),B=ad(P,b),S=ad(A,b);
     s+=`<polygon points="${[P,A,S,B].map(p=>f1(F.X(p[0]))+','+f1(F.Y(p[1]))).join(' ')}" fill="#f4f6f7"/>`;
@@ -10784,7 +10784,7 @@ const BILDER={
  'mb-verschieben':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: derselbe blaue Vektor a an drei Stellen, alle gleich lang, parallel und gleich gerichtet.',svg:()=>vkMB('mb-verschieben')},
  'mb-punktplus':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Punkte A und B, der blaue Vektor AB führt von A nach B.',svg:()=>vkMB('mb-punktplus')},
  'mb-addieren':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daran angehängt Vektor BC in gelb, die grüne Summe AC führt von A direkt nach C.',svg:()=>vkMB('mb-addieren')},
- 'mb-parallelogramm':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Parallelogramm ABCD gegen den Uhrzeigersinn. AB und DC sind derselbe blaue Vektor, BC und AD derselbe gelbe Vektor. D ist rot.',svg:()=>vkMB('mb-parallelogramm')},
+ 'mb-parallelogramm':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Parallelogramm ABCD gegen den Uhrzeigersinn. Die gegenüberliegenden Seiten AB und DC sind derselbe blaue Vektor, AD und BC derselbe gelbe Vektor. D ist rot.',svg:()=>vkMB('mb-parallelogramm')},
  'mb-pgregel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt, gestrichelt zum Parallelogramm ergänzt. Die grüne Diagonale aus diesem Punkt ist a plus b.',svg:()=>vkMB('mb-pgregel')},
  'mb-mehrere':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a, b und c aneinandergehängt, die grüne Summe a plus b plus c führt vom Schaft von a zur Spitze von c.',svg:()=>vkMB('mb-mehrere')},
  'mb-vielfach':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: der blaue Vektor a, darunter 2 mal a, parallel und doppelt so lang, und in violett minus a, gleich lang, aber in die Gegenrichtung.',svg:()=>vkMB('mb-vielfach')},
