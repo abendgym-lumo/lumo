@@ -456,7 +456,23 @@ Durch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht
 [[Klick]]
 
 ~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]
-~ = [[15 | 8]]""")
+~ = [[15 | 8]]
+
+**Stimmt das? „Mal macht größer, durch macht kleiner.“**
+
+[[Klick]]
+
+Nein, das ist ein weit verbreiteter Irrtum. Es kommt auf die zweite Zahl an:
+
+| Rechnung | [[+]] Ergebnis | [[++]] verglichen mit 12 |
+| 12 · 2 | 24 | größer |
+| 12 · [[1 | 2]] | 6 | **kleiner** |
+| 12 : 2 | 6 | kleiner |
+| 12 : [[1 | 2]] | 24 | **größer** |
+
+[[Klick]]
+
+Bei positiven Zahlen gilt: Multiplizierst du mit einer Zahl **unter 1**, wird es kleiner. Dividierst du durch eine Zahl **unter 1**, wird es größer.""")
 
 A('Übung 2: Mit Brüchen rechnen', ['m1-br2-strich', 'm1-br2-punkt', 'm1-br2-torte', 'm1-br2-2aus5'])
 
@@ -528,7 +544,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
 
-**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
+**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
 PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',

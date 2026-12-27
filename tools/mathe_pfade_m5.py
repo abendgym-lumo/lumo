@@ -81,7 +81,7 @@ Alle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. 
 
 Weitere Zufallsexperimente vom Spieleabend:
 
-| Zufallsexperiment | Grundraum Ω | |Ω| |
+| Zufallsexperiment | [[+]] Grundraum Ω | [[++]] |Ω| |
 | Münze werfen | {Kopf, Zahl} | 2 |
 | Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |
 | Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |
@@ -96,13 +96,15 @@ Günstig sind 2, 4 und 6. Diese Ausgänge bilden das **Ereignis** E = {2, 4, 6}.
 
 Ereignisse beschreibt man in Worten oder als Menge:
 
-| Ereignis in Worten | als Menge | |E| |
+| Ereignis in Worten | [[+]] als Menge | [[++]] |E| |
 | eine Sechs | {6} | 1 |
 | eine gerade Zahl | {2, 4, 6} | 3 |
 | mindestens 5 | {5, 6} | 2 |
 | eine Primzahl | {2, 3, 5} | 3 |
 | höchstens 6 | {1, 2, 3, 4, 5, 6} = Ω | 6 |
 | eine 7 | { } | 0 |
+
+[[Klick]]
 
 > **Ereignis**
 > Ein Ereignis E ist eine Teilmenge des Grundraums Ω. Es tritt ein, wenn der Ausgang des Zufallsexperiments in E liegt.
@@ -181,12 +183,14 @@ T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaus
 
 Abzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und nummerieren kann man sie auch nicht. Also probiert Mia es aus und wirft den Baustein 50-mal:
 
-| Lage | Anzahl | relative Häufigkeit |
+| Lage | Anzahl | [[+]] relative Häufigkeit |
 | Noppen oben | 14 | 0,28 |
 | Noppen unten | 17 | 0,34 |
 | lange Seite | 15 | 0,30 |
 | kurze Seite | 4 | 0,08 |
 | Summe | 50 | 1 |
+
+[[Klick]]
 
 Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
 
@@ -228,7 +232,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
 
-PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
               'titel': 'Grundbegriffe der Wahrscheinlichkeit',
               'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
                         'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '
@@ -295,11 +299,13 @@ Zu „genau ein rotes“ gehören zwei Pfade, als Menge geschrieben {(r, g), (g
 > Gehören zu einem Ereignis E mehrere Pfade, addiert man ihre Wahrscheinlichkeiten:
 > ~ P(E) = P(Pfad 1) + P(Pfad 2) + …
 
-| Ereignis | Pfade als Menge | P |
+| Ereignis | [[+]] Pfade als Menge | [[++]] P |
 | beide rot | {(r, r)} | 0,16 |
 | genau ein rotes | {(r, g), (g, r)} | 0,48 |
 | mindestens ein rotes | {(r, r), (r, g), (g, r)} | 0,64 |
 | kein rotes | {(g, g)} | 0,36 |
+
+[[Klick]]
 
 Bei „mindestens ein rotes“ addiert man drei Pfade: P(r, r) + P(r, g) + P(g, r) = 0,16 + 0,24 + 0,24 = 0,64.""")
 
@@ -383,10 +389,12 @@ Also gilt
 > Das Gegenereignis von E tritt genau dann ein, wenn E nicht eintritt. Es gilt
 > ~ P(Gegenereignis von E) = 1 − P(E)
 
-| Ereignis | Gegenereignis |
+| Ereignis | [[+]] Gegenereignis |
 | mindestens einmal | keinmal |
 | höchstens zweimal (bei drei Stufen) | dreimal |
 | mindestens zweimal | höchstens einmal |
+
+[[Klick]]
 
 **Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein.""")
 
@@ -404,7 +412,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-luecke', 'm5-mz-st-ampel'])
 
-PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
+PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
               'titel': 'Mehrstufige Zufallsexperimente',
               'beschr': 'Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, '
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',
@@ -451,13 +459,15 @@ T('Die Häufigkeitstabelle', """Lea zählt die Antworten aus der Urliste. **Wie 
 
 [[Klick]]
 
-| Verkehrsmittel | absolute Häufigkeit H | relative Häufigkeit h |
+| Verkehrsmittel | absolute Häufigkeit H | [[+]] relative Häufigkeit h |
 | Bus | 7 | [[7 | 20]] = 0,35 = 35 % |
 | Auto | 5 | [[5 | 20]] = 0,25 = 25 % |
 | Rad | 4 | [[4 | 20]] = 0,2 = 20 % |
 | Zug | 3 | [[3 | 20]] = 0,15 = 15 % |
 | zu Fuß | 1 | [[1 | 20]] = 0,05 = 5 % |
 | Summe | n = 20 | 1 = 100 % |
+
+[[Klick]]
 
 > **Absolute und relative Häufigkeit**
 > Die absolute Häufigkeit H gibt an, wie oft eine Ausprägung vorkommt. Die relative Häufigkeit h ist ihr Anteil an allen n Daten:
@@ -512,12 +522,14 @@ T('Klassen und Histogramm', """Bei metrischen Daten fasst man die Werte oft zu *
 [[Klick]]
 
 | Klasse | H | Breite | Höhe = H : Breite |
-| [0; 10[ | 2 | 10 | 0,2 |
-| [10; 20[ | 5 | 10 | 0,5 |
-| [20; 30[ | 7 | 10 | 0,7 |
-| [30; 40[ | 3 | 10 | 0,3 |
-| [40; 60[ | 3 | 20 | 0,15 |
+| [0; 10[ | 2 | 10 | [[+]] 0,2 |
+| [10; 20[ | 5 | 10 | [[+]] 0,5 |
+| [20; 30[ | 7 | 10 | [[+]] 0,7 |
+| [30; 40[ | 3 | 10 | [[+]] 0,3 |
+| [40; 60[ | 3 | 20 | [[+]] 0,15 |
 | Summe | 20 | | |
+
+[[Klick]]
 
 [[Animation histogramm]]
 
@@ -558,7 +570,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m5-st-st-2aus5', 'm5-st-st-luecke', 'm5-st-st-handy'])
 
-PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
+PFADE.append({'id': 'v-m5-daten', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkasten zum Kreisdiagramm allgemein, das Beispiel steht davor. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Umfrage der Studierendenvertretung mit Verkehrsmittel und Anfahrtszeit.',
               'titel': 'Daten darstellen',
               'beschr': 'Umfrage am Abendgymnasium: Urliste, Merkmal und Ausprägungen (nominal, ordinal, metrisch), Häufigkeitstabelle mit absoluter und relativer Häufigkeit, '
                         'Säulen-, Balken-, Kreisdiagramm und Prozentstreifen, Stängel-Blatt-Diagramm, Klassen und Histogramm mit Werkzeug, täuschende Diagramme (WS 1.1, WS 1.2). Etwa 45 Minuten.',
@@ -665,12 +677,14 @@ T('Mittel aus einer Häufigkeitstabelle', """Lea fragt auch, an wie vielen Abend
 
 Jeder Wert zählt so oft, wie er vorkommt:
 
-| Abende a | Anzahl H | a · H |
+| Abende a | Anzahl H | [[+]] a · H |
 | 2 | 2 | 4 |
 | 3 | 4 | 12 |
 | 4 | 10 | 40 |
 | 5 | 4 | 20 |
 | Summe | 20 | 76 |
+
+[[Klick]]
 
 ~ x̄ = [[2 · 2 + 3 · 4 + 4 · 10 + 5 · 4 | 20]]
 ~ x̄ = [[76 | 20]] = 3,8
@@ -696,11 +710,13 @@ T('Das gewichtete Mittel', """In einer Firma arbeiten 150 Angestellte im Büro m
 
 Nein. Die Produktion hat die meisten Beschäftigten und zählt darum am meisten. Man rechnet über die Gehaltssummen:
 
-| Gruppe | Anzahl · Mittel | Summe in € |
+| Gruppe | Anzahl · Mittel | [[+]] Summe in € |
 | Büro | 150 · 3000 | 450 000 |
 | Produktion | 340 · 2000 | 680 000 |
 | Führung | 10 · 7000 | 70 000 |
 | alle | 500 | 1 200 000 |
+
+[[Klick]]
 
 ~ x̄ = 1 200 000 € : 500 = 2400 €
 
@@ -736,7 +752,7 @@ Gewichtetes Mittel aus Gruppen:
 
 A('Selbsttest', ['m5-zm-st-zuord', 'm5-zm-st-luecke', 'm5-zm-st-gewichtet', 'm5-zm-st-pizza'])
 
-PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
+PFADE.append({'id': 'v-m5-zentral', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Gewichtetes Mittel mit Gehältern in einer Firma, Zwischenschritt H : n = h, Median heißt auch q₂, neue Selbsttest-Aufgabe zum gewichteten Mittel. Fassung 2: Tabellen mit Summenzeile. Fassung 1: Leas Umfrage mit Anfahrtszeiten, Ausreißer, Buffet, Abenden pro Woche und Teilgruppen.',
               'titel': 'Mittelwert, Median und Modus',
               'beschr': 'Umfrage am Abendgymnasium: arithmetisches Mittel, Median und Modus berechnen, Ausreißer mit Werkzeug, passendes Zentralmaß je Merkmalstyp, '
                         'gewichtetes Mittel aus einer Häufigkeitstabelle und aus Gruppenmitteln (WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -775,9 +791,11 @@ T('Die Spannweite', """Max braucht mit dem Bus 23, 17, 21, 19 und 20 min, Sara m
 
 [[Klick]]
 
-| | kleinster Wert | größter Wert | Spannweite |
+| | [[+]] kleinster Wert | [[++]] größter Wert | [[+]] Spannweite |
 | Max | 17 min | 23 min | 6 min |
 | Sara | 8 min | 32 min | 24 min |
+
+[[Klick]]
 
 > **Spannweite**
 > ~ Spannweite = größter Wert − kleinster Wert
@@ -796,10 +814,12 @@ T('Die Quartile', """Leas 20 Anfahrtszeiten, geordnet, in Minuten: 5, 8, 12, 14,
 
 Der Median teilt die geordnete Liste in eine untere und eine obere Hälfte mit je 10 Werten. Teilt man jede Hälfte noch einmal bei ihrem Median, entstehen vier Teile mit je 5 Werten:
 
-| Kennzahl | Berechnung | bei Lea |
+| Kennzahl | Berechnung | [[+]] bei Lea |
 | unteres Quartil q₁ | Median der unteren Hälfte | 15 min |
 | Median | Mitte der ganzen Liste | 24,5 min |
 | oberes Quartil q₃ | Median der oberen Hälfte | 31 min |
+
+[[Klick]]
 
 Mindestens ein Viertel der Befragten ist also nach höchstens 15 min in der Schule. Zwischen q₁ und q₃ liegt die mittlere Hälfte der Werte. Dieser Bereich heißt **Quartilsabstand**, bei Lea ist er
 
@@ -835,10 +855,12 @@ T('Boxplots vergleichen', """Im Jänner fragt Lea dieselben 20 Studierenden noch
 
 [[Bild boxvergleich]]
 
-| Kennzahl | Herbst | Winter |
+| Kennzahl | [[+]] Herbst | [[++]] Winter |
 | Median | 24,5 min | 30 min |
 | Quartilsabstand | 16 min | 20 min |
 | Spannweite | 50 min | 60 min |
+
+[[Klick]]
 
 Im Winter dauert die Anfahrt typischerweise länger, und die Zeiten streuen stärker. Im Herbst war etwa ein Viertel nach höchstens 15 min da, im Winter erst nach 20 min.
 
@@ -854,13 +876,15 @@ T('Varianz und Standardabweichung', """Max braucht mit dem Bus 23, 17, 21, 19 un
 
 [[Klick]]
 
-| Zeit xᵢ | Abweichung xᵢ − x̄ | Quadrat (xᵢ − x̄)² |
+| Zeit xᵢ | [[+]] Abweichung xᵢ − x̄ | [[++]] Quadrat (xᵢ − x̄)² |
 | 23 | 3 | 9 |
 | 17 | −3 | 9 |
 | 21 | 1 | 1 |
 | 19 | −1 | 1 |
 | 20 | 0 | 0 |
 | Summe | 0 | 20 |
+
+[[Klick]]
 
 Die Abweichungen vom Mittel ergeben zusammen immer 0. Darum quadriert man sie zuerst. Das Mittel der Quadrate heißt **empirische Varianz** s²:
 
@@ -915,7 +939,7 @@ Die Formeln aus der Formelsammlung:
 
 A('Selbsttest', ['m5-sb-st-zuord', 'm5-sb-st-luecke', 'm5-sb-st-kassen'])
 
-PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
+PFADE.append({'id': 'v-m5-streuung', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Namen und Formeln wie in der Formelsammlung (empirische Varianz und Standardabweichung, sₙ₋₁), Bild zum Verschieben und Strecken. Fassung 2: Merkkasten zu den Quartilen allgemein, Leas Quartilsabstand und das Beispiel mit 7 Werten stehen davor. Fassung 1: Max mit dem Bus, Sara mit dem Auto, Leas Anfahrtszeiten im Herbst und im Winter.',
               'titel': 'Streuung und Boxplot',
               'beschr': 'Umfrage am Abendgymnasium: Spannweite, Quartile und Quartilsabstand, Boxplot zeichnen (Werkzeug) und vergleichen, '
                         'empirische Varianz und Standardabweichung, alle Werte verschieben oder strecken (WS 1.1, WS 1.3, WS 1.4). Etwa 45 Minuten.',
@@ -940,10 +964,12 @@ T('Punkte im Raum', """Lotti sitzt im **Ursprung** O = (0 | 0 | 0). Von dort geh
 
 [[Klick]]
 
-| Achse | Richtung | Koordinate von F |
+| Achse | Richtung | [[+]] Koordinate von F |
 | x-Achse | nach vorne | 4 |
 | y-Achse | nach rechts | 4 |
 | z-Achse | nach oben | 2 |
+
+[[Klick]]
 
 Zur Fliege geht man also 4 m nach vorne, dann 4 m nach rechts, dann 2 m hinauf. Direkt unter der Fliege liegt am Boden der Punkt G = (4 | 4 | 0). Am Boden ist die dritte Koordinate immer 0.
 
@@ -1047,11 +1073,13 @@ T('Der Spat', """In Lottis Zimmer steht ein Regal, das beim Aufbauen schief gera
 
 Gegenüberliegende Kanten sind gleich lang und parallel, sie gehören also zum selben Vektor, zum Beispiel [[→DC]] = [[→EF]] = [[→HG]] = [[→a]]. Jeder Weg über Kanten ergibt den Verbindungsvektor. Geht man eine Kante gegen die Richtung ihres Vektors, zählt sie mit Minus.
 
-| Weg | Vektor |
+| Weg | [[+]] Vektor |
 | A nach C | [[→AC]] = [[→a]] + [[→b]] |
 | A nach G | [[→AG]] = [[→a]] + [[→b]] + [[→c]] |
 | H nach F | [[→HF]] = [[→a]] − [[→b]] |
 | E nach C | [[→EC]] = [[→a]] + [[→b]] − [[→c]] |
+
+[[Klick]]
 
 Hier misst man in Dezimetern, mit einem eigenen Koordinatensystem für das Regal: A = (3 | 0 | 0), [[→a]] = [[vek 0; 5; 0]], [[→b]] = [[vek −3; 1; 0]] und [[→c]] = [[vek −1; 1; 3]]. Damit ist
 
@@ -1106,7 +1134,7 @@ A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-s
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Merkboxen mit allgemeiner Skizze, „Vektor“ statt „Pfeil“, ohne „Ortsvektor“, Selbsttest-Tabelle am Handy schmäler. Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',
@@ -1137,11 +1165,13 @@ T('Die Parameterdarstellung im Raum', """Wie in der Ebene (Lernpfad **Geraden in
 
 [[Animation drohne3d]]
 
-| t in s | Ort X der Drohne |
+| t in s | [[+]] Ort X der Drohne |
 | 0 | (10 | 0 | 0) |
 | 1 | (12 | 6 | 3) |
 | 5 | (20 | 30 | 15) |
 | 10 | (30 | 60 | 30) |
+
+[[Klick]]
 
 Für jedes t gilt:
 
@@ -1216,17 +1246,21 @@ T('Liegt der Punkt auf der Geraden?', """Auf einer Baustelle steht ein Kran, sei
 
 Man setzt den Punkt für X ein. Die Vektorgleichung [[vek 28; 54; 27]] = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] besteht aus drei Gleichungen, eine für jede Koordinate:
 
-| | Kran K | t |
+| | Kran K | [[+]] t |
 | I | 28 = 10 + 2t | 9 |
 | II | 54 = 6t | 9 |
 | III | 27 = 3t | 9 |
 
+[[Klick]]
+
 Dreimal dasselbe t: K liegt auf der Bahn. Nach 9 Sekunden fliegt die Drohne genau in die Kranspitze, ihre Bahn muss geändert werden!
 
-| | Nest N | t |
+| | Nest N | [[+]] t |
 | I | 20 = 10 + 2t | 5 |
 | II | 30 = 6t | 5 |
 | III | 18 = 3t | 6 |
+
+[[Klick]]
 
 Verschiedene t: N liegt nicht auf der Bahn. Nach 5 Sekunden ist die Drohne in (20 | 30 | 15), also 3 m unter dem Nest. Der Storch kann bleiben.
 
@@ -1320,7 +1354,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
                         'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',
