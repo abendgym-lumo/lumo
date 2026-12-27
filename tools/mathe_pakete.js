@@ -526,6 +526,24 @@
   ]
  },
  {
+  "id": "pk-m4-ex-grundlagen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Grundlegende Eigenschaften",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
+  "aufgaben": [
+   "m4-pk-ex1-tabelle",
+   "m4-pk-ex1-prozent",
+   "m4-pk-ex1-sparbuch",
+   "m4-pk-ex1-auto",
+   "m4-pk-ex1-sprung",
+   "m4-pk-ex1-2aus5",
+   "m4-pk-ex1-zuord",
+   "m4-pk-ex1-teich"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,

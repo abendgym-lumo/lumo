@@ -7917,7 +7917,7 @@ function lf2Bild(art){let s='';
   if(art==='lsg-rad')return lf2Schnitt({x1:10,y1:45,ux:27,uy:4.8,gx:1,gy:5,lx:1,ly:10,xn:'x in h',yn:'Kosten in €',S:[6,24],sl:[-10,-14],
     L:[[4,0,LF_R,'8 5','Tarif S',3,26],[2.5,9,LF_B,'','Tarif T',2.5,-12]]});
   if(art==='lsg-kerzen')return lf2Schnitt({x1:20,y1:26,ux:13.5,uy:8.3,gx:1,gy:2,lx:2,ly:4,xn:'t in h',yn:'Länge in cm',S:[10,9],sl:[10,-12,'start'],
-    L:[[-1.5,24,LF_R,'','Kerze 1',2.5,-41],[-0.9,18,LF_B,'8 5','Kerze 2',2.2,30]]});
+    L:[[-1.5,24,LF_R,'','Kerze 1',7,-33],[-0.9,18,LF_B,'8 5','Kerze 2',2.2,30]]});
   return s}
 /* ---------- Animation: Leihauto, Tarif A gegen Tarif B ---------- */
 ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto entstehen die Graphen der Kosten: rot gestrichelt Tarif A (0,40 € pro km), blau Tarif B (30 € Grundgebühr und 0,15 € pro km).',init(box){
@@ -7957,6 +7957,109 @@ ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto e
     const f=z=>{if(!box.isConnected){lauf=false;return}const u=Math.min(1,(z-t0)/D);x=XM*u;mal();const m=Math.floor(x/10+1e-9);if(m!==mz){mz=m;text()}if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
   const c=animCtl(box);const bt=animBtn(c,'▶ Losfahren',los);bt.classList.add('pri');
   mal();text()}};
+
+/* ---------- patch145: M4 Exponentialfunktionen, Lernpfad 1 „Grundlegende Eigenschaften“ (Johannes 26.12., 16:08 und 16:37) ----------
+   Wie in seinem Heft: Sparbuch 10 000 € mit 5 % p. a., Tabelle vor und zurück (+1 ↔ · 1,05, +7 ↔ · 1,05⁷, −1 ↔ : 1,05),
+   Schreibweise f(x) = c · aˣ. Bilder ex-… (Tabelle mit Pfeilen, Graphen, ablesen, „auf“ und „um“), ANIM.expkapital (Jahr für Jahr,
+   ein Knopf, dann ↺ Neu) und ANIM.expca (Regler c und a, Faktor-Pfeile · a). Achsen mit lfAx aus patch143. */
+const EX_SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',exSup=n=>String(n).split('').map(z=>EX_SUP[+z]??z).join('');
+function exKurve(X,Y,f,x0,x1,ya,yb,c,w,dash){let d='',on=false;
+  for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=f(x);if(y>=ya-1e-9&&y<=yb+1e-9){d+=(on?' L':' M')+f1(X(x))+','+f1(Y(y));on=true}else on=false}
+  return d?`<path d="${d.trim()}" fill="none" stroke="${c}" stroke-width="${w||2.8}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linejoin="round"/>`:''}
+function exPfeil(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=8,b=0.45;
+  return svgL(x1,y1,x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7,c,w||2)+`<path d="M${f1(x2)},${f1(y2)} L${f1(x2-h*Math.cos(a-b))},${f1(y2-h*Math.sin(a-b))} L${f1(x2-h*Math.cos(a+b))},${f1(y2-h*Math.sin(a+b))} Z" fill="${c}"/>`}
+/* gebogener Pfeil am Tabellenrand von Zeile y1 zu Zeile y2, dx < 0 links, dx > 0 rechts */
+function exBogen(x,y1,y2,dx,c,t,s){const xm=x+dx,sg=dx<0?1:-1;let o=`<path d="M${f1(x)},${f1(y1)} C${f1(xm)},${f1(y1)} ${f1(xm)},${f1(y2)} ${f1(x-sg*6)},${f1(y2)}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  o+=`<path d="M${f1(x)},${f1(y2)} l${-sg*8},-4.5 v9 z" fill="${c}"/>`;
+  o+=abT(x+dx*0.75+(dx<0?-5:5),(y1+y2)/2+5,t,{s:s||14,c,a:dx<0?'end':'start'});return o}
+function exBild(art){let s='';
+  if(art==='tabelle'){const xa=72,xm=120,xb=226,top=8,hh=34,rh=38,R=[['−1','9 523,81'],['0','10 000'],['1','10 500'],['2','11 025'],['3','11 576,25'],['⋮','⋮'],['10','16 288,95']],yc=i=>top+hh+rh*i+rh/2;
+    s+=`<rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh+rh*R.length}" fill="#fff" stroke="#666"/><rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh}" fill="#eef2f7" stroke="#666"/>`;
+    s+=`<rect x="${xa}" y="${top+hh+rh}" width="${xb-xa}" height="${rh}" fill="#fdf2e9"/>`;
+    for(let i=1;i<R.length;i++)s+=svgL(xa,top+hh+rh*i,xb,top+hh+rh*i,'#bbb',1);
+    s+=svgL(xm,top,xm,top+hh+rh*R.length,'#666',1);
+    s+=svgT((xa+xm)/2,top+22,'t',{s:15,a:'middle',b:1})+svgT((xm+xb)/2,top+22,'K(t) in €',{s:14,a:'middle',b:1});
+    R.forEach((r,i)=>{s+=svgT((xa+xm)/2,yc(i)+5,r[0],{s:15,a:'middle',b:i===1?1:0})+svgT((xm+xb)/2,yc(i)+5,r[1],{s:15,a:'middle',b:i===1?1:0})});
+    for(let i=1;i<4;i++)s+=exBogen(xa-2,yc(i)+4,yc(i+1)-4,-22,LF_B,'+1')+exBogen(xb+2,yc(i)+4,yc(i+1)-4,22,LF_B,'· 1,05');
+    s+=exBogen(xa-2,yc(1)-4,yc(0)+4,-22,LF_R,'−1')+exBogen(xb+2,yc(1)-4,yc(0)+4,22,LF_R,': 1,05');
+    s+=exBogen(xa-2,yc(4)+4,yc(6)-4,-30,LF_G,'+7')+exBogen(xb+2,yc(4)+4,yc(6)-4,30,LF_G,'· 1,05⁷');
+    return s}
+  if(art==='graphen'){const F=lfAx({x0:-3,x1:4,y0:0,y1:9,ux:40,uy:28,ox:32,oy:270,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>Math.pow(2,x),-3,4,0,9,LF_B)+exKurve(X,Y,x=>4*Math.pow(0.5,x),-3,4,0,9,LF_R);
+    s+=lfP(X,Y,[0,1],LF_B,5)+lfP(X,Y,[0,4],LF_R,5);
+    s+=abT(X(0)+8,Y(1)+17,'c = 1',{s:13,c:LF_B,a:'start'})+abT(X(0)+8,Y(4)-9,'c = 4',{s:13,c:LF_R,a:'start'});
+    s+=abT(X(2.35),Y(2.75),'f(x) = 2ˣ',{s:14,c:LF_B,a:'start'})+abT(X(2.35),Y(2.75)+18,'a = 2 > 1',{s:13,c:LF_B,a:'start'});
+    s+=abT(X(-2.9),Y(3.35),'g(x) = 4 · 0,5ˣ',{s:14,c:LF_R,a:'start'})+abT(X(-2.9),Y(3.35)+18,'0 < a = 0,5 < 1',{s:13,c:LF_R,a:'start'});
+    return s}
+  if(art==='ablesen'){const F=lfAx({x0:-2,x1:4,y0:0,y1:11,ux:46,uy:22,ox:32,oy:262,gx:1,gy:1,lx:1,ly:2,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;const f=x=>2*Math.pow(1.5,x);
+    for(let n=0;n<3;n++){s+=svgL(X(n),Y(f(n)),X(n+1),Y(f(n)),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(f(n)),X(n+1),Y(f(n+1))+2,LF_R,2.4)+abT(X(n+1)+6,(Y(f(n))+Y(f(n+1)))/2+5,'· 1,5',{s:14,c:LF_R,a:'start'})}
+    s+=exKurve(X,Y,f,-2,4,0,11,LF_B);
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[n,f(n)],'#222',4.4);
+    s+=abT(X(0)-10,Y(2)-14,'c = f(0) = 2',{s:14,a:'end'});
+    s+=abT(X(1.0),Y(9.6),'f(x) = 2 · 1,5ˣ',{s:14,c:LF_B,a:'start'});
+    return s}
+  if(art==='aufum'){const x0=30,W=270,p=0.47;
+    s+=svgT(x0,22,'Neuwert: 100 %',{s:14,b:1});
+    s+=`<rect x="${x0}" y="30" width="${W}" height="30" rx="3" fill="${LF_B}"/>`;
+    s+=svgT(x0,96,'nach 5 Jahren: 0,86⁵ ≈ 0,47',{s:14,b:1});
+    s+=`<rect x="${x0}" y="104" width="${f1(W*p)}" height="30" rx="3" fill="${LF_B}"/><rect x="${f1(x0+W*p)}" y="104" width="${f1(W*(1-p))}" height="30" rx="3" fill="#fff" stroke="${LF_R}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s+=svgT(x0+W*p/2,124,'47 %',{s:15,a:'middle',b:1,c:'#fff'})+svgT(x0+W*p+W*(1-p)/2,124,'53 %',{s:15,a:'middle',b:1,c:LF_R});
+    s+=abT(x0,156,'auf 47 % gesunken',{s:14,c:LF_B,a:'start'})+abT(x0+W,178,'um 53 % gesunken',{s:14,c:LF_R,a:'end'});
+    return s}
+  if(art==='t-graph'){const F=lfAx({x0:-1,x1:4,y0:0,y1:9,ux:54,uy:26,ox:30,oy:256,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>4*Math.pow(0.5,x),-1,4,0,9,LF_B)+abT(X(2.6),Y(4*Math.pow(0.5,2.6))-12,'f',{s:15,c:LF_B,a:'start'});return s}
+  if(art==='t-graph2'){const F=lfAx({x0:-2,x1:4,y0:0,y1:9,ux:46,uy:26,ox:30,oy:256,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>0.5*Math.pow(2,x),-2,4,0,9,LF_B)+abT(X(2.4)-8,Y(0.5*Math.pow(2,2.4))-6,'f',{s:15,c:LF_B,a:'end'});return s}
+  return s}
+/* ---------- Animation: Sparbuch Jahr für Jahr ---------- */
+ANIM.expkapital={unter:'10 000 € werden mit 5 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Jedes Jahr kommt ein Punkt dazu. Grau gestrichelt: so viel wäre es, wenn es jedes Jahr nur 500 € Zinsen gäbe (ohne Zinseszins).',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  let t=0,lauf=false,fertig=false;const T=20,K=x=>10000*Math.pow(1.05,x),eu=v=>abZ(Math.round(v*100)/100,2).replace(/,(\d)$/,',$10').replace(/(\d)\s(\d)/g,'$1\u00a0$2')+'\u00a0€';
+  function mal(){const F=lfAx({x0:0,x1:20,y0:0,y1:30000,ux:14,uy:0.0085,ox:62,oy:290,gx:1,gy:2500,lx:5,ly:10000,fs:13,xn:'t in Jahren',yn:'K(t) in €'}),X=F.X,Y=F.Y;let s=F.s;
+    const m=fertig?T:Math.floor(t+1e-9);
+    s+=svgL(X(0),Y(10000),X(fertig?T:t),Y(10000+500*(fertig?T:t)),'#888',2,'6 5');
+    for(let i=0;i<=m;i++)s+=svgL(X(i),Y(0),X(i),Y(K(i)),i===m?'#e67e22':'#aec6e8',4)+lfP(X,Y,[i,K(i)],i===m?'#d35400':LF_B,i===m?5.5:4);
+    s+=abT(X(m)+(m>12?-10:10),Y(K(m))-12,eu(K(m)),{s:15,c:'#a04000',a:m>12?'end':'start'});
+    s+=svgL(X(0.8),Y(27000),X(2.6),Y(27000),'#888',2,'6 5')+abT(X(3),Y(27000)+5,'ohne Zinseszins',{s:13,c:'#555',a:'start'});
+    const al='Sparbuch mit 10 000 € und 5 % Zinsen. '+(fertig?'Nach 20 Jahren sind es 26 532,98 €, ohne Zinseszins wären es 20 000 €.':`Nach ${m} Jahren sind es ${eu(K(m))}.`);
+    gd.innerHTML=`<svg viewBox="0 0 360 330" width="360" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){const m=Math.floor(t+1e-9);
+    if(!t&&!fertig){pf.textContent='Start: 10\u00a0000\u00a0€';pd.textContent='Drück „▶ Jahr für Jahr“.';return}
+    if(fertig){pf.textContent='Nach 20 Jahren: 10\u00a0000 € · 1,05²⁰ ≈ 26\u00a0532,98\u00a0€';pd.textContent='Das ist mehr als das 2,6-Fache. Ohne Zinseszins wären es nur 20\u00a0000\u00a0€. Die Zinsen werden jedes Jahr mehr: im 1. Jahr 500\u00a0€, im 20. Jahr schon 1\u00a0263,48\u00a0€. Mit „↺ Neu“ fängst du von vorne an.';return}
+    pf.textContent=`Nach ${m} ${m===1?'Jahr':'Jahren'}: 10\u00a0000 € · 1,05${m===1?'':exSup(m)} ≈ ${eu(K(m))}`;pd.textContent=`Jedes Jahr wird das Kapital mit 1,05 multipliziert. Zinsen im ${m}. Jahr: ${eu(K(m)-K(m-1))}`}
+  function los(){if(lauf)return;
+    if(fertig){t=0;fertig=false;mal();text();bt.textContent='▶ Jahr für Jahr';return}
+    const ende=()=>{t=T;lauf=false;fertig=true;mal();text();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=10000;let mz=-1;
+    const f=z=>{if(!box.isConnected){lauf=false;return}const u=Math.min(1,(z-t0)/D);t=T*u;const m=Math.floor(t+1e-9);if(m!==mz){mz=m;mal();text()}if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,'▶ Jahr für Jahr',los);bt.classList.add('pri');
+  mal();text()}};
+/* ---------- Animation: Was bewirken c und a? ---------- */
+ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern. Der Punkt zeigt c auf der senkrechten Achse, die roten Pfeile zeigen: Ein Schritt nach rechts heißt mal a.',init(box){
+  box.classList.add('par');let c=1,a=2;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';inf.append(pf,ps,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sc=animSlider(c1,'Anfangswert c',0.5,6,0.5,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()}),Sa=animSlider(c1,'Faktor a',0.25,3,0.05,a,v=>'a = '+abZ(+v),v=>{a=Math.round(+v*100)/100;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['Wachstum',1,2],['Abnahme',6,0.5],['schnelles Wachstum',0.5,3],['a = 1',3,1]].forEach(([n,u,v])=>animBtn(c2,n,()=>{Sc.set(u);Sa.set(v)}));
+  function mal(){const F=lfAx({x0:-3,x1:4,y0:0,y1:8,ux:40,uy:35,ox:30,oy:300,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;let s=F.s;const f=x=>c*Math.pow(a,x),eins=Math.abs(a-1)<1e-9;
+    for(let n=0;n<3;n++){const y0=f(n),y1=f(n+1);if(y1>8||y0>8||Math.abs(Y(y1)-Y(y0))<12)break;
+      s+=svgL(X(n),Y(y0),X(n+1),Y(y0),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(y0),X(n+1),Y(y1)+(y1>y0?2:-2),LF_R,2.4)+abT(X(n+1)+6,(Y(y0)+Y(y1))/2+5,'· '+abZ(a),{s:14,c:LF_R,a:'start'})}
+    s+=exKurve(X,Y,f,-3,4,0,8,LF_B,3);
+    s+=lfP(X,Y,[0,c],'#222',4)+abT(X(0)-8,Y(c)-8,'c = '+abZ(c),{s:14,a:'end'});
+    const term=(c===1?'':abZ(c)+' · ')+abZ(a)+'ˣ',p=Math.round((a-1)*100);
+    const al=`Graph von f(x) = ${term}. Er schneidet die senkrechte Achse bei ${abZ(c)}. `+(eins?'Er ist waagrecht.':a>1?'Er steigt.':'Er fällt und kommt der x-Achse immer näher.');
+    gd.innerHTML=`<svg viewBox="0 0 350 330" width="350" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    pf.textContent='f(x) = '+term;
+    ps.textContent=eins?'a = 1: Pro Schritt wird mit 1 multipliziert, f(x) = '+abZ(c)+' bleibt immer gleich.':a>1?`a = ${abZ(a)} > 1: Wachstum. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Plus von ${abZ(p)}\u00a0%.`:`a = ${abZ(a)} < 1: Abnahme. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Minus von ${abZ(-p)}\u00a0%.`;
+    pd.className='par-d '+(eins?'lin':a>1?'ok':'kein');
+    pd.innerHTML=richInline(`c = ${abZ(c)}: Der Graph schneidet die senkrechte Achse im Punkt (0\u00a0|\u00a0${abZ(c)}). Die x-Achse erreicht er nie.`)}
+  mal()}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -8152,6 +8255,12 @@ const BILDER={
  'lf2-lsg-tanks':{w:350,h:300,alt:'Lösungsskizze: Becken 1 (rot, fällt von 800 L, leer nach 32 min) und Becken 2 (blau gestrichelt, steigt von 200 L) schneiden einander in S = (15 | 425).',svg:()=>lf2Bild('lsg-tanks')},
  'lf2-lsg-rad':{w:350,h:300,alt:'Lösungsskizze: Tarif S (rot gestrichelt, 4 · x, durch den Ursprung) und Tarif T (blau, 2,5 · x + 9) schneiden einander in S = (6 | 24). Rechts davon ist Tarif T billiger.',svg:()=>lf2Bild('lsg-rad')},
  'lf2-lsg-kerzen':{w:350,h:300,alt:'Lösungsskizze: Kerze 1 (rot, 24 − 1,5 · t, abgebrannt nach 16 h) und Kerze 2 (blau gestrichelt, 18 − 0,9 · t, abgebrannt nach 20 h) schneiden einander in S = (10 | 9).',svg:()=>lf2Bild('lsg-kerzen')},
+ 'ex-tabelle':{w:330,h:318,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links Pfeile +1 nach unten, rechts Pfeile mal 1,05. Von 0 nach −1 rot: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
+ 'ex-graphen':{w:340,h:300,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
+ 'ex-ablesen':{w:330,h:300,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
+ 'ex-aufum':{w:330,h:190,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
+ 'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
+ 'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -9068,7 +9177,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -9878,6 +9987,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m4-ex-grundlagen': [
+    ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
+  ],
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
   ],
@@ -10012,6 +10124,9 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M4 Exponentialfunktionen */
+  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
+  expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },
   lftarif: { k: ['▶ Losfahren'], t: 'Leihauto: Tarif A (rot gestrichelt, 0,40 € pro km) und Tarif B (blau, 30 € Grundgebühr und 0,15 € pro km) für 0 bis 200 km. Die Graphen schneiden einander bei 120 km, dort kosten beide 48 €. Bis 120 km ist A billiger, ab 120 km B.' },

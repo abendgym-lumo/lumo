@@ -1146,6 +1146,82 @@
   ]
  },
  {
+  "id": "v-m4-ex-grundlagen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
+  "titel": "Exponentialfunktionen: Grundlegende Eigenschaften",
+  "beschr": "Lenas Sparbuch (10 000 €, 5 % p. a.): Tabelle vorwärts und zurück (· 1,05, · 1,05ʰ, : 1,05), Funktionsgleichung K(t) = 10 000 · 1,05ᵗ, allgemein f(x) = c · aˣ mit Anfangswert c und Faktor a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Graphen für a > 1 und 0 < a < 1 mit Reglern, Asymptote, exponentiell oder linear erkennen, c und a ablesen (FA 5.1–5.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**\n\n[[Klick]]\n\nNach 1 Jahr: 10 000 € + 5 % von 10 000 € = 10 000 € + 500 € = 10 500 €. Schneller geht es mit einem Faktor:\n\n~ 100 % + 5 % = 105 % = 1,05\n\n| Jahr | Rechnung | Kapital |\n| 0 | Start | 10 000 € |\n| 1 | 10 000 · 1,05 | 10 500 € |\n| 2 | 10 500 · 1,05 | 11 025 € |\n| 3 | 11 025 · 1,05 | 11 576,25 € |\n\nJedes Jahr wird das Kapital mit 1,05 multipliziert. Die Zinsen werden dabei jedes Jahr mehr: 500 €, 525 €, 551,25 €.\n\n[[Animation expkapital]]\n\nIn diesem Lernpfad lernst du solche **Exponentialfunktionen** kennen: wie man in der Tabelle vor und zurück rechnet, was die Zahlen in der Gleichung bedeuten und wie die Graphen aussehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Vor und zurück in der Tabelle",
+    "text": "Lenas Sparbuch: 10 000 €, 5 % Zinsen pro Jahr, also jedes Jahr · 1,05. **Wie viel ist nach 10 Jahren auf dem Sparbuch? Und wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**\n\n[[Klick]]\n\n[[Bild ex-tabelle]]\n\nEin Jahr weiter heißt einmal · 1,05. Zehn Jahre weiter heißt zehnmal · 1,05, also · 1,05¹⁰:\n\n~ 10 000 · 1,05¹⁰ ≈ 16 288,95\n\nNach 10 Jahren sind 16 288,95 € auf dem Sparbuch. Man kann auch vom 3. Jahr aus weiterrechnen: Bis zum 10. Jahr sind es 7 Jahre, also 11 576,25 · 1,05⁷ ≈ 16 288,95.\n\nEin Jahr zurück heißt durch 1,05 dividieren:\n\n~ 10 000 : 1,05 ≈ 9 523,81\n\nEin Jahr früher hätten 9 523,81 € gereicht.\n\n> **Vor und zurück rechnen**\n> Wird eine Größe pro Schritt mit dem Faktor a multipliziert, gilt:\n> | Schritt | Rechnung |\n> | 1 Schritt weiter | · a |\n> | h Schritte weiter | · aʰ |\n> | 1 Schritt zurück | : a |\n> | h Schritte zurück | : aʰ |\n> In Worten: In gleich großen Schritten wird immer mit demselben Faktor multipliziert. Zurück wird durch diesen Faktor dividiert.\n\n**Kurz nachgedacht:** Lenas Sparbuch, 10 000 € mit 5 % pro Jahr. **In welchem Jahr sind zum ersten Mal mehr als 20 000 € darauf?**\n\n[[Klick]]\n\nProbieren mit dem Rechner: 10 000 · 1,05¹⁴ ≈ 19 799,32 und 10 000 · 1,05¹⁵ ≈ 20 789,28. Nach 15 Jahren sind es zum ersten Mal mehr als 20 000 €. Wie man so eine Zeit genau ausrechnet, lernst du im Lernpfad zum Logarithmus."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Funktionsgleichung",
+    "text": "Lenas Sparbuch: Start 10 000 €, jedes Jahr · 1,05. **Wie lautet eine Formel für das Kapital K(t) nach t Jahren?**\n\n[[Klick]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nProbe: K(3) = 10 000 · 1,05³ = 11 576,25 ✓, wie in der Tabelle. Die Variable t steht im Exponenten, also in der Hochzahl. Darum heißt so eine Funktion **Exponentialfunktion**.\n\n> **Exponentialfunktion**\n> Eine Funktion f mit\n> ~ f(x) = c · aˣ  (c ≠ 0, a > 0)\n> heißt Exponentialfunktion.\n> | Parameter | Bedeutung |\n> | c = f(0) | Funktionswert an der Stelle 0, der Anfangswert |\n> | a | Faktor, mit dem f(x) multipliziert wird, wenn x um 1 größer wird |\n> In Formeln: f(x + 1) = f(x) · a und f(x + h) = f(x) · aʰ.\n\nBei Lenas Sparbuch ist c = 10 000 € das Startkapital und a = 1,05 der Faktor pro Jahr.\n\n| | linear | exponentiell |\n| Gleichung | k · x + d | c · aˣ |\n| Startwert | d = f(0) | c = f(0) |\n| 1 nach rechts | + k | · a |\n| h nach rechts | + h · k | · aʰ |\n\n**Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor. Die Bedeutung ist gleich, nur die Buchstaben sind andere."
+   },
+   {
+    "typ": "text",
+    "titel": "Prozent und Faktor",
+    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert? Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\nJedes Jahr wird der Wert mit 0,86 multipliziert. Nach 5 Jahren:\n\n~ 0,86⁵ ≈ 0,47\n\n[[Bild ex-aufum]]\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.\n\n| Änderung pro Schritt | Faktor a |\n| + 5 % | 1,05 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 14 % | 0,86 |\n| − 50 % (Halbierung) | 0,5 |\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n> „Sinkt auf 47 %“ heißt: 47 % sind noch da. „Sinkt um 47 %“ heißt: 47 % sind weg, 53 % bleiben.\n\n**Typischer Fehler:** Eine Abnahme um 14 % hat nicht den Faktor 0,14, sondern 0,86."
+   },
+   {
+    "typ": "text",
+    "titel": "Graphen von Exponentialfunktionen",
+    "text": "In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht der Graph aus, wenn a größer als 1 ist, und wie, wenn a zwischen 0 und 1 liegt? Kann der Graph die x-Achse erreichen?**\n\n[[Klick]]\n\n[[Animation expca]]\n\n[[Bild ex-graphen]]\n\n| Parameter | Graph |\n| a > 1 | steigt immer schneller: exponentielles Wachstum |\n| 0 < a < 1 | fällt immer langsamer: exponentielle Abnahme |\n| a = 1 | waagrecht, f(x) = c bleibt immer gleich |\n| c | Schnittpunkt (0 | c) mit der senkrechten Achse |\n\nFür c > 0 sind alle Funktionswerte positiv: Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen.\n\n> **Graphen von f(x) = c · aˣ mit c > 0**\n> a > 1: Der Graph steigt. 0 < a < 1: Der Graph fällt.\n> Der Graph schneidet die senkrechte Achse im Punkt (0 | c). Die x-Achse schneidet er nie, sie ist Asymptote.\n> Alle Funktionswerte sind positiv."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Tabelle, Faktor und Graph",
+    "aufgaben": [
+     "m4-ex1-tabelle",
+     "m4-ex1-faktor",
+     "m4-ex1-abnahme",
+     "m4-ex1-aufum",
+     "m4-ex1-sparbuch"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Exponentiell oder nicht?",
+    "text": "Zwei Messreihen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche gehört zu einer Exponentialfunktion? Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nBei f wird von Schritt zu Schritt mit demselben Faktor multipliziert: 3 : 2 = 4,5 : 3 = 6,75 : 4,5 = 1,5. f ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt immer 1 dazu, die Quotienten 1,5; 1,33; 1,25 sind verschieden. g ist linear: g(x) = x + 2.\n\n[[Bild ex-ablesen]]\n\n> **Exponentiell oder linear?**\n> Gleich große x-Schritte und immer derselbe Quotient [[f(x + 1) | f(x)]]: exponentiell, der Quotient ist a.\n> Gleich große x-Schritte und immer dieselbe Differenz: linear, die Differenz ist k.\n> Aus dem Graphen: c = f(0) ablesen, dann a = f(1) : f(0).\n\n**Achtung bei größeren Schritten:** Eine Exponentialfunktion hat f(0) = 5 und f(2) = 20. **Wie groß ist a?**\n\n[[Klick]]\n\nVon x = 0 nach x = 2 sind es zwei Schritte, also wird mit a² multipliziert:\n\n~ a² = 20 : 5 = 4, also a = 2\n\nNicht a = 4: Das wäre der Faktor für zwei Schritte. Probe: f(2) = 5 · 2² = 20 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Erkennen und ablesen",
+    "aufgaben": [
+     "m4-ex1-pruefen",
+     "m4-ex1-ablesen",
+     "m4-ex1-gleichung",
+     "m4-ex1-sprung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild ex-tabelle]]\n\n| Begriff | Bedeutung |\n| f(x) = c · aˣ | Exponentialfunktion, c ≠ 0, a > 0 |\n| c = f(0) | Anfangswert, Schnittpunkt (0 | c) mit der senkrechten Achse |\n| a | Faktor pro Schritt: f(x + 1) = f(x) · a, f(x + h) = f(x) · aʰ |\n| Zunahme um p % | a = 1 + [[p | 100]] > 1 |\n| Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n[[Bild ex-graphen]]\n\n| Aufgabe | Vorgehen |\n| h Schritte vorwärts | · aʰ |\n| h Schritte zurück | : aʰ |\n| exponentiell erkennen | gleich große x-Schritte, immer derselbe Quotient |\n| c und a ablesen | c = f(0), a = f(1) : f(0) |\n\n**Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ex1-st-deuten",
+     "m4-ex1-st-2aus5",
+     "m4-ex1-st-luecke",
+     "m4-ex1-st-medikament"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 3,

@@ -2847,6 +2847,125 @@ const BANK=[
  fe:{0:[['6','6 = 0,1x ergibt x = 60.']]},
  hint:'Kosten A: 10 + 0,05 · x, Kosten B: 4 + 0,15 · x. Gleichsetzen.',
  lsg:'10 + 0,05x = 4 + 0,15x | − 4 − 0,05x\n6 = 0,1x | : 0,1\nx = 60 Minuten, Kosten 10 + 3 = 13 €\nb) 100 min: A 10 + 5 = 15 €, B 4 + 15 = 19 €, A ist 4 € billiger.'},
+/* --- Exponentialfunktionen 1: Grundlegende Eigenschaften (v-m4-ex-grundlagen), Johannes 26.12.2026, 16:08/16:37. Schreibweise f(x) = c · aˣ --- */
+{id:'m4-ex1-tabelle',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Bakterien verdoppeln sich',text:'In einer Nährlösung sind zu Beginn 300 Bakterien. Ihre Anzahl verdoppelt sich jede Stunde. Ergänze die Tabelle: Rechne vorwärts und zurück.',
+ tab:[['t in h','Anzahl'],['−2','?75'],['−1','?150'],['0','300'],['1','?600'],['3','?2400'],['10','?307200']],gen:0,
+ fb:['2 Stunden zurück: 300 : 2²','1 Stunde zurück: 300 : 2','1 Stunde weiter: 300 · 2','3 Stunden weiter: 300 · 2³','10 Stunden weiter: 300 · 2¹⁰'],
+ fe:{1:[['298','Zurück heißt durch 2 dividieren, nicht 2 abziehen: 300 : 2 = 150.']],3:[['1800','Nicht 300 · 2 · 3: Dreimal verdoppeln heißt · 2³ = · 8, also 2 400.']],4:[['6000','Nicht 300 · 2 · 10: Zehnmal verdoppeln heißt · 2¹⁰ = · 1 024, also 307 200.']]},
+ hint:'Eine Stunde weiter heißt · 2, eine Stunde zurück heißt : 2.',
+ lsg:'N(t) = 300 · 2ᵗ\nt = −2: 300 : 2² = 75\nt = −1: 300 : 2 = 150\nt = 1: 300 · 2 = 600\nt = 3: 300 · 2³ = 2 400\nt = 10: 300 · 2¹⁰ = 307 200'},
+{id:'m4-ex1-faktor',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Prozent und Faktor',text:'Ordne den beiden Änderungen pro Jahr jeweils den passenden Faktor aus A bis D zu.',
+ paare:[['Zunahme um 8 %','1,08'],['Abnahme um 8 %','0,92']],extra:['0,08','1,8'],
+ hint:'100 % + 8 % = 108 %, 100 % − 8 % = 92 %.',
+ lsg:'Zunahme um 8 %: 100 % + 8 % = 108 % = 1,08\nAbnahme um 8 %: 100 % − 8 % = 92 % = 0,92'},
+{id:'m4-ex1-abnahme',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.3',ti:'Exponentielle Abnahme',text:'Welche zwei der folgenden Funktionen beschreiben eine exponentielle Abnahme?',
+ opts:['f(x) = 5 · 0,7ˣ','f(x) = 200 · 0,95ˣ','f(x) = 0,7 · 5ˣ','f(x) = 5 − 0,7 · x','f(x) = 0,5 · x²'],
+ fb:['','','Hier ist a = 5 > 1: Das ist exponentielles Wachstum.','Das ist eine lineare Funktion, x steht nicht im Exponenten.','Das ist eine quadratische Funktion.'],
+ hint:'Exponentialfunktion f(x) = c · aˣ: x steht im Exponenten. Abnahme heißt 0 < a < 1.',
+ lsg:'5 · 0,7ˣ: a = 0,7 < 1, Abnahme um 30 % pro Schritt\n200 · 0,95ˣ: a = 0,95 < 1, Abnahme um 5 % pro Schritt\n0,7 · 5ˣ: a = 5 > 1, Wachstum\n5 − 0,7 · x: linear\n0,5 · x²: quadratisch'},
+{id:'m4-ex1-aufum',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Wert einer Maschine',text:'Der Wert einer Maschine sinkt jedes Jahr um 20 %. Der Wert wird also jedes Jahr mit {{0,8|0,2|1,2}} multipliziert. Nach zwei Jahren ist der Wert {{auf 64 % gesunken|um 64 % gesunken|auf 60 % gesunken}}.',
+ fb:['100 % − 20 % = 80 % = 0,8','0,8² = 0,64: 64 % sind noch da, der Wert ist auf 64 % gesunken, also um 36 %.'],
+ hint:'Welcher Anteil bleibt nach einem Jahr? Nach zwei Jahren wird zweimal mit diesem Faktor multipliziert.',
+ lsg:'Faktor: 100 % − 20 % = 80 % = 0,8\nNach zwei Jahren: 0,8² = 0,64. Der Wert ist auf 64 % gesunken, also um 36 %, nicht um 40 %.'},
+{id:'m4-ex1-sparbuch',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.2',ti:'Sparbuch mit 3 %',
+ text:'Auf ein Sparbuch werden 5 000 € eingezahlt. Die Bank zahlt 3 % Zinsen pro Jahr, die Zinsen bleiben auf dem Sparbuch. Gib Geldbeträge in Euro auf zwei Nachkommastellen an.',teile:[
+ {text:'Wie viel ist nach 1 Jahr auf dem Sparbuch?',f:'5150',u:'',tol:0.0005,pkt:1,lsg:'5 000 · 1,03 = 5 150\nNach 1 Jahr sind 5 150 € auf dem Sparbuch.',err:[['150','150 € sind nur die Zinsen. Auf dem Sparbuch sind 5 000 + 150 = 5 150 €.']]},
+ {text:'Wie viel ist nach 10 Jahren auf dem Sparbuch?',f:'6719.58',u:'',tol:0.0002,pkt:1,lsg:'K(t) = 5 000 · 1,03ᵗ\nK(10) = 5 000 · 1,03¹⁰ ≈ 6 719,58\nNach 10 Jahren sind 6 719,58 € auf dem Sparbuch.',err:[['6500','Das wären jedes Jahr nur 150 € Zinsen. Mit Zinseszins: 5 000 · 1,03¹⁰ ≈ 6 719,58 €.'],['20000','Nicht · 1,03 · 10, sondern zehnmal · 1,03: 5 000 · 1,03¹⁰.']]},
+ {text:'Wie viel hätte man 2 Jahre früher einzahlen müssen, um zum Einzahlungstag schon 5 000 € zu haben?',f:'4712.98',u:'',tol:0.0002,pkt:1,lsg:'2 Jahre zurück: 5 000 : 1,03² ≈ 4 712,98\nMan hätte 4 712,98 € einzahlen müssen.',err:[['4700','Nicht 2 · 150 € abziehen: Zurück heißt durch 1,03² dividieren, 5 000 : 1,03² ≈ 4 712,98 €.'],['4704.5','5 000 · 0,97² ist falsch: Zurück heißt durch 1,03 dividieren, nicht mit 0,97 multiplizieren.']]}],
+ hint:'Faktor pro Jahr: 100 % + 3 % = 1,03. Vorwärts mal, zurück durch.'},
+{id:'m4-ex1-pruefen',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.1, FA 5.4',ti:'Welche Tabelle ist exponentiell?',text:'Zu welcher der folgenden Wertetabellen passt eine Exponentialfunktion?',
+ opts:['x = 0, 1, 2, 3 ergibt 80; 40; 20; 10','x = 0, 1, 2, 3 ergibt 80; 60; 40; 20','x = 0, 1, 2, 3 ergibt 1; 4; 9; 16','x = 0, 1, 2, 3 ergibt 2; 4; 8; 14','x = 0, 1, 2, 3 ergibt 5; 6; 7,5; 10'],
+ fb:['','Immer 20 weniger: Das ist linear.','Das sind die Quadratzahlen 1², 2², 3², 4²: quadratisch.','4 : 2 = 2 und 8 : 4 = 2, aber 14 : 8 = 1,75.','6 : 5 = 1,2, aber 7,5 : 6 = 1,25 und 10 : 7,5 ≈ 1,33.'],
+ hint:'Berechne bei jeder Tabelle die Quotienten aufeinanderfolgender Werte. Sind sie alle gleich?',
+ lsg:'80; 40; 20; 10: Jeder Quotient ist 0,5. Exponentialfunktion f(x) = 80 · 0,5ˣ.\nBei den anderen Tabellen sind die Quotienten nicht alle gleich.'},
+{id:'m4-ex1-ablesen',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.2, FA 5.4',ti:'c und a ablesen',text:'Abgebildet ist der Graph einer Exponentialfunktion f(x) = c · aˣ. Lies c und a ab. Berechne dann f(5).',bild:'ex-t-graph',
+ formel:true,tab:[['c =','?4'],['a =','?0,5'],['f(5) =','?0,125']],gen:0,
+ fol:{2:'c0*c1^5'},
+ fb:['c = f(0): Wo schneidet der Graph die senkrechte Achse?','a = f(1) : f(0)','f(5) = 4 · 0,5⁵'],
+ fe:{1:[['2','2 ist f(1). Der Faktor ist a = f(1) : f(0) = 2 : 4 = 0,5.'],['-2','Der Graph sinkt um 2, aber gesucht ist der Faktor: 2 : 4 = 0,5.']]},
+ hint:'Lies f(0) und f(1) im Gitter ab.',
+ lsg:'c = f(0) = 4\na = f(1) : f(0) = 2 : 4 = 0,5\nf(x) = 4 · 0,5ˣ, f(5) = 4 · 0,5⁵ = 4 · 0,03125 = 0,125'},
+{id:'m4-ex1-gleichung',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.2',ti:'Gleichung zum Graphen',text:'Abgebildet ist der Graph einer Exponentialfunktion f. Welche Gleichung gehört zu f?',bild:'ex-t-graph2',
+ opts:['f(x) = 0,5 · 2ˣ','f(x) = 2 · 0,5ˣ','f(x) = 2ˣ','f(x) = 0,5 · x + 0,5','f(x) = 0,5 · 1,5ˣ'],
+ fb:['','Dieser Graph würde fallen, denn a = 0,5 < 1.','2ˣ hat bei x = 0 den Wert 1. Der Graph schneidet die senkrechte Achse aber bei 0,5.','Diese Gerade geht durch (0 | 0,5) und (1 | 1), aber bei x = 2 hätte sie den Wert 1,5 statt 2.','Dann wäre f(2) = 0,5 · 2,25 ≈ 1,1. Im Graphen ist f(2) = 2.'],
+ hint:'Lies f(0), f(1) und f(2) ab. Mit welchem Faktor geht es von Schritt zu Schritt weiter?',
+ lsg:'c = f(0) = 0,5\nf(1) = 1, f(2) = 2, f(3) = 4: pro Schritt mal 2, also a = 2.\nf(x) = 0,5 · 2ˣ'},
+{id:'m4-ex1-sprung',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Größere Schritte',text:'Für eine Exponentialfunktion f(x) = c · aˣ (a > 0) gilt: x = 0, 2, 4 ergibt f(x) = 5; 20; 80. Berechne c, a und f(3).',
+ formel:true,tab:[['c =','?5'],['a =','?2'],['f(3) =','?40']],gen:0,
+ fol:{2:'c0*c1^3'},
+ fb:['c = f(0)','Zwei Schritte: a² = 20 : 5','f(3) = 5 · 2³'],
+ fe:{1:[['4','4 ist der Faktor für zwei Schritte: a² = 4, also a = 2.']],2:[['50','f(3) liegt nicht in der Mitte zwischen 20 und 80: f(3) = 20 · 2 = 40.']]},
+ hint:'Von x = 0 nach x = 2 sind es zwei Schritte. Mit welchem Faktor wird dabei multipliziert?',
+ lsg:'c = f(0) = 5\na² = 20 : 5 = 4, also a = 2 (a > 0)\nf(3) = 5 · 2³ = 40, Probe: f(4) = 5 · 2⁴ = 80 ✓'},
+{id:'m4-ex1-st-deuten',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Bakterienkultur',text:'Die Anzahl der Bakterien in einer Kultur wird durch N(t) = 800 · 1,25ᵗ beschrieben (t in Stunden). Was gibt die Zahl 1,25 im Sachzusammenhang an?',
+ opts:['Pro Stunde wächst die Anzahl der Bakterien um 25 %.','Pro Stunde kommen 1,25 Bakterien dazu.','Pro Stunde wächst die Anzahl der Bakterien um 125 %.','Zu Beginn sind 1,25 Bakterien vorhanden.','Nach 1,25 Stunden hat sich die Anzahl verdoppelt.'],
+ fb:['','1,25 ist ein Faktor, keine Anzahl: Die Anzahl wird pro Stunde mit 1,25 multipliziert.','Faktor 1,25 heißt 125 % der vorigen Anzahl, also ein Plus von 25 %.','Zu Beginn sind N(0) = 800 Bakterien vorhanden.','Nach 1,25 Stunden sind es 800 · 1,25¹·²⁵ ≈ 1 058, keine Verdopplung.'],
+ hint:'1,25 = 125 %. Um wie viel Prozent wird die Anzahl pro Stunde größer?',
+ lsg:'a = 1,25 = 125 %: Pro Stunde wird die Anzahl mit 1,25 multipliziert, sie wächst also um 25 %.\nc = 800 ist die Anzahl zu Beginn.'},
+{id:'m4-ex1-st-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.2, FA 5.3, FA 5.4',ti:'f(x) = 5 · 0,8ˣ',text:'Gegeben ist die Funktion f(x) = 5 · 0,8ˣ. Welche zwei der folgenden Aussagen sind richtig?',
+ opts:['Wird x um 1 größer, nimmt f(x) um 20 % ab.','f(2) = 3,2','Der Graph schneidet die x-Achse.','f(x + 1) = f(x) − 0,8','f(0) = 4'],
+ fb:['','','Für c > 0 sind alle Funktionswerte positiv, die x-Achse ist Asymptote.','Pro Schritt wird mit 0,8 multipliziert: f(x + 1) = f(x) · 0,8.','f(0) = 5 · 0,8⁰ = 5 · 1 = 5.'],
+ hint:'c = 5, a = 0,8. Was bedeutet a = 0,8 in Prozent?',
+ lsg:'a = 0,8 = 80 %: Pro Schritt bleiben 80 %, also nimmt f(x) um 20 % ab.\nf(2) = 5 · 0,8² = 5 · 0,64 = 3,2\nDie x-Achse ist Asymptote, f(x + 1) = f(x) · 0,8, f(0) = 5.'},
+{id:'m4-ex1-st-luecke',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.2, FA 5.4',ti:'Graph für 0 < a < 1',text:'Für eine Exponentialfunktion f(x) = c · aˣ mit c > 0 und 0 < a < 1 gilt: Der Graph {{fällt|steigt|ist waagrecht}}, und er {{kommt der x-Achse beliebig nahe, ohne sie zu erreichen|schneidet die x-Achse an der Stelle c|schneidet die x-Achse an der Stelle a}}.',
+ fb:['Pro Schritt wird mit a < 1 multipliziert: Die Funktionswerte werden kleiner.','Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Die x-Achse ist Asymptote.'],
+ hint:'Was passiert mit einer positiven Zahl, wenn man sie immer wieder mit 0,5 multipliziert?',
+ lsg:'0 < a < 1: Pro Schritt wird f(x) kleiner, der Graph fällt.\nf(x) bleibt immer positiv, der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie (Asymptote).'},
+{id:'m4-ex1-st-medikament',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.2, FA 5.3',ti:'Medikament im Blut (Typ 2)',
+ text:'Um 9 Uhr werden im Blut einer Person 200 mg eines Medikaments gemessen. Der Körper baut pro Stunde 30 % der vorhandenen Menge ab.',teile:[
+ {text:'Mit welchem Faktor wird die Menge pro Stunde multipliziert?',f:'0.7',u:'',tol:0.001,pkt:1,lsg:'100 % − 30 % = 70 % = 0,7',err:[['0.3','0,3 sind die 30 %, die abgebaut werden. Es bleiben 70 %, der Faktor ist 0,7.'],['1.3','Abbau heißt Abnahme: 100 % − 30 % = 70 %, also 0,7.']]},
+ {text:'Wie viel mg sind um 13 Uhr noch im Blut? Runde auf zwei Nachkommastellen.',f:'48.02',u:'',tol:0.001,pkt:1,lsg:'Von 9 Uhr bis 13 Uhr sind es 4 Stunden.\n200 · 0,7⁴ = 200 · 0,2401 = 48,02\nUm 13 Uhr sind noch 48,02 mg im Blut.',err:[['-40','Nicht 4 · 30 % abziehen: Jede Stunde wird mit 0,7 multipliziert, 200 · 0,7⁴ ≈ 48,02 mg.'],['80','Nicht 200 − 4 · 30: Jede Stunde wird mit 0,7 multipliziert, 200 · 0,7⁴ ≈ 48,02 mg.']]},
+ {typ:'mc',text:'Welche Aussage über die Menge um 11 Uhr ist richtig?',opts:['Sie ist auf 49 % gesunken.','Sie ist um 49 % gesunken.','Sie ist um 60 % gesunken.','Sie ist auf 40 % gesunken.','Sie ist auf 60 % gesunken.'],fb:['','0,7² = 0,49: 49 % sind noch da. Gesunken ist sie um 51 %.','2 · 30 % = 60 % gilt nicht, weil jede Stunde 30 % von der kleineren Menge abgebaut werden.','Es bleiben 0,7² = 0,49, also 49 %.','Es bleiben 0,7² = 0,49, also 49 %.'],pkt:1,lsg:'Von 9 Uhr bis 11 Uhr sind es 2 Stunden: 0,7² = 0,49. Die Menge ist auf 49 % gesunken, also um 51 %.'},
+ {text:'Angenommen, der Abbau verlief schon vor 9 Uhr genauso. Wie viel mg waren um 8 Uhr im Blut? Runde auf zwei Nachkommastellen.',f:'285.71',u:'',tol:0.0005,pkt:1,lsg:'Eine Stunde zurück: 200 : 0,7 ≈ 285,71\nUm 8 Uhr waren etwa 285,71 mg im Blut.',err:[['260','Nicht 30 % von 200 dazuzählen: Zurück heißt durch 0,7 dividieren, 200 : 0,7 ≈ 285,71 mg.'],['140','Das ist die Menge um 10 Uhr. Zurück heißt durch 0,7 dividieren.']]}],
+ hint:'Abbau um 30 %: Faktor 0,7. Vorwärts mal 0,7, zurück durch 0,7.'},
+/* --- Übung: Exponentialfunktionen: Grundlegende Eigenschaften (Aufgabenpaket), zuerst klassische Trainingsaufgaben (bis M5 klassische Schularbeiten) --- */
+{id:'m4-pk-ex1-tabelle',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Seerosen',text:'Eine Seerosenfläche auf einem Teich ist heute 12 m² groß. Sie wächst jede Woche um 50 %. Ergänze die Tabelle (t in Wochen ab heute).',
+ tab:[['t in Wochen','Fläche in m²'],['−1','?8'],['0','12'],['1','?18'],['2','?27'],['4','?60,75']],gen:0,
+ fb:['1 Woche zurück: 12 : 1,5','1 Woche weiter: 12 · 1,5','2 Wochen weiter: 12 · 1,5²','4 Wochen weiter: 12 · 1,5⁴'],
+ fe:{0:[['6','Nicht 50 % abziehen: Zurück heißt durch 1,5 dividieren, 12 : 1,5 = 8.']],2:[['24','Nicht zweimal 6 m² dazu: Jede Woche wird mit 1,5 multipliziert, 12 · 1,5² = 27.']]},
+ hint:'Wachstum um 50 %: Faktor 1,5. Vorwärts mal, zurück durch.',
+ lsg:'A(t) = 12 · 1,5ᵗ\nt = −1: 12 : 1,5 = 8\nt = 1: 12 · 1,5 = 18\nt = 2: 12 · 1,5² = 27\nt = 4: 12 · 1,5⁴ = 60,75'},
+{id:'m4-pk-ex1-prozent',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.3',ti:'Prozent und Faktor',text:'Ergänze: Gib zur prozentuellen Änderung pro Jahr den Faktor an und umgekehrt. Bei einer Abnahme schreibe die Prozentzahl mit Minus.',
+ formel:true,tab:[['Zunahme um 12 %: a =','?1,12'],['Abnahme um 7 %: a =','?0,93'],['a = 1,035: Änderung in % =','?3,5'],['a = 0,6: Änderung in % =','?−40']],gen:0,
+ fb:['100 % + 12 %','100 % − 7 %','1,035 = 103,5 %','0,6 = 60 %'],
+ fe:{1:[['0.07','0,07 sind die 7 %, die wegfallen. Es bleiben 93 %, also a = 0,93.']],3:[['60','0,6 = 60 % bleiben, also eine Abnahme um 40 %: −40.'],['-60','60 % bleiben, weg sind 40 %: −40.']]},
+ hint:'Faktor = 1 + p/100 bei Zunahme, 1 − p/100 bei Abnahme.',
+ lsg:'Zunahme um 12 %: a = 1,12\nAbnahme um 7 %: a = 0,93\na = 1,035: Zunahme um 3,5 %\na = 0,6: Abnahme um 40 %'},
+{id:'m4-pk-ex1-sparbuch',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.2',ti:'Sparbuch mit 2 %',
+ text:'Auf ein Sparbuch werden 8 000 € eingezahlt, die Bank zahlt 2 % Zinsen pro Jahr. Die Zinsen bleiben auf dem Sparbuch. Gib Geldbeträge in Euro auf zwei Nachkommastellen an.',teile:[
+ {typ:'mc',text:'Welche Funktion beschreibt das Kapital K(t) nach t Jahren?',opts:['K(t) = 8 000 · 1,02ᵗ','K(t) = 8 000 · 0,02ᵗ','K(t) = 8 000 + 1,02 · t','K(t) = 8 000 · 1,2ᵗ','K(t) = 1,02 · 8 000ᵗ'],fb:['','Mit 0,02 würde das Kapital fast ganz verschwinden. Es bleiben 100 % und 2 % kommen dazu: 1,02.','Das ist eine lineare Funktion, dabei käme jedes Jahr nur 1,02 € dazu.','1,2 wären 20 % Zinsen.','Hier sind Anfangswert und Faktor vertauscht.'],pkt:1,lsg:'Startkapital c = 8 000 €, Faktor a = 1,02: K(t) = 8 000 · 1,02ᵗ'},
+ {text:'Wie viel ist nach 5 Jahren auf dem Sparbuch?',f:'8832.65',u:'',tol:0.0002,pkt:1,lsg:'K(5) = 8 000 · 1,02⁵ ≈ 8 832,65\nNach 5 Jahren sind 8 832,65 € auf dem Sparbuch.',err:[['8800','Das wären jedes Jahr nur 160 € Zinsen. Mit Zinseszins: 8 000 · 1,02⁵ ≈ 8 832,65 €.']]},
+ {text:'Um wie viel Euro wächst das Kapital im 6. Jahr?',f:'176.65',u:'',tol:0.001,pkt:1,lsg:'Zinsen im 6. Jahr: 2 % von K(5) = 0,02 · 8 832,65 ≈ 176,65\nIm 6. Jahr kommen 176,65 € dazu, mehr als die 160 € im 1. Jahr.',err:[['160','160 € Zinsen gibt es nur im 1. Jahr. Im 6. Jahr werden 2 % von 8 832,65 € gezahlt.']]}],
+ hint:'Faktor pro Jahr: 1,02. Zinsen im 6. Jahr: 2 % vom Kapital nach 5 Jahren.'},
+{id:'m4-pk-ex1-auto',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Wertverlust eines Autos',
+ text:'Ein Auto kostet neu 24 000 €. Sein Wert sinkt jedes Jahr um 15 %.',teile:[
+ {text:'Wie viel ist das Auto nach 3 Jahren wert? Runde auf ganze Euro.',f:'14739',u:'',tol:0.0002,pkt:1,lsg:'W(t) = 24 000 · 0,85ᵗ\nW(3) = 24 000 · 0,85³ = 24 000 · 0,614125 ≈ 14 739\nNach 3 Jahren ist es etwa 14 739 € wert.',err:[['13200','Nicht 3 · 15 % = 45 % abziehen: Jedes Jahr werden 15 % vom kleineren Wert abgezogen, 24 000 · 0,85³ ≈ 14 739 €.']]},
+ {text:'Um wie viel Prozent ist der Wert nach 3 Jahren insgesamt gesunken? Runde auf eine Nachkommastelle.',f:'38.6',u:'',tol:0.003,pkt:1,lsg:'0,85³ ≈ 0,614: Der Wert ist auf 61,4 % gesunken, also um 100 % − 61,4 % = 38,6 %.',err:[['45','Nicht 3 · 15 %: Der Wert ist auf 0,85³ ≈ 61,4 % gesunken, also um 38,6 %.'],['61.4','Auf 61,4 % ist der Wert gesunken. Gefragt ist, um wie viel: 38,6 %.']]},
+ {text:'Ein anderes Auto desselben Modells ist heute 3 Jahre alt und 15 300 € wert. Wie viel war es als Neuwagen wert? Runde auf ganze Euro.',f:'24913',u:'',tol:0.0002,pkt:1,lsg:'3 Jahre zurück: 15 300 : 0,85³ ≈ 24 913\nAls Neuwagen war es etwa 24 913 € wert.',err:[['22185','Zurück heißt durch 0,85³ dividieren, nicht 15 % dazuzählen.']]}],
+ hint:'Faktor pro Jahr: 0,85. Zurück durch 0,85 dividieren.'},
+{id:'m4-pk-ex1-sprung',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.4',ti:'Tabelle mit Zweierschritten',text:'Für eine Exponentialfunktion f(x) = c · aˣ (a > 0) gilt: x = 0, 2, 4 ergibt f(x) = 6; 13,5; 30,375. Berechne c, a und f(1).',
+ formel:true,tab:[['c =','?6'],['a =','?1,5'],['f(1) =','?9']],gen:0,
+ fol:{2:'c0*c1'},
+ fb:['c = f(0)','Zwei Schritte: a² = 13,5 : 6','f(1) = 6 · 1,5'],
+ fe:{1:[['2.25','2,25 ist der Faktor für zwei Schritte: a² = 2,25, also a = 1,5.']],2:[['9.75','f(1) liegt nicht in der Mitte zwischen 6 und 13,5: f(1) = 6 · 1,5 = 9.']]},
+ hint:'Von x = 0 nach x = 2 sind es zwei Schritte: a² = f(2) : f(0).',
+ lsg:'c = f(0) = 6\na² = 13,5 : 6 = 2,25, also a = 1,5\nf(1) = 6 · 1,5 = 9, Probe: f(4) = 6 · 1,5⁴ = 30,375 ✓'},
+{id:'m4-pk-ex1-2aus5',typ:'mc',n:2,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.2, FA 5.3',ti:'Einwohnerzahl',text:'Die Einwohnerzahl einer Stadt wird durch E(t) = 42 000 · 1,015ᵗ beschrieben (t in Jahren ab 2025). Welche zwei der folgenden Aussagen sind richtig?',
+ opts:['2025 hatte die Stadt 42 000 Einwohner.','Die Einwohnerzahl wächst jedes Jahr um 1,5 %.','Die Einwohnerzahl wächst jedes Jahr um 630 Personen.','Die Einwohnerzahl wächst jedes Jahr um 15 %.','2027 hat die Stadt 42 000 · 1,015 · 2 Einwohner.'],
+ fb:['','','630 Personen sind es nur im ersten Jahr. Danach werden es mehr, weil 1,5 % von einer größeren Zahl genommen werden.','1,015 = 101,5 %, also 1,5 % und nicht 15 %.','Nach 2 Jahren wird zweimal mit 1,015 multipliziert: 42 000 · 1,015².'],
+ hint:'c = 42 000 ist der Wert für t = 0, also 2025. a = 1,015: Um wie viel Prozent wächst die Zahl?',
+ lsg:'E(0) = 42 000 Einwohner im Jahr 2025.\na = 1,015 = 101,5 %: Wachstum um 1,5 % pro Jahr.\nDer jährliche Zuwachs in Personen wird größer (630 im ersten Jahr).\n2027: 42 000 · 1,015² ≈ 43 269 Einwohner.'},
+{id:'m4-pk-ex1-zuord',typ:'zuord',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.2, FA 5.4',ti:'Beschreibung und Gleichung',text:'Ordne den beiden Beschreibungen von Graphen jeweils die passende Funktionsgleichung aus A bis D zu.',
+ paare:[['Der Graph steigt und schneidet die senkrechte Achse bei 2.','f(x) = 2 · 1,5ˣ'],['Der Graph fällt und schneidet die senkrechte Achse bei 3.','f(x) = 3 · 0,5ˣ']],extra:['f(x) = 0,5 · 3ˣ','f(x) = 1,5 · 2ˣ'],
+ hint:'c ist der Schnittpunkt mit der senkrechten Achse. a > 1: steigt, 0 < a < 1: fällt.',
+ lsg:'steigt, c = 2: f(x) = 2 · 1,5ˣ (a = 1,5 > 1)\nfällt, c = 3: f(x) = 3 · 0,5ˣ (a = 0,5 < 1)\n0,5 · 3ˣ steigt, schneidet aber bei 0,5. 1,5 · 2ˣ steigt, schneidet bei 1,5.'},
+{id:'m4-pk-ex1-teich',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.1, FA 5.3',ti:'Algen im Teich (Typ 2)',
+ text:'Auf einem Teich bedecken Algen heute eine Fläche von 2 m². Die Fläche verdoppelt sich jede Woche. Der Teich ist 512 m² groß.',teile:[
+ {text:'Wie viele m² sind in 3 Wochen bedeckt?',f:'16',u:'',tol:0.01,pkt:1,lsg:'A(t) = 2 · 2ᵗ\nA(3) = 2 · 2³ = 16\nIn 3 Wochen sind 16 m² bedeckt.',err:[['12','Nicht 3 · 2 m² dazu: Jede Woche verdoppelt sich die Fläche, 2 · 2³ = 16.'],['8','Das ist die Fläche nach 2 Wochen. Nach 3 Wochen: 2 · 2³ = 16.']]},
+ {text:'Wie viele m² waren vor einer Woche bedeckt?',f:'1',u:'',tol:0.01,pkt:1,lsg:'Eine Woche zurück: 2 : 2 = 1\nVor einer Woche war 1 m² bedeckt.'},
+ {text:'Nach wie vielen Wochen ist der ganze Teich bedeckt? Rechne in der Tabelle weiter.',f:'8',u:'',tol:0.01,pkt:1,lsg:'2 · 2ᵗ = 512, also 2ᵗ = 256\nTabelle: 2, 4, 8, 16, 32, 64, 128, 256, 512 nach 0, 1, …, 8 Wochen\nNach 8 Wochen ist der ganze Teich bedeckt.',err:[['256','256 = 2⁸, also nach 8 Wochen. Gesucht ist die Zeit, nicht die Fläche.'],['9','Nach 0 Wochen sind es 2 m², nach 8 Wochen 2 · 2⁸ = 512 m².']]},
+ {typ:'mc',text:'Wann war der Teich zur Hälfte bedeckt?',opts:['nach 7 Wochen','nach 4 Wochen','nach 3,5 Wochen','nach 6 Wochen','nach 7,5 Wochen'],fb:['','Nach 4 Wochen sind erst 32 m² bedeckt, nicht 256 m².','Halb so viel Fläche heißt nicht halb so viel Zeit: Die Fläche verdoppelt sich jede Woche.','Nach 6 Wochen sind 128 m² bedeckt, ein Viertel des Teichs.','Eine Woche vor dem vollen Teich war es die Hälfte, also nach 7 Wochen.'],pkt:1,lsg:'Die Fläche verdoppelt sich jede Woche. Eine Woche bevor der Teich voll ist, war er halb voll: nach 7 Wochen (2 · 2⁷ = 256 m²).'}],
+ hint:'A(t) = 2 · 2ᵗ. Rechne in der Tabelle Woche für Woche weiter.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -8457,6 +8576,82 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-lb-st-2aus5",
      "m4-lb-st-luecke",
      "m4-lb-st-laser"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-ex-grundlagen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.",
+  "titel": "Exponentialfunktionen: Grundlegende Eigenschaften",
+  "beschr": "Lenas Sparbuch (10 000 €, 5 % p. a.): Tabelle vorwärts und zurück (· 1,05, · 1,05ʰ, : 1,05), Funktionsgleichung K(t) = 10 000 · 1,05ᵗ, allgemein f(x) = c · aˣ mit Anfangswert c und Faktor a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Graphen für a > 1 und 0 < a < 1 mit Reglern, Asymptote, exponentiell oder linear erkennen, c und a ablesen (FA 5.1–5.4). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.\n\n**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**\n\n[[Klick]]\n\nNach 1 Jahr: 10 000 € + 5 % von 10 000 € = 10 000 € + 500 € = 10 500 €. Schneller geht es mit einem Faktor:\n\n~ 100 % + 5 % = 105 % = 1,05\n\n| Jahr | Rechnung | Kapital |\n| 0 | Start | 10 000 € |\n| 1 | 10 000 · 1,05 | 10 500 € |\n| 2 | 10 500 · 1,05 | 11 025 € |\n| 3 | 11 025 · 1,05 | 11 576,25 € |\n\nJedes Jahr wird das Kapital mit 1,05 multipliziert. Die Zinsen werden dabei jedes Jahr mehr: 500 €, 525 €, 551,25 €.\n\n[[Animation expkapital]]\n\nIn diesem Lernpfad lernst du solche **Exponentialfunktionen** kennen: wie man in der Tabelle vor und zurück rechnet, was die Zahlen in der Gleichung bedeuten und wie die Graphen aussehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Vor und zurück in der Tabelle",
+    "text": "Lenas Sparbuch: 10 000 €, 5 % Zinsen pro Jahr, also jedes Jahr · 1,05. **Wie viel ist nach 10 Jahren auf dem Sparbuch? Und wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**\n\n[[Klick]]\n\n[[Bild ex-tabelle]]\n\nEin Jahr weiter heißt einmal · 1,05. Zehn Jahre weiter heißt zehnmal · 1,05, also · 1,05¹⁰:\n\n~ 10 000 · 1,05¹⁰ ≈ 16 288,95\n\nNach 10 Jahren sind 16 288,95 € auf dem Sparbuch. Man kann auch vom 3. Jahr aus weiterrechnen: Bis zum 10. Jahr sind es 7 Jahre, also 11 576,25 · 1,05⁷ ≈ 16 288,95.\n\nEin Jahr zurück heißt durch 1,05 dividieren:\n\n~ 10 000 : 1,05 ≈ 9 523,81\n\nEin Jahr früher hätten 9 523,81 € gereicht.\n\n> **Vor und zurück rechnen**\n> Wird eine Größe pro Schritt mit dem Faktor a multipliziert, gilt:\n> | Schritt | Rechnung |\n> | 1 Schritt weiter | · a |\n> | h Schritte weiter | · aʰ |\n> | 1 Schritt zurück | : a |\n> | h Schritte zurück | : aʰ |\n> In Worten: In gleich großen Schritten wird immer mit demselben Faktor multipliziert. Zurück wird durch diesen Faktor dividiert.\n\n**Kurz nachgedacht:** Lenas Sparbuch, 10 000 € mit 5 % pro Jahr. **In welchem Jahr sind zum ersten Mal mehr als 20 000 € darauf?**\n\n[[Klick]]\n\nProbieren mit dem Rechner: 10 000 · 1,05¹⁴ ≈ 19 799,32 und 10 000 · 1,05¹⁵ ≈ 20 789,28. Nach 15 Jahren sind es zum ersten Mal mehr als 20 000 €. Wie man so eine Zeit genau ausrechnet, lernst du im Lernpfad zum Logarithmus."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Funktionsgleichung",
+    "text": "Lenas Sparbuch: Start 10 000 €, jedes Jahr · 1,05. **Wie lautet eine Formel für das Kapital K(t) nach t Jahren?**\n\n[[Klick]]\n\nNach t Jahren wurde t-mal mit 1,05 multipliziert:\n\n~ K(t) = 10 000 · 1,05ᵗ\n\nProbe: K(3) = 10 000 · 1,05³ = 11 576,25 ✓, wie in der Tabelle. Die Variable t steht im Exponenten, also in der Hochzahl. Darum heißt so eine Funktion **Exponentialfunktion**.\n\n> **Exponentialfunktion**\n> Eine Funktion f mit\n> ~ f(x) = c · aˣ  (c ≠ 0, a > 0)\n> heißt Exponentialfunktion.\n> | Parameter | Bedeutung |\n> | c = f(0) | Funktionswert an der Stelle 0, der Anfangswert |\n> | a | Faktor, mit dem f(x) multipliziert wird, wenn x um 1 größer wird |\n> In Formeln: f(x + 1) = f(x) · a und f(x + h) = f(x) · aʰ.\n\nBei Lenas Sparbuch ist c = 10 000 € das Startkapital und a = 1,05 der Faktor pro Jahr.\n\n| | linear | exponentiell |\n| Gleichung | k · x + d | c · aˣ |\n| Startwert | d = f(0) | c = f(0) |\n| 1 nach rechts | + k | · a |\n| h nach rechts | + h · k | · aʰ |\n\n**Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor. Die Bedeutung ist gleich, nur die Buchstaben sind andere."
+   },
+   {
+    "typ": "text",
+    "titel": "Prozent und Faktor",
+    "text": "Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert? Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**\n\n[[Klick]]\n\n~ 100 % − 14 % = 86 % = 0,86\n\nJedes Jahr wird der Wert mit 0,86 multipliziert. Nach 5 Jahren:\n\n~ 0,86⁵ ≈ 0,47\n\n[[Bild ex-aufum]]\n\nDer Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.\n\n| Änderung pro Schritt | Faktor a |\n| + 5 % | 1,05 |\n| + 50 % | 1,5 |\n| + 100 % (Verdopplung) | 2 |\n| − 14 % | 0,86 |\n| − 50 % (Halbierung) | 0,5 |\n\n> **Prozent und Faktor**\n> | Änderung pro Schritt | Faktor |\n> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |\n> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n> „Sinkt auf 47 %“ heißt: 47 % sind noch da. „Sinkt um 47 %“ heißt: 47 % sind weg, 53 % bleiben.\n\n**Typischer Fehler:** Eine Abnahme um 14 % hat nicht den Faktor 0,14, sondern 0,86."
+   },
+   {
+    "typ": "text",
+    "titel": "Graphen von Exponentialfunktionen",
+    "text": "In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht der Graph aus, wenn a größer als 1 ist, und wie, wenn a zwischen 0 und 1 liegt? Kann der Graph die x-Achse erreichen?**\n\n[[Klick]]\n\n[[Animation expca]]\n\n[[Bild ex-graphen]]\n\n| Parameter | Graph |\n| a > 1 | steigt immer schneller: exponentielles Wachstum |\n| 0 < a < 1 | fällt immer langsamer: exponentielle Abnahme |\n| a = 1 | waagrecht, f(x) = c bleibt immer gleich |\n| c | Schnittpunkt (0 | c) mit der senkrechten Achse |\n\nFür c > 0 sind alle Funktionswerte positiv: Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen.\n\n> **Graphen von f(x) = c · aˣ mit c > 0**\n> a > 1: Der Graph steigt. 0 < a < 1: Der Graph fällt.\n> Der Graph schneidet die senkrechte Achse im Punkt (0 | c). Die x-Achse schneidet er nie, sie ist Asymptote.\n> Alle Funktionswerte sind positiv."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Tabelle, Faktor und Graph",
+    "aufgaben": [
+     "m4-ex1-tabelle",
+     "m4-ex1-faktor",
+     "m4-ex1-abnahme",
+     "m4-ex1-aufum",
+     "m4-ex1-sparbuch"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Exponentiell oder nicht?",
+    "text": "Zwei Messreihen:\n\n| x | 0 | 1 | 2 | 3 |\n| f(x) | 2 | 3 | 4,5 | 6,75 |\n| g(x) | 2 | 3 | 4 | 5 |\n\n**Welche gehört zu einer Exponentialfunktion? Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nBei f wird von Schritt zu Schritt mit demselben Faktor multipliziert: 3 : 2 = 4,5 : 3 = 6,75 : 4,5 = 1,5. f ist exponentiell mit c = f(0) = 2 und a = 1,5:\n\n~ f(x) = 2 · 1,5ˣ\n\nBei g kommt immer 1 dazu, die Quotienten 1,5; 1,33; 1,25 sind verschieden. g ist linear: g(x) = x + 2.\n\n[[Bild ex-ablesen]]\n\n> **Exponentiell oder linear?**\n> Gleich große x-Schritte und immer derselbe Quotient [[f(x + 1) | f(x)]]: exponentiell, der Quotient ist a.\n> Gleich große x-Schritte und immer dieselbe Differenz: linear, die Differenz ist k.\n> Aus dem Graphen: c = f(0) ablesen, dann a = f(1) : f(0).\n\n**Achtung bei größeren Schritten:** Eine Exponentialfunktion hat f(0) = 5 und f(2) = 20. **Wie groß ist a?**\n\n[[Klick]]\n\nVon x = 0 nach x = 2 sind es zwei Schritte, also wird mit a² multipliziert:\n\n~ a² = 20 : 5 = 4, also a = 2\n\nNicht a = 4: Das wäre der Faktor für zwei Schritte. Probe: f(2) = 5 · 2² = 20 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Erkennen und ablesen",
+    "aufgaben": [
+     "m4-ex1-pruefen",
+     "m4-ex1-ablesen",
+     "m4-ex1-gleichung",
+     "m4-ex1-sprung"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild ex-tabelle]]\n\n| Begriff | Bedeutung |\n| f(x) = c · aˣ | Exponentialfunktion, c ≠ 0, a > 0 |\n| c = f(0) | Anfangswert, Schnittpunkt (0 | c) mit der senkrechten Achse |\n| a | Faktor pro Schritt: f(x + 1) = f(x) · a, f(x + h) = f(x) · aʰ |\n| Zunahme um p % | a = 1 + [[p | 100]] > 1 |\n| Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |\n\n[[Bild ex-graphen]]\n\n| Aufgabe | Vorgehen |\n| h Schritte vorwärts | · aʰ |\n| h Schritte zurück | : aʰ |\n| exponentiell erkennen | gleich große x-Schritte, immer derselbe Quotient |\n| c und a ablesen | c = f(0), a = f(1) : f(0) |\n\n**Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-ex1-st-deuten",
+     "m4-ex1-st-2aus5",
+     "m4-ex1-st-luecke",
+     "m4-ex1-st-medikament"
     ]
    }
   ]
@@ -16711,6 +16906,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-ex-grundlagen",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Grundlegende Eigenschaften",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.",
+  "aufgaben": [
+   "m4-pk-ex1-tabelle",
+   "m4-pk-ex1-prozent",
+   "m4-pk-ex1-sparbuch",
+   "m4-pk-ex1-auto",
+   "m4-pk-ex1-sprung",
+   "m4-pk-ex1-2aus5",
+   "m4-pk-ex1-zuord",
+   "m4-pk-ex1-teich"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
@@ -21432,7 +21645,7 @@ function lf2Bild(art){let s='';
   if(art==='lsg-rad')return lf2Schnitt({x1:10,y1:45,ux:27,uy:4.8,gx:1,gy:5,lx:1,ly:10,xn:'x in h',yn:'Kosten in €',S:[6,24],sl:[-10,-14],
     L:[[4,0,LF_R,'8 5','Tarif S',3,26],[2.5,9,LF_B,'','Tarif T',2.5,-12]]});
   if(art==='lsg-kerzen')return lf2Schnitt({x1:20,y1:26,ux:13.5,uy:8.3,gx:1,gy:2,lx:2,ly:4,xn:'t in h',yn:'Länge in cm',S:[10,9],sl:[10,-12,'start'],
-    L:[[-1.5,24,LF_R,'','Kerze 1',2.5,-41],[-0.9,18,LF_B,'8 5','Kerze 2',2.2,30]]});
+    L:[[-1.5,24,LF_R,'','Kerze 1',7,-33],[-0.9,18,LF_B,'8 5','Kerze 2',2.2,30]]});
   return s}
 /* ---------- Animation: Leihauto, Tarif A gegen Tarif B ---------- */
 ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto entstehen die Graphen der Kosten: rot gestrichelt Tarif A (0,40 € pro km), blau Tarif B (30 € Grundgebühr und 0,15 € pro km).',init(box){
@@ -21472,6 +21685,109 @@ ANIM.lftarif={unter:'Mia fährt mit dem Leihauto bis zu 200 km. Unter dem Auto e
     const f=z=>{if(!box.isConnected){lauf=false;return}const u=Math.min(1,(z-t0)/D);x=XM*u;mal();const m=Math.floor(x/10+1e-9);if(m!==mz){mz=m;text()}if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
   const c=animCtl(box);const bt=animBtn(c,'▶ Losfahren',los);bt.classList.add('pri');
   mal();text()}};
+
+/* ---------- patch145: M4 Exponentialfunktionen, Lernpfad 1 „Grundlegende Eigenschaften“ (Johannes 26.12., 16:08 und 16:37) ----------
+   Wie in seinem Heft: Sparbuch 10 000 € mit 5 % p. a., Tabelle vor und zurück (+1 ↔ · 1,05, +7 ↔ · 1,05⁷, −1 ↔ : 1,05),
+   Schreibweise f(x) = c · aˣ. Bilder ex-… (Tabelle mit Pfeilen, Graphen, ablesen, „auf“ und „um“), ANIM.expkapital (Jahr für Jahr,
+   ein Knopf, dann ↺ Neu) und ANIM.expca (Regler c und a, Faktor-Pfeile · a). Achsen mit lfAx aus patch143. */
+const EX_SUP='⁰¹²³⁴⁵⁶⁷⁸⁹',exSup=n=>String(n).split('').map(z=>EX_SUP[+z]??z).join('');
+function exKurve(X,Y,f,x0,x1,ya,yb,c,w,dash){let d='',on=false;
+  for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=f(x);if(y>=ya-1e-9&&y<=yb+1e-9){d+=(on?' L':' M')+f1(X(x))+','+f1(Y(y));on=true}else on=false}
+  return d?`<path d="${d.trim()}" fill="none" stroke="${c}" stroke-width="${w||2.8}"${dash?` stroke-dasharray="${dash}"`:''} stroke-linejoin="round"/>`:''}
+function exPfeil(x1,y1,x2,y2,c,w){const a=Math.atan2(y2-y1,x2-x1),h=8,b=0.45;
+  return svgL(x1,y1,x2-Math.cos(a)*h*0.7,y2-Math.sin(a)*h*0.7,c,w||2)+`<path d="M${f1(x2)},${f1(y2)} L${f1(x2-h*Math.cos(a-b))},${f1(y2-h*Math.sin(a-b))} L${f1(x2-h*Math.cos(a+b))},${f1(y2-h*Math.sin(a+b))} Z" fill="${c}"/>`}
+/* gebogener Pfeil am Tabellenrand von Zeile y1 zu Zeile y2, dx < 0 links, dx > 0 rechts */
+function exBogen(x,y1,y2,dx,c,t,s){const xm=x+dx,sg=dx<0?1:-1;let o=`<path d="M${f1(x)},${f1(y1)} C${f1(xm)},${f1(y1)} ${f1(xm)},${f1(y2)} ${f1(x-sg*6)},${f1(y2)}" fill="none" stroke="${c}" stroke-width="1.8"/>`;
+  o+=`<path d="M${f1(x)},${f1(y2)} l${-sg*8},-4.5 v9 z" fill="${c}"/>`;
+  o+=abT(x+dx*0.75+(dx<0?-5:5),(y1+y2)/2+5,t,{s:s||14,c,a:dx<0?'end':'start'});return o}
+function exBild(art){let s='';
+  if(art==='tabelle'){const xa=72,xm=120,xb=226,top=8,hh=34,rh=38,R=[['−1','9 523,81'],['0','10 000'],['1','10 500'],['2','11 025'],['3','11 576,25'],['⋮','⋮'],['10','16 288,95']],yc=i=>top+hh+rh*i+rh/2;
+    s+=`<rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh+rh*R.length}" fill="#fff" stroke="#666"/><rect x="${xa}" y="${top}" width="${xb-xa}" height="${hh}" fill="#eef2f7" stroke="#666"/>`;
+    s+=`<rect x="${xa}" y="${top+hh+rh}" width="${xb-xa}" height="${rh}" fill="#fdf2e9"/>`;
+    for(let i=1;i<R.length;i++)s+=svgL(xa,top+hh+rh*i,xb,top+hh+rh*i,'#bbb',1);
+    s+=svgL(xm,top,xm,top+hh+rh*R.length,'#666',1);
+    s+=svgT((xa+xm)/2,top+22,'t',{s:15,a:'middle',b:1})+svgT((xm+xb)/2,top+22,'K(t) in €',{s:14,a:'middle',b:1});
+    R.forEach((r,i)=>{s+=svgT((xa+xm)/2,yc(i)+5,r[0],{s:15,a:'middle',b:i===1?1:0})+svgT((xm+xb)/2,yc(i)+5,r[1],{s:15,a:'middle',b:i===1?1:0})});
+    for(let i=1;i<4;i++)s+=exBogen(xa-2,yc(i)+4,yc(i+1)-4,-22,LF_B,'+1')+exBogen(xb+2,yc(i)+4,yc(i+1)-4,22,LF_B,'· 1,05');
+    s+=exBogen(xa-2,yc(1)-4,yc(0)+4,-22,LF_R,'−1')+exBogen(xb+2,yc(1)-4,yc(0)+4,22,LF_R,': 1,05');
+    s+=exBogen(xa-2,yc(4)+4,yc(6)-4,-30,LF_G,'+7')+exBogen(xb+2,yc(4)+4,yc(6)-4,30,LF_G,'· 1,05⁷');
+    return s}
+  if(art==='graphen'){const F=lfAx({x0:-3,x1:4,y0:0,y1:9,ux:40,uy:28,ox:32,oy:270,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>Math.pow(2,x),-3,4,0,9,LF_B)+exKurve(X,Y,x=>4*Math.pow(0.5,x),-3,4,0,9,LF_R);
+    s+=lfP(X,Y,[0,1],LF_B,5)+lfP(X,Y,[0,4],LF_R,5);
+    s+=abT(X(0)+8,Y(1)+17,'c = 1',{s:13,c:LF_B,a:'start'})+abT(X(0)+8,Y(4)-9,'c = 4',{s:13,c:LF_R,a:'start'});
+    s+=abT(X(2.35),Y(2.75),'f(x) = 2ˣ',{s:14,c:LF_B,a:'start'})+abT(X(2.35),Y(2.75)+18,'a = 2 > 1',{s:13,c:LF_B,a:'start'});
+    s+=abT(X(-2.9),Y(3.35),'g(x) = 4 · 0,5ˣ',{s:14,c:LF_R,a:'start'})+abT(X(-2.9),Y(3.35)+18,'0 < a = 0,5 < 1',{s:13,c:LF_R,a:'start'});
+    return s}
+  if(art==='ablesen'){const F=lfAx({x0:-2,x1:4,y0:0,y1:11,ux:46,uy:22,ox:32,oy:262,gx:1,gy:1,lx:1,ly:2,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;const f=x=>2*Math.pow(1.5,x);
+    for(let n=0;n<3;n++){s+=svgL(X(n),Y(f(n)),X(n+1),Y(f(n)),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(f(n)),X(n+1),Y(f(n+1))+2,LF_R,2.4)+abT(X(n+1)+6,(Y(f(n))+Y(f(n+1)))/2+5,'· 1,5',{s:14,c:LF_R,a:'start'})}
+    s+=exKurve(X,Y,f,-2,4,0,11,LF_B);
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[n,f(n)],'#222',4.4);
+    s+=abT(X(0)-10,Y(2)-14,'c = f(0) = 2',{s:14,a:'end'});
+    s+=abT(X(1.0),Y(9.6),'f(x) = 2 · 1,5ˣ',{s:14,c:LF_B,a:'start'});
+    return s}
+  if(art==='aufum'){const x0=30,W=270,p=0.47;
+    s+=svgT(x0,22,'Neuwert: 100 %',{s:14,b:1});
+    s+=`<rect x="${x0}" y="30" width="${W}" height="30" rx="3" fill="${LF_B}"/>`;
+    s+=svgT(x0,96,'nach 5 Jahren: 0,86⁵ ≈ 0,47',{s:14,b:1});
+    s+=`<rect x="${x0}" y="104" width="${f1(W*p)}" height="30" rx="3" fill="${LF_B}"/><rect x="${f1(x0+W*p)}" y="104" width="${f1(W*(1-p))}" height="30" rx="3" fill="#fff" stroke="${LF_R}" stroke-width="2" stroke-dasharray="6 4"/>`;
+    s+=svgT(x0+W*p/2,124,'47 %',{s:15,a:'middle',b:1,c:'#fff'})+svgT(x0+W*p+W*(1-p)/2,124,'53 %',{s:15,a:'middle',b:1,c:LF_R});
+    s+=abT(x0,156,'auf 47 % gesunken',{s:14,c:LF_B,a:'start'})+abT(x0+W,178,'um 53 % gesunken',{s:14,c:LF_R,a:'end'});
+    return s}
+  if(art==='t-graph'){const F=lfAx({x0:-1,x1:4,y0:0,y1:9,ux:54,uy:26,ox:30,oy:256,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>4*Math.pow(0.5,x),-1,4,0,9,LF_B)+abT(X(2.6),Y(4*Math.pow(0.5,2.6))-12,'f',{s:15,c:LF_B,a:'start'});return s}
+  if(art==='t-graph2'){const F=lfAx({x0:-2,x1:4,y0:0,y1:9,ux:46,uy:26,ox:30,oy:256,gx:1,gy:1,lx:1,ly:1,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=exKurve(X,Y,x=>0.5*Math.pow(2,x),-2,4,0,9,LF_B)+abT(X(2.4)-8,Y(0.5*Math.pow(2,2.4))-6,'f',{s:15,c:LF_B,a:'end'});return s}
+  return s}
+/* ---------- Animation: Sparbuch Jahr für Jahr ---------- */
+ANIM.expkapital={unter:'10 000 € werden mit 5 % pro Jahr verzinst, die Zinsen bleiben auf dem Konto. Jedes Jahr kommt ein Punkt dazu. Grau gestrichelt: so viel wäre es, wenn es jedes Jahr nur 500 € Zinsen gäbe (ohne Zinseszins).',init(box){
+  box.classList.add('par');
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  let t=0,lauf=false,fertig=false;const T=20,K=x=>10000*Math.pow(1.05,x),eu=v=>abZ(Math.round(v*100)/100,2).replace(/,(\d)$/,',$10').replace(/(\d)\s(\d)/g,'$1\u00a0$2')+'\u00a0€';
+  function mal(){const F=lfAx({x0:0,x1:20,y0:0,y1:30000,ux:14,uy:0.0085,ox:62,oy:290,gx:1,gy:2500,lx:5,ly:10000,fs:13,xn:'t in Jahren',yn:'K(t) in €'}),X=F.X,Y=F.Y;let s=F.s;
+    const m=fertig?T:Math.floor(t+1e-9);
+    s+=svgL(X(0),Y(10000),X(fertig?T:t),Y(10000+500*(fertig?T:t)),'#888',2,'6 5');
+    for(let i=0;i<=m;i++)s+=svgL(X(i),Y(0),X(i),Y(K(i)),i===m?'#e67e22':'#aec6e8',4)+lfP(X,Y,[i,K(i)],i===m?'#d35400':LF_B,i===m?5.5:4);
+    s+=abT(X(m)+(m>12?-10:10),Y(K(m))-12,eu(K(m)),{s:15,c:'#a04000',a:m>12?'end':'start'});
+    s+=svgL(X(0.8),Y(27000),X(2.6),Y(27000),'#888',2,'6 5')+abT(X(3),Y(27000)+5,'ohne Zinseszins',{s:13,c:'#555',a:'start'});
+    const al='Sparbuch mit 10 000 € und 5 % Zinsen. '+(fertig?'Nach 20 Jahren sind es 26 532,98 €, ohne Zinseszins wären es 20 000 €.':`Nach ${m} Jahren sind es ${eu(K(m))}.`);
+    gd.innerHTML=`<svg viewBox="0 0 360 330" width="360" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function text(){const m=Math.floor(t+1e-9);
+    if(!t&&!fertig){pf.textContent='Start: 10\u00a0000\u00a0€';pd.textContent='Drück „▶ Jahr für Jahr“.';return}
+    if(fertig){pf.textContent='Nach 20 Jahren: 10\u00a0000 € · 1,05²⁰ ≈ 26\u00a0532,98\u00a0€';pd.textContent='Das ist mehr als das 2,6-Fache. Ohne Zinseszins wären es nur 20\u00a0000\u00a0€. Die Zinsen werden jedes Jahr mehr: im 1. Jahr 500\u00a0€, im 20. Jahr schon 1\u00a0263,48\u00a0€. Mit „↺ Neu“ fängst du von vorne an.';return}
+    pf.textContent=`Nach ${m} ${m===1?'Jahr':'Jahren'}: 10\u00a0000 € · 1,05${m===1?'':exSup(m)} ≈ ${eu(K(m))}`;pd.textContent=`Jedes Jahr wird das Kapital mit 1,05 multipliziert. Zinsen im ${m}. Jahr: ${eu(K(m)-K(m-1))}`}
+  function los(){if(lauf)return;
+    if(fertig){t=0;fertig=false;mal();text();bt.textContent='▶ Jahr für Jahr';return}
+    const ende=()=>{t=T;lauf=false;fertig=true;mal();text();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=10000;let mz=-1;
+    const f=z=>{if(!box.isConnected){lauf=false;return}const u=Math.min(1,(z-t0)/D);t=T*u;const m=Math.floor(t+1e-9);if(m!==mz){mz=m;mal();text()}if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const c=animCtl(box);const bt=animBtn(c,'▶ Jahr für Jahr',los);bt.classList.add('pri');
+  mal();text()}};
+/* ---------- Animation: Was bewirken c und a? ---------- */
+ANIM.expca={unter:'Graph von f(x) = c · aˣ. Verändere c und a mit den Reglern. Der Punkt zeigt c auf der senkrechten Achse, die roten Pfeile zeigen: Ein Schritt nach rechts heißt mal a.',init(box){
+  box.classList.add('par');let c=1,a=2;
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');
+  const ps=document.createElement('p');ps.className='par-s';const pd=document.createElement('p');pd.className='par-d';inf.append(pf,ps,pd);box.appendChild(inf);
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sc=animSlider(c1,'Anfangswert c',0.5,6,0.5,c,v=>'c = '+abZ(+v),v=>{c=+v;mal()}),Sa=animSlider(c1,'Faktor a',0.25,3,0.05,a,v=>'a = '+abZ(+v),v=>{a=Math.round(+v*100)/100;mal()});
+  const c2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Beispiele:';c2.appendChild(bs);
+  [['Wachstum',1,2],['Abnahme',6,0.5],['schnelles Wachstum',0.5,3],['a = 1',3,1]].forEach(([n,u,v])=>animBtn(c2,n,()=>{Sc.set(u);Sa.set(v)}));
+  function mal(){const F=lfAx({x0:-3,x1:4,y0:0,y1:8,ux:40,uy:35,ox:30,oy:300,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;let s=F.s;const f=x=>c*Math.pow(a,x),eins=Math.abs(a-1)<1e-9;
+    for(let n=0;n<3;n++){const y0=f(n),y1=f(n+1);if(y1>8||y0>8||Math.abs(Y(y1)-Y(y0))<12)break;
+      s+=svgL(X(n),Y(y0),X(n+1),Y(y0),'#888',1.4,'4 4')+exPfeil(X(n+1),Y(y0),X(n+1),Y(y1)+(y1>y0?2:-2),LF_R,2.4)+abT(X(n+1)+6,(Y(y0)+Y(y1))/2+5,'· '+abZ(a),{s:14,c:LF_R,a:'start'})}
+    s+=exKurve(X,Y,f,-3,4,0,8,LF_B,3);
+    s+=lfP(X,Y,[0,c],'#222',4)+abT(X(0)-8,Y(c)-8,'c = '+abZ(c),{s:14,a:'end'});
+    const term=(c===1?'':abZ(c)+' · ')+abZ(a)+'ˣ',p=Math.round((a-1)*100);
+    const al=`Graph von f(x) = ${term}. Er schneidet die senkrechte Achse bei ${abZ(c)}. `+(eins?'Er ist waagrecht.':a>1?'Er steigt.':'Er fällt und kommt der x-Achse immer näher.');
+    gd.innerHTML=`<svg viewBox="0 0 350 330" width="350" height="330" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`;
+    pf.textContent='f(x) = '+term;
+    ps.textContent=eins?'a = 1: Pro Schritt wird mit 1 multipliziert, f(x) = '+abZ(c)+' bleibt immer gleich.':a>1?`a = ${abZ(a)} > 1: Wachstum. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Plus von ${abZ(p)}\u00a0%.`:`a = ${abZ(a)} < 1: Abnahme. Pro Schritt nach rechts mal ${abZ(a)}, das ist ein Minus von ${abZ(-p)}\u00a0%.`;
+    pd.className='par-d '+(eins?'lin':a>1?'ok':'kein');
+    pd.innerHTML=richInline(`c = ${abZ(c)}: Der Graph schneidet die senkrechte Achse im Punkt (0\u00a0|\u00a0${abZ(c)}). Die x-Achse erreicht er nie.`)}
+  mal()}};
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -21667,6 +21983,12 @@ const BILDER={
  'lf2-lsg-tanks':{w:350,h:300,alt:'Lösungsskizze: Becken 1 (rot, fällt von 800 L, leer nach 32 min) und Becken 2 (blau gestrichelt, steigt von 200 L) schneiden einander in S = (15 | 425).',svg:()=>lf2Bild('lsg-tanks')},
  'lf2-lsg-rad':{w:350,h:300,alt:'Lösungsskizze: Tarif S (rot gestrichelt, 4 · x, durch den Ursprung) und Tarif T (blau, 2,5 · x + 9) schneiden einander in S = (6 | 24). Rechts davon ist Tarif T billiger.',svg:()=>lf2Bild('lsg-rad')},
  'lf2-lsg-kerzen':{w:350,h:300,alt:'Lösungsskizze: Kerze 1 (rot, 24 − 1,5 · t, abgebrannt nach 16 h) und Kerze 2 (blau gestrichelt, 18 − 0,9 · t, abgebrannt nach 20 h) schneiden einander in S = (10 | 9).',svg:()=>lf2Bild('lsg-kerzen')},
+ 'ex-tabelle':{w:330,h:318,alt:'Tabelle t und K(t) in Euro: t = −1: 9 523,81; t = 0: 10 000; t = 1: 10 500; t = 2: 11 025; t = 3: 11 576,25; t = 10: 16 288,95. Links Pfeile +1 nach unten, rechts Pfeile mal 1,05. Von 0 nach −1 rot: −1 und durch 1,05. Von 3 nach 10 grün: +7 und mal 1,05 hoch 7.',svg:()=>exBild('tabelle')},
+ 'ex-graphen':{w:340,h:300,alt:'Zwei Exponentialfunktionen: blau f(x) = 2 hoch x steigt immer schneller und schneidet die senkrechte Achse bei 1; rot g(x) = 4 · 0,5 hoch x fällt immer langsamer und schneidet die senkrechte Achse bei 4. Beide kommen der x-Achse auf einer Seite beliebig nahe, ohne sie zu erreichen.',svg:()=>exBild('graphen')},
+ 'ex-ablesen':{w:330,h:300,alt:'Graph von f(x) = 2 · 1,5 hoch x mit den Punkten (0 | 2), (1 | 3), (2 | 4,5) und (3 | 6,75). Von Punkt zu Punkt geht es 1 nach rechts und mal 1,5 nach oben, rot eingezeichnet. c = f(0) = 2.',svg:()=>exBild('ablesen')},
+ 'ex-aufum':{w:330,h:190,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
+ 'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
+ 'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -22583,7 +22905,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -23393,6 +23715,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m4-ex-grundlagen': [
+    ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
+  ],
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
   ],
@@ -23527,6 +23852,9 @@ const SK_KURZ = {
    Knöpfe zuerst, dann Regler.
    t = Bildtext (sonst der Text unter der Animation ohne Bedienungshinweise), weg:true = kein Bild, nur Verweis */
 const SK_FOTO = {
+  /* M4 Exponentialfunktionen */
+  expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
+  expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },
   lftarif: { k: ['▶ Losfahren'], t: 'Leihauto: Tarif A (rot gestrichelt, 0,40 € pro km) und Tarif B (blau, 30 € Grundgebühr und 0,15 € pro km) für 0 bis 200 km. Die Graphen schneiden einander bei 120 km, dort kosten beide 48 €. Bis 120 km ist A billiger, ab 120 km B.' },

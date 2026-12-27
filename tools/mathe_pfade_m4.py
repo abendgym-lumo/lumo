@@ -1285,6 +1285,213 @@ PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Punkte in Rec
               'schritte': _s})
 
 
+# ---------------------------------------------------------------------------
+# 10  Exponentialfunktionen 1: Grundlegende Eigenschaften (FA 5.1–5.4), Johannes 26.12.2026, 16:08 („Einstieg wie bei mir: 10 000 €
+#     Startkapital, 5 % p. a. → Tabelle anlegen, dann von konkreten Werten zu allgemeinen Parametern, in der Tabelle nach vor und zurück
+#     rechnen“) und 16:37 (Schreibweise f(x) = c · aˣ wie im Schulbuch, a · bˣ nur als Hinweis; seine Aufteilung in 5 Lernpfade).
+#     Aufbau wie OneNote M4Normal_Sicherung26 › Exponentialfunktionen (2.12., 4.12., 11.12.): eigene Zahlen außer dem Sparbuch.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Lena legt 10 000 € auf ein Sparbuch. Die Bank zahlt 5 % Zinsen pro Jahr (p. a., „per anno“). Die Zinsen bleiben auf dem Sparbuch und werden im nächsten Jahr mitverzinst.
+
+**Wie viel Geld ist nach 1, 2 und 3 Jahren auf dem Sparbuch?**
+
+[[Klick]]
+
+Nach 1 Jahr: 10 000 € + 5 % von 10 000 € = 10 000 € + 500 € = 10 500 €. Schneller geht es mit einem Faktor:
+
+~ 100 % + 5 % = 105 % = 1,05
+
+| Jahr | Rechnung | Kapital |
+| 0 | Start | 10 000 € |
+| 1 | 10 000 · 1,05 | 10 500 € |
+| 2 | 10 500 · 1,05 | 11 025 € |
+| 3 | 11 025 · 1,05 | 11 576,25 € |
+
+Jedes Jahr wird das Kapital mit 1,05 multipliziert. Die Zinsen werden dabei jedes Jahr mehr: 500 €, 525 €, 551,25 €.
+
+[[Animation expkapital]]
+
+In diesem Lernpfad lernst du solche **Exponentialfunktionen** kennen: wie man in der Tabelle vor und zurück rechnet, was die Zahlen in der Gleichung bedeuten und wie die Graphen aussehen.""")
+
+T('Vor und zurück in der Tabelle', """Lenas Sparbuch: 10 000 €, 5 % Zinsen pro Jahr, also jedes Jahr · 1,05. **Wie viel ist nach 10 Jahren auf dem Sparbuch? Und wie viel hätte Lena ein Jahr früher einzahlen müssen, um heute 10 000 € zu haben?**
+
+[[Klick]]
+
+[[Bild ex-tabelle]]
+
+Ein Jahr weiter heißt einmal · 1,05. Zehn Jahre weiter heißt zehnmal · 1,05, also · 1,05¹⁰:
+
+~ 10 000 · 1,05¹⁰ ≈ 16 288,95
+
+Nach 10 Jahren sind 16 288,95 € auf dem Sparbuch. Man kann auch vom 3. Jahr aus weiterrechnen: Bis zum 10. Jahr sind es 7 Jahre, also 11 576,25 · 1,05⁷ ≈ 16 288,95.
+
+Ein Jahr zurück heißt durch 1,05 dividieren:
+
+~ 10 000 : 1,05 ≈ 9 523,81
+
+Ein Jahr früher hätten 9 523,81 € gereicht.
+
+> **Vor und zurück rechnen**
+> Wird eine Größe pro Schritt mit dem Faktor a multipliziert, gilt:
+> | Schritt | Rechnung |
+> | 1 Schritt weiter | · a |
+> | h Schritte weiter | · aʰ |
+> | 1 Schritt zurück | : a |
+> | h Schritte zurück | : aʰ |
+> In Worten: In gleich großen Schritten wird immer mit demselben Faktor multipliziert. Zurück wird durch diesen Faktor dividiert.
+
+**Kurz nachgedacht:** Lenas Sparbuch, 10 000 € mit 5 % pro Jahr. **In welchem Jahr sind zum ersten Mal mehr als 20 000 € darauf?**
+
+[[Klick]]
+
+Probieren mit dem Rechner: 10 000 · 1,05¹⁴ ≈ 19 799,32 und 10 000 · 1,05¹⁵ ≈ 20 789,28. Nach 15 Jahren sind es zum ersten Mal mehr als 20 000 €. Wie man so eine Zeit genau ausrechnet, lernst du im Lernpfad zum Logarithmus.""")
+
+T('Die Funktionsgleichung', """Lenas Sparbuch: Start 10 000 €, jedes Jahr · 1,05. **Wie lautet eine Formel für das Kapital K(t) nach t Jahren?**
+
+[[Klick]]
+
+Nach t Jahren wurde t-mal mit 1,05 multipliziert:
+
+~ K(t) = 10 000 · 1,05ᵗ
+
+Probe: K(3) = 10 000 · 1,05³ = 11 576,25 ✓, wie in der Tabelle. Die Variable t steht im Exponenten, also in der Hochzahl. Darum heißt so eine Funktion **Exponentialfunktion**.
+
+> **Exponentialfunktion**
+> Eine Funktion f mit
+> ~ f(x) = c · aˣ  (c ≠ 0, a > 0)
+> heißt Exponentialfunktion.
+> | Parameter | Bedeutung |
+> | c = f(0) | Funktionswert an der Stelle 0, der Anfangswert |
+> | a | Faktor, mit dem f(x) multipliziert wird, wenn x um 1 größer wird |
+> In Formeln: f(x + 1) = f(x) · a und f(x + h) = f(x) · aʰ.
+
+Bei Lenas Sparbuch ist c = 10 000 € das Startkapital und a = 1,05 der Faktor pro Jahr.
+
+| | linear | exponentiell |
+| Gleichung | k · x + d | c · aˣ |
+| Startwert | d = f(0) | c = f(0) |
+| 1 nach rechts | + k | · a |
+| h nach rechts | + h · k | · aʰ |
+
+**Hinweis zur Matura:** Im Maturakatalog heißt dieselbe Funktion f(x) = a · bˣ. Dort ist a der Anfangswert und b der Faktor. Die Bedeutung ist gleich, nur die Buchstaben sind andere.""")
+
+T('Prozent und Faktor', """Ein Auto verliert jedes Jahr 14 % seines Werts. **Mit welchem Faktor wird der Wert jedes Jahr multipliziert? Welcher Anteil des Neuwerts ist nach 5 Jahren noch übrig?**
+
+[[Klick]]
+
+~ 100 % − 14 % = 86 % = 0,86
+
+Jedes Jahr wird der Wert mit 0,86 multipliziert. Nach 5 Jahren:
+
+~ 0,86⁵ ≈ 0,47
+
+[[Bild ex-aufum]]
+
+Der Wert ist nach 5 Jahren **auf** 47 % des Neuwerts gesunken, also **um** 53 %.
+
+| Änderung pro Schritt | Faktor a |
+| + 5 % | 1,05 |
+| + 50 % | 1,5 |
+| + 100 % (Verdopplung) | 2 |
+| − 14 % | 0,86 |
+| − 50 % (Halbierung) | 0,5 |
+
+> **Prozent und Faktor**
+> | Änderung pro Schritt | Faktor |
+> | Zunahme um p % | a = 1 + [[p | 100]], also a > 1 |
+> | Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |
+> „Sinkt auf 47 %“ heißt: 47 % sind noch da. „Sinkt um 47 %“ heißt: 47 % sind weg, 53 % bleiben.
+
+**Typischer Fehler:** Eine Abnahme um 14 % hat nicht den Faktor 0,14, sondern 0,86.""")
+
+T('Graphen von Exponentialfunktionen', """In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht der Graph aus, wenn a größer als 1 ist, und wie, wenn a zwischen 0 und 1 liegt? Kann der Graph die x-Achse erreichen?**
+
+[[Klick]]
+
+[[Animation expca]]
+
+[[Bild ex-graphen]]
+
+| Parameter | Graph |
+| a > 1 | steigt immer schneller: exponentielles Wachstum |
+| 0 < a < 1 | fällt immer langsamer: exponentielle Abnahme |
+| a = 1 | waagrecht, f(x) = c bleibt immer gleich |
+| c | Schnittpunkt (0 | c) mit der senkrechten Achse |
+
+Für c > 0 sind alle Funktionswerte positiv: Eine positive Zahl bleibt positiv, wie oft man sie auch mit a > 0 multipliziert. Der Graph kommt der x-Achse beliebig nahe, erreicht sie aber nie. Die x-Achse heißt darum **Asymptote** des Graphen.
+
+> **Graphen von f(x) = c · aˣ mit c > 0**
+> a > 1: Der Graph steigt. 0 < a < 1: Der Graph fällt.
+> Der Graph schneidet die senkrechte Achse im Punkt (0 | c). Die x-Achse schneidet er nie, sie ist Asymptote.
+> Alle Funktionswerte sind positiv.""")
+
+A('Übung 1: Tabelle, Faktor und Graph', ['m4-ex1-tabelle', 'm4-ex1-faktor', 'm4-ex1-abnahme', 'm4-ex1-aufum', 'm4-ex1-sparbuch'])
+
+T('Exponentiell oder nicht?', """Zwei Messreihen:
+
+| x | 0 | 1 | 2 | 3 |
+| f(x) | 2 | 3 | 4,5 | 6,75 |
+| g(x) | 2 | 3 | 4 | 5 |
+
+**Welche gehört zu einer Exponentialfunktion? Wie lautet ihre Gleichung?**
+
+[[Klick]]
+
+Bei f wird von Schritt zu Schritt mit demselben Faktor multipliziert: 3 : 2 = 4,5 : 3 = 6,75 : 4,5 = 1,5. f ist exponentiell mit c = f(0) = 2 und a = 1,5:
+
+~ f(x) = 2 · 1,5ˣ
+
+Bei g kommt immer 1 dazu, die Quotienten 1,5; 1,33; 1,25 sind verschieden. g ist linear: g(x) = x + 2.
+
+[[Bild ex-ablesen]]
+
+> **Exponentiell oder linear?**
+> Gleich große x-Schritte und immer derselbe Quotient [[f(x + 1) | f(x)]]: exponentiell, der Quotient ist a.
+> Gleich große x-Schritte und immer dieselbe Differenz: linear, die Differenz ist k.
+> Aus dem Graphen: c = f(0) ablesen, dann a = f(1) : f(0).
+
+**Achtung bei größeren Schritten:** Eine Exponentialfunktion hat f(0) = 5 und f(2) = 20. **Wie groß ist a?**
+
+[[Klick]]
+
+Von x = 0 nach x = 2 sind es zwei Schritte, also wird mit a² multipliziert:
+
+~ a² = 20 : 5 = 4, also a = 2
+
+Nicht a = 4: Das wäre der Faktor für zwei Schritte. Probe: f(2) = 5 · 2² = 20 ✓""")
+
+A('Übung 2: Erkennen und ablesen', ['m4-ex1-pruefen', 'm4-ex1-ablesen', 'm4-ex1-gleichung', 'm4-ex1-sprung'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild ex-tabelle]]
+
+| Begriff | Bedeutung |
+| f(x) = c · aˣ | Exponentialfunktion, c ≠ 0, a > 0 |
+| c = f(0) | Anfangswert, Schnittpunkt (0 | c) mit der senkrechten Achse |
+| a | Faktor pro Schritt: f(x + 1) = f(x) · a, f(x + h) = f(x) · aʰ |
+| Zunahme um p % | a = 1 + [[p | 100]] > 1 |
+| Abnahme um p % | a = 1 − [[p | 100]], also 0 < a < 1 |
+
+[[Bild ex-graphen]]
+
+| Aufgabe | Vorgehen |
+| h Schritte vorwärts | · aʰ |
+| h Schritte zurück | : aʰ |
+| exponentiell erkennen | gleich große x-Schritte, immer derselbe Quotient |
+| c und a ablesen | c = f(0), a = f(1) : f(0) |
+
+**Typische Fehler:** Bei einer Abnahme um 14 % den Faktor 0,14 statt 0,86 verwenden. „Sinkt auf“ und „sinkt um“ verwechseln. Bei zwei Schritten a statt a² nehmen. Glauben, der Graph schneide irgendwann die x-Achse.""")
+
+A('Selbsttest', ['m4-ex1-st-deuten', 'm4-ex1-st-2aus5', 'm4-ex1-st-luecke', 'm4-ex1-st-medikament'])
+
+PFADE.append({'id': 'v-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Sparbuch mit 10 000 € und 5 % (Animation), Tabelle vor und zurück, f(x) = c · aˣ, Prozent und Faktor, Graphen mit Reglern, exponentiell oder linear.',
+              'titel': 'Exponentialfunktionen: Grundlegende Eigenschaften',
+              'beschr': 'Lenas Sparbuch (10 000 €, 5 % p. a.): Tabelle vorwärts und zurück (· 1,05, · 1,05ʰ, : 1,05), Funktionsgleichung K(t) = 10 000 · 1,05ᵗ, '
+                        'allgemein f(x) = c · aˣ mit Anfangswert c und Faktor a, Prozent und Faktor („sinkt auf“ und „sinkt um“), Graphen für a > 1 und 0 < a < 1 mit Reglern, '
+                        'Asymptote, exponentiell oder linear erkennen, c und a ablesen (FA 5.1–5.4). Etwa 45 Minuten.',
+              'schritte': _s})
+
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 2
 PKNEU_M4 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -1318,3 +1525,9 @@ for _kurz, _titel, _zus, _ids in [
    ['m4-pk-lb-schnitt', 'm4-pk-lb-einsetzen', 'm4-pk-lb-k1', 'm4-pk-lb-k2', 'm4-pk-lb-k3', 'm4-pk-lb-2aus5', 'm4-pk-lb-luecke', 'm4-pk-lb-param', 'm4-pk-lb-zuord', 'm4-pk-lb-paramgl', 'm4-pk-lb-t2'])]:
     PAKETE.append({'id': 'pk-m4-' + _kurz, 'm': 4, 'v': PKV_M4, 'neu': PKNEU_M4, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
+# Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
+PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+               'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',
+               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Grundlegende Eigenschaften“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
+                         '(Tabelle vorwärts und zurück, Prozent und Faktor, Sparbuch, Wertverlust, Zweierschritte), dann Typ 1 zum Deuten und Zuordnen und eine Typ-2-Aufgabe.',
+               'aufgaben': ['m4-pk-ex1-tabelle', 'm4-pk-ex1-prozent', 'm4-pk-ex1-sparbuch', 'm4-pk-ex1-auto', 'm4-pk-ex1-sprung', 'm4-pk-ex1-2aus5', 'm4-pk-ex1-zuord', 'm4-pk-ex1-teich']})
