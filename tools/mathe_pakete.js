@@ -616,6 +616,24 @@
   ]
  },
  {
+  "id": "pk-m4-wf-grund",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
+  "beschr": "Passt zum Lernpfad „Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben (Umrechnungstabelle, Minutenzeiger, Werte mit Technologie), Werte am Einheitskreis, Typ 1 zu Graph, Eigenschaften und Verschiebung und eine Typ-2-Aufgabe zum Riesenrad.",
+  "aufgaben": [
+   "m4-pk-wf1-tabelle",
+   "m4-pk-wf1-uhr",
+   "m4-pk-wf1-rechner",
+   "m4-pk-wf1-werte",
+   "m4-pk-wf1-welche",
+   "m4-pk-wf1-2aus5",
+   "m4-pk-wf1-luecke",
+   "m4-pk-wf1-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,

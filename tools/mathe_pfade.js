@@ -1522,6 +1522,88 @@
   ]
  },
  {
+  "id": "v-m4-wf-grund",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Riesenrad, Einheitskreis, Bogenmaß mit Schnurstücken (Animation), Umrechnen in Tabellen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), Periode 2π, Technologie.",
+  "titel": "Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion",
+  "beschr": "Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**\n\n[[Bild wf-riesenrad]]\n\n[[Klick]]\n\nBei 30° hilft das rechtwinkelige Dreieck mit der Speiche als Hypotenuse: h = 30 · sin 30° = 15 m. Nach 150° ist die Gondel auf der anderen Seite, aber genauso hoch wie bei 30°, denn die Speiche schließt dort mit der Achse ebenfalls 30° ein. Also ist die Gondel wieder 15 m über der Achse, und tatsächlich liefert der Taschenrechner 30 · sin 150° = 15.\n\n| Drehwinkel | Höhe über der Achse |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\nBei 270° ist die Gondel ganz unten, 30 m unter der Achse. Das schreiben wir als −30 m. Nach 360° beginnt alles von vorne.\n\nIn diesem Lernpfad lernst du, was sin und cos für beliebige Winkel bedeuten, wie man Winkel im **Bogenmaß** misst und wie daraus die **Sinusfunktion** und die **Cosinusfunktion** entstehen."
+   },
+   {
+    "typ": "text",
+    "titel": "Sinus und Cosinus am Einheitskreis",
+    "text": "Ein rechtwinkeliges Dreieck hat keinen Winkel von 150°. **Was bedeutet dann sin 150°?**\n\n[[Klick]]\n\n[[Animation einheitskreis]]\n\nMan nimmt einen Kreis mit Radius 1, den **Einheitskreis**. Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Zu jedem Winkel gehört ein Punkt P am Kreis.\n\nFür Winkel zwischen 0° und 90° gibt es ein rechtwinkeliges Dreieck mit der Hypotenuse 1. Die Gegenkathete von α ist dann sin α, die Ankathete ist cos α. Also ist P = (cos α | sin α). Genau so legt man sin und cos für **jeden** Winkel fest.\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> Der Cosinus ist die x-Koordinate, der Sinus ist die y-Koordinate des Punktes P am Einheitskreis.\n\n| α | cos α | sin α |\n| 0° | 1 | 0 |\n| 90° | 0 | 1 |\n| 180° | −1 | 0 |\n| 270° | 0 | −1 |\n| 360° | 1 | 0 |\n\nDas Riesenrad ist ein Einheitskreis, 30-mal vergrößert. Darum gilt h = 30 · sin α für jeden Drehwinkel.\n\n**Kurz nachgedacht:** Ist sin 200° positiv oder negativ?\n\n[[Klick]]\n\nNegativ: Bei 200° liegt P im 3. Quadranten, also unter der x-Achse."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Bogenmaß",
+    "text": "Winkel misst du bisher in Grad. Die Zahl 360 für eine ganze Umdrehung ist aber willkürlich gewählt. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nEin Marienkäfer legt am Kreis Schnurstücke ab, jedes genau so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2 und so weiter. Um den ganzen Kreis passen 6 Stücke und noch ein kleiner Rest: genau 2π ≈ 6,28 Stücke, weil der Umfang 2π · r ist.\n\n[[Bild wf-bogen]]\n\n> **Bogenmaß**\n> ~ α = [[b | r]]\n> Der Winkel im Bogenmaß gibt an, wie oft der Radius in den Bogen passt: Bogenlänge geteilt durch Radius.\n> Am Einheitskreis (r = 1) ist der Winkel im Bogenmaß gleich der Länge des Bogens.\n> ~ 360° = 2π\n\nDie Einheit heißt Radiant (rad). Meist lässt man sie weg: Ein Winkel ohne Gradzeichen ist im Bogenmaß gemeint.\n\n**Kurz nachgedacht:** Wie viel Grad ist der Winkel 1 ungefähr?\n\n[[Klick]]\n\n360° : 2π ≈ 57,3°. Der Winkel 1 ist also etwas kleiner als 60°."
+   },
+   {
+    "typ": "text",
+    "titel": "Grad und Bogenmaß umrechnen",
+    "text": "Ein runder Kuchen wird in 6 gleich große Stücke geschnitten. **Wie groß ist der Winkel eines Stücks in Grad und im Bogenmaß?**\n\n[[Klick]]\n\n360° : 6 = 60° und 2π : 6 = [[π | 3]] ≈ 1,05.\n\nWeil 180° dasselbe ist wie π, kannst du jeden Winkel umrechnen:\n\n| Grad | Bogenmaß |\n| 0° | 0 |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n> **Umrechnen**\n> ~ Bogenmaß = Grad · [[π | 180°]]\n> ~ Grad = Bogenmaß · [[180° | π]]\n> In Worten: 180° entsprechen π. Von Grad ins Bogenmaß multipliziert man mit π und dividiert durch 180°, vom Bogenmaß in Grad umgekehrt.\n\nEin Beispiel in die andere Richtung: 2,5 im Bogenmaß sind 2,5 · [[180° | π]] ≈ 143,2°.\n\nAm Taschenrechner stellst du dafür den Modus ein: DEG für Grad, RAD für Bogenmaß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Bogenmaß",
+    "aufgaben": [
+     "m4-wf1-tabelle",
+     "m4-wf1-pizza",
+     "m4-wf1-rad",
+     "m4-wf1-zuord",
+     "m4-wf1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Einheitskreis zur Sinusfunktion",
+    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Cosinusfunktion",
+    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Periode 2π und Werte mit Technologie",
+    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch** mit der **Periode** 2π.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n> Nach einer ganzen Umdrehung, also nach 2π, wiederholen sich alle Werte.\n\nWerte wie sin(2) berechnest du mit Technologie. Wichtig: Es muss im Bogenmaß gerechnet werden.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(2) eingeben, dann ≈ drücken. Ohne Gradzeichen rechnet GeoGebra im Bogenmaß, mit Gradzeichen in Grad. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Bogenmaß stellen. sin(2) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus RAD einstellen. |\n\nErgebnis: sin(2) ≈ 0,909.\n\n**Typischer Fehler:** Der Rechner steht auf Grad. Dann kommt sin(2°) ≈ 0,035 heraus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Sinus und Cosinus",
+    "aufgaben": [
+     "m4-wf2-werte",
+     "m4-wf2-graph",
+     "m4-wf2-rechner",
+     "m4-wf2-riesenrad",
+     "m4-wf2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild wf-ueberblick]]\n\n| Begriff | Bedeutung |\n| Einheitskreis | cos x ist die x-Koordinate, sin x die y-Koordinate des Punktes P |\n| Bogenmaß | α = [[b | r]], Bogenlänge geteilt durch Radius |\n| Umrechnen | 180° = π, also · [[π | 180°]] oder · [[180° | π]] |\n| Periode | 2π, also sin(x + 2π) = sin(x) |\n| Verschiebung | cos(x) = sin(x + [[π | 2]]) |\n\n| x | sin x | cos x |\n| 0 | 0 | 1 |\n| [[π | 2]] | 1 | 0 |\n| π | 0 | −1 |\n| [[3π | 2]] | −1 | 0 |\n| 2π | 0 | 1 |\n\n**Typische Fehler:** Den Rechner auf Grad lassen, obwohl im Bogenmaß gerechnet wird. Beim Umrechnen [[π | 180°]] und [[180° | π]] vertauschen. Die Verschiebung nach links mit „nach rechts“ verwechseln."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-wf-st-bogen",
+     "m4-wf-st-zuord",
+     "m4-wf-st-luecke",
+     "m4-wf-st-ventil"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m5-grundbegriffe",
   "m": 5,
   "v": 3,
