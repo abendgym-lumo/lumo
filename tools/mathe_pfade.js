@@ -1,6 +1,198 @@
 /* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
  {
+  "id": "v-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "titel": "Rechnen mit ganzen Zahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf deinem Konto stehen −40 €. Du bekommst 100 € zurücküberwiesen, dann wird die Stromrechnung mit 85 € abgebucht. **Wie hoch ist dein Kontostand danach?**\n\n[[Klick]]\n\n| Buchung | Kontostand |\n| Anfang | −40 € |\n| + 100 € | 60 € |\n| − 85 € | −25 € |\n\nAm nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**\n\n[[Klick]]\n\nEr steigt um 20 €. Eine Schuld wegnehmen ist so gut wie Geld bekommen:\n\n~ −25 − (−20) = −25 + 20\n~ = −5\n\nIn diesem Lernpfad rechnest du mit negativen Zahlen, zuerst im Kopf, dann mit Technologie. Wir beginnen ganz von vorne, du brauchst kein Vorwissen.\n\n**Wo kommt das bei der Matura vor?** Es gibt eigene Aufgaben dazu (Grundkompetenz AG 1.1). Vor allem brauchst du es aber nebenbei: beim Einsetzen in Formeln und beim Berechnen von Änderungen. Ein falsches Vorzeichen kostet dort leicht den ganzen Punkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Negative Zahlen auf der Zahlengeraden",
+    "text": "**Was ist kleiner: −8 oder −3?** Denk an die Temperatur.\n\n[[Klick]]\n\n[[Bild gz-gerade]]\n\n−8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.\n\n| Begriff | Beispiel |\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … |\n| ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |\n| Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |\n| Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |\n\nFür den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.\n\n**Ist −a immer eine negative Zahl?**\n\n[[Klick]]\n\nNein. −a ist die Gegenzahl von a. Für a = −5 ist −a = 5, also positiv."
+   },
+   {
+    "typ": "text",
+    "titel": "Addieren und Subtrahieren",
+    "text": "Plus und Minus sind Wege auf der Zahlengeraden. **In welche Richtung gehst du bei 3 − (−4)?**\n\n[[Klick]]\n\n[[Animation zgerade]]\n\nDas Muster in der Tabelle zeigt, warum es nach rechts geht:\n\n| Rechnung | Ergebnis |\n| 5 − 2 | 3 |\n| 5 − 1 | 4 |\n| 5 − 0 | 5 |\n| 5 − (−1) | 6 |\n| 5 − (−2) | 7 |\n\nDu ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.\n\n> **Rechenzeichen und Vorzeichen**\n> ~ a + (−b) = a − b\n> ~ a − (−b) = a + b\n> In Worten: Eine negative Zahl addieren heißt subtrahieren. Eine negative Zahl subtrahieren heißt addieren.\n\n**Berechne −7 + 4 und −7 − 4.**\n\n[[Klick]]\n\n~ −7 + 4 = −3\n~ −7 − 4 = −11\n\nBei −7 − 4 gehst du von −7 aus noch weiter nach links. Das Ergebnis einer Addition heißt **Summe**, das Ergebnis einer Subtraktion heißt **Differenz**."
+   },
+   {
+    "typ": "text",
+    "titel": "Änderungen berechnen",
+    "text": "In der Früh hat es −6 °C, zu Mittag 3 °C. **Um wie viel Grad ist die Temperatur gestiegen?**\n\n[[Klick]]\n\n[[Bild gz-thermo]]\n\n~ 3 − (−6) = 3 + 6\n~ = 9\n\nDie Temperatur ist um 9 °C gestiegen.\n\n> **Änderung**\n> ~ Änderung = neuer Wert − alter Wert\n> Positiv heißt: Der Wert ist gestiegen. Negativ heißt: Der Wert ist gesunken.\n\nBis zum Abend sinkt die Temperatur von 3 °C auf −4 °C. **Berechne die Änderung.**\n\n[[Klick]]\n\n~ −4 − 3 = −7\n\nDie Temperatur ist um 7 °C gesunken.\n\n**Bei der Matura** heißt das „absolute Änderung“ (Grundkompetenz AN 1.1). Du rechnest dort genauso: neu minus alt. Die Reihenfolge ist wichtig, sonst stimmt das Vorzeichen nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Addieren, Subtrahieren, Änderungen",
+    "aufgaben": [
+     "m1-gz1-serie",
+     "m1-gz1-konto",
+     "m1-gz1-aenderung",
+     "m1-gz1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Multiplizieren und Dividieren",
+    "text": "Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**\n\n[[Klick]]\n\nSchau dir zuerst ein Muster mit kleineren Zahlen an:\n\n| Rechnung | Ergebnis |\n| 2 · (−3) | −6 |\n| 1 · (−3) | −3 |\n| 0 · (−3) | 0 |\n| (−1) · (−3) | 3 |\n| (−2) · (−3) | 6 |\n\nVon Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.\n\n> **Vorzeichenregel für mal und durch**\n> | Vorzeichen der beiden Zahlen | Ergebnis |\n> | gleich | positiv |\n> | verschieden | negativ |\n\n**Berechne (−12) : (−3) und 20 : (−5).**\n\n[[Klick]]\n\n~ (−12) : (−3) = 4\n~ 20 : (−5) = −4\n\nDie Regel gilt nur für mal und durch. Bei −2 − 3 = −5 hilft sie nicht, das ist ein Weg nach links.\n\n**Durch null kann man nicht dividieren.** Bei 5 : 0 müsste eine Zahl mal 0 wieder 5 ergeben, und die gibt es nicht. Umgekehrt geht es: 0 : 5 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Hochzahlen und Vorzeichen",
+    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3.\n\n| Rechnung | Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mal, durch, hoch",
+    "aufgaben": [
+     "m1-gz2-serie",
+     "m1-gz2-hoch",
+     "m1-gz2-abo",
+     "m1-gz2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt zuerst?",
+    "text": "Zwei Personen berechnen 2 + 3 · (−4). Eine bekommt −20, die andere −10. **Wer hat recht?**\n\n[[Klick]]\n\nRichtig ist −10, denn mal kommt vor plus: 2 + (−12) = −10.\n\n> **Reihenfolge**\n> | Schritt | Was? |\n> | 1 | Klammern |\n> | 2 | Hochzahlen |\n> | 3 | mal und durch, von links nach rechts |\n> | 4 | plus und minus, von links nach rechts |\n\n**Berechne 5 − 2 · (1 − 4)².** Schreib in jede Zeile nur einen Schritt.\n\n[[Klick]]\n\n~ 5 − 2 · (1 − 4)² = 5 − 2 · (−3)²\n~ = 5 − 2 · 9\n~ = 5 − 18\n~ = −13\n\nDer häufigste Fehler ist, mit 5 − 2 = 3 zu beginnen. Die 2 gehört aber zum Malzeichen.\n\n**Von links nach rechts** ist wichtig, wenn gleichrangige Zeichen vorkommen: 10 − 4 − 3 = 6 − 3 = 3 und 24 : 4 · 2 = 6 · 2 = 12."
+   },
+   {
+    "typ": "text",
+    "titel": "Einsetzen wie bei der Matura",
+    "text": "Bei der Matura setzt du oft eine Zahl in eine Formel ein. Ein Beispiel: y = x² − 3 · x + 1. **Berechne y für x = −2.**\n\n[[Klick]]\n\n~ y = (−2)² − 3 · (−2) + 1\n~ = 4 + 6 + 1\n~ = 11\n\n> **Einsetzen**\n> Ersetze den Buchstaben durch die Zahl. Eine negative Zahl setzt du immer in Klammern ein.\n\nOhne Klammern entsteht −2² = −4 statt (−2)² = 4, und das Ergebnis ist falsch.\n\nMit gerundeten Zahlen prüfst du ein Ergebnis im Kopf. Der Rechner zeigt für 19 · (−31) die Zahl 589. **Kann das stimmen?**\n\n[[Klick]]\n\nNein, denn 20 · (−30) = −600. Das Ergebnis muss negativ sein und in der Nähe von −600 liegen. Richtig ist −589."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Reihenfolge und Einsetzen",
+    "aufgaben": [
+     "m1-gz3-serie",
+     "m1-gz3-einsetzen",
+     "m1-gz3-richtig",
+     "m1-gz3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |\n| Änderung | neu minus alt: 3 − (−6) = 9 |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gz-st-serie",
+     "m1-gz-st-rechenop",
+     "m1-gz-st-summe",
+     "m1-gz-st-wetter",
+     "m1-gz-st-quiz"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "titel": "Brüche und Dezimalzahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**\n\n[[Klick]]\n\n| Ausgabe | Rechnung | Betrag |\n| Miete | 2 400 : 3 | 800 € |\n| Lebensmittel | 2 400 : 4 | 600 € |\n| übrig | 2 400 − 1 400 | 1 000 € |\n\n**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?\n\n[[Klick]]\n\nNein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ein Bruch bedeutet",
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+   },
+   {
+    "typ": "text",
+    "titel": "Erweitern und Kürzen",
+    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Brüche verstehen",
+    "aufgaben": [
+     "m1-br1-kuerzen",
+     "m1-br1-zwoelftel",
+     "m1-br1-teil",
+     "m1-br1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche addieren und subtrahieren",
+    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche multiplizieren",
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche dividieren",
+    "text": "Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**\n\n[[Klick]]\n\n[[Bild br-glas]]\n\nEs sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:\n\n~ 3 : [[1 | 4]] = 3 · 4\n~ = 12\n\nDurch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].\n\n> **Dividieren**\n> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]\n> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.\n\n**Berechne [[3 | 4]] : [[2 | 5]].**\n\n[[Klick]]\n\n~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]\n~ = [[15 | 8]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mit Brüchen rechnen",
+    "aufgaben": [
+     "m1-br2-strich",
+     "m1-br2-punkt",
+     "m1-br2-torte",
+     "m1-br2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bruch und Dezimalzahl",
+    "text": "**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**\n\n[[Klick]]\n\nDividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].\n\nEine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:\n\n~ 0,75 = [[75 | 100]] = [[3 | 4]]\n~ 0,009 = [[9 | 1000]]\n\n| Bruch | Dezimalzahl | Art |\n| [[1 | 2]] | 0,5 | endlich |\n| [[3 | 8]] | 0,375 | endlich |\n| [[1 | 3]] | 0,[[.3]] | periodisch |\n| [[1 | 6]] | 0,1[[.6]] | periodisch |\n\nDer Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.\n\n> **Bruch und Dezimalzahl**\n> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.\n> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.\n\n**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Dezimalzahlen rechnen und runden",
+    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | So geht es im Kopf |\n| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Dezimalzahlen und Runden",
+    "aufgaben": [
+     "m1-br3-um",
+     "m1-br3-rechnen",
+     "m1-br3-runden",
+     "m1-br3-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-br-st-serie",
+     "m1-br-st-2aus5",
+     "m1-br-st-kehr",
+     "m1-br-st-lohn",
+     "m1-br-st-kurs"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-qg-sonder",
   "m": 3,
   "v": 1,
@@ -1155,8 +1347,8 @@
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
+  "v": 4,
+  "neu": "Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -1192,12 +1384,12 @@
    {
     "typ": "text",
     "titel": "Das Skalarprodukt",
-    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3\n~ = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
    },
    {
     "typ": "text",
     "titel": "Was bedeutet welche Rechnung?",
-    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> Vektor plus oder minus Vektor ergibt einen Vektor. Zahl mal Vektor ergibt einen Vektor. Vektor mal Vektor (Skalarprodukt) ergibt eine Zahl."
+    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 35 · 2 + 20 · 1 + 10 · 3 = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> | Rechnung | Ergebnis |\n> | Vektor + Vektor | ein Vektor |\n> | Vektor − Vektor | ein Vektor |\n> | Zahl · Vektor | ein Vektor |\n> | Vektor · Vektor (Skalarprodukt) | eine Zahl |"
    },
    {
     "typ": "aufgaben",
@@ -1211,7 +1403,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren, Subtrahieren | koordinatenweise, z. B. [[→D]] − [[→M]] = [[vek −5; 5; −2]] |\n| Vielfaches r · [[→a]] | jede Koordinate mal r, das Ergebnis ist ein Vektor |\n| Skalarprodukt [[→a]] · [[→b]] | a₁ · b₁ + a₂ · b₂ + …, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren | koordinatenweise: [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]] |\n| Subtrahieren | koordinatenweise: [[vek a₁; a₂; a₃]] − [[vek b₁; b₂; b₃]] = [[vek a₁ − b₁; a₂ − b₂; a₃ − b₃]] |\n| Vielfaches | jede Koordinate mal r: r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]], das Ergebnis ist ein Vektor |\n| Skalar­produkt | [[vek a₁; a₂; a₃]] · [[vek b₁; b₂; b₃]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
    },
    {
     "typ": "aufgaben",
@@ -1489,8 +1681,8 @@
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 6,
+  "neu": "Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -1522,12 +1714,12 @@
    {
     "typ": "text",
     "titel": "Liegt ein Punkt auf der Geraden?",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate:\n\n| | Boje B = (11 | 13) | Insel I = (5 | 7) |\n| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |\n| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |\n| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Liegt die Insel I = (5 | 7) genau auf dem Kurs des Boots? Und die Boje B = (11 | 13)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate.\n\n**Insel I = (5 | 7):**\n\n~ [[vek 5; 7]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 7 = 1 + 4t, also t = 1,5\n\nDie beiden Koordinaten ergeben verschiedene Werte für t. Die Insel liegt nicht auf g, kurz: I ∉ g. Das Boot fährt an der Insel vorbei.\n\n[[Klick]]\n\n**Boje B = (11 | 13):**\n\n~ [[vek 11; 13]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 11 = 2 + 3t, also t = 3\n~ 13 = 1 + 4t, also t = 3\n\nBeide Koordinaten ergeben t = 3. Die Boje liegt auf g, kurz: B ∈ g. Das Boot erreicht sie 3 Stunden nach 10 Uhr, also um 13 Uhr.\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n> | Schreibweise | Bedeutung |\n> | B ∈ g | B liegt auf g. |\n> | I ∉ g | I liegt nicht auf g. |\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
    },
    {
     "typ": "text",
     "titel": "Bewegungsaufgaben",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er ist der **Geschwindigkeitsvektor**, seine Länge die Geschwindigkeit:\n> ~ X = P + t · [[→v]], Geschwindigkeit |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
    },
    {
     "typ": "aufgaben",
@@ -1541,7 +1733,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor |\n| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB |\n| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen |\n| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t |\n| Bewegung | t in Zeiteinheiten: [[→r]] ist der Geschwindigkeits­vektor, |[[→r]]| die Geschwindigkeit |\n\n**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor [[Skizze wk-param]] |\n| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB [[Skizze wk-strecke]] |\n| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen [[Skizze wk-eindeutig]] |\n| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t, dann Q ∈ g; verschiedene t, dann R ∉ g [[Skizze wk-punkt]] |\n| Bewegung | t in Zeiteinheiten: Richtungs­vektor = Geschwindigkeits­vektor [[→v]], Geschwindigkeit |[[→v]]| [[Skizze wk-bewegung]] |\n\n**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten."
    },
    {
     "typ": "aufgaben",
@@ -1557,8 +1749,8 @@
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
+  "v": 5,
+  "neu": "Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -1570,12 +1762,12 @@
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium**: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]? Du kennst es aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
     "titel": "Parallel oder ident?",
-    "text": "Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der einen Geraden zufällig auch auf der anderen?\n\n[[Bild lage-pi]]\n\nMan setzt den Punkt in g ein und rechnet t aus beiden Koordinaten aus:\n\n| Punkt | t aus beiden Koordinaten | Folgerung |\n| K von k | t = 0 und t = 1 | k ist parallel zu g, nicht ident: kein Schnittpunkt |\n| R von m | t = 1 und t = 1 | m ist ident mit g: unendlich viele gemeinsame Punkte |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "text": "Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -1599,7 +1791,7 @@
    {
     "typ": "text",
     "titel": "Schneiden im rechten Winkel",
-    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
+    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan prüft mit dem **Orthogonalitätskriterium**: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)\n~ = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist\n\n~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)\n~ = 6 − 16 = −10\n\nDas Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.\n\nDas Orthogonalitätskriterium kennst du aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]"
    },
    {
     "typ": "aufgaben",
@@ -1613,7 +1805,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -2857,8 +3049,8 @@
  {
   "id": "v-m5-geraden3d",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "v": 4,
+  "neu": "Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
   "titel": "Geraden im Raum",
   "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.",
   "schritte": [
@@ -2880,7 +3072,7 @@
    {
     "typ": "text",
     "titel": "Bewegungen im Raum",
-    "text": "Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+    "text": "Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n> Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
    },
    {
     "typ": "aufgaben",
@@ -9559,173 +9751,90 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
-  "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "v": 8,
+  "neu": "Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu. Fassung 6: Simulation wie in M6. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "titel": "Beschreibende Statistik",
+  "beschr": "Häufigkeiten und Diagramme, Histogramm, Mittelwert, Median, Modus, Quartile und Boxplot, Standardabweichung (WS 1.1 bis 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
-    "graphs": [
-     {
-      "x": "Lernzeit in Stunden pro Woche",
-      "y": "",
-      "xmin": 0,
-      "xmax": 12,
-      "ymin": 0,
-      "ymax": 2,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "p": [
-         [
-          2,
-          1
-         ],
-         [
-          4,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4,
-          0.5
-         ],
-         [
-          7,
-          0.5
-         ],
-         [
-          7,
-          1.5
-         ],
-         [
-          4,
-          1.5
-         ],
-         [
-          4,
-          0.5
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          5,
-          0.5
-         ],
-         [
-          5,
-          1.5
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          7,
-          1
-         ],
-         [
-          10,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          2,
-          0.7
-         ],
-         [
-          2,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          10,
-          0.7
-         ],
-         [
-          10,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 1.3,
-        "t": "Min",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 4,
-        "y": 1.5,
-        "t": "q₁",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 5,
-        "y": 1.5,
-        "t": "Median",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 7,
-        "y": 1.5,
-        "t": "q₃",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 10,
-        "y": 1.3,
-        "t": "Max",
-        "pos": "o",
-        "punkt": false
-       }
-      ],
-      "unter": "In der Box liegen die mittleren 50 % der Werte. Spannweite 10 − 2 = 8 Stunden."
-     }
-    ]
+    "titel": "Häufigkeiten und Diagramme",
+    "text": "20 Studierende wurden gefragt, wie sie zur Schule kommen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1. **Wie groß ist der Anteil der Busfahrer:innen, und wie groß wird ihr Sektor im Kreisdiagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nBei Messwerten wie Anfahrtszeiten fasst man **Klassen** zusammen, z. B. [10; 20[ (von 10 bis unter 20 Minuten). Sind die Klassen verschieden breit, ist im **Histogramm** die **Fläche** jeder Säule die Häufigkeit:\n\n| Klasse | H | Höhe = H : Breite |\n| [0; 10[ | 2 | 0,2 |\n| [10; 20[ | 5 | 0,5 |\n| [20; 30[ | 7 | 0,7 |\n| [30; 40[ | 3 | 0,3 |\n| [40; 60[ | 3 | 0,15 |\n| Summe | 20 | |\n\n[[Animation histogramm]]\n\n> **Häufigkeiten und Diagramme**\n> | Begriff | Bedeutung |\n> | absolute Häufigkeit H | Anzahl der Werte mit dieser Ausprägung |\n> | relative Häufigkeit h | Anteil an allen n Werten |\n> ~ h = [[H | n]]\n> Im Kreisdiagramm ist der Winkel des Sektors h · 360°.\n> Im Histogramm ist die Fläche der Säule die Häufigkeit der Klasse:\n> ~ Höhe = [[H | Klassenbreite]]\n\n**Kurz nachgedacht:** Eine Schule wirbt: „Die Zufriedenheit ist von 82 % auf 86 % gestiegen.“ Im Werbe-Diagramm ist die Säule für 2026 dreimal so hoch wie die für 2025. Ist die Zufriedenheit stark gestiegen?\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Die Achse beginnt erst bei 80 %, darum wirkt der Unterschied riesig. Der Anteil ist nur um 4 Prozentpunkte gestiegen, das sind relativ [[4 | 82]] ≈ 4,9 % mehr."
    },
    {
     "typ": "text",
+    "titel": "Mittelwert, Median und Modus",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nDie Summe ist 20 600 €.\n~ x̄ = [[20 600 | 5]] = 4 120 €\n\nMedian: der mittlere Wert der geordneten Liste, also 2 200 €.\n\nDer Median beschreibt die Gruppe hier besser: 4 von 5 Personen verdienen viel weniger als 4 120 €. Der Ausreißer 12 000 € zieht das arithmetische Mittel nach oben, den Median nicht.\n\n[[Klick]]\n\n**Mit Häufigkeiten:** Notenspiegel einer Schularbeit mit 20 Studierenden. **Berechne Mittelwert, Median und Modus.**\n\n| Note | Anzahl | Note · Anzahl |\n| 1 | 3 | 3 |\n| 2 | 5 | 10 |\n| 3 | 8 | 24 |\n| 4 | 3 | 12 |\n| 5 | 1 | 5 |\n| Summe | 20 | 54 |\n\n[[Klick]]\n\n~ x̄ = [[54 | 20]] = 2,7\n\nMedian: Bei 20 Noten liegen der 10. und der 11. Wert in der Mitte. Die Plätze 1 bis 3 haben die Note 1, 4 bis 8 die Note 2, 9 bis 16 die Note 3. Beide mittleren Werte sind 3, der Median ist 3.\n\nModus: Die Note 3 kommt am häufigsten vor (8-mal).\n\n> **Mittelwert, Median und Modus**\n> | Kennzahl | so bestimmt man sie |\n> | arithmetisches Mittel x̄ | Summe aller Werte durch ihre Anzahl n |\n> | Median | mittlerer Wert der geordneten Liste, bei gerader Anzahl das Mittel der beiden mittleren |\n> | Modus | häufigster Wert |\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> ~ Summe aller Werte = n · x̄\n> Ein Ausreißer verändert das arithmetische Mittel stark, den Median kaum.\n\n**Kurz nachgedacht:** Zu den 5 Personen mit 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 € kommt eine sechste mit 2 600 €. Wie ändern sich Mittelwert und Median?\n\n[[Klick]]\n\n~ x̄ = [[20 600 + 2 600 | 6]]\n~ = [[23 200 | 6]] ≈ 3 866,67 €\n\nDer Median ist jetzt das Mittel der beiden mittleren Werte 2 200 € und 2 300 €, also 2 250 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Quartile und Boxplot",
+    "text": "Die Boxplots zeigen die Anfahrtszeiten von 20 Studierenden im Herbst (5 | 15 | 24,5 | 31 | 55) und im Winter (10 | 20 | 30 | 40 | 70), jeweils Min | q₁ | Median | q₃ | Max in Minuten.\n\n[[Bild boxvergleich]]\n\nBehauptung: **Im Winter brauchen alle länger als im Herbst.** Stimmt das?\n\n[[Klick]]\n\nDas kann man aus den Boxplots nicht ablesen. Ein Boxplot zeigt keine einzelnen Personen, nur Anteile:\n\n| | Herbst | Winter |\n| Median | 24,5 min | 30 min |\n| Quartils­abstand | 31 − 15 = 16 min | 40 − 20 = 20 min |\n| Spannweite | 55 − 5 = 50 min | 70 − 10 = 60 min |\n\nIm Winter braucht mindestens die Hälfte 30 Minuten oder länger. Im Herbst braucht mindestens die Hälfte höchstens 24,5 Minuten. Die Fahrzeiten sind im Winter also eher länger und streuen stärker, aber einzelne Personen können im Winter schneller sein.\n\n> **Quartile und Boxplot**\n> | Kennzahl | Bedeutung |\n> | q₁ (1. Quartil) | mindestens 25 % der Werte sind ≤ q₁ |\n> | Median | mindestens 50 % der Werte sind ≤ Median, mindestens 50 % sind ≥ Median |\n> | q₃ (3. Quartil) | mindestens 75 % der Werte sind ≤ q₃ |\n> q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte (bei ungerader Anzahl ohne den Median).\n> Der Boxplot zeigt Min, q₁, Median, q₃ und Max. In der Box liegt die mittlere Hälfte der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁"
+   },
+   {
+    "typ": "text",
+    "titel": "Streuung: Standardabweichung",
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √s²\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurz-Check",
+    "aufgaben": [
+     "m8-ws-mittel-median",
+     "m-stat-median",
+     "m8-ws-kc-streuung"
+    ],
+    "praes": false
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgaben mit Kontext",
+    "aufgaben": [
+     "m8-ws-tr-verspaetung",
+     "m8-ws-tr-noten",
+     "m8-ws-tr-lauf"
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Matura-Training",
+    "aufgaben": [
+     "m8-ws-kennzahl",
+     "m8-ws-boxplot",
+     "m8-ws-mt-boxvergleich",
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-mt-t2-akkus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.",
+  "titel": "Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert und Standardabweichung, Binomialverteilung (WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nPasch: [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\nMindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
+    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nSechser-Pasch: Pfad Sechser, Sechser.\n~ P(6, 6) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\n\nE sei „mindestens ein Sechser“. Das Gegenereignis ist „kein Sechser“, der Pfad kein Sechser, kein Sechser.\n~ P(E) = 1 − [[5 | 6]] · [[5 | 6]]\n~ = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Wahrscheinlichkeiten berechnen**\n> Laplace, wenn alle Ausgänge gleich wahrscheinlich sind:\n> ~ P(E) = [[günstige Ausgänge | mögliche Ausgänge]]\n> **Multiplikationsregel:** Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert.\n> **Additionsregel:** Die Wahrscheinlichkeiten mehrerer Pfade werden addiert.\n> Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Stufe zu Stufe.\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)"
+   },
+   {
+    "typ": "text",
+    "titel": "Zufallsvariable und Erwartungswert",
+    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
    },
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten, und wie wahrscheinlich sind genau 2 Treffer?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nX = Anzahl der Treffer, n = 10, p = 0,25.\n~ E(X) = n · p = 10 · 0,25 = 2,5\n~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸ ≈ 0,282\n\n[[10 über 2]] = 45 ist die Anzahl der Möglichkeiten, welche 2 der 10 Fragen die Treffer sind.\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, false) liefert P(X = 2) ≈ 0,282. Mit true statt false erhält man P(X ≤ 2) ≈ 0,526 (englisch BinomialDist). Beim TI-Nspire: binomPdf(10, 0.25, 2) bzw. binomCdf(10, 0.25, 0, 2).\n\n> **Binomialverteilung**\n> X zählt die Erfolge bei n gleichen, unabhängigen Versuchen mit nur zwei Ausgängen (Erfolg oder Misserfolg) und gleicher Erfolgswahrscheinlichkeit p.\n> ~ P(X = k) = [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ\n> ~ E(X) = n · p\n> ~ σ = √(n · p · (1 − p))\n> | gesucht | so rechnet man |\n> | höchstens 2 | P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) |\n> | mindestens 1 | P(X ≥ 1) = 1 − P(X = 0) |\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -9798,23 +9907,21 @@
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ws-mittel-median",
-     "m-stat-median",
-     "m8-ws-gegen"
+     "m8-ws-gegen",
+     "m8-ws-kc-erw"
     ],
     "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Mittel reagiert auf Ausreißer, der Median nicht. Boxplot: Min, q₁, Median, q₃, Max\n> Laplace: günstige durch mögliche. Pfad: multiplizieren, mehrere Pfade: addieren\n> mindestens einmal = 1 − keinmal\n> Binomialverteilung: P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ, E(X) = n · p, σ = √(n · p · (1 − p))\n\n**Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
+    "text": "| Gesucht | So geht es |\n| Laplace | P(E) = [[günstige Ausgänge | mögliche Ausgänge]] |\n| Pfad im Baum | Wahrscheinlichkeiten multiplizieren |\n| mehrere Pfade | Pfad­wahrscheinlich­keiten addieren |\n| mindestens einmal | 1 − P(keinmal) |\n| Erwartungs­wert | E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + … |\n| Standard­abweichung | σ = √V(X), V(X) = (k₁ − μ)² · P(X = k₁) + … |\n| faires Spiel | E(Auszahlung) = Einsatz |\n| binomial­verteilt | n unabhängige Versuche, gleiches p, Erfolg oder Misserfolg |\n| P(X = k) | [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ |\n| E(X) und σ | E(X) = n · p, σ = √(n · p · (1 − p)) |\n\n**Matura-Tipp:** Bei Termen wie [[10 über 3]] · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
    },
    {
     "typ": "aufgaben",
     "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
      "m8-ws-kontext-heuschnupfen",
-     "m8-ws-tr-verspaetung",
      "m8-ws-tr-ampeln",
      "m8-ws-tr-flug"
     ]
@@ -9823,12 +9930,12 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-boxplot",
      "m6-b-modell",
      "m6-b-term",
      "m8-ws-binom-erw",
-     "m8-ws-binom-param"
+     "m8-ws-binom-param",
+     "m8-ws-mt-fair-param",
+     "m8-ws-mt-t2-kontrolle"
     ]
    }
   ]

@@ -200,6 +200,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .task .atx{display:block}
 .task .atab{margin:8px 0}
 .pgraph{margin:8px 0 14px}
+.tskz{display:block;max-width:190px;margin:6px auto 2px}.tskz svg{display:block;width:100%;height:auto}
 .anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#17703d;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
 @media(min-width:900px){.tevor{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding-right:4px}}
 .tevor:focus-visible{outline:3px solid #1f4e9e;outline-offset:2px}
@@ -6214,6 +6215,42 @@ function mbN(x,y,parts,c,a){const s=16,ws=t=>[...t].reduce((w,ch)=>w+MBW(ch)*s,0
   const it=parts.map(p=>{const v=p[0]==='→',t=v?p.slice(1):p;return{v,t,ww:v?Math.max(ws(t),t.replace(/ /g,'').length*s*0.56)+2:ws(t)}});
   const w=it.reduce((q,r)=>q+r.ww,0);let x0=a==='end'?x-w:a==='middle'?x-w/2:x,o='';
   it.forEach(q=>{if(q.v)o+=vkName(x0,y,q.t,{s,c,b:1,a:'start'});else{const lead=q.t.match(/^\s*/)[0].length*0.28*s,tt=q.t.trim();if(tt)o+=svgT(x0+lead,y,tt,{s,c,b:1,a:'start',bg:'#fff'})}x0+=q.ww});return o}
+/* ---------- patch174 (Johannes 27.12., 21:06 und 21:11): kleine Skizzen direkt in den Zeilen von „Das Wichtigste“ ----------
+   [[Skizze name]] in einer Tabellenzelle zeigt BILDER[name] klein (höchstens 170 px breit) unter dem Text. wkSk zeichnet die Skizzen 'wk-…'. */
+/* patch175: größere Schrift, weil die Skizzen klein angezeigt werden */
+function wkN(x,y,parts,c,a,sz){const s=sz||20,ws=t=>[...t].reduce((w,ch)=>w+MBW(ch)*s,0);
+  const it=parts.map(p=>{const v=p[0]==='→',t=v?p.slice(1):p;return{v,t,ww:v?Math.max(ws(t),t.replace(/ /g,'').length*s*0.56)+2:ws(t)}});
+  const w=it.reduce((q,r)=>q+r.ww,0);let x0=a==='end'?x-w:a==='middle'?x-w/2:x,o='';
+  it.forEach(q=>{if(q.v)o+=vkName(x0,y,q.t,{s,c,b:1,a:'start'});else{const tt=q.t.trim(),lead=q.t.match(/^\s*/)[0].length*0.28*s;if(tt)o+=svgT(x0+lead,y,tt,{s,c,b:1,a:'start',bg:'#fff'})}x0+=q.ww});return o}
+function wkSk(n){const ca='#1f4e9e',cb='#c05a00',cg='#1e8449',cr='#c0392b',gr='#555';let s='';
+  const F=mbF(24,12,100),pf=(a,b,c,w,d)=>vkPf(F.X,F.Y,a,b,c,w||3.2,d),pk=(p,t,pos,c)=>{const x=F.X(p[0]),y=F.Y(p[1]),d={o:[0,-11,'middle'],u:[0,24,'middle'],l:[-10,6,'end'],r:[10,6,'start'],ol:[-8,-9,'end'],or:[8,-9,'start'],ul:[-8,21,'end'],ur:[8,21,'start']}[pos||'ol'];return`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${c||'#222'}"/>`+(t?abT(x+d[0],y+d[1],t,{s:19,a:d[2],c:c||'#222'}):'')},li=(a,b,c,w,d)=>svgL(F.X(a[0]),F.Y(a[1]),F.X(b[0]),F.Y(b[1]),c,w||2,d);
+  const ad=(p,v,r)=>[p[0]+(r==null?1:r)*v[0],p[1]+(r==null?1:r)*v[1]],tx=(p,t,dx,dy,o)=>abT(F.X(p[0])+dx,F.Y(p[1])+dy,t,Object.assign({s:19},o||{}));
+  if(n==='wk-param'){const P=[2.2,1.0],r=[2.4,0.8];
+    s+=li(ad(P,r,-0.85),ad(P,r,3.1),'#333',2)+pf(P,ad(P,r),ca,3.4)+pk(P,'P','ul')+wkN(F.X(3.4)-4,F.Y(1.4)-12,['→r'],ca,'end')+tx(ad(P,r,3.1),'g',-2,22,{a:'end'});return s}
+  if(n==='wk-strecke'){const A=[2.0,1.0],B=[7.2,2.9],d=[B[0]-A[0],B[1]-A[1]];
+    s+=li(ad(A,d,-0.35),ad(A,d,1.45),'#999',1.6,'5 4')+li(A,B,cb,4.4)+pk(A,'A','ul')+pk(B,'B','ol');
+    s+=tx(A,'t = 0',8,18,{s:17,c:gr,a:'start'})+tx(B,'t = 1',8,18,{s:17,c:gr,a:'start'});return s}
+  if(n==='wk-eindeutig'){const P=[1.2,0.8],r=[2.0,0.5],Q=ad(P,r,2.2);
+    s+=li(ad(P,r,-0.5),ad(P,r,4.4),'#333',2)+pf(P,ad(P,r),ca,3.2)+pf(Q,ad(Q,r,2),cg,3.2)+pk(P,'P','ul')+pk(Q,'Q','ul');
+    s+=wkN(F.X(P[0]+1.0)-2,F.Y(P[1]+0.25)-12,['→r'],ca,'end')+wkN(F.X(Q[0]+2.0)-2,F.Y(Q[1]+0.5)-12,['2 · ','→r'],cg,'end');return s}
+  if(n==='wk-punkt'){const P=[0.6,0.8],r=[2.4,0.75],Q=ad(P,r,1.1),R=[6.6,1.0];
+    s+=li(ad(P,r,-0.2),ad(P,r,3.85),'#333',2)+tx(ad(P,r,3.85),'g',-2,20,{a:'end'})+pk(Q,'Q ∈ g','ol',cg)+pk(R,'R ∉ g','r',cr);return s}
+  if(n==='wk-bewegung'){const P=[0.6,0.9],v=[2.3,0.6];
+    s+=li(ad(P,v,-0.15),ad(P,v,3.75),'#333',2);[0,1,2].forEach(t=>s+=pf(ad(P,v,t),ad(P,v,t+1),ca,3));
+    [0,1,2,3].forEach(t=>{const Q=ad(P,v,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="4" fill="#fff" stroke="#222" stroke-width="1.8"/>`+tx(Q,'t = '+t,0,21,{s:16,c:gr})});
+    s+=wkN(F.X(P[0]+1.15),F.Y(P[1]+0.3)-12,['→v'],ca,'middle');return s}
+  if(n==='wk-schneidend'){const S=[4.6,2.0];
+    s+=li([0.4,0.6],[8.8,3.4],ca,2.6)+li([1.2,3.7],[8.0,0.3],cb,2.6)+pk(S,'S','o')+tx([8.8,3.4],'g',0,-8,{c:ca,a:'end'})+tx([8.0,0.3],'h',8,4,{c:cb,a:'start'});return s}
+  if(n==='wk-parallel'){s+=li([0.4,0.3],[8.8,2.4],ca,2.6)+li([0.4,1.9],[8.8,4.0],cb,2.6)+tx([8.8,2.4],'g',0,20,{c:ca,a:'end'})+tx([0.4,1.9],'h',2,-9,{c:cb,a:'start'});return s}
+  if(n==='wk-ident'){s+=li([0.4,0.8],[8.8,3.2],ca,5.2)+li([0.4,0.8],[8.8,3.2],cb,2.2,'8 6')+tx([4.6,2.0],'g = h',-4,-14,{a:'end'});return s}
+  if(n==='wk-normal'){const S=[4.4,1.8],a=[3,1.2],b=[-1.2,3];
+    s+=li(ad(S,a,-1.25),ad(S,a,1.35),ca,2.6)+li(ad(S,b,-0.55),ad(S,b,0.62),cb,2.6)+vkRW(F.X,F.Y,S,a,b,cr,12)+`<circle cx="${f1(F.X(S[0]))}" cy="${f1(F.Y(S[1]))}" r="3.6" fill="#222"/>`;
+    s+=tx(ad(S,a,1.35),'g',0,-8,{c:ca,a:'end'})+tx(ad(S,b,0.62),'h',8,6,{c:cb,a:'start'});return s}
+  if(n==='wk-treffen'){const S=[5.0,2.0],u=[1.6,0.6],w=[1.6,-0.6];
+    s+=li(ad(S,u,-2),ad(S,u,0.45),ca,2.4)+li(ad(S,w,-2),ad(S,w,0.45),cb,2.4);
+    [1,2].forEach(k=>{const A=ad(S,u,-k),B=ad(S,w,-k);s+=`<circle cx="${f1(F.X(A[0]))}" cy="${f1(F.Y(A[1]))}" r="3.6" fill="${ca}"/><circle cx="${f1(F.X(B[0]))}" cy="${f1(F.Y(B[1]))}" r="3.6" fill="${cb}"/>`});
+    s+=pk(S,'','o')+tx(S,'beide bei',26,-2,{s:17,a:'start'})+tx(S,'t = 2',26,18,{s:17,a:'start'})+tx(ad(S,u,-2),'t = 0',-9,5,{s:16,c:ca,a:'end'})+tx(ad(S,w,-2),'t = 0',-9,5,{s:16,c:cb,a:'end'});return s}
+  return s}
 function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='#c0392b',cv='#7d3c98',gr='#9a9a9a';let s='';
   const pf=(F,a,b,c,w,d)=>vkPf(F.X,F.Y,a,b,c,w||3.2,d),pk=(F,p,t,pos,c)=>vkPkt(F.X,F.Y,p,t,c||'#222',pos),li=(F,a,b,c,w,d)=>svgL(F.X(a[0]),F.Y(a[1]),F.X(b[0]),F.Y(b[1]),c,w||1.6,d);
   const ad=(p,v,r)=>[p[0]+(r==null?1:r)*v[0],p[1]+(r==null?1:r)*v[1]];
@@ -6263,9 +6300,10 @@ function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='
     s+=vkRW(F.X,F.Y,O,a,L,'#555',11)+vkRW(F.X,F.Y,O,a,R,'#555',11)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,L),cb)+pf(F,O,ad(O,R),cr)+pk(F,O,'','');
     const q1=vkSpalte(F.X(7.8)+30,F.Y(4.5),['a₁','a₂'],ca,14),q2=vkSpalte(F.X(3.1)-30,F.Y(6.0)+8,['−a₂','a₁'],cbt,14),q3=vkSpalte(F.X(6.1)+32,F.Y(0.6),['a₂','−a₁'],cr,14);
     s+=q1.s+q2.s+q3.s;return s}
-  if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);
-    s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
-    s+=pk(F,P,'P','ul')+mbN(F.X(3.1)-6,F.Y(1.85)-12,['→r'],ca,'end')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
+  if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);/* patch174: t-Werte an den Punkten (Johannes 27.12., 20:58) */
+    s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
+    [-1,0,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=abT(F.X(Q[0])+5,F.Y(Q[1])+18,'t = '+String(t).replace('-','−'),{s:14,c:t?'#555':'#222',a:'start'})});
+    s+=pk(F,P,'P','ol')+mbN(F.X(3.1)+4,F.Y(1.85)-14,['→r'],ca,'end')+mbN(F.X(g1[0])-10,F.Y(g1[1])-2,['g'],'#333','end');return s}
   if(n==='mb-zweipunkte'){const F=mbF(30,14,156),A=[1.6,1.2],B=[5.4,3.0],g0=ad(A,[B[0]-A[0],B[1]-A[1]],-0.35),g1=ad(A,[B[0]-A[0],B[1]-A[1]],1.75);
     s+=li(F,g0,g1,'#333',2.2)+pf(F,A,B,ca,3.4)+pk(F,A,'A','ol')+pk(F,B,'B','ol')+mbN(F.X(3.7)+10,F.Y(2.0)+22,['→AB'],ca,'start')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
   if(n==='mb-zweigl'){const F=mbF(26,10,146);
@@ -6721,7 +6759,7 @@ function vkSee(art){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkSeeG
   s+=`<circle cx="${f1(X(B[0]))}" cy="${f1(Y(B[1]))}" r="6" fill="#f4d03f" stroke="#b7950b" stroke-width="1.6"/>`;
   s+=svgT(X(B[0])+10,Y(B[1])-6,'Boje B',{s:13,c:'#7d6608',b:1,bg:'#e3f0fb'})+svgT(X(I[0])-14,Y(I[1])-10,'Insel I',{s:13,a:'end',c:'#3c6e23',b:1,bg:'#e3f0fb'});
   s+=`<circle cx="${f1(X(I[0]))}" cy="${f1(Y(I[1]))}" r="3" fill="#3c6e23"/>`+vkPkt(X,Y,P,'P','#222','ul')+vkBoot(X(P[0]),Y(P[1])-8,'#c0392b');
-  s+=svgT(300,50,'Fährt das Boot an der Boje',{s:14,b:1})+svgT(300,70,'und an der Insel vorbei?',{s:14,b:1})+svgT(300,110,'B = (11 | 13)',{s:13})+svgT(300,132,'I = (5 | 7)',{s:13});
+  s+=svgT(300,50,'Liegen Insel und Boje',{s:14,b:1})+svgT(300,70,'auf dem Kurs?',{s:14,b:1})+svgT(300,110,'I = (5 | 7)',{s:13})+svgT(300,132,'B = (11 | 13)',{s:13});
   s+=svgT(300,172,'gestrichelt: Kurs des Bootes',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
 
 ANIM.gerade={unter:'Das Segelboot startet um 10 Uhr in P = (2 | 1) und fährt in jeder Stunde um [[→r]] = [[vek 3; 4]] weiter (in km). X = P + t · [[→r]] ist sein Ort t Stunden nach 10 Uhr.',init(box){
@@ -10269,6 +10307,55 @@ function gzBild(art){let s='';
     s+=trTx(xp+12,Y(1.5)+5,'3 Grad über 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-3)+5,'6 Grad bis 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-0.6)+5,'zusammen 9 Grad',{s:12,c:QF_G,a:'start'});return s}
   return s}
 
+/* ---------- M1 Brüche und Dezimalzahlen (patch176): ANIM.bruchbalken (erweitern), ANIM.bruchadd (gleichnamig machen, addieren), Bilder br-… ---------- */
+/* Balken von x bis x+w, in n Teile, davon z gefärbt; k: jeder Teil in k feinere Teile */
+function brBalken(x,y,w,h,z,n,k,c,ab){let s=`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="#fff"/>`;ab=ab||0;
+  s+=`<rect x="${f1(x+w*ab)}" y="${y}" width="${f1(w*z/n)}" height="${h}" fill="${c}" opacity=".45"/>`;
+  for(let i=1;i<n*k;i++)s+=svgL(x+w*i/(n*k),y,x+w*i/(n*k),y+h,i%k?'#8a93a8':'#333',i%k?1:1.8);
+  return s+`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`}
+const brSvg=(W,H,s,alt)=>`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+function brBox(box){box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);return{gd,pf,pd}}
+ANIM.bruchbalken={unter:'Die gefärbte Fläche bleibt immer gleich groß, nur die Teile werden feiner.',init(box){
+  const {gd,pf,pd}=brBox(box);let z=2,n=3,k=1;
+  function mal(){gd.innerHTML=brSvg(350,92,brBalken(15,22,320,48,z,n,k,QF_B),`Balken in ${n*k} gleich große Teile geteilt, ${z*k} davon gefärbt`);
+    pf.innerHTML=rT(k===1?`[[${z} | ${n}]]`:`[[${z} | ${n}]] = [[${z} · ${k} | ${n} · ${k}]] = [[${z*k} | ${n*k}]]`);
+    pd.textContent=k===1?`Der Balken hat ${n} gleich große Teile, ${z} davon ${z===1?'ist':'sind'} gefärbt.`:`Jeder Teil ist in ${k} kleinere Teile geteilt: ${k}-mal so viele gefärbte Teile und ${k}-mal so viele Teile insgesamt.`;
+    bt.textContent=k<4?'▶ Feiner teilen':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Feiner teilen',()=>{k=k<4?k+1:1;mal()});bt.classList.add('pri');
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  let Sz;animSlider(cl,'Nenner',2,6,1,n,v=>'Nenner: '+v,v=>{n=+v;if(z>n){z=n;Sz.set(z)}k=1;mal()});
+  Sz=animSlider(cl,'Zähler',1,6,1,z,v=>'Zähler: '+Math.min(+v,n),v=>{z=Math.min(+v,n);k=1;mal()});
+  mal()}};
+const BR_ADD=[[1,3,1,4],[1,2,1,3],[2,5,1,2]];
+ANIM.bruchadd={unter:'Blau: der erste Bruch. Orange: der zweite Bruch. Zum Zusammenzählen müssen alle Teile gleich groß sein.',init(box){
+  const {gd,pf,pd}=brBox(box);let b=0,q=0;const F=(z,n)=>`[[${z} | ${n}]]`;
+  function mal(){const [a,m,c,n]=BR_ADD[b],g=(x,y)=>y?g(y,x%y):x,N=m*n/g(m,n),u=N/m,v=N/n,x=15,w=320;let s='';
+    s+=brBalken(x,14,w,34,a,m,q?u:1,QF_B)+brBalken(x,62,w,34,c,n,q?v:1,QF_O);
+    if(q>1){s+=brBalken(x,124,w,34,a*u,N,1,QF_B)+`<rect x="${f1(x+w*a/m)}" y="124" width="${f1(w*c/n)}" height="34" fill="${QF_O}" opacity=".45"/>`;
+      for(let i=1;i<N;i++)if(i>a*u)s+=svgL(x+w*i/N,124,x+w*i/N,158,'#333',1.8);s+=trTx(x+w/2,116,'zusammen',{s:12,c:'#444',b:false})}
+    gd.innerHTML=brSvg(350,172,s,q<1?`Zwei Balken: ${a} von ${m} Teilen und ${c} von ${n} Teilen gefärbt`:q<2?`Beide Balken in ${N} Teile geteilt: ${a*u} und ${c*v} gefärbt`:`Zusammen sind ${a*u+c*v} von ${N} Teilen gefärbt`);
+    const st1=`${F(a,m)} + ${F(c,n)}`,st2=`${F(a*u,N)} + ${F(c*v,N)}`;
+    pf.innerHTML=rT(q<1?st1+' = ?':q<2?st1+' = '+st2:st1+' = '+st2+' = '+F(a*u+c*v,N));
+    pd.textContent=q<1?'Die Teile sind verschieden groß. So kann man sie nicht zusammenzählen.':q<2?`Beide Balken werden feiner geteilt, bis die Teile gleich groß sind: ${N} Teile pro Balken.`:`Jetzt zählt man die Teile: ${a*u} + ${c*v} = ${a*u+c*v}. Der Nenner bleibt ${N}.`;
+    bt.textContent=q<2?'▶ Nächster Schritt':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q<2?q+1:0;mal()});bt.classList.add('pri');
+  animBtn(d2,'Anderes Beispiel',()=>{b=(b+1)%BR_ADD.length;q=0;mal()});
+  mal()}};
+function brBild(art){let s='';
+  if(art==='mb'){s+=brBalken(10,24,280,32,2,3,1,QF_B)+brBalken(10,82,280,32,2,3,3,QF_B);
+    s+=trTx(150,16,'a von b Teilen',{s:13})+trTx(12,74,'jeder Teil in n kleinere',{s:13,a:'start'});
+    s+=svgL(10+280*2/3,58,10+280*2/3,80,QF_R,1.6,'4 3')+trTx(10+280*2/3,133,'gleich viel',{s:13,c:QF_R});return s}
+  if(art==='mal'){const x=70,y=14,w=200,h=150;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${w*3/4}" height="${h}" fill="${QF_B}" opacity=".25"/><rect x="${x}" y="${y+h/3}" width="${w*3/4}" height="${h*2/3}" fill="${QF_O}" opacity=".5"/>`;
+    for(let i=1;i<4;i++)s+=svgL(x+w*i/4,y,x+w*i/4,y+h,'#333',1.4);for(let i=1;i<3;i++)s+=svgL(x,y+h*i/3,x+w,y+h*i/3,'#333',1.4);
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="2"/>`;
+    s+=gzPfeil(x+4,x+w*3/4,y+h+14,QF_B)+trTx(x+w*3/8,y+h+34,'3 von 4 Spalten',{s:13,c:QF_B});
+    s+=trTx(x-8,y+h*2/3-3,'davon',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+13,'2 von 3',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+29,'Zeilen',{s:13,c:QF_O,a:'end'});return s}
+  if(art==='glas'){for(let l=0;l<3;l++){const x=12+l*112;for(let i=0;i<4;i++)s+=`<rect x="${x+i*25.5}" y="26" width="25.5" height="44" fill="${QF_W}" opacity="${i%2?.55:.3}"/>`+trTx(x+i*25.5+12.7,53,String(l*4+i+1),{s:12});
+      s+=`<rect x="${x}" y="26" width="102" height="44" fill="none" stroke="#333" stroke-width="2"/>`+trTx(x+51,18,'1 Liter',{s:12,c:'#444'})}
+    s+=trTx(175,92,'12 Gläser zu je einem Viertelliter',{s:13});return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -10348,7 +10435,10 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
     else aTxt(x,'ohne Magnetfeld: α, β und γ fliegen gemeinsam geradeaus',W-14,Y0-14,{s:15,b:1,a:'right'})})}};
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
-function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
+function richInline(t){const SK=[];t=String(t??'').replace(/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,(m,n)=>{SK.push(n.toLowerCase());return'\u0003'+(SK.length-1)+'\u0003'});/* patch174 */
+  const h=rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())));return SK.length?h.replace(/\u0003(\d+)\u0003/g,(m,i)=>skzHTML(SK[+i])):h}
+/* patch174 (Johannes 27.12., 21:06/21:11): kleine Skizze in einer Tabellenzeile von „Das Wichtigste“ */
+function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
@@ -10359,6 +10449,8 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* patch177: Glücksrad für das faire Spiel in M8 */
+ 'm8-rad-fair':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
  zimmer:{w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
@@ -10618,6 +10710,10 @@ const BILDER={
  /* M1 Rechnen mit ganzen Zahlen (patch165) */
  'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
+ /* M1 Brüche und Dezimalzahlen (patch176) */
+ 'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
+ 'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
+ 'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -10660,7 +10756,7 @@ const BILDER={
  'kd-weg':{h:384,alt:'Höhenprofil f von x gleich 0 bis 6 km. Bis zum Gipfel H(4 | 800) ist der Graph grün (f steigt), danach rot (f fällt). Wendepunkt W(2 | 400). Darunter zwei Leisten: f′ ist plus von 0 bis 4, null bei 4 und minus von 4 bis 6. f″ ist plus von 0 bis 2 (linksgekrümmt), null bei 2 und minus von 2 bis 6 (rechtsgekrümmt).',svg:kdWeg},
  /* M4 Geraden in Parameterform (patch124): Segelboot auf dem See, 1 Kästchen = 1 km */
  see:{h:300,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Vektor r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
- boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Boje B gleich 11, 13 liegt genau auf dem Kurs, die Insel I gleich 5, 7 daneben.',svg:()=>vkSee('boje')},
+ boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Insel I gleich 5, 7 liegt neben dem Kurs, die Boje B gleich 11, 13 genau darauf.',svg:()=>vkSee('boje')},
  /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
  spielfeld:{h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Vektor führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
   svg:()=>vkFeld(false)},
@@ -10858,7 +10954,17 @@ const BILDER={
  'mb-parallel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a in blau und darunter der parallele, längere Vektor b gleich r mal a in gelb.',svg:()=>vkMB('mb-parallel')},
  'mb-normal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt und bilden einen rechten Winkel.',svg:()=>vkMB('mb-normal')},
  'mb-kipp':{w:300,h:210,mw:300,alt:'Allgemeine Skizze: Vektor a mit den Koordinaten a1 und a2 in blau. Nach links gekippt der gelbe Vektor mit minus a2 und a1, nach rechts gekippt der rote Vektor mit a2 und minus a1. Beide stehen normal auf a.',svg:()=>vkMB('mb-kipp')},
- 'mb-param':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t.',svg:()=>vkMB('mb-param')},
+ 'wk-param':{w:260,h:115,mw:260,alt:'Gerade g mit dem Punkt P und dem blauen Richtungsvektor r, der in P beginnt.',svg:()=>wkSk('wk-param')},
+ 'wk-strecke':{w:260,h:115,mw:260,alt:'Gerade durch A und B, gestrichelt. Nur die Strecke von A (t = 0) bis B (t = 1) ist dick orange gezeichnet.',svg:()=>wkSk('wk-strecke')},
+ 'wk-eindeutig':{w:260,h:115,mw:260,alt:'Dieselbe Gerade zweimal beschrieben: mit dem Punkt P und dem Richtungsvektor r (blau) oder mit dem Punkt Q und dem Vektor 2 · r (grün).',svg:()=>wkSk('wk-eindeutig')},
+ 'wk-punkt':{w:260,h:115,mw:260,alt:'Gerade g. Der grüne Punkt Q liegt auf g (Q ∈ g), der rote Punkt R liegt neben g (R ∉ g).',svg:()=>wkSk('wk-punkt')},
+ 'wk-bewegung':{w:260,h:115,mw:260,alt:'Bewegung auf einer Geraden: Positionen bei t = 0, 1, 2 und 3. Von jeder Position zur nächsten führt derselbe blaue Vektor v, der Weg in einer Zeiteinheit.',svg:()=>wkSk('wk-bewegung')},
+ 'wk-schneidend':{w:260,h:115,mw:260,alt:'Zwei Geraden g (blau) und h (orange) schneiden einander im Punkt S.',svg:()=>wkSk('wk-schneidend')},
+ 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
+ 'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
+ 'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
+ 'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
+ 'mb-param':{w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung.',svg:()=>vkMB('mb-param')},
  'mb-zweipunkte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
  'mb-zweigl':{w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
  'mb-kd':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
@@ -10938,7 +11044,7 @@ const BILDER={
    const y=150;let x=290;s+=svgT(x,y+6,'D = (1 | 2) +',{s:16});x+=124;const b=vkSpalte(x,y,['−1','3'],'#b7950b',17);s+=b.s;x+=b.w/2+6;s+=svgT(x,y+6,'= (0 | 5)',{s:16});
    s+=svgT(290,226,'blau: A nach B und D nach C',{s:13,c:'#1f4e9e',b:1})+svgT(290,246,'gelb: B nach C und A nach D',{s:13,c:'#8a6d00',b:1});return s}},
  /* M4 Vektoren als Zahlentupel (patch120) */
- kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt 40 mal 2 plus 15 mal 1 plus 12 mal 3 gleich 131.',
+ kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt in einer Zeile 40 mal 2 plus 15 mal 1 plus 12 mal 3, das ist 80 plus 15 plus 36 gleich 131, eine Zahl.',
   svg:()=>{let s='';const kl=(x,y1,y2,r)=>`<path d="M${f1(x+(r?-7:7))},${f1(y1)} Q${f1(x+(r?5:-5))},${f1((y1+y2)/2)} ${f1(x+(r?-7:7))},${f1(y2)}" fill="none" stroke="#222" stroke-width="1.8"/>`;
    /* Bon */
    const bx=14,by=16,bw=246,bh=226;let zz=`M${bx},${by} H${bx+bw} V${by+bh}`;for(let i=0;i<12;i++){const x0=bx+bw-i*bw/12;zz+=` L${f1(x0-bw/24)},${by+bh-7} L${f1(x0-bw/12)},${by+bh}`}zz+=' Z';
@@ -10953,12 +11059,11 @@ const BILDER={
    const x0=292,yt=58,dy=34;const col=(x,v,c)=>{let o=kl(x-21,yt-20,yt+2*dy+12,0)+kl(x+23,yt-20,yt+2*dy+12,1);v.forEach((w,i)=>{o+=svgT(x,yt+i*dy+5,w,{a:'middle',s:16,c:c?c[i]:'#222',b:!!c})});return o};
    s+=svgT(x0-8,yt-30,'Menge',{s:12,c:'#666'})+svgT(x0+58,yt-30,'Preis in €',{s:12,c:'#666'});
    s+=col(x0+12,['40','15','12'],Z.map(z=>z[4]))+svgT(x0+46,yt+dy+5,'·',{a:'middle',s:22,b:1})+col(x0+80,['2','1','3']);
-   s+=svgT(x0+118,yt+dy+5,'=',{a:'middle',s:18});
-   Z.forEach((z,i)=>{const y=yt+i*dy+5;s+=svgT(x0+150,y,z[0],{s:16,c:z[4],b:1})+svgT(x0+176,y,'· '+['2','1','3'][i],{s:16})+svgT(x0+214,y,'= '+z[3].replace(',00',''),{s:15,c:'#555'})});
-   s+=svgT(x0+136,yt+dy+5,'+',{s:16})+svgT(x0+136,yt+2*dy+5,'+',{s:16});
-   s+=svgL(x0+136,yt+2*dy+20,x0+256,yt+2*dy+20,'#222',1.2);
-   s+=svgT(x0+206,yt+2*dy+44,'= 131',{s:17,b:1});
-   s+=svgT(x0+124,yt+2*dy+92,'Zeile für Zeile multiplizieren,',{a:'middle',s:13,c:'#444'})+svgT(x0+124,yt+2*dy+110,'dann alles addieren: eine Zahl.',{a:'middle',s:13,c:'#444'});
+      /* patch174 (Johannes 27.12., 20:19): Summe sofort in einer Zeile, damit man sieht, dass eine Zahl herauskommt (nicht untereinander wie ein Vektor) */
+   const ys=yt+2*dy+46,fz=(z,p)=>`<tspan fill="${z[4]}" font-weight="bold">${z[0]}</tspan> · ${p}`;
+   s+=`<text x="${x0-10}" y="${ys}" font-size="17" fill="#222">= ${fz(Z[0],2)} + ${fz(Z[1],1)} + ${fz(Z[2],3)}</text>`;
+   s+=`<text x="${x0-10}" y="${ys+32}" font-size="17" fill="#222">= 80 + 15 + 36 = <tspan font-weight="bold">131</tspan></text>`;
+   s+=svgT(x0+124,ys+66,'Für jede Sorte Menge mal Preis,',{a:'middle',s:13,c:'#444'})+svgT(x0+124,ys+84,'dann alles addieren: eine Zahl.',{a:'middle',s:13,c:'#444'});
    return s}},
  'umfrage-diagramme':{h:410,alt:'Dieselben Umfragedaten viermal dargestellt: Säulendiagramm, Balkendiagramm, Kreisdiagramm und Prozentstreifen. Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 von 20 Studierenden.',
   unter:'Dieselben Daten, vier Darstellungen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 (n = 20).',
@@ -11575,7 +11680,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -12578,6 +12683,9 @@ const SK_FOTO = {
   qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
+  bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
+  bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

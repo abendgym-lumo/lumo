@@ -197,14 +197,29 @@
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "titel": "Übung: Beschreibende Statistik",
+  "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m8-ws-hue-boxplot-luecke",
+   "m8-ws-pk-histo",
+   "m8-ws-pk-fehlend",
+   "m8-ws-pk-streuung",
+   "m8-ws-pk-t2-kurse",
+   "m8-ws-pk-t2-param"
+  ]
+ },
+ {
+  "id": "pk-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
-   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
    "m6-t2-raten",
    "m8-ws-pk-wuerfel",
@@ -226,6 +241,65 @@
    "m8-ws-hue-nv-t2",
    "m8-ws-pk-broetchen",
    "m8-ws-pk-nv-param"
+  ]
+ },
+ {
+  "id": "pk-m1-start",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Startcheck für M1.",
+  "titel": "Startcheck M1 (freiwillig)",
+  "beschr": "Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.",
+  "aufgaben": [
+   "m1-sc-ganz",
+   "m1-sc-reihe",
+   "m1-sc-bruch",
+   "m1-sc-dezimal",
+   "m1-sc-prozent",
+   "m1-sc-term",
+   "m1-sc-gleichung",
+   "m1-sc-text",
+   "m1-sc-rechteck",
+   "m1-sc-winkel"
+  ]
+ },
+ {
+  "id": "pk-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Rechnen mit ganzen Zahlen",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "aufgaben": [
+   "m1-pk-gz-strich",
+   "m1-pk-gz-punkt",
+   "m1-pk-gz-reihe",
+   "m1-pk-gz-lift",
+   "m1-pk-gz-einsetzen",
+   "m1-pk-gz-zuord",
+   "m1-pk-gz-2aus5",
+   "m1-pk-gz-differenz",
+   "m1-pk-gz-t2"
+  ]
+ },
+ {
+  "id": "pk-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Brüche und Dezimalzahlen",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "aufgaben": [
+   "m1-pk-br-kuerzen",
+   "m1-pk-br-strich",
+   "m1-pk-br-punkt",
+   "m1-pk-br-dezimal",
+   "m1-pk-br-kochen",
+   "m1-pk-br-stunden",
+   "m1-pk-br-zuord",
+   "m1-pk-br-2aus5",
+   "m1-pk-br-rest",
+   "m1-pk-br-tank"
   ]
  },
  {
@@ -590,8 +664,8 @@
  {
   "id": "pk-m4-lage",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -926,8 +1000,8 @@
  {
   "id": "pk-m5-geraden3d",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "v": 2,
+  "neu": "Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
   "titel": "Übung: Geraden im Raum",
   "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
   "aufgaben": [
