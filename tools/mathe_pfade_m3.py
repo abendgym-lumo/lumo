@@ -753,7 +753,7 @@ PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra f�
 
 
 # ---------------------------------------------------------------------------
-# G  Funktionen: Grundlagen (FA 1.1–1.4), Johannes 27.12.2026, 11:43 (Katalog FA 1.1–1.6; FA 1.5/1.6 kommen bei den Funktionsarten)
+# G  Funktionen: Grundlagen (FA 1.1–1.4, FA 1.8), Johannes 27.12.2026, 11:43 (Katalog FA 1.1–1.6; FA 1.5/1.6 kommen bei den Funktionsarten)
 #    Ideen aus seinem Skriptum „Reelle Funktionen – Grundbegriffe“ (Einführungsbeispiel mit Term, Tabelle, Graph; Definitions- und
 #    Wertemenge; Pfeildiagramm; Funktionswert, Argument, Parameter ermitteln). Eigene Kontexte, Bilder und Zahlen.
 #    Roter Faden: Lena steckt mit 20 m Zaun ein rechteckiges Beet ab, A(x) = x · (10 − x) (Animation fkbeet).
@@ -949,7 +949,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“.""")
 
 A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-formel', 'm3-fg-st-rakete'])
-PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
               'titel': 'Funktionen: Grundlagen',
               'beschr': 'Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, '
                         'Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.',
@@ -2216,7 +2216,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 | Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten, Hochzahl ablesen |""")
 
 A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-faktor', 'm3-pot-st-ab', 'm3-pot-st-kurve'])
-PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
               'titel': 'Potenzfunktionen',
               'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen und skizzieren '
                         '(FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',

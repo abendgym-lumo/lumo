@@ -35,8 +35,8 @@
  {
   "id": "pk-m8-funktionen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Funktionen und lineare Funktionen",
   "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [

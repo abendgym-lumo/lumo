@@ -342,8 +342,9 @@ A(TK, ['m8-fa-kontext-holz', 'm8-fa-lin-tr-tank', 'm8-fa-fkt-tr-temperatur', 'm8
 A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-punkte', 'm8-fa-lin-param-zuord'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.',
-     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=5,
-     neu='Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=6,
+     pkv=3, pkneu='Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). ' + PKNEU,
+     neu='Fassung 6: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 4 Lineare Gleichungssysteme
 T('Gleichungssysteme lösen', """Am Nebentisch zahlt jemand für 2 Kaffee und 1 Kuchen 11 €. Du zahlst für 1 Kaffee und 2 Kuchen 13 €. **Was kostet ein Kaffee?**

@@ -2324,12 +2324,12 @@ const BANK=[
  paare:[['Flächeninhalt A eines Quadrats in Abhängigkeit von der Seitenlänge a','quadratische Funktion'],['Fahrzeit t für 30 km in Abhängigkeit von der Geschwindigkeit v','indirekte Proportionalität']],extra:['direkte Proportionalität','konstante Funktion'],
  hint:'Schreib zuerst die Formel auf: A(a) = … und t(v) = …',
  lsg:'A(a) = a²: Die Variable kommt quadriert vor, quadratische Funktion.\nt(v) = [[30 | v]]: doppelte Geschwindigkeit, halbe Zeit, indirekte Proportionalität.'},
-{id:'m3-fg3-energie',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Bewegungsenergie',text:'Für die Bewegungsenergie eines Körpers gilt E = [[m · v² | 2]] (m Masse, v Geschwindigkeit). Welche zwei Aussagen sind richtig?',
+{id:'m3-fg3-energie',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.8',ti:'Bewegungsenergie',text:'Für die Bewegungsenergie eines Körpers gilt E = [[m · v² | 2]] (m Masse, v Geschwindigkeit). Welche zwei Aussagen sind richtig?',
  opts:['Bei fester Masse ist E eine quadratische Funktion von v.','Bei fester Geschwindigkeit verdoppelt sich E, wenn m verdoppelt wird.','Bei fester Masse verdoppelt sich E, wenn v verdoppelt wird.','Bei fester Geschwindigkeit ist E indirekt proportional zu m.','Bei fester Geschwindigkeit ist der Graph von E(m) eine Parabel.'],
  fb:['','','v kommt quadriert vor: doppelte Geschwindigkeit, vierfache Energie.','E(m) = [[v² | 2]] · m ist direkt proportional zu m.','E(m) ist linear, der Graph ist eine Gerade durch den Ursprung.'],
  hint:'Halte eine Größe fest und schau, wie die andere in der Formel vorkommt.',
  lsg:'E(v) = [[m | 2]] · v²: quadratisch in v.\nE(m) = [[v² | 2]] · m: direkt proportional, doppelte Masse heißt doppelte Energie.'},
-{id:'m3-fg3-saeule',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Volumen einer Säule',text:'Für das Volumen einer quadratischen Säule mit der Grundkante a und der Höhe h gilt V = a² · h. Bei fester Grundkante a ist V(h) {{direkt proportional zu h|quadratisch in h|indirekt proportional zu h}}, bei fester Höhe h ist V(a) {{eine quadratische Funktion|direkt proportional zu a|indirekt proportional zu a}}.',
+{id:'m3-fg3-saeule',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.8',ti:'Volumen einer Säule',text:'Für das Volumen einer quadratischen Säule mit der Grundkante a und der Höhe h gilt V = a² · h. Bei fester Grundkante a ist V(h) {{direkt proportional zu h|quadratisch in h|indirekt proportional zu h}}, bei fester Höhe h ist V(a) {{eine quadratische Funktion|direkt proportional zu a|indirekt proportional zu a}}.',
  fb:['Bei festem a ist a² nur eine Zahl: V(h) = a² · h.','Bei festem h kommt a quadriert vor: V(a) = h · a².'],
  hint:'Halte jeweils eine Größe fest und schreib die Funktion an.',
  lsg:'a fest: V(h) = a² · h, doppelte Höhe heißt doppeltes Volumen.\nh fest: V(a) = h · a², eine quadratische Funktion.'},
@@ -2345,7 +2345,7 @@ const BANK=[
  hint:'Funktionswerte liest du auf der senkrechten Achse ab, Stellen auf der x-Achse.',
  lsg:'f(1) = 3 und f(3) = 3.\nDie Linie y = 2 schneidet den Graphen dreimal: zwischen 0 und 1, zwischen 3 und 4 und zwischen 6 und 7.',
  lsgSkizze:{bild:'fk-l-st-graph'}},
-{id:'m3-fg-st-formel',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Stromstärke',text:'Für einen elektrischen Widerstand gilt U = R · I (U Spannung, R Widerstand, I Stromstärke). Bei festem Widerstand R ist I(U) {{direkt proportional zu U|indirekt proportional zu U|eine quadratische Funktion von U}}, bei fester Spannung U ist I(R) {{indirekt proportional zu R|direkt proportional zu R|eine quadratische Funktion von R}}.',
+{id:'m3-fg-st-formel',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.8',ti:'Stromstärke',text:'Für einen elektrischen Widerstand gilt U = R · I (U Spannung, R Widerstand, I Stromstärke). Bei festem Widerstand R ist I(U) {{direkt proportional zu U|indirekt proportional zu U|eine quadratische Funktion von U}}, bei fester Spannung U ist I(R) {{indirekt proportional zu R|direkt proportional zu R|eine quadratische Funktion von R}}.',
  fb:['Forme nach I um: I = [[U | R]]. Bei festem R ist das [[1 | R]] · U.','Bei festem U ist I = [[U | R]]: doppelter Widerstand, halbe Stromstärke.'],
  hint:'Forme zuerst nach I um.',
  lsg:'I = [[U | R]]\nR fest: I(U) = [[1 | R]] · U, direkt proportional.\nU fest: I(R) = [[U | R]], indirekt proportional.'},
@@ -2896,7 +2896,7 @@ const BANK=[
  hint:'Probier ein Beispiel aus, etwa f(x) = −x² + 4.',
  lsg:'f(0) = a · 0 + b = b.\nFür a < 0 ist der Graph eine nach unten offene Parabel mit Hochpunkt (0 | b): Für x > 0 fällt er.\nBeispiel −x² + 4: Nullstellen bei −2 und 2.'},
 /* Übung 3: Formeln mit mehreren Größen */
-{id:'m3-pot3-zentri',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.3',ti:'Zentripetalkraft',
+{id:'m3-pot3-zentri',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 1.8, FA 3.3',ti:'Zentripetalkraft',
  text:'Für die Zentripetalkraft gilt F = [[m · v² | r]] (m Masse, v Geschwindigkeit, r Radius der Kreisbahn).',teile:[
  {text:'Die Geschwindigkeit wird verdoppelt, m und r bleiben gleich. Mit welchem Faktor wird F multipliziert?',f:'4',u:'',tol:0.001,pkt:1,lsg:'F hängt von v² ab: 2² = 4. Die Kraft wird vervierfacht.',err:[['2','v steht im Quadrat: Faktor 2² = 4.']]},
  {text:'Der Radius wird verdoppelt, m und v bleiben gleich. Mit welchem Faktor wird F multipliziert?',f:'0.5',u:'',tol:0.001,pkt:1,lsg:'F = (m · v²) · r⁻¹: Faktor 2⁻¹ = 0,5. Die Kraft wird halbiert.',err:[['2','r steht im Nenner: größerer Radius, kleinere Kraft.'],['0.25','r steht nicht im Quadrat: Faktor 2⁻¹ = 0,5.']]},
@@ -2904,7 +2904,7 @@ const BANK=[
  {typ:'mc',text:'Welche Form hat der Graph von F in Abhängigkeit von r, wenn m und v fest sind?',opts:['ein fallender Hyperbelast, der sich der r-Achse nähert','eine steigende Gerade durch den Ursprung','eine nach oben offene Parabel durch den Ursprung','eine fallende Gerade'],
   fb:['','So sieht F(m) aus.','So sieht F(v) aus.','Bei doppeltem r halbiert sich F: Das ist indirekte Proportionalität, keine Gerade.'],pkt:1,lsg:'F(r) = (m · v²) : r ist indirekt proportional: Hochzahl −1, Hyperbelast.'}],
  hint:'Lies an der Formel ab, mit welcher Hochzahl die Größe vorkommt: m¹, v², r⁻¹.'},
-{id:'m3-pot3-zylinder',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Zylindervolumen',text:'Für das Volumen eines Zylinders mit dem Radius r und der Höhe h gilt V = π · r² · h. Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp zu.',
+{id:'m3-pot3-zylinder',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 1.8, FA 3.1',ti:'Zylindervolumen',text:'Für das Volumen eines Zylinders mit dem Radius r und der Höhe h gilt V = π · r² · h. Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp zu.',
  paare:[['V in Abhängigkeit von h (r fest)','lineare Funktion'],['V in Abhängigkeit von r (h fest)','quadratische Funktion']],extra:['indirekte Proportionalität','Wurzelfunktion'],
  hint:'Halte eine Größe fest und schau, mit welcher Hochzahl die andere vorkommt.',
  lsg:'r fest: V(h) = (π · r²) · h, Hochzahl 1, linear (sogar direkt proportional).\nh fest: V(r) = (π · h) · r², Hochzahl 2, quadratisch.'},
@@ -8090,7 +8090,7 @@ const BANK=[
 {id:'m8-fa-eigenschaften',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 1.5',ti:'Eigenschaften am Graphen',n:2,text:'Abgebildet ist der Graph einer Funktion f. Welche zwei Aussagen sind richtig?',graph:{x:'x',y:'f(x)',xmin:-3,xmax:5,ymin:-4,ymax:5,xstep:1,ystep:1,kurven:[{name:'f',f:'0.25*(x+2)*(x-1)*(x-4)',von:-2.4,bis:4.7}]},opts:['f hat im dargestellten Bereich genau drei Nullstellen.','f ist im Intervall [1; 2] streng monoton fallend.','f(0) = 1','f hat bei x = 1 ein lokales Minimum.','Der Graph schneidet die y-Achse bei y = −2.'],fb:['','','1 ist eine Nullstelle: f(1) = 0. Der Graph schneidet die y-Achse bei 2.','Bei x = 1 schneidet der Graph die x-Achse und fällt dort. Der Tiefpunkt liegt etwa bei x = 2,7.','Der Graph schneidet die y-Achse bei y = 2.'],hint:'Nullstellen: Schnitt mit der x-Achse. Monoton fallend: Der Graph geht nach rechts bergab.',lsg:'Nullstellen bei −2, 1 und 4.\nZwischen dem Hochpunkt (etwa bei x = −0,7) und dem Tiefpunkt (etwa bei x = 2,7) fällt f, also auch in [1; 2]. f(0) = 2.'},
 {id:'m8-fa-prop',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.6',ti:'Direkt proportional',text:'Welche Zuordnung ist direkt proportional?',opts:['getankte Benzinmenge in Litern → Preis in Euro (1,60 € pro Liter)','Länge einer Taxifahrt in km → Preis in € (4 € Grundgebühr und 2 € pro km)','Anzahl der Arbeiter → Dauer einer Arbeit','Seitenlänge eines Quadrats → Flächeninhalt','Alter eines Kindes → Körpergröße'],fb:['','Wegen der Grundgebühr ist der Preis bei 0 km nicht 0.','Mehr Arbeiter, weniger Zeit: indirekt proportional.','Doppelte Seite, vierfache Fläche: quadratisch.','Ein Kind wächst nicht gleichmäßig, und bei 0 Jahren ist es nicht 0 cm groß.'],hint:'Direkt proportional: f(x) = k · x. Doppelt so viel x, doppelt so viel y, und f(0) = 0.',lsg:'Preis = 1,60 · Liter: Typ f(x) = k · x. Doppelte Menge, doppelter Preis.'},
 {id:'m8-fa-hue-kd-zuord',typ:'zuord',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 2.3',ti:'Gerade und Gleichung',text:'Ordne den beiden Beschreibungen jeweils die passende Funktionsgleichung aus A bis D zu.',paare:[['Der Graph fällt und schneidet die x-Achse bei x = 3.','f(x) = −2x + 6'],['Der Graph geht durch die Punkte P(1 | 4) und Q(3 | 10).','f(x) = 3x + 1']],extra:['f(x) = −2x + 3','f(x) = 2x + 2'],hint:'Schnitt mit der x-Achse heißt f(x) = 0, nicht f(0). Setz beide Punkte ein oder berechne k = [[Δy | Δx]].',lsg:'1. Weg: Punkte in die Angebote einsetzen\nf(x) = −2x + 6: f(3) = −6 + 6 = 0 ✓ und k = −2 < 0, der Graph fällt ✓\nf(x) = −2x + 3: f(3) = −3 ≠ 0. Hier ist 3 der Schnitt mit der y-Achse, nicht mit der x-Achse.\nf(x) = 3x + 1: f(1) = 4 ✓ und f(3) = 10 ✓\nf(x) = 2x + 2: f(1) = 4 ✓, aber f(3) = 8 ≠ 10\n2. Weg: k und d berechnen\nk = [[10 − 4 | 3 − 1]] = 3\n4 = 3 · 1 + d, also d = 1 und f(x) = 3x + 1'},
-{id:'m8-fa-hue-mehrere',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'Formel mit mehreren Größen',text:'Die Leistung eines Windrads ist P = k · v³ (v ist die Windgeschwindigkeit, k > 0 eine Konstante). Wie ändert sich P, wenn sich v verdoppelt?',opts:['P wird 8-mal so groß.','P wird doppelt so groß.','P wird 6-mal so groß.','P wird 3-mal so groß.','P wird 9-mal so groß.'],fb:['','v steht hoch 3 in der Formel.','2 · 3 = 6, aber gerechnet wird 2³.','v³ heißt nicht 3 · v.','9 = 3² passt nicht: 2³ = 8.'],hint:'Setz 2v statt v ein: (2v)³ = ?',lsg:'k · (2v)³ = k · 8 · v³ = 8 · P. Die Leistung wird 8-mal so groß.'},
+{id:'m8-fa-hue-mehrere',typ:'mc',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'matura',format:'typ1',gk:'FA 1.8, FA 3.2',ti:'Formel mit mehreren Größen',text:'Die Leistung eines Windrads ist P = k · A · v³ (A ist die vom Rotor überstrichene Fläche, v die Windgeschwindigkeit, k > 0 eine Konstante). Wie ändert sich P, wenn sich v verdoppelt und A gleich bleibt?',opts:['P wird 8-mal so groß.','P wird doppelt so groß.','P wird 6-mal so groß.','P wird 3-mal so groß.','P wird 9-mal so groß.'],fb:['','v steht hoch 3 in der Formel.','2 · 3 = 6, aber gerechnet wird 2³.','v³ heißt nicht 3 · v.','9 = 3² passt nicht: 2³ = 8.'],hint:'Setz 2v statt v ein, A bleibt gleich: (2v)³ = ?',lsg:'k · A · (2v)³ = k · A · 8 · v³ = 8 · P. Die Leistung wird 8-mal so groß.'},
 {id:'m8-fa-hue-kerze',m:8,th:'Funktionale Abhängigkeiten (FA)',stufe:'training',gk:'FA 2.2',ti:'Kerze brennt ab',text:'Eine Kerze ist {h} cm hoch und brennt pro Stunde {r} cm ab. Ihre Höhe ist h(t) = {h} − {r} · t (t in Stunden). Nach wie vielen Stunden ist sie abgebrannt?',vars:{h:{w:[12,20,24]},r:{w:[2,4]}},f:'(h/r)*3600',u:'h',std:'h',hint:'Abgebrannt heißt h(t) = 0.',lsg:'{h} − {r} · t = 0 → t = [[{h} | {r}]] = {=ERG} Stunden',err:[['(h*r)*3600','Dividieren, nicht multiplizieren: {h} cm : {r} cm pro Stunde.']]},
 /* --- L4 Lineare Gleichungssysteme (AG 2.5, FA 1.6) --- */
 {id:'m8-ag-lgs-loesen',typ:'tabelle',m:8,th:'Algebra und Geometrie (AG)',stufe:'basis',gk:'AG 2.5',ti:'Gleichungssystem lösen',text:'Löse das Gleichungssystem mit dem Additionsverfahren: I: x + y = {=a+b} und II: x − y = {=a-b}. Trag Schritt für Schritt ein.',vars:{a:{w:[4,5,6]},b:{w:[1,2,3]}},tab:[['I + II: 2x =','?{=2*a}'],['x =','?{a}'],['y =','?{b}']],fol:{1:'c0/2',2:'(a+b)-c1'},fb:['Addiere die beiden Gleichungen: y und −y heben sich auf.','Dividiere durch 2.','Setz x in Gleichung I ein: y = {=a+b} − x.'],fe:{2:[['-b','Vorzeichen: Aus I folgt y = {=a+b} − x.']]},hint:'Addiere I und II, dann fällt y weg.',lsg:'2x = {=2*a} → x = {a}.\nIn I: {a} + y = {=a+b} → y = {b}.'},
@@ -9619,8 +9619,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-fkt-grund",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "v": 2,
+  "neu": "Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
   "titel": "Funktionen: Grundlagen",
   "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.",
   "schritte": [
@@ -10143,8 +10143,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-pot",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "v": 2,
+  "neu": "Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen und skizzieren (FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -17084,8 +17084,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-funktionen",
   "m": 8,
-  "v": 5,
-  "neu": "Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "v": 6,
+  "neu": "Fassung 6: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
   "titel": "Funktionen und lineare Funktionen",
   "beschr": "Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.",
   "schritte": [
@@ -19445,8 +19445,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-funktionen",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
+  "v": 3,
+  "neu": "Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
   "titel": "Übung: Funktionen und lineare Funktionen",
   "beschr": "Passt zum Lernpfad „Funktionen und lineare Funktionen“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
