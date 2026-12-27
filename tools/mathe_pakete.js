@@ -197,14 +197,29 @@
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "titel": "Übung: Beschreibende Statistik",
+  "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m8-ws-hue-boxplot-luecke",
+   "m8-ws-pk-histo",
+   "m8-ws-pk-fehlend",
+   "m8-ws-pk-streuung",
+   "m8-ws-pk-t2-kurse",
+   "m8-ws-pk-t2-param"
+  ]
+ },
+ {
+  "id": "pk-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
-   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
    "m6-t2-raten",
    "m8-ws-pk-wuerfel",
@@ -265,6 +280,26 @@
    "m1-pk-gz-2aus5",
    "m1-pk-gz-differenz",
    "m1-pk-gz-t2"
+  ]
+ },
+ {
+  "id": "pk-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Brüche und Dezimalzahlen",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "aufgaben": [
+   "m1-pk-br-kuerzen",
+   "m1-pk-br-strich",
+   "m1-pk-br-punkt",
+   "m1-pk-br-dezimal",
+   "m1-pk-br-kochen",
+   "m1-pk-br-stunden",
+   "m1-pk-br-zuord",
+   "m1-pk-br-2aus5",
+   "m1-pk-br-rest",
+   "m1-pk-br-tank"
   ]
  },
  {

@@ -1270,13 +1270,13 @@ const BANK=[
  opts:['[[3 | 4]]','[[2 | 6]]','[[1 | 6]]','[[2 | 4]]','[[1 | 8]]'],
  fb:['','Zähler und Nenner darf man nicht einfach addieren. [[2 | 6]] wäre sogar weniger als [[1 | 2]].','[[1 | 6]] ist weniger als [[1 | 2]], das kann nicht stimmen.','[[2 | 4]] ist gleich viel wie [[1 | 2]]. Es fehlt das Viertel.','Das ist das Ergebnis von [[1 | 2]] · [[1 | 4]].'],
  hint:'Denk an eine Pizza: eine halbe und noch eine Viertel.',
- lsg:'[[1 | 2]] = [[2 | 4]], also [[2 | 4]] + [[1 | 4]] = [[3 | 4]]\nWar das schwierig? Brüche wiederholen wir in M1 von Anfang an.'},
+ lsg:'[[1 | 2]] = [[2 | 4]], also [[2 | 4]] + [[1 | 4]] = [[3 | 4]]\nWar das schwierig? Das übst du im Lernpfad „Brüche und Dezimalzahlen“.'},
 {id:'m1-sc-dezimal',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Kommazahlen',text:'Berechne.',
  formel:true,tab:[['a) 0,5 · 8 =','?4'],['b) 1,2 + 0,35 =','?1,55']],gen:0,
  fb:['Die Hälfte von 8.','Komma unter Komma schreiben.'],
  fe:{0:[['40','0,5 ist die Hälfte: Die Hälfte von 8 ist 4.']],1:[['0.47','Komma unter Komma: 1,20 + 0,35.'],['1.37','Komma unter Komma: 1,20 + 0,35.']]},
  hint:'0,5 ist die Hälfte. 1,2 ist gleich viel wie 1,20.',
- lsg:'a) Die Hälfte von 8 ist 4.\nb) 1,20 + 0,35 = 1,55\nWar das schwierig? Kommazahlen wiederholen wir in M1 von Anfang an.'},
+ lsg:'a) Die Hälfte von 8 ist 4.\nb) 1,20 + 0,35 = 1,55\nWar das schwierig? Das übst du im Lernpfad „Brüche und Dezimalzahlen“.'},
 {id:'m1-sc-prozent',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 1.1',ti:'Rabatt',text:'Eine Jacke kostet 80 €. Im Abverkauf gibt es 20 % Rabatt.',
  tab:[['Gesucht','Betrag in €'],['Rabatt','?16'],['neuer Preis','?64']],gen:0,fol:{1:'80-c0'},
  fb:['10 % sind 8 €, 20 % sind das Doppelte.','80 minus Rabatt'],
@@ -1312,6 +1312,165 @@ const BANK=[
  fe:{0:[['110','Das ist die Summe der beiden bekannten Winkel. Zieh sie von 180° ab.'],['250','Im Dreieck ist die Winkelsumme 180°, nicht 360°.']]},
  hint:'Die drei Winkel eines Dreiecks ergeben zusammen 180°.',
  lsg:'180° − 50° − 60° = 70°\nWar das schwierig? Winkel und Dreiecke wiederholen wir in M1 von Anfang an.'},
+/* --- Brüche und Dezimalzahlen: Lernpfad v-m1-bruch (M1) --- */
+/* Übung 1 */
+{id:'m1-br1-kuerzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'So weit wie möglich kürzen',text:'Kürze jeden Bruch so weit wie möglich. Gib den neuen Zähler und den neuen Nenner an.',
+ tab:[['Bruch','Zähler','Nenner'],['[[12 | 16]]','?3','?4'],['[[45 | 60]]','?3','?4'],['[[16 | 40]]','?2','?5']],gen:0,
+ fb:['12 : 4','16 : 4','45 : 15','60 : 15','16 : 8','40 : 8'],
+ fe:{0:[['6','Durch 2 ist ein guter Anfang, es geht aber noch weiter: 6 und 8 sind noch durch 2 teilbar.']],2:[['9','Durch 5 ist ein guter Anfang: 9 und 12 sind noch durch 3 teilbar.'],['15','Durch 3 ist ein guter Anfang: 15 und 20 sind noch durch 5 teilbar.']],4:[['4','4 und 10 sind noch durch 2 teilbar.'],['8','8 und 20 sind noch durch 4 teilbar.']]},
+ hint:'Du kannst in mehreren Schritten kürzen, zum Beispiel zuerst durch 2 oder durch 5.',
+ lsg:'[[12 | 16]] = [[3 | 4]] (durch 4)\n[[45 | 60]] = [[9 | 12]] = [[3 | 4]] (durch 5, dann durch 3)\n[[16 | 40]] = [[2 | 5]] (durch 8)'},
+{id:'m1-br1-zwoelftel',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'In Zwölftel umwandeln',text:'Erweitere jeden Bruch auf den Nenner 12. Wie viele Zwölftel sind es?',
+ tab:[['Bruch','Zwölftel'],['[[2 | 3]]','?8'],['[[3 | 4]]','?9'],['[[1 | 6]]','?2'],['[[5 | 2]]','?30']],gen:0,
+ fb:['mal 4 erweitern','mal 3 erweitern','mal 2 erweitern','mal 6 erweitern'],
+ fe:{0:[['2','Der Zähler wird mitmultipliziert: 2 · 4 = 8.'],['11','Oben und unten wird multipliziert, nicht addiert.']],1:[['3','Der Zähler wird mitmultipliziert: 3 · 3 = 9.'],['11','Oben und unten wird multipliziert, nicht addiert.']],3:[['15','2 · 6 = 12, also auch 5 · 6 = 30.']]},
+ hint:'Womit musst du den Nenner multiplizieren, damit 12 herauskommt? Multipliziere den Zähler mit derselben Zahl.',
+ lsg:'[[2 | 3]] = [[8 | 12]]\n[[3 | 4]] = [[9 | 12]]\n[[1 | 6]] = [[2 | 12]]\n[[5 | 2]] = [[30 | 12]]'},
+{id:'m1-br1-teil',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Teile von Geldbeträgen',
+ text:'Rechne im Kopf.',teile:[
+ {text:'Aylin spart [[2 | 5]] einer Prämie von 1 500 €. Wie viel Euro spart sie?',f:'600',u:'',tol:0.001,pkt:1,lsg:'1 500 : 5 = 300\n300 · 2 = 600',err:[['300','Das ist erst ein Fünftel.'],['750','Das ist die Hälfte.'],['3750','Du hast durch 2 dividiert und mit 5 multipliziert. Es ist umgekehrt.'],['900','Das ist der Rest, also drei Fünftel.']]},
+ {text:'Ein Fernseher kostet im Abverkauf nur noch [[3 | 4]] des alten Preises, nämlich 450 €. Wie viel Euro hat er vorher gekostet?',f:'600',u:'',tol:0.001,pkt:1,lsg:'3 Viertel sind 450 €, also ist 1 Viertel 150 €.\n4 Viertel sind 4 · 150 = 600 €.',err:[['337.5','450 € sind schon die drei Viertel. Gesucht ist das Ganze.'],['150','Das ist erst ein Viertel.'],['1800','Dividiere zuerst durch 3, dann mal 4.']]}],
+ hint:'Berechne zuerst den Wert von einem Teil.'},
+{id:'m1-br1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zähler und Nenner verändern',text:'Gegeben ist ein Bruch [[a | b]] mit positiven Zahlen a und b. Wird nur b größer, dann wird der Wert des Bruchs {{kleiner|größer|nicht verändert}}. Werden a und b beide verdoppelt, dann wird der Wert {{nicht verändert|verdoppelt|vervierfacht}}.',
+ fb:['Mehr Teile heißt kleinere Teile: [[1 | 5]] ist kleiner als [[1 | 4]].','Das ist Erweitern mit 2.'],
+ hint:'Probier es mit [[1 | 4]] aus.',
+ lsg:'[[1 | 5]] ist kleiner als [[1 | 4]]: Je größer der Nenner, desto kleiner die Teile.\n[[1 | 4]] = [[2 | 8]]: Beim Erweitern bleibt der Wert gleich.'},
+/* Übung 2 */
+{id:'m1-br2-strich',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Plus und minus',text:'Berechne. Brüche gibst du mit / ein, zum Beispiel 3/4.',
+ formel:true,tab:[['a) [[2 | 7]] + [[3 | 7]] =','?5/7'],['b) [[1 | 2]] + [[1 | 5]] =','?7/10'],['c) [[3 | 4]] − [[1 | 6]] =','?7/12'],['d) 2 − [[3 | 5]] =','?7/5'],['e) [[1 | 3]] − [[1 | 2]] =','?−1/6']],gen:0.0006,
+ fb:['Gleiche Nenner: nur die Zähler addieren.','Zehntel: 5 + 2','Zwölftel: 9 − 2','2 = [[10 | 5]]','Sechstel: 2 − 3'],
+ fe:{0:[['5/14','Der Nenner bleibt gleich: Siebtel plus Siebtel sind Siebtel.']],1:[['2/7','Nicht oben plus oben, unten plus unten. Bring beide auf Zehntel.']],2:[['1','Nicht einfach oben und unten subtrahieren. Bring beide auf Zwölftel.'],['2/12','Beim Erweitern auch die Zähler multiplizieren: [[9 | 12]] − [[2 | 12]].']],3:[['−1/5','2 sind [[10 | 5]], nicht [[2 | 5]].']],4:[['1/6','2 − 3 ist negativ.']]},
+ hint:'Such einen gemeinsamen Nenner und erweitere beide Brüche.',
+ lsg:'a) [[5 | 7]]\nb) [[5 | 10]] + [[2 | 10]] = [[7 | 10]]\nc) [[9 | 12]] − [[2 | 12]] = [[7 | 12]]\nd) [[10 | 5]] − [[3 | 5]] = [[7 | 5]]\ne) [[2 | 6]] − [[3 | 6]] = −[[1 | 6]]'},
+{id:'m1-br2-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Mal und durch',text:'Berechne.',
+ formel:true,tab:[['a) [[2 | 3]] · [[3 | 5]] =','?2/5'],['b) [[3 | 4]] · 8 =','?6'],['c) [[5 | 6]] : 5 =','?1/6'],['d) 2 : [[1 | 4]] =','?8'],['e) [[3 | 5]] : [[9 | 10]] =','?2/3']],gen:0.0006,
+ fb:['[[6 | 15]], durch 3 kürzen','drei Viertel von 8','5 Sechstel auf 5 aufteilen','Wie oft passt ein Viertel in 2?','mal Kehrwert: [[3 | 5]] · [[10 | 9]]'],
+ fe:{0:[['10/9','Das wäre dividiert. Hier wird multipliziert.']],1:[['24/32','8 ist [[8 | 1]]: Nur der Zähler wird mit 8 multipliziert.']],2:[['25/6','Hier wird durch 5 dividiert, nicht mit 5 multipliziert.']],3:[['1/2','Durch ein Viertel dividieren heißt mal 4.']],4:[['27/50','Vom zweiten Bruch den Kehrwert nehmen: mal [[10 | 9]].'],['3/2','Den Kehrwert vom zweiten Bruch nehmen, nicht vom ersten.']]},
+ hint:'Mal: oben mal oben, unten mal unten. Durch: mal Kehrwert.',
+ lsg:'a) [[6 | 15]] = [[2 | 5]]\nb) [[24 | 4]] = 6\nc) [[5 | 6]] · [[1 | 5]] = [[1 | 6]]\nd) 2 · 4 = 8\ne) [[3 | 5]] · [[10 | 9]] = [[30 | 45]] = [[2 | 3]]'},
+{id:'m1-br2-torte',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Eine angeschnittene Torte',
+ text:'Von einer Torte sind noch [[3 | 4]] da. Am Nachmittag wird [[1 | 3]] davon gegessen. Gib die Ergebnisse als Bruch oder als Dezimalzahl an.',teile:[
+ {text:'Welcher Teil der ganzen Torte wird am Nachmittag gegessen?',f:'1/4',u:'',tol:0.003,pkt:1,lsg:'[[1 | 3]] · [[3 | 4]] = [[3 | 12]] = [[1 | 4]]',err:[['1/3','Ein Drittel vom Rest, nicht von der ganzen Torte: [[1 | 3]] · [[3 | 4]].'],['5/12','„Davon“ heißt mal, nicht minus.']]},
+ {text:'Welcher Teil der ganzen Torte ist danach noch übrig?',f:'1/2',u:'',tol:0.003,pkt:1,lsg:'[[3 | 4]] − [[1 | 4]] = [[2 | 4]] = [[1 | 2]]',err:[['5/12','Gegessen wurde ein Drittel vom Rest, also ein Viertel der Torte.'],['3/4','So viel war vor dem Nachmittag da.'],['2/3','Das ist der Anteil vom Rest, gefragt ist der Anteil der ganzen Torte.']]}],
+ hint:'Zeichne ein Rechteck mit 4 Spalten und 3 Zeilen.'},
+{id:'m1-br2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine Zahl zwischen 0 und 1',text:'Für eine Zahl p gilt: p ist größer als 0 und kleiner als 1. Welche zwei Aussagen sind für jede solche Zahl p richtig?',
+ opts:['p · p ist kleiner als p.','1 : p ist größer als 1.','p + p ist kleiner als 1.','2 · p ist größer als 1.','p : 2 ist größer als p.'],
+ fb:['','','Das stimmt nicht immer: Für p = [[3 | 4]] ist p + p = [[3 | 2]].','Das stimmt nicht immer: Für p = [[1 | 4]] ist 2 · p = [[1 | 2]].','Die Hälfte einer positiven Zahl ist kleiner als die Zahl.'],
+ hint:'Probier p = [[1 | 4]] und p = [[3 | 4]] aus.',
+ lsg:'p · p ist ein Teil von p, also kleiner: [[1 | 4]] · [[1 | 4]] = [[1 | 16]] ✓\n1 : p: Durch eine Zahl unter 1 dividieren macht größer: 1 : [[1 | 4]] = 4 ✓\nSolche Zahlen p begegnen dir später als Wahrscheinlichkeiten.'},
+/* Übung 3 */
+{id:'m1-br3-um',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Vom Bruch zur Dezimalzahl',text:'Schreib als Dezimalzahl.',
+ formel:true,tab:[['a) [[3 | 5]] =','?0,6'],['b) [[7 | 4]] =','?1,75'],['c) [[3 | 8]] =','?0,375'],['d) [[9 | 100]] =','?0,09'],['e) −[[1 | 4]] =','?−0,25']],gen:0,
+ fb:['[[6 | 10]]','7 : 4','3 : 8','9 Hundertstel','ein Viertel mit Minus'],
+ fe:{0:[['3.5','Der Bruchstrich heißt „durch“, nicht Komma: 3 : 5.'],['0.35','Der Bruchstrich heißt „durch“: 3 : 5 = [[6 | 10]].']],1:[['7.4','Der Bruchstrich heißt „durch“: 7 : 4.']],2:[['3.8','Der Bruchstrich heißt „durch“: 3 : 8.'],['0.38','Hier ist nicht gerundet gefragt: 3 : 8 = 0,375.']],3:[['0.9','9 Hundertstel stehen an der zweiten Stelle nach dem Komma.']],4:[['0.25','Das Minus bleibt stehen.']]},
+ hint:'Erweitere auf Zehntel, Hundertstel oder Tausendstel, oder dividiere Zähler durch Nenner.',
+ lsg:'a) [[6 | 10]] = 0,6\nb) 1 + [[3 | 4]] = 1,75\nc) [[375 | 1000]] = 0,375\nd) 0,09\ne) −0,25'},
+{id:'m1-br3-rechnen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Rechnen mit Komma',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) 0,4 · 0,2 =','?0,08'],['b) 6 : 0,5 =','?12'],['c) 3,7 + 1,45 =','?5,15'],['d) 0,06 · 100 =','?6'],['e) 4,5 : 10 =','?0,45']],gen:0,
+ fb:['[[4 | 10]] · [[2 | 10]]','durch ein Halb heißt mal 2','3,70 + 1,45','Komma zwei Stellen nach rechts','Komma eine Stelle nach links'],
+ fe:{0:[['0.8','Zehntel mal Zehntel sind Hundertstel: 0,08.']],1:[['3','Durch 0,5 dividieren heißt mal 2.'],['1.2','Wie oft passt ein halber Liter in 6 Liter?']],2:[['4.52','Komma unter Komma: 3,70 + 1,45.'],['4.115','Komma unter Komma: 3,70 + 1,45.']],3:[['0.6','Bei mal 100 rückt das Komma zwei Stellen.']],4:[['45','Durch 10 macht die Zahl kleiner.']]},
+ hint:'Schätze zuerst: Muss das Ergebnis größer oder kleiner werden?',
+ lsg:'a) [[8 | 100]] = 0,08\nb) 6 · 2 = 12\nc) 5,15\nd) 6\ne) 0,45'},
+{id:'m1-br3-runden',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Runden',text:'Runde jede Zahl so, wie es daneben steht.',
+ tab:[['Zahl','Stellen nach dem Komma','gerundet'],['2,348','1','?2,3'],['0,0472','2','?0,05'],['17,962','1','?18'],['[[5 | 6]]','2','?0,83']],gen:0,
+ fb:['Die nächste Ziffer ist 4.','Die nächste Ziffer ist 7.','Die nächste Ziffer ist 6.','5 : 6 = 0,833…'],
+ fe:{0:[['2.4','Die nächste Ziffer ist 4: abrunden. Nicht zuerst auf 2,35 runden und dann noch einmal.'],['2.35','Das sind zwei Stellen nach dem Komma.']],1:[['0.04','Die nächste Ziffer ist 7: aufrunden.'],['0.047','Das sind drei Stellen nach dem Komma.']],2:[['17.9','Die nächste Ziffer ist 6: aufrunden. Aus 17,9 wird 18,0.']],3:[['0.84','5 : 6 = 0,8333…, die nächste Ziffer ist 3: abrunden.'],['5.6','Der Bruchstrich heißt „durch“: 5 : 6.']]},
+ hint:'Nur die Ziffer direkt nach der letzten gewünschten Stelle entscheidet.',
+ lsg:'2,348 ≈ 2,3\n0,0472 ≈ 0,05\n17,962 ≈ 18,0\n[[5 | 6]] = 0,8[[.3]] ≈ 0,83'},
+{id:'m1-br3-zuord',typ:'zuord',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Dezimalzahl und Bruch',text:'Ordne den beiden Dezimalzahlen jeweils den Bruch zu, der genau denselben Wert hat.',
+ paare:[['0,[[.3]]','[[1 | 3]]'],['0,3','[[3 | 10]]']],extra:['[[33 | 100]]','[[1 | 30]]'],
+ hint:'Der Punkt über der 3 heißt: 0,3333… ohne Ende.',
+ lsg:'1 : 3 = 0,3333… = 0,[[.3]]\n0,3 sind 3 Zehntel, also [[3 | 10]]\n[[33 | 100]] = 0,33 endet und ist kleiner als [[1 | 3]]. [[1 | 30]] = 0,0333…'},
+/* Selbsttest */
+{id:'m1-br-st-serie',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Ohne Technologie',text:'Berechne ohne Technologie. Das Ergebnis kannst du als Bruch oder als Dezimalzahl eingeben.',
+ formel:true,tab:[['a) ([[1 | 2]] − [[2 | 3]]) · 6 =','?−1'],['b) [[3 | 4]] : ([[1 | 2]])² =','?3'],['c) 0,25 + [[3 | 8]] =','?5/8'],['d) (−[[2 | 3]])² =','?4/9'],['e) 1 − [[1 | 3]] · [[1 | 4]] =','?11/12']],gen:0.0006,
+ fb:['Klammer: −[[1 | 6]]','([[1 | 2]])² = [[1 | 4]]','0,25 = [[2 | 8]]','minus mal minus ist plus','mal kommt vor minus'],
+ fe:{0:[['1','[[1 | 2]] − [[2 | 3]] ist negativ.']],1:[['3/4','([[1 | 2]])² = [[1 | 4]], nicht 1.'],['3/16','Durch [[1 | 4]] dividieren heißt mal 4.'],['3/2','Zuerst quadrieren: ([[1 | 2]])² = [[1 | 4]].']],3:[['−4/9','Mit Klammer wird das Minus mitquadriert.'],['4/3','Auch der Nenner wird quadriert: 3² = 9.']],4:[['1/6','Mal kommt vor minus: zuerst [[1 | 3]] · [[1 | 4]].']]},
+ hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
+ lsg:'a) −[[1 | 6]] · 6 = −1\nb) [[3 | 4]] : [[1 | 4]] = [[3 | 4]] · 4 = 3\nc) [[2 | 8]] + [[3 | 8]] = [[5 | 8]] = 0,625\nd) [[4 | 9]]\ne) 1 − [[1 | 12]] = [[11 | 12]]'},
+{id:'m1-br-st-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlendarstellungen',text:'Für Zahlen gibt es verschiedene Darstellungen. So ist [[1 | 2]] = 0,5 eine endliche und [[1 | 6]] = 0,1[[.6]] eine periodische Dezimalzahl. Welche zwei Aussagen sind richtig?',
+ opts:['Jeder Bruch zweier ganzer Zahlen (Nenner nicht 0) lässt sich als endliche oder als periodische Dezimalzahl schreiben.','Jede endliche Dezimalzahl lässt sich als Bruch zweier ganzer Zahlen schreiben.','Jeder Bruch zweier ganzer Zahlen (Nenner nicht 0) lässt sich als endliche Dezimalzahl schreiben.','Eine periodische Dezimalzahl lässt sich nie als Bruch zweier ganzer Zahlen schreiben.','Eine Dezimalzahl mit drei Nachkommastellen ist immer größer als eine mit einer Nachkommastelle.'],
+ fb:['','','[[1 | 3]] = 0,[[.3]] endet nicht.','0,[[.3]] = [[1 | 3]] ist ein Bruch.','0,125 ist kleiner als 0,5.'],
+ hint:'Such zu jeder Aussage ein Gegenbeispiel.',
+ lsg:'Jeder Bruch wird beim Dividieren endlich oder periodisch ✓\nEndliche Dezimalzahlen sind Zehntel, Hundertstel, …: 0,37 = [[37 | 100]] ✓\n[[1 | 3]] ist ein Gegenbeispiel zur dritten und zur vierten Aussage, 0,125 und 0,5 zur fünften.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_878, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-br-st-kehr',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zwei Brüche mit Buchstaben',text:'Für zwei positive Zahlen a und b wird [[1 | a]] + [[1 | b]] berechnet. Welcher Ausdruck hat immer denselben Wert?',
+ opts:['[[a + b | a · b]]','[[2 | a + b]]','[[1 | a + b]]','[[2 | a · b]]','[[1 | a · b]]'],
+ fb:['','Hier wurden Zähler und Nenner einfach addiert. Probier a = 3 und b = 4.','Die Nenner werden nicht addiert.','Der gemeinsame Nenner stimmt, aber die Zähler wurden nicht erweitert.','Das ist [[1 | a]] · [[1 | b]].'],
+ hint:'Setz a = 3 und b = 4 ein. Das Ergebnis kennst du aus dem Lernpfad.',
+ lsg:'Gemeinsamer Nenner a · b:\n[[1 | a]] = [[b | a · b]] und [[1 | b]] = [[a | a · b]]\nSumme: [[a + b | a · b]]\nProbe mit a = 3, b = 4: [[7 | 12]] ✓'},
+{id:'m1-br-st-lohn',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ausgaben im Monat',
+ text:'Emre teilt seinen Monatslohn auf.\n\n| Ausgabe | Anteil am Lohn |\n| Miete | [[3 | 10]] |\n| Lebensmittel | [[1 | 4]] |\n| Auto | [[1 | 5]] |',teile:[
+ {text:'Welcher Anteil des Lohns wird für diese drei Ausgaben zusammen verwendet?',f:'3/4',u:'',tol:0.003,pkt:1,lsg:'[[6 | 20]] + [[5 | 20]] + [[4 | 20]] = [[15 | 20]] = [[3 | 4]]',err:[['5/19','Nicht oben plus oben, unten plus unten. Bring alle auf Zwanzigstel.'],['1/4','Das ist der Rest.']]},
+ {text:'Nach diesen Ausgaben bleiben 550 € übrig. Wie hoch ist der Monatslohn (in €)?',f:'2200',u:'',tol:0.001,pkt:1,lsg:'Übrig ist [[1 | 4]] des Lohns: 4 · 550 = 2 200 €',err:[['733.33','550 € sind der Rest, also [[1 | 4]] und nicht [[3 | 4]].'],['1650','So viel geben die drei Ausgaben zusammen. Der Rest kommt noch dazu.'],['137.5','550 € sind ein Viertel. Das Ganze ist viermal so viel.']]},
+ {text:'Die Miete steigt auf [[1 | 3]] des Lohns, der Lohn bleibt gleich. Um wie viel Euro steigt die Miete? Runde auf Cent.',f:'2200/3-660',u:'',tol:0.0002,pkt:1,lsg:'neu: 2 200 : 3 = 733,33… €\nalt: 2 200 : 10 · 3 = 660 €\n733,33… − 660 ≈ 73,33 €',err:[['733.33','Das ist die neue Miete. Gefragt ist der Unterschied zur alten.'],['1/30','Das ist der Unterschied der Anteile. Rechne noch mal 2 200 €.']]},
+ {typ:'mc',text:'Emre berechnet (1 − [[3 | 10]]) · [[1 | 2]] = [[7 | 20]]. Was gibt das Ergebnis an?',opts:['den Anteil des Lohns, den er bekommt, wenn er die Hälfte vom Rest nach der Miete spart','den Anteil des Lohns, der nach der halben Miete übrig bleibt','den Anteil der Miete, den er spart','den Anteil des Lohns für Miete und Sparen zusammen'],
+  fb:['','Das wäre 1 − [[3 | 20]].','1 − [[3 | 10]] ist der Rest nach der Miete, nicht die Miete.','Dazu müsste man [[3 | 10]] und [[7 | 20]] addieren.'],pkt:1,lsg:'1 − [[3 | 10]] = [[7 | 10]] bleibt nach der Miete übrig. Die Hälfte davon ist [[7 | 20]] des Lohns.'}],
+ hint:'Der ganze Lohn ist 1. Bring die Anteile auf Zwanzigstel.'},
+{id:'m1-br-st-kurs',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ein Abendkurs',
+ text:'In einem Abendkurs arbeiten [[3 | 5]] der Personen Vollzeit. Von den Vollzeitbeschäftigten haben [[2 | 3]] Kinder.',teile:[
+ {text:'Welcher Anteil des ganzen Kurses arbeitet Vollzeit und hat Kinder?',f:'2/5',u:'',tol:0.003,pkt:1,lsg:'[[2 | 3]] · [[3 | 5]] = [[6 | 15]] = [[2 | 5]]',err:[['2/3','Das ist der Anteil unter den Vollzeitbeschäftigten, nicht im ganzen Kurs.'],['19/15','„Von“ heißt mal, nicht plus.'],['1/15','„Von“ heißt mal, nicht minus.']]},
+ {text:'Im Kurs sind 30 Personen. Wie viele arbeiten Vollzeit und haben keine Kinder?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Vollzeit: 30 : 5 · 3 = 18\ndavon mit Kindern: 18 : 3 · 2 = 12\nohne Kinder: 18 − 12 = 6',err:[['12','So viele Vollzeitbeschäftigte haben Kinder.'],['18','So viele arbeiten insgesamt Vollzeit.'],['10','Ein Drittel gilt nur für die 18 Vollzeitbeschäftigten.']]},
+ {typ:'mc',text:'In einem anderen Kurs arbeitet der Anteil a Vollzeit, und davon hat der Anteil b Kinder. Welcher Ausdruck gibt den Anteil des Kurses an, der Vollzeit arbeitet und keine Kinder hat?',opts:['a · (1 − b)','1 − a · b','a − b','(1 − a) · b','(1 − a) · (1 − b)'],
+  fb:['','Darin sind auch alle, die nicht Vollzeit arbeiten.','b ist ein Anteil der Vollzeitbeschäftigten, nicht des Kurses. Probe: [[3 | 5]] − [[2 | 3]] wäre negativ.','1 − a sind die, die nicht Vollzeit arbeiten.','1 − a sind die, die nicht Vollzeit arbeiten.'],pkt:1,lsg:'Ohne Kinder ist unter den Vollzeitbeschäftigten der Anteil 1 − b. „Davon“ heißt mal: a · (1 − b).\nProbe: [[3 | 5]] · [[1 | 3]] = [[1 | 5]], und [[1 | 5]] von 30 sind 6 ✓'}],
+ hint:'„Von“ und „davon“ heißen bei Anteilen mal.'},
+/* --- Übung: Brüche und Dezimalzahlen (Hausübungspaket pk-m1-bruch) --- */
+{id:'m1-pk-br-kuerzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Kürzen',text:'Kürze so weit wie möglich. Gib den neuen Zähler und den neuen Nenner an.',
+ tab:[['Bruch','Zähler','Nenner'],['[[18 | 24]]','?3','?4'],['[[20 | 50]]','?2','?5'],['[[27 | 45]]','?3','?5'],['[[14 | 84]]','?1','?6']],gen:0,
+ fb:['18 : 6','24 : 6','20 : 10','50 : 10','27 : 9','45 : 9','14 : 14','84 : 14'],
+ fe:{0:[['9','9 und 12 sind noch durch 3 teilbar.'],['6','6 und 8 sind noch durch 2 teilbar.']],4:[['9','9 und 15 sind noch durch 3 teilbar.']],6:[['0','14 : 14 ist 1, nicht 0.'],['7','7 und 42 sind noch durch 7 teilbar.'],['2','2 und 12 sind noch durch 2 teilbar.']]},
+ hint:'In mehreren Schritten kürzen ist erlaubt.',
+ lsg:'[[18 | 24]] = [[3 | 4]]\n[[20 | 50]] = [[2 | 5]]\n[[27 | 45]] = [[3 | 5]]\n[[14 | 84]] = [[1 | 6]]'},
+{id:'m1-pk-br-strich',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Brüche addieren und subtrahieren',text:'Berechne.',
+ formel:true,tab:[['a) [[1 | 4]] + [[3 | 8]] =','?5/8'],['b) [[5 | 6]] − [[1 | 4]] =','?7/12'],['c) [[3 | 10]] + [[2 | 5]] =','?7/10'],['d) 1 − [[5 | 8]] =','?3/8'],['e) [[1 | 6]] − [[2 | 3]] =','?−1/2']],gen:0.0006,
+ fb:['Achtel: 2 + 3','Zwölftel: 10 − 3','Zehntel: 3 + 4','1 = [[8 | 8]]','Sechstel: 1 − 4'],
+ fe:{0:[['1/3','Nicht oben plus oben, unten plus unten.']],1:[['2','Bring beide auf Zwölftel.']],2:[['1/3','Nicht oben plus oben, unten plus unten.']],3:[['4/8','1 sind 8 Achtel: 8 − 5 = 3.']],4:[['1/2','1 − 4 ist negativ.']]},
+ hint:'Such einen gemeinsamen Nenner.',
+ lsg:'a) [[2 | 8]] + [[3 | 8]] = [[5 | 8]]\nb) [[10 | 12]] − [[3 | 12]] = [[7 | 12]]\nc) [[3 | 10]] + [[4 | 10]] = [[7 | 10]]\nd) [[8 | 8]] − [[5 | 8]] = [[3 | 8]]\ne) [[1 | 6]] − [[4 | 6]] = −[[3 | 6]] = −[[1 | 2]]'},
+{id:'m1-pk-br-punkt',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Brüche multiplizieren und dividieren',text:'Berechne.',
+ formel:true,tab:[['a) [[4 | 9]] · [[3 | 8]] =','?1/6'],['b) 5 · [[2 | 15]] =','?2/3'],['c) [[7 | 8]] : 7 =','?1/8'],['d) 6 : [[3 | 4]] =','?8'],['e) (−[[1 | 2]])³ =','?−1/8']],gen:0.0006,
+ fb:['[[12 | 72]]','[[10 | 15]]','7 Achtel auf 7 aufteilen','6 · [[4 | 3]]','drei negative Faktoren'],
+ fe:{1:[['10/75','Nur der Zähler wird mit 5 multipliziert.']],2:[['49/8','Hier wird dividiert, nicht multipliziert.']],3:[['4.5','Durch [[3 | 4]] heißt mal [[4 | 3]].']],4:[['1/8','Ungerade Hochzahl: Das Ergebnis ist negativ.'],['−1/6','2³ = 8, nicht 6.']]},
+ hint:'Mal: oben mal oben, unten mal unten. Durch: mal Kehrwert.',
+ lsg:'a) [[12 | 72]] = [[1 | 6]]\nb) [[10 | 15]] = [[2 | 3]]\nc) [[7 | 8]] · [[1 | 7]] = [[1 | 8]]\nd) 6 · [[4 | 3]] = [[24 | 3]] = 8\ne) −[[1 | 8]]'},
+{id:'m1-pk-br-dezimal',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Dezimalzahlen',text:'Berechne im Kopf. Bei d) und e) ist die Dezimalzahl gefragt.',
+ formel:true,tab:[['a) 0,3 · 0,3 =','?0,09'],['b) 1,2 : 0,4 =','?3'],['c) 5 − 0,08 =','?4,92'],['d) [[5 | 8]] =','?0,625'],['e) [[7 | 1000]] =','?0,007']],gen:0,
+ fb:['[[9 | 100]]','12 Zehntel : 4 Zehntel','5,00 − 0,08','5 : 8','7 Tausendstel'],
+ fe:{0:[['0.9','Zehntel mal Zehntel sind Hundertstel.']],1:[['0.3','Wie oft passt 0,4 in 1,2?'],['0.48','Hier wird dividiert, nicht multipliziert.']],2:[['4.2','0,08 sind 8 Hundertstel, nicht 8 Zehntel.']],3:[['5.8','Der Bruchstrich heißt „durch“: 5 : 8.']],4:[['0.07','7 Tausendstel stehen an der dritten Stelle nach dem Komma.']]},
+ hint:'Denk bei a) an Brüche: Zehntel mal Zehntel.',
+ lsg:'a) 0,09\nb) 3, denn 3 · 0,4 = 1,2\nc) 4,92\nd) 0,625\ne) 0,007'},
+{id:'m1-pk-br-kochen',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Kochen für Gäste',
+ text:'Ein Rezept für 4 Personen braucht [[3 | 4]] kg Kartoffeln.',teile:[
+ {text:'Wie viel kg Kartoffeln brauchst du für 6 Personen?',f:'9/8',u:'',tol:0.005,pkt:1,lsg:'Eine Person: [[3 | 4]] : 4 = [[3 | 16]] kg\n6 Personen: 6 · [[3 | 16]] = [[18 | 16]] = [[9 | 8]] = 1,125 kg',err:[['3/16','So viel braucht eine Person.'],['4.5','6 · [[3 | 4]] kg wäre die Menge für 24 Personen.'],['2.75','2 Personen mehr heißt nicht 2 kg mehr.']]},
+ {text:'Du hast 3 kg Kartoffeln. Für wie viele Personen reicht das?',f:'16',u:'',tol:0.001,pkt:1,lsg:'3 : [[3 | 4]] = 4: Das Rezept geht sich viermal aus.\n4 · 4 = 16 Personen',err:[['4','So oft geht sich das Rezept aus. Jedes Mal reicht es für 4 Personen.'],['12','Dividiere 3 kg durch [[3 | 4]] kg, dann mal 4 Personen.'],['9','3 : [[3 | 4]] ist 4, nicht [[9 | 4]].']]}],
+ hint:'Berechne zuerst die Menge für eine Person.'},
+{id:'m1-pk-br-stunden',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Arbeitszeit',
+ text:'Lea arbeitet jeden Tag 7 Stunden und 45 Minuten und verdient 16 € pro Stunde.',teile:[
+ {text:'Schreib die tägliche Arbeitszeit als Dezimalzahl in Stunden.',f:'7.75',u:'',tol:0.0005,pkt:1,lsg:'45 Minuten sind [[45 | 60]] = [[3 | 4]] = 0,75 Stunden, zusammen 7,75 Stunden.',err:[['7.45','Eine Stunde hat 60 Minuten, nicht 100: 45 Minuten sind [[3 | 4]] Stunde.']]},
+ {text:'Berechne ihren Verdienst für 5 Arbeitstage (in €).',f:'620',u:'',tol:0.0005,pkt:1,lsg:'5 · 7,75 = 38,75 Stunden\n38,75 · 16 = 620 €',err:[['124','Das ist der Verdienst für einen Tag.'],['596','45 Minuten sind 0,75 Stunden, nicht 0,45.']]},
+ {typ:'mc',text:'In einer Zeiterfassung stehen 0,3 Stunden Pause. Wie viele Minuten sind das?',opts:['18 Minuten','30 Minuten','3 Minuten','20 Minuten'],fb:['','0,3 Stunden sind 3 Zehntel von 60 Minuten. 30 Minuten wären 0,5 Stunden.','Ein Zehntel einer Stunde sind schon 6 Minuten.','20 Minuten sind [[1 | 3]] Stunde, also etwas mehr als 0,3.'],pkt:1,lsg:'0,3 · 60 = 18 Minuten'}],
+ hint:'Eine Stunde hat 60 Minuten.'},
+{id:'m1-pk-br-zuord',typ:'zuord',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Ausdrücke mit a',text:'Für eine Zahl a gilt: a ist größer als 0 und kleiner als 1. Ordne den beiden Ausdrücken jeweils die Aussage zu, die für jedes solche a stimmt.',
+ paare:[['[[1 | a]]','Der Wert ist größer als 1.'],['[[a | a + 1]]','Der Wert liegt zwischen 0 und 1.']],extra:['Der Wert ist kleiner als 0.','Der Wert ist gleich 1.'],
+ hint:'Setz a = [[1 | 2]] ein.',
+ lsg:'a = [[1 | 2]]: 1 : [[1 | 2]] = 2, größer als 1.\n[[1 | 2]] : [[3 | 2]] = [[1 | 3]], zwischen 0 und 1.\nAllgemein: Durch eine Zahl unter 1 dividieren macht 1 größer. Und bei [[a | a + 1]] ist der Nenner immer größer als der Zähler.'},
+{id:'m1-pk-br-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Gleicher Wert',text:'Die Zahlen a, b und c sind positiv. Welche zwei Ausdrücke haben immer denselben Wert wie [[a | b]]?',
+ opts:['[[a · c | b · c]]','a · [[1 | b]]','[[a + c | b + c]]','[[a · c | b]]','[[b | a]]'],
+ fb:['','','Addieren ist kein Erweitern: [[1 | 2]], aber [[1 + 1 | 2 + 1]] = [[2 | 3]].','Hier wird nur der Zähler multipliziert, der Wert wird c-mal so groß.','Das ist der Kehrwert.'],
+ hint:'Setz a = 1, b = 2 und c = 3 ein.',
+ lsg:'[[a · c | b · c]]: mit c erweitert ✓\na · [[1 | b]] = [[a | b]]: a Teile der Größe [[1 | b]] ✓\nMit a = 1, b = 2, c = 3 ergeben die anderen [[4 | 5]], [[3 | 2]] und 2, nicht [[1 | 2]].'},
+{id:'m1-pk-br-rest',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Umfrage zum Arbeitsweg',
+ text:'In einer Firma kommen [[2 | 5]] der Beschäftigten mit dem Auto und [[1 | 3]] mit der Bahn. Alle anderen kommen zu Fuß oder mit dem Rad.',teile:[
+ {text:'Welcher Anteil kommt zu Fuß oder mit dem Rad?',f:'4/15',u:'',tol:0.003,pkt:1,lsg:'[[6 | 15]] + [[5 | 15]] = [[11 | 15]]\n1 − [[11 | 15]] = [[4 | 15]]',err:[['11/15','Das sind Auto und Bahn zusammen. Gefragt ist der Rest.'],['5/8','Nicht oben plus oben, unten plus unten.']]},
+ {text:'Mit dem Auto kommen um 8 Personen mehr als mit der Bahn. Wie viele Beschäftigte hat die Firma?',f:'120',u:'',tol:0.001,pkt:1,lsg:'[[6 | 15]] − [[5 | 15]] = [[1 | 15]] entspricht 8 Personen.\n15 · 8 = 120',err:[['8','8 Personen sind [[1 | 15]] der Firma.'],['20','8 ist der Unterschied zwischen Auto und Bahn, nicht die Zahl der Autofahrenden.']]},
+ {typ:'mc',text:'Später fährt [[1 | 4]] der Autofahrenden stattdessen mit der Bahn. Welcher Anteil der Firma kommt dann mit der Bahn?',opts:['[[13 | 30]]','[[7 | 12]]','[[1 | 10]]','[[2 | 7]]'],fb:['','Ein Viertel der Autofahrenden, nicht ein Viertel der Firma.','So groß ist der Anteil, der wechselt. Die bisherigen Bahnfahrenden kommen dazu.','Nicht oben plus oben, unten plus unten.'],pkt:1,lsg:'[[1 | 4]] · [[2 | 5]] = [[1 | 10]] wechselt.\n[[1 | 3]] + [[1 | 10]] = [[10 | 30]] + [[3 | 30]] = [[13 | 30]]'}],
+ hint:'Bring die Anteile auf Fünfzehntel. Die ganze Firma ist 1.'},
+{id:'m1-pk-br-tank',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Tankanzeige',
+ text:'Die Tankanzeige eines Autos zeigt [[1 | 4]]. Nach dem Tanken von 30 Litern zeigt sie [[7 | 8]].',teile:[
+ {text:'Welcher Anteil des Tanks wurde getankt?',f:'5/8',u:'',tol:0.003,pkt:1,lsg:'[[7 | 8]] − [[1 | 4]] = [[7 | 8]] − [[2 | 8]] = [[5 | 8]]',err:[['1.5','Nicht einfach oben und unten subtrahieren. Bring beide auf Achtel.'],['6/8','Ein Viertel sind 2 Achtel: 7 − 2 = 5.']]},
+ {text:'Wie viele Liter passen in den ganzen Tank?',f:'48',u:'',tol:0.001,pkt:1,lsg:'[[5 | 8]] sind 30 Liter, also [[1 | 8]] = 6 Liter.\n8 · 6 = 48 Liter',err:[['18.75','30 Liter sind nur [[5 | 8]] des Tanks. Das Ganze ist mehr.'],['6','Das ist erst ein Achtel.'],['40','Im Tank war vorher schon etwas. Getankt wurden [[5 | 8]].']]},
+ {text:'Das Auto braucht 6 Liter für 100 km. Wie weit kommt es nach dem Tanken höchstens (in km)?',f:'700',u:'',tol:0.001,pkt:1,lsg:'[[7 | 8]] von 48 Litern sind 42 Liter.\n42 : 6 = 7, also 7 · 100 = 700 km',err:[['800','Das gilt für einen vollen Tank. Er ist nur zu [[7 | 8]] voll.'],['500','Im Tank war vorher schon etwas: 42 Liter statt 30.'],['7','7-mal 100 km sind 700 km.']]}],
+ hint:'Wie viele Liter sind ein Achtel des Tanks?'},
 /* ===== M2 ===== */
 {id:'m-p-rabatt',stufe:'training',m:2,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
 {id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:2,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
@@ -9048,7 +9207,22 @@ const BANK=[
  {text:'Die schwersten 5 % der Äpfel kommen als Premium-Äpfel in den Handel. Berechne, ab welcher Masse in g ein Apfel dazugehört. Runde auf eine Nachkommastelle.',f:'normQ(180,20,0.95)',u:'',tol:0.002,pkt:1,lsg:'Gesucht x mit P(X ≤ x) = 0,95\nx ≈ 212,9 g',err:[['normQ(180,20,0.05)','Das ist die Grenze für die leichtesten 5 %. Für die schwersten 5 % gilt P(X ≤ x) = 0,95.']]},
  {typ:'mc',text:'Welche Aussage ist richtig?',opts:['Etwa 95 % der Äpfel wiegen zwischen 140 g und 220 g.','Etwa 95 % der Äpfel wiegen zwischen 160 g und 200 g.','Etwa 68 % der Äpfel wiegen mehr als 180 g.','Kein Apfel wiegt mehr als 240 g.'],fb:['','160 bis 200 g ist μ ± σ: etwa 68 %.','Mehr als μ = 180 g wiegt genau die Hälfte.','240 g ist μ + 3σ. Darüber liegen sehr wenige Äpfel, aber nicht keine.'],pkt:1,lsg:'μ ± 2σ = 140 bis 220 g: etwa 95 %'},
  {text:'Eine neue Sorte hat μ = 190 g. Wie groß darf σ in g höchstens sein, damit nur 2 % der Äpfel unter 150 g wiegen? Runde auf zwei Nachkommastellen.',f:'40/(0-normQ(0,1,0.02))',u:'',tol:0.003,pkt:1,lsg:'P(X < 150) = 0,02\nz = −2,054 (2-%-Quantil der Standardnormalverteilung)\n150 = 190 − 2,054 · σ, also σ = [[40 | 2,054]] ≈ 19,48 g'}],
- hint:'Wahrscheinlichkeiten als Flächen unter der Glockenkurve. Für Grenzen das Quantil verwenden.'}
+ hint:'Wahrscheinlichkeiten als Flächen unter der Glockenkurve. Für Grenzen das Quantil verwenden.'},
+/* --- Johannes 27.12., 21:44: Lernpfade 13 Beschreibende Statistik und 14 Wahrscheinlichkeit getrennt, Aufgaben auf Maturaniveau --- */
+{id:'m8-ws-kc-streuung',typ:'luecke',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.4',ti:'Alle Werte plus 3',text:'Zu jedem Wert einer Datenliste wird 3 addiert. Dadurch wird das arithmetische Mittel {{um 3 größer|3-mal so groß|nicht verändert}}, und die Standardabweichung {{bleibt gleich|wird um 3 größer|wird 3-mal so groß}}.',hint:'Verschieben sich alle Werte um gleich viel, verschiebt sich auch das Mittel. Wie ändern sich die Abstände zum Mittel?',lsg:'Mittel: x̄ + 3.\nDie Abweichungen vom Mittel bleiben gleich, also bleibt auch s gleich.'},
+{id:'m8-ws-tr-noten',typ:'tabelle',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.3',ti:'Geschwister',text:'25 Studierende wurden gefragt, wie viele Geschwister sie haben. Eine Zahl in der Tabelle ist verloren gegangen.\n| Geschwister | Anzahl |\n| 0 | 4 |\n| 1 | 9 |\n| 2 | 7 |\n| 3 | ? |\n| 4 | 2 |\n| Summe | 25 |\nBerechne die fehlende Anzahl, das arithmetische Mittel und den Median.',tab:[['','Wert'],['Anzahl mit 3 Geschwistern','?3'],['arithmetisches Mittel','?1,6'],['Median','?1']],gen:0,fb:['25 − 4 − 9 − 7 − 2','(0 · 4 + 1 · 9 + 2 · 7 + 3 · 3 + 4 · 2) : 25','der 13. Wert der geordneten Liste'],fe:{1:[['2','Das ist das Mittel der Zahlen 0 bis 4. Jede Zahl zählt so oft, wie sie vorkommt: 40 : 25 = 1,6.']],2:[['2','Der Median ist der 13. Wert. Die Plätze 1 bis 4 haben 0 Geschwister, die Plätze 5 bis 13 haben 1.']]},hint:'Mittel mit Häufigkeiten: jeden Wert mal seine Anzahl, alles addieren, durch 25 dividieren.',lsg:'fehlende Anzahl: 25 − 4 − 9 − 7 − 2 = 3\nSumme: 0 · 4 + 1 · 9 + 2 · 7 + 3 · 3 + 4 · 2 = 40, Mittel 40 : 25 = 1,6\nMedian: 13. Wert. Plätze 1 bis 4: 0, Plätze 5 bis 13: 1. Der Median ist 1.'},
+{id:'m8-ws-tr-lauf',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Lauftreff (Typ 2)',text:'Beim Lauftreff laufen 12 Personen 5 km. Ihre Zeiten in Minuten, geordnet: 24, 26, 27, 28, 28, 30, 31, 32, 33, 35, 38, 44. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne das arithmetische Mittel. Runde auf zwei Nachkommastellen.',f:'376/12',u:'',tol:0.002,pkt:1,lsg:'Summe 376 min\nx̄ = [[376 | 12]] ≈ 31,33 min'},{typ:'tabelle',text:'Bestimme den Median und die beiden Quartile.',tab:[['','Wert'],['q₁','?27,5'],['Median','?30,5'],['q₃','?34']],gen:0,pkt:2,fe:{0:[['27','q₁ ist der Median der unteren 6 Werte 24, 26, 27, 28, 28, 30: (27 + 28) : 2 = 27,5.']],1:[['31','Bei 12 Werten liegt der Median zwischen dem 6. und 7. Wert: (30 + 31) : 2 = 30,5.']],2:[['35','q₃ ist der Median der oberen 6 Werte 31, 32, 33, 35, 38, 44: (33 + 35) : 2 = 34.']]},lsg:'Median: (30 + 31) : 2 = 30,5 min\nuntere Hälfte 24, 26, 27, 28, 28, 30: q₁ = (27 + 28) : 2 = 27,5 min\nobere Hälfte 31, 32, 33, 35, 38, 44: q₃ = (33 + 35) : 2 = 34 min'},{typ:'luecke',text:'Die Person mit 44 Minuten läuft beim nächsten Mal nicht mit. Ohne diesen Wert wird das arithmetische Mittel {{kleiner|größer|nicht verändert}}, und der Median wird {{kleiner|größer|nicht verändert}}.',pkt:1,lsg:'Mittel: [[332 | 11]] ≈ 30,18 min, also kleiner.\nMedian: Bei 11 Werten ist es der 6. Wert, 30 min statt 30,5 min, also kleiner.'}],hint:'Bei 12 Werten liegt der Median zwischen dem 6. und dem 7. Wert. q₁ und q₃ sind die Mediane der beiden Hälften.',lsg:''},
+{id:'m8-ws-mt-boxvergleich',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Zwei Kurse vergleichen',text:'In zwei Kursen mit je 24 Studierenden wurde derselbe Test geschrieben. Die Boxplots zeigen die erreichten Punkte (Kurs A: 8 | 20 | 28 | 34 | 46, Kurs B: 14 | 22 | 26 | 30 | 40). Welche zwei Aussagen sind richtig?',graph:{x:'Punkte',y:'',xmin:0,xmax:50,ymin:0,ymax:4,xstep:5,ystep:4,ylab:['',''],kurven:[{p:[[8,3],[20,3]],farbe:'#1f4e9e',strich:''},{p:[[20,2.55],[34,2.55],[34,3.45],[20,3.45],[20,2.55]],farbe:'#1f4e9e',strich:''},{p:[[28,2.55],[28,3.45]],farbe:'#c0392b',strich:''},{p:[[34,3],[46,3]],farbe:'#1f4e9e',strich:''},{p:[[8,2.73],[8,3.27]],farbe:'#1f4e9e',strich:''},{p:[[46,2.73],[46,3.27]],farbe:'#1f4e9e',strich:''},{p:[[14,1],[22,1]],farbe:'#c05a00',strich:''},{p:[[22,0.55],[30,0.55],[30,1.45],[22,1.45],[22,0.55]],farbe:'#c05a00',strich:''},{p:[[26,0.55],[26,1.45]],farbe:'#c0392b',strich:''},{p:[[30,1],[40,1]],farbe:'#c05a00',strich:''},{p:[[14,0.73],[14,1.27]],farbe:'#c05a00',strich:''},{p:[[40,0.73],[40,1.27]],farbe:'#c05a00',strich:''}],marken:[{x:1.5,y:3.55,t:'Kurs A',pos:'r',punkt:false},{x:1.5,y:1.55,t:'Kurs B',pos:'r',punkt:false}]},opts:['In Kurs A haben mindestens 6 Studierende mindestens 34 Punkte.','Der Quartilsabstand ist in Kurs B kleiner als in Kurs A.','In Kurs B haben mehr Studierende mehr als 26 Punkte als in Kurs A.','Die Spannweite ist in Kurs A doppelt so groß wie in Kurs B.','In Kurs A haben genau 6 Studierende weniger als 20 Punkte.'],fb:['','','Umgekehrt: In A haben mindestens 12 Studierende mindestens 28 Punkte, also mehr als 26. In B hat höchstens die Hälfte mehr als 26 Punkte, weil 26 der Median ist.','Spannweite A: 46 − 8 = 38, B: 40 − 14 = 26. Das ist nicht das Doppelte.','Ein Boxplot zeigt nur „mindestens 25 % haben höchstens 20 Punkte“. Wie viele genau unter 20 liegen, sieht man nicht.'],hint:'q₃ = 34 heißt: mindestens 75 % haben höchstens 34 Punkte und mindestens 25 % haben mindestens 34 Punkte.',lsg:'q₃ von A ist 34: Mindestens 25 % von 24, also mindestens 6 Studierende, haben mindestens 34 Punkte.\nQuartilsabstand A: 34 − 20 = 14, B: 30 − 22 = 8.'},
+{id:'m8-ws-mt-mittel-neu',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Ein Wert kommt dazu',text:'Eine Datenliste hat n Werte mit dem arithmetischen Mittel x̄. Ein weiterer Wert a kommt dazu. Welcher Ausdruck gibt das arithmetische Mittel der n + 1 Werte an?',opts:['[[n · x̄ + a | n + 1]]','[[x̄ + a | 2]]','[[n · x̄ + a | n]]','[[x̄ + a | n + 1]]','x̄ + [[a | n + 1]]'],fb:['','So zählt a gleich viel wie alle n Werte zusammen. Das stimmt nur für n = 1.','Nach dem Dazukommen sind es n + 1 Werte.','x̄ ist nicht die Summe der n Werte. Die Summe ist n · x̄.','Das wäre richtig, wenn die alten Werte zusammen nur n · x̄ − x̄ ergäben. Rechne mit der Summe n · x̄.'],hint:'Summe aller Werte = Anzahl · Mittel.',lsg:'Summe der n Werte: n · x̄\nneue Summe: n · x̄ + a, neue Anzahl: n + 1\nneues Mittel: [[n · x̄ + a | n + 1]]'},
+{id:'m8-ws-mt-t2-akkus',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Akkulaufzeiten (Typ 2)',text:'Ein Testlabor misst die Akkulaufzeit von je 10 Handys zweier Modelle in Stunden.\n| Modell | Laufzeiten in Stunden, geordnet |\n| P | 13, 14, 15, 15, 16, 16, 17, 17, 18, 19 |\n| Q | 10, 12, 15, 16, 17, 17, 18, 19, 20, 21 |\nTechnologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne das arithmetische Mittel der Laufzeiten von Modell Q.',f:'16.5',u:'',tol:0.002,pkt:1,lsg:'Summe 165 h\nx̄ = [[165 | 10]] = 16,5 h'},{text:'Berechne die Standardabweichung s der Laufzeiten von Modell P (Division durch n). Runde auf zwei Nachkommastellen.',f:'sqrt(3)',u:'',tol:0.003,pkt:1,lsg:'x̄ = [[160 | 10]] = 16 h\nAbweichungen −3, −2, −1, −1, 0, 0, 1, 1, 2, 3\ns² = [[9 + 4 + 1 + 1 + 0 + 0 + 1 + 1 + 4 + 9 | 10]] = [[30 | 10]] = 3\ns = √3 ≈ 1,73 h',err:[['sqrt(30/9)','Das ist die Stichproben-Standardabweichung mit n − 1 = 9. Hier wird durch n = 10 dividiert.'],['3','Das ist die Varianz s². Die Standardabweichung ist die Wurzel daraus.']]},{typ:'mc',text:'Eine Person kauft Modell P, obwohl Modell Q im Mittel länger läuft. Welches Argument stützt diese Wahl?',opts:['Die Laufzeiten von P streuen weniger. Man kann sich eher darauf verlassen, dass ein Akku etwa 16 Stunden hält.','Modell P hat den größeren Median.','Modell P hat die größere Spannweite.','Bei Modell P hält jeder Akku länger als bei Modell Q.','Das arithmetische Mittel von P ist größer als das von Q.'],fb:['','Der Median von P ist 16 h, der von Q 17 h.','Spannweite P: 19 − 13 = 6 h, Q: 21 − 10 = 11 h. Eine große Spannweite wäre außerdem kein Vorteil.','Das stimmt nicht: Viele Handys von Q laufen länger als alle von P.','Das Mittel von P ist 16 h, das von Q 16,5 h.'],pkt:1,lsg:'P: s ≈ 1,73 h, Laufzeiten zwischen 13 h und 19 h.\nQ streut viel stärker (10 h bis 21 h). Mit P ist man auf der sicheren Seite.'},{text:'Von Modell P wird ein elftes Handy gemessen. Danach ist das arithmetische Mittel der 11 Laufzeiten 16,5 Stunden. Berechne die Laufzeit des elften Handys.',f:'21.5',u:'',tol:0.002,pkt:1,lsg:'Summe der 11 Werte: 11 · 16,5 = 181,5 h\nSumme der ersten 10: 160 h\nelftes Handy: 181,5 − 160 = 21,5 h',err:[['17','(16 + x) : 2 = 16,5 behandelt den neuen Wert so, als zähle er so viel wie alle 10 alten zusammen. Rechne mit den Summen: 11 · 16,5 − 160.']]},{typ:'luecke',text:'Durch das elfte Handy wird der Median von Modell P {{nicht verändert|größer|kleiner}}, und die Spannweite wird {{größer|kleiner|nicht verändert}}.',pkt:1,lsg:'Geordnet: 13, 14, 15, 15, 16, 16, 17, 17, 18, 19, 21,5. Der Median ist der 6. Wert, 16 h wie vorher.\nSpannweite: 21,5 − 13 = 8,5 h statt 6 h.'}],hint:'Summe aller Werte = Anzahl · Mittel. Die Standardabweichung ist die Wurzel aus dem Mittel der quadrierten Abweichungen.',lsg:''},
+{id:'m8-ws-pk-histo',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Histogramm mit verschieden breiten Klassen',text:'Das Histogramm zeigt die Fahrzeiten von 100 Pendlerinnen und Pendlern. Die Fläche jeder Säule ist die Anzahl der Personen in dieser Klasse. Welche zwei Aussagen sind richtig?',graph:{x:'Fahrzeit in Minuten',y:'Personen pro Minute',xmin:0,xmax:60,ymin:0,ymax:4,xstep:10,ystep:0.5,kurven:[{p:[[0,0],[0,2],[10,2],[10,0]],farbe:'#1f4e9e',strich:''},{p:[[10,3.5],[20,3.5],[20,0]],farbe:'#1f4e9e',strich:''},{p:[[10,2],[10,3.5]],farbe:'#1f4e9e',strich:''},{p:[[20,1.5],[40,1.5],[40,0]],farbe:'#1f4e9e',strich:''},{p:[[40,0.75],[60,0.75],[60,0]],farbe:'#1f4e9e',strich:''}]},opts:['35 Personen brauchen 10 bis unter 20 Minuten.','15 % der Personen brauchen mindestens 40 Minuten.','In der Klasse [20; 40[ sind weniger Personen als in der Klasse [0; 10[.','Der Median liegt in der Klasse [20; 40[.','Mehr als 60 Personen brauchen weniger als 20 Minuten.'],fb:['','','Die Säule ist niedriger, aber doppelt so breit: 20 · 1,5 = 30 Personen, in [0; 10[ sind es 10 · 2 = 20.','In den ersten beiden Klassen sind schon 20 + 35 = 55 Personen. Der 50. und 51. Wert liegen in [10; 20[.','Weniger als 20 Minuten brauchen 20 + 35 = 55 Personen.'],hint:'Anzahl = Höhe · Klassenbreite.',lsg:'[0; 10[: 10 · 2 = 20, [10; 20[: 10 · 3,5 = 35, [20; 40[: 20 · 1,5 = 30, [40; 60[: 20 · 0,75 = 15 Personen\nSumme 100, mindestens 40 Minuten: 15 von 100 = 15 %'},
+{id:'m8-ws-pk-fehlend',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.3',ti:'Ein Wert fehlt',text:'Das arithmetische Mittel von 8 Messwerten ist 12,5. Sieben der Werte sind 9, 10, 11, 12, 13, 14 und 15. Berechne den achten Wert.',f:'16',u:'',tol:0.002,hint:'Summe aller Werte = Anzahl · Mittel.',lsg:'Summe der 8 Werte: 8 · 12,5 = 100\nSumme der 7 bekannten Werte: 84\nachter Wert: 100 − 84 = 16',err:[['12.5','Der achte Wert muss nicht gleich dem Mittel sein. Rechne mit den Summen: 8 · 12,5 − 84.']]},
+{id:'m8-ws-pk-streuung',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Zwei Datenreihen',text:'Gegeben sind die Datenreihen A: 2, 4, 6, 8, 10 und B: 4, 5, 6, 7, 8. Welche zwei Aussagen sind richtig?',opts:['A und B haben dasselbe arithmetische Mittel.','Die Standardabweichung von A ist doppelt so groß wie die von B.','Die Varianz von A ist doppelt so groß wie die von B.','Die Spannweite von A ist um 2 größer als die von B.','Addiert man zu jedem Wert von B die Zahl 4, haben A und B dieselbe Standardabweichung.'],fb:['','','Die Abweichungen sind doppelt so groß, ihre Quadrate also viermal so groß: s² = 8 bei A, 2 bei B.','Spannweite A: 8, B: 4. A ist doppelt so groß.','Plus 4 verschiebt nur alle Werte. Die Standardabweichung von B bleibt √2.'],hint:'A entsteht aus B, wenn man von jedem Wert 6 abzieht, verdoppelt und wieder 6 addiert.',lsg:'Mittel beider Reihen: 6\nA: s² = [[16 + 4 + 0 + 4 + 16 | 5]] = 8, s = √8 = 2 · √2\nB: s² = [[4 + 1 + 0 + 1 + 4 | 5]] = 2, s = √2'},
+{id:'m8-ws-pk-t2-kurse',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.3',ti:'Wartezeiten an der Kassa (Typ 2)',text:'Ein Supermarkt erfasst die Wartezeiten von 50 Kundinnen und Kunden an der Kassa.\n| Wartezeit in min | Anzahl |\n| [0; 2[ | 12 |\n| [2; 4[ | 18 |\n| [4; 6[ | 11 |\n| [6; 10[ | 9 |\n| Summe | 50 |\nGib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne, wie viel Prozent der Kundinnen und Kunden weniger als 4 Minuten warten.',f:'60',u:'',tol:0.002,pkt:1,lsg:'12 + 18 = 30 von 50\n[[30 | 50]] = 0,6 = 60 %'},{text:'Schätze das arithmetische Mittel der Wartezeiten mit den Klassenmitten 1, 3, 5 und 8 Minuten.',f:'3.86',u:'',tol:0.002,pkt:1,lsg:'x̄ ≈ [[12 · 1 + 18 · 3 + 11 · 5 + 9 · 8 | 50]]\n= [[193 | 50]] ≈ 3,86 min',err:[['4.25','Das ist das Mittel der vier Klassenmitten. Jede Klassenmitte zählt so oft, wie viele Personen in der Klasse sind.']]},{text:'In einem Histogramm ist die Säule für [2; 4[ genau 9 Einheiten hoch (Fläche = Anzahl). Berechne die Höhe der Säule für [6; 10[.',f:'2.25',u:'',tol:0.002,pkt:1,lsg:'Höhe = [[Anzahl | Klassenbreite]]\n[2; 4[: [[18 | 2]] = 9\n[6; 10[: [[9 | 4]] = 2,25',err:[['9','Die Klasse [6; 10[ ist doppelt so breit wie die anderen. Die Höhe ist Anzahl durch Breite: 9 : 4.'],['4.5','Die Klasse [6; 10[ ist 4 Minuten breit, nicht 2.']]},{typ:'mc',text:'In welcher Klasse liegt der Median der Wartezeiten?',opts:['[2; 4[','[0; 2[','[4; 6[','[6; 10[','Das lässt sich ohne die Einzelwerte nicht sagen.'],fb:['','In [0; 2[ liegen nur die ersten 12 Werte.','Bis 4 Minuten sind es schon 30 Werte, der 25. und 26. Wert liegen davor.','Hier liegen nur die 9 größten Werte.','Die Klasse lässt sich angeben, weil man die Anzahlen kennt. Nur den genauen Wert kennt man nicht.'],pkt:1,lsg:'Bei 50 Werten liegt der Median zwischen dem 25. und 26. Wert.\nIn [0; 2[ liegen die Werte 1 bis 12, in [2; 4[ die Werte 13 bis 30. Der Median liegt in [2; 4[.'}],hint:'Mit Klassen rechnet man mit den Klassenmitten. Im Histogramm ist die Höhe Anzahl durch Klassenbreite.',lsg:''},
+{id:'m8-ws-pk-t2-param',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Fünf Werte mit Parameter (Typ 2, reduzierter Kontext)',text:'Eine Datenreihe besteht aus den fünf Werten 2, 4, 5, 9 und a mit a > 9. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Gib den Median der Datenreihe an.',f:'5',u:'',tol:0.002,pkt:1,lsg:'geordnet: 2, 4, 5, 9, a\nDer mittlere (3.) Wert ist 5, egal wie groß a ist.'},{text:'Berechne a so, dass das arithmetische Mittel 6 ist.',f:'10',u:'',tol:0.002,pkt:1,lsg:'[[2 + 4 + 5 + 9 + a | 5]] = 6\n20 + a = 30\na = 10',err:[['6','Gesucht ist a, nicht das Mittel. Die Summe aller fünf Werte muss 5 · 6 = 30 sein.']]},{text:'Berechne für a = 10 die Standardabweichung s (Division durch n). Runde auf zwei Nachkommastellen.',f:'sqrt(9.2)',u:'',tol:0.003,pkt:1,lsg:'x̄ = 6, Abweichungen −4, −2, −1, 3, 4\ns² = [[16 + 4 + 1 + 9 + 16 | 5]] = [[46 | 5]] = 9,2\ns = √9,2 ≈ 3,03',err:[['9.2','Das ist die Varianz s². Die Standardabweichung ist √9,2.'],['sqrt(46/4)','Division durch n = 5, nicht durch 4.']]},{typ:'luecke',text:'Wird a noch größer, dann wird das arithmetische Mittel {{größer|kleiner|nicht verändert}}, und der Median wird {{nicht verändert|größer|kleiner}}.',pkt:1,lsg:'Das Mittel ist [[20 + a | 5]], es wächst mit a.\nDer Median bleibt 5, weil a der größte Wert bleibt.'},{typ:'mc',text:'Jeder der fünf Werte wird verdoppelt. Welche Aussage ist dann richtig?',opts:['Die Standardabweichung verdoppelt sich, die Varianz vervierfacht sich.','Die Standardabweichung und die Varianz verdoppeln sich.','Die Standardabweichung bleibt gleich, die Varianz verdoppelt sich.','Die Standardabweichung vervierfacht sich.','Mittel und Standardabweichung bleiben gleich.'],fb:['','Die Varianz enthält die quadrierten Abweichungen: 2² = 4.','Die Abweichungen vom Mittel werden auch doppelt so groß.','Die Abweichungen verdoppeln sich, s also auch. Nur s² wird 4-mal so groß.','Das Mittel verdoppelt sich auch.'],pkt:1,lsg:'Alle Abweichungen vom Mittel verdoppeln sich.\ns · 2, s² · 4'}],hint:'Summe = Anzahl · Mittel. Der Median hängt nur vom mittleren Wert der geordneten Liste ab.',lsg:''},
+{id:'m8-ws-kc-erw',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 3.1',ti:'Erwartungswert aus einer Tabelle',text:'Eine Zufallsvariable X hat diese Wahrscheinlichkeitsverteilung:\n| k | 1 | 2 | 3 | Σ |\n| P(X = k) | 0,5 | 0,3 | 0,2 | 1 |\nBerechne den Erwartungswert E(X).',f:'1.7',u:'',tol:0.002,hint:'Jeden Wert k mit seiner Wahrscheinlichkeit multiplizieren und alles addieren.',lsg:'E(X) = 1 · 0,5 + 2 · 0,3 + 3 · 0,2\n= 0,5 + 0,6 + 0,6 = 1,7',err:[['2','Das ist der Mittelwert der Zahlen 1, 2, 3. Die Werte sind nicht gleich wahrscheinlich: jeden mit P(X = k) gewichten.']]},
+{id:'m8-ws-mt-fair-param',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Faires Spiel',text:'Bei einem Spiel zahlt man e Euro Einsatz. Mit der Wahrscheinlichkeit p werden a Euro ausgezahlt, sonst wird nichts ausgezahlt. Der Einsatz wird in keinem Fall zurückgezahlt. Welche Gleichung beschreibt, dass das Spiel fair ist?',opts:['p · a = e','p · a − (1 − p) · e = 0','(1 − p) · a = e','p · (a − e) = 0','p · a = 1 − e'],fb:['','Den Einsatz zahlt man immer, auch wenn man gewinnt. Erwarteter Gewinn: p · (a − e) − (1 − p) · e = p · a − e.','1 − p ist die Wahrscheinlichkeit, nichts zu bekommen.','Das hieße a = e: Man bekäme beim Gewinnen nur den Einsatz, insgesamt verlöre man.','Einsatz und Wahrscheinlichkeit kann man nicht so verrechnen: e ist ein Betrag in Euro.'],hint:'Fair heißt: Der erwartete Gewinn ist 0, die erwartete Auszahlung ist also so groß wie der Einsatz.',lsg:'Erwartete Auszahlung: a · p + 0 · (1 − p) = p · a\nfair: p · a = e\n(gleichwertig: Erwarteter Gewinn p · a − e = 0)'},
+{id:'m8-ws-mt-t2-kontrolle',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.2, WS 3.3',ti:'Schrauben in Packungen (Typ 2)',text:'Eine Maschine erzeugt Schrauben. Jede Schraube ist unabhängig von den anderen mit der Wahrscheinlichkeit 0,02 fehlerhaft. Eine Packung enthält 50 Schrauben. X ist die Anzahl der fehlerhaften Schrauben in einer Packung. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die Wahrscheinlichkeit, dass eine Packung keine fehlerhafte Schraube enthält. Runde auf vier Nachkommastellen.',f:'0.98^50',u:'',tol:0.002,pkt:1,lsg:'P(X = 0) = 0,98⁵⁰ ≈ 0,3642',err:[['1-0.98^50','Das ist P(X ≥ 1), mindestens eine fehlerhafte Schraube.']]},{text:'Berechne die Wahrscheinlichkeit, dass höchstens 2 Schrauben einer Packung fehlerhaft sind. Runde auf vier Nachkommastellen.',f:'binF(50,0.02,2)',u:'',tol:0.002,pkt:1,lsg:'P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2)\n≈ 0,3642 + 0,3716 + 0,1858 ≈ 0,9216',err:[['binP(50,0.02,2)','Das ist nur P(X = 2). Höchstens 2 heißt 0, 1 oder 2.'],['binF(50,0.02,1)','Das ist P(X ≤ 1). Auch X = 2 gehört dazu.']]},{typ:'mc',text:'Was gibt der Ausdruck 1 − 0,98⁵⁰ − 50 · 0,02 · 0,98⁴⁹ im Kontext an?',opts:['die Wahrscheinlichkeit, dass mindestens 2 Schrauben einer Packung fehlerhaft sind','die Wahrscheinlichkeit, dass höchstens 1 Schraube fehlerhaft ist','die Wahrscheinlichkeit, dass genau 2 Schrauben fehlerhaft sind','die Wahrscheinlichkeit, dass mehr als 2 Schrauben fehlerhaft sind','die erwartete Anzahl fehlerhafter Schrauben'],fb:['','P(X ≤ 1) = 0,98⁵⁰ + 50 · 0,02 · 0,98⁴⁹ wird hier gerade von 1 abgezogen.','Für genau 2 bräuchte man [[50 über 2]] · 0,02² · 0,98⁴⁸.','Abgezogen werden nur X = 0 und X = 1. Übrig bleibt X ≥ 2, also auch X = 2.','Der Erwartungswert ist n · p = 1, keine Wahrscheinlichkeit.'],pkt:1,lsg:'0,98⁵⁰ = P(X = 0), 50 · 0,02 · 0,98⁴⁹ = P(X = 1)\n1 − P(X = 0) − P(X = 1) = P(X ≥ 2)'},{text:'Die Firma möchte kleinere Packungen anbieten. Mit einer Wahrscheinlichkeit von mindestens 50 % soll eine Packung keine fehlerhafte Schraube enthalten. Berechne, wie viele Schrauben eine Packung höchstens enthalten darf.',f:'34',u:'',tol:0.002,pkt:1,lsg:'0,98ⁿ ≥ 0,5\nn ≤ [[ln(0,5) | ln(0,98)]] ≈ 34,3 (Division durch die negative Zahl ln(0,98): Das Zeichen dreht sich)\nhöchstens 34 Schrauben',err:[['35','Mit 35 Schrauben ist 0,98³⁵ ≈ 0,493, also weniger als 50 %. Abrunden: 34.'],['34.3','Die Anzahl muss eine ganze Zahl sein: höchstens 34.']]},{typ:'mc',n:2,text:'Welche zwei Aussagen über X (Packung mit 50 Schrauben) sind richtig?',opts:['E(X) = 1','σ(X) = √0,98 ≈ 0,99','σ(X) = 0,98','P(X = 1) = 0,5','Jede Packung enthält genau eine fehlerhafte Schraube.'],fb:['','','0,98 = 50 · 0,02 · 0,98 ist die Varianz. σ ist die Wurzel daraus.','P(X = 1) = 50 · 0,02 · 0,98⁴⁹ ≈ 0,37.','E(X) = 1 ist nur der Mittelwert auf lange Sicht. Viele Packungen enthalten keine oder zwei fehlerhafte.'],pkt:1,lsg:'E(X) = 50 · 0,02 = 1\nσ(X) = √(50 · 0,02 · 0,98) = √0,98 ≈ 0,99'}],hint:'X ist binomialverteilt mit n = 50 und p = 0,02. „Keine fehlerhafte“ heißt X = 0.',lsg:''}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -9670,6 +9844,102 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m1-gz-st-summe",
      "m1-gz-st-wetter",
      "m1-gz-st-quiz"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "titel": "Brüche und Dezimalzahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**\n\n[[Klick]]\n\n| Ausgabe | Rechnung | Betrag |\n| Miete | 2 400 : 3 | 800 € |\n| Lebensmittel | 2 400 : 4 | 600 € |\n| übrig | 2 400 − 1 400 | 1 000 € |\n\n**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?\n\n[[Klick]]\n\nNein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ein Bruch bedeutet",
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+   },
+   {
+    "typ": "text",
+    "titel": "Erweitern und Kürzen",
+    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Brüche verstehen",
+    "aufgaben": [
+     "m1-br1-kuerzen",
+     "m1-br1-zwoelftel",
+     "m1-br1-teil",
+     "m1-br1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche addieren und subtrahieren",
+    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche multiplizieren",
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche dividieren",
+    "text": "Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**\n\n[[Klick]]\n\n[[Bild br-glas]]\n\nEs sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:\n\n~ 3 : [[1 | 4]] = 3 · 4\n~ = 12\n\nDurch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].\n\n> **Dividieren**\n> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]\n> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.\n\n**Berechne [[3 | 4]] : [[2 | 5]].**\n\n[[Klick]]\n\n~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]\n~ = [[15 | 8]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mit Brüchen rechnen",
+    "aufgaben": [
+     "m1-br2-strich",
+     "m1-br2-punkt",
+     "m1-br2-torte",
+     "m1-br2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bruch und Dezimalzahl",
+    "text": "**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**\n\n[[Klick]]\n\nDividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].\n\nEine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:\n\n~ 0,75 = [[75 | 100]] = [[3 | 4]]\n~ 0,009 = [[9 | 1000]]\n\n| Bruch | Dezimalzahl | Art |\n| [[1 | 2]] | 0,5 | endlich |\n| [[3 | 8]] | 0,375 | endlich |\n| [[1 | 3]] | 0,[[.3]] | periodisch |\n| [[1 | 6]] | 0,1[[.6]] | periodisch |\n\nDer Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.\n\n> **Bruch und Dezimalzahl**\n> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.\n> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.\n\n**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Dezimalzahlen rechnen und runden",
+    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | So geht es im Kopf |\n| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Dezimalzahlen und Runden",
+    "aufgaben": [
+     "m1-br3-um",
+     "m1-br3-rechnen",
+     "m1-br3-runden",
+     "m1-br3-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-br-st-serie",
+     "m1-br-st-2aus5",
+     "m1-br-st-kehr",
+     "m1-br-st-lohn",
+     "m1-br-st-kurs"
     ]
    }
   ]
@@ -19233,173 +19503,90 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
-  "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "v": 8,
+  "neu": "Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu. Fassung 6: Simulation wie in M6. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "titel": "Beschreibende Statistik",
+  "beschr": "Häufigkeiten und Diagramme, Histogramm, Mittelwert, Median, Modus, Quartile und Boxplot, Standardabweichung (WS 1.1 bis 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
-    "graphs": [
-     {
-      "x": "Lernzeit in Stunden pro Woche",
-      "y": "",
-      "xmin": 0,
-      "xmax": 12,
-      "ymin": 0,
-      "ymax": 2,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "p": [
-         [
-          2,
-          1
-         ],
-         [
-          4,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4,
-          0.5
-         ],
-         [
-          7,
-          0.5
-         ],
-         [
-          7,
-          1.5
-         ],
-         [
-          4,
-          1.5
-         ],
-         [
-          4,
-          0.5
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          5,
-          0.5
-         ],
-         [
-          5,
-          1.5
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          7,
-          1
-         ],
-         [
-          10,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          2,
-          0.7
-         ],
-         [
-          2,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          10,
-          0.7
-         ],
-         [
-          10,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 1.3,
-        "t": "Min",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 4,
-        "y": 1.5,
-        "t": "q₁",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 5,
-        "y": 1.5,
-        "t": "Median",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 7,
-        "y": 1.5,
-        "t": "q₃",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 10,
-        "y": 1.3,
-        "t": "Max",
-        "pos": "o",
-        "punkt": false
-       }
-      ],
-      "unter": "In der Box liegen die mittleren 50 % der Werte. Spannweite 10 − 2 = 8 Stunden."
-     }
-    ]
+    "titel": "Häufigkeiten und Diagramme",
+    "text": "20 Studierende wurden gefragt, wie sie zur Schule kommen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1. **Wie groß ist der Anteil der Busfahrer:innen, und wie groß wird ihr Sektor im Kreisdiagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nBei Messwerten wie Anfahrtszeiten fasst man **Klassen** zusammen, z. B. [10; 20[ (von 10 bis unter 20 Minuten). Sind die Klassen verschieden breit, ist im **Histogramm** die **Fläche** jeder Säule die Häufigkeit:\n\n| Klasse | H | Höhe = H : Breite |\n| [0; 10[ | 2 | 0,2 |\n| [10; 20[ | 5 | 0,5 |\n| [20; 30[ | 7 | 0,7 |\n| [30; 40[ | 3 | 0,3 |\n| [40; 60[ | 3 | 0,15 |\n| Summe | 20 | |\n\n[[Animation histogramm]]\n\n> **Häufigkeiten und Diagramme**\n> | Begriff | Bedeutung |\n> | absolute Häufigkeit H | Anzahl der Werte mit dieser Ausprägung |\n> | relative Häufigkeit h | Anteil an allen n Werten |\n> ~ h = [[H | n]]\n> Im Kreisdiagramm ist der Winkel des Sektors h · 360°.\n> Im Histogramm ist die Fläche der Säule die Häufigkeit der Klasse:\n> ~ Höhe = [[H | Klassenbreite]]\n\n**Kurz nachgedacht:** Eine Schule wirbt: „Die Zufriedenheit ist von 82 % auf 86 % gestiegen.“ Im Werbe-Diagramm ist die Säule für 2026 dreimal so hoch wie die für 2025. Ist die Zufriedenheit stark gestiegen?\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Die Achse beginnt erst bei 80 %, darum wirkt der Unterschied riesig. Der Anteil ist nur um 4 Prozentpunkte gestiegen, das sind relativ [[4 | 82]] ≈ 4,9 % mehr."
    },
    {
     "typ": "text",
+    "titel": "Mittelwert, Median und Modus",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nDie Summe ist 20 600 €.\n~ x̄ = [[20 600 | 5]] = 4 120 €\n\nMedian: der mittlere Wert der geordneten Liste, also 2 200 €.\n\nDer Median beschreibt die Gruppe hier besser: 4 von 5 Personen verdienen viel weniger als 4 120 €. Der Ausreißer 12 000 € zieht das arithmetische Mittel nach oben, den Median nicht.\n\n[[Klick]]\n\n**Mit Häufigkeiten:** Notenspiegel einer Schularbeit mit 20 Studierenden. **Berechne Mittelwert, Median und Modus.**\n\n| Note | Anzahl | Note · Anzahl |\n| 1 | 3 | 3 |\n| 2 | 5 | 10 |\n| 3 | 8 | 24 |\n| 4 | 3 | 12 |\n| 5 | 1 | 5 |\n| Summe | 20 | 54 |\n\n[[Klick]]\n\n~ x̄ = [[54 | 20]] = 2,7\n\nMedian: Bei 20 Noten liegen der 10. und der 11. Wert in der Mitte. Die Plätze 1 bis 3 haben die Note 1, 4 bis 8 die Note 2, 9 bis 16 die Note 3. Beide mittleren Werte sind 3, der Median ist 3.\n\nModus: Die Note 3 kommt am häufigsten vor (8-mal).\n\n> **Mittelwert, Median und Modus**\n> | Kennzahl | so bestimmt man sie |\n> | arithmetisches Mittel x̄ | Summe aller Werte durch ihre Anzahl n |\n> | Median | mittlerer Wert der geordneten Liste, bei gerader Anzahl das Mittel der beiden mittleren |\n> | Modus | häufigster Wert |\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> ~ Summe aller Werte = n · x̄\n> Ein Ausreißer verändert das arithmetische Mittel stark, den Median kaum.\n\n**Kurz nachgedacht:** Zu den 5 Personen mit 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 € kommt eine sechste mit 2 600 €. Wie ändern sich Mittelwert und Median?\n\n[[Klick]]\n\n~ x̄ = [[20 600 + 2 600 | 6]]\n~ = [[23 200 | 6]] ≈ 3 866,67 €\n\nDer Median ist jetzt das Mittel der beiden mittleren Werte 2 200 € und 2 300 €, also 2 250 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Quartile und Boxplot",
+    "text": "Die Boxplots zeigen die Anfahrtszeiten von 20 Studierenden im Herbst (5 | 15 | 24,5 | 31 | 55) und im Winter (10 | 20 | 30 | 40 | 70), jeweils Min | q₁ | Median | q₃ | Max in Minuten.\n\n[[Bild boxvergleich]]\n\nBehauptung: **Im Winter brauchen alle länger als im Herbst.** Stimmt das?\n\n[[Klick]]\n\nDas kann man aus den Boxplots nicht ablesen. Ein Boxplot zeigt keine einzelnen Personen, nur Anteile:\n\n| | Herbst | Winter |\n| Median | 24,5 min | 30 min |\n| Quartils­abstand | 31 − 15 = 16 min | 40 − 20 = 20 min |\n| Spannweite | 55 − 5 = 50 min | 70 − 10 = 60 min |\n\nIm Winter braucht mindestens die Hälfte 30 Minuten oder länger. Im Herbst braucht mindestens die Hälfte höchstens 24,5 Minuten. Die Fahrzeiten sind im Winter also eher länger und streuen stärker, aber einzelne Personen können im Winter schneller sein.\n\n> **Quartile und Boxplot**\n> | Kennzahl | Bedeutung |\n> | q₁ (1. Quartil) | mindestens 25 % der Werte sind ≤ q₁ |\n> | Median | mindestens 50 % der Werte sind ≤ Median, mindestens 50 % sind ≥ Median |\n> | q₃ (3. Quartil) | mindestens 75 % der Werte sind ≤ q₃ |\n> q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte (bei ungerader Anzahl ohne den Median).\n> Der Boxplot zeigt Min, q₁, Median, q₃ und Max. In der Box liegt die mittlere Hälfte der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁"
+   },
+   {
+    "typ": "text",
+    "titel": "Streuung: Standardabweichung",
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √s²\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurz-Check",
+    "aufgaben": [
+     "m8-ws-mittel-median",
+     "m-stat-median",
+     "m8-ws-kc-streuung"
+    ],
+    "praes": false
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgaben mit Kontext",
+    "aufgaben": [
+     "m8-ws-tr-verspaetung",
+     "m8-ws-tr-noten",
+     "m8-ws-tr-lauf"
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Matura-Training",
+    "aufgaben": [
+     "m8-ws-kennzahl",
+     "m8-ws-boxplot",
+     "m8-ws-mt-boxvergleich",
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-mt-t2-akkus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.",
+  "titel": "Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert und Standardabweichung, Binomialverteilung (WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nPasch: [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\nMindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
+    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nSechser-Pasch: Pfad Sechser, Sechser.\n~ P(6, 6) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\n\nE sei „mindestens ein Sechser“. Das Gegenereignis ist „kein Sechser“, der Pfad kein Sechser, kein Sechser.\n~ P(E) = 1 − [[5 | 6]] · [[5 | 6]]\n~ = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Wahrscheinlichkeiten berechnen**\n> Laplace, wenn alle Ausgänge gleich wahrscheinlich sind:\n> ~ P(E) = [[günstige Ausgänge | mögliche Ausgänge]]\n> **Multiplikationsregel:** Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert.\n> **Additionsregel:** Die Wahrscheinlichkeiten mehrerer Pfade werden addiert.\n> Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Stufe zu Stufe.\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)"
+   },
+   {
+    "typ": "text",
+    "titel": "Zufallsvariable und Erwartungswert",
+    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
    },
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten, und wie wahrscheinlich sind genau 2 Treffer?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nX = Anzahl der Treffer, n = 10, p = 0,25.\n~ E(X) = n · p = 10 · 0,25 = 2,5\n~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸ ≈ 0,282\n\n[[10 über 2]] = 45 ist die Anzahl der Möglichkeiten, welche 2 der 10 Fragen die Treffer sind.\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, false) liefert P(X = 2) ≈ 0,282. Mit true statt false erhält man P(X ≤ 2) ≈ 0,526 (englisch BinomialDist). Beim TI-Nspire: binomPdf(10, 0.25, 2) bzw. binomCdf(10, 0.25, 0, 2).\n\n> **Binomialverteilung**\n> X zählt die Erfolge bei n gleichen, unabhängigen Versuchen mit nur zwei Ausgängen (Erfolg oder Misserfolg) und gleicher Erfolgswahrscheinlichkeit p.\n> ~ P(X = k) = [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ\n> ~ E(X) = n · p\n> ~ σ = √(n · p · (1 − p))\n> | gesucht | so rechnet man |\n> | höchstens 2 | P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) |\n> | mindestens 1 | P(X ≥ 1) = 1 − P(X = 0) |\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -19472,23 +19659,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ws-mittel-median",
-     "m-stat-median",
-     "m8-ws-gegen"
+     "m8-ws-gegen",
+     "m8-ws-kc-erw"
     ],
     "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Mittel reagiert auf Ausreißer, der Median nicht. Boxplot: Min, q₁, Median, q₃, Max\n> Laplace: günstige durch mögliche. Pfad: multiplizieren, mehrere Pfade: addieren\n> mindestens einmal = 1 − keinmal\n> Binomialverteilung: P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ, E(X) = n · p, σ = √(n · p · (1 − p))\n\n**Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
+    "text": "| Gesucht | So geht es |\n| Laplace | P(E) = [[günstige Ausgänge | mögliche Ausgänge]] |\n| Pfad im Baum | Wahrscheinlichkeiten multiplizieren |\n| mehrere Pfade | Pfad­wahrscheinlich­keiten addieren |\n| mindestens einmal | 1 − P(keinmal) |\n| Erwartungs­wert | E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + … |\n| Standard­abweichung | σ = √V(X), V(X) = (k₁ − μ)² · P(X = k₁) + … |\n| faires Spiel | E(Auszahlung) = Einsatz |\n| binomial­verteilt | n unabhängige Versuche, gleiches p, Erfolg oder Misserfolg |\n| P(X = k) | [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ |\n| E(X) und σ | E(X) = n · p, σ = √(n · p · (1 − p)) |\n\n**Matura-Tipp:** Bei Termen wie [[10 über 3]] · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
    },
    {
     "typ": "aufgaben",
     "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
      "m8-ws-kontext-heuschnupfen",
-     "m8-ws-tr-verspaetung",
      "m8-ws-tr-ampeln",
      "m8-ws-tr-flug"
     ]
@@ -19497,12 +19682,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-boxplot",
      "m6-b-modell",
      "m6-b-term",
      "m8-ws-binom-erw",
-     "m8-ws-binom-param"
+     "m8-ws-binom-param",
+     "m8-ws-mt-fair-param",
+     "m8-ws-mt-t2-kontrolle"
     ]
    }
   ]
@@ -19966,14 +20151,29 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "titel": "Übung: Beschreibende Statistik",
+  "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m8-ws-hue-boxplot-luecke",
+   "m8-ws-pk-histo",
+   "m8-ws-pk-fehlend",
+   "m8-ws-pk-streuung",
+   "m8-ws-pk-t2-kurse",
+   "m8-ws-pk-t2-param"
+  ]
+ },
+ {
+  "id": "pk-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
-   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
    "m6-t2-raten",
    "m8-ws-pk-wuerfel",
@@ -20034,6 +20234,26 @@ const PK_VORLAGEN=[
    "m1-pk-gz-2aus5",
    "m1-pk-gz-differenz",
    "m1-pk-gz-t2"
+  ]
+ },
+ {
+  "id": "pk-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Brüche und Dezimalzahlen",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "aufgaben": [
+   "m1-pk-br-kuerzen",
+   "m1-pk-br-strich",
+   "m1-pk-br-punkt",
+   "m1-pk-br-dezimal",
+   "m1-pk-br-kochen",
+   "m1-pk-br-stunden",
+   "m1-pk-br-zuord",
+   "m1-pk-br-2aus5",
+   "m1-pk-br-rest",
+   "m1-pk-br-tank"
   ]
  },
  {
@@ -27739,6 +27959,55 @@ function gzBild(art){let s='';
     s+=trTx(xp+12,Y(1.5)+5,'3 Grad über 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-3)+5,'6 Grad bis 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-0.6)+5,'zusammen 9 Grad',{s:12,c:QF_G,a:'start'});return s}
   return s}
 
+/* ---------- M1 Brüche und Dezimalzahlen (patch176): ANIM.bruchbalken (erweitern), ANIM.bruchadd (gleichnamig machen, addieren), Bilder br-… ---------- */
+/* Balken von x bis x+w, in n Teile, davon z gefärbt; k: jeder Teil in k feinere Teile */
+function brBalken(x,y,w,h,z,n,k,c,ab){let s=`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="#fff"/>`;ab=ab||0;
+  s+=`<rect x="${f1(x+w*ab)}" y="${y}" width="${f1(w*z/n)}" height="${h}" fill="${c}" opacity=".45"/>`;
+  for(let i=1;i<n*k;i++)s+=svgL(x+w*i/(n*k),y,x+w*i/(n*k),y+h,i%k?'#8a93a8':'#333',i%k?1:1.8);
+  return s+`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`}
+const brSvg=(W,H,s,alt)=>`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+function brBox(box){box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);return{gd,pf,pd}}
+ANIM.bruchbalken={unter:'Die gefärbte Fläche bleibt immer gleich groß, nur die Teile werden feiner.',init(box){
+  const {gd,pf,pd}=brBox(box);let z=2,n=3,k=1;
+  function mal(){gd.innerHTML=brSvg(350,92,brBalken(15,22,320,48,z,n,k,QF_B),`Balken in ${n*k} gleich große Teile geteilt, ${z*k} davon gefärbt`);
+    pf.innerHTML=rT(k===1?`[[${z} | ${n}]]`:`[[${z} | ${n}]] = [[${z} · ${k} | ${n} · ${k}]] = [[${z*k} | ${n*k}]]`);
+    pd.textContent=k===1?`Der Balken hat ${n} gleich große Teile, ${z} davon ${z===1?'ist':'sind'} gefärbt.`:`Jeder Teil ist in ${k} kleinere Teile geteilt: ${k}-mal so viele gefärbte Teile und ${k}-mal so viele Teile insgesamt.`;
+    bt.textContent=k<4?'▶ Feiner teilen':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Feiner teilen',()=>{k=k<4?k+1:1;mal()});bt.classList.add('pri');
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  let Sz;animSlider(cl,'Nenner',2,6,1,n,v=>'Nenner: '+v,v=>{n=+v;if(z>n){z=n;Sz.set(z)}k=1;mal()});
+  Sz=animSlider(cl,'Zähler',1,6,1,z,v=>'Zähler: '+Math.min(+v,n),v=>{z=Math.min(+v,n);k=1;mal()});
+  mal()}};
+const BR_ADD=[[1,3,1,4],[1,2,1,3],[2,5,1,2]];
+ANIM.bruchadd={unter:'Blau: der erste Bruch. Orange: der zweite Bruch. Zum Zusammenzählen müssen alle Teile gleich groß sein.',init(box){
+  const {gd,pf,pd}=brBox(box);let b=0,q=0;const F=(z,n)=>`[[${z} | ${n}]]`;
+  function mal(){const [a,m,c,n]=BR_ADD[b],g=(x,y)=>y?g(y,x%y):x,N=m*n/g(m,n),u=N/m,v=N/n,x=15,w=320;let s='';
+    s+=brBalken(x,14,w,34,a,m,q?u:1,QF_B)+brBalken(x,62,w,34,c,n,q?v:1,QF_O);
+    if(q>1){s+=brBalken(x,124,w,34,a*u,N,1,QF_B)+`<rect x="${f1(x+w*a/m)}" y="124" width="${f1(w*c/n)}" height="34" fill="${QF_O}" opacity=".45"/>`;
+      for(let i=1;i<N;i++)if(i>a*u)s+=svgL(x+w*i/N,124,x+w*i/N,158,'#333',1.8);s+=trTx(x+w/2,116,'zusammen',{s:12,c:'#444',b:false})}
+    gd.innerHTML=brSvg(350,172,s,q<1?`Zwei Balken: ${a} von ${m} Teilen und ${c} von ${n} Teilen gefärbt`:q<2?`Beide Balken in ${N} Teile geteilt: ${a*u} und ${c*v} gefärbt`:`Zusammen sind ${a*u+c*v} von ${N} Teilen gefärbt`);
+    const st1=`${F(a,m)} + ${F(c,n)}`,st2=`${F(a*u,N)} + ${F(c*v,N)}`;
+    pf.innerHTML=rT(q<1?st1+' = ?':q<2?st1+' = '+st2:st1+' = '+st2+' = '+F(a*u+c*v,N));
+    pd.textContent=q<1?'Die Teile sind verschieden groß. So kann man sie nicht zusammenzählen.':q<2?`Beide Balken werden feiner geteilt, bis die Teile gleich groß sind: ${N} Teile pro Balken.`:`Jetzt zählt man die Teile: ${a*u} + ${c*v} = ${a*u+c*v}. Der Nenner bleibt ${N}.`;
+    bt.textContent=q<2?'▶ Nächster Schritt':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q<2?q+1:0;mal()});bt.classList.add('pri');
+  animBtn(d2,'Anderes Beispiel',()=>{b=(b+1)%BR_ADD.length;q=0;mal()});
+  mal()}};
+function brBild(art){let s='';
+  if(art==='mb'){s+=brBalken(10,24,280,32,2,3,1,QF_B)+brBalken(10,82,280,32,2,3,3,QF_B);
+    s+=trTx(150,16,'a von b Teilen',{s:13})+trTx(12,74,'jeder Teil in n kleinere',{s:13,a:'start'});
+    s+=svgL(10+280*2/3,58,10+280*2/3,80,QF_R,1.6,'4 3')+trTx(10+280*2/3,133,'gleich viel',{s:13,c:QF_R});return s}
+  if(art==='mal'){const x=70,y=14,w=200,h=150;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${w*3/4}" height="${h}" fill="${QF_B}" opacity=".25"/><rect x="${x}" y="${y+h/3}" width="${w*3/4}" height="${h*2/3}" fill="${QF_O}" opacity=".5"/>`;
+    for(let i=1;i<4;i++)s+=svgL(x+w*i/4,y,x+w*i/4,y+h,'#333',1.4);for(let i=1;i<3;i++)s+=svgL(x,y+h*i/3,x+w,y+h*i/3,'#333',1.4);
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="2"/>`;
+    s+=gzPfeil(x+4,x+w*3/4,y+h+14,QF_B)+trTx(x+w*3/8,y+h+34,'3 von 4 Spalten',{s:13,c:QF_B});
+    s+=trTx(x-8,y+h*2/3-3,'davon',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+13,'2 von 3',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+29,'Zeilen',{s:13,c:QF_O,a:'end'});return s}
+  if(art==='glas'){for(let l=0;l<3;l++){const x=12+l*112;for(let i=0;i<4;i++)s+=`<rect x="${x+i*25.5}" y="26" width="25.5" height="44" fill="${QF_W}" opacity="${i%2?.55:.3}"/>`+trTx(x+i*25.5+12.7,53,String(l*4+i+1),{s:12});
+      s+=`<rect x="${x}" y="26" width="102" height="44" fill="none" stroke="#333" stroke-width="2"/>`+trTx(x+51,18,'1 Liter',{s:12,c:'#444'})}
+    s+=trTx(175,92,'12 Gläser zu je einem Viertelliter',{s:13});return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -27832,6 +28101,8 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* patch177: Glücksrad für das faire Spiel in M8 */
+ 'm8-rad-fair':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
  zimmer:{w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
@@ -28091,6 +28362,10 @@ const BILDER={
  /* M1 Rechnen mit ganzen Zahlen (patch165) */
  'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
+ /* M1 Brüche und Dezimalzahlen (patch176) */
+ 'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
+ 'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
+ 'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -29057,7 +29332,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -30057,6 +30332,8 @@ const SK_FOTO = {
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
+  bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
+  bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

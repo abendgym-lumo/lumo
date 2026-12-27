@@ -279,12 +279,234 @@ PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 1, 'neu': 'Neu: Kontostand, Zahlen
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 2  Brüche und Dezimalzahlen (AG 1.1; Ausblick Wahrscheinlichkeiten, Runden)
+#    Lohn 2 400 € als Einstieg, Balken (Animationen bruchbalken, bruchadd), Rechteck, Gläser.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**
+
+[[Klick]]
+
+| Ausgabe | Rechnung | Betrag |
+| Miete | 2 400 : 3 | 800 € |
+| Lebensmittel | 2 400 : 4 | 600 € |
+| übrig | 2 400 − 1 400 | 1 000 € |
+
+**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?
+
+[[Klick]]
+
+Nein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.
+
+**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden.""")
+
+T('Was ein Bruch bedeutet', """Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**
+
+[[Klick]]
+
+Jede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:
+
+~ 3 : 4 = [[3 | 4]]
+~ = 0,75
+
+| Teil des Bruchs | Bedeutung bei [[3 | 4]] |
+| Zähler (oben) | 3 Teile werden genommen |
+| Nenner (unten) | in 4 gleich große Teile wird geteilt |
+
+Der Nenner ist nie 0, denn durch 0 kann man nicht dividieren.
+
+**Berechne [[3 | 4]] von 2 400 €.**
+
+[[Klick]]
+
+Zuerst teilen, dann vervielfachen:
+
+~ 2 400 : 4 = 600
+~ 600 · 3 = 1 800
+
+[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800.""")
+
+T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
+
+[[Klick]]
+
+[[Animation bruchbalken]]
+
+Es ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:
+
+~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]
+~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]
+
+> **Erweitern und Kürzen**
+> [[Bild mb-br-erw]]
+> ~ [[a | b]] = [[a · n | b · n]]
+> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)
+
+**Kürze [[30 | 45]] so weit wie möglich.**
+
+[[Klick]]
+
+Du darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.
+
+~ [[30 | 45]] = [[6 | 9]]
+~ = [[2 | 3]]""")
+
+A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-teil', 'm1-br1-luecke'])
+
+T('Brüche addieren und subtrahieren', """Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**
+
+[[Klick]]
+
+[[Animation bruchadd]]
+
+Drittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:
+
+~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]
+~ = [[7 | 12]]
+
+[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.
+
+> **Addieren und Subtrahieren**
+> ~ [[a | c]] + [[b | c]] = [[a + b | c]]
+> ~ [[a | c]] − [[b | c]] = [[a − b | c]]
+> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.
+
+**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**
+
+[[Klick]]
+
+~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]
+~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]
+
+Eine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]].""")
+
+T('Brüche multiplizieren', """Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**
+
+[[Klick]]
+
+[[Bild br-mal]]
+
+6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:
+
+~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]
+~ = [[6 | 12]]
+~ = [[1 | 2]]
+
+> **Multiplizieren**
+> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]
+> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.
+
+**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation.""")
+
+T('Brüche dividieren', """Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**
+
+[[Klick]]
+
+[[Bild br-glas]]
+
+Es sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:
+
+~ 3 : [[1 | 4]] = 3 · 4
+~ = 12
+
+Durch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].
+
+> **Dividieren**
+> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]
+> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.
+
+**Berechne [[3 | 4]] : [[2 | 5]].**
+
+[[Klick]]
+
+~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]
+~ = [[15 | 8]]""")
+
+A('Übung 2: Mit Brüchen rechnen', ['m1-br2-strich', 'm1-br2-punkt', 'm1-br2-torte', 'm1-br2-2aus5'])
+
+T('Bruch und Dezimalzahl', """**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**
+
+[[Klick]]
+
+Dividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].
+
+Eine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:
+
+~ 0,75 = [[75 | 100]] = [[3 | 4]]
+~ 0,009 = [[9 | 1000]]
+
+| Bruch | Dezimalzahl | Art |
+| [[1 | 2]] | 0,5 | endlich |
+| [[3 | 8]] | 0,375 | endlich |
+| [[1 | 3]] | 0,[[.3]] | periodisch |
+| [[1 | 6]] | 0,1[[.6]] | periodisch |
+
+Der Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.
+
+> **Bruch und Dezimalzahl**
+> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.
+> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.
+
+**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen.""")
+
+T('Mit Dezimalzahlen rechnen und runden', """**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.
+
+[[Klick]]
+
+~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]
+~ = [[6 | 100]]
+~ = 0,06
+
+Zwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.
+
+| Rechnung | So geht es im Kopf |
+| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |
+| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |
+| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |
+| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |
+
+**Runde 2,348 auf zwei Nachkommastellen.**
+
+[[Klick]]
+
+Die nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.
+
+> **Runden**
+> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.
+> Runde erst das Endergebnis, nicht die Zwischenergebnisse.
+
+**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl.""")
+
+A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-runden', 'm1-br3-zuord'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
+| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
+| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |
+| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
+| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
+| mal | oben mal oben, unten mal unten |
+| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
+| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
+
+**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
+
+A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 1, 'neu': 'Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+              'titel': 'Brüche und Dezimalzahlen',
+              'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
+                        'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung) und Startcheck
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
   ('ganz', 'Rechnen mit ganzen Zahlen',
    'Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).',
    ['m1-pk-gz-strich', 'm1-pk-gz-punkt', 'm1-pk-gz-reihe', 'm1-pk-gz-lift', 'm1-pk-gz-einsetzen', 'm1-pk-gz-zuord', 'm1-pk-gz-2aus5', 'm1-pk-gz-differenz', 'm1-pk-gz-t2']),
+  ('bruch', 'Brüche und Dezimalzahlen',
+   'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).',
+   ['m1-pk-br-kuerzen', 'm1-pk-br-strich', 'm1-pk-br-punkt', 'm1-pk-br-dezimal', 'm1-pk-br-kochen', 'm1-pk-br-stunden', 'm1-pk-br-zuord', 'm1-pk-br-2aus5', 'm1-pk-br-rest', 'm1-pk-br-tank']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
