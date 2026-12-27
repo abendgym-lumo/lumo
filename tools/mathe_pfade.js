@@ -1,6 +1,102 @@
 /* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */
 [
  {
+  "id": "v-m1-ganz",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "titel": "Rechnen mit ganzen Zahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Auf deinem Konto stehen −40 €. Du bekommst 100 € zurücküberwiesen, dann wird die Stromrechnung mit 85 € abgebucht. **Wie hoch ist dein Kontostand danach?**\n\n[[Klick]]\n\n| Buchung | Kontostand |\n| Anfang | −40 € |\n| + 100 € | 60 € |\n| − 85 € | −25 € |\n\nAm nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**\n\n[[Klick]]\n\nEr steigt um 20 €. Eine Schuld wegnehmen ist so gut wie Geld bekommen:\n\n~ −25 − (−20) = −25 + 20\n~ = −5\n\nIn diesem Lernpfad rechnest du mit negativen Zahlen, zuerst im Kopf, dann mit Technologie. Wir beginnen ganz von vorne, du brauchst kein Vorwissen.\n\n**Wo kommt das bei der Matura vor?** Es gibt eigene Aufgaben dazu (Grundkompetenz AG 1.1). Vor allem brauchst du es aber nebenbei: beim Einsetzen in Formeln und beim Berechnen von Änderungen. Ein falsches Vorzeichen kostet dort leicht den ganzen Punkt."
+   },
+   {
+    "typ": "text",
+    "titel": "Negative Zahlen auf der Zahlengeraden",
+    "text": "**Was ist kleiner: −8 oder −3?** Denk an die Temperatur.\n\n[[Klick]]\n\n[[Bild gz-gerade]]\n\n−8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.\n\n| Begriff | Beispiel |\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … |\n| ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |\n| Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |\n| Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |\n\nFür den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.\n\n**Ist −a immer eine negative Zahl?**\n\n[[Klick]]\n\nNein. −a ist die Gegenzahl von a. Für a = −5 ist −a = 5, also positiv."
+   },
+   {
+    "typ": "text",
+    "titel": "Addieren und Subtrahieren",
+    "text": "Plus und Minus sind Wege auf der Zahlengeraden. **In welche Richtung gehst du bei 3 − (−4)?**\n\n[[Klick]]\n\n[[Animation zgerade]]\n\nDas Muster in der Tabelle zeigt, warum es nach rechts geht:\n\n| Rechnung | Ergebnis |\n| 5 − 2 | 3 |\n| 5 − 1 | 4 |\n| 5 − 0 | 5 |\n| 5 − (−1) | 6 |\n| 5 − (−2) | 7 |\n\nDu ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.\n\n> **Rechenzeichen und Vorzeichen**\n> ~ a + (−b) = a − b\n> ~ a − (−b) = a + b\n> In Worten: Eine negative Zahl addieren heißt subtrahieren. Eine negative Zahl subtrahieren heißt addieren.\n\n**Berechne −7 + 4 und −7 − 4.**\n\n[[Klick]]\n\n~ −7 + 4 = −3\n~ −7 − 4 = −11\n\nBei −7 − 4 gehst du von −7 aus noch weiter nach links. Das Ergebnis einer Addition heißt **Summe**, das Ergebnis einer Subtraktion heißt **Differenz**."
+   },
+   {
+    "typ": "text",
+    "titel": "Änderungen berechnen",
+    "text": "In der Früh hat es −6 °C, zu Mittag 3 °C. **Um wie viel Grad ist die Temperatur gestiegen?**\n\n[[Klick]]\n\n[[Bild gz-thermo]]\n\n~ 3 − (−6) = 3 + 6\n~ = 9\n\nDie Temperatur ist um 9 °C gestiegen.\n\n> **Änderung**\n> ~ Änderung = neuer Wert − alter Wert\n> Positiv heißt: Der Wert ist gestiegen. Negativ heißt: Der Wert ist gesunken.\n\nBis zum Abend sinkt die Temperatur von 3 °C auf −4 °C. **Berechne die Änderung.**\n\n[[Klick]]\n\n~ −4 − 3 = −7\n\nDie Temperatur ist um 7 °C gesunken.\n\n**Bei der Matura** heißt das „absolute Änderung“ (Grundkompetenz AN 1.1). Du rechnest dort genauso: neu minus alt. Die Reihenfolge ist wichtig, sonst stimmt das Vorzeichen nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Addieren, Subtrahieren, Änderungen",
+    "aufgaben": [
+     "m1-gz1-serie",
+     "m1-gz1-konto",
+     "m1-gz1-aenderung",
+     "m1-gz1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Multiplizieren und Dividieren",
+    "text": "Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**\n\n[[Klick]]\n\nSchau dir zuerst ein Muster mit kleineren Zahlen an:\n\n| Rechnung | Ergebnis |\n| 2 · (−3) | −6 |\n| 1 · (−3) | −3 |\n| 0 · (−3) | 0 |\n| (−1) · (−3) | 3 |\n| (−2) · (−3) | 6 |\n\nVon Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.\n\n> **Vorzeichenregel für mal und durch**\n> | Vorzeichen der beiden Zahlen | Ergebnis |\n> | gleich | positiv |\n> | verschieden | negativ |\n\n**Berechne (−12) : (−3) und 20 : (−5).**\n\n[[Klick]]\n\n~ (−12) : (−3) = 4\n~ 20 : (−5) = −4\n\nDie Regel gilt nur für mal und durch. Bei −2 − 3 = −5 hilft sie nicht, das ist ein Weg nach links.\n\n**Durch null kann man nicht dividieren.** Bei 5 : 0 müsste eine Zahl mal 0 wieder 5 ergeben, und die gibt es nicht. Umgekehrt geht es: 0 : 5 = 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Hochzahlen und Vorzeichen",
+    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3.\n\n| Rechnung | Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mal, durch, hoch",
+    "aufgaben": [
+     "m1-gz2-serie",
+     "m1-gz2-hoch",
+     "m1-gz2-abo",
+     "m1-gz2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was kommt zuerst?",
+    "text": "Zwei Personen berechnen 2 + 3 · (−4). Eine bekommt −20, die andere −10. **Wer hat recht?**\n\n[[Klick]]\n\nRichtig ist −10, denn mal kommt vor plus: 2 + (−12) = −10.\n\n> **Reihenfolge**\n> | Schritt | Was? |\n> | 1 | Klammern |\n> | 2 | Hochzahlen |\n> | 3 | mal und durch, von links nach rechts |\n> | 4 | plus und minus, von links nach rechts |\n\n**Berechne 5 − 2 · (1 − 4)².** Schreib in jede Zeile nur einen Schritt.\n\n[[Klick]]\n\n~ 5 − 2 · (1 − 4)² = 5 − 2 · (−3)²\n~ = 5 − 2 · 9\n~ = 5 − 18\n~ = −13\n\nDer häufigste Fehler ist, mit 5 − 2 = 3 zu beginnen. Die 2 gehört aber zum Malzeichen.\n\n**Von links nach rechts** ist wichtig, wenn gleichrangige Zeichen vorkommen: 10 − 4 − 3 = 6 − 3 = 3 und 24 : 4 · 2 = 6 · 2 = 12."
+   },
+   {
+    "typ": "text",
+    "titel": "Einsetzen wie bei der Matura",
+    "text": "Bei der Matura setzt du oft eine Zahl in eine Formel ein. Ein Beispiel: y = x² − 3 · x + 1. **Berechne y für x = −2.**\n\n[[Klick]]\n\n~ y = (−2)² − 3 · (−2) + 1\n~ = 4 + 6 + 1\n~ = 11\n\n> **Einsetzen**\n> Ersetze den Buchstaben durch die Zahl. Eine negative Zahl setzt du immer in Klammern ein.\n\nOhne Klammern entsteht −2² = −4 statt (−2)² = 4, und das Ergebnis ist falsch.\n\nMit gerundeten Zahlen prüfst du ein Ergebnis im Kopf. Der Rechner zeigt für 19 · (−31) die Zahl 589. **Kann das stimmen?**\n\n[[Klick]]\n\nNein, denn 20 · (−30) = −600. Das Ergebnis muss negativ sein und in der Nähe von −600 liegen. Richtig ist −589."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Reihenfolge und Einsetzen",
+    "aufgaben": [
+     "m1-gz3-serie",
+     "m1-gz3-einsetzen",
+     "m1-gz3-richtig",
+     "m1-gz3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |\n| Änderung | neu minus alt: 3 − (−6) = 9 |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gz-st-serie",
+     "m1-gz-st-rechenop",
+     "m1-gz-st-summe",
+     "m1-gz-st-wetter",
+     "m1-gz-st-quiz"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-qg-sonder",
   "m": 3,
   "v": 1,
