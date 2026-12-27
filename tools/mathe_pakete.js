@@ -373,6 +373,24 @@
   ]
  },
  {
+  "id": "pk-m3-qf-null",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Quadratische Funktionen: Nullstellen und Anwendungen",
+  "beschr": "Passt zum Lernpfad „Quadratische Funktionen: Nullstellen und Anwendungen“. Hausübung für etwa eine Woche: Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte mit einer Geraden, größte Fläche, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).",
+  "aufgaben": [
+   "m3-pk-qf2-null",
+   "m3-pk-qf2-anzahl",
+   "m3-pk-qf2-param",
+   "m3-pk-qf2-schnitt",
+   "m3-pk-qf2-flaeche",
+   "m3-pk-qf2-zuord",
+   "m3-pk-qf2-2aus5",
+   "m3-pk-qf2-t2"
+  ]
+ },
+ {
   "id": "pk-m3-tr-grund",
   "m": 3,
   "v": 1,

@@ -662,6 +662,90 @@
   ]
  },
  {
+  "id": "v-m3-qf-null",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Sprung vom 3-m-Brett (Animation), Nullstellen berechnen und deuten, Anzahl der Nullstellen mit der Diskriminante (Querverbindung zu den Lösungsfällen), Parameter, Parabel und Gerade, größte Fläche.",
+  "titel": "Quadratische Funktionen: Nullstellen und Anwendungen",
+  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) ≈ 3 + 2 · t − 5 · t² (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein?**\n\n[[Klick]]\n\n[[Animation qfsprung]]\n\n| t in s | h(t) in m |\n| 0 | 3 |\n| 0,2 | 3,2 |\n| 0,4 | 3 |\n| 0,6 | 2,4 |\n| 0,8 | 1,4 |\n| 1 | 0 |\n\nNach 1 s ist Tim auf der Höhe 0, also an der Wasseroberfläche. Gesucht war eine Stelle mit h(t) = 0, eine **Nullstelle**.\n\nIn diesem Lernpfad lernst du, wie du Nullstellen berechnest, wie dir die Diskriminante ihre Anzahl verrät und wie du mit quadratischen Funktionen Schnittpunkte und größte Werte findest."
+   },
+   {
+    "typ": "text",
+    "titel": "Nullstellen berechnen",
+    "text": "Nicht immer hilft eine Tabelle. **Wie berechnest du die Nullstellen von h(t) = 3 + 2 · t − 5 · t²?**\n\n[[Klick]]\n\nDu setzt h(t) = 0 und löst die quadratische Gleichung, zum Beispiel mit der kleinen Lösungsformel:\n\n~ −5 · t² + 2 · t + 3 = 0 | : (−5)\n~ t² − 0,4 · t − 0,6 = 0\n~ t₁,₂ = 0,2 ± √(0,04 + 0,6)\n~ t₁,₂ = 0,2 ± 0,8\n~ t₁ = 1, t₂ = −0,6\n\nTim taucht nach 1 s ein. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0.\n> In Worten: An den Nullstellen schneidet oder berührt der Graph die x-Achse, die Punkte heißen (x | 0).\n\nDer Scheitel liegt genau in der Mitte zwischen den Nullstellen: tₛ = [[−0,6 + 1 | 2]] = 0,2 und h(0,2) = 3,2. Tim ist nach 0,2 s am höchsten, 3,2 m über dem Wasser.\n\n| Funktion | schnellster Weg zu den Nullstellen |\n| f(x) = x² − 9 (kein Glied mit x) | x² = 9, also x = ±3 |\n| f(x) = x² − 5 · x (keine Zahl ohne x) | x herausheben: x · (x − 5) = 0, also x = 0 oder x = 5 |\n| f(x) = x² − x − 6 (alle Glieder) | Lösungsformel: x = 3 oder x = −2 |\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=3+2t-5t^2 und schreibst Löse(h(t)=0). Das liefert {t = −0.6, t = 1}. Im Grafik-Fenster zeigt Nullstelle(h) die Punkte direkt. Im TI-Nspire (Calculator) schreibst du Define h(t)=3+2t-5t^2 und solve(h(t)=0,t). In der Graphs-Applikation findest du sie unter Menü, Graph analysieren, Nullstelle."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viele Nullstellen?",
+    "text": "Eine Parabel kann die x-Achse zweimal schneiden, sie nur berühren oder gar nicht treffen. **Wie erkennst du die Anzahl der Nullstellen, ohne fertig zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-drei]]\n\nEntscheidend ist die Zahl unter der Wurzel, die **Diskriminante** D. Du kennst sie aus dem Lernpfad „Lösungsfälle und Parameter“. Dort hat sie die Lösungen einer Gleichung gezählt, hier zählt sie die Schnittpunkte mit der x-Achse.\n\n| Funktion | Diskriminante und Nullstellen |\n| x² − 4 · x + 3 | D = (−2)² − 3 = 1 > 0: zwei Nullstellen, 1 und 3 |\n| x² − 4 · x + 4 | D = 4 − 4 = 0: eine Nullstelle, 2 |\n| x² − 4 · x + 5 | D = 4 − 5 = −1 < 0: keine Nullstelle |\n\n> **Diskriminante und Graph**\n> D > 0: zwei Nullstellen, der Graph schneidet die x-Achse zweimal.\n> D = 0: eine Nullstelle, der Scheitel liegt auf der x-Achse.\n> D < 0: keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse.\n> In Worten: Die Diskriminante verrät, wie oft die Parabel die x-Achse trifft.\n\nProbier es aus: Verändere a, b und c und beobachte D und die Nullstellen. Die Animation verwendet die große Formel D = b² − 4ac, das Vorzeichen von D ist bei beiden Formeln gleich.\n\n[[Animation parabel]]\n\nAm Graphen geht es auch ohne Rechnung: Ist die Parabel nach oben offen und liegt ihr Scheitel unter der x-Achse, gibt es zwei Nullstellen. Liegt der Scheitel darüber, gibt es keine."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Nullstellen und Diskriminante",
+    "aufgaben": [
+     "m3-qf4-null",
+     "m3-qf4-anzahl",
+     "m3-qf4-zuord",
+     "m3-qf4-turm"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter und Nullstellen",
+    "text": "Gegeben ist f(x) = x² + 2 · x + c. **Für welche Werte von c hat f zwei, eine oder keine Nullstelle?**\n\n[[Klick]]\n\nMit der kleinen Lösungsformel (p = 2, q = c) ist die Diskriminante:\n\n~ D = 1² − c = 1 − c\n\n| Parameter c | Diskriminante | Nullstellen |\n| c < 1 | D > 0 | zwei |\n| c = 1 | D = 0 | eine, x = −1 |\n| c > 1 | D < 0 | keine |\n\n[[Bild qf-cparam]]\n\nAm Graphen ist das gut zu sehen: c verschiebt die Parabel nach oben oder unten. Bei c = 1 berührt der Scheitel (−1 | 0) gerade die x-Achse.\n\n> **Parameter bestimmen**\n> Für genau eine Nullstelle setzt du D = 0 und löst nach dem Parameter.\n> In Worten: Die Grenze zwischen zwei und keiner Nullstelle ist der Fall, in dem der Scheitel auf der x-Achse liegt."
+   },
+   {
+    "typ": "text",
+    "titel": "Parabel und Gerade",
+    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m).\n\n[[Bild qf-hang]]\n\n**Wo landet der Ball am Hang?**\n\n[[Klick]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt du h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0 | · (−20)\n~ x² − 16 · x = 0\n~ x · (x − 16) = 0\n~ x₁ = 0, x₂ = 16\n\nx = 0 ist der Abschlag. Der Ball landet bei x = 16 in der Höhe g(16) = 3,2 m, also im Punkt (16 | 3,2).\n\n[[Bild qf-l-hang]]\n\nWie viele Schnittpunkte eine Parabel mit einer Geraden hat, verrät wieder die Diskriminante der Gleichung f(x) = g(x):\n\n[[Bild qf-geraden]]\n\n| Gerade g(x) | Gleichung x² = g(x) und Schnittpunkte |\n| 2 · x + 3 | x² − 2 · x − 3 = 0, D = 4 > 0: zwei Schnittpunkte, bei x = −1 und x = 3 |\n| 2 · x − 1 | x² − 2 · x + 1 = 0, D = 0: ein Berührpunkt bei x = 1, die Gerade ist eine Tangente |\n| 2 · x − 2 | x² − 2 · x + 2 = 0, D = −1 < 0: kein Schnittpunkt |\n\n> **Schnittpunkte von Parabel und Gerade**\n> Setze f(x) = g(x), bring alles auf eine Seite und löse die quadratische Gleichung. Die y-Koordinate bekommst du durch Einsetzen.\n> In Worten: D > 0 zwei Schnittpunkte, D = 0 ein Berührpunkt (die Gerade ist eine Tangente), D < 0 kein Schnittpunkt.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(h(x)=g(x)) die Stellen {x = 0, x = 16}, im Grafik-Fenster zeigt Schneide(h, g) die Punkte. Im TI-Nspire schreibst du solve(h(x)=g(x),x), in der Graphs-Applikation findest du die Punkte unter Menü, Graph analysieren, Schnittpunkt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parameter und Schnittpunkte",
+    "aufgaben": [
+     "m3-qf5-param",
+     "m3-qf5-schnitt",
+     "m3-qf5-luecke",
+     "m3-qf5-hang"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Größter Wert: das Gehege an der Mauer",
+    "text": "Für Hühner soll an einer Mauer ein rechteckiges Gehege entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen.\n\n[[Bild qf-mauer]]\n\n**Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**\n\n[[Klick]]\n\nSind die beiden Seiten quer zur Mauer je x Meter lang, bleiben für die Seite parallel zur Mauer 40 − 2 · x Meter. Die Fläche ist\n\n~ A(x) = x · (40 − 2 · x) = −2 · x² + 40 · x\n\nDas ist eine nach unten offene Parabel, ihr Scheitel ist der höchste Punkt. Die Nullstellen sind x = 0 und x = 20 (dann ist das Gehege nur ein Strich), der Scheitel liegt in der Mitte:\n\n~ xₛ = 10\n~ A(10) = 10 · 20 = 200\n\n[[Bild qf-mauer-graph]]\n\nDie Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer 20 m. Das Gehege hat dann 200 m².\n\n> **Größter oder kleinster Wert**\n> Der größte Wert einer nach unten offenen Parabel (oder der kleinste einer nach oben offenen) ist die y-Koordinate des Scheitels.\n> In Worten: Größte Fläche, größter Gewinn, größte Höhe: Scheitel suchen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Anwendungen",
+    "aufgaben": [
+     "m3-qf6-mauer",
+     "m3-qf6-gewinn",
+     "m3-qf6-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild qf-null-ueberblick]]\n\n> **Nullstellen einer quadratischen Funktion**\n> f(x) = 0 lösen: Wurzelziehen (ohne x-Glied), Herausheben (ohne Zahl) oder Lösungsformel.\n> Der Scheitel liegt in der Mitte zwischen den Nullstellen.\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | So gehst du vor |\n| Schnittpunkte mit einer Geraden | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n| größter oder kleinster Wert | Scheitel berechnen |\n\nPrüfe Lösungen immer im Kontext: Eine negative Zeit oder eine negative Länge passt meistens nicht."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qf-st2-anzahl",
+     "m3-qf-st2-luecke",
+     "m3-qf-st2-schnitt",
+     "m3-qf-st2-freistoss"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-tr-grund",
   "m": 3,
   "v": 1,

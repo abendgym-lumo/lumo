@@ -9528,6 +9528,96 @@ function qfBild(art){let s='';const NB='\u00a0';
     return s}
   return s}
 
+/* ---------- patch157: M3 Quadratische Funktionen 2 (Nullstellen, Diskriminante, Anwendungen), Johannes 27.12., 11:39 ----------
+   Roter Faden: Tim springt vom 3-m-Brett, h(t) ≈ 3 + 2 · t − 5 · t² (Nullstellen 1 und −0,6, Scheitel (0,2 | 3,2)). ANIM.qfsprung. */
+ANIM.qfsprung={unter:'Tim springt vom 3-m-Brett. Links siehst du seine Höhe über dem Wasser, rechts den Graphen von h(t) = 3 + 2 · t − 5 · t² (t in s, h in m). Die Bewegung läuft viermal langsamer als in echt.',init(box){
+  box.classList.add('par');const W=350,H=300;let k=0,lauf=false,fertig=false;const h=t=>3+2*t-5*t*t;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const F=lfAx({x0:-0.8,x1:1.25,y0:-0.6,y1:3.7,ux:122,uy:60,ox:82,oy:272,gx:0.1,gy:0.5,lx:0.5,ly:1,xn:'t in s',yn:'h(t) in m',fs:11}),X=F.X,Y=F.Y;
+    let s=`<rect x="0" y="${f1(Y(0))}" width="64" height="${f1(H-Y(0))}" fill="#aed6f1"/><rect x="4" y="${f1(Y(3))}" width="44" height="6" rx="2" fill="#7f8c8d"/><rect x="2" y="${f1(Y(3)+6)}" width="8" height="${f1(Y(0)-Y(3)-6)}" fill="#95a5a6"/>`;
+    s+=svgL(0,Y(0),64,Y(0),QF_W,2)+trTx(32,Y(0)+18,'Wasser',{s:11,c:'#1b4f72',b:false})+trTx(34,Y(3)+22,'Brett',{s:11,c:'#555',b:false});
+    s+=F.s;
+    const t=k*1;
+    if(fertig){s+=qfKurve(X,Y,h,-0.8,0,-0.6,3.7,{c:'#999',w:2.2,dash:'6 4'});s+=fgP(X,Y,[-0.6,0],'#999',5,true)}
+    if(k>0)s+=qfKurve(X,Y,h,0,t,-0.6,3.7,{c:QF_B,w:3});
+    if(lauf||fertig){const yy=Math.max(h(t),-0.45);s+=`<circle cx="40" cy="${f1(Y(yy))}" r="7" fill="${QF_R}"/>`+(lauf?svgL(48,Y(yy),X(t)-6,Y(yy),QF_R,1,'2 3'):'')+fgP(X,Y,[t,h(t)],QF_R,4.5)}
+    else s+=`<circle cx="40" cy="${f1(Y(3)-8)}" r="7" fill="${QF_R}"/>`;
+    if(fertig){s+=fgP(X,Y,[1,0],QF_G,5.5)+fgP(X,Y,[0.2,3.2],QF_O,5)}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(fertig?'Graph von h(t) = 3 + 2 · t − 5 · t² von t = 0 bis 1: Start in 3 m Höhe, höchster Punkt (0,2 | 3,2), Eintauchen bei t = 1. Grau gestrichelt der Teil vor dem Absprung mit der zweiten Nullstelle t = −0,6.':'Sprungbrett in 3 m Höhe über dem Wasser und leeres Koordinatensystem für h(t).')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=fertig?'Nullstellen: t = 1 (grün) und t = −0,6 (grau)':lauf?'t = '+abZ(t,2)+' s: h(t) ≈ '+abZ(Math.max(h(t),0),2)+' m':'h(t) = 3 + 2 · t − 5 · t²';
+    pd.textContent=fertig?'Nach 1 s taucht Tim ein: h(1) = 0. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung und passt nicht zum Kontext. Orange: der höchste Punkt (0,2 | 3,2).':lauf?'Der rote Punkt im Graphen zeigt Tims Höhe zur Zeit t.':'Drück auf ▶ Springen.'}
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;k=0;bt.textContent='▶ Springen';mal();return}
+    const ende=()=>{k=1;lauf=false;fertig=true;bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=4000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}k=Math.min(1,(z-t0)/D);mal();if(k<1)requestAnimationFrame(f);else setTimeout(ende,400)};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Springen',los);bt.classList.add('pri');
+  mal()}};
+function qfBild2(art){let s='';
+  if(art==='drei'||art==='cparam'){const dr=art==='drei';
+    const F=lfAx(dr?{x0:-0.8,x1:5,y0:-1.6,y1:5.6,ux:56,uy:34,ox:12,oy:262,gx:1,gy:1,lx:1,ly:100,fs:11}:{x0:-4.8,x1:2.6,y0:-4.6,y1:5.6,ux:44,uy:24.5,ox:10,oy:262,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;if(dr)[-1,1,2].forEach(y=>s+=svgT(X(0)-6,Y(y)+11/3,abZ(y),{s:11,a:'end',c:'#555'}));
+    const L=dr?[[3,QF_G,'x² − 4 · x + 3: D = 1 > 0'],[4,QF_O,'x² − 4 · x + 4: D = 0'],[5,QF_R,'x² − 4 · x + 5: D = −1 < 0']]:[[-3,QF_G,'c = −3: D = 4 > 0'],[1,QF_O,'c = 1: D = 0'],[3,QF_R,'c = 3: D = −2 < 0']];
+    const fn=c=>dr?(x=>x*x-4*x+c):(x=>x*x+2*x+c);
+    L.forEach(([c,col])=>s+=qfKurve(X,Y,fn(c),dr?-0.8:-4.8,dr?5:2.6,dr?-1.6:-4.6,5.6,{c:col,w:2.6}));
+    const N=dr?[[1,QF_G],[3,QF_G],[2,QF_O]]:[[-3,QF_G],[1,QF_G],[-1,QF_O]];N.forEach(([x,c])=>s+=fgP(X,Y,[x,0],c,5));
+    s+=qfLegende(24,Y(dr?-1.6:-4.6)+40,L.map(l=>[l[1],l[2],false]));
+    return s}
+  if(art==='geraden'){const F=lfAx({x0:-2.6,x1:4.2,y0:-3,y1:9,ux:48,uy:21,ox:18,oy:262,gx:1,gy:1,lx:1,ly:100,fs:11}),X=F.X,Y=F.Y;s+=F.s;[4,6,8].forEach(y=>s+=svgT(X(0)-6,Y(y)+11/3,abZ(y),{s:11,a:'end',c:'#555'}));
+    s+=qfKurve(X,Y,x=>x*x,-2.6,4.2,-3,9,{c:QF_B,w:3});
+    const L=[[3,QF_G,'2 · x + 3: zwei Schnittpunkte'],[-1,QF_O,'2 · x − 1: Tangente'],[-2,QF_R,'2 · x − 2: kein Schnittpunkt']];
+    L.forEach(([d,c])=>s+=qfKurve(X,Y,x=>2*x+d,-2.6,4.2,-3,9,{c,w:2.2,n:2}));
+    s+=fgP(X,Y,[3,9],QF_G,5)+fgP(X,Y,[-1,1],QF_G,5)+fgP(X,Y,[1,1],QF_O,5);
+    s+=qfLegende(24,Y(-3)+40,[[QF_B,'f(x) = x²',false]].concat(L.map(l=>[l[1],l[2],false])));
+    return s}
+  if(art==='hang'||art==='l-hang'){const f=x=>-0.05*x*x+x,g=x=>0.2*x;const F=lfAx({x0:0,x1:21,y0:0,y1:6,ux:14.6,uy:36,ox:22,oy:238,gx:2,gy:1,lx:4,ly:1,xn:'x in m',yn:'Höhe in m',fs:12}),X=F.X,Y=F.Y;
+    s+=`<path d="M${f1(X(0))} ${f1(Y(0))} L${f1(X(21))} ${f1(Y(4.2))} L${f1(X(21))} ${f1(Y(0))} Z" fill="#a9dfbf"/>`+F.s;
+    s+=qfKurve(X,Y,g,0,21,0,6,{c:QF_G,w:2.6,n:2})+qfKurve(X,Y,f,0,art==='hang'?16:16,0,6,{c:QF_B,w:3});
+    s+=trTx(X(8),Y(g(8))+20,'Hang',{s:12,c:QF_G});
+    if(art==='l-hang')s+=fgP(X,Y,[16,3.2],QF_R,5.5)+trTx(X(16)+6,Y(3.2)+18,'(16 | 3,2)',{s:12,c:QF_R,a:'start'});
+    return s}
+  if(art==='mauer'){/* Skizze: Mauer oben, Rechteck darunter */
+    s+=`<rect x="40" y="14" width="270" height="16" fill="#b0a08a"/>`;for(let i=0;i<9;i++)s+=svgL(40+i*30,14,40+i*30,30,'#8d7b65',1);
+    s+=trTx(175,26,'Mauer',{s:12,c:'#fff',h:0});
+    s+=`<rect x="85" y="30" width="180" height="90" fill="#d5f5e3" stroke="${QF_O}" stroke-width="3" stroke-dasharray="7 4"/>`;
+    s+=trTx(78,80,'x',{s:14,c:QF_B,a:'end'})+trTx(272,80,'x',{s:14,c:QF_B,a:'start'})+trTx(175,140,'40 − 2 · x',{s:14,c:QF_R});
+    s+=trTx(175,80,'A(x)',{s:14,c:'#1e8449'});
+    return s}
+  if(art==='mauer-graph'){const A=x=>x*(40-2*x);const F=lfAx({x0:0,x1:21.5,y0:0,y1:230,ux:14,uy:0.98,ox:32,oy:246,gx:2,gy:20,lx:4,ly:40,xn:'x in m',yn:'A(x) in m²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,A,0,20,0,230,{c:QF_B});
+    s+=svgL(X(10),Y(0),X(10),Y(200),QF_O,1.6,'5 4')+fgP(X,Y,[10,200],QF_R,5.5)+trTx(X(10)+8,Y(200)-8,'S = (10 | 200)',{s:12,c:QF_R,a:'start'});
+    s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[20,0],QF_G,5);
+    return s}
+  if(art==='ueberblick'){const h=x=>3+2*x-5*x*x;const F=lfAx({x0:-0.9,x1:1.3,y0:-1,y1:3.9,ux:140,uy:46,ox:30,oy:252,gx:0.1,gy:0.5,lx:0.5,ly:1,xn:'t',yn:'h(t)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,h,-0.85,1.2,-1,3.9,{c:QF_B});
+    s+=fgP(X,Y,[-0.6,0],QF_G,5)+fgP(X,Y,[1,0],QF_G,5)+svgL(X(0.2),Y(-1),X(0.2),Y(3.6),QF_O,1.6,'5 4')+fgP(X,Y,[0.2,3.2],QF_R,5.5);
+    s+=trTx(X(0.2)+8,Y(3.2)-8,'S = (0,2 | 3,2)',{s:12,c:QF_R,a:'start'});
+    s+=trTx(X(-0.6)-6,Y(0)-10,'t₁ = −0,6',{s:12,c:QF_G,a:'end'})+trTx(X(1)+6,Y(0)-10,'t₂ = 1',{s:12,c:QF_G,a:'start'});
+    s+=trTx(X(-0.85),Y(3.55),'h(t) = 0: Nullstellen',{s:12,c:QF_G,a:'start'})+trTx(X(-0.85),Y(3.55)+16,'Mitte: Scheitel',{s:12,c:QF_R,a:'start'});
+    return s}
+  if(art==='l-freistoss'){const h=x=>-0.02*x*x+0.5*x;const F=lfAx({x0:0,x1:26.5,y0:0,y1:4,ux:12,uy:52,ox:22,oy:236,gx:1,gy:0.5,lx:5,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=`<rect x="${f1(X(9)-3)}" y="${f1(Y(1.9))}" width="6" height="${f1(Y(0)-Y(1.9))}" fill="#7f8c8d"/>`+svgL(X(20),Y(0),X(20),Y(2.44),'#333',3)+svgL(X(20),Y(2.44),X(20)+16,Y(2.44),'#333',3);
+    s+=svgL(X(0),Y(2),X(26),Y(2),QF_O,1.4,'5 4');
+    s+=qfKurve(X,Y,h,0,25,0,4,{c:QF_B});
+    s+=fgP(X,Y,[5,2],QF_O,5)+fgP(X,Y,[20,2],QF_O,5)+fgP(X,Y,[9,h(9)],QF_V,4.5)+fgP(X,Y,[12.5,3.125],QF_R,5)+fgP(X,Y,[25,0],QF_G,5);
+    s+=trTx(X(9)-6,Y(1.2),'Mauer',{s:11,c:'#555',a:'end',b:false})+trTx(X(20)+8,Y(2.44)-8,'Tor',{s:11,c:'#333',a:'start',b:false});
+    s+=trTx(X(12.5),Y(3.125)-10,'S = (12,5 | 3,125)',{s:12,c:QF_R});
+    return s}
+  if(art==='l-feuerwerk'){const h=t=>-5*t*t+30*t;const F=lfAx({x0:0,x1:6.5,y0:0,y1:56,ux:46,uy:3.8,ox:30,oy:236,gx:0.5,gy:5,lx:1,ly:10,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=svgL(X(0),Y(40),X(6.3),Y(40),QF_O,1.6,'5 4')+svgL(X(0),Y(50),X(6.3),Y(50),QF_R,1.6,'5 4');
+    s+=qfKurve(X,Y,h,0,6,0,56,{c:QF_B});
+    s+=fgP(X,Y,[2,40],QF_O,5)+fgP(X,Y,[4,40],QF_O,5)+fgP(X,Y,[3,45],QF_V,5);
+    s+=trTx(X(6.3),Y(50)-6,'50 m: nie erreicht',{s:12,c:QF_R,a:'end'})+trTx(X(2)-8,Y(40)-6,'t = 2 und t = 4',{s:12,c:QF_O,a:'end'});
+    return s}
+  if(art==='l-gewinn'){const G=x=>-2*x*x+120*x-1000;const F=lfAx({x0:0,x1:62,y0:-1100,y1:1000,ux:4.7,uy:0.104,ox:42,oy:244,gx:5,gy:200,lx:10,ly:400,xn:'x',yn:'G(x) in €',fs:12}),X=F.X,Y=F.Y;
+    s+=`<rect x="${f1(X(10))}" y="${f1(Y(1000))}" width="${f1(X(50)-X(10))}" height="${f1(Y(0)-Y(1000))}" fill="#d5f5e3"/>`+F.s;
+    s+=qfKurve(X,Y,G,0,60,-1100,1000,{c:QF_B});
+    s+=fgP(X,Y,[10,0],QF_G,5)+fgP(X,Y,[50,0],QF_G,5)+fgP(X,Y,[30,800],QF_R,5)+fgP(X,Y,[0,-1000],QF_V,5);
+    s+=trTx(X(30),Y(800)-10,'(30 | 800)',{s:12,c:QF_R})+trTx(X(30),Y(100),'Gewinnzone',{s:12,c:QF_G})+trTx(X(0)+8,Y(-1000)+4,'Fixkosten 1 000 €',{s:12,c:QF_V,a:'start'});
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -9841,6 +9931,18 @@ const BILDER={
  'qf-l-feuer':{w:350,h:274,alt:'Wasserstrahl h(x) = −0,1 · x² + 1,2 · x + 1,6: Start bei (0 | 1,6), Scheitel S = (6 | 5,2), bei x = 10 die Höhe 3,6 m. Dort ist ein Fenster zwischen 3 m und 4 m Höhe.',svg:()=>qfBild('l-feuer')},
  'qf-l-bruecke':{w:350,h:272,alt:'Brückenbogen f(x) = −0,02 · x² + 0,8 · x von (0 | 0) bis (40 | 0), Scheitel S = (20 | 8), Punkt (5 | 3,5).',svg:()=>qfBild('l-bruecke')},
  'qf-l-kugel':{w:350,h:274,alt:'Flugbahn einer Kugel h(x) = −0,05 · x² + 0,8 · x + 2: Abwurf in (0 | 2), höchster Punkt S = (8 | 5,2).',svg:()=>qfBild('l-kugel')},
+ /* M3 Quadratische Funktionen 2: Nullstellen und Anwendungen (patch157) */
+ 'qf-drei':{w:350,h:356,alt:'Drei Parabeln: x² − 4 · x + 3 (grün, D = 1 > 0) schneidet die x-Achse bei 1 und 3, x² − 4 · x + 4 (orange, D = 0) berührt sie bei 2, x² − 4 · x + 5 (rot, D = −1 < 0) liegt ganz über der x-Achse.',svg:()=>qfBild2('drei')},
+ 'qf-cparam':{w:350,h:356,alt:'Drei Parabeln x² + 2 · x + c: c = −3 (grün, D = 4 > 0) mit Nullstellen −3 und 1, c = 1 (orange, D = 0) berührt die x-Achse bei −1, c = 3 (rot, D = −2 < 0) ohne Nullstelle.',svg:()=>qfBild2('cparam')},
+ 'qf-geraden':{w:350,h:374,alt:'Normalparabel f(x) = x² und drei parallele Geraden mit Steigung 2: 2 · x + 3 schneidet die Parabel in (−1 | 1) und (3 | 9), 2 · x − 1 berührt sie in (1 | 1) als Tangente, 2 · x − 2 hat keinen Schnittpunkt.',svg:()=>qfBild2('geraden')},
+ 'qf-hang':{w:350,h:272,alt:'Flugbahn eines Golfballs h(x) = −0,05 · x² + x über einem gleichmäßig ansteigenden Hang g(x) = 0,2 · x.',svg:()=>qfBild2('hang')},
+ 'qf-l-hang':{w:350,h:272,alt:'Der Golfball landet am Hang im Schnittpunkt (16 | 3,2).',svg:()=>qfBild2('l-hang')},
+ 'qf-mauer':{w:350,h:150,alt:'Skizze: Rechteckiges Gehege an einer Mauer. Die beiden Seiten quer zur Mauer sind x lang, die Seite parallel zur Mauer ist 40 − 2 · x lang.',svg:()=>qfBild2('mauer')},
+ 'qf-mauer-graph':{w:350,h:280,alt:'Graph von A(x) = x · (40 − 2 · x) von 0 bis 20: Nullstellen 0 und 20, in der Mitte der Scheitel S = (10 | 200).',svg:()=>qfBild2('mauer-graph')},
+ 'qf-null-ueberblick':{w:350,h:282,alt:'Überblick: Graph von h(t) = 3 + 2 · t − 5 · t² mit den Nullstellen t₁ = −0,6 und t₂ = 1 (grün) und dem Scheitel S = (0,2 | 3,2) genau in der Mitte.',svg:()=>qfBild2('ueberblick')},
+ 'qf-l-freistoss':{w:350,h:272,alt:'Flugbahn h(x) = −0,02 · x² + 0,5 · x des Freistoßes: Mauer bei 9 m (1,9 m hoch), überflogen in etwa 2,88 m Höhe. 2 m Höhe bei x = 5 und x = 20, Tor bei 20 m mit Latte in 2,44 m Höhe, Scheitel S = (12,5 | 3,125), Aufprall bei 25 m.',svg:()=>qfBild2('l-freistoss')},
+ 'qf-l-feuerwerk':{w:350,h:272,alt:'Rakete h(t) = −5 · t² + 30 · t: 40 m Höhe bei t = 2 und t = 4, höchster Punkt (3 | 45), die 50-m-Linie wird nie erreicht.',svg:()=>qfBild2('l-feuerwerk')},
+ 'qf-l-gewinn':{w:350,h:272,alt:'Gewinnfunktion G(x) = −2 · x² + 120 · x − 1 000: Start bei −1 000 € (Fixkosten), Gewinnzone zwischen 10 und 50 Stück, größter Gewinn 800 € bei 30 Stück.',svg:()=>qfBild2('l-gewinn')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -10757,7 +10859,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -11723,6 +11825,7 @@ const SK_FOTO = {
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
   qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
   qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
+  qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
