@@ -337,6 +337,24 @@
   ]
  },
  {
+  "id": "pk-m3-tr-grund",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Trigonometrie: Sinus, Cosinus und Tangens",
+  "beschr": "Passt zum Lernpfad „Trigonometrie: Sinus, Cosinus und Tangens“. Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).",
+  "aufgaben": [
+   "m3-pk-tr1-seiten",
+   "m3-pk-tr1-winkel",
+   "m3-pk-tr1-baum",
+   "m3-pk-tr1-rutsche",
+   "m3-pk-tr1-dreieck",
+   "m3-pk-tr1-zuord",
+   "m3-pk-tr1-2aus5",
+   "m3-pk-tr1-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 2,

@@ -1290,6 +1290,195 @@ PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Leihau
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 7  Trigonometrie 1: Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck (AG 4.1), Johannes 27.12.2026, 11:31
+#    („Und dann mache den Bereich Trigonometrie. Verwende meine OneNote Mitschriften, Skriptum (falls ich eines habe).
+#    Ziel ist nur, die Schüler gut auf die Zentralmatura vorzubereiten.“ Katalog: einfache Kontexte, kein Sinus-/Cosinussatz).
+#    Aufbau wie sein Skriptum Mathefern3/trigonometrie.doc (A, G, H vom Winkel aus gesehen; Seitenverhältnisse sind in allen
+#    ähnlichen Dreiecken gleich) und seine Stoffliste M3 (Beziehungen zwischen sin, cos und tan). Eigene Kontexte, Bilder und Zahlen.
+#    Roter Faden: Rolltreppe mit 30° (Animation trtreppe). Farben wie im Bild „dreieck“: Ankathete blau, Gegenkathete rot, Hypotenuse grün.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Viele Rolltreppen steigen unter einem Winkel von 30° an. Du fährst auf so einer Rolltreppe 12 m weit. **Wie viel höher bist du dann?**
+
+[[Animation trtreppe]]
+
+[[Klick]]
+
+6 m. Die Höhe h ist während der ganzen Fahrt halb so groß wie die gefahrene Strecke s:
+
+| gefahrene Strecke s | Höhe h |
+| 2 m | 1 m |
+| 4 m | 2 m |
+| 8 m | 4 m |
+| 12 m | 6 m |
+
+Das Verhältnis h : s = 0,5 hängt nur vom Winkel ab. Dreh am Regler α: Bei 40° ist h : s ≈ 0,64, bei 50° schon ≈ 0,77.
+
+In diesem Lernpfad lernst du, wie du mit **Sinus**, **Cosinus** und **Tangens** Seiten und Winkel in rechtwinkeligen Dreiecken berechnest.""")
+
+T('Ankathete, Gegenkathete und Hypotenuse', """Im rechtwinkeligen Dreieck haben die drei Seiten eigene Namen. **Welche Seite heißt wie?**
+
+[[Klick]]
+
+[[Bild tr-namen]]
+
+> Die **Hypotenuse** liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.
+> Die **Ankathete** von α liegt am Winkel α an.
+> Die **Gegenkathete** von α liegt dem Winkel α gegenüber.
+
+Ankathete und Gegenkathete hängen davon ab, von welchem Winkel aus du schaust: Die Gegenkathete von α ist die Ankathete von β. Schreib darum immer dazu, welchen Winkel du meinst. Nur die Hypotenuse bleibt immer dieselbe.
+
+**Kurz nachgedacht:** Welche Seite ist bei der Rolltreppe die Gegenkathete von α?
+
+[[Klick]]
+
+Die Höhe h. Die gefahrene Strecke s ist die Hypotenuse, der waagrechte Weg x ist die Ankathete von α.""")
+
+T('Sinus, Cosinus und Tangens', """Bei der Rolltreppe mit 30° ist h : s immer 0,5, egal wie weit du schon gefahren bist. **Warum hängt das Verhältnis nur vom Winkel ab?**
+
+[[Klick]]
+
+[[Bild tr-aehnlich]]
+
+Alle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. In ähnlichen Dreiecken sind die Seitenverhältnisse gleich. Darum bekommen diese Verhältnisse eigene Namen.
+
+> **Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck**
+> ~ sin α = [[Gegenkathete von α | Hypotenuse]]
+> ~ cos α = [[Ankathete von α | Hypotenuse]]
+> ~ tan α = [[Gegenkathete von α | Ankathete von α]]
+> In Worten: Der Sinus ist Gegenkathete durch Hypotenuse, der Cosinus ist Ankathete durch Hypotenuse, der Tangens ist Gegenkathete durch Ankathete.
+
+Bei der Rolltreppe ist also sin 30° = [[h | s]] = 0,5, cos 30° = [[x | s]] ≈ 0,87 und tan 30° = [[h | x]] ≈ 0,58. Das sind genau die drei Verhältnisse oben links in der Animation.
+
+Die Hypotenuse ist die längste Seite. Darum liegen sin α und cos α immer zwischen 0 und 1. Der Tangens kann auch größer als 1 werden, zum Beispiel ist tan 60° ≈ 1,73.""")
+
+T('Werte mit Technologie', """Den Sinus von 30° kannst du an der Rolltreppe ablesen. **Wie bekommst du sin 35° oder tan 72°?**
+
+[[Klick]]
+
+Mit Technologie. Wichtig: In der Trigonometrie misst du Winkel in **Grad**.
+
+| Werkzeug | So geht es |
+| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |
+| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |
+| Taschen­rechner | Modus DEG einstellen, dann sin 35. |
+
+| Winkel | sin | cos | tan |
+| 30° | 0,5 | 0,866 | 0,577 |
+| 35° | 0,574 | 0,819 | 0,700 |
+| 72° | 0,951 | 0,309 | 3,078 |
+
+**Typischer Fehler:** Steht der Rechner auf Bogenmaß (RAD), liefert sin(35) den Wert −0,428. Ein negativer Sinus kann im rechtwinkeligen Dreieck nicht stimmen, also zuerst den Modus prüfen.""")
+
+T('Seiten berechnen', """Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden einen Winkel von 70° ein. **Wie hoch reicht die Leiter, und wie weit steht ihr Fuß von der Wand weg?**
+
+[[Bild tr-leiter]]
+
+[[Klick]]
+
+Die Leiter ist die Hypotenuse. Die Höhe h ist die Gegenkathete von 70°, der Abstand d die Ankathete von 70°.
+
+~ sin 70° = [[h | 6]] | · 6
+~ h = 6 · sin 70° ≈ 5,64 m
+
+~ cos 70° = [[d | 6]] | · 6
+~ d = 6 · cos 70° ≈ 2,05 m
+
+Probe mit dem Satz des Pythagoras: 5,64² + 2,05² ≈ 36 = 6².
+
+> **So berechnest du eine Seite**
+> 1. Skizze zeichnen, gegebene Größen und die gesuchte Seite eintragen.
+> 2. Vom gegebenen Winkel aus schauen: Welche Seite ist gegeben, welche gesucht (Ankathete, Gegenkathete, Hypotenuse)?
+> 3. Die Winkelfunktion wählen, in der genau diese beiden Seiten vorkommen, und nach der gesuchten Seite umformen.
+
+**Kurz nachgedacht:** Eine Rolltreppe mit 35° überwindet 6 m Höhe. Wie lang ist sie?
+
+[[Bild tr-bsp-rolltreppe]]
+
+[[Klick]]
+
+Gegeben ist die Gegenkathete von 35°, gesucht die Hypotenuse s. Hier steht die gesuchte Seite im Nenner, darum wird es eine Division:
+
+~ sin 35° = [[6 | s]] | · s
+~ s · sin 35° = 6 | : sin 35°
+~ s = [[6 | sin 35°]] ≈ 10,46 m""")
+
+A('Übung 1: Seiten berechnen', ['m3-tr1-namen', 'm3-tr1-seiten', 'm3-tr1-zipline', 'm3-tr1-dach', 'm3-tr1-formel'])
+
+T('Winkel berechnen', """Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Eine Anlegeleiter steht sicher, wenn sie mit dem Boden einen Winkel zwischen 65° und 75° einschließt. **Steht diese Leiter sicher?**
+
+[[Bild tr-bsp-leiterwinkel]]
+
+[[Klick]]
+
+Gegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:
+
+~ cos α = [[1,5 | 5]] = 0,3
+~ α = cos⁻¹(0,3) ≈ 72,5°
+
+Die Leiter steht sicher.
+
+> **Winkel aus einem Seitenverhältnis**
+> Mit den Umkehrfunktionen sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Verhältnis den Winkel.
+> ~ α = cos⁻¹(0,3) ≈ 72,5°
+> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.
+
+| Werkzeug | So geht es |
+| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |
+| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |
+| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |
+
+**Kurz nachgedacht:** Eine Rampe überwindet 0,5 m Höhe auf 6 m waagrechter Länge. Unter welchem Winkel steigt sie an?
+
+[[Klick]]
+
+Gegeben sind die Gegenkathete und die Ankathete, also der Tangens: tan α = [[0,5 | 6]] ≈ 0,083, α = tan⁻¹([[0,5 | 6]]) ≈ 4,8°.""")
+
+T('Zusammenhänge zwischen sin, cos und tan', """Mit dem Taschenrechner findest du: sin 30° = 0,5 und cos 60° = 0,5. **Ist das Zufall?**
+
+[[Klick]]
+
+[[Bild tr-beziehung]]
+
+Nein. Im rechtwinkeligen Dreieck ist β = 90° − α. Die Seite a ist die Gegenkathete von α, aber die Ankathete von β. Darum ist sin α = cos β, also sin 30° = cos 60°.
+
+> **Zusammenhänge**
+> ~ sin α = cos(90° − α)
+> ~ cos α = sin(90° − α)
+> ~ tan α = [[sin α | cos α]]
+> ~ sin²α + cos²α = 1
+> In Worten: Der Sinus eines spitzen Winkels ist der Cosinus des anderen spitzen Winkels. Der Tangens ist Sinus durch Cosinus. sin²α bedeutet (sin α)².
+
+Die zweite Zeile siehst du im Dreieck: [[sin α | cos α]] = [[a : c | b : c]] = [[a | b]] = tan α. Die dritte Zeile ist der Satz des Pythagoras a² + b² = c², durch c² dividiert.""")
+
+A('Übung 2: Winkel berechnen und Zusammenhänge', ['m3-tr2-winkel', 'm3-tr2-dreieck', 'm3-tr2-sessellift', 'm3-tr2-2aus5', 'm3-tr2-luecke'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
+
+> **Im rechtwinkeligen Dreieck**
+> ~ sin α = [[Gegenkathete von α | Hypotenuse]]
+> ~ cos α = [[Ankathete von α | Hypotenuse]]
+> ~ tan α = [[Gegenkathete von α | Ankathete von α]]
+> Die Hypotenuse liegt gegenüber vom rechten Winkel. Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel.
+
+| Aufgabe | Vorgehen |
+| Seite gesucht | Winkelfunktion mit der gegebenen und der gesuchten Seite aufschreiben, umformen. Steht die gesuchte Seite im Nenner, wird dividiert. |
+| Winkel gesucht | Seitenverhältnis berechnen, dann sin⁻¹, cos⁻¹ oder tan⁻¹. |
+| Technologie | Immer in Grad rechnen (DEG). |
+
+> **Zusammenhänge**
+> ~ sin α = cos(90° − α)
+> ~ tan α = [[sin α | cos α]]
+> ~ sin²α + cos²α = 1""")
+
+A('Selbsttest', ['m3-tr-st-zuord', 'm3-tr-st-dreieck', 'm3-tr-st-formel', 'm3-tr-st-rolltreppe'])
+PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Rolltreppe mit 30° (Animation), Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, sin, cos und tan, Seiten und Winkel berechnen, Technologie in Grad, Zusammenhänge.',
+              'titel': 'Trigonometrie: Sinus, Cosinus und Tangens',
+              'beschr': 'Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, '
+                        'Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -1314,6 +1503,9 @@ _PK_LISTE = [
   ('lf-modelle', 'Lineare Modelle und direkte Proportionalität',
    'Hausübung für etwa eine Woche: Umzugskosten, Drucker und eine proportionale Tabelle, Handytarife vergleichen, Messreihe beim Füllen eines Beckens, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (zwei Kerzen).',
    ['m3-pk-lf2-umzug', 'm3-pk-lf2-drucker', 'm3-pk-lf2-proptab', 'm3-pk-lf2-handy', 'm3-pk-lf2-becken', 'm3-pk-lf2-2aus5', 'm3-pk-lf2-zuord', 'm3-pk-lf2-kerzen']),
+  ('tr-grund', 'Trigonometrie: Sinus, Cosinus und Tangens',
+   'Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).',
+   ['m3-pk-tr1-seiten', 'm3-pk-tr1-winkel', 'm3-pk-tr1-baum', 'm3-pk-tr1-rutsche', 'm3-pk-tr1-dreieck', 'm3-pk-tr1-zuord', 'm3-pk-tr1-2aus5', 'm3-pk-tr1-t2']),
 ]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,
