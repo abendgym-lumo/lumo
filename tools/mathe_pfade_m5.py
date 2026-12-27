@@ -962,7 +962,7 @@ T('Vom Punkt zum Pfeil', """Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur
 
 [[Bild zimmer-flug]]
 
-Wie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:
+Wie in der Ebene (aus dem Lernpfad **Punkte und Vektoren** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:
 
 ~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]
 
@@ -1100,7 +1100,7 @@ A('Selbsttest', ['m5-v3-st-serie', 'm5-v3-st-2aus5', 'm5-v3-st-luecke', 'm5-v3-s
 
 _V3_FERTIG = True  # 26.12., 20 Uhr freigeschaltet (nach M3, Reihenfolge laut Johannes „passt alles“)
 if _V3_FERTIG:
-  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 2, 'neu': 'Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
+  PFADE.append({'id': 'v-m5-vektoren3d', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.',
               'titel': 'Vektoren im Raum',
               'beschr': 'Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, '
                         'Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.',

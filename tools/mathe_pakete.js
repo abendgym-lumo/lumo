@@ -504,10 +504,10 @@
  {
   "id": "pk-m4-pfeile",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
-  "titel": "Übung: Punkte und Pfeile",
-  "beschr": "Passt zum Lernpfad „Punkte und Pfeile“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Pfeilen im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: neuer Titel („Punkte und Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Punkte und Vektoren",
+  "beschr": "Passt zum Lernpfad „Punkte und Vektoren“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Vektoren im Gitter, Parallelogramm und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
    "m4-pk-pp-vektor",
    "m4-pk-pp-schaft",
@@ -525,10 +525,10 @@
  {
   "id": "pk-m4-rechnen",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
-  "titel": "Übung: Rechnen mit Pfeilen",
-  "beschr": "Passt zum Lernpfad „Rechnen mit Pfeilen“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Pfeilen im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: neuer Titel („Rechnen mit Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "titel": "Übung: Rechnen mit Vektoren",
+  "beschr": "Passt zum Lernpfad „Rechnen mit Vektoren“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Vektoren im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
    "m4-pk-rp-linear",
    "m4-pk-rp-mitte",

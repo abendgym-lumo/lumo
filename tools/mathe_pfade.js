@@ -1227,30 +1227,30 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben (neue Merkbox „Mit Punkten rechnen“). Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, „Pfeile aneinanderhängen“ als echte Frage (Kommen beide Gruppen am selben Punkt an?), neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
-  "titel": "Punkte und Pfeile",
-  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Ortsvektor, Pfeil mit Schaft und Spitze (Animation: viele Pfeile, ein Vektor), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Pfeile aneinanderhängen und Nullvektor, Parallelogramm ergänzen, Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
+  "v": 5,
+  "neu": "Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "titel": "Punkte und Vektoren",
+  "beschr": "Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Beim Orientierungslauf im Park bekommt jede Gruppe einen Plan mit Koordinatengitter. Ein Kästchen entspricht 100 m. Der Eingang O liegt im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). **Wie beschreibt man mit Zahlen, wie man von A nach B kommt?**\n\n[[Klick]]\n\n[[Bild olauf]]\n\nVon A nach B geht es 4 Kästchen nach rechts und 2 nach oben. Diese Verschiebung ist der Vektor [[vek 4; 2]]. Weil er von A nach B führt, schreibt man [[→AB]] = [[vek 4; 2]].\n\nIn diesem Lernpfad deutest du Vektoren mit zwei Koordinaten als Punkte und als Pfeile."
+    "text": "Beim Orientierungslauf im Park bekommt jede Gruppe einen Plan mit Koordinatengitter. Ein Kästchen entspricht 100 m. Der Eingang O liegt im Ursprung, Posten A bei (1 | 2), Posten B bei (5 | 4). **Wie beschreibt man mit Zahlen, wie man von A nach B kommt?**\n\n[[Klick]]\n\n[[Bild olauf]]\n\nVon A nach B geht es 4 Kästchen nach rechts und 2 nach oben. Diese Verschiebung ist der Vektor [[vek 4; 2]]. Weil er von A nach B führt, schreibt man [[→AB]] = [[vek 4; 2]].\n\nIn diesem Lernpfad rechnest du mit Punkten und Vektoren im Koordinatensystem."
    },
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nTrotzdem hängen Punkte und Vektoren eng zusammen: Vom Eingang O = (0 | 0) zum Posten A geht es 1 nach rechts und 2 nach oben. Der Pfeil von O zu A hat also dieselben Koordinaten wie der Punkt A. Darum rechnet man mit Punkten genauso wie mit Vektoren und schreibt sie beim Rechnen auch untereinander.\n\n> **Mit Punkten rechnen**\n> In der Angabe steht ein Punkt oft als A = (1 | 2). Zum Rechnen schreibt man ihn wie einen Vektor:\n> ~ A = [[vek 1; 2]]\n> Der Pfeil vom Ursprung O zum Punkt A hat dieselben Koordinaten. Er heißt Ortsvektor von A."
+    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nPunkte und Vektoren schreibt man mit ihren Koordinaten, entweder nebeneinander in einer Zeile oder untereinander in einer Spalte:\n\n| | Zeilenform | Spaltenform |\n| Punkt A | A = (1 | 2) | A = [[vek 1; 2]] |\n| Vektor [[→AB]] | [[→AB]] = (4 | 2) | [[→AB]] = [[vek 4; 2]] |\n\nIn Angaben stehen Punkte meist in Zeilenform. Zum Rechnen schreibt man Punkte und Vektoren in Spaltenform, dann stehen die Koordinaten schön untereinander.\n\n> **Zeilenform und Spaltenform**\n> Punkte und Vektoren kann man in Zeilenform oder in Spaltenform schreiben. Gerechnet wird in Spaltenform:\n> ~ A = (1 | 2) = [[vek 1; 2]]"
    },
    {
     "typ": "text",
-    "titel": "Viele Pfeile, ein Vektor",
-    "text": "Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n[[Animation pfeil]]\n\nJa. Ein Pfeil hat einen Anfangspunkt, den **Schaft**, und einen Endpunkt, die **Spitze**. Wo der Schaft liegt, spielt für den Vektor keine Rolle. Es zählt nur die Verschiebung: wie weit nach rechts oder links und wie weit nach oben oder unten.\n\n> **Pfeil und Vektor**\n> Pfeile, die gleich lang und parallel sind und in dieselbe Richtung zeigen, stellen denselben Vektor dar. Ein Vektor hat also unendlich viele Pfeile."
+    "titel": "Vektoren verschieben",
+    "text": "Eine zweite Gruppe startet woanders im Park. Auch sie geht 4 Kästchen nach rechts und 2 nach oben. **Gehört ihr Weg zum selben Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n[[Animation pfeil]]\n\nJa. Ein Vektor beginnt im **Schaft** und endet in der **Spitze**. Wo man ihn einzeichnet, spielt keine Rolle: Man darf einen Vektor beliebig verschieben, es bleibt derselbe Vektor. Es zählt nur, wie weit es nach rechts oder links und wie weit nach oben oder unten geht.\n\n> **Vektoren verschieben**\n> Verschiebt man einen Vektor, bleibt er derselbe Vektor. Gleich lange, parallele und gleich gerichtete Vektoren sind also gleich."
    },
    {
     "typ": "text",
     "titel": "Spitze minus Schaft",
-    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]]."
+    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4; 7]] − [[vek 5; 4]]\n~ = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]].\n\n[[Bild gegenvektor]]"
    },
    {
     "typ": "aufgaben",
@@ -1264,17 +1264,17 @@
    {
     "typ": "text",
     "titel": "Punkt plus Vektor",
-    "text": "Beim Posten C = (4 | 7) steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = [[vek 4 + 2; 7 − 4]] = [[vek 6; 3]]\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
+    "text": "Beim Posten C = (4 | 7) steht auf einem Zettel: „Geh [[vek 2; −4]] weiter, dort ist das Ziel Z.“ **Wo liegt das Ziel?**\n\n[[Klick]]\n\nMan hängt den Vektor an den Punkt C an und addiert die Koordinaten:\n\n~ Z = C + [[vek 2; −4]] = [[vek 4; 7]] + [[vek 2; −4]]\n~ = [[vek 4 + 2; 7 − 4]] = [[vek 6; 3]]\n\nDas Ziel liegt in Z = (6 | 3).\n\n> **Punkt plus Vektor**\n> ~ B = A + [[→AB]]\n> Wer vom Punkt A aus den Vektor [[→AB]] geht, landet im Punkt B. Kurz: Spitze = Schaft + Vektor."
    },
    {
     "typ": "text",
-    "titel": "Pfeile aneinanderhängen",
-    "text": "Zwei Gruppen starten beim Posten A = (1 | 2). Gruppe 1 läuft zuerst [[vek 4; 2]], also 4 Kästchen nach rechts und 2 nach oben. Dann wechselt sie die Richtung und läuft [[vek −1; 3]] weiter. Gruppe 2 läuft von A aus geradlinig [[vek 3; 5]]. **Kommen beide am selben Punkt an?**\n\n[[Klick]]\n\n[[Animation pfeilkette]]\n\nGruppe 1 kommt nach dem ersten Stück zum Posten B, dann zum Posten C:\n\n~ B = A + [[vek 4; 2]] = [[vek 5; 4]]\n~ C = B + [[vek −1; 3]] = [[vek 4; 7]]\n\nGruppe 2:\n\n~ A + [[vek 3; 5]] = [[vek 1 + 3; 2 + 5]] = [[vek 4; 7]]\n\nJa, beide kommen in C = (4 | 7) an. Die zwei Teilstücke zusammen ergeben genau den direkten Weg:\n\n~ [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AB]] + [[→BC]] = [[→AC]]\n\n> **Addieren heißt Pfeile aneinanderhängen**\n> Der zweite Pfeil beginnt an der Spitze des ersten. Der Summenpfeil führt vom Schaft des ersten zur Spitze des zweiten:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
+    "titel": "Vektoren aneinanderhängen",
+    "text": "Zwei Gruppen starten beim Posten A = (1 | 2). Gruppe 1 läuft zuerst [[vek 4; 2]], also 4 Kästchen nach rechts und 2 nach oben. Dann wechselt sie die Richtung und läuft [[vek −1; 3]] weiter. Gruppe 2 läuft von A aus geradlinig [[vek 3; 5]]. **Kommen beide am selben Punkt an?**\n\n[[Klick]]\n\n[[Animation pfeilkette]]\n\nGruppe 1 kommt nach dem ersten Stück zum Posten B, dann zum Posten C:\n\n~ B = [[vek 1; 2]] + [[vek 4; 2]] = [[vek 5; 4]]\n~ C = [[vek 5; 4]] + [[vek −1; 3]] = [[vek 4; 7]]\n\nGruppe 2:\n\n~ [[vek 1; 2]] + [[vek 3; 5]] = [[vek 1 + 3; 2 + 5]] = [[vek 4; 7]]\n\nJa, beide kommen in C = (4 | 7) an. Die zwei Teilstücke zusammen ergeben genau den direkten Weg:\n\n~ [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\n~ [[→AB]] + [[→BC]] = [[→AC]]\n\n> **Addieren heißt Vektoren aneinanderhängen**\n> Der zweite Vektor beginnt an der Spitze des ersten. Die Summe führt vom Schaft des ersten zur Spitze des zweiten Vektors:\n> ~ [[→AB]] + [[→BC]] = [[→AC]]\n\nWer von A nach B und wieder zurück läuft, steht am Ende wieder in A: [[→AB]] + [[→BA]] = [[vek 0; 0]]. Dieser Vektor heißt **Nullvektor**."
    },
    {
     "typ": "text",
     "titel": "Parallelogramm ergänzen",
-    "text": "Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?**\n\n[[Klick]]\n\n[[Animation parallelogramm]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel. Die Pfeile von A nach D und von B nach C stellen also denselben Vektor dar: [[→AD]] = [[→BC]] = [[vek −1; 3]].\n\n~ D = A + [[→BC]] = [[vek 1 − 1; 2 + 3]] = [[vek 0; 5]]\n\nProbe: [[→DC]] = C − D = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn."
+    "text": "Die Posten A = (1 | 2), B = (5 | 4) und C = (4 | 7) sollen mit einem vierten Posten D ein Parallelogramm ABCD bilden. **Wo liegt D?** Probier es zuerst selbst: Kopiere einen Vektor und verschiebe die Kopie.\n\n[[Animation parallelogramm]]\n\n[[Klick]]\n\nIm Parallelogramm sind gegenüberliegende Seiten gleich lang und parallel, sie sind also derselbe Vektor: [[→AD]] = [[→BC]] = [[vek −1; 3]]. Verschiebt man [[→BC]] so, dass er in A beginnt, endet er in D:\n\n~ D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]\n\nProbe: [[→DC]] = C − D = [[vek 4 − 0; 7 − 5]] = [[vek 4; 2]] = [[→AB]].\n\n> **Parallelogramm ABCD ergänzen**\n> ~ D = A + [[→BC]]\n> Die Eckpunkte A, B, C, D liegen der Reihe nach rundherum, meist gegen den Uhrzeigersinn. Gegenüberliegende Seiten sind derselbe Vektor."
    },
    {
     "typ": "text",
@@ -1283,7 +1283,7 @@
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Punkt plus Vektor, Pfeilketten, Parallelogramm, Muster",
+    "titel": "Übung 2: Punkt plus Vektor, Vektoren aneinanderhängen, Parallelogramm, Muster",
     "aufgaben": [
      "m4-pp-punkt",
      "m4-pp-kette",
@@ -1294,7 +1294,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2), beim Rechnen A = [[vek 1; 2]] |\n| Vektor | eine Verschiebung, z. B. [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Ortsvektor | Pfeil vom Ursprung zum Punkt, gleiche Koordinaten wie der Punkt |\n| Pfeil | von Schaft (Anfang) zu Spitze (Ende), gleich lange, parallele, gleich gerichtete Pfeile sind derselbe Vektor |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Pfeile aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Zeilen- und Spaltenform | A = (1 | 2) = [[vek 1; 2]], gerechnet wird in Spaltenform |\n| Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Vektoren aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
    },
    {
     "typ": "aufgaben",
@@ -1310,29 +1310,34 @@
  {
   "id": "v-m4-rechnen",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ (ablesen, Resultierende, Gleichgewicht) und „Diagonalen im Sechseck“ (durch Kantenvektoren ausdrücken). Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten (Summe und Differenz, Vielfache, Mittelpunkt). Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, mehrere Kräfte aneinanderhängen, Vielfache mit nebeneinanderliegenden Pfeilen und Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale, Bild zur Aufgabe „Zwei Kräfte“.",
-  "titel": "Rechnen mit Pfeilen",
-  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker mit zwei Schleppbooten, Vielfache mit Animation, Subtrahieren als zweite Diagonale (gegen die Strömung steuern), Mittelpunkt einer Strecke, Teilungspunkte X = A + t · AB mit Animation als Brücke zur Parameterform (AG 3.3). Etwa 45 Minuten.",
+  "v": 6,
+  "neu": "Fassung 6: neuer Titel „Rechnen mit Vektoren“ (vorher „Rechnen mit Pfeilen“), überall „Vektor“ statt „Pfeil“, drei Kräfte zeichnerisch und rechnerisch, neuer Schritt „Mehrere Rechenarten kombinieren“ mit Animation a − 2b + c, neues Parkettmuster, Mittelpunktsformel zuerst allgemein und dann auf zwei Arten, neuer Schritt „Punkt gegeben, Zahl gesucht“ (auch negativ), neue Aufgaben dazu, Eingaben als Spaltenvektor bzw. Punkt. Fassung 5: neue Aufgaben „Kräfte aus dem Gitter“ und „Diagonalen im Sechseck“. Fassung 4: Punkte in Rechnungen als Spaltenvektor, neue Zeichenaufgabe „Summe und Differenz zeichnen“. Fassung 3: Übersichtsbild im Wichtigsten. Fassung 2: Parallelogrammregel mit einem Tanker und zwei Schleppbooten, Vielfache mit Tabelle aller Fälle, Subtrahieren mit Gegenvektor und zweiter Diagonale.",
+  "titel": "Rechnen mit Vektoren",
+  "beschr": "Fähre auf dem Fluss: Geschwindigkeiten addieren, Parallelogrammregel am Tanker, drei Kräfte zeichnerisch und rechnerisch, Vielfache mit Animation, Subtrahieren als zweite Diagonale, a − 2b + c zeichnerisch und rechnerisch (Animation), Parkettmuster, Mittelpunktsformel, Teilungspunkte X = A + t · AB mit Animation, Zahl t zu einem Punkt (AG 3.3). Etwa 55 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in jeder Sekunde 3 m quer über den Fluss. Gleichzeitig treibt die Strömung sie in jeder Sekunde 2 m flussabwärts. **In welche Richtung bewegt sich die Fähre wirklich?**\n\n[[Klick]]\n\n[[Bild faehre]]\n\n[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die Pfeile aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:\n\n~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]\n\nGeschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Pfeilen: addieren, vervielfachen, subtrahieren und Punkte auf einer Strecke bestimmen."
+    "text": "Eine Fähre legt am Anleger A ab. Ihr Motor bringt sie in jeder Sekunde 3 m quer über den Fluss. Gleichzeitig treibt die Strömung sie in jeder Sekunde 2 m flussabwärts. **In welche Richtung bewegt sich die Fähre wirklich?**\n\n[[Klick]]\n\n[[Bild faehre]]\n\n[[→b]] ist die eigene Geschwindigkeit der Fähre, [[→s]] die Geschwindigkeit der Strömung, beide in m/s. In jeder Sekunde kommen beide Verschiebungen zusammen. Hängt man die beiden Vektoren aneinander, erhält man die tatsächliche Geschwindigkeit [[→v]]:\n\n~ [[→v]] = [[→b]] + [[→s]] = [[vek 0; 3]] + [[vek 2; 0]] = [[vek 2; 3]]\n\nGeschwindigkeiten addiert man also wie Vektoren. In diesem Lernpfad rechnest du mit Vektoren: addieren, vervielfachen, subtrahieren, kombinieren und Punkte auf einer Strecke bestimmen."
    },
    {
     "typ": "text",
     "titel": "Die Parallelogrammregel",
-    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man ihre Pfeile von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind Pfeile desselben Vektors, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> Beginnen die Pfeile von [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nAuch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck.\n\nBei mehr als zwei Kräften hängt man alle Pfeile aneinander: Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Pfeils.\n\n[[Bild kraefte3]]"
+    "text": "Ein Tanker wird von zwei Schleppbooten aus dem Hafen gezogen. Beide Seile ziehen am Bug P, mit den Kräften [[→F₁]] = [[vek 300; 200]] und [[→F₂]] = [[vek 400; −100]] (in kN). **In welche Richtung zieht die Gesamtkraft den Tanker, und wie groß sind ihre Koordinaten?**\n\n[[Klick]]\n\n[[Bild tanker]]\n\nBeide Kräfte greifen im selben Punkt an, darum zeichnet man beide Vektoren von P aus. Man ergänzt sie zu einem Parallelogramm. Gegenüberliegende Seiten sind derselbe Vektor, also hängt die gestrichelte Kopie von [[→F₂]] genau an der Spitze von [[→F₁]]. Die Gesamtkraft ist darum die Diagonale von P aus:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] = [[vek 300; 200]] + [[vek 400; −100]] = [[vek 700; 100]]\n\nDer Tanker wird also fast genau nach rechts gezogen, nur leicht nach oben.\n\n> **Parallelogrammregel**\n> Beginnen [[→a]] und [[→b]] im selben Punkt, so ist [[→a]] + [[→b]] die Diagonale des Parallelogramms, die in diesem Punkt beginnt.\n\nAuch bei der Fähre vom Anfang kann man [[→b]] und [[→s]] vom Anleger aus zeichnen. Weil Motor und Strömung dort normal aufeinander stehen, ist das Parallelogramm ein Rechteck."
    },
    {
     "typ": "text",
-    "titel": "Vielfache als Pfeile",
-    "text": "Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Pfeil von 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> Der Pfeil von r · [[→a]] ist immer parallel zum Pfeil von [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |\n\nFür r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]"
+    "titel": "Drei Kräfte",
+    "text": "Drei Kräfte greifen im selben Punkt P an. Im Bild ist ein Kästchen 100 N, also [[→F₁]] = [[vek 100; 300]], [[→F₂]] = [[vek 400; 100]] und [[→F₃]] = [[vek 100; −300]] (in N). **Wie bestimmt man die Gesamtkraft zeichnerisch und rechnerisch?**\n\n[[Klick]]\n\n[[Bild kraefte3]]\n\n**Zeichnerisch:** Man hängt alle drei Vektoren aneinander. Die Gesamtkraft führt vom Schaft des ersten zur Spitze des letzten Vektors.\n\n**Rechnerisch:** Man addiert Koordinate für Koordinate:\n\n~ [[→F]] = [[→F₁]] + [[→F₂]] + [[→F₃]]\n~ = [[vek 100 + 400 + 100; 300 + 100 − 300]] = [[vek 600; 100]]\n\nBeides passt zusammen: In der Zeichnung führt die Gesamtkraft 6 Kästchen nach rechts und 1 Kästchen nach oben.\n\n> **Mehrere Vektoren addieren**\n> Zeichnerisch: alle Vektoren aneinanderhängen, die Summe führt vom Schaft des ersten zur Spitze des letzten. Rechnerisch: Koordinate für Koordinate addieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Vielfache von Vektoren",
+    "text": "Zurück zur Fähre: Sie kommt in jeder Sekunde um [[→v]] = [[vek 2; 3]] weiter. **Wo ist sie nach 10 Sekunden, vom Anleger aus gesehen?**\n\n[[Klick]]\n\n~ 10 · [[→v]] = [[vek 10 · 2; 10 · 3]] = [[vek 20; 30]]\n\nDie Fähre ist 20 m flussabwärts und 30 m weit über den Fluss gekommen. Der Vektor 10 · [[→v]] zeigt in dieselbe Richtung wie [[→v]], ist aber 10-mal so lang.\n\n> **Vielfaches r · [[→a]]**\n> r · [[→a]] ist immer parallel zu [[→a]] und |r|-mal so lang. Ein negatives r dreht die Richtung um.\n\n| r > 0: gleiche Richtung | r < 0: Gegenrichtung |\n| r > 1: länger als [[→a]] | r < −1: länger als [[→a]] |\n| r = 1: derselbe Vektor [[→a]] | r = −1: Gegenvektor −[[→a]] |\n| 0 < r < 1: kürzer als [[→a]] | −1 < r < 0: kürzer als [[→a]] |\n\nFür r = 0 entsteht der Nullvektor.\n\n[[Animation vielfach]]"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Parallelogrammregel und Vielfache",
+    "titel": "Übung 1: Parallelogrammregel, mehrere Kräfte und Vielfache",
     "aufgaben": [
      "m4-rp-kraefte",
      "m4-rp-vielfach",
@@ -1342,12 +1347,32 @@
    {
     "typ": "text",
     "titel": "Subtrahieren",
-    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Pfeile im selben Punkt, so führt der Pfeil von [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.\n\n[[Bild differenz2]]\n\nLinks: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen."
+    "text": "Jetzt soll die Fähre genau quer über den Fluss fahren, und zwar mit [[→v]] = [[vek 0; 4]]. Die Strömung [[→s]] = [[vek 2; 0]] bleibt gleich. **Wie muss die Fähre steuern?**\n\n[[Klick]]\n\n[[Bild quer]]\n\nEs muss [[→b]] + [[→s]] = [[→v]] gelten. Also:\n\n~ [[→b]] = [[→v]] − [[→s]] = [[vek 0 − 2; 4 − 0]] = [[vek −2; 4]]\n\nDie Fähre steuert schräg gegen die Strömung: in jeder Sekunde 2 m flussaufwärts und 4 m quer. Die Strömung gleicht das flussaufwärts genau aus.\n\n> **Subtrahieren**\n> ~ [[→a]] − [[→b]] = [[→a]] + (−[[→b]])\n> Beginnen beide Vektoren im selben Punkt, so führt [[→a]] − [[→b]] von der Spitze von [[→b]] zur Spitze von [[→a]]. Das ist die zweite Diagonale des Parallelogramms.\n\n[[Bild differenz2]]\n\nLinks: [[→b]] umdrehen und den Gegenvektor −[[→b]] an die Spitze von [[→a]] hängen. Rechts: Im Parallelogramm ABCD mit [[→a]] = [[→AB]] und [[→b]] = [[→AD]] sind beide Rechnungen Diagonalen."
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Rechenarten kombinieren",
+    "text": "Gegeben sind [[→a]] = [[vek 4; 1]], [[→b]] = [[vek 1; −2]] und [[→c]] = [[vek −2; −1]]. **Wie bestimmt man [[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch und rechnerisch?**\n\n[[Klick]]\n\n[[Animation kombi]]\n\n**Zeichnerisch:** Man hängt die Vektoren der Reihe nach aneinander: zuerst [[→a]], dann zweimal den Gegenvektor −[[→b]], zum Schluss [[→c]]. Das Ergebnis führt vom Schaft des ersten zur Spitze des letzten Vektors.\n\n**Rechnerisch:** zuerst das Vielfache, dann Koordinate für Koordinate:\n\n~ [[→a]] − 2 · [[→b]] + [[→c]]\n~ = [[vek 4; 1]] − [[vek 2; −4]] + [[vek −2; −1]]\n~ = [[vek 4 − 2 − 2; 1 + 4 − 1]] = [[vek 0; 4]]\n\nAchtung beim Vorzeichen: 1 − (−4) = 1 + 4. Beide Wege ergeben [[vek 0; 4]], also 4 nach oben.\n\n> **Vektoren kombinieren**\n> Zeichnerisch: alle Vektoren mit Vorzeichen und Vielfachen aneinanderhängen. −2 · [[→b]] heißt zweimal den Gegenvektor −[[→b]]. Rechnerisch: zuerst die Vielfachen, dann Koordinate für Koordinate addieren und subtrahieren."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Parkettmuster",
+    "text": "Ein Parkettboden besteht aus lauter gleichen Sechsecken. Seine Seiten sind die Vektoren [[→u]] = [[vek 2; −1]], [[→v]] = [[vek 2; 1]] und [[→w]] = [[vek 0; 2]] und ihre Gegenvektoren. **Wie drückt man [[→AH]] durch [[→u]], [[→v]] und [[→w]] aus? Welche Koordinaten hat [[→AH]]?**\n\n[[Bild parkett-weg]]\n\n[[Klick]]\n\nMan sucht einen Weg entlang der Seiten von A nach H, zum Beispiel A → B → C → G → H. Dabei geht man zweimal [[→u]] und zweimal [[→v]]:\n\n~ [[→AH]] = [[→u]] + [[→v]] + [[→u]] + [[→v]] = 2 · [[→u]] + 2 · [[→v]]\n~ = 2 · [[vek 2; −1]] + 2 · [[vek 2; 1]]\n~ = [[vek 4 + 4; −2 + 2]] = [[vek 8; 0]]\n\nProbe mit Spitze minus Schaft: H − A = [[vek 9 − 1; 2 − 2]] = [[vek 8; 0]].\n\nEin anderer Weg führt zum selben Ergebnis. Von A über F, E, D und C nach G und H geht man einmal von D nach C, also gegen [[→w]]:\n\n~ [[→w]] + [[→v]] + [[→u]] − [[→w]] + [[→u]] + [[→v]]\n~ = 2 · [[→u]] + 2 · [[→v]]\n\n> **Vektoren im Parkettmuster**\n> Man geht entlang der Seiten und zählt, wie oft man [[→u]], [[→v]] und [[→w]] geht. Eine Seite gegen ihre Richtung zählt mit Minus. Jeder Weg zwischen denselben zwei Punkten ergibt denselben Vektor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Subtrahieren, Kombinieren, Parkettmuster",
+    "aufgaben": [
+     "m4-rp-zeichnen",
+     "m4-rp-kombi",
+     "m4-rp-sechseck",
+     "m4-rp-parkett"
+    ]
    },
    {
     "typ": "text",
     "titel": "Der Mittelpunkt einer Strecke",
-    "text": "Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**\n\n[[Klick]]\n\nNach der halben Zeit hat sie den halben Weg geschafft:\n\n~ M = A + 0,5 · [[→AB]] = [[vek 20; 0]] + 0,5 · [[vek 80; 120]]\n~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]\n\nKürzer geht es wie beim Mittelwert: (20 + 100) : 2 = 60 und (0 + 120) : 2 = 60.\n\n> **Mittelpunkt der Strecke AB**\n> ~ M = A + 0,5 · [[→AB]] = (A + B) : 2\n> Man nimmt von jeder Koordinate den Mittelwert."
+    "text": "Zurück zur ersten Fahrt mit [[vek 2; 3]] m/s: Die Fähre startet am Anleger A = (20 | 0) und legt nach 40 Sekunden am anderen Ufer in B = (100 | 120) an (Angaben in m). **Wo ist sie nach der halben Fahrzeit?**\n\n[[Klick]]\n\nNach der halben Zeit hat sie den halben Weg geschafft: Sie ist im Mittelpunkt M der Strecke AB. Zuerst allgemein. Von A aus geht man den halben Vektor [[→AB]]:\n\n~ M = A + [[1 | 2]] · [[→AB]] = A + [[1 | 2]] · (B − A)\n~ = A + [[1 | 2]] · B − [[1 | 2]] · A\n~ = [[1 | 2]] · A + [[1 | 2]] · B\n~ = [[1 | 2]] · (A + B)\n\n> **Mittelpunktsformel**\n> ~ M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B)\n> In Worten: Man addiert die beiden Punkte und halbiert. Jede Koordinate von M ist der Mittelwert der Koordinaten von A und B.\n\nJetzt mit Zahlen, auf beide Arten.\n\n**Variante 1, mit dem halben Vektor:**\n\n~ [[→AB]] = B − A = [[vek 100 − 20; 120 − 0]] = [[vek 80; 120]]\n~ M = A + [[1 | 2]] · [[→AB]]\n~ = [[vek 20; 0]] + [[vek 40; 60]] = [[vek 60; 60]]\n\n**Variante 2, mit der Mittelpunktsformel:**\n\n~ M = [[1 | 2]] · (A + B) = [[1 | 2]] · [[vek 20 + 100; 0 + 120]]\n~ = [[1 | 2]] · [[vek 120; 120]] = [[vek 60; 60]]\n\nBeide Male kommt M = (60 | 60) heraus. Dort ist die Fähre nach 20 Sekunden."
    },
    {
     "typ": "text",
@@ -1355,19 +1380,23 @@
     "text": "Die Fähre fährt in 40 Sekunden vom Anleger A = (20 | 0) nach B = (100 | 120). **Wo ist die Fähre nach 10 Sekunden, also nach einem Viertel der Fahrzeit? Und wo nach einem beliebigen Bruchteil t des Weges?**\n\n[[Klick]]\n\nNach einem Viertel der Zeit hat die Fähre ein Viertel des Weges geschafft:\n\n~ T = A + 0,25 · [[→AB]] = [[vek 20; 0]] + [[vek 20; 30]] = [[vek 40; 30]]\n\nDer Punkt T teilt die Strecke AB im Verhältnis 1 : 3. Genauso kommt man zu jedem anderen Bruchteil des Weges:\n\n> **Punkte der Strecke AB**\n> ~ X = A + t · [[→AB]] mit 0 ≤ t ≤ 1\n> t = 0 ergibt A, t = 1 ergibt B, t = 0,5 den Mittelpunkt. Jedes t zwischen 0 und 1 ergibt einen Punkt der Strecke.\n\n[[Animation teilung]]\n\n**Ausblick:** Lässt man für t alle reellen Zahlen zu, also auch negative und größere als 1, entsteht nicht nur die Strecke, sondern die ganze Gerade durch A und B. Das ist die Parameterform einer Geraden."
    },
    {
+    "typ": "text",
+    "titel": "Punkt gegeben, Zahl gesucht",
+    "text": "Ein Fahrgast fotografiert die Fähre im Punkt X = (80 | 90), Angaben in m. Die Fähre fährt wieder von A = (20 | 0) nach B = (100 | 120). **Für welche Zahl t gilt X = A + t · [[→AB]]? Und für welche Zahl r gilt X = B + r · [[→AB]]?**\n\n[[Klick]]\n\nVon A aus: Der Vektor [[→AX]] muss ein Vielfaches von [[→AB]] = [[vek 80; 120]] sein.\n\n~ [[→AX]] = X − A = [[vek 80 − 20; 90 − 0]] = [[vek 60; 90]]\n~ [[vek 60; 90]] = t · [[vek 80; 120]]\n\nJede Koordinate ergibt dieselbe Zahl: 60 : 80 = 0,75 und 90 : 120 = 0,75. Also t = 0,75: Die Fähre hat drei Viertel des Weges geschafft, nach 30 Sekunden.\n\nVon B aus muss man gegen die Fahrtrichtung zurückgehen. Darum ist die Zahl negativ:\n\n~ [[→BX]] = X − B = [[vek 80 − 100; 90 − 120]] = [[vek −20; −30]]\n~ [[vek −20; −30]] = r · [[vek 80; 120]]\n\n−20 : 80 = −0,25 und −30 : 120 = −0,25, also r = −0,25. X liegt ein Viertel von [[→AB]] vor B.\n\n> **Zahl zu einem gegebenen Punkt**\n> ~ X = A + t · [[→AB]] heißt [[→AX]] = t · [[→AB]]\n> Man dividiert jede Koordinate von [[→AX]] durch die passende Koordinate von [[→AB]]. Kommt beide Male dieselbe Zahl heraus, ist das t. Ein negatives t heißt: in die Gegenrichtung von [[→AB]].\n\nKommen zwei verschiedene Zahlen heraus, liegt der Punkt nicht auf der Geraden durch A und B."
+   },
+   {
     "typ": "aufgaben",
-    "titel": "Übung 2: Subtrahieren, Mittelpunkt, Teilungspunkte",
+    "titel": "Übung 3: Mittelpunkt, Teilungspunkte, Zahl gesucht",
     "aufgaben": [
-     "m4-rp-sechseck",
-     "m4-rp-zeichnen",
      "m4-rp-mitte",
-     "m4-rp-teilung"
+     "m4-rp-teilung",
+     "m4-rp-umkehr"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild rp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Parallelogrammregel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), Pfeil von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Mittelpunkt | M = A + 0,5 · [[→AB]] = (A + B) : 2 |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| im Kontext | Geschwindigkeiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** den Pfeil von [[→a]] − [[→b]] in die falsche Richtung zeichnen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem r die Richtung nicht umdrehen."
+    "text": "[[Bild rp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Parallelogramm­regel | [[→a]] + [[→b]] ist die Diagonale vom gemeinsamen Schaft aus |\n| Mehrere Vektoren | aneinander­hängen; rechnerisch Koordinate für Koordinate |\n| Vielfaches r · [[→a]] | parallel zu [[→a]], |r|-mal so lang, für negatives r in die Gegenrichtung |\n| Subtrahieren | [[→a]] − [[→b]] = [[→a]] + (−[[→b]]), von der Spitze von [[→b]] zur Spitze von [[→a]] |\n| Kombinieren | z. B. [[→a]] − 2 · [[→b]] + [[→c]]: zweimal −[[→b]] anhängen, rechnerisch zuerst die Vielfachen |\n| Parkettmuster | Weg entlang der Seiten, gegen die Richtung mit Minus, z. B. [[→AH]] = 2 · [[→u]] + 2 · [[→v]] |\n| Mittelpunkt | M = A + [[1 | 2]] · [[→AB]] = [[1 | 2]] · (A + B) |\n| Teilungspunkt | X = A + t · [[→AB]] mit 0 ≤ t ≤ 1, z. B. t = 0,25 nach einem Viertel |\n| Zahl gesucht | [[→AX]] = t · [[→AB]]: Koordinaten dividieren, beide Male dieselbe Zahl |\n| im Kontext | Geschwindig­keiten und Kräfte addiert man wie Vektoren |\n\n**Typische Fehler:** [[→a]] − [[→b]] in die falsche Richtung zeichnen; bei −2 · [[→b]] nur einmal −[[→b]] anhängen; beim Mittelpunkt nur die Hälfte von [[→AB]] angeben und A vergessen; den Teilungspunkt von B statt von A aus berechnen; bei negativem t die Richtung nicht umdrehen."
    },
    {
     "typ": "aufgaben",
@@ -1383,25 +1412,25 @@
  {
   "id": "v-m4-normal",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
+  "v": 7,
+  "neu": "Fassung 7: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“, „Vektoren“ statt „Pfeile“. Fassung 6: Die Kipprichtung bleibt offen: Beim Kippen zählen beide Richtungen, im Wichtigsten stehen beide Normalvektoren. Fassung 5: Punkte in Rechnungen als Spaltenvektor. Fassung 4: Übersichtsbild im Wichtigsten (Länge, parallel, normal). Fassung 3: Die Begründung des Skalarprodukts ist als „Für Interessierte“ gekennzeichnet, die Merkbox zur Kippregel sagt die Regel auch in Worten, die Länge wird nur als Endergebnis abgefragt. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Spielfeld auf der Wiese abstecken mit Länge, Parallelität, rechtem Winkel und Kippregel.",
   "titel": "Länge, Parallelität und Orthogonalität",
   "beschr": "Spielfeld auf der Wiese abstecken: Länge eines Vektors mit Pythagoras, Parallelitätskriterium b = r · a, Orthogonalitätskriterium a · b = 0 mit Animation und Begründung, Kippregel und Normalvektor, Rechteck ergänzen (AG 3.2, AG 3.3, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Auf einer Wiese soll ein Spielfeld abgesteckt werden: ein Rechteck, 15 m lang und 10 m breit. Die lange Seite soll entlang des schrägen Weges verlaufen. Zwei Pflöcke stehen schon, A = (8 | 2) und B = (20 | 11), Angaben in m. **Ist AB wirklich 15 m lang? Ist AB parallel zum Weg? Und wo kommen die anderen zwei Pflöcke hin?**\n\n[[Klick]]\n\n[[Bild spielfeld]]\n\nDer Pfeil von A nach B ist\n\n~ [[→AB]] = B − A = [[vek 12; 9]]\n\nAlle drei Fragen lassen sich mit Vektoren beantworten. In diesem Lernpfad berechnest du die Länge eines Vektors und prüfst, ob zwei Pfeile parallel sind oder einen rechten Winkel bilden."
+    "text": "Auf einer Wiese soll ein Spielfeld abgesteckt werden: ein Rechteck, 15 m lang und 10 m breit. Die lange Seite soll entlang des schrägen Weges verlaufen. Zwei Pflöcke stehen schon, A = (8 | 2) und B = (20 | 11), Angaben in m. **Ist AB wirklich 15 m lang? Ist AB parallel zum Weg? Und wo kommen die anderen zwei Pflöcke hin?**\n\n[[Klick]]\n\n[[Bild spielfeld]]\n\nDer Vektor von A nach B ist\n\n~ [[→AB]] = B − A = [[vek 12; 9]]\n\nAlle drei Fragen lassen sich mit Vektoren beantworten. In diesem Lernpfad berechnest du die Länge eines Vektors und prüfst, ob zwei Vektoren parallel sind oder einen rechten Winkel bilden."
    },
    {
     "typ": "text",
     "titel": "Die Länge eines Vektors",
-    "text": "Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11), Angaben in m. **Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Pfeil von [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
+    "text": "Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11), Angaben in m. **Wie lang ist die Strecke von A nach B?**\n\n[[Klick]]\n\n[[Bild laenge]]\n\nDer Vektor [[→AB]] = [[vek 12; 9]] geht 12 m nach rechts und 9 m nach oben. Mit diesen beiden Strecken bildet er ein rechtwinkeliges Dreieck. Nach dem Satz des Pythagoras gilt:\n\n~ |[[→AB]]| = √(12² + 9²) = √(144 + 81)\n~ = √225 = 15\n\nDie Seite ist also wirklich 15 m lang. Die senkrechten Striche bedeuten „Länge von“, man sagt auch Betrag.\n\n> **Länge (Betrag) eines Vektors**\n> ~ |[[→a]]| = √(a₁² + a₂²)\n> a₁ und a₂ sind die Koordinaten von [[→a]]. Die Länge von [[→AB]] ist der Abstand der Punkte A und B."
    },
    {
     "typ": "text",
     "titel": "Parallele Vektoren",
-    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Pfeile entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Pfeilen]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
+    "text": "Der Weg verläuft in Richtung [[→w]] = [[vek 4; 3]]. Die Pflöcke stehen in A = (8 | 2) und B = (20 | 11). **Ist die Seite AB parallel zum Weg?**\n\n[[Klick]]\n\nParallele Vektoren entstehen durch Vielfache, wie im [[Lernpfad: Rechnen mit Vektoren]]. Gibt es also eine Zahl r mit [[→AB]] = r · [[→w]]?\n\n~ [[vek 12; 9]] = 3 · [[vek 4; 3]]\n\nBeide Koordinaten haben denselben Faktor 3, denn 12 : 4 = 3 und 9 : 3 = 3. Die Seite AB ist parallel zum Weg.\n\n> **Parallelitätskriterium**\n> Zwei Vektoren [[→a]] und [[→b]], die nicht der Nullvektor sind, sind parallel, wenn es eine Zahl r gibt mit\n> ~ [[→b]] = r · [[→a]]\n\n| Vektor | Vergleich mit [[→w]] | parallel? |\n| [[vek 12; 9]] | 3 · [[→w]] | ja |\n| [[vek −8; −6]] | −2 · [[→w]] | ja, Gegenrichtung |\n| [[vek 12; 8]] | 12 : 4 = 3, aber 8 : 3 ≈ 2,67 | nein |"
    },
    {
     "typ": "aufgaben",
@@ -1415,17 +1444,17 @@
    {
     "typ": "text",
     "titel": "Der rechte Winkel",
-    "text": "Die lange Seite des Spielfelds ist [[→AB]] = [[vek 12; 9]] mit A = (8 | 2). Für die kurze Seite schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Pfeile normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
+    "text": "Die lange Seite des Spielfelds ist [[→AB]] = [[vek 12; 9]] mit A = (8 | 2). Für die kurze Seite schlägt jemand vor, von A aus um [[→AD]] = [[vek −6; 8]] weiterzugehen. **Entsteht bei A ein rechter Winkel?**\n\n[[Klick]]\n\nAuf der Wiese kann man den Winkel nur ungenau messen. Mit Vektoren geht es exakt: Man berechnet das Skalarprodukt aus dem [[Lernpfad: Vektoren als Zahlentupel]].\n\n~ [[→AB]] · [[→AD]] = 12 · (−6) + 9 · 8 = −72 + 72 = 0\n\nDas Skalarprodukt ist 0. Genau dann stehen die beiden Vektoren normal aufeinander, bei A ist also ein rechter Winkel. Die Seite AD ist außerdem √(36 + 64) = 10 m lang, wie geplant.\n\n> **Orthogonalitätskriterium**\n> ~ [[→a]] ⊥ [[→b]] genau dann, wenn [[→a]] · [[→b]] = 0\n> Das gilt für Vektoren, die nicht der Nullvektor sind. Das Zeichen ⊥ bedeutet „steht normal auf“. Statt normal sagt man auch orthogonal.\n\n[[Animation normal]]"
    },
    {
     "typ": "text",
     "titel": "Für Interessierte: Warum gerade das Skalarprodukt?",
-    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor: [[→a]] und [[→b]] stehen genau dann normal aufeinander, wenn [[→a]] · [[→b]] = 0 ist.\n\n**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\nDie Pfeile von [[→a]] und [[→b]] beginnen im selben Punkt. Der Pfeil von [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
+    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt die Regel aus dem Schritt davor: [[→a]] und [[→b]] stehen genau dann normal aufeinander, wenn [[→a]] · [[→b]] = 0 ist.\n\n**Warum ist das Skalarprodukt genau bei einem rechten Winkel 0?**\n\n[[Klick]]\n\n[[Bild normdreieck]]\n\n[[→a]] und [[→b]] beginnen im selben Punkt. Der Vektor [[→b]] − [[→a]] verbindet ihre Spitzen, so entsteht ein Dreieck. Nach dem Satz des Pythagoras und seiner Umkehrung ist der Winkel zwischen [[→a]] und [[→b]] genau dann ein rechter, wenn gilt:\n\n~ |[[→b]] − [[→a]]|² = |[[→a]]|² + |[[→b]]|²\n\nIn Koordinaten heißt das:\n\n~ (b₁ − a₁)² + (b₂ − a₂)²\n~ = a₁² + a₂² + b₁² + b₂²\n\nMit der binomischen Formel ist (b₁ − a₁)² = b₁² − 2a₁b₁ + a₁², bei der zweiten Klammer genauso. Dann fallen auf beiden Seiten alle Quadrate weg:\n\n~ −2a₁b₁ − 2a₂b₂ = 0 | : (−2)\n~ a₁b₁ + a₂b₂ = 0\n\nLinks steht genau das Skalarprodukt [[→a]] · [[→b]]. Im Bild ist [[→a]] = [[vek 4; 2]] und [[→b]] = [[vek −1; 2]]. Dann ist |[[→a]]|² = 20, |[[→b]]|² = 5 und |[[→b]] − [[→a]]|² = 25, also gilt 20 + 5 = 25. Das Skalarprodukt ist 4 · (−1) + 2 · 2 = 0."
    },
    {
     "typ": "text",
     "titel": "Die Kippregel",
-    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Pfeil von [[vek −3; 4]] ist um 90° nach links gekippt, der von [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> Man vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Der neue Vektor steht normal auf dem alten.\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
+    "text": "**Wie findet man einen Vektor, der normal auf [[→w]] = [[vek 4; 3]] steht, ohne zu probieren?**\n\n[[Klick]]\n\n[[Bild kipp]]\n\nMan vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Aus [[vek 4; 3]] wird so [[vek −3; 4]] oder [[vek 3; −4]].\n\n~ [[vek 4; 3]] · [[vek −3; 4]] = −12 + 12 = 0\n\nDer Vektor [[vek −3; 4]] ist um 90° nach links gekippt, [[vek 3; −4]] nach rechts. Das klappt bei jedem Vektor, denn a₁ · (−a₂) + a₂ · a₁ = 0.\n\n> **Kippregel**\n> Man vertauscht die beiden Koordinaten und ändert bei einer davon das Vorzeichen. Der neue Vektor steht normal auf dem alten.\n> ~ [[vek a₁; a₂]] ⊥ [[vek −a₂; a₁]] (nach links gekippt)\n> ~ [[vek a₁; a₂]] ⊥ [[vek a₂; −a₁]] (nach rechts gekippt)\n> Einen Vektor, der normal auf [[→a]] steht, nennt man Normalvektor von [[→a]]. Jedes Vielfache davon ist auch ein Normalvektor."
    },
    {
     "typ": "text",
@@ -1460,8 +1489,8 @@
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 4,
+  "neu": "Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -1478,7 +1507,7 @@
    {
     "typ": "text",
     "titel": "Viele Darstellungen derselben Geraden",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Pfeilen]]."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]]. **Kann man den Kurs des Bootes auch anders beschreiben?**\n\n[[Klick]]\n\nJa. Als Punkt eignet sich jeder Punkt der Geraden, zum Beispiel Q = (8 | 9). Als Richtungsvektor eignet sich jedes Vielfache von [[→r]] außer dem Nullvektor, zum Beispiel [[vek −3; −4]].\n\n| Parameterdarstellung | verwendet |\n| X = [[vek 2; 1]] + t · [[vek 3; 4]] | P und [[→r]] |\n| X = [[vek 8; 9]] + t · [[vek 3; 4]] | Q und [[→r]] |\n| X = [[vek 2; 1]] + t · [[vek −3; −4]] | P und −[[→r]] |\n\nAlle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere Werte von t, t passt also nicht mehr zur Uhrzeit.\n\n> **Gerade durch zwei Punkte A und B**\n> ~ g: X = A + t · [[→AB]]\n> Für 0 ≤ t ≤ 1 erhält man nur die Strecke AB, wie bei den Teilungspunkten im [[Lernpfad: Rechnen mit Vektoren]]."
    },
    {
     "typ": "aufgaben",
@@ -1498,7 +1527,7 @@
    {
     "typ": "text",
     "titel": "Bewegungsaufgaben",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Pfeil von [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Pfeils:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er ist der **Geschwindigkeitsvektor**, seine Länge die Geschwindigkeit:\n> ~ X = P + t · [[→v]], Geschwindigkeit |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er ist der **Geschwindigkeitsvektor**, seine Länge die Geschwindigkeit:\n> ~ X = P + t · [[→v]], Geschwindigkeit |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
    },
    {
     "typ": "aufgaben",
@@ -2749,8 +2778,8 @@
  {
   "id": "v-m5-vektoren3d",
   "m": 5,
-  "v": 2,
-  "neu": "Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
+  "v": 3,
+  "neu": "Fassung 3: Verweis auf den umbenannten M4-Lernpfad „Punkte und Vektoren“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: Punkte in Rechnungen als Spaltenvektor. Fassung 1: Spinne Lotti in ihrem Zimmer mit Fliege und Lampe, schiefes Regal als Spat, drehbare 3D-Animationen.",
   "titel": "Vektoren im Raum",
   "beschr": "Lottis Zimmer: Punkte mit drei Koordinaten, Spitze minus Schaft, Länge eines Vektors, Rechnen und Mittelpunkt, Spat (Parallelepiped), parallel und normal im Raum (AG 3.1, AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -2767,7 +2796,7 @@
    {
     "typ": "text",
     "titel": "Vom Punkt zum Pfeil",
-    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene (aus dem Lernpfad **Punkte und Pfeile** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\n| Koordinate | Bedeutung |\n| 1. Koordinate −1 | 1 m nach hinten |\n| 2. Koordinate −2 | 2 m nach links |\n| 3. Koordinate 1 | 1 m hinauf |\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]\n~ = [[vek 3; 2; 3]] = L\n\n> **Vektor zwischen zwei Punkten**\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)\n> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P."
+    "text": "Die Fliege fliegt von F = (4 | 4 | 2) geradlinig zur Lampe L = (3 | 2 | 3). **Welcher Vektor beschreibt diesen Flug?**\n\n[[Klick]]\n\n[[Bild zimmer-flug]]\n\nWie in der Ebene (aus dem Lernpfad **Punkte und Vektoren** in M4) gilt Spitze minus Schaft, nur jetzt mit drei Koordinaten:\n\n~ [[→FL]] = L − F = [[vek 3 − 4; 2 − 4; 3 − 2]] = [[vek −1; −2; 1]]\n\n| Koordinate | Bedeutung |\n| 1. Koordinate −1 | 1 m nach hinten |\n| 2. Koordinate −2 | 2 m nach links |\n| 3. Koordinate 1 | 1 m hinauf |\n\nUmgekehrt kommt man vom Punkt F mit dem Vektor zum Punkt L:\n\n~ F + [[→FL]] = [[vek 4 − 1; 4 − 2; 2 + 1]]\n~ = [[vek 3; 2; 3]] = L\n\n> **Vektor zwischen zwei Punkten**\n> ~ [[→AB]] = B − A (Spitze minus Schaft)\n> ~ B = A + [[→AB]] (Punkt plus Vektor)\n> Ein Vektor im Raum hat drei Koordinaten. Der Vektor [[→OP]] vom Ursprung zum Punkt P heißt Ortsvektor, er hat dieselben Koordinaten wie P."
    },
    {
     "typ": "text",
