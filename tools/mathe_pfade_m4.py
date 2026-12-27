@@ -77,12 +77,12 @@ Nein. Bei der Pausenbar ist die erste Zahl immer Kaffee, die zweite Tee, die dri
 > ~ [[→a]] = [[vek a₁; a₂]]
 > a₁ ist die erste Koordinate, a₂ die zweite. Zwei Vektoren sind gleich, wenn alle Koordinaten der Reihe nach übereinstimmen.
 
-| Koordinaten | Name | Beispiel |
-| 2 | Zahlenpaar | [[vek 3; −1]] |
-| 3 | Zahlentripel | Verkauf am Montag [[vek 40; 15; 12]] |
-| n | n-Tupel | Stückzahlen von n Produkten |
+| Koordinaten | Name und Beispiel |
+| 2 | Zahlenpaar, zum Beispiel [[vek 3; −1]] |
+| 3 | Zahlentripel, zum Beispiel Verkauf am Montag [[vek 40; 15; 12]] |
+| n | n-Tupel, zum Beispiel Stückzahlen von n Produkten |
 
-Vektoren mit zwei Koordinaten kann man später auch als Punkte und Pfeile in der Ebene deuten.""")
+Zahlenpaare kann man später auch als Punkte oder Vektoren in der Ebene zeichnen.""")
 
 T('Addieren und Subtrahieren', """**Wie viel wurde an beiden Tagen zusammen verkauft? Und wie hat sich der Verkauf vom Montag zum Dienstag verändert?**
 
@@ -167,7 +167,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 A('Selbsttest', ['m4-vt-st-2aus5', 'm4-vt-st-luecke', 'm4-vt-st-theater'])
 
-PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 2, 'neu': 'Fassung 2: Hinweis zum Wort Skalarmultiplikation an den aktuellen Maturakatalog angepasst (dort heißt es Skalarprodukt).',
+PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.',
               'titel': 'Vektoren als Zahlentupel',
               'beschr': 'Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, '
                         'Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.',
@@ -883,10 +883,10 @@ T('Drei mögliche Lagen', """**Wie können zwei Geraden in der Ebene zueinander 
 
 Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:
 
-| Richtungsvektoren | Liegt Q auf g? | Lage | gemeinsame Punkte |
-| nicht parallel | nicht nötig | schneidend | genau einer |
-| parallel | nein | parallel, nicht ident | keiner |
-| parallel | ja | ident | unendlich viele |
+| Lage | So erkennt man sie |
+| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |
+| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |
+| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |
 
 > **Lage zweier Geraden**
 > Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.
@@ -977,7 +977,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lg-st-zuord', 'm4-lg-st-luecke', 'm4-lg-st-schiffe'])
 
-PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Punkte in Rechnungen als Spaltenvektor, Skizze „parallel oder ident“ mit Folgerung (Lage und Anzahl gemeinsamer Punkte), Schnittpunkt wie im Heft: I und II untereinander, nicht ordnen, addieren. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.',
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
               'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
@@ -1094,9 +1094,11 @@ T('Parallel oder normal?', """Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4
 
 Man vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:
 
-| Gerade | Normal­vektor | Vergleich | Lage zu g |
-| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |
-| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |
+| Gerade | Vergleich der Normalvektoren | Lage zu g |
+| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |
+| s | [[vek 2; −1]] · [[vek 1; 2]] = 0 | normal |
+
+Das Skalarprodukt bei s: 2 · 1 + (−1) · 2 = 2 − 2 = 0.
 
 h ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.
 
@@ -1122,7 +1124,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild nv-herleitung]]
 
 A('Selbsttest', ['m4-nv-st-zuord', 'm4-nv-st-luecke', 'm4-nv-st-strasse'])
 
-PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Skizze mit g, P, X und n auch im Wichtigsten, Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.',
+PFADE.append({'id': 'v-m4-nvform', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.',
               'titel': 'Normalvektorform und Geradengleichung',
               'beschr': 'Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, '
                         'Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.',
@@ -1344,10 +1346,10 @@ Subtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:
 In einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.
 
 > **Lösungsfälle**
-> | Lage | Lösungen | beim Rechnen |
-> | schneidend | genau eine | x = …, y = … |
-> | parallel | keine | falsche Aussage wie 0 = 6 |
-> | ident | unendlich viele | wahre Aussage 0 = 0 |""")
+> | Lage | Lösungen beim Rechnen |
+> | schneidend | genau eine: x = …, y = … |
+> | parallel | keine: falsche Aussage wie 0 = 6 |
+> | ident | unendlich viele: wahre Aussage 0 = 0 |""")
 
 T('Lösungsfälle mit Parameter', """Für einen weiteren Radweg p: a · x + 3y = c sind die Zahlen a und c noch offen. **Für welche Werte ist p parallel zum Radweg r: 2x + y = 11 oder sogar ident mit r?**
 
@@ -1394,7 +1396,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
 
 A('Selbsttest', ['m4-lb-st-2aus5', 'm4-lb-st-luecke', 'm4-lb-st-laser'])
 
-PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.',
+PFADE.append({'id': 'v-m4-lgs', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lagebeziehungen und Gleichungssysteme',
               'beschr': 'Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, '
                         'Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.',

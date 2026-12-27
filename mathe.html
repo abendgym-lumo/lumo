@@ -9794,8 +9794,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-lf-modelle",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Leihauto mit zwei Tarifen (Animation), k und d mit Einheiten deuten, Parameter ändern, direkte Proportionalität, Modelle prüfen (Kerze, Bremsweg, Treppe), Schnittpunkt zweier Geraden.",
+  "v": 2,
+  "neu": "Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
   "titel": "Lineare Modelle und direkte Proportionalität",
   "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), Wirkung von Änderungen der Parameter, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiele), zwei lineare Funktionen vergleichen (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
   "schritte": [
@@ -9807,12 +9807,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "k und d im Sachzusammenhang",
-    "text": "Tarif B: 30 € Grundgebühr und 0,15 € pro km, also B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | Bedeutung für Mia | Einheit |\n| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. | € |\n| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. | € pro km |\n\nDie Einheit von k ist die Einheit von B(x) durch die Einheit von x, hier Euro durch Kilometer.\n\n> **k und d im Sachzusammenhang**\n> Beschreibt f(x) = k · x + d eine Größe, die von x abhängt, dann gilt:\n> | Parameter | Bedeutung | Einheit |\n> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0 | Einheit von f(x) |\n> | k | Änderung der Größe, wenn x um 1 Einheit größer wird | Einheit von f(x) pro Einheit von x |\n> Ist k negativ, nimmt die Größe pro Einheit von x um den Betrag von k ab.\n\n**Ein Beispiel mit negativem k:** Für eine brennende Kerze gilt h(t) = 20 − 1,3 · t (h(t) Länge in cm, t Zeit in Stunden seit dem Anzünden). **Was bedeuten 20 und −1,3?**\n\n[[Klick]]\n\nd = 20 cm: So lang ist die Kerze beim Anzünden. k = −1,3 cm pro Stunde: Jede Stunde wird die Kerze um 1,3 cm kürzer.\n\n**Typische Maturafrage:** Tarif B, B(x) = 0,15 · x + 30. **Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nB(150) − B(100) ist der Unterschied der Kosten: So viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr, also\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nEine Fahrt über 150 km kostet 7,50 € mehr als eine über 100 km. Allgemein gilt f(x + h) − f(x) = h · k."
+    "text": "Tarif B: 30 € Grundgebühr und 0,15 € pro km, also B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | Bedeutung für Mia und Einheit |\n| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. Einheit: € |\n| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. Einheit: € pro km |\n\nDie Einheit von k ist die Einheit von B(x) durch die Einheit von x, hier Euro durch Kilometer.\n\n> **k und d im Sachzusammenhang**\n> Beschreibt f(x) = k · x + d eine Größe, die von x abhängt, dann gilt:\n> | Parameter | Bedeutung und Einheit |\n> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0. Einheit: wie f(x) |\n> | k | Änderung der Größe, wenn x um 1 Einheit größer wird. Einheit: Einheit von f(x) pro Einheit von x |\n> Ist k negativ, nimmt die Größe pro Einheit von x um den Betrag von k ab.\n\n**Ein Beispiel mit negativem k:** Für eine brennende Kerze gilt h(t) = 20 − 1,3 · t (h(t) Länge in cm, t Zeit in Stunden seit dem Anzünden). **Was bedeuten 20 und −1,3?**\n\n[[Klick]]\n\nd = 20 cm: So lang ist die Kerze beim Anzünden. k = −1,3 cm pro Stunde: Jede Stunde wird die Kerze um 1,3 cm kürzer.\n\n**Typische Maturafrage:** Tarif B, B(x) = 0,15 · x + 30. **Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nB(150) − B(100) ist der Unterschied der Kosten: So viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr, also\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nEine Fahrt über 150 km kostet 7,50 € mehr als eine über 100 km. Allgemein gilt f(x + h) − f(x) = h · k."
    },
    {
     "typ": "text",
     "titel": "Wenn sich k oder d ändern",
-    "text": "Tarif B: B(x) = 0,15 · x + 30. Der Anbieter überlegt zwei Änderungen. **Wie verändert sich der Graph, wenn a) die Grundgebühr auf 40 € steigt, b) der Kilometerpreis auf 0,10 € sinkt?**\n\n[[Klick]]\n\n[[Bild lf2-param]]\n\n| Änderung | neue Funktion | Graph |\n| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40 | parallel zu B, um 10 nach oben verschoben |\n| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30 | gleicher Startpunkt (0 | 30), flacher |\n\nBei B₁ kostet jede Fahrt genau 10 € mehr als bei B, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: je weiter sie fährt, desto mehr, bei 200 km sind es 10 €.\n\n> **Änderung der Parameter**\n> Ändert man d um eine Zahl c, ändert sich jeder Funktionswert um c. Der Graph wird um c nach oben (c > 0) oder nach unten (c < 0) verschoben, die Steigung bleibt gleich.\n> Ändert man k, ändert sich die Zunahme pro Einheit von x. Der Graph dreht sich um den Punkt (0 | d). Bei positivem k gilt: größeres k, steilerer Graph.\n\n**Kurz nachgedacht:** Mia fährt mit Tarif B, B(x) = 0,15 · x + 30. **Kostet die doppelte Strecke das Doppelte? Was müsste am Tarif anders sein, damit es so ist?**\n\n[[Klick]]\n\nNein: 100 km kosten 45 €, 200 km kosten 60 €, nicht 90 €. Die Grundgebühr zahlt man nur einmal. Nur ohne Grundgebühr, also mit d = 0, kostet die doppelte Strecke das Doppelte. Genau so ist Tarif A. Darum geht es nach der Übung."
+    "text": "Tarif B: B(x) = 0,15 · x + 30. Der Anbieter überlegt zwei Änderungen. **Wie verändert sich der Graph, wenn a) die Grundgebühr auf 40 € steigt, b) der Kilometerpreis auf 0,10 € sinkt?**\n\n[[Klick]]\n\n[[Bild lf2-param]]\n\n| Änderung | neue Funktion und Graph |\n| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40, parallel zu B, um 10 nach oben verschoben |\n| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30, gleicher Startpunkt (0 | 30), flacher |\n\nBei B₁ kostet jede Fahrt genau 10 € mehr als bei B, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: je weiter sie fährt, desto mehr, bei 200 km sind es 10 €.\n\n> **Änderung der Parameter**\n> Ändert man d um eine Zahl c, ändert sich jeder Funktionswert um c. Der Graph wird um c nach oben (c > 0) oder nach unten (c < 0) verschoben, die Steigung bleibt gleich.\n> Ändert man k, ändert sich die Zunahme pro Einheit von x. Der Graph dreht sich um den Punkt (0 | d). Bei positivem k gilt: größeres k, steilerer Graph.\n\n**Kurz nachgedacht:** Mia fährt mit Tarif B, B(x) = 0,15 · x + 30. **Kostet die doppelte Strecke das Doppelte? Was müsste am Tarif anders sein, damit es so ist?**\n\n[[Klick]]\n\nNein: 100 km kosten 45 €, 200 km kosten 60 €, nicht 90 €. Die Grundgebühr zahlt man nur einmal. Nur ohne Grundgebühr, also mit d = 0, kostet die doppelte Strecke das Doppelte. Genau so ist Tarif A. Darum geht es nach der Übung."
    },
    {
     "typ": "aufgaben",
@@ -10470,8 +10470,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Hinweis zum Wort Skalarmultiplikation an den aktuellen Maturakatalog angepasst (dort heißt es Skalarprodukt).",
+  "v": 3,
+  "neu": "Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -10483,7 +10483,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vektoren und Koordinaten",
-    "text": "**Ist [[vek 40; 15; 12]] dasselbe wie [[vek 15; 40; 12]]?**\n\n[[Klick]]\n\nNein. Bei der Pausenbar ist die erste Zahl immer Kaffee, die zweite Tee, die dritte Kuchen. [[vek 15; 40; 12]] hieße 15 Kaffee und 40 Tee.\n\n> **Vektor**\n> Ein Vektor ist eine Liste von Zahlen in fester Reihenfolge. Die Zahlen heißen **Koordinaten** des Vektors. Bei zwei Koordinaten:\n> ~ [[→a]] = [[vek a₁; a₂]]\n> a₁ ist die erste Koordinate, a₂ die zweite. Zwei Vektoren sind gleich, wenn alle Koordinaten der Reihe nach übereinstimmen.\n\n| Koordinaten | Name | Beispiel |\n| 2 | Zahlenpaar | [[vek 3; −1]] |\n| 3 | Zahlentripel | Verkauf am Montag [[vek 40; 15; 12]] |\n| n | n-Tupel | Stückzahlen von n Produkten |\n\nVektoren mit zwei Koordinaten kann man später auch als Punkte und Pfeile in der Ebene deuten."
+    "text": "**Ist [[vek 40; 15; 12]] dasselbe wie [[vek 15; 40; 12]]?**\n\n[[Klick]]\n\nNein. Bei der Pausenbar ist die erste Zahl immer Kaffee, die zweite Tee, die dritte Kuchen. [[vek 15; 40; 12]] hieße 15 Kaffee und 40 Tee.\n\n> **Vektor**\n> Ein Vektor ist eine Liste von Zahlen in fester Reihenfolge. Die Zahlen heißen **Koordinaten** des Vektors. Bei zwei Koordinaten:\n> ~ [[→a]] = [[vek a₁; a₂]]\n> a₁ ist die erste Koordinate, a₂ die zweite. Zwei Vektoren sind gleich, wenn alle Koordinaten der Reihe nach übereinstimmen.\n\n| Koordinaten | Name und Beispiel |\n| 2 | Zahlenpaar, zum Beispiel [[vek 3; −1]] |\n| 3 | Zahlentripel, zum Beispiel Verkauf am Montag [[vek 40; 15; 12]] |\n| n | n-Tupel, zum Beispiel Stückzahlen von n Produkten |\n\nZahlenpaare kann man später auch als Punkte oder Vektoren in der Ebene zeichnen."
    },
    {
     "typ": "text",
@@ -10872,8 +10872,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Punkte in Rechnungen als Spaltenvektor, Skizze „parallel oder ident“ mit Folgerung (Lage und Anzahl gemeinsamer Punkte), Schnittpunkt wie im Heft: I und II untereinander, nicht ordnen, addieren. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot und Motorboot auf dem See mit Lage, Schnittpunkt, Zusammenstoß und rechtem Winkel.",
+  "v": 4,
+  "neu": "Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -10885,7 +10885,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Richtungsvektoren | Liegt Q auf g? | Lage | gemeinsame Punkte |\n| nicht parallel | nicht nötig | schneidend | genau einer |\n| parallel | nein | parallel, nicht ident | keiner |\n| parallel | ja | ident | unendlich viele |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
@@ -10944,8 +10944,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-nvform",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Skizze mit g, P, X und n auch im Wichtigsten, Badesee nur noch als Einstieg, zuerst die Animation, dann die Normalvektorform ganz mathematisch hergeleitet wie im Heft, Beispiel mit Umformen auf y = k · x + d. Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Badesee mit geradem Ufer, Normalvektorform, Geradengleichung, Gerade zeichnen, parallel oder normal.",
+  "v": 5,
+  "neu": "Fassung 5: Tabelle „Parallel oder normal?“ am Handy schmäler, Vergleich als Rechnung mit beiden Normalvektoren.",
   "titel": "Normalvektorform und Geradengleichung",
   "beschr": "Normalvektor einer Geraden, Normalvektorform n · X = n · P, Geradengleichung a · x + b · y = c, Punkt auf der Geraden, Gerade zeichnen mit den Achsenschnittpunkten, zwei Geraden parallel oder normal (AG 3.4, AG 3.5). Etwa 45 Minuten.",
   "schritte": [
@@ -10991,7 +10991,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parallel oder normal?",
-    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Normal­vektor | Vergleich | Lage zu g |\n| h | [[vek 2; 4]] | 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] | 2 − 2 = 0 | normal |\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
+    "text": "Gegeben sind die Geraden g: x + 2y = 10, h: 2x + 4y = 12 und s: 2x − y = 5. **Wie liegen h und s zu g?**\n\n[[Klick]]\n\n[[Bild nv-lage]]\n\nMan vergleicht die Normalvektoren mit dem Normalvektor [[vek 1; 2]] von g:\n\n| Gerade | Vergleich der Normalvektoren | Lage zu g |\n| h | [[vek 2; 4]] = 2 · [[vek 1; 2]] | parallel |\n| s | [[vek 2; −1]] · [[vek 1; 2]] = 0 | normal |\n\nDas Skalarprodukt bei s: 2 · 1 + (−1) · 2 = 2 − 2 = 0.\n\nh ist nicht ident mit g: Dividiert man die Gleichung von h durch 2, erhält man x + 2y = 6 und nicht x + 2y = 10. Am Badesee könnte h ein Radweg parallel zum Ufer sein und s ein Steg durch den Kiosk.\n\n> **Zwei Geraden in Gleichungsform**\n> Parallele Normalvektoren: Die Geraden sind parallel. Sie sind ident, wenn eine Gleichung ein Vielfaches der anderen ist.\n> Skalarprodukt der Normalvektoren gleich 0: Die Geraden stehen normal aufeinander."
    },
    {
     "typ": "aufgaben",
@@ -11093,8 +11093,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-lgs",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Punkte in Rechnungen als Spaltenvektor. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Stadtplan mit Bahnlinie und Radwegen, Schnittpunkt mit Gleichungssystem, drei Lösungsfälle, Parameter, Parameterform trifft Gleichung.",
+  "v": 4,
+  "neu": "Fassung 4: Merkbox „Lösungsfälle“ am Handy schmäler (zwei Spalten).",
   "titel": "Lagebeziehungen und Gleichungssysteme",
   "beschr": "Stadtplan mit Bahnlinie und Radwegen: Schnittpunkt zweier Geraden mit einem linearen Gleichungssystem, keine oder unendlich viele Lösungen, Lösungsfälle mit Parameter, Gerade in Parameterform mit Gerade als Gleichung schneiden (AG 2.5, AG 3.4). Etwa 45 Minuten.",
   "schritte": [
@@ -11120,7 +11120,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Keine oder unendlich viele Lösungen",
-    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen | beim Rechnen |\n> | schneidend | genau eine | x = …, y = … |\n> | parallel | keine | falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele | wahre Aussage 0 = 0 |"
+    "text": "Neben dem Radweg r: 2x + y = 11 verläuft ein zweiter Radweg q: 2x + y = 5. **Wie viele gemeinsame Punkte haben r und q?**\n\n[[Klick]]\n\n[[Bild radwege]]\n\nSubtrahiert man die Gleichungen, fallen x und y gleichzeitig weg:\n\n~ I: 2x + y = 11\n~ II: 2x + y = 5\n~ I − II: 0 = 6\n\n0 = 6 ist eine falsche Aussage: Das System hat **keine Lösung**. Die Radwege sind parallel und haben keinen gemeinsamen Punkt.\n\nIn einem alten Plan steht r als 4x + 2y = 22, das Doppelte von 2x + y = 11. Nimmt man 2x + y = 11 als I und 4x + 2y = 22 als II, ergibt 2 · I − II die Gleichung 0 = 0. Das ist eine wahre Aussage: **unendlich viele Lösungen**. Beide Gleichungen beschreiben dieselbe Gerade.\n\n> **Lösungsfälle**\n> | Lage | Lösungen beim Rechnen |\n> | schneidend | genau eine: x = …, y = … |\n> | parallel | keine: falsche Aussage wie 0 = 6 |\n> | ident | unendlich viele: wahre Aussage 0 = 0 |"
    },
    {
     "typ": "text",

@@ -1271,17 +1271,17 @@ T('k und d im Sachzusammenhang', """Tarif B: 30 € Grundgebühr und 0,15 € pr
 
 [[Bild lf2-deuten]]
 
-| Zahl | Bedeutung für Mia | Einheit |
-| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. | € |
-| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. | € pro km |
+| Zahl | Bedeutung für Mia und Einheit |
+| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. Einheit: € |
+| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. Einheit: € pro km |
 
 Die Einheit von k ist die Einheit von B(x) durch die Einheit von x, hier Euro durch Kilometer.
 
 > **k und d im Sachzusammenhang**
 > Beschreibt f(x) = k · x + d eine Größe, die von x abhängt, dann gilt:
-> | Parameter | Bedeutung | Einheit |
-> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0 | Einheit von f(x) |
-> | k | Änderung der Größe, wenn x um 1 Einheit größer wird | Einheit von f(x) pro Einheit von x |
+> | Parameter | Bedeutung und Einheit |
+> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0. Einheit: wie f(x) |
+> | k | Änderung der Größe, wenn x um 1 Einheit größer wird. Einheit: Einheit von f(x) pro Einheit von x |
 > Ist k negativ, nimmt die Größe pro Einheit von x um den Betrag von k ab.
 
 **Ein Beispiel mit negativem k:** Für eine brennende Kerze gilt h(t) = 20 − 1,3 · t (h(t) Länge in cm, t Zeit in Stunden seit dem Anzünden). **Was bedeuten 20 und −1,3?**
@@ -1306,9 +1306,9 @@ T('Wenn sich k oder d ändern', """Tarif B: B(x) = 0,15 · x + 30. Der Anbieter 
 
 [[Bild lf2-param]]
 
-| Änderung | neue Funktion | Graph |
-| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40 | parallel zu B, um 10 nach oben verschoben |
-| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30 | gleicher Startpunkt (0 | 30), flacher |
+| Änderung | neue Funktion und Graph |
+| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40, parallel zu B, um 10 nach oben verschoben |
+| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30, gleicher Startpunkt (0 | 30), flacher |
 
 Bei B₁ kostet jede Fahrt genau 10 € mehr als bei B, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: je weiter sie fährt, desto mehr, bei 200 km sind es 10 €.
 
@@ -1485,7 +1485,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild lf2-deuten]]
 
 A('Selbsttest', ['m3-lf2-st-deuten', 'm3-lf2-st-prop', 'm3-lf2-st-luecke', 'm3-lf2-st-rad'])
 
-PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Leihauto mit zwei Tarifen (Animation), k und d mit Einheiten deuten, Parameter ändern, direkte Proportionalität, Modelle prüfen (Kerze, Bremsweg, Treppe), Schnittpunkt zweier Geraden.',
+PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
               'titel': 'Lineare Modelle und direkte Proportionalität',
               'beschr': 'Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), '
                         'Wirkung von Änderungen der Parameter, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), '
