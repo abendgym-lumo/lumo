@@ -1227,8 +1227,8 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 6,
+  "neu": "Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Vektoren",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -1240,7 +1240,7 @@
    {
     "typ": "text",
     "titel": "Punkte und Vektoren",
-    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nPunkte und Vektoren schreibt man mit ihren Koordinaten, entweder nebeneinander in einer Zeile oder untereinander in einer Spalte:\n\n| | Zeilenform | Spaltenform |\n| Punkt A | A = (1 | 2) | A = [[vek 1; 2]] |\n| Vektor [[→AB]] | [[→AB]] = (4 | 2) | [[→AB]] = [[vek 4; 2]] |\n\nIn Angaben stehen Punkte meist in Zeilenform. Zum Rechnen schreibt man Punkte und Vektoren in Spaltenform, dann stehen die Koordinaten schön untereinander.\n\n> **Zeilenform und Spaltenform**\n> Punkte und Vektoren kann man in Zeilenform oder in Spaltenform schreiben. Gerechnet wird in Spaltenform:\n> ~ A = (1 | 2) = [[vek 1; 2]]"
+    "text": "**Was ist der Unterschied zwischen dem Punkt (4 | 2) und dem Vektor [[vek 4; 2]]?**\n\n[[Klick]]\n\n| | Bedeutung |\n| Punkt A = (1 | 2) | ein Ort im Plan |\n| Vektor [[→AB]] = [[vek 4; 2]] | eine Verschiebung: 4 nach rechts, 2 nach oben |\n\nPunkte und Vektoren schreibt man mit ihren Koordinaten, entweder nebeneinander in einer Zeile oder untereinander in einer Spalte:\n\n| | Zeilenform | Spaltenform |\n| Punkt A | A = (1 | 2) | A = [[vek 1; 2]] |\n| Vektor [[→AB]] | [[→AB]] = (4 | 2) | [[→AB]] = [[vek 4; 2]] |\n\nIn Angaben stehen Punkte meist in Zeilenform. Zum Rechnen schreibt man Punkte und Vektoren meist in Spaltenform, dann stehen die Koordinaten schön untereinander.\n\n> **Zeilenform und Spaltenform**\n> Punkte und Vektoren kann man in Zeilenform oder in Spaltenform schreiben. Gerechnet wird meist in Spaltenform:\n> ~ A = (1 | 2) = [[vek 1; 2]]"
    },
    {
     "typ": "text",
@@ -1294,7 +1294,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Zeilen- und Spaltenform | A = (1 | 2) = [[vek 1; 2]], gerechnet wird in Spaltenform |\n| Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Vektoren aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
+    "text": "[[Bild pp-ueberblick]]\n\n| Begriff | Bedeutung und Beispiel |\n| Punkt | ein Ort, z. B. A = (1 | 2) |\n| Vektor | eine Verschiebung, z. B. [[→AB]] = [[vek 4; 2]]: 4 nach rechts, 2 nach oben |\n| Zeilen- und Spaltenform | A = (1 | 2) = [[vek 1; 2]], gerechnet wird meist in Spaltenform |\n| Verschieben | Ein verschobener Vektor bleibt derselbe Vektor. |\n| Spitze minus Schaft | [[→AB]] = B − A |\n| Gegenvektor | [[→BA]] = −[[→AB]], beide Vorzeichen wechseln |\n| Punkt plus Vektor | B = A + [[→AB]] |\n| Vektoren aneinanderhängen | [[→AB]] + [[→BC]] = [[→AC]] |\n| Parallelogramm ABCD | D = A + [[→BC]] |\n| Muster | gleiche Seiten in gleicher Richtung sind derselbe Vektor |\n\n**Typische Fehler:** A − B statt B − A rechnen; die Koordinaten der Spitze statt Spitze minus Schaft angeben; beim Ablesen das Minus für „nach links“ oder „nach unten“ vergessen; beim Parallelogramm den Gegenvektor erwischen."
    },
    {
     "typ": "aufgaben",
