@@ -298,11 +298,13 @@
  hint:'Such zu jeder Aussage ein Gegenbeispiel.',
  lsg:'Jeder Bruch wird beim Dividieren endlich oder periodisch ✓\nEndliche Dezimalzahlen sind Zehntel, Hundertstel, …: 0,37 = [[37 | 100]] ✓\n[[1 | 3]] ist ein Gegenbeispiel zur dritten und zur vierten Aussage, 0,125 und 0,5 zur fünften.',
  quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_878, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
-{id:'m1-br-st-kehr',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Fünf Ergebnisse',text:'Fünf Personen haben [[1 | 2]] + [[1 | 5]] berechnet. Welches Ergebnis ist richtig?',
- opts:['[[7 | 10]]','[[2 | 7]]','[[1 | 7]]','[[2 | 10]]','[[1 | 10]]'],
- fb:['','Hier wurden Zähler und Nenner einfach addiert.','Die Nenner werden nicht addiert.','Der Nenner 10 stimmt, aber die Zähler wurden nicht erweitert.','Das ist [[1 | 2]] · [[1 | 5]].'],
- hint:'Bring beide Brüche auf Zehntel.',
- lsg:'[[1 | 2]] = [[5 | 10]] und [[1 | 5]] = [[2 | 10]]\nSumme: [[7 | 10]]'},
+{id:'m1-br-st-kehr',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Von Zahlen zu Buchstaben',
+ text:'Hier entdeckst du ein Muster beim Addieren. Beide Zähler sind immer 1.',teile:[
+ {typ:'tabelle',text:'Berechne mit dem gemeinsamen Nenner 3 · 4 = 12.',bruch:true,formel:true,fluss:true,tab:[['[[1 | 3]] + [[1 | 4]] =','?4/12','+','?3/12','=','?7/12']],gen:0.0006,gn:[[0,'12'],[1,'12']],fb:['[[1 | 3]] mit 4 erweitern.','[[1 | 4]] mit 3 erweitern.','Nur die Zähler addieren: 4 + 3.'],fe:{2:[['2/7','Nicht oben plus oben, unten plus unten.']]},pkt:1,lsg:'[[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]] = [[7 | 12]]'},
+ {typ:'tabelle',text:'Schau dir das Ergebnis an: Oben steht 3 + 4 = 7, unten 3 · 4 = 12. Berechne genauso:',bruch:true,formel:true,fluss:true,tab:[['[[1 | 5]] + [[1 | 7]] =','?12/35']],gen:0.0006,fb:['Oben 5 + 7, unten 5 · 7.'],fe:{0:[['2/12','Nicht oben plus oben, unten plus unten.'],['1/35','Oben steht 5 + 7.'],['35/12','Oben steht die Summe, unten das Produkt.']]},pkt:1,lsg:'oben 5 + 7 = 12, unten 5 · 7 = 35\n[[1 | 5]] + [[1 | 7]] = [[12 | 35]]'},
+ {typ:'mc',text:'Jetzt mit Buchstaben: a und b sind zwei positive Zahlen. Welcher Ausdruck hat immer denselben Wert wie [[1 | a]] + [[1 | b]]?',opts:['[[a + b | a · b]]','[[2 | a + b]]','[[1 | a + b]]','[[2 | a · b]]','[[1 | a · b]]'],
+  fb:['','Hier wurden Zähler und Nenner einfach addiert. Setz a = 3 und b = 4 ein: Es muss [[7 | 12]] herauskommen.','Die Nenner werden nicht addiert. Setz a = 3 und b = 4 ein.','Der Nenner stimmt. Oben stand bei 3 und 4 aber 3 + 4, nicht 2.','Der Nenner stimmt. Oben stand bei 3 und 4 aber 3 + 4, nicht 1.'],pkt:1,lsg:'Dasselbe Muster: oben a + b, unten a · b.\n[[1 | a]] + [[1 | b]] = [[b | a · b]] + [[a | a · b]] = [[a + b | a · b]]\nProbe mit a = 3, b = 4: [[7 | 12]] ✓'}],
+ hint:'Setz für a und b die Zahlen 3 und 4 ein und vergleich mit deinem ersten Ergebnis.'},
 {id:'m1-br-st-lohn',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ausgaben im Monat',
  text:'Emre teilt seinen Monatslohn auf.\n\n| Ausgabe | Anteil am Lohn |\n| Miete | [[3 | 10]] |\n| Lebensmittel | [[1 | 4]] |\n| Auto | [[1 | 5]] |',teile:[
  {text:'Welcher Anteil des Lohns wird für diese drei Ausgaben zusammen verwendet?',bruch:true,f:'3/4',u:'',tol:0.003,pkt:1,lsg:'[[6 | 20]] + [[5 | 20]] + [[4 | 20]] = [[15 | 20]] = [[3 | 4]]',err:[['5/19','Nicht oben plus oben, unten plus unten. Bring alle auf Zwanzigstel.'],['1/4','Das ist der Rest.']]},
