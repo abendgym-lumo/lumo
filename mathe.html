@@ -10543,8 +10543,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 7,
+  "neu": "Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Vektoren",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -10566,7 +10566,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Spitze minus Schaft",
-    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4; 7]] − [[vek 5; 4]]\n~ = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]].\n\n[[Bild gegenvektor]]"
+    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\n[[Animation spitzeschaft]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4; 7]] − [[vek 5; 4]]\n~ = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]].\n\n> **Spitze minus Schaft und Gegenvektor**\n> [[Bild vek-allg]]\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n> ~ [[→BA]] = −[[→AB]]\n> Der Gegenvektor [[→BA]] führt von B zurück nach A. Er ist gleich lang und parallel wie [[→AB]], zeigt aber in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -23171,6 +23171,43 @@ function vkZieh(gd,o){let zieh=false,vonGriff=false,id=null;const an=()=>!o.akti
   gd.addEventListener('click',e=>{if(vonGriff){vonGriff=false;return}if(an()&&o.tipp)o.tipp(o.ort(e))});
   gd.addEventListener('keydown',e=>{if(!an())return;const v={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,1],ArrowDown:[0,-1]}[e.key];if(!v)return;e.preventDefault();o.taste(v[0],v[1],e)})}
 
+/* ---------- patch166 (Wunsch Johannes 27.12., 19:20): „Spitze minus Schaft“ Schritt für Schritt ----------
+   ANIM.spitzeschaft: zuerst nur B = (5 | 4) und C = (4 | 7), dann wächst BC (direkt von B nach C, Kästchenweg gestrichelt),
+   dann der Gegenvektor CB etwas versetzt. BILDER 'vek-allg': allgemeine Skizze A, B, AB und BA für die Merkbox. */
+ANIM.spitzeschaft={unter:'Die Posten B = (5 | 4) und C = (4 | 7). Zuerst kommt der Vektor von B nach C, dann der Gegenvektor von C zurück nach B.',init(box){
+  box.classList.add('par');const B=[5,4],C=[4,7],E=[4,4],G={x0:2,x1:8,y0:2,y1:8,u:38,ox:40,oy:262};let st=0,f=1,raf=0;
+  const cb='#b7950b',cbt='#8a6d00',cc='#7d3c98',co='#d35400';
+  const gd=document.createElement('div');gd.className='par-g ab2';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const F=vkGitter(G),X=F.X,Y=F.Y,dx=X(C[0])-X(B[0]),dy=Y(C[1])-Y(B[1]),l=Math.hypot(dx,dy),nx=dy/l*12,ny=-dx/l*12,Xv=x=>X(x)+nx,Yv=y=>Y(y)+ny;
+  const zw=(P,Q,g)=>[P[0]+(Q[0]-P[0])*g,P[1]+(Q[1]-P[1])*g];
+  function mal(){let s=F.s;
+    if(st>=1){const g1=st===1?f:1;
+      if(st===1)s+=svgL(X(B[0]),Y(B[1]),X(E[0]),Y(E[1]),co,2,'6 4')+svgL(X(E[0]),Y(E[1]),X(C[0]),Y(C[1]),co,2,'6 4');
+      if(g1>0.02)s+=vkPf(X,Y,B,zw(B,C,g1),cb,3.6);
+      if(g1>=1)s+=vkName(X(4.5)+12,Y(5.5)+4,'BC',{s:16,c:cbt,b:1,a:'start'})}
+    if(st>=2){const g2=st===2?f:1;if(g2>0.02)s+=vkPf(Xv,Yv,C,zw(C,B,g2),cc,3.6);
+      if(g2>=1)s+=vkName(Xv(4.5)-12,Yv(5.5)+4,'CB',{s:16,c:cc,b:1,a:'end'})}
+    s+=vkPkt(X,Y,B,'B','#222','r')+vkPkt(X,Y,C,'C','#222','o');
+    const al=st===0?'Gitter mit den Punkten B (5 | 4) und C (4 | 7).':st===1?'Gitter mit B und C. Der gelbe Vektor BC führt von B nach C, gestrichelt 1 Kästchen nach links und 3 nach oben.':
+      'Gitter mit B und C, dem gelben Vektor BC von B nach C und etwas versetzt daneben dem violetten Gegenvektor CB von C nach B.';
+    gd.innerHTML=`<svg viewBox="0 0 300 290" width="300" height="290" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(al)}">${s}</svg>`}
+  function texte(){bt.textContent=['▶ Vektor BC einzeichnen','▶ Gegenvektor CB einzeichnen','↺ Neu'][st];
+    const T=[['B = (5 | 4) und C = (4 | 7)','Zuerst nur die beiden Punkte. Wie kommt man von B nach C?'],
+      ['[[→BC]] = [[vek −1; 3]]','Von B nach C geht es 1 Kästchen nach links und 3 nach oben. Genau das liefert die Rechnung C − B = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]].'],
+      ['[[→CB]] = [[vek 1; −3]] = −[[→BC]]','Zurück von C nach B geht es 1 Kästchen nach rechts und 3 nach unten: B − C = [[vek 5 − 4; 4 − 7]] = [[vek 1; −3]]. Der Gegenvektor ist gleich lang und parallel, zeigt aber in die Gegenrichtung.']][st];
+    pf.innerHTML=richInline(T[0]);pd.innerHTML=richInline(T[1])}
+  function wachse(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){f=1;mal();return}
+    f=0;const t0=performance.now(),sch=now=>{f=Math.min(1,(now-t0)/900);mal();if(f<1)raf=requestAnimationFrame(sch);else raf=0};raf=requestAnimationFrame(sch)}
+  const c=animCtl(box);const bt=animBtn(c,'',()=>{if(raf){cancelAnimationFrame(raf);raf=0;f=1;mal();return}
+    if(st<2){st++;texte();wachse()}else{st=0;f=1;texte();mal()}});bt.classList.add('pri');
+  texte();mal()}};
+function vkAllgBild(){const ca='#1f4e9e',cc='#7d3c98',A=[46,128],B=[256,44],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),nx=-dy/l*12,ny=dx/l*12;
+  const id=x=>x,X=x=>x,Y=y=>y,Xv=x=>x+nx,Yv=y=>y+ny;
+  let s=vkPf(X,Y,A,B,ca,3.4)+vkPf(Xv,Yv,B,A,cc,3.4);
+  s+=vkName((A[0]+B[0])/2-8,(A[1]+B[1])/2-14,'AB',{s:16,c:ca,b:1,a:'end'})+vkName((A[0]+B[0])/2+nx+14,(A[1]+B[1])/2+ny+20,'BA',{s:16,c:cc,b:1,a:'start'});
+  s+=vkPkt(X,Y,A,'A','#222','l')+vkPkt(X,Y,B,'B','#222','r');return s}
+
 ANIM.pfeil={unter:'Der Vektor [[vek 4; 2]] an verschiedenen Stellen im Plan. Er geht immer 4 Kästchen nach rechts und 2 nach oben. „▶ Verschieben“ verschiebt ihn, die grauen Kopien zeigen, wo er vorher war.',init(box){
   box.classList.add('par');const V=[4,2],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let P=[1,2];let alt=[[6,0],[7,4]];let stufen=true;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -23480,9 +23517,9 @@ function vkBild162(n){let s='';const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cc=
   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
   if(n==='gegenvektor'){const F=vkGitter({x0:2,x1:7,y0:3,y1:8,u:40,ox:34,oy:236}),X=F.X,Y=F.Y;s+=F.s;const B=[5,4],C=[4,7];
     const dx=X(C[0])-X(B[0]),dy=Y(C[1])-Y(B[1]),l=Math.hypot(dx,dy),nx=-dy/l*8,ny=dx/l*8;
-    const Xa=x=>X(x)-nx,Ya=y=>Y(y)-ny,Xb=x=>X(x)+nx,Yb=y=>Y(y)+ny;
+    const Xa=X,Ya=Y,Xb=x=>X(x)+2*nx,Yb=y=>Y(y)+2*ny;
     s+=vkPf(Xa,Ya,B,C,cb,3.4)+vkPf(Xb,Yb,C,B,cc,3.4)+vkPkt(X,Y,B,'B','#222','r')+vkPkt(X,Y,C,'C','#222','o');
-    s+=nm(X(4.5)-nx*3.2,Y(5.5)-ny*3.2+5,'BC',cbt,{a:'end'})+nm(X(4.5)+nx*3.2,Y(5.5)+ny*3.2+5,'CB',cc,{a:'start'});
+    s+=nm(X(4.5)-nx*1.6,Y(5.5)-ny*1.6+5,'BC',cbt,{a:'end'})+nm(X(4.5)+nx*4,Y(5.5)+ny*4+5,'CB',cc,{a:'start'});
     s+=nm(256,110,'CB',cc,{a:'start',s:18})+svgT(284,110,'= −',{s:18,a:'start'})+nm(316,110,'BC',cbt,{a:'start',s:18});
     s+=svgT(256,150,'gleich lang,',{s:15,c:'#444',a:'start'})+svgT(256,172,'parallel,',{s:15,c:'#444',a:'start'})+svgT(256,194,'Gegenrichtung',{s:15,c:'#444',a:'start'});return s}
   if(n==='pp-para-lsg'){const F=vkGitter({x0:-2,x1:7,y0:-1,y1:5,u:36,ox:40,oy:238}),X=F.X,Y=F.Y;s+=F.s;const A=[-1,1],B=[4,0],C=[6,3],D=[1,4];
@@ -27613,6 +27650,7 @@ const BILDER={
    s+=vkName(X(3)+4,Y(1)+20,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+vkName(X(0.6)-8,Y(2.2),'b',{s:16,c:'#1e8449',b:1,a:'end'});
    s+=vkName(345,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(362,180,'·',{s:16,a:'start'})+vkName(373,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(389,180,'= 0',{s:16,a:'start'});return s}},
  /* M4 Vektoren (patch162, Wünsche Johannes 27.12.): Gegenvektor, Lösungsskizzen, a − 2b + c, Weg im Parkettmuster */
+ 'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
  gegenvektor:{w:370,h:262,mw:370,alt:'Die Punkte B (5 | 4) und C (4 | 7). Der gelbe Vektor BC führt von B nach C, der violette Vektor CB von C nach B. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen. BC gleich C minus B gleich (−1; 3), CB gleich B minus C gleich (1; −3), also CB gleich minus BC.',svg:()=>vkBild162('gegenvektor')},
  'pp-para-lsg':{w:390,h:262,mw:390,alt:'Lösungsskizze: Parallelogramm ABCD mit A (−1 | 1), C (6 | 3) und D (1 | 4). Der blaue Vektor DC wird an A angehängt (gestrichelt) und endet im gesuchten Eckpunkt B (4 | 0).',svg:()=>vkBild162('pp-para-lsg')},
  'rp-diag-lsg':{w:400,h:246,mw:400,alt:'Lösungsskizze: Parallelogramm ABCD aus a gleich Vektor AB und b gleich Vektor AD, beide beginnen in A. Die grüne Diagonale von A nach C ist a plus b. Die rote Diagonale von D nach B, also von der Spitze von b zur Spitze von a, ist a minus b.',svg:()=>vkBild162('rp-diag-lsg')},
@@ -28249,7 +28287,7 @@ function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
     return`<div class="rech${br?' rechb':''}${MK?' mformel':''}" role="group" aria-label="Rechnung">${brH}${rows.map((r,i)=>{const a=ks[i]?` data-k="${ks[i]}"`:'',b=ks[i+1]?` data-k="${ks[i+1]}"`:'';return`<span class="rl"${a}>${richInline(r[0])}</span><span class="rr"${a}>${richInline(r[1])}</span>${r[3]?`<span class="rx"${a}>${richInline(r[2])}</span><span class="ro"${b||a}><span class="wzt">Umformung: </span>${richInline(r[3].replace(/^\|\s*/,''))}</span>`:`<span class="rx rx2"${a}>${richInline(r[2])}</span>`}`}).join('')}</div>`};
   /* patch32: Absatz mit Zeile "~~" = Spalten nebeneinander (z. B. zwei Rechnungen), am Handy untereinander */
   const spalten=ls=>{const cs=[[]];for(const l of ls){if(/^\s*~~\s*$/.test(l))cs.push([]);else cs[cs.length-1].push(l)}return`<div class="rspalten">${cs.map(c=>`<div class="rsp">${blk(c)}</div>`).join('')}</div>`};
-  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
+  const blk=ls=>{const gs=[];for(const l of ls){const t=/^\s*\[\[Bild\s+[\wäöüß-]+\]\]\s*$/i.test(l)?3:/^\s*\|(?![A-Za-zΩΑ-Ωα-ω][₀-₉]{0,2}\||\[\[(?:→|vek\s))/.test(l)?1:/^\s*~(\s|\})/.test(l)?2:0;if(gs.length&&gs[gs.length-1].t===t)gs[gs.length-1].ls.push(l);else gs.push({t,ls:[l]})}return gs.map(g=>g.t===3?g.ls.map(l=>bildHTML(l.trim().match(/^\[\[Bild\s+([\wäöüß-]+)\]\]$/i)[1].toLowerCase())).join(''):g.t===1?tab(g.ls):g.t===2?rech(g.ls):'<p>'+g.ls.map(richInline).join('<br>')+'</p>').join('')};
   const seg=x=>x.split(/\n{2,}/).map(b=>{const ls=b.split('\n');const gm=b.trim().match(/^\[\[Grafik\s*(\d+)\]\]$/i);
     if(gm){const i=+gm[1]-1;used.add(i);return richGraph(graphs[i])}
     const am=b.trim().match(/^\[\[Animation\s+([\wäöüß-]+)\]\]$/i);if(am)return animHTML(am[1].toLowerCase());
@@ -29341,6 +29379,7 @@ const SK_FOTO = {
   kombi: { k: ['▶ Mit a beginnen', '▶ −b anhängen', '▶ Noch einmal −b', '▶ c anhängen', '▶ Ergebnis zeigen'], t: '[[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch: [[→a]], zweimal −[[→b]] und [[→c]] aneinandergehängt. Das Ergebnis führt vom Startpunkt S zur Spitze des letzten Vektors: [[vek 4 − 2 − 2; 1 + 4 − 1]] = [[vek 0; 4]].' },
   vielfach: { t: 'Der graue Vektor ist [[→a]] = [[vek 2; 1]], daneben der blaue 2 · [[→a]]: parallel, gleich gerichtet und doppelt so lang. Der weiße Strich zeigt, wo [[→a]] einmal hineinpasst.' },
   teilung: { t: 'Die Fähre nach einem Viertel des Weges: X = A + 0,25 · [[→AB]] = [[vek 40; 30]].' },
+  spitzeschaft: { k: ['▶ Vektor BC einzeichnen', '▶ Gegenvektor CB einzeichnen'], t: 'Der Vektor [[→BC]] = [[vek −1; 3]] führt von B = (5 | 4) nach C = (4 | 7): 1 Kästchen nach links und 3 nach oben. Etwas versetzt daneben der Gegenvektor [[→CB]] = [[vek 1; −3]]: gleich lang, parallel, Gegenrichtung.' },
   pfeil: { t: 'Der Vektor [[vek 4; 2]] an drei Stellen: Verschoben bleibt er derselbe Vektor. Jede Kopie geht 4 Kästchen nach rechts und 2 nach oben, alle sind gleich lang, parallel und zeigen in dieselbe Richtung.' },
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */

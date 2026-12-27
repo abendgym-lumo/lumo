@@ -1227,8 +1227,8 @@
  {
   "id": "v-m4-pfeile",
   "m": 4,
-  "v": 6,
-  "neu": "Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
+  "v": 7,
+  "neu": "Fassung 7: „Spitze minus Schaft“ Schritt für Schritt (Animation: Punkte, dann BC, dann Gegenvektor), Merkbox mit allgemeiner Skizze. Vektoren in den Animationen direkt ziehen. Fassung 6: „Gerechnet wird meist in Spaltenform“. Fassung 5: neuer Titel „Punkte und Vektoren“ (vorher „Punkte und Pfeile“), überall „Vektor“ statt „Pfeil“, Zeilen- und Spaltenform statt Ortsvektor, „Vektoren verschieben“ mit Animation, Bild zum Gegenvektor, Parallelogramm zum Selbst-Verschieben, Eingaben als Spaltenvektor bzw. Punkt, „Parallelogramm ergänzen“ mit Skizze. Fassung 4: Punkte werden beim Rechnen wie Vektoren untereinander geschrieben. Fassung 3: Pfeilkette und Parallelogramm als Schritt-Animation, neues Fliesenmuster aus Sechsecken, Übersichtsbild im Wichtigsten. Fassung 2: Jede Folie nennt ihre Angabe selbst. Fassung 1: Orientierungslauf im Park mit den Posten A, B, C und D.",
   "titel": "Punkte und Vektoren",
   "beschr": "Orientierungslauf im Park: Punkt und Vektor, Zeilen- und Spaltenform, Vektoren verschieben (Animation), Spitze minus Schaft, Gegenvektor, Punkt plus Vektor, Vektoren aneinanderhängen und Nullvektor, Parallelogramm ergänzen (Kopien selbst verschieben), Fliesenmuster (AG 3.2, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -1250,7 +1250,7 @@
    {
     "typ": "text",
     "titel": "Spitze minus Schaft",
-    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4; 7]] − [[vek 5; 4]]\n~ = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\n> **Spitze minus Schaft**\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]].\n\n[[Bild gegenvektor]]"
+    "text": "Posten C liegt bei (4 | 7). **Mit welchem Vektor kommt man von B = (5 | 4) nach C, ohne Kästchen zu zählen?**\n\n[[Klick]]\n\n[[Animation spitzeschaft]]\n\nMan subtrahiert die Koordinaten des Anfangspunkts von denen des Endpunkts:\n\n~ [[→BC]] = C − B = [[vek 4; 7]] − [[vek 5; 4]]\n~ = [[vek 4 − 5; 7 − 4]] = [[vek −1; 3]]\n\nAlso 1 Kästchen nach links und 3 nach oben. Ein Minus bedeutet nach links oder nach unten.\n\nIn die Gegenrichtung, von C nach B, ist es [[→CB]] = B − C = [[vek 1; −3]]. Das ist der **Gegenvektor** von [[→BC]]: gleich lang und parallel, aber entgegengesetzt gerichtet. Man schreibt [[→CB]] = −[[→BC]].\n\n> **Spitze minus Schaft und Gegenvektor**\n> [[Bild vek-allg]]\n> ~ [[→AB]] = B − A\n> Der Vektor von A nach B ist der Endpunkt B minus den Anfangspunkt A.\n> ~ [[→BA]] = −[[→AB]]\n> Der Gegenvektor [[→BA]] führt von B zurück nach A. Er ist gleich lang und parallel wie [[→AB]], zeigt aber in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
