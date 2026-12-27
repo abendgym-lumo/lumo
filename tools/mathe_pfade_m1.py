@@ -752,9 +752,10 @@ T('Vom Teil zum Ganzen', """Eine Versicherung ersetzt 45 % einer Reparatur, das
 
 Geh über 1 %:
 
-~ 45 % sind 90 €
-~ 1 % sind 90 € : 45 = 2 €
-~ 100 % sind 100 · 2 € = 200 €
+| Anteil | Betrag |
+| 45 % | 90 € |
+| 1 % | 90 € : 45 = 2 € |
+| 100 % | 100 · 2 € = 200 € |
 
 Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
 
