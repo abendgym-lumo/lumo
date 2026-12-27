@@ -400,8 +400,8 @@ A(TK, ['m8-fa-kontext-holz', 'm8-fa-lin-tr-tank', 'm8-fa-fkt-tr-temperatur', 'm8
 A(MT, ['m8-fa-eigenschaften', 'm8-fa-temp-hoehe', 'm8-fa-lin-punkte', 'm8-fa-lin-tabelle', 'm8-fa-prop', 'm8-fa-lin-param-punkte', 'm8-fa-lin-param-zuord', 'm8-fa-mt-typen-2aus5', 'm8-fa-mt-t2-gletscher'])
 PFAD('funktionen', 'Funktionen und lineare Funktionen',
      'Funktionsbegriff, Eigenschaften am Graphen, lineare Funktionen mit k und d, direkte Proportionalität (FA 1, FA 2). Etwa 45 Minuten.',
-     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=7,
-     pkv=3, pkneu='Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). ' + PKNEU,
+     ['m-lf-graph', 'm8-fa-hue-kerze', 'm8-fa-hue-kd-zuord', 'm8-fa-hue-mehrere', 'm8-fa-pk-typen-zuord', 'm8-fa-pk-typ-verdopplung', 'm8-fa-pk-temperatur', 'm8-fa-pk-lin-param'], v=7,
+     pkv=4, pkneu='Fassung 4: Neu: zwei Typ-1-Aufgaben zum Überblick über die Funktionstypen (FA 1.9). Fassung 3: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). ' + PKNEU,
      neu='Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Windrad-Aufgabe mit Rotorfläche A, also eine Formel mit mehreren Größen (FA 1.8). Fassung 5: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Heizöltank, Temperatur im Tagesverlauf, Typ 2 Handyakku), die Nummern davor bleiben. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 4 Lineare Gleichungssysteme
@@ -670,7 +670,8 @@ A(TK, ['m8-fa-kontext-blobbing', 'm8-ag-qg-tr-beet', 'm8-fa-qf-tr-ball', 'm8-fa-
 A(MT, ['m8-ag-qg-nullst', 'm8-ag-qg-c', 'm8-ag-qg-faelle-2aus5', 'm8-fa-qf-graph', 'm8-fa-qf-bruecke', 'm8-fa-qf-zuord-m', 'm8-ag-qg-vieta-param', 'm8-ag-mt-qg-keine', 'm8-fa-mt-t2-brunnen'])
 PFAD('quadratisch', 'Quadratische Gleichungen und Funktionen',
      'Produkt-Null-Satz und Produktform, Lösungsformel, Diskriminante und Lösungsfälle (auch am Graphen), Satz von Vieta, Parabel mit Schiebereglern (AG 2.3, FA 4). Etwa 50 Minuten.',
-     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm8-fa-pk-steinwurf', 'm8-ag-pk-qg-param'], v=9,
+     ['m-qg-diskr', 'm8-ag-hue-qg-text', 'm8-ag-hue-qg-vieta', 'm8-fa-pk-wurf-modell', 'm8-fa-pk-steinwurf', 'm8-ag-pk-qg-param'], v=9,
+     pkv=3, pkneu='Fassung 3: Neu: Typ-1-Aufgabe zur Gültigkeit eines Modells (FA 1.7). ' + PKNEU,
      neu='Fassung 9: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 8: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Beet, Flugbahn eines Balls, Typ 2 Eisverkauf), die Nummern davor bleiben. Fassung 7: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 6: Matura-Training mit zwei zusätzlichen, trennschärferen Aufgaben (Parabeln zuordnen, Vieta mit Parametern). Fassung 5: Diskriminante mit kleiner und großer Formel angeschrieben, Beispiel mit nach unten offener Parabel, Sonderfälle a · x² + c und a · x², Produktform als andere Variante bei Vieta. Fassung 4: Parabel mit Schiebereglern für a, b und c, die Diskriminante wird live angezeigt. Mehr zur Diskriminante, neuer Schritt „Satz von Vieta“, Produktform beim Produkt-Null-Satz, Scheitelform entfernt. Davor: ' + NEU)
 
 # ---------------------------------------------------------------- 6 Potenz- und Polynomfunktionen
@@ -755,7 +756,8 @@ A(TK, ['m8-fa-kontext-bus', 'm8-fa-pot-tr-ballon', 'm8-fa-poly-tr-schachtel', 'm
 A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5', 'm8-fa-pot-zuord-m', 'm8-fa-mt-poly-term', 'm8-fa-mt-t2-gewinn'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
-     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=8,
+     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-poly-tabelle', 'm8-fa-pk-poly-graph-werte', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=8,
+     pkv=3, pkneu='Fassung 3: Neu: zwei Typ-1-Aufgaben zum Wechsel zwischen Tabelle und Graph (FA 4.2). ' + PKNEU,
      neu='Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Luftballon, Schachtel aus Karton, Typ 2 Hügel im Bikepark), die Nummern davor bleiben. Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Exponentialfunktionen
@@ -852,8 +854,8 @@ A('Trainingsaufgaben mit Kontext', ['m8-fa-kontext-iod', 'm8-fa-exp-tr-faktor', 
 A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung', 'm8-fa-exp-zwei-jahre', 'm8-fa-exp-param-t', 'm8-fa-mt-exp-2aus5', 'm8-fa-mt-t2-koffein'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
-     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14'], v=8,
-     pkv=3, pkneu='Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). ' + PKNEU,
+     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-pk-tee-modell', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14'], v=8,
+     pkv=4, pkneu='Fassung 4: Neu: Typ-1-Aufgabe zum Arbeiten mit einem Modell (FA 1.7). Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). ' + PKNEU,
      neu='Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
@@ -1074,7 +1076,8 @@ A(TK, ['m8-ag-kontext-leiter', 'm8-ag-trig-tr-drachen', 'm8-ag-trig-tr-flugzeug'
 A(MT, ['m8-ag-trig-turm', 'm8-ag-ek-quadrant', 'm8-fa-sin-param', 'm8-fa-sin-zuord', 'm8-fa-sin-tag', 'm8-fa-mt-sin-ableitung', 'm8-ag-mt-t2-seilbahn'])
 PFAD('trigonometrie', 'Trigonometrie und Sinusfunktion',
      'Winkelfunktionen im rechtwinkeligen Dreieck, Einheitskreis, Sinusfunktion mit Amplitude und Periode, Ableitungen (AG 4, FA 6). Etwa 45 Minuten.',
-     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=8,
+     ['m-trig-tan', 'm8-ag-hue-trig-baum', 'm8-fa-hue-sin-ableitung', 'm8-ag-pk-ek-param', 'm8-fa-pk-sin-tangente', 'm8-ag-pk-warte', 'm8-fa-pk-sin-param'], v=8,
+     pkv=3, pkneu='Fassung 3: Neu: Typ-1-Aufgabe zur Ableitung der Sinusfunktion (FA 6.6). ' + PKNEU,
      neu='Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Drachen, Steigflug, Typ 2 Wasserstand im Hafen), die Nummern davor bleiben. Fassung 6: In der Physik heißt die Amplitude r: y(t) = r · sin(ω · t). Pfeilspitzen der Winkelbögen enden genau am Schenkel. Fassung 5: Neue Folie „Steigung und Steigungswinkel“ (k = tan φ, auch für Tangenten: tan φ = f′(x₀)) mit Animation und eine Übung mit vier Aufgaben, zwei davon mit Parametern. Lösungen mit Skizzen und Winkelbögen. Einheitskreis als Animation mit Schieberegler für α (der Winkel beginnt an der positiven x-Achse, sin und cos als Strecken, Spiegelpunkt 180° − α) und Sinusfunktion mit Schiebereglern für a und b, b als Anzahl der Schwingungen in [0; 2π], Schreibweise der Physik mit ω und T. Fassung 4: Ankathete und Gegenkathete stehen immer mit ihrem Winkel da („Ankathete von α“), dazu der Hinweis, dass die Gegenkathete von α die Ankathete von β ist. ' + NEU)
 
 # ---------------------------------------------------------------- 10 Änderungsraten und Ableitung
@@ -1159,7 +1162,8 @@ A(TK, ['m8-an-kontext-foerderband', 'm8-an-ae-tr-ticket', 'm8-an-dq-tr-ballon', 
 A(MT, ['m8-an-relativ', 'm8-an-dq-temp', 'm6-d-deuten', 'm6-ae-zuord', 'm8-an-kette', 'm8-an-mt-speicher-2aus5', 'm8-an-mt-t2-oel'])
 PFAD('ableitung', 'Änderungsraten und Ableitung',
      'Absolute, relative, mittlere und momentane Änderung, Sekante und Tangente, Ableitungsregeln (AN 1, AN 2). Etwa 45 Minuten.',
-     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=8,
+     ['m6-d-potenz', 'm6-ae-2aus5', 'm6-ar-st-2aus5', 'm6-w-deuten', 'm6-ae-bevoelkerung', 'm8-fa-pk-gezeiten', 'm8-an-pk-autofahrt', 'm8-an-pk-dq-param'], v=8,
+     pkv=3, pkneu='Fassung 3: Neu: Typ-1-Aufgabe Ebbe und Flut mit der Ableitung des Sinus (FA 6.6). ' + PKNEU,
      neu='Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Monatsticket, Heißluftballon, Typ 2 Pool ablassen), die Nummern davor bleiben. Fassung 6: Tabelle „Vier Änderungsmaße“ passt aufs Handy. Fassung 5: Ableitungsregeln auch für Brüche und Wurzeln, Ableiten am TI-Nspire. Fassung 4: Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 11 Kurvendiskussion

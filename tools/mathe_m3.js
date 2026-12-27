@@ -655,7 +655,7 @@
  fb:['','Jeder Wert ist doppelt so groß wie der vorige: Die Änderungen werden immer größer.','Die Änderungen sind 3, 5, 7: Sie werden größer.','Von t = 1 nach t = 3 sind es zwei Einheiten, aber nur 2 dazu. Pro Einheit kommt einmal 2, dann nur 1 dazu.','Jedes Mal kommen 10 % weg: zuerst 10, dann 9, dann 8,1.'],
  hint:'Achte auf die Schritte bei x. Kommt pro Einheit immer gleich viel dazu oder weg?',
  lsg:'50; 46; 42; 38: In Schritten von 2 nimmt der Wert jeweils um 4 ab, also um 2 pro Einheit. Ein lineares Modell passt: f(t) = 50 − 2 · t.\nBei den anderen Messreihen sind die Änderungen pro Einheit verschieden.'},
-{id:'m3-lf2-gueltig',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 2.5',ti:'Gültigkeitsbereich',text:'Eine Kerze brennt gleichmäßig ab. Für ihre Länge gilt h(t) = 18 − 1,2 · t (h(t) in cm, t in Stunden seit dem Anzünden). Das Modell ist nur für {{0 ≤ t ≤ 15|0 ≤ t ≤ 18|t ≥ 0}} sinnvoll, denn {{danach ist die Kerze abgebrannt|danach wird die Kerze wieder länger|danach brennt sie schneller ab}}.',
+{id:'m3-lf2-gueltig',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 2.5, FA 1.7',ti:'Gültigkeitsbereich',text:'Eine Kerze brennt gleichmäßig ab. Für ihre Länge gilt h(t) = 18 − 1,2 · t (h(t) in cm, t in Stunden seit dem Anzünden). Das Modell ist nur für {{0 ≤ t ≤ 15|0 ≤ t ≤ 18|t ≥ 0}} sinnvoll, denn {{danach ist die Kerze abgebrannt|danach wird die Kerze wieder länger|danach brennt sie schneller ab}}.',
  fb:['h(t) = 0 bei t = 18 : 1,2 = 15.','Für t > 15 ergäbe das Modell negative Längen.'],
  hint:'Wann ist h(t) = 0?',
  lsg:'18 − 1,2 · t = 0 ergibt t = 15.\nNach 15 Stunden ist die Kerze abgebrannt, für t > 15 ergäbe das Modell negative Längen. Gültigkeitsbereich: 0 ≤ t ≤ 15.'},
@@ -1216,7 +1216,7 @@
  hint:'Für den Bremsweg setzt du v ein. Für die Geschwindigkeit löst du die Gleichung b(v) = 36.',
  lsgSkizze:{bild:'fk-l-bremsweg'}},
 /* Übung 3: Formeln als Funktionen */
-{id:'m3-fg3-typ',typ:'zuord',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp aus A bis D zu.',
+{id:'m3-fg3-typ',typ:'zuord',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.9',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp aus A bis D zu.',
  paare:[['Flächeninhalt A eines Quadrats in Abhängigkeit von der Seitenlänge a','quadratische Funktion'],['Fahrzeit t für 30 km in Abhängigkeit von der Geschwindigkeit v','indirekte Proportionalität']],extra:['direkte Proportionalität','konstante Funktion'],
  hint:'Schreib zuerst die Formel auf: A(a) = … und t(v) = …',
  lsg:'A(a) = a²: Die Variable kommt quadriert vor, quadratische Funktion.\nt(v) = [[30 | v]]: doppelte Geschwindigkeit, halbe Zeit, indirekte Proportionalität.'},
