@@ -2408,6 +2408,153 @@ const BANK=[
   fb:['','Dann wäre P keine Funktion: Zur Stelle 3 gehören nicht zwei Werte.','Genau 3 h sind drei begonnene Stunden, also 6 €. Der leere Kreis bei (3 | 8) gehört nicht dazu.','Auch genau 3 h Parken kostet etwas, nämlich 6 €.'],pkt:1,lsg:'P(3) = 6: Der volle Punkt (3 | 6) gehört dazu, der leere Kreis (3 | 8) nicht. So gehört zu t = 3 genau ein Wert.'}],
  hint:'Ein voller Punkt gehört zum Graphen, ein leerer Kreis nicht.',
  lsgSkizze:{bild:'fk-l-park'}},
+/* --- Quadratische Funktionen 1: Graph und Parameter (M3, Lernpfad v-m3-qf-graph), Johannes 27.12.2026, 11:39 --- */
+/* Übung 1: Die Parameter a und c */
+{id:'m3-qf1-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Parabeln zuordnen',text:'Die Abbildung zeigt vier Parabeln A bis D. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'qf-t-zuord',
+ paare:[['f(x) = 2 · x² − 1','Graph A'],['f(x) = −0,5 · x² + 3','Graph B']],extra:['Graph C','Graph D'],
+ hint:'c ist der Scheitel auf der y-Achse. Das Vorzeichen von a gibt die Öffnung an, der Betrag die Breite.',
+ lsg:'f(x) = 2 · x² − 1: Scheitel (0 | −1), nach oben offen und schmal, also A (f(1) = 1).\nf(x) = −0,5 · x² + 3: Scheitel (0 | 3), nach unten offen und breit, also B (f(1) = 2,5).\nC ist 0,5 · x² − 1, D ist −2 · x² + 3.',
+ lsgSkizze:{bild:'qf-l-zuord'}},
+{id:'m3-qf1-tabelle',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.1',ti:'Wertetabelle',text:'Gegeben ist f(x) = 0,5 · x² − 2. Berechne die Funktionswerte.',
+ tab:[['x','f(x)'],['−4','?6'],['−2','?0'],['0','?-2'],['1','?-1.5'],['2','?0'],['4','?6']],gen:[0.001,0.001,0.001,0.001,0.001,0.001],
+ fb:['f(−4) = 0,5 · 16 − 2 = 6','f(−2) = 0,5 · 4 − 2 = 0','f(0) = −2','f(1) = 0,5 − 2 = −1,5','f(2) = 0,5 · 4 − 2 = 0','f(4) = 0,5 · 16 − 2 = 6'],
+ fe:{0:[['-10','(−4)² ist +16, also 0,5 · 16 − 2 = 6.'],['14','Du hast 0,5 vergessen: 0,5 · 16 = 8, und 8 − 2 = 6.']],3:[['-1','Es heißt 0,5 · 1² − 2 = 0,5 − 2 = −1,5.']]},
+ hint:'Zuerst quadrieren, dann mit 0,5 multiplizieren, dann 2 abziehen. Negative Zahlen in Klammern: (−4)² = 16.',
+ lsg:'f(−4) = 6, f(−2) = 0, f(0) = −2, f(1) = −1,5, f(2) = 0, f(4) = 6. Die Werte sind symmetrisch zu x = 0.'},
+{id:'m3-qf1-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Parabel beschreiben',text:'Der Graph der Funktion g mit g(x) = −3 · x² + 1 ist im Vergleich zur Normalparabel {{nach unten offen und schmaler|nach unten offen und breiter|nach oben offen und schmaler}}. Sein Scheitel liegt {{auf der y-Achse bei y = 1|auf der x-Achse bei x = 1|auf der y-Achse bei y = −3}}.',
+ fb:['a = −3: negativ heißt nach unten offen, kleiner als −1 heißt schmaler.','Bei a · x² + c liegt der Scheitel bei (0 | c), hier c = 1.'],
+ hint:'Schau auf das Vorzeichen und die Größe von a, dann auf c.',
+ lsg:'a = −3 < 0: nach unten offen, und weil a kleiner als −1 ist, schmaler als die Normalparabel.\nc = 1: Der Scheitel ist (0 | 1).'},
+{id:'m3-qf1-ablesen',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'a und c ablesen',
+ text:'Der Graph zeigt eine Funktion f mit f(x) = a · x² + c.',bild:'qf-t-ablesen',teile:[
+ {text:'Gib c an.',f:'1',u:'',tol:0.001,pkt:1,lsg:'Der Scheitel ist (0 | 1), also c = f(0) = 1.',err:[['0','Der Scheitel liegt nicht im Ursprung. Lies ab, wo der Graph die y-Achse schneidet.']]},
+ {text:'Der Graph geht durch (2 | −1). Berechne a.',f:'-0.5',u:'',tol:0.001,pkt:1,lsg:'a · 2² + 1 = −1 | − 1\n4 · a = −2 | : 4\na = −0,5',err:[['0.5','Die Parabel ist nach unten offen, a ist negativ.'],['-2','Aus 4 · a = −2 folgt a = −2 : 4 = −0,5.'],['-0.25','Du hast c vergessen: 4 · a + 1 = −1.']]}],
+ hint:'c liest du an der y-Achse ab. Für a setzt du den Punkt (2 | −1) in f(x) = a · x² + c ein.',
+ lsgSkizze:{bild:'qf-l-ablesen'}},
+/* Übung 2: Scheitel und Parameter */
+{id:'m3-qf2-scheitel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Scheitel berechnen',
+ text:'Berechne die Koordinaten der Scheitel von f(x) = x² − 6 · x + 5 und g(x) = −2 · x² + 8 · x.',teile:[
+ {text:'f(x) = x² − 6 · x + 5: Gib die x-Koordinate des Scheitels an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[−6 | 2 · 1]] = [[6 | 2]] = 3',err:[['-3','−b heißt −(−6) = +6, also xₛ = 6 : 2 = 3.'],['6','Du musst noch durch 2 · a = 2 dividieren.']]},
+ {text:'f(x) = x² − 6 · x + 5: Gib die y-Koordinate des Scheitels an.',f:'-4',u:'',tol:0.001,pkt:1,lsg:'f(3) = 9 − 18 + 5 = −4, also S = (3 | −4)',err:[['32','Du hast f(−3) berechnet. Setz xₛ = 3 ein.']]},
+ {text:'g(x) = −2 · x² + 8 · x: Gib die x-Koordinate des Scheitels an.',f:'2',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[8 | 2 · (−2)]] = −[[8 | −4]] = 2',err:[['-2','2 · a = −4, und −8 : (−4) = +2.']]},
+ {text:'g(x) = −2 · x² + 8 · x: Gib die y-Koordinate des Scheitels an.',f:'8',u:'',tol:0.001,pkt:1,lsg:'g(2) = −2 · 4 + 8 · 2 = −8 + 16 = 8, also S = (2 | 8)',err:[['24','−2 · 2² heißt −2 · 4 = −8.']]}],
+ hint:'xₛ = −[[b | 2 · a]], dann xₛ in die Funktion einsetzen.'},
+{id:'m3-qf2-brunnen',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Gartenbrunnen',
+ text:'Ein Gartenbrunnen spritzt Wasser vom Boden aus. Der Strahl folgt h(x) = −0,25 · x² + 1,5 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m).',bild:'qf-t-brunnen',teile:[
+ {text:'In welchem Abstand von der Düse trifft das Wasser wieder auf den Boden (in m)?',f:'6',u:'',tol:0.001,pkt:1,lsg:'−0,25 · x² + 1,5 · x = 0\nx · (−0,25 · x + 1,5) = 0\nx₁ = 0 (Düse), x₂ = [[1,5 | 0,25]] = 6 m',err:[['0','x = 0 ist die Düse selbst. Gesucht ist die zweite Stelle mit h(x) = 0.']]},
+ {text:'In welchem Abstand von der Düse ist der Strahl am höchsten (in m)?',f:'3',u:'',tol:0.001,pkt:1,lsg:'In der Mitte zwischen 0 und 6: xₛ = 3 m. Mit der Formel: xₛ = −[[1,5 | 2 · (−0,25)]] = 3',err:[['-3','Der Abstand ist positiv: −1,5 : (−0,5) = +3.']]},
+ {text:'Wie hoch spritzt das Wasser höchstens (in m)?',f:'2.25',u:'',tol:0.001,pkt:1,lsg:'h(3) = −0,25 · 9 + 1,5 · 3 = −2,25 + 4,5 = 2,25 m',err:[['6.75','−0,25 · 3² = −2,25, nicht +2,25.'],['3','3 m ist der waagrechte Abstand. Gesucht ist die Höhe h(3).']]}],
+ hint:'Wo das Wasser landet, ist h(x) = 0: x herausheben. Der höchste Punkt liegt in der Mitte.',
+ lsgSkizze:{bild:'qf-l-brunnen'}},
+{id:'m3-qf2-vorzeichen',typ:'mc',n:1,m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.1',ti:'Vorzeichen der Parameter',text:'Die Abbildung zeigt den Graphen einer quadratischen Funktion f mit f(x) = a · x² + b · x + c. Welche Aussage über die Vorzeichen von a, b und c ist richtig?',bild:'qf-t-vorzeichen',
+ opts:['a < 0, b < 0, c < 0','a < 0, b > 0, c < 0','a > 0, b < 0, c < 0','a < 0, b < 0, c > 0','a > 0, b > 0, c > 0'],
+ fb:['','Mit a < 0 und b > 0 wäre xₛ = −[[b | 2 · a]] positiv, der Scheitel läge rechts der y-Achse.','Die Parabel ist nach unten offen, also ist a negativ.','Die Parabel schneidet die y-Achse unterhalb der x-Achse, also ist c negativ.','Die Parabel ist nach unten offen, also ist a negativ.'],
+ hint:'Öffnung → a. Schnittpunkt mit der y-Achse → c. Lage des Scheitels links oder rechts → Vorzeichen von b im Vergleich zu a.',
+ lsg:'Nach unten offen: a < 0. Schnittpunkt mit der y-Achse unter der x-Achse: c < 0. Der Scheitel liegt links: xₛ = −[[b | 2 · a]] < 0, das heißt b und a haben dasselbe Vorzeichen, also b < 0.',
+ lsgSkizze:{bild:'qf-l-vorzeichen'}},
+{id:'m3-qf2-2aus5',typ:'mc',n:2,m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.1',ti:'Aussagen über Parabeln',text:'Gegeben ist eine quadratische Funktion f mit f(x) = a · x² + b · x + c und a ≠ 0. Welche zwei Aussagen sind jedenfalls richtig?',
+ opts:['Der Graph von f schneidet die y-Achse im Punkt (0 | c).','Ist b = 0, dann liegt der Scheitel auf der y-Achse.','Ist a > 1, dann ist der Graph nach unten offen.','Der Scheitel hat immer die x-Koordinate c.','Wird b verändert, bleibt der Scheitel an derselben Stelle.'],
+ fb:['','','a > 1 ist positiv, der Graph ist nach oben offen (und schmaler als die Normalparabel).','Die x-Koordinate des Scheitels ist −[[b | 2 · a]]. c ist der Funktionswert an der Stelle 0.','Bei verändertem b wandert der Scheitel, nur der Punkt (0 | c) bleibt.'],
+ hint:'Setz x = 0 ein, und denk an xₛ = −[[b | 2 · a]].',
+ lsg:'f(0) = c, also liegt (0 | c) auf dem Graphen.\nb = 0 ergibt xₛ = −[[0 | 2 · a]] = 0: Der Scheitel liegt auf der y-Achse.'},
+/* Übung 3: Funktionsgleichungen aufstellen */
+{id:'m3-qf3-punkte',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Gleichung aus zwei Punkten',
+ text:'Der Graph einer Funktion f mit f(x) = a · x² + c geht durch die Punkte P = (0 | 3) und Q = (2 | −5).',teile:[
+ {text:'Gib c an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'f(0) = c = 3',err:[['-5','−5 ist der Funktionswert bei x = 2. c ist der Wert bei x = 0.']]},
+ {text:'Berechne a.',f:'-2',u:'',tol:0.001,pkt:1,lsg:'a · 2² + 3 = −5 | − 3\n4 · a = −8 | : 4\na = −2',err:[['2','Aus 4 · a = −8 folgt a = −2.'],['-1.25','Du hast c vergessen: 4 · a + 3 = −5.']]},
+ {typ:'mc',text:'Wie verläuft der Graph von f im Vergleich zur Normalparabel?',opts:['nach unten offen und schmaler','nach unten offen und breiter','nach oben offen und schmaler','nach oben offen und breiter'],
+  fb:['','a = −2 ist kleiner als −1, die Parabel ist schmaler.','a = −2 ist negativ, die Parabel ist nach unten offen.','a = −2 ist negativ, die Parabel ist nach unten offen.'],pkt:1,lsg:'a = −2: negativ, also nach unten offen, und kleiner als −1, also schmaler.'}],
+ hint:'Setz die Koordinaten der Punkte in f(x) = a · x² + c ein: zuerst P, dann Q.'},
+{id:'m3-qf3-tunnel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Tunnel',
+ text:'Der Querschnitt eines Tunnels hat die Form einer Parabel mit f(x) = a · x² + c (x und f(x) in m). Der Tunnel ist am Boden 8 m breit und in der Mitte 4 m hoch. Die y-Achse geht durch die Mitte des Tunnels.',teile:[
+ {text:'Gib c an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'Der Scheitel ist (0 | 4), also c = 4.',err:[['8','8 m ist die Breite. c ist die Höhe in der Mitte.']]},
+ {text:'Berechne a.',f:'-0.25',u:'',tol:0.001,pkt:1,lsg:'Der rechte Fußpunkt ist (4 | 0):\na · 4² + 4 = 0 | − 4\n16 · a = −4 | : 16\na = −0,25',err:[['-0.0625','Der Tunnel ist 8 m breit, der rechte Fußpunkt ist also (4 | 0), nicht (8 | 0).'],['0.25','Der Tunnel ist nach unten offen, a ist negativ.']]},
+ {typ:'mc',text:'Ein Lkw ist 2,5 m breit und 3 m hoch. Passt er durch, wenn er genau in der Mitte fährt?',opts:['Ja, an seinen Kanten ist der Tunnel etwa 3,61 m hoch.','Nein, an seinen Kanten ist der Tunnel nur etwa 2,44 m hoch.','Ja, weil der Tunnel 4 m hoch ist; die Breite spielt keine Rolle.','Nein, weil 2,5 m mehr als die Hälfte von 4 m ist.'],
+  fb:['','f(2,5) ≈ 2,44 ist die Höhe 2,5 m neben der Mitte. Die Kanten des Lkw sind nur 1,25 m von der Mitte entfernt.','Die Kanten des Lkw sind entscheidend: Dort ist der Tunnel niedriger als in der Mitte.','Entscheidend ist die Tunnelhöhe an den Kanten des Lkw, also bei x = ±1,25.'],pkt:1,lsg:'Die Kanten sind bei x = ±1,25: f(1,25) = −0,25 · 1,5625 + 4 ≈ 3,61 m. Das ist mehr als 3 m, der Lkw passt durch.'}],
+ hint:'Zeichne eine Skizze: Scheitel (0 | 4), Fußpunkte (−4 | 0) und (4 | 0).',
+ lsgSkizze:{bild:'qf-l-tunnel'}},
+{id:'m3-qf3-kugel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Kugelstoßen',
+ text:'Beim Kugelstoßen fliegt die Kugel auf der Bahn h(x) = −0,05 · x² + 0,8 · x + 2 (x waagrechte Entfernung vom Abwurf, h(x) Höhe, beides in m).',teile:[
+ {text:'In welcher Höhe verlässt die Kugel die Hand (in m)?',f:'2',u:'',tol:0.001,pkt:1,lsg:'h(0) = c = 2 m',err:[['0.8','0,8 ist b. Die Abwurfhöhe ist h(0) = c.']]},
+ {text:'In welcher waagrechten Entfernung ist die Kugel am höchsten (in m)?',f:'8',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[0,8 | 2 · (−0,05)]] = −[[0,8 | −0,1]] = 8 m',err:[['-8','2 · (−0,05) = −0,1, und −0,8 : (−0,1) = +8.'],['0.08','Rechne 0,8 : 0,1 = 8.']]},
+ {text:'Wie hoch fliegt die Kugel höchstens (in m)?',f:'5.2',u:'',tol:0.001,pkt:1,lsg:'h(8) = −0,05 · 64 + 0,8 · 8 + 2 = −3,2 + 6,4 + 2 = 5,2 m',err:[['11.6','−0,05 · 8² = −3,2, nicht +3,2.']]}],
+ hint:'Abwurfhöhe: x = 0 einsetzen. Höchster Punkt: xₛ = −[[b | 2 · a]].',
+ lsgSkizze:{bild:'qf-l-kugel'}},
+/* Selbsttest */
+{id:'m3-qf-st-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.1',ti:'Parabeln mit b',text:'Die Abbildung zeigt vier Parabeln A bis D, ein Kästchen entspricht 1 Einheit. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'qf-st-graphen',
+ paare:[['f(x) = x² − 4 · x + 3','Graph A'],['f(x) = −x² − 2 · x + 1','Graph C']],extra:['Graph B','Graph D'],
+ hint:'c ist der Schnittpunkt mit der y-Achse. Die Lage des Scheitels berechnest du mit xₛ = −[[b | 2 · a]].',
+ lsg:'x² − 4 · x + 3: nach oben offen, c = 3, xₛ = 2 (rechts), also A.\n−x² − 2 · x + 1: nach unten offen, c = 1, xₛ = −[[−2 | 2 · (−1)]] = −1 (links), also C.\nB ist x² + 4 · x + 3, D ist −x² + 2 · x + 1.',
+ lsgSkizze:{bild:'qf-l-st-graphen'}},
+{id:'m3-qf-st-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'a < 0 und c > 0',text:'Gegeben ist f(x) = a · x² + c mit a < 0 und c > 0. Der Graph von f ist {{nach unten offen|nach oben offen|eine fallende Gerade}} und schneidet die x-Achse {{in zwei Punkten|in genau einem Punkt|in keinem Punkt}}.',
+ fb:['a < 0: Die Parabel ist nach unten offen.','Der Scheitel (0 | c) liegt über der x-Achse und die Parabel ist nach unten offen, also schneidet sie die x-Achse zweimal.'],
+ hint:'Skizziere: Wo liegt der Scheitel, und in welche Richtung ist die Parabel offen?',
+ lsg:'a < 0: nach unten offen. Der Scheitel (0 | c) liegt über der x-Achse, die Äste gehen nach unten: zwei Schnittpunkte mit der x-Achse.'},
+{id:'m3-qf-st-scheitel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.3',ti:'Scheitel und Symmetrie',
+ text:'Gegeben ist die Funktion f mit f(x) = 2 · x² − 12 · x + 10.',teile:[
+ {text:'Gib die x-Koordinate des Scheitels an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[−12 | 2 · 2]] = [[12 | 4]] = 3',err:[['-3','−b = −(−12) = +12, also xₛ = 12 : 4 = 3.'],['6','2 · a = 4, also xₛ = 12 : 4 = 3.']]},
+ {text:'Gib die y-Koordinate des Scheitels an.',f:'-8',u:'',tol:0.001,pkt:1,lsg:'f(3) = 2 · 9 − 36 + 10 = −8, also S = (3 | −8)',err:[['64','Du hast f(−3) berechnet. Setz xₛ = 3 ein.']]},
+ {text:'Es gilt f(0) = 10. An welcher zweiten Stelle hat f ebenfalls den Funktionswert 10?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Die Symmetrieachse ist x = 3. Die Stelle 0 liegt 3 links davon, die zweite Stelle 3 rechts davon: x = 6.\nProbe: f(6) = 72 − 72 + 10 = 10',err:[['-6','Spiegle an der Symmetrieachse x = 3, nicht an der y-Achse.'],['10','10 ist der Funktionswert. Gesucht ist die Stelle.']]}],
+ hint:'xₛ = −[[b | 2 · a]]. Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitel.'},
+{id:'m3-qf-st-feuer',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ2',gk:'FA 4.3',ti:'Feuerwehrübung',
+ text:'Bei einer Übung spritzt die Feuerwehr Wasser gegen eine Hauswand. Der Strahl folgt näherungsweise h(x) = −0,1 · x² + 1,2 · x + 1,6 (x waagrechter Abstand vom Strahlrohr, h(x) Höhe über dem Boden, beides in m).',teile:[
+ {typ:'mc',text:'Was gibt die Zahl 1,6 im Kontext an?',opts:['Das Strahlrohr wird in 1,6 m Höhe gehalten.','Der Strahl steigt pro Meter um 1,6 m.','Der Strahl ist höchstens 1,6 m hoch.','Der Strahl trifft 1,6 m vom Strahlrohr entfernt auf den Boden.'],
+  fb:['','Der Strahl steigt nicht gleichmäßig, er ist ein Bogen.','Der höchste Punkt ist h(6) = 5,2 m.','1,6 ist ein Funktionswert, nämlich h(0).'],pkt:1,lsg:'h(0) = 1,6: Beim Strahlrohr (x = 0) ist das Wasser 1,6 m hoch.'},
+ {text:'Berechne die größte Höhe des Strahls (in m).',f:'5.2',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[1,2 | 2 · (−0,1)]] = 6\nh(6) = −3,6 + 7,2 + 1,6 = 5,2 m',err:[['6','6 m ist der waagrechte Abstand des höchsten Punktes. Gesucht ist die Höhe h(6).']]},
+ {text:'Die Hauswand ist 10 m vom Strahlrohr entfernt. In welcher Höhe trifft der Strahl auf die Wand (in m)?',f:'3.6',u:'',tol:0.001,pkt:1,lsg:'h(10) = −0,1 · 100 + 12 + 1,6 = 3,6 m. Das Fenster zwischen 3 m und 4 m Höhe wird getroffen.',err:[['23.6','−0,1 · 10² = −10, nicht +10.']]},
+ {typ:'mc',text:'Die Feuerwehrleute stellen sich auf eine 1 m hohe Plattform und halten das Strahlrohr wie vorher. Wie ändert sich die Funktionsgleichung?',opts:['c wird um 1 größer, der Graph wird um 1 nach oben verschoben.','a wird um 1 größer, die Parabel wird breiter.','b wird um 1 größer, der Scheitel wandert nach rechts.','Die Gleichung bleibt gleich, nur die Nullstellen ändern sich.'],
+  fb:['','Die Form des Strahls bleibt gleich, also bleibt a gleich.','Der Strahl wird nur angehoben, nicht verformt.','Jede Höhe ist um 1 m größer, also ändert sich die Gleichung.'],pkt:1,lsg:'Jede Höhe ist um 1 m größer: h(x) = −0,1 · x² + 1,2 · x + 2,6. Der Graph wird um 1 nach oben verschoben.'}],
+ hint:'Der höchste Punkt liegt bei xₛ = −[[b | 2 · a]]. Für die Hauswand setzt du x = 10 ein.',
+ lsgSkizze:{bild:'qf-l-feuer'}},
+/* --- Übung: Quadratische Funktionen 1 (Aufgabenpaket) --- */
+{id:'m3-pk-qf1-tabelle',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.2',ti:'Wertetabelle',text:'Gegeben ist f(x) = −x² + 2 · x + 3. Berechne die Funktionswerte.',
+ tab:[['x','f(x)'],['−1','?0'],['0','?3'],['1','?4'],['2','?3'],['3','?0']],gen:[0.001,0.001,0.001,0.001,0.001],
+ fb:['f(−1) = −1 − 2 + 3 = 0','f(0) = 3','f(1) = −1 + 2 + 3 = 4','f(2) = −4 + 4 + 3 = 3','f(3) = −9 + 6 + 3 = 0'],
+ fe:{0:[['2','−x² heißt −(x²): −(−1)² = −1, also f(−1) = −1 − 2 + 3 = 0.'],['4','2 · (−1) = −2, also −1 − 2 + 3 = 0.']],2:[['6','−x² heißt −(x²): −1² = −1.']]},
+ hint:'−x² heißt: zuerst quadrieren, dann das Minus. Negative Zahlen in Klammern einsetzen.',
+ lsg:'f(−1) = 0, f(0) = 3, f(1) = 4, f(2) = 3, f(3) = 0. Scheitel (1 | 4), Nullstellen −1 und 3.'},
+{id:'m3-pk-qf1-scheitel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Scheitel berechnen',
+ text:'Berechne die Scheitel von f(x) = 3 · x² + 12 · x + 7 und g(x) = −x² + 5 · x.',teile:[
+ {text:'f: x-Koordinate des Scheitels',f:'-2',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[12 | 2 · 3]] = −2',err:[['2','xₛ = −[[b | 2 · a]] = −[[12 | 6]] = −2.']]},
+ {text:'f: y-Koordinate des Scheitels',f:'-5',u:'',tol:0.001,pkt:1,lsg:'f(−2) = 3 · 4 − 24 + 7 = −5, also S = (−2 | −5)',err:[['43','Du hast f(2) berechnet. Setz xₛ = −2 ein.']]},
+ {text:'g: x-Koordinate des Scheitels',f:'2.5',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[5 | 2 · (−1)]] = 2,5',err:[['-2.5','2 · a = −2, und −5 : (−2) = +2,5.']]},
+ {text:'g: y-Koordinate des Scheitels',f:'6.25',u:'',tol:0.001,pkt:1,lsg:'g(2,5) = −6,25 + 12,5 = 6,25, also S = (2,5 | 6,25)',err:[['18.75','−x² heißt −(2,5²) = −6,25.']]}],
+ hint:'xₛ = −[[b | 2 · a]], dann einsetzen.'},
+{id:'m3-pk-qf1-param',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Parameter bestimmen',
+ text:'Der Graph einer Funktion f mit f(x) = a · x² + c geht durch P = (0 | −4) und Q = (3 | 14).',teile:[
+ {text:'Gib c an.',f:'-4',u:'',tol:0.001,pkt:1,lsg:'f(0) = c = −4'},
+ {text:'Berechne a.',f:'2',u:'',tol:0.001,pkt:1,lsg:'a · 9 − 4 = 14 | + 4\n9 · a = 18 | : 9\na = 2',err:[['1.56','Du hast c vergessen: 9 · a − 4 = 14.'],['6','Es heißt a · 3², also 9 · a.']]},
+ {text:'Berechne f(−3).',f:'14',u:'',tol:0.001,pkt:1,lsg:'f(−3) = 2 · 9 − 4 = 14, wegen der Symmetrie gleich wie f(3).',err:[['-22','(−3)² ist +9.']]}],
+ hint:'Setz die Punkte in f(x) = a · x² + c ein.'},
+{id:'m3-pk-qf1-symm',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.1',ti:'Symmetrie nutzen',
+ text:'Eine Parabel geht durch die Punkte P = (−1 | 4), Q = (5 | 4) und R = (0 | 1).',teile:[
+ {text:'Gib die x-Koordinate des Scheitels an.',f:'2',u:'',tol:0.001,pkt:1,lsg:'P und Q haben denselben Funktionswert. Der Scheitel liegt in der Mitte: xₛ = [[−1 + 5 | 2]] = 2',err:[['3','Die Mitte von −1 und 5 ist (−1 + 5) : 2 = 2.']]},
+ {text:'An welcher zweiten Stelle hat die Parabel ebenfalls den Funktionswert 1?',f:'4',u:'',tol:0.001,pkt:1,lsg:'R liegt 2 links von der Symmetrieachse x = 2, der Spiegelpunkt 2 rechts davon: x = 4.',err:[['-4','Spiegle an der Symmetrieachse x = 2, nicht an der y-Achse.']]},
+ {text:'Eine andere Parabel hat die Nullstellen −3 und 9. Gib die x-Koordinate ihres Scheitels an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'xₛ = [[−3 + 9 | 2]] = 3',err:[['6','Die Mitte ist (−3 + 9) : 2 = 3.']]}],
+ hint:'Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitel.'},
+{id:'m3-pk-qf1-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Bedingungen und Eigenschaften',text:'Gegeben ist eine quadratische Funktion f mit f(x) = a · x² + b · x + c. Ordne den beiden Bedingungen jeweils die passende Eigenschaft des Graphen zu.',
+ paare:[['a < 0','Der Graph ist nach unten offen.'],['c = 0','Der Graph geht durch den Ursprung.']],extra:['Der Scheitel liegt auf der y-Achse.','Der Graph ist schmaler als die Normalparabel.'],
+ hint:'Was verrät das Vorzeichen von a? Was bedeutet f(0) = c?',
+ lsg:'a < 0: nach unten offen.\nc = 0: f(0) = 0, der Graph geht durch (0 | 0).\nDer Scheitel liegt auf der y-Achse, wenn b = 0 ist. Schmaler als die Normalparabel ist er, wenn a größer als 1 oder kleiner als −1 ist.'},
+{id:'m3-pk-qf1-2aus5',typ:'mc',n:2,m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'f(x) = −2 · x² + 3',text:'Gegeben ist die Funktion f mit f(x) = −2 · x² + 3. Welche zwei Aussagen sind richtig?',
+ opts:['Der Graph von f ist nach unten offen.','Der Scheitel ist (0 | 3).','Der Graph von f ist breiter als die Normalparabel.','Es gilt f(1) = 5.','Der Graph von f ist symmetrisch zur x-Achse.'],
+ fb:['','','a = −2 ist kleiner als −1, der Graph ist schmaler.','f(1) = −2 + 3 = 1.','Der Graph ist symmetrisch zur y-Achse.'],
+ hint:'Schau auf a = −2 und c = 3.',
+ lsg:'a = −2 < 0: nach unten offen. c = 3: Scheitel (0 | 3).'},
+{id:'m3-pk-qf1-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'c verändern',text:'Wird in f(x) = x² + c der Parameter c von 1 auf 4 erhöht, dann wird der Graph {{um 3 nach oben verschoben|um 3 nach rechts verschoben|schmaler}} und der Scheitel {{bleibt auf der y-Achse|wandert auf die x-Achse|wandert nach links}}.',
+ fb:['Jeder Funktionswert wird um 3 größer.','Der Scheitel wandert von (0 | 1) nach (0 | 4).'],
+ hint:'Vergleiche die Tabellen von x² + 1 und x² + 4.',
+ lsg:'Jeder Wert ist um 3 größer: Verschiebung um 3 nach oben. Der Scheitel wandert von (0 | 1) nach (0 | 4), bleibt also auf der y-Achse.'},
+{id:'m3-pk-qf1-t2',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ2',gk:'FA 4.3',ti:'Brückenbogen',
+ text:'Der Bogen einer Brücke folgt f(x) = −0,02 · x² + 0,8 · x (x waagrechte Entfernung vom linken Fußpunkt, f(x) Höhe über dem Wasser, beides in m).',teile:[
+ {text:'Wie weit ist der rechte Fußpunkt vom linken entfernt (in m)?',f:'40',u:'',tol:0.001,pkt:1,lsg:'−0,02 · x² + 0,8 · x = 0\nx · (−0,02 · x + 0,8) = 0\nx₁ = 0, x₂ = [[0,8 | 0,02]] = 40 m',err:[['0','x = 0 ist der linke Fußpunkt.'],['20','20 m ist die Stelle des Scheitels, die Hälfte der Spannweite.']]},
+ {text:'Wie hoch ist der Bogen an seiner höchsten Stelle (in m)?',f:'8',u:'',tol:0.001,pkt:1,lsg:'xₛ = 20 (Mitte), f(20) = −8 + 16 = 8 m',err:[['24','−0,02 · 20² = −8, nicht +8.']]},
+ {typ:'mc',text:'Was bedeutet f(5) = 3,5 im Kontext?',opts:['5 m vom linken Fußpunkt entfernt ist der Bogen 3,5 m hoch.','3,5 m vom linken Fußpunkt entfernt ist der Bogen 5 m hoch.','Auf 5 m steigt der Bogen immer um 3,5 m.','Der Bogen ist 5 m breit und 3,5 m hoch.'],
+  fb:['','In f(5) ist 5 die waagrechte Entfernung und 3,5 die Höhe.','Der Bogen steigt nicht gleichmäßig.','Die Spannweite ist 40 m.'],pkt:1,lsg:'x = 5 ist die waagrechte Entfernung, f(5) = 3,5 die Höhe an dieser Stelle.'},
+ {typ:'mc',text:'Eine zweite Brücke hat den Bogen g(x) = −0,04 · x² + 1,6 · x. Welche Aussage ist richtig?',opts:['Sie hat dieselbe Spannweite, ist aber doppelt so hoch.','Sie ist halb so breit und gleich hoch.','Sie ist doppelt so breit und gleich hoch.','Sie ist gleich breit und halb so hoch.'],
+  fb:['','g(x) = 0 liefert wieder x = 0 und x = 40.','g(x) = 0 liefert wieder x = 0 und x = 40.','g(20) = 16, sie ist doppelt so hoch.'],pkt:1,lsg:'g(x) = 2 · f(x): Die Nullstellen 0 und 40 bleiben, jede Höhe verdoppelt sich, g(20) = 16 m.'}],
+ hint:'Wo der Bogen das Wasser berührt, ist f(x) = 0: x herausheben. Der Scheitel liegt in der Mitte.',
+ lsgSkizze:{bild:'qf-l-bruecke'}},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -9280,6 +9427,95 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-lf2-st-prop",
      "m3-lf2-st-luecke",
      "m3-lf2-st-rad"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m3-qf-graph",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Springbrunnen (Animation), Normalparabel und Zuwächse, Wirkung von a und c (Animation), Scheitel mit Symmetrie und Scheitelformel, Wirkung von b (Animation), Parameter aus Punkten bestimmen (Torbogen).",
+  "titel": "Quadratische Funktionen: Graph und Parameter",
+  "beschr": "Ein Springbrunnen spritzt im Bogen: Normalparabel, Wirkung der Parameter a, b und c, Scheitel und Symmetrieachse, Funktionsgleichung aus Punkten bestimmen, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**. Die Funktion heißt **quadratische Funktion**, weil x quadriert vorkommt.\n\nIn diesem Lernpfad lernst du, wie die Parameter a, b und c die Parabel formen und wie du den höchsten oder tiefsten Punkt findest."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalparabel",
+    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie sieht ihr Graph aus, und woran erkennst du sie in einer Tabelle?**\n\n[[Klick]]\n\n| x | f(x) = x² |\n| −3 | 9 |\n| −2 | 4 |\n| −1 | 1 |\n| 0 | 0 |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Er ist symmetrisch zur y-Achse, weil zum Beispiel (−2)² = 2² = 4 ist. Sein tiefster Punkt ist der **Scheitel** S = (0 | 0).\n\nBei einer linearen Funktion wächst f(x) bei jedem Schritt um dasselbe k. Bei x² ist das anders:\n\n[[Bild qf-zuwachs]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0\n> In Worten: x kommt höchstens quadriert vor, und die Zahl vor x² ist nicht 0. Der Graph ist eine Parabel.\n\nIn einer Tabelle mit gleich großen x-Schritten erkennst du eine quadratische Funktion daran, dass die Zuwächse selbst gleichmäßig wachsen oder fallen."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter a",
+    "text": "Vor x² kann eine Zahl stehen, zum Beispiel 2 · x² oder −x². **Was bewirkt der Parameter a in f(x) = a · x²?**\n\n[[Klick]]\n\n| x | x² | 2 · x² | 0,5 · x² |\n| 0 | 0 | 0 | 0 |\n| 1 | 1 | 2 | 0,5 |\n| 2 | 4 | 8 | 2 |\n| 3 | 9 | 18 | 4,5 |\n\nBei 2 · x² sind alle Werte doppelt so groß wie bei x²: Die Parabel steigt schneller und wird schmaler. Bei 0,5 · x² sind sie halb so groß: Die Parabel wird breiter. Bei −x² dreht sich das Vorzeichen um: Die Parabel ist nach unten offen.\n\n[[Bild qf-a]]\n\n[[Animation qfac]]\n\n> **Der Parameter a**\n> a > 0: nach oben offen. a < 0: nach unten offen.\n> a größer als 1 oder kleiner als −1: schmaler als die Normalparabel. a zwischen −1 und 1: breiter.\n> In Worten: Das Vorzeichen von a entscheidet über die Öffnung, der Betrag von a über die Breite."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter c",
+    "text": "Jetzt kommt zu x² noch eine Zahl dazu, zum Beispiel x² + 2 oder x² − 3. **Wie verändert c die Parabel in f(x) = a · x² + c?**\n\n[[Klick]]\n\n| x | x² | x² + 2 | x² − 3 |\n| 0 | 0 | 2 | −3 |\n| 1 | 1 | 3 | −2 |\n| 2 | 4 | 6 | 1 |\n| 3 | 9 | 11 | 6 |\n\nJeder Wert ist um 2 größer bzw. um 3 kleiner. Die ganze Parabel wird nach oben bzw. nach unten verschoben, ihre Form bleibt gleich.\n\n[[Bild qf-c]]\n\n> **Der Parameter c**\n> f(x) = a · x² + c hat den Scheitel S = (0 | c).\n> In Worten: c verschiebt die Parabel senkrecht, c > 0 nach oben, c < 0 nach unten. Die Form bestimmt weiterhin a.\n\n**Achtung bei den Namen:** In Maturaaufgaben zu Potenzfunktionen heißt die Verschiebung oft b, also f(x) = a · x² + b. Gemeint ist dasselbe: der Funktionswert bei x = 0."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Die Parameter a und c",
+    "aufgaben": [
+     "m3-qf1-zuord",
+     "m3-qf1-tabelle",
+     "m3-qf1-luecke",
+     "m3-qf1-ablesen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Scheitel und Symmetrieachse",
+    "text": "Zurück zum Springbrunnen mit h(x) = −0,5 · x² + 2 · x. Hier kommt auch ein Glied mit x vor, der Scheitel liegt nicht auf der y-Achse. **Wie findest du den höchsten Punkt, ohne eine lange Tabelle zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nDas Wasser ist bei x = 0 und bei x = 4 auf der Höhe 0. Weil die Parabel symmetrisch ist, liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2), die Symmetrieachse ist die senkrechte Gerade x = 2.\n\n> **Scheitel mit Symmetrie**\n> Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.\n> In Worten: Zwei Stellen mit gleicher Höhe suchen, die Mitte nehmen und einsetzen.\n\nFür eine Formel nimmst du die zwei Stellen, an denen f(x) = a · x² + b · x + c den Wert c hat. Das Herausheben kennst du von den quadratischen Gleichungen:\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n~ x₁ = 0, x₂ = −[[b | a]]\n\nDie Mitte von 0 und −[[b | a]] ist die Hälfte davon:\n\n> **Scheitelformel**\n> xₛ = −[[b | 2 · a]] und yₛ = f(xₛ)\n> In Worten: Die x-Koordinate des Scheitels ist −b durch 2a. Die y-Koordinate bekommst du durch Einsetzen.\n\nBeim Springbrunnen ist a = −0,5 und b = 2, das ergibt wie oben:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x. Löse(h(x)=0) liefert {x = 0, x = 4}, die Mitte ist 2, und h(2) liefert 2. Als Schnelltrick zeigt Extremum(h) den Scheitel (2, 2) direkt. Im TI-Nspire (Calculator) schreibst du Define h(x)=-0.5x^2+2x, dann solve(h(x)=0,x) und h(2). In der Graphs-Applikation findest du den Scheitel unter Menü, Graph analysieren, Maximum (bei einer nach oben offenen Parabel Minimum)."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter b",
+    "text": "In f(x) = a · x² + b · x + c gibt es noch den Parameter b. **Was passiert mit der Parabel, wenn du b veränderst?**\n\n[[Klick]]\n\n[[Animation qfabc]]\n\nSetz x = 0 ein: f(0) = a · 0² + b · 0 + c = c. Der Punkt (0 | c) liegt also immer auf der Parabel, egal wie a und b gewählt sind. Ändert sich b, wandert der Scheitel nach links oder rechts und dabei auch nach oben oder unten. Öffnung und Breite bleiben gleich, die bestimmt a.\n\n| Parameter | am Graphen |\n| a | Öffnung (Vorzeichen) und Breite |\n| b | Lage des Scheitels links oder rechts der y-Achse |\n| c | Schnittpunkt mit der y-Achse bei y = c |\n\n> **Die Parameter am Graphen**\n> c = f(0): Dort schneidet die Parabel die y-Achse.\n> b = 0: Der Scheitel liegt auf der y-Achse. Sonst liegt er links oder rechts davon.\n> In Worten: c liest du an der y-Achse ab, das Vorzeichen von a an der Öffnung, die Lage des Scheitels hängt von a und b ab.\n\n**Kurz nachgedacht:** Eine nach oben offene Parabel hat ihren Scheitel rechts von der y-Achse. Welches Vorzeichen hat b?\n\n[[Klick]]\n\nEs gilt xₛ = −[[b | 2 · a]] > 0 und a > 0. Das geht nur, wenn b negativ ist, so wie bei f(x) = x² − 4 · x + 3 mit dem Scheitel (2 | −1). Liegt der Scheitel rechts der y-Achse, haben a und b verschiedene Vorzeichen, liegt er links, haben sie dasselbe Vorzeichen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Scheitel und Parameter",
+    "aufgaben": [
+     "m3-qf2-scheitel",
+     "m3-qf2-brunnen",
+     "m3-qf2-vorzeichen",
+     "m3-qf2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter aus Punkten bestimmen",
+    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht.\n\n[[Bild qf-bogen]]\n\n**Wie lautet die Funktionsgleichung des Bogens, und wie breit ist er in 4 m Höhe?**\n\n[[Klick]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0 und f(x) = a · x² + c. Der Scheitel (0 | 10) liefert c = 10. Der rechte Fußpunkt (20 | 0) liefert a:\n\n~ a · 20² + 10 = 0\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDer Bogen hat die Gleichung f(x) = −0,025 · x² + 10. In 4 m Höhe gilt f(x) = 4:\n\n~ −0,025 · x² + 10 = 4 | − 10\n~ −0,025 · x² = −6 | : (−0,025)\n~ x² = 240 | ±√\n~ x₁ ≈ −15,49, x₂ ≈ 15,49\n\n[[Bild qf-l-bogen]]\n\nIn 4 m Höhe ist der Bogen 2 · 15,49 ≈ 31 m breit.\n\n> **Parameter bestimmen**\n> Jeder bekannte Punkt liefert eine Gleichung: Koordinaten in f(x) einsetzen.\n> In Worten: Du brauchst so viele Punkte, wie Parameter unbekannt sind. Für a · x² + c sind das zwei.\n\n**Mit Technologie:** In GeoGebra (CAS) schreibst du f(x):=a*x^2+c und dann Löse({f(0)=10, f(20)=0},{a,c}). Im TI-Nspire (Calculator) lautet der Befehl solve(c=10 and a*20^2+c=0,{a,c}). So kannst du auch a · x² + b · x + c aus drei Punkten bestimmen, mit drei Gleichungen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Funktionsgleichungen aufstellen",
+    "aufgaben": [
+     "m3-qf3-punkte",
+     "m3-qf3-tunnel",
+     "m3-qf3-kugel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild qf-ueberblick]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0, der Graph ist eine Parabel.\n> Scheitel: xₛ = −[[b | 2 · a]], yₛ = f(xₛ). Die Symmetrieachse ist die senkrechte Gerade durch den Scheitel.\n\n| Parameter | Wirkung |\n| a > 0 bzw. a < 0 | nach oben bzw. nach unten offen |\n| a größer als 1 oder kleiner als −1 | schmaler als die Normalparabel |\n| a zwischen −1 und 1 | breiter als die Normalparabel |\n| b = 0 | Scheitel auf der y-Achse |\n| c | Schnittpunkt mit der y-Achse, denn f(0) = c |\n\nDer Scheitel liegt immer in der Mitte zwischen zwei Stellen mit gleichem Funktionswert. Parameter bestimmst du, indem du bekannte Punkte einsetzt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qf-st-zuord",
+     "m3-qf-st-luecke",
+     "m3-qf-st-scheitel",
+     "m3-qf-st-feuer"
     ]
    }
   ]
@@ -18800,6 +19036,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m3-qf-graph",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Quadratische Funktionen: Graph und Parameter",
+  "beschr": "Passt zum Lernpfad „Quadratische Funktionen: Graph und Parameter“. Hausübung für etwa eine Woche: Wertetabelle, Scheitel berechnen, Parameter aus Punkten, Symmetrie nutzen, drei Typ-1-Aufgaben zur Wirkung der Parameter und eine Typ-2-Aufgabe (Brückenbogen).",
+  "aufgaben": [
+   "m3-pk-qf1-tabelle",
+   "m3-pk-qf1-scheitel",
+   "m3-pk-qf1-param",
+   "m3-pk-qf1-symm",
+   "m3-pk-qf1-zuord",
+   "m3-pk-qf1-2aus5",
+   "m3-pk-qf1-luecke",
+   "m3-pk-qf1-t2"
+  ]
+ },
+ {
   "id": "pk-m3-tr-grund",
   "m": 3,
   "v": 1,
@@ -25286,6 +25540,221 @@ function fgBild(art){let s='';const NB='\u00a0';
     return s}
   return s}
 
+/* ---------- patch156: M3 Quadratische Funktionen 1 (Graph und Parameter), Johannes 27.12., 11:39 ----------
+   Roter Faden: Springbrunnen, Wasserstrahl h(x) = −0,5 · x² + 2 · x (Düse am Boden, höchster Punkt (2 | 2), Aufprall bei x = 4).
+   ANIM.qfbrunnen (Wasser an), ANIM.qfac (Regler a und c, Normalparabel gestrichelt), ANIM.qfabc (Regler a, b, c mit Scheitel und c).
+   qfKurve: Kurve, im Rechteck [y0; y1] abgeschnitten (Randpunkte werden interpoliert). */
+const QF_B='#1f4e9e',QF_R='#c0392b',QF_G='#1e8449',QF_O='#d35400',QF_V='#7d3c98',QF_W='#2e86c1';
+function qfKurve(X,Y,f,a,b,y0,y1,o){o=o||{};const n=o.n||320;let d='',px=null,py=null,inn=false;
+  for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x),drin=y>=y0&&y<=y1;
+    if(drin){if(!inn){if(px!==null&&isFinite(py)){const yb=py>y1?y1:y0;const xr=px+(x-px)*(yb-py)/(y-py);d+='M'+f1(X(xr))+' '+f1(Y(yb))+'L'}else d+='M'}else d+='L';d+=f1(X(x))+' '+f1(Y(y));inn=true}
+    else if(inn){const yb=y>y1?y1:y0;const xr=px+(x-px)*(yb-py)/(y-py);d+='L'+f1(X(xr))+' '+f1(Y(yb));inn=false}
+    px=x;py=y}
+  return`<path d="${d}" fill="none" stroke="${o.c||QF_B}" stroke-width="${o.w||2.8}"${o.dash?` stroke-dasharray="${o.dash}"`:''} stroke-linejoin="round" stroke-linecap="round"/>`}
+const qfZ=v=>abZ(v,2);
+/* Term a · x² + b · x + c schön schreiben */
+function qfTerm(a,b,c){let o='';const t=(k,s)=>{if(Math.abs(k)<1e-9)return;const n=Math.abs(k);const z=(s&&Math.abs(n-1)<1e-9)?s:abZ(n,2)+(s?' · '+s:'');o+=o?(k<0?' − ':' + ')+z:(k<0?'−':'')+z};t(a,'x²');t(b,'x');t(c,'');return o||'0'}
+/* Springbrunnen-Düse */
+function qfDuese(x,y){return`<rect x="${f1(x-9)}" y="${f1(y-6)}" width="18" height="10" rx="2" fill="#7f8c8d"/><rect x="${f1(x-3)}" y="${f1(y-12)}" width="6" height="7" fill="#5d6d7e"/>`}
+/* ---------- Animation: Springbrunnen ---------- */
+ANIM.qfbrunnen={unter:'Springbrunnen: Die Düse am Boden spritzt Wasser schräg nach oben. Der Strahl folgt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand, h Höhe, beides in m).',init(box){
+  box.classList.add('par');const W=350,H=300,NB='\u00a0';let k=0,lauf=false,fertig=false;const h=x=>-0.5*x*x+2*x;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  let t0=0,ph=0;
+  function mal(){const F=lfAx({x0:0,x1:4.5,y0:0,y1:2.6,ux:66,uy:84,ox:36,oy:256,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x in m',yn:'h in m',fs:12}),X=F.X,Y=F.Y;let s=`<rect x="0" y="${Y(0)}" width="${W}" height="${H-Y(0)}" fill="#d5f5e3"/><rect x="${f1(X(0))}" y="${f1(Y(0))}" width="${f1(X(4.4)-X(0))}" height="5" fill="#aed6f1"/>`+F.s;
+    s+=qfDuese(X(0),Y(0));
+    const xe=4*k;if(k>0)s+=qfKurve(X,Y,h,0,xe,0,3,{c:QF_W,w:4.5});
+    if(lauf||fertig){for(let i=0;i<8;i++){const u=((ph+i/8)%1)*xe;s+=`<circle cx="${f1(X(u))}" cy="${f1(Y(h(u)))}" r="3" fill="#fff" stroke="${QF_W}" stroke-width="1.4"/>`}}
+    if(fertig){[[0,0],[1,1.5],[2,2],[3,1.5],[4,0]].forEach(p=>s+=fgP(X,Y,p,QF_R,4.6));
+      s+=svgL(X(2),Y(0),X(2),Y(2.45),QF_O,1.6,'5 4')+trTx(X(2)+6,Y(2)-10,'höchster Punkt (2 | 2)',{s:12,c:QF_R,a:'start'})+trTx(X(4)-14,Y(0)-10,'Aufprall bei x = 4',{s:12,c:QF_R,a:'end'})}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(fertig?'Wasserstrahl als Bogen von (0 | 0) über den höchsten Punkt (2 | 2) bis (4 | 0). Markiert: (1 | 1,5) und (3 | 1,5).':'Springbrunnen-Düse am Boden, Koordinatensystem mit x und h in Metern.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=fertig?'h(x) = −0,5 · x² + 2 · x: höchster Punkt (2 | 2), Aufprall bei x = 4':'h(x) = −0,5 · x² + 2 · x';
+    pd.textContent=fertig?'Der Bogen ist symmetrisch: h(1) = h(3) = 1,5. Die senkrechte Gerade x = 2 ist die Symmetrieachse.':'Drück auf ▶ Wasser an.'}
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;k=0;bt.textContent='▶ Wasser an';mal();return}
+    const ende=()=>{k=1;lauf=false;fertig=true;bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;t0=performance.now();const D=2500,D2=6000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const e=z-t0;k=Math.min(1,e/D);ph=(e/1600)%1;mal();if(e<D2)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Wasser an',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: Wirkung von a und c ---------- */
+ANIM.qfac={unter:'Parabel f(x) = a · x² + c (blau) und die Normalparabel x² (grau gestrichelt). a bestimmt Öffnung und Breite, c verschiebt die Parabel nach oben oder unten.',init(box){
+  box.classList.add('par');const W=350,H=330,NB='\u00a0';let a=2,c=0,lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const F=lfAx({x0:-4,x1:4,y0:-6,y1:8,ux:38,uy:20,ox:23,oy:310,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;let s=F.s;
+    s+=qfKurve(X,Y,x=>x*x,-4,4,-6,8,{c:'#999',w:2,dash:'6 4'});
+    s+=qfKurve(X,Y,x=>a*x*x+c,-4,4,-6,8,{c:QF_B,w:3});
+    if(c>=-6&&c<=8&&Math.abs(a)>1e-9)s+=fgP(X,Y,[0,c],QF_R,5);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = '+qfTerm(a,0,c)+'. Scheitel (0 | '+qfZ(c)+'). Zum Vergleich die Normalparabel.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='f(x) = '+qfTerm(a,0,c)+(Math.abs(a)>1e-9?', Scheitel (0 | '+qfZ(c)+')':'');
+    const A=Math.abs(a);
+    pd.textContent=fertig?'a > 0: nach oben offen, a < 0: nach unten offen. Je größer |a|, desto schmaler die Parabel. Bei a = 0 ist es keine Parabel mehr.'
+      :Math.abs(a)<1e-9?'a = 0: f(x) = '+qfZ(c)+' ist konstant, der Graph ist eine waagrechte Gerade, keine Parabel.'
+      :(a>0?'a > 0: nach oben offen':'a < 0: nach unten offen')+', '+(Math.abs(A-1)<1e-9?'gleich breit wie die Normalparabel':A>1?'schmaler als die Normalparabel':'breiter als die Normalparabel')+(Math.abs(c)<1e-9?'.':'. c = '+qfZ(c)+': um '+qfZ(Math.abs(c))+' nach '+(c>0?'oben':'unten')+' verschoben.')}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const Sa=animSlider(cl,'Parameter a',-3,3,0.25,a,v=>'a = '+qfZ(+v),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ a verändern';mal()});
+  const Sc=animSlider(cl,'Parameter c',-4,4,0.5,c,v=>'c = '+qfZ(+v),v=>{if(still)return;c=+v;mal()});
+  const setA=v=>{still=true;Sa.set(Math.round(v*4)/4);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;a=2;setA(2);bt.textContent='▶ a verändern';mal();return}
+    const ende=()=>{a=-0.5;lauf=false;fertig=true;setA(-0.5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(z-t0)/D);a=Math.round((3-3.5*q)*4)/4;setA(a);mal();if(q<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ a verändern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: a, b und c mit Scheitel ---------- */
+ANIM.qfabc={unter:'Parabel f(x) = a · x² + b · x + c. Grün: Schnittpunkt mit der y-Achse (0 | c). Rot: Scheitel S mit der Symmetrieachse. Ändert sich b, wandert der Scheitel, (0 | c) bleibt.',init(box){
+  box.classList.add('par');const W=350,H=330,NB='\u00a0';let a=1,b=-4,c=3,lauf=false,still=false,fertig=false;const spur=[];
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const F=lfAx({x0:-5,x1:5,y0:-6,y1:8,ux:30.5,uy:20,ox:20,oy:310,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;let s=F.s;const f=x=>a*x*x+b*x+c;
+    if(spur.length>1){s+=`<path d="${spur.map((p,i)=>(i?'L':'M')+f1(X(p[0]))+' '+f1(Y(p[1]))).join('')}" fill="none" stroke="${QF_R}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>`}
+    s+=qfKurve(X,Y,f,-5,5,-6,8,{c:QF_B,w:3});
+    let txt='';
+    if(Math.abs(a)>1e-9){const xs=-b/(2*a),ys=f(xs);if(xs>=-5&&xs<=5){s+=svgL(X(xs),Y(-6),X(xs),Y(8),QF_O,1.4,'5 4');if(ys>=-6&&ys<=8)s+=fgP(X,Y,[xs,ys],QF_R,5.5)}
+      txt='Scheitel S = ('+qfZ(xs)+' | '+qfZ(ys)+') (rot), Symmetrieachse x = '+qfZ(xs)}
+    if(c>=-6&&c<=8)s+=fgP(X,Y,[0,c],QF_G,5);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = '+qfTerm(a,b,c)+'. '+txt+'. Schnittpunkt mit der y-Achse (0 | '+qfZ(c)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='f(x) = '+qfTerm(a,b,c);
+    pd.textContent=Math.abs(a)<1e-9?'a = 0: keine Parabel, sondern eine Gerade.':fertig?'Der Scheitel ist auf einer Parabel gewandert (rot gestrichelt). Der grüne Punkt (0 | '+qfZ(c)+') ist geblieben, denn f(0) = c.':txt+'. Grün: Schnittpunkt mit der y-Achse (0 | '+qfZ(c)+'), denn f(0) = c.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const Sa=animSlider(cl,'Parameter a',-3,3,0.25,a,v=>'a = '+qfZ(+v),v=>{if(still)return;a=+v;spur.length=0;mal()});
+  const Sb=animSlider(cl,'Parameter b',-6,6,0.5,b,v=>'b = '+qfZ(+v),v=>{if(still)return;lauf=false;fertig=false;b=+v;spur.length=0;bt.textContent='▶ b verändern';mal()});
+  const Sc=animSlider(cl,'Parameter c',-4,6,0.5,c,v=>'c = '+qfZ(+v),v=>{if(still)return;c=+v;spur.length=0;mal()});
+  const setB=v=>{still=true;Sb.set(Math.round(v*2)/2);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;b=-4;spur.length=0;setB(-4);bt.textContent='▶ b verändern';mal();return}
+    const sp=v=>{if(Math.abs(a)>1e-9){const xs=-v/(2*a);spur.push([xs,a*xs*xs+v*xs+c])}};
+    const ende=()=>{if(!spur.length)for(let v=-4;v<=4.001;v+=0.25)sp(v);b=4;lauf=false;fertig=true;setB(4);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){spur.length=0;ende();return}
+    lauf=true;spur.length=0;const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(z-t0)/D);b=-4+8*q;sp(b);setB(b);b=Math.round(b*2)/2;mal();if(q<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ b verändern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+/* Pfeilspitze am Punkt (x | y) in Richtung g (Bogenmaß) */
+const qfSpitze=(x,y,g,c)=>`<path d="M${f1(x)} ${f1(y)} l${f1(-Math.cos(g-.45)*9)} ${f1(-Math.sin(g-.45)*9)} l${f1(Math.cos(g-.45)*9-Math.cos(g+.45)*9)} ${f1(Math.sin(g-.45)*9-Math.sin(g+.45)*9)} Z" fill="${c}"/>`;
+/* Legende: Zeilen [Farbe, Text, gestrichelt] */
+function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*6.6+44}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
+  L.forEach((l,i)=>{const yy=y+i*18;s+=svgL(x,yy-4,x+24,yy-4,l[0],3,l[2]?'6 4':'')+trTx(x+30,yy,l[1],{s:12,c:l[0],a:'start'})});return s}
+function qfBild(art){let s='';const NB='\u00a0';
+  if(art==='zuwachs'){/* Tabelle: oben +1, unten die Zuwächse +1, +3, +5, +7, darunter +2 */
+    const x0=60,cw=56,ya=42,yb=106,y1=63,y2=97;const xs=[0,1,2,3,4],fs=[0,1,4,9,16];
+    s+=`<rect x="10" y="${ya}" width="${x0+cw*5-10}" height="${yb-ya}" fill="#fff" stroke="#999"/>`+svgL(10,(ya+yb)/2,x0+cw*5,(ya+yb)/2,'#999',1.2)+svgL(x0-4,ya,x0-4,yb,'#999',1.2);
+    s+=trTx(32,y1,'x',{s:16})+trTx(32,y2,'x²',{s:16});
+    xs.forEach((x,i)=>{s+=trTx(x0+cw*i+cw/2,y1,String(x),{s:16,b:false})+trTx(x0+cw*i+cw/2,y2,String(fs[i]),{s:16,b:false})});
+    const bog=(xa,xb,y,ob,t,c)=>{const m=(xa+xb)/2,dy=ob?-24:24;const g=Math.atan2(-dy,xb-m);
+      return`<path d="M${f1(xa)} ${y} Q${f1(m)} ${y+dy} ${f1(xb)} ${y}" fill="none" stroke="${c}" stroke-width="2"/>`+qfSpitze(xb,y,g,c)+trTx(m,ob?y+dy/2-6:y+dy/2+17,t,{s:14,c})};
+    for(let i=0;i<4;i++){const xa=x0+cw*i+cw/2+5,xb=x0+cw*(i+1)+cw/2-5;s+=bog(xa,xb,ya-3,true,'+1',QF_O);s+=bog(xa,xb,yb+3,false,'+'+(2*i+1),QF_B)}
+    for(let i=0;i<3;i++){const m=x0+cw*(i+1)+cw/2;s+=svgL(m-cw/2+8,yb+38,m-4,yb+56,QF_G,1.4)+svgL(m+cw/2-8,yb+38,m+4,yb+56,QF_G,1.4)+trTx(m,yb+72,'+2',{s:14,c:QF_G})}
+    s+=trTx(175,yb+100,'Die Zuwächse wachsen jedes Mal um 2.',{s:13,c:'#333',b:false});
+    return s}
+  if(art==='normal'){const F=lfAx({x0:-3.5,x1:3.5,y0:-1,y1:10,ux:44,uy:22,ox:22,oy:256,gx:1,gy:1,lx:1,ly:2,xn:'x',yn:'f(x) = x²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,x=>x*x,-3.5,3.5,-1,10,{c:QF_B});
+    [-3,-2,-1,0,1,2,3].forEach(x=>s+=fgP(X,Y,[x,x*x],QF_R,4.4));
+    s+=svgL(X(0),Y(-1),X(0),Y(10),QF_O,1.6,'5 4');
+    s+=svgL(X(-2),Y(4),X(2),Y(4),QF_G,1.6,'3 3')+trTx(X(-2)-8,Y(4)+14,'(−2 | 4)',{s:12,c:QF_G,a:'end'})+trTx(X(2)+8,Y(4)+14,'(2 | 4)',{s:12,c:QF_G,a:'start'});
+    s+=trTx(X(0)+8,Y(0)+32,'Scheitel (0 | 0)',{s:12,c:QF_R,a:'start'});
+    return s}
+  if(art==='a'){const F=lfAx({x0:-3.5,x1:4.6,y0:-5,y1:8,ux:38.5,uy:18,ox:16,oy:250,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;
+    const L=[[2,QF_R,'2 · x²'],[1,'#555','x²'],[0.5,QF_G,'0,5 · x²'],[-1,QF_V,'−x²']];
+    L.forEach(([p,c])=>s+=qfKurve(X,Y,x=>p*x*x,-3.5,4.6,-5,8,{c,w:2.6,dash:c==='#555'?'6 4':''}));
+    s+=qfLegende(X(2.62),Y(-2),L.map(l=>[l[1],l[2],l[1]==='#555']));
+    return s}
+  if(art==='c'){const F=lfAx({x0:-3.5,x1:4.6,y0:-4,y1:8,ux:38.5,uy:19.5,ox:16,oy:250,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;
+    const L=[[2,QF_R,'x² + 2'],[0,'#555','x²'],[-3,QF_G,'x² − 3']];
+    L.forEach(([p,c])=>s+=qfKurve(X,Y,x=>x*x+p,-3.5,4.6,-4,8,{c,w:2.6,dash:c==='#555'?'6 4':''}));
+    L.forEach(([p,c])=>s+=fgP(X,Y,[0,p],c,4.6));
+    s+=qfLegende(X(2.3),Y(-1.8),L.map(l=>[l[1],l[2],l[1]==='#555']));
+    return s}
+  if(art==='scheitel'||art==='ueberblick'){const h=x=>-0.5*x*x+2*x,ue=art==='ueberblick';
+    const F=lfAx({x0:-0.5,x1:4.6,y0:-0.5,y1:ue?3.4:2.6,ux:60,uy:ue?58:68,ox:30,oy:ue?250:230,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x',yn:'h(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,h,-0.3,4.3,-0.5,3,{c:QF_B});
+    s+=svgL(X(2),Y(-0.5),X(2),Y(ue?2.6:2.55),QF_O,1.6,'5 4');
+    s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[4,0],QF_G,5)+fgP(X,Y,[2,2],QF_R,5.5);
+    s+=trTx(X(2)-10,Y(2)-6,'S = (2 | 2)',{s:13,c:QF_R,a:'end'});
+    if(!ue){s+=trTx(X(2)+6,Y(2.42),'x = 2',{s:12,c:QF_O,a:'start'});
+      const yk=Y(0)+32;s+=svgL(X(0),yk,X(4),yk,QF_G,1.4)+[0,2,4].map(x=>svgL(X(x),yk-5,X(x),yk+5,QF_G,1.4)).join('');
+      s+=trTx(X(1),yk+15,'2',{s:12,c:QF_G})+trTx(X(3),yk+15,'2',{s:12,c:QF_G});return s}
+    s+=trTx(X(2)+6,Y(2.5),'Symmetrieachse x = 2',{s:12,c:QF_O,a:'start'});
+    s+=trTx(X(4.5),Y(3.2),'h(x) = −0,5 · x² + 2 · x',{s:12,c:QF_B,a:'end'});
+    s+=trTx(X(4.5),Y(3.2)+16,'a = −0,5 < 0: nach unten offen',{s:12,c:'#333',a:'end',b:false});
+    s+=trTx(X(0)-6,Y(0)-8,'c = 0',{s:12,c:QF_G,a:'end'});
+    s+=trTx(175,Y(0)+44,'S liegt in der Mitte zwischen x = 0 und x = 4',{s:12,c:'#333',b:false});
+    return s}
+  if(art==='t-zuord'||art==='l-zuord'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['A','B','C','D'];
+    const fs=[[2,-1],[-0.5,3],[0.5,-1],[-2,3]],lo=art==='l-zuord';
+    pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="168" height="150" rx="6" fill="#fff" stroke="#ccc"/>`;
+      const F=lfAx({x0:-3,x1:3,y0:-3,y1:4,ux:23,uy:15,ox:p[0]+14,oy:p[1]+142,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
+      s+=trTx(X(2),Y(0)+12,'2',{s:10,c:'#555',b:false})+trTx(X(0)-4,Y(1)+4,'1',{s:10,c:'#555',a:'end',b:false});
+      const [A,C]=fs[i];s+=qfKurve(X,Y,x=>A*x*x+C,-3,3,-3,4,{c:QF_B,w:2.4});
+      if(lo)s+=fgP(X,Y,[0,C],QF_R,4)+fgP(X,Y,[1,A+C],QF_G,4);
+      s+=trTx(p[0]+10,p[1]+18,labs[i],{s:15,a:'start'});
+      if(lo)s+=trTx(p[0]+160,p[1]+18,'f(x) = '+qfTerm(A,0,C),{s:11,c:QF_R,a:'end'})});
+    return s}
+  if(art==='t-ablesen'||art==='l-ablesen'){const F=lfAx({x0:-3.5,x1:3.5,y0:-4,y1:2,ux:44,uy:36,ox:22,oy:236,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,x=>-0.5*x*x+1,-3.5,3.5,-4,2,{c:QF_B})+trTx(X(-2.6)-8,Y(-2.38),'f',{s:15,c:QF_B,a:'end'});
+    if(art==='l-ablesen'){s+=fgP(X,Y,[0,1],QF_R,5)+trTx(X(0)+8,Y(1)-8,'(0 | 1): c = 1',{s:12,c:QF_R,a:'start'});
+      s+=fgP(X,Y,[2,-1],QF_G,5)+trTx(X(2)+10,Y(-1)+4,'(2 | −1)',{s:12,c:QF_G,a:'start'})}
+    return s}
+  if(art==='t-brunnen'||art==='l-brunnen'){const h=x=>-0.25*x*x+1.5*x;const F=lfAx({x0:0,x1:6.6,y0:0,y1:2.6,ux:45,uy:80,ox:30,oy:236,gx:0.5,gy:0.5,lx:1,ly:0.5,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfDuese(X(0),Y(0))+qfKurve(X,Y,h,0,6,0,2.6,{c:QF_W,w:4});
+    if(art==='l-brunnen'){s+=fgP(X,Y,[6,0],QF_G,5)+trTx(X(6)+4,Y(0)-10,'(6 | 0)',{s:12,c:QF_G,a:'start'});s+=fgP(X,Y,[3,2.25],QF_R,5)+svgL(X(3),Y(0),X(3),Y(2.25),QF_O,1.6,'5 4')+trTx(X(3),Y(2.25)-10,'S = (3 | 2,25)',{s:12,c:QF_R})}
+    return s}
+  if(art==='bogen'||art==='l-bogen'){const f=x=>-0.025*x*x+10;const F=lfAx({x0:-22,x1:22,y0:0,y1:12,ux:7.2,uy:17,ox:16,oy:236,gx:5,gy:2,lx:10,ly:2,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=`<path d="M${f1(X(-20))} ${f1(Y(0))} ${Array.from({length:41},(_,i)=>{const x=-20+i;return'L'+f1(X(x))+' '+f1(Y(f(x)))}).join(' ')} Z" fill="#d6dbdf" opacity=".55"/>`;
+    s+=qfKurve(X,Y,f,-20,20,0,12,{c:QF_B,w:3});
+    if(art==='l-bogen'){s+=fgP(X,Y,[20,0],QF_G,5)+fgP(X,Y,[0,10],QF_R,5)+trTx(X(0)+8,Y(10)-8,'(0 | 10)',{s:12,c:QF_R,a:'start'});
+      const xw=Math.sqrt(240);s+=svgL(X(-xw),Y(4),X(xw),Y(4),QF_O,2,'5 4')+fgP(X,Y,[-xw,4],QF_O,4)+fgP(X,Y,[xw,4],QF_O,4);
+      s+=trTx(X(0),Y(4)+18,'in 4 m Höhe: ≈ 31 m breit',{s:12,c:QF_O})}
+    return s}
+  if(art==='st-graphen'||art==='l-st-graphen'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['A','B','C','D'],lo=art==='l-st-graphen';
+    const fs=[[1,-4,3],[1,4,3],[-1,-2,1],[-1,2,1]];
+    pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="168" height="150" rx="6" fill="#fff" stroke="#ccc"/>`;
+      const F=lfAx({x0:-4,x1:4,y0:-3,y1:5,ux:17.5,uy:13.4,ox:p[0]+10,oy:p[1]+142,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
+      const [A,B,C]=fs[i],xs=-B/(2*A);s+=qfKurve(X,Y,x=>A*x*x+B*x+C,-4,4,-3,5,{c:QF_B,w:2.4});
+      if(lo){s+=svgL(X(xs),Y(-3),X(xs),Y(5),QF_O,1.2,'4 3')+fgP(X,Y,[xs,A*xs*xs+B*xs+C],QF_R,4)+fgP(X,Y,[0,C],QF_G,4);s+=trTx(p[0]+160,p[1]+18,'f(x) = '+qfTerm(A,B,C),{s:11,c:QF_R,a:'end'})}
+      s+=trTx(p[0]+10,p[1]+18,labs[i],{s:15,a:'start'})});
+    return s}
+  if(art==='t-vorzeichen'||art==='l-vorzeichen'){const f=x=>-0.5*x*x-2*x-3,lo=art==='l-vorzeichen';
+    const F=lfAx({x0:-5.5,x1:3,y0:-6,y1:2,ux:36,uy:28,ox:24,oy:238,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,f,-5.5,3,-6,2,{c:QF_B})+trTx(X(1.2)+8,Y(f(1.2))+4,'f',{s:15,c:QF_B,a:'start'});
+    if(lo){s+=svgL(X(-2),Y(-6),X(-2),Y(1.6),QF_O,1.6,'5 4')+fgP(X,Y,[-2,-1],QF_R,5)+fgP(X,Y,[0,-3],QF_G,5);
+      s+=trTx(X(-2)-8,Y(-1)-10,'S links: xₛ < 0',{s:12,c:QF_R,a:'end'})+trTx(X(0)+8,Y(-3)+4,'c < 0',{s:12,c:QF_G,a:'start'})+trTx(X(-5.3),Y(1.3),'nach unten offen: a < 0',{s:12,c:'#333',a:'start'})}
+    return s}
+  if(art==='l-tunnel'){const f=x=>-0.25*x*x+4;const F=lfAx({x0:-4.6,x1:4.6,y0:0,y1:4.8,ux:35,uy:46,ox:12,oy:244,gx:1,gy:1,lx:1,ly:1,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=`<path d="M${f1(X(-4))} ${f1(Y(0))} ${Array.from({length:81},(_,i)=>{const x=-4+i*0.1;return'L'+f1(X(x))+' '+f1(Y(f(x)))}).join(' ')} Z" fill="#d6dbdf" opacity=".55"/>`;
+    s+=qfKurve(X,Y,f,-4,4,0,4.8,{c:QF_B,w:3});
+    s+=`<rect x="${f1(X(-1.25))}" y="${f1(Y(3))}" width="${f1(X(1.25)-X(-1.25))}" height="${f1(Y(0)-Y(3))}" fill="${QF_O}" fill-opacity=".25" stroke="${QF_O}" stroke-width="2"/>`;
+    s+=fgP(X,Y,[1.25,f(1.25)],QF_R,4.5)+trTx(X(1.25)+8,Y(f(1.25))-6,'f(1,25) ≈ 3,61',{s:12,c:QF_R,a:'start'});
+    s+=trTx(X(0.62),Y(0.5),'Lkw',{s:13,c:QF_O});
+    s+=fgP(X,Y,[0,4],QF_G,4.5)+fgP(X,Y,[4,0],QF_G,4.5)+fgP(X,Y,[-4,0],QF_G,4.5);
+    return s}
+  if(art==='l-feuer'){const f=x=>-0.1*x*x+1.2*x+1.6;const F=lfAx({x0:0,x1:13,y0:0,y1:6.4,ux:24.5,uy:34,ox:24,oy:240,gx:1,gy:1,lx:2,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=`<rect x="${f1(X(10))}" y="${f1(Y(6.2))}" width="14" height="${f1(Y(0)-Y(6.2))}" fill="#ccc"/><rect x="${f1(X(10))}" y="${f1(Y(4))}" width="14" height="${f1(Y(3)-Y(4))}" fill="#aed6f1" stroke="#555" stroke-width="1.5"/>`;
+    s+=qfKurve(X,Y,f,0,10,0,6.4,{c:QF_W,w:3.5});
+    s+=fgP(X,Y,[0,1.6],QF_G,5)+trTx(X(0)+8,Y(1.6)+16,'(0 | 1,6)',{s:12,c:QF_G,a:'start'});
+    s+=fgP(X,Y,[6,5.2],QF_R,5)+trTx(X(6),Y(5.2)-10,'S = (6 | 5,2)',{s:12,c:QF_R});
+    s+=fgP(X,Y,[10,3.6],QF_V,5)+trTx(X(10)-8,Y(3.6)+18,'(10 | 3,6)',{s:12,c:QF_V,a:'end'});
+    s+=trTx(X(10)-6,Y(3)+18,'Fenster',{s:11,c:'#333',a:'end',b:false});
+    return s}
+  if(art==='l-bruecke'){const f=x=>-0.02*x*x+0.8*x;const F=lfAx({x0:0,x1:43,y0:0,y1:9.5,ux:7.4,uy:22,ox:20,oy:236,gx:5,gy:1,lx:10,ly:2,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=qfKurve(X,Y,f,0,40,0,9.5,{c:QF_B,w:3});
+    s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[40,0],QF_G,5)+trTx(X(40)-12,Y(0)+16,'(40 | 0)',{s:12,c:QF_G,a:'end'});
+    s+=fgP(X,Y,[20,8],QF_R,5)+svgL(X(20),Y(0),X(20),Y(8),QF_O,1.6,'5 4')+trTx(X(20),Y(8)-10,'S = (20 | 8)',{s:12,c:QF_R});
+    s+=fgP(X,Y,[5,3.5],QF_V,5)+trTx(X(5)+8,Y(3.5)+4,'(5 | 3,5)',{s:12,c:QF_V,a:'start'});
+    return s}
+  if(art==='l-kugel'){const f=x=>-0.05*x*x+0.8*x+2;const F=lfAx({x0:0,x1:20,y0:0,y1:6,ux:15.5,uy:34,ox:28,oy:240,gx:1,gy:1,lx:2,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const xe=8+Math.sqrt(104);s+=qfKurve(X,Y,f,0,xe,0,6,{c:QF_B});
+    s+=fgP(X,Y,[0,2],QF_G,5)+trTx(X(0)+8,Y(2)+16,'(0 | 2): Abwurfhöhe',{s:12,c:QF_G,a:'start'});
+    s+=fgP(X,Y,[8,5.2],QF_R,5)+svgL(X(8),Y(0),X(8),Y(5.2),QF_O,1.6,'5 4')+trTx(X(8),Y(5.2)-10,'S = (8 | 5,2)',{s:12,c:QF_R});
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -25576,6 +26045,29 @@ const BILDER={
  'fk-pk-l-tank':{w:350,h:290,alt:'Lösung: Am Tag 4 sind 300 Liter im Tank, am Tag 6 der höchste Stand von 1 000 Liter, das sind 700 Liter mehr.',svg:()=>fgBild('pk-l-tank')},
  'fk-t-park':{w:350,h:292,alt:'Treppenfunktion P(t) der Parkgebühr für t von 0 bis 8 h: jede begonnene Stunde 2 €, höchstens 12 €. Jede Stufe hat links einen leeren und rechts einen vollen Punkt: 0 < t ≤ 1 kostet 2 €, 1 < t ≤ 2 kostet 4 €, bis 4 < t ≤ 5 kostet 10 €, ab t > 5 kostet es 12 €.',svg:()=>fgBild('t-park')},
  'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist orange hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
+ /* M3 Quadratische Funktionen 1: Graph und Parameter (patch156) */
+ 'qf-zuwachs':{w:350,h:216,alt:'Wertetabelle von x² für x = 0 bis 4: 0, 1, 4, 9, 16. Oben Bögen +1 von Spalte zu Spalte, unten die Zuwächse +1, +3, +5, +7. Darunter: Die Zuwächse wachsen jedes Mal um 2.',svg:()=>qfBild('zuwachs')},
+ 'qf-normal':{w:350,h:296,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
+ 'qf-a':{w:350,h:270,alt:'Vier Parabeln mit Scheitel im Ursprung: 2 · x² (rot, schmaler), x² (grau gestrichelt), 0,5 · x² (grün, breiter) und −x² (violett, nach unten offen).',svg:()=>qfBild('a')},
+ 'qf-c':{w:350,h:270,alt:'Drei gleich geformte Parabeln: x² + 2 (rot, Scheitel (0 | 2)), x² (grau gestrichelt, Scheitel (0 | 0)) und x² − 3 (grün, Scheitel (0 | −3)).',svg:()=>qfBild('c')},
+ 'qf-scheitel':{w:350,h:254,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
+ 'qf-ueberblick':{w:350,h:280,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
+ 'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln A bis D. A: nach oben offen, schmal, Scheitel (0 | −1). B: nach unten offen, breit, Scheitel (0 | 3). C: nach oben offen, breit, Scheitel (0 | −1). D: nach unten offen, schmal, Scheitel (0 | 3).',svg:()=>qfBild('t-zuord')},
+ 'qf-l-zuord':{w:350,h:314,alt:'Lösung: A f(x) = 2 · x² − 1, B f(x) = −0,5 · x² + 3, C f(x) = 0,5 · x² − 1, D f(x) = −2 · x² + 3. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
+ 'qf-t-ablesen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f mit Scheitel (0 | 1). Sie geht durch (2 | −1) und (−2 | −1).',svg:()=>qfBild('t-ablesen')},
+ 'qf-l-ablesen':{w:350,h:250,alt:'Lösung: Scheitel (0 | 1), also c = 1. Der Punkt (2 | −1) liefert a = −0,5.',svg:()=>qfBild('l-ablesen')},
+ 'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse von 0 bis 6 m mit höchstem Punkt bei x = 3.',svg:()=>qfBild('t-brunnen')},
+ 'qf-l-brunnen':{w:350,h:272,alt:'Lösung: Aufprall bei (6 | 0), Scheitel S = (3 | 2,25), dazwischen die gestrichelte Symmetrieachse x = 3.',svg:()=>qfBild('l-brunnen')},
+ 'qf-bogen':{w:350,h:272,alt:'Parabelförmiger Torbogen im Koordinatensystem: Er beginnt bei (−20 | 0), ist bei x = 0 genau 10 m hoch und endet bei (20 | 0).',svg:()=>qfBild('bogen')},
+ 'qf-l-bogen':{w:350,h:272,alt:'Torbogen f(x) = −0,025 · x² + 10 mit den Punkten (0 | 10) und (20 | 0). Orange in 4 m Höhe die waagrechte Strecke von x ≈ −15,49 bis x ≈ 15,49, etwa 31 m breit.',svg:()=>qfBild('l-bogen')},
+ 'qf-st-graphen':{w:350,h:314,alt:'Vier Parabeln A bis D, ein Kästchen ist 1 Einheit. A: nach oben offen, Scheitel (2 | −1), schneidet die y-Achse bei 3. B: nach oben offen, Scheitel (−2 | −1), schneidet die y-Achse bei 3. C: nach unten offen, Scheitel (−1 | 2), schneidet die y-Achse bei 1. D: nach unten offen, Scheitel (1 | 2), schneidet die y-Achse bei 1.',svg:()=>qfBild('st-graphen')},
+ 'qf-l-st-graphen':{w:350,h:314,alt:'Lösung: A f(x) = x² − 4 · x + 3, B f(x) = x² + 4 · x + 3, C f(x) = −x² − 2 · x + 1, D f(x) = −x² + 2 · x + 1, jeweils mit Scheitel (rot), Symmetrieachse und Schnittpunkt mit der y-Achse (grün).',svg:()=>qfBild('l-st-graphen')},
+ 'qf-t-vorzeichen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f ohne Skalierung. Ihr Scheitel liegt links von der y-Achse und unterhalb der x-Achse, die y-Achse schneidet sie unterhalb der x-Achse.',svg:()=>qfBild('t-vorzeichen')},
+ 'qf-l-vorzeichen':{w:350,h:250,alt:'Lösung: Die Parabel ist nach unten offen, also a < 0. Der Scheitel liegt links von der y-Achse, also xₛ < 0. Der Schnittpunkt mit der y-Achse liegt unter der x-Achse, also c < 0.',svg:()=>qfBild('l-vorzeichen')},
+ 'qf-l-tunnel':{w:350,h:274,alt:'Tunnelquerschnitt f(x) = −0,25 · x² + 4 von x = −4 bis 4, in der Mitte 4 m hoch. Ein Lkw (orange) 2,5 m breit und 3 m hoch steht in der Mitte. An seiner Kante x = 1,25 ist der Tunnel etwa 3,61 m hoch.',svg:()=>qfBild('l-tunnel')},
+ 'qf-l-feuer':{w:350,h:274,alt:'Wasserstrahl h(x) = −0,1 · x² + 1,2 · x + 1,6: Start bei (0 | 1,6), Scheitel S = (6 | 5,2), bei x = 10 die Höhe 3,6 m. Dort ist ein Fenster zwischen 3 m und 4 m Höhe.',svg:()=>qfBild('l-feuer')},
+ 'qf-l-bruecke':{w:350,h:272,alt:'Brückenbogen f(x) = −0,02 · x² + 0,8 · x von (0 | 0) bis (40 | 0), Scheitel S = (20 | 8), Punkt (5 | 3,5).',svg:()=>qfBild('l-bruecke')},
+ 'qf-l-kugel':{w:350,h:274,alt:'Flugbahn einer Kugel h(x) = −0,05 · x² + 0,8 · x + 2: Abwurf in (0 | 2), höchster Punkt S = (8 | 5,2).',svg:()=>qfBild('l-kugel')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -26492,7 +26984,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -27455,6 +27947,9 @@ const SK_FOTO = {
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
   fktee: { k: ['▶ Punkte eintragen'], ms: 9000, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
+  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
+  qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
+  qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

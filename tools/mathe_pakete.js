@@ -355,6 +355,24 @@
   ]
  },
  {
+  "id": "pk-m3-qf-graph",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Quadratische Funktionen: Graph und Parameter",
+  "beschr": "Passt zum Lernpfad „Quadratische Funktionen: Graph und Parameter“. Hausübung für etwa eine Woche: Wertetabelle, Scheitel berechnen, Parameter aus Punkten, Symmetrie nutzen, drei Typ-1-Aufgaben zur Wirkung der Parameter und eine Typ-2-Aufgabe (Brückenbogen).",
+  "aufgaben": [
+   "m3-pk-qf1-tabelle",
+   "m3-pk-qf1-scheitel",
+   "m3-pk-qf1-param",
+   "m3-pk-qf1-symm",
+   "m3-pk-qf1-zuord",
+   "m3-pk-qf1-2aus5",
+   "m3-pk-qf1-luecke",
+   "m3-pk-qf1-t2"
+  ]
+ },
+ {
   "id": "pk-m3-tr-grund",
   "m": 3,
   "v": 1,

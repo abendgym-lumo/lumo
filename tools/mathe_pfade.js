@@ -573,6 +573,95 @@
   ]
  },
  {
+  "id": "v-m3-qf-graph",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Springbrunnen (Animation), Normalparabel und Zuwächse, Wirkung von a und c (Animation), Scheitel mit Symmetrie und Scheitelformel, Wirkung von b (Animation), Parameter aus Punkten bestimmen (Torbogen).",
+  "titel": "Quadratische Funktionen: Graph und Parameter",
+  "beschr": "Ein Springbrunnen spritzt im Bogen: Normalparabel, Wirkung der Parameter a, b und c, Scheitel und Symmetrieachse, Funktionsgleichung aus Punkten bestimmen, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**. Die Funktion heißt **quadratische Funktion**, weil x quadriert vorkommt.\n\nIn diesem Lernpfad lernst du, wie die Parameter a, b und c die Parabel formen und wie du den höchsten oder tiefsten Punkt findest."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalparabel",
+    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie sieht ihr Graph aus, und woran erkennst du sie in einer Tabelle?**\n\n[[Klick]]\n\n| x | f(x) = x² |\n| −3 | 9 |\n| −2 | 4 |\n| −1 | 1 |\n| 0 | 0 |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Er ist symmetrisch zur y-Achse, weil zum Beispiel (−2)² = 2² = 4 ist. Sein tiefster Punkt ist der **Scheitel** S = (0 | 0).\n\nBei einer linearen Funktion wächst f(x) bei jedem Schritt um dasselbe k. Bei x² ist das anders:\n\n[[Bild qf-zuwachs]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0\n> In Worten: x kommt höchstens quadriert vor, und die Zahl vor x² ist nicht 0. Der Graph ist eine Parabel.\n\nIn einer Tabelle mit gleich großen x-Schritten erkennst du eine quadratische Funktion daran, dass die Zuwächse selbst gleichmäßig wachsen oder fallen."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter a",
+    "text": "Vor x² kann eine Zahl stehen, zum Beispiel 2 · x² oder −x². **Was bewirkt der Parameter a in f(x) = a · x²?**\n\n[[Klick]]\n\n| x | x² | 2 · x² | 0,5 · x² |\n| 0 | 0 | 0 | 0 |\n| 1 | 1 | 2 | 0,5 |\n| 2 | 4 | 8 | 2 |\n| 3 | 9 | 18 | 4,5 |\n\nBei 2 · x² sind alle Werte doppelt so groß wie bei x²: Die Parabel steigt schneller und wird schmaler. Bei 0,5 · x² sind sie halb so groß: Die Parabel wird breiter. Bei −x² dreht sich das Vorzeichen um: Die Parabel ist nach unten offen.\n\n[[Bild qf-a]]\n\n[[Animation qfac]]\n\n> **Der Parameter a**\n> a > 0: nach oben offen. a < 0: nach unten offen.\n> a größer als 1 oder kleiner als −1: schmaler als die Normalparabel. a zwischen −1 und 1: breiter.\n> In Worten: Das Vorzeichen von a entscheidet über die Öffnung, der Betrag von a über die Breite."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter c",
+    "text": "Jetzt kommt zu x² noch eine Zahl dazu, zum Beispiel x² + 2 oder x² − 3. **Wie verändert c die Parabel in f(x) = a · x² + c?**\n\n[[Klick]]\n\n| x | x² | x² + 2 | x² − 3 |\n| 0 | 0 | 2 | −3 |\n| 1 | 1 | 3 | −2 |\n| 2 | 4 | 6 | 1 |\n| 3 | 9 | 11 | 6 |\n\nJeder Wert ist um 2 größer bzw. um 3 kleiner. Die ganze Parabel wird nach oben bzw. nach unten verschoben, ihre Form bleibt gleich.\n\n[[Bild qf-c]]\n\n> **Der Parameter c**\n> f(x) = a · x² + c hat den Scheitel S = (0 | c).\n> In Worten: c verschiebt die Parabel senkrecht, c > 0 nach oben, c < 0 nach unten. Die Form bestimmt weiterhin a.\n\n**Achtung bei den Namen:** In Maturaaufgaben zu Potenzfunktionen heißt die Verschiebung oft b, also f(x) = a · x² + b. Gemeint ist dasselbe: der Funktionswert bei x = 0."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Die Parameter a und c",
+    "aufgaben": [
+     "m3-qf1-zuord",
+     "m3-qf1-tabelle",
+     "m3-qf1-luecke",
+     "m3-qf1-ablesen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Scheitel und Symmetrieachse",
+    "text": "Zurück zum Springbrunnen mit h(x) = −0,5 · x² + 2 · x. Hier kommt auch ein Glied mit x vor, der Scheitel liegt nicht auf der y-Achse. **Wie findest du den höchsten Punkt, ohne eine lange Tabelle zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nDas Wasser ist bei x = 0 und bei x = 4 auf der Höhe 0. Weil die Parabel symmetrisch ist, liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2), die Symmetrieachse ist die senkrechte Gerade x = 2.\n\n> **Scheitel mit Symmetrie**\n> Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.\n> In Worten: Zwei Stellen mit gleicher Höhe suchen, die Mitte nehmen und einsetzen.\n\nFür eine Formel nimmst du die zwei Stellen, an denen f(x) = a · x² + b · x + c den Wert c hat. Das Herausheben kennst du von den quadratischen Gleichungen:\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n~ x₁ = 0, x₂ = −[[b | a]]\n\nDie Mitte von 0 und −[[b | a]] ist die Hälfte davon:\n\n> **Scheitelformel**\n> xₛ = −[[b | 2 · a]] und yₛ = f(xₛ)\n> In Worten: Die x-Koordinate des Scheitels ist −b durch 2a. Die y-Koordinate bekommst du durch Einsetzen.\n\nBeim Springbrunnen ist a = −0,5 und b = 2, das ergibt wie oben:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x. Löse(h(x)=0) liefert {x = 0, x = 4}, die Mitte ist 2, und h(2) liefert 2. Als Schnelltrick zeigt Extremum(h) den Scheitel (2, 2) direkt. Im TI-Nspire (Calculator) schreibst du Define h(x)=-0.5x^2+2x, dann solve(h(x)=0,x) und h(2). In der Graphs-Applikation findest du den Scheitel unter Menü, Graph analysieren, Maximum (bei einer nach oben offenen Parabel Minimum)."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Parameter b",
+    "text": "In f(x) = a · x² + b · x + c gibt es noch den Parameter b. **Was passiert mit der Parabel, wenn du b veränderst?**\n\n[[Klick]]\n\n[[Animation qfabc]]\n\nSetz x = 0 ein: f(0) = a · 0² + b · 0 + c = c. Der Punkt (0 | c) liegt also immer auf der Parabel, egal wie a und b gewählt sind. Ändert sich b, wandert der Scheitel nach links oder rechts und dabei auch nach oben oder unten. Öffnung und Breite bleiben gleich, die bestimmt a.\n\n| Parameter | am Graphen |\n| a | Öffnung (Vorzeichen) und Breite |\n| b | Lage des Scheitels links oder rechts der y-Achse |\n| c | Schnittpunkt mit der y-Achse bei y = c |\n\n> **Die Parameter am Graphen**\n> c = f(0): Dort schneidet die Parabel die y-Achse.\n> b = 0: Der Scheitel liegt auf der y-Achse. Sonst liegt er links oder rechts davon.\n> In Worten: c liest du an der y-Achse ab, das Vorzeichen von a an der Öffnung, die Lage des Scheitels hängt von a und b ab.\n\n**Kurz nachgedacht:** Eine nach oben offene Parabel hat ihren Scheitel rechts von der y-Achse. Welches Vorzeichen hat b?\n\n[[Klick]]\n\nEs gilt xₛ = −[[b | 2 · a]] > 0 und a > 0. Das geht nur, wenn b negativ ist, so wie bei f(x) = x² − 4 · x + 3 mit dem Scheitel (2 | −1). Liegt der Scheitel rechts der y-Achse, haben a und b verschiedene Vorzeichen, liegt er links, haben sie dasselbe Vorzeichen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Scheitel und Parameter",
+    "aufgaben": [
+     "m3-qf2-scheitel",
+     "m3-qf2-brunnen",
+     "m3-qf2-vorzeichen",
+     "m3-qf2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter aus Punkten bestimmen",
+    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht.\n\n[[Bild qf-bogen]]\n\n**Wie lautet die Funktionsgleichung des Bogens, und wie breit ist er in 4 m Höhe?**\n\n[[Klick]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0 und f(x) = a · x² + c. Der Scheitel (0 | 10) liefert c = 10. Der rechte Fußpunkt (20 | 0) liefert a:\n\n~ a · 20² + 10 = 0\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDer Bogen hat die Gleichung f(x) = −0,025 · x² + 10. In 4 m Höhe gilt f(x) = 4:\n\n~ −0,025 · x² + 10 = 4 | − 10\n~ −0,025 · x² = −6 | : (−0,025)\n~ x² = 240 | ±√\n~ x₁ ≈ −15,49, x₂ ≈ 15,49\n\n[[Bild qf-l-bogen]]\n\nIn 4 m Höhe ist der Bogen 2 · 15,49 ≈ 31 m breit.\n\n> **Parameter bestimmen**\n> Jeder bekannte Punkt liefert eine Gleichung: Koordinaten in f(x) einsetzen.\n> In Worten: Du brauchst so viele Punkte, wie Parameter unbekannt sind. Für a · x² + c sind das zwei.\n\n**Mit Technologie:** In GeoGebra (CAS) schreibst du f(x):=a*x^2+c und dann Löse({f(0)=10, f(20)=0},{a,c}). Im TI-Nspire (Calculator) lautet der Befehl solve(c=10 and a*20^2+c=0,{a,c}). So kannst du auch a · x² + b · x + c aus drei Punkten bestimmen, mit drei Gleichungen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Funktionsgleichungen aufstellen",
+    "aufgaben": [
+     "m3-qf3-punkte",
+     "m3-qf3-tunnel",
+     "m3-qf3-kugel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild qf-ueberblick]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0, der Graph ist eine Parabel.\n> Scheitel: xₛ = −[[b | 2 · a]], yₛ = f(xₛ). Die Symmetrieachse ist die senkrechte Gerade durch den Scheitel.\n\n| Parameter | Wirkung |\n| a > 0 bzw. a < 0 | nach oben bzw. nach unten offen |\n| a größer als 1 oder kleiner als −1 | schmaler als die Normalparabel |\n| a zwischen −1 und 1 | breiter als die Normalparabel |\n| b = 0 | Scheitel auf der y-Achse |\n| c | Schnittpunkt mit der y-Achse, denn f(0) = c |\n\nDer Scheitel liegt immer in der Mitte zwischen zwei Stellen mit gleichem Funktionswert. Parameter bestimmst du, indem du bekannte Punkte einsetzt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-qf-st-zuord",
+     "m3-qf-st-luecke",
+     "m3-qf-st-scheitel",
+     "m3-qf-st-feuer"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-tr-grund",
   "m": 3,
   "v": 1,

@@ -1493,6 +1493,219 @@ PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Leihau
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# Q1  Quadratische Funktionen 1: Graph und Parameter (FA 3.1–3.3 für a · x² + c, FA 4.1 und 4.3), Johannes 27.12.2026, 11:39
+#     („Mache dann nichtlineare Fkt. (Quadratische Fkt. - da kannst du Querverbindungen zu Diskriminante machen - Indirekte
+#     Proportionalitätsfkt. - und auch Potenzfkt.)“, 11:40 Katalog FA 3). Ideen aus seinen Prüfungsfragen M3 und einem Übungsblatt
+#     (Wertetabelle und Graph, Scheitel berechnen, Gleichung aus Punkten). Eigene Kontexte, Bilder und Zahlen.
+#     Roter Faden: Springbrunnen h(x) = −0,5 · x² + 2 · x (Animation qfbrunnen), Animationen qfac (a und c) und qfabc (b), patch156.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**
+
+[[Klick]]
+
+[[Animation qfbrunnen]]
+
+| x in m | h(x) in m |
+| 0 | 0 |
+| 1 | 1,5 |
+| 2 | 2 |
+| 3 | 1,5 |
+| 4 | 0 |
+
+Das Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**. Die Funktion heißt **quadratische Funktion**, weil x quadriert vorkommt.
+
+In diesem Lernpfad lernst du, wie die Parameter a, b und c die Parabel formen und wie du den höchsten oder tiefsten Punkt findest.""")
+
+T('Die Normalparabel', """Die einfachste quadratische Funktion ist f(x) = x². **Wie sieht ihr Graph aus, und woran erkennst du sie in einer Tabelle?**
+
+[[Klick]]
+
+| x | f(x) = x² |
+| −3 | 9 |
+| −2 | 4 |
+| −1 | 1 |
+| 0 | 0 |
+| 1 | 1 |
+| 2 | 4 |
+| 3 | 9 |
+
+[[Bild qf-normal]]
+
+Der Graph heißt **Normalparabel**. Er ist symmetrisch zur y-Achse, weil zum Beispiel (−2)² = 2² = 4 ist. Sein tiefster Punkt ist der **Scheitel** S = (0 | 0).
+
+Bei einer linearen Funktion wächst f(x) bei jedem Schritt um dasselbe k. Bei x² ist das anders:
+
+[[Bild qf-zuwachs]]
+
+> **Quadratische Funktion**
+> f(x) = a · x² + b · x + c mit a ≠ 0
+> In Worten: x kommt höchstens quadriert vor, und die Zahl vor x² ist nicht 0. Der Graph ist eine Parabel.
+
+In einer Tabelle mit gleich großen x-Schritten erkennst du eine quadratische Funktion daran, dass die Zuwächse selbst gleichmäßig wachsen oder fallen.""")
+
+T('Der Parameter a', """Vor x² kann eine Zahl stehen, zum Beispiel 2 · x² oder −x². **Was bewirkt der Parameter a in f(x) = a · x²?**
+
+[[Klick]]
+
+| x | x² | 2 · x² | 0,5 · x² |
+| 0 | 0 | 0 | 0 |
+| 1 | 1 | 2 | 0,5 |
+| 2 | 4 | 8 | 2 |
+| 3 | 9 | 18 | 4,5 |
+
+Bei 2 · x² sind alle Werte doppelt so groß wie bei x²: Die Parabel steigt schneller und wird schmaler. Bei 0,5 · x² sind sie halb so groß: Die Parabel wird breiter. Bei −x² dreht sich das Vorzeichen um: Die Parabel ist nach unten offen.
+
+[[Bild qf-a]]
+
+[[Animation qfac]]
+
+> **Der Parameter a**
+> a > 0: nach oben offen. a < 0: nach unten offen.
+> a größer als 1 oder kleiner als −1: schmaler als die Normalparabel. a zwischen −1 und 1: breiter.
+> In Worten: Das Vorzeichen von a entscheidet über die Öffnung, der Betrag von a über die Breite.""")
+
+T('Der Parameter c', """Jetzt kommt zu x² noch eine Zahl dazu, zum Beispiel x² + 2 oder x² − 3. **Wie verändert c die Parabel in f(x) = a · x² + c?**
+
+[[Klick]]
+
+| x | x² | x² + 2 | x² − 3 |
+| 0 | 0 | 2 | −3 |
+| 1 | 1 | 3 | −2 |
+| 2 | 4 | 6 | 1 |
+| 3 | 9 | 11 | 6 |
+
+Jeder Wert ist um 2 größer bzw. um 3 kleiner. Die ganze Parabel wird nach oben bzw. nach unten verschoben, ihre Form bleibt gleich.
+
+[[Bild qf-c]]
+
+> **Der Parameter c**
+> f(x) = a · x² + c hat den Scheitel S = (0 | c).
+> In Worten: c verschiebt die Parabel senkrecht, c > 0 nach oben, c < 0 nach unten. Die Form bestimmt weiterhin a.
+
+**Achtung bei den Namen:** In Maturaaufgaben zu Potenzfunktionen heißt die Verschiebung oft b, also f(x) = a · x² + b. Gemeint ist dasselbe: der Funktionswert bei x = 0.""")
+
+A('Übung 1: Die Parameter a und c', ['m3-qf1-zuord', 'm3-qf1-tabelle', 'm3-qf1-luecke', 'm3-qf1-ablesen'])
+
+T('Scheitel und Symmetrieachse', """Zurück zum Springbrunnen mit h(x) = −0,5 · x² + 2 · x. Hier kommt auch ein Glied mit x vor, der Scheitel liegt nicht auf der y-Achse. **Wie findest du den höchsten Punkt, ohne eine lange Tabelle zu rechnen?**
+
+[[Klick]]
+
+[[Bild qf-scheitel]]
+
+Das Wasser ist bei x = 0 und bei x = 4 auf der Höhe 0. Weil die Parabel symmetrisch ist, liegt der Scheitel genau in der Mitte:
+
+~ xₛ = [[0 + 4 | 2]] = 2
+~ h(2) = −0,5 · 2² + 2 · 2 = 2
+
+Der Scheitel ist S = (2 | 2), die Symmetrieachse ist die senkrechte Gerade x = 2.
+
+> **Scheitel mit Symmetrie**
+> Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.
+> In Worten: Zwei Stellen mit gleicher Höhe suchen, die Mitte nehmen und einsetzen.
+
+Für eine Formel nimmst du die zwei Stellen, an denen f(x) = a · x² + b · x + c den Wert c hat. Das Herausheben kennst du von den quadratischen Gleichungen:
+
+~ a · x² + b · x + c = c | − c
+~ a · x² + b · x = 0
+~ x · (a · x + b) = 0
+~ x₁ = 0, x₂ = −[[b | a]]
+
+Die Mitte von 0 und −[[b | a]] ist die Hälfte davon:
+
+> **Scheitelformel**
+> xₛ = −[[b | 2 · a]] und yₛ = f(xₛ)
+> In Worten: Die x-Koordinate des Scheitels ist −b durch 2a. Die y-Koordinate bekommst du durch Einsetzen.
+
+Beim Springbrunnen ist a = −0,5 und b = 2, das ergibt wie oben:
+
+~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2
+
+**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x. Löse(h(x)=0) liefert {x = 0, x = 4}, die Mitte ist 2, und h(2) liefert 2. Als Schnelltrick zeigt Extremum(h) den Scheitel (2, 2) direkt. Im TI-Nspire (Calculator) schreibst du Define h(x)=-0.5x^2+2x, dann solve(h(x)=0,x) und h(2). In der Graphs-Applikation findest du den Scheitel unter Menü, Graph analysieren, Maximum (bei einer nach oben offenen Parabel Minimum).""")
+
+T('Der Parameter b', """In f(x) = a · x² + b · x + c gibt es noch den Parameter b. **Was passiert mit der Parabel, wenn du b veränderst?**
+
+[[Klick]]
+
+[[Animation qfabc]]
+
+Setz x = 0 ein: f(0) = a · 0² + b · 0 + c = c. Der Punkt (0 | c) liegt also immer auf der Parabel, egal wie a und b gewählt sind. Ändert sich b, wandert der Scheitel nach links oder rechts und dabei auch nach oben oder unten. Öffnung und Breite bleiben gleich, die bestimmt a.
+
+| Parameter | am Graphen |
+| a | Öffnung (Vorzeichen) und Breite |
+| b | Lage des Scheitels links oder rechts der y-Achse |
+| c | Schnittpunkt mit der y-Achse bei y = c |
+
+> **Die Parameter am Graphen**
+> c = f(0): Dort schneidet die Parabel die y-Achse.
+> b = 0: Der Scheitel liegt auf der y-Achse. Sonst liegt er links oder rechts davon.
+> In Worten: c liest du an der y-Achse ab, das Vorzeichen von a an der Öffnung, die Lage des Scheitels hängt von a und b ab.
+
+**Kurz nachgedacht:** Eine nach oben offene Parabel hat ihren Scheitel rechts von der y-Achse. Welches Vorzeichen hat b?
+
+[[Klick]]
+
+Es gilt xₛ = −[[b | 2 · a]] > 0 und a > 0. Das geht nur, wenn b negativ ist, so wie bei f(x) = x² − 4 · x + 3 mit dem Scheitel (2 | −1). Liegt der Scheitel rechts der y-Achse, haben a und b verschiedene Vorzeichen, liegt er links, haben sie dasselbe Vorzeichen.""")
+
+A('Übung 2: Scheitel und Parameter', ['m3-qf2-scheitel', 'm3-qf2-brunnen', 'm3-qf2-vorzeichen', 'm3-qf2-2aus5'])
+
+T('Parameter aus Punkten bestimmen', """Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht.
+
+[[Bild qf-bogen]]
+
+**Wie lautet die Funktionsgleichung des Bogens, und wie breit ist er in 4 m Höhe?**
+
+[[Klick]]
+
+Der Scheitel liegt auf der y-Achse, also ist b = 0 und f(x) = a · x² + c. Der Scheitel (0 | 10) liefert c = 10. Der rechte Fußpunkt (20 | 0) liefert a:
+
+~ a · 20² + 10 = 0
+~ 400 · a + 10 = 0 | − 10
+~ 400 · a = −10 | : 400
+~ a = −0,025
+
+Der Bogen hat die Gleichung f(x) = −0,025 · x² + 10. In 4 m Höhe gilt f(x) = 4:
+
+~ −0,025 · x² + 10 = 4 | − 10
+~ −0,025 · x² = −6 | : (−0,025)
+~ x² = 240 | ±√
+~ x₁ ≈ −15,49, x₂ ≈ 15,49
+
+[[Bild qf-l-bogen]]
+
+In 4 m Höhe ist der Bogen 2 · 15,49 ≈ 31 m breit.
+
+> **Parameter bestimmen**
+> Jeder bekannte Punkt liefert eine Gleichung: Koordinaten in f(x) einsetzen.
+> In Worten: Du brauchst so viele Punkte, wie Parameter unbekannt sind. Für a · x² + c sind das zwei.
+
+**Mit Technologie:** In GeoGebra (CAS) schreibst du f(x):=a*x^2+c und dann Löse({f(0)=10, f(20)=0},{a,c}). Im TI-Nspire (Calculator) lautet der Befehl solve(c=10 and a*20^2+c=0,{a,c}). So kannst du auch a · x² + b · x + c aus drei Punkten bestimmen, mit drei Gleichungen.""")
+
+A('Übung 3: Funktionsgleichungen aufstellen', ['m3-qf3-punkte', 'm3-qf3-tunnel', 'm3-qf3-kugel'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild qf-ueberblick]]
+
+> **Quadratische Funktion**
+> f(x) = a · x² + b · x + c mit a ≠ 0, der Graph ist eine Parabel.
+> Scheitel: xₛ = −[[b | 2 · a]], yₛ = f(xₛ). Die Symmetrieachse ist die senkrechte Gerade durch den Scheitel.
+
+| Parameter | Wirkung |
+| a > 0 bzw. a < 0 | nach oben bzw. nach unten offen |
+| a größer als 1 oder kleiner als −1 | schmaler als die Normalparabel |
+| a zwischen −1 und 1 | breiter als die Normalparabel |
+| b = 0 | Scheitel auf der y-Achse |
+| c | Schnittpunkt mit der y-Achse, denn f(0) = c |
+
+Der Scheitel liegt immer in der Mitte zwischen zwei Stellen mit gleichem Funktionswert. Parameter bestimmst du, indem du bekannte Punkte einsetzt.""")
+
+A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-luecke', 'm3-qf-st-scheitel', 'm3-qf-st-feuer'])
+PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Springbrunnen (Animation), Normalparabel und Zuwächse, Wirkung von a und c (Animation), Scheitel mit Symmetrie und Scheitelformel, Wirkung von b (Animation), Parameter aus Punkten bestimmen (Torbogen).',
+              'titel': 'Quadratische Funktionen: Graph und Parameter',
+              'beschr': 'Ein Springbrunnen spritzt im Bogen: Normalparabel, Wirkung der Parameter a, b und c, Scheitel und Symmetrieachse, Funktionsgleichung aus Punkten bestimmen, '
+                        'mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # 7  Trigonometrie 1: Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck (AG 4.1), Johannes 27.12.2026, 11:31
 #    („Und dann mache den Bereich Trigonometrie. Verwende meine OneNote Mitschriften, Skriptum (falls ich eines habe).
 #    Ziel ist nur, die Schüler gut auf die Zentralmatura vorzubereiten.“ Katalog: einfache Kontexte, kein Sinus-/Cosinussatz).
@@ -2043,6 +2256,9 @@ _PK_LISTE = [
   ('lf-modelle', 'Lineare Modelle und direkte Proportionalität',
    'Hausübung für etwa eine Woche: Umzugskosten, Drucker und eine proportionale Tabelle, Handytarife vergleichen, Messreihe beim Füllen eines Beckens, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (zwei Kerzen).',
    ['m3-pk-lf2-umzug', 'm3-pk-lf2-drucker', 'm3-pk-lf2-proptab', 'm3-pk-lf2-handy', 'm3-pk-lf2-becken', 'm3-pk-lf2-2aus5', 'm3-pk-lf2-zuord', 'm3-pk-lf2-kerzen']),
+  ('qf-graph', 'Quadratische Funktionen: Graph und Parameter',
+   'Hausübung für etwa eine Woche: Wertetabelle, Scheitel berechnen, Parameter aus Punkten, Symmetrie nutzen, drei Typ-1-Aufgaben zur Wirkung der Parameter und eine Typ-2-Aufgabe (Brückenbogen).',
+   ['m3-pk-qf1-tabelle', 'm3-pk-qf1-scheitel', 'm3-pk-qf1-param', 'm3-pk-qf1-symm', 'm3-pk-qf1-zuord', 'm3-pk-qf1-2aus5', 'm3-pk-qf1-luecke', 'm3-pk-qf1-t2']),
   ('tr-grund', 'Trigonometrie: Sinus, Cosinus und Tangens',
    'Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).',
    ['m3-pk-tr1-seiten', 'm3-pk-tr1-winkel', 'm3-pk-tr1-baum', 'm3-pk-tr1-rutsche', 'm3-pk-tr1-dreieck', 'm3-pk-tr1-zuord', 'm3-pk-tr1-2aus5', 'm3-pk-tr1-t2']),
