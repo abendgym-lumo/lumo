@@ -580,6 +580,24 @@
   ]
  },
  {
+  "id": "pk-m4-ex-zeit",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Zeiten berechnen und die Basis e",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Zeiten berechnen und die Basis e“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben (Verdopplung und Halbierung, Knochenfunde, Umrechnen in die e-Form, Bakterien, Medikament), dann Typ 1 zur Basis e und zu Halbwertszeiten und eine Typ-2-Aufgabe.",
+  "aufgaben": [
+   "m4-pk-ex4-tau",
+   "m4-pk-ex4-c14",
+   "m4-pk-ex4-umrechnen",
+   "m4-pk-ex4-bakterien",
+   "m4-pk-ex4-medikament",
+   "m4-pk-ex4-2aus5",
+   "m4-pk-ex4-luecke",
+   "m4-pk-ex4-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
