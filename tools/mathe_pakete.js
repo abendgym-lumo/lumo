@@ -274,10 +274,10 @@
  {
   "id": "pk-m1-ganz",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Bei Änderungen wird auch die Rechnung angeschrieben.",
+  "v": 3,
+  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
   "titel": "Übung: Rechnen mit ganzen Zahlen",
-  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
+  "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
   "aufgaben": [
    "m1-pk-gz-strich",
    "m1-pk-gz-punkt",
@@ -293,10 +293,10 @@
  {
   "id": "pk-m1-bruch",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
   "titel": "Übung: Brüche und Dezimalzahlen",
-  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
   "aufgaben": [
    "m1-pk-br-kuerzen",
    "m1-pk-br-strich",
@@ -313,8 +313,8 @@
  {
   "id": "pk-m1-mengen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
   "titel": "Übung: Zahlenmengen",
   "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
   "aufgaben": [
@@ -332,8 +332,8 @@
  {
   "id": "pk-m1-prozent",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.",
   "titel": "Übung: Prozentrechnen",
   "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).",
   "aufgaben": [
@@ -347,6 +347,26 @@
    "m1-pk-pr-2aus5",
    "m1-pk-pr-miete",
    "m1-pk-pr-verein"
+  ]
+ },
+ {
+  "id": "pk-m1-terme",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Terme aufstellen und vereinfachen",
+  "beschr": "Passt zum Lernpfad „Terme aufstellen und vereinfachen“. Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).",
+  "aufgaben": [
+   "m1-pk-te-serie",
+   "m1-pk-te-klammer",
+   "m1-pk-te-text",
+   "m1-pk-te-einsetzen",
+   "m1-pk-te-rad",
+   "m1-pk-te-zaun",
+   "m1-pk-te-zuord",
+   "m1-pk-te-2aus5",
+   "m1-pk-te-fest",
+   "m1-pk-te-kalender"
   ]
  },
  {

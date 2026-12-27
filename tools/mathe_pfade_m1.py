@@ -284,7 +284,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
 A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
                         'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
@@ -316,6 +316,20 @@ Nein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die 
 
 T('Was ein Bruch bedeutet', """Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**
 
+[[Bild br-pz-ganz]]
+
+[[Klick]]
+
+Jede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:
+
+[[Bild br-pz-schnitt]]
+
+[[Klick]]
+
+Jede Person hat dann drei Stücke auf dem Teller:
+
+[[Bild br-pz-teller]]
+
 [[Klick]]
 
 Jede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:
@@ -340,7 +354,11 @@ Zuerst teilen, dann vervielfachen:
 ~ 2 400 : 4 = 600
 ~ 600 · 3 = 1 800
 
-[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800.""")
+[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.
+
+> **„von“ heißt „mal“**
+> ~ [[a | b]] von G = [[a | b]] · G
+> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40.""")
 
 T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
 
@@ -400,6 +418,8 @@ T('Brüche multiplizieren', """Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 
 
 [[Klick]]
 
+Gesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].
+
 [[Bild br-mal]]
 
 6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:
@@ -436,7 +456,23 @@ Durch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht
 [[Klick]]
 
 ~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]
-~ = [[15 | 8]]""")
+~ = [[15 | 8]]
+
+**Stimmt das? „Mal macht größer, durch macht kleiner.“**
+
+[[Klick]]
+
+Nein, das ist ein weit verbreiteter Irrtum. Es kommt auf die zweite Zahl an:
+
+| Rechnung | [[+]] Ergebnis | [[++]] verglichen mit 12 |
+| 12 · 2 | 24 | größer |
+| 12 · [[1 | 2]] | 6 | **kleiner** |
+| 12 : 2 | 6 | kleiner |
+| 12 : [[1 | 2]] | 24 | **größer** |
+
+[[Klick]]
+
+Bei positiven Zahlen gilt: Multiplizierst du mit einer Zahl **unter 1**, wird es kleiner. Dividierst du durch eine Zahl **unter 1**, wird es größer.""")
 
 A('Übung 2: Mit Brüchen rechnen', ['m1-br2-strich', 'm1-br2-punkt', 'm1-br2-torte', 'm1-br2-2aus5'])
 
@@ -501,17 +537,17 @@ A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
-| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |
+| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
 | mal | oben mal oben, unten mal unten |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
 
-**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
+**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -702,7 +738,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 1, 'neu': 'Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -754,7 +790,7 @@ T('Anteil, Prozentwert, Grundwert', """**Wie viel sind 30 % von 60 €?**
 
 [[Klick]]
 
-„Von“ heißt „mal“, wie bei den Brüchen:
+**„Von“ heißt „mal“**, wie bei den Brüchen:
 
 ~ 0,3 · 60 € = 18 €
 
@@ -910,10 +946,257 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 1, 'neu': 'Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 5  Terme (AG 1.2, AG 2.1, Matura-Kern)
+#    Animation termwert (zwei Terme als Streifen), Merkbox-Skizze mb-klam. Herausheben und binomische Formeln kommen in M2, Lernpfad 5.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Fitnessstudio verlangt einmal 30 € für die Anmeldung und dann 25 € pro Monat. **Wie viel zahlst du insgesamt für 4 Monate, für 10 Monate und für x Monate?**
+
+[[Klick]]
+
+| Monate | [[+]] Rechnung | [[++]] Kosten |
+| 4 | 30 + 25 · 4 | 130 € |
+| 10 | 30 + 25 · 10 | 280 € |
+| x | 30 + 25 · x | je nach x |
+
+[[Klick]]
+
+Die letzte Zeile gilt für jede Zahl von Monaten. Jemand rechnet weiter: 30 + 25 · x = 55 · x. **Stimmt das?**
+
+[[Klick]]
+
+Nein. Für 4 Monate wären das 55 · 4 = 220 €, richtig sind 130 €. Die 30 € zahlst du nur einmal und nicht jeden Monat. Was man zusammenfassen darf und was nicht, lernst du hier.
+
+**Wo kommt das bei der Matura vor?** Terme aufstellen, umformen und deuten gehört zu zwei Grundkompetenzen (AG 1.2 und AG 2.1). Fast jede Aufgabe mit einer Formel baut darauf auf.""")
+
+T('Variable und Term', """Das x von vorhin steht für eine Zahl, die noch nicht feststeht. So ein Buchstabe heißt **Variable**.
+
+> **Term**
+> Ein Term ist ein sinnvoller Rechenausdruck aus Zahlen, Variablen und Rechenzeichen.
+> Setzt du für die Variablen Zahlen ein, bekommst du den **Wert** des Terms.
+
+**Was davon ist ein Term?**
+
+| Ausdruck | [[+]] Term? |
+| 3 · x + 5 | ja |
+| 7 | ja, auch eine einzelne Zahl |
+| 5 + · x | nein, das ergibt keinen Sinn |
+| x + 2 = 9 | nein, das ist eine Gleichung |
+
+[[Klick]]
+
+Den Malpunkt vor einer Variablen oder einer Klammer lässt man oft weg:
+
+| kurz | [[+]] heißt |
+| 25x | 25 · x |
+| x | 1 · x |
+| −x | (−1) · x |
+| ab | a · b |
+| x² | x · x |
+
+[[Klick]]
+
+**Berechne den Wert von 2x² − x für x = −3.**
+
+[[Klick]]
+
+~ 2 · (−3)² − (−3) = 2 · 9 + 3
+~ = 21
+
+Zwischen 2 und x² steht ein unsichtbarer Malpunkt. Die negative Zahl kommt in Klammern.""")
+
+T('Vom Text zum Term', """Ein Heft kostet h Euro, ein Buch kostet b Euro. **Wie viel kosten 5 Hefte und 2 Bücher zusammen?**
+
+[[Klick]]
+
+~ 5 · h + 2 · b
+
+Wichtig ist, wofür der Buchstabe steht: h ist der **Preis** eines Hefts in Euro und nicht das Wort „Heft“. Eine Variable steht immer für eine Zahl.
+
+**Schreib als Term. Die gesuchte Zahl heißt x.**
+
+| Text | [[+]] Term |
+| um 5 mehr als x | x + 5 |
+| um 5 weniger als x | x − 5 |
+| das Dreifache von x | 3x |
+| die Hälfte von x | [[x | 2]] |
+| um 20 % mehr als x | 1,2x |
+| das Doppelte von x, vermehrt um 3 | 2x + 3 |
+| das Doppelte der Summe aus x und 3 | 2 · (x + 3) |
+
+[[Klick]]
+
+Bei den letzten beiden Zeilen macht die Klammer den Unterschied. Für x = 10 kommt einmal 23 heraus und einmal 26.
+
+> **So stellst du einen Term auf**
+> | Schritt | Was? |
+> | 1 | Schreib auf, wofür die Variable steht, mit Einheit. |
+> | 2 | Rechne zuerst mit einer echten Zahl. |
+> | 3 | Ersetze diese Zahl durch die Variable. |""")
+
+T('Terme deuten', """Bei einem Konzert kaufen E Erwachsene und K Kinder Karten. Erwachsene zahlen p Euro, Kinder die Hälfte. **Was bedeuten diese Terme?**
+
+| Term | [[+]] Bedeutung |
+| E + K | Zahl der Karten insgesamt |
+| E · p | Einnahmen von den Erwachsenen in Euro |
+| K · [[p | 2]] | Einnahmen von den Kindern in Euro |
+| E · p + K · [[p | 2]] | Einnahmen insgesamt in Euro |
+
+[[Klick]]
+
+Lies zuerst, wofür jeder Buchstabe steht. Dann prüfst du die Einheit: Personen mal Euro pro Person ergibt Euro.
+
+**Was wäre dann E + p?**
+
+[[Klick]]
+
+Das kann man rechnen, es ergibt aber keinen Sinn: Personen und Euro darf man nicht zusammenzählen.
+
+**Bei der Matura** musst du solche Terme aufstellen oder in Worten erklären. Dort sind oft auch Angaben dabei, die du nicht brauchst.""")
+
+A('Übung 1: Terme aufstellen und deuten', ['m1-te1-text', 'm1-te1-taxi', 'm1-te1-zuord', 'm1-te1-hotel'])
+
+T('Zwei Terme, derselbe Wert?', """**Ist 3x + 2 dasselbe wie 5x?** Jemand macht die Probe mit x = 1 und bekommt beide Male 5.
+
+[[Klick]]
+
+[[Animation termwert]]
+
+Für x = 1 ist der Wert zufällig gleich. Für x = 2 kommt einmal 8 heraus und einmal 10. Die beiden Terme sind also **nicht** gleichwertig.
+
+> **Äquivalente Terme**
+> Zwei Terme heißen **äquivalent** (gleichwertig), wenn sie für jede Zahl, die man einsetzt, denselben Wert haben.
+> Eine einzige Zahl mit verschiedenen Werten genügt als Gegenbeispiel.
+
+**Reicht eine Probe mit x = 1 als Beweis, dass zwei Terme äquivalent sind?**
+
+[[Klick]]
+
+Nein. Eine Probe kann nur zeigen, dass etwas falsch ist. Nimm dafür besser eine Zahl wie 2 oder 10, nicht 0 oder 1. Sicher bist du erst durch Umformen.""")
+
+T('Zusammenfassen', """Drei Pakete wiegen je x Kilogramm, dazu kommen zwei weitere gleiche Pakete. **Wie schwer sind alle zusammen?**
+
+[[Klick]]
+
+~ 3x + 2x = 5x
+
+Das geht, weil beide Teile Vielfache derselben Variablen sind. Man nennt sie **gleichartig**.
+
+> **Gleichartige Teile zusammenfassen**
+> ~ a · x + b · x = (a + b) · x
+> In Worten: Zähl die Zahlen vor x zusammen, das x bleibt. x, x² und Zahlen ohne x sind verschiedene Arten.
+
+**Fasse 7x − 4 − 2x + 9 zusammen.**
+
+[[Klick]]
+
+Das Rechenzeichen vor einem Teil gehört zu diesem Teil und wandert mit:
+
+~ 7x − 4 − 2x + 9 = 7x − 2x − 4 + 9
+~ = 5x + 5
+
+**Was lässt sich hier zusammenfassen?**
+
+| Term | [[+]] zusammengefasst |
+| 6x − x | 5x |
+| 4x + 3 | geht nicht |
+| x + x² | geht nicht |
+| 2a + 3b + a | 3a + 3b |
+| x · x | x² |
+| x + x | 2x |
+
+[[Klick]]
+
+Verwechsle die letzten beiden nicht: Für x = 5 ist x · x = 25, aber x + x = 10.""")
+
+A('Übung 2: Vergleichen und zusammenfassen', ['m1-te2-serie', 'm1-te2-probe', 'm1-te2-luecke', 'm1-te2-2aus5'])
+
+T('Klammern ausmultiplizieren', """Drei Personen kaufen je eine Karte um x Euro und ein Getränk um 4 Euro. **Schreib die Kosten auf zwei Arten.**
+
+[[Klick]]
+
+[[Bild term-klam]]
+
+Entweder du rechnest zuerst pro Person oder du rechnest Karten und Getränke getrennt:
+
+~ 3 · (x + 4) = 3 · x + 3 · 4
+~ = 3x + 12
+
+> **Ausmultiplizieren**
+> [[Bild mb-klam]]
+> ~ a · (b + c) = a · b + a · c
+> ~ a · (b − c) = a · b − a · c
+> In Worten: Die Zahl vor der Klammer wird mit **jedem** Teil in der Klammer multipliziert.
+
+**Multipliziere −2 · (3x − 5) aus.**
+
+[[Klick]]
+
+~ −2 · (3x − 5) = (−2) · 3x − (−2) · 5
+~ = −6x + 10
+
+Der häufigste Fehler ist, nur den ersten Teil zu multiplizieren: 3 · (x + 4) ist nicht 3x + 4.""")
+
+T('Ein Minus vor der Klammer', """Du zahlst mit einem 50-€-Schein. Die Ware kostet x Euro, dazu kommen 5 € Lieferung. **Wie viel bekommst du zurück?**
+
+[[Klick]]
+
+Beides wird abgezogen, die Ware und die Lieferung:
+
+~ 50 − (x + 5) = 50 − x − 5
+~ = 45 − x
+
+Mit einem Gutschein über 5 € kostet der Einkauf nur x − 5 Euro. **Wie viel bekommst du jetzt zurück?**
+
+[[Klick]]
+
+~ 50 − (x − 5) = 50 − x + 5
+~ = 55 − x
+
+Ziehst du x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.
+
+> **Minus vor der Klammer**
+> ~ a − (b + c) = a − b − c
+> ~ a − (b − c) = a − b + c
+> In Worten: Lässt du die Klammer weg, dreht sich in der Klammer jedes Rechenzeichen um. Steht ein Plus vor der Klammer, bleibt alles gleich.
+
+**Vereinfache 5x − 2 · (x − 3).**
+
+[[Klick]]
+
+~ 5x − 2 · (x − 3) = 5x − (2x − 6)
+~ = 5x − 2x + 6
+~ = 3x + 6
+
+**Mit Technologie:** In GeoGebra (CAS) vereinfacht die Eingabe Vereinfache(5x - 2(x - 3)) den Term. Beim TI-Nspire CAS heißt der Befehl expand(5x-2(x-3)). So kannst du dein Ergebnis kontrollieren.""")
+
+A('Übung 3: Klammern auflösen', ['m1-te3-serie', 'm1-te3-fehler', 'm1-te3-umfang', 'm1-te3-param'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
+| Variable | steht für eine Zahl, zum Beispiel für den Preis in Euro |
+| Term | Rechenausdruck ohne Gleichheitszeichen |
+| äquivalent | für jede Zahl derselbe Wert |
+| plus und minus | nur Gleichartiges zusammenfassen: 7x + 5 − 2x = 5x + 5 |
+| mal Klammer | jeden Teil: 3 · (x + 4) = 3x + 12 |
+| minus Klammer | Zeichen umdrehen: 9 − (x − 5) = 9 − x + 5 |
+| einsetzen | negative Zahlen in Klammern |
+
+**Typische Fehler:** 3x + 2 zu 5x zusammenfassen; x · x und x + x verwechseln; nur den ersten Teil der Klammer multiplizieren; bei einem Minus vor der Klammer das zweite Zeichen nicht umdrehen; „um 5 weniger als x“ als 5 − x schreiben.
+
+**So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin.""")
+
+A('Selbsttest', ['m1-te-st-positiv', 'm1-te-st-museum', 'm1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
+PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen (Animation), zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.',
+              'titel': 'Terme aufstellen und vereinfachen',
+              'beschr': 'Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen '
+                        '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -921,10 +1204,10 @@ PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 1, 'neu': 'Neu: Hunderterfeld (
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
   ('ganz', 'Rechnen mit ganzen Zahlen',
-   'Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).',
+   'Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, drei Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).',
    ['m1-pk-gz-strich', 'm1-pk-gz-punkt', 'm1-pk-gz-reihe', 'm1-pk-gz-lift', 'm1-pk-gz-einsetzen', 'm1-pk-gz-zuord', 'm1-pk-gz-2aus5', 'm1-pk-gz-differenz', 'm1-pk-gz-t2']),
   ('bruch', 'Brüche und Dezimalzahlen',
-   'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).',
+   'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, eine Typ-1-Aufgabe und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).',
    ['m1-pk-br-kuerzen', 'm1-pk-br-strich', 'm1-pk-br-punkt', 'm1-pk-br-dezimal', 'm1-pk-br-kochen', 'm1-pk-br-stunden', 'm1-pk-br-zuord', 'm1-pk-br-2aus5', 'm1-pk-br-rest', 'm1-pk-br-tank']),
   ('mengen', 'Zahlenmengen',
    'Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).',
@@ -932,10 +1215,13 @@ _PK_LISTE = [
   ('prozent', 'Prozentrechnen',
    'Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).',
    ['m1-pk-pr-serie', 'm1-pk-pr-tabelle', 'm1-pk-pr-faktor', 'm1-pk-pr-erde', 'm1-pk-pr-benzin', 'm1-pk-pr-steuer', 'm1-pk-pr-zuord', 'm1-pk-pr-2aus5', 'm1-pk-pr-miete', 'm1-pk-pr-verein']),
+  ('terme', 'Terme aufstellen und vereinfachen',
+   'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).',
+   ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': 2 if _kurz == 'ganz' else 1, 'neu': 'Fassung 2: Bei Änderungen wird auch die Rechnung angeschrieben.' if _kurz == 'ganz' else 'Neu: Hausübungspaket zum Lernpfad.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz == 'terme' else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

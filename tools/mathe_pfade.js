@@ -3,8 +3,8 @@
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 4,
+  "neu": "Fassung 4: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
@@ -99,8 +99,8 @@
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 3,
+  "neu": "Fassung 3: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -112,7 +112,7 @@
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40."
    },
    {
     "typ": "text",
@@ -137,12 +137,12 @@
    {
     "typ": "text",
     "titel": "Brüche multiplizieren",
-    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\nGesucht sind [[2 | 3]] **von** [[3 | 4]]. „Von“ heißt „mal“, also [[2 | 3]] **·** [[3 | 4]].\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
    },
    {
     "typ": "text",
     "titel": "Brüche dividieren",
-    "text": "Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**\n\n[[Klick]]\n\n[[Bild br-glas]]\n\nEs sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:\n\n~ 3 : [[1 | 4]] = 3 · 4\n~ = 12\n\nDurch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].\n\n> **Dividieren**\n> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]\n> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.\n\n**Berechne [[3 | 4]] : [[2 | 5]].**\n\n[[Klick]]\n\n~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]\n~ = [[15 | 8]]"
+    "text": "Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**\n\n[[Klick]]\n\n[[Bild br-glas]]\n\nEs sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:\n\n~ 3 : [[1 | 4]] = 3 · 4\n~ = 12\n\nDurch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].\n\n> **Dividieren**\n> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]\n> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.\n\n**Berechne [[3 | 4]] : [[2 | 5]].**\n\n[[Klick]]\n\n~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]\n~ = [[15 | 8]]\n\n**Stimmt das? „Mal macht größer, durch macht kleiner.“**\n\n[[Klick]]\n\nNein, das ist ein weit verbreiteter Irrtum. Es kommt auf die zweite Zahl an:\n\n| Rechnung | [[+]] Ergebnis | [[++]] verglichen mit 12 |\n| 12 · 2 | 24 | größer |\n| 12 · [[1 | 2]] | 6 | **kleiner** |\n| 12 : 2 | 6 | kleiner |\n| 12 : [[1 | 2]] | 24 | **größer** |\n\n[[Klick]]\n\nBei positiven Zahlen gilt: Multiplizierst du mit einer Zahl **unter 1**, wird es kleiner. Dividierst du durch eine Zahl **unter 1**, wird es größer."
    },
    {
     "typ": "aufgaben",
@@ -177,7 +177,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
@@ -195,8 +195,8 @@
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 2,
+  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -284,8 +284,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 2,
+  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -302,7 +302,7 @@
    {
     "typ": "text",
     "titel": "Anteil, Prozentwert, Grundwert",
-    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n„Von“ heißt „mal“, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
+    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n**„Von“ heißt „mal“**, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
    },
    {
     "typ": "text",
@@ -373,6 +373,102 @@
      "m1-pr-st-flug",
      "m1-pr-st-gehalt",
      "m1-pr-st-aktion"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-terme",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen (Animation), zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.",
+  "titel": "Terme aufstellen und vereinfachen",
+  "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Fitnessstudio verlangt einmal 30 € für die Anmeldung und dann 25 € pro Monat. **Wie viel zahlst du insgesamt für 4 Monate, für 10 Monate und für x Monate?**\n\n[[Klick]]\n\n| Monate | [[+]] Rechnung | [[++]] Kosten |\n| 4 | 30 + 25 · 4 | 130 € |\n| 10 | 30 + 25 · 10 | 280 € |\n| x | 30 + 25 · x | je nach x |\n\n[[Klick]]\n\nDie letzte Zeile gilt für jede Zahl von Monaten. Jemand rechnet weiter: 30 + 25 · x = 55 · x. **Stimmt das?**\n\n[[Klick]]\n\nNein. Für 4 Monate wären das 55 · 4 = 220 €, richtig sind 130 €. Die 30 € zahlst du nur einmal und nicht jeden Monat. Was man zusammenfassen darf und was nicht, lernst du hier.\n\n**Wo kommt das bei der Matura vor?** Terme aufstellen, umformen und deuten gehört zu zwei Grundkompetenzen (AG 1.2 und AG 2.1). Fast jede Aufgabe mit einer Formel baut darauf auf."
+   },
+   {
+    "typ": "text",
+    "titel": "Variable und Term",
+    "text": "Das x von vorhin steht für eine Zahl, die noch nicht feststeht. So ein Buchstabe heißt **Variable**.\n\n> **Term**\n> Ein Term ist ein sinnvoller Rechenausdruck aus Zahlen, Variablen und Rechenzeichen.\n> Setzt du für die Variablen Zahlen ein, bekommst du den **Wert** des Terms.\n\n**Was davon ist ein Term?**\n\n| Ausdruck | [[+]] Term? |\n| 3 · x + 5 | ja |\n| 7 | ja, auch eine einzelne Zahl |\n| 5 + · x | nein, das ergibt keinen Sinn |\n| x + 2 = 9 | nein, das ist eine Gleichung |\n\n[[Klick]]\n\nDen Malpunkt vor einer Variablen oder einer Klammer lässt man oft weg:\n\n| kurz | [[+]] heißt |\n| 25x | 25 · x |\n| x | 1 · x |\n| −x | (−1) · x |\n| ab | a · b |\n| x² | x · x |\n\n[[Klick]]\n\n**Berechne den Wert von 2x² − x für x = −3.**\n\n[[Klick]]\n\n~ 2 · (−3)² − (−3) = 2 · 9 + 3\n~ = 21\n\nZwischen 2 und x² steht ein unsichtbarer Malpunkt. Die negative Zahl kommt in Klammern."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Text zum Term",
+    "text": "Ein Heft kostet h Euro, ein Buch kostet b Euro. **Wie viel kosten 5 Hefte und 2 Bücher zusammen?**\n\n[[Klick]]\n\n~ 5 · h + 2 · b\n\nWichtig ist, wofür der Buchstabe steht: h ist der **Preis** eines Hefts in Euro und nicht das Wort „Heft“. Eine Variable steht immer für eine Zahl.\n\n**Schreib als Term. Die gesuchte Zahl heißt x.**\n\n| Text | [[+]] Term |\n| um 5 mehr als x | x + 5 |\n| um 5 weniger als x | x − 5 |\n| das Dreifache von x | 3x |\n| die Hälfte von x | [[x | 2]] |\n| um 20 % mehr als x | 1,2x |\n| das Doppelte von x, vermehrt um 3 | 2x + 3 |\n| das Doppelte der Summe aus x und 3 | 2 · (x + 3) |\n\n[[Klick]]\n\nBei den letzten beiden Zeilen macht die Klammer den Unterschied. Für x = 10 kommt einmal 23 heraus und einmal 26.\n\n> **So stellst du einen Term auf**\n> | Schritt | Was? |\n> | 1 | Schreib auf, wofür die Variable steht, mit Einheit. |\n> | 2 | Rechne zuerst mit einer echten Zahl. |\n> | 3 | Ersetze diese Zahl durch die Variable. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Terme deuten",
+    "text": "Bei einem Konzert kaufen E Erwachsene und K Kinder Karten. Erwachsene zahlen p Euro, Kinder die Hälfte. **Was bedeuten diese Terme?**\n\n| Term | [[+]] Bedeutung |\n| E + K | Zahl der Karten insgesamt |\n| E · p | Einnahmen von den Erwachsenen in Euro |\n| K · [[p | 2]] | Einnahmen von den Kindern in Euro |\n| E · p + K · [[p | 2]] | Einnahmen insgesamt in Euro |\n\n[[Klick]]\n\nLies zuerst, wofür jeder Buchstabe steht. Dann prüfst du die Einheit: Personen mal Euro pro Person ergibt Euro.\n\n**Was wäre dann E + p?**\n\n[[Klick]]\n\nDas kann man rechnen, es ergibt aber keinen Sinn: Personen und Euro darf man nicht zusammenzählen.\n\n**Bei der Matura** musst du solche Terme aufstellen oder in Worten erklären. Dort sind oft auch Angaben dabei, die du nicht brauchst."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Terme aufstellen und deuten",
+    "aufgaben": [
+     "m1-te1-text",
+     "m1-te1-taxi",
+     "m1-te1-zuord",
+     "m1-te1-hotel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Terme, derselbe Wert?",
+    "text": "**Ist 3x + 2 dasselbe wie 5x?** Jemand macht die Probe mit x = 1 und bekommt beide Male 5.\n\n[[Klick]]\n\n[[Animation termwert]]\n\nFür x = 1 ist der Wert zufällig gleich. Für x = 2 kommt einmal 8 heraus und einmal 10. Die beiden Terme sind also **nicht** gleichwertig.\n\n> **Äquivalente Terme**\n> Zwei Terme heißen **äquivalent** (gleichwertig), wenn sie für jede Zahl, die man einsetzt, denselben Wert haben.\n> Eine einzige Zahl mit verschiedenen Werten genügt als Gegenbeispiel.\n\n**Reicht eine Probe mit x = 1 als Beweis, dass zwei Terme äquivalent sind?**\n\n[[Klick]]\n\nNein. Eine Probe kann nur zeigen, dass etwas falsch ist. Nimm dafür besser eine Zahl wie 2 oder 10, nicht 0 oder 1. Sicher bist du erst durch Umformen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zusammenfassen",
+    "text": "Drei Pakete wiegen je x Kilogramm, dazu kommen zwei weitere gleiche Pakete. **Wie schwer sind alle zusammen?**\n\n[[Klick]]\n\n~ 3x + 2x = 5x\n\nDas geht, weil beide Teile Vielfache derselben Variablen sind. Man nennt sie **gleichartig**.\n\n> **Gleichartige Teile zusammenfassen**\n> ~ a · x + b · x = (a + b) · x\n> In Worten: Zähl die Zahlen vor x zusammen, das x bleibt. x, x² und Zahlen ohne x sind verschiedene Arten.\n\n**Fasse 7x − 4 − 2x + 9 zusammen.**\n\n[[Klick]]\n\nDas Rechenzeichen vor einem Teil gehört zu diesem Teil und wandert mit:\n\n~ 7x − 4 − 2x + 9 = 7x − 2x − 4 + 9\n~ = 5x + 5\n\n**Was lässt sich hier zusammenfassen?**\n\n| Term | [[+]] zusammengefasst |\n| 6x − x | 5x |\n| 4x + 3 | geht nicht |\n| x + x² | geht nicht |\n| 2a + 3b + a | 3a + 3b |\n| x · x | x² |\n| x + x | 2x |\n\n[[Klick]]\n\nVerwechsle die letzten beiden nicht: Für x = 5 ist x · x = 25, aber x + x = 10."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Vergleichen und zusammenfassen",
+    "aufgaben": [
+     "m1-te2-serie",
+     "m1-te2-probe",
+     "m1-te2-luecke",
+     "m1-te2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Klammern ausmultiplizieren",
+    "text": "Drei Personen kaufen je eine Karte um x Euro und ein Getränk um 4 Euro. **Schreib die Kosten auf zwei Arten.**\n\n[[Klick]]\n\n[[Bild term-klam]]\n\nEntweder du rechnest zuerst pro Person oder du rechnest Karten und Getränke getrennt:\n\n~ 3 · (x + 4) = 3 · x + 3 · 4\n~ = 3x + 12\n\n> **Ausmultiplizieren**\n> [[Bild mb-klam]]\n> ~ a · (b + c) = a · b + a · c\n> ~ a · (b − c) = a · b − a · c\n> In Worten: Die Zahl vor der Klammer wird mit **jedem** Teil in der Klammer multipliziert.\n\n**Multipliziere −2 · (3x − 5) aus.**\n\n[[Klick]]\n\n~ −2 · (3x − 5) = (−2) · 3x − (−2) · 5\n~ = −6x + 10\n\nDer häufigste Fehler ist, nur den ersten Teil zu multiplizieren: 3 · (x + 4) ist nicht 3x + 4."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Minus vor der Klammer",
+    "text": "Du zahlst mit einem 50-€-Schein. Die Ware kostet x Euro, dazu kommen 5 € Lieferung. **Wie viel bekommst du zurück?**\n\n[[Klick]]\n\nBeides wird abgezogen, die Ware und die Lieferung:\n\n~ 50 − (x + 5) = 50 − x − 5\n~ = 45 − x\n\nMit einem Gutschein über 5 € kostet der Einkauf nur x − 5 Euro. **Wie viel bekommst du jetzt zurück?**\n\n[[Klick]]\n\n~ 50 − (x − 5) = 50 − x + 5\n~ = 55 − x\n\nZiehst du x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.\n\n> **Minus vor der Klammer**\n> ~ a − (b + c) = a − b − c\n> ~ a − (b − c) = a − b + c\n> In Worten: Lässt du die Klammer weg, dreht sich in der Klammer jedes Rechenzeichen um. Steht ein Plus vor der Klammer, bleibt alles gleich.\n\n**Vereinfache 5x − 2 · (x − 3).**\n\n[[Klick]]\n\n~ 5x − 2 · (x − 3) = 5x − (2x − 6)\n~ = 5x − 2x + 6\n~ = 3x + 6\n\n**Mit Technologie:** In GeoGebra (CAS) vereinfacht die Eingabe Vereinfache(5x - 2(x - 3)) den Term. Beim TI-Nspire CAS heißt der Befehl expand(5x-2(x-3)). So kannst du dein Ergebnis kontrollieren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Klammern auflösen",
+    "aufgaben": [
+     "m1-te3-serie",
+     "m1-te3-fehler",
+     "m1-te3-umfang",
+     "m1-te3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Variable | steht für eine Zahl, zum Beispiel für den Preis in Euro |\n| Term | Rechenausdruck ohne Gleichheitszeichen |\n| äquivalent | für jede Zahl derselbe Wert |\n| plus und minus | nur Gleichartiges zusammenfassen: 7x + 5 − 2x = 5x + 5 |\n| mal Klammer | jeden Teil: 3 · (x + 4) = 3x + 12 |\n| minus Klammer | Zeichen umdrehen: 9 − (x − 5) = 9 − x + 5 |\n| einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** 3x + 2 zu 5x zusammenfassen; x · x und x + x verwechseln; nur den ersten Teil der Klammer multiplizieren; bei einem Minus vor der Klammer das zweite Zeichen nicht umdrehen; „um 5 weniger als x“ als 5 − x schreiben.\n\n**So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-te-st-positiv",
+     "m1-te-st-museum",
+     "m1-te-st-luecke",
+     "m1-te-st-strom",
+     "m1-te-st-raten"
     ]
    }
   ]
