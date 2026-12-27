@@ -6587,6 +6587,22 @@ ANIM.kombi={unter:'Gegeben sind [[→a]] = [[vek 4; 1]], [[→b]] = [[vek 1; −
   const c=animCtl(box);const bt=animBtn(c,LB[0],()=>{st=st>=5?0:st+1;bt.textContent=LB[st];mal()});bt.classList.add('pri');mal()}};
 
 /* Bilder patch162: Gegenvektor, Lösungsskizzen, a − 2b + c, Weg im Parkettmuster */
+/* ---------- patch173 (Johannes 27.12., 20:04: „Beispiel mit einer Kräftesumme oder zwei verschiedene Teilwege, wo man die Vektoren zusammenhängen muss“):
+   Lösungsskizzen für m4-pk-rp-k4 (drei Kräfte an einer Kiste) und m4-pk-rp-k5 (Bootsfahrt in zwei Teilwegen) ---------- */
+function vkLsg173(n){let s='';const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cc='#7d3c98',cr='#c0392b',cg='#1e8449';
+  const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
+  if(n==='rp-kraefte-lsg'){const F=vkGitter({x0:-5,x1:6,y0:-4,y1:6,u:27,ox:34,oy:286}),X=F.X,Y=F.Y;s+=F.s;const P=[0,0],A=[3,1],B=[2,5],C=[4,3],D=[-4,-3];
+    s+=`<rect x="${f1(X(0)-9)}" y="${f1(Y(0)-9)}" width="18" height="18" fill="#d7b98e" stroke="#8a6d3b" stroke-width="1.4"/>`;
+    s+=vkPf(X,Y,P,D,cc,3,'8 5')+vkPf(X,Y,P,A,ca,3.2)+vkPf(X,Y,A,B,cb,3.2)+vkPf(X,Y,B,C,cg,3.2)+vkPf(X,Y,P,C,cr,3.8);
+    s+=nm(X(2.75),Y(0.14),'F₁',ca,{s:15})+nm(X(2.5)-12,Y(3)+4,'F₂',cbt,{a:'end'})+nm(X(3)+14,Y(4)-6,'F₃',cg,{a:'start'})+nm(X(3.6),Y(1.6),'F',cr,{a:'start'})+nm(X(-2)-12,Y(-1.5)+4,'F₄',cc,{a:'end'});
+    s+=abT(X(6),Y(-4)-6,'1 Kästchen = 10 N',{s:12,a:'end',c:'#555'});return s}
+  if(n==='rp-boot-lsg'){const F=vkGitter({x0:0,x1:8,y0:0,y1:9,u:28,ox:34,oy:284}),X=F.X,Y=F.Y;s+=F.s;const B=[2,1],U=[7,4],Z=[5,8];
+    s+=vkPf(X,Y,B,U,ca,3.2)+vkPf(X,Y,U,Z,cb,3.2)+vkPf(X,Y,B,Z,cr,3.8);
+    s+=nm(X(4.5)+6,Y(2.5)+22,'u',ca)+nm(X(6)+14,Y(6)+4,'v',cbt,{a:'start'})+nm(X(3.5)-12,Y(4.5)+2,'BZ',cr,{a:'end'});
+    s+=vkPkt(X,Y,B,'B','#222','ul')+vkPkt(X,Y,Z,'Z','#222','o');
+    s+=abT(X(8),Y(9)-8,'1 Kästchen = 100 m',{s:12,a:'end',c:'#555'});return s}
+  return s}
+
 function vkBild162(n){let s='';const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cc='#7d3c98',cr='#c0392b',cg='#1e8449';
   const nm=(x,y,t,c,o)=>vkName(x,y,t,Object.assign({s:16,c,b:1},o||{}));
   if(n==='gegenvektor'){const F=vkGitter({x0:2,x1:7,y0:3,y1:8,u:40,ox:34,oy:236}),X=F.X,Y=F.Y;s+=F.s;const B=[5,4],C=[4,7];
@@ -10854,6 +10870,8 @@ const BILDER={
  'mb-tr-steigung':{w:300,h:175,mw:300,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},
  'mb-tr-raum':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
+ 'rp-kraefte-lsg':{w:360,h:300,mw:360,alt:'Lösungsskizze im Gitter, 1 Kästchen 10 Newton: An der Kiste im Ursprung beginnt F1 (blau) bis (3 | 1), daran hängt F2 (gelb) bis (2 | 5), daran F3 (grün) bis (4 | 3). Die rote Gesamtkraft F führt von der Kiste direkt nach (4 | 3), das ist (40; 30). Gestrichelt violett F4 in die Gegenrichtung bis (−4 | −3).',svg:()=>vkLsg173('rp-kraefte-lsg')},
+ 'rp-boot-lsg':{w:290,h:300,mw:290,alt:'Lösungsskizze im Gitter, 1 Kästchen 100 m: Von der Boje B (2 | 1) führt u (blau) nach (7 | 4), daran hängt v (gelb) bis zum Ziel Z (5 | 8). Der rote Vektor BZ führt direkt von B nach Z, das ist (3; 7).',svg:()=>vkLsg173('rp-boot-lsg')},
  'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
  gegenvektor:{w:370,h:262,mw:370,alt:'Die Punkte B (5 | 4) und C (4 | 7). Der gelbe Vektor BC führt von B nach C, der violette Vektor CB von C nach B. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen. BC gleich C minus B gleich (−1; 3), CB gleich B minus C gleich (1; −3), also CB gleich minus BC.',svg:()=>vkBild162('gegenvektor')},
  'pp-para-lsg':{w:390,h:262,mw:390,alt:'Lösungsskizze: Parallelogramm ABCD mit A (−1 | 1), C (6 | 3) und D (1 | 4). Der blaue Vektor DC wird an A angehängt (gestrichelt) und endet im gesuchten Eckpunkt B (4 | 0).',svg:()=>vkBild162('pp-para-lsg')},

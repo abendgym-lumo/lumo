@@ -2708,7 +2708,7 @@ for _kurz, _titel, _zus, _ids in [
    ['m4-pk-pp-vektor', 'm4-pk-pp-schaft', 'm4-pk-pp-k1', 'm4-pk-pp-k2', 'm4-pk-pp-k3', 'm4-pk-pp-ablesen', 'm4-pk-pp-2aus5', 'm4-pk-pp-luecke', 'm4-pk-pp-zuord', 'm4-pk-pp-param', 'm4-pk-pp-t2']),
   ('rechnen', 'Rechnen mit Vektoren',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Vektoren im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
-   ['m4-pk-rp-linear', 'm4-pk-rp-mitte', 'm4-pk-rp-k1', 'm4-pk-rp-k2', 'm4-pk-rp-k3', 'm4-pk-rp-gitter', 'm4-pk-rp-2aus5', 'm4-pk-rp-luecke', 'm4-pk-rp-teilung', 'm4-pk-rp-param', 'm4-pk-rp-t2']),
+   ['m4-pk-rp-linear', 'm4-pk-rp-mitte', 'm4-pk-rp-k1', 'm4-pk-rp-k2', 'm4-pk-rp-k3', 'm4-pk-rp-k4', 'm4-pk-rp-k5', 'm4-pk-rp-gitter', 'm4-pk-rp-2aus5', 'm4-pk-rp-luecke', 'm4-pk-rp-teilung', 'm4-pk-rp-param', 'm4-pk-rp-t2']),
   ('normal', 'Länge, Parallelität und Orthogonalität',
    'Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Normalvektoren, Parallelität, Rechteck und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.',
    ['m4-pk-ln-laenge', 'm4-pk-ln-kipp', 'm4-pk-ln-k1', 'm4-pk-ln-k2', 'm4-pk-ln-k3', 'm4-pk-ln-2aus5', 'm4-pk-ln-param', 'm4-pk-ln-rechteck', 'm4-pk-ln-zuord', 'm4-pk-ln-luecke', 'm4-pk-ln-t2']),
@@ -2737,8 +2737,10 @@ for _p in PAKETE:
 # Johannes 27.12., 19:57: Weg mit Höhenunterschied passt nicht zur Karte, Aufgabe Bank am Feldweg im flachen Land
 for _p in PAKETE:
     if _p['id'] == 'pk-m4-rechnen':
-        _p['v'] = 4
-        _p['neu'] = 'Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). ' + _p['neu']
+        _p['v'] = 5
+        _p['neu'] = 'Fassung 5: zwei klassische Aufgaben zum Aneinanderhängen dazu (drei Kräfte an einer Kiste, Bootsfahrt in zwei Teilwegen, jeweils mit Lösungsskizze). Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). ' + _p['neu']
+        _p['beschr'] = _p['beschr'].replace('drei klassische Trainingsaufgaben (Serien und Textaufgabe)', 'fünf klassische Trainingsaufgaben (Serien, Textaufgabe, Kräftesumme und Teilwege)')
+        assert 'fünf klassische' in _p['beschr']
 # Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
 PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
                'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',
