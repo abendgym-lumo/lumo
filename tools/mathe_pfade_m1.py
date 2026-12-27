@@ -60,8 +60,10 @@ T('Worum geht es?', """Auf deinem Konto stehen −40 €. Du bekommst 100 € 
 
 | Buchung | Kontostand |
 | Anfang | −40 € |
-| + 100 € | 60 € |
-| − 85 € | −25 € |
+| + 100 € | [[+]] 60 € |
+| − 85 € | [[+]] −25 € |
+
+[[Klick]]
 
 Am nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**
 
@@ -84,11 +86,13 @@ T('Negative Zahlen auf der Zahlengeraden', """**Was ist kleiner: −8 oder −3?
 
 −8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.
 
-| Begriff | Beispiel |
+| Begriff | [[+]] Beispiel |
 | natürliche Zahlen ℕ | 0, 1, 2, 3, … |
 | ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |
 | Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |
 | Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |
+
+[[Klick]]
 
 Für den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.
 
@@ -106,12 +110,14 @@ T('Addieren und Subtrahieren', """Plus und Minus sind Wege auf der Zahlengeraden
 
 Das Muster in der Tabelle zeigt, warum es nach rechts geht:
 
-| Rechnung | Ergebnis |
+| Rechnung | [[+]] Ergebnis |
 | 5 − 2 | 3 |
 | 5 − 1 | 4 |
 | 5 − 0 | 5 |
 | 5 − (−1) | 6 |
 | 5 − (−2) | 7 |
+
+[[Klick]]
 
 Du ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.
 
@@ -162,12 +168,14 @@ T('Multiplizieren und Dividieren', """Vier Monate lang werden dir je 15 € abg
 
 Schau dir zuerst ein Muster mit kleineren Zahlen an:
 
-| Rechnung | Ergebnis |
+| Rechnung | [[+]] Ergebnis |
 | 2 · (−3) | −6 |
 | 1 · (−3) | −3 |
 | 0 · (−3) | 0 |
 | (−1) · (−3) | 3 |
 | (−2) · (−3) | 6 |
+
+[[Klick]]
 
 Von Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.
 
@@ -197,13 +205,17 @@ T('Hochzahlen und Vorzeichen', """Eine Hochzahl sagt, wie oft eine Zahl mit sich
 ~ −3² = −(3 · 3)
 ~ = −9
 
-Nein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3.
+[[Klick]]
 
-| Rechnung | Ergebnis |
+Nein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3. **Welche Vorzeichen haben diese Ergebnisse?**
+
+| Rechnung | [[+]] Ergebnis |
 | (−2)² | 4 |
 | (−2)³ | −8 |
 | (−2)⁴ | 16 |
 | (−2)⁵ | −32 |
+
+[[Klick]]
 
 > **Negative Zahl mit Hochzahl**
 > Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.
@@ -272,7 +284,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
 A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
                         'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
@@ -287,10 +299,12 @@ T('Worum geht es?', """Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht 
 
 [[Klick]]
 
-| Ausgabe | Rechnung | Betrag |
+| Ausgabe | [[+]] Rechnung | [[++]] Betrag |
 | Miete | 2 400 : 3 | 800 € |
 | Lebensmittel | 2 400 : 4 | 600 € |
 | übrig | 2 400 − 1 400 | 1 000 € |
+
+[[Klick]]
 
 **Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?
 
@@ -309,9 +323,11 @@ Jede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:
 ~ 3 : 4 = [[3 | 4]]
 ~ = 0,75
 
-| Teil des Bruchs | Bedeutung bei [[3 | 4]] |
+| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |
 | Zähler (oben) | 3 Teile werden genommen |
 | Nenner (unten) | in 4 gleich große Teile wird geteilt |
+
+[[Klick]]
 
 Der Nenner ist nie 0, denn durch 0 kann man nicht dividieren.
 
@@ -435,11 +451,13 @@ Eine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hunde
 ~ 0,75 = [[75 | 100]] = [[3 | 4]]
 ~ 0,009 = [[9 | 1000]]
 
-| Bruch | Dezimalzahl | Art |
+| Bruch | [[+]] Dezimalzahl | [[++]] Art |
 | [[1 | 2]] | 0,5 | endlich |
 | [[3 | 8]] | 0,375 | endlich |
 | [[1 | 3]] | 0,[[.3]] | periodisch |
 | [[1 | 6]] | 0,1[[.6]] | periodisch |
+
+[[Klick]]
 
 Der Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.
 
@@ -459,11 +477,13 @@ T('Mit Dezimalzahlen rechnen und runden', """**Wie viel ist 0,3 · 0,2?** Viel
 
 Zwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.
 
-| Rechnung | So geht es im Kopf |
-| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |
-| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |
-| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |
-| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |
+| Rechnung | [[+]] Ergebnis | [[++]] im Kopf |
+| 3,45 · 10 | 34,5 | Komma eine Stelle nach rechts |
+| 3,45 : 100 | 0,0345 | Komma zwei Stellen nach links |
+| 6 : 0,5 | 12 | durch ein Halb heißt mal 2 |
+| 1,2 + 0,35 | 1,55 | Komma unter Komma |
+
+[[Klick]]
 
 **Runde 2,348 auf zwei Nachkommastellen.**
 
@@ -491,7 +511,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 1, 'neu': 'Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -538,7 +558,7 @@ Beim Subtrahieren kommt man manchmal unter 0. Dafür braucht man die negativen Z
 
 In der geschwungenen Klammer stehen die Zahlen der Menge. Man nennt sie **Elemente**. Die Punkte heißen: Es geht so weiter.
 
-| Zeichen | Bedeutung |
+| Zeichen | [[+]] Bedeutung |
 | 3 ∈ ℕ | 3 ist ein Element von ℕ |
 | −3 ∉ ℕ | −3 ist kein Element von ℕ |
 | −3 ∈ ℤ | −3 ist ein Element von ℤ |""")
@@ -559,11 +579,13 @@ Nein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man als
 
 Alle vier, denn jede lässt sich als Bruch schreiben:
 
-| Zahl | als Bruch |
+| Zahl | [[+]] als Bruch |
 | 0,7 | [[7 | 10]] |
 | −1,25 | −[[5 | 4]] |
 | 0,[[.3]] | [[1 | 3]] |
 | 6 | [[6 | 1]] |
+
+[[Klick]]
 
 Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen.""")
 
@@ -610,7 +632,7 @@ A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-z
 
 T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**
 
-| Rechnung | Beispiel | immer natürlich? |
+| Rechnung | [[+]] Beispiel | [[++]] immer natürlich? |
 | a + b | 2 + 5 = 7 | ja |
 | a · b | 2 · 5 = 10 | ja |
 | a − b | 2 − 5 = −3 | nein |
@@ -620,9 +642,11 @@ T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstab
 
 So gehst du vor:
 
-| Antwort | Was du brauchst |
+| Antwort | [[+]] Was du brauchst |
 | nein | ein Gegenbeispiel genügt |
 | ja | ein Grund, der für alle Zahlen gilt |
+
+[[Klick]]
 
 Dass 6 : 2 = 3 natürlich ist, ändert nichts am Nein. Gefragt ist, ob es **immer** klappt.
 
@@ -639,11 +663,13 @@ T('Zahlen, die kein Bruch sind', """Zwei Quadrate mit 1 m Seitenlänge werden z
 
 Das große Quadrat hat 2 m² Fläche. Gesucht ist also eine Zahl s mit s · s = 2. Probieren wir:
 
-| s | s · s |
+| s | [[+]] s · s |
 | 1,4 | 1,96 |
 | 1,5 | 2,25 |
 | 1,41 | 1,9881 |
 | 1,42 | 2,0164 |
+
+[[Klick]]
 
 Die Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schreibt √2. Ihre Dezimalzahl ist 1,41421… Sie endet nie und wird nie periodisch.
 
@@ -712,13 +738,15 @@ T('Was Prozent bedeutet', """„Prozent“ kommt vom lateinischen „pro centum�
 
 Diese Anteile solltest du auswendig kennen:
 
-| Prozent | Bruch | Dezimalzahl |
+| Prozent | [[+]] Bruch | [[++]] Dezimalzahl |
 | 1 % | [[1 | 100]] | 0,01 |
 | 10 % | [[1 | 10]] | 0,1 |
 | 20 % | [[1 | 5]] | 0,2 |
 | 25 % | [[1 | 4]] | 0,25 |
 | 50 % | [[1 | 2]] | 0,5 |
 | 75 % | [[3 | 4]] | 0,75 |
+
+[[Klick]]
 
 Selten kommt **Promille** vor: 1 ‰ = [[1 | 1000]] = 0,001.""")
 
@@ -754,12 +782,14 @@ Geh über 1 %:
 
 | Anteil | Betrag |
 | 45 % | 90 € |
-| 1 % | 90 € : 45 = 2 € |
-| 100 % | 100 · 2 € = 200 € |
+| 1 % | [[+]] 90 € : 45 = 2 € |
+| 100 % | [[+]] 100 · 2 € = 200 € |
+
+[[Klick]]
 
 Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
 
-| Gesucht | Rechnung |
+| Gesucht | [[+]] Rechnung |
 | Teil | 0,45 · 200 = 90 |
 | Prozentsatz | 90 : 200 = 0,45 |
 | Ganzes | 90 : 0,45 = 200 |""")
@@ -781,12 +811,14 @@ Nach dem Rabatt zahlst du noch 80 % des alten Preises:
 > ~ um p % weniger: Faktor 1 − [[p | 100]]
 > In Worten: Der alte Wert ist 100 % = 1. Du zählst die Änderung dazu oder ziehst sie ab.
 
-| Änderung | Faktor |
+| Änderung | [[+]] Faktor |
 | + 20 % | 1,2 |
 | + 3 % | 1,03 |
 | − 15 % | 0,85 |
 | − 2,5 % | 0,975 |
 | + 100 % | 2 |
+
+[[Klick]]
 
 Achte auf ein kleines Wort: „sinkt **um** 30 %“ heißt Faktor 0,7. „Sinkt **auf** 30 %“ heißt Faktor 0,3.""")
 
@@ -837,9 +869,11 @@ T('Absolute und relative Änderung', """Eine Miete steigt von 800 € auf 880 
 
 [[Klick]]
 
-| Änderung | Rechnung | Ergebnis |
+| Änderung | [[+]] Rechnung | [[++]] Ergebnis |
 | absolut | 880 − 800 | 80 € |
 | relativ | [[80 | 800]] = 0,1 | 10 % |
+
+[[Klick]]
 
 > **Zwei Arten von Änderung**
 > ~ absolut: neu − alt
