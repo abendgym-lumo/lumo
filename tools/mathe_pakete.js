@@ -525,8 +525,8 @@
  {
   "id": "pk-m4-rechnen",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: neuer Titel („Rechnen mit Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 4,
+  "neu": "Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). Fassung 3: neuer Titel („Rechnen mit Vektoren“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Rechnen mit Vektoren",
   "beschr": "Passt zum Lernpfad „Rechnen mit Vektoren“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 mit Vektoren im Gitter, Mittelpunkt, Teilungspunkt und Parameter und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [

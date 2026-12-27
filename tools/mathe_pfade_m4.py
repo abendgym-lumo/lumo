@@ -2734,6 +2734,11 @@ for _p in PAKETE:
     if _p['id'] in ('pk-m4-pfeile', 'pk-m4-rechnen'):
         _p['v'] = 3
         _p['neu'] = 'Fassung 3: neuer Titel („' + _p['titel'][7:] + '“), „Vektor“ statt „Pfeil“, Eingaben als Spaltenvektor bzw. Punkt. ' + PKNEU_M4
+# Johannes 27.12., 19:57: Weg mit Höhenunterschied passt nicht zur Karte, Aufgabe Bank am Feldweg im flachen Land
+for _p in PAKETE:
+    if _p['id'] == 'pk-m4-rechnen':
+        _p['v'] = 4
+        _p['neu'] = 'Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). ' + _p['neu']
 # Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
 PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
                'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',

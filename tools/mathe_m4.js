@@ -903,7 +903,7 @@
  fe:{2:[['0','2 · (−1) = −2 wird abgezogen: 2 − (−2) = 4.']],4:[['-4','−3 · 2 + 2 · (−1) = −6 − 2 = −8.']]},
  hint:'Zuerst die Vielfachen berechnen, dann koordinatenweise addieren.',
  lsg:'a) [[vek 4; 2]] + [[vek −1; 3]] = [[vek 3; 5]]\nb) [[vek 2; 1]] − [[vek −2; 6]] = [[vek 4; −5]]\nc) [[vek −6; −3]] + [[vek −2; 6]] = [[vek −8; 3]]'},
-{id:'m4-pk-rp-k3',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Bank am Wanderweg',text:'Ein Wanderweg führt geradlinig von der Hütte H = (2 | 1) zum Gipfel G = (14 | 10) (Angaben in 100 m). Nach einem Drittel des Weges steht eine Bank, genau in der Mitte des Weges ein Brunnen. Berechne die Lage von Bank und Brunnen.',
+{id:'m4-pk-rp-k3',typ:'tabelle',m:4,th:'Vektoren',stufe:'training',gk:'AG 3.3',ti:'Bank am Feldweg',text:'Im flachen Land führt ein Feldweg geradlinig vom Bauernhof H = (2 | 1) zum Gasthaus G = (14 | 10) (Angaben in 100 m). Nach einem Drittel des Weges steht eine Bank, genau in der Mitte des Weges ein Brunnen. Berechne die Lage von Bank und Brunnen.',
  tab:[['','x','y'],['Bank','?6','?4'],['Brunnen','?8','?5,5']],gen:0,
  fb:['H + [[1 | 3]] · [[→HG]]','H + [[1 | 3]] · [[→HG]]','(H + G) : 2','(H + G) : 2'],
  fe:{0:[['4','Das ist ein Drittel von [[→HG]]. Die Bank liegt bei H + [[1 | 3]] · [[→HG]] = [[vek 2 + 4; 1 + 3]].'],['10','Das ist nach zwei Dritteln des Weges. Nach einem Drittel: H + [[1 | 3]] · [[→HG]].']],2:[['6','Das ist die halbe Differenz. Der Brunnen liegt bei (2 + 14) : 2 = 8.']]},
