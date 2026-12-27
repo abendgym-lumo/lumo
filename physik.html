@@ -6200,6 +6200,88 @@ function vkAllgBild(){const ca='#1f4e9e',cc='#7d3c98',A=[46,128],B=[256,44],dx=B
   s+=vkName((A[0]+B[0])/2-8,(A[1]+B[1])/2-14,'AB',{s:16,c:ca,b:1,a:'end'})+vkName((A[0]+B[0])/2+nx+14,(A[1]+B[1])/2+ny+20,'BA',{s:16,c:cc,b:1,a:'start'});
   s+=vkPkt(X,Y,A,'A','#222','l')+vkPkt(X,Y,B,'B','#222','r');return s}
 
+/* ---------- patch167 (Wunsch Johannes 27.12., 19:20/19:23): allgemeine Skizzen in den Merkboxen der Vektor- und Geraden-Lernpfade ----------
+   BILDER 'mb-…' ohne Gitter und ohne Zahlen; Namen neben den Vektoren, keine Werte im Bild. mbN setzt Namen wie „a + b“ oder „2 · a“
+   aus Vektornamen (Teil mit → davor) und Text zusammen. */
+function mbF(u,ox,oy){return{X:x=>ox+x*u,Y:y=>oy-y*u}}
+const MBW=c=>/[A-ZÄÖÜ]/.test(c)?0.72:/[iltrfj]/.test(c)?0.33:/[₀-₉]/.test(c)?0.42:c==='·'?0.3:/[+−=]/.test(c)?0.6:/[0-9a-zäöü]/.test(c)?0.57:/\s/.test(c)?0.28:/[()|]/.test(c)?0.34:0.56;
+function mbN(x,y,parts,c,a){const s=16,ws=t=>[...t].reduce((w,ch)=>w+MBW(ch)*s,0);
+  const it=parts.map(p=>{const v=p[0]==='→',t=v?p.slice(1):p;return{v,t,ww:v?Math.max(ws(t),t.replace(/ /g,'').length*s*0.56)+2:ws(t)}});
+  const w=it.reduce((q,r)=>q+r.ww,0);let x0=a==='end'?x-w:a==='middle'?x-w/2:x,o='';
+  it.forEach(q=>{if(q.v)o+=vkName(x0,y,q.t,{s,c,b:1,a:'start'});else{const lead=q.t.match(/^\s*/)[0].length*0.28*s,tt=q.t.trim();if(tt)o+=svgT(x0+lead,y,tt,{s,c,b:1,a:'start',bg:'#fff'})}x0+=q.ww});return o}
+function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='#c0392b',cv='#7d3c98',gr='#9a9a9a';let s='';
+  const pf=(F,a,b,c,w,d)=>vkPf(F.X,F.Y,a,b,c,w||3.2,d),pk=(F,p,t,pos,c)=>vkPkt(F.X,F.Y,p,t,c||'#222',pos),li=(F,a,b,c,w,d)=>svgL(F.X(a[0]),F.Y(a[1]),F.X(b[0]),F.Y(b[1]),c,w||1.6,d);
+  const ad=(p,v,r)=>[p[0]+(r==null?1:r)*v[0],p[1]+(r==null?1:r)*v[1]];
+  if(n==='mb-verschieben'){const F=mbF(30,14,156),a=[2.8,1.3];
+    [[0.4,0.5],[3.4,2.6],[6.1,0.6]].forEach(P=>{s+=pf(F,P,ad(P,a),ca,3.2)+mbN(F.X(P[0]+1.4)-6,F.Y(P[1]+0.65)-10,['→a'],ca,'end')});return s}
+  if(n==='mb-punktplus'){const F=mbF(30,14,156),A=[0.8,0.8],B=[8.2,4.2];
+    s+=pf(F,A,B,ca,3.4)+mbN(F.X(4.5)-6,F.Y(2.5)-12,['→AB'],ca,'end')+pk(F,A,'A','ul')+pk(F,B,'B','r');return s}
+  if(n==='mb-addieren'){const F=mbF(30,14,156),A=[0.6,0.6],B=[5.4,1.2],C=[8.2,4.4];
+    s+=pf(F,A,B,ca)+pf(F,B,C,cb)+pf(F,A,C,cg,3.6)+mbN(F.X(3)+4,F.Y(0.9)+22,['→AB'],ca,'middle')+mbN(F.X(6.8)+12,F.Y(2.8)+6,['→BC'],cbt,'start')+mbN(F.X(4.4)-10,F.Y(2.5)-12,['→AC'],cg,'end');
+    s+=pk(F,A,'A','l')+pk(F,B,'B','r')+pk(F,C,'C','o');return s}
+  if(n==='mb-parallelogramm'){const F=mbF(30,14,156),A=[0.8,0.6],B=[5.6,1.0],C=[8.2,4.4],D=[3.4,4.0];
+    s+=`<polygon points="${[A,B,C,D].map(p=>f1(F.X(p[0]))+','+f1(F.Y(p[1]))).join(' ')}" fill="#fdebd0" opacity=".75"/>`;
+    s+=pf(F,A,B,ca)+pf(F,D,C,ca,3,'8 5')+pf(F,B,C,cb)+pf(F,A,D,cb,3,'8 5');
+    s+=mbN(F.X(3.2),F.Y(0.8)+22,['→AB'],ca,'middle')+mbN(F.X(6.9)+12,F.Y(2.7)+6,['→BC'],cbt,'start')+mbN(F.X(2.1)-12,F.Y(2.3)+6,['→BC'],cbt,'end');
+    s+=pk(F,A,'A','l')+pk(F,B,'B','r')+pk(F,C,'C','r')+pk(F,D,'D','o',cr);return s}
+  if(n==='mb-pgregel'){const F=mbF(30,14,156),P=[0.6,0.6],a=[5.2,0.6],b=[2.2,3.4],A=ad(P,a),B=ad(P,b),S=ad(A,b);
+    s+=`<polygon points="${[P,A,S,B].map(p=>f1(F.X(p[0]))+','+f1(F.Y(p[1]))).join(' ')}" fill="#f4f6f7"/>`;
+    s+=pf(F,A,S,cb,2.4,'7 5')+pf(F,B,S,ca,2.4,'7 5')+pf(F,P,A,ca)+pf(F,P,B,cb)+pf(F,P,S,cg,3.6);
+    s+=mbN(F.X(3.2),F.Y(0.9)+22,['→a'],ca,'middle')+mbN(F.X(1.7)-10,F.Y(2.3)+6,['→b'],cbt,'end')+mbN(F.X(4.4)+8,F.Y(2.6)+24,['→a',' + ','→b'],cg,'start');return s}
+  if(n==='mb-mehrere'){const F=mbF(30,14,156),P=[0.4,0.6],a=[3.4,0.4],b=[1.6,2.4],c=[2.8,1.0],A=ad(P,a),B=ad(A,b),C=ad(B,c);
+    s+=pf(F,P,A,ca)+pf(F,A,B,cb)+pf(F,B,C,cv)+pf(F,P,C,cg,3.6);
+    s+=mbN(F.X(2.1),F.Y(0.8)+22,['→a'],ca,'middle')+mbN(F.X(4.6)+10,F.Y(2.2)+8,['→b'],cbt,'start')+mbN(F.X(6.8)-4,F.Y(3.9)-12,['→c'],cv,'end')+mbN(F.X(0.2),F.Y(2.6),['→a',' + ','→b',' + ','→c'],cg,'start');return s}
+  if(n==='mb-vielfach'){const F=mbF(30,14,156),a=[2.4,0.9];
+    s+=pf(F,[0.6,3.6],ad([0.6,3.6],a),ca)+mbN(F.X(3.3)+8,F.Y(4.3)+4,['→a'],ca,'start');
+    s+=pf(F,[0.6,1.8],ad([0.6,1.8],a,2),ca,3.6)+mbN(F.X(5.6)+10,F.Y(3.5)+8,['2 · ','→a'],ca,'start');
+    s+=pf(F,[8.8,1.4],ad([8.8,1.4],a,-1),cv)+mbN(F.X(7.6)-4,F.Y(0.95)+24,['−','→a'],cv,'end');return s}
+  if(n==='mb-subtrahieren'){const F=mbF(30,14,156),P=[0.6,0.5],a=[5.6,1.0],b=[2.0,3.0],A=ad(P,a),B=ad(P,b);
+    s+=svgL(F.X(A[0]),F.Y(A[1]),F.X(A[0]+b[0]),F.Y(A[1]+b[1]),gr,1.2,'5 4')+svgL(F.X(B[0]),F.Y(B[1]),F.X(A[0]+b[0]),F.Y(A[1]+b[1]),gr,1.2,'5 4');
+    s+=pf(F,P,A,ca)+pf(F,P,B,cb)+pf(F,B,A,cr,3.6);
+    s+=mbN(F.X(3.4),F.Y(1.0)+22,['→a'],ca,'middle')+mbN(F.X(1.6)-10,F.Y(2.0)+6,['→b'],cbt,'end')+mbN(F.X(4.6)+8,F.Y(2.9)-6,['→a',' − ','→b'],cr,'start');
+    s+=pk(F,P,'','');return s}
+  if(n==='mb-mitte'){const F=mbF(30,14,156),A=[0.8,0.8],B=[8.4,4.2],M=[4.6,2.5];
+    s+=pf(F,A,B,ca,3)+mbN(F.X(2.6)+4,F.Y(1.6)+24,['→AB'],ca,'start')+pk(F,A,'A','ul')+pk(F,B,'B','r')+pk(F,M,'M','ol',cr);return s}
+  if(n==='mb-teilung'){const F=mbF(30,14,156),A=[0.8,0.8],B=[8.4,4.2],t=0.38,Xp=ad(A,[B[0]-A[0],B[1]-A[1]],t),off=[-0.22,0.5],A2=ad(A,off),X2=ad(Xp,off);
+    s+=pf(F,A,B,ca,3)+pf(F,A2,X2,cg,3.4)+mbN(F.X(6.2)+8,F.Y(3.2)+24,['→AB'],ca,'start')+mbN(F.X((A2[0]+X2[0])/2)-6,F.Y((A2[1]+X2[1])/2)-12,['t · ','→AB'],cg,'end');
+    s+=pk(F,A,'A','ul')+pk(F,B,'B','r')+pk(F,Xp,'X','ur',cg);return s}
+  if(n==='mb-laenge'){const F=mbF(30,14,156),P=[0.8,0.6],Q=[7.6,4.4],E=[7.6,0.6];
+    s+=li(F,P,E,'#d35400',2,'6 4')+li(F,E,Q,'#d35400',2,'6 4')+vkRW(F.X,F.Y,E,[-1,0],[0,1],'#d35400',11)+pf(F,P,Q,ca,3.4);
+    s+=mbN(F.X(4.2),F.Y(0.6)+22,['a₁'],'#a04000','middle')+mbN(F.X(7.6)+10,F.Y(2.5)+6,['a₂'],'#a04000','start')+mbN(F.X(4)-8,F.Y(2.6)-10,['→a'],ca,'end');return s}
+  if(n==='mb-parallel'){const F=mbF(30,14,156),a=[2.6,1.1];
+    s+=pf(F,[0.6,2.6],ad([0.6,2.6],a),ca)+mbN(F.X(1.9)-6,F.Y(3.15)-10,['→a'],ca,'end');
+    s+=pf(F,[2.6,0.4],ad([2.6,0.4],a,2.3),cb,3.4)+mbN(F.X(5.6)+10,F.Y(1.7)+22,['→b',' = r · ','→a'],cbt,'start');return s}
+  if(n==='mb-normal'){const F=mbF(30,14,156),O=[3.2,0.7],a=[5.2,1.8],b=[-1.2,3.4];
+    s+=vkRW(F.X,F.Y,O,a,b,cr,13)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,b),cb);
+    s+=mbN(F.X(5.8)+6,F.Y(1.6)+22,['→a'],ca,'start')+mbN(F.X(2.6)-10,F.Y(2.4)+6,['→b'],cbt,'end')+pk(F,O,'','');return s}
+  if(n==='mb-kipp'){const F=mbF(28,10,196),O=[4.6,3.0],a=[3.2,1.5],L=[-a[1],a[0]],R=[a[1],-a[0]];
+    s+=vkRW(F.X,F.Y,O,a,L,'#555',11)+vkRW(F.X,F.Y,O,a,R,'#555',11)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,L),cb)+pf(F,O,ad(O,R),cr)+pk(F,O,'','');
+    const q1=vkSpalte(F.X(7.8)+30,F.Y(4.5),['a₁','a₂'],ca,14),q2=vkSpalte(F.X(3.1)-30,F.Y(6.0)+8,['−a₂','a₁'],cbt,14),q3=vkSpalte(F.X(6.1)+32,F.Y(0.6),['a₂','−a₁'],cr,14);
+    s+=q1.s+q2.s+q3.s;return s}
+  if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);
+    s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
+    s+=pk(F,P,'P','ul')+mbN(F.X(3.1)-6,F.Y(1.85)-12,['→r'],ca,'end')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
+  if(n==='mb-zweipunkte'){const F=mbF(30,14,156),A=[1.6,1.2],B=[5.4,3.0],g0=ad(A,[B[0]-A[0],B[1]-A[1]],-0.35),g1=ad(A,[B[0]-A[0],B[1]-A[1]],1.75);
+    s+=li(F,g0,g1,'#333',2.2)+pf(F,A,B,ca,3.4)+pk(F,A,'A','ol')+pk(F,B,'B','ol')+mbN(F.X(3.7)+10,F.Y(2.0)+22,['→AB'],ca,'start')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
+  if(n==='mb-zweigl'){const F=mbF(26,10,146);
+    const lin=(P,d,t0,t1,c)=>li(F,ad(P,d,t0),ad(P,d,t1),c,2.2),nn=[-0.45,1];
+    s+=lin([0.6,1.6],[1,0.45],-0.3,4.6,'#333')+lin([0.6,0.2],[1,0.45],-0.3,4.6,'#555')+pf(F,[2.2,2.32],ad([2.2,2.32],nn,1.7),cg)+pf(F,[3.4,1.53],ad([3.4,1.53],nn,1.7),cg);
+    s+=svgT(F.X(2.6),164,'parallel',{s:14,a:'middle',c:'#444'});
+    const S=[8.6,2.6],d1=[1,0.5],d2=[-0.5,1];s+=lin(S,d1,-2.6,2.4,'#333')+lin(S,d2,-2.4,2.2,'#555')+vkRW(F.X,F.Y,S,d1,d2,'#555',10);
+    s+=pf(F,ad(S,d1,-1.6),ad(ad(S,d1,-1.6),[-0.5,1],1.5),cg)+pf(F,ad(S,d2,-1.6),ad(ad(S,d2,-1.6),[1,0.5],1.5),cg);
+    s+=svgT(F.X(8.6),164,'normal',{s:14,a:'middle',c:'#444'});return s}
+  if(n==='mb-kd'){const F=mbF(27,66,150),d=1.8,k=0.55,P=[0,d],u=2.4,T=[u,d+u*k],E=[u,d],N=[k*1.6,d-1.6];
+    s+=svgL(F.X(-1.2),F.Y(0),F.X(8),F.Y(0),'#222',1.4)+`<path d="M${f1(F.X(8)+5)},${f1(F.Y(0))} l-7,-3.5 v7 z" fill="#222"/>`+svgL(F.X(0),F.Y(-0.4),F.X(0),F.Y(4.8),'#222',1.4)+`<path d="M${f1(F.X(0))},${f1(F.Y(4.8)-5)} l-3.5,7 h7 z" fill="#222"/>`;
+    s+=svgT(F.X(8),F.Y(0)+16,'x',{s:13,a:'end',c:'#555'})+svgT(F.X(0)-8,F.Y(4.7)+4,'y',{s:13,a:'end',c:'#555'});
+    s+=li(F,[-1.2,d-1.2*k],[5.4,d+5.4*k],'#333',2.2)+li(F,P,E,'#d35400',2,'6 4')+li(F,E,T,'#d35400',2,'6 4')+pf(F,P,T,ca,3.4)+pf(F,P,N,cg,3.4);
+    s+=vkRW(F.X,F.Y,P,[1,k],[k,-1],'#555',11)+pk(F,P,'','');
+    s+=mbN(F.X(0)-8,F.Y(d)-8,['(0 | d)'],'#222','end')+mbN(F.X(u/2),F.Y(d)+20,['1'],'#a04000','middle')+mbN(F.X(u)+8,F.Y(d+u*k/2)+6,['k'],'#a04000','start')+mbN(F.X(1)-4,F.Y(d+k)-12,['→r'],ca,'end')+mbN(F.X(N[0])+8,F.Y(N[1])+2,['→n'],cg,'start');return s}
+  if(n==='mb-parnormal'){const F=mbF(30,14,156),d=[1,0.3],P=[0.3,2.4],Q=[0.3,0.6],S=[5.4,2.4+5.1*0.3],nd=[-0.3,1];
+    s+=li(F,ad(P,d,-0.2),ad(P,d,8.7),'#333',2.2)+li(F,ad(Q,d,-0.2),ad(Q,d,8.7),'#888',2,'8 5')+li(F,ad(S,nd,-3.4),ad(S,nd,1.0),cr,2.2)+vkRW(F.X,F.Y,S,d,nd,cr,10);
+    s+=pf(F,ad(P,d,0.8),ad(P,d,2.8),ca)+pf(F,ad(Q,d,1.4),ad(Q,d,3.4),ca)+pf(F,S,ad(S,d,2),ca);
+    s+=mbN(F.X(9),F.Y(P[1]+8.7*0.3)+20,['g'],'#333','end')+mbN(F.X(S[0]+nd[0])+8,F.Y(S[1]+nd[1])+12,['h'],cr,'start')+mbN(F.X(2.0)-4,F.Y(P[1]+1.7*0.3)-12,['→r'],ca,'end')+mbN(F.X(2.7)+4,F.Y(Q[1]+2.4*0.3)+24,['→r'],ca,'start')+mbN(F.X(6.4),F.Y(S[1]+0.3)+24,['→r'],ca,'middle');return s}
+  return s}
+
 ANIM.pfeil={unter:'Der Vektor [[vek 4; 2]] an verschiedenen Stellen im Plan. Er geht immer 4 Kästchen nach rechts und 2 nach oben. „▶ Verschieben“ verschiebt ihn, die grauen Kopien zeigen, wo er vorher war.',init(box){
   box.classList.add('par');const V=[4,2],G={x0:0,x1:11,y0:0,y1:7,u:40,ox:46,oy:312};let P=[1,2];let alt=[[6,0],[7,4]];let stufen=true;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -10642,6 +10724,25 @@ const BILDER={
    s+=vkName(X(3)+4,Y(1)+20,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+vkName(X(0.6)-8,Y(2.2),'b',{s:16,c:'#1e8449',b:1,a:'end'});
    s+=vkName(345,180,'a',{s:16,c:'#1f4e9e',b:1,a:'start'})+svgT(362,180,'·',{s:16,a:'start'})+vkName(373,180,'b',{s:16,c:'#1e8449',b:1,a:'start'})+svgT(389,180,'= 0',{s:16,a:'start'});return s}},
  /* M4 Vektoren (patch162, Wünsche Johannes 27.12.): Gegenvektor, Lösungsskizzen, a − 2b + c, Weg im Parkettmuster */
+ 'mb-verschieben':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: derselbe blaue Vektor a an drei Stellen, alle gleich lang, parallel und gleich gerichtet.',svg:()=>vkMB('mb-verschieben')},
+ 'mb-punktplus':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Punkte A und B, der blaue Vektor AB führt von A nach B.',svg:()=>vkMB('mb-punktplus')},
+ 'mb-addieren':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daran angehängt Vektor BC in gelb, die grüne Summe AC führt von A direkt nach C.',svg:()=>vkMB('mb-addieren')},
+ 'mb-parallelogramm':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Parallelogramm ABCD gegen den Uhrzeigersinn. AB und DC sind derselbe blaue Vektor, BC und AD derselbe gelbe Vektor. D ist rot.',svg:()=>vkMB('mb-parallelogramm')},
+ 'mb-pgregel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt, gestrichelt zum Parallelogramm ergänzt. Die grüne Diagonale aus diesem Punkt ist a plus b.',svg:()=>vkMB('mb-pgregel')},
+ 'mb-mehrere':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a, b und c aneinandergehängt, die grüne Summe a plus b plus c führt vom Schaft von a zur Spitze von c.',svg:()=>vkMB('mb-mehrere')},
+ 'mb-vielfach':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: der blaue Vektor a, darunter 2 mal a, parallel und doppelt so lang, und in violett minus a, gleich lang, aber in die Gegenrichtung.',svg:()=>vkMB('mb-vielfach')},
+ 'mb-subtrahieren':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt. Der rote Vektor a minus b führt von der Spitze von b zur Spitze von a, die zweite Diagonale des gestrichelten Parallelogramms.',svg:()=>vkMB('mb-subtrahieren')},
+ 'mb-mitte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB von A nach B, der Mittelpunkt M in rot genau in der Mitte.',svg:()=>vkMB('mb-mitte')},
+ 'mb-teilung':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor AB in blau, daneben in grün t mal AB von A bis zum Punkt X auf der Strecke.',svg:()=>vkMB('mb-teilung')},
+ 'mb-laenge':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a als Hypotenuse eines rechtwinkeligen Dreiecks mit den Katheten a1 waagrecht und a2 senkrecht.',svg:()=>vkMB('mb-laenge')},
+ 'mb-parallel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a in blau und darunter der parallele, längere Vektor b gleich r mal a in gelb.',svg:()=>vkMB('mb-parallel')},
+ 'mb-normal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt und bilden einen rechten Winkel.',svg:()=>vkMB('mb-normal')},
+ 'mb-kipp':{w:300,h:210,mw:300,alt:'Allgemeine Skizze: Vektor a mit den Koordinaten a1 und a2 in blau. Nach links gekippt der gelbe Vektor mit minus a2 und a1, nach rechts gekippt der rote Vektor mit a2 und minus a1. Beide stehen normal auf a.',svg:()=>vkMB('mb-kipp')},
+ 'mb-param':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t.',svg:()=>vkMB('mb-param')},
+ 'mb-zweipunkte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
+ 'mb-zweigl':{w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
+ 'mb-kd':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
+ 'mb-parnormal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g mit dem blauen Richtungsvektor r, gestrichelt eine Parallele mit demselben r. Die rote Gerade h steht normal auf g, r ist ein Normalvektor von h.',svg:()=>vkMB('mb-parnormal')},
  'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
  gegenvektor:{w:370,h:262,mw:370,alt:'Die Punkte B (5 | 4) und C (4 | 7). Der gelbe Vektor BC führt von B nach C, der violette Vektor CB von C nach B. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen. BC gleich C minus B gleich (−1; 3), CB gleich B minus C gleich (1; −3), also CB gleich minus BC.',svg:()=>vkBild162('gegenvektor')},
  'pp-para-lsg':{w:390,h:262,mw:390,alt:'Lösungsskizze: Parallelogramm ABCD mit A (−1 | 1), C (6 | 3) und D (1 | 4). Der blaue Vektor DC wird an A angehängt (gestrichelt) und endet im gesuchten Eckpunkt B (4 | 0).',svg:()=>vkBild162('pp-para-lsg')},
