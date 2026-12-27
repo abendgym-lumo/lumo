@@ -1654,6 +1654,165 @@ PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Kirchturm 
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 9  Trigonometrie 3: Sinus und Cosinus am Einheitskreis (AG 4.2), Johannes 27.12.2026, 11:31
+#    (Katalog AG 4.2: Definitionen von Sinus und Cosinus für Winkel größer als 90° kennen und einsetzen können).
+#    Seine Stoffliste M3: Einheitskreis (Winkel > 90°), trigonometrische Flächenformel. Eigene Kontexte, Bilder und Zahlen.
+#    Roter Faden: Ladekran schwenkt nach hinten (Animation trkran). Einheitskreis-Animation aus M8, zwei Lösungen (Animation trzwei).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Er schwenkt von vorne über oben nach hinten, der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 10 · cos 30° ≈ 8,66 m vor dem Drehpunkt und 10 · sin 30° = 5 m darüber. **Wo ist die Spitze bei α = 150°?**
+
+[[Klick]]
+
+[[Animation trkran]]
+
+Wieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Taschenrechner liefert dazu genau passende Werte:
+
+| Winkel α | 10 · cos α | 10 · sin α |
+| 30° | 8,66 m | 5 m |
+| 90° | 0 m | 10 m |
+| 150° | −8,66 m | 5 m |
+| 180° | −10 m | 0 m |
+
+Für einen stumpfen Winkel gibt es kein rechtwinkeliges Dreieck mit diesem Winkel. Trotzdem haben sin 150° und cos 150° einen Sinn: Ein negativer Cosinus bedeutet hier „hinter dem Drehpunkt“.
+
+In diesem Lernpfad lernst du, wie Sinus und Cosinus am **Einheitskreis** für alle Winkel festgelegt sind.""")
+
+T('Der Einheitskreis', """Der Einheitskreis hat den Radius 1 und den Mittelpunkt im Ursprung. **Wie kannst du sin α und cos α am Einheitskreis ablesen?**
+
+[[Klick]]
+
+[[Bild tr3-def]]
+
+Der Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Sein zweiter Schenkel schneidet den Kreis im Punkt P. Bei einem spitzen Winkel entsteht ein rechtwinkeliges Dreieck mit der Hypotenuse 1:
+
+~ cos α = [[x | 1]] = x
+~ sin α = [[y | 1]] = y
+
+> **Sinus und Cosinus am Einheitskreis**
+> P = (cos α | sin α)
+> In Worten: Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate des Punktes P am Einheitskreis. So sind sin α und cos α für alle Winkel festgelegt, auch über 90°.
+
+[[Animation einheitskreis]]
+
+Zieh am Regler α über 90° hinaus. P wandert in den 2. Quadranten, seine x-Koordinate cos α wird negativ.""")
+
+T('Vorzeichen in den vier Quadranten', """Bei 150° ist cos α negativ und sin α positiv. **Welche Vorzeichen haben sin α und cos α in den anderen Bereichen?**
+
+[[Klick]]
+
+[[Bild tr3-quadranten]]
+
+Die Achsen teilen den Einheitskreis in vier Quadranten. Liegt P rechts von der y-Achse, ist cos α positiv. Liegt P oberhalb der x-Achse, ist sin α positiv.
+
+> **Vorzeichen**
+> 1. Quadrant (0° bis 90°): sin α und cos α positiv.
+> 2. Quadrant (90° bis 180°): sin α positiv, cos α negativ.
+> 3. Quadrant (180° bis 270°): sin α und cos α negativ.
+> 4. Quadrant (270° bis 360°): sin α negativ, cos α positiv.
+
+Auf den Achsen kannst du die Werte direkt ablesen:
+
+| Winkel α | sin α | cos α |
+| 0° | 0 | 1 |
+| 90° | 1 | 0 |
+| 180° | 0 | −1 |
+| 270° | −1 | 0 |
+| 360° | 0 | 1 |
+
+Weil P auf einem Kreis mit Radius 1 liegt, sind sin α und cos α immer zwischen −1 und 1. Auch sin²α + cos²α = 1 gilt für alle Winkel.""")
+
+A('Übung 1: Einheitskreis und Vorzeichen', ['m3-tr6-werte', 'm3-tr6-kran', 'm3-tr6-punkte', 'm3-tr6-luecke', 'm3-tr6-2aus5'])
+
+T('Winkel über 90° zurückführen', """Der Taschenrechner zeigt sin 150° = 0,5, also denselben Wert wie sin 30°. **Woran liegt das?**
+
+[[Klick]]
+
+[[Bild tr3-symm]]
+
+Spiegelst du P an der y-Achse, bekommst du den Punkt zum Winkel 180° − α. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen. Die Punkte zu 180° + α und 360° − α entstehen durch Spiegeln am Ursprung und an der x-Achse:
+
+| Winkel | Sinus | Cosinus |
+| 180° − α | sin α | −cos α |
+| 180° + α | −sin α | −cos α |
+| 360° − α | −sin α | cos α |
+
+> **Ergänzungswinkel auf 180°**
+> ~ sin(180° − α) = sin α
+> ~ cos(180° − α) = −cos α
+> In Worten: Ein stumpfer Winkel hat denselben Sinus wie sein Ergänzungswinkel auf 180°. Der Cosinus wechselt das Vorzeichen.""")
+
+T('Zwei Lösungen', """Gesucht sind alle Winkel α zwischen 0° und 360° mit sin α = 0,5. **Wie viele Lösungen gibt es, und wie findest du sie?**
+
+[[Klick]]
+
+[[Animation trzwei]]
+
+Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, also gibt es zwei Lösungen:
+
+~ α₁ = sin⁻¹(0,5) = 30°
+~ α₂ = 180° − 30° = 150°
+
+Der Taschenrechner liefert mit sin⁻¹ und cos⁻¹ immer nur **eine** Lösung. Die zweite bekommst du mit der Symmetrie:
+
+| Gleichung | α₁ (Rechner) | α₂ |
+| sin α = c | sin⁻¹(c) | 180° − α₁ |
+| cos α = c | cos⁻¹(c) | 360° − α₁ |
+
+Ist c negativ, liefert sin⁻¹ einen negativen Winkel, zum Beispiel sin⁻¹(−0,6) ≈ −36,87°. Addierst du 360°, bekommst du 323,13°. Die andere Lösung ist 180° + 36,87° = 216,87°. Die Animation zeigt das für jedes c.
+
+**Kurz nachgedacht:** Welche Winkel zwischen 0° und 360° erfüllen cos α = −0,5?
+
+[[Klick]]
+
+cos⁻¹(−0,5) = 120°, die zweite Lösung ist 360° − 120° = 240°. Beide liegen links von der y-Achse, wo cos α negativ ist.""")
+
+T('Flächeninhalt mit stumpfem Winkel', """Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die Flächenformel mit dem Sinus auch für diesen stumpfen Winkel?**
+
+[[Klick]]
+
+[[Bild tr3-stumpf]]
+
+Ja. Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ = 60°, und es gilt sin(180° − γ) = sin γ:
+
+~ h = b · sin(180° − γ) = b · sin γ
+~ A = [[1 | 2]] · 6 · 5 · sin 120° ≈ 12,99 cm²
+
+> **Flächenformel für alle Dreiecke**
+> ~ A = [[1 | 2]] · a · b · sin γ
+> In Worten: Die Formel gilt für spitze, rechte und stumpfe Winkel, weil sin(180° − γ) = sin γ ist.
+
+**Kurz nachgedacht:** Bei welchem Winkel γ ist die Fläche für a = 6 cm und b = 5 cm am größten?
+
+[[Klick]]
+
+Bei γ = 90°, denn dort hat sin γ den größten Wert 1. Die Fläche ist dann [[1 | 2]] · 6 · 5 = 15 cm². Bei 60° und bei 120° ist sie gleich groß.""")
+
+A('Übung 2: Gleichungen und Flächen', ['m3-tr7-gleichung', 'm3-tr7-symm', 'm3-tr7-zuord', 'm3-tr7-kran', 'm3-tr7-flaeche'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild tr3-ueberblick]]
+
+> **Einheitskreis**
+> P = (cos α | sin α): Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate.
+> ~ sin(180° − α) = sin α
+> ~ cos(180° − α) = −cos α
+> ~ A = [[1 | 2]] · a · b · sin γ
+> Die Flächenformel gilt auch für stumpfe Winkel.
+
+| Gleichung | α₁ | α₂ |
+| sin α = c | sin⁻¹(c) | 180° − α₁ |
+| cos α = c | cos⁻¹(c) | 360° − α₁ |
+
+Beide Lösungen liegen zwischen 0° und 360°. Liefert der Rechner einen negativen Winkel, rechnest du + 360°. Für c = 1 und c = −1 gibt es nur eine Lösung.""")
+
+A('Selbsttest', ['m3-tr-st3-punkt', 'm3-tr-st3-2aus5', 'm3-tr-st3-luecke', 'm3-tr-st3-flaeche'])
+PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.',
+              'titel': 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
+              'beschr': 'Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, '
+                        'zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung): bis M5 klassische Schularbeiten, darum zuerst Trainingsaufgaben wie im Schulbuch,
 # dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.
 # ---------------------------------------------------------------------------
@@ -1684,6 +1843,9 @@ _PK_LISTE = [
   ('tr-anw', 'Trigonometrie: Anwendungen in Ebene und Raum',
    'Hausübung für etwa eine Woche: Drachen, Flussbreite, Steigungen, Raute, Stab in der Kiste, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Drohne).',
    ['m3-pk-tr2-drachen', 'm3-pk-tr2-fluss', 'm3-pk-tr2-steigung', 'm3-pk-tr2-raute', 'm3-pk-tr2-kiste', 'm3-pk-tr2-zuord', 'm3-pk-tr2-2aus5', 'm3-pk-tr2-t2']),
+  ('tr-ek', 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
+   'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Fläche mit stumpfem Winkel, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
+   ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,

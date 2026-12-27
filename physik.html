@@ -8945,6 +8945,143 @@ function trBild2(art){let s='';const NB='\u00a0';
     return s}
   return s}
 
+/* ---------- patch154: M3 Trigonometrie 3 (Einheitskreis, Winkel über 90°): ANIM.trkran, ANIM.trzwei, Bilder tr3-… ---------- */
+const trGr=x=>x*Math.PI/180,trDeg=x=>x*180/Math.PI;
+/* Bogen von Winkel a0 bis a1 (Grad, gegen den Uhrzeigersinn, y nach oben) um M mit Radius r */
+function trArc(M,r,a0,a1,o){o=o||{};const p=a=>[M[0]+r*Math.cos(trGr(a)),M[1]-r*Math.sin(trGr(a))],A=p(a0),B=p(a1),gross=(a1-a0)>180?1:0;
+  const d=`M${f1(A[0])} ${f1(A[1])} A${r} ${r} 0 ${gross} 0 ${f1(B[0])} ${f1(B[1])}`;
+  return (o.fill?`<path d="M${f1(M[0])} ${f1(M[1])} L${f1(A[0])} ${f1(A[1])} A${r} ${r} 0 ${gross} 0 ${f1(B[0])} ${f1(B[1])} Z" fill="${o.fill}"/>`:'')+`<path d="${d}" fill="none" stroke="${o.farbe||'#b7791f'}" stroke-width="${o.w||2.4}"${o.pfeil?` marker-end="url(#${o.pfeil})"`:''}/>`}
+/* Koordinatenkreuz mit Einheitskreis: M Mitte, R Radius in px */
+function trKreis(M,R,o){o=o||{};let s='';
+  s+=svgL(M[0]-R-22,M[1],M[0]+R+22,M[1],'#555',1.4)+svgL(M[0],M[1]+R+18,M[0],M[1]-R-22,'#555',1.4);
+  s+=`<path d="M${M[0]+R+22} ${M[1]} l-8 -4 v8 Z" fill="#555"/><path d="M${M[0]} ${M[1]-R-22} l-4 8 h8 Z" fill="#555"/>`;
+  s+=trTx(M[0]+R+20,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+10,M[1]-R-14,'y',{s:13,c:'#555',a:'start',b:false});
+  s+=`<circle cx="${M[0]}" cy="${M[1]}" r="${R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
+  if(o.ticks!==false){s+=svgL(M[0]+R,M[1]-4,M[0]+R,M[1]+4,'#555',1.2)+svgL(M[0]-R,M[1]-4,M[0]-R,M[1]+4,'#555',1.2)+svgL(M[0]-4,M[1]-R,M[0]+4,M[1]-R,'#555',1.2)+svgL(M[0]-4,M[1]+R,M[0]+4,M[1]+R,'#555',1.2);
+    s+=trTx(M[0]+R+4,M[1]+16,'1',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]-R-4,M[1]+16,'−1',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]-8,M[1]-R+4,'1',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]-8,M[1]+R+4,'−1',{s:12,c:'#555',a:'end',b:false})}
+  return s}
+/* ---------- Animation: Ladekran schwenkt nach hinten ---------- */
+ANIM.trkran={unter:'Ladekran auf einem Lastwagen: Der Ausleger ist 10 m lang und schwenkt von vorne (rechts) über oben nach hinten. Blau: waagrechte Lage x der Spitze, rot: Höhe y über dem Drehpunkt. Hinter dem Drehpunkt ist x negativ.',init(box){
+  box.classList.add('par');const W=350,H=300,G=270,P0=[175,178],u=10.5,L=10;let al=150,lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const NB='\u00a0',z1=v=>abZ(Math.abs(v)<0.005?0:v,2);
+  function mal(){const a=trGr(al),x=L*Math.cos(a),y=L*Math.sin(a),T=[P0[0]+x*u,P0[1]-y*u];let s='';
+    s+=`<rect x="0" y="${G}" width="${W}" height="${H-G}" fill="#eceff1"/>`+svgL(0,G,W,G,'#7f8c8d',2);
+    /* Lastwagen: Ladefläche, Führerhaus rechts (vorne) */
+    s+=`<rect x="70" y="214" width="180" height="26" rx="3" fill="#95a5a6" stroke="#5d6d7e"/><path d="M250 240 V200 Q250 188 262 188 H296 L316 214 V240 Z" fill="#d35400" stroke="#873600"/><rect x="266" y="196" width="26" height="16" rx="2" fill="#d6eaf8"/>`;
+    [104,150,288].forEach(cx=>{s+=`<circle cx="${cx}" cy="252" r="15" fill="#2c3e50"/><circle cx="${cx}" cy="252" r="6" fill="#bdc3c7"/>`});
+    s+=`<rect x="${P0[0]-9}" y="${P0[1]}" width="18" height="36" fill="#f1c40f" stroke="#9a7d0a"/>`;
+    s+=trTx(338,170,'vorne',{s:12,c:'#555',a:'end',b:false})+trTx(12,170,'hinten',{s:12,c:'#555',a:'start',b:false});
+    /* Weg der Spitze */
+    s+=`<path d="M${P0[0]+L*u} ${P0[1]} A${L*u} ${L*u} 0 0 0 ${P0[0]-L*u} ${P0[1]}" fill="none" stroke="#bbb" stroke-width="1.2" stroke-dasharray="3 4"/>`;
+    s+=svgL(P0[0]-L*u-12,P0[1],P0[0]+L*u+12,P0[1],'#999',1,'5 4');
+    /* Projektionen */
+    s+=svgL(P0[0],P0[1],T[0],P0[1],TR_AK,3.4)+svgL(T[0],P0[1],T[0],T[1],TR_GK,3.4);
+    if(al>0.5)s+=trArc(P0,30,0,al,{fill:'rgba(244,180,0,.25)'});
+    /* Ausleger */
+    s+=`<line x1="${P0[0]}" y1="${P0[1]}" x2="${f1(T[0])}" y2="${f1(T[1])}" stroke="#f1c40f" stroke-width="9" stroke-linecap="round"/><line x1="${P0[0]}" y1="${P0[1]}" x2="${f1(T[0])}" y2="${f1(T[1])}" stroke="#9a7d0a" stroke-width="1.4"/>`;
+    s+=`<circle cx="${P0[0]}" cy="${P0[1]}" r="5" fill="#333"/><circle cx="${f1(T[0])}" cy="${f1(T[1])}" r="5" fill="#c0392b"/>`;
+    const lm=trGr(al/2);s+=trTx(P0[0]+46*Math.cos(lm),P0[1]-46*Math.sin(lm)+5,'α',{s:15,c:'#7a4a00'});
+    s+=trTx((P0[0]+T[0])/2,P0[1]+18,'x = '+z1(x)+NB+'m',{s:13,c:TR_AK});
+    if(y>0.4)s+=trTx(T[0]+(x>=0?8:-8),(P0[1]+T[1])/2+5,'y = '+z1(y)+NB+'m',{s:13,c:TR_GK,a:x>=0?'start':'end'});
+    s+=trTx(8,22,'α = '+abZ(al,0)+'°',{s:16,a:'start',c:'#7a4a00'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Ausleger unter '+abZ(al,0)+' Grad. Die Spitze liegt '+z1(Math.abs(x))+' Meter '+(x<-0.005?'hinter':'vor')+' dem Drehpunkt und '+z1(y)+' Meter darüber.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='α = '+abZ(al,0)+'°:  x = 10 · cos '+abZ(al,0)+'° ≈ '+z1(x)+NB+'m,  y = 10 · sin '+abZ(al,0)+'° ≈ '+z1(y)+NB+'m';
+    pd.textContent=fertig?'Über 90° wird cos α negativ: Die Spitze ist hinter dem Drehpunkt. sin α ist zwischen 0° und 180° positiv (bei 0° und 180° ist er 0), denn die Spitze ist nie unter dem Drehpunkt.'
+      :al<89.5?'Spitzer Winkel: wie im rechtwinkeligen Dreieck, x ist die Ankathete, y die Gegenkathete.':al<90.5?'α = 90°: Die Spitze ist genau über dem Drehpunkt, x = 0 und y = 10 m.'
+      :'Stumpfer Winkel: Die Spitze ist '+z1(-x)+NB+'m hinter dem Drehpunkt, darum ist cos '+abZ(al,0)+'° negativ.'}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sa=animSlider(c,'Winkel α in Grad',0,180,1,al,v=>'α = '+v+'°',v=>{if(still)return;lauf=false;al=+v;fertig=false;bt.textContent='▶ Schwenken';mal()});
+  const setA=v=>{still=true;Sa.set(Math.round(v));still=false};
+  function los(){if(lauf)return;
+    if(fertig){al=150;fertig=false;setA(150);bt.textContent='▶ Schwenken';mal();return}
+    const ende=()=>{al=180;lauf=false;fertig=true;setA(180);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;al=0;const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/D);al=180*k;setA(al);mal();if(k<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Schwenken',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: zwei Lösungen von sin α = c bzw. cos α = c ---------- */
+ANIM.trzwei={unter:'Einheitskreis: Die waagrechte Gerade y = c (bei sin α = c) oder die senkrechte Gerade x = c (bei cos α = c) schneidet den Kreis meist zweimal. Beide Schnittpunkte gehören zu einer Lösung zwischen 0° und 360°.',init(box){
+  box.classList.add('par');const W=350,H=330,M=[175,175],R=118;let c=0.5,art='sin',lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const NB='\u00a0',g1=v=>abZ(Math.round(v*10)/10,1);
+  function loes(){const cc=Math.max(-1,Math.min(1,c));
+    if(art==='sin'){const a=trDeg(Math.asin(cc));if(Math.abs(cc-1)<1e-9)return[90];if(Math.abs(cc+1)<1e-9)return[270];return cc>=0?[a,180-a]:[180-a,360+a]}
+    const a=trDeg(Math.acos(cc));if(Math.abs(cc-1)<1e-9)return[0];if(Math.abs(cc+1)<1e-9)return[180];return[a,360-a]}
+  function mal(){let s=trKreis(M,R);const L=loes(),col=['#d35400','#7d3c98'];
+    if(art==='sin'){const y=M[1]-c*R;s+=svgL(M[0]-R-20,y,M[0]+R+20,y,TR_GK,2.4,'7 5')+trTx(8,40,'Gerade y = '+abZ(c,2),{s:13,c:TR_GK,a:'start'})}
+    else{const x=M[0]+c*R;s+=svgL(x,M[1]+R+16,x,M[1]-R-18,TR_AK,2.4,'7 5')+trTx(8,40,'Gerade x = '+abZ(c,2),{s:13,c:TR_AK,a:'start'})}
+    L.forEach((a,i)=>{const r=i?40:26;if(a>0.5)s+=trArc(M,r,0,a,{farbe:col[i],w:2.6,fill:i?'rgba(125,60,152,.10)':'rgba(211,84,0,.14)'});
+      const P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))];s+=svgL(M[0],M[1],P[0],P[1],col[i],2.2)+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="6" fill="${col[i]}" stroke="#fff" stroke-width="1.5"/>`;
+      const lx=M[0]+(R+30)*Math.cos(trGr(a)),ly=M[1]-(R+26)*Math.sin(trGr(a))+5;s+=trTx(Math.max(30,Math.min(W-30,lx)),Math.max(16,Math.min(H-6,ly)),(L.length>1?'α'+(i?'₂':'₁'):'α')+' = '+g1(a)+'°',{s:13,c:col[i]})});
+    s+=trTx(8,20,(art==='sin'?'sin α = ':'cos α = ')+abZ(c,2),{s:16,a:'start',c:'#222'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc((art==='sin'?'sin':'cos')+' α = '+abZ(c,2)+'. Lösungen zwischen 0 und 360 Grad: '+L.map(g1).join(' Grad und ')+' Grad.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=(art==='sin'?'sin α = ':'cos α = ')+abZ(c,2)+':  '+(L.length>1?'α₁ ≈ '+g1(L[0])+'°, α₂ ≈ '+g1(L[1])+'°':'nur α = '+g1(L[0])+'°');
+    const t=art==='sin'?trDeg(Math.asin(c)):trDeg(Math.acos(c));
+    pd.textContent=fertig?'Für −1 < c < 1 gibt es immer genau zwei Lösungen zwischen 0° und 360°. Nur bei c = 1 und c = −1 berührt die Gerade den Kreis, dann gibt es nur eine.'
+      :L.length<2?'Die Gerade berührt den Kreis nur in einem Punkt, darum gibt es nur eine Lösung.'
+      :art==='sin'?('Rechner: sin⁻¹('+abZ(c,2)+') ≈ '+g1(t)+'°. '+(c>=0?'Zweite Lösung: 180° − '+g1(t)+'° ≈ '+g1(180-t)+'°.':'Das ist negativ, also + 360°: '+g1(360+t)+'°. Zweite Lösung: 180° + '+g1(-t)+'° ≈ '+g1(180-t)+'°.'))
+      :('Rechner: cos⁻¹('+abZ(c,2)+') ≈ '+g1(t)+'°. Zweite Lösung: 360° − '+g1(t)+'° ≈ '+g1(360-t)+'°.')}
+  const c1=animCtl(box);c1.classList.add('par-sl');
+  const Sc=animSlider(c1,'Wert c',-1,1,0.05,c,v=>'c = '+abZ(+v,2),v=>{if(still)return;lauf=false;c=Math.round(+v*100)/100;fertig=false;bt.textContent='▶ c verändern';mal()});
+  const setC=v=>{still=true;Sc.set(Math.round(v*20)/20);still=false};
+  const d1=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Gleichung:';d1.appendChild(bs);
+  animBtn(d1,'sin α = c',()=>{lauf=false;art='sin';fertig=false;bt.textContent='▶ c verändern';mal()});animBtn(d1,'cos α = c',()=>{lauf=false;art='cos';fertig=false;bt.textContent='▶ c verändern';mal()});
+  function los(){if(lauf)return;
+    if(fertig){c=0.5;fertig=false;setC(0.5);bt.textContent='▶ c verändern';mal();return}
+    const ende=()=>{c=-0.6;lauf=false;fertig=true;setC(-0.6);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/D);c=Math.round((1-1.6*k)*100)/100;setC(c);mal();if(k<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ c verändern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+function trBild3(art){let s='';const NB='\u00a0';
+  if(art==='def'){const M=[70,250],R=220,a=35,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
+    s+=svgL(30,M[1],340,M[1],'#555',1.4)+svgL(M[0],M[1]+14,M[0],12,'#555',1.4)+trTx(336,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+8,22,'y',{s:13,c:'#555',a:'start',b:false});
+    s+=`<path d="M${M[0]+R} ${M[1]} A${R} ${R} 0 0 0 ${M[0]} ${M[1]-R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
+    s+=`<polygon points="${[M,F,P].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.07)"/>`+svgL(M[0],M[1],F[0],F[1],TR_AK,4)+svgL(F[0],F[1],P[0],P[1],TR_GK,4)+svgL(M[0],M[1],P[0],P[1],TR_HY,3.4)+wRecht(F,M,P,{s:11});
+    s+=trArc(M,52,0,a,{fill:'rgba(244,180,0,.3)'})+trTx(M[0]+70,M[1]-16,'α',{s:16,c:'#7a4a00'});
+    s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#222"/>`+trTx(P[0]-6,P[1]-14,'P = (cos α | sin α)',{s:14,c:'#222'});
+    s+=trTx((M[0]+F[0])/2,M[1]+22,'cos α',{s:15,c:TR_AK})+trTx(F[0]+8,(F[1]+P[1])/2+5,'sin α',{s:15,c:TR_GK,a:'start'})+trTx((M[0]+P[0])/2-8,(M[1]+P[1])/2-8,'1',{s:16,c:TR_HY,a:'end'});
+    s+=trTx(M[0]+R,M[1]+18,'1',{s:12,c:'#555',b:false})+trTx(M[0]-8,M[1]-R+4,'1',{s:12,c:'#555',a:'end',b:false});
+    return s}
+  if(art==='quadranten'||art==='ueberblick'){const ue=art==='ueberblick',M=[175,ue?172:165],R=ue?112:120;s+=trKreis(M,R);
+    const q=[[1,1,'sin α > 0','cos α > 0','1. Quadrant'],[-1,1,'sin α > 0','cos α < 0','2. Quadrant'],[-1,-1,'sin α < 0','cos α < 0','3. Quadrant'],[1,-1,'sin α < 0','cos α > 0','4. Quadrant']];
+    q.forEach(([sx,sy,t1,t2,t0])=>{if(ue&&sx<0&&sy>0)return;const x=M[0]+sx*(R*0.5),y=M[1]-sy*(R*0.48);s+=trTx(x,y-12,t0,{s:11,c:'#666',b:false})+trTx(x,y+6,t1,{s:13,c:TR_GK})+trTx(x,y+23,t2,{s:13,c:TR_AK})});
+    s+=trTx(M[0]+R-6,M[1]-6,'0°',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]+6,M[1]-R+18,'90°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]-R+6,M[1]-6,'180°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]+6,M[1]+R-8,'270°',{s:12,c:'#555',a:'start',b:false});
+    if(ue){const a=140,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
+      s+=svgL(M[0],M[1],F[0],F[1],TR_AK,3.4)+svgL(F[0],F[1],P[0],P[1],TR_GK,3.4)+svgL(M[0],M[1],P[0],P[1],TR_HY,2.6)+trArc(M,24,0,a,{fill:'rgba(244,180,0,.3)'})+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5" fill="#222"/>`+trTx(P[0]-6,P[1]-10,'P',{s:14,c:'#222',a:'end'})+trTx(8,22,'P = (cos α | sin α)',{s:14,c:'#222',a:'start'});
+      s+=trTx((M[0]+F[0])/2,M[1]+17,'cos α < 0',{s:13,c:TR_AK})+trTx(F[0]-5,(M[1]+P[1])/2+5,'sin α > 0',{s:13,c:TR_GK,a:'end'})+trTx(M[0]-R*0.5,M[1]-R*0.48-12+0,'',{s:11});
+      s+=trTx(175,330,'sin(180° − α) = sin α',{s:14,c:'#222'})+trTx(175,350,'cos(180° − α) = −cos α',{s:14,c:'#222'})+trTx(175,374,'sin α = c und cos α = c (−1 < c < 1):',{s:13,c:'#555',b:false})+trTx(175,392,'zwei Lösungen zwischen 0° und 360°',{s:13,c:'#555',b:false})}
+    return s}
+  if(art==='symm'){const M=[175,170],R=112,a=35;s+=trKreis(M,R);
+    const W=[[a,'α','P₁','#1f4e9e'],[180-a,'180° − α','P₂','#d35400'],[180+a,'180° + α','P₃','#7d3c98'],[360-a,'360° − α','P₄','#1e8449']];
+    const pts=W.map(w=>[M[0]+R*Math.cos(trGr(w[0])),M[1]-R*Math.sin(trGr(w[0]))]);
+    s+=`<polygon points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="#aab7c4" stroke-width="1.4" stroke-dasharray="5 4"/>`;
+    W.forEach((w,i)=>{const P=pts[i];s+=svgL(M[0],M[1],P[0],P[1],w[3],2)+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="${w[3]}"/>`;
+      const lx=M[0]+(R+14)*Math.cos(trGr(w[0])),ly=M[1]-(R+14)*Math.sin(trGr(w[0]));s+=trTx(lx,ly+(ly<M[1]?-4:14),w[1],{s:13,c:w[3],a:lx>M[0]?'start':'end'})});
+    s+=trArc(M,30,0,a,{farbe:'#1f4e9e',fill:'rgba(31,78,158,.15)'});
+    return s}
+  if(art==='stumpf'){const C=[150,206],B=[330,206],A=[60,106],F=[60,206],D=[30,206];
+    s+=svgL(D[0],D[1],C[0],C[1],'#7f8c8d',1.4,'6 4');
+    s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.06)" stroke="#34495e" stroke-width="2.4" stroke-linejoin="round"/>`;
+    s+=`<polygon points="${[A,F,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.07)"/>`+svgL(F[0],F[1],C[0],C[1],TR_AK,3)+svgL(A[0],A[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(C[0],C[1],A[0],A[1],TR_HY,3.4)+wRecht(F,C,A,{s:10});
+    s+=wBogen(C,B,A,{t:'γ',r:30,s:15})+wBogen(C,F,A,{t:'',r:48,s:13,farbe:'#7d3c98',fill:'rgba(125,60,152,.15)'});
+    s+=trTx(100,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(52,160,'h',{s:16,c:TR_GK,a:'end'})+trTx(240,226,'a',{s:16,c:'#34495e'})+trTx(200,146,'c',{s:16,c:'#34495e'});
+    s+=trTx(C[0],C[1]+20,'C',{s:14,c:'#333'})+trTx(B[0]+4,B[1]+20,'B',{s:14,c:'#333'})+trTx(A[0]-6,A[1]-8,'A',{s:14,c:'#333'})+trTx(F[0],F[1]+20,'F',{s:13,c:'#555',b:false});
+    s+=trTx(96,240,'180° − γ',{s:13,c:'#5b2c6f'});
+    s+=trTx(340,40,'h = b · sin(180° − γ)',{s:14,a:'end',c:'#222'})+trTx(340,60,'= b · sin γ',{s:14,a:'end',c:'#222'});
+    return s}
+  if(art==='t-punkte'){const M=[175,170],R=118;s+=trKreis(M,R);
+    [[50,'P'],[130,'Q'],[230,'R'],[310,'S']].forEach(([a,n])=>{const P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))];s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#34495e"/>`;
+      s+=trTx(M[0]+(R+16)*Math.cos(trGr(a)),M[1]-(R+16)*Math.sin(trGr(a))+5,n,{s:15,c:'#34495e'})});
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -9204,6 +9341,13 @@ const BILDER={
  'tr2-t-quader':{w:350,h:240,alt:'Quader mit den Kanten a und b in der Grundfläche und der Höhe c. Eingezeichnet ist eine Raumdiagonale d und gestrichelt die Diagonale der Grundfläche darunter. φ ist der Winkel zwischen d und der Grundfläche.',svg:()=>trBild2('t-quader')},
  'tr2-t-pyramide':{w:350,h:240,alt:'Gerade quadratische Pyramide mit der Grundkante a und der Höhe h. Die Höhe führt von der Spitze senkrecht zur Mitte der Grundfläche.',svg:()=>trBild2('t-pyramide')},
  'tr2-ueberblick':{w:350,h:452,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
+ /* M3 Trigonometrie 3 (patch154) */
+ 'tr3-def':{w:350,h:280,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
+ 'tr3-quadranten':{w:350,h:310,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
+ 'tr3-symm':{w:350,h:330,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
+ 'tr3-stumpf':{w:350,h:250,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
+ 'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
+ 'tr3-ueberblick':{w:350,h:400,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -10120,7 +10264,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -11079,6 +11223,8 @@ const SK_FOTO = {
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, t: 'Rolltreppe mit 30°: Nach s = 12 m Fahrt ist die Person h = 6 m höher und x ≈ 10,39 m weiter rechts. Während der ganzen Fahrt ist h : s = 0,5, x : s ≈ 0,87 und h : x ≈ 0,58.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, t: 'Kirchturm 41,6 m: Aus 60 m Abstand sieht das Messgerät in 1,6 m Höhe die Spitze unter dem Höhenwinkel α ≈ 33,7°. 60 · tan 33,7° + 1,6 ≈ 41,6 m, aus jedem Abstand ergibt sich etwa dieselbe Höhe.' },
   trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
+  trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
+  trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

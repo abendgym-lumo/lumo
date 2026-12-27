@@ -655,6 +655,83 @@
   ]
  },
  {
+  "id": "v-m3-tr-ek",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
+  "titel": "Trigonometrie: Sinus und Cosinus am Einheitskreis",
+  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Er schwenkt von vorne über oben nach hinten, der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 10 · cos 30° ≈ 8,66 m vor dem Drehpunkt und 10 · sin 30° = 5 m darüber. **Wo ist die Spitze bei α = 150°?**\n\n[[Klick]]\n\n[[Animation trkran]]\n\nWieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Taschenrechner liefert dazu genau passende Werte:\n\n| Winkel α | 10 · cos α | 10 · sin α |\n| 30° | 8,66 m | 5 m |\n| 90° | 0 m | 10 m |\n| 150° | −8,66 m | 5 m |\n| 180° | −10 m | 0 m |\n\nFür einen stumpfen Winkel gibt es kein rechtwinkeliges Dreieck mit diesem Winkel. Trotzdem haben sin 150° und cos 150° einen Sinn: Ein negativer Cosinus bedeutet hier „hinter dem Drehpunkt“.\n\nIn diesem Lernpfad lernst du, wie Sinus und Cosinus am **Einheitskreis** für alle Winkel festgelegt sind."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Einheitskreis",
+    "text": "Der Einheitskreis hat den Radius 1 und den Mittelpunkt im Ursprung. **Wie kannst du sin α und cos α am Einheitskreis ablesen?**\n\n[[Klick]]\n\n[[Bild tr3-def]]\n\nDer Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Sein zweiter Schenkel schneidet den Kreis im Punkt P. Bei einem spitzen Winkel entsteht ein rechtwinkeliges Dreieck mit der Hypotenuse 1:\n\n~ cos α = [[x | 1]] = x\n~ sin α = [[y | 1]] = y\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> In Worten: Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate des Punktes P am Einheitskreis. So sind sin α und cos α für alle Winkel festgelegt, auch über 90°.\n\n[[Animation einheitskreis]]\n\nZieh am Regler α über 90° hinaus. P wandert in den 2. Quadranten, seine x-Koordinate cos α wird negativ."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorzeichen in den vier Quadranten",
+    "text": "Bei 150° ist cos α negativ und sin α positiv. **Welche Vorzeichen haben sin α und cos α in den anderen Bereichen?**\n\n[[Klick]]\n\n[[Bild tr3-quadranten]]\n\nDie Achsen teilen den Einheitskreis in vier Quadranten. Liegt P rechts von der y-Achse, ist cos α positiv. Liegt P oberhalb der x-Achse, ist sin α positiv.\n\n> **Vorzeichen**\n> 1. Quadrant (0° bis 90°): sin α und cos α positiv.\n> 2. Quadrant (90° bis 180°): sin α positiv, cos α negativ.\n> 3. Quadrant (180° bis 270°): sin α und cos α negativ.\n> 4. Quadrant (270° bis 360°): sin α negativ, cos α positiv.\n\nAuf den Achsen kannst du die Werte direkt ablesen:\n\n| Winkel α | sin α | cos α |\n| 0° | 0 | 1 |\n| 90° | 1 | 0 |\n| 180° | 0 | −1 |\n| 270° | −1 | 0 |\n| 360° | 0 | 1 |\n\nWeil P auf einem Kreis mit Radius 1 liegt, sind sin α und cos α immer zwischen −1 und 1. Auch sin²α + cos²α = 1 gilt für alle Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Einheitskreis und Vorzeichen",
+    "aufgaben": [
+     "m3-tr6-werte",
+     "m3-tr6-kran",
+     "m3-tr6-punkte",
+     "m3-tr6-luecke",
+     "m3-tr6-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Winkel über 90° zurückführen",
+    "text": "Der Taschenrechner zeigt sin 150° = 0,5, also denselben Wert wie sin 30°. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelst du P an der y-Achse, bekommst du den Punkt zum Winkel 180° − α. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen. Die Punkte zu 180° + α und 360° − α entstehen durch Spiegeln am Ursprung und an der x-Achse:\n\n| Winkel | Sinus | Cosinus |\n| 180° − α | sin α | −cos α |\n| 180° + α | −sin α | −cos α |\n| 360° − α | −sin α | cos α |\n\n> **Ergänzungswinkel auf 180°**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> In Worten: Ein stumpfer Winkel hat denselben Sinus wie sein Ergänzungswinkel auf 180°. Der Cosinus wechselt das Vorzeichen."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Lösungen",
+    "text": "Gesucht sind alle Winkel α zwischen 0° und 360° mit sin α = 0,5. **Wie viele Lösungen gibt es, und wie findest du sie?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal, also gibt es zwei Lösungen:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°\n\nDer Taschenrechner liefert mit sin⁻¹ und cos⁻¹ immer nur **eine** Lösung. Die zweite bekommst du mit der Symmetrie:\n\n| Gleichung | α₁ (Rechner) | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\nIst c negativ, liefert sin⁻¹ einen negativen Winkel, zum Beispiel sin⁻¹(−0,6) ≈ −36,87°. Addierst du 360°, bekommst du 323,13°. Die andere Lösung ist 180° + 36,87° = 216,87°. Die Animation zeigt das für jedes c.\n\n**Kurz nachgedacht:** Welche Winkel zwischen 0° und 360° erfüllen cos α = −0,5?\n\n[[Klick]]\n\ncos⁻¹(−0,5) = 120°, die zweite Lösung ist 360° − 120° = 240°. Beide liegen links von der y-Achse, wo cos α negativ ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Flächeninhalt mit stumpfem Winkel",
+    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die Flächenformel mit dem Sinus auch für diesen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nJa. Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ = 60°, und es gilt sin(180° − γ) = sin γ:\n\n~ h = b · sin(180° − γ) = b · sin γ\n~ A = [[1 | 2]] · 6 · 5 · sin 120° ≈ 12,99 cm²\n\n> **Flächenformel für alle Dreiecke**\n> ~ A = [[1 | 2]] · a · b · sin γ\n> In Worten: Die Formel gilt für spitze, rechte und stumpfe Winkel, weil sin(180° − γ) = sin γ ist.\n\n**Kurz nachgedacht:** Bei welchem Winkel γ ist die Fläche für a = 6 cm und b = 5 cm am größten?\n\n[[Klick]]\n\nBei γ = 90°, denn dort hat sin γ den größten Wert 1. Die Fläche ist dann [[1 | 2]] · 6 · 5 = 15 cm². Bei 60° und bei 120° ist sie gleich groß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Gleichungen und Flächen",
+    "aufgaben": [
+     "m3-tr7-gleichung",
+     "m3-tr7-symm",
+     "m3-tr7-zuord",
+     "m3-tr7-kran",
+     "m3-tr7-flaeche"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild tr3-ueberblick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α): Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate.\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ A = [[1 | 2]] · a · b · sin γ\n> Die Flächenformel gilt auch für stumpfe Winkel.\n\n| Gleichung | α₁ | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\nBeide Lösungen liegen zwischen 0° und 360°. Liefert der Rechner einen negativen Winkel, rechnest du + 360°. Für c = 1 und c = −1 gibt es nur eine Lösung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m3-tr-st3-punkt",
+     "m3-tr-st3-2aus5",
+     "m3-tr-st3-luecke",
+     "m3-tr-st3-flaeche"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m4-tupel",
   "m": 4,
   "v": 2,
