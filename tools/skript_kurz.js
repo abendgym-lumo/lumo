@@ -193,7 +193,7 @@ const SK_FOTO = {
   'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
-  normal: { k: 'b = (−1; 2)', t: 'Der rote Pfeil [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
+  normal: { k: 'b = (−1; 2)', t: 'Der rote Vektor [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
   pfeilkette: { k: ['▶ Gruppe 1: erstes Stück', '▶ Gruppe 1: zweites Stück', '▶ Gruppe 2: geradlinig'], t: 'Gruppe 1 läuft [[vek 4; 2]] und dann [[vek −1; 3]], Gruppe 2 geradlinig [[vek 3; 5]]. Beide kommen in C = (4 | 7) an: [[→AB]] + [[→BC]] = [[→AC]].' },
   parallelogramm: { k: ['▶ Vektor BC kopieren', '▶ Zeig es mir', '▶ Vektor AB kopieren', '▶ Zeig es mir'], t: 'Parallelogramm ABCD: Die Kopie von [[→BC]] beginnt in A und endet in D = A + [[→BC]] = [[vek 1; 2]] + [[vek −1; 3]] = [[vek 0; 5]]. Probe: Die Kopie von [[→AB]] führt von D nach C.' },
   kombi: { k: ['▶ Mit a beginnen', '▶ −b anhängen', '▶ Noch einmal −b', '▶ c anhängen', '▶ Ergebnis zeigen'], t: '[[→a]] − 2 · [[→b]] + [[→c]] zeichnerisch: [[→a]], zweimal −[[→b]] und [[→c]] aneinandergehängt. Das Ergebnis führt vom Startpunkt S zur Spitze des letzten Vektors: [[vek 4 − 2 − 2; 1 + 4 − 1]] = [[vek 0; 4]].' },
@@ -203,7 +203,7 @@ const SK_FOTO = {
   histogramm: { t: 'Histogramm der 20 Anfahrtszeiten mit den Klassen aus der Tabelle. Die Fläche jedes Rechtecks ist die Anzahl der Werte in der Klasse.' },
   /* M6 */
   ableitungsgraph: { k: 'Ganzen Graphen', sl: [2] },
-  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Pfeil von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
+  nvform: { k: '(8 | 1)', t: 'X = (8 | 1) liegt auf g: Der Vektor von P nach X steht normal auf den Normalvektor n, das Skalarprodukt ist 4 − 4 = 0.' },
   seilkd: { k: 'Unser Seil', t: 'Unser Seil: k = 0,75 und d = 6. Von T = (0 | 6) geht es 4 nach rechts und 3 nach oben: Richtungsvektor (4; 3), Gleichung 3x − 4y = −24.' },
   lgsparam: { k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
