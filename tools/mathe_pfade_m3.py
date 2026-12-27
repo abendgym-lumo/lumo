@@ -2276,6 +2276,7 @@ T('Sinus, Cosinus und Tangens', """Bei der Rolltreppe mit 30° ist h : s immer 
 Alle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. In ähnlichen Dreiecken sind die Seitenverhältnisse gleich. Darum bekommen diese Verhältnisse eigene Namen.
 
 > **Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck**
+> [[Bild mb-tr-sct]]
 > ~ sin α = [[Gegenkathete von α | Hypotenuse]]
 > ~ cos α = [[Ankathete von α | Hypotenuse]]
 > ~ tan α = [[Gegenkathete von α | Ankathete von α]]
@@ -2407,7 +2408,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
 > ~ sin²α + cos²α = 1""")
 
 A('Selbsttest', ['m3-tr-st-zuord', 'm3-tr-st-dreieck', 'm3-tr-st-formel', 'm3-tr-st-rolltreppe'])
-PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
+PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
               'titel': 'Trigonometrie: Sinus, Cosinus und Tangens',
               'beschr': 'Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, '
                         'Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.',
@@ -2447,6 +2448,7 @@ T('Höhenwinkel und Tiefenwinkel', """Von einem 30 m hohen Aussichtsturm am See
 [[Klick]]
 
 > **Höhenwinkel und Tiefenwinkel**
+> [[Bild mb-tr-hoehentiefe]]
 > Der **Höhenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach oben.
 > Der **Tiefenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach unten.
 > Beide misst du immer von der Waagrechten aus, nie von der Senkrechten.
@@ -2471,6 +2473,7 @@ T('Steigung in Prozent', """An einer Passstraße steht dieses Verkehrszeichen. *
 ~ α = tan⁻¹(0,12) ≈ 6,84°
 
 > **Steigung und Steigungswinkel**
+> [[Bild mb-tr-steigung]]
 > ~ Steigung = [[Höhenunterschied | waagrechte Strecke]]
 > ~ Steigung = tan α
 > In Worten: Die Steigung ist der Tangens des Steigungswinkels. In Prozent: 12 % = 0,12.
@@ -2499,6 +2502,7 @@ Der Giebel ist ein gleichschenkeliges Dreieck, aber kein rechtwinkeliges. Die H�
 ~ cos 35° = [[5 | s]] ⇒ s = [[5 | cos 35°]] ≈ 6,10 m
 
 > **Ebene Figuren**
+> [[Bild mb-tr-figuren]]
 > Zerlege die Figur in rechtwinkelige Dreiecke. Dafür eignen sich Höhen (im gleichschenkeligen Dreieck, im Trapez, im Parallelogramm) und Diagonalen (im Rechteck, in der Raute).
 
 **Kurz nachgedacht:** Ein Rechteck ist 120 cm lang und 50 cm hoch. Wie groß ist der spitze Winkel φ zwischen den beiden Diagonalen?
@@ -2550,6 +2554,7 @@ Der Stab liegt auf einer Raumdiagonale d. Senkrecht darunter liegt die Diagonale
 Der Stab ist d = √(5² + 2²) = √29 ≈ 5,39 dm lang.
 
 > **Im Raum**
+> [[Bild mb-tr-raum]]
 > Such ein rechtwinkeliges Dreieck, in dem der gesuchte Winkel liegt. Meist ist eine Kathete eine Strecke in der Grundfläche und die andere eine Höhe. Die Strecke in der Grundfläche bekommst du oft mit dem Satz des Pythagoras.
 
 Bei einer quadratischen Pyramide gibt es zwei verschiedene Neigungswinkel. Probier in der Animation die Knöpfe „Pyramide: Kante“ und „Pyramide: Fläche“:
@@ -2582,7 +2587,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr2-ueberblick]]
 Vergiss bei Messungen nicht die Höhe des Messgeräts oder die Augenhöhe.""")
 
 A('Selbsttest', ['m3-tr-st2-ballon', 'm3-tr-st2-formel', 'm3-tr-st2-2aus5', 'm3-tr-st2-zeltdach'])
-PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
+PFADE.append({'id': 'v-m3-tr-anw', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).',
               'titel': 'Trigonometrie: Anwendungen in Ebene und Raum',
               'beschr': 'Ein Kirchturm wird angepeilt: Höhen- und Tiefenwinkel, Steigung in Prozent und Steigungswinkel, gleichschenkelige Dreiecke und Rechteck-Diagonalen, '
                         'Höhe und Flächeninhalt A = ½ · b · c · sin α, Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 50 Minuten.',
