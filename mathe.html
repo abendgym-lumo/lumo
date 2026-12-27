@@ -10066,8 +10066,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 3,
+  "neu": "Fassung 3: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
@@ -10144,7 +10144,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |\n| Änderung | neu minus alt: 3 − (−6) = 9 |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
+    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 [[Skizze gz-sk-klein]] |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 [[Skizze gz-sk-minus]] |\n| Änderung | neu minus alt: 3 − (−6) = 9 [[Skizze gz-sk-aend]] |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
    },
    {
     "typ": "aufgaben",
@@ -28478,6 +28478,15 @@ ANIM.zgerade={unter:'Blau: die Zahl, bei der du startest. Der Pfeil zeigt die Re
   animSlider(cl,'Start',-6,6,1,a,v=>'Start: '+abZ(+v),v=>{a=+v;neu()});
   animSlider(cl,'zweite Zahl',-6,6,1,b,v=>'zweite Zahl: '+abZ(+v),v=>{b=+v;neu()});
   mal()}};
+/* patch182: kleine Zahlengeraden */
+function gzSk(art){const [x0,x1,p,w]={klein:[-9,1,[[-8,QF_B,''],[-3,QF_R,'']]],minus:[-1,8,[[3,QF_B,'Start'],[7,QF_R,'']],1],aend:[-7,4,[[-6,QF_B,'alt'],[3,QF_R,'neu']],1]}[art];
+  const u=192/(x1-x0),ox=12-x0*u,X=x=>ox+x*u,y=w?52:26;let s=svgL(4,y,208,y,'#444',2)+`<path d="M217 ${y}l-10 -5v10z" fill="#444"/>`;
+  for(let i=x0;i<=x1;i++)s+=svgL(X(i),y-(i?4:7),X(i),y+(i?4:7),'#444',i?1.3:2.2);
+  if(!p.some(q=>q[0]===0))s+=trTx(X(0),y+22,'0',{s:14,b:1});
+  if(w){const a=p[0][0],b=p[1][0];s+=gzPfeil(X(a),X(b),y-22,QF_G)+trTx((X(a)+X(b))/2,y-32,'+'+(b-a),{s:15,c:QF_G,b:1});for(const q of p)s+=svgL(X(q[0]),y-22,X(q[0]),y,q[1],1.5,'4 3')}
+  for(const q of p){s+=`<circle cx="${f1(X(q[0]))}" cy="${y}" r="6" fill="${q[1]}"/>`+trTx(X(q[0]),y+22,abZ(q[0]),{s:14,c:q[1],b:1});if(q[2])s+=trTx(X(q[0]),y+38,q[2],{s:13,c:q[1]})}
+  return s}
+/* Ende patch182 */
 function gzBild(art){let s='';
   if(art==='gerade'){const u=17,ox=172,y=74,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
     [[-8,QF_O],[-3,QF_B],[3,QF_B]].forEach(([x,c])=>s+=`<circle cx="${X(x)}" cy="${y}" r="6" fill="${c}"/>`);
@@ -28975,6 +28984,9 @@ const BILDER={
  'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
  'pot-l-kurve':{w:350,h:292,alt:'Kraft F(v) = 6,25 · v² in der Kurve: (12 | 900) und (20 | 2 500).',svg:()=>potBild('l-kurve')},
  /* M1 Rechnen mit ganzen Zahlen (patch165) */
+ 'gz-sk-klein':{w:220,h:54,alt:'Zahlengerade: −8 liegt weiter links als −3, beide liegen links von 0.',svg:()=>gzSk('klein')},
+ 'gz-sk-minus':{w:220,h:94,alt:'Zahlengerade: Start bei 3, der Pfeil geht 4 nach rechts bis 7.',svg:()=>gzSk('minus')},
+ 'gz-sk-aend':{w:220,h:94,alt:'Zahlengerade: vom alten Wert −6 zum neuen Wert 3 geht der Pfeil 9 nach rechts.',svg:()=>gzSk('aend')},
  'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
  /* M1 Brüche und Dezimalzahlen (patch176) */

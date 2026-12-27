@@ -273,9 +273,9 @@ Nein, denn 20 · (−30) = −600. Das Ergebnis muss negativ sein und in der
 A('Übung 3: Reihenfolge und Einsetzen', ['m1-gz3-serie', 'm1-gz3-einsetzen', 'm1-gz3-richtig', 'm1-gz3-param'])
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
-| Vergleichen | Weiter links ist kleiner: −8 < −3 |
-| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |
-| Änderung | neu minus alt: 3 − (−6) = 9 |
+| Vergleichen | Weiter links ist kleiner: −8 < −3 [[Skizze gz-sk-klein]] |
+| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 [[Skizze gz-sk-minus]] |
+| Änderung | neu minus alt: 3 − (−6) = 9 [[Skizze gz-sk-aend]] |
 | mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |
 | Hochzahl | (−3)² = 9, aber −3² = −9 |
 | Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |
@@ -284,7 +284,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
 A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
                         'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
