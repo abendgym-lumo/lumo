@@ -1742,13 +1742,28 @@ Du setzt h(t) = 0 und löst die quadratische Gleichung, zum Beispiel mit der k
 ~ t₁,₂ = 0,2 ± 0,8
 ~ t₁ = 1, t₂ = −0,6
 
-Tim taucht nach 1 s ein. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.
+Mit der großen Lösungsformel geht es ohne Dividieren, hier mit a = −5, b = 2 und c = 3:
+
+~ t₁,₂ = [[−2 ± √(4 + 60) | −10]] = [[−2 ± 8 | −10]]
+~ t₁ = [[−2 − 8 | −10]] = 1, t₂ = [[−2 + 8 | −10]] = −0,6
+
+Tim taucht nach 1 s ein. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.
 
 > **Nullstellen**
 > Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0.
 > In Worten: An den Nullstellen schneidet oder berührt der Graph die x-Achse, die Punkte heißen (x | 0).
 
-Der Scheitel liegt genau in der Mitte zwischen den Nullstellen: tₛ = [[−0,6 + 1 | 2]] = 0,2 und h(0,2) = 3,2. Tim ist nach 0,2 s am höchsten, 3,2 m über dem Wasser.
+Der Scheitel liegt genau in der Mitte zwischen den Nullstellen: tₛ = [[−0,6 + 1 | 2]] = 0,2 und h(0,2) = 3,2. Tim ist nach 0,2 s am höchsten, 3,2 m über dem Wasser.
+
+Die große Formel zeigt diese Mitte sofort, wenn du den Bruch aufteilst:
+
+~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]
+
+Der erste Teil ist die Scheitelstelle, hier mit a = −5 und b = 2:
+
+~ xₛ = −[[b | 2 · a]] = −[[2 | −10]] = 0,2
+
+Die beiden Nullstellen liegen gleich weit links und rechts davon.
 
 | Funktion | schnellster Weg zu den Nullstellen |
 | f(x) = x² − 9 (kein Glied mit x) | x² = 9, also x = ±3 |
@@ -1792,7 +1807,7 @@ Mit der kleinen Lösungsformel (p = 2, q = c) ist die Diskriminante:
 
 ~ D = 1² − c = 1 − c
 
-| Parameter c | Diskriminante | Nullstellen |
+| c | Diskriminante | Nullstellen |
 | c < 1 | D > 0 | zwei |
 | c = 1 | D = 0 | eine, x = −1 |
 | c > 1 | D < 0 | keine |
@@ -1888,7 +1903,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-null-ueberblick]]
 Prüfe Lösungen immer im Kontext: Eine negative Zeit oder eine negative Länge passt meistens nicht.""")
 
 A('Selbsttest', ['m3-qf-st2-anzahl', 'm3-qf-st2-luecke', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Sprung vom 3-m-Brett (Animation), Nullstellen berechnen und deuten, Anzahl der Nullstellen mit der Diskriminante (Querverbindung zu den Lösungsfällen), Parameter, Parabel und Gerade, größte Fläche.',
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Nullstellen auch mit der großen Lösungsformel, die Scheitelstelle −b : (2a) als Mitte der großen Formel.',
               'titel': 'Quadratische Funktionen: Nullstellen und Anwendungen',
               'beschr': 'Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, '
                         'Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.',
@@ -1957,7 +1972,7 @@ T('Der Graph: eine Hyperbel', """Wie sieht der Graph von f(x) = [[6 | x]] aus, w
 | 3 | 2 |
 | 6 | 1 |
 
-Für x = 0 ist f nicht definiert, denn durch 0 kann man nicht dividieren. Der Graph besteht aus zwei getrennten Teilen, den **Ästen** der Hyperbel.
+Für x = 0 ist f nicht definiert, denn durch 0 kann man nicht dividieren. Die Definitionsmenge ist darum D = ℝ ∖ {0}, also alle reellen Zahlen ohne 0. Auch f(x) wird nie 0, die Wertemenge ist ebenfalls W = ℝ ∖ {0}. Der Graph besteht aus zwei getrennten Teilen, den **Ästen** der Hyperbel.
 
 [[Bild ip-hyperbel]]
 
@@ -1965,7 +1980,7 @@ Die Hyperbel schneidet keine der beiden Achsen. Je größer x ist, desto näher 
 
 > **Hyperbel**
 > Der Graph von f(x) = [[a | x]] heißt Hyperbel. Für x = 0 ist f nicht definiert.
-> In Worten: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Die Hyperbel kommt den Achsen beliebig nahe, schneidet sie aber nie.
+> In Worten: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Die Hyperbel kommt den Achsen beliebig nahe, schneidet sie aber nie. Darum heißen die beiden Achsen **Asymptoten** der Hyperbel.
 
 Probier es aus: Verändere a und beobachte, wo die Äste liegen und wie weit sie vom Ursprung entfernt sind.
 
@@ -2042,12 +2057,14 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 | Ist eine Tabelle indirekt proportional? | x · y für alle Wertepaare berechnen: immer gleich? |
 | a gesucht | a = x · f(x) mit einem Punkt, oder a = f(1) |
 | Wie ändert sich f(x), wenn x mit k multipliziert wird? | f(x) wird durch k dividiert |
-| Wo liegen die Äste? | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |
+| Wo liegen die Äste? | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |
+| Asymptoten | die beiden Achsen: Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie |
+| Definitionsmenge | D = ℝ ∖ {0}, denn durch 0 kann man nicht dividieren |
 
 Im Kontext ist a die feste Gesamtgröße, zum Beispiel eine Fläche, eine Strecke oder ein Gesamtpreis.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Tanzfläche mit 24 m² (Animation), direkt und indirekt proportional, Hyperbel mit beiden Ästen (Animation zu a), a bestimmen und deuten, Druck und Volumen, Gegenbeispiel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, '
                         'Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.',
@@ -2317,7 +2334,9 @@ Gegeben ist die Gegenkathete von 35°, gesucht die Hypotenuse s. Hier steht die 
 
 ~ sin 35° = [[6 | s]] | · s
 ~ s · sin 35° = 6 | : sin 35°
-~ s = [[6 | sin 35°]] ≈ 10,46 m""")
+~ s = [[6 | sin 35°]] ≈ 10,46 m
+
+sin 35° ist einfach eine Zahl, etwa 0,57. Darum darfst du durch sin 35° dividieren wie durch jede andere Zahl.""")
 
 A('Übung 1: Seiten berechnen', ['m3-tr1-namen', 'm3-tr1-seiten', 'm3-tr1-zipline', 'm3-tr1-dach', 'm3-tr1-formel'])
 
@@ -2388,7 +2407,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
 > ~ sin²α + cos²α = 1""")
 
 A('Selbsttest', ['m3-tr-st-zuord', 'm3-tr-st-dreieck', 'm3-tr-st-formel', 'm3-tr-st-rolltreppe'])
-PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Rolltreppe mit 30° (Animation), Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, sin, cos und tan, Seiten und Winkel berechnen, Technologie in Grad, Zusammenhänge.',
+PFADE.append({'id': 'v-m3-tr-grund', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.',
               'titel': 'Trigonometrie: Sinus, Cosinus und Tangens',
               'beschr': 'Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, '
                         'Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.',
