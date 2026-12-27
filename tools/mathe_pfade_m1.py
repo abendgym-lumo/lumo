@@ -272,7 +272,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen.""")
 
 A('Selbsttest', ['m1-gz-st-serie', 'm1-gz-st-rechenop', 'm1-gz-st-summe', 'm1-gz-st-wetter', 'm1-gz-st-quiz'])
-PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 1, 'neu': 'Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
+PFADE.append({'id': 'v-m1-ganz', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.',
               'titel': 'Rechnen mit ganzen Zahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, '
                         'Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.',
@@ -683,6 +683,205 @@ PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 1, 'neu': 'Neu: ℕ, ℤ und ℚ
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 4  Prozentrechnen (AG 2.1; Basis für AN 1.1 und FA 5)
+#    Animationen przfeld (Hunderterfeld), przfaktor (Änderungsfaktor); Merkbox-Skizzen mb-prz, mb-fakt
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Eine Jacke kostet 80 €. Im Abverkauf wird sie um 20 % billiger. Danach wird der neue Preis wieder um 20 % erhöht. **Kostet die Jacke jetzt wieder 80 €?**
+
+[[Klick]]
+
+Nein, sie kostet nur 76,80 €. Die ersten 20 % werden von 80 € berechnet, die zweiten 20 % vom kleineren Preis.
+
+**Prozent heißt also immer: Prozent wovon?** Mit dieser Frage kommst du durch den ganzen Lernpfad.
+
+**Wo kommt das bei der Matura vor?** Prozente stecken in Aufgaben zu Preisen, Statistiken und Wahrscheinlichkeiten. Für Wachstum und Abnahme (ab M4) brauchst du die Faktoren aus diesem Lernpfad.""")
+
+T('Was Prozent bedeutet', """„Prozent“ kommt vom lateinischen „pro centum“, das heißt „von hundert“. **Wie viel sind 15 % von 400 €?**
+
+[[Klick]]
+
+[[Animation przfeld]]
+
+~ 1 % von 400 € = 400 € : 100 = 4 €
+~ 15 % von 400 € = 15 · 4 € = 60 €
+
+> **Prozent**
+> 1 % ist ein Hundertstel.
+> ~ p % = [[p | 100]]
+
+Diese Anteile solltest du auswendig kennen:
+
+| Prozent | Bruch | Dezimalzahl |
+| 1 % | [[1 | 100]] | 0,01 |
+| 10 % | [[1 | 10]] | 0,1 |
+| 20 % | [[1 | 5]] | 0,2 |
+| 25 % | [[1 | 4]] | 0,25 |
+| 50 % | [[1 | 2]] | 0,5 |
+| 75 % | [[3 | 4]] | 0,75 |
+
+Selten kommt **Promille** vor: 1 ‰ = [[1 | 1000]] = 0,001.""")
+
+T('Anteil, Prozentwert, Grundwert', """**Wie viel sind 30 % von 60 €?**
+
+[[Klick]]
+
+„Von“ heißt „mal“, wie bei den Brüchen:
+
+~ 0,3 · 60 € = 18 €
+
+> **Drei Begriffe**
+> [[Bild mb-prz]]
+> ~ W = [[p | 100]] · G
+> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.
+
+**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**
+
+[[Klick]]
+
+Teil durch Ganzes:
+
+~ [[18 | 24]] = [[3 | 4]] = 0,75
+~ = 75 %""")
+
+T('Vom Teil zum Ganzen', """Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**
+
+[[Bild prz-grund]]
+
+[[Klick]]
+
+Geh über 1 %:
+
+~ 45 % sind 90 €
+~ 1 % sind 90 € : 45 = 2 €
+~ 100 % sind 100 · 2 € = 200 €
+
+Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
+
+| Gesucht | Rechnung |
+| Teil | 0,45 · 200 = 90 |
+| Prozentsatz | 90 : 200 = 0,45 |
+| Ganzes | 90 : 0,45 = 200 |""")
+
+A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-gesucht', 'm1-pr1-text'])
+
+T('Teurer und billiger mit einem Faktor', """Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**
+
+[[Klick]]
+
+Nach dem Rabatt zahlst du noch 80 % des alten Preises:
+
+~ 80 € · 0,8 = 64 €
+
+[[Animation przfaktor]]
+
+> **Änderungsfaktor**
+> ~ um p % mehr: Faktor 1 + [[p | 100]]
+> ~ um p % weniger: Faktor 1 − [[p | 100]]
+> In Worten: Der alte Wert ist 100 % = 1. Du zählst die Änderung dazu oder ziehst sie ab.
+
+| Änderung | Faktor |
+| + 20 % | 1,2 |
+| + 3 % | 1,03 |
+| − 15 % | 0,85 |
+| − 2,5 % | 0,975 |
+| + 100 % | 2 |
+
+Achte auf ein kleines Wort: „sinkt **um** 30 %“ heißt Faktor 0,7. „Sinkt **auf** 30 %“ heißt Faktor 0,3.""")
+
+T('Zurück zum alten Preis', """Ein Rad kostet nach 10 % Rabatt noch 720 €. **Wie viel hat es vorher gekostet?** Jemand rechnet 720 + 72 = 792 €. Stimmt das?
+
+[[Klick]]
+
+Die Probe zeigt: 792 € · 0,9 = 712,80 €. Das stimmt also nicht. Die 10 % wurden vom **alten** Preis abgezogen, nicht vom neuen. Vom neuen Preis kommst du mit einer Division zurück:
+
+~ alt · 0,9 = 720 €
+~ alt = 720 € : 0,9
+~ alt = 800 €
+
+> **Vor und zurück**
+> [[Bild mb-fakt]]
+> ~ neu = alt · Faktor
+> ~ alt = neu : Faktor
+
+**Eine Rechnung beträgt 240 € inklusive 20 % Umsatzsteuer. Wie hoch ist der Betrag ohne Steuer?**
+
+[[Klick]]
+
+240 € sind 120 % des Betrags ohne Steuer: 240 € : 1,2 = 200 €. Die Steuer beträgt 40 €.""")
+
+A('Übung 2: Faktoren', ['m1-pr2-faktor', 'm1-pr2-preis', 'm1-pr2-luecke', 'm1-pr2-zurueck'])
+
+T('Mehrere Änderungen hintereinander', """**Um wie viel Prozent ist die Jacke nach − 20 % und + 20 % insgesamt billiger?**
+
+[[Klick]]
+
+[[Bild prz-kette]]
+
+~ 0,8 · 1,2 = 0,96
+
+Faktor 0,96 heißt: Es bleiben 96 %. Die Jacke ist um 4 % billiger als am Anfang.
+
+> **Mehrere Änderungen**
+> Multipliziere die Faktoren. Die Reihenfolge ist egal.
+> Die Prozentsätze darfst du nicht einfach addieren.
+
+**Eine Miete steigt zweimal hintereinander um 10 %. Um wie viel Prozent steigt sie insgesamt?**
+
+[[Klick]]
+
+1,1 · 1,1 = 1,21, also um 21 % und nicht um 20 %. Beim zweiten Mal werden die 10 % schon von der höheren Miete berechnet.""")
+
+T('Absolute und relative Änderung', """Eine Miete steigt von 800 € auf 880 €. **Um wie viel Euro steigt sie? Um wie viel Prozent?**
+
+[[Klick]]
+
+| Änderung | Rechnung | Ergebnis |
+| absolut | 880 − 800 | 80 € |
+| relativ | [[80 | 800]] = 0,1 | 10 % |
+
+> **Zwei Arten von Änderung**
+> ~ absolut: neu − alt
+> ~ relativ: [[neu − alt | alt]]
+> In Worten: Die absolute Änderung hat eine Einheit, zum Beispiel Euro. Die relative Änderung vergleicht mit dem **alten** Wert und wird oft in Prozent angegeben.
+
+**Und wenn die Miete von 880 € wieder auf 800 € sinkt?**
+
+[[Klick]]
+
+~ [[800 − 880 | 880]] = [[−80 | 880]]
+~ ≈ −0,091
+
+Sie sinkt um rund 9,1 %. Der Unterschied sind wieder 80 €, aber der alte Wert ist jetzt größer.
+
+**Vorsicht bei Prozentpunkten:** Der Anteil der Radfahrenden steigt von 20 % auf 25 %. Das sind 5 **Prozentpunkte** mehr, aber [[5 | 20]] = 0,25, also 25 **Prozent** mehr.
+
+**Bei der Matura** gehören die absolute und die relative Änderung zu einer eigenen Grundkompetenz (AN 1.1).""")
+
+A('Übung 3: Änderungen', ['m1-pr3-relativ', 'm1-pr3-kette', 'm1-pr3-punkte', 'm1-pr3-param'])
+
+T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
+| 30 % von 60 | 0,3 · 60 = 18 |
+| 18 von 24 in Prozent | 18 : 24 = 0,75 = 75 % |
+| 45 % sind 90, ganz? | 90 : 0,45 = 200 |
+| 80 um 20 % weniger | 80 · 0,8 = 64 |
+| 80 um 20 % mehr | 80 · 1,2 = 96 |
+| zurück zum alten Wert | neu : Faktor |
+| mehrere Änderungen | Faktoren multiplizieren |
+| relative Änderung | (neu − alt) : alt |
+
+**Typische Fehler:** den falschen Grundwert nehmen; beim Zurückrechnen die Prozente wieder dazuzählen statt durch den Faktor dividieren; Prozentsätze addieren; „um“ und „auf“ verwechseln; + 3 % als Faktor 1,3 schreiben (richtig ist 1,03).
+
+**Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
+
+A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 1, 'neu': 'Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+              'titel': 'Prozentrechnen',
+              'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
+                        'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung) und Startcheck
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
@@ -695,10 +894,13 @@ _PK_LISTE = [
   ('mengen', 'Zahlenmengen',
    'Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).',
    ['m1-pk-zm-einordnen', 'm1-pk-zm-ordnen', 'm1-pk-zm-mitte', 'm1-pk-zm-zaehlen', 'm1-pk-zm-zuord', 'm1-pk-zm-mengen', 'm1-pk-zm-liegt', 'm1-pk-zm-fliesen', 'm1-pk-zm-ungerade']),
+  ('prozent', 'Prozentrechnen',
+   'Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).',
+   ['m1-pk-pr-serie', 'm1-pk-pr-tabelle', 'm1-pk-pr-faktor', 'm1-pk-pr-erde', 'm1-pk-pr-benzin', 'm1-pk-pr-steuer', 'm1-pk-pr-zuord', 'm1-pk-pr-2aus5', 'm1-pk-pr-miete', 'm1-pk-pr-verein']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': 1, 'neu': 'Neu: Hausübungspaket zum Lernpfad.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': 2 if _kurz == 'ganz' else 1, 'neu': 'Fassung 2: Bei Änderungen wird auch die Rechnung angeschrieben.' if _kurz == 'ganz' else 'Neu: Hausübungspaket zum Lernpfad.', 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

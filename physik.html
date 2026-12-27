@@ -287,6 +287,16 @@ details summary{cursor:pointer;min-height:36px;padding:6px 0}
 .quelle{font-size:12px;margin:10px 0 0}
 .praes .quelle{font-size:.55em}
 .praes-mehr{position:fixed;right:22px;bottom:16px;z-index:3;font-size:16px;min-height:40px;padding:6px 16px;border-radius:999px;background:var(--acc);color:var(--bg);border-color:var(--acc);box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.anim-sl>span[data-lang]{display:inline-grid;font-variant-numeric:tabular-nums}.anim-sl>span[data-lang]>span{grid-area:1/1}.anim-sl>span[data-lang]::after{content:attr(data-lang);grid-area:1/1;visibility:hidden}
+.praes .anim{position:relative}.praes .anim .anim-gb{position:absolute;top:-14px;right:-10px;z-index:1;min-width:44px;min-height:40px;padding:2px 10px;font-size:22px;line-height:1;border-radius:10px;background:#fff;color:#1d2b53;border:2px solid #1d2b53}
+.praes .anim.anim-gross{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;max-height:none;margin:0;border:0;box-sizing:border-box;padding:14px 20px;background:var(--bg);color:var(--ink);overflow:auto;float:none}
+.praes .anim.anim-gross .anim-gb{position:fixed;top:auto;bottom:14px;right:16px;font-size:17px;padding:6px 14px}.praes .anim-gross>.pcap{display:none}
+.praes .anim-gross .anim-box{width:var(--gw);max-width:100%;margin:0 auto}.praes .anim-gross .par-g svg,.praes .anim-gross .par-g.ab2 svg{width:100%;height:auto;max-height:none}
+.praes .anim-gross.anim-seite .anim-box{width:auto;display:grid;grid-template-columns:var(--gw) minmax(300px,1fr);grid-template-rows:repeat(9,auto) 1fr;column-gap:22px;align-items:start}
+.praes .anim-seite .anim-box>*{grid-column:2;min-width:0}.praes .anim-seite .anim-box>canvas,.praes .anim-seite .anim-box>.par-g{grid-column:1;grid-row:1/-1}
+.praes .anim-seite .anim-box::after{content:'';grid-column:2;grid-row:10;align-self:end;height:46px}
+.praes .anim-gross .anim-box .anim-ctl button,.praes .anim-gross .anim-box .anim-ctl label{font-size:.75em}
+.praes .anim-gross:not(.anim-seite) .par-info,.praes .anim-gross:not(.anim-seite) .anim-info{margin-right:170px}
 .praes-dots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:8px 20px 16px;font-size:14px}
 .praes-dots button{min-width:36px;padding:4px 8px;color:var(--ink);background:var(--pan);border:1px solid var(--line)}
 .praes-main [tabindex="-1"]:focus,.praes-main [tabindex="-1"]:focus-visible{outline:none!important}
@@ -1741,8 +1751,18 @@ function tplRaw(str,vals,extra){
   return String(str||'').replace(/\{=([^};]+)(?:;(\d))?\}/g,(m,e,d)=>{try{const v=ev(e,sc);if(d==null&&e.trim()==='ERG'&&sc._dez!=null)d=sc._dez;return fmtN(v,d).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
+/* patch180: Aufgaben mit rech verlangen die ganze Zeile „Rechnung = Ergebnis“. Klammern um eine einzelne negative Zahl zählen beim Vergleich nicht. */
+const rechForm=x=>String(x).replace(/\u00a0/g,' ').replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/[÷\/]/g,':').replace(/[a-zäöü°€\s]/gi,'').replace(/\((-?\d+(?:[.,]\d+)?)\)/g,'$1').replace(/,/g,'.');
+function rechCheck(t,I,input,tol){
+  const roh=String(input||'').replace(/[−–]/g,'-'),z=roh.split('=').map(x=>x.trim()).filter(Boolean),{rech,rechM,...u}=t,f=[].concat(rech).map(rechForm);
+  const passt=f.includes(rechForm(z[0]||'')),halt=msg=>({ok:false,code:'format',msg});
+  if(/[-+*·:\/]\s*-\s*\d/.test(roh))return halt('Zwei Zeichen stehen nie direkt nebeneinander. Setz die negative Zahl in Klammern, zum Beispiel 5 − (−2).');
+  if(z.length<2)return halt(passt?'Die Rechnung stimmt. Schreib nach dem = noch das Ergebnis dazu.':'Schreib die ganze Zeile an: Rechnung = Ergebnis. Das Ergebnis allein genügt hier nicht.');
+  const b=check(u,I,z[z.length-1],tol);if(!b.ok)return b;
+  if(!passt)return{ok:false,near:true,code:'rechnung',msg:'Das Ergebnis stimmt. '+(rechM||'Die Rechnung dazu passt noch nicht. Verwende die Zahlen aus der Angabe.')};
+  return z.slice(1,-1).every(x=>{const v=calcNum(x);return!isFinite(v)||Math.abs(v-I.V)<=1e-6*Math.max(1,Math.abs(I.V))})?b:{ok:false,near:true,code:'rechnung',msg:'Rechnung und Ergebnis stimmen, aber ein Zwischenschritt passt nicht.'}}
 function check(t,I,input,tol){
-  prep(t);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
+  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -1765,7 +1785,7 @@ function check(t,I,input,tol){
   return{ok:false,code:'falsch',msg:'Das stimmt noch nicht. Prüfe Formel, Einheiten und Rechnung.'};
 }
 function errLabel(t,code){
-  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',falsch:'Sonstiger Fehler'};
+  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',rechnung:'Ergebnis richtig, Rechnung fehlt oder passt nicht',falsch:'Sonstiger Fehler'};
   if(g[code])return g[code];
   if(/^t\d+:/.test(code)&&t?.teile){const j=+code.slice(1,code.indexOf(':'));return 'Teil '+L8[j]+'): '+errLabel(t.teile[j],code.slice(code.indexOf(':')+1))}
   if(code.startsWith('zu')&&t?.paare){const [i,o]=code.slice(2).split('-').map(Number);return `„${t.paare[i]?.[0]}“ → „${zuordR(t)[o]}“ (falsch zugeordnet)`}
@@ -1932,7 +1952,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
-  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
@@ -3756,9 +3776,40 @@ const safeUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||'').trim())?String(u).t
 const ANIM={};
 function animHTML(n){const a=ANIM[n];if(!a)return`<p class="small mut">Animation „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(ANIM).join(', ')}.</p>`;
   return`<div class="pgraph anim" data-anim="${esc(n)}"><div class="anim-box"></div>${a.unter?`<p class="pcap">${richInline(a.unter)}</p>`:''}</div>`}
-function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}})}
+function animStart(){document.querySelectorAll('.anim[data-anim]:not([data-an])').forEach(el=>{el.dataset.an='1';const a=ANIM[el.dataset.anim];try{a&&a.init(el.querySelector('.anim-box'))}catch(e){console.warn('Animation',el.dataset.anim,e)}animRuhig(el);animGrossKnopf(el)})}
+/* ---------- patch_anim_gross (Johannes 27.12., 21:48) ----------
+   1. Bedienung ruhig: Regler und Knöpfe stehen direkt unter der Zeichnung, der veränderliche Text kommt danach (animRuhig).
+      So verschiebt ein länger werdender Text den Regler nicht. Die Texthöhe schrumpft nicht mehr (aTextRuhig).
+   2. In der Präsentation hat jede Animation einen Knopf „Vergrößern“. Dasselbe Element geht als Popover über den ganzen Bildschirm,
+      Reglerstand und Zeichnung bleiben daher erhalten. aGrossPass wählt die Anordnung (Bedienung unten oder rechts) mit der größeren Zeichnung. */
+const aTextRuhig=window.ResizeObserver?new ResizeObserver(L=>L.forEach(({target:e})=>{const w=e.clientWidth,h=e.offsetHeight;
+  if(Math.abs((e._w??w)-w)>1){e._h=0;e.style.minHeight=''}else if(h>(e._h||0)){e._h=h;e.style.minHeight=h+'px'}e._w=w})):null;
+function animRuhig(el){const box=el.querySelector('.anim-box');if(!box)return;
+  /* wächst die Zeichnung mit dem Regler (Teams, kb-g), steht der Regler darüber */
+  const kb=box.querySelector(':scope>.kb-g');if(kb)[...box.children].filter(e=>e.matches('.anim-ctl')&&e.querySelector('input[type=range]')).forEach(e=>box.insertBefore(e,kb));
+  const inf=[...box.children].filter(e=>e.matches('.par-info,.anim-info'));if(!inf.length)return;
+  [...box.children].filter(e=>e.matches('.anim-ctl')&&inf[0].compareDocumentPosition(e)&Node.DOCUMENT_POSITION_FOLLOWING).forEach(e=>box.insertBefore(e,inf[0]));
+  inf.forEach(e=>aTextRuhig?.observe(e))}
+const aGross=()=>document.querySelector('.anim.anim-gross');
+function animGrossKnopf(el){if(!el.closest('.praes')||!el.showPopover)return;const b=document.createElement('button');b.type='button';b.className='anim-gb';
+  b.addEventListener('click',()=>el.classList.contains('anim-gross')?aGrossZu():aGrossAuf(el));el.prepend(b);aGrossText(b,false)}
+function aGrossText(b,auf){b.textContent=auf?'✕ Verkleinern':'⤢';b.title=auf?'Zurück zur Folie (Esc)':'Animation vergrößern';b.setAttribute('aria-label',auf?'Animation verkleinern':'Animation vergrößern')}
+function aGrossAuf(el){if(aGross())return;const pr=el.closest('.praes'),b=el.querySelector('.anim-gb');
+  el._y=pr.scrollTop;const p=document.createElement('div');p.className='pgraph';p.style.height=el.offsetHeight+'px';p.setAttribute('aria-hidden','true');el.after(p);el._platz=p;
+  el._inert=[];for(let e=el;e!==pr;e=e.parentElement)[...e.parentElement.children].forEach(x=>{if(x!==e&&!x.inert){x.inert=true;el._inert.push(x)}});
+  el.popover='manual';el.classList.add('anim-gross');el.showPopover();el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Vergrößerte Animation');
+  aGrossText(b,true);aGrossPass();b.focus({preventScroll:true})}
+function aGrossZu(){const el=aGross();if(!el)return;const b=el.querySelector('.anim-gb');el.hidePopover();el.classList.remove('anim-gross','anim-seite');el.removeAttribute('popover');['role','aria-modal','aria-label'].forEach(a=>el.removeAttribute(a));
+  el.style.removeProperty('--gw');el._platz.remove();el._inert.forEach(x=>{x.inert=false});aGrossText(b,false);b.focus({preventScroll:true});el.closest('.praes').scrollTop=el._y}
+/* größte Breite --gw, bei der alles ohne Scrollen auf den Bildschirm passt */
+function aGrossPass(){const el=aGross();if(!el)return;const box=el.querySelector('.anim-box'),bild=()=>box.querySelector('svg,canvas')?.getBoundingClientRect().width||0;
+  const passt=()=>el.scrollHeight<=el.clientHeight&&el.scrollWidth<=el.clientWidth&&box.scrollWidth<=box.clientWidth+1;
+  const suche=seite=>{el.classList.toggle('anim-seite',seite);let a=240,z=el.clientWidth;const setz=w=>el.style.setProperty('--gw',w+'px');setz(a);if(!passt())return{w:a,b:0};
+    while(z-a>4){const m=(a+z)/2;setz(m);if(passt())a=m;else z=m}setz(a);return{w:a,b:bild()}};
+  const s=suche(true),u=suche(false),seite=s.b>u.b;el.classList.toggle('anim-seite',seite);el.style.setProperty('--gw',(seite?s:u).w+'px')}
+window.addEventListener('resize',aGrossPass);
 {let anP=false;new MutationObserver(()=>{if(anP)return;anP=true;requestAnimationFrame(()=>{anP=false;animStart()})}).observe(document.documentElement,{childList:true,subtree:true})}
-function animCanvas(box,w,h){const c=document.createElement('canvas'),r=Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
+function animCanvas(box,w,h){const c=document.createElement('canvas'),r=box.closest('.praes')?3:Math.min(2,window.devicePixelRatio||1);c.width=w*r;c.height=h*r;c.className='anim-cv';c.setAttribute('role','img');const x=c.getContext('2d');x.scale(r,r);box.appendChild(c);return{c,x}}
 function animLoop(box,step){let last=performance.now();const f=t=>{if(!box.isConnected)return;const dt=Math.min(0.05,(t-last)/1000);last=t;step(dt,t/1000);requestAnimationFrame(f)};requestAnimationFrame(f)}
 function animCtl(box){const d=document.createElement('div');d.className='anim-ctl';box.appendChild(d);return d}
 function animBtn(d,text,fn){const b=document.createElement('button');b.type='button';b.textContent=text;b.addEventListener('click',()=>fn(b));d.appendChild(b);return b}
@@ -3996,7 +4047,7 @@ ANIM.fusion={unter:'Vereinfacht: In der Sonne verschmelzen vier Wasserstoffkerne
    rutherford (Streuversuch), kernkraft (Abstandsregler), waage (Massendefekt), spaltung (eine Kernspaltung),
    reaktor (Druckwasserreaktor mit Steuerstäben), fusionstemp (Fusion mit Temperaturregler), magnetfeld (α, β, γ im Magnetfeld), parabel (Parabel mit Reglern für a, b, c). */
 function animSlider(d,name,min,max,step,val,text,fn){const l=document.createElement('label');l.className='anim-sl';const i=document.createElement('input');i.type='range';i.min=min;i.max=max;i.step=step;i.value=val;i.setAttribute('aria-label',name);
-  const s=document.createElement('span');const upd=()=>{s.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
+  const s=document.createElement('span'),t=document.createElement('span');s.appendChild(t);const upd=()=>{t.textContent=text(+i.value)};i.addEventListener('input',()=>{upd();fn(+i.value)});upd();{let lang=t.textContent;const N=Math.min(400,Math.round((max-min)/step)||0);try{for(let k=0;k<=N;k++){const u=String(text(+(min+(max-min)*k/N).toFixed(6)));if(u.length>lang.length)lang=u}}catch(e){}s.dataset.lang=lang}l.append(i,s);d.appendChild(l);return{i,set:v=>{i.value=v;upd();fn(+i.value)}}}
 const rr=(x,a,b,w,h,r)=>{x.beginPath();if(x.roundRect)x.roundRect(a,b,w,h,r);else x.rect(a,b,w,h)};
 function animInfo(box){const p=document.createElement('p');p.className='anim-info';p.setAttribute('aria-live','polite');box.appendChild(p);return p}
 function pfeil(x,x0,y0,x1,y1,col,w){const a=Math.atan2(y1-y0,x1-x0),L=Math.hypot(x1-x0,y1-y0);if(L<2)return;const k=Math.min(12,L*.6);x.strokeStyle=col;x.fillStyle=col;x.lineWidth=w||4;x.beginPath();x.moveTo(x0,y0);x.lineTo(x1-Math.cos(a)*k*.8,y1-Math.sin(a)*k*.8);x.stroke();
@@ -10395,6 +10446,42 @@ function zmBild(art){let s='';
     s+=trTx(cx+u/2+14,cy-u/2-8,'s',{s:18,c:QF_R})+trTx(cx,174,'Fläche 2 m²',{s:14})+trTx(cx,194,'s · s = 2',{s:14,c:QF_R});return s}
   return s}
 
+/* ---------- M1 Prozentrechnen (patch179): ANIM.przfeld (Hunderterfeld), ANIM.przfaktor (Änderungsfaktor), Bilder mb-prz, mb-fakt, prz-grund, prz-kette ---------- */
+const przZ=v=>{const [g,k]=String(+v.toFixed(2)).split('.');return g.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(k?','+k.padEnd(2,'0'):'')};
+const przD=v=>String(+v.toFixed(4)).replace('.',',').replace('-','−');
+ANIM.przfeld={unter:'Das ganze Feld steht für 400 €. Es besteht aus 100 Kästchen, jedes ist 1 % davon.',init(box){
+  const {gd,pf,pd}=brBox(box);let p=15;
+  function mal(){let s='';const u=20,x0=75,y0=6;
+    for(let i=0;i<100;i++)s+=`<rect x="${x0+(i%10)*u}" y="${y0+(9-Math.floor(i/10))*u}" width="${u}" height="${u}" fill="${i<p?QF_B:'#fff'}" fill-opacity="${i<p?.5:1}" stroke="#8a93a8" stroke-width="1"/>`;
+    s+=`<rect x="${x0}" y="${y0}" width="200" height="200" fill="none" stroke="#333" stroke-width="2"/>`;
+    gd.innerHTML=brSvg(350,212,s,`Feld aus 100 Kästchen, ${p} davon sind gefärbt`);
+    pf.innerHTML=rT(`${p} % = [[${p} | 100]] = ${przD(p/100)}`);pd.textContent=`${p} % von 400 € sind ${p} · 4 € = ${przZ(p*4)} €.`}
+  const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Prozentsatz',1,100,1,p,v=>v+' %',v=>{p=+v;mal()});
+  const d2=animCtl(box);[1,10,25,50].forEach(v=>animBtn(d2,v+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
+ANIM.przfaktor={unter:'Der alte Preis ist immer 100 %. Der neue Preis ist der alte mal dem Änderungsfaktor.',init(box){
+  const {gd,pf,pd}=brBox(box);let p=-20;const G=80;
+  function mal(){const x=15,u=2,f=1+p/100,w=100*u,wn=w*f,c=p<0?QF_R:QF_G;let s='';
+    s+=trTx(x,18,'alt: 80 €',{s:14,a:'start'})+`<rect x="${x}" y="26" width="${w}" height="34" fill="${QF_B}" fill-opacity=".45" stroke="#333" stroke-width="1.8"/>`+trTx(x+w/2,48,'100 %',{s:14,h:3});
+    s+=trTx(x,88,'neu: '+przZ(G*f)+' €',{s:14,a:'start'})+`<rect x="${x}" y="96" width="${f1(Math.min(w,wn))}" height="34" fill="${QF_B}" fill-opacity=".45"/>`;
+    if(p>0)s+=`<rect x="${x+w}" y="96" width="${f1(wn-w)}" height="34" fill="${QF_G}" fill-opacity=".45"/>`;
+    if(p<0)s+=`<rect x="${f1(x+wn)}" y="96" width="${f1(w-wn)}" height="34" fill="#fff" stroke="${QF_R}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    s+=`<rect x="${x}" y="96" width="${f1(wn)}" height="34" fill="none" stroke="#333" stroke-width="1.8"/>`+trTx(x+Math.min(w,wn)/2,118,(100+p)+' %',{s:14,h:3});
+    if(p)s+=svgL(x+w,62,x+w,94,'#666',1.4,'3 3')+trTx(Math.max(x+w,x+wn)+6,118,(p>0?'+':'−')+Math.abs(p)+' %',{s:14,a:'start',c});
+    gd.innerHTML=brSvg(350,140,s,`Alter Preis 80 €, das sind 100 %. Neuer Preis ${przZ(G*f)} €, das sind ${100+p} %.`);
+    pf.textContent=`80 € · ${przD(f)} = ${przZ(G*f)} €`;pd.textContent=p?`${p>0?'+':'−'} ${Math.abs(p)} %: Der neue Preis ist ${100+p} % vom alten, also Faktor ${przD(f)}.`:'Keine Änderung: Der Faktor ist 1.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Änderung',-50,50,5,p,v=>(v>0?'+ ':v<0?'− ':'')+Math.abs(v)+' %',v=>{p=+v;mal()});
+  const d2=animCtl(box);[-20,-10,10,20].forEach(v=>animBtn(d2,(v>0?'+ ':'− ')+Math.abs(v)+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
+function przBalken(W,a,tO,tU,o){const x=16,w=W-32-(o?.r||0),y=30,h=34;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(w*a)}" height="${h}" fill="${QF_B}" fill-opacity=".45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`;
+  s+=svgL(x+w*a,y-4,x+w*a,y+h+4,'#333',1.8)+trTx(x+w*a,y-9,tO[0],{s:14,c:QF_B})+trTx(x+w,y-9,tO[1],{s:14,a:'end'})+trTx(x+w*a,y+h+19,tU[0],{s:14,c:QF_B})+trTx(x+w,y+h+19,tU[1],{s:14,a:'end'});return s}
+function przBild(art){
+  if(art==='mb')return przBalken(300,0.4,['Prozentwert W','Grundwert G'],['p %','100 %']);
+  if(art==='grund')return przBalken(350,0.45,['90 €','? €'],['45 %','100 %']);
+  const kasten=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="#fff" stroke="${c||'#333'}" stroke-width="1.8"/>`+trTx(x+w/2,y+22,t,{s:15,h:0,c});
+  if(art==='fakt')return kasten(12,38,76,'alt')+kasten(212,38,76,'neu')+gzPfeil(94,206,46,QF_B)+trTx(150,34,'· Faktor',{s:14,c:QF_B})+gzPfeil(206,94,66,QF_O)+trTx(150,90,': Faktor',{s:14,c:QF_O});
+  if(art==='kette')return kasten(8,38,72,'80 €')+kasten(139,38,72,'64 €')+kasten(264,38,78,'76,80 €')+gzPfeil(84,135,55,QF_R)+trTx(109,42,'· 0,8',{s:14,c:QF_R})+gzPfeil(215,260,55,QF_G)+trTx(237,42,'· 1,2',{s:14,c:QF_G})
+    +`<path d="M44 78 Q175 128 303 78" fill="none" stroke="${QF_B}" stroke-width="2.4"/><path d="M306 74l-13 2 7 10z" fill="${QF_B}"/>`+trTx(175,124,'zusammen · 0,96',{s:14,c:QF_B});
+  return ''}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -10756,6 +10843,11 @@ const BILDER={
  /* M1 Zahlenmengen (patch178) */
  'mb-zm':{w:300,h:136,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen.',svg:()=>zmBild('mb')},
  'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
+ /* M1 Prozentrechnen (patch179) */
+ 'mb-prz':{w:300,h:92,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
+ 'mb-fakt':{w:300,h:104,mw:300,alt:'Vom alten zum neuen Wert wird mit dem Faktor multipliziert, vom neuen zurück zum alten durch den Faktor dividiert.',svg:()=>przBild('fakt')},
+ 'prz-grund':{w:350,h:92,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
+ 'prz-kette':{w:350,h:134,alt:'80 € mal 0,8 sind 64 €. 64 € mal 1,2 sind 76,80 €. Zusammen ist das mal 0,96.',svg:()=>przBild('kette')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -11722,7 +11814,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -12521,9 +12613,12 @@ document.addEventListener('change',e=>{const id=e.target.id;
   if(id==='tM'||id==='tTyp'){try{const o=readTaskForm();if(id==='tM')o.th=thOf(o.m,tSek(o))[0]||'';st.editT=o}catch(_){const o={...st.editT};o.m=+$('#tM').value;o.typ=({mc:'mc',luecke:'luecke',offen:'offen',zuord:'zuord'})[$('#tTyp').value];st.editT=o}render()}
 });
 document.addEventListener('input',e=>{const m={sv:'v',sa:'a',sh:'h'}[e.target.id];if(!m)return;st.sim[m]=+e.target.value;$('#ov').textContent=de(st.sim.v)+' m/s';$('#oa').textContent=st.sim.a+'°';$('#oh').textContent=st.sim.h+' m';cancelAnimationFrame(simAnim);simDraw(1)});
-document.addEventListener('keydown',e=>{if(!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
+document.addEventListener('keydown',e=>{if(st.praes&&aGross()){if(!e.defaultPrevented&&(e.key==='Escape'||!/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)&&['ArrowRight','ArrowLeft','PageDown','PageUp'].includes(e.key))){e.preventDefault();aGrossZu()}return}
+  if(e.defaultPrevented||!st.praes||st.role!=='schueler'||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;const pf=curPfad();if(!pf)return;const n=pf.schritte.length;
   if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();H.praesNext()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();H.praesPrev()}else if(['ArrowDown','ArrowUp'].includes(e.key)&&!e.defaultPrevented&&!e.target.closest?.('[role=application],[role=slider],canvas')){e.preventDefault();document.querySelector('.praes')?.scrollBy({top:(e.key==='ArrowDown'?1:-1)*innerHeight*.3,behavior:'smooth'})}else if(e.key==='+')H.praesZ(1);else if(e.key==='-')H.praesZ(-1);else if(e.key==='Escape'&&!document.querySelector('.inkbox canvas.ink:focus')){e.preventDefault();H.praesTest()}});
-document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&st.praes&&st.praesFs)H.praesTest()});
+document.addEventListener('fullscreenchange',()=>{if(document.fullscreenElement||!st.praes||!st.praesFs)return;if(!aGross())return H.praesTest();aGrossZu();st.praesFs=false;
+  const ab=new AbortController(),neu=e=>{if(e.type==='keydown'&&['Escape','Shift','Control','Alt','Meta','F11'].includes(e.key))return;ab.abort();if(st.praes&&!document.fullscreenElement&&!e.target.closest?.('[data-act=praesTest],[data-act=praesEnd]'))document.documentElement.requestFullscreen?.().then(()=>{st.praesFs=true}).catch(()=>{})};
+  ['click','keydown'].forEach(n=>document.addEventListener(n,neu,{capture:true,signal:ab.signal}))});
 document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='ans-s')H.sCheck();if(e.target.id==='ans-prev')H.prevCheck();if(/^ans-pf\d+$/.test(e.target.id))H.pfCheck(e.target.id.slice(6));if(e.target.id==='sCode'||e.target.id==='sName')H.login()});
 // Simulation auf Aufgabenwerte setzen
 function presetSim(){if(st.role!=='schueler'||!st.curP)return;const t=curTask();if(!t?.sim)return;const p=st.pakete.find(x=>x.id===st.curP);const I=inst(t,st.stud.key+'|'+p.id+'|'+t.id);for(const k of ['v','a','h'])st.sim[k]=+ev(t.sim[k],I.vals)}
@@ -12723,6 +12818,8 @@ const SK_FOTO = {
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
   zmengen: { k: Array(6).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
   zmmitte: { k: ['▶ Hineinzoomen'], ms: 1100, t: 'Zwischen 0,3 und 0,35 liegt 0,325. So kann man ohne Ende weitermachen.' },
+  przfeld: { ms: 200, t: '15 von 100 Kästchen sind 15 %. Steht das Feld für 400 €, dann ist jedes Kästchen 4 € wert.' },
+  przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

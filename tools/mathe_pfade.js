@@ -3,8 +3,8 @@
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 2,
+  "neu": "Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
@@ -277,6 +277,102 @@
      "m1-zm-st-ausdruck",
      "m1-zm-st-bus",
      "m1-zm-st-periode"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-prozent",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "titel": "Prozentrechnen",
+  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Jacke kostet 80 €. Im Abverkauf wird sie um 20 % billiger. Danach wird der neue Preis wieder um 20 % erhöht. **Kostet die Jacke jetzt wieder 80 €?**\n\n[[Klick]]\n\nNein, sie kostet nur 76,80 €. Die ersten 20 % werden von 80 € berechnet, die zweiten 20 % vom kleineren Preis.\n\n**Prozent heißt also immer: Prozent wovon?** Mit dieser Frage kommst du durch den ganzen Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Prozente stecken in Aufgaben zu Preisen, Statistiken und Wahrscheinlichkeiten. Für Wachstum und Abnahme (ab M4) brauchst du die Faktoren aus diesem Lernpfad."
+   },
+   {
+    "typ": "text",
+    "titel": "Was Prozent bedeutet",
+    "text": "„Prozent“ kommt vom lateinischen „pro centum“, das heißt „von hundert“. **Wie viel sind 15 % von 400 €?**\n\n[[Klick]]\n\n[[Animation przfeld]]\n\n~ 1 % von 400 € = 400 € : 100 = 4 €\n~ 15 % von 400 € = 15 · 4 € = 60 €\n\n> **Prozent**\n> 1 % ist ein Hundertstel.\n> ~ p % = [[p | 100]]\n\nDiese Anteile solltest du auswendig kennen:\n\n| Prozent | Bruch | Dezimalzahl |\n| 1 % | [[1 | 100]] | 0,01 |\n| 10 % | [[1 | 10]] | 0,1 |\n| 20 % | [[1 | 5]] | 0,2 |\n| 25 % | [[1 | 4]] | 0,25 |\n| 50 % | [[1 | 2]] | 0,5 |\n| 75 % | [[3 | 4]] | 0,75 |\n\nSelten kommt **Promille** vor: 1 ‰ = [[1 | 1000]] = 0,001."
+   },
+   {
+    "typ": "text",
+    "titel": "Anteil, Prozentwert, Grundwert",
+    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n„Von“ heißt „mal“, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Teil zum Ganzen",
+    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n~ 45 % sind 90 €\n~ 1 % sind 90 € : 45 = 2 €\n~ 100 % sind 100 · 2 € = 200 €\n\nSchneller geht es in einem Schritt: 90 € : 0,45 = 200 €.\n\n| Gesucht | Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Teil, Ganzes, Prozentsatz",
+    "aufgaben": [
+     "m1-pr1-um",
+     "m1-pr1-serie",
+     "m1-pr1-gesucht",
+     "m1-pr1-text"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Teurer und billiger mit einem Faktor",
+    "text": "Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**\n\n[[Klick]]\n\nNach dem Rabatt zahlst du noch 80 % des alten Preises:\n\n~ 80 € · 0,8 = 64 €\n\n[[Animation przfaktor]]\n\n> **Änderungsfaktor**\n> ~ um p % mehr: Faktor 1 + [[p | 100]]\n> ~ um p % weniger: Faktor 1 − [[p | 100]]\n> In Worten: Der alte Wert ist 100 % = 1. Du zählst die Änderung dazu oder ziehst sie ab.\n\n| Änderung | Faktor |\n| + 20 % | 1,2 |\n| + 3 % | 1,03 |\n| − 15 % | 0,85 |\n| − 2,5 % | 0,975 |\n| + 100 % | 2 |\n\nAchte auf ein kleines Wort: „sinkt **um** 30 %“ heißt Faktor 0,7. „Sinkt **auf** 30 %“ heißt Faktor 0,3."
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück zum alten Preis",
+    "text": "Ein Rad kostet nach 10 % Rabatt noch 720 €. **Wie viel hat es vorher gekostet?** Jemand rechnet 720 + 72 = 792 €. Stimmt das?\n\n[[Klick]]\n\nDie Probe zeigt: 792 € · 0,9 = 712,80 €. Das stimmt also nicht. Die 10 % wurden vom **alten** Preis abgezogen, nicht vom neuen. Vom neuen Preis kommst du mit einer Division zurück:\n\n~ alt · 0,9 = 720 €\n~ alt = 720 € : 0,9\n~ alt = 800 €\n\n> **Vor und zurück**\n> [[Bild mb-fakt]]\n> ~ neu = alt · Faktor\n> ~ alt = neu : Faktor\n\n**Eine Rechnung beträgt 240 € inklusive 20 % Umsatzsteuer. Wie hoch ist der Betrag ohne Steuer?**\n\n[[Klick]]\n\n240 € sind 120 % des Betrags ohne Steuer: 240 € : 1,2 = 200 €. Die Steuer beträgt 40 €."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Faktoren",
+    "aufgaben": [
+     "m1-pr2-faktor",
+     "m1-pr2-preis",
+     "m1-pr2-luecke",
+     "m1-pr2-zurueck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Änderungen hintereinander",
+    "text": "**Um wie viel Prozent ist die Jacke nach − 20 % und + 20 % insgesamt billiger?**\n\n[[Klick]]\n\n[[Bild prz-kette]]\n\n~ 0,8 · 1,2 = 0,96\n\nFaktor 0,96 heißt: Es bleiben 96 %. Die Jacke ist um 4 % billiger als am Anfang.\n\n> **Mehrere Änderungen**\n> Multipliziere die Faktoren. Die Reihenfolge ist egal.\n> Die Prozentsätze darfst du nicht einfach addieren.\n\n**Eine Miete steigt zweimal hintereinander um 10 %. Um wie viel Prozent steigt sie insgesamt?**\n\n[[Klick]]\n\n1,1 · 1,1 = 1,21, also um 21 % und nicht um 20 %. Beim zweiten Mal werden die 10 % schon von der höheren Miete berechnet."
+   },
+   {
+    "typ": "text",
+    "titel": "Absolute und relative Änderung",
+    "text": "Eine Miete steigt von 800 € auf 880 €. **Um wie viel Euro steigt sie? Um wie viel Prozent?**\n\n[[Klick]]\n\n| Änderung | Rechnung | Ergebnis |\n| absolut | 880 − 800 | 80 € |\n| relativ | [[80 | 800]] = 0,1 | 10 % |\n\n> **Zwei Arten von Änderung**\n> ~ absolut: neu − alt\n> ~ relativ: [[neu − alt | alt]]\n> In Worten: Die absolute Änderung hat eine Einheit, zum Beispiel Euro. Die relative Änderung vergleicht mit dem **alten** Wert und wird oft in Prozent angegeben.\n\n**Und wenn die Miete von 880 € wieder auf 800 € sinkt?**\n\n[[Klick]]\n\n~ [[800 − 880 | 880]] = [[−80 | 880]]\n~ ≈ −0,091\n\nSie sinkt um rund 9,1 %. Der Unterschied sind wieder 80 €, aber der alte Wert ist jetzt größer.\n\n**Vorsicht bei Prozentpunkten:** Der Anteil der Radfahrenden steigt von 20 % auf 25 %. Das sind 5 **Prozentpunkte** mehr, aber [[5 | 20]] = 0,25, also 25 **Prozent** mehr.\n\n**Bei der Matura** gehören die absolute und die relative Änderung zu einer eigenen Grundkompetenz (AN 1.1)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Änderungen",
+    "aufgaben": [
+     "m1-pr3-relativ",
+     "m1-pr3-kette",
+     "m1-pr3-punkte",
+     "m1-pr3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Rechnung |\n| 30 % von 60 | 0,3 · 60 = 18 |\n| 18 von 24 in Prozent | 18 : 24 = 0,75 = 75 % |\n| 45 % sind 90, ganz? | 90 : 0,45 = 200 |\n| 80 um 20 % weniger | 80 · 0,8 = 64 |\n| 80 um 20 % mehr | 80 · 1,2 = 96 |\n| zurück zum alten Wert | neu : Faktor |\n| mehrere Änderungen | Faktoren multiplizieren |\n| relative Änderung | (neu − alt) : alt |\n\n**Typische Fehler:** den falschen Grundwert nehmen; beim Zurückrechnen die Prozente wieder dazuzählen statt durch den Faktor dividieren; Prozentsätze addieren; „um“ und „auf“ verwechseln; + 3 % als Faktor 1,3 schreiben (richtig ist 1,03).\n\n**Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-pr-st-2aus5",
+     "m1-pr-st-kleid",
+     "m1-pr-st-flug",
+     "m1-pr-st-gehalt",
+     "m1-pr-st-aktion"
     ]
    }
   ]
