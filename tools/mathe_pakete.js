@@ -355,6 +355,24 @@
   ]
  },
  {
+  "id": "pk-m3-tr-anw",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Trigonometrie: Anwendungen in Ebene und Raum",
+  "beschr": "Passt zum Lernpfad „Trigonometrie: Anwendungen in Ebene und Raum“. Hausübung für etwa eine Woche: Drachen, Flussbreite, Steigungen, Raute, Stab in der Kiste, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Drohne).",
+  "aufgaben": [
+   "m3-pk-tr2-drachen",
+   "m3-pk-tr2-fluss",
+   "m3-pk-tr2-steigung",
+   "m3-pk-tr2-raute",
+   "m3-pk-tr2-kiste",
+   "m3-pk-tr2-zuord",
+   "m3-pk-tr2-2aus5",
+   "m3-pk-tr2-t2"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 2,

@@ -8758,6 +8758,193 @@ function trBild(art){let s='';
   if(art==='t-rst'){s+=trDr([60,40],[310,214],[60,214],{...N3,ak:'t',gk:'r',hy:'s',wt:'ρ',namen:true,nm:['R','T','S']});return s}
   return s}
 
+/* ---------- patch153: M3 Trigonometrie 2 (Anwendungen in Ebene und Raum): ANIM.trturm, ANIM.trraum, Bilder tr2-… ---------- */
+/* ---------- Animation: Kirchturm anpeilen, Abstand verändern ---------- */
+ANIM.trturm={unter:'Ein Messgerät in 1,6 m Höhe zielt auf die Spitze eines Kirchturms. Blau: Abstand d (waagrecht), rot: Höhe über dem Messgerät, grün: Blickrichtung. Der Höhenwinkel α wird kleiner, wenn man weiter weggeht.',init(box){
+  box.classList.add('par');const W=350,H=300,G=272,u=4.6,xT=326,HT=41.6,AU=1.6;let d=50,lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const Y=m=>G-m*u,NB='\u00a0',grad=x=>x*180/Math.PI;
+  function mal(){const xP=xT-d*u,E=[xP,Y(AU)],F=[xT,Y(AU)],S=[xT,Y(HT)],al=grad(Math.atan((HT-AU)/d));let s='';
+    s+=`<rect x="0" y="${G}" width="${W}" height="${H-G}" fill="#e8f0e0"/>`+svgL(0,G,W,G,'#7f8c8d',2);
+    /* Turm: Mauer bis 30 m, Spitze bis 41,6 m */
+    s+=`<rect x="${xT-13}" y="${f1(Y(30))}" width="26" height="${f1(30*u)}" fill="#e6dcc9" stroke="#8d7b5f" stroke-width="1.2"/>`;
+    s+=`<polygon points="${xT-16},${f1(Y(30))} ${xT+16},${f1(Y(30))} ${xT},${f1(Y(HT))}" fill="#7b4a2a" stroke="#5d3520" stroke-width="1.2"/>`;
+    s+=`<circle cx="${xT}" cy="${f1(Y(24))}" r="6" fill="#fff" stroke="#8d7b5f"/>`+`<path d="M${xT-6} ${f1(Y(9))} v-14 a6 6 0 0 1 12 0 v14 Z" fill="#8d7b5f"/>`;
+    /* Dreieck */
+    s+=`<polygon points="${[E,F,S].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.07)"/>`;
+    s+=svgL(E[0],E[1],F[0],F[1],TR_AK,3,'7 5')+svgL(F[0],F[1],S[0],S[1],TR_GK,3.5)+svgL(E[0],E[1],S[0],S[1],TR_HY,3)+wRecht(F,E,S,{s:10});
+    s+=wBogen(E,F,S,{t:'α',r:46,s:16});
+    /* Messgerät auf Stativ */
+    s+=svgL(xP,E[1],xP-4,G,'#555',1.6)+svgL(xP,E[1],xP+4,G,'#555',1.6)+`<rect x="${f1(xP-6)}" y="${f1(E[1]-4)}" width="12" height="6" rx="1.5" fill="#34495e"/>`;
+    s+=trTx((xP+xT)/2,E[1]-8,'d = '+abZ(d,0)+NB+'m',{s:14,c:TR_AK});
+    s+=trTx(xT-20,Y((HT+AU)/2)+5,'h = '+abZ(HT-AU,1)+NB+'m',{s:14,c:TR_GK,a:'end'});
+    s+=trTx(xP-8,G-8,'1,6'+NB+'m',{s:11,c:'#555',a:'end',b:false});
+    s+=trTx(8,20,'Höhenwinkel α ≈ '+abZ(al,1)+'°',{s:15,a:'start',c:'#7a4a00'});
+    s+=trTx(8,40,'Turm: 41,6'+NB+'m',{s:13,a:'start',c:'#555',b:false});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Messgerät in 1,6 m Höhe, '+abZ(d,0)+' m vom Kirchturm entfernt. Der Höhenwinkel zur Turmspitze beträgt etwa '+abZ(al,1)+' Grad.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    const ar=Math.round(al*10)/10,tn=Math.tan(ar*Math.PI/180);
+    pf.textContent='d = '+abZ(d,0)+NB+'m:  α ≈ '+abZ(al,1)+'°';
+    pd.textContent=fertig?'Weiter weg, kleinerer Winkel. Die Rechnung d · tan α + 1,6 m ergibt aber immer etwa dieselbe Turmhöhe: '+abZ(d,0)+' · tan '+abZ(al,1)+'° + 1,6 ≈ '+abZ(d*tn+AU,1)+NB+'m.'
+      :'h = d · tan α = '+abZ(d,0)+' · tan '+abZ(al,1)+'° ≈ '+abZ(d*tn,1)+NB+'m. Mit der Höhe des Messgeräts: '+abZ(d*tn,1)+' + 1,6 = '+abZ(d*tn+AU,1)+NB+'m.'}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sd=animSlider(c,'Abstand d in Meter',20,60,1,d,v=>'d = '+v+' m',v=>{if(still)return;lauf=false;d=+v;fertig=false;bt.textContent='▶ Zurückgehen';mal()});
+  const setD=v=>{still=true;Sd.set(Math.round(v));still=false};
+  function los(){if(lauf)return;
+    if(fertig){d=50;fertig=false;setD(50);bt.textContent='▶ Zurückgehen';mal();return}
+    const ende=()=>{d=60;lauf=false;fertig=true;setD(60);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;d=20;const t0=performance.now(),D=9000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/D);d=20+40*k;setD(d);mal();if(k<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Zurückgehen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: rechtwinkelige Dreiecke in Körpern (zum Drehen) ---------- */
+const TR_RAUM={
+  quader:{n:'Quader 4 × 3 × 2',pts:[[0,0,0],[4,0,0],[4,3,0],[0,3,0],[0,0,2],[4,0,2],[4,3,2],[0,3,2]],W:[4,0,0],F:[0,3,0],T:[0,3,2],ak:'e = 5',gk:'c = 2',hy:'d',wt:'φ',
+    txt:'Grundflächendiagonale e = √(4² + 3²) = 5, Höhe c = 2. tan φ = 2 : 5 = 0,4, also φ ≈ 21,8°. Das ist der Winkel zwischen Raumdiagonale und Grundfläche.'},
+  wuerfel:{n:'Würfel mit a = 3',pts:[[0,0,0],[3,0,0],[3,3,0],[0,3,0],[0,0,3],[3,0,3],[3,3,3],[0,3,3]],W:[3,0,0],F:[0,3,0],T:[0,3,3],ak:'e = 3·√2',gk:'a = 3',hy:'d',wt:'φ',
+    txt:'Flächendiagonale e = 3 · √2 ≈ 4,24, Kante a = 3. tan φ = 3 : 4,24 ≈ 0,71, also φ ≈ 35,3°. Bei jedem Würfel ist der Winkel gleich groß.'},
+  kante:{n:'Pyramide: Seitenkante',pyr:true,W:[4,0,0],F:[2,2,0],T:[2,2,3],ak:'2·√2',gk:'h = 3',hy:'s',wt:'φ',
+    txt:'Quadratische Pyramide mit a = 4 und h = 3. Vom Eckpunkt zur Mitte der Grundfläche: halbe Diagonale 2 · √2 ≈ 2,83. tan φ = 3 : 2,83 ≈ 1,06, also φ ≈ 46,7°. Das ist der Neigungswinkel der Seitenkante.'},
+  flaeche:{n:'Pyramide: Seitenfläche',pyr:true,W:[2,0,0],F:[2,2,0],T:[2,2,3],ak:'2',gk:'h = 3',hy:'hₐ',wt:'ψ',
+    txt:'Von der Mitte einer Grundkante zur Mitte der Grundfläche: a : 2 = 2. tan ψ = 3 : 2 = 1,5, also ψ ≈ 56,3°. Das ist der Neigungswinkel der Seitenfläche, gemessen mit der Höhe hₐ der Seitenfläche.'}};
+ANIM.trraum={unter:'Rechtwinkelige Dreiecke in Körpern. Zieh am Bild, um den Körper zu drehen. Blau: Ankathete in der Grundfläche, rot: Höhe, grün: Hypotenuse. Der rechte Winkel liegt immer unten in der Grundfläche.',init(box){
+  box.classList.add('par');const W=350,H=290;let az=28,el=22,art='quader',lauf=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],nrm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l)};
+  function mal(){const D=TR_RAUM[art];const pyr=D.pyr,pts=pyr?[[0,0,0],[4,0,0],[4,4,0],[0,4,0],[2,2,3]]:D.pts;
+    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),zs=pts.map(p=>p[2]),c0=[(Math.min(...xs)+Math.max(...xs))/2,(Math.min(...ys)+Math.max(...ys))/2,(Math.min(...zs)+Math.max(...zs))/2];
+    const R=Math.max(...pts.map(p=>Math.hypot(...sub(p,c0)))),P0=r3V(az,el,118/R,W/2,H/2+14),P=p=>P0(sub(p,c0));P.d=p=>P0.d(sub(p,c0));let s='';
+    if(pyr){const B=pts.slice(0,4),S=pts[4];let k=0,dm=1e9;B.forEach((p,i)=>{const v=P.d(p);if(v<dm){dm=v;k=i}});
+      s+=r3Poly(P,B,'#eef2f6','#aab7c4',1);
+      B.forEach((p,i)=>{const q=B[(i+1)%4],h=i===k||(i+1)%4===k;s+=r3L(P,p,q,h?'#95a5a6':'#566573',h?1.3:1.8,h?'5 4':'');s+=r3L(P,p,S,i===k?'#95a5a6':'#566573',i===k?1.3:1.8,i===k?'5 4':'')})}
+    else{s+=r3Poly(P,pts.slice(0,4),'#eef2f6','#aab7c4',1)+r3Spat(P,pts[0],[pts[1][0],0,0],[0,pts[3][1],0],[0,0,pts[4][2]],'#566573',1.8)}
+    const Wp=D.W,F=D.F,T=D.T,sw=P(Wp),sf=P(F),stp=P(T);
+    s+=`<polygon points="${[sw,sf,stp].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.13)"/>`;
+    s+=svgL(sw[0],sw[1],sf[0],sf[1],TR_AK,3.6)+svgL(sf[0],sf[1],stp[0],stp[1],TR_GK,3.6)+svgL(sw[0],sw[1],stp[0],stp[1],TR_HY,3.6);
+    /* rechter Winkel und Winkelbogen räumlich */
+    const u=nrm(sub(Wp,F)),v=nrm(sub(T,F)),z=0.38,q1=P([F[0]+u[0]*z,F[1]+u[1]*z,F[2]+u[2]*z]),q2=P([F[0]+(u[0]+v[0])*z,F[1]+(u[1]+v[1])*z,F[2]+(u[2]+v[2])*z]),q3=P([F[0]+v[0]*z,F[1]+v[1]*z,F[2]+v[2]*z]);
+    s+=`<path d="M${f1(q1[0])} ${f1(q1[1])} L${f1(q2[0])} ${f1(q2[1])} L${f1(q3[0])} ${f1(q3[1])}" fill="none" stroke="#333" stroke-width="1.5"/>`;
+    const a=nrm(sub(F,Wp)),b0=nrm(sub(T,Wp)),dt=a[0]*b0[0]+a[1]*b0[1]+a[2]*b0[2],bp=nrm([b0[0]-dt*a[0],b0[1]-dt*a[1],b0[2]-dt*a[2]]),ph=Math.acos(dt),rr=0.9;
+    let arc='',fl='';for(let i=0;i<=16;i++){const t=ph*i/16,p=P([Wp[0]+rr*(Math.cos(t)*a[0]+Math.sin(t)*bp[0]),Wp[1]+rr*(Math.cos(t)*a[1]+Math.sin(t)*bp[1]),Wp[2]+rr*(Math.cos(t)*a[2]+Math.sin(t)*bp[2])]);arc+=(i?' L':'M')+f1(p[0])+' '+f1(p[1]);fl+=(i?' ':'')+f1(p[0])+','+f1(p[1])}
+    s+=`<polygon points="${f1(sw[0])},${f1(sw[1])} ${fl}" fill="rgba(244,180,0,.3)"/><path d="${arc}" fill="none" stroke="#b7791f" stroke-width="2.4"/>`;
+    const tm=ph/2,lp=P([Wp[0]+1.45*(Math.cos(tm)*a[0]+Math.sin(tm)*bp[0]),Wp[1]+1.45*(Math.cos(tm)*a[1]+Math.sin(tm)*bp[1]),Wp[2]+1.45*(Math.cos(tm)*a[2]+Math.sin(tm)*bp[2])]);
+    s+=trTx(lp[0],lp[1]+5,D.wt,{s:16,c:'#7a4a00'});
+    const cen=[(sw[0]+sf[0]+stp[0])/3,(sw[1]+sf[1]+stp[1])/3];
+    s+=trSeite(sw,sf,D.ak,TR_AK,cen,{s:13})+trSeite(sf,stp,D.gk,TR_GK,cen,{s:13})+trSeite(sw,stp,D.hy,TR_HY,cen,{s:13});
+    s+=trTx(8,20,D.n,{s:15,a:'start',c:'#222'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(D.n+'. '+D.txt)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=D.n;pd.textContent=D.txt}
+  r3Dreh(gd,()=>[az,el],(a,e)=>{lauf=false;az=a;el=e;mal()});
+  const d2=animCtl(box);const bs=document.createElement('span');bs.className='par-bsp';bs.textContent='Körper:';d2.appendChild(bs);
+  [['Quader','quader'],['Würfel','wuerfel'],['Pyramide: Kante','kante'],['Pyramide: Fläche','flaeche']].forEach(([t,k])=>animBtn(d2,t,()=>{art=k;mal()}).setAttribute('aria-label','Körper '+t));
+  function los(){if(lauf){lauf=false;return}
+    if(qgRuhig()){az=28;mal();return}
+    lauf=true;const a0=az,t0=performance.now(),Dd=7000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const k=Math.min(1,(z-t0)/Dd);az=a0+360*k;mal();if(k<1)requestAnimationFrame(f);else{lauf=false;az=a0;mal()}};requestAnimationFrame(f)}
+  const d3=animCtl(box);const bt=animBtn(d3,'▶ Drehen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+function trBild2(art){let s='';const NB='\u00a0';
+  if(art==='turm'){const G=232,u=4.4,xT=318,xP=xT-50*u,Y=m=>G-m*u;
+    s+=`<rect x="0" y="${G}" width="350" height="28" fill="#e8f0e0"/>`+svgL(0,G,350,G,'#7f8c8d',2);
+    s+=`<rect x="${xT-13}" y="${f1(Y(30))}" width="26" height="${f1(30*u)}" fill="#e6dcc9" stroke="#8d7b5f" stroke-width="1.2"/><polygon points="${xT-16},${f1(Y(30))} ${xT+16},${f1(Y(30))} ${xT},${f1(Y(41.6))}" fill="#7b4a2a" stroke="#5d3520" stroke-width="1.2"/>`;
+    const E=[xP,Y(1.6)],F=[xT,Y(1.6)],S=[xT,Y(41.6)];
+    s+=svgL(E[0],E[1],F[0],F[1],TR_AK,3,'7 5')+svgL(E[0],E[1],S[0],S[1],TR_HY,3)+wBogen(E,F,S,{t:'38,7°',r:52,s:15,tr:30});
+    s+=svgL(xP,E[1],xP-4,G,'#555',1.6)+svgL(xP,E[1],xP+4,G,'#555',1.6)+`<rect x="${f1(xP-6)}" y="${f1(E[1]-4)}" width="12" height="6" rx="1.5" fill="#34495e"/>`;
+    s+=trTx((xP+xT)/2,E[1]-8,'50'+NB+'m',{s:14,c:TR_AK})+trTx(xP-8,G-6,'1,6'+NB+'m',{s:11,c:'#555',a:'end',b:false})+trTx(xT-22,Y(22),'Höhe?',{s:14,c:TR_GK,a:'end'});
+    return s}
+  if(art==='hoehentiefe'){const T=[48,82],B=[48,204],Bo=[310,204];
+    s+=`<rect x="0" y="204" width="350" height="46" fill="#d6eaf8"/>`+svgL(0,204,350,204,'#5dade2',2);
+    s+=`<rect x="36" y="82" width="24" height="122" fill="#e6dcc9" stroke="#8d7b5f"/>`+`<rect x="30" y="74" width="36" height="8" fill="#8d7b5f"/>`;
+    s+=svgL(T[0],T[1],Bo[0],T[1],'#555',1.6,'6 5')+svgL(T[0],T[1],Bo[0],Bo[1],TR_HY,3)+svgL(B[0],B[1],Bo[0],Bo[1],TR_AK,3.4)+svgL(T[0],T[1],B[0],B[1],TR_GK,3.4)+wRecht(B,T,Bo,{s:10});
+    s+=wBogen(T,[Bo[0],T[1]],Bo,{t:'25°',r:60,s:14,tr:26})+wBogen(Bo,B,T,{t:'25°',r:60,s:14,tr:26});
+    s+=`<path d="M${Bo[0]-18} 198 h36 l-6 10 h-24 Z" fill="#a04000"/>`+svgL(Bo[0],198,Bo[0],176,'#555',1.4)+`<path d="M${Bo[0]} 178 l14 10 h-14 Z" fill="#fff" stroke="#555"/>`;
+    s+=trTx(64,T[1]-12,'Tiefenwinkel',{s:13,a:'start',c:'#7a4a00'})+trTx(Bo[0]-4,150,'Höhenwinkel',{s:13,a:'end',c:'#7a4a00'});
+    s+=trTx(40,150,'30'+NB+'m',{s:14,c:TR_GK,a:'end'})+trTx((B[0]+Bo[0])/2,224,'e = ?',{s:14,c:TR_AK});
+    return s}
+  if(art==='schild'){
+    s+=`<polygon points="70,14 124,108 16,108" fill="#fff" stroke="#c0392b" stroke-width="9" stroke-linejoin="round"/><polygon points="42,95 98,95 98,73" fill="#222"/>`+trTx(66,72,'12 %',{s:16,c:'#222',h:0});
+    s+=svgL(70,112,70,150,'#7f8c8d',4);
+    const A=[20,196],C=[300,196],B=[300,162.4];
+    s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.08)"/>`+svgL(A[0],A[1],C[0],C[1],TR_AK,3.4)+svgL(C[0],C[1],B[0],B[1],TR_GK,3.4)+svgL(A[0],A[1],B[0],B[1],TR_HY,3)+wRecht(C,A,B,{s:9});
+    s+=wBogen(A,C,B,{t:'',r:82,s:14});
+    s+=trTx(112,179,'α',{s:16,c:'#7a4a00',a:'start'})+trTx(160,218,'100'+NB+'m',{s:14,c:TR_AK})+trTx(306,185,'12'+NB+'m',{s:14,c:TR_GK,a:'start'});
+    s+=trTx(338,118,'Steigungsdreieck',{s:13,c:'#555',a:'end',b:false})+trTx(338,136,'maßstabsgetreu',{s:13,c:'#555',a:'end',b:false});
+    return s}
+  if(art==='giebel'){const L=[35,150],R=[315,150],M=[175,150],Fi=[175,52];
+    s+=`<rect x="47" y="150" width="256" height="100" fill="#f4ecd8" stroke="#8d7b5f"/>`+`<rect x="150" y="196" width="40" height="54" fill="#a1887f"/>`+`<rect x="80" y="176" width="40" height="34" fill="#d6eaf8" stroke="#8d7b5f"/><rect x="230" y="176" width="40" height="34" fill="#d6eaf8" stroke="#8d7b5f"/>`;
+    s+=`<polygon points="${L.join(',')} ${Fi.join(',')} ${R.join(',')}" fill="rgba(160,64,0,.12)" stroke="#a04000" stroke-width="2"/>`;
+    s+=trDr(L,Fi,M,{ak:'5'+NB+'m',gk:'h = ?',hy:'s = ?',wt:'35°',r:50,s:14});
+    s+=svgL(M[0],M[1],R[0],R[1],'#888',1.5,'5 4')+trTx(245,168,'5'+NB+'m',{s:13,c:'#666',b:false});
+    return s}
+  if(art==='hoehe'){const A=[28,226],B=[328,226],C=[118,56],F=[118,226];
+    s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.05)" stroke="#34495e" stroke-width="2.4"/>`;
+    s+=svgL(A[0],A[1],C[0],C[1],TR_HY,4)+svgL(C[0],C[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(A[0],A[1],F[0],F[1],TR_AK,4)+wRecht(F,A,C,{s:11})+wBogen(A,B,C,{t:'α',r:40,s:16});
+    s+=trTx(62,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(124,150,'h',{s:16,c:TR_GK,a:'start'})+trTx(230,248,'c',{s:16,c:'#34495e'})+trTx(240,140,'a',{s:16,c:'#34495e'});
+    s+=trTx(A[0]-6,A[1]+18,'A',{s:14,c:'#333'})+trTx(B[0],B[1]+18,'B',{s:14,c:'#333'})+trTx(C[0],C[1]-10,'C',{s:14,c:'#333'})+trTx(F[0]+4,F[1]+18,'F',{s:13,c:'#555',b:false});
+    s+=trTx(340,40,'h = b · sin α',{s:16,a:'end',c:'#222'});
+    return s}
+  if(art==='rechteck'){const A=[22,190],B=[286,190],C=[286,80],D=[22,80],M=[154,135];
+    s+=`<rect x="22" y="80" width="264" height="110" fill="#fbfcfc" stroke="#34495e" stroke-width="2.4"/>`;
+    s+=svgL(A[0],A[1],C[0],C[1],'#566573',2)+svgL(B[0],B[1],D[0],D[1],'#566573',2);
+    s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.08)"/>`;
+    s+=svgL(A[0],A[1],B[0],B[1],TR_AK,4)+svgL(B[0],B[1],C[0],C[1],TR_GK,4)+svgL(A[0],A[1],C[0],C[1],TR_HY,3.4)+wRecht(B,A,C,{s:11});
+    s+=wBogen(A,B,C,{t:'α',r:56,s:15})+wBogen(M,B,C,{t:'φ',r:30,s:15,farbe:'#7d3c98',fill:'rgba(125,60,152,.18)',tc:'#5b2c6f'});
+    s+=trTx(154,212,'120'+NB+'cm',{s:14,c:TR_AK})+trTx(294,140,'50'+NB+'cm',{s:14,c:TR_GK,a:'start'});
+    s+=trTx(A[0]-6,A[1]+18,'A',{s:13,c:'#333'})+trTx(B[0]+6,B[1]+18,'B',{s:13,c:'#333'})+trTx(C[0]+8,C[1]-6,'C',{s:13,c:'#333'})+trTx(D[0]-8,D[1]-6,'D',{s:13,c:'#333'})+trTx(M[0]-14,M[1]+24,'M',{s:13,c:'#555',b:false});
+    return s}
+  const NC='#34495e';
+  if(art==='t-gleichsch'){const A=[24,214],B=[326,214],C=[175,52],F=[175,214];
+    s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.05)" stroke="${NC}" stroke-width="2.6" stroke-linejoin="round"/>`+svgL(C[0],C[1],F[0],F[1],NC,2,'7 5')+wRecht(F,B,C,{s:11});
+    s+=wBogen(A,B,C,{t:'α',r:46,s:16})+wBogen(B,C,A,{t:'α',r:46,s:16});
+    s+=trTx(86,124,'a',{s:17,c:NC,a:'end'})+trTx(264,124,'a',{s:17,c:NC,a:'start'})+trTx(175,240,'c',{s:17,c:NC})+trTx(184,150,'h',{s:17,c:NC,a:'start'});
+    return s}
+  if(art==='t-parallelogramm'){const A=[20,206],B=[250,206],C=[330,64],D=[100,64];
+    s+=`<polygon points="${[A,B,C,D].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.05)" stroke="${NC}" stroke-width="2.6" stroke-linejoin="round"/>`+wBogen(A,B,D,{t:'α',r:44,s:16});
+    s+=trTx(135,230,'a',{s:17,c:NC})+trTx(48,130,'b',{s:17,c:NC,a:'end'})+trTx(215,52,'a',{s:17,c:NC})+trTx(298,140,'b',{s:17,c:NC,a:'start'});
+    return s}
+  if(art==='t-turm'){const T=[300,40],F=[300,212],P=[40,212];
+    s+=svgL(0,212,350,212,'#7f8c8d',2)+`<rect x="300" y="40" width="26" height="172" fill="#f2f3f4" stroke="${NC}" stroke-width="1.4"/>`;
+    s+=svgL(P[0],P[1],T[0],T[1],NC,2.2,'7 5')+svgL(T[0],T[1],F[0],F[1],NC,2.6)+wRecht(F,P,T,{s:10})+wBogen(P,F,T,{t:'α',r:56,s:16});
+    s+=trTx(T[0]-10,128,'h',{s:17,c:NC,a:'end'})+trTx(170,234,'e',{s:17,c:NC})+trTx(P[0],P[1]+22,'P',{s:14,c:'#333'})+trTx(150,112,'s',{s:17,c:NC,a:'end'});
+    return s}
+  if(art==='t-quader'||art==='ueberblick'){const ue=art==='ueberblick',a=ue?4:6,b=ue?3:4,c=ue?2:3,az=28,el=22;
+    const pts=[[0,0,0],[a,0,0],[a,b,0],[0,b,0],[0,0,c],[a,0,c],[a,b,c],[0,b,c]];
+    const P=r3Fit(pts,az,el,ue?[70,292,280,420]:[44,24,306,218]);
+    s+=r3Poly(P,pts.slice(0,4),'#eef2f6','#aab7c4',1)+r3Spat(P,[0,0,0],[a,0,0],[0,b,0],[0,0,c],'#566573',1.8);
+    const W=[a,0,0],Fp=[0,b,0],Tp=[0,b,c],sw=P(W),sf=P(Fp),st=P(Tp);
+    if(ue){s+=`<polygon points="${[sw,sf,st].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.13)"/>`+svgL(sw[0],sw[1],sf[0],sf[1],TR_AK,3.2)+svgL(sf[0],sf[1],st[0],st[1],TR_GK,3.2)+svgL(sw[0],sw[1],st[0],st[1],TR_HY,3.2)+wBogen(sw,sf,st,{t:'',r:30,s:13})}
+    else{s+=svgL(sw[0],sw[1],sf[0],sf[1],'#7f8c8d',1.6,'5 4')+svgL(sw[0],sw[1],st[0],st[1],NC,2.8)+wBogen(sw,sf,st,{t:'φ',r:46,s:16});
+      const q1=P([a,b,0]),q2=P([a,b,c]),q3=P([0,b,0]),q0=P([a,0,0]);
+      s+=trTx((q0[0]+q1[0])/2-4,(q0[1]+q1[1])/2+22,'b',{s:16,c:NC})+trTx((q1[0]+q3[0])/2+8,(q1[1]+q3[1])/2+22,'a',{s:16,c:NC})+trTx(sf[0]+10,(sf[1]+st[1])/2+6,'c',{s:16,c:NC,a:'start'});
+      const mid=[sw[0]+0.78*(st[0]-sw[0]),sw[1]+0.78*(st[1]-sw[1])];s+=trTx(mid[0]-6,mid[1]-10,'d',{s:16,c:NC,a:'end'})}
+    if(ue)s+=trTx(175,280,'Im Raum: rechter Winkel in der Grundfläche',{s:13,c:'#222'})+trTx(175,442,'Katheten: Diagonale (Pythagoras) und Höhe',{s:13,c:'#555',b:false});
+    if(!ue)return s}
+  if(art==='t-pyramide'){const az=28,el=18,pts=[[0,0,0],[4,0,0],[4,4,0],[0,4,0],[2,2,3]],P=r3Fit(pts,az,el,[50,20,300,220]);
+    const B=pts.slice(0,4),S=pts[4];let k=0,dm=1e9;B.forEach((p,i)=>{const v=P.d(p);if(v<dm){dm=v;k=i}});
+    s+=r3Poly(P,B,'#f4f6f7','#aab7c4',1);
+    B.forEach((p,i)=>{const q=B[(i+1)%4],h=i===k||(i+1)%4===k;s+=r3L(P,p,q,h?'#95a5a6':NC,h?1.3:2.2,h?'5 4':'');s+=r3L(P,p,S,i===k?'#95a5a6':NC,i===k?1.3:2.2,i===k?'5 4':'')});
+    const M=[2,2,0];s+=r3L(P,M,S,NC,1.6,'6 4')+r3Pkt(P,M,NC,3);
+    const e0=P([4,0,0]),e1=P([4,4,0]),e2=P([0,4,0]),ms=P(S),mm=P(M);
+    s+=trTx((e0[0]+e1[0])/2-6,(e0[1]+e1[1])/2+22,'a',{s:16,c:NC})+trTx((e1[0]+e2[0])/2+10,(e1[1]+e2[1])/2+22,'a',{s:16,c:NC})+trTx(mm[0]-8,(mm[1]+ms[1])/2+6,'h',{s:16,c:NC,a:'end'});
+    return s}
+  if(art==='ueberblick'){
+    /* Feld 1: Höhen- und Tiefenwinkel */
+    const T=[46,40],B=[46,112],Bo=[300,112];
+    s+=svgL(10,112,340,112,'#7f8c8d',1.6)+`<rect x="36" y="40" width="20" height="72" fill="#f2f3f4" stroke="#8d7b5f"/>`+svgL(T[0],T[1],Bo[0],T[1],'#555',1.4,'6 5')+svgL(T[0],T[1],Bo[0],Bo[1],TR_HY,2.6)+svgL(B[0],B[1],Bo[0],Bo[1],TR_AK,2.6,'')+svgL(T[0],T[1],B[0],B[1],TR_GK,2.6);
+    s+=wBogen(T,[Bo[0],T[1]],Bo,{t:'',r:58,s:13})+wBogen(Bo,B,T,{t:'',r:58,s:13});
+    s+=trTx(110,32,'Tiefenwinkel',{s:13,c:'#7a4a00',a:'start'})+trTx(232,100,'Höhenwinkel',{s:13,c:'#7a4a00',a:'end'})+trTx(175,136,'beide von der Waagrechten aus, gleich groß',{s:13,c:'#555',b:false});
+    s+=svgL(10,150,340,150,'#d5d8dc',1);
+    /* Feld 2: Steigung */
+    const A=[20,232],C=[200,232],D=[200,196];
+    s+=`<polygon points="${[A,C,D].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.08)"/>`+svgL(A[0],A[1],C[0],C[1],TR_AK,3)+svgL(C[0],C[1],D[0],D[1],TR_GK,3)+svgL(A[0],A[1],D[0],D[1],TR_HY,2.6)+wRecht(C,A,D,{s:9})+wBogen(A,C,D,{t:'',r:58,s:14});
+    s+=trTx(86,229,'α',{s:14,c:'#7a4a00',a:'start',h:2})+trTx(110,252,'100',{s:14,c:TR_AK})+trTx(207,220,'p',{s:15,c:TR_GK,a:'start'})+trTx(228,180,'p % Steigung:',{s:13,c:'#222',a:'start'})+trTx(228,200,'tan α = p : 100',{s:14,c:'#222',a:'start'});
+    s+=svgL(10,262,340,262,'#d5d8dc',1);
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -9004,6 +9191,19 @@ const BILDER={
  'tr-t-klm':{w:350,h:230,alt:'Rechtwinkeliges Dreieck KLM mit rechtem Winkel bei M. Der Winkel φ liegt bei K. K und M liegen unten, L liegt rechts oben über M.',svg:()=>trBild('t-klm')},
  'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
  'tr-t-rst':{w:350,h:240,alt:'Rechtwinkeliges Dreieck RST mit rechtem Winkel bei S links unten. R liegt links oben über S, T rechts unten. Der Winkel ρ liegt bei R. Seite r von S nach T, Seite t von R nach S, Seite s von R nach T.',svg:()=>trBild('t-rst')},
+ /* M3 Trigonometrie 2 (patch153) */
+ 'tr2-turm':{w:350,h:260,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
+ 'tr2-hoehentiefe':{w:350,h:250,alt:'Ein 30 m hoher Aussichtsturm am Ufer, rechts ein Boot auf dem See. Von der Turmspitze aus sieht man das Boot unter dem Tiefenwinkel 25 Grad, gemessen von der Waagrechten nach unten. Vom Boot aus erscheint die Turmspitze unter dem Höhenwinkel 25 Grad, gemessen von der Wasseroberfläche nach oben. Gesucht ist die Entfernung e.',svg:()=>trBild2('hoehentiefe')},
+ 'tr2-schild':{w:350,h:228,alt:'Verkehrszeichen Steigung 12 Prozent. Darunter ein maßstabsgetreues Steigungsdreieck: 100 m waagrecht, 12 m Höhe, Steigungswinkel α.',svg:()=>trBild2('schild')},
+ 'tr2-giebel':{w:350,h:256,alt:'Haus mit Satteldach. Der Giebel ist ein gleichschenkeliges Dreieck mit 10 m Breite und Dachneigung 35 Grad. Die Höhe h teilt ihn in zwei rechtwinkelige Dreiecke mit der Ankathete 5 m (blau), der Höhe h (rot) und dem Sparren s (grün).',svg:()=>trBild2('giebel')},
+ 'tr2-hoehe':{w:350,h:256,alt:'Dreieck ABC mit Winkel α bei A. Die Höhe h von C auf die Seite c endet im Punkt F. Im rechtwinkeligen Dreieck AFC ist b die Hypotenuse und h die Gegenkathete von α, also h = b · sin α.',svg:()=>trBild2('hoehe')},
+ 'tr2-rechteck':{w:350,h:226,alt:'Rechteck ABCD, 120 cm lang und 50 cm hoch, mit beiden Diagonalen, die sich in M schneiden. Das Dreieck ABC ist hervorgehoben: AB 120 cm (blau), BC 50 cm (rot), Diagonale AC (grün), Winkel α bei A. Bei M ist der Winkel φ zwischen den Diagonalen eingezeichnet, der der Seite BC gegenüberliegt.',svg:()=>trBild2('rechteck')},
+ 'tr2-t-gleichsch':{w:350,h:250,alt:'Gleichschenkeliges Dreieck mit der Basis c unten und den beiden Schenkeln a. Die beiden Basiswinkel heißen α. Die Höhe h steht senkrecht auf der Mitte der Basis.',svg:()=>trBild2('t-gleichsch')},
+ 'tr2-t-parallelogramm':{w:350,h:240,alt:'Parallelogramm mit den Seiten a (unten und oben) und b (links und rechts). Der Winkel zwischen a und b unten links heißt α.',svg:()=>trBild2('t-parallelogramm')},
+ 'tr2-t-turm':{w:350,h:244,alt:'Turm der Höhe h auf waagrechtem Boden. Der Punkt P am Boden ist e vom Turmfuß entfernt. Die Sichtlinie s von P zur Turmspitze schließt mit dem Boden den Höhenwinkel α ein.',svg:()=>trBild2('t-turm')},
+ 'tr2-t-quader':{w:350,h:240,alt:'Quader mit den Kanten a und b in der Grundfläche und der Höhe c. Eingezeichnet ist eine Raumdiagonale d und gestrichelt die Diagonale der Grundfläche darunter. φ ist der Winkel zwischen d und der Grundfläche.',svg:()=>trBild2('t-quader')},
+ 'tr2-t-pyramide':{w:350,h:240,alt:'Gerade quadratische Pyramide mit der Grundkante a und der Höhe h. Die Höhe führt von der Spitze senkrecht zur Mitte der Grundfläche.',svg:()=>trBild2('t-pyramide')},
+ 'tr2-ueberblick':{w:350,h:452,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -9920,7 +10120,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -10877,6 +11077,8 @@ const SK_FOTO = {
   wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
   wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, t: 'Rolltreppe mit 30°: Nach s = 12 m Fahrt ist die Person h = 6 m höher und x ≈ 10,39 m weiter rechts. Während der ganzen Fahrt ist h : s = 0,5, x : s ≈ 0,87 und h : x ≈ 0,58.' },
+  trturm: { k: ['▶ Zurückgehen'], ms: 10000, t: 'Kirchturm 41,6 m: Aus 60 m Abstand sieht das Messgerät in 1,6 m Höhe die Spitze unter dem Höhenwinkel α ≈ 33,7°. 60 · tan 33,7° + 1,6 ≈ 41,6 m, aus jedem Abstand ergibt sich etwa dieselbe Höhe.' },
+  trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
