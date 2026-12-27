@@ -9655,173 +9655,90 @@
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
-  "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "v": 8,
+  "neu": "Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu. Fassung 6: Simulation wie in M6. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "titel": "Beschreibende Statistik",
+  "beschr": "Häufigkeiten und Diagramme, Histogramm, Mittelwert, Median, Modus, Quartile und Boxplot, Standardabweichung (WS 1.1 bis 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
-    "graphs": [
-     {
-      "x": "Lernzeit in Stunden pro Woche",
-      "y": "",
-      "xmin": 0,
-      "xmax": 12,
-      "ymin": 0,
-      "ymax": 2,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "p": [
-         [
-          2,
-          1
-         ],
-         [
-          4,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4,
-          0.5
-         ],
-         [
-          7,
-          0.5
-         ],
-         [
-          7,
-          1.5
-         ],
-         [
-          4,
-          1.5
-         ],
-         [
-          4,
-          0.5
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          5,
-          0.5
-         ],
-         [
-          5,
-          1.5
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          7,
-          1
-         ],
-         [
-          10,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          2,
-          0.7
-         ],
-         [
-          2,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          10,
-          0.7
-         ],
-         [
-          10,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 1.3,
-        "t": "Min",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 4,
-        "y": 1.5,
-        "t": "q₁",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 5,
-        "y": 1.5,
-        "t": "Median",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 7,
-        "y": 1.5,
-        "t": "q₃",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 10,
-        "y": 1.3,
-        "t": "Max",
-        "pos": "o",
-        "punkt": false
-       }
-      ],
-      "unter": "In der Box liegen die mittleren 50 % der Werte. Spannweite 10 − 2 = 8 Stunden."
-     }
-    ]
+    "titel": "Häufigkeiten und Diagramme",
+    "text": "20 Studierende wurden gefragt, wie sie zur Schule kommen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1. **Wie groß ist der Anteil der Busfahrer:innen, und wie groß wird ihr Sektor im Kreisdiagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nBei Messwerten wie Anfahrtszeiten fasst man **Klassen** zusammen, z. B. [10; 20[ (von 10 bis unter 20 Minuten). Sind die Klassen verschieden breit, ist im **Histogramm** die **Fläche** jeder Säule die Häufigkeit:\n\n| Klasse | H | Höhe = H : Breite |\n| [0; 10[ | 2 | 0,2 |\n| [10; 20[ | 5 | 0,5 |\n| [20; 30[ | 7 | 0,7 |\n| [30; 40[ | 3 | 0,3 |\n| [40; 60[ | 3 | 0,15 |\n| Summe | 20 | |\n\n[[Animation histogramm]]\n\n> **Häufigkeiten und Diagramme**\n> | Begriff | Bedeutung |\n> | absolute Häufigkeit H | Anzahl der Werte mit dieser Ausprägung |\n> | relative Häufigkeit h | Anteil an allen n Werten |\n> ~ h = [[H | n]]\n> Im Kreisdiagramm ist der Winkel des Sektors h · 360°.\n> Im Histogramm ist die Fläche der Säule die Häufigkeit der Klasse:\n> ~ Höhe = [[H | Klassenbreite]]\n\n**Kurz nachgedacht:** Eine Schule wirbt: „Die Zufriedenheit ist von 82 % auf 86 % gestiegen.“ Im Werbe-Diagramm ist die Säule für 2026 dreimal so hoch wie die für 2025. Ist die Zufriedenheit stark gestiegen?\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Die Achse beginnt erst bei 80 %, darum wirkt der Unterschied riesig. Der Anteil ist nur um 4 Prozentpunkte gestiegen, das sind relativ [[4 | 82]] ≈ 4,9 % mehr."
    },
    {
     "typ": "text",
+    "titel": "Mittelwert, Median und Modus",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nDie Summe ist 20 600 €.\n~ x̄ = [[20 600 | 5]] = 4 120 €\n\nMedian: der mittlere Wert der geordneten Liste, also 2 200 €.\n\nDer Median beschreibt die Gruppe hier besser: 4 von 5 Personen verdienen viel weniger als 4 120 €. Der Ausreißer 12 000 € zieht das arithmetische Mittel nach oben, den Median nicht.\n\n[[Klick]]\n\n**Mit Häufigkeiten:** Notenspiegel einer Schularbeit mit 20 Studierenden. **Berechne Mittelwert, Median und Modus.**\n\n| Note | Anzahl | Note · Anzahl |\n| 1 | 3 | 3 |\n| 2 | 5 | 10 |\n| 3 | 8 | 24 |\n| 4 | 3 | 12 |\n| 5 | 1 | 5 |\n| Summe | 20 | 54 |\n\n[[Klick]]\n\n~ x̄ = [[54 | 20]] = 2,7\n\nMedian: Bei 20 Noten liegen der 10. und der 11. Wert in der Mitte. Die Plätze 1 bis 3 haben die Note 1, 4 bis 8 die Note 2, 9 bis 16 die Note 3. Beide mittleren Werte sind 3, der Median ist 3.\n\nModus: Die Note 3 kommt am häufigsten vor (8-mal).\n\n> **Mittelwert, Median und Modus**\n> | Kennzahl | so bestimmt man sie |\n> | arithmetisches Mittel x̄ | Summe aller Werte durch ihre Anzahl n |\n> | Median | mittlerer Wert der geordneten Liste, bei gerader Anzahl das Mittel der beiden mittleren |\n> | Modus | häufigster Wert |\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> ~ Summe aller Werte = n · x̄\n> Ein Ausreißer verändert das arithmetische Mittel stark, den Median kaum.\n\n**Kurz nachgedacht:** Zu den 5 Personen mit 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 € kommt eine sechste mit 2 600 €. Wie ändern sich Mittelwert und Median?\n\n[[Klick]]\n\n~ x̄ = [[20 600 + 2 600 | 6]]\n~ = [[23 200 | 6]] ≈ 3 866,67 €\n\nDer Median ist jetzt das Mittel der beiden mittleren Werte 2 200 € und 2 300 €, also 2 250 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Quartile und Boxplot",
+    "text": "Die Boxplots zeigen die Anfahrtszeiten von 20 Studierenden im Herbst (5 | 15 | 24,5 | 31 | 55) und im Winter (10 | 20 | 30 | 40 | 70), jeweils Min | q₁ | Median | q₃ | Max in Minuten.\n\n[[Bild boxvergleich]]\n\nBehauptung: **Im Winter brauchen alle länger als im Herbst.** Stimmt das?\n\n[[Klick]]\n\nDas kann man aus den Boxplots nicht ablesen. Ein Boxplot zeigt keine einzelnen Personen, nur Anteile:\n\n| | Herbst | Winter |\n| Median | 24,5 min | 30 min |\n| Quartils­abstand | 31 − 15 = 16 min | 40 − 20 = 20 min |\n| Spannweite | 55 − 5 = 50 min | 70 − 10 = 60 min |\n\nIm Winter braucht mindestens die Hälfte 30 Minuten oder länger. Im Herbst braucht mindestens die Hälfte höchstens 24,5 Minuten. Die Fahrzeiten sind im Winter also eher länger und streuen stärker, aber einzelne Personen können im Winter schneller sein.\n\n> **Quartile und Boxplot**\n> | Kennzahl | Bedeutung |\n> | q₁ (1. Quartil) | mindestens 25 % der Werte sind ≤ q₁ |\n> | Median | mindestens 50 % der Werte sind ≤ Median, mindestens 50 % sind ≥ Median |\n> | q₃ (3. Quartil) | mindestens 75 % der Werte sind ≤ q₃ |\n> q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte (bei ungerader Anzahl ohne den Median).\n> Der Boxplot zeigt Min, q₁, Median, q₃ und Max. In der Box liegt die mittlere Hälfte der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁"
+   },
+   {
+    "typ": "text",
+    "titel": "Streuung: Standardabweichung",
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √s²\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurz-Check",
+    "aufgaben": [
+     "m8-ws-mittel-median",
+     "m-stat-median",
+     "m8-ws-kc-streuung"
+    ],
+    "praes": false
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgaben mit Kontext",
+    "aufgaben": [
+     "m8-ws-tr-verspaetung",
+     "m8-ws-tr-noten",
+     "m8-ws-tr-lauf"
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Matura-Training",
+    "aufgaben": [
+     "m8-ws-kennzahl",
+     "m8-ws-boxplot",
+     "m8-ws-mt-boxvergleich",
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-mt-t2-akkus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.",
+  "titel": "Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert und Standardabweichung, Binomialverteilung (WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nPasch: [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\nMindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
+    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nSechser-Pasch: Pfad Sechser, Sechser.\n~ P(6, 6) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\n\nE sei „mindestens ein Sechser“. Das Gegenereignis ist „kein Sechser“, der Pfad kein Sechser, kein Sechser.\n~ P(E) = 1 − [[5 | 6]] · [[5 | 6]]\n~ = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Wahrscheinlichkeiten berechnen**\n> Laplace, wenn alle Ausgänge gleich wahrscheinlich sind:\n> ~ P(E) = [[günstige Ausgänge | mögliche Ausgänge]]\n> **Multiplikationsregel:** Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert.\n> **Additionsregel:** Die Wahrscheinlichkeiten mehrerer Pfade werden addiert.\n> Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Stufe zu Stufe.\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)"
+   },
+   {
+    "typ": "text",
+    "titel": "Zufallsvariable und Erwartungswert",
+    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
    },
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten, und wie wahrscheinlich sind genau 2 Treffer?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nX = Anzahl der Treffer, n = 10, p = 0,25.\n~ E(X) = n · p = 10 · 0,25 = 2,5\n~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸ ≈ 0,282\n\n[[10 über 2]] = 45 ist die Anzahl der Möglichkeiten, welche 2 der 10 Fragen die Treffer sind.\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, false) liefert P(X = 2) ≈ 0,282. Mit true statt false erhält man P(X ≤ 2) ≈ 0,526 (englisch BinomialDist). Beim TI-Nspire: binomPdf(10, 0.25, 2) bzw. binomCdf(10, 0.25, 0, 2).\n\n> **Binomialverteilung**\n> X zählt die Erfolge bei n gleichen, unabhängigen Versuchen mit nur zwei Ausgängen (Erfolg oder Misserfolg) und gleicher Erfolgswahrscheinlichkeit p.\n> ~ P(X = k) = [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ\n> ~ E(X) = n · p\n> ~ σ = √(n · p · (1 − p))\n> | gesucht | so rechnet man |\n> | höchstens 2 | P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) |\n> | mindestens 1 | P(X ≥ 1) = 1 − P(X = 0) |\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -9894,23 +9811,21 @@
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ws-mittel-median",
-     "m-stat-median",
-     "m8-ws-gegen"
+     "m8-ws-gegen",
+     "m8-ws-kc-erw"
     ],
     "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Mittel reagiert auf Ausreißer, der Median nicht. Boxplot: Min, q₁, Median, q₃, Max\n> Laplace: günstige durch mögliche. Pfad: multiplizieren, mehrere Pfade: addieren\n> mindestens einmal = 1 − keinmal\n> Binomialverteilung: P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ, E(X) = n · p, σ = √(n · p · (1 − p))\n\n**Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
+    "text": "| Gesucht | So geht es |\n| Laplace | P(E) = [[günstige Ausgänge | mögliche Ausgänge]] |\n| Pfad im Baum | Wahrscheinlichkeiten multiplizieren |\n| mehrere Pfade | Pfad­wahrscheinlich­keiten addieren |\n| mindestens einmal | 1 − P(keinmal) |\n| Erwartungs­wert | E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + … |\n| Standard­abweichung | σ = √V(X), V(X) = (k₁ − μ)² · P(X = k₁) + … |\n| faires Spiel | E(Auszahlung) = Einsatz |\n| binomial­verteilt | n unabhängige Versuche, gleiches p, Erfolg oder Misserfolg |\n| P(X = k) | [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ |\n| E(X) und σ | E(X) = n · p, σ = √(n · p · (1 − p)) |\n\n**Matura-Tipp:** Bei Termen wie [[10 über 3]] · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
    },
    {
     "typ": "aufgaben",
     "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
      "m8-ws-kontext-heuschnupfen",
-     "m8-ws-tr-verspaetung",
      "m8-ws-tr-ampeln",
      "m8-ws-tr-flug"
     ]
@@ -9919,12 +9834,12 @@
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-boxplot",
      "m6-b-modell",
      "m6-b-term",
      "m8-ws-binom-erw",
-     "m8-ws-binom-param"
+     "m8-ws-binom-param",
+     "m8-ws-mt-fair-param",
+     "m8-ws-mt-t2-kontrolle"
     ]
    }
   ]

@@ -9038,7 +9038,22 @@ const BANK=[
  {text:'Die schwersten 5 % der Äpfel kommen als Premium-Äpfel in den Handel. Berechne, ab welcher Masse in g ein Apfel dazugehört. Runde auf eine Nachkommastelle.',f:'normQ(180,20,0.95)',u:'',tol:0.002,pkt:1,lsg:'Gesucht x mit P(X ≤ x) = 0,95\nx ≈ 212,9 g',err:[['normQ(180,20,0.05)','Das ist die Grenze für die leichtesten 5 %. Für die schwersten 5 % gilt P(X ≤ x) = 0,95.']]},
  {typ:'mc',text:'Welche Aussage ist richtig?',opts:['Etwa 95 % der Äpfel wiegen zwischen 140 g und 220 g.','Etwa 95 % der Äpfel wiegen zwischen 160 g und 200 g.','Etwa 68 % der Äpfel wiegen mehr als 180 g.','Kein Apfel wiegt mehr als 240 g.'],fb:['','160 bis 200 g ist μ ± σ: etwa 68 %.','Mehr als μ = 180 g wiegt genau die Hälfte.','240 g ist μ + 3σ. Darüber liegen sehr wenige Äpfel, aber nicht keine.'],pkt:1,lsg:'μ ± 2σ = 140 bis 220 g: etwa 95 %'},
  {text:'Eine neue Sorte hat μ = 190 g. Wie groß darf σ in g höchstens sein, damit nur 2 % der Äpfel unter 150 g wiegen? Runde auf zwei Nachkommastellen.',f:'40/(0-normQ(0,1,0.02))',u:'',tol:0.003,pkt:1,lsg:'P(X < 150) = 0,02\nz = −2,054 (2-%-Quantil der Standardnormalverteilung)\n150 = 190 − 2,054 · σ, also σ = [[40 | 2,054]] ≈ 19,48 g'}],
- hint:'Wahrscheinlichkeiten als Flächen unter der Glockenkurve. Für Grenzen das Quantil verwenden.'}
+ hint:'Wahrscheinlichkeiten als Flächen unter der Glockenkurve. Für Grenzen das Quantil verwenden.'},
+/* --- Johannes 27.12., 21:44: Lernpfade 13 Beschreibende Statistik und 14 Wahrscheinlichkeit getrennt, Aufgaben auf Maturaniveau --- */
+{id:'m8-ws-kc-streuung',typ:'luecke',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.4',ti:'Alle Werte plus 3',text:'Zu jedem Wert einer Datenliste wird 3 addiert. Dadurch wird das arithmetische Mittel {{um 3 größer|3-mal so groß|nicht verändert}}, und die Standardabweichung {{bleibt gleich|wird um 3 größer|wird 3-mal so groß}}.',hint:'Verschieben sich alle Werte um gleich viel, verschiebt sich auch das Mittel. Wie ändern sich die Abstände zum Mittel?',lsg:'Mittel: x̄ + 3.\nDie Abweichungen vom Mittel bleiben gleich, also bleibt auch s gleich.'},
+{id:'m8-ws-tr-noten',typ:'tabelle',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.3',ti:'Geschwister',text:'25 Studierende wurden gefragt, wie viele Geschwister sie haben. Eine Zahl in der Tabelle ist verloren gegangen.\n| Geschwister | Anzahl |\n| 0 | 4 |\n| 1 | 9 |\n| 2 | 7 |\n| 3 | ? |\n| 4 | 2 |\n| Summe | 25 |\nBerechne die fehlende Anzahl, das arithmetische Mittel und den Median.',tab:[['','Wert'],['Anzahl mit 3 Geschwistern','?3'],['arithmetisches Mittel','?1,6'],['Median','?1']],gen:0,fb:['25 − 4 − 9 − 7 − 2','(0 · 4 + 1 · 9 + 2 · 7 + 3 · 3 + 4 · 2) : 25','der 13. Wert der geordneten Liste'],fe:{1:[['2','Das ist das Mittel der Zahlen 0 bis 4. Jede Zahl zählt so oft, wie sie vorkommt: 40 : 25 = 1,6.']],2:[['2','Der Median ist der 13. Wert. Die Plätze 1 bis 4 haben 0 Geschwister, die Plätze 5 bis 13 haben 1.']]},hint:'Mittel mit Häufigkeiten: jeden Wert mal seine Anzahl, alles addieren, durch 25 dividieren.',lsg:'fehlende Anzahl: 25 − 4 − 9 − 7 − 2 = 3\nSumme: 0 · 4 + 1 · 9 + 2 · 7 + 3 · 3 + 4 · 2 = 40, Mittel 40 : 25 = 1,6\nMedian: 13. Wert. Plätze 1 bis 4: 0, Plätze 5 bis 13: 1. Der Median ist 1.'},
+{id:'m8-ws-tr-lauf',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Lauftreff (Typ 2)',text:'Beim Lauftreff laufen 12 Personen 5 km. Ihre Zeiten in Minuten, geordnet: 24, 26, 27, 28, 28, 30, 31, 32, 33, 35, 38, 44. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne das arithmetische Mittel. Runde auf zwei Nachkommastellen.',f:'376/12',u:'',tol:0.002,pkt:1,lsg:'Summe 376 min\nx̄ = [[376 | 12]] ≈ 31,33 min'},{typ:'tabelle',text:'Bestimme den Median und die beiden Quartile.',tab:[['','Wert'],['q₁','?27,5'],['Median','?30,5'],['q₃','?34']],gen:0,pkt:2,fe:{0:[['27','q₁ ist der Median der unteren 6 Werte 24, 26, 27, 28, 28, 30: (27 + 28) : 2 = 27,5.']],1:[['31','Bei 12 Werten liegt der Median zwischen dem 6. und 7. Wert: (30 + 31) : 2 = 30,5.']],2:[['35','q₃ ist der Median der oberen 6 Werte 31, 32, 33, 35, 38, 44: (33 + 35) : 2 = 34.']]},lsg:'Median: (30 + 31) : 2 = 30,5 min\nuntere Hälfte 24, 26, 27, 28, 28, 30: q₁ = (27 + 28) : 2 = 27,5 min\nobere Hälfte 31, 32, 33, 35, 38, 44: q₃ = (33 + 35) : 2 = 34 min'},{typ:'luecke',text:'Die Person mit 44 Minuten läuft beim nächsten Mal nicht mit. Ohne diesen Wert wird das arithmetische Mittel {{kleiner|größer|nicht verändert}}, und der Median wird {{kleiner|größer|nicht verändert}}.',pkt:1,lsg:'Mittel: [[332 | 11]] ≈ 30,18 min, also kleiner.\nMedian: Bei 11 Werten ist es der 6. Wert, 30 min statt 30,5 min, also kleiner.'}],hint:'Bei 12 Werten liegt der Median zwischen dem 6. und dem 7. Wert. q₁ und q₃ sind die Mediane der beiden Hälften.',lsg:''},
+{id:'m8-ws-mt-boxvergleich',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3',ti:'Zwei Kurse vergleichen',text:'In zwei Kursen mit je 24 Studierenden wurde derselbe Test geschrieben. Die Boxplots zeigen die erreichten Punkte (Kurs A: 8 | 20 | 28 | 34 | 46, Kurs B: 14 | 22 | 26 | 30 | 40). Welche zwei Aussagen sind richtig?',graph:{x:'Punkte',y:'',xmin:0,xmax:50,ymin:0,ymax:4,xstep:5,ystep:4,ylab:['',''],kurven:[{p:[[8,3],[20,3]],farbe:'#1f4e9e',strich:''},{p:[[20,2.55],[34,2.55],[34,3.45],[20,3.45],[20,2.55]],farbe:'#1f4e9e',strich:''},{p:[[28,2.55],[28,3.45]],farbe:'#c0392b',strich:''},{p:[[34,3],[46,3]],farbe:'#1f4e9e',strich:''},{p:[[8,2.73],[8,3.27]],farbe:'#1f4e9e',strich:''},{p:[[46,2.73],[46,3.27]],farbe:'#1f4e9e',strich:''},{p:[[14,1],[22,1]],farbe:'#c05a00',strich:''},{p:[[22,0.55],[30,0.55],[30,1.45],[22,1.45],[22,0.55]],farbe:'#c05a00',strich:''},{p:[[26,0.55],[26,1.45]],farbe:'#c0392b',strich:''},{p:[[30,1],[40,1]],farbe:'#c05a00',strich:''},{p:[[14,0.73],[14,1.27]],farbe:'#c05a00',strich:''},{p:[[40,0.73],[40,1.27]],farbe:'#c05a00',strich:''}],marken:[{x:1.5,y:3.55,t:'Kurs A',pos:'r',punkt:false},{x:1.5,y:1.55,t:'Kurs B',pos:'r',punkt:false}]},opts:['In Kurs A haben mindestens 6 Studierende mindestens 34 Punkte.','Der Quartilsabstand ist in Kurs B kleiner als in Kurs A.','In Kurs B haben mehr Studierende mehr als 26 Punkte als in Kurs A.','Die Spannweite ist in Kurs A doppelt so groß wie in Kurs B.','In Kurs A haben genau 6 Studierende weniger als 20 Punkte.'],fb:['','','Umgekehrt: In A haben mindestens 12 Studierende mindestens 28 Punkte, also mehr als 26. In B hat höchstens die Hälfte mehr als 26 Punkte, weil 26 der Median ist.','Spannweite A: 46 − 8 = 38, B: 40 − 14 = 26. Das ist nicht das Doppelte.','Ein Boxplot zeigt nur „mindestens 25 % haben höchstens 20 Punkte“. Wie viele genau unter 20 liegen, sieht man nicht.'],hint:'q₃ = 34 heißt: mindestens 75 % haben höchstens 34 Punkte und mindestens 25 % haben mindestens 34 Punkte.',lsg:'q₃ von A ist 34: Mindestens 25 % von 24, also mindestens 6 Studierende, haben mindestens 34 Punkte.\nQuartilsabstand A: 34 − 20 = 14, B: 30 − 22 = 8.'},
+{id:'m8-ws-mt-mittel-neu',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Ein Wert kommt dazu',text:'Eine Datenliste hat n Werte mit dem arithmetischen Mittel x̄. Ein weiterer Wert a kommt dazu. Welcher Ausdruck gibt das arithmetische Mittel der n + 1 Werte an?',opts:['[[n · x̄ + a | n + 1]]','[[x̄ + a | 2]]','[[n · x̄ + a | n]]','[[x̄ + a | n + 1]]','x̄ + [[a | n + 1]]'],fb:['','So zählt a gleich viel wie alle n Werte zusammen. Das stimmt nur für n = 1.','Nach dem Dazukommen sind es n + 1 Werte.','x̄ ist nicht die Summe der n Werte. Die Summe ist n · x̄.','Das wäre richtig, wenn die alten Werte zusammen nur n · x̄ − x̄ ergäben. Rechne mit der Summe n · x̄.'],hint:'Summe aller Werte = Anzahl · Mittel.',lsg:'Summe der n Werte: n · x̄\nneue Summe: n · x̄ + a, neue Anzahl: n + 1\nneues Mittel: [[n · x̄ + a | n + 1]]'},
+{id:'m8-ws-mt-t2-akkus',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Akkulaufzeiten (Typ 2)',text:'Ein Testlabor misst die Akkulaufzeit von je 10 Handys zweier Modelle in Stunden.\n| Modell | Laufzeiten in Stunden, geordnet |\n| P | 13, 14, 15, 15, 16, 16, 17, 17, 18, 19 |\n| Q | 10, 12, 15, 16, 17, 17, 18, 19, 20, 21 |\nTechnologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne das arithmetische Mittel der Laufzeiten von Modell Q.',f:'16.5',u:'',tol:0.002,pkt:1,lsg:'Summe 165 h\nx̄ = [[165 | 10]] = 16,5 h'},{text:'Berechne die Standardabweichung s der Laufzeiten von Modell P (Division durch n). Runde auf zwei Nachkommastellen.',f:'sqrt(3)',u:'',tol:0.003,pkt:1,lsg:'x̄ = [[160 | 10]] = 16 h\nAbweichungen −3, −2, −1, −1, 0, 0, 1, 1, 2, 3\ns² = [[9 + 4 + 1 + 1 + 0 + 0 + 1 + 1 + 4 + 9 | 10]] = [[30 | 10]] = 3\ns = √3 ≈ 1,73 h',err:[['sqrt(30/9)','Das ist die Stichproben-Standardabweichung mit n − 1 = 9. Hier wird durch n = 10 dividiert.'],['3','Das ist die Varianz s². Die Standardabweichung ist die Wurzel daraus.']]},{typ:'mc',text:'Eine Person kauft Modell P, obwohl Modell Q im Mittel länger läuft. Welches Argument stützt diese Wahl?',opts:['Die Laufzeiten von P streuen weniger. Man kann sich eher darauf verlassen, dass ein Akku etwa 16 Stunden hält.','Modell P hat den größeren Median.','Modell P hat die größere Spannweite.','Bei Modell P hält jeder Akku länger als bei Modell Q.','Das arithmetische Mittel von P ist größer als das von Q.'],fb:['','Der Median von P ist 16 h, der von Q 17 h.','Spannweite P: 19 − 13 = 6 h, Q: 21 − 10 = 11 h. Eine große Spannweite wäre außerdem kein Vorteil.','Das stimmt nicht: Viele Handys von Q laufen länger als alle von P.','Das Mittel von P ist 16 h, das von Q 16,5 h.'],pkt:1,lsg:'P: s ≈ 1,73 h, Laufzeiten zwischen 13 h und 19 h.\nQ streut viel stärker (10 h bis 21 h). Mit P ist man auf der sicheren Seite.'},{text:'Von Modell P wird ein elftes Handy gemessen. Danach ist das arithmetische Mittel der 11 Laufzeiten 16,5 Stunden. Berechne die Laufzeit des elften Handys.',f:'21.5',u:'',tol:0.002,pkt:1,lsg:'Summe der 11 Werte: 11 · 16,5 = 181,5 h\nSumme der ersten 10: 160 h\nelftes Handy: 181,5 − 160 = 21,5 h',err:[['17','(16 + x) : 2 = 16,5 behandelt den neuen Wert so, als zähle er so viel wie alle 10 alten zusammen. Rechne mit den Summen: 11 · 16,5 − 160.']]},{typ:'luecke',text:'Durch das elfte Handy wird der Median von Modell P {{nicht verändert|größer|kleiner}}, und die Spannweite wird {{größer|kleiner|nicht verändert}}.',pkt:1,lsg:'Geordnet: 13, 14, 15, 15, 16, 16, 17, 17, 18, 19, 21,5. Der Median ist der 6. Wert, 16 h wie vorher.\nSpannweite: 21,5 − 13 = 8,5 h statt 6 h.'}],hint:'Summe aller Werte = Anzahl · Mittel. Die Standardabweichung ist die Wurzel aus dem Mittel der quadrierten Abweichungen.',lsg:''},
+{id:'m8-ws-pk-histo',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.1',ti:'Histogramm mit verschieden breiten Klassen',text:'Das Histogramm zeigt die Fahrzeiten von 100 Pendlerinnen und Pendlern. Die Fläche jeder Säule ist die Anzahl der Personen in dieser Klasse. Welche zwei Aussagen sind richtig?',graph:{x:'Fahrzeit in Minuten',y:'Personen pro Minute',xmin:0,xmax:60,ymin:0,ymax:4,xstep:10,ystep:0.5,kurven:[{p:[[0,0],[0,2],[10,2],[10,0]],farbe:'#1f4e9e',strich:''},{p:[[10,3.5],[20,3.5],[20,0]],farbe:'#1f4e9e',strich:''},{p:[[10,2],[10,3.5]],farbe:'#1f4e9e',strich:''},{p:[[20,1.5],[40,1.5],[40,0]],farbe:'#1f4e9e',strich:''},{p:[[40,0.75],[60,0.75],[60,0]],farbe:'#1f4e9e',strich:''}]},opts:['35 Personen brauchen 10 bis unter 20 Minuten.','15 % der Personen brauchen mindestens 40 Minuten.','In der Klasse [20; 40[ sind weniger Personen als in der Klasse [0; 10[.','Der Median liegt in der Klasse [20; 40[.','Mehr als 60 Personen brauchen weniger als 20 Minuten.'],fb:['','','Die Säule ist niedriger, aber doppelt so breit: 20 · 1,5 = 30 Personen, in [0; 10[ sind es 10 · 2 = 20.','In den ersten beiden Klassen sind schon 20 + 35 = 55 Personen. Der 50. und 51. Wert liegen in [10; 20[.','Weniger als 20 Minuten brauchen 20 + 35 = 55 Personen.'],hint:'Anzahl = Höhe · Klassenbreite.',lsg:'[0; 10[: 10 · 2 = 20, [10; 20[: 10 · 3,5 = 35, [20; 40[: 20 · 1,5 = 30, [40; 60[: 20 · 0,75 = 15 Personen\nSumme 100, mindestens 40 Minuten: 15 von 100 = 15 %'},
+{id:'m8-ws-pk-fehlend',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 1.3',ti:'Ein Wert fehlt',text:'Das arithmetische Mittel von 8 Messwerten ist 12,5. Sieben der Werte sind 9, 10, 11, 12, 13, 14 und 15. Berechne den achten Wert.',f:'16',u:'',tol:0.002,hint:'Summe aller Werte = Anzahl · Mittel.',lsg:'Summe der 8 Werte: 8 · 12,5 = 100\nSumme der 7 bekannten Werte: 84\nachter Wert: 100 − 84 = 16',err:[['12.5','Der achte Wert muss nicht gleich dem Mittel sein. Rechne mit den Summen: 8 · 12,5 − 84.']]},
+{id:'m8-ws-pk-streuung',typ:'mc',n:2,m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 1.3, WS 1.4',ti:'Zwei Datenreihen',text:'Gegeben sind die Datenreihen A: 2, 4, 6, 8, 10 und B: 4, 5, 6, 7, 8. Welche zwei Aussagen sind richtig?',opts:['A und B haben dasselbe arithmetische Mittel.','Die Standardabweichung von A ist doppelt so groß wie die von B.','Die Varianz von A ist doppelt so groß wie die von B.','Die Spannweite von A ist um 2 größer als die von B.','Addiert man zu jedem Wert von B die Zahl 4, haben A und B dieselbe Standardabweichung.'],fb:['','','Die Abweichungen sind doppelt so groß, ihre Quadrate also viermal so groß: s² = 8 bei A, 2 bei B.','Spannweite A: 8, B: 4. A ist doppelt so groß.','Plus 4 verschiebt nur alle Werte. Die Standardabweichung von B bleibt √2.'],hint:'A entsteht aus B, wenn man von jedem Wert 6 abzieht, verdoppelt und wieder 6 addiert.',lsg:'Mittel beider Reihen: 6\nA: s² = [[16 + 4 + 0 + 4 + 16 | 5]] = 8, s = √8 = 2 · √2\nB: s² = [[4 + 1 + 0 + 1 + 4 | 5]] = 2, s = √2'},
+{id:'m8-ws-pk-t2-kurse',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.1, WS 1.3',ti:'Wartezeiten an der Kassa (Typ 2)',text:'Ein Supermarkt erfasst die Wartezeiten von 50 Kundinnen und Kunden an der Kassa.\n| Wartezeit in min | Anzahl |\n| [0; 2[ | 12 |\n| [2; 4[ | 18 |\n| [4; 6[ | 11 |\n| [6; 10[ | 9 |\n| Summe | 50 |\nGib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne, wie viel Prozent der Kundinnen und Kunden weniger als 4 Minuten warten.',f:'60',u:'',tol:0.002,pkt:1,lsg:'12 + 18 = 30 von 50\n[[30 | 50]] = 0,6 = 60 %'},{text:'Schätze das arithmetische Mittel der Wartezeiten mit den Klassenmitten 1, 3, 5 und 8 Minuten.',f:'3.86',u:'',tol:0.002,pkt:1,lsg:'x̄ ≈ [[12 · 1 + 18 · 3 + 11 · 5 + 9 · 8 | 50]]\n= [[193 | 50]] ≈ 3,86 min',err:[['4.25','Das ist das Mittel der vier Klassenmitten. Jede Klassenmitte zählt so oft, wie viele Personen in der Klasse sind.']]},{text:'In einem Histogramm ist die Säule für [2; 4[ genau 9 Einheiten hoch (Fläche = Anzahl). Berechne die Höhe der Säule für [6; 10[.',f:'2.25',u:'',tol:0.002,pkt:1,lsg:'Höhe = [[Anzahl | Klassenbreite]]\n[2; 4[: [[18 | 2]] = 9\n[6; 10[: [[9 | 4]] = 2,25',err:[['9','Die Klasse [6; 10[ ist doppelt so breit wie die anderen. Die Höhe ist Anzahl durch Breite: 9 : 4.'],['4.5','Die Klasse [6; 10[ ist 4 Minuten breit, nicht 2.']]},{typ:'mc',text:'In welcher Klasse liegt der Median der Wartezeiten?',opts:['[2; 4[','[0; 2[','[4; 6[','[6; 10[','Das lässt sich ohne die Einzelwerte nicht sagen.'],fb:['','In [0; 2[ liegen nur die ersten 12 Werte.','Bis 4 Minuten sind es schon 30 Werte, der 25. und 26. Wert liegen davor.','Hier liegen nur die 9 größten Werte.','Die Klasse lässt sich angeben, weil man die Anzahlen kennt. Nur den genauen Wert kennt man nicht.'],pkt:1,lsg:'Bei 50 Werten liegt der Median zwischen dem 25. und 26. Wert.\nIn [0; 2[ liegen die Werte 1 bis 12, in [2; 4[ die Werte 13 bis 30. Der Median liegt in [2; 4[.'}],hint:'Mit Klassen rechnet man mit den Klassenmitten. Im Histogramm ist die Höhe Anzahl durch Klassenbreite.',lsg:''},
+{id:'m8-ws-pk-t2-param',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 1.3, WS 1.4',ti:'Fünf Werte mit Parameter (Typ 2, reduzierter Kontext)',text:'Eine Datenreihe besteht aus den fünf Werten 2, 4, 5, 9 und a mit a > 9. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Gib den Median der Datenreihe an.',f:'5',u:'',tol:0.002,pkt:1,lsg:'geordnet: 2, 4, 5, 9, a\nDer mittlere (3.) Wert ist 5, egal wie groß a ist.'},{text:'Berechne a so, dass das arithmetische Mittel 6 ist.',f:'10',u:'',tol:0.002,pkt:1,lsg:'[[2 + 4 + 5 + 9 + a | 5]] = 6\n20 + a = 30\na = 10',err:[['6','Gesucht ist a, nicht das Mittel. Die Summe aller fünf Werte muss 5 · 6 = 30 sein.']]},{text:'Berechne für a = 10 die Standardabweichung s (Division durch n). Runde auf zwei Nachkommastellen.',f:'sqrt(9.2)',u:'',tol:0.003,pkt:1,lsg:'x̄ = 6, Abweichungen −4, −2, −1, 3, 4\ns² = [[16 + 4 + 1 + 9 + 16 | 5]] = [[46 | 5]] = 9,2\ns = √9,2 ≈ 3,03',err:[['9.2','Das ist die Varianz s². Die Standardabweichung ist √9,2.'],['sqrt(46/4)','Division durch n = 5, nicht durch 4.']]},{typ:'luecke',text:'Wird a noch größer, dann wird das arithmetische Mittel {{größer|kleiner|nicht verändert}}, und der Median wird {{nicht verändert|größer|kleiner}}.',pkt:1,lsg:'Das Mittel ist [[20 + a | 5]], es wächst mit a.\nDer Median bleibt 5, weil a der größte Wert bleibt.'},{typ:'mc',text:'Jeder der fünf Werte wird verdoppelt. Welche Aussage ist dann richtig?',opts:['Die Standardabweichung verdoppelt sich, die Varianz vervierfacht sich.','Die Standardabweichung und die Varianz verdoppeln sich.','Die Standardabweichung bleibt gleich, die Varianz verdoppelt sich.','Die Standardabweichung vervierfacht sich.','Mittel und Standardabweichung bleiben gleich.'],fb:['','Die Varianz enthält die quadrierten Abweichungen: 2² = 4.','Die Abweichungen vom Mittel werden auch doppelt so groß.','Die Abweichungen verdoppeln sich, s also auch. Nur s² wird 4-mal so groß.','Das Mittel verdoppelt sich auch.'],pkt:1,lsg:'Alle Abweichungen vom Mittel verdoppeln sich.\ns · 2, s² · 4'}],hint:'Summe = Anzahl · Mittel. Der Median hängt nur vom mittleren Wert der geordneten Liste ab.',lsg:''},
+{id:'m8-ws-kc-erw',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'training',gk:'WS 3.1',ti:'Erwartungswert aus einer Tabelle',text:'Eine Zufallsvariable X hat diese Wahrscheinlichkeitsverteilung:\n| k | 1 | 2 | 3 | Σ |\n| P(X = k) | 0,5 | 0,3 | 0,2 | 1 |\nBerechne den Erwartungswert E(X).',f:'1.7',u:'',tol:0.002,hint:'Jeden Wert k mit seiner Wahrscheinlichkeit multiplizieren und alles addieren.',lsg:'E(X) = 1 · 0,5 + 2 · 0,3 + 3 · 0,2\n= 0,5 + 0,6 + 0,6 = 1,7',err:[['2','Das ist der Mittelwert der Zahlen 1, 2, 3. Die Werte sind nicht gleich wahrscheinlich: jeden mit P(X = k) gewichten.']]},
+{id:'m8-ws-mt-fair-param',typ:'mc',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ1',gk:'WS 3.1',ti:'Faires Spiel',text:'Bei einem Spiel zahlt man e Euro Einsatz. Mit der Wahrscheinlichkeit p werden a Euro ausgezahlt, sonst wird nichts ausgezahlt. Der Einsatz wird in keinem Fall zurückgezahlt. Welche Gleichung beschreibt, dass das Spiel fair ist?',opts:['p · a = e','p · a − (1 − p) · e = 0','(1 − p) · a = e','p · (a − e) = 0','p · a = 1 − e'],fb:['','Den Einsatz zahlt man immer, auch wenn man gewinnt. Erwarteter Gewinn: p · (a − e) − (1 − p) · e = p · a − e.','1 − p ist die Wahrscheinlichkeit, nichts zu bekommen.','Das hieße a = e: Man bekäme beim Gewinnen nur den Einsatz, insgesamt verlöre man.','Einsatz und Wahrscheinlichkeit kann man nicht so verrechnen: e ist ein Betrag in Euro.'],hint:'Fair heißt: Der erwartete Gewinn ist 0, die erwartete Auszahlung ist also so groß wie der Einsatz.',lsg:'Erwartete Auszahlung: a · p + 0 · (1 − p) = p · a\nfair: p · a = e\n(gleichwertig: Erwarteter Gewinn p · a − e = 0)'},
+{id:'m8-ws-mt-t2-kontrolle',typ:'teile',m:8,th:'Wahrscheinlichkeit und Statistik (WS)',stufe:'matura',format:'typ2',gk:'WS 3.2, WS 3.3',ti:'Schrauben in Packungen (Typ 2)',text:'Eine Maschine erzeugt Schrauben. Jede Schraube ist unabhängig von den anderen mit der Wahrscheinlichkeit 0,02 fehlerhaft. Eine Packung enthält 50 Schrauben. X ist die Anzahl der fehlerhaften Schrauben in einer Packung. Technologie ist erlaubt. Gib bei Rechnungen nur die Zahl ein.',teile:[{text:'Berechne die Wahrscheinlichkeit, dass eine Packung keine fehlerhafte Schraube enthält. Runde auf vier Nachkommastellen.',f:'0.98^50',u:'',tol:0.002,pkt:1,lsg:'P(X = 0) = 0,98⁵⁰ ≈ 0,3642',err:[['1-0.98^50','Das ist P(X ≥ 1), mindestens eine fehlerhafte Schraube.']]},{text:'Berechne die Wahrscheinlichkeit, dass höchstens 2 Schrauben einer Packung fehlerhaft sind. Runde auf vier Nachkommastellen.',f:'binF(50,0.02,2)',u:'',tol:0.002,pkt:1,lsg:'P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2)\n≈ 0,3642 + 0,3716 + 0,1858 ≈ 0,9216',err:[['binP(50,0.02,2)','Das ist nur P(X = 2). Höchstens 2 heißt 0, 1 oder 2.'],['binF(50,0.02,1)','Das ist P(X ≤ 1). Auch X = 2 gehört dazu.']]},{typ:'mc',text:'Was gibt der Ausdruck 1 − 0,98⁵⁰ − 50 · 0,02 · 0,98⁴⁹ im Kontext an?',opts:['die Wahrscheinlichkeit, dass mindestens 2 Schrauben einer Packung fehlerhaft sind','die Wahrscheinlichkeit, dass höchstens 1 Schraube fehlerhaft ist','die Wahrscheinlichkeit, dass genau 2 Schrauben fehlerhaft sind','die Wahrscheinlichkeit, dass mehr als 2 Schrauben fehlerhaft sind','die erwartete Anzahl fehlerhafter Schrauben'],fb:['','P(X ≤ 1) = 0,98⁵⁰ + 50 · 0,02 · 0,98⁴⁹ wird hier gerade von 1 abgezogen.','Für genau 2 bräuchte man [[50 über 2]] · 0,02² · 0,98⁴⁸.','Abgezogen werden nur X = 0 und X = 1. Übrig bleibt X ≥ 2, also auch X = 2.','Der Erwartungswert ist n · p = 1, keine Wahrscheinlichkeit.'],pkt:1,lsg:'0,98⁵⁰ = P(X = 0), 50 · 0,02 · 0,98⁴⁹ = P(X = 1)\n1 − P(X = 0) − P(X = 1) = P(X ≥ 2)'},{text:'Die Firma möchte kleinere Packungen anbieten. Mit einer Wahrscheinlichkeit von mindestens 50 % soll eine Packung keine fehlerhafte Schraube enthalten. Berechne, wie viele Schrauben eine Packung höchstens enthalten darf.',f:'34',u:'',tol:0.002,pkt:1,lsg:'0,98ⁿ ≥ 0,5\nn ≤ [[ln(0,5) | ln(0,98)]] ≈ 34,3 (Division durch die negative Zahl ln(0,98): Das Zeichen dreht sich)\nhöchstens 34 Schrauben',err:[['35','Mit 35 Schrauben ist 0,98³⁵ ≈ 0,493, also weniger als 50 %. Abrunden: 34.'],['34.3','Die Anzahl muss eine ganze Zahl sein: höchstens 34.']]},{typ:'mc',n:2,text:'Welche zwei Aussagen über X (Packung mit 50 Schrauben) sind richtig?',opts:['E(X) = 1','σ(X) = √0,98 ≈ 0,99','σ(X) = 0,98','P(X = 1) = 0,5','Jede Packung enthält genau eine fehlerhafte Schraube.'],fb:['','','0,98 = 50 · 0,02 · 0,98 ist die Varianz. σ ist die Wurzel daraus.','P(X = 1) = 50 · 0,02 · 0,98⁴⁹ ≈ 0,37.','E(X) = 1 ist nur der Mittelwert auf lange Sicht. Viele Packungen enthalten keine oder zwei fehlerhafte.'],pkt:1,lsg:'E(X) = 50 · 0,02 = 1\nσ(X) = √(50 · 0,02 · 0,98) = √0,98 ≈ 0,99'}],hint:'X ist binomialverteilt mit n = 50 und p = 0,02. „Keine fehlerhafte“ heißt X = 0.',lsg:''}
 ];
 
 /* ---------- Aufgaben ausführen ---------- */
@@ -19223,173 +19238,90 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m8-statistik",
   "m": 8,
-  "v": 7,
-  "neu": "Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Busverspätungen, zwei Ampeln, Typ 2 überbuchter Flug), die Nummern davor bleiben. Fassung 6: Simulation wie in M6: viele Rate-Tests, relative Häufigkeiten neben den Wahrscheinlichkeiten. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
-  "titel": "Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Kennzahlen und Boxplot, Laplace, Baumdiagramm, Gegenereignis, Erwartungswert, Binomialverteilung (WS 1, WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "v": 8,
+  "neu": "Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu. Fassung 6: Simulation wie in M6. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben. Fassung 3: Neu ist eine Trainingsaufgabe mit Kontext (kurze Typ-2-Teile, teils nach Kompensationsprüfungen) vor dem Matura-Training. Mehr Bilder auf den Folien. Matura-Training mit 5 Aufgaben auf Maturaniveau, Kurz-Check nur fürs Selbstlernen, Lösungen beim Präsentieren per Klick.",
+  "titel": "Beschreibende Statistik",
+  "beschr": "Häufigkeiten und Diagramme, Histogramm, Mittelwert, Median, Modus, Quartile und Boxplot, Standardabweichung (WS 1.1 bis 1.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Mittelwert, Median, Boxplot",
-    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nArithmetisches Mittel: [[20 600 | 5]] = 4 120 €. Median: 2 200 €. Der Median beschreibt die Gruppe hier besser, denn 4 von 5 Personen verdienen viel weniger als 4 120 €.\n\n[[Grafik 1]]\n\n> **Arithmetisches Mittel** x̄ = [[x₁ + x₂ + … + xₙ | n]]: reagiert stark auf Ausreißer\n> **Median:** mittlerer Wert der geordneten Liste (bei gerader Anzahl: Mittel der beiden mittleren)\n> **Quartile** q₁, q₃: mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich\n> **Streuung:** Spannweite (Max − Min), Quartilsabstand (q₃ − q₁), Standardabweichung",
-    "graphs": [
-     {
-      "x": "Lernzeit in Stunden pro Woche",
-      "y": "",
-      "xmin": 0,
-      "xmax": 12,
-      "ymin": 0,
-      "ymax": 2,
-      "xstep": 1,
-      "ystep": 2,
-      "kurven": [
-       {
-        "p": [
-         [
-          2,
-          1
-         ],
-         [
-          4,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          4,
-          0.5
-         ],
-         [
-          7,
-          0.5
-         ],
-         [
-          7,
-          1.5
-         ],
-         [
-          4,
-          1.5
-         ],
-         [
-          4,
-          0.5
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          5,
-          0.5
-         ],
-         [
-          5,
-          1.5
-         ]
-        ],
-        "farbe": "#c0392b",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          7,
-          1
-         ],
-         [
-          10,
-          1
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          2,
-          0.7
-         ],
-         [
-          2,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       },
-       {
-        "p": [
-         [
-          10,
-          0.7
-         ],
-         [
-          10,
-          1.3
-         ]
-        ],
-        "farbe": "#1f4e9e",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": 2,
-        "y": 1.3,
-        "t": "Min",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 4,
-        "y": 1.5,
-        "t": "q₁",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 5,
-        "y": 1.5,
-        "t": "Median",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 7,
-        "y": 1.5,
-        "t": "q₃",
-        "pos": "o",
-        "punkt": false
-       },
-       {
-        "x": 10,
-        "y": 1.3,
-        "t": "Max",
-        "pos": "o",
-        "punkt": false
-       }
-      ],
-      "unter": "In der Box liegen die mittleren 50 % der Werte. Spannweite 10 − 2 = 8 Stunden."
-     }
-    ]
+    "titel": "Häufigkeiten und Diagramme",
+    "text": "20 Studierende wurden gefragt, wie sie zur Schule kommen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1. **Wie groß ist der Anteil der Busfahrer:innen, und wie groß wird ihr Sektor im Kreisdiagramm?**\n\n[[Klick]]\n\n[[Bild umfrage-diagramme]]\n\n~ h = [[7 | 20]] = 0,35 = 35 %\n~ Winkel = 0,35 · 360° = 126°\n\n[[Klick]]\n\nBei Messwerten wie Anfahrtszeiten fasst man **Klassen** zusammen, z. B. [10; 20[ (von 10 bis unter 20 Minuten). Sind die Klassen verschieden breit, ist im **Histogramm** die **Fläche** jeder Säule die Häufigkeit:\n\n| Klasse | H | Höhe = H : Breite |\n| [0; 10[ | 2 | 0,2 |\n| [10; 20[ | 5 | 0,5 |\n| [20; 30[ | 7 | 0,7 |\n| [30; 40[ | 3 | 0,3 |\n| [40; 60[ | 3 | 0,15 |\n| Summe | 20 | |\n\n[[Animation histogramm]]\n\n> **Häufigkeiten und Diagramme**\n> | Begriff | Bedeutung |\n> | absolute Häufigkeit H | Anzahl der Werte mit dieser Ausprägung |\n> | relative Häufigkeit h | Anteil an allen n Werten |\n> ~ h = [[H | n]]\n> Im Kreisdiagramm ist der Winkel des Sektors h · 360°.\n> Im Histogramm ist die Fläche der Säule die Häufigkeit der Klasse:\n> ~ Höhe = [[H | Klassenbreite]]\n\n**Kurz nachgedacht:** Eine Schule wirbt: „Die Zufriedenheit ist von 82 % auf 86 % gestiegen.“ Im Werbe-Diagramm ist die Säule für 2026 dreimal so hoch wie die für 2025. Ist die Zufriedenheit stark gestiegen?\n\n[[Klick]]\n\n[[Bild taeuschung]]\n\nNein. Die Achse beginnt erst bei 80 %, darum wirkt der Unterschied riesig. Der Anteil ist nur um 4 Prozentpunkte gestiegen, das sind relativ [[4 | 82]] ≈ 4,9 % mehr."
    },
    {
     "typ": "text",
+    "titel": "Mittelwert, Median und Modus",
+    "text": "5 Personen verdienen 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 €. **Was ist ein „typisches“ Einkommen?**\n\n[[Klick]]\n\nDie Summe ist 20 600 €.\n~ x̄ = [[20 600 | 5]] = 4 120 €\n\nMedian: der mittlere Wert der geordneten Liste, also 2 200 €.\n\nDer Median beschreibt die Gruppe hier besser: 4 von 5 Personen verdienen viel weniger als 4 120 €. Der Ausreißer 12 000 € zieht das arithmetische Mittel nach oben, den Median nicht.\n\n[[Klick]]\n\n**Mit Häufigkeiten:** Notenspiegel einer Schularbeit mit 20 Studierenden. **Berechne Mittelwert, Median und Modus.**\n\n| Note | Anzahl | Note · Anzahl |\n| 1 | 3 | 3 |\n| 2 | 5 | 10 |\n| 3 | 8 | 24 |\n| 4 | 3 | 12 |\n| 5 | 1 | 5 |\n| Summe | 20 | 54 |\n\n[[Klick]]\n\n~ x̄ = [[54 | 20]] = 2,7\n\nMedian: Bei 20 Noten liegen der 10. und der 11. Wert in der Mitte. Die Plätze 1 bis 3 haben die Note 1, 4 bis 8 die Note 2, 9 bis 16 die Note 3. Beide mittleren Werte sind 3, der Median ist 3.\n\nModus: Die Note 3 kommt am häufigsten vor (8-mal).\n\n> **Mittelwert, Median und Modus**\n> | Kennzahl | so bestimmt man sie |\n> | arithmetisches Mittel x̄ | Summe aller Werte durch ihre Anzahl n |\n> | Median | mittlerer Wert der geordneten Liste, bei gerader Anzahl das Mittel der beiden mittleren |\n> | Modus | häufigster Wert |\n> ~ x̄ = [[x₁ + x₂ + … + xₙ | n]]\n> ~ Summe aller Werte = n · x̄\n> Ein Ausreißer verändert das arithmetische Mittel stark, den Median kaum.\n\n**Kurz nachgedacht:** Zu den 5 Personen mit 2 000 €, 2 100 €, 2 200 €, 2 300 € und 12 000 € kommt eine sechste mit 2 600 €. Wie ändern sich Mittelwert und Median?\n\n[[Klick]]\n\n~ x̄ = [[20 600 + 2 600 | 6]]\n~ = [[23 200 | 6]] ≈ 3 866,67 €\n\nDer Median ist jetzt das Mittel der beiden mittleren Werte 2 200 € und 2 300 €, also 2 250 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Quartile und Boxplot",
+    "text": "Die Boxplots zeigen die Anfahrtszeiten von 20 Studierenden im Herbst (5 | 15 | 24,5 | 31 | 55) und im Winter (10 | 20 | 30 | 40 | 70), jeweils Min | q₁ | Median | q₃ | Max in Minuten.\n\n[[Bild boxvergleich]]\n\nBehauptung: **Im Winter brauchen alle länger als im Herbst.** Stimmt das?\n\n[[Klick]]\n\nDas kann man aus den Boxplots nicht ablesen. Ein Boxplot zeigt keine einzelnen Personen, nur Anteile:\n\n| | Herbst | Winter |\n| Median | 24,5 min | 30 min |\n| Quartils­abstand | 31 − 15 = 16 min | 40 − 20 = 20 min |\n| Spannweite | 55 − 5 = 50 min | 70 − 10 = 60 min |\n\nIm Winter braucht mindestens die Hälfte 30 Minuten oder länger. Im Herbst braucht mindestens die Hälfte höchstens 24,5 Minuten. Die Fahrzeiten sind im Winter also eher länger und streuen stärker, aber einzelne Personen können im Winter schneller sein.\n\n> **Quartile und Boxplot**\n> | Kennzahl | Bedeutung |\n> | q₁ (1. Quartil) | mindestens 25 % der Werte sind ≤ q₁ |\n> | Median | mindestens 50 % der Werte sind ≤ Median, mindestens 50 % sind ≥ Median |\n> | q₃ (3. Quartil) | mindestens 75 % der Werte sind ≤ q₃ |\n> q₁ ist der Median der unteren Hälfte, q₃ der Median der oberen Hälfte (bei ungerader Anzahl ohne den Median).\n> Der Boxplot zeigt Min, q₁, Median, q₃ und Max. In der Box liegt die mittlere Hälfte der Werte.\n> ~ Spannweite = Max − Min\n> ~ Quartilsabstand = q₃ − q₁"
+   },
+   {
+    "typ": "text",
+    "titel": "Streuung: Standardabweichung",
+    "text": "Max fährt mit dem Bus, Sara mit dem Auto. Ihre Fahrzeiten an fünf Tagen in Minuten: Max 23, 17, 21, 19, 20 und Sara 32, 8, 24, 16, 20. Beide haben das Mittel x̄ = 20 min. **Wessen Fahrzeit ist verlässlicher?**\n\n[[Bild zweistreuung]]\n\n[[Klick]]\n\nMax weicht um 3, −3, 1, −1 und 0 Minuten vom Mittel ab:\n~ s² = [[3² + (−3)² + 1² + (−1)² + 0² | 5]]\n~ = [[20 | 5]] = 4\n~ s = √4 = 2 min\n\nSara weicht um 12, −12, 4, −4 und 0 Minuten ab:\n~ s² = [[12² + (−12)² + 4² + (−4)² + 0² | 5]]\n~ = [[320 | 5]] = 64\n~ s = √64 = 8 min\n\nSaras Fahrzeiten streuen viermal so stark. Die Fahrzeit von Max ist verlässlicher.\n\n**Mit Technologie:** In GeoGebra liefert Standardabweichung({32, 8, 24, 16, 20}) den Wert 8 (englisch SD). Beim TI-Nspire: Statistik mit einer Variablen, der Wert σx.\n\n> **Varianz und Standardabweichung**\n> Die empirische Varianz s² ist das Mittel der quadrierten Abweichungen vom arithmetischen Mittel x̄:\n> ~ s² = [[(x₁ − x̄)² + … + (xₙ − x̄)² | n]]\n> Die Standardabweichung s ist die Wurzel daraus und hat dieselbe Einheit wie die Werte:\n> ~ s = √s²\n> Je größer s ist, desto stärker streuen die Werte um x̄.\n\n**Kurz nachgedacht:** Wegen einer Baustelle braucht Sara jeden Tag 5 Minuten länger. Was passiert mit x̄ und s?\n\n[[Klick]]\n\nx̄ = 25 min, s bleibt 8 min: Alle Werte verschieben sich gleich, die Abstände zum Mittel bleiben gleich.\n\n> **Alle Werte verändern**\n> | alle Werte | Mittel x̄ | Standard­abweichung s |\n> | plus c | x̄ + c | bleibt gleich |\n> | mal c (c > 0) | x̄ · c | s · c |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Kurz-Check",
+    "aufgaben": [
+     "m8-ws-mittel-median",
+     "m-stat-median",
+     "m8-ws-kc-streuung"
+    ],
+    "praes": false
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Kennzahl | Bedeutung |\n| relative Häufigkeit | h = [[H | n]], Winkel im Kreisdiagramm h · 360° |\n| Histogramm | Fläche der Säule = Häufigkeit der Klasse |\n| arithmetisches Mittel | x̄ = [[Summe der Werte | n]], empfindlich für Ausreißer |\n| Median | Mitte der geordneten Liste, unempfindlich für Ausreißer |\n| Modus | häufigster Wert |\n| q₁ und q₃ | mindestens 25 % bzw. 75 % der Werte sind kleiner oder gleich |\n| Boxplot | Min, q₁, Median, q₃, Max; die Box enthält die mittlere Hälfte |\n| Spannweite | Max − Min |\n| Quartils­abstand | q₃ − q₁ |\n| Standard­abweichung | s = √s², s² = Mittel der quadrierten Abweichungen von x̄ |\n| alle Werte plus c | x̄ + c, s bleibt gleich |\n| alle Werte mal c | x̄ · c, s · c |\n\n**Matura-Tipp:** Ein Boxplot zeigt Anteile, keine einzelnen Werte. Richtig ist „mindestens 25 % brauchen höchstens 15 Minuten“, nicht „genau 5 Personen brauchen 15 Minuten“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Trainingsaufgaben mit Kontext",
+    "aufgaben": [
+     "m8-ws-tr-verspaetung",
+     "m8-ws-tr-noten",
+     "m8-ws-tr-lauf"
+    ]
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Matura-Training",
+    "aufgaben": [
+     "m8-ws-kennzahl",
+     "m8-ws-boxplot",
+     "m8-ws-mt-boxvergleich",
+     "m8-ws-mt-mittel-neu",
+     "m8-ws-mt-t2-akkus"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu seit 27.12.2026: eigener Lernpfad zur Wahrscheinlichkeitsrechnung, getrennt von der beschreibenden Statistik. Mit Zufallsvariable und Erwartungswert, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe.",
+  "titel": "Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Laplace, Baumdiagramm, Gegenereignis, Zufallsvariable, Erwartungswert und Standardabweichung, Binomialverteilung (WS 2, WS 3.1 bis 3.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
     "titel": "Wahrscheinlichkeiten berechnen",
-    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nPasch: [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\nMindestens ein Sechser: 1 − [[5 | 6]] · [[5 | 6]] = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Laplace:** P(E) = [[Anzahl der günstigen Fälle | Anzahl der möglichen Fälle]]\n> **Baumdiagramm:** entlang eines Pfades **multiplizieren**, mehrere Pfade **addieren**\n> **Ohne Zurücklegen** ändern sich die Wahrscheinlichkeiten beim zweiten Zug.\n> **Gegenereignis:** P(mindestens einmal) = 1 − P(keinmal)"
+    "text": "Zwei Würfe mit einem Würfel. **Wie wahrscheinlich ist ein Sechser-Pasch? Und wie wahrscheinlich ist mindestens ein Sechser?**\n\n[[Klick]]\n\n[[Bild baum]]\n\nSechser-Pasch: Pfad Sechser, Sechser.\n~ P(6, 6) = [[1 | 6]] · [[1 | 6]] = [[1 | 36]] ≈ 2,8 %\n\nE sei „mindestens ein Sechser“. Das Gegenereignis ist „kein Sechser“, der Pfad kein Sechser, kein Sechser.\n~ P(E) = 1 − [[5 | 6]] · [[5 | 6]]\n~ = 1 − [[25 | 36]] = [[11 | 36]] ≈ 30,6 %\n\n> **Wahrscheinlichkeiten berechnen**\n> Laplace, wenn alle Ausgänge gleich wahrscheinlich sind:\n> ~ P(E) = [[günstige Ausgänge | mögliche Ausgänge]]\n> **Multiplikationsregel:** Entlang eines Pfades werden die Wahrscheinlichkeiten multipliziert.\n> **Additionsregel:** Die Wahrscheinlichkeiten mehrerer Pfade werden addiert.\n> Ohne Zurücklegen ändern sich die Wahrscheinlichkeiten von Stufe zu Stufe.\n> **Gegenereignis:**\n> ~ P(mindestens einmal) = 1 − P(keinmal)"
+   },
+   {
+    "typ": "text",
+    "titel": "Zufallsvariable und Erwartungswert",
+    "text": "[[Bild m8-rad-fair]]\n\nEin Glücksrad hat 10 gleich große Felder: 1 Feld zahlt 10 € aus, 2 Felder zahlen 5 € aus, 7 Felder zahlen nichts. Ein Spiel kostet 2 € Einsatz. **Lohnt sich das Spiel auf lange Sicht?**\n\n[[Klick]]\n\nDie Zufallsvariable X ist die Auszahlung in €. Ihre Wahrscheinlichkeitsverteilung:\n\n| k | 0 | 5 | 10 | Σ |\n| P(X = k) | 0,7 | 0,2 | 0,1 | 1 |\n\nΣ (großes griechisches Sigma) steht für die Summe. Sie muss immer 1 sein.\n\n~ E(X) = 0 · 0,7 + 5 · 0,2 + 10 · 0,1\n~ = 0 + 1 + 1 = 2 €\n\nAuf lange Sicht bekommt man pro Spiel durchschnittlich 2 € zurück, genau den Einsatz. Das Spiel ist **fair**: Man gewinnt und verliert auf Dauer nichts.\n\n[[Klick]]\n\nWie stark schwankt die Auszahlung um 2 €? Das misst die Standardabweichung σ („sigma“). Die quadrierten Abweichungen von 2 € sind (0 − 2)² = 4, (5 − 2)² = 9 und (10 − 2)² = 64. Gewichtet mit den Wahrscheinlichkeiten ergibt das die Varianz V(X):\n~ V(X) = 4 · 0,7 + 9 · 0,2 + 64 · 0,1\n~ = 2,8 + 1,8 + 6,4 = 11\n~ σ = √11 ≈ 3,32 €\n\n> **Zufallsvariable, Erwartungswert und Standardabweichung**\n> Eine Zufallsvariable X ordnet jedem Ausgang eine Zahl zu. Ihre Verteilung schreibt man als Tabelle k | P(X = k), die Summe ist 1.\n> Erwartungswert μ = E(X), der Mittelwert auf lange Sicht:\n> ~ E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + …\n> Varianz und Standardabweichung:\n> ~ V(X) = (k₁ − μ)² · P(X = k₁) + (k₂ − μ)² · P(X = k₂) + …\n> ~ σ = √V(X)\n> Ein Spiel ist fair, wenn der erwartete Gewinn 0 ist, also E(Auszahlung) = Einsatz."
    },
    {
     "typ": "text",
     "titel": "Binomialverteilung",
-    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nE(X) = n · p = 10 · 0,25 = 2,5\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, true) liefert P(X ≤ 2) ≈ 0,526. Mit false statt true erhält man P(X = 2) ≈ 0,282 (englisch BinomialDist).\n\n> **Binomialverteilt** ist X, wenn: n gleiche, unabhängige Versuche, nur „Erfolg“ oder „Misserfolg“, gleiche Erfolgswahrscheinlichkeit p\n> P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ\n> Erwartungswert E(X) = n · p, Standardabweichung σ = √(n · p · (1 − p))\n> „höchstens 2“: P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2). „mindestens 1“: 1 − P(X = 0)\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
+    "text": "Jemand rät bei einem Test mit 10 Fragen und je 4 Antworten alles. **Wie viele Treffer sind zu erwarten, und wie wahrscheinlich sind genau 2 Treffer?**\n\n[[Klick]]\n\n[[Grafik 1]]\n\nX = Anzahl der Treffer, n = 10, p = 0,25.\n~ E(X) = n · p = 10 · 0,25 = 2,5\n~ P(X = 2) = [[10 über 2]] · 0,25² · 0,75⁸ ≈ 0,282\n\n[[10 über 2]] = 45 ist die Anzahl der Möglichkeiten, welche 2 der 10 Fragen die Treffer sind.\n\n**Mit Technologie:** BinomialVerteilung(10, 0.25, 2, false) liefert P(X = 2) ≈ 0,282. Mit true statt false erhält man P(X ≤ 2) ≈ 0,526 (englisch BinomialDist). Beim TI-Nspire: binomPdf(10, 0.25, 2) bzw. binomCdf(10, 0.25, 0, 2).\n\n> **Binomialverteilung**\n> X zählt die Erfolge bei n gleichen, unabhängigen Versuchen mit nur zwei Ausgängen (Erfolg oder Misserfolg) und gleicher Erfolgswahrscheinlichkeit p.\n> ~ P(X = k) = [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ\n> ~ E(X) = n · p\n> ~ σ = √(n · p · (1 − p))\n> | gesucht | so rechnet man |\n> | höchstens 2 | P(X ≤ 2) = P(X = 0) + P(X = 1) + P(X = 2) |\n> | mindestens 1 | P(X ≥ 1) = 1 − P(X = 0) |\n\n[[Klick]]\n\n**Probier es aus:** Simuliere viele Tests mit je 10 geratenen Fragen. Bei vielen Tests liegen die relativen Häufigkeiten (blaue Säulen) meist nahe bei den Wahrscheinlichkeiten P(X = k) (schwarze Striche).\n\n[[Animation m8-raten]]",
     "graphs": [
      {
       "x": "k (richtig geraten)",
@@ -19462,23 +19394,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Kurz-Check",
     "aufgaben": [
-     "m8-ws-mittel-median",
-     "m-stat-median",
-     "m8-ws-gegen"
+     "m8-ws-gegen",
+     "m8-ws-kc-erw"
     ],
     "praes": false
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "> Mittel reagiert auf Ausreißer, der Median nicht. Boxplot: Min, q₁, Median, q₃, Max\n> Laplace: günstige durch mögliche. Pfad: multiplizieren, mehrere Pfade: addieren\n> mindestens einmal = 1 − keinmal\n> Binomialverteilung: P(X = k) = (n über k) · pᵏ · (1 − p)ⁿ⁻ᵏ, E(X) = n · p, σ = √(n · p · (1 − p))\n\n**Matura-Tipp:** Bei Termen wie (10 über 3) · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
+    "text": "| Gesucht | So geht es |\n| Laplace | P(E) = [[günstige Ausgänge | mögliche Ausgänge]] |\n| Pfad im Baum | Wahrscheinlichkeiten multiplizieren |\n| mehrere Pfade | Pfad­wahrscheinlich­keiten addieren |\n| mindestens einmal | 1 − P(keinmal) |\n| Erwartungs­wert | E(X) = k₁ · P(X = k₁) + k₂ · P(X = k₂) + … |\n| Standard­abweichung | σ = √V(X), V(X) = (k₁ − μ)² · P(X = k₁) + … |\n| faires Spiel | E(Auszahlung) = Einsatz |\n| binomial­verteilt | n unabhängige Versuche, gleiches p, Erfolg oder Misserfolg |\n| P(X = k) | [[n über k]] · pᵏ · (1 − p)ⁿ⁻ᵏ |\n| E(X) und σ | E(X) = n · p, σ = √(n · p · (1 − p)) |\n\n**Matura-Tipp:** Bei Termen wie [[10 über 3]] · 0,25³ · 0,75⁷ fragen: Was ist n, was ist p, wie viele Erfolge (k) stehen in der Hochzahl?"
    },
    {
     "typ": "aufgaben",
     "titel": "Trainingsaufgaben mit Kontext",
     "aufgaben": [
      "m8-ws-kontext-heuschnupfen",
-     "m8-ws-tr-verspaetung",
      "m8-ws-tr-ampeln",
      "m8-ws-tr-flug"
     ]
@@ -19487,12 +19417,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "typ": "aufgaben",
     "titel": "Matura-Training",
     "aufgaben": [
-     "m8-ws-kennzahl",
-     "m8-ws-boxplot",
      "m6-b-modell",
      "m6-b-term",
      "m8-ws-binom-erw",
-     "m8-ws-binom-param"
+     "m8-ws-binom-param",
+     "m8-ws-mt-fair-param",
+     "m8-ws-mt-t2-kontrolle"
     ]
    }
   ]
@@ -19956,14 +19886,29 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "titel": "Übung: Beschreibende Statistik",
+  "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m8-ws-hue-boxplot-luecke",
+   "m8-ws-pk-histo",
+   "m8-ws-pk-fehlend",
+   "m8-ws-pk-streuung",
+   "m8-ws-pk-t2-kurse",
+   "m8-ws-pk-t2-param"
+  ]
+ },
+ {
+  "id": "pk-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
-   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
    "m6-t2-raten",
    "m8-ws-pk-wuerfel",
@@ -27698,6 +27643,55 @@ function gzBild(art){let s='';
     s+=trTx(xp+12,Y(1.5)+5,'3 Grad über 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-3)+5,'6 Grad bis 0',{s:12,c:QF_G,a:'start',b:false})+trTx(xp+12,Y(-0.6)+5,'zusammen 9 Grad',{s:12,c:QF_G,a:'start'});return s}
   return s}
 
+/* ---------- M1 Brüche und Dezimalzahlen (patch176): ANIM.bruchbalken (erweitern), ANIM.bruchadd (gleichnamig machen, addieren), Bilder br-… ---------- */
+/* Balken von x bis x+w, in n Teile, davon z gefärbt; k: jeder Teil in k feinere Teile */
+function brBalken(x,y,w,h,z,n,k,c,ab){let s=`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="#fff"/>`;ab=ab||0;
+  s+=`<rect x="${f1(x+w*ab)}" y="${y}" width="${f1(w*z/n)}" height="${h}" fill="${c}" opacity=".45"/>`;
+  for(let i=1;i<n*k;i++)s+=svgL(x+w*i/(n*k),y,x+w*i/(n*k),y+h,i%k?'#8a93a8':'#333',i%k?1:1.8);
+  return s+`<rect x="${f1(x)}" y="${y}" width="${f1(w)}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`}
+const brSvg=(W,H,s,alt)=>`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(alt)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+function brBox(box){box.classList.add('par');const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);return{gd,pf,pd}}
+ANIM.bruchbalken={unter:'Die gefärbte Fläche bleibt immer gleich groß, nur die Teile werden feiner.',init(box){
+  const {gd,pf,pd}=brBox(box);let z=2,n=3,k=1;
+  function mal(){gd.innerHTML=brSvg(350,92,brBalken(15,22,320,48,z,n,k,QF_B),`Balken in ${n*k} gleich große Teile geteilt, ${z*k} davon gefärbt`);
+    pf.innerHTML=rT(k===1?`[[${z} | ${n}]]`:`[[${z} | ${n}]] = [[${z} · ${k} | ${n} · ${k}]] = [[${z*k} | ${n*k}]]`);
+    pd.textContent=k===1?`Der Balken hat ${n} gleich große Teile, ${z} davon ${z===1?'ist':'sind'} gefärbt.`:`Jeder Teil ist in ${k} kleinere Teile geteilt: ${k}-mal so viele gefärbte Teile und ${k}-mal so viele Teile insgesamt.`;
+    bt.textContent=k<4?'▶ Feiner teilen':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Feiner teilen',()=>{k=k<4?k+1:1;mal()});bt.classList.add('pri');
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  let Sz;animSlider(cl,'Nenner',2,6,1,n,v=>'Nenner: '+v,v=>{n=+v;if(z>n){z=n;Sz.set(z)}k=1;mal()});
+  Sz=animSlider(cl,'Zähler',1,6,1,z,v=>'Zähler: '+Math.min(+v,n),v=>{z=Math.min(+v,n);k=1;mal()});
+  mal()}};
+const BR_ADD=[[1,3,1,4],[1,2,1,3],[2,5,1,2]];
+ANIM.bruchadd={unter:'Blau: der erste Bruch. Orange: der zweite Bruch. Zum Zusammenzählen müssen alle Teile gleich groß sein.',init(box){
+  const {gd,pf,pd}=brBox(box);let b=0,q=0;const F=(z,n)=>`[[${z} | ${n}]]`;
+  function mal(){const [a,m,c,n]=BR_ADD[b],g=(x,y)=>y?g(y,x%y):x,N=m*n/g(m,n),u=N/m,v=N/n,x=15,w=320;let s='';
+    s+=brBalken(x,14,w,34,a,m,q?u:1,QF_B)+brBalken(x,62,w,34,c,n,q?v:1,QF_O);
+    if(q>1){s+=brBalken(x,124,w,34,a*u,N,1,QF_B)+`<rect x="${f1(x+w*a/m)}" y="124" width="${f1(w*c/n)}" height="34" fill="${QF_O}" opacity=".45"/>`;
+      for(let i=1;i<N;i++)if(i>a*u)s+=svgL(x+w*i/N,124,x+w*i/N,158,'#333',1.8);s+=trTx(x+w/2,116,'zusammen',{s:12,c:'#444',b:false})}
+    gd.innerHTML=brSvg(350,172,s,q<1?`Zwei Balken: ${a} von ${m} Teilen und ${c} von ${n} Teilen gefärbt`:q<2?`Beide Balken in ${N} Teile geteilt: ${a*u} und ${c*v} gefärbt`:`Zusammen sind ${a*u+c*v} von ${N} Teilen gefärbt`);
+    const st1=`${F(a,m)} + ${F(c,n)}`,st2=`${F(a*u,N)} + ${F(c*v,N)}`;
+    pf.innerHTML=rT(q<1?st1+' = ?':q<2?st1+' = '+st2:st1+' = '+st2+' = '+F(a*u+c*v,N));
+    pd.textContent=q<1?'Die Teile sind verschieden groß. So kann man sie nicht zusammenzählen.':q<2?`Beide Balken werden feiner geteilt, bis die Teile gleich groß sind: ${N} Teile pro Balken.`:`Jetzt zählt man die Teile: ${a*u} + ${c*v} = ${a*u+c*v}. Der Nenner bleibt ${N}.`;
+    bt.textContent=q<2?'▶ Nächster Schritt':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächster Schritt',()=>{q=q<2?q+1:0;mal()});bt.classList.add('pri');
+  animBtn(d2,'Anderes Beispiel',()=>{b=(b+1)%BR_ADD.length;q=0;mal()});
+  mal()}};
+function brBild(art){let s='';
+  if(art==='mb'){s+=brBalken(10,24,280,32,2,3,1,QF_B)+brBalken(10,82,280,32,2,3,3,QF_B);
+    s+=trTx(150,16,'a von b Teilen',{s:13})+trTx(12,74,'jeder Teil in n kleinere',{s:13,a:'start'});
+    s+=svgL(10+280*2/3,58,10+280*2/3,80,QF_R,1.6,'4 3')+trTx(10+280*2/3,133,'gleich viel',{s:13,c:QF_R});return s}
+  if(art==='mal'){const x=70,y=14,w=200,h=150;s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${w*3/4}" height="${h}" fill="${QF_B}" opacity=".25"/><rect x="${x}" y="${y+h/3}" width="${w*3/4}" height="${h*2/3}" fill="${QF_O}" opacity=".5"/>`;
+    for(let i=1;i<4;i++)s+=svgL(x+w*i/4,y,x+w*i/4,y+h,'#333',1.4);for(let i=1;i<3;i++)s+=svgL(x,y+h*i/3,x+w,y+h*i/3,'#333',1.4);
+    s+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="2"/>`;
+    s+=gzPfeil(x+4,x+w*3/4,y+h+14,QF_B)+trTx(x+w*3/8,y+h+34,'3 von 4 Spalten',{s:13,c:QF_B});
+    s+=trTx(x-8,y+h*2/3-3,'davon',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+13,'2 von 3',{s:13,c:QF_O,a:'end'})+trTx(x-8,y+h*2/3+29,'Zeilen',{s:13,c:QF_O,a:'end'});return s}
+  if(art==='glas'){for(let l=0;l<3;l++){const x=12+l*112;for(let i=0;i<4;i++)s+=`<rect x="${x+i*25.5}" y="26" width="25.5" height="44" fill="${QF_W}" opacity="${i%2?.55:.3}"/>`+trTx(x+i*25.5+12.7,53,String(l*4+i+1),{s:12});
+      s+=`<rect x="${x}" y="26" width="102" height="44" fill="none" stroke="#333" stroke-width="2"/>`+trTx(x+51,18,'1 Liter',{s:12,c:'#444'})}
+    s+=trTx(175,92,'12 Gläser zu je einem Viertelliter',{s:13});return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -27791,6 +27785,8 @@ const svgRt=(x,y,t,o={})=>{const s=o.s||15,w=String(t).length*s*0.58+3,c=o.c||'#
 const svgL=(x1,y1,x2,y2,c,w,d)=>`<line x1="${(+x1).toFixed(1)}" y1="${(+y1).toFixed(1)}" x2="${(+x2).toFixed(1)}" y2="${(+y2).toFixed(1)}" stroke="${c||'#222'}" stroke-width="${w||2}"${d?` stroke-dasharray="${d}"`:''} stroke-linecap="round"/>`;
 const svgP=(pts,f,c,w)=>`<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" fill="${f}" stroke="${c||'none'}" stroke-width="${w||0}" stroke-linejoin="round"/>`;
 const BILDER={
+ /* patch177: Glücksrad für das faire Spiel in M8 */
+ 'm8-rad-fair':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: ein gelbes Feld mit 10 €, zwei blaue Felder mit 5 € und sieben hellgraue Felder mit 0 €. Oben zeigt ein roter Zeiger auf das Feld mit 10 €. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>i===0?{c:'#f4c542',t:'10 €'}:(i===3||i===7)?{c:'#7fb3d5',t:'5 €'}:{c:'#eceff1',t:'0 €',tc:'#555'}),{fs:14,tr:0.7})},
  zimmer:{w:560,h:340,mw:460,alt:'Ein Zimmer, 6 m lang, 5 m breit und 3 m hoch, schräg von vorne gezeichnet, die vorderen Wände sind weggelassen. Die x-Achse zeigt nach vorne, die y-Achse nach rechts, die z-Achse nach oben. In der hinteren linken Ecke O am Boden sitzt die Spinne Lotti. In der Rückwand ist ein Fenster. Die Fliege schwirrt im Punkt F = (4 | 4 | 2), 2 m über dem Boden. An der Decke hängt eine Lampe.',
   unter:'Lottis Zimmer: x nach vorne, y nach rechts, z nach oben, alle Angaben in Metern. Die Fliege schwirrt 2 m über dem Boden.',
   svg(){return r3BildZimmer(false)}},
@@ -28050,6 +28046,10 @@ const BILDER={
  /* M1 Rechnen mit ganzen Zahlen (patch165) */
  'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
+ /* M1 Brüche und Dezimalzahlen (patch176) */
+ 'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
+ 'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
+ 'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -29016,7 +29016,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
