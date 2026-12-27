@@ -97,6 +97,102 @@
   ]
  },
  {
+  "id": "v-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "titel": "Brüche und Dezimalzahlen",
+  "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**\n\n[[Klick]]\n\n| Ausgabe | Rechnung | Betrag |\n| Miete | 2 400 : 3 | 800 € |\n| Lebensmittel | 2 400 : 4 | 600 € |\n| übrig | 2 400 − 1 400 | 1 000 € |\n\n**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?\n\n[[Klick]]\n\nNein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ein Bruch bedeutet",
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+   },
+   {
+    "typ": "text",
+    "titel": "Erweitern und Kürzen",
+    "text": "**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**\n\n[[Klick]]\n\n[[Animation bruchbalken]]\n\nEs ist gleich viel. Die Stücke sind nur kleiner, dafür sind es mehr. Beim **Erweitern** werden Zähler und Nenner mit derselben Zahl multipliziert. Beim **Kürzen** werden beide durch dieselbe Zahl dividiert:\n\n~ [[2 | 3]] = [[2 · 2 | 3 · 2]] = [[4 | 6]]\n~ [[12 | 18]] = [[12 : 6 | 18 : 6]] = [[2 | 3]]\n\n> **Erweitern und Kürzen**\n> [[Bild mb-br-erw]]\n> ~ [[a | b]] = [[a · n | b · n]]\n> In Worten: Zähler und Nenner mit derselben Zahl multiplizieren oder durch dieselbe Zahl dividieren. Der Wert bleibt gleich. (b und n sind nicht 0.)\n\n**Kürze [[30 | 45]] so weit wie möglich.**\n\n[[Klick]]\n\nDu darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.\n\n~ [[30 | 45]] = [[6 | 9]]\n~ = [[2 | 3]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Brüche verstehen",
+    "aufgaben": [
+     "m1-br1-kuerzen",
+     "m1-br1-zwoelftel",
+     "m1-br1-teil",
+     "m1-br1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche addieren und subtrahieren",
+    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche multiplizieren",
+    "text": "Von einem Garten sind [[3 | 4]] Wiese. Auf [[2 | 3]] der Wiese wachsen Obstbäume. **Welcher Teil des ganzen Gartens ist das?**\n\n[[Klick]]\n\n[[Bild br-mal]]\n\n6 von 12 Feldern sind orange, also die Hälfte des Gartens. Ohne Bild rechnest du Zähler mal Zähler und Nenner mal Nenner:\n\n~ [[2 | 3]] · [[3 | 4]] = [[2 · 3 | 3 · 4]]\n~ = [[6 | 12]]\n~ = [[1 | 2]]\n\n> **Multiplizieren**\n> ~ [[a | b]] · [[c | d]] = [[a · c | b · d]]\n> In Worten: Zähler mal Zähler, Nenner mal Nenner. Einen gemeinsamen Nenner brauchst du dafür nicht.\n\n**Bei der Matura** kommt genau diese Rechnung bei Wahrscheinlichkeiten vor: „zwei Drittel von drei Vierteln“ ist eine Multiplikation."
+   },
+   {
+    "typ": "text",
+    "titel": "Brüche dividieren",
+    "text": "Du hast 3 Liter Saft und füllst Gläser zu je [[1 | 4]] Liter. **Wie viele Gläser werden voll?**\n\n[[Klick]]\n\n[[Bild br-glas]]\n\nEs sind 12 Gläser. In jedem Liter stecken 4 Viertel, also:\n\n~ 3 : [[1 | 4]] = 3 · 4\n~ = 12\n\nDurch einen kleinen Bruch dividieren ergibt also eine größere Zahl. Vertauscht man bei einem Bruch Zähler und Nenner, entsteht der **Kehrwert**. Der Kehrwert von [[1 | 4]] ist 4, der Kehrwert von [[2 | 5]] ist [[5 | 2]].\n\n> **Dividieren**\n> ~ [[a | b]] : [[c | d]] = [[a | b]] · [[d | c]]\n> In Worten: Statt durch einen Bruch zu dividieren, multiplizierst du mit seinem Kehrwert.\n\n**Berechne [[3 | 4]] : [[2 | 5]].**\n\n[[Klick]]\n\n~ [[3 | 4]] : [[2 | 5]] = [[3 | 4]] · [[5 | 2]]\n~ = [[15 | 8]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mit Brüchen rechnen",
+    "aufgaben": [
+     "m1-br2-strich",
+     "m1-br2-punkt",
+     "m1-br2-torte",
+     "m1-br2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Bruch und Dezimalzahl",
+    "text": "**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**\n\n[[Klick]]\n\nDividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].\n\nEine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:\n\n~ 0,75 = [[75 | 100]] = [[3 | 4]]\n~ 0,009 = [[9 | 1000]]\n\n| Bruch | Dezimalzahl | Art |\n| [[1 | 2]] | 0,5 | endlich |\n| [[3 | 8]] | 0,375 | endlich |\n| [[1 | 3]] | 0,[[.3]] | periodisch |\n| [[1 | 6]] | 0,1[[.6]] | periodisch |\n\nDer Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.\n\n> **Bruch und Dezimalzahl**\n> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.\n> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.\n\n**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Dezimalzahlen rechnen und runden",
+    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | So geht es im Kopf |\n| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Dezimalzahlen und Runden",
+    "aufgaben": [
+     "m1-br3-um",
+     "m1-br3-rechnen",
+     "m1-br3-runden",
+     "m1-br3-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| Teil von | „von“ heißt mal: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-br-st-serie",
+     "m1-br-st-2aus5",
+     "m1-br-st-kehr",
+     "m1-br-st-lohn",
+     "m1-br-st-kurs"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-qg-sonder",
   "m": 3,
   "v": 1,

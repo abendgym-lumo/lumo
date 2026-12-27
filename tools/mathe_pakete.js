@@ -268,6 +268,26 @@
   ]
  },
  {
+  "id": "pk-m1-bruch",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Brüche und Dezimalzahlen",
+  "beschr": "Passt zum Lernpfad „Brüche und Dezimalzahlen“. Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).",
+  "aufgaben": [
+   "m1-pk-br-kuerzen",
+   "m1-pk-br-strich",
+   "m1-pk-br-punkt",
+   "m1-pk-br-dezimal",
+   "m1-pk-br-kochen",
+   "m1-pk-br-stunden",
+   "m1-pk-br-zuord",
+   "m1-pk-br-2aus5",
+   "m1-pk-br-rest",
+   "m1-pk-br-tank"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,
