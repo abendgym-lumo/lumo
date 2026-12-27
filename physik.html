@@ -9714,6 +9714,104 @@ function ipBild(art){let s='';
     s+=fgP(X,Y,[120,1.5],QF_R,5.5)+fgP(X,Y,[150,1.2],QF_G,5.5);return s}
   return s}
 
+/* ---------- M3 Potenzfunktionen (patch159): Johannes 27.12.2026, 11:39 („und auch Potenzfkt.“), 11:45 (F = m · v² : r skizzieren), FA 3.1–3.3.
+   ANIM.potz (Hochzahl z durchgehen), ANIM.potab (a und b), potBild. Achsenzahlen mit ipLab (weißer Rand). */
+const POT_Z=[-2,-1,0.5,1,2,3],POT_ZT=['−2','−1','½','1','2','3'];
+const potHoch=z=>z===0.5?'√x':z===1?'x':'x'+{2:'²',3:'³','-1':'⁻¹','-2':'⁻²'}[z];
+function potF(a,z,b){return x=>z===0.5?(x<0?NaN:a*Math.sqrt(x)+b):a*Math.pow(x,z)+b}
+function potTerm(a,z,b){const h=potHoch(z);let t=Math.abs(a-1)<1e-9?h:Math.abs(a+1)<1e-9?'−'+h:abZ(a,2)+' · '+h;if(Math.abs(b)>1e-9)t+=(b<0?' − ':' + ')+abZ(Math.abs(b),2);return t}
+/* Graph von a · xᶻ + b, bei negativem z in zwei Ästen, bei z = ½ nur für x ≥ 0 */
+function potKurve(X,Y,a,z,b,x0,x1,y0,y1,o){const f=potF(a,z,b);o=Object.assign({n:400},o||{});
+  if(z<0){let s='';if(x0<0)s+=qfKurve(X,Y,f,x0,-0.004,y0,y1,o);if(x1>0)s+=qfKurve(X,Y,f,0.004,x1,y0,y1,o);return s}
+  return qfKurve(X,Y,f,z===0.5?0:x0,x1,y0,y1,o)}
+/* ---------- Animation: Hochzahl z ---------- */
+ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3. Rot: der Punkt (1 | 1), orange: der Punkt bei x = −1.',init(box){
+  box.classList.add('par');const W=350,H=330;let i=4,lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const TX={'-2':'Zwei Äste, beide über der x-Achse, symmetrisch zur y-Achse. Für x = 0 nicht definiert.','-1':'Hyperbel: Äste im 1. und 3. Quadranten, symmetrisch zum Ursprung. Für x = 0 nicht definiert.','0.5':'Wurzelfunktion: nur für x ≥ 0 definiert, steigt immer langsamer.','1':'Gerade durch den Ursprung: direkt proportional.','2':'Parabel: symmetrisch zur y-Achse, denn (−x)² = x².','3':'Steigt überall, symmetrisch zum Ursprung, denn (−x)³ = −x³.'};
+  function mal(){const z=POT_Z[i],F=lfAx({x0:-3,x1:3,y0:-4,y1:4,ux:52,uy:34,ox:18,oy:300,gx:0.5,gy:0.5,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;
+    s+=potKurve(X,Y,1,z,0,-3,3,-4,4,{c:QF_B,w:3});
+    s+=fgP(X,Y,[1,1],QF_R,5);if(z!==0.5)s+=fgP(X,Y,[-1,Math.pow(-1,z)],QF_O,5);
+    s+=ipLab(X,Y,[-3,-2,-1,1,2,3],[-4,-3,-2,-1,1,2,3,4],11);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von f(x) = '+potHoch(z)+'. '+TX[z])}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='z = '+POT_ZT[i]+': f(x) = '+potHoch(z)+(z===-1?' = 1 : x':z===-2?' = 1 : x²':'');
+    pd.textContent=fertig?'Gerade Hochzahl: symmetrisch zur y-Achse. Ungerade Hochzahl: symmetrisch zum Ursprung. Negative Hochzahl: bei x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).':TX[z]+' Rot: (1 | 1), denn 1ᶻ = 1.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const Sz=animSlider(cl,'Hochzahl z',0,5,1,i,v=>'z = '+POT_ZT[+v],v=>{if(still)return;lauf=false;fertig=false;i=+v;bt.textContent='▶ Hochzahlen durchgehen';mal()});
+  const setI=v=>{still=true;Sz.set(v);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;i=4;setI(4);bt.textContent='▶ Hochzahlen durchgehen';mal();return}
+    const ende=()=>{i=5;lauf=false;fertig=true;setI(5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=8400;
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.min(5,Math.floor(q*6));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
+    i=0;setI(0);mal();requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Hochzahlen durchgehen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: Parameter a und b ---------- */
+ANIM.potab={unter:'f(x) = a · xᶻ + b (blau), zum Vergleich xᶻ (grau gestrichelt). Grün: der Punkt (0 | b). Bei negativer Hochzahl gibt es diesen Punkt nicht, dann zeigt die violette Linie die Höhe b.',init(box){
+  box.classList.add('par');const W=350,H=330;let i=5,a=1,b=0,lauf=false,still=false,fertig=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){const z=POT_Z[i],F=lfAx({x0:-3,x1:3,y0:-6,y1:6,ux:52,uy:23,ox:18,oy:300,gx:0.5,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;
+    s+=potKurve(X,Y,1,z,0,-3,3,-6,6,{c:'#999',w:2,dash:'6 4'});
+    if(z<0&&Math.abs(b)>1e-9)s+=svgL(X(-3),Y(b),X(3),Y(b),QF_V,1.6,'5 4');
+    if(Math.abs(a)>1e-9)s+=potKurve(X,Y,a,z,b,-3,3,-6,6,{c:QF_B,w:3});else s+=svgL(X(z===0.5?0:-3),Y(b),X(3),Y(b),QF_B,3);
+    if(z>0)s+=fgP(X,Y,[0,b],QF_G,5);
+    s+=ipLab(X,Y,[-3,-2,-1,1,2,3],[-6,-4,-2,2,4,6],11);
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von f(x) = '+potTerm(a,z,b)+', zum Vergleich '+potHoch(z)+'.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='f(x) = '+potTerm(a,z,b);
+    const A=Math.abs(a);
+    pd.textContent=fertig?'b verschiebt den Graphen nach oben (b > 0) oder unten (b < 0). a streckt ihn (|a| > 1) oder staucht ihn (|a| < 1), bei a < 0 wird er zusätzlich an der x-Achse gespiegelt.'
+      :A<1e-9?'a = 0: f(x) = '+abZ(b,2)+' ist konstant, keine Potenzfunktion.'
+      :(Math.abs(A-1)<1e-9?'':A>1?'|a| > 1: gestreckt (steiler). ':'|a| < 1: gestaucht (flacher). ')+(a<0?'a < 0: an der x-Achse gespiegelt. ':'')
+       +(Math.abs(b)<1e-9?'b = 0: nicht verschoben.':'b = '+abZ(b,2)+': um '+abZ(Math.abs(b),2)+' nach '+(b>0?'oben':'unten')+' verschoben.')+(z>0?' Grün: (0 | b).':' Violett: die Höhe b, der Graph kommt ihr beliebig nahe.')}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const Sz=animSlider(cl,'Hochzahl z',0,5,1,i,v=>'z = '+POT_ZT[+v],v=>{if(still)return;i=+v;mal()});
+  const Sa=animSlider(cl,'Parameter a',-3,3,0.25,a,v=>'a = '+abZ(+v,2),v=>{if(still)return;a=+v;mal()});
+  const Sb=animSlider(cl,'Parameter b',-4,4,0.5,b,v=>'b = '+abZ(+v,2),v=>{if(still)return;lauf=false;fertig=false;b=+v;bt.textContent='▶ b verändern';mal()});
+  const setB=v=>{still=true;Sb.set(v);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;b=0;setB(0);bt.textContent='▶ b verändern';mal();return}
+    const ende=()=>{b=3;lauf=false;fertig=true;setB(3);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=7000;
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D);b=Math.round((-3+6*q)*2)/2;setB(b);mal();if(q<1)requestAnimationFrame(g);else ende()};requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ b verändern',los);bt.classList.add('pri');
+  mal()}};
+/* kleines Koordinatensystem mit Titel darunter */
+function potMini(o){const F=lfAx({x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,ux:o.ux,uy:o.uy,ox:o.ox,oy:o.oy,gx:1,gy:1,lab:false,xn:o.xn,yn:o.yn,fs:11}),X=F.X,Y=F.Y;let s=F.s;
+  (o.k||[]).forEach(k=>s+=potKurve(X,Y,k.a,k.z,k.b||0,o.x0,o.x1,o.y0,o.y1,{c:k.c||QF_B,w:2.6}));
+  (o.p||[]).forEach(p=>s+=fgP(X,Y,p,QF_R,4));
+  (o.t||[]).forEach((t,j)=>s+=trTx(o.tx==null?(X(o.x0)+X(o.x1))/2:o.tx,Y(o.y0)+(o.ty||16)+j*15,t,{s:j?11:12,c:j?'#555':'#222',b:!j}));
+  return s}
+function potBild(art){let s='';
+  if(art==='schnee'){const g=150;s+=svgL(10,g,340,g,'#8aa',2);
+    [[1,46],[2,128],[3,262]].forEach(([r,cx])=>{const R=r*18;s+=`<circle cx="${cx}" cy="${g-R}" r="${R}" fill="#f4f9fd" stroke="#9bb8d3" stroke-width="2"/>`;
+      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})+trTx(cx,g+36,'V ≈ '+abZ(4.19*r*r*r,1)+' l',{s:12,c:QF_B,b:false})});return s}
+  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','symmetrisch zum Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste über der x-Achse'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
+    L.forEach(([z,t1,t2],j)=>{const c=j%2,r=Math.floor(j/2);s+=potMini({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:124+r*158,k:[{a:1,z}],p:[[1,1]],t:[t1,t2],tx:12+c*176+72})});return s}
+  if(art==='pizza'){const F=lfAx({x0:0,x1:45,y0:0,y1:25,ux:6.6,uy:9.6,ox:30,oy:270,gx:5,gy:1,lx:10,ly:5,xn:'d in cm',yn:'P in €',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipFuehr(X,Y,30,11,QF_R)+ipFuehr(X,Y,40,18,QF_O);
+    s+=qfKurve(X,Y,d=>0.01*d*d+2,0,45,0,25,{c:QF_B});
+    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[30,11],QF_R,5.5)+fgP(X,Y,[40,18],QF_O,5.5);return s}
+  if(art==='zentri'){const M=[['m','F(m)','linear',1],['v','F(v)','quadratisch',2],['r','F(r)','indirekt prop.',-1]];
+    M.forEach(([n,t1,t2,z],j)=>{s+=potMini({x0:0,x1:2.6,y0:0,y1:2.8,ux:34,uy:34,ox:16+j*116,oy:122,ty:38,xn:n,yn:'F',k:[{a:1,z}],t:[t1,t2],tx:16+j*116+44})});return s}
+  if(art==='t-zuord'){const L=[[2,2,'A'],[-1,3,'B'],[1,-2,'C'],[1,0.5,'D']];
+    L.forEach(([a,z,t],j)=>{const c=j%2,r=Math.floor(j/2);s+=potMini({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:124+r*146,k:[{a,z}],t:['Graph '+t],tx:12+c*176+72})});return s}
+  if(art==='t-graph'){const F=lfAx({x0:-2.6,x1:2.6,y0:-6,y1:5,ux:50,uy:24,ox:45,oy:290,gx:0.5,gy:1,lab:false,xn:'x',yn:'f(x)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
+    s+=potKurve(X,Y,0.5,3,-1,-2.6,2.6,-6,5,{c:QF_B,w:3})+ipLab(X,Y,[-2,-1,1,2],[-6,-5,-4,-3,-2,-1,1,2,3,4,5],11);return s}
+  if(art==='l-bremsweg'){const F=lfAx({x0:0,x1:130,y0:0,y1:90,ux:2.25,uy:2.6,ox:32,oy:264,gx:10,gy:10,lx:20,ly:20,xn:'v in km/h',yn:'s in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipFuehr(X,Y,50,12.5,QF_G)+ipFuehr(X,Y,80,32,QF_O)+ipFuehr(X,Y,100,50,QF_R);
+    s+=qfKurve(X,Y,v=>0.005*v*v,0,130,0,90,{c:QF_B});
+    s+=fgP(X,Y,[50,12.5],QF_G,5.5)+fgP(X,Y,[80,32],QF_O,5.5)+fgP(X,Y,[100,50],QF_R,5.5);return s}
+  if(art==='l-kurve'){const F=lfAx({x0:0,x1:25,y0:0,y1:4000,ux:11.8,uy:0.058,ox:44,oy:262,gx:1,gy:250,lx:5,ly:1000,xn:'v in m/s',yn:'F in N',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipFuehr(X,Y,12,900,QF_G)+ipFuehr(X,Y,20,2500,QF_R);
+    s+=qfKurve(X,Y,v=>6.25*v*v,0,25,0,4000,{c:QF_B});
+    s+=fgP(X,Y,[12,900],QF_G,5.5)+fgP(X,Y,[20,2500],QF_R,5.5);return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -10050,6 +10148,15 @@ const BILDER={
  'ip-ueberblick':{w:350,h:384,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = a.',svg:()=>ipBild('ueberblick')},
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
+ /* M3 Potenzfunktionen (patch159) */
+ 'pot-schnee':{w:350,h:196,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm. Volumen etwa 4,2 l, 33,5 l und 113,1 l.',svg:()=>potBild('schnee')},
+ 'pot-typen':{w:350,h:478,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
+ 'pot-pizza':{w:350,h:300,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 11 € für 30 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
+ 'pot-zentri':{w:350,h:186,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
+ 'pot-t-zuord':{w:350,h:296,alt:'Vier Graphen A bis D von Potenzfunktionen in je einem Koordinatensystem von −2 bis 2.',svg:()=>potBild('t-zuord')},
+ 'pot-t-graph':{w:350,h:320,alt:'Graph einer Funktion f(x) = a · x³ + b in einem Raster mit Einheiten von 1.',svg:()=>potBild('t-graph')},
+ 'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
+ 'pot-l-kurve':{w:350,h:292,alt:'Kraft F(v) = 6,25 · v² in der Kurve: (12 | 900) und (20 | 2 500).',svg:()=>potBild('l-kurve')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -10966,7 +11073,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -11935,6 +12042,8 @@ const SK_FOTO = {
   qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
+  potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

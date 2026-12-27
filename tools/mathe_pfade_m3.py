@@ -2054,6 +2054,158 @@ PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Tanzfläche mi
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# P  Potenzfunktionen (FA 3.1–3.3), Johannes 27.12.2026, 11:39 („und auch Potenzfkt.“) und 11:45 (F = m · v² : r, F(m), F(v), F(r) skizzieren).
+#     Roter Faden am Anfang: Schneekugeln V(r) ≈ 4,19 · r³. Animationen potz, potab (patch159). Eigene Kontexte, Bilder und Zahlen.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Für einen Schneemann rollst du drei Kugeln mit den Radien 1 dm, 2 dm und 3 dm. **Braucht die Kugel mit dem doppelten Radius doppelt so viel Schnee?**
+
+[[Klick]]
+
+[[Bild pot-schnee]]
+
+Für das Volumen einer Kugel gilt (r in dm, V in Liter):
+
+~ V(r) = [[4 | 3]] · π · r³ ≈ 4,19 · r³
+
+| r in dm | V(r) in l |
+| 1 | 4,2 |
+| 2 | 33,5 |
+| 3 | 113,1 |
+| 4 | 268,1 |
+
+Doppelter Radius heißt nicht doppelt so viel Schnee, sondern 2³ = 8-mal so viel: 33,5 : 4,19 ≈ 8. Dreifacher Radius ergibt 3³ = 27-mal so viel.
+
+Funktionen wie V(r) = 4,19 · r³ heißen **Potenzfunktionen**: Die Variable steht in einer Potenz mit fester Hochzahl. In diesem Lernpfad lernst du ihre Graphen kennen, die Wirkung der Parameter a und b, und wie du Formeln mit mehreren Größen wie F = [[m · v² | r]] als Funktionen liest.""")
+
+T('Hochzahlen und Graphen', """Bei einer Potenzfunktion f(x) = a · xᶻ bestimmt die Hochzahl z die Form des Graphen. Für die Matura sind die ganzen Zahlen außer 0 und z = [[1 | 2]] wichtig. **Wie sehen die Graphen für a = 1 aus?**
+
+[[Klick]]
+
+[[Animation potz]]
+
+Zur Erinnerung an die Potenzregeln: x⁻¹ = [[1 | x]], x⁻² = [[1 | x²]] und x[[^1/2]] = √x. Die indirekte Proportionalität aus dem letzten Lernpfad ist also die Potenzfunktion mit z = −1.
+
+[[Bild pot-typen]]
+
+| Hochzahl z | Graph und Eigenschaften |
+| 1 | Gerade durch den Ursprung |
+| 2, 4, … (gerade) | U-Form wie eine Parabel, symmetrisch zur y-Achse |
+| 3, 5, … (ungerade) | steigt überall, symmetrisch zum Ursprung |
+| −1, −3, … | zwei Äste im 1. und 3. Quadranten, symmetrisch zum Ursprung |
+| −2, −4, … | zwei Äste über der x-Achse, symmetrisch zur y-Achse |
+| ½ | Wurzelfunktion √x, nur für x ≥ 0 definiert |
+
+> **Potenzfunktion**
+> ~ f(x) = a · xᶻ
+> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].
+> In Worten: Gerade Hochzahl, symmetrisch zur y-Achse. Ungerade Hochzahl, symmetrisch zum Ursprung. Negative Hochzahl, für x = 0 nicht definiert. Für a = 1 geht jeder Graph durch (1 | 1).""")
+
+A('Übung 1: Hochzahlen und Graphen', ['m3-pot1-tabelle', 'm3-pot1-zuord', 'm3-pot1-luecke', 'm3-pot1-faktor'])
+
+T('Die Parameter a und b', """Oft kommen zur Potenz noch ein Faktor a und eine Zahl b dazu: f(x) = a · xᶻ + b. **Wie verändern a und b den Graphen?**
+
+[[Klick]]
+
+[[Animation potab]]
+
+| Parameter | Wirkung auf den Graphen von xᶻ |
+| a größer als 1 oder kleiner als −1 | gestreckt, steiler |
+| a zwischen −1 und 1 | gestaucht, flacher |
+| a negativ | zusätzlich an der x-Achse gespiegelt |
+| b positiv | um b nach oben verschoben |
+| b negativ | um den Betrag von b nach unten verschoben |
+
+Bei positiver Hochzahl ist f(0) = a · 0ᶻ + b = b: Der Graph schneidet die y-Achse im Punkt (0 | b). Bei negativer Hochzahl gibt es f(0) nicht. Dann kommt der Graph der waagrechten Geraden y = b beliebig nahe.
+
+> **Parameter a und b**
+> ~ f(x) = a · xᶻ + b
+> In Worten: a streckt oder staucht den Graphen in y-Richtung und spiegelt ihn bei a < 0 an der x-Achse. b verschiebt ihn nach oben oder unten.
+
+Das kennst du von den quadratischen Funktionen a · x² + c: Dort heißt die Verschiebung c, in Maturaaufgaben zu Potenzfunktionen meistens b.""")
+
+T('a und b bestimmen und deuten', """Eine Pizzeria berechnet den Preis ihrer runden Pizzen aus dem Durchmesser d (in cm): P(d) = a · d² + b (P in €). **Wie findest du a und b aus dem Graphen, und was bedeuten sie?**
+
+[[Klick]]
+
+[[Bild pot-pizza]]
+
+Der Graph beginnt bei (0 | 2), also ist b = P(0) = 2. Den Faktor a bestimmst du mit einem zweiten Punkt, zum Beispiel (30 | 11):
+
+~ a · 30² + 2 = 11 | − 2
+~ 900 · a = 9 | : 900
+~ a = 0,01
+
+Also ist P(d) = 0,01 · d² + 2. Probe mit (40 | 18): 0,01 · 1 600 + 2 = 18.
+
+Im Kontext ist b = 2 € ein Grundpreis, der bei jeder Pizza gleich ist, zum Beispiel für Karton und Arbeit. Der Rest, 0,01 · d², wächst mit d², also mit der Fläche der Pizza. Bei doppeltem Durchmesser ist die Fläche viermal so groß, der Preis aber nur dreimal (P(20) = 6, P(40) = 18), weil der Grundpreis gleich bleibt.
+
+> **a und b bestimmen**
+> Bei positiver Hochzahl ist b = f(0). Den Faktor a findest du, indem du einen zweiten Punkt einsetzt.
+> In Worten: Erst b ablesen, dann einen Punkt einsetzen und nach a lösen.""")
+
+A('Übung 2: Parameter a und b', ['m3-pot2-graph', 'm3-pot2-luecke', 'm3-pot2-torte', 'm3-pot2-2aus5'])
+
+T('Formeln mit mehreren Größen', """Fährt ein Auto durch eine Kurve, braucht es eine Kraft zum Mittelpunkt der Kurve, die Zentripetalkraft. Für ein Auto mit der Masse m (in kg) und der Geschwindigkeit v (in m/s) auf einer Kreisbahn mit dem Radius r (in m) gilt für diese Kraft (in N):
+
+~ F = [[m · v² | r]]
+
+**Wie hängt F von m, von v und von r ab?**
+
+[[Klick]]
+
+Du wählst eine Größe als Variable und hältst die anderen fest, wie im Lernpfad „Funktionen: Grundlagen“. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist
+
+~ F = [[1 000 · 400 | 100]] = 4 000 N
+
+Lässt man nur eine Größe variieren und behält die anderen beiden Werte, entstehen drei Funktionen:
+
+| Variable | Funktion und Typ |
+| m | F(m) = 4 · m, linear (Hochzahl 1) |
+| v | F(v) = 10 · v², quadratisch (Hochzahl 2) |
+| r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |
+
+Für Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:
+
+[[Bild pot-zentri]]
+
+An der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:
+
+| Änderung | Wirkung auf F |
+| doppelte Masse | doppelte Kraft, 2¹ = 2 |
+| doppelte Geschwindigkeit | vierfache Kraft, 2² = 4 |
+| doppelter Radius | halbe Kraft, 2⁻¹ = 0,5 |
+
+> **Faktoren bei Potenzfunktionen**
+> ~ f(k · x) = a · (k · x)ᶻ = kᶻ · f(x)
+> In Worten: Wird die Variable mit k multipliziert, dann wird f(x) = a · xᶻ mit kᶻ multipliziert. Das gilt nur ohne b.
+
+Darum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft.""")
+
+A('Übung 3: Formeln mit mehreren Größen', ['m3-pot3-zentri', 'm3-pot3-zylinder', 'm3-pot3-pendel', 'm3-pot3-lampe'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
+
+> **Potenzfunktionen**
+> ~ f(x) = a · xᶻ + b
+> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].
+> In Worten: z bestimmt die Form, a streckt, staucht oder spiegelt, b verschiebt nach oben oder unten.
+
+| Frage | So gehst du vor |
+| Form des Graphen | Hochzahl ansehen: gerade, ungerade, negativ oder ½ |
+| b gesucht (Hochzahl positiv) | b = f(0) ablesen |
+| a gesucht | einen zweiten Punkt einsetzen und nach a lösen |
+| x wird mit k multipliziert (ohne b) | f(x) wird mit kᶻ multipliziert |
+| Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten, Hochzahl ablesen |""")
+
+A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-faktor', 'm3-pot-st-ab', 'm3-pot-st-kurve'])
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+              'titel': 'Potenzfunktionen',
+              'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen und skizzieren '
+                        '(FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # 7  Trigonometrie 1: Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck (AG 4.1), Johannes 27.12.2026, 11:31
 #    („Und dann mache den Bereich Trigonometrie. Verwende meine OneNote Mitschriften, Skriptum (falls ich eines habe).
 #    Ziel ist nur, die Schüler gut auf die Zentralmatura vorzubereiten.“ Katalog: einfache Kontexte, kein Sinus-/Cosinussatz).
@@ -2613,6 +2765,9 @@ _PK_LISTE = [
   ('ip', 'Indirekte Proportionalität',
    'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
+  ('pot', 'Potenzfunktionen',
+   'Hausübung für etwa eine Woche: Wertetabelle mit Wurzel, a und b bestimmen, Würfeloberfläche, vier Typ-1-Aufgaben zu Symmetrie, Funktionstypen und Faktoren und eine Typ-2-Aufgabe (Bremsweg).',
+   ['m3-pk-pot-tabelle', 'm3-pk-pot-symm', 'm3-pk-pot-ab', 'm3-pk-pot-wuerfel', 'm3-pk-pot-zuord', 'm3-pk-pot-2aus5', 'm3-pk-pot-luecke', 'm3-pk-pot-t2']),
   ('tr-grund', 'Trigonometrie: Sinus, Cosinus und Tangens',
    'Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).',
    ['m3-pk-tr1-seiten', 'm3-pk-tr1-winkel', 'm3-pk-tr1-baum', 'm3-pk-tr1-rutsche', 'm3-pk-tr1-dreieck', 'm3-pk-tr1-zuord', 'm3-pk-tr1-2aus5', 'm3-pk-tr1-t2']),

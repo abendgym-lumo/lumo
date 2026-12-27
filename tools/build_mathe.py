@@ -32,7 +32,7 @@ kapitel = {
     AG: ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Prozentrechnen", "Potenzen",
          "Formelumwandlungen", "Kreis", "Kugel", "Quadratische Gleichungen", "Trigonometrie", "Vektoren",
          "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D"],
-    FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Exponentialfunktionen", "Winkelfunktionen"],
+    FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Exponentialfunktionen", "Winkelfunktionen"],
     AN: ["Differentialrechnung", "Wirtschaftsanwendungen", "Integralrechnung"],
     WS: ["Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung", "Faktorielle und Binomialkoeffizient",
          "Diskrete Verteilungen", "Binomialverteilung", "Stetige Zufallsvariablen", "Normalverteilung"],

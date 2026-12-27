@@ -90,7 +90,7 @@ window.LUMO_CONFIG = {
       module: {
         "1": ["Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"],
         "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"],
-        "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Trigonometrie"],
+        "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"],
         "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"],
         "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"],
         "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"],
