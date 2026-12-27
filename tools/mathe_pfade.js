@@ -3,8 +3,8 @@
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 3,
+  "neu": "Fassung 3: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Kleine Zahlengeraden in „Das Wichtigste“. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
@@ -81,7 +81,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 |\n| Änderung | neu minus alt: 3 − (−6) = 9 |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
+    "text": "| Thema | Regel und Beispiel |\n| Vergleichen | Weiter links ist kleiner: −8 < −3 [[Skizze gz-sk-klein]] |\n| Negative Zahl subtrahieren | 3 − (−4) = 3 + 4 = 7 [[Skizze gz-sk-minus]] |\n| Änderung | neu minus alt: 3 − (−6) = 9 [[Skizze gz-sk-aend]] |\n| mal und durch | gleiche Vorzeichen: positiv, verschiedene: negativ |\n| Hochzahl | (−3)² = 9, aber −3² = −9 |\n| Reihenfolge | Klammer, Hochzahl, mal und durch, plus und minus |\n| Einsetzen | negative Zahlen in Klammern |\n\n**Typische Fehler:** „minus und minus ist plus“ bei −2 − 3 verwenden (richtig ist −5); bei der Änderung alt minus neu rechnen; −3² und (−3)² verwechseln; bei 5 − 2 · 9 zuerst 5 − 2 rechnen; beim Einsetzen die Klammern vergessen."
    },
    {
     "typ": "aufgaben",
