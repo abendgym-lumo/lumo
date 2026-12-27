@@ -590,8 +590,8 @@
  {
   "id": "pk-m4-lage",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -926,8 +926,8 @@
  {
   "id": "pk-m5-geraden3d",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "v": 2,
+  "neu": "Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
   "titel": "Übung: Geraden im Raum",
   "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
   "aufgaben": [
