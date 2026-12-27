@@ -197,14 +197,29 @@
  {
   "id": "pk-m8-statistik",
   "m": 8,
-  "v": 2,
-  "neu": "Fassung 2: Maturaniveau. Nur mehr ein, zwei leichte Aufgaben, dazu eine Typ-2-Aufgabe nach einer Kompensationsprüfung und eine schwierigere mit reduziertem Kontext und Parametern.",
-  "titel": "Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung",
-  "beschr": "Passt zum Lernpfad „Statistik, Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "v": 3,
+  "neu": "Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.",
+  "titel": "Übung: Beschreibende Statistik",
+  "beschr": "Passt zum Lernpfad „Beschreibende Statistik“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
+  "aufgaben": [
+   "m8-ws-hue-boxplot-luecke",
+   "m8-ws-pk-histo",
+   "m8-ws-pk-fehlend",
+   "m8-ws-pk-streuung",
+   "m8-ws-pk-t2-kurse",
+   "m8-ws-pk-t2-param"
+  ]
+ },
+ {
+  "id": "pk-m8-wahrscheinlichkeit",
+  "m": 8,
+  "v": 1,
+  "neu": "Neu: eigenes Paket zur Wahrscheinlichkeitsrechnung (früher Teil von „Übung: Statistik, Wahrscheinlichkeit und Binomialverteilung“).",
+  "titel": "Übung: Wahrscheinlichkeit und Binomialverteilung",
+  "beschr": "Passt zum Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Maturaniveau: ein, zwei leichte Aufgaben zum Einstieg, dann Typ 1 und Typ 2, auch nach Kompensationsprüfungen und mit reduziertem Kontext.",
   "aufgaben": [
    "m8-ws-baum",
    "m8-ws-hue-laplace",
-   "m8-ws-hue-boxplot-luecke",
    "m6-b-hoechstens",
    "m6-t2-raten",
    "m8-ws-pk-wuerfel",
