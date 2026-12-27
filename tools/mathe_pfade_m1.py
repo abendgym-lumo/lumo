@@ -498,6 +498,191 @@ PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 1, 'neu': 'Neu: Teile des Lohns, 
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 3  Zahlenmengen ℕ, ℤ, ℚ (AG 1.1, Matura-Kern; Ausblick irrationale Zahlen, ℝ kommt in M2)
+#    Animationen zmengen (einordnen), zmmitte (immer eine Zahl dazwischen); Merkbox-Skizze mb-zm
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Drei Angaben, eine davon kann nicht stimmen. **Welche?**
+
+| Angabe | Zahl |
+| Personen im Kurs | 23,5 |
+| Stockwerk der Tiefgarage | −2 |
+| Kilogramm Äpfel | 1,5 |
+
+[[Klick]]
+
+Halbe Personen gibt es nicht. Beim Zählen, bei Stockwerken und beim Abwiegen braucht man verschiedene Arten von Zahlen. In der Mathematik fasst man sie zu **Zahlenmengen** zusammen.
+
+**Ist [[8 | 4]] eine Zahl, mit der man Personen zählen kann?** Viele sagen: Nein, das ist ja ein Bruch.
+
+[[Klick]]
+
+Doch, denn 8 : 4 = 2. Es kommt auf den **Wert** an, nicht auf die Schreibweise.
+
+**Wo kommt das bei der Matura vor?** Zahlenmengen sind eine eigene Grundkompetenz (AG 1.1). Meist stehen fünf Aussagen da, und zwei davon stimmen.""")
+
+T('Von den natürlichen zu den ganzen Zahlen', """Zum Zählen reichen 0, 1, 2, 3 und so weiter. **Welche dieser Rechnungen hat wieder so ein Ergebnis: 5 + 7, 5 · 7, 5 − 7?**
+
+[[Klick]]
+
+~ 5 + 7 = 12
+~ 5 · 7 = 35
+~ 5 − 7 = −2
+
+Beim Subtrahieren kommt man manchmal unter 0. Dafür braucht man die negativen Zahlen.
+
+> **Zwei Zahlenmengen**
+> ~ ℕ = {0, 1, 2, 3, …}
+> ~ ℤ = {…, −2, −1, 0, 1, 2, …}
+> ℕ sind die **natürlichen Zahlen**, ℤ sind die **ganzen Zahlen**.
+
+In der geschwungenen Klammer stehen die Zahlen der Menge. Man nennt sie **Elemente**. Die Punkte heißen: Es geht so weiter.
+
+| Zeichen | Bedeutung |
+| 3 ∈ ℕ | 3 ist ein Element von ℕ |
+| −3 ∉ ℕ | −3 ist kein Element von ℕ |
+| −3 ∈ ℤ | −3 ist ein Element von ℤ |""")
+
+T('Von den ganzen zu den rationalen Zahlen', """**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**
+
+[[Klick]]
+
+Nein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.
+
+> **Rationale Zahlen ℚ**
+> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.
+> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0
+
+**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**
+
+[[Klick]]
+
+Alle vier, denn jede lässt sich als Bruch schreiben:
+
+| Zahl | als Bruch |
+| 0,7 | [[7 | 10]] |
+| −1,25 | −[[5 | 4]] |
+| 0,[[.3]] | [[1 | 3]] |
+| 6 | [[6 | 1]] |
+
+Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen.""")
+
+A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch', 'm1-zm1-zeichen'])
+
+T('Eine Menge liegt in der anderen', """Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**
+
+[[Klick]]
+
+[[Animation zmengen]]
+
+> **Teilmengen**
+> [[Bild mb-zm]]
+> ~ ℕ ⊂ ℤ ⊂ ℚ
+> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.
+
+**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**
+
+[[Klick]]
+
+Nein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.
+
+**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu.""")
+
+T('Wie dicht liegen die Zahlen?', """Zwischen 3 und 4 liegt keine ganze Zahl. **Und welche rationale Zahl liegt zwischen 0,3 und 0,4?**
+
+[[Klick]]
+
+[[Animation zmmitte]]
+
+Die Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen einen dritten:
+
+~ [[1 | 4]] + [[1 | 2]] = [[3 | 4]]
+~ [[3 | 4]] : 2 = [[3 | 8]]
+
+[[3 | 8]] liegt genau in der Mitte zwischen [[1 | 4]] und [[1 | 2]].
+
+> **Mitte zweier Zahlen**
+> ~ [[a + b | 2]]
+> In Worten: beide Zahlen addieren, dann durch 2 dividieren.
+> Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere.""")
+
+A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl', 'm1-zm2-luecke'])
+
+T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**
+
+| Rechnung | Beispiel | immer natürlich? |
+| a + b | 2 + 5 = 7 | ja |
+| a · b | 2 · 5 = 10 | ja |
+| a − b | 2 − 5 = −3 | nein |
+| a : b | 2 : 5 = 0,4 | nein |
+
+[[Klick]]
+
+So gehst du vor:
+
+| Antwort | Was du brauchst |
+| nein | ein Gegenbeispiel genügt |
+| ja | ein Grund, der für alle Zahlen gilt |
+
+Dass 6 : 2 = 3 natürlich ist, ändert nichts am Nein. Gefragt ist, ob es **immer** klappt.
+
+> **In welcher Menge bleibt das Ergebnis?**
+> In ℕ kannst du immer addieren und multiplizieren.
+> In ℤ kannst du außerdem immer subtrahieren.
+> In ℚ kannst du außerdem immer dividieren, nur nicht durch 0.""")
+
+T('Zahlen, die kein Bruch sind', """Zwei Quadrate mit 1 m Seitenlänge werden zerschnitten und zu einem großen Quadrat zusammengelegt. **Wie lang ist die Seite s?**
+
+[[Bild zm-wurzel2]]
+
+[[Klick]]
+
+Das große Quadrat hat 2 m² Fläche. Gesucht ist also eine Zahl s mit s · s = 2. Probieren wir:
+
+| s | s · s |
+| 1,4 | 1,96 |
+| 1,5 | 2,25 |
+| 1,41 | 1,9881 |
+| 1,42 | 2,0164 |
+
+Die Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schreibt √2. Ihre Dezimalzahl ist 1,41421… Sie endet nie und wird nie periodisch.
+
+> **Irrationale Zahlen**
+> Manche Zahlen auf der Zahlengeraden lassen sich nicht als Bruch zweier ganzer Zahlen schreiben. Sie heißen **irrational**.
+> Beispiele: √2, √3 und die Kreiszahl π = 3,14159…
+
+**Ist √9 auch irrational?**
+
+[[Klick]]
+
+Nein, denn 3 · 3 = 9. Also ist √9 = 3 eine natürliche Zahl. Auch hier zählt der Wert und nicht die Schreibweise.
+
+Mehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du in M2.""")
+
+A('Übung 3: Immer, manchmal, nie', ['m1-zm3-immer', 'm1-zm3-rational', 'm1-zm3-produkt'])
+
+T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
+| ℕ natürliche Zahlen | 0, 1, 2, 3, … |
+| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |
+| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |
+| irrational | kein Bruch: √2, √3, π |
+
+| Zeichen | Bedeutung |
+| ∈ und ∉ | ist Element, ist kein Element |
+| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |
+
+**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?
+
+**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
+
+A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 1, 'neu': 'Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+              'titel': 'Zahlenmengen',
+              'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
+                        'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung) und Startcheck
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
@@ -507,6 +692,9 @@ _PK_LISTE = [
   ('bruch', 'Brüche und Dezimalzahlen',
    'Hausübung für etwa eine Woche: Kürzen, vier Rechenarten und Dezimalzahlen in Serien, Kochen für Gäste, Arbeitszeit, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Arbeitsweg, Tankanzeige).',
    ['m1-pk-br-kuerzen', 'm1-pk-br-strich', 'm1-pk-br-punkt', 'm1-pk-br-dezimal', 'm1-pk-br-kochen', 'm1-pk-br-stunden', 'm1-pk-br-zuord', 'm1-pk-br-2aus5', 'm1-pk-br-rest', 'm1-pk-br-tank']),
+  ('mengen', 'Zahlenmengen',
+   'Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).',
+   ['m1-pk-zm-einordnen', 'm1-pk-zm-ordnen', 'm1-pk-zm-mitte', 'm1-pk-zm-zaehlen', 'm1-pk-zm-zuord', 'm1-pk-zm-mengen', 'm1-pk-zm-liegt', 'm1-pk-zm-fliesen', 'm1-pk-zm-ungerade']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',

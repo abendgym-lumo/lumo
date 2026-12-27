@@ -1461,6 +1461,148 @@ const BANK=[
  {text:'Wie viele Liter passen in den ganzen Tank?',f:'48',u:'',tol:0.001,pkt:1,lsg:'[[5 | 8]] sind 30 Liter, also [[1 | 8]] = 6 Liter.\n8 · 6 = 48 Liter',err:[['18.75','30 Liter sind nur [[5 | 8]] des Tanks. Das Ganze ist mehr.'],['6','Das ist erst ein Achtel.'],['40','Im Tank war vorher schon etwas. Getankt wurden [[5 | 8]].']]},
  {text:'Das Auto braucht 6 Liter für 100 km. Wie weit kommt es nach dem Tanken höchstens (in km)?',f:'700',u:'',tol:0.001,pkt:1,lsg:'[[7 | 8]] von 48 Litern sind 42 Liter.\n42 : 6 = 7, also 7 · 100 = 700 km',err:[['800','Das gilt für einen vollen Tank. Er ist nur zu [[7 | 8]] voll.'],['500','Im Tank war vorher schon etwas: 42 Liter statt 30.'],['7','7-mal 100 km sind 700 km.']]}],
  hint:'Wie viele Liter sind ein Achtel des Tanks?'},
+/* --- Zahlenmengen: Lernpfad v-m1-mengen (M1) --- */
+/* Übung 1 */
+{id:'m1-zm1-einordnen',typ:'einordnen',nest:true,m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Zahlen einordnen',text:'Ordne jede Zahl der kleinsten Zahlenmenge zu, zu der sie gehört.',
+ felder:[{t:'ℚ',n:'rationale Zahlen'},{t:'ℤ',n:'ganze Zahlen'},{t:'ℕ',n:'natürliche Zahlen'}],
+ karten:[['12','ℕ'],['0','ℕ','0 gehört zu den natürlichen Zahlen: ℕ = {0, 1, 2, …}.'],['−7','ℤ','Negative ganze Zahlen liegen in ℤ, nicht in ℕ.'],['0,4','ℚ','0,4 = [[2 | 5]] ist nicht ganz.'],['[[10 | 5]]','ℕ','[[10 | 5]] = 2. Der Wert zählt, nicht der Bruchstrich.'],['−[[1 | 2]]','ℚ','−[[1 | 2]] liegt zwischen −1 und 0, ist also nicht ganz.'],['−[[9 | 3]]','ℤ','−[[9 | 3]] = −3 ist ganz.'],['0,[[.6]]','ℚ','0,[[.6]] = [[2 | 3]] ist ein Bruch, aber nicht ganz.']],
+ hint:'Rechne zuerst aus. Dann frag von innen nach außen: natürlich? ganz? rational?',
+ lsg:'[[10 | 5]] = 2 ist natürlich.\n−[[9 | 3]] = −3 ist ganz.\n0,4 = [[2 | 5]], −[[1 | 2]] und 0,[[.6]] = [[2 | 3]] sind nicht ganz, also rational.'},
+{id:'m1-zm1-bruch',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Als Bruch schreiben',text:'Rationale Zahlen kann man als Bruch schreiben. Ergänze den Zähler.',
+ tab:[['Zahl','Nenner','Zähler'],['0,9','10','?9'],['−3','1','?−3'],['0,25','4','?1'],['1,5','2','?3'],['0','7','?0']],gen:0,
+ fb:['9 Zehntel','−3 : 1','ein Viertel','1,5 = 3 Halbe','0 : 7 = 0'],
+ fe:{1:[['3','Das Minus gehört dazu: −3 : 1 = −3.'],['1','1 : 1 wäre 1, gesucht ist −3.']],2:[['25','[[25 | 100]] stimmt, aber hier ist der Nenner 4.']],3:[['15','[[15 | 10]] stimmt, aber hier ist der Nenner 2.'],['1','[[1 | 2]] ist 0,5.']],4:[['7','7 : 7 wäre 1.']]},
+ hint:'Der Zähler ist Zahl mal Nenner.',
+ lsg:'0,9 = [[9 | 10]]\n−3 = [[−3 | 1]]\n0,25 = [[1 | 4]]\n1,5 = [[3 | 2]]\n0 = [[0 | 7]]'},
+{id:'m1-zm1-zeichen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Element oder nicht?',text:'Welche zwei Aussagen sind richtig?',
+ opts:['−4 ∈ ℤ','[[12 | 3]] ∈ ℕ','0 ∉ ℕ','2,5 ∈ ℤ','7 ∉ ℚ'],
+ fb:['','','0 gehört zu ℕ.','2,5 liegt zwischen 2 und 3, ist also nicht ganz.','7 = [[7 | 1]] ist rational.'],
+ hint:'∈ heißt „ist Element von“, ∉ heißt „ist kein Element von“.',
+ lsg:'−4 ist eine ganze Zahl ✓\n[[12 | 3]] = 4 ist natürlich ✓\n0 ∈ ℕ, 2,5 ∉ ℤ und 7 ∈ ℚ.'},
+/* Übung 2 */
+{id:'m1-zm2-aussagen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Aussagen über Mengen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Jede ganze Zahl ist eine rationale Zahl.','Es gibt rationale Zahlen, die keine ganzen Zahlen sind.','Jede ganze Zahl ist eine natürliche Zahl.','Jede rationale Zahl ist positiv.','Es gibt natürliche Zahlen, die keine ganzen Zahlen sind.'],
+ fb:['','','Gegenbeispiel: −5.','Gegenbeispiel: −[[1 | 2]].','ℕ liegt ganz in ℤ.'],
+ hint:'Zeichne die Mengen ineinander und such Gegenbeispiele.',
+ lsg:'Jede ganze Zahl z ist der Bruch [[z | 1]] ✓\n[[1 | 2]] ist rational, aber nicht ganz ✓\n−5 ist ganz, aber nicht natürlich. −[[1 | 2]] ist rational, aber nicht positiv.'},
+{id:'m1-zm2-mitte',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Genau in der Mitte',text:'Welche Zahl liegt genau in der Mitte?',
+ formel:true,tab:[['a) zwischen 2 und 3','?2,5'],['b) zwischen −4 und 1','?−1,5'],['c) zwischen 0,6 und 0,7','?0,65'],['d) zwischen [[1 | 3]] und [[2 | 3]]','?1/2'],['e) zwischen [[1 | 5]] und [[1 | 2]]','?7/20']],gen:0.0006,
+ fb:['5 : 2','−3 : 2','1,3 : 2','1 : 2','[[7 | 10]] : 2'],
+ fe:{1:[['−3','−4 + 1 = −3 stimmt. Jetzt noch durch 2.'],['−2.5','−4 + 1 = −3, nicht −5.'],['2.5','−4 + 1 = −3, das Ergebnis ist negativ.']],2:[['0.605','0,6 = 0,60 und 0,7 = 0,70. Die Mitte ist 0,65.'],['1.3','Das ist die Summe. Jetzt noch durch 2.']],3:[['1','Das ist die Summe. Jetzt noch durch 2.']],4:[['7/10','Das ist die Summe. Jetzt noch durch 2.'],['2/7','Bring beide Brüche auf Zehntel.'],['1/7','Bring beide Brüche auf Zehntel.']]},
+ hint:'Beide Zahlen addieren, dann durch 2.',
+ lsg:'a) 5 : 2 = 2,5\nb) −3 : 2 = −1,5\nc) 1,3 : 2 = 0,65\nd) 1 : 2 = [[1 | 2]]\ne) [[2 | 10]] + [[5 | 10]] = [[7 | 10]], geteilt durch 2 ist [[7 | 20]] = 0,35'},
+{id:'m1-zm2-anzahl',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Wie viele sind es?',text:'Eine Zahl x liegt zwischen −3,5 und 4,2. Zähle, wie viele Möglichkeiten es gibt.',
+ tab:[['x ist …','Anzahl'],['eine natürliche Zahl','?5'],['eine ganze Zahl','?8'],['eine negative ganze Zahl','?3']],gen:0,
+ fb:['0, 1, 2, 3, 4','−3 bis 4','−3, −2, −1'],
+ fe:{0:[['4','Die 0 gehört auch zu ℕ.']],1:[['7','Zähle die 0 mit: −3, −2, −1, 0, 1, 2, 3, 4.'],['9','−4 ist kleiner als −3,5 und gehört nicht dazu.']],2:[['4','−4 ist kleiner als −3,5.']]},
+ hint:'Zeichne eine Zahlengerade.',
+ lsg:'natürlich: 0, 1, 2, 3, 4 (5 Zahlen)\nganz: −3, −2, −1, 0, 1, 2, 3, 4 (8 Zahlen)\nnegativ ganz: −3, −2, −1 (3 Zahlen)\nRationale Zahlen dazwischen gibt es unendlich viele.'},
+{id:'m1-zm2-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Wo liegt die Zahl?',text:'Die Zahl −[[7 | 2]] ist ein Element von {{ℚ, aber nicht von ℤ|ℤ, aber nicht von ℕ|ℕ}}. Auf der Zahlengeraden liegt sie zwischen {{−4 und −3|−3 und −2|3 und 4}}.',
+ fb:['−[[7 | 2]] = −3,5 ist nicht ganz.','−3,5 liegt links von −3.'],
+ hint:'Schreib die Zahl zuerst als Dezimalzahl.',
+ lsg:'−[[7 | 2]] = −3,5 ist nicht ganz, aber ein Bruch: Element von ℚ, nicht von ℤ.\n−4 < −3,5 < −3'},
+/* Übung 3 */
+{id:'m1-zm3-immer',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Immer eine ganze Zahl',text:'Für zwei ganze Zahlen a und b gilt: b ist nicht 0. Welche zwei Ausdrücke ergeben immer eine ganze Zahl?',
+ opts:['a − b','a · b + 1','[[a | b]]','[[a + b | 2]]','0,5 · a · b'],
+ fb:['','','Gegenbeispiel: a = 1 und b = 2.','Gegenbeispiel: a = 1 und b = 2 ergibt 1,5.','Gegenbeispiel: a = 1 und b = 3 ergibt 1,5.'],
+ hint:'Setz verschiedene Zahlen ein, auch ungerade.',
+ lsg:'a − b: Subtrahieren bleibt in ℤ ✓\na · b + 1: Multiplizieren und Addieren bleiben in ℤ ✓\nMit a = 1, b = 2 ergeben [[a | b]] und [[a + b | 2]] die Zahlen 0,5 und 1,5. Mit a = 1, b = 3 ist 0,5 · a · b = 1,5.'},
+{id:'m1-zm3-rational',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Nicht rational',text:'Welche zwei Zahlen sind nicht rational?',
+ opts:['√5','2 · π','√25','0,[[.7]]','−0,123'],
+ fb:['','','5 · 5 = 25, also ist √25 = 5.','Periodische Zahlen sind Brüche: 0,[[.7]] = [[7 | 9]].','−0,123 = −[[123 | 1000]] ist ein Bruch.'],
+ hint:'Rational heißt: Man kann die Zahl als Bruch aus zwei ganzen Zahlen schreiben.',
+ lsg:'√5 = 2,236… endet nicht und wird nicht periodisch ✓\n2 · π: Wäre das ein Bruch, dann wäre auch die Hälfte davon, also π, ein Bruch ✓\n√25 = 5, 0,[[.7]] und −0,123 sind rational.'},
+{id:'m1-zm3-produkt',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zwei negative Zahlen',text:'a und b sind zwei negative ganze Zahlen. Dann ist a · b {{immer|manchmal|nie}} ein Element von ℕ. Die Summe a + b ist {{nie|immer|manchmal}} ein Element von ℕ.',
+ fb:['Minus mal minus ist plus.','Negativ plus negativ bleibt negativ.'],
+ hint:'Probier a = −2 und b = −5.',
+ lsg:'(−2) · (−5) = 10: Das Produkt zweier negativer ganzer Zahlen ist positiv und ganz, also natürlich.\n−2 + (−5) = −7: Die Summe ist immer negativ, also nie natürlich.'},
+/* Selbsttest */
+{id:'m1-zm-st-rational',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Rationale Zahlen',text:'Gegeben sind fünf Zahlen. Welche zwei davon sind rational?',
+ opts:['−[[1 | 2]]','3,5','[[π | 5]]','√3','√2 + 1'],
+ fb:['','','Der Zähler π ist keine ganze Zahl. [[π | 5]] ist irrational.','√3 lässt sich nicht als Bruch zweier ganzer Zahlen schreiben.','Wäre √2 + 1 ein Bruch, dann wäre auch √2 ein Bruch.'],
+ hint:'Ein Bruchstrich allein reicht nicht: Oben und unten müssen ganze Zahlen stehen.',
+ lsg:'−[[1 | 2]] ist ein Bruch ganzer Zahlen ✓\n3,5 = [[7 | 2]] ✓\nπ, √3 und √2 sind irrational. Dividieren durch 5 oder Addieren von 1 ändert daran nichts.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_129, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-aussagen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlen und Zahlenmengen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Die Zahl 3 ist ein Element der Menge ℚ.','Es gibt Brüche, die in ℕ liegen.','Es gibt mindestens eine Zahl, die in ℕ enthalten ist, nicht aber in ℤ.','Die periodische Zahl 1,[[.5]] ist nicht in ℚ enthalten.','−√9 ist eine irrationale Zahl.'],
+ fb:['','','ℕ ist eine Teilmenge von ℤ. Jede natürliche Zahl ist ganz.','1,[[.5]] = [[14 | 9]] ist ein Bruch.','√9 = 3, also ist −√9 = −3 eine ganze Zahl.'],
+ hint:'Rechne aus, was sich ausrechnen lässt.',
+ lsg:'3 = [[3 | 1]] ist rational ✓\n[[8 | 4]] = 2 liegt in ℕ ✓\nℕ ⊂ ℤ, 1,[[.5]] ist periodisch und damit rational, −√9 = −3.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_662, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-ausdruck',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Positive ganze Zahl',text:'a ist eine positive ganze Zahl. Welche zwei Ausdrücke ergeben für jedes solche a eine ganze Zahl?',
+ opts:['a²','3 · a','[[1 | a]]','[[a | 2]]','[[a + 1 | a]]'],
+ fb:['','','Gegenbeispiel: a = 2 ergibt 0,5.','Gegenbeispiel: a = 3 ergibt 1,5.','Gegenbeispiel: a = 2 ergibt 1,5. Nur für a = 1 geht es sich aus.'],
+ hint:'Probier a = 1, a = 2 und a = 3.',
+ lsg:'a² = a · a ist ein Produkt ganzer Zahlen ✓\n3 · a ebenso ✓\nBei den Brüchen genügt je ein Gegenbeispiel: [[1 | 2]], [[3 | 2]] und [[2 + 1 | 2]] = [[3 | 2]].',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_565, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-bus',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ausflug mit dem Bus',
+ text:'Für einen Betriebsausflug melden sich 130 Personen an. Ein Bus hat 50 Plätze und kostet 520 € pro Tag.',teile:[
+ {text:'Jemand rechnet 130 : 50 = 2,6. Wie viele Busse müssen bestellt werden?',f:'3',u:'',tol:0.001,pkt:1,lsg:'Die Anzahl der Busse muss eine natürliche Zahl sein. 2 Busse haben nur 100 Plätze, also braucht man 3 Busse.',err:[['2.6','Halbe Busse gibt es nicht: Die Anzahl muss in ℕ liegen.'],['2','In 2 Bussen haben nur 100 Personen Platz.']]},
+ {text:'Alle 130 Personen teilen sich die Kosten der Busse gleichmäßig. Wie viel Euro zahlt jede Person?',f:'12',u:'',tol:0.001,pkt:1,lsg:'3 · 520 = 1 560 €\n1 560 : 130 = 12 €',err:[['10.4','Rechne mit 3 Bussen, nicht mit 2,6.'],['8','Rechne mit 3 Bussen, nicht mit 2.'],['4','Das sind die Kosten für einen Bus. Es sind 3 Busse.']]},
+ {typ:'mc',text:'Für n Personen und p Plätze pro Bus wird [[n | p]] berechnet. n und p sind positive natürliche Zahlen. Welche Aussage ist immer richtig?',opts:['[[n | p]] ist eine rationale Zahl.','[[n | p]] ist eine natürliche Zahl.','[[n | p]] ist keine natürliche Zahl.','[[n | p]] ist größer als 1.'],
+  fb:['','Gegenbeispiel: 130 : 50 = 2,6.','Gegenbeispiel: 100 : 50 = 2.','Gegenbeispiel: 20 Personen, 50 Plätze ergibt 0,4.'],pkt:1,lsg:'Ein Bruch aus zwei ganzen Zahlen (Nenner nicht 0) ist immer rational. Für die anderen Aussagen gibt es Gegenbeispiele: 2,6, dann 2 und 0,4.'}],
+ hint:'Welche Zahlen sind für eine Anzahl von Bussen möglich?'},
+{id:'m1-zm-st-periode',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Neuntel',
+ text:'Dividiert man 1 durch 9, erhält man [[1 | 9]] = 0,[[.1]] = 0,1111… Damit lassen sich andere periodische Zahlen als Bruch schreiben.',teile:[
+ {text:'Schreib 0,[[.4]] = 0,4444… als Bruch.',f:'4/9',u:'',tol:0.0001,pkt:1,lsg:'0,4444… ist das Vierfache von 0,1111…, also 4 · [[1 | 9]] = [[4 | 9]].',err:[['4/10','[[4 | 10]] = 0,4 endet nach einer Stelle.'],['0.44','[[44 | 100]] = 0,44 endet. Gesucht ist ein Bruch mit dem Nenner 9.']]},
+ {text:'Schreib 2,[[.4]] = 2,4444… als Bruch.',f:'22/9',u:'',tol:0.0001,pkt:1,lsg:'2 + [[4 | 9]] = [[18 | 9]] + [[4 | 9]] = [[22 | 9]]',err:[['24/9','2 sind 18 Neuntel, nicht 20.'],['6/9','2 sind 18 Neuntel, nicht 2 Neuntel.'],['8/9','Hier wird addiert, nicht multipliziert.']]},
+ {typ:'mc',text:'Multipliziert man beide Seiten von [[1 | 9]] = 0,1111… mit 9, entsteht 0,9999… Welchen Wert hat diese Zahl?',opts:['genau 1','ein bisschen weniger als 1','ein bisschen mehr als 1','Sie hat keinen Wert, weil sie nie endet.'],
+  fb:['','Das vermuten viele. Links steht aber 9 · [[1 | 9]], und das ist genau 1.','Links steht 9 · [[1 | 9]].','Auch 0,3333… endet nie und hat den Wert [[1 | 3]].'],pkt:1,lsg:'9 · [[1 | 9]] = 1 und 9 · 0,1111… = 0,9999… Beide Seiten sind gleich, also ist 0,9999… = 1. Es ist nur eine andere Schreibweise.'},
+ {typ:'mc',text:'Welche Aussage über periodische Dezimalzahlen ist richtig?',opts:['Die Summe zweier periodischer Dezimalzahlen kann eine natürliche Zahl sein.','Periodische Dezimalzahlen sind irrational, weil sie nie enden.','Jede periodische Dezimalzahl ist kleiner als 1.','Die Summe zweier periodischer Dezimalzahlen ist immer periodisch und nie ganz.'],
+  fb:['','Sie sind Brüche, also rational. Irrational sind nur Zahlen, die weder enden noch periodisch werden.','Gegenbeispiel: 2,[[.4]].','Gegenbeispiel: 0,[[.3]] + 0,[[.6]] = 1.'],pkt:1,lsg:'0,[[.3]] + 0,[[.6]] = [[1 | 3]] + [[2 | 3]] = 1, und 1 ist natürlich.'}],
+ hint:'0,4444… ist viermal so groß wie 0,1111…'},
+/* --- Übung: Zahlenmengen (Hausübungspaket pk-m1-mengen) --- */
+{id:'m1-pk-zm-einordnen',typ:'einordnen',nest:true,m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Kleinste Zahlenmenge',text:'Ordne jede Zahl der kleinsten Zahlenmenge zu, zu der sie gehört.',
+ felder:[{t:'ℚ',n:'rationale Zahlen'},{t:'ℤ',n:'ganze Zahlen'},{t:'ℕ',n:'natürliche Zahlen'}],
+ karten:[['−1','ℤ'],['[[15 | 3]]','ℕ','[[15 | 3]] = 5.'],['[[3 | 15]]','ℚ','[[3 | 15]] = [[1 | 5]] ist nicht ganz.'],['(−4)²','ℕ','(−4)² = 16.'],['−4²','ℤ','−4² = −16.'],['√36','ℕ','6 · 6 = 36, also √36 = 6.'],['1,[[.2]]','ℚ','Periodische Zahlen sind rational.'],['5 − 5','ℕ','5 − 5 = 0, und 0 gehört zu ℕ.']],
+ hint:'Rechne jede Zahl zuerst aus.',
+ lsg:'[[15 | 3]] = 5, (−4)² = 16, √36 = 6 und 5 − 5 = 0 sind natürlich.\n−1 und −4² = −16 sind ganz.\n[[3 | 15]] = 0,2 und 1,[[.2]] sind rational, aber nicht ganz.'},
+{id:'m1-pk-zm-ordnen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Auf der Zahlengeraden',text:'Zwischen welchen zwei ganzen Zahlen, die direkt aufeinander folgen, liegt die Zahl?',
+ tab:[['Zahl','kleinere','größere'],['[[17 | 5]]','?3','?4'],['−2,3','?−3','?−2'],['−[[3 | 4]]','?−1','?0'],['√10','?3','?4']],gen:0,
+ fb:['17 : 5 = 3,4','','links von −2','','zwischen −1 und 0','','3 · 3 = 9','4 · 4 = 16'],
+ fe:{2:[['−2','−3 ist kleiner als −2. Links steht die kleinere Zahl.'],['2','Die Zahl ist negativ.']],3:[['−3','−3 ist kleiner als −2. Rechts steht die größere Zahl.']],4:[['0','−1 ist kleiner als 0.']],6:[['9','Such eine Zahl, deren Quadrat knapp unter 10 liegt: 3 · 3 = 9.']]},
+ hint:'Rechne in eine Dezimalzahl um und zeichne eine Zahlengerade. Bei √10: Welche Quadrate liegen knapp unter und knapp über 10?',
+ lsg:'[[17 | 5]] = 3,4 liegt zwischen 3 und 4.\n−2,3 liegt zwischen −3 und −2.\n−[[3 | 4]] = −0,75 liegt zwischen −1 und 0.\n3 · 3 = 9 und 4 · 4 = 16, also liegt √10 zwischen 3 und 4.'},
+{id:'m1-pk-zm-mitte',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Die Mitte finden',text:'Berechne die Zahl genau in der Mitte.',
+ formel:true,tab:[['a) zwischen −5 und 3','?−1'],['b) zwischen 1,2 und 1,3','?1,25'],['c) zwischen [[1 | 4]] und [[3 | 4]]','?1/2'],['d) zwischen [[1 | 3]] und [[1 | 2]]','?5/12'],['e) zwischen −[[1 | 2]] und [[1 | 4]]','?−1/8']],gen:0.0006,
+ fb:['−2 : 2','2,5 : 2','1 : 2','[[5 | 6]] : 2','−[[1 | 4]] : 2'],
+ fe:{0:[['−2','Das ist die Summe. Jetzt noch durch 2.'],['1','−5 + 3 = −2, das Ergebnis ist negativ.'],['4','−5 + 3 = −2, nicht 8.'],['−4','−5 + 3 = −2, nicht −8.']],1:[['2.5','Das ist die Summe. Jetzt noch durch 2.']],3:[['5/6','Das ist die Summe. Jetzt noch durch 2.'],['1/5','Bring beide Brüche auf Sechstel.'],['2/5','Bring beide Brüche auf Sechstel.']],4:[['−1/4','Das ist die Summe. Jetzt noch durch 2.'],['1/8','−[[2 | 4]] + [[1 | 4]] ist negativ.'],['3/8','Das Minus vor [[1 | 2]] gehört dazu.']]},
+ hint:'Beide Zahlen addieren, dann durch 2.',
+ lsg:'a) −2 : 2 = −1\nb) 2,5 : 2 = 1,25\nc) 1 : 2 = [[1 | 2]]\nd) [[2 | 6]] + [[3 | 6]] = [[5 | 6]], geteilt durch 2 ist [[5 | 12]]\ne) −[[2 | 4]] + [[1 | 4]] = −[[1 | 4]], geteilt durch 2 ist −[[1 | 8]]'},
+{id:'m1-pk-zm-zaehlen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Zahlen abzählen',text:'Wie viele Zahlen sind es jeweils?',
+ tab:[['gesucht','Anzahl'],['natürliche Zahlen kleiner als 6','?6'],['ganze Zahlen zwischen −2,5 und 2,5','?5'],['ganze Zahlen mit Betrag kleiner als 4','?7'],['Zahlen aus ℤ⁺ kleiner als 6','?5']],gen:0,
+ fb:['0, 1, 2, 3, 4, 5','−2, −1, 0, 1, 2','−3 bis 3','1, 2, 3, 4, 5'],
+ fe:{0:[['5','Die 0 zählt mit.'],['7','6 ist nicht kleiner als 6.']],1:[['4','Die 0 zählt mit.']],2:[['4','Auch negative Zahlen haben einen Betrag kleiner als 4.'],['6','Die 0 zählt mit.'],['9','−4 und 4 haben den Betrag 4, also nicht kleiner als 4.']],3:[['6','Die 0 gehört nicht zu ℤ⁺.']]},
+ hint:'Schreib die Zahlen auf. Der Betrag ist der Abstand von 0.',
+ lsg:'0, 1, 2, 3, 4, 5: 6 Zahlen\n−2, −1, 0, 1, 2: 5 Zahlen\n−3, −2, −1, 0, 1, 2, 3: 7 Zahlen\n1, 2, 3, 4, 5: 5 Zahlen'},
+{id:'m1-pk-zm-zuord',typ:'zuord',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahl gesucht',text:'Ordne den beiden Beschreibungen jeweils die passende Zahl zu.',
+ paare:[['liegt in ℤ, aber nicht in ℕ','−[[18 | 6]]'],['liegt in ℚ, aber nicht in ℤ','−0,[[.9]] : 3']],extra:['(−3)²','−√3'],
+ hint:'Rechne aus. Im Selbsttest hast du gesehen, welchen Wert 0,[[.9]] hat.',
+ lsg:'−[[18 | 6]] = −3: ganz, aber nicht natürlich.\n−0,[[.9]] : 3 = −1 : 3 = −[[1 | 3]]: rational, aber nicht ganz.\n(−3)² = 9 ist natürlich, −√3 ist irrational.'},
+{id:'m1-pk-zm-mengen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Beziehungen zwischen Mengen',text:'Zwischen Zahlenmengen bestehen bestimmte Beziehungen. Ein kleines Plus bedeutet: nur die positiven Zahlen. Welche zwei Aussagen sind wahr?',
+ opts:['ℤ⁺ ⊂ ℕ','ℕ ⊂ ℚ','ℚ ⊂ ℤ','ℤ ⊂ ℚ⁺','ℚ⁺ ⊂ ℕ'],
+ fb:['','','Gegenbeispiel: [[1 | 2]] liegt in ℚ, aber nicht in ℤ.','Gegenbeispiel: −1 liegt in ℤ, ist aber nicht positiv.','Gegenbeispiel: [[1 | 2]] ist positiv und rational, aber nicht natürlich.'],
+ hint:'Such zu jeder Aussage eine Zahl, die in der ersten Menge liegt, aber nicht in der zweiten.',
+ lsg:'ℤ⁺ = {1, 2, 3, …} liegt ganz in ℕ = {0, 1, 2, …} ✓\nJede natürliche Zahl n ist der Bruch [[n | 1]] ✓\nDie anderen scheitern an [[1 | 2]], −1 und [[1 | 2]].',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_710, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-zm-liegt',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlen den Mengen zuordnen',text:'Gegeben sind Aussagen zu Zahlen. Welche zwei Aussagen sind richtig?',
+ opts:['Die Zahl 0,[[.9]] liegt in ℕ.','Die Zahl −√16 liegt in ℤ.','Die Zahl −[[1 | 3]] liegt in ℤ, aber nicht in ℕ.','Die Zahl 0,9 liegt nicht in ℚ.','Die Zahl [[√2 | 2]] liegt in ℚ.'],
+ fb:['','','−[[1 | 3]] liegt zwischen −1 und 0, ist also nicht ganz.','0,9 = [[9 | 10]] ist rational.','Der Zähler √2 ist keine ganze Zahl. Die Hälfte einer irrationalen Zahl ist wieder irrational.'],
+ hint:'Welchen Wert haben 0,[[.9]] und √16?',
+ lsg:'0,[[.9]] = 1 ist natürlich ✓\n−√16 = −4 ist ganz ✓\n−[[1 | 3]] ist nicht ganz, 0,9 ist rational, [[√2 | 2]] ist irrational.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_397, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-zm-fliesen',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Fliesen verlegen',
+ text:'Eine Wand ist 3,30 m breit. Sie wird mit quadratischen Fliesen beklebt, die ohne Fuge nebeneinander liegen. Jede Fliese ist 20 cm breit.',teile:[
+ {text:'Wie viele ganze Fliesen passen in eine Reihe?',f:'16',u:'',tol:0.001,pkt:1,lsg:'330 : 20 = 16,5\nEs passen 16 ganze Fliesen.',err:[['16.5','Gefragt ist nach ganzen Fliesen, also nach einer natürlichen Zahl.'],['17','17 Fliesen wären 3,40 m breit.'],['165','Rechne zuerst beide Längen in cm um: 330 : 20.']]},
+ {text:'Wie breit ist der Streifen, der in der Reihe übrig bleibt (in cm)?',f:'10',u:'',tol:0.001,pkt:1,lsg:'16 · 20 = 320 cm\n330 − 320 = 10 cm',err:[['0.5','0,5 Fliesen sind 10 cm.'],['5','0,5 Fliesen sind die Hälfte von 20 cm.']]},
+ {typ:'mc',text:'Mit welcher Fliesenbreite geht sich eine Reihe genau aus, ohne eine Fliese zu schneiden?',opts:['15 cm','25 cm','12 cm','60 cm'],fb:['','330 : 25 = 13,2 ist keine natürliche Zahl.','330 : 12 = 27,5 ist keine natürliche Zahl.','330 : 60 = 5,5 ist keine natürliche Zahl.'],pkt:1,lsg:'330 : 15 = 22 ist eine natürliche Zahl.'}],
+ hint:'Rechne alles in Zentimeter um.'},
+{id:'m1-pk-zm-ungerade',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Drei Zahlen hintereinander',
+ text:'Anna addiert drei natürliche Zahlen, die direkt aufeinander folgen, zum Beispiel 4 + 5 + 6 = 15.',teile:[
+ {text:'Die Summe von drei solchen Zahlen ist 36. Wie heißt die kleinste der drei?',f:'11',u:'',tol:0.001,pkt:1,lsg:'Die mittlere Zahl ist 36 : 3 = 12.\nDie Zahlen sind 11, 12 und 13.',err:[['12','Das ist die mittlere Zahl.'],['13','Das ist die größte Zahl.']]},
+ {typ:'mc',text:'Die mittlere Zahl heißt n. Welcher Ausdruck gibt die Summe der drei Zahlen an?',opts:['3 · n','3 · n + 3','n + 3','3 · n + 1'],fb:['','Das wäre die Summe, wenn n die kleinste Zahl ist.','Es sind drei Zahlen, jede ungefähr so groß wie n.','Die kleinere hat um 1 weniger, die größere um 1 mehr. Das hebt sich auf.'],pkt:1,lsg:'(n − 1) + n + (n + 1) = 3 · n\nProbe: 4 + 5 + 6 = 15 = 3 · 5 ✓'},
+ {typ:'mc',text:'Welche Aussage gilt immer?',opts:['Die Summe dividiert durch 3 ist eine natürliche Zahl.','Die Summe dividiert durch 2 ist eine natürliche Zahl.','Die Summe ist eine ungerade Zahl.','Die Summe ist größer als 3.'],fb:['','Gegenbeispiel: 4 + 5 + 6 = 15, und 15 : 2 = 7,5.','Gegenbeispiel: 1 + 2 + 3 = 6.','Gegenbeispiel: 0 + 1 + 2 = 3.'],pkt:1,lsg:'Die Summe ist 3 · n. Durch 3 dividiert bleibt n, also immer eine natürliche Zahl.'}],
+ hint:'Was ist die Summe im Vergleich zur mittleren Zahl?'},
 /* ===== M2 ===== */
 {id:'m-p-rabatt',stufe:'training',m:2,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
 {id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:2,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
@@ -9930,6 +10072,95 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m1-br-st-kehr",
      "m1-br-st-lohn",
      "m1-br-st-kurs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "titel": "Zahlenmengen",
+  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Drei Angaben, eine davon kann nicht stimmen. **Welche?**\n\n| Angabe | Zahl |\n| Personen im Kurs | 23,5 |\n| Stockwerk der Tiefgarage | −2 |\n| Kilogramm Äpfel | 1,5 |\n\n[[Klick]]\n\nHalbe Personen gibt es nicht. Beim Zählen, bei Stockwerken und beim Abwiegen braucht man verschiedene Arten von Zahlen. In der Mathematik fasst man sie zu **Zahlenmengen** zusammen.\n\n**Ist [[8 | 4]] eine Zahl, mit der man Personen zählen kann?** Viele sagen: Nein, das ist ja ein Bruch.\n\n[[Klick]]\n\nDoch, denn 8 : 4 = 2. Es kommt auf den **Wert** an, nicht auf die Schreibweise.\n\n**Wo kommt das bei der Matura vor?** Zahlenmengen sind eine eigene Grundkompetenz (AG 1.1). Meist stehen fünf Aussagen da, und zwei davon stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von den natürlichen zu den ganzen Zahlen",
+    "text": "Zum Zählen reichen 0, 1, 2, 3 und so weiter. **Welche dieser Rechnungen hat wieder so ein Ergebnis: 5 + 7, 5 · 7, 5 − 7?**\n\n[[Klick]]\n\n~ 5 + 7 = 12\n~ 5 · 7 = 35\n~ 5 − 7 = −2\n\nBeim Subtrahieren kommt man manchmal unter 0. Dafür braucht man die negativen Zahlen.\n\n> **Zwei Zahlenmengen**\n> ~ ℕ = {0, 1, 2, 3, …}\n> ~ ℤ = {…, −2, −1, 0, 1, 2, …}\n> ℕ sind die **natürlichen Zahlen**, ℤ sind die **ganzen Zahlen**.\n\nIn der geschwungenen Klammer stehen die Zahlen der Menge. Man nennt sie **Elemente**. Die Punkte heißen: Es geht so weiter.\n\n| Zeichen | Bedeutung |\n| 3 ∈ ℕ | 3 ist ein Element von ℕ |\n| −3 ∉ ℕ | −3 ist kein Element von ℕ |\n| −3 ∈ ℤ | −3 ist ein Element von ℤ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Von den ganzen zu den rationalen Zahlen",
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Zahlen erkennen",
+    "aufgaben": [
+     "m1-zm1-einordnen",
+     "m1-zm1-bruch",
+     "m1-zm1-zeichen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Menge liegt in der anderen",
+    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie dicht liegen die Zahlen?",
+    "text": "Zwischen 3 und 4 liegt keine ganze Zahl. **Und welche rationale Zahl liegt zwischen 0,3 und 0,4?**\n\n[[Klick]]\n\n[[Animation zmmitte]]\n\nDie Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen einen dritten:\n\n~ [[1 | 4]] + [[1 | 2]] = [[3 | 4]]\n~ [[3 | 4]] : 2 = [[3 | 8]]\n\n[[3 | 8]] liegt genau in der Mitte zwischen [[1 | 4]] und [[1 | 2]].\n\n> **Mitte zweier Zahlen**\n> ~ [[a + b | 2]]\n> In Worten: beide Zahlen addieren, dann durch 2 dividieren.\n> Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mengen und Zahlengerade",
+    "aufgaben": [
+     "m1-zm2-aussagen",
+     "m1-zm2-mitte",
+     "m1-zm2-anzahl",
+     "m1-zm2-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kommt immer eine ganze Zahl heraus?",
+    "text": "Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**\n\n| Rechnung | Beispiel | immer natürlich? |\n| a + b | 2 + 5 = 7 | ja |\n| a · b | 2 · 5 = 10 | ja |\n| a − b | 2 − 5 = −3 | nein |\n| a : b | 2 : 5 = 0,4 | nein |\n\n[[Klick]]\n\nSo gehst du vor:\n\n| Antwort | Was du brauchst |\n| nein | ein Gegenbeispiel genügt |\n| ja | ein Grund, der für alle Zahlen gilt |\n\nDass 6 : 2 = 3 natürlich ist, ändert nichts am Nein. Gefragt ist, ob es **immer** klappt.\n\n> **In welcher Menge bleibt das Ergebnis?**\n> In ℕ kannst du immer addieren und multiplizieren.\n> In ℤ kannst du außerdem immer subtrahieren.\n> In ℚ kannst du außerdem immer dividieren, nur nicht durch 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen, die kein Bruch sind",
+    "text": "Zwei Quadrate mit 1 m Seitenlänge werden zerschnitten und zu einem großen Quadrat zusammengelegt. **Wie lang ist die Seite s?**\n\n[[Bild zm-wurzel2]]\n\n[[Klick]]\n\nDas große Quadrat hat 2 m² Fläche. Gesucht ist also eine Zahl s mit s · s = 2. Probieren wir:\n\n| s | s · s |\n| 1,4 | 1,96 |\n| 1,5 | 2,25 |\n| 1,41 | 1,9881 |\n| 1,42 | 2,0164 |\n\nDie Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schreibt √2. Ihre Dezimalzahl ist 1,41421… Sie endet nie und wird nie periodisch.\n\n> **Irrationale Zahlen**\n> Manche Zahlen auf der Zahlengeraden lassen sich nicht als Bruch zweier ganzer Zahlen schreiben. Sie heißen **irrational**.\n> Beispiele: √2, √3 und die Kreiszahl π = 3,14159…\n\n**Ist √9 auch irrational?**\n\n[[Klick]]\n\nNein, denn 3 · 3 = 9. Also ist √9 = 3 eine natürliche Zahl. Auch hier zählt der Wert und nicht die Schreibweise.\n\nMehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du in M2."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Immer, manchmal, nie",
+    "aufgaben": [
+     "m1-zm3-immer",
+     "m1-zm3-rational",
+     "m1-zm3-produkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-zm-st-rational",
+     "m1-zm-st-aussagen",
+     "m1-zm-st-ausdruck",
+     "m1-zm-st-bus",
+     "m1-zm-st-periode"
     ]
    }
   ]
@@ -20247,6 +20478,25 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Zahlenmengen",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "aufgaben": [
+   "m1-pk-zm-einordnen",
+   "m1-pk-zm-ordnen",
+   "m1-pk-zm-mitte",
+   "m1-pk-zm-zaehlen",
+   "m1-pk-zm-zuord",
+   "m1-pk-zm-mengen",
+   "m1-pk-zm-liegt",
+   "m1-pk-zm-fliesen",
+   "m1-pk-zm-ungerade"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,
@@ -27967,6 +28217,50 @@ function brBild(art){let s='';
     s+=trTx(175,92,'12 Gläser zu je einem Viertelliter',{s:13});return s}
   return s}
 
+/* ---------- M1 Zahlenmengen (patch178): ANIM.zmengen (Zahlen einordnen), ANIM.zmmitte (immer noch eine Zahl dazwischen), Bilder mb-zm, zm-… ---------- */
+const ZM_C={Q:['#1e8449','#e9f7ef'],Z:['#a04000','#fef5e7'],N:['#c0392b','#fdedec']};
+function zmFeld(x,y,w,h,k,t,o){o=o||{};return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${ZM_C[k][1]}" stroke="${ZM_C[k][0]}" stroke-width="${o.d||2}"/>`+trTx(x+12,y+(o.dy||22),t,{s:o.s||18,a:'start',c:ZM_C[k][0],h:0})+(o.n?trTx(x+32,y+(o.dy||22)-1,o.n,{s:12,a:'start',c:ZM_C[k][0],h:0}):'')}
+/* Karte mit Zahl; t ein Text oder [Zähler, Nenner] */
+function zmZahl(x,y,t,c){const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
+const ZM_K=[
+ {t:'4',k:'N',x:62,y:168,e:'4 zählt man ab: 4 Personen, 4 Stück. Also gehört 4 zu ℕ, und damit auch zu ℤ und ℚ.'},
+ {t:'−3',k:'Z',x:222,y:112,e:'−3 ist negativ, also nicht in ℕ. Es ist aber eine ganze Zahl, also in ℤ und in ℚ.'},
+ {t:'0,75',k:'Q',x:300,y:58,e:'0,75 ist nicht ganz. Als Bruch sind es drei Viertel, also gehört 0,75 nur zu ℚ.'},
+ {t:['8','4'],k:'N',x:112,y:168,e:'Acht Viertel sieht wie ein Bruch aus, hat aber den Wert 2. Also gehört die Zahl zu ℕ.'},
+ {t:'−1,2',k:'Q',x:300,y:112,e:'−1,2 ist nicht ganz: Es sind minus zwölf Zehntel, also gehört −1,2 nur zu ℚ.'},
+ {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'}];
+ANIM.zmengen={unter:'Jede Zahl kommt in die kleinste Menge, zu der sie gehört. Damit liegt sie auch in allen Mengen rundherum.',init(box){
+  const {gd,pf,pd}=brBox(box);let n=0;const M={N:'ℕ',Z:'ℤ',Q:'ℚ'};
+  function mal(){let s=zmFeld(8,8,334,212,'Q','ℚ',{n:'rationale Zahlen'})+zmFeld(20,50,238,158,'Z','ℤ',{n:'ganze Zahlen'})+zmFeld(32,92,144,104,'N','ℕ',{n:'natürliche Zahlen'});
+    ZM_K.slice(0,n).forEach((z,i)=>{s+=zmZahl(z.x,z.y,z.t,i===n-1?ZM_C[z.k][0]:null)});
+    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t;
+    gd.innerHTML=brSvg(350,228,s,'Drei ineinander liegende Felder: ℕ in ℤ in ℚ. '+(n?ZM_K.slice(0,n).map(z=>nm(z)+' liegt in '+M[z.k]).join(', '):'Noch keine Zahl eingetragen'));
+    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t)+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
+    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0.');
+    bt.textContent=q?'▶ Nächste Zahl':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächste Zahl',()=>{n=n<ZM_K.length?n+1:0;mal()});bt.classList.add('pri');mal()}};
+ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der letzten Mitte vergrößert.',init(box){
+  const {gd,pf,pd}=brBox(box);const a=0.3;let b=0.4,k=0,lauf=false;const D=v=>String(+v.toFixed(8)).replace('.',',');
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bild(sb,fertig){const X=v=>45+(v-a)/(sb-a)*260,m=(a+b)/2;let s=svgL(14,70,336,70,'#444',2);
+    for(const [v,c] of [[a,'#222'],[b,'#222'],[m,QF_R]]){const x=X(v);if(x>345)continue;if(c===QF_R&&!fertig)continue;
+      s+=c===QF_R?`<circle cx="${f1(x)}" cy="70" r="7" fill="${QF_R}"/>`+trTx(x,48,D(v),{s:15,c}):svgL(x,60,x,80,'#222',2.2)+trTx(x,102,D(v),{s:14})}
+    gd.innerHTML=brSvg(350,116,s,`Zahlengerade von ${D(a)} bis ${D(b)}${fertig?', in der Mitte '+D(m):''}`)}
+  function text(){const m=(a+b)/2;pf.textContent=`(${D(a)} + ${D(b)}) : 2 = ${D(m)}`;pd.textContent=k?`Auch zwischen ${D(a)} und ${D(b)} liegt noch eine Zahl. So geht es ohne Ende weiter.`:`In der Mitte zwischen ${D(a)} und ${D(b)} liegt ${D(m)}.`;bt.textContent=k<6?'▶ Hineinzoomen':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Hineinzoomen',()=>{if(lauf)return;if(k>=6){k=0;b=0.4;bild(b,true);text();return}
+    const alt=b;b=(a+b)/2;k++;if(still){bild(b,true);text();return}lauf=true;const t0=performance.now();
+    const f=t=>{if(!gd.isConnected){lauf=false;return}const u=Math.min(1,(t-t0)/700),e=u*u*(3-2*u);bild(alt+(b-alt)*e,u>=1);if(u<1)requestAnimationFrame(f);else{lauf=false;text()}};requestAnimationFrame(f)});
+  bt.classList.add('pri');bild(b,true);text()}};
+function zmBild(art){let s='';
+  if(art==='mb')return zmFeld(6,6,288,124,'Q','ℚ',{s:22,dy:26})+trTx(284,30,'Brüche',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,42,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,66,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,76,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,100,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
+  if(art==='w2'){const u=62,dr=(p,c)=>`<path d="M${p.map(q=>q.map(f1).join(' ')).join('L')}Z" fill="${c}" fill-opacity=".4" stroke="#333" stroke-width="1.6"/>`;
+    const q=(x,y,c1,c2)=>dr([[x,y],[x+u,y],[x,y+u]],c1)+dr([[x+u,y],[x+u,y+u],[x,y+u]],c2);
+    s+=q(26,12,QF_B,QF_O)+q(26,96,QF_G,QF_W)+trTx(26+u/2,88,'1 m',{s:12})+trTx(26+u/2,174,'1 m',{s:12})+trTx(57,194,'je 1 m²',{s:13,c:'#444'});
+    s+=gzPfeil(116,158,86,'#666');const cx=246,cy=86;
+    [[[-u,0],[0,-u],QF_B],[[0,-u],[u,0],QF_O],[[u,0],[0,u],QF_G],[[0,u],[-u,0],QF_W]].forEach(([p,r,c])=>{s+=dr([[cx,cy],[cx+p[0],cy+p[1]],[cx+r[0],cy+r[1]]],c)});
+    s+=trTx(cx+u/2+14,cy-u/2-8,'s',{s:18,c:QF_R})+trTx(cx,174,'Fläche 2 m²',{s:14})+trTx(cx,194,'s · s = 2',{s:14,c:QF_R});return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -28325,6 +28619,9 @@ const BILDER={
  'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
  'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
  'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
+ /* M1 Zahlenmengen (patch178) */
+ 'mb-zm':{w:300,h:136,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen.',svg:()=>zmBild('mb')},
+ 'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -29291,7 +29588,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -30290,6 +30587,8 @@ const SK_FOTO = {
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
+  zmengen: { k: Array(6).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
+  zmmitte: { k: ['▶ Hineinzoomen'], ms: 1100, t: 'Zwischen 0,3 und 0,35 liegt 0,325. So kann man ohne Ende weitermachen.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
@@ -30563,6 +30862,8 @@ async function skBilder(b) {
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
+  if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');

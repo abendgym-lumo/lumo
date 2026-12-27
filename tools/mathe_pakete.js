@@ -303,6 +303,25 @@
   ]
  },
  {
+  "id": "pk-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Zahlenmengen",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "aufgaben": [
+   "m1-pk-zm-einordnen",
+   "m1-pk-zm-ordnen",
+   "m1-pk-zm-mitte",
+   "m1-pk-zm-zaehlen",
+   "m1-pk-zm-zuord",
+   "m1-pk-zm-mengen",
+   "m1-pk-zm-liegt",
+   "m1-pk-zm-fliesen",
+   "m1-pk-zm-ungerade"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,

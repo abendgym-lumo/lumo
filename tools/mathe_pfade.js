@@ -193,6 +193,95 @@
   ]
  },
  {
+  "id": "v-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "titel": "Zahlenmengen",
+  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Drei Angaben, eine davon kann nicht stimmen. **Welche?**\n\n| Angabe | Zahl |\n| Personen im Kurs | 23,5 |\n| Stockwerk der Tiefgarage | −2 |\n| Kilogramm Äpfel | 1,5 |\n\n[[Klick]]\n\nHalbe Personen gibt es nicht. Beim Zählen, bei Stockwerken und beim Abwiegen braucht man verschiedene Arten von Zahlen. In der Mathematik fasst man sie zu **Zahlenmengen** zusammen.\n\n**Ist [[8 | 4]] eine Zahl, mit der man Personen zählen kann?** Viele sagen: Nein, das ist ja ein Bruch.\n\n[[Klick]]\n\nDoch, denn 8 : 4 = 2. Es kommt auf den **Wert** an, nicht auf die Schreibweise.\n\n**Wo kommt das bei der Matura vor?** Zahlenmengen sind eine eigene Grundkompetenz (AG 1.1). Meist stehen fünf Aussagen da, und zwei davon stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von den natürlichen zu den ganzen Zahlen",
+    "text": "Zum Zählen reichen 0, 1, 2, 3 und so weiter. **Welche dieser Rechnungen hat wieder so ein Ergebnis: 5 + 7, 5 · 7, 5 − 7?**\n\n[[Klick]]\n\n~ 5 + 7 = 12\n~ 5 · 7 = 35\n~ 5 − 7 = −2\n\nBeim Subtrahieren kommt man manchmal unter 0. Dafür braucht man die negativen Zahlen.\n\n> **Zwei Zahlenmengen**\n> ~ ℕ = {0, 1, 2, 3, …}\n> ~ ℤ = {…, −2, −1, 0, 1, 2, …}\n> ℕ sind die **natürlichen Zahlen**, ℤ sind die **ganzen Zahlen**.\n\nIn der geschwungenen Klammer stehen die Zahlen der Menge. Man nennt sie **Elemente**. Die Punkte heißen: Es geht so weiter.\n\n| Zeichen | Bedeutung |\n| 3 ∈ ℕ | 3 ist ein Element von ℕ |\n| −3 ∉ ℕ | −3 ist kein Element von ℕ |\n| −3 ∈ ℤ | −3 ist ein Element von ℤ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Von den ganzen zu den rationalen Zahlen",
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Zahlen erkennen",
+    "aufgaben": [
+     "m1-zm1-einordnen",
+     "m1-zm1-bruch",
+     "m1-zm1-zeichen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Menge liegt in der anderen",
+    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie dicht liegen die Zahlen?",
+    "text": "Zwischen 3 und 4 liegt keine ganze Zahl. **Und welche rationale Zahl liegt zwischen 0,3 und 0,4?**\n\n[[Klick]]\n\n[[Animation zmmitte]]\n\nDie Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen einen dritten:\n\n~ [[1 | 4]] + [[1 | 2]] = [[3 | 4]]\n~ [[3 | 4]] : 2 = [[3 | 8]]\n\n[[3 | 8]] liegt genau in der Mitte zwischen [[1 | 4]] und [[1 | 2]].\n\n> **Mitte zweier Zahlen**\n> ~ [[a + b | 2]]\n> In Worten: beide Zahlen addieren, dann durch 2 dividieren.\n> Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mengen und Zahlengerade",
+    "aufgaben": [
+     "m1-zm2-aussagen",
+     "m1-zm2-mitte",
+     "m1-zm2-anzahl",
+     "m1-zm2-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kommt immer eine ganze Zahl heraus?",
+    "text": "Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**\n\n| Rechnung | Beispiel | immer natürlich? |\n| a + b | 2 + 5 = 7 | ja |\n| a · b | 2 · 5 = 10 | ja |\n| a − b | 2 − 5 = −3 | nein |\n| a : b | 2 : 5 = 0,4 | nein |\n\n[[Klick]]\n\nSo gehst du vor:\n\n| Antwort | Was du brauchst |\n| nein | ein Gegenbeispiel genügt |\n| ja | ein Grund, der für alle Zahlen gilt |\n\nDass 6 : 2 = 3 natürlich ist, ändert nichts am Nein. Gefragt ist, ob es **immer** klappt.\n\n> **In welcher Menge bleibt das Ergebnis?**\n> In ℕ kannst du immer addieren und multiplizieren.\n> In ℤ kannst du außerdem immer subtrahieren.\n> In ℚ kannst du außerdem immer dividieren, nur nicht durch 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen, die kein Bruch sind",
+    "text": "Zwei Quadrate mit 1 m Seitenlänge werden zerschnitten und zu einem großen Quadrat zusammengelegt. **Wie lang ist die Seite s?**\n\n[[Bild zm-wurzel2]]\n\n[[Klick]]\n\nDas große Quadrat hat 2 m² Fläche. Gesucht ist also eine Zahl s mit s · s = 2. Probieren wir:\n\n| s | s · s |\n| 1,4 | 1,96 |\n| 1,5 | 2,25 |\n| 1,41 | 1,9881 |\n| 1,42 | 2,0164 |\n\nDie Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schreibt √2. Ihre Dezimalzahl ist 1,41421… Sie endet nie und wird nie periodisch.\n\n> **Irrationale Zahlen**\n> Manche Zahlen auf der Zahlengeraden lassen sich nicht als Bruch zweier ganzer Zahlen schreiben. Sie heißen **irrational**.\n> Beispiele: √2, √3 und die Kreiszahl π = 3,14159…\n\n**Ist √9 auch irrational?**\n\n[[Klick]]\n\nNein, denn 3 · 3 = 9. Also ist √9 = 3 eine natürliche Zahl. Auch hier zählt der Wert und nicht die Schreibweise.\n\nMehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du in M2."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Immer, manchmal, nie",
+    "aufgaben": [
+     "m1-zm3-immer",
+     "m1-zm3-rational",
+     "m1-zm3-produkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-zm-st-rational",
+     "m1-zm-st-aussagen",
+     "m1-zm-st-ausdruck",
+     "m1-zm-st-bus",
+     "m1-zm-st-periode"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-qg-sonder",
   "m": 3,
   "v": 1,
