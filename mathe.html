@@ -200,6 +200,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .task .atx{display:block}
 .task .atab{margin:8px 0}
 .pgraph{margin:8px 0 14px}
+.tskz{display:block;max-width:190px;margin:6px auto 2px}.tskz svg{display:block;width:100%;height:auto}
 .anim-cv{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:10px;touch-action:manipulation}.anim-ctl{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:8px}.anim-ctl button{min-height:36px;padding:6px 12px;font-size:14px;border-radius:8px}.anim-ctl label{display:inline-flex;align-items:center;gap:4px;font-size:14px;margin:0}.anim-ctl input[type=checkbox]{width:auto;min-height:0}.anim-info{margin:6px 2px 0;font-weight:700;color:#17703d;min-height:1.3em}.rtx .merke:has(.ptab){clear:right}.anim-sl{display:inline-flex;align-items:center;gap:8px;font-size:14px;flex-wrap:wrap}.anim-sl input{width:min(240px,55vw);min-height:0}.bitem[hidden],.pvbox[hidden],.thema[hidden],.bank[hidden],.fqleer[hidden]{display:none!important}.fqwrap{margin:0 0 10px}.fqwrap input.fq{max-width:360px}.fqpf{margin-top:10px}.addbox{margin-top:14px}.addrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:8px}.addrow label{font-weight:600;margin:0}.addrow select{width:100%;min-width:0}@media(max-width:560px){.addrow{grid-template-columns:1fr auto}.addrow label{grid-column:1/-1}}@media(min-width:881px){.two>.bankpv{grid-column:2}
 @media(min-width:900px){.tevor{position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;overscroll-behavior:contain;padding-right:4px}}
 .tevor:focus-visible{outline:3px solid #1f4e9e;outline-offset:2px}
@@ -3648,12 +3649,16 @@ const BANK=[
  fb:['','','Punkt und Richtungsvektor sind vertauscht.','[[vek 4; 3]] ist kein Vielfaches von [[vek 3; 4]].','(8 | 9) liegt zwar auf g, aber [[vek 4; −3]] ist kein Vielfaches von [[vek 3; 4]].'],
  hint:'Der Punkt muss auf g liegen, und der Richtungsvektor muss ein Vielfaches von [[vek 3; 4]] sein.',
  lsg:'(5 | 5) liegt auf g (t = 1), gleicher Richtungsvektor ✓\n[[vek −6; −8]] = −2 · [[vek 3; 4]], gleicher Punkt ✓'},
-{id:'m4-gp-liegt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = [[vek 1; 3]] + t · [[vek 3; −2]]. Prüfe, ob die Punkte R = (7 | −1) und S = (4 | 2) auf g liegen. Berechne dafür t aus beiden Koordinaten.',
- tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['R = (7 | −1)','?2','?2'],['S = (4 | 2)','?1','?0,5']],gen:0,
+{id:'m4-gp-liegt',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = [[vek 1; 3]] + t · [[vek 3; −2]]. Prüfe, ob die Punkte R = (7 | −1) und S = (4 | 2) auf g liegen. Beantworte zum Schluss die Frage.',teile:[
+ {typ:'tabelle',text:'Berechne t aus beiden Koordinaten.',pkt:2,tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['R = (7 | −1)','?2','?2'],['S = (4 | 2)','?1','?0,5']],gen:0,
  fb:['7 = 1 + 3t','−1 = 3 − 2t','4 = 1 + 3t','2 = 3 − 2t'],
  fe:{1:[['-2','Aus −1 = 3 − 2t folgt −4 = −2t, also t = 2.']],3:[['-0.5','Aus 2 = 3 − 2t folgt −1 = −2t, also t = 0,5.']]},
+  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.'},
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['R ∈ g und S ∉ g: R liegt auf g, S nicht.','R ∈ g und S ∈ g: Beide Punkte liegen auf g.','R ∉ g und S ∈ g: S liegt auf g, R nicht.','R ∉ g und S ∉ g: Keiner der Punkte liegt auf g.'],
+  fb:['','Bei S ergeben die Koordinaten verschiedene Werte: t = 1 und t = 0,5.','Umgekehrt: Bei R ergeben beide Koordinaten t = 2, bei S verschiedene Werte.','Bei R ergeben beide Koordinaten dasselbe t = 2. Dann liegt R auf g.'],
+  lsg:'R ∈ g (gleiches t), S ∉ g (verschiedene t).'}],
  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t. Gleiches t heißt: Der Punkt liegt auf g.',
- lsg:'R: 7 = 1 + 3t ergibt t = 2, −1 = 3 − 2t ergibt t = 2. Gleiches t: R liegt auf g.\nS: 4 = 1 + 3t ergibt t = 1, 2 = 3 − 2t ergibt t = 0,5. Verschiedene t: S liegt nicht auf g.'},
+ lsg:'R: 7 = 1 + 3t ergibt t = 2, −1 = 3 − 2t ergibt t = 2. Gleiches t: R liegt auf g.\nS: 4 = 1 + 3t ergibt t = 1, 2 = 3 − 2t ergibt t = 0,5. Verschiedene t: S liegt nicht auf g.\nAntwort: R ∈ g, S ∉ g.'},
 {id:'m4-gp-fehlt',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Fehlende Koordinate',text:'Der Punkt Q = (x | 9) liegt auf der Geraden g: X = [[vek 1; 3]] + t · [[vek 3; −2]]. Berechne x.',
  f:'-8',u:'',tol:0.002,
  hint:'Berechne t aus der 2. Koordinate und setze es in die 1. Koordinate ein.',
@@ -3772,9 +3777,13 @@ const BANK=[
  {text:'Berechne den Abstand der beiden Schiffe um 11 Uhr in km. Runde auf zwei Nachkommastellen.',f:'sqrt(20)',u:'',dez:2,pkt:1,lsg:'Fähre um 11 Uhr (t = 2): (8 | 6)\nFrachter um 11 Uhr (s = 2): [[vek 14 − 4; −6 + 8]] = [[vek 10; 2]]\nAbstand: √((10 − 8)² + (2 − 6)²) = √20 ≈ {=ERG} km',err:[['20','Noch die Wurzel ziehen: √20 ≈ 4,47.'],['6','Nicht die Koordinatendifferenzen addieren: √(2² + 4²) = √20.']]}],
  hint:'Rechter Winkel: Skalarprodukt der Richtungsvektoren. Schnittpunkt: gleichsetzen. Zusammenstoß: Sind beide zur selben Uhrzeit in S? Abstand: Länge des Vektors zwischen den beiden Orten.'},
 /* --- Übung: Lage zweier Geraden (Aufgabenpaket) --- */
-{id:'m4-pk-lg-pruef',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = [[vek 2; −1]] + t · [[vek 1; 3]]. Die Geraden h₁: X = [[vek 4; 5]] + s · [[vek −2; −6]] und h₂: X = [[vek 5; 5]] + s · [[vek 3; 9]] haben zu g parallele Richtungsvektoren. Prüfe, ob der angegebene Punkt auf g liegt. Berechne dafür t aus beiden Koordinaten.',
- tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(4 | 5) von h₁','?2','?2'],['(5 | 5) von h₂','?3','?2']],gen:0,
+{id:'m4-pk-lg-pruef',typ:'teile',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = [[vek 2; −1]] + t · [[vek 1; 3]]. Die Geraden h₁: X = [[vek 4; 5]] + s · [[vek −2; −6]] und h₂: X = [[vek 5; 5]] + s · [[vek 3; 9]] haben zu g parallele Richtungsvektoren. Wie liegen h₁ und h₂ zu g? Beantworte zum Schluss die Frage.',teile:[
+ {typ:'tabelle',text:'Prüfe, ob der angegebene Punkt auf g liegt. Berechne dafür t aus beiden Koordinaten.',pkt:2,tab:[['','t aus der 1. Koordinate','t aus der 2. Koordinate'],['(4 | 5) von h₁','?2','?2'],['(5 | 5) von h₂','?3','?2']],gen:0,
  fe:{1:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']],3:[['-2','Aus 5 = −1 + 3t folgt 6 = 3t, also t = 2.']]},
+  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.'},
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['h₁ ist ident mit g, h₂ ist parallel zu g (nicht ident).','h₁ ist parallel zu g (nicht ident), h₂ ist ident mit g.','h₁ und h₂ sind beide ident mit g.','h₁ und h₂ sind beide parallel zu g, aber nicht ident.'],
+  fb:['','Umgekehrt: Der Punkt von h₁ ergibt zweimal t = 2, liegt also auf g.','Der Punkt von h₂ ergibt verschiedene t (3 und 2), er liegt nicht auf g.','Der Punkt von h₁ ergibt zweimal t = 2, er liegt auf g. Dann ist h₁ ident mit g.'],
+  lsg:'h₁ ist ident mit g, h₂ ist parallel zu g, aber nicht ident.'}],
  hint:'Punkt für X einsetzen: zwei Gleichungen, aus jeder ein t.',
  lsg:'h₁: t = 2 aus beiden Koordinaten. (4 | 5) liegt auf g: h₁ ist ident mit g.\nh₂: t = 3 und t = 2. (5 | 5) liegt nicht auf g: h₂ ist parallel zu g, aber nicht ident.'},
 {id:'m4-pk-lg-schnitt',typ:'tabelle',m:4,th:'Geraden (Parameterform, Normalvektor)',stufe:'basis',gk:'AG 3.4',ti:'Schnittpunkt',text:'Berechne den Schnittpunkt S der Geraden g: X = [[vek 0; 3]] + t · [[vek 1; 1]] und h: X = [[vek 6; 1]] + s · [[vek −1; 1]].',
@@ -5791,12 +5800,16 @@ const BANK=[
  fe:{0:[['10','Nicht die Koordinaten addieren: √(4² + 4² + (−2)²) = √36 = 6.'],['36','Noch die Wurzel ziehen: √36 = 6.']],1:[['-15','Die Höhe nimmt ab: 30 − 2t = 0, also t = 15.'],['60','Die Höhe nimmt pro Sekunde um 2 m ab: 30 − 2t = 0 ergibt t = 15.']]},
  hint:'Geschwindigkeit = Länge des Geschwindigkeitsvektors. Am Boden ist die 3. Koordinate 30 − 2t = 0.',
  lsg:'a) |[[vek 4; 4; −2]]| = √(16 + 16 + 4) = √36 = 6 m/s\nb) 30 − 2t = 0, also t = 15 s\nc) L = [[vek 0; 0; 30]] + 15 · [[vek 4; 4; −2]] = [[vek 60; 60; 0]]'},
-{id:'m5-g3-liegt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = [[vek 1; 0; 2]] + t · [[vek 2; 1; −1]]. Prüfe, ob die Punkte P = (7 | 3 | −1) und Q = (5 | 2 | 1) auf g liegen. Berechne dafür t aus jeder der drei Gleichungen I, II und III.',
- tab:[['','t aus I','t aus II','t aus III'],['P','?3','?3','?3'],['Q','?2','?2','?1']],gen:0,
+{id:'m5-g3-liegt',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt der Punkt auf g?',text:'Gegeben ist g: X = [[vek 1; 0; 2]] + t · [[vek 2; 1; −1]]. Prüfe, ob die Punkte P = (7 | 3 | −1) und Q = (5 | 2 | 1) auf g liegen. Beantworte zum Schluss die Frage.',teile:[
+ {typ:'tabelle',text:'Berechne t aus jeder der drei Gleichungen I, II und III.',pkt:2,tab:[['','t aus I','t aus II','t aus III'],['P','?3','?3','?3'],['Q','?2','?2','?1']],gen:0,
  fb:['7 = 1 + 2t','3 = 0 + t','−1 = 2 − t','5 = 1 + 2t','2 = 0 + t','1 = 2 − t'],
  fe:{2:[['-3','Aus −1 = 2 − t folgt t = 2 + 1 = 3.']],5:[['-1','Aus 1 = 2 − t folgt t = 1.'],['3','Aus 1 = 2 − t folgt t = 2 − 1 = 1.']]},
+  hint:'Punkt für X einsetzen: drei Gleichungen, aus jeder ein t.'},
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['P ∈ g und Q ∉ g: P liegt auf g, Q nicht.','P ∈ g und Q ∈ g: Beide Punkte liegen auf g.','P ∉ g und Q ∈ g: Q liegt auf g, P nicht.','P ∉ g und Q ∉ g: Keiner der Punkte liegt auf g.'],
+  fb:['','Bei Q ergibt die Gleichung III ein anderes t (1 statt 2). Alle drei Gleichungen müssen dasselbe t ergeben.','Umgekehrt: Bei P ergeben alle drei Gleichungen t = 3, bei Q nicht.','Bei P ergeben alle drei Gleichungen t = 3. Dann liegt P auf g.'],
+  lsg:'P ∈ g (dreimal t = 3), Q ∉ g (verschiedene t).'}],
  hint:'Punkt für X einsetzen: drei Gleichungen, aus jeder ein t. Dreimal dasselbe t heißt: Der Punkt liegt auf g.',
- lsg:'P: 7 = 1 + 2t ergibt t = 3, 3 = t ergibt t = 3, −1 = 2 − t ergibt t = 3. Dreimal t = 3: P liegt auf g.\nQ: 5 = 1 + 2t ergibt t = 2, 2 = t ergibt t = 2, aber 1 = 2 − t ergibt t = 1. Verschiedene t: Q liegt nicht auf g.'},
+ lsg:'P: 7 = 1 + 2t ergibt t = 3, 3 = t ergibt t = 3, −1 = 2 − t ergibt t = 3. Dreimal t = 3: P liegt auf g.\nQ: 5 = 1 + 2t ergibt t = 2, 2 = t ergibt t = 2, aber 1 = 2 − t ergibt t = 1. Verschiedene t: Q liegt nicht auf g.\nAntwort: P ∈ g, Q ∉ g.'},
 {id:'m5-g3-lage',typ:'zuord',m:5,th:'Vektoren und Geraden in 3D',stufe:'matura',format:'typ1',gk:'AG 3.4',ti:'Ident oder parallel?',text:'Gegeben ist g: X = [[vek 1; 2; 0]] + t · [[vek 1; −1; 2]]. Ordne den beiden Geraden jeweils ihre Lage zu g aus A bis D zu.',
  paare:[['h₁: X = [[vek 3; 0; 4]] + s · [[vek −2; 2; −4]]','ident mit g'],['h₂: X = [[vek 0; 0; 1]] + s · [[vek 2; −2; 4]]','parallel zu g, aber nicht ident']],extra:['schneidet g in genau einem Punkt','windschief zu g'],
  hint:'Beide Richtungsvektoren sind Vielfache von [[vek 1; −1; 2]]. Setze den Punkt der Geraden in g ein.',
@@ -5807,10 +5820,14 @@ const BANK=[
  fe:{1:[['3','Aus 1 + t = 3 folgt t = 2.']],4:[['5','Setze t = 2 in g ein: 3 + 2 · 2 = 7.']]},
  hint:'Aus II folgt sofort s. Dann t aus I. Probe in III, dann t in g einsetzen.',
  lsg:'II: 2 = 2s, also s = 1\nI: 1 + t = 4 − 1, also t = 2\nProbe in III: 3 + 2 · 2 = 7 und 5 + 2 · 1 = 7 ✓\nS = [[vek 1; 2; 3]] + 2 · [[vek 1; 0; 2]] = [[vek 3; 2; 7]]'},
-{id:'m5-g3-windschief',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Schneiden sie einander?',text:'Prüfe, ob die Geraden g: X = [[vek 2; 1; 0]] + t · [[vek 1; 2; 1]] und h: X = [[vek 0; 4; 1]] + s · [[vek 2; −1; 1]] einander schneiden. Gleichsetzen ergibt I: 2 + t = 2s; II: 1 + 2t = 4 − s; III: t = 1 + s. Löse I und III, dann setze in II ein.',
- tab:[['','Wert'],['t','?4'],['s','?3'],['II links: 1 + 2t','?9'],['II rechts: 4 − s','?1']],gen:0,fol:{2:'1+2*c0',3:'4-c1'},
+{id:'m5-g3-windschief',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Schneiden sie einander?',text:'Prüfe, ob die Geraden g: X = [[vek 2; 1; 0]] + t · [[vek 1; 2; 1]] und h: X = [[vek 0; 4; 1]] + s · [[vek 2; −1; 1]] einander schneiden. Gleichsetzen ergibt I: 2 + t = 2s; II: 1 + 2t = 4 − s; III: t = 1 + s. Beantworte zum Schluss die Frage.',teile:[
+ {typ:'tabelle',text:'Löse I und III, dann setze in II ein.',pkt:2,tab:[['','Wert'],['t','?4'],['s','?3'],['II links: 1 + 2t','?9'],['II rechts: 4 − s','?1']],gen:0,fol:{2:'1+2*c0',3:'4-c1'},
  fb:['2 + (1 + s) = 2s ergibt s = 3, dann t = 1 + 3','2 + 1 + s = 2s','1 + 2 · 4','4 − 3'],
  fe:{0:[['3','Das ist s. Aus III folgt t = 1 + s = 4.']],1:[['4','Das ist t. Setze t = 1 + s in I ein: 3 + s = 2s, also s = 3.']]},
+  hint:'Setze t = 1 + s aus III in I ein.'},
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['g und h schneiden einander nicht. Sie sind windschief.','g und h schneiden einander im Punkt mit t = 4.','g und h sind parallel.','g und h sind ident.'],
+  fb:['','Mit t = 4 und s = 3 ist Gleichung II nicht erfüllt (9 ≠ 1). Es gibt keinen gemeinsamen Punkt.','Die Richtungsvektoren [[vek 1; 2; 1]] und [[vek 2; −1; 1]] sind keine Vielfachen voneinander, also nicht parallel.','Ident setzt parallele Richtungsvektoren voraus, die gibt es hier nicht.'],
+  lsg:'Kein gemeinsamer Punkt und nicht parallel: g und h sind windschief.'}],
  hint:'Setze t = 1 + s aus III in I ein.',
  lsg:'III in I: 2 + 1 + s = 2s, also s = 3 und t = 4\nII: links 1 + 2 · 4 = 9, rechts 4 − 3 = 1\n9 ≠ 1: kein gemeinsamer Punkt. Die Richtungsvektoren sind keine Vielfachen voneinander, g und h sind windschief.'},
 {id:'m5-g3-st-serie',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Drei Fragen zu einer Geraden',text:'Gegeben ist g: X = [[vek 2; 0; −1]] + t · [[vek 1; 3; 2]]. a) Berechne den Punkt von g für t = 3. b) Der Punkt P = (0 | p | −5) liegt auf g. Berechne p. c) In welchem Punkt B trifft g den Boden z = 0?',
@@ -5839,12 +5856,16 @@ const BANK=[
  fe:{2:[['10','Achte auf das Vorzeichen: 2 + 4 · (−2) = 2 − 8 = −6.']]},
  hint:'X = [[vek 3; −1; 2]] + 4 · [[vek 1; 2; −2]]',
  lsg:'X = [[vek 3 + 4; −1 + 8; 2 − 8]] = [[vek 7; 7; −6]]'},
-{id:'m5-pk-g3-liegt',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt R auf g?',text:'Prüfe, ob der Punkt R = (1 | −5 | 7) auf der Geraden g: X = [[vek 3; −1; 2]] + t · [[vek 1; 2; −2]] liegt. Berechne t aus jeder der drei Gleichungen.',
- tab:[['','t'],['aus I','?−2'],['aus II','?−2'],['aus III','?−2,5']],gen:0,
+{id:'m5-pk-g3-liegt',typ:'teile',m:5,th:'Vektoren und Geraden in 3D',stufe:'basis',gk:'AG 3.4',ti:'Liegt R auf g?',text:'Prüfe, ob der Punkt R = (1 | −5 | 7) auf der Geraden g: X = [[vek 3; −1; 2]] + t · [[vek 1; 2; −2]] liegt. Beantworte zum Schluss die Frage.',teile:[
+ {typ:'tabelle',text:'Berechne t aus jeder der drei Gleichungen.',pkt:2,tab:[['','t'],['aus I','?−2'],['aus II','?−2'],['aus III','?−2,5']],gen:0,
  fb:['1 = 3 + t','−5 = −1 + 2t','7 = 2 − 2t'],
  fe:{1:[['2','Aus −5 = −1 + 2t folgt −4 = 2t, also t = −2.']],2:[['2.5','Aus 7 = 2 − 2t folgt 5 = −2t, also t = −2,5.']]},
+  hint:'R für X einsetzen, jede Gleichung nach t lösen.'},
+ {typ:'mc',text:'Welche Antwort auf die Frage folgt daraus?',pkt:1,opts:['R ∉ g: R liegt nicht auf g.','R ∈ g: R liegt auf g.'],
+  fb:['','Zwei Gleichungen ergeben t = −2, die dritte aber t = −2,5. Alle drei müssen dasselbe t ergeben.'],
+  lsg:'R ∉ g, weil die drei Gleichungen nicht dasselbe t ergeben.'}],
  hint:'R für X einsetzen, jede Gleichung nach t lösen.',
- lsg:'I: 1 = 3 + t ergibt t = −2\nII: −5 = −1 + 2t ergibt t = −2\nIII: 7 = 2 − 2t ergibt t = −2,5\nVerschiedene t: R liegt nicht auf g.'},
+ lsg:'I: 1 = 3 + t ergibt t = −2\nII: −5 = −1 + 2t ergibt t = −2\nIII: 7 = 2 − 2t ergibt t = −2,5\nVerschiedene t: R liegt nicht auf g.\nAntwort: R ∉ g.'},
 {id:'m5-pk-g3-k1',typ:'tabelle',m:5,th:'Vektoren und Geraden in 3D',stufe:'training',gk:'AG 3.4',ti:'Richtungsvektoren',text:'Berechne jeweils einen Richtungsvektor [[→AB]] der Geraden durch A und B: a) A = (1 | 2 | 3), B = (4 | 0 | 5); b) A = (−2 | 1 | 0), B = (0 | 1 | −3); c) A = (5 | 5 | 5), B = (2 | 8 | 5); d) A = (0 | −4 | 2), B = (−1 | −1 | −1).',
  tab:[['','1.','2.','3.'],['a)','?3','?−2','?2'],['b)','?2','?0','?−3'],['c)','?−3','?3','?0'],['d)','?−1','?3','?−3']],gen:0,
  fb:['4 − 1','0 − 2','5 − 3','0 − (−2)','1 − 1','−3 − 0','2 − 5','8 − 5','5 − 5','−1 − 0','−1 − (−4)','−1 − 2'],
@@ -10798,8 +10819,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-tupel",
   "m": 4,
-  "v": 3,
-  "neu": "Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
+  "v": 4,
+  "neu": "Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.",
   "titel": "Vektoren als Zahlentupel",
   "beschr": "Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.",
   "schritte": [
@@ -10835,12 +10856,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Skalarprodukt",
-    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
+    "text": "Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuchen 3 €. Als Vektor in derselben Reihenfolge: [[→P]] = [[vek 2; 1; 3]]. **Wie viel nimmt die Pausenbar am Montag ein?**\n\n[[Klick]]\n\n[[Bild kassabon]]\n\nFür jede Sorte Menge mal Preis, dann alles addieren:\n\n~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3\n~ = 80 + 15 + 36 = 131\n\nDie Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.\n\n> **Skalarprodukt**\n> Man multipliziert die Koordinaten der Reihe nach und addiert die Produkte:\n> ~ [[vek a₁; a₂]] · [[vek b₁; b₂]] = a₁ · b₁ + a₂ · b₂\n> Das Ergebnis ist eine Zahl. Bei drei Koordinaten kommt a₃ · b₃ dazu.\n\n**Nicht verwechseln:** Zahl mal Vektor ergibt einen Vektor (Vielfaches), Vektor mal Vektor ergibt eine Zahl (Skalarprodukt). Manche Bücher nennen das Skalarprodukt auch **Skalarmultiplikation**."
    },
    {
     "typ": "text",
     "titel": "Was bedeutet welche Rechnung?",
-    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> Vektor plus oder minus Vektor ergibt einen Vektor. Zahl mal Vektor ergibt einen Vektor. Vektor mal Vektor (Skalarprodukt) ergibt eine Zahl."
+    "text": "Mit [[→M]], [[→D]] und [[→P]] kann man vieles rechnen. **Welche Rechnungen haben eine Bedeutung, und kommt ein Vektor oder eine Zahl heraus?**\n\n[[Klick]]\n\n| Rechnung | Ergebnis | Bedeutung |\n| [[→M]] + [[→D]] | Vektor | Stück je Sorte an beiden Tagen |\n| [[→D]] − [[→M]] | Vektor | Änderung je Sorte vom Montag zum Dienstag |\n| [[→M]] · [[→P]] | Zahl: 131 | Einnahmen am Montag in € |\n| ([[→M]] + [[→D]]) · [[→P]] | Zahl: 251 | Einnahmen an beiden Tagen in € |\n| 1,1 · [[→P]] | Vektor | Preise nach einer Erhöhung um 10 % |\n| [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |\n| [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |\n\nDie Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 35 · 2 + 20 · 1 + 10 · 3 = 70 + 20 + 30 = 120, und 131 + 120 = 251.\n\n> **Vektor oder Zahl?**\n> | Rechnung | Ergebnis |\n> | Vektor + Vektor | ein Vektor |\n> | Vektor − Vektor | ein Vektor |\n> | Zahl · Vektor | ein Vektor |\n> | Vektor · Vektor (Skalarprodukt) | eine Zahl |"
    },
    {
     "typ": "aufgaben",
@@ -10854,7 +10875,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren, Subtrahieren | koordinatenweise, z. B. [[→D]] − [[→M]] = [[vek −5; 5; −2]] |\n| Vielfaches r · [[→a]] | jede Koordinate mal r, das Ergebnis ist ein Vektor |\n| Skalarprodukt [[→a]] · [[→b]] | a₁ · b₁ + a₂ · b₂ + …, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |\n| Koordinaten | die Zahlen im Vektor, a₁, a₂, … |\n| Addieren | koordinatenweise: [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]] |\n| Subtrahieren | koordinatenweise: [[vek a₁; a₂; a₃]] − [[vek b₁; b₂; b₃]] = [[vek a₁ − b₁; a₂ − b₂; a₃ − b₃]] |\n| Vielfaches | jede Koordinate mal r: r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]], das Ergebnis ist ein Vektor |\n| Skalar­produkt | [[vek a₁; a₂; a₃]] · [[vek b₁; b₂; b₃]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃, das Ergebnis ist eine Zahl |\n| im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |\n\n**Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren."
    },
    {
     "typ": "aufgaben",
@@ -11132,8 +11153,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-param",
   "m": 4,
-  "v": 5,
-  "neu": "Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
+  "v": 6,
+  "neu": "Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.",
   "titel": "Geraden in Parameterform",
   "beschr": "Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.",
   "schritte": [
@@ -11165,12 +11186,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Liegt ein Punkt auf der Geraden?",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate:\n\n| | Boje B = (11 | 13) | Insel I = (5 | 7) |\n| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |\n| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |\n| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Liegt die Insel I = (5 | 7) genau auf dem Kurs des Boots? Und die Boje B = (11 | 13)?**\n\n[[Klick]]\n\n[[Bild boje]]\n\nMan setzt den Punkt für X ein und berechnet t aus jeder Koordinate.\n\n**Insel I = (5 | 7):**\n\n~ [[vek 5; 7]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 7 = 1 + 4t, also t = 1,5\n\nDie beiden Koordinaten ergeben verschiedene Werte für t. Die Insel liegt nicht auf g, kurz: I ∉ g. Das Boot fährt an der Insel vorbei.\n\n[[Klick]]\n\n**Boje B = (11 | 13):**\n\n~ [[vek 11; 13]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 11 = 2 + 3t, also t = 3\n~ 13 = 1 + 4t, also t = 3\n\nBeide Koordinaten ergeben t = 3. Die Boje liegt auf g, kurz: B ∈ g. Das Boot erreicht sie 3 Stunden nach 10 Uhr, also um 13 Uhr.\n\n> **Punkt auf der Geraden**\n> Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.\n> | Schreibweise | Bedeutung |\n> | B ∈ g | B liegt auf g. |\n> | I ∉ g | I liegt nicht auf g. |\n\nMit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5."
    },
    {
     "typ": "text",
     "titel": "Bewegungsaufgaben",
-    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er ist der **Geschwindigkeitsvektor**, seine Länge die Geschwindigkeit:\n> ~ X = P + t · [[→v]], Geschwindigkeit |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
+    "text": "Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]], t in Stunden, Angaben in km. **Wie schnell fährt das Boot? Und worauf muss man bei Bewegungsaufgaben achten?**\n\n[[Klick]]\n\nIn jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit ist die Länge dieses Vektors:\n\n~ |[[→r]]| = √(3² + 4²) = √25 = 5\n\nDas Boot fährt 5 km/h.\n\n> **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**\n> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n\n| Frage | Rechnung |\n| Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |\n| Wann ist es im Punkt Q? | Q für X einsetzen, t berechnen |\n| Kommt es durch den Punkt R? | R einsetzen: dasselbe t aus beiden Koordinaten? |\n| Wie schnell ist es? | Länge des Richtungsvektors |\n\n**Achtung:** Bei Bewegungsaufgaben darf man den Richtungsvektor nicht kürzen oder vervielfachen. Mit [[vek 6; 8]] statt [[vek 3; 4]] wäre das Boot doppelt so schnell, und t würde nicht mehr zur Uhrzeit passen."
    },
    {
     "typ": "aufgaben",
@@ -11184,7 +11205,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Bedeutung und Beispiel |\n| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor |\n| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB |\n| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen |\n| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t |\n| Bewegung | t in Zeiteinheiten: [[→r]] ist der Geschwindigkeits­vektor, |[[→r]]| die Geschwindigkeit |\n\n**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten."
+    "text": "| Begriff | Bedeutung und Beispiel |\n| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor [[Skizze wk-param]] |\n| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB [[Skizze wk-strecke]] |\n| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen [[Skizze wk-eindeutig]] |\n| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t, dann Q ∈ g; verschiedene t, dann R ∉ g [[Skizze wk-punkt]] |\n| Bewegung | t in Zeiteinheiten: Richtungs­vektor = Geschwindigkeits­vektor [[→v]], Geschwindigkeit |[[→v]]| [[Skizze wk-bewegung]] |\n\n**Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten."
    },
    {
     "typ": "aufgaben",
@@ -11200,8 +11221,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-lage",
   "m": 4,
-  "v": 4,
-  "neu": "Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
+  "v": 5,
+  "neu": "Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).",
   "titel": "Lage zweier Geraden",
   "beschr": "Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -11213,12 +11234,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Drei mögliche Lagen",
-    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nBeim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander."
+    "text": "**Wie können zwei Geraden in der Ebene zueinander liegen?**\n\n[[Klick]]\n\n[[Bild lagen]]\n\nOb zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander schneiden, erkennt man an den Richtungsvektoren:\n\n| Lage | So erkennt man sie |\n| schneidend: genau ein gemeinsamer Punkt | Richtungsvektoren nicht parallel |\n| parallel, nicht ident: kein gemeinsamer Punkt | Richtungsvektoren parallel, Q liegt nicht auf g |\n| ident: unendlich viele gemeinsame Punkte | Richtungsvektoren parallel, Q liegt auf g |\n\n> **Lage zweier Geraden**\n> Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.\n\nOb die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium**: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]? Du kennst es aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]\n\nBeim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander."
    },
    {
     "typ": "text",
     "titel": "Parallel oder ident?",
-    "text": "Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nBeide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der einen Geraden zufällig auch auf der anderen?\n\n[[Bild lage-pi]]\n\nMan setzt den Punkt in g ein und rechnet t aus beiden Koordinaten aus:\n\n| Punkt | t aus beiden Koordinaten | Folgerung |\n| K von k | t = 0 und t = 1 | k ist parallel zu g, nicht ident: kein Schnittpunkt |\n| R von m | t = 1 und t = 1 | m ist ident mit g: unendlich viele gemeinsame Punkte |\n\nDas Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
+    "text": "Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**\n\n[[Klick]]\n\nNach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?\n\n[[Bild lage-pi]]\n\n**Kajak:** K = (2 | 5) in g einsetzen.\n\n~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 2 = 2 + 3t, also t = 0\n~ 5 = 1 + 4t, also t = 1\n\nVerschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.\n\n[[Klick]]\n\n**Ruderboot:** R = (5 | 5) in g einsetzen.\n\n~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]\n~ 5 = 2 + 3t, also t = 1\n~ 5 = 1 + 4t, also t = 1\n\nGleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung."
    },
    {
     "typ": "aufgaben",
@@ -11242,7 +11263,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Schneiden im rechten Winkel",
-    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel."
+    "text": "Ein Rettungsboot fährt vom Kreuzungspunkt S = (8 | 9) aus auf n: X = [[vek 8; 9]] + u · [[vek 4; −3]]. **Kreuzt es den Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]], im rechten Winkel?**\n\n[[Klick]]\n\nMan prüft mit dem **Orthogonalitätskriterium**: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:\n\n~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)\n~ = 12 − 12 = 0\n\nDie Geraden g und n stehen normal aufeinander. Beim Motorboot ist\n\n~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)\n~ = 6 − 16 = −10\n\nDas Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.\n\nDas Orthogonalitätskriterium kennst du aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]"
    },
    {
     "typ": "aufgaben",
@@ -11256,7 +11277,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
+    "text": "| Frage | Vorgehen |\n| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |\n| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |\n| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |\n| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |\n| Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |\n| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |\n| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |\n\n**Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -12500,8 +12521,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m5-geraden3d",
   "m": 5,
-  "v": 3,
-  "neu": "Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
+  "v": 4,
+  "neu": "Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.",
   "titel": "Geraden im Raum",
   "beschr": "Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.",
   "schritte": [
@@ -12523,7 +12544,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Bewegungen im Raum",
-    "text": "Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> ~ X = P + t · [[→v]]\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
+    "text": "Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]], t in Sekunden, Angaben in m. **Wie schnell fliegt die Drohne A, und wann ist sie 30 m hoch?**\n\n[[Klick]]\n\nIn X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge ist die Geschwindigkeit:\n\n~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7\n\nDie Drohne fliegt mit 7 m/s, das sind 25,2 km/h.\n\nDie Höhe steht in der 3. Koordinate: z = 0 + 3 · t.\n\n~ 3t = 30 | : 3\n~ t = 10\n\nNach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann 10 · 7 m = 70 m weit geflogen.\n\n| 3. Koordinate des Geschwindig­keitsvektors | Bewegung |\n| positiv | steigt |\n| 0 | fliegt waagrecht |\n| negativ | sinkt |\n\n> **Bewegung auf einer Geraden**\n> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge ist die Geschwindigkeit:\n> ~ X = P + t · [[→v]]\n> ~ Geschwindigkeit = |[[→v]]|\n> Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr."
    },
    {
     "typ": "aufgaben",
@@ -20367,8 +20388,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m4-lage",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
+  "v": 3,
+  "neu": "Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.",
   "titel": "Übung: Lage zweier Geraden",
   "beschr": "Passt zum Lernpfad „Lage zweier Geraden“. Hausübung für etwa eine Woche: zwei leichte Rechenaufgaben zum Einstieg, drei klassische Trainingsaufgaben (Serien und Textaufgabe), dann Typ 1 zu Lage, Schnittpunkt, Parameter und Bewegungen und eine Typ-2-Aufgabe auf Maturaniveau.",
   "aufgaben": [
@@ -20703,8 +20724,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m5-geraden3d",
   "m": 5,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
+  "v": 2,
+  "neu": "Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.",
   "titel": "Übung: Geraden im Raum",
   "beschr": "Passt zum Lernpfad „Geraden im Raum“. Hausübung für etwa eine Woche: zwei leichte Aufgaben zu Punkten auf Geraden, drei klassische Trainingsaufgaben (Richtungsvektoren, Lage untersuchen, zwei Kleinflugzeuge), dann Typ 1 zu Lage, Bewegung und fehlenden Koordinaten, ein Schnittpunkt und eine Typ-2-Aufgabe auf Maturaniveau (Flugsicherung).",
   "aufgaben": [
@@ -23585,6 +23606,42 @@ function mbN(x,y,parts,c,a){const s=16,ws=t=>[...t].reduce((w,ch)=>w+MBW(ch)*s,0
   const it=parts.map(p=>{const v=p[0]==='→',t=v?p.slice(1):p;return{v,t,ww:v?Math.max(ws(t),t.replace(/ /g,'').length*s*0.56)+2:ws(t)}});
   const w=it.reduce((q,r)=>q+r.ww,0);let x0=a==='end'?x-w:a==='middle'?x-w/2:x,o='';
   it.forEach(q=>{if(q.v)o+=vkName(x0,y,q.t,{s,c,b:1,a:'start'});else{const lead=q.t.match(/^\s*/)[0].length*0.28*s,tt=q.t.trim();if(tt)o+=svgT(x0+lead,y,tt,{s,c,b:1,a:'start',bg:'#fff'})}x0+=q.ww});return o}
+/* ---------- patch174 (Johannes 27.12., 21:06 und 21:11): kleine Skizzen direkt in den Zeilen von „Das Wichtigste“ ----------
+   [[Skizze name]] in einer Tabellenzelle zeigt BILDER[name] klein (höchstens 170 px breit) unter dem Text. wkSk zeichnet die Skizzen 'wk-…'. */
+/* patch175: größere Schrift, weil die Skizzen klein angezeigt werden */
+function wkN(x,y,parts,c,a,sz){const s=sz||20,ws=t=>[...t].reduce((w,ch)=>w+MBW(ch)*s,0);
+  const it=parts.map(p=>{const v=p[0]==='→',t=v?p.slice(1):p;return{v,t,ww:v?Math.max(ws(t),t.replace(/ /g,'').length*s*0.56)+2:ws(t)}});
+  const w=it.reduce((q,r)=>q+r.ww,0);let x0=a==='end'?x-w:a==='middle'?x-w/2:x,o='';
+  it.forEach(q=>{if(q.v)o+=vkName(x0,y,q.t,{s,c,b:1,a:'start'});else{const tt=q.t.trim(),lead=q.t.match(/^\s*/)[0].length*0.28*s;if(tt)o+=svgT(x0+lead,y,tt,{s,c,b:1,a:'start',bg:'#fff'})}x0+=q.ww});return o}
+function wkSk(n){const ca='#1f4e9e',cb='#c05a00',cg='#1e8449',cr='#c0392b',gr='#555';let s='';
+  const F=mbF(24,12,100),pf=(a,b,c,w,d)=>vkPf(F.X,F.Y,a,b,c,w||3.2,d),pk=(p,t,pos,c)=>{const x=F.X(p[0]),y=F.Y(p[1]),d={o:[0,-11,'middle'],u:[0,24,'middle'],l:[-10,6,'end'],r:[10,6,'start'],ol:[-8,-9,'end'],or:[8,-9,'start'],ul:[-8,21,'end'],ur:[8,21,'start']}[pos||'ol'];return`<circle cx="${f1(x)}" cy="${f1(y)}" r="5" fill="${c||'#222'}"/>`+(t?abT(x+d[0],y+d[1],t,{s:19,a:d[2],c:c||'#222'}):'')},li=(a,b,c,w,d)=>svgL(F.X(a[0]),F.Y(a[1]),F.X(b[0]),F.Y(b[1]),c,w||2,d);
+  const ad=(p,v,r)=>[p[0]+(r==null?1:r)*v[0],p[1]+(r==null?1:r)*v[1]],tx=(p,t,dx,dy,o)=>abT(F.X(p[0])+dx,F.Y(p[1])+dy,t,Object.assign({s:19},o||{}));
+  if(n==='wk-param'){const P=[2.2,1.0],r=[2.4,0.8];
+    s+=li(ad(P,r,-0.85),ad(P,r,3.1),'#333',2)+pf(P,ad(P,r),ca,3.4)+pk(P,'P','ul')+wkN(F.X(3.4)-4,F.Y(1.4)-12,['→r'],ca,'end')+tx(ad(P,r,3.1),'g',-2,22,{a:'end'});return s}
+  if(n==='wk-strecke'){const A=[2.0,1.0],B=[7.2,2.9],d=[B[0]-A[0],B[1]-A[1]];
+    s+=li(ad(A,d,-0.35),ad(A,d,1.45),'#999',1.6,'5 4')+li(A,B,cb,4.4)+pk(A,'A','ul')+pk(B,'B','ol');
+    s+=tx(A,'t = 0',8,18,{s:17,c:gr,a:'start'})+tx(B,'t = 1',8,18,{s:17,c:gr,a:'start'});return s}
+  if(n==='wk-eindeutig'){const P=[1.2,0.8],r=[2.0,0.5],Q=ad(P,r,2.2);
+    s+=li(ad(P,r,-0.5),ad(P,r,4.4),'#333',2)+pf(P,ad(P,r),ca,3.2)+pf(Q,ad(Q,r,2),cg,3.2)+pk(P,'P','ul')+pk(Q,'Q','ul');
+    s+=wkN(F.X(P[0]+1.0)-2,F.Y(P[1]+0.25)-12,['→r'],ca,'end')+wkN(F.X(Q[0]+2.0)-2,F.Y(Q[1]+0.5)-12,['2 · ','→r'],cg,'end');return s}
+  if(n==='wk-punkt'){const P=[0.6,0.8],r=[2.4,0.75],Q=ad(P,r,1.1),R=[6.6,1.0];
+    s+=li(ad(P,r,-0.2),ad(P,r,3.85),'#333',2)+tx(ad(P,r,3.85),'g',-2,20,{a:'end'})+pk(Q,'Q ∈ g','ol',cg)+pk(R,'R ∉ g','r',cr);return s}
+  if(n==='wk-bewegung'){const P=[0.6,0.9],v=[2.3,0.6];
+    s+=li(ad(P,v,-0.15),ad(P,v,3.75),'#333',2);[0,1,2].forEach(t=>s+=pf(ad(P,v,t),ad(P,v,t+1),ca,3));
+    [0,1,2,3].forEach(t=>{const Q=ad(P,v,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="4" fill="#fff" stroke="#222" stroke-width="1.8"/>`+tx(Q,'t = '+t,0,21,{s:16,c:gr})});
+    s+=wkN(F.X(P[0]+1.15),F.Y(P[1]+0.3)-12,['→v'],ca,'middle');return s}
+  if(n==='wk-schneidend'){const S=[4.6,2.0];
+    s+=li([0.4,0.6],[8.8,3.4],ca,2.6)+li([1.2,3.7],[8.0,0.3],cb,2.6)+pk(S,'S','o')+tx([8.8,3.4],'g',0,-8,{c:ca,a:'end'})+tx([8.0,0.3],'h',8,4,{c:cb,a:'start'});return s}
+  if(n==='wk-parallel'){s+=li([0.4,0.3],[8.8,2.4],ca,2.6)+li([0.4,1.9],[8.8,4.0],cb,2.6)+tx([8.8,2.4],'g',0,20,{c:ca,a:'end'})+tx([0.4,1.9],'h',2,-9,{c:cb,a:'start'});return s}
+  if(n==='wk-ident'){s+=li([0.4,0.8],[8.8,3.2],ca,5.2)+li([0.4,0.8],[8.8,3.2],cb,2.2,'8 6')+tx([4.6,2.0],'g = h',-4,-14,{a:'end'});return s}
+  if(n==='wk-normal'){const S=[4.4,1.8],a=[3,1.2],b=[-1.2,3];
+    s+=li(ad(S,a,-1.25),ad(S,a,1.35),ca,2.6)+li(ad(S,b,-0.55),ad(S,b,0.62),cb,2.6)+vkRW(F.X,F.Y,S,a,b,cr,12)+`<circle cx="${f1(F.X(S[0]))}" cy="${f1(F.Y(S[1]))}" r="3.6" fill="#222"/>`;
+    s+=tx(ad(S,a,1.35),'g',0,-8,{c:ca,a:'end'})+tx(ad(S,b,0.62),'h',8,6,{c:cb,a:'start'});return s}
+  if(n==='wk-treffen'){const S=[5.0,2.0],u=[1.6,0.6],w=[1.6,-0.6];
+    s+=li(ad(S,u,-2),ad(S,u,0.45),ca,2.4)+li(ad(S,w,-2),ad(S,w,0.45),cb,2.4);
+    [1,2].forEach(k=>{const A=ad(S,u,-k),B=ad(S,w,-k);s+=`<circle cx="${f1(F.X(A[0]))}" cy="${f1(F.Y(A[1]))}" r="3.6" fill="${ca}"/><circle cx="${f1(F.X(B[0]))}" cy="${f1(F.Y(B[1]))}" r="3.6" fill="${cb}"/>`});
+    s+=pk(S,'','o')+tx(S,'beide bei',26,-2,{s:17,a:'start'})+tx(S,'t = 2',26,18,{s:17,a:'start'})+tx(ad(S,u,-2),'t = 0',-9,5,{s:16,c:ca,a:'end'})+tx(ad(S,w,-2),'t = 0',-9,5,{s:16,c:cb,a:'end'});return s}
+  return s}
 function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='#c0392b',cv='#7d3c98',gr='#9a9a9a';let s='';
   const pf=(F,a,b,c,w,d)=>vkPf(F.X,F.Y,a,b,c,w||3.2,d),pk=(F,p,t,pos,c)=>vkPkt(F.X,F.Y,p,t,c||'#222',pos),li=(F,a,b,c,w,d)=>svgL(F.X(a[0]),F.Y(a[1]),F.X(b[0]),F.Y(b[1]),c,w||1.6,d);
   const ad=(p,v,r)=>[p[0]+(r==null?1:r)*v[0],p[1]+(r==null?1:r)*v[1]];
@@ -23634,9 +23691,10 @@ function vkMB(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='
     s+=vkRW(F.X,F.Y,O,a,L,'#555',11)+vkRW(F.X,F.Y,O,a,R,'#555',11)+pf(F,O,ad(O,a),ca)+pf(F,O,ad(O,L),cb)+pf(F,O,ad(O,R),cr)+pk(F,O,'','');
     const q1=vkSpalte(F.X(7.8)+30,F.Y(4.5),['a₁','a₂'],ca,14),q2=vkSpalte(F.X(3.1)-30,F.Y(6.0)+8,['−a₂','a₁'],cbt,14),q3=vkSpalte(F.X(6.1)+32,F.Y(0.6),['a₂','−a₁'],cr,14);
     s+=q1.s+q2.s+q3.s;return s}
-  if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);
-    s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
-    s+=pk(F,P,'P','ul')+mbN(F.X(3.1)-6,F.Y(1.85)-12,['→r'],ca,'end')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
+  if(n==='mb-param'){const F=mbF(30,14,156),P=[2.2,1.4],r=[1.9,0.95],g0=ad(P,r,-1.1),g1=ad(P,r,3.3);/* patch174: t-Werte an den Punkten (Johannes 27.12., 20:58) */
+    s+=li(F,g0,g1,'#333',2.2)+pf(F,P,ad(P,r),ca,3.4);[-1,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=`<circle cx="${f1(F.X(Q[0]))}" cy="${f1(F.Y(Q[1]))}" r="3.2" fill="#fff" stroke="#333" stroke-width="1.6"/>`});
+    [-1,0,1,2,3].forEach(t=>{const Q=ad(P,r,t);s+=abT(F.X(Q[0])+5,F.Y(Q[1])+18,'t = '+String(t).replace('-','−'),{s:14,c:t?'#555':'#222',a:'start'})});
+    s+=pk(F,P,'P','ol')+mbN(F.X(3.1)+4,F.Y(1.85)-14,['→r'],ca,'end')+mbN(F.X(g1[0])-10,F.Y(g1[1])-2,['g'],'#333','end');return s}
   if(n==='mb-zweipunkte'){const F=mbF(30,14,156),A=[1.6,1.2],B=[5.4,3.0],g0=ad(A,[B[0]-A[0],B[1]-A[1]],-0.35),g1=ad(A,[B[0]-A[0],B[1]-A[1]],1.75);
     s+=li(F,g0,g1,'#333',2.2)+pf(F,A,B,ca,3.4)+pk(F,A,'A','ol')+pk(F,B,'B','ol')+mbN(F.X(3.7)+10,F.Y(2.0)+22,['→AB'],ca,'start')+mbN(F.X(g1[0])+4,F.Y(g1[1])+20,['g'],'#333','start');return s}
   if(n==='mb-zweigl'){const F=mbF(26,10,146);
@@ -24092,7 +24150,7 @@ function vkSee(art){const G={x0:-2,x1:13,y0:-4,y1:15,u:15,ox:40,oy:300},F=vkSeeG
   s+=`<circle cx="${f1(X(B[0]))}" cy="${f1(Y(B[1]))}" r="6" fill="#f4d03f" stroke="#b7950b" stroke-width="1.6"/>`;
   s+=svgT(X(B[0])+10,Y(B[1])-6,'Boje B',{s:13,c:'#7d6608',b:1,bg:'#e3f0fb'})+svgT(X(I[0])-14,Y(I[1])-10,'Insel I',{s:13,a:'end',c:'#3c6e23',b:1,bg:'#e3f0fb'});
   s+=`<circle cx="${f1(X(I[0]))}" cy="${f1(Y(I[1]))}" r="3" fill="#3c6e23"/>`+vkPkt(X,Y,P,'P','#222','ul')+vkBoot(X(P[0]),Y(P[1])-8,'#c0392b');
-  s+=svgT(300,50,'Fährt das Boot an der Boje',{s:14,b:1})+svgT(300,70,'und an der Insel vorbei?',{s:14,b:1})+svgT(300,110,'B = (11 | 13)',{s:13})+svgT(300,132,'I = (5 | 7)',{s:13});
+  s+=svgT(300,50,'Liegen Insel und Boje',{s:14,b:1})+svgT(300,70,'auf dem Kurs?',{s:14,b:1})+svgT(300,110,'I = (5 | 7)',{s:13})+svgT(300,132,'B = (11 | 13)',{s:13});
   s+=svgT(300,172,'gestrichelt: Kurs des Bootes',{s:12,c:'#555'})+svgT(300,280,'1 Kästchen = 1 km',{s:12,c:'#555'});return s}
 
 ANIM.gerade={unter:'Das Segelboot startet um 10 Uhr in P = (2 | 1) und fährt in jeder Stunde um [[→r]] = [[vek 3; 4]] weiter (in km). X = P + t · [[→r]] ist sein Ort t Stunden nach 10 Uhr.',init(box){
@@ -27719,7 +27777,10 @@ ANIM.magnetfeld={unter:'Die Strahlung eines radioaktiven Präparats fliegt durch
     else aTxt(x,'ohne Magnetfeld: α, β und γ fliegen gemeinsam geradeaus',W-14,Y0-14,{s:15,b:1,a:'right'})})}};
 /* Erklärtexte in Lernpfaden: Absätze mit Leerzeile, **fett**, Brüche [[Zähler | Nenner]], Tabellen (jede Zeile beginnt mit |),
    Diagramme aus s.graphs an der Stelle [[Grafik 1]], [[Grafik 2]] … (nicht genannte Diagramme stehen am Ende) */
-function richInline(t){return rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())))}
+function richInline(t){const SK=[];t=String(t??'').replace(/\[\[Skizze\s+([\wäöüß-]+)\]\]/gi,(m,n)=>{SK.push(n.toLowerCase());return'\u0003'+(SK.length-1)+'\u0003'});/* patch174 */
+  const h=rT(esc(t).replace(/\*\*([^*\n]+)\*\*/g,'<b>$1</b>').replace(/\[\[Lernpfad:\s*([^\[\]|]+?)\]\]/g,(m,n)=>pfLink(n.trim())));return SK.length?h.replace(/\u0003(\d+)\u0003/g,(m,i)=>skzHTML(SK[+i])):h}
+/* patch174 (Johannes 27.12., 21:06/21:11): kleine Skizze in einer Tabellenzeile von „Das Wichtigste“ */
+function skzHTML(n){const b=typeof BILDER!=='undefined'&&BILDER[n];if(!b)return'';return`<span class="tskz"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg></span>`}
 /* [[Lernpfad: Titel]] wird ein Link, wenn es im Kurs einen Lernpfad mit diesem Titel gibt */
 function pfLink(n){const k=st.stud?.klasse;const p=(st.pfade||[]).find(x=>(!k||x.klasse===k)&&sichtbar(x)&&esc(x.titel).trim().toLowerCase()===n.toLowerCase());return p?`<button type="button" class="link pflink" data-act="openPf" data-v="${esc(p.id)}">Lernpfad „${n}“ →</button>`:`Lernpfad <b>„${n}“</b>`}
 /* patch25: Bilder in Lernpfaden. Absatz [[Bild name]] = SVG-Zeichnung mit Bildunterschrift (wie Diagramme rechts neben dem Text) */
@@ -28031,7 +28092,7 @@ const BILDER={
  'kd-weg':{h:384,alt:'Höhenprofil f von x gleich 0 bis 6 km. Bis zum Gipfel H(4 | 800) ist der Graph grün (f steigt), danach rot (f fällt). Wendepunkt W(2 | 400). Darunter zwei Leisten: f′ ist plus von 0 bis 4, null bei 4 und minus von 4 bis 6. f″ ist plus von 0 bis 2 (linksgekrümmt), null bei 2 und minus von 2 bis 6 (rechtsgekrümmt).',svg:kdWeg},
  /* M4 Geraden in Parameterform (patch124): Segelboot auf dem See, 1 Kästchen = 1 km */
  see:{h:300,alt:'See mit Koordinatengitter. Das Segelboot ist um 10 Uhr im Punkt P gleich 2, 1. Ein blauer Vektor r gleich 3, 4 zeigt, wie weit es in einer Stunde kommt. Gestrichelt der Kurs mit den Orten um 9, 11 und 12 Uhr.',svg:()=>vkSee('see')},
- boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Boje B gleich 11, 13 liegt genau auf dem Kurs, die Insel I gleich 5, 7 daneben.',svg:()=>vkSee('boje')},
+ boje:{h:300,alt:'Der gestrichelte Kurs des Segelboots von P gleich 2, 1 aus. Die Insel I gleich 5, 7 liegt neben dem Kurs, die Boje B gleich 11, 13 genau darauf.',svg:()=>vkSee('boje')},
  /* M4 Länge, Parallelität und Orthogonalität (patch123): Spielfeld auf der Wiese, 1 Kästchen = 1 m */
  spielfeld:{h:300,alt:'Plan einer Wiese mit Koordinaten in Metern. Ein schräger Weg verläuft in Richtung 4, 3. Daneben stehen die Pflöcke A gleich 8, 2 und B gleich 20, 11, ein blauer Vektor führt von A nach B. Gestrichelt das geplante Spielfeld mit den noch unbekannten Ecken C und D.',
   svg:()=>vkFeld(false)},
@@ -28229,7 +28290,17 @@ const BILDER={
  'mb-parallel':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Vektor a in blau und darunter der parallele, längere Vektor b gleich r mal a in gelb.',svg:()=>vkMB('mb-parallel')},
  'mb-normal':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: a in blau und b in gelb beginnen im selben Punkt und bilden einen rechten Winkel.',svg:()=>vkMB('mb-normal')},
  'mb-kipp':{w:300,h:210,mw:300,alt:'Allgemeine Skizze: Vektor a mit den Koordinaten a1 und a2 in blau. Nach links gekippt der gelbe Vektor mit minus a2 und a1, nach rechts gekippt der rote Vektor mit a2 und minus a1. Beide stehen normal auf a.',svg:()=>vkMB('mb-kipp')},
- 'mb-param':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t.',svg:()=>vkMB('mb-param')},
+ 'wk-param':{w:260,h:115,mw:260,alt:'Gerade g mit dem Punkt P und dem blauen Richtungsvektor r, der in P beginnt.',svg:()=>wkSk('wk-param')},
+ 'wk-strecke':{w:260,h:115,mw:260,alt:'Gerade durch A und B, gestrichelt. Nur die Strecke von A (t = 0) bis B (t = 1) ist dick orange gezeichnet.',svg:()=>wkSk('wk-strecke')},
+ 'wk-eindeutig':{w:260,h:115,mw:260,alt:'Dieselbe Gerade zweimal beschrieben: mit dem Punkt P und dem Richtungsvektor r (blau) oder mit dem Punkt Q und dem Vektor 2 · r (grün).',svg:()=>wkSk('wk-eindeutig')},
+ 'wk-punkt':{w:260,h:115,mw:260,alt:'Gerade g. Der grüne Punkt Q liegt auf g (Q ∈ g), der rote Punkt R liegt neben g (R ∉ g).',svg:()=>wkSk('wk-punkt')},
+ 'wk-bewegung':{w:260,h:115,mw:260,alt:'Bewegung auf einer Geraden: Positionen bei t = 0, 1, 2 und 3. Von jeder Position zur nächsten führt derselbe blaue Vektor v, der Weg in einer Zeiteinheit.',svg:()=>wkSk('wk-bewegung')},
+ 'wk-schneidend':{w:260,h:115,mw:260,alt:'Zwei Geraden g (blau) und h (orange) schneiden einander im Punkt S.',svg:()=>wkSk('wk-schneidend')},
+ 'wk-parallel':{w:260,h:115,mw:260,alt:'Zwei parallele Geraden g (blau) und h (orange) ohne gemeinsamen Punkt.',svg:()=>wkSk('wk-parallel')},
+ 'wk-ident':{w:260,h:115,mw:260,alt:'Identische Geraden: g (blau) und h (orange gestrichelt) liegen genau aufeinander, g = h.',svg:()=>wkSk('wk-ident')},
+ 'wk-normal':{w:260,h:115,mw:260,alt:'Zwei Geraden g und h schneiden einander im rechten Winkel, mit rotem Winkelzeichen.',svg:()=>wkSk('wk-normal')},
+ 'wk-treffen':{w:260,h:115,mw:260,alt:'Zwei Bahnen g (blau) und h (orange) kreuzen einander. Beide Objekte starten bei t = 0, Punkte für t = 1, und beide sind bei t = 2 im Schnittpunkt: Sie treffen einander.',svg:()=>wkSk('wk-treffen')},
+ 'mb-param':{w:300,h:172,mw:300,alt:'Allgemeine Skizze: Gerade g durch den Punkt P mit dem blauen Richtungsvektor r. An den Punkten stehen die Parameterwerte: t = 0 bei P, t = 1 an der Spitze von r, t = 2 und t = 3 weiter in Richtung von r, t = −1 in der Gegenrichtung.',svg:()=>vkMB('mb-param')},
  'mb-zweipunkte':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade g durch die Punkte A und B, der Vektor AB ist ein Richtungsvektor.',svg:()=>vkMB('mb-zweipunkte')},
  'mb-zweigl':{w:300,h:170,mw:300,alt:'Allgemeine Skizze links: zwei parallele Geraden mit parallelen grünen Normalvektoren. Rechts: zwei Geraden, die normal aufeinander stehen, ihre grünen Normalvektoren bilden einen rechten Winkel.',svg:()=>vkMB('mb-zweigl')},
  'mb-kd':{w:300,h:170,mw:300,alt:'Allgemeine Skizze: Gerade y gleich k mal x plus d schneidet die y-Achse im Punkt (0 | d). Steigungsdreieck 1 nach rechts und k nach oben, blau der Richtungsvektor r, grün der Normalvektor n im rechten Winkel dazu.',svg:()=>vkMB('mb-kd')},
@@ -28309,7 +28380,7 @@ const BILDER={
    const y=150;let x=290;s+=svgT(x,y+6,'D = (1 | 2) +',{s:16});x+=124;const b=vkSpalte(x,y,['−1','3'],'#b7950b',17);s+=b.s;x+=b.w/2+6;s+=svgT(x,y+6,'= (0 | 5)',{s:16});
    s+=svgT(290,226,'blau: A nach B und D nach C',{s:13,c:'#1f4e9e',b:1})+svgT(290,246,'gelb: B nach C und A nach D',{s:13,c:'#8a6d00',b:1});return s}},
  /* M4 Vektoren als Zahlentupel (patch120) */
- kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt 40 mal 2 plus 15 mal 1 plus 12 mal 3 gleich 131.',
+ kassabon:{h:262,alt:'Kassabon der Pausenbar: 40 Kaffee zu 2 Euro, 15 Tee zu 1 Euro, 12 Kuchen zu 3 Euro, Summe 131 Euro. Daneben dieselbe Rechnung als Skalarprodukt: Mengenvektor 40, 15, 12 mal Preisvektor 2, 1, 3 ergibt in einer Zeile 40 mal 2 plus 15 mal 1 plus 12 mal 3, das ist 80 plus 15 plus 36 gleich 131, eine Zahl.',
   svg:()=>{let s='';const kl=(x,y1,y2,r)=>`<path d="M${f1(x+(r?-7:7))},${f1(y1)} Q${f1(x+(r?5:-5))},${f1((y1+y2)/2)} ${f1(x+(r?-7:7))},${f1(y2)}" fill="none" stroke="#222" stroke-width="1.8"/>`;
    /* Bon */
    const bx=14,by=16,bw=246,bh=226;let zz=`M${bx},${by} H${bx+bw} V${by+bh}`;for(let i=0;i<12;i++){const x0=bx+bw-i*bw/12;zz+=` L${f1(x0-bw/24)},${by+bh-7} L${f1(x0-bw/12)},${by+bh}`}zz+=' Z';
@@ -28324,12 +28395,11 @@ const BILDER={
    const x0=292,yt=58,dy=34;const col=(x,v,c)=>{let o=kl(x-21,yt-20,yt+2*dy+12,0)+kl(x+23,yt-20,yt+2*dy+12,1);v.forEach((w,i)=>{o+=svgT(x,yt+i*dy+5,w,{a:'middle',s:16,c:c?c[i]:'#222',b:!!c})});return o};
    s+=svgT(x0-8,yt-30,'Menge',{s:12,c:'#666'})+svgT(x0+58,yt-30,'Preis in €',{s:12,c:'#666'});
    s+=col(x0+12,['40','15','12'],Z.map(z=>z[4]))+svgT(x0+46,yt+dy+5,'·',{a:'middle',s:22,b:1})+col(x0+80,['2','1','3']);
-   s+=svgT(x0+118,yt+dy+5,'=',{a:'middle',s:18});
-   Z.forEach((z,i)=>{const y=yt+i*dy+5;s+=svgT(x0+150,y,z[0],{s:16,c:z[4],b:1})+svgT(x0+176,y,'· '+['2','1','3'][i],{s:16})+svgT(x0+214,y,'= '+z[3].replace(',00',''),{s:15,c:'#555'})});
-   s+=svgT(x0+136,yt+dy+5,'+',{s:16})+svgT(x0+136,yt+2*dy+5,'+',{s:16});
-   s+=svgL(x0+136,yt+2*dy+20,x0+256,yt+2*dy+20,'#222',1.2);
-   s+=svgT(x0+206,yt+2*dy+44,'= 131',{s:17,b:1});
-   s+=svgT(x0+124,yt+2*dy+92,'Zeile für Zeile multiplizieren,',{a:'middle',s:13,c:'#444'})+svgT(x0+124,yt+2*dy+110,'dann alles addieren: eine Zahl.',{a:'middle',s:13,c:'#444'});
+      /* patch174 (Johannes 27.12., 20:19): Summe sofort in einer Zeile, damit man sieht, dass eine Zahl herauskommt (nicht untereinander wie ein Vektor) */
+   const ys=yt+2*dy+46,fz=(z,p)=>`<tspan fill="${z[4]}" font-weight="bold">${z[0]}</tspan> · ${p}`;
+   s+=`<text x="${x0-10}" y="${ys}" font-size="17" fill="#222">= ${fz(Z[0],2)} + ${fz(Z[1],1)} + ${fz(Z[2],3)}</text>`;
+   s+=`<text x="${x0-10}" y="${ys+32}" font-size="17" fill="#222">= 80 + 15 + 36 = <tspan font-weight="bold">131</tspan></text>`;
+   s+=svgT(x0+124,ys+66,'Für jede Sorte Menge mal Preis,',{a:'middle',s:13,c:'#444'})+svgT(x0+124,ys+84,'dann alles addieren: eine Zahl.',{a:'middle',s:13,c:'#444'});
    return s}},
  'umfrage-diagramme':{h:410,alt:'Dieselben Umfragedaten viermal dargestellt: Säulendiagramm, Balkendiagramm, Kreisdiagramm und Prozentstreifen. Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 von 20 Studierenden.',
   unter:'Dieselben Daten, vier Darstellungen: Bus 7, Auto 5, Rad 4, Zug 3, zu Fuß 1 (n = 20).',

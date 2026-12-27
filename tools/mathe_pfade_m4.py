@@ -124,7 +124,8 @@ T('Das Skalarprodukt', """Ein Kaffee kostet 2 €, ein Tee 1 €, ein Stück Kuc
 
 Für jede Sorte Menge mal Preis, dann alles addieren:
 
-~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3 = 80 + 15 + 36 = 131
+~ [[→M]] · [[→P]] = 40 · 2 + 15 · 1 + 12 · 3
+~ = 80 + 15 + 36 = 131
 
 Die Einnahmen am Montag betragen 131 €. Diese Rechnung heißt **Skalarprodukt**, weil eine einzige Zahl herauskommt, ein Skalar.
 
@@ -148,26 +149,31 @@ T('Was bedeutet welche Rechnung?', """Mit [[→M]], [[→D]] und [[→P]] kann m
 | [[→M]] · [[→D]] | Zahl | keine sinnvolle Bedeutung (Stück mal Stück) |
 | [[→M]] + 5 | nicht definiert | Zu einem Vektor kann man keine Zahl addieren. |
 
-Die Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 70 + 20 + 30 = 120, und 131 + 120 = 251.
+Die Einnahmen an beiden Tagen kann man auch einzeln ausrechnen: [[→D]] · [[→P]] = 35 · 2 + 20 · 1 + 10 · 3 = 70 + 20 + 30 = 120, und 131 + 120 = 251.
 
 > **Vektor oder Zahl?**
-> Vektor plus oder minus Vektor ergibt einen Vektor. Zahl mal Vektor ergibt einen Vektor. Vektor mal Vektor (Skalarprodukt) ergibt eine Zahl.""")
+> | Rechnung | Ergebnis |
+> | Vektor + Vektor | ein Vektor |
+> | Vektor − Vektor | ein Vektor |
+> | Zahl · Vektor | ein Vektor |
+> | Vektor · Vektor (Skalarprodukt) | eine Zahl |""")
 
 A('Übung 2: Skalarprodukt und Deuten', ['m4-vt-skalar', 'm4-vt-einnahmen', 'm4-vt-zuord'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Vektor | Zahlenliste in fester Reihenfolge, z. B. [[→M]] = [[vek 40; 15; 12]] |
 | Koordinaten | die Zahlen im Vektor, a₁, a₂, … |
-| Addieren, Subtrahieren | koordinatenweise, z. B. [[→D]] − [[→M]] = [[vek −5; 5; −2]] |
-| Vielfaches r · [[→a]] | jede Koordinate mal r, das Ergebnis ist ein Vektor |
-| Skalarprodukt [[→a]] · [[→b]] | a₁ · b₁ + a₂ · b₂ + …, das Ergebnis ist eine Zahl |
+| Addieren | koordinatenweise: [[vek a₁; a₂; a₃]] + [[vek b₁; b₂; b₃]] = [[vek a₁ + b₁; a₂ + b₂; a₃ + b₃]] |
+| Subtrahieren | koordinatenweise: [[vek a₁; a₂; a₃]] − [[vek b₁; b₂; b₃]] = [[vek a₁ − b₁; a₂ − b₂; a₃ − b₃]] |
+| Vielfaches | jede Koordinate mal r: r · [[vek a₁; a₂; a₃]] = [[vek r · a₁; r · a₂; r · a₃]], das Ergebnis ist ein Vektor |
+| Skalar­produkt | [[vek a₁; a₂; a₃]] · [[vek b₁; b₂; b₃]] = a₁ · b₁ + a₂ · b₂ + a₃ · b₃, das Ergebnis ist eine Zahl |
 | im Kontext | Menge mal Preis ergibt Einnahmen, eine Differenz ergibt die Änderung |
 
 **Typische Fehler:** die Reihenfolge der Koordinaten vertauschen; bei [[→D]] − [[→M]] Montag minus Dienstag rechnen; beim Skalarprodukt einen Vektor statt einer Zahl angeben; zu einem Vektor eine Zahl addieren.""")
 
 A('Selbsttest', ['m4-vt-st-2aus5', 'm4-vt-st-luecke', 'm4-vt-st-theater'])
 
-PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.',
+PFADE.append({'id': 'v-m4-tupel', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Skalarprodukt im Bild sofort als Summe in einer Zeile, Merkbox „Vektor oder Zahl?“ als Tabelle, Rechenregeln im „Wichtigsten“ allgemein angeschrieben. Fassung 3: Tabelle „Vektoren und Koordinaten“ am Handy schmäler (zwei Spalten). Satz am Ende ohne „Pfeile“.',
               'titel': 'Vektoren als Zahlentupel',
               'beschr': 'Pausenbar am Abendgymnasium: Vektor als Zahlenliste in fester Reihenfolge, Koordinaten, Addieren und Subtrahieren, Vielfache, '
                         'Skalarprodukt als Menge mal Preis (Kassabon), welche Rechnung was bedeutet und ob ein Vektor oder eine Zahl herauskommt (AG 3.1, AG 3.3). Etwa 40 Minuten.',
@@ -822,21 +828,37 @@ Alle drei beschreiben dieselbe Gerade. Nur gehören dann zu den Punkten andere W
 
 A('Übung 1: Parameterdarstellung', ['m4-gp-punkte', 'm4-gp-ablesen', 'm4-gp-zwei', 'm4-gp-gleich'])
 
-T('Liegt ein Punkt auf der Geraden?', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Fährt das Boot genau an der Boje B = (11 | 13) vorbei? Und an der Insel I = (5 | 7)?**
+T('Liegt ein Punkt auf der Geraden?', """Das Segelboot fährt auf g: X = [[vek 2; 1]] + t · [[vek 3; 4]] (t in Stunden nach 10 Uhr). **Liegt die Insel I = (5 | 7) genau auf dem Kurs des Boots? Und die Boje B = (11 | 13)?**
 
 [[Klick]]
 
 [[Bild boje]]
 
-Man setzt den Punkt für X ein und berechnet t aus jeder Koordinate:
+Man setzt den Punkt für X ein und berechnet t aus jeder Koordinate.
 
-| | Boje B = (11 | 13) | Insel I = (5 | 7) |
-| 1. Koordinate | 11 = 2 + 3t, also t = 3 | 5 = 2 + 3t, also t = 1 |
-| 2. Koordinate | 13 = 1 + 4t, also t = 3 | 7 = 1 + 4t, also t = 1,5 |
-| Ergebnis | gleiches t: B liegt auf g, um 13 Uhr | verschiedene t: I liegt nicht auf g |
+**Insel I = (5 | 7):**
+
+~ [[vek 5; 7]] = [[vek 2; 1]] + t · [[vek 3; 4]]
+~ 5 = 2 + 3t, also t = 1
+~ 7 = 1 + 4t, also t = 1,5
+
+Die beiden Koordinaten ergeben verschiedene Werte für t. Die Insel liegt nicht auf g, kurz: I ∉ g. Das Boot fährt an der Insel vorbei.
+
+[[Klick]]
+
+**Boje B = (11 | 13):**
+
+~ [[vek 11; 13]] = [[vek 2; 1]] + t · [[vek 3; 4]]
+~ 11 = 2 + 3t, also t = 3
+~ 13 = 1 + 4t, also t = 3
+
+Beide Koordinaten ergeben t = 3. Die Boje liegt auf g, kurz: B ∈ g. Das Boot erreicht sie 3 Stunden nach 10 Uhr, also um 13 Uhr.
 
 > **Punkt auf der Geraden**
 > Ein Punkt liegt auf g, wenn beide Koordinaten dasselbe t ergeben.
+> | Schreibweise | Bedeutung |
+> | B ∈ g | B liegt auf g. |
+> | I ∉ g | I liegt nicht auf g. |
 
 Mit diesem t kann man auch eine fehlende Koordinate berechnen. Der Steg S = (x | 7) liegt am Kurs: Aus 7 = 1 + 4t folgt t = 1,5, also ist x = 2 + 3 · 1,5 = 6,5.""")
 
@@ -850,9 +872,10 @@ In jeder Stunde legt das Boot den Vektor [[→r]] zurück. Seine Geschwindigkeit
 
 Das Boot fährt 5 km/h.
 
-> **Richtungsvektor = Geschwindigkeitsvektor**
-> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er ist der **Geschwindigkeitsvektor**, seine Länge die Geschwindigkeit:
-> ~ X = P + t · [[→v]], Geschwindigkeit |[[→v]]|
+> **Richtungsvektor = Geschwindigkeitsvektor [[→v]]**
+> Wird t in Zeiteinheiten gemessen (Sekunden, Minuten, Stunden), dann gibt der Richtungsvektor an, wie weit sich das Objekt in einer Zeiteinheit bewegt. Er heißt dann **Geschwindigkeitsvektor** [[→v]], seine Länge ist die Geschwindigkeit:
+> ~ X = P + t · [[→v]]
+> ~ Geschwindigkeit = |[[→v]]|
 
 | Frage | Rechnung |
 | Wo ist das Objekt nach t Stunden? | t in X = P + t · [[→r]] einsetzen |
@@ -865,17 +888,17 @@ Das Boot fährt 5 km/h.
 A('Übung 2: Punkte und Bewegungen', ['m4-gp-liegt', 'm4-gp-fehlt', 'm4-gp-tempo'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
-| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor |
-| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB |
-| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen |
-| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t |
-| Bewegung | t in Zeiteinheiten: [[→r]] ist der Geschwindigkeits­vektor, |[[→r]]| die Geschwindigkeit |
+| Parameter­darstellung | g: X = P + t · [[→r]] mit t ∈ ℝ, P Punkt, [[→r]] Richtungs­vektor [[Skizze wk-param]] |
+| Gerade durch A und B | X = A + t · [[→AB]], für 0 ≤ t ≤ 1 nur die Strecke AB [[Skizze wk-strecke]] |
+| nicht eindeutig | jeder Punkt von g und jedes Vielfache von [[→r]] außer dem Nullvektor passen [[Skizze wk-eindeutig]] |
+| Punkt auf g? | einsetzen: beide Koordinaten ergeben dasselbe t, dann Q ∈ g; verschiedene t, dann R ∉ g [[Skizze wk-punkt]] |
+| Bewegung | t in Zeiteinheiten: Richtungs­vektor = Geschwindigkeits­vektor [[→v]], Geschwindigkeit |[[→v]]| [[Skizze wk-bewegung]] |
 
 **Typische Fehler:** Punkt und Richtungsvektor verwechseln; beim Prüfen nur aus einer Koordinate t ausrechnen; bei Bewegungsaufgaben den Richtungsvektor kürzen; vergessen, dass negative t Zeiten vor dem Start bedeuten.""")
 
 A('Selbsttest', ['m4-gp-st-2aus5', 'm4-gp-st-luecke', 'm4-gp-st-drohne'])
 
-PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
+PFADE.append({'id': 'v-m4-param', 'm': 4, 'v': 6, 'neu': 'Fassung 6: Parameterwerte t in der Skizze, Insel und Boje getrennt gerechnet (I ∉ g, B ∈ g), Geschwindigkeit in eigener Zeile, kleine Skizzen im „Wichtigsten“, Aufgabe „Liegt der Punkt auf g?“ mit Antwortsatz. Fassung 5: Merkboxen mit allgemeiner Skizze. Fassung 4: Verweis auf den umbenannten Lernpfad „Rechnen mit Vektoren“. Fassung 3: Punkte in Rechnungen als Spaltenvektor, Merkbox „Richtungsvektor = Geschwindigkeitsvektor“, neue Aufgabe „Parameterwerte finden“. Fassung 2: Jede Folie nennt ihre Angabe selbst (Punkte, Gleichungen), damit man sie gut präsentieren kann. Fassung 1: Segelboot auf dem See mit Parameterdarstellung, Punkt auf der Geraden und Bewegungsaufgaben.',
               'titel': 'Geraden in Parameterform',
               'beschr': 'Segelboot auf dem See: Parameterdarstellung X = P + t · r mit Animation, viele Darstellungen derselben Geraden, Gerade durch zwei Punkte, '
                         'liegt ein Punkt auf der Geraden, fehlende Koordinate, Bewegungsaufgaben mit Geschwindigkeit (AG 3.4). Etwa 40 Minuten.',
@@ -913,23 +936,35 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 > **Lage zweier Geraden**
 > Sind die Richtungsvektoren nicht parallel, so schneiden die Geraden einander in genau einem Punkt. Sind sie parallel, so sind die Geraden ident, wenn ein Punkt von h auf g liegt, sonst sind sie parallel und haben keinen gemeinsamen Punkt. Identische Geraden haben unendlich viele gemeinsame Punkte.
 
-Beim Segelboot und beim Motorboot ist [[vek 2; −4]] kein Vielfaches von [[vek 3; 4]]. Die Kurse schneiden einander.""")
+Ob die Richtungsvektoren parallel sind, prüft man mit dem **Parallelitätskriterium**: Gibt es eine Zahl r mit [[→b]] = r · [[→a]]? Du kennst es aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]
+
+Beim Segelboot und beim Motorboot müsste [[vek 2; −4]] = r · [[vek 3; 4]] gelten. Aus der 1. Koordinate folgt r = [[2 | 3]], aus der 2. Koordinate r = −1. Es gibt kein solches r, die Richtungsvektoren sind nicht parallel. Die Kurse schneiden einander.""")
 
 T('Parallel oder ident?', """Ein Kajak fährt auf k: X = [[vek 2; 5]] + u · [[vek 6; 8]], ein Ruderboot auf m: X = [[vek 5; 5]] + u · [[vek −3; −4]]. Die Startpunkte sind K = (2 | 5) und R = (5 | 5). **Wie liegen diese Kurse zum Kurs des Segelboots, g: X = [[vek 2; 1]] + t · [[vek 3; 4]]?**
 
 [[Klick]]
 
-Beide Richtungsvektoren sind Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der einen Geraden zufällig auch auf der anderen?
+Nach dem Parallelitätskriterium sind beide Richtungsvektoren Vielfache von [[vek 3; 4]], denn [[vek 6; 8]] = 2 · [[vek 3; 4]] und [[vek −3; −4]] = −1 · [[vek 3; 4]]. Die Kurse sind also parallel oder sogar ident. Liegt der bekannte Punkt der anderen Geraden auch auf g?
 
 [[Bild lage-pi]]
 
-Man setzt den Punkt in g ein und rechnet t aus beiden Koordinaten aus:
+**Kajak:** K = (2 | 5) in g einsetzen.
 
-| Punkt | t aus beiden Koordinaten | Folgerung |
-| K von k | t = 0 und t = 1 | k ist parallel zu g, nicht ident: kein Schnittpunkt |
-| R von m | t = 1 und t = 1 | m ist ident mit g: unendlich viele gemeinsame Punkte |
+~ [[vek 2; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]
+~ 2 = 2 + 3t, also t = 0
+~ 5 = 1 + 4t, also t = 1
 
-Das Kajak fährt parallel zum Segelboot und kreuzt seinen Kurs nie. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung.""")
+Verschiedene t: K ∉ g. Die Kurse k und g sind parallel, aber nicht ident. Das Kajak kreuzt den Kurs des Segelboots nie.
+
+[[Klick]]
+
+**Ruderboot:** R = (5 | 5) in g einsetzen.
+
+~ [[vek 5; 5]] = [[vek 2; 1]] + t · [[vek 3; 4]]
+~ 5 = 2 + 3t, also t = 1
+~ 5 = 1 + 4t, also t = 1
+
+Gleiches t: R ∈ g. Die Kurse m und g sind ident, sie haben unendlich viele gemeinsame Punkte. Das Ruderboot fährt auf demselben Kurs wie das Segelboot, nur in die Gegenrichtung.""")
 
 A('Übung 1: Lage erkennen', ['m4-lg-pruef', 'm4-lg-parallel', 'm4-lg-2aus5'])
 
@@ -978,28 +1013,36 @@ T('Schneiden im rechten Winkel', """Ein Rettungsboot fährt vom Kreuzungspunkt S
 
 [[Klick]]
 
-Man berechnet das Skalarprodukt der Richtungsvektoren, wie im [[Lernpfad: Länge, Parallelität und Orthogonalität]]:
+Man prüft mit dem **Orthogonalitätskriterium**: Zwei Vektoren stehen normal aufeinander, wenn ihr Skalarprodukt 0 ist. Hier sind es die Richtungsvektoren:
 
-~ [[vek 3; 4]] · [[vek 4; −3]] = 12 − 12 = 0
+~ [[vek 3; 4]] · [[vek 4; −3]] = 3 · 4 + 4 · (−3)
+~ = 12 − 12 = 0
 
-Die Geraden g und n stehen normal aufeinander. Beim Motorboot ist [[vek 3; 4]] · [[vek 2; −4]] = 6 − 16 = −10. Sein Kurs kreuzt g also nicht im rechten Winkel.""")
+Die Geraden g und n stehen normal aufeinander. Beim Motorboot ist
+
+~ [[vek 3; 4]] · [[vek 2; −4]] = 3 · 2 + 4 · (−4)
+~ = 6 − 16 = −10
+
+Das Skalarprodukt ist nicht 0. Der Kurs des Motorboots kreuzt g also nicht im rechten Winkel.
+
+Das Orthogonalitätskriterium kennst du aus dem [[Lernpfad: Länge, Parallelität und Orthogonalität]]""")
 
 A('Übung 2: Schnittpunkt und Bewegungen', ['m4-lg-schnitt', 'm4-lg-treffen', 'm4-lg-normal'])
 
 T('Das Wichtigste auf einen Blick', """| Frage | Vorgehen |
-| Wie liegen g und h? | Richtungsvektoren parallel? Wenn ja: Liegt ein Punkt von h auf g? |
-| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt |
-| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt |
-| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g |
+| Wie liegen g und h? | Richtungsvektoren parallel (Parallelitäts­kriterium)? Wenn ja: Liegt ein Punkt von h auf g? |
+| schneidend | Richtungsvektoren nicht parallel, genau ein Schnittpunkt [[Skizze wk-schneidend]] |
+| parallel | Richtungsvektoren parallel, kein gemeinsamer Punkt [[Skizze wk-parallel]] |
+| ident | Richtungsvektoren parallel, ein Punkt von h und damit jeder liegt auf g [[Skizze wk-ident]] |
 | Schnittpunkt | gleichsetzen, I und II addieren, sodass ein Parameter wegfällt, t in g einsetzen |
-| rechter Winkel | Skalarprodukt der Richtungsvektoren ist 0 |
-| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt |
+| rechter Winkel | Orthogonalitäts­kriterium: Skalar­produkt der Richtungsvektoren ist 0 [[Skizze wk-normal]] |
+| Treffen bei Bewegungen | zur selben Zeit im Schnittpunkt [[Skizze wk-treffen]] |
 
 **Typische Fehler:** für beide Geraden denselben Parameter verwenden; aus parallelen Richtungsvektoren sofort auf ident schließen; beim Schnittpunkt t in h statt in g einsetzen; Kreuzen der Bahnen mit Zusammenstoßen verwechseln.""")
 
 A('Selbsttest', ['m4-lg-st-zuord', 'm4-lg-st-luecke', 'm4-lg-st-schiffe'])
 
-PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 4, 'neu': 'Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m4-lage', 'm': 4, 'v': 5, 'neu': 'Fassung 5: Parallelitäts- und Orthogonalitätskriterium beim Namen genannt, Kajak und Ruderboot getrennt gerechnet, Skalarprodukt ausgeschrieben, kleine Skizzen im „Wichtigsten“. Fassung 4: Tabelle „Drei mögliche Lagen“ am Handy schmäler (zwei Spalten).',
               'titel': 'Lage zweier Geraden',
               'beschr': 'Segelboot und Motorboot auf dem See: schneidend, parallel oder ident, Schnittpunkt durch Gleichsetzen und Additionsverfahren, '
                         'kreuzen oder zusammenstoßen mit Animation, Schneiden im rechten Winkel (AG 3.4, AG 3.3). Etwa 45 Minuten.',
@@ -2741,6 +2784,11 @@ for _p in PAKETE:
         _p['neu'] = 'Fassung 5: zwei klassische Aufgaben zum Aneinanderhängen dazu (drei Kräfte an einer Kiste, Bootsfahrt in zwei Teilwegen, jeweils mit Lösungsskizze). Fassung 4: Die Aufgabe mit Bank und Brunnen spielt jetzt im flachen Land (Feldweg statt Wanderweg auf einen Gipfel). ' + _p['neu']
         _p['beschr'] = _p['beschr'].replace('drei klassische Trainingsaufgaben (Serien und Textaufgabe)', 'fünf klassische Trainingsaufgaben (Serien, Textaufgabe, Kräftesumme und Teilwege)')
         assert 'fünf klassische' in _p['beschr']
+# Johannes 27.12., 21:04: Studierende beantworten immer die gestellte Frage (Aufgabe Ident oder parallel? mit Antwortteil)
+for _p in PAKETE:
+    if _p['id'] == 'pk-m4-lage':
+        _p['v'] = 3
+        _p['neu'] = 'Fassung 3: Bei „Ident oder parallel?“ beantwortest du zum Schluss die Frage. ' + _p['neu']
 # Exponentialfunktionen (Lernpfade 10 bis 14), eigene Pakete in Fassung 1
 PAKETE.append({'id': 'pk-m4-ex-grundlagen', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
                'titel': 'Übung: Exponentialfunktionen: Grundlegende Eigenschaften',

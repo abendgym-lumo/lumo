@@ -1201,8 +1201,10 @@ Nach 10 Sekunden ist die Drohne 30 m hoch, im Punkt (30 | 60 | 30). Sie ist dann
 | negativ | sinkt |
 
 > **Bewegung auf einer Geraden**
+> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor der **Geschwindigkeitsvektor** [[→v]] (Weg pro Zeiteinheit). Seine Länge ist die Geschwindigkeit:
 > ~ X = P + t · [[→v]]
-> Wird t in Zeiteinheiten gemessen, dann ist P der Ort zur Zeit t = 0 und der Richtungsvektor [[→v]] der Geschwindigkeitsvektor (Weg pro Zeiteinheit). Seine Länge |[[→v]]| ist die Geschwindigkeit. Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
+> ~ Geschwindigkeit = |[[→v]]|
+> Den Geschwindigkeitsvektor nicht kürzen, sonst stimmen Zeit und Geschwindigkeit nicht mehr.""")
 
 A('Übung 1: Punkte, Geraden und Bewegungen', ['m5-g3-punkte', 'm5-g3-zwei', 'm5-g3-landung'])
 
@@ -1318,7 +1320,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung |
 
 A('Selbsttest', ['m5-g3-st-serie', 'm5-g3-st-2aus5', 'm5-g3-st-luecke', 'm5-g3-st-berg'])
 
-PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 3, 'neu': 'Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
+PFADE.append({'id': 'v-m5-geraden3d', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Geschwindigkeit in eigener Zeile, bei „Liegt der Punkt auf g?“ und „Schneiden sie einander?“ beantwortest du zum Schluss die Frage. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Punkte in Rechnungen als Spaltenvektor, Merkbox zum Geschwindigkeitsvektor mit der Bedingung „t in Zeiteinheiten“. Fassung 1: Paketdrohnen über einem Ort, Kran und Storchennest, windschiefe Bahnen und ein Zusammenstoß als Animation.',
               'titel': 'Geraden im Raum',
               'beschr': 'Paketdrohnen: Parameterdarstellung, Gerade durch zwei Punkte, Bewegungen mit Geschwindigkeitsvektor, Punkt auf der Geraden, '
                         'Lage zweier Geraden (ident, parallel, schneidend, windschief) und Schnittpunkt (AG 3.4). Etwa 50 Minuten.',
@@ -1329,7 +1331,7 @@ PKV_M5 = 2
 PKNEU_M5 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
 # eigene Fassung einzelner Pakete (Kurzname: (Fassung, Text))
 PKV_EIGEN = {'vektoren3d': (3, 'Fassung 3: „Vektor“ statt „Pfeil“ in der ersten Aufgabe. ' + PKNEU_M5), 'mehrstufig': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Baum mit Zurücklegen, ohne Zurücklegen, Bus und Zug). Fassung 2: Urnen-Aufgabe mit drei Farben (blau und grün zu „nicht rot“ zusammenfassen). ' + PKNEU_M5),
-             'geraden3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
+             'geraden3d': (2, 'Fassung 2: Bei „Liegt R auf g?“ beantwortest du zum Schluss die Frage. Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'vektoren3d': (1, 'Fassung 1: Hausübung für etwa eine Woche mit leichten Aufgaben, klassischen Trainingsaufgaben, Typ 1 und Typ 2.'),
              'grundbegriffe': (3, 'Fassung 3: drei klassische Trainingsaufgaben dazu (Würfel, Karten, Reißnagel). Fassung 2: In den Lösungswegen stehen die Ereignisse als Menge, z. B. A₅ = {(1, 4), (2, 3), (3, 2), (4, 1)}. ' + PKNEU_M5)}
 _PK_LISTE = [
