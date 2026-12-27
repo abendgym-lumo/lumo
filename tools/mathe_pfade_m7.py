@@ -77,17 +77,19 @@ T('Die Stammfunktion', """Integrieren heißt: Zu einer Funktion f suchst du eine
 
 Ein Term mit x² ergibt abgeleitet etwas mit x. Probieren wir:
 
-| Versuch | Ableitung | passt? |
+| Versuch | [[+]] Ableitung | [[++]] passt? |
 | x² | 2x | nur halb so viel |
 | 4x² | 8x | doppelt so viel |
 | 2x² | 4x | ✓ |
+
+[[Klick]]
 
 > **Stammfunktion**
 > F heißt Stammfunktion von f, wenn gilt:
 > ~ F′(x) = f(x)
 > Integrieren ist die Umkehrung des Ableitens. Probe immer durch Ableiten.
 
-| f(x) | eine Stammfunktion F(x) | Probe |
+| f(x) | [[+]] eine Stammfunktion F(x) | [[++]] Probe |
 | 3x² | x³ | (x³)′ = 3x² ✓ |
 | 5 | 5x | (5x)′ = 5 ✓ |
 | x | 0,5x² | (0,5x²)′ = 0,5 · 2x = x ✓ |
@@ -121,10 +123,12 @@ T('Die Schreibweise ∫ f(x) dx', """Für „alle Stammfunktionen von f“ gibt 
 
 Das Zeichen ∫ ist ein langgezogenes S. Woher dieses S kommt, ist ein kleines Geheimnis. Es wird am Ende des Kapitels im Lernpfad „Numerisches Integrieren“ gelüftet. Das dx sagt, nach welcher Variablen integriert wird:
 
-| Integral | Ergebnis | Probe |
+| Integral | [[+]] Ergebnis | [[++]] Probe |
 | ∫ 3x² dx | x³ + C | (x³ + C)′ = 3x² |
 | ∫ 4t dt | 2t² + C | (2t² + C)′ = 4t |
 | ∫ 7 dx | 7x + C | (7x + C)′ = 7 |
+
+[[Klick]]
 
 Beim Auto heißt das: v(t) = ∫ a(t) dt und s(t) = ∫ v(t) dt.""")
 
@@ -138,7 +142,7 @@ Wer schnell ist, probiert auch f(x) = x⁷.
 
 T('Die Potenzregel', """Deine Ergebnisse aus dem Probierfeld im Überblick:
 
-| f(x) | F(x) | Probe |
+| f(x) | [[+]] F(x) | [[++]] Probe |
 | x | [[x² | 2]] | ([[x² | 2]])′ = [[2x | 2]] = x |
 | x² | [[x³ | 3]] | ([[x³ | 3]])′ = [[3x² | 3]] = x² |
 | x³ | [[x⁴ | 4]] | ([[x⁴ | 4]])′ = [[4x³ | 4]] = x³ |
@@ -162,10 +166,12 @@ T('Faktoren und Summen', """Beim Ableiten bleiben konstante Faktoren stehen, und
 
 **Beispiel:** ∫ (6x² + 4x − 5) dx. Du integrierst jeden Summanden einzeln:
 
-| Summand | integriert |
+| Summand | [[+]] integriert |
 | 6x² | 6 · [[x³ | 3]] = 2x³ |
 | 4x | 4 · [[x² | 2]] = 2x² |
 | −5 | −5x |
+
+[[Klick]]
 
 Zusammen: ∫ (6x² + 4x − 5) dx = 2x³ + 2x² − 5x + C
 
@@ -215,11 +221,13 @@ A('Übung 3', ['m7-sf-anfahren', 'm7-sf-punkt'])
 
 T('Brüche und Wurzeln', """Die Potenzregel gilt auch für negative und gebrochene Hochzahlen. Brüche und Wurzeln schreibst du dafür zuerst als Potenz:
 
-| Term | als Potenz |
+| Term | [[+]] als Potenz |
 | [[1 | x²]] | x⁻² |
 | √x | x[[^½]] |
 | ³√x | x[[^1/3]] |
 | [[1 | √x]] | x[[^−½]] |
+
+[[Klick]]
 
 **Wie integrierst du [[1 | x²]]?**
 
@@ -303,8 +311,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-sf-st-2aus5', 'm7-sf-st-luecke', 'm7-sf-st-zuord', 'm7-sf-st-sbahn'])
 
-PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 7,
-              'neu': 'Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
+PFADE.append({'id': 'v-m7-stammfunktion', 'm': 7, 'v': 8,
+              'neu': 'Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Beim Graphen von f und F steht der NEW-Trick (Nullstelle, Extremstelle, Wendestelle; bei F rückt das Wort um einen Platz nach links). Fassung 6: Übung „Moped beschleunigt“ und Selbsttest „S-Bahn“ mit Anfangswerten ungleich 0, damit die Konstanten wirklich bestimmt werden müssen. Fassung 5: Beim Auto steht der Zwischenschritt v(t) = ∫ a(t) dt = ∫ (6 − 0,6t) dt, ebenso beim Weg. Fassung 4: Neuer Schritt „Die Potenzregel entdecken“ mit Probierfeld (F(x) eintippen, die Probe F′(x) rechnet sofort mit), mehr Abstand vor n ≠ −1. Fassung 3: Einstieg kürzer, ohne Tabelle der Umkehrungen, gleich mit dem anfahrenden Auto. Fassung 2: Einstieg über s(t) → v(t) → a(t), Stammfunktion ohne Kontext, Potenzregel für n ≠ −1, gleich danach Beispiel Auto: aus a(t) mit Anfangsbedingungen v(t) und s(t), Brüche und Wurzeln integrieren, Selbsttest mit anfahrender S-Bahn.',
               'titel': 'Stammfunktion und unbestimmtes Integral',
               'beschr': 'Integrieren als Umkehrung des Ableitens: Stammfunktion, Integrationskonstante, unbestimmtes Integral, Potenzregel auch für Brüche und Wurzeln, von der Beschleunigung zu Geschwindigkeit und Weg, Graphen von f und F (AN 3.1, AN 3.2, AN 4.2).',
               'schritte': _s})
@@ -448,11 +456,13 @@ T('Zuerst umformen', """Für Produkte und Quotienten gibt es keine einfache Inte
 
 Zuerst so umformen, dass eine Summe von Potenzen dasteht, dann gliedweise integrieren:
 
-| Integral | umformen | integriert |
+| Integral | [[+]] umformen | [[+]] integriert |
 | ∫ (x + 1)² dx | x² + 2x + 1 | [[x³ | 3]] + x² + x + C |
 | ∫ x · (x − 3) dx | x² − 3x | [[x³ | 3]] − [[3x² | 2]] + C |
 | ∫ [[x³ + 2x | x]] dx | x² + 2 | [[x³ | 3]] + 2x + C |
 | ∫ [[6 | √x]] dx | 6 · x[[^−½]] | 12 · √x + C |
+
+[[Klick]]
 
 Probe jeweils durch Ableiten. Kontrollieren kannst du wie gewohnt mit Technologie.
 
@@ -478,8 +488,8 @@ T('Das Wichtigste auf einen Blick', """| Funktion bzw. Regel | Stammfunktion |
 
 A('Selbsttest', ['m7-ir-st-2aus5', 'm7-ir-st-luecke', 'm7-ir-st-zuord', 'm7-ir-st-kaffee'])
 
-PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 3,
-              'neu': 'Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
+PFADE.append({'id': 'v-m7-integrationsregeln', 'm': 7, 'v': 4,
+              'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: mehr Abstand vor n ≠ −1 in der Potenzregel. Fassung 2: Brüche und Wurzeln kommen jetzt schon im Lernpfad „Stammfunktion und unbestimmtes Integral“ vor, hier nur noch als Wiederholung am Baum.',
               'titel': 'Integrationsregeln',
               'beschr': 'Wurzeln und Brüche als Potenzen integrieren, 1/x, eˣ, sin und cos, die Regel für f(k · x) und Umformen vor dem Integrieren (AN 4.2).',
               'schritte': _s})
@@ -517,9 +527,11 @@ Größer: Der Bogen ist oben breit. Wie groß genau, sagt dir das **bestimmte In
 
 T('Die Flächenfunktion', """Lass die rechte Grenze wandern: **A(x)** ist der Inhalt der Fläche zwischen dem Graphen von f und der x-Achse von 0 bis x. Bei zwei Funktionen kennst du A(x) aus der Unterstufe:
 
-| f(x) | Form der Fläche | A(x) | A′(x) |
+| f(x) | [[+]] Form der Fläche | [[++]] A(x) | [[+]] A′(x) |
 | 2 | Rechteck, 2 hoch, x breit | 2 · x | 2 |
 | x | Dreieck, x hoch, x breit | [[x · x | 2]] = [[x² | 2]] | x |
+
+[[Klick]]
 
 **Vergleiche A′(x) mit f(x). Was fällt dir auf?**
 
@@ -687,8 +699,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-bi-st-2aus5', 'm7-bi-st-luecke', 'm7-bi-st-zuord', 'm7-bi-st-bauplatz'])
 
-PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 1,
-              'neu': 'Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
+PFADE.append({'id': 'v-m7-bestimmtes-integral', 'm': 7, 'v': 2,
+              'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Scheunentor (Parabelbogen) als Einstieg, Flächenfunktion mit Animation (A′ = f), Hauptsatz und bestimmtes Integral, Fläche unter der x-Achse, Rechenregeln, Grenze gesucht, Parameter gesucht (f(x) = a − x², Fläche 36), Selbsttest mit Bauplatz am Bach.',
               'titel': 'Bestimmtes Integral',
               'beschr': 'Flächenfunktion und Hauptsatz, bestimmtes Integral als Fläche zwischen Graph und x-Achse, Flächen unter der x-Achse, Rechenregeln, gesuchte Grenzen und Parameter (AN 4.2, AN 4.3).',
               'schritte': _s})
@@ -820,7 +832,7 @@ T('Mehr als zwei Schnittstellen', """Die Graphen von f(x) = x³ und g(x) = x sch
 
 Schnittstellen: x³ − x = x · (x² − 1) = 0, also x = −1, x = 0 und x = 1. Mit der Stammfunktion H(x) = [[x⁴ | 4]] − [[x² | 2]]:
 
-| von … bis | Teilintegral von f − g | oben liegt |
+| von … bis | [[+]] Teilintegral von f − g | [[++]] oben liegt |
 | −1 bis 0 | H(0) − H(−1) = 0 − (−[[1 | 4]]) = [[1 | 4]] | f |
 | 0 bis 1 | H(1) − H(0) = −[[1 | 4]] − 0 = −[[1 | 4]] | g |
 
@@ -872,8 +884,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-fb-st-2aus5', 'm7-fb-st-luecke', 'm7-fb-st-zuord', 'm7-fb-st-teich'])
 
-PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 1,
-              'neu': 'Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
+PFADE.append({'id': 'v-m7-flaechenberechnung', 'm': 7, 'v': 2,
+              'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Einstieg mit einem Integral, das 0 ergibt, obwohl der Graph Flächen einschließt, Fläche über Nullstellen hinweg, Fläche zwischen zwei Graphen mit Animation (beide Graphen verschieben, die Fläche bleibt gleich) und Logo, mehr als zwei Schnittstellen, zusammengesetzte Flächen, Parameter gesucht, Selbsttest mit Gartenteich.',
               'titel': 'Flächenberechnung',
               'beschr': 'Flächen über Nullstellen hinweg, Flächen zwischen zwei Graphen, mehr als zwei Schnittstellen, zusammengesetzte Flächen und gesuchte Parameter (AN 4.3).',
               'schritte': _s})
@@ -1440,11 +1452,13 @@ Die Fläche liegt also zwischen 0,664 und 0,822.
 
 T('Immer mehr Streifen', """Mit mehr Streifen werden die orangen Lücken kleiner. Mit Technologie kann man auch sehr viele Streifen ausrechnen:
 
-| n | Δx | U | O |
+| n | Δx | [[+]] U | [[++]] O |
 | 4 | 0,25 | 0,664 | 0,822 |
 | 10 | 0,1 | 0,715 | 0,778 |
 | 100 | 0,01 | 0,744 | 0,750 |
 | 1000 | 0,001 | 0,7465 | 0,7471 |
+
+[[Klick]]
 
 **Gegen welchen Wert gehen U und O?**
 
@@ -1503,12 +1517,14 @@ Auf einem sehr schmalen Streifen ändert sich die Geschwindigkeit kaum. Dort gil
 
 [[Klick]]
 
-| Größe | ein Streifen | alle Streifen |
+| Größe | [[+]] ein Streifen | [[++]] alle Streifen |
 | Weg | v · Δt | [[∫ a bis b]] v(t) dt |
 | Volumen | A · Δx | [[∫ a bis b]] A(x) dx |
 | Energie | P · Δt | [[∫ a bis b]] P(t) dt |
 | Arbeit | F · Δs | [[∫ a bis b]] F(s) ds |
 | Wasser | z · Δt | [[∫ a bis b]] z(t) dt |
+
+[[Klick]]
 
 > **Im Kleinen multiplizieren, dann alles addieren**
 > Auf einem schmalen Streifen ist die veränderliche Größe fast konstant. Dort darfst du wie in der Unterstufe multiplizieren. Das Integral ist der Grenzwert der Summe dieser Produkte.""")
@@ -1530,11 +1546,13 @@ Einen Funktionsterm gibt es nicht. Verbindet man die Messpunkte geradlinig, ents
 
 Ein Trapez hat die Fläche Breite · Mittelwert der beiden Höhen:
 
-| Zeitraum | Trapezfläche |
+| Zeitraum | [[+]] Trapezfläche |
 | 0 bis 10 s | 10 · [[4 + 6 | 2]] = 50 |
 | 10 bis 20 s | 10 · [[6 + 7 | 2]] = 65 |
 | 20 bis 30 s | 10 · [[7 + 6 | 2]] = 65 |
 | 30 bis 40 s | 10 · [[6 + 5 | 2]] = 55 |
+
+[[Klick]]
 
 ~ s ≈ 50 + 65 + 65 + 55 = 235
 
@@ -1569,8 +1587,8 @@ T('Das Wichtigste auf einen Blick', """| Was? | Formel oder Regel |
 
 A('Selbsttest', ['m7-ni-st-2aus5', 'm7-ni-st-luecke', 'm7-ni-st-zuord', 'm7-ni-st-teich'])
 
-PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 1,
-              'neu': 'Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.',
+PFADE.append({'id': 'v-m7-numerisch', 'm': 7, 'v': 2,
+              'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Glockenkurve ohne hinschreibbare Stammfunktion, Unter- und Obersumme mit Animation, immer mehr Streifen (Säule aus den Unterschieden), das Geheimnis der Schreibweise ∫ … dx, Anwendungen als Summe kleiner Produkte, Trapeze bei Messwerten, Selbsttest mit Speicherteich.',
               'titel': 'Numerisches Integrieren',
               'beschr': 'Integrale näherungsweise berechnen: Untersumme und Obersumme, das Integral als Grenzwert einer Summe von Produkten f(x) · Δx, woher die Schreibweise kommt, Trapezsumme bei Messwerten (AN 4.1).',
               'schritte': _s})

@@ -177,12 +177,14 @@ Ein Heliumkern besteht aus 2 Protonen und 2 Neutronen. Leg die vier Teilchen in 
 
 Massen von Kernen misst man in der **atomaren Masseneinheit u**. Ein Nukleon hat ungefähr 1 u.
 
-| | Masse |
+| | [[+]] Masse |
 | 2 Protonen (je 1,007 u) | 2,014 u |
 | 2 Neutronen (je 1,009 u) | 2,018 u |
 | alle 4 Teilchen einzeln | 4,032 u |
 | Heliumkern | 4,002 u |
 | Unterschied | 0,030 u |
+
+[[Klick]]
 
 > **Massendefekt Δm:** Ein Atomkern ist **leichter** als seine Protonen und Neutronen zusammen.
 > Die fehlende Masse ist beim Zusammenbau als **Energie** frei geworden.
@@ -246,7 +248,9 @@ T('Wie viel Energie liefert eine Uranspaltung?', """**Lohnt sich das überhaupt?
 | | Bindungsenergie pro Nukleon |
 | Uran-235 | rund 7,6 MeV |
 | Bruchstücke (Massenzahl um 120) | rund 8,5 MeV |
-| Gewinn pro Nukleon | rund 0,9 MeV |
+| Gewinn pro Nukleon | [[+]] rund 0,9 MeV |
+
+[[Klick]]
 
 Der Urankern hat 235 Nukleonen. Jedes gewinnt rund 0,9 MeV, zusammen also rund 0,9 · 235 ≈ **200 MeV pro Spaltung**. Beim Verbrennen eines Kohlenstoffatoms werden nur rund 4 eV frei: Eine Spaltung liefert also rund **50 Millionen Mal so viel**.
 
@@ -690,7 +694,7 @@ v = [
  {'id': 'v-ph2-atomkern', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Folie „Ein Schuss auf eine Goldfolie“: erst Bild Rosinenkuchenmodell, dann Bild vom Versuchsaufbau und die Erwartung, die Animation erst danach. Fassung 3: Kernkraft-Animation maßstäblich mit dem Wirkungsbereich als grünem Kreis; Abstoßung zweier Protonen, die sich berühren: rund 80 N. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Der Atomkern',
   'beschr': 'Rutherfords Streuversuch, Protonen und Neutronen, Isotope, die Kernkraft und welche Kerne stabil sind. Mit drei Animationen. Etwa 35 Minuten.',
   'schritte': atomkern},
- {'id': 'v-ph2-bindung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
+ {'id': 'v-ph2-bindung', 'm': 2, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Bindungsenergie und Massendefekt',
   'beschr': 'Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.',
   'schritte': bindung},
  {'id': 'v-ph2-spaltung', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Die Kettenreaktion zeigt jetzt den Moderator (Wasser bremst die schnellen Neutronen) und Steuerstäbe zum Einfahren von 0 bis 100 %, mit automatischer Regelung und Verlauf der Spaltungen pro Sekunde. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.', 'titel': 'Kernspaltung',

@@ -253,10 +253,12 @@ Keine! Zieht man 2x ab, bleibt 3 = 5. Das ist falsch, egal welches x man nimmt.
 
 [[Grafik 1]]
 
-| Gleichung | vereinfacht | Lösungen |
+| Gleichung | [[+]] vereinfacht | [[++]] Lösungen |
 | 2x + 3 = x + 5 | x = 2 | genau eine |
 | 2x + 3 = 2x + 5 | 3 = 5 (falsch) | keine |
 | 2 · (x + 1) = 2x + 2 | 0 = 0 (wahr) | unendlich viele: alle x ∈ ℝ |
+
+[[Klick]]
 
 > **Lösungsfälle der linearen Gleichung a · x = b**
 > | Fall | Lösungen |
@@ -305,8 +307,8 @@ A(TK, ['m8-ag-kontext-lampen', 'm8-ag-gl-tr-taxi', 'm8-ag-ungl-tr-feier', 'm8-ag
 A(MT, ['m8-ag-gl-mischung', 'm8-ag-gl-tanks', 'm8-ag-gl-param', 'm8-ag-ungl-2aus5', 'm8-ag-ungl-ganz', 'm8-ag-mt-ungl-param', 'm8-ag-mt-t2-fest'])
 PFAD('gleichungen', 'Lineare Gleichungen und Ungleichungen',
      'Gleichungen aufstellen und lösen, Lösungsfälle, Ungleichungen und Intervalle (AG 2.2, AG 2.4). Etwa 45 Minuten.',
-     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=8,
-     neu='Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
+     ['m-g-schritt', 'm8-ag-hue-gl-kontext', 'm8-ag-hue-intervall', 'm8-ag-hue-faelle-zuord', 'm8-ag-pk-pizza', 'm8-ag-pk-ungl-param'], v=9,
+     neu='Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Taxifahrt, Budget einer Feier, Typ 2 Stromanbieter), die Nummern davor bleiben. Fassung 6: Das Wichtigste als Tabelle mit der Anzahl der Lösungen, passt aufs Handy. Fassung 5: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung. Technologie-Befehle (GeoGebra) bei den Beispielen. ' + NEU)
 
 # ---------------------------------------------------------------- 3 Funktionen und lineare Funktionen
 g_kreis = {'x': 'x', 'y': 'y', 'xmin': -2.35, 'xmax': 2.35, 'ymin': -1.25, 'ymax': 1.25, 'xstep': 0.5, 'ystep': 0.5, 'xticks': [-2, -1.5, -1, -0.5, 0, 0.5, 1, 1.5, 2], 'yticks': [-1, -0.5, 0, 0.5, 1],
@@ -705,7 +707,9 @@ Dreimal so viele Personen, ein Drittel der Zeit: 12 : 3 = 4 Stunden.
 [[Grafik 1]]
 
 | Personen x | 1 | 2 | 3 | 4 | 6 |
-| Stunden t(x) | 12 | 6 | 4 | 3 | 2 |
+| Stunden t(x) | 12 | [[+]] 6 | [[+]] 4 | [[+]] 3 | [[+]] 2 |
+
+[[Klick]]
 
 > **Indirekte Proportionalität**
 > ~ f(x) = [[a | x]] = a · x⁻¹
@@ -751,8 +755,8 @@ A(TK, ['m8-fa-kontext-bus', 'm8-fa-pot-tr-ballon', 'm8-fa-poly-tr-schachtel', 'm
 A(MT, ['m8-fa-pot-licht', 'm8-fa-ip-terme', 'm8-fa-pot-ab', 'm8-fa-poly-graph4', 'm8-fa-poly-2aus5', 'm8-fa-pot-zuord-m', 'm8-fa-mt-poly-term', 'm8-fa-mt-t2-gewinn'])
 PFAD('polynome', 'Potenz- und Polynomfunktionen',
      'Potenzfunktionen, indirekte Proportionalität, Polynomfunktionen mit Grad, Nullstellen, Extrem- und Wendestellen (FA 3, FA 4). Etwa 45 Minuten.',
-     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=7,
-     neu='Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Luftballon, Schachtel aus Karton, Typ 2 Hügel im Bikepark), die Nummern davor bleiben. Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-ip-graph', 'm8-fa-hue-poly-graph', 'm8-fa-hue-wuerfel', 'm8-fa-hue-poly-nullst', 'm8-fa-pk-schaukelstuhl', 'm8-fa-pk-poly-param'], v=8,
+     neu='Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Luftballon, Schachtel aus Karton, Typ 2 Hügel im Bikepark), die Nummern davor bleiben. Fassung 5: Tabelle im Wichtigsten passt aufs Handy. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 7 Exponentialfunktionen
 g_linexp = {'x': 't in Jahren', 'y': 'Guthaben in €', 'xmin': 0, 'xmax': 15, 'ymin': 0, 'ymax': 4500, 'xstep': 1, 'ystep': 500,
@@ -769,8 +773,10 @@ Welches nimmst du?
 [[Grafik 1]]
 
 | Jahr | 0 | 1 | 2 | 10 |
-| +100 € | 1000 | 1100 | 1200 | 2000 |
-| +10 % | 1000 | 1100 | 1210 | 2594 |
+| +100 € | 1000 | [[+]] 1100 | [[++]] 1200 | [[++]] 2000 |
+| +10 % | 1000 | [[+]] 1100 | [[+]] 1210 | [[+]] 2594 |
+
+[[Klick]]
 
 Am Anfang fast gleich, auf Dauer wächst die Exponentialfunktion viel schneller.
 
@@ -846,9 +852,9 @@ A('Trainingsaufgaben mit Kontext', ['m8-fa-kontext-iod', 'm8-fa-exp-tr-faktor', 
 A(MT, ['m8-fa-exp-param', 'm8-fa-exp-zehn', 'm8-fa-exp-eform', 'm8-fa-exp-eig-2aus5', 'm8-fa-exp-verdopplung', 'm8-fa-exp-zwei-jahre', 'm8-fa-exp-param-t', 'm8-fa-mt-exp-2aus5', 'm8-fa-mt-t2-koffein'])
 PFAD('exponential', 'Exponentialfunktionen, Wachstum und Zerfall',
      'Linear oder exponentiell, Parameter a und b, e-Form, Halbwerts- und Verdoppelungszeit (FA 5). Etwa 45 Minuten.',
-     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14'], v=7,
+     ['m-exp-graph', 'm8-fa-hue-exp-bakterien', 'm8-fa-hue-exp-relativ', 'm8-fa-hue-exp-t2', 'm8-fa-pk-vitamin', 'm8-fa-pk-exp-param', 'm8-fa-pk-exp-c14'], v=8,
      pkv=3, pkneu='Fassung 3: neue Typ-2-Aufgabe zur Radiokarbonmethode (Halbwertszeit, Alter berechnen). ' + PKNEU,
-     neu='Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     neu='Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Trainingsaufgaben zu Wachstumsfaktor aus mehreren Jahren, Abnahmefaktor aus der Halbwertszeit, t berechnen und die Typ-2-Aufgabe Holz im Wald. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 8 Vektoren und Geraden
 g_vadd = {'x': 'x', 'y': 'y', 'xmin': -0.5, 'xmax': 7.02, 'ymin': -0.5, 'ymax': 3.5, 'xstep': 1, 'ystep': 1, 'xticks': [0, 1, 2, 3, 4, 5, 6, 7], 'yticks': [0, 1, 2, 3],
@@ -1211,12 +1217,14 @@ g_hoch = {'x': 'x', 'y': 'y', 'xmin': -1, 'xmax': 3.5, 'ymin': 0, 'ymax': 6, 'xs
           'unter': 'Hochpunkt H(2 | 5): Der Punkt liegt auf dem Graphen, also f(2) = 5, und die Tangente ist waagrecht (rot), also f′(2) = 0. Im Wendepunkt W gilt f″(1) = 0.'}
 T('Eigenschaften in Gleichungen übersetzen', """f(x) = ax³ + bx² + cx + d hat **4 Unbekannte**. Um f zu finden, braucht man also 4 Angaben, und jede wird zu einer Gleichung:
 
-| Angabe im Text | Gleichung |
+| Angabe im Text | [[+]] Gleichung |
 | Der Graph geht durch P(1 | 3). | f(1) = 3 |
 | Der Graph schneidet die y-Achse bei 2. | f(0) = 2 |
 | Bei x = 2 liegt ein Extrempunkt. | f′(2) = 0 |
 | Bei x = 0 liegt ein Wendepunkt. | f″(0) = 0 |
 | Die Tangente bei x = 1 hat die Steigung 4. | f′(1) = 4 |
+
+[[Klick]]
 
 > **Funktionen aus Eigenschaften aufstellen**
 > Ein Polynom vom Grad n hat n + 1 Koeffizienten. Man braucht also n + 1 Bedingungen.
@@ -1248,8 +1256,8 @@ A(TK, ['m8-an-kontext-rutsche', 'm8-an-kd-tr-freibad', 'm8-an-kd-tr-medikament',
 A(MT, ['m8-an-max-2aus5', 'm8-an-vzw-luecke', 'm6-d-fstrich-graph', 'm8-an-bed-zuord', 'm8-an-stamm-graph', 'm8-an-param-extrem', 'm8-an-mt-sattel', 'm8-an-mt-t2-kosten'])
 PFAD('kurvendiskussion', 'Kurvendiskussion',
      'Monotonie, Extremstellen, Krümmung und Wendestellen mit f′ und f″, Graphen von f und f′, Eigenschaften in Gleichungen übersetzen (AN 3). Etwa 45 Minuten.',
-     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=7,
-     neu='Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, Medikament, Typ 2 Einfahrt in eine Tiefgarage), die Nummern davor bleiben. Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
+     ['m-d-graph-achsen', 'm8-an-hue-wende', 'm8-an-hue-fstrich-tab', 'm6-t2-rad', 'm8-an-pk-skatepark', 'm8-an-pk-kd-param'], v=8,
+     neu='Fassung 8: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 7: Merkboxen übersichtlich (Titel, eine Aussage pro Zeile, Formeln in eigenen Zeilen, Tabellen), „Das Wichtigste“ als Tabelle, am Ende des Matura-Trainings eine schwere Typ-1-Aufgabe und eine Typ-2-Aufgabe auf Maturaniveau (die Nummern davor bleiben). Fassung 6: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu (Freibad, Medikament, Typ 2 Einfahrt in eine Tiefgarage), die Nummern davor bleiben. Fassung 5: Bilder wie in M6: Höhenprofil mit den Vorzeichenleisten von f′ und f″, Animation „Graph von f′ entsteht“ für x³ − 3x, Das Wichtigste als Tabelle, die aufs Handy passt. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben, auch mit Parametern statt Zahlen. ' + NEU)
 
 # ---------------------------------------------------------------- 12 Integral
 g_vt = {'x': 't in s', 'y': 'v in m/s', 'xmin': 0, 'xmax': 6, 'ymin': 0, 'ymax': 12, 'xstep': 1, 'ystep': 2,
@@ -1376,12 +1384,14 @@ T('Häufigkeiten und Diagramme', """20 Studierende wurden gefragt, wie sie zur S
 Bei Messwerten wie Anfahrtszeiten fasst man **Klassen** zusammen, z. B. [10; 20[ (von 10 bis unter 20 Minuten). Sind die Klassen verschieden breit, ist im **Histogramm** die **Fläche** jeder Säule die Häufigkeit:
 
 | Klasse | H | Höhe = H : Breite |
-| [0; 10[ | 2 | 0,2 |
-| [10; 20[ | 5 | 0,5 |
-| [20; 30[ | 7 | 0,7 |
-| [30; 40[ | 3 | 0,3 |
-| [40; 60[ | 3 | 0,15 |
+| [0; 10[ | 2 | [[+]] 0,2 |
+| [10; 20[ | 5 | [[+]] 0,5 |
+| [20; 30[ | 7 | [[+]] 0,7 |
+| [30; 40[ | 3 | [[+]] 0,3 |
+| [40; 60[ | 3 | [[+]] 0,15 |
 | Summe | 20 | |
+
+[[Klick]]
 
 [[Animation histogramm]]
 
@@ -1417,7 +1427,7 @@ Der Median beschreibt die Gruppe hier besser: 4 von 5 Personen verdienen viel w
 
 **Mit Häufigkeiten:** Notenspiegel einer Schularbeit mit 20 Studierenden. **Berechne Mittelwert, Median und Modus.**
 
-| Note | Anzahl | Note · Anzahl |
+| Note | Anzahl | [[+]] Note · Anzahl |
 | 1 | 3 | 3 |
 | 2 | 5 | 10 |
 | 3 | 8 | 24 |
@@ -1461,10 +1471,12 @@ Behauptung: **Im Winter brauchen alle länger als im Herbst.** Stimmt das?
 
 Das kann man aus den Boxplots nicht ablesen. Ein Boxplot zeigt keine einzelnen Personen, nur Anteile:
 
-| | Herbst | Winter |
+| | [[+]] Herbst | [[++]] Winter |
 | Median | 24,5 min | 30 min |
 | Quartils­abstand | 31 − 15 = 16 min | 40 − 20 = 20 min |
 | Spannweite | 55 − 5 = 50 min | 70 − 10 = 60 min |
+
+[[Klick]]
 
 Im Winter braucht mindestens die Hälfte 30 Minuten oder länger. Im Herbst braucht mindestens die Hälfte höchstens 24,5 Minuten. Die Fahrzeiten sind im Winter also eher länger und streuen stärker, aber einzelne Personen können im Winter schneller sein.
 
@@ -1537,8 +1549,8 @@ A(TK, ['m8-ws-tr-verspaetung', 'm8-ws-tr-noten', 'm8-ws-tr-lauf'])
 A(MT, ['m8-ws-kennzahl', 'm8-ws-boxplot', 'm8-ws-mt-boxvergleich', 'm8-ws-mt-mittel-neu', 'm8-ws-mt-t2-akkus'])
 PFAD('statistik', 'Beschreibende Statistik',
      'Häufigkeiten und Diagramme, Histogramm, Mittelwert, Median, Modus, Quartile und Boxplot, Standardabweichung (WS 1.1 bis 1.4). Etwa 45 Minuten.',
-     ['m8-ws-hue-boxplot-luecke', 'm8-ws-pk-histo', 'm8-ws-pk-fehlend', 'm8-ws-pk-streuung', 'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=8,
-     neu='Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. ' +
+     ['m8-ws-hue-boxplot-luecke', 'm8-ws-pk-histo', 'm8-ws-pk-fehlend', 'm8-ws-pk-streuung', 'm8-ws-pk-t2-kurse', 'm8-ws-pk-t2-param'], v=9,
+     neu='Fassung 9: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 8: Nur noch beschreibende Statistik, die Wahrscheinlichkeitsrechnung hat jetzt einen eigenen Lernpfad „Wahrscheinlichkeit und Binomialverteilung“. Neue Folien zu Diagrammen und Histogramm, Quartilen und Boxplot sowie zur Standardabweichung, übersichtliche Merkboxen, am Ende Aufgaben auf Maturaniveau mit einer Typ-2-Aufgabe. ' +
      'Fassung 7: Zwei Trainingsaufgaben mit Kontext und eine Typ-2-Aufgabe dazu. Fassung 6: Simulation wie in M6. Fassung 5: Technologie-Befehle (GeoGebra) bei den Beispielen. Fassung 4: Matura-Training mit zusätzlichen, trennschärferen Aufgaben. ' + NEU,
      pkv=3, pkneu='Fassung 3: Nur noch beschreibende Statistik (Histogramm, Mittelwert, Boxplot, Standardabweichung), mit zwei Typ-2-Aufgaben. Die Aufgaben zur Wahrscheinlichkeitsrechnung stehen jetzt im Paket „Übung: Wahrscheinlichkeit und Binomialverteilung“.')
 

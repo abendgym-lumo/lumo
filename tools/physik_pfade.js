@@ -890,15 +890,15 @@
  {
   "id": "v-ph2-bindung",
   "m": 2,
-  "v": 3,
-  "neu": "Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
+  "v": 4,
+  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Neue Frage „Warum ist der Unterschied so groß?“: Chemie spielt sich nur in der Atomhülle ab, die Kerne bleiben unverändert; Kernreaktionen verändern den Kern. Fassung 2: Präsentation: Die Lösung kommt erst per Klick, die Schreibfläche steht zwischen Frage und Lösung.",
   "titel": "Bindungsenergie und Massendefekt",
   "beschr": "Warum ein Kern weniger wiegt als seine Teile, E = m · c² und das Bindungsenergiediagramm: zwei Wege zur Kernenergie. Etwa 35 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Ein Kern wiegt weniger als seine Teile",
-    "text": "[[Animation waage]]\n\n**Du baust aus vier Legosteinen ein kleines Haus. Ist das Haus leichter als die vier Steine?**\n\n[[Klick]]\n\nNatürlich nicht. Bei Atomkernen ist es aber genau so!\n\nEin Heliumkern besteht aus 2 Protonen und 2 Neutronen. Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.\n\nMassen von Kernen misst man in der **atomaren Masseneinheit u**. Ein Nukleon hat ungefähr 1 u.\n\n| | Masse |\n| 2 Protonen (je 1,007 u) | 2,014 u |\n| 2 Neutronen (je 1,009 u) | 2,018 u |\n| alle 4 Teilchen einzeln | 4,032 u |\n| Heliumkern | 4,002 u |\n| Unterschied | 0,030 u |\n\n> **Massendefekt Δm:** Ein Atomkern ist **leichter** als seine Protonen und Neutronen zusammen.\n> Die fehlende Masse ist beim Zusammenbau als **Energie** frei geworden.\n\nDas klingt nach wenig: 0,030 u von 4,032 u, also weniger als 1 %. Aber diese Masse steckt in einer riesigen Energie, wie der nächste Schritt zeigt."
+    "text": "[[Animation waage]]\n\n**Du baust aus vier Legosteinen ein kleines Haus. Ist das Haus leichter als die vier Steine?**\n\n[[Klick]]\n\nNatürlich nicht. Bei Atomkernen ist es aber genau so!\n\nEin Heliumkern besteht aus 2 Protonen und 2 Neutronen. Leg die vier Teilchen in der Animation auf die Waage und verbinde sie dann.\n\nMassen von Kernen misst man in der **atomaren Masseneinheit u**. Ein Nukleon hat ungefähr 1 u.\n\n| | [[+]] Masse |\n| 2 Protonen (je 1,007 u) | 2,014 u |\n| 2 Neutronen (je 1,009 u) | 2,018 u |\n| alle 4 Teilchen einzeln | 4,032 u |\n| Heliumkern | 4,002 u |\n| Unterschied | 0,030 u |\n\n[[Klick]]\n\n> **Massendefekt Δm:** Ein Atomkern ist **leichter** als seine Protonen und Neutronen zusammen.\n> Die fehlende Masse ist beim Zusammenbau als **Energie** frei geworden.\n\nDas klingt nach wenig: 0,030 u von 4,032 u, also weniger als 1 %. Aber diese Masse steckt in einer riesigen Energie, wie der nächste Schritt zeigt."
    },
    {
     "typ": "text",
@@ -1101,7 +1101,7 @@
    {
     "typ": "text",
     "titel": "Wie viel Energie liefert eine Uranspaltung?",
-    "text": "**Lohnt sich das überhaupt?** Lies im Diagramm grob ab:\n\n[[Klick]]\n\n| | Bindungsenergie pro Nukleon |\n| Uran-235 | rund 7,6 MeV |\n| Bruchstücke (Massenzahl um 120) | rund 8,5 MeV |\n| Gewinn pro Nukleon | rund 0,9 MeV |\n\nDer Urankern hat 235 Nukleonen. Jedes gewinnt rund 0,9 MeV, zusammen also rund 0,9 · 235 ≈ **200 MeV pro Spaltung**. Beim Verbrennen eines Kohlenstoffatoms werden nur rund 4 eV frei: Eine Spaltung liefert also rund **50 Millionen Mal so viel**.\n\nBei der Fusion ist der Sprung noch größer: Von Deuterium (rund 1,1 MeV pro Nukleon) zu Helium-4 (rund 7,1 MeV) gewinnt jedes Nukleon rund 6 MeV.\n\n> **Je größer der Höhenunterschied im Diagramm, desto mehr Energie wird pro Nukleon frei.**\n> Kernspaltung: rund 200 MeV pro Spaltung. Kernfusion: pro Nukleon noch deutlich mehr.\n\nWie man diese Energie nutzt, erfährst du in den Lernpfaden [[Lernpfad: Kernspaltung]] und [[Lernpfad: Kernfusion]]."
+    "text": "**Lohnt sich das überhaupt?** Lies im Diagramm grob ab:\n\n[[Klick]]\n\n| | Bindungsenergie pro Nukleon |\n| Uran-235 | rund 7,6 MeV |\n| Bruchstücke (Massenzahl um 120) | rund 8,5 MeV |\n| Gewinn pro Nukleon | [[+]] rund 0,9 MeV |\n\n[[Klick]]\n\nDer Urankern hat 235 Nukleonen. Jedes gewinnt rund 0,9 MeV, zusammen also rund 0,9 · 235 ≈ **200 MeV pro Spaltung**. Beim Verbrennen eines Kohlenstoffatoms werden nur rund 4 eV frei: Eine Spaltung liefert also rund **50 Millionen Mal so viel**.\n\nBei der Fusion ist der Sprung noch größer: Von Deuterium (rund 1,1 MeV pro Nukleon) zu Helium-4 (rund 7,1 MeV) gewinnt jedes Nukleon rund 6 MeV.\n\n> **Je größer der Höhenunterschied im Diagramm, desto mehr Energie wird pro Nukleon frei.**\n> Kernspaltung: rund 200 MeV pro Spaltung. Kernfusion: pro Nukleon noch deutlich mehr.\n\nWie man diese Energie nutzt, erfährst du in den Lernpfaden [[Lernpfad: Kernspaltung]] und [[Lernpfad: Kernfusion]]."
    },
    {
     "typ": "aufgaben",
