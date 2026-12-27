@@ -168,6 +168,8 @@ async function skBilder(b) {
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
+  if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');

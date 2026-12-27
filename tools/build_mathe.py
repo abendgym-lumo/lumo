@@ -29,7 +29,7 @@ for name, leer in (("TH_EXTRA", "{}"), ("TH_ALT", "{}")):
 # Aufgaben aus M1–M7 zählen nach ihrer Grundkompetenz (gk) zum Bereich, sonst nach ihrem Kapitel:
 AG, FA, AN, WS = module["8"]
 kapitel = {
-    AG: ["Zahlen und Rechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Prozentrechnen", "Potenzen",
+    AG: ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Potenzen",
          "Formelumwandlungen", "Kreis", "Kugel", "Quadratische Gleichungen", "Trigonometrie", "Vektoren",
          "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D"],
     FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Exponentialfunktionen", "Winkelfunktionen"],

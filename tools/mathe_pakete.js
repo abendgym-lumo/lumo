@@ -266,8 +266,8 @@
  {
   "id": "pk-m1-ganz",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Fassung 2: Bei Änderungen wird auch die Rechnung angeschrieben.",
   "titel": "Übung: Rechnen mit ganzen Zahlen",
   "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
   "aufgaben": [
@@ -300,6 +300,45 @@
    "m1-pk-br-2aus5",
    "m1-pk-br-rest",
    "m1-pk-br-tank"
+  ]
+ },
+ {
+  "id": "pk-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Zahlenmengen",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "aufgaben": [
+   "m1-pk-zm-einordnen",
+   "m1-pk-zm-ordnen",
+   "m1-pk-zm-mitte",
+   "m1-pk-zm-zaehlen",
+   "m1-pk-zm-zuord",
+   "m1-pk-zm-mengen",
+   "m1-pk-zm-liegt",
+   "m1-pk-zm-fliesen",
+   "m1-pk-zm-ungerade"
+  ]
+ },
+ {
+  "id": "pk-m1-prozent",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Prozentrechnen",
+  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).",
+  "aufgaben": [
+   "m1-pk-pr-serie",
+   "m1-pk-pr-tabelle",
+   "m1-pk-pr-faktor",
+   "m1-pk-pr-erde",
+   "m1-pk-pr-benzin",
+   "m1-pk-pr-steuer",
+   "m1-pk-pr-zuord",
+   "m1-pk-pr-2aus5",
+   "m1-pk-pr-miete",
+   "m1-pk-pr-verein"
   ]
  },
  {

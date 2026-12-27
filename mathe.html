@@ -1073,7 +1073,7 @@ function ev(expr,vars){
 /* ---------- Aufgabenbank ---------- */
 /* Module des Abendgymnasiums nach den Themenpools Physik 2026 (mündliche Matura). Optik mit Linsen, Wärmelehre und Grundlagen sind keine Pools:
    ihre Aufgaben bleiben für andere Schularten (TH_EXTRA). TH_ALT übersetzt alte Themennamen gespeicherter Kurse. */
-const THEMEN={"1": ["Zahlen und Rechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Prozentrechnen", "Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]};
+const THEMEN={"1": ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"], "2": ["Potenzen", "Formelumwandlungen", "Kreis", "Kugel"], "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"], "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"], "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"], "6": ["Differentialrechnung", "Wirtschaftsanwendungen", "Faktorielle und Binomialkoeffizient", "Diskrete Verteilungen", "Binomialverteilung"], "7": ["Integralrechnung", "Stetige Zufallsvariablen", "Normalverteilung"], "8": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"]};
 const TH_EXTRA={};
 const TH_ALT={};
 const thNeu=a=>[...new Set((a||[]).flatMap(th=>TH_ALT[th]||[th]))];
@@ -1114,9 +1114,9 @@ const BANK=[
  hint:'Gutschrift heißt plus, Abbuchung heißt minus. Rechne immer mit dem letzten Kontostand weiter.',
  lsg:'−120 + 350 = 230\n230 − 280 = −50\n−50 − 35 = −85\n−85 + 200 = 115'},
 {id:'m1-gz1-aenderung',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1, AN 1.1',ti:'Temperaturen im Jänner',
- text:'An einem Jännertag hat es um 6 Uhr −4 °C, um 13 Uhr 7 °C und um 22 Uhr −2 °C.',teile:[
- {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 13 Uhr (in °C).',f:'11',u:'',tol:0.001,pkt:1,lsg:'7 − (−4) = 7 + 4 = 11',err:[['3','7 − (−4) ist 7 + 4, nicht 7 − 4.'],['-11','Neu minus alt: 7 − (−4). Die Temperatur steigt, die Änderung ist positiv.']]},
- {text:'Berechne die Änderung der Temperatur von 13 Uhr bis 22 Uhr (in °C).',f:'-9',u:'',tol:0.001,pkt:1,lsg:'−2 − 7 = −9',err:[['9','Neu minus alt: −2 − 7. Die Temperatur sinkt, die Änderung ist negativ.'],['-5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2.'],['5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2. Und sie sinkt.']]},
+ text:'An einem Jännertag hat es um 6 Uhr −4 °C, um 13 Uhr 7 °C und um 22 Uhr −2 °C. Schreib bei a) und b) eine ganze Zeile an, so wie hier: 5 − 2 = 3.',teile:[
+ {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 13 Uhr (in °C). Schreib die Rechnung und das Ergebnis an.',rech:'7-(-4)',rechM:'Gesucht ist aber die Rechnung mit den Zahlen aus der Angabe: neuer Wert − alter Wert.',f:'11',u:'',tol:0.001,pkt:1,lsg:'7 − (−4) = 7 + 4 = 11',err:[['3','7 − (−4) ist 7 + 4, nicht 7 − 4.'],['-11','Neu minus alt: 7 − (−4). Die Temperatur steigt, die Änderung ist positiv.']]},
+ {text:'Berechne die Änderung der Temperatur von 13 Uhr bis 22 Uhr (in °C). Schreib die Rechnung und das Ergebnis an.',rech:'-2-7',rechM:'Gesucht ist aber die Rechnung mit den Zahlen aus der Angabe: neuer Wert − alter Wert.',f:'-9',u:'',tol:0.001,pkt:1,lsg:'−2 − 7 = −9',err:[['9','Neu minus alt: −2 − 7. Die Temperatur sinkt, die Änderung ist negativ.'],['-5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2.'],['5','Von 7 bis 0 sind es 7 Grad, dann noch 2 Grad bis −2. Und sie sinkt.']]},
  {typ:'mc',text:'Am nächsten Tag ist die Änderung von 6 Uhr bis 13 Uhr gleich −3 °C. Was bedeutet das?',opts:['Um 13 Uhr ist es um 3 °C kälter als um 6 Uhr.','Um 13 Uhr hat es −3 °C.','Um 6 Uhr hat es −3 °C.','Um 13 Uhr ist es um 3 °C wärmer als um 6 Uhr.'],
   fb:['','Die Änderung sagt nur, um wie viel sich die Temperatur ändert, nicht wie hoch sie ist.','Die Änderung sagt nichts über die Temperatur um 6 Uhr.','Das Minus heißt: Die Temperatur ist gesunken.'],pkt:1,lsg:'Neu minus alt ist negativ: Der neue Wert ist um 3 °C kleiner.'}],
  hint:'Änderung = neuer Wert − alter Wert. Setz negative Zahlen in Klammern.'},
@@ -1191,7 +1191,7 @@ const BANK=[
  quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_1244, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m1-gz-st-wetter',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1, AN 1.1',ti:'Wetterstation',
  text:'Eine Wetterstation misst an einem Wintertag die Temperatur.\n\n| Uhrzeit | Temperatur in °C |\n| 6 Uhr | −8 |\n| 9 Uhr | −3 |\n| 12 Uhr | 2 |\n| 15 Uhr | 4 |\n| 18 Uhr | −1 |\n| 21 Uhr | −6 |',teile:[
- {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 15 Uhr (in °C).',f:'12',u:'',tol:0.001,pkt:1,lsg:'4 − (−8) = 4 + 8 = 12',err:[['-4','4 − (−8) ist 4 + 8, nicht 4 − 8.'],['4','4 − (−8) ist 4 + 8.'],['-12','Neu minus alt: 4 − (−8). Die Temperatur steigt.']]},
+ {text:'Berechne die Änderung der Temperatur von 6 Uhr bis 15 Uhr (in °C). Schreib die ganze Zeile an: Rechnung = Ergebnis.',rech:'4-(-8)',rechM:'Gesucht ist aber die Rechnung mit den Zahlen aus der Angabe: neuer Wert − alter Wert.',f:'12',u:'',tol:0.001,pkt:1,lsg:'4 − (−8) = 4 + 8 = 12',err:[['-4','4 − (−8) ist 4 + 8, nicht 4 − 8.'],['4','4 − (−8) ist 4 + 8.'],['-12','Neu minus alt: 4 − (−8). Die Temperatur steigt.']]},
  {text:'Berechne den Durchschnitt der sechs Messwerte (in °C): Addiere alle Werte und dividiere durch ihre Anzahl.',f:'-2',u:'',tol:0.001,pkt:1,lsg:'−8 − 3 + 2 + 4 − 1 − 6 = −12\n−12 : 6 = −2',err:[['2','Die Summe ist −12, also ist auch der Durchschnitt negativ.'],['-12','Das ist die Summe. Dividiere noch durch 6.'],['4','Die Vorzeichen zählen mit: −8 − 3 + 2 + 4 − 1 − 6.']]},
  {typ:'mc',text:'Jemand berechnet −6 − 4 = −10. Was gibt dieses Ergebnis an?',opts:['Von 15 Uhr bis 21 Uhr ist die Temperatur um 10 °C gesunken.','Um 21 Uhr hatte es −10 °C.','Von 15 Uhr bis 21 Uhr ist die Temperatur um 10 °C gestiegen.','Die tiefste Temperatur des Tages war −10 °C.'],
   fb:['','Um 21 Uhr hatte es −6 °C. Gerechnet wurde ein Unterschied.','Das Ergebnis ist negativ: Die Temperatur ist gesunken.','Die tiefste gemessene Temperatur war −8 °C.'],pkt:1,lsg:'−6 °C ist der Wert um 21 Uhr, 4 °C der Wert um 15 Uhr. Neu minus alt ergibt −10: Die Temperatur ist um 10 °C gesunken.'}],
@@ -1199,7 +1199,7 @@ const BANK=[
 {id:'m1-gz-st-quiz',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Quizabend mit Minuspunkten',
  text:'Bei einem Quiz gibt es 20 Fragen. Eine richtige Antwort bringt 3 Punkte, eine falsche −2 Punkte, eine ausgelassene Frage 0 Punkte. Für r richtige und f falsche Antworten gilt für die Punktezahl: P = 3 · r − 2 · f.',teile:[
  {text:'Luca hat 5 richtige und 12 falsche Antworten. Berechne seine Punktezahl.',f:'-9',u:'',tol:0.001,pkt:1,lsg:'P = 3 · 5 − 2 · 12 = 15 − 24 = −9',err:[['9','24 ist mehr als 15: Das Ergebnis ist negativ.'],['39','Falsche Antworten bringen Minuspunkte: 15 − 24.'],['-7','Zuerst multiplizieren: 3 · 5 und 2 · 12, erst dann subtrahieren.']]},
- {text:'Eine Antwort wurde irrtümlich als falsch gewertet, sie war aber richtig. Um wie viele Punkte ändert sich die Punktezahl?',f:'5',u:'',tol:0.001,pkt:1,lsg:'neu minus alt: 3 − (−2) = 3 + 2 = 5',err:[['3','Auch die 2 Minuspunkte fallen weg: 3 − (−2).'],['1','3 − (−2) ist 3 + 2, nicht 3 − 2.'],['-5','Neu minus alt: 3 − (−2). Die Punktezahl steigt.'],['2','Zusätzlich kommen 3 Punkte für die richtige Antwort dazu.']]},
+ {text:'Eine Antwort wurde irrtümlich als falsch gewertet, sie war aber richtig. Um wie viele Punkte ändert sich die Punktezahl? Schreib die ganze Zeile an: Rechnung = Ergebnis.',rech:'3-(-2)',rechM:'Gesucht ist aber die Rechnung neu minus alt: Punkte für richtig − Punkte für falsch.',f:'5',u:'',tol:0.001,pkt:1,lsg:'neu minus alt: 3 − (−2) = 3 + 2 = 5',err:[['3','Auch die 2 Minuspunkte fallen weg: 3 − (−2).'],['1','3 − (−2) ist 3 + 2, nicht 3 − 2.'],['-5','Neu minus alt: 3 − (−2). Die Punktezahl steigt.'],['2','Zusätzlich kommen 3 Punkte für die richtige Antwort dazu.']]},
  {text:'Mira hat alle 20 Fragen beantwortet und genau 0 Punkte. Wie viele Antworten waren richtig?',f:'8',u:'',tol:0.001,pkt:1,lsg:'Durch Probieren: 10 richtige und 10 falsche ergeben 30 − 20 = 10 Punkte, das ist zu viel.\nJede richtige Antwort weniger kostet 5 Punkte: 8 richtige und 12 falsche.\nProbe: 3 · 8 − 2 · 12 = 24 − 24 = 0 ✓',err:[['10','Dann wären es 3 · 10 − 2 · 10 = 10 Punkte.'],['12','Das ist die Zahl der falschen Antworten.']]},
  {typ:'mc',text:'Bei einem anderen Quiz gilt P = 3 · r + a · f mit einer negativen ganzen Zahl a. Was gilt, wenn r gleich bleibt und f um 1 größer wird?',opts:['P wird kleiner, und zwar um den Betrag von a.','P wird größer, und zwar um den Betrag von a.','P wird immer negativ.','P ändert sich um a + 3.'],
   fb:['','a ist negativ, also ist auch a · 1 negativ.','Mit vielen richtigen Antworten bleibt P positiv, zum Beispiel 3 · 10 + (−2) · 1 = 28.','r bleibt gleich, also kommen keine 3 Punkte dazu.'],pkt:1,lsg:'Zu P kommt noch einmal a dazu. Eine negative Zahl addieren heißt subtrahieren: P sinkt um den Betrag von a.\nBeispiel a = −2: P sinkt um 2.'}],
@@ -1225,9 +1225,9 @@ const BANK=[
  lsg:'a) 12 − 20 = −8\nb) −2 · (−6) = 12\nc) 36 : (−9) = −4\nd) 1 − 3 · 4 = 1 − 12 = −11\ne) −5 − (4 − 14) = −5 − (−10) = −5 + 10 = 5'},
 {id:'m1-pk-gz-lift',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Lift im Bürohaus',
  text:'Ein Bürohaus hat Stockwerke von −4 (Tiefgarage) bis 9. Das Erdgeschoß hat die Nummer 0.',teile:[
- {text:'Der Lift fährt von Stockwerk −3 zu Stockwerk 6. Um wie viele Stockwerke fährt er nach oben?',f:'9',u:'',tol:0.001,pkt:1,lsg:'6 − (−3) = 6 + 3 = 9',err:[['3','6 − (−3) ist 6 + 3.']]},
- {text:'Jemand steigt in Stockwerk 5 ein, fährt 7 Stockwerke nach unten und dann 4 nach oben. In welchem Stockwerk ist diese Person jetzt?',f:'2',u:'',tol:0.001,pkt:1,lsg:'5 − 7 + 4 = −2 + 4 = 2',err:[['-2','Das ist der Zwischenhalt. Es geht noch 4 Stockwerke nach oben.'],['-6','Zuerst 5 − 7 = −2, dann + 4: von links nach rechts.']]},
- {text:'Nach einer Fahrt um 8 Stockwerke nach unten steht der Lift in Stockwerk −2. Wo ist er gestartet?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Zurückrechnen: −2 + 8 = 6\nProbe: 6 − 8 = −2 ✓',err:[['-10','Rechne zurück: Der Start liegt 8 Stockwerke höher.'],['10','Vom Stockwerk −2 aus 8 nach oben: −2 + 8.']]}],
+ {text:'Der Lift fährt von Stockwerk −3 zu Stockwerk 6. Um wie viele Stockwerke fährt er nach oben? Schreib die ganze Zeile an: Rechnung = Ergebnis.',rech:'6-(-3)',rechM:'Gesucht ist aber die Rechnung mit den Stockwerken aus der Angabe: Ziel − Start.',f:'9',u:'',tol:0.001,pkt:1,lsg:'6 − (−3) = 6 + 3 = 9',err:[['3','6 − (−3) ist 6 + 3.']]},
+ {text:'Jemand steigt in Stockwerk 5 ein, fährt 7 Stockwerke nach unten und dann 4 nach oben. In welchem Stockwerk ist diese Person jetzt? Schreib die ganze Zeile an.',rech:['5-7+4','5+(-7)+4','5+4-7'],rechM:'Schreib auch die ganze Fahrt als eine Rechnung an, beginnend bei Stockwerk 5.',f:'2',u:'',tol:0.001,pkt:1,lsg:'5 − 7 + 4 = −2 + 4 = 2',err:[['-2','Das ist der Zwischenhalt. Es geht noch 4 Stockwerke nach oben.'],['-6','Zuerst 5 − 7 = −2, dann + 4: von links nach rechts.']]},
+ {text:'Nach einer Fahrt um 8 Stockwerke nach unten steht der Lift in Stockwerk −2. Wo ist er gestartet? Schreib die ganze Zeile an.',rech:['-2+8','8-2','8+(-2)','-2-(-8)'],rechM:'Rechne aber vom Stockwerk −2 aus zurück.',f:'6',u:'',tol:0.001,pkt:1,lsg:'Zurückrechnen: −2 + 8 = 6\nProbe: 6 − 8 = −2 ✓',err:[['-10','Rechne zurück: Der Start liegt 8 Stockwerke höher.'],['10','Vom Stockwerk −2 aus 8 nach oben: −2 + 8.']]}],
  hint:'Nach oben heißt plus, nach unten heißt minus.'},
 {id:'m1-pk-gz-einsetzen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Werte berechnen',text:'Setz die Zahlen für x in y = 4 − x² ein und berechne y.',
  tab:[['x','y'],['−3','?-5'],['−2','?0'],['0','?4'],['1','?3'],['4','?-12']],gen:0,
@@ -1253,7 +1253,7 @@ const BANK=[
  quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_854, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m1-pk-gz-t2',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1, AN 1.1',ti:'Gewinn und Verlust',
  text:'Ein kleines Café notiert für jeden Monat den Gewinn in 1 000 €. Eine negative Zahl bedeutet Verlust.\n\n| Monat | Gewinn |\n| Jänner | −4 |\n| Februar | −6 |\n| März | 1 |\n| April | 5 |\n| Mai | 3 |\n| Juni | 7 |',teile:[
- {text:'Berechne die Änderung des Gewinns von Februar auf April (in 1 000 €).',f:'11',u:'',tol:0.001,pkt:1,lsg:'5 − (−6) = 5 + 6 = 11',err:[['-1','5 − (−6) ist 5 + 6, nicht 5 − 6.'],['1','5 − (−6) ist 5 + 6.'],['-11','Neu minus alt: 5 − (−6). Der Gewinn steigt.']]},
+ {text:'Berechne die Änderung des Gewinns von Februar auf April (in 1 000 €). Schreib die ganze Zeile an: Rechnung = Ergebnis.',rech:'5-(-6)',rechM:'Gesucht ist aber die Rechnung mit den Zahlen aus der Angabe: neuer Wert − alter Wert.',f:'11',u:'',tol:0.001,pkt:1,lsg:'5 − (−6) = 5 + 6 = 11',err:[['-1','5 − (−6) ist 5 + 6, nicht 5 − 6.'],['1','5 − (−6) ist 5 + 6.'],['-11','Neu minus alt: 5 − (−6). Der Gewinn steigt.']]},
  {text:'Berechne den Gesamtgewinn im ersten Halbjahr (in 1 000 €).',f:'6',u:'',tol:0.001,pkt:1,lsg:'−4 − 6 + 1 + 5 + 3 + 7 = −10 + 16 = 6',err:[['26','Verluste zählen negativ: −4 − 6 + 1 + 5 + 3 + 7.'],['-6','Die Gewinne (16) sind größer als die Verluste (10).'],['1','Das ist der Durchschnitt pro Monat. Gefragt ist die Summe.']]},
  {typ:'mc',text:'Im Juli ist die Änderung gegenüber Juni gleich −9 (in 1 000 €). Was folgt daraus für Juli?',opts:['Das Café macht im Juli 2 000 € Verlust.','Das Café macht im Juli 9 000 € Verlust.','Das Café macht im Juli 2 000 € Gewinn.','Das Café macht im Juli 16 000 € Gewinn.'],
   fb:['','−9 ist die Änderung, nicht der Wert im Juli: 7 + (−9) = −2.','7 − 9 ist negativ, also ein Verlust.','Die Änderung ist negativ, der Gewinn wird kleiner.'],pkt:1,lsg:'7 + (−9) = −2: Das sind 2 000 € Verlust.'}],
@@ -1282,12 +1282,12 @@ const BANK=[
  fe:{0:[['40','0,5 ist die Hälfte: Die Hälfte von 8 ist 4.']],1:[['0.47','Komma unter Komma: 1,20 + 0,35.'],['1.37','Komma unter Komma: 1,20 + 0,35.']]},
  hint:'0,5 ist die Hälfte. 1,2 ist gleich viel wie 1,20.',
  lsg:'a) Die Hälfte von 8 ist 4.\nb) 1,20 + 0,35 = 1,55\nWar das schwierig? Das übst du im Lernpfad „Brüche und Dezimalzahlen“.'},
-{id:'m1-sc-prozent',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 1.1',ti:'Rabatt',text:'Eine Jacke kostet 80 €. Im Abverkauf gibt es 20 % Rabatt.',
+{id:'m1-sc-prozent',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 1.1',ti:'Rabatt',text:'Eine Jacke kostet 80 €. Im Abverkauf gibt es 20 % Rabatt.',
  tab:[['Gesucht','Betrag in €'],['Rabatt','?16'],['neuer Preis','?64']],gen:0,fol:{1:'80-c0'},
  fb:['10 % sind 8 €, 20 % sind das Doppelte.','80 minus Rabatt'],
  fe:{0:[['20','20 % sind nicht 20 €: 10 % von 80 € sind 8 €.'],['4','10 % von 80 € sind 8 €, 20 % das Doppelte.']],1:[['60','20 % sind nicht 20 €.'],['96','Der Rabatt wird abgezogen.']]},
  hint:'Berechne zuerst 10 %.',
- lsg:'10 % von 80 € sind 8 €, also sind 20 % 16 €.\n80 − 16 = 64\nWar das schwierig? Prozentrechnen wiederholen wir in M1 von Anfang an.'},
+ lsg:'10 % von 80 € sind 8 €, also sind 20 % 16 €.\n80 − 16 = 64\nWar das schwierig? Im Lernpfad „Prozentrechnen“ beginnen wir ganz von vorne.'},
 {id:'m1-sc-term',typ:'mc',m:1,th:'Termrechnen',stufe:'basis',gk:'AG 1.2',ti:'Mit Buchstaben rechnen',text:'Fasse zusammen: 3a + 2b − a + 4b',
  opts:['2a + 6b','8ab','3 + 6b','2a − 6b','4a + 6b'],
  fb:['','a und b sind verschieden, man kann sie nicht zusammenzählen.','3a − a sind 2a, nicht 3.','2b + 4b sind +6b.','Vor dem zweiten a steht minus: 3a − a = 2a.'],
@@ -1476,9 +1476,305 @@ const BANK=[
  {text:'Wie viele Liter passen in den ganzen Tank?',f:'48',u:'',tol:0.001,pkt:1,lsg:'[[5 | 8]] sind 30 Liter, also [[1 | 8]] = 6 Liter.\n8 · 6 = 48 Liter',err:[['18.75','30 Liter sind nur [[5 | 8]] des Tanks. Das Ganze ist mehr.'],['6','Das ist erst ein Achtel.'],['40','Im Tank war vorher schon etwas. Getankt wurden [[5 | 8]].']]},
  {text:'Das Auto braucht 6 Liter für 100 km. Wie weit kommt es nach dem Tanken höchstens (in km)?',f:'700',u:'',tol:0.001,pkt:1,lsg:'[[7 | 8]] von 48 Litern sind 42 Liter.\n42 : 6 = 7, also 7 · 100 = 700 km',err:[['800','Das gilt für einen vollen Tank. Er ist nur zu [[7 | 8]] voll.'],['500','Im Tank war vorher schon etwas: 42 Liter statt 30.'],['7','7-mal 100 km sind 700 km.']]}],
  hint:'Wie viele Liter sind ein Achtel des Tanks?'},
+/* --- Zahlenmengen: Lernpfad v-m1-mengen (M1) --- */
+/* Übung 1 */
+{id:'m1-zm1-einordnen',typ:'einordnen',nest:true,m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Zahlen einordnen',text:'Ordne jede Zahl der kleinsten Zahlenmenge zu, zu der sie gehört.',
+ felder:[{t:'ℚ',n:'rationale Zahlen'},{t:'ℤ',n:'ganze Zahlen'},{t:'ℕ',n:'natürliche Zahlen'}],
+ karten:[['12','ℕ'],['0','ℕ','0 gehört zu den natürlichen Zahlen: ℕ = {0, 1, 2, …}.'],['−7','ℤ','Negative ganze Zahlen liegen in ℤ, nicht in ℕ.'],['0,4','ℚ','0,4 = [[2 | 5]] ist nicht ganz.'],['[[10 | 5]]','ℕ','[[10 | 5]] = 2. Der Wert zählt, nicht der Bruchstrich.'],['−[[1 | 2]]','ℚ','−[[1 | 2]] liegt zwischen −1 und 0, ist also nicht ganz.'],['−[[9 | 3]]','ℤ','−[[9 | 3]] = −3 ist ganz.'],['0,[[.6]]','ℚ','0,[[.6]] = [[2 | 3]] ist ein Bruch, aber nicht ganz.']],
+ hint:'Rechne zuerst aus. Dann frag von innen nach außen: natürlich? ganz? rational?',
+ lsg:'[[10 | 5]] = 2 ist natürlich.\n−[[9 | 3]] = −3 ist ganz.\n0,4 = [[2 | 5]], −[[1 | 2]] und 0,[[.6]] = [[2 | 3]] sind nicht ganz, also rational.'},
+{id:'m1-zm1-bruch',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Als Bruch schreiben',text:'Rationale Zahlen kann man als Bruch schreiben. Ergänze den Zähler.',
+ tab:[['Zahl','Nenner','Zähler'],['0,9','10','?9'],['−3','1','?−3'],['0,25','4','?1'],['1,5','2','?3'],['0','7','?0']],gen:0,
+ fb:['9 Zehntel','−3 : 1','ein Viertel','1,5 = 3 Halbe','0 : 7 = 0'],
+ fe:{1:[['3','Das Minus gehört dazu: −3 : 1 = −3.'],['1','1 : 1 wäre 1, gesucht ist −3.']],2:[['25','[[25 | 100]] stimmt, aber hier ist der Nenner 4.']],3:[['15','[[15 | 10]] stimmt, aber hier ist der Nenner 2.'],['1','[[1 | 2]] ist 0,5.']],4:[['7','7 : 7 wäre 1.']]},
+ hint:'Der Zähler ist Zahl mal Nenner.',
+ lsg:'0,9 = [[9 | 10]]\n−3 = [[−3 | 1]]\n0,25 = [[1 | 4]]\n1,5 = [[3 | 2]]\n0 = [[0 | 7]]'},
+{id:'m1-zm1-zeichen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Element oder nicht?',text:'Welche zwei Aussagen sind richtig?',
+ opts:['−4 ∈ ℤ','[[12 | 3]] ∈ ℕ','0 ∉ ℕ','2,5 ∈ ℤ','7 ∉ ℚ'],
+ fb:['','','0 gehört zu ℕ.','2,5 liegt zwischen 2 und 3, ist also nicht ganz.','7 = [[7 | 1]] ist rational.'],
+ hint:'∈ heißt „ist Element von“, ∉ heißt „ist kein Element von“.',
+ lsg:'−4 ist eine ganze Zahl ✓\n[[12 | 3]] = 4 ist natürlich ✓\n0 ∈ ℕ, 2,5 ∉ ℤ und 7 ∈ ℚ.'},
+/* Übung 2 */
+{id:'m1-zm2-aussagen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Aussagen über Mengen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Jede ganze Zahl ist eine rationale Zahl.','Es gibt rationale Zahlen, die keine ganzen Zahlen sind.','Jede ganze Zahl ist eine natürliche Zahl.','Jede rationale Zahl ist positiv.','Es gibt natürliche Zahlen, die keine ganzen Zahlen sind.'],
+ fb:['','','Gegenbeispiel: −5.','Gegenbeispiel: −[[1 | 2]].','ℕ liegt ganz in ℤ.'],
+ hint:'Zeichne die Mengen ineinander und such Gegenbeispiele.',
+ lsg:'Jede ganze Zahl z ist der Bruch [[z | 1]] ✓\n[[1 | 2]] ist rational, aber nicht ganz ✓\n−5 ist ganz, aber nicht natürlich. −[[1 | 2]] ist rational, aber nicht positiv.'},
+{id:'m1-zm2-mitte',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Genau in der Mitte',text:'Welche Zahl liegt genau in der Mitte?',
+ formel:true,tab:[['a) zwischen 2 und 3','?2,5'],['b) zwischen −4 und 1','?−1,5'],['c) zwischen 0,6 und 0,7','?0,65'],['d) zwischen [[1 | 3]] und [[2 | 3]]','?1/2'],['e) zwischen [[1 | 5]] und [[1 | 2]]','?7/20']],gen:0.0006,
+ fb:['5 : 2','−3 : 2','1,3 : 2','1 : 2','[[7 | 10]] : 2'],
+ fe:{1:[['−3','−4 + 1 = −3 stimmt. Jetzt noch durch 2.'],['−2.5','−4 + 1 = −3, nicht −5.'],['2.5','−4 + 1 = −3, das Ergebnis ist negativ.']],2:[['0.605','0,6 = 0,60 und 0,7 = 0,70. Die Mitte ist 0,65.'],['1.3','Das ist die Summe. Jetzt noch durch 2.']],3:[['1','Das ist die Summe. Jetzt noch durch 2.']],4:[['7/10','Das ist die Summe. Jetzt noch durch 2.'],['2/7','Bring beide Brüche auf Zehntel.'],['1/7','Bring beide Brüche auf Zehntel.']]},
+ hint:'Beide Zahlen addieren, dann durch 2.',
+ lsg:'a) 5 : 2 = 2,5\nb) −3 : 2 = −1,5\nc) 1,3 : 2 = 0,65\nd) 1 : 2 = [[1 | 2]]\ne) [[2 | 10]] + [[5 | 10]] = [[7 | 10]], geteilt durch 2 ist [[7 | 20]] = 0,35'},
+{id:'m1-zm2-anzahl',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Wie viele sind es?',text:'Eine Zahl x liegt zwischen −3,5 und 4,2. Zähle, wie viele Möglichkeiten es gibt.',
+ tab:[['x ist …','Anzahl'],['eine natürliche Zahl','?5'],['eine ganze Zahl','?8'],['eine negative ganze Zahl','?3']],gen:0,
+ fb:['0, 1, 2, 3, 4','−3 bis 4','−3, −2, −1'],
+ fe:{0:[['4','Die 0 gehört auch zu ℕ.']],1:[['7','Zähle die 0 mit: −3, −2, −1, 0, 1, 2, 3, 4.'],['9','−4 ist kleiner als −3,5 und gehört nicht dazu.']],2:[['4','−4 ist kleiner als −3,5.']]},
+ hint:'Zeichne eine Zahlengerade.',
+ lsg:'natürlich: 0, 1, 2, 3, 4 (5 Zahlen)\nganz: −3, −2, −1, 0, 1, 2, 3, 4 (8 Zahlen)\nnegativ ganz: −3, −2, −1 (3 Zahlen)\nRationale Zahlen dazwischen gibt es unendlich viele.'},
+{id:'m1-zm2-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Wo liegt die Zahl?',text:'Die Zahl −[[7 | 2]] ist ein Element von {{ℚ, aber nicht von ℤ|ℤ, aber nicht von ℕ|ℕ}}. Auf der Zahlengeraden liegt sie zwischen {{−4 und −3|−3 und −2|3 und 4}}.',
+ fb:['−[[7 | 2]] = −3,5 ist nicht ganz.','−3,5 liegt links von −3.'],
+ hint:'Schreib die Zahl zuerst als Dezimalzahl.',
+ lsg:'−[[7 | 2]] = −3,5 ist nicht ganz, aber ein Bruch: Element von ℚ, nicht von ℤ.\n−4 < −3,5 < −3'},
+/* Übung 3 */
+{id:'m1-zm3-immer',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Immer eine ganze Zahl',text:'Für zwei ganze Zahlen a und b gilt: b ist nicht 0. Welche zwei Ausdrücke ergeben immer eine ganze Zahl?',
+ opts:['a − b','a · b + 1','[[a | b]]','[[a + b | 2]]','0,5 · a · b'],
+ fb:['','','Gegenbeispiel: a = 1 und b = 2.','Gegenbeispiel: a = 1 und b = 2 ergibt 1,5.','Gegenbeispiel: a = 1 und b = 3 ergibt 1,5.'],
+ hint:'Setz verschiedene Zahlen ein, auch ungerade.',
+ lsg:'a − b: Subtrahieren bleibt in ℤ ✓\na · b + 1: Multiplizieren und Addieren bleiben in ℤ ✓\nMit a = 1, b = 2 ergeben [[a | b]] und [[a + b | 2]] die Zahlen 0,5 und 1,5. Mit a = 1, b = 3 ist 0,5 · a · b = 1,5.'},
+{id:'m1-zm3-rational',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Nicht rational',text:'Welche zwei Zahlen sind nicht rational?',
+ opts:['√5','2 · π','√25','0,[[.7]]','−0,123'],
+ fb:['','','5 · 5 = 25, also ist √25 = 5.','Periodische Zahlen sind Brüche: 0,[[.7]] = [[7 | 9]].','−0,123 = −[[123 | 1000]] ist ein Bruch.'],
+ hint:'Rational heißt: Man kann die Zahl als Bruch aus zwei ganzen Zahlen schreiben.',
+ lsg:'√5 = 2,236… endet nicht und wird nicht periodisch ✓\n2 · π: Wäre das ein Bruch, dann wäre auch die Hälfte davon, also π, ein Bruch ✓\n√25 = 5, 0,[[.7]] und −0,123 sind rational.'},
+{id:'m1-zm3-produkt',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zwei negative Zahlen',text:'a und b sind zwei negative ganze Zahlen. Dann ist a · b {{immer|manchmal|nie}} ein Element von ℕ. Die Summe a + b ist {{nie|immer|manchmal}} ein Element von ℕ.',
+ fb:['Minus mal minus ist plus.','Negativ plus negativ bleibt negativ.'],
+ hint:'Probier a = −2 und b = −5.',
+ lsg:'(−2) · (−5) = 10: Das Produkt zweier negativer ganzer Zahlen ist positiv und ganz, also natürlich.\n−2 + (−5) = −7: Die Summe ist immer negativ, also nie natürlich.'},
+/* Selbsttest */
+{id:'m1-zm-st-rational',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Rationale Zahlen',text:'Gegeben sind fünf Zahlen. Welche zwei davon sind rational?',
+ opts:['−[[1 | 2]]','3,5','[[π | 5]]','√3','√2 + 1'],
+ fb:['','','Der Zähler π ist keine ganze Zahl. [[π | 5]] ist irrational.','√3 lässt sich nicht als Bruch zweier ganzer Zahlen schreiben.','Wäre √2 + 1 ein Bruch, dann wäre auch √2 ein Bruch.'],
+ hint:'Ein Bruchstrich allein reicht nicht: Oben und unten müssen ganze Zahlen stehen.',
+ lsg:'−[[1 | 2]] ist ein Bruch ganzer Zahlen ✓\n3,5 = [[7 | 2]] ✓\nπ, √3 und √2 sind irrational. Dividieren durch 5 oder Addieren von 1 ändert daran nichts.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_129, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-aussagen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlen und Zahlenmengen',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Die Zahl 3 ist ein Element der Menge ℚ.','Es gibt Brüche, die in ℕ liegen.','Es gibt mindestens eine Zahl, die in ℕ enthalten ist, nicht aber in ℤ.','Die periodische Zahl 1,[[.5]] ist nicht in ℚ enthalten.','−√9 ist eine irrationale Zahl.'],
+ fb:['','','ℕ ist eine Teilmenge von ℤ. Jede natürliche Zahl ist ganz.','1,[[.5]] = [[14 | 9]] ist ein Bruch.','√9 = 3, also ist −√9 = −3 eine ganze Zahl.'],
+ hint:'Rechne aus, was sich ausrechnen lässt.',
+ lsg:'3 = [[3 | 1]] ist rational ✓\n[[8 | 4]] = 2 liegt in ℕ ✓\nℕ ⊂ ℤ, 1,[[.5]] ist periodisch und damit rational, −√9 = −3.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_662, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-ausdruck',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Positive ganze Zahl',text:'a ist eine positive ganze Zahl. Welche zwei Ausdrücke ergeben für jedes solche a eine ganze Zahl?',
+ opts:['a²','3 · a','[[1 | a]]','[[a | 2]]','[[a + 1 | a]]'],
+ fb:['','','Gegenbeispiel: a = 2 ergibt 0,5.','Gegenbeispiel: a = 3 ergibt 1,5.','Gegenbeispiel: a = 2 ergibt 1,5. Nur für a = 1 geht es sich aus.'],
+ hint:'Probier a = 1, a = 2 und a = 3.',
+ lsg:'a² = a · a ist ein Produkt ganzer Zahlen ✓\n3 · a ebenso ✓\nBei den Brüchen genügt je ein Gegenbeispiel: [[1 | 2]], [[3 | 2]] und [[2 + 1 | 2]] = [[3 | 2]].',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_565, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-zm-st-bus',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Ausflug mit dem Bus',
+ text:'Für einen Betriebsausflug melden sich 130 Personen an. Ein Bus hat 50 Plätze und kostet 520 € pro Tag.',teile:[
+ {text:'Jemand rechnet 130 : 50 = 2,6. Wie viele Busse müssen bestellt werden?',f:'3',u:'',tol:0.001,pkt:1,lsg:'Die Anzahl der Busse muss eine natürliche Zahl sein. 2 Busse haben nur 100 Plätze, also braucht man 3 Busse.',err:[['2.6','Halbe Busse gibt es nicht: Die Anzahl muss in ℕ liegen.'],['2','In 2 Bussen haben nur 100 Personen Platz.']]},
+ {text:'Alle 130 Personen teilen sich die Kosten der Busse gleichmäßig. Wie viel Euro zahlt jede Person?',f:'12',u:'',tol:0.001,pkt:1,lsg:'3 · 520 = 1 560 €\n1 560 : 130 = 12 €',err:[['10.4','Rechne mit 3 Bussen, nicht mit 2,6.'],['8','Rechne mit 3 Bussen, nicht mit 2.'],['4','Das sind die Kosten für einen Bus. Es sind 3 Busse.']]},
+ {typ:'mc',text:'Für n Personen und p Plätze pro Bus wird [[n | p]] berechnet. n und p sind positive natürliche Zahlen. Welche Aussage ist immer richtig?',opts:['[[n | p]] ist eine rationale Zahl.','[[n | p]] ist eine natürliche Zahl.','[[n | p]] ist keine natürliche Zahl.','[[n | p]] ist größer als 1.'],
+  fb:['','Gegenbeispiel: 130 : 50 = 2,6.','Gegenbeispiel: 100 : 50 = 2.','Gegenbeispiel: 20 Personen, 50 Plätze ergibt 0,4.'],pkt:1,lsg:'Ein Bruch aus zwei ganzen Zahlen (Nenner nicht 0) ist immer rational. Für die anderen Aussagen gibt es Gegenbeispiele: 2,6, dann 2 und 0,4.'}],
+ hint:'Welche Zahlen sind für eine Anzahl von Bussen möglich?'},
+{id:'m1-zm-st-periode',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Neuntel',
+ text:'Dividiert man 1 durch 9, erhält man [[1 | 9]] = 0,[[.1]] = 0,1111… Damit lassen sich andere periodische Zahlen als Bruch schreiben.',teile:[
+ {text:'Schreib 0,[[.4]] = 0,4444… als Bruch.',f:'4/9',u:'',tol:0.0001,pkt:1,lsg:'0,4444… ist das Vierfache von 0,1111…, also 4 · [[1 | 9]] = [[4 | 9]].',err:[['4/10','[[4 | 10]] = 0,4 endet nach einer Stelle.'],['0.44','[[44 | 100]] = 0,44 endet. Gesucht ist ein Bruch mit dem Nenner 9.']]},
+ {text:'Schreib 2,[[.4]] = 2,4444… als Bruch.',f:'22/9',u:'',tol:0.0001,pkt:1,lsg:'2 + [[4 | 9]] = [[18 | 9]] + [[4 | 9]] = [[22 | 9]]',err:[['24/9','2 sind 18 Neuntel, nicht 20.'],['6/9','2 sind 18 Neuntel, nicht 2 Neuntel.'],['8/9','Hier wird addiert, nicht multipliziert.']]},
+ {typ:'mc',text:'Multipliziert man beide Seiten von [[1 | 9]] = 0,1111… mit 9, entsteht 0,9999… Welchen Wert hat diese Zahl?',opts:['genau 1','ein bisschen weniger als 1','ein bisschen mehr als 1','Sie hat keinen Wert, weil sie nie endet.'],
+  fb:['','Das vermuten viele. Links steht aber 9 · [[1 | 9]], und das ist genau 1.','Links steht 9 · [[1 | 9]].','Auch 0,3333… endet nie und hat den Wert [[1 | 3]].'],pkt:1,lsg:'9 · [[1 | 9]] = 1 und 9 · 0,1111… = 0,9999… Beide Seiten sind gleich, also ist 0,9999… = 1. Es ist nur eine andere Schreibweise.'},
+ {typ:'mc',text:'Welche Aussage über periodische Dezimalzahlen ist richtig?',opts:['Die Summe zweier periodischer Dezimalzahlen kann eine natürliche Zahl sein.','Periodische Dezimalzahlen sind irrational, weil sie nie enden.','Jede periodische Dezimalzahl ist kleiner als 1.','Die Summe zweier periodischer Dezimalzahlen ist immer periodisch und nie ganz.'],
+  fb:['','Sie sind Brüche, also rational. Irrational sind nur Zahlen, die weder enden noch periodisch werden.','Gegenbeispiel: 2,[[.4]].','Gegenbeispiel: 0,[[.3]] + 0,[[.6]] = 1.'],pkt:1,lsg:'0,[[.3]] + 0,[[.6]] = [[1 | 3]] + [[2 | 3]] = 1, und 1 ist natürlich.'}],
+ hint:'0,4444… ist viermal so groß wie 0,1111…'},
+/* --- Übung: Zahlenmengen (Hausübungspaket pk-m1-mengen) --- */
+{id:'m1-pk-zm-einordnen',typ:'einordnen',nest:true,m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Kleinste Zahlenmenge',text:'Ordne jede Zahl der kleinsten Zahlenmenge zu, zu der sie gehört.',
+ felder:[{t:'ℚ',n:'rationale Zahlen'},{t:'ℤ',n:'ganze Zahlen'},{t:'ℕ',n:'natürliche Zahlen'}],
+ karten:[['−1','ℤ'],['[[15 | 3]]','ℕ','[[15 | 3]] = 5.'],['[[3 | 15]]','ℚ','[[3 | 15]] = [[1 | 5]] ist nicht ganz.'],['(−4)²','ℕ','(−4)² = 16.'],['−4²','ℤ','−4² = −16.'],['√36','ℕ','6 · 6 = 36, also √36 = 6.'],['1,[[.2]]','ℚ','Periodische Zahlen sind rational.'],['5 − 5','ℕ','5 − 5 = 0, und 0 gehört zu ℕ.']],
+ hint:'Rechne jede Zahl zuerst aus.',
+ lsg:'[[15 | 3]] = 5, (−4)² = 16, √36 = 6 und 5 − 5 = 0 sind natürlich.\n−1 und −4² = −16 sind ganz.\n[[3 | 15]] = 0,2 und 1,[[.2]] sind rational, aber nicht ganz.'},
+{id:'m1-pk-zm-ordnen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Auf der Zahlengeraden',text:'Zwischen welchen zwei ganzen Zahlen, die direkt aufeinander folgen, liegt die Zahl?',
+ tab:[['Zahl','kleinere','größere'],['[[17 | 5]]','?3','?4'],['−2,3','?−3','?−2'],['−[[3 | 4]]','?−1','?0'],['√10','?3','?4']],gen:0,
+ fb:['17 : 5 = 3,4','','links von −2','','zwischen −1 und 0','','3 · 3 = 9','4 · 4 = 16'],
+ fe:{2:[['−2','−3 ist kleiner als −2. Links steht die kleinere Zahl.'],['2','Die Zahl ist negativ.']],3:[['−3','−3 ist kleiner als −2. Rechts steht die größere Zahl.']],4:[['0','−1 ist kleiner als 0.']],6:[['9','Such eine Zahl, deren Quadrat knapp unter 10 liegt: 3 · 3 = 9.']]},
+ hint:'Rechne in eine Dezimalzahl um und zeichne eine Zahlengerade. Bei √10: Welche Quadrate liegen knapp unter und knapp über 10?',
+ lsg:'[[17 | 5]] = 3,4 liegt zwischen 3 und 4.\n−2,3 liegt zwischen −3 und −2.\n−[[3 | 4]] = −0,75 liegt zwischen −1 und 0.\n3 · 3 = 9 und 4 · 4 = 16, also liegt √10 zwischen 3 und 4.'},
+{id:'m1-pk-zm-mitte',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Die Mitte finden',text:'Berechne die Zahl genau in der Mitte.',
+ formel:true,tab:[['a) zwischen −5 und 3','?−1'],['b) zwischen 1,2 und 1,3','?1,25'],['c) zwischen [[1 | 4]] und [[3 | 4]]','?1/2'],['d) zwischen [[1 | 3]] und [[1 | 2]]','?5/12'],['e) zwischen −[[1 | 2]] und [[1 | 4]]','?−1/8']],gen:0.0006,
+ fb:['−2 : 2','2,5 : 2','1 : 2','[[5 | 6]] : 2','−[[1 | 4]] : 2'],
+ fe:{0:[['−2','Das ist die Summe. Jetzt noch durch 2.'],['1','−5 + 3 = −2, das Ergebnis ist negativ.'],['4','−5 + 3 = −2, nicht 8.'],['−4','−5 + 3 = −2, nicht −8.']],1:[['2.5','Das ist die Summe. Jetzt noch durch 2.']],3:[['5/6','Das ist die Summe. Jetzt noch durch 2.'],['1/5','Bring beide Brüche auf Sechstel.'],['2/5','Bring beide Brüche auf Sechstel.']],4:[['−1/4','Das ist die Summe. Jetzt noch durch 2.'],['1/8','−[[2 | 4]] + [[1 | 4]] ist negativ.'],['3/8','Das Minus vor [[1 | 2]] gehört dazu.']]},
+ hint:'Beide Zahlen addieren, dann durch 2.',
+ lsg:'a) −2 : 2 = −1\nb) 2,5 : 2 = 1,25\nc) 1 : 2 = [[1 | 2]]\nd) [[2 | 6]] + [[3 | 6]] = [[5 | 6]], geteilt durch 2 ist [[5 | 12]]\ne) −[[2 | 4]] + [[1 | 4]] = −[[1 | 4]], geteilt durch 2 ist −[[1 | 8]]'},
+{id:'m1-pk-zm-zaehlen',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Zahlen abzählen',text:'Wie viele Zahlen sind es jeweils?',
+ tab:[['gesucht','Anzahl'],['natürliche Zahlen kleiner als 6','?6'],['ganze Zahlen zwischen −2,5 und 2,5','?5'],['ganze Zahlen mit Betrag kleiner als 4','?7'],['Zahlen aus ℤ⁺ kleiner als 6','?5']],gen:0,
+ fb:['0, 1, 2, 3, 4, 5','−2, −1, 0, 1, 2','−3 bis 3','1, 2, 3, 4, 5'],
+ fe:{0:[['5','Die 0 zählt mit.'],['7','6 ist nicht kleiner als 6.']],1:[['4','Die 0 zählt mit.']],2:[['4','Auch negative Zahlen haben einen Betrag kleiner als 4.'],['6','Die 0 zählt mit.'],['9','−4 und 4 haben den Betrag 4, also nicht kleiner als 4.']],3:[['6','Die 0 gehört nicht zu ℤ⁺.']]},
+ hint:'Schreib die Zahlen auf. Der Betrag ist der Abstand von 0.',
+ lsg:'0, 1, 2, 3, 4, 5: 6 Zahlen\n−2, −1, 0, 1, 2: 5 Zahlen\n−3, −2, −1, 0, 1, 2, 3: 7 Zahlen\n1, 2, 3, 4, 5: 5 Zahlen'},
+{id:'m1-pk-zm-zuord',typ:'zuord',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahl gesucht',text:'Ordne den beiden Beschreibungen jeweils die passende Zahl zu.',
+ paare:[['liegt in ℤ, aber nicht in ℕ','−[[18 | 6]]'],['liegt in ℚ, aber nicht in ℤ','−0,[[.9]] : 3']],extra:['(−3)²','−√3'],
+ hint:'Rechne aus. Im Selbsttest hast du gesehen, welchen Wert 0,[[.9]] hat.',
+ lsg:'−[[18 | 6]] = −3: ganz, aber nicht natürlich.\n−0,[[.9]] : 3 = −1 : 3 = −[[1 | 3]]: rational, aber nicht ganz.\n(−3)² = 9 ist natürlich, −√3 ist irrational.'},
+{id:'m1-pk-zm-mengen',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Beziehungen zwischen Mengen',text:'Zwischen Zahlenmengen bestehen bestimmte Beziehungen. Ein kleines Plus bedeutet: nur die positiven Zahlen. Welche zwei Aussagen sind wahr?',
+ opts:['ℤ⁺ ⊂ ℕ','ℕ ⊂ ℚ','ℚ ⊂ ℤ','ℤ ⊂ ℚ⁺','ℚ⁺ ⊂ ℕ'],
+ fb:['','','Gegenbeispiel: [[1 | 2]] liegt in ℚ, aber nicht in ℤ.','Gegenbeispiel: −1 liegt in ℤ, ist aber nicht positiv.','Gegenbeispiel: [[1 | 2]] ist positiv und rational, aber nicht natürlich.'],
+ hint:'Such zu jeder Aussage eine Zahl, die in der ersten Menge liegt, aber nicht in der zweiten.',
+ lsg:'ℤ⁺ = {1, 2, 3, …} liegt ganz in ℕ = {0, 1, 2, …} ✓\nJede natürliche Zahl n ist der Bruch [[n | 1]] ✓\nDie anderen scheitern an [[1 | 2]], −1 und [[1 | 2]].',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_710, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-zm-liegt',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zahlen den Mengen zuordnen',text:'Gegeben sind Aussagen zu Zahlen. Welche zwei Aussagen sind richtig?',
+ opts:['Die Zahl 0,[[.9]] liegt in ℕ.','Die Zahl −√16 liegt in ℤ.','Die Zahl −[[1 | 3]] liegt in ℤ, aber nicht in ℕ.','Die Zahl 0,9 liegt nicht in ℚ.','Die Zahl [[√2 | 2]] liegt in ℚ.'],
+ fb:['','','−[[1 | 3]] liegt zwischen −1 und 0, ist also nicht ganz.','0,9 = [[9 | 10]] ist rational.','Der Zähler √2 ist keine ganze Zahl. Die Hälfte einer irrationalen Zahl ist wieder irrational.'],
+ hint:'Welchen Wert haben 0,[[.9]] und √16?',
+ lsg:'0,[[.9]] = 1 ist natürlich ✓\n−√16 = −4 ist ganz ✓\n−[[1 | 3]] ist nicht ganz, 0,9 ist rational, [[√2 | 2]] ist irrational.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_397, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-zm-fliesen',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Fliesen verlegen',
+ text:'Eine Wand ist 3,30 m breit. Sie wird mit quadratischen Fliesen beklebt, die ohne Fuge nebeneinander liegen. Jede Fliese ist 20 cm breit.',teile:[
+ {text:'Wie viele ganze Fliesen passen in eine Reihe?',f:'16',u:'',tol:0.001,pkt:1,lsg:'330 : 20 = 16,5\nEs passen 16 ganze Fliesen.',err:[['16.5','Gefragt ist nach ganzen Fliesen, also nach einer natürlichen Zahl.'],['17','17 Fliesen wären 3,40 m breit.'],['165','Rechne zuerst beide Längen in cm um: 330 : 20.']]},
+ {text:'Wie breit ist der Streifen, der in der Reihe übrig bleibt (in cm)?',f:'10',u:'',tol:0.001,pkt:1,lsg:'16 · 20 = 320 cm\n330 − 320 = 10 cm',err:[['0.5','0,5 Fliesen sind 10 cm.'],['5','0,5 Fliesen sind die Hälfte von 20 cm.']]},
+ {typ:'mc',text:'Mit welcher Fliesenbreite geht sich eine Reihe genau aus, ohne eine Fliese zu schneiden?',opts:['15 cm','25 cm','12 cm','60 cm'],fb:['','330 : 25 = 13,2 ist keine natürliche Zahl.','330 : 12 = 27,5 ist keine natürliche Zahl.','330 : 60 = 5,5 ist keine natürliche Zahl.'],pkt:1,lsg:'330 : 15 = 22 ist eine natürliche Zahl.'}],
+ hint:'Rechne alles in Zentimeter um.'},
+{id:'m1-pk-zm-ungerade',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ2',gk:'AG 1.1',ti:'Drei Zahlen hintereinander',
+ text:'Anna addiert drei natürliche Zahlen, die direkt aufeinander folgen, zum Beispiel 4 + 5 + 6 = 15.',teile:[
+ {text:'Die Summe von drei solchen Zahlen ist 36. Wie heißt die kleinste der drei?',f:'11',u:'',tol:0.001,pkt:1,lsg:'Die mittlere Zahl ist 36 : 3 = 12.\nDie Zahlen sind 11, 12 und 13.',err:[['12','Das ist die mittlere Zahl.'],['13','Das ist die größte Zahl.']]},
+ {typ:'mc',text:'Die mittlere Zahl heißt n. Welcher Ausdruck gibt die Summe der drei Zahlen an?',opts:['3 · n','3 · n + 3','n + 3','3 · n + 1'],fb:['','Das wäre die Summe, wenn n die kleinste Zahl ist.','Es sind drei Zahlen, jede ungefähr so groß wie n.','Die kleinere hat um 1 weniger, die größere um 1 mehr. Das hebt sich auf.'],pkt:1,lsg:'(n − 1) + n + (n + 1) = 3 · n\nProbe: 4 + 5 + 6 = 15 = 3 · 5 ✓'},
+ {typ:'mc',text:'Welche Aussage gilt immer?',opts:['Die Summe dividiert durch 3 ist eine natürliche Zahl.','Die Summe dividiert durch 2 ist eine natürliche Zahl.','Die Summe ist eine ungerade Zahl.','Die Summe ist größer als 3.'],fb:['','Gegenbeispiel: 4 + 5 + 6 = 15, und 15 : 2 = 7,5.','Gegenbeispiel: 1 + 2 + 3 = 6.','Gegenbeispiel: 0 + 1 + 2 = 3.'],pkt:1,lsg:'Die Summe ist 3 · n. Durch 3 dividiert bleibt n, also immer eine natürliche Zahl.'}],
+ hint:'Was ist die Summe im Vergleich zur mittleren Zahl?'},
+/* --- Prozentrechnen: Lernpfad v-m1-prozent (M1) --- */
+/* Übung 1 */
+{id:'m1-pr1-um',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Prozent und Dezimalzahl',text:'Ergänze die Tabelle.',
+ tab:[['Prozent','Dezimalzahl'],['37 %','?0,37'],['5 %','?0,05'],['?80','0,8'],['?12,5','0,125'],['150 %','?1,5']],gen:0,
+ fb:['37 : 100','5 : 100','0,8 · 100','0,125 · 100','150 : 100'],
+ fe:{0:[['3.7','Durch 100, nicht durch 10.']],1:[['0.5','0,5 sind 50 %.']],2:[['8','0,8 sind 80 Hundertstel.']],3:[['125','Mal 100, das Komma rückt zwei Stellen.'],['1.25','Mal 100, das Komma rückt zwei Stellen.']],4:[['0.15','0,15 sind 15 %.'],['15','Durch 100, nicht durch 10.']]},
+ hint:'Prozent heißt Hundertstel: durch 100 oder mal 100. Gib Prozentzahlen ohne das Zeichen % ein.',
+ lsg:'37 % = 0,37\n5 % = 0,05\n0,8 = 80 %\n0,125 = 12,5 %\n150 % = 1,5'},
+{id:'m1-pr1-serie',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Im Kopf',text:'Rechne im Kopf.',
+ formel:true,tab:[['a) 10 % von 350 =','?35'],['b) 5 % von 350 =','?17,5'],['c) 25 % von 80 =','?20'],['d) 75 % von 200 =','?150'],['e) 1 % von 45 =','?0,45']],gen:0,
+ fb:['350 : 10','die Hälfte von 10 %','ein Viertel','drei Viertel','45 : 100'],
+ fe:{0:[['3.5','Das ist 1 %.']],1:[['70','5 % ist ein Zwanzigstel, nicht ein Fünftel.'],['1.75','5 % ist die Hälfte von 10 %.']],2:[['2','25 % ist ein Viertel.'],['3.2','25 % ist ein Viertel.']],3:[['50','Das ist erst ein Viertel, also 25 %.']],4:[['4.5','Das sind 10 %.']]},
+ hint:'10 % bekommst du mit „durch 10“, 1 % mit „durch 100“.',
+ lsg:'a) 35\nb) 17,5\nc) 80 : 4 = 20\nd) 200 : 4 · 3 = 150\ne) 0,45'},
+{id:'m1-pr1-gesucht',typ:'zuord',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Was ist gesucht?',text:'Ordne den beiden Fragen jeweils die richtige Rechnung zu.',
+ paare:[['40 % eines Kurses sind 12 Personen. Wie groß ist der Kurs?','12 : 0,4'],['12 von 40 Personen fehlen. Wie groß ist der Anteil?','12 : 40']],extra:['0,4 · 12','40 : 12'],
+ hint:'Frag zuerst: Was ist das Ganze, also 100 %?',
+ lsg:'Gesucht ist das Ganze: Teil durch Prozentsatz, 12 : 0,4 = 30 Personen.\nGesucht ist der Anteil: Teil durch Ganzes, 12 : 40 = 0,3 = 30 %.'},
+{id:'m1-pr1-text',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Zwei Situationen',
+ text:'Überlege jedes Mal zuerst, was das Ganze ist.',teile:[
+ {text:'Bei einem Test sind 7 von 35 Wörtern falsch. Wie viel Prozent sind falsch?',f:'20',u:'%',tol:0.001,pkt:1,lsg:'7 : 35 = 0,2 = 20 %',err:[['0.2','Das stimmt als Dezimalzahl. In Prozent sind es 20.'],['80','So viel Prozent sind richtig.'],['5','35 : 7 = 5: Du hast Ganzes durch Teil gerechnet.'],['25','Das Ganze sind alle 35 Wörter, nicht nur die richtigen.']]},
+ {text:'Eine Gemeinde bekommt vom Land 900 000 € für eine Schule. Das sind 45 % der Baukosten. Wie hoch sind die Baukosten (in €)?',f:'2000000',u:'',tol:0.0001,pkt:1,lsg:'1 % sind 900 000 : 45 = 20 000 €\n100 % sind 2 000 000 €',err:[['405000','900 000 € sind schon der Teil. Gesucht ist das Ganze.'],['20000','Das ist erst 1 %.'],['1305000','Die 45 % beziehen sich auf die ganzen Baukosten, nicht auf 900 000 €.']]}],
+ hint:'Prozentsatz: Teil durch Ganzes. Ganzes: über 1 % rechnen.'},
+/* Übung 2 */
+{id:'m1-pr2-faktor',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Faktoren finden',text:'Schreib zu jeder Änderung den Faktor.',
+ tab:[['Änderung','Faktor'],['+ 30 %','?1,3'],['− 30 %','?0,7'],['+ 4 %','?1,04'],['− 1,5 %','?0,985'],['sinkt auf 40 %','?0,4']],gen:0,
+ fb:['100 % + 30 %','100 % − 30 %','100 % + 4 %','100 % − 1,5 %','auf 40 %: Es bleiben 40 %'],
+ fe:{0:[['0.3','Das ist nur die Änderung. Der alte Wert (1) kommt dazu.']],1:[['0.3','Um 30 % weniger heißt: 70 % bleiben.'],['−0.3','Der Faktor sagt, wie viel bleibt: 100 % − 30 %.'],['1.3','Der Preis sinkt, der Faktor muss kleiner als 1 sein.']],2:[['1.4','4 % sind 0,04, nicht 0,4.']],3:[['0.85','1,5 % sind 0,015, nicht 0,15.'],['1.015','Der Wert sinkt, der Faktor muss kleiner als 1 sein.']],4:[['0.6','„Auf 40 %“ heißt: 40 % bleiben. Um 60 % sinkt der Wert.']]},
+ hint:'Wie viel Prozent vom alten Wert sind es nachher?',
+ lsg:'+ 30 %: 1,3\n− 30 %: 0,7\n+ 4 %: 1,04\n− 1,5 %: 0,985\nauf 40 %: 0,4'},
+{id:'m1-pr2-preis',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Vom Einkauf zum Verkauf',
+ text:'Ein Elektrogeschäft kauft einen Fernseher um 500 € ein. Für Kosten und Gewinn schlägt es 30 % auf. Dann kommen noch 20 % Umsatzsteuer dazu.',teile:[
+ {text:'Wie viel Euro kostet der Fernseher nach dem Aufschlag von 30 %, noch ohne Steuer?',f:'650',u:'',tol:0.0001,pkt:1,lsg:'500 · 1,3 = 650 €',err:[['150','Das ist nur der Aufschlag.'],['530','30 % sind nicht 30 €.']]},
+ {text:'Wie hoch ist der Verkaufspreis mit Steuer (in €)?',f:'780',u:'',tol:0.0001,pkt:1,lsg:'650 · 1,2 = 780 €',err:[['750','Die 20 % werden vom Preis nach dem Aufschlag berechnet, also von 650 €.'],['600','Hier fehlt der Aufschlag von 30 %.'],['130','Das ist nur die Steuer.']]}],
+ hint:'Rechne jede Änderung mit einem Faktor.'},
+{id:'m1-pr2-luecke',typ:'luecke',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Faktor deuten',text:'Der Wert eines Autos wird jedes Jahr mit 0,88 multipliziert. Er sinkt also jedes Jahr {{um 12 %|um 88 %|um 0,88 %}}. Der Wert vor einem Jahr war {{der heutige Wert dividiert durch 0,88|der heutige Wert mal 1,12|der heutige Wert mal 0,88}}.',
+ fb:['0,88 = 88 % bleiben, also fallen 12 % weg.','Zurück heißt: durch den Faktor dividieren. Mal 1,12 ist nicht dasselbe, weil sich die 12 % auf den alten Wert beziehen.'],
+ hint:'Probier es mit einem Wert von 10 000 €.',
+ lsg:'Faktor 0,88: Es bleiben 88 %, der Wert sinkt um 12 %.\nneu = alt · 0,88, also alt = neu : 0,88\nProbe: 10 000 · 0,88 = 8 800. Zurück: 8 800 : 0,88 = 10 000, aber 8 800 · 1,12 = 9 856.'},
+{id:'m1-pr2-zurueck',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Alter und neuer Wert',text:'Ergänze die fehlenden Werte.',
+ tab:[['alt','Änderung','neu'],['60 €','− 15 %','?51'],['?300','+ 10 %','330 €'],['?80','− 25 %','60 €'],['?50','+ 20 %','60 €']],gen:0,
+ fb:['60 · 0,85','330 : 1,1','60 : 0,75','60 : 1,2'],
+ fe:{0:[['9','Das ist nur der Abzug.'],['45','15 % sind nicht 15 €.']],1:[['297','Zurück heißt: durch 1,1 dividieren. 10 % von 330 sind zu viel.'],['363','Gesucht ist der alte Wert, er muss kleiner sein.']],2:[['75','Zurück heißt: durch 0,75 dividieren. Die 25 % beziehen sich auf den alten Wert.'],['45','Gesucht ist der alte Wert, er muss größer sein.']],3:[['48','Zurück heißt: durch 1,2 dividieren. Die 20 % beziehen sich auf den alten Wert.'],['72','Gesucht ist der alte Wert, er muss kleiner sein.']]},
+ hint:'Vorwärts: mal Faktor. Zurück: durch Faktor.',
+ lsg:'60 · 0,85 = 51 €\n330 : 1,1 = 300 €\n60 : 0,75 = 80 €\n60 : 1,2 = 50 €'},
+/* Übung 3 */
+{id:'m1-pr3-relativ',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AN 1.1',ti:'Absolut und relativ',text:'Berechne beide Änderungen. Sinkt der Wert, ist die Änderung negativ.',
+ tab:[['von … auf','absolut (€)','relativ (%)'],['50 auf 60','?10','?20'],['60 auf 45','?−15','?−25'],['200 auf 500','?300','?150']],gen:0,
+ fb:['60 − 50','10 : 50','45 − 60','−15 : 60','500 − 200','300 : 200'],
+ fe:{1:[['0.2','Das stimmt als Dezimalzahl. In Prozent sind es 20.'],['10','10 € sind nicht 10 %. Rechne 10 : 50.'],['120','Der neue Wert ist 120 % vom alten. Die Änderung ist um 100 % kleiner.']],2:[['15','Der Wert sinkt, die Änderung ist negativ.']],3:[['25','Der Wert sinkt, die Änderung ist negativ.'],['−33.33','Dividiere durch den alten Wert 60, nicht durch 45.'],['−0.25','Das stimmt als Dezimalzahl. In Prozent sind es −25.'],['75','Der neue Wert ist 75 % vom alten. Gefragt ist die Änderung.']],5:[['250','Der neue Wert ist 250 % vom alten. Die Änderung ist um 100 % kleiner.'],['60','Dividiere durch den alten Wert 200, nicht durch 500.'],['1.5','Das stimmt als Dezimalzahl. In Prozent sind es 150.']]},
+ hint:'Relativ: Änderung durch alten Wert, dann mal 100.',
+ lsg:'60 − 50 = 10 und 10 : 50 = 0,2 = 20 %\n45 − 60 = −15 und −15 : 60 = −0,25 = −25 %\n500 − 200 = 300 und 300 : 200 = 1,5 = 150 %'},
+{id:'m1-pr3-kette',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Zweimal billiger',
+ text:'Ein Sofa kostet 1 000 €. Es wird zuerst um 10 % und dann noch einmal um 5 % billiger.',teile:[
+ {text:'Wie viel Euro kostet das Sofa am Ende?',f:'855',u:'',tol:0.0001,pkt:1,lsg:'1 000 · 0,9 · 0,95 = 855 €',err:[['850','Die 5 % werden von 900 € berechnet, nicht von 1 000 €.'],['900','Das ist der Preis nach der ersten Änderung.']]},
+ {text:'Um wie viel Prozent ist es insgesamt billiger geworden?',f:'14.5',u:'%',tol:0.0001,pkt:1,lsg:'0,9 · 0,95 = 0,855\n100 % − 85,5 % = 14,5 %',err:[['15','Prozentsätze darf man nicht addieren. Multipliziere die Faktoren.'],['85.5','So viel Prozent bleiben übrig.']]},
+ {typ:'mc',text:'Zuerst − 5 %, dann − 10 %: Was ändert sich am Endpreis?',opts:['Nichts, er bleibt gleich.','Er ist höher.','Er ist niedriger.','Das hängt vom Anfangspreis ab.'],fb:['','0,95 · 0,9 ist gleich 0,9 · 0,95.','0,95 · 0,9 ist gleich 0,9 · 0,95.','Der Gesamtfaktor ist immer 0,855.'],pkt:1,lsg:'0,95 · 0,9 = 0,9 · 0,95 = 0,855: Beim Multiplizieren ist die Reihenfolge egal.'}],
+ hint:'Multipliziere die Faktoren 0,9 und 0,95.'},
+{id:'m1-pr3-punkte',typ:'luecke',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AN 1.1',ti:'Prozent oder Prozentpunkte?',text:'Der Zinssatz für einen Kredit steigt von 2 % auf 3 %. Das ist eine Erhöhung um {{1 Prozentpunkt|1 Prozent|3 Prozentpunkte}}. Relativ zum alten Zinssatz ist das eine Erhöhung um {{50 %|33,3 %|1 %}}.',
+ fb:['Der Unterschied zweier Prozentsätze wird in Prozentpunkten angegeben.','1 : 2 = 0,5. Dividiere durch den alten Zinssatz.'],
+ hint:'Unterschied: 3 − 2. Relativ: Unterschied durch alten Wert.',
+ lsg:'3 % − 2 % = 1 Prozentpunkt\n1 : 2 = 0,5 = 50 %: Die Zinsen werden um die Hälfte teurer.'},
+{id:'m1-pr3-param',typ:'mc',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Mit Buchstaben',text:'Eine Ware kostet P Euro. Der Preis wird um p % gesenkt. Mit welchem Ausdruck berechnet man den neuen Preis?',
+ opts:['P · (1 − [[p | 100]])','P − [[p | 100]]','P · [[p | 100]]','P · (1 − p)','P : (1 + [[p | 100]])'],
+ fb:['','Hier wird nur ein kleiner Bruchteil eines Euros abgezogen. Es fehlt „mal P“.','Das ist nur der Rabatt, nicht der neue Preis.','p ist zum Beispiel 20, nicht 0,2. Es fehlt „durch 100“.','Probier P = 100 und p = 20: Das wären 83,33 € statt 80 €.'],
+ hint:'Setz P = 100 und p = 20 ein. Es müssen 80 € herauskommen.',
+ lsg:'Es bleiben 100 % − p % = 1 − [[p | 100]] vom alten Preis.\nProbe: 100 · (1 − 0,2) = 80 ✓'},
+/* Selbsttest */
+{id:'m1-pr-st-2aus5',typ:'mc',n:2,m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Aussagen über Prozente',text:'Welche zwei Aussagen sind richtig?',
+ opts:['Steigt ein Preis um 100 %, dann verdoppelt er sich.','Wird ein Wert mit 1,07 multipliziert, dann steigt er um 7 %.','Steigt ein Preis um 50 % und sinkt danach um 50 %, dann ist er wieder so hoch wie am Anfang.','Sinkt ein Preis auf 25 %, dann ist er um 25 % gesunken.','Steigt ein Preis zweimal um 5 %, dann steigt er insgesamt um 10 %.'],
+ fb:['','','1,5 · 0,5 = 0,75: Er ist um 25 % niedriger.','Auf 25 % heißt: um 75 % gesunken.','1,05 · 1,05 = 1,1025: Er steigt um 10,25 %.'],
+ hint:'Rechne mit Faktoren und einem Preis von 100 €.',
+ lsg:'+ 100 %: Faktor 2 ✓\nFaktor 1,07 = 100 % + 7 % ✓\n1,5 · 0,5 = 0,75; auf 25 % ist um 75 % weniger; 1,05² = 1,1025.'},
+{id:'m1-pr-st-kleid',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Kleidungsstück',text:'Am Ende des Jahres 2017 lag der Preis eines bestimmten Kleidungsstücks bei € 49,90. Damit war es um 17,8 % teurer als zu Beginn des Jahres 2017. Berechne, um welchen Geldbetrag (in €) das Kleidungsstück im Laufe des Jahres 2017 teurer geworden ist. Runde auf Cent.',
+ f:'49.9-49.9/1.178',u:'',tol:0.002,
+ err:[['8.88','Du hast 17,8 % vom neuen Preis berechnet. Die 17,8 % beziehen sich auf den alten Preis.'],['42.36','Das ist der alte Preis. Gefragt ist der Unterschied.'],['41.02','Zurück zum alten Preis kommst du mit einer Division durch 1,178.']],
+ hint:'Berechne zuerst den alten Preis: neu : Faktor.',
+ lsg:'alter Preis: 49,90 : 1,178 = 42,359… €\nUnterschied: 49,90 − 42,359… ≈ 7,54 €',
+ quelle:'Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_831), Aufforderung umformuliert. Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pr-st-flug',typ:'mc',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Flugtickets',text:'Ein Fünftel der Tickets für einen bestimmten Flug wird an Privatpersonen vergeben, der Rest an Reiseunternehmen. Jedes Ticket für ein Reiseunternehmen ist um 5 % billiger als ein Ticket für eine Privatperson. Die Variable x gibt den Preis pro Ticket für eine Privatperson an. Mit welchem Ausdruck berechnet man den durchschnittlichen Preis pro Ticket?',
+ opts:['[[1 | 5]] · x + [[4 | 5]] · 0,95 · x','[[1 | 5]] · x + [[4 | 5]] · 0,05 · x','[[1 | 5]] · x + 0,95 · x','[[4 | 5]] · x + [[1 | 5]] · 0,95 · x','[[1 | 2]] · (x + 0,95 · x)'],
+ fb:['','0,05 · x ist nur der Rabatt. Der Preis ist 0,95 · x.','Nur [[4 | 5]] der Tickets haben den billigeren Preis.','Hier sind die Anteile vertauscht: Privatpersonen haben nur ein Fünftel.','Das gilt nur, wenn beide Gruppen gleich viele Tickets haben.'],
+ hint:'Stell dir 5 Tickets vor: 1 zum Preis x, 4 billiger.',
+ lsg:'Der Rest sind [[4 | 5]] der Tickets, sie kosten 0,95 · x.\nDurchschnitt: [[1 | 5]] · x + [[4 | 5]] · 0,95 · x = 0,96 · x\nProbe mit x = 100: (100 + 4 · 95) : 5 = 96 ✓',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_1269), als Auswahlaufgabe adaptiert. Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pr-st-gehalt',typ:'teile',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ2',gk:'AG 2.1, AN 1.1',ti:'Gehalt und Preise',
+ text:'Milas Gehalt steigt von 2 000 € auf 2 100 € im Monat. In derselben Zeit steigen die Preise im Durchschnitt um 8 %.',teile:[
+ {text:'Um wie viel Prozent steigt das Gehalt?',f:'5',u:'%',tol:0.001,pkt:1,lsg:'(2 100 − 2 000) : 2 000 = 0,05 = 5 %',err:[['100','Das ist die absolute Änderung in Euro.'],['4.76','Dividiere durch das alte Gehalt, nicht durch das neue.'],['105','Das neue Gehalt ist 105 % vom alten. Die Änderung ist 5 %.'],['0.05','Das stimmt als Dezimalzahl. In Prozent sind es 5.']]},
+ {text:'Wie hoch müsste das neue Gehalt sein, damit es genauso stark steigt wie die Preise (in €)?',f:'2160',u:'',tol:0.0001,pkt:1,lsg:'2 000 · 1,08 = 2 160 €',err:[['2268','Rechne vom alten Gehalt aus, also von 2 000 €.'],['160','Das ist nur die Erhöhung.'],['2008','8 % sind nicht 8 €.']]},
+ {typ:'mc',text:'Im nächsten Jahr steigt das Gehalt noch einmal um 5 %. Welche Aussage ist richtig?',opts:['Die zweite Erhöhung beträgt mehr Euro als die erste.','Beide Erhöhungen betragen gleich viele Euro.','Insgesamt ist das Gehalt um genau 10 % gestiegen.','Die zweite Erhöhung beträgt weniger Euro als die erste.'],
+  fb:['','5 % werden jetzt von 2 100 € berechnet, nicht von 2 000 €.','1,05 · 1,05 = 1,1025, also um 10,25 %.','Der Grundwert ist größer geworden.'],pkt:1,lsg:'5 % von 2 100 € sind 105 €, die erste Erhöhung betrug 100 €.'}],
+ hint:'Frag bei jedem Prozentsatz: Prozent wovon?'},
+{id:'m1-pr-st-aktion',typ:'teile',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Rabattaktion',
+ text:'Ein Möbelhaus wirbt: „Wir schenken dir die 20 % Umsatzsteuer!“ Ein Tisch kostet normal 360 €, darin sind 20 % Umsatzsteuer schon enthalten.',teile:[
+ {text:'Wie viel kostet der Tisch ohne Umsatzsteuer (in €)?',f:'300',u:'',tol:0.0001,pkt:1,lsg:'360 € sind 120 %.\n360 : 1,2 = 300 €',err:[['288','Die 20 % beziehen sich auf den Preis ohne Steuer, nicht auf 360 €.'],['60','Das ist die Steuer.'],['432','Die Steuer ist in den 360 € schon enthalten.']]},
+ {text:'Um wie viel Prozent ist der Tisch dadurch billiger als normal? Runde auf eine Nachkommastelle.',f:'50/3',u:'%',tol:0.004,pkt:1,lsg:'(360 − 300) : 360 = 60 : 360 = 0,1666…\nalso rund 16,7 %',err:[['20','60 € verglichen mit dem normalen Preis von 360 €: 60 : 360.'],['83.3','So viel Prozent des normalen Preises zahlst du noch.'],['60','Das ist die Ersparnis in Euro.']]},
+ {typ:'mc',text:'Ein Konkurrent gibt auf denselben Tisch 20 % Rabatt vom normalen Preis. Wo ist der Tisch billiger?',opts:['beim Konkurrenten, um 12 €','im Möbelhaus, um 12 €','Es ist überall gleich viel.','beim Konkurrenten, um 60 €'],fb:['','360 · 0,8 = 288 €, im Möbelhaus sind es 300 €.','20 % von 360 € sind 72 €, die Steuer beträgt nur 60 €.','60 € ist die Steuer. Vergleiche 288 € und 300 €.'],pkt:1,lsg:'Konkurrent: 360 · 0,8 = 288 €\nMöbelhaus: 300 €\nDer Unterschied beträgt 12 €.'},
+ {typ:'mc',text:'Der normale Preis eines anderen Möbelstücks ist N Euro inklusive 20 % Umsatzsteuer. Mit welchem Ausdruck berechnet man die enthaltene Steuer?',opts:['N − [[N | 1,2]]','0,2 · N','[[N | 1,2]]','N − 0,8 · N'],fb:['','Die 20 % beziehen sich auf den Preis ohne Steuer, nicht auf N.','Das ist der Preis ohne Steuer.','Das ist dasselbe wie 0,2 · N, also 20 % vom falschen Grundwert.'],pkt:1,lsg:'Preis ohne Steuer: [[N | 1,2]]\nSteuer: N − [[N | 1,2]]\nProbe: 360 − 300 = 60 ✓'}],
+ hint:'360 € sind 120 % des Preises ohne Steuer.'},
+/* --- Übung: Prozentrechnen (Hausübungspaket pk-m1-prozent) --- */
+{id:'m1-pk-pr-serie',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Prozente im Kopf',text:'Berechne.',
+ formel:true,tab:[['a) 20 % von 45 =','?9'],['b) 3 % von 600 =','?18'],['c) 12 % von 50 =','?6'],['d) 150 % von 30 =','?45'],['e) 0,5 % von 800 =','?4']],gen:0,
+ fb:['ein Fünftel','1 % sind 6','50 % von 12 ist gleich viel','30 + 15','die Hälfte von 1 %'],
+ fe:{0:[['2.25','20 % ist ein Fünftel, nicht ein Zwanzigstel.'],['90','20 % ist ein Fünftel, nicht mal 2.']],1:[['180','Das sind 30 %.'],['200','3 % sind 3 Hundertstel, nicht ein Drittel.']],2:[['60','Das wären 120 %.']],3:[['15','Das sind 50 %. 100 % kommen noch dazu.']],4:[['40','Das sind 5 %.'],['400','0,5 % ist die Hälfte von einem Prozent, nicht die Hälfte vom Ganzen.']]},
+ hint:'Berechne zuerst 10 % oder 1 %.',
+ lsg:'a) 45 : 5 = 9\nb) 3 · 6 = 18\nc) 0,12 · 50 = 6\nd) 1,5 · 30 = 45\ne) 1 % sind 8, die Hälfte ist 4'},
+{id:'m1-pk-pr-tabelle',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Teil, Ganzes, Prozentsatz',text:'Ergänze in jeder Zeile den fehlenden Wert.',
+ tab:[['Ganzes','Prozent','Teil'],['250','8 %','?20'],['40','?35','14'],['?500','6 %','30'],['?64','125 %','80']],gen:0,
+ fb:['0,08 · 250','14 : 40','30 : 0,06','80 : 1,25'],
+ fe:{0:[['2','1 % sind 2,5. Das mal 8.'],['200','8 % sind 0,08, nicht 0,8.']],1:[['0.35','Das stimmt als Dezimalzahl. In Prozent sind es 35.'],['5.6','Rechne Teil durch Ganzes.']],2:[['1.8','30 ist schon der Teil. Gesucht ist das Ganze.'],['5','Das ist 1 %.']],3:[['100','80 sind 125 %. Rechne 80 : 1,25.'],['60','Die 25 % beziehen sich auf das Ganze, nicht auf 80.']]},
+ hint:'Teil = Prozentsatz mal Ganzes.',
+ lsg:'0,08 · 250 = 20\n14 : 40 = 0,35 = 35 %\n30 : 0,06 = 500\n80 : 1,25 = 64'},
+{id:'m1-pk-pr-faktor',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Faktor und Änderung',text:'Wie groß ist die Änderung in Prozent? Sinkt der Wert, schreib ein Minus.',
+ tab:[['Faktor','Änderung in %'],['1,35','?35'],['0,92','?−8'],['1,005','?0,5'],['3','?200'],['1,1 · 0,9','?−1']],gen:0,
+ fb:['135 % − 100 %','92 % − 100 %','100,5 % − 100 %','300 % − 100 %','0,99'],
+ fe:{0:[['135','Der Wert ist 135 % vom alten. Die Änderung ist um 100 % kleiner.']],1:[['8','Der Faktor ist kleiner als 1: Der Wert sinkt.'],['92','92 % bleiben. Gefragt ist die Änderung.'],['−92','92 % bleiben. Gefragt ist die Änderung.']],2:[['5','0,005 sind 0,5 %.'],['0.005','Mal 100 für Prozent.']],3:[['300','Der Wert ist 300 % vom alten. Die Änderung ist um 100 % kleiner.'],['3','Faktor 3 heißt verdreifacht.']],4:[['0','1,1 · 0,9 = 0,99, nicht 1.'],['1','0,99 ist kleiner als 1: Der Wert sinkt.'],['99','99 % bleiben. Gefragt ist die Änderung.']]},
+ hint:'Zieh vom Faktor 1 ab und rechne in Prozent um.',
+ lsg:'1,35: + 35 %\n0,92: − 8 %\n1,005: + 0,5 %\n3: + 200 %\n1,1 · 0,9 = 0,99: − 1 %'},
+{id:'m1-pk-pr-erde',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Wasser und Land',
+ text:'Die Erdoberfläche ist rund 510 Millionen km² groß. 71 % davon sind Wasser, der Rest ist Land.',teile:[
+ {text:'Wie viele Millionen km² sind Land? Runde auf ganze Millionen.',f:'147.9',u:'',tol:0.004,pkt:1,lsg:'100 % − 71 % = 29 %\n0,29 · 510 = 147,9, also rund 148 Millionen km²',err:[['362','Das ist die Wasserfläche.'],['362.1','Das ist die Wasserfläche.'],['29','Das ist der Anteil in Prozent.']]},
+ {text:'Österreich ist rund 84 000 km² groß. Eine Wiese von 420 km² ist wie viel Prozent davon?',f:'0.5',u:'%',tol:0.001,pkt:1,lsg:'420 : 84 000 = 0,005 = 0,5 %',err:[['0.005','Das stimmt als Dezimalzahl. In Prozent sind es 0,5.'],['5','420 : 84 000 = 0,005, das sind 0,5 %.'],['200','Du hast Ganzes durch Teil gerechnet.']]}],
+ hint:'Der Rest auf 100 % ist Land.'},
+{id:'m1-pk-pr-benzin',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AN 1.1',ti:'Benzin hin und zurück',
+ text:'Ein Liter Benzin kostet im Jänner 1,60 €. Bis Juni steigt der Preis auf 2,00 €, im Dezember kostet der Liter wieder 1,60 €.',teile:[
+ {text:'Um wie viel Prozent steigt der Preis von Jänner bis Juni?',f:'25',u:'%',tol:0.001,pkt:1,lsg:'0,40 : 1,60 = 0,25 = 25 %',err:[['20','Dividiere durch den alten Preis 1,60 €.'],['40','40 Cent sind nicht 40 %.']]},
+ {text:'Um wie viel Prozent sinkt der Preis von Juni bis Dezember? Gib die Zahl ohne Minus ein.',f:'20',u:'%',tol:0.001,pkt:1,lsg:'0,40 : 2,00 = 0,2 = 20 %',err:[['25','Der alte Preis ist jetzt 2,00 €.'],['40','40 Cent sind nicht 40 %.']]}],
+ hint:'Welcher Preis ist jeweils der alte?'},
+{id:'m1-pk-pr-steuer',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Mit und ohne Steuer',
+ text:'Bei einer Handwerkerrechnung kommen 20 % Umsatzsteuer dazu.',teile:[
+ {text:'Die Arbeit kostet ohne Steuer 450 €. Wie hoch ist die Rechnung mit Steuer (in €)?',f:'540',u:'',tol:0.0001,pkt:1,lsg:'450 · 1,2 = 540 €',err:[['90','Das ist nur die Steuer.'],['470','20 % sind nicht 20 €.']]},
+ {text:'Eine andere Rechnung beträgt mit Steuer 300 €. Wie viel Euro davon sind Steuer?',f:'50',u:'',tol:0.0001,pkt:1,lsg:'ohne Steuer: 300 : 1,2 = 250 €\nSteuer: 300 − 250 = 50 €',err:[['60','Die 20 % beziehen sich auf den Betrag ohne Steuer, nicht auf 300 €.'],['250','Das ist der Betrag ohne Steuer.'],['240','300 · 0,8 ist nicht der Betrag ohne Steuer. Dividiere durch 1,2.']]}],
+ hint:'Mit Steuer sind es 120 % des Betrags ohne Steuer.'},
+{id:'m1-pk-pr-zuord',typ:'zuord',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Text und Ausdruck',text:'Der alte Preis ist a Euro. Ordne den beiden Beschreibungen den passenden Ausdruck für den neuen Preis zu.',
+ paare:[['Der Preis steigt um 3 % und sinkt dann um 3 %.','a · 1,03 · 0,97'],['Der Preis sinkt um 30 %.','a · 0,7']],extra:['a · 0,3','a · 1,3 · 0,7'],
+ hint:'3 % sind 0,03 und 30 % sind 0,3.',
+ lsg:'+ 3 %: Faktor 1,03, dann − 3 %: Faktor 0,97.\n− 30 %: Faktor 0,7.\na · 0,3 wäre „sinkt auf 30 %“, a · 1,3 · 0,7 wäre zuerst + 30 %, dann − 30 %.'},
+{id:'m1-pk-pr-2aus5',typ:'mc',n:2,m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwei Preisänderungen',text:'Ein Preis P wird zuerst um 25 % erhöht und dann um 20 % gesenkt. Welche zwei Aussagen sind richtig?',
+ opts:['Der Endpreis ist gleich hoch wie P.','Vertauscht man die beiden Änderungen, ändert sich der Endpreis nicht.','Der Endpreis ist um 5 % höher als P.','Der Endpreis ist 1,25 · 0,2 · P.','Der Preis nach der ersten Änderung ist 0,25 · P.'],
+ fb:['','','Prozentsätze darf man nicht einfach verrechnen: 1,25 · 0,8 = 1.','− 20 % heißt Faktor 0,8.','+ 25 % heißt Faktor 1,25.'],
+ hint:'Rechne mit P = 100 €.',
+ lsg:'1,25 · 0,8 = 1: Der Endpreis ist wieder P ✓\n0,8 · 1,25 = 1,25 · 0,8 ✓'},
+{id:'m1-pk-pr-miete',typ:'teile',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ2',gk:'AG 2.1, AN 1.1',ti:'Miete und Einkommen',
+ text:'Familie Huber hat ein Einkommen von 3 000 € im Monat. Die Miete beträgt 900 €.',teile:[
+ {text:'Wie viel Prozent des Einkommens gibt die Familie für die Miete aus?',f:'30',u:'%',tol:0.001,pkt:1,lsg:'900 : 3 000 = 0,3 = 30 %',err:[['0.3','Das stimmt als Dezimalzahl. In Prozent sind es 30.'],['3.33','Du hast Ganzes durch Teil gerechnet.']]},
+ {text:'Die Miete steigt um 6 %, das Einkommen um 2 %. Wie viel Prozent des Einkommens gibt die Familie dann für die Miete aus? Runde auf eine Nachkommastelle.',f:'95400/3060',u:'%',tol:0.002,pkt:1,lsg:'Miete: 900 · 1,06 = 954 €\nEinkommen: 3 000 · 1,02 = 3 060 €\n954 : 3 060 = 0,3117…, also rund 31,2 %',err:[['34','Man darf 6 % − 2 % nicht zu 30 % dazuzählen.'],['31.8','Auch das Einkommen ist gestiegen, auf 3 060 €.'],['36','6 % mehr Miete heißt nicht 6 Prozentpunkte mehr.']]},
+ {typ:'mc',text:'Um wie viel ist der Anteil der Miete am Einkommen ungefähr gestiegen?',opts:['um 1,2 Prozentpunkte','um 1,2 %','um 4 Prozentpunkte','um 6 %'],fb:['','Von 30 % auf 31,2 % sind relativ 1,2 : 30 = 4 %.','4 % ist ungefähr die relative Änderung des Anteils, nicht der Unterschied in Prozentpunkten.','Um 6 % ist die Miete gestiegen, nicht der Anteil.'],pkt:1,lsg:'31,2 % − 30 % = 1,2 Prozentpunkte'}],
+ hint:'Berechne zuerst die neue Miete und das neue Einkommen.'},
+{id:'m1-pk-pr-verein',typ:'teile',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Mitglieder eines Vereins',
+ text:'Ein Sportverein hat 400 Mitglieder. 35 % davon sind unter 18 Jahre alt.',teile:[
+ {text:'Wie viele Mitglieder sind 18 Jahre oder älter?',f:'260',u:'',tol:0.0001,pkt:1,lsg:'100 % − 35 % = 65 %\n0,65 · 400 = 260',err:[['140','Das sind die Mitglieder unter 18.'],['65','Das ist der Anteil in Prozent.']]},
+ {text:'Im nächsten Jahr kommen 100 neue Mitglieder dazu, alle unter 18. Wie viel Prozent der Mitglieder sind dann unter 18?',f:'48',u:'%',tol:0.001,pkt:1,lsg:'unter 18: 140 + 100 = 240\ninsgesamt: 500\n240 : 500 = 0,48 = 48 %',err:[['60','Auch die Gesamtzahl steigt: Es sind 500 Mitglieder.'],['28','Die neuen Mitglieder sind auch unter 18: 140 + 100.'],['0.48','Das stimmt als Dezimalzahl. In Prozent sind es 48.']]},
+ {typ:'mc',text:'Ein anderer Verein hat M Mitglieder, davon sind p % unter 18. Mit welchem Ausdruck berechnet man die Zahl der Mitglieder, die 18 oder älter sind?',opts:['M · (1 − [[p | 100]])','M − p','M · [[p | 100]]','[[M | 1 − p]]'],fb:['','p ist ein Prozentsatz und keine Anzahl.','Das sind die Mitglieder unter 18.','Hier wird mit dem Anteil multipliziert, nicht dividiert.'],pkt:1,lsg:'Der Anteil ist 100 % − p % = 1 − [[p | 100]].\nProbe: 400 · (1 − 0,35) = 260 ✓'}],
+ hint:'Was ist bei jeder Frage das Ganze?'},
 /* ===== M2 ===== */
-{id:'m-p-rabatt',stufe:'training',m:2,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
-{id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:2,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
+{id:'m-p-rabatt',stufe:'training',m:1,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
+{id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:1,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
 {id:'m-pot-regeln',stufe:'basis',typ:'luecke',m:2,th:'Potenzen',ti:'Rechenregeln für Potenzen',text:'a³ · a⁴ = {{a⁷|a¹²|2a⁷}}. (a²)³ = {{a⁶|a⁵|a⁸}}. a⁵ : a² = {{a³|a⁷|a^2,5}}. a⁰ = {{1|0|a}} (für a ≠ 0).',hint:'Gleiche Basis: beim Multiplizieren Hochzahlen addieren, beim Dividieren subtrahieren. Potenz einer Potenz: Hochzahlen multiplizieren.',lsg:'a³ · a⁴ = a³⁺⁴ = a⁷; (a²)³ = a²·³ = a⁶; a⁵ : a² = a⁵⁻² = a³; a⁰ = 1.'},
 {id:'m-pot-gleitkomma',stufe:'basis',typ:'mc',m:2,th:'Potenzen',ti:'Gleitkommadarstellung',text:'Wie schreibt man 0,00045 in Gleitkommadarstellung?',opts:['4,5 · 10⁻⁴','4,5 · 10⁴','4,5 · 10⁻³','0,45 · 10⁻²'],fb:['','Eine positive Hochzahl ergibt eine große Zahl (45 000).','Zähle nach: Das Komma wandert vier Stellen nach rechts.','0,45 · 10⁻² = 0,0045, also zehnmal zu groß.'],hint:'Um wie viele Stellen musst du das Komma verschieben, bis vor dem Komma genau eine Ziffer ungleich 0 steht?',lsg:'0,00045 = 4,5 · 0,0001 = 4,5 · 10⁻⁴.'},
 {id:'m-form-trapez',stufe:'basis',typ:'mc',m:2,th:'Formelumwandlungen',ti:'Formel nach h umformen',text:'Die Flächenformel des Trapezes A = [[(a + c) · h | 2]] soll nach h umgeformt werden. Was ist richtig?',opts:['h = [[2A | a + c]]','h = [[A | 2 · (a + c)]]','h = 2A − (a + c)','h = [[a + c | 2A]]'],fb:['','Die 2 stand unter dem Bruchstrich. Beim Umformen wandert sie nach oben.','Durch (a + c) wird dividiert, nicht subtrahiert.','Das ist genau der Kehrwert.'],hint:'Zuerst mit 2 multiplizieren, dann durch (a + c) dividieren.',lsg:'A = [[(a + c) · h | 2]] | · 2 → 2A = (a + c) · h | : (a + c) → h = [[2A | a + c]].'},
@@ -7267,7 +7563,7 @@ const BANK=[
 /* ===== Testpool (nur Testgenerator) ===== */
 {id:'t-m1-gl',stufe:'training',nurTest:true,m:1,th:'Einfache Gleichungen',ti:'Gleichung mit Klammer (SA)',text:'Löse die Gleichung 3 · (x − 2) = {=3*(x0-2)}.',vars:{x0:{w:[4,5,6,7,8]}},f:'x0',u:'',hint:'',lsg:'3x − 6 = {=3*(x0-2)} → 3x = {=3*x0} → x = {=ERG}',err:[['(3*(x0-2)-2)/3','Die Klammer wurde nicht richtig aufgelöst.']]},
 {id:'t-m1-txt',stufe:'training',typ:'offen',nurTest:true,m:1,th:'Textaufgaben',ti:'Gleichung aufstellen (SA)',text:'Ein Rechteck ist 4 cm länger als breit. Sein Umfang beträgt 28 cm. Stelle eine Gleichung auf und berechne Länge und Breite.',lsg:'Breite x, Länge x + 4. 2x + 2(x + 4) = 28 → 4x + 8 = 28 → x = 5. Breite 5 cm, Länge 9 cm. (1 Punkt Gleichung, 1 Punkt Lösung, 1 Punkt Antwortsatz)',pkt:3},
-{id:'t-m2-proz',stufe:'training',typ:'offen',nurTest:true,m:2,th:'Prozentrechnen',ti:'Rabatt und Aufschlag (SA)',text:'Ein Händler senkt einen Preis um 20 % und erhöht ihn danach wieder um 20 %. Ist der Preis jetzt wieder gleich? Begründe mit einem Rechenbeispiel.',lsg:'Nein. Beispiel 100 € → 80 € → 96 €. Der Aufschlag bezieht sich auf den kleineren Grundwert. Faktor 0,8 · 1,2 = 0,96, also 4 % weniger.',pkt:2},
+{id:'t-m2-proz',stufe:'training',typ:'offen',nurTest:true,m:1,th:'Prozentrechnen',ti:'Rabatt und Aufschlag (SA)',text:'Ein Händler senkt einen Preis um 20 % und erhöht ihn danach wieder um 20 %. Ist der Preis jetzt wieder gleich? Begründe mit einem Rechenbeispiel.',lsg:'Nein. Beispiel 100 € → 80 € → 96 €. Der Aufschlag bezieht sich auf den kleineren Grundwert. Faktor 0,8 · 1,2 = 0,96, also 4 % weniger.',pkt:2},
 {id:'t-m2-kugel',stufe:'training',nurTest:true,m:2,th:'Kugel',ti:'Kugeloberfläche (SA)',text:'Eine Kugel hat den Radius r = {r} cm. Berechne ihre Oberfläche.',vars:{r:{w:[2,5,10]}},f:'4*pi*r^2',u:'cm^2',std:'cm^2',hint:'',lsg:'O = 4 · {r}² · π ≈ {=ERG} cm²',err:[['4/3*pi*r^3','Das ist das Volumen.']]},
 {id:'t-m3-qg',stufe:'training',nurTest:true,m:3,th:'Quadratische Gleichungen',ti:'Quadratische Gleichung (SA)',text:'Löse x² − {=a+b}x + {=a*b} = 0. Gib die kleinere Lösung an.',vars:{a:{w:[1,2,3]},b:{w:[5,6,7]}},f:'a',u:'',hint:'',lsg:'x₁ = {a}, x₂ = {b}',err:[['b','Das ist die größere Lösung.']]},
 {id:'t-m3-lf',stufe:'training',typ:'offen',nurTest:true,m:3,th:'Lineare Funktionen',ti:'Taxitarif deuten (SA)',text:'Ein Taxitarif wird durch K(x) = 1,5x + 4 beschrieben (x in km, K in €). Erkläre die Bedeutung von 1,5 und 4 im Sachzusammenhang.',lsg:'1,5: Kosten pro gefahrenem Kilometer (1,50 €/km, Steigung). 4: Grundgebühr in €, die auch bei 0 km anfällt (y-Achsenabschnitt).',pkt:2},
@@ -9268,8 +9564,18 @@ function tplRaw(str,vals,extra){
   return String(str||'').replace(/\{=([^};]+)(?:;(\d))?\}/g,(m,e,d)=>{try{const v=ev(e,sc);if(d==null&&e.trim()==='ERG'&&sc._dez!=null)d=sc._dez;return fmtN(v,d).replace(/^-/,'−')}catch(_){return '?'}}).replace(/\{(\w+)\}/g,(m,n)=>n in vals?String(fmtVar(vals[n])).replace(/^-/,'−'):m);
 }
 const RATIOS=[[3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1/3.6,'Faktor 3,6: km/h und m/s verwechselt?'],[1000,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e-3,'Faktor 1000 daneben: Vorsilbe (k, m, g/kg …) prüfen.'],[1e6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[1e-6,'Faktor 10⁶ daneben: Vorsilbe (M, µ, mm², …) prüfen.'],[100,'Faktor 100: cm und m verwechselt?'],[0.01,'Faktor 100: cm und m verwechselt?'],[1e4,'Faktor 10 000: cm² und m² verwechselt?'],[1e-4,'Faktor 10 000: cm² und m² verwechselt?'],[60,'Faktor 60: Minuten und Sekunden?'],[1/60,'Faktor 60: Minuten und Sekunden?'],[3600,'Faktor 3600: Stunden und Sekunden?'],[1/3600,'Faktor 3600: Stunden und Sekunden?'],[2,'Genau doppelt so groß: Faktor 2 oder ½ in der Formel?'],[0.5,'Genau halb so groß: Faktor 2 oder ½ in der Formel?'],[-1,'Nur das Vorzeichen stimmt nicht.']];
+/* patch180: Aufgaben mit rech verlangen die ganze Zeile „Rechnung = Ergebnis“. Klammern um eine einzelne negative Zahl zählen beim Vergleich nicht. */
+const rechForm=x=>String(x).replace(/\u00a0/g,' ').replace(/[−–]/g,'-').replace(/[·×⋅]/g,'*').replace(/[÷\/]/g,':').replace(/[a-zäöü°€\s]/gi,'').replace(/\((-?\d+(?:[.,]\d+)?)\)/g,'$1').replace(/,/g,'.');
+function rechCheck(t,I,input,tol){
+  const roh=String(input||'').replace(/[−–]/g,'-'),z=roh.split('=').map(x=>x.trim()).filter(Boolean),{rech,rechM,...u}=t,f=[].concat(rech).map(rechForm);
+  const passt=f.includes(rechForm(z[0]||'')),halt=msg=>({ok:false,code:'format',msg});
+  if(/[-+*·:\/]\s*-\s*\d/.test(roh))return halt('Zwei Zeichen stehen nie direkt nebeneinander. Setz die negative Zahl in Klammern, zum Beispiel 5 − (−2).');
+  if(z.length<2)return halt(passt?'Die Rechnung stimmt. Schreib nach dem = noch das Ergebnis dazu.':'Schreib die ganze Zeile an: Rechnung = Ergebnis. Das Ergebnis allein genügt hier nicht.');
+  const b=check(u,I,z[z.length-1].replace(/[a-zäöü°€\s]+$/i,''),tol);if(!b.ok)return b;
+  if(!passt)return{ok:false,near:true,code:'rechnung',msg:'Das Ergebnis stimmt. '+(rechM||'Die Rechnung dazu passt noch nicht. Verwende die Zahlen aus der Angabe.')};
+  return z.slice(1,-1).every(x=>{const v=calcNum(x);return!isFinite(v)||Math.abs(v-I.V)<=1e-6*Math.max(1,Math.abs(I.V))})?b:{ok:false,near:true,code:'rechnung',msg:'Rechnung und Ergebnis stimmen, aber ein Zwischenschritt passt nicht.'}}
 function check(t,I,input,tol){
-  prep(t);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
+  prep(t);if(t.rech)return rechCheck(t,I,input,tol);if(t.tol!=null)tol=+t.tol;const a=parseAnswer(input);
   if(!a)return{ok:false,code:'format',msg:'Gib eine Zahl oder eine Rechnung ein, z. B. 12,5 m/s, 3*4^2 oder 3,2·10^4 N.'};
   let u;
   if(!a.unit){
@@ -9292,7 +9598,7 @@ function check(t,I,input,tol){
   return{ok:false,code:'falsch',msg:'Das stimmt noch nicht. Prüfe Formel, Einheiten und Rechnung.'};
 }
 function errLabel(t,code){
-  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',falsch:'Sonstiger Fehler'};
+  const g={format:'Eingabe nicht lesbar','einheit-fehlt':'Einheit vergessen','einheit-falsch':'Falsche Größe bzw. Einheit','einheit-unbekannt':'Einheit nicht lesbar','ziel-einheit':'Richtiger Wert, falsche Zieleinheit',rechnung:'Ergebnis richtig, Rechnung fehlt oder passt nicht',falsch:'Sonstiger Fehler'};
   if(g[code])return g[code];
   if(/^t\d+:/.test(code)&&t?.teile){const j=+code.slice(1,code.indexOf(':'));return 'Teil '+L8[j]+'): '+errLabel(t.teile[j],code.slice(code.indexOf(':')+1))}
   if(code.startsWith('zu')&&t?.paare){const [i,o]=code.slice(2).split('-').map(Number);return `„${t.paare[i]?.[0]}“ → „${zuordR(t)[o]}“ (falsch zugeordnet)`}
@@ -9459,7 +9765,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
   if(t.typ==='mc'){const m=isMulti(t);h+=(m?`<p class="small mut" style="margin:8px 0 6px">Kreuze die ${t.n} zutreffenden Antworten an.</p>`:'')+`<div class="opts">${I.order.map(o=>`<label><input type="${m?'checkbox':'radio'}" name="mc-${esc(key)}" value="${o}" ${locked?'disabled':''} ${(m?(tv||[]).includes(String(o)):tv===String(o))?'checked':''} id="mc-${esc(key)}-${o}"><span>${rT(tpl(t.opts[o],I.vals,{}))}</span></label>`).join('')}</div>`}
-  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
+  else h+=`<div class="ans"><input id="ans-${esc(key)}" autocomplete="off" inputmode="text" placeholder="${t.rech?'Rechnung = Ergebnis':t.u||t.std?'Zahl mit Einheit':'Ergebnis'}" value="${esc(tv||'')}" ${locked?'disabled':''} aria-label="Antwort"></div>${infTipp(locked)}`;
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
@@ -9760,25 +10066,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-ganz",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
+  "v": 2,
+  "neu": "Fassung 2: Bei Änderungen wird jetzt auch die Rechnung angeschrieben, zum Beispiel 7 − (−4) = 11. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Kontostand, Zahlengerade (Animation), Änderungen, Vorzeichenregeln, Hochzahlen, Reihenfolge, Einsetzen.",
   "titel": "Rechnen mit ganzen Zahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: negative Zahlen auf der Zahlengeraden, Änderungen berechnen, Vorzeichenregeln, Hochzahlen, Reihenfolge beim Rechnen und Einsetzen in Formeln (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Auf deinem Konto stehen −40 €. Du bekommst 100 € zurücküberwiesen, dann wird die Stromrechnung mit 85 € abgebucht. **Wie hoch ist dein Kontostand danach?**\n\n[[Klick]]\n\n| Buchung | Kontostand |\n| Anfang | −40 € |\n| + 100 € | 60 € |\n| − 85 € | −25 € |\n\nAm nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**\n\n[[Klick]]\n\nEr steigt um 20 €. Eine Schuld wegnehmen ist so gut wie Geld bekommen:\n\n~ −25 − (−20) = −25 + 20\n~ = −5\n\nIn diesem Lernpfad rechnest du mit negativen Zahlen, zuerst im Kopf, dann mit Technologie. Wir beginnen ganz von vorne, du brauchst kein Vorwissen.\n\n**Wo kommt das bei der Matura vor?** Es gibt eigene Aufgaben dazu (Grundkompetenz AG 1.1). Vor allem brauchst du es aber nebenbei: beim Einsetzen in Formeln und beim Berechnen von Änderungen. Ein falsches Vorzeichen kostet dort leicht den ganzen Punkt."
+    "text": "Auf deinem Konto stehen −40 €. Du bekommst 100 € zurücküberwiesen, dann wird die Stromrechnung mit 85 € abgebucht. **Wie hoch ist dein Kontostand danach?**\n\n[[Klick]]\n\n| Buchung | Kontostand |\n| Anfang | −40 € |\n| + 100 € | [[+]] 60 € |\n| − 85 € | [[+]] −25 € |\n\n[[Klick]]\n\nAm nächsten Tag merkt die Bank: Eine Abbuchung von 20 € war ein Irrtum. Sie wird gestrichen. **Steigt oder sinkt dein Kontostand?**\n\n[[Klick]]\n\nEr steigt um 20 €. Eine Schuld wegnehmen ist so gut wie Geld bekommen:\n\n~ −25 − (−20) = −25 + 20\n~ = −5\n\nIn diesem Lernpfad rechnest du mit negativen Zahlen, zuerst im Kopf, dann mit Technologie. Wir beginnen ganz von vorne, du brauchst kein Vorwissen.\n\n**Wo kommt das bei der Matura vor?** Es gibt eigene Aufgaben dazu (Grundkompetenz AG 1.1). Vor allem brauchst du es aber nebenbei: beim Einsetzen in Formeln und beim Berechnen von Änderungen. Ein falsches Vorzeichen kostet dort leicht den ganzen Punkt."
    },
    {
     "typ": "text",
     "titel": "Negative Zahlen auf der Zahlengeraden",
-    "text": "**Was ist kleiner: −8 oder −3?** Denk an die Temperatur.\n\n[[Klick]]\n\n[[Bild gz-gerade]]\n\n−8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.\n\n| Begriff | Beispiel |\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … |\n| ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |\n| Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |\n| Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |\n\nFür den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.\n\n**Ist −a immer eine negative Zahl?**\n\n[[Klick]]\n\nNein. −a ist die Gegenzahl von a. Für a = −5 ist −a = 5, also positiv."
+    "text": "**Was ist kleiner: −8 oder −3?** Denk an die Temperatur.\n\n[[Klick]]\n\n[[Bild gz-gerade]]\n\n−8 ist kleiner, denn −8 °C ist kälter als −3 °C. Auf der Zahlengeraden steht die kleinere Zahl weiter links. Man schreibt −8 < −3 und liest „−8 ist kleiner als −3“. Die Spitze zeigt zur kleineren Zahl.\n\n| Begriff | [[+]] Beispiel |\n| natürliche Zahlen ℕ | 0, 1, 2, 3, … |\n| ganze Zahlen ℤ | …, −2, −1, 0, 1, 2, … |\n| Gegenzahl | Die Gegenzahl von 3 ist −3, die Gegenzahl von −8 ist 8. |\n| Betrag | Abstand von der Null: Der Betrag von −8 ist 8. |\n\n[[Klick]]\n\nFür den Betrag gibt es ein kurzes Zeichen, zwei senkrechte Striche: |−8| = 8 und |3| = 3. Ein Betrag ist nie negativ.\n\n**Ist −a immer eine negative Zahl?**\n\n[[Klick]]\n\nNein. −a ist die Gegenzahl von a. Für a = −5 ist −a = 5, also positiv."
    },
    {
     "typ": "text",
     "titel": "Addieren und Subtrahieren",
-    "text": "Plus und Minus sind Wege auf der Zahlengeraden. **In welche Richtung gehst du bei 3 − (−4)?**\n\n[[Klick]]\n\n[[Animation zgerade]]\n\nDas Muster in der Tabelle zeigt, warum es nach rechts geht:\n\n| Rechnung | Ergebnis |\n| 5 − 2 | 3 |\n| 5 − 1 | 4 |\n| 5 − 0 | 5 |\n| 5 − (−1) | 6 |\n| 5 − (−2) | 7 |\n\nDu ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.\n\n> **Rechenzeichen und Vorzeichen**\n> ~ a + (−b) = a − b\n> ~ a − (−b) = a + b\n> In Worten: Eine negative Zahl addieren heißt subtrahieren. Eine negative Zahl subtrahieren heißt addieren.\n\n**Berechne −7 + 4 und −7 − 4.**\n\n[[Klick]]\n\n~ −7 + 4 = −3\n~ −7 − 4 = −11\n\nBei −7 − 4 gehst du von −7 aus noch weiter nach links. Das Ergebnis einer Addition heißt **Summe**, das Ergebnis einer Subtraktion heißt **Differenz**."
+    "text": "Plus und Minus sind Wege auf der Zahlengeraden. **In welche Richtung gehst du bei 3 − (−4)?**\n\n[[Klick]]\n\n[[Animation zgerade]]\n\nDas Muster in der Tabelle zeigt, warum es nach rechts geht:\n\n| Rechnung | [[+]] Ergebnis |\n| 5 − 2 | 3 |\n| 5 − 1 | 4 |\n| 5 − 0 | 5 |\n| 5 − (−1) | 6 |\n| 5 − (−2) | 7 |\n\n[[Klick]]\n\nDu ziehst jedes Mal um 1 weniger ab, also wird das Ergebnis jedes Mal um 1 größer.\n\n> **Rechenzeichen und Vorzeichen**\n> ~ a + (−b) = a − b\n> ~ a − (−b) = a + b\n> In Worten: Eine negative Zahl addieren heißt subtrahieren. Eine negative Zahl subtrahieren heißt addieren.\n\n**Berechne −7 + 4 und −7 − 4.**\n\n[[Klick]]\n\n~ −7 + 4 = −3\n~ −7 − 4 = −11\n\nBei −7 − 4 gehst du von −7 aus noch weiter nach links. Das Ergebnis einer Addition heißt **Summe**, das Ergebnis einer Subtraktion heißt **Differenz**."
    },
    {
     "typ": "text",
@@ -9798,12 +10104,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Multiplizieren und Dividieren",
-    "text": "Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**\n\n[[Klick]]\n\nSchau dir zuerst ein Muster mit kleineren Zahlen an:\n\n| Rechnung | Ergebnis |\n| 2 · (−3) | −6 |\n| 1 · (−3) | −3 |\n| 0 · (−3) | 0 |\n| (−1) · (−3) | 3 |\n| (−2) · (−3) | 6 |\n\nVon Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.\n\n> **Vorzeichenregel für mal und durch**\n> | Vorzeichen der beiden Zahlen | Ergebnis |\n> | gleich | positiv |\n> | verschieden | negativ |\n\n**Berechne (−12) : (−3) und 20 : (−5).**\n\n[[Klick]]\n\n~ (−12) : (−3) = 4\n~ 20 : (−5) = −4\n\nDie Regel gilt nur für mal und durch. Bei −2 − 3 = −5 hilft sie nicht, das ist ein Weg nach links.\n\n**Durch null kann man nicht dividieren.** Bei 5 : 0 müsste eine Zahl mal 0 wieder 5 ergeben, und die gibt es nicht. Umgekehrt geht es: 0 : 5 = 0."
+    "text": "Vier Monate lang werden dir je 15 € abgebucht: 4 · (−15) = −60. Das sind zusammen 60 € weniger. **Aber was ist (−4) · (−15)?**\n\n[[Klick]]\n\nSchau dir zuerst ein Muster mit kleineren Zahlen an:\n\n| Rechnung | [[+]] Ergebnis |\n| 2 · (−3) | −6 |\n| 1 · (−3) | −3 |\n| 0 · (−3) | 0 |\n| (−1) · (−3) | 3 |\n| (−2) · (−3) | 6 |\n\n[[Klick]]\n\nVon Zeile zu Zeile wird das Ergebnis um 3 größer. Darum ist minus mal minus plus, und (−4) · (−15) = 60.\n\n> **Vorzeichenregel für mal und durch**\n> | Vorzeichen der beiden Zahlen | Ergebnis |\n> | gleich | positiv |\n> | verschieden | negativ |\n\n**Berechne (−12) : (−3) und 20 : (−5).**\n\n[[Klick]]\n\n~ (−12) : (−3) = 4\n~ 20 : (−5) = −4\n\nDie Regel gilt nur für mal und durch. Bei −2 − 3 = −5 hilft sie nicht, das ist ein Weg nach links.\n\n**Durch null kann man nicht dividieren.** Bei 5 : 0 müsste eine Zahl mal 0 wieder 5 ergeben, und die gibt es nicht. Umgekehrt geht es: 0 : 5 = 0."
    },
    {
     "typ": "text",
     "titel": "Hochzahlen und Vorzeichen",
-    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3.\n\n| Rechnung | Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
+    "text": "Eine Hochzahl sagt, wie oft eine Zahl mit sich selbst multipliziert wird: 2⁴ = 2 · 2 · 2 · 2 = 16. **Ist (−3)² dasselbe wie −3²?**\n\n[[Klick]]\n\n~ (−3)² = (−3) · (−3)\n~ = 9\n~~\n~ −3² = −(3 · 3)\n~ = −9\n\n[[Klick]]\n\nNein! Die Hochzahl gilt nur für das, was direkt vor ihr steht. Mit Klammer wird die ganze Zahl −3 quadriert, ohne Klammer nur die 3. **Welche Vorzeichen haben diese Ergebnisse?**\n\n| Rechnung | [[+]] Ergebnis |\n| (−2)² | 4 |\n| (−2)³ | −8 |\n| (−2)⁴ | 16 |\n| (−2)⁵ | −32 |\n\n[[Klick]]\n\n> **Negative Zahl mit Hochzahl**\n> Gerade Hochzahl: Das Ergebnis ist positiv. Ungerade Hochzahl: Das Ergebnis ist negativ.\n> Eine negative Zahl steht beim Potenzieren immer in Klammern.\n\n**Mit Technologie:** GeoGebra und TI-Nspire rechnen genauso. Die Eingabe (-3)^2 liefert 9, die Eingabe -3^2 liefert −9. Vergisst du die Klammer, ist das Ergebnis falsch, obwohl der Rechner richtig rechnet."
    },
    {
     "typ": "aufgaben",
@@ -9856,20 +10162,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 2,
+  "neu": "Fassung 2: Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**\n\n[[Klick]]\n\n| Ausgabe | Rechnung | Betrag |\n| Miete | 2 400 : 3 | 800 € |\n| Lebensmittel | 2 400 : 4 | 600 € |\n| übrig | 2 400 − 1 400 | 1 000 € |\n\n**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?\n\n[[Klick]]\n\nNein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden."
+    "text": "Nora verdient 2 400 € im Monat. [[1 | 3]] davon geht für die Miete weg, [[1 | 4]] für Lebensmittel. **Wie viel Geld bleibt übrig?**\n\n[[Klick]]\n\n| Ausgabe | [[+]] Rechnung | [[++]] Betrag |\n| Miete | 2 400 : 3 | 800 € |\n| Lebensmittel | 2 400 : 4 | 600 € |\n| übrig | 2 400 − 1 400 | 1 000 € |\n\n[[Klick]]\n\n**Welcher Teil des Lohns ist das zusammen: [[1 | 3]] + [[1 | 4]]?** Jemand rechnet oben plus oben, unten plus unten und bekommt [[2 | 7]]. Kann das stimmen?\n\n[[Klick]]\n\nNein. [[2 | 7]] von 2 400 € sind nur rund 686 €. Das ist weniger als die Miete allein! Wie es richtig geht, siehst du in diesem Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Zahlen als Bruch oder Kommazahl haben eigene Aufgaben (Grundkompetenz AG 1.1). Dazu sind Wahrscheinlichkeiten oft Brüche, und fast jedes Ergebnis musst du sinnvoll runden."
    },
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] von 2 400 € sind 1 800 €. Das Wort „von“ bedeutet bei Brüchen „mal“: [[3 | 4]] · 2 400 = 1 800."
    },
    {
     "typ": "text",
@@ -9914,12 +10220,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Bruch und Dezimalzahl",
-    "text": "**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**\n\n[[Klick]]\n\nDividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].\n\nEine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:\n\n~ 0,75 = [[75 | 100]] = [[3 | 4]]\n~ 0,009 = [[9 | 1000]]\n\n| Bruch | Dezimalzahl | Art |\n| [[1 | 2]] | 0,5 | endlich |\n| [[3 | 8]] | 0,375 | endlich |\n| [[1 | 3]] | 0,[[.3]] | periodisch |\n| [[1 | 6]] | 0,1[[.6]] | periodisch |\n\nDer Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.\n\n> **Bruch und Dezimalzahl**\n> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.\n> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.\n\n**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen."
+    "text": "**Welche Zahl ist größer: 0,3 oder [[1 | 3]]?**\n\n[[Klick]]\n\nDividiere Zähler durch Nenner: 1 : 3 = 0,3333… Die 3 kommt ohne Ende wieder. Also ist [[1 | 3]] ein bisschen größer als 0,3 = [[3 | 10]].\n\nEine Zahl mit Komma heißt **Dezimalzahl**. Nach dem Komma kommen Zehntel, Hundertstel, Tausendstel:\n\n~ 0,75 = [[75 | 100]] = [[3 | 4]]\n~ 0,009 = [[9 | 1000]]\n\n| Bruch | [[+]] Dezimalzahl | [[++]] Art |\n| [[1 | 2]] | 0,5 | endlich |\n| [[3 | 8]] | 0,375 | endlich |\n| [[1 | 3]] | 0,[[.3]] | periodisch |\n| [[1 | 6]] | 0,1[[.6]] | periodisch |\n\n[[Klick]]\n\nDer Punkt über der Ziffer heißt: Diese Ziffer wiederholt sich ohne Ende. Man nennt sie die **Periode**.\n\n> **Bruch und Dezimalzahl**\n> Zähler durch Nenner ergibt eine Dezimalzahl. Sie endet, oder sie ist periodisch.\n> Umgekehrt lässt sich jede endliche und jede periodische Dezimalzahl als Bruch schreiben.\n\n**Bei der Matura** wird genau das gefragt, meist mit fünf Aussagen, von denen zwei stimmen."
    },
    {
     "typ": "text",
     "titel": "Mit Dezimalzahlen rechnen und runden",
-    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | So geht es im Kopf |\n| 3,45 · 10 = 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 = 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 = 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 = 1,55 | Komma unter Komma: 1,20 + 0,35 |\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
+    "text": "**Wie viel ist 0,3 · 0,2?** Viele sagen 0,6.\n\n[[Klick]]\n\n~ 0,3 · 0,2 = [[3 | 10]] · [[2 | 10]]\n~ = [[6 | 100]]\n~ = 0,06\n\nZwei Zahlen mit je einer Stelle nach dem Komma ergeben zwei Stellen nach dem Komma.\n\n| Rechnung | [[+]] Ergebnis | [[++]] im Kopf |\n| 3,45 · 10 | 34,5 | Komma eine Stelle nach rechts |\n| 3,45 : 100 | 0,0345 | Komma zwei Stellen nach links |\n| 6 : 0,5 | 12 | durch ein Halb heißt mal 2 |\n| 1,2 + 0,35 | 1,55 | Komma unter Komma |\n\n[[Klick]]\n\n**Runde 2,348 auf zwei Nachkommastellen.**\n\n[[Klick]]\n\nDie nächste Ziffer entscheidet. Hier ist sie 8, also wird aufgerundet: 2,348 ≈ 2,35. Das Zeichen ≈ heißt „ungefähr gleich“.\n\n> **Runden**\n> Ist die nächste Ziffer 0, 1, 2, 3 oder 4, wird abgerundet. Ist sie 5, 6, 7, 8 oder 9, wird aufgerundet.\n> Runde erst das Endergebnis, nicht die Zwischenergebnisse.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert die Eingabe 1/3 + 1/4 den Bruch [[7 | 12]], das Symbol ≈ zeigt die Dezimalzahl. Beim TI-Nspire CAS bekommst du mit enter den Bruch und mit ctrl und enter die Dezimalzahl."
    },
    {
     "typ": "aufgaben",
@@ -9945,6 +10251,191 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m1-br-st-kehr",
      "m1-br-st-lohn",
      "m1-br-st-kurs"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "titel": "Zahlenmengen",
+  "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Drei Angaben, eine davon kann nicht stimmen. **Welche?**\n\n| Angabe | Zahl |\n| Personen im Kurs | 23,5 |\n| Stockwerk der Tiefgarage | −2 |\n| Kilogramm Äpfel | 1,5 |\n\n[[Klick]]\n\nHalbe Personen gibt es nicht. Beim Zählen, bei Stockwerken und beim Abwiegen braucht man verschiedene Arten von Zahlen. In der Mathematik fasst man sie zu **Zahlenmengen** zusammen.\n\n**Ist [[8 | 4]] eine Zahl, mit der man Personen zählen kann?** Viele sagen: Nein, das ist ja ein Bruch.\n\n[[Klick]]\n\nDoch, denn 8 : 4 = 2. Es kommt auf den **Wert** an, nicht auf die Schreibweise.\n\n**Wo kommt das bei der Matura vor?** Zahlenmengen sind eine eigene Grundkompetenz (AG 1.1). Meist stehen fünf Aussagen da, und zwei davon stimmen."
+   },
+   {
+    "typ": "text",
+    "titel": "Von den natürlichen zu den ganzen Zahlen",
+    "text": "Zum Zählen reichen 0, 1, 2, 3 und so weiter. **Welche dieser Rechnungen hat wieder so ein Ergebnis: 5 + 7, 5 · 7, 5 − 7?**\n\n[[Klick]]\n\n~ 5 + 7 = 12\n~ 5 · 7 = 35\n~ 5 − 7 = −2\n\nBeim Subtrahieren kommt man manchmal unter 0. Dafür braucht man die negativen Zahlen.\n\n> **Zwei Zahlenmengen**\n> ~ ℕ = {0, 1, 2, 3, …}\n> ~ ℤ = {…, −2, −1, 0, 1, 2, …}\n> ℕ sind die **natürlichen Zahlen**, ℤ sind die **ganzen Zahlen**.\n\nIn der geschwungenen Klammer stehen die Zahlen der Menge. Man nennt sie **Elemente**. Die Punkte heißen: Es geht so weiter.\n\n| Zeichen | [[+]] Bedeutung |\n| 3 ∈ ℕ | 3 ist ein Element von ℕ |\n| −3 ∉ ℕ | −3 ist kein Element von ℕ |\n| −3 ∈ ℤ | −3 ist ein Element von ℤ |"
+   },
+   {
+    "typ": "text",
+    "titel": "Von den ganzen zu den rationalen Zahlen",
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Zahlen erkennen",
+    "aufgaben": [
+     "m1-zm1-einordnen",
+     "m1-zm1-bruch",
+     "m1-zm1-zeichen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Menge liegt in der anderen",
+    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
+   },
+   {
+    "typ": "text",
+    "titel": "Wie dicht liegen die Zahlen?",
+    "text": "Zwischen 3 und 4 liegt keine ganze Zahl. **Und welche rationale Zahl liegt zwischen 0,3 und 0,4?**\n\n[[Klick]]\n\n[[Animation zmmitte]]\n\nDie Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen einen dritten:\n\n~ [[1 | 4]] + [[1 | 2]] = [[3 | 4]]\n~ [[3 | 4]] : 2 = [[3 | 8]]\n\n[[3 | 8]] liegt genau in der Mitte zwischen [[1 | 4]] und [[1 | 2]].\n\n> **Mitte zweier Zahlen**\n> ~ [[a + b | 2]]\n> In Worten: beide Zahlen addieren, dann durch 2 dividieren.\n> Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Mengen und Zahlengerade",
+    "aufgaben": [
+     "m1-zm2-aussagen",
+     "m1-zm2-mitte",
+     "m1-zm2-anzahl",
+     "m1-zm2-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Kommt immer eine ganze Zahl heraus?",
+    "text": "Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**\n\n| Rechnung | [[+]] Beispiel | [[++]] immer natürlich? |\n| a + b | 2 + 5 = 7 | ja |\n| a · b | 2 · 5 = 10 | ja |\n| a − b | 2 − 5 = −3 | nein |\n| a : b | 2 : 5 = 0,4 | nein |\n\n[[Klick]]\n\nSo gehst du vor:\n\n| Antwort | [[+]] Was du brauchst |\n| nein | ein Gegenbeispiel genügt |\n| ja | ein Grund, der für alle Zahlen gilt |\n\n[[Klick]]\n\nDass 6 : 2 = 3 natürlich ist, ändert nichts am Nein. Gefragt ist, ob es **immer** klappt.\n\n> **In welcher Menge bleibt das Ergebnis?**\n> In ℕ kannst du immer addieren und multiplizieren.\n> In ℤ kannst du außerdem immer subtrahieren.\n> In ℚ kannst du außerdem immer dividieren, nur nicht durch 0."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen, die kein Bruch sind",
+    "text": "Zwei Quadrate mit 1 m Seitenlänge werden zerschnitten und zu einem großen Quadrat zusammengelegt. **Wie lang ist die Seite s?**\n\n[[Bild zm-wurzel2]]\n\n[[Klick]]\n\nDas große Quadrat hat 2 m² Fläche. Gesucht ist also eine Zahl s mit s · s = 2. Probieren wir:\n\n| s | [[+]] s · s |\n| 1,4 | 1,96 |\n| 1,5 | 2,25 |\n| 1,41 | 1,9881 |\n| 1,42 | 2,0164 |\n\n[[Klick]]\n\nDie Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schreibt √2. Ihre Dezimalzahl ist 1,41421… Sie endet nie und wird nie periodisch.\n\n> **Irrationale Zahlen**\n> Manche Zahlen auf der Zahlengeraden lassen sich nicht als Bruch zweier ganzer Zahlen schreiben. Sie heißen **irrational**.\n> Beispiele: √2, √3 und die Kreiszahl π = 3,14159…\n\n**Ist √9 auch irrational?**\n\n[[Klick]]\n\nNein, denn 3 · 3 = 9. Also ist √9 = 3 eine natürliche Zahl. Auch hier zählt der Wert und nicht die Schreibweise.\n\nMehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du in M2."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Immer, manchmal, nie",
+    "aufgaben": [
+     "m1-zm3-immer",
+     "m1-zm3-rational",
+     "m1-zm3-produkt"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-zm-st-rational",
+     "m1-zm-st-aussagen",
+     "m1-zm-st-ausdruck",
+     "m1-zm-st-bus",
+     "m1-zm-st-periode"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-prozent",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "titel": "Prozentrechnen",
+  "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Eine Jacke kostet 80 €. Im Abverkauf wird sie um 20 % billiger. Danach wird der neue Preis wieder um 20 % erhöht. **Kostet die Jacke jetzt wieder 80 €?**\n\n[[Klick]]\n\nNein, sie kostet nur 76,80 €. Die ersten 20 % werden von 80 € berechnet, die zweiten 20 % vom kleineren Preis.\n\n**Prozent heißt also immer: Prozent wovon?** Mit dieser Frage kommst du durch den ganzen Lernpfad.\n\n**Wo kommt das bei der Matura vor?** Prozente stecken in Aufgaben zu Preisen, Statistiken und Wahrscheinlichkeiten. Für Wachstum und Abnahme (ab M4) brauchst du die Faktoren aus diesem Lernpfad."
+   },
+   {
+    "typ": "text",
+    "titel": "Was Prozent bedeutet",
+    "text": "„Prozent“ kommt vom lateinischen „pro centum“, das heißt „von hundert“. **Wie viel sind 15 % von 400 €?**\n\n[[Klick]]\n\n[[Animation przfeld]]\n\n~ 1 % von 400 € = 400 € : 100 = 4 €\n~ 15 % von 400 € = 15 · 4 € = 60 €\n\n> **Prozent**\n> 1 % ist ein Hundertstel.\n> ~ p % = [[p | 100]]\n\nDiese Anteile solltest du auswendig kennen:\n\n| Prozent | [[+]] Bruch | [[++]] Dezimalzahl |\n| 1 % | [[1 | 100]] | 0,01 |\n| 10 % | [[1 | 10]] | 0,1 |\n| 20 % | [[1 | 5]] | 0,2 |\n| 25 % | [[1 | 4]] | 0,25 |\n| 50 % | [[1 | 2]] | 0,5 |\n| 75 % | [[3 | 4]] | 0,75 |\n\n[[Klick]]\n\nSelten kommt **Promille** vor: 1 ‰ = [[1 | 1000]] = 0,001."
+   },
+   {
+    "typ": "text",
+    "titel": "Anteil, Prozentwert, Grundwert",
+    "text": "**Wie viel sind 30 % von 60 €?**\n\n[[Klick]]\n\n„Von“ heißt „mal“, wie bei den Brüchen:\n\n~ 0,3 · 60 € = 18 €\n\n> **Drei Begriffe**\n> [[Bild mb-prz]]\n> ~ W = [[p | 100]] · G\n> In Worten: Der **Grundwert** G ist das Ganze, also 100 %. Der **Prozentwert** W ist der Teil davon. Der **Prozentsatz** p % sagt, wie groß der Teil ist.\n\n**18 von 24 Personen im Kurs sind berufstätig. Wie viel Prozent sind das?**\n\n[[Klick]]\n\nTeil durch Ganzes:\n\n~ [[18 | 24]] = [[3 | 4]] = 0,75\n~ = 75 %"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Teil zum Ganzen",
+    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt: 90 € : 0,45 = 200 €.\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Teil, Ganzes, Prozentsatz",
+    "aufgaben": [
+     "m1-pr1-um",
+     "m1-pr1-serie",
+     "m1-pr1-gesucht",
+     "m1-pr1-text"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Teurer und billiger mit einem Faktor",
+    "text": "Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**\n\n[[Klick]]\n\nNach dem Rabatt zahlst du noch 80 % des alten Preises:\n\n~ 80 € · 0,8 = 64 €\n\n[[Animation przfaktor]]\n\n> **Änderungsfaktor**\n> ~ um p % mehr: Faktor 1 + [[p | 100]]\n> ~ um p % weniger: Faktor 1 − [[p | 100]]\n> In Worten: Der alte Wert ist 100 % = 1. Du zählst die Änderung dazu oder ziehst sie ab.\n\n| Änderung | [[+]] Faktor |\n| + 20 % | 1,2 |\n| + 3 % | 1,03 |\n| − 15 % | 0,85 |\n| − 2,5 % | 0,975 |\n| + 100 % | 2 |\n\n[[Klick]]\n\nAchte auf ein kleines Wort: „sinkt **um** 30 %“ heißt Faktor 0,7. „Sinkt **auf** 30 %“ heißt Faktor 0,3."
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück zum alten Preis",
+    "text": "Ein Rad kostet nach 10 % Rabatt noch 720 €. **Wie viel hat es vorher gekostet?** Jemand rechnet 720 + 72 = 792 €. Stimmt das?\n\n[[Klick]]\n\nDie Probe zeigt: 792 € · 0,9 = 712,80 €. Das stimmt also nicht. Die 10 % wurden vom **alten** Preis abgezogen, nicht vom neuen. Vom neuen Preis kommst du mit einer Division zurück:\n\n~ alt · 0,9 = 720 €\n~ alt = 720 € : 0,9\n~ alt = 800 €\n\n> **Vor und zurück**\n> [[Bild mb-fakt]]\n> ~ neu = alt · Faktor\n> ~ alt = neu : Faktor\n\n**Eine Rechnung beträgt 240 € inklusive 20 % Umsatzsteuer. Wie hoch ist der Betrag ohne Steuer?**\n\n[[Klick]]\n\n240 € sind 120 % des Betrags ohne Steuer: 240 € : 1,2 = 200 €. Die Steuer beträgt 40 €."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Faktoren",
+    "aufgaben": [
+     "m1-pr2-faktor",
+     "m1-pr2-preis",
+     "m1-pr2-luecke",
+     "m1-pr2-zurueck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Änderungen hintereinander",
+    "text": "**Um wie viel Prozent ist die Jacke nach − 20 % und + 20 % insgesamt billiger?**\n\n[[Klick]]\n\n[[Bild prz-kette]]\n\n~ 0,8 · 1,2 = 0,96\n\nFaktor 0,96 heißt: Es bleiben 96 %. Die Jacke ist um 4 % billiger als am Anfang.\n\n> **Mehrere Änderungen**\n> Multipliziere die Faktoren. Die Reihenfolge ist egal.\n> Die Prozentsätze darfst du nicht einfach addieren.\n\n**Eine Miete steigt zweimal hintereinander um 10 %. Um wie viel Prozent steigt sie insgesamt?**\n\n[[Klick]]\n\n1,1 · 1,1 = 1,21, also um 21 % und nicht um 20 %. Beim zweiten Mal werden die 10 % schon von der höheren Miete berechnet."
+   },
+   {
+    "typ": "text",
+    "titel": "Absolute und relative Änderung",
+    "text": "Eine Miete steigt von 800 € auf 880 €. **Um wie viel Euro steigt sie? Um wie viel Prozent?**\n\n[[Klick]]\n\n| Änderung | [[+]] Rechnung | [[++]] Ergebnis |\n| absolut | 880 − 800 | 80 € |\n| relativ | [[80 | 800]] = 0,1 | 10 % |\n\n[[Klick]]\n\n> **Zwei Arten von Änderung**\n> ~ absolut: neu − alt\n> ~ relativ: [[neu − alt | alt]]\n> In Worten: Die absolute Änderung hat eine Einheit, zum Beispiel Euro. Die relative Änderung vergleicht mit dem **alten** Wert und wird oft in Prozent angegeben.\n\n**Und wenn die Miete von 880 € wieder auf 800 € sinkt?**\n\n[[Klick]]\n\n~ [[800 − 880 | 880]] = [[−80 | 880]]\n~ ≈ −0,091\n\nSie sinkt um rund 9,1 %. Der Unterschied sind wieder 80 €, aber der alte Wert ist jetzt größer.\n\n**Vorsicht bei Prozentpunkten:** Der Anteil der Radfahrenden steigt von 20 % auf 25 %. Das sind 5 **Prozentpunkte** mehr, aber [[5 | 20]] = 0,25, also 25 **Prozent** mehr.\n\n**Bei der Matura** gehören die absolute und die relative Änderung zu einer eigenen Grundkompetenz (AN 1.1)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Änderungen",
+    "aufgaben": [
+     "m1-pr3-relativ",
+     "m1-pr3-kette",
+     "m1-pr3-punkte",
+     "m1-pr3-param"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Frage | Rechnung |\n| 30 % von 60 | 0,3 · 60 = 18 |\n| 18 von 24 in Prozent | 18 : 24 = 0,75 = 75 % |\n| 45 % sind 90, ganz? | 90 : 0,45 = 200 |\n| 80 um 20 % weniger | 80 · 0,8 = 64 |\n| 80 um 20 % mehr | 80 · 1,2 = 96 |\n| zurück zum alten Wert | neu : Faktor |\n| mehrere Änderungen | Faktoren multiplizieren |\n| relative Änderung | (neu − alt) : alt |\n\n**Typische Fehler:** den falschen Grundwert nehmen; beim Zurückrechnen die Prozente wieder dazuzählen statt durch den Faktor dividieren; Prozentsätze addieren; „um“ und „auf“ verwechseln; + 3 % als Faktor 1,3 schreiben (richtig ist 1,03).\n\n**Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-pr-st-2aus5",
+     "m1-pr-st-kleid",
+     "m1-pr-st-flug",
+     "m1-pr-st-gehalt",
+     "m1-pr-st-aktion"
     ]
    }
   ]
@@ -20225,8 +20716,8 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m1-ganz",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "v": 2,
+  "neu": "Fassung 2: Bei Änderungen wird auch die Rechnung angeschrieben.",
   "titel": "Übung: Rechnen mit ganzen Zahlen",
   "beschr": "Passt zum Lernpfad „Rechnen mit ganzen Zahlen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Lift im Bürohaus, Werte einsetzen, vier Typ-1-Aufgaben nach Art der Matura und eine Typ-2-Aufgabe (Gewinn und Verlust).",
   "aufgaben": [
@@ -20259,6 +20750,45 @@ const PK_VORLAGEN=[
    "m1-pk-br-2aus5",
    "m1-pk-br-rest",
    "m1-pk-br-tank"
+  ]
+ },
+ {
+  "id": "pk-m1-mengen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Zahlenmengen",
+  "beschr": "Passt zum Lernpfad „Zahlenmengen“. Hausübung für etwa eine Woche: Zahlen einordnen, Mitte und Zahlengerade, Zahlen abzählen, drei Typ-1-Aufgaben nach Art der Matura und zwei Typ-2-Aufgaben (Fliesen, drei Zahlen hintereinander).",
+  "aufgaben": [
+   "m1-pk-zm-einordnen",
+   "m1-pk-zm-ordnen",
+   "m1-pk-zm-mitte",
+   "m1-pk-zm-zaehlen",
+   "m1-pk-zm-zuord",
+   "m1-pk-zm-mengen",
+   "m1-pk-zm-liegt",
+   "m1-pk-zm-fliesen",
+   "m1-pk-zm-ungerade"
+  ]
+ },
+ {
+  "id": "pk-m1-prozent",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Prozentrechnen",
+  "beschr": "Passt zum Lernpfad „Prozentrechnen“. Hausübung für etwa eine Woche: Kopfrechnen, Teil und Ganzes, Faktoren, Benzinpreis, Umsatzsteuer, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Miete und Einkommen, Mitglieder eines Vereins).",
+  "aufgaben": [
+   "m1-pk-pr-serie",
+   "m1-pk-pr-tabelle",
+   "m1-pk-pr-faktor",
+   "m1-pk-pr-erde",
+   "m1-pk-pr-benzin",
+   "m1-pk-pr-steuer",
+   "m1-pk-pr-zuord",
+   "m1-pk-pr-2aus5",
+   "m1-pk-pr-miete",
+   "m1-pk-pr-verein"
   ]
  },
  {
@@ -28013,6 +28543,86 @@ function brBild(art){let s='';
     s+=trTx(175,92,'12 Gläser zu je einem Viertelliter',{s:13});return s}
   return s}
 
+/* ---------- M1 Zahlenmengen (patch178): ANIM.zmengen (Zahlen einordnen), ANIM.zmmitte (immer noch eine Zahl dazwischen), Bilder mb-zm, zm-… ---------- */
+const ZM_C={Q:['#1e8449','#e9f7ef'],Z:['#a04000','#fef5e7'],N:['#c0392b','#fdedec']};
+function zmFeld(x,y,w,h,k,t,o){o=o||{};return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${ZM_C[k][1]}" stroke="${ZM_C[k][0]}" stroke-width="${o.d||2}"/>`+trTx(x+12,y+(o.dy||22),t,{s:o.s||18,a:'start',c:ZM_C[k][0],h:0})+(o.n?trTx(x+32,y+(o.dy||22)-1,o.n,{s:12,a:'start',c:ZM_C[k][0],h:0}):'')}
+/* Karte mit Zahl; t ein Text oder [Zähler, Nenner] */
+function zmZahl(x,y,t,c){const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
+const ZM_K=[
+ {t:'4',k:'N',x:62,y:168,e:'4 zählt man ab: 4 Personen, 4 Stück. Also gehört 4 zu ℕ, und damit auch zu ℤ und ℚ.'},
+ {t:'−3',k:'Z',x:222,y:112,e:'−3 ist negativ, also nicht in ℕ. Es ist aber eine ganze Zahl, also in ℤ und in ℚ.'},
+ {t:'0,75',k:'Q',x:300,y:58,e:'0,75 ist nicht ganz. Als Bruch sind es drei Viertel, also gehört 0,75 nur zu ℚ.'},
+ {t:['8','4'],k:'N',x:112,y:168,e:'Acht Viertel sieht wie ein Bruch aus, hat aber den Wert 2. Also gehört die Zahl zu ℕ.'},
+ {t:'−1,2',k:'Q',x:300,y:112,e:'−1,2 ist nicht ganz: Es sind minus zwölf Zehntel, also gehört −1,2 nur zu ℚ.'},
+ {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'}];
+ANIM.zmengen={unter:'Jede Zahl kommt in die kleinste Menge, zu der sie gehört. Damit liegt sie auch in allen Mengen rundherum.',init(box){
+  const {gd,pf,pd}=brBox(box);let n=0;const M={N:'ℕ',Z:'ℤ',Q:'ℚ'};
+  function mal(){let s=zmFeld(8,8,334,212,'Q','ℚ',{n:'rationale Zahlen'})+zmFeld(20,50,238,158,'Z','ℤ',{n:'ganze Zahlen'})+zmFeld(32,92,144,104,'N','ℕ',{n:'natürliche Zahlen'});
+    ZM_K.slice(0,n).forEach((z,i)=>{s+=zmZahl(z.x,z.y,z.t,i===n-1?ZM_C[z.k][0]:null)});
+    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t;
+    gd.innerHTML=brSvg(350,228,s,'Drei ineinander liegende Felder: ℕ in ℤ in ℚ. '+(n?ZM_K.slice(0,n).map(z=>nm(z)+' liegt in '+M[z.k]).join(', '):'Noch keine Zahl eingetragen'));
+    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t)+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
+    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0.');
+    bt.textContent=q?'▶ Nächste Zahl':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächste Zahl',()=>{n=n<ZM_K.length?n+1:0;mal()});bt.classList.add('pri');mal()}};
+ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der letzten Mitte vergrößert.',init(box){
+  const {gd,pf,pd}=brBox(box);const a=0.3;let b=0.4,k=0,lauf=false;const D=v=>String(+v.toFixed(8)).replace('.',',');
+  const still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function bild(sb,fertig){const X=v=>45+(v-a)/(sb-a)*260,m=(a+b)/2;let s=svgL(14,70,336,70,'#444',2);
+    for(const [v,c] of [[a,'#222'],[b,'#222'],[m,QF_R]]){const x=X(v);if(x>345)continue;if(c===QF_R&&!fertig)continue;
+      s+=c===QF_R?`<circle cx="${f1(x)}" cy="70" r="7" fill="${QF_R}"/>`+trTx(x,48,D(v),{s:15,c}):svgL(x,60,x,80,'#222',2.2)+trTx(x,102,D(v),{s:14})}
+    gd.innerHTML=brSvg(350,116,s,`Zahlengerade von ${D(a)} bis ${D(b)}${fertig?', in der Mitte '+D(m):''}`)}
+  function text(){const m=(a+b)/2;pf.textContent=`(${D(a)} + ${D(b)}) : 2 = ${D(m)}`;pd.textContent=k?`Auch zwischen ${D(a)} und ${D(b)} liegt noch eine Zahl. So geht es ohne Ende weiter.`:`In der Mitte zwischen ${D(a)} und ${D(b)} liegt ${D(m)}.`;bt.textContent=k<6?'▶ Hineinzoomen':'↺ Neu'}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Hineinzoomen',()=>{if(lauf)return;if(k>=6){k=0;b=0.4;bild(b,true);text();return}
+    const alt=b;b=(a+b)/2;k++;if(still){bild(b,true);text();return}lauf=true;const t0=performance.now();
+    const f=t=>{if(!gd.isConnected){lauf=false;return}const u=Math.min(1,(t-t0)/700),e=u*u*(3-2*u);bild(alt+(b-alt)*e,u>=1);if(u<1)requestAnimationFrame(f);else{lauf=false;text()}};requestAnimationFrame(f)});
+  bt.classList.add('pri');bild(b,true);text()}};
+function zmBild(art){let s='';
+  if(art==='mb')return zmFeld(6,6,288,124,'Q','ℚ',{s:22,dy:26})+trTx(284,30,'Brüche',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,42,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,66,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,76,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,100,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
+  if(art==='w2'){const u=62,dr=(p,c)=>`<path d="M${p.map(q=>q.map(f1).join(' ')).join('L')}Z" fill="${c}" fill-opacity=".4" stroke="#333" stroke-width="1.6"/>`;
+    const q=(x,y,c1,c2)=>dr([[x,y],[x+u,y],[x,y+u]],c1)+dr([[x+u,y],[x+u,y+u],[x,y+u]],c2);
+    s+=q(26,12,QF_B,QF_O)+q(26,96,QF_G,QF_W)+trTx(26+u/2,88,'1 m',{s:12})+trTx(26+u/2,174,'1 m',{s:12})+trTx(57,194,'je 1 m²',{s:13,c:'#444'});
+    s+=gzPfeil(116,158,86,'#666');const cx=246,cy=86;
+    [[[-u,0],[0,-u],QF_B],[[0,-u],[u,0],QF_O],[[u,0],[0,u],QF_G],[[0,u],[-u,0],QF_W]].forEach(([p,r,c])=>{s+=dr([[cx,cy],[cx+p[0],cy+p[1]],[cx+r[0],cy+r[1]]],c)});
+    s+=trTx(cx+u/2+14,cy-u/2-8,'s',{s:18,c:QF_R})+trTx(cx,174,'Fläche 2 m²',{s:14})+trTx(cx,194,'s · s = 2',{s:14,c:QF_R});return s}
+  return s}
+
+/* ---------- M1 Prozentrechnen (patch179): ANIM.przfeld (Hunderterfeld), ANIM.przfaktor (Änderungsfaktor), Bilder mb-prz, mb-fakt, prz-grund, prz-kette ---------- */
+const przZ=v=>{const [g,k]=String(+v.toFixed(2)).split('.');return g.replace(/\B(?=(\d{3})+(?!\d))/g,' ')+(k?','+k.padEnd(2,'0'):'')};
+const przD=v=>String(+v.toFixed(4)).replace('.',',').replace('-','−');
+ANIM.przfeld={unter:'Das ganze Feld steht für 400 €. Es besteht aus 100 Kästchen, jedes ist 1 % davon.',init(box){
+  const {gd,pf,pd}=brBox(box);let p=15;
+  function mal(){let s='';const u=20,x0=75,y0=6;
+    for(let i=0;i<100;i++)s+=`<rect x="${x0+(i%10)*u}" y="${y0+(9-Math.floor(i/10))*u}" width="${u}" height="${u}" fill="${i<p?QF_B:'#fff'}" fill-opacity="${i<p?.5:1}" stroke="#8a93a8" stroke-width="1"/>`;
+    s+=`<rect x="${x0}" y="${y0}" width="200" height="200" fill="none" stroke="#333" stroke-width="2"/>`;
+    gd.innerHTML=brSvg(350,212,s,`Feld aus 100 Kästchen, ${p} davon sind gefärbt`);
+    pf.innerHTML=rT(`${p} % = [[${p} | 100]] = ${przD(p/100)}`);pd.textContent=`${p} % von 400 € sind ${p} · 4 € = ${przZ(p*4)} €.`}
+  const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Prozentsatz',1,100,1,p,v=>v+' %',v=>{p=+v;mal()});
+  const d2=animCtl(box);[1,10,25,50].forEach(v=>animBtn(d2,v+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
+ANIM.przfaktor={unter:'Der alte Preis ist immer 100 %. Der neue Preis ist der alte mal dem Änderungsfaktor.',init(box){
+  const {gd,pf,pd}=brBox(box);let p=-20;const G=80;
+  function mal(){const x=15,u=2,f=1+p/100,w=100*u,wn=w*f,c=p<0?QF_R:QF_G;let s='';
+    s+=trTx(x,18,'alt: 80 €',{s:14,a:'start'})+`<rect x="${x}" y="26" width="${w}" height="34" fill="${QF_B}" fill-opacity=".45" stroke="#333" stroke-width="1.8"/>`+trTx(x+w/2,48,'100 %',{s:14,h:3});
+    s+=trTx(x,88,'neu: '+przZ(G*f)+' €',{s:14,a:'start'})+`<rect x="${x}" y="96" width="${f1(Math.min(w,wn))}" height="34" fill="${QF_B}" fill-opacity=".45"/>`;
+    if(p>0)s+=`<rect x="${x+w}" y="96" width="${f1(wn-w)}" height="34" fill="${QF_G}" fill-opacity=".45"/>`;
+    if(p<0)s+=`<rect x="${f1(x+wn)}" y="96" width="${f1(w-wn)}" height="34" fill="#fff" stroke="${QF_R}" stroke-width="1.6" stroke-dasharray="4 3"/>`;
+    s+=`<rect x="${x}" y="96" width="${f1(wn)}" height="34" fill="none" stroke="#333" stroke-width="1.8"/>`+trTx(x+Math.min(w,wn)/2,118,(100+p)+' %',{s:14,h:3});
+    if(p)s+=svgL(x+w,62,x+w,94,'#666',1.4,'3 3')+trTx(Math.max(x+w,x+wn)+6,118,(p>0?'+':'−')+Math.abs(p)+' %',{s:14,a:'start',c});
+    gd.innerHTML=brSvg(350,140,s,`Alter Preis 80 €, das sind 100 %. Neuer Preis ${przZ(G*f)} €, das sind ${100+p} %.`);
+    pf.textContent=`80 € · ${przD(f)} = ${przZ(G*f)} €`;pd.textContent=p?`${p>0?'+':'−'} ${Math.abs(p)} %: Der neue Preis ist ${100+p} % vom alten, also Faktor ${przD(f)}.`:'Keine Änderung: Der Faktor ist 1.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Änderung',-50,50,5,p,v=>(v>0?'+ ':v<0?'− ':'')+Math.abs(v)+' %',v=>{p=+v;mal()});
+  const d2=animCtl(box);[-20,-10,10,20].forEach(v=>animBtn(d2,(v>0?'+ ':'− ')+Math.abs(v)+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
+function przBalken(W,a,tO,tU,o){const x=16,w=W-32-(o?.r||0),y=30,h=34;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(w*a)}" height="${h}" fill="${QF_B}" fill-opacity=".45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`;
+  s+=svgL(x+w*a,y-4,x+w*a,y+h+4,'#333',1.8)+trTx(x+w*a,y-9,tO[0],{s:14,c:QF_B})+trTx(x+w,y-9,tO[1],{s:14,a:'end'})+trTx(x+w*a,y+h+19,tU[0],{s:14,c:QF_B})+trTx(x+w,y+h+19,tU[1],{s:14,a:'end'});return s}
+function przBild(art){
+  if(art==='mb')return przBalken(300,0.4,['Prozentwert W','Grundwert G'],['p %','100 %']);
+  if(art==='grund')return przBalken(350,0.45,['90 €','? €'],['45 %','100 %']);
+  const kasten=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="#fff" stroke="${c||'#333'}" stroke-width="1.8"/>`+trTx(x+w/2,y+22,t,{s:15,h:0,c});
+  if(art==='fakt')return kasten(12,38,76,'alt')+kasten(212,38,76,'neu')+gzPfeil(94,206,46,QF_B)+trTx(150,34,'· Faktor',{s:14,c:QF_B})+gzPfeil(206,94,66,QF_O)+trTx(150,90,': Faktor',{s:14,c:QF_O});
+  if(art==='kette')return kasten(8,38,72,'80 €')+kasten(139,38,72,'64 €')+kasten(264,38,78,'76,80 €')+gzPfeil(84,135,55,QF_R)+trTx(109,42,'· 0,8',{s:14,c:QF_R})+gzPfeil(215,260,55,QF_G)+trTx(237,42,'· 1,2',{s:14,c:QF_G})
+    +`<path d="M44 78 Q175 128 303 78" fill="none" stroke="${QF_B}" stroke-width="2.4"/><path d="M306 74l-13 2 7 10z" fill="${QF_B}"/>`+trTx(175,124,'zusammen · 0,96',{s:14,c:QF_B});
+  return ''}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -28371,6 +28981,14 @@ const BILDER={
  'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
  'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
  'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
+ /* M1 Zahlenmengen (patch178) */
+ 'mb-zm':{w:300,h:136,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen.',svg:()=>zmBild('mb')},
+ 'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
+ /* M1 Prozentrechnen (patch179) */
+ 'mb-prz':{w:300,h:92,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
+ 'mb-fakt':{w:300,h:104,mw:300,alt:'Vom alten zum neuen Wert wird mit dem Faktor multipliziert, vom neuen zurück zum alten durch den Faktor dividiert.',svg:()=>przBild('fakt')},
+ 'prz-grund':{w:350,h:92,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
+ 'prz-kette':{w:350,h:134,alt:'80 € mal 0,8 sind 64 €. 64 € mal 1,2 sind 76,80 €. Zusammen ist das mal 0,96.',svg:()=>przBild('kette')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -29262,13 +29880,15 @@ function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild �
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
 const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
-function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0;
+function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
-      const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&c.replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${richInline(c)}</th>`:`<td>${richInline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
+      /* patch181: [[+]] am Zellenanfang = Zelle erst per Klick, [[++]] = zusammen mit der vorigen; in der Kopfzeile gilt es für die ganze Spalte */
+      const mk=c=>(c.match(/^\[\[(\+\+?)\]\]\s*/)||[])[1]||'',ohne=c=>c.replace(/^\[\[\+\+?\]\]\s*/,''),kopf=ls.length>1?zellen(ls[0]).map(mk):[];
+      const auf=(c,r,j)=>{const m=MK||(r===0&&ls.length>1)?'':mk(c)||kopf[j]||'';if(m==='+'||(m&&!K))++K;return m?`<span data-k="${K}">${richInline(ohne(c))}</span>`:richInline(ohne(c))};
+      const nSp=Math.max(...ls.map(l=>zellen(l).length));return`<div class="scroll" tabindex="0" role="region" aria-label="Tabelle"><table class="ptab${nSp>=5?' eng':''}"><tbody>${ls.map((l,r)=>`<tr>${zellen(l).map((c,j)=>(r===0&&ls.length>1)||j===0?`<th${nSp>=5&&ohne(c).replace(/\[\[[^\]]*\]\]/g,'xx').length<=10?' class="nw"':''}>${auf(c,r,j)}</th>`:`<td>${auf(c,r,j)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`};
   /* patch26: Zeilen mit ~ am Anfang = Rechnung: untereinander, am Relationszeichen ausgerichtet, Rechenschritt nach dem senkrechten Strich (z. B. ~ 2x + 5 = 11 | − 5).
      Im Präsentationsmodus kommt jede weitere Zeile (mit dem Schritt davor) erst per Klick. Absatz [[Klick]] = alles danach erst per Klick. */
-  let K=0;
   const rech=ls0=>{const isB=l=>/^\s*~\}/.test(l),br=ls0.filter(isB).map(l=>l.replace(/^\s*~\}\s*/,'')).join(' '),ls=ls0.filter(l=>!isB(l));const pr=x=>absS(x).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')),un=x=>x.replace(/\u0001/g,'|');
     const rows=ls.map(l=>{let t=pr(l.replace(/^\s*~\s?/,''));let op='';const k=t.lastIndexOf('|');if(k>=0){op=t.slice(k+1).trim();t=t.slice(0,k).trim()}const q=relAt(t);return q>=0?[un(t.slice(0,Math.max(0,q-1))),t[q],un(t.slice(q+2)),un(op)]:['','',un(t),un(op)]});
     const ks=rows.map((_,i)=>i&&!MK?++K:0);const kl=ks[ks.length-1];
@@ -29337,7 +29957,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -29769,7 +30389,7 @@ Object.assign(H,{
 /* ---------- Diagnose ---------- */
 /* Module, deren Lernstand nur nach großen Bereichen gezeigt wird (Mathe M8: AG, FA, AN, WS). build_mathe.py setzt die Werte ein:
    {Modul:{th:[Bereiche],gk:{AG:Bereich},von:{Kapitel:Bereich}}} */
-const BEREICHE={"8": {"th": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"], "gk": {"AG": "Algebra und Geometrie (AG)", "FA": "Funktionale Abhängigkeiten (FA)", "AN": "Analysis (AN)", "WS": "Wahrscheinlichkeit und Statistik (WS)"}, "von": {"Zahlen und Rechnen": "Algebra und Geometrie (AG)", "Termrechnen": "Algebra und Geometrie (AG)", "Einfache Gleichungen": "Algebra und Geometrie (AG)", "Textaufgaben": "Algebra und Geometrie (AG)", "Geometrische Figuren": "Algebra und Geometrie (AG)", "Prozentrechnen": "Algebra und Geometrie (AG)", "Potenzen": "Algebra und Geometrie (AG)", "Formelumwandlungen": "Algebra und Geometrie (AG)", "Kreis": "Algebra und Geometrie (AG)", "Kugel": "Algebra und Geometrie (AG)", "Quadratische Gleichungen": "Algebra und Geometrie (AG)", "Trigonometrie": "Algebra und Geometrie (AG)", "Vektoren": "Algebra und Geometrie (AG)", "Geraden (Parameterform, Normalvektor)": "Algebra und Geometrie (AG)", "Einheitskreis": "Algebra und Geometrie (AG)", "Vektoren und Geraden in 3D": "Algebra und Geometrie (AG)", "Lineare Funktionen": "Funktionale Abhängigkeiten (FA)", "Quadratische Funktionen": "Funktionale Abhängigkeiten (FA)", "Indirekte Proportionalität": "Funktionale Abhängigkeiten (FA)", "Potenzfunktionen": "Funktionale Abhängigkeiten (FA)", "Exponentialfunktionen": "Funktionale Abhängigkeiten (FA)", "Winkelfunktionen": "Funktionale Abhängigkeiten (FA)", "Differentialrechnung": "Analysis (AN)", "Wirtschaftsanwendungen": "Analysis (AN)", "Integralrechnung": "Analysis (AN)", "Beschreibende Statistik": "Wahrscheinlichkeit und Statistik (WS)", "Elementare Wahrscheinlichkeitsrechnung": "Wahrscheinlichkeit und Statistik (WS)", "Faktorielle und Binomialkoeffizient": "Wahrscheinlichkeit und Statistik (WS)", "Diskrete Verteilungen": "Wahrscheinlichkeit und Statistik (WS)", "Binomialverteilung": "Wahrscheinlichkeit und Statistik (WS)", "Stetige Zufallsvariablen": "Wahrscheinlichkeit und Statistik (WS)", "Normalverteilung": "Wahrscheinlichkeit und Statistik (WS)"}}};
+const BEREICHE={"8": {"th": ["Algebra und Geometrie (AG)", "Funktionale Abhängigkeiten (FA)", "Analysis (AN)", "Wahrscheinlichkeit und Statistik (WS)"], "gk": {"AG": "Algebra und Geometrie (AG)", "FA": "Funktionale Abhängigkeiten (FA)", "AN": "Analysis (AN)", "WS": "Wahrscheinlichkeit und Statistik (WS)"}, "von": {"Zahlen und Rechnen": "Algebra und Geometrie (AG)", "Prozentrechnen": "Algebra und Geometrie (AG)", "Termrechnen": "Algebra und Geometrie (AG)", "Einfache Gleichungen": "Algebra und Geometrie (AG)", "Textaufgaben": "Algebra und Geometrie (AG)", "Geometrische Figuren": "Algebra und Geometrie (AG)", "Potenzen": "Algebra und Geometrie (AG)", "Formelumwandlungen": "Algebra und Geometrie (AG)", "Kreis": "Algebra und Geometrie (AG)", "Kugel": "Algebra und Geometrie (AG)", "Quadratische Gleichungen": "Algebra und Geometrie (AG)", "Trigonometrie": "Algebra und Geometrie (AG)", "Vektoren": "Algebra und Geometrie (AG)", "Geraden (Parameterform, Normalvektor)": "Algebra und Geometrie (AG)", "Einheitskreis": "Algebra und Geometrie (AG)", "Vektoren und Geraden in 3D": "Algebra und Geometrie (AG)", "Lineare Funktionen": "Funktionale Abhängigkeiten (FA)", "Quadratische Funktionen": "Funktionale Abhängigkeiten (FA)", "Indirekte Proportionalität": "Funktionale Abhängigkeiten (FA)", "Potenzfunktionen": "Funktionale Abhängigkeiten (FA)", "Exponentialfunktionen": "Funktionale Abhängigkeiten (FA)", "Winkelfunktionen": "Funktionale Abhängigkeiten (FA)", "Differentialrechnung": "Analysis (AN)", "Wirtschaftsanwendungen": "Analysis (AN)", "Integralrechnung": "Analysis (AN)", "Beschreibende Statistik": "Wahrscheinlichkeit und Statistik (WS)", "Elementare Wahrscheinlichkeitsrechnung": "Wahrscheinlichkeit und Statistik (WS)", "Faktorielle und Binomialkoeffizient": "Wahrscheinlichkeit und Statistik (WS)", "Diskrete Verteilungen": "Wahrscheinlichkeit und Statistik (WS)", "Binomialverteilung": "Wahrscheinlichkeit und Statistik (WS)", "Stetige Zufallsvariablen": "Wahrscheinlichkeit und Statistik (WS)", "Normalverteilung": "Wahrscheinlichkeit und Statistik (WS)"}}};
 const kursBer=k=>k&&k.stufe!=='Klasse'&&kSek(k)!==1?BEREICHE[k.modul]:null;
 const berOf=(t,b)=>b.th.includes(t.th)?t.th:b.gk[String(t.gk||'').trim().slice(0,2)]||b.von[t.th];
 const lsThemen=k=>kursBer(k)?.th||kursThemen(k.id);
@@ -30346,6 +30966,10 @@ const SK_FOTO = {
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
+  zmengen: { k: Array(6).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
+  zmmitte: { k: ['▶ Hineinzoomen'], ms: 1100, t: 'Zwischen 0,3 und 0,35 liegt 0,325. So kann man ohne Ende weitermachen.' },
+  przfeld: { ms: 200, t: '15 von 100 Kästchen sind 15 %. Steht das Feld für 400 €, dann ist jedes Kästchen 4 € wert.' },
+  przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
@@ -30619,6 +31243,8 @@ async function skBilder(b) {
 }
 /* Ergebnisse ganz knapp, für Lehrkräfte */
 function skErg(t, I) {
+  const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
+  if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
