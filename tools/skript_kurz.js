@@ -151,6 +151,7 @@ const SK_FOTO = {
   extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
+  exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
   lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },

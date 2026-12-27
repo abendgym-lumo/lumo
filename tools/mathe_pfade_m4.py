@@ -2021,6 +2021,150 @@ PFADE.append({'id': 'v-m4-ex-zeit', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Mann aus 
                         'GeoGebra und TI-Nspire (FA 5.1, 5.3, 5.5). Etwa 45 Minuten.',
               'schritte': _s})
 
+# ---------------------------------------------------------------------------
+# 14  Exponentialfunktionen 5: Lineares und exponentielles Wachstum vergleichen (FA 5.6, FA 2.6), Johannes 26.12.2026, 16:37 (Lernpfad 5 seiner
+#     Aufteilung „exponentielles vs. lineares Wachstum“). Aufbau wie OneNote M4Normal_Sicherung26 › 13.1. (gleiche Abnahme um 20 % des
+#     Anfangswerts gegen Faktor 0,8). Eigene Kontexte und Zahlen.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Taschengeld-Wette für einen Monat: Angebot A gibt am ersten Tag 10 € und jeden Tag 10 € mehr. Angebot B gibt am ersten Tag 1 Cent und jeden Tag doppelt so viel wie am Vortag. **Welches Angebot würdest du nehmen?**
+
+[[Klick]]
+
+[[Animation exwette]]
+
+| Tag | A: jeden Tag + 10 € | B: jeden Tag · 2 |
+| 1 | 10 € | 0,01 € |
+| 10 | 100 € | 5,12 € |
+| 14 | 140 € | 81,92 € |
+| 15 | 150 € | 163,84 € |
+| 20 | 200 € | 5 242,88 € |
+| 30 | 300 € | 5 368 709,12 € |
+
+Zwei Wochen lang liegt A vorne, ab Tag 15 bekommt B mehr, und am Ende ist B unvorstellbar weit vorne. A wächst **linear**, B wächst **exponentiell**.
+
+In diesem Lernpfad unterscheidest du lineares und exponentielles Wachstum, vergleichst beide und entscheidest, welches Modell zu einer Situation passt.""")
+
+T('Linear oder exponentiell?', """Ein Auto kostet neu 20 000 €. Händler A sagt: „Es verliert jedes Jahr 10 % des Neupreises.“ Händler B sagt: „Es verliert jedes Jahr 10 % seines aktuellen Werts.“ **Ist das nicht dasselbe?**
+
+[[Klick]]
+
+Im ersten Jahr verliert das Auto bei beiden 2 000 €. Danach nicht mehr: Bei A sind es immer 2 000 €, bei B 10 % von immer weniger.
+
+| Jahre | A: jedes Jahr − 2 000 € | B: jedes Jahr · 0,9 |
+| 0 | 20 000 € | 20 000 € |
+| 1 | 18 000 € | 18 000 € |
+| 2 | 16 000 € | 16 200 € |
+| 3 | 14 000 € | 14 580 € |
+| 5 | 10 000 € | 11 810 € |
+| 10 | 0 € | 6 974 € |
+
+[[Bild ex5-auto]]
+
+> **Linear oder exponentiell**
+> Linear: Pro Schritt kommt immer derselbe **Betrag** dazu oder weg. f(x) = k · x + d, der Graph ist eine Gerade.
+> Exponentiell: Pro Schritt wird immer mit demselben **Faktor** multipliziert, es kommt also immer derselbe **Prozentsatz** dazu oder weg. f(x) = c · aˣ.
+
+Bei A wird das Auto nach 10 Jahren 0 € wert, danach wäre der Wert sogar negativ. Bei B sinkt der Wert immer weiter, erreicht 0 aber nie.""")
+
+T('Linear oder exponentiell aus dem Text erkennen', """Oft steckt das Modell in einer Formulierung. **Welche dieser Beschreibungen sind linear, welche exponentiell?**
+
+[[Klick]]
+
+| Formulierung | Modell |
+| „nimmt jährlich um 3 % zu“ | exponentiell, a = 1,03 |
+| „nimmt jährlich um 300 zu“ | linear, k = 300 |
+| „verdoppelt sich alle 5 Jahre“ | exponentiell |
+| „sinkt jährlich um 8 % des Anfangswerts“ | linear |
+| „sinkt jährlich auf 92 %“ | exponentiell, a = 0,92 |
+| „wächst pro Stunde um ein Drittel“ | exponentiell, a = [[4 | 3]] |
+
+> **Signalwörter**
+> Prozent vom aktuellen Wert, „verdoppelt sich“, „halbiert sich“: exponentiell.
+> Fester Betrag pro Zeiteinheit, Prozent vom Anfangswert: linear.
+
+**Kurz nachgedacht:** Eine Tabelle zeigt die Werte 6; 9; 13,5; 20,25 für x = 0, 1, 2, 3. **Linear oder exponentiell?**
+
+[[Klick]]
+
+Die Differenzen sind 3; 4,5; 6,75, also nicht gleich. Die Quotienten sind immer 1,5. Die Werte gehören zu einer Exponentialfunktion f(x) = 6 · 1,5ˣ.""")
+
+A('Übung 1: Linear oder exponentiell?', ['m4-ex5-tabelle', 'm4-ex5-zuord', 'm4-ex5-erkennen', 'm4-ex5-ebike', 'm4-ex5-folge'])
+
+T('Wer überholt wen?', """Stadt A hat 50 000 Einwohner und wächst jedes Jahr um 1 500 Einwohner. Stadt B hat 40 000 Einwohner und wächst jedes Jahr um 4 %. **Holt Stadt B die Stadt A ein, und wenn ja, wann?**
+
+[[Klick]]
+
+Am Anfang wächst A schneller: 1 500 Einwohner, bei B nur 4 % von 40 000 = 1 600, aber B startet tiefer. Weil B jedes Jahr mit 1,04 multipliziert, wird der jährliche Zuwachs von B immer größer.
+
+| Jahre | A: 50 000 + 1 500 · t | B: 40 000 · 1,04ᵗ |
+| 10 | 65 000 | 59 210 |
+| 15 | 72 500 | 72 038 |
+| 16 | 74 000 | 74 919 |
+
+[[Bild ex5-staedte]]
+
+Die Gleichung 40 000 · 1,04ᵗ = 50 000 + 1 500 · t kann man mit dem Logarithmus allein nicht lösen, weil t einmal in der Hochzahl und einmal als Faktor vorkommt. Hier helfen Technologie oder eine Tabelle: t ≈ 15,3. Nach gut 15 Jahren hat B mehr Einwohner als A.
+
+| Werkzeug | Eingabe |
+| GeoGebra CAS | NLöse(40000*1.04^t = 50000 + 1500t, t) |
+| TI-Nspire CAS | solve(40000·1.04^t = 50000 + 1500·t, t) |
+| Grafik | beide Graphen zeichnen, Schnittpunkt bestimmen |
+
+Die Werkzeuge liefern auch eine negative Lösung t ≈ −22,1. Sie liegt vor dem Beobachtungsbeginn und ist hier ohne Bedeutung.
+
+> **Exponentiell überholt linear**
+> Exponentielles Wachstum (a > 1) überholt auf lange Sicht jedes lineare Wachstum, egal wie klein der Prozentsatz und wie groß der Vorsprung ist.""")
+
+T('Welches Modell passt?', """Nach der Einnahme eines Medikaments wird die Menge im Blut stündlich gemessen. **Passt ein lineares oder ein exponentielles Modell besser?**
+
+| t in h | Menge in mg |
+| 0 | 200 |
+| 1 | 164 |
+| 2 | 134 |
+| 3 | 110 |
+| 4 | 90 |
+
+[[Klick]]
+
+Die Differenzen 36, 30, 24, 20 werden kleiner. Die Quotienten sind ungefähr gleich: 164 : 200 = 0,82, 134 : 164 ≈ 0,82, 110 : 134 ≈ 0,82, 90 : 110 ≈ 0,82. Ein exponentielles Modell passt: M(t) = 200 · 0,82ᵗ.
+
+Ein lineares Modell durch die ersten beiden Messwerte wäre L(t) = 200 − 36 · t. Es liegt schon bei t = 2 daneben (128 statt 134) und wird ab t ≈ 5,6 negativ. Eine negative Menge im Blut gibt es nicht.
+
+[[Bild ex5-messwerte]]
+
+> **Ist ein Modell angemessen?**
+> Passen die Werte? Gleiche Differenzen sprechen für linear, gleiche Quotienten für exponentiell.
+> Passt das Verhalten auf lange Sicht? Mengen werden nicht negativ, und kein Wachstum geht ewig weiter.
+> Jedes Modell gilt nur in einem bestimmten Bereich.""")
+
+A('Übung 2: Vergleichen und bewerten', ['m4-ex5-orte', 'm4-ex5-modell', 'm4-ex5-angemessen', 'm4-ex5-schnitt'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild ex5-auto]]
+
+| Merkmal | linear | exponentiell |
+| pro Schritt | + k | · a |
+| Gleichung | k · x + d | c · aˣ |
+| Tabelle | gleiche Differenzen | gleiche Quotienten |
+| Abnahme | erreicht 0 | erreicht 0 nie |
+
+Exponentielles Wachstum überholt auf lange Sicht jedes lineare Wachstum.
+
+| Aufgabe | Vorgehen |
+| Wann überholt …? | Gleichung mit Technologie lösen oder Tabelle |
+| Modell bewerten | Werte prüfen, Verhalten auf lange Sicht prüfen, Bereich angeben |
+
+**Typische Fehler:** „Um 3 % pro Jahr“ für linear halten. „10 % des Neupreises“ und „10 % des aktuellen Werts“ verwechseln. Ein Modell weit über den Bereich der Daten hinaus verwenden.""")
+
+A('Selbsttest', ['m4-ex5-st-prozent', 'm4-ex5-st-2aus5', 'm4-ex5-st-luecke', 'm4-ex5-st-follower'])
+
+PFADE.append({'id': 'v-m4-ex-linexp', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Taschengeld-Wette (Animation), Neupreis oder aktueller Wert, Signalwörter, Überholen mit Technologie, Angemessenheit von Modellen.',
+              'titel': 'Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen',
+              'beschr': 'Taschengeld-Wette (Animation: jeden Tag 10 € mehr gegen jeden Tag doppelt), gleicher Betrag oder gleicher Prozentsatz, '
+                        '„10 % des Neupreises“ gegen „10 % des aktuellen Werts“, Signalwörter, Tabellen prüfen, wann exponentielles Wachstum lineares überholt '
+                        '(GeoGebra, TI-Nspire), Angemessenheit eines Modells bewerten (FA 5.6, FA 2.6). Etwa 40 Minuten.',
+              'schritte': _s})
+
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
 PKV_M4 = 2
 PKNEU_M4 = 'Fassung 2: drei klassische Trainingsaufgaben wie im Schulbuch dazu (Serien und Textaufgaben, Johannes 26.12.: bis M5 klassische Schularbeiten). Fassung 1: Hausübung für etwa eine Woche, ein, zwei leichte Aufgaben, dann Typ 1 und Typ 2 auf Maturaniveau.'
@@ -2075,3 +2219,8 @@ PAKETE.append({'id': 'pk-m4-ex-zeit', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausüb
                'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Zeiten berechnen und die Basis e“. Hausübung für etwa eine Woche: fünf klassische Trainingsaufgaben '
                          '(Verdopplung und Halbierung, Knochenfunde, Umrechnen in die e-Form, Bakterien, Medikament), dann Typ 1 zur Basis e und zu Halbwertszeiten und eine Typ-2-Aufgabe.',
                'aufgaben': ['m4-pk-ex4-tau', 'm4-pk-ex4-c14', 'm4-pk-ex4-umrechnen', 'm4-pk-ex4-bakterien', 'm4-pk-ex4-medikament', 'm4-pk-ex4-2aus5', 'm4-pk-ex4-luecke', 'm4-pk-ex4-t2']})
+PAKETE.append({'id': 'pk-m4-ex-linexp', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+               'titel': 'Übung: Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen',
+               'beschr': 'Passt zum Lernpfad „Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben '
+                         '(Tabelle linear und exponentiell, Mieterhöhung, zwei Firmen mit Technologie), Typ 1 zu Signalwörtern, Eigenschaften und Messwerten und eine Typ-2-Aufgabe mit Modellkritik.',
+               'aufgaben': ['m4-pk-ex5-tabelle', 'm4-pk-ex5-miete', 'm4-pk-ex5-firma', 'm4-pk-ex5-erkennen', 'm4-pk-ex5-zuord', 'm4-pk-ex5-2aus5', 'm4-pk-ex5-pruefen', 'm4-pk-ex5-t2']})

@@ -598,6 +598,24 @@
   ]
  },
  {
+  "id": "pk-m4-ex-linexp",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen",
+  "beschr": "Passt zum Lernpfad „Exponentialfunktionen: Lineares und exponentielles Wachstum vergleichen“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben (Tabelle linear und exponentiell, Mieterhöhung, zwei Firmen mit Technologie), Typ 1 zu Signalwörtern, Eigenschaften und Messwerten und eine Typ-2-Aufgabe mit Modellkritik.",
+  "aufgaben": [
+   "m4-pk-ex5-tabelle",
+   "m4-pk-ex5-miete",
+   "m4-pk-ex5-firma",
+   "m4-pk-ex5-erkennen",
+   "m4-pk-ex5-zuord",
+   "m4-pk-ex5-2aus5",
+   "m4-pk-ex5-pruefen",
+   "m4-pk-ex5-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
