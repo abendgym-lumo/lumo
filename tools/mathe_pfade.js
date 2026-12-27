@@ -1563,12 +1563,12 @@
    {
     "typ": "text",
     "titel": "Vom Einheitskreis zur Sinusfunktion",
-    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
+    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Cosinusfunktion",
-    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
+    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
    },
    {
     "typ": "text",
@@ -1599,6 +1599,77 @@
      "m4-wf-st-zuord",
      "m4-wf-st-luecke",
      "m4-wf-st-ventil"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-wf-allg",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
+  "titel": "Winkelfunktionen: Allgemeine Sinusfunktion",
+  "beschr": "Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω (Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):\n\n| t in s | f(t) in cm |\n| 0 | 0 |\n| [[π | 4]] ≈ 0,79 | 2 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| [[3π | 4]] ≈ 2,36 | −2 |\n| π ≈ 3,14 | 0 |\n\nNach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.\n\nIn diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Amplitude r",
+    "text": "Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | sin(t) | 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 1 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −1 | −3 |\n| 2π | 0 | 0 |\n\nJeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\n> **Amplitude**\n> ~ f(t) = r · sin(t)\n> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.\n> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.\n\n**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?\n\n[[Klick]]\n\nHalb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "ω und die Periode T",
+    "text": "Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**\n\n[[Klick]]\n\n| t | 2t | sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 1 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −1 |\n| π | 2π | 0 |\n\nBei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.\n\n[[Animation wfparam]]\n\n> **Kreisfrequenz ω und Periode T**\n> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.\n> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).\n\n**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?\n\n[[Klick]]\n\nT = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Amplitude, ω und Periode",
+    "aufgaben": [
+     "m4-wf3-tabelle",
+     "m4-wf3-ablesen",
+     "m4-wf3-periode",
+     "m4-wf3-zuord",
+     "m4-wf3-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter aus dem Graphen ablesen",
+    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\n| Was ablesen? | Ergebnis |\n| höchster Funktionswert | a = 1,5 |\n| Schwingungen in [0; 2π] | b = 2 |\n| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |\n\nAlso ist f(x) = 1,5 · sin(2x).\n\nIn der Physik schreibt man die Zeit t und die Parameter r und ω:\n\n~ f(t) = r · sin(ω · t)\n\nIn der Mathematik schreibt man meist x und die Parameter a und b:\n\n~ f(x) = a · sin(b · x)\n\nGemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| größter Funktionswert (Amplitude) | r | a |\n| Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |\n\n**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?\n\n[[Klick]]\n\na = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x)."
+   },
+   {
+    "typ": "text",
+    "titel": "Netzspannung",
+    "text": "Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-netz]]\n\n| Frage | Antwort |\n| höchste Spannung | Amplitude 325 V |\n| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |\n| Schwingungen pro Sekunde | 1 : 0,02 = 50 |\n\nDie 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.\n\nWerte berechnest du mit Technologie, wieder im Bogenmaß:\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |\n| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |\n\nNach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.\n\n**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?\n\n[[Klick]]\n\nNach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Ablesen und Kontexte",
+    "aufgaben": [
+     "m4-wf4-ab",
+     "m4-wf4-riesenrad",
+     "m4-wf4-schaukel",
+     "m4-wf4-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild wf-allg-ueberblick]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-wf-st2-ablesen",
+     "m4-wf-st2-2aus5",
+     "m4-wf-st2-luecke",
+     "m4-wf-st2-feder"
     ]
    }
   ]

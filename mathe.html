@@ -3465,7 +3465,7 @@ const BANK=[
  fb:['Bei π liegt P bei (−1 | 0): Höhe 0.','Bei π liegt P bei (−1 | 0): x-Koordinate −1.','Bei [[3π | 2]] (270°) liegt P ganz unten bei (0 | −1).','Bei 2π ist P wieder am Start (1 | 0).'],
  hint:'Wo liegt P am Einheitskreis? sin ist die y-Koordinate, cos die x-Koordinate.',
  lsg:'π: P = (−1 | 0), also sin(π) = 0, cos(π) = −1\n[[3π | 2]]: P = (0 | −1), also sin = −1\n2π: P = (1 | 0), also cos(2π) = 1'},
-{id:'m4-wf2-graph',typ:'mc',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.5',ti:'Welche Funktion?',text:'Abgebildet ist der Graph einer Funktion f im Intervall [0; 2π]. Welche Gleichung gehört zu f?',bild:'wf-t-welche',
+{id:'m4-wf2-graph',typ:'mc',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.5',ti:'Welche Funktion?',text:'Abgebildet ist der Graph einer Funktion f im Intervall [0; 2π]. Welche Gleichung gehört zu f?',bild:'wf-t-welche',
  opts:['f(x) = cos(x)','f(x) = sin(x)','f(x) = −sin(x)','f(x) = −cos(x)','f(x) = sin(x + π)'],
  fb:['','sin(0) = 0, aber der Graph beginnt bei 1.','−sin(0) = 0, aber der Graph beginnt bei 1.','−cos(0) = −1, der Graph beginnt aber bei 1.','sin(0 + π) = 0, der Graph beginnt aber bei 1.'],
  hint:'Lies f(0) ab und vergleiche mit sin(0) = 0 und cos(0) = 1.',
@@ -3474,7 +3474,7 @@ const BANK=[
  text:'Berechne mit Technologie (Bogenmaß!). Runde auf drei Nachkommastellen.',teile:[
  {text:'sin(2) = ?',f:'0.9093',u:'',tol:0.0012,pkt:1,lsg:'sin(2) ≈ 0,909',err:[['0.0349','Dein Rechner steht auf Grad: Das ist sin(2°). Stell auf Bogenmaß (RAD): sin(2) ≈ 0,909.']]},
  {text:'cos(4) = ?',f:'-0.6536',u:'',tol:0.0016,pkt:1,lsg:'cos(4) ≈ −0,654',err:[['0.9976','Das ist cos(4°). Im Bogenmaß: cos(4) ≈ −0,654.']]},
- {typ:'mc',text:'Warum ist cos(4) negativ?',opts:['4 liegt zwischen π und [[3π | 2]], P liegt dort links von der y-Achse.','Der Cosinus ist für x > 1 immer negativ.','4 ist größer als 2π.','Weil sin(4) positiv ist.','Weil 4 eine gerade Zahl ist.'],fb:['','cos(6) ≈ 0,96 ist positiv.','2π ≈ 6,28 ist größer als 4.','sin(4) ≈ −0,76 ist auch negativ.','Die Zahl ist ein Winkel im Bogenmaß, gerade oder ungerade spielt keine Rolle.'],pkt:1,lsg:'π ≈ 3,14 < 4 < [[3π | 2]] ≈ 4,71: 3. Quadrant, die x-Koordinate von P ist negativ.'}],
+ {typ:'mc',text:'Warum ist cos(4) negativ?',opts:['4 liegt zwischen π und [[3π | 2]], P liegt dort links von der y-Achse.','Der Cosinus ist für x > 1 immer negativ.','4 ist größer als 2π.','Weil sin(4) positiv ist.','Weil 4 eine gerade Zahl ist.'],fb:['','cos(6) ≈ 0,96 ist positiv.','2π ≈ 6,28 ist größer als 4.','sin(4) ≈ −0,76 ist auch negativ.','Die Zahl ist ein Winkel im Bogenmaß, gerade oder ungerade spielt keine Rolle.'],pkt:1,lsg:'π ≈ 3,14 < 4 < [[3π | 2]] ≈ 4,71: 3. Quadrant, die x-Koordinate von P ist negativ.'}],
  hint:'Stell den Rechner auf Bogenmaß (RAD). In GeoGebra rechnet sin(2) im Bogenmaß.'},
 {id:'m4-wf2-riesenrad',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.4',ti:'Riesenrad',
  text:'Bei einem Riesenrad mit Radius 30 m gilt für die Höhe einer Gondel über der Achse h(x) = 30 · sin(x). Dabei ist x der Drehwinkel im Bogenmaß, die Gondel startet auf Höhe der Achse.',teile:[
@@ -3483,7 +3483,7 @@ const BANK=[
  {typ:'mc',text:'Was bedeutet h(x + 2π) = h(x) für die Gondel?',opts:['Nach jeder ganzen Umdrehung ist die Gondel wieder gleich hoch.','Die Gondel ist nach 2π Metern wieder am Start.','Die Höhe verdoppelt sich nach jeder Runde.','Die Gondel ist nie höher als 2π m.','Nach einer halben Umdrehung ist die Gondel wieder gleich hoch.'],fb:['','x ist ein Winkel, keine Strecke in Metern.','Die Höhe bleibt zwischen −30 m und 30 m.','Die größte Höhe über der Achse ist 30 m.','Nach einer halben Umdrehung ist die Gondel auf der anderen Seite: h(x + π) = −h(x).'],pkt:1,lsg:'2π ist eine ganze Umdrehung. Danach wiederholen sich alle Höhen: h ist periodisch mit der Periode 2π.'}],
  hint:'Rechner auf Bogenmaß stellen. 2π ist eine ganze Umdrehung.'},
 {id:'m4-wf2-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.4, FA 6.5',ti:'Sinus und Cosinus',text:'Welche zwei Aussagen sind für alle reellen Zahlen x richtig?',
- opts:['sin(x + 2π) = sin(x)','cos(x) = sin(x + [[π | 2]])','sin(x + π) = sin(x)','cos(x) = sin(x − [[π | 2]])','−1 < sin(x) < 1'],
+ opts:['sin(x + 2π) = sin(x)','cos(x) = sin(x + [[π | 2]])','sin(x + π) = sin(x)','cos(x) = sin(x − [[π | 2]])','−1 < sin(x) < 1'],
  fb:['Periode 2π.','Der Cosinus-Graph ist der um [[π | 2]] nach links verschobene Sinus-Graph.','Nach einer halben Runde ändert sich das Vorzeichen: sin(x + π) = −sin(x).','Das wäre eine Verschiebung nach rechts. Zum Beispiel x = 0: cos(0) = 1, aber sin(−[[π | 2]]) = −1.','sin([[π | 2]]) = 1, die Werte 1 und −1 werden angenommen.'],
  hint:'Denk an den Einheitskreis und an die Verschiebung um [[π | 2]].',
  lsg:'sin(x + 2π) = sin(x): Periode 2π.\ncos(x) = sin(x + [[π | 2]]): Verschiebung um [[π | 2]] nach links.'},
@@ -3505,7 +3505,7 @@ const BANK=[
  {text:'Wie hoch über der Achse ist das Ventil bei x = 2 (in m)? Runde auf zwei Nachkommastellen.',f:'0.3183',u:'',tol:0.016,pkt:1,lsg:'h(2) = 0,35 · sin(2) ≈ 0,32 m',err:[['0.0122','Dein Rechner steht auf Grad. Im Bogenmaß: 0,35 · sin(2) ≈ 0,32 m.']]},
  {text:'Wie weit ist das Fahrrad gerollt, wenn sich das Rad um x = 2 gedreht hat (in m)?',f:'0.7',u:'',tol:0.001,pkt:1,lsg:'Strecke = Bogenlänge = x · r = 2 · 0,35 = 0,7 m'},
  {text:'Nach welcher Strecke (in m) ist das Ventil immer wieder in derselben Position? Runde auf zwei Nachkommastellen.',f:'2.199',u:'',tol:0.003,pkt:1,lsg:'eine Umdrehung: 2π · 0,35 ≈ 2,20 m (Umfang des Rades)',err:[['6.283','Das ist der Winkel 2π einer Umdrehung. Die Strecke ist 2π · 0,35 ≈ 2,20 m.']]},
- {typ:'mc',text:'Für welche Drehwinkel x zwischen 0 und 2π ist das Ventil unter der Achse?',opts:['π < x < 2π','0 < x < π','[[π | 2]] < x < [[3π | 2]]','0 < x < [[π | 2]]','x > 0,35'],fb:['','Dort ist sin(x) > 0, das Ventil ist über der Achse.','Das ist die Bedingung für cos(x) < 0.','Dort steigt das Ventil, es ist über der Achse.','0,35 ist der Radius, kein Winkel.'],pkt:1,lsg:'h(x) < 0 genau dann, wenn sin(x) < 0, also für π < x < 2π.'}],
+ {typ:'mc',text:'Für welche Drehwinkel x zwischen 0 und 2π ist das Ventil unter der Achse?',opts:['π < x < 2π','0 < x < π','[[π | 2]] < x < [[3π | 2]]','0 < x < [[π | 2]]','x > 0,35'],fb:['','Dort ist sin(x) > 0, das Ventil ist über der Achse.','Das ist die Bedingung für cos(x) < 0.','Dort steigt das Ventil, es ist über der Achse.','0,35 ist der Radius, kein Winkel.'],pkt:1,lsg:'h(x) < 0 genau dann, wenn sin(x) < 0, also für π < x < 2π.'}],
  hint:'Rechner auf Bogenmaß. Rollen ohne Rutschen: Strecke = Bogenlänge = x · r.'},
 /* Paket pk-m4-wf-grund */
 {id:'m4-pk-wf1-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1',ti:'Umrechnen',text:'Ergänze die Tabelle. Gib das Bogenmaß auf zwei Nachkommastellen an, die Grad auf ganze Grad gerundet.',
@@ -3529,14 +3529,14 @@ const BANK=[
  fb:['Bei [[π | 2]] liegt P ganz oben bei (0 | 1).','Bei [[π | 2]] ist die x-Koordinate von P 0.','Bei 2π ist P wieder am Start (1 | 0).','−π: P dreht eine halbe Runde im Uhrzeigersinn und landet bei (−1 | 0).'],
  hint:'Einheitskreis: sin ist die y-Koordinate, cos die x-Koordinate. Negative Winkel drehen im Uhrzeigersinn.',
  lsg:'[[π | 2]]: P = (0 | 1), sin = 1, cos = 0\n2π: P = (1 | 0), sin = 0\n−π: P = (−1 | 0), cos = −1'},
-{id:'m4-pk-wf1-welche',typ:'mc',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.5',ti:'Graph erkennen',text:'Abgebildet ist der Graph einer Funktion f im Intervall [0; 2π]. Welche Gleichung gehört zu f?',bild:'wf-pk-welche',
+{id:'m4-pk-wf1-welche',typ:'mc',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.5',ti:'Graph erkennen',text:'Abgebildet ist der Graph einer Funktion f im Intervall [0; 2π]. Welche Gleichung gehört zu f?',bild:'wf-pk-welche',
  opts:['f(x) = −sin(x)','f(x) = sin(x)','f(x) = cos(x)','f(x) = −cos(x)','f(x) = sin(x + [[π | 2]])'],
  fb:['','sin(x) steigt bei 0, der Graph fällt aber.','cos(0) = 1, der Graph beginnt aber bei 0.','−cos(0) = −1, der Graph beginnt aber bei 0.','sin([[π | 2]]) = 1, der Graph beginnt aber bei 0.'],
  hint:'Lies f(0) ab: 0 oder ±1? Steigt oder fällt der Graph bei 0?',
  lsg:'f(0) = 0 und der Graph fällt, bei [[π | 2]] ist der Wert −1: Das ist der an der x-Achse gespiegelte Sinus, f(x) = −sin(x).'},
 {id:'m4-pk-wf1-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.2, FA 6.4',ti:'Eigenschaften',text:'Welche zwei Aussagen über die Funktion f(x) = sin(x) sind richtig?',
- opts:['f hat im Intervall [0; 2π] genau drei Nullstellen.','f(x) = f(x + 4π) für alle x ∈ ℝ','f hat bei x = π den größten Funktionswert.','f(x) ist im Intervall (0; π) negativ.','Die Periode von f ist π.'],
- fb:['0, π und 2π.','4π sind zwei ganze Runden.','Bei π ist sin(π) = 0, der größte Wert 1 liegt bei [[π | 2]].','Zwischen 0 und π liegt P oberhalb der x-Achse, sin(x) > 0.','Die Periode ist 2π.'],
+ opts:['f hat im Intervall [0; 2π] genau drei Nullstellen.','f(x) = f(x + 4π) für alle x ∈ ℝ','f hat bei x = π den größten Funktionswert.','f(x) ist im Intervall (0; π) negativ.','Die Periode von f ist π.'],
+ fb:['0, π und 2π.','4π sind zwei ganze Runden.','Bei π ist sin(π) = 0, der größte Wert 1 liegt bei [[π | 2]].','Zwischen 0 und π liegt P oberhalb der x-Achse, sin(x) > 0.','Die Periode ist 2π.'],
  hint:'Einheitskreis und Graph: Wo ist P auf der x-Achse? Nach wie viel wiederholt sich alles?',
  lsg:'Nullstellen 0, π, 2π (drei Stück).\nf(x + 4π) = f(x), denn 4π sind zwei Perioden.'},
 {id:'m4-pk-wf1-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.4, FA 6.5',ti:'Cosinus',text:'Die Cosinusfunktion hat die Periode {{2π|π|π/2}}. Es gilt cos(x) = sin(x + {{π/2|π|2π}}).',
@@ -3550,6 +3550,125 @@ const BANK=[
  {text:'Welchen Weg (in m) hat die Gondel bei einer Drehung um x = 2,5 zurückgelegt?',f:'100',u:'',tol:0.001,pkt:1,lsg:'b = x · r = 2,5 · 40 = 100 m'},
  {typ:'mc',text:'Welche Aussage beschreibt die Bedeutung von h(x + 2π) = h(x) richtig?',opts:['Nach jeder ganzen Umdrehung ist die Gondel wieder gleich hoch.','Nach 2π Sekunden ist die Fahrt vorbei.','Die Gondel ist höchstens 2π m über der Achse.','Nach einer halben Umdrehung ist die Gondel wieder gleich hoch.','Die Höhe nimmt nach jeder Runde um 2π m zu.'],fb:['','x ist ein Winkel, keine Zeit.','Die größte Höhe über der Achse ist 40 m.','Nach einer halben Umdrehung ist die Höhe −h(x).','Die Höhe bleibt zwischen −40 m und 40 m.'],pkt:1,lsg:'2π ist eine ganze Umdrehung: Die Höhe ist periodisch mit der Periode 2π.'}],
  hint:'Rechner auf Bogenmaß. Weg am Kreis: b = x · r.'},
+/* --- Winkelfunktionen 2: Allgemeine Sinusfunktion (v-m4-wf-allg), Johannes 26.12.2026, 18:02 --- */
+{id:'m4-wf3-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Wertetabelle',text:'Ergänze die Wertetabelle der Funktion f(t) = 3 · sin(2t). Rechne im Bogenmaß, runde auf zwei Nachkommastellen.',
+ tab:[['t','f(t)'],['[[π | 4]]','?3'],['[[π | 2]]','?0'],['[[3π | 4]]','?−3'],['π','?0'],['1','?2.728']],gen:[0.01,0.01,0.01,0.01,0.006],
+ fb:['2 · [[π | 4]] = [[π | 2]], sin([[π | 2]]) = 1','2 · [[π | 2]] = π, sin(π) = 0','2 · [[3π | 4]] = [[3π | 2]], sin([[3π | 2]]) = −1','2 · π = 2π, sin(2π) = 0','3 · sin(2)'],
+ fe:{0:[['2.121','Das ist 3 · sin([[π | 4]]). Zuerst 2 · [[π | 4]] = [[π | 2]] rechnen: 3 · sin([[π | 2]]) = 3.']],4:[['0.1047','Dein Rechner steht auf Grad. Im Bogenmaß: 3 · sin(2) ≈ 2,73.'],['2.524','Das ist 3 · sin(1). Zuerst 2 · 1 = 2 rechnen: 3 · sin(2) ≈ 2,73.']]},
+ hint:'Zuerst 2 · t ausrechnen, davon den Sinus, dann mal 3.',
+ lsg:'t = [[π | 4]]: 3 · sin([[π | 2]]) = 3\nt = [[π | 2]]: 3 · sin(π) = 0\nt = [[3π | 4]]: 3 · sin([[3π | 2]]) = −3\nt = π: 3 · sin(2π) = 0\nt = 1: 3 · sin(2) ≈ 2,73'},
+{id:'m4-wf3-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'r, ω und T ablesen',text:'Abgebildet ist der Graph der Funktion f(t) = r · sin(ω · t). Lies die Amplitude r und ω ab und berechne die Periode T (zwei Nachkommastellen).',bild:'wf-t-ablesen',
+ tab:[['r =','?2.5'],['ω =','?3'],['T ≈','?2.094']],gen:[0.05,0,0.02],
+ fb:['Der höchste Funktionswert ist 2,5.','Im Intervall [0; 2π] liegen 3 Schwingungen.','T = 2π : 3'],
+ fe:{1:[['2.094','Das ist die Periode. ω ist die Anzahl der Schwingungen im Intervall [0; 2π]: 3.']],2:[['3','Das ist ω. Die Periode ist T = 2π : 3 ≈ 2,09.']]},
+ hint:'r: höchster Funktionswert. ω: Wie viele Schwingungen liegen zwischen 0 und 2π? T = 2π : ω.',
+ lsg:'r = 2,5 (höchster Wert)\nω = 3 (drei Schwingungen in [0; 2π])\nT = [[2π | 3]] ≈ 2,09'},
+{id:'m4-wf3-zuord',typ:'zuord',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Amplitude und Periode',text:'Ordne den beiden Funktionen jeweils die passende Beschreibung ihres Graphen aus A bis D zu.',
+ paare:[['f(t) = 2 · sin(t)','Amplitude 2, Periode 2π'],['f(t) = sin(2t)','Amplitude 1, Periode π']],extra:['Amplitude 2, Periode π','Amplitude 1, Periode 4π'],
+ hint:'Die Zahl vor dem Sinus ist die Amplitude. Die Periode ist 2π : ω.',
+ lsg:'2 · sin(t): Amplitude 2, Periode 2π : 1 = 2π\nsin(2t): Amplitude 1, Periode 2π : 2 = π\n„Amplitude 2, Periode π“ gehört zu 2 · sin(2t), „Amplitude 1, Periode 4π“ zu sin(0,5t).'},
+{id:'m4-wf3-periode',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.3',ti:'ω und Periode',
+ text:'Für die Schwingung f(t) = r · sin(ω · t) gilt T = [[2π | ω]] und ω = [[2π | T]] (t in Sekunden).',teile:[
+ {text:'Eine Schwingung dauert T = 4 s. Berechne ω auf zwei Nachkommastellen.',f:'1.5708',u:'',tol:0.004,pkt:1,lsg:'ω = [[2π | 4]] = [[π | 2]] ≈ 1,57',err:[['0.6366','Das ist 4 : 2π. Richtig: ω = 2π : T = 2π : 4 ≈ 1,57.'],['25.13','Das ist 2π · 4. Richtig: ω = 2π : 4 ≈ 1,57.']]},
+ {text:'Bei einer anderen Schwingung ist ω = 5. Wie lange dauert eine Schwingung (in s, zwei Nachkommastellen)?',f:'1.2566',u:'',tol:0.004,pkt:1,lsg:'T = [[2π | 5]] ≈ 1,26 s',err:[['31.42','Das ist 2π · 5. Richtig: T = 2π : 5 ≈ 1,26 s.'],['0.796','Das ist 5 : 2π. Richtig: T = 2π : 5 ≈ 1,26 s.']]},
+ {typ:'mc',text:'ω wird verdoppelt. Was passiert mit der Periode T?',opts:['T wird halb so groß.','T wird doppelt so groß.','T bleibt gleich.','T wird 4-mal so groß.','T wird um 2 kleiner.'],fb:['','Größeres ω heißt mehr Schwingungen in derselben Zeit, also kürzere Schwingungen.','T = 2π : ω hängt von ω ab.','T = 2π : ω, mit doppeltem ω ist T halb so groß.','T wird durch 2 geteilt, nicht um 2 verkleinert.'],pkt:1,lsg:'T = [[2π | 2ω]] = [[1 | 2]] · [[2π | ω]]: Die Periode wird halb so groß.'}],
+ hint:'T = 2π : ω und ω = 2π : T.'},
+{id:'m4-wf3-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Wirkung der Parameter',text:'Der Graph von g(t) = 3 · sin(t) entsteht aus dem Graphen von sin(t) durch {{Strecken in y-Richtung|Strecken in t-Richtung|Verschieben nach oben}}. Der Graph von h(t) = sin(3t) entsteht aus dem Graphen von sin(t) durch {{Stauchen in t-Richtung|Strecken in y-Richtung|Verschieben nach links}}.',
+ fb:['Alle Funktionswerte werden mit 3 multipliziert.','In [0; 2π] liegen jetzt 3 Schwingungen, jede ist nur ein Drittel so lang.'],
+ hint:'Was ändert sich: die Höhe der Werte oder die Länge einer Schwingung?',
+ lsg:'3 · sin(t): Werte mal 3, also Strecken in y-Richtung (Amplitude 3).\nsin(3t): drei Schwingungen in [0; 2π], also Stauchen in t-Richtung (Periode [[2π | 3]]).'},
+{id:'m4-wf4-ab',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'a und b ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x) im Intervall [0; 4π]. Bestimme a und b.',bild:'wf-t-ab',
+ tab:[['a =','?1.5'],['b =','?0.5']],gen:[0.05,0.01],
+ fb:['Der höchste Funktionswert ist 1,5.','Eine Schwingung dauert 4π, also b = 2π : 4π.'],
+ fe:{1:[['2','Im Intervall [0; 2π] liegt nur eine halbe Schwingung. b = 2π : 4π = 0,5.'],['4','Die Periode ist 4π. b ist aber 2π : Periode = 0,5.']]},
+ hint:'Wie lang ist eine ganze Schwingung? b = 2π : Periode.',
+ lsg:'a = 1,5 (höchster Wert)\nEine Schwingung dauert 4π: b = [[2π | 4π]] = 0,5\nf(x) = 1,5 · sin(0,5x)'},
+{id:'m4-wf4-riesenrad',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.3',ti:'Riesenrad im Lauf der Zeit',
+ text:'Ein Riesenrad mit Radius 30 m dreht sich in 10 Minuten einmal gegen den Uhrzeigersinn. Für die Höhe einer Gondel über der Achse gilt h(t) = 30 · sin(ω · t) (t in min, h in m). Zur Zeit t = 0 ist die Gondel auf Höhe der Achse und steigt.',teile:[
+ {text:'Berechne ω auf zwei Nachkommastellen.',f:'0.6283',u:'',tol:0.008,pkt:1,lsg:'ω = [[2π | 10]] = [[π | 5]] ≈ 0,63',err:[['36','Das sind Grad pro Minute. Im Bogenmaß: ω = 2π : 10 ≈ 0,63.'],['1.5915','Das ist 10 : 2π. Richtig: ω = 2π : 10 ≈ 0,63.']]},
+ {text:'Wie hoch über der Achse ist die Gondel nach 2 Minuten (in m, zwei Nachkommastellen)?',f:'28.5317',u:'',tol:0.0004,pkt:1,lsg:'h(2) = 30 · sin([[π | 5]] · 2) = 30 · sin(0,4π) ≈ 28,53 m',err:[['0.658','Dein Rechner steht auf Grad. Im Bogenmaß: 30 · sin(0,4π) ≈ 28,53 m.']]},
+ {text:'Nach wie vielen Minuten ist die Gondel zum ersten Mal ganz unten?',f:'7.5',u:'',tol:0.001,pkt:1,lsg:'Nach drei Vierteln einer Umdrehung: [[3 | 4]] · 10 = 7,5 min. Probe: h(7,5) = 30 · sin(1,5π) = −30.',err:[['5','Nach 5 Minuten (halbe Umdrehung) ist die Gondel wieder auf Höhe der Achse. Ganz unten ist sie nach drei Vierteln: 7,5 min.']]}],
+ hint:'Eine Umdrehung (2π) dauert 10 Minuten. Rechner auf Bogenmaß.'},
+{id:'m4-wf4-schaukel',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.3',ti:'Schaukel',
+ text:'Für die Auslenkung einer Schaukel aus der Ruhelage gilt vereinfacht s(t) = 1,2 · sin(2t) (s in m, t in s).',teile:[
+ {text:'Wie weit schwingt die Schaukel höchstens aus der Ruhelage (in m)?',f:'1.2',u:'',tol:0.001,pkt:1,lsg:'Amplitude 1,2 m'},
+ {text:'Wie lange dauert eine ganze Schwingung (in s, zwei Nachkommastellen)?',f:'3.1416',u:'',tol:0.003,pkt:1,lsg:'T = [[2π | 2]] = π ≈ 3,14 s',err:[['12.566','Das ist 2π · 2. Richtig: T = 2π : 2 = π ≈ 3,14 s.']]},
+ {text:'Berechne s(1) in m auf zwei Nachkommastellen.',f:'1.0912',u:'',tol:0.005,pkt:1,lsg:'s(1) = 1,2 · sin(2) ≈ 1,09 m',err:[['0.0419','Dein Rechner steht auf Grad. Im Bogenmaß: 1,2 · sin(2) ≈ 1,09 m.']]},
+ {typ:'mc',text:'Was bedeutet s(t) < 0?',opts:['Die Schaukel ist auf der anderen Seite der Ruhelage.','Die Schaukel steht still.','Die Schaukel ist unter dem Boden.','Die Schaukel schwingt rückwärts in der Zeit.','Die Schaukel ist höher als 1,2 m.'],fb:['','Stillstand wäre s(t) = 0 für längere Zeit.','s ist die Auslenkung aus der Ruhelage, nicht die Höhe.','Die Zeit läuft immer vorwärts.','Die Auslenkung ist höchstens 1,2 m.'],pkt:1,lsg:'Das Vorzeichen gibt die Seite an: s(t) < 0 heißt, die Schaukel ist auf der anderen Seite der Ruhelage.'}],
+ hint:'Die Zahl vor dem Sinus ist die Amplitude, T = 2π : ω.'},
+{id:'m4-wf4-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3, FA 6.4',ti:'f(x) = 3 · sin(2x)',text:'Gegeben ist die Funktion f(x) = 3 · sin(2x). Welche zwei Aussagen sind richtig?',
+ opts:['Die Periode von f ist π.','Der größte Funktionswert von f ist 3.','f([[π | 2]]) = 3','Im Intervall [0; 2π] hat f genau zwei Nullstellen.','Der Graph von f ist gegenüber dem Graphen von sin(x) in y-Richtung gestaucht.'],
+ fb:['2π : 2 = π','Die Amplitude ist 3.','3 · sin(2 · [[π | 2]]) = 3 · sin(π) = 0','Zwei Schwingungen: Nullstellen 0, [[π | 2]], π, [[3π | 2]] und 2π.','Mit 3 multipliziert: gestreckt, nicht gestaucht.'],
+ hint:'Amplitude: Zahl vor dem Sinus. Periode: 2π : b.',
+ lsg:'Periode 2π : 2 = π, größter Funktionswert 3.'},
+{id:'m4-wf-st2-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3',ti:'Parameter ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x) mit a, b > 0. Gib a und b an.',bild:'wf-st2-graph',
+ tab:[['a =','?2'],['b =','?1.5']],gen:[0.05,0.01],
+ fb:['Der höchste Funktionswert ist 2.','Im Intervall [0; 2π] liegen eineinhalb Schwingungen.'],
+ fe:{1:[['3','Im Intervall [0; 2π] liegen nur eineinhalb Schwingungen: b = 1,5.'],['4.189','Das ist die Periode [[4π | 3]]. b = 2π : [[4π | 3]] = 1,5.']]},
+ hint:'Eine Schwingung dauert von 0 bis [[4π | 3]].',
+ lsg:'a = 2\nPeriode [[4π | 3]], also b = 2π : [[4π | 3]] = 1,5 (eineinhalb Schwingungen in [0; 2π])'},
+{id:'m4-wf-st2-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'r und ω verändern',text:'Gegeben ist f(t) = r · sin(ω · t) mit r > 0 und ω > 0. Welche zwei Aussagen sind richtig?',
+ opts:['Vergrößert man r, so wird der größte Funktionswert größer.','Vergrößert man ω, so wird die Periode kürzer.','Vergrößert man r, so wird die Periode länger.','Vergrößert man ω, so wird der größte Funktionswert größer.','Verdoppelt man ω, so verdoppelt sich die Periode.'],
+ fb:['Der größte Funktionswert ist r.','T = 2π : ω wird kleiner.','Die Periode hängt nur von ω ab.','Der größte Funktionswert ist r, er hängt nicht von ω ab.','Mit doppeltem ω wird die Periode halb so lang.'],
+ hint:'Größter Funktionswert: r. Periode: 2π : ω.',
+ lsg:'r ist der größte Funktionswert. T = 2π : ω wird mit größerem ω kürzer.'},
+{id:'m4-wf-st2-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3',ti:'Parameter aus Eigenschaften',text:'Die Funktion f(x) = a · sin(b · x) mit a, b > 0 hat den größten Funktionswert 0,5 und die Periode 4π. Dann ist a = {{0,5|1|2}} und b = {{0,5|2|4}}.',
+ fb:['Der größte Funktionswert ist a.','b = 2π : 4π = 0,5'],
+ hint:'Periode = 2π : b, also b = 2π : Periode.',
+ lsg:'a = 0,5\nb = [[2π | 4π]] = 0,5'},
+{id:'m4-wf-st2-feder',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ2',gk:'FA 6.1, FA 6.2, FA 6.3',ti:'Federpendel (Typ 2)',
+ text:'Ein Körper schwingt an einer Feder auf und ab. Seine Auslenkung aus der Ruhelage ist s(t) = 4 · sin(2,5 · t) (s in cm, t in s). Zur Zeit t = 0 ist er in der Ruhelage und bewegt sich nach oben.',teile:[
+ {text:'Berechne die Dauer T einer Schwingung in s (zwei Nachkommastellen).',f:'2.5133',u:'',tol:0.003,pkt:1,lsg:'T = [[2π | 2,5]] ≈ 2,51 s',err:[['15.708','Das ist 2π · 2,5. Richtig: T = 2π : 2,5 ≈ 2,51 s.']]},
+ {text:'Berechne s(1) in cm (zwei Nachkommastellen).',f:'2.3939',u:'',tol:0.004,pkt:1,lsg:'s(1) = 4 · sin(2,5) ≈ 2,39 cm',err:[['0.1745','Dein Rechner steht auf Grad. Im Bogenmaß: 4 · sin(2,5) ≈ 2,39 cm.']]},
+ {text:'Nach wie vielen Sekunden ist der Körper zum ersten Mal am tiefsten Punkt? Runde auf zwei Nachkommastellen.',f:'1.885',u:'',tol:0.003,pkt:1,lsg:'tiefster Punkt: 2,5 · t = [[3π | 2]], also t = [[3π | 5]] ≈ 1,88 s (drei Viertel von T)',err:[['0.628','Das ist der höchste Punkt (2,5 · t = [[π | 2]]). Der tiefste kommt nach drei Vierteln einer Schwingung: t ≈ 1,88 s.']]},
+ {typ:'mc',text:'Mit einer härteren Feder dauert eine Schwingung nur noch 1,5 s. Welche Aussage über ω ist dann richtig?',opts:['ω ≈ 4,19, also größer als vorher.','ω ≈ 1,5','ω ≈ 0,24, also kleiner als vorher.','ω bleibt 2,5, nur die Amplitude ändert sich.','ω ≈ 9,42'],fb:['','1,5 s ist die Periode, nicht ω.','Das wäre 1,5 : 2π. Richtig: ω = 2π : 1,5 ≈ 4,19.','Eine andere Periode bedeutet ein anderes ω.','Das ist 2π · 1,5. Richtig: ω = 2π : 1,5 ≈ 4,19.'],pkt:1,lsg:'ω = [[2π | 1,5]] ≈ 4,19: kürzere Periode, größeres ω.'}],
+ hint:'T = 2π : ω, Rechner auf Bogenmaß. Tiefster Punkt: sin = −1.'},
+/* Paket pk-m4-wf-allg */
+{id:'m4-pk-wf2-tabelle',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2',ti:'Wertetabelle',text:'Ergänze die Wertetabelle der Funktion f(t) = 2 · sin(3t). Rechne im Bogenmaß, runde auf zwei Nachkommastellen.',
+ tab:[['t','f(t)'],['[[π | 6]]','?2'],['[[π | 3]]','?0'],['[[π | 2]]','?−2'],['[[2π | 3]]','?0'],['1','?0.282']],gen:[0.01,0.01,0.01,0.01,0.006],
+ fb:['3 · [[π | 6]] = [[π | 2]], sin([[π | 2]]) = 1','3 · [[π | 3]] = π, sin(π) = 0','3 · [[π | 2]] = [[3π | 2]], sin([[3π | 2]]) = −1','3 · [[2π | 3]] = 2π, sin(2π) = 0','2 · sin(3)'],
+ fe:{4:[['0.1047','Dein Rechner steht auf Grad. Im Bogenmaß: 2 · sin(3) ≈ 0,28.'],['1.683','Das ist 2 · sin(1). Zuerst 3 · 1 = 3 rechnen: 2 · sin(3) ≈ 0,28.']]},
+ hint:'Zuerst 3 · t ausrechnen, davon den Sinus, dann mal 2.',
+ lsg:'t = [[π | 6]]: 2 · sin([[π | 2]]) = 2\nt = [[π | 3]]: 2 · sin(π) = 0\nt = [[π | 2]]: 2 · sin([[3π | 2]]) = −2\nt = [[2π | 3]]: 2 · sin(2π) = 0\nt = 1: 2 · sin(3) ≈ 0,28'},
+{id:'m4-pk-wf2-periode',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.3',ti:'ω und Periode',
+ text:'Für f(t) = r · sin(ω · t) gilt T = [[2π | ω]] (t in Sekunden).',teile:[
+ {text:'Eine Schwingung dauert 0,5 s. Berechne ω auf zwei Nachkommastellen.',f:'12.566',u:'',tol:0.0008,pkt:1,lsg:'ω = [[2π | 0,5]] = 4π ≈ 12,57',err:[['3.1416','Das ist 2π · 0,5. Richtig: ω = 2π : 0,5 = 4π ≈ 12,57.']]},
+ {text:'Bei ω = 0,5: Wie lange dauert eine Schwingung (in s, zwei Nachkommastellen)?',f:'12.566',u:'',tol:0.0008,pkt:1,lsg:'T = [[2π | 0,5]] = 4π ≈ 12,57 s',err:[['3.1416','Das ist 2π · 0,5. Richtig: T = 2π : 0,5 ≈ 12,57 s.']]},
+ {text:'Wie viele Schwingungen passen bei ω = 0,5 in das Intervall [0; 2π]?',f:'0.5',u:'',tol:0.001,pkt:1,lsg:'ω = 0,5: nur eine halbe Schwingung (die Periode 4π ist doppelt so lang wie 2π).'}],
+ hint:'T = 2π : ω und ω = 2π : T.'},
+{id:'m4-pk-wf2-naehen',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.2, FA 6.3',ti:'Nähmaschine',
+ text:'Die Nadel einer Nähmaschine bewegt sich auf und ab. Für ihre Lage gegenüber der Mittellage gilt h(t) = 0,8 · sin(20π · t) (h in cm, t in s).',teile:[
+ {text:'Wie weit bewegt sich die Nadel höchstens über die Mittellage (in cm)?',f:'0.8',u:'',tol:0.001,pkt:1,lsg:'Amplitude 0,8 cm'},
+ {text:'Wie lange dauert eine Auf-und-ab-Bewegung (in s)?',f:'0.1',u:'',tol:0.002,pkt:1,lsg:'T = [[2π | 20π]] = 0,1 s'},
+ {text:'Wie viele Stiche (ganze Schwingungen) macht die Nadel pro Sekunde?',f:'10',u:'',tol:0.001,pkt:1,lsg:'1 : 0,1 = 10 Stiche pro Sekunde'},
+ {text:'Berechne h(0,02) in cm auf zwei Nachkommastellen.',f:'0.7608',u:'',tol:0.007,pkt:1,lsg:'h(0,02) = 0,8 · sin(0,4π) ≈ 0,76 cm',err:[['0.0175','Dein Rechner steht auf Grad. Im Bogenmaß: 0,8 · sin(0,4π) ≈ 0,76 cm.']]}],
+ hint:'ω = 20π, T = 2π : ω. Rechner auf Bogenmaß.'},
+{id:'m4-pk-wf2-ablesen',typ:'tabelle',m:4,th:'Winkelfunktionen',stufe:'training',gk:'FA 6.1, FA 6.3',ti:'a und b ablesen',text:'Abgebildet ist der Graph der Funktion f(x) = a · sin(b · x). Bestimme a und b.',bild:'wf-pk-ablesen',
+ tab:[['a =','?1.5'],['b =','?4']],gen:[0.05,0],
+ fb:['Der höchste Funktionswert ist 1,5.','Im Intervall [0; 2π] liegen 4 Schwingungen.'],
+ fe:{1:[['1.571','Das ist die Periode [[π | 2]]. b ist die Anzahl der Schwingungen in [0; 2π]: 4.']]},
+ hint:'Zähle die Schwingungen zwischen 0 und 2π.',
+ lsg:'a = 1,5\nb = 4 (vier Schwingungen in [0; 2π], Periode [[π | 2]])'},
+{id:'m4-pk-wf2-zuord',typ:'zuord',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.3',ti:'Größter Wert und Periode',text:'Ordne den beiden Funktionen jeweils die passende Beschreibung aus A bis D zu.',
+ paare:[['f(x) = 3 · sin(x)','Der größte Funktionswert ist 3, die Periode ist 2π.'],['f(x) = sin(3x)','Der größte Funktionswert ist 1, die Periode ist [[2π | 3]].']],extra:['Der größte Funktionswert ist 3, die Periode ist [[2π | 3]].','Der größte Funktionswert ist [[1 | 3]], die Periode ist 6π.'],
+ hint:'a ist der größte Funktionswert, die Periode ist 2π : b.',
+ lsg:'3 · sin(x): größter Wert 3, Periode 2π\nsin(3x): größter Wert 1, Periode [[2π | 3]]'},
+{id:'m4-pk-wf2-2aus5',typ:'mc',n:2,m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3',ti:'f(t) = 0,5 · sin(4t)',text:'Gegeben ist f(t) = 0,5 · sin(4t). Welche zwei Aussagen sind richtig?',
+ opts:['Die Periode von f ist [[π | 2]].','Die Funktionswerte liegen zwischen −0,5 und 0,5.','Im Intervall [0; 2π] liegen zwei Schwingungen.','f([[π | 8]]) = 0','Der Graph von f ist gegenüber dem Graphen von sin(t) in t-Richtung gestreckt.'],
+ fb:['2π : 4 = [[π | 2]]','Die Amplitude ist 0,5.','ω = 4: vier Schwingungen.','0,5 · sin(4 · [[π | 8]]) = 0,5 · sin([[π | 2]]) = 0,5','Vier Schwingungen statt einer: gestaucht.'],
+ hint:'Amplitude 0,5, ω = 4.',
+ lsg:'Periode [[2π | 4]] = [[π | 2]]. Die Werte liegen zwischen −0,5 und 0,5.'},
+{id:'m4-pk-wf2-luecke',typ:'luecke',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ1',gk:'FA 6.1, FA 6.3',ti:'Vom Graphen zur Gleichung',text:'Eine Funktion f(t) = r · sin(ω · t) mit r, ω > 0 hat im Intervall [0; 2π] genau 4 Schwingungen und den größten Funktionswert 3. Dann ist r = {{3|4|6}} und die Periode ist T = {{π/2|4|8π}}.',
+ fb:['Der größte Funktionswert ist r.','ω = 4, T = 2π : 4'],
+ hint:'ω ist die Anzahl der Schwingungen in [0; 2π].',
+ lsg:'r = 3\nω = 4, T = [[2π | 4]] = [[π | 2]]'},
+{id:'m4-pk-wf2-t2',typ:'teile',m:4,th:'Winkelfunktionen',stufe:'matura',format:'typ2',gk:'FA 6.1, FA 6.2, FA 6.3',ti:'Fahrraddynamo (Typ 2)',
+ text:'Ein Fahrraddynamo liefert bei gleichmäßiger Fahrt die Spannung u(t) = 6 · sin(40π · t) (u in Volt, t in Sekunden).',teile:[
+ {text:'Berechne die Dauer T einer Schwingung in s.',f:'0.05',u:'',tol:0.002,pkt:1,lsg:'T = [[2π | 40π]] = 0,05 s'},
+ {text:'Wie viele Schwingungen gibt es pro Sekunde?',f:'20',u:'',tol:0.001,pkt:1,lsg:'1 : 0,05 = 20 Schwingungen pro Sekunde'},
+ {text:'Berechne u(0,01) in V auf zwei Nachkommastellen.',f:'5.7063',u:'',tol:0.002,pkt:1,lsg:'u(0,01) = 6 · sin(0,4π) ≈ 5,71 V',err:[['0.1316','Dein Rechner steht auf Grad. Im Bogenmaß: 6 · sin(0,4π) ≈ 5,71 V.']]},
+ {typ:'mc',text:'Bei schnellerer Fahrt dreht sich der Dynamo schneller. Was passiert mit der Periode T?',opts:['T wird kürzer, weil ω größer wird.','T wird länger, weil ω größer wird.','T bleibt gleich, weil sich nur die Amplitude ändert.','T wird kürzer, weil ω kleiner wird.','T wird länger, weil ω kleiner wird.'],fb:['','Größeres ω bedeutet T = 2π : ω kleiner.','Schnelleres Drehen heißt mehr Schwingungen pro Sekunde, also ein anderes ω.','Schnelleres Drehen macht ω größer, nicht kleiner.','Schnelleres Drehen macht ω größer und T kürzer.'],pkt:1,lsg:'Mehr Umdrehungen pro Sekunde: ω wird größer, T = 2π : ω wird kürzer.'}],
+ hint:'ω = 40π, T = 2π : ω. Rechner auf Bogenmaß.'},
 /* ===== M5 ===== */
 {id:'m-3d-abstand',stufe:'training',m:5,th:'Vektoren und Geraden in 3D',ti:'Abstand zweier Punkte im Raum',text:'Gegeben sind A(1 | 2 | 3) und B({=1+2*s} | {=2+s} | {=3+2*s}). Wie lang ist die Strecke AB?',vars:{s:{w:[1,2,3,4]}},f:'3*s',u:'',hint:'Berechne AB = B − A und davon den Betrag: √(x² + y² + z²).',lsg:'AB = ({=2*s} | {s} | {=2*s}), |AB| = √({=4*s*s} + {=s*s} + {=4*s*s}) = √{=9*s*s} = {=ERG}',err:[['5*s','Du hast die Koordinaten addiert statt die Wurzel aus der Quadratsumme zu ziehen.'],['9*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-3d-windschief',stufe:'basis',typ:'mc',m:5,th:'Vektoren und Geraden in 3D',ti:'Lage von Geraden im Raum',text:'Zwei Geraden im Raum sind nicht parallel und schneiden sich nicht. Wie nennt man sie?',opts:['windschief','identisch','orthogonal','kollinear'],fb:['','Identische Geraden haben alle Punkte gemeinsam.','Orthogonal heißt: Die Richtungsvektoren stehen normal aufeinander. Das sagt nichts über einen Schnittpunkt.','Kollinear sagt man von Punkten, die auf einer Geraden liegen.'],hint:'In der Ebene gibt es diesen Fall nicht, nur im Raum.',lsg:'Windschiefe Geraden haben keinen gemeinsamen Punkt und sind nicht parallel. Das ist nur im Raum möglich.'},
@@ -9582,12 +9701,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vom Einheitskreis zur Sinusfunktion",
-    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
+    "text": "Jetzt misst du den Drehwinkel x im Bogenmaß und trägst die Höhe sin x des Punktes P über x auf. **Welche Kurve entsteht?**\n\n[[Klick]]\n\n[[Animation wfsinus]]\n\nDer Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört auf der x-Achse die Stelle x, genau so weit vom Ursprung entfernt, wie der Bogen lang ist. Darüber zeichnet man die Höhe sin x. So entsteht die **Sinusfunktion** f(x) = sin(x).\n\n| x | sin x |\n| 0 | 0 |\n| [[π | 6]] ≈ 0,52 | 0,5 |\n| [[π | 2]] ≈ 1,57 | 1 |\n| [[5π | 6]] ≈ 2,62 | 0,5 |\n| π ≈ 3,14 | 0 |\n| [[3π | 2]] ≈ 4,71 | −1 |\n| 2π ≈ 6,28 | 0 |\n\n> **Sinusfunktion**\n> ~ f(x) = sin(x)\n> Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.\n> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].\n\n**Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?\n\n[[Klick]]\n\nFür π < x < 2π: Dort liegt P unter der x-Achse."
    },
    {
     "typ": "text",
     "titel": "Die Cosinusfunktion",
-    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
+    "text": "Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**\n\n[[Klick]]\n\n[[Animation wfcosinus]]\n\n| x | cos x |\n| 0 | 1 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| π ≈ 3,14 | −1 |\n| [[3π | 2]] ≈ 4,71 | 0 |\n| 2π ≈ 6,28 | 1 |\n\nDer Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfunktion. Er beginnt nur bei 1 statt bei 0: Der Sinus erreicht den Wert 1 erst bei [[π | 2]], der Cosinus schon bei 0.\n\n[[Bild wf-verschoben]]\n\n> **Cosinus und Sinus**\n> ~ cos(x) = sin(x + [[π | 2]])\n> Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.\n\n**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?\n\n[[Klick]]\n\nBei [[π | 2]] und bei [[3π | 2]]: Dort liegt P auf der y-Achse, seine x-Koordinate ist 0."
    },
    {
     "typ": "text",
@@ -9618,6 +9737,77 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-wf-st-zuord",
      "m4-wf-st-luecke",
      "m4-wf-st-ventil"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m4-wf-allg",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.",
+  "titel": "Winkelfunktionen: Allgemeine Sinusfunktion",
+  "beschr": "Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω (Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire (FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**\n\n[[Klick]]\n\n[[Animation wffeder]]\n\nEs entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):\n\n| t in s | f(t) in cm |\n| 0 | 0 |\n| [[π | 4]] ≈ 0,79 | 2 |\n| [[π | 2]] ≈ 1,57 | 0 |\n| [[3π | 4]] ≈ 2,36 | −2 |\n| π ≈ 3,14 | 0 |\n\nNach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.\n\nIn diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Amplitude r",
+    "text": "Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**\n\n[[Klick]]\n\n[[Bild wf-amplitude]]\n\n| t | sin(t) | 3 · sin(t) |\n| 0 | 0 | 0 |\n| [[π | 2]] | 1 | 3 |\n| π | 0 | 0 |\n| [[3π | 2]] | −1 | −3 |\n| 2π | 0 | 0 |\n\nJeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.\n\n> **Amplitude**\n> ~ f(t) = r · sin(t)\n> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.\n> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.\n\n**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?\n\n[[Klick]]\n\nHalb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich."
+   },
+   {
+    "typ": "text",
+    "titel": "ω und die Periode T",
+    "text": "Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**\n\n[[Klick]]\n\n| t | 2t | sin(2t) |\n| 0 | 0 | 0 |\n| [[π | 4]] | [[π | 2]] | 1 |\n| [[π | 2]] | π | 0 |\n| [[3π | 4]] | [[3π | 2]] | −1 |\n| π | 2π | 0 |\n\nBei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.\n\n[[Animation wfparam]]\n\n> **Kreisfrequenz ω und Periode T**\n> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.\n> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.\n> ~ T = [[2π | ω]]\n> ~ ω = [[2π | T]]\n\nω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).\n\n**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?\n\n[[Klick]]\n\nT = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Amplitude, ω und Periode",
+    "aufgaben": [
+     "m4-wf3-tabelle",
+     "m4-wf3-ablesen",
+     "m4-wf3-periode",
+     "m4-wf3-zuord",
+     "m4-wf3-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Parameter aus dem Graphen ablesen",
+    "text": "Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**\n\n[[Bild wf-ablesen]]\n\n[[Klick]]\n\n| Was ablesen? | Ergebnis |\n| höchster Funktionswert | a = 1,5 |\n| Schwingungen in [0; 2π] | b = 2 |\n| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |\n\nAlso ist f(x) = 1,5 · sin(2x).\n\nIn der Physik schreibt man die Zeit t und die Parameter r und ω:\n\n~ f(t) = r · sin(ω · t)\n\nIn der Mathematik schreibt man meist x und die Parameter a und b:\n\n~ f(x) = a · sin(b · x)\n\nGemeint ist dasselbe:\n\n| Bedeutung | Physik | Mathe |\n| größter Funktionswert (Amplitude) | r | a |\n| Schwingungen in [0; 2π] | ω | b |\n| Periode | [[2π | ω]] | [[2π | b]] |\n\n**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?\n\n[[Klick]]\n\na = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x)."
+   },
+   {
+    "typ": "text",
+    "titel": "Netzspannung",
+    "text": "Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**\n\n[[Klick]]\n\n[[Bild wf-netz]]\n\n| Frage | Antwort |\n| höchste Spannung | Amplitude 325 V |\n| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |\n| Schwingungen pro Sekunde | 1 : 0,02 = 50 |\n\nDie 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.\n\nWerte berechnest du mit Technologie, wieder im Bogenmaß:\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |\n| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |\n\nNach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.\n\n**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?\n\n[[Klick]]\n\nNach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Ablesen und Kontexte",
+    "aufgaben": [
+     "m4-wf4-ab",
+     "m4-wf4-riesenrad",
+     "m4-wf4-schaukel",
+     "m4-wf4-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild wf-allg-ueberblick]]\n\n| Parameter | Bedeutung |\n| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |\n| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |\n\n~ T = [[2π | ω]]\n~ ω = [[2π | T]]\n\n| Ablesen | Vorgehen |\n| r | höchsten Funktionswert ablesen |\n| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |\n\n**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m4-wf-st2-ablesen",
+     "m4-wf-st2-2aus5",
+     "m4-wf-st2-luecke",
+     "m4-wf-st2-feder"
     ]
    }
   ]
@@ -17980,6 +18170,24 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m4-wf-allg",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Winkelfunktionen: Allgemeine Sinusfunktion",
+  "beschr": "Passt zum Lernpfad „Winkelfunktionen: Allgemeine Sinusfunktion“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben (Wertetabelle, ω und Periode, Nähmaschine), Parameter ablesen, Typ 1 zu Amplitude und Periode und eine Typ-2-Aufgabe zum Fahrraddynamo.",
+  "aufgaben": [
+   "m4-pk-wf2-tabelle",
+   "m4-pk-wf2-periode",
+   "m4-pk-wf2-naehen",
+   "m4-pk-wf2-ablesen",
+   "m4-pk-wf2-zuord",
+   "m4-pk-wf2-2aus5",
+   "m4-pk-wf2-luecke",
+   "m4-pk-wf2-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
@@ -23302,6 +23510,125 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     return s}
   return s}
 
+/* patch151: M4 Winkelfunktionen Lernpfad 2 „Allgemeine Sinusfunktion“ (Johannes 26.12.2026, 18:02: allgemeine Sinusfunktion, Wirkung der
+   Parameter mit Animation (r, ω, T); OneNote M4Normal_Sicherung26 › 15. Jänner: f(t) = r · sin(ω · t), ω = Anzahl der Schwingungen in
+   [0; 2π], Schwingungen einzeln färben und zählen). Eigene Bilder und Zahlen. ANIM.wffeder (Federpendel schreibt auf einen Papierstreifen),
+   ANIM.wfparam (r und ω mit Reglern, Schwingungen abwechselnd gefärbt), Bilder wf-… */
+/* r · sin(ω · t) von a bis b, jede Schwingung (Länge T = 2π : ω) in einer anderen Farbe */
+function wfWellen(X,Y,r,w,a,b,c1,c2,wd){if(w<=0)return'';const T=2*Math.PI/w;let s='';
+  for(let k=Math.floor(a/T);k*T<b-1e-9;k++){const u=Math.max(a,k*T),v=Math.min(b,(k+1)*T);if(v>u+1e-9)s+=wfKurve(X,Y,t=>r*Math.sin(w*t),u,v,k%2?c2:c1,wd||3.2)}
+  return s}
+const wfFmt=(r,w,v,o)=>{o=o||{};const R=r===1?'':abZ(r,2)+' · ',W=w===1?(o.v||'t'):abZ(w,2)+' · '+(o.v||'t');return (o.f||'f')+'('+(o.v||'t')+') = '+R+'sin('+W+')'};
+/* Periode als Text: 2π : ω, bei „schönen“ ω als Vielfaches von π */
+function wfTtxt(w){const T=2*Math.PI/w,q=2/w;const nice=Math.abs(q*4-Math.round(q*4))<1e-9;
+  if(!nice)return'2π : '+abZ(w,2)+' ≈ '+abZ(T,2);
+  const z=Math.round(q*4),g=(a,b)=>b?g(b,a%b):a,k=g(z,4),Z=z/k,N=4/k,pz=(Z===1?'':Z)+'π';
+  return (N===1?pz:pz+'/'+N)+' ≈ '+abZ(T,2)}
+/* ---------- Animation: Federpendel schreibt auf einen Papierstreifen ---------- */
+ANIM.wffeder={unter:'Ein Körper schwingt an einer Feder auf und ab. Sein Stift schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. So entsteht die Auslenkung f(t) = r · sin(ω · t) abhängig von der Zeit t. Jede Schwingung hat eine andere Farbe.',init(box){
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=2,t=0,lauf=false,fertig=false,still=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const Y=v=>Y0-v*uy;
+  function mal(){const tt=fertig?P2:t,x0=PX-tt*ux,X=s=>x0+s*ux,f=s=>r*Math.sin(w*s),T=P2/w;let s='';
+    /* Papierstreifen mit Gitter, Ruhelage und Zeitachse (bewegt sich mit dem Papier) */
+    s+=`<rect x="8" y="${Y(3.5)}" width="${PX-8+6}" height="${f1(7*uy)}" fill="#fffdf6" stroke="#e5dcc3"/>`;
+    for(let k=0;k*Math.PI/4<=tt+1e-9;k++){const x=X(k*Math.PI/4);if(x<8)continue;s+=svgL(x,Y(3.5),x,Y(-3.5),'#ece6d4',1)}
+    for(let v=-3;v<=3;v++)if(v)s+=svgL(Math.max(8,x0),Y(v),PX,Y(v),'#ece6d4',1);
+    s+=svgL(8,Y(0),PX+6,Y(0),'#888',1.2,'5 4')+svgL(10,Y(-3.5)+24,34,Y(-3.5)+24,'#888',1.2,'5 4')+wfT(38,Y(-3.5)+28,'Ruhelage',{s:11,a:'start',c:'#777'});
+    if(x0>=8){s+=svgL(x0,Y(3.4),x0,Y(-3.4),'#222',1.3)+svgL(x0,Y(0),PX,Y(0),'#222',1.3);
+      [r,-r].forEach(v=>{s+=svgL(x0-3,Y(v),x0+3,Y(v),'#222',1.2)+wfT(x0-5,Y(v)+4,(v<0?'−':'')+abZ(Math.abs(r),1),{s:11,a:'end',c:'#555',h:3})});
+      for(let k=1;k*Math.PI/2<=tt+1e-9;k++){const x=X(k*Math.PI/2);s+=svgL(x,Y(0)-3,x,Y(0)+3,'#222',1.2)+wfPi(x,Y(-3.5)+2,k,2,{s:11})}}
+    /* Spur, Schwingung für Schwingung gefärbt */
+    if(tt>0.005){const a=Math.max(0,tt-(PX-8)/ux);s+=wfWellen(X,Y,r,w,a,tt,WF_C,WF_O,3)}
+    /* Decke, Feder, Körper mit Stift */
+    const yk=Y(f(tt)),mx=PX+28,top=30;
+    s+=svgL(mx-30,top,mx+30,top,'#555',2.5);for(let i=0;i<6;i++)s+=svgL(mx-28+i*11,top,mx-22+i*11,top-7,'#777',1.4);
+    {const y1=yk-15,n=12,L=y1-top-10;let d=`M${mx} ${top} L${mx} ${top+5}`;for(let i=0;i<n;i++){const yy=top+5+L*(i+0.5)/n;d+=` L${f1(mx+(i%2?-9:9))} ${f1(yy)}`}d+=` L${mx} ${f1(y1-5)} L${mx} ${f1(y1)}`;
+      s+=`<path d="${d}" fill="none" stroke="#5b6170" stroke-width="2" stroke-linejoin="round"/>`}
+    s+=`<rect x="${mx-17}" y="${f1(yk-15)}" width="34" height="30" rx="4" fill="#9aa3b5" stroke="#4a5060" stroke-width="1.5"/>`;
+    s+=`<path d="M${mx-17} ${f1(yk-4)} L${PX} ${f1(yk)} L${mx-17} ${f1(yk+4)} Z" fill="#333"/><circle cx="${PX}" cy="${f1(yk)}" r="3" fill="${WF_S}"/>`;
+    /* Kopfzeile */
+    s+=wfT(8,18,'r = '+abZ(r,1)+' cm, ω = '+abZ(w,1),{s:14,b:1,a:'start',c:'#7a4a00'});
+    s+=wfT(8,37,'T = '+wfTtxt(w)+' s',{s:13,b:1,a:'start',c:'#222'});
+    s+=wfT(10,Y(3.5)-6,'← Papier wird gezogen',{s:11,a:'start',c:'#777'});
+    const ns=tt/T;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Federpendel mit Amplitude '+abZ(r,1)+' cm und ω = '+abZ(w,1)+'. '+(tt>0?'Auf dem Papier ist eine Sinuskurve über '+abZ(ns,1)+' Schwingungen zu sehen.':'Der Körper ist in der Ruhelage, das Papier ist noch leer.'))}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    if(!tt){pf.textContent='Welche Kurve zeichnet der Stift auf das Papier?';pd.textContent='Tipp zuerst, dann drück „▶ Schwingen“. Mit den Reglern änderst du r und ω.';return}
+    if(fertig){pf.textContent=wfFmt(r,w)+'  (f in cm, t in s)';pd.textContent='Eine Sinuskurve. Im Intervall [0; 2π] passen '+abZ(w,1)+(w===1?' Schwingung':' Schwingungen')+' (abwechselnd gefärbt). Eine Schwingung dauert T = '+wfTtxt(w)+' s. Der Körper schwingt '+abZ(r,1)+' cm nach oben und nach unten.';return}
+    pf.textContent='t ≈ '+abZ(tt,2)+' s: Auslenkung ≈ '+abZ(f(tt),2)+' cm';pd.textContent='Bisher '+abZ(ns,1)+' Schwingungen.'}
+  function setze(){if(still)return;lauf=false;t=0;fertig=true;bt.textContent='↺ Neu';mal()}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sr=animSlider(c,'Amplitude r in cm',1,3,0.5,r,v=>'r = '+abZ(+v,1)+' cm',v=>{r=+v;setze()});
+  const Sw=animSlider(c,'ω',0.5,4,0.5,w,v=>'ω = '+abZ(+v,1),v=>{w=+v;setze()});
+  function los(){if(lauf)return;
+    if(fertig){t=0;fertig=false;mal();bt.textContent='▶ Schwingen';return}
+    const ende=()=>{t=P2;lauf=false;fertig=true;mal();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=12000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const u=Math.min(1,(z-t0)/D);t=P2*u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Schwingen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: Wirkung von r und ω ---------- */
+ANIM.wfparam={unter:'f(t) = r · sin(ω · t): r ist die Amplitude (größter Wert), ω die Anzahl der Schwingungen im Intervall [0; 2π]. Die Schwingungen sind abwechselnd gefärbt. Die Klammer zeigt die Periode T = 2π : ω. Grau gestrichelt: sin(t) zum Vergleich.',init(box){
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=266;let r=1,w=1,lauf=false,fertig=false,still=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){let s='';const F=wfAx({xa:0,xb:P2+0.1,y0:-3.4,y1:3.6,ux:47,uy:27,ox:36,oy:234,lu:238,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,Math.sin,0,P2,'#9aa3b5',2,'5 4')+wfWellen(X,Y,r,w,0,P2,WF_C,WF_O,3.4);
+    const T=P2/w;
+    if(T<=P2+1e-9)s+=ex2Klammer(X(0),X(T),Y(3.25),'T ≈ '+abZ(T,2),'#7a4a00',true);
+    else s+=svgL(X(0),Y(3.25),X(P2),Y(3.25),'#7a4a00',2)+wfT(X(Math.PI),Y(3.25)-6,'T ≈ '+abZ(T,2)+' (länger als 2π)',{s:12,b:1,c:'#7a4a00'});
+    s+=wfT(6,18,wfFmt(r,w),{s:15,b:1,a:'start',c:'#222'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von '+wfFmt(r,w)+' im Intervall von 0 bis 2π. Amplitude '+abZ(r,2)+', '+abZ(w,2)+' Schwingungen, Periode etwa '+abZ(T,2)+'.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=wfFmt(r,w);
+    if(r===1&&w===1&&!fertig&&!lauf){pd.textContent='Das ist sin(t): eine Schwingung in [0; 2π]. Was passiert, wenn ω größer wird? Tipp zuerst, dann drück „▶ ω vergrößern“ oder schieb an den Reglern.';return}
+    pd.textContent='Amplitude '+abZ(r,2)+': Die Werte liegen zwischen −'+abZ(r,2)+' und '+abZ(r,2)+'. Im Intervall [0; 2π] '+(Math.abs(w-1)<1e-9?'passt 1 Schwingung':'passen '+abZ(w,2)+' Schwingungen')+'. Periode T = '+wfTtxt(w)+'.'+(fertig&&w>=4.99?' Je größer ω, desto kürzer ist eine Schwingung.':'')}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sr=animSlider(c,'Amplitude r',0.5,3,0.5,r,v=>'r = '+abZ(+v,1),v=>{if(still)return;r=+v;mal()});
+  const Sw=animSlider(c,'ω',0.5,5,0.5,w,v=>'ω = '+abZ(+v,1),v=>{if(still)return;lauf=false;w=+v;fertig=false;bt.textContent='▶ ω vergrößern';mal()});
+  const setW=v=>{still=true;Sw.set(Math.round(v*2)/2);still=false};
+  function los(){if(lauf)return;
+    if(fertig){w=1;fertig=false;setW(1);mal();bt.textContent='▶ ω vergrößern';return}
+    const ende=()=>{w=5;lauf=false;fertig=true;setW(5);mal();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const w0=w>=5?1:w,t0=performance.now(),D=9000*(5-w0)/4;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const u=Math.min(1,(z-t0)/D);w=Math.round((w0+(5-w0)*u)*10)/10;setW(w);mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ ω vergrößern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+function wfBild2(art){let s='';const P2=2*Math.PI;
+  if(art==='amplitude'){const F=wfAx({xa:0,xb:P2+0.15,y0:-3.4,y1:3.5,ux:46,uy:34,ox:34,oy:272,lu:276,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,Math.sin,0,P2,'#8a93a5',2.2,'5 4')+wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>3*Math.sin(t),0,P2,WF_S,3.2);
+    [[2,WF_C],[3,WF_S]].forEach(([v,c])=>{s+=svgL(X(0),Y(v),X(Math.PI/2),Y(v),c,1.4,'4 4')+lfP(X,Y,[Math.PI/2,v],c,4)});
+    s+=wfT(8,18,'sin(t)',{s:13,b:1,a:'start',c:'#6b7385'})+wfT(70,18,'2 · sin(t)',{s:13,b:1,a:'start',c:WF_C})+wfT(160,18,'3 · sin(t)',{s:13,b:1,a:'start',c:WF_S});
+    return s}
+  if(art==='ablesen'||art==='t-ablesen'||art==='st2-graph'||art==='pk-ablesen'||art==='t-ab'){
+    const P={ablesen:{a:1.5,b:2,xb:P2,n:2,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'},'t-ablesen':{a:2.5,b:3,xb:P2,n:3,y:3,yl:[3,2,1,-1,-2,-3],v:'t'},
+      'st2-graph':{a:2,b:1.5,xb:P2,n:3,y:2.5,yl:[2,1,-1,-2],v:'x'},'pk-ablesen':{a:1.5,b:4,xb:P2,n:4,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'},
+      't-ab':{a:1.5,b:0.5,xb:4*Math.PI,n:1,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'}}[art];
+    const ux=(P.xb>7?300/(4*Math.PI):300/P2),uy=Math.min(60,105/P.y);
+    const F=wfAx({xa:0,xb:P.xb+0.12,y0:-P.y,y1:P.y+0.15,ux,uy,ox:34,oy:30+(2*P.y+0.15)*uy,lu:34+(2*P.y+0.15)*uy,n:P.n,xn:P.v,yn:'f('+P.v+')',yl:P.yl,gy:0.5}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,x=>P.a*Math.sin(P.b*x),0,P.xb,WF_C,3.2);return s}
+  if(art==='allg-ueberblick'){const F=wfAx({xa:0,xb:P2+0.12,y0:-2.6,y1:2.9,ux:46,uy:40,ox:36,oy:262,lu:266,xn:'t',yl:[2,-2],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfWellen(X,Y,2,2,0,P2,WF_C,WF_O,3.4);
+    s+=svgL(X(0),Y(2),X(Math.PI/4),Y(2),'#7a4a00',1.4,'4 4')+lfP(X,Y,[Math.PI/4,2],'#7a4a00',4);
+    s+=exPfeil(X(0)+12,Y(0),X(0)+12,Y(2)+3,'#7a4a00',2)+wfT(X(0)+18,Y(1)+4,'r',{s:15,b:1,a:'start',c:'#7a4a00'});
+    s+=ex2Klammer(X(0),X(Math.PI),Y(2.55),'Periode T',WF_C,true);
+    s+=wfT(6,17,'f(t) = r · sin(ω · t)',{s:15,b:1,a:'start',c:'#222'})+wfT(344,17,'hier: r = 2, ω = 2',{s:13,b:1,a:'end',c:'#555'});
+    s+=wfT(X(1.5*Math.PI),Y(-2.35),'2. Schwingung',{s:12,b:1,c:WF_O})+wfT(X(0.75*Math.PI)+4,Y(-2.35),'1. Schwingung',{s:12,b:1,c:WF_C});
+    return s}
+  if(art==='netz'){const F=lfAx({x0:0,x1:41,y0:-380,y1:400,ux:7.2,uy:0.29,ox:42,oy:256,gx:5,gy:100,lab:false,fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    for(let t=10;t<=40;t+=10)s+=svgL(X(t),Y(0)-3,X(t),Y(0)+3,'#222',1.2)+wfT(X(t),Y(-380)+16,String(t),{s:12,c:'#555',h:3});
+    s+=wfT(X(0)-4,Y(-380)+16,'0',{s:12,c:'#555',h:3,a:'end'});
+    [325,-325].forEach(v=>{s+=svgL(X(0)-3,Y(v),X(0)+3,Y(v),'#222',1.2)+wfT(X(0)-6,Y(v)+4,(v<0?'−':'')+'325',{s:12,a:'end',c:'#555',h:3})});
+    s+=wfWellen(X,Y,325,P2/20,0,40,WF_C,WF_O,3.2);
+    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(3)+8,Y(u3)+18,'(3 | 263)',{s:12,b:1,a:'start',c:'#111'});
+    s+=svgL(X(0),Y(325),X(5),Y(325),WF_S,1.3,'4 4')+ex2Klammer(X(20),X(40),Y(372),'T = 20 ms',WF_O,true);
+    s+=wfT(X(41)+6,Y(0)-8,'t in ms',{s:13,a:'end',c:'#222'})+wfT(X(0)+8,Y(400)-2,'u in V',{s:13,a:'start',c:'#222'});
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -23528,6 +23855,14 @@ const BILDER={
  'wf-t-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei x = 0 mit dem Wert 1, hat Nullstellen bei π/2 und 3π/2, den Wert −1 bei π und endet bei 2π wieder mit 1.',svg:()=>wfBild('t-welche')},
  'wf-pk-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei 0 mit dem Wert 0 und fällt, hat bei π/2 den Wert −1, bei π eine Nullstelle, bei 3π/2 den Wert 1 und endet bei 2π mit 0.',svg:()=>wfBild('pk-welche')},
  'wf-ventil':{w:340,h:290,alt:'Fahrradrad, das nach rechts rollt und sich dabei im Uhrzeigersinn dreht. Das Ventil startet hinten auf Höhe der Achse und ist nach einer Drehung um x = 2 rechts oben. Seine Höhe h über der Achse ist rot eingezeichnet.',svg:()=>wfBild('ventil')},
+ 'wf-amplitude':{w:350,h:304,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
+ 'wf-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
+ 'wf-allg-ueberblick':{w:350,h:294,alt:'Graph von f(t) = r · sin(ω · t) mit r = 2 und ω = 2 von 0 bis 2π. Ein Pfeil von der t-Achse bis zum höchsten Wert zeigt die Amplitude r. Eine Klammer von 0 bis π zeigt die Periode T. Die erste Schwingung ist blau, die zweite orange.',svg:()=>wfBild2('allg-ueberblick')},
+ 'wf-netz':{w:350,h:286,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
+ 'wf-t-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(t) = r · sin(ω · t) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2,5, der tiefste −2,5. Im Intervall passen drei ganze Schwingungen, Nullstellen bei allen Vielfachen von π/3.',svg:()=>wfBild2('t-ablesen')},
+ 'wf-t-ab':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 4π mit Gitter. Der höchste Wert 1,5 wird bei π angenommen, der tiefste Wert −1,5 bei 3π. Nullstellen bei 0, 2π und 4π: Eine Schwingung dauert 4π.',svg:()=>wfBild2('t-ab')},
+ 'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
+ 'wf-pk-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei allen Vielfachen von π/4: Im Intervall passen vier ganze Schwingungen.',svg:()=>wfBild2('pk-ablesen')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -24444,7 +24779,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -25398,6 +25733,8 @@ const SK_FOTO = {
   wfschnur: { k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
   wfsinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
+  wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
+  wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

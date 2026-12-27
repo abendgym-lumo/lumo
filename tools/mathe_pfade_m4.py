@@ -2295,13 +2295,13 @@ Der Bogen am Kreis (orange) wird auf der x-Achse abgerollt: Zum Winkel x gehört
 > **Sinusfunktion**
 > ~ f(x) = sin(x)
 > Jeder reellen Zahl x (einem Winkel im Bogenmaß) wird die y-Koordinate des zugehörigen Punktes am Einheitskreis zugeordnet.
-> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].
+> Alle Werte liegen zwischen −1 und 1. Im Intervall [0; 2π]: Nullstellen 0, π und 2π, Hochpunkt bei [[π | 2]], Tiefpunkt bei [[3π | 2]].
 
 **Kurz nachgedacht:** Für welche x zwischen 0 und 2π ist sin x negativ?
 
 [[Klick]]
 
-Für π < x < 2π: Dort liegt P unter der x-Achse.""")
+Für π < x < 2π: Dort liegt P unter der x-Achse.""")
 
 T('Die Cosinusfunktion', """Statt der Höhe kannst du auch die x-Koordinate von P auftragen. **Wie sieht der Graph von cos(x) aus, und was hat er mit dem Sinus zu tun?**
 
@@ -2324,7 +2324,7 @@ Der Graph der Cosinusfunktion hat genau dieselbe Form wie der Graph der Sinusfun
 > ~ cos(x) = sin(x + [[π | 2]])
 > Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.
 
-**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?
+**Kurz nachgedacht:** Wo hat die Cosinusfunktion im Intervall [0; 2π] Nullstellen?
 
 [[Klick]]
 
@@ -2381,6 +2381,176 @@ PFADE.append({'id': 'v-m4-wf-grund', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Riesenra
               'beschr': 'Riesenrad und Einheitskreis (sin und cos für jeden Winkel), Bogenmaß als Anzahl der Radien im Bogen (Animation), Grad und Bogenmaß umrechnen, '
                         'Sinus- und Cosinusfunktion aus dem Einheitskreis abgerollt (Animationen), cos(x) = sin(x + π/2), Periode 2π, Werte mit GeoGebra und TI-Nspire '
                         '(FA 6.1, FA 6.2, FA 6.4, FA 6.5). Etwa 45 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 16  Winkelfunktionen 2: Allgemeine Sinusfunktion (FA 6.1, 6.2, 6.3), Johannes 26.12.2026, 18:02 („allgemeine Sinusfunktion, Wirkung
+#     der Parameter mit Animation (r, ω, T)“). Aufbau wie OneNote M4Normal_Sicherung26 › 15. Jänner („5.6 Allgemeine Sinusfkt.“:
+#     f(t) = r · sin(ω · t), Elongation, Amplitude r, Schwingungsdauer T = 2π : ω, ω = Anzahl der Schwingungen in [0; 2π],
+#     Physik r · sin(ω · t), Mathematik a · sin(b · x)). Kein Hinweis auf A der Formelsammlung (Johannes 27.12., 11:31). Eigene Kontexte und Zahlen.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Körper hängt an einer Feder und schwingt auf und ab. Ein Stift am Körper schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. **Welche Kurve entsteht auf dem Papier?**
+
+[[Klick]]
+
+[[Animation wffeder]]
+
+Es entsteht eine Sinuskurve. Die Auslenkung aus der Ruhelage (Elongation) hängt von der Zeit t ab. Mit r = 2 cm und ω = 2 gilt f(t) = 2 · sin(2t):
+
+| t in s | f(t) in cm |
+| 0 | 0 |
+| [[π | 4]] ≈ 0,79 | 2 |
+| [[π | 2]] ≈ 1,57 | 0 |
+| [[3π | 4]] ≈ 2,36 | −2 |
+| π ≈ 3,14 | 0 |
+
+Nach π ≈ 3,14 Sekunden ist der Körper wieder in der Ruhelage und bewegt sich nach oben: Eine Schwingung ist fertig, alles beginnt von vorne.
+
+In diesem Lernpfad lernst du die **allgemeine Sinusfunktion** f(t) = r · sin(ω · t) kennen: was r und ω bedeuten, wie lange eine Schwingung dauert und wie man die Parameter aus einem Graphen abliest.""")
+
+T('Die Amplitude r', """Der Körper wird einmal 2 cm und einmal 3 cm weit ausgelenkt, sonst bleibt alles gleich. **Was ändert sich an der Kurve, und was bleibt gleich?**
+
+[[Klick]]
+
+[[Bild wf-amplitude]]
+
+| t | sin(t) | 3 · sin(t) |
+| 0 | 0 | 0 |
+| [[π | 2]] | 1 | 3 |
+| π | 0 | 0 |
+| [[3π | 2]] | −1 | −3 |
+| 2π | 0 | 0 |
+
+Jeder Funktionswert wird mit 3 multipliziert. Die Kurve wird höher und tiefer, die Nullstellen und die Dauer einer Schwingung bleiben gleich.
+
+> **Amplitude**
+> ~ f(t) = r · sin(t)
+> r heißt Amplitude: Das ist der größte Funktionswert, die größte Auslenkung aus der Ruhelage.
+> Alle Werte von sin(t) werden mit r multipliziert. Der Graph wird in y-Richtung gestreckt, die Werte liegen zwischen −r und r.
+
+**Kurz nachgedacht:** Wie sieht der Graph von f(t) = 0,5 · sin(t) im Vergleich zu sin(t) aus?
+
+[[Klick]]
+
+Halb so hoch: Die Werte liegen zwischen −0,5 und 0,5, der Graph ist in y-Richtung gestaucht. Nullstellen und Periode bleiben gleich.""")
+
+T('ω und die Periode T', """Vergleiche sin(t) und sin(2t). **Wie viele Schwingungen passen jeweils in das Intervall [0; 2π]?**
+
+[[Klick]]
+
+| t | 2t | sin(2t) |
+| 0 | 0 | 0 |
+| [[π | 4]] | [[π | 2]] | 1 |
+| [[π | 2]] | π | 0 |
+| [[3π | 4]] | [[3π | 2]] | −1 |
+| π | 2π | 0 |
+
+Bei sin(2t) ist schon bei t = π eine ganze Schwingung fertig. In [0; 2π] passen also zwei Schwingungen, bei sin(t) nur eine.
+
+[[Animation wfparam]]
+
+> **Kreisfrequenz ω und Periode T**
+> In f(t) = sin(ω · t) gibt ω an, wie viele Schwingungen im Intervall [0; 2π] liegen.
+> Die Dauer einer Schwingung heißt Periode T (Schwingungsdauer). Je größer ω, desto kürzer ist eine Schwingung.
+> ~ T = [[2π | ω]]
+> ~ ω = [[2π | T]]
+
+ω heißt in der Physik **Kreisfrequenz**. Der Graph von sin(ω · t) ist gegenüber sin(t) in t-Richtung gestaucht (bei ω > 1) oder gestreckt (bei ω < 1).
+
+**Kurz nachgedacht:** Wie lange dauert eine Schwingung bei f(t) = sin(0,5 · t)?
+
+[[Klick]]
+
+T = 2π : 0,5 = 4π ≈ 12,57: Im Intervall [0; 2π] liegt nur eine halbe Schwingung.""")
+
+A('Übung 1: Amplitude, ω und Periode', ['m4-wf3-tabelle', 'm4-wf3-ablesen', 'm4-wf3-periode', 'm4-wf3-zuord', 'm4-wf3-luecke'])
+
+T('Parameter aus dem Graphen ablesen', """Abgebildet ist der Graph einer Funktion f(x) = a · sin(b · x). **Wie groß sind a und b?**
+
+[[Bild wf-ablesen]]
+
+[[Klick]]
+
+| Was ablesen? | Ergebnis |
+| höchster Funktionswert | a = 1,5 |
+| Schwingungen in [0; 2π] | b = 2 |
+| Kontrolle über die Periode | Eine Schwingung dauert π, also b = 2π : π = 2 |
+
+Also ist f(x) = 1,5 · sin(2x).
+
+In der Physik schreibt man die Zeit t und die Parameter r und ω:
+
+~ f(t) = r · sin(ω · t)
+
+In der Mathematik schreibt man meist x und die Parameter a und b:
+
+~ f(x) = a · sin(b · x)
+
+Gemeint ist dasselbe:
+
+| Bedeutung | Physik | Mathe |
+| größter Funktionswert (Amplitude) | r | a |
+| Schwingungen in [0; 2π] | ω | b |
+| Periode | [[2π | ω]] | [[2π | b]] |
+
+**Kurz nachgedacht:** Ein Graph hat den größten Wert 4, und eine Schwingung dauert 4π. Wie lautet seine Gleichung?
+
+[[Klick]]
+
+a = 4 und b = 2π : 4π = 0,5, also f(x) = 4 · sin(0,5x).""")
+
+T('Netzspannung', """Die Spannung in der Steckdose ändert sich ständig: u(t) = 325 · sin(100π · t), u in Volt, t in Sekunden. **Wie groß ist die höchste Spannung, und wie lange dauert eine Schwingung?**
+
+[[Klick]]
+
+[[Bild wf-netz]]
+
+| Frage | Antwort |
+| höchste Spannung | Amplitude 325 V |
+| Dauer einer Schwingung | T = 2π : 100π = 0,02 s = 20 ms |
+| Schwingungen pro Sekunde | 1 : 0,02 = 50 |
+
+Die 50 Schwingungen pro Sekunde sind die bekannten 50 Hertz. Die 230 V auf Geräten sind ein Mittelwert (Effektivwert), die höchste Spannung ist 325 V.
+
+Werte berechnest du mit Technologie, wieder im Bogenmaß:
+
+| Werkzeug | So geht es |
+| GeoGebra CAS | u(t) := 325 sin(100 π t) definieren, dann u(0.003) eingeben und ≈ drücken |
+| TI-Nspire CAS | Winkel auf Bogenmaß. Define u(t)=325·sin(100·π·t), dann u(0.003) mit ctrl + enter |
+
+Nach 3 ms ist u(0,003) = 325 · sin(0,3π) ≈ 262,9 V.
+
+**Kurz nachgedacht:** Wann ist die Spannung zum ersten Mal am höchsten?
+
+[[Klick]]
+
+Nach einer Viertelschwingung: t = 0,02 : 4 = 0,005 s = 5 ms. Probe: 100π · 0,005 = [[π | 2]], sin([[π | 2]]) = 1.""")
+
+A('Übung 2: Ablesen und Kontexte', ['m4-wf4-ab', 'm4-wf4-riesenrad', 'm4-wf4-schaukel', 'm4-wf4-2aus5'])
+
+T('Das Wichtigste auf einen Blick', """[[Bild wf-allg-ueberblick]]
+
+| Parameter | Bedeutung |
+| r (a) | Amplitude, größter Funktionswert: Strecken oder Stauchen in y-Richtung |
+| ω (b) | Anzahl der Schwingungen in [0; 2π]: Stauchen oder Strecken in t-Richtung |
+
+~ T = [[2π | ω]]
+~ ω = [[2π | T]]
+
+| Ablesen | Vorgehen |
+| r | höchsten Funktionswert ablesen |
+| ω | Schwingungen in [0; 2π] zählen, oder 2π durch die Periode teilen |
+
+**Typische Fehler:** T = 2π · ω statt 2π : ω rechnen. Die Periode mit ω verwechseln. Den Rechner auf Grad lassen.""")
+
+A('Selbsttest', ['m4-wf-st2-ablesen', 'm4-wf-st2-2aus5', 'm4-wf-st2-luecke', 'm4-wf-st2-feder'])
+
+PFADE.append({'id': 'v-m4-wf-allg', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Federpendel schreibt auf einen Papierstreifen (Animation), Amplitude r, ω und Periode T (Animation mit gefärbten Schwingungen), Parameter ablesen, Physik und Mathematik, Netzspannung.',
+              'titel': 'Winkelfunktionen: Allgemeine Sinusfunktion',
+              'beschr': 'Federpendel mit Papierstreifen (Animation), Amplitude r, Kreisfrequenz ω als Anzahl der Schwingungen in [0; 2π], Periode T = 2π : ω '
+                        '(Animation mit gefärbten Schwingungen), Parameter aus dem Graphen ablesen, r · sin(ω · t) und a · sin(b · x), Netzspannung mit GeoGebra und TI-Nspire '
+                        '(FA 6.1, FA 6.2, FA 6.3). Etwa 45 Minuten.',
               'schritte': _s})
 
 # Aufgabenpakete (Hausübung für etwa eine Woche), Regel vom 25.12.: jeder Lernpfad bekommt ein Paket
@@ -2447,3 +2617,8 @@ PAKETE.append({'id': 'pk-m4-wf-grund', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausü
                'beschr': 'Passt zum Lernpfad „Winkelfunktionen: Bogenmaß, Sinus- und Cosinusfunktion“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben '
                          '(Umrechnungstabelle, Minutenzeiger, Werte mit Technologie), Werte am Einheitskreis, Typ 1 zu Graph, Eigenschaften und Verschiebung und eine Typ-2-Aufgabe zum Riesenrad.',
                'aufgaben': ['m4-pk-wf1-tabelle', 'm4-pk-wf1-uhr', 'm4-pk-wf1-rechner', 'm4-pk-wf1-werte', 'm4-pk-wf1-welche', 'm4-pk-wf1-2aus5', 'm4-pk-wf1-luecke', 'm4-pk-wf1-t2']})
+PAKETE.append({'id': 'pk-m4-wf-allg', 'm': 4, 'v': 1, 'neu': 'Fassung 1: Hausübung für etwa eine Woche.',
+               'titel': 'Übung: Winkelfunktionen: Allgemeine Sinusfunktion',
+               'beschr': 'Passt zum Lernpfad „Winkelfunktionen: Allgemeine Sinusfunktion“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben '
+                         '(Wertetabelle, ω und Periode, Nähmaschine), Parameter ablesen, Typ 1 zu Amplitude und Periode und eine Typ-2-Aufgabe zum Fahrraddynamo.',
+               'aufgaben': ['m4-pk-wf2-tabelle', 'm4-pk-wf2-periode', 'm4-pk-wf2-naehen', 'm4-pk-wf2-ablesen', 'm4-pk-wf2-zuord', 'm4-pk-wf2-2aus5', 'm4-pk-wf2-luecke', 'm4-pk-wf2-t2']})

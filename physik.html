@@ -8518,6 +8518,125 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     return s}
   return s}
 
+/* patch151: M4 Winkelfunktionen Lernpfad 2 „Allgemeine Sinusfunktion“ (Johannes 26.12.2026, 18:02: allgemeine Sinusfunktion, Wirkung der
+   Parameter mit Animation (r, ω, T); OneNote M4Normal_Sicherung26 › 15. Jänner: f(t) = r · sin(ω · t), ω = Anzahl der Schwingungen in
+   [0; 2π], Schwingungen einzeln färben und zählen). Eigene Bilder und Zahlen. ANIM.wffeder (Federpendel schreibt auf einen Papierstreifen),
+   ANIM.wfparam (r und ω mit Reglern, Schwingungen abwechselnd gefärbt), Bilder wf-… */
+/* r · sin(ω · t) von a bis b, jede Schwingung (Länge T = 2π : ω) in einer anderen Farbe */
+function wfWellen(X,Y,r,w,a,b,c1,c2,wd){if(w<=0)return'';const T=2*Math.PI/w;let s='';
+  for(let k=Math.floor(a/T);k*T<b-1e-9;k++){const u=Math.max(a,k*T),v=Math.min(b,(k+1)*T);if(v>u+1e-9)s+=wfKurve(X,Y,t=>r*Math.sin(w*t),u,v,k%2?c2:c1,wd||3.2)}
+  return s}
+const wfFmt=(r,w,v,o)=>{o=o||{};const R=r===1?'':abZ(r,2)+' · ',W=w===1?(o.v||'t'):abZ(w,2)+' · '+(o.v||'t');return (o.f||'f')+'('+(o.v||'t')+') = '+R+'sin('+W+')'};
+/* Periode als Text: 2π : ω, bei „schönen“ ω als Vielfaches von π */
+function wfTtxt(w){const T=2*Math.PI/w,q=2/w;const nice=Math.abs(q*4-Math.round(q*4))<1e-9;
+  if(!nice)return'2π : '+abZ(w,2)+' ≈ '+abZ(T,2);
+  const z=Math.round(q*4),g=(a,b)=>b?g(b,a%b):a,k=g(z,4),Z=z/k,N=4/k,pz=(Z===1?'':Z)+'π';
+  return (N===1?pz:pz+'/'+N)+' ≈ '+abZ(T,2)}
+/* ---------- Animation: Federpendel schreibt auf einen Papierstreifen ---------- */
+ANIM.wffeder={unter:'Ein Körper schwingt an einer Feder auf und ab. Sein Stift schreibt auf einen Papierstreifen, der gleichmäßig nach links gezogen wird. So entsteht die Auslenkung f(t) = r · sin(ω · t) abhängig von der Zeit t. Jede Schwingung hat eine andere Farbe.',init(box){
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=282,ux=36,PX=284,Y0=162,uy=21;let r=2,w=2,t=0,lauf=false,fertig=false,still=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const Y=v=>Y0-v*uy;
+  function mal(){const tt=fertig?P2:t,x0=PX-tt*ux,X=s=>x0+s*ux,f=s=>r*Math.sin(w*s),T=P2/w;let s='';
+    /* Papierstreifen mit Gitter, Ruhelage und Zeitachse (bewegt sich mit dem Papier) */
+    s+=`<rect x="8" y="${Y(3.5)}" width="${PX-8+6}" height="${f1(7*uy)}" fill="#fffdf6" stroke="#e5dcc3"/>`;
+    for(let k=0;k*Math.PI/4<=tt+1e-9;k++){const x=X(k*Math.PI/4);if(x<8)continue;s+=svgL(x,Y(3.5),x,Y(-3.5),'#ece6d4',1)}
+    for(let v=-3;v<=3;v++)if(v)s+=svgL(Math.max(8,x0),Y(v),PX,Y(v),'#ece6d4',1);
+    s+=svgL(8,Y(0),PX+6,Y(0),'#888',1.2,'5 4')+svgL(10,Y(-3.5)+24,34,Y(-3.5)+24,'#888',1.2,'5 4')+wfT(38,Y(-3.5)+28,'Ruhelage',{s:11,a:'start',c:'#777'});
+    if(x0>=8){s+=svgL(x0,Y(3.4),x0,Y(-3.4),'#222',1.3)+svgL(x0,Y(0),PX,Y(0),'#222',1.3);
+      [r,-r].forEach(v=>{s+=svgL(x0-3,Y(v),x0+3,Y(v),'#222',1.2)+wfT(x0-5,Y(v)+4,(v<0?'−':'')+abZ(Math.abs(r),1),{s:11,a:'end',c:'#555',h:3})});
+      for(let k=1;k*Math.PI/2<=tt+1e-9;k++){const x=X(k*Math.PI/2);s+=svgL(x,Y(0)-3,x,Y(0)+3,'#222',1.2)+wfPi(x,Y(-3.5)+2,k,2,{s:11})}}
+    /* Spur, Schwingung für Schwingung gefärbt */
+    if(tt>0.005){const a=Math.max(0,tt-(PX-8)/ux);s+=wfWellen(X,Y,r,w,a,tt,WF_C,WF_O,3)}
+    /* Decke, Feder, Körper mit Stift */
+    const yk=Y(f(tt)),mx=PX+28,top=30;
+    s+=svgL(mx-30,top,mx+30,top,'#555',2.5);for(let i=0;i<6;i++)s+=svgL(mx-28+i*11,top,mx-22+i*11,top-7,'#777',1.4);
+    {const y1=yk-15,n=12,L=y1-top-10;let d=`M${mx} ${top} L${mx} ${top+5}`;for(let i=0;i<n;i++){const yy=top+5+L*(i+0.5)/n;d+=` L${f1(mx+(i%2?-9:9))} ${f1(yy)}`}d+=` L${mx} ${f1(y1-5)} L${mx} ${f1(y1)}`;
+      s+=`<path d="${d}" fill="none" stroke="#5b6170" stroke-width="2" stroke-linejoin="round"/>`}
+    s+=`<rect x="${mx-17}" y="${f1(yk-15)}" width="34" height="30" rx="4" fill="#9aa3b5" stroke="#4a5060" stroke-width="1.5"/>`;
+    s+=`<path d="M${mx-17} ${f1(yk-4)} L${PX} ${f1(yk)} L${mx-17} ${f1(yk+4)} Z" fill="#333"/><circle cx="${PX}" cy="${f1(yk)}" r="3" fill="${WF_S}"/>`;
+    /* Kopfzeile */
+    s+=wfT(8,18,'r = '+abZ(r,1)+' cm, ω = '+abZ(w,1),{s:14,b:1,a:'start',c:'#7a4a00'});
+    s+=wfT(8,37,'T = '+wfTtxt(w)+' s',{s:13,b:1,a:'start',c:'#222'});
+    s+=wfT(10,Y(3.5)-6,'← Papier wird gezogen',{s:11,a:'start',c:'#777'});
+    const ns=tt/T;
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Federpendel mit Amplitude '+abZ(r,1)+' cm und ω = '+abZ(w,1)+'. '+(tt>0?'Auf dem Papier ist eine Sinuskurve über '+abZ(ns,1)+' Schwingungen zu sehen.':'Der Körper ist in der Ruhelage, das Papier ist noch leer.'))}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    if(!tt){pf.textContent='Welche Kurve zeichnet der Stift auf das Papier?';pd.textContent='Tipp zuerst, dann drück „▶ Schwingen“. Mit den Reglern änderst du r und ω.';return}
+    if(fertig){pf.textContent=wfFmt(r,w)+'  (f in cm, t in s)';pd.textContent='Eine Sinuskurve. Im Intervall [0; 2π] passen '+abZ(w,1)+(w===1?' Schwingung':' Schwingungen')+' (abwechselnd gefärbt). Eine Schwingung dauert T = '+wfTtxt(w)+' s. Der Körper schwingt '+abZ(r,1)+' cm nach oben und nach unten.';return}
+    pf.textContent='t ≈ '+abZ(tt,2)+' s: Auslenkung ≈ '+abZ(f(tt),2)+' cm';pd.textContent='Bisher '+abZ(ns,1)+' Schwingungen.'}
+  function setze(){if(still)return;lauf=false;t=0;fertig=true;bt.textContent='↺ Neu';mal()}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sr=animSlider(c,'Amplitude r in cm',1,3,0.5,r,v=>'r = '+abZ(+v,1)+' cm',v=>{r=+v;setze()});
+  const Sw=animSlider(c,'ω',0.5,4,0.5,w,v=>'ω = '+abZ(+v,1),v=>{w=+v;setze()});
+  function los(){if(lauf)return;
+    if(fertig){t=0;fertig=false;mal();bt.textContent='▶ Schwingen';return}
+    const ende=()=>{t=P2;lauf=false;fertig=true;mal();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const t0=performance.now(),D=12000;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const u=Math.min(1,(z-t0)/D);t=P2*u;mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ Schwingen',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Animation: Wirkung von r und ω ---------- */
+ANIM.wfparam={unter:'f(t) = r · sin(ω · t): r ist die Amplitude (größter Wert), ω die Anzahl der Schwingungen im Intervall [0; 2π]. Die Schwingungen sind abwechselnd gefärbt. Die Klammer zeigt die Periode T = 2π : ω. Grau gestrichelt: sin(t) zum Vergleich.',init(box){
+  box.classList.add('par');const P2=2*Math.PI,W=350,H=266;let r=1,w=1,lauf=false,fertig=false,still=false;
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  function mal(){let s='';const F=wfAx({xa:0,xb:P2+0.1,y0:-3.4,y1:3.6,ux:47,uy:27,ox:36,oy:234,lu:238,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,Math.sin,0,P2,'#9aa3b5',2,'5 4')+wfWellen(X,Y,r,w,0,P2,WF_C,WF_O,3.4);
+    const T=P2/w;
+    if(T<=P2+1e-9)s+=ex2Klammer(X(0),X(T),Y(3.25),'T ≈ '+abZ(T,2),'#7a4a00',true);
+    else s+=svgL(X(0),Y(3.25),X(P2),Y(3.25),'#7a4a00',2)+wfT(X(Math.PI),Y(3.25)-6,'T ≈ '+abZ(T,2)+' (länger als 2π)',{s:12,b:1,c:'#7a4a00'});
+    s+=wfT(6,18,wfFmt(r,w),{s:15,b:1,a:'start',c:'#222'});
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von '+wfFmt(r,w)+' im Intervall von 0 bis 2π. Amplitude '+abZ(r,2)+', '+abZ(w,2)+' Schwingungen, Periode etwa '+abZ(T,2)+'.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=wfFmt(r,w);
+    if(r===1&&w===1&&!fertig&&!lauf){pd.textContent='Das ist sin(t): eine Schwingung in [0; 2π]. Was passiert, wenn ω größer wird? Tipp zuerst, dann drück „▶ ω vergrößern“ oder schieb an den Reglern.';return}
+    pd.textContent='Amplitude '+abZ(r,2)+': Die Werte liegen zwischen −'+abZ(r,2)+' und '+abZ(r,2)+'. Im Intervall [0; 2π] '+(Math.abs(w-1)<1e-9?'passt 1 Schwingung':'passen '+abZ(w,2)+' Schwingungen')+'. Periode T = '+wfTtxt(w)+'.'+(fertig&&w>=4.99?' Je größer ω, desto kürzer ist eine Schwingung.':'')}
+  const c=animCtl(box);c.classList.add('par-sl');
+  const Sr=animSlider(c,'Amplitude r',0.5,3,0.5,r,v=>'r = '+abZ(+v,1),v=>{if(still)return;r=+v;mal()});
+  const Sw=animSlider(c,'ω',0.5,5,0.5,w,v=>'ω = '+abZ(+v,1),v=>{if(still)return;lauf=false;w=+v;fertig=false;bt.textContent='▶ ω vergrößern';mal()});
+  const setW=v=>{still=true;Sw.set(Math.round(v*2)/2);still=false};
+  function los(){if(lauf)return;
+    if(fertig){w=1;fertig=false;setW(1);mal();bt.textContent='▶ ω vergrößern';return}
+    const ende=()=>{w=5;lauf=false;fertig=true;setW(5);mal();bt.textContent='↺ Neu'};
+    if(qgRuhig()){ende();return}
+    lauf=true;const w0=w>=5?1:w,t0=performance.now(),D=9000*(5-w0)/4;
+    const f=z=>{if(!box.isConnected||!lauf){lauf=false;return}const u=Math.min(1,(z-t0)/D);w=Math.round((w0+(5-w0)*u)*10)/10;setW(w);mal();if(u<1)requestAnimationFrame(f);else ende()};requestAnimationFrame(f)}
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ ω vergrößern',los);bt.classList.add('pri');
+  mal()}};
+/* ---------- Bilder ---------- */
+function wfBild2(art){let s='';const P2=2*Math.PI;
+  if(art==='amplitude'){const F=wfAx({xa:0,xb:P2+0.15,y0:-3.4,y1:3.5,ux:46,uy:34,ox:34,oy:272,lu:276,xn:'t',yl:[3,2,1,-1,-2,-3],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,Math.sin,0,P2,'#8a93a5',2.2,'5 4')+wfKurve(X,Y,t=>2*Math.sin(t),0,P2,WF_C,3.2)+wfKurve(X,Y,t=>3*Math.sin(t),0,P2,WF_S,3.2);
+    [[2,WF_C],[3,WF_S]].forEach(([v,c])=>{s+=svgL(X(0),Y(v),X(Math.PI/2),Y(v),c,1.4,'4 4')+lfP(X,Y,[Math.PI/2,v],c,4)});
+    s+=wfT(8,18,'sin(t)',{s:13,b:1,a:'start',c:'#6b7385'})+wfT(70,18,'2 · sin(t)',{s:13,b:1,a:'start',c:WF_C})+wfT(160,18,'3 · sin(t)',{s:13,b:1,a:'start',c:WF_S});
+    return s}
+  if(art==='ablesen'||art==='t-ablesen'||art==='st2-graph'||art==='pk-ablesen'||art==='t-ab'){
+    const P={ablesen:{a:1.5,b:2,xb:P2,n:2,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'},'t-ablesen':{a:2.5,b:3,xb:P2,n:3,y:3,yl:[3,2,1,-1,-2,-3],v:'t'},
+      'st2-graph':{a:2,b:1.5,xb:P2,n:3,y:2.5,yl:[2,1,-1,-2],v:'x'},'pk-ablesen':{a:1.5,b:4,xb:P2,n:4,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'},
+      't-ab':{a:1.5,b:0.5,xb:4*Math.PI,n:1,y:2,yl:[1.5,1,0.5,-0.5,-1,-1.5],v:'x'}}[art];
+    const ux=(P.xb>7?300/(4*Math.PI):300/P2),uy=Math.min(60,105/P.y);
+    const F=wfAx({xa:0,xb:P.xb+0.12,y0:-P.y,y1:P.y+0.15,ux,uy,ox:34,oy:30+(2*P.y+0.15)*uy,lu:34+(2*P.y+0.15)*uy,n:P.n,xn:P.v,yn:'f('+P.v+')',yl:P.yl,gy:0.5}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfKurve(X,Y,x=>P.a*Math.sin(P.b*x),0,P.xb,WF_C,3.2);return s}
+  if(art==='allg-ueberblick'){const F=wfAx({xa:0,xb:P2+0.12,y0:-2.6,y1:2.9,ux:46,uy:40,ox:36,oy:262,lu:266,xn:'t',yl:[2,-2],gy:1}),X=F.X,Y=F.Y;s+=F.s;
+    s+=wfWellen(X,Y,2,2,0,P2,WF_C,WF_O,3.4);
+    s+=svgL(X(0),Y(2),X(Math.PI/4),Y(2),'#7a4a00',1.4,'4 4')+lfP(X,Y,[Math.PI/4,2],'#7a4a00',4);
+    s+=exPfeil(X(0)+12,Y(0),X(0)+12,Y(2)+3,'#7a4a00',2)+wfT(X(0)+18,Y(1)+4,'r',{s:15,b:1,a:'start',c:'#7a4a00'});
+    s+=ex2Klammer(X(0),X(Math.PI),Y(2.55),'Periode T',WF_C,true);
+    s+=wfT(6,17,'f(t) = r · sin(ω · t)',{s:15,b:1,a:'start',c:'#222'})+wfT(344,17,'hier: r = 2, ω = 2',{s:13,b:1,a:'end',c:'#555'});
+    s+=wfT(X(1.5*Math.PI),Y(-2.35),'2. Schwingung',{s:12,b:1,c:WF_O})+wfT(X(0.75*Math.PI)+4,Y(-2.35),'1. Schwingung',{s:12,b:1,c:WF_C});
+    return s}
+  if(art==='netz'){const F=lfAx({x0:0,x1:41,y0:-380,y1:400,ux:7.2,uy:0.29,ox:42,oy:256,gx:5,gy:100,lab:false,fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    for(let t=10;t<=40;t+=10)s+=svgL(X(t),Y(0)-3,X(t),Y(0)+3,'#222',1.2)+wfT(X(t),Y(-380)+16,String(t),{s:12,c:'#555',h:3});
+    s+=wfT(X(0)-4,Y(-380)+16,'0',{s:12,c:'#555',h:3,a:'end'});
+    [325,-325].forEach(v=>{s+=svgL(X(0)-3,Y(v),X(0)+3,Y(v),'#222',1.2)+wfT(X(0)-6,Y(v)+4,(v<0?'−':'')+'325',{s:12,a:'end',c:'#555',h:3})});
+    s+=wfWellen(X,Y,325,P2/20,0,40,WF_C,WF_O,3.2);
+    const u3=325*Math.sin(0.3*Math.PI);s+=svgL(X(3),Y(0),X(3),Y(u3),'#555',1.3,'4 4')+svgL(X(0),Y(u3),X(3),Y(u3),'#555',1.3,'4 4')+lfP(X,Y,[3,u3],'#111',4.5)+wfT(X(3)+8,Y(u3)+18,'(3 | 263)',{s:12,b:1,a:'start',c:'#111'});
+    s+=svgL(X(0),Y(325),X(5),Y(325),WF_S,1.3,'4 4')+ex2Klammer(X(20),X(40),Y(372),'T = 20 ms',WF_O,true);
+    s+=wfT(X(41)+6,Y(0)-8,'t in ms',{s:13,a:'end',c:'#222'})+wfT(X(0)+8,Y(400)-2,'u in V',{s:13,a:'start',c:'#222'});
+    return s}
+  return s}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -8744,6 +8863,14 @@ const BILDER={
  'wf-t-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei x = 0 mit dem Wert 1, hat Nullstellen bei π/2 und 3π/2, den Wert −1 bei π und endet bei 2π wieder mit 1.',svg:()=>wfBild('t-welche')},
  'wf-pk-welche':{w:350,h:290,alt:'Graph einer Funktion f von 0 bis 2π: Er beginnt bei 0 mit dem Wert 0 und fällt, hat bei π/2 den Wert −1, bei π eine Nullstelle, bei 3π/2 den Wert 1 und endet bei 2π mit 0.',svg:()=>wfBild('pk-welche')},
  'wf-ventil':{w:340,h:290,alt:'Fahrradrad, das nach rechts rollt und sich dabei im Uhrzeigersinn dreht. Das Ventil startet hinten auf Höhe der Achse und ist nach einer Drehung um x = 2 rechts oben. Seine Höhe h über der Achse ist rot eingezeichnet.',svg:()=>wfBild('ventil')},
+ 'wf-amplitude':{w:350,h:304,alt:'Graphen von sin(t) (grau gestrichelt), 2 · sin(t) (blau) und 3 · sin(t) (rot) von 0 bis 2π. Alle haben dieselben Nullstellen 0, π und 2π. Die größten Werte sind 1, 2 und 3, gestrichelt zur senkrechten Achse übertragen.',svg:()=>wfBild2('amplitude')},
+ 'wf-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei 0, π/2, π, 3π/2 und 2π, im Intervall passen zwei ganze Schwingungen.',svg:()=>wfBild2('ablesen')},
+ 'wf-allg-ueberblick':{w:350,h:294,alt:'Graph von f(t) = r · sin(ω · t) mit r = 2 und ω = 2 von 0 bis 2π. Ein Pfeil von der t-Achse bis zum höchsten Wert zeigt die Amplitude r. Eine Klammer von 0 bis π zeigt die Periode T. Die erste Schwingung ist blau, die zweite orange.',svg:()=>wfBild2('allg-ueberblick')},
+ 'wf-netz':{w:350,h:286,alt:'Netzspannung u(t) = 325 · sin(100π · t), t in Millisekunden von 0 bis 40, u in Volt. Die Spannung schwankt zwischen −325 V und 325 V. Eine Schwingung dauert 20 ms (Klammer über der zweiten Schwingung). Markierter Punkt bei t = 3 ms mit u ≈ 263 V.',svg:()=>wfBild2('netz')},
+ 'wf-t-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(t) = r · sin(ω · t) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2,5, der tiefste −2,5. Im Intervall passen drei ganze Schwingungen, Nullstellen bei allen Vielfachen von π/3.',svg:()=>wfBild2('t-ablesen')},
+ 'wf-t-ab':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 4π mit Gitter. Der höchste Wert 1,5 wird bei π angenommen, der tiefste Wert −1,5 bei 3π. Nullstellen bei 0, 2π und 4π: Eine Schwingung dauert 4π.',svg:()=>wfBild2('t-ab')},
+ 'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
+ 'wf-pk-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei allen Vielfachen von π/4: Im Intervall passen vier ganze Schwingungen.',svg:()=>wfBild2('pk-ablesen')},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Pfeil n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -9660,7 +9787,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -10614,6 +10741,8 @@ const SK_FOTO = {
   wfschnur: { k: ['▶ Abwickeln'], ms: 11000, t: 'Der Radius als Schnur um den Kreis gelegt: Sechs ganze Stücke und ein Rest von etwa 0,28 passen, zusammen 2π ≈ 6,28 Radien. Ein Bogen so lang wie der Radius gehört zum Winkel 1 im Bogenmaß (etwa 57,3°).' },
   wfsinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine Höhe sin x, aufgetragen über dem Winkel x im Bogenmaß, ergibt den Graphen der Sinusfunktion von 0 bis 2π: höchster Wert 1 bei π/2, tiefster Wert −1 bei 3π/2.' },
   wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
+  wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
+  wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

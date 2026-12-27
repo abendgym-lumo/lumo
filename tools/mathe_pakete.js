@@ -634,6 +634,24 @@
   ]
  },
  {
+  "id": "pk-m4-wf-allg",
+  "m": 4,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche.",
+  "titel": "Übung: Winkelfunktionen: Allgemeine Sinusfunktion",
+  "beschr": "Passt zum Lernpfad „Winkelfunktionen: Allgemeine Sinusfunktion“. Hausübung für etwa eine Woche: drei klassische Trainingsaufgaben (Wertetabelle, ω und Periode, Nähmaschine), Parameter ablesen, Typ 1 zu Amplitude und Periode und eine Typ-2-Aufgabe zum Fahrraddynamo.",
+  "aufgaben": [
+   "m4-pk-wf2-tabelle",
+   "m4-pk-wf2-periode",
+   "m4-pk-wf2-naehen",
+   "m4-pk-wf2-ablesen",
+   "m4-pk-wf2-zuord",
+   "m4-pk-wf2-2aus5",
+   "m4-pk-wf2-luecke",
+   "m4-pk-wf2-t2"
+  ]
+ },
+ {
   "id": "pk-m5-grundbegriffe",
   "m": 5,
   "v": 3,
