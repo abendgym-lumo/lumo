@@ -301,6 +301,42 @@
   ]
  },
  {
+  "id": "pk-m3-lf-kd",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Lineare Funktionen: k und d",
+  "beschr": "Passt zum Lernpfad „Lineare Funktionen: k und d“. Hausübung für etwa eine Woche: Tabelle vorwärts und zurück, Schnittpunkte mit den Achsen, Geraden durch zwei Punkte, Graph zeichnen, Rechnung vom Installateur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Pool abpumpen).",
+  "aufgaben": [
+   "m3-pk-lf1-tabelle",
+   "m3-pk-lf1-achsen",
+   "m3-pk-lf1-zweipunkte",
+   "m3-pk-lf1-zeichnen",
+   "m3-pk-lf1-handwerker",
+   "m3-pk-lf1-2aus5",
+   "m3-pk-lf1-zuord",
+   "m3-pk-lf1-pool"
+  ]
+ },
+ {
+  "id": "pk-m3-lf-modelle",
+  "m": 3,
+  "v": 1,
+  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "titel": "Übung: Lineare Modelle und direkte Proportionalität",
+  "beschr": "Passt zum Lernpfad „Lineare Modelle und direkte Proportionalität“. Hausübung für etwa eine Woche: Umzugskosten, Drucker und eine proportionale Tabelle, Handytarife vergleichen, Messreihe beim Füllen eines Beckens, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (zwei Kerzen).",
+  "aufgaben": [
+   "m3-pk-lf2-umzug",
+   "m3-pk-lf2-drucker",
+   "m3-pk-lf2-proptab",
+   "m3-pk-lf2-handy",
+   "m3-pk-lf2-becken",
+   "m3-pk-lf2-2aus5",
+   "m3-pk-lf2-zuord",
+   "m3-pk-lf2-kerzen"
+  ]
+ },
+ {
   "id": "pk-m4-tupel",
   "m": 4,
   "v": 2,
