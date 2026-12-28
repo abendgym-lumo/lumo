@@ -1749,32 +1749,6 @@ Die Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet 
 
 A('Übung 2: Schnittpunkte', ['m3-qf5-schnittp', 'm3-qf5-hang'])
 
-T('Größter Wert: das Gehege an der Mauer', """An einer Mauer soll ein rechteckiges Gehege für Hühner entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen. **Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**
-
-[[Klick]]
-
-[[Bild qf-mauer]]
-
-Die beiden Seiten quer zur Mauer sind je x Meter lang. Für die dritte Seite bleiben 40 − 2 · x Meter:
-
-~ A(x) = x · (40 − 2 · x)
-
-Die Fläche ist eine quadratische Funktion von x, denn ausmultipliziert ist A(x) = −2 · x² + 40 · x.
-
-[[Bild qf-mauer-graph]]
-
-Die Parabel ist nach unten offen, ihr Scheitel ist also der höchste Punkt. Die Nullstellen sind x₁ = 0 und x₂ = 20:
-
-~ xₛ = [[0 + 20 | 2]] = 10
-~ A(10) = 10 · (40 − 2 · 10) = 200
-
-Die Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer ist 20 m lang. Das Gehege hat dann 200 m².
-
-> **Größter oder kleinster Wert**
-> Ist a < 0, dann ist yₛ der größte Funktionswert. Ist a > 0, dann ist yₛ der kleinste Funktionswert.""")
-
-A('Übung 3: Größter Wert', ['m3-qf6-mauer', 'm3-qf6-gewinn'])
-
 T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 
 | Diskriminante | Nullstellen und Graph |
@@ -1786,15 +1760,14 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 | Nullstellen | f(x) = 0 setzen und lösen |
 | Schnittpunkte | f(x) = g(x) setzen und lösen |
 | genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |
-| größter oder kleinster Wert | Scheitel berechnen |
 
-**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln.""")
+**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
 
 A('Selbsttest', ['m3-qf-st2-anzahl', 'm3-qf-st2-luecke', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
-              'titel': 'Quadratische Funktionen: Nullstellen und Anwendungen',
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein; Animation zur Anzahl der Nullstellen; ohne größte Fläche und größten Gewinn. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+              'titel': 'Quadratische Funktionen: Nullstellen und Schnittpunkte',
               'beschr': 'Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Scheitel als Mitte der Nullstellen, Anzahl der Nullstellen mit der Diskriminante, '
-                        'Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.',
+                        'Schnittpunkte von Parabel und Gerade (FA 4.3, FA 4.4, FA 1.5). Etwa 35 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2736,9 +2709,9 @@ _PK_LISTE = [
   ('qf-graph', 'Quadratische Funktionen: Graph und Parameter',
    'Hausübung für etwa eine Woche: Wertetabelle, Scheitel berechnen, Parameter aus Punkten, Symmetrie nutzen, drei Typ-1-Aufgaben zur Wirkung der Parameter und eine Typ-2-Aufgabe (Brückenbogen).',
    ['m3-pk-qf1-tabelle', 'm3-pk-qf1-scheitel', 'm3-pk-qf1-param', 'm3-pk-qf1-symm', 'm3-pk-qf1-zuord', 'm3-pk-qf1-2aus5', 'm3-pk-qf1-luecke', 'm3-pk-qf1-t2']),
-  ('qf-null', 'Quadratische Funktionen: Nullstellen und Anwendungen',
-   'Hausübung für etwa eine Woche: Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte mit einer Geraden, größte Fläche, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
-   ['m3-pk-qf2-null', 'm3-pk-qf2-anzahl', 'm3-pk-qf2-param', 'm3-pk-qf2-schnitt', 'm3-pk-qf2-flaeche', 'm3-pk-qf2-zuord', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
+  ('qf-null', 'Quadratische Funktionen: Nullstellen und Schnittpunkte',
+   'Hausübung für etwa eine Woche: Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte mit einer Geraden, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
+   ['m3-pk-qf2-null', 'm3-pk-qf2-anzahl', 'm3-pk-qf2-param', 'm3-pk-qf2-schnitt', 'm3-pk-qf2-zuord', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
   ('ip', 'Indirekte Proportionalität',
    'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
@@ -2756,7 +2729,8 @@ _PK_LISTE = [
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
-_PK_FASSUNG = {'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}
+_PK_FASSUNG = {'qf-null': (PKV_M3 + 1, 'Fassung ' + str(PKV_M3 + 1) + ': Ohne die Aufgabe zur größten Fläche, sie kommt später bei der Differentialrechnung. ' + PKNEU_M3),
+               'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     _v, _neu = _PK_FASSUNG.get(_kurz, (PKV_M3, PKNEU_M3))
     PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': _v, 'neu': _neu, 'titel': 'Übung: ' + _titel,

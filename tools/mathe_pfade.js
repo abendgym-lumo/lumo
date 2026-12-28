@@ -2297,9 +2297,9 @@
   "id": "v-m3-qf-null",
   "m": 3,
   "v": 4,
-  "neu": "Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
-  "titel": "Quadratische Funktionen: Nullstellen und Anwendungen",
-  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Scheitel als Mitte der Nullstellen, Anzahl der Nullstellen mit der Diskriminante, Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.",
+  "neu": "Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein; Animation zur Anzahl der Nullstellen; ohne größte Fläche und größten Gewinn. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
+  "titel": "Quadratische Funktionen: Nullstellen und Schnittpunkte",
+  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Scheitel als Mitte der Nullstellen, Anzahl der Nullstellen mit der Diskriminante, Schnittpunkte von Parabel und Gerade (FA 4.3, FA 4.4, FA 1.5). Etwa 35 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2347,21 +2347,8 @@
    },
    {
     "typ": "text",
-    "titel": "Größter Wert: das Gehege an der Mauer",
-    "text": "An einer Mauer soll ein rechteckiges Gehege für Hühner entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen. **Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**\n\n[[Klick]]\n\n[[Bild qf-mauer]]\n\nDie beiden Seiten quer zur Mauer sind je x Meter lang. Für die dritte Seite bleiben 40 − 2 · x Meter:\n\n~ A(x) = x · (40 − 2 · x)\n\nDie Fläche ist eine quadratische Funktion von x, denn ausmultipliziert ist A(x) = −2 · x² + 40 · x.\n\n[[Bild qf-mauer-graph]]\n\nDie Parabel ist nach unten offen, ihr Scheitel ist also der höchste Punkt. Die Nullstellen sind x₁ = 0 und x₂ = 20:\n\n~ xₛ = [[0 + 20 | 2]] = 10\n~ A(10) = 10 · (40 − 2 · 10) = 200\n\nDie Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer ist 20 m lang. Das Gehege hat dann 200 m².\n\n> **Größter oder kleinster Wert**\n> Ist a < 0, dann ist yₛ der größte Funktionswert. Ist a > 0, dann ist yₛ der kleinste Funktionswert."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Größter Wert",
-    "aufgaben": [
-     "m3-qf6-mauer",
-     "m3-qf6-gewinn"
-    ]
-   },
-   {
-    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-mitte]]\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | Vorgehen |\n| Nullstellen | f(x) = 0 setzen und lösen |\n| Schnittpunkte | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n| größter oder kleinster Wert | Scheitel berechnen |\n\n**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln."
+    "text": "[[Bild qf-mitte]]\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | Vorgehen |\n| Nullstellen | f(x) = 0 setzen und lösen |\n| Schnittpunkte | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n\n**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25."
    },
    {
     "typ": "aufgaben",
