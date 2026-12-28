@@ -545,7 +545,7 @@
 {id:'m1-pr1-text',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Zwei Situationen',
  text:'Überlege jedes Mal zuerst, was das Ganze ist.',teile:[
  {text:'Bei einem Test sind 7 von 35 Wörtern falsch. Wie viel Prozent sind falsch?',f:'20',u:'%',tol:0.001,pkt:1,lsg:'7 : 35 = 0,2 = 20 %',err:[['0.2','Das stimmt als Dezimalzahl. In Prozent sind es 20.'],['80','So viel Prozent sind richtig.'],['5','35 : 7 = 5: Du hast Ganzes durch Teil gerechnet.'],['25','Das Ganze sind alle 35 Wörter, nicht nur die richtigen.']]},
- {text:'Eine Gemeinde bekommt vom Land 900 000 € für eine Schule. Das sind 45 % der Baukosten. Wie hoch sind die Baukosten (in €)?',f:'2000000',u:'',tol:0.0001,pkt:1,lsg:'1 % sind 900 000 : 45 = 20 000 €\n100 % sind 2 000 000 €',err:[['405000','900 000 € sind schon der Teil. Gesucht ist das Ganze.'],['20000','Das ist erst 1 %.'],['1305000','Die 45 % beziehen sich auf die ganzen Baukosten, nicht auf 900 000 €.']]}],
+ {text:'Eine Gemeinde bekommt vom Land 780 000 € für eine Schule. Das sind 65 % der Baukosten. Wie hoch sind die Baukosten (in €)?',f:'1200000',u:'',tol:0.0001,pkt:1,lsg:'1 % sind 780 000 : 65 = 12 000 €\n100 % sind 1 200 000 €\nIn einem Schritt: 780 000 : 0,65 = 1 200 000',err:[['507000','780 000 € sind schon der Teil. Gesucht ist das Ganze.'],['12000','Das ist erst 1 %.'],['1287000','Die 65 % beziehen sich auf die ganzen Baukosten, nicht auf 780 000 €.']]}],
  hint:'Prozentsatz: Teil durch Ganzes. Ganzes: über 1 % rechnen.'},
 /* Übung 2 */
 {id:'m1-pr2-faktor',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Faktoren finden',text:'Schreib zu jeder Änderung den Faktor.',
