@@ -529,6 +529,9 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}
+/* Gerade zeichnen: zwei Aufgaben nebeneinander */
+#skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
+#skBlatt .sk-halb .graph{float:none;width:100%;margin:1mm 0 0}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -651,7 +654,7 @@ const vkP=s=>String(s).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'('+vkTeile(
 const rT=h=>pktNW(absU(rT0(h))),rT0=h=>wzH(absS(vkH(String(h)))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
 const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
-const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
+const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.gerade?'Gerade zeichnen':t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
@@ -800,6 +803,7 @@ function graphSVG(g,vals,opt){
       if(sc<bs){bs=sc;best=[c,b]}});
     PL.push(best[1]);const c=best[0];o+=`<text x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}" text-anchor="${c[2]}" font-size="${l.s}" font-weight="bold" fill="${l.col}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(l.t)}</text>`})}
   /* Klick-Aufgabe: gesetzter Punkt (orange; nach dem Prüfen grün oder rot) */
+  if(K?.ger&&K.pp?.length===2&&Math.abs(K.pp[0][0]-K.pp[1][0])>1e-9){const[A,B]=K.pp,k=(B[1]-A[1])/(B[0]-A[0]),d=A[1]-k*A[0];let u=+g.xmin||0,w=+g.xmax;if(Math.abs(k)>1e-9){const s1=((+g.ymin||0)-d)/k,s2=(+g.ymax-d)/k;u=Math.max(u,Math.min(s1,s2));w=Math.min(w,Math.max(s1,s2))}o+=`<path class="gk-ger" d="M${X(u).toFixed(1)} ${Y(k*u+d).toFixed(1)}L${X(w).toFixed(1)} ${Y(k*w+d).toFixed(1)}" fill="none" stroke="${K.st==='ok'?'#1e8449':K.st==='bad'?'#c0392b':'#1f4e9e'}" stroke-width="3"/>`}
   if(K?.pp){const c0=K.st==='ok'?'#1e8449':'#d35400';K.pp.forEach(q=>{const bad=(K.bad||[]).some(b=>pkEq(b,q)),c=bad?'#c0392b':c0,px=X(q[0]),py=Y(q[1]);o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${c}" stroke="#fff" stroke-width="1.5"/>`+(bad?`<path d="M${(px-3.5).toFixed(1)} ${(py-3.5).toFixed(1)}l7 7m0 -7l-7 7" stroke="#fff" stroke-width="2"/>`:'')});
     if(K.cur){const px=X(K.cur[0]),py=Y(K.cur[1]);o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="none" stroke="#1f4e9e" stroke-width="2.5" stroke-dasharray="4 3"/>`}}
   if(K?.p){const px=X(K.p[0]),py=Y(K.p[1]),c=K.st==='ok'?'#1e8449':K.st==='bad'?'#c0392b':'#d35400';o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5"/><path d="M${(px-7).toFixed(1)} ${py.toFixed(1)}H${(px+7).toFixed(1)}M${px.toFixed(1)} ${(py-7).toFixed(1)}V${(py+7).toFixed(1)}" stroke="${c}" stroke-width="2.5"/>`}
@@ -901,7 +905,7 @@ const GK={};
 const zEval=(z,vals)=>{const e=v=>typeof v==='string'?ev(v,vals||{}):+v;return{x:z.x?z.x.map(e):null,y:z.y?z.y.map(e):null}};
 const zIn=(z,p)=>(!z.x||(p[0]>=Math.min(...z.x)&&p[0]<=Math.max(...z.x)))&&(!z.y||(p[1]>=Math.min(...z.y)&&p[1]<=Math.max(...z.y)));
 const klickZiele=(t,I)=>(t.bereiche||[]).map(z=>zEval(z,I?.vals));
-function klickSVG(id){const {t,I,locked}=GK[id];const sv=LKSEL[id]||{};if(t.punkte)return graphSVG(t.graph,I.vals,{klick:{pp:locked?t.punkte:TVAL[id]||[],st:locked?'ok':sv.st||'neu',bad:sv.bad||[],cur:locked?null:GKC[id]||null}});return graphSVG(t.graph,I.vals,{klick:{p:TVAL[id]||null,st:locked?'ok':sv.st||'neu',ziele:locked||sv.zeig?klickZiele(t,I):null}})}
+function klickSVG(id){const {t,I,locked}=GK[id];const sv=LKSEL[id]||{};if(t.punkte)return graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:locked?t.punkte:TVAL[id]||[],st:locked?'ok':sv.st||'neu',bad:sv.bad||[],cur:locked?null:GKC[id]||null}});return graphSVG(t.graph,I.vals,{klick:{p:TVAL[id]||null,st:locked?'ok':sv.st||'neu',ziele:locked||sv.zeig?klickZiele(t,I):null}})}
 function klickHTML(t,I,key,locked){const id=key+'|'+t.id;GK[id]={t,I,locked:!!locked};return`<div class="graph gk${locked?' gk-fix':''}" data-gk="${esc(id)}">${klickSVG(id)}</div>`+(t.punkte?`<p class="small gk-pl" data-gkl="${esc(id)}" aria-live="polite">${esc(locked?'Richtig: '+pkTxt(t.punkte):pkListe(id))}</p>`:'')}
 const klickAns=(t,p)=>{const n=s=>String(s||'').split(' in ')[0].trim();const f=v=>de(+(+v).toPrecision(2));return`${n(t.graph.x)||'x'} ≈ ${f(p[0])}, ${n(t.graph.y)||'y'} ≈ ${f(p[1])}`};
 function klickCheck(t,key,I){if(t.punkte)return pkCheck(t,key,I);const id=key+'|'+t.id;const p=TVAL[id];if(!p)return{ok:false,code:'format',msg:'Klick zuerst auf eine Stelle im Diagramm.'};const ans=klickAns(t,p);
@@ -919,10 +923,22 @@ function pkSnap(t,p){const g=t.graph,r=t.raster||[+g.xstep||1,+g.ystep||1],x0=+g
   while(x>x1+1e-9)x=+(x-r[0]).toFixed(6);while(y>y1+1e-9)y=+(y-r[1]).toFixed(6);return[Math.max(x,x0),Math.max(y,y0)]}
 const pkN=v=>de(+(+v).toPrecision(6));
 const pkTxt=P=>[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(p=>'('+pkN(p[0])+'\u00a0|\u00a0'+pkN(p[1])+')').join(', ');
-function pkToggle(id,p){const G=GK[id];const q=pkSnap(G.t,p);const v=(TVAL[id]||[]).slice();const i=v.findIndex(x=>pkEq(x,q));if(i>=0)v.splice(i,1);else v.push(q);TVAL[id]=v;LKSEL[id]={st:'neu'};return i<0}
+function pkToggle(id,p){const G=GK[id];const q=pkSnap(G.t,p);const v=(TVAL[id]||[]).slice();const i=v.findIndex(x=>pkEq(x,q));if(i>=0)v.splice(i,1);else if(G.t.gerade&&v.length>1)v[1]=q;else v.push(q);TVAL[id]=v;LKSEL[id]={st:'neu'};return i<0}
 const pkListe=id=>{const v=TVAL[id]||[];return v.length?'Eingetragen: '+pkTxt(v):'Noch keine Punkte eingetragen.'};
 function pkZeig(id){const b=document.querySelector(`.gk[data-gk="${CSS.escape(id)}"]`);if(b)b.innerHTML=klickSVG(id);const l=document.querySelector(`[data-gkl="${CSS.escape(id)}"]`);if(l)l.textContent=pkListe(id)}
-function pkCheck(t,key,I){const id=key+'|'+t.id;const P=TVAL[id]||[];
+function gerCheck(t,id){const P=TVAL[id]||[],[k,d]=t.gerade,eq=(a,b)=>Math.abs(a-b)<1e-6;
+  if(P.length<2)return{ok:false,code:'format',msg:'Trag zwei Punkte der Geraden ein: Tippe im Diagramm auf zwei Gitterpunkte. Die Gerade wird dann gezeichnet.'};
+  const ans='Gerade durch '+pkTxt(P),bad=P.filter(p=>!eq(k*p[0]+d,p[1]));
+  if(!bad.length){LKSEL[id]={st:'ok'};return{ok:true,ans}}
+  LKSEL[id]={st:'bad',bad};const[A,B]=P,no=(code,msg)=>({ok:false,ans,code,msg});
+  if(eq(A[0],B[0]))return no('gs','Die Gerade ist senkrecht. Vom Startpunkt aus musst du auch nach rechts gehen.');
+  const k1=(B[1]-A[1])/(B[0]-A[0]),d1=A[1]-k1*A[0];
+  if(eq(k1,k))return no('gd','Die Steigung stimmt, aber der Startpunkt noch nicht. Wo schneidet der Graph die senkrechte Achse?');
+  if(eq(k1,-k))return no('gv',k>0?'Deine Gerade fällt. Schau auf das Vorzeichen von k.':'Deine Gerade steigt. Schau auf das Vorzeichen von k.');
+  if(eq(d1,d)&&eq(Math.abs(k1*k),1))return no('gk','Der Startpunkt stimmt. Bei der Steigung hast du „nach rechts“ mit „nach oben“ oder „nach unten“ vertauscht.');
+  if(eq(d1,d))return no('gk2','Der Startpunkt stimmt, die Steigung noch nicht. Zeichne vom Startpunkt aus das Steigungsdreieck.');
+  return no('gx','Die Gerade passt noch nicht. Beginne mit dem Startpunkt auf der senkrechten Achse und geh dann mit der Steigung weiter.')}
+function pkCheck(t,key,I){const id=key+'|'+t.id;if(t.gerade)return gerCheck(t,id);const P=TVAL[id]||[];
   if(!P.length)return{ok:false,code:'format',msg:'Trag zuerst die Punkte ein: Tippe im Diagramm auf die passenden Gitterpunkte.'};
   const R=t.punkte,ans=pkTxt(P),bad=P.filter(p=>!R.some(r=>pkEq(r,p))),fehlt=R.filter(r=>!P.some(p=>pkEq(p,r)));
   if(!bad.length&&!fehlt.length){LKSEL[id]={st:'ok'};return{ok:true,ans}}
@@ -4305,12 +4321,18 @@ const BANK=[
  fe:{1:[['2','d ist die Zahl ohne x, mit ihrem Vorzeichen: −2.']],2:[['1','Vor x steht ein Minus: 5 − x = −1 · x + 5, also k = −1.'],['5','5 ist der Startwert d. k ist die Zahl vor x: −1.']],3:[['-1','d ist die Zahl ohne x: 5.']],4:[['4','[[x | 4]] heißt x : 4 = 0,25 · x, also k = 0,25.']],6:[['-2','Bei f(x) = −2 kommt x nicht vor: k = 0, der Graph ist waagrecht.']],7:[['0','f(x) = 0 · x − 2, also d = −2. Der Graph ist die waagrechte Gerade in der Höhe −2.']]},
  hint:'Bring jede Gleichung in die Form f(x) = k · x + d. k ist die Zahl vor x, d die Zahl ohne x, jeweils mit Vorzeichen.',
  lsg:'a) k = 3, d = −2\nb) f(x) = −1 · x + 5: k = −1, d = 5\nc) f(x) = [[x | 4]] = 0,25 · x + 0: k = 0,25, d = 0\nd) f(x) = 0 · x − 2: k = 0, d = −2 (waagrechte Gerade)'},
-{id:'m3-lf1-tabelle',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.4',ti:'Tabelle vorwärts und zurück',text:'Von einer linearen Funktion f kennt man f(1) = 7 und f(2) = 10. Ergänze die Tabelle, ohne zuerst die Gleichung aufzustellen: Rechne vorwärts und zurück.',
- tab:[['x','f(x)'],['0','?4'],['1','7'],['2','10'],['3','?13'],['10','?34'],['−2','?−2']],gen:0,
- fb:['Bei jedem Schritt um 1 ändert sich f(x) um 10 − 7 = 3. Zurück von x = 1 nach x = 0: 7 − 3.','Von x = 2 nach x = 3: 10 + 3.','Von x = 2 nach x = 10 sind es 8 Schritte: 10 + 8 · 3.','Von x = 0 nach x = −2 sind es 2 Schritte zurück: 4 − 2 · 3.'],
- fe:{0:[['10','Von x = 1 nach x = 0 geht es zurück: 7 − 3 = 4.']],2:[['30','Von x = 2 nach x = 10 sind es 8 Schritte: 10 + 8 · 3 = 34.'],['40','Von x = 2 nach x = 10 sind es 8 Schritte, nicht 10: 10 + 8 · 3 = 34.']],3:[['10','Bei x = −2 geht es zurück, also minus: 4 − 2 · 3 = −2.'],['1','Von x = 0 nach x = −2 sind es 2 Schritte: 4 − 2 · 3 = −2.']]},
- hint:'Von x = 1 nach x = 2 wächst f(x) um 3. Bei jedem Schritt um 1 nach rechts kommt also 3 dazu, bei jedem Schritt nach links geht 3 weg.',
- lsg:'Pro Schritt um 1: f(2) − f(1) = 10 − 7 = 3, also k = 3.\nf(0) = 7 − 3 = 4 (das ist d)\nf(3) = 10 + 3 = 13\nf(10) = 10 + 8 · 3 = 34\nf(−2) = 4 − 2 · 3 = −2\nGleichung: f(x) = 3 · x + 4'},
+{id:'m3-lf1-tabelle',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.4',ti:'Tabelle vorwärts und zurück',text:'Von einer linearen Funktion f kennt man f(2) = 10 und f(6) = 22.',
+ teile:[
+ {typ:'tabelle',text:'Ergänze die Tabelle.',pkt:1,tab:[['x','f(x)'],['−2','?−2'],['0','?4'],['1','?7'],['2','10'],['6','22'],['10','?34']],gen:0,
+ fb:['Von x = 0 nach x = −2 sind es 2 Schritte zurück: 4 − 2 · 3.','Von x = 2 nach x = 0 sind es 2 Schritte zurück: 10 − 2 · 3.','Von x = 2 nach x = 1 ist es ein Schritt zurück: 10 − 3.','Von x = 6 nach x = 10 sind es 4 Schritte: 22 + 4 · 3.'],
+ fe:{0:[['10','Bei x = −2 geht es zurück, also minus: 4 − 2 · 3 = −2.']],1:[['-14','Von x = 2 nach x = 6 sind es 4 Schritte. Teile 12 durch 4: Pro Schritt sind es 3, also 10 − 2 · 3 = 4.'],['16','Von x = 2 nach x = 0 geht es zurück: 10 − 2 · 3 = 4.']],2:[['-2','Von x = 2 nach x = 6 sind es 4 Schritte. Teile 12 durch 4: Pro Schritt sind es 3, also 10 − 3 = 7.'],['13','Von x = 2 nach x = 1 geht es zurück: 10 − 3 = 7.']],3:[['70','Pro Schritt sind es 12 : 4 = 3, nicht 12: 22 + 4 · 3 = 34.'],['25','Von x = 6 nach x = 10 sind es 4 Schritte: 22 + 4 · 3 = 34.']]},
+ hint:'Wie viele Schritte um 1 sind es von x = 2 nach x = 6? Um wie viel wächst f(x) dabei?',
+ lsg:'Von x = 2 nach x = 6 sind es 4 Schritte, f(x) wächst um 22 − 10 = 12.\nPro Schritt: k = [[12 | 4]] = 3\nf(1) = 10 − 3 = 7\nf(0) = 10 − 2 · 3 = 4\nf(−2) = 4 − 2 · 3 = −2\nf(10) = 22 + 4 · 3 = 34'},
+ {typ:'tabelle',text:'Gib die Funktionsgleichung an.',pkt:1,formel:true,tab:[['f(x) =','?T:x:3*x+4§3 · x + 4']],gen:0,
+ fb:['k ist die Änderung pro Schritt um 1, d = f(0) steht in der Tabelle.'],
+ fe:{0:[['12*x+4','12 ist die Änderung bei 4 Schritten. Pro Schritt sind es 12 : 4 = 3.'],['4*x+3','k und d sind vertauscht: k ist die Änderung pro Schritt, d = f(0).'],['3*x+10','d ist der Funktionswert bei x = 0, nicht bei x = 2.']]},
+ hint:'Die Gleichung hat die Form f(x) = k · x + d.',
+ lsg:'k = 3 (Änderung pro Schritt), d = f(0) = 4\nf(x) = 3 · x + 4'}]},
 {id:'m3-lf1-erkennen',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 2.1',ti:'Linear oder nicht?',text:'Welche zwei der folgenden Zusammenhänge sind linear?',
  opts:['Kosten einer Reparatur: 40 € für die Anfahrt und 50 € pro Arbeitsstunde','f(x) = 7 − 0,5 · x','x = 0, 1, 2, 3 ergibt f(x) = 2, 4, 8, 16','Ein Guthaben wächst jedes Jahr um 3 %.','f(x) = 2 · x² + 1'],
  fb:['','','Die Änderungen sind +2, +4, +8, also nicht gleich groß.','3 % von einem wachsenden Guthaben sind jedes Jahr mehr Euro. Das ist nicht linear (exponentiell).','x steht im Quadrat: Das ist eine quadratische Funktion.'],
@@ -4326,6 +4348,20 @@ const BANK=[
  fb:['Verschieben nach oben ändert den Startwert: f(0) wird um 2 größer.','Beim Verschieben bleibt die Gerade parallel zur alten: k bleibt gleich.'],
  hint:'Was ändert sich am Schnittpunkt mit der senkrechten Achse? Wird die Gerade dabei steiler?',
  lsg:'Jeder Funktionswert wird um 2 größer: Aus f(x) = k · x + d wird k · x + d + 2.\nAlso wird d um 2 größer, die Steigung k bleibt gleich (die Graphen sind parallel).'},
+{id:'m3-lf1-gerade1',typ:'klick',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.2',ti:'Gerade zeichnen: k ist ein Bruch',
+ text:'Zeichne den Graphen von f(x) = [[2 | 3]] · x − 1 ohne Wertetabelle.',
+ graph:{x:'x',y:'f(x)',xmin:-4,xmax:7,ymin:-3,ymax:4,xstep:1,ystep:1},gerade:[2/3,-1],
+ punkte:[[0,-1],[3,1]],
+ hint:'Wo schneidet der Graph die senkrechte Achse? Was sagen Zähler und Nenner von k?',
+ zt:'Gerade durch (0 | −1) und (3 | 1)',
+ lsg:'d = −1: Startpunkt (0 | −1)\nk = [[2 | 3]]: 3 nach rechts, 2 nach oben zum Punkt (3 | 1)\nGerade durch beide Punkte zeichnen.'},
+{id:'m3-lf1-gerade2',typ:'klick',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.2',ti:'Gerade zeichnen: k ist negativ',
+ text:'Zeichne den Graphen von f(x) = −2 · x + 3 ohne Wertetabelle.',
+ graph:{x:'x',y:'f(x)',xmin:-4,xmax:7,ymin:-3,ymax:4,xstep:1,ystep:1},gerade:[-2,3],
+ punkte:[[0,3],[1,1]],
+ hint:'Wo schneidet der Graph die senkrechte Achse? Wohin geht es bei 1 nach rechts?',
+ zt:'Gerade durch (0 | 3) und (1 | 1)',
+ lsg:'d = 3: Startpunkt (0 | 3)\nk = −2: 1 nach rechts, 2 nach unten zum Punkt (1 | 1)\nGerade durch beide Punkte zeichnen.'},
 {id:'m3-lf1-zeichnen',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.2',ti:'Graph zeichnen und Nullstelle',text:'Zeichne den Graphen von f(x) = [[2 | 3]] · x − 1 ohne Wertetabelle. Gib den Startpunkt und den Punkt an, der 3 weiter rechts liegt. Berechne dann die Nullstelle.',
  formel:true,tab:[['Startpunkt: (0 |','?−1',')'],['3 nach rechts: (3 |','?1',')'],['Nullstelle: x =','?1,5']],gen:0,lsgSkizze:{bild:'lf-lsg-zeichnen'},
  fol:{1:'c0+2'},
@@ -4346,6 +4382,13 @@ const BANK=[
  fe:{0:[['2','Der Graph fällt von A nach B: Δf = −1 − 5 = −6, also k = −6 : 3 = −2.'],['-0.5','Umgekehrt: k = Δf : Δx = −6 : 3 = −2.']],1:[['3','Setz A ein: −2 · 1 + d = 5, also d = 5 + 2 = 7.']]},
  hint:'k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt in f(x) = k · x + d einsetzen.',
  lsg:'k = [[−1 − 5 | 4 − 1]] = [[−6 | 3]] = −2\nA = (1 | 5) einsetzen:\n−2 · 1 + d = 5 | + 2\nd = 7\nf(x) = −2 · x + 7\nProbe mit B = (4 | −1): −2 · 4 + 7 = −1 ✓'},
+{id:'m3-lf1-zweigl',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.2, FA 2.4',ti:'Zwei Gleichungen',text:'Der Graph von f(x) = k · x + d geht durch P = (−2 | 1) und Q = (3 | 11). Setz beide Punkte ein und löse das Gleichungssystem.',
+ formel:true,tab:[['I:','?−2','· k + d =','?1'],['II:','?3','· k + d =','?11'],['k =','?2'],['d =','?5']],gen:0,
+ fol:{5:'1+2*c4'},
+ fb:['Setz x = −2 vom Punkt P ein.','Der Funktionswert von P ist 1.','Setz x = 3 vom Punkt Q ein.','Der Funktionswert von Q ist 11.','Zieh I von II ab, dann fällt d weg.','Setz k in eine der beiden Gleichungen ein.'],
+ fe:{0:[['1','x und f(x) sind vertauscht: −2 ist die Stelle x, 1 der Funktionswert.'],['2','Achte auf das Vorzeichen: x = −2.']],2:[['11','x und f(x) sind vertauscht: 3 ist die Stelle x, 11 der Funktionswert.']],4:[['10','Das ist die rechte Seite von II − I. Dividiere noch durch 3 − (−2) = 5.'],['12','Rechts steht 11 − 1 = 10, nicht 11 + 1.']],5:[['-3','−2 · 2 + d = 1 | + 4 ergibt d = 5.']]},
+ hint:'Zieh I von II ab. Achtung beim Minus: 3k − (−2k) = 5k.',
+ lsg:'I: −2k + d = 1\nII: 3k + d = 11\nII − I: 5k = 10 | : 5\nk = 2\nIn I einsetzen:\n−2 · 2 + d = 1 | + 4\nd = 5\nf(x) = 2 · x + 5\nProbe mit Q: 2 · 3 + 5 = 11 ✓'},
 {id:'m3-lf1-punkt',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.2',ti:'Steigung und ein Punkt',text:'Eine Gerade hat die Steigung k = −0,5 und geht durch den Punkt P = (6 | 1). Berechne d und f(−4). Liegt der Punkt Q = (−4 | 6) auch auf der Geraden?',
  formel:true,tab:[['d =','?4'],['f(−4) =','?6']],gen:0,
  fol:{1:'2+c0'},
@@ -11858,7 +11901,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
-  if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
+  if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.gerade?'<p class="small mut gk-tip gk-tip-p">Tippe auf zwei Gitterpunkte, die auf der Geraden liegen. Die Gerade wird dann gezeichnet. Nochmals tippen löscht einen Punkt.</p>':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
   if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
@@ -11877,7 +11920,7 @@ function lsgIn0(t,I){
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tplL(t.lsg,I.vals,{})):''}`;
-  if(t.typ==='klick'&&t.punkte)return`<b>Richtig sind die Punkte ${esc(pkTxt(t.punkte))}.</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{pp:t.punkte,st:'ok'}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
+  if(t.typ==='klick'&&t.punkte)return`<b>${t.gerade?'Richtig ist zum Beispiel die Gerade durch':'Richtig sind die Punkte'} ${esc(pkTxt(t.punkte))}.</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${t.bruch?rT(esc(brTx(tbShow(c,I)))):esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
@@ -14234,21 +14277,23 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Funktionsgleichung aufstellen",
+    "titel": "Funktionsgleichung aufstellen mit dem Steigungsdreieck",
     "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\n[[Bild lf-zwei]]\n\nDie Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\n**Dann d:** P = (6 | 2,5) einsetzen.\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]\n> Für d einen der Punkte in f(x) = k · x + d einsetzen.\n\n**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nAlso ist f(x) = −1,5 · x + 4."
    },
    {
     "typ": "text",
-    "titel": "Für Interessierte: Mit zwei Gleichungen",
-    "text": "Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man aus den zwei Gleichungen k und d?**\n\n[[Klick]]\n\n~ I: 6k + d = 2,5\n~ II: 14k + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nSetzt man k in I ein, erhält man wieder d = 1. Es ist dieselbe Rechnung wie vorhin: 8 ist Δx und 2 ist Δf."
+    "titel": "Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen",
+    "text": "Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**\n\n[[Klick]]\n\nJeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:\n\n~ I: k · 6 + d = 2,5\n~ II: k · 14 + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, wie vorhin.\n\n> **Parameter einer Funktion bestimmen**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |\n> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |\n> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |\n> Man braucht so viele Punkte, wie Parameter gesucht sind.\n\n**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen",
     "aufgaben": [
-     "m3-lf1-zeichnen",
+     "m3-lf1-gerade1",
+     "m3-lf1-gerade2",
      "m3-lf1-achsen",
      "m3-lf1-zweipunkte",
+     "m3-lf1-zweigl",
      "m3-lf1-punkt",
      "m3-lf1-fxh"
     ]
@@ -14256,7 +14301,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
+    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen. Oder: beide Punkte in f(x) = k · x + d einsetzen und das Gleichungssystem lösen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
    },
    {
     "typ": "aufgaben",
@@ -34487,7 +34532,7 @@ function paperQ0(t,I,teil){
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+rT(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
-  if(t.typ==='klick')return h+`<div class="small"><i>${t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
+  if(t.typ==='klick')return h+`<div class="small"><i>${t.gerade?'Zeichnen Sie die Gerade in das Koordinatensystem ein.':t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
   if(t.typ==='einordnen')return h+einKarten(t,I)+`<div class="small"><i>${einPaperT(t)}</i></div>`+einSpalten(t);
   if(isOffen(t))return h+(PLATZ?plDiv(plN('offen',teil)):'<div class="lines"></div><div class="lines"></div>');
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
@@ -34502,7 +34547,7 @@ function paperL0(t,I){
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
   if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
   if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
-  if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{pp:t.punkte,st:'ok'}})}</div>`;
+  if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
@@ -34518,7 +34563,7 @@ function docxQ0(t,I,img,ind){
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
-  else if(t.typ==='klick')b+=wp(t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
+  else if(t.typ==='klick')b+=wp(t.gerade?'Zeichnen Sie die Gerade in das Koordinatensystem ein.':t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
   else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(I.korder.map(i=>einNm(t,I,i)).join(';     '),{keep:1,after:80,...o});b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:60,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}${zEq(R[q])?' = ':':  '}${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<plN('rech',ind,ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
@@ -35393,6 +35438,7 @@ function skBtn(pf, cls) {
    (Johannes, 23.12.: Auch bei Lückentexten will man etwas dazuschreiben). */
 const SK_NOTIZ = 15;
 function skMm(t) {
+  if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return 20;
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
@@ -35406,7 +35452,7 @@ function skPlatz(t, basis) {
   const mm = Math.round((basis || skMm(t)) * skF() / 5) * 5;
   return mm ? `<div class="sk-platz" style="min-height:${mm}mm"></div>` : '';
 }
-const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
+const skDu = h => h.replace(/<div class="small"><i>Zeichnen Sie[^<]*<\/i><\/div>/g, '').replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
 /* Interaktive Sekante/Tangente: geht am Papier nicht */
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
@@ -35488,7 +35534,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -35574,10 +35620,12 @@ function skBlatt() {
     const ts = SK.aus.includes(i) ? [] : skAufg(s);
     if (!ts.length) return '';
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
+    const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
+      if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
   }).join('');

@@ -1124,7 +1124,7 @@ Der Schnittpunkt ist N = (4 | 0).
 
 **Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
 
-T('Funktionsgleichung aufstellen', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
+T('Funktionsgleichung aufstellen mit dem Steigungsdreieck', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
 
 [[Klick]]
 
@@ -1163,21 +1163,38 @@ P = (−2 | 7) einsetzen:
 
 Also ist f(x) = −1,5 · x + 4.""")
 
-T('Für Interessierte: Mit zwei Gleichungen', """Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man aus den zwei Gleichungen k und d?**
+T('Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen', """Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**
 
 [[Klick]]
 
-~ I: 6k + d = 2,5
-~ II: 14k + d = 4,5
+Jeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:
+
+~ I: k · 6 + d = 2,5
+~ II: k · 14 + d = 4,5
 
 Zieht man I von II ab, fällt d weg:
 
 ~ II − I: 8k = 2 | : 8
 ~ k = 0,25
 
-Setzt man k in I ein, erhält man wieder d = 1. Es ist dieselbe Rechnung wie vorhin: 8 ist Δx und 2 ist Δf.""")
+k in I einsetzen:
 
-A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-zeichnen', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-punkt', 'm3-lf1-fxh'])
+~ 0,25 · 6 + d = 2,5
+~ 1,5 + d = 2,5 | − 1,5
+~ d = 1
+
+Also ist K(x) = 0,25 · x + 1, wie vorhin.
+
+> **Parameter einer Funktion bestimmen**
+> | Schritt | Was ist zu tun? |
+> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |
+> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |
+> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |
+> Man braucht so viele Punkte, wie Parameter gesucht sind.
+
+**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1.""")
+
+A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-gerade1', 'm3-lf1-gerade2', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-zweigl', 'm3-lf1-punkt', 'm3-lf1-fxh'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild lf-allg]]
 
@@ -1194,7 +1211,7 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 | linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |
 | Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |
 | Nullstelle | f(x) = 0 setzen und nach x lösen |
-| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen |
+| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen. Oder: beide Punkte in f(x) = k · x + d einsetzen und das Gleichungssystem lösen |
 
 **Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt.""")
 

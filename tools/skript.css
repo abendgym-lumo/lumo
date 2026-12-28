@@ -131,3 +131,6 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 #skBlatt .sk-e .graph.gneben+p{break-after:avoid}
+/* Gerade zeichnen: zwei Aufgaben nebeneinander */
+#skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
+#skBlatt .sk-halb .graph{float:none;width:100%;margin:1mm 0 0}

@@ -2070,21 +2070,23 @@
    },
    {
     "typ": "text",
-    "titel": "Funktionsgleichung aufstellen",
+    "titel": "Funktionsgleichung aufstellen mit dem Steigungsdreieck",
     "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\n[[Bild lf-zwei]]\n\nDie Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\n**Dann d:** P = (6 | 2,5) einsetzen.\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]\n> Für d einen der Punkte in f(x) = k · x + d einsetzen.\n\n**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nAlso ist f(x) = −1,5 · x + 4."
    },
    {
     "typ": "text",
-    "titel": "Für Interessierte: Mit zwei Gleichungen",
-    "text": "Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man aus den zwei Gleichungen k und d?**\n\n[[Klick]]\n\n~ I: 6k + d = 2,5\n~ II: 14k + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nSetzt man k in I ein, erhält man wieder d = 1. Es ist dieselbe Rechnung wie vorhin: 8 ist Δx und 2 ist Δf."
+    "titel": "Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen",
+    "text": "Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**\n\n[[Klick]]\n\nJeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:\n\n~ I: k · 6 + d = 2,5\n~ II: k · 14 + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, wie vorhin.\n\n> **Parameter einer Funktion bestimmen**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |\n> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |\n> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |\n> Man braucht so viele Punkte, wie Parameter gesucht sind.\n\n**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen",
     "aufgaben": [
-     "m3-lf1-zeichnen",
+     "m3-lf1-gerade1",
+     "m3-lf1-gerade2",
      "m3-lf1-achsen",
      "m3-lf1-zweipunkte",
+     "m3-lf1-zweigl",
      "m3-lf1-punkt",
      "m3-lf1-fxh"
     ]
@@ -2092,7 +2094,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
+    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen. Oder: beide Punkte in f(x) = k · x + d einsetzen und das Gleichungssystem lösen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
    },
    {
     "typ": "aufgaben",
