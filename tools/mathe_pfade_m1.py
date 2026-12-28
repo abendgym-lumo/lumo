@@ -2009,7 +2009,9 @@ T('Worum geht es?', """Ein Teppich ist 2 m lang und 1 m breit und kostet 40 �
 
 [[Klick]]
 
-Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.
+Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein:
+
+[[Bild fl-teppich]]
 
 Solche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.
 
@@ -2044,6 +2046,8 @@ T('Vom Rechteck zu den anderen Figuren', """**Wie groß ist die Fläche, wenn di
 [[Klick]]
 
 [[Animation flverschieben]]
+
+[[Bild fl-ideen]]
 
 | Figur | [[+]] Idee |
 | Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |
@@ -2111,9 +2115,11 @@ T('Zusammengesetzte Flächen', """**Wie groß ist dieser Raum?** Alle Ecken sind
 
 Es gibt zwei Wege:
 
+[[Bild fl-wege]]
+
 | Weg | [[+]] Rechnung |
 | zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |
-| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |
+| ergänzen, dann Ecke abziehen | 6 · 5 − 2 · 2 = 26 m² |
 
 [[Klick]]
 
@@ -2167,7 +2173,8 @@ T('Was passiert, wenn …?', """Bei der Matura wird oft gefragt, wie sich eine F
 [[Klick]]
 
 > **Seiten verändern**
-> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.
+> [[Bild mb-kfach]]
+> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert. Im Bild ist k = 3.
 > ~ (k · a) · (k · b) = k² · a · b
 
 **Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus.""")
@@ -2190,7 +2197,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 1, 'neu': 'Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',

@@ -771,15 +771,15 @@
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "v": 2,
+  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
+    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein:\n\n[[Bild fl-teppich]]\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
    },
    {
     "typ": "text",
@@ -789,7 +789,7 @@
    {
     "typ": "text",
     "titel": "Vom Rechteck zu den anderen Figuren",
-    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
+    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n[[Bild fl-ideen]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
    },
    {
     "typ": "text",
@@ -814,7 +814,7 @@
    {
     "typ": "text",
     "titel": "Zusammengesetzte Flächen",
-    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
+    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n[[Bild fl-wege]]\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| ergänzen, dann Ecke abziehen | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
    },
    {
     "typ": "text",
@@ -834,7 +834,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
+    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> [[Bild mb-kfach]]\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert. Im Bild ist k = 3.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
    },
    {
     "typ": "aufgaben",

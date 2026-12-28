@@ -1341,10 +1341,10 @@
  hint:'Schreib die Formel an, setz ein und löse die Gleichung.',
  lsg:'35 = 7 · b, b = 5 m\n48 = 8 · h, h = 6 cm\n12 = [[6 · h | 2]], also 24 = 6 · h und h = 4 cm\n81 = a · a, a = 9 m'},
 {id:'m1-fl2-boden',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1',ti:'Neuer Boden',
- text:'Ein Raum in L-Form bekommt einen neuen Boden. Alle Ecken sind rechte Winkel.',bild:'fl-l',teile:[
- {text:'Wie groß ist der Raum (in m²)?',f:'26',u:'',tol:0.0001,pkt:1,lsg:'4 · 5 + 2 · 3 = 26 m²\noder 6 · 5 − 2 · 2 = 26 m²',err:[['30','Das ist das ganze Rechteck mit der fehlenden Ecke.'],['20','Es fehlt noch der rechte Teil.'],['22','Das ist der Umfang.']]},
- {text:'Ein Quadratmeter Boden kostet 40 €. Für den Verschnitt kauft man 10 % mehr. Was kostet der Boden (in €)?',f:'1144',u:'',tol:0.0001,pkt:1,lsg:'26 · 1,1 = 28,6 m²\n28,6 · 40 = 1 144 €',err:[['1040','Die 10 % Verschnitt fehlen noch.'],['104','Das sind nur die 10 %.']]},
- {typ:'mc',text:'Welcher Term gibt die Fläche an, wenn der Raum links nicht 5 m, sondern x Meter lang ist? Der rechte Teil bleibt gleich.',opts:['4x + 6','6x − 4','4x + 2','10x'],fb:['','So würde sich auch der rechte Teil ändern.','Der rechte Teil ist 2 · 3 = 6 m² groß.','4x und 6 sind nicht gleichartig.'],pkt:1,lsg:'linker Teil 4 · x, rechter Teil 2 · 3 = 6'}],
+ text:'Ein Raum in L-Form bekommt einen neuen Boden. Alle Ecken sind rechte Winkel.',bild:'fl-l2',teile:[
+ {text:'Wie groß ist der Raum (in m²)?',f:'34',u:'',tol:0.0001,pkt:1,lsg:'3 · 6 + 4 · 4 = 34 m²\noder 7 · 6 − 4 · 2 = 34 m²',err:[['42','Das ist das ganze Rechteck mit der fehlenden Ecke.'],['18','Es fehlt noch der rechte Teil.'],['26','Das ist der Umfang.']]},
+ {text:'Ein Quadratmeter Boden kostet 40 €. Für den Verschnitt kauft man 10 % mehr. Was kostet der Boden (in €)?',f:'1496',u:'',tol:0.0001,pkt:1,lsg:'34 · 1,1 = 37,4 m²\n37,4 · 40 = 1 496 €',err:[['1360','Die 10 % Verschnitt fehlen noch.'],['136','Das sind nur die 10 %.']]},
+ {typ:'mc',text:'Welcher Term gibt die Fläche an, wenn der Raum links nicht 6 m, sondern x Meter lang ist? Der rechte Teil bleibt gleich.',opts:['3x + 16','7x − 8','3x + 4','19x'],fb:['','So würde sich auch der rechte Teil ändern.','Der rechte Teil ist 4 · 4 = 16 m² groß.','3x und 16 sind nicht gleichartig.'],pkt:1,lsg:'linker Teil 3 · x, rechter Teil 4 · 4 = 16'}],
  hint:'Zerlege den Raum in zwei Rechtecke.'},
 {id:'m1-fl2-formel',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Von Zahlen zur Formel',
  text:'Ein Rechteck hat den Umfang U und die Seiten a und b.',teile:[
@@ -1384,16 +1384,16 @@
  fb:['Der Umfang ist 4 · a. Wird a verdreifacht, wird auch 4 · a verdreifacht.','Bei der Fläche ändern sich Länge und Breite: 3 · 3.'],
  hint:'Nimm ein Quadrat mit 2 cm Seitenlänge.',
  lsg:'U: 4 · 2 = 8 und 4 · 6 = 24, dreimal so groß\nA: 2 · 2 = 4 und 6 · 6 = 36, neunmal so groß'},
-{id:'m1-fl-st-rahmen',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Weg um ein Beet',text:'Ein quadratisches Beet hat die Seitenlänge a Meter. Rundherum führt ein 1 m breiter Weg. Mit welchen zwei Termen kann man die Fläche des Weges in m² berechnen? Probier es mit a = 3.',
+{id:'m1-fl-st-rahmen',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Weg um ein Beet',text:'Ein quadratisches Beet hat die Seitenlänge a Meter. Rundherum führt ein 1 m breiter Weg. Mit welchen zwei Termen kann man die Fläche des Weges in m² berechnen? Probier es mit a = 3.',bild:'fl-weg',
  opts:['(a + 2) · (a + 2) − a · a','4 · a + 4','(a + 1) · (a + 1) − a · a','4 · a','a · a + 2'],
  fb:['','','Der Weg ist auf beiden Seiten 1 m breit, also kommen 2 m dazu.','Es fehlen die vier Ecken.','Beet und Weg zusammen sind ein größeres Quadrat, davon wird das Beet abgezogen.'],
- hint:'Mach eine Skizze. Wie lang ist das große Quadrat mit Weg, wenn das Beet 3 m lang ist?',
+ hint:'Wie lang ist das große Quadrat mit Weg, wenn das Beet 3 m lang ist?',
  lsg:'Mit a = 3: Das große Quadrat ist 5 m lang, 25 − 9 = 16 m².\n(3 + 2) · (3 + 2) − 3 · 3 = 16 ✓\n4 · 3 + 4 = 16 ✓ (vier Streifen mit a · 1 und vier Ecken)'},
 {id:'m1-fl-st-grund',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Grundstück',
  text:'Ein Grundstück hat die Form eines Trapezes. Die Skizze zeigt die Längen.',bild:'fl-grund',teile:[
- {text:'Wie groß ist das Grundstück (in m²)?',f:'500',u:'',tol:0.0001,pkt:1,lsg:'(30 + 20) · 20 : 2 = 500 m²',err:[['1000','Zum Schluss noch durch 2.'],['600','Das ist ein Rechteck mit 30 m Länge.'],['400','Das ist nur der rechteckige Teil.']]},
- {text:'Ein Quadratmeter kostet 200 €. Dazu kommen 3,5 % Steuer vom Kaufpreis. Wie hoch ist die Steuer (in €)?',f:'3500',u:'',tol:0.0001,pkt:1,lsg:'Kaufpreis: 500 · 200 = 100 000 €\n0,035 · 100 000 = 3 500 €',err:[['100000','Das ist der Kaufpreis.'],['103500','Gefragt ist nur die Steuer.'],['35000','3,5 % sind 0,035.']]},
- {typ:'mc',text:'Ein anderes Grundstück hat dieselbe Fläche und ist ein Rechteck mit 40 m Länge. Mit welcher Gleichung berechnet man die Breite b?',opts:['40 · b = 500','40 + b = 500','2 · (40 + b) = 500','b = 500 · 40'],fb:['','Fläche ist Länge mal Breite.','Das wäre der Umfang.','Hier muss dividiert werden.'],pkt:1,lsg:'40 · b = 500, also b = 12,5 m'}],
+ {text:'Wie groß ist das Grundstück (in m²)?',f:'800',u:'',tol:0.0001,pkt:1,lsg:'(50 + 30) · 20 : 2 = 800 m²',err:[['1600','Zum Schluss noch durch 2.'],['1000','Das ist ein Rechteck mit 50 m Länge.'],['600','Das ist nur der rechteckige Teil.']]},
+ {text:'Ein Quadratmeter kostet 200 €. Dazu kommen 3,5 % Steuer vom Kaufpreis. Wie hoch ist die Steuer (in €)?',f:'5600',u:'',tol:0.0001,pkt:1,lsg:'Kaufpreis: 800 · 200 = 160 000 €\n0,035 · 160 000 = 5 600 €',err:[['160000','Das ist der Kaufpreis.'],['165600','Gefragt ist nur die Steuer.'],['56000','3,5 % sind 0,035.']]},
+ {typ:'mc',text:'Ein anderes Grundstück hat dieselbe Fläche und ist ein Rechteck mit 40 m Länge. Mit welcher Gleichung berechnet man die Breite b?',opts:['40 · b = 800','40 + b = 800','2 · (40 + b) = 800','b = 800 · 40'],fb:['','Fläche ist Länge mal Breite.','Das wäre der Umfang.','Hier muss dividiert werden.'],pkt:1,lsg:'40 · b = 800, also b = 20 m'}],
  hint:'A = [[(a + c) · h | 2]]'},
 {id:'m1-fl-st-garten',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Zaun und Gehege',
  text:'Für ein rechteckiges Gehege gibt es 40 m Zaun, der ganz aufgebraucht wird. Eine Seite ist x Meter lang.',teile:[
