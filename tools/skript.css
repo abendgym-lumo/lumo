@@ -101,6 +101,9 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}
 #skBlatt .sk-lsg b{color:#1f5f9e}
+#skBlatt .sk-quellen{font-size:7.5pt;border-top-width:.5px;margin-top:3mm}
+#skBlatt .sk-quellen h2{font-size:8.5pt;padding:1mm 0 .5mm}
+#skBlatt .sk-quellen p{margin:0 0 .5mm}
 /* Antworten mit Buchstaben, wie in den Ergebnissen */
 .sk-mc{counter-reset:sko}.sk-mc li{counter-increment:sko;align-items:baseline}
 .sk-mc li>span:last-child::before{content:counter(sko,lower-alpha) ")\00a0"}

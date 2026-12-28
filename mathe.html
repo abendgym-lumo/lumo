@@ -496,6 +496,9 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}
 #skBlatt .sk-lsg b{color:#1f5f9e}
+#skBlatt .sk-quellen{font-size:7.5pt;border-top-width:.5px;margin-top:3mm}
+#skBlatt .sk-quellen h2{font-size:8.5pt;padding:1mm 0 .5mm}
+#skBlatt .sk-quellen p{margin:0 0 .5mm}
 /* Antworten mit Buchstaben, wie in den Ergebnissen */
 .sk-mc{counter-reset:sko}.sk-mc li{counter-increment:sko;align-items:baseline}
 .sk-mc li>span:last-child::before{content:counter(sko,lower-alpha) ")\00a0"}
@@ -35273,7 +35276,7 @@ const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g,
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
 function skFrage(t, I) {
   prep(t);
-  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
+  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
@@ -35399,6 +35402,19 @@ function skErgebnisse(pf, L) {
   const z = L.flatMap(({ t, I, n }) => t.typ === 'teile' ? t.teile.map((x, k) => [n + ' ' + L8[k], skErg(x, I.parts[k])]) : [[n, skErg(t, I)]]);
   return z.length ? `<section class="sk-lsg"><h2>Ergebnisse zum Vergleichen</h2><p>${z.map(e => `<span><b>${e[0]}</b> ${rT(esc(e[1]))}</span>`).join(' ')}</p></section>` : '';
 }
+/* Quellen: bei der Aufgabe nur ein kurzes Stichwort, der volle Nachweis (CC BY 4.0: Rechteinhaber, Lizenz, Änderung) gesammelt am Schluss */
+const SK_BMB = /\.? *Datenquelle: Bundesministerium für Bildung, CC BY 4\.0\.?$/;
+const skQKurz = q => !SK_BMB.test(q) ? 'Quelle am Ende' : (/^(Nach|Idee)/.test(q) ? 'nach ' : 'aus ') + (/Kompensationsprüfung/.test(q) ? 'der Kompensationsprüfung' : /aus dem Aufgabenpool/.test(q) ? 'dem Aufgabenpool' : 'der Reifeprüfung') + ' (BMB)';
+function skQuellen(L) {
+  const M = new Map();
+  for (const { t, n } of L) if (t.quelle) {
+    const k = SK_BMB.test(t.quelle) ? t.quelle.replace(SK_BMB, '').replace(/^(Idee nach|Nach)( einer)? Aufgabe(n)? (der|aus der|aus dem) /, 'nach ').replace(/^Aufgabe (der|aus der|aus dem) /, '').replace('schriftlichen ', '').replace(' Mathematik AHS', '') : t.quelle;
+    M.set(k, [...(M.get(k) || []), n]);
+  }
+  if (!M.size) return '';
+  const bmb = L.some(({ t }) => SK_BMB.test(t.quelle || ''));
+  return `<section class="sk-lsg sk-quellen"><h2>Quellen</h2><p>${[...M].map(([k, n]) => `<span><b>${n.join(', ')}</b> ${esc(k)}</span>`).join(' ')}</p>${bmb ? '<p>Mathematik AHS. Datenquelle: Bundesministerium für Bildung, Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0/deed.de)</p>' : ''}</section>`;
+}
 const SK_ART = { skriptum: ['Skriptum', 'Erklärungen, Bilder, Merksätze und Übungen'], mitschrift: ['Mitschrift', 'wie im Heft: Fragen zum Ausfüllen, Merksätze und Übungen'], blatt: ['Aufgabenblatt', 'nur die Übungen'] };
 function skBlatt() {
   const pf = skPf(), nr = pf.paket ? '' : pfNr(pf), key = S.canTeach || !st.stud ? 'test-' + pf.klasse : st.stud.key;
@@ -35411,7 +35427,7 @@ function skBlatt() {
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I)) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
@@ -35419,7 +35435,7 @@ function skBlatt() {
   const kurs = esc((klasseById(pf.klasse)?.name || '').replace(' (archiviert)', '')), ti = `${nr ? nr + '&ensp;' : ''}${esc(pf.titel)}`;
   return (voll ? `<div class="sk-titel sk-gross"><div><span>Skriptum · ${esc(window.LZFACH || '')} · ${kurs}</span><h1>${ti}</h1><p>Die Nummern sind dieselben wie in Lumo. Wo ▶ steht, gibt es dort eine Animation zum Ausprobieren.</p></div><div class="sk-qr" id="skQr"></div></div>`
     : `<div class="sk-titel"><h1>${ti}</h1><span>${kurs}</span><span class="sk-name">Name:</span></div>`)
-    + (merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : '') + (teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>') + (SK.erg && S.canTeach ? skErgebnisse(pf, L) : '');
+    + (merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : '') + (teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>') + (SK.erg && S.canTeach ? skErgebnisse(pf, L) : '') + skQuellen(L);
 }
 /* QR-Code zur Startseite von Lumo. Einzelne Schritte haben noch keine eigene Adresse. */
 async function skQr() {
