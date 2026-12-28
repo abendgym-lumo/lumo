@@ -1983,7 +1983,7 @@ Nein. Der Radius kommt in der Formel hoch 3 vor. Darum gilt:
 ~ 2³ = 2 · 2 · 2 = 8
 ~ 3³ = 3 · 3 · 3 = 27
 
-Je größer der Radius ist, desto größer ist das Volumen. Doppelter Radius, achtfaches Volumen. Dreifacher Radius, 27-faches Volumen.""")
+Je größer der Radius ist, desto größer ist das Volumen. Doppelter Radius, achtfaches Volumen. Dreifacher Radius, 27-faches Volumen. Kurz: V(r) ~ r³""")
 
 T('Allgemein: Potenzfunktion', """> **Potenzfunktion**
 > ~ f(x) = a · xᶻ
@@ -2107,10 +2107,10 @@ Genauso kannst du m oder r als Variable wählen und die anderen Größen festhal
 
 [[Bild pot-zentri]]
 
-| Variable | in Worten |
-| m | **linear, Hochzahl 1:** Doppelte Masse, doppelte Kraft. |
-| v | **quadratisch, Hochzahl 2:** Doppelte Geschwindigkeit, vierfache Kraft. |
-| r | **indirekt proportional, Hochzahl −1:** Doppelter Radius, halbe Kraft. |
+| kurz | in Worten |
+| F(m) ~ m | **linear, Hochzahl 1:** Doppelte Masse, doppelte Kraft. |
+| F(v) ~ v² | **quadratisch, Hochzahl 2:** Doppelte Geschwindigkeit, vierfache Kraft. |
+| F(r) ~ [[1 | r]] | **indirekt proportional, Hochzahl −1:** Doppelter Radius, halbe Kraft. |
 
 [[Klick]]
 
