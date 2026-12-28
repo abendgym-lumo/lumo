@@ -52,7 +52,11 @@ def A(titel, ids):
 #    Animation potkette (patch192), Aufgaben mit Hochzahl-Feldern (Zelle '^').
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Du faltest ein Blatt Papier in der Mitte, dann noch einmal und noch einmal. **Wie viele Lagen hat es nach 10 Mal Falten?** Schätz zuerst.
+T('Worum geht es?', """Nimm ein Blatt Papier und falte es in der Mitte, dann noch einmal und noch einmal. **Wie oft schaffst du es?**
+
+[[Klick]]
+
+Nach ein paar Mal ist Schluss, das Papier wird zu dick. In Gedanken falten wir trotzdem weiter. **Wie viele Lagen wären es nach 10 Mal Falten?** Schätz zuerst.
 
 [[Klick]]
 
@@ -64,7 +68,7 @@ T('Worum geht es?', """Du faltest ein Blatt Papier in der Mitte, dann noch einma
 
 [[Klick]]
 
-Schon über tausend. Damit man nicht zehnmal die 2 schreiben muss, gibt es eine kurze Schreibweise: 2¹⁰.
+Über tausend Lagen, der Stapel wäre etwa 10 cm dick. Darum klappt es in Wirklichkeit nicht. Damit man nicht zehnmal die 2 schreiben muss, gibt es eine kurze Schreibweise: 2¹⁰.
 
 **Wo kommt das bei der Matura vor?** Terme mit Potenzen gehören zu AG 2.1. Später brauchst du sie für Potenzfunktionen (FA 3) und für Exponentialfunktionen (FA 5), also für Zinsen, Bakterien und radioaktiven Zerfall.""")
 

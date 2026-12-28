@@ -874,7 +874,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Du faltest ein Blatt Papier in der Mitte, dann noch einmal und noch einmal. **Wie viele Lagen hat es nach 10 Mal Falten?** Schätz zuerst.\n\n[[Klick]]\n\n| Falten | [[+]] Rechnung | [[++]] Lagen |\n| 1-mal | 2 | 2 |\n| 2-mal | 2 · 2 | 4 |\n| 3-mal | 2 · 2 · 2 | 8 |\n| 10-mal | 2 · 2 · … · 2 | 1 024 |\n\n[[Klick]]\n\nSchon über tausend. Damit man nicht zehnmal die 2 schreiben muss, gibt es eine kurze Schreibweise: 2¹⁰.\n\n**Wo kommt das bei der Matura vor?** Terme mit Potenzen gehören zu AG 2.1. Später brauchst du sie für Potenzfunktionen (FA 3) und für Exponentialfunktionen (FA 5), also für Zinsen, Bakterien und radioaktiven Zerfall."
+    "text": "Nimm ein Blatt Papier und falte es in der Mitte, dann noch einmal und noch einmal. **Wie oft schaffst du es?**\n\n[[Klick]]\n\nNach ein paar Mal ist Schluss, das Papier wird zu dick. In Gedanken falten wir trotzdem weiter. **Wie viele Lagen wären es nach 10 Mal Falten?** Schätz zuerst.\n\n[[Klick]]\n\n| Falten | [[+]] Rechnung | [[++]] Lagen |\n| 1-mal | 2 | 2 |\n| 2-mal | 2 · 2 | 4 |\n| 3-mal | 2 · 2 · 2 | 8 |\n| 10-mal | 2 · 2 · … · 2 | 1 024 |\n\n[[Klick]]\n\nÜber tausend Lagen, der Stapel wäre etwa 10 cm dick. Darum klappt es in Wirklichkeit nicht. Damit man nicht zehnmal die 2 schreiben muss, gibt es eine kurze Schreibweise: 2¹⁰.\n\n**Wo kommt das bei der Matura vor?** Terme mit Potenzen gehören zu AG 2.1. Später brauchst du sie für Potenzfunktionen (FA 3) und für Exponentialfunktionen (FA 5), also für Zinsen, Bakterien und radioaktiven Zerfall."
    },
    {
     "typ": "text",
