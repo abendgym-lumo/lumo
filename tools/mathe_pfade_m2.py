@@ -125,22 +125,39 @@ T('Dividieren', """**Was bleibt übrig, wenn man 2⁵ durch 2³ dividiert?**
 
 [[Klick]]
 
+[[Animation potdurch]]
+
 ~ [[2⁵ | 2³]] = [[2 · 2 · 2 · 2 · 2 | 2 · 2 · 2]]
 ~ = 2 · 2
 ~ = 2²
 
-Drei Faktoren werden gekürzt.
+Drei Faktoren werden gekürzt, zwei bleiben übrig.
 
 > **Gleiche Basis dividieren**
 > ~ [[aᵐ | aⁿ]] = aᵐ⁻ⁿ
 > In Worten: Hochzahl oben minus Hochzahl unten. Dabei darf a nicht 0 sein.
 
-Probier in der Animation oben „Dividieren“ aus. Stell zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5.""")
+[[Klick]]
 
-T('Hochzahl 0 und negative Hochzahlen', """**Was könnte 2⁰ sein?** Schau dir die Reihe an. In jedem Schritt wird durch 2 dividiert:
+**Was passiert bei a³ : a³ und bei a² : a⁵?** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.""")
+
+T('Hochzahl 0 und negative Hochzahlen', """**Was könnte 10⁰ sein?** Schau dir die Reihe an. In jedem Schritt wird durch 10 dividiert:
 
 | Potenz | [[+]] Wert |
-| 2³ | 8 |
+| 10³ | 1 000 |
+| 10² | 100 |
+| 10¹ | 10 |
+| 10⁰ | 1 |
+| 10⁻¹ | [[1 | 10]] = 0,1 |
+| 10⁻² | [[1 | 100]] = 0,01 |
+
+[[Klick]]
+
+Die Hochzahl zählt die Nullen: 10³ hat drei Nullen, 10⁰ hat keine Null mehr. Darum ist 10⁰ = 1 und nicht 0. Danach geht es mit Brüchen weiter.
+
+**Klappt das auch bei der Basis 2?** Jetzt wird in jedem Schritt durch 2 dividiert:
+
+| Potenz | [[+]] Wert |
 | 2² | 4 |
 | 2¹ | 2 |
 | 2⁰ | 1 |
@@ -149,8 +166,6 @@ T('Hochzahl 0 und negative Hochzahlen', """**Was könnte 2⁰ sein?** Schau dir 
 
 [[Klick]]
 
-2⁰ ist also 1 und nicht 0. Danach geht es mit Brüchen weiter.
-
 > **Hochzahl 0 und negative Hochzahlen**
 > ~ a⁰ = 1
 > ~ a⁻ⁿ = [[1 | aⁿ]]
@@ -158,11 +173,11 @@ T('Hochzahl 0 und negative Hochzahlen', """**Was könnte 2⁰ sein?** Schau dir 
 
 [[Klick]]
 
-**Ist 2⁻³ eine negative Zahl?**
+**Ist 10⁻³ eine negative Zahl?**
 
 [[Klick]]
 
-Nein. 2⁻³ = [[1 | 8]] = 0,125. Die Zahl ist klein, aber positiv.
+Nein. 10⁻³ = [[1 | 1 000]] = 0,001. Die Zahl ist klein, aber positiv.
 
 **Und ein Bruch hoch −1?**
 
@@ -178,6 +193,8 @@ T('Potenz einer Potenz, Produkt und Bruch', """**Was ist (2³)²?**
 
 Das Quadrat heißt „zweimal als Faktor“:
 
+[[Animation potpot]]
+
 ~ (2³)² = 2³ · 2³
 ~ = 2⁶
 
@@ -187,9 +204,22 @@ Das Quadrat heißt „zweimal als Faktor“:
 
 [[Klick]]
 
+**Und mit zwei negativen Hochzahlen: (a⁻⁴)⁻³?**
+
+[[Klick]]
+
+~ (a⁻⁴)⁻³ = a[[^(−4) · (−3)]]
+~ = a¹²
+
+Minus mal minus ist plus, die Hochzahl wird also wieder positiv. Ist nur eine Hochzahl negativ, bleibt das Minus: (a⁻⁴)³ = a⁻¹².
+
+[[Klick]]
+
 **Und wenn in der Klammer ein Produkt steht, wie bei (3x)²?**
 
 [[Klick]]
+
+[[Animation potprodukt]]
 
 ~ (3x)² = 3x · 3x
 ~ = 9x²
@@ -202,6 +232,31 @@ Das Quadrat heißt „zweimal als Faktor“:
 [[Klick]]
 
 **Achtung bei plus:** (3 + 4)² = 7² = 49, aber 3² + 4² = 25. Bei einer Summe darf man die Hochzahl nicht aufteilen. Wie es dort geht, lernst du bei den binomischen Formeln.""")
+
+T('Bruch mit negativer Hochzahl', """**Was ist ([[2 | 3]])⁻²?** Das Minus heißt „1 durch“.
+
+[[Klick]]
+
+~ ([[2 | 3]])⁻² = 1 : ([[2 | 3]])²
+~ = 1 : [[4 | 9]]
+~ = [[9 | 4]]
+
+[[Klick]]
+
+**Geht das auch schneller?** [[9 | 4]] ist dasselbe wie ([[3 | 2]])². Man tauscht also Zähler und Nenner, und die Hochzahl wird positiv.
+
+> **Bruch mit negativer Hochzahl**
+> ~ ([[a | b]])⁻ⁿ = ([[b | a]])ⁿ
+> In Worten: Kehrwert bilden, dann wird die Hochzahl positiv. Dabei dürfen a und b nicht 0 sein.
+
+[[Klick]]
+
+**Und mit einer Variablen: ([[x | 2]])⁻³?**
+
+[[Klick]]
+
+~ ([[x | 2]])⁻³ = ([[2 | x]])³
+~ = [[8 | x³]]""")
 
 T('Alles zusammen', """**Vereinfache [[a⁵ · a² | a³]].** Welche Regel kommt zuerst?
 
@@ -230,20 +285,21 @@ Jeder Faktor bekommt die Hochzahl 3:
 
 **Tipp:** Bist du unsicher, setz überall a = 2 ein. Links und rechts muss dasselbe herauskommen.""")
 
-A('Übung 3: Regeln verbinden', ['m2-pt3-geruest', 'm2-pt3-klammer', 'm2-pt3-zuord', 'm2-pt3-bruecke'])
+A('Übung 3: Regeln verbinden', ['m2-pt3-vorzeichen', 'm2-pt3-geruest', 'm2-pt3-kehrwert', 'm2-pt3-klammer', 'm2-pt3-zuord', 'm2-pt3-bruecke'])
 
 T('Das Wichtigste auf einen Blick', """| Regel | Beispiel |
 | aᵐ · aⁿ = aᵐ⁺ⁿ | 2³ · 2² = 2⁵ |
 | [[aᵐ | aⁿ]] = aᵐ⁻ⁿ | [[2⁵ | 2³]] = 2² |
-| (aᵐ)ⁿ = a[[^m · n]] | (2³)² = 2⁶ |
+| (aᵐ)ⁿ = a[[^m · n]] | (a⁻⁴)⁻³ = a¹² |
 | (a · b)ⁿ = aⁿ · bⁿ | (3x)² = 9x² |
 | a⁰ = 1 | 5⁰ = 1 |
 | a⁻ⁿ = [[1 | aⁿ]] | 2⁻³ = [[1 | 8]] |
+| ([[a | b]]⁠)⁻ⁿ = ([[b | a]]⁠)ⁿ | ([[2 | 3]])⁻² = [[9 | 4]] |
 
 **Typische Fehler:** 2³ = 6 rechnen; bei „mal“ die Hochzahlen multiplizieren; bei „plus“ die Hochzahlen addieren; a⁰ = 0 setzen; 2⁻³ für eine negative Zahl halten; bei (3x)² die 3 nicht quadrieren.""")
 
 A('Selbsttest', ['m2-pt-st-regeln', 'm2-pt-st-luecke', 'm2-pt-st-matura', 'm2-pt-st-falten', 'm2-pt-st-wuerfel'])
-PFADE.append({'id': 'v-m2-potenzen', 'm': 2, 'v': 1, 'neu': 'Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.',
+PFADE.append({'id': 'v-m2-potenzen', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.',
               'titel': 'Potenzen',
               'beschr': 'Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen '
                         '(AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.',

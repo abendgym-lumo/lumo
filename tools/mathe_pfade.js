@@ -866,8 +866,8 @@
  {
   "id": "v-m2-potenzen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
+  "v": 2,
+  "neu": "Fassung 2: Kästchen-Animationen zum Dividieren, zur Potenz einer Potenz und zu (3x)². Hochzahl 0 und negative Hochzahlen beginnen jetzt mit Zehnerpotenzen. Neu auch (a⁻⁴)⁻³ mit Aufgabe. Neuer Schritt „Bruch mit negativer Hochzahl“ mit Aufgabe. Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
   "titel": "Potenzen",
   "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -898,12 +898,12 @@
    {
     "typ": "text",
     "titel": "Dividieren",
-    "text": "**Was bleibt übrig, wenn man 2⁵ durch 2³ dividiert?**\n\n[[Klick]]\n\n~ [[2⁵ | 2³]] = [[2 · 2 · 2 · 2 · 2 | 2 · 2 · 2]]\n~ = 2 · 2\n~ = 2²\n\nDrei Faktoren werden gekürzt.\n\n> **Gleiche Basis dividieren**\n> ~ [[aᵐ | aⁿ]] = aᵐ⁻ⁿ\n> In Worten: Hochzahl oben minus Hochzahl unten. Dabei darf a nicht 0 sein.\n\nProbier in der Animation oben „Dividieren“ aus. Stell zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5."
+    "text": "**Was bleibt übrig, wenn man 2⁵ durch 2³ dividiert?**\n\n[[Klick]]\n\n[[Animation potdurch]]\n\n~ [[2⁵ | 2³]] = [[2 · 2 · 2 · 2 · 2 | 2 · 2 · 2]]\n~ = 2 · 2\n~ = 2²\n\nDrei Faktoren werden gekürzt, zwei bleiben übrig.\n\n> **Gleiche Basis dividieren**\n> ~ [[aᵐ | aⁿ]] = aᵐ⁻ⁿ\n> In Worten: Hochzahl oben minus Hochzahl unten. Dabei darf a nicht 0 sein.\n\n[[Klick]]\n\n**Was passiert bei a³ : a³ und bei a² : a⁵?** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt."
    },
    {
     "typ": "text",
     "titel": "Hochzahl 0 und negative Hochzahlen",
-    "text": "**Was könnte 2⁰ sein?** Schau dir die Reihe an. In jedem Schritt wird durch 2 dividiert:\n\n| Potenz | [[+]] Wert |\n| 2³ | 8 |\n| 2² | 4 |\n| 2¹ | 2 |\n| 2⁰ | 1 |\n| 2⁻¹ | [[1 | 2]] |\n| 2⁻² | [[1 | 4]] |\n\n[[Klick]]\n\n2⁰ ist also 1 und nicht 0. Danach geht es mit Brüchen weiter.\n\n> **Hochzahl 0 und negative Hochzahlen**\n> ~ a⁰ = 1\n> ~ a⁻ⁿ = [[1 | aⁿ]]\n> In Worten: Das Minus in der Hochzahl heißt „1 durch“. Dabei darf a nicht 0 sein.\n\n[[Klick]]\n\n**Ist 2⁻³ eine negative Zahl?**\n\n[[Klick]]\n\nNein. 2⁻³ = [[1 | 8]] = 0,125. Die Zahl ist klein, aber positiv.\n\n**Und ein Bruch hoch −1?**\n\n[[Klick]]\n\nZähler und Nenner tauschen: ([[2 | 3]])⁻¹ = [[3 | 2]]. Das ist der Kehrwert."
+    "text": "**Was könnte 10⁰ sein?** Schau dir die Reihe an. In jedem Schritt wird durch 10 dividiert:\n\n| Potenz | [[+]] Wert |\n| 10³ | 1 000 |\n| 10² | 100 |\n| 10¹ | 10 |\n| 10⁰ | 1 |\n| 10⁻¹ | [[1 | 10]] = 0,1 |\n| 10⁻² | [[1 | 100]] = 0,01 |\n\n[[Klick]]\n\nDie Hochzahl zählt die Nullen: 10³ hat drei Nullen, 10⁰ hat keine Null mehr. Darum ist 10⁰ = 1 und nicht 0. Danach geht es mit Brüchen weiter.\n\n**Klappt das auch bei der Basis 2?** Jetzt wird in jedem Schritt durch 2 dividiert:\n\n| Potenz | [[+]] Wert |\n| 2² | 4 |\n| 2¹ | 2 |\n| 2⁰ | 1 |\n| 2⁻¹ | [[1 | 2]] |\n| 2⁻² | [[1 | 4]] |\n\n[[Klick]]\n\n> **Hochzahl 0 und negative Hochzahlen**\n> ~ a⁰ = 1\n> ~ a⁻ⁿ = [[1 | aⁿ]]\n> In Worten: Das Minus in der Hochzahl heißt „1 durch“. Dabei darf a nicht 0 sein.\n\n[[Klick]]\n\n**Ist 10⁻³ eine negative Zahl?**\n\n[[Klick]]\n\nNein. 10⁻³ = [[1 | 1 000]] = 0,001. Die Zahl ist klein, aber positiv.\n\n**Und ein Bruch hoch −1?**\n\n[[Klick]]\n\nZähler und Nenner tauschen: ([[2 | 3]])⁻¹ = [[3 | 2]]. Das ist der Kehrwert."
    },
    {
     "typ": "aufgaben",
@@ -918,7 +918,12 @@
    {
     "typ": "text",
     "titel": "Potenz einer Potenz, Produkt und Bruch",
-    "text": "**Was ist (2³)²?**\n\n[[Klick]]\n\nDas Quadrat heißt „zweimal als Faktor“:\n\n~ (2³)² = 2³ · 2³\n~ = 2⁶\n\n> **Potenz einer Potenz**\n> ~ (aᵐ)ⁿ = a[[^m · n]]\n> In Worten: Die Hochzahlen werden multipliziert.\n\n[[Klick]]\n\n**Und wenn in der Klammer ein Produkt steht, wie bei (3x)²?**\n\n[[Klick]]\n\n~ (3x)² = 3x · 3x\n~ = 9x²\n\n> **Produkt und Bruch**\n> ~ (a · b)ⁿ = aⁿ · bⁿ\n> ~ ([[a | b]])ⁿ = [[aⁿ | bⁿ]]\n> In Worten: Die Hochzahl gilt für jeden Faktor, auch für die Zahl davor.\n\n[[Klick]]\n\n**Achtung bei plus:** (3 + 4)² = 7² = 49, aber 3² + 4² = 25. Bei einer Summe darf man die Hochzahl nicht aufteilen. Wie es dort geht, lernst du bei den binomischen Formeln."
+    "text": "**Was ist (2³)²?**\n\n[[Klick]]\n\nDas Quadrat heißt „zweimal als Faktor“:\n\n[[Animation potpot]]\n\n~ (2³)² = 2³ · 2³\n~ = 2⁶\n\n> **Potenz einer Potenz**\n> ~ (aᵐ)ⁿ = a[[^m · n]]\n> In Worten: Die Hochzahlen werden multipliziert.\n\n[[Klick]]\n\n**Und mit zwei negativen Hochzahlen: (a⁻⁴)⁻³?**\n\n[[Klick]]\n\n~ (a⁻⁴)⁻³ = a[[^(−4) · (−3)]]\n~ = a¹²\n\nMinus mal minus ist plus, die Hochzahl wird also wieder positiv. Ist nur eine Hochzahl negativ, bleibt das Minus: (a⁻⁴)³ = a⁻¹².\n\n[[Klick]]\n\n**Und wenn in der Klammer ein Produkt steht, wie bei (3x)²?**\n\n[[Klick]]\n\n[[Animation potprodukt]]\n\n~ (3x)² = 3x · 3x\n~ = 9x²\n\n> **Produkt und Bruch**\n> ~ (a · b)ⁿ = aⁿ · bⁿ\n> ~ ([[a | b]])ⁿ = [[aⁿ | bⁿ]]\n> In Worten: Die Hochzahl gilt für jeden Faktor, auch für die Zahl davor.\n\n[[Klick]]\n\n**Achtung bei plus:** (3 + 4)² = 7² = 49, aber 3² + 4² = 25. Bei einer Summe darf man die Hochzahl nicht aufteilen. Wie es dort geht, lernst du bei den binomischen Formeln."
+   },
+   {
+    "typ": "text",
+    "titel": "Bruch mit negativer Hochzahl",
+    "text": "**Was ist ([[2 | 3]])⁻²?** Das Minus heißt „1 durch“.\n\n[[Klick]]\n\n~ ([[2 | 3]])⁻² = 1 : ([[2 | 3]])²\n~ = 1 : [[4 | 9]]\n~ = [[9 | 4]]\n\n[[Klick]]\n\n**Geht das auch schneller?** [[9 | 4]] ist dasselbe wie ([[3 | 2]])². Man tauscht also Zähler und Nenner, und die Hochzahl wird positiv.\n\n> **Bruch mit negativer Hochzahl**\n> ~ ([[a | b]])⁻ⁿ = ([[b | a]])ⁿ\n> In Worten: Kehrwert bilden, dann wird die Hochzahl positiv. Dabei dürfen a und b nicht 0 sein.\n\n[[Klick]]\n\n**Und mit einer Variablen: ([[x | 2]])⁻³?**\n\n[[Klick]]\n\n~ ([[x | 2]])⁻³ = ([[2 | x]])³\n~ = [[8 | x³]]"
    },
    {
     "typ": "text",
@@ -929,7 +934,9 @@
     "typ": "aufgaben",
     "titel": "Übung 3: Regeln verbinden",
     "aufgaben": [
+     "m2-pt3-vorzeichen",
      "m2-pt3-geruest",
+     "m2-pt3-kehrwert",
      "m2-pt3-klammer",
      "m2-pt3-zuord",
      "m2-pt3-bruecke"
@@ -938,7 +945,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Regel | Beispiel |\n| aᵐ · aⁿ = aᵐ⁺ⁿ | 2³ · 2² = 2⁵ |\n| [[aᵐ | aⁿ]] = aᵐ⁻ⁿ | [[2⁵ | 2³]] = 2² |\n| (aᵐ)ⁿ = a[[^m · n]] | (2³)² = 2⁶ |\n| (a · b)ⁿ = aⁿ · bⁿ | (3x)² = 9x² |\n| a⁰ = 1 | 5⁰ = 1 |\n| a⁻ⁿ = [[1 | aⁿ]] | 2⁻³ = [[1 | 8]] |\n\n**Typische Fehler:** 2³ = 6 rechnen; bei „mal“ die Hochzahlen multiplizieren; bei „plus“ die Hochzahlen addieren; a⁰ = 0 setzen; 2⁻³ für eine negative Zahl halten; bei (3x)² die 3 nicht quadrieren."
+    "text": "| Regel | Beispiel |\n| aᵐ · aⁿ = aᵐ⁺ⁿ | 2³ · 2² = 2⁵ |\n| [[aᵐ | aⁿ]] = aᵐ⁻ⁿ | [[2⁵ | 2³]] = 2² |\n| (aᵐ)ⁿ = a[[^m · n]] | (a⁻⁴)⁻³ = a¹² |\n| (a · b)ⁿ = aⁿ · bⁿ | (3x)² = 9x² |\n| a⁰ = 1 | 5⁰ = 1 |\n| a⁻ⁿ = [[1 | aⁿ]] | 2⁻³ = [[1 | 8]] |\n| ([[a | b]]⁠)⁻ⁿ = ([[b | a]]⁠)ⁿ | ([[2 | 3]])⁻² = [[9 | 4]] |\n\n**Typische Fehler:** 2³ = 6 rechnen; bei „mal“ die Hochzahlen multiplizieren; bei „plus“ die Hochzahlen addieren; a⁰ = 0 setzen; 2⁻³ für eine negative Zahl halten; bei (3x)² die 3 nicht quadrieren."
    },
    {
     "typ": "aufgaben",
