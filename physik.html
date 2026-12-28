@@ -10688,7 +10688,10 @@ function gmBild(a){
   if(a==='koord2')return gmKoord([['P',1,3],['Q',-2,2],['R',-3,-1],['S',2,-2]]);
   if(a==='schnitt'||a==='schnitt2'){const M=[150,62],A=[270,22],B=[270,102],C=[30,102],D=[30,22],t=a==='schnitt2'?['40°','β','','δ']:['α','β','α','β'];
     return gmBogen(M,A,B,34,t[0],QF_B)+gmBogen(M,B,C,24,t[1],QF_O)+(t[2]||a==='schnitt2'?gmBogen(M,C,D,34,a==='schnitt2'?'γ':t[2],QF_B):'')+gmBogen(M,D,A,24,t[3],QF_O)+svgL(...D,...B,'#333',2.4)+svgL(...C,...A,'#333',2.4)}
-  if(a==='stufen'){const P=[118,104],Q=[178,44],r=[300,104],q=[300,44];return gmBogen(P,r,Q,26,'α',QF_B)+gmBogen(Q,q,[222,0],26,'α',QF_B)+svgL(15,104,300,104,'#333',2.4)+svgL(15,44,300,44,'#333',2.4)+svgL(90,132,216,6,'#333',2.4)+trTx(30,97,'g',{s:15})+trTx(30,37,'h',{s:15})}
+  if(a==='stufen'){const k=(x,y)=>{const M=[x,y],R=[x+90,y],L=[x-90,y],O=[x+30,y-45],U=[x-30,y+45];return gmBogen(M,R,O,34,'α',QF_B)+gmBogen(M,O,L,24,'β',QF_O)+gmBogen(M,L,U,34,'α',QF_B)+gmBogen(M,U,R,24,'β',QF_O)};
+    return k(130,126)+k(182,48)+svgL(15,126,300,126,'#333',2.4)+svgL(15,48,300,48,'#333',2.4)+svgL(102,168,210,6,'#333',2.4)+trTx(30,119,'g',{s:15})+trTx(30,41,'h',{s:15})}
+  if(a==='par')return svgL(14,42,150,20,'#333',2.6)+svgL(34,60,170,38,'#333',2.6)+trTx(160,20,'g',{s:15})+trTx(181,42,'h',{s:15});
+  if(a==='norm')return svgL(14,48,170,48,'#333',2.6)+svgL(80,4,80,64,'#333',2.6)+wRecht([80,48],[170,48],[80,8],{s:18})+trTx(182,53,'h',{s:15})+trTx(94,16,'g',{s:15});
   if(a==='wsum')return gmP([[40,118],[262,118],[190,24]],{w:['α','β','γ'],wc:[QF_B,QF_O,QF_G],t:['A','B','C'],wr:30});
   if(a==='dach')return gmP([[30,112],[290,112],[160,21]],{w:['35°','35°','γ'],wc:[QF_B,QF_B,QF_O],wr:32});
   if(a==='dreiecke')return gmP([[22,92],[92,92],[22,22]],{r:[0]})+gmP([[153,92],[217,92],[185,14]],{k:[0,1,1],w:['α','α',''],wr:17})+gmP([[275,92],[357,92],[316,21]],{k:[1,1,1],w:['','',''],wr:17})+trTx(57,113,'rechtwinkelig',{s:12.5})+trTx(185,113,'gleichschenklig',{s:12.5})+trTx(316,113,'gleichseitig',{s:12.5});
@@ -11336,7 +11339,9 @@ const BILDER={
  'gm-koord2':{w:256,h:205,mw:300,alt:'Koordinatensystem mit vier Punkten. P liegt rechts oben, Q links oben, R links unten, S rechts unten.',svg:()=>gmBild('koord2')},
  'mb-schnitt':{w:300,h:124,mw:300,alt:'Zwei Geraden schneiden sich. Gegenüberliegende Winkel sind gleich groß: zweimal α und zweimal β.',svg:()=>gmBild('schnitt')},
  'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der rechte Winkel ist 40 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 40 Grad.',svg:()=>gmBild('schnitt2')},
- 'mb-stufen':{w:310,h:138,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. An beiden entsteht derselbe Winkel α.',svg:()=>gmBild('stufen')},
+ 'mb-stufen':{w:310,h:174,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. An beiden Schnittpunkten entstehen dieselben vier Winkel: zweimal α und zweimal β, jeweils gegenüber.',svg:()=>gmBild('stufen')},
+ 'gm-par':{w:195,h:68,alt:'Zwei parallele Geraden g und h',svg:()=>gmBild('par')},
+ 'gm-norm':{w:195,h:68,alt:'Zwei Geraden g und h im rechten Winkel, mit dem Zeichen für den rechten Winkel',svg:()=>gmBild('norm')},
  'gm-dach':{w:320,h:124,alt:'Dreieck eines Dachs: unten links und rechts je 35 Grad, oben der Winkel γ.',svg:()=>gmBild('dach')},
  'mb-dreiecke':{w:372,h:120,mw:372,alt:'Drei Dreiecke: rechtwinkelig, gleichschenklig mit zwei gleich langen Seiten und zwei gleichen Winkeln, gleichseitig mit drei gleich langen Seiten.',svg:()=>gmBild('dreiecke')},
  'gm-kath':{w:290,h:132,alt:'Rechtwinkeliges Dreieck: Die beiden Seiten am rechten Winkel heißen Katheten, die Seite gegenüber heißt Hypotenuse.',svg:()=>gmBild('kath')},

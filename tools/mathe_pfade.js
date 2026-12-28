@@ -671,7 +671,7 @@
   "id": "v-m1-winkel",
   "m": 1,
   "v": 2,
-  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -693,7 +693,7 @@
    {
     "typ": "text",
     "titel": "Parallel und normal",
-    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | gelesen | Bedeutung |\n| g ∥ h | g ist parallel zu h | gleiche Richtung |\n| g ⊥ h | g ist normal auf h | rechter Winkel |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel."
+    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | Bild |\n| g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |\n| g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> ~ α + β = 180°\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel α und β."
    },
    {
     "typ": "aufgaben",

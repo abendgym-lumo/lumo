@@ -1849,9 +1849,9 @@ T('Parallel und normal', """**Woran erkennst du auf einem Stadtplan zwei paralle
 
 Sie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.
 
-| Zeichen | gelesen | Bedeutung |
-| g ∥ h | g ist parallel zu h | gleiche Richtung |
-| g ⊥ h | g ist normal auf h | rechter Winkel |
+| Zeichen | Bild |
+| g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |
+| g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |
 
 „Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
 
@@ -1859,7 +1859,8 @@ Sie haben überall denselben Abstand und treffen sich nie, auch wenn man sie ver
 
 > **Eine Gerade schneidet zwei Parallelen**
 > [[Bild mb-stufen]]
-> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel.""")
+> ~ α + β = 180°
+> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel α und β.""")
 
 A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte', 'm1-wi1-art', 'm1-wi1-schnitt', 'm1-wi1-zeichen'])
 
@@ -1985,7 +1986,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',
