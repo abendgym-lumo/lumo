@@ -1082,35 +1082,47 @@ T('Was bewirken k und d?', """In der Animation kannst du k und d mit den Reglern
 
 A('Übung 1: Lineare Funktionen erkennen, k und d', ['m3-lf1-kd', 'm3-lf1-tabelle', 'm3-lf1-erkennen', 'm3-lf1-graph'])
 
-T('Graphen zeichnen und Schnittpunkte mit den Achsen', """**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 3 ohne Wertetabelle?**
+T('Graphen zeichnen und Schnittpunkte mit den Achsen', """**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 4 ohne Wertetabelle?**
 
 [[Klick]]
 
 [[Bild lf-zeichnen]]
 
-| Schritt | bei f(x) = −0,75 · x + 3 |
-| Startpunkt | d = 3, also (0 | 3) |
-| Steigungsdreieck | k = −0,75 = −[[3 | 4]], also 4 nach rechts und 3 nach unten |
-| Gerade | durch beide Punkte |
+**Startpunkt:** d = 4, also (0 | 4).
 
-**Wo schneidet der Graph die waagrechte Achse?**
+**Steigungsdreieck:** k = −0,75 = −[[3 | 4]]. Das Minus heißt: nach unten.
+
+~ 1 nach rechts → [[3 | 4]] nach unten | · 4
+~ 4 nach rechts → 3 nach unten
+
+So kommt man vom Startpunkt zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.
+
+**Wo schneidet der Graph von g(x) = 0,5 · x − 2 die beiden Achsen?**
 
 [[Klick]]
 
-Dort ist f(x) = 0. Diese Stelle heißt **Nullstelle**:
+[[Bild lf-achsen]]
 
-~ −0,75 · x + 3 = 0 | − 3
-~ −0,75 · x = −3 | : (−0,75)
+**Senkrechte Achse:** Dort ist x = 0.
+
+~ g(0) = 0,5 · 0 − 2 = −2
+
+Der Schnittpunkt ist (0 | −2).
+
+**Waagrechte Achse:** Dort ist g(x) = 0. Diese Stelle heißt **Nullstelle**.
+
+~ 0,5 · x − 2 = 0 | + 2
+~ 0,5 · x = 2 | : 0,5
 ~ x = 4
 
-Der Graph schneidet die waagrechte Achse im Punkt N = (4 | 0).
+Der Schnittpunkt ist N = (4 | 0).
 
 > **Schnittpunkte mit den Achsen**
 > | Achse | Rechnung |
 > | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |
 > | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |
 
-**Mit Technologie:** Löse(−0.75x + 3 = 0, x) im CAS von GeoGebra oder solve(−0.75x + 3 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
+**Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
 
 T('Funktionsgleichung aufstellen', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
 

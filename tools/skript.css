@@ -130,3 +130,4 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-foto.neben~.merke{clear:both}
 #skBlatt .sk-foto.neben+.merke{clear:none}
 #skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
+#skBlatt .sk-e .graph.gneben+p{break-after:avoid}
