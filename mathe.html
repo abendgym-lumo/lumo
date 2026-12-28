@@ -4945,7 +4945,7 @@ const BANK=[
  hint:'Wo liegt der Punkt P am Einheitskreis bei einem Winkel zwischen 90° und 180°?',
  lsg:'Zwischen 90° und 180° liegt P im 2. Quadranten (links oben): sin α > 0, cos α < 0.',
  lsgSkizze:{alt:'Skizze: Einheitskreis mit P im 2. Quadranten (Winkel 130°): cos α negativ (blau, nach links), sin α positiv (rot, nach oben).',pkt:{'O':[0,0],'X0':[-1.3,0],'X1':[1.3,0],'Y0':[0,-1.25],'Y1':[0,1.25],'P':[-0.643,0.766],'FP':[-0.643,0]},kreise:[{m:'O',r:1,farbe:'#7f8c8d',dick:1.6}],linien:[{von:'X0',bis:'X1',farbe:'#555',dick:1.4},{von:'Y0',bis:'Y1',farbe:'#555',dick:1.4},{von:'O',bis:'FP',farbe:'#1f4e9e',t:'cos α < 0'},{von:'FP',bis:'P',farbe:'#c0392b',t:'sin α > 0'},{von:'O',bis:'P',farbe:'#1e8449',dick:2.6}],winkel:[{p:'O',a:[1,0],b:'P',t:'130°',r:34,ccw:true}],punkte:['P'],texte:[{x:-0.771,y:0.849,t:'P'}],pad:[30,60,40,60]}},
-{id:'m3-tr6-2aus5',typ:'mc',n:2,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Sinus und Cosinus über 90°',text:'Welche zwei Aussagen sind richtig?',
+{id:'m3-tr6-2aus5',typ:'mc',nurTest:true,n:2,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Sinus und Cosinus über 90°',text:'Welche zwei Aussagen sind richtig?',
  opts:['sin 150° = sin 30°','cos 200° < 0','cos 120° = cos 60°','sin 250° > 0','sin 90° = 0'],
  fb:['','','cos 120° = −cos 60° = −0,5.','250° liegt im 3. Quadranten, dort ist sin α < 0.','Bei 90° ist P = (0 | 1), also sin 90° = 1.'],
  hint:'Zeichne die Punkte am Einheitskreis und schau auf die Vorzeichen.',
@@ -4953,7 +4953,7 @@ const BANK=[
  lsgSkizze:{alt:'Skizze: Einheitskreis mit P zu α = 40° und P′ zu 180° − α = 140°. P′ ist das Spiegelbild an der y-Achse: gleiche Höhe (sin), x-Koordinate mit anderem Vorzeichen (cos).',pkt:{'O':[0,0],'X0':[-1.3,0],'X1':[1.3,0],'Y0':[0,-1.25],'Y1':[0,1.25],'P':[0.766,0.643],'FP':[0.766,0],'P′':[-0.766,0.643]},kreise:[{m:'O',r:1,farbe:'#7f8c8d',dick:1.6}],linien:[{von:'X0',bis:'X1',farbe:'#555',dick:1.4},{von:'Y0',bis:'Y1',farbe:'#555',dick:1.4},{von:'O',bis:'FP',farbe:'#1f4e9e',t:'cos α'},{von:'FP',bis:'P',farbe:'#c0392b',t:'sin α'},{von:'O',bis:'P',farbe:'#1e8449',dick:2.6},{von:'O',bis:'P′',farbe:'#7f8c8d',dick:2,strich:'6 4'}],winkel:[{p:'O',a:[1,0],b:'P',t:'40°',r:34,ccw:true}],punkte:['P','P′'],texte:[{x:0.919,y:0.701,t:'P'},{x:-0.919,y:0.701,t:'P′'}],pad:[30,60,40,60]}},
 /* Übung 2: Gleichungen und Flächen */
 {id:'m3-tr7-gleichung',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.2',ti:'Zwei Lösungen',text:'Gib jeweils beide Lösungen zwischen 0° und 360° an, die kleinere zuerst. Runde auf eine Nachkommastelle.',
- tab:[['Gleichung','α₁','α₂'],['sin α = 0,5','?30','?150'],['cos α = 0,2','?78.46','?281.54'],['sin α = −0,6','?216.87','?323.13'],['cos α = −0,8','?143.13','?216.87']],gen:[0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06],
+ tab:[['Gleichung','α₁','α₂'],['sin α = 0,5','?30','?150'],['cos α = 0,2','?78,5','?281,5'],['sin α = −0,6','?216,9','?323,1'],['cos α = −0,8','?143,1','?216,9']],gen:[0.06,0.06,0.06,0.06,0.06,0.06,0.06,0.06],
  fb:['sin⁻¹(0,5) = 30°','180° − 30° = 150°','cos⁻¹(0,2) ≈ 78,5°','360° − 78,46° ≈ 281,5°','sin⁻¹(−0,6) ≈ −36,87°. Die kleinere Lösung ist 180° + 36,87° ≈ 216,9°.','−36,87° + 360° ≈ 323,1°','cos⁻¹(−0,8) ≈ 143,1°','360° − 143,13° ≈ 216,9°'],
  fe:{3:[['101.54','Du hast 180° − α₁ gerechnet. Bei cos α = c ist die zweite Lösung 360° − α₁.']],4:[['-36.87','Negative Winkel liegen nicht zwischen 0° und 360°. Bei negativem Sinus liegen beide Lösungen im 3. und 4. Quadranten.'],['143.13','sin 143,13° ist positiv. Bei negativem Sinus liegen die Lösungen im 3. und 4. Quadranten.']],5:[['-36.87','Rechne + 360°: −36,87° + 360° ≈ 323,1°.']],7:[['36.87','Du hast 180° − α₁ gerechnet. Bei cos α = c ist die zweite Lösung 360° − α₁.']]},
  hint:'sin α = c: zweite Lösung 180° − α₁. cos α = c: zweite Lösung 360° − α₁. Negative Winkel + 360°.',
@@ -4963,7 +4963,7 @@ const BANK=[
  hint:'Zeichne P zu α und sein Spiegelbild an der y-Achse ein. Welcher Winkel gehört zum Spiegelbild?',
  lsg:'sin(180° − α) = sin α, cos(180° − α) = −cos α\nBeispiel: sin 140° = sin 40° ≈ 0,64, cos 140° = −cos 40° ≈ −0,77.',
  lsgSkizze:{alt:'Skizze: Einheitskreis mit P zu α = 40° und P′ zu 180° − α = 140°. P′ ist das Spiegelbild an der y-Achse: gleiche Höhe (sin), x-Koordinate mit anderem Vorzeichen (cos).',pkt:{'O':[0,0],'X0':[-1.3,0],'X1':[1.3,0],'Y0':[0,-1.25],'Y1':[0,1.25],'P':[0.766,0.643],'FP':[0.766,0],'P′':[-0.766,0.643]},kreise:[{m:'O',r:1,farbe:'#7f8c8d',dick:1.6}],linien:[{von:'X0',bis:'X1',farbe:'#555',dick:1.4},{von:'Y0',bis:'Y1',farbe:'#555',dick:1.4},{von:'O',bis:'FP',farbe:'#1f4e9e',t:'cos α'},{von:'FP',bis:'P',farbe:'#c0392b',t:'sin α'},{von:'O',bis:'P',farbe:'#1e8449',dick:2.6},{von:'O',bis:'P′',farbe:'#7f8c8d',dick:2,strich:'6 4'}],winkel:[{p:'O',a:[1,0],b:'P',t:'40°',r:34,ccw:true}],punkte:['P','P′'],texte:[{x:0.919,y:0.701,t:'P'},{x:-0.919,y:0.701,t:'P′'}],pad:[30,60,40,60]}},
-{id:'m3-tr7-zuord',typ:'zuord',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Vorzeichen und Winkelbereiche',text:'Ordne den beiden Bedingungen jeweils den passenden Winkelbereich aus A bis D zu.',
+{id:'m3-tr7-zuord',typ:'zuord',nurTest:true,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Vorzeichen und Winkelbereiche',text:'Ordne den beiden Bedingungen jeweils den passenden Winkelbereich aus A bis D zu.',
  paare:[['sin α > 0 und cos α < 0','90° < α < 180°'],['sin α < 0 und cos α > 0','270° < α < 360°']],extra:['0° < α < 90°','180° < α < 270°'],
  hint:'sin α > 0: oberhalb der x-Achse. cos α > 0: rechts von der y-Achse.',
  lsg:'sin α > 0 und cos α < 0: links oben, 2. Quadrant, 90° < α < 180°\nsin α < 0 und cos α > 0: rechts unten, 4. Quadrant, 270° < α < 360°'},
@@ -4973,12 +4973,18 @@ const BANK=[
  {text:'Wie hoch ist die Spitze dann über dem Drehpunkt (in m)? Runde auf zwei Nachkommastellen.',f:'7.1414',u:'',tol:0.0007,pkt:1,lsg:'y = 10 · sin 134,43° ≈ 7,14 m, oder mit Pythagoras √(10² − 7²) ≈ 7,14 m'}],
  hint:'Die waagrechte Lage ist x = 10 · cos α. Hinter dem Drehpunkt ist x negativ.',
  lsgSkizze:{alt:'Skizze: Ausleger 10 m mit der Spitze 7 m hinter dem Drehpunkt (blau, x = −7 m), Höhe y (rot), Winkel α ≈ 134,4°.',pkt:{'O':[0,0],'X0':[-1.3,0],'X1':[1.3,0],'Y0':[0,-1.25],'Y1':[0,1.25],'S':[-0.7,0.714],'FS':[-0.7,0]},kreise:[{m:'O',r:1,farbe:'#7f8c8d',dick:1.6}],linien:[{von:'X0',bis:'X1',farbe:'#555',dick:1.4},{von:'Y0',bis:'Y1',farbe:'#555',dick:1.4},{von:'O',bis:'FS',farbe:'#1f4e9e',t:'x = −7 m'},{von:'FS',bis:'S',farbe:'#c0392b',t:'y = ?'},{von:'O',bis:'S',farbe:'#1e8449',dick:2.6}],winkel:[{p:'O',a:[1,0],b:'S',t:'≈ 134,4°',r:34,ccw:true}],punkte:['S'],texte:[{x:-0.84,y:0.787,t:'S'}],pad:[30,60,40,60],unter:'Radius 10 m: cos α = −7 : 10 = −0,7.'}},
+{id:'m3-tr7-buch',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.2',ti:'Von Zahlen zu Buchstaben',text:'P liegt am Einheitskreis und gehört zum Winkel α. Gib den Punkt Q an, der zum Winkel 180° − α gehört: a) P = (0,6 | 0,8); b) P = (0,28 | 0,96); c) P = (u | v).',
+ formel:true,fluss:true,tab:[['a) Q = (','?-0,6','|','?0,8',')'],['b) Q = (','?-0,28','|','?0,96',')'],['c) Q = (','?T:u:-u§−u','|','?T:v:v§v',')']],gen:0,
+ fb:['Beim Spiegeln an der y-Achse wechselt die x-Koordinate das Vorzeichen.','Q liegt gleich hoch wie P.','Beim Spiegeln an der y-Achse wechselt die x-Koordinate das Vorzeichen.','Q liegt gleich hoch wie P.','Rechne wie bei a) und b), nur mit u statt der Zahl.','Q liegt gleich hoch wie P.'],
+ fe:{0:[['0.6','cos(180° − α) = −cos α']],2:[['0.28','cos(180° − α) = −cos α']],4:[['u','cos(180° − α) = −cos α']]},
+ hint:'Skizze am Einheitskreis: P an der y-Achse spiegeln',
+ lsg:'cos(180° − α) = −cos α und sin(180° − α) = sin α\na) Q = (−0,6 | 0,8)\nb) Q = (−0,28 | 0,96)\nc) Q = (−u | v)'},
 {id:'m3-tr7-flaeche',typ:'teile',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.2',ti:'Dreieck mit stumpfem Winkel',
- text:'Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein.',teile:[
- {text:'Wie groß ist der Flächeninhalt (in cm²)? Runde auf zwei Nachkommastellen.',f:'12.9904',u:'',tol:0.0004,pkt:1,lsg:'A = [[1 | 2]] · 6 · 5 · sin 120° ≈ 12,99 cm²',err:[['-7.5','Du hast cos 120° statt sin 120° verwendet.'],['25.9808','Du hast die Hälfte vergessen: A = [[1 | 2]] · a · b · sin γ.']]},
- {typ:'mc',text:'Ein zweites Dreieck hat ebenfalls a = 6 cm und b = 5 cm, aber γ = 60°. Was gilt für seinen Flächeninhalt?',opts:['Er ist gleich groß, denn sin 60° = sin 120°.','Er ist halb so groß, denn 60° ist die Hälfte von 120°.','Er ist größer, denn spitzwinkelige Dreiecke haben mehr Fläche.','Er ist kleiner, denn sin 60° < sin 120°.'],fb:['','Die Fläche hängt von sin γ ab, nicht von γ selbst. sin 60° = sin 120° ≈ 0,866.','Es kommt nur auf sin γ an, und sin 60° = sin 120°.','sin 60° = sin 120° ≈ 0,866, wegen sin(180° − α) = sin α.'],pkt:1,lsg:'sin 60° = sin(180° − 120°) = sin 120°, also gleich große Fläche.'}],
- hint:'A = [[1 | 2]] · a · b · sin γ gilt auch für stumpfe Winkel.',
- lsgSkizze:{alt:'Skizze: Dreieck mit a = 6 cm (unten), b = 5 cm (grün) und γ = 120° bei C. Die Höhe h (rot) liegt außerhalb, auf der Verlängerung von a (blau gestrichelt). Bei C liegt außen der Winkel 60°.',pkt:{C:[0,0],B:[6,0],A:[-2.5,4.33],F:[-2.5,0]},flaeche:[{p:['A','B','C']}],linien:[{von:'C',bis:'B',farbe:'#34495e',dick:2.4,t:'a = 6 cm'},{von:'A',bis:'B',farbe:'#34495e',dick:2.4},{von:'F',bis:'C',farbe:'#1f4e9e',strich:'7 5'},{von:'A',bis:'F',farbe:'#c0392b',t:'h',strich:'7 5'},{von:'C',bis:'A',farbe:'#1e8449',t:'b = 5 cm'}],recht:[{p:'F',a:'C',b:'A'}],winkel:[{p:'C',a:'B',b:'A',t:'120°',r:30},{p:'C',a:'F',b:'A',t:'60°',r:54,farbe:'#7d3c98',fill:'rgba(125,60,152,.15)',tc:'#5b2c6f'}],namen:['A','B','C','F']}},
+ text:'Ein Dreieck hat die Seiten a = 8 cm und b = 5 cm. Sie schließen den Winkel γ = 150° ein.',teile:[
+ {text:'Wie groß ist der Flächeninhalt (in cm²)?',f:'10',u:'',tol:0.0004,pkt:1,lsg:'A = [[8 · 5 · sin 150° | 2]] = 10 cm²',err:[['-17.3205','Du hast cos 150° statt sin 150° verwendet.'],['20','Dividiere noch durch 2.']]},
+ {text:'Bei welchem anderen Winkel γ hat das Dreieck mit denselben Seiten a und b denselben Flächeninhalt (in Grad)?',f:'30',u:'',tol:0.0004,pkt:1,lsg:'sin(180° − 150°) = sin 150°, also γ = 30°'}],
+ hint:'trigonometrische Flächenformel; sin(180° − γ) = sin γ',
+ lsgSkizze:{alt:'Skizze: Dreieck mit a = 8 cm (unten), b = 5 cm (grün) und γ = 150° bei C. Die Höhe h (rot) liegt außerhalb, auf der Verlängerung von a (blau gestrichelt).',pkt:{C:[0,0],B:[8,0],A:[-4.33,2.5],F:[-4.33,0]},flaeche:[{p:['A','B','C']}],linien:[{von:'C',bis:'B',farbe:'#34495e',dick:2.4,t:'a = 8 cm'},{von:'A',bis:'B',farbe:'#34495e',dick:2.4},{von:'F',bis:'C',farbe:'#1f4e9e',strich:'7 5'},{von:'A',bis:'F',farbe:'#c0392b',t:'h',strich:'7 5'},{von:'C',bis:'A',farbe:'#1e8449',t:'b = 5 cm'}],recht:[{p:'F',a:'C',b:'A'}],winkel:[{p:'C',a:'B',b:'A',t:'150°',r:30}],namen:['A','B','C','F']}},
 /* Selbsttest */
 {id:'m3-tr-st3-punkt',typ:'mc',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Winkel zu einem Punkt',text:'Der Punkt P = (−0,6 | 0,8) liegt auf dem Einheitskreis. Welcher Winkel α mit 0° ≤ α < 360° gehört zu P?',
  opts:['α ≈ 126,9°','α ≈ 53,1°','α ≈ 233,1°','α ≈ 306,9°','α ≈ 143,1°'],
@@ -4986,7 +4992,7 @@ const BANK=[
  hint:'cos α ist die x-Koordinate von P. In welchem Quadranten liegt P?',
  lsg:'P liegt im 2. Quadranten. cos α = −0,6 ⇒ α = cos⁻¹(−0,6) ≈ 126,9°\nProbe: sin 126,9° ≈ 0,8',
  lsgSkizze:{alt:'Skizze: Einheitskreis mit P = (−0,6 | 0,8) im 2. Quadranten, cos α = −0,6 (blau), sin α = 0,8 (rot), α ≈ 126,9°.',pkt:{'O':[0,0],'X0':[-1.3,0],'X1':[1.3,0],'Y0':[0,-1.25],'Y1':[0,1.25],'P':[-0.6,0.8],'FP':[-0.6,0]},kreise:[{m:'O',r:1,farbe:'#7f8c8d',dick:1.6}],linien:[{von:'X0',bis:'X1',farbe:'#555',dick:1.4},{von:'Y0',bis:'Y1',farbe:'#555',dick:1.4},{von:'O',bis:'FP',farbe:'#1f4e9e',t:'−0,6'},{von:'FP',bis:'P',farbe:'#c0392b',t:'0,8'},{von:'O',bis:'P',farbe:'#1e8449',dick:2.6}],winkel:[{p:'O',a:[1,0],b:'P',t:'≈ 126,9°',r:34,ccw:true}],punkte:['P'],texte:[{x:-0.72,y:0.89,t:'P'}],pad:[30,60,40,60]}},
-{id:'m3-tr-st3-2aus5',typ:'mc',n:2,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Aussagen zum Einheitskreis',text:'Welche zwei Aussagen sind richtig?',
+{id:'m3-tr-st3-2aus5',typ:'mc',nurTest:true,n:2,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.2',ti:'Aussagen zum Einheitskreis',text:'Welche zwei Aussagen sind richtig?',
  opts:['cos 180° = −1','sin 300° < 0','sin α ≤ 1 gilt nur für spitze Winkel α.','cos 90° = 1','Für 180° < α < 270° ist cos α > 0.'],
  fb:['','','Am Einheitskreis gilt −1 ≤ sin α ≤ 1 für alle Winkel.','Bei 90° ist P = (0 | 1), also cos 90° = 0.','Zwischen 180° und 270° liegt P links unten, dort ist cos α < 0.'],
  hint:'Zeichne die Punkte am Einheitskreis: cos α ist die x-, sin α die y-Koordinate.',
@@ -15021,25 +15027,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-tr-ek",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
+  "v": 3,
+  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
   "titel": "Trigonometrie: Sinus und Cosinus am Einheitskreis",
   "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Er schwenkt von vorne über oben nach hinten, der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 10 · cos 30° ≈ 8,66 m vor dem Drehpunkt und 10 · sin 30° = 5 m darüber. **Wo ist die Spitze bei α = 150°?**\n\n[[Klick]]\n\n[[Animation trkran]]\n\nWieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Taschenrechner liefert dazu genau passende Werte:\n\n| Winkel α | [[+]] 10 · cos α | [[++]] 10 · sin α |\n| 30° | 8,66 m | 5 m |\n| 90° | 0 m | 10 m |\n| 150° | −8,66 m | 5 m |\n| 180° | −10 m | 0 m |\n\n[[Klick]]\n\nFür einen stumpfen Winkel gibt es kein rechtwinkeliges Dreieck mit diesem Winkel. Trotzdem haben sin 150° und cos 150° einen Sinn: Ein negativer Cosinus bedeutet hier „hinter dem Drehpunkt“.\n\nIn diesem Lernpfad lernst du, wie Sinus und Cosinus am **Einheitskreis** für alle Winkel festgelegt sind."
+    "text": "Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 5 m über dem Drehpunkt und 8,66 m davor. **Wo ist die Spitze bei α = 150°?**\n\n[[Klick]]\n\n[[Animation trkran]]\n\nSie ist wieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Rechner liefert genau diese Werte:\n\n~ 10 · sin 150° = 5\n~ 10 · cos 150° ≈ −8,66\n\nEin negativer Cosinus bedeutet hier: hinter dem Drehpunkt.\n\n[[Klick]]\n\nEin rechtwinkeliges Dreieck mit einem Winkel von 150° gibt es nicht. Sinus und Cosinus brauchen für solche Winkel also eine neue Festlegung."
    },
    {
     "typ": "text",
     "titel": "Der Einheitskreis",
-    "text": "Der Einheitskreis hat den Radius 1 und den Mittelpunkt im Ursprung. **Wie kannst du sin α und cos α am Einheitskreis ablesen?**\n\n[[Klick]]\n\n[[Bild tr3-def]]\n\nDer Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Sein zweiter Schenkel schneidet den Kreis im Punkt P. Bei einem spitzen Winkel entsteht ein rechtwinkeliges Dreieck mit der Hypotenuse 1:\n\n~ cos α = [[x | 1]] = x\n~ sin α = [[y | 1]] = y\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> In Worten: Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate des Punktes P am Einheitskreis. So sind sin α und cos α für alle Winkel festgelegt, auch über 90°.\n\n[[Animation einheitskreis]]\n\nZieh am Regler α über 90° hinaus. P wandert in den 2. Quadranten, seine x-Koordinate cos α wird negativ."
+    "text": "Der **Einheitskreis** hat den Radius 1 und den Mittelpunkt im Ursprung. **Wo findest du sin α und cos α am Einheitskreis?**\n\n[[Klick]]\n\n[[Bild tr3-def]]\n\nDer Winkel α beginnt an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Im rechtwinkeligen Dreieck hat die Hypotenuse die Länge 1:\n\n~ cos α = [[x | 1]] = x\n~ sin α = [[y | 1]] = y\n\n[[Klick]]\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> In Worten: Der Cosinus ist die x-Koordinate von P, der Sinus ist die y-Koordinate. Das gilt für alle Winkel.\n\n[[Klick]]\n\n**Was passiert mit cos α, wenn α größer als 90° wird?**\n\n[[Animation einheitskreis]]\n\nP liegt dann links von der y-Achse, und cos α wird negativ."
    },
    {
     "typ": "text",
     "titel": "Vorzeichen in den vier Quadranten",
-    "text": "Bei 150° ist cos α negativ und sin α positiv. **Welche Vorzeichen haben sin α und cos α in den anderen Bereichen?**\n\n[[Klick]]\n\n[[Bild tr3-quadranten]]\n\nDie Achsen teilen den Einheitskreis in vier Quadranten. Liegt P rechts von der y-Achse, ist cos α positiv. Liegt P oberhalb der x-Achse, ist sin α positiv.\n\n> **Vorzeichen**\n> 1. Quadrant (0° bis 90°): sin α und cos α positiv.\n> 2. Quadrant (90° bis 180°): sin α positiv, cos α negativ.\n> 3. Quadrant (180° bis 270°): sin α und cos α negativ.\n> 4. Quadrant (270° bis 360°): sin α negativ, cos α positiv.\n\nAuf den Achsen kannst du die Werte direkt ablesen:\n\n| Winkel α | [[+]] sin α | [[++]] cos α |\n| 0° | 0 | 1 |\n| 90° | 1 | 0 |\n| 180° | 0 | −1 |\n| 270° | −1 | 0 |\n| 360° | 0 | 1 |\n\n[[Klick]]\n\nWeil P auf einem Kreis mit Radius 1 liegt, sind sin α und cos α immer zwischen −1 und 1. Auch sin²α + cos²α = 1 gilt für alle Winkel."
+    "text": "**In welchen Quadranten ist sin α positiv, in welchen cos α?**\n\n[[Klick]]\n\n[[Bild tr3-quadranten]]\n\n> **Vorzeichen**\n> sin α ist oberhalb der x-Achse positiv, unterhalb negativ.\n> cos α ist rechts von der y-Achse positiv, links davon negativ.\n> Beide Werte liegen immer zwischen −1 und 1.\n\n[[Klick]]\n\nAuf den Achsen liest du die Werte direkt ab:\n\n| Winkel α | [[+]] sin α | [[++]] cos α |\n| 0° | 0 | 1 |\n| 90° | 1 | 0 |\n| 180° | 0 | −1 |\n| 270° | −1 | 0 |\n| 360° | 0 | 1 |"
    },
    {
     "typ": "aufgaben",
@@ -15047,33 +15053,35 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m3-tr6-werte",
      "m3-tr6-kran",
-     "m3-tr6-punkte",
-     "m3-tr6-luecke",
-     "m3-tr6-2aus5"
+     "m3-tr6-punkte"
     ]
    },
    {
     "typ": "text",
-    "titel": "Winkel über 90° zurückführen",
-    "text": "Der Taschenrechner zeigt sin 150° = 0,5, also denselben Wert wie sin 30°. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelst du P an der y-Achse, bekommst du den Punkt zum Winkel 180° − α. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen. Die Punkte zu 180° + α und 360° − α entstehen durch Spiegeln am Ursprung und an der x-Achse:\n\n| Winkel | [[+]] Sinus | [[++]] Cosinus |\n| 180° − α | sin α | −cos α |\n| 180° + α | −sin α | −cos α |\n| 360° − α | −sin α | cos α |\n\n[[Klick]]\n\n> **Ergänzungswinkel auf 180°**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> In Worten: Ein stumpfer Winkel hat denselben Sinus wie sein Ergänzungswinkel auf 180°. Der Cosinus wechselt das Vorzeichen."
+    "titel": "Verschiedene Winkel, gleicher Sinus",
+    "text": "sin 30° und sin 150° sind beide 0,5. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelt man den Punkt zu 30° an der y-Achse, bekommt man den Punkt zu 180° − 30° = 150°. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen:\n\n~ sin 150° = sin 30°\n~ cos 150° = −cos 30°\n\n[[Klick]]\n\n> **Spiegeln am Einheitskreis**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ cos(360° − α) = cos α"
    },
    {
     "typ": "text",
-    "titel": "Zwei Lösungen",
-    "text": "Gesucht sind alle Winkel α zwischen 0° und 360° mit sin α = 0,5. **Wie viele Lösungen gibt es, und wie findest du sie?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal, also gibt es zwei Lösungen:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°\n\nDer Taschenrechner liefert mit sin⁻¹ und cos⁻¹ immer nur **eine** Lösung. Die zweite bekommst du mit der Symmetrie:\n\n| Gleichung | α₁ (Rechner) | [[+]] α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\n[[Klick]]\n\nIst c negativ, liefert sin⁻¹ einen negativen Winkel, zum Beispiel sin⁻¹(−0,6) ≈ −36,87°. Addierst du 360°, bekommst du 323,13°. Die andere Lösung ist 180° + 36,87° = 216,87°. Die Animation zeigt das für jedes c.\n\n**Kurz nachgedacht:** Welche Winkel zwischen 0° und 360° erfüllen cos α = −0,5?\n\n[[Klick]]\n\ncos⁻¹(−0,5) = 120°, die zweite Lösung ist 360° − 120° = 240°. Beide liegen links von der y-Achse, wo cos α negativ ist."
+    "titel": "Zwei Lösungen beim Sinus",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal. Der Rechner liefert nur einen Winkel, den zweiten bekommst du durch Spiegeln:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°\n\n[[Klick]]\n\n**Und für welche Winkel ist sin α = −0,6?**\n\n[[Klick]]\n\nDer Rechner liefert einen negativen Winkel:\n\n~ sin⁻¹(−0,6) ≈ −36,87°\n\nEr liegt nicht zwischen 0° und 360°, daher rechnest du + 360°:\n\n~ α₁ = −36,87° + 360° = 323,13°\n~ α₂ = 180° − (−36,87°) = 216,87°"
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Lösungen beim Cosinus",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\nDer zweite Punkt mit derselben x-Koordinate liegt gespiegelt an der x-Achse:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> Ist ein Winkel negativ, rechnest du + 360°."
    },
    {
     "typ": "text",
     "titel": "Flächeninhalt mit stumpfem Winkel",
-    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die Flächenformel mit dem Sinus auch für diesen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nJa. Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ = 60°, und es gilt sin(180° − γ) = sin γ:\n\n~ h = b · sin(180° − γ) = b · sin γ\n~ A = [[1 | 2]] · 6 · 5 · sin 120° ≈ 12,99 cm²\n\n> **Flächenformel für alle Dreiecke**\n> ~ A = [[1 | 2]] · a · b · sin γ\n> In Worten: Die Formel gilt für spitze, rechte und stumpfe Winkel, weil sin(180° − γ) = sin γ ist.\n\n**Kurz nachgedacht:** Bei welchem Winkel γ ist die Fläche für a = 6 cm und b = 5 cm am größten?\n\n[[Klick]]\n\nBei γ = 90°, denn dort hat sin γ den größten Wert 1. Die Fläche ist dann [[1 | 2]] · 6 · 5 = 15 cm². Bei 60° und bei 120° ist sie gleich groß."
+    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die trigonometrische Flächenformel auch für einen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nDie Höhe h liegt außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − 120° = 60°:\n\n~ sin 60° = [[h | 5]] | · 5\n~ h = 5 · sin 60°\n\nWeil sin 60° = sin 120° ist, gilt auch h = 5 · sin 120°. Die Formel stimmt also:\n\n~ A = [[6 · 5 · sin 120° | 2]] ≈ 12,99\n\nDer Flächeninhalt ist etwa 12,99 cm².\n\n[[Klick]]\n\n> **Trigonometrische Flächenformel**\n> ~ A = [[a · b · sin γ | 2]]\n> Sie gilt für spitze, rechte und stumpfe Winkel."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Gleichungen und Flächen",
     "aufgaben": [
+     "m3-tr7-buch",
      "m3-tr7-gleichung",
-     "m3-tr7-symm",
-     "m3-tr7-zuord",
      "m3-tr7-kran",
      "m3-tr7-flaeche"
     ]
@@ -15081,14 +15089,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr3-ueberblick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α): Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate.\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ A = [[1 | 2]] · a · b · sin γ\n> Die Flächenformel gilt auch für stumpfe Winkel.\n\n| Gleichung | α₁ | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\nBeide Lösungen liegen zwischen 0° und 360°. Liefert der Rechner einen negativen Winkel, rechnest du + 360°. Für c = 1 und c = −1 gibt es nur eine Lösung."
+    "text": "[[Bild tr3-ueberblick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n\n| Gleichung | α₁ | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\n**Typische Fehler:** Sinus und Cosinus am Einheitskreis verwechseln: cos α ist die x-Koordinate, sin α die y-Koordinate. Die zweite Lösung vergessen. Beim Cosinus 180° − α₁ statt 360° − α₁ rechnen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st3-punkt",
-     "m3-tr-st3-2aus5",
      "m3-tr-st3-luecke",
      "m3-tr-st3-flaeche"
     ]
@@ -26234,14 +26241,14 @@ ANIM.einheitskreis={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer
     o+=L(cx,cy,X(1),cy,'#222',4)+T(X(1)+6,cy-8,'Start 0°',{a:'start',s:13,b:1,c:'#222'});
     o+=bogen(g,46,'#b7791f',2.8,'rgba(244,180,0,.24)');
     if(g>=0.5){const h=rad(Math.min(g,359.5)/2);o+=T(Math.abs(Math.cos(h))<0.35?cx+20:cx+64*Math.cos(h),cy-64*Math.sin(h)+6,'α',{s:19,b:1,c:'#7a4a00'})}
-    if(mirror){o+=bogen(m,24,'#e67e22',1.8)+L(cx,cy,X(mc),Y(ms),'#e67e22',2.2,'6 4')+L(X(c),Y(s),X(mc),Y(ms),'#888',1.6,'3 4')+`<circle cx="${X(mc).toFixed(1)}" cy="${Y(ms).toFixed(1)}" r="5" fill="#e67e22"/>`+pLab(mc,ms,'P′('+ekZ(mc)+' | '+ekZ(ms)+')','#b35900')}
+    if(mirror){o+=bogen(m,24,'#8e24aa',1.8)+L(cx,cy,X(mc),Y(ms),'#8e24aa',2.2,'6 4')+L(X(c),Y(s),X(mc),Y(ms),'#888',1.6,'3 4')+`<circle cx="${X(mc).toFixed(1)}" cy="${Y(ms).toFixed(1)}" r="5" fill="#8e24aa"/>`+pLab(mc,ms,'P′('+ekZ(mc)+' | '+ekZ(ms)+')','#6a1b9a')}
     /* cos = x-Koordinate (blau), sin = y-Koordinate (rot), Radius 1 (grün) */
     o+=L(cx,cy,X(c),cy,'#1f4e9e',6)+L(X(c),cy,X(c),Y(s),'#c0392b',6)+L(cx,cy,X(c),Y(s),'#1e8449',4);
     if(Math.abs(c)>0.14)o+=T(X(c/2),s>=0?cy+36:cy-12,'cos α',{s:15,b:1,c:'#1f4e9e'});
     if(Math.abs(s)>0.14)o+=T(X(c)+(c>=0?9:-9),Y(s/2)+5,'sin α',{s:15,b:1,c:'#c0392b',a:c>=0?'start':'end'});
     {const mx=(cx+X(c))/2,my=(cy+Y(s))/2,fx=X(c),fy=cy;let nx=-(Y(s)-cy),ny=X(c)-cx;const ln=Math.hypot(nx,ny)||1;nx/=ln;ny/=ln;if(nx*(mx-fx)+ny*(my-fy)<0){nx=-nx;ny=-ny}let ly=my+ny*14+5;if(Math.abs(c)<0.02){nx=c>=0?-1:1;ly=Y(s*0.72)+5}else if(Math.abs(s)<0.02){nx=0;ly=s>=0?cy-10:cy+36}o+=T(mx+nx*14,ly,'1',{s:15,b:1,c:'#1e8449'})}
     o+=`<circle cx="${X(c).toFixed(1)}" cy="${Y(s).toFixed(1)}" r="5.5" fill="#111"/>`+pLab(c,s,'P('+ekZ(c)+' | '+ekZ(s)+')','#111');
-    o+=T(14,30,'α = '+Ad+'°',{a:'start',s:22,b:1,c:'#7a4a00'});if(mirror)o+=T(14,52,'180° − α '+(Ad>180?'+ 360° ':'')+'= '+m+'°',{a:'start',s:14,b:1,c:'#b35900'});
+    o+=T(14,30,'α = '+Ad+'°',{a:'start',s:22,b:1,c:'#7a4a00'});if(mirror)o+=T(14,52,'180° − α '+(Ad>180?'+ 360° ':'')+'= '+m+'°',{a:'start',s:14,b:1,c:'#6a1b9a'});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Einheitskreis mit dem Winkel α = ${Ad} Grad, gemessen ab der positiven x-Achse gegen den Uhrzeigersinn. Punkt P mit cos α ${ekGl(c)} ${ekZ(c)} und sin α ${ekGl(s)} ${ekZ(s)}." xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">${o}</svg>`;
     pf.textContent='α = '+Ad+'°: P = (cos '+Ad+'° | sin '+Ad+'°) '+ekGl(c,s)+' ('+ekZ(c)+' | '+ekZ(s)+')';
     const vz=v=>Math.abs(v)<1e-9?'= 0':v>0?'> 0':'< 0';
@@ -31409,7 +31416,7 @@ ANIM.trzwei={unter:'Einheitskreis: Die waagrechte Gerade y = c (bei sin α = c) 
   function loes(){const cc=Math.max(-1,Math.min(1,c));
     if(art==='sin'){const a=trDeg(Math.asin(cc));if(Math.abs(cc-1)<1e-9)return[90];if(Math.abs(cc+1)<1e-9)return[270];return cc>=0?[a,180-a]:[180-a,360+a]}
     const a=trDeg(Math.acos(cc));if(Math.abs(cc-1)<1e-9)return[0];if(Math.abs(cc+1)<1e-9)return[180];return[a,360-a]}
-  function mal(){let s=trKreis(M,R);const L=loes(),col=['#d35400','#7d3c98'];
+  function mal(){let s=trKreis(M,R);const L=loes(),col=['#1e8449','#7d3c98'];
     if(art==='sin'){const y=M[1]-c*R;s+=svgL(M[0]-R-20,y,M[0]+R+20,y,TR_GK,2.4,'7 5')+trTx(8,40,'Gerade y = '+abZ(c,2),{s:13,c:TR_GK,a:'start'})}
     else{const x=M[0]+c*R;s+=svgL(x,M[1]+R+16,x,M[1]-R-18,TR_AK,2.4,'7 5')+trTx(8,40,'Gerade x = '+abZ(c,2),{s:13,c:TR_AK,a:'start'})}
     L.forEach((a,i)=>{const r=i?40:26;if(a>0.5)s+=trArc(M,r,0,a,{farbe:col[i],w:2.6,fill:i?'rgba(125,60,152,.10)':'rgba(211,84,0,.14)'});
@@ -31480,26 +31487,26 @@ function trMB(n){let s='';const OR='#b7791f';
   return s}
 
 function trBild3(art){let s='';const NB='\u00a0';
-  if(art==='def'){const M=[70,250],R=220,a=35,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
-    s+=svgL(30,M[1],340,M[1],'#555',1.4)+svgL(M[0],M[1]+14,M[0],12,'#555',1.4)+trTx(336,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+8,22,'y',{s:13,c:'#555',a:'start',b:false});
+  if(art==='def'){const M=[26,250],R=220,a=35,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
+    s+=svgL(8,M[1],340,M[1],'#555',1.4)+svgL(M[0],M[1]+14,M[0],12,'#555',1.4)+trTx(336,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+8,22,'y',{s:13,c:'#555',a:'start',b:false});
     s+=`<path d="M${M[0]+R} ${M[1]} A${R} ${R} 0 0 0 ${M[0]} ${M[1]-R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
     s+=`<polygon points="${[M,F,P].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.07)"/>`+svgL(M[0],M[1],F[0],F[1],TR_AK,4)+svgL(F[0],F[1],P[0],P[1],TR_GK,4)+svgL(M[0],M[1],P[0],P[1],TR_HY,3.4)+wRecht(F,M,P,{s:11});
     s+=trArc(M,52,0,a,{fill:'rgba(244,180,0,.3)'})+trTx(M[0]+70,M[1]-16,'α',{s:16,c:'#7a4a00'});
-    s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#222"/>`+trTx(P[0]-6,P[1]-14,'P = (cos α | sin α)',{s:14,c:'#222'});
-    s+=trTx((M[0]+F[0])/2,M[1]+22,'cos α',{s:15,c:TR_AK})+trTx(F[0]+8,(F[1]+P[1])/2+5,'sin α',{s:15,c:TR_GK,a:'start'})+trTx((M[0]+P[0])/2-8,(M[1]+P[1])/2-8,'1',{s:16,c:TR_HY,a:'end'});
+    s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#222"/>`+trTx(P[0]+4,P[1]-14,'P = (cos α | sin α)',{s:12,c:'#222',a:'start'});
+    s+=trTx((M[0]+F[0])/2,M[1]+22,'cos α',{s:15,c:TR_AK})+trTx(F[0]-8,(F[1]+P[1])/2+16,'sin α',{s:15,c:TR_GK,a:'end'})+trTx((M[0]+P[0])/2-8,(M[1]+P[1])/2-8,'1',{s:16,c:TR_HY,a:'end'});
     s+=trTx(M[0]+R,M[1]+18,'1',{s:12,c:'#555',b:false})+trTx(M[0]-8,M[1]-R+4,'1',{s:12,c:'#555',a:'end',b:false});
     return s}
   if(art==='quadranten'||art==='ueberblick'){const ue=art==='ueberblick',M=[175,ue?172:165],R=ue?112:120;s+=trKreis(M,R);
     const q=[[1,1,'sin α > 0','cos α > 0','1. Quadrant'],[-1,1,'sin α > 0','cos α < 0','2. Quadrant'],[-1,-1,'sin α < 0','cos α < 0','3. Quadrant'],[1,-1,'sin α < 0','cos α > 0','4. Quadrant']];
-    q.forEach(([sx,sy,t1,t2,t0])=>{if(ue&&sx<0&&sy>0)return;const x=M[0]+sx*(R*0.5),y=M[1]-sy*(R*0.48);s+=trTx(x,y-12,t0,{s:11,c:'#666',b:false})+trTx(x,y+6,t1,{s:13,c:TR_GK})+trTx(x,y+23,t2,{s:13,c:TR_AK})});
-    s+=trTx(M[0]+R-6,M[1]-6,'0°',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]+6,M[1]-R+18,'90°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]-R+6,M[1]-6,'180°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]+6,M[1]+R-8,'270°',{s:12,c:'#555',a:'start',b:false});
+    q.forEach(([sx,sy,t1,t2,t0])=>{if(ue&&sx<0&&sy>0)return;const x=M[0]+sx*(R*0.43),y=M[1]-sy*(R*0.42);s+=trTx(x,y-12,t0,{s:11,c:'#666',b:false})+trTx(x,y+6,t1,{s:13,c:TR_GK})+trTx(x,y+23,t2,{s:13,c:TR_AK})});
+    s+=trTx(M[0]+R-6,M[1]-6,'0°',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]+6,M[1]-R+18,'90°',{s:12,c:'#555',a:'start',b:false})+(ue?'':trTx(M[0]-R+6,M[1]-6,'180°',{s:12,c:'#555',a:'start',b:false}))+trTx(M[0]+6,M[1]+R-8,'270°',{s:12,c:'#555',a:'start',b:false});
     if(ue){const a=140,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
       s+=svgL(M[0],M[1],F[0],F[1],TR_AK,3.4)+svgL(F[0],F[1],P[0],P[1],TR_GK,3.4)+svgL(M[0],M[1],P[0],P[1],TR_HY,2.6)+trArc(M,24,0,a,{fill:'rgba(244,180,0,.3)'})+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5" fill="#222"/>`+trTx(P[0]-6,P[1]-10,'P',{s:14,c:'#222',a:'end'})+trTx(8,22,'P = (cos α | sin α)',{s:14,c:'#222',a:'start'});
-      s+=trTx((M[0]+F[0])/2,M[1]+17,'cos α < 0',{s:13,c:TR_AK})+trTx(F[0]-5,(M[1]+P[1])/2+5,'sin α > 0',{s:13,c:TR_GK,a:'end'})+trTx(M[0]-R*0.5,M[1]-R*0.48-12+0,'',{s:11});
+      s+=trTx((M[0]+F[0])/2,M[1]+17,'cos α < 0',{s:13,c:TR_AK})+trTx(F[0]+5,M[1]-10,'sin α > 0',{s:13,c:TR_GK,a:'start'})+trTx(M[0]-R*0.5,M[1]-R*0.48-12+0,'',{s:11});
       s+=trTx(175,330,'sin(180° − α) = sin α',{s:14,c:'#222'})+trTx(175,350,'cos(180° − α) = −cos α',{s:14,c:'#222'})+trTx(175,374,'sin α = c und cos α = c (−1 < c < 1):',{s:13,c:'#555',b:false})+trTx(175,392,'zwei Lösungen zwischen 0° und 360°',{s:13,c:'#555',b:false})}
     return s}
   if(art==='symm'){const M=[175,170],R=112,a=35;s+=trKreis(M,R);
-    const W=[[a,'α','P₁','#1f4e9e'],[180-a,'180° − α','P₂','#d35400'],[180+a,'180° + α','P₃','#7d3c98'],[360-a,'360° − α','P₄','#1e8449']];
+    const W=[[a,'α','P₁','#1f4e9e'],[180-a,'180° − α','P₂','#c0392b'],[180+a,'180° + α','P₃','#7d3c98'],[360-a,'360° − α','P₄','#1e8449']];
     const pts=W.map(w=>[M[0]+R*Math.cos(trGr(w[0])),M[1]-R*Math.sin(trGr(w[0]))]);
     s+=`<polygon points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="#aab7c4" stroke-width="1.4" stroke-dasharray="5 4"/>`;
     W.forEach((w,i)=>{const P=pts[i];s+=svgL(M[0],M[1],P[0],P[1],w[3],2)+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="${w[3]}"/>`;
@@ -31514,7 +31521,6 @@ function trBild3(art){let s='';const NB='\u00a0';
     s+=trTx(100,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(52,160,'h',{s:16,c:TR_GK,a:'end'})+trTx(240,226,'a',{s:16,c:'#34495e'})+trTx(200,146,'c',{s:16,c:'#34495e'});
     s+=trTx(C[0],C[1]+20,'C',{s:14,c:'#333'})+trTx(B[0]+4,B[1]+20,'B',{s:14,c:'#333'})+trTx(A[0]-6,A[1]-8,'A',{s:14,c:'#333'})+trTx(F[0],F[1]+20,'F',{s:13,c:'#555',b:false});
     s+=trTx(96,240,'180° − γ',{s:13,c:'#5b2c6f'});
-    s+=trTx(340,40,'h = b · sin(180° − γ)',{s:14,a:'end',c:'#222'})+trTx(340,60,'= b · sin γ',{s:14,a:'end',c:'#222'});
     return s}
   if(art==='t-punkte'){const M=[175,170],R=118;s+=trKreis(M,R);
     [[50,'P'],[130,'Q'],[230,'R'],[310,'S']].forEach(([a,n])=>{const P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))];s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#34495e"/>`;
@@ -33228,12 +33234,12 @@ const BILDER={
  'tr2-t-pyramide':{w:350,h:240,alt:'Gerade quadratische Pyramide mit der Grundkante a und der Höhe h. Die Höhe führt von der Spitze senkrecht zur Mitte der Grundfläche.',svg:()=>trBild2('t-pyramide')},
  'tr2-ueberblick':{w:350,h:452,neben:true,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
  /* M3 Trigonometrie 3 (patch154) */
- 'tr3-def':{w:350,h:280,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
- 'tr3-quadranten':{w:350,h:310,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
- 'tr3-symm':{w:350,h:330,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
- 'tr3-stumpf':{w:350,h:250,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
+ 'tr3-def':{w:350,h:280,neben:true,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
+ 'tr3-quadranten':{w:350,h:310,neben:true,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
+ 'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
+ 'tr3-stumpf':{w:350,h:250,neben:true,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
- 'tr3-ueberblick':{w:350,h:400,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
+ 'tr3-ueberblick':{w:350,h:400,neben:true,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
  /* M3 Grundlagen Funktionen (patch155) */
  'fk-pfeil':{w:350,h:244,neben:true,alt:'Zwei Pfeildiagramme. Links Breite → Fläche: 2 m → 16 m², 5 m → 25 m², 8 m → 16 m². Von jeder Breite geht genau ein Pfeil weg: Funktion. Rechts Fläche → Breite: Von 16 m² gehen zwei Pfeile weg, zu 2 m und zu 8 m: keine Funktion.',svg:()=>fgBild('pfeil')},
  'fk-senkrecht':{w:350,h:242,neben:true,alt:'Links ein bogenförmiger Graph: Eine senkrechte Gerade schneidet ihn genau einmal, er gehört zu einer Funktion. Rechts ein Kreis: Die senkrechte Gerade schneidet ihn zweimal, er gehört zu keiner Funktion.',svg:()=>fgBild('senkrecht')},
@@ -35438,8 +35444,8 @@ const SK_FOTO = {
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
   trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
-  trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
-  trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
+  trkran: { k: [], ms: 600, neben: true, t: 'Bei α = 150° ist die Spitze 5 m über und 8,66 m hinter dem Drehpunkt.' },
+  trzwei: { k: [], ms: 600, neben: true, t: 'Die Gerade y = 0,5 schneidet den Einheitskreis bei 30° und bei 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
   fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
