@@ -5885,6 +5885,141 @@ const BANK=[
  {text:'Um wie viele Meter ist der Bremsweg bei 100 km/h länger als bei 80 km/h?',f:'18',u:'',tol:0.001,pkt:1,lsg:'s(100) = 50 m, s(80) = 32 m: 18 m länger. Obwohl die Geschwindigkeit nur um 25 % steigt, wird der Bremsweg um gut 56 % länger.',err:[['10','Rechne beide Bremswege aus: s(100) = 50 und s(80) = 32.']]}],
  hint:'Für einen bestimmten Bremsweg setzt du s(v) gleich diesem Wert und löst nach v.',
  lsgSkizze:{bild:'pot-l-bremsweg'}},
+/* ===== Schularbeitsbeispiele M3 (nurTest: nur im Schularbeit-Editor sichtbar). i = 0 oder 1 schaltet zwischen zwei Zahlensätzen um, paar:true gibt Gruppe A und B immer verschiedene (patch243) ===== */
+{id:'m3-sa-qg-serie',typ:'tabelle',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Vier Gleichungen (SA)',pkt:4,text:'Löse die Gleichungen in ℝ und gib jeweils die Lösungsmenge an.',
+ formel:true,tab:[['a) {=3-1*i} · x² = {=48+2*i}, L = {','?{=-4-1*i}',';','?{=4+1*i}','}'],['b) x² + {=7+2*i} · x = 0, L = {','?{=-7-2*i}',';','?0','}'],['c) 2x² − {=5+2*i}x − {=3+1*i} = 0, L = {','?−0,5',';','?{=3+1*i}','}'],['d) x · (x − {=3-1*i}) = {=10+5*i}, L = {','?{=-2-1*i}',';','?5','}']],gen:0,
+ hint:'Bei d) zuerst ausmultiplizieren und alles auf eine Seite bringen.',
+ lsg:'a) x² = {=16+9*i}, also L = {{=-4-1*i}; {=4+1*i}}\nb) x · (x + {=7+2*i}) = 0, also L = {{=-7-2*i}; 0}\nc) x₁,₂ = [[{=5+2*i} ± √({=25+24*i} + {=24+8*i}) | 4]] = [[{=5+2*i} ± {=7+2*i} | 4]], also L = {−0,5; {=3+1*i}}\nd) x² − {=3-1*i}x − {=10+5*i} = 0\nx₁,₂ = [[{=3-1*i} ± √({=9-5*i} + {=40+20*i}) | 2]] = [[{=3-1*i} ± {=7+1*i} | 2]], also L = {{=-2-1*i}; 5}'},
+{id:'m3-sa-qg-dreieck',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Rechtwinkeliges Dreieck (SA)',
+ text:'In einem rechtwinkeligen Dreieck ist eine Kathete um {=7+7*i} cm länger als die andere. Die Hypotenuse ist {=13+13*i} cm lang.',teile:[
+ {typ:'offen',text:'Bezeichne die kürzere Kathete mit x. Stelle eine Gleichung auf, mit der man x berechnen kann.',pkt:1,lsg:'Satz des Pythagoras: x² + (x + {=7+7*i})² = {=169+507*i}'},
+ {text:'Berechne die Länge der kürzeren Kathete (in cm).',f:'(5+5*i)',u:'',tol:0.001,pkt:2,lsg:'2x² + {=14+14*i}x − {=120+360*i} = 0\nx₁,₂ = [[−{=14+14*i} ± √({=196+588*i} + {=960+2880*i;0}) | 4]] = [[−{=14+14*i} ± {=34+34*i} | 4]]\nx₁ = {=5+5*i}, x₂ = {=-12-12*i} (keine Länge)\nDie kürzere Kathete ist {=5+5*i} cm lang.'},
+ {text:'Berechne den Flächeninhalt des Dreiecks (in cm²).',f:'(30+90*i)',u:'',tol:0.001,pkt:1,lsg:'A = [[{=5+5*i} · {=12+12*i} | 2]] = {=30+90*i} cm²'}],
+ hint:'Die längere Kathete ist x + {=7+7*i}.'},
+{id:'m3-sa-qg-weg',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Weg um die Wiese (SA)',
+ text:'Ein rechteckiges Grundstück ist {=30+10*i} m lang und {=20+5*i} m breit. Innen entlang des ganzen Randes wird ein überall gleich breiter Weg angelegt. Für die Wiese in der Mitte bleiben {=416+230*i} m².',teile:[
+ {typ:'offen',text:'Bezeichne die Breite des Weges mit x. Stelle eine Gleichung für den Flächeninhalt der Wiese auf.',pkt:1,lsg:'({=30+10*i} − 2x) · ({=20+5*i} − 2x) = {=416+230*i}'},
+ {text:'Berechne die Breite des Weges (in m).',f:'(2+1*i)',u:'',tol:0.001,pkt:2,lsg:'4x² − {=100+30*i}x + {=184+170*i} = 0\nx₁,₂ = [[{=100+30*i} ± √({=10000+6900*i;0} − {=2944+2720*i;0}) | 8]] = [[{=100+30*i} ± {=84+22*i} | 8]]\nx₁ = {=2+1*i}, x₂ = {=23+6.5*i}\nDer Weg ist {=2+1*i} m breit.'},
+ {typ:'offen',text:'Die Gleichung hat noch eine zweite Lösung. Begründe, warum sie hier nicht passt.',pkt:1,lsg:'Zwei Wegbreiten müssen in die Breite von {=20+5*i} m passen, also muss x kleiner als {=10+2.5*i} sein. x₂ = {=23+6.5*i} ist zu groß.'}],
+ hint:'Die Wiese ist auf jeder Seite um x kürzer, insgesamt also um 2x.'},
+{id:'m3-sa-qg-param',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Gleichungen',stufe:'training',gk:'AG 2.3',ti:'Gleichung mit Parameter c (SA)',
+ text:'Gegeben ist die Gleichung 3x² − {=6+6*i}x + c = 0 mit c ∈ ℝ.',teile:[
+ {text:'Berechne, für welchen Wert von c die Gleichung genau eine reelle Lösung hat.',f:'(3+9*i)',u:'',tol:0.001,pkt:1,lsg:'D = {=36+108*i} − 12 · c = 0\nc = {=3+9*i}'},
+ {typ:'tabelle',text:'Löse die Gleichung für c = {=-9-6*i}.',pkt:2,formel:true,tab:[['L = {','?−1',';','?{=3+2*i}','}']],gen:0,lsg:'x₁,₂ = [[{=6+6*i} ± √({=36+108*i} + {=108+72*i}) | 6]] = [[{=6+6*i} ± {=12+6*i} | 6]]\nL = {−1; {=3+2*i}}'},
+ {typ:'offen',text:'Gib alle Werte von c an, für die die Gleichung keine reelle Lösung hat.',pkt:1,lsg:'D = {=36+108*i} − 12 · c ist negativ für c > {=3+9*i}.'}],
+ hint:'Schreib zuerst die Diskriminante D = b² − 4ac an.'},
+{id:'m3-sa-qg-2aus5',typ:'mc',n:2,nurTest:true,m:3,th:'Quadratische Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.3',ti:'Anzahl der Lösungen (SA)',text:'Gegeben ist die Gleichung x² + b · x + 9 = 0 mit b ∈ ℝ. Welche zwei Aussagen sind richtig?',
+ opts:['Für b = 6 hat sie genau eine reelle Lösung.','Für b = 10 hat sie zwei reelle Lösungen.','Für b = 0 hat sie zwei reelle Lösungen.','Für b = −6 hat sie keine reelle Lösung.','Für b = 5 hat sie zwei reelle Lösungen.'],
+ fb:['','','D = 0 − 36 ist negativ, es gibt keine reelle Lösung.','D = 36 − 36 = 0, es gibt genau eine reelle Lösung.','D = 25 − 36 ist negativ, es gibt keine reelle Lösung.'],
+ hint:'Berechne jeweils D = b² − 36.',
+ lsg:'D = b² − 36\nb = 6: D = 0, eine Lösung\nb = 10: D = 64, zwei Lösungen'},
+{id:'m3-sa-lf-punkte',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.2',ti:'Gerade durch zwei Punkte (SA)',
+ text:'Der Graph der linearen Funktion f geht durch die Punkte A = (−2 | {=9-1*i}) und B = ({=2+2*i} | {=3-7*i}).',teile:[
+ {typ:'tabelle',text:'Ermittle die Funktionsgleichung von f.',pkt:2,formel:true,tab:[['f(x) =','?T:x:{=-3-1*i}/2*x+{=6-2*i}§{=-1.5-0.5*i} · x + {=6-2*i}']],gen:0,lsg:'k = [[{=3-7*i} − {=9-1*i} | {=2+2*i} − (−2)]] = [[{=-6-6*i} | {=4+2*i}]] = {=-1.5-0.5*i}\nA einsetzen: {=9-1*i} = {=-1.5-0.5*i} · (−2) + d, also d = {=6-2*i}\nf(x) = {=-1.5-0.5*i} · x + {=6-2*i}'},
+ {text:'Berechne die Nullstelle von f.',f:'(4-2*i)',u:'',tol:0.001,pkt:1,lsg:'{=-1.5-0.5*i} · x + {=6-2*i} = 0\nx = {=4-2*i}'},
+ {typ:'offen',text:'Überprüfe rechnerisch, ob der Punkt C = ({=10-3*i} | {=-9-1*i}) auf dem Graphen von f liegt.',pkt:1,lsg:'f({=10-3*i}) = {=-1.5-0.5*i} · {=10-3*i} + {=6-2*i} = {=-9-1*i}\nDer Punkt C liegt auf dem Graphen.'}],
+ hint:'Ansatz: f(x) = k · x + d. Setz beide Punkte ein.'},
+{id:'m3-sa-lf-klettern',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.2',ti:'Kletterhalle (SA)',
+ text:'In einer Kletterhalle kostet ein Eintritt {=13+4*i} €. Mit einer Klubkarte um {=60+12*i} € pro Jahr kostet jeder Eintritt nur {=8+1*i} €. Die Funktionen O (ohne Klubkarte) und K (mit Klubkarte) geben die jährlichen Kosten in € bei x Eintritten an.',teile:[
+ {typ:'tabelle',text:'Stelle die beiden Funktionsgleichungen auf.',pkt:2,formel:true,tab:[['O(x) =','?T:x:{=13+4*i}*x§{=13+4*i} · x'],['K(x) =','?T:x:{=8+1*i}*x+{=60+12*i}§{=8+1*i} · x + {=60+12*i}']],gen:0,lsg:'O(x) = {=13+4*i} · x\nK(x) = {=8+1*i} · x + {=60+12*i}'},
+ {text:'Berechne, bei wie vielen Eintritten beide Möglichkeiten gleich viel kosten.',f:'(12-3*i)',u:'',tol:0.001,pkt:1,lsg:'{=13+4*i} · x = {=8+1*i} · x + {=60+12*i}\n{=5+3*i} · x = {=60+12*i}\nx = {=12-3*i} Eintritte'},
+ {text:'Eine Person geht 30-mal im Jahr klettern. Berechne, wie viel sie sich mit der Klubkarte erspart (in €).',f:'(90+78*i)',u:'',tol:0.001,pkt:1,lsg:'O(30) = {=390+120*i} €\nK(30) = {=300+42*i} €\nErsparnis: {=90+78*i} €'}],
+ hint:'Welcher Betrag fällt nur einmal an, welcher bei jedem Eintritt?'},
+{id:'m3-sa-lf-akku',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.2, FA 2.3',ti:'Akku (SA)',
+ text:'Der Ladestand eines Akkus nimmt beim Abspielen von Videos linear ab. Nach 2 Stunden beträgt er {=84-4*i} %, nach 5 Stunden {=60-10*i} %. A(t) gibt den Ladestand in Prozent nach t Stunden an.',teile:[
+ {typ:'tabelle',text:'Ermittle die Funktionsgleichung von A.',pkt:2,formel:true,tab:[['A(t) =','?T:t:{=-8-2*i}*t+100§{=-8-2*i} · t + 100']],gen:0,lsg:'k = [[{=60-10*i} − {=84-4*i} | 5 − 2]] = {=-8-2*i}\n{=84-4*i} = {=-8-2*i} · 2 + d, also d = 100\nA(t) = {=-8-2*i} · t + 100'},
+ {typ:'offen',text:'Deute die beiden Zahlen in der Funktionsgleichung im Kontext.',pkt:2,lsg:'k = {=-8-2*i}: Der Ladestand sinkt pro Stunde um {=8+2*i} Prozentpunkte.\nd = 100: Am Anfang war der Akku voll geladen (100 %).'},
+ {text:'Berechne, nach wie vielen Stunden der Ladestand 20 % beträgt.',f:'(10-2*i)',u:'',tol:0.001,pkt:1,lsg:'{=-8-2*i} · t + 100 = 20\nt = {=10-2*i} Stunden'}],
+ hint:'Ansatz: A(t) = k · t + d.'},
+{id:'m3-sa-lf-zeichnen',typ:'klick',nurTest:true,m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 2.1, FA 2.2',ti:'Gerade zeichnen (SA)',pkt:1,
+ text:'Zeichne den Graphen der Funktion f mit f(x) = −[[3 | 4]] · x + 2.',
+ graph:{x:'x',y:'f(x)',xmin:-5,xmax:7,ymin:-4,ymax:6,xstep:1,ystep:1},gerade:[-0.75,2],punkte:[[0,2],[4,-1]],
+ hint:'Beginne beim Schnittpunkt mit der senkrechten Achse.',zt:'Gerade durch (0 | 2) und (4 | −1)',
+ lsg:'Startpunkt (0 | 2)\n4 nach rechts, 3 nach unten: (4 | −1)'},
+{id:'m3-sa-lf-2aus5',typ:'mc',n:2,nurTest:true,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 2.4, FA 2.6',ti:'Direkte Proportionalität (SA)',text:'Für die Funktion f gilt f(x) = 5 · x. Welche zwei Aussagen sind richtig?',
+ opts:['Verdreifacht man x, dann verdreifacht sich auch der Funktionswert.','Der Graph geht durch den Punkt (0 | 0).','Erhöht man x um 1, dann verfünffacht sich der Funktionswert.','Erhöht man x um 2, dann erhöht sich der Funktionswert um 5.','Das Produkt x · f(x) ist immer gleich groß.'],
+ fb:['','','Der Funktionswert wird um 5 größer, nicht mit 5 multipliziert.','Bei 2 mehr wird der Funktionswert um 2 · 5 = 10 größer.','Konstant ist der Quotient f(x) : x = 5.'],
+ hint:'Probier die Aussagen mit x = 1, 2 und 3.',
+ lsg:'f(3 · x) = 3 · f(x)\nf(0) = 0'},
+{id:'m3-sa-qf-diskussion',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.1, FA 4.3',ti:'Nullstellen, Scheitel und Graph (SA)',
+ text:'Gegeben ist die Funktion f mit f(x) = x² − {=4-2*i} · x − {=5+3*i}.',teile:[
+ {typ:'tabelle',text:'Berechne die Nullstellen von f.',pkt:2,formel:true,tab:[['x₁ =','?{=-1-1*i}'],['x₂ =','?{=5-1*i}']],gen:0,lsg:'x₁,₂ = [[{=4-2*i} ± √({=16-12*i} + {=20+12*i}) | 2]] = [[{=4-2*i} ± 6 | 2]]\nx₁ = {=-1-1*i}, x₂ = {=5-1*i}'},
+ {typ:'tabelle',text:'Berechne den Scheitel S.',pkt:1,formel:true,tab:[['S = (','?{=2-1*i}','|','?−9',')']],gen:0,lsg:'xₛ = [[{=4-2*i} | 2]] = {=2-1*i}\nyₛ = f({=2-1*i}) = −9\nS = ({=2-1*i} | −9)'},
+ {typ:'offen',text:'Zeichne den Graphen von f mit den Nullstellen, dem Scheitel und dem Schnittpunkt mit der senkrechten Achse in ein Koordinatensystem.',pkt:2,lsg:'nach oben offene Parabel durch ({=-1-1*i} | 0), ({=5-1*i} | 0), S = ({=2-1*i} | −9) und (0 | {=-5-3*i})'}],
+ hint:'Der Scheitel liegt in der Mitte zwischen den Nullstellen.'},
+{id:'m3-sa-qf-speer',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Speerwurf (SA)',
+ text:'Die Flugbahn eines Speers wird durch h(x) = −0,01 · x² + {=0.46-0.11*i} · x + 2 beschrieben (x waagrechte Entfernung vom Abwurf in m, h(x) Höhe in m).',teile:[
+ {text:'Gib an, in welcher Höhe der Speer abgeworfen wird (in m).',f:'2',u:'',tol:0.001,pkt:1,lsg:'h(0) = 2 m'},
+ {text:'Berechne, in welcher Entfernung der Speer am Boden auftrifft (in m).',f:'(50-10*i)',u:'',tol:0.001,pkt:2,lsg:'h(x) = 0 | · (−100)\nx² − {=46-11*i} · x − 200 = 0\nx₁,₂ = [[{=46-11*i} ± √({=2116-891*i;0} + 800) | 2]] = [[{=46-11*i} ± {=54-9*i} | 2]]\nx₁ = {=-4-1*i} (passt nicht), x₂ = {=50-10*i}\nDer Speer trifft nach {=50-10*i} m auf.'},
+ {text:'Berechne die größte Höhe des Speers (in m). Runde auf zwei Nachkommastellen.',f:'(7.29-2.2275*i)',u:'',dez:2,tol:0.001,pkt:2,lsg:'xₛ = [[−{=0.46-0.11*i} | 2 · (−0,01)]] = {=23-5.5*i}\nh({=23-5.5*i}) ≈ {=7.29-2.23*i} m'}],
+ hint:'Beim Auftreffen ist die Höhe 0. Die größte Höhe liegt beim Scheitel.'},
+{id:'m3-sa-qf-parameter',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2, FA 4.3',ti:'a und c bestimmen (SA)',
+ text:'Der Graph der Funktion f mit f(x) = a · x² + c geht durch die Punkte P = (1 | {=16-7*i}) und Q = (2 | {=10-10*i}).',teile:[
+ {typ:'tabelle',text:'Berechne a und c.',pkt:2,formel:true,tab:[['a =','?{=-2-1*i}'],['c =','?{=18-6*i}']],gen:0,lsg:'P einsetzen: a + c = {=16-7*i}\nQ einsetzen: 4a + c = {=10-10*i}\nSubtrahieren: 3a = {=-6-3*i}, also a = {=-2-1*i}\nc = {=18-6*i}'},
+ {typ:'tabelle',text:'Berechne die Nullstellen von f.',pkt:1,formel:true,tab:[['x₁ =','?{=-3+1*i}'],['x₂ =','?{=3-1*i}']],gen:0,lsg:'{=-2-1*i} · x² + {=18-6*i} = 0\nx² = {=9-5*i}\nx₁ = {=-3+1*i}, x₂ = {=3-1*i}'}],
+ hint:'Setz beide Punkte in die Funktionsgleichung ein.'},
+{id:'m3-sa-qf-gerade',typ:'tabelle',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 1.5, FA 4.3',ti:'Parabel und Gerade (SA)',pkt:3,text:'Berechne die Schnittpunkte der Graphen von f und g mit f(x) = x² − {=2+1*i} · x − {=1+1*i} und g(x) = x + 3.',
+ formel:true,tab:[['S₁ = (','?−1','|','?2',')'],['S₂ = (','?{=4+1*i}','|','?{=7+1*i}',')']],gen:0,
+ hint:'Setz die beiden Funktionsterme gleich.',
+ lsg:'x² − {=2+1*i} · x − {=1+1*i} = x + 3\nx² − {=3+1*i} · x − {=4+1*i} = 0\nx₁,₂ = [[{=3+1*i} ± √({=9+7*i} + {=16+4*i}) | 2]] = [[{=3+1*i} ± {=5+1*i} | 2]]\nx₁ = −1, x₂ = {=4+1*i}\nS₁ = (−1 | 2), S₂ = ({=4+1*i} | {=7+1*i})'},
+{id:'m3-sa-qf-luecke',typ:'luecke',nurTest:true,m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.4',ti:'Form und Nullstellen (SA)',text:'Für die Funktion f mit f(x) = a · x² + b · x + c gilt: a ist negativ, und die Diskriminante b² − 4ac ist positiv. Der Graph von f ist {{eine nach unten offene Parabel|eine nach oben offene Parabel|eine fallende Gerade}}, und f hat {{zwei Nullstellen|genau eine Nullstelle|keine Nullstelle}}.',
+ fb:['Bei negativem a ist die Parabel nach unten offen.','Bei positiver Diskriminante hat die Gleichung f(x) = 0 zwei Lösungen.'],
+ hint:'Was sagt a über die Parabel, was sagt die Diskriminante über die Nullstellen?',
+ lsg:'a < 0: nach unten offen\nD > 0: zwei Nullstellen'},
+{id:'m3-sa-ip-heu',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Heuvorrat (SA)',
+ text:'Ein Heuvorrat reicht für {=12+3*i} Pferde {=30-2*i} Tage lang. Jedes Pferd frisst täglich gleich viel. t(n) gibt an, wie viele Tage der Vorrat für n Pferde reicht.',teile:[
+ {typ:'offen',text:'Stelle die Funktionsgleichung von t auf.',pkt:1,lsg:'Ansatz: t(n) = [[c | n]]\nc = {=12+3*i} · {=30-2*i} = {=360+60*i}\nt(n) = [[{=360+60*i} | n]]'},
+ {text:'Berechne, wie viele Tage der Vorrat für {=15+5*i} Pferde reicht.',f:'(24-3*i)',u:'',tol:0.001,pkt:1,lsg:'t({=15+5*i}) = [[{=360+60*i} | {=15+5*i}]] = {=24-3*i} Tage'},
+ {text:'Der Vorrat soll {=40-5*i} Tage reichen. Berechne, wie viele Pferde man damit füttern kann.',f:'(9+3*i)',u:'',tol:0.001,pkt:1,lsg:'[[{=360+60*i} | n]] = {=40-5*i}\nn = [[{=360+60*i} | {=40-5*i}]] = {=9+3*i} Pferde'}],
+ hint:'Doppelt so viele Pferde, halb so viele Tage.'},
+{id:'m3-sa-ip-tabelle',typ:'tabelle',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 2.6, FA 3.4',ti:'Direkt oder indirekt (SA)',pkt:3,text:'Ergänze die Tabelle so, dass y₁ direkt proportional und y₂ indirekt proportional zu x ist.',
+ tab:[['x','y₁','y₂'],['2','{=6+4*i}','{=30+10*i}'],['5','?{=15+10*i}','?{=12+4*i}'],['?10','{=30+20*i}','{=6+2*i}']],gen:0,
+ hint:'Direkt proportional: gleicher Quotient. Indirekt proportional: gleiches Produkt.',
+ lsg:'y₁ : x = {=3+2*i}, also y₁ = {=3+2*i} · x\nx = 5: y₁ = {=15+10*i}\nx · y₂ = {=60+20*i}, also y₂ = [[{=60+20*i} | x]]\nx = 5: y₂ = {=12+4*i}\nletzte Zeile: x = [[{=30+20*i} | {=3+2*i}]] = 10'},
+{id:'m3-sa-pot-wurzel',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.1, FA 3.2',ti:'Wurzelfunktion (SA)',
+ text:'Der Graph der Funktion f mit f(x) = a · √x + b geht durch die Punkte P = (1 | {=5-1*i}) und Q = (9 | {=9+1*i}).',teile:[
+ {typ:'tabelle',text:'Berechne a und b.',pkt:2,formel:true,tab:[['a =','?{=2+1*i}'],['b =','?{=3-2*i}']],gen:0,lsg:'P einsetzen: a + b = {=5-1*i}\nQ einsetzen: 3a + b = {=9+1*i}\nSubtrahieren: 2a = {=4+2*i}, also a = {=2+1*i}\nb = {=3-2*i}'},
+ {text:'Berechne die Stelle x, an der der Funktionswert {=13+6*i} beträgt.',f:'(25+11*i)',u:'',tol:0.001,pkt:1,lsg:'{=2+1*i} · √x + {=3-2*i} = {=13+6*i}\n√x = {=5+1*i}\nx = {=25+11*i}'}],
+ hint:'Setz beide Punkte in die Funktionsgleichung ein: √1 = 1, √9 = 3.'},
+{id:'m3-sa-pot-windkraft',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.1, FA 3.2',ti:'Windkraft (SA)',
+ text:'Die Leistung eines Windrads wird durch P(v) = a · v³ beschrieben (v Windgeschwindigkeit in m/s, P(v) Leistung in kW). Bei 5 m/s beträgt die Leistung {=250+125*i} kW.',teile:[
+ {text:'Berechne a.',f:'(2+1*i)',u:'',tol:0.001,pkt:1,lsg:'a · 5³ = {=250+125*i} | : 125\na = {=2+1*i}'},
+ {text:'Berechne, bei welcher Windgeschwindigkeit die Leistung {=1024-376*i;0} kW beträgt (in m/s).',f:'(8-2*i)',u:'',tol:0.001,pkt:1,lsg:'{=2+1*i} · v³ = {=1024-376*i;0}\nv³ = {=512-296*i}\nv = {=8-2*i} m/s'},
+ {text:'Die Windgeschwindigkeit verdoppelt sich. Gib an, mit welchem Faktor sich die Leistung vervielfacht.',f:'8',u:'',tol:0.001,pkt:1,lsg:'P(2v) = a · (2v)³ = 8 · a · v³\nDie Leistung wird 8-mal so groß.'}],
+ hint:'Setz das bekannte Wertepaar in die Funktionsgleichung ein.'},
+{id:'m3-sa-pot-2aus5',typ:'mc',n:2,nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Eigenschaften von x⁻² (SA)',text:'Gegeben ist die Funktion f mit f(x) = x⁻² und x ≠ 0. Welche zwei Aussagen sind richtig?',
+ opts:['Alle Funktionswerte sind positiv.','Es gilt f(−2) = f(2).','Es gilt f(2) = −4.','Für x > 0 ist f steigend.','Der Graph geht durch den Punkt (0 | 0).'],
+ fb:['','','f(2) = 2⁻² = [[1 | 4]]','Für größeres x wird [[1 | x²]] kleiner, f ist für x > 0 fallend.','f ist an der Stelle 0 nicht definiert.'],
+ hint:'Schreib f(x) = [[1 | x²]].',
+ lsg:'f(x) = [[1 | x²]] ist immer positiv.\nf(−2) = [[1 | 4]] = f(2)'},
+{id:'m3-sa-tr-dreieck',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Rechtwinkeliges Dreieck auflösen (SA)',bild:'tr-t-abc',
+ text:'Vom rechtwinkeligen Dreieck ABC mit γ = 90° kennt man a = {=5+3*i} cm und α = {=35+5*i}°. Runde alle Ergebnisse auf zwei Nachkommastellen.',teile:[
+ {text:'Berechne die Länge der Hypotenuse c (in cm).',f:'(5+3*i)/sind((35+5*i))',u:'',dez:2,tol:0.001,pkt:1,lsg:'sin {=35+5*i}° = [[{=5+3*i} | c]]\nc = [[{=5+3*i} | sin {=35+5*i}°]] ≈ {=(5+3*i)/sind((35+5*i));2} cm'},
+ {text:'Berechne die Länge der Kathete b (in cm).',f:'(5+3*i)/tand((35+5*i))',u:'',dez:2,tol:0.001,pkt:1,lsg:'tan {=35+5*i}° = [[{=5+3*i} | b]]\nb = [[{=5+3*i} | tan {=35+5*i}°]] ≈ {=(5+3*i)/tand((35+5*i));2} cm'},
+ {text:'Berechne den Flächeninhalt (in cm²).',f:'(5+3*i)^2/tand((35+5*i))/2',u:'',dez:2,tol:0.001,pkt:1,lsg:'A = [[a · b | 2]] ≈ {=(5+3*i)^2/tand((35+5*i))/2;2} cm²'}],
+ hint:'a liegt dem Winkel α gegenüber.'},
+{id:'m3-sa-tr-seilbahn',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Seilbahn (SA)',
+ text:'Das geradlinig gespannte Seil einer Seilbahn ist zwischen Talstation und Bergstation {=1200-250*i;0} m lang. Die Bergstation liegt {=420-40*i} m höher als die Talstation.',teile:[
+ {typ:'offen',text:'Fertige eine beschriftete Skizze an.',pkt:1,lsg:'rechtwinkeliges Dreieck: Seil als Hypotenuse ({=1200-250*i;0} m), Höhenunterschied als Gegenkathete ({=420-40*i} m) des Steigungswinkels α'},
+ {text:'Berechne den Steigungswinkel des Seils (in Grad). Runde auf eine Nachkommastelle.',f:'asin((0.35+0.05*i))*180/pi',u:'',dez:1,tol:0.003,pkt:1,lsg:'sin α = [[{=420-40*i} | {=1200-250*i;0}]] = {=0.35+0.05*i}\nα ≈ {=asin((0.35+0.05*i))*180/pi;1}°'},
+ {text:'Berechne die Steigung des Seils in Prozent. Runde auf ganze Prozent.',f:'100*tan(asin((0.35+0.05*i)))',u:'',dez:0,tol:0.012,pkt:1,lsg:'tan α ≈ {=tan(asin((0.35+0.05*i)));3}\nDie Steigung beträgt etwa {=100*tan(asin((0.35+0.05*i)));0} %.'}],
+ hint:'Die Länge des Seils ist die Hypotenuse.',
+ lsgSkizze:{alt:'Skizze: rechtwinkeliges Dreieck mit Talstation T und Bergstation B, Seil grün, Höhenunterschied rot, Steigungswinkel α bei T.',pkt:{T:[0,0],F:[9.2,0],B:[9.2,3.7]},flaeche:[{p:['T','F','B']}],linien:[{von:'T',bis:'F',farbe:'#1f4e9e'},{von:'F',bis:'B',farbe:'#c0392b',t:'{=420-40*i} m'},{von:'T',bis:'B',farbe:'#1e8449',t:'{=1200-250*i;0} m'}],recht:[{p:'F',a:'T',b:'B'}],winkel:[{p:'T',a:'F',b:'B',t:'α',r:56}],namen:['T','B','F'],pad:[30,70,40,40]}},
+{id:'m3-sa-tr-leiter',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Stehleiter (SA)',
+ text:'Eine Stehleiter hat zwei gleich lange Schenkel mit je {=2.5+0.7*i} m Länge. Sie schließen oben einen Winkel von {=40-4*i}° ein. Runde alle Ergebnisse auf zwei Nachkommastellen.',teile:[
+ {text:'Berechne, wie hoch die Leiter reicht (in m).',f:'(2.5+0.7*i)*cosd((20-2*i))',u:'',dez:2,tol:0.0022,pkt:1,lsg:'halbes Dreieck mit dem Winkel {=20-2*i}° oben\ncos {=20-2*i}° = [[h | {=2.5+0.7*i}]]\nh = {=2.5+0.7*i} · cos {=20-2*i}° ≈ {=(2.5+0.7*i)*cosd((20-2*i));2} m'},
+ {text:'Berechne, wie weit die beiden Schenkel am Boden voneinander entfernt sind (in m).',f:'2*(2.5+0.7*i)*sind((20-2*i))',u:'',dez:2,tol:0.003,pkt:1,lsg:'sin {=20-2*i}° = [[x | {=2.5+0.7*i}]]\nx = {=2.5+0.7*i} · sin {=20-2*i}° ≈ {=(2.5+0.7*i)*sind((20-2*i));3} m\nAbstand: 2 · x ≈ {=2*(2.5+0.7*i)*sind((20-2*i));2} m'}],
+ hint:'Die Höhe teilt das gleichschenkelige Dreieck in zwei gleiche rechtwinkelige Dreiecke.',
+ lsgSkizze:{alt:'Skizze: gleichschenkeliges Dreieck mit Höhe h, halber Winkel oben, halber Abstand x am Boden.',pkt:{A:[-0.9,0],B:[0.9,0],S:[0,2.45],H:[0,0]},linien:[{von:'A',bis:'S',farbe:'#34495e',dick:2.4},{von:'B',bis:'S',farbe:'#1e8449',t:'{=2.5+0.7*i} m'},{von:'A',bis:'H',farbe:'#34495e',dick:2.4},{von:'H',bis:'B',farbe:'#1f4e9e',t:'x'},{von:'H',bis:'S',farbe:'#c0392b',t:'h'}],recht:[{p:'H',a:'B',b:'S'}],winkel:[{p:'S',a:'H',b:'B',t:'{=20-2*i}°',r:60}]}},
+{id:'m3-sa-tr-flaeche',typ:'teile',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.2',ti:'Fläche und Winkel (SA)',
+ text:'Ein Dreieck hat die Seiten a = {=9+3*i} cm und b = {=6+1*i} cm. Sie schließen den Winkel γ ein.',teile:[
+ {text:'Berechne den Flächeninhalt für γ = {=140-15*i}° (in cm²). Runde auf zwei Nachkommastellen.',f:'(27+15*i)*sind((140-15*i))',u:'',dez:2,tol:0.001,pkt:1,lsg:'A = [[{=9+3*i} · {=6+1*i} · sin {=140-15*i}° | 2]] ≈ {=(27+15*i)*sind((140-15*i));2} cm²'},
+ {typ:'tabelle',text:'Der Flächeninhalt soll {=20+10*i} cm² betragen. Berechne beide möglichen Winkel γ (in Grad). Runde auf eine Nachkommastelle.',pkt:2,formel:true,tab:[['γ₁ ≈','?{=asin((20/27-0.026455*i))*180/pi;1}','°'],['γ₂ ≈','?{=180-asin((20/27-0.026455*i))*180/pi;1}','°']],gen:0.06,lsg:'[[{=9+3*i} · {=6+1*i} · sin γ | 2]] = {=20+10*i}\nsin γ = [[{=20+10*i} | {=27+15*i}]]\nγ₁ ≈ {=asin((20/27-0.026455*i))*180/pi;1}°\nγ₂ = 180° − γ₁ ≈ {=180-asin((20/27-0.026455*i))*180/pi;1}°'}],
+ hint:'trigonometrische Flächenformel'},
+{id:'m3-sa-tr-gleichung',typ:'tabelle',nurTest:true,paar:true,vars:{i:{w:[0,1]}},m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.2',ti:'Winkelgleichungen (SA)',pkt:3,text:'Gib jeweils beide Lösungen zwischen 0° und 360° an, die kleinere zuerst. Runde auf eine Nachkommastelle.',
+ tab:[['Gleichung','α₁ in °','α₂ in °'],['sin α = {=0.4-0.1*i}','?{=asin((0.4-0.1*i))*180/pi;1}','?{=180-asin((0.4-0.1*i))*180/pi;1}'],['cos α = {=-0.7+0.3*i}','?{=acos((-0.7+0.3*i))*180/pi;1}','?{=360-acos((-0.7+0.3*i))*180/pi;1}'],['sin α = {=-0.25-0.1*i}','?{=180+asin((0.25+0.1*i))*180/pi;1}','?{=360-asin((0.25+0.1*i))*180/pi;1}']],gen:[0.06,0.06,0.06,0.06,0.06,0.06],
+ hint:'Jede Gleichung hat hier zwei Lösungen. Eine Skizze am Einheitskreis hilft.',
+ lsg:'sin⁻¹({=0.4-0.1*i}) ≈ {=asin((0.4-0.1*i))*180/pi;1}°, zweite Lösung: 180° − α₁\ncos⁻¹({=-0.7+0.3*i}) ≈ {=acos((-0.7+0.3*i))*180/pi;1}°, zweite Lösung: 360° − α₁\nsin⁻¹({=-0.25-0.1*i}) ≈ −{=asin((0.25+0.1*i))*180/pi;1}°, daher 180° + {=asin((0.25+0.1*i))*180/pi;1}° und 360° − {=asin((0.25+0.1*i))*180/pi;1}°'},
 /* ===== M4 ===== */
 {id:'m-vek-betrag',stufe:'training',m:4,th:'Vektoren',ti:'Länge eines Vektors',text:'Berechne den Betrag (die Länge) des Vektors a = ({=3*s} | {=4*s}).',vars:{s:{w:[1,2,3]}},f:'5*s',u:'',hint:'|a| = √(x² + y²)',lsg:'|a| = √({=3*s}² + {=4*s}²) = √{=25*s*s} = {=ERG}',err:[['7*s','Du hast die Koordinaten addiert. Richtig: Wurzel aus der Summe der Quadrate.'],['25*s*s','Die Wurzel fehlt noch.']]},
 {id:'m-vek-ab',stufe:'basis',typ:'luecke',m:4,th:'Vektoren',ti:'Vektor zwischen zwei Punkten',text:'Gegeben sind A = (1 | 2) und B = (4 | 6). Der Vektor [[→AB]] hat die Koordinaten {{3|5|−3}} und {{4|8|−4}}. Merkregel: Spitze minus {{Schaft|Spitze}}.',hint:'[[→AB]] = B − A, koordinatenweise.',lsg:'[[→AB]] = B − A = [[vek 4 − 1; 6 − 2]] = [[vek 3; 4]]'},
@@ -34602,7 +34737,8 @@ const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t)
 const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
 function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
 const notenText=x=>notenRows(x).map(([n,lo,hi])=>`${n}: ${lo===hi?lo:lo+'–'+hi} P.`).join(' · ');
-const testInst=(x,g,t)=>inst(t,(x.seed||x.id)+'|'+g+'|'+t.id);
+/* patch243: paar:true = Gruppen bekommen der Reihe nach verschiedene Zahlensätze (vars mit i) */
+const testInst=(x,g,t)=>{const sd=(x.seed||x.id)+'|'+g+'|'+t.id;if(!t.paar)return inst(t,sd);const w=t.vars.i.w;return inst({...prep(t),vars:{i:{w:[w[GR.indexOf(g)%w.length]]}}},sd)};
 function testList(){
   const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Schularbeiten</h2><span class="sp"></span><button class="pri" data-act="newTest">Neue Schularbeit</button></div><p class="mut" style="margin-top:0">Stell eine Schularbeit aus der Aufgabenbank zusammen. Jede Gruppe bekommt eigene Zahlen, der Lösungsschlüssel wird mitgerechnet. Heraus kommt eine Word-Datei zum Drucken oder Weiterbearbeiten.</p>`;
   if(!st.tests.length)return head+`<div class="empty">Noch keine Schularbeiten gespeichert.<br><button class="pri" data-act="newTest" style="margin-top:12px">Erste Schularbeit erstellen</button></div>`;
@@ -34715,7 +34851,7 @@ function paperL0(t,I){
   if(t.typ==='teile')return t.teile.map((x,j)=>`<div><b>${L8[j]})</b> ${paperL(x,I.parts[j])}</div>`).join('');
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
-  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}${PLATZ&&t.lsg?tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
   if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;

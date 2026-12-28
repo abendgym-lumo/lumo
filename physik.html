@@ -12772,7 +12772,8 @@ const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t)
 const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
 function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
 const notenText=x=>notenRows(x).map(([n,lo,hi])=>`${n}: ${lo===hi?lo:lo+'–'+hi} P.`).join(' · ');
-const testInst=(x,g,t)=>inst(t,(x.seed||x.id)+'|'+g+'|'+t.id);
+/* patch243: paar:true = Gruppen bekommen der Reihe nach verschiedene Zahlensätze (vars mit i) */
+const testInst=(x,g,t)=>{const sd=(x.seed||x.id)+'|'+g+'|'+t.id;if(!t.paar)return inst(t,sd);const w=t.vars.i.w;return inst({...prep(t),vars:{i:{w:[w[GR.indexOf(g)%w.length]]}}},sd)};
 function testList(){
   const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Testgenerator</h2><span class="sp"></span><button class="pri" data-act="newTest">Neuer Test</button></div><p class="mut" style="margin-top:0">Stell einen Test aus der Aufgabenbank zusammen. Jede Gruppe bekommt eigene Zahlen, der Lösungsschlüssel wird mitgerechnet. Heraus kommt eine Word-Datei zum Drucken oder Weiterbearbeiten.</p>`;
   if(!st.tests.length)return head+`<div class="empty">Noch keine Tests gespeichert.<br><button class="pri" data-act="newTest" style="margin-top:12px">Ersten Test erstellen</button></div>`;
@@ -12885,7 +12886,7 @@ function paperL0(t,I){
   if(t.typ==='teile')return t.teile.map((x,j)=>`<div><b>${L8[j]})</b> ${paperL(x,I.parts[j])}</div>`).join('');
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
-  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}${PLATZ&&t.lsg?tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
   if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
