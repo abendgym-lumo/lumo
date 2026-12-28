@@ -193,6 +193,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 .pkt-nw{white-space:nowrap}
 .tbform{display:flex;flex-wrap:wrap;gap:12px 30px;align-items:center;margin:10px 0 6px;font-size:18px}.tbform .tbf{display:inline-flex;align-items:center;gap:.35em;white-space:nowrap}.tbform .tbfp{display:inline-flex;align-items:center;gap:.2em}.tbform .tbfs{padding:0 .1em}.tbform .tbfv .bi{gap:5px;padding:3px .2em}.tbform .tbfv .bi>span{display:flex;justify-content:center}.tbform input{width:4.2em;padding:4px 2px;font-size:16px;text-align:center;margin:0}.tbform .leer{display:inline-block;min-width:3.6em;height:1.5em;border:1px solid #566573;border-radius:4px;background:#fff;vertical-align:middle}.tbform .lkok,.tbform b{display:inline-block;min-width:1.6em;text-align:center}.ttab td{padding:4px 6px}.ttab input{width:5.5em;margin:0;text-align:center;padding:5px 6px}.ttab input.bad{border-color:var(--bad);box-shadow:0 0 0 2px color-mix(in srgb,var(--bad) 30%,transparent)}.ttab .leer{min-width:4.5em;height:1.6em}.ttab.tform{border-collapse:separate;border-spacing:0}.ttab.tform td{border:0;padding:4px 3px;text-align:left;white-space:nowrap;vertical-align:middle}.ttab.tform td:first-child{padding-left:0}.ttab.tform input{width:4.2em;padding:5px 4px}.ttab.tform input.tbT{width:8em}
 @media (max-width:480px){.ptab.ttab th,.ptab.ttab td{padding:4px 5px}.ttab input{width:4.2em;padding:5px 3px}.ttab.tform td{padding:4px 2px}.ttab.tform input{width:3.6em;padding:5px 3px}.ttab input.tbT,.ttab.tform input.tbT{width:7em}}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
+.tbp{white-space:nowrap}.tbp .tbrt{min-width:0}.tbh{position:relative;top:-.85em;margin-left:1px;font-size:.9em}.tbh input{width:3em!important;min-width:0}.tbh .leer{display:inline-block;min-width:2em;height:1.5em;vertical-align:middle}.ttab.tform tr:has(.tbp){align-items:baseline}.ttab.tform tr:has(.tbp) td{vertical-align:baseline;padding-top:16px}
 .tbr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:3px .15em}.tbr>span{display:flex;justify-content:center;align-self:stretch;padding:0 6px}.tbr>span:first-child{border-bottom:2px solid currentColor;padding-bottom:5px}.tbr>span:nth-child(2){padding-top:6px}.ttab.tfl,.ttab.tfl tbody{display:block}.ttab.tfl tr{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 6px}.ttab.tfl td{display:block}.ttab.tform .tbr input{width:3.1em}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbrt{min-width:2em;text-align:center}.ttab.tform:has(.tbr) td{padding-top:8px;padding-bottom:8px}
 @media (max-width:480px){.ttab.tform.tfl .tbr input{width:2.3em}.tfl .tbr>span{padding-left:4px;padding-right:4px}}
 @container (min-width:800px){.rtx .pgraph.gmitte{float:none;margin:4px auto 16px}}
@@ -592,7 +593,7 @@ const tbPlus=s=>s.replace(/([^\s(])\s*([+−])\s*/g,'$1 $2 ');const tbShow=(c,I)
 const tbNum0=x=>{if(/π|pi/i.test(String(x||'')))return NaN;const v=String(x||'').replace(/\s/g,'').replace(/[−–]/g,'-').replace(/^\+/,'').replace(/[^\d.,]+$/,'').replace(',','.');return/^-?(\d+\.?\d*|\.\d+)$/.test(v)?+v:NaN};
 /* patch35: Tabellenfeld darf eine Rechnung sein (3*4^2, 2·1,6 %), vorne darf „f′(4) =“ stehen */
 const tbNum=x=>{x=String(x??'').replace(/pi(?![a-z])/gi,'π');const a=tbNum0(x);if(isFinite(a))return a;const s=ohneGl(x).replace(/\s*[a-zäöüµΩ°%€][a-zäöüµΩ°%€\/²³^\d]*\s*$/i,'');return tbNum0(s)===tbNum0(s)?tbNum0(s):calcNum(s)};
-function tbTab(t,I,cell){if(t.baum&&!t.formel&&typeof tbBaum==='function')return tbBaum(t,I,cell);if(typeof tbForm==='function'){const TF=tbFormArt(t);if(TF)return tbForm(t,I,cell,TF)}let n=-1;const R=t.tab||[];/* patch185: Zelle '/' = Bruch aus der Zelle davor und danach */const teil=(c,i,j)=>/^\?/.test(String(c))?(n++,cell(c,n,i,j)):`<span class="tbrt">${rT(tpl(c,I?.vals||{},{}))}</span>`;return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}${t.fluss?' tfl':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(r[j]==='/'||r[j-1]==='/')return'';if(r[j+1]==='/')return`<td><span class="tbr" role="group" aria-label="Bruch"><span>${teil(c,i,j)}</span><span>${teil(r[j+2],i,j+2)}</span></span></td>`;if(/^\?/.test(String(c))){n++;const zl=cell(c,n,i,j);return`<td>${t.bruch&&zl==='<div class="leer"></div>'&&istBr(tbShow(c,I))?`<span class="tbr"><span>${zl}</span><span>${zl}</span></span>`:zl}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
+function tbTab(t,I,cell){if(t.baum&&!t.formel&&typeof tbBaum==='function')return tbBaum(t,I,cell);if(typeof tbForm==='function'){const TF=tbFormArt(t);if(TF)return tbForm(t,I,cell,TF)}let n=-1;const R=t.tab||[];/* patch185: Zelle '/' = Bruch aus der Zelle davor und danach */const teil=(c,i,j)=>/^\?/.test(String(c))?(n++,cell(c,n,i,j)):`<span class="tbrt">${rT(tpl(c,I?.vals||{},{}))}</span>`;return`<div class="scroll"><table class="ptab ttab${t.formel?' tform':''}${t.fluss?' tfl':''}"><tbody>${R.map((r,i)=>`<tr>${r.map((c,j)=>{if(r[j]==='/'||r[j-1]==='/'||r[j]==='^'||r[j-1]==='^')return'';if(r[j+1]==='^')return`<td><span class="tbp"><span>${teil(c,i,j)}</span><span class="tbh">${teil(r[j+2],i,j+2)}</span></span></td>`;if(r[j+1]==='/')return`<td><span class="tbr" role="group" aria-label="Bruch"><span>${teil(c,i,j)}</span><span>${teil(r[j+2],i,j+2)}</span></span></td>`;if(/^\?/.test(String(c))){n++;const zl=cell(c,n,i,j);return`<td>${t.bruch&&zl==='<div class="leer"></div>'&&istBr(tbShow(c,I))?`<span class="tbr"><span>${zl}</span><span>${zl}</span></span>`:zl}</td>`}const h=!t.formel&&((i===0&&R.length>1)||j===0);const x=rT(tpl(c,I?.vals||{},{}));return h?`<th>${x}</th>`:`<td${t.formel?' class="tx"':''}>${x}</td>`}).join('')}</tr>`).join('')}</tbody></table></div>`}
 /* patch186: Bruch eingeben */
 const istBr=x=>/^[−-]?\d+\s*\/\s*\d+$/.test(String(x));
 const brTx=x=>{const m=String(x).match(/^([−-]?)(\d+)\s*\/\s*(\d+)$/);return m?(m[1]?'−':'')+`[[${m[2]} | ${m[3]}]]`:x};
@@ -602,8 +603,8 @@ document.addEventListener('keydown',e=>{if(e.key!=='Enter'||!e.target.dataset?.b
 /* Ende patch186 */
 /* patch102: formel:true – Text links vom Feld, Zeile als Formel mit eingesetzten Werten */
 const tbLinks=(t,i,j)=>{let k=j-1;while(k>=0&&/^\?/.test(String(t.tab[i][k])))k--;return k>=0?String(t.tab[i][k]).replace(/^[\s,;]+/,'').trim():''};
-const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>{const g=c=>/^\?/.test(String(c))?(t.bruch?brTx(f(c)):f(c)):tplRaw(String(c),I.vals,{});return r.map((c,j)=>c==='/'||r[j-1]==='/'?'':r[j+1]==='/'?`[[${g(c)} | ${g(r[j+2])}]]`:g(c)).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim()});/* patch185z */
-const tbLabel=(t,i,j)=>{const r=t.tab[i]||[],bz=r[j+1]==='/'?'Zähler':r[j-1]==='/'?'Nenner':'';const a=t.formel?(l=>/^([a-z]\))?$/.test(l)&&r[j+1]&&!bz?(l+' … '+r[j+1]).trim():l)(tbLinks(t,i,bz==='Nenner'?j-2:j)):t.tab[i]?.[0],b=t.formel?bz:t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).map(x=>String(x).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'Vektor '+vkTeile(u).join(' und ')).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,'Vektor $1')).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
+const tbZeilen=(t,I,f)=>(t.tab||[]).map(r=>{const g=c=>/^\?/.test(String(c))?(t.bruch?brTx(f(c)):f(c)):tplRaw(String(c),I.vals,{});return r.map((c,j)=>c==='/'||r[j-1]==='/'||c==='^'||r[j-1]==='^'?'':r[j+1]==='^'?`${g(c)}[[^${g(r[j+2])}]]`:r[j+1]==='/'?`[[${g(c)} | ${g(r[j+2])}]]`:g(c)).join(' ').replace(/\s+([,;)])/g,'$1').replace(/\(\s+/g,'(').replace(/\s{2,}/g,' ').trim()});/* patch185z */
+const tbLabel=(t,i,j)=>{const r=t.tab[i]||[],bz=r[j+1]==='/'?'Zähler':r[j-1]==='/'?'Nenner':r[j-1]==='^'?'Hochzahl':'';const a=t.formel?(l=>/^([a-z]\))?$/.test(l)&&r[j+1]&&!bz?(l+' … '+r[j+1]).trim():l)(tbLinks(t,i,bz==='Nenner'||bz==='Hochzahl'?j-2:j)):t.tab[i]?.[0],b=t.formel?bz:t.tab[0]?.[j];return[a,b].filter(x=>x&&!/^\?/.test(x)).map(x=>String(x).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'Vektor '+vkTeile(u).join(' und ')).replace(/\[\[→\s*([^\[\]|]+?)\]\]/g,'Vektor $1')).join(' bei ').replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,'$1 über $2').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,'lim $1').replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,'Integral von $1 bis $2').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>z.trim()+' durch '+n.trim())};
 /* Brüche [[Zähler | Nenner]] und Grenzwerte [[lim b → 3]] in schon maskiertem Text */
 /* patch25: √(…) und √2 mit Wurzelstrich über dem ganzen Ausdruck (äußere Klammer fällt weg) */
 function wzSplit(s,j){let k=j+1;if(s[k]==='('){let d=0,e=k;for(;e<s.length;e++){if(s[e]==='(')d++;else if(s[e]===')'){d--;if(!d)break}}return e<s.length?{inner:s.slice(k+1,e),end:e+1}:null}
@@ -1044,7 +1045,8 @@ const ohneGl=s=>String(s||'').replace(/^[^=]*=/,'').trim();
 /* Term-Feld in Tabellen: '?T:x:3*x^2' (Variable x). Richtig ist jeder gleichwertige Term (3x², 3·x^2 …), geprüft an sechs Stellen. */
 /* patch183: kurz:true = Term muss zusammengefasst sein. Gezählt werden Zahlen und Buchstaben, 1x zählt wie x. */
 const tTeile=(x,nurV)=>(supToCaret(String(x)).replace(/,/g,'.').replace(/(^|[^\d.])1\s*[·*⋅]?\s*(?=[a-z])/gi,'$1').match(nurV?/[a-z]/gi:/\d+(?:\.\d+)?|[a-z]/gi)||[]).length;
-const tLang=(t,roh,T)=>{if(!t.kurz||!T)return false;const r=String(roh).split('=').pop(),l=T.d||T.e;return tTeile(r)>tTeile(l)||tTeile(r,1)>tTeile(l,1)};
+const tAuf=(t,roh)=>!!t.auf&&/(^|[^√^])\(/.test(String(roh).split('=').pop());/* patch194: auf:true = ohne Klammern */
+const tLang=(t,roh,T)=>{if(!t.kurz||!T)return false;if(tAuf(t,roh))return true;const r=String(roh).split('=').pop(),l=T.d||T.e;return tTeile(r)>tTeile(l)||tTeile(r,1)>tTeile(l,1)};
 const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2],e,d}};
 /* patch103: S = Stammfunktion (bis auf eine Konstante), I = unbestimmtes Integral (mit + C). Ein „+ C“ am Ende wird vor dem Lesen entfernt. */
 const tbRoh=(x,T)=>{const s=ohneGl(x);return T&&T.k!=='T'?s.replace(/\+\s*[cC]\s*$/,'').trim():s};
@@ -2279,7 +2281,7 @@ function mcCheck(t,key,I,tol){
     const wrong=cs.map((c,n)=>{if(n in VF)return VF[n]?-1:n;if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])&&!tLang(t,v[n],TT[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);let gnF=null;(t.gn||[]).forEach(([a,b])=>{const q=n=>typeof n==='string'?n:(String(v[n]).split('/')[1]||'1').trim();if(wrong.includes(a)||wrong.includes(b)||tbNum(q(a))===tbNum(q(b)))return;const F=typeof b==='string'?[a]:[a,b];gnF??=[a,typeof b==='string'?`Der Wert stimmt, aber hier brauchst du den Nenner ${b}.`:'Die Werte stimmen, aber beide Brüche brauchen denselben Nenner.'];wrong.push(...F)});wrong.sort((x,y)=>x-y);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&t.kurz&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.':TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&t.kurz&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?(tAuf(t,v[w0])?'Der Wert stimmt immer, aber hier sollst du die Klammern auflösen.':'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.'):TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
     return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
@@ -9737,8 +9739,8 @@ function fgBild188(art){let s='';const NB='\u00a0';
     s+=trTx(X(6)-9,Y(18)-9,'P(x) = 18',{s:13,c:FG_O,a:'end'});
     s+=trTx(X(0)+10,Y(22),'P(x) = 3 · x',{s:13,c:FG_B,a:'start'});
     return s}
-  if(art==='ablesen-allg'){const f=x=>1+2.2*Math.sqrt(x),a=1.5,b=6,xb=Math.pow((b-1)/2.2,2);
-    const F=lfAx({x0:0,x1:8,y0:0,y1:8,ux:34,uy:25,ox:48,oy:225,gx:8,gy:8,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='ablesen-allg'){const f=x=>1+0.95*x-0.045*x*x,a=1.5,b=5,xb=(0.95-Math.sqrt(0.95*0.95-4*0.045*(b-1)))/(2*0.045);
+    const F=lfAx({x0:0,x1:8,y0:0,y1:7,ux:34,uy:28,ox:48,oy:225,gx:8,gy:7,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=fgKurve(X,Y,f,0,8,{c:FG_B});
     s+=fgWeg(X,Y,[a,f(a)],0,0,FG_R,'xy')+fgP(X,Y,[a,f(a)],FG_R,5);
     s+=fgWeg(X,Y,[xb,b],0,0,FG_O,'yx')+fgP(X,Y,[xb,b],FG_O,5);
@@ -9746,7 +9748,7 @@ function fgBild188(art){let s='';const NB='\u00a0';
     s+=trTx(X(0)-7,Y(f(a))+5,'f(a)',{s:14,c:FG_R,a:'end'});
     s+=trTx(X(0)-7,Y(b)+5,'b',{s:14,c:FG_O,a:'end'});
     s+=trTx(X(xb),Y(0)+18,'x mit f(x) = b',{s:14,c:FG_O});
-    s+=trTx(X(7.6),Y(f(7.6))+22,'f',{s:14,c:FG_B,a:'start'});
+    s+=trTx(X(7.6),Y(f(7.6))-12,'f',{s:14,c:FG_B,a:'start'});
     s+=trTx(10,272,'Funktionswert f(a) gesucht: hinauf und hinüber',{s:12,c:FG_R,a:'start',b:false});
     s+=trTx(10,290,'Stelle x gesucht: hinüber und hinunter',{s:12,c:FG_O,a:'start',b:false});
     return s}
@@ -10717,6 +10719,192 @@ ANIM.flverschieben={unter:'Zieh den Regler von links nach rechts. Der orange Tei
   const c2=animCtl(box);N.forEach((n,i)=>animBtn(c2,n,()=>{k=i;q=0;S.set(0);mal()}));mal()}};
 /* Ende patch191 */
 
+/* ---------- M2 Potenzen (patch192): ANIM.potkette. Kästchen a, Regler m und n, Knöpfe mal / durch / hoch ---------- */
+ANIM.potkette={unter:'Jedes Kästchen ist ein Faktor a. Verändere die beiden Hochzahlen.',init(box){
+  const {gd,pf,pd}=brBox(box);let k=0,m=3,n=2;const S=x=>sup(String(x)),W=26;
+  const reihe=(x,y,z,c,weg)=>{let s='';for(let i=0;i<z;i++){const u=x+i*W;s+=`<rect x="${u}" y="${y}" width="22" height="24" rx="4" fill="${c}" fill-opacity="${i<weg?.12:.28}" stroke="${c}" stroke-width="1.6"/>`+trTx(u+11,y+17,'a',{s:15,c:i<weg?'#90a4ae':'#222'})+(i<weg?svgL(u+2,y+22,u+20,y+2,QF_R,2.4):'')}return s};
+  function mal(){let s='',f='',t='';
+    if(k===0){const g=14,x=175-((m+n)*W-4+g)/2;s=reihe(x,44,m,QF_B,0)+reihe(x+m*W+g,44,n,QF_O,0)+trTx(x+m*W/2-2,34,'a'+S(m),{s:16,c:QF_B})+trTx(x+m*W+g+n*W/2-2,34,'a'+S(n),{s:16,c:QF_O})+trTx(x+m*W+g/2-2,62,'·',{s:18});
+      f=`a${S(m)} · a${S(n)} = a${S(m+n)}`;t=`Zähl die Kästchen: ${m} und ${n} sind zusammen ${m+n} Faktoren.`}
+    if(k===1){const w=Math.min(m,n),b=Math.max(m,n)*W-4,x=175-b/2;s=reihe(x+(b-m*W+4)/2,20,m,QF_B,w)+svgL(x-8,52,x+b+8,52,'#222',2)+reihe(x+(b-n*W+4)/2,60,n,QF_O,w);
+      const r=m-n;f=`a${S(m)} : a${S(n)} = a${S(r)}`;t=r>0?`Gekürzt werden ${w} Faktoren. Oben bleib${r===1?'t':'en'} ${r}.`:r===0?'Alles kürzt sich weg. Es bleibt 1, also ist a⁰ = 1.':`Gekürzt werden ${w} Faktoren. Unten bleib${r===-1?'t':'en'} ${-r}. Also ist a${S(r)} = 1 : a${r===-1?'':S(-r)}.`}
+    if(k===2){const x=175-(m*W-4)/2,N=Math.min(n,4);for(let i=0;i<N;i++)s+=reihe(x,8+i*28,m,i%2?QF_O:QF_B,0);
+      f=`(a${S(m)})${S(N)} = a${S(m*N)}`;t=`${N} ${N===1?'Reihe':'Reihen'} mit je ${m} Faktoren sind ${m*N} Faktoren.`}
+    gd.innerHTML=brSvg(350,122,s,f+'. '+t);pf.textContent=f;pd.textContent=t}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'m',1,6,1,m,v=>'m = '+v,v=>{m=+v;mal()});const c2=animCtl(box);c2.classList.add('par-sl');const S2=animSlider(c2,'n',1,6,1,n,v=>'n = '+v,v=>{n=+v;mal()});
+  const c3=animCtl(box);[['Multiplizieren',0],['Dividieren',1],['Potenz hoch n',2]].forEach(([t,i])=>animBtn(c3,t,()=>{k=i;if(k===2&&n>4){n=4;S2.set(4)}mal()}));mal()}};
+/* Ende patch192 */
+
+/* ---------- M2 Einheiten, Wurzeln, reelle Zahlen (patch193): Bilder gleit-, eh-, mb-wurzel, mb-rk, rk-; ANIM.wurzelzoom ---------- */
+function m2Bild(a){let s='';const R=(x,y,w,h,c,o)=>`<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}" fill-opacity="${o==null?.2:o}" stroke="${c}" stroke-width="1.6"/>`;
+  const zif=(L,ko,kn,hin)=>{const W=27,x0=150-L.length*W/2;L.forEach((z,i)=>{s+=trTx(x0+i*W+W/2,48,z,{s:23})});const X=k=>x0+k*W,y=54;const ri=kn>ko?1:-1;
+    for(let k=ko;k!==kn;k+=ri){const p=X(k),q=X(k+ri);s+=`<path d="M${f1(p)} ${y+4} Q${f1((p+q)/2)} ${y+24} ${f1(q)} ${y+4}" fill="none" stroke="${QF_O}" stroke-width="2"/>`}
+    s+=trTx(X(ko),52,',',{s:24,c:'#90a4ae'})+trTx(X(kn),52,',',{s:28,c:QF_R})+trTx(150,100,hin,{s:15})};
+  if(a==='gross')zif(['4','5','0','0','0'],5,1,'4 Stellen nach links: 4,5 · 10⁴');
+  if(a==='klein')zif(['0','0','0','0','3','2'],1,5,'4 Stellen nach rechts: 3,2 · 10⁻⁴');
+  if(a==='flaeche'){const u=15,x=75,y=10;for(let i=0;i<10;i++)for(let j=0;j<10;j++)s+=`<rect x="${x+i*u}" y="${y+j*u}" width="${u}" height="${u}" fill="${i===0&&j===9?QF_O:QF_B}" fill-opacity="${i===0&&j===9?.75:.12}" stroke="#7f8fb0" stroke-width="1"/>`;
+    s+=`<rect x="${x}" y="${y}" width="150" height="150" fill="none" stroke="#333" stroke-width="2"/>`+trTx(150,180,'1 m = 10 dm',{s:15})+trTx(248,90,'1 m',{s:15})+trTx(36,157,'1 dm²',{s:14,c:QF_O})}
+  if(a==='wuerfel'||a==='kante'){const n=a==='kante'?3:10,S=a==='kante'?96:130,x=a==='kante'?70:70,y=a==='kante'?46:56,d=a==='kante'?34:44;
+    const F=(P,c,o)=>`<polygon points="${P.map(p=>p.map(f1).join(',')).join(' ')}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="2" stroke-linejoin="round"/>`;
+    s+=F([[x,y],[x+S,y],[x+S,y+S],[x,y+S]],QF_B,.16)+F([[x,y],[x+d,y-d],[x+S+d,y-d],[x+S,y]],QF_B,.08)+F([[x+S,y],[x+S+d,y-d],[x+S+d,y+S-d],[x+S,y+S]],QF_B,.28);
+    if(a==='wuerfel'){for(let i=1;i<n;i++){const t=i/n,c='#7f8fb0';s+=svgL(x+S*t,y,x+S*t,y+S,c,.8)+svgL(x,y+S*t,x+S,y+S*t,c,.8)+svgL(x+S*t,y,x+S*t+d,y-d,c,.8)+svgL(x+d*t,y-d*t,x+S+d*t,y-d*t,c,.8)+svgL(x+S+d*t,y-d*t,x+S+d*t,y+S-d*t,c,.8)+svgL(x+S,y+S*t,x+S+d,y+S*t-d,c,.8)}
+      s+=R(x,y+S-13,13,13,QF_O,.8)+trTx(x-32,y+S-2,'1 dm³',{s:14,c:QF_O})+trTx(x+S/2,y+S+20,'10 dm',{s:15})+trTx(x+S+d+28,y+S/2-d/2,'10 dm',{s:15})}
+    else s+=trTx(x+S/2,y+S+22,'³√V',{s:17,c:QF_R})+trTx(x+S/2,y+S/2+7,'V',{s:20,c:QF_B})}
+  if(a==='wurzel')s+=R(95,14,100,100,QF_B,.16)+`<rect x="95" y="14" width="100" height="100" fill="none" stroke="#333" stroke-width="2.2"/>`+trTx(145,62,'Fläche',{s:15,c:QF_B})+trTx(145,82,'a',{s:20,c:QF_B})+trTx(145,136,'√a',{s:18,c:QF_R})+trTx(216,70,'√a',{s:18,c:QF_R});
+  if(a==='rk'){const f=(x,y,w,h,c,b,t,n)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${b}" stroke="${c}" stroke-width="2"/>`+trTx(x+10,y+24,t,{s:20,a:'start',c,h:0})+trTx(x+w-10,y+22,n,{s:13,a:'end',c,h:0});
+    s+=f(4,4,332,192,'#6c3483','#f5eef8','ℂ','i, 3 + 2i, √(−4)')+f(16,38,308,152,'#1f4e9e','#eaf1fb','ℝ','√2, π, −√5')+f(28,72,284,112,ZM_C.Q[0],ZM_C.Q[1],'ℚ','0,75; −1,2; 0,333…')+f(40,106,220,72,ZM_C.Z[0],ZM_C.Z[1],'ℤ','…, −2, −1')+f(52,138,160,34,ZM_C.N[0],ZM_C.N[1],'ℕ','0, 1, 2, …')}
+  if(a==='gerade'){const X=v=>175+v*40,y=60;s+=svgL(10,y,338,y,'#333',2.2)+gzPfeil(330,344,y,'#333');for(let v=-4;v<=4;v++)s+=svgL(X(v),y-6,X(v),y+6,'#333',1.8)+trTx(X(v),y+24,String(v).replace('-','−'),{s:13});
+    [[-2.236,'−√5',QF_R],[0.5,'0,5',QF_G],[1.414,'√2',QF_R],[3.1416,'π',QF_R],[-3.5,'−3,5',QF_G]].forEach(([v,t,c])=>{s+=`<circle cx="${f1(X(v))}" cy="${y}" r="5.5" fill="${c}"/>`+trTx(X(v),y-15,t,{s:15,c})});
+    s+=trTx(100,112,'grün: rational',{s:14,c:QF_G})+trTx(250,112,'rot: irrational',{s:14,c:QF_R})}
+  if(a==='ebene'){const X=v=>130+v*36,Y=v=>130-v*36;for(let v=-3;v<=4;v++)s+=svgL(X(v),12,X(v),190,'#e3e7ef',1);for(let v=-1;v<=3;v++)s+=svgL(16,Y(v),286,Y(v),'#e3e7ef',1);
+    s+=svgL(14,Y(0),288,Y(0),'#333',2)+svgL(X(0),194,X(0),10,'#333',2);for(const v of [-3,-2,-1,1,2,3,4])s+=trTx(X(v),Y(0)+18,String(v).replace('-','−'),{s:13});s+=trTx(X(0)-14,Y(1)+5,'i',{s:15,c:QF_O})+trTx(X(0)-16,Y(2)+5,'2i',{s:15,c:QF_O})+trTx(X(0)-16,Y(3)+5,'3i',{s:15,c:QF_O})+trTx(X(0)-16,Y(-1)+5,'−i',{s:15,c:QF_O});
+    s+=svgL(X(3),Y(0),X(3),Y(2),QF_R,2,'5 4')+svgL(X(0),Y(2),X(3),Y(2),QF_R,2,'5 4')+`<circle cx="${X(3)}" cy="${Y(2)}" r="6" fill="${QF_R}"/>`+trTx(X(3)+4,Y(2)-13,'z = 3 + 2i',{s:15,c:QF_R})+trTx(262,Y(0)-9,'reell',{s:13})}
+  return s}
+ANIM.wurzelzoom={unter:'Bei jedem Schritt wird der Abschnitt zehnmal vergrößert. √2 liegt immer irgendwo zwischen zwei Strichen.',init(box){
+  const {gd,pf,pd}=brBox(box);let k=0;const w=Math.SQRT2;
+  function mal(){const e=10**-k,a=Math.floor(w/e+1e-9)*e-(k?0:1),A=k?Math.floor(w*10**(k-1)+1e-9)/10**(k-1):0,sch=k?10**-k:1,n=k?10:3,X=v=>30+(v-A)/(sch*n)*290,D=v=>v.toFixed(k).replace('.',',');let s=svgL(16,70,334,70,'#333',2.2);
+    const u=Math.floor(w/sch+1e-9)*sch,o=u+sch;s+=`<rect x="${f1(X(u))}" y="58" width="${f1(X(o)-X(u))}" height="24" fill="${QF_O}" fill-opacity=".25"/>`;
+    for(let i=0;i<=n;i++){const v=A+i*sch;s+=svgL(X(v),60,X(v),80,'#333',2);if(!k||i===0||i===n)s+=trTx(X(v),104,D(v),{s:14})}
+    if(k)s+=trTx(Math.max(30,X(u)-14),k&&Math.abs(X(u)-30)<44?126:104,D(u),{s:14,c:QF_O})+trTx(Math.min(316,X(o)+16),X(o)>262?126:104,D(o),{s:14,c:QF_O});
+    s+=svgL(X(w),44,X(w),82,QF_R,2.6)+trTx(X(w),34,'√2',{s:18,c:QF_R});
+    gd.innerHTML=brSvg(350,136,s,`√2 liegt zwischen ${D(u)} und ${D(o)}`);pf.textContent=`${D(u)} < √2 < ${D(o)}`;
+    const Q=v=>String(+(v*v).toFixed(2*k)).replace('.',',');pd.textContent=`Probe: ${D(u)}² = ${Q(u)} ist zu klein, ${D(o)}² = ${Q(o)} ist zu groß.`;bt.textContent=k<5?'▶ Hineinzoomen':'↺ Neu'}
+  const c=animCtl(box);const bt=animBtn(c,'▶ Hineinzoomen',()=>{k=k<5?k+1:0;mal()});bt.classList.add('pri');mal()}};
+/* Ende patch193 */
+
+/* ---------- M2 Binomische Formeln (patch194): biBild, ANIM.binplus, ANIM.binminus, ANIM.bindiff ---------- */
+function biFl(x,y,w,h,c,o,t,d){return `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8"${d?' stroke-dasharray="5 4"':''}/>`+(t?trTx(x+w/2,y+h/2+6,t,{s:16,c}):'')}
+function biBild(k,n){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'}),G='#90a4ae';
+  if(k==='kk'){const x=60,y=30,b=120,c=80,h=62,i=44;return biFl(x,y,b,h,QF_B,.2,'a · c')+biFl(x+b,y,c,h,QF_O,.2,'a · d')+biFl(x,y+h,b,i,QF_G,.2,'b · c')+biFl(x+b,y+h,c,i,QF_R,.2,'b · d')+L(x+b/2,22,'c')+L(x+b+c/2,22,'d')+L(44,y+h/2+6,'a')+L(44,y+h+i/2+6,'b')}
+  if(k==='zahl'){const x=60,y=30,b=120,c=60,h=84,i=42;return biFl(x,y,b,h,QF_B,.2,'x²')+biFl(x+b,y,c,h,QF_O,.2,'2x')+biFl(x,y+h,b,i,QF_G,.2,'3x')+biFl(x+b,y+h,c,i,QF_R,.2,'6')+L(x+b/2,22,'x')+L(x+b+c/2,22,'2')+L(44,y+h/2+6,'x')+L(44,y+h+i/2+6,'3')}
+  if(k==='raum'){const x=70,y=28,a=112,b=34;return biFl(x,y,a+b,a+b,QF_O,.16,'',1)+biFl(x,y,a,a,QF_B,.2,'100 m²')+L(x+a/2,20,'10 m')+L(x+a+b/2+4,20,'3 m')+L(40,y+a/2+6,'10 m')+L(44,y+a+b/2+6,'3 m')}
+  if(k==='rahmen'){const x=80,y=14,a=140,b=22;return biFl(x,y,a,a,QF_O,.22)+biFl(x+b,y+b,a-2*b,a-2*b,QF_W,.3)+trTx(x+a/2,y+a/2+2,'Becken',{s:15,c:QF_B})+trTx(x+a/2,y+a/2+21,'x · x',{s:15,c:QF_B})+trTx(x+a/2,y+16,'1 m',{s:14})+trTx(x+a+30,y+a/2+5,'Weg',{s:15,c:QF_O})}
+  if(k==='plus'){const a=105,b=45,x=110,y=30;s=biFl(x,y,a,a,QF_B,.22,'a²')+L(x+a/2,22,'a')+L(94,y+a/2+6,'a');
+    if(n>0)s+=biFl(x+a,y,b,a,QF_O,.25,'a·b')+biFl(x,y+a,a,b,QF_O,.25,'a·b')+L(x+a+b/2,22,'b')+L(94,y+a+b/2+6,'b');if(n>1)s+=biFl(x+a,y+a,b,b,QF_R,.3,'b²');return s}
+  if(k==='minus'){const a=150,b=45,x=110,y=12,c=a-b;s=biFl(x,y,a,a,QF_B,n?.0:.22,n?'':'a²')+(n<3?L(94,y+a/2+6,'a'):'')+(n<2?L(x+(n?c/2:a/2),y+a+19,n?'a − b':'a'):'');if(n===0)return s;
+    s+=biFl(x,y,c,n===1?a:c,QF_B,.22,n===3?'(a − b)²':'');s+=biFl(x+c,y,b,a,QF_O,.25,n<2?'a·b':'')+(n>1?L(x+c+b/2,y+c/2+6,'a·b',QF_O):'');if(n===1)return s+L(x+c+b/2,y+a+19,'b');
+    s+=biFl(x,y+c,a,b,QF_O,.25)+trTx(x+c/2,y+c+b/2+6,'a·b',{s:16,c:QF_O})+biFl(x+c,y+c,b,b,QF_R,.35,'b²');
+    s+=L(x+c+b/2,y+a+19,'b')+L(x+c/2,y+a+19,'a − b')+(n===3?L(84,y+c/2+6,'a − b')+L(96,y+c+b/2+6,'b'):'');return s}
+  if(k==='diff'){const a=106,b=42,x=110,y=28,c=a-b;s=L(x-16,y+a/2+6,'a');
+    if(n===0)return s+biFl(x,y,a,a,QF_B,.22)+trTx(x+44,y+46,'a²',{s:17,c:QF_B})+biFl(x+c,y+c,b,b,QF_R,.3,'b²')+L(x+a/2,20,'a')+L(x+a+14,y+c+b/2+6,'b');
+    s+=biFl(x,y,c,a,QF_B,.22)+biFl(x+c,y+c,b,b,G,0,'',1);
+    if(n===1)return s+biFl(x+c,y,b,c,QF_B,.22)+L(x+a/2,20,'a')+L(x+a+14,y+c+b/2+6,'b')+L(x+a+28,y+c/2+6,'a − b')+L(x+c/2,y+a+19,'a − b');
+    if(n===2)return s+biFl(x+c,y,b,c,QF_O,.4)+L(x+c/2,20,'a − b')+L(x+c+b/2+4,20,'b')+L(x+a+28,y+c/2+6,'a − b');
+    return s+biFl(x+c,y,b,c,G,0,'',1)+biFl(x,y+a,c,b,QF_O,.4)+L(x+c/2,20,'a − b')+L(x-16,y+a+b/2+6,'b')+svgL(x+a+12,y,x+a+12,y+a+b,QF_R,2)+svgL(x+a+7,y,x+a+17,y,QF_R,2)+svgL(x+a+7,y+a+b,x+a+17,y+a+b,QF_R,2)+L(x+a+42,y+(a+b)/2+6,'a + b',QF_R)}
+  return s}
+function biAnim(k,S){return{unter:'Geh Schritt für Schritt weiter.',init(box){const {gd,pf,pd}=brBox(box);let n=0;
+  function mal(){gd.innerHTML=brSvg(350,196,biBild(k,n),S[n][0]+'. '+S[n][1]);pf.textContent=S[n][0];pd.textContent=S[n][1];bt.textContent=n<S.length-1?'▶ Weiter':'↺ Neu'}
+  const bt=animBtn(animCtl(box),'▶ Weiter',()=>{n=(n+1)%S.length;mal()});bt.classList.add('pri');mal()}}}
+ANIM.binplus=biAnim('plus',[['a²','Ein Quadrat mit der Seite a. Jede Seite wird jetzt um b länger.'],['a² + a·b + a·b','Rechts und unten kommt je ein Streifen dazu, jeder ist a · b groß. In der Ecke fehlt noch etwas.'],['(a + b)² = a² + 2ab + b²','Die Ecke ist ein kleines Quadrat b². Jetzt ist das große Quadrat vollständig.']]);
+ANIM.binminus=biAnim('minus',[['a²','Ein Quadrat mit der Seite a. Jede Seite soll um b kürzer werden.'],['a² − a·b','Rechts kommt ein Streifen weg, er ist a · b groß.'],['a² − a·b − a·b','Unten kommt auch ein Streifen weg. Achtung: Die rote Ecke b² wurde damit zweimal abgezogen.'],['(a − b)² = a² − 2ab + b²','Darum zählt man b² einmal dazu. Übrig bleibt das blaue Quadrat.']]);
+ANIM.bindiff=biAnim('diff',[['a² und b²','Vom Quadrat a² wird in der Ecke das kleine Quadrat b² weggeschnitten.'],['a² − b²','So sieht der Rest aus. Wie groß ist er?'],['a² − b²','Schneide das orange Stück ab.'],['a² − b² = (a + b) · (a − b)','Dreh es und leg es unten an. Es ist ein Rechteck mit den Seiten a + b und a − b geworden.']]);
+/* Ende patch194 */
+
+/* ---------- M2 Formeln umformen und deuten (patch195): ANIM.formelfaktor, foBild ---------- */
+function foPf(x1,y1,x2,y2,c){const l=Math.hypot(x2-x1,y2-y1),u=(x2-x1)/l,v=(y2-y1)/l;return svgL(x1,y1,x2-u*7,y2-v*7,c,2.4)+`<path d="M${f1(x2)} ${f1(y2)} L${f1(x2-u*11-v*5.5)} ${f1(y2-v*11+u*5.5)} L${f1(x2-u*11+v*5.5)} ${f1(y2-v*11-u*5.5)} Z" fill="${c}"/>`}
+function foBild(a){let s='';const K=(x,y,w,t)=>`<rect x="${x-w/2}" y="${y-19}" width="${w}" height="38" rx="9" fill="${QF_B}" fill-opacity=".12" stroke="#333" stroke-width="1.8"/>`+trTx(x,y+7,t,{s:19});
+  const reihe=(T,H,R)=>{const X=[38,175,312],y=74;T.forEach((t,i)=>s+=K(X[i],y,i===1&&t.length>3?70:52,t));for(let i=0;i<2;i++){const l=X[i]+(i===1&&T[1].length>3?37:28),r=X[i+1]-(i===0&&T[1].length>3?37:28);s+=foPf(l,y-10,r,y-10,QF_G)+trTx((l+r)/2,y-23,H[i],{s:15,c:QF_G})+foPf(r,y+10,l,y+10,QF_R)+trTx((l+r)/2,y+34,R[i],{s:15,c:QF_R})}
+    return s+trTx(175,20,'einsetzen',{s:14,c:QF_G})+trTx(175,136,'umformen',{s:14,c:QF_R})};
+  if(a==='kette')return reihe(['r','r²','A'],['hoch 2','· π'],['√',': π']);
+  if(a==='kette2')return reihe(['n','p · n','K'],['· p','+ G'],[': p','− G']);
+  if(a==='pizza'){const P=(x,r,t,u)=>`<circle cx="${x}" cy="82" r="${r}" fill="#f6c667" stroke="#a9661c" stroke-width="4"/>`+[0,1,2,3,4,5,6].map(i=>{const w=i*2.4,q=r*(.25+.4*((i*37%10)/10));return `<circle cx="${f1(x+q*Math.cos(w))}" cy="${f1(82+q*Math.sin(w))}" r="${f1(r*.13)}" fill="#c0392b" fill-opacity=".85"/>`}).join('')+trTx(x,174,t,{s:15})+trTx(x,194,u,{s:15,c:QF_B});return P(80,34,'20 cm','6 €')+P(230,68,'40 cm','12 €')}
+  if(a==='sat')return `<circle cx="150" cy="96" r="82" fill="none" stroke="#7f8fb0" stroke-width="2" stroke-dasharray="6 5"/><circle cx="150" cy="96" r="36" fill="${QF_W}" fill-opacity=".35" stroke="${QF_B}" stroke-width="2"/>`+svgL(150,96,208,38,QF_R,2.4)+`<circle cx="150" cy="96" r="3.5" fill="#333"/><rect x="200" y="32" width="16" height="12" fill="#333"/>`+trTx(192,82,'r',{s:18,c:QF_R})+trTx(146,121,'Erde',{s:15,c:QF_B})+trTx(262,36,'Satellit',{s:15});
+  return s}
+ANIM.formelfaktor={unter:'Wähl eine Formel. Dann verändere den Faktor.',init(box){const {gd,pf,pd}=brBox(box);let k=0,q=2;const Z=v=>String(+v.toFixed(2)).replace('.',',');
+  const F=[['s = v · t','v','s',1,'s = v · t'],['A = r² · π','r','A',2,'A = r² · π'],['V = a³','a','V',3,'V = a³'],['t = s : v','v','t',-1,'t = s : v']];
+  function mal(){const [f,x,y,e]=F[k],w=q**e,U=e===3?5.4:e===2?16:e===-1?90:36,B=(yy,t,l,c)=>trTx(30,yy+17,t,{s:16,c})+`<rect x="52" y="${yy}" width="${f1(l)}" height="24" rx="3" fill="${c}" fill-opacity=".3" stroke="${c}" stroke-width="1.8"/>`;
+    const L=(yy,v,l)=>trTx(62+l,yy+17,'· '+Z(v),{s:15,a:'start'}),a0=36;
+    let s=trTx(175,18,`vorher und nachher: ${x}`,{s:14,c:QF_B})+B(28,x,a0,QF_B)+B(58,x,a0*q,QF_B)+L(58,q,a0*q)+svgL(14,96,336,96,'#cfd6e4',1.4)+trTx(175,116,`vorher und nachher: ${y}`,{s:14,c:QF_O})+B(126,y,U,QF_O)+B(156,y,U*w,QF_O)+L(156,w,U*w);
+    gd.innerHTML=brSvg(350,190,s,`${f}: ${x} mal ${Z(q)}, ${y} mal ${Z(w)}`);pf.textContent=`${f}`;
+    const h=e===1?Z(q):e>1?`${Z(q)}${sup(String(e))} = ${Z(w)}`:`1 : ${Z(q)} ${Math.abs(w-+w.toFixed(2))<1e-9?'=':'≈'} ${Z(w)}`;pd.textContent=q===1?`${x} bleibt gleich, also bleibt auch ${y} gleich.`:`${x} wird mit ${Z(q)} multipliziert. Dann wird ${y} mit ${h} multipliziert.`}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Faktor',1,3.5,0.5,q,v=>'Faktor '+Z(+v),v=>{q=+v;mal()});
+  const c2=animCtl(box);F.forEach((r,i)=>animBtn(c2,r[0],()=>{k=i;mal()}));mal()}};
+/* Ende patch195 */
+
+/* ---------- M2 Ungleichungen (patch196): unStrahl, unBild, ANIM.unglprobe, ANIM.unglmal ---------- */
+/* Lösungsbereich auf der Zahlengeraden: von/bis null = unendlich, vz/bz true = Randpunkt gehört dazu */
+function unStrahl(X,y,x0,x1,von,bis,vz,bz,c){const a=von==null?x0:X(von),b=bis==null?x1:X(bis);let s=svgL(a,y,b,y,c,6);const pf=(x,r)=>`<path d="M${f1(x)} ${y}l${-r*12} -8v16z" fill="${c}"/>`;if(von==null)s+=pf(a-4,-1);if(bis==null)s+=pf(b+4,1);
+  const k=(x,z)=>`<circle cx="${f1(x)}" cy="${y}" r="6.5" fill="${z?c:'#fff'}" stroke="${c}" stroke-width="2.6"/>`;return s+(von==null?'':k(a,vz))+(bis==null?'':k(b,bz))}
+function unLinie(X,y,x0,x1,m,n,w){let s=svgL(x0-8,y,x1+8,y,'#333',2);for(let v=m;v<=n;v++)s+=svgL(X(v),y-5,X(v),y+5,'#333',1.6)+(w&&v%w?'':trTx(X(v),y+24,abZ(v),{s:13}));return s}
+function unBild(a){let s='';
+  if(a==='mb'){const X=v=>190+v*42,Z=(i,t,...r)=>{const y=26+i*44;s+=trTx(52,y+6,t,{s:16})+svgL(108,y,330,y,'#333',1.8)+unStrahl(X,y,112,326,...r,QF_G);if(r[0]!=null)s+=trTx(X(r[0]),y+25,'a',{s:15});if(r[1]!=null)s+=trTx(X(r[1]),y+25,'b',{s:15})};
+    Z(0,'[a; b]',-1,2,true,true);Z(1,'(a; b)',-1,2,false,false);Z(2,'[a; ∞)',-1,null,true,false);Z(3,'(−∞; b)',null,2,false,false);return s}
+  const X=v=>175+v*28;
+  if(a==='groesser')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,2,null,false,false,QF_G)+trTx(X(3.5),34,'x > 2',{s:16,c:QF_G});
+  if(a==='kleinergl')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,null,3,false,true,QF_G)+trTx(X(0),34,'x ≤ 3',{s:16,c:QF_G});
+  if(a==='zwei')return unLinie(X,92,14,336,-5,5)+unStrahl(X,26,20,330,-2,null,false,false,QF_B)+unStrahl(X,54,20,330,null,3,false,true,QF_O)+unStrahl(X,92,20,330,-2,3,false,true,QF_G)+trTx(38,31,'x > −2',{s:15,c:QF_B})+trTx(310,59,'x ≤ 3',{s:15,c:QF_O});
+  if(a==='frage')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,-3,1,true,false,QF_G);
+  if(a==='frage2')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,-1,null,true,false,QF_G);
+  return s}
+ANIM.unglprobe={unter:'Setz mit dem Regler verschiedene Zahlen ein. Grün heißt: Die Ungleichung stimmt.',init(box){const {gd,pf,pd}=brBox(box);let x=0,g=0,P={};const Z=v=>String(v).replace('.',',').replace('-','−'),X=v=>40+(v+1)*30;
+  const ok=v=>g?2*v+3<=11:2*v+3<11;
+  function mal(){P[x]=1;const o=ok(x),z=g?'≤':'<',l=2*x+3;let s=unLinie(X,66,30,320,-1,8);Object.keys(P).forEach(k=>{const v=+k,c=ok(v)?QF_G:QF_R;s+=`<circle cx="${f1(X(v))}" cy="66" r="6" fill="${c}"/>`});s+=trTx(X(x),42,'x = '+Z(x),{s:15,c:o?QF_G:QF_R})+svgL(X(x),47,X(x),58,o?QF_G:QF_R,2);
+    const n=Object.keys(P).length;if(n>=19)s+=unStrahl(X,120,34,322,null,4,false,!!g,QF_G)+trTx(X(6.4),126,g?'x ≤ 4':'x < 4',{s:16,c:QF_G});else s+=trTx(175,124,`noch ${19-n} Zahlen bis zum ganzen Bild`,{s:14,b:false});
+    gd.innerHTML=brSvg(350,140,s,`2x + 3 ${z} 11 für x = ${Z(x)}: ${o?'stimmt':'stimmt nicht'}`);pf.textContent=`2 · ${x<0?'('+Z(x)+')':Z(x)} + 3 = ${Z(l)}   und   ${Z(l)} ${z} 11 ${o?'stimmt ✓':'stimmt nicht ✗'}`;pd.textContent=x===4?(g?'Bei ≤ gehört die Grenze 4 dazu.':'Bei < gehört die Grenze 4 nicht dazu.'):`Gesucht sind alle x mit 2x + 3 ${z} 11.`}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'x',-1,8,0.5,x,v=>'x = '+Z(+v),v=>{x=+v;mal()});
+  const c2=animCtl(box);const al=animBtn(c2,'Alle einsetzen',()=>{for(let v=-1;v<=8;v+=.5)P[v]=1;mal()});al.classList.add('pri');const b2=animBtn(c2,'Mit ≤ statt <',()=>{g=1-g;b2.textContent=g?'Mit < statt ≤':'Mit ≤ statt <';mal()});mal()}};
+ANIM.unglmal={unter:'Wähl eine Rechnung und schau, ob die Reihenfolge der beiden Zahlen gleich bleibt.',init(box){const {gd,pf,pd}=brBox(box);const X=v=>175+v*14.6,F=[['+ 3',v=>v+3],['− 6',v=>v-6],['· 2',v=>v*2],['· (−1)',v=>-v],['· (−2)',v=>-2*v]],N=['+ 3','− 6','· 2','· (−1)','· (−2)'];let k=-1;const pt=(v,y,t,c)=>`<circle cx="${f1(X(v))}" cy="${y}" r="6.5" fill="${c}"/>`+trTx(X(v),y-13,t,{s:15,c});
+  function mal(){let s=unLinie(X,44,14,336,-10,10,5)+pt(2,44,'2',QF_B)+pt(5,44,'5',QF_O);if(k<0){pf.textContent='2 < 5';pd.textContent='2 liegt links von 5, also ist 2 kleiner.';s+=trTx(175,124,'?',{s:26,c:'#90a4ae'})}
+    else{const a=F[k][1](2),b=F[k][1](5),d=a>b;s+=foPf(X(2),54,X(a),112,'#a8b6cf')+foPf(X(5),54,X(b),112,'#a8b6cf')+unLinie(X,138,14,336,-10,10,5)+pt(a,138,abZ(a),QF_B)+pt(b,138,abZ(b),QF_O);pf.textContent=`${abZ(a)} ${d?'>':'<'} ${abZ(b)}`;pd.textContent=d?'Die beiden Zahlen haben die Plätze getauscht. Das Zeichen dreht sich um!':'Die Reihenfolge ist gleich geblieben, das Zeichen auch.'}
+    gd.innerHTML=brSvg(350,170,s,'2 < 5. '+pf.textContent)}
+  const c=animCtl(box);N.forEach((t,i)=>animBtn(c,t,()=>{k=i;mal()}));mal()}};
+/* Ende patch196 */
+
+/* ---------- M2 Satz des Pythagoras (patch197): pyBild, ANIM.pythwinkel, ANIM.pythbeweis ---------- */
+function pyQuad(P,Q,c,t,o){const dx=Q[0]-P[0],dy=Q[1]-P[1],R=[Q[0]+dy,Q[1]-dx],S=[P[0]+dy,P[1]-dx];return `<polygon points="${[P,Q,R,S].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${c}" fill-opacity="${o||.22}" stroke="${c}" stroke-width="1.8"/>`+(t?trTx((P[0]+R[0])/2,(P[1]+R[1])/2+6,t,{s:16,c}):'')}
+function pyTri(P,c,o){return `<polygon points="${P.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8" stroke-linejoin="round"/>`}
+function pyBild(a){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'});
+  if(a==='mb'){const C=[120,152],A=[204,152],B=[120,89];return pyQuad(A,C,QF_B,'b²')+pyQuad(C,B,QF_O,'a²')+pyQuad(B,A,QF_G,'c²')+pyTri([A,B,C],'#fff',1)+gmRecht(C,A,B)+L(162,147,'b',QF_B)+L(131,127,'a',QF_O)+L(172,114,'c',QF_G)}
+  if(a==='park')return biFl(40,20,200,120,QF_G,.16)+svgL(40,140,240,140,QF_B,4)+svgL(240,140,240,20,QF_B,4)+svgL(40,140,240,20,QF_R,3.4,'8 5')+L(140,164,'40 m',QF_B)+L(268,86,'30 m',QF_B)+trTx(104,58,'Abkürzung',{s:15,c:QF_R})+`<circle cx="40" cy="140" r="5" fill="#333"/><circle cx="240" cy="20" r="5" fill="#333"/>`;
+  if(a==='diag')return gmP([[40,110],[170,110],[170,30],[40,30]],{r:[0],s:['a','','','']})+svgL(40,110,170,30,QF_R,2.6)+L(98,62,'d',QF_R)+L(186,75,'b')+gmP([[226,110],[306,110],[306,30],[226,30]],{r:[0],s:['a','','','']})+svgL(226,110,306,30,QF_R,2.6)+L(258,64,'d',QF_R)+L(320,75,'a');
+  if(a==='gleich')return gmP([[40,132],[200,132],[120,24]],{})+svgL(120,24,120,132,QF_R,2.6,'6 4')+gmRecht([120,132],[200,132],[120,24])+L(108,92,'h',QF_R)+L(172,72,'b')+L(68,72,'b')+L(160,154,'c : 2',QF_O)+L(80,154,'c : 2',QF_O);
+  if(a==='quader'||a==='quader2'){const x=50,y=150,w=150,h=78,d=[58,-38],P=(i,j,k)=>[x+i*w+j*d[0],y+j*d[1]-k*h],l=(p,q,c,b,z)=>svgL(p[0],p[1],q[0],q[1],c,b,z);const O=P(0,0,0),A=P(1,0,0),B=P(1,1,0),D=P(0,1,0),E=P(0,0,1),F=P(1,0,1),G=P(1,1,1),H=P(0,1,1);
+    s+=pyTri([O,B,G],QF_O,.16)+l(O,A,'#333',2)+l(A,B,'#333',2)+l(A,F,'#333',2)+l(B,G,'#333',2)+l(E,F,'#333',2)+l(F,G,'#333',2)+l(G,H,'#333',2)+l(H,E,'#333',2)+l(O,E,'#333',2)+l(O,D,'#7f8fb0',1.6,'5 4')+l(D,B,'#7f8fb0',1.6,'5 4')+l(D,H,'#7f8fb0',1.6,'5 4')+l(O,B,QF_O,2.6)+l(O,G,QF_R,3);
+    const t=a==='quader'?['a','b','c']:['4 m','3 m','h'];return s+L(x+w/2,y+21,t[0])+L(x+w+d[0]/2+22,y+d[1]/2+14,t[1])+L(x+w+d[0]+20,y+d[1]-h/2+6,t[2])+L(152,143,'e',QF_O)+L(106,106,'d',QF_R)}
+  if(a==='punkte'){const u=26,X=x=>40+x*u,Y=y=>160-y*u;for(let i=0;i<=7;i++)s+=svgL(X(i),Y(0),X(i),Y(5.4),'#dfe5ea',1);for(let j=0;j<=5;j++)s+=svgL(X(0),Y(j),X(7.4),Y(j),'#dfe5ea',1);s+=svgL(X(-.4),Y(0),X(7.7),Y(0),'#333',2)+svgL(X(0),Y(-.4),X(0),Y(5.6),'#333',2);for(let i=1;i<=7;i++)s+=trTx(X(i),Y(0)+17,String(i),{s:12,b:false});for(let j=1;j<=5;j++)s+=trTx(X(0)-11,Y(j)+4,String(j),{s:12,b:false});
+    return s+svgL(X(2),Y(1),X(6),Y(1),QF_B,2.6)+svgL(X(6),Y(1),X(6),Y(4),QF_O,2.6)+svgL(X(2),Y(1),X(6),Y(4),QF_R,3)+gmRecht([X(6),Y(1)],[X(2),Y(1)],[X(6),Y(4)])+`<circle cx="${X(2)}" cy="${Y(1)}" r="5" fill="#333"/><circle cx="${X(6)}" cy="${Y(4)}" r="5" fill="#333"/>`+L(X(2)-13,Y(1)+5,'P')+L(X(6)+13,Y(4)-4,'Q')+L(X(4),Y(1)+19,'4',QF_B)+L(X(6)+14,Y(2.5)+6,'3',QF_O)+L(X(3.7),Y(2.8),'?',QF_R)}
+  if(a==='seil')return gmP([[40,122],[200,122],[200,26]],{r:[1]})+L(120,144,'4')+L(216,80,'3')+L(108,68,'5')+[1,2,3].map(i=>`<circle cx="${40+i*40}" cy="122" r="3.5" fill="${QF_R}"/>`).join('')+[1,2].map(i=>`<circle cx="200" cy="${122-i*32}" r="3.5" fill="${QF_R}"/>`).join('')+[1,2,3,4].map(i=>`<circle cx="${40+i*32}" cy="${f1(122-i*19.2)}" r="3.5" fill="${QF_R}"/>`).join('')+[[40,122],[200,122],[200,26]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" fill="${QF_R}"/>`).join('');
+  return s}
+ANIM.pythwinkel={unter:'Verändere den Winkel zwischen den blauen und orangen Seiten. Sie bleiben 4 und 3 lang.',init(box){const {gd,pf,pd}=brBox(box);let w=60;const u=18;
+  function mal(){const C=[150,160],r=w*Math.PI/180,A=[C[0]+4*u,C[1]],B=[C[0]+3*u*Math.cos(r),C[1]-3*u*Math.sin(r)],c2=25-24*Math.cos(r);let s=pyQuad(A,C,QF_B,'16')+pyQuad(C,B,QF_O,'9')+pyQuad(B,A,QF_G,String(+c2.toFixed(1)).replace('.',','))+pyTri([A,B,C],'#fff',.9)+(w===90?gmRecht(C,A,B):gmBogen(C,A,B,20,'',QF_R));
+    gd.innerHTML=brSvg(350,244,s,`Winkel ${w}°: Quadrate 16, 9 und ${c2.toFixed(1)}`);const z=w===90?'=':c2<25?'>':'<';pf.textContent=`Winkel ${w}°: 16 + 9 ${z} ${String(+c2.toFixed(1)).replace('.',',')}`;pd.textContent=w===90?'Genau beim rechten Winkel sind die beiden kleinen Quadrate zusammen so groß wie das grüne.':w<90?'Das grüne Quadrat ist kleiner als die beiden anderen zusammen.':'Das grüne Quadrat ist größer als die beiden anderen zusammen.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Winkel',50,130,5,w,v=>'Winkel '+v+'°',v=>{w=+v;mal()});mal()}};
+ANIM.pythbeweis={unter:'Die vier Dreiecke sind immer gleich groß. Sie werden nur verschoben.',init(box){const {gd,pf,pd}=brBox(box);let q=0;const a=60,b=100,x=95,y=12,S=a+b;
+  const D=[[[0,0],[b,0],[0,a]],[[b,0],[S,0],[S,b]],[[S,b],[S,S],[a,S]],[[a,S],[0,S],[0,a]]],V=[[0,0],[0,a],[-a,-b],[b,0]];
+  function mal(){const P=D.map((t,i)=>t.map(p=>[x+p[0]+V[i][0]*q,y+p[1]+V[i][1]*q]));let s=`<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="${q===0?QF_G:'#fff'}" fill-opacity=".22" stroke="#333" stroke-width="2"/>`;
+    if(q===1)s+=biFl(x+b,y,a,a,QF_O,.25,'a²')+biFl(x,y+a,b,b,QF_B,.25,'b²');P.forEach(t=>s+=pyTri(t,'#cfd8e8',.95));if(q===0)s+=trTx(x+S/2,y+S/2+6,'c²',{s:20,c:QF_G})+trTx(x+b/2+4,y+16,'b',{s:15})+trTx(x+12,y+a/2,'a',{s:15});
+    gd.innerHTML=brSvg(350,186,s,q===0?'Vier Dreiecke im großen Quadrat, frei bleibt c²':'Die Dreiecke sind verschoben');pf.textContent=q===0?'Frei bleibt c²':q===1?'Frei bleibt a² + b²':'…';pd.textContent=q===0?'Im großen Quadrat liegen vier gleiche rechtwinkelige Dreiecke. In der Mitte bleibt ein Quadrat mit der Seite c frei.':q===1?'Das große Quadrat ist gleich geblieben, die vier Dreiecke auch. Also ist die freie Fläche gleich groß: a² + b² = c².':'Nur die Dreiecke bewegen sich.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');const SL=animSlider(cl,'Verschieben',0,1,0.05,0,v=>Math.round(v*100)+' %',v=>{q=+v;mal()});const c2=animCtl(box);const bt=animBtn(c2,'▶ Dreiecke verschieben',()=>{q=q===1?0:1;SL.set(q);mal();bt.textContent=q?'↺ Zurück':'▶ Dreiecke verschieben'});bt.classList.add('pri');mal()}};
+/* Ende patch197 */
+
+/* ---------- M2 Kreis und Körper (patch198): kkBild, ANIM.kreisteile, ANIM.kegelfuellen ---------- */
+function kkEl(x,y,rx,ry,c,o){return `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8"/>`}
+function kkZyl(x,y,r,h,c,o){const e=r*.28;return `<path d="M${x-r} ${y-h} v${h} a${r} ${f1(e)} 0 0 0 ${2*r} 0 v${-h}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8"/><path d="M${x-r} ${y} a${r} ${f1(e)} 0 0 1 ${2*r} 0" fill="none" stroke="#7f8fb0" stroke-width="1.5" stroke-dasharray="4 4"/>`+kkEl(x,y-h,r,f1(e),c,o)}
+function kkKeg(x,y,r,h,c,o){const e=r*.28;return `<path d="M${x-r} ${y} a${r} ${f1(e)} 0 0 0 ${2*r} 0 L${x} ${y-h} Z" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8" stroke-linejoin="round"/><path d="M${x-r} ${y} a${r} ${f1(e)} 0 0 1 ${2*r} 0" fill="none" stroke="#7f8fb0" stroke-width="1.5" stroke-dasharray="4 4"/>`}
+function kkKug(x,y,r,c,o){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8"/><path d="M${x-r} ${y} a${r} ${f1(r*.28)} 0 0 0 ${2*r} 0" fill="none" stroke="#333" stroke-width="1.4"/><path d="M${x-r} ${y} a${r} ${f1(r*.28)} 0 0 1 ${2*r} 0" fill="none" stroke="#7f8fb0" stroke-width="1.4" stroke-dasharray="4 4"/>`}
+function kkPyr(x,y,b,h,c,o){const d=[b*.42,-b*.26],A=[x-b*.7,y],B=[A[0]+b,y],C=[B[0]+d[0],y+d[1]],D=[A[0]+d[0],y+d[1]],S=[(A[0]+C[0])/2,(A[1]+C[1])/2-h];return pyTri([A,B,S],c,o)+pyTri([B,C,S],c,o)+svgL(A[0],A[1],D[0],D[1],'#7f8fb0',1.5,'4 4')+svgL(D[0],D[1],C[0],C[1],'#7f8fb0',1.5,'4 4')+svgL(D[0],D[1],S[0],S[1],'#7f8fb0',1.5,'4 4')}
+function kkBild(a){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'});
+  if(a==='kreis')return `<circle cx="110" cy="92" r="72" fill="${QF_B}" fill-opacity=".16" stroke="${QF_O}" stroke-width="3.4"/>`+svgL(110,92,182,92,QF_R,2.8)+svgL(59,41,161,143,'#7f8fb0',2,'6 4')+`<circle cx="110" cy="92" r="3.6" fill="#333"/>`+L(148,84,'r',QF_R)+L(74,76,'d','#5a6b8c')+L(100,136,'A',QF_B)+L(212,48,'u',QF_O)+svgL(203,44,172,54,QF_O,1.6);
+  if(a==='seil')return `<circle cx="150" cy="96" r="70" fill="${QF_W}" fill-opacity=".3" stroke="${QF_B}" stroke-width="2.4"/><circle cx="150" cy="96" r="84" fill="none" stroke="${QF_R}" stroke-width="2.6" stroke-dasharray="7 4"/>`+trTx(150,101,'Erde',{s:16,c:QF_B})+trTx(272,46,'Seil',{s:15,c:QF_R})+svgL(256,46,226,60,QF_R,1.6)+trTx(272,102,'?',{s:20})+svgL(220,96,234,96,'#333',2.4)+svgL(262,96,238,96,'#333',1.2);
+  if(a==='zyl')return kkZyl(100,146,56,104,QF_B,.16)+svgL(100,146,156,146,QF_R,2.6)+L(126,140,'r',QF_R)+svgL(174,42,174,146,QF_O,2)+L(190,99,'h',QF_O)+L(100,118,'V',QF_B)+L(100,48,'G',QF_B);
+  if(a==='spitz')return kkPyr(88,142,92,112,QF_G,.16)+svgL(82,130,82,18,QF_O,2.4,'6 4')+L(94,84,'h',QF_O)+L(66,160,'G',QF_G)+kkKeg(250,142,52,112,QF_B,.16)+svgL(250,142,250,30,QF_O,2.4,'6 4')+svgL(250,142,302,142,QF_R,2.6)+L(262,96,'h',QF_O)+L(276,136,'r',QF_R);
+  if(a==='kugel')return kkKug(100,86,68,QF_B,.16)+svgL(100,86,168,86,QF_R,2.8)+`<circle cx="100" cy="86" r="3.6" fill="#333"/>`+L(134,79,'r',QF_R);
+  if(a==='alle')return kkZyl(56,88,34,66,QF_B,.16)+trTx(56,122,'Zylinder',{s:14})+trTx(56,142,'G · h',{s:14,c:QF_B})+kkKeg(170,88,34,66,QF_O,.18)+trTx(170,122,'Kegel',{s:14})+trTx(170,142,'G · h : 3',{s:14,c:QF_O})+kkPyr(286,88,58,66,QF_G,.16)+trTx(284,122,'Pyramide',{s:14})+trTx(284,142,'G · h : 3',{s:14,c:QF_G});
+  if(a==='rohr'){return `<circle cx="110" cy="84" r="66" fill="${QF_O}" fill-opacity=".28" stroke="#333" stroke-width="2"/><circle cx="110" cy="84" r="40" fill="#fff" stroke="#333" stroke-width="2"/>`+svgL(110,84,150,84,QF_B,2.4)+svgL(110,84,63,37,QF_R,2.4)+L(130,78,'r',QF_B)+L(84,76,'R',QF_R)}
+  if(a==='gefaess')return `<circle cx="110" cy="84" r="66" fill="#c0392b" fill-opacity=".14" stroke="#c0392b" stroke-width="5"/>`+svgL(110,84,176,84,QF_B,2.4)+svgL(110,84,90,58,QF_O,2.4)+`<circle cx="110" cy="84" r="3.6" fill="#333"/><circle cx="90" cy="58" r="5" fill="${QF_R}"/>`+L(146,77,'r',QF_B)+L(90,80,'x',QF_O)+L(122,102,'M');
+  return s}
+ANIM.kreisteile={unter:'Zerschneide den Kreis in immer mehr gleiche Stücke und leg sie abwechselnd nebeneinander.',init(box){const {gd,pf,pd}=brBox(box);let n=8;
+  function mal(){const r=56,C=[64,78];let s='';const w=2*Math.PI/n;for(let i=0;i<n;i++){const a=i*w,b=a+w;s+=`<path d="M${C[0]} ${C[1]} L${f1(C[0]+r*Math.cos(a))} ${f1(C[1]-r*Math.sin(a))} A${r} ${r} 0 0 0 ${f1(C[0]+r*Math.cos(b))} ${f1(C[1]-r*Math.sin(b))} Z" fill="${i<n/2?QF_B:QF_O}" fill-opacity=".34" stroke="#333" stroke-width="${n>20?.6:1.1}"/>`}
+    const st=r*Math.sin(w/2),hh=r*Math.cos(w/2),x0=146,y0=106;for(let i=0;i<n;i++){const o=i%2,x=x0+st*(i+1),p=o?[x,y0]:[x,y0-hh],yy=o?y0-hh:y0;s+=`<path d="M${f1(p[0])} ${f1(p[1])} L${f1(x-st)} ${f1(yy)} A${r} ${r} 0 0 ${o?1:0} ${f1(x+st)} ${f1(yy)} Z" fill="${o?QF_B:QF_O}" fill-opacity=".34" stroke="#333" stroke-width="${n>20?.6:1.1}"/>`}
+    s+=trTx(x0+st*n/2+st/2,y0+30,'halber Umfang = r · π',{s:14,c:QF_O})+trTx(x0-13,y0-hh/2+5,'r',{s:16,c:QF_R});
+    gd.innerHTML=brSvg(360,152,s,`Kreis in ${n} Stücke zerlegt und nebeneinander gelegt`);pf.textContent=n>=24?'A = r · π · r = r² · π':`${n} Stücke`;pd.textContent=n>=24?'Die Figur ist fast ein Rechteck mit den Seiten r · π und r.':'Je mehr Stücke, desto ähnlicher wird die Figur einem Rechteck.'}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Stücke',4,40,4,n,v=>v+' Stücke',v=>{n=+v;mal()});mal()}};
+ANIM.kegelfuellen={unter:'Kegel und Zylinder haben dieselbe Grundfläche und dieselbe Höhe.',init(box){const {gd,pf,pd}=brBox(box);let k=0;
+  function mal(){const h=104,r=52,x=250,y=138;let s=kkKeg(92,y,r,h,QF_O,k<3?.3:.08)+svgL(20,y,20,y-h,'#333',1.6)+trTx(10,y-h/2+5,'h',{s:15});if(k)s+=kkZyl(x,y,r,h*k/3,QF_O,.3);s+=kkZyl(x,y,r,h,QF_B,.05);for(let i=1;i<3;i++)s+=svgL(x+r,y-h*i/3,x+r+10,y-h*i/3,'#333',1.6);s+=trTx(x+r+22,y-h*k/3+5,['0','⅓','⅔','1'][k],{s:17,c:QF_R});
+    gd.innerHTML=brSvg(350,164,s,`${k} Kegelfüllungen im Zylinder`);pf.textContent=k===3?'3 · V(Kegel) = V(Zylinder)':`${k} von 3 Füllungen`;pd.textContent=['Fülle den Kegel mit Wasser und gieß es in den Zylinder. Wie oft geht das?','Der Zylinder ist zu einem Drittel voll.','Der Zylinder ist zu zwei Dritteln voll.','Genau drei Füllungen passen hinein. Der Kegel hat also ein Drittel vom Volumen des Zylinders.'][k];bt.textContent=k<3?'▶ Umgießen':'↺ Neu'}
+  const bt=animBtn(animCtl(box),'▶ Umgießen',()=>{k=(k+1)%4;mal()});bt.classList.add('pri');mal()}};
+/* Ende patch198 */
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -11128,6 +11316,59 @@ const BILDER={
  'fl-mtrap':{w:290,h:154,alt:'Trapez mit einem rechten Winkel links unten. Unten liegt die Seite a, links b, oben c. a und c sind parallel.',svg:()=>gmBild('mtrap')},
  'fl-grund':{w:290,h:144,alt:'Grundstück in Form eines Trapezes mit zwei rechten Winkeln links: unten 30 m, oben 20 m, links 20 m.',svg:()=>gmBild('grund')},
  /* Ende patch191 */
+ /* M2 Einheiten, Wurzeln, reelle Zahlen (patch193) */
+ 'gleit-gross':{w:300,h:110,mw:300,mitte:true,alt:'Die Ziffern 4 5 0 0 0. Das Komma wandert vom Ende vier Stellen nach links bis hinter die 4: 4,5 mal 10 hoch 4.',svg:()=>m2Bild('gross')},
+ 'gleit-klein':{w:300,h:110,mw:300,mitte:true,alt:'Die Ziffern 0,00032. Das Komma wandert vier Stellen nach rechts bis hinter die 3: 3,2 mal 10 hoch minus 4.',svg:()=>m2Bild('klein')},
+ 'eh-flaeche':{w:290,h:190,alt:'Ein Quadrat mit 1 m Seitenlänge ist in 10 mal 10 kleine Quadrate zerlegt. Eines davon ist 1 dm² groß.',svg:()=>m2Bild('flaeche')},
+ 'eh-wuerfel':{w:300,h:214,alt:'Ein Würfel mit 10 dm Kantenlänge ist in 10 mal 10 mal 10 kleine Würfel zerlegt. Einer davon ist 1 dm³ groß.',svg:()=>m2Bild('wuerfel')},
+ 'mb-wurzel':{w:290,h:146,mw:300,alt:'Quadrat mit der Fläche a und der Seitenlänge Wurzel aus a.',svg:()=>m2Bild('wurzel')},
+ 'mb-wurzel3':{w:270,h:172,mw:280,alt:'Würfel mit dem Volumen V und der Kantenlänge dritte Wurzel aus V.',svg:()=>m2Bild('kante')},
+ 'mb-rk':{w:340,h:200,mw:350,alt:'Fünf ineinander liegende Felder: ganz innen ℕ, darum ℤ, dann ℚ, dann ℝ mit Wurzel 2 und Pi, ganz außen ℂ mit i.',svg:()=>m2Bild('rk')},
+ 'rk-gerade':{w:350,h:122,mitte:true,alt:'Zahlengerade von −4 bis 4. Rational: −3,5 und 0,5. Irrational: −Wurzel 5, Wurzel 2 und Pi.',svg:()=>m2Bild('gerade')},
+ 'rk-ebene':{w:304,h:200,alt:'Zahlenebene: waagrecht die reellen Zahlen, senkrecht die Vielfachen von i. Der Punkt z liegt 3 nach rechts und 2 nach oben.',svg:()=>m2Bild('ebene')},
+ /* Ende patch193 */
+ /* M2 Binomische Formeln (patch194) */
+ 'mb-kk':{w:300,h:146,mw:300,alt:'Rechteck, eine Seite ist in a und b geteilt, die andere in c und d. Die vier Teile sind a mal c, a mal d, b mal c und b mal d groß.',svg:()=>biBild('kk')},
+ 'bi-zahl':{w:290,h:166,mw:290,alt:'Rechteck mit den Seiten x plus 3 und x plus 2. Die vier Teile sind x², 2x, 3x und 6 groß.',svg:()=>biBild('zahl')},
+ 'bi-raum':{w:290,h:184,mw:290,alt:'Ein quadratischer Raum mit 10 m Seitenlänge und 100 m² wird in beide Richtungen um 3 m größer.',svg:()=>biBild('raum')},
+ 'bi-rahmen':{w:290,h:166,mw:290,alt:'Ein quadratisches Becken mit der Seite x, rundherum ein 1 m breiter Weg.',svg:()=>biBild('rahmen')},
+ 'mb-bplus':{w:300,h:190,mw:280,alt:'Quadrat mit der Seite a plus b, zerlegt in a², zweimal a mal b und b².',svg:()=>biBild('plus',2)},
+ 'mb-bminus':{w:300,h:188,mw:280,alt:'Quadrat mit der Seite a. Rechts und unten ein Streifen der Breite b, übrig bleibt das Quadrat mit der Seite a minus b.',svg:()=>biBild('minus',3)},
+ 'mb-bdiff':{w:300,h:184,mw:280,alt:'Rechteck mit den Seiten a plus b und a minus b, zusammengelegt aus dem Rest von a² ohne b².',svg:()=>biBild('diff',3)},
+ /* Ende patch194 */
+ /* M2 Formeln umformen und deuten (patch195) */
+ 'fo-kette':{w:350,h:146,mitte:true,alt:'Von r durch hoch 2 zu r², dann mal Pi zu A. Zurück von A durch Pi dividieren, dann die Wurzel ziehen.',svg:()=>foBild('kette')},
+ 'fo-kette2':{w:350,h:146,mitte:true,alt:'Von n mal p zu p mal n, dann plus G zu K. Zurück von K minus G, dann durch p.',svg:()=>foBild('kette2')},
+ 'fo-pizza':{w:310,h:202,mw:300,alt:'Zwei Pizzen: 20 cm Durchmesser um 6 Euro und 40 cm Durchmesser um 12 Euro.',svg:()=>foBild('pizza')},
+ 'fo-sat':{w:310,h:190,mw:290,alt:'Ein Satellit kreist um die Erde. Der Radius r der Bahn wird vom Mittelpunkt der Erde aus gemessen.',svg:()=>foBild('sat')},
+ /* Ende patch195 */
+ /* M2 Ungleichungen (patch196) */
+ 'mb-intervall':{w:346,h:186,mw:350,alt:'Vier Bereiche auf der Zahlengeraden. Eckige Klammer: voller Punkt, die Grenze gehört dazu. Runde Klammer: leerer Punkt, die Grenze gehört nicht dazu.',svg:()=>unBild('mb')},
+ 'un-groesser':{w:350,h:86,mitte:true,alt:'Zahlengerade: leerer Punkt bei 2, von dort nach rechts ist alles markiert.',svg:()=>unBild('groesser')},
+ 'un-kleinergl':{w:350,h:86,mitte:true,alt:'Zahlengerade: voller Punkt bei 3, von dort nach links ist alles markiert.',svg:()=>unBild('kleinergl')},
+ 'un-zwei':{w:350,h:124,mitte:true,alt:'Oben x größer −2, darunter x kleiner oder gleich 3. Auf der Zahlengeraden ist der gemeinsame Bereich markiert: leerer Punkt bei −2, voller Punkt bei 3.',svg:()=>unBild('zwei')},
+ 'un-frage':{w:350,h:86,mitte:true,alt:'Zahlengerade: voller Punkt bei −3, leerer Punkt bei 1, dazwischen ist alles markiert.',svg:()=>unBild('frage')},
+ 'un-frage2':{w:350,h:86,mitte:true,alt:'Zahlengerade: voller Punkt bei −1, von dort nach rechts ist alles markiert.',svg:()=>unBild('frage2')},
+ /* Ende patch196 */
+ /* M2 Satz des Pythagoras (patch197) */
+ 'mb-pyth':{w:300,h:246,mw:290,alt:'Rechtwinkeliges Dreieck mit den Katheten a und b und der Hypotenuse c. An jeder Seite steht ein Quadrat: a², b² und c².',svg:()=>pyBild('mb')},
+ 'py-park':{w:300,h:172,mw:290,alt:'Rechteckiger Park, 40 m lang und 30 m breit. Der Weg außen herum und die Abkürzung quer durch.',svg:()=>pyBild('park')},
+ 'mb-pydiag':{w:340,h:142,mw:340,alt:'Links ein Rechteck mit den Seiten a und b und der Diagonale d. Rechts ein Quadrat mit der Seite a und der Diagonale d.',svg:()=>pyBild('diag')},
+ 'py-gleich':{w:240,h:164,alt:'Gleichschenkliges Dreieck. Die Höhe h teilt die Basis c in zwei gleiche Hälften.',svg:()=>pyBild('gleich')},
+ 'py-quader':{w:310,h:180,mw:300,alt:'Quader mit den Kanten a, b und c, der Flächendiagonale e am Boden und der Raumdiagonale d.',svg:()=>pyBild('quader')},
+ 'py-punkte':{w:250,h:184,alt:'Koordinatensystem mit P(2 | 1) und Q(6 | 4). Waagrecht sind es 4, senkrecht 3 Einheiten.',svg:()=>pyBild('punkte')},
+ 'py-seil':{w:240,h:156,alt:'Ein Seil mit 12 gleichen Abständen liegt als Dreieck mit den Seiten 3, 4 und 5.',svg:()=>pyBild('seil')},
+ /* Ende patch197 */
+ /* M2 Kreis und Körper (patch198) */
+ 'mb-kreis':{w:240,h:176,mw:240,alt:'Kreis mit dem Radius r, dem Durchmesser d, dem Umfang u und der Fläche A.',svg:()=>kkBild('kreis')},
+ 'kk-seil':{w:300,h:190,mw:280,alt:'Die Erde und ein Seil, das rundherum in gleichem Abstand schwebt.',svg:()=>kkBild('seil')},
+ 'mb-zylinder':{w:220,h:172,mw:230,alt:'Zylinder mit dem Radius r, der Höhe h und der Grundfläche G.',svg:()=>kkBild('zyl')},
+ 'mb-spitz':{w:320,h:170,mw:320,alt:'Links eine Pyramide mit der Grundfläche G und der Höhe h, rechts ein Kegel mit dem Radius r und der Höhe h.',svg:()=>kkBild('spitz')},
+ 'mb-kugel':{w:200,h:166,mw:210,alt:'Kugel mit dem Radius r.',svg:()=>kkBild('kugel')},
+ 'mb-koerper':{w:340,h:150,mw:350,mitte:true,alt:'Zylinder: G mal h. Kegel und Pyramide: G mal h durch 3.',svg:()=>kkBild('alle')},
+ 'kk-rohr':{w:220,h:166,alt:'Kreisring: außen der Radius R, innen der Radius r.',svg:()=>kkBild('rohr')},
+ 'kk-gefaess':{w:220,h:166,alt:'Querschnitt eines Blutgefäßes mit dem Mittelpunkt M, dem Radius r und einem Blutteilchen im Abstand x von M.',svg:()=>kkBild('gefaess')},
+ /* Ende patch198 */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -12096,7 +12337,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben, potkette, binplus, binminus, bindiff, unglprobe, unglmal, pythwinkel, pythbeweis, kreisteile, kegelfuellen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -13115,6 +13356,18 @@ const SK_FOTO = {
   begegnung: { ms: 200, t: 'Alex fährt von A weg, Bea von B. Nach 1 Stunde ist Alex 18 km gefahren und Bea 12 km. Zusammen sind das 30 km, sie treffen sich.' },
   wsumme: { ms: 200, t: 'Oben an der Spitze liegen α, γ und β nebeneinander. Zusammen sind sie ein gestreckter Winkel, also 180°.' },
   flverschieben: { ms: 200, t: 'Schneide links das orange Dreieck ab und setz es rechts an: Aus dem Parallelogramm wird ein Rechteck mit den Seiten a und h.' },
+  potkette: { ms: 200, t: 'a³ · a² sind 3 und 2 Faktoren, zusammen 5. Darum werden die Hochzahlen beim Multiplizieren addiert.' },
+  wurzelzoom: { k: ['▶ Hineinzoomen', '▶ Hineinzoomen'], ms: 200, t: '1,41² = 1,9881 ist zu klein, 1,42² = 2,0164 ist zu groß. √2 liegt dazwischen, und so geht es ohne Ende weiter.' },
+  binplus: { k: ['▶ Weiter', '▶ Weiter'], ms: 200, t: '(a + b)²: ein Quadrat a², zwei Streifen a · b und die Ecke b².' },
+  binminus: { k: ['▶ Weiter', '▶ Weiter', '▶ Weiter'], ms: 200, t: '(a − b)²: Von a² gehen zwei Streifen a · b weg. Die Ecke b² ist dabei doppelt weg, darum + b².' },
+  bindiff: { k: ['▶ Weiter', '▶ Weiter', '▶ Weiter'], ms: 200, t: 'a² − b² wird zum Rechteck mit den Seiten a + b und a − b.' },
+  formelfaktor: { k: ['A = r² · π'], ms: 200, t: 'Faktor 2 beim Radius: Die Fläche wird 2² = 4-mal so groß.' },
+  unglprobe: { k: ['Alle einsetzen'], ms: 200, t: 'Grün: 2x + 3 < 11 stimmt. Rot: stimmt nicht. Die Grenze 4 gehört nicht dazu.' },
+  unglmal: { k: ['· (−1)'], ms: 200, t: '2 < 5, aber mal (−1) ergibt −2 > −5. Die Reihenfolge dreht sich um.' },
+  pythwinkel: { sl: [90], ms: 200, t: 'Beim rechten Winkel gilt 16 + 9 = 25. Bei jedem anderen Winkel stimmt es nicht.' },
+  pythbeweis: { ms: 200, t: 'Verschiebt man die vier Dreiecke in zwei Ecken, bleiben statt c² die Flächen a² und b² frei.' },
+  kreisteile: { sl: [24], ms: 200, t: 'Der zerschnittene Kreis wird fast zum Rechteck mit den Seiten r · π und r.' },
+  kegelfuellen: { k: ['▶ Umgießen'], ms: 200, t: 'Eine Kegelfüllung macht den Zylinder zu einem Drittel voll. Drei Füllungen passen genau hinein.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

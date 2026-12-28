@@ -89,7 +89,7 @@ window.LUMO_CONFIG = {
       wiederholung: ["8"],   // Abendgymnasium: Modul 8 = Wiederholung, bekommt standardmäßig alle Themen von M1–M7
       module: {
         "1": ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren"],
-        "2": ["Potenzen", "Formelumwandlungen", "Kreis", "Kugel"],
+        "2": ["Potenzen", "Reelle und komplexe Zahlen", "Binomische Formeln", "Formelumwandlungen", "Ungleichungen", "Satz des Pythagoras", "Kreis", "Kugel"],
         "3": ["Lineare Funktionen", "Quadratische Gleichungen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Trigonometrie"],
         "4": ["Vektoren", "Geraden (Parameterform, Normalvektor)", "Exponentialfunktionen", "Winkelfunktionen", "Einheitskreis"],
         "5": ["Vektoren und Geraden in 3D", "Beschreibende Statistik", "Elementare Wahrscheinlichkeitsrechnung"],
