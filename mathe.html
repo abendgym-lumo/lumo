@@ -4162,12 +4162,12 @@ const BANK=[
  fe:{0:[['−3','−3 + 4 = 1, gesucht ist die Summe −p = −1: also −4 und 3.']],2:[['3','3 + 7 = 10, gesucht ist die Summe −p = −10: also −7 und −3.']],4:[['−6','−6 + 4 = −2, gesucht ist die Summe −p = 2: also −4 und 6.']]},
  hint:'Gesucht sind zwei Zahlen mit dem Produkt q und der Summe −p. Ist q negativ, haben die Lösungen verschiedene Vorzeichen.',
  lsg:'a) (−4) · 3 = −12 und −4 + 3 = −1 = −p, L = {−4; 3}\nb) (−7) · (−3) = 21 und −7 + (−3) = −10 = −p, L = {−7; −3}\nc) (−4) · 6 = −24 und −4 + 6 = 2 = −p, L = {−4; 6}\nd) 2 · 9 = 18 und 2 + 9 = 11 = −p, L = {2; 9}'},
-{id:'m3-qg4-zerlegen',typ:'tabelle',fluss:true,prod:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Zerlegen in Linearfaktoren',text:'Zerlege in Linearfaktoren. Schreib a) und b) als Produkt von zwei Klammern. Ergänze bei c) die Zahlen.',
- formel:true,tab:[['a) x² − 2x − 8 =','?T:x:(x-4)*(x+2)§(x − 4) · (x + 2)'],['b) x² + 7x + 10 =','?T:x:(x+2)*(x+5)§(x + 2) · (x + 5)'],['c) 2x² − 4x − 30 =','?2','· (x −','?5',') · (x +','?3',')']],gen:0,
- fb:['Suche zuerst die Lösungen: Produkt −8, Summe 2','Suche zuerst die Lösungen: Produkt 10, Summe −7','Welche Zahl kannst du überall herausheben?','Suche die Lösungen der Gleichung, die nach dem Herausheben in der Klammer steht.','Suche die Lösungen der Gleichung, die nach dem Herausheben in der Klammer steht.'],
- fe:{0:[['(x+4)*(x-2)','Die Lösungen sind 4 und −2. Zur Lösung 4 gehört der Faktor (x − 4).']],1:[['(x-2)*(x-5)','Die Lösungen sind −2 und −5. Zur Lösung −2 gehört der Faktor (x + 2).']],2:[['1','Der Faktor a = 2 bleibt vorne stehen.']],3:[['3','Zur Lösung 5 gehört der Faktor (x − 5).']]},
+{id:'m3-qg4-zerlegen',typ:'tabelle',fluss:true,prod:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Zerlegen in Linearfaktoren',text:'Berechne die Lösungen von 2x² − 4x − 30 = 0, die größere zuerst. Schreib dann den Term 2x² − 4x − 30 als Produkt.',
+ formel:true,tab:[['x₁ =','?5'],['x₂ =','?−3'],['2x² − 4x − 30 =','?T:x:2*(x-5)*(x+3)§2 · (x − 5) · (x + 3)']],gen:0,
+ fb:['a = 2, b = −4, c = −30','a = 2, b = −4, c = −30','Zu jeder Lösung gehört eine Klammer. Welche Zahl bleibt vorne stehen?'],
+ fe:{0:[['−3','Die größere Lösung zuerst: x₁ = 5.']],1:[['3','x₂ = [[4 − 16 | 4]] = [[−12 | 4]] = −3']],2:[['(x-5)*(x+3)','Der Faktor a = 2 fehlt.'],['2*(x+5)*(x-3)','Zur Lösung 5 gehört der Faktor (x − 5), zur Lösung −3 der Faktor (x + 3).']]},
  hint:'Sind x₁ und x₂ die Lösungen von a · x² + b · x + c = 0, dann gilt a · x² + b · x + c = a · (x − x₁) · (x − x₂).',
- lsg:'a) Lösungen 4 und −2, denn 4 + (−2) = 2 und 4 · (−2) = −8: x² − 2x − 8 = (x − 4) · (x + 2)\nb) Lösungen −2 und −5: x² + 7x + 10 = (x + 2) · (x + 5)\nc) 2x² − 4x − 30 = 2 · (x² − 2x − 15), Lösungen 5 und −3: 2 · (x − 5) · (x + 3)'},
+ lsg:'x₁,₂ = [[4 ± √(16 + 240) | 4]] = [[4 ± 16 | 4]]\nx₁ = 5\nx₂ = −3\n2x² − 4x − 30 = 2 · (x − 5) · (x + 3)'},
 {id:'m3-qg4-buchst',typ:'tabelle',fluss:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Von Zahlen zu Buchstaben',text:'Die Gleichung x² + p · x + q = 0 hat a) die Lösungen 2 und 7; b) die Lösungen 3 und 7; c) die Lösungen u und 7. Gib jeweils p und q an.',
  formel:true,tab:[['a) p =','?−9',', q =','?14'],['b) p =','?−10',', q =','?21'],['c) p =','?T:u:-(u+7)§−(u + 7)',', q =','?T:u:7*u§7u']],gen:0,
  fb:['Wie hängt p mit der Summe der Lösungen zusammen?','Wie hängt q mit dem Produkt der Lösungen zusammen?','Wie hängt p mit der Summe der Lösungen zusammen?','Wie hängt q mit dem Produkt der Lösungen zusammen?','Rechne wie bei a) und b), nur mit u statt 2 oder 3.','Rechne wie bei a) und b), nur mit u statt 2 oder 3.'],
@@ -4218,12 +4218,12 @@ const BANK=[
  fb:['','p = −(x₁ + x₂) = −4, nicht 4.','q = x₁ · x₂ = −12, nicht 12.','−2 + 6 = 4, also p = −4.','Diese Gleichung hat die Lösungen 2 und 6.'],
  hint:'p = −(x₁ + x₂) und q = x₁ · x₂',
  lsg:'p = −(−2 + 6) = −4, q = (−2) · 6 = −12\nx² − 4x − 12 = 0'},
-{id:'m3-qg4-st-zerlegen',typ:'tabelle',fluss:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Linearfaktoren',text:'Zerlege 3x² − 3x − 18 in Linearfaktoren.',
- formel:true,tab:[['3x² − 3x − 18 =','?3','· (x −','?3',') · (x +','?2',')']],gen:0,
- fb:['Zuerst 3 herausheben','3 · (x² − x − 6), Lösungen von x² − x − 6 = 0','3 · (x² − x − 6), Lösungen von x² − x − 6 = 0'],
- fe:{1:[['2','Die Lösungen sind 3 und −2. Zur Lösung 3 gehört (x − 3).']]},
- hint:'Heb 3 heraus und zerlege dann x² − x − 6.',
- lsg:'3x² − 3x − 18 = 3 · (x² − x − 6)\nx² − x − 6 = 0 hat die Lösungen 3 und −2 (3 + (−2) = 1, 3 · (−2) = −6)\n3x² − 3x − 18 = 3 · (x − 3) · (x + 2)'},
+{id:'m3-qg4-st-zerlegen',typ:'tabelle',fluss:true,prod:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Linearfaktoren',text:'Zerlege 3x² − 3x − 18 in Linearfaktoren.',
+ formel:true,tab:[['3x² − 3x − 18 =','?T:x:3*(x-3)*(x+2)§3 · (x − 3) · (x + 2)']],gen:0,
+ fb:['Löse zuerst 3x² − 3x − 18 = 0. Welche Zahl bleibt vorne stehen?'],
+ fe:{0:[['(x-3)*(x+2)','Der Faktor a = 3 fehlt.'],['3*(x+3)*(x-2)','Die Lösungen sind 3 und −2. Zur Lösung 3 gehört (x − 3).']]},
+ hint:'Löse zuerst 3x² − 3x − 18 = 0 mit der Lösungsformel.',
+ lsg:'x₁,₂ = [[3 ± √(9 + 216) | 6]] = [[3 ± 15 | 6]]\nx₁ = 3\nx₂ = −2\n3x² − 3x − 18 = 3 · (x − 3) · (x + 2)'},
 {id:'m3-qg4-st-ergaenz',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Ergänzen',text:'Löse x² + 4x = 21 durch quadratisches Ergänzen.',
  formel:true,tab:[['(x + 2)² =','?25'],['L = {','?−7',';','?3','}']],gen:0,
  fb:['Auf beiden Seiten + 4','x + 2 = ±5','x + 2 = ±5'],
@@ -4258,10 +4258,16 @@ const BANK=[
  lsg:'4 · x₂ = 24, also x₂ = 6\np = −(4 + 6) = −10\nProbe: x² − 10x + 24 = (x − 4) · (x − 6) ✓'},
 {id:'m3-pk-qg4-zerlegen',typ:'tabelle',fluss:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'In Faktoren zerlegen',text:'Zerlege in Linearfaktoren. Bei c) die kleinere Zahl zuerst.',
  formel:true,tab:[['a) x² + 2x − 15 = (x +','?5',') · (x −','?3',')'],['b) x² − 12x + 36 = (x −','?6',')²'],['c) 2x² + 10x + 12 =','?2','· (x +','?2',') · (x +','?3',')']],gen:0,
- fb:['Lösungen von x² + 2x − 15 = 0: −5 und 3','Lösungen von x² + 2x − 15 = 0: −5 und 3','Produkt 36, Summe 12: eine Doppellösung','Zuerst 2 herausheben','2 · (x² + 5x + 6)','2 · (x² + 5x + 6)'],
+ fb:['Löse zuerst x² + 2x − 15 = 0 mit der Lösungsformel.','Löse zuerst x² + 2x − 15 = 0 mit der Lösungsformel.','Löse zuerst x² − 12x + 36 = 0. Wie viele Lösungen gibt es?','Welche Zahl steht vor x²?','Löse zuerst 2x² + 10x + 12 = 0 mit der Lösungsformel.','Löse zuerst 2x² + 10x + 12 = 0 mit der Lösungsformel.'],
  fe:{0:[['3','Zur Lösung −5 gehört der Faktor (x + 5).']],3:[['1','Der Faktor 2 bleibt vorne stehen.']]},
  hint:'a · x² + b · x + c = a · (x − x₁) · (x − x₂)',
- lsg:'a) Lösungen −5 und 3: (x + 5) · (x − 3)\nb) Doppellösung 6: (x − 6)²\nc) 2 · (x² + 5x + 6), Lösungen −2 und −3: 2 · (x + 2) · (x + 3)'},
+ lsg:'a) x₁,₂ = [[−2 ± √(4 + 60) | 2]] = [[−2 ± 8 | 2]], Lösungen 3 und −5: (x + 5) · (x − 3)\nb) x₁,₂ = [[12 ± √(144 − 144) | 2]] = 6, Doppellösung: (x − 6)²\nc) x₁,₂ = [[−10 ± √(100 − 96) | 4]] = [[−10 ± 2 | 4]], Lösungen −2 und −3: 2 · (x + 2) · (x + 3)'},
+{id:'m3-pk-qg4-gleichung',typ:'tabelle',fluss:true,kurz:true,auf:true,m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Gleichung aufstellen',text:'Stell zu den Lösungen die Gleichung in der Form x² + p · x + q = 0 auf: a) 2 und 9; b) −3 und 8; c) −2 und −7.',
+ formel:true,tab:[['a)','?T:x:x^2-11*x+18§x² − 11x + 18','= 0'],['b)','?T:x:x^2-5*x-24§x² − 5x − 24','= 0'],['c)','?T:x:x^2+9*x+14§x² + 9x + 14','= 0']],gen:0,
+ fb:['p = −(x₁ + x₂), q = x₁ · x₂','p = −(x₁ + x₂), q = x₁ · x₂','p = −(x₁ + x₂), q = x₁ · x₂'],
+ fe:{0:[['x^2+11*x+18','p ist die negative Summe: p = −(2 + 9) = −11.']],1:[['x^2+5*x-24','p ist die negative Summe: p = −(−3 + 8) = −5.']],2:[['x^2-9*x+14','p ist die negative Summe: p = −(−2 + (−7)) = 9.']]},
+ hint:'p ist die negative Summe der Lösungen, q ist ihr Produkt.',
+ lsg:'a) p = −(2 + 9) = −11, q = 2 · 9 = 18: x² − 11x + 18 = 0\nb) p = −(−3 + 8) = −5, q = (−3) · 8 = −24: x² − 5x − 24 = 0\nc) p = −(−2 + (−7)) = 9, q = (−2) · (−7) = 14: x² + 9x + 14 = 0'},
 {id:'m3-pk-qg4-ergaenz',typ:'tabelle',m:3,th:'Quadratische Gleichungen',stufe:'training',ti:'Quadratisches Ergänzen',text:'Löse durch quadratisches Ergänzen: a) x² + 6x = 7; b) x² − 4x − 5 = 0. Gib jeweils die Lösungsmenge an, die kleinere Lösung zuerst.',
  formel:true,tab:[['a) L = {','?−7',';','?1','}'],['b) L = {','?−1',';','?5','}']],gen:0,
  fb:['(x + 3)² = 16','(x + 3)² = 16','(x − 2)² = 9','(x − 2)² = 9'],
@@ -14047,53 +14053,45 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-qg-extra",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
+  "v": 4,
+  "neu": "Fassung 4: Neuer Einstieg über die Lösungen 3 und 4 mit Beweis des Satzes von Vieta, kein Raten mehr, Linearfaktoren und komplexe Lösungen gekürzt. Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
   "titel": "Extra: Vieta und komplexe Lösungen",
-  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, Lösungen in den komplexen Zahlen bei D < 0. Etwa 30 Minuten.",
+  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta mit Beweis, Zerlegung in Linearfaktoren, Lösungen in den komplexen Zahlen bei D < 0. Etwa 20 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**\n\n[[Klick]]\n\nEs sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung\n\n~ x² − 7x + 12 = 0\n\nDas ist kein Zufall. In diesem Extra-Lernpfad geht es um\n\n| Thema | Worum es geht |\n| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |\n| Komplexe Zahlen | Was bei D < 0 trotzdem geht |\n\nDiese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura."
-   },
-   {
-    "typ": "text",
     "titel": "Der Satz von Vieta",
-    "text": "**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**\n\n[[Klick]]\n\nDie Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:\n\n~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12\n\nDie Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:\n\n~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\n\nVergleicht man mit der p-q-Form x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ Summe: x₁ + x₂ = −p\n> ~ Produkt: x₁ · x₂ = q"
+    "text": "Eine quadratische Gleichung soll die Lösungen 3 und 4 haben. **Wie könnte die Gleichung heißen?**\n\n[[Klick]]\n\nEin Produkt ist 0, wenn ein Faktor 0 ist. Darum passt:\n\n~ (x − 3) · (x − 4) = 0\n~ x² − 4x − 3x + 12 = 0\n~ x² − 7x + 12 = 0\n\n**Vergleiche mit der p-q-Form x² + p · x + q = 0. Wie hängen p und q mit den Lösungen 3 und 4 zusammen?**\n\n[[Klick]]\n\n~ p = −7 = −(3 + 4)\n~ q = 12 = 3 · 4\n\np ist die negative Summe der Lösungen, q ist ihr Produkt. **Gilt das immer?** Dieselbe Rechnung mit beliebigen Lösungen x₁ und x₂:\n\n[[Klick]]\n\n~ (x − x₁) · (x − x₂) = 0\n~ x² − x₂ · x − x₁ · x + x₁ · x₂ = 0\n~ x² − (x₁ + x₂) · x + x₁ · x₂ = 0\n\nVor x steht immer −(x₁ + x₂), ohne x steht immer x₁ · x₂. Damit ist der Satz bewiesen. Er ist nach dem französischen Mathematiker François Viète (1540 bis 1603) benannt.\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ negative Summe: p = −(x₁ + x₂)\n> ~ Produkt: q = x₁ · x₂\n\nDieser Extra-Lernpfad ist Zusatzstoff am Abendgymnasium und gehört nicht zum Maturakatalog der schriftlichen Matura."
    },
    {
     "typ": "text",
-    "titel": "Lösungen erraten und zerlegen",
-    "text": "**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**\n\n[[Klick]]\n\nGesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:\n\n| Zahlenpaar mit Produkt −15 | [[+]] Summe |\n| 1 und −15 | −14 |\n| −1 und 15 | 14 |\n| 3 und −5 | −2 ✓ |\n| −3 und 5 | 2 |\n\n[[Klick]]\n\nAlso L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.\n\nMit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:\n\n~ x² + 2x − 15 = (x + 5) · (x − 3)\n\nSteht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x² − x − 6)\n\nx² − x − 6 = 0 hat die Lösungen 3 und −2, also:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)\n> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren."
+    "titel": "Zerlegung in Linearfaktoren",
+    "text": "Mit den Lösungen kann man einen quadratischen Term als Produkt schreiben. **Wie heißt 2x² − 2x − 12 als Produkt?**\n\n[[Klick]]\n\nZuerst löst man 2x² − 2x − 12 = 0:\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 2 · (−12)) | 2 · 2]]\n~ x₁,₂ = [[2 ± √100 | 4]] = [[2 ± 10 | 4]]\n~ x₁ = 3\n~ x₂ = −2\n\nZu jeder Lösung gehört eine Klammer. Die Zahl 2 vor x² bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Vieta und Linearfaktoren",
     "aufgaben": [
-     "m3-qg4-vieta",
-     "m3-qg4-raten",
-     "m3-qg4-zerlegen",
-     "m3-qg4-buchst"
+     "m3-qg4-buchst",
+     "m3-qg4-zerlegen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Lösungen in den komplexen Zahlen",
-    "text": "Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**\n\n[[Klick]]\n\nIn den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:\n\n~ x² + 4 = 0 | − 4\n~ x² = −4 | ±√\n~ x = ±2i\n\nIn ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:\n\n**Löse x² − 2x + 5 = 0 in ℂ.**\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]\n~ x₁,₂ = [[2 ± √(4 − 20) | 2]] = [[2 ± √(−16) | 2]]\n~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i\n~ L = {1 − 2i; 1 + 2i}\n\nDabei ist √(−16) = 4i, denn (4i)² = 16 · i² = −16.\n\n> **Lösungen in ℂ**\n> Ist D = b² − 4ac negativ, hat die Gleichung keine reelle Lösung, aber zwei komplexe Lösungen:\n> ~ x₁,₂ = [[−b ± √(−D) · i | 2a]]"
+    "titel": "Komplexe Lösungen",
+    "text": "**Löse x² − 2x + 5 = 0.**\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]\n~ x₁,₂ = [[2 ± √(−16) | 2]]\n\nIn ℝ gibt es keine Lösung, weil unter der Wurzel eine negative Zahl steht. In den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Damit ist\n\n~ √(−16) = 4i, denn (4i)² = 16 · i² = −16\n\nDas setzt man in die Lösungsformel ein:\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i\n~ L = {1 − 2i; 1 + 2i}"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Komplexe Lösungen",
     "aufgaben": [
-     "m3-qg4-komplex",
-     "m3-qg4-komplex-mc"
+     "m3-qg4-komplex"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel |\n| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Komplexe Lösungen | bei D < 0: x₁,₂ = [[−b ± √(−D) · i | 2a]] |\n\n| Beispiel | Lösung |\n| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
+    "text": "| Begriff | Formel |\n| Satz von Vieta | p = −(x₁ + x₂) und q = x₁ · x₂ |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Komplexe Lösungen | √(−16) = 4i, denn i² = −1 |\n\n| Beispiel | Ergebnis |\n| Lösungen 3 und 4 | x² − 7x + 12 = 0 |\n| 2x² − 2x − 12 | 2 · (x − 3) · (x + 2) |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Minus vor der Summe vergessen; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
    },
    {
     "typ": "aufgaben",
@@ -24494,9 +24492,9 @@ const PK_VORLAGEN=[
   "v": 1,
   "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Extra: Vieta und komplexe Lösungen",
-  "beschr": "Passt zum Lernpfad „Extra: Vieta und komplexe Lösungen“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, komplexe Lösungen und ein Beet mit Umfang und Fläche.",
+  "beschr": "Passt zum Lernpfad „Extra: Vieta und komplexe Lösungen“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Gleichung aufstellen, zweite Lösung, Linearfaktoren, komplexe Lösungen und ein Beet mit Umfang und Fläche.",
   "aufgaben": [
-   "m3-pk-qg4-raten",
+   "m3-pk-qg4-gleichung",
    "m3-pk-qg4-zweite",
    "m3-pk-qg4-zerlegen",
    "m3-pk-qg4-komplex",

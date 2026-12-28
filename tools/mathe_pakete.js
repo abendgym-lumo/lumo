@@ -663,9 +663,9 @@
   "v": 1,
   "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Extra: Vieta und komplexe Lösungen",
-  "beschr": "Passt zum Lernpfad „Extra: Vieta und komplexe Lösungen“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, komplexe Lösungen und ein Beet mit Umfang und Fläche.",
+  "beschr": "Passt zum Lernpfad „Extra: Vieta und komplexe Lösungen“. Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Gleichung aufstellen, zweite Lösung, Linearfaktoren, komplexe Lösungen und ein Beet mit Umfang und Fläche.",
   "aufgaben": [
-   "m3-pk-qg4-raten",
+   "m3-pk-qg4-gleichung",
    "m3-pk-qg4-zweite",
    "m3-pk-qg4-zerlegen",
    "m3-pk-qg4-komplex",

@@ -1894,53 +1894,45 @@
  {
   "id": "v-m3-qg-extra",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
+  "v": 4,
+  "neu": "Fassung 4: Neuer Einstieg über die Lösungen 3 und 4 mit Beweis des Satzes von Vieta, kein Raten mehr, Linearfaktoren und komplexe Lösungen gekürzt. Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
   "titel": "Extra: Vieta und komplexe Lösungen",
-  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, Lösungen in den komplexen Zahlen bei D < 0. Etwa 30 Minuten.",
+  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta mit Beweis, Zerlegung in Linearfaktoren, Lösungen in den komplexen Zahlen bei D < 0. Etwa 20 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**\n\n[[Klick]]\n\nEs sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung\n\n~ x² − 7x + 12 = 0\n\nDas ist kein Zufall. In diesem Extra-Lernpfad geht es um\n\n| Thema | Worum es geht |\n| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |\n| Komplexe Zahlen | Was bei D < 0 trotzdem geht |\n\nDiese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura."
-   },
-   {
-    "typ": "text",
     "titel": "Der Satz von Vieta",
-    "text": "**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**\n\n[[Klick]]\n\nDie Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:\n\n~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12\n\nDie Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:\n\n~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\n\nVergleicht man mit der p-q-Form x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ Summe: x₁ + x₂ = −p\n> ~ Produkt: x₁ · x₂ = q"
+    "text": "Eine quadratische Gleichung soll die Lösungen 3 und 4 haben. **Wie könnte die Gleichung heißen?**\n\n[[Klick]]\n\nEin Produkt ist 0, wenn ein Faktor 0 ist. Darum passt:\n\n~ (x − 3) · (x − 4) = 0\n~ x² − 4x − 3x + 12 = 0\n~ x² − 7x + 12 = 0\n\n**Vergleiche mit der p-q-Form x² + p · x + q = 0. Wie hängen p und q mit den Lösungen 3 und 4 zusammen?**\n\n[[Klick]]\n\n~ p = −7 = −(3 + 4)\n~ q = 12 = 3 · 4\n\np ist die negative Summe der Lösungen, q ist ihr Produkt. **Gilt das immer?** Dieselbe Rechnung mit beliebigen Lösungen x₁ und x₂:\n\n[[Klick]]\n\n~ (x − x₁) · (x − x₂) = 0\n~ x² − x₂ · x − x₁ · x + x₁ · x₂ = 0\n~ x² − (x₁ + x₂) · x + x₁ · x₂ = 0\n\nVor x steht immer −(x₁ + x₂), ohne x steht immer x₁ · x₂. Damit ist der Satz bewiesen. Er ist nach dem französischen Mathematiker François Viète (1540 bis 1603) benannt.\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ negative Summe: p = −(x₁ + x₂)\n> ~ Produkt: q = x₁ · x₂\n\nDieser Extra-Lernpfad ist Zusatzstoff am Abendgymnasium und gehört nicht zum Maturakatalog der schriftlichen Matura."
    },
    {
     "typ": "text",
-    "titel": "Lösungen erraten und zerlegen",
-    "text": "**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**\n\n[[Klick]]\n\nGesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:\n\n| Zahlenpaar mit Produkt −15 | [[+]] Summe |\n| 1 und −15 | −14 |\n| −1 und 15 | 14 |\n| 3 und −5 | −2 ✓ |\n| −3 und 5 | 2 |\n\n[[Klick]]\n\nAlso L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.\n\nMit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:\n\n~ x² + 2x − 15 = (x + 5) · (x − 3)\n\nSteht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x² − x − 6)\n\nx² − x − 6 = 0 hat die Lösungen 3 und −2, also:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)\n> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren."
+    "titel": "Zerlegung in Linearfaktoren",
+    "text": "Mit den Lösungen kann man einen quadratischen Term als Produkt schreiben. **Wie heißt 2x² − 2x − 12 als Produkt?**\n\n[[Klick]]\n\nZuerst löst man 2x² − 2x − 12 = 0:\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 2 · (−12)) | 2 · 2]]\n~ x₁,₂ = [[2 ± √100 | 4]] = [[2 ± 10 | 4]]\n~ x₁ = 3\n~ x₂ = −2\n\nZu jeder Lösung gehört eine Klammer. Die Zahl 2 vor x² bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Vieta und Linearfaktoren",
     "aufgaben": [
-     "m3-qg4-vieta",
-     "m3-qg4-raten",
-     "m3-qg4-zerlegen",
-     "m3-qg4-buchst"
+     "m3-qg4-buchst",
+     "m3-qg4-zerlegen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Lösungen in den komplexen Zahlen",
-    "text": "Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**\n\n[[Klick]]\n\nIn den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:\n\n~ x² + 4 = 0 | − 4\n~ x² = −4 | ±√\n~ x = ±2i\n\nIn ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:\n\n**Löse x² − 2x + 5 = 0 in ℂ.**\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]\n~ x₁,₂ = [[2 ± √(4 − 20) | 2]] = [[2 ± √(−16) | 2]]\n~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i\n~ L = {1 − 2i; 1 + 2i}\n\nDabei ist √(−16) = 4i, denn (4i)² = 16 · i² = −16.\n\n> **Lösungen in ℂ**\n> Ist D = b² − 4ac negativ, hat die Gleichung keine reelle Lösung, aber zwei komplexe Lösungen:\n> ~ x₁,₂ = [[−b ± √(−D) · i | 2a]]"
+    "titel": "Komplexe Lösungen",
+    "text": "**Löse x² − 2x + 5 = 0.**\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]\n~ x₁,₂ = [[2 ± √(−16) | 2]]\n\nIn ℝ gibt es keine Lösung, weil unter der Wurzel eine negative Zahl steht. In den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Damit ist\n\n~ √(−16) = 4i, denn (4i)² = 16 · i² = −16\n\nDas setzt man in die Lösungsformel ein:\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i\n~ L = {1 − 2i; 1 + 2i}"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Komplexe Lösungen",
     "aufgaben": [
-     "m3-qg4-komplex",
-     "m3-qg4-komplex-mc"
+     "m3-qg4-komplex"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel |\n| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Komplexe Lösungen | bei D < 0: x₁,₂ = [[−b ± √(−D) · i | 2a]] |\n\n| Beispiel | Lösung |\n| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
+    "text": "| Begriff | Formel |\n| Satz von Vieta | p = −(x₁ + x₂) und q = x₁ · x₂ |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Komplexe Lösungen | √(−16) = 4i, denn i² = −1 |\n\n| Beispiel | Ergebnis |\n| Lösungen 3 und 4 | x² − 7x + 12 = 0 |\n| 2x² − 2x − 12 | 2 · (x − 3) · (x + 2) |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Minus vor der Summe vergessen; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
    },
    {
     "typ": "aufgaben",
