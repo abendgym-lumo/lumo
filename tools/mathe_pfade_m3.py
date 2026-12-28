@@ -718,9 +718,7 @@ Vor x steht immer −(x₁ + x₂), ohne x steht immer x₁ · x₂. Damit ist d
 > **Satz von Vieta**
 > Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt
 > ~ negative Summe: p = −(x₁ + x₂)
-> ~ Produkt: q = x₁ · x₂
-
-Dieser Extra-Lernpfad ist Zusatzstoff am Abendgymnasium und gehört nicht zum Maturakatalog der schriftlichen Matura.""")
+> ~ Produkt: q = x₁ · x₂""")
 
 T('Zerlegung in Linearfaktoren', """Mit den Lösungen kann man einen quadratischen Term als Produkt schreiben. **Wie heißt 2x² − 2x − 12 als Produkt?**
 
