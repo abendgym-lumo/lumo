@@ -1279,7 +1279,7 @@
    {
     "typ": "text",
     "titel": "Mehrere Schritte",
-    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Dabei würde man die Grundgebühr in Euro von Kilometern abziehen. Das passt nicht zusammen."
+    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Man kann nicht Euro von Kilometern abziehen."
    },
    {
     "typ": "aufgaben",
@@ -1294,12 +1294,12 @@
    {
     "typ": "text",
     "titel": "Die gesuchte Größe steht im Nenner",
-    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es unter dem Bruchstrich steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
+    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
    },
    {
     "typ": "text",
     "titel": "Quadrat und Wurzel",
-    "text": "Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.\n\n[[Klick]]\n\nGeh wieder rückwärts:\n\n[[Bild fo-kette]]\n\n[[Klick]]\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | √\n~ √([[A | π]]) = r\n\nEigentlich gibt es zwei Lösungen, plus und minus. Ein Radius ist aber nie negativ, darum nehmen wir nur die positive.\n\n[[Klick]]\n\n**Und wenn eine Wurzel da steht?** Dann wird quadriert. Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):\n\n[[Klick]]\n\n~ t = √([[h | 5]]) | ²\n~ t² = [[h | 5]] | · 5\n~ 5 · t² = h\n\n> **Quadrat und Wurzel**\n> Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.\n> Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.\n\n**Beispiel zu diesem letzten Satz:** Bei E = [[m · v² | 2]] multiplizierst du zuerst mit 2 und dividierst durch m. Erst dann kommt die Wurzel: v = √([[2 · E | m]])."
+    "text": "Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.\n\n[[Klick]]\n\nGeh wieder rückwärts:\n\n[[Bild fo-kette]]\n\n[[Klick]]\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | √\n~ √([[A | π]]) = r\n\nEin Radius ist nie negativ, darum nehmen wir nur die positive Lösung.\n\n[[Klick]]\n\n**Und wenn eine Wurzel da steht?** Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):\n\n[[Klick]]\n\n~ t = √([[h | 5]]) | ²\n~ t² = [[h | 5]] | · 5\n~ 5 · t² = h\n\n> **Quadrat und Wurzel**\n> Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.\n> Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.\n\n**Forme die Bewegungsenergie E = [[m · v² | 2]] nach v um.** Was machst du zuerst?\n\n[[Klick]]\n\n~ E = [[m · v² | 2]] | · 2\n~ 2 · E = m · v² | : m\n~ [[2 · E | m]] = v² | √\n~ √([[2 · E | m]]) = v"
    },
    {
     "typ": "aufgaben",
@@ -1324,7 +1324,7 @@
    {
     "typ": "text",
     "titel": "Zwei Größen ändern sich",
-    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n[[Bild fo-recht]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
    },
    {
     "typ": "aufgaben",

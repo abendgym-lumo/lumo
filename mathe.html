@@ -3267,10 +3267,10 @@ const BANK=[
  hint:'Lös (a + 1)² auf.'},
 /* --- Formeln umformen und deuten: Lernpfad v-m2-formeln (M2) --- */
 /* Übung 1 */
-{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Zuerst mit Zahlen',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Gegeben sind u = 30 und b = 6. Rechne Schritt für Schritt bis a.',
- formel:true,fluss:true,tab:[['30 = 2a + 2 · 6 = 2a +','?12'],['30 −','?12','= 2a, also 2a =','?18'],['a =','?18','/','?2','=','?9']],gen:0,
- fb:['2 · 6','Was wird auf beiden Seiten abgezogen?','30 − 12','2a steht oben.','Vor dem a steht eine 2.','18 : 2'],
- fe:{3:[['42','12 wird abgezogen, nicht addiert.']],5:[['36','Dividieren, nicht multiplizieren.']]},
+{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Zuerst mit Zahlen',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Berechne a für u = 30 und b = 6.',bild:'mb-recht',
+ formel:true,fluss:true,tab:[['30 = 2a + 2 ·','?6','= 2a +','?12'],['30 −','?12','= 2a, also 2a =','?18'],['a =','?18','/','?2','=','?9']],gen:0,
+ fb:['Setz für b die Zahl ein.','2 · 6','Was wird auf beiden Seiten abgezogen?','30 − 12','2a steht oben.','Vor dem a steht eine 2.','18 : 2'],
+ fe:{3:[['42','12 wird abgezogen, nicht addiert.']],6:[['36','Dividieren, nicht multiplizieren.']]},
  hint:'Zuerst kommt der Teil ohne a weg, dann die 2.',
  lsg:'30 = 2a + 12\n18 = 2a\na = [[18 | 2]] = 9\nAllgemein: a = [[u − 2b | 2]]'},
 {id:'m2-fo1-terme',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die Formel umdrehen',text:'Forme um. Als Antwort schreibst du einen Term, zum Beispiel (u − 5) : 3.',
@@ -3290,9 +3290,9 @@ const BANK=[
  lsg:'A = [[(a + c) · h | 2]] | · 2\n2 · A = (a + c) · h | : h\n[[2 · A | h]] = a + c | − c\na = [[2 · A | h]] − c'},
 /* Übung 2 */
 {id:'m2-fo2-nenner',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Aus dem Nenner holen',text:'Berechne die Größe, die im Nenner steht.',
- formel:true,fluss:true,tab:[['a) 80 = [[240 | t]], also 80 · t =','?240','und t =','?3'],['b) 5 = [[60 | x]], also x =','?12'],['c) 0,5 = [[4 | y]], also y =','?8']],gen:0,
- fb:['Beide Seiten mal t','240 : 80','60 : 5','4 : 0,5'],
- fe:{1:[['19200','Dividieren, nicht multiplizieren.']],2:[['300','Dividieren, nicht multiplizieren.']],3:[['2','4 : 0,5 ist mehr als 4.']]},
+ formel:true,fluss:true,tab:[['a) 80 = [[240 | t]], also','?80','· t =','?240','und t =','?3'],['b) 5 = [[60 | x]], also x =','?12'],['c) 0,5 = [[4 | y]], also y =','?8']],gen:0,
+ fb:['Beide Seiten mal t: Links steht dann 80 · t.','Beide Seiten mal t: Rechts bleibt 240.','240 : 80','60 : 5','4 : 0,5'],
+ fe:{2:[['19200','Dividieren, nicht multiplizieren.']],3:[['300','Dividieren, nicht multiplizieren.']],4:[['2','4 : 0,5 ist mehr als 4.']]},
  hint:'Zuerst beide Seiten mit dem Nenner multiplizieren.',
  lsg:'80 · t = 240, t = 3\n5 · x = 60, x = 12\n0,5 · y = 4, y = 8'},
 {id:'m2-fo2-quadrat',typ:'mc',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Umformen nach v',text:'Für den Luftwiderstand gilt vereinfacht F = k · v². Welche Formel für v ist richtig (v > 0)?',
@@ -13417,7 +13417,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Mehrere Schritte",
-    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Dabei würde man die Grundgebühr in Euro von Kilometern abziehen. Das passt nicht zusammen."
+    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Man kann nicht Euro von Kilometern abziehen."
    },
    {
     "typ": "aufgaben",
@@ -13432,12 +13432,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die gesuchte Größe steht im Nenner",
-    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es unter dem Bruchstrich steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
+    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
    },
    {
     "typ": "text",
     "titel": "Quadrat und Wurzel",
-    "text": "Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.\n\n[[Klick]]\n\nGeh wieder rückwärts:\n\n[[Bild fo-kette]]\n\n[[Klick]]\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | √\n~ √([[A | π]]) = r\n\nEigentlich gibt es zwei Lösungen, plus und minus. Ein Radius ist aber nie negativ, darum nehmen wir nur die positive.\n\n[[Klick]]\n\n**Und wenn eine Wurzel da steht?** Dann wird quadriert. Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):\n\n[[Klick]]\n\n~ t = √([[h | 5]]) | ²\n~ t² = [[h | 5]] | · 5\n~ 5 · t² = h\n\n> **Quadrat und Wurzel**\n> Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.\n> Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.\n\n**Beispiel zu diesem letzten Satz:** Bei E = [[m · v² | 2]] multiplizierst du zuerst mit 2 und dividierst durch m. Erst dann kommt die Wurzel: v = √([[2 · E | m]])."
+    "text": "Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.\n\n[[Klick]]\n\nGeh wieder rückwärts:\n\n[[Bild fo-kette]]\n\n[[Klick]]\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | √\n~ √([[A | π]]) = r\n\nEin Radius ist nie negativ, darum nehmen wir nur die positive Lösung.\n\n[[Klick]]\n\n**Und wenn eine Wurzel da steht?** Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):\n\n[[Klick]]\n\n~ t = √([[h | 5]]) | ²\n~ t² = [[h | 5]] | · 5\n~ 5 · t² = h\n\n> **Quadrat und Wurzel**\n> Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.\n> Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.\n\n**Forme die Bewegungsenergie E = [[m · v² | 2]] nach v um.** Was machst du zuerst?\n\n[[Klick]]\n\n~ E = [[m · v² | 2]] | · 2\n~ 2 · E = m · v² | : m\n~ [[2 · E | m]] = v² | √\n~ √([[2 · E | m]]) = v"
    },
    {
     "typ": "aufgaben",
@@ -13462,7 +13462,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zwei Größen ändern sich",
-    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n[[Bild fo-recht]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
    },
    {
     "typ": "aufgaben",
@@ -32661,6 +32661,12 @@ function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,
   if(a==='bahn')return `<path d="M80 14 H200 A43 43 0 0 1 200 100 H80 A43 43 0 0 1 80 14 Z" fill="${QF_G}" fill-opacity=".16" stroke="${QF_O}" stroke-width="5"/>`+svgL(80,17,80,97,'#5a6b8c',1.6,'5 4')+svgL(200,17,200,97,'#5a6b8c',1.6,'5 4')+L(140,118,'a')+L(140,36,'a')+L(94,62,'d')+L(186,62,'d');
   return ''}
 /* patch204 Ende */
+/* patch211 */
+function foRecht(){const R=(x,y,f)=>`<rect x="${x}" y="${y}" width="84" height="30" fill="${f}" stroke="#222" stroke-width="1.5"/>`,A='#cfdcee',C='#f8dcc4';
+  return R(26,24,A)+R(26,54,C)+trTx(68,18,'a',{})+trTx(12,60,'b',{})
+    +`<path d="M124 54 H148" stroke="#222" stroke-width="2"/><polygon points="156,54 146,49 146,59" fill="#222"/>`
+    +R(170,39,A)+R(254,39,C)+trTx(254,33,'2a',{})+trTx(352,60,'b : 2',{a:'start'})}
+/* patch211 Ende */
 /* patch209 */
 function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
   Z.forEach(([t,e,f,c],i)=>{const y=52+i*64,x0=t?104:40,X=k=>x0+k*(t?74:80);if(t)s+=trTx(4,y,t,{s:15,a:'start'});
@@ -33159,6 +33165,9 @@ const BILDER={
  'kk-dosen':{w:350,h:142,alt:'Links eine Dose mit Radius r und Höhe h, rechts eine mit Radius 2r und halber Höhe.',svg:()=>m2Sach('dosen')},
  'kk-bahn':{w:280,h:126,alt:'Laufbahn aus zwei geraden Stücken a und zwei Halbkreisen mit Durchmesser d.',svg:()=>m2Sach('bahn')},
  /* patch204 Bilder Ende */
+ /* patch211 Bilder */
+ 'fo-recht':{w:392,h:92,mitte:true,alt:'Ein Rechteck mit den Seiten a und b wird in der Mitte waagrecht geteilt. Die beiden Hälften liegen dann nebeneinander: 2a lang und halb so hoch wie b.',svg:()=>foRecht()},
+ /* patch211 Bilder Ende */
  /* patch209 Bilder */
  'eh-kette-l':{w:320,h:62,alt:'Die Einheiten m, dm, cm und mm der Reihe nach. Von jeder zur nächsten führt ein Pfeil mit mal 10.',svg:()=>ehKette([['','','10',QF_B]])},
  'eh-kette':{w:350,h:190,alt:'Drei Reihen. Länge: m, dm, cm, mm, jeweils mal 10. Fläche: m², dm², cm², mm², jeweils mal 100. Raum: m³, dm³, cm³, mm³, jeweils mal 1 000.',svg:()=>ehKette([['Länge','','10',QF_B],['Fläche','²','100',QF_G],['Raum','³','1 000',QF_R]])},
@@ -34980,6 +34989,7 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
   'v-m2-zehner': ['¶**Überblick:**', '¶[[Bild eh-kette]]'],
+  'v-m2-formeln': ['¶Geh wieder rückwärts:', '¶**Probe:**', '¶Ein Radius ist nie negativ', ['Radius braucht sie?', 'Radius r > 0 braucht sie?']],
   'v-m2-potenzen': [
     ['** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.', '** Kürze wieder und schau, was übrig bleibt.']
   ],

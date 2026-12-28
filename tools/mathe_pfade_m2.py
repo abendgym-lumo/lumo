@@ -1043,11 +1043,11 @@ Der ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]]
 
 [[Klick]]
 
-Mit Zahlen: 90 : 0,50 − 40 = 140. Dabei würde man die Grundgebühr in Euro von Kilometern abziehen. Das passt nicht zusammen.""")
+Mit Zahlen: 90 : 0,50 − 40 = 140. Man kann nicht Euro von Kilometern abziehen.""")
 
 A('Übung 1: Nach einer Größe umformen', ['m2-fo1-geruest', 'm2-fo1-terme', 'm2-fo1-zuord', 'm2-fo1-trapez'])
 
-T('Die gesuchte Größe steht im Nenner', """Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es unter dem Bruchstrich steht?**
+T('Die gesuchte Größe steht im Nenner', """Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**
 
 [[Klick]]
 
@@ -1087,11 +1087,11 @@ Geh wieder rückwärts:
 ~ [[A | π]] = r² | √
 ~ √([[A | π]]) = r
 
-Eigentlich gibt es zwei Lösungen, plus und minus. Ein Radius ist aber nie negativ, darum nehmen wir nur die positive.
+Ein Radius ist nie negativ, darum nehmen wir nur die positive Lösung.
 
 [[Klick]]
 
-**Und wenn eine Wurzel da steht?** Dann wird quadriert. Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):
+**Und wenn eine Wurzel da steht?** Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):
 
 [[Klick]]
 
@@ -1103,7 +1103,14 @@ Eigentlich gibt es zwei Lösungen, plus und minus. Ein Radius ist aber nie negat
 > Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.
 > Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.
 
-**Beispiel zu diesem letzten Satz:** Bei E = [[m · v² | 2]] multiplizierst du zuerst mit 2 und dividierst durch m. Erst dann kommt die Wurzel: v = √([[2 · E | m]]).""")
+**Forme die Bewegungsenergie E = [[m · v² | 2]] nach v um.** Was machst du zuerst?
+
+[[Klick]]
+
+~ E = [[m · v² | 2]] | · 2
+~ 2 · E = m · v² | : m
+~ [[2 · E | m]] = v² | √
+~ √([[2 · E | m]]) = v""")
 
 A('Übung 2: Nenner, Quadrat und Wurzel', ['m2-fo2-nenner', 'm2-fo2-quadrat', 'm2-fo2-reihe', 'm2-fo2-2aus5'])
 
@@ -1150,6 +1157,8 @@ T('Zwei Größen ändern sich', """Für ein Rechteck gilt A = a · b. **Die Se
 
 [[Klick]]
 
+[[Bild fo-recht]]
+
 ~ neue Fläche = 2a · [[b | 2]] = a · b
 
 Sie bleibt gleich.
@@ -1160,7 +1169,7 @@ Sie bleibt gleich.
 
 Schreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.
 
-~ 10 · [[1 | 4]] = 2,5
+~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5
 
 Die Energie des Lkw ist 2,5-mal so groß.""")
 

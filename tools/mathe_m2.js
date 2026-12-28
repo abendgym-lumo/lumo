@@ -638,10 +638,10 @@
  hint:'Lös (a + 1)² auf.'},
 /* --- Formeln umformen und deuten: Lernpfad v-m2-formeln (M2) --- */
 /* Übung 1 */
-{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Zuerst mit Zahlen',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Gegeben sind u = 30 und b = 6. Rechne Schritt für Schritt bis a.',
- formel:true,fluss:true,tab:[['30 = 2a + 2 · 6 = 2a +','?12'],['30 −','?12','= 2a, also 2a =','?18'],['a =','?18','/','?2','=','?9']],gen:0,
- fb:['2 · 6','Was wird auf beiden Seiten abgezogen?','30 − 12','2a steht oben.','Vor dem a steht eine 2.','18 : 2'],
- fe:{3:[['42','12 wird abgezogen, nicht addiert.']],5:[['36','Dividieren, nicht multiplizieren.']]},
+{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Zuerst mit Zahlen',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Berechne a für u = 30 und b = 6.',bild:'mb-recht',
+ formel:true,fluss:true,tab:[['30 = 2a + 2 ·','?6','= 2a +','?12'],['30 −','?12','= 2a, also 2a =','?18'],['a =','?18','/','?2','=','?9']],gen:0,
+ fb:['Setz für b die Zahl ein.','2 · 6','Was wird auf beiden Seiten abgezogen?','30 − 12','2a steht oben.','Vor dem a steht eine 2.','18 : 2'],
+ fe:{3:[['42','12 wird abgezogen, nicht addiert.']],6:[['36','Dividieren, nicht multiplizieren.']]},
  hint:'Zuerst kommt der Teil ohne a weg, dann die 2.',
  lsg:'30 = 2a + 12\n18 = 2a\na = [[18 | 2]] = 9\nAllgemein: a = [[u − 2b | 2]]'},
 {id:'m2-fo1-terme',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die Formel umdrehen',text:'Forme um. Als Antwort schreibst du einen Term, zum Beispiel (u − 5) : 3.',
@@ -661,9 +661,9 @@
  lsg:'A = [[(a + c) · h | 2]] | · 2\n2 · A = (a + c) · h | : h\n[[2 · A | h]] = a + c | − c\na = [[2 · A | h]] − c'},
 /* Übung 2 */
 {id:'m2-fo2-nenner',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Aus dem Nenner holen',text:'Berechne die Größe, die im Nenner steht.',
- formel:true,fluss:true,tab:[['a) 80 = [[240 | t]], also 80 · t =','?240','und t =','?3'],['b) 5 = [[60 | x]], also x =','?12'],['c) 0,5 = [[4 | y]], also y =','?8']],gen:0,
- fb:['Beide Seiten mal t','240 : 80','60 : 5','4 : 0,5'],
- fe:{1:[['19200','Dividieren, nicht multiplizieren.']],2:[['300','Dividieren, nicht multiplizieren.']],3:[['2','4 : 0,5 ist mehr als 4.']]},
+ formel:true,fluss:true,tab:[['a) 80 = [[240 | t]], also','?80','· t =','?240','und t =','?3'],['b) 5 = [[60 | x]], also x =','?12'],['c) 0,5 = [[4 | y]], also y =','?8']],gen:0,
+ fb:['Beide Seiten mal t: Links steht dann 80 · t.','Beide Seiten mal t: Rechts bleibt 240.','240 : 80','60 : 5','4 : 0,5'],
+ fe:{2:[['19200','Dividieren, nicht multiplizieren.']],3:[['300','Dividieren, nicht multiplizieren.']],4:[['2','4 : 0,5 ist mehr als 4.']]},
  hint:'Zuerst beide Seiten mit dem Nenner multiplizieren.',
  lsg:'80 · t = 240, t = 3\n5 · x = 60, x = 12\n0,5 · y = 4, y = 8'},
 {id:'m2-fo2-quadrat',typ:'mc',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Umformen nach v',text:'Für den Luftwiderstand gilt vereinfacht F = k · v². Welche Formel für v ist richtig (v > 0)?',
