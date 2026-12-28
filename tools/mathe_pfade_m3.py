@@ -451,8 +451,10 @@ Gesucht ist t mit 20t − 5t² = 15:
 
 Mit der kleinen Lösungsformel:
 
-~ t₁,₂ = 2 ± √(4 − 3) = 2 ± 1
-~ t₁ = 1, t₂ = 3
+~ t₁,₂ = 2 ± √(4 − 3)
+~ t₁,₂ = 2 ± √1 = 2 ± 1
+~ t₁ = 2 − 1 = 1
+~ t₂ = 2 + 1 = 3
 
 Der Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.
 
@@ -466,23 +468,27 @@ Schau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jed
 
 [[Animation qghoehe]]
 
-Rechnerisch geht es genauso wie bei 15 m. Entscheidend ist jeweils die Zahl unter der Wurzel:
+Die Normalform ist t² − 4t + 3 = 0 bei 15 m, t² − 4t + 4 = 0 bei 20 m und t² − 4t + 5 = 0 bei 25 m. Entscheidend ist die Zahl unter der Wurzel:
 
-| Höhe | [[+]] Normalform und Zahl unter der Wurzel |
-| 15 m | t² − 4t + 3 = 0: 2² − 3 = 1, zwei Lösungen (t = 2 ± 1) |
-| 20 m | t² − 4t + 4 = 0: 2² − 4 = 0, eine Lösung (t = 2 ± 0) |
-| 25 m | t² − 4t + 5 = 0: 2² − 5 = −1, keine Lösung (√(−1) gibt es nicht) |
+| Höhe | [[+]] unter der Wurzel | [[+]] Lösungen |
+| 15 m | 2² − 3 = 1 | zwei: t = 2 ± 1 |
+| 20 m | 2² − 4 = 0 | eine: t = 2 ± 0 |
+| 25 m | 2² − 5 = −1 | keine |
 
 [[Klick]]
 
 Die Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.
 
-Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie.
+Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie, denn √(−1) gibt es in ℝ nicht.
 
 > **Diskriminante**
-> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D:
-> ~ D = ([[p | 2]])² − q bzw. D = b² − 4ac
-> Ist D > 0, gibt es zwei Lösungen. Ist D = 0, gibt es genau eine Lösung, x = −[[p | 2]] bzw. x = −[[b | 2a]]. Ist D < 0, gibt es keine reelle Lösung, L = { }.""")
+> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D.
+> ~ kleine Formel: D = ([[p | 2]])² − q
+> ~ große Formel: D = b² − 4ac
+> | Fall | Anzahl der Lösungen |
+> | D > 0 | zwei Lösungen |
+> | D = 0 | genau eine Lösung: x = −⁠[[p | 2]] bzw. x = −⁠[[b | 2a]] |
+> | D < 0 | keine reelle Lösung: L = { } |""")
 
 T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**
 
@@ -500,9 +506,7 @@ Für die Anzahl der Lösungen reicht das Vorzeichen von D.
 
 [[Klick]]
 
-Dann ist a · c negativ, also ist −4ac positiv. D = b² − 4ac ist dann eine Zahl, die nicht negativ ist (b²), plus eine positive Zahl. Also ist D > 0. Hier: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73.
-
-Auch die Sonderfälle aus dem ersten Lernpfad passen dazu: Bei x² + 16 = 0 ist p = 0 und q = 16, also D = 0 − 16 < 0, keine Lösung.""")
+Dann ist a · c negativ, und aus − 4ac wird eine Addition: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73. Zu b² kommt also immer etwas Positives dazu, darum ist D > 0.""")
 
 A('Übung 1: Diskriminante', ['m3-qg3-d', 'm3-qg3-serie', 'm3-qg3-mc'])
 
@@ -554,8 +558,6 @@ Rückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die L�
 
 Es gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.
 
-Eine Gleichung mit der einzigen Lösung 4 ist (x − 4) · (x − 4) = 0, also x² − 8x + 16 = 0. Ihre Diskriminante ist D = 16 − 16 = 0.
-
 > **Gleichung zu gegebenen Lösungen**
 > Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist
 > ~ (x − x₁) · (x − x₂) = 0""")
@@ -578,7 +580,7 @@ T('Das Wichtigste auf einen Blick', """| Diskriminante | Lösungen und Beispiel 
 
 A('Selbsttest', ['m3-qg3-st-zuord', 'm3-qg3-st-luecke', 'm3-qg3-st-param', 'm3-qg3-st-t2'])
 
-PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.',
+PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Merkbox Diskriminante als Tabelle, Parameter zuerst mit Zahlen, dann mit dem Buchstaben c. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.',
               'titel': 'Lösungsfälle und Parameter',
               'beschr': 'Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, '
                         'Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, '

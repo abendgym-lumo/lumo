@@ -210,7 +210,7 @@ const SK_FOTO = {
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Fallweg ≈ 5 · t²: Nach 3 s ist Mias Stein 45 m gefallen.' },
   qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Höhe ≈ 15 + 10 · t − 5 · t²: Nach 3 s ist der Ball auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   qgergaenz: { k: ['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat'], t: 'x² + 6 · x = 16 als Flächen: Der Streifen 6 · x wird halbiert, eine Hälfte kommt unter das Quadrat x², die Ecke 3 · 3 = 9 wird ergänzt. Das große Quadrat hat die Seite x + 3 und die Fläche 16 + 9 = 25, also x + 3 = 5 und x = 2.' },
-  qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], t: 'Mias Ball (Höhe ≈ 20 · t − 5 · t²) erreicht die Höhe 15 m zweimal, nach 1 s und nach 3 s. Rechts: Die Gleichung t² − 4 · t + 3 = 0 hat die Diskriminante D = 1 > 0, also zwei Lösungen. In Lumo zeigt die Animation auch die Linien bei 20 m (eine Lösung) und 25 m (keine Lösung).' },
+  qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], neben: true, t: 'Die Höhe 15 m erreicht der Ball zweimal, nach 1 s und nach 3 s. In Lumo siehst du auch 20 m und 25 m.' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], neben: true, t: 'Höhe ≈ 20 · t − 5 · t²: Nach 4 s ist der Ball wieder am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
