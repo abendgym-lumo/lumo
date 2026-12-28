@@ -9792,7 +9792,7 @@ function fgBild188(art){let s='';const NB='\u00a0';
     s+=trTx(10,272,'Funktionswert f(a) gesucht: hinauf und hinüber',{s:12,c:FG_R,a:'start',b:false});
     s+=trTx(10,290,'Stelle x gesucht: hinüber und hinunter',{s:12,c:FG_O,a:'start',b:false});
     return s}
-  if(art==='t-rakete'){const F=lfAx({x0:0,x1:4,y0:0,y1:20,ux:68,uy:10.6,ox:48,oy:250,gx:0.5,gy:2.5,lx:1,ly:5,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='t-rakete'){const F=lfAx({x0:0,x1:4,y0:0,y1:20,ux:68,uy:10.6,ox:48,oy:250,gx:0.5,gy:2.5,lx:1,ly:100,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=fgKurve(X,Y,t=>20*t-5*t*t,0,4,{c:FG_B});
     s+=trTx(X(3.45)+8,Y(20*3.45-5*3.45*3.45)-4,'h',{s:14,c:FG_B,a:'start'});
     return s}
@@ -11326,7 +11326,7 @@ const BILDER={
  'fk-ablesen':{w:350,h:284,alt:'Graph der Beet-Funktion A(x) = x · (10 − x) von 0 bis 10 m. Rot: von x = 3 hinauf zum Graphen und nach links zu 21, also A(3) = 21. Orange: von 16 waagrecht zum Graphen, zwei Schnittpunkte, hinunter zu x = 2 und x = 8.',svg:()=>fgBild('ablesen')},
  'fk-preis':{w:350,h:284,neben:true,alt:'Graph von P(x) = 3 · x für x von 0 bis 8 kg, eine steigende Gerade. Rot: von x = 4 hinauf zum Graphen und nach links zu 12, also P(4) = 12. Orange: von 18 waagrecht hinüber zum Graphen und hinunter zu x = 6, also P(6) = 18.',svg:()=>fgBild('preis')},
  'fk-ablesen-allg':{w:350,h:296,neben:true,alt:'Allgemeine Skizze: Graph einer Funktion f. Rot: von der Stelle a auf der x-Achse hinauf zum Graphen und hinüber zur senkrechten Achse, dort ist der Funktionswert f(a). Orange: vom Wert b auf der senkrechten Achse hinüber zum Graphen und hinunter zur x-Achse, dort ist die Stelle x mit f(x) = b.',svg:()=>fgBild('ablesen-allg')},
- 'fk-t-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s mit Gitter (0,5 s und 2,5 m): Die Rakete steigt bis 20 m und landet nach 4 s wieder.',svg:()=>fgBild('t-rakete')},
+ 'fk-t-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s mit Gitter (waagrecht 0,5 s). Auf der h-Achse stehen keine Zahlen. Der Graph steigt bis t = 2, fällt dann symmetrisch dazu und erreicht bei t = 4 wieder die t-Achse.',svg:()=>fgBild('t-rakete')},
  'fk-typen':{w:350,h:398,alt:'Drei Graphen: s(t) = 50 · t ist direkt proportional, eine Gerade durch den Ursprung. A(r) = r² · π ist quadratisch, eine halbe Parabel. t(v) = 100 : v ist indirekt proportional, ein Ast einer Hyperbel.',svg:()=>fgBild('typen')},
  'fk-dw':{w:350,h:296,neben:true,alt:'Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse.',svg:()=>fgBild('dw')},
  'fk-ueberblick':{w:350,h:318,alt:'Überblick: Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse. Der Punkt (3 | 21) mit Ablesepfeilen: 3 m breit, 21 m² groß. Darunter: Funktion: jedem x genau ein Wert A(x).',svg:()=>fgBild('ueberblick')},
