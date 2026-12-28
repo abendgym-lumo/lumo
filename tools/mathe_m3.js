@@ -1295,8 +1295,11 @@
  text:'Eine Wasserrakete wird vom Boden senkrecht nach oben geschossen. Ihre Höhe ist näherungsweise h(t) = 20 · t − 5 · t² (t in s, h(t) in m). Nach 4 s landet sie wieder. Der Graph zeigt den Flug.',bild:'fk-t-rakete',teile:[
  {text:'Berechne h(1) (in m).',f:'15',u:'',tol:0.001,pkt:1,lsg:'h(1) = 20 · 1 − 5 · 1² = 15 m',err:[['25','Du hast + 5 · t² gerechnet. Es heißt 20 · t − 5 · t².']]},
  {text:'Lies am Graphen ab, wann die Rakete wieder so hoch ist wie nach 1 s (in s).',f:'3',u:'',tol:0.02,pkt:1,lsg:'Vom Punkt des Graphen bei t = 1 waagrecht hinüber: Die Linie trifft den Graphen noch einmal bei t = 3. Nach 3 s ist die Rakete wieder 15 m hoch, beim Herunterfallen.',err:[['1','Das ist der erste Zeitpunkt. Die waagrechte Linie in dieser Höhe trifft den Graphen zweimal.'],['15','15 m ist die Höhe. Gesucht ist der Zeitpunkt auf der t-Achse.']]},
- {typ:'mc',text:'Welche Definitionsmenge ist im Kontext sinnvoll?',opts:['[0; 4]','ℝ','[0; 20]','[0; 2]'],
-  fb:['','Negative Zeiten und Zeiten nach der Landung passen nicht zur Formel.','20 m ist die größte Höhe, kein Zeitpunkt.','Nach 2 s ist die Rakete am höchsten, sie fliegt aber bis 4 s.'],pkt:1,lsg:'Die Formel beschreibt den Flug vom Start (t = 0) bis zur Landung (t = 4): D = [0; 4].'}],
+ {typ:'mc',text:'Welche Definitionsmenge ist im Kontext sinnvoll?',opts:['[0; 4]','ℝ','[0; ∞)','[0; 2]'],
+  fb:['','Negative Zeiten und Zeiten nach der Landung passen nicht zur Formel.','Nach der Landung bei t = 4 passt die Formel nicht mehr.','Nach 2 s ist die Rakete am höchsten, sie fliegt aber bis 4 s.'],pkt:1,lsg:'Die Formel beschreibt den Flug vom Start (t = 0) bis zur Landung (t = 4): D = [0; 4].'},
+ {typ:'tabelle',text:'Gib die kleinstmögliche Wertemenge an (Höhen in m).',pkt:1,formel:true,fluss:true,tab:[['W = [','?0',';','?20',']']],gen:0,
+  fb:['Wie hoch ist die Rakete beim Start und bei der Landung?','Wann ist die Rakete am höchsten? Setz diesen Zeitpunkt ein.'],fe:{1:[['4','4 s ist die Zeit der Landung. Gesucht sind Höhen.'],['15','Nach 1 s steigt die Rakete noch weiter.'],['2','2 s ist der Zeitpunkt. Gesucht ist die Höhe h(2).']]},
+  lsg:'Am tiefsten ist die Rakete am Boden: h(0) = h(4) = 0 m\nAm höchsten ist sie bei t = 2: h(2) = 20 · 2 − 5 · 2² = 20 m\nW = [0; 20]'}],
  hint:'Setz für t ein. Für „wieder so hoch“ gehst du vom Punkt bei t = 1 waagrecht hinüber zum Graphen und dann senkrecht hinunter.',
  lsgSkizze:{bild:'fk-l-rakete'}},
 {id:'m3-fg-st-taxi',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.4',ti:'Taxifahrt',text:'Die Funktion K ordnet jeder Fahrstrecke x (in km) einer Taxifahrt die Kosten K(x) (in €) zu. Welche zwei Aussagen sind richtig?',
