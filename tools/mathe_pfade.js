@@ -196,8 +196,8 @@
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 5,
+  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -284,8 +284,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Die Aufgabe zur Schule hat andere Zahlen. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 5,
+  "neu": "Fassung 5: Kleine Verbesserungen in den Texten.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -381,8 +381,8 @@
  {
   "id": "v-m1-terme",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen, zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.",
+  "v": 2,
+  "neu": "Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.",
   "titel": "Terme aufstellen und vereinfachen",
   "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -670,8 +670,8 @@
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "v": 3,
+  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -771,8 +771,8 @@
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "v": 3,
+  "neu": "Fassung 3: Kleine Verbesserungen in den Texten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -1350,8 +1350,8 @@
  {
   "id": "v-m2-ungleichungen",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Lift und Kisten, Lösungen ausprobieren und Zeichen umdrehen (Animationen), Intervalle, drei Aufgaben aus dem Aufgabenpool.",
+  "v": 2,
+  "neu": "Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.",
   "titel": "Ungleichungen und Intervalle",
   "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 90 Minuten.",
   "schritte": [
