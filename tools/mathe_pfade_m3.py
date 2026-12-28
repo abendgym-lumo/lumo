@@ -969,56 +969,86 @@ PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Bilder 
 _s = []
 T('Worum geht es?', """Mia leiht sich in der Stadt einen E-Scooter. Das Freischalten kostet 1 €, dazu kommen 0,25 € pro Minute.
 
-**Was kostet eine Fahrt von 10 Minuten?**
+**Was kostet eine Fahrt von 10 Minuten? Und eine von x Minuten?**
 
 [[Klick]]
 
 [[Animation lfscooter]]
 
-Nach 10 Minuten zahlt Mia 1 € + 10 · 0,25 € = 3,50 €. Jede Minute kommt gleich viel dazu:
+~ K(10) = 0,25 · 10 + 1 = 3,5
 
-| Zeit x in min | 0 | 1 | 2 | 3 | 10 |
-| Kosten K(x) in € | 1 | 1,25 | 1,50 | 1,75 | 3,50 |
-
-Nach x Minuten zahlt sie
+Nach 10 Minuten zahlt Mia 3,50 €. Nach x Minuten zahlt sie
 
 ~ K(x) = 0,25 · x + 1
 
-**Mia hat 5 € Guthaben. Wie lange kann sie fahren?**
+K ist eine **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt.""")
+
+T('Mias Tarif: Was bedeuten 0,25 und 1?', """Mias Tarif ist K(x) = 0,25 · x + 1. **Was zahlt Mia nach 0 Minuten?**
 
 [[Klick]]
 
-~ 0,25 · x + 1 = 5 | − 1
-~ 0,25 · x = 4 | : 0,25
-~ x = 16
+~ K(0) = 0,25 · 0 + 1 = 1
 
-Mia kann 16 Minuten fahren.
+**Die Zahl 1** ist der Startwert: Nach 0 Minuten zahlt Mia schon 1 € für das Freischalten.
 
-Eine Funktion wie K heißt **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt.""")
-
-T('Vier Darstellungen', """Mias Tarif kann man in Worten, als Tabelle, als Gleichung und als Graph beschreiben. **Woran erkennt man in jeder Darstellung, dass eine Funktion linear ist?**
+**Um wie viel wird die Fahrt mit jeder weiteren Minute teurer?**
 
 [[Klick]]
 
-[[Bild lf-scooter]]
+[[Bild lf-tab-mia]]
 
-Jede Minute kommt gleich viel dazu, darum liegen alle Punkte auf einer Geraden.
+**Die Zahl 0,25** ist der Preis pro Minute: Jede Minute mehr kostet 0,25 € mehr.
 
-> **Lineare Funktion erkennen**
-> | Darstellung | Woran man sie erkennt |
-> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |
-> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |
-> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |
-> | Graph | eine Gerade, aber keine senkrechte |
+Sieben Minuten mehr kosten 7 · 0,25 € = 1,75 € mehr.
 
-**Kurz nachgedacht:** Gehört diese Tabelle zu einer linearen Funktion?
+**Und wie sieht man die beiden Zahlen im Graphen?**
+
+[[Klick]]
+
+[[Bild lf-k-scooter]]
+
+Der Graph beginnt im Punkt (0 | 1).
+
+Geht man 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**. Ein größeres ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben. Die Steigung ist bei beiden gleich:
+
+~ [[0,25 | 1]] = [[1 | 4]] = 0,25
+
+Steigung ist Höhe durch Breite, auf Englisch „rise over run“.""")
+
+T('Allgemein: f(x) = k · x + d', """Mias Tarif war ein Beispiel. **Jede lineare Funktion ist so gebaut. Statt 0,25 schreibt man k, statt 1 schreibt man d.**
+
+[[Klick]]
+
+> **Lineare Funktion**
+> [[Bild lf-allg]]
+> ~ f(x) = k · x + d
+> **d** ist der Startwert (Achsenabschnitt). Der Graph schneidet die senkrechte Achse im Punkt (0 | d).
+> ~ d = f(0)
+> **k** ist die Steigung, also Höhe durch Breite eines Steigungsdreiecks.
+> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]
+
+Δ (gelesen „Delta“) ist das griechische D und steht für Differenz.
+
+**Was passiert mit f(x), wenn x um 1 oder um h größer wird?**
+
+[[Klick]]
+
+[[Bild lf-tab-allg]]
+
+> **Wenn x größer wird**
+> Wird x um 1 größer, ändert sich f(x) um k:
+> ~ f(x + 1) = f(x) + k
+> Wird x um h größer, ändert sich f(x) um h · k:
+> ~ f(x + h) = f(x) + h · k""")
+
+T('Linear oder nicht?', """Gehört diese Tabelle zu einer linearen Funktion?
 
 | x | 0 | 2 | 3 | 6 |
 | f(x) | 1 | 5 | 7 | 13 |
 
 [[Klick]]
 
-Ja. Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:
+Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:
 
 | Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |
 | von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |
@@ -1027,57 +1057,26 @@ Ja. Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung p
 
 [[Klick]]
 
-Pro Einheit von x kommen immer 2 dazu, und bei x = 0 beginnt die Tabelle mit 1. Also ist f(x) = 2 · x + 1.""")
+Ja. Die Steigung ist überall k = 2, und bei x = 0 steht d = 1. Also ist f(x) = 2 · x + 1.
 
-T('Der Startwert d', """Mias Tarif: K(x) = 0,25 · x + 1. Setz x = 0 ein. **Was bedeutet das Ergebnis für Mia?**
+> **Lineare Funktion erkennen**
+> | Darstellung | Woran man sie erkennt |
+> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |
+> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |
+> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |
+> | Graph | eine Gerade, aber keine senkrechte |""")
 
-[[Klick]]
-
-[[Bild lf-d]]
-
-~ K(0) = 0,25 · 0 + 1 = 1
-
-Nach 0 Minuten zahlt Mia schon 1 €: Das ist das Freischalten. Im Graphen ist das der Punkt (0 | 1) auf der senkrechten Achse.
-
-> **Startwert d**
-> Bei f(x) = k · x + d gilt
-> ~ d = f(0)
-> Der Graph schneidet die senkrechte Achse im Punkt (0 | d). Darum heißt d auch Achsenabschnitt.""")
-
-T('Die Steigung k', """Mias Tarif: K(x) = 0,25 · x + 1. **Um wie viel wird die Fahrt mit jeder weiteren Minute teurer? Wo sieht man das im Graphen?**
+T('Was bewirken k und d?', """Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**
 
 [[Klick]]
 
-[[Bild lf-k-scooter]]
+[[Bild lf-anbieter]]
 
-Jede Minute kostet 0,25 €. Geht man im Graphen 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**.
+Er beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.
 
-Ein größeres Steigungsdreieck ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben:
+Die beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.
 
-~ k = [[1 | 4]] = 0,25
-
-Steigung ist Höhe durch Breite, auf Englisch „rise over run“.
-
-**Um wie viel teurer sind 10 Minuten mehr?**
-
-[[Klick]]
-
-~ K(x + 10) = K(x) + 10 · 0,25
-
-Zehn Minuten mehr kosten 2,50 € mehr, egal wie lange Mia schon gefahren ist.
-
-> **Steigung k**
-> [[Bild lf-allg]]
-> Wird x um 1 größer, ändert sich f(x) um k:
-> ~ f(x + 1) = f(x) + k
-> Wird x um h größer, ändert sich f(x) um h · k:
-> ~ f(x + h) = f(x) + h · k
-> Steigungsdreieck mit Breite Δx und Höhe Δf:
-> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]
-
-Δ (gelesen „Delta“) ist das griechische D und steht für Differenz.""")
-
-T('Was bewirken k und d?', """In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**
+**Und allgemein?** In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**
 
 [[Animation lfkd]]
 
@@ -1089,17 +1088,7 @@ T('Was bewirken k und d?', """In der Animation kannst du k und d verändern. Sta
 > | k < 0 | Der Graph fällt. |
 > | k = 0 | Der Graph ist waagrecht (konstante Funktion). |
 > | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |
-> | d ändern | Der Graph wird nach oben oder unten verschoben. |
-
-**Zurück zu Mia:** Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**
-
-[[Klick]]
-
-[[Bild lf-anbieter]]
-
-Er beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.
-
-Die beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.""")
+> | d ändern | Der Graph wird nach oben oder unten verschoben. |""")
 
 A('Übung 1: Lineare Funktionen erkennen, k und d', ['m3-lf1-kd', 'm3-lf1-tabelle', 'm3-lf1-erkennen', 'm3-lf1-graph'])
 
@@ -1209,10 +1198,10 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
-              'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): Tabelle vorwärts und zurück, vier Darstellungen und woran man lineare Funktionen erkennt, '
-                        'Startwert d = f(0), Steigung k mit Steigungsdreiecken (f(x + 1) = f(x) + k, k = Δf : Δx), Wirkung von k und d mit Reglern, Graphen zeichnen, '
+              'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, '
+                        'dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, '
                         'Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.',
               'schritte': _s})
 

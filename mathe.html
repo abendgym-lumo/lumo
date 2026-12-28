@@ -520,13 +520,14 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q{clear:both}
+.sk-zus,.sk-q,.sk-neu{clear:both}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
 #skBlatt .sk-foto.neben{float:right;width:78mm;margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
 #skBlatt .sk-foto.neben+.merke{clear:none}
+#skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -14185,35 +14186,35 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-lf-kd",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
+  "v": 4,
+  "neu": "Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
   "titel": "Lineare Funktionen: k und d",
-  "beschr": "Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): Tabelle vorwärts und zurück, vier Darstellungen und woran man lineare Funktionen erkennt, Startwert d = f(0), Steigung k mit Steigungsdreiecken (f(x + 1) = f(x) + k, k = Δf : Δx), Wirkung von k und d mit Reglern, Graphen zeichnen, Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.",
+  "beschr": "Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia leiht sich in der Stadt einen E-Scooter. Das Freischalten kostet 1 €, dazu kommen 0,25 € pro Minute.\n\n**Was kostet eine Fahrt von 10 Minuten?**\n\n[[Klick]]\n\n[[Animation lfscooter]]\n\nNach 10 Minuten zahlt Mia 1 € + 10 · 0,25 € = 3,50 €. Jede Minute kommt gleich viel dazu:\n\n| Zeit x in min | 0 | 1 | 2 | 3 | 10 |\n| Kosten K(x) in € | 1 | 1,25 | 1,50 | 1,75 | 3,50 |\n\nNach x Minuten zahlt sie\n\n~ K(x) = 0,25 · x + 1\n\n**Mia hat 5 € Guthaben. Wie lange kann sie fahren?**\n\n[[Klick]]\n\n~ 0,25 · x + 1 = 5 | − 1\n~ 0,25 · x = 4 | : 0,25\n~ x = 16\n\nMia kann 16 Minuten fahren.\n\nEine Funktion wie K heißt **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt."
+    "text": "Mia leiht sich in der Stadt einen E-Scooter. Das Freischalten kostet 1 €, dazu kommen 0,25 € pro Minute.\n\n**Was kostet eine Fahrt von 10 Minuten? Und eine von x Minuten?**\n\n[[Klick]]\n\n[[Animation lfscooter]]\n\n~ K(10) = 0,25 · 10 + 1 = 3,5\n\nNach 10 Minuten zahlt Mia 3,50 €. Nach x Minuten zahlt sie\n\n~ K(x) = 0,25 · x + 1\n\nK ist eine **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt."
    },
    {
     "typ": "text",
-    "titel": "Vier Darstellungen",
-    "text": "Mias Tarif kann man in Worten, als Tabelle, als Gleichung und als Graph beschreiben. **Woran erkennt man in jeder Darstellung, dass eine Funktion linear ist?**\n\n[[Klick]]\n\n[[Bild lf-scooter]]\n\nJede Minute kommt gleich viel dazu, darum liegen alle Punkte auf einer Geraden.\n\n> **Lineare Funktion erkennen**\n> | Darstellung | Woran man sie erkennt |\n> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |\n> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |\n> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |\n> | Graph | eine Gerade, aber keine senkrechte |\n\n**Kurz nachgedacht:** Gehört diese Tabelle zu einer linearen Funktion?\n\n| x | 0 | 2 | 3 | 6 |\n| f(x) | 1 | 5 | 7 | 13 |\n\n[[Klick]]\n\nJa. Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:\n\n| Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |\n| von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |\n| von 2 auf 3: + 1 | von 5 auf 7: + 2 | [[2 | 1]] = 2 |\n| von 3 auf 6: + 3 | von 7 auf 13: + 6 | [[6 | 3]] = 2 |\n\n[[Klick]]\n\nPro Einheit von x kommen immer 2 dazu, und bei x = 0 beginnt die Tabelle mit 1. Also ist f(x) = 2 · x + 1."
+    "titel": "Mias Tarif: Was bedeuten 0,25 und 1?",
+    "text": "Mias Tarif ist K(x) = 0,25 · x + 1. **Was zahlt Mia nach 0 Minuten?**\n\n[[Klick]]\n\n~ K(0) = 0,25 · 0 + 1 = 1\n\n**Die Zahl 1** ist der Startwert: Nach 0 Minuten zahlt Mia schon 1 € für das Freischalten.\n\n**Um wie viel wird die Fahrt mit jeder weiteren Minute teurer?**\n\n[[Klick]]\n\n[[Bild lf-tab-mia]]\n\n**Die Zahl 0,25** ist der Preis pro Minute: Jede Minute mehr kostet 0,25 € mehr.\n\nSieben Minuten mehr kosten 7 · 0,25 € = 1,75 € mehr.\n\n**Und wie sieht man die beiden Zahlen im Graphen?**\n\n[[Klick]]\n\n[[Bild lf-k-scooter]]\n\nDer Graph beginnt im Punkt (0 | 1).\n\nGeht man 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**. Ein größeres ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben. Die Steigung ist bei beiden gleich:\n\n~ [[0,25 | 1]] = [[1 | 4]] = 0,25\n\nSteigung ist Höhe durch Breite, auf Englisch „rise over run“."
    },
    {
     "typ": "text",
-    "titel": "Der Startwert d",
-    "text": "Mias Tarif: K(x) = 0,25 · x + 1. Setz x = 0 ein. **Was bedeutet das Ergebnis für Mia?**\n\n[[Klick]]\n\n[[Bild lf-d]]\n\n~ K(0) = 0,25 · 0 + 1 = 1\n\nNach 0 Minuten zahlt Mia schon 1 €: Das ist das Freischalten. Im Graphen ist das der Punkt (0 | 1) auf der senkrechten Achse.\n\n> **Startwert d**\n> Bei f(x) = k · x + d gilt\n> ~ d = f(0)\n> Der Graph schneidet die senkrechte Achse im Punkt (0 | d). Darum heißt d auch Achsenabschnitt."
+    "titel": "Allgemein: f(x) = k · x + d",
+    "text": "Mias Tarif war ein Beispiel. **Jede lineare Funktion ist so gebaut. Statt 0,25 schreibt man k, statt 1 schreibt man d.**\n\n[[Klick]]\n\n> **Lineare Funktion**\n> [[Bild lf-allg]]\n> ~ f(x) = k · x + d\n> **d** ist der Startwert (Achsenabschnitt). Der Graph schneidet die senkrechte Achse im Punkt (0 | d).\n> ~ d = f(0)\n> **k** ist die Steigung, also Höhe durch Breite eines Steigungsdreiecks.\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n\nΔ (gelesen „Delta“) ist das griechische D und steht für Differenz.\n\n**Was passiert mit f(x), wenn x um 1 oder um h größer wird?**\n\n[[Klick]]\n\n[[Bild lf-tab-allg]]\n\n> **Wenn x größer wird**\n> Wird x um 1 größer, ändert sich f(x) um k:\n> ~ f(x + 1) = f(x) + k\n> Wird x um h größer, ändert sich f(x) um h · k:\n> ~ f(x + h) = f(x) + h · k"
    },
    {
     "typ": "text",
-    "titel": "Die Steigung k",
-    "text": "Mias Tarif: K(x) = 0,25 · x + 1. **Um wie viel wird die Fahrt mit jeder weiteren Minute teurer? Wo sieht man das im Graphen?**\n\n[[Klick]]\n\n[[Bild lf-k-scooter]]\n\nJede Minute kostet 0,25 €. Geht man im Graphen 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**.\n\nEin größeres Steigungsdreieck ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben:\n\n~ k = [[1 | 4]] = 0,25\n\nSteigung ist Höhe durch Breite, auf Englisch „rise over run“.\n\n**Um wie viel teurer sind 10 Minuten mehr?**\n\n[[Klick]]\n\n~ K(x + 10) = K(x) + 10 · 0,25\n\nZehn Minuten mehr kosten 2,50 € mehr, egal wie lange Mia schon gefahren ist.\n\n> **Steigung k**\n> [[Bild lf-allg]]\n> Wird x um 1 größer, ändert sich f(x) um k:\n> ~ f(x + 1) = f(x) + k\n> Wird x um h größer, ändert sich f(x) um h · k:\n> ~ f(x + h) = f(x) + h · k\n> Steigungsdreieck mit Breite Δx und Höhe Δf:\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n\nΔ (gelesen „Delta“) ist das griechische D und steht für Differenz."
+    "titel": "Linear oder nicht?",
+    "text": "Gehört diese Tabelle zu einer linearen Funktion?\n\n| x | 0 | 2 | 3 | 6 |\n| f(x) | 1 | 5 | 7 | 13 |\n\n[[Klick]]\n\nDie Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:\n\n| Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |\n| von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |\n| von 2 auf 3: + 1 | von 5 auf 7: + 2 | [[2 | 1]] = 2 |\n| von 3 auf 6: + 3 | von 7 auf 13: + 6 | [[6 | 3]] = 2 |\n\n[[Klick]]\n\nJa. Die Steigung ist überall k = 2, und bei x = 0 steht d = 1. Also ist f(x) = 2 · x + 1.\n\n> **Lineare Funktion erkennen**\n> | Darstellung | Woran man sie erkennt |\n> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |\n> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |\n> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |\n> | Graph | eine Gerade, aber keine senkrechte |"
    },
    {
     "typ": "text",
     "titel": "Was bewirken k und d?",
-    "text": "In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |\n> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |\n> | d ändern | Der Graph wird nach oben oder unten verschoben. |\n\n**Zurück zu Mia:** Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**\n\n[[Klick]]\n\n[[Bild lf-anbieter]]\n\nEr beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.\n\nDie beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger."
+    "text": "Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**\n\n[[Klick]]\n\n[[Bild lf-anbieter]]\n\nEr beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.\n\nDie beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.\n\n**Und allgemein?** In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |\n> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |\n> | d ändern | Der Graph wird nach oben oder unten verschoben. |"
    },
    {
     "typ": "aufgaben",
@@ -29933,19 +29934,31 @@ function lfScooter(x,y,s,w){s=s||1;w=w||0;const k='#1b2631',r=6*s;let o='';
   /* Helm */
   const h=y-1*s-46*0.82*s;o+=`<path d="M${f1(x-8.5*s)} ${f1(h-1*s)} Q${f1(x)} ${f1(h-15*s)} ${f1(x+8.5*s)} ${f1(h-1*s)} Z" fill="#e74c3c" stroke="${k}" stroke-width="${1.2*s}"/>`;
   return o}
+/* patch224: Tabelle mit Pfeilen oben (Schritt bei x) und unten (Änderung bei f(x)); sp = [Text x, Text f(x), Breite], pf = [von, nach, oben, unten, Farbe] */
+function lfPfeilTab(kopf,sp,pf){const kw=kopf[2],x0=4,yo=pf.some(q=>q[5]>40)?84:50,zh=30,W=kw+sp.reduce((a,q)=>a+q[2],0);let s='',x=x0+kw;const m=[];
+  s+=`<rect x="${x0}" y="${yo}" width="${W}" height="${2*zh}" rx="4" fill="#fff" stroke="#8a93a6"/><rect x="${x0}" y="${yo}" width="${kw}" height="${2*zh}" rx="4" fill="#eef2fb" stroke="#8a93a6"/>`+svgL(x0,yo+zh,x0+W,yo+zh,'#8a93a6',1.2);
+  s+=trTx(x0+kw/2,yo+20,kopf[0],{s:13,c:'#222'})+trTx(x0+kw/2,yo+zh+20,kopf[1],{s:13,c:'#222'});
+  sp.forEach((q,i)=>{if(i)s+=svgL(x,yo,x,yo+2*zh,'#c9cfdb',1);m.push(x+q[2]/2);s+=trTx(x+q[2]/2,yo+20,q[0],{s:13,c:'#222',b:false})+trTx(x+q[2]/2,yo+zh+20,q[1],{s:13,c:'#222',b:false});x+=q[2]});
+  pf.forEach(([a,b,o,u,c,hoch])=>{const A=m[a]+(hoch?-3:3),B=m[b]-3,h=hoch||24;
+    [[yo-3,-1,o],[yo+2*zh+3,1,u]].forEach(([y,r,t])=>{s+=`<path d="M${f1(A)} ${y} C${f1(A+6)} ${y+r*h} ${f1(B-6)} ${y+r*h} ${f1(B)} ${y+r*4}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+      s+=`<path d="M${f1(B+2)} ${y} l-8.5 ${r*5.5} l8.5 ${r*4.5} z" fill="${c}"/>`;
+      s+=trTx((A+B)/2,r<0?y-h*0.75-6:y+h*0.75+16,t,{s:14,c})})});
+  return s}
 /* ---------- Skizzen ---------- */
 function lfBild(art){let s='';
+  if(art==='tab-mia')return lfPfeilTab(['x in min','K(x) in €',70],[['0','1',34],['1','1,25',40],['2','1,50',40],['3','1,75',40],['…','…',28],['10','3,50',40]],[[0,1,'+ 1','+ 0,25',LF_R],[3,5,'+ 7','+ 7 · 0,25',LF_G]]);
+  if(art==='tab-allg')return lfPfeilTab(['x','f(x)',44],[['0','d',34],['1','d + k',48],['…','…',28],['x','f(x)',46],['x + 1','f(x + 1)',66],['x + h','f(x + h)',68]],[[0,1,'+ 1','+ k',LF_R],[3,4,'+ 1','+ k',LF_R,20],[3,5,'+ h','+ h · k',LF_G,78]]);
   if(art==='scooter'){const F=lfAx({x0:0,x1:20,y0:0,y1:6,ux:14,uy:36,ox:44,oy:250,gx:1,gy:0.5,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(20),Y(6),LF_B,2.8);
     [[0,1],[1,1.25],[2,1.5],[3,1.75],[10,3.5],[20,6]].forEach(p=>s+=lfP(X,Y,p,LF_R,4.4));
     s+=abT(X(10)-4,Y(3.5)-12,'(10 | 3,5)',{s:12,c:LF_R,a:'end'});
     s+=abT(X(0)+10,Y(1)+22,'(0 | 1) Freischalten',{s:12,c:LF_R,a:'start'})+abT(X(15),Y(4.75)-14,'K',{s:15,c:LF_B});
     return s}
-  if(art==='k-scooter'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:58,ox:44,oy:270,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
+  if(art==='k-scooter'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:46,ox:44,oy:222,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(12),Y(4),LF_B,2.8)+abT(X(11.2),Y(3.8)-12,'K',{s:15,c:LF_B});
-    s+=lfP(X,Y,[0,1])+abT(X(0)+10,Y(1)+18,'d = 1',{s:14,a:'start'});
+    s+=lfP(X,Y,[0,1])+abT(X(0)+10,Y(1)+18,'(0 | 1)',{s:14,a:'start'});
     s+=lfDreieck(X,Y,[2,1.5],1,0.25,LF_R,['1','0,25'],{s:13});
-    s+=lfDreieck(X,Y,[5,2.25],4,1,LF_B,['4','1'],{s:14,dash:'6 4'});
+    s+=lfDreieck(X,Y,[5,2.25],4,1,LF_G,['4','1'],{s:14});
     return s}
   if(art==='allg'){const W=330,ox=46,oy=232,X=x=>ox+x*30,Y=y=>oy-y*30;
     s+=svgL(ox-20,oy,W-10,oy,'#222',1.4)+`<path d="M${W-5},${oy} l-8,-4 v8 z" fill="#222"/>`+svgL(ox,oy+16,ox,14,'#222',1.4)+`<path d="M${ox},9 l-4,8 h8 z" fill="#222"/>`;
@@ -29979,7 +29992,7 @@ function lfBild(art){let s='';
     s+=lfP(X,Y,[0,1],'#888',3.6)+abT(X(0)+8,Y(1)+17,'d = ?',{s:13,c:'#555',a:'start'});
     return s}
   if(art==='zwei-b'||art==='lsg-zweipunkte'){
-    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:27,pn:'P',qn:'Q',t:['Δx = 6','Δf = −9']}
+    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:22,pn:'P',qn:'Q',t:['Δx = 6','Δf = −9']}
       :{P:[1,5],Q:[4,-1],k:-2,d:7,x0:-1,x1:5,y0:-2,y1:8,u:26,pn:'A',qn:'B',t:['Δx = 3','Δf = −6']};
     const F=lfAx({x0:D.x0,x1:D.x1,y0:D.y0,y1:D.y1,ux:D.u,uy:D.u,ox:36,oy:24+D.u*(D.y1-D.y0),xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=lfLin(X,Y,D.k,D.d,D.x0,D.x1,D.y0,D.y1,LF_B,2.8);
@@ -32913,12 +32926,14 @@ const BILDER={
   svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[0,4],r:[3,-2],n:[2,3],l:[[7,-2/3],[-1,14/3]],gl:[2,-10],rl:[3.4,2.6],rv:['3','−2'],nl:[2.4,7.0],nv:['2','3'],pp:'ul',
    z:[{t:'Gegeben: 2x + 3y = 12',b:1,d:30},{t:'Normalvektor',v:['2','3'],c:DF_N},{t:'gekippt:',v:['3','−2'],c:DF_R},{t:'x = 0: 3y = 12, also y = 4'},{t:'X = (0 | 4) + t · (3; −2)',b:1,d:34},{t:'Auch (−3; 2) oder ein anderes',c:'#555'},{t:'Vielfaches ist richtig.',c:'#555'}]})},
  /* M3 Lineare Funktionen (patch143): Mias E-Scooter und Steigungsdreiecke */
+ 'lf-tab-mia':{w:300,neben:true,h:162,alt:'Tabelle zu Mias Tarif mit Pfeilen. Zeit x in Minuten: 0, 1, 2, 3, …, 10. Kosten K(x) in Euro: 1; 1,25; 1,50; 1,75; …; 3,50. Roter Pfeil von 0 auf 1: x plus 1, Kosten plus 0,25. Grüner Pfeil von 3 auf 10: x plus 7, Kosten plus 7 mal 0,25.',svg:()=>lfBild('tab-mia')},
+ 'lf-tab-allg':{w:344,neben:true,h:230,alt:'Allgemeine Tabelle einer linearen Funktion mit Pfeilen. x: 0, 1, …, x, x + 1, x + h. f(x): d, d + k, …, f(x), f(x + 1), f(x + h). Rote Pfeile: x plus 1, Funktionswert plus k. Grüner Pfeil: x plus h, Funktionswert plus h mal k.',svg:()=>lfBild('tab-allg')},
  'lf-scooter':{w:340,h:280,neben:true,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
- 'lf-k-scooter':{w:350,h:305,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Punkt (0 | 1) ist mit d = 1 beschriftet. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes blaues Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
+ 'lf-k-scooter':{w:350,h:257,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Graph beginnt im Punkt (0 | 1). Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes grünes Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
  'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck: 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
  'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 3. Start im Punkt (0 | 3) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 0). Dort schneidet die Gerade die waagrechte Achse, grün markiert mit N.',svg:()=>lfBild('zeichnen')},
  'lf-zwei':{w:350,h:300,neben:true,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
- 'lf-zwei-b':{w:290,h:350,neben:true,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
+ 'lf-zwei-b':{w:250,h:300,neben:true,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
  'lf-wirkung':{w:330,h:300,alt:'Drei Geraden durch den Punkt (0 | 2): blau steigend mit k > 0, rot fallend mit k < 0, grün gestrichelt waagrecht mit k = 0.',svg:()=>lfBild('wirkung')},
  'lf-lsg-zeichnen':{w:330,h:270,alt:'Lösungsskizze: Graph von f(x) = ⅔ · x − 1. Start im Punkt (0 | −1), rotes Steigungsdreieck 3 nach rechts und 2 nach oben bis (3 | 1). Die Nullstelle N liegt bei x = 1,5.',svg:()=>lfBild('lsg-zeichnen')},
  'lf-lsg-pk-zeichnen':{w:300,h:310,alt:'Lösungsskizze: Graph von f(x) = −1,5 · x + 4. Start im Punkt (0 | 4), rotes Steigungsdreieck 2 nach rechts und 3 nach unten bis (2 | 1). Die Nullstelle N liegt bei x ≈ 2,67.',svg:()=>lfBild('lsg-pk-zeichnen')},
@@ -35466,7 +35481,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
