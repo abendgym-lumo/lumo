@@ -1625,8 +1625,8 @@
  {
   "id": "v-m3-qg-sonder",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
+  "v": 3,
+  "neu": "Fassung 3: Den ersten Schritt beim Umformen und Herausheben machen die Studierenden selbst, neue Übung „Von Zahlen zu Buchstaben“, Brüche statt „:“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
   "titel": "Sonderfälle: Wurzelziehen und Herausheben",
   "beschr": "Ausflug zum Aussichtsturm: Mia lässt einen Stein 45 m fallen (5 · t² = 45) und wirft einen Ball senkrecht nach oben (20 · t − 5 · t² = 0). Allgemeine Form und Koeffizienten, Wurzelziehen mit ±, zwei, eine oder keine Lösung, Herausheben, Produkt-Null-Satz, Produktform und Lösungen im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
   "schritte": [
@@ -1648,7 +1648,7 @@
    {
     "typ": "text",
     "titel": "Zwei, eine oder keine Lösung",
-    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | [[+]] Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\n[[Klick]]\n\nBei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge ist leer. Wer schon auf der rechten Seite eine negative Zahl sieht, ist fertig: L = { }.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n\nDie Gleichung hat zwei Lösungen, L = {−2; 2}.\n\n> **Lösungsfälle bei x² = d**\n> Ist d positiv, gibt es zwei Lösungen, nämlich √d und −√d. Ist d = 0, gibt es nur die Lösung 0. Ist d negativ, gibt es keine reelle Lösung."
+    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | [[+]] Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\n[[Klick]]\n\nSteht x² allein und rechts eine negative Zahl, bist du fertig: Es gibt keine reelle Lösung.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n~ L = {−2; 2}\n\n> **Lösungsfälle bei x² = d**\n> | Fall | Lösungen |\n> | d > 0 | zwei Lösungen: L = {−√d; √d} |\n> | d = 0 | eine Lösung: L = {0} |\n> | d < 0 | keine reelle Lösung: L = { } |"
    },
    {
     "typ": "aufgaben",

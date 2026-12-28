@@ -149,7 +149,7 @@ T('Zwei, eine oder keine Lösung', """**Welche Zahl ergibt quadriert 16? Welche 
 
 [[Klick]]
 
-Bei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge ist leer. Wer schon auf der rechten Seite eine negative Zahl sieht, ist fertig: L = { }.
+Steht x² allein und rechts eine negative Zahl, bist du fertig: Es gibt keine reelle Lösung.
 
 **Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:
 
@@ -157,11 +157,13 @@ Bei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge i
 ~ 20 = 5x² | : 5
 ~ 4 = x² | ±√
 ~ x = ±2
-
-Die Gleichung hat zwei Lösungen, L = {−2; 2}.
+~ L = {−2; 2}
 
 > **Lösungsfälle bei x² = d**
-> Ist d positiv, gibt es zwei Lösungen, nämlich √d und −√d. Ist d = 0, gibt es nur die Lösung 0. Ist d negativ, gibt es keine reelle Lösung.""")
+> | Fall | Lösungen |
+> | d > 0 | zwei Lösungen: L = {−√d; √d} |
+> | d = 0 | eine Lösung: L = {0} |
+> | d < 0 | keine reelle Lösung: L = { } |""")
 
 A('Übung 1: Allgemeine Form und Wurzelziehen', ['m3-qg1-koeff', 'm3-qg1-wurzel', 'm3-qg1-serie1', 'm3-qg1-faelle'])
 
@@ -248,7 +250,7 @@ Im Kontext prüfen, welche Lösungen passen: Eine Fallzeit ist nicht negativ, t 
 
 A('Selbsttest', ['m3-qg1-st-serie', 'm3-qg1-st-2aus5', 'm3-qg1-st-luecke', 'm3-qg1-st-brems'])
 
-PFADE.append({'id': 'v-m3-qg-sonder', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.',
+PFADE.append({'id': 'v-m3-qg-sonder', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Den ersten Schritt beim Umformen und Herausheben machen die Studierenden selbst, neue Übung „Von Zahlen zu Buchstaben“, Brüche statt „:“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.',
               'titel': 'Sonderfälle: Wurzelziehen und Herausheben',
               'beschr': 'Ausflug zum Aussichtsturm: Mia lässt einen Stein 45 m fallen (5 · t² = 45) und wirft einen Ball senkrecht nach oben (20 · t − 5 · t² = 0). '
                         'Allgemeine Form und Koeffizienten, Wurzelziehen mit ±, zwei, eine oder keine Lösung, Herausheben, Produkt-Null-Satz, Produktform '
