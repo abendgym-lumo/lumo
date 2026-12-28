@@ -8255,7 +8255,7 @@ function lfPfeilTab(kopf,sp,pf){const kw=kopf[2],x0=4,yo=pf.some(q=>q[5]>40)?84:
   return s}
 /* ---------- Skizzen ---------- */
 function lfBild(art){let s='';
-  if(art==='tab-mia')return lfPfeilTab(['x in min','K(x) in €',70],[['0','1',34],['1','1,25',40],['2','1,50',40],['3','1,75',40],['…','…',28],['10','3,50',40]],[[0,1,'+ 1','+ 0,25',LF_R],[3,5,'+ 7','+ 7 · 0,25',LF_G]]);
+  if(art==='tab-mia')return lfPfeilTab(['x in min','K(x) in €',70],[['0','1',36],['1','1,25',44],['2','1,50',44],['…','…',30],['6','2,50',44],['…','…',30]],[[0,1,'+ 1','+ 0,25',LF_R],[2,4,'+ 4','+ 4 · 0,25',LF_G]]);
   if(art==='tab-allg')return lfPfeilTab(['x','f(x)',44],[['0','d',34],['1','d + k',48],['…','…',28],['x','f(x)',46],['x + 1','f(x + 1)',66],['x + h','f(x + h)',68]],[[0,1,'+ 1','+ k',LF_R],[3,4,'+ 1','+ k',LF_R,20],[3,5,'+ h','+ h · k',LF_G,78]]);
   if(art==='scooter'){const F=lfAx({x0:0,x1:20,y0:0,y1:6,ux:14,uy:36,ox:44,oy:250,gx:1,gy:0.5,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(20),Y(6),LF_B,2.8);
@@ -8263,19 +8263,19 @@ function lfBild(art){let s='';
     s+=abT(X(10)-4,Y(3.5)-12,'(10 | 3,5)',{s:12,c:LF_R,a:'end'});
     s+=abT(X(0)+10,Y(1)+22,'(0 | 1) Freischalten',{s:12,c:LF_R,a:'start'})+abT(X(15),Y(4.75)-14,'K',{s:15,c:LF_B});
     return s}
-  if(art==='k-scooter'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:46,ox:44,oy:222,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
-    s+=svgL(X(0),Y(1),X(12),Y(4),LF_B,2.8)+abT(X(11.2),Y(3.8)-12,'K',{s:15,c:LF_B});
-    s+=lfP(X,Y,[0,1])+abT(X(0)+10,Y(1)+18,'(0 | 1)',{s:14,a:'start'});
-    s+=lfDreieck(X,Y,[2,1.5],1,0.25,LF_R,['1','0,25'],{s:13});
-    s+=lfDreieck(X,Y,[5,2.25],4,1,LF_G,['4','1'],{s:14});
+  if(art==='k-scooter'){const F=lfAx({x0:0,x1:8,y0:0,y1:3,ux:36,uy:62,ox:44,oy:222,gx:1,gy:0.25,lx:1,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
+    s+=svgL(X(0),Y(1),X(8),Y(3),LF_B,2.8)+abT(X(7.5),Y(2.875)-12,'K',{s:15,c:LF_B});
+    s+=lfDreieck(X,Y,[0,1],1,0.25,LF_R,['1','0,25'],{s:13});
+    s+=lfDreieck(X,Y,[2,1.5],4,1,LF_G,['4','4 · 0,25 = 1'],{s:14});
+    s+=lfP(X,Y,[0,1])+abT(X(0)+8,Y(1)-32,'(0 | 1)',{s:14,a:'start'});
     return s}
   if(art==='allg'){const W=330,ox=46,oy=232,X=x=>ox+x*30,Y=y=>oy-y*30;
     s+=svgL(ox-20,oy,W-10,oy,'#222',1.4)+`<path d="M${W-5},${oy} l-8,-4 v8 z" fill="#222"/>`+svgL(ox,oy+16,ox,14,'#222',1.4)+`<path d="M${ox},9 l-4,8 h8 z" fill="#222"/>`;
     s+=svgT(W-8,oy+18,'x',{s:14,a:'end'})+svgT(ox+8,18,'f(x)',{s:14});
     const k=0.55,d=1.6,f=x=>k*x+d;
     s+=svgL(X(-0.6),Y(f(-0.6)),X(8.9),Y(f(8.9)),LF_B,2.8)+abT(X(8.6),Y(f(8.6))-12,'f',{s:15,c:LF_B});
+    s+=lfDreieck(X,Y,[0,d],1,k,LF_R,['1','k'],{s:14});
     s+=lfP(X,Y,[0,d])+abT(ox-8,Y(d)+5,'d',{s:15,a:'end'});
-    s+=lfDreieck(X,Y,[1.2,f(1.2)],1,k,LF_R,['1','k'],{s:14});
     const x1=4,x2=7.6;s+=svgL(X(x1),Y(0),X(x1),Y(f(x1)),'#888',1.2,'4 4')+svgL(X(x2),Y(0),X(x2),Y(f(x2)),'#888',1.2,'4 4')+svgL(X(0),Y(f(x1)),X(x1),Y(f(x1)),'#888',1.2,'4 4')+svgL(X(0),Y(f(x2)),X(x2),Y(f(x2)),'#888',1.2,'4 4');
     s+=lfDreieck(X,Y,[x1,f(x1)],x2-x1,k*(x2-x1),LF_G,['Δx','Δf'],{s:14,wy:2});
     s+=lfP(X,Y,[x1,f(x1)])+lfP(X,Y,[x2,f(x2)]);
@@ -11235,11 +11235,11 @@ const BILDER={
   svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[0,4],r:[3,-2],n:[2,3],l:[[7,-2/3],[-1,14/3]],gl:[2,-10],rl:[3.4,2.6],rv:['3','−2'],nl:[2.4,7.0],nv:['2','3'],pp:'ul',
    z:[{t:'Gegeben: 2x + 3y = 12',b:1,d:30},{t:'Normalvektor',v:['2','3'],c:DF_N},{t:'gekippt:',v:['3','−2'],c:DF_R},{t:'x = 0: 3y = 12, also y = 4'},{t:'X = (0 | 4) + t · (3; −2)',b:1,d:34},{t:'Auch (−3; 2) oder ein anderes',c:'#555'},{t:'Vielfaches ist richtig.',c:'#555'}]})},
  /* M3 Lineare Funktionen (patch143): Mias E-Scooter und Steigungsdreiecke */
- 'lf-tab-mia':{w:300,neben:true,h:162,alt:'Tabelle zu Mias Tarif mit Pfeilen. Zeit x in Minuten: 0, 1, 2, 3, …, 10. Kosten K(x) in Euro: 1; 1,25; 1,50; 1,75; …; 3,50. Roter Pfeil von 0 auf 1: x plus 1, Kosten plus 0,25. Grüner Pfeil von 3 auf 10: x plus 7, Kosten plus 7 mal 0,25.',svg:()=>lfBild('tab-mia')},
+ 'lf-tab-mia':{w:306,neben:true,h:162,alt:'Tabelle zu Mias Tarif mit Pfeilen. Zeit x in Minuten: 0, 1, 2, …, 6, … Kosten K(x) in Euro: 1; 1,25; 1,50; …; 2,50; … Roter Pfeil von 0 auf 1: x plus 1, Kosten plus 0,25. Grüner Pfeil von 2 auf 6: x plus 4, Kosten plus 4 mal 0,25.',svg:()=>lfBild('tab-mia')},
  'lf-tab-allg':{w:344,neben:true,h:230,alt:'Allgemeine Tabelle einer linearen Funktion mit Pfeilen. x: 0, 1, …, x, x + 1, x + h. f(x): d, d + k, …, f(x), f(x + 1), f(x + h). Rote Pfeile: x plus 1, Funktionswert plus k. Grüner Pfeil: x plus h, Funktionswert plus h mal k.',svg:()=>lfBild('tab-allg')},
  'lf-scooter':{w:340,h:280,neben:true,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
- 'lf-k-scooter':{w:350,h:257,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Graph beginnt im Punkt (0 | 1). Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes grünes Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
- 'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck: 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
+ 'lf-k-scooter':{w:350,h:257,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 8 Minuten. Der Graph beginnt im Punkt (0 | 1). Rotes Steigungsdreieck von x = 0 bis 1: 1 nach rechts, 0,25 nach oben. Grünes Steigungsdreieck von x = 2 bis 6: 4 nach rechts, 4 mal 0,25 = 1 nach oben.',svg:()=>lfBild('k-scooter')},
+ 'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck ab dem Punkt (0 | d): 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
  'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 3. Start im Punkt (0 | 3) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 0). Dort schneidet die Gerade die waagrechte Achse, grün markiert mit N.',svg:()=>lfBild('zeichnen')},
  'lf-zwei':{w:350,h:300,neben:true,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
  'lf-zwei-b':{w:250,h:300,neben:true,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},

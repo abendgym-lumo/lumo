@@ -999,7 +999,7 @@ T('Mias Tarif: Was bedeuten 0,25 und 1?', """Mias Tarif ist K(x) = 0,25 · x + 1
 
 **Die Zahl 0,25** ist der Preis pro Minute: Jede Minute mehr kostet 0,25 € mehr.
 
-Sieben Minuten mehr kosten 7 · 0,25 € = 1,75 € mehr.
+Vier Minuten mehr kosten 4 · 0,25 € = 1 € mehr.
 
 **Und wie sieht man die beiden Zahlen im Graphen?**
 
@@ -1009,7 +1009,7 @@ Sieben Minuten mehr kosten 7 · 0,25 € = 1,75 € mehr.
 
 Der Graph beginnt im Punkt (0 | 1).
 
-Geht man 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**. Ein größeres ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben. Die Steigung ist bei beiden gleich:
+Die Pfeile aus der Tabelle werden hier zu **Steigungsdreiecken**. Rot: 1 nach rechts und 0,25 nach oben. Grün: 4 nach rechts und 1 nach oben. Die Steigung ist bei beiden gleich:
 
 ~ [[0,25 | 1]] = [[1 | 4]] = 0,25
 
