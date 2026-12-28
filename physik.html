@@ -10576,11 +10576,13 @@ ANIM.przfaktor={unter:'Der alte Preis ist immer 100 %. Der neue Preis ist der al
     pf.textContent=`80 € · ${przD(f)} = ${przZ(G*f)} €`;pd.textContent=p?`${p>0?'+':'−'} ${Math.abs(p)} %: Der neue Preis ist ${100+p} % vom alten, also Faktor ${przD(f)}.`:'Keine Änderung: Der Faktor ist 1.'}
   const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Änderung',-50,50,5,p,v=>(v>0?'+ ':v<0?'− ':'')+Math.abs(v)+' %',v=>{p=+v;mal()});
   const d2=animCtl(box);[-20,-10,10,20].forEach(v=>animBtn(d2,(v>0?'+ ':'− ')+Math.abs(v)+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
-function przBalken(W,a,tO,tU,o){const x=16,w=W-32-(o?.r||0),y=30,h=34;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(w*a)}" height="${h}" fill="${QF_B}" fill-opacity=".45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`;
-  s+=svgL(x+w*a,y-4,x+w*a,y+h+4,'#333',1.8)+trTx(x+w*a,y-9,tO[0],{s:14,c:QF_B})+trTx(x+w,y-9,tO[1],{s:14,a:'end'})+trTx(x+w*a,y+h+19,tU[0],{s:14,c:QF_B})+trTx(x+w,y+h+19,tU[1],{s:14,a:'end'});return s}
+function przBalken(W,a,inn,oben,unten){const x=16,w=W-32,y=36,h=46,b=w*a,mass=(x1,x2,yy,c)=>svgL(x1,yy,x2,yy,c,2)+svgL(x1,yy-5,x1,yy+5,c,2)+svgL(x2,yy-5,x2,yy+5,c,2);
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(b)}" height="${h}" fill="${QF_B}" fill-opacity=".3"/>`+svgL(x+b,y,x+b,y+h,QF_B,2)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#222" stroke-width="2.6"/>`;
+  s+=mass(x,x+w,y-10,'#222')+trTx(x+w/2,y-18,oben,{s:14})+mass(x,x+b,y+h+11,QF_B)+trTx(x+b/2,y+h+30,unten,{s:14,c:QF_B});
+  inn.forEach((t,i)=>{s+=trTx(x+b/2,y+h/2+5+(i-(inn.length-1)/2)*18,t,{s:14,h:0,c:QF_B})});return s}
 function przBild(art){
-  if(art==='mb')return przBalken(300,0.4,['Prozentwert W','Grundwert G'],['p %','100 %']);
-  if(art==='grund')return przBalken(350,0.45,['90 €','? €'],['45 %','100 %']);
+  if(art==='mb')return przBalken(300,0.42,['Prozentwert','W'],'Grundwert G = 100 %','p %');
+  if(art==='grund')return przBalken(350,0.45,['90 €'],'ganze Reparatur: ? € = 100 %','45 %');
   const kasten=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="#fff" stroke="${c||'#333'}" stroke-width="1.8"/>`+trTx(x+w/2,y+22,t,{s:15,h:0,c});
   if(art==='fakt')return kasten(12,38,76,'alt')+kasten(212,38,76,'neu')+gzPfeil(94,206,46,QF_B)+trTx(150,34,'· Faktor',{s:14,c:QF_B})+gzPfeil(206,94,66,QF_O)+trTx(150,90,': Faktor',{s:14,c:QF_O});
   if(art==='kette')return kasten(8,38,72,'80 €')+kasten(139,38,72,'64 €')+kasten(264,38,78,'76,80 €')+gzPfeil(84,135,55,QF_R)+trTx(109,42,'· 0,8',{s:14,c:QF_R})+gzPfeil(215,260,55,QF_G)+trTx(237,42,'· 1,2',{s:14,c:QF_G})
@@ -11302,9 +11304,9 @@ const BILDER={
  'mb-zm':{w:300,h:158,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen, das sind die endlichen und die periodischen Dezimalzahlen.',svg:()=>zmBild('mb')},
  'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
  /* M1 Prozentrechnen (patch179) */
- 'mb-prz':{w:300,h:92,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
+ 'mb-prz':{w:300,h:120,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
  'mb-fakt':{w:300,h:104,mw:300,alt:'Vom alten zum neuen Wert wird mit dem Faktor multipliziert, vom neuen zurück zum alten durch den Faktor dividiert.',svg:()=>przBild('fakt')},
- 'prz-grund':{w:350,h:92,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
+ 'prz-grund':{w:350,h:120,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
  'prz-kette':{w:350,h:134,alt:'80 € mal 0,8 sind 64 €. 64 € mal 1,2 sind 76,80 €. Zusammen ist das mal 0,96.',svg:()=>przBild('kette')},
  /* M1 Terme (patch183) */
  'mb-klam':{w:300,h:106,mw:300,alt:'Allgemeine Skizze: Ein Rechteck mit der Höhe a ist in zwei Teile mit den Breiten b und c geteilt. Die Teile haben die Flächen a mal b und a mal c.',svg:()=>teBild('mb')},
