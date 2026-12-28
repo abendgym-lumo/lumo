@@ -1446,15 +1446,15 @@
  {
   "id": "v-m2-pythagoras",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
+  "v": 3,
+  "neu": "Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
   "titel": "Satz des Pythagoras",
   "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Du willst durch einen Park von einer Ecke zur gegenüberliegenden. Außen herum sind es 40 m und 30 m.\n\n[[Bild py-park]]\n\n**Wie viele Meter sparst du mit der Abkürzung quer durch?** Schätz zuerst.\n\n[[Klick]]\n\nDie Abkürzung ist 50 m lang, außen herum sind es 70 m. Du sparst 20 m. Wie man auf die 50 kommt, sagt der **Satz des Pythagoras**.\n\n**Wo kommt das bei der Matura vor?** Er steckt in vielen Themen: Länge von Vektoren (AG 3), Sinus und Cosinus (AG 4), Abstände von Punkten. Du bekommst ihn dort nicht erklärt, sondern musst ihn einfach können."
+    "text": "[[Bild py-park]]\n\nDu willst durch einen Park von einer Ecke zur gegenüberliegenden. Außen herum sind es 40 m und 30 m.\n\n**Wie viele Meter sparst du mit der Abkürzung quer durch?** Schätz zuerst.\n\n[[Klick]]\n\nDie Abkürzung ist 50 m lang, außen herum sind es 70 m. Du sparst 20 m. Wie man auf die 50 kommt, sagt der **Satz des Pythagoras**.\n\n**Wo kommt das bei der Matura vor?** Er steckt in vielen Themen: Länge von Vektoren (AG 3), Sinus und Cosinus (AG 4), Abstände von Punkten. Du bekommst ihn dort nicht erklärt, sondern musst ihn einfach können."
    },
    {
     "typ": "text",
@@ -1469,7 +1469,7 @@
    {
     "typ": "text",
     "titel": "Seiten berechnen",
-    "text": "**Wie lang ist die Abkürzung im Park?** Gesucht ist die Hypotenuse.\n\n[[Klick]]\n\n~ c² = 40² + 30²\n~ c² = 1 600 + 900 = 2 500 | √\n~ c = 50\n\n[[Klick]]\n\n**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?\n\n[[Bild py-leiter5]]\n\n[[Klick]]\n\nDie Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:\n\n~ 3² + h² = 5² | − 9\n~ h² = 16 | √\n~ h = 4\n\n[[Klick]]\n\n> **Seiten berechnen**\n> Hypotenuse:\n> ~ c = √(a² + b²)\n> Kathete:\n> ~ a = √(c² − b²)\n> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.\n\n**Darf man √(3² + 4²) als 3 + 4 rechnen?**\n\n[[Klick]]\n\nNein. √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Bei einer Summe darf man die Wurzel nicht aufteilen."
+    "text": "**Wie lang ist die Abkürzung im Park?** Gesucht ist die Hypotenuse.\n\n[[Klick]]\n\n~ c² = 40² + 30²\n~ c² = 1 600 + 900 = 2 500 | √\n~ c = 50\n\n[[Klick]]\n\n[[Bild py-leiter5]]\n\n**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?\n\n[[Klick]]\n\nDie Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:\n\n~ 3² + h² = 5² | − 9\n~ h² = 16 | √\n~ h = 4\n\n[[Klick]]\n\n> **Seiten berechnen**\n> Hypotenuse:\n> ~ c = √(a² + b²)\n> Kathete:\n> ~ a = √(c² − b²)\n> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus."
    },
    {
     "typ": "aufgaben",
@@ -1489,7 +1489,7 @@
    {
     "typ": "text",
     "titel": "Diagonalen und Höhen",
-    "text": "Viele Figuren enthalten ein verstecktes rechtwinkeliges Dreieck. **Wo ist es hier?**\n\n[[Klick]]\n\n> **Diagonalen**\n> [[Bild mb-pydiag]]\n> Rechteck:\n> ~ d = √(a² + b²)\n> Quadrat:\n> ~ d = √(a² + a²) = a · √2\n\n[[Klick]]\n\n**Und beim gleichschenkligen Dreieck?** Gegeben sind c = 6 und b = 5. Gesucht ist die Höhe.\n\n[[Klick]]\n\n[[Bild py-gleich]]\n\nDie Höhe teilt die Basis in zwei Hälften. Eine Kathete ist also nur 3 lang:\n\n~ h² = 5² − 3² = 16\n~ h = 4\n\nDie Fläche ist dann [[6 · 4 | 2]] = 12."
+    "text": "Viele Figuren enthalten ein verstecktes rechtwinkeliges Dreieck. **Wo ist es hier?**\n\n[[Klick]]\n\n> **Diagonalen**\n> [[Bild mb-pydiag]]\n> Rechteck:\n> ~ d = √(a² + b²)\n> Quadrat:\n> ~ d = √(a² + a²) = a · √2\n\n[[Klick]]\n\n**Und beim gleichschenkligen Dreieck?** Gegeben sind c = 6 und b = 5. Gesucht ist die Höhe.\n\n[[Klick]]\n\n[[Bild py-gleich]]\n\nDie Höhe teilt die Basis in zwei Hälften. Eine Kathete ist also nur 3 lang:\n\n~ h² = 5² − 3²\n~ h² = 25 − 9 = 16 | √\n~ h = 4\n\nDie Fläche ist dann [[6 · 4 | 2]] = 12."
    },
    {
     "typ": "aufgaben",
@@ -1504,7 +1504,7 @@
    {
     "typ": "text",
     "titel": "Im Raum und im Koordinatensystem",
-    "text": "**Passt eine 13 m lange Stange in einen Raum mit 12 m Länge, 4 m Breite und 3 m Höhe?** Die längste Strecke geht quer durch den Raum.\n\n[[Klick]]\n\n[[Bild py-quader]]\n\nMan rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:\n\n~ e² = 12² + 4² = 160\n~ d² = e² + 3² = 169\n~ d = 13\n\nSie passt genau hinein.\n\n> **Raumdiagonale im Quader**\n> ~ d = √(a² + b² + c²)\n\n[[Klick]]\n\n**Wie weit sind P(2 | 1) und Q(6 | 4) voneinander entfernt?**\n\n[[Klick]]\n\n[[Bild py-punkte]]\n\nDie Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.\n\n~ √(4² + 3²) = 5\n\nGenau so berechnet man später die Länge eines Vektors."
+    "text": "**Passt eine 13 m lange Stange in einen Raum mit 12 m Länge, 4 m Breite und 3 m Höhe?** Die längste Strecke geht quer durch den Raum.\n\n[[Klick]]\n\n[[Bild py-quader]]\n\nMan rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:\n\n~ e² = 12² + 4² = 144 + 16 = 160\n~ d² = e² + 3² = 160 + 9 = 169 | √\n~ d = 13\n\nSie passt genau hinein.\n\n> **Raumdiagonale im Quader**\n> ~ d = √(a² + b² + c²)\n\n[[Klick]]\n\n**Wie weit sind P(2 | 1) und Q(6 | 4) voneinander entfernt?**\n\n[[Klick]]\n\n[[Bild py-punkte]]\n\nDie Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.\n\n~ √(4² + 3²) = √(16 + 9) = √25 = 5\n\nGenau so berechnet man später die Länge eines Vektors."
    },
    {
     "typ": "aufgaben",
@@ -1518,7 +1518,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild mb-pyth]]\n\n| Gesucht | Formel |\n| Hypotenuse | c = √(a² + b²) |\n| Kathete | a = √(c² − b²) |\n| Diagonale im Rechteck | d = √(a² + b²) |\n| Diagonale im Quadrat | d = a · √2 |\n\n**Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.\n\n**Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.\n\n**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden."
+    "text": "[[Bild mb-pyth]]\n\n| Gesucht | Formel |\n| Hypotenuse | c = √(a² + b²) |\n| Kathete | a = √(c² − b²) |\n| Diagonale im Rechteck | d = √(a² + b²) |\n| Diagonale im Quadrat | d = a · √2 |\n\n**Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.\n\n**Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.\n\n**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen, denn √(9 + 16) = 5 und nicht 3 + 4; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden."
    },
    {
     "typ": "aufgaben",

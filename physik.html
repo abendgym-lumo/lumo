@@ -520,6 +520,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
+.sk-zus,.sk-q{clear:both}
+.sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -10933,7 +10935,7 @@ function pyBild(a){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'});
   if(a==='mb'){const C=[120,152],A=[204,152],B=[120,89];return pyQuad(A,C,QF_B,'b²')+pyQuad(C,B,QF_O,'a²')+pyQuad(B,A,QF_G,'c²')+pyTri([A,B,C],'#fff',1)+gmRecht(C,A,B)+L(162,147,'b',QF_B)+L(131,127,'a',QF_O)+L(172,114,'c',QF_G)}
   if(a==='park')return biFl(40,20,200,120,QF_G,.16)+svgL(40,140,240,140,QF_B,4)+svgL(240,140,240,20,QF_B,4)+svgL(40,140,240,20,QF_R,3.4,'8 5')+L(140,164,'40 m',QF_B)+L(268,86,'30 m',QF_B)+trTx(104,58,'Abkürzung',{s:15,c:QF_R})+`<circle cx="40" cy="140" r="5" fill="#333"/><circle cx="240" cy="20" r="5" fill="#333"/>`;
   if(a==='diag')return gmP([[40,110],[170,110],[170,30],[40,30]],{r:[0],s:['a','','','']})+svgL(40,110,170,30,QF_R,2.6)+L(98,62,'d',QF_R)+L(186,75,'b')+gmP([[226,110],[306,110],[306,30],[226,30]],{r:[0],s:['a','','','']})+svgL(226,110,306,30,QF_R,2.6)+L(258,64,'d',QF_R)+L(320,75,'a');
-  if(a==='gleich')return gmP([[40,132],[200,132],[120,24]],{})+svgL(120,24,120,132,QF_R,2.6,'6 4')+gmRecht([120,132],[200,132],[120,24])+L(108,92,'h',QF_R)+L(172,72,'b')+L(68,72,'b')+L(160,154,'c : 2',QF_O)+L(80,154,'c : 2',QF_O);
+  if(a==='gleich')return gmP([[40,132],[200,132],[120,24]],{})+svgL(120,24,120,132,QF_R,2.6,'6 4')+gmRecht([120,132],[200,132],[120,24])+L(108,92,'h',QF_R)+L(172,72,'b')+L(68,72,'b')+[80,160].map(x=>L(x,150,'c',QF_O)+svgL(x-9,156,x+9,156,QF_O,1.8)+L(x,172,'2',QF_O)).join('');
   if(a==='quader'||a==='quader2'){const x=50,y=150,w=150,h=78,d=[58,-38],P=(i,j,k)=>[x+i*w+j*d[0],y+j*d[1]-k*h],l=(p,q,c,b,z)=>svgL(p[0],p[1],q[0],q[1],c,b,z);const O=P(0,0,0),A=P(1,0,0),B=P(1,1,0),D=P(0,1,0),E=P(0,0,1),F=P(1,0,1),G=P(1,1,1),H=P(0,1,1);
     s+=pyTri([O,B,G],QF_O,.16)+l(O,A,'#333',2)+l(A,B,'#333',2)+l(A,F,'#333',2)+l(B,G,'#333',2)+l(E,F,'#333',2)+l(F,G,'#333',2)+l(G,H,'#333',2)+l(H,E,'#333',2)+l(O,E,'#333',2)+l(O,D,'#7f8fb0',1.6,'5 4')+l(D,B,'#7f8fb0',1.6,'5 4')+l(D,H,'#7f8fb0',1.6,'5 4')+l(O,B,QF_O,2.6)+l(O,G,QF_R,3);
     const t=a==='quader'?['a','b','c']:['4 m','3 m','h'];return s+L(x+w/2,y+21,t[0])+L(x+w+d[0]/2+22,y+d[1]/2+14,t[1])+L(x+w+d[0]+20,y+d[1]-h/2+6,t[2])+L(152,143,'e',QF_O)+L(106,106,'d',QF_R)}
@@ -11464,12 +11466,12 @@ const BILDER={
  /* Ende patch196 */
  /* M2 Satz des Pythagoras (patch197) */
  'mb-pyth':{w:300,h:246,mw:290,alt:'Rechtwinkeliges Dreieck mit den Katheten a und b und der Hypotenuse c. An jeder Seite steht ein Quadrat: a², b² und c².',svg:()=>pyBild('mb')},
- 'py-park':{w:300,h:172,mw:290,alt:'Rechteckiger Park, 40 m lang und 30 m breit. Der Weg außen herum und die Abkürzung quer durch.',svg:()=>pyBild('park')},
+ 'py-park':{w:300,h:172,neben:true,mw:290,alt:'Rechteckiger Park, 40 m lang und 30 m breit. Der Weg außen herum und die Abkürzung quer durch.',svg:()=>pyBild('park')},
  'mb-pydiag':{w:340,h:142,mw:340,alt:'Links ein Rechteck mit den Seiten a und b und der Diagonale d. Rechts ein Quadrat mit der Seite a und der Diagonale d.',svg:()=>pyBild('diag')},
- 'py-gleich':{w:240,h:164,alt:'Gleichschenkliges Dreieck. Die Höhe h teilt die Basis c in zwei gleiche Hälften.',svg:()=>pyBild('gleich')},
- 'py-quader':{w:310,h:180,mw:300,alt:'Quader mit den Kanten a, b und c, der Flächendiagonale e am Boden und der Raumdiagonale d.',svg:()=>pyBild('quader')},
- 'py-punkte':{w:250,h:184,alt:'Koordinatensystem mit P(2 | 1) und Q(6 | 4). Waagrecht sind es 4, senkrecht 3 Einheiten.',svg:()=>pyBild('punkte')},
- 'py-seil':{w:240,h:156,alt:'Ein Seil mit 12 gleichen Abständen liegt als Dreieck mit den Seiten 3, 4 und 5.',svg:()=>pyBild('seil')},
+ 'py-gleich':{w:240,h:180,neben:true,alt:'Gleichschenkliges Dreieck. Die Höhe h teilt die Basis c in zwei gleiche Hälften.',svg:()=>pyBild('gleich')},
+ 'py-quader':{w:310,h:180,neben:true,mw:300,alt:'Quader mit den Kanten a, b und c, der Flächendiagonale e am Boden und der Raumdiagonale d.',svg:()=>pyBild('quader')},
+ 'py-punkte':{w:250,h:184,neben:true,alt:'Koordinatensystem mit P(2 | 1) und Q(6 | 4). Waagrecht sind es 4, senkrecht 3 Einheiten.',svg:()=>pyBild('punkte')},
+ 'py-seil':{w:240,h:156,neben:true,alt:'Ein Seil mit 12 gleichen Abständen liegt als Dreieck mit den Seiten 3, 4 und 5.',svg:()=>pyBild('seil')},
  /* Ende patch197 */
  /* M2 Kreis und Körper (patch198) */
  'mb-kreis':{w:240,h:176,mw:240,alt:'Kreis mit dem Radius r, dem Durchmesser d, dem Umfang u und der Fläche A.',svg:()=>kkBild('kreis')},
@@ -11483,7 +11485,7 @@ const BILDER={
  /* Ende patch198 */
  /* patch204 Bilder */
  'wu-garten':{w:320,h:134,alt:'Zwei quadratische Gärten mit 64 m² und 50 m². Gesucht ist jeweils die Seitenlänge.',svg:()=>m2Sach('garten')},
- 'py-leiter5':{w:240,h:154,alt:'Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m entfernt, gesucht ist die Höhe h.',svg:()=>m2Sach('leiter5')},
+ 'py-leiter5':{w:240,h:154,neben:true,alt:'Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m entfernt, gesucht ist die Höhe h.',svg:()=>m2Sach('leiter5')},
  'py-leiter':{w:240,h:154,alt:'Eine 10 m lange Leiter lehnt an der Wand. Unten steht sie 6 m entfernt, gesucht ist die Höhe h.',svg:()=>m2Sach('leiter')},
  'py-giebel':{w:300,h:140,alt:'Gleichschenkliger Giebel: unten 16 m, Dachschrägen je 10 m, Höhe h.',svg:()=>m2Sach('giebel')},
  'py-karton':{w:240,h:172,alt:'Hoher Karton: 40 cm lang, 30 cm breit, 120 cm hoch.',svg:()=>m2Sach('karton')},

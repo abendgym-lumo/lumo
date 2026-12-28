@@ -1386,9 +1386,9 @@ PFADE.append({'id': 'v-m2-ungleichungen', 'm': 2, 'v': 1, 'neu': 'Neu: Lift und 
 #    Animationen pythwinkel, pythbeweis, Bilder mb-pyth, mb-pydiag, py- (patch197).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Du willst durch einen Park von einer Ecke zur gegenüberliegenden. Außen herum sind es 40 m und 30 m.
+T('Worum geht es?', """[[Bild py-park]]
 
-[[Bild py-park]]
+Du willst durch einen Park von einer Ecke zur gegenüberliegenden. Außen herum sind es 40 m und 30 m.
 
 **Wie viele Meter sparst du mit der Abkürzung quer durch?** Schätz zuerst.
 
@@ -1446,9 +1446,9 @@ T('Seiten berechnen', """**Wie lang ist die Abkürzung im Park?** Gesucht ist di
 
 [[Klick]]
 
-**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?
-
 [[Bild py-leiter5]]
+
+**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?
 
 [[Klick]]
 
@@ -1465,13 +1465,7 @@ Die Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:
 > ~ c = √(a² + b²)
 > Kathete:
 > ~ a = √(c² − b²)
-> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.
-
-**Darf man √(3² + 4²) als 3 + 4 rechnen?**
-
-[[Klick]]
-
-Nein. √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Bei einer Summe darf man die Wurzel nicht aufteilen.""")
+> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.""")
 
 A('Übung 1: Seiten berechnen', ['m2-py1-geruest', 'm2-py1-serie', 'm2-py1-formel', 'm2-py1-leiter'])
 
@@ -1518,7 +1512,8 @@ T('Diagonalen und Höhen', """Viele Figuren enthalten ein verstecktes rechtwinke
 
 Die Höhe teilt die Basis in zwei Hälften. Eine Kathete ist also nur 3 lang:
 
-~ h² = 5² − 3² = 16
+~ h² = 5² − 3²
+~ h² = 25 − 9 = 16 | √
 ~ h = 4
 
 Die Fläche ist dann [[6 · 4 | 2]] = 12.""")
@@ -1533,8 +1528,8 @@ T('Im Raum und im Koordinatensystem', """**Passt eine 13 m lange Stange in eine
 
 Man rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:
 
-~ e² = 12² + 4² = 160
-~ d² = e² + 3² = 169
+~ e² = 12² + 4² = 144 + 16 = 160
+~ d² = e² + 3² = 160 + 9 = 169 | √
 ~ d = 13
 
 Sie passt genau hinein.
@@ -1552,7 +1547,7 @@ Sie passt genau hinein.
 
 Die Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.
 
-~ √(4² + 3²) = 5
+~ √(4² + 3²) = √(16 + 9) = √25 = 5
 
 Genau so berechnet man später die Länge eines Vektors.""")
 
@@ -1570,10 +1565,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-pyth]]
 
 **Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.
 
-**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden.""")
+**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen, denn √(9 + 16) = 5 und nicht 3 + 4; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden.""")
 
 A('Selbsttest', ['m2-py-st-2aus5', 'm2-py-st-luecke', 'm2-py-st-formel', 'm2-py-st-tv', 'm2-py-st-berg'])
-PFADE.append({'id': 'v-m2-pythagoras', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.',
+PFADE.append({'id': 'v-m2-pythagoras', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Bilder neben der Rechnung, Rechenart in den Übungen selbst wählen. Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.',
               'titel': 'Satz des Pythagoras',
               'beschr': 'Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). '
                         'Selbsttest auf Maturaniveau. Etwa 60 Minuten.',

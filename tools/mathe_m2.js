@@ -902,12 +902,12 @@
  lsg:'Subtrahieren ändert nichts ✓\nMal (−1) dreht das Zeichen um ✓'},
 /* --- Satz des Pythagoras: Lernpfad v-m2-pythagoras (M2) --- */
 /* Übung 1 */
-{id:'m2-py1-geruest',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'basis',gk:'AG 4.1 (Basis)',ti:'Schritt für Schritt',text:'a und b sind die Katheten, c ist die Hypotenuse. Ergänze die Zahlen.',
- formel:true,fluss:true,tab:[['a) a = 6, b = 8: c² = 36 +','?64','=','?100',', c =','?10'],['b) a = 5, c = 13: b² = 169 −','?25','=','?144',', b =','?12']],gen:0,
- fb:['8 · 8','36 + 64','√100','5 · 5','169 − 25','√144'],
- fe:{0:[['16','8² = 8 · 8']],2:[['50','Wurzel, nicht die Hälfte.'],['14','Zuerst quadrieren, dann addieren.']],3:[['10','5² = 5 · 5']],4:[['194','b ist eine Kathete: subtrahieren.']],5:[['72','Wurzel, nicht die Hälfte.'],['8','13² − 5² ist nicht (13 − 5)².']]},
- hint:'Hypotenuse gesucht: plus. Kathete gesucht: minus.',
- lsg:'36 + 64 = 100, c = 10\n169 − 25 = 144, b = 12'},
+{id:'m2-py1-geruest',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'basis',gk:'AG 4.1 (Basis)',ti:'Schritt für Schritt',text:'a und b sind die Katheten, c ist die Hypotenuse. Berechne zuerst das Quadrat, dann die Seite.',
+ formel:true,tab:[['a) a = 6, b = 8: c² =','?100'],['also c =','?10'],['b) a = 5, c = 13: b² =','?144'],['also b =','?12']],gen:0,
+ fb:['c ist die Hypotenuse: a² + b²','Zieh die Wurzel.','b ist eine Kathete: c² − a²','Zieh die Wurzel.'],
+ fe:{0:[['28','6² = 6 · 6 und 8² = 8 · 8, nicht mal 2.'],['196','Zuerst quadrieren, dann addieren.']],1:[['50','Wurzel, nicht die Hälfte.'],['14','Zuerst quadrieren, dann addieren.']],2:[['194','b ist eine Kathete: subtrahieren.'],['64','Zuerst quadrieren, dann subtrahieren.'],['16','5² = 5 · 5 und 13² = 13 · 13, nicht mal 2.']],3:[['72','Wurzel, nicht die Hälfte.'],['8','13² − 5² ist nicht (13 − 5)².']]},
+ hint:'Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.',
+ lsg:'c² = 6² + 8² = 36 + 64 = 100, also c = 10\nb² = 13² − 5² = 169 − 25 = 144, also b = 12'},
 {id:'m2-py1-serie',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'basis',gk:'AG 4.1 (Basis)',ti:'Die dritte Seite',text:'a und b sind die Katheten, c ist die Hypotenuse. Berechne die fehlende Seite.',
  formel:true,tab:[['a) a = 3, b = 4: c =','?5'],['b) a = 9, b = 12: c =','?15'],['c) a = 8, c = 10: b =','?6'],['d) b = 15, c = 17: a =','?8']],gen:0,
  fb:['√(9 + 16)','√(81 + 144) = √225','√(100 − 64)','√(289 − 225) = √64'],
@@ -937,19 +937,19 @@
 {id:'m2-py2-dach',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Giebel eines Hauses',
  bild:'py-giebel',text:'Der Giebel eines Hauses ist ein gleichschenkliges Dreieck. Unten ist er 16 m breit, die beiden Dachschrägen sind je 10 m lang.',teile:[
  {text:'Wie hoch ist der Giebel (in m)?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'halbe Breite: 8 m\nh² = 10² − 8² = 36\nh = 6 m',err:[['36','Die Wurzel fehlt noch.'],['12.8','Die Dachschräge ist die Hypotenuse. Du brauchst minus.'],['2','Zuerst quadrieren, dann subtrahieren.']]},
- {text:'Wie groß ist die Fläche des Giebels (in m²)?',f:'48',u:'',tol:0.0001,pkt:1,lsg:'16 · 6 : 2 = 48 m²',err:[['96','Beim Dreieck wird noch durch 2 dividiert.'],['24','Die Grundseite ist 16 m lang.']]}],
+ {text:'Wie groß ist die Fläche des Giebels (in m²)?',f:'48',u:'',tol:0.0001,pkt:1,lsg:'[[16 · 6 | 2]] = 48 m²',err:[['96','Beim Dreieck wird noch durch 2 dividiert.'],['24','Die Grundseite ist 16 m lang.']]}],
  hint:'Die Höhe teilt die Breite in zwei gleiche Hälften.'},
 {id:'m2-py2-luecke',typ:'luecke',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ1',gk:'AG 2.1, AG 4.1 (Basis)',ti:'Quadrat und Diagonale',text:'Die Diagonale eines Quadrats mit der Seite a ist {{a · √2|2 · a|√(2 · a)}} lang. Das Quadrat über dieser Diagonale ist {{doppelt|viermal|√2-mal}} so groß wie das ursprüngliche Quadrat.',
  fb:['√(a² + a²) = √(2 · a²)','Quadriere die Länge der Diagonale.'],
  hint:'d² = a² + a²',
  lsg:'d = √(2a²) = a · √2\nd² = 2a²'},
 /* Übung 3 */
-{id:'m2-py3-punkte',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 3.3 (Basis)',ti:'Abstand von Punkten',text:'Berechne den Abstand der beiden Punkte.',
- formel:true,fluss:true,tab:[['a) A(1 | 2) und B(7 | 10): √(','?6','² +','?8','²) =','?10'],['b) C(−2 | 3) und D(3 | 15): √(','?5','² +','?12','²) =','?13']],gen:0,
- fb:['7 − 1','10 − 2','√(36 + 64)','3 − (−2)','15 − 3','√(25 + 144)'],
- fe:{0:[['8','7 − 1, nicht 7 + 1']],1:[['12','10 − 2, nicht 10 + 2']],2:[['14','Zuerst quadrieren, dann addieren.'],['100','Die Wurzel fehlt noch.']],3:[['1','3 − (−2) = 3 + 2']],5:[['17','Zuerst quadrieren, dann addieren.']]},
- hint:'Wie weit geht es waagrecht, wie weit senkrecht?',
- lsg:'√(6² + 8²) = √100 = 10\n√(5² + 12²) = √169 = 13'},
+{id:'m2-py3-punkte',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 3.3 (Basis)',ti:'Abstand von Punkten',text:'Berechne den Abstand a) von A(1 | 2) und B(7 | 10), b) von C(−2 | 3) und D(3 | 15).',
+ formel:true,tab:[['','a)','b)'],['waagrecht','?6','?5'],['senkrecht','?8','?12'],['Abstand','?10','?13']],gen:0,
+ fb:['7 − 1','3 − (−2)','10 − 2','15 − 3','√(6² + 8²)','√(5² + 12²)'],
+ fe:{0:[['8','7 − 1, nicht 7 + 1']],1:[['1','3 − (−2) = 3 + 2']],2:[['12','10 − 2, nicht 10 + 2']],3:[['18','15 − 3, nicht 15 + 3']],4:[['14','Zuerst quadrieren, dann addieren.'],['100','Die Wurzel fehlt noch.']],5:[['17','Zuerst quadrieren, dann addieren.'],['169','Die Wurzel fehlt noch.']]},
+ hint:'Mach eine Skizze. Der waagrechte und der senkrechte Weg sind die Katheten.',
+ lsg:'√(6² + 8²) = √(36 + 64) = √100 = 10\n√(5² + 12²) = √(25 + 144) = √169 = 13'},
 {id:'m2-py3-quader',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Karton',
  bild:'py-karton',text:'Ein Karton ist innen 40 cm lang, 30 cm breit und 120 cm hoch.',teile:[
  {text:'Wie lang ist die Diagonale am Boden (in cm)?',f:'50',u:'',tol:0.0001,pkt:1,lsg:'√(1 600 + 900) = √(2 500) = 50 cm',err:[['70','Die Seiten darf man nicht einfach addieren.'],['2500','Die Wurzel fehlt noch.']]},
@@ -984,8 +984,7 @@
 {id:'m2-py-st-berg',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ2',gk:'AG 4.1 (Basis)',ti:'Seilbahn',
  bild:'py-seilbahn',text:'Eine Seilbahn fährt gerade von der Talstation auf 700 m Seehöhe zur Bergstation auf 1 300 m Seehöhe. Auf der Landkarte (waagrecht) sind die Stationen 800 m voneinander entfernt.',teile:[
  {text:'Wie viele Meter Höhenunterschied gibt es?',f:'600',u:'',tol:0.0001,pkt:1,lsg:'1 300 − 700 = 600 m',err:[['2000','Gesucht ist der Unterschied.']]},
- {text:'Wie lang ist die Fahrt (in m)?',f:'1000',u:'',tol:0.0001,pkt:1,lsg:'√(800² + 600²) = √(1 000 000) = 1 000 m',err:[['1400','Zuerst quadrieren, dann addieren.'],['1526','Nimm den Höhenunterschied, nicht die Seehöhe.']]},
- {typ:'mc',text:'Warum darf man hier den Satz des Pythagoras verwenden?',opts:['Weil die waagrechte Entfernung und der Höhenunterschied einen rechten Winkel bilden.','Weil die Seilbahn gerade fährt und daher keine Winkel vorkommen.','Weil die Bergstation höher liegt als die Talstation.','Weil er für alle Dreiecke gilt.'],fb:['','Es braucht ein Dreieck mit einem rechten Winkel.','Das allein reicht nicht.','Er gilt nur im rechtwinkeligen Dreieck.'],pkt:1,lsg:'waagrecht und senkrecht: 90°'}],
+ {text:'Wie lang ist die Fahrt (in m)?',f:'1000',u:'',tol:0.0001,pkt:1,lsg:'√(800² + 600²) = √(1 000 000) = 1 000 m',err:[['1400','Zuerst quadrieren, dann addieren.'],['1526','Nimm den Höhenunterschied, nicht die Seehöhe.']]}],
  hint:'Mach eine Skizze: waagrecht 800 m, senkrecht der Höhenunterschied.'},
 /* Hausübungspaket pk-m2-pythagoras */
 {id:'m2-pk-py-serie',typ:'tabelle',m:2,th:'Satz des Pythagoras',stufe:'basis',gk:'AG 4.1 (Basis)',ti:'Serie: Fehlende Seite',text:'a und b sind die Katheten, c ist die Hypotenuse. Berechne die fehlende Seite.',
@@ -1019,7 +1018,7 @@
 {id:'m2-pk-py-pyramide',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 4.1 (Basis)',ti:'Zelt',
  text:'Ein Zelt hat die Form einer Pyramide mit quadratischem Boden. Der Boden ist 6 m × 6 m groß, in der Mitte steht eine 4 m hohe Stange.',teile:[
  {text:'Wie hoch ist eine dreieckige Seitenfläche, gemessen von der Mitte einer Bodenkante bis zur Spitze (in m)?',f:'5',u:'',tol:0.0001,pkt:1,lsg:'Katheten: 3 m (halbe Bodenkante) und 4 m\n√(9 + 16) = 5 m',err:[['7.21','Von der Mitte bis zur Kante sind es nur 3 m.'],['25','Die Wurzel fehlt noch.']]},
- {text:'Wie viel Stoff braucht man für die vier Seitenflächen (in m²)?',f:'60',u:'',tol:0.0001,pkt:1,lsg:'eine Fläche: 6 · 5 : 2 = 15 m²\nvier Flächen: 4 · 15 = 60 m²',err:[['15','Es sind vier Flächen.'],['120','Beim Dreieck wird durch 2 dividiert.'],['48','Nimm die Höhe der Seitenfläche, nicht die Stange.']]}],
+ {text:'Wie viel Stoff braucht man für die vier Seitenflächen (in m²)?',f:'60',u:'',tol:0.0001,pkt:1,lsg:'eine Fläche: [[6 · 5 | 2]] = 15 m²\nvier Flächen: 4 · 15 = 60 m²',err:[['15','Es sind vier Flächen.'],['120','Beim Dreieck wird durch 2 dividiert.'],['48','Nimm die Höhe der Seitenfläche, nicht die Stange.']]}],
  hint:'Stange, halbe Bodenkante und Höhe der Seitenfläche bilden ein rechtwinkeliges Dreieck.'},
 /* --- Kreis und Körper: Lernpfad v-m2-kreis (M2) --- */
 /* Übung 1 */
