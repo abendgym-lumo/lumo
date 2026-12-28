@@ -561,7 +561,7 @@ T('Die Quadratwurzel', """> **Quadratwurzel**
 > ~ √a · √a = a
 > √a ist nie negativ, und auch a darf nicht negativ sein.
 
-**Wie viel ist √81, √1 und √0,25?**
+**Wie viel ist √81, √1, √0,25 und √(x⁴)?**
 
 [[Klick]]
 
@@ -569,6 +569,7 @@ T('Die Quadratwurzel', """> **Quadratwurzel**
 | √81 | 9 | 9 · 9 = 81 |
 | √1 | 1 | 1 · 1 = 1 |
 | √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |
+| √(x⁴) | x² | x² · x² = x⁴ |
 
 [[Klick]]
 
@@ -689,7 +690,7 @@ T('Das Wichtigste auf einen Blick', """| Regel | Beispiel |
 **Am Computer:** In GeoGebra und am TI-Nspire tippst du 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet.""")
 
 A('Selbsttest', ['m2-wu-st-aussagen', 'm2-wu-st-luecke', 'm2-wu-st-matura', 'm2-wu-st-gold', 'm2-wu-st-fall'])
-PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
+PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
               'titel': 'Wurzeln und Hochzahlen als Bruch',
               'beschr': 'Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). '
                         'Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.',

@@ -297,12 +297,12 @@
  hint:'Von dm³ zu cm³ und von cm³ zu mm³ ist es jeweils der Faktor 1 000.'},
 /* --- Wurzeln und Hochzahlen als Bruch: Lernpfad v-m2-wurzeln (M2) --- */
 /* Übung 1 */
-{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei f) ist x positiv.',
- formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8'],['f) √(x²) =','?T:x:x']],gen:0,
- fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','√(7²) = √49 = 7. Mit x geht es genauso.'],
- fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']]},
- hint:'Such die Zahl, die mit sich selbst multipliziert das Gegebene ergibt.',
- lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²'},
+{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei f) und g) ist x positiv.',
+ formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8'],['f) √(x²) =','?T:x:x'],['g) √(x⁶) =','?T:x:x^3']],gen:0,
+ fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','√(7²) = √49 = 7. Mit x geht es genauso.','x³ · x³ = x⁶, denn beim Multiplizieren addiert man die Hochzahlen: 3 + 3 = 6.'],
+ fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']],6:[['x^4','x⁴ · x⁴ = x⁸, das ist zu viel.'],['x^2','x² · x² = x⁴, das ist zu wenig.'],['x^6','Die Wurzel fehlt noch.']]},
+ hint:'Such die Zahl oder den Term, der mit sich selbst multipliziert das Gegebene ergibt.',
+ lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²\nx³, denn x³ · x³ = x⁶'},
 {id:'m2-wu1-zwischen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dazwischen',text:'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?',
  formel:true,fluss:true,tab:[['a)','?3','< √10 <','?4'],['b)','?5','< √30 <','?6'],['c)','?9','< √90 <','?10']],gen:0,
  fb:['3 · 3 = 9','4 · 4 = 16','5 · 5 = 25','6 · 6 = 36','9 · 9 = 81','10 · 10 = 100'],

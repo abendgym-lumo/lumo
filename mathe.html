@@ -2915,12 +2915,12 @@ const BANK=[
  hint:'Von dm³ zu cm³ und von cm³ zu mm³ ist es jeweils der Faktor 1 000.'},
 /* --- Wurzeln und Hochzahlen als Bruch: Lernpfad v-m2-wurzeln (M2) --- */
 /* Übung 1 */
-{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei f) ist x positiv.',
- formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8'],['f) √(x²) =','?T:x:x']],gen:0,
- fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','√(7²) = √49 = 7. Mit x geht es genauso.'],
- fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']]},
- hint:'Such die Zahl, die mit sich selbst multipliziert das Gegebene ergibt.',
- lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²'},
+{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei f) und g) ist x positiv.',
+ formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8'],['f) √(x²) =','?T:x:x'],['g) √(x⁶) =','?T:x:x^3']],gen:0,
+ fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','√(7²) = √49 = 7. Mit x geht es genauso.','x³ · x³ = x⁶, denn beim Multiplizieren addiert man die Hochzahlen: 3 + 3 = 6.'],
+ fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']],6:[['x^4','x⁴ · x⁴ = x⁸, das ist zu viel.'],['x^2','x² · x² = x⁴, das ist zu wenig.'],['x^6','Die Wurzel fehlt noch.']]},
+ hint:'Such die Zahl oder den Term, der mit sich selbst multipliziert das Gegebene ergibt.',
+ lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²\nx³, denn x³ · x³ = x⁶'},
 {id:'m2-wu1-zwischen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dazwischen',text:'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?',
  formel:true,fluss:true,tab:[['a)','?3','< √10 <','?4'],['b)','?5','< √30 <','?6'],['c)','?9','< √90 <','?10']],gen:0,
  fb:['3 · 3 = 9','4 · 4 = 16','5 · 5 = 25','6 · 6 = 36','9 · 9 = 81','10 · 10 = 100'],
@@ -13183,7 +13183,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m2-wurzeln",
   "m": 2,
   "v": 2,
-  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
   "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
   "schritte": [
@@ -13195,7 +13195,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die Quadratwurzel",
-    "text": "> **Quadratwurzel**\n> [[Bild mb-wurzel]]\n> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.\n> ~ √a · √a = a\n> √a ist nie negativ, und auch a darf nicht negativ sein.\n\n**Wie viel ist √81, √1 und √0,25?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| √81 | 9 | 9 · 9 = 81 |\n| √1 | 1 | 1 · 1 = 1 |\n| √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |\n\n[[Klick]]\n\n**Und √(−9)? Ist das −3?**\n\n[[Klick]]\n\nNein, denn (−3) · (−3) = +9. Mit den Zahlen, die du kennst, geht das nicht.\n\n**Ist √25 gleich 5 oder gleich −5?**\n\n[[Klick]]\n\n√25 = 5. Die Wurzel ist immer die positive Zahl. Die Gleichung x² = 25 hat dagegen zwei Lösungen: 5 und −5."
+    "text": "> **Quadratwurzel**\n> [[Bild mb-wurzel]]\n> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.\n> ~ √a · √a = a\n> √a ist nie negativ, und auch a darf nicht negativ sein.\n\n**Wie viel ist √81, √1, √0,25 und √(x⁴)?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| √81 | 9 | 9 · 9 = 81 |\n| √1 | 1 | 1 · 1 = 1 |\n| √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |\n| √(x⁴) | x² | x² · x² = x⁴ |\n\n[[Klick]]\n\n**Und √(−9)? Ist das −3?**\n\n[[Klick]]\n\nNein, denn (−3) · (−3) = +9. Mit den Zahlen, die du kennst, geht das nicht.\n\n**Ist √25 gleich 5 oder gleich −5?**\n\n[[Klick]]\n\n√25 = 5. Die Wurzel ist immer die positive Zahl. Die Gleichung x² = 25 hat dagegen zwei Lösungen: 5 und −5."
    },
    {
     "typ": "text",

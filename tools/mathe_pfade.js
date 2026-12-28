@@ -1056,7 +1056,7 @@
   "id": "v-m2-wurzeln",
   "m": 2,
   "v": 2,
-  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen, Wurzeln aus x⁴ und x⁶. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
   "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
   "schritte": [
@@ -1068,7 +1068,7 @@
    {
     "typ": "text",
     "titel": "Die Quadratwurzel",
-    "text": "> **Quadratwurzel**\n> [[Bild mb-wurzel]]\n> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.\n> ~ √a · √a = a\n> √a ist nie negativ, und auch a darf nicht negativ sein.\n\n**Wie viel ist √81, √1 und √0,25?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| √81 | 9 | 9 · 9 = 81 |\n| √1 | 1 | 1 · 1 = 1 |\n| √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |\n\n[[Klick]]\n\n**Und √(−9)? Ist das −3?**\n\n[[Klick]]\n\nNein, denn (−3) · (−3) = +9. Mit den Zahlen, die du kennst, geht das nicht.\n\n**Ist √25 gleich 5 oder gleich −5?**\n\n[[Klick]]\n\n√25 = 5. Die Wurzel ist immer die positive Zahl. Die Gleichung x² = 25 hat dagegen zwei Lösungen: 5 und −5."
+    "text": "> **Quadratwurzel**\n> [[Bild mb-wurzel]]\n> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.\n> ~ √a · √a = a\n> √a ist nie negativ, und auch a darf nicht negativ sein.\n\n**Wie viel ist √81, √1, √0,25 und √(x⁴)?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| √81 | 9 | 9 · 9 = 81 |\n| √1 | 1 | 1 · 1 = 1 |\n| √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |\n| √(x⁴) | x² | x² · x² = x⁴ |\n\n[[Klick]]\n\n**Und √(−9)? Ist das −3?**\n\n[[Klick]]\n\nNein, denn (−3) · (−3) = +9. Mit den Zahlen, die du kennst, geht das nicht.\n\n**Ist √25 gleich 5 oder gleich −5?**\n\n[[Klick]]\n\n√25 = 5. Die Wurzel ist immer die positive Zahl. Die Gleichung x² = 25 hat dagegen zwei Lösungen: 5 und −5."
    },
    {
     "typ": "text",
