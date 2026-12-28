@@ -10719,20 +10719,39 @@ ANIM.flverschieben={unter:'Zieh den Regler von links nach rechts. Der orange Tei
   const c2=animCtl(box);N.forEach((n,i)=>animBtn(c2,n,()=>{k=i;q=0;S.set(0);mal()}));mal()}};
 /* Ende patch191 */
 
-/* ---------- M2 Potenzen (patch192): ANIM.potkette. Kästchen a, Regler m und n, Knöpfe mal / durch / hoch ---------- */
+/* ---------- M2 Potenzen (patch192): ANIM.potkette (mal), ANIM.potdurch (kürzen), ANIM.potpot (Reihen), ANIM.potprodukt (ordnen). Jedes Kästchen ist ein Faktor ---------- */
+function ptKast(x,y,t,c,weg){return `<rect x="${f1(x)}" y="${y}" width="22" height="24" rx="4" fill="${c}" fill-opacity="${weg?.1:.28}" stroke="${c}" stroke-width="1.6"/>`+trTx(x+11,y+17,t,{s:15,c:weg?'#90a4ae':'#222'})+(weg?svgL(x+2,y+22,x+20,y+2,QF_R,2.4):'')}
+function ptReihe(x,y,z,c,weg){let s='';for(let i=0;i<z;i++)s+=ptKast(x+i*26,y,'a',c,i<weg);return s}
+const ptH=x=>sup(String(x));
+function ptRegler(box,t,min,max,v,f){const c=animCtl(box);c.classList.add('par-sl');return animSlider(c,t,min,max,1,v,z=>t+' = '+z,z=>f(+z))}
 ANIM.potkette={unter:'Jedes Kästchen ist ein Faktor a. Verändere die beiden Hochzahlen.',init(box){
-  const {gd,pf,pd}=brBox(box);let k=0,m=3,n=2;const S=x=>sup(String(x)),W=26;
-  const reihe=(x,y,z,c,weg)=>{let s='';for(let i=0;i<z;i++){const u=x+i*W;s+=`<rect x="${u}" y="${y}" width="22" height="24" rx="4" fill="${c}" fill-opacity="${i<weg?.12:.28}" stroke="${c}" stroke-width="1.6"/>`+trTx(u+11,y+17,'a',{s:15,c:i<weg?'#90a4ae':'#222'})+(i<weg?svgL(u+2,y+22,u+20,y+2,QF_R,2.4):'')}return s};
-  function mal(){let s='',f='',t='';
-    if(k===0){const g=14,x=175-((m+n)*W-4+g)/2;s=reihe(x,44,m,QF_B,0)+reihe(x+m*W+g,44,n,QF_O,0)+trTx(x+m*W/2-2,34,'a'+S(m),{s:16,c:QF_B})+trTx(x+m*W+g+n*W/2-2,34,'a'+S(n),{s:16,c:QF_O})+trTx(x+m*W+g/2-2,62,'·',{s:18});
-      f=`a${S(m)} · a${S(n)} = a${S(m+n)}`;t=`Zähl die Kästchen: ${m} und ${n} sind zusammen ${m+n} Faktoren.`}
-    if(k===1){const w=Math.min(m,n),b=Math.max(m,n)*W-4,x=175-b/2;s=reihe(x+(b-m*W+4)/2,20,m,QF_B,w)+svgL(x-8,52,x+b+8,52,'#222',2)+reihe(x+(b-n*W+4)/2,60,n,QF_O,w);
-      const r=m-n;f=`a${S(m)} : a${S(n)} = a${S(r)}`;t=r>0?`Gekürzt werden ${w} Faktoren. Oben bleib${r===1?'t':'en'} ${r}.`:r===0?'Alles kürzt sich weg. Es bleibt 1, also ist a⁰ = 1.':`Gekürzt werden ${w} Faktoren. Unten bleib${r===-1?'t':'en'} ${-r}. Also ist a${S(r)} = 1 : a${r===-1?'':S(-r)}.`}
-    if(k===2){const x=175-(m*W-4)/2,N=Math.min(n,4);for(let i=0;i<N;i++)s+=reihe(x,8+i*28,m,i%2?QF_O:QF_B,0);
-      f=`(a${S(m)})${S(N)} = a${S(m*N)}`;t=`${N} ${N===1?'Reihe':'Reihen'} mit je ${m} Faktoren sind ${m*N} Faktoren.`}
-    gd.innerHTML=brSvg(350,122,s,f+'. '+t);pf.textContent=f;pd.textContent=t}
-  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'m',1,6,1,m,v=>'m = '+v,v=>{m=+v;mal()});const c2=animCtl(box);c2.classList.add('par-sl');const S2=animSlider(c2,'n',1,6,1,n,v=>'n = '+v,v=>{n=+v;mal()});
-  const c3=animCtl(box);[['Multiplizieren',0],['Dividieren',1],['Potenz hoch n',2]].forEach(([t,i])=>animBtn(c3,t,()=>{k=i;if(k===2&&n>4){n=4;S2.set(4)}mal()}));mal()}};
+  const {gd,pf,pd}=brBox(box);let m=3,n=2;
+  function mal(){const g=14,x=175-((m+n)*26-4+g)/2,s=ptReihe(x,44,m,QF_B,0)+ptReihe(x+m*26+g,44,n,QF_O,0)+trTx(x+m*13-2,34,'a'+ptH(m),{s:16,c:QF_B})+trTx(x+m*26+g+n*13-2,34,'a'+ptH(n),{s:16,c:QF_O})+trTx(x+m*26+g/2-2,62,'·',{s:18});
+    const f=`a${ptH(m)} · a${ptH(n)} = a${ptH(m+n)}`,t=`Zähl die Kästchen: ${m} und ${n} sind zusammen ${m+n} Faktoren.`;gd.innerHTML=brSvg(350,84,s,f+'. '+t);pf.textContent=f;pd.textContent=t}
+  ptRegler(box,'m',1,6,m,v=>{m=v;mal()});ptRegler(box,'n',1,6,n,v=>{n=v;mal()});mal()}};
+ANIM.potdurch={unter:'Jedes Kästchen ist ein Faktor a. Kürze immer einen Faktor oben mit einem Faktor unten.',init(box){
+  const {gd,pf,pd}=brBox(box);let m=5,n=3,w=0,bt;
+  function mal(){const g=Math.min(m,n),r=m-n,x=175-(Math.max(m,n)*26-4)/2+14,b=Math.max(m,n)*26-4,fertig=w>=g;
+    let s=ptReihe(x,14,m,QF_B,w)+svgL(x-8,48,x+b+8,48,'#222',2.2)+ptReihe(x,58,n,QF_O,w)+trTx(x-32,32,'a'+ptH(m),{s:17,c:QF_B})+trTx(x-32,76,'a'+ptH(n),{s:17,c:QF_O});
+    if(fertig&&r)s+=`<rect x="${f1(x+g*26-3)}" y="${r>0?9:53}" width="${Math.abs(r)*26+3}" height="34" rx="7" fill="none" stroke="${QF_G}" stroke-width="2.4"/>`;
+    const f=`a${ptH(m)} : a${ptH(n)}`+(fertig?` = a${ptH(r)}`:''),t=!fertig?(w?`${w} von ${g} gekürzt.`:`Oben ${m}, unten ${n} ${n===1?'Faktor':'Faktoren'}.`):r>0?`${g} gekürzt. Oben bleib${r===1?'t':'en'} ${m} − ${n} = ${r}.`:r===0?'Alles ist gekürzt. Es bleibt 1.':`${g} gekürzt. Unten bleib${r===-1?'t':'en'} ${-r}, also 1 : a${r===-1?'':ptH(-r)}.`;
+    gd.innerHTML=brSvg(350,96,s,f+'. '+t);pf.textContent=f;pd.textContent=t;if(bt)bt.textContent=fertig?'↺ Nochmal':'▶ Kürzen'}
+  bt=animBtn(animCtl(box),'▶ Kürzen',()=>{w=w>=Math.min(m,n)?0:w+1;mal()});bt.classList.add('pri');
+  ptRegler(box,'m',1,6,m,v=>{m=v;w=0;mal()});ptRegler(box,'n',1,6,n,v=>{n=v;w=0;mal()});mal()}};
+ANIM.potpot={unter:'Jede Reihe ist einmal die Klammer. Verändere die beiden Hochzahlen.',init(box){
+  const {gd,pf,pd}=brBox(box);let m=3,n=2;
+  function mal(){const x=175-(m*26-4)/2,h=n*30;let s='';for(let i=0;i<n;i++){const c=i%2?QF_O:QF_B;s+=ptReihe(x,8+i*30,m,c,0)+trTx(x-24,26+i*30,'a'+ptH(m),{s:17,c})+(i?trTx(x-44,26+i*30,'·',{s:18}):'')}
+    const f=`(a${ptH(m)})${ptH(n)} = a${ptH(m*n)}`,t=`${n} ${n===1?'Reihe':'Reihen'} mit je ${m} ${m===1?'Faktor':'Faktoren'}: ${m} · ${n} = ${m*n}.`;gd.innerHTML=brSvg(350,h+10,s,f+'. '+t);pf.textContent=f;pd.textContent=t}
+  ptRegler(box,'m',1,6,m,v=>{m=v;mal()});ptRegler(box,'n',1,5,n,v=>{n=v;mal()});mal()}};
+ANIM.potprodukt={unter:'Jede Klammer besteht aus 3 und x. Ordne die Faktoren.',init(box){
+  const {gd,pf,pd}=brBox(box);let n=2,o=0,bt;
+  function mal(){const g=16;let s='',f,t;
+    if(!o){const x=175-(n*48+(n-1)*g)/2;for(let i=0;i<n;i++){const u=x+i*(48+g);s+=ptKast(u,44,'3',QF_B)+ptKast(u+26,44,'x',QF_O)+trTx(u+24,34,'3x',{s:16})+(i?trTx(u-g/2,62,'·',{s:18}):'')}
+      f=`(3x)${ptH(n)} = ${Array(n).fill('3x').join(' · ')}`;t=`${n}-mal die Klammer.`}
+    else{const x=175-(n*52-4+g)/2,z=x+n*26+g;for(let i=0;i<n;i++)s+=ptKast(x+i*26,44,'3',QF_B)+ptKast(z+i*26,44,'x',QF_O);
+      s+=trTx(x+n*13-2,34,`3${ptH(n)} = ${3**n}`,{s:16,c:QF_B})+trTx(z+n*13-2,34,'x'+ptH(n),{s:16,c:QF_O})+trTx(z-g/2-2,62,'·',{s:18});f=`(3x)${ptH(n)} = ${3**n}x${ptH(n)}`;t=`Die 3 kommt ${n}-mal vor und das x auch.`}
+    gd.innerHTML=brSvg(350,84,s,f+'. '+t);pf.textContent=f;pd.textContent=t;if(bt)bt.textContent=o?'↺ Zurück':'▶ Ordnen'}
+  bt=animBtn(animCtl(box),'▶ Ordnen',()=>{o=1-o;mal()});bt.classList.add('pri');ptRegler(box,'n',2,4,n,v=>{n=v;mal()});mal()}};
 /* Ende patch192 */
 
 /* ---------- M2 Einheiten, Wurzeln, reelle Zahlen (patch193): Bilder gleit-, eh-, mb-wurzel, mb-rk, rk-; ANIM.wurzelzoom ---------- */
@@ -12337,7 +12356,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben, potkette, binplus, binminus, bindiff, unglprobe, unglmal, pythwinkel, pythbeweis, kreisteile, kegelfuellen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage, begegnung, wsumme, flverschieben, potkette, potdurch, potpot, potprodukt, binplus, binminus, bindiff, unglprobe, unglmal, pythwinkel, pythbeweis, kreisteile, kegelfuellen). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -13185,6 +13204,9 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m2-potenzen': [
+    ['** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.', '** Kürze wieder und schau, was übrig bleibt.']
+  ],
   'v-m4-ex-halbwert': [
     ['In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange', '**Wie lange']
   ],
@@ -13368,6 +13390,9 @@ const SK_FOTO = {
   pythbeweis: { ms: 200, t: 'Verschiebt man die vier Dreiecke in zwei Ecken, bleiben statt c² die Flächen a² und b² frei.' },
   kreisteile: { sl: [24], ms: 200, t: 'Der zerschnittene Kreis wird fast zum Rechteck mit den Seiten r · π und r.' },
   kegelfuellen: { k: ['▶ Umgießen'], ms: 200, t: 'Eine Kegelfüllung macht den Zylinder zu einem Drittel voll. Drei Füllungen passen genau hinein.' },
+  potdurch: { k: ['▶ Kürzen', '▶ Kürzen', '▶ Kürzen'], ms: 200, t: 'Drei Faktoren oben und drei unten werden gekürzt. Oben bleiben 5 − 3 = 2 Faktoren.' },
+  potpot: { ms: 200, t: 'Zwei Reihen mit je 3 Faktoren sind 3 · 2 = 6 Faktoren. Darum werden die Hochzahlen multipliziert.' },
+  potprodukt: { k: ['▶ Ordnen'], ms: 200, t: 'Geordnet: Die 3 und das x kommen beide zweimal vor.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
