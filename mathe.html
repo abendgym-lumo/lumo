@@ -3663,18 +3663,12 @@ const BANK=[
  hint:'Stange, halbe Bodenkante und Höhe der Seitenfläche bilden ein rechtwinkeliges Dreieck.'},
 /* --- Kreis und Körper: Lernpfad v-m2-kreis (M2) --- */
 /* Übung 1 */
-{id:'m2-kk1-pi',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Rechnen mit π',text:'Gib Umfang u und Fläche A als Vielfaches von π an.',
- formel:true,fluss:true,tab:[['a) r = 5 cm: u =','?10','π cm, A =','?25','π cm²'],['b) d = 8 m: u =','?8','π m, A =','?16','π m²'],['c) r = 0,1 m: A =','?0,01','π m²']],gen:0,
- fb:['2 · 5','5 · 5','Der Radius ist 4 m: 2 · 4','Der Radius ist 4 m: 4 · 4','0,1 · 0,1'],
- fe:{0:[['5','u = 2 · r · π']],1:[['10','5² = 5 · 5']],2:[['16','8 m ist schon der Durchmesser.']],3:[['64','Nimm den Radius, nicht den Durchmesser.'],['8','4² = 4 · 4']],4:[['0.1','0,1 · 0,1 = 0,01'],['0.2','0,1² ist nicht 2 · 0,1.']]},
+{id:'m2-kk1-pi',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Zuerst genau, dann gerundet',text:'Berechne Umfang u und Fläche A, zuerst genau mit π, dann auf eine Nachkommastelle gerundet: a) für einen Kreis mit r = 5 cm, b) für einen Kreis mit d = 8 m.',
+ formel:true,fluss:true,tab:[['a) u =','?10','· π ≈','?31,4','cm'],['a) A =','?25','· π ≈','?78,5','cm²'],['b) u =','?8','· π ≈','?25,1','m'],['b) A =','?16','· π ≈','?50,3','m²']],gen:0.002,
+ fb:['2 · 5','10 mal π','5 · 5','25 mal π','Der Radius ist 4 m: 2 · 4','8 mal π','Der Radius ist 4 m: 4 · 4','16 mal π'],
+ fe:{0:[['5','u = 2 · r · π'],['31.4','Hier steht nur die Zahl vor π.']],1:[['10','Jetzt noch mal π rechnen.']],2:[['10','5² = 5 · 5']],3:[['25','Jetzt noch mal π rechnen.']],4:[['16','8 m ist schon der Durchmesser.']],6:[['64','Nimm den Radius, nicht den Durchmesser.'],['8','4² = 4 · 4']],7:[['201.1','Nimm den Radius, nicht den Durchmesser.']]},
  hint:'Ist r oder d gegeben? Dann: u = 2 · r · π und A = r² · π',
- lsg:'u = 10π cm, A = 25π cm²\nr = 4 m, u = 8π m, A = 16π m²\nA = 0,01π m²'},
-{id:'m2-kk1-runden',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Mit gerundetem π',text:'Rechne mit π ≈ 3,14.',
- formel:true,tab:[['a) r = 10 cm: u ≈','?62,8'],['b) r = 10 cm: A ≈','?314'],['c) d = 2 m: A ≈','?3,14'],['d) d = 100 m: u ≈','?314']],gen:0.002,
- fb:['2 · 10 · 3,14 cm','100 · 3,14 cm²','r = 1 m','d · π'],
- fe:{0:[['31.4','Das wäre der halbe Umfang.'],['314','Das ist die Fläche.']],1:[['62.8','Das ist der Umfang.'],['31.4','r² = 10 · 10']],2:[['12.56','2 m ist der Durchmesser. Der Radius ist 1 m.'],['6.28','Das ist der Umfang.']],3:[['628','100 m ist schon der Durchmesser.'],['7850','Das ist die Fläche.']]},
- hint:'Schau zuerst: Ist r oder d gegeben?',
- lsg:'62,8 cm\n314 cm²\n3,14 m²\n314 m'},
+ lsg:'a) u = 10 · π ≈ 31,4 cm, A = 25 · π ≈ 78,5 cm²\nb) r = 4 m, u = 8 · π ≈ 25,1 m, A = 16 · π ≈ 50,3 m²'},
 {id:'m2-kk1-welche',typ:'zuord',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Welche Formel brauchst du?',text:'Ein runder Teich hat den Radius r. Ordne den beiden Fragen den passenden Term zu.',
  paare:[['Wie viel Zaun braucht man rundherum?','2 · r · π'],['Wie groß ist die Wasseroberfläche?','r² · π']],extra:['2 · r² · π','r · π'],
  hint:'Zaun: Meter. Oberfläche: Quadratmeter.',
@@ -3685,19 +3679,19 @@ const BANK=[
  hint:'Großer Kreis minus kleiner Kreis.',
  lsg:'R² · π − r² · π = (R² − r²) · π'},
 /* Übung 2 */
-{id:'m2-kk2-serie',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Volumen als Vielfaches von π',text:'Berechne das Volumen.',
- formel:true,fluss:true,tab:[['a) Zylinder, r = 2, h = 5: V =','?20','π'],['b) Kegel, r = 3, h = 4: V =','?12','π'],['c) Kugel, r = 3: V =','?36','π'],['d) Zylinder, d = 6, h = 10: V =','?90','π']],gen:0,
+{id:'m2-kk2-serie',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Volumen mit π',text:'Berechne das Volumen. Lass π stehen, runden ist hier nicht nötig.',
+ formel:true,fluss:true,tab:[['a) Zylinder, r = 2, h = 5: V =','?20','· π'],['b) Kegel, r = 3, h = 4: V =','?12','· π'],['c) Kugel, r = 3: V =','?36','· π'],['d) Zylinder, d = 6, h = 10: V =','?90','· π']],gen:0,
  fb:['2² · 5','[[3² · 4 | 3]]','[[4 · 3³ | 3]]','Der Radius ist 3: 3² · 10'],
  fe:{0:[['10','r² = 2 · 2'],['100','Nur r wird quadriert.']],1:[['36','Beim Kegel wird noch durch 3 dividiert.'],['8','r² = 3 · 3']],2:[['108','Noch durch 3 dividieren.'],['12','r³ = 3 · 3 · 3']],3:[['360','6 ist der Durchmesser.'],['60','r² = 3 · 3 = 9']]},
  hint:'Zuerst r² oder r³ ausrechnen.',
- lsg:'20π\n12π\n36π\n90π'},
+ lsg:'20 · π\n12 · π\n36 · π\n90 · π'},
 {id:'m2-kk2-zuord',typ:'zuord',m:2,th:'Kugel',stufe:'training',gk:'AG 2.1',ti:'Körper und Formel',text:'Ordne den beiden Körpern die Formel für das Volumen zu.',
  paare:[['Kegel mit Radius r und Höhe h','[[r² · π · h | 3]]'],['Kugel mit Radius r','[[4 · r³ · π | 3]]']],extra:['4 · r² · π','r² · π · h'],
  hint:'Bei einem Volumen werden drei Längen multipliziert.',
  lsg:'Kegel: Grundfläche mal Höhe durch 3\nKugel: [[4 | 3]] · r³ · π'},
 {id:'m2-kk2-silo',typ:'teile',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Sandhaufen und Silo',
  bild:'kk-sand',text:'Ein Sandhaufen hat die Form eines Kegels mit 6 m Durchmesser und 2 m Höhe.',teile:[
- {text:'Wie groß ist das Volumen (in m³)? Gib die Zahl vor π an.',f:'6',u:'',tol:0.0001,pkt:1,lsg:'r = 3 m\nV = [[3² · π · 2 | 3]] = 6π m³',err:[['24','6 m ist der Durchmesser. Der Radius ist 3 m.'],['18','Beim Kegel wird durch 3 dividiert.']]},
+ {text:'Wie groß ist das Volumen (in m³)? Runde auf eine Nachkommastelle.',f:'6*pi',u:'',tol:0.003,pkt:1,lsg:'r = 3 m\nV = [[3² · π · 2 | 3]] = 6 · π ≈ 18,8 m³',err:[['75.4','6 m ist der Durchmesser. Der Radius ist 3 m.'],['56.5','Beim Kegel wird durch 3 dividiert.']]},
  {text:'Der Sand kommt in ein rundes Silo mit demselben Durchmesser. Wie hoch steht er darin (in m)? Runde auf zwei Nachkommastellen.',f:'2/3',u:'',tol:0.011,pkt:1,lsg:'Zylinder mit gleicher Grundfläche: ein Drittel der Höhe\n[[2 | 3]] ≈ 0,67 m',err:[['2','Im Zylinder steht der Sand niedriger.'],['6','Der Kegel hat ein Drittel vom Volumen des Zylinders, nicht das Dreifache.']]}],
  hint:'Denk an das Umgießen: Drei Kegel füllen einen Zylinder.'},
 {id:'m2-kk2-2aus5',typ:'mc',n:2,m:2,th:'Kugel',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Aussagen über Körper',text:'Welche zwei Aussagen sind richtig?',
@@ -3707,15 +3701,15 @@ const BANK=[
  lsg:'V = [[G · h | 3]] ✓\n1³ = 1, also V = [[4 | 3]] · π ✓'},
 /* Übung 3 */
 {id:'m2-kk3-zahlen',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Rückwärts rechnen',text:'Berechne die gesuchte Länge.',
- formel:true,tab:[['a) u = 18π, r =','?9'],['b) A = 49π, r =','?7'],['c) Zylinder: V = 80π, r = 4, h =','?5'],['d) Zylinder: V = 36π, h = 4, r =','?3'],['e) Kegel: V = 10π, r = 1, h =','?30']],gen:0,
+ formel:true,tab:[['a) u = 18 · π, r =','?9'],['b) A = 49 · π, r =','?7'],['c) Zylinder: V = 80 · π, r = 4, h =','?5'],['d) Zylinder: V = 36 · π, h = 4, r =','?3'],['e) Kegel: V = 10 · π, r = 1, h =','?30']],gen:0,
  fb:['2 · r = 18','r² = 49','16 · h = 80','r² = [[36 | 4]] = 9','[[h | 3]] = 10'],
  fe:{0:[['18','Das ist der Durchmesser.'],['36','Dividieren, nicht multiplizieren.']],1:[['49','Die Wurzel fehlt noch.'],['24.5','Wurzel, nicht die Hälfte.']],2:[['20','r² = 4 · 4 = 16'],['10','r² = 4 · 4 = 16']],3:[['9','Die Wurzel fehlt noch.']],4:[['10','Beim Kegel steht noch durch 3.']]},
  hint:'π kürzt sich auf beiden Seiten weg.',
  lsg:'[[18 | 2]] = 9\n√49 = 7\n[[80 | 16]] = 5\n√9 = 3\n10 · 3 = 30'},
 {id:'m2-kk3-formel',typ:'tabelle',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Formeln umformen',text:'Forme jede Formel nach der gesuchten Größe um. Alle Größen sind positiv.',
- formel:true,fluss:true,tab:[['a) Umfang: u = 2 · r · π, also r =','?T:u:u/(2*pi)§[[u | 2π]]'],['b) Kreis: A = r² · π, also r =','?T:a:(a/pi)^0.5§√([[A | π]])'],['c) Zylinder: V = r² · π · h, also h =','?T:vr:v/(r^2*pi)§[[V | r² · π]]'],['d) Kegel: V = [[r² · π · h | 3]], also h =','?T:vr:3*v/(r^2*pi)§[[3 · V | r² · π]]']],gen:0,
+ formel:true,fluss:true,tab:[['a) Umfang: u = 2 · r · π, also r =','?T:u:u/(2*pi)§[[u | 2 · π]]'],['b) Kreis: A = r² · π, also r =','?T:a:(a/pi)^0.5§√([[A | π]])'],['c) Zylinder: V = r² · π · h, also h =','?T:vr:v/(r^2*pi)§[[V | r² · π]]'],['d) Kegel: V = [[r² · π · h | 3]], also h =','?T:vr:3*v/(r^2*pi)§[[3 · V | r² · π]]']],gen:0,
  fb:['Dividiere durch alles, was bei r steht.','Zuerst durch π, dann die Wurzel.','Dividiere durch alles, was bei h steht.','Zuerst beide Seiten mal 3.'],
- fe:{0:[['u/2*pi','Auch π gehört in den Nenner: Klammer setzen, u/(2π).'],['u/pi','Das ist der Durchmesser.']],1:[['a/pi','Das ist r². Die Wurzel fehlt noch.'],['a^0.5/pi','Zuerst durch π dividieren, dann die Wurzel aus dem ganzen Bruch.']],2:[['v-r^2*pi','r² · π ist ein Faktor, da wird dividiert.']],3:[['v/(r^2*pi)','Beim Kegel steht noch „durch 3“.'],['v/(3*r^2*pi)','„Durch 3“ hebt man mit mal 3 auf.']]},
+ fe:{0:[['u/2*pi','Auch π gehört in den Nenner: Klammer setzen, u/(2 · π).'],['u/pi','Das ist der Durchmesser.']],1:[['a/pi','Das ist r². Die Wurzel fehlt noch.'],['a^0.5/pi','Zuerst durch π dividieren, dann die Wurzel aus dem ganzen Bruch.']],2:[['v-r^2*pi','r² · π ist ein Faktor, da wird dividiert.']],3:[['v/(r^2*pi)','Beim Kegel steht noch „durch 3“.'],['v/(3*r^2*pi)','„Durch 3“ hebt man mit mal 3 auf.']]},
  hint:'Welche Rechnungen stehen bei der gesuchten Größe? Heb sie der Reihe nach auf.',
  lsg:'a) | : (2 · π)\nb) | : π, dann √\nc) | : (r² · π)\nd) | · 3, dann | : (r² · π)'},
 {id:'m2-kk3-luecke',typ:'luecke',m:2,th:'Kugel',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Umfang und Fläche ändern',text:'Der Radius eines Kreises wird um 10 % größer. Dann wird der Umfang um {{10 %|20 %|21 %}} größer und die Fläche um {{21 %|10 %|100 %}} größer.',
@@ -3746,23 +3740,23 @@ const BANK=[
  quelle:'Nach einer Aufgabe aus dem Aufgabenpool Mathematik AHS (Nr. 2_FT002 „Blutgefäß“, stark adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m2-kk-st-kerze',typ:'teile',m:2,th:'Kreis',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Kerzen gießen',
  text:'Eine zylinderförmige Kerze hat den Radius 3 cm und die Höhe 10 cm.',teile:[
- {text:'Wie viel Wachs braucht man (in cm³)? Gib die Zahl vor π an.',f:'90',u:'',tol:0.0001,pkt:1,lsg:'3² · 10 = 90, also 90π cm³ ≈ 283 cm³',err:[['60','r² = 3 · 3'],['30','r² = 3 · 3'],['900','Nur r wird quadriert.']]},
+ {text:'Wie viel Wachs braucht man (in cm³)? Runde auf ganze cm³.',f:'90*pi',u:'',tol:0.003,pkt:1,lsg:'V = 3² · π · 10 = 90 · π ≈ 283 cm³',err:[['188.5','r² = 3 · 3'],['94.2','r² = 3 · 3'],['2827','Nur r wird quadriert.']]},
  {text:'Aus demselben Wachs gießt man einen Kegel mit dem Radius 3 cm. Wie hoch wird er (in cm)?',f:'30',u:'',tol:0.0001,pkt:1,lsg:'[[9 · h | 3]] = 90\nh = 30 cm, also dreimal so hoch',err:[['10','Der Kegel hat bei gleicher Höhe nur ein Drittel vom Volumen.'],['3.33','Der Kegel muss höher werden, nicht niedriger.']]},
  {typ:'mc',text:'Ein Zylinder mit 10 cm Höhe soll doppelt so viel Wachs haben. Womit multipliziert man den Radius?',opts:['mit √2','mit 2','mit 4','mit [[1 | 2]]'],fb:['','Dann wäre das Volumen viermal so groß.','Dann wäre das Volumen 16-mal so groß.','Dann wäre das Volumen kleiner.'],pkt:1,lsg:'(k · r)² = 2 · r²\nk² = 2, also k = √2 ≈ 1,41'}],
  hint:'Zylinder: V = r² · π · h, Kegel: davon ein Drittel.'},
 /* Hausübungspaket pk-m2-kreis */
-{id:'m2-pk-kk-kreis',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Serie: Kreis',text:'Gib die Ergebnisse als Vielfaches von π an oder berechne den Radius.',
- formel:true,fluss:true,tab:[['a) r = 6: u =','?12','π, A =','?36','π'],['b) d = 20: u =','?20','π, A =','?100','π'],['c) u = 14π: r =','?7'],['d) A = 81π: r =','?9']],gen:0,
+{id:'m2-pk-kk-kreis',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Serie: Kreis',text:'Lass π stehen oder berechne den Radius.',
+ formel:true,fluss:true,tab:[['a) r = 6: u =','?12','· π, A =','?36','· π'],['b) d = 20: u =','?20','· π, A =','?100','· π'],['c) u = 14 · π: r =','?7'],['d) A = 81 · π: r =','?9']],gen:0,
  fb:['2 · 6','6 · 6','d · π','10 · 10','[[14 | 2]]','√81'],
  fe:{1:[['12','6² = 6 · 6']],2:[['40','20 ist schon der Durchmesser.']],3:[['400','Nimm den Radius 10.']],4:[['14','Das ist der Durchmesser.']],5:[['81','Die Wurzel fehlt noch.'],['40.5','Wurzel, nicht die Hälfte.']]},
  hint:'Ist r oder d gegeben?',
- lsg:'12π und 36π\n20π und 100π\n7\n9'},
+ lsg:'12 · π und 36 · π\n20 · π und 100 · π\n7\n9'},
 {id:'m2-pk-kk-koerper',typ:'tabelle',m:2,th:'Kugel',stufe:'basis',gk:'AG 2.1',ti:'Serie: Volumen',text:'Berechne das Volumen.',
- formel:true,fluss:true,tab:[['a) Zylinder, r = 10, h = 3: V =','?300','π'],['b) Kegel, r = 6, h = 5: V =','?60','π'],['c) Pyramide, G = 30, h = 7: V =','?70'],['d) Kugel, r = 6: V =','?288','π']],gen:0,
+ formel:true,fluss:true,tab:[['a) Zylinder, r = 10, h = 3: V =','?300','· π'],['b) Kegel, r = 6, h = 5: V =','?60','· π'],['c) Pyramide, G = 30, h = 7: V =','?70'],['d) Kugel, r = 6: V =','?288','· π']],gen:0,
  fb:['100 · 3','[[36 · 5 | 3]]','[[30 · 7 | 3]]','[[4 · 216 | 3]]'],
  fe:{0:[['60','r² = 10 · 10'],['30','r² = 10 · 10']],1:[['180','Beim Kegel wird durch 3 dividiert.'],['20','r² = 6 · 6']],2:[['210','Bei der Pyramide wird durch 3 dividiert.']],3:[['864','Noch durch 3 dividieren.'],['48','r³ = 6 · 6 · 6 = 216'],['144','Das ist die Oberfläche: 4 · r²']]},
  hint:'Spitze Körper: durch 3.',
- lsg:'300π\n60π\n70\n288π'},
+ lsg:'300 · π\n60 · π\n70\n288 · π'},
 {id:'m2-pk-kk-pizza',typ:'teile',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Tisch und Tischdecke',
  text:'Ein runder Tisch hat 120 cm Durchmesser. Rechne mit π ≈ 3,14.',teile:[
  {text:'Jede Person braucht 60 cm Platz am Rand. Wie viele Personen können sitzen?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'u = 120 · 3,14 = 376,8 cm\n[[376,8 | 60]] = 6,28, also 6 Personen',err:[['7','Aufrunden geht nicht: Für 7 Personen reicht der Platz nicht.'],['6.28','Es sind ganze Personen.'],['12','120 cm ist der Durchmesser, nicht der Radius.']]},
@@ -13691,14 +13685,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Warum ist die Fläche r² · π?",
-    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
+    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9 · π ≈ 28,3 cm²\n\n**Was ist 9 · π?** Eine ganz normale Zahl, nur noch nicht ausgerechnet. 9 · π ist genau, 28,3 ist gerundet. Darum lässt man π stehen und rundet erst am Schluss.\n\n**Tipp:** Verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Umfang und Fläche",
     "aufgaben": [
      "m2-kk1-pi",
-     "m2-kk1-runden",
      "m2-kk1-welche",
      "m2-kk1-ring"
     ]
@@ -13706,12 +13699,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4 · π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
     "titel": "Pyramide, Kegel und Kugel",
-    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36 · π |\n| Kugel | [[4 | 3]] · 3³ · π = 36 · π |\n\n[[Klick]]\n\nEs geht sich genau aus."
    },
    {
     "typ": "aufgaben",
@@ -13726,7 +13719,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Nach r oder h umformen",
-    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\nDann setzt man ein:\n\n~ h = [[1 000 | 5² · π]] = [[1 000 | 25π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]\n\nEr ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
+    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\nDann setzt man ein:\n\n~ h = [[1 000 | 5² · π]] = [[1 000 | 25 · π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2 · π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2 · π]] = [[u | 2 · π]] + [[1 | 2 · π]]\n\nEr ist um [[1 | 2 · π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
    },
    {
     "typ": "text",

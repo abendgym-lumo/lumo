@@ -1554,14 +1554,13 @@
    {
     "typ": "text",
     "titel": "Warum ist die Fläche r² · π?",
-    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
+    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9 · π ≈ 28,3 cm²\n\n**Was ist 9 · π?** Eine ganz normale Zahl, nur noch nicht ausgerechnet. 9 · π ist genau, 28,3 ist gerundet. Darum lässt man π stehen und rundet erst am Schluss.\n\n**Tipp:** Verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Umfang und Fläche",
     "aufgaben": [
      "m2-kk1-pi",
-     "m2-kk1-runden",
      "m2-kk1-welche",
      "m2-kk1-ring"
     ]
@@ -1569,12 +1568,12 @@
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4 · π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
     "titel": "Pyramide, Kegel und Kugel",
-    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36 · π |\n| Kugel | [[4 | 3]] · 3³ · π = 36 · π |\n\n[[Klick]]\n\nEs geht sich genau aus."
    },
    {
     "typ": "aufgaben",
@@ -1589,7 +1588,7 @@
    {
     "typ": "text",
     "titel": "Nach r oder h umformen",
-    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\nDann setzt man ein:\n\n~ h = [[1 000 | 5² · π]] = [[1 000 | 25π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]\n\nEr ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
+    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\nDann setzt man ein:\n\n~ h = [[1 000 | 5² · π]] = [[1 000 | 25 · π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2 · π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2 · π]] = [[u | 2 · π]] + [[1 | 2 · π]]\n\nEr ist um [[1 | 2 · π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
    },
    {
     "typ": "text",

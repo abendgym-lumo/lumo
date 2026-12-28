@@ -1650,11 +1650,13 @@ Das Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:
 
 Achtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:
 
-~ A = 3² · π = 9π ≈ 28,3 cm²
+~ A = 3² · π = 9 · π ≈ 28,3 cm²
 
-**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu.""")
+**Was ist 9 · π?** Eine ganz normale Zahl, nur noch nicht ausgerechnet. 9 · π ist genau, 28,3 ist gerundet. Darum lässt man π stehen und rundet erst am Schluss.
 
-A('Übung 1: Umfang und Fläche', ['m2-kk1-pi', 'm2-kk1-runden', 'm2-kk1-welche', 'm2-kk1-ring'])
+**Tipp:** Verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu.""")
+
+A('Übung 1: Umfang und Fläche', ['m2-kk1-pi', 'm2-kk1-welche', 'm2-kk1-ring'])
 
 T('Der Zylinder', """**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.
 
@@ -1674,7 +1676,7 @@ T('Der Zylinder', """**Wie viel Wasser passt in ein rundes Fass?** Denk an einen
 
 [[Klick]]
 
-~ V = 2² · π · 1 = 4π ≈ 12,6 m³
+~ V = 2² · π · 1 = 4 · π ≈ 12,6 m³
 
 1 m³ sind 1 000 Liter, also rund 12 600 Liter.""")
 
@@ -1708,8 +1710,8 @@ T('Pyramide, Kegel und Kugel', """**Wie oft kann man einen Kegel in einen Zylind
 [[Klick]]
 
 | | [[+]] Volumen |
-| Stanitzel | [[3² · π · 12 | 3]] = 36π |
-| Kugel | [[4 | 3]] · 3³ · π = 36π |
+| Stanitzel | [[3² · π · 12 | 3]] = 36 · π |
+| Kugel | [[4 | 3]] · 3³ · π = 36 · π |
 
 [[Klick]]
 
@@ -1726,7 +1728,7 @@ T('Nach r oder h umformen', """**Eine Dose soll 1 000 cm³ fassen und einen Rad
 
 Dann setzt man ein:
 
-~ h = [[1 000 | 5² · π]] = [[1 000 | 25π]] ≈ 12,7 cm
+~ h = [[1 000 | 5² · π]] = [[1 000 | 25 · π]] ≈ 12,7 cm
 
 [[Klick]]
 
@@ -1742,15 +1744,15 @@ Dann setzt man ein:
 
 **Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:
 
-~ r = [[u | 2π]]
+~ r = [[u | 2 · π]]
 
 [[Klick]]
 
 Der neue Radius ist:
 
-~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]
+~ [[u + 1 | 2 · π]] = [[u | 2 · π]] + [[1 | 2 · π]]
 
-Er ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm.""")
+Er ist um [[1 | 2 · π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm.""")
 
 T('Was passiert, wenn …?', """[[Bild kk-dosen]]
 
