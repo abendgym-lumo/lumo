@@ -162,10 +162,9 @@ const SK_FOTO = {
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
   fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
-  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
-  qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
-  qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
-  qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
+  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
+  qfabc: { neben: true, t: 'f(x) = x² − 4 · x + 3: rot der Scheitel (2 | −1), grün der Schnittpunkt (0 | 3) mit der y-Achse.' },
+  qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
@@ -281,7 +280,7 @@ const SK_FOTO = {
   nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
   /* M8 */
   einheitskreis: { ohne: '2. Quadrant' },
-  parabel: { t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },

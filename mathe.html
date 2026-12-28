@@ -5208,8 +5208,16 @@ const BANK=[
  lsgSkizze:{bild:'fk-l-park'}},
 /* --- Quadratische Funktionen 1: Graph und Parameter (M3, Lernpfad v-m3-qf-graph), Johannes 27.12.2026, 11:39 --- */
 /* Übung 1: Die Parameter a und c */
+{id:'m3-qf1-zeichnen',typ:'klick',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.1',ti:'Parabel zeichnen',
+ text:'Gegeben ist f(x) = 0,5 · x² − 2. Berechne die Funktionswerte an den Stellen −4, −2, 0, 2 und 4 und trag die fünf Punkte in das Koordinatensystem ein. Im Heft verbindest du sie zu einer Parabel.',
+ graph:{x:'x',y:'f(x)',xmin:-5,xmax:5,ymin:-3,ymax:7,xstep:1,ystep:1},
+ punkte:[[-4,6],[-2,0],[0,-2],[2,0],[4,6]],
+ fehl:[{p:[-4,-10],msg:'(−4)² ist +16, also 0,5 · 16 − 2 = 6.'},{p:[-2,-4],msg:'(−2)² ist +4, also 0,5 · 4 − 2 = 0.'}],
+ hint:'Zuerst quadrieren, dann mit 0,5 multiplizieren, dann 2 abziehen. Negative Zahlen in Klammern setzen.',
+ zt:'Punkte (−4 | 6), (−2 | 0), (0 | −2), (2 | 0) und (4 | 6)',
+ lsg:'f(−4) = 0,5 · (−4)² − 2 = 0,5 · 16 − 2 = 6\nf(−2) = 0,5 · (−2)² − 2 = 0,5 · 4 − 2 = 0\nf(0) = −2\nf(2) = 0 und f(4) = 6 wegen der Symmetrie'},
 {id:'m3-qf1-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Parabeln zuordnen',text:'Die Abbildung zeigt vier Parabeln A bis D. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'qf-t-zuord',
- paare:[['f(x) = 2 · x² − 1','Graph A'],['f(x) = −0,5 · x² + 3','Graph B']],extra:['Graph C','Graph D'],
+ fest:true,paare:[['f(x) = 2 · x² − 1','Graph A'],['f(x) = −0,5 · x² + 3','Graph B']],extra:['Graph C','Graph D'],
  hint:'c ist der Scheitel auf der y-Achse. Das Vorzeichen von a gibt die Öffnung an, der Betrag die Breite.',
  lsg:'f(x) = 2 · x² − 1: Scheitel (0 | −1), nach oben offen und schmal, also A (f(1) = 1).\nf(x) = −0,5 · x² + 3: Scheitel (0 | 3), nach unten offen und breit, also B (f(1) = 2,5).\nC ist 0,5 · x² − 1, D ist −2 · x² + 3.',
  lsgSkizze:{bild:'qf-l-zuord'}},
@@ -5230,6 +5238,18 @@ const BANK=[
  hint:'c liest du an der y-Achse ab. Für a setzt du den Punkt (2 | −1) in f(x) = a · x² + c ein.',
  lsgSkizze:{bild:'qf-l-ablesen'}},
 /* Übung 2: Scheitel und Parameter */
+{id:'m3-qf2-s',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Scheitel berechnen',text:'Berechne den Scheitel: a) f(x) = x² − 6 · x + 5; b) g(x) = −2 · x² + 8 · x.',
+ formel:true,fluss:true,tab:[['a) S = (','?3','|','?−4',')'],['b) S = (','?2','|','?8',')']],gen:0,
+ fb:['xₛ = −[[b | 2 · a]] mit a = 1 und b = −6','Setz xₛ = 3 in f ein.','xₛ = −[[b | 2 · a]] mit a = −2 und b = 8','Setz xₛ = 2 in g ein.'],
+ fe:{0:[['-3','−b heißt −(−6) = +6, also xₛ = 6 : 2 = 3.'],['6','Du musst noch durch 2 · a = 2 dividieren.']],1:[['32','Du hast f(−3) berechnet. Setz xₛ = 3 ein.']],2:[['-2','2 · a = −4, und −8 : (−4) = +2.']],3:[['24','−2 · 2² heißt −2 · 4 = −8.']]},
+ hint:'Zuerst die Scheitelstelle berechnen, dann in die Funktion einsetzen.',
+ lsg:'a) xₛ = −[[−6 | 2 · 1]] = [[6 | 2]] = 3\nyₛ = f(3) = 3² − 6 · 3 + 5 = 9 − 18 + 5 = −4\nb) xₛ = −[[8 | 2 · (−2)]] = −[[8 | −4]] = 2\nyₛ = g(2) = −2 · 2² + 8 · 2 = −8 + 16 = 8'},
+{id:'m3-qf2-buch',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Scheitelstelle: von Zahlen zu Buchstaben',text:'Berechne die Scheitelstelle xₛ: a) f(x) = x² + 4 · x + 1; b) g(x) = x² + 10 · x + 1; c) h(x) = x² + u · x + 1.',
+ formel:true,tab:[['a) xₛ =','?−2'],['b) xₛ =','?−5'],['c) xₛ =','?T:u:-u/2§−[[u | 2]]']],gen:0,
+ fb:['a = 1 und b = 4 in xₛ = −[[b | 2 · a]] einsetzen.','a = 1 und b = 10 einsetzen.','Rechne wie bei a) und b), nur mit u statt der Zahl.'],
+ fe:{0:[['2','Das Minus fehlt: xₛ = −[[4 | 2]] = −2.'],['-4','Du musst noch durch 2 · a = 2 dividieren.']],1:[['5','Das Minus fehlt: xₛ = −[[10 | 2]] = −5.']],2:[['u/2','Das Minus fehlt: xₛ = −[[u | 2]].'],['-u','Dividiere noch durch 2.']]},
+ hint:'Bei c) ist b = u.',
+ lsg:'a) xₛ = −[[4 | 2 · 1]] = −2\nb) xₛ = −[[10 | 2 · 1]] = −5\nc) xₛ = −[[u | 2 · 1]] = −[[u | 2]]'},
 {id:'m3-qf2-scheitel',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Scheitel berechnen',
  text:'Berechne die Koordinaten der Scheitel von f(x) = x² − 6 · x + 5 und g(x) = −2 · x² + 8 · x.',teile:[
  {text:'f(x) = x² − 6 · x + 5: Gib die x-Koordinate des Scheitels an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'xₛ = −[[−6 | 2 · 1]] = [[6 | 2]] = 3',err:[['-3','−b heißt −(−6) = +6, also xₛ = 6 : 2 = 3.'],['6','Du musst noch durch 2 · a = 2 dividieren.']]},
@@ -5256,6 +5276,20 @@ const BANK=[
  hint:'Setz x = 0 ein, und denk an xₛ = −[[b | 2 · a]].',
  lsg:'f(0) = c, also liegt (0 | c) auf dem Graphen.\nb = 0 ergibt xₛ = −[[0 | 2 · a]] = 0: Der Scheitel liegt auf der y-Achse.'},
 /* Übung 3: Funktionsgleichungen aufstellen */
+{id:'m3-qf3-zwei',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Gleichung aus zwei Punkten',text:'Der Graph von f(x) = a · x² + c geht durch P = (1 | 1) und Q = (3 | −15). Berechne a und c.',
+ formel:true,tab:[['a =','?−2'],['c =','?3']],gen:0,
+ fol:{1:'1-c0'},
+ fb:['Setz beide Punkte ein und zieh die Gleichungen voneinander ab.','Setz a in eine der beiden Gleichungen ein.'],
+ fe:{0:[['2','8 · a = −16 ergibt a = −2 (negativ).'],['-8','Q hat x = 3, und 3² = 9 (nicht 3): II lautet 9a + c = −15.']],1:[['-1','−2 + c = 1 | + 2 ergibt c = 3.']]},
+ hint:'Jeder Punkt ergibt eine Gleichung. Achte auf das Quadrat: 3² = 9.',
+ lsg:'I: a + c = 1\nII: 9a + c = −15\nII − I: 8a = −16 | : 8\na = −2\nIn I einsetzen:\n−2 + c = 1 | + 2\nc = 3\nf(x) = −2 · x² + 3'},
+{id:'m3-qf3-drei',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.1',ti:'Gleichung aus drei Punkten',text:'Der Graph von f(x) = a · x² + b · x + c geht durch P = (0 | 1), Q = (1 | 6) und R = (2 | 15). Berechne a, b und c.',
+ formel:true,tab:[['c =','?1'],['a =','?2'],['b =','?3']],gen:0,
+ fol:{2:'6-c0-c1'},
+ fb:['P hat x = 0: Was bleibt von a · x² + b · x + c übrig?','Setz c in die zwei anderen Gleichungen ein und lass b wegfallen.','Setz a und c in die Gleichung zu Q ein.'],
+ fe:{1:[['4','Aus 2a = 4 folgt a = 2.']],2:[['5','Es bleibt a + b = 5, also b = 5 − 2 = 3.']]},
+ hint:'Beginne mit dem Punkt, bei dem x = 0 ist.',
+ lsg:'I: c = 1\nII: a + b + c = 6\nIII: 4a + 2b + c = 15\nc = 1 einsetzen:\nII: a + b = 5\nIII: 4a + 2b = 14 | : 2\nIII: 2a + b = 7\nIII − II: a = 2\n2 + b = 5 | − 2\nb = 3\nf(x) = 2 · x² + 3 · x + 1'},
 {id:'m3-qf3-punkte',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Gleichung aus zwei Punkten',
  text:'Der Graph einer Funktion f mit f(x) = a · x² + c geht durch die Punkte P = (0 | 3) und Q = (2 | −5).',teile:[
  {text:'Gib c an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'f(0) = c = 3',err:[['-5','−5 ist der Funktionswert bei x = 2. c ist der Wert bei x = 0.']]},
@@ -5280,7 +5314,7 @@ const BANK=[
  lsgSkizze:{bild:'qf-l-kugel'}},
 /* Selbsttest */
 {id:'m3-qf-st-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.1',ti:'Parabeln mit b',text:'Die Abbildung zeigt vier Parabeln A bis D, ein Kästchen entspricht 1 Einheit. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'qf-st-graphen',
- paare:[['f(x) = x² − 4 · x + 3','Graph A'],['f(x) = −x² − 2 · x + 1','Graph C']],extra:['Graph B','Graph D'],
+ fest:true,paare:[['f(x) = x² − 4 · x + 3','Graph A'],['f(x) = −x² − 2 · x + 1','Graph C']],extra:['Graph B','Graph D'],
  hint:'c ist der Schnittpunkt mit der y-Achse. Die Lage des Scheitels berechnest du mit xₛ = −[[b | 2 · a]].',
  lsg:'x² − 4 · x + 3: nach oben offen, c = 3, xₛ = 2 (rechts), also A.\n−x² − 2 · x + 1: nach unten offen, c = 1, xₛ = −[[−2 | 2 · (−1)]] = −1 (links), also C.\nB ist x² + 4 · x + 3, D ist −x² + 2 · x + 1.',
  lsgSkizze:{bild:'qf-l-st-graphen'}},
@@ -5355,26 +5389,38 @@ const BANK=[
  lsgSkizze:{bild:'qf-l-bruecke'}},
 /* --- Quadratische Funktionen 2: Nullstellen und Anwendungen (M3, Lernpfad v-m3-qf-null), Johannes 27.12.2026, 11:39 --- */
 /* Übung 1: Nullstellen und Diskriminante */
+{id:'m3-qf4-nullst',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Nullstellen berechnen',text:'Berechne die Nullstellen und gib zuerst die kleinere an: a) f(x) = x² − 2 · x − 8; b) g(x) = 2 · x² − 18; c) k(x) = x² + 5 · x.',
+ formel:true,fluss:true,tab:[['a) x₁ =','?−2','x₂ =','?4'],['b) x₁ =','?−3','x₂ =','?3'],['c) x₁ =','?−5','x₂ =','?0']],gen:0,
+ fb:['Große Lösungsformel mit a = 1, b = −2 und c = −8','Große Lösungsformel mit a = 1, b = −2 und c = −8','2 · x² = 18, also x² = 9','2 · x² = 18, also x² = 9','Heb x heraus.','Heb x heraus.'],
+ fe:{0:[['-4','−b = −(−2) = +2: (2 − 6) : 2 = −2.'],['4','Gib zuerst die kleinere Nullstelle an.']],1:[['8','Dividiere noch durch 2 · a = 2.'],['2','−b = −(−2) = +2: (2 + 6) : 2 = 4.']],3:[['9','Das ist x². Zieh noch die Wurzel.']],4:[['5','x + 5 = 0 heißt x = −5.'],['0','Gib zuerst die kleinere Nullstelle an.']]},
+ hint:'Schau, welcher Weg am schnellsten geht. Nicht immer braucht man die Lösungsformel.',
+ lsg:'a) x₁,₂ = [[2 ± √(4 + 32) | 2]] = [[2 ± 6 | 2]]\nx₁ = −2, x₂ = 4\nb) 2 · x² − 18 = 0 | + 18\n2 · x² = 18 | : 2\nx² = 9 | ±√\nx₁ = −3, x₂ = 3\nc) x² + 5 · x = 0\nx · (x + 5) = 0\nx₁ = −5, x₂ = 0'},
+{id:'m3-qf4-buch',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Von Zahlen zu Buchstaben',text:'Alle drei Funktionen haben die Nullstelle x₁ = 0. Berechne die zweite Nullstelle x₂ und die Scheitelstelle xₛ: a) f(x) = x² − 4 · x; b) g(x) = x² − 7 · x; c) h(x) = x² − u · x mit u ≠ 0.',
+ formel:true,fluss:true,tab:[['a) x₂ =','?4','xₛ =','?2'],['b) x₂ =','?7','xₛ =','?3,5'],['c) x₂ =','?T:u:u§u','xₛ =','?T:u:u/2§[[u | 2]]']],gen:0,
+ fb:['Heb x heraus und setz die Klammer gleich 0.','Der Scheitel liegt in der Mitte zwischen den Nullstellen.','Heb x heraus und setz die Klammer gleich 0.','Der Scheitel liegt in der Mitte zwischen den Nullstellen.','Rechne wie bei a) und b), nur mit u statt der Zahl.','Die Mitte zwischen 0 und u'],
+ fe:{0:[['-4','x − 4 = 0 heißt x = +4.']],2:[['-7','x − 7 = 0 heißt x = +7.']],4:[['-u','x − u = 0 heißt x = +u.']]},
+ hint:'x herausheben',
+ lsg:'a) x · (x − 4) = 0, also x₂ = 4\nxₛ = [[0 + 4 | 2]] = 2\nb) x · (x − 7) = 0, also x₂ = 7\nxₛ = [[0 + 7 | 2]] = 3,5\nc) x · (x − u) = 0, also x₂ = u\nxₛ = [[0 + u | 2]] = [[u | 2]]'},
 {id:'m3-qf4-null',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Nullstellen berechnen',
  text:'Berechne die Nullstellen der Funktionen f(x) = x² − 2 · x − 8, g(x) = 2 · x² − 18 und k(x) = x² + 5 · x.',teile:[
- {text:'f(x) = x² − 2 · x − 8: Gib die größere Nullstelle an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x = 1 ± √(1 + 8) = 1 ± 3, also x₁ = 4 und x₂ = −2',err:[['-2','Das ist die kleinere Nullstelle.'],['10','√9 = 3, also x = 1 + 3 = 4.']]},
- {text:'f(x) = x² − 2 · x − 8: Gib die kleinere Nullstelle an.',f:'-2',u:'',tol:0.001,pkt:1,lsg:'x₂ = 1 − 3 = −2',err:[['4','Das ist die größere Nullstelle.']]},
+ {text:'f(x) = x² − 2 · x − 8: Gib die größere Nullstelle an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x₁,₂ = [[2 ± √(4 + 32) | 2]] = [[2 ± 6 | 2]], also 4 und −2',err:[['-2','Das ist die kleinere Nullstelle.'],['8','Dividiere noch durch 2 · a = 2.']]},
+ {text:'f(x) = x² − 2 · x − 8: Gib die kleinere Nullstelle an.',f:'-2',u:'',tol:0.001,pkt:1,lsg:'x = [[2 − 6 | 2]] = −2',err:[['4','Das ist die größere Nullstelle.']]},
  {text:'g(x) = 2 · x² − 18: Gib die positive Nullstelle an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'2 · x² − 18 = 0 | + 18\n2 · x² = 18 | : 2\nx² = 9 | ±√\nx = ±3',err:[['9','Das ist x². Zieh noch die Wurzel.'],['4.24','Dividiere zuerst durch 2: x² = 9.']]},
  {text:'k(x) = x² + 5 · x: Gib die negative Nullstelle an.',f:'-5',u:'',tol:0.001,pkt:1,lsg:'x · (x + 5) = 0, also x = 0 oder x = −5',err:[['5','x + 5 = 0 heißt x = −5.']]}],
  hint:'Ohne x-Glied: Wurzelziehen. Ohne Zahl: x herausheben. Sonst: Lösungsformel.'},
 {id:'m3-qf4-anzahl',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.4',ti:'Anzahl der Nullstellen',text:'Bestimme mit der Diskriminante, wie viele Nullstellen die Funktion hat. Rechne nicht fertig.',
  tab:[['Funktion','Anzahl der Nullstellen'],['x² + 6 · x + 9','?1'],['x² − 2 · x + 5','?0'],['x² + x − 6','?2'],['−x² + 4','?2']],gen:[0.001,0.001,0.001,0.001],
- fb:['D = 3² − 9 = 0: eine Nullstelle (x = −3)','D = 1 − 5 = −4 < 0: keine Nullstelle','D = 0,25 + 6 = 6,25 > 0: zwei Nullstellen','−x² + 4 = 0 heißt x² = 4: zwei Nullstellen, 2 und −2'],
- fe:{1:[['2','D = (−1)² − 5 = −4 ist negativ: keine Nullstelle.']],0:[['2','D = 9 − 9 = 0: genau eine Nullstelle.']]},
- hint:'Normalform x² + p · x + q: D = ([[p | 2]])² − q. D > 0 zwei, D = 0 eine, D < 0 keine Nullstelle.',
- lsg:'1, 0, 2, 2'},
+ fb:['D = 6² − 4 · 1 · 9 = 36 − 36 = 0: eine Nullstelle','D = (−2)² − 4 · 1 · 5 = 4 − 20 = −16 < 0: keine Nullstelle','D = 1² − 4 · 1 · (−6) = 1 + 24 = 25 > 0: zwei Nullstellen','D = 0² − 4 · (−1) · 4 = 16 > 0: zwei Nullstellen'],
+ fe:{1:[['2','D = 4 − 20 = −16 ist negativ: keine Nullstelle.']],0:[['2','D = 36 − 36 = 0: genau eine Nullstelle.']]},
+ hint:'D = b² − 4 · a · c',
+ lsg:'x² + 6 · x + 9: D = 36 − 36 = 0, eine Nullstelle\nx² − 2 · x + 5: D = 4 − 20 = −16, keine Nullstelle\nx² + x − 6: D = 1 + 24 = 25, zwei Nullstellen\n−x² + 4: D = 0 + 16 = 16, zwei Nullstellen'},
 {id:'m3-qf4-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.4',ti:'Diskriminante und Graph',text:'Gegeben ist eine quadratische Funktion f. D ist die Diskriminante der Gleichung f(x) = 0. Ordne den beiden Aussagen über D jeweils die passende Aussage über den Graphen von f zu.',
  paare:[['D > 0','Der Graph schneidet die x-Achse in zwei Punkten.'],['D = 0','Der Scheitel liegt auf der x-Achse.']],extra:['Der Graph liegt ganz über oder ganz unter der x-Achse.','Der Graph schneidet die y-Achse nicht.'],
  hint:'D zählt die Nullstellen, also die Punkte auf der x-Achse.',
  lsg:'D > 0: zwei Nullstellen, zwei Schnittpunkte mit der x-Achse.\nD = 0: genau eine Nullstelle, dort liegt der Scheitel.\nGanz über oder unter der x-Achse liegt der Graph bei D < 0. Die y-Achse schneidet jede Parabel, nämlich in (0 | c).'},
 {id:'m3-qf4-turm',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Sprung vom 10-m-Turm',
  text:'Lea springt vom 10-m-Turm. Für ihre Höhe über dem Wasser gilt h(t) ≈ 10 + 5 · t − 5 · t² (t in s, h(t) in m).',teile:[
- {text:'Nach wie vielen Sekunden taucht sie ein?',f:'2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 5 · t + 10 = 0 | : (−5)\nt² − t − 2 = 0\nt = 0,5 ± √(0,25 + 2) = 0,5 ± 1,5\nt₁ = 2, t₂ = −1: Sie taucht nach 2 s ein.',err:[['-1','Eine negative Zeit liegt vor dem Absprung.']]},
+ {text:'Nach wie vielen Sekunden taucht sie ein?',f:'2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 5 · t + 10 = 0\nt₁,₂ = [[−5 ± √(25 + 200) | −10]] = [[−5 ± 15 | −10]]\nt₁ = −1, t₂ = 2\nSie taucht nach 2 s ein.',err:[['-1','Eine negative Zeit liegt vor dem Absprung.']]},
  {text:'Wie hoch über dem Wasser ist sie höchstens (in m)?',f:'11.25',u:'',tol:0.001,pkt:1,lsg:'Der Scheitel liegt in der Mitte zwischen −1 und 2: tₛ = 0,5\nh(0,5) = 10 + 2,5 − 1,25 = 11,25 m',err:[['10','10 m ist die Höhe des Turms. Lea springt zuerst noch etwas hinauf.'],['13.75','−5 · 0,5² = −1,25, nicht +1,25.']]},
  {typ:'mc',text:'Was bedeutet die zweite Lösung t = −1 im Kontext?',opts:['Sie passt nicht zum Kontext, weil sie vor dem Absprung liegt.','Lea taucht nach 1 s wieder auf.','Lea ist nach 1 s wieder auf dem Turm.','Lea ist 1 m unter Wasser.'],
   fb:['','Die Formel beschreibt nur den Flug bis zum Eintauchen.','t = −1 ist ein Zeitpunkt vor dem Absprung.','t ist eine Zeit, keine Tiefe.'],pkt:1,lsg:'Die Formel gilt erst ab dem Absprung (t = 0). t = −1 ist mathematisch richtig, im Kontext aber ohne Bedeutung.'}],
@@ -5382,21 +5428,28 @@ const BANK=[
 /* Übung 2: Parameter und Schnittpunkte */
 {id:'m3-qf5-param',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.4',ti:'Genau eine Nullstelle',
  text:'Gegeben ist die Funktion f mit f(x) = x² − 8 · x + c.',teile:[
- {text:'Für welches c hat f genau eine Nullstelle?',f:'16',u:'',tol:0.001,pkt:1,lsg:'D = (−4)² − c = 16 − c\n16 − c = 0, also c = 16',err:[['64','Halbiere zuerst: ([[−8 | 2]])² = 16, also D = 16 − c.'],['8','D = 16 − c = 0 ergibt c = 16.']]},
- {text:'Gib für dieses c die Nullstelle an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x = 4 ± √0 = 4',err:[['-4','x = −[[p | 2]] = −(−4) = 4.']]},
- {typ:'mc',text:'Wie viele Nullstellen hat f für c = 20?',opts:['keine','eine','zwei'],fb:['','Genau eine gibt es nur für c = 16.','D = 16 − 20 = −4 ist negativ.'],pkt:1,lsg:'D = 16 − 20 = −4 < 0: keine Nullstelle. Die Parabel ist gegenüber c = 16 um 4 nach oben verschoben.'}],
- hint:'Normalform x² + p · x + q mit p = −8 und q = c: D = ([[p | 2]])² − q.'},
+ {text:'Für welches c hat f genau eine Nullstelle?',f:'16',u:'',tol:0.001,pkt:1,lsg:'D = (−8)² − 4 · 1 · c = 64 − 4 · c\n64 − 4 · c = 0 | − 64\n−4 · c = −64 | : (−4)\nc = 16',err:[['64','D = b² − 4 · a · c = 64 − 4 · c. Du hast den Faktor 4 vergessen.'],['-16','−4 · c = −64 | : (−4) ergibt c = +16.']]},
+ {text:'Gib für dieses c die Nullstelle an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x = [[8 ± √0 | 2]] = 4',err:[['-4','−b = −(−8) = +8, also x = 8 : 2 = 4.']]},
+ {typ:'mc',text:'Wie viele Nullstellen hat f für c = 20?',opts:['keine','eine','zwei'],fb:['','Genau eine gibt es nur für c = 16.','D = 64 − 80 = −16 ist negativ.'],pkt:1,lsg:'D = 64 − 4 · 20 = −16 < 0: keine Nullstelle. Die Parabel ist gegenüber c = 16 um 4 nach oben verschoben.'}],
+ hint:'Genau eine Nullstelle heißt D = 0.'},
+{id:'m3-qf5-schnittp',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 1.5',ti:'Parabel und Gerade',text:'Berechne die Schnittpunkte der Graphen von f(x) = x² − 2 · x − 1 und g(x) = x + 3. S₁ ist der linke, S₂ der rechte Schnittpunkt.',
+ formel:true,fluss:true,tab:[['S₁ = (','?−1','|','?2',')'],['S₂ = (','?4','|','?7',')']],gen:0,
+ fol:{1:'c0+3',3:'c2+3'},
+ fb:['Setz f(x) = g(x) und löse die quadratische Gleichung.','Setz die x-Koordinate in g ein.','Setz f(x) = g(x) und löse die quadratische Gleichung.','Setz die x-Koordinate in g ein.'],
+ fe:{0:[['4','Das ist der rechte Schnittpunkt.']],2:[['-1','Das ist der linke Schnittpunkt.'],['8','Dividiere noch durch 2 · a = 2.']]},
+ hint:'Bring alles auf eine Seite, bevor du die Lösungsformel verwendest.',
+ lsg:'x² − 2 · x − 1 = x + 3 | − x − 3\nx² − 3 · x − 4 = 0\nx₁,₂ = [[3 ± √(9 + 16) | 2]] = [[3 ± 5 | 2]]\nx₁ = −1, x₂ = 4\ny₁ = g(−1) = −1 + 3 = 2\ny₂ = g(4) = 4 + 3 = 7\nS₁ = (−1 | 2), S₂ = (4 | 7)'},
 {id:'m3-qf5-schnitt',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 1.5',ti:'Parabel und Gerade',
  text:'Berechne die Schnittpunkte der Graphen von f(x) = x² − 2 · x − 1 und g(x) = x + 3.',teile:[
- {text:'x-Koordinate des rechten Schnittpunkts',f:'4',u:'',tol:0.001,pkt:1,lsg:'x² − 2 · x − 1 = x + 3 | − x − 3\nx² − 3 · x − 4 = 0\nx = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5\nx₁ = 4, x₂ = −1',err:[['-1','Das ist der linke Schnittpunkt.']]},
+ {text:'x-Koordinate des rechten Schnittpunkts',f:'4',u:'',tol:0.001,pkt:1,lsg:'x² − 2 · x − 1 = x + 3 | − x − 3\nx² − 3 · x − 4 = 0\nx₁,₂ = [[3 ± √(9 + 16) | 2]] = [[3 ± 5 | 2]]\nx₁ = −1, x₂ = 4',err:[['-1','Das ist der linke Schnittpunkt.']]},
  {text:'y-Koordinate des rechten Schnittpunkts',f:'7',u:'',tol:0.001,pkt:1,lsg:'g(4) = 4 + 3 = 7, Probe: f(4) = 16 − 8 − 1 = 7',err:[['0','Gesucht ist der Funktionswert an der Stelle 4, nicht 0.']]},
- {text:'x-Koordinate des linken Schnittpunkts',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x₂ = 1,5 − 2,5 = −1',err:[['4','Das ist der rechte Schnittpunkt.']]},
+ {text:'x-Koordinate des linken Schnittpunkts',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x₁ = [[3 − 5 | 2]] = −1',err:[['4','Das ist der rechte Schnittpunkt.']]},
  {text:'y-Koordinate des linken Schnittpunkts',f:'2',u:'',tol:0.001,pkt:1,lsg:'g(−1) = −1 + 3 = 2, Probe: f(−1) = 1 + 2 − 1 = 2'}],
  hint:'Setz f(x) = g(x), bring alles auf eine Seite und löse die quadratische Gleichung. Die y-Koordinaten bekommst du mit g.'},
 {id:'m3-qf5-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.5',ti:'Tangente',text:'Die Graphen der Funktionen f mit f(x) = x² + 4 und g mit g(x) = 4 · x haben {{genau einen gemeinsamen Punkt|zwei gemeinsame Punkte|keinen gemeinsamen Punkt}}, denn die Gleichung x² − 4 · x + 4 = 0 hat {{die Diskriminante D = 0|eine positive Diskriminante|eine negative Diskriminante}}.',
- fb:['x² − 4 · x + 4 = (x − 2)²: Nur x = 2 erfüllt die Gleichung, die Gerade berührt die Parabel.','D = (−2)² − 4 = 0.'],
+ fb:['x² − 4 · x + 4 = (x − 2)²: Nur x = 2 erfüllt die Gleichung, die Gerade berührt die Parabel.','D = (−4)² − 4 · 1 · 4 = 0'],
  hint:'Setz f(x) = g(x) und berechne die Diskriminante.',
- lsg:'x² + 4 = 4 · x ⇔ x² − 4 · x + 4 = 0, D = 4 − 4 = 0: genau ein gemeinsamer Punkt (2 | 8). Die Gerade ist eine Tangente.'},
+ lsg:'x² + 4 = 4 · x ⇔ x² − 4 · x + 4 = 0, D = 16 − 16 = 0: genau ein gemeinsamer Punkt (2 | 8). Die Gerade ist eine Tangente.'},
 {id:'m3-qf5-hang',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 1.5',ti:'Ball am Hügel',
  text:'Ein Ball wird am Fuß eines Hügels abgeworfen. Seine Flugbahn ist h(x) = −0,1 · x² + 2 · x, der Hügel steigt gleichmäßig an: g(x) = 0,5 · x (x waagrechte Entfernung, Höhen in m).',teile:[
  {text:'In welcher waagrechten Entfernung landet der Ball am Hügel (in m)?',f:'15',u:'',tol:0.001,pkt:1,lsg:'−0,1 · x² + 2 · x = 0,5 · x | − 0,5 · x\n−0,1 · x² + 1,5 · x = 0\nx · (−0,1 · x + 1,5) = 0\nx₁ = 0 (Abwurf), x₂ = [[1,5 | 0,1]] = 15',err:[['20','x = 20 ist die Nullstelle von h. Dort wäre der Ball ohne Hügel gelandet.'],['0','x = 0 ist der Abwurf.']]},
@@ -5412,8 +5465,8 @@ const BANK=[
  hint:'Größter Wert einer nach unten offenen Parabel: Scheitel. Er liegt in der Mitte zwischen den Nullstellen.'},
 {id:'m3-qf6-gewinn',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Gewinnzone',
  text:'Ein kleiner Betrieb stellt Holzspielzeug her. Bei x Stück pro Woche beträgt der Gewinn G(x) = −2 · x² + 120 · x − 1 000 (G(x) in €).',teile:[
- {text:'Ab wie vielen Stück pro Woche macht der Betrieb Gewinn? Gib die untere Grenze der Gewinnzone an.',f:'10',u:'',tol:0.001,pkt:1,lsg:'−2 · x² + 120 · x − 1 000 = 0 | : (−2)\nx² − 60 · x + 500 = 0\nx = 30 ± √(900 − 500) = 30 ± 20\nx₁ = 10, x₂ = 50',err:[['50','Das ist die obere Grenze.']]},
- {text:'Gib die obere Grenze der Gewinnzone an.',f:'50',u:'',tol:0.001,pkt:1,lsg:'x₂ = 30 + 20 = 50 Stück',err:[['10','Das ist die untere Grenze.']]},
+ {text:'Ab wie vielen Stück pro Woche macht der Betrieb Gewinn? Gib die untere Grenze der Gewinnzone an.',f:'10',u:'',tol:0.001,pkt:1,lsg:'−2 · x² + 120 · x − 1 000 = 0\nx₁,₂ = [[−120 ± √(14 400 − 8 000) | −4]] = [[−120 ± 80 | −4]]\nx₁ = 10, x₂ = 50',err:[['50','Das ist die obere Grenze.']]},
+ {text:'Gib die obere Grenze der Gewinnzone an.',f:'50',u:'',tol:0.001,pkt:1,lsg:'x₂ = [[−120 − 80 | −4]] = 50 Stück',err:[['10','Das ist die untere Grenze.']]},
  {text:'Wie groß ist der größte Gewinn pro Woche (in €)?',f:'800',u:'',tol:0.001,pkt:1,lsg:'xₛ = 30 (Mitte zwischen 10 und 50)\nG(30) = −1 800 + 3 600 − 1 000 = 800 €',err:[['30','30 ist die Stückzahl. Gesucht ist der Gewinn G(30).']]},
  {typ:'mc',text:'Was bedeutet G(0) = −1 000 im Kontext?',opts:['Ohne Produktion entsteht ein Verlust von 1 000 €, zum Beispiel durch Miete (Fixkosten).','Jedes Stück kostet 1 000 €.','Bei 1 000 Stück ist der Gewinn 0.','Der Gewinn sinkt pro Stück um 1 000 €.'],
   fb:['','G(0) gehört zu x = 0, also zu keinem einzigen Stück.','In G(0) ist 0 die Stückzahl und −1 000 der Gewinn.','Der Gewinn ändert sich nicht gleichmäßig, G ist quadratisch.'],pkt:1,lsg:'x = 0 Stück: Es gibt keine Einnahmen, aber Kosten von 1 000 €.'}],
@@ -5427,23 +5480,23 @@ const BANK=[
 /* Selbsttest */
 {id:'m3-qf-st2-anzahl',typ:'mc',n:1,m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.4',ti:'Genau eine Nullstelle',text:'Welche der folgenden Funktionen hat genau eine Nullstelle?',
  opts:['f(x) = x² − 10 · x + 25','f(x) = x² + 25','f(x) = x² − 25','f(x) = x² − 10 · x','f(x) = x² + 10 · x + 24'],
- fb:['','x² = −25 hat keine Lösung.','x = 5 oder x = −5: zwei Nullstellen.','x · (x − 10) = 0: x = 0 oder x = 10.','D = 25 − 24 = 1 > 0: zwei Nullstellen (−4 und −6).'],
+ fb:['','x² = −25 hat keine Lösung.','x = 5 oder x = −5: zwei Nullstellen.','x · (x − 10) = 0: x = 0 oder x = 10.','D = 100 − 96 = 4 > 0: zwei Nullstellen (−4 und −6).'],
  hint:'Berechne bei jeder Funktion D oder löse kurz.',
- lsg:'x² − 10 · x + 25 = (x − 5)², D = 25 − 25 = 0: genau eine Nullstelle, x = 5.'},
+ lsg:'x² − 10 · x + 25 = (x − 5)², D = 100 − 100 = 0: genau eine Nullstelle, x = 5.'},
 {id:'m3-qf-st2-luecke',typ:'luecke',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 4.4',ti:'Keine Nullstelle',text:'Der Graph von f mit f(x) = a · x² + b · x + c und a > 0 hat keine Nullstelle, wenn {{der Scheitel über der x-Achse liegt|der Scheitel unter der x-Achse liegt|c = 0 ist}}. In diesem Fall ist die Diskriminante der Gleichung f(x) = 0 {{negativ|gleich null|positiv}}.',
  fb:['Nach oben offen und Scheitel über der x-Achse: Der Graph erreicht die x-Achse nie.','Keine Lösung heißt D < 0.'],
  hint:'Skizziere eine nach oben offene Parabel ohne Nullstelle.',
  lsg:'a > 0: nach oben offen. Liegt der Scheitel über der x-Achse, liegt der ganze Graph darüber: keine Nullstelle, D < 0.'},
 {id:'m3-qf-st2-schnitt',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.5',ti:'Schnittpunkte',
  text:'Gegeben sind die Funktionen f mit f(x) = x² − 4 und g mit g(x) = 3 · x. Ihre Graphen schneiden einander in zwei Punkten.',teile:[
- {text:'Gib die x-Koordinate des rechten Schnittpunkts an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x² − 4 = 3 · x | − 3 · x\nx² − 3 · x − 4 = 0\nx = 1,5 ± 2,5, also 4 und −1',err:[['-1','Das ist der linke Schnittpunkt.']]},
+ {text:'Gib die x-Koordinate des rechten Schnittpunkts an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'x² − 4 = 3 · x | − 3 · x\nx² − 3 · x − 4 = 0\nx₁,₂ = [[3 ± √(9 + 16) | 2]] = [[3 ± 5 | 2]], also −1 und 4',err:[['-1','Das ist der linke Schnittpunkt.']]},
  {text:'Gib die y-Koordinate des rechten Schnittpunkts an.',f:'12',u:'',tol:0.001,pkt:1,lsg:'g(4) = 12, Probe: f(4) = 16 − 4 = 12'},
- {text:'Gib die x-Koordinate des linken Schnittpunkts an.',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x = 1,5 − 2,5 = −1, der Punkt ist (−1 | −3).',err:[['4','Das ist der rechte Schnittpunkt.']]}],
+ {text:'Gib die x-Koordinate des linken Schnittpunkts an.',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x = [[3 − 5 | 2]] = −1, der Punkt ist (−1 | −3).',err:[['4','Das ist der rechte Schnittpunkt.']]}],
  hint:'Setz f(x) = g(x).'},
 {id:'m3-qf-st2-freistoss',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ2',gk:'FA 4.3',ti:'Freistoß',
  text:'Bei einem Freistoß fliegt der Ball auf der Bahn h(x) = −0,02 · x² + 0,5 · x (x waagrechte Entfernung vom Abstoß, h(x) Höhe, beides in m).',teile:[
- {text:'In welcher Entfernung ist der Ball zum ersten Mal 2 m hoch (in m)?',f:'5',u:'',tol:0.001,pkt:1,lsg:'−0,02 · x² + 0,5 · x = 2 | − 2\n−0,02 · x² + 0,5 · x − 2 = 0 | : (−0,02)\nx² − 25 · x + 100 = 0\nx = 12,5 ± √(156,25 − 100) = 12,5 ± 7,5\nx₁ = 5, x₂ = 20',err:[['20','Das ist das zweite Mal.']]},
- {text:'In welcher Entfernung ist er zum zweiten Mal 2 m hoch (in m)?',f:'20',u:'',tol:0.001,pkt:1,lsg:'x₂ = 12,5 + 7,5 = 20 m',err:[['5','Das ist das erste Mal.']]},
+ {text:'In welcher Entfernung ist der Ball zum ersten Mal 2 m hoch (in m)?',f:'5',u:'',tol:0.001,pkt:1,lsg:'−0,02 · x² + 0,5 · x = 2 | − 2\n−0,02 · x² + 0,5 · x − 2 = 0\nx₁,₂ = [[−0,5 ± √(0,25 − 0,16) | −0,04]] = [[−0,5 ± 0,3 | −0,04]]\nx₁ = 5, x₂ = 20',err:[['20','Das ist das zweite Mal.']]},
+ {text:'In welcher Entfernung ist er zum zweiten Mal 2 m hoch (in m)?',f:'20',u:'',tol:0.001,pkt:1,lsg:'x₂ = [[−0,5 − 0,3 | −0,04]] = 20 m',err:[['5','Das ist das erste Mal.']]},
  {typ:'mc',text:'Die Mauer der verteidigenden Mannschaft steht 9 m entfernt und ist 1,9 m hoch. Fliegt der Ball darüber?',opts:['Ja, bei x = 9 ist er etwa 2,88 m hoch.','Nein, bei x = 9 ist er erst etwa 1,62 m hoch.','Nein, bei x = 9 ist er genau 1,9 m hoch und trifft die Mauer.','Das lässt sich ohne den höchsten Punkt nicht entscheiden.'],
   fb:['','Du hast nur 0,02 · 9² = 1,62 gerechnet. Es fehlt + 0,5 · 9.','h(9) = −1,62 + 4,5 = 2,88.','Es reicht, h(9) zu berechnen und mit 1,9 m zu vergleichen.'],pkt:1,lsg:'h(9) = −0,02 · 81 + 0,5 · 9 = −1,62 + 4,5 = 2,88 m > 1,9 m: Der Ball fliegt über die Mauer.'},
  {text:'Wie hoch fliegt der Ball höchstens (in m)?',f:'3.125',u:'',tol:0.006,pkt:1,lsg:'Der Scheitel liegt in der Mitte zwischen 5 und 20: xₛ = 12,5\nh(12,5) = −3,125 + 6,25 = 3,125 m',err:[['12.5','12,5 m ist die Entfernung des höchsten Punktes. Gesucht ist die Höhe h(12,5).']]}],
@@ -5452,29 +5505,29 @@ const BANK=[
 /* --- Übung: Quadratische Funktionen 2 (Aufgabenpaket) --- */
 {id:'m3-pk-qf2-null',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Nullstellen berechnen',
  text:'Berechne die Nullstellen von f(x) = x² + 2 · x − 15, g(x) = −x² + 6 · x und h(x) = 3 · x² − 12.',teile:[
- {text:'f: größere Nullstelle',f:'3',u:'',tol:0.001,pkt:1,lsg:'x = −1 ± √(1 + 15) = −1 ± 4, also 3 und −5',err:[['-5','Das ist die kleinere Nullstelle.']]},
- {text:'f: kleinere Nullstelle',f:'-5',u:'',tol:0.001,pkt:1,lsg:'x₂ = −1 − 4 = −5',err:[['3','Das ist die größere Nullstelle.']]},
+ {text:'f: größere Nullstelle',f:'3',u:'',tol:0.001,pkt:1,lsg:'x₁,₂ = [[−2 ± √(4 + 60) | 2]] = [[−2 ± 8 | 2]], also 3 und −5',err:[['-5','Das ist die kleinere Nullstelle.']]},
+ {text:'f: kleinere Nullstelle',f:'-5',u:'',tol:0.001,pkt:1,lsg:'x = [[−2 − 8 | 2]] = −5',err:[['3','Das ist die größere Nullstelle.']]},
  {text:'g: von 0 verschiedene Nullstelle',f:'6',u:'',tol:0.001,pkt:1,lsg:'x · (−x + 6) = 0, also x = 0 oder x = 6',err:[['-6','−x + 6 = 0 heißt x = 6.']]},
  {text:'h: positive Nullstelle',f:'2',u:'',tol:0.001,pkt:1,lsg:'3 · x² = 12 | : 3\nx² = 4 | ±√\nx = ±2',err:[['4','Das ist x². Zieh noch die Wurzel.']]}],
  hint:'Wähle den schnellsten Weg: Lösungsformel, Herausheben oder Wurzelziehen.'},
 {id:'m3-pk-qf2-anzahl',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.4',ti:'Anzahl der Nullstellen',text:'Bestimme, wie viele Nullstellen die Funktion hat.',
  tab:[['Funktion','Anzahl der Nullstellen'],['x² − 6 · x + 10','?0'],['x² + 8 · x + 16','?1'],['2 · x² − 3 · x − 5','?2'],['−x² + 2 · x − 1','?1']],gen:[0.001,0.001,0.001,0.001],
- fb:['D = 9 − 10 = −1 < 0: keine Nullstelle','D = 16 − 16 = 0: eine Nullstelle (x = −4)','Große Formel: D = b² − 4 · a · c = 9 + 40 = 49 > 0: zwei Nullstellen','−(x − 1)² = 0: eine Nullstelle (x = 1)'],
- fe:{0:[['2','D = (−3)² − 10 = −1 ist negativ.']],3:[['2','Dividiere durch −1: x² − 2 · x + 1 = 0, D = 1 − 1 = 0.']]},
- hint:'Bring die Gleichung f(x) = 0 auf Normalform und berechne D.',
+ fb:['D = 36 − 40 = −4 < 0: keine Nullstelle','D = 64 − 64 = 0: eine Nullstelle (x = −4)','D = 9 + 40 = 49 > 0: zwei Nullstellen','D = 4 − 4 · (−1) · (−1) = 0: eine Nullstelle (x = 1)'],
+ fe:{0:[['2','D = 36 − 40 = −4 ist negativ.']],3:[['2','D = 2² − 4 · (−1) · (−1) = 4 − 4 = 0']]},
+ hint:'D = b² − 4 · a · c',
  lsg:'0, 1, 2, 1'},
 {id:'m3-pk-qf2-param',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.4',ti:'Parameter c',
  text:'Gegeben ist f(x) = x² + 6 · x + c.',teile:[
- {text:'Für welches c hat f genau eine Nullstelle?',f:'9',u:'',tol:0.001,pkt:1,lsg:'D = 3² − c = 9 − c = 0, also c = 9',err:[['36','Halbiere zuerst: ([[6 | 2]])² = 9.']]},
- {text:'Berechne für c = 5 die größere Nullstelle.',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x = −3 ± √(9 − 5) = −3 ± 2, also −1 und −5',err:[['-5','Das ist die kleinere Nullstelle.']]},
- {text:'Berechne für c = 5 die kleinere Nullstelle.',f:'-5',u:'',tol:0.001,pkt:1,lsg:'x = −3 − 2 = −5'},
- {typ:'mc',text:'Für welche c hat f keine Nullstelle?',opts:['c > 9','c < 9','c = 9','c > 0'],fb:['','Für c < 9 ist D > 0: zwei Nullstellen.','Für c = 9 gibt es genau eine Nullstelle.','Für c = 5 gibt es zwei Nullstellen, obwohl c > 0 ist.'],pkt:1,lsg:'D = 9 − c < 0 heißt c > 9.'}],
- hint:'p = 6, q = c: D = ([[p | 2]])² − q.'},
+ {text:'Für welches c hat f genau eine Nullstelle?',f:'9',u:'',tol:0.001,pkt:1,lsg:'D = 6² − 4 · c = 36 − 4 · c\n36 − 4 · c = 0, also c = 9',err:[['36','D = 36 − 4 · c. Du hast den Faktor 4 vergessen.']]},
+ {text:'Berechne für c = 5 die größere Nullstelle.',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x₁,₂ = [[−6 ± √(36 − 20) | 2]] = [[−6 ± 4 | 2]], also −5 und −1',err:[['-5','Das ist die kleinere Nullstelle.']]},
+ {text:'Berechne für c = 5 die kleinere Nullstelle.',f:'-5',u:'',tol:0.001,pkt:1,lsg:'x = [[−6 − 4 | 2]] = −5'},
+ {typ:'mc',text:'Für welche c hat f keine Nullstelle?',opts:['c > 9','c < 9','c = 9','c > 0'],fb:['','Für c < 9 ist D > 0: zwei Nullstellen.','Für c = 9 gibt es genau eine Nullstelle.','Für c = 5 gibt es zwei Nullstellen, obwohl c > 0 ist.'],pkt:1,lsg:'D = 36 − 4 · c < 0 heißt c > 9.'}],
+ hint:'Genau eine Nullstelle heißt D = 0.'},
 {id:'m3-pk-qf2-schnitt',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 1.5',ti:'Parabel und Gerade',
  text:'Berechne die Schnittpunkte der Graphen von f(x) = x² + 1 und g(x) = 2 · x + 4.',teile:[
- {text:'x-Koordinate des rechten Schnittpunkts',f:'3',u:'',tol:0.001,pkt:1,lsg:'x² + 1 = 2 · x + 4 | − 2 · x − 4\nx² − 2 · x − 3 = 0\nx = 1 ± 2, also 3 und −1'},
+ {text:'x-Koordinate des rechten Schnittpunkts',f:'3',u:'',tol:0.001,pkt:1,lsg:'x² + 1 = 2 · x + 4 | − 2 · x − 4\nx² − 2 · x − 3 = 0\nx₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± 4 | 2]], also −1 und 3'},
  {text:'y-Koordinate des rechten Schnittpunkts',f:'10',u:'',tol:0.001,pkt:1,lsg:'g(3) = 6 + 4 = 10'},
- {text:'x-Koordinate des linken Schnittpunkts',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x = 1 − 2 = −1'},
+ {text:'x-Koordinate des linken Schnittpunkts',f:'-1',u:'',tol:0.001,pkt:1,lsg:'x = [[2 − 4 | 2]] = −1'},
  {text:'y-Koordinate des linken Schnittpunkts',f:'2',u:'',tol:0.001,pkt:1,lsg:'g(−1) = −2 + 4 = 2'}],
  hint:'f(x) = g(x) setzen.'},
 {id:'m3-pk-qf2-flaeche',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Rechteck mit Umfang 36 cm',
@@ -5495,11 +5548,11 @@ const BANK=[
  lsg:'−x² + 4 · x − 3 = 0 ⇔ x² − 4 · x + 3 = 0: x = 1 oder x = 3.\nScheitel bei xₛ = 2: f(2) = −4 + 8 − 3 = 1 > 0, also über der x-Achse.'},
 {id:'m3-pk-qf2-t2',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ2',gk:'FA 4.4',ti:'Feuerwerksrakete',
  text:'Eine Feuerwerksrakete wird vom Boden senkrecht nach oben geschossen. Ihre Höhe ist näherungsweise h(t) = −5 · t² + 30 · t (t in s, h(t) in m).',teile:[
- {text:'Die Rakete soll in 40 m Höhe zünden. Nach wie vielen Sekunden erreicht sie diese Höhe zum ersten Mal?',f:'2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 30 · t = 40 | − 40\n−5 · t² + 30 · t − 40 = 0 | : (−5)\nt² − 6 · t + 8 = 0\nt = 3 ± 1, also 2 und 4',err:[['4','Das ist der zweite Zeitpunkt, auf dem Rückweg.']]},
- {text:'Nach wie vielen Sekunden ist sie auf dem Rückweg wieder 40 m hoch?',f:'4',u:'',tol:0.001,pkt:1,lsg:'t₂ = 3 + 1 = 4 s',err:[['2','Das ist der erste Zeitpunkt.']]},
+ {text:'Die Rakete soll in 40 m Höhe zünden. Nach wie vielen Sekunden erreicht sie diese Höhe zum ersten Mal?',f:'2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 30 · t = 40 | − 40\n−5 · t² + 30 · t − 40 = 0\nt₁,₂ = [[−30 ± √(900 − 800) | −10]] = [[−30 ± 10 | −10]], also 2 und 4',err:[['4','Das ist der zweite Zeitpunkt, auf dem Rückweg.']]},
+ {text:'Nach wie vielen Sekunden ist sie auf dem Rückweg wieder 40 m hoch?',f:'4',u:'',tol:0.001,pkt:1,lsg:'t₂ = [[−30 − 10 | −10]] = 4 s',err:[['2','Das ist der erste Zeitpunkt.']]},
  {text:'Wie hoch steigt sie höchstens (in m)?',f:'45',u:'',tol:0.001,pkt:1,lsg:'tₛ = 3 (Mitte zwischen 2 und 4), h(3) = −45 + 90 = 45 m',err:[['3','3 s ist der Zeitpunkt. Gesucht ist die Höhe h(3).']]},
  {typ:'mc',text:'Kann diese Rakete eine Höhe von 50 m erreichen?',opts:['Nein, die Gleichung h(t) = 50 hat eine negative Diskriminante.','Ja, nach 5 s.','Ja, die Gleichung h(t) = 50 hat zwei Lösungen.','Ja, weil 30 · t mit der Zeit immer größer wird.'],
-  fb:['','h(5) = −125 + 150 = 25 m.','t² − 6 · t + 10 = 0 hat D = 9 − 10 = −1 < 0.','Auch −5 · t² wird größer und zieht die Rakete wieder herunter.'],pkt:1,lsg:'h(t) = 50 ⇔ t² − 6 · t + 10 = 0, D = 9 − 10 = −1 < 0: keine Lösung. Die Rakete kommt höchstens auf 45 m.'}],
+  fb:['','h(5) = −125 + 150 = 25 m.','−5 · t² + 30 · t − 50 = 0 hat D = 900 − 1 000 = −100 < 0.','Auch −5 · t² wird größer und zieht die Rakete wieder herunter.'],pkt:1,lsg:'h(t) = 50 heißt −5 · t² + 30 · t − 50 = 0, D = 900 − 1 000 = −100 < 0: keine Lösung. Die Rakete kommt höchstens auf 45 m.'}],
  hint:'Eine bestimmte Höhe: h(t) = Höhe setzen und lösen. Keine Lösung erkennst du an D < 0.',
  lsgSkizze:{bild:'qf-l-feuerwerk'}},
 /* --- Indirekte Proportionalität: Lernpfad v-m3-ip (M3), Johannes 27.12.2026, 11:39 --- */
@@ -5655,7 +5708,7 @@ const BANK=[
  hint:'Rechne zuerst x³ und multipliziere dann mit 2. Eine negative Zahl hoch 3 bleibt negativ.',
  lsg:'−16, −2, 0, 2, 16, 54. Die Werte für x und −x unterscheiden sich nur im Vorzeichen: Der Graph ist symmetrisch zum Ursprung.'},
 {id:'m3-pot1-zuord',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graphen zuordnen',text:'Die Abbildung zeigt die Graphen von vier Potenzfunktionen A bis D. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'pot-t-zuord',
- paare:[['f(x) = 2 · x²','Graph A'],['f(x) = x⁻²','Graph C']],extra:['Graph B','Graph D'],
+ fest:true,paare:[['f(x) = 2 · x²','Graph A'],['f(x) = x⁻²','Graph C']],extra:['Graph B','Graph D'],
  hint:'Gerade Hochzahl: symmetrisch zur y-Achse. Negative Hochzahl: zwei Äste, für x = 0 nicht definiert.',
  lsg:'f(x) = 2 · x²: Parabel durch den Ursprung, schmal (f(1) = 2), also A.\nf(x) = x⁻² = 1 : x²: zwei Äste über der x-Achse, also C.\nB ist −x³ (fällt überall), D ist √x (nur für x ≥ 0).'},
 {id:'m3-pot1-luecke',typ:'luecke',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graph von x⁻²',text:'Der Graph der Funktion f mit f(x) = x⁻² ist {{symmetrisch zur y-Achse|symmetrisch zum Ursprung|eine nach oben offene Parabel}} und verläuft {{zur Gänze oberhalb der x-Achse|im 1. und 3. Quadranten|durch den Ursprung}}.',
@@ -14319,24 +14372,19 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m3-lf-modelle",
   "m": 3,
   "v": 4,
-  "neu": "Fassung 4: Kürzer, Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
+  "neu": "Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
   "titel": "Lineare Modelle und direkte Proportionalität",
-  "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), Wirkung von Änderungen der Parameter, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiele), zwei lineare Funktionen vergleichen (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
+  "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiel) (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia will mit zwei Freundinnen einen Ausflug machen und leiht dafür ein Auto. Zwei Anbieter stehen zur Wahl:\n\n| Tarif | Preis |\n| A | 0,40 € pro gefahrenem Kilometer |\n| B | 30 € Grundgebühr, dazu 0,15 € pro Kilometer |\n\n**Welcher Tarif ist für eine Fahrt von 160 km billiger?**\n\n[[Klick]]\n\n[[Animation lftarif]]\n\nBeide Kosten sind lineare Funktionen der Strecke x in km:\n\n~ A(x) = 0,4 · x\n~ B(x) = 0,15 · x + 30\n\nFür 160 km ergibt das:\n\n~ A(160) = 0,4 · 160 = 64\n~ B(160) = 0,15 · 160 + 30 = 54\n\nTarif B ist um 10 € billiger. Bei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.\n\nIn diesem Lernpfad deutest du k und d im Sachzusammenhang, lernst die direkte Proportionalität kennen, prüfst, ob ein lineares Modell passt, und vergleichst zwei lineare Funktionen."
+    "text": "Mia will mit zwei Freundinnen einen Ausflug machen und leiht dafür ein Auto. Zwei Anbieter stehen zur Wahl:\n\n| Tarif | Preis |\n| A | 0,40 € pro gefahrenem Kilometer |\n| B | 30 € Grundgebühr, dazu 0,15 € pro Kilometer |\n\n**Welcher Tarif ist für eine Fahrt von 160 km billiger?**\n\n[[Klick]]\n\n[[Animation lftarif]]\n\nBeide Kosten sind lineare Funktionen der Strecke x in km:\n\n~ A(x) = 0,4 · x\n~ B(x) = 0,15 · x + 30\n\nFür 160 km ergibt das:\n\n~ A(160) = 0,4 · 160 = 64\n~ B(160) = 0,15 · 160 + 30 = 54\n\nTarif B ist um 10 € billiger. Bei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.\n\nIn diesem Lernpfad vergleichst du zuerst diese beiden Tarife genau. Danach geht es um direkte Proportionalität und um die Frage, wann ein lineares Modell passt."
    },
    {
     "typ": "text",
     "titel": "k und d im Sachzusammenhang",
-    "text": "Tarif B: B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | [[+]] Bedeutung für Mia |\n| d = 30 € | Grundgebühr: So viel kostet das Auto schon vor dem Losfahren. |\n| k = 0,15 € pro km | Jeder weitere Kilometer kostet 0,15 € mehr. |\n\n> **k und d im Sachzusammenhang**\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert zu Beginn (x = 0), Einheit wie f(x) |\n> | k | Änderung, wenn x um 1 größer wird, Einheit von f(x) pro Einheit von x |\n\n**Aus einer Regentonne rinnt Wasser: V(t) = 120 − 5 · t (V(t) in Litern, t in Minuten). Was bedeuten hier d und k?**\n\n[[Klick]]\n\nd = 120 L: So viel Wasser ist zu Beginn in der Tonne. k = −5 L pro Minute: Jede Minute wird es um 5 L weniger.\n\n**Zurück zu Tarif B: Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nSo viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr:\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nDie längere Fahrt kostet 7,50 € mehr."
-   },
-   {
-    "typ": "text",
-    "titel": "Wenn sich k oder d ändern",
-    "text": "Tarif B: B(x) = 0,15 · x + 30. Der Anbieter überlegt zwei Änderungen. **Wie verändert sich der Graph, wenn a) die Grundgebühr auf 40 € steigt, b) der Kilometerpreis auf 0,10 € sinkt?**\n\n[[Klick]]\n\n[[Bild lf2-param]]\n\n| Änderung | [[+]] neue Funktion | [[+]] Graph |\n| a) d steigt | B₁(x) = 0,15 · x + 40 | parallel, um 10 nach oben verschoben |\n| b) k sinkt | B₂(x) = 0,1 · x + 30 | gleicher Startpunkt (0 | 30), flacher |\n\n[[Klick]]\n\nBei B₁ kostet jede Fahrt genau 10 € mehr, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: Je weiter sie fährt, desto mehr spart sie."
+    "text": "Tarif B: B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | [[+]] Bedeutung für Mia |\n| d = 30 € | Grundgebühr: So viel kostet das Auto schon vor dem Losfahren. |\n| k = 0,15 € pro km | Jeder weitere Kilometer kostet 0,15 € mehr. |\n\n> **k und d im Sachzusammenhang**\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert zu Beginn (x = 0), Einheit wie f(x) |\n> | k | Änderung, wenn x um 1 größer wird, Einheit von f(x) pro Einheit von x |\n\n**Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nSo viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr:\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nDie längere Fahrt kostet 7,50 € mehr."
    },
    {
     "typ": "aufgaben",
@@ -14350,8 +14398,21 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
+    "titel": "Zwei lineare Funktionen vergleichen",
+    "text": "Die beiden Leihauto-Tarife sind A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\n[[Bild lf2-tarife]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden:\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nDie Kosten bei 120 km:\n\n~ A(120) = 0,4 · 120 = 48\n\nBei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.\n\n> **Zwei lineare Funktionen vergleichen**\n> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.\n> ~ f(x) = g(x)\n> Den Funktionswert erhält man durch Einsetzen in f oder g.\n> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.\n\n**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zwei Funktionen vergleichen",
+    "aufgaben": [
+     "m3-lf2-strom",
+     "m3-lf2-tanks"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Direkte Proportionalität",
-    "text": "Tarif A: A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**\n\n[[Klick]]\n\n[[Bild lf2-prop]]\n\n| Strecke | 100 km | 200 km |\n| Tarif A | [[+]] 40 € | [[+]] 80 € |\n| Tarif B | [[+]] 45 € | [[+]] 60 € |\n\n[[Klick]]\n\nNur bei Tarif A, weil es dort keine Grundgebühr gibt. Pro Kilometer zahlt man immer gleich viel:\n\n~ [[40 | 100]] = [[80 | 200]] = 0,4\n\nMan sagt: Die Kosten sind **direkt proportional** zur Strecke.\n\n> **Direkte Proportionalität**\n> ~ f(x) = k · x\n> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung.\n> Verdoppelt (verdreifacht, halbiert) man x, so verdoppelt (verdreifacht, halbiert) sich auch f(x).\n> Kurz schreibt man f(x) ~ x. Der Proportionalitätsfaktor ist\n> ~ k = [[f(x) | x]]\n\nViele Formeln aus der Physik beschreiben eine direkte Proportionalität:\n\n| Formel | direkt proportional |\n| s = v · t | Weg s ~ Zeit t, der Faktor ist die Geschwindigkeit v |\n| U = R · I | Spannung U ~ Stromstärke I, der Faktor ist der Widerstand R |\n| m = ρ · V | Masse m ~ Volumen V, der Faktor ist die Dichte ρ |"
+    "text": "Tarif A: A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**\n\n[[Klick]]\n\n[[Bild lf2-prop]]\n\n| Strecke | 100 km | 200 km |\n| Tarif A | [[+]] 40 € | [[+]] 80 € |\n| Tarif B | [[+]] 45 € | [[+]] 60 € |\n\n[[Klick]]\n\nNur bei Tarif A, weil es dort keine Grundgebühr gibt. Pro Kilometer zahlt man immer gleich viel:\n\n~ [[40 | 100]] = [[80 | 200]] = 0,4\n\nMan sagt: Die Kosten sind **direkt proportional** zur Strecke.\n\n> **Direkte Proportionalität**\n> ~ f(x) = k · x\n> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung.\n> Verdoppelt (verdreifacht, halbiert) man x, so verdoppelt (verdreifacht, halbiert) sich auch f(x).\n> Kurz schreibt man f(x) ~ x. Der Proportionalitätsfaktor ist\n> ~ k = [[f(x) | x]]\n\nViele Formeln aus der Physik beschreiben eine direkte Proportionalität:\n\n| Formel | in Worten |\n| s = v · t | **Weg s ~ Zeit t:** Je länger man mit gleicher Geschwindigkeit v unterwegs ist, desto größer ist der zurückgelegte Weg. Doppelte Zeit, doppelter Weg. |\n| U = R · I | **Spannung U ~ Stromstärke I:** Je mehr Strom durch denselben Widerstand R fließt, desto größer ist die Spannung. Doppelte Stromstärke, doppelte Spannung. |\n| m = ρ · V | **Masse m ~ Volumen V:** Je mehr man von einem Stoff mit der Dichte ρ hat, desto schwerer ist er. Doppeltes Volumen, doppelte Masse. |\n\nDer Proportionalitätsfaktor k ist hier v, R oder ρ."
    },
    {
     "typ": "text",
@@ -14360,7 +14421,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Direkte Proportionalität",
+    "titel": "Übung 3: Direkte Proportionalität",
     "aufgaben": [
      "m3-lf2-prop-erkennen",
      "m3-lf2-prop-rechnen",
@@ -14376,27 +14437,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wann passt kein lineares Modell?",
-    "text": "Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ ([[v | 10]])², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**\n\n[[Klick]]\n\n[[Bild lf2-bremsweg]]\n\n| v in km/h | 50 | 100 |\n| Bremsweg in m | [[+]] 25 | [[+]] 100 |\n\n[[Klick]]\n\nNein. Bei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Pro 10 km/h mehr kommt immer mehr Bremsweg dazu, der Graph wird immer steiler.\n\nAuch ein Guthaben mit Zinsen wächst nicht linear: Jedes Jahr kommt ein fester Prozentsatz dazu, also jedes Jahr mehr Euro.\n\n**Mias E-Scooter:** Viele Anbieter verrechnen jede begonnene Minute voll. **Ist K(x) = 0,25 · x + 1 dann noch ein brauchbares Modell?**\n\n[[Klick]]\n\n[[Bild lf2-treppe]]\n\nDie echten Kosten sind eine Treppe. Der Unterschied zur Geraden ist nie größer als 0,25 €. K ist also ein brauchbares Modell, auf den Cent genau stimmt es aber nicht.\n\n> **Ist ein lineares Modell angemessen?**\n> | Änderungen bei gleich großen x-Schritten | lineares Modell |\n> | (ungefähr) gleich groß | passt |\n> | immer größer oder immer kleiner | passt nicht |\n> Jedes Modell gilt nur in seinem Gültigkeitsbereich."
-   },
-   {
-    "typ": "text",
-    "titel": "Zwei lineare Funktionen vergleichen",
-    "text": "Zurück zu den Leihauto-Tarifen: A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\n[[Bild lf2-tarife]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden:\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nDie Kosten bei 120 km:\n\n~ A(120) = 0,4 · 120 = 48\n\nBei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.\n\n> **Zwei lineare Funktionen vergleichen**\n> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.\n> ~ f(x) = g(x)\n> Den Funktionswert erhält man durch Einsetzen in f oder g.\n> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.\n\n**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt."
+    "text": "Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ ([[v | 10]])², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**\n\n[[Klick]]\n\n[[Bild lf2-bremsweg]]\n\n| v in km/h | 50 | 100 |\n| Bremsweg in m | [[+]] 25 | [[+]] 100 |\n\n[[Klick]]\n\nNein. Bei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Pro 10 km/h mehr kommt immer mehr Bremsweg dazu, der Graph wird immer steiler.\n\n> **Ist ein lineares Modell angemessen?**\n> | Änderungen bei gleich großen x-Schritten | lineares Modell |\n> | (ungefähr) gleich groß | passt |\n> | immer größer oder immer kleiner | passt nicht |\n> Jedes Modell gilt nur in seinem Gültigkeitsbereich."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Modelle prüfen und vergleichen",
+    "titel": "Übung 4: Passt das Modell?",
     "aufgaben": [
-     "m3-lf2-strom",
      "m3-lf2-angemessen",
-     "m3-lf2-gueltig",
-     "m3-lf2-tanks"
+     "m3-lf2-gueltig"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lf2-deuten]]\n\n| Begriff | Bedeutung im Sachzusammenhang |\n| d = f(0) | Wert zu Beginn (bei x = 0), Einheit wie f(x), zum Beispiel Grundgebühr 30 € |\n| k | Änderung pro Einheit von x, Einheit „Einheit von f(x) pro Einheit von x“, zum Beispiel 0,15 € pro km |\n| f(x + h) − f(x) = h · k | Änderung, wenn x um h größer wird |\n\n| Änderung | Graph |\n| d größer oder kleiner | parallel nach oben oder unten verschoben |\n| k größer oder kleiner | dreht sich um (0 | d), wird steiler oder flacher |\n\n[[Bild lf2-prop]]\n\n| Funktion | Kennzeichen |\n| direkt proportional, f(x) = k · x | Gerade durch (0 | 0), doppeltes x ergibt doppeltes f(x), k = [[f(x) | x]] |\n| linear mit d ≠ 0 | doppeltes x ergibt nicht das doppelte f(x) |\n\n[[Bild lf2-tarife]]\n\n| Aufgabe | Vorgehen |\n| lineares Modell prüfen | Ergeben gleich große x-Schritte ungefähr gleich große Änderungen? Nur im Gültigkeitsbereich verwenden. |\n| zwei Funktionen vergleichen | Funktionsterme gleichsetzen, Schnittpunkt im Sachzusammenhang deuten |\n\n**Typische Fehler:** Bei d ≠ 0 annehmen, dass das doppelte x das doppelte f(x) ergibt. Die Einheit von k vergessen: k ist immer „pro“. Das Modell außerhalb des Gültigkeitsbereichs verwenden. Beim Schnittpunkt nur x angeben, ohne zu sagen, was er im Sachzusammenhang bedeutet."
+    "text": "[[Bild lf2-deuten]]\n\n| Begriff | Bedeutung im Sachzusammenhang |\n| d = f(0) | Wert zu Beginn (bei x = 0), Einheit wie f(x), zum Beispiel Grundgebühr 30 € |\n| k | Änderung pro Einheit von x, Einheit „Einheit von f(x) pro Einheit von x“, zum Beispiel 0,15 € pro km |\n| f(x + h) − f(x) = h · k | Änderung, wenn x um h größer wird |\n\n[[Bild lf2-prop]]\n\n| Funktion | Kennzeichen |\n| direkt proportional, f(x) = k · x | Gerade durch (0 | 0), doppeltes x ergibt doppeltes f(x), k = [[f(x) | x]] |\n| linear mit d ≠ 0 | doppeltes x ergibt nicht das doppelte f(x) |\n\n[[Bild lf2-tarife]]\n\n| Aufgabe | Vorgehen |\n| lineares Modell prüfen | Ergeben gleich große x-Schritte ungefähr gleich große Änderungen? Nur im Gültigkeitsbereich verwenden. |\n| zwei Funktionen vergleichen | Funktionsterme gleichsetzen, Schnittpunkt im Sachzusammenhang deuten |\n\n**Typische Fehler:** Bei d ≠ 0 annehmen, dass das doppelte x das doppelte f(x) ergibt. Die Einheit von k vergessen: k ist immer „pro“. Das Modell außerhalb des Gültigkeitsbereichs verwenden. Beim Schnittpunkt nur x angeben, ohne zu sagen, was er im Sachzusammenhang bedeutet."
    },
    {
     "typ": "aufgaben",
@@ -14413,79 +14467,79 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-qf-graph",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Springbrunnen (Animation), Normalparabel und Zuwächse, Wirkung von a und c (Animation), Scheitel mit Symmetrie und Scheitelformel, Wirkung von b (Animation), Parameter aus Punkten bestimmen (Torbogen).",
+  "v": 3,
+  "neu": "Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Quadratische Funktionen: Graph und Parameter",
-  "beschr": "Ein Springbrunnen spritzt im Bogen: Normalparabel, Wirkung der Parameter a, b und c, Scheitel und Symmetrieachse, Funktionsgleichung aus Punkten bestimmen, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.",
+  "beschr": "Ein Springbrunnen spritzt im Bogen: Parabel und Scheitel, Wirkung der Parameter a, b und c, Scheitelformel, Funktionsgleichung aus zwei und drei Punkten bestimmen, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**. Die Funktion heißt **quadratische Funktion**, weil x quadriert vorkommt.\n\nIn diesem Lernpfad lernst du, wie die Parameter a, b und c die Parabel formen und wie du den höchsten oder tiefsten Punkt findest."
+    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**, der höchste Punkt (2 | 2) ist ihr **Scheitel**."
    },
    {
     "typ": "text",
-    "titel": "Die Normalparabel",
-    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie sieht ihr Graph aus, und woran erkennst du sie in einer Tabelle?**\n\n[[Klick]]\n\n| x | [[+]] f(x) = x² |\n| −3 | 9 |\n| −2 | 4 |\n| −1 | 1 |\n| 0 | 0 |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n\n[[Klick]]\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Er ist symmetrisch zur y-Achse, weil zum Beispiel (−2)² = 2² = 4 ist. Sein tiefster Punkt ist der **Scheitel** S = (0 | 0).\n\nBei einer linearen Funktion wächst f(x) bei jedem Schritt um dasselbe k. Bei x² ist das anders:\n\n[[Bild qf-zuwachs]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0\n> In Worten: x kommt höchstens quadriert vor, und die Zahl vor x² ist nicht 0. Der Graph ist eine Parabel.\n\nIn einer Tabelle mit gleich großen x-Schritten erkennst du eine quadratische Funktion daran, dass die Zuwächse selbst gleichmäßig wachsen oder fallen."
+    "titel": "Den Scheitel berechnen",
+    "text": "**Wie berechnet man den höchsten Punkt des Wasserstrahls h(x) = −0,5 · x² + 2 · x ohne Tabelle?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nMan sucht zwei Stellen mit gleicher Höhe, hier mit der Höhe 0:\n\n~ −0,5 · x² + 2 · x = 0\n~ x · (−0,5 · x + 2) = 0\n\nDie erste Lösung ist x₁ = 0, die Düse. Die Klammer ergibt:\n\n~ −0,5 · x + 2 = 0 | − 2\n~ −0,5 · x = −2 | : (−0,5)\n~ x₂ = 4\n\nWegen der Symmetrie liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2)."
    },
    {
     "typ": "text",
-    "titel": "Der Parameter a",
-    "text": "Vor x² kann eine Zahl stehen, zum Beispiel 2 · x² oder −x². **Was bewirkt der Parameter a in f(x) = a · x²?**\n\n[[Klick]]\n\n| x | x² | [[+]] 2 · x² | [[++]] 0,5 · x² |\n| 0 | 0 | 0 | 0 |\n| 1 | 1 | 2 | 0,5 |\n| 2 | 4 | 8 | 2 |\n| 3 | 9 | 18 | 4,5 |\n\n[[Klick]]\n\nBei 2 · x² sind alle Werte doppelt so groß wie bei x²: Die Parabel steigt schneller und wird schmaler. Bei 0,5 · x² sind sie halb so groß: Die Parabel wird breiter. Bei −x² dreht sich das Vorzeichen um: Die Parabel ist nach unten offen.\n\n[[Bild qf-a]]\n\n[[Animation qfac]]\n\n> **Der Parameter a**\n> a > 0: nach oben offen. a < 0: nach unten offen.\n> a größer als 1 oder kleiner als −1: schmaler als die Normalparabel. a zwischen −1 und 1: breiter.\n> In Worten: Das Vorzeichen von a entscheidet über die Öffnung, der Betrag von a über die Breite."
+    "titel": "Allgemein: f(x) = a · x² + b · x + c",
+    "text": "**Wie sieht der Graph einer quadratischen Funktion allgemein aus?**\n\n[[Klick]]\n\n[[Bild qf-allg]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c mit a ≠ 0\n> Der Graph ist eine Parabel. Der Scheitel S ist ihr höchster oder tiefster Punkt.\n> Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitel (Symmetrieachse).\n\nSetzt man x = 0 ein, bleibt nur c übrig: f(0) = c. Der Graph schneidet die y-Achse also im Punkt (0 | c)."
    },
    {
     "typ": "text",
-    "titel": "Der Parameter c",
-    "text": "Jetzt kommt zu x² noch eine Zahl dazu, zum Beispiel x² + 2 oder x² − 3. **Wie verändert c die Parabel in f(x) = a · x² + c?**\n\n[[Klick]]\n\n| x | x² | [[+]] x² + 2 | [[++]] x² − 3 |\n| 0 | 0 | 2 | −3 |\n| 1 | 1 | 3 | −2 |\n| 2 | 4 | 6 | 1 |\n| 3 | 9 | 11 | 6 |\n\n[[Klick]]\n\nJeder Wert ist um 2 größer bzw. um 3 kleiner. Die ganze Parabel wird nach oben bzw. nach unten verschoben, ihre Form bleibt gleich.\n\n[[Bild qf-c]]\n\n> **Der Parameter c**\n> f(x) = a · x² + c hat den Scheitel S = (0 | c).\n> In Worten: c verschiebt die Parabel senkrecht, c > 0 nach oben, c < 0 nach unten. Die Form bestimmt weiterhin a.\n\n**Achtung bei den Namen:** In Maturaaufgaben zu Potenzfunktionen heißt die Verschiebung oft b, also f(x) = a · x² + b. Gemeint ist dasselbe: der Funktionswert bei x = 0."
+    "titel": "Allgemein: Scheitelformel",
+    "text": "**Wo liegt der Scheitel von f(x) = a · x² + b · x + c?** Man geht genauso vor und sucht zwei Stellen mit gleichem Funktionswert. Bei x = 0 ist f(0) = c, also sucht man die zweite Stelle mit dem Wert c.\n\n[[Klick]]\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n\nDie erste Lösung ist x₁ = 0. Die Klammer ergibt:\n\n~ a · x + b = 0 | − b\n~ a · x = −b | : a\n~ x₂ = −[[b | a]]\n\nDie Mitte zwischen 0 und x₂ ist die Hälfte von x₂:\n\n> **Scheitelformel**\n> ~ xₛ = −[[b | 2 · a]]\n> ~ yₛ = f(xₛ)\n> Scheitel: S = (xₛ | yₛ)\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 12 · x + 13?**\n\n[[Klick]]\n\nHier ist a = 2, b = −12 und c = 13:\n\n~ xₛ = −[[−12 | 2 · 2]] = [[12 | 4]] = 3\n~ yₛ = f(3) = 2 · 3² − 12 · 3 + 13 = 18 − 36 + 13 = −5\n\nDer Scheitel ist S = (3 | −5).\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-12x+13, Extremum(f) liefert (3, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Die Parameter a und c",
+    "titel": "Übung 1: Scheitel berechnen",
     "aufgaben": [
+     "m3-qf2-s",
+     "m3-qf2-buch",
+     "m3-qf2-brunnen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalparabel f(x) = x²",
+    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie ändern sich die Funktionswerte, wenn x immer um 1 größer wird?**\n\n[[Klick]]\n\n[[Bild qf-zuwachs]]\n\nBei einer linearen Funktion kommt bei jedem Schritt gleich viel dazu. Hier wird der Zuwachs selbst jedes Mal um 2 größer. Daran erkennst du eine quadratische Funktion in einer Tabelle: Der Zuwachs ändert sich immer um gleich viel.\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Ihr Scheitel ist (0 | 0). Sie ist symmetrisch zur y-Achse, zum Beispiel ist (−2)² = 2² = 4."
+   },
+   {
+    "typ": "text",
+    "titel": "Was bewirken a, b und c?",
+    "text": "Verändere die drei Parameter in f(x) = a · x² + b · x + c. **Was passiert mit der Parabel?**\n\n[[Animation qfabc]]\n\n[[Klick]]\n\n> **Wirkung von a, b und c**\n> | Parameter | Wirkung auf den Graphen |\n> | a > 0 | Die Parabel ist nach oben offen. |\n> | a < 0 | Die Parabel ist nach unten offen. |\n> | a ändern | Je weiter a von 0 weg ist, desto schmaler ist die Parabel. |\n> | b = 0 | Der Scheitel liegt auf der y-Achse: S = (0 | c). |\n> | b ändern | Der Scheitel wandert nach links oder rechts und dabei nach oben oder unten. |\n> | c ändern | Die Parabel wird nach oben oder unten verschoben. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parabeln und ihre Parameter",
+    "aufgaben": [
+     "m3-qf1-zeichnen",
      "m3-qf1-zuord",
-     "m3-qf1-tabelle",
      "m3-qf1-luecke",
-     "m3-qf1-ablesen"
+     "m3-qf1-ablesen",
+     "m3-qf2-vorzeichen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Scheitel und Symmetrieachse",
-    "text": "Zurück zum Springbrunnen mit h(x) = −0,5 · x² + 2 · x. Hier kommt auch ein Glied mit x vor, der Scheitel liegt nicht auf der y-Achse. **Wie findest du den höchsten Punkt, ohne eine lange Tabelle zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nDas Wasser ist bei x = 0 und bei x = 4 auf der Höhe 0. Weil die Parabel symmetrisch ist, liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2), die Symmetrieachse ist die senkrechte Gerade x = 2.\n\n> **Scheitel mit Symmetrie**\n> Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.\n> In Worten: Zwei Stellen mit gleicher Höhe suchen, die Mitte nehmen und einsetzen.\n\nFür eine Formel nimmst du die zwei Stellen, an denen f(x) = a · x² + b · x + c den Wert c hat. Das Herausheben kennst du von den quadratischen Gleichungen:\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n~ x₁ = 0, x₂ = −[[b | a]]\n\nDie Mitte von 0 und −[[b | a]] ist die Hälfte davon:\n\n> **Scheitelformel**\n> xₛ = −[[b | 2 · a]] und yₛ = f(xₛ)\n> In Worten: Die x-Koordinate des Scheitels ist −b durch 2a. Die y-Koordinate bekommst du durch Einsetzen.\n\nBeim Springbrunnen ist a = −0,5 und b = 2, das ergibt wie oben:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x. Löse(h(x)=0) liefert {x = 0, x = 4}, die Mitte ist 2, und h(2) liefert 2. Als Schnelltrick zeigt Extremum(h) den Scheitel (2, 2) direkt. Im TI-Nspire (Calculator) schreibst du Define h(x)=-0.5x^2+2x, dann solve(h(x)=0,x) und h(2). In der Graphs-Applikation findest du den Scheitel unter Menü, Graph analysieren, Maximum (bei einer nach oben offenen Parabel Minimum)."
-   },
-   {
-    "typ": "text",
-    "titel": "Der Parameter b",
-    "text": "In f(x) = a · x² + b · x + c gibt es noch den Parameter b. **Was passiert mit der Parabel, wenn du b veränderst?**\n\n[[Klick]]\n\n[[Animation qfabc]]\n\nSetz x = 0 ein: f(0) = a · 0² + b · 0 + c = c. Der Punkt (0 | c) liegt also immer auf der Parabel, egal wie a und b gewählt sind. Ändert sich b, wandert der Scheitel nach links oder rechts und dabei auch nach oben oder unten. Öffnung und Breite bleiben gleich, die bestimmt a.\n\n| Parameter | am Graphen |\n| a | Öffnung (Vorzeichen) und Breite |\n| b | Lage des Scheitels links oder rechts der y-Achse |\n| c | Schnittpunkt mit der y-Achse bei y = c |\n\n> **Die Parameter am Graphen**\n> c = f(0): Dort schneidet die Parabel die y-Achse.\n> b = 0: Der Scheitel liegt auf der y-Achse. Sonst liegt er links oder rechts davon.\n> In Worten: c liest du an der y-Achse ab, das Vorzeichen von a an der Öffnung, die Lage des Scheitels hängt von a und b ab.\n\n**Kurz nachgedacht:** Eine nach oben offene Parabel hat ihren Scheitel rechts von der y-Achse. Welches Vorzeichen hat b?\n\n[[Klick]]\n\nEs gilt xₛ = −[[b | 2 · a]] > 0 und a > 0. Das geht nur, wenn b negativ ist, so wie bei f(x) = x² − 4 · x + 3 mit dem Scheitel (2 | −1). Liegt der Scheitel rechts der y-Achse, haben a und b verschiedene Vorzeichen, liegt er links, haben sie dasselbe Vorzeichen."
+    "titel": "Funktionsgleichung aus Punkten",
+    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild qf-bogen]]\n\nDer Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Der Scheitel liegt auf der y-Achse, also ist b = 0:\n\n~ f(x) = a · x² + c\n\nBekannt sind die Punkte (0 | 10) und (20 | 0):\n\n~ I: a · 0² + c = 10\n~ II: a · 20² + c = 0\n\nAus I folgt c = 10. In II einsetzen:\n\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDie Funktionsgleichung ist f(x) = −0,025 · x² + 10.\n\n**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nGesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:\n\n~ I: c = 3\n~ II: a + b + c = 0\n~ III: 16a + 4b + c = 3\n\nc = 3 in II und III einsetzen:\n\n~ II: a + b = −3\n~ III: 16a + 4b = 0 | : 4\n\nDie dritte Gleichung heißt jetzt 4a + b = 0. Zieht man II davon ab, fällt b weg:\n\n~ 3a = 3 | : 3\n~ a = 1\n\na = 1 in II einsetzen:\n\n~ 1 + b = −3 | − 1\n~ b = −4\n\nAlso ist f(x) = x² − 4 · x + 3.\n\n**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Scheitel und Parameter",
+    "titel": "Übung 3: Funktionsgleichung aufstellen",
     "aufgaben": [
-     "m3-qf2-scheitel",
-     "m3-qf2-brunnen",
-     "m3-qf2-vorzeichen",
-     "m3-qf2-2aus5"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Parameter aus Punkten bestimmen",
-    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht.\n\n[[Bild qf-bogen]]\n\n**Wie lautet die Funktionsgleichung des Bogens, und wie breit ist er in 4 m Höhe?**\n\n[[Klick]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0 und f(x) = a · x² + c. Der Scheitel (0 | 10) liefert c = 10. Der rechte Fußpunkt (20 | 0) liefert a:\n\n~ a · 20² + 10 = 0\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDer Bogen hat die Gleichung f(x) = −0,025 · x² + 10. In 4 m Höhe gilt f(x) = 4:\n\n~ −0,025 · x² + 10 = 4 | − 10\n~ −0,025 · x² = −6 | : (−0,025)\n~ x² = 240 | ±√\n~ x₁ ≈ −15,49, x₂ ≈ 15,49\n\n[[Bild qf-l-bogen]]\n\nIn 4 m Höhe ist der Bogen 2 · 15,49 ≈ 31 m breit.\n\n> **Parameter bestimmen**\n> Jeder bekannte Punkt liefert eine Gleichung: Koordinaten in f(x) einsetzen.\n> In Worten: Du brauchst so viele Punkte, wie Parameter unbekannt sind. Für a · x² + c sind das zwei.\n\n**Mit Technologie:** In GeoGebra (CAS) schreibst du f(x):=a*x^2+c und dann Löse({f(0)=10, f(20)=0},{a,c}). Im TI-Nspire (Calculator) lautet der Befehl solve(c=10 and a*20^2+c=0,{a,c}). So kannst du auch a · x² + b · x + c aus drei Punkten bestimmen, mit drei Gleichungen."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Funktionsgleichungen aufstellen",
-    "aufgaben": [
-     "m3-qf3-punkte",
-     "m3-qf3-tunnel",
-     "m3-qf3-kugel"
+     "m3-qf3-zwei",
+     "m3-qf3-drei",
+     "m3-qf3-tunnel"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-ueberblick]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0, der Graph ist eine Parabel.\n> Scheitel: xₛ = −[[b | 2 · a]], yₛ = f(xₛ). Die Symmetrieachse ist die senkrechte Gerade durch den Scheitel.\n\n| Parameter | Wirkung |\n| a > 0 bzw. a < 0 | nach oben bzw. nach unten offen |\n| a größer als 1 oder kleiner als −1 | schmaler als die Normalparabel |\n| a zwischen −1 und 1 | breiter als die Normalparabel |\n| b = 0 | Scheitel auf der y-Achse |\n| c | Schnittpunkt mit der y-Achse, denn f(0) = c |\n\nDer Scheitel liegt immer in der Mitte zwischen zwei Stellen mit gleichem Funktionswert. Parameter bestimmst du, indem du bekannte Punkte einsetzt."
+    "text": "[[Bild qf-allg]]\n\n| Parameter | Wirkung |\n| a | a > 0 nach oben offen, a < 0 nach unten offen; je weiter weg von 0, desto schmaler |\n| b | b = 0: Scheitel auf der y-Achse, sonst links oder rechts davon |\n| c | Schnittpunkt (0 | c) mit der y-Achse, denn f(0) = c |\n\n| Aufgabe | Vorgehen |\n| Scheitel | xₛ mit der Scheitelformel berechnen, dann yₛ = f(xₛ) |\n| Gleichung | Ansatz, bekannte Punkte einsetzen, a, b und c berechnen |\n\n**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -14502,52 +14556,57 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-qf-null",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Nullstellen auch mit der großen Lösungsformel, die Scheitelstelle −b : (2a) als Mitte der großen Formel.",
+  "v": 4,
+  "neu": "Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
   "titel": "Quadratische Funktionen: Nullstellen und Anwendungen",
-  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.",
+  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Scheitel als Mitte der Nullstellen, Anzahl der Nullstellen mit der Diskriminante, Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) ≈ 3 + 2 · t − 5 · t² (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein?**\n\n[[Klick]]\n\n[[Animation qfsprung]]\n\n| t in s | h(t) in m |\n| 0 | 3 |\n| 0,2 | 3,2 |\n| 0,4 | 3 |\n| 0,6 | 2,4 |\n| 0,8 | 1,4 |\n| 1 | 0 |\n\nNach 1 s ist Tim auf der Höhe 0, also an der Wasseroberfläche. Gesucht war eine Stelle mit h(t) = 0, eine **Nullstelle**.\n\nIn diesem Lernpfad lernst du, wie du Nullstellen berechnest, wie dir die Diskriminante ihre Anzahl verrät und wie du mit quadratischen Funktionen Schnittpunkte und größte Werte findest."
+    "text": "Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) = −5 · t² + 2 · t + 3 (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein?**\n\n[[Klick]]\n\n[[Animation qfsprung]]\n\n| t in s | h(t) in m |\n| 0 | 3 |\n| 0,2 | 3,2 |\n| 0,4 | 3 |\n| 0,6 | 2,4 |\n| 0,8 | 1,4 |\n| 1 | 0 |\n\nNach 1 s ist Tim auf der Höhe 0, also an der Wasseroberfläche. Eine Stelle mit h(t) = 0 heißt **Nullstelle**."
    },
    {
     "typ": "text",
     "titel": "Nullstellen berechnen",
-    "text": "Nicht immer hilft eine Tabelle. **Wie berechnest du die Nullstellen von h(t) = 3 + 2 · t − 5 · t²?**\n\n[[Klick]]\n\nDu setzt h(t) = 0 und löst die quadratische Gleichung, zum Beispiel mit der kleinen Lösungsformel:\n\n~ −5 · t² + 2 · t + 3 = 0 | : (−5)\n~ t² − 0,4 · t − 0,6 = 0\n~ t₁,₂ = 0,2 ± √(0,04 + 0,6)\n~ t₁,₂ = 0,2 ± 0,8\n~ t₁ = 1, t₂ = −0,6\n\nMit der großen Lösungsformel geht es ohne Dividieren, hier mit a = −5, b = 2 und c = 3:\n\n~ t₁,₂ = [[−2 ± √(4 + 60) | −10]] = [[−2 ± 8 | −10]]\n~ t₁ = [[−2 − 8 | −10]] = 1, t₂ = [[−2 + 8 | −10]] = −0,6\n\nTim taucht nach 1 s ein. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0.\n> In Worten: An den Nullstellen schneidet oder berührt der Graph die x-Achse, die Punkte heißen (x | 0).\n\nDer Scheitel liegt genau in der Mitte zwischen den Nullstellen: tₛ = [[−0,6 + 1 | 2]] = 0,2 und h(0,2) = 3,2. Tim ist nach 0,2 s am höchsten, 3,2 m über dem Wasser.\n\nDie große Formel zeigt diese Mitte sofort, wenn du den Bruch aufteilst:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nDer erste Teil ist die Scheitelstelle, hier mit a = −5 und b = 2:\n\n~ xₛ = −[[b | 2 · a]] = −[[2 | −10]] = 0,2\n\nDie beiden Nullstellen liegen gleich weit links und rechts davon.\n\n| Funktion | [[+]] schnellster Weg zu den Nullstellen |\n| f(x) = x² − 9 (kein Glied mit x) | x² = 9, also x = ±3 |\n| f(x) = x² − 5 · x (keine Zahl ohne x) | x herausheben: x · (x − 5) = 0, also x = 0 oder x = 5 |\n| f(x) = x² − x − 6 (alle Glieder) | Lösungsformel: x = 3 oder x = −2 |\n\n[[Klick]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=3+2t-5t^2 und schreibst Löse(h(t)=0). Das liefert {t = −0.6, t = 1}. Im Grafik-Fenster zeigt Nullstelle(h) die Punkte direkt. Im TI-Nspire (Calculator) schreibst du Define h(t)=3+2t-5t^2 und solve(h(t)=0,t). In der Graphs-Applikation findest du sie unter Menü, Graph analysieren, Nullstelle."
+    "text": "**Wie berechnet man die Nullstellen von h(t) = −5 · t² + 2 · t + 3 ohne Tabelle?**\n\n[[Klick]]\n\n[[Bild qf-null-ueberblick]]\n\nMan setzt h(t) = 0 und löst die quadratische Gleichung. Hier ist a = −5, b = 2 und c = 3:\n\n~ −5 · t² + 2 · t + 3 = 0\n~ t₁,₂ = [[−2 ± √(2² − 4 · (−5) · 3) | 2 · (−5)]]\n~ t₁,₂ = [[−2 ± √64 | −10]] = [[−2 ± 8 | −10]]\n~ t₁ = [[−2 + 8 | −10]] = −0,6\n~ t₂ = [[−2 − 8 | −10]] = 1\n\nTim taucht nach 1 s ein. Die Lösung t₁ = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.\n\nDer Scheitel liegt in der Mitte zwischen den Nullstellen:\n\n~ tₛ = [[−0,6 + 1 | 2]] = 0,2\n~ h(0,2) = −5 · 0,2² + 2 · 0,2 + 3 = 3,2\n\nNach 0,2 s ist Tim am höchsten, 3,2 m über dem Wasser."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Nullstellen und Scheitel",
+    "text": "**Warum liegt der Scheitel immer in der Mitte zwischen den Nullstellen?**\n\n[[Klick]]\n\n[[Bild qf-mitte]]\n\nMan teilt den Bruch in der großen Lösungsformel auf:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nDer erste Teil ist die Scheitelstelle xₛ. Von dort geht es gleich weit nach links und nach rechts zu den Nullstellen.\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0. Dort schneidet oder berührt der Graph die x-Achse.\n> ~ xₛ = [[x₁ + x₂ | 2]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=-5t^2+2t+3 und schreibst Löse(h(t)=0). Am TI-Nspire (Calculator) schreibst du solve(-5t^2+2t+3=0,t)."
    },
    {
     "typ": "text",
     "titel": "Wie viele Nullstellen?",
-    "text": "Eine Parabel kann die x-Achse zweimal schneiden, sie nur berühren oder gar nicht treffen. **Wie erkennst du die Anzahl der Nullstellen, ohne fertig zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-drei]]\n\nEntscheidend ist die Zahl unter der Wurzel, die **Diskriminante** D. Du kennst sie aus dem Lernpfad „Lösungsfälle und Parameter“. Dort hat sie die Lösungen einer Gleichung gezählt, hier zählt sie die Schnittpunkte mit der x-Achse.\n\n| Funktion | [[+]] Diskriminante und Nullstellen |\n| x² − 4 · x + 3 | D = (−2)² − 3 = 1 > 0: zwei Nullstellen, 1 und 3 |\n| x² − 4 · x + 4 | D = 4 − 4 = 0: eine Nullstelle, 2 |\n| x² − 4 · x + 5 | D = 4 − 5 = −1 < 0: keine Nullstelle |\n\n[[Klick]]\n\n> **Diskriminante und Graph**\n> D > 0: zwei Nullstellen, der Graph schneidet die x-Achse zweimal.\n> D = 0: eine Nullstelle, der Scheitel liegt auf der x-Achse.\n> D < 0: keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse.\n> In Worten: Die Diskriminante verrät, wie oft die Parabel die x-Achse trifft.\n\nProbier es aus: Verändere a, b und c und beobachte D und die Nullstellen. Die Animation verwendet die große Formel D = b² − 4ac, das Vorzeichen von D ist bei beiden Formeln gleich.\n\n[[Animation parabel]]\n\nAm Graphen geht es auch ohne Rechnung: Ist die Parabel nach oben offen und liegt ihr Scheitel unter der x-Achse, gibt es zwei Nullstellen. Liegt der Scheitel darüber, gibt es keine."
+    "text": "**Wie erkennt man die Anzahl der Nullstellen, ohne fertig zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-drei]]\n\nEntscheidend ist die Diskriminante D = b² − 4 · a · c, die Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:\n\n~ c = 3: D = 16 − 12 = 4\n~ c = 4: D = 16 − 16 = 0\n~ c = 5: D = 16 − 20 = −4\n\n> **Diskriminante und Graph**\n> | D | Graph |\n> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |\n> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |\n> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Nullstellen und Diskriminante",
     "aufgaben": [
-     "m3-qf4-null",
+     "m3-qf4-nullst",
+     "m3-qf4-buch",
      "m3-qf4-anzahl",
-     "m3-qf4-zuord",
-     "m3-qf4-turm"
+     "m3-qf4-turm",
+     "m3-qf5-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Parameter und Nullstellen",
-    "text": "Gegeben ist f(x) = x² + 2 · x + c. **Für welche Werte von c hat f zwei, eine oder keine Nullstelle?**\n\n[[Klick]]\n\nMit der kleinen Lösungsformel (p = 2, q = c) ist die Diskriminante:\n\n~ D = 1² − c = 1 − c\n\n| c | [[+]] Diskriminante | [[++]] Nullstellen |\n| c < 1 | D > 0 | zwei |\n| c = 1 | D = 0 | eine, x = −1 |\n| c > 1 | D < 0 | keine |\n\n[[Klick]]\n\n[[Bild qf-cparam]]\n\nAm Graphen ist das gut zu sehen: c verschiebt die Parabel nach oben oder unten. Bei c = 1 berührt der Scheitel (−1 | 0) gerade die x-Achse.\n\n> **Parameter bestimmen**\n> Für genau eine Nullstelle setzt du D = 0 und löst nach dem Parameter.\n> In Worten: Die Grenze zwischen zwei und keiner Nullstelle ist der Fall, in dem der Scheitel auf der x-Achse liegt."
+    "titel": "Parabel und Gerade",
+    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2)."
    },
    {
     "typ": "text",
-    "titel": "Parabel und Gerade",
-    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m).\n\n[[Bild qf-hang]]\n\n**Wo landet der Ball am Hang?**\n\n[[Klick]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt du h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0 | · (−20)\n~ x² − 16 · x = 0\n~ x · (x − 16) = 0\n~ x₁ = 0, x₂ = 16\n\nx = 0 ist der Abschlag. Der Ball landet bei x = 16 in der Höhe g(16) = 3,2 m, also im Punkt (16 | 3,2).\n\n[[Bild qf-l-hang]]\n\nWie viele Schnittpunkte eine Parabel mit einer Geraden hat, verrät wieder die Diskriminante der Gleichung f(x) = g(x):\n\n[[Bild qf-geraden]]\n\n| Gerade g(x) | [[+]] Gleichung x² = g(x) und Schnittpunkte |\n| 2 · x + 3 | x² − 2 · x − 3 = 0, D = 4 > 0: zwei Schnittpunkte, bei x = −1 und x = 3 |\n| 2 · x − 1 | x² − 2 · x + 1 = 0, D = 0: ein Berührpunkt bei x = 1, die Gerade ist eine Tangente |\n| 2 · x − 2 | x² − 2 · x + 2 = 0, D = −1 < 0: kein Schnittpunkt |\n\n[[Klick]]\n\n> **Schnittpunkte von Parabel und Gerade**\n> Setze f(x) = g(x), bring alles auf eine Seite und löse die quadratische Gleichung. Die y-Koordinate bekommst du durch Einsetzen.\n> In Worten: D > 0 zwei Schnittpunkte, D = 0 ein Berührpunkt (die Gerade ist eine Tangente), D < 0 kein Schnittpunkt.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(h(x)=g(x)) die Stellen {x = 0, x = 16}, im Grafik-Fenster zeigt Schneide(h, g) die Punkte. Im TI-Nspire schreibst du solve(h(x)=g(x),x), in der Graphs-Applikation findest du die Punkte unter Menü, Graph analysieren, Schnittpunkt."
+    "titel": "Allgemein: Schnittpunkte von Parabel und Gerade",
+    "text": "**Wie viele Schnittpunkte können eine Parabel und eine Gerade haben?** Hier siehst du f(x) = x² und drei parallele Geraden.\n\n[[Klick]]\n\n[[Bild qf-geraden]]\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Alles auf eine Seite bringen und die Gleichung lösen. Die y-Koordinate erhält man durch Einsetzen.\n> | D | Parabel und Gerade |\n> | D > 0 | zwei Schnittpunkte |\n> | D = 0 | ein Berührpunkt, die Gerade ist eine **Tangente** |\n> | D < 0 | kein Schnittpunkt |\n\n**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Parameter und Schnittpunkte",
+    "titel": "Übung 2: Schnittpunkte",
     "aufgaben": [
-     "m3-qf5-param",
-     "m3-qf5-schnitt",
+     "m3-qf5-schnittp",
      "m3-qf5-luecke",
      "m3-qf5-hang"
     ]
@@ -14555,21 +14614,20 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Größter Wert: das Gehege an der Mauer",
-    "text": "Für Hühner soll an einer Mauer ein rechteckiges Gehege entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen.\n\n[[Bild qf-mauer]]\n\n**Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**\n\n[[Klick]]\n\nSind die beiden Seiten quer zur Mauer je x Meter lang, bleiben für die Seite parallel zur Mauer 40 − 2 · x Meter. Die Fläche ist\n\n~ A(x) = x · (40 − 2 · x) = −2 · x² + 40 · x\n\nDas ist eine nach unten offene Parabel, ihr Scheitel ist der höchste Punkt. Die Nullstellen sind x = 0 und x = 20 (dann ist das Gehege nur ein Strich), der Scheitel liegt in der Mitte:\n\n~ xₛ = 10\n~ A(10) = 10 · 20 = 200\n\n[[Bild qf-mauer-graph]]\n\nDie Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer 20 m. Das Gehege hat dann 200 m².\n\n> **Größter oder kleinster Wert**\n> Der größte Wert einer nach unten offenen Parabel (oder der kleinste einer nach oben offenen) ist die y-Koordinate des Scheitels.\n> In Worten: Größte Fläche, größter Gewinn, größte Höhe: Scheitel suchen."
+    "text": "An einer Mauer soll ein rechteckiges Gehege für Hühner entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen. **Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**\n\n[[Klick]]\n\n[[Bild qf-mauer]]\n\nDie beiden Seiten quer zur Mauer sind je x Meter lang. Für die dritte Seite bleiben 40 − 2 · x Meter:\n\n~ A(x) = x · (40 − 2 · x)\n\nDie Fläche ist eine quadratische Funktion von x, denn ausmultipliziert ist A(x) = −2 · x² + 40 · x.\n\n[[Bild qf-mauer-graph]]\n\nDie Parabel ist nach unten offen, ihr Scheitel ist also der höchste Punkt. Die Nullstellen sind x₁ = 0 und x₂ = 20:\n\n~ xₛ = [[0 + 20 | 2]] = 10\n~ A(10) = 10 · (40 − 2 · 10) = 200\n\nDie Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer ist 20 m lang. Das Gehege hat dann 200 m².\n\n> **Größter oder kleinster Wert**\n> Ist a < 0, dann ist yₛ der größte Funktionswert. Ist a > 0, dann ist yₛ der kleinste Funktionswert."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Anwendungen",
+    "titel": "Übung 3: Größter Wert",
     "aufgaben": [
      "m3-qf6-mauer",
-     "m3-qf6-gewinn",
-     "m3-qf6-2aus5"
+     "m3-qf6-gewinn"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-null-ueberblick]]\n\n> **Nullstellen einer quadratischen Funktion**\n> f(x) = 0 lösen: Wurzelziehen (ohne x-Glied), Herausheben (ohne Zahl) oder Lösungsformel.\n> Der Scheitel liegt in der Mitte zwischen den Nullstellen.\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | So gehst du vor |\n| Schnittpunkte mit einer Geraden | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n| größter oder kleinster Wert | Scheitel berechnen |\n\nPrüfe Lösungen immer im Kontext: Eine negative Zeit oder eine negative Länge passt meistens nicht."
+    "text": "[[Bild qf-mitte]]\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | Vorgehen |\n| Nullstellen | f(x) = 0 setzen und lösen |\n| Schnittpunkte | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n| größter oder kleinster Wert | Scheitel berechnen |\n\n**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -31780,9 +31838,23 @@ ANIM.qfabc={unter:'Parabel f(x) = a · x² + b · x + c. Grün: Schnittpunkt mit
 /* Pfeilspitze am Punkt (x | y) in Richtung g (Bogenmaß) */
 const qfSpitze=(x,y,g,c)=>`<path d="M${f1(x)} ${f1(y)} l${f1(-Math.cos(g-.45)*9)} ${f1(-Math.sin(g-.45)*9)} l${f1(Math.cos(g-.45)*9-Math.cos(g+.45)*9)} ${f1(Math.sin(g-.45)*9-Math.sin(g+.45)*9)} Z" fill="${c}"/>`;
 /* Legende: Zeilen [Farbe, Text, gestrichelt] */
-function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*6.6+44}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
+function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*7.4+46}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
   L.forEach((l,i)=>{const yy=y+i*18;s+=svgL(x,yy-4,x+24,yy-4,l[0],3,l[2]?'6 4':'')+trTx(x+30,yy,l[1],{s:12,c:l[0],a:'start'})});return s}
 function qfBild(art){let s='';const NB='\u00a0';
+  if(art==='allg'){const F=lfAx({x0:-1,x1:6.6,y0:-2,y1:5,ux:42,uy:34,ox:14,oy:250,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const f=x=>0.5*(x-3)*(x-3)-1;s+=qfKurve(X,Y,f,-0.6,6.5,-2,5,{c:QF_B,w:3});
+    s+=svgL(X(3),Y(-2),X(3),Y(4.6),QF_P,1.6,'5 4')+svgL(X(0),Y(3.5),X(6),Y(3.5),QF_G,1.6,'3 3');
+    s+=fgP(X,Y,[0,3.5],QF_G,5)+fgP(X,Y,[6,3.5],QF_G,5)+fgP(X,Y,[3,-1],QF_R,5.5);
+    s+=trTx(X(0)+10,Y(3.5)-8,'(0 | c)',{s:13,c:QF_G,a:'start'})+trTx(X(3),Y(4.6)-7,'Symmetrieachse',{s:12,c:QF_P})+trTx(X(3)+10,Y(-1)+18,'Scheitel S = (xₛ | yₛ)',{s:12,c:QF_R,a:'start'});
+    return s}
+  if(art==='mitte'){const F=lfAx({x0:-1,x1:6.6,y0:-2.6,y1:3.4,ux:42,uy:38,ox:14,oy:250,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const f=x=>0.5*(x-3)*(x-3)-2;s+=qfKurve(X,Y,f,-0.6,6.5,-2.6,3.4,{c:QF_B,w:3});
+    s+=svgL(X(3),Y(-2.6),X(3),Y(1.9),QF_P,1.6,'5 4');
+    const pf=(a,b)=>svgL(X(a),Y(0)-14,X(b),Y(0)-14,QF_G,2)+qfSpitze(X(b),Y(0)-14,b>a?0:Math.PI,QF_G);s+=pf(3,1)+pf(3,5);
+    s+=trTx(X(3),Y(0)-26,'gleich weit',{s:12,c:QF_G});
+    s+=fgP(X,Y,[1,0],QF_G,5)+fgP(X,Y,[5,0],QF_G,5)+fgP(X,Y,[3,-2],QF_R,5.5);
+    s+=trTx(X(1)-4,Y(0)+19,'x₁',{s:14,c:QF_G,a:'end'})+trTx(X(5)+6,Y(0)+19,'x₂',{s:14,c:QF_G,a:'start'})+trTx(X(3)+7,Y(0)+19,'xₛ',{s:14,c:QF_P,a:'start'})+trTx(X(3)+10,Y(-2)+16,'S',{s:14,c:QF_R,a:'start'});
+    return s}
   if(art==='zuwachs'){/* Tabelle: oben +1, unten die Zuwächse +1, +3, +5, +7, darunter +2 */
     const x0=60,cw=56,ya=42,yb=106,y1=63,y2=97;const xs=[0,1,2,3,4],fs=[0,1,4,9,16];
     s+=`<rect x="10" y="${ya}" width="${x0+cw*5-10}" height="${yb-ya}" fill="#fff" stroke="#999"/>`+svgL(10,(ya+yb)/2,x0+cw*5,(ya+yb)/2,'#999',1.2)+svgL(x0-4,ya,x0-4,yb,'#999',1.2);
@@ -31790,7 +31862,7 @@ function qfBild(art){let s='';const NB='\u00a0';
     xs.forEach((x,i)=>{s+=trTx(x0+cw*i+cw/2,y1,String(x),{s:16,b:false})+trTx(x0+cw*i+cw/2,y2,String(fs[i]),{s:16,b:false})});
     const bog=(xa,xb,y,ob,t,c)=>{const m=(xa+xb)/2,dy=ob?-24:24;const g=Math.atan2(-dy,xb-m);
       return`<path d="M${f1(xa)} ${y} Q${f1(m)} ${y+dy} ${f1(xb)} ${y}" fill="none" stroke="${c}" stroke-width="2"/>`+qfSpitze(xb,y,g,c)+trTx(m,ob?y+dy/2-6:y+dy/2+17,t,{s:14,c})};
-    for(let i=0;i<4;i++){const xa=x0+cw*i+cw/2+5,xb=x0+cw*(i+1)+cw/2-5;s+=bog(xa,xb,ya-3,true,'+1',QF_P);s+=bog(xa,xb,yb+3,false,'+'+(2*i+1),QF_B)}
+    for(let i=0;i<4;i++){const xa=x0+cw*i+cw/2+5,xb=x0+cw*(i+1)+cw/2-5;s+=bog(xa,xb,ya-3,true,'+ 1',QF_R);s+=bog(xa,xb,yb+3,false,'+ '+(2*i+1),QF_R)}
     for(let i=0;i<3;i++){const m=x0+cw*(i+1)+cw/2;s+=svgL(m-cw/2+8,yb+38,m-4,yb+56,QF_G,1.4)+svgL(m+cw/2-8,yb+38,m+4,yb+56,QF_G,1.4)+trTx(m,yb+72,'+2',{s:14,c:QF_G})}
     s+=trTx(175,yb+100,'Die Zuwächse wachsen jedes Mal um 2.',{s:13,c:'#333',b:false});
     return s}
@@ -31842,7 +31914,7 @@ function qfBild(art){let s='';const NB='\u00a0';
     if(art==='l-ablesen'){s+=fgP(X,Y,[0,1],QF_R,5)+trTx(X(0)+8,Y(1)-8,'(0 | 1): c = 1',{s:12,c:QF_R,a:'start'});
       s+=fgP(X,Y,[2,-1],QF_G,5)+trTx(X(2)+10,Y(-1)+4,'(2 | −1)',{s:12,c:QF_G,a:'start'})}
     return s}
-  if(art==='t-brunnen'||art==='l-brunnen'){const h=x=>-0.25*x*x+1.5*x;const F=lfAx({x0:0,x1:6.6,y0:0,y1:2.6,ux:45,uy:80,ox:30,oy:236,gx:0.5,gy:0.5,lx:1,ly:0.5,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='t-brunnen'||art==='l-brunnen'){const h=x=>-0.25*x*x+1.5*x;const F=lfAx({x0:0,x1:6.6,y0:0,y1:2.6,ux:45,uy:80,ox:30,oy:236,gx:0.5,gy:0.5,lx:1,ly:0.5,lab:art==='l-brunnen',xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfDuese(X(0),Y(0))+qfKurve(X,Y,h,0,6,0,2.6,{c:QF_W,w:4});
     if(art==='l-brunnen'){s+=fgP(X,Y,[6,0],QF_G,5)+trTx(X(6)+4,Y(0)-10,'(6 | 0)',{s:12,c:QF_G,a:'start'});s+=fgP(X,Y,[3,2.25],QF_R,5)+svgL(X(3),Y(0),X(3),Y(2.25),QF_P,1.6,'5 4')+trTx(X(3),Y(2.25)-10,'S = (3 | 2,25)',{s:12,c:QF_R})}
     return s}
@@ -31926,7 +31998,7 @@ ANIM.qfsprung={unter:'Tim springt vom 3-m-Brett. Links siehst du seine Höhe üb
 function qfBild2(art){let s='';
   if(art==='drei'||art==='cparam'){const dr=art==='drei';
     const F=lfAx(dr?{x0:-0.8,x1:5,y0:-1.6,y1:5.6,ux:56,uy:34,ox:12,oy:262,gx:1,gy:1,lx:1,ly:100,fs:11}:{x0:-4.8,x1:2.6,y0:-4.6,y1:5.6,ux:44,uy:24.5,ox:10,oy:262,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;if(dr)[-1,1,2].forEach(y=>s+=svgT(X(0)-6,Y(y)+11/3,abZ(y),{s:11,a:'end',c:'#555'}));
-    const L=dr?[[3,QF_G,'x² − 4 · x + 3: D = 1 > 0'],[4,QF_P,'x² − 4 · x + 4: D = 0'],[5,QF_R,'x² − 4 · x + 5: D = −1 < 0']]:[[-3,QF_G,'c = −3: D = 4 > 0'],[1,QF_P,'c = 1: D = 0'],[3,QF_R,'c = 3: D = −2 < 0']];
+    const L=dr?[[3,QF_G,'x² − 4 · x + 3: D = 4 > 0'],[4,QF_P,'x² − 4 · x + 4: D = 0'],[5,QF_R,'x² − 4 · x + 5: D = −4 < 0']]:[[-3,QF_G,'c = −3: D = 16 > 0'],[1,QF_P,'c = 1: D = 0'],[3,QF_R,'c = 3: D = −8 < 0']];
     const fn=c=>dr?(x=>x*x-4*x+c):(x=>x*x+2*x+c);
     L.forEach(([c,col])=>s+=qfKurve(X,Y,fn(c),dr?-0.8:-4.8,dr?5:2.6,dr?-1.6:-4.6,5.6,{c:col,w:2.6}));
     const N=dr?[[1,QF_G],[3,QF_G],[2,QF_P]]:[[-3,QF_G],[1,QF_G],[-1,QF_P]];N.forEach(([x,c])=>s+=fgP(X,Y,[x,0],c,5));
@@ -31962,7 +32034,6 @@ function qfBild2(art){let s='';
     s+=fgP(X,Y,[-0.6,0],QF_G,5)+fgP(X,Y,[1,0],QF_G,5)+svgL(X(0.2),Y(-1),X(0.2),Y(3.6),QF_P,1.6,'5 4')+fgP(X,Y,[0.2,3.2],QF_R,5.5);
     s+=trTx(X(0.2)+8,Y(3.2)-8,'S = (0,2 | 3,2)',{s:12,c:QF_R,a:'start'});
     s+=trTx(X(-0.6)-6,Y(0)-10,'t₁ = −0,6',{s:12,c:QF_G,a:'end'})+trTx(X(1)+6,Y(0)-10,'t₂ = 1',{s:12,c:QF_G,a:'start'});
-    s+=trTx(X(-0.85),Y(3.55),'h(t) = 0: Nullstellen',{s:12,c:QF_G,a:'start'})+trTx(X(-0.85),Y(3.55)+16,'Mitte: Scheitel',{s:12,c:QF_R,a:'start'});
     return s}
   if(art==='l-freistoss'){const h=x=>-0.02*x*x+0.5*x;const F=lfAx({x0:0,x1:26.5,y0:0,y1:4,ux:12,uy:52,ox:22,oy:236,gx:1,gy:0.5,lx:5,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<rect x="${f1(X(9)-3)}" y="${f1(Y(1.9))}" width="6" height="${f1(Y(0)-Y(1.9))}" fill="#7f8c8d"/>`+svgL(X(20),Y(0),X(20),Y(2.44),'#333',3)+svgL(X(20),Y(2.44),X(20)+16,Y(2.44),'#333',3);
@@ -33105,19 +33176,21 @@ const BILDER={
  'fk-t-park':{w:350,h:292,alt:'Treppenfunktion P(t) der Parkgebühr für t von 0 bis 8 h: jede begonnene Stunde 2 €, höchstens 12 €. Jede Stufe hat links einen leeren und rechts einen vollen Punkt: 0 < t ≤ 1 kostet 2 €, 1 < t ≤ 2 kostet 4 €, bis 4 < t ≤ 5 kostet 10 €, ab t > 5 kostet es 12 €.',svg:()=>fgBild('t-park')},
  'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist violett hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
  /* M3 Quadratische Funktionen 1: Graph und Parameter (patch156) */
+ 'qf-allg':{w:350,h:270,neben:true,alt:'Allgemeine Parabel f(x) = a · x² + b · x + c, nach oben offen: rot der Scheitel S = (xₛ | yₛ), violett gestrichelt die senkrechte Symmetrieachse durch S, grün der Schnittpunkt (0 | c) mit der y-Achse und der Spiegelpunkt auf gleicher Höhe.',svg:()=>qfBild('allg')},
+ 'qf-mitte':{w:350,h:270,neben:true,alt:'Parabel mit den Nullstellen x₁ und x₂. Die Scheitelstelle xₛ liegt genau in der Mitte, beide Nullstellen sind gleich weit davon entfernt.',svg:()=>qfBild('mitte')},
  'qf-zuwachs':{w:350,h:216,alt:'Wertetabelle von x² für x = 0 bis 4: 0, 1, 4, 9, 16. Oben Bögen +1 von Spalte zu Spalte, unten die Zuwächse +1, +3, +5, +7. Darunter: Die Zuwächse wachsen jedes Mal um 2.',svg:()=>qfBild('zuwachs')},
- 'qf-normal':{w:350,h:296,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
+ 'qf-normal':{w:350,h:296,neben:true,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
  'qf-a':{w:350,h:270,alt:'Vier Parabeln mit Scheitel im Ursprung: 2 · x² (rot, schmaler), x² (grau gestrichelt), 0,5 · x² (grün, breiter) und −x² (violett, nach unten offen).',svg:()=>qfBild('a')},
  'qf-c':{w:350,h:270,alt:'Drei gleich geformte Parabeln: x² + 2 (rot, Scheitel (0 | 2)), x² (grau gestrichelt, Scheitel (0 | 0)) und x² − 3 (grün, Scheitel (0 | −3)).',svg:()=>qfBild('c')},
- 'qf-scheitel':{w:350,h:254,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
- 'qf-ueberblick':{w:350,h:280,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
+ 'qf-scheitel':{w:350,h:254,neben:true,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
+ 'qf-ueberblick':{w:350,h:280,neben:true,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
  'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln A bis D. A: nach oben offen, schmal, Scheitel (0 | −1). B: nach unten offen, breit, Scheitel (0 | 3). C: nach oben offen, breit, Scheitel (0 | −1). D: nach unten offen, schmal, Scheitel (0 | 3).',svg:()=>qfBild('t-zuord')},
  'qf-l-zuord':{w:350,h:314,alt:'Lösung: A f(x) = 2 · x² − 1, B f(x) = −0,5 · x² + 3, C f(x) = 0,5 · x² − 1, D f(x) = −2 · x² + 3. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
  'qf-t-ablesen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f mit Scheitel (0 | 1). Sie geht durch (2 | −1) und (−2 | −1).',svg:()=>qfBild('t-ablesen')},
  'qf-l-ablesen':{w:350,h:250,alt:'Lösung: Scheitel (0 | 1), also c = 1. Der Punkt (2 | −1) liefert a = −0,5.',svg:()=>qfBild('l-ablesen')},
- 'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse von 0 bis 6 m mit höchstem Punkt bei x = 3.',svg:()=>qfBild('t-brunnen')},
+ 'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse. Die Achsen sind nicht beschriftet.',svg:()=>qfBild('t-brunnen')},
  'qf-l-brunnen':{w:350,h:272,alt:'Lösung: Aufprall bei (6 | 0), Scheitel S = (3 | 2,25), dazwischen die gestrichelte Symmetrieachse x = 3.',svg:()=>qfBild('l-brunnen')},
- 'qf-bogen':{w:350,h:272,alt:'Parabelförmiger Torbogen im Koordinatensystem: Er beginnt bei (−20 | 0), ist bei x = 0 genau 10 m hoch und endet bei (20 | 0).',svg:()=>qfBild('bogen')},
+ 'qf-bogen':{w:350,h:272,neben:true,alt:'Parabelförmiger Torbogen im Koordinatensystem: Er beginnt bei (−20 | 0), ist bei x = 0 genau 10 m hoch und endet bei (20 | 0).',svg:()=>qfBild('bogen')},
  'qf-l-bogen':{w:350,h:272,alt:'Torbogen f(x) = −0,025 · x² + 10 mit den Punkten (0 | 10) und (20 | 0). Violett in 4 m Höhe die waagrechte Strecke von x ≈ −15,49 bis x ≈ 15,49, etwa 31 m breit.',svg:()=>qfBild('l-bogen')},
  'qf-st-graphen':{w:350,h:314,alt:'Vier Parabeln A bis D, ein Kästchen ist 1 Einheit. A: nach oben offen, Scheitel (2 | −1), schneidet die y-Achse bei 3. B: nach oben offen, Scheitel (−2 | −1), schneidet die y-Achse bei 3. C: nach unten offen, Scheitel (−1 | 2), schneidet die y-Achse bei 1. D: nach unten offen, Scheitel (1 | 2), schneidet die y-Achse bei 1.',svg:()=>qfBild('st-graphen')},
  'qf-l-st-graphen':{w:350,h:314,alt:'Lösung: A f(x) = x² − 4 · x + 3, B f(x) = x² + 4 · x + 3, C f(x) = −x² − 2 · x + 1, D f(x) = −x² + 2 · x + 1, jeweils mit Scheitel (rot), Symmetrieachse und Schnittpunkt mit der y-Achse (grün).',svg:()=>qfBild('l-st-graphen')},
@@ -33128,14 +33201,14 @@ const BILDER={
  'qf-l-bruecke':{w:350,h:272,alt:'Brückenbogen f(x) = −0,02 · x² + 0,8 · x von (0 | 0) bis (40 | 0), Scheitel S = (20 | 8), Punkt (5 | 3,5).',svg:()=>qfBild('l-bruecke')},
  'qf-l-kugel':{w:350,h:274,alt:'Flugbahn einer Kugel h(x) = −0,05 · x² + 0,8 · x + 2: Abwurf in (0 | 2), höchster Punkt S = (8 | 5,2).',svg:()=>qfBild('l-kugel')},
  /* M3 Quadratische Funktionen 2: Nullstellen und Anwendungen (patch157) */
- 'qf-drei':{w:350,h:356,alt:'Drei Parabeln: x² − 4 · x + 3 (grün, D = 1 > 0) schneidet die x-Achse bei 1 und 3, x² − 4 · x + 4 (violett, D = 0) berührt sie bei 2, x² − 4 · x + 5 (rot, D = −1 < 0) liegt ganz über der x-Achse.',svg:()=>qfBild2('drei')},
- 'qf-cparam':{w:350,h:356,alt:'Drei Parabeln x² + 2 · x + c: c = −3 (grün, D = 4 > 0) mit Nullstellen −3 und 1, c = 1 (violett, D = 0) berührt die x-Achse bei −1, c = 3 (rot, D = −2 < 0) ohne Nullstelle.',svg:()=>qfBild2('cparam')},
- 'qf-geraden':{w:350,h:374,alt:'Normalparabel f(x) = x² und drei parallele Geraden mit Steigung 2: 2 · x + 3 schneidet die Parabel in (−1 | 1) und (3 | 9), 2 · x − 1 berührt sie in (1 | 1) als Tangente, 2 · x − 2 hat keinen Schnittpunkt.',svg:()=>qfBild2('geraden')},
- 'qf-hang':{w:350,h:272,alt:'Flugbahn eines Golfballs h(x) = −0,05 · x² + x über einem gleichmäßig ansteigenden Hang g(x) = 0,2 · x.',svg:()=>qfBild2('hang')},
- 'qf-l-hang':{w:350,h:272,alt:'Der Golfball landet am Hang im Schnittpunkt (16 | 3,2).',svg:()=>qfBild2('l-hang')},
- 'qf-mauer':{w:350,h:150,alt:'Skizze: Rechteckiges Gehege an einer Mauer. Die beiden Seiten quer zur Mauer sind x lang, die Seite parallel zur Mauer ist 40 − 2 · x lang.',svg:()=>qfBild2('mauer')},
- 'qf-mauer-graph':{w:350,h:280,alt:'Graph von A(x) = x · (40 − 2 · x) von 0 bis 20: Nullstellen 0 und 20, in der Mitte der Scheitel S = (10 | 200).',svg:()=>qfBild2('mauer-graph')},
- 'qf-null-ueberblick':{w:350,h:282,alt:'Überblick: Graph von h(t) = 3 + 2 · t − 5 · t² mit den Nullstellen t₁ = −0,6 und t₂ = 1 (grün) und dem Scheitel S = (0,2 | 3,2) genau in der Mitte.',svg:()=>qfBild2('ueberblick')},
+ 'qf-drei':{w:350,h:356,neben:true,alt:'Drei Parabeln: x² − 4 · x + 3 (grün, D = 4 > 0) schneidet die x-Achse bei 1 und 3, x² − 4 · x + 4 (violett, D = 0) berührt sie bei 2, x² − 4 · x + 5 (rot, D = −4 < 0) liegt ganz über der x-Achse.',svg:()=>qfBild2('drei')},
+ 'qf-cparam':{w:350,h:356,neben:true,alt:'Drei Parabeln x² + 2 · x + c: c = −3 (grün, D = 16 > 0) mit Nullstellen −3 und 1, c = 1 (violett, D = 0) berührt die x-Achse bei −1, c = 3 (rot, D = −8 < 0) ohne Nullstelle.',svg:()=>qfBild2('cparam')},
+ 'qf-geraden':{w:350,h:374,neben:true,alt:'Normalparabel f(x) = x² und drei parallele Geraden mit Steigung 2: 2 · x + 3 schneidet die Parabel in (−1 | 1) und (3 | 9), 2 · x − 1 berührt sie in (1 | 1) als Tangente, 2 · x − 2 hat keinen Schnittpunkt.',svg:()=>qfBild2('geraden')},
+ 'qf-hang':{w:350,h:272,neben:true,alt:'Flugbahn eines Golfballs h(x) = −0,05 · x² + x über einem gleichmäßig ansteigenden Hang g(x) = 0,2 · x.',svg:()=>qfBild2('hang')},
+ 'qf-l-hang':{w:350,h:272,neben:true,alt:'Der Golfball landet am Hang im Schnittpunkt (16 | 3,2).',svg:()=>qfBild2('l-hang')},
+ 'qf-mauer':{w:350,h:150,neben:true,alt:'Skizze: Rechteckiges Gehege an einer Mauer. Die beiden Seiten quer zur Mauer sind x lang, die Seite parallel zur Mauer ist 40 − 2 · x lang.',svg:()=>qfBild2('mauer')},
+ 'qf-mauer-graph':{w:350,h:280,neben:true,alt:'Graph von A(x) = x · (40 − 2 · x) von 0 bis 20: Nullstellen 0 und 20, in der Mitte der Scheitel S = (10 | 200).',svg:()=>qfBild2('mauer-graph')},
+ 'qf-null-ueberblick':{w:350,h:282,neben:true,alt:'Überblick: Graph von h(t) = 3 + 2 · t − 5 · t² mit den Nullstellen t₁ = −0,6 und t₂ = 1 (grün) und dem Scheitel S = (0,2 | 3,2) genau in der Mitte.',svg:()=>qfBild2('ueberblick')},
  'qf-l-freistoss':{w:350,h:272,alt:'Flugbahn h(x) = −0,02 · x² + 0,5 · x des Freistoßes: Mauer bei 9 m (1,9 m hoch), überflogen in etwa 2,88 m Höhe. 2 m Höhe bei x = 5 und x = 20, Tor bei 20 m mit Latte in 2,44 m Höhe, Scheitel S = (12,5 | 3,125), Aufprall bei 25 m.',svg:()=>qfBild2('l-freistoss')},
  'qf-l-feuerwerk':{w:350,h:272,alt:'Rakete h(t) = −5 · t² + 30 · t: 40 m Höhe bei t = 2 und t = 4, höchster Punkt (3 | 45), die 50-m-Linie wird nie erreicht.',svg:()=>qfBild2('l-feuerwerk')},
  'qf-l-gewinn':{w:350,h:272,alt:'Gewinnfunktion G(x) = −2 · x² + 120 · x − 1 000: Start bei −1 000 € (Fixkosten), Gewinnzone zwischen 10 und 50 Stück, größter Gewinn 800 € bei 30 Stück.',svg:()=>qfBild2('l-gewinn')},
@@ -35278,10 +35351,9 @@ const SK_FOTO = {
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
   fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
-  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
-  qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
-  qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
-  qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
+  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
+  qfabc: { neben: true, t: 'f(x) = x² − 4 · x + 3: rot der Scheitel (2 | −1), grün der Schnittpunkt (0 | 3) mit der y-Achse.' },
+  qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
@@ -35397,7 +35469,7 @@ const SK_FOTO = {
   nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
   /* M8 */
   einheitskreis: { ohne: '2. Quadrant' },
-  parabel: { t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },
@@ -35457,7 +35529,7 @@ const skDu = h => h.replace(/<div class="small"><i>Zeichnen Sie[^<]*<\/i><\/div>
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder || (t.fest && R.every(x => /^Graph [A-D]$/.test(x))) ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
