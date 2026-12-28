@@ -964,8 +964,8 @@
  {
   "id": "v-m2-zehner",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "v": 2,
+  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
   "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -997,7 +997,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Zehnerpotenzen",
-    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ 20 · 10⁵ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die 2, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen: bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
+    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
    },
    {
     "typ": "text",

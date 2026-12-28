@@ -413,14 +413,18 @@ Ordne: Zahlen zu Zahlen, Potenzen zu Potenzen.
 
 [[Klick]]
 
-~ 20 · 10⁵ = 2 · 10⁶
+~ (5 · 4) · (10³ · 10²) = 20 · 10⁵
+~ = 2 · 10 · 10⁵
+~ = 2 · 10⁶
 
-Vor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die 2, und die Hochzahl steigt um 1.
+Vor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.
 
 [[Klick]]
 
 > **Mal und durch**
-> Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen: bei „mal“ addieren, bei „durch“ subtrahieren.
+> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]
+> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]
+> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.
 
 **Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵.""")
 
@@ -524,7 +528,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 **Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴.""")
 
 A('Selbsttest', ['m2-zp-st-gleit', 'm2-zp-st-luecke', 'm2-zp-st-wasser', 'm2-zp-st-haar', 'm2-zp-st-stausee'])
-PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 1, 'neu': 'Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
+PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
               'titel': 'Zehnerpotenzen und Einheiten',
               'beschr': 'Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten '
                         '(AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.',

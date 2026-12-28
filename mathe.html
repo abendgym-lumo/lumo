@@ -2801,11 +2801,11 @@ const BANK=[
  hint:'Zahlen und Zehnerpotenzen getrennt rechnen.',
  lsg:'8 · 10⁸\n3 · 10⁶\n6 · 10²\n30 · 10⁶ = 3 · 10⁷'},
 {id:'m2-zp2-vorsilben',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Vorsilben umrechnen',text:'Rechne um.',
- formel:true,tab:[['a) 4 km =','?4000','m'],['b) 2,5 kg =','?2500','g'],['c) 7 mm =','?0,007','m'],['d) 3 MW =','?3000','kW'],['e) 500 μm =','?0,5','mm']],gen:0,
- fb:['Kilo heißt 10³','Kilo heißt 10³','Milli heißt 10⁻³','Mega ist 1 000-mal Kilo','1 mm = 1 000 μm'],
- fe:{0:[['400','Kilo heißt tausend.']],1:[['250','Kilo heißt tausend.'],['25000','Kilo heißt tausend.']],2:[['0.07','Milli heißt Tausendstel.'],['7000','Milli heißt Tausendstel, die Zahl wird kleiner.']],3:[['3000000','Das sind Watt. Gefragt sind Kilowatt.'],['0.003','1 MW ist mehr als 1 kW.']],4:[['500000','Mikro ist kleiner als Milli: 1 mm = 1 000 μm.'],['5','1 mm = 1 000 μm']]},
+ formel:true,tab:[['a) 4 km =','?4000','m'],['b) 2,5 kg =','?2500','g'],['c) 7 mm =','?0,007','m'],['d) 3 MW =','?3000','kW'],['e) 500 μm =','?0,5','mm'],['f) x km =','?T:x:1000*x','m']],gen:0,
+ fb:['Kilo heißt 10³','Kilo heißt 10³','Milli heißt 10⁻³','Mega ist 1 000-mal Kilo','1 mm = 1 000 μm','Rechne wie bei 4 km, nur mit x statt 4.'],
+ fe:{0:[['400','Kilo heißt tausend.']],1:[['250','Kilo heißt tausend.'],['25000','Kilo heißt tausend.']],2:[['0.07','Milli heißt Tausendstel.'],['7000','Milli heißt Tausendstel, die Zahl wird kleiner.']],3:[['3000000','Das sind Watt. Gefragt sind Kilowatt.'],['0.003','1 MW ist mehr als 1 kW.']],4:[['500000','Mikro ist kleiner als Milli: 1 mm = 1 000 μm.'],['5','1 mm = 1 000 μm']],5:[['1000','Das x fehlt noch: 4 km sind 4 · 1 000 m, also sind x km …'],['x/1000','Ein Kilometer ist länger als ein Meter, es werden mehr Meter.']]},
  hint:'Von Mega zu Kilo, von Kilo zur Grundeinheit, von dort zu Milli und Mikro ist es jeweils der Faktor 1 000.',
- lsg:'4 000 m\n2 500 g\n0,007 m\n3 000 kW\n0,5 mm'},
+ lsg:'4 000 m\n2 500 g\n0,007 m\n3 000 kW\n0,5 mm\n1 000 · x m, denn 4 km sind 4 · 1 000 m'},
 {id:'m2-zp2-daten',typ:'teile',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Datenvolumen',
  text:'Ein Handytarif enthält 20 GB Daten im Monat. Eine Stunde Musik hören braucht 50 MB. (1 GB = 10⁹ Byte, 1 MB = 10⁶ Byte)',teile:[
  {typ:'mc',text:'Wie viel sind 20 GB in Byte?',opts:['2 · 10¹⁰','2 · 10⁹','20 · 10⁶','2 · 10⁸'],fb:['','20 = 2 · 10¹, also kommt bei der Hochzahl 1 dazu.','10⁶ gehört zu Mega.','20 = 2 · 10¹, die Hochzahl wird größer.'],pkt:1,lsg:'20 · 10⁹ = 2 · 10¹⁰'},
@@ -13089,8 +13089,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m2-zehner",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "v": 2,
+  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
   "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -13122,7 +13122,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechnen mit Zehnerpotenzen",
-    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ 20 · 10⁵ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die 2, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen: bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
+    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
    },
    {
     "typ": "text",
