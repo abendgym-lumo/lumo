@@ -686,8 +686,6 @@ Es sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung
 
 ~ x² − 7x + 12 = 0
 
-Probe: 3² − 7 · 3 + 12 = 9 − 21 + 12 = 0 ✓ und 4² − 7 · 4 + 12 = 16 − 28 + 12 = 0 ✓
-
 Das ist kein Zufall. In diesem Extra-Lernpfad geht es um
 
 | Thema | Worum es geht |
@@ -708,11 +706,12 @@ Die Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lö
 
 ~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂
 
-Vergleicht man mit x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).
+Vergleicht man mit der p-q-Form x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).
 
 > **Satz von Vieta**
 > Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt
-> ~ x₁ + x₂ = −p und x₁ · x₂ = q""")
+> ~ Summe: x₁ + x₂ = −p
+> ~ Produkt: x₁ · x₂ = q""")
 
 T('Lösungen erraten und zerlegen', """**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**
 
@@ -747,7 +746,7 @@ x² − x − 6 = 0 hat die Lösungen 3 und −2, also:
 > ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)
 > Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren.""")
 
-A('Übung 1: Vieta und Linearfaktoren', ['m3-qg4-vieta', 'm3-qg4-raten', 'm3-qg4-zerlegen', 'm3-qg4-probe'])
+A('Übung 1: Vieta und Linearfaktoren', ['m3-qg4-vieta', 'm3-qg4-raten', 'm3-qg4-zerlegen', 'm3-qg4-buchst'])
 
 T('Lösungen in den komplexen Zahlen', """Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**
 
@@ -763,27 +762,23 @@ In ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D
 
 **Löse x² − 2x + 5 = 0 in ℂ.**
 
-~ x₁,₂ = 1 ± √(1 − 5) = 1 ± √(−4) = 1 ± 2i
+~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]
+~ x₁,₂ = [[2 ± √(4 − 20) | 2]] = [[2 ± √(−16) | 2]]
+~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i
+~ L = {1 − 2i; 1 + 2i}
 
-L = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 2 = −p und (1 + 2i) · (1 − 2i) = 1 − 4i² = 1 + 4 = 5 = q ✓
-
-| Diskriminante | [[+]] Lösungen |
-| D > 0 | zwei reelle Lösungen |
-| D = 0 | eine reelle Lösung |
-| D < 0 | keine reelle Lösung, aber zwei komplexe Lösungen |
-
-[[Klick]]
+Dabei ist √(−16) = 4i, denn (4i)² = 16 · i² = −16.
 
 > **Lösungen in ℂ**
-> Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:
-> ~ x₁,₂ = −[[p | 2]] ± √(−D) · i""")
+> Ist D = b² − 4ac negativ, hat die Gleichung keine reelle Lösung, aber zwei komplexe Lösungen:
+> ~ x₁,₂ = [[−b ± √(−D) · i | 2a]]""")
 
 A('Übung 2: Komplexe Lösungen', ['m3-qg4-komplex', 'm3-qg4-komplex-mc'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
 | Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |
 | Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |
-| Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |
+| Komplexe Lösungen | bei D < 0: x₁,₂ = [[−b ± √(−D) · i | 2a]] |
 
 | Beispiel | Lösung |
 | x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |
@@ -793,7 +788,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
 
 A('Selbsttest', ['m3-qg4-st-vieta', 'm3-qg4-st-zerlegen', 'm3-qg4-st-komplex', 'm3-qg4-st-zahlen'])
 
-PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.',
+PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.',
               'titel': 'Extra: Vieta und komplexe Lösungen',
               'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, '
                         'Lösungen in den komplexen Zahlen bei D < 0. Etwa 30 Minuten.',
@@ -2866,8 +2861,8 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).',
    ['m3-pk-qg3-d', 'm3-pk-qg3-serie', 'm3-pk-qg3-param', 'm3-pk-qg3-ball', 'm3-pk-qg3-produkt', 'm3-pk-qg3-2aus5', 'm3-pk-qg3-luecke', 'm3-pk-qg3-t2']),
   ('qg-extra', 'Extra: Vieta und komplexe Lösungen',
-   'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
-   ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-ergaenz', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
+   'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
+   ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
   ('fkt-grund', 'Funktionen: Grundlagen',
    'Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Punkte eintragen (Backrohr), Regenwassertank, Wertetabelle, Stellen berechnen und eine Typ-2-Aufgabe (Parkgarage).',
    ['m3-pk-fg-zuord', 'm3-pk-fg-graphen', 'm3-pk-fg-tabgraph', 'm3-pk-fg-punkte', 'm3-pk-fg-ablesen', 'm3-pk-fg-werte', 'm3-pk-fg-stellen', 'm3-pk-fg-t2']),
