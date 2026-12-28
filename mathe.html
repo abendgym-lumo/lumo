@@ -2475,10 +2475,12 @@ const BANK=[
  rech:['9*4','4*9'],rechM:'Schreib auch die Rechnung an: Seite mal Höhe.',f:'36',u:'',tol:0.0001,
  hint:'Welche Strecke steht normal auf der unteren Seite?',
  lsg:'A = a · h\n9 · 4 = 36 cm²\nDie schräge Seite mit 5 cm brauchst du nicht.',err:[['45','Du hast mit der schrägen Seite gerechnet. Nimm die Höhe.'],['18','Halbieren musst du nur beim Dreieck.'],['28','Das ist der Umfang.']]},
-{id:'m1-fl1-drei',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Dreieck',text:'Berechne die Fläche des Dreiecks (in cm²). Schreib die ganze Zeile an: Rechnung = Ergebnis.',bild:'fl-drei',
- rech:['10*4/2','4*10/2','(10*4)/2','(4*10)/2','0.5*10*4','0.5*4*10','10*4*0.5','4*10*0.5','1/2*10*4','1/2*4*10','10*4*1/2','10/2*4','4/2*10','10*2'],rechM:'Schreib auch die Rechnung an: Seite mal Höhe durch 2.',f:'20',u:'',tol:0.0001,
- hint:'Die Höhe mit 4 cm gehört zur Seite mit 10 cm.',
- lsg:'A = [[c · h | 2]]\n10 · 4 : 2 = 20 cm²',err:[['40','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['25','Nimm die Höhe, nicht die schräge Seite.'],['23.1','Das ist der Umfang.']]},
+{id:'m1-fl1-drei',typ:'tabelle',kurz:true,m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Dreieck: zuerst Zahlen, dann h',text:'Die Höhe des Dreiecks ist h cm. Berechne die Fläche für h = 4 und h = 6. Rechne dann genauso mit dem Buchstaben h.',bild:'fl-drei',
+ formel:true,tab:[['h = 4: A =','?20','cm²'],['h = 6: A =','?30','cm²'],['mit h: A =','?T:h:5*h','cm²']],gen:0,
+ fb:['10 · 4 : 2','10 · 6 : 2','10 · h : 2. Wie oft kommt h dann vor?'],
+ fe:{0:[['40','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['14','Seite mal Höhe, nicht plus.']],1:[['60','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['16','Seite mal Höhe, nicht plus.']],2:[['10*h','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['10+h','Seite mal Höhe, nicht plus.'],['h/2','Die Seite mit 10 cm fehlt noch.']]},
+ hint:'Schreib zuerst die Rechnung mit 4 an. Dann ersetz in deiner Rechnung die 4 durch h.',
+ lsg:'10 · 4 : 2 = 20 cm²\n10 · 6 : 2 = 30 cm²\n[[10 · h | 2]] = 5h, also A = 5h cm²\nProbe mit h = 4: 5 · 4 = 20 ✓'},
 {id:'m1-fl1-trap',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Trapez Schritt für Schritt',text:'Berechne die Fläche des Trapezes.',bild:'fl-trap',
  formel:true,fluss:true,tab:[['a + c =','?12','m'],['(a + c) · h =','?36'],['A =','?18','m²']],gen:0,
  fb:['8 + 4','12 · 3','36 : 2'],
@@ -12895,7 +12897,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m1-flaechen",
   "m": 1,
   "v": 2,
-  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -12917,7 +12919,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parallelogramm und Dreieck",
-    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
+    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und wenn du die Höhe noch nicht kennst, also h cm?** Rechne genau gleich, nur steht statt 5 jetzt h:\n\n[[Klick]]\n\n~ A = [[6 · h | 2]]\n~ = 3h cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
    },
    {
     "typ": "text",
@@ -32417,7 +32419,7 @@ function gmBild(a){
   if(a==='fdrei')return gmP([[40,80],[250,80],[110,8]],{s:['c','','']})+svgL(110,8,110,80,QF_R,2.4,'6 4')+gmRecht([110,80],[250,80],[110,8])+trTx(124,54,'h',{s:16,c:QF_R});
   if(a==='ftrap')return gmP([[30,90],[260,90],[190,24],[80,24]],{s:['a','','c','']})+svgL(80,24,80,90,QF_R,2.4,'6 4')+gmRecht([80,90],[190,90],[80,24])+trTx(94,58,'h',{s:16,c:QF_R});
   if(a==='tpara')return gmP([[30,102],[220,102],[264,24],[74,24]],{s:['9 cm','5 cm','','']})+svgL(74,24,74,102,QF_R,2.4,'6 4')+gmRecht([74,102],[220,102],[74,24])+trTx(100,70,'4 cm',{s:15,c:QF_R});
-  if(a==='tdrei')return gmP([[50,102],[250,102],[110,22]],{s:['10 cm','8,1 cm','5 cm']})+svgL(110,22,110,102,QF_R,2.4,'6 4')+gmRecht([110,102],[250,102],[110,22])+trTx(134,80,'4 cm',{s:15,c:QF_R});
+  if(a==='tdrei')return gmP([[50,82],[250,82],[110,10]],{s:['10 cm','','']})+svgL(110,10,110,82,QF_R,2.4,'6 4')+gmRecht([110,82],[250,82],[110,10])+trTx(136,58,'h cm',{s:15,c:QF_R});
   if(a==='ttrap')return gmP([[30,104],[260,104],[190,30],[80,30]],{s:['8 m','','4 m','']})+svgL(80,30,80,104,QF_R,2.4,'6 4')+gmRecht([80,104],[190,104],[80,30])+trTx(98,74,'3 m',{s:15,c:QF_R});
   if(a==='lform'){const P=[[85,118],[205,118],[205,58],[165,58],[165,18],[85,18]];return gmP(P,{})+gmLw(P)+trTx(145,137,'6 m',{s:15})+trTx(228,93,'3 m',{s:15})+trTx(192,50,'2 m',{s:15})+trTx(125,13,'4 m',{s:15})+trTx(62,73,'5 m',{s:15})}
   if(a==='lform2'){const P=[[80,130],[206,130],[206,58],[134,58],[134,22],[80,22]];return gmP(P,{})+gmLw(P)+trTx(143,149,'7 m',{s:15})+trTx(229,99,'4 m',{s:15})+trTx(172,50,'4 m',{s:15})+trTx(107,16,'3 m',{s:15})+trTx(57,81,'6 m',{s:15})}
@@ -33075,7 +33077,7 @@ const BILDER={
  'mb-fdrei':{w:290,h:100,mw:290,alt:'Dreieck mit der Seite c und der Höhe h, die im rechten Winkel auf c steht.',svg:()=>gmBild('fdrei')},
  'mb-ftrap':{w:290,h:110,mw:290,alt:'Trapez mit den parallelen Seiten a und c. Die Höhe h ist ihr Abstand.',svg:()=>gmBild('ftrap')},
  'fl-para':{w:290,h:124,alt:'Parallelogramm: untere Seite 9 cm, schräge Seite 5 cm, Höhe 4 cm.',svg:()=>gmBild('tpara')},
- 'fl-drei':{w:290,h:124,alt:'Dreieck: untere Seite 10 cm, die anderen Seiten 5 cm und 8,1 cm, Höhe auf die untere Seite 4 cm.',svg:()=>gmBild('tdrei')},
+ 'fl-drei':{w:290,h:104,alt:'Dreieck: untere Seite 10 cm, die Höhe darauf ist h cm.',svg:()=>gmBild('tdrei')},
  'fl-trap':{w:290,h:126,alt:'Trapez: parallele Seiten 8 m und 4 m, Höhe 3 m.',svg:()=>gmBild('ttrap')},
  'fl-l':{w:290,h:142,alt:'Raum in L-Form mit lauter rechten Winkeln: unten 6 m, links 5 m, oben 4 m, rechts 3 m, der einspringende Teil ist 2 m breit.',svg:()=>gmBild('lform')},
  'fl-l2':{w:290,h:154,alt:'Raum in L-Form mit lauter rechten Winkeln: unten 7 m, links 6 m, oben 3 m, rechts 4 m, der niedrigere Teil ist 4 m breit.',svg:()=>gmBild('lform2')},

@@ -2075,6 +2075,13 @@ T('Parallelogramm und Dreieck', """> **Fläche des Parallelogramms**
 ~ A = [[6 · 5 | 2]]
 ~ = 15 cm²
 
+**Und wenn du die Höhe noch nicht kennst, also h cm?** Rechne genau gleich, nur steht statt 5 jetzt h:
+
+[[Klick]]
+
+~ A = [[6 · h | 2]]
+~ = 3h cm²
+
 **Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**
 
 [[Klick]]
@@ -2197,7 +2204,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
