@@ -762,7 +762,7 @@ Die Zahl liegt zwischen 1,41 und 1,42. Man nennt sie **Wurzel aus 2** und schrei
 
 Nein, denn 3 · 3 = 9. Also ist √9 = 3 eine natürliche Zahl. Auch hier zählt der Wert und nicht die Schreibweise.
 
-Mehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du in M2.""")
+Mehr über Wurzeln und über die Menge aller Zahlen auf der Zahlengeraden erfährst du später.""")
 
 A('Übung 3: Immer, manchmal, nie', ['m1-zm3-immer', 'm1-zm3-rational', 'm1-zm3-produkt'])
 
@@ -800,7 +800,7 @@ Nein, sie kostet nur 76,80 €. Die ersten 20 % werden von 80 € berechnet, 
 
 **Prozent heißt also immer: Prozent wovon?** Mit dieser Frage kommst du durch den ganzen Lernpfad.
 
-**Wo kommt das bei der Matura vor?** Prozente stecken in Aufgaben zu Preisen, Statistiken und Wahrscheinlichkeiten. Für Wachstum und Abnahme (ab M4) brauchst du die Faktoren aus diesem Lernpfad.""")
+**Wo kommt das bei der Matura vor?** Prozente stecken in Aufgaben zu Preisen, Statistiken und Wahrscheinlichkeiten. Für Wachstum und Abnahme brauchst du die Faktoren aus diesem Lernpfad.""")
 
 T('Was Prozent bedeutet', """„Prozent“ kommt vom lateinischen „pro centum“, das heißt „von hundert“. **Wie viel sind 15 % von 400 €?**
 
@@ -1904,7 +1904,7 @@ Alle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.
 
 Für beide zusammen bleiben 180° − 20° = 160°. Sie sind gleich groß, also hat jeder 80°.""")
 
-T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:
+T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras und beim Sinus:
 
 [[Bild gm-kath]]
 
@@ -2015,7 +2015,7 @@ Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal h
 
 Solche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.
 
-**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt.""")
+**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du später Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt.""")
 
 T('Umfang und Fläche', """Ein Zimmer ist 5 m lang und 3 m breit. **Wie viele Meter Sesselleiste und wie viel Quadratmeter Boden brauchst du?** Die Tür lassen wir weg.
 
@@ -2110,7 +2110,7 @@ Das ist sogar der genaue Wert.
 
 Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓
 
-Das Trapez kommt in M7 wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
+Das Trapez kommt später wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
 
 A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
 
@@ -2165,7 +2165,7 @@ Die Höhe ist 5 cm. Probe: 8 · 5 : 2 = 20 ✓
 ~ 2 · A = c · h | : c
 ~ [[2 · A | c]] = h
 
-So eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. In M2 übst du das genauer.""")
+So eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. Später übst du das genauer.""")
 
 A('Übung 2: Zusammensetzen und rückwärts rechnen', ['m1-fl2-giebel', 'm1-fl2-rueck', 'm1-fl2-boden', 'm1-fl2-formel'])
 

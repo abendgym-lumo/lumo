@@ -547,7 +547,7 @@ T('Worum geht es?', """Ein quadratischer Garten ist 64 m² groß. **Wie lang is
 
 7 · 7 = 49 ist etwas zu klein, 8 · 8 = 64 viel zu groß. Die Seite ist also ein bisschen länger als 7 m. Die genaue Zahl heißt **Wurzel aus 50**, geschrieben √50.
 
-**Wo kommt das bei der Matura vor?** Wurzeln stehen in vielen Formeln (AG 2.1). In M3 brauchst du sie für quadratische Gleichungen. Terme wie x[[^2/3]] gehören zu AG 1.2.""")
+**Wo kommt das bei der Matura vor?** Wurzeln stehen in vielen Formeln (AG 2.1). Du brauchst sie auch für quadratische Gleichungen. Terme wie x[[^2/3]] gehören zu AG 1.2.""")
 
 T('Die Quadratwurzel', """> **Quadratwurzel**
 > [[Bild mb-wurzel]]
@@ -705,7 +705,7 @@ Was für eine Zahl ist √2 dann? Und gibt es auch √(−1)? Darum geht es hier
 
 **Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Dazu gibt es sehr oft eine Typ-1-Aufgabe.""")
 
-T('Zahlen, die kein Bruch sind', """In M1 hast du ℕ, ℤ und ℚ kennengelernt. Kurz zur Erinnerung:
+T('Zahlen, die kein Bruch sind', """ℕ, ℤ und ℚ kennst du schon. Kurz zur Erinnerung:
 
 | Menge | Zahlen |
 | ℕ | 0, 1, 2, 3, … |
@@ -879,9 +879,9 @@ Nein. Der neue Raum hat 13 · 13 = 169 m². Es kommen 69 m² dazu, weil auch
 
 (10 + 3)² ist also nicht 10² + 3². Wie man solche Klammern richtig auflöst, lernst du hier.
 
-**Wo kommt das bei der Matura vor?** AG 1.2 und AG 2.1 verlangen, dass du Terme umformst und gleichwertige Terme erkennst. Du brauchst es auch für quadratische Gleichungen und Funktionen ab M3.""")
+**Wo kommt das bei der Matura vor?** AG 1.2 und AG 2.1 verlangen, dass du Terme umformst und gleichwertige Terme erkennst. Du brauchst es auch für quadratische Gleichungen und Funktionen.""")
 
-T('Klammer mal Klammer', """Aus M1 kennst du: 3 · (x + 4) = 3x + 12. **Und was ist (x + 3) · (x + 2)?** Stell dir ein Rechteck mit diesen beiden Seiten vor.
+T('Klammer mal Klammer', """Du kennst schon: 3 · (x + 4) = 3x + 12. **Und was ist (x + 3) · (x + 2)?** Stell dir ein Rechteck mit diesen beiden Seiten vor.
 
 [[Klick]]
 
@@ -1677,7 +1677,7 @@ Die Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.
 
 ~ √(4² + 3²) = 5
 
-Genau so berechnet man in M4 die Länge eines Vektors.""")
+Genau so berechnet man später die Länge eines Vektors.""")
 
 A('Übung 3: Raum und Punkte', ['m2-py3-punkte', 'm2-py3-quader', 'm2-py3-dreieck'])
 
