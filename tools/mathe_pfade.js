@@ -2051,7 +2051,7 @@
    {
     "typ": "text",
     "titel": "Was bewirken k und d?",
-    "text": "Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**\n\n[[Klick]]\n\n[[Bild lf-anbieter]]\n\nEr beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.\n\nDie beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.\n\n**Und allgemein?** In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |\n> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |\n> | d ändern | Der Graph wird nach oben oder unten verschoben. |"
+    "text": "In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |\n> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |\n> | d ändern | Der Graph wird nach oben oder unten verschoben. |"
    },
    {
     "typ": "aufgaben",

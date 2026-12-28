@@ -16,7 +16,7 @@ const SK_KURZ = {
     ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
   ],
   'v-m3-lf-kd': [
-    ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
+    ['In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst?', '**Was passiert mit dem Graphen, wenn man k verändert?']
   ],
   'v-m3-qg-beweis': [
     'Klick dich durch:'

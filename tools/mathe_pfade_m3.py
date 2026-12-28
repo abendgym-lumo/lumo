@@ -1066,17 +1066,7 @@ Ja. Die Steigung ist überall k = 2, und bei x = 0 steht d = 1. Also ist f(x) = 
 > | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |
 > | Graph | eine Gerade, aber keine senkrechte |""")
 
-T('Was bewirken k und d?', """Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**
-
-[[Klick]]
-
-[[Bild lf-anbieter]]
-
-Er beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.
-
-Die beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.
-
-**Und allgemein?** In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**
+T('Was bewirken k und d?', """In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst? Und was macht d?**
 
 [[Animation lfkd]]
 
