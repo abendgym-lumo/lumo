@@ -778,7 +778,7 @@ PFADE.append({'id': 'v-m2-reell', 'm': 2, 'v': 2, 'neu': 'Fassung 2: stark gekü
 
 # ---------------------------------------------------------------------------
 # 5  Klammern, Herausheben und binomische Formeln (AG 1.2, AG 2.1)
-#    Animationen binplus, binminus, bindiff, Bilder mb-kk, mb-bplus, mb-bminus, mb-bdiff, bi- (patch194).
+#    Animation binplus, Bilder mb-kk, mb-bplus, bi- (patch194). Bilder nur zur 1. Formel (Johannes 28.12., 13:46); binminus, bindiff, mb-bminus, mb-bdiff sind dadurch frei.
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Ein quadratischer Raum ist 10 m lang und 10 m breit. Er wird in beide Richtungen um 3 m größer.
@@ -862,12 +862,17 @@ T('Und mit Minus?', """**Was ist (a − b)²?** Überleg zuerst: Kommt am Ende
 
 [[Klick]]
 
-[[Animation binminus]]
+Schreib das Quadrat als Klammer mal Klammer und multipliziere jeden Teil mit jedem:
+
+~ (a − b)² = (a − b) · (a − b)
+~ = a² − ab − ab + b²
+~ = a² − 2ab + b²
+
+Am Ende steht +b², denn minus mal minus ist plus: (−b) · (−b) = +b².
 
 [[Klick]]
 
 > **Zweite binomische Formel**
-> [[Bild mb-bminus]]
 > ~ (a − b)² = a² − 2ab + b²
 > In Worten: Nur der mittlere Teil bekommt ein Minus. Das Quadrat am Ende ist immer positiv.
 
@@ -888,12 +893,18 @@ Vorher: 10 · 10 = 100 m². Nachher: 12 · 8 = 96 m². Es sind 4 m² weni
 
 [[Klick]]
 
-[[Animation bindiff]]
+**Ist das immer so?** Rechne mit Buchstaben:
+
+[[Klick]]
+
+~ (a + b) · (a − b) = a² − ab + ab − b²
+~ = a² − b²
+
+−ab und +ab heben sich auf. Darum bleibt keine Mitte übrig.
 
 [[Klick]]
 
 > **Dritte binomische Formel**
-> [[Bild mb-bdiff]]
 > ~ (a + b) · (a − b) = a² − b²
 > In Worten: Summe mal Differenz ist die Differenz der Quadrate. Der mittlere Teil fällt weg.
 
@@ -988,9 +999,9 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-bplus]]
 **Typische Fehler:** (a + b)² = a² + b² schreiben und die Mitte vergessen; bei (a − b)² am Ende −b² schreiben; bei (3x)² nur das x quadrieren; aus einer Summe kürzen; beim Herausheben die 1 vergessen.""")
 
 A('Selbsttest', ['m2-bi-st-2aus5', 'm2-bi-st-luecke', 'm2-bi-st-614', 'm2-bi-st-becken', 'm2-bi-st-platz'])
-PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 1, 'neu': 'Neu: die drei binomischen Formeln als Flächen (Animationen), Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.',
+PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.',
               'titel': 'Klammern und binomische Formeln',
-              'beschr': 'Klammer mal Klammer, die drei binomischen Formeln aus Flächenbildern, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). '
+              'beschr': 'Klammer mal Klammer, die drei binomischen Formeln, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). '
                         'Auch ohne Taschenrechner. Selbsttest auf Maturaniveau. Etwa 90 Minuten.',
               'schritte': _s})
 

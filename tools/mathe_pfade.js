@@ -1172,10 +1172,10 @@
  {
   "id": "v-m2-binome",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: die drei binomischen Formeln als Flächen (Animationen), Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.",
+  "v": 2,
+  "neu": "Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.",
   "titel": "Klammern und binomische Formeln",
-  "beschr": "Klammer mal Klammer, die drei binomischen Formeln aus Flächenbildern, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). Auch ohne Taschenrechner. Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). Auch ohne Taschenrechner. Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1209,12 +1209,12 @@
    {
     "typ": "text",
     "titel": "Und mit Minus?",
-    "text": "**Was ist (a − b)²?** Überleg zuerst: Kommt am Ende +b² oder −b² heraus?\n\n[[Klick]]\n\n[[Animation binminus]]\n\n[[Klick]]\n\n> **Zweite binomische Formel**\n> [[Bild mb-bminus]]\n> ~ (a − b)² = a² − 2ab + b²\n> In Worten: Nur der mittlere Teil bekommt ein Minus. Das Quadrat am Ende ist immer positiv.\n\n**Berechne (3x − 2)².**\n\n[[Klick]]\n\nHier ist a = 3x und b = 2:\n\n~ (3x − 2)² = (3x)² − 2 · 3x · 2 + 2²\n~ = 9x² − 12x + 4"
+    "text": "**Was ist (a − b)²?** Überleg zuerst: Kommt am Ende +b² oder −b² heraus?\n\n[[Klick]]\n\nSchreib das Quadrat als Klammer mal Klammer und multipliziere jeden Teil mit jedem:\n\n~ (a − b)² = (a − b) · (a − b)\n~ = a² − ab − ab + b²\n~ = a² − 2ab + b²\n\nAm Ende steht +b², denn minus mal minus ist plus: (−b) · (−b) = +b².\n\n[[Klick]]\n\n> **Zweite binomische Formel**\n> ~ (a − b)² = a² − 2ab + b²\n> In Worten: Nur der mittlere Teil bekommt ein Minus. Das Quadrat am Ende ist immer positiv.\n\n**Berechne (3x − 2)².**\n\n[[Klick]]\n\nHier ist a = 3x und b = 2:\n\n~ (3x − 2)² = (3x)² − 2 · 3x · 2 + 2²\n~ = 9x² − 12x + 4"
    },
    {
     "typ": "text",
     "titel": "Plus mal Minus",
-    "text": "Ein quadratischer Bauplatz wird auf einer Seite um 2 m länger und auf der anderen um 2 m kürzer. **Bleibt die Fläche gleich?** Probier es mit 10 m.\n\n[[Klick]]\n\nVorher: 10 · 10 = 100 m². Nachher: 12 · 8 = 96 m². Es sind 4 m² weniger, also 2².\n\n[[Klick]]\n\n[[Animation bindiff]]\n\n[[Klick]]\n\n> **Dritte binomische Formel**\n> [[Bild mb-bdiff]]\n> ~ (a + b) · (a − b) = a² − b²\n> In Worten: Summe mal Differenz ist die Differenz der Quadrate. Der mittlere Teil fällt weg.\n\n**Damit rechnest du ohne Taschenrechner:**\n\n| Rechnung | [[+]] Trick | [[++]] Ergebnis |\n| 98 · 102 | 100² − 2² | 9 996 |\n| 51² | 50² + 2 · 50 + 1 | 2 601 |\n| 29² | 30² − 2 · 30 + 1 | 841 |"
+    "text": "Ein quadratischer Bauplatz wird auf einer Seite um 2 m länger und auf der anderen um 2 m kürzer. **Bleibt die Fläche gleich?** Probier es mit 10 m.\n\n[[Klick]]\n\nVorher: 10 · 10 = 100 m². Nachher: 12 · 8 = 96 m². Es sind 4 m² weniger, also 2².\n\n[[Klick]]\n\n**Ist das immer so?** Rechne mit Buchstaben:\n\n[[Klick]]\n\n~ (a + b) · (a − b) = a² − ab + ab − b²\n~ = a² − b²\n\n−ab und +ab heben sich auf. Darum bleibt keine Mitte übrig.\n\n[[Klick]]\n\n> **Dritte binomische Formel**\n> ~ (a + b) · (a − b) = a² − b²\n> In Worten: Summe mal Differenz ist die Differenz der Quadrate. Der mittlere Teil fällt weg.\n\n**Damit rechnest du ohne Taschenrechner:**\n\n| Rechnung | [[+]] Trick | [[++]] Ergebnis |\n| 98 · 102 | 100² − 2² | 9 996 |\n| 51² | 50² + 2 · 50 + 1 | 2 601 |\n| 29² | 30² − 2 · 30 + 1 | 841 |"
    },
    {
     "typ": "aufgaben",
