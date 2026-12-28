@@ -950,42 +950,15 @@ Schau auf die letzte Zeile: In der Klammer bleibt eine **1** stehen, denn 5 ·�
 
 [[Klick]]
 
-Nein. Aus einer Summe darf man nicht einfach kürzen. Es müssen beide Teile dividiert werden: 2x + 5, nicht 2x + 15.""")
-
-T('Zurück mit den binomischen Formeln', """**Welche Klammer steckt in x² + 6x + 9?**
+Nein. Bei einer Summe werden beide Teile dividiert: 2x + 5, nicht 2x + 15.
 
 [[Klick]]
 
-| Frage | [[+]] Antwort |
-| Was ist a? | √(x²) = x |
-| Was ist b? | √9 = 3 |
-| Passt die Mitte? | 2 · x · 3 = 6x ✓ |
+**Auch die dritte Formel hilft beim Kürzen**, wenn du sie von rechts nach links liest:
 
-[[Klick]]
+~ [[x² − 49 | x + 7]] = [[(x + 7) · (x − 7) | x + 7]] = x − 7""")
 
-~ x² + 6x + 9 = (x + 3)²
-
-**Und x² − 49?**
-
-[[Klick]]
-
-Es gibt keine Mitte, und zwischen den Quadraten steht ein Minus. Das ist die dritte Formel:
-
-~ x² − 49 = (x + 7) · (x − 7)
-
-**Und x² + 49?**
-
-[[Klick]]
-
-Dafür gibt es in ℝ keine Zerlegung. Die dritte Formel braucht das Minus.
-
-**Und x² + 8x + 25?**
-
-[[Klick]]
-
-a = x und b = 5, die Mitte wäre 2 · x · 5 = 10x. Das passt nicht, also ist es kein vollständiges Quadrat. Prüf immer die Mitte.""")
-
-A('Übung 3: Zurück zum Produkt', ['m2-bi3-heraus', 'm2-bi3-binom', 'm2-bi3-kuerzen', 'm2-bi3-zuord'])
+A('Übung 3: Zurück zum Produkt', ['m2-bi3-heraus', 'm2-bi3-kuerzen', 'm2-bi3-dritte', 'm2-bi3-zuord'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild mb-bplus]]
 
@@ -1003,7 +976,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-bplus]]
 A('Selbsttest', ['m2-bi-st-2aus5', 'm2-bi-st-luecke', 'm2-bi-st-614', 'm2-bi-st-becken', 'm2-bi-st-platz'])
 PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.',
               'titel': 'Klammern und binomische Formeln',
-              'beschr': 'Klammer mal Klammer, die drei binomischen Formeln, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). '
+              'beschr': 'Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). '
                         'Selbsttest auf Maturaniveau. Etwa 80 Minuten.',
               'schritte': _s})
 

@@ -1175,7 +1175,7 @@
   "v": 2,
   "neu": "Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.",
   "titel": "Klammern und binomische Formeln",
-  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 80 Minuten.",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln, Herausheben, Kürzen (AG 1.2, AG 2.1). Selbsttest auf Maturaniveau. Etwa 80 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -1228,20 +1228,15 @@
    {
     "typ": "text",
     "titel": "Zurück: Herausheben",
-    "text": "Bis jetzt wurden Klammern aufgelöst. **Geht es auch umgekehrt?** Mach aus 6x + 15 ein Produkt.\n\n[[Klick]]\n\nSuch eine Zahl, die in beiden Teilen steckt. 6x = 3 · 2x und 15 = 3 · 5:\n\n~ 6x + 15 = 3 · (2x + 5)\n\n> **Herausheben**\n> ~ a · b + a · c = a · (b + c)\n> In Worten: Was in jedem Teil als Faktor steckt, kommt vor die Klammer.\n\n[[Klick]]\n\n| Term | [[+]] gemeinsam | [[++]] Produkt |\n| 8x − 12 | 4 | 4 · (2x − 3) |\n| x² + 7x | x | x · (x + 7) |\n| 5x + 5 | 5 | 5 · (x + 1) |\n\n[[Klick]]\n\nSchau auf die letzte Zeile: In der Klammer bleibt eine **1** stehen, denn 5 · 1 = 5.\n\n**Wozu ist das gut?** Mit einem Produkt kann man kürzen:\n\n~ [[6x + 15 | 3]] = [[3 · (2x + 5) | 3]] = 2x + 5\n\n**Darf man bei [[6x + 15 | 3]] nur die 6 durch 3 kürzen?**\n\n[[Klick]]\n\nNein. Aus einer Summe darf man nicht einfach kürzen. Es müssen beide Teile dividiert werden: 2x + 5, nicht 2x + 15."
-   },
-   {
-    "typ": "text",
-    "titel": "Zurück mit den binomischen Formeln",
-    "text": "**Welche Klammer steckt in x² + 6x + 9?**\n\n[[Klick]]\n\n| Frage | [[+]] Antwort |\n| Was ist a? | √(x²) = x |\n| Was ist b? | √9 = 3 |\n| Passt die Mitte? | 2 · x · 3 = 6x ✓ |\n\n[[Klick]]\n\n~ x² + 6x + 9 = (x + 3)²\n\n**Und x² − 49?**\n\n[[Klick]]\n\nEs gibt keine Mitte, und zwischen den Quadraten steht ein Minus. Das ist die dritte Formel:\n\n~ x² − 49 = (x + 7) · (x − 7)\n\n**Und x² + 49?**\n\n[[Klick]]\n\nDafür gibt es in ℝ keine Zerlegung. Die dritte Formel braucht das Minus.\n\n**Und x² + 8x + 25?**\n\n[[Klick]]\n\na = x und b = 5, die Mitte wäre 2 · x · 5 = 10x. Das passt nicht, also ist es kein vollständiges Quadrat. Prüf immer die Mitte."
+    "text": "Bis jetzt wurden Klammern aufgelöst. **Geht es auch umgekehrt?** Mach aus 6x + 15 ein Produkt.\n\n[[Klick]]\n\nSuch eine Zahl, die in beiden Teilen steckt. 6x = 3 · 2x und 15 = 3 · 5:\n\n~ 6x + 15 = 3 · (2x + 5)\n\n> **Herausheben**\n> ~ a · b + a · c = a · (b + c)\n> In Worten: Was in jedem Teil als Faktor steckt, kommt vor die Klammer.\n\n[[Klick]]\n\n| Term | [[+]] gemeinsam | [[++]] Produkt |\n| 8x − 12 | 4 | 4 · (2x − 3) |\n| x² + 7x | x | x · (x + 7) |\n| 5x + 5 | 5 | 5 · (x + 1) |\n\n[[Klick]]\n\nSchau auf die letzte Zeile: In der Klammer bleibt eine **1** stehen, denn 5 · 1 = 5.\n\n**Wozu ist das gut?** Mit einem Produkt kann man kürzen:\n\n~ [[6x + 15 | 3]] = [[3 · (2x + 5) | 3]] = 2x + 5\n\n**Darf man bei [[6x + 15 | 3]] nur die 6 durch 3 kürzen?**\n\n[[Klick]]\n\nNein. Bei einer Summe werden beide Teile dividiert: 2x + 5, nicht 2x + 15.\n\n[[Klick]]\n\n**Auch die dritte Formel hilft beim Kürzen**, wenn du sie von rechts nach links liest:\n\n~ [[x² − 49 | x + 7]] = [[(x + 7) · (x − 7) | x + 7]] = x − 7"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Zurück zum Produkt",
     "aufgaben": [
      "m2-bi3-heraus",
-     "m2-bi3-binom",
      "m2-bi3-kuerzen",
+     "m2-bi3-dritte",
      "m2-bi3-zuord"
     ]
    },
