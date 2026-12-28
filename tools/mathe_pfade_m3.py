@@ -2690,10 +2690,23 @@ Der Rechner liefert einen negativen Winkel:
 
 ~ sin⁻¹(−0,6) ≈ −36,87°
 
-Er liegt nicht zwischen 0° und 360°, daher rechnest du + 360°:
+Das Minus bedeutet: Der Punkt P₁ liegt 36,87° **unter** der x-Achse.
 
-~ α₁ = −36,87° + 360° = 323,13°
-~ α₂ = 180° − (−36,87°) = 216,87°""")
+[[Klick]]
+
+[[Bild tr3-negativ]]
+
+Bis zur vollen Drehung fehlen also noch 36,87°:
+
+~ α₁ = 360° − 36,87° = 323,13°
+
+[[Klick]]
+
+Das Spiegelbild P₂ liegt links, genauso tief unter der x-Achse. Du drehst zuerst 180° und dann noch 36,87° weiter:
+
+~ α₂ = 180° + 36,87° = 216,87°
+
+Das passt zur Regel von oben: 180° − (−36,87°) = 180° + 36,87°.""")
 
 T('Zwei Lösungen beim Cosinus', """**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**
 

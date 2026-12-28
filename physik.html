@@ -9681,6 +9681,14 @@ function trBild3(art){let s='';const NB='\u00a0';
       const lx=M[0]+(R+14)*Math.cos(trGr(w[0])),ly=M[1]-(R+14)*Math.sin(trGr(w[0]));s+=trTx(lx,ly+(ly<M[1]?-4:14),w[1],{s:13,c:w[3],a:lx>M[0]?'start':'end'})});
     s+=trArc(M,30,0,a,{farbe:'#1f4e9e',fill:'rgba(31,78,158,.15)'});
     return s}
+  /* p247 */if(art==='negativ'){const M=[175,140],R=106,a=36.87,GR='#1e8449',VI='#7d3c98',p=w=>[M[0]+R*Math.cos(trGr(w)),M[1]-R*Math.sin(trGr(w))],P=p(-a),Q=p(180+a);
+    s+=trArc(M,R-1,360-a,360,{farbe:GR,fill:'rgba(30,132,73,.14)'})+trArc(M,R-1,180,180+a,{farbe:VI,fill:'rgba(125,60,152,.14)'})+trKreis(M,R);
+    s+=svgL(20,P[1],330,P[1],'#1f4e9e',1.8,'7 5')+svgL(M[0],M[1],P[0],P[1],GR,2.6)+svgL(M[0],M[1],Q[0],Q[1],VI,2.6);
+    s+=[[P,GR],[Q,VI]].map(([X,c])=>`<circle cx="${f1(X[0])}" cy="${f1(X[1])}" r="5.5" fill="${c}"/>`).join('');
+    s+=trTx(M[0]+R+6,M[1]+42,'36,87°',{s:14,c:GR,a:'start'})+trTx(M[0]-R-6,M[1]+42,'36,87°',{s:14,c:VI,a:'end'});
+    s+=trTx(P[0]+10,P[1]+20,'P₁',{s:15,c:GR,a:'start'})+trTx(Q[0]-10,Q[1]+20,'P₂',{s:15,c:VI,a:'end'});
+    s+=trTx(M[0]-R-6,M[1]-8,'180°',{s:13,c:'#555',a:'end',b:false})+trTx(M[0]+R+8,M[1]-8,'360°',{s:13,c:'#555',a:'start',b:false})+trTx(M[0]+6,P[1]+18,'y = −0,6',{s:13,c:'#1f4e9e',a:'start'});
+    return s}/* p247 Ende */
   if(art==='stumpf'){const C=[150,206],B=[330,206],A=[60,106],F=[60,206],D=[30,206];
     s+=svgL(D[0],D[1],C[0],C[1],'#7f8c8d',1.4,'6 4');
     s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.06)" stroke="#34495e" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -11404,6 +11412,7 @@ const BILDER={
  /* M3 Trigonometrie 3 (patch154) */
  'tr3-def':{w:350,h:280,neben:true,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
  'tr3-quadranten':{w:350,h:310,neben:true,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
+ 'tr3-negativ':{w:350,h:272,neben:true,alt:'Einheitskreis mit der waagrechten Geraden y = −0,6. Sie schneidet den Kreis rechts unten in P₁ und links unten in P₂. Beide Punkte liegen 36,87 Grad unter der x-Achse: P₁ rechts knapp vor 360 Grad, P₂ links nach 180 Grad.',svg:()=>trBild3('negativ')},
  'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
  'tr3-stumpf':{w:350,h:250,neben:true,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
