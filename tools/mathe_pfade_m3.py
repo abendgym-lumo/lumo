@@ -2822,7 +2822,8 @@ _PK_LISTE = [
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
-_PK_FASSUNG = {'tr-ek': (2, 'Fassung 2: Die Aufgabe zur Fläche mit stumpfem Winkel ist weggefallen. ' + PKNEU_M3),
+_PK_FASSUNG = {'qg-extra': (2, 'Fassung 2: Neue Aufgabe „Gleichung aufstellen“ statt Raten, sonst zum neuen Lernpfad passend. ' + PKNEU_M3),
+               'tr-ek': (2, 'Fassung 2: Die Aufgabe zur Fläche mit stumpfem Winkel ist weggefallen. ' + PKNEU_M3),
                'pot': (2, 'Fassung 2: Zwei Aufgaben aus dem Lernpfad dazugenommen (x verdoppeln, Fadenpendel). ' + PKNEU_M3),
                'qf-graph': (2, 'Fassung 2: Nullstellen und Diskriminante gehören jetzt zu diesem Paket. ' + PKNEU_M3),
                'qf-null': (2, 'Fassung 2: Nur noch Anwendungen und gemischte Aufgaben, neu sind Delfinsprung und Hängebrücke. ' + PKNEU_M3),
