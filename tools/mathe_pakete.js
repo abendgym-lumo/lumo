@@ -390,6 +390,62 @@
   ]
  },
  {
+  "id": "pk-m1-textaufgaben",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Textaufgaben mit Gleichungen",
+  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).",
+  "aufgaben": [
+   "m1-pk-tx-raetsel",
+   "m1-pk-tx-terme",
+   "m1-pk-tx-teilen",
+   "m1-pk-tx-alter",
+   "m1-pk-tx-weg",
+   "m1-pk-tx-einholen",
+   "m1-pk-tx-zuord",
+   "m1-pk-tx-2aus5",
+   "m1-pk-tx-ausflug",
+   "m1-pk-tx-wandern"
+  ]
+ },
+ {
+  "id": "pk-m1-winkel",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Winkel, Dreiecke und Vierecke",
+  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).",
+  "aufgaben": [
+   "m1-pk-wi-punkte",
+   "m1-pk-wi-dreieck",
+   "m1-pk-wi-viereck",
+   "m1-pk-wi-uhr",
+   "m1-pk-wi-gleichung",
+   "m1-pk-wi-zuord",
+   "m1-pk-wi-2aus5",
+   "m1-pk-wi-koord"
+  ]
+ },
+ {
+  "id": "pk-m1-flaechen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Flächen berechnen mit Formeln",
+  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).",
+  "aufgaben": [
+   "m1-pk-fl-serie",
+   "m1-pk-fl-rueck",
+   "m1-pk-fl-wand",
+   "m1-pk-fl-hoehe",
+   "m1-pk-fl-hof",
+   "m1-pk-fl-zuord",
+   "m1-pk-fl-2aus5",
+   "m1-pk-fl-acker"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,

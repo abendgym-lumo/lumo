@@ -576,6 +576,294 @@
   ]
  },
  {
+  "id": "v-m1-textaufgaben",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
+  "titel": "Textaufgaben mit Gleichungen",
+  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Anna, Ben und Carla teilen 90 € Trinkgeld auf. Ben bekommt doppelt so viel wie Anna. Carla bekommt um 10 € mehr als Anna. **Wie viel bekommt Anna?**\n\nSchätz zuerst: Sind es 30 €, mehr oder weniger?\n\n[[Klick]]\n\nBei 30 € für Anna bekäme Ben 60 €, und Carla ginge leer aus. Anna bekommt also weniger. Mit Probieren kommt man hier irgendwann ans Ziel:\n\n| Anna | [[+]] Ben | [[++]] Carla | [[++]] zusammen |\n| 10 € | 20 € | 20 € | 50 € |\n| 20 € | 40 € | 30 € | 90 € |\n\n[[Klick]]\n\nAnna bekommt 20 €. Mit einer Gleichung findest du so etwas ohne Probieren, auch wenn die Zahlen nicht so schön sind.\n\n**Wo kommt das bei der Matura vor?** Gleichungen aus einem Text aufstellen und ihre Lösung deuten gehört zur Grundkompetenz AG 2.2. Oft musst du nur die Gleichung hinschreiben und gar nicht ausrechnen."
+   },
+   {
+    "typ": "text",
+    "titel": "In vier Schritten zur Lösung",
+    "text": "> **So löst du eine Textaufgabe**\n> | Schritt | Was? |\n> | 1 | Schreib auf, wofür x steht, mit Einheit. |\n> | 2 | Schreib alles andere als Term mit x. |\n> | 3 | Stell die Gleichung auf. |\n> | 4 | Löse sie und mach die Probe am Text. |\n\n**Noch einmal das Trinkgeld:** 90 € für drei. Ben bekommt doppelt so viel wie Anna, Carla um 10 € mehr als Anna.\n\n[[Klick]]\n\n**Schritt 1 und 2:** x ist der Betrag für Anna in Euro.\n\n| Person | [[+]] Betrag in € |\n| Anna | x |\n| Ben | 2x |\n| Carla | x + 10 |\n\n[[Klick]]\n\n**Schritt 3:** Alle drei Beträge zusammen sind 90 €.\n\n~ x + 2x + x + 10 = 90\n\n[[Klick]]\n\n**Schritt 4:**\n\n~ 4x + 10 = 90 | − 10\n~ 4x = 80 | : 4\n~ x = 20\n\nAnna bekommt 20 €, Ben 40 € und Carla 30 €. **Probe am Text:** 20 + 40 + 30 = 90 ✓\n\n[[Klick]]\n\n**Warum die Probe am Text und nicht in der Gleichung?** Ist schon die Gleichung falsch, merkst du das nur am Text.\n\n**Tipp:** Nimm als x meistens die Größe, mit der alles andere verglichen wird. Hier ist das Anna."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Satz zur Gleichung",
+    "text": "In einem Betrieb arbeiten x Frauen und y Männer. Es sind dreimal so viele Männer wie Frauen. **Welche Gleichung stimmt: 3x = y oder 3y = x?**\n\n[[Klick]]\n\nNimm echte Zahlen: Bei 10 Frauen sind es 30 Männer. Jetzt setzt du ein:\n\n| Gleichung | [[+]] mit x = 10, y = 30 | [[++]] Stimmt? |\n| 3x = y | 3 · 10 = 30 | ja |\n| 3y = x | 3 · 30 = 90, nicht 10 | nein |\n\n[[Klick]]\n\nDas Dreifache gehört zur **kleineren** Zahl, damit beide Seiten gleich werden.\n\n> **Vergleiche als Gleichung**\n> | y ist … | Gleichung |\n> | um a größer als x | y = x + a |\n> | um a kleiner als x | y = x − a |\n> | a-mal so groß wie x | y = a · x |\n> | um 20 % größer als x | y = 1,2 · x |\n> Probe: Setz echte Zahlen ein.\n\n**Schreib als Gleichung: „y ist um 30 % kleiner als x.“**\n\n[[Klick]]\n\n~ y = 0,7 · x\n\nDen Faktor 0,7 kennst du vom Prozentrechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gleichungen aufstellen",
+    "aufgaben": [
+     "m1-tx1-terme",
+     "m1-tx1-kosten",
+     "m1-tx1-betrieb",
+     "m1-tx1-preis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Alter: heute und später",
+    "text": "Ein Vater ist 40 Jahre alt, seine Tochter ist 10. **In wie vielen Jahren ist er doppelt so alt wie sie?**\n\n[[Klick]]\n\nx ist die Zahl der Jahre ab heute. Beide werden gleich viel älter:\n\n| Person | heute | [[+]] in x Jahren |\n| Vater | 40 | 40 + x |\n| Tochter | 10 | 10 + x |\n\n[[Klick]]\n\nDann ist der Vater doppelt so alt wie die Tochter. Links steht sein Alter, rechts das Doppelte von ihrem:\n\n~ 40 + x = 2 · (10 + x)\n~ 40 + x = 20 + 2x | − x\n~ 40 = 20 + x | − 20\n~ 20 = x\n\nIn 20 Jahren. **Probe:** Der Vater ist dann 60, die Tochter 30 ✓\n\nEine kleine Tabelle mit „heute“ und „später“ hilft bei allen Aufgaben, in denen sich etwas mit der Zeit ändert."
+   },
+   {
+    "typ": "text",
+    "titel": "Weg, Zeit und Geschwindigkeit",
+    "text": "Du fährst mit dem Rad 2 Stunden lang mit 15 km/h. **Wie weit kommst du?**\n\n[[Klick]]\n\n15 km/h heißt: 15 km in jeder Stunde. In 2 Stunden sind das 15 · 2 = 30 km.\n\n> **Bewegung mit gleichbleibender Geschwindigkeit**\n> [[Bild mb-weg]]\n> ~ s = v · t\n> In Worten: Weg ist Geschwindigkeit mal Zeit.\n> | gesucht | Rechnung |\n> | Weg s | v · t |\n> | Zeit t | s : v |\n> | Geschwindigkeit v | s : t |\n\n**Achte auf die Einheiten.** Bei km/h muss die Zeit in Stunden stehen:\n\n| Zeit | [[+]] in Stunden |\n| 30 min | 0,5 h |\n| 15 min | 0,25 h |\n| 20 min | [[1 | 3]] h |\n\n**Wie lange brauchst du für 6 km mit 12 km/h?**\n\n[[Klick]]\n\n~ t = 6 : 12\n~ = 0,5\n\nDas sind 0,5 Stunden, also 30 Minuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei fahren aufeinander zu",
+    "text": "Zwei Orte sind 30 km voneinander entfernt. Alex startet in A mit 18 km/h, Bea gleichzeitig in B mit 12 km/h. Sie fahren einander entgegen. **Wann treffen sie sich?**\n\n[[Klick]]\n\n[[Animation begegnung]]\n\nBeim Treffen haben beide zusammen genau die ganze Strecke zurückgelegt.\n\n[[Klick]]\n\nx ist die Fahrzeit in Stunden. Alex fährt 18x km, Bea fährt 12x km:\n\n~ 18x + 12x = 30\n~ 30x = 30 | : 30\n~ x = 1\n\nSie treffen sich nach 1 Stunde, 18 km von A entfernt.\n\n[[Klick]]\n\n**Und wenn Bea eine halbe Stunde später startet?** Dann ist sie um 0,5 Stunden kürzer unterwegs. Ihre Fahrzeit ist x − 0,5:\n\n~ 18x + 12 · (x − 0,5) = 30\n~ 18x + 12x − 6 = 30 | + 6\n~ 30x = 36 | : 30\n~ x = 1,2\n\nAlex ist 1,2 Stunden unterwegs, Bea 0,7 Stunden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Alter und Bewegung",
+    "aufgaben": [
+     "m1-tx2-alter",
+     "m1-tx2-weg",
+     "m1-tx2-treffen",
+     "m1-tx2-spaeter"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen lesen und deuten",
+    "text": "Sechs Personen teilen sich die Miete für einen Raum, jede zahlt 40 €. Einige steigen aus, danach zahlt jede übrige Person 60 €. **Was bedeutet hier 6 · 40 = (6 − x) · 60?**\n\n[[Klick]]\n\nGeh die Gleichung Stück für Stück durch:\n\n| Teil | [[+]] Bedeutung |\n| 6 · 40 | ganze Miete vorher |\n| x | Zahl der Personen, die aussteigen |\n| 6 − x | Zahl der Personen, die bleiben |\n| (6 − x) · 60 | ganze Miete nachher |\n\n[[Klick]]\n\nDie Miete ist gleich geblieben, darum steht dazwischen ein Gleichheitszeichen. Die Lösung x = 2 heißt: Zwei Personen sind ausgestiegen.\n\n> **Lösung deuten**\n> Sag in einem Satz, wofür x steht, mit Einheit und mit den Wörtern aus dem Text.\n> Prüfe dann, ob die Zahl im Text Sinn ergibt.\n\n**Für einen Ausflug mit 130 Personen passen 50 in einen Bus. Die Gleichung 50x = 130 hat die Lösung x = 2,6. Was ist die Antwort?**\n\n[[Klick]]\n\nMan braucht 3 Busse. Die Gleichung ist richtig gelöst, aber 2,6 Busse gibt es nicht. Auch eine negative Zahl von Personen oder Stunden wäre ein Hinweis, dass etwas nicht stimmt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Gleichungen deuten",
+    "aufgaben": [
+     "m1-tx3-loewen",
+     "m1-tx3-bremsen",
+     "m1-tx3-kisten",
+     "m1-tx3-praxis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| x festlegen | mit Einheit: x ist der Betrag für Anna in € |\n| dreimal so viele y wie x | y = 3x |\n| um 20 % mehr als x | 1,2x |\n| in x Jahren | beide werden älter: 40 + x und 10 + x |\n| Weg | s = v · t, zum Beispiel 18 · 2 = 36 km |\n| einander entgegen | beide Wege zusammen sind die ganze Strecke |\n| später gestartet | Fahrzeit x − 0,5 |\n| deuten | Satz mit Einheit, Probe am Text |\n\n**Typische Fehler:** nicht aufschreiben, wofür x steht; „dreimal so viele“ auf die falsche Seite setzen; beim Alter nur eine Person älter werden lassen; Minuten und Stunden mischen; nach x aufhören, obwohl etwas anderes gefragt ist.\n\n**So prüfst du dich selbst:** Lies den Text noch einmal und setz dein Ergebnis in jeden Satz ein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-tx-st-rad",
+     "m1-tx-st-gewinn",
+     "m1-tx-st-sport",
+     "m1-tx-st-luecke",
+     "m1-tx-st-konzert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-winkel",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "titel": "Winkel, Dreiecke und Vierecke",
+  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Satteldach steigt links und rechts gleich steil an, jeweils im Winkel von 35°. **Wie groß ist der Winkel γ oben am First?**\n\n[[Bild gm-dach]]\n\nSchätz zuerst: kleiner als 90°, genau 90° oder größer?\n\n[[Klick]]\n\nEr ist größer als 90°. Ausrechnen kannst du ihn ohne Winkelmesser, denn die drei Winkel in einem Dreieck hängen zusammen. Wie, das findest du hier heraus.\n\n**Wo kommt das bei der Matura vor?** Zu Winkeln allein gibt es kaum Aufgaben. Du brauchst sie aber für Vektoren (AG 3) und für Sinus, Cosinus und Tangens (AG 4). Dort wird vorausgesetzt, dass du Wörter wie „Hypotenuse“ oder „normal“ kennst."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte im Koordinatensystem",
+    "text": "[[Bild gm-koord]]\n\nEin Punkt hat zwei Koordinaten. **Wie kommst du vom Ursprung, also der Mitte, zum Punkt A?**\n\n[[Klick]]\n\n3 Schritte nach rechts und 2 nach oben. Man schreibt A = (3 | 2).\n\n> **Koordinaten**\n> P = (x | y): Zuerst kommt x (nach rechts oder links), dann y (nach oben oder unten).\n> Negativ heißt nach links oder nach unten.\n\n**Lies B, C und D ab.**\n\n| Punkt | [[+]] Koordinaten |\n| B | (−2 | 1) |\n| C | (−3 | −2) |\n| D | (2 | 0) |\n\n[[Klick]]\n\nD liegt auf der x-Achse, darum ist y = 0.\n\n**Ist (3 | 2) derselbe Punkt wie (2 | 3)?**\n\n[[Klick]]\n\nNein. Die Reihenfolge ist wichtig: Zuerst x, dann y."
+   },
+   {
+    "typ": "text",
+    "titel": "Winkel benennen",
+    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Größe |\n| spitz | kleiner als 90° |\n| rechter Winkel | genau 90° |\n| stumpf | zwischen 90° und 180° |\n| gestreckt | genau 180° |\n\nEinen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel und normal",
+    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | gelesen | Bedeutung |\n| g ∥ h | g ist parallel zu h | gleiche Richtung |\n| g ⊥ h | g ist normal auf h | rechter Winkel |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte und Winkel",
+    "aufgaben": [
+     "m1-wi1-punkte",
+     "m1-wi1-art",
+     "m1-wi1-schnitt",
+     "m1-wi1-zeichen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Winkelsumme im Dreieck",
+    "text": "**Kann ein Dreieck zwei rechte Winkel haben?**\n\n[[Klick]]\n\n[[Animation wsumme]]\n\nVerändere α und β. Die Summe bleibt immer 180°, egal wie das Dreieck aussieht.\n\n> **Winkelsumme im Dreieck**\n> [[Bild mb-wsum]]\n> ~ α + β + γ = 180°\n\n[[Klick]]\n\nMit zwei rechten Winkeln wären die 180° schon verbraucht. Für den dritten Winkel bliebe nichts übrig, also geht es nicht.\n\n**Und das Dach vom Anfang mit zweimal 35°?**\n\n[[Klick]]\n\n~ γ = 180° − 35° − 35°\n~ = 110°"
+   },
+   {
+    "typ": "text",
+    "titel": "Besondere Dreiecke",
+    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°."
+   },
+   {
+    "typ": "text",
+    "titel": "Namen im rechtwinkeligen Dreieck",
+    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel |\n\n**Welche der drei Seiten ist immer die längste?**\n\n[[Klick]]\n\nDie Hypotenuse. Sie liegt dem größten Winkel gegenüber.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Höhe",
+    "text": "**Wie hoch ist ein Dreieck?** Das hängt davon ab, auf welche Seite man es stellt.\n\n[[Klick]]\n\n> **Höhe**\n> [[Bild mb-hoehe]]\n> Die Höhe geht von einer Ecke aus und steht **normal** auf der gegenüberliegenden Seite.\n\n[[Klick]]\n\nZu jeder der drei Seiten gehört eine eigene Höhe. Bei einem Dreieck mit einem stumpfen Winkel kann die Höhe auch außerhalb liegen:\n\n[[Bild gm-hoehe2]]\n\nMan verlängert dann die Seite. Die Höhe bleibt der kürzeste Abstand von der Ecke zu dieser Geraden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Dreiecke",
+    "aufgaben": [
+     "m1-wi2-dritter",
+     "m1-wi2-gleich",
+     "m1-wi2-namen",
+     "m1-wi2-hoehe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vierecke",
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Vierecke",
+    "aufgaben": [
+     "m1-wi3-zuord",
+     "m1-wi3-para",
+     "m1-wi3-aussagen",
+     "m1-wi3-ecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel |\n| Punkt | zuerst x (nach rechts), dann y (nach oben) |\n| nebeneinander | zusammen 180° |\n| gegenüber | gleich groß |\n| g ∥ h | parallel, gleiche Richtung |\n| g ⊥ h | normal, rechter Winkel |\n| Dreieck | Winkelsumme 180° |\n| Viereck | Winkelsumme 360° |\n| Hypotenuse | gegenüber vom rechten Winkel, längste Seite |\n| Höhe | steht normal auf einer Seite |\n\n**Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-wi-st-aussagen",
+     "m1-wi-st-luecke",
+     "m1-wi-st-verhaeltnis",
+     "m1-wi-st-leiter",
+     "m1-wi-st-koord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-flaechen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "titel": "Flächen berechnen mit Formeln",
+  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Umfang und Fläche",
+    "text": "Ein Zimmer ist 5 m lang und 3 m breit. **Wie viele Meter Sesselleiste und wie viel Quadratmeter Boden brauchst du?** Die Tür lassen wir weg.\n\n[[Klick]]\n\n| Gesucht | [[+]] Rechnung |\n| Umfang (Rand) | 5 + 3 + 5 + 3 = 16 m |\n| Fläche (Boden) | 5 · 3 = 15 m² |\n\n[[Klick]]\n\n> **Rechteck**\n> [[Bild mb-recht]]\n> ~ A = a · b\n> ~ U = 2a + 2b\n> In Worten: Die Fläche ist Länge mal Breite. Der Umfang ist die Summe aller Seiten. Beim Quadrat ist b = a, also A = a².\n\n**Achte auf die Einheiten:** Beide Längen müssen in derselben Einheit stehen. Aus Metern werden Quadratmeter.\n\n**Eine Tischplatte ist 1,2 m lang und 50 cm breit. Wie groß ist sie?**\n\n[[Klick]]\n\n~ 1,2 m · 0,5 m = 0,6 m²"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Rechteck zu den anderen Figuren",
+    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelogramm und Dreieck",
+    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
+   },
+   {
+    "typ": "text",
+    "titel": "Trapez",
+    "text": "Ein Grundstück hat zwei parallele Seiten mit 20 m und 30 m. Ihr Abstand ist 10 m. **Wie groß ist es ungefähr?** Ein Rechteck mit 20 m Länge ist zu klein, eines mit 30 m zu groß.\n\n[[Klick]]\n\nNimm die Mitte zwischen 20 und 30, also 25 m:\n\n~ 25 · 10 = 250 m²\n\nDas ist sogar der genaue Wert.\n\n> **Fläche des Trapezes**\n> [[Bild mb-ftrap]]\n> ~ A = [[(a + c) · h | 2]]\n> In Worten: Mittelwert der beiden parallelen Seiten mal Abstand.\n\n[[Klick]]\n\nMit der Formel: (30 + 20) · 10 : 2 = 250 ✓\n\nDas Trapez kommt in M7 wieder, wenn du Flächen unter Kurven näherungsweise berechnest."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Flächen berechnen",
+    "aufgaben": [
+     "m1-fl1-zimmer",
+     "m1-fl1-para",
+     "m1-fl1-drei",
+     "m1-fl1-trap"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zusammengesetzte Flächen",
+    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
+   },
+   {
+    "typ": "text",
+    "titel": "Formeln rückwärts benutzen",
+    "text": "Ein rechteckiges Beet soll 24 m² groß werden. Es ist 6 m lang. **Wie breit muss es sein?**\n\n[[Klick]]\n\nSetz ein, was du kennst, und löse die Gleichung:\n\n~ 24 = 6 · b | : 6\n~ 4 = b\n\nDas Beet muss 4 m breit sein.\n\n**Ein Dreieck ist 20 cm² groß, die Seite c ist 8 cm lang. Wie groß ist die Höhe auf c?**\n\n[[Klick]]\n\n~ 20 = [[8 · h | 2]] | · 2\n~ 40 = 8 · h | : 8\n~ 5 = h\n\nDie Höhe ist 5 cm. Probe: 8 · 5 : 2 = 20 ✓\n\n[[Klick]]\n\n**Und ganz ohne Zahlen?** Die Schritte bleiben gleich:\n\n~ A = [[c · h | 2]] | · 2\n~ 2 · A = c · h | : c\n~ [[2 · A | c]] = h\n\nSo eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. In M2 übst du das genauer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zusammensetzen und rückwärts rechnen",
+    "aufgaben": [
+     "m1-fl2-giebel",
+     "m1-fl2-rueck",
+     "m1-fl2-boden",
+     "m1-fl2-formel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Formeln deuten",
+    "aufgaben": [
+     "m1-fl3-aendern",
+     "m1-fl3-einheit",
+     "m1-fl3-trapez",
+     "m1-fl3-terme"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Figur | Fläche |\n| Rechteck | A = a · b |\n| Parallelogramm | A = a · h |\n| Dreieck | A = [[c · h | 2]] |\n| Trapez | A = [[(a + c) · h | 2]] |\n\n| Thema | Merke |\n| Umfang | alle Seiten zusammenzählen, Einheit m |\n| Fläche | Einheit m² |\n| Höhe | steht normal auf der Seite |\n| Seite gesucht | einsetzen und Gleichung lösen |\n| beide Seiten mal 2 | Fläche mal 4 |\n\n**Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-fl-st-aendern",
+     "m1-fl-st-luecke",
+     "m1-fl-st-rahmen",
+     "m1-fl-st-grund",
+     "m1-fl-st-garten"
+    ]
+   }
+  ]
+ },
+ {
   "id": "v-m3-qg-sonder",
   "m": 3,
   "v": 2,

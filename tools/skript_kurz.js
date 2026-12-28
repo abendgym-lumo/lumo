@@ -173,6 +173,9 @@ const SK_FOTO = {
   przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
   termwert: { ms: 200, t: 'Für x = 1 sind beide Streifen gleich lang. Für x = 2 ist 3x + 2 = 8, aber 5x = 10. Die Terme sind nicht äquivalent.' },
   glwaage: { ms: 200, t: '2 Pakete und 3 kg sind so schwer wie 9 kg. Nimmst du auf beiden Seiten 3 kg weg, bleiben 2x = 6, also x = 3.' },
+  begegnung: { ms: 200, t: 'Alex fährt von A weg, Bea von B. Nach 1 Stunde ist Alex 18 km gefahren und Bea 12 km. Zusammen sind das 30 km, sie treffen sich.' },
+  wsumme: { ms: 200, t: 'Oben an der Spitze liegen α, γ und β nebeneinander. Zusammen sind sie ein gestreckter Winkel, also 180°.' },
+  flverschieben: { ms: 200, t: 'Schneide links das orange Dreieck ab und setz es rechts an: Aus dem Parallelogramm wird ein Rechteck mit den Seiten a und h.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
