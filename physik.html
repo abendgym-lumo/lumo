@@ -10313,6 +10313,39 @@ ANIM.iprechteck={unter:'Tanzfläche mit 24 m²: x ist die Breite, y die Länge (
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Breite verändern',los);bt.classList.add('pri');
   mal()}};
 /* ---------- Animation: Parameter a, beide Äste ---------- */
+/* patch236 Anfang */
+ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box){
+  box.classList.add('par');const W=350,H=356,T='▶ c verändern';let c=3,lauf=false,still=false,fertig=false,spur=[];
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const farb=c=>c<4-1e-9?QF_G:c>4+1e-9?QF_R:QF_P;
+  function mal(){const F=lfAx({x0:-0.8,x1:5,y0:-3.6,y1:5.6,ux:50,uy:33,ox:20,oy:328,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;let s=F.s;const D=16-4*c,co=farb(c);
+    const kur=(k,o)=>qfKurve(X,Y,x=>x*x-4*x+k,-0.8,5,-3.6,5.6,Object.assign({c:farb(k),w:3},o||{}));
+    spur.filter(k=>Math.abs(k-c)>1e-9).forEach(k=>s+=kur(k,fertig?{}:{w:1.6,dash:'5 4'}));s+=kur(c);
+    const nst=k=>{if(k<4-1e-9){const w=Math.sqrt(4-k);return [2-w,2+w]}return k>4+1e-9?[]:[2]};
+    s+=ipLab(X,Y,[1,2,3,4],[-3,-2,-1,1,2,3,4,5],12);
+    (fertig?spur:[c]).forEach(k=>nst(k).forEach(x=>s+=fgP(X,Y,[x,0],farb(k),5.5)));
+    if(fertig)[3,4,5].forEach(k=>s+=abT(X(2),Y(k-4)+(k===3?20:-9),'c = '+k,{s:13,c:farb(k)}));
+    const N=nst(c).map(x=>(Math.abs(x*100-Math.round(x*100))<1e-6?'= ':'≈ ')+abZ(x,2));
+    const erg=N.length===2?'D > 0: zwei Nullstellen, x₁ '+N[0]+' und x₂ '+N[1]+'.':N.length?'D = 0: eine Nullstelle, x '+N[0]+'. Der Scheitel liegt auf der x-Achse.':'D < 0: keine Nullstelle. Die Parabel liegt ganz über der x-Achse.';
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = x² − 4 · x + '+abZ(c,1)+'. '+erg)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='c = '+abZ(c,1)+': D = 16 − 4 · '+abZ(c,1)+' = '+abZ(D,1);pf.style.color=co;
+    pd.textContent=fertig?'Grün: D > 0, zwei Nullstellen. Violett: D = 0, eine Nullstelle. Rot: D < 0, keine Nullstelle.':erg}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const S=animSlider(cl,'Parameter c',1,7,0.5,c,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;spur=[];c=+v;bt.textContent=T;mal()});
+  const setC=v=>{still=true;S.set(v);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;spur=[];c=3;setC(3);bt.textContent=T;mal();return}
+    const ende=()=>{c=5;spur=[3,4,5];lauf=false;fertig=true;setC(5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    c=3;spur=[3];setC(3);mal();lauf=true;const t0=performance.now();
+    /* 1,5 s halten, 2 s nach oben, 2 s halten bei D = 0, 2 s nach oben, dann Ende */
+    const weg=t=>t<1.5?3:t<3.5?3+(t-1.5)/2:t<5.5?4:t<7.5?4+(t-5.5)/2:5;
+    const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const t=(z-t0)/1000;if(t>=7.5){ende();return}
+      const n=Math.round(weg(t)*50)/50;if(n!==c){c=n;if(c>=4&&!spur.includes(4))spur.push(4);setC(Math.round(c*2)/2);mal()}requestAnimationFrame(g)};requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
+  mal()}};
+/* patch236 Ende */
 ANIM.ipa={unter:'Hyperbel f(x) = a : x. Rot: der Punkt (1 | a), denn f(1) = a.',init(box){
   box.classList.add('par');const W=350,H=346;let a=6,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -10453,15 +10486,16 @@ function potMini(o){const F=lfAx({x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,ux:o.ux,uy:o.u
   (o.t||[]).forEach((t,j)=>s+=trTx(o.tx==null?(X(o.x0)+X(o.x1))/2:o.tx,Y(o.y0)+(o.ty||16)+j*15,t,{s:j?11:12,c:j?'#555':'#222',b:!j}));
   return s}
 function potBild(art){let s='';
+  if(art==='tab')return lfPfeilTab(['r in dm','V(r) in l',72],[['1','4,19',56],['2','33,51',62],['3','113,10',66]],[[0,1,'· 2','· 8',LF_R,20],[0,2,'· 3','· 27',LF_G,62]]);
   if(art==='schnee'){const g=150;s+=svgL(10,g,340,g,'#8aa',2);
     [[1,46],[2,128],[3,262]].forEach(([r,cx])=>{const R=r*18;s+=`<circle cx="${cx}" cy="${g-R}" r="${R}" fill="#f4f9fd" stroke="#9bb8d3" stroke-width="2"/>`;
-      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})+trTx(cx,g+36,'V ≈ '+abZ(4.19*r*r*r,1)+' l',{s:12,c:QF_B,b:false})});return s}
-  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','symmetrisch zum Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste über der x-Achse'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
+      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})});return s}
+  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','durch den Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste, beide oben'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
     L.forEach(([z,t1,t2],j)=>{const c=j%2,r=Math.floor(j/2);s+=potMini({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:124+r*158,k:[{a:1,z}],p:[[1,1]],t:[t1,t2],tx:12+c*176+72})});return s}
   if(art==='pizza'){const F=lfAx({x0:0,x1:45,y0:0,y1:25,ux:6.6,uy:9.6,ox:30,oy:270,gx:5,gy:1,lx:10,ly:5,xn:'d in cm',yn:'P in €',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,30,11,QF_R)+ipFuehr(X,Y,40,18,QF_P);
+    s+=ipFuehr(X,Y,20,6,QF_R)+ipFuehr(X,Y,40,18,QF_P);
     s+=qfKurve(X,Y,d=>0.01*d*d+2,0,45,0,25,{c:QF_B});
-    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[30,11],QF_R,5.5)+fgP(X,Y,[40,18],QF_P,5.5);return s}
+    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[20,6],QF_R,5.5)+fgP(X,Y,[40,18],QF_P,5.5)+abT(X(0)+12,Y(2)-12,'(0 | 2)',{s:12,c:QF_G,a:'start'})+abT(X(20)-8,Y(6)-12,'(20 | 6)',{s:12,c:QF_R,a:'end'})+abT(X(40)-8,Y(18)-12,'(40 | 18)',{s:12,c:QF_P,a:'end'});return s}
   if(art==='zentri'){const M=[['m','F(m)','linear',1],['v','F(v)','quadratisch',2],['r','F(r)','indirekt prop.',-1]];
     M.forEach(([n,t1,t2,z],j)=>{s+=potMini({x0:0,x1:2.6,y0:0,y1:2.8,ux:34,uy:34,ox:16+j*116,oy:122,ty:38,xn:n,yn:'F',k:[{a:1,z}],t:[t1,t2],tx:16+j*116+44})});return s}
   if(art==='t-zuord'){const L=[[2,2,'A'],[-1,3,'B'],[1,-2,'C'],[1,0.5,'D']];
@@ -11454,10 +11488,11 @@ const BILDER={
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
  /* M3 Potenzfunktionen (patch159) */
- 'pot-schnee':{w:350,h:196,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm. Volumen etwa 4,2 l, 33,5 l und 113,1 l.',svg:()=>potBild('schnee')},
- 'pot-typen':{w:350,h:478,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
- 'pot-pizza':{w:350,h:300,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 11 € für 30 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
- 'pot-zentri':{w:350,h:186,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
+ 'pot-tab':{w:264,h:236,neben:true,alt:'Tabelle r = 1, 2, 3 (in dm) und V(r) = 4,19, 33,51, 113,10 (in Liter). Pfeile von r = 1 aus: r mal 2, dann V mal 8 (rot); r mal 3, dann V mal 27 (grün).',svg:()=>potBild('tab')},
+ 'pot-schnee':{w:350,h:180,neben:true,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm.',svg:()=>potBild('schnee')},
+ 'pot-typen':{w:350,h:478,neben:true,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
+ 'pot-pizza':{w:350,h:300,neben:true,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 6 € für 20 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
+ 'pot-zentri':{w:350,h:186,neben:true,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
  'pot-t-zuord':{w:350,h:296,alt:'Vier Graphen A bis D von Potenzfunktionen in je einem Koordinatensystem von −2 bis 2.',svg:()=>potBild('t-zuord')},
  'pot-t-graph':{w:350,h:320,alt:'Graph einer Funktion f(x) = a · x³ + b in einem Raster mit Einheiten von 1.',svg:()=>potBild('t-graph')},
  'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
@@ -13583,6 +13618,7 @@ const SK_FOTO = {
   fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
   qfabc: { neben: true, t: 'f(x) = x² − 4 · x + 3: rot der Scheitel (2 | −1), grün der Schnittpunkt (0 | 3) mit der y-Achse.' },
+  qfanzahl: { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, neben: true, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
@@ -13611,8 +13647,8 @@ const SK_FOTO = {
   potpot: { ms: 200, t: 'Zwei Reihen mit je 3 Faktoren sind 3 · 2 = 6 Faktoren. Darum werden die Hochzahlen multipliziert.' },
   potprodukt: { k: ['▶ Ordnen'], ms: 200, t: 'Geordnet: Die 3 und das x kommen beide zweimal vor.' },
   pimessen: { k: ['1. Durch', '2. Maß', '3. Maß', '4. Ver'], neben: true, ms: 200, t: 'Der Durchmesser passt gut 3-mal auf den Umfang.' },
-  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
-  potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
+  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, neben: true, t: 'f(x) = xᶻ, hier z = 3. In Lumo kannst du z verändern.' },
+  potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },

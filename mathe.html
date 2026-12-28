@@ -5716,22 +5716,28 @@ const BANK=[
 {id:'m3-pot1-zuord',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graphen zuordnen',text:'Die Abbildung zeigt die Graphen von vier Potenzfunktionen A bis D. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'pot-t-zuord',
  fest:true,paare:[['f(x) = 2 · x²','Graph A'],['f(x) = x⁻²','Graph C']],extra:['Graph B','Graph D'],
  hint:'Gerade Hochzahl: symmetrisch zur y-Achse. Negative Hochzahl: zwei Äste, für x = 0 nicht definiert.',
- lsg:'f(x) = 2 · x²: Parabel durch den Ursprung, schmal (f(1) = 2), also A.\nf(x) = x⁻² = 1 : x²: zwei Äste über der x-Achse, also C.\nB ist −x³ (fällt überall), D ist √x (nur für x ≥ 0).'},
+ lsg:'f(x) = 2 · x²: Parabel durch den Ursprung, schmal (f(1) = 2), also A.\nf(x) = x⁻² = [[1 | x²]]: zwei Äste über der x-Achse, also C.\nB ist −x³ (fällt überall), D ist √x (nur für x ≥ 0).'},
 {id:'m3-pot1-luecke',typ:'luecke',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graph von x⁻²',text:'Der Graph der Funktion f mit f(x) = x⁻² ist {{symmetrisch zur y-Achse|symmetrisch zum Ursprung|eine nach oben offene Parabel}} und verläuft {{zur Gänze oberhalb der x-Achse|im 1. und 3. Quadranten|durch den Ursprung}}.',
- fb:['Die Hochzahl −2 ist gerade: f(−x) = f(x), zum Beispiel f(−2) = f(2) = 0,25.','x⁻² = 1 : x² ist für jedes x ≠ 0 positiv. Für x = 0 ist f nicht definiert.'],
+ fb:['Die Hochzahl −2 ist gerade: f(−x) = f(x), zum Beispiel f(−2) = f(2) = 0,25.','x⁻² = [[1 | x²]] ist für jedes x ≠ 0 positiv. Für x = 0 ist f nicht definiert.'],
  hint:'Schreib x⁻² als Bruch und setz x = 2 und x = −2 ein.',
- lsg:'f(x) = 1 : x². Für x = 2 und x = −2 ergibt sich jeweils 0,25: symmetrisch zur y-Achse. Weil x² > 0 ist, ist auch 1 : x² > 0: Der Graph liegt zur Gänze oberhalb der x-Achse.'},
+ lsg:'f(x) = [[1 | x²]]. Für x = 2 und x = −2 ergibt sich jeweils 0,25: symmetrisch zur y-Achse. Weil x² > 0 ist, ist auch [[1 | x²]] > 0: Der Graph liegt zur Gänze oberhalb der x-Achse.'},
 {id:'m3-pot1-faktor',typ:'tabelle',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.3',ti:'x verdoppeln',text:'Für x > 0 wird x verdoppelt. Gib an, mit welchem Faktor der Funktionswert multipliziert wird (bei √x auf 2 Dezimalstellen gerundet).',
- tab:[['Funktion','Faktor'],['f(x) = x³','?8'],['f(x) = x²','?4'],['f(x) = x⁻¹','?0.5'],['f(x) = x⁻²','?0.25'],['f(x) = √x','?1.41']],gen:[0.001,0.001,0.001,0.001,0.006],
- fb:['2³ = 8','2² = 4','2⁻¹ = 1 : 2 = 0,5','2⁻² = 1 : 4 = 0,25','√2 ≈ 1,41'],
- fe:{0:[['6','Der Faktor ist 2³ = 2 · 2 · 2 = 8, nicht 2 · 3.']],2:[['-2','2⁻¹ ist nicht negativ: 2⁻¹ = 1 : 2 = 0,5.']],3:[['-4','2⁻² = 1 : 2² = 0,25.'],['4','Bei negativer Hochzahl wird der Wert kleiner: 2⁻² = 0,25.']],4:[['2','√(2 · x) = √2 · √x, der Faktor ist √2 ≈ 1,41.']]},
+ tab:[['Funktion','Faktor'],['f(x) = x⁴','?16'],['f(x) = x²','?4'],['f(x) = x⁻¹','?0.5'],['f(x) = x⁻²','?0.25'],['f(x) = √x','?1.41']],gen:[0.001,0.001,0.001,0.001,0.006],
+ fb:['2⁴ = 16','2² = 4','2⁻¹ = [[1 | 2]] = 0,5','2⁻² = [[1 | 4]] = 0,25','√2 ≈ 1,41'],
+ fe:{0:[['8','Der Faktor ist 2⁴ = 2 · 2 · 2 · 2 = 16, nicht 2 · 4.']],2:[['-2','2⁻¹ ist nicht negativ: 2⁻¹ = [[1 | 2]] = 0,5.']],3:[['-4','2⁻² = [[1 | 2²]] = 0,25.'],['4','Bei negativer Hochzahl wird der Wert kleiner: 2⁻² = 0,25.']],4:[['2','√(2 · x) = √2 · √x, der Faktor ist √2 ≈ 1,41.']]},
  hint:'Wird x verdoppelt, dann wird xᶻ mit 2ᶻ multipliziert.',
- lsg:'Faktor 2ᶻ: 2³ = 8, 2² = 4, 2⁻¹ = 0,5, 2⁻² = 0,25, 2[[^1/2]] = √2 ≈ 1,41.'},
+ lsg:'Faktor 2ᶻ: 2⁴ = 16, 2² = 4, 2⁻¹ = 0,5, 2⁻² = 0,25, 2[[^1/2]] = √2 ≈ 1,41.'},
+{id:'m3-pot1-buchst',typ:'tabelle',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.3',ti:'3D-Druck: von Zahlen zu Buchstaben',text:'Eine Figur wird im 3D-Drucker vergrößert gedruckt. Werden alle Längen mit dem Faktor k multipliziert, dann wird die Oberfläche mit k² und das Volumen mit k³ multipliziert. Berechne diese Faktoren für k = 3 und k = 5. Bei einer größeren Figur sind alle Längen 2n-mal so lang. Gib auch dafür beide Faktoren vereinfacht an.',
+ formel:true,fluss:true,tab:[['k = 3: Oberfläche mal','?9','Volumen mal','?27'],['k = 5: Oberfläche mal','?25','Volumen mal','?125'],['k = 2n: Oberfläche mal','?T:n:4*n^2§4n²','Volumen mal','?T:n:8*n^3§8n³']],gen:0,
+ fb:['3² = 9','3³ = 27','5² = 25','5³ = 125','(2n)² = 2n · 2n = 4n²','(2n)³ = 2n · 2n · 2n = 8n³'],
+ fe:{0:[['6','3² = 3 · 3, nicht 3 · 2.']],1:[['9','3³ = 3 · 3 · 3 = 27.']],2:[['10','5² = 5 · 5, nicht 5 · 2.']],3:[['15','5³ = 5 · 5 · 5 = 125.']],4:[['2*n^2','Auch die 2 wird quadriert: (2n)² = 2n · 2n.']],5:[['2*n^3','Auch die 2 wird hoch 3 genommen: (2n)³ = 2n · 2n · 2n.']]},
+ hint:'Rechne mit 2n wie mit einer Zahl: (2n)² = 2n · 2n.',
+ lsg:'k = 3: 3² = 9 und 3³ = 27\nk = 5: 5² = 25 und 5³ = 125\nk = 2n: (2n)² = 4n² und (2n)³ = 8n³'},
 /* Übung 2: Parameter a und b */
 {id:'m3-pot2-graph',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'a und b aus dem Graphen',bild:'pot-t-graph',
  text:'Die Abbildung zeigt den Graphen der Funktion f mit f(x) = a · x³ + b.',teile:[
  {text:'Bestimme b.',f:'-1',u:'',tol:0.001,pkt:1,lsg:'b = f(0) = −1: Der Graph schneidet die y-Achse bei −1.',err:[['1','Der Graph schneidet die y-Achse unterhalb der x-Achse, b ist negativ.']]},
- {text:'Bestimme a.',f:'0.5',u:'',tol:0.001,pkt:1,lsg:'Punkt (2 | 3) einsetzen:\na · 8 − 1 = 3\n8 · a = 4, also a = 0,5',err:[['0.375','Du hast b vergessen: a · 8 − 1 = 3 ergibt 8 · a = 4.'],['1.5','Setz in a · x³ + b ein: a · 2³ − 1 = 3, also a = 4 : 8.'],['2','a · 8 = 4 heißt a = 4 : 8 = 0,5.']]},
+ {text:'Bestimme a.',f:'0.5',u:'',tol:0.001,pkt:1,lsg:'Punkt (2 | 3) einsetzen:\nf(2) = 3\na · 2³ − 1 = 3 | + 1\n8 · a = 4 | : 8\na = 0,5',err:[['0.375','Du hast b vergessen: a · 8 − 1 = 3 ergibt 8 · a = 4.'],['1.5','Setz in a · x³ + b ein: a · 2³ − 1 = 3, also 8 · a = 4.'],['2','a · 8 = 4 heißt a = [[4 | 8]] = 0,5.']]},
  {text:'Berechne f(−2).',f:'-5',u:'',tol:0.001,pkt:1,lsg:'f(−2) = 0,5 · (−8) − 1 = −5. Im Graphen: der Punkt (−2 | −5).',err:[['3','(−2)³ = −8 ist negativ: 0,5 · (−8) − 1 = −5.'],['-3','0,5 · (−8) = −4, dann noch − 1: −5.']]}],
  hint:'b liest du bei x = 0 ab. Für a setzt du einen Punkt ein, der genau auf einem Gitterpunkt liegt.'},
 {id:'m3-pot2-luecke',typ:'luecke',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Wirkung von a und b',text:'Der Graph der Funktion g mit g(x) = −2 · x³ + 3 entsteht aus dem Graphen von f(x) = x³, indem man ihn {{in y-Richtung mit dem Faktor 2 streckt und an der x-Achse spiegelt|in y-Richtung mit dem Faktor 2 staucht|um 2 nach unten verschiebt}} und dann {{um 3 nach oben verschiebt|um 3 nach rechts verschiebt|um 3 nach unten verschiebt}}.',
@@ -5739,12 +5745,11 @@ const BANK=[
  hint:'a steht vor der Potenz, b ist die Zahl, die addiert wird.',
  lsg:'f(1) = 1 wird zu −2 · 1 + 3 = 1: erst mal −2 (gestreckt und gespiegelt), dann plus 3 (nach oben verschoben). Der Punkt (0 | 0) wandert nach (0 | 3).'},
 {id:'m3-pot2-torte',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'Tortenpreis',
- text:'Eine Konditorei berechnet den Preis runder Torten mit P(d) = 0,05 · d² + 5 (d Durchmesser in cm, P in €).',teile:[
- {text:'Was kostet eine Torte mit 20 cm Durchmesser (in €)?',f:'25',u:'',tol:0.001,pkt:1,lsg:'P(20) = 0,05 · 400 + 5 = 20 + 5 = 25 €',err:[['7','d² ist 400, nicht 40: 0,05 · 400 = 20.'],['6','Zuerst quadrieren: 20² = 400, dann 0,05 · 400 = 20.']]},
- {text:'Welchen Durchmesser hat eine Torte um 50 € (in cm)?',f:'30',u:'',tol:0.001,pkt:1,lsg:'0,05 · d² + 5 = 50 | − 5\n0,05 · d² = 45 | : 0,05\nd² = 900, also d = 30 cm',err:[['900','Das ist d². Zieh noch die Wurzel: d = 30.'],['31.62','Zieh zuerst die 5 ab: 0,05 · d² = 45.']]},
- {typ:'mc',text:'Was gibt die Zahl 5 im Kontext an?',opts:['einen Grundpreis in €, der bei jeder Torte gleich ist','den Preis pro cm Durchmesser in €','den kleinsten möglichen Durchmesser in cm','den Preis pro cm² Fläche in €'],
-  fb:['','Pro cm Durchmesser steigt der Preis nicht gleichmäßig, P ist quadratisch in d.','5 ist ein Preis in €, kein Durchmesser.','Der Faktor vor d² hängt mit der Fläche zusammen, nicht die 5.'],pkt:1,lsg:'5 = P(0): der Teil des Preises, der nicht vom Durchmesser abhängt, zum Beispiel für Schachtel und Arbeit.'}],
- hint:'Für einen bestimmten Preis setzt du P(d) gleich diesem Preis und löst nach d. Nur die positive Lösung passt.'},
+ text:'Eine Konditorei berechnet den Preis runder Torten mit P(d) = a · d² + b (d Durchmesser in cm, P in €). Eine Torte mit 20 cm Durchmesser kostet 25 €, eine mit 30 cm Durchmesser kostet 50 €.',teile:[
+ {text:'Bestimme a.',f:'0.05',u:'',tol:0.0001,pkt:1,lsg:'P(20) = 25: 400 · a + b = 25\nP(30) = 50: 900 · a + b = 50\nSubtrahieren: 500 · a = 25 | : 500\na = 0,05',err:[['2.5','d steht im Quadrat: 20² = 400 und 30² = 900.'],['20','500 · a = 25 heißt a = [[25 | 500]] = 0,05.']]},
+ {text:'Bestimme b.',f:'5',u:'',tol:0.001,pkt:1,lsg:'a in die erste Gleichung einsetzen:\n400 · 0,05 + b = 25\n20 + b = 25 | − 20\nb = 5',err:[['45','Rechne 25 − 20, nicht 25 + 20.']]},
+ {text:'Welchen Durchmesser hat eine Torte um 85 € (in cm)?',f:'40',u:'',tol:0.001,pkt:1,lsg:'0,05 · d² + 5 = 85 | − 5\n0,05 · d² = 80 | : 0,05\nd² = 1 600 | √ (d > 0)\nd = 40',err:[['1600','Das ist d². Zieh noch die Wurzel: d = 40.'],['41.23','Zieh zuerst die 5 ab: 0,05 · d² = 80.']]}],
+ hint:'Setz beide Wertepaare ein. Subtrahiere die Gleichungen, dann fällt b weg.'},
 {id:'m3-pot2-2aus5',typ:'mc',n:2,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'a negativ, b positiv',text:'Gegeben ist die Funktion f mit f(x) = a · x² + b und a < 0, b > 0. Welche zwei Aussagen sind jedenfalls richtig?',
  opts:['Der Graph schneidet die y-Achse im Punkt (0 | b).','Für x > 0 ist f streng monoton fallend.','Der Graph hat keine Nullstelle.','Der Graph ist symmetrisch zum Ursprung.','Der Graph hat bei x = 0 einen Tiefpunkt.'],
  fb:['','','Der Graph ist nach unten offen und beginnt oberhalb der x-Achse, er hat also zwei Nullstellen.','Die Hochzahl 2 ist gerade: symmetrisch zur y-Achse.','Bei a < 0 ist der Graph nach unten offen: Bei x = 0 liegt ein Hochpunkt.'],
@@ -5766,37 +5771,37 @@ const BANK=[
 {id:'m3-pot3-pendel',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'Fadenpendel',
  text:'Für ein Fadenpendel mit der Länge l (in m) gilt für die Schwingungsdauer ungefähr T(l) = 2 · √l (T in s).',teile:[
  {text:'Wie lange dauert eine Schwingung bei einer Pendellänge von 2,25 m (in s)?',f:'3',u:'',tol:0.001,pkt:1,lsg:'T(2,25) = 2 · √2,25 = 2 · 1,5 = 3 s',err:[['4.5','Zieh zuerst die Wurzel: √2,25 = 1,5.']]},
- {text:'Wie lang muss das Pendel sein, damit eine Schwingung 4 s dauert (in m)?',f:'4',u:'',tol:0.001,pkt:1,lsg:'2 · √l = 4 | : 2\n√l = 2 | quadrieren\nl = 4 m',err:[['2','Das ist √l. Quadriere noch: l = 2² = 4.'],['16','Dividiere zuerst durch 2: √l = 2, also l = 4.']]},
+ {text:'Wie lang muss das Pendel sein, damit eine Schwingung 4 s dauert (in m)?',f:'4',u:'',tol:0.001,pkt:1,lsg:'2 · √l = 4 | : 2\n√l = 2 | ( )²\nl = 4',err:[['2','Das ist √l. Quadriere noch: l = 2² = 4.'],['16','Dividiere zuerst durch 2: √l = 2, also l = 4.']]},
  {typ:'mc',text:'Die Pendellänge wird vervierfacht. Wie ändert sich die Schwingungsdauer?',opts:['Sie wird verdoppelt.','Sie wird vervierfacht.','Sie wird 16-mal so groß.','Sie wird halbiert.'],
   fb:['','T hängt von √l ab, nicht von l: √4 = 2.','Das wäre bei l². Hier steht √l.','Ein längeres Pendel schwingt langsamer, nicht schneller.'],pkt:1,lsg:'T = 2 · l[[^1/2]]: Faktor 4[[^1/2]] = √4 = 2.'}],
  hint:'√l ist die Potenz mit der Hochzahl ½. Um √l = 2 zu lösen, quadrierst du.'},
 {id:'m3-pot3-lampe',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'Lampe',
  text:'Eine Lampe beleuchtet eine Fläche, die genau unter ihr liegt. Für die Beleuchtungsstärke gilt E(d) = [[400 | d²]] (d Abstand in m, E in Lux).',teile:[
- {text:'Wie groß ist die Beleuchtungsstärke in 2 m Abstand (in Lux)?',f:'100',u:'',tol:0.001,pkt:1,lsg:'E(2) = 400 : 4 = 100 Lux',err:[['200','Der Abstand steht im Quadrat: 400 : 2² = 400 : 4.']]},
- {text:'In welchem Abstand beträgt die Beleuchtungsstärke 25 Lux (in m)?',f:'4',u:'',tol:0.001,pkt:1,lsg:'400 : d² = 25\nd² = 400 : 25 = 16, also d = 4 m',err:[['16','Das ist d². Zieh noch die Wurzel: d = 4.']]},
+ {text:'Wie groß ist die Beleuchtungsstärke in 2 m Abstand (in Lux)?',f:'100',u:'',tol:0.001,pkt:1,lsg:'E(2) = [[400 | 2²]] = [[400 | 4]] = 100 Lux',err:[['200','Der Abstand steht im Quadrat: [[400 | 2²]] = [[400 | 4]].']]},
+ {text:'In welchem Abstand beträgt die Beleuchtungsstärke 25 Lux (in m)?',f:'4',u:'',tol:0.001,pkt:1,lsg:'[[400 | d²]] = 25 | · d²\n400 = 25 · d² | : 25\nd² = 16 | √ (d > 0)\nd = 4',err:[['16','Das ist d². Zieh noch die Wurzel: d = 4.']]},
  {typ:'mc',text:'Der Abstand wird verdoppelt. Wie ändert sich die Beleuchtungsstärke?',opts:['Sie wird geviertelt.','Sie wird halbiert.','Sie wird verdoppelt.','Sie sinkt um 4 Lux.'],
-  fb:['','d steht im Quadrat: 2² = 4, also ein Viertel.','Mehr Abstand, weniger Licht.','Es ändert sich der Faktor, nicht ein fester Betrag: 100 Lux in 2 m, 25 Lux in 4 m.'],pkt:1,lsg:'E = 400 · d⁻²: Faktor 2⁻² = 0,25. Zum Beispiel 100 Lux in 2 m, 25 Lux in 4 m.'}],
+  fb:['','d steht im Quadrat: Der Faktor ist 2⁻² = [[1 | 4]].','Mehr Abstand, weniger Licht.','Es ändert sich der Faktor, nicht ein fester Betrag: Doppelter Abstand, ein Viertel der Beleuchtungsstärke.'],pkt:1,lsg:'E = 400 · d⁻²: Faktor 2⁻² = [[1 | 4]]. Zum Beispiel 100 Lux in 2 m, 25 Lux in 4 m.'}],
  hint:'[[400 | d²]] = 400 · d⁻²: Die Hochzahl ist −2.'},
 /* Selbsttest */
 {id:'m3-pot-st-zuord',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Eigenschaften zuordnen',text:'Ordne den beiden Funktionen jeweils die passende Beschreibung ihres Graphen zu.',
  paare:[['f(x) = −x³','fällt überall, symmetrisch zum Ursprung'],['f(x) = [[2 | x²]]','liegt zur Gänze oberhalb der x-Achse, symmetrisch zur y-Achse']],extra:['steigt überall, symmetrisch zum Ursprung','geht durch den Ursprung, symmetrisch zur y-Achse'],
  hint:'Gerade Hochzahl: symmetrisch zur y-Achse. Ungerade Hochzahl: symmetrisch zum Ursprung. Das Minus spiegelt an der x-Achse.',
- lsg:'−x³: x³ steigt überall, das Minus spiegelt an der x-Achse, also fällt −x³ überall. Ungerade Hochzahl: symmetrisch zum Ursprung.\n2 : x² = 2 · x⁻²: immer positiv, gerade Hochzahl, symmetrisch zur y-Achse. Durch den Ursprung geht er nicht, x = 0 ist nicht erlaubt.'},
+ lsg:'−x³: x³ steigt überall, das Minus spiegelt an der x-Achse, also fällt −x³ überall. Ungerade Hochzahl: symmetrisch zum Ursprung.\n[[2 | x²]] = 2 · x⁻²: immer positiv, gerade Hochzahl, symmetrisch zur y-Achse. Durch den Ursprung geht er nicht, x = 0 ist nicht erlaubt.'},
 {id:'m3-pot-st-faktor',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Kugel',
- text:'Für das Volumen einer Kugel mit dem Radius r gilt V(r) = [[4 | 3]] · π · r³.',teile:[
- {text:'Der Radius wird verdreifacht. Gib an, mit welchem Faktor das Volumen multipliziert wird.',f:'27',u:'',tol:0.001,pkt:1,lsg:'V hängt von r³ ab: 3³ = 27. Das Volumen wird 27-mal so groß.',err:[['3','r steht hoch 3: Faktor 3³ = 27.'],['9','3³ = 3 · 3 · 3 = 27.']]}],
- hint:'Wird r mit 3 multipliziert, dann wird r³ mit 3³ multipliziert.'},
+ text:'Für das Volumen einer Kugel mit dem Radius r gilt V(r) = [[4 | 3]] · π · r³.',teile:[
+ {text:'Der Radius wird um 10 % vergrößert. Gib an, um wie viel Prozent das Volumen größer wird.',f:'33.1',u:'',tol:0.005,pkt:1,lsg:'Der Radius wird mit 1,1 multipliziert.\nV hängt von r³ ab: 1,1³ = 1,331\nDas Volumen wird um 33,1 % größer.',err:[['10','r steht hoch 3: Der Faktor für das Volumen ist 1,1³.'],['30','Rechne mit dem Faktor: 1,1³ = 1,331.'],['133.1','Das Volumen wird mit 1,331 multipliziert, also um 33,1 % größer.'],['21','1,1² = 1,21 gilt für r². Hier steht r³.']]}],
+ hint:'Um 10 % größer heißt mal 1,1.'},
 {id:'m3-pot-st-ab',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'a und b aus zwei Punkten',
  text:'Der Graph der Funktion f mit f(x) = a · x² + b geht durch die Punkte P = (0 | 4) und Q = (2 | 2).',teile:[
  {text:'Gib b an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'b = f(0) = 4'},
- {text:'Gib a an.',f:'-0.5',u:'',tol:0.001,pkt:1,lsg:'a · 2² + 4 = 2 | − 4\n4 · a = −2 | : 4\na = −0,5',err:[['0.5','f(2) = 2 ist kleiner als f(0) = 4: Der Graph fällt, a ist negativ.'],['-2','4 · a = −2, also a = −2 : 4 = −0,5.'],['-1','x² heißt 2² = 4, nicht 2: 4 · a = −2.']]}],
+ {text:'Gib a an.',f:'-0.5',u:'',tol:0.001,pkt:1,lsg:'a · 2² + 4 = 2 | − 4\n4 · a = −2 | : 4\na = −0,5',err:[['0.5','f(2) = 2 ist kleiner als f(0) = 4: Der Graph fällt, a ist negativ.'],['-2','4 · a = −2, also a = [[−2 | 4]] = −0,5.'],['-1','x² heißt 2² = 4, nicht 2: 4 · a = −2.']]}],
  hint:'Bei x = 0 fällt a · x² weg. Dann setzt du Q ein.'},
 {id:'m3-pot-st-kurve',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ2',gk:'FA 3.2',ti:'Motorrad in der Kurve',
  text:'Ein Motorrad mit Fahrer (zusammen 250 kg) fährt durch eine Kurve mit dem Radius 40 m. Für die nötige Zentripetalkraft gilt F = [[m · v² | r]] (F in N, m in kg, v in m/s, r in m).',teile:[
  {typ:'mc',text:'Welche Formel beschreibt F in Abhängigkeit von v?',opts:['F(v) = 6,25 · v²','F(v) = 6,25 · v','F(v) = 10 000 · v²','F(v) = 0,16 · v²'],
-  fb:['','v steht in der Formel im Quadrat.','m und r werden dividiert, nicht multipliziert: 250 : 40.','Das ist 40 : 250. Richtig ist 250 : 40 = 6,25.'],pkt:1,lsg:'F(v) = [[250 · v² | 40]] = 6,25 · v²'},
+  fb:['','v steht in der Formel im Quadrat.','m und r werden dividiert, nicht multipliziert: [[250 | 40]].','Das ist [[40 | 250]]. Richtig ist [[250 | 40]] = 6,25.'],pkt:1,lsg:'F(v) = [[250 · v² | 40]] = 6,25 · v²'},
  {text:'Wie groß ist die Kraft bei 12 m/s (in N)?',f:'900',u:'',tol:0.001,pkt:1,lsg:'F(12) = 6,25 · 144 = 900 N',err:[['75','v steht im Quadrat: 12² = 144.'],['5625','Zuerst quadrieren, dann mit 6,25 multiplizieren: 6,25 · 144 = 900.']]},
- {text:'Die Reifen können höchstens 2 500 N übertragen. Wie schnell darf das Motorrad höchstens fahren (in m/s)?',f:'20',u:'',tol:0.001,pkt:1,lsg:'6,25 · v² = 2 500 | : 6,25\nv² = 400, also v = 20 m/s (das sind 72 km/h)',err:[['400','Das ist v². Zieh noch die Wurzel: v = 20.']]},
+ {text:'Die Reifen können höchstens 2 500 N übertragen. Wie schnell darf das Motorrad höchstens fahren (in m/s)?',f:'20',u:'',tol:0.001,pkt:1,lsg:'6,25 · v² = 2 500 | : 6,25\nv² = 400 | √ (v > 0)\nv = 20 (das sind 72 km/h)',err:[['400','Das ist v². Zieh noch die Wurzel: v = 20.']]},
  {text:'Das Motorrad fährt um 20 % schneller. Um wie viel Prozent steigt die nötige Kraft?',f:'44',u:'',tol:0.001,pkt:1,lsg:'1,2² = 1,44: Die Kraft steigt um 44 %.',err:[['20','v steht im Quadrat: 1,2² = 1,44, also 44 %.'],['40','1,2² = 1,44, nicht 1,4.'],['144','Die Kraft wird mit 1,44 multipliziert, sie steigt also um 44 %.']]}],
  hint:'Setz m = 250 und r = 40 ein. Für eine bestimmte Kraft setzt du F(v) gleich dieser Kraft und löst nach v.',
  lsgSkizze:{bild:'pot-l-kurve'}},
@@ -5813,21 +5818,21 @@ const BANK=[
  hint:'Gerade Hochzahl bedeutet f(−x) = f(x).',
  lsg:'−2 ist gerade: 3 · (−x)⁻² = 3 · x⁻², zum Beispiel f(−1) = f(1) = 3.'},
 {id:'m3-pk-pot-ab',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'a und b bestimmen',
- text:'Der Graph der Funktion f mit f(x) = a · x³ + b geht durch die Punkte (0 | 2) und (1 | 5).',teile:[
- {text:'Bestimme b.',f:'2',u:'',tol:0.001,pkt:1,lsg:'b = f(0) = 2'},
- {text:'Bestimme a.',f:'3',u:'',tol:0.001,pkt:1,lsg:'a · 1³ + 2 = 5, also a = 3',err:[['5','Ziehe b ab: a + 2 = 5 ergibt a = 3.']]},
- {text:'Berechne f(2).',f:'26',u:'',tol:0.001,pkt:1,lsg:'f(2) = 3 · 8 + 2 = 26',err:[['218','Zuerst potenzieren: 2³ = 8, dann 3 · 8 = 24, dann + 2.'],['24','Addiere noch b = 2.'],['14','2³ = 8, nicht 4.']]}],
- hint:'Bei x = 0 fällt a · x³ weg. Bei x = 1 ist x³ = 1.'},
+ text:'Der Graph der Funktion f mit f(x) = a · x³ + b geht durch die Punkte (1 | 5) und (2 | 26).',teile:[
+ {text:'Bestimme a.',f:'3',u:'',tol:0.001,pkt:1,lsg:'f(1) = 5: a + b = 5\nf(2) = 26: 8 · a + b = 26\nSubtrahieren: 7 · a = 21 | : 7\na = 3',err:[['21','x³ berücksichtigen: 2³ = 8, also 8 · a − a = 7 · a = 21.'],['4.2','2³ = 8, nicht 6: 8 · a − a = 7 · a = 21.']]},
+ {text:'Bestimme b.',f:'2',u:'',tol:0.001,pkt:1,lsg:'3 + b = 5 | − 3\nb = 2',err:[['8','Rechne 5 − 3, nicht 5 + 3.']]},
+ {text:'Berechne f(−1).',f:'-1',u:'',tol:0.001,pkt:1,lsg:'f(−1) = 3 · (−1)³ + 2 = −3 + 2 = −1',err:[['5','(−1)³ = −1 ist negativ: 3 · (−1) + 2 = −1.'],['-3','Addiere noch b = 2.']]}],
+ hint:'Setz beide Punkte ein. Subtrahiere die Gleichungen, dann fällt b weg.'},
 {id:'m3-pk-pot-wuerfel',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'training',gk:'FA 3.2',ti:'Würfeloberfläche',
  text:'Für die Oberfläche eines Würfels mit der Kantenlänge s (in cm) gilt O(s) = 6 · s² (O in cm²).',teile:[
  {text:'Berechne O(3) (in cm²).',f:'54',u:'',tol:0.001,pkt:1,lsg:'O(3) = 6 · 9 = 54 cm²',err:[['324','Zuerst quadrieren: 6 · 3² = 6 · 9, nicht (6 · 3)².'],['36','3² = 9, nicht 6.']]},
- {text:'Welche Kantenlänge hat ein Würfel mit 150 cm² Oberfläche (in cm)?',f:'5',u:'',tol:0.001,pkt:1,lsg:'6 · s² = 150 | : 6\ns² = 25, also s = 5 cm',err:[['25','Das ist s². Zieh noch die Wurzel: s = 5.']]},
+ {text:'Welche Kantenlänge hat ein Würfel mit 150 cm² Oberfläche (in cm)?',f:'5',u:'',tol:0.001,pkt:1,lsg:'6 · s² = 150 | : 6\ns² = 25 | √ (s > 0)\ns = 5',err:[['25','Das ist s². Zieh noch die Wurzel: s = 5.']]},
  {text:'Die Kantenlänge wird verdreifacht. Mit welchem Faktor wird die Oberfläche multipliziert?',f:'9',u:'',tol:0.001,pkt:1,lsg:'3² = 9: Die Oberfläche wird 9-mal so groß.',err:[['3','s steht im Quadrat: 3² = 9.'],['27','27 gilt für das Volumen s³. Die Oberfläche hängt von s² ab.']]}],
  hint:'Für eine bestimmte Oberfläche setzt du O(s) gleich diesem Wert und löst nach s.'},
 {id:'m3-pk-pot-zuord',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp zu.',
  paare:[['Flächeninhalt eines Kreises in Abhängigkeit vom Radius','quadratische Funktion'],['Fahrzeit für 100 km in Abhängigkeit von der Geschwindigkeit','indirekte Proportionalität']],extra:['lineare Funktion','Wurzelfunktion'],
  hint:'Schreib zuerst die Formel auf.',
- lsg:'A(r) = π · r²: Hochzahl 2, quadratisch.\nt(v) = 100 : v = 100 · v⁻¹: indirekt proportional.'},
+ lsg:'A(r) = π · r²: Hochzahl 2, quadratisch.\nt(v) = [[100 | v]] = 100 · v⁻¹: indirekt proportional.'},
 {id:'m3-pk-pot-2aus5',typ:'mc',n:2,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'Aussagen prüfen',text:'Gegeben ist die Funktion f mit f(x) = 2 · x³ − 1. Welche zwei Aussagen sind richtig?',
  opts:['f(0) = −1','f(−1) = −3','Der Graph ist symmetrisch zur y-Achse.','f(2) = 63','Der Graph hat keine Nullstelle.'],
  fb:['','','Die Hochzahl 3 ist ungerade. Außerdem ist f(1) = 1, aber f(−1) = −3.','f(2) = 2 · 8 − 1 = 15. 63 = 4³ − 1 ergibt sich, wenn man (2 · 2)³ rechnet.','Der Graph steigt von ganz unten nach ganz oben, er schneidet die x-Achse (bei etwa 0,79).'],
@@ -5842,7 +5847,7 @@ const BANK=[
  {text:'Wie lang ist der Bremsweg bei 50 km/h (in m)?',f:'12.5',u:'',tol:0.001,pkt:1,lsg:'s(50) = 0,005 · 2 500 = 12,5 m',err:[['0.25','v steht im Quadrat: 50² = 2 500.']]},
  {typ:'mc',text:'Wie ändert sich der Bremsweg, wenn die Geschwindigkeit verdoppelt wird?',opts:['Er wird viermal so lang.','Er wird doppelt so lang.','Er wird um 12,5 m länger.','Er wird achtmal so lang.'],
   fb:['','v steht im Quadrat: Faktor 2² = 4.','Es ändert sich der Faktor, nicht ein fester Betrag: 12,5 m bei 50 km/h, 50 m bei 100 km/h.','Das wäre bei v³.'],pkt:1,lsg:'s(100) = 50 m = 4 · 12,5 m: Faktor 2² = 4.'},
- {text:'Bei welcher Geschwindigkeit beträgt der Bremsweg 32 m (in km/h)?',f:'80',u:'',tol:0.001,pkt:1,lsg:'0,005 · v² = 32 | : 0,005\nv² = 6 400, also v = 80 km/h',err:[['6400','Das ist v². Zieh noch die Wurzel: v = 80.']]},
+ {text:'Bei welcher Geschwindigkeit beträgt der Bremsweg 32 m (in km/h)?',f:'80',u:'',tol:0.001,pkt:1,lsg:'0,005 · v² = 32 | : 0,005\nv² = 6 400 | √ (v > 0)\nv = 80',err:[['6400','Das ist v². Zieh noch die Wurzel: v = 80.']]},
  {text:'Um wie viele Meter ist der Bremsweg bei 100 km/h länger als bei 80 km/h?',f:'18',u:'',tol:0.001,pkt:1,lsg:'s(100) = 50 m, s(80) = 32 m: 18 m länger. Obwohl die Geschwindigkeit nur um 25 % steigt, wird der Bremsweg um gut 56 % länger.',err:[['10','Rechne beide Bremswege aus: s(100) = 50 und s(80) = 32.']]}],
  hint:'Für einen bestimmten Bremsweg setzt du s(v) gleich diesem Wert und löst nach v.',
  lsgSkizze:{bild:'pot-l-bremsweg'}},
@@ -14585,7 +14590,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Wie viele Nullstellen?",
-    "text": "**Wie erkennt man die Anzahl der Nullstellen, ohne fertig zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-drei]]\n\nEntscheidend ist die Diskriminante D = b² − 4 · a · c, die Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:\n\n~ c = 3: D = 16 − 12 = 4\n~ c = 4: D = 16 − 16 = 0\n~ c = 5: D = 16 − 20 = −4\n\n> **Diskriminante und Graph**\n> | D | Graph |\n> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |\n> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |\n> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |"
+    "text": "Hier siehst du die Parabel f(x) = x² − 4 · x + c. **Verändere c. Wann hat die Parabel zwei Nullstellen, wann nur eine und wann keine?**\n\n[[Animation qfanzahl]]\n\n[[Klick]]\n\nDie Anzahl der Nullstellen erkennst du an der Diskriminante D = b² − 4 · a · c, der Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:\n\n~ c = 3: D = 16 − 12 = 4\n~ c = 4: D = 16 − 16 = 0\n~ c = 5: D = 16 − 20 = −4\n\n> **Diskriminante und Graph**\n> | D | Graph |\n> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |\n> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |\n> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |"
    },
    {
     "typ": "aufgaben",
@@ -14601,19 +14606,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Parabel und Gerade",
-    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2)."
-   },
-   {
-    "typ": "text",
-    "titel": "Allgemein: Schnittpunkte von Parabel und Gerade",
-    "text": "**Wie viele Schnittpunkte können eine Parabel und eine Gerade haben?** Hier siehst du f(x) = x² und drei parallele Geraden.\n\n[[Klick]]\n\n[[Bild qf-geraden]]\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Alles auf eine Seite bringen und die Gleichung lösen. Die y-Koordinate erhält man durch Einsetzen.\n> | D | Parabel und Gerade |\n> | D > 0 | zwei Schnittpunkte |\n> | D = 0 | ein Berührpunkt, die Gerade ist eine **Tangente** |\n> | D < 0 | kein Schnittpunkt |\n\n**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire."
+    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2).\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.\n\n**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Schnittpunkte",
     "aufgaben": [
      "m3-qf5-schnittp",
-     "m3-qf5-luecke",
      "m3-qf5-hang"
     ]
    },
@@ -14731,20 +14730,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-pot",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "v": 5,
+  "neu": "Fassung 5: Kürzer, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Für einen Schneemann rollst du drei Kugeln mit den Radien 1 dm, 2 dm und 3 dm. **Braucht die Kugel mit dem doppelten Radius doppelt so viel Schnee?**\n\n[[Klick]]\n\n[[Bild pot-schnee]]\n\nFür das Volumen einer Kugel gilt (r in dm, V in Liter):\n\n~ V(r) = [[4 | 3]] · π · r³ ≈ 4,19 · r³\n\n| r in dm | V(r) in l |\n| 1 | 4,2 |\n| 2 | 33,5 |\n| 3 | 113,1 |\n| 4 | 268,1 |\n\nDoppelter Radius heißt nicht doppelt so viel Schnee, sondern 2³ = 8-mal so viel: 33,5 : 4,19 ≈ 8. Dreifacher Radius ergibt 3³ = 27-mal so viel.\n\nFunktionen wie V(r) = 4,19 · r³ heißen **Potenzfunktionen**: Die Variable steht in einer Potenz mit fester Hochzahl. In diesem Lernpfad lernst du ihre Graphen kennen, die Wirkung der Parameter a und b, und wie du Formeln mit mehreren Größen wie F = [[m · v² | r]] als Funktionen liest."
+    "text": "Für einen Schneemann rollst du drei Kugeln mit den Radien 1 dm, 2 dm und 3 dm. **Braucht die Kugel mit dem doppelten Radius doppelt so viel Schnee?**\n\n[[Bild pot-schnee]]\n\n[[Klick]]\n\nFür das Volumen einer Kugel gilt (r in dm, V in Liter):\n\n~ V(r) = [[4 | 3]] · π · r³ ≈ 4,19 · r³\n\n[[Klick]]\n\n[[Bild pot-tab]]\n\nNein. Der Radius kommt in der Formel hoch 3 vor. Darum gilt:\n\n~ 2³ = 2 · 2 · 2 = 8\n~ 3³ = 3 · 3 · 3 = 27\n\nJe größer der Radius ist, desto größer ist das Volumen. Doppelter Radius, achtfaches Volumen. Dreifacher Radius, 27-faches Volumen."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Potenzfunktion",
+    "text": "> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Dabei ist z eine feste Hochzahl: eine ganze Zahl ungleich 0 oder [[1 | 2]].\n> In Worten: Wird x mit k multipliziert, dann wird f(x) mit kᶻ multipliziert.\n\n[[Klick]]\n\nViele Funktionen, die du schon kennst, sind Potenzfunktionen:\n\n| z | Funktion | [[+]] x mal 2 |\n| 2 | a · x² | f(x) mal 2² = 4 |\n| −1 | a · x⁻¹ = [[a | x]] | f(x) mal 2⁻¹ = [[1 | 2]] |\n| ½ | a · √x | f(x) mal √2 ≈ 1,41 |\n\nz = 1 ist die direkte Proportionalität, z = −1 die indirekte Proportionalität."
    },
    {
     "typ": "text",
     "titel": "Hochzahlen und Graphen",
-    "text": "Bei einer Potenzfunktion f(x) = a · xᶻ bestimmt die Hochzahl z die Form des Graphen. Für die Matura sind die ganzen Zahlen außer 0 und z = [[1 | 2]] wichtig. **Wie sehen die Graphen für a = 1 aus?**\n\n[[Klick]]\n\n[[Animation potz]]\n\nZur Erinnerung an die Potenzregeln: x⁻¹ = [[1 | x]], x⁻² = [[1 | x²]] und x[[^1/2]] = √x. Die indirekte Proportionalität aus dem letzten Lernpfad ist also die Potenzfunktion mit z = −1.\n\n[[Bild pot-typen]]\n\n| Hochzahl z | [[+]] Graph und Eigenschaften |\n| 1 | Gerade durch den Ursprung |\n| 2, 4, … (gerade) | U-Form wie eine Parabel, symmetrisch zur y-Achse |\n| 3, 5, … (ungerade) | steigt überall, symmetrisch zum Ursprung |\n| −1, −3, … | zwei Äste im 1. und 3. Quadranten, symmetrisch zum Ursprung |\n| −2, −4, … | zwei Äste über der x-Achse, symmetrisch zur y-Achse |\n| ½ | Wurzelfunktion √x, nur für x ≥ 0 definiert |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].\n> In Worten: Gerade Hochzahl, symmetrisch zur y-Achse. Ungerade Hochzahl, symmetrisch zum Ursprung. Negative Hochzahl, für x = 0 nicht definiert. Für a = 1 geht jeder Graph durch (1 | 1)."
+    "text": "Hier ist a = 1, also f(x) = xᶻ. **Wie verändert die Hochzahl z den Graphen?**\n\n[[Animation potz]]\n\n[[Klick]]\n\nAlle Graphen gehen durch den Punkt (1 | 1), denn 1ᶻ = 1.\n\n[[Klick]]\n\n[[Bild pot-typen]]\n\n**Gerade Hochzahl:** (−2)² = 4 und 2² = 4. Für x und −x kommt derselbe Funktionswert heraus. Der Graph ist symmetrisch zur 2. Achse (y-Achse).\n\n**Ungerade Hochzahl:** (−2)³ = −8 und 2³ = 8. Die Funktionswerte unterscheiden sich nur im Vorzeichen. Der Graph ist symmetrisch zum Ursprung.\n\n**Negative Hochzahl:** x⁻¹ = [[1 | x]] und x⁻² = [[1 | x²]]. Durch 0 kann man nicht dividieren. Der Graph besteht aus zwei Ästen.\n\n**Hochzahl ½:** Das ist die Wurzelfunktion √x. Aus negativen Zahlen kann man in ℝ keine Wurzel ziehen.\n\n[[Klick]]\n\n> **Hochzahl und Graph (a = 1)**\n> | Hochzahl z | Graph |\n> | gerade (2, 4, −2, …) | symmetrisch zur 2. Achse (y-Achse) |\n> | ungerade (1, 3, −1, …) | symmetrisch zum Ursprung |\n> | negativ (−1, −2, …) | zwei Äste, für x = 0 nicht definiert |\n> | [[1 | 2]] | nur für x ≥ 0 definiert |"
    },
    {
     "typ": "aufgaben",
@@ -14753,56 +14757,55 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-pot1-tabelle",
      "m3-pot1-zuord",
      "m3-pot1-luecke",
-     "m3-pot1-faktor"
+     "m3-pot1-faktor",
+     "m3-pot1-buchst"
     ]
    },
    {
     "typ": "text",
-    "titel": "Die Parameter a und b",
-    "text": "Oft kommen zur Potenz noch ein Faktor a und eine Zahl b dazu: f(x) = a · xᶻ + b. **Wie verändern a und b den Graphen?**\n\n[[Klick]]\n\n[[Animation potab]]\n\n| Parameter | Wirkung auf den Graphen von xᶻ |\n| a größer als 1 oder kleiner als −1 | gestreckt, steiler |\n| a zwischen −1 und 1 | gestaucht, flacher |\n| a negativ | zusätzlich an der x-Achse gespiegelt |\n| b positiv | um b nach oben verschoben |\n| b negativ | um den Betrag von b nach unten verschoben |\n\nBei positiver Hochzahl ist f(0) = a · 0ᶻ + b = b: Der Graph schneidet die y-Achse im Punkt (0 | b). Bei negativer Hochzahl gibt es f(0) nicht. Dann kommt der Graph der waagrechten Geraden y = b beliebig nahe.\n\n> **Parameter a und b**\n> ~ f(x) = a · xᶻ + b\n> In Worten: a streckt oder staucht den Graphen in y-Richtung und spiegelt ihn bei a < 0 an der x-Achse. b verschiebt ihn nach oben oder unten.\n\nDas kennst du von den quadratischen Funktionen a · x² + c: Dort heißt die Verschiebung c, in Maturaaufgaben zu Potenzfunktionen meistens b."
+    "titel": "Allgemein: Was bewirken a und b?",
+    "text": "Zur Potenz kommt noch eine Zahl b dazu: f(x) = a · xᶻ + b. **Verändere a und b. Was passiert mit dem Graphen?**\n\n[[Animation potab]]\n\n[[Klick]]\n\n> **Parameter a und b**\n> ~ f(x) = a · xᶻ + b\n> | Parameter | Wirkung |\n> | a > 1 | steiler (gestreckt) |\n> | 0 < a < 1 | flacher (gestaucht) |\n> | a < 0 | zusätzlich an der x-Achse gespiegelt |\n> | b > 0 | nach oben verschoben |\n> | b < 0 | nach unten verschoben |\n> Bei positiver Hochzahl geht der Graph durch (0 | b)."
    },
    {
     "typ": "text",
-    "titel": "a und b bestimmen und deuten",
-    "text": "Eine Pizzeria berechnet den Preis ihrer runden Pizzen aus dem Durchmesser d (in cm): P(d) = a · d² + b (P in €). **Wie findest du a und b aus dem Graphen, und was bedeuten sie?**\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\nDer Graph beginnt bei (0 | 2), also ist b = P(0) = 2. Den Faktor a bestimmst du mit einem zweiten Punkt, zum Beispiel (30 | 11):\n\n~ a · 30² + 2 = 11 | − 2\n~ 900 · a = 9 | : 900\n~ a = 0,01\n\nAlso ist P(d) = 0,01 · d² + 2. Probe mit (40 | 18): 0,01 · 1 600 + 2 = 18.\n\nIm Kontext ist b = 2 € ein Grundpreis, der bei jeder Pizza gleich ist, zum Beispiel für Karton und Arbeit. Der Rest, 0,01 · d², wächst mit d², also mit der Fläche der Pizza. Bei doppeltem Durchmesser ist die Fläche viermal so groß, der Preis aber nur dreimal (P(20) = 6, P(40) = 18), weil der Grundpreis gleich bleibt.\n\n> **a und b bestimmen**\n> Bei positiver Hochzahl ist b = f(0). Den Faktor a findest du, indem du einen zweiten Punkt einsetzt.\n> In Worten: Erst b ablesen, dann einen Punkt einsetzen und nach a lösen."
+    "titel": "a und b aus zwei Punkten",
+    "text": "Eine Pizzeria berechnet den Preis P(d) (in €) aus dem Durchmesser d (in cm) mit P(d) = a · d² + b. Eine Pizza mit 20 cm kostet 6 €, eine mit 40 cm kostet 18 €. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\nBeide Wertepaare einsetzen:\n\n~ P(20) = 6\n~ a · 20² + b = 6\n~ 400 · a + b = 6\n\n~ P(40) = 18\n~ a · 40² + b = 18\n~ 1 600 · a + b = 18\n\n[[Klick]]\n\nDie erste Gleichung von der zweiten subtrahieren, dann fällt b weg:\n\n~ 1 200 · a = 12 | : 1 200\n~ a = 0,01\n\na in die erste Gleichung einsetzen:\n\n~ 400 · 0,01 + b = 6\n~ 4 + b = 6 | − 4\n~ b = 2\n\nDie Funktionsgleichung ist P(d) = 0,01 · d² + 2.\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\n**Bedeutung:** b = 2 ist der Grundpreis in €, der bei jeder Pizza gleich ist. Der Teil 0,01 · d² wächst mit der Fläche der Pizza: Doppelter Durchmesser, vierfacher Wert.\n\n> **a und b bestimmen**\n> Zwei Punkte in f(x) = a · xᶻ + b einsetzen und das Gleichungssystem lösen.\n> Ist der Punkt (0 | b) bekannt, dann hast du b sofort."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Parameter a und b",
     "aufgaben": [
      "m3-pot2-graph",
-     "m3-pot2-luecke",
      "m3-pot2-torte",
+     "m3-pot2-luecke",
      "m3-pot2-2aus5"
     ]
    },
    {
     "typ": "text",
     "titel": "Formeln mit mehreren Größen",
-    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft zum Mittelpunkt der Kurve, die Zentripetalkraft. Für ein Auto mit der Masse m (in kg) und der Geschwindigkeit v (in m/s) auf einer Kreisbahn mit dem Radius r (in m) gilt für diese Kraft (in N):\n\n~ F = [[m · v² | r]]\n\n**Wie hängt F von m, von v und von r ab?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Die festen Größen nennt man Parameter. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist\n\n~ F = [[1 000 · 400 | 100]] = 4 000 N\n\nLässt man nur eine Größe variieren und behält die anderen beiden Werte, entstehen drei Funktionen:\n\n| Variable | [[+]] Funktion und Typ |\n| m | F(m) = 4 · m, linear (Hochzahl 1) |\n| v | F(v) = 10 · v², quadratisch (Hochzahl 2) |\n| r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |\n\n[[Klick]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp:\n> | Variable x kommt vor als | Funktionstyp |\n> | k · x + d | linear |\n> | a · x² | quadratisch |\n> | a : x | indirekt proportional |\n> | a · xᶻ | Potenzfunktion mit Hochzahl z |\n\nFür Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:\n\n[[Bild pot-zentri]]\n\nAn der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:\n\n| Änderung | [[+]] Wirkung auf F |\n| doppelte Masse | doppelte Kraft, 2¹ = 2 |\n| doppelte Geschwindigkeit | vierfache Kraft, 2² = 4 |\n| doppelter Radius | halbe Kraft, 2⁻¹ = 0,5 |\n\n[[Klick]]\n\n> **Faktoren bei Potenzfunktionen**\n> ~ f(k · x) = a · (k · x)ᶻ = kᶻ · f(x)\n> In Worten: Wird die Variable mit k multipliziert, dann wird f(x) = a · xᶻ mit kᶻ multipliziert. Das gilt nur ohne b.\n\nDarum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft."
+    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft F zum Mittelpunkt der Kurve, die Zentripetalkraft:\n\n~ F = [[m · v² | r]]\n\nDabei ist m die Masse, v die Geschwindigkeit und r der Radius der Kurve. **Wie hängt die Kraft von der Geschwindigkeit ab, wenn m = 1 000 kg und r = 100 m fest sind?**\n\n[[Klick]]\n\n~ F(v) = [[1 000 · v² | 100]] = 10 · v²\n\nDas ist eine quadratische Funktion. Je schneller das Auto fährt, desto größer ist die Kraft. Doppelte Geschwindigkeit, vierfache Kraft.\n\n[[Klick]]\n\nGenauso kannst du m oder r als Variable wählen und die anderen Größen festhalten:\n\n[[Bild pot-zentri]]\n\n| Variable | in Worten |\n| m | **linear, Hochzahl 1:** Doppelte Masse, doppelte Kraft. |\n| v | **quadratisch, Hochzahl 2:** Doppelte Geschwindigkeit, vierfache Kraft. |\n| r | **indirekt proportional, Hochzahl −1:** Doppelter Radius, halbe Kraft. |\n\n[[Klick]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest.\n> Die Hochzahl der Variable bestimmt den Funktionstyp. Steht die Variable im Nenner, dann ist die Hochzahl negativ."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Formeln mit mehreren Größen",
     "aufgaben": [
-     "m3-pot3-zentri",
      "m3-fg3-energie",
      "m3-pot3-zylinder",
-     "m3-pot3-pendel",
-     "m3-pot3-lampe"
+     "m3-pot3-lampe",
+     "m3-pot3-pendel"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild pot-typen]]\n\n> **Potenzfunktionen**\n> ~ f(x) = a · xᶻ + b\n> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].\n> In Worten: z bestimmt die Form, a streckt, staucht oder spiegelt, b verschiebt nach oben oder unten.\n\n| Frage | So gehst du vor |\n| Form des Graphen | Hochzahl ansehen: gerade, ungerade, negativ oder ½ |\n| b gesucht (Hochzahl positiv) | b = f(0) ablesen |\n| a gesucht | einen zweiten Punkt einsetzen und nach a lösen |\n| x wird mit k multipliziert (ohne b) | f(x) wird mit kᶻ multipliziert |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten, Hochzahl ablesen |"
+    "text": "[[Bild pot-typen]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ + b\n> In Worten: z bestimmt die Form, a streckt, staucht oder spiegelt, b verschiebt nach oben oder unten.\n\n| Aufgabe | Vorgehen |\n| Form des Graphen | Ist z gerade, ungerade, negativ oder ½? |\n| a und b gesucht | zwei Punkte einsetzen, Gleichungssystem lösen |\n| x wird mit k multipliziert | Bei b = 0 wird f(x) mit kᶻ multipliziert. |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten |\n\n**Typische Fehler:** Mit k statt mit kᶻ multiplizieren (doppelter Radius ist nicht doppeltes Volumen). Bei 2 · x³ zuerst mit 2 multiplizieren statt zuerst zu potenzieren. Bei d² = 25 das Wurzelziehen vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-pot-st-zuord",
-     "m3-fg3-typ",
      "m3-pot-st-faktor",
      "m3-pot-st-ab",
      "m3-pot-st-kurve"
@@ -32098,6 +32101,39 @@ ANIM.iprechteck={unter:'Tanzfläche mit 24 m²: x ist die Breite, y die Länge (
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Breite verändern',los);bt.classList.add('pri');
   mal()}};
 /* ---------- Animation: Parameter a, beide Äste ---------- */
+/* patch236 Anfang */
+ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box){
+  box.classList.add('par');const W=350,H=356,T='▶ c verändern';let c=3,lauf=false,still=false,fertig=false,spur=[];
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const farb=c=>c<4-1e-9?QF_G:c>4+1e-9?QF_R:QF_P;
+  function mal(){const F=lfAx({x0:-0.8,x1:5,y0:-3.6,y1:5.6,ux:50,uy:33,ox:20,oy:328,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;let s=F.s;const D=16-4*c,co=farb(c);
+    const kur=(k,o)=>qfKurve(X,Y,x=>x*x-4*x+k,-0.8,5,-3.6,5.6,Object.assign({c:farb(k),w:3},o||{}));
+    spur.filter(k=>Math.abs(k-c)>1e-9).forEach(k=>s+=kur(k,fertig?{}:{w:1.6,dash:'5 4'}));s+=kur(c);
+    const nst=k=>{if(k<4-1e-9){const w=Math.sqrt(4-k);return [2-w,2+w]}return k>4+1e-9?[]:[2]};
+    s+=ipLab(X,Y,[1,2,3,4],[-3,-2,-1,1,2,3,4,5],12);
+    (fertig?spur:[c]).forEach(k=>nst(k).forEach(x=>s+=fgP(X,Y,[x,0],farb(k),5.5)));
+    if(fertig)[3,4,5].forEach(k=>s+=abT(X(2),Y(k-4)+(k===3?20:-9),'c = '+k,{s:13,c:farb(k)}));
+    const N=nst(c).map(x=>(Math.abs(x*100-Math.round(x*100))<1e-6?'= ':'≈ ')+abZ(x,2));
+    const erg=N.length===2?'D > 0: zwei Nullstellen, x₁ '+N[0]+' und x₂ '+N[1]+'.':N.length?'D = 0: eine Nullstelle, x '+N[0]+'. Der Scheitel liegt auf der x-Achse.':'D < 0: keine Nullstelle. Die Parabel liegt ganz über der x-Achse.';
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = x² − 4 · x + '+abZ(c,1)+'. '+erg)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='c = '+abZ(c,1)+': D = 16 − 4 · '+abZ(c,1)+' = '+abZ(D,1);pf.style.color=co;
+    pd.textContent=fertig?'Grün: D > 0, zwei Nullstellen. Violett: D = 0, eine Nullstelle. Rot: D < 0, keine Nullstelle.':erg}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const S=animSlider(cl,'Parameter c',1,7,0.5,c,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;spur=[];c=+v;bt.textContent=T;mal()});
+  const setC=v=>{still=true;S.set(v);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;spur=[];c=3;setC(3);bt.textContent=T;mal();return}
+    const ende=()=>{c=5;spur=[3,4,5];lauf=false;fertig=true;setC(5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    c=3;spur=[3];setC(3);mal();lauf=true;const t0=performance.now();
+    /* 1,5 s halten, 2 s nach oben, 2 s halten bei D = 0, 2 s nach oben, dann Ende */
+    const weg=t=>t<1.5?3:t<3.5?3+(t-1.5)/2:t<5.5?4:t<7.5?4+(t-5.5)/2:5;
+    const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const t=(z-t0)/1000;if(t>=7.5){ende();return}
+      const n=Math.round(weg(t)*50)/50;if(n!==c){c=n;if(c>=4&&!spur.includes(4))spur.push(4);setC(Math.round(c*2)/2);mal()}requestAnimationFrame(g)};requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
+  mal()}};
+/* patch236 Ende */
 ANIM.ipa={unter:'Hyperbel f(x) = a : x. Rot: der Punkt (1 | a), denn f(1) = a.',init(box){
   box.classList.add('par');const W=350,H=346;let a=6,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
@@ -32238,15 +32274,16 @@ function potMini(o){const F=lfAx({x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,ux:o.ux,uy:o.u
   (o.t||[]).forEach((t,j)=>s+=trTx(o.tx==null?(X(o.x0)+X(o.x1))/2:o.tx,Y(o.y0)+(o.ty||16)+j*15,t,{s:j?11:12,c:j?'#555':'#222',b:!j}));
   return s}
 function potBild(art){let s='';
+  if(art==='tab')return lfPfeilTab(['r in dm','V(r) in l',72],[['1','4,19',56],['2','33,51',62],['3','113,10',66]],[[0,1,'· 2','· 8',LF_R,20],[0,2,'· 3','· 27',LF_G,62]]);
   if(art==='schnee'){const g=150;s+=svgL(10,g,340,g,'#8aa',2);
     [[1,46],[2,128],[3,262]].forEach(([r,cx])=>{const R=r*18;s+=`<circle cx="${cx}" cy="${g-R}" r="${R}" fill="#f4f9fd" stroke="#9bb8d3" stroke-width="2"/>`;
-      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})+trTx(cx,g+36,'V ≈ '+abZ(4.19*r*r*r,1)+' l',{s:12,c:QF_B,b:false})});return s}
-  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','symmetrisch zum Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste über der x-Achse'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
+      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})});return s}
+  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','durch den Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste, beide oben'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
     L.forEach(([z,t1,t2],j)=>{const c=j%2,r=Math.floor(j/2);s+=potMini({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:124+r*158,k:[{a:1,z}],p:[[1,1]],t:[t1,t2],tx:12+c*176+72})});return s}
   if(art==='pizza'){const F=lfAx({x0:0,x1:45,y0:0,y1:25,ux:6.6,uy:9.6,ox:30,oy:270,gx:5,gy:1,lx:10,ly:5,xn:'d in cm',yn:'P in €',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,30,11,QF_R)+ipFuehr(X,Y,40,18,QF_P);
+    s+=ipFuehr(X,Y,20,6,QF_R)+ipFuehr(X,Y,40,18,QF_P);
     s+=qfKurve(X,Y,d=>0.01*d*d+2,0,45,0,25,{c:QF_B});
-    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[30,11],QF_R,5.5)+fgP(X,Y,[40,18],QF_P,5.5);return s}
+    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[20,6],QF_R,5.5)+fgP(X,Y,[40,18],QF_P,5.5)+abT(X(0)+12,Y(2)-12,'(0 | 2)',{s:12,c:QF_G,a:'start'})+abT(X(20)-8,Y(6)-12,'(20 | 6)',{s:12,c:QF_R,a:'end'})+abT(X(40)-8,Y(18)-12,'(40 | 18)',{s:12,c:QF_P,a:'end'});return s}
   if(art==='zentri'){const M=[['m','F(m)','linear',1],['v','F(v)','quadratisch',2],['r','F(r)','indirekt prop.',-1]];
     M.forEach(([n,t1,t2,z],j)=>{s+=potMini({x0:0,x1:2.6,y0:0,y1:2.8,ux:34,uy:34,ox:16+j*116,oy:122,ty:38,xn:n,yn:'F',k:[{a:1,z}],t:[t1,t2],tx:16+j*116+44})});return s}
   if(art==='t-zuord'){const L=[[2,2,'A'],[-1,3,'B'],[1,-2,'C'],[1,0.5,'D']];
@@ -33239,10 +33276,11 @@ const BILDER={
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
  /* M3 Potenzfunktionen (patch159) */
- 'pot-schnee':{w:350,h:196,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm. Volumen etwa 4,2 l, 33,5 l und 113,1 l.',svg:()=>potBild('schnee')},
- 'pot-typen':{w:350,h:478,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
- 'pot-pizza':{w:350,h:300,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 11 € für 30 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
- 'pot-zentri':{w:350,h:186,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
+ 'pot-tab':{w:264,h:236,neben:true,alt:'Tabelle r = 1, 2, 3 (in dm) und V(r) = 4,19, 33,51, 113,10 (in Liter). Pfeile von r = 1 aus: r mal 2, dann V mal 8 (rot); r mal 3, dann V mal 27 (grün).',svg:()=>potBild('tab')},
+ 'pot-schnee':{w:350,h:180,neben:true,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm.',svg:()=>potBild('schnee')},
+ 'pot-typen':{w:350,h:478,neben:true,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
+ 'pot-pizza':{w:350,h:300,neben:true,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 6 € für 20 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
+ 'pot-zentri':{w:350,h:186,neben:true,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
  'pot-t-zuord':{w:350,h:296,alt:'Vier Graphen A bis D von Potenzfunktionen in je einem Koordinatensystem von −2 bis 2.',svg:()=>potBild('t-zuord')},
  'pot-t-graph':{w:350,h:320,alt:'Graph einer Funktion f(x) = a · x³ + b in einem Raster mit Einheiten von 1.',svg:()=>potBild('t-graph')},
  'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
@@ -35368,6 +35406,7 @@ const SK_FOTO = {
   fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
   qfabc: { neben: true, t: 'f(x) = x² − 4 · x + 3: rot der Scheitel (2 | −1), grün der Schnittpunkt (0 | 3) mit der y-Achse.' },
+  qfanzahl: { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, neben: true, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
   ipa: { k: ['▶ a verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
@@ -35396,8 +35435,8 @@ const SK_FOTO = {
   potpot: { ms: 200, t: 'Zwei Reihen mit je 3 Faktoren sind 3 · 2 = 6 Faktoren. Darum werden die Hochzahlen multipliziert.' },
   potprodukt: { k: ['▶ Ordnen'], ms: 200, t: 'Geordnet: Die 3 und das x kommen beide zweimal vor.' },
   pimessen: { k: ['1. Durch', '2. Maß', '3. Maß', '4. Ver'], neben: true, ms: 200, t: 'Der Durchmesser passt gut 3-mal auf den Umfang.' },
-  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
-  potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
+  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, neben: true, t: 'f(x) = xᶻ, hier z = 3. In Lumo kannst du z verändern.' },
+  potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
