@@ -1147,27 +1147,11 @@ Dann nimmt man 3 statt 2: mal 3, mal 9, mal 27, ein Drittel.
 | 100 km | 90 € |
 | 200 km | 140 € |
 
-Nein. Die Grundgebühr zahlt man nur einmal. Die Regel gilt nur bei Produkten und Brüchen, nicht bei einer Summe.""")
+Nein. Die Grundgebühr zahlt man nur einmal. Die Regel gilt nur bei Produkten und Brüchen, nicht bei einer Summe.
 
-T('Zwei Größen ändern sich', """Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**
+**Zwei Änderungen auf einmal** kann man multiplizieren: Wird bei A = a · b die Seite a verdoppelt und b halbiert, bleibt A gleich, denn 2 · [[1 | 2]] = 1.""")
 
-[[Klick]]
-
-~ neue Fläche = 2a · [[b | 2]] = a · b
-
-Sie bleibt gleich.
-
-**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**
-
-[[Klick]]
-
-Schreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.
-
-~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5
-
-Die Energie des Lkw ist 2,5-mal so groß.""")
-
-A('Übung 3: Formeln deuten', ['m2-fo3-faktor', 'm2-fo3-luecke', 'm2-fo3-pizza', 'm2-fo3-lkw'])
+A('Übung 3: Formeln deuten', ['m2-fo3-faktor', 'm2-fo3-pizza'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild fo-kette]]
 
@@ -1200,9 +1184,9 @@ T('Worum geht es?', """Ein Lift trägt höchstens 450 kg. Du wiegst 80 kg, und
 
 [[Klick]]
 
-Für die Kisten bleiben 450 − 80 = 370 kg. Und 370 : 30 = 12,33…
+Für die Kisten bleiben 450 − 80 = 370 kg. Und [[370 | 30]] = 12,33…
 
-Du darfst also höchstens **12** Kisten mitnehmen. Gerundet wird hier nicht nach der üblichen Regel: Auch bei 12,9 wären es nur 12.
+Du darfst also höchstens **12** Kisten mitnehmen. Auch bei 12,9 wären es nur 12.
 
 [[Klick]]
 

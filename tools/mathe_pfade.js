@@ -1319,21 +1319,14 @@
    {
     "typ": "text",
     "titel": "Aus der Formel ablesen",
-    "text": "> **Eine Größe wird verdoppelt, alles andere bleibt gleich**\n> | So steht sie da | [[+]] Ergebnis |\n> | als Faktor: s = v · t | verdoppelt |\n> | im Quadrat: A = r² · π | mal 2² = 4 |\n> | hoch 3: V = a³ | mal 2³ = 8 |\n> | im Nenner: t = [[s | v]] | halbiert |\n\n**Und wenn man verdreifacht?**\n\n[[Klick]]\n\nDann nimmt man 3 statt 2: mal 3, mal 9, mal 27, ein Drittel.\n\n[[Klick]]\n\n**Vorsicht Falle:** Das Mietauto kostet K = 0,5 · n + 40. Verdoppeln sich die Kosten, wenn man doppelt so weit fährt?\n\n[[Klick]]\n\n| n | [[+]] K |\n| 100 km | 90 € |\n| 200 km | 140 € |\n\nNein. Die Grundgebühr zahlt man nur einmal. Die Regel gilt nur bei Produkten und Brüchen, nicht bei einer Summe."
-   },
-   {
-    "typ": "text",
-    "titel": "Zwei Größen ändern sich",
-    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+    "text": "> **Eine Größe wird verdoppelt, alles andere bleibt gleich**\n> | So steht sie da | [[+]] Ergebnis |\n> | als Faktor: s = v · t | verdoppelt |\n> | im Quadrat: A = r² · π | mal 2² = 4 |\n> | hoch 3: V = a³ | mal 2³ = 8 |\n> | im Nenner: t = [[s | v]] | halbiert |\n\n**Und wenn man verdreifacht?**\n\n[[Klick]]\n\nDann nimmt man 3 statt 2: mal 3, mal 9, mal 27, ein Drittel.\n\n[[Klick]]\n\n**Vorsicht Falle:** Das Mietauto kostet K = 0,5 · n + 40. Verdoppeln sich die Kosten, wenn man doppelt so weit fährt?\n\n[[Klick]]\n\n| n | [[+]] K |\n| 100 km | 90 € |\n| 200 km | 140 € |\n\nNein. Die Grundgebühr zahlt man nur einmal. Die Regel gilt nur bei Produkten und Brüchen, nicht bei einer Summe.\n\n**Zwei Änderungen auf einmal** kann man multiplizieren: Wird bei A = a · b die Seite a verdoppelt und b halbiert, bleibt A gleich, denn 2 · [[1 | 2]] = 1."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Formeln deuten",
     "aufgaben": [
      "m2-fo3-faktor",
-     "m2-fo3-luecke",
-     "m2-fo3-pizza",
-     "m2-fo3-lkw"
+     "m2-fo3-pizza"
     ]
    },
    {
@@ -1365,7 +1358,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Lift trägt höchstens 450 kg. Du wiegst 80 kg, und jede Kiste wiegt 30 kg. **Wie viele Kisten darfst du auf einmal mitnehmen?**\n\n[[Klick]]\n\nFür die Kisten bleiben 450 − 80 = 370 kg. Und 370 : 30 = 12,33…\n\nDu darfst also höchstens **12** Kisten mitnehmen. Gerundet wird hier nicht nach der üblichen Regel: Auch bei 12,9 wären es nur 12.\n\n[[Klick]]\n\nErlaubt sind auch 3 oder 7 Kisten. Es gibt nicht nur eine Lösung, sondern viele. Darum steht hier keine Gleichung, sondern eine **Ungleichung**:\n\n~ 80 + 30 · x ≤ 450\n\n**Wo kommt das bei der Matura vor?** Zu AG 2.4 gibt es Typ-1-Aufgaben: Ungleichungen aufstellen, lösen, als Intervall angeben und im Kontext deuten."
+    "text": "Ein Lift trägt höchstens 450 kg. Du wiegst 80 kg, und jede Kiste wiegt 30 kg. **Wie viele Kisten darfst du auf einmal mitnehmen?**\n\n[[Klick]]\n\nFür die Kisten bleiben 450 − 80 = 370 kg. Und [[370 | 30]] = 12,33…\n\nDu darfst also höchstens **12** Kisten mitnehmen. Auch bei 12,9 wären es nur 12.\n\n[[Klick]]\n\nErlaubt sind auch 3 oder 7 Kisten. Es gibt nicht nur eine Lösung, sondern viele. Darum steht hier keine Gleichung, sondern eine **Ungleichung**:\n\n~ 80 + 30 · x ≤ 450\n\n**Wo kommt das bei der Matura vor?** Zu AG 2.4 gibt es Typ-1-Aufgaben: Ungleichungen aufstellen, lösen, als Intervall angeben und im Kontext deuten."
    },
    {
     "typ": "text",
