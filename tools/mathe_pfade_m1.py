@@ -1910,13 +1910,13 @@ T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt
 
 | Name | Lage |
 | Katheten | die beiden Seiten am rechten Winkel |
-| Hypotenuse | gegenüber vom rechten Winkel |
+| Hypotenuse | gegenüber vom rechten Winkel = **längste Seite** |
 
-**Welche der drei Seiten ist immer die längste?**
+**Warum ist die Hypotenuse immer die längste Seite?**
 
 [[Klick]]
 
-Die Hypotenuse. Sie liegt dem größten Winkel gegenüber.
+In jedem Dreieck liegt die längste Seite dem größten Winkel gegenüber. Hier ist das der rechte Winkel, denn die beiden anderen Winkel sind spitz.
 
 **Wie groß sind die beiden spitzen Winkel zusammen?**
 
