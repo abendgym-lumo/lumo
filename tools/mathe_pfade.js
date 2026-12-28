@@ -382,7 +382,7 @@
   "id": "v-m1-terme",
   "m": 1,
   "v": 1,
-  "neu": "Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen (Animation), zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.",
+  "neu": "Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen, zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.",
   "titel": "Terme aufstellen und vereinfachen",
   "beschr": "Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen (AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -419,7 +419,7 @@
    {
     "typ": "text",
     "titel": "Zwei Terme, derselbe Wert?",
-    "text": "**Ist 3x + 2 dasselbe wie 5x?** Jemand macht die Probe mit x = 1 und bekommt beide Male 5.\n\n[[Klick]]\n\n[[Animation termwert]]\n\nFür x = 1 ist der Wert zufällig gleich. Für x = 2 kommt einmal 8 heraus und einmal 10. Die beiden Terme sind also **nicht** gleichwertig.\n\n> **Äquivalente Terme**\n> Zwei Terme heißen **äquivalent** (gleichwertig), wenn sie für jede Zahl, die man einsetzt, denselben Wert haben.\n> Eine einzige Zahl mit verschiedenen Werten genügt als Gegenbeispiel.\n\n**Reicht eine Probe mit x = 1 als Beweis, dass zwei Terme äquivalent sind?**\n\n[[Klick]]\n\nNein. Eine Probe kann nur zeigen, dass etwas falsch ist. Nimm dafür besser eine Zahl wie 2 oder 10, nicht 0 oder 1. Sicher bist du erst durch Umformen."
+    "text": "**Ist 3x + 2 dasselbe wie 5x?** Jemand macht die Probe mit x = 1 und bekommt beide Male 5.\n\n[[Klick]]\n\n| x | [[+]] 3x + 2 | [[+]] 5x |\n| 1 | 3 · 1 + 2 = 5 | 5 · 1 = 5 |\n| 2 | 3 · 2 + 2 = 8 | 5 · 2 = 10 |\n\nFür x = 1 ist der Wert zufällig gleich, für x = 2 nicht mehr. Die beiden Terme sind also **nicht** gleichwertig.\n\n> **Äquivalente Terme**\n> Zwei Terme heißen **äquivalent** (gleichwertig), wenn sie für jede Zahl, die man einsetzt, denselben Wert haben.\n> Eine einzige Zahl mit verschiedenen Werten genügt als Gegenbeispiel.\n\n**Reicht eine Probe mit x = 1 als Beweis, dass zwei Terme äquivalent sind?**\n\n[[Klick]]\n\nNein. Eine Probe kann nur zeigen, dass etwas falsch ist. Nimm dafür besser eine Zahl wie 2 oder 10, nicht 0 oder 1. Sicher bist du erst durch Umformen."
    },
    {
     "typ": "text",

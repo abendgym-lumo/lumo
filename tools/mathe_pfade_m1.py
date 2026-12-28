@@ -1007,7 +1007,7 @@ PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Im Balken
 
 # ---------------------------------------------------------------------------
 # 5  Terme (AG 1.2, AG 2.1, Matura-Kern)
-#    Animation termwert (zwei Terme als Streifen), Merkbox-Skizze mb-klam. Herausheben und binomische Formeln kommen in M2, Lernpfad 5.
+#    Merkbox-Skizze mb-klam. Animation termwert am 28.12. auf Wunsch von Johannes entfernt. Herausheben und binomische Formeln kommen in M2, Lernpfad 5.
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Ein Fitnessstudio verlangt einmal 30 € für die Anmeldung und dann 25 € pro Monat. **Wie viel zahlst du insgesamt für 4 Monate, für 10 Monate und für x Monate?**
@@ -1120,9 +1120,11 @@ T('Zwei Terme, derselbe Wert?', """**Ist 3x + 2 dasselbe wie 5x?** Jemand macht 
 
 [[Klick]]
 
-[[Animation termwert]]
+| x | [[+]] 3x + 2 | [[+]] 5x |
+| 1 | 3 · 1 + 2 = 5 | 5 · 1 = 5 |
+| 2 | 3 · 2 + 2 = 8 | 5 · 2 = 10 |
 
-Für x = 1 ist der Wert zufällig gleich. Für x = 2 kommt einmal 8 heraus und einmal 10. Die beiden Terme sind also **nicht** gleichwertig.
+Für x = 1 ist der Wert zufällig gleich, für x = 2 nicht mehr. Die beiden Terme sind also **nicht** gleichwertig.
 
 > **Äquivalente Terme**
 > Zwei Terme heißen **äquivalent** (gleichwertig), wenn sie für jede Zahl, die man einsetzt, denselben Wert haben.
@@ -1246,7 +1248,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin.""")
 
 A('Selbsttest', ['m1-te-st-positiv', 'm1-te-st-museum', 'm1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
-PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen (Animation), zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.',
+PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen, zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.',
               'titel': 'Terme aufstellen und vereinfachen',
               'beschr': 'Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen '
                         '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
