@@ -1504,7 +1504,7 @@
    {
     "typ": "text",
     "titel": "Im Raum und im Koordinatensystem",
-    "text": "**Passt eine 13 m lange Stange in einen Raum mit 12 m Länge, 4 m Breite und 3 m Höhe?** Die längste Strecke geht quer durch den Raum.\n\n[[Klick]]\n\n[[Bild py-quader]]\n\nMan rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:\n\n~ e² = 12² + 4² = 144 + 16 = 160\n~ d² = e² + 3² = 160 + 9 = 169 | √\n~ d = 13\n\nSie passt genau hinein.\n\n> **Raumdiagonale im Quader**\n> ~ d = √(a² + b² + c²)\n\n[[Klick]]\n\n**Wie weit sind P(2 | 1) und Q(6 | 4) voneinander entfernt?**\n\n[[Klick]]\n\n[[Bild py-punkte]]\n\nDie Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.\n\n~ √(4² + 3²) = √(16 + 9) = √25 = 5\n\nGenau so berechnet man später die Länge eines Vektors."
+    "text": "**Passt eine 13 m lange Stange in einen Raum mit 12 m Länge, 4 m Breite und 3 m Höhe?** Die längste Strecke geht quer durch den Raum.\n\n[[Klick]]\n\n[[Bild py-quader]]\n\nMan rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:\n\n~ e² = 12² + 4² = 144 + 16 = 160\n~ d² = e² + 3² = 160 + 9 = 169 | √\n~ d = 13\n\nSie passt genau hinein.\n\n> **Raumdiagonale**\n> Quader:\n> ~ d = √(a² + b² + c²)\n> Würfel:\n> ~ d = √(a² + a² + a²) = a · √3\n\n[[Klick]]\n\n**Wie weit sind P(2 | 1) und Q(6 | 4) voneinander entfernt?**\n\n[[Klick]]\n\n[[Bild py-punkte]]\n\nDie Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.\n\n~ √(4² + 3²) = √(16 + 9) = √25 = 5\n\nGenau so berechnet man später die Länge eines Vektors."
    },
    {
     "typ": "aufgaben",
@@ -1518,7 +1518,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild mb-pyth]]\n\n| Gesucht | Formel |\n| Hypotenuse | c = √(a² + b²) |\n| Kathete | a = √(c² − b²) |\n| Diagonale im Rechteck | d = √(a² + b²) |\n| Diagonale im Quadrat | d = a · √2 |\n\n**Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.\n\n**Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.\n\n**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen, denn √(9 + 16) = 5 und nicht 3 + 4; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden."
+    "text": "[[Bild mb-pyth]]\n\n| Gesucht | Formel |\n| Hypotenuse | c = √(a² + b²) |\n| Kathete | a = √(c² − b²) |\n| Diagonale im Rechteck | d = √(a² + b²) |\n| Diagonale im Quadrat | d = a · √2 |\n| Raumdiagonale im Quader | d = √(a² + b² + c²) |\n| Raumdiagonale im Würfel | d = a · √3 |\n\n**Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.\n\n**Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.\n\n**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen, denn √(9 + 16) = 5 und nicht 3 + 4; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden."
    },
    {
     "typ": "aufgaben",

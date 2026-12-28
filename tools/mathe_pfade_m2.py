@@ -1534,8 +1534,11 @@ Man rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:
 
 Sie passt genau hinein.
 
-> **Raumdiagonale im Quader**
+> **Raumdiagonale**
+> Quader:
 > ~ d = √(a² + b² + c²)
+> Würfel:
+> ~ d = √(a² + a² + a²) = a · √3
 
 [[Klick]]
 
@@ -1560,6 +1563,8 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-pyth]]
 | Kathete | a = √(c² − b²) |
 | Diagonale im Rechteck | d = √(a² + b²) |
 | Diagonale im Quadrat | d = a · √2 |
+| Raumdiagonale im Quader | d = √(a² + b² + c²) |
+| Raumdiagonale im Würfel | d = a · √3 |
 
 **Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.
 
