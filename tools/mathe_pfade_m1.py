@@ -417,6 +417,27 @@ Drittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, den
 > ~ [[a | c]] − [[b | c]] = [[a − b | c]]
 > In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.
 
+[[Klick]]
+
+**Wie findest du immer einen gemeinsamen Nenner, zum Beispiel bei [[2 | 3]] + [[1 | 5]]?**
+
+[[Klick]]
+
+Multipliziere die beiden Nenner: 3 · 5 = 15. Jeder Bruch wird mit dem Nenner des anderen erweitert:
+
+~ [[2 | 3]] + [[1 | 5]] = [[2 · 5 | 3 · 5]] + [[1 · 3 | 5 · 3]]
+~ = [[10 + 3 | 15]]
+~ = [[13 | 15]]
+
+> **Verschiedene Nenner**
+> ~ [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]]
+> ~ [[a | b]] − [[c | d]] = [[a · d − c · b | b · d]]
+> In Worten: Multipliziere jeden Zähler mit dem Nenner des anderen Bruchs. Unten steht Nenner mal Nenner. (b und d sind nicht 0.)
+
+Das klappt immer. Oft gibt es einen kleineren gemeinsamen Nenner, dann bleiben die Zahlen klein: Bei [[3 | 4]] und [[1 | 6]] genügt 12 statt 24.
+
+[[Klick]]
+
 **Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**
 
 [[Klick]]
@@ -552,6 +573,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
+| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |
 | mal | oben mal oben, unten mal unten |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
@@ -559,7 +581,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
