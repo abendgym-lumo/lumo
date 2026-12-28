@@ -975,20 +975,18 @@ T('Worum geht es?', """Mia leiht sich in der Stadt einen E-Scooter. Das Freischa
 
 [[Animation lfscooter]]
 
-Nach 10 Minuten zahlt Mia 1 € + 10 · 0,25 € = 3,50 €. Jede Minute kommt gleich viel dazu, nämlich 0,25 €. In einer Tabelle rechnet man das bequem weiter:
+Nach 10 Minuten zahlt Mia 1 € + 10 · 0,25 € = 3,50 €. Jede Minute kommt gleich viel dazu:
 
-| Zeit x in min | 0 | 1 | 2 | 3 | 10 | 20 |
-| Kosten K(x) in € | 1 | 1,25 | 1,50 | 1,75 | 3,50 | 6 |
+| Zeit x in min | 0 | 1 | 2 | 3 | 10 |
+| Kosten K(x) in € | 1 | 1,25 | 1,50 | 1,75 | 3,50 |
 
-Eine Minute mehr kostet 0,25 € mehr, zehn Minuten mehr kosten 10 · 0,25 € = 2,50 € mehr. Nach x Minuten zahlt Mia
+Nach x Minuten zahlt sie
 
 ~ K(x) = 0,25 · x + 1
 
-**Und zurück: Mia hat noch 5 € Guthaben. Freischalten 1 €, 0,25 € pro Minute: Wie lange kann sie fahren?**
+**Mia hat 5 € Guthaben. Wie lange kann sie fahren?**
 
 [[Klick]]
-
-Nach dem Freischalten bleiben 4 €. Das reicht für 4 : 0,25 = 16 Minuten. Mit der Gleichung:
 
 ~ 0,25 · x + 1 = 5 | − 1
 ~ 0,25 · x = 4 | : 0,25
@@ -996,30 +994,22 @@ Nach dem Freischalten bleiben 4 €. Das reicht für 4 : 0,25 = 16 Minuten. Mit 
 
 Mia kann 16 Minuten fahren.
 
-Eine Funktion wie K heißt **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 allgemein bedeuten. Du erkennst lineare Funktionen in jeder Darstellung, zeichnest ihre Graphen und stellst ihre Gleichung auf.""")
+Eine Funktion wie K heißt **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt.""")
 
-T('Vier Darstellungen', """Mias Tarif kann man auf vier Arten beschreiben:
+T('Vier Darstellungen', """Mias Tarif kann man in Worten, als Tabelle, als Gleichung und als Graph beschreiben. **Woran erkennt man in jeder Darstellung, dass eine Funktion linear ist?**
 
-| Darstellung | Mias E-Scooter |
-| in Worten | Freischalten 1 €, dazu 0,25 € pro Minute |
-| als Tabelle | x = 0, 1, 2, 3 ergibt K(x) = 1; 1,25; 1,50; 1,75 |
-| als Gleichung | K(x) = 0,25 · x + 1 |
-| als Graph | siehe Bild |
+[[Klick]]
 
 [[Bild lf-scooter]]
 
-Wir rechnen so, als würde Mia auch für einen Teil einer Minute genau den passenden Anteil zahlen. Dann liegen alle Punkte auf einer Geraden, die bei x = 0 beginnt.
-
-**Woran erkennt man in jeder Darstellung, dass eine Funktion linear ist?**
-
-[[Klick]]
+Jede Minute kommt gleich viel dazu, darum liegen alle Punkte auf einer Geraden.
 
 > **Lineare Funktion erkennen**
 > | Darstellung | Woran man sie erkennt |
 > | in Worten | pro Einheit von x immer gleich viel dazu oder weg |
 > | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |
-> | Graph | eine Gerade, aber keine senkrechte |
 > | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |
+> | Graph | eine Gerade, aber keine senkrechte |
 
 **Kurz nachgedacht:** Gehört diese Tabelle zu einer linearen Funktion?
 
@@ -1028,64 +1018,64 @@ Wir rechnen so, als würde Mia auch für einen Teil einer Minute genau den passe
 
 [[Klick]]
 
-Ja! Die Schritte bei x sind verschieden groß, darum muss man genau hinschauen:
+Ja. Die Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:
 
 | Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |
-| von 0 auf 2: + 2 | von 1 auf 5: + 4 | 4 : 2 = 2 |
-| von 2 auf 3: + 1 | von 5 auf 7: + 2 | 2 : 1 = 2 |
-| von 3 auf 6: + 3 | von 7 auf 13: + 6 | 6 : 3 = 2 |
+| von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |
+| von 2 auf 3: + 1 | von 5 auf 7: + 2 | [[2 | 1]] = 2 |
+| von 3 auf 6: + 3 | von 7 auf 13: + 6 | [[6 | 3]] = 2 |
 
 [[Klick]]
 
-Pro Einheit von x kommen immer 2 dazu. Die Funktion ist linear, es ist f(x) = 2 · x + 1.""")
+Pro Einheit von x kommen immer 2 dazu, und bei x = 0 beginnt die Tabelle mit 1. Also ist f(x) = 2 · x + 1.""")
 
 T('Der Startwert d', """Mias Tarif: K(x) = 0,25 · x + 1. Setz x = 0 ein. **Was bedeutet das Ergebnis für Mia?**
 
 [[Klick]]
 
+[[Bild lf-d]]
+
 ~ K(0) = 0,25 · 0 + 1 = 1
 
 Nach 0 Minuten zahlt Mia schon 1 €: Das ist das Freischalten. Im Graphen ist das der Punkt (0 | 1) auf der senkrechten Achse.
 
-[[Bild lf-d]]
-
-Allgemein steht bei f(x) = k · x + d die Zahl d am Ende. Für x = 0 fällt k · x weg, übrig bleibt f(0) = d.
-
 > **Startwert d**
 > Bei f(x) = k · x + d gilt
 > ~ d = f(0)
-> d ist der Funktionswert an der Stelle 0. Der Graph schneidet die senkrechte Achse (2. Achse) im Punkt (0 | d). Darum heißt d auch Achsenabschnitt.""")
+> Der Graph schneidet die senkrechte Achse im Punkt (0 | d). Darum heißt d auch Achsenabschnitt.""")
 
 T('Die Steigung k', """Mias Tarif: K(x) = 0,25 · x + 1. **Um wie viel wird die Fahrt mit jeder weiteren Minute teurer? Wo sieht man das im Graphen?**
 
 [[Klick]]
 
-Jede Minute kostet 0,25 €. Geht man im Graphen 1 nach rechts, geht es 0,25 nach oben. Dieses kleine Dreieck heißt **Steigungsdreieck**. Ist seine waagrechte Seite 1 lang, sieht man k sofort.
-
 [[Bild lf-k-scooter]]
 
-Ein größeres Steigungsdreieck ist leichter zu zeichnen und abzulesen, zum Beispiel 4 nach rechts und 1 nach oben. Auch daraus erhält man k:
+Jede Minute kostet 0,25 €. Geht man im Graphen 1 nach rechts, geht es 0,25 nach oben. Dieses Dreieck heißt **Steigungsdreieck**.
+
+Ein größeres Steigungsdreieck ist leichter abzulesen, zum Beispiel 4 nach rechts und 1 nach oben:
 
 ~ k = [[1 | 4]] = 0,25
 
-Steigung = Höhe durch Breite, auf Englisch kurz „rise over run“.
+Steigung ist Höhe durch Breite, auf Englisch „rise over run“.
 
-Zehn Minuten länger fahren kostet 10 · 0,25 € = 2,50 € mehr. Es gilt also K(x + 10) = K(x) + 10 · 0,25.
+**Um wie viel teurer sind 10 Minuten mehr?**
 
-**Einheiten:** k = 0,25 € pro Minute, d = 1 €.
+[[Klick]]
 
-Die Breite eines Steigungsdreiecks heißt Δx, die Höhe Δf (gelesen „Delta x“ und „Delta f“). Δ ist das griechische D und steht für Differenz.
+~ K(x + 10) = K(x) + 10 · 0,25
 
-[[Bild lf-allg]]
+Zehn Minuten mehr kosten 2,50 € mehr, egal wie lange Mia schon gefahren ist.
 
 > **Steigung k**
+> [[Bild lf-allg]]
 > Wird x um 1 größer, ändert sich f(x) um k:
 > ~ f(x + 1) = f(x) + k
 > Wird x um h größer, ändert sich f(x) um h · k:
 > ~ f(x + h) = f(x) + h · k
-> Aus einem beliebigen Steigungsdreieck mit der Breite Δx und der Höhe Δf:
+> Steigungsdreieck mit Breite Δx und Höhe Δf:
 > ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]
-> In Worten: Steigung = Änderung der Funktionswerte durch Änderung der x-Werte. Steigt der Graph, ist k positiv, fällt er, ist k negativ.""")
+
+Δ (gelesen „Delta“) ist das griechische D und steht für Differenz.""")
 
 T('Was bewirken k und d?', """In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**
 
@@ -1097,75 +1087,76 @@ T('Was bewirken k und d?', """In der Animation kannst du k und d verändern. Sta
 > | Parameter | Wirkung auf den Graphen |
 > | k > 0 | Der Graph steigt. |
 > | k < 0 | Der Graph fällt. |
-> | k = 0 | Der Graph ist waagrecht, f(x) = d ist eine konstante Funktion. |
-> | k weit weg von 0 | Je weiter k von 0 entfernt ist, desto steiler ist der Graph. |
-> | d | Ändert man d, wird der Graph nach oben oder unten verschoben. Die Steigung bleibt gleich. |
+> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |
+> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |
+> | d ändern | Der Graph wird nach oben oder unten verschoben. |
 
 **Zurück zu Mia:** Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**
 
 [[Klick]]
 
-Er beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn 0,3 > 0,25: Jede Minute kostet dort mehr.
-
 [[Bild lf-anbieter]]
 
-Die beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Davor liegt K₂ unter K, kurze Fahrten sind beim zweiten Anbieter billiger.
+Er beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn jede Minute kostet dort mehr.
 
-**Und eine senkrechte Gerade wie x = 3?** Sie ist kein Graph einer Funktion: Zur Stelle 3 gehörten unendlich viele Funktionswerte. Eine Funktion ordnet aber jedem x genau einen Wert zu.""")
+Die beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Kürzere Fahrten sind beim zweiten Anbieter billiger.""")
 
-A('Übung 1: Lineare Funktionen erkennen, k und d', ['m3-lf1-kd', 'm3-lf1-tabelle', 'm3-lf1-erkennen', 'm3-lf1-graph', 'm3-lf1-wirkung'])
+A('Übung 1: Lineare Funktionen erkennen, k und d', ['m3-lf1-kd', 'm3-lf1-tabelle', 'm3-lf1-erkennen', 'm3-lf1-graph'])
 
-T('Graphen zeichnen und Schnittpunkte mit den Achsen', """Zeichne den Graphen von f(x) = −0,75 · x + 3 ohne Wertetabelle. **Wo schneidet er die beiden Achsen?**
+T('Graphen zeichnen und Schnittpunkte mit den Achsen', """**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 3 ohne Wertetabelle?**
 
 [[Klick]]
 
-| Schritt | Vorgehen bei f(x) = −0,75 · x + 3 |
-| 1 | d = 3: Den Punkt (0 | 3) auf der senkrechten Achse einzeichnen. |
-| 2 | k = −0,75 = −[[3 | 4]]: Vom Punkt (0 | 3) aus 4 nach rechts und 3 nach unten. So kommt man zum Punkt (4 | 0). |
-| 3 | Die Gerade durch beide Punkte zeichnen. |
-
 [[Bild lf-zeichnen]]
 
-Den Schnittpunkt mit der senkrechten Achse kennt man schon: (0 | 3), denn dort ist x = 0. Der Schnittpunkt mit der waagrechten Achse liegt dort, wo f(x) = 0 ist. Diese Stelle heißt **Nullstelle**. Rechnerisch:
+| Schritt | bei f(x) = −0,75 · x + 3 |
+| Startpunkt | d = 3, also (0 | 3) |
+| Steigungsdreieck | k = −0,75 = −[[3 | 4]], also 4 nach rechts und 3 nach unten |
+| Gerade | durch beide Punkte |
+
+**Wo schneidet der Graph die waagrechte Achse?**
+
+[[Klick]]
+
+Dort ist f(x) = 0. Diese Stelle heißt **Nullstelle**:
 
 ~ −0,75 · x + 3 = 0 | − 3
 ~ −0,75 · x = −3 | : (−0,75)
 ~ x = 4
 
-Die Nullstelle ist x = 4, der Schnittpunkt mit der waagrechten Achse N = (4 | 0). Das passt zum Bild.
+Der Graph schneidet die waagrechte Achse im Punkt N = (4 | 0).
 
 > **Schnittpunkte mit den Achsen**
-> Mit der senkrechten Achse (2. Achse): x = 0 einsetzen. Man erhält den Punkt (0 | d).
-> Mit der waagrechten Achse (1. Achse): f(x) = 0 setzen und nach x lösen. Diese Stelle x heißt Nullstelle.
-> Merkhilfe: Ein Punkt auf der 2. Achse hat die 1. Koordinate 0, ein Punkt auf der 1. Achse hat die 2. Koordinate 0.
+> | Achse | Rechnung |
+> | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |
+> | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |
 
-**Mit Technologie:** In GeoGebra rechnest du im CAS-Fenster Löse(−0.75x + 3 = 0, x) (englisch Solve) und erhältst x = 4. Am TI-Nspire liefert solve(−0.75x + 3 = 0, x) dasselbe. Zum Zeichnen gibst du in GeoGebra f(x) = −0.75x + 3 ein, am TI-Nspire auf einer Graphs-Seite f1(x) = −0.75x + 3. Achtung: Beide verwenden den Dezimalpunkt statt des Kommas.""")
+**Mit Technologie:** Löse(−0.75x + 3 = 0, x) im CAS von GeoGebra oder solve(−0.75x + 3 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt.""")
 
 T('Funktionsgleichung aufstellen', """Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**
 
 [[Klick]]
 
-Zuerst k: Die Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. Das Steigungsdreieck zwischen ihnen ist 8 breit und 2 hoch:
-
 [[Bild lf-zwei]]
+
+Die Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:
 
 ~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25
 
-Dann d: Einen Punkt einsetzen, zum Beispiel P = (6 | 2,5):
+**Dann d:** P = (6 | 2,5) einsetzen.
 
 ~ 0,25 · 6 + d = 2,5
 ~ 1,5 + d = 2,5 | − 1,5
 ~ d = 1
 
-Also ist K(x) = 0,25 · x + 1, das Freischalten kostet 1 €. **Probe** mit Q = (14 | 4,5): 0,25 · 14 + 1 = 3,5 + 1 = 4,5 ✓
+Also ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓
 
 > **Gerade durch zwei Punkte**
 > Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.
-> ~ k = [[y₂ − y₁ | x₂ − x₁]]
-> Dann einen der Punkte in f(x) = k · x + d einsetzen und nach d lösen. Probe mit dem anderen Punkt.
-> Ist k schon bekannt, genügt ein Punkt.
+> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]
+> Für d einen der Punkte in f(x) = k · x + d einsetzen.
 
-**Noch ein Beispiel, mit einer fallenden Geraden:** Die Gerade geht durch P = (−2 | 7) und Q = (4 | −2). **Wie lautet ihre Gleichung?**
+**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**
 
 [[Klick]]
 
@@ -1179,35 +1170,21 @@ P = (−2 | 7) einsetzen:
 ~ 3 + d = 7 | − 3
 ~ d = 4
 
-f(x) = −1,5 · x + 4. **Probe** mit Q = (4 | −2): −1,5 · 4 + 4 = −6 + 4 = −2 ✓
+Also ist f(x) = −1,5 · x + 4.""")
 
-**Typischer Fehler:** Bei negativen Koordinaten das Minus vergessen. 4 − (−2) ist 6, nicht 2.""")
-
-T('Für Interessierte: Mit zwei Gleichungen', """Dieser Schritt ist freiwillig. Für die Matura genügt der schnelle Weg aus dem Schritt davor.
-
-Mias zwei Fahrten: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man daraus k und d?**
+T('Für Interessierte: Mit zwei Gleichungen', """Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man aus den zwei Gleichungen k und d?**
 
 [[Klick]]
 
-Man erhält zwei Gleichungen mit den Unbekannten k und d:
-
-~ I: 6k + d = 2,5 | · (−1)
+~ I: 6k + d = 2,5
 ~ II: 14k + d = 4,5
 
-I mit −1 multiplizieren und zu II addieren, dann fällt d weg:
+Zieht man I von II ab, fällt d weg:
 
-~ I: −6k − d = −2,5
-~ II: 14k + d = 4,5
-~ I + II: 8k = 2 | : 8
+~ II − I: 8k = 2 | : 8
 ~ k = 0,25
 
-k in I einsetzen:
-
-~ 6 · 0,25 + d = 2,5
-~ 1,5 + d = 2,5 | − 1,5
-~ d = 1
-
-Wieder K(x) = 0,25 · x + 1. Der schnelle Weg rechnet k = [[Δf | Δx]] direkt, das ist genau die Differenz II − I.""")
+Setzt man k in I ein, erhält man wieder d = 1. Es ist dieselbe Rechnung wie vorhin: 8 ist Δx und 2 ist Δf.""")
 
 A('Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen', ['m3-lf1-zeichnen', 'm3-lf1-achsen', 'm3-lf1-zweipunkte', 'm3-lf1-punkt', 'm3-lf1-fxh'])
 
@@ -1228,11 +1205,11 @@ Wird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.
 | Nullstelle | f(x) = 0 setzen und nach x lösen |
 | Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen |
 
-**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt.""")
+**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt.""")
 
 A('Selbsttest', ['m3-lf1-st-zuord', 'm3-lf1-st-2aus5', 'm3-lf1-st-luecke', 'm3-lf1-st-tank'])
 
-PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
+PFADE.append({'id': 'v-m3-lf-kd', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.',
               'titel': 'Lineare Funktionen: k und d',
               'beschr': 'Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): Tabelle vorwärts und zurück, vier Darstellungen und woran man lineare Funktionen erkennt, '
                         'Startwert d = f(0), Steigung k mit Steigungsdreiecken (f(x + 1) = f(x) + k, k = Δf : Δx), Wirkung von k und d mit Reglern, Graphen zeichnen, '
@@ -1260,53 +1237,50 @@ T('Worum geht es?', """Mia will mit zwei Freundinnen einen Ausflug machen und le
 
 [[Animation lftarif]]
 
-Für 160 km kostet Tarif A 0,4 · 160 = 64 €, Tarif B 0,15 · 160 + 30 = 54 €. Tarif B ist um 10 € billiger.
-
-Bei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.
-
 Beide Kosten sind lineare Funktionen der Strecke x in km:
 
 ~ A(x) = 0,4 · x
 ~ B(x) = 0,15 · x + 30
 
-In diesem Lernpfad deutest du k und d im Sachzusammenhang, lernst die direkte Proportionalität kennen, prüfst, ob ein lineares Modell zur Wirklichkeit passt, und vergleichst zwei lineare Funktionen.""")
+Für 160 km ergibt das:
 
-T('k und d im Sachzusammenhang', """Tarif B: 30 € Grundgebühr und 0,15 € pro km, also B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**
+~ A(160) = 0,4 · 160 = 64
+~ B(160) = 0,15 · 160 + 30 = 54
+
+Tarif B ist um 10 € billiger. Bei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.
+
+In diesem Lernpfad deutest du k und d im Sachzusammenhang, lernst die direkte Proportionalität kennen, prüfst, ob ein lineares Modell passt, und vergleichst zwei lineare Funktionen.""")
+
+T('k und d im Sachzusammenhang', """Tarif B: B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**
 
 [[Klick]]
 
 [[Bild lf2-deuten]]
 
-| Zahl | [[+]] Bedeutung für Mia und Einheit |
-| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. Einheit: € |
-| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. Einheit: € pro km |
-
-[[Klick]]
-
-Die Einheit von k ist die Einheit von B(x) durch die Einheit von x, hier Euro durch Kilometer.
+| Zahl | [[+]] Bedeutung für Mia |
+| d = 30 € | Grundgebühr: So viel kostet das Auto schon vor dem Losfahren. |
+| k = 0,15 € pro km | Jeder weitere Kilometer kostet 0,15 € mehr. |
 
 > **k und d im Sachzusammenhang**
-> Beschreibt f(x) = k · x + d eine Größe, die von x abhängt, dann gilt:
-> | Parameter | Bedeutung und Einheit |
-> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0. Einheit: wie f(x) |
-> | k | Änderung der Größe, wenn x um 1 Einheit größer wird. Einheit: Einheit von f(x) pro Einheit von x |
-> Ist k negativ, nimmt die Größe pro Einheit von x um den Betrag von k ab.
+> | Parameter | Bedeutung |
+> | d = f(0) | Wert zu Beginn (x = 0), Einheit wie f(x) |
+> | k | Änderung, wenn x um 1 größer wird, Einheit von f(x) pro Einheit von x |
 
-**Ein Beispiel mit negativem k:** Für eine brennende Kerze gilt h(t) = 20 − 1,3 · t (h(t) Länge in cm, t Zeit in Stunden seit dem Anzünden). **Was bedeuten 20 und −1,3?**
+**Aus einer Regentonne rinnt Wasser: V(t) = 120 − 5 · t (V(t) in Litern, t in Minuten). Was bedeuten hier d und k?**
 
 [[Klick]]
 
-d = 20 cm: So lang ist die Kerze beim Anzünden. k = −1,3 cm pro Stunde: Jede Stunde wird die Kerze um 1,3 cm kürzer.
+d = 120 L: So viel Wasser ist zu Beginn in der Tonne. k = −5 L pro Minute: Jede Minute wird es um 5 L weniger.
 
-**Typische Maturafrage:** Tarif B, B(x) = 0,15 · x + 30. **Was gibt B(150) − B(100) im Sachzusammenhang an?**
+**Zurück zu Tarif B: Was gibt B(150) − B(100) im Sachzusammenhang an?**
 
 [[Klick]]
 
-B(150) − B(100) ist der Unterschied der Kosten: So viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr, also
+So viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr:
 
 ~ B(150) − B(100) = 50 · 0,15 = 7,5
 
-Eine Fahrt über 150 km kostet 7,50 € mehr als eine über 100 km. Allgemein gilt f(x + h) − f(x) = h · k.""")
+Die längere Fahrt kostet 7,50 € mehr.""")
 
 T('Wenn sich k oder d ändern', """Tarif B: B(x) = 0,15 · x + 30. Der Anbieter überlegt zwei Änderungen. **Wie verändert sich der Graph, wenn a) die Grundgebühr auf 40 € steigt, b) der Kilometerpreis auf 0,10 € sinkt?**
 
@@ -1314,29 +1288,21 @@ T('Wenn sich k oder d ändern', """Tarif B: B(x) = 0,15 · x + 30. Der Anbieter 
 
 [[Bild lf2-param]]
 
-| Änderung | [[+]] neue Funktion und Graph |
-| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40, parallel zu B, um 10 nach oben verschoben |
-| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30, gleicher Startpunkt (0 | 30), flacher |
+| Änderung | [[+]] neue Funktion | [[+]] Graph |
+| a) d steigt | B₁(x) = 0,15 · x + 40 | parallel, um 10 nach oben verschoben |
+| b) k sinkt | B₂(x) = 0,1 · x + 30 | gleicher Startpunkt (0 | 30), flacher |
 
 [[Klick]]
 
-Bei B₁ kostet jede Fahrt genau 10 € mehr als bei B, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: je weiter sie fährt, desto mehr, bei 200 km sind es 10 €.
+Bei B₁ kostet jede Fahrt genau 10 € mehr, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: Je weiter sie fährt, desto mehr spart sie.""")
 
-> **Änderung der Parameter**
-> Ändert man d um eine Zahl c, ändert sich jeder Funktionswert um c. Der Graph wird um c nach oben (c > 0) oder nach unten (c < 0) verschoben, die Steigung bleibt gleich.
-> Ändert man k, ändert sich die Zunahme pro Einheit von x. Der Graph dreht sich um den Punkt (0 | d). Bei positivem k gilt: größeres k, steilerer Graph.
+A('Übung 1: k und d im Sachzusammenhang', ['m3-lf2-deuten', 'm3-lf2-differenz', 'm3-lf2-taxi', 'm3-lf2-param'])
 
-**Kurz nachgedacht:** Mia fährt mit Tarif B, B(x) = 0,15 · x + 30. **Kostet die doppelte Strecke das Doppelte? Was müsste am Tarif anders sein, damit es so ist?**
+T('Direkte Proportionalität', """Tarif A: A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**
 
 [[Klick]]
 
-Nein: 100 km kosten 45 €, 200 km kosten 60 €, nicht 90 €. Die Grundgebühr zahlt man nur einmal. Nur ohne Grundgebühr, also mit d = 0, kostet die doppelte Strecke das Doppelte. Genau so ist Tarif A. Darum geht es nach der Übung.""")
-
-A('Übung 1: k und d im Sachzusammenhang', ['m3-lf2-deuten', 'm3-lf2-einheit', 'm3-lf2-differenz', 'm3-lf2-taxi', 'm3-lf2-param'])
-
-T('Direkte Proportionalität', """Tarif A: 0,40 € pro km ohne Grundgebühr, also A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**
-
-[[Klick]]
+[[Bild lf2-prop]]
 
 | Strecke | 100 km | 200 km |
 | Tarif A | [[+]] 40 € | [[+]] 80 € |
@@ -1344,129 +1310,132 @@ T('Direkte Proportionalität', """Tarif A: 0,40 € pro km ohne Grundgebühr, al
 
 [[Klick]]
 
-[[Bild lf2-prop]]
+Nur bei Tarif A, weil es dort keine Grundgebühr gibt. Pro Kilometer zahlt man immer gleich viel:
 
-Bei Tarif A kostet die doppelte Strecke genau das Doppelte, die dreifache Strecke das Dreifache, und für 0 km zahlt man 0 €. Pro Kilometer kostet es immer gleich viel: 40 € : 100 km = 80 € : 200 km = 0,40 € pro km. Man sagt: Die Kosten sind **direkt proportional** zur Strecke.
+~ [[40 | 100]] = [[80 | 200]] = 0,4
 
-Bei Tarif B ist das nicht so: 60 € sind weniger als 2 · 45 € = 90 €.
+Man sagt: Die Kosten sind **direkt proportional** zur Strecke.
 
 > **Direkte Proportionalität**
-> Eine Funktion f heißt direkt proportional, wenn
 > ~ f(x) = k · x
-> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung (0 | 0).
+> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung.
 > Verdoppelt (verdreifacht, halbiert) man x, so verdoppelt (verdreifacht, halbiert) sich auch f(x).
-> Für x ≠ 0 ist der Quotient [[f(x) | x]] immer gleich k = f(1). k heißt Proportionalitätsfaktor.
-> Man schreibt kurz f(x) ~ x und sagt: „f(x) ist direkt proportional zu x.“
-
-Jede direkt proportionale Funktion ist linear. Aber nicht jede lineare Funktion ist direkt proportional: B(x) = 0,15 · x + 30 hat d = 30 ≠ 0.
+> Kurz schreibt man f(x) ~ x. Der Proportionalitätsfaktor ist
+> ~ k = [[f(x) | x]]
 
 Viele Formeln aus der Physik beschreiben eine direkte Proportionalität:
 
-| Formel | Was ist direkt proportional? |
-| s = v · t | Weg s ~ Zeit t bei gleichbleibender Geschwindigkeit, Proportionalitätsfaktor ist die Geschwindigkeit v |
-| U = R · I | Spannung U ~ Stromstärke I bei einem Widerstand mit gleichbleibender Temperatur, Proportionalitätsfaktor ist der Widerstand R |
-| m = ρ · V | Masse m ~ Volumen V bei einem einheitlichen Stoff, Proportionalitätsfaktor ist die Dichte ρ |""")
+| Formel | direkt proportional |
+| s = v · t | Weg s ~ Zeit t, der Faktor ist die Geschwindigkeit v |
+| U = R · I | Spannung U ~ Stromstärke I, der Faktor ist der Widerstand R |
+| m = ρ · V | Masse m ~ Volumen V, der Faktor ist die Dichte ρ |""")
 
-T('Rechnen mit direkter Proportionalität', """Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch ist direkt proportional zur Strecke. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**
+T('Rechnen mit direkter Proportionalität', """Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**
 
 [[Klick]]
 
-| Schritt | Rechnung |
-| k bestimmen | k = [[6 | 75]] = 0,08, also V(x) = 0,08 · x (V in L, x in km) |
-| Wert berechnen | V(200) = 0,08 · 200 = 16 |
-| x berechnen | 0,08 · x = 30, also x = 30 : 0,08 = 375 |
+~ k = [[6 | 75]] = 0,08
 
-Für 200 km braucht das Auto 16 L, mit 30 L kommt es 375 km weit. Der dritte Schritt als Gleichung:
+Pro Kilometer braucht das Auto 0,08 L, also ist V(x) = 0,08 · x.
+
+~ V(200) = 0,08 · 200 = 16
+
+Für 200 km braucht es 16 L.
+
+[[Klick]]
 
 ~ 0,08 · x = 30 | : 0,08
 ~ x = 375
 
-Die Einheit von k ist Liter pro Kilometer: Pro Kilometer braucht das Auto 0,08 L. Auf 100 km sind das 8 L, so steht der Verbrauch meist im Prospekt.
+Mit 30 L kommt es 375 km weit.
 
-Der Kehrwert [[1 | k]] = [[1 | 0,08]] = 12,5 hat die Einheit Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit. Auch die Strecke ist direkt proportional zur Benzinmenge.""")
+**Was bedeutet der Kehrwert von k?**
+
+[[Klick]]
+
+~ [[1 | k]] = [[1 | 0,08]] = 12,5
+
+Die Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit.""")
 
 A('Übung 2: Direkte Proportionalität', ['m3-lf2-prop-erkennen', 'm3-lf2-prop-rechnen', 'm3-lf2-prop-tabelle', 'm3-lf2-prop-luecke'])
 
-T('Passt ein lineares Modell?', """Lineare Funktionen sind Modelle: Sie beschreiben die Wirklichkeit oft nur ungefähr und nur in einem bestimmten Bereich. Ein Beispiel: Eine Kerze wird angezündet, ihre Länge wird jede Stunde gemessen.
+T('Passt ein lineares Modell?', """Eine Kerze wird angezündet, ihre Länge h(t) in cm wird jede Stunde gemessen (t in Stunden):
 
-| t in h | h(t) in cm |
-| 0 | 20,0 |
-| 1 | 18,7 |
-| 2 | 17,5 |
-| 3 | 16,1 |
-| 4 | 14,9 |
-| 5 | 13,6 |
+| t | 0 | 1 | 2 | 3 | 4 | 5 |
+| h(t) | 20,0 | 18,7 | 17,5 | 16,1 | 14,9 | 13,6 |
 
 **Passt hier ein lineares Modell? Wie lange brennt die Kerze ungefähr?**
 
 [[Klick]]
 
-Die Kerze wird jede Stunde um 1,2 bis 1,4 cm kürzer, im Mittel um (20,0 − 13,6) : 5 = 1,28 ≈ 1,3 cm. Die Änderungen sind fast gleich groß, die Messpunkte liegen fast auf einer Geraden. Ein lineares Modell passt gut:
-
-~ h(t) = 20 − 1,3 · t
-
 [[Bild lf2-kerze]]
 
-Abgebrannt ist die Kerze, wenn h(t) = 0 ist:
+Die Kerze wird jede Stunde um 1,2 bis 1,4 cm kürzer. Die Änderungen sind fast gleich groß, ein lineares Modell passt gut. Im Mittel ändert sich die Länge pro Stunde um
+
+~ k = [[13,6 − 20,0 | 5]] ≈ −1,3
+
+Das Modell ist h(t) = 20 − 1,3 · t. Abgebrannt ist die Kerze, wenn h(t) = 0 ist:
 
 ~ 20 − 1,3 · t = 0 | + 1,3 · t
 ~ 20 = 1,3 · t | : 1,3
 ~ t ≈ 15,4
 
-Die Kerze brennt etwa 15 Stunden. Für t > 15,4 liefert das Modell negative Längen, das ist Unsinn. Das Modell gilt nur für 0 ≤ t ≤ 15,4. Diesen Bereich nennt man **Gültigkeitsbereich** des Modells.""")
+Die Kerze brennt etwa 15 Stunden. Danach liefert das Modell negative Längen, das ist Unsinn. Es gilt nur für 0 ≤ t ≤ 15,4. Diesen Bereich nennt man **Gültigkeitsbereich** des Modells.""")
 
-T('Wann passt kein lineares Modell?', """**Bremsweg:** Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ (v : 10)², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**
+T('Wann passt kein lineares Modell?', """Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ ([[v | 10]])², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**
 
 [[Klick]]
 
-| v in km/h | 50 | 100 |
-| Bremsweg in m | 25 | 100 |
-
 [[Bild lf2-bremsweg]]
 
-Bei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Der Graph ist keine Gerade, er wird immer steiler: Pro 10 km/h mehr kommt immer mehr Bremsweg dazu. Ein lineares Modell passt nicht.
+| v in km/h | 50 | 100 |
+| Bremsweg in m | [[+]] 25 | [[+]] 100 |
 
-| Situation | Warum nicht linear? |
-| Bremsweg | Doppelte Geschwindigkeit ergibt den 4-fachen Bremsweg. |
-| Kapital mit Zinseszins | Jedes Jahr kommt ein fester Prozentsatz dazu, also jedes Jahr mehr Euro. |
-| Körpergröße eines Menschen | Ein Kind wächst nicht ewig gleichmäßig weiter. |
+[[Klick]]
 
-**Zurück zu Mias E-Scooter** (Freischalten 1 €, 0,25 € pro Minute): Viele Anbieter verrechnen jede begonnene Minute voll. **Ist K(x) = 0,25 · x + 1 dann noch ein brauchbares Modell?**
+Nein. Bei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Pro 10 km/h mehr kommt immer mehr Bremsweg dazu, der Graph wird immer steiler.
+
+Auch ein Guthaben mit Zinsen wächst nicht linear: Jedes Jahr kommt ein fester Prozentsatz dazu, also jedes Jahr mehr Euro.
+
+**Mias E-Scooter:** Viele Anbieter verrechnen jede begonnene Minute voll. **Ist K(x) = 0,25 · x + 1 dann noch ein brauchbares Modell?**
 
 [[Klick]]
 
 [[Bild lf2-treppe]]
 
-Die echten Kosten sind eine Treppe: bis zum Ende der 1. Minute 1,25 €, bis zum Ende der 2. Minute 1,50 € und so weiter. Die Gerade K liegt nie über der Treppe, der Unterschied ist immer kleiner als 0,25 €. Für längere Fahrten ist K ein brauchbares Modell, auf den Cent genau stimmt es aber nicht.
+Die echten Kosten sind eine Treppe. Der Unterschied zur Geraden ist nie größer als 0,25 €. K ist also ein brauchbares Modell, auf den Cent genau stimmt es aber nicht.
 
 > **Ist ein lineares Modell angemessen?**
-> Ein lineares Modell passt, wenn in gleich großen x-Schritten (ungefähr) gleich viel dazukommt oder weggeht. Dann liegen die Punkte (fast) auf einer Geraden.
-> Es passt nicht, wenn die Änderungen immer größer oder immer kleiner werden, zum Beispiel wenn pro Schritt ein fester Prozentsatz dazukommt.
-> Jedes Modell gilt nur in einem bestimmten Bereich, dem Gültigkeitsbereich. Außerhalb kann es Unsinn liefern, etwa negative Längen.""")
+> | Änderungen bei gleich großen x-Schritten | lineares Modell |
+> | (ungefähr) gleich groß | passt |
+> | immer größer oder immer kleiner | passt nicht |
+> Jedes Modell gilt nur in seinem Gültigkeitsbereich.""")
 
 T('Zwei lineare Funktionen vergleichen', """Zurück zu den Leihauto-Tarifen: A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**
 
 [[Klick]]
 
-Gleich teuer sind beide dort, wo sich die Graphen schneiden. Dort ist A(x) = B(x):
+[[Bild lf2-tarife]]
+
+Gleich teuer sind beide dort, wo sich die Graphen schneiden:
 
 ~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x
 ~ 0,25 · x = 30 | : 0,25
 ~ x = 120
 
-Kosten: A(120) = 0,4 · 120 = 48. Probe mit B: 0,15 · 120 + 30 = 18 + 30 = 48 ✓
+Die Kosten bei 120 km:
 
-[[Bild lf2-tarife]]
+~ A(120) = 0,4 · 120 = 48
 
-Bei 120 km kosten beide Tarife 48 €. Links vom Schnittpunkt liegt der Graph von A unter dem von B, dort ist A billiger. Ab 120 km ist B billiger.
+Bei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.
 
 > **Zwei lineare Funktionen vergleichen**
-> Wo sind f(x) und g(x) gleich groß? Die Funktionsterme gleichsetzen, f(x) = g(x), und nach x lösen.
-> Den Funktionswert erhält man durch Einsetzen in f, die andere Funktion dient als Probe.
-> Links und rechts vom Schnittpunkt sieht man im Graphen, welche Funktion die kleineren Werte hat.
-> Im Sachzusammenhang immer sagen, was der Schnittpunkt bedeutet, hier: Bei 120 km kosten beide Tarife 48 €.
+> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.
+> ~ f(x) = g(x)
+> Den Funktionswert erhält man durch Einsetzen in f oder g.
+> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.
 
-**Mit Technologie:** In GeoGebra im CAS-Fenster Löse(0.4x = 0.15x + 30, x), am TI-Nspire solve(0.4x = 0.15x + 30, x). Beide liefern x = 120. Graphisch: beide Funktionen zeichnen und den Schnittpunkt bestimmen lassen, in GeoGebra mit Schneide(f, g), am TI-Nspire auf einer Graphs-Seite mit Menü › Graph analysieren › Schnittpunkt.""")
+**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt.""")
 
 A('Übung 3: Modelle prüfen und vergleichen', ['m3-lf2-strom', 'm3-lf2-angemessen', 'm3-lf2-gueltig', 'm3-lf2-tanks'])
 
@@ -1497,7 +1466,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild lf2-deuten]]
 
 A('Selbsttest', ['m3-lf2-st-deuten', 'm3-lf2-st-prop', 'm3-lf2-st-luecke', 'm3-lf2-st-rad'])
 
-PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
+PFADE.append({'id': 'v-m3-lf-modelle', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).',
               'titel': 'Lineare Modelle und direkte Proportionalität',
               'beschr': 'Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), '
                         'Wirkung von Änderungen der Parameter, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), '

@@ -526,6 +526,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
 #skBlatt .sk-foto.neben{float:right;width:78mm;margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
+#skBlatt .sk-foto.neben+.merke{clear:none}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -8287,13 +8288,13 @@ function lfBild(art){let s='';
     s+=lfP(X,Y,[0,1],'#888',3.6)+abT(X(0)+8,Y(1)+17,'d = ?',{s:13,c:'#555',a:'start'});
     return s}
   if(art==='zwei-b'||art==='lsg-zweipunkte'){
-    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:27,pn:'P = (−2 | 7)',qn:'Q = (4 | −2)',t:['Δx = 6','Δf = −9']}
+    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:27,pn:'P',qn:'Q',t:['Δx = 6','Δf = −9']}
       :{P:[1,5],Q:[4,-1],k:-2,d:7,x0:-1,x1:5,y0:-2,y1:8,u:26,pn:'A',qn:'B',t:['Δx = 3','Δf = −6']};
     const F=lfAx({x0:D.x0,x1:D.x1,y0:D.y0,y1:D.y1,ux:D.u,uy:D.u,ox:36,oy:24+D.u*(D.y1-D.y0),xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=lfLin(X,Y,D.k,D.d,D.x0,D.x1,D.y0,D.y1,LF_B,2.8);
     s+=lfDreieck(X,Y,D.P,D.Q[0]-D.P[0],D.Q[1]-D.P[1],LF_G,D.t,{s:13});
     s+=lfP(X,Y,D.P)+lfP(X,Y,D.Q);
-    s+=art==='zwei-b'?abT(X(D.P[0])+18,Y(D.P[1])+22,D.pn,{s:13,a:'start'})+abT(X(D.Q[0])-8,Y(D.Q[1])+4,D.qn,{s:13,a:'end'}):abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'});
+    s+=art==='zwei-b'?abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'}):abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'});
     s+=lfP(X,Y,[0,D.d],LF_B,3.8)+abT(X(0)+8,Y(D.d)-6,'d = '+abZ(D.d),{s:13,c:LF_B,a:'start'});
     return s}
   if(art==='d'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:58,ox:44,oy:270,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
@@ -8303,7 +8304,7 @@ function lfBild(art){let s='';
   if(art==='anbieter'){const F=lfAx({x0:0,x1:24,y0:0,y1:8,ux:12,uy:28,ox:44,oy:262,gx:2,gy:1,lx:4,ly:2,xn:'x in min',yn:'Kosten in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(24),Y(7),LF_B,2.8)+svgL(X(0),Y(0),X(24),Y(7.2),LF_R,2.8,'8 5');
     s+=lfP(X,Y,[0,1],LF_B)+lfP(X,Y,[0,0],LF_R)+lfP(X,Y,[20,6],'#222');
-    s+=abT(X(9),Y(3.25)-12,'K: Mia',{s:14,c:LF_B,a:'end'})+abT(X(13),Y(3.9)+24,'K₂: ohne Freischalten',{s:14,c:LF_R,a:'start'})+abT(X(20)-8,Y(6)-10,'(20 | 6)',{s:13,a:'end'});
+    s+=abT(X(9),Y(3.25)-12,'K: Mia',{s:14,c:LF_B,a:'end'})+abT(X(13),Y(3.9)+24,'K₂',{s:14,c:LF_R,a:'start'})+abT(X(20)-8,Y(6)-10,'(20 | 6)',{s:13,a:'end'});
     return s}
   if(art==='t-graph'){const F=lfAx({x0:-2,x1:5,y0:-2,y1:4,ux:38,uy:38,ox:36,oy:248,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=lfLin(X,Y,-2/3,2,-2,5,-2,4,LF_B,2.8)+abT(X(-1.2),Y(-2/3*-1.2+2)-12,'f',{s:15,c:LF_B});return s}
@@ -8420,7 +8421,7 @@ function lf2Bild(art){let s='';
     return s}
   if(art==='kerze'){const F=lfAx({x0:0,x1:16,y0:0,y1:22,ux:17,uy:10,ox:40,oy:250,gx:1,gy:2,lx:2,ly:4,fs:13,xn:'t in h',yn:'h(t) in cm'}),X=F.X,Y=F.Y;s=F.s;
     const t0=20/1.3;s+=`<rect x="${f1(X(0))}" y="${f1(Y(22))}" width="${f1(X(t0)-X(0))}" height="${f1(Y(0)-Y(22))}" fill="${LF_G}" opacity="0.1"/>`;
-    s+=svgL(X(t0),Y(0),X(t0),Y(22),LF_G,1.4,'5 4')+abT(X(t0/2),Y(0)-9,'Gültigkeitsbereich: 0 ≤ t ≤ 15,4',{s:13,c:LF_G,a:'middle'});
+    s+=svgL(X(t0),Y(0),X(t0),Y(22),LF_G,1.4,'5 4')+abT(X(t0/2),Y(0)-9,'Gültigkeitsbereich',{s:13,c:LF_G,a:'middle'});
     s+=svgL(X(0),Y(20),X(t0),Y(0),LF_B,2.6)+lfP(X,Y,[t0,0],LF_B,4.5);
     [[0,20],[1,18.7],[2,17.5],[3,16.1],[4,14.9],[5,13.6]].forEach(p=>s+=lfP(X,Y,p,LF_R,4.6));
     s+=abT(X(3.2),Y(16.6)-12,'Messwerte',{s:14,c:LF_R,a:'start'})+abT(X(8.3),Y(20-1.3*8.3)-12,'h(t) = 20 − 1,3 · t',{s:14,c:LF_B,a:'start'});
@@ -11221,26 +11222,26 @@ const BILDER={
   svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[0,4],r:[3,-2],n:[2,3],l:[[7,-2/3],[-1,14/3]],gl:[2,-10],rl:[3.4,2.6],rv:['3','−2'],nl:[2.4,7.0],nv:['2','3'],pp:'ul',
    z:[{t:'Gegeben: 2x + 3y = 12',b:1,d:30},{t:'Normalvektor',v:['2','3'],c:DF_N},{t:'gekippt:',v:['3','−2'],c:DF_R},{t:'x = 0: 3y = 12, also y = 4'},{t:'X = (0 | 4) + t · (3; −2)',b:1,d:34},{t:'Auch (−3; 2) oder ein anderes',c:'#555'},{t:'Vielfaches ist richtig.',c:'#555'}]})},
  /* M3 Lineare Funktionen (patch143): Mias E-Scooter und Steigungsdreiecke */
- 'lf-scooter':{w:340,h:280,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
- 'lf-k-scooter':{w:350,h:305,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Punkt (0 | 1) ist mit d = 1 beschriftet. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes blaues Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
- 'lf-allg':{w:330,h:260,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck: 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
- 'lf-zeichnen':{w:330,h:262,alt:'Graph von f(x) = −0,75 · x + 3. Start im Punkt (0 | 3) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 0). Dort schneidet die Gerade die waagrechte Achse, grün markiert mit N.',svg:()=>lfBild('zeichnen')},
- 'lf-zwei':{w:350,h:300,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
- 'lf-zwei-b':{w:290,h:350,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
+ 'lf-scooter':{w:340,h:280,neben:true,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
+ 'lf-k-scooter':{w:350,h:305,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Punkt (0 | 1) ist mit d = 1 beschriftet. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes blaues Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
+ 'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck: 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
+ 'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 3. Start im Punkt (0 | 3) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 0). Dort schneidet die Gerade die waagrechte Achse, grün markiert mit N.',svg:()=>lfBild('zeichnen')},
+ 'lf-zwei':{w:350,h:300,neben:true,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
+ 'lf-zwei-b':{w:290,h:350,neben:true,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
  'lf-wirkung':{w:330,h:300,alt:'Drei Geraden durch den Punkt (0 | 2): blau steigend mit k > 0, rot fallend mit k < 0, grün gestrichelt waagrecht mit k = 0.',svg:()=>lfBild('wirkung')},
  'lf-lsg-zeichnen':{w:330,h:270,alt:'Lösungsskizze: Graph von f(x) = ⅔ · x − 1. Start im Punkt (0 | −1), rotes Steigungsdreieck 3 nach rechts und 2 nach oben bis (3 | 1). Die Nullstelle N liegt bei x = 1,5.',svg:()=>lfBild('lsg-zeichnen')},
  'lf-lsg-pk-zeichnen':{w:300,h:310,alt:'Lösungsskizze: Graph von f(x) = −1,5 · x + 4. Start im Punkt (0 | 4), rotes Steigungsdreieck 2 nach rechts und 3 nach unten bis (2 | 1). Die Nullstelle N liegt bei x ≈ 2,67.',svg:()=>lfBild('lsg-pk-zeichnen')},
  'lf-lsg-zweipunkte':{w:240,h:310,alt:'Lösungsskizze: Gerade durch A = (1 | 5) und B = (4 | −1). Grünes Steigungsdreieck Δx = 3, Δf = −6, also k = −2. Die Gerade schneidet die senkrechte Achse bei d = 7.',svg:()=>lfBild('lsg-zweipunkte')},
- 'lf-d':{w:350,h:305,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Rot hervorgehoben der Punkt (0 | 1) auf der senkrechten Achse: d = K(0) = 1, das Freischalten um 1 €.',svg:()=>lfBild('d')},
- 'lf-anbieter':{w:350,h:300,alt:'Zwei Tarife für 0 bis 24 Minuten: blau Mias Tarif K, beginnt bei (0 | 1); rot gestrichelt K₂ ohne Freischalten, beginnt im Ursprung und ist steiler. Die beiden Geraden schneiden einander im Punkt (20 | 6).',svg:()=>lfBild('anbieter')},
+ 'lf-d':{w:350,h:305,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Rot hervorgehoben der Punkt (0 | 1) auf der senkrechten Achse: d = K(0) = 1, das Freischalten um 1 €.',svg:()=>lfBild('d')},
+ 'lf-anbieter':{w:350,h:300,neben:true,alt:'Zwei Tarife für 0 bis 24 Minuten: blau Mias Tarif K, beginnt bei (0 | 1); rot gestrichelt K₂ ohne Freischalten, beginnt im Ursprung und ist steiler. Die beiden Geraden schneiden einander im Punkt (20 | 6).',svg:()=>lfBild('anbieter')},
  'lf-t-graph':{w:330,h:290,alt:'Graph einer fallenden linearen Funktion f im Gitter von x = −2 bis 5. Er geht durch die Gitterpunkte (0 | 2) und (3 | 0).',svg:()=>lfBild('t-graph')},
- 'lf2-deuten':{w:350,h:300,alt:'Graph von B(x) = 0,15 · x + 30 für 0 bis 200 km. Rot der Punkt (0 | 30): d = 30 € Grundgebühr. Grün ein Steigungsdreieck: 100 km nach rechts, 15 € nach oben, also k = 0,15 € pro km.',svg:()=>lf2Bild('deuten')},
- 'lf2-param':{w:340,h:300,alt:'Drei Geraden für 0 bis 200 km: blau B(x) = 0,15 · x + 30; grün gestrichelt B₁ mit Grundgebühr 40 €, parallel zu B und um 10 nach oben verschoben; rot B₂ mit 0,10 € pro km, beginnt wie B bei (0 | 30) und ist flacher.',svg:()=>lf2Bild('param')},
- 'lf2-prop':{w:350,h:300,alt:'Tarif A (rot gestrichelt, durch den Ursprung) und Tarif B (blau, beginnt bei 30 €). Bei A kosten 100 km 40 € und 200 km 80 €, also das Doppelte. Bei B kosten 100 km 45 € und 200 km 60 €, nicht das Doppelte.',svg:()=>lf2Bild('prop')},
- 'lf2-kerze':{w:340,h:290,alt:'Messwerte einer Kerze als rote Punkte: nach 0 bis 5 Stunden 20,0; 18,7; 17,5; 16,1; 14,9 und 13,6 cm. Sie liegen fast auf der blauen Geraden h(t) = 20 − 1,3 · t, die bei t ≈ 15,4 die waagrechte Achse erreicht. Grün hinterlegt der Gültigkeitsbereich 0 ≤ t ≤ 15,4.',svg:()=>lf2Bild('kerze')},
- 'lf2-bremsweg':{w:340,h:290,alt:'Bremsweg nach der Faustregel (v : 10)² als rote Kurve für 0 bis 120 km/h: bei 50 km/h 25 m, bei 100 km/h 100 m, also 4-mal so lang. Zum Vergleich eine graue gestrichelte Gerade durch den Ursprung.',svg:()=>lf2Bild('bremsweg')},
- 'lf2-treppe':{w:340,h:280,alt:'E-Scooter-Kosten, wenn jede begonnene Minute voll zählt: rote Treppe mit Stufen von 0,25 € (1,25 € bis zur 1. Minute, 1,50 € bis zur 2. Minute und so weiter). Blau gestrichelt das lineare Modell K(x) = 0,25 · x + 1, das knapp unter den Stufen verläuft.',svg:()=>lf2Bild('treppe')},
- 'lf2-tarife':{w:350,h:300,alt:'Tarif A (rot gestrichelt, A(x) = 0,4 · x) und Tarif B (blau, B(x) = 0,15 · x + 30) schneiden einander im Punkt (120 | 48). Links davon liegt A unter B (A billiger), rechts davon B unter A (B billiger).',svg:()=>lf2Bild('tarife')},
+ 'lf2-deuten':{w:350,h:300,neben:true,alt:'Graph von B(x) = 0,15 · x + 30 für 0 bis 200 km. Rot der Punkt (0 | 30): d = 30 € Grundgebühr. Grün ein Steigungsdreieck: 100 km nach rechts, 15 € nach oben, also k = 0,15 € pro km.',svg:()=>lf2Bild('deuten')},
+ 'lf2-param':{w:340,h:300,neben:true,alt:'Drei Geraden für 0 bis 200 km: blau B(x) = 0,15 · x + 30; grün gestrichelt B₁ mit Grundgebühr 40 €, parallel zu B und um 10 nach oben verschoben; rot B₂ mit 0,10 € pro km, beginnt wie B bei (0 | 30) und ist flacher.',svg:()=>lf2Bild('param')},
+ 'lf2-prop':{w:350,h:300,neben:true,alt:'Tarif A (rot gestrichelt, durch den Ursprung) und Tarif B (blau, beginnt bei 30 €). Bei A kosten 100 km 40 € und 200 km 80 €, also das Doppelte. Bei B kosten 100 km 45 € und 200 km 60 €, nicht das Doppelte.',svg:()=>lf2Bild('prop')},
+ 'lf2-kerze':{w:340,h:290,neben:true,alt:'Messwerte einer Kerze als rote Punkte: nach 0 bis 5 Stunden 20,0; 18,7; 17,5; 16,1; 14,9 und 13,6 cm. Sie liegen fast auf der blauen Geraden h(t) = 20 − 1,3 · t, die bei t ≈ 15,4 die waagrechte Achse erreicht. Grün hinterlegt der Gültigkeitsbereich 0 ≤ t ≤ 15,4.',svg:()=>lf2Bild('kerze')},
+ 'lf2-bremsweg':{w:340,h:290,neben:true,alt:'Bremsweg nach der Faustregel (v : 10)² als rote Kurve für 0 bis 120 km/h: bei 50 km/h 25 m, bei 100 km/h 100 m, also 4-mal so lang. Zum Vergleich eine graue gestrichelte Gerade durch den Ursprung.',svg:()=>lf2Bild('bremsweg')},
+ 'lf2-treppe':{w:340,h:280,neben:true,alt:'E-Scooter-Kosten, wenn jede begonnene Minute voll zählt: rote Treppe mit Stufen von 0,25 € (1,25 € bis zur 1. Minute, 1,50 € bis zur 2. Minute und so weiter). Blau gestrichelt das lineare Modell K(x) = 0,25 · x + 1, das knapp unter den Stufen verläuft.',svg:()=>lf2Bild('treppe')},
+ 'lf2-tarife':{w:350,h:300,neben:true,alt:'Tarif A (rot gestrichelt, A(x) = 0,4 · x) und Tarif B (blau, B(x) = 0,15 · x + 30) schneiden einander im Punkt (120 | 48). Links davon liegt A unter B (A billiger), rechts davon B unter A (B billiger).',svg:()=>lf2Bild('tarife')},
  'lf2-lsg-strom':{w:350,h:300,alt:'Lösungsskizze: Tarif 1 (blau, 0,22 · x + 8) und Tarif 2 (rot gestrichelt, 0,26 · x) schneiden einander in S = (200 | 52). Rechts davon ist Tarif 1 billiger.',svg:()=>lf2Bild('lsg-strom')},
  'lf2-lsg-handy':{w:350,h:300,alt:'Lösungsskizze: Tarif 1 (blau, 0,04 · x + 12) und Tarif 2 (rot gestrichelt, 0,1 · x) schneiden einander in S = (200 | 20). Rechts davon ist Tarif 1 billiger.',svg:()=>lf2Bild('lsg-handy')},
  'lf2-lsg-tanks':{w:350,h:300,alt:'Lösungsskizze: Becken 1 (rot, fällt von 800 L, leer nach 32 min) und Becken 2 (blau gestrichelt, steigt von 200 L) schneiden einander in S = (15 | 425).',svg:()=>lf2Bild('lsg-tanks')},
@@ -13561,9 +13562,9 @@ const SK_FOTO = {
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
-  lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },
-  lftarif: { k: ['▶ Losfahren'], t: 'Leihauto: Tarif A (rot gestrichelt, 0,40 € pro km) und Tarif B (blau, 30 € Grundgebühr und 0,15 € pro km) für 0 bis 200 km. Die Graphen schneiden einander bei 120 km, dort kosten beide 48 €. Bis 120 km ist A billiger, ab 120 km B.' },
-  lfkd: { k: 'steigend', t: 'f(x) = 0,5 · x + 1: Der Graph schneidet die senkrechte Achse im Punkt (0 | 1), also d = 1. Das rote Steigungsdreieck geht 1 nach rechts und 0,5 nach oben, also k = 0,5.' },
+  lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
+  lftarif: { k: ['▶ Losfahren'], neben: true, t: 'Tarif A (rot gestrichelt) und Tarif B (blau) für 0 bis 200 km.' },
+  lfkd: { k: 'steigend', neben: true, t: 'f(x) = 0,5 · x + 1: Startpunkt (0 | 1), Steigungsdreieck 1 nach rechts und 0,5 nach oben.' },
   qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Fallweg ≈ 5 · t²: Nach 3 s ist Mias Stein 45 m gefallen.' },
   qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Höhe ≈ 15 + 10 · t − 5 · t²: Nach 3 s ist der Ball auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   qgergaenz: { k: ['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat'], t: 'x² + 6 · x = 16 als Flächen: Der Streifen 6 · x wird halbiert, eine Hälfte kommt unter das Quadrat x², die Ecke 3 · 3 = 9 wird ergänzt. Das große Quadrat hat die Seite x + 3 und die Fläche 16 + 9 = 25, also x + 3 = 5 und x = 2.' },
