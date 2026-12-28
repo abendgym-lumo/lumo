@@ -1496,6 +1496,26 @@ T('Allgemein: f(x) = a · x² + b · x + c', """**Wie sieht der Graph einer quad
 
 Setzt man x = 0 ein, bleibt nur c übrig: f(0) = c. Der Graph schneidet die y-Achse also im Punkt (0 | c).""")
 
+T('Nullstellen berechnen', """**Wie berechnet man, wo das Wasser landet?** Dort ist die Höhe 0, also h(x) = 0.
+
+[[Klick]]
+
+Das ist eine quadratische Gleichung mit a = −0,5, b = 2 und c = 0:
+
+~ −0,5 · x² + 2 · x = 0
+~ x₁,₂ = [[−2 ± √(2² − 4 · (−0,5) · 0) | 2 · (−0,5)]]
+~ x₁,₂ = [[−2 ± √4 | −1]] = [[−2 ± 2 | −1]]
+~ x₁ = [[−2 + 2 | −1]] = 0
+~ x₂ = [[−2 − 2 | −1]] = 4
+
+Bei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.
+
+> **Nullstellen**
+> ~ f(x) = 0
+> Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.
+
+**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x und schreibst Löse(h(x)=0). Am TI-Nspire (Calculator) schreibst du solve(-0.5x^2+2x=0,x).""")
+
 T('Scheitelformel', """**Wie berechnet man den Scheitel von f(x) = a · x² + b · x + c?**
 
 [[Klick]]
@@ -1538,7 +1558,7 @@ Der Scheitel ist S = (2 | −5).
 
 **Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum.""")
 
-A('Übung 1: Scheitel berechnen', ['m3-qf2-s', 'm3-qf2-buch', 'm3-qf2-brunnen'])
+A('Übung 1: Nullstellen und Scheitel', ['m3-qf4-nullst', 'm3-qf2-s', 'm3-qf4-buch'])
 
 T('Die Normalparabel f(x) = x²', """Die einfachste quadratische Funktion ist f(x) = x². **Wie ändert sich der Funktionswert, wenn man x verdoppelt, verdreifacht oder vervierfacht?**
 
@@ -1570,36 +1590,31 @@ T('Allgemein: Was bewirken a, b und c?', """Verändere die drei Parameter in f(x
 > | b ändern | Der Scheitel wandert nach links oder rechts und dabei nach oben oder unten. |
 > | c ändern | Die Parabel wird nach oben oder unten verschoben. |""")
 
-A('Übung 2: Parabeln und ihre Parameter', ['m3-qf1-zeichnen', 'm3-qf1-zuord', 'm3-qf1-luecke', 'm3-qf1-ablesen', 'm3-qf2-vorzeichen'])
+T('Wie viele Nullstellen?', """Hier siehst du die Parabel f(x) = x² − 4 · x + c. **Verändere c. Wann hat die Parabel zwei Nullstellen, wann nur eine und wann keine?**
 
-T('Funktionsgleichung aus Punkten', """Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**
-
-[[Klick]]
-
-[[Bild qf-bogen]]
-
-Der Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Der Scheitel liegt auf der y-Achse, also ist b = 0:
-
-~ f(x) = a · x² + c
-
-Bekannt sind die Punkte (0 | 10) und (20 | 0):
-
-~ I: a · 0² + c = 10
-~ II: a · 20² + c = 0
-
-Aus I folgt c = 10. In II einsetzen:
-
-~ 400 · a + 10 = 0 | − 10
-~ 400 · a = −10 | : 400
-~ a = −0,025
-
-Die Funktionsgleichung ist f(x) = −0,025 · x² + 10.
-
-**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**
+[[Animation qfanzahl]]
 
 [[Klick]]
 
-Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:
+Die Anzahl der Nullstellen erkennst du an der Diskriminante D = b² − 4 · a · c, der Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:
+
+~ c = 3: D = 16 − 12 = 4
+~ c = 4: D = 16 − 16 = 0
+~ c = 5: D = 16 − 20 = −4
+
+> **Diskriminante und Graph**
+> | D | Graph |
+> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |
+> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |
+> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |""")
+
+A('Übung 2: Parameter und Diskriminante', ['m3-qf1-zeichnen', 'm3-qf1-zuord', 'm3-qf2-vorzeichen', 'm3-qf4-anzahl', 'm3-qf5-param'])
+
+T('Funktionsgleichung aus Punkten', """**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**
+
+[[Klick]]
+
+Der Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:
 
 ~ I: c = 3
 ~ II: a + b + c = 0
@@ -1624,9 +1639,9 @@ Also ist f(x) = x² − 4 · x + 3.
 
 **Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire.""")
 
-A('Übung 3: Funktionsgleichung aufstellen', ['m3-qf3-zwei', 'm3-qf3-drei', 'm3-qf3-tunnel'])
+A('Übung 3: Funktionsgleichung aufstellen', ['m3-qf1-ablesen', 'm3-qf3-zwei', 'm3-qf3-drei'])
 
-T('Das Wichtigste auf einen Blick', """[[Bild qf-allg]]
+T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
 
 | Parameter | Wirkung |
 | a | a > 0 nach oben offen, a < 0 nach unten offen; je weiter weg von 0, desto schmaler |
@@ -1634,16 +1649,18 @@ T('Das Wichtigste auf einen Blick', """[[Bild qf-allg]]
 | c | Schnittpunkt (0 | c) mit der y-Achse, denn f(0) = c |
 
 | Aufgabe | Vorgehen |
+| Nullstellen | f(x) = 0 setzen und lösen |
 | Scheitel | xₛ mit der Scheitelformel berechnen, dann yₛ = f(xₛ) |
+| Anzahl der Nullstellen | Vorzeichen von D = b² − 4 · a · c ansehen |
 | Gleichung | Ansatz, bekannte Punkte einsetzen, a, b und c berechnen |
 
-**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln.""")
+**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
 
-A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-luecke', 'm3-qf-st-scheitel', 'm3-qf-st-feuer'])
-PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
-              'titel': 'Quadratische Funktionen: Graph und Parameter',
-              'beschr': 'Ein Springbrunnen spritzt im Bogen: Parabel und Scheitel, Wirkung der Parameter a, b und c, Scheitelformel, Funktionsgleichung aus zwei und drei Punkten bestimmen, '
-                        'mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.',
+A('Selbsttest', ['m3-qf-st-zuord', 'm3-qf-st-scheitel', 'm3-qf-st2-anzahl', 'm3-qf-st2-luecke'])
+PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+              'titel': 'Quadratische Funktionen: Graph, Scheitel und Nullstellen',
+              'beschr': 'Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, '
+                        'Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1653,29 +1670,17 @@ PFADE.append({'id': 'v-m3-qf-graph', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer,
 #     Roter Faden: Tim springt vom 3-m-Brett, h(t) ≈ 3 + 2 · t − 5 · t² (Animation qfsprung, patch157).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) = −5 · t² + 2 · t + 3 (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein?**
+T('Der Sprung vom 3-m-Brett', """Jetzt wendest du alles an, was du über quadratische Funktionen weißt.
+
+Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) = −5 · t² + 2 · t + 3 (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein, und wie hoch ist er höchstens?**
 
 [[Klick]]
 
 [[Animation qfsprung]]
 
-| t in s | h(t) in m |
-| 0 | 3 |
-| 0,2 | 3,2 |
-| 0,4 | 3 |
-| 0,6 | 2,4 |
-| 0,8 | 1,4 |
-| 1 | 0 |
-
-Nach 1 s ist Tim auf der Höhe 0, also an der Wasseroberfläche. Eine Stelle mit h(t) = 0 heißt **Nullstelle**.""")
-
-T('Nullstellen berechnen', """**Wie berechnet man die Nullstellen von h(t) = −5 · t² + 2 · t + 3 ohne Tabelle?**
-
-[[Klick]]
-
 [[Bild qf-null-ueberblick]]
 
-Man setzt h(t) = 0 und löst die quadratische Gleichung. Hier ist a = −5, b = 2 und c = 3:
+Beim Eintauchen ist die Höhe 0, also h(t) = 0. Hier ist a = −5, b = 2 und c = 3:
 
 ~ −5 · t² + 2 · t + 3 = 0
 ~ t₁,₂ = [[−2 ± √(2² − 4 · (−5) · 3) | 2 · (−5)]]
@@ -1685,43 +1690,43 @@ Man setzt h(t) = 0 und löst die quadratische Gleichung. Hier ist a = −5, b = 
 
 Tim taucht nach 1 s ein. Die Lösung t₁ = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.
 
-Der Scheitel liegt in der Mitte zwischen den Nullstellen:
+[[Klick]]
 
-~ tₛ = [[−0,6 + 1 | 2]] = 0,2
+Die größte Höhe hat Tim im Scheitel:
+
+~ tₛ = −[[2 | 2 · (−5)]] = [[2 | 10]] = 0,2
 ~ h(0,2) = −5 · 0,2² + 2 · 0,2 + 3 = 3,2
 
 Nach 0,2 s ist Tim am höchsten, 3,2 m über dem Wasser.""")
 
-T('Allgemein: Nullstellen und Scheitel', """[[Bild qf-mitte]]
+A('Übung 1: Springen und Spritzen', ['m3-qf4-turm', 'm3-qf2-brunnen'])
 
-> **Nullstellen**
-> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0. Dort schneidet oder berührt der Graph die x-Achse.
-> Der Scheitel liegt in der Mitte zwischen den Nullstellen:
-> ~ xₛ = [[x₁ + x₂ | 2]]
-
-**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=-5t^2+2t+3 und schreibst Löse(h(t)=0). Am TI-Nspire (Calculator) schreibst du solve(-5t^2+2t+3=0,t).""")
-
-T('Wie viele Nullstellen?', """Hier siehst du die Parabel f(x) = x² − 4 · x + c. **Verändere c. Wann hat die Parabel zwei Nullstellen, wann nur eine und wann keine?**
-
-[[Animation qfanzahl]]
+T('Der Torbogen', """Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**
 
 [[Klick]]
 
-Die Anzahl der Nullstellen erkennst du an der Diskriminante D = b² − 4 · a · c, der Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:
+[[Bild qf-bogen]]
 
-~ c = 3: D = 16 − 12 = 4
-~ c = 4: D = 16 − 16 = 0
-~ c = 5: D = 16 − 20 = −4
+Der Scheitel liegt auf der y-Achse, also ist b = 0:
 
-> **Diskriminante und Graph**
-> | D | Graph |
-> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |
-> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |
-> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |""")
+~ f(x) = a · x² + c
 
-A('Übung 1: Nullstellen und Diskriminante', ['m3-qf4-nullst', 'm3-qf4-buch', 'm3-qf4-anzahl', 'm3-qf4-turm', 'm3-qf5-param'])
+Bekannt sind die Punkte (0 | 10) und (20 | 0):
 
-T('Parabel und Gerade', """Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**
+~ I: a · 0² + c = 10
+~ II: a · 20² + c = 0
+
+Aus I folgt c = 10. In II einsetzen:
+
+~ 400 · a + 10 = 0 | − 10
+~ 400 · a = −10 | : 400
+~ a = −0,025
+
+Die Funktionsgleichung ist f(x) = −0,025 · x² + 10.""")
+
+A('Übung 2: Bögen', ['m3-qf3-tunnel'])
+
+T('Der Golfball am Hang', """Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**
 
 [[Klick]]
 
@@ -1747,27 +1752,27 @@ Die Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet 
 
 **Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire.""")
 
-A('Übung 2: Schnittpunkte', ['m3-qf5-schnittp', 'm3-qf5-hang'])
+A('Übung 3: Schnittpunkte', ['m3-qf5-schnittp', 'm3-qf5-hang'])
 
-T('Das Wichtigste auf einen Blick', """[[Bild qf-mitte]]
+A('Übung 4: Gemischt', ['m3-qf3-kugel', 'm3-qf4-zuord', 'm3-qf-st-luecke'])
 
-| Diskriminante | Nullstellen und Graph |
-| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |
-| D = 0 | eine, der Scheitel liegt auf der x-Achse |
-| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |
+T('Das Wichtigste auf einen Blick', """[[Bild qf-null-ueberblick]]
 
-| Aufgabe | Vorgehen |
-| Nullstellen | f(x) = 0 setzen und lösen |
-| Schnittpunkte | f(x) = g(x) setzen und lösen |
-| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |
+| Frage im Kontext | Rechnung |
+| Wie hoch ist es am Anfang? | f(0) = c ablesen |
+| Wann oder wo ist die Höhe 0? | Nullstellen: f(x) = 0 lösen |
+| Wie hoch ist es höchstens? | Scheitel: xₛ berechnen, dann yₛ = f(xₛ) |
+| Wann oder wo ist die Höhe H? | f(x) = H lösen |
+| Wo treffen einander zwei Graphen? | f(x) = g(x) lösen, dann x einsetzen |
+| Wie lautet die Gleichung? | Koordinatensystem wählen, Punkte einsetzen |
 
-**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Bei Schnittpunkten die y-Koordinate vergessen. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25.""")
+**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln. Bei Schnittpunkten die y-Koordinate vergessen.""")
 
-A('Selbsttest', ['m3-qf-st2-anzahl', 'm3-qf-st2-luecke', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
-PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Kürzer, durchgehend mit der großen Lösungsformel, zuerst das Zahlenbeispiel, dann allgemein; Animation zur Anzahl der Nullstellen; ohne größte Fläche und größten Gewinn. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
-              'titel': 'Quadratische Funktionen: Nullstellen und Schnittpunkte',
-              'beschr': 'Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Scheitel als Mitte der Nullstellen, Anzahl der Nullstellen mit der Diskriminante, '
-                        'Schnittpunkte von Parabel und Gerade (FA 4.3, FA 4.4, FA 1.5). Etwa 35 Minuten.',
+A('Selbsttest', ['m3-qf-st-feuer', 'm3-qf-st2-schnitt', 'm3-qf-st2-freistoss'])
+PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',
+              'titel': 'Quadratische Funktionen: Anwendungen',
+              'beschr': 'Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten '
+                        '(FA 1.5, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2706,12 +2711,12 @@ _PK_LISTE = [
   ('lf-modelle', 'Lineare Modelle und direkte Proportionalität',
    'Hausübung für etwa eine Woche: Umzugskosten, Drucker und eine proportionale Tabelle, Handytarife vergleichen, Messreihe beim Füllen eines Beckens, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (zwei Kerzen).',
    ['m3-pk-lf2-umzug', 'm3-pk-lf2-drucker', 'm3-pk-lf2-proptab', 'm3-pk-lf2-handy', 'm3-pk-lf2-becken', 'm3-pk-lf2-2aus5', 'm3-pk-lf2-zuord', 'm3-pk-lf2-kerzen']),
-  ('qf-graph', 'Quadratische Funktionen: Graph und Parameter',
-   'Hausübung für etwa eine Woche: Wertetabelle, Scheitel berechnen, Parameter aus Punkten, Symmetrie nutzen, drei Typ-1-Aufgaben zur Wirkung der Parameter und eine Typ-2-Aufgabe (Brückenbogen).',
-   ['m3-pk-qf1-tabelle', 'm3-pk-qf1-scheitel', 'm3-pk-qf1-param', 'm3-pk-qf1-symm', 'm3-pk-qf1-zuord', 'm3-pk-qf1-2aus5', 'm3-pk-qf1-luecke', 'm3-pk-qf1-t2']),
-  ('qf-null', 'Quadratische Funktionen: Nullstellen und Schnittpunkte',
-   'Hausübung für etwa eine Woche: Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte mit einer Geraden, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
-   ['m3-pk-qf2-null', 'm3-pk-qf2-anzahl', 'm3-pk-qf2-param', 'm3-pk-qf2-schnitt', 'm3-pk-qf2-zuord', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
+  ('qf-graph', 'Quadratische Funktionen: Graph, Scheitel und Nullstellen',
+   'Hausübung für etwa eine Woche: Scheitel und Nullstellen berechnen, Anzahl der Nullstellen mit der Diskriminante, Parameter bestimmen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Brückenbogen).',
+   ['m3-pk-qf1-scheitel', 'm3-pk-qf2-null', 'm3-pk-qf2-anzahl', 'm3-pk-qf2-param', 'm3-pk-qf1-param', 'm3-pk-qf1-zuord', 'm3-pk-qf2-zuord', 'm3-pk-qf1-t2']),
+  ('qf-null', 'Quadratische Funktionen: Anwendungen',
+   'Hausübung für etwa eine Woche: Delfinsprung, Hängebrücke, Schnittpunkte mit einer Geraden, Symmetrie nutzen, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Feuerwerksrakete).',
+   ['m3-pk-qf2-delfin', 'm3-pk-qf2-seil', 'm3-pk-qf2-schnitt', 'm3-pk-qf1-symm', 'm3-pk-qf1-luecke', 'm3-pk-qf1-2aus5', 'm3-pk-qf2-2aus5', 'm3-pk-qf2-t2']),
   ('ip', 'Indirekte Proportionalität',
    'Hausübung für etwa eine Woche: Wertetabelle, a aus Punkt und Graph bestimmen, Kosten aufteilen, drei Typ-1-Aufgaben zu Produkt, Verdoppeln und Prozenten und eine Typ-2-Aufgabe (Bahnstrecke).',
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
@@ -2729,7 +2734,8 @@ _PK_LISTE = [
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
-_PK_FASSUNG = {'qf-null': (PKV_M3 + 1, 'Fassung ' + str(PKV_M3 + 1) + ': Ohne die Aufgabe zur größten Fläche, sie kommt später bei der Differentialrechnung. ' + PKNEU_M3),
+_PK_FASSUNG = {'qf-graph': (2, 'Fassung 2: Nullstellen und Diskriminante gehören jetzt zu diesem Paket. ' + PKNEU_M3),
+               'qf-null': (2, 'Fassung 2: Nur noch Anwendungen und gemischte Aufgaben, neu sind Delfinsprung und Hängebrücke. ' + PKNEU_M3),
                'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
     _v, _neu = _PK_FASSUNG.get(_kurz, (PKV_M3, PKNEU_M3))

@@ -1689,6 +1689,18 @@
  hint:'2 m hoch: h(x) = 2 lösen. Für die Mauer x = 9 einsetzen. Der höchste Punkt liegt in der Mitte zwischen zwei Stellen gleicher Höhe.',
  lsgSkizze:{bild:'qf-l-freistoss'}},
 /* --- Übung: Quadratische Funktionen 2 (Aufgabenpaket) --- */
+{id:'m3-pk-qf2-delfin',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Delfinsprung',
+ text:'Ein Delfin springt aus dem Wasser. Für seine Höhe über dem Wasser gilt h(t) ≈ −5 · t² + 6 · t (t in s, h(t) in m).',teile:[
+ {text:'Nach wie vielen Sekunden taucht er wieder ein?',f:'1.2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 6 · t = 0\nt · (−5 · t + 6) = 0\nt₁ = 0 (Absprung), t₂ = [[6 | 5]] = 1,2',err:[['0','t = 0 ist der Absprung. Gesucht ist die zweite Lösung.']]},
+ {text:'Wie hoch springt er höchstens (in m)?',f:'1.8',u:'',tol:0.001,pkt:1,lsg:'tₛ = −[[6 | 2 · (−5)]] = 0,6\nh(0,6) = −5 · 0,6² + 6 · 0,6 = −1,8 + 3,6 = 1,8',err:[['0.6','0,6 s ist der Zeitpunkt. Gesucht ist die Höhe h(0,6).'],['5.4','−5 · 0,6² = −1,8, nicht +1,8.']]},
+ {text:'In 1 m Höhe hängt ein Reifen. Nach wie vielen Sekunden ist der Delfin zum ersten Mal in dieser Höhe?',f:'0.2',u:'',tol:0.001,pkt:1,lsg:'−5 · t² + 6 · t = 1 | − 1\n−5 · t² + 6 · t − 1 = 0\nt₁,₂ = [[−6 ± √(36 − 20) | −10]] = [[−6 ± 4 | −10]]\nt₁ = 0,2, t₂ = 1',err:[['1','Das ist der zweite Zeitpunkt, beim Hinunterfallen.']]}],
+ hint:'Beim Eintauchen ist die Höhe 0. Am höchsten ist er im Scheitel.'},
+{id:'m3-pk-qf2-seil',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.2',ti:'Hängebrücke',
+ text:'Das Tragseil einer Hängebrücke hat näherungsweise die Form einer Parabel mit f(x) = a · x² + c. In der Mitte (x = 0) hängt es 2 m über der Fahrbahn. An den Pfeilern, 50 m von der Mitte entfernt, ist es 27 m über der Fahrbahn.',teile:[
+ {text:'Gib c an.',f:'2',u:'',tol:0.001,pkt:1,lsg:'f(0) = 2, also c = 2',err:[['27','27 m ist die Höhe an den Pfeilern. c ist die Höhe in der Mitte.']]},
+ {text:'Berechne a.',f:'0.01',u:'',tol:0.001,pkt:1,lsg:'f(50) = 27\na · 50² + 2 = 27 | − 2\n2 500 · a = 25 | : 2 500\na = 0,01',err:[['0.5','x steht im Quadrat: 50² = 2 500.'],['0.0108','Du hast c vergessen: 2 500 · a + 2 = 27.'],['100','2 500 · a = 25 heißt a = [[25 | 2 500]] = 0,01.']]},
+ {text:'Wie hoch ist das Seil 30 m von der Mitte entfernt (in m)?',f:'11',u:'',tol:0.001,pkt:1,lsg:'f(30) = 0,01 · 30² + 2 = 9 + 2 = 11',err:[['9','Addiere noch c = 2.']]}],
+ hint:'Setz die beiden bekannten Punkte (0 | 2) und (50 | 27) in f(x) = a · x² + c ein.'},
 {id:'m3-pk-qf2-null',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 4.3',ti:'Nullstellen berechnen',
  text:'Berechne die Nullstellen von f(x) = x² + 2 · x − 15, g(x) = −x² + 6 · x und h(x) = 3 · x² − 12.',teile:[
  {text:'f: größere Nullstelle',f:'3',u:'',tol:0.001,pkt:1,lsg:'x₁,₂ = [[−2 ± √(4 + 60) | 2]] = [[−2 ± 8 | 2]], also 3 und −5',err:[['-5','Das ist die kleinere Nullstelle.']]},
