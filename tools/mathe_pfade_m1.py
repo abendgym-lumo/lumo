@@ -866,7 +866,17 @@ Geh über 1 %:
 
 [[Klick]]
 
-Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
+Schneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:
+
+[[Bild prz-pfeil]]
+
+~ 90 € : 0,45 = 200 €
+
+> **Hin und zurück**
+> ~ W = G · [[p | 100]]
+> ~ G = W : [[p | 100]]
+
+[[Klick]]
 
 | Gesucht | [[+]] Rechnung |
 | Teil | 0,45 · 200 = 90 |
@@ -989,7 +999,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',

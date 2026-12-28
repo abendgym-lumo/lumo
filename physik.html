@@ -10585,6 +10585,8 @@ function przBild(art){
   if(art==='grund')return przBalken(350,0.45,['90 €'],'ganze Reparatur: ? € = 100 %','45 %');
   const kasten=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="#fff" stroke="${c||'#333'}" stroke-width="1.8"/>`+trTx(x+w/2,y+22,t,{s:15,h:0,c});
   if(art==='fakt')return kasten(12,38,76,'alt')+kasten(212,38,76,'neu')+gzPfeil(94,206,46,QF_B)+trTx(150,34,'· Faktor',{s:14,c:QF_B})+gzPfeil(206,94,66,QF_O)+trTx(150,90,': Faktor',{s:14,c:QF_O});
+  /* patch201 */if(art==='pfeil'){const kg=(x,t1,t2,c)=>`<rect x="${x}" y="28" width="104" height="60" rx="8" fill="#fff" stroke="${c}" stroke-width="2"/>`+trTx(x+52,51,t1,{s:14,h:0,c})+trTx(x+52,75,t2,{s:16,h:0,c});
+    return kg(8,'Grundwert','G = 200 €','#222')+kg(238,'Prozentwert','W = 90 €',QF_B)+gzPfeil(118,232,46,QF_B)+trTx(175,34,'· 0,45',{s:16,c:QF_B})+gzPfeil(232,118,72,QF_O)+trTx(175,98,': 0,45',{s:16,c:QF_O})}/* patch201 Ende */
   if(art==='kette')return kasten(8,38,72,'80 €')+kasten(139,38,72,'64 €')+kasten(264,38,78,'76,80 €')+gzPfeil(84,135,55,QF_R)+trTx(109,42,'· 0,8',{s:14,c:QF_R})+gzPfeil(215,260,55,QF_G)+trTx(237,42,'· 1,2',{s:14,c:QF_G})
     +`<path d="M44 78 Q175 128 303 78" fill="none" stroke="${QF_B}" stroke-width="2.4"/><path d="M306 74l-13 2 7 10z" fill="${QF_B}"/>`+trTx(175,124,'zusammen · 0,96',{s:14,c:QF_B});
   return ''}
@@ -11306,6 +11308,7 @@ const BILDER={
  /* M1 Prozentrechnen (patch179) */
  'mb-prz':{w:300,h:120,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
  'mb-fakt':{w:300,h:104,mw:300,alt:'Vom alten zum neuen Wert wird mit dem Faktor multipliziert, vom neuen zurück zum alten durch den Faktor dividiert.',svg:()=>przBild('fakt')},
+ 'prz-pfeil':{w:350,h:112,alt:'Vom Grundwert G, 200 €, zum Prozentwert W, 90 €, kommt man mit mal 0,45. Zurück von W zu G kommt man mit durch 0,45.',svg:()=>przBild('pfeil')},
  'prz-grund':{w:350,h:120,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
  'prz-kette':{w:350,h:134,alt:'80 € mal 0,8 sind 64 €. 64 € mal 1,2 sind 76,80 €. Zusammen ist das mal 0,96.',svg:()=>przBild('kette')},
  /* M1 Terme (patch183) */
