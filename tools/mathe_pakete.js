@@ -370,6 +370,26 @@
   ]
  },
  {
+  "id": "pk-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Lineare Gleichungen lösen",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).",
+  "aufgaben": [
+   "m1-pk-gl-serie",
+   "m1-pk-gl-zwei",
+   "m1-pk-gl-seiten",
+   "m1-pk-gl-klammer",
+   "m1-pk-gl-bruch",
+   "m1-pk-gl-rechteck",
+   "m1-pk-gl-zuord",
+   "m1-pk-gl-ohne",
+   "m1-pk-gl-tonnen",
+   "m1-pk-gl-jobs"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,

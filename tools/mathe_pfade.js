@@ -195,8 +195,8 @@
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 3,
+  "neu": "Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -213,7 +213,7 @@
    {
     "typ": "text",
     "titel": "Von den ganzen zu den rationalen Zahlen",
-    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
    },
    {
     "typ": "aufgaben",
@@ -266,7 +266,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6. Als Dezimalzahl sind sie immer **endlich oder periodisch**. |\n| irrational | kein Bruch: √2, √3, π. Die Dezimalzahl hört nie auf und hat **keine Periode**. |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
    },
    {
     "typ": "aufgaben",
@@ -284,8 +284,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -315,6 +315,7 @@
     "aufgaben": [
      "m1-pr1-um",
      "m1-pr1-serie",
+     "m1-pr1-rechnung",
      "m1-pr1-gesucht",
      "m1-pr1-text"
     ]
@@ -469,6 +470,107 @@
      "m1-te-st-luecke",
      "m1-te-st-strom",
      "m1-te-st-raten"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "titel": "Lineare Gleichungen lösen",
+  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichung, Lösung und Probe",
+    "text": "> **Gleichung und Lösung**\n> Eine Gleichung besteht aus zwei Termen mit einem Gleichheitszeichen dazwischen.\n> Eine Zahl ist eine **Lösung**, wenn beim Einsetzen links und rechts derselbe Wert herauskommt.\n\n**Ist x = 4 eine Lösung von 3x − 5 = 7? Und x = 2?**\n\n[[Klick]]\n\n| x | [[+]] links: 3x − 5 | [[++]] rechts | [[++]] Lösung? |\n| 4 | 3 · 4 − 5 = 7 | 7 | ja |\n| 2 | 3 · 2 − 5 = 1 | 7 | nein |\n\n[[Klick]]\n\nDieses Einsetzen heißt **Probe**. Damit kannst du jede Gleichung selbst kontrollieren, auch bei einer Schularbeit.\n\nAlle Lösungen zusammen bilden die **Lösungsmenge**. Man schreibt sie in geschwungene Klammern: L = {4}."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Waage",
+    "text": "Auf einer Waage liegen links 2 gleich schwere Pakete und 3 Gewichte zu je 1 kg. Rechts liegen 9 solche Gewichte. Die Waage ist im Gleichgewicht. **Wie schwer ist ein Paket?**\n\n[[Klick]]\n\n[[Animation glwaage]]\n\nNimmst du nur auf einer Seite etwas weg, kippt die Waage. Machst du auf beiden Seiten dasselbe, bleibt sie im Gleichgewicht.\n\n[[Klick]]\n\nHier nimmst du auf beiden Seiten 3 Gewichte weg. Dann sind 2 Pakete so schwer wie 6 kg, und ein Paket wiegt 3 kg.\n\n> **Äquivalenzumformung**\n> [[Bild mb-waage]]\n> Die Lösung bleibt gleich, wenn du auf **beiden Seiten** dasselbe machst:\n> | erlaubt | Bedingung |\n> | dasselbe addieren | keine |\n> | dasselbe subtrahieren | keine |\n> | mit derselben Zahl multiplizieren | nicht mit 0 |\n> | durch dieselbe Zahl dividieren | nicht durch 0 |\n\nZwei Gleichungen mit denselben Lösungen heißen **äquivalent**. Daher kommt der Name."
+   },
+   {
+    "typ": "text",
+    "titel": "Lösen mit dem Strich",
+    "text": "Rechts neben die Gleichung kommt ein Strich. Dahinter schreibst du, was du auf beiden Seiten machst.\n\n**Löse 3x + 5 = 20.**\n\n[[Klick]]\n\n~ 3x + 5 = 20 | − 5\n~ 3x = 15 | : 3\n~ x = 5\n\n[[Klick]]\n\n**Probe:** 3 · 5 + 5 = 20 ✓\n\n**Woher weißt du, was hinter den Strich kommt?** Schau, was bei x noch dabeisteht, und mach das Gegenteil:\n\n| bei x steht | [[+]] Gegenteil |\n| + 5 | − 5 |\n| − 7 | + 7 |\n| mal 3 | : 3 |\n| durch 4 | · 4 |\n\n[[Klick]]\n\n> **Gleichung a · x + b = c lösen**\n> | Gleichung | auf beiden Seiten |\n> | a · x + b = c | minus b |\n> | a · x = c − b | durch a |\n> | x = [[c − b | a]] | fertig |\n> In Worten: Zuerst kommt weg, was addiert oder subtrahiert wird. Danach dividierst du durch die Zahl vor x. Sie darf nicht 0 sein.\n\n**Löse 6 − 2x = 14.**\n\n[[Klick]]\n\n~ 6 − 2x = 14 | − 6\n~ −2x = 8 | : (−2)\n~ x = −4\n\nDas Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schritt für Schritt lösen",
+    "aufgaben": [
+     "m1-gl1-loesung",
+     "m1-gl1-serie",
+     "m1-gl1-geruest",
+     "m1-gl1-kaffee"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "x auf beiden Seiten",
+    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Klammern",
+    "text": "**Löse 3 · (x − 2) = x + 8.**\n\n[[Klick]]\n\nZuerst löst du die Klammer auf, dann geht es weiter wie vorhin:\n\n~ 3 · (x − 2) = x + 8\n~ 3x − 6 = x + 8 | − x\n~ 2x − 6 = 8 | + 6\n~ 2x = 14 | : 2\n~ x = 7\n\n[[Klick]]\n\nBeim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.\n\n> **So löst du eine lineare Gleichung**\n> | Schritt | Was? |\n> | 1 | Klammern auflösen und jede Seite zusammenfassen |\n> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |\n> | 3 | durch die Zahl vor x dividieren |\n> | 4 | Probe in der ersten Gleichung |\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: x auf beiden Seiten und Klammern",
+    "aufgaben": [
+     "m1-gl2-seiten",
+     "m1-gl2-klammer",
+     "m1-gl2-minus",
+     "m1-gl2-rad"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Brüchen",
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine, keine oder unendlich viele Lösungen",
+    "text": "**Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\n~ 2x + 3 = 2x + 5 | − 2x\n~ 3 = 5\n\nDas ist falsch, egal welche Zahl du für x nimmst. Die Gleichung hat **keine Lösung**. Du hast dich nicht verrechnet.\n\n[[Klick]]\n\n**Und 2 · (x + 1) = 2x + 2?**\n\n[[Klick]]\n\n~ 2x + 2 = 2x + 2 | − 2x\n~ 2 = 2\n\nDas ist immer wahr. **Jede Zahl** ist eine Lösung, also gibt es unendlich viele.\n\n> **Wie viele Lösungen gibt es?**\n> | am Ende steht | Lösungen |\n> | x = Zahl | genau eine |\n> | falsche Aussage wie 3 = 5 | keine, L = { } |\n> | wahre Aussage wie 2 = 2 | unendlich viele, jede Zahl |\n\n**Wie viele Lösungen hat 5x = 0?**\n\n[[Klick]]\n\nGenau eine, nämlich x = 0. Null ist eine ganz normale Lösung."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Das ist keine Äquivalenzumformung",
+    "text": "Jemand löst 5x = 3x so: „Ich dividiere durch x, dann steht 5 = 3 da. Also gibt es keine Lösung.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch x ist sie verloren gegangen, weil x selbst 0 sein kann. Richtig ist:\n\n~ 5x = 3x | − 3x\n~ 2x = 0 | : 2\n~ x = 0\n\n[[Klick]]\n\n| Umformung | [[+]] Warum nicht? |\n| durch x dividieren | x könnte 0 sein, dann geht eine Lösung verloren |\n| mit 0 multiplizieren | es bleibt 0 = 0, plötzlich passt jede Zahl |\n| nur eine Seite ändern | die Waage kippt |\n\n[[Klick]]\n\n**Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Brüche, Lösungsfälle und Buchstaben",
+    "aufgaben": [
+     "m1-gl3-bruch",
+     "m1-gl3-faelle",
+     "m1-gl3-aequi",
+     "m1-gl3-buchst"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Lösung | Zahl, die beide Seiten gleich macht |\n| Probe | Lösung in die erste Gleichung einsetzen |\n| Umformen | auf beiden Seiten dasselbe: 3x + 5 = 20, minus 5, dann durch 3 |\n| x auf beiden Seiten | die kleinere Anzahl von x subtrahieren |\n| Klammern | zuerst auflösen |\n| Brüche | jeden Teil mal gemeinsamer Nenner |\n| 3 = 5 | keine Lösung |\n| 2 = 2 | jede Zahl ist Lösung |\n\n**Typische Fehler:** nur auf einer Seite rechnen; bei 6 − 2x = 14 das Minus vor 2x vergessen; beim Multiplizieren die Zahl ohne Bruch auslassen; durch x dividieren; x = 0 mit „keine Lösung“ verwechseln.\n\n**So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gl-st-luecke",
+     "m1-gl-st-aequiv",
+     "m1-gl-st-koerper",
+     "m1-gl-st-fahrenheit",
+     "m1-gl-st-kerzen"
     ]
    }
   ]

@@ -1310,7 +1310,7 @@ const BANK=[
  fb:['3 · x = 21'],
  fe:{0:[['21','Das ist 3 · x. Dividiere noch durch 3.'],['11/3','Addiere 5 auf beiden Seiten: 3 · x = 21.']]},
  hint:'Welche Zahl minus 5 ergibt 16?',
- lsg:'3 · x − 5 = 16 | + 5\n3 · x = 21 | : 3\nx = 7\nWar das schwierig? Gleichungen wiederholen wir in M1 von Anfang an.'},
+ lsg:'3 · x − 5 = 16 | + 5\n3 · x = 21 | : 3\nx = 7\nWar das schwierig? Dann nimm dir Zeit für den Lernpfad „Lineare Gleichungen lösen“.'},
 {id:'m1-sc-text',typ:'tabelle',m:1,th:'Textaufgaben',stufe:'basis',gk:'AG 2.2',ti:'Miete teilen',text:'Zwei Personen teilen sich 700 € Miete. Person A hat das größere Zimmer und zahlt um 100 € mehr als Person B. Wie viel zahlt jede Person?',
  tab:[['Person','Betrag in €'],['A','?400'],['B','?300']],gen:0,
  fb:['Um 100 € mehr als B.','Zieh zuerst die 100 € ab, dann teile durch 2.'],
@@ -1639,6 +1639,12 @@ const BANK=[
  fe:{0:[['3.5','Das ist 1 %.']],1:[['70','5 % ist ein Zwanzigstel, nicht ein Fünftel.'],['1.75','5 % ist die Hälfte von 10 %.']],2:[['2','25 % ist ein Viertel.'],['3.2','25 % ist ein Viertel.']],3:[['50','Das ist erst ein Viertel, also 25 %.']],4:[['4.5','Das sind 10 %.']]},
  hint:'10 % bekommst du mit „durch 10“, 1 % mit „durch 100“.',
  lsg:'a) 35\nb) 17,5\nc) 80 : 4 = 20\nd) 200 : 4 · 3 = 150\ne) 0,45'},
+{id:'m1-pr1-rechnung',typ:'teile',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Mit der Dezimalzahl rechnen',
+ text:'Schreib den Prozentsatz als Dezimalzahl und gib immer die ganze Zeile ein: Rechnung = Ergebnis. Beispiel: Für 20 % von 80 schreibst du 0,2 · 80 = 16. Den Malpunkt tippst du mit *.',teile:[
+ {text:'5 % von 350',rech:['0.05*350','350*0.05','5/100*350','350*5/100'],rechM:'Schreib den Prozentsatz als Dezimalzahl und multipliziere mit dem Ganzen. Prozent heißt „durch 100“.',f:'17.5',u:'',tol:0.0001,pkt:1,lsg:'5 % = 0,05\n0,05 · 350 = 17,5',err:[['175','5 % ist 0,05 und nicht 0,5.']]},
+ {text:'30 % von 60',rech:['0.3*60','60*0.3','0.30*60','60*0.30','30/100*60','60*30/100'],rechM:'Schreib den Prozentsatz als Dezimalzahl und multipliziere mit dem Ganzen. Prozent heißt „durch 100“.',f:'18',u:'',tol:0.0001,pkt:1,lsg:'30 % = 0,3\n0,3 · 60 = 18',err:[['1.8','30 % ist 0,3 und nicht 0,03.']]},
+ {text:'8 % von 200',rech:['0.08*200','200*0.08','8/100*200','200*8/100'],rechM:'Schreib den Prozentsatz als Dezimalzahl und multipliziere mit dem Ganzen. Prozent heißt „durch 100“.',f:'16',u:'',tol:0.0001,pkt:1,lsg:'8 % = 0,08\n0,08 · 200 = 16',err:[['160','8 % ist 0,08 und nicht 0,8.']]}],
+ hint:'„Von“ heißt „mal“. Den Prozentsatz dividierst du durch 100: 5 % = 5 : 100 = 0,05.'},
 {id:'m1-pr1-gesucht',typ:'zuord',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Was ist gesucht?',text:'Ordne den beiden Fragen jeweils die richtige Rechnung zu.',
  paare:[['40 % eines Kurses sind 12 Personen. Wie groß ist der Kurs?','12 : 0,4'],['12 von 40 Personen fehlen. Wie groß ist der Anteil?','12 : 40']],extra:['0,4 · 12','40 : 12'],
  hint:'Frag zuerst: Was ist das Ganze, also 100 %?',
@@ -1934,6 +1940,168 @@ const BANK=[
  {typ:'mc',n:2,text:'Welche zwei Terme geben die Summe der drei Zahlen an?',opts:['3n + 3','3 · (n + 1)','3n + 2','n + 3','3n'],fb:['','','1 + 2 = 3','n kommt dreimal vor.','Die Tage danach sind um 1 und um 2 größer.'],pkt:1,lsg:'n + (n + 1) + (n + 2) = 3n + 3\n3 · (n + 1) = 3n + 3'},
  {typ:'mc',text:'Was folgt aus dem Term 3 · (n + 1)?',opts:['Die Summe ist immer das Dreifache der mittleren Zahl.','Die Summe ist immer das Dreifache der ersten Zahl.','Die Summe ist immer eine ungerade Zahl.','Die Summe ist immer durch 6 teilbar.'],fb:['','Die erste Zahl ist n, nicht n + 1.','Für n = 1 ist die Summe 6.','Für n = 2 ist die Summe 9.'],pkt:1,lsg:'n + 1 ist die mittlere Zahl.'}],
  hint:'Rechne zuerst mit einer echten Zahl, zum Beispiel n = 5.'},
+/* --- Lineare Gleichungen: Lernpfad v-m1-gleichungen (M1) --- */
+/* Übung 1 */
+{id:'m1-gl1-loesung',typ:'mc',n:2,m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 1.2',ti:'Welche Gleichung passt?',text:'Welche zwei Gleichungen haben die Lösung x = 4? Setz einfach ein.',
+ opts:['3x − 5 = 7','[[x | 2]] + 1 = 3','x + 4 = 0','2x = 6','5x = 54'],
+ fb:['','','4 + 4 = 8, nicht 0. Die Lösung ist −4.','2 · 4 = 8, nicht 6.','5x heißt 5 · x = 20, nicht 54.'],
+ hint:'Ersetze x durch 4 und rechne die linke Seite aus.',
+ lsg:'3 · 4 − 5 = 7 ✓\n4 : 2 + 1 = 3 ✓'},
+{id:'m1-gl1-serie',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Ein Schritt genügt',text:'Löse die Gleichungen. Mach immer das Gegenteil von dem, was bei x steht.',
+ formel:true,tab:[['a) x + 7 = 12','also x =','?5'],['b) x − 6 = −2','also x =','?4'],['c) 6x = 42','also x =','?7'],['d) [[x | 3]] = 5','also x =','?15'],['e) −x = 8','also x =','?−8']],gen:0,
+ fb:['Auf beiden Seiten 7 subtrahieren.','Auf beiden Seiten 6 addieren: −2 + 6','Durch 6 dividieren.','Mit 3 multiplizieren.','−x = 8 heißt: Die Gegenzahl von x ist 8.'],
+ fe:{0:[['19','Das Gegenteil von plus 7 ist minus 7.']],1:[['-8','Das Gegenteil von minus 6 ist plus 6: −2 + 6.'],['8','Rechts steht −2, nicht 2.']],2:[['36','6x heißt 6 mal x. Das Gegenteil ist durch 6.']],3:[['2','Das Gegenteil von durch 3 ist mal 3.'],['5/3','Das Gegenteil von durch 3 ist mal 3.']],4:[['8','Mach die Probe: −8 ist nicht 8.']]},
+ hint:'Setz dein Ergebnis zur Probe in die Gleichung ein.',
+ lsg:'a) x = 12 − 7 = 5\nb) x = −2 + 6 = 4\nc) x = 42 : 6 = 7\nd) x = 5 · 3 = 15\ne) x = −8'},
+{id:'m1-gl1-geruest',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Lösen mit dem Strich',text:'Fülle die Lücken aus. Hinter dem Strich steht, was du auf beiden Seiten machst.',
+ formel:true,fluss:true,tab:[['a) 4x + 3 = 31','| −','?3'],['4x =','?28','| :','?4'],['x =','?7'],['b) 5x − 8 = 2','| +','?8'],['5x =','?10','| :','?5'],['x =','?2']],gen:0,
+ fb:['Bei 4x steht noch + 3.','31 − 3','Vor x steht 4.','28 : 4','Bei 5x steht noch − 8.','2 + 8','Vor x steht 5.','10 : 5'],
+ fe:{0:[['31','Weg soll die 3, dann bleibt 4x allein.']],1:[['34','Auf beiden Seiten wird 3 subtrahiert: 31 − 3.']],3:[['24','4x heißt 4 mal x: Du musst dividieren.']],5:[['-6','Auf beiden Seiten wird 8 addiert: 2 + 8.']],7:[['5','5x heißt 5 mal x: 10 : 5.']]},
+ hint:'Was steht bei x noch dabei? Mach das Gegenteil.',
+ lsg:'4x + 3 = 31 | − 3\n4x = 28 | : 4\nx = 7\nProbe: 4 · 7 + 3 = 31 ✓\n5x − 8 = 2 | + 8\n5x = 10 | : 5\nx = 2\nProbe: 5 · 2 − 8 = 2 ✓'},
+{id:'m1-gl1-kaffee',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Kaffee und Tasse',
+ text:'Du kaufst 5 gleiche Packungen Kaffee und eine Tasse um 8 €. Zusammen zahlst du 43 €. Eine Packung Kaffee kostet x Euro.',teile:[
+ {typ:'mc',text:'Welche Gleichung passt?',opts:['5x + 8 = 43','8x + 5 = 43','13x = 43','5 · (x + 8) = 43'],fb:['','Fünf Packungen, eine Tasse: Die 5 gehört zu x.','Die Tasse kostet nicht x Euro.','Du kaufst nur eine Tasse, nicht fünf.'],pkt:1,lsg:'5 Packungen kosten 5x, dazu kommen 8 €: 5x + 8 = 43'},
+ {text:'Wie viel kosten die 5 Packungen Kaffee ohne Tasse (in €)?',f:'35',u:'',tol:0.0001,pkt:1,lsg:'43 − 8 = 35 €',err:[['51','Die Tasse wird abgezogen.']]},
+ {text:'Wie viel kostet eine Packung Kaffee (in €)?',f:'7',u:'',tol:0.0001,pkt:1,lsg:'35 : 5 = 7 €\nProbe: 5 · 7 + 8 = 43 ✓',err:[['8.6','Zieh zuerst die Tasse ab.'],['30','Dividiere durch 5.']]}],
+ hint:'Was kosten die Packungen zusammen, wenn du die Tasse weglässt?'},
+/* Übung 2 */
+{id:'m1-gl2-seiten',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'x auf beiden Seiten',text:'Löse Schritt für Schritt.',
+ formel:true,fluss:true,tab:[['7x + 4 = 5x + 16','| − 5x'],['?T:x:2*x','+ 4 = 16','| −','?4'],['2x =','?12','| :','?2'],['x =','?6'],['Probe, linke Seite: 7x + 4 =','?46'],['Probe, rechte Seite: 5x + 16 =','?46']],gen:0,
+ fb:['7x − 5x','Bei 2x steht noch + 4.','16 − 4','Vor x steht 2.','12 : 2','Setz deine Lösung in 7x + 4 ein.','Setz deine Lösung in 5x + 16 ein.'],
+ fe:{0:[['12*x','5x wird subtrahiert: 7x − 5x.'],['2','Es sind 2x, nicht 2.']],2:[['20','Auf beiden Seiten wird 4 subtrahiert.']],4:[['10','2x heißt 2 mal x: dividieren.'],['24','2x heißt 2 mal x: dividieren.']]},
+ hint:'7 Pakete minus 5 Pakete sind 2 Pakete.',
+ lsg:'7x + 4 = 5x + 16 | − 5x\n2x + 4 = 16 | − 4\n2x = 12 | : 2\nx = 6\nProbe: links 46, rechts 46 ✓'},
+{id:'m1-gl2-klammer',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Zuerst die Klammer',text:'Löse Schritt für Schritt.',
+ formel:true,fluss:true,tab:[['4 · (x − 1) = x + 11'],['4x −','?4','= x + 11','| − x'],['?T:x:3*x','− 4 = 11','| +','?4'],['3x =','?15','| :','?3'],['x =','?5']],gen:0,
+ fb:['Auch die 1 wird mit 4 multipliziert.','4x − x','Bei 3x steht noch − 4.','11 + 4','Vor x steht 3.','15 : 3'],
+ fe:{0:[['1','Auch die 1 wird mit 4 multipliziert.']],1:[['4*x','4x − 1x = 3x'],['5*x','x wird subtrahiert.']],3:[['7','Auf beiden Seiten wird 4 addiert.']],5:[['12','3x heißt 3 mal x: dividieren.']]},
+ hint:'4 mal jeden Teil in der Klammer.',
+ lsg:'4x − 4 = x + 11 | − x\n3x − 4 = 11 | + 4\n3x = 15 | : 3\nx = 5\nProbe: 4 · (5 − 1) = 16 und 5 + 11 = 16 ✓'},
+{id:'m1-gl2-minus',typ:'mc',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 1.2, AG 2.2',ti:'Minus vor der Klammer',text:'In der Gleichung 9 − (x − 2) = 5 wird die Klammer aufgelöst und zusammengefasst. Welche Gleichung ist richtig?',
+ opts:['11 − x = 5','7 − x = 5','11 + x = 5','9x − 18 = 5','18 − 9x = 5'],
+ fb:['','Das Minus dreht auch das zweite Zeichen um: 9 − x + 2.','x wird abgezogen.','Zwischen 9 und der Klammer steht ein Minus, kein Mal.','Zwischen 9 und der Klammer steht ein Minus, kein Mal.'],
+ hint:'Ein Minus vor der Klammer dreht beide Zeichen um.',
+ lsg:'9 − (x − 2) = 9 − x + 2 = 11 − x\nDie Lösung ist x = 6. Probe: 9 − (6 − 2) = 5 ✓'},
+{id:'m1-gl2-rad',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Zwei Radverleihe',
+ text:'Verleih A verlangt 12 € Grundgebühr und 2 € pro Stunde. Verleih B verlangt 5 € pro Stunde und keine Grundgebühr. Die Dauer ist x Stunden.',teile:[
+ {typ:'mc',text:'Bei welcher Gleichung kosten beide gleich viel?',opts:['12 + 2x = 5x','12x + 2 = 5x','12 + 2x + 5x = 0','14x = 5x'],fb:['','Die 12 € zahlst du nur einmal, die 2 € für jede Stunde.','Gleich viel heißt: Links steht A, rechts steht B.','Die Grundgebühr zahlst du nicht pro Stunde.'],pkt:1,lsg:'A: 12 + 2x, B: 5x, also 12 + 2x = 5x'},
+ {text:'Löse die Gleichung. Bei wie vielen Stunden kosten beide gleich viel?',f:'4',u:'',tol:0.0001,pkt:1,lsg:'12 + 2x = 5x | − 2x\n12 = 3x | : 3\nx = 4\nProbe: 12 + 8 = 20 und 5 · 4 = 20 ✓',err:[['6','5x − 2x = 3x: Dividiere 12 durch 3.'],['12/7','2x wird auf beiden Seiten subtrahiert: 12 = 3x.']]},
+ {typ:'mc',text:'Du brauchst das Rad 6 Stunden. Welcher Verleih ist billiger?',opts:['A, um 6 €','B, um 6 €','A, um 12 €','Beide kosten gleich viel.'],fb:['','Rechne nach: A kostet 12 + 12, B kostet 30.','Das ist nur die Grundgebühr.','Das gilt nur bei 4 Stunden.'],pkt:1,lsg:'A: 12 + 2 · 6 = 24 €\nB: 5 · 6 = 30 €'}],
+ hint:'Schreib zuerst die Kosten von A und von B als Term an.'},
+/* Übung 3 */
+{id:'m1-gl3-bruch',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Brüche wegbekommen',text:'Multipliziere beide Seiten mit 6 und löse die Gleichung.',
+ formel:true,fluss:true,tab:[['[[x | 2]] + [[x | 3]] = 10','| · 6'],['?T:x:3*x','+','?T:x:2*x','=','?60'],['?T:x:5*x','= 60','| :','?5'],['x =','?12']],gen:0,
+ fb:['6 · x : 2','6 · x : 3','Auch rechts mal 6.','3x + 2x','Vor x steht 5.','60 : 5'],
+ fe:{0:[['6*x','6x wird noch durch 2 dividiert.'],['2*x','6 : 2 = 3']],1:[['6*x','6x wird noch durch 3 dividiert.'],['3*x','6 : 3 = 2']],2:[['10','Auch die rechte Seite wird mit 6 multipliziert.']],5:[['2','Rechts steht 60, nicht 10.']]},
+ hint:'6 · [[x | 2]] = [[6x | 2]]. Kürze das.',
+ lsg:'[[x | 2]] + [[x | 3]] = 10 | · 6\n3x + 2x = 60\n5x = 60 | : 5\nx = 12\nProbe: 6 + 4 = 10 ✓'},
+{id:'m1-gl3-faelle',typ:'zuord',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Wie viele Lösungen?',text:'Ordne den beiden Beschreibungen die passende Gleichung zu.',
+ paare:[['Die Gleichung hat keine Lösung.','4x + 1 = 4x + 3'],['Jede Zahl ist eine Lösung.','2 · (x + 3) = 2x + 6']],extra:['4x + 1 = x + 1','5x = 0'],
+ hint:'Forme um, bis kein x mehr dasteht oder x allein steht.',
+ lsg:'4x + 1 = 4x + 3 ergibt 1 = 3, das ist falsch: keine Lösung.\n2 · (x + 3) = 2x + 6 ergibt 6 = 6, das ist wahr: jede Zahl.\nDie anderen beiden haben genau eine Lösung, nämlich x = 0.'},
+{id:'m1-gl3-aequi',typ:'luecke',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 1.2',ti:'Erlaubt oder nicht?',text:'Zwei Gleichungen sind äquivalent, wenn sie {{dieselben Lösungen|dieselbe linke Seite|gleich viele Zeichen}} haben. Keine Äquivalenzumformung ist es, beide Seiten {{mit 0 zu multiplizieren|mit −1 zu multiplizieren|durch 4 zu dividieren}}.',
+ fb:['Es kommt nur auf die Lösungen an, nicht auf das Aussehen.','Bei einer der drei Umformungen steht danach auf beiden Seiten 0.'],
+ hint:'Probier die Umformungen mit der Gleichung x = 8 aus.',
+ lsg:'Äquivalent heißt: dieselben Lösungen.\nMal 0 macht aus x = 8 die Gleichung 0 = 0. Dann wäre jede Zahl eine Lösung.'},
+{id:'m1-gl3-buchst',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 1.2, AG 2.2',ti:'Von Zahlen zu Buchstaben',
+ text:'Zuerst mit Zahlen, dann mit Buchstaben. Der Rechenweg bleibt immer derselbe.',teile:[
+ {text:'Löse 3x + 4 = 19. Wie groß ist x?',f:'5',u:'',tol:0.0001,pkt:1,lsg:'3x + 4 = 19 | − 4\n3x = 15 | : 3\nx = 5',err:[['15','Dividiere noch durch 3.'],['23/3','Subtrahiere 4, nicht addieren.']]},
+ {typ:'mc',text:'Mit welcher Rechnung kommst du von den Zahlen 3, 4 und 19 direkt zu x?',opts:['[[19 − 4 | 3]]','[[19 + 4 | 3]]','[[19 | 3]] − 4','[[3 | 19 − 4]]'],fb:['','Das Gegenteil von + 4 ist − 4.','Zuerst wird 4 subtrahiert, dann das ganze Ergebnis dividiert.','Dividiert wird durch die Zahl vor x.'],pkt:1,lsg:'Zuerst minus 4, dann durch 3: [[19 − 4 | 3]] = 5'},
+ {typ:'mc',text:'Jetzt steht statt 3 ein a, statt 4 ein b und statt 19 ein c: a · x + b = c mit a ≠ 0. Welche Lösung ist richtig?',opts:['x = [[c − b | a]]','x = [[c + b | a]]','x = [[c | a]] − b','x = c − b − a'],fb:['','Das Gegenteil von + b ist − b.','Zuerst wird b subtrahiert, dann das ganze Ergebnis durch a dividiert.','a wird mit x multipliziert, also musst du durch a dividieren.'],pkt:1,lsg:'a · x + b = c | − b\na · x = c − b | : a\nx = [[c − b | a]]'}],
+ hint:'Schreib bei den Buchstaben dieselben Schritte hinter den Strich wie bei den Zahlen.'},
+/* Selbsttest */
+{id:'m1-gl-st-luecke',typ:'luecke',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Zwei Gleichungen',text:'Die Gleichung 5x − 3 = 2x + 9 hat die Lösung x = {{4|2|12}}. Bei der Gleichung 3 · (x − 2) = 3x − 6 ist {{jede Zahl|keine Zahl|nur x = 0}} eine Lösung.',
+ fb:['Zuerst 2x subtrahieren, dann 3 addieren: 3x = 12.','Löse die Klammer auf und vergleiche beide Seiten.'],
+ hint:'Setz deine Lösung zur Probe ein.',
+ lsg:'5x − 3 = 2x + 9 | − 2x\n3x − 3 = 9 | + 3\n3x = 12 | : 3\nx = 4\n3 · (x − 2) = 3x − 6 stimmt immer, also ist jede Zahl eine Lösung.'},
+{id:'m1-gl-st-aequiv',typ:'mc',n:2,m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 1.2',ti:'Äquivalente Gleichungen',text:'Gegeben ist die Gleichung [[x | 2]] − 4 = 3. Welche zwei Gleichungen sind zu dieser Gleichung äquivalent?',
+ opts:['[[x | 2]] − 3 = 4','[[x − 8 | 2]] = 3','x − 4 = 6','[[x | 2]] = −1','([[x | 2]] − 4)² = 9'],
+ fb:['','','Auch die 4 muss mit 2 multipliziert werden.','Rechts wird 4 addiert: 3 + 4 = 7.','14 ist eine Lösung, aber x = 2 auch: (1 − 4)² = 9. Es kommt eine Lösung dazu.'],
+ hint:'Löse zuerst die gegebene Gleichung und setz die Lösung überall ein.',
+ lsg:'[[x | 2]] − 4 = 3 hat nur die Lösung x = 14.\n7 − 3 = 4 ✓\n(14 − 8) : 2 = 3 ✓\nBei der letzten Gleichung ist auch x = 2 eine Lösung, sie ist also nicht äquivalent.',
+ quelle:'Aufgabe aus der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_734, Wortlaut leicht angepasst). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-gl-st-koerper',typ:'mc',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Bewegung eines Körpers',text:'Ein Körper bewegt sich geradlinig mit der konstanten Geschwindigkeit 8 m/s und legt dabei 100 m zurück. Was gibt die Lösung der Gleichung 8 · x − 100 = 0 an?',
+ opts:['die Zeit in Sekunden, die der Körper für die 100 m braucht','den Weg in Metern, den der Körper in 8 Sekunden zurücklegt','die Geschwindigkeit des Körpers in m/s','die Zeit in Sekunden, die der Körper für 8 m braucht','den Weg in Metern, der nach 8 Sekunden noch fehlt'],
+ fb:['','Dafür müsste man 8 · 8 rechnen.','Die Geschwindigkeit ist schon gegeben: 8 m/s.','8 m schafft der Körper in einer Sekunde.','Gesucht ist x aus 8 · x = 100. Das ist kein Weg.'],
+ hint:'Schreib die Gleichung als 8 · x = 100. Was ergibt Geschwindigkeit mal x?',
+ lsg:'8 · x = 100: Geschwindigkeit mal Zeit ergibt den Weg.\nx ist die Zeit für 100 m: 100 : 8 = 12,5 s',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_784, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-gl-st-fahrenheit',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Fahrenheit',
+ text:'In den USA gibt man die Temperatur in Grad Fahrenheit (°F) an. Die Umrechnung von x °C in y °F erfolgt mit der Gleichung y = 1,8 · x + 32.',teile:[
+ {text:'Wie viel °F sind 20 °C?',f:'68',u:'',tol:0.0001,pkt:1,lsg:'1,8 · 20 + 32 = 36 + 32 = 68 °F',err:[['36','Es fehlt noch + 32.'],['936','Mal kommt vor plus: 1,8 · 20 + 32.']]},
+ {text:'Eine Wetter-App zeigt 50 °F. Löse 50 = 1,8 · x + 32. Wie viel °C sind das?',f:'10',u:'',tol:0.0001,pkt:1,lsg:'50 = 1,8 · x + 32 | − 32\n18 = 1,8 · x | : 1,8\n10 = x\n50 °F sind 10 °C.',err:[['18','Dividiere noch durch 1,8.'],['122','50 ist die Temperatur in °F, also y. Gesucht ist x.']]},
+ {typ:'mc',text:'Mit welcher Gleichung rechnet man jede Temperatur y in °F in x °C um?',opts:['x = (y − 32) : 1,8','x = y : 1,8 − 32','x = (y + 32) : 1,8','x = (y − 32) · 1,8'],fb:['','Zuerst wird 32 subtrahiert, dann das ganze Ergebnis dividiert.','Das Gegenteil von + 32 ist − 32.','Das Gegenteil von mal 1,8 ist durch 1,8.'],pkt:1,lsg:'y = 1,8 · x + 32 | − 32\ny − 32 = 1,8 · x | : 1,8\n(y − 32) : 1,8 = x'}],
+ hint:'Beim letzten Teil machst du dieselben Schritte wie vorher mit der Zahl 50.',
+ quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_053, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-gl-st-kerzen',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Kerzen',
+ text:'Kerze A ist 20 cm hoch und wird pro Stunde um 2 cm kürzer. Kerze B ist 14 cm hoch und wird pro Stunde um 1 cm kürzer. Beide werden gleichzeitig angezündet.',teile:[
+ {text:'Wie hoch ist Kerze A nach 3 Stunden (in cm)?',f:'14',u:'',tol:0.0001,pkt:1,lsg:'20 − 2 · 3 = 14 cm',err:[['6','Das ist der Teil, der abgebrannt ist.'],['17','Pro Stunde sind es 2 cm.']]},
+ {typ:'mc',text:'Nach x Stunden sind beide Kerzen gleich hoch. Welche Gleichung passt?',opts:['20 − 2x = 14 − x','20 + 2x = 14 + x','2x − 20 = 14 − x','20x − 2 = 14x − 1'],fb:['','Die Kerzen werden kürzer, nicht länger.','Von der Höhe 20 cm wird abgezogen, nicht umgekehrt.','2 cm und 1 cm gehören zu den Stunden, 20 cm und 14 cm sind die Höhen am Anfang.'],pkt:1,lsg:'A: 20 − 2x, B: 14 − x, gleich hoch heißt 20 − 2x = 14 − x'},
+ {text:'Nach wie vielen Stunden sind beide Kerzen gleich hoch?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'20 − 2x = 14 − x | + 2x\n20 = 14 + x | − 14\n6 = x\nProbe: A und B sind dann beide 8 cm hoch ✓',err:[['8','Das ist die Höhe zu diesem Zeitpunkt.'],['2','Addiere 2x auf beiden Seiten: 20 = 14 + x.']]},
+ {typ:'mc',text:'Die Gleichung 20 − 2x = 0 hat die Lösung x = 10. Was bedeutet das?',opts:['Kerze A ist nach 10 Stunden abgebrannt.','Kerze A ist am Anfang 10 cm hoch.','Kerze A brennt pro Stunde 10 cm ab.','Beide Kerzen sind nach 10 Stunden gleich hoch.'],fb:['','x ist eine Zeit in Stunden.','x ist eine Zeit in Stunden.','In der Gleichung kommt nur Kerze A vor.'],pkt:1,lsg:'20 − 2x ist die Höhe von Kerze A. Sie ist 0 cm, wenn die Kerze abgebrannt ist.'}],
+ hint:'Schreib für jede Kerze einen Term für die Höhe nach x Stunden an.'},
+/* Hausübungspaket pk-m1-gleichungen */
+{id:'m1-pk-gl-serie',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Ein Schritt, Serie',text:'Löse die Gleichungen.',
+ formel:true,tab:[['a) x + 9 = 4','also x =','?−5'],['b) x − 3 = 8','also x =','?11'],['c) 7x = 63','also x =','?9'],['d) [[x | 5]] = 6','also x =','?30'],['e) −4x = 20','also x =','?−5']],gen:0,
+ fb:['4 − 9','8 + 3','63 : 7','6 · 5','20 : (−4)'],
+ fe:{0:[['5','4 − 9 ist negativ.'],['13','Das Gegenteil von plus 9 ist minus 9.']],1:[['5','Das Gegenteil von minus 3 ist plus 3.']],2:[['56','7x heißt 7 mal x: dividieren.']],3:[['6/5','Das Gegenteil von durch 5 ist mal 5.']],4:[['5','20 : (−4) ist negativ.'],['24','−4x heißt −4 mal x: durch −4 dividieren.']]},
+ hint:'Mach das Gegenteil und danach die Probe.',
+ lsg:'a) x = 4 − 9 = −5\nb) x = 8 + 3 = 11\nc) x = 63 : 7 = 9\nd) x = 6 · 5 = 30\ne) x = 20 : (−4) = −5'},
+{id:'m1-pk-gl-zwei',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Zwei Schritte mit dem Strich',text:'Fülle die Lücken aus.',
+ formel:true,fluss:true,tab:[['a) 6x + 5 = 47','| −','?5'],['6x =','?42','| :','?6'],['x =','?7'],['b) 3x − 7 = −1','| +','?7'],['3x =','?6','| :','?3'],['x =','?2']],gen:0,
+ fb:['Bei 6x steht noch + 5.','47 − 5','Vor x steht 6.','42 : 6','Bei 3x steht noch − 7.','−1 + 7','Vor x steht 3.','6 : 3'],
+ fe:{1:[['52','Auf beiden Seiten wird 5 subtrahiert.']],5:[['-8','Auf beiden Seiten wird 7 addiert: −1 + 7.'],['8','Rechts steht −1, nicht 1.']]},
+ hint:'Zuerst weg mit der Zahl ohne x, dann dividieren.',
+ lsg:'6x + 5 = 47 | − 5\n6x = 42 | : 6\nx = 7\n3x − 7 = −1 | + 7\n3x = 6 | : 3\nx = 2'},
+{id:'m1-pk-gl-seiten',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'x auf beiden Seiten, Serie',text:'Löse die Gleichungen im Heft oder auf einem Zettel und gib die Lösung an.',
+ formel:true,tab:[['a) 5x = 3x + 8','also x =','?4'],['b) 9x − 4 = 6x + 11','also x =','?5'],['c) 2x + 15 = 7x','also x =','?3'],['d) 10 − x = 4x','also x =','?2']],gen:0,
+ fb:['2x = 8','3x = 15','15 = 5x','10 = 5x'],
+ fe:{0:[['1','3x wird subtrahiert: 5x − 3x = 2x.'],['8','2x = 8: Dividiere noch durch 2.']],1:[['7/3','Rechts wird 4 addiert: 11 + 4 = 15.'],['15','3x = 15: Dividiere noch durch 3.']],2:[['-3','15 = 7x − 2x = 5x, das ist positiv.'],['5/3','2x wird subtrahiert: 7x − 2x = 5x.']],3:[['10/3','Auf beiden Seiten x addieren: 10 = 5x.']]},
+ hint:'Subtrahiere die kleinere Anzahl von x. Bei d) addierst du x.',
+ lsg:'a) 2x = 8, x = 4\nb) 3x = 15, x = 5\nc) 15 = 5x, x = 3\nd) 10 = 5x, x = 2'},
+{id:'m1-pk-gl-klammer',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Gleichung mit Klammer',text:'Löse Schritt für Schritt.',
+ formel:true,fluss:true,tab:[['5 · (x + 2) − 3 = 3x + 15'],['5x +','?7','= 3x + 15','| − 3x'],['?T:x:2*x','+ 7 = 15','| −','?7'],['2x =','?8','| :','?2'],['x =','?4']],gen:0,
+ fb:['5 · 2 − 3','5x − 3x','Bei 2x steht noch + 7.','15 − 7','Vor x steht 2.','8 : 2'],
+ fe:{0:[['10','Die − 3 fehlt noch: 10 − 3.'],['-1','Auch die 2 wird mit 5 multipliziert: 10 − 3.']],1:[['8*x','3x wird subtrahiert.']],3:[['22','Auf beiden Seiten wird 7 subtrahiert.']],5:[['6','2x heißt 2 mal x: dividieren.']]},
+ hint:'Löse die Klammer auf: 5x + 10. Dann fass die Zahlen zusammen.',
+ lsg:'5x + 10 − 3 = 3x + 15\n5x + 7 = 3x + 15 | − 3x\n2x + 7 = 15 | − 7\n2x = 8 | : 2\nx = 4\nProbe: 5 · 6 − 3 = 27 und 12 + 15 = 27 ✓'},
+{id:'m1-pk-gl-bruch',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Gleichungen mit Brüchen',text:'Löse die Gleichungen.',
+ formel:true,tab:[['a) [[x | 4]] + 2 = 7','also x =','?20'],['b) [[2x | 3]] = 8','also x =','?12'],['c) [[x + 1 | 2]] = 5','also x =','?9'],['d) [[x | 2]] − [[x | 4]] = 3','also x =','?12']],gen:0,
+ fb:['Zuerst minus 2, dann mal 4.','Mal 3, dann durch 2.','Mal 2, dann minus 1.','Mal 4: 2x − x = 12'],
+ fe:{0:[['26','Multiplizierst du zuerst mit 4, dann auch die 2: x + 8 = 28.'],['5','Das ist x : 4. Multipliziere noch mit 4.']],1:[['24','Das ist 2x. Dividiere noch durch 2.']],2:[['4','Zuerst mit 2 multiplizieren, dann 1 subtrahieren.'],['11','1 wird subtrahiert.']],3:[['3','Auch rechts wird mit 4 multipliziert.'],['6','Rechts steht 3 · 4 = 12.']]},
+ hint:'Multipliziere beide Seiten mit dem Nenner. Jeder Teil kommt dran.',
+ lsg:'a) [[x | 4]] = 5, x = 20\nb) 2x = 24, x = 12\nc) x + 1 = 10, x = 9\nd) mal 4: 2x − x = 12, x = 12'},
+{id:'m1-pk-gl-rechteck',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.1, AG 2.2',ti:'Umfang gegeben',
+ text:'Ein rechteckiger Teppich ist x Meter breit und um 1 m länger als breit. Der Umfang, also die Länge des ganzen Randes, ist 14 m.',teile:[
+ {typ:'mc',text:'Welche Gleichung passt?',opts:['4x + 2 = 14','2x + 1 = 14','4x + 1 = 14','x · (x + 1) = 14'],fb:['','Das sind erst zwei Seiten.','Die längere Seite kommt zweimal vor, also auch die 1.','Das wäre die Fläche.'],pkt:1,lsg:'x + (x + 1) + x + (x + 1) = 4x + 2'},
+ {text:'Wie breit ist der Teppich (in m)?',f:'3',u:'',tol:0.0001,pkt:1,lsg:'4x + 2 = 14 | − 2\n4x = 12 | : 4\nx = 3',err:[['4','Das ist die Länge. Gefragt ist die Breite.'],['12','Dividiere noch durch 4.']]},
+ {text:'Wie groß ist die Fläche des Teppichs (in m²)?',f:'12',u:'',tol:0.0001,pkt:1,lsg:'Länge: 3 + 1 = 4 m\n3 · 4 = 12 m²',err:[['9','Eine Seite ist 4 m lang.'],['14','Das ist der Umfang.']]}],
+ hint:'Zeichne das Rechteck und schreib an jede Seite ihre Länge.'},
+{id:'m1-pk-gl-zuord',typ:'zuord',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Gleichung und Lösung',text:'Ordne den beiden Gleichungen die passende Lösung zu.',
+ paare:[['−2x = 10','x = −5'],['[[x | 2]] = −5','x = −10']],extra:['x = 5','x = 12'],
+ hint:'Setz die Lösungen zur Probe ein.',
+ lsg:'−2x = 10, durch (−2): x = −5\n[[x | 2]] = −5, mal 2: x = −10'},
+{id:'m1-pk-gl-ohne',typ:'mc',n:2,m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 1.2',ti:'Keine Lösung',text:'Welche zwei Gleichungen haben keine Lösung? Setz auch x = 0 und x = −1 ein.',
+ opts:['2 · x = 2 · x + 1','x² + 1 = 0','x = 2 · x','x² = −x','x³ = −1'],
+ fb:['','','x = 0 ist eine Lösung: 0 = 2 · 0.','x = 0 ist eine Lösung, x = −1 auch.','x = −1 ist eine Lösung: (−1)³ = −1.'],
+ hint:'Kann x² jemals negativ sein?',
+ lsg:'2x = 2x + 1 ergibt 0 = 1, das ist falsch: keine Lösung ✓\nx² ist nie negativ, x² + 1 ist also mindestens 1: keine Lösung ✓',
+ quelle:'Aufgabe aus der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_445, Wortlaut leicht angepasst). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
+{id:'m1-pk-gl-tonnen',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Regentonnen',
+ text:'In Tonne A sind 120 Liter Wasser. Pro Minute fließen 4 Liter ab. In Tonne B sind 20 Liter. Pro Minute fließen 6 Liter dazu.',teile:[
+ {typ:'mc',text:'Nach x Minuten ist in beiden Tonnen gleich viel Wasser. Welche Gleichung passt?',opts:['120 − 4x = 20 + 6x','120 + 4x = 20 + 6x','120 − 4x = 20 − 6x','116x = 26x'],fb:['','Aus Tonne A fließt Wasser ab.','In Tonne B fließt Wasser dazu.','Die 120 Liter und die 20 Liter sind nur am Anfang da, sie kommen nicht jede Minute vor.'],pkt:1,lsg:'A: 120 − 4x, B: 20 + 6x'},
+ {text:'Nach wie vielen Minuten ist in beiden Tonnen gleich viel Wasser?',f:'10',u:'',tol:0.0001,pkt:1,lsg:'120 − 4x = 20 + 6x | + 4x\n120 = 20 + 10x | − 20\n100 = 10x | : 10\n10 = x',err:[['50','Addiere 4x auf beiden Seiten: rechts stehen dann 10x.'],['14','Subtrahiere 20, nicht addieren.']]},
+ {text:'Wie viel Liter sind dann in jeder Tonne?',f:'80',u:'',tol:0.0001,pkt:1,lsg:'A: 120 − 4 · 10 = 80 L\nB: 20 + 6 · 10 = 80 L ✓',err:[['40','So viel ist aus Tonne A abgeflossen.'],['60','So viel ist in Tonne B dazugekommen.']]},
+ {typ:'mc',text:'Was gibt die Lösung der Gleichung 120 − 4x = 0 an?',opts:['nach wie vielen Minuten Tonne A leer ist','wie viele Liter am Anfang in Tonne A sind','wie viele Liter pro Minute abfließen','nach wie vielen Minuten Tonne B leer ist'],fb:['','x ist eine Zeit in Minuten.','x ist eine Zeit in Minuten.','In der Gleichung kommt nur Tonne A vor.'],pkt:1,lsg:'120 − 4x ist die Wassermenge in A. Sie ist 0, wenn die Tonne leer ist, also nach 30 Minuten.'}],
+ hint:'Schreib für jede Tonne einen Term für die Wassermenge nach x Minuten an.'},
+{id:'m1-pk-gl-jobs',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Nebenjobs',
+ text:'Job A bringt 15 € pro Stunde und dazu 60 € Fahrtgeld im Monat. Job B bringt 17 € pro Stunde ohne Fahrtgeld. Du arbeitest x Stunden im Monat.',teile:[
+ {text:'Wie viel verdienst du bei Job A in einem Monat mit 20 Stunden (in €)?',f:'360',u:'',tol:0.0001,pkt:1,lsg:'15 · 20 + 60 = 300 + 60 = 360 €',err:[['300','Das Fahrtgeld fehlt.'],['1500','Das Fahrtgeld bekommst du nur einmal im Monat.']]},
+ {typ:'mc',text:'Was gibt die Lösung der Gleichung 15x + 60 = 17x an?',opts:['bei wie vielen Stunden beide Jobs gleich viel bringen','wie viel Euro beide Jobs zusammen bringen','um wie viel Euro Job B mehr bringt','wie viele Stunden man in beiden Jobs zusammen arbeitet'],fb:['','x ist eine Zahl von Stunden, kein Geldbetrag.','x ist eine Zahl von Stunden, kein Geldbetrag.','Links steht der Verdienst bei A, rechts der bei B.'],pkt:1,lsg:'Links steht der Verdienst bei A, rechts der Verdienst bei B. Gleich viel heißt: links = rechts.'},
+ {text:'Löse die Gleichung 15x + 60 = 17x.',f:'30',u:'',tol:0.0001,pkt:1,lsg:'15x + 60 = 17x | − 15x\n60 = 2x | : 2\n30 = x\nProbe: 450 + 60 = 510 und 17 · 30 = 510 ✓',err:[['60/32','15x wird auf beiden Seiten subtrahiert: 60 = 2x.'],['58','2x heißt 2 mal x: dividieren.'],['120','2x heißt 2 mal x: dividieren.']]},
+ {typ:'mc',text:'Du willst 40 Stunden im Monat arbeiten. Welcher Job bringt mehr?',opts:['B, um 20 €','A, um 20 €','B, um 80 €','Beide bringen gleich viel.'],fb:['','Rechne nach: A bringt 660 €, B bringt 680 €.','Das Fahrtgeld bei A fehlt.','Das gilt nur bei 30 Stunden.'],pkt:1,lsg:'A: 15 · 40 + 60 = 660 €\nB: 17 · 40 = 680 €'}],
+ hint:'Was bekommst du pro Stunde, was einmal im Monat?'},
 /* ===== M2 ===== */
 {id:'m-p-rabatt',stufe:'training',m:1,th:'Prozentrechnen',ti:'Preis nach Rabatt',text:'Eine Jacke kostet {p} €. Im Abverkauf gibt es {r} % Rabatt. Wie viel kostet sie jetzt? Gib den Betrag in € ohne Einheit ein.',vars:{p:{w:[40,60,80,120,200]},r:{w:[10,20,25,50]}},f:'p*(1-r/100)',u:'',hint:'Nach {r} % Rabatt zahlst du noch {=100-r} % des Preises.',lsg:'{p} € · {=1-r/100} = {=ERG} €',err:[['p*r/100','Das ist der Rabatt selbst, nicht der neue Preis.'],['p*(1+r/100)','Du hast aufgeschlagen statt abgezogen.']]},
 {id:'m-p-auf-ab',stufe:'basis',typ:'mc',m:1,th:'Prozentrechnen',ti:'Plus 10 %, minus 10 %',text:'Ein Preis steigt zuerst um 10 % und sinkt danach um 10 %. Was stimmt?',opts:['Er ist jetzt 1 % niedriger als am Anfang.','Er ist wieder gleich wie am Anfang.','Er ist jetzt 1 % höher als am Anfang.','Er ist jetzt 10 % niedriger als am Anfang.'],fb:['','Die 10 % Abzug beziehen sich auf den bereits erhöhten Preis. Probier es mit 100 €.','Rechne nach: 100 € → 110 € → 99 €.','So viel ist es nicht: 1,1 · 0,9 = 0,99.'],hint:'Rechne mit 100 €: Wie viel sind 10 % von 110 €?',lsg:'100 € · 1,1 = 110 €, 110 € · 0,9 = 99 €. Insgesamt Faktor 0,99, also 1 % weniger.'},
@@ -10458,8 +10626,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 3,
+  "neu": "Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -10476,7 +10644,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Von den ganzen zu den rationalen Zahlen",
-    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
    },
    {
     "typ": "aufgaben",
@@ -10529,7 +10697,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6. Als Dezimalzahl sind sie immer **endlich oder periodisch**. |\n| irrational | kein Bruch: √2, √3, π. Die Dezimalzahl hört nie auf und hat **keine Periode**. |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
    },
    {
     "typ": "aufgaben",
@@ -10547,8 +10715,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -10578,6 +10746,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-pr1-um",
      "m1-pr1-serie",
+     "m1-pr1-rechnung",
      "m1-pr1-gesucht",
      "m1-pr1-text"
     ]
@@ -10732,6 +10901,107 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m1-te-st-luecke",
      "m1-te-st-strom",
      "m1-te-st-raten"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "titel": "Lineare Gleichungen lösen",
+  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichung, Lösung und Probe",
+    "text": "> **Gleichung und Lösung**\n> Eine Gleichung besteht aus zwei Termen mit einem Gleichheitszeichen dazwischen.\n> Eine Zahl ist eine **Lösung**, wenn beim Einsetzen links und rechts derselbe Wert herauskommt.\n\n**Ist x = 4 eine Lösung von 3x − 5 = 7? Und x = 2?**\n\n[[Klick]]\n\n| x | [[+]] links: 3x − 5 | [[++]] rechts | [[++]] Lösung? |\n| 4 | 3 · 4 − 5 = 7 | 7 | ja |\n| 2 | 3 · 2 − 5 = 1 | 7 | nein |\n\n[[Klick]]\n\nDieses Einsetzen heißt **Probe**. Damit kannst du jede Gleichung selbst kontrollieren, auch bei einer Schularbeit.\n\nAlle Lösungen zusammen bilden die **Lösungsmenge**. Man schreibt sie in geschwungene Klammern: L = {4}."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Waage",
+    "text": "Auf einer Waage liegen links 2 gleich schwere Pakete und 3 Gewichte zu je 1 kg. Rechts liegen 9 solche Gewichte. Die Waage ist im Gleichgewicht. **Wie schwer ist ein Paket?**\n\n[[Klick]]\n\n[[Animation glwaage]]\n\nNimmst du nur auf einer Seite etwas weg, kippt die Waage. Machst du auf beiden Seiten dasselbe, bleibt sie im Gleichgewicht.\n\n[[Klick]]\n\nHier nimmst du auf beiden Seiten 3 Gewichte weg. Dann sind 2 Pakete so schwer wie 6 kg, und ein Paket wiegt 3 kg.\n\n> **Äquivalenzumformung**\n> [[Bild mb-waage]]\n> Die Lösung bleibt gleich, wenn du auf **beiden Seiten** dasselbe machst:\n> | erlaubt | Bedingung |\n> | dasselbe addieren | keine |\n> | dasselbe subtrahieren | keine |\n> | mit derselben Zahl multiplizieren | nicht mit 0 |\n> | durch dieselbe Zahl dividieren | nicht durch 0 |\n\nZwei Gleichungen mit denselben Lösungen heißen **äquivalent**. Daher kommt der Name."
+   },
+   {
+    "typ": "text",
+    "titel": "Lösen mit dem Strich",
+    "text": "Rechts neben die Gleichung kommt ein Strich. Dahinter schreibst du, was du auf beiden Seiten machst.\n\n**Löse 3x + 5 = 20.**\n\n[[Klick]]\n\n~ 3x + 5 = 20 | − 5\n~ 3x = 15 | : 3\n~ x = 5\n\n[[Klick]]\n\n**Probe:** 3 · 5 + 5 = 20 ✓\n\n**Woher weißt du, was hinter den Strich kommt?** Schau, was bei x noch dabeisteht, und mach das Gegenteil:\n\n| bei x steht | [[+]] Gegenteil |\n| + 5 | − 5 |\n| − 7 | + 7 |\n| mal 3 | : 3 |\n| durch 4 | · 4 |\n\n[[Klick]]\n\n> **Gleichung a · x + b = c lösen**\n> | Gleichung | auf beiden Seiten |\n> | a · x + b = c | minus b |\n> | a · x = c − b | durch a |\n> | x = [[c − b | a]] | fertig |\n> In Worten: Zuerst kommt weg, was addiert oder subtrahiert wird. Danach dividierst du durch die Zahl vor x. Sie darf nicht 0 sein.\n\n**Löse 6 − 2x = 14.**\n\n[[Klick]]\n\n~ 6 − 2x = 14 | − 6\n~ −2x = 8 | : (−2)\n~ x = −4\n\nDas Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schritt für Schritt lösen",
+    "aufgaben": [
+     "m1-gl1-loesung",
+     "m1-gl1-serie",
+     "m1-gl1-geruest",
+     "m1-gl1-kaffee"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "x auf beiden Seiten",
+    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Klammern",
+    "text": "**Löse 3 · (x − 2) = x + 8.**\n\n[[Klick]]\n\nZuerst löst du die Klammer auf, dann geht es weiter wie vorhin:\n\n~ 3 · (x − 2) = x + 8\n~ 3x − 6 = x + 8 | − x\n~ 2x − 6 = 8 | + 6\n~ 2x = 14 | : 2\n~ x = 7\n\n[[Klick]]\n\nBeim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.\n\n> **So löst du eine lineare Gleichung**\n> | Schritt | Was? |\n> | 1 | Klammern auflösen und jede Seite zusammenfassen |\n> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |\n> | 3 | durch die Zahl vor x dividieren |\n> | 4 | Probe in der ersten Gleichung |\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: x auf beiden Seiten und Klammern",
+    "aufgaben": [
+     "m1-gl2-seiten",
+     "m1-gl2-klammer",
+     "m1-gl2-minus",
+     "m1-gl2-rad"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Brüchen",
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine, keine oder unendlich viele Lösungen",
+    "text": "**Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\n~ 2x + 3 = 2x + 5 | − 2x\n~ 3 = 5\n\nDas ist falsch, egal welche Zahl du für x nimmst. Die Gleichung hat **keine Lösung**. Du hast dich nicht verrechnet.\n\n[[Klick]]\n\n**Und 2 · (x + 1) = 2x + 2?**\n\n[[Klick]]\n\n~ 2x + 2 = 2x + 2 | − 2x\n~ 2 = 2\n\nDas ist immer wahr. **Jede Zahl** ist eine Lösung, also gibt es unendlich viele.\n\n> **Wie viele Lösungen gibt es?**\n> | am Ende steht | Lösungen |\n> | x = Zahl | genau eine |\n> | falsche Aussage wie 3 = 5 | keine, L = { } |\n> | wahre Aussage wie 2 = 2 | unendlich viele, jede Zahl |\n\n**Wie viele Lösungen hat 5x = 0?**\n\n[[Klick]]\n\nGenau eine, nämlich x = 0. Null ist eine ganz normale Lösung."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Das ist keine Äquivalenzumformung",
+    "text": "Jemand löst 5x = 3x so: „Ich dividiere durch x, dann steht 5 = 3 da. Also gibt es keine Lösung.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch x ist sie verloren gegangen, weil x selbst 0 sein kann. Richtig ist:\n\n~ 5x = 3x | − 3x\n~ 2x = 0 | : 2\n~ x = 0\n\n[[Klick]]\n\n| Umformung | [[+]] Warum nicht? |\n| durch x dividieren | x könnte 0 sein, dann geht eine Lösung verloren |\n| mit 0 multiplizieren | es bleibt 0 = 0, plötzlich passt jede Zahl |\n| nur eine Seite ändern | die Waage kippt |\n\n[[Klick]]\n\n**Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Brüche, Lösungsfälle und Buchstaben",
+    "aufgaben": [
+     "m1-gl3-bruch",
+     "m1-gl3-faelle",
+     "m1-gl3-aequi",
+     "m1-gl3-buchst"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Lösung | Zahl, die beide Seiten gleich macht |\n| Probe | Lösung in die erste Gleichung einsetzen |\n| Umformen | auf beiden Seiten dasselbe: 3x + 5 = 20, minus 5, dann durch 3 |\n| x auf beiden Seiten | die kleinere Anzahl von x subtrahieren |\n| Klammern | zuerst auflösen |\n| Brüche | jeden Teil mal gemeinsamer Nenner |\n| 3 = 5 | keine Lösung |\n| 2 = 2 | jede Zahl ist Lösung |\n\n**Typische Fehler:** nur auf einer Seite rechnen; bei 6 − 2x = 14 das Minus vor 2x vergessen; beim Multiplizieren die Zahl ohne Bruch auslassen; durch x dividieren; x = 0 mit „keine Lösung“ verwechseln.\n\n**So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gl-st-luecke",
+     "m1-gl-st-aequiv",
+     "m1-gl-st-koerper",
+     "m1-gl-st-fahrenheit",
+     "m1-gl-st-kerzen"
     ]
    }
   ]
@@ -21143,6 +21413,26 @@ const PK_VORLAGEN=[
   ]
  },
  {
+  "id": "pk-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Lineare Gleichungen lösen",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).",
+  "aufgaben": [
+   "m1-pk-gl-serie",
+   "m1-pk-gl-zwei",
+   "m1-pk-gl-seiten",
+   "m1-pk-gl-klammer",
+   "m1-pk-gl-bruch",
+   "m1-pk-gl-rechteck",
+   "m1-pk-gl-zuord",
+   "m1-pk-gl-ohne",
+   "m1-pk-gl-tonnen",
+   "m1-pk-gl-jobs"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,
@@ -29012,6 +29302,35 @@ function teBild(art){const feld=(x,y,w,h,c,t)=>`<rect x="${x}" y="${y}" width="$
   if(art==='umf')return `<rect x="60" y="28" width="190" height="80" fill="${QF_B}" fill-opacity=".25" stroke="#333" stroke-width="2"/>`+trTx(155,20,'x + 3',{s:16})+trTx(268,74,'x',{s:16});
   return ''}
 
+/* ---------- M1 Gleichungen (patch187): ANIM.glwaage (beide Seiten gleich verändern), Bild mb-waage ---------- */
+const GL_W=[[2,3,0,9,3],[3,1,1,7,3],[4,2,2,10,4]];
+/* Tafelwaage: L und R sind Funktionen (x, y) → SVG für den Inhalt der Schalen, k: Neigung (−1 links oben, 0 Gleichgewicht, 1 links unten) */
+function glWaage(L,R,k){const ly=128+k*15,ry=128-k*15;const schale=(x,y)=>`<rect x="${x-74}" y="${y}" width="148" height="7" rx="3" fill="#78909c"/>`+svgL(x,y+7,x,y+26,'#78909c',5);
+  return `<path d="M175 154 L157 192 L193 192 Z" fill="#8d6e63"/>`+svgL(125,193,225,193,'#8d6e63',5)+svgL(86,ly+26,264,ry+26,'#5d4037',6)+`<circle cx="175" cy="154" r="6" fill="#3e2723"/>`+schale(86,ly)+schale(264,ry)+L(86,ly)+R(264,ry)}
+const glPaket=(x,y)=>`<rect x="${f1(x)}" y="${f1(y)}" width="31" height="31" rx="3" fill="${QF_B}" fill-opacity=".45" stroke="#333" stroke-width="1.5"/>`+trTx(x+15.5,y+21,'x',{s:16,h:0});
+const glEins=(x,y)=>`<rect x="${f1(x)}" y="${f1(y)}" width="17" height="17" rx="2" fill="${QF_O}" fill-opacity=".6" stroke="#333" stroke-width="1.2"/>`+trTx(x+8.5,y+13,'1',{s:12,h:0});
+function glInhalt(p,n){return(x,y)=>{let s='',y0=y;for(let i=0;i<p;i++)s+=glPaket(x-p*16.5+i*33+1,y-31);if(p)y0-=33;
+  for(let r=0;r*7<n;r++){const m=Math.min(7,n-r*7);for(let i=0;i<m;i++)s+=glEins(x-m*9.5+i*19+1,y0-17-r*19)}return s}}
+ANIM.glwaage={unter:'Blau: Pakete mit gleicher, unbekannter Masse x. Orange: Gewichte zu je 1 kg.',init(box){
+  const {gd,pf,pd}=brBox(box);let k=0,a,b,c,d,g,log,schief;
+  const seite=(p,n)=>[p?(p>1?p:'')+'x':'',n||!p?String(n):''].filter(Boolean).join(' + '),gl=()=>seite(a,b)+' = '+seite(c,d);
+  const neu=()=>{[a,b,c,d,g]=GL_W[k];log=[];schief=false;mal()};
+  function merk(art,n){const l=log[log.length-1];if(l&&l.art===art&&art!==':')l.n+=n;else log.push({eq:gl(),art,n})}
+  const op=l=>l.art===':'?': '+l.n:l.art==='x'?'− '+(l.n>1?l.n:'')+'x':'− '+l.n;
+  const eins=()=>{merk('1',1);b--;d--;mal()},ein=()=>{merk('x',1);a--;c--;mal()},durch=()=>{merk(':',a);d/=a;a=1;mal()};
+  const nur=()=>{if(schief){schief=false;b++;eins()}else{b--;schief=true;mal()}};
+  const cl=animCtl(box),b1=animBtn(cl,'beide Seiten − 1',eins),b2=animBtn(cl,'beide Seiten − x',ein),b3=animBtn(cl,'beide Seiten : 2',durch);
+  const c2=animCtl(box),b4=animBtn(c2,'nur links − 1',nur),b5=animBtn(c2,'↺ Von vorne',neu),b6=animBtn(c2,'▶ Nächste Gleichung',()=>{k=(k+1)%GL_W.length;neu()});
+  function mal(){const fertig=a===1&&!b&&!c;
+    gd.innerHTML=brSvg(350,200,glWaage(glInhalt(a,b),glInhalt(c,d),schief?-1:0),schief?'Die Waage ist nicht im Gleichgewicht, die linke Seite ist zu leicht.':'Die Waage ist im Gleichgewicht: '+gl());
+    pf.textContent=schief?seite(a,b)+' ≠ '+seite(c,d):gl();
+    pd.textContent=schief?'Die Waage kippt! Mach rechts dasselbe.':fertig?`Ein Paket wiegt ${d} kg. `:'Ziel: links ein Paket allein.';
+    if(log.length){const p=document.createElement('span');p.style.cssText='display:block;margin-top:4px';p.textContent='Bisher:';pd.appendChild(p);log.forEach(l=>{const z=document.createElement('span');z.style.display='block';z.textContent=l.eq+'  |  '+op(l);pd.appendChild(z)})}
+    b1.disabled=schief||b<1||d<1;b2.disabled=schief||a<1||c<1;b3.disabled=schief||!!b||!!c||a<2;b3.textContent='beide Seiten : '+(a>1?a:2);b4.disabled=!schief&&b<1;b4.textContent=schief?'rechts auch − 1':'nur links − 1'}
+  b6.classList.add('pri');neu()}};
+function glBild(){const kl=(x,y,t,c,w)=>`<rect x="${x-w/2}" y="${y-34}" width="${w}" height="34" rx="3" fill="${c}" fill-opacity=".4" stroke="#333" stroke-width="1.6"/>`+trTx(x,y-11,t,{s:18,h:0});
+  return `<g transform="translate(0,-62)">`+glWaage((x,y)=>kl(x-26,y,'a',QF_B,50)+kl(x+32,y,'c',QF_O,40),(x,y)=>kl(x-26,y,'b',QF_B,50)+kl(x+32,y,'c',QF_O,40),0)+'</g>'+trTx(175,16,'a = b, dann auch a + c = b + c',{s:16})}
+
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
    α dicht auf kurzer Spur (Ionisationsdichte steigt zum Ende hin), β weit verteilt über viele schnelle Elektronen,
@@ -29388,6 +29707,8 @@ const BILDER={
  'mb-klam':{w:300,h:106,mw:300,alt:'Allgemeine Skizze: Ein Rechteck mit der Höhe a ist in zwei Teile mit den Breiten b und c geteilt. Die Teile haben die Flächen a mal b und a mal c.',svg:()=>teBild('mb')},
  'term-klam':{w:300,h:106,alt:'Ein Rechteck mit der Höhe 3 ist in zwei Teile mit den Breiten x und 4 geteilt. Die Teile haben die Flächen 3 mal x und 3 mal 4.',svg:()=>teBild('klam')},
  'term-umfang':{w:300,h:120,alt:'Rechteck mit den Seitenlängen x + 3 und x.',svg:()=>teBild('umf')},
+ /* M1 Gleichungen (patch187) */
+ 'mb-waage':{w:350,h:136,mw:350,alt:'Allgemeine Skizze: Waage im Gleichgewicht. Links liegen a und c, rechts liegen b und c. Aus a = b folgt a + c = b + c.',svg:()=>glBild()},
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -30356,7 +30677,7 @@ function pfadEditor(){
    <label>Titel<input id="pf-${i}-ti" value="${esc(s.titel||'')}"></label>
    <label class="inl small"><input type="checkbox" id="pf-${i}-pr" ${s.praes===false?'checked':''}> Beim Präsentieren überspringen (nur zum Selbstlernen, z. B. Kurz-Check)</label>
    ${s.typ==='video'?`<label>Link zum Video<input id="pf-${i}-url" value="${esc(s.url||'')}" placeholder="https://www.youtube.com/watch?v=…" inputmode="url"></label>`:''}
-   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
+   ${s.typ!=='aufgaben'?`<label>${s.typ==='video'?'Arbeitsauftrag zum Video':'Text'}<textarea id="pf-${i}-tx">${esc(s.text||'')}</textarea><span class="small mut">Leerzeile = neuer Absatz, **so** wird ein Text fett, [[f(b) − f(a) | b − a]] wird ein Bruch, [[n über k]] ein Binomialkoeffizient, [[vek 3; −1]] ein Spaltenvektor, [[→a]] ein Vektorpfeil, [[lim b → a]] ein Grenzwert, [[∫ 0 bis 3]] ein Integralzeichen mit Grenzen, [[Lernpfad: Titel]] ein Link zu einem anderen Lernpfad, Zeilen mit | am Anfang werden eine Tabelle, Zeilen mit > am Anfang eine farbige Merkbox für wichtige Ergebnisse, [[Animation zerfall]] als eigener Absatz eine Animation (kern, zerfallsarten, abschirmung, zerfall, kette, fusion, rutherford, kernkraft, waage, spaltung, reaktor, fusionstemp, magnetfeld, parabel, einheitskreis, sinus, steigung, ableitungsgraph, steigungsuche, linearisierung, wanderung, fskizze, fausfstrich, kruemmung, kurvendiskussion, monotonie, parameterwahl, bedingungen, wuerfeln, augensumme, gluecksrad, mittelwert, streuung, auswahl, weglassen, minilotto, basketball, basketball-pfad, basketball-verteilung, basketball-sigma, stammschar, stammgraph, stammregeln, stammfamilie, stammgraph2, flaechenfkt, paramflaeche, stammprobe, zwischenflaeche, bimfahrt, vasefuellen, drehkoerper, zuabfluss, streifen, streifensaeule, trapeze, dichte, glocke, sigmaregeln, nvrechner, quantil, nvintervall, differenzen, baum-mit, baum-ohne, histogramm, pfeil, vielfach, teilung, normal, gerade, ableitung-kub, nv8-glocke, nv8-rechner, m8-streifen, flaechenfkt-x2, m8-raten, zweiboote, nvform, seilkd, lgsparam, ausreisser, boxplot, gummiziehen, raum3d, betrag3d, spat, drohne3d, zweidrohnen, qgfall, qgwurf, qgturm, qghoehe, qgergaenz, lfscooter, lfkd, lftarif, expkapital, expca, exzerfall, extau, lgleiter, exeuler, exwette, wfschnur, wfsinus, wfcosinus, wffeder, wfparam, trtreppe, trturm, trraum, trkran, trzwei, fkbeet, fktee, qfbrunnen, qfac, qfabc, qfsprung, iprechteck, ipa, potz, potab, zgerade, bruchbalken, bruchadd, zmengen, zmmitte, przfeld, przfaktor, termwert, glwaage). Tipp: mit einer Frage beginnen, die neugierig macht.</span></label>${s.typ==='text'?`<label>Diagramme (optional)<textarea id="pf-${i}-gr" class="mono" rows="4" placeholder="x: t in h; 0 bis 6 Schritt 1&#10;y: T in °C; 0 bis 20 Schritt 2&#10;Kurve T: 0 8; 2 12; 4 14; 6 20">${esc(s._gr??grText(s.graphs))}</textarea><span class="small mut">Format wie bei Aufgaben-Diagrammen. Mehrere Diagramme mit einer Zeile --- trennen. Im Text [[Grafik 1]] an die gewünschte Stelle schreiben, sonst steht das Diagramm am Ende.</span></label>`:''}`:
    `<details><summary id="pf-${i}-cnt">${(s.aufgaben||[]).length} Aufgaben ausgewählt</summary>${fqIn('fqpf')}${pickThemen(k).map(th=>{const ts=bank.filter(t=>t.th===th);return ts.length?`<div class="thema">${esc(th)}</div><div class="bank">${ts.map(t=>`<label class="bitem" data-q="${esc(qText(t))}"><input type="checkbox" data-act="pfPick" data-v="${i}" data-t="${esc(t.id)}" ${(s.aufgaben||[]).includes(t.id)?'checked':''}><span>${esc(t.ti)}</span><span class="chip">${typLabel(t)}</span>${pvBtn(i+'|'+t.id)}</label>${pvBox(t,i+'|'+t.id)}`).join('')}</div>`:''}).join('')}</details>`}
   </div>`).join('')}
   <div class="row"><button data-act="pfAdd" data-v="video">+ Video</button><button data-act="pfAdd" data-v="text">+ Erklärung</button><button data-act="pfAdd" data-v="aufgaben">+ Übung</button></div>
@@ -31370,6 +31691,7 @@ const SK_FOTO = {
   przfeld: { ms: 200, t: '15 von 100 Kästchen sind 15 %. Steht das Feld für 400 €, dann ist jedes Kästchen 4 € wert.' },
   przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
   termwert: { ms: 200, t: 'Für x = 1 sind beide Streifen gleich lang. Für x = 2 ist 3x + 2 = 8, aber 5x = 10. Die Terme sind nicht äquivalent.' },
+  glwaage: { ms: 200, t: '2 Pakete und 3 kg sind so schwer wie 9 kg. Nimmst du auf beiden Seiten 3 kg weg, bleiben 2x = 6, also x = 3.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */

@@ -623,7 +623,7 @@ Alle vier, denn jede lässt sich als Bruch schreiben:
 
 [[Klick]]
 
-Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen.""")
+Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus.""")
 
 A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch', 'm1-zm1-zeichen'])
 
@@ -726,8 +726,8 @@ A('Übung 3: Immer, manchmal, nie', ['m1-zm3-immer', 'm1-zm3-rational', 'm1-zm3-
 T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 | ℕ natürliche Zahlen | 0, 1, 2, 3, … |
 | ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |
-| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |
-| irrational | kein Bruch: √2, √3, π |
+| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6. Als Dezimalzahl sind sie immer **endlich oder periodisch**. |
+| irrational | kein Bruch: √2, √3, π. Die Dezimalzahl hört nie auf und hat **keine Periode**. |
 
 | Zeichen | Bedeutung |
 | ∈ und ∉ | ist Element, ist kein Element |
@@ -738,7 +738,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -830,7 +830,7 @@ Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
 | Prozentsatz | 90 : 200 = 0,45 |
 | Ganzes | 90 : 0,45 = 200 |""")
 
-A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-gesucht', 'm1-pr1-text'])
+A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
 
 T('Teurer und billiger mit einem Faktor', """Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**
 
@@ -946,7 +946,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1200,6 +1200,269 @@ PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen 
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 6  Lineare Gleichungen lösen (AG 1.2, AG 2.2, Matura-Kern)
+#    Animation waage (beide Seiten gleich verändern), Merkbox-Skizze mb-waage. Textaufgaben (Gleichung aufstellen, Lösung deuten) kommen in Lernpfad 7.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**
+
+[[Klick]]
+
+Du kannst es ausprobieren:
+
+| GB | [[+]] Tarif A | [[+]] Tarif B |
+| 1 | 11 € | 7 € |
+| 2 | 14 € | 12 € |
+| 3 | 17 € | 17 € |
+
+[[Klick]]
+
+Bei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**
+
+[[Klick]]
+
+Dafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.
+
+~ 8 + 3x = 2 + 5x
+
+In diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.
+
+**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten.""")
+
+T('Gleichung, Lösung und Probe', """> **Gleichung und Lösung**
+> Eine Gleichung besteht aus zwei Termen mit einem Gleichheitszeichen dazwischen.
+> Eine Zahl ist eine **Lösung**, wenn beim Einsetzen links und rechts derselbe Wert herauskommt.
+
+**Ist x = 4 eine Lösung von 3x − 5 = 7? Und x = 2?**
+
+[[Klick]]
+
+| x | [[+]] links: 3x − 5 | [[++]] rechts | [[++]] Lösung? |
+| 4 | 3 · 4 − 5 = 7 | 7 | ja |
+| 2 | 3 · 2 − 5 = 1 | 7 | nein |
+
+[[Klick]]
+
+Dieses Einsetzen heißt **Probe**. Damit kannst du jede Gleichung selbst kontrollieren, auch bei einer Schularbeit.
+
+Alle Lösungen zusammen bilden die **Lösungsmenge**. Man schreibt sie in geschwungene Klammern: L = {4}.""")
+
+T('Die Waage', """Auf einer Waage liegen links 2 gleich schwere Pakete und 3 Gewichte zu je 1 kg. Rechts liegen 9 solche Gewichte. Die Waage ist im Gleichgewicht. **Wie schwer ist ein Paket?**
+
+[[Klick]]
+
+[[Animation glwaage]]
+
+Nimmst du nur auf einer Seite etwas weg, kippt die Waage. Machst du auf beiden Seiten dasselbe, bleibt sie im Gleichgewicht.
+
+[[Klick]]
+
+Hier nimmst du auf beiden Seiten 3 Gewichte weg. Dann sind 2 Pakete so schwer wie 6 kg, und ein Paket wiegt 3 kg.
+
+> **Äquivalenzumformung**
+> [[Bild mb-waage]]
+> Die Lösung bleibt gleich, wenn du auf **beiden Seiten** dasselbe machst:
+> | erlaubt | Bedingung |
+> | dasselbe addieren | keine |
+> | dasselbe subtrahieren | keine |
+> | mit derselben Zahl multiplizieren | nicht mit 0 |
+> | durch dieselbe Zahl dividieren | nicht durch 0 |
+
+Zwei Gleichungen mit denselben Lösungen heißen **äquivalent**. Daher kommt der Name.""")
+
+T('Lösen mit dem Strich', """Rechts neben die Gleichung kommt ein Strich. Dahinter schreibst du, was du auf beiden Seiten machst.
+
+**Löse 3x + 5 = 20.**
+
+[[Klick]]
+
+~ 3x + 5 = 20 | − 5
+~ 3x = 15 | : 3
+~ x = 5
+
+[[Klick]]
+
+**Probe:** 3 · 5 + 5 = 20 ✓
+
+**Woher weißt du, was hinter den Strich kommt?** Schau, was bei x noch dabeisteht, und mach das Gegenteil:
+
+| bei x steht | [[+]] Gegenteil |
+| + 5 | − 5 |
+| − 7 | + 7 |
+| mal 3 | : 3 |
+| durch 4 | · 4 |
+
+[[Klick]]
+
+> **Gleichung a · x + b = c lösen**
+> | Gleichung | auf beiden Seiten |
+> | a · x + b = c | minus b |
+> | a · x = c − b | durch a |
+> | x = [[c − b | a]] | fertig |
+> In Worten: Zuerst kommt weg, was addiert oder subtrahiert wird. Danach dividierst du durch die Zahl vor x. Sie darf nicht 0 sein.
+
+**Löse 6 − 2x = 14.**
+
+[[Klick]]
+
+~ 6 − 2x = 14 | − 6
+~ −2x = 8 | : (−2)
+~ x = −4
+
+Das Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓""")
+
+A('Übung 1: Schritt für Schritt lösen', ['m1-gl1-loesung', 'm1-gl1-serie', 'm1-gl1-geruest', 'm1-gl1-kaffee'])
+
+T('x auf beiden Seiten', """Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**
+
+[[Klick]]
+
+Du holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:
+
+~ 8 + 3x = 2 + 5x | − 3x
+~ 8 = 2 + 2x | − 2
+~ 6 = 2x | : 2
+~ 3 = x
+
+[[Klick]]
+
+Ob x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.
+
+**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓
+
+Bei 3 GB kosten beide Tarife 17 €.""")
+
+T('Gleichungen mit Klammern', """**Löse 3 · (x − 2) = x + 8.**
+
+[[Klick]]
+
+Zuerst löst du die Klammer auf, dann geht es weiter wie vorhin:
+
+~ 3 · (x − 2) = x + 8
+~ 3x − 6 = x + 8 | − x
+~ 2x − 6 = 8 | + 6
+~ 2x = 14 | : 2
+~ x = 7
+
+[[Klick]]
+
+Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.
+
+> **So löst du eine lineare Gleichung**
+> | Schritt | Was? |
+> | 1 | Klammern auflösen und jede Seite zusammenfassen |
+> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |
+> | 3 | durch die Zahl vor x dividieren |
+> | 4 | Probe in der ersten Gleichung |
+
+**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
+
+A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-minus', 'm1-gl2-rad'])
+
+T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**
+
+[[Klick]]
+
+~ [[x | 2]] + [[x | 3]] = 1 500
+
+Brüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:
+
+~ [[x | 2]] + [[x | 3]] = 1 500 | · 6
+~ 3x + 2x = 9 000
+~ 5x = 9 000 | : 5
+~ x = 1 800
+
+[[Klick]]
+
+**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.
+
+Das Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓
+
+**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:
+
+~ [[x | 4]] + 3 = 5 | · 4
+~ x + 12 = 20 | − 12
+~ x = 8
+
+Schneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig.""")
+
+T('Eine, keine oder unendlich viele Lösungen', """**Welche Zahl löst 2x + 3 = 2x + 5?**
+
+[[Klick]]
+
+~ 2x + 3 = 2x + 5 | − 2x
+~ 3 = 5
+
+Das ist falsch, egal welche Zahl du für x nimmst. Die Gleichung hat **keine Lösung**. Du hast dich nicht verrechnet.
+
+[[Klick]]
+
+**Und 2 · (x + 1) = 2x + 2?**
+
+[[Klick]]
+
+~ 2x + 2 = 2x + 2 | − 2x
+~ 2 = 2
+
+Das ist immer wahr. **Jede Zahl** ist eine Lösung, also gibt es unendlich viele.
+
+> **Wie viele Lösungen gibt es?**
+> | am Ende steht | Lösungen |
+> | x = Zahl | genau eine |
+> | falsche Aussage wie 3 = 5 | keine, L = { } |
+> | wahre Aussage wie 2 = 2 | unendlich viele, jede Zahl |
+
+**Wie viele Lösungen hat 5x = 0?**
+
+[[Klick]]
+
+Genau eine, nämlich x = 0. Null ist eine ganz normale Lösung.""")
+
+T('Vorsicht: Das ist keine Äquivalenzumformung', """Jemand löst 5x = 3x so: „Ich dividiere durch x, dann steht 5 = 3 da. Also gibt es keine Lösung.“ **Stimmt das?**
+
+[[Klick]]
+
+Nein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch x ist sie verloren gegangen, weil x selbst 0 sein kann. Richtig ist:
+
+~ 5x = 3x | − 3x
+~ 2x = 0 | : 2
+~ x = 0
+
+[[Klick]]
+
+| Umformung | [[+]] Warum nicht? |
+| durch x dividieren | x könnte 0 sein, dann geht eine Lösung verloren |
+| mit 0 multiplizieren | es bleibt 0 = 0, plötzlich passt jede Zahl |
+| nur eine Seite ändern | die Waage kippt |
+
+[[Klick]]
+
+**Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist.""")
+
+A('Übung 3: Brüche, Lösungsfälle und Buchstaben', ['m1-gl3-bruch', 'm1-gl3-faelle', 'm1-gl3-aequi', 'm1-gl3-buchst'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
+| Lösung | Zahl, die beide Seiten gleich macht |
+| Probe | Lösung in die erste Gleichung einsetzen |
+| Umformen | auf beiden Seiten dasselbe: 3x + 5 = 20, minus 5, dann durch 3 |
+| x auf beiden Seiten | die kleinere Anzahl von x subtrahieren |
+| Klammern | zuerst auflösen |
+| Brüche | jeden Teil mal gemeinsamer Nenner |
+| 3 = 5 | keine Lösung |
+| 2 = 2 | jede Zahl ist Lösung |
+
+**Typische Fehler:** nur auf einer Seite rechnen; bei 6 − 2x = 14 das Minus vor 2x vergessen; beim Multiplizieren die Zahl ohne Bruch auslassen; durch x dividieren; x = 0 mit „keine Lösung“ verwechseln.
+
+**So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
+
+A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 1, 'neu': 'Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+              'titel': 'Lineare Gleichungen lösen',
+              'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
+                        '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung) und Startcheck
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
@@ -1218,10 +1481,13 @@ _PK_LISTE = [
   ('terme', 'Terme aufstellen und vereinfachen',
    'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).',
    ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
+  ('gleichungen', 'Lineare Gleichungen lösen',
+   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).',
+   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz == 'terme' else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1, 'gleichungen': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz in ('terme', 'gleichungen') else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
