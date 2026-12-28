@@ -478,7 +478,9 @@ Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Ob man 0 add
 > | Fall | Anzahl der Lösungen |
 > | D > 0 | zwei Lösungen |
 > | D = 0 | eine Lösung: x = −⁠[[b | 2a]] |
-> | D < 0 | keine reelle Lösung: L = { } |""")
+> | D < 0 | keine reelle Lösung: L = { } |
+
+**Nebenbemerkung:** Bei der kleinen Lösungsformel (x² + p · x + q = 0) ist D = ([[p | 2]])² − q. Die Zahl ist eine andere, das Vorzeichen aber dasselbe. Die drei Fälle bleiben also gleich.""")
 
 T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**
 
