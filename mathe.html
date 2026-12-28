@@ -4757,7 +4757,7 @@ const BANK=[
  hint:'Der Tiefenwinkel oben ist so groß wie der Höhenwinkel beim Schiff. Die 45 m sind dort die Gegenkathete.',
  lsgSkizze:{alt:'Skizze: Leuchtturm 45 m (rot) mit Spitze T, Schiff S₁ in der Entfernung e (blau), Sichtlinie grün. Bei T der Tiefenwinkel 8° zur Waagrechten, beim Schiff der gleich große Höhenwinkel 8°. Näher am Turm das Schiff S₂ beim zweiten Blick.',pkt:{T:[0,6],F:[0,0],'S₁':[24,0],'S₂':[10,0],W:[26,6]},flaeche:[{p:['T','F','S₁']}],linien:[{von:'T',bis:'W',farbe:'#7f8c8d',dick:2,strich:'6 5'},{von:'T',bis:'S₂',farbe:'#7f8c8d',dick:2,strich:'6 5'},{von:'F',bis:'S₁',farbe:'#1f4e9e',t:'e = ?',seite:'r'},{von:'F',bis:'T',farbe:'#c0392b',t:'45 m'},{von:'T',bis:'S₁',farbe:'#1e8449'}],recht:[{p:'F',a:'S₁',b:'T'}],winkel:[{p:'T',a:'W',b:'S₁',t:'8°',r:80},{p:'S₁',a:'F',b:'T',t:'8°',r:80}],namen:['T','S₁','S₂'],unter:'Skizze nicht maßstäblich.'}},
 {id:'m3-tr3-prozent',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Steigung und Steigungswinkel',text:'Rechne Steigungen in Steigungswinkel um und umgekehrt. Runde jeweils auf eine Nachkommastelle.',
- tab:[['gegeben → gesucht','Ergebnis'],['8 % → α in Grad','?4.574'],['25 % → α in Grad','?14.036'],['α = 10° → Steigung in %','?17.633'],['α = 30° → Steigung in %','?57.735']],gen:[0.06,0.06,0.06,0.06],
+ tab:[['gegeben → gesucht','Ergebnis'],['8 % → α in Grad','?4,6'],['25 % → α in Grad','?14'],['α = 10° → Steigung in %','?17,6'],['α = 30° → Steigung in %','?57,7']],gen:[0.06,0.06,0.06,0.06],
  fb:['tan α = 0,08 ⇒ α = tan⁻¹(0,08)','tan α = 0,25 ⇒ α = tan⁻¹(0,25)','tan 10° ≈ 0,176, also etwa 17,6 %','tan 30° ≈ 0,577, also etwa 57,7 %'],
  fe:{0:[['82.875','Du hast tan⁻¹(8) gerechnet. 8 % sind 0,08.']],1:[['14.478','Du hast sin⁻¹ verwendet. Die Steigung ist Höhenunterschied durch waagrechte Strecke, also der Tangens.'],['87.709','Du hast tan⁻¹(25) gerechnet. 25 % sind 0,25.']],2:[['0.1763','Das ist tan 10° als Dezimalzahl. Für Prozent mal 100.']],3:[['0.5774','Das ist tan 30° als Dezimalzahl. Für Prozent mal 100.'],['50','Du hast sin 30° genommen. Die Steigung ist der Tangens: tan 30° ≈ 0,577.']]},
  hint:'Steigung = tan α. Prozent als Dezimalzahl: 8 % = 0,08.',
@@ -4800,6 +4800,12 @@ const BANK=[
  hint:'Die Höhe teilt das Dreieck in zwei rechtwinkelige Dreiecke. Welche Seite ist dort die Hypotenuse?',
  lsg:'Im rechtwinkeligen Halbdreieck ist a die Hypotenuse und h die Gegenkathete von α: sin α = [[h | a]], also h = a · sin α.\nAuch richtig wäre h = [[c | 2]] · tan α.',
  lsgSkizze:{alt:'Skizze: linke Hälfte des gleichschenkeligen Dreiecks hervorgehoben: c : 2 (blau, Ankathete von α), h (rot, Gegenkathete), a (grün, Hypotenuse).',pkt:{A:[0,0],F:[5,0],C:[5,3.6],B:[10,0]},flaeche:[{p:['A','F','C']}],linien:[{von:'F',bis:'B',farbe:'#7f8c8d',dick:2},{von:'C',bis:'B',farbe:'#7f8c8d',dick:2,t:'a'},{von:'A',bis:'F',farbe:'#1f4e9e',t:'c : 2'},{von:'F',bis:'C',farbe:'#c0392b',t:'h',seite:'r'},{von:'A',bis:'C',farbe:'#1e8449',t:'a'}],recht:[{p:'F',a:'A',b:'C'}],winkel:[{p:'A',a:'F',b:'C',t:'α',r:60}]}},
+{id:'m3-tr4-buch',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Von Zahlen zu Buchstaben',text:'In drei Dreiecken schließen zwei Seiten einen Winkel von 30° ein. Berechne den Flächeninhalt A. Die beiden Seiten sind lang: a) 4 cm und 6 cm; b) 5 cm und 8 cm; c) x und y.',
+ formel:true,fluss:true,tab:[['a) A =','?6'],['b) A =','?10'],['c) A =','?T:xy:x*y/4§[[x · y | 4]]']],gen:0,
+ fb:['sin 30° = 0,5. Setz in die trigonometrische Flächenformel ein.','sin 30° = 0,5. Setz in die trigonometrische Flächenformel ein.','Rechne wie bei a) und b), nur mit x und y statt der Zahlen.'],
+ fe:{0:[['12','Dividiere noch durch 2.'],['24','Es fehlen der Sinus und das Dividieren durch 2.']],1:[['20','Dividiere noch durch 2.'],['40','Es fehlen der Sinus und das Dividieren durch 2.']],2:[['x*y/2','sin 30° = 0,5 fehlt noch.']]},
+ hint:'trigonometrische Flächenformel, sin 30° = 0,5',
+ lsg:'a) A = [[4 · 6 · 0,5 | 2]] = 6 (in cm²)\nb) A = [[5 · 8 · 0,5 | 2]] = 10 (in cm²)\nc) A = [[x · y · 0,5 | 2]] = [[x · y | 4]]'},
 {id:'m3-tr4-parallelogramm',typ:'mc',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Fläche eines Parallelogramms',text:'Im abgebildeten Parallelogramm haben die Seiten die Längen a und b, α ist der Winkel zwischen ihnen. Welche Formel gibt den Flächeninhalt A des Parallelogramms an?',bild:'tr2-t-parallelogramm',
  opts:['A = a · b · sin α','A = a · b · cos α','A = a · b','A = [[1 | 2]] · a · b · sin α','A = a · b · tan α'],
  fb:['','Die Höhe auf a ist b · sin α, nicht b · cos α.','Das gilt nur beim Rechteck (α = 90°). Sonst ist die Höhe kleiner als b.','Das ist die Fläche des halben Parallelogramms, also eines Dreiecks.','Die Höhe auf a ist b · sin α. Der Tangens kommt hier nicht vor.'],
@@ -14922,25 +14928,25 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-tr-anw",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).",
+  "v": 4,
+  "neu": "Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).",
   "titel": "Trigonometrie: Anwendungen in Ebene und Raum",
   "beschr": "Ein Kirchturm wird angepeilt: Höhen- und Tiefenwinkel, Steigung in Prozent und Steigungswinkel, gleichschenkelige Dreiecke und Rechteck-Diagonalen, Höhe und Flächeninhalt A = ½ · b · c · sin α, Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Kirchturm ist zu hoch zum Abmessen. Ein Messgerät auf einem Stativ steht 50 m vom Turm entfernt und 1,6 m über dem Boden. Zur Turmspitze zeigt es einen Winkel von 38,7° gegenüber der Waagrechten. **Wie hoch ist der Turm?**\n\n[[Bild tr2-turm]]\n\n[[Klick]]\n\nVom Messgerät aus ist der Abstand 50 m die Ankathete, die Höhe h über dem Messgerät die Gegenkathete von 38,7°. Also passt der Tangens:\n\n~ tan 38,7° = [[h | 50]] | · 50\n~ h = 50 · tan 38,7° ≈ 40,06 m\n\nDazu kommt die Höhe des Messgeräts: 40,06 m + 1,6 m ≈ 41,7 m.\n\n[[Animation trturm]]\n\nZieh am Regler: Weiter weg wird der Winkel kleiner, die Rechnung ergibt aber immer etwa dieselbe Höhe. So vermisst man Gebäude, Bäume und Berge, ohne hinaufzusteigen.\n\nIn diesem Lernpfad wendest du Sinus, Cosinus und Tangens in Sachaufgaben an: Höhen- und Tiefenwinkel, Steigungen, ebene Figuren und Körper."
+    "text": "Ein Kirchturm ist zu hoch zum Abmessen. Ein Messgerät auf einem Stativ steht 50 m vom Turm entfernt und 1,6 m über dem Boden. Zur Turmspitze zeigt es einen Winkel von 38,7° gegenüber der Waagrechten. **Wie hoch ist der Turm?**\n\n[[Bild tr2-turm]]\n\n[[Klick]]\n\nh ist die Höhe über dem Messgerät. Vom Messgerät aus sind 50 m die Ankathete und h die Gegenkathete:\n\n~ tan 38,7° = [[h | 50]] | · 50\n~ h = 50 · tan 38,7° ≈ 40,06\n\nDazu kommt die Höhe des Messgeräts:\n\n~ 40,06 + 1,6 ≈ 41,7\n\nDer Turm ist etwa 41,7 m hoch.\n\n[[Klick]]\n\n**Was ändert sich, wenn das Messgerät weiter weg steht?**\n\n[[Animation trturm]]\n\nDer Winkel wird kleiner. Die berechnete Höhe bleibt gleich."
    },
    {
     "typ": "text",
     "titel": "Höhenwinkel und Tiefenwinkel",
-    "text": "Von einem 30 m hohen Aussichtsturm am Seeufer siehst du ein Boot. Deine Blickrichtung zum Boot ist um 25° gegenüber der Waagrechten nach unten geneigt. **Wie weit ist das Boot vom Turm entfernt?**\n\n[[Bild tr2-hoehentiefe]]\n\n[[Klick]]\n\n> **Höhenwinkel und Tiefenwinkel**\n> [[Bild mb-tr-hoehentiefe]]\n> Der **Höhenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach oben.\n> Der **Tiefenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach unten.\n> Beide misst du immer von der Waagrechten aus, nie von der Senkrechten.\n\nDie gestrichelte Waagrechte oben und die Wasseroberfläche sind parallel. Darum ist der Höhenwinkel beim Boot genauso groß wie der Tiefenwinkel oben (Wechselwinkel). Im Dreieck aus Turmfuß, Boot und Turmspitze liegt also beim Boot der Winkel 25°. Die Turmhöhe 30 m ist seine Gegenkathete, die Entfernung e seine Ankathete:\n\n~ tan 25° = [[30 | e]] | · e\n~ e · tan 25° = 30 | : tan 25°\n~ e = [[30 | tan 25°]] ≈ 64,34 m\n\n**Typischer Fehler:** Der Tiefenwinkel liegt nicht im Dreieck. Im Dreieck liegt oben beim Turm der Winkel 90° − 25° = 65°. Mit ihm geht es auch, dann ist e die Gegenkathete: e = 30 · tan 65° ≈ 64,34 m. Falsch wäre 30 · tan 25°."
+    "text": "Von einem 30 m hohen Aussichtsturm am Seeufer siehst du ein Boot unter einem **Tiefenwinkel** von 25°. **Wie weit ist das Boot vom Turm entfernt?**\n\n[[Klick]]\n\n[[Bild tr2-hoehentiefe]]\n\nDer Höhenwinkel beim Boot ist genauso groß wie der Tiefenwinkel oben, denn die beiden waagrechten Linien sind parallel. Im Dreieck liegt also beim Boot der Winkel 25°:\n\n~ tan 25° = [[30 | e]] | · e\n~ e · tan 25° = 30 | : tan 25°\n~ e = [[30 | tan 25°]] ≈ 64,34\n\nDas Boot ist etwa 64 m vom Turm entfernt.\n\n[[Klick]]\n\n> **Höhenwinkel und Tiefenwinkel**\n> [[Bild mb-tr-hoehentiefe]]\n> Der **Höhenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach oben.\n> Der **Tiefenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach unten.\n> Beide sind gleich groß, wenn man dieselbe Strecke von unten und von oben anschaut."
    },
    {
     "typ": "text",
     "titel": "Steigung in Prozent",
-    "text": "An einer Passstraße steht dieses Verkehrszeichen. **Unter welchem Winkel steigt die Straße an?**\n\n[[Bild tr2-schild]]\n\n[[Klick]]\n\n12 % Steigung heißt: Auf 100 m waagrechter Strecke steigt die Straße um 12 m. Die 12 m sind die Gegenkathete, die 100 m die Ankathete des Steigungswinkels α:\n\n~ tan α = [[12 | 100]] = 0,12\n~ α = tan⁻¹(0,12) ≈ 6,84°\n\n> **Steigung und Steigungswinkel**\n> [[Bild mb-tr-steigung]]\n> ~ Steigung = [[Höhenunterschied | waagrechte Strecke]]\n> ~ Steigung = tan α\n> In Worten: Die Steigung ist der Tangens des Steigungswinkels. In Prozent: 12 % = 0,12.\n\nDas kennst du von den linearen Funktionen: Die Steigung k einer Geraden ist tan α. In der Animation heißt der Winkel φ.\n\n[[Animation steigung]]\n\n**Kurz nachgedacht:** Welcher Steigungswinkel gehört zu 100 % Steigung?\n\n[[Klick]]\n\ntan α = 1, also α = 45°. 100 % bedeutet nicht senkrecht: Auf 100 m waagrecht geht es 100 m hinauf. Eine senkrechte Wand hat gar keine Steigung in Prozent, weil die waagrechte Strecke 0 ist."
+    "text": "An einer Passstraße steht ein Verkehrszeichen mit 12 %. **Unter welchem Winkel steigt die Straße an?**\n\n[[Klick]]\n\n[[Bild tr2-schild]]\n\n12 % Steigung heißt: Auf 100 m waagrechter Strecke steigt die Straße um 12 m.\n\n~ tan α = [[12 | 100]] = 0,12\n~ α = tan⁻¹(0,12) ≈ 6,84°\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> [[Bild mb-tr-steigung]]\n> ~ k = [[Höhenunterschied | waagrechte Strecke]]\n> ~ k = tan α\n> In Worten: Die Steigung ist der Tangens des Steigungswinkels.\n\nDas ist dieselbe Steigung k wie bei den linearen Funktionen."
    },
    {
     "typ": "aufgaben",
@@ -14949,19 +14955,28 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr3-baum",
      "m3-tr3-leuchtturm",
      "m3-tr3-prozent",
-     "m3-tr3-2aus5",
-     "m3-tr3-luecke"
+     "m3-tr3-2aus5"
     ]
    },
    {
     "typ": "text",
-    "titel": "Ebene Figuren",
-    "text": "Ein Haus ist 10 m breit und hat ein Satteldach mit 35° Dachneigung. **Wie hoch ist der Giebel, und wie lang ist eine Dachfläche von der Spitze bis zur unteren Kante?**\n\n[[Bild tr2-giebel]]\n\n[[Klick]]\n\nDer Giebel ist ein gleichschenkeliges Dreieck, aber kein rechtwinkeliges. Die Höhe h teilt ihn in zwei gleiche rechtwinkelige Dreiecke. In jedem ist die halbe Breite 5 m die Ankathete von 35°:\n\n~ tan 35° = [[h | 5]] ⇒ h = 5 · tan 35° ≈ 3,50 m\n~ cos 35° = [[5 | s]] ⇒ s = [[5 | cos 35°]] ≈ 6,10 m\n\n> **Ebene Figuren**\n> [[Bild mb-tr-figuren]]\n> Zerlege die Figur in rechtwinkelige Dreiecke. Dafür eignen sich Höhen (im gleichschenkeligen Dreieck, im Trapez, im Parallelogramm) und Diagonalen (im Rechteck, in der Raute).\n\n**Kurz nachgedacht:** Ein Rechteck ist 120 cm lang und 50 cm hoch. Wie groß ist der spitze Winkel φ zwischen den beiden Diagonalen?\n\n[[Bild tr2-rechteck]]\n\n[[Klick]]\n\nIm rechtwinkeligen Dreieck ABC ist tan α = [[50 | 120]], also α ≈ 22,62°.\n\nDie Diagonalen halbieren einander, darum sind MA und MB gleich lang. Das Dreieck ABM ist gleichschenkelig und hat auch bei B den Winkel α. Mit der Winkelsumme ist der Winkel bei M im Dreieck ABM 180° − 2 · 22,62° = 134,76°. φ ist sein Nebenwinkel:\n\n~ φ = 180° − 134,76° = 45,24°\n\nDas ist genau 2 · α."
+    "titel": "Gleichschenkelige Dreiecke",
+    "text": "Ein Haus ist 10 m breit und hat ein Satteldach mit 35° Dachneigung. **Wie hoch ist der Giebel, und wie lang ist eine Dachfläche von der Spitze bis zur unteren Kante?**\n\n[[Klick]]\n\n[[Bild tr2-giebel]]\n\nDer Giebel ist gleichschenkelig, aber nicht rechtwinkelig. Die Höhe h teilt ihn in zwei gleiche rechtwinkelige Dreiecke:\n\n~ tan 35° = [[h | 5]] | · 5\n~ h = 5 · tan 35° ≈ 3,50\n\n[[Klick]]\n\nDie Dachfläche s ist die Hypotenuse:\n\n~ cos 35° = [[5 | s]] | · s\n~ s · cos 35° = 5 | : cos 35°\n~ s = [[5 | cos 35°]] ≈ 6,10\n\nDer Giebel ist 3,50 m hoch, die Dachfläche ist 6,10 m lang.\n\n[[Klick]]\n\n> **Ebene Figuren**\n> [[Bild mb-tr-figuren]]\n> Zerlege die Figur in rechtwinkelige Dreiecke. Dazu zeichnest du Höhen oder Diagonalen ein."
    },
    {
     "typ": "text",
-    "titel": "Höhe und Flächeninhalt im Dreieck",
-    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind b = 40 m und c = 65 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-hoehe]]\n\nFür die Fläche brauchst du eine Höhe. Die Höhe h auf c bildet mit b ein rechtwinkeliges Dreieck AFC. Darin ist b die Hypotenuse und h die Gegenkathete von α:\n\n~ h = b · sin α = 40 · sin 52° ≈ 31,52 m\n~ A = [[c · h | 2]] = [[65 · 31,52 | 2]] ≈ 1024 m²\n\nSetzt du h = b · sin α in die Flächenformel ein, bekommst du eine Formel ohne Höhe:\n\n> **Flächeninhalt eines Dreiecks aus zwei Seiten und dem Winkel dazwischen**\n> ~ A = [[1 | 2]] · b · c · sin α\n> In Worten: Die Hälfte des Produkts zweier Seiten mal dem Sinus des Winkels, den sie einschließen.\n\nProbe: [[1 | 2]] · 40 · 65 · sin 52° ≈ 1024 m². Ebenso gilt A = [[1 | 2]] · a · b · sin γ und A = [[1 | 2]] · a · c · sin β."
+    "titel": "Diagonalen im Rechteck",
+    "text": "Ein Rechteck ist 120 cm lang und 50 cm hoch. **Wie groß ist der spitze Winkel φ zwischen den beiden Diagonalen?**\n\n[[Klick]]\n\n[[Bild tr2-rechteck]]\n\nZuerst berechnest du α im rechtwinkeligen Dreieck ABC:\n\n~ tan α = [[50 | 120]]\n~ α = tan⁻¹([[50 | 120]]) ≈ 22,62°\n\n[[Klick]]\n\nDas Dreieck ABM ist gleichschenkelig, also liegt auch bei B der Winkel α. Der Winkel bei M ist:\n\n~ 180° − 2 · 22,62° = 134,76°\n\nφ ist der Nebenwinkel:\n\n~ φ = 180° − 134,76° = 45,24°"
+   },
+   {
+    "typ": "text",
+    "titel": "Flächeninhalt mit dem Sinus",
+    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-grund]]\n\nFür den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:\n\n~ sin 52° = [[h | 40]] | · 40\n~ h = 40 · sin 52° ≈ 31,52\n\n[[Klick]]\n\n~ A = [[65 · 31,52 | 2]] ≈ 1024\n\nDas Grundstück ist etwa 1024 m² groß."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Flächeninhalt eines Dreiecks",
+    "text": "**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**\n\n[[Klick]]\n\n[[Bild tr2-hoehe]]\n\n~ sin α = [[h | b]] | · b\n~ h = b · sin α\n\nDas setzt du in die Flächenformel ein:\n\n~ A = [[c · h | 2]] = [[c · b · sin α | 2]]\n\n[[Klick]]\n\n> **Trigonometrische Flächenformel**\n> ~ A = [[b · c · sin α | 2]]\n> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2."
    },
    {
     "typ": "aufgaben",
@@ -14970,14 +14985,19 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr4-giebel",
      "m3-tr4-tv",
      "m3-tr4-flaeche",
-     "m3-tr4-formel",
+     "m3-tr4-buch",
      "m3-tr4-parallelogramm"
     ]
    },
    {
     "typ": "text",
-    "titel": "Rechtwinkelige Dreiecke im Raum",
-    "text": "Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**\n\n[[Klick]]\n\n[[Animation trraum]]\n\nDer Stab liegt auf einer Raumdiagonale d. Senkrecht darunter liegt die Diagonale e der Grundfläche. Mit der Höhe c bilden sie ein rechtwinkeliges Dreieck, der rechte Winkel liegt unten in der Grundfläche:\n\n~ e = √(4² + 3²) = 5 dm\n~ tan φ = [[2 | 5]] = 0,4 ⇒ φ ≈ 21,8°\n\nDer Stab ist d = √(5² + 2²) = √29 ≈ 5,39 dm lang.\n\n> **Im Raum**\n> [[Bild mb-tr-raum]]\n> Such ein rechtwinkeliges Dreieck, in dem der gesuchte Winkel liegt. Meist ist eine Kathete eine Strecke in der Grundfläche und die andere eine Höhe. Die Strecke in der Grundfläche bekommst du oft mit dem Satz des Pythagoras.\n\nBei einer quadratischen Pyramide gibt es zwei verschiedene Neigungswinkel. Probier in der Animation die Knöpfe „Pyramide: Kante“ und „Pyramide: Fläche“:\n\nBei der Seitenkante ist die Kathete in der Grundfläche die halbe Diagonale, bei der Seitenfläche die halbe Grundkante:\n\n| Neigungswinkel | [[+]] Rechnung für a = 4 und h = 3 |\n| Seitenkante | tan φ = [[3 | 2 · √2]] ⇒ φ ≈ 46,7° |\n| Seitenfläche | tan ψ = [[3 | 2]] ⇒ ψ ≈ 56,3° |\n\n[[Klick]]\n\nDie Seitenfläche ist steiler als die Seitenkante, weil ihre Kathete in der Grundfläche kürzer ist."
+    "titel": "Rechtwinkelige Dreiecke im Quader",
+    "text": "Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**\n\n[[Klick]]\n\n[[Animation trraum]]\n\nUnter dem Stab liegt die Diagonale e der Grundfläche:\n\n~ e² = 4² + 3² = 25 | √\n~ e = 5\n\n[[Klick]]\n\nDie Diagonale e, die Höhe 2 dm und der Stab bilden ein rechtwinkeliges Dreieck:\n\n~ tan φ = [[2 | 5]] = 0,4\n~ φ = tan⁻¹(0,4) ≈ 21,8°"
+   },
+   {
+    "typ": "text",
+    "titel": "Neigungswinkel in der Pyramide",
+    "text": "Eine quadratische Pyramide hat die Grundkante a = 4 und die Höhe h = 3. **Wie stark ist eine Seitenkante gegen die Grundfläche geneigt, wie stark eine Seitenfläche?**\n\n[[Klick]]\n\n> **Rechtwinkelige Dreiecke im Raum**\n> [[Bild mb-tr-raum]]\n> Eine Kathete liegt in der Grundfläche, die andere ist die Höhe.\n> Seitenkante: Die Kathete in der Grundfläche ist die halbe Diagonale.\n> Seitenfläche: Die Kathete in der Grundfläche ist die halbe Grundkante.\n\n[[Klick]]\n\n**Seitenkante:** Die Diagonale der Grundfläche ist √(4² + 4²) ≈ 5,66, die Hälfte davon ist 2,83.\n\n~ tan α = [[3 | 2,83]]\n~ α = tan⁻¹([[3 | 2,83]]) ≈ 46,7°\n\n[[Klick]]\n\n**Seitenfläche:** Die halbe Grundkante ist 2.\n\n~ tan β = [[3 | 2]]\n~ β = tan⁻¹([[3 | 2]]) ≈ 56,3°"
    },
    {
     "typ": "aufgaben",
@@ -14985,15 +15005,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m3-tr5-quader",
      "m3-tr5-wuerfel",
-     "m3-tr5-pyramide",
-     "m3-tr5-luecke",
-     "m3-tr5-zuord"
+     "m3-tr5-pyramide"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr2-ueberblick]]\n\n> **Anwendungen**\n> Höhenwinkel und Tiefenwinkel misst du von der Waagrechten aus.\n> ~ Steigung = tan α\n> ~ A = [[1 | 2]] · b · c · sin α\n> In Worten: p % Steigung bedeutet tan α = p : 100. Der Flächeninhalt eines Dreiecks ist das halbe Produkt zweier Seiten mal dem Sinus des eingeschlossenen Winkels.\n\n| Situation | rechtwinkeliges Dreieck |\n| Turm, Baum, Berg | Höhe, waagrechter Abstand, Sichtlinie |\n| gleich­schenkeliges Dreieck | die Höhe auf die Basis halbiert es |\n| Rechteck | zwei Seiten und die Diagonale |\n| Raute | die halben Diagonalen und eine Seite |\n| Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |\n\nVergiss bei Messungen nicht die Höhe des Messgeräts oder die Augenhöhe."
+    "text": "[[Bild tr2-ueberblick]]\n\n| Situation | rechtwinkeliges Dreieck |\n| Turm, Baum, Berg | Höhe, waagrechter Abstand, Sichtlinie |\n| gleich­schenkeliges Dreieck | die Höhe auf die Basis halbiert es |\n| Rechteck | zwei Seiten und die Diagonale |\n| Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |\n\n> **Formeln**\n> ~ k = tan α\n> ~ A = [[b · c · sin α | 2]]\n\n**Typische Fehler:** Den Tiefenwinkel ins Dreieck einzeichnen. Er liegt zwischen der Waagrechten und der Blickrichtung, also außerhalb. Beim gleichschenkeligen Dreieck mit der ganzen Basis statt mit der halben rechnen. Die Höhe des Messgeräts vergessen."
    },
    {
     "typ": "aufgaben",
@@ -15001,7 +15019,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m3-tr-st2-ballon",
      "m3-tr-st2-formel",
-     "m3-tr-st2-2aus5",
      "m3-tr-st2-zeltdach"
     ]
    }
@@ -31267,12 +31284,11 @@ function trBild2(art){let s='';const NB='\u00a0';
     s+=trDr(L,Fi,M,{ak:'5'+NB+'m',gk:'h = ?',hy:'s = ?',wt:'35°',r:50,s:14});
     s+=svgL(M[0],M[1],R[0],R[1],'#888',1.5,'5 4')+trTx(245,168,'5'+NB+'m',{s:13,c:'#666',b:false});
     return s}
-  if(art==='hoehe'){const A=[28,226],B=[328,226],C=[118,56],F=[118,226];
+  if(art==='hoehe'||art==='grund'){const zg=art==='grund',A=[28,226],B=[328,226],C=[118,56],F=[118,226];
     s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.05)" stroke="#34495e" stroke-width="2.4"/>`;
-    s+=svgL(A[0],A[1],C[0],C[1],TR_HY,4)+svgL(C[0],C[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(A[0],A[1],F[0],F[1],TR_AK,4)+wRecht(F,A,C,{s:11})+wBogen(A,B,C,{t:'α',r:40,s:16});
-    s+=trTx(62,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(124,150,'h',{s:16,c:TR_GK,a:'start'})+trTx(230,248,'c',{s:16,c:'#34495e'})+trTx(240,140,'a',{s:16,c:'#34495e'});
+    s+=svgL(A[0],A[1],C[0],C[1],TR_HY,4)+svgL(C[0],C[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(A[0],A[1],F[0],F[1],TR_AK,4)+wRecht(F,A,C,{s:11})+wBogen(A,B,C,{t:zg?'52°':'α',r:40,s:16,tr:zg?20:undefined});
+    s+=trTx(62,136,zg?'40'+NB+'m':'b',{s:16,c:TR_HY,a:'end'})+trTx(124,150,'h',{s:16,c:TR_GK,a:'start'})+trTx(230,248,zg?'65'+NB+'m':'c',{s:16,c:'#34495e'})+(zg?'':trTx(240,140,'a',{s:16,c:'#34495e'}));
     s+=trTx(A[0]-6,A[1]+18,'A',{s:14,c:'#333'})+trTx(B[0],B[1]+18,'B',{s:14,c:'#333'})+trTx(C[0],C[1]-10,'C',{s:14,c:'#333'})+trTx(F[0]+4,F[1]+18,'F',{s:13,c:'#555',b:false});
-    s+=trTx(340,40,'h = b · sin α',{s:16,a:'end',c:'#222'});
     return s}
   if(art==='rechteck'){const A=[22,190],B=[286,190],C=[286,80],D=[22,80],M=[154,135];
     s+=`<rect x="22" y="80" width="264" height="110" fill="#fbfcfc" stroke="#34495e" stroke-width="2.4"/>`;
@@ -31442,8 +31458,8 @@ function trMB(n){let s='';const OR='#b7791f';
     s+=svgL(A[0],A[1],B[0],B[1],'#1e8449',2.6);
     s+=`<circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="#1b2631"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="#1b2631"/>`;
     s+=trTx(A[0]+52,A[1]-6,'Höhenwinkel',{s:13,c:'#7a4a00',a:'start'})+trTx(B[0]-52,B[1]+18,'Tiefenwinkel',{s:13,c:'#7a4a00',a:'end'});
-    s+=trTx(A[0]+64,A[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false})+trTx(A[0]-20,B[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false});return s}
-  if(n==='mb-tr-steigung'){const A=[24,146],B=[200,64],C=[200,146];
+    s+=trTx(A[0]+64,A[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false})+trTx(A[0]-20,B[1]-8,'waagrecht',{s:12,c:'#666',a:'start',b:false});return s}
+  if(n==='mb-tr-steigung'){const A=[16,146],B=[176,70],C=[176,146];
     s+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="rgba(31,78,158,.05)"/>`+svgL(A[0],A[1],C[0],C[1],TR_AK,3.4)+svgL(C[0],C[1],B[0],B[1],TR_GK,3.4)+svgL(A[0],A[1],B[0],B[1],'#444',4.4);
     s+=wRecht(C,A,B)+wBogen(A,C,B,{t:'α',r:46,s:16});
     s+=trTx((A[0]+C[0])/2,C[1]+20,'waagrechte Strecke',{s:13,c:TR_AK})+zwei(C[0]+12,(B[1]+C[1])/2-4,'Höhen-','unterschied',TR_GK);return s}
@@ -33200,18 +33216,19 @@ const BILDER={
  'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
  'tr-t-rst':{w:350,h:240,alt:'Rechtwinkeliges Dreieck RST mit rechtem Winkel bei S links unten. R liegt links oben über S, T rechts unten. Der Winkel ρ liegt bei R. Seite r von S nach T, Seite t von R nach S, Seite s von R nach T.',svg:()=>trBild('t-rst')},
  /* M3 Trigonometrie 2 (patch153) */
- 'tr2-turm':{w:350,h:260,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
- 'tr2-hoehentiefe':{w:350,h:250,alt:'Ein 30 m hoher Aussichtsturm am Ufer, rechts ein Boot auf dem See. Von der Turmspitze aus sieht man das Boot unter dem Tiefenwinkel 25 Grad, gemessen von der Waagrechten nach unten. Vom Boot aus erscheint die Turmspitze unter dem Höhenwinkel 25 Grad, gemessen von der Wasseroberfläche nach oben. Gesucht ist die Entfernung e.',svg:()=>trBild2('hoehentiefe')},
- 'tr2-schild':{w:350,h:228,alt:'Verkehrszeichen Steigung 12 Prozent. Darunter ein maßstabsgetreues Steigungsdreieck: 100 m waagrecht, 12 m Höhe, Steigungswinkel α.',svg:()=>trBild2('schild')},
- 'tr2-giebel':{w:350,h:256,alt:'Haus mit Satteldach. Der Giebel ist ein gleichschenkeliges Dreieck mit 10 m Breite und Dachneigung 35 Grad. Die Höhe h teilt ihn in zwei rechtwinkelige Dreiecke mit der Ankathete 5 m (blau), der Höhe h (rot) und dem Sparren s (grün).',svg:()=>trBild2('giebel')},
- 'tr2-hoehe':{w:350,h:256,alt:'Dreieck ABC mit Winkel α bei A. Die Höhe h von C auf die Seite c endet im Punkt F. Im rechtwinkeligen Dreieck AFC ist b die Hypotenuse und h die Gegenkathete von α, also h = b · sin α.',svg:()=>trBild2('hoehe')},
- 'tr2-rechteck':{w:350,h:226,alt:'Rechteck ABCD, 120 cm lang und 50 cm hoch, mit beiden Diagonalen, die sich in M schneiden. Das Dreieck ABC ist hervorgehoben: AB 120 cm (blau), BC 50 cm (rot), Diagonale AC (grün), Winkel α bei A. Bei M ist der Winkel φ zwischen den Diagonalen eingezeichnet, der der Seite BC gegenüberliegt.',svg:()=>trBild2('rechteck')},
+ 'tr2-turm':{w:350,h:260,neben:true,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
+ 'tr2-hoehentiefe':{w:350,h:250,neben:true,alt:'Ein 30 m hoher Aussichtsturm am Ufer, rechts ein Boot auf dem See. Von der Turmspitze aus sieht man das Boot unter dem Tiefenwinkel 25 Grad, gemessen von der Waagrechten nach unten. Vom Boot aus erscheint die Turmspitze unter dem Höhenwinkel 25 Grad, gemessen von der Wasseroberfläche nach oben. Gesucht ist die Entfernung e.',svg:()=>trBild2('hoehentiefe')},
+ 'tr2-schild':{w:350,h:228,neben:true,alt:'Verkehrszeichen Steigung 12 Prozent. Darunter ein maßstabsgetreues Steigungsdreieck: 100 m waagrecht, 12 m Höhe, Steigungswinkel α.',svg:()=>trBild2('schild')},
+ 'tr2-giebel':{w:350,h:256,neben:true,alt:'Haus mit Satteldach. Der Giebel ist ein gleichschenkeliges Dreieck mit 10 m Breite und Dachneigung 35 Grad. Die Höhe h teilt ihn in zwei rechtwinkelige Dreiecke mit der Ankathete 5 m (blau), der Höhe h (rot) und dem Sparren s (grün).',svg:()=>trBild2('giebel')},
+ 'tr2-grund':{w:350,h:256,neben:true,alt:'Dreieckiges Grundstück ABC mit 52 Grad bei A. Die Seite von A nach C ist 40 m lang, die Seite von A nach B 65 m. Die Höhe h von C steht im Punkt F normal auf der Seite AB.',svg:()=>trBild2('grund')},
+ 'tr2-hoehe':{w:350,h:256,neben:true,alt:'Dreieck ABC mit Winkel α bei A. Die Höhe h von C auf die Seite c endet im Punkt F. Im rechtwinkeligen Dreieck AFC ist b die Hypotenuse und h die Gegenkathete von α.',svg:()=>trBild2('hoehe')},
+ 'tr2-rechteck':{w:350,h:226,neben:true,alt:'Rechteck ABCD, 120 cm lang und 50 cm hoch, mit beiden Diagonalen, die sich in M schneiden. Das Dreieck ABC ist hervorgehoben: AB 120 cm (blau), BC 50 cm (rot), Diagonale AC (grün), Winkel α bei A. Bei M ist der Winkel φ zwischen den Diagonalen eingezeichnet, der der Seite BC gegenüberliegt.',svg:()=>trBild2('rechteck')},
  'tr2-t-gleichsch':{w:350,h:250,alt:'Gleichschenkeliges Dreieck mit der Basis c unten und den beiden Schenkeln a. Die beiden Basiswinkel heißen α. Die Höhe h steht senkrecht auf der Mitte der Basis.',svg:()=>trBild2('t-gleichsch')},
  'tr2-t-parallelogramm':{w:350,h:240,alt:'Parallelogramm mit den Seiten a (unten und oben) und b (links und rechts). Der Winkel zwischen a und b unten links heißt α.',svg:()=>trBild2('t-parallelogramm')},
  'tr2-t-turm':{w:350,h:244,alt:'Turm der Höhe h auf waagrechtem Boden. Der Punkt P am Boden ist e vom Turmfuß entfernt. Die Sichtlinie s von P zur Turmspitze schließt mit dem Boden den Höhenwinkel α ein.',svg:()=>trBild2('t-turm')},
  'tr2-t-quader':{w:350,h:240,alt:'Quader mit den Kanten a und b in der Grundfläche und der Höhe c. Eingezeichnet ist eine Raumdiagonale d und gestrichelt die Diagonale der Grundfläche darunter. φ ist der Winkel zwischen d und der Grundfläche.',svg:()=>trBild2('t-quader')},
  'tr2-t-pyramide':{w:350,h:240,alt:'Gerade quadratische Pyramide mit der Grundkante a und der Höhe h. Die Höhe führt von der Spitze senkrecht zur Mitte der Grundfläche.',svg:()=>trBild2('t-pyramide')},
- 'tr2-ueberblick':{w:350,h:452,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
+ 'tr2-ueberblick':{w:350,h:452,neben:true,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
  /* M3 Trigonometrie 3 (patch154) */
  'tr3-def':{w:350,h:280,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
  'tr3-quadranten':{w:350,h:310,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
@@ -33716,10 +33733,10 @@ const BILDER={
  'mb3-param':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t. Gestrichelt der Schatten der Geraden am Boden.',svg:()=>vkMB3('mb3-param')},
  'mb3-zweipunkte':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch die Punkte A und B. Der blaue Vektor AB ist ein Richtungsvektor, er reicht genau von A bis B.',svg:()=>vkMB3('mb3-zweipunkte')},
  'mb-tr-sct':{w:300,h:180,mw:300,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
- 'mb-tr-hoehentiefe':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
- 'mb-tr-steigung':{w:300,h:175,mw:300,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
+ 'mb-tr-hoehentiefe':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
+ 'mb-tr-steigung':{w:300,h:175,mw:300,neben:true,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},
- 'mb-tr-raum':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
+ 'mb-tr-raum':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
  'rp-kraefte-lsg':{w:360,h:300,mw:360,alt:'Lösungsskizze im Gitter, 1 Kästchen 10 Newton: An der Kiste im Ursprung beginnt F1 (blau) bis (3 | 1), daran hängt F2 (gelb) bis (2 | 5), daran F3 (grün) bis (4 | 3). Die rote Gesamtkraft F führt von der Kiste direkt nach (4 | 3), das ist (40; 30). Gestrichelt violett F4 in die Gegenrichtung bis (−4 | −3).',svg:()=>vkLsg173('rp-kraefte-lsg')},
  'rp-boot-lsg':{w:290,h:300,mw:290,alt:'Lösungsskizze im Gitter, 1 Kästchen 100 m: Von der Boje B (2 | 1) führt u (blau) nach (7 | 4), daran hängt v (gelb) bis zum Ziel Z (5 | 8). Der rote Vektor BZ führt direkt von B nach Z, das ist (3; 7).',svg:()=>vkLsg173('rp-boot-lsg')},
  'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
@@ -35420,8 +35437,8 @@ const SK_FOTO = {
   wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
   wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
   trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
-  trturm: { k: ['▶ Zurückgehen'], ms: 10000, t: 'Kirchturm 41,6 m: Aus 60 m Abstand sieht das Messgerät in 1,6 m Höhe die Spitze unter dem Höhenwinkel α ≈ 33,7°. 60 · tan 33,7° + 1,6 ≈ 41,6 m, aus jedem Abstand ergibt sich etwa dieselbe Höhe.' },
-  trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
+  trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
+  trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
