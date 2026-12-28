@@ -522,11 +522,10 @@
   "v": 1,
   "neu": "Neu: Hausübungspaket zum Lernpfad.",
   "titel": "Übung: Klammern und binomische Formeln",
-  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: drei Serien (eine ohne Taschenrechner), Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).",
+  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).",
   "aufgaben": [
    "m2-pk-bi-klammer",
    "m2-pk-bi-formeln",
-   "m2-pk-bi-kopf",
    "m2-pk-bi-heraus",
    "m2-pk-bi-zuord",
    "m2-pk-bi-2aus5",
