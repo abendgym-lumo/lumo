@@ -477,15 +477,15 @@
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 2,
+  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 0 | 8 € | 2 € |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nDie Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
    },
    {
     "typ": "text",

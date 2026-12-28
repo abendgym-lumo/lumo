@@ -1211,6 +1211,7 @@ T('Worum geht es?', """Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu
 Du kannst es ausprobieren:
 
 | GB | [[+]] Tarif A | [[+]] Tarif B |
+| 0 | 8 € | 2 € |
 | 1 | 11 € | 7 € |
 | 2 | 14 € | 12 € |
 | 3 | 17 € | 17 € |
@@ -1224,6 +1225,8 @@ Bei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst 
 Dafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.
 
 ~ 8 + 3x = 2 + 5x
+
+Die Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.
 
 In diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.
 
@@ -1456,7 +1459,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
 A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 1, 'neu': 'Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
                         '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
