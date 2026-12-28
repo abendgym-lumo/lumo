@@ -1822,13 +1822,15 @@ Nein. Die Reihenfolge ist wichtig: Zuerst x, dann y.""")
 
 T('Winkel benennen', """Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).
 
-| Winkel | Größe |
-| spitz | kleiner als 90° |
-| rechter Winkel | genau 90° |
-| stumpf | zwischen 90° und 180° |
-| gestreckt | genau 180° |
+| Winkel | Beispiele |
+| spitz: kleiner als 90° | [[Skizze wi-spitz]] |
+| rechter Winkel: genau 90° | [[Skizze wi-recht]] |
+| stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |
+| gestreckt: genau 180° | [[Skizze wi-gestreckt]] |
 
-Einen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.
+Einen rechten Winkel erkennst du in Skizzen an diesem Zeichen, einem kleinen Quadrat mit einem Punkt:
+
+[[Bild wi-zeichen]]
 
 **Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**
 
@@ -1983,7 +1985,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 1, 'neu': 'Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',

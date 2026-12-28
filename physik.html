@@ -702,6 +702,8 @@ function wPfeilS(T,B,h,c){let ux=T[0]-B[0],uy=T[1]-B[1];const l=Math.hypot(ux,uy
   return`<path d="M${f1(T[0])} ${f1(T[1])} L${f1(B[0]+nx*h)} ${f1(B[1]+ny*h)} L${f1(B[0]-nx*h)} ${f1(B[1]-ny*h)} Z" fill="${c}"/>`}
 function wRecht(P,A,B,o){const z=(o&&o.s)||13,u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;u[0]/=lu;u[1]/=lu;v[0]/=lv;v[1]/=lv;
   return`<path d="M${f1(P[0]+u[0]*z)} ${f1(P[1]+u[1]*z)} L${f1(P[0]+(u[0]+v[0])*z)} ${f1(P[1]+(u[1]+v[1])*z)} L${f1(P[0]+v[0]*z)} ${f1(P[1]+v[1]*z)}" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="${f1(P[0]+(u[0]+v[0])*z/2)}" cy="${f1(P[1]+(u[1]+v[1])*z/2)}" r="2" fill="#333"/>`}
+/* patch202 */function wiArt(px,L,g){const P=[px,62],w=g*Math.PI/180,A=[px+L,62],B=[px+L*Math.cos(w),62-L*Math.sin(w)],ln=Q=>svgL(P[0],P[1],Q[0],Q[1],'#222',2.4);
+  return(g===90?'':wBogen(P,A,B,{r:22,ccw:true}))+ln(A)+ln(B)+(g===90?wRecht(P,A,B,{s:20}):'')+`<circle cx="${px}" cy="62" r="2.6" fill="#222"/>`+trTx(px+(g===180?0:g>90?4:L/2),82,g+'°',{s:14,h:0})}/* patch202 Ende */
 function skizzeSVG(s,vals,ex){if(!s)return'';const V=vals||{},tx=x=>tplRaw(String(x??''),V,ex||{});const P=s.pkt||{};
   const pt=n=>Array.isArray(n)?n:P[n]||[0,0];let xs=[],ys=[];Object.values(P).forEach(q=>{xs.push(q[0]);ys.push(q[1])});(s.kreise||[]).forEach(k=>{const m=pt(k.m);xs.push(m[0]-k.r,m[0]+k.r);ys.push(m[1]-k.r,m[1]+k.r)});(s.texte||[]).forEach(q=>{xs.push(q.x);ys.push(q.y)});
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pd=s.pad||[40,46,44,46],W=s.w||520,Hm=s.h||300;
@@ -11323,6 +11325,11 @@ const BILDER={
  /* M1 Textaufgaben (patch190) */
  'mb-weg':{w:300,h:108,mw:320,alt:'Allgemeine Skizze: Eine Strecke der Länge s wird mit der Geschwindigkeit v in der Zeit t zurückgelegt. Es gilt s = v mal t.',svg:()=>txBild()},
  /* Ende patch190 */
+ 'wi-spitz':{w:200,h:90,alt:'Zwei spitze Winkel mit 35° und 70°',svg:()=>wiArt(14,66,35)+wiArt(118,60,70)},
+ 'wi-recht':{w:200,h:90,alt:'Rechter Winkel mit 90°, gekennzeichnet mit einem Quadrat und einem Punkt',svg:()=>wiArt(14,56,90)},
+ 'wi-stumpf':{w:200,h:90,alt:'Zwei stumpfe Winkel mit 110° und 150°',svg:()=>wiArt(30,56,110)+wiArt(146,48,150)},
+ 'wi-zeichen':{w:300,h:124,mw:300,alt:'Das Zeichen für den rechten Winkel: ein kleines Quadrat in der Ecke mit einem Punkt in der Mitte',svg:()=>svgL(40,104,150,104,'#222',2.6)+svgL(40,104,40,14,'#222',2.6)+wRecht([40,104],[150,104],[40,14],{s:36})+svgL(140,62,86,80,QF_R,2)+`<path d="M78 83l11 -9 3 9z" fill="${QF_R}"/>`+trTx(146,56,'rechter Winkel',{s:14,a:'start',c:QF_R})+trTx(146,75,'= 90°',{s:14,a:'start',c:QF_R})},
+ 'wi-gestreckt':{w:200,h:90,alt:'Gestreckter Winkel mit 180°: Die beiden Schenkel bilden eine gerade Linie',svg:()=>wiArt(70,56,180)},
  /* M1 Geometrie (patch191) */
  'mb-wsum':{w:300,h:140,mw:300,alt:'Allgemeine Skizze: Dreieck A B C mit den Winkeln α, β und γ.',svg:()=>gmBild('wsum')},
  'gm-koord':{w:256,h:205,mw:300,alt:'Koordinatensystem mit den Punkten A(3|2), B(−2|1), C(−3|−2) und D(2|0). Von A führen gestrichelte Linien zu den Achsen.',svg:()=>gmBild('koord')},

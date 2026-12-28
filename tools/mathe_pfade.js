@@ -670,8 +670,8 @@
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "v": 2,
+  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -688,7 +688,7 @@
    {
     "typ": "text",
     "titel": "Winkel benennen",
-    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Größe |\n| spitz | kleiner als 90° |\n| rechter Winkel | genau 90° |\n| stumpf | zwischen 90° und 180° |\n| gestreckt | genau 180° |\n\nEinen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
+    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Beispiele |\n| spitz: kleiner als 90° | [[Skizze wi-spitz]] |\n| rechter Winkel: genau 90° | [[Skizze wi-recht]] |\n| stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |\n| gestreckt: genau 180° | [[Skizze wi-gestreckt]] |\n\nEinen rechten Winkel erkennst du in Skizzen an diesem Zeichen, einem kleinen Quadrat mit einem Punkt:\n\n[[Bild wi-zeichen]]\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
    },
    {
     "typ": "text",
