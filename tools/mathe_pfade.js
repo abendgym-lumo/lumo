@@ -1055,15 +1055,15 @@
  {
   "id": "v-m2-wurzeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "v": 2,
+  "neu": "Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
   "titel": "Wurzeln und Hochzahlen als Bruch",
   "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein quadratischer Garten ist 64 m² groß. **Wie lang ist eine Seite?**\n\n[[Klick]]\n\n8 m, denn 8 · 8 = 64.\n\n**Und wenn er 50 m² groß ist?** Schätz zuerst.\n\n[[Klick]]\n\n7 · 7 = 49 ist etwas zu klein, 8 · 8 = 64 viel zu groß. Die Seite ist also ein bisschen länger als 7 m. Die genaue Zahl heißt **Wurzel aus 50**, geschrieben √50.\n\n**Wo kommt das bei der Matura vor?** Wurzeln stehen in vielen Formeln (AG 2.1). In M3 brauchst du sie für quadratische Gleichungen. Terme wie x[[^2/3]] gehören zu AG 1.2."
+    "text": "Ein quadratischer Garten ist 64 m² groß. **Wie lang ist eine Seite?**\n\n[[Klick]]\n\n8 m, denn 8 · 8 = 64.\n\n**Und wenn er 50 m² groß ist?** Schätz zuerst.\n\n[[Bild wu-garten]]\n\n[[Klick]]\n\n7 · 7 = 49 ist etwas zu klein, 8 · 8 = 64 viel zu groß. Die Seite ist also ein bisschen länger als 7 m. Die genaue Zahl heißt **Wurzel aus 50**, geschrieben √50.\n\n**Wo kommt das bei der Matura vor?** Wurzeln stehen in vielen Formeln (AG 2.1). In M3 brauchst du sie für quadratische Gleichungen. Terme wie x[[^2/3]] gehören zu AG 1.2."
    },
    {
     "typ": "text",
@@ -1073,7 +1073,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Wurzeln",
-    "text": "**Ist √4 · √9 dasselbe wie √36?**\n\n[[Klick]]\n\n2 · 3 = 6 und √36 = 6. Es stimmt.\n\n**Und ist √9 + √16 dasselbe wie √25?**\n\n[[Klick]]\n\n3 + 4 = 7, aber √25 = 5. Bei plus geht es nicht!\n\n> **Rechenregeln für Wurzeln** (a ≥ 0, b > 0)\n> ~ √a · √b = √(a · b)\n> ~ [[√a | √b]] = √([[a | b]])\n> Nur bei mal und durch, nie bei plus und minus.\n\n[[Klick]]\n\n**Das hilft beim Vereinfachen:** √12 = √(4 · 3) = √4 · √3 = 2 · √3.\n\n**Und √50?**\n\n[[Klick]]\n\n~ √50 = √(25 · 2)\n~ = 5 · √2"
+    "text": "**Ist √4 · √9 dasselbe wie √36?**\n\n[[Klick]]\n\n2 · 3 = 6 und √36 = 6. Es stimmt.\n\n**Und ist √9 + √16 dasselbe wie √25?**\n\n[[Klick]]\n\n3 + 4 = 7, aber √25 = 5. Bei plus geht es nicht!\n\n> **Rechenregeln für Wurzeln** (a ≥ 0, b > 0)\n> ~ √a · √b = √(a · b)\n> ~ [[√a | √b]] = √([[a | b]])\n> Nur bei mal und durch, nie bei plus und minus.\n\n[[Klick]]\n\n**Das hilft beim Vereinfachen.** Such eine Quadratzahl, die in 12 steckt:\n\n~ √12 = √(4 · 3)\n~ = √4 · √3\n~ = 2 · √3\n\n**Und √50?**\n\n[[Klick]]\n\n~ √50 = √(25 · 2)\n~ = √25 · √2\n~ = 5 · √2"
    },
    {
     "typ": "aufgaben",
@@ -1299,8 +1299,8 @@
  {
   "id": "v-m2-formeln",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
+  "v": 2,
+  "neu": "Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
   "titel": "Formeln umformen und deuten",
   "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
   "schritte": [
@@ -1491,8 +1491,8 @@
  {
   "id": "v-m2-pythagoras",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
+  "v": 2,
+  "neu": "Fassung 2: Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
   "titel": "Satz des Pythagoras",
   "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
   "schritte": [
@@ -1514,7 +1514,7 @@
    {
     "typ": "text",
     "titel": "Seiten berechnen",
-    "text": "**Wie lang ist die Abkürzung im Park?** Gesucht ist die Hypotenuse.\n\n[[Klick]]\n\n~ c² = 40² + 30²\n~ c² = 1 600 + 900 = 2 500 | √\n~ c = 50\n\n[[Klick]]\n\n**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?\n\n[[Klick]]\n\nDie Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:\n\n~ 3² + h² = 5² | − 9\n~ h² = 16 | √\n~ h = 4\n\n[[Klick]]\n\n> **Seiten berechnen**\n> Hypotenuse:\n> ~ c = √(a² + b²)\n> Kathete:\n> ~ a = √(c² − b²)\n> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.\n\n**Darf man √(3² + 4²) als 3 + 4 rechnen?**\n\n[[Klick]]\n\nNein. √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Bei einer Summe darf man die Wurzel nicht aufteilen."
+    "text": "**Wie lang ist die Abkürzung im Park?** Gesucht ist die Hypotenuse.\n\n[[Klick]]\n\n~ c² = 40² + 30²\n~ c² = 1 600 + 900 = 2 500 | √\n~ c = 50\n\n[[Klick]]\n\n**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?\n\n[[Bild py-leiter5]]\n\n[[Klick]]\n\nDie Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:\n\n~ 3² + h² = 5² | − 9\n~ h² = 16 | √\n~ h = 4\n\n[[Klick]]\n\n> **Seiten berechnen**\n> Hypotenuse:\n> ~ c = √(a² + b²)\n> Kathete:\n> ~ a = √(c² − b²)\n> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.\n\n**Darf man √(3² + 4²) als 3 + 4 rechnen?**\n\n[[Klick]]\n\nNein. √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Bei einer Summe darf man die Wurzel nicht aufteilen."
    },
    {
     "typ": "aufgaben",
@@ -1581,8 +1581,8 @@
  {
   "id": "v-m2-kreis",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "v": 2,
+  "neu": "Fassung 2: Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
   "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
@@ -1614,7 +1614,7 @@
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Bild kk-pool]]\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
@@ -1639,7 +1639,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**\n\n[[Klick]]\n\nSetz 2r und [[h | 2]] in die Formel ein:\n\n~ (2r)² · π · [[h | 2]] = 4r² · π · [[h | 2]]\n~ = 2 · r² · π · h\n\nEs passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
+    "text": "**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**\n\n[[Bild kk-dosen]]\n\n[[Klick]]\n\nSetz 2r und [[h | 2]] in die Formel ein:\n\n~ (2r)² · π · [[h | 2]] = 4r² · π · [[h | 2]]\n~ = 2 · r² · π · h\n\nEs passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
    },
    {
     "typ": "aufgaben",

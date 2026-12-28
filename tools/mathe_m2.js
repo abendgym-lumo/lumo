@@ -297,12 +297,12 @@
  hint:'Von dm³ zu cm³ und von cm³ zu mm³ ist es jeweils der Faktor 1 000.'},
 /* --- Wurzeln und Hochzahlen als Bruch: Lernpfad v-m2-wurzeln (M2) --- */
 /* Übung 1 */
-{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne.',
- formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8']],gen:0,
- fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]'],
- fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']]},
+{id:'m2-wu1-werte',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Wurzeln im Kopf',text:'Berechne. Bei f) ist x positiv.',
+ formel:true,tab:[['a) √49 =','?7'],['b) √100 =','?10'],['c) √0 =','?0'],['d) √0,09 =','?0,3'],['e) √([[16 | 25]]) =','?0,8'],['f) √(x²) =','?T:x:x']],gen:0,
+ fb:['7 · 7 = 49','10 · 10 = 100','0 · 0 = 0','0,3 · 0,3 = 0,09','[[4 | 5]] · [[4 | 5]] = [[16 | 25]]','√(7²) = √49 = 7. Mit x geht es genauso.'],
+ fe:{0:[['24.5','Gesucht ist die Zahl, die mit sich selbst 49 ergibt, nicht die Hälfte.'],['-7','Die Wurzel ist nie negativ.']],1:[['50','Gesucht ist die Zahl, die mit sich selbst 100 ergibt, nicht die Hälfte.']],3:[['0.03','0,03 · 0,03 = 0,0009'],['3','3 · 3 = 9']],4:[['0.64','Das ist 16 : 25. Die Wurzel fehlt noch.']],5:[['x^2','Die Wurzel fehlt noch.'],['x/2','Welcher Term mal sich selbst ergibt x²?']]},
  hint:'Such die Zahl, die mit sich selbst multipliziert das Gegebene ergibt.',
- lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8'},
+ lsg:'7\n10\n0\n0,3\n[[4 | 5]] = 0,8\nx, denn x · x = x²'},
 {id:'m2-wu1-zwischen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Dazwischen',text:'Zwischen welchen zwei aufeinanderfolgenden ganzen Zahlen liegt die Wurzel?',
  formel:true,fluss:true,tab:[['a)','?3','< √10 <','?4'],['b)','?5','< √30 <','?6'],['c)','?9','< √90 <','?10']],gen:0,
  fb:['3 · 3 = 9','4 · 4 = 16','5 · 5 = 25','6 · 6 = 36','9 · 9 = 81','10 · 10 = 100'],
@@ -349,8 +349,8 @@
 {id:'m2-wu-st-gold',typ:'teile',m:2,th:'Potenzen',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Das Gold der Welt',
  text:'Bis zum Jahr 2012 wurden weltweit rund 1,713 · 10⁸ kg Gold gefördert. Ein Kubikmeter Gold hat 19 300 kg. Man denkt sich das ganze Gold in einen Würfel gegossen.',teile:[
  {typ:'mc',text:'Mit welcher Rechnung bekommt man das Volumen in m³?',opts:['[[1,713 · 10⁸ | 19 300]]','1,713 · 10⁸ · 19 300','[[19 300 | 1,713 · 10⁸]]','³√(1,713 · 10⁸)'],fb:['','So käme eine viel zu große Zahl heraus.','Frag dich: Wie oft passen 19 300 kg in die ganze Masse?','Die Wurzel kommt erst beim nächsten Schritt.'],pkt:1,lsg:'ganze Masse durch Masse pro m³, das sind rund 8 876 m³'},
- {typ:'mc',text:'Das Volumen ist rund 8 876 m³. Wie lang ist eine Kante des Würfels ungefähr? Schätz mit 20³ = 8 000.',opts:['etwa 21 m','etwa 94 m','etwa 2 959 m','etwa 210 m'],fb:['','94 ist die Quadratwurzel. Beim Würfel brauchst du die dritte Wurzel.','Das ist ein Drittel und nicht die dritte Wurzel.','210³ ist mehr als 9 Millionen.'],pkt:1,lsg:'³√(8 876) ≈ 20,7, denn 20³ = 8 000 und 21³ = 9 261'}],
- hint:'Würfel: V = a³, also a = ³√V',
+ {typ:'mc',text:'Das Volumen ist rund 8 876 m³. Wie lang ist eine Kante des Würfels ungefähr?',opts:['etwa 21 m','etwa 94 m','etwa 2 959 m','etwa 210 m'],fb:['','94 ist die Quadratwurzel. Beim Würfel brauchst du die dritte Wurzel.','Das ist ein Drittel und nicht die dritte Wurzel.','210³ ist mehr als 9 Millionen.'],pkt:1,lsg:'³√(8 876) ≈ 20,7, denn 20³ = 8 000 und 21³ = 9 261'}],
+ hint:'Würfel: V = a³, also a = ³√V. Schätz mit 20³ = 8 000.',
  quelle:'Nach einer Aufgabe aus dem Aufgabenpool Mathematik AHS (Nr. 2_090 „Gold“, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m2-wu-st-fall',typ:'teile',m:2,th:'Potenzen',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Freier Fall',
  text:'Ein Stein fällt aus der Höhe h (in m). Bis zum Aufprall vergeht ungefähr die Zeit t = √([[h | 5]]) (in s).',teile:[
@@ -654,7 +654,7 @@
  paare:[['a = b · c','b = [[a | c]]'],['a = b + c','b = a − c']],extra:['b = a · c','b = [[c | a]]'],
  hint:'Setz für b und c Zahlen ein und rechne a aus.',
  lsg:'a = b · c | : c\na = b + c | − c'},
-{id:'m2-fo1-trapez',typ:'mc',m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Trapezformel',text:'Für die Fläche eines Trapezes gilt A = [[(a + c) · h | 2]]. Welche Formel für a ist richtig?',
+{id:'m2-fo1-trapez',typ:'mc',m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Trapezformel',bild:'mb-ftrap',text:'Für die Fläche eines Trapezes gilt A = [[(a + c) · h | 2]]. Welche Formel für a ist richtig?',
  opts:['a = [[2 · A | h]] − c','a = [[2 · A − c | h]]','a = [[A | 2 · h]] − c','a = [[A · h | 2]] − c','a = 2 · A − h − c'],
  fb:['','c wird erst abgezogen, wenn a + c allein steht.','Durch 2 dividiert heißt: beide Seiten mal 2.','h und 2 sind vertauscht.','h ist ein Faktor. Da wird dividiert, nicht subtrahiert.'],
  hint:'Zuerst mal 2, dann durch h, zuletzt minus c.',
@@ -927,8 +927,8 @@
  fb:['','','z ist die Hypotenuse, also x² + y² = z².','Aus einer Summe kann man die Wurzel nicht einzeln ziehen.','y ist eine Kathete: minus statt plus.'],
  hint:'Schreib zuerst den Satz mit x, y und z auf.',
  lsg:'x² + y² = z²\n| − x² gibt y² = z² − x² ✓\n| √ gibt z = √(x² + y²) ✓'},
-{id:'m2-py1-leiter',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Leiter an der Wand',text:'Eine Leiter ist 10 m lang. Unten steht sie 6 m von der Wand entfernt. Wie hoch reicht sie (in m)?',
- f:'8',u:'',tol:0.0001,hint:'Mach eine Skizze. Welche Seite liegt gegenüber dem rechten Winkel?',
+{id:'m2-py1-leiter',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Leiter an der Wand',bild:'py-leiter',text:'Eine Leiter ist 10 m lang. Unten steht sie 6 m von der Wand entfernt. Wie hoch reicht sie (in m)?',
+ f:'8',u:'',tol:0.0001,hint:'Welche Seite liegt gegenüber dem rechten Winkel?',
  lsg:'h² = 10² − 6² = 100 − 36 = 64\nh = 8 m',err:[['4','Zuerst quadrieren, dann subtrahieren.'],['11.66','Die Leiter ist die Hypotenuse. Du brauchst minus.'],['64','Die Wurzel fehlt noch.']]},
 /* Übung 2 */
 {id:'m2-py2-recht',typ:'mc',n:2,m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Welche Dreiecke sind rechtwinkelig?',text:'Gegeben sind die drei Seiten eines Dreiecks. Welche zwei Dreiecke sind rechtwinkelig?',
@@ -943,7 +943,7 @@
  hint:'Die Diagonale ist die Hypotenuse.',
  lsg:'√169 = 13 m\n√(10 000) = 100 cm\n10 · √2 ≈ 14,1 cm'},
 {id:'m2-py2-dach',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Giebel eines Hauses',
- text:'Der Giebel eines Hauses ist ein gleichschenkliges Dreieck. Unten ist er 16 m breit, die beiden Dachschrägen sind je 10 m lang.',teile:[
+ bild:'py-giebel',text:'Der Giebel eines Hauses ist ein gleichschenkliges Dreieck. Unten ist er 16 m breit, die beiden Dachschrägen sind je 10 m lang.',teile:[
  {text:'Wie hoch ist der Giebel (in m)?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'halbe Breite: 8 m\nh² = 10² − 8² = 36\nh = 6 m',err:[['36','Die Wurzel fehlt noch.'],['12.8','Die Dachschräge ist die Hypotenuse. Du brauchst minus.'],['2','Zuerst quadrieren, dann subtrahieren.']]},
  {text:'Wie groß ist die Fläche des Giebels (in m²)?',f:'48',u:'',tol:0.0001,pkt:1,lsg:'16 · 6 : 2 = 48 m²',err:[['96','Beim Dreieck wird noch durch 2 dividiert.'],['24','Die Grundseite ist 16 m lang.']]}],
  hint:'Die Höhe teilt die Breite in zwei gleiche Hälften.'},
@@ -959,11 +959,11 @@
  hint:'Wie weit geht es waagrecht, wie weit senkrecht?',
  lsg:'√(6² + 8²) = √100 = 10\n√(5² + 12²) = √169 = 13'},
 {id:'m2-py3-quader',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'training',gk:'AG 4.1 (Basis)',ti:'Karton',
- text:'Ein Karton ist innen 40 cm lang, 30 cm breit und 120 cm hoch.',teile:[
+ bild:'py-karton',text:'Ein Karton ist innen 40 cm lang, 30 cm breit und 120 cm hoch.',teile:[
  {text:'Wie lang ist die Diagonale am Boden (in cm)?',f:'50',u:'',tol:0.0001,pkt:1,lsg:'√(1 600 + 900) = √(2 500) = 50 cm',err:[['70','Die Seiten darf man nicht einfach addieren.'],['2500','Die Wurzel fehlt noch.']]},
  {text:'Wie lang darf ein dünner Stab höchstens sein, damit er in den Karton passt (in cm)?',f:'130',u:'',tol:0.0001,pkt:1,lsg:'√(50² + 120²) = √(2 500 + 14 400) = √(16 900) = 130 cm',err:[['120','Schräg passt mehr hinein.'],['170','Zuerst quadrieren, dann addieren.'],['190','Zuerst quadrieren, dann addieren.']]}],
  hint:'Der Stab liegt schräg: vom Boden bis zur gegenüberliegenden Ecke oben.'},
-{id:'m2-py3-dreieck',typ:'mc',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ1',gk:'AG 2.1, AG 4.1 (Basis)',ti:'Gleichseitiges Dreieck',text:'Ein gleichseitiges Dreieck hat die Seite a. Welche Formel gibt seine Höhe h an?',
+{id:'m2-py3-dreieck',typ:'mc',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ1',gk:'AG 2.1, AG 4.1 (Basis)',ti:'Gleichseitiges Dreieck',bild:'py-gleichs',text:'Ein gleichseitiges Dreieck hat die Seite a. Welche Formel gibt seine Höhe h an?',
  opts:['h = √(a² − ([[a | 2]])²)','h = √(a² + ([[a | 2]])²)','h = √(a² − a²)','h = a − [[a | 2]]','h = [[a | 2]]'],
  fb:['','Die Seite a ist die Hypotenuse. Du brauchst minus.','Die Höhe halbiert die Grundseite.','Zuerst quadrieren, dann die Wurzel aus der ganzen Differenz.','Prüf mit einer Skizze: Die Höhe ist fast so lang wie die Seite.'],
  hint:'Zeichne die Höhe ein. Wie lang sind die Seiten des halben Dreiecks?',
@@ -984,13 +984,13 @@
  hint:'d² = a² + a² + (2a)²',
  lsg:'d² = a² + a² + 4a² = 6a²\nd = a · √6'},
 {id:'m2-py-st-tv',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 4.1 (Basis)',ti:'Fernseher',
- text:'Bei Fernsehern gibt man die Diagonale an. Bei einem Gerät mit dem Seitenverhältnis 4 : 3 ist die Breite b = 4k und die Höhe h = 3k.',teile:[
+ bild:'py-tv',text:'Bei Fernsehern gibt man die Diagonale an. Bei einem Gerät mit dem Seitenverhältnis 4 : 3 ist die Breite b = 4k und die Höhe h = 3k.',teile:[
  {typ:'mc',text:'Welcher Term gibt die Diagonale d an?',opts:['5k','7k','25k','√(7k)'],fb:['','Zuerst quadrieren: 16k² + 9k²','Die Wurzel fehlt noch: √(25k²)','(4k)² + (3k)² = 25k²'],pkt:1,lsg:'d² = (4k)² + (3k)² = 16k² + 9k² = 25k²\nd = 5k'},
  {text:'Die Diagonale ist 100 cm lang. Wie breit ist das Gerät (in cm)?',f:'80',u:'',tol:0.0001,pkt:1,lsg:'5k = 100, also k = 20\nb = 4 · 20 = 80 cm',err:[['20','Das ist k. Die Breite ist 4k.'],['60','Das ist die Höhe.']]},
  {typ:'mc',text:'Wie ändert sich die Bildfläche, wenn die Diagonale doppelt so lang ist (bei gleichem Seitenverhältnis)?',opts:['Sie ist viermal so groß.','Sie ist doppelt so groß.','Sie ist √2-mal so groß.','Das kann man nicht sagen.'],fb:['','Breite und Höhe werden beide verdoppelt.','Breite und Höhe werden beide verdoppelt.','Das Seitenverhältnis bleibt gleich, also werden beide Seiten verdoppelt.'],pkt:1,lsg:'A = 4k · 3k = 12k². Aus k wird 2k, also mal 2² = 4.'}],
  hint:'Setz 4k und 3k in den Satz des Pythagoras ein.'},
 {id:'m2-py-st-berg',typ:'teile',m:2,th:'Satz des Pythagoras',stufe:'matura',format:'typ2',gk:'AG 4.1 (Basis)',ti:'Seilbahn',
- text:'Eine Seilbahn fährt gerade von der Talstation auf 700 m Seehöhe zur Bergstation auf 1 300 m Seehöhe. Auf der Landkarte (waagrecht) sind die Stationen 800 m voneinander entfernt.',teile:[
+ bild:'py-seilbahn',text:'Eine Seilbahn fährt gerade von der Talstation auf 700 m Seehöhe zur Bergstation auf 1 300 m Seehöhe. Auf der Landkarte (waagrecht) sind die Stationen 800 m voneinander entfernt.',teile:[
  {text:'Wie viele Meter Höhenunterschied gibt es?',f:'600',u:'',tol:0.0001,pkt:1,lsg:'1 300 − 700 = 600 m',err:[['2000','Gesucht ist der Unterschied.']]},
  {text:'Wie lang ist die Fahrt (in m)?',f:'1000',u:'',tol:0.0001,pkt:1,lsg:'√(800² + 600²) = √(1 000 000) = 1 000 m',err:[['1400','Zuerst quadrieren, dann addieren.'],['1526','Nimm den Höhenunterschied, nicht die Seehöhe.']]},
  {typ:'mc',text:'Warum darf man hier den Satz des Pythagoras verwenden?',opts:['Weil die waagrechte Entfernung und der Höhenunterschied einen rechten Winkel bilden.','Weil die Seilbahn gerade fährt und daher keine Winkel vorkommen.','Weil die Bergstation höher liegt als die Talstation.','Weil er für alle Dreiecke gilt.'],fb:['','Es braucht ein Dreieck mit einem rechten Winkel.','Das allein reicht nicht.','Er gilt nur im rechtwinkeligen Dreieck.'],pkt:1,lsg:'waagrecht und senkrecht: 90°'}],
@@ -1064,7 +1064,7 @@
  hint:'Bei einem Volumen werden drei Längen multipliziert.',
  lsg:'Kegel: Grundfläche mal Höhe durch 3\nKugel: [[4 | 3]] · r³ · π'},
 {id:'m2-kk2-silo',typ:'teile',m:2,th:'Kreis',stufe:'training',gk:'AG 2.1',ti:'Sandhaufen und Silo',
- text:'Ein Sandhaufen hat die Form eines Kegels mit 6 m Durchmesser und 2 m Höhe.',teile:[
+ bild:'kk-sand',text:'Ein Sandhaufen hat die Form eines Kegels mit 6 m Durchmesser und 2 m Höhe.',teile:[
  {text:'Das Volumen ist ein Vielfaches von π. Wie viel Mal π (in m³)?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'r = 3 m\nV = 9 · π · 2 : 3 = 6π m³',err:[['24','6 m ist der Durchmesser. Der Radius ist 3 m.'],['18','Beim Kegel wird durch 3 dividiert.']]},
  {text:'Der Sand kommt in ein rundes Silo mit demselben Durchmesser. Wie hoch steht er darin (in m)? Runde auf zwei Nachkommastellen.',f:'2/3',u:'',tol:0.011,pkt:1,lsg:'Zylinder mit gleicher Grundfläche: ein Drittel der Höhe\n2 : 3 ≈ 0,67 m',err:[['2','Im Zylinder steht der Sand niedriger.'],['6','Der Kegel hat ein Drittel vom Volumen des Zylinders, nicht das Dreifache.']]}],
  hint:'Denk an das Umgießen: Drei Kegel füllen einen Zylinder.'},
@@ -1104,7 +1104,7 @@
  fb:['r steht hoch 3. Welche Zahl hoch 3 ist 8?','Eine kleine Kugel hat ein Viertel der Oberfläche. Es gibt acht davon.'],
  hint:'Das Volumen ist ein Achtel: ([[1 | 2]])³ = [[1 | 8]]',
  lsg:'Radius r : 2\nOberfläche: 8 · [[1 | 4]] = 2, also doppelt so viel'},
-{id:'m2-kk-st-formel',typ:'mc',m:2,th:'Kreis',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Laufbahn',text:'Eine Laufbahn besteht aus zwei geraden Stücken mit der Länge a und zwei Halbkreisen mit dem Durchmesser d. Welche Formel gibt die Länge einer Runde an?',
+{id:'m2-kk-st-formel',typ:'mc',m:2,th:'Kreis',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Laufbahn',bild:'kk-bahn',text:'Eine Laufbahn besteht aus zwei geraden Stücken mit der Länge a und zwei Halbkreisen mit dem Durchmesser d. Welche Formel gibt die Länge einer Runde an?',
  opts:['2 · a + d · π','2 · a + 2 · d · π','a + d · π','2 · a + [[d · π | 2]]','2 · a · d · π'],
  fb:['','Zwei Halbkreise sind zusammen nur ein Kreis: u = d · π','Es gibt zwei gerade Stücke.','Das ist nur ein Halbkreis.','Die Teile werden addiert.'],
  hint:'Zwei Halbkreise sind zusammen ein ganzer Kreis.',
@@ -1118,9 +1118,9 @@
  quelle:'Nach einer Aufgabe aus dem Aufgabenpool Mathematik AHS (Nr. 2_FT002 „Blutgefäß“, stark adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m2-kk-st-kerze',typ:'teile',m:2,th:'Kreis',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Kerzen gießen',
  text:'Eine zylinderförmige Kerze hat den Radius 3 cm und die Höhe 10 cm.',teile:[
- {text:'Wie viel Wachs braucht man für die Kerze? Das Volumen ist ein Vielfaches von π. Gib die Zahl vor π an (in cm³).',f:'90',u:'',tol:0.0001,pkt:1,lsg:'3² · 10 = 90, also 90π cm³ ≈ 283 cm³',err:[['60','r² = 3 · 3'],['30','r² = 3 · 3'],['900','Nur r wird quadriert.']]},
- {text:'Aus derselben Menge Wachs gießt man eine kegelförmige Kerze mit dem Radius 3 cm. Wie hoch wird sie (in cm)?',f:'30',u:'',tol:0.0001,pkt:1,lsg:'9 · h : 3 = 90\nh = 30 cm, also dreimal so hoch',err:[['10','Der Kegel hat bei gleicher Höhe nur ein Drittel vom Volumen.'],['3.33','Der Kegel muss höher werden, nicht niedriger.']]},
- {typ:'mc',text:'Eine andere zylinderförmige Kerze soll gleich hoch sein, aber doppelt so viel Wachs enthalten. Womit muss man den Radius multiplizieren?',opts:['mit √2','mit 2','mit 4','mit [[1 | 2]]'],fb:['','Dann wäre das Volumen viermal so groß.','Dann wäre das Volumen 16-mal so groß.','Dann wäre das Volumen kleiner.'],pkt:1,lsg:'(k · r)² = 2 · r²\nk² = 2, also k = √2 ≈ 1,41'}],
+ {text:'Wie viel Wachs braucht man (in cm³)? Gib die Zahl vor π an.',f:'90',u:'',tol:0.0001,pkt:1,lsg:'3² · 10 = 90, also 90π cm³ ≈ 283 cm³',err:[['60','r² = 3 · 3'],['30','r² = 3 · 3'],['900','Nur r wird quadriert.']]},
+ {text:'Aus demselben Wachs gießt man einen Kegel mit dem Radius 3 cm. Wie hoch wird er (in cm)?',f:'30',u:'',tol:0.0001,pkt:1,lsg:'9 · h : 3 = 90\nh = 30 cm, also dreimal so hoch',err:[['10','Der Kegel hat bei gleicher Höhe nur ein Drittel vom Volumen.'],['3.33','Der Kegel muss höher werden, nicht niedriger.']]},
+ {typ:'mc',text:'Ein Zylinder mit 10 cm Höhe soll doppelt so viel Wachs haben. Womit multipliziert man den Radius?',opts:['mit √2','mit 2','mit 4','mit [[1 | 2]]'],fb:['','Dann wäre das Volumen viermal so groß.','Dann wäre das Volumen 16-mal so groß.','Dann wäre das Volumen kleiner.'],pkt:1,lsg:'(k · r)² = 2 · r²\nk² = 2, also k = √2 ≈ 1,41'}],
  hint:'Zylinder: V = r² · π · h, Kegel: davon ein Drittel.'},
 /* Hausübungspaket pk-m2-kreis */
 {id:'m2-pk-kk-kreis',typ:'tabelle',m:2,th:'Kreis',stufe:'basis',gk:'AG 2.1',ti:'Serie: Kreis',text:'Gib die Ergebnisse als Vielfaches von π an oder berechne den Radius.',

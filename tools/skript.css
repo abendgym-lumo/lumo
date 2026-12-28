@@ -94,6 +94,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .rsp .sk-foto{width:100%;max-width:92mm}
 #skBlatt .sk-foto svg,#skBlatt .sk-foto img{width:100%;height:auto;display:block;border:1px solid #c9ccd6;border-radius:1.5mm;box-sizing:border-box;background:#fff}
 #skBlatt .sk-foto svg+svg,#skBlatt .sk-foto img+img{margin-top:1mm}
+#skBlatt .sk-foto figcaption svg{position:absolute;width:.62em;height:100%;margin:0;border:0;border-radius:0;background:none}
+#skBlatt p:has(.wz){padding-top:2px}
 #skBlatt figcaption b{color:#1f5f9e;white-space:nowrap}
 .sk-foto0{position:absolute;left:-10000px;top:0;width:560px}
 #skBlatt .sk-e p:has(>b:only-child:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}

@@ -547,6 +547,8 @@ T('Worum geht es?', """Ein quadratischer Garten ist 64 m² groß. **Wie lang is
 
 **Und wenn er 50 m² groß ist?** Schätz zuerst.
 
+[[Bild wu-garten]]
+
 [[Klick]]
 
 7 · 7 = 49 ist etwas zu klein, 8 · 8 = 64 viel zu groß. Die Seite ist also ein bisschen länger als 7 m. Die genaue Zahl heißt **Wurzel aus 50**, geschrieben √50.
@@ -601,13 +603,18 @@ T('Rechnen mit Wurzeln', """**Ist √4 · √9 dasselbe wie √36?**
 
 [[Klick]]
 
-**Das hilft beim Vereinfachen:** √12 = √(4 · 3) = √4 · √3 = 2 · √3.
+**Das hilft beim Vereinfachen.** Such eine Quadratzahl, die in 12 steckt:
+
+~ √12 = √(4 · 3)
+~ = √4 · √3
+~ = 2 · √3
 
 **Und √50?**
 
 [[Klick]]
 
 ~ √50 = √(25 · 2)
+~ = √25 · √2
 ~ = 5 · √2""")
 
 A('Übung 1: Quadratwurzeln', ['m2-wu1-werte', 'm2-wu1-zwischen', 'm2-wu1-regeln'])
@@ -682,7 +689,7 @@ T('Das Wichtigste auf einen Blick', """| Regel | Beispiel |
 **Am Computer:** In GeoGebra und am TI-Nspire tippst du 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet.""")
 
 A('Selbsttest', ['m2-wu-st-aussagen', 'm2-wu-st-luecke', 'm2-wu-st-matura', 'm2-wu-st-gold', 'm2-wu-st-fall'])
-PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 1, 'neu': 'Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
+PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung der zwei Gärten, alle Zwischenschritte beim Vereinfachen. Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.',
               'titel': 'Wurzeln und Hochzahlen als Bruch',
               'beschr': 'Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). '
                         'Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.',
@@ -1280,7 +1287,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fo-kette]]
 **Tipp:** Setz Zahlen ein und mach die Probe. So findest du fast jeden Umformungsfehler.""")
 
 A('Selbsttest', ['m2-fo-st-2aus5', 'm2-fo-st-luecke', 'm2-fo-st-kegel', 'm2-fo-st-satellit', 'm2-fo-st-strom'])
-PFADE.append({'id': 'v-m2-formeln', 'm': 2, 'v': 1, 'neu': 'Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).',
+PFADE.append({'id': 'v-m2-formeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).',
               'titel': 'Formeln umformen und deuten',
               'beschr': 'Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). '
                         'Selbsttest auf Maturaniveau. Etwa 90 Minuten.',
@@ -1569,6 +1576,8 @@ T('Seiten berechnen', """**Wie lang ist die Abkürzung im Park?** Gesucht ist di
 
 **Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?
 
+[[Bild py-leiter5]]
+
 [[Klick]]
 
 Die Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:
@@ -1692,7 +1701,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-pyth]]
 **Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden.""")
 
 A('Selbsttest', ['m2-py-st-2aus5', 'm2-py-st-luecke', 'm2-py-st-formel', 'm2-py-st-tv', 'm2-py-st-berg'])
-PFADE.append({'id': 'v-m2-pythagoras', 'm': 2, 'v': 1, 'neu': 'Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.',
+PFADE.append({'id': 'v-m2-pythagoras', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnungen zu allen Sachaufgaben, zum Beispiel Leiter, Giebel und Seilbahn. Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.',
               'titel': 'Satz des Pythagoras',
               'beschr': 'Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). '
                         'Selbsttest auf Maturaniveau. Etwa 60 Minuten.',
@@ -1780,6 +1789,8 @@ T('Der Zylinder', """**Wie viel Wasser passt in ein rundes Fass?** Denk an einen
 
 **Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**
 
+[[Bild kk-pool]]
+
 [[Klick]]
 
 ~ V = 2² · π · 1 = 4π ≈ 12,6 m³
@@ -1856,6 +1867,8 @@ Er ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wär
 
 T('Was passiert, wenn …?', """**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**
 
+[[Bild kk-dosen]]
+
 [[Klick]]
 
 Setz 2r und [[h | 2]] in die Formel ein:
@@ -1889,7 +1902,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-koerper]]
 **Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen.""")
 
 A('Selbsttest', ['m2-kk-st-2aus5', 'm2-kk-st-luecke', 'm2-kk-st-formel', 'm2-kk-st-gefaess', 'm2-kk-st-kerze'])
-PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 1, 'neu': 'Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
+PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
               'titel': 'Kreis und Körper',
               'beschr': 'Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). '
                         'Selbsttest auf Maturaniveau. Etwa 75 Minuten.',

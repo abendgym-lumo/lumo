@@ -489,6 +489,8 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .rsp .sk-foto{width:100%;max-width:92mm}
 #skBlatt .sk-foto svg,#skBlatt .sk-foto img{width:100%;height:auto;display:block;border:1px solid #c9ccd6;border-radius:1.5mm;box-sizing:border-box;background:#fff}
 #skBlatt .sk-foto svg+svg,#skBlatt .sk-foto img+img{margin-top:1mm}
+#skBlatt .sk-foto figcaption svg{position:absolute;width:.62em;height:100%;margin:0;border:0;border-radius:0;background:none}
+#skBlatt p:has(.wz){padding-top:2px}
 #skBlatt figcaption b{color:#1f5f9e;white-space:nowrap}
 .sk-foto0{position:absolute;left:-10000px;top:0;width:560px}
 #skBlatt .sk-e p:has(>b:only-child:last-child),#skBlatt .sk-e p:has(+.graph),#skBlatt .sk-e p:has(+.sk-foto),#skBlatt .sk-e p:has(+.rech),#skBlatt .sk-e p:has(+.merke),#skBlatt .sk-e p:has(+.scroll),#skBlatt .sk-e p:has(+.rspalten),#skBlatt .sk-e p:has(+.sk-platz){break-after:avoid}
@@ -10955,6 +10957,23 @@ ANIM.kegelfuellen={unter:'Kegel und Zylinder haben dieselbe Grundfläche und die
     gd.innerHTML=brSvg(350,164,s,`${k} Kegelfüllungen im Zylinder`);pf.textContent=k===3?'3 · V(Kegel) = V(Zylinder)':`${k} von 3 Füllungen`;pd.textContent=['Fülle den Kegel mit Wasser und gieß es in den Zylinder. Wie oft geht das?','Der Zylinder ist zu einem Drittel voll.','Der Zylinder ist zu zwei Dritteln voll.','Genau drei Füllungen passen hinein. Der Kegel hat also ein Drittel vom Volumen des Zylinders.'][k];bt.textContent=k<3?'▶ Umgießen':'↺ Neu'}
   const bt=animBtn(animCtl(box),'▶ Umgießen',()=>{k=(k+1)%4;mal()});bt.classList.add('pri');mal()}};
 /* Ende patch198 */
+/* patch204 */
+function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,c)=>svgL(x,y0,x,y1,c||QF_R,2.4,'6 4'),pf=(x0,x1,y)=>svgL(x0,y,x1,y,'#5a6b8c',1.6)+svgL(x0,y-5,x0,y+5,'#5a6b8c',1.6)+svgL(x1,y-5,x1,y+5,'#5a6b8c',1.6);
+  if(a==='garten')return biFl(40,12,96,96,QF_G,.2)+L(88,65,'64 m²',QF_G)+L(88,127,'? m')+biFl(196,24,84,84,QF_G,.2)+L(238,71,'50 m²',QF_G)+L(238,127,'? m');
+  if(a==='leiter5'||a==='leiter'){const t=a==='leiter'?['10 m','6 m']:['5 m','3 m'];
+    return `<rect x="176" y="8" width="14" height="120" fill="#b0b8c8"/>`+svgL(60,128,214,128,'#333',2.2)+svgL(86,128,176,8,QF_O,4)+gmRecht([176,128],[86,128],[176,8])+L(108,62,t[0],QF_O)+L(131,147,t[1])+L(204,72,'h',QF_R)}
+  if(a==='giebel')return gmP([[30,112],[270,112],[150,22]],{})+H(150,22,112)+gmRecht([150,112],[270,112],[150,22])+L(74,58,'10 m')+L(228,58,'10 m')+L(164,78,'h',QF_R)+L(150,132,'16 m');
+  if(a==='karton'){const x=80,y=146,w=50,h=120,d=[34,-22],l=(p,q,c,b,z)=>svgL(p[0],p[1],q[0],q[1],c||'#333',b||2,z),P=(i,j,k)=>[x+i*w+j*d[0],y+j*d[1]-k*h],g='#7f8fb0';
+    return pyTri([P(0,0,0),P(1,0,0),P(1,0,1),P(0,0,1)],QF_O,.14)+l(P(1,0,0),P(1,1,0))+l(P(1,1,0),P(1,1,1))+l(P(1,0,1),P(1,1,1))+l(P(0,0,1),P(0,1,1))+l(P(0,1,1),P(1,1,1))+l(P(0,0,0),P(0,1,0),g,1.5,'5 4')+l(P(0,1,0),P(1,1,0),g,1.5,'5 4')+l(P(0,1,0),P(0,1,1),g,1.5,'5 4')+L(105,166,'40 cm')+L(180,150,'30 cm')+L(200,72,'120 cm')}
+  if(a==='gleichs')return gmP([[50,118],[190,118],[120,8]],{})+H(120,8,118)+gmRecht([120,118],[190,118],[120,8])+L(72,60,'a')+L(168,60,'a')+L(134,82,'h',QF_R)+L(120,138,'a');
+  if(a==='tv')return `<rect x="42" y="4" width="152" height="116" rx="6" fill="#333"/><rect x="48" y="10" width="140" height="105" fill="#e8eef8"/>`+svgL(48,115,188,10,QF_R,2.8)+L(108,54,'d',QF_R)+L(118,138,'4k')+L(212,68,'3k');
+  if(a==='seilb')return `<path d="M10 128 L70 116 L120 84 L160 70 L222 26 L256 22 L290 40 L290 134 L10 134 Z" fill="${QF_G}" fill-opacity=".2"/>`+svgL(62,112,230,20,QF_R,3)+`<circle cx="62" cy="112" r="5" fill="#333"/><circle cx="230" cy="20" r="5" fill="#333"/>`+L(48,98,'700 m')+L(262,14,'1 300 m')+svgL(62,118,62,146,'#5a6b8c',1.4,'3 3')+svgL(230,26,230,146,'#5a6b8c',1.4,'3 3')+pf(62,230,146)+L(146,164,'800 m');
+  if(a==='pool')return kkZyl(120,74,84,38,QF_B,.22)+svgL(36,36,204,36,QF_R,2.4)+L(120,31,'4 m',QF_R)+svgL(218,36,218,74,QF_O,2)+L(240,60,'1 m',QF_O);
+  if(a==='sand')return kkKeg(130,72,96,62,QF_O,.3)+H(130,10,72,QF_R)+L(152,56,'2 m',QF_R)+pf(34,226,106)+L(130,124,'6 m');
+  if(a==='dosen')return kkZyl(74,120,32,96,QF_B,.2)+svgL(74,120,106,120,QF_R,2.4)+L(90,114,'r',QF_R)+svgL(120,24,120,120,QF_O,2)+L(132,76,'h',QF_O)+kkZyl(226,120,64,48,QF_B,.2)+svgL(226,120,290,120,QF_R,2.4)+L(258,114,'2r',QF_R)+svgL(302,72,302,120,QF_O,2)+L(324,101,'h : 2',QF_O);
+  if(a==='bahn')return `<path d="M80 14 H200 A43 43 0 0 1 200 100 H80 A43 43 0 0 1 80 14 Z" fill="${QF_G}" fill-opacity=".16" stroke="${QF_O}" stroke-width="5"/>`+svgL(80,17,80,97,'#5a6b8c',1.6,'5 4')+svgL(200,17,200,97,'#5a6b8c',1.6,'5 4')+L(140,118,'a')+L(140,36,'a')+L(94,62,'d')+L(186,62,'d');
+  return ''}
+/* patch204 Ende */
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -11434,6 +11453,20 @@ const BILDER={
  'kk-rohr':{w:220,h:166,alt:'Kreisring: außen der Radius R, innen der Radius r.',svg:()=>kkBild('rohr')},
  'kk-gefaess':{w:220,h:166,alt:'Querschnitt eines Blutgefäßes mit dem Mittelpunkt M, dem Radius r und einem Blutteilchen im Abstand x von M.',svg:()=>kkBild('gefaess')},
  /* Ende patch198 */
+ /* patch204 Bilder */
+ 'wu-garten':{w:320,h:134,alt:'Zwei quadratische Gärten mit 64 m² und 50 m². Gesucht ist jeweils die Seitenlänge.',svg:()=>m2Sach('garten')},
+ 'py-leiter5':{w:240,h:154,alt:'Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m entfernt, gesucht ist die Höhe h.',svg:()=>m2Sach('leiter5')},
+ 'py-leiter':{w:240,h:154,alt:'Eine 10 m lange Leiter lehnt an der Wand. Unten steht sie 6 m entfernt, gesucht ist die Höhe h.',svg:()=>m2Sach('leiter')},
+ 'py-giebel':{w:300,h:140,alt:'Gleichschenkliger Giebel: unten 16 m, Dachschrägen je 10 m, Höhe h.',svg:()=>m2Sach('giebel')},
+ 'py-karton':{w:240,h:172,alt:'Hoher Karton: 40 cm lang, 30 cm breit, 120 cm hoch.',svg:()=>m2Sach('karton')},
+ 'py-gleichs':{w:240,h:144,alt:'Gleichseitiges Dreieck mit der Seite a und der Höhe h.',svg:()=>m2Sach('gleichs')},
+ 'py-tv':{w:240,h:144,alt:'Fernseher mit der Breite 4k, der Höhe 3k und der Diagonale d.',svg:()=>m2Sach('tv')},
+ 'py-seilbahn':{w:310,h:170,alt:'Seilbahn von der Talstation auf 700 m zur Bergstation auf 1 300 m. Waagrecht sind es 800 m.',svg:()=>m2Sach('seilb')},
+ 'kk-pool':{w:270,h:104,alt:'Runder Pool mit 4 m Durchmesser und 1 m Tiefe.',svg:()=>m2Sach('pool')},
+ 'kk-sand':{w:260,h:130,alt:'Kegelförmiger Sandhaufen mit 6 m Durchmesser und 2 m Höhe.',svg:()=>m2Sach('sand')},
+ 'kk-dosen':{w:350,h:142,alt:'Links eine Dose mit Radius r und Höhe h, rechts eine mit Radius 2r und halber Höhe.',svg:()=>m2Sach('dosen')},
+ 'kk-bahn':{w:280,h:126,alt:'Laufbahn aus zwei geraden Stücken a und zwei Halbkreisen mit Durchmesser d.',svg:()=>m2Sach('bahn')},
+ /* patch204 Bilder Ende */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
