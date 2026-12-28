@@ -317,8 +317,9 @@ Mit p = −2 und q = −3 ist [[p | 2]] = −1:
 
 ~ t₁,₂ = −(−1) ± √((−1)² − (−3))
 ~ t₁,₂ = 1 ± √(1 + 3)
-~ t₁,₂ = 1 ± 2
-~ t₁ = −1, t₂ = 3
+~ t₁,₂ = 1 ± √4 = 1 ± 2
+~ t₁ = 1 − 2 = −1
+~ t₂ = 1 + 2 = 3
 ~ L = {−1; 3}
 
 **Achtung Vorzeichen:** Bei p = −2 ist −[[p | 2]] = +1. Bei q = −3 wird unter der Wurzel addiert: 1 − (−3) = 4.
@@ -343,8 +344,10 @@ T('Die große Lösungsformel', """**Löse 2x² + 3x − 2 = 0.**
 Für die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 = 0. Es geht auch ohne Dividieren. Die **große Lösungsformel** arbeitet direkt mit a, b und c, hier a = 2, b = 3 und c = −2:
 
 ~ x₁,₂ = [[−3 ± √(3² − 4 · 2 · (−2)) | 2 · 2]]
-~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± 5 | 4]]
-~ x₁ = [[−8 | 4]] = −2, x₂ = [[2 | 4]] = 0,5
+~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± √25 | 4]]
+~ x₁,₂ = [[−3 ± 5 | 4]]
+~ x₁ = [[−3 − 5 | 4]] = [[−8 | 4]] = −2
+~ x₂ = [[−3 + 5 | 4]] = [[2 | 4]] = 0,5
 ~ L = {−2; 0,5}
 
 **Probe:** 2 · 0,5² + 3 · 0,5 − 2 = 0,5 + 1,5 − 2 = 0 ✓
@@ -353,20 +356,11 @@ Für die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 =
 > Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen
 > ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]
 
-Mias Gleichung −5t² + 10t + 15 = 0 geht auch so, mit a = −5, b = 10 und c = 15:
-
-~ t₁,₂ = [[−10 ± √(100 + 300) | −10]] = [[−10 ± 20 | −10]]
-~ t₁ = [[10 | −10]] = −1, t₂ = [[−30 | −10]] = 3
-
-Dasselbe Ergebnis wie mit der kleinen Formel.
-
-| Zahl vor x² | passende Formel |
-| a = 1 | kleine Formel |
-| a ≠ 1 | große Formel, oder zuerst durch a dividieren und dann die kleine Formel |
+**Welche Formel passt?** Steht vor x² eine 1, nimmst du am besten die kleine. Sonst nimmst du die große, oder du dividierst zuerst durch a und verwendest dann die kleine.
 
 Beide Formeln stehen in der Formelsammlung. Nimm die, mit der du sicherer rechnest.""")
 
-T('Welcher Weg ist der schnellste?', """**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0
+T('Welcher Weg ist der schnellste?', """**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0
 
 [[Klick]]
 
@@ -390,22 +384,23 @@ T('Textaufgaben', """Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. 
 
 [[Klick]]
 
-| Schritt | Beim Spielplatz |
-| Variable wählen | Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang 25 m, also ist die Länge 25 − x. |
-| Gleichung aufstellen | Flächeninhalt: x · (25 − x) = 150 |
-| lösen | siehe unten |
-| deuten | Welche Lösungen passen zum Spielplatz? |
+[[Bild qg-spielplatz]]
+
+**Variable wählen:** Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang, also 25 m. Darum ist die Länge 25 − x.
+
+**Gleichung aufstellen und ordnen:** Der Flächeninhalt ist Länge mal Breite.
 
 ~ x · (25 − x) = 150
 ~ 25x − x² = 150 | − 150
 ~ −x² + 25x − 150 = 0 | · (−1)
 ~ x² − 25x + 150 = 0
 
-Kleine Lösungsformel mit p = −25 und q = 150:
+**Lösen:** kleine Lösungsformel mit p = −25 und q = 150
 
 ~ x₁,₂ = 12,5 ± √(156,25 − 150)
-~ x₁,₂ = 12,5 ± 2,5
-~ x₁ = 10, x₂ = 15
+~ x₁,₂ = 12,5 ± √6,25 = 12,5 ± 2,5
+~ x₁ = 12,5 − 2,5 = 10
+~ x₂ = 12,5 + 2,5 = 15
 
 **Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.
 
@@ -419,7 +414,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
 | große Lösungsformel | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |
 | schnelle Probe (Vieta) | x₁ + x₂ = −p und x₁ · x₂ = q |
 
-**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}. Die große Formel liefert direkt t = [[−10 ± 20 | −10]], dasselbe Ergebnis.
+**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}.
 
 **Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.
 
@@ -427,7 +422,7 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
 
 A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
 
-PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
               'titel': 'Die Lösungsformel',
               'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
                         'Normalform, kleine Lösungsformel (p-q-Formel) und große Lösungsformel (a-b-c-Formel), der schnellste Lösungsweg, '
