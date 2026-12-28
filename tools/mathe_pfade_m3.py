@@ -1352,9 +1352,18 @@ T('Rechnen mit direkter Proportionalität', """Mias Leihauto braucht auf 75 km 6
 
 [[Klick]]
 
-~ k = [[6 | 75]] = 0,08
+Ansatz für eine direkte Proportionalität:
 
-Pro Kilometer braucht das Auto 0,08 L, also ist V(x) = 0,08 · x.
+~ V(x) = k · x
+
+Bekannt ist V(75) = 6. Einsetzen ergibt k:
+
+~ k · 75 = 6 | : 75
+~ k = 0,08
+
+Die Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.
+
+[[Klick]]
 
 ~ V(200) = 0,08 · 200 = 16
 

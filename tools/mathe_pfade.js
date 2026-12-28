@@ -2157,7 +2157,7 @@
    {
     "typ": "text",
     "titel": "Rechnen mit direkter Proportionalität",
-    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\n~ k = [[6 | 75]] = 0,08\n\nPro Kilometer braucht das Auto 0,08 L, also ist V(x) = 0,08 · x.\n\n~ V(200) = 0,08 · 200 = 16\n\nFür 200 km braucht es 16 L.\n\n[[Klick]]\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nMit 30 L kommt es 375 km weit.\n\n**Was bedeutet der Kehrwert von k?**\n\n[[Klick]]\n\n~ [[1 | k]] = [[1 | 0,08]] = 12,5\n\nDie Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit."
+    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\nAnsatz für eine direkte Proportionalität:\n\n~ V(x) = k · x\n\nBekannt ist V(75) = 6. Einsetzen ergibt k:\n\n~ k · 75 = 6 | : 75\n~ k = 0,08\n\nDie Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.\n\n[[Klick]]\n\n~ V(200) = 0,08 · 200 = 16\n\nFür 200 km braucht es 16 L.\n\n[[Klick]]\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nMit 30 L kommt es 375 km weit.\n\n**Was bedeutet der Kehrwert von k?**\n\n[[Klick]]\n\n~ [[1 | k]] = [[1 | 0,08]] = 12,5\n\nDie Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit."
    },
    {
     "typ": "aufgaben",
