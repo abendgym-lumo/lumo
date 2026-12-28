@@ -1208,14 +1208,14 @@ Beides wird abgezogen, die Ware und die Lieferung:
 ~ 50 − (x + 5) = 50 − x − 5
 ~ = 45 − x
 
-Mit einem Gutschein über 5 € kostet der Einkauf nur x − 5 Euro. **Wie viel bekommst du jetzt zurück?**
+Beim nächsten Mal holst du die Ware selbst ab, die Lieferung fällt also weg. Außerdem hast du einen Gutschein über 5 € und zahlst nur x − 5 Euro. **Wie viel bekommst du jetzt auf 50 € zurück?**
 
 [[Klick]]
 
 ~ 50 − (x − 5) = 50 − x + 5
 ~ = 55 − x
 
-Ziehst du x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.
+Ziehst du den vollen Preis x ab, hast du um 5 € zu viel abgezogen. Darum kommen sie wieder dazu.
 
 > **Minus vor der Klammer**
 > ~ a − (b + c) = a − b − c
