@@ -691,30 +691,15 @@ PFADE.append({'id': 'v-m2-wurzeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
-# 4  Reelle und komplexe Zahlen (AG 1.1)
-#    Animation wurzelzoom, Bilder mb-rk, rk-gerade, rk-ebene (patch193).
+# 4  Reelle und komplexe Zahlen (AG 1.1), Kurzfassung (Johannes 28.12., 13:34: „etwas übertrieben vom Umfang her“)
+#    Lange Fassung 1: lp2_rk_lang.py. Animation wurzelzoom, Bilder mb-rk, rk-gerade (patch193).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Ein Taschenrechner zeigt für √2 die Zahl 1,414213562. **Ist das der genaue Wert?** Schau auf die letzte Ziffer und überleg, was beim Quadrieren herauskommt.
+T('Ist √2 ein Bruch?', """Ein Taschenrechner zeigt für √2 die Zahl 1,414213562. **Ist das der genaue Wert?** Schau auf die letzte Ziffer und überleg, was beim Quadrieren herauskommt.
 
 [[Klick]]
 
 Nein. Die letzte Ziffer ist 2, und 2 · 2 = 4. Das Quadrat endet also auf 4 und kann nicht genau 2 sein. Der Taschenrechner hat gerundet.
-
-Was für eine Zahl ist √2 dann? Und gibt es auch √(−1)? Darum geht es hier.
-
-**Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Dazu gibt es sehr oft eine Typ-1-Aufgabe.""")
-
-T('Zahlen, die kein Bruch sind', """ℕ, ℤ und ℚ kennst du schon. Kurz zur Erinnerung:
-
-| Menge | Zahlen |
-| ℕ | 0, 1, 2, 3, … |
-| ℤ | …, −2, −1, 0, 1, 2, … |
-| ℚ | alle Brüche ganzer Zahlen |
-
-Rationale Zahlen haben immer eine endliche oder eine periodische Dezimaldarstellung.
-
-**Wo liegt √2?** Probier es mit Zahlen, die immer näher kommen:
 
 [[Klick]]
 
@@ -726,9 +711,11 @@ Man kommt beliebig nahe heran, trifft √2 aber nie genau. Die Dezimaldarstellun
 
 > **Irrationale Zahlen**
 > Zahlen mit unendlicher, nicht periodischer Dezimaldarstellung heißen **irrational**. Man kann sie nicht als Bruch zweier ganzer Zahlen schreiben.
-> Beispiele: √2, √3, √5 und π""")
+> Beispiele: √2, √3, √5 und π
 
-T('Welche Wurzeln sind irrational?', """**Sind √9, √10 und √0,25 irrational?**
+**Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Das kommt oft als Typ-1-Aufgabe.""")
+
+T('Die reellen Zahlen', """**Sind √9, √10 und √0,25 auch irrational?**
 
 [[Klick]]
 
@@ -737,129 +724,56 @@ T('Welche Wurzeln sind irrational?', """**Sind √9, √10 und √0,25 irrationa
 | √10 | 3,1622… | nein |
 | √0,25 | 0,5 | ja |
 
-[[Klick]]
-
-Bei natürlichen Zahlen ist es einfach: Ist die Zahl unter der Wurzel eine **Quadratzahl** (0, 1, 4, 9, 16, 25, …), kommt eine natürliche Zahl heraus. Sonst ist die Wurzel irrational.
-
-**Und −√36?**
+Rechne eine Wurzel also zuerst aus, wenn es geht.
 
 [[Klick]]
 
-√36 = 6, also ist −√36 = −6 eine ganze Zahl. Rechne zuerst aus, bevor du zuordnest.
-
-**Und √([[9 | 4]])?**
-
-[[Klick]]
-
-[[3 | 2]] · [[3 | 2]] = [[9 | 4]], also ist die Wurzel gleich [[3 | 2]] und damit rational.""")
-
-T('Die reellen Zahlen', """**Was kommt heraus, wenn man alle rationalen und alle irrationalen Zahlen zusammennimmt?**
-
-[[Klick]]
+Alle rationalen und alle irrationalen Zahlen zusammen füllen die Zahlengerade:
 
 [[Bild rk-gerade]]
 
 > **Reelle Zahlen ℝ**
 > ℝ besteht aus allen rationalen und allen irrationalen Zahlen.
-> In Worten: Zu jedem Punkt auf der Zahlengeraden gehört genau eine reelle Zahl. Es gibt keine Lücken.
+> In Worten: Zu jedem Punkt auf der Zahlengeraden gehört genau eine reelle Zahl.""")
+
+T('Alle Zahlenmengen im Überblick', """**Und wo liegt √(−9)?**
 
 [[Klick]]
 
-**Liegt 0,333… in ℝ?**
+3 · 3 = 9 und (−3) · (−3) = 9. Das Quadrat einer reellen Zahl ist nie negativ, also liegt √(−9) nicht in ℝ. Für solche Wurzeln gibt es noch eine größere Menge, die **komplexen Zahlen ℂ**. Rechnen musst du mit ihnen nicht.
 
-[[Klick]]
-
-Ja. 0,333… = [[1 | 3]] ist rational, und jede rationale Zahl ist auch reell. Reell heißt also nicht „irrational“.""")
-
-A('Übung 1: Rational oder irrational?', ['m2-rk1-erkennen', 'm2-rk1-menge', 'm2-rk1-luecke'])
-
-T('Wozu noch mehr Zahlen?', """Zu jeder Menge gab es eine Gleichung, die sich nicht lösen ließ. Dann hat man neue Zahlen dazugenommen:
-
-| Gleichung | [[+]] Lösung | [[++]] neu |
-| x + 5 = 2 | −3 | ℤ |
-| 2x = 1 | [[1 | 2]] | ℚ |
-| x · x = 2, x > 0 | √2 | ℝ |
-| x · x = −1 | ? | ? |
-
-**Kann eine reelle Zahl mit sich selbst multipliziert −1 ergeben?**
-
-[[Klick]]
-
-Nein. Plus mal plus ist plus, und minus mal minus ist auch plus. Ein Quadrat ist in ℝ nie negativ.
-
-[[Klick]]
-
-Man hat darum eine neue Zahl erfunden, die **imaginäre Einheit** i. Für sie gilt:
-
-~ i · i = −1
-
-> **Komplexe Zahlen ℂ**
-> Eine komplexe Zahl hat die Form a + b · i, wobei a und b reelle Zahlen sind.
-> Beispiele: 3 + 2i, −i, und auch 5 = 5 + 0 · i
-> Wurzeln aus negativen Zahlen liegen in ℂ, aber nicht in ℝ.
-
-**Was ist √(−9)?**
-
-[[Klick]]
-
-√(−9) = 3i, denn 3i · 3i = 9 · i · i = −9.""")
-
-T('Alle Zahlenmengen im Überblick', """> **Die Zahlenmengen liegen ineinander**
+> **Die Zahlenmengen liegen ineinander**
 > [[Bild mb-rk]]
 > ~ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ
 > In Worten: Jede Menge ist in der nächsten ganz enthalten.
 
-**In welchen Mengen liegt −4?**
+**In welchen Mengen liegt −√100?**
 
 [[Klick]]
 
-In ℤ, ℚ, ℝ und ℂ, aber nicht in ℕ.
+−√100 = −10. Die Zahl liegt in ℤ und damit auch in ℚ, ℝ und ℂ, aber nicht in ℕ.
 
 **Stimmt „Jede reelle Zahl ist eine rationale Zahl“?**
 
 [[Klick]]
 
-Nein, √2 ist ein Gegenbeispiel. Umgekehrt stimmt es: Jede rationale Zahl ist eine reelle Zahl.
+Nein, √2 ist ein Gegenbeispiel. Umgekehrt stimmt es: Jede rationale Zahl ist eine reelle Zahl.""")
 
-[[Klick]]
+A('Übung: Zahlen zuordnen', ['m2-rk1-erkennen', 'm2-rk1-menge', 'm2-rk2-kleinste'])
 
-**So gehst du bei „2 aus 5“ vor:**
-
-| Schritt | Was? |
-| 1 | Zahl ausrechnen, wenn möglich: −√100 = −10 |
-| 2 | kleinste Menge suchen: ℤ |
-| 3 | Alle Mengen darüber gelten auch: ℚ, ℝ, ℂ |
-| 4 | „Jede …“: Such ein Gegenbeispiel. |""")
-
-A('Übung 2: Alle Mengen', ['m2-rk2-wurzeln', 'm2-rk2-kleinste', 'm2-rk2-jede', 'm2-rk2-menge'])
-
-T('Für Interessierte: Wo liegt i?', """Dieser Schritt ist freiwillig. Auf der Zahlengeraden ist kein Platz mehr, denn sie hat keine Lücken. **Wo könnte man i einzeichnen?**
-
-[[Klick]]
-
-Über der Zahlengeraden! Man braucht eine zweite Achse:
-
-[[Bild rk-ebene]]
-
-Waagrecht liegen die reellen Zahlen, senkrecht die Vielfachen von i. Jeder Punkt der Ebene ist eine komplexe Zahl. Der Punkt z ist 3 + 2i.
-
-Gebraucht werden komplexe Zahlen zum Beispiel in der Elektrotechnik, um Wechselstrom zu berechnen.""")
-
-T('Das Wichtigste auf einen Blick', """[[Bild mb-rk]]
-
-| Menge | Kennzeichen |
+T('Das Wichtigste auf einen Blick', """| Menge | Kennzeichen |
 | ℚ | Bruch; endlich oder periodisch |
 | irrational | unendlich, nicht periodisch: √2, π |
 | ℝ | alle Punkte der Zahlengeraden |
-| ℂ | auch √(−1) = i |
+| ℂ | auch Wurzeln aus negativen Zahlen |
 
 **Typische Fehler:** jede Wurzel für irrational halten; −√100 nicht ausrechnen; glauben, dass reelle Zahlen nicht rational sein können; √(−4) für −2 halten; 0,333… für irrational halten, weil die Zahl nicht endet.""")
 
-A('Selbsttest', ['m2-rk-st-1268', 'm2-rk-st-758', 'm2-rk-st-566', 'm2-rk-st-luecke', 'm2-rk-st-tisch'])
-PFADE.append({'id': 'v-m2-reell', 'm': 2, 'v': 1, 'neu': 'Neu: irrationale Zahlen (Animation), reelle Zahlen, Ausblick auf komplexe Zahlen, vier Aufgaben aus dem Aufgabenpool.',
+A('Selbsttest', ['m2-rk-st-1268', 'm2-rk-st-566', 'm2-rk-st-tisch'])
+PFADE.append({'id': 'v-m2-reell', 'm': 2, 'v': 2, 'neu': 'Fassung 2: stark gekürzt auf das, was die Matura verlangt.',
               'titel': 'Reelle und komplexe Zahlen',
-              'beschr': 'Irrationale Zahlen, ℝ als lückenlose Zahlengerade, warum es ℂ gibt, Zahlen allen Mengen zuordnen (AG 1.1). '
-                        'Selbsttest mit Aufgaben der Matura. Etwa 60 Minuten.',
+              'beschr': 'Kurzer Lernpfad: √2 ist nicht rational, ℝ als Zahlengerade, Zahlen den Mengen ℕ bis ℂ zuordnen (AG 1.1). '
+                        'Selbsttest mit Aufgaben der Matura. Etwa 30 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------

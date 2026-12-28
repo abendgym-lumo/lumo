@@ -1124,78 +1124,46 @@
  {
   "id": "v-m2-reell",
   "m": 2,
-  "v": 1,
-  "neu": "Neu: irrationale Zahlen (Animation), reelle Zahlen, Ausblick auf komplexe Zahlen, vier Aufgaben aus dem Aufgabenpool.",
+  "v": 2,
+  "neu": "Fassung 2: stark gekürzt auf das, was die Matura verlangt.",
   "titel": "Reelle und komplexe Zahlen",
-  "beschr": "Irrationale Zahlen, ℝ als lückenlose Zahlengerade, warum es ℂ gibt, Zahlen allen Mengen zuordnen (AG 1.1). Selbsttest mit Aufgaben der Matura. Etwa 60 Minuten.",
+  "beschr": "Kurzer Lernpfad: √2 ist nicht rational, ℝ als Zahlengerade, Zahlen den Mengen ℕ bis ℂ zuordnen (AG 1.1). Selbsttest mit Aufgaben der Matura. Etwa 30 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "Ein Taschenrechner zeigt für √2 die Zahl 1,414213562. **Ist das der genaue Wert?** Schau auf die letzte Ziffer und überleg, was beim Quadrieren herauskommt.\n\n[[Klick]]\n\nNein. Die letzte Ziffer ist 2, und 2 · 2 = 4. Das Quadrat endet also auf 4 und kann nicht genau 2 sein. Der Taschenrechner hat gerundet.\n\nWas für eine Zahl ist √2 dann? Und gibt es auch √(−1)? Darum geht es hier.\n\n**Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Dazu gibt es sehr oft eine Typ-1-Aufgabe."
-   },
-   {
-    "typ": "text",
-    "titel": "Zahlen, die kein Bruch sind",
-    "text": "ℕ, ℤ und ℚ kennst du schon. Kurz zur Erinnerung:\n\n| Menge | Zahlen |\n| ℕ | 0, 1, 2, 3, … |\n| ℤ | …, −2, −1, 0, 1, 2, … |\n| ℚ | alle Brüche ganzer Zahlen |\n\nRationale Zahlen haben immer eine endliche oder eine periodische Dezimaldarstellung.\n\n**Wo liegt √2?** Probier es mit Zahlen, die immer näher kommen:\n\n[[Klick]]\n\n[[Animation wurzelzoom]]\n\n[[Klick]]\n\nMan kommt beliebig nahe heran, trifft √2 aber nie genau. Die Dezimaldarstellung 1,41421356… endet nie und wird nie periodisch. √2 ist also **keine** rationale Zahl.\n\n> **Irrationale Zahlen**\n> Zahlen mit unendlicher, nicht periodischer Dezimaldarstellung heißen **irrational**. Man kann sie nicht als Bruch zweier ganzer Zahlen schreiben.\n> Beispiele: √2, √3, √5 und π"
-   },
-   {
-    "typ": "text",
-    "titel": "Welche Wurzeln sind irrational?",
-    "text": "**Sind √9, √10 und √0,25 irrational?**\n\n[[Klick]]\n\n| Zahl | [[+]] Wert | [[++]] rational? |\n| √9 | 3 | ja |\n| √10 | 3,1622… | nein |\n| √0,25 | 0,5 | ja |\n\n[[Klick]]\n\nBei natürlichen Zahlen ist es einfach: Ist die Zahl unter der Wurzel eine **Quadratzahl** (0, 1, 4, 9, 16, 25, …), kommt eine natürliche Zahl heraus. Sonst ist die Wurzel irrational.\n\n**Und −√36?**\n\n[[Klick]]\n\n√36 = 6, also ist −√36 = −6 eine ganze Zahl. Rechne zuerst aus, bevor du zuordnest.\n\n**Und √([[9 | 4]])?**\n\n[[Klick]]\n\n[[3 | 2]] · [[3 | 2]] = [[9 | 4]], also ist die Wurzel gleich [[3 | 2]] und damit rational."
+    "titel": "Ist √2 ein Bruch?",
+    "text": "Ein Taschenrechner zeigt für √2 die Zahl 1,414213562. **Ist das der genaue Wert?** Schau auf die letzte Ziffer und überleg, was beim Quadrieren herauskommt.\n\n[[Klick]]\n\nNein. Die letzte Ziffer ist 2, und 2 · 2 = 4. Das Quadrat endet also auf 4 und kann nicht genau 2 sein. Der Taschenrechner hat gerundet.\n\n[[Klick]]\n\n[[Animation wurzelzoom]]\n\n[[Klick]]\n\nMan kommt beliebig nahe heran, trifft √2 aber nie genau. Die Dezimaldarstellung 1,41421356… endet nie und wird nie periodisch. √2 ist also **keine** rationale Zahl.\n\n> **Irrationale Zahlen**\n> Zahlen mit unendlicher, nicht periodischer Dezimaldarstellung heißen **irrational**. Man kann sie nicht als Bruch zweier ganzer Zahlen schreiben.\n> Beispiele: √2, √3, √5 und π\n\n**Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Das kommt oft als Typ-1-Aufgabe."
    },
    {
     "typ": "text",
     "titel": "Die reellen Zahlen",
-    "text": "**Was kommt heraus, wenn man alle rationalen und alle irrationalen Zahlen zusammennimmt?**\n\n[[Klick]]\n\n[[Bild rk-gerade]]\n\n> **Reelle Zahlen ℝ**\n> ℝ besteht aus allen rationalen und allen irrationalen Zahlen.\n> In Worten: Zu jedem Punkt auf der Zahlengeraden gehört genau eine reelle Zahl. Es gibt keine Lücken.\n\n[[Klick]]\n\n**Liegt 0,333… in ℝ?**\n\n[[Klick]]\n\nJa. 0,333… = [[1 | 3]] ist rational, und jede rationale Zahl ist auch reell. Reell heißt also nicht „irrational“."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 1: Rational oder irrational?",
-    "aufgaben": [
-     "m2-rk1-erkennen",
-     "m2-rk1-menge",
-     "m2-rk1-luecke"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Wozu noch mehr Zahlen?",
-    "text": "Zu jeder Menge gab es eine Gleichung, die sich nicht lösen ließ. Dann hat man neue Zahlen dazugenommen:\n\n| Gleichung | [[+]] Lösung | [[++]] neu |\n| x + 5 = 2 | −3 | ℤ |\n| 2x = 1 | [[1 | 2]] | ℚ |\n| x · x = 2, x > 0 | √2 | ℝ |\n| x · x = −1 | ? | ? |\n\n**Kann eine reelle Zahl mit sich selbst multipliziert −1 ergeben?**\n\n[[Klick]]\n\nNein. Plus mal plus ist plus, und minus mal minus ist auch plus. Ein Quadrat ist in ℝ nie negativ.\n\n[[Klick]]\n\nMan hat darum eine neue Zahl erfunden, die **imaginäre Einheit** i. Für sie gilt:\n\n~ i · i = −1\n\n> **Komplexe Zahlen ℂ**\n> Eine komplexe Zahl hat die Form a + b · i, wobei a und b reelle Zahlen sind.\n> Beispiele: 3 + 2i, −i, und auch 5 = 5 + 0 · i\n> Wurzeln aus negativen Zahlen liegen in ℂ, aber nicht in ℝ.\n\n**Was ist √(−9)?**\n\n[[Klick]]\n\n√(−9) = 3i, denn 3i · 3i = 9 · i · i = −9."
+    "text": "**Sind √9, √10 und √0,25 auch irrational?**\n\n[[Klick]]\n\n| Zahl | [[+]] Wert | [[++]] rational? |\n| √9 | 3 | ja |\n| √10 | 3,1622… | nein |\n| √0,25 | 0,5 | ja |\n\nRechne eine Wurzel also zuerst aus, wenn es geht.\n\n[[Klick]]\n\nAlle rationalen und alle irrationalen Zahlen zusammen füllen die Zahlengerade:\n\n[[Bild rk-gerade]]\n\n> **Reelle Zahlen ℝ**\n> ℝ besteht aus allen rationalen und allen irrationalen Zahlen.\n> In Worten: Zu jedem Punkt auf der Zahlengeraden gehört genau eine reelle Zahl."
    },
    {
     "typ": "text",
     "titel": "Alle Zahlenmengen im Überblick",
-    "text": "> **Die Zahlenmengen liegen ineinander**\n> [[Bild mb-rk]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> In Worten: Jede Menge ist in der nächsten ganz enthalten.\n\n**In welchen Mengen liegt −4?**\n\n[[Klick]]\n\nIn ℤ, ℚ, ℝ und ℂ, aber nicht in ℕ.\n\n**Stimmt „Jede reelle Zahl ist eine rationale Zahl“?**\n\n[[Klick]]\n\nNein, √2 ist ein Gegenbeispiel. Umgekehrt stimmt es: Jede rationale Zahl ist eine reelle Zahl.\n\n[[Klick]]\n\n**So gehst du bei „2 aus 5“ vor:**\n\n| Schritt | Was? |\n| 1 | Zahl ausrechnen, wenn möglich: −√100 = −10 |\n| 2 | kleinste Menge suchen: ℤ |\n| 3 | Alle Mengen darüber gelten auch: ℚ, ℝ, ℂ |\n| 4 | „Jede …“: Such ein Gegenbeispiel. |"
+    "text": "**Und wo liegt √(−9)?**\n\n[[Klick]]\n\n3 · 3 = 9 und (−3) · (−3) = 9. Das Quadrat einer reellen Zahl ist nie negativ, also liegt √(−9) nicht in ℝ. Für solche Wurzeln gibt es noch eine größere Menge, die **komplexen Zahlen ℂ**. Rechnen musst du mit ihnen nicht.\n\n> **Die Zahlenmengen liegen ineinander**\n> [[Bild mb-rk]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> In Worten: Jede Menge ist in der nächsten ganz enthalten.\n\n**In welchen Mengen liegt −√100?**\n\n[[Klick]]\n\n−√100 = −10. Die Zahl liegt in ℤ und damit auch in ℚ, ℝ und ℂ, aber nicht in ℕ.\n\n**Stimmt „Jede reelle Zahl ist eine rationale Zahl“?**\n\n[[Klick]]\n\nNein, √2 ist ein Gegenbeispiel. Umgekehrt stimmt es: Jede rationale Zahl ist eine reelle Zahl."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Alle Mengen",
+    "titel": "Übung: Zahlen zuordnen",
     "aufgaben": [
-     "m2-rk2-wurzeln",
-     "m2-rk2-kleinste",
-     "m2-rk2-jede",
-     "m2-rk2-menge"
+     "m2-rk1-erkennen",
+     "m2-rk1-menge",
+     "m2-rk2-kleinste"
     ]
    },
    {
     "typ": "text",
-    "titel": "Für Interessierte: Wo liegt i?",
-    "text": "Dieser Schritt ist freiwillig. Auf der Zahlengeraden ist kein Platz mehr, denn sie hat keine Lücken. **Wo könnte man i einzeichnen?**\n\n[[Klick]]\n\nÜber der Zahlengeraden! Man braucht eine zweite Achse:\n\n[[Bild rk-ebene]]\n\nWaagrecht liegen die reellen Zahlen, senkrecht die Vielfachen von i. Jeder Punkt der Ebene ist eine komplexe Zahl. Der Punkt z ist 3 + 2i.\n\nGebraucht werden komplexe Zahlen zum Beispiel in der Elektrotechnik, um Wechselstrom zu berechnen."
-   },
-   {
-    "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild mb-rk]]\n\n| Menge | Kennzeichen |\n| ℚ | Bruch; endlich oder periodisch |\n| irrational | unendlich, nicht periodisch: √2, π |\n| ℝ | alle Punkte der Zahlengeraden |\n| ℂ | auch √(−1) = i |\n\n**Typische Fehler:** jede Wurzel für irrational halten; −√100 nicht ausrechnen; glauben, dass reelle Zahlen nicht rational sein können; √(−4) für −2 halten; 0,333… für irrational halten, weil die Zahl nicht endet."
+    "text": "| Menge | Kennzeichen |\n| ℚ | Bruch; endlich oder periodisch |\n| irrational | unendlich, nicht periodisch: √2, π |\n| ℝ | alle Punkte der Zahlengeraden |\n| ℂ | auch Wurzeln aus negativen Zahlen |\n\n**Typische Fehler:** jede Wurzel für irrational halten; −√100 nicht ausrechnen; glauben, dass reelle Zahlen nicht rational sein können; √(−4) für −2 halten; 0,333… für irrational halten, weil die Zahl nicht endet."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m2-rk-st-1268",
-     "m2-rk-st-758",
      "m2-rk-st-566",
-     "m2-rk-st-luecke",
      "m2-rk-st-tisch"
     ]
    }
