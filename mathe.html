@@ -32135,11 +32135,11 @@ function gzSk(art){const [x0,x1,p,w]={klein:[-9,1,[[-8,QF_B,''],[-3,QF_R,'']]],m
   return s}
 /* Ende patch182 */
 function gzBild(art){let s='';
-  if(art==='gerade'){const u=17,ox=172,y=74,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
+  if(art==='gerade'){const u=17,ox=172,y=98,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
     [[-8,QF_O],[-3,QF_B],[3,QF_B]].forEach(([x,c])=>s+=`<circle cx="${X(x)}" cy="${y}" r="6" fill="${c}"/>`);
     s+=trTx(X(-8),y+24,'−8',{s:12,c:QF_O});s+=trTx(X(-3),y+24,'−3',{s:12,c:QF_B})+trTx(X(3),y+24,'3',{s:12,c:QF_B});
-    const gA=(z,h,c,t)=>{const x=X(0)+(z<0?-4:4);return svgL(x,h-7,x,h+7,c,3)+gzPfeil(x,X(z),h,c)+trTx((x+X(z))/2,h-10,t,{s:13,c})};
-    s+=svgL(X(0),y-58,X(0),y-8,'#777',1.4,'4 3')+gA(-3,y-20,QF_B,'3')+gA(3,y-20,QF_B,'3')+gA(-8,y-48,QF_O,'8');
+    const gA=(z,h,c,t)=>svgL(X(0),h-7,X(0),h+7,c,3)+gzPfeil(X(0),X(z),h,c)+trTx((X(0)+X(z))/2,h-9,t,{s:13,c});
+    s+=svgL(X(0),y-84,X(0),y-8,'#777',1.4,'4 3')+gA(3,y-22,QF_B,'3')+gA(-3,y-45,QF_B,'3')+gA(-8,y-74,QF_O,'8');
     s+=trTx(X(-6),y+48,'← wird kleiner',{s:12,c:'#555',b:false})+trTx(X(6),y+48,'wird größer →',{s:12,c:'#555',b:false});return s}
   if(art==='thermo'){const Y=t=>112-t*11,x=110;s+=`<rect x="${x-9}" y="${Y(6)-8}" width="18" height="${Y(-9)-Y(6)+16}" rx="9" fill="#fff" stroke="#888" stroke-width="1.5"/>`;
     for(let t=-8;t<=6;t+=2)s+=svgL(x+9,Y(t),x+15,Y(t),'#666',1.2)+trTx(x+38,Y(t)+4,abZ(t)+' °C',{s:11,c:t===0?'#222':'#666',b:t===0});
@@ -32990,7 +32990,7 @@ const BILDER={
  'gz-sk-klein':{w:220,h:54,alt:'Zahlengerade: −8 liegt weiter links als −3, beide liegen links von 0.',svg:()=>gzSk('klein')},
  'gz-sk-minus':{w:220,h:94,alt:'Zahlengerade: Start bei 3, der Pfeil geht 4 nach rechts bis 7.',svg:()=>gzSk('minus')},
  'gz-sk-aend':{w:220,h:94,alt:'Zahlengerade: vom alten Wert −6 zum neuen Wert 3 geht der Pfeil 9 nach rechts.',svg:()=>gzSk('aend')},
- 'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
+ 'gz-gerade':{w:350,h:154,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
  /* M1 Brüche und Dezimalzahlen (patch176) */
  'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
