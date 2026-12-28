@@ -370,6 +370,241 @@
   ]
  },
  {
+  "id": "pk-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Lineare Gleichungen lösen",
+  "beschr": "Passt zum Lernpfad „Lineare Gleichungen lösen“. Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).",
+  "aufgaben": [
+   "m1-pk-gl-serie",
+   "m1-pk-gl-zwei",
+   "m1-pk-gl-seiten",
+   "m1-pk-gl-klammer",
+   "m1-pk-gl-bruch",
+   "m1-pk-gl-rechteck",
+   "m1-pk-gl-zuord",
+   "m1-pk-gl-ohne",
+   "m1-pk-gl-tonnen",
+   "m1-pk-gl-jobs"
+  ]
+ },
+ {
+  "id": "pk-m1-textaufgaben",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Textaufgaben mit Gleichungen",
+  "beschr": "Passt zum Lernpfad „Textaufgaben mit Gleichungen“. Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).",
+  "aufgaben": [
+   "m1-pk-tx-raetsel",
+   "m1-pk-tx-terme",
+   "m1-pk-tx-teilen",
+   "m1-pk-tx-alter",
+   "m1-pk-tx-weg",
+   "m1-pk-tx-einholen",
+   "m1-pk-tx-zuord",
+   "m1-pk-tx-2aus5",
+   "m1-pk-tx-ausflug",
+   "m1-pk-tx-wandern"
+  ]
+ },
+ {
+  "id": "pk-m1-winkel",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Winkel, Dreiecke und Vierecke",
+  "beschr": "Passt zum Lernpfad „Winkel, Dreiecke und Vierecke“. Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).",
+  "aufgaben": [
+   "m1-pk-wi-punkte",
+   "m1-pk-wi-dreieck",
+   "m1-pk-wi-viereck",
+   "m1-pk-wi-uhr",
+   "m1-pk-wi-gleichung",
+   "m1-pk-wi-zuord",
+   "m1-pk-wi-2aus5",
+   "m1-pk-wi-koord"
+  ]
+ },
+ {
+  "id": "pk-m1-flaechen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Flächen berechnen mit Formeln",
+  "beschr": "Passt zum Lernpfad „Flächen berechnen mit Formeln“. Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).",
+  "aufgaben": [
+   "m1-pk-fl-serie",
+   "m1-pk-fl-rueck",
+   "m1-pk-fl-wand",
+   "m1-pk-fl-hoehe",
+   "m1-pk-fl-hof",
+   "m1-pk-fl-zuord",
+   "m1-pk-fl-2aus5",
+   "m1-pk-fl-acker"
+  ]
+ },
+ {
+  "id": "pk-m2-potenzen",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Potenzen",
+  "beschr": "Passt zum Lernpfad „Potenzen“. Hausübung für etwa eine Woche: drei Serien zum Kopfrechnen, Terme vereinfachen, Bakterien, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Tennisturnier).",
+  "aufgaben": [
+   "m2-pk-pt-serie",
+   "m2-pk-pt-regeln",
+   "m2-pk-pt-bruch",
+   "m2-pk-pt-klammer",
+   "m2-pk-pt-vergleich",
+   "m2-pk-pt-bakterien",
+   "m2-pk-pt-zuord",
+   "m2-pk-pt-2aus5",
+   "m2-pk-pt-turnier"
+  ]
+ },
+ {
+  "id": "pk-m2-zehner",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Zehnerpotenzen und Einheiten",
+  "beschr": "Passt zum Lernpfad „Zehnerpotenzen und Einheiten“. Hausübung für etwa eine Woche: drei Serien, Licht von der Sonne, Pool füllen, Größen schätzen, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Blutkörperchen).",
+  "aufgaben": [
+   "m2-pk-zp-gleit",
+   "m2-pk-zp-rechnen",
+   "m2-pk-zp-einheiten",
+   "m2-pk-zp-licht",
+   "m2-pk-zp-pool",
+   "m2-pk-zp-zuord",
+   "m2-pk-zp-2aus5",
+   "m2-pk-zp-blut"
+  ]
+ },
+ {
+  "id": "pk-m2-wurzeln",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Wurzeln und Hochzahlen als Bruch",
+  "beschr": "Passt zum Lernpfad „Wurzeln und Hochzahlen als Bruch“. Hausübung für etwa eine Woche: zwei Serien, Würfel und Quadrat, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Bremsweg).",
+  "aufgaben": [
+   "m2-pk-wu-serie",
+   "m2-pk-wu-hoch",
+   "m2-pk-wu-zwischen",
+   "m2-pk-wu-regeln",
+   "m2-pk-wu-garten",
+   "m2-pk-wu-2aus5",
+   "m2-pk-wu-brems"
+  ]
+ },
+ {
+  "id": "pk-m2-reell",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Reelle und komplexe Zahlen",
+  "beschr": "Passt zum Lernpfad „Reelle und komplexe Zahlen“. Hausübung für etwa eine Woche: Zahlen einordnen, zwischen welchen Zahlen liegt die Wurzel, drei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Fliesen und Diagonale).",
+  "aufgaben": [
+   "m2-pk-rk-einordnen",
+   "m2-pk-rk-zwischen",
+   "m2-pk-rk-quadrat",
+   "m2-pk-rk-zuord",
+   "m2-pk-rk-2aus5",
+   "m2-pk-rk-luecke",
+   "m2-pk-rk-fliesen"
+  ]
+ },
+ {
+  "id": "pk-m2-binome",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Klammern und binomische Formeln",
+  "beschr": "Passt zum Lernpfad „Klammern und binomische Formeln“. Hausübung für etwa eine Woche: drei Serien (eine ohne Taschenrechner), Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).",
+  "aufgaben": [
+   "m2-pk-bi-klammer",
+   "m2-pk-bi-formeln",
+   "m2-pk-bi-kopf",
+   "m2-pk-bi-heraus",
+   "m2-pk-bi-zuord",
+   "m2-pk-bi-2aus5",
+   "m2-pk-bi-foto",
+   "m2-pk-bi-raum"
+  ]
+ },
+ {
+  "id": "pk-m2-formeln",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Formeln umformen und deuten",
+  "beschr": "Passt zum Lernpfad „Formeln umformen und deuten“. Hausübung für etwa eine Woche: zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad).",
+  "aufgaben": [
+   "m2-pk-fo-terme",
+   "m2-pk-fo-zahlen",
+   "m2-pk-fo-tempo",
+   "m2-pk-fo-faktor",
+   "m2-pk-fo-fahrenheit",
+   "m2-pk-fo-pendel",
+   "m2-pk-fo-2aus5",
+   "m2-pk-fo-wind"
+  ]
+ },
+ {
+  "id": "pk-m2-ungleichungen",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Ungleichungen und Intervalle",
+  "beschr": "Passt zum Lernpfad „Ungleichungen und Intervalle“. Hausübung für etwa eine Woche: eine Serie, ganze Zahlen im Intervall, Kinocard, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Handytarife).",
+  "aufgaben": [
+   "m2-pk-un-loesen",
+   "m2-pk-un-zeichen",
+   "m2-pk-un-bild",
+   "m2-pk-un-ganz",
+   "m2-pk-un-zuord",
+   "m2-pk-un-kino",
+   "m2-pk-un-param",
+   "m2-pk-un-handy"
+  ]
+ },
+ {
+  "id": "pk-m2-pythagoras",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Satz des Pythagoras",
+  "beschr": "Passt zum Lernpfad „Satz des Pythagoras“. Hausübung für etwa eine Woche: eine Serie, Radtouren, Raute, Formel und Figur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Zelt).",
+  "aufgaben": [
+   "m2-pk-py-serie",
+   "m2-pk-py-weg",
+   "m2-pk-py-raute",
+   "m2-pk-py-zuord",
+   "m2-pk-py-punkte",
+   "m2-pk-py-2aus5",
+   "m2-pk-py-pyramide"
+  ]
+ },
+ {
+  "id": "pk-m2-kreis",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Hausübungspaket zum Lernpfad.",
+  "titel": "Übung: Kreis und Körper",
+  "beschr": "Passt zum Lernpfad „Kreis und Körper“. Hausübung für etwa eine Woche: zwei Serien, Tisch und Tischdecke, Fläche aus dem Umfang, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Regentonne).",
+  "aufgaben": [
+   "m2-pk-kk-kreis",
+   "m2-pk-kk-koerper",
+   "m2-pk-kk-pizza",
+   "m2-pk-kk-formel",
+   "m2-pk-kk-zuord",
+   "m2-pk-kk-2aus5",
+   "m2-pk-kk-dose"
+  ]
+ },
+ {
   "id": "pk-m3-qg-sonder",
   "m": 3,
   "v": 1,

@@ -195,8 +195,8 @@
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 3,
+  "neu": "Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -213,7 +213,7 @@
    {
     "typ": "text",
     "titel": "Von den ganzen zu den rationalen Zahlen",
-    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen."
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
    },
    {
     "typ": "aufgaben",
@@ -266,7 +266,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |\n| irrational | kein Bruch: √2, √3, π |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
+    "text": "| Menge | Zahlen |\n| ℕ natürliche Zahlen | 0, 1, 2, 3, … |\n| ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |\n| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6. Als Dezimalzahl sind sie immer **endlich oder periodisch**. |\n| irrational | kein Bruch: √2, √3, π. Die Dezimalzahl hört nie auf und hat **keine Periode**. |\n\n| Zeichen | Bedeutung |\n| ∈ und ∉ | ist Element, ist kein Element |\n| ℕ ⊂ ℤ ⊂ ℚ | jede Menge liegt in der nächsten |\n\n**So prüfst du eine Zahl:** zuerst ausrechnen oder kürzen, dann von innen nach außen fragen: natürlich? ganz? als Bruch schreibbar?\n\n**Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen."
    },
    {
     "typ": "aufgaben",
@@ -284,8 +284,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 2,
-  "neu": "Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 3,
+  "neu": "Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -315,6 +315,7 @@
     "aufgaben": [
      "m1-pr1-um",
      "m1-pr1-serie",
+     "m1-pr1-rechnung",
      "m1-pr1-gesucht",
      "m1-pr1-text"
     ]
@@ -469,6 +470,1193 @@
      "m1-te-st-luecke",
      "m1-te-st-strom",
      "m1-te-st-raten"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-gleichungen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "titel": "Lineare Gleichungen lösen",
+  "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichung, Lösung und Probe",
+    "text": "> **Gleichung und Lösung**\n> Eine Gleichung besteht aus zwei Termen mit einem Gleichheitszeichen dazwischen.\n> Eine Zahl ist eine **Lösung**, wenn beim Einsetzen links und rechts derselbe Wert herauskommt.\n\n**Ist x = 4 eine Lösung von 3x − 5 = 7? Und x = 2?**\n\n[[Klick]]\n\n| x | [[+]] links: 3x − 5 | [[++]] rechts | [[++]] Lösung? |\n| 4 | 3 · 4 − 5 = 7 | 7 | ja |\n| 2 | 3 · 2 − 5 = 1 | 7 | nein |\n\n[[Klick]]\n\nDieses Einsetzen heißt **Probe**. Damit kannst du jede Gleichung selbst kontrollieren, auch bei einer Schularbeit.\n\nAlle Lösungen zusammen bilden die **Lösungsmenge**. Man schreibt sie in geschwungene Klammern: L = {4}."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Waage",
+    "text": "Auf einer Waage liegen links 2 gleich schwere Pakete und 3 Gewichte zu je 1 kg. Rechts liegen 9 solche Gewichte. Die Waage ist im Gleichgewicht. **Wie schwer ist ein Paket?**\n\n[[Klick]]\n\n[[Animation glwaage]]\n\nNimmst du nur auf einer Seite etwas weg, kippt die Waage. Machst du auf beiden Seiten dasselbe, bleibt sie im Gleichgewicht.\n\n[[Klick]]\n\nHier nimmst du auf beiden Seiten 3 Gewichte weg. Dann sind 2 Pakete so schwer wie 6 kg, und ein Paket wiegt 3 kg.\n\n> **Äquivalenzumformung**\n> [[Bild mb-waage]]\n> Die Lösung bleibt gleich, wenn du auf **beiden Seiten** dasselbe machst:\n> | erlaubt | Bedingung |\n> | dasselbe addieren | keine |\n> | dasselbe subtrahieren | keine |\n> | mit derselben Zahl multiplizieren | nicht mit 0 |\n> | durch dieselbe Zahl dividieren | nicht durch 0 |\n\nZwei Gleichungen mit denselben Lösungen heißen **äquivalent**. Daher kommt der Name."
+   },
+   {
+    "typ": "text",
+    "titel": "Lösen mit dem Strich",
+    "text": "Rechts neben die Gleichung kommt ein Strich. Dahinter schreibst du, was du auf beiden Seiten machst.\n\n**Löse 3x + 5 = 20.**\n\n[[Klick]]\n\n~ 3x + 5 = 20 | − 5\n~ 3x = 15 | : 3\n~ x = 5\n\n[[Klick]]\n\n**Probe:** 3 · 5 + 5 = 20 ✓\n\n**Woher weißt du, was hinter den Strich kommt?** Schau, was bei x noch dabeisteht, und mach das Gegenteil:\n\n| bei x steht | [[+]] Gegenteil |\n| + 5 | − 5 |\n| − 7 | + 7 |\n| mal 3 | : 3 |\n| durch 4 | · 4 |\n\n[[Klick]]\n\n> **Gleichung a · x + b = c lösen**\n> | Gleichung | auf beiden Seiten |\n> | a · x + b = c | minus b |\n> | a · x = c − b | durch a |\n> | x = [[c − b | a]] | fertig |\n> In Worten: Zuerst kommt weg, was addiert oder subtrahiert wird. Danach dividierst du durch die Zahl vor x. Sie darf nicht 0 sein.\n\n**Löse 6 − 2x = 14.**\n\n[[Klick]]\n\n~ 6 − 2x = 14 | − 6\n~ −2x = 8 | : (−2)\n~ x = −4\n\nDas Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Schritt für Schritt lösen",
+    "aufgaben": [
+     "m1-gl1-loesung",
+     "m1-gl1-serie",
+     "m1-gl1-geruest",
+     "m1-gl1-kaffee"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "x auf beiden Seiten",
+    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Klammern",
+    "text": "**Löse 3 · (x − 2) = x + 8.**\n\n[[Klick]]\n\nZuerst löst du die Klammer auf, dann geht es weiter wie vorhin:\n\n~ 3 · (x − 2) = x + 8\n~ 3x − 6 = x + 8 | − x\n~ 2x − 6 = 8 | + 6\n~ 2x = 14 | : 2\n~ x = 7\n\n[[Klick]]\n\nBeim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.\n\n> **So löst du eine lineare Gleichung**\n> | Schritt | Was? |\n> | 1 | Klammern auflösen und jede Seite zusammenfassen |\n> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |\n> | 3 | durch die Zahl vor x dividieren |\n> | 4 | Probe in der ersten Gleichung |\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: x auf beiden Seiten und Klammern",
+    "aufgaben": [
+     "m1-gl2-seiten",
+     "m1-gl2-klammer",
+     "m1-gl2-minus",
+     "m1-gl2-rad"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen mit Brüchen",
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine, keine oder unendlich viele Lösungen",
+    "text": "**Welche Zahl löst 2x + 3 = 2x + 5?**\n\n[[Klick]]\n\n~ 2x + 3 = 2x + 5 | − 2x\n~ 3 = 5\n\nDas ist falsch, egal welche Zahl du für x nimmst. Die Gleichung hat **keine Lösung**. Du hast dich nicht verrechnet.\n\n[[Klick]]\n\n**Und 2 · (x + 1) = 2x + 2?**\n\n[[Klick]]\n\n~ 2x + 2 = 2x + 2 | − 2x\n~ 2 = 2\n\nDas ist immer wahr. **Jede Zahl** ist eine Lösung, also gibt es unendlich viele.\n\n> **Wie viele Lösungen gibt es?**\n> | am Ende steht | Lösungen |\n> | x = Zahl | genau eine |\n> | falsche Aussage wie 3 = 5 | keine, L = { } |\n> | wahre Aussage wie 2 = 2 | unendlich viele, jede Zahl |\n\n**Wie viele Lösungen hat 5x = 0?**\n\n[[Klick]]\n\nGenau eine, nämlich x = 0. Null ist eine ganz normale Lösung."
+   },
+   {
+    "typ": "text",
+    "titel": "Vorsicht: Das ist keine Äquivalenzumformung",
+    "text": "Jemand löst 5x = 3x so: „Ich dividiere durch x, dann steht 5 = 3 da. Also gibt es keine Lösung.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch x ist sie verloren gegangen, weil x selbst 0 sein kann. Richtig ist:\n\n~ 5x = 3x | − 3x\n~ 2x = 0 | : 2\n~ x = 0\n\n[[Klick]]\n\n| Umformung | [[+]] Warum nicht? |\n| durch x dividieren | x könnte 0 sein, dann geht eine Lösung verloren |\n| mit 0 multiplizieren | es bleibt 0 = 0, plötzlich passt jede Zahl |\n| nur eine Seite ändern | die Waage kippt |\n\n[[Klick]]\n\n**Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Brüche, Lösungsfälle und Buchstaben",
+    "aufgaben": [
+     "m1-gl3-bruch",
+     "m1-gl3-faelle",
+     "m1-gl3-aequi",
+     "m1-gl3-buchst"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| Lösung | Zahl, die beide Seiten gleich macht |\n| Probe | Lösung in die erste Gleichung einsetzen |\n| Umformen | auf beiden Seiten dasselbe: 3x + 5 = 20, minus 5, dann durch 3 |\n| x auf beiden Seiten | die kleinere Anzahl von x subtrahieren |\n| Klammern | zuerst auflösen |\n| Brüche | jeden Teil mal gemeinsamer Nenner |\n| 3 = 5 | keine Lösung |\n| 2 = 2 | jede Zahl ist Lösung |\n\n**Typische Fehler:** nur auf einer Seite rechnen; bei 6 − 2x = 14 das Minus vor 2x vergessen; beim Multiplizieren die Zahl ohne Bruch auslassen; durch x dividieren; x = 0 mit „keine Lösung“ verwechseln.\n\n**So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-gl-st-luecke",
+     "m1-gl-st-aequiv",
+     "m1-gl-st-koerper",
+     "m1-gl-st-fahrenheit",
+     "m1-gl-st-kerzen"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-textaufgaben",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.",
+  "titel": "Textaufgaben mit Gleichungen",
+  "beschr": "Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung (AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Anna, Ben und Carla teilen 90 € Trinkgeld auf. Ben bekommt doppelt so viel wie Anna. Carla bekommt um 10 € mehr als Anna. **Wie viel bekommt Anna?**\n\nSchätz zuerst: Sind es 30 €, mehr oder weniger?\n\n[[Klick]]\n\nBei 30 € für Anna bekäme Ben 60 €, und Carla ginge leer aus. Anna bekommt also weniger. Mit Probieren kommt man hier irgendwann ans Ziel:\n\n| Anna | [[+]] Ben | [[++]] Carla | [[++]] zusammen |\n| 10 € | 20 € | 20 € | 50 € |\n| 20 € | 40 € | 30 € | 90 € |\n\n[[Klick]]\n\nAnna bekommt 20 €. Mit einer Gleichung findest du so etwas ohne Probieren, auch wenn die Zahlen nicht so schön sind.\n\n**Wo kommt das bei der Matura vor?** Gleichungen aus einem Text aufstellen und ihre Lösung deuten gehört zur Grundkompetenz AG 2.2. Oft musst du nur die Gleichung hinschreiben und gar nicht ausrechnen."
+   },
+   {
+    "typ": "text",
+    "titel": "In vier Schritten zur Lösung",
+    "text": "> **So löst du eine Textaufgabe**\n> | Schritt | Was? |\n> | 1 | Schreib auf, wofür x steht, mit Einheit. |\n> | 2 | Schreib alles andere als Term mit x. |\n> | 3 | Stell die Gleichung auf. |\n> | 4 | Löse sie und mach die Probe am Text. |\n\n**Noch einmal das Trinkgeld:** 90 € für drei. Ben bekommt doppelt so viel wie Anna, Carla um 10 € mehr als Anna.\n\n[[Klick]]\n\n**Schritt 1 und 2:** x ist der Betrag für Anna in Euro.\n\n| Person | [[+]] Betrag in € |\n| Anna | x |\n| Ben | 2x |\n| Carla | x + 10 |\n\n[[Klick]]\n\n**Schritt 3:** Alle drei Beträge zusammen sind 90 €.\n\n~ x + 2x + x + 10 = 90\n\n[[Klick]]\n\n**Schritt 4:**\n\n~ 4x + 10 = 90 | − 10\n~ 4x = 80 | : 4\n~ x = 20\n\nAnna bekommt 20 €, Ben 40 € und Carla 30 €. **Probe am Text:** 20 + 40 + 30 = 90 ✓\n\n[[Klick]]\n\n**Warum die Probe am Text und nicht in der Gleichung?** Ist schon die Gleichung falsch, merkst du das nur am Text.\n\n**Tipp:** Nimm als x meistens die Größe, mit der alles andere verglichen wird. Hier ist das Anna."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Satz zur Gleichung",
+    "text": "In einem Betrieb arbeiten x Frauen und y Männer. Es sind dreimal so viele Männer wie Frauen. **Welche Gleichung stimmt: 3x = y oder 3y = x?**\n\n[[Klick]]\n\nNimm echte Zahlen: Bei 10 Frauen sind es 30 Männer. Jetzt setzt du ein:\n\n| Gleichung | [[+]] mit x = 10, y = 30 | [[++]] Stimmt? |\n| 3x = y | 3 · 10 = 30 | ja |\n| 3y = x | 3 · 30 = 90, nicht 10 | nein |\n\n[[Klick]]\n\nDas Dreifache gehört zur **kleineren** Zahl, damit beide Seiten gleich werden.\n\n> **Vergleiche als Gleichung**\n> | y ist … | Gleichung |\n> | um a größer als x | y = x + a |\n> | um a kleiner als x | y = x − a |\n> | a-mal so groß wie x | y = a · x |\n> | um 20 % größer als x | y = 1,2 · x |\n> Probe: Setz echte Zahlen ein.\n\n**Schreib als Gleichung: „y ist um 30 % kleiner als x.“**\n\n[[Klick]]\n\n~ y = 0,7 · x\n\nDen Faktor 0,7 kennst du vom Prozentrechnen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Gleichungen aufstellen",
+    "aufgaben": [
+     "m1-tx1-terme",
+     "m1-tx1-kosten",
+     "m1-tx1-betrieb",
+     "m1-tx1-preis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Alter: heute und später",
+    "text": "Ein Vater ist 40 Jahre alt, seine Tochter ist 10. **In wie vielen Jahren ist er doppelt so alt wie sie?**\n\n[[Klick]]\n\nx ist die Zahl der Jahre ab heute. Beide werden gleich viel älter:\n\n| Person | heute | [[+]] in x Jahren |\n| Vater | 40 | 40 + x |\n| Tochter | 10 | 10 + x |\n\n[[Klick]]\n\nDann ist der Vater doppelt so alt wie die Tochter. Links steht sein Alter, rechts das Doppelte von ihrem:\n\n~ 40 + x = 2 · (10 + x)\n~ 40 + x = 20 + 2x | − x\n~ 40 = 20 + x | − 20\n~ 20 = x\n\nIn 20 Jahren. **Probe:** Der Vater ist dann 60, die Tochter 30 ✓\n\nEine kleine Tabelle mit „heute“ und „später“ hilft bei allen Aufgaben, in denen sich etwas mit der Zeit ändert."
+   },
+   {
+    "typ": "text",
+    "titel": "Weg, Zeit und Geschwindigkeit",
+    "text": "Du fährst mit dem Rad 2 Stunden lang mit 15 km/h. **Wie weit kommst du?**\n\n[[Klick]]\n\n15 km/h heißt: 15 km in jeder Stunde. In 2 Stunden sind das 15 · 2 = 30 km.\n\n> **Bewegung mit gleichbleibender Geschwindigkeit**\n> [[Bild mb-weg]]\n> ~ s = v · t\n> In Worten: Weg ist Geschwindigkeit mal Zeit.\n> | gesucht | Rechnung |\n> | Weg s | v · t |\n> | Zeit t | s : v |\n> | Geschwindigkeit v | s : t |\n\n**Achte auf die Einheiten.** Bei km/h muss die Zeit in Stunden stehen:\n\n| Zeit | [[+]] in Stunden |\n| 30 min | 0,5 h |\n| 15 min | 0,25 h |\n| 20 min | [[1 | 3]] h |\n\n**Wie lange brauchst du für 6 km mit 12 km/h?**\n\n[[Klick]]\n\n~ t = 6 : 12\n~ = 0,5\n\nDas sind 0,5 Stunden, also 30 Minuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei fahren aufeinander zu",
+    "text": "Zwei Orte sind 30 km voneinander entfernt. Alex startet in A mit 18 km/h, Bea gleichzeitig in B mit 12 km/h. Sie fahren einander entgegen. **Wann treffen sie sich?**\n\n[[Klick]]\n\n[[Animation begegnung]]\n\nBeim Treffen haben beide zusammen genau die ganze Strecke zurückgelegt.\n\n[[Klick]]\n\nx ist die Fahrzeit in Stunden. Alex fährt 18x km, Bea fährt 12x km:\n\n~ 18x + 12x = 30\n~ 30x = 30 | : 30\n~ x = 1\n\nSie treffen sich nach 1 Stunde, 18 km von A entfernt.\n\n[[Klick]]\n\n**Und wenn Bea eine halbe Stunde später startet?** Dann ist sie um 0,5 Stunden kürzer unterwegs. Ihre Fahrzeit ist x − 0,5:\n\n~ 18x + 12 · (x − 0,5) = 30\n~ 18x + 12x − 6 = 30 | + 6\n~ 30x = 36 | : 30\n~ x = 1,2\n\nAlex ist 1,2 Stunden unterwegs, Bea 0,7 Stunden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Alter und Bewegung",
+    "aufgaben": [
+     "m1-tx2-alter",
+     "m1-tx2-weg",
+     "m1-tx2-treffen",
+     "m1-tx2-spaeter"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Gleichungen lesen und deuten",
+    "text": "Sechs Personen teilen sich die Miete für einen Raum, jede zahlt 40 €. Einige steigen aus, danach zahlt jede übrige Person 60 €. **Was bedeutet hier 6 · 40 = (6 − x) · 60?**\n\n[[Klick]]\n\nGeh die Gleichung Stück für Stück durch:\n\n| Teil | [[+]] Bedeutung |\n| 6 · 40 | ganze Miete vorher |\n| x | Zahl der Personen, die aussteigen |\n| 6 − x | Zahl der Personen, die bleiben |\n| (6 − x) · 60 | ganze Miete nachher |\n\n[[Klick]]\n\nDie Miete ist gleich geblieben, darum steht dazwischen ein Gleichheitszeichen. Die Lösung x = 2 heißt: Zwei Personen sind ausgestiegen.\n\n> **Lösung deuten**\n> Sag in einem Satz, wofür x steht, mit Einheit und mit den Wörtern aus dem Text.\n> Prüfe dann, ob die Zahl im Text Sinn ergibt.\n\n**Für einen Ausflug mit 130 Personen passen 50 in einen Bus. Die Gleichung 50x = 130 hat die Lösung x = 2,6. Was ist die Antwort?**\n\n[[Klick]]\n\nMan braucht 3 Busse. Die Gleichung ist richtig gelöst, aber 2,6 Busse gibt es nicht. Auch eine negative Zahl von Personen oder Stunden wäre ein Hinweis, dass etwas nicht stimmt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Gleichungen deuten",
+    "aufgaben": [
+     "m1-tx3-loewen",
+     "m1-tx3-bremsen",
+     "m1-tx3-kisten",
+     "m1-tx3-praxis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel und Beispiel |\n| x festlegen | mit Einheit: x ist der Betrag für Anna in € |\n| dreimal so viele y wie x | y = 3x |\n| um 20 % mehr als x | 1,2x |\n| in x Jahren | beide werden älter: 40 + x und 10 + x |\n| Weg | s = v · t, zum Beispiel 18 · 2 = 36 km |\n| einander entgegen | beide Wege zusammen sind die ganze Strecke |\n| später gestartet | Fahrzeit x − 0,5 |\n| deuten | Satz mit Einheit, Probe am Text |\n\n**Typische Fehler:** nicht aufschreiben, wofür x steht; „dreimal so viele“ auf die falsche Seite setzen; beim Alter nur eine Person älter werden lassen; Minuten und Stunden mischen; nach x aufhören, obwohl etwas anderes gefragt ist.\n\n**So prüfst du dich selbst:** Lies den Text noch einmal und setz dein Ergebnis in jeden Satz ein."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-tx-st-rad",
+     "m1-tx-st-gewinn",
+     "m1-tx-st-sport",
+     "m1-tx-st-luecke",
+     "m1-tx-st-konzert"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-winkel",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "titel": "Winkel, Dreiecke und Vierecke",
+  "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Satteldach steigt links und rechts gleich steil an, jeweils im Winkel von 35°. **Wie groß ist der Winkel γ oben am First?**\n\n[[Bild gm-dach]]\n\nSchätz zuerst: kleiner als 90°, genau 90° oder größer?\n\n[[Klick]]\n\nEr ist größer als 90°. Ausrechnen kannst du ihn ohne Winkelmesser, denn die drei Winkel in einem Dreieck hängen zusammen. Wie, das findest du hier heraus.\n\n**Wo kommt das bei der Matura vor?** Zu Winkeln allein gibt es kaum Aufgaben. Du brauchst sie aber für Vektoren (AG 3) und für Sinus, Cosinus und Tangens (AG 4). Dort wird vorausgesetzt, dass du Wörter wie „Hypotenuse“ oder „normal“ kennst."
+   },
+   {
+    "typ": "text",
+    "titel": "Punkte im Koordinatensystem",
+    "text": "[[Bild gm-koord]]\n\nEin Punkt hat zwei Koordinaten. **Wie kommst du vom Ursprung, also der Mitte, zum Punkt A?**\n\n[[Klick]]\n\n3 Schritte nach rechts und 2 nach oben. Man schreibt A = (3 | 2).\n\n> **Koordinaten**\n> P = (x | y): Zuerst kommt x (nach rechts oder links), dann y (nach oben oder unten).\n> Negativ heißt nach links oder nach unten.\n\n**Lies B, C und D ab.**\n\n| Punkt | [[+]] Koordinaten |\n| B | (−2 | 1) |\n| C | (−3 | −2) |\n| D | (2 | 0) |\n\n[[Klick]]\n\nD liegt auf der x-Achse, darum ist y = 0.\n\n**Ist (3 | 2) derselbe Punkt wie (2 | 3)?**\n\n[[Klick]]\n\nNein. Die Reihenfolge ist wichtig: Zuerst x, dann y."
+   },
+   {
+    "typ": "text",
+    "titel": "Winkel benennen",
+    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Größe |\n| spitz | kleiner als 90° |\n| rechter Winkel | genau 90° |\n| stumpf | zwischen 90° und 180° |\n| gestreckt | genau 180° |\n\nEinen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallel und normal",
+    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | gelesen | Bedeutung |\n| g ∥ h | g ist parallel zu h | gleiche Richtung |\n| g ⊥ h | g ist normal auf h | rechter Winkel |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Punkte und Winkel",
+    "aufgaben": [
+     "m1-wi1-punkte",
+     "m1-wi1-art",
+     "m1-wi1-schnitt",
+     "m1-wi1-zeichen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Winkelsumme im Dreieck",
+    "text": "**Kann ein Dreieck zwei rechte Winkel haben?**\n\n[[Klick]]\n\n[[Animation wsumme]]\n\nVerändere α und β. Die Summe bleibt immer 180°, egal wie das Dreieck aussieht.\n\n> **Winkelsumme im Dreieck**\n> [[Bild mb-wsum]]\n> ~ α + β + γ = 180°\n\n[[Klick]]\n\nMit zwei rechten Winkeln wären die 180° schon verbraucht. Für den dritten Winkel bliebe nichts übrig, also geht es nicht.\n\n**Und das Dach vom Anfang mit zweimal 35°?**\n\n[[Klick]]\n\n~ γ = 180° − 35° − 35°\n~ = 110°"
+   },
+   {
+    "typ": "text",
+    "titel": "Besondere Dreiecke",
+    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°."
+   },
+   {
+    "typ": "text",
+    "titel": "Namen im rechtwinkeligen Dreieck",
+    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel |\n\n**Welche der drei Seiten ist immer die längste?**\n\n[[Klick]]\n\nDie Hypotenuse. Sie liegt dem größten Winkel gegenüber.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Höhe",
+    "text": "**Wie hoch ist ein Dreieck?** Das hängt davon ab, auf welche Seite man es stellt.\n\n[[Klick]]\n\n> **Höhe**\n> [[Bild mb-hoehe]]\n> Die Höhe geht von einer Ecke aus und steht **normal** auf der gegenüberliegenden Seite.\n\n[[Klick]]\n\nZu jeder der drei Seiten gehört eine eigene Höhe. Bei einem Dreieck mit einem stumpfen Winkel kann die Höhe auch außerhalb liegen:\n\n[[Bild gm-hoehe2]]\n\nMan verlängert dann die Seite. Die Höhe bleibt der kürzeste Abstand von der Ecke zu dieser Geraden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Dreiecke",
+    "aufgaben": [
+     "m1-wi2-dritter",
+     "m1-wi2-gleich",
+     "m1-wi2-namen",
+     "m1-wi2-hoehe"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Vierecke",
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Vierecke",
+    "aufgaben": [
+     "m1-wi3-zuord",
+     "m1-wi3-para",
+     "m1-wi3-aussagen",
+     "m1-wi3-ecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Regel |\n| Punkt | zuerst x (nach rechts), dann y (nach oben) |\n| nebeneinander | zusammen 180° |\n| gegenüber | gleich groß |\n| g ∥ h | parallel, gleiche Richtung |\n| g ⊥ h | normal, rechter Winkel |\n| Dreieck | Winkelsumme 180° |\n| Viereck | Winkelsumme 360° |\n| Hypotenuse | gegenüber vom rechten Winkel, längste Seite |\n| Höhe | steht normal auf einer Seite |\n\n**Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-wi-st-aussagen",
+     "m1-wi-st-luecke",
+     "m1-wi-st-verhaeltnis",
+     "m1-wi-st-leiter",
+     "m1-wi-st-koord"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m1-flaechen",
+  "m": 1,
+  "v": 1,
+  "neu": "Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "titel": "Flächen berechnen mit Formeln",
+  "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
+   },
+   {
+    "typ": "text",
+    "titel": "Umfang und Fläche",
+    "text": "Ein Zimmer ist 5 m lang und 3 m breit. **Wie viele Meter Sesselleiste und wie viel Quadratmeter Boden brauchst du?** Die Tür lassen wir weg.\n\n[[Klick]]\n\n| Gesucht | [[+]] Rechnung |\n| Umfang (Rand) | 5 + 3 + 5 + 3 = 16 m |\n| Fläche (Boden) | 5 · 3 = 15 m² |\n\n[[Klick]]\n\n> **Rechteck**\n> [[Bild mb-recht]]\n> ~ A = a · b\n> ~ U = 2a + 2b\n> In Worten: Die Fläche ist Länge mal Breite. Der Umfang ist die Summe aller Seiten. Beim Quadrat ist b = a, also A = a².\n\n**Achte auf die Einheiten:** Beide Längen müssen in derselben Einheit stehen. Aus Metern werden Quadratmeter.\n\n**Eine Tischplatte ist 1,2 m lang und 50 cm breit. Wie groß ist sie?**\n\n[[Klick]]\n\n~ 1,2 m · 0,5 m = 0,6 m²"
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Rechteck zu den anderen Figuren",
+    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
+   },
+   {
+    "typ": "text",
+    "titel": "Parallelogramm und Dreieck",
+    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
+   },
+   {
+    "typ": "text",
+    "titel": "Trapez",
+    "text": "Ein Grundstück hat zwei parallele Seiten mit 20 m und 30 m. Ihr Abstand ist 10 m. **Wie groß ist es ungefähr?** Ein Rechteck mit 20 m Länge ist zu klein, eines mit 30 m zu groß.\n\n[[Klick]]\n\nNimm die Mitte zwischen 20 und 30, also 25 m:\n\n~ 25 · 10 = 250 m²\n\nDas ist sogar der genaue Wert.\n\n> **Fläche des Trapezes**\n> [[Bild mb-ftrap]]\n> ~ A = [[(a + c) · h | 2]]\n> In Worten: Mittelwert der beiden parallelen Seiten mal Abstand.\n\n[[Klick]]\n\nMit der Formel: (30 + 20) · 10 : 2 = 250 ✓\n\nDas Trapez kommt in M7 wieder, wenn du Flächen unter Kurven näherungsweise berechnest."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Flächen berechnen",
+    "aufgaben": [
+     "m1-fl1-zimmer",
+     "m1-fl1-para",
+     "m1-fl1-drei",
+     "m1-fl1-trap"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zusammengesetzte Flächen",
+    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
+   },
+   {
+    "typ": "text",
+    "titel": "Formeln rückwärts benutzen",
+    "text": "Ein rechteckiges Beet soll 24 m² groß werden. Es ist 6 m lang. **Wie breit muss es sein?**\n\n[[Klick]]\n\nSetz ein, was du kennst, und löse die Gleichung:\n\n~ 24 = 6 · b | : 6\n~ 4 = b\n\nDas Beet muss 4 m breit sein.\n\n**Ein Dreieck ist 20 cm² groß, die Seite c ist 8 cm lang. Wie groß ist die Höhe auf c?**\n\n[[Klick]]\n\n~ 20 = [[8 · h | 2]] | · 2\n~ 40 = 8 · h | : 8\n~ 5 = h\n\nDie Höhe ist 5 cm. Probe: 8 · 5 : 2 = 20 ✓\n\n[[Klick]]\n\n**Und ganz ohne Zahlen?** Die Schritte bleiben gleich:\n\n~ A = [[c · h | 2]] | · 2\n~ 2 · A = c · h | : c\n~ [[2 · A | c]] = h\n\nSo eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. In M2 übst du das genauer."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zusammensetzen und rückwärts rechnen",
+    "aufgaben": [
+     "m1-fl2-giebel",
+     "m1-fl2-rueck",
+     "m1-fl2-boden",
+     "m1-fl2-formel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Formeln deuten",
+    "aufgaben": [
+     "m1-fl3-aendern",
+     "m1-fl3-einheit",
+     "m1-fl3-trapez",
+     "m1-fl3-terme"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Figur | Fläche |\n| Rechteck | A = a · b |\n| Parallelogramm | A = a · h |\n| Dreieck | A = [[c · h | 2]] |\n| Trapez | A = [[(a + c) · h | 2]] |\n\n| Thema | Merke |\n| Umfang | alle Seiten zusammenzählen, Einheit m |\n| Fläche | Einheit m² |\n| Höhe | steht normal auf der Seite |\n| Seite gesucht | einsetzen und Gleichung lösen |\n| beide Seiten mal 2 | Fläche mal 4 |\n\n**Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m1-fl-st-aendern",
+     "m1-fl-st-luecke",
+     "m1-fl-st-rahmen",
+     "m1-fl-st-grund",
+     "m1-fl-st-garten"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-potenzen",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Potenzen, Rechenregeln mit Animation, Hochzahl 0 und negative Hochzahlen.",
+  "titel": "Potenzen",
+  "beschr": "Potenz als Kurzschreibweise, Rechenregeln entdecken, Hochzahl 0, negative Hochzahlen (AG 2.1, Basis für FA 3 und FA 5). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Du faltest ein Blatt Papier in der Mitte, dann noch einmal und noch einmal. **Wie viele Lagen hat es nach 10 Mal Falten?** Schätz zuerst.\n\n[[Klick]]\n\n| Falten | [[+]] Rechnung | [[++]] Lagen |\n| 1-mal | 2 | 2 |\n| 2-mal | 2 · 2 | 4 |\n| 3-mal | 2 · 2 · 2 | 8 |\n| 10-mal | 2 · 2 · … · 2 | 1 024 |\n\n[[Klick]]\n\nSchon über tausend. Damit man nicht zehnmal die 2 schreiben muss, gibt es eine kurze Schreibweise: 2¹⁰.\n\n**Wo kommt das bei der Matura vor?** Terme mit Potenzen gehören zu AG 2.1. Später brauchst du sie für Potenzfunktionen (FA 3) und für Exponentialfunktionen (FA 5), also für Zinsen, Bakterien und radioaktiven Zerfall."
+   },
+   {
+    "typ": "text",
+    "titel": "Was ist eine Potenz?",
+    "text": "> **Potenz**\n> ~ a⁴ = a · a · a · a\n> a ist die **Basis**, 4 ist die **Hochzahl** (Exponent).\n> In Worten: Die Hochzahl sagt, wie oft a als Faktor vorkommt.\n\n**Wie groß ist 2³: 6 oder 8?**\n\n[[Klick]]\n\n2³ = 2 · 2 · 2 = 8. Die Zahl 6 wäre 2 · 3, also 2 + 2 + 2.\n\n[[Klick]]\n\n**Und bei negativen Zahlen?**\n\n| Potenz | [[+]] ausgeschrieben | [[++]] Wert |\n| (−2)³ | (−2) · (−2) · (−2) | −8 |\n| (−2)² | (−2) · (−2) | 4 |\n| −2² | −(2 · 2) | −4 |\n\n[[Klick]]\n\nGerade Hochzahl: Die Minus heben sich paarweise auf. Ungerade Hochzahl: Ein Minus bleibt übrig. Ohne Klammer gehört das Minus nicht zur Basis."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Potenzen lesen",
+    "aufgaben": [
+     "m2-pt1-werte",
+     "m2-pt1-schreib",
+     "m2-pt1-minus"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Multiplizieren",
+    "text": "**Wie schreibt man 2³ · 2² als eine einzige Potenz?**\n\n[[Klick]]\n\n[[Animation potkette]]\n\n~ 2³ · 2² = (2 · 2 · 2) · (2 · 2)\n~ = 2⁵\n\n> **Gleiche Basis multiplizieren**\n> ~ aᵐ · aⁿ = aᵐ⁺ⁿ\n> In Worten: Die Hochzahlen werden addiert, die Basis bleibt gleich.\n\n[[Klick]]\n\n**Geht das auch bei 2³ · 5²?**\n\n[[Klick]]\n\nNein, die Basis ist verschieden. Hier rechnet man einfach aus: 8 · 25 = 200.\n\n**Und bei a³ + a²?**\n\n[[Klick]]\n\nAuch nicht. Die Regel gilt nur für „mal“. Probe mit a = 2: 8 + 4 = 12, aber 2⁵ = 32."
+   },
+   {
+    "typ": "text",
+    "titel": "Dividieren",
+    "text": "**Was bleibt übrig, wenn man 2⁵ durch 2³ dividiert?**\n\n[[Klick]]\n\n~ [[2⁵ | 2³]] = [[2 · 2 · 2 · 2 · 2 | 2 · 2 · 2]]\n~ = 2 · 2\n~ = 2²\n\nDrei Faktoren werden gekürzt.\n\n> **Gleiche Basis dividieren**\n> ~ [[aᵐ | aⁿ]] = aᵐ⁻ⁿ\n> In Worten: Hochzahl oben minus Hochzahl unten. Dabei darf a nicht 0 sein.\n\nProbier in der Animation oben „Dividieren“ aus. Stell zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5."
+   },
+   {
+    "typ": "text",
+    "titel": "Hochzahl 0 und negative Hochzahlen",
+    "text": "**Was könnte 2⁰ sein?** Schau dir die Reihe an. In jedem Schritt wird durch 2 dividiert:\n\n| Potenz | [[+]] Wert |\n| 2³ | 8 |\n| 2² | 4 |\n| 2¹ | 2 |\n| 2⁰ | 1 |\n| 2⁻¹ | [[1 | 2]] |\n| 2⁻² | [[1 | 4]] |\n\n[[Klick]]\n\n2⁰ ist also 1 und nicht 0. Danach geht es mit Brüchen weiter.\n\n> **Hochzahl 0 und negative Hochzahlen**\n> ~ a⁰ = 1\n> ~ a⁻ⁿ = [[1 | aⁿ]]\n> In Worten: Das Minus in der Hochzahl heißt „1 durch“. Dabei darf a nicht 0 sein.\n\n[[Klick]]\n\n**Ist 2⁻³ eine negative Zahl?**\n\n[[Klick]]\n\nNein. 2⁻³ = [[1 | 8]] = 0,125. Die Zahl ist klein, aber positiv.\n\n**Und ein Bruch hoch −1?**\n\n[[Klick]]\n\nZähler und Nenner tauschen: ([[2 | 3]])⁻¹ = [[3 | 2]]. Das ist der Kehrwert."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Multiplizieren und dividieren",
+    "aufgaben": [
+     "m2-pt2-hoch",
+     "m2-pt2-negativ",
+     "m2-pt2-reihe",
+     "m2-pt2-fehler"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Potenz einer Potenz, Produkt und Bruch",
+    "text": "**Was ist (2³)²?**\n\n[[Klick]]\n\nDas Quadrat heißt „zweimal als Faktor“:\n\n~ (2³)² = 2³ · 2³\n~ = 2⁶\n\n> **Potenz einer Potenz**\n> ~ (aᵐ)ⁿ = a[[^m · n]]\n> In Worten: Die Hochzahlen werden multipliziert.\n\n[[Klick]]\n\n**Und wenn in der Klammer ein Produkt steht, wie bei (3x)²?**\n\n[[Klick]]\n\n~ (3x)² = 3x · 3x\n~ = 9x²\n\n> **Produkt und Bruch**\n> ~ (a · b)ⁿ = aⁿ · bⁿ\n> ~ ([[a | b]])ⁿ = [[aⁿ | bⁿ]]\n> In Worten: Die Hochzahl gilt für jeden Faktor, auch für die Zahl davor.\n\n[[Klick]]\n\n**Achtung bei plus:** (3 + 4)² = 7² = 49, aber 3² + 4² = 25. Bei einer Summe darf man die Hochzahl nicht aufteilen. Wie es dort geht, lernst du bei den binomischen Formeln."
+   },
+   {
+    "typ": "text",
+    "titel": "Alles zusammen",
+    "text": "**Vereinfache [[a⁵ · a² | a³]].** Welche Regel kommt zuerst?\n\n[[Klick]]\n\nZuerst oben zusammenfassen, dann dividieren:\n\n~ [[a⁵ · a² | a³]] = [[a⁷ | a³]]\n~ = a⁴\n\n**Und mit negativer Hochzahl: (x²)³ · x⁻⁴?**\n\n[[Klick]]\n\n~ (x²)³ · x⁻⁴ = x⁶ · x⁻⁴\n~ = x²\n\n**Mit zwei Variablen: (a² · b⁻¹)³?**\n\n[[Klick]]\n\nJeder Faktor bekommt die Hochzahl 3:\n\n~ (a² · b⁻¹)³ = a⁶ · b⁻³\n~ = [[a⁶ | b³]]\n\n**Tipp:** Bist du unsicher, setz überall a = 2 ein. Links und rechts muss dasselbe herauskommen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Regeln verbinden",
+    "aufgaben": [
+     "m2-pt3-geruest",
+     "m2-pt3-klammer",
+     "m2-pt3-zuord",
+     "m2-pt3-bruecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Regel | Beispiel |\n| aᵐ · aⁿ = aᵐ⁺ⁿ | 2³ · 2² = 2⁵ |\n| [[aᵐ | aⁿ]] = aᵐ⁻ⁿ | [[2⁵ | 2³]] = 2² |\n| (aᵐ)ⁿ = a[[^m · n]] | (2³)² = 2⁶ |\n| (a · b)ⁿ = aⁿ · bⁿ | (3x)² = 9x² |\n| a⁰ = 1 | 5⁰ = 1 |\n| a⁻ⁿ = [[1 | aⁿ]] | 2⁻³ = [[1 | 8]] |\n\n**Typische Fehler:** 2³ = 6 rechnen; bei „mal“ die Hochzahlen multiplizieren; bei „plus“ die Hochzahlen addieren; a⁰ = 0 setzen; 2⁻³ für eine negative Zahl halten; bei (3x)² die 3 nicht quadrieren."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-pt-st-regeln",
+     "m2-pt-st-luecke",
+     "m2-pt-st-matura",
+     "m2-pt-st-falten",
+     "m2-pt-st-wuerfel"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-zehner",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "titel": "Zehnerpotenzen und Einheiten",
+  "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "In den Nachrichten hört man: „Der Staat hat 400 Milliarden Euro Schulden.“ Österreich hat rund 9 Millionen Einwohnerinnen und Einwohner. **Sind das pro Person eher 4 400 €, 44 000 € oder 440 000 €?** Die Zahlen sind gerundet.\n\n[[Klick]]\n\nMit so vielen Nullen verzählt man sich leicht. Mit Zehnerpotenzen geht es bequem:\n\n| Zahl | als Zehnerpotenz |\n| 400 Milliarden | 4 · 10¹¹ |\n| 9 Millionen | 9 · 10⁶ |\n\n[[Klick]]\n\nMan dividiert zuerst die Zahlen, dann die Zehnerpotenzen: 4 : 9 ≈ 0,44 und 10¹¹ : 10⁶ = 10⁵. Das sind rund **44 000 €** pro Person.\n\n**Wo kommt das bei der Matura vor?** Sehr große und sehr kleine Zahlen und Einheiten kommen in vielen Textaufgaben vor, etwa bei Molekülen oder Satelliten (AG 2.1). Der Taschenrechner zeigt sie ebenfalls als Zehnerpotenz an."
+   },
+   {
+    "typ": "text",
+    "titel": "Zehnerpotenzen lesen",
+    "text": "| Zahl | Potenz | Name |\n| 1 000 | 10³ | tausend |\n| 1 000 000 | 10⁶ | Million |\n| 1 000 000 000 | 10⁹ | Milliarde |\n| 1 mit 12 Nullen | 10¹² | Billion |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nSie ist gleich der Zahl der Nullen.\n\n**Und bei kleinen Zahlen?**\n\n| Zahl | [[+]] Potenz | Name |\n| 0,1 | 10⁻¹ | Zehntel |\n| 0,01 | 10⁻² | Hundertstel |\n| 0,001 | 10⁻³ | Tausendstel |\n\n[[Klick]]\n\nHier sagt die Hochzahl, an welcher Stelle nach dem Komma die 1 steht.\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
+   },
+   {
+    "typ": "text",
+    "titel": "Gleitkommadarstellung",
+    "text": "Das Licht legt in einer Sekunde rund 300 000 000 m zurück. **Wie schreibt man das kürzer?**\n\n[[Klick]]\n\n~ 300 000 000 = 3 · 100 000 000\n~ = 3 · 10⁸\n\n[[Klick]]\n\n**Und 45 000?** Schieb das Komma so weit, bis genau eine Ziffer davor steht:\n\n[[Bild gleit-gross]]\n\nDas Komma wandert 4 Stellen nach links, also 45 000 = 4,5 · 10⁴.\n\n[[Klick]]\n\n**Und 0,00032?**\n\n[[Bild gleit-klein]]\n\nHier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.\n\n[[Klick]]\n\n> **Gleitkommadarstellung**\n> ~ z = a · 10ᵏ\n> a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0. Die Hochzahl k ist eine ganze Zahl.\n> Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.\n\n**Ist 45 · 10³ auch richtig?**\n\n[[Klick]]\n\nDer Wert stimmt, aber es ist keine Gleitkommadarstellung, weil vor dem Komma zwei Ziffern stehen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Zahlen umschreiben",
+    "aufgaben": [
+     "m2-zp1-potenz",
+     "m2-zp1-gleit",
+     "m2-zp1-zurueck",
+     "m2-zp1-richtig"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Zehnerpotenzen",
+    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ 20 · 10⁵ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die 2, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen: bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
+   },
+   {
+    "typ": "text",
+    "titel": "Milli, Kilo, Mega",
+    "text": "**Wie viele Meter sind 3 km, und wie viele sind 5 mm?**\n\n[[Klick]]\n\n3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Die Vorsilbe steht für eine Zehnerpotenz:\n\n| Vorsilbe | Zeichen | Faktor |\n| Giga | G | 10⁹ |\n| Mega | M | 10⁶ |\n| Kilo | k | 10³ |\n| Milli | m | 10⁻³ |\n| Mikro | μ | 10⁻⁶ |\n| Nano | n | 10⁻⁹ |\n\n[[Klick]]\n\n**Wie viele Fotos mit 4 MB passen auf einen Stick mit 64 GB?** (MB und GB sind Megabyte und Gigabyte.)\n\n[[Klick]]\n\n~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³\n~ = 16 000\n\n**Dazu noch zwei Vorsilben aus dem Alltag:** Dezi heißt Zehntel (1 dm = 0,1 m), Zenti heißt Hundertstel (1 cm = 0,01 m)."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Rechnen und Vorsilben",
+    "aufgaben": [
+     "m2-zp2-rechnen",
+     "m2-zp2-vorsilben",
+     "m2-zp2-daten",
+     "m2-zp2-ordnen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Flächeneinheiten",
+    "text": "1 m sind 10 dm. **Sind dann 1 m² auch 10 dm²?**\n\n[[Klick]]\n\n[[Bild eh-flaeche]]\n\nNein. In 1 m² passen 10 Reihen mit je 10 Quadraten:\n\n~ 1 m² = 10 dm · 10 dm\n~ = 100 dm²\n\n> **Flächeneinheiten**\n> Von einer Einheit zur nächsten ist der Faktor **100**.\n> ~ 1 m² = 100 dm² = 10 000 cm²\n> Für Grundstücke: 1 Ar = 100 m², 1 Hektar = 10 000 m², 1 km² = 100 Hektar\n\n**Wie viele m² hat ein Acker mit 2,5 Hektar?**\n\n[[Klick]]\n\n2,5 · 10 000 = 25 000 m²"
+   },
+   {
+    "typ": "text",
+    "titel": "Raumeinheiten",
+    "text": "**Und wie viele Würfel mit 1 dm Kantenlänge passen in 1 m³?**\n\n[[Klick]]\n\n[[Bild eh-wuerfel]]\n\n10 nebeneinander, 10 hintereinander, 10 übereinander:\n\n~ 1 m³ = 10 · 10 · 10 dm³\n~ = 1 000 dm³\n\n> **Raumeinheiten**\n> Von einer Einheit zur nächsten ist der Faktor **1 000**.\n> ~ 1 m³ = 1 000 dm³\n> ~ 1 dm³ = 1 000 cm³\n> 1 Liter ist genau 1 dm³, 1 Milliliter ist genau 1 cm³.\n\n[[Klick]]\n\n**Ein Haushalt verbraucht 120 m³ Wasser im Jahr. Wie viele Liter sind das?**\n\n[[Klick]]\n\n120 · 1 000 = 120 000 Liter\n\n[[Klick]]\n\n**Überblick:**\n\n| | Schritt | Zahl der Nullen |\n| Länge | 10 | 1 |\n| Fläche | 100 | 2 |\n| Raum | 1 000 | 3 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Flächen und Raum",
+    "aufgaben": [
+     "m2-zp3-flaeche",
+     "m2-zp3-raum",
+     "m2-zp3-aussagen",
+     "m2-zp3-regen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Thema | Merke |\n| 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |\n| Gleitkomma | a · 10ᵏ, eine Ziffer vor dem Komma |\n| 0,001 | 10⁻³ |\n| mal, durch | Zahlen und Potenzen getrennt |\n| k, M, G | 10³, 10⁶, 10⁹ |\n| m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |\n| 1 m² | 100 dm² = 10 000 cm² |\n| 1 m³ | 1 000 dm³ = 1 000 Liter |\n\n**Typische Fehler:** bei 0,00032 nur die Nullen nach dem Komma zählen; bei 45 · 10³ das Komma vergessen; 1 m² mit 100 cm² gleichsetzen; „billion“ mit Billion übersetzen; beim Addieren die Hochzahlen addieren.\n\n**Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-zp-st-gleit",
+     "m2-zp-st-luecke",
+     "m2-zp-st-wasser",
+     "m2-zp-st-haar",
+     "m2-zp-st-stausee"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-wurzeln",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Quadratwurzel, n-te Wurzel, Hochzahl als Bruch.",
+  "titel": "Wurzeln und Hochzahlen als Bruch",
+  "beschr": "Kurzer Lernpfad: Quadratwurzel, dritte Wurzel, Wurzel als Potenz (AG 1.2, AG 2.1). Selbsttest mit Aufgaben aus dem Aufgabenpool. Etwa 45 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein quadratischer Garten ist 64 m² groß. **Wie lang ist eine Seite?**\n\n[[Klick]]\n\n8 m, denn 8 · 8 = 64.\n\n**Und wenn er 50 m² groß ist?** Schätz zuerst.\n\n[[Klick]]\n\n7 · 7 = 49 ist etwas zu klein, 8 · 8 = 64 viel zu groß. Die Seite ist also ein bisschen länger als 7 m. Die genaue Zahl heißt **Wurzel aus 50**, geschrieben √50.\n\n**Wo kommt das bei der Matura vor?** Wurzeln stehen in vielen Formeln (AG 2.1). In M3 brauchst du sie für quadratische Gleichungen. Terme wie x[[^2/3]] gehören zu AG 1.2."
+   },
+   {
+    "typ": "text",
+    "titel": "Die Quadratwurzel",
+    "text": "> **Quadratwurzel**\n> [[Bild mb-wurzel]]\n> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.\n> ~ √a · √a = a\n> √a ist nie negativ, und auch a darf nicht negativ sein.\n\n**Wie viel ist √81, √1 und √0,25?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| √81 | 9 | 9 · 9 = 81 |\n| √1 | 1 | 1 · 1 = 1 |\n| √0,25 | 0,5 | 0,5 · 0,5 = 0,25 |\n\n[[Klick]]\n\n**Und √(−9)? Ist das −3?**\n\n[[Klick]]\n\nNein, denn (−3) · (−3) = +9. Mit den Zahlen, die du kennst, geht das nicht.\n\n**Ist √25 gleich 5 oder gleich −5?**\n\n[[Klick]]\n\n√25 = 5. Die Wurzel ist immer die positive Zahl. Die Gleichung x² = 25 hat dagegen zwei Lösungen: 5 und −5."
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit Wurzeln",
+    "text": "**Ist √4 · √9 dasselbe wie √36?**\n\n[[Klick]]\n\n2 · 3 = 6 und √36 = 6. Es stimmt.\n\n**Und ist √9 + √16 dasselbe wie √25?**\n\n[[Klick]]\n\n3 + 4 = 7, aber √25 = 5. Bei plus geht es nicht!\n\n> **Rechenregeln für Wurzeln** (a ≥ 0, b > 0)\n> ~ √a · √b = √(a · b)\n> ~ [[√a | √b]] = √([[a | b]])\n> Nur bei mal und durch, nie bei plus und minus.\n\n[[Klick]]\n\n**Das hilft beim Vereinfachen:** √12 = √(4 · 3) = √4 · √3 = 2 · √3.\n\n**Und √50?**\n\n[[Klick]]\n\n~ √50 = √(25 · 2)\n~ = 5 · √2"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Quadratwurzeln",
+    "aufgaben": [
+     "m2-wu1-werte",
+     "m2-wu1-zwischen",
+     "m2-wu1-regeln"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Dritte Wurzel und n-te Wurzel",
+    "text": "Ein würfelförmiger Tank fasst 27 m³. **Wie lang ist eine Kante?**\n\n[[Klick]]\n\n3 m, denn 3 · 3 · 3 = 27. Man nennt 3 die **dritte Wurzel** aus 27 und schreibt ³√27 = 3.\n\n> **n-te Wurzel**\n> [[Bild mb-wurzel3]]\n> ⁿ√a ist die Zahl, die n-mal mit sich selbst multipliziert a ergibt (a ≥ 0).\n> Bei der Quadratwurzel lässt man die 2 weg: √a = ²√a.\n\n**Wie viel ist ³√8, ³√1000 und ⁴√16?**\n\n[[Klick]]\n\n| Wurzel | [[+]] Wert | [[++]] Probe |\n| ³√8 | 2 | 2 · 2 · 2 = 8 |\n| ³√1000 | 10 | 10 · 10 · 10 = 1 000 |\n| ⁴√16 | 2 | 2 · 2 · 2 · 2 = 16 |\n\nWurzelziehen macht das Potenzieren also rückgängig."
+   },
+   {
+    "typ": "text",
+    "titel": "Ein Bruch als Hochzahl",
+    "text": "**Was könnte 9[[^1/2]] sein?** Nimm die Regel „Hochzahlen multiplizieren“:\n\n[[Klick]]\n\n~ (9[[^1/2]])² = 9[[^1/2 · 2]]\n~ = 9¹\n~ = 9\n\nDie Zahl 9[[^1/2]] ergibt also quadriert 9. Das ist die Wurzel: 9[[^1/2]] = √9 = 3.\n\n[[Klick]]\n\n**Und 8[[^2/3]]?**\n\n[[Klick]]\n\nDer Nenner 3 heißt dritte Wurzel, der Zähler 2 heißt hoch 2:\n\n~ 8[[^2/3]] = (³√8)²\n~ = 2²\n~ = 4\n\n> **Bruch als Hochzahl** (a > 0)\n> ~ a[[^1/n]] = ⁿ√a\n> ~ a[[^m/n]] = ⁿ√(aᵐ)\n> In Worten: Der Nenner sagt, welche Wurzel. Der Zähler ist die Hochzahl.\n\n[[Klick]]\n\nAlle Rechenregeln für Potenzen gelten weiter:\n\n~ x · x[[^1/2]] = x[[^1 + 1/2]]\n~ = x[[^3/2]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Wurzel und Potenz",
+    "aufgaben": [
+     "m2-wu2-nte",
+     "m2-wu2-hoch",
+     "m2-wu2-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "| Regel | Beispiel |\n| √a · √a = a | √81 = 9 |\n| √a · √b = √(a · b) | √4 · √9 = √36 |\n| ³√a | ³√27 = 3 |\n| a[[^1/n]] = ⁿ√a | 9[[^1/2]] = 3 |\n| a[[^m/n]] = ⁿ√(aᵐ) | 8[[^2/3]] = 4 |\n\n**Typische Fehler:** √(9 + 16) = 3 + 4 rechnen; durch 2 dividieren statt die Wurzel ziehen; √25 = −5 schreiben; Zähler und Nenner der Hochzahl verwechseln.\n\n**Am Computer:** In GeoGebra und am TI-Nspire tippst du 8^(2/3). Vergiss die Klammer um den Bruch nicht, sonst wird 8² : 3 gerechnet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-wu-st-aussagen",
+     "m2-wu-st-luecke",
+     "m2-wu-st-matura",
+     "m2-wu-st-gold",
+     "m2-wu-st-fall"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-reell",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: irrationale Zahlen (Animation), reelle Zahlen, Ausblick auf komplexe Zahlen, vier Aufgaben aus dem Aufgabenpool.",
+  "titel": "Reelle und komplexe Zahlen",
+  "beschr": "Irrationale Zahlen, ℝ als lückenlose Zahlengerade, warum es ℂ gibt, Zahlen allen Mengen zuordnen (AG 1.1). Selbsttest mit Aufgaben der Matura. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Taschenrechner zeigt für √2 die Zahl 1,414213562. **Ist das der genaue Wert?** Schau auf die letzte Ziffer und überleg, was beim Quadrieren herauskommt.\n\n[[Klick]]\n\nNein. Die letzte Ziffer ist 2, und 2 · 2 = 4. Das Quadrat endet also auf 4 und kann nicht genau 2 sein. Der Taschenrechner hat gerundet.\n\nWas für eine Zahl ist √2 dann? Und gibt es auch √(−1)? Darum geht es hier.\n\n**Wo kommt das bei der Matura vor?** AG 1.1 verlangt, dass du Zahlen den Mengen ℕ, ℤ, ℚ, ℝ und ℂ zuordnen kannst. Dazu gibt es sehr oft eine Typ-1-Aufgabe."
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlen, die kein Bruch sind",
+    "text": "In M1 hast du ℕ, ℤ und ℚ kennengelernt. Kurz zur Erinnerung:\n\n| Menge | Zahlen |\n| ℕ | 0, 1, 2, 3, … |\n| ℤ | …, −2, −1, 0, 1, 2, … |\n| ℚ | alle Brüche ganzer Zahlen |\n\nRationale Zahlen haben immer eine endliche oder eine periodische Dezimaldarstellung.\n\n**Wo liegt √2?** Probier es mit Zahlen, die immer näher kommen:\n\n[[Klick]]\n\n[[Animation wurzelzoom]]\n\n[[Klick]]\n\nMan kommt beliebig nahe heran, trifft √2 aber nie genau. Die Dezimaldarstellung 1,41421356… endet nie und wird nie periodisch. √2 ist also **keine** rationale Zahl.\n\n> **Irrationale Zahlen**\n> Zahlen mit unendlicher, nicht periodischer Dezimaldarstellung heißen **irrational**. Man kann sie nicht als Bruch zweier ganzer Zahlen schreiben.\n> Beispiele: √2, √3, √5 und π"
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Wurzeln sind irrational?",
+    "text": "**Sind √9, √10 und √0,25 irrational?**\n\n[[Klick]]\n\n| Zahl | [[+]] Wert | [[++]] rational? |\n| √9 | 3 | ja |\n| √10 | 3,1622… | nein |\n| √0,25 | 0,5 | ja |\n\n[[Klick]]\n\nBei natürlichen Zahlen ist es einfach: Ist die Zahl unter der Wurzel eine **Quadratzahl** (0, 1, 4, 9, 16, 25, …), kommt eine natürliche Zahl heraus. Sonst ist die Wurzel irrational.\n\n**Und −√36?**\n\n[[Klick]]\n\n√36 = 6, also ist −√36 = −6 eine ganze Zahl. Rechne zuerst aus, bevor du zuordnest.\n\n**Und √([[9 | 4]])?**\n\n[[Klick]]\n\n[[3 | 2]] · [[3 | 2]] = [[9 | 4]], also ist die Wurzel gleich [[3 | 2]] und damit rational."
+   },
+   {
+    "typ": "text",
+    "titel": "Die reellen Zahlen",
+    "text": "**Was kommt heraus, wenn man alle rationalen und alle irrationalen Zahlen zusammennimmt?**\n\n[[Klick]]\n\n[[Bild rk-gerade]]\n\n> **Reelle Zahlen ℝ**\n> ℝ besteht aus allen rationalen und allen irrationalen Zahlen.\n> In Worten: Zu jedem Punkt auf der Zahlengeraden gehört genau eine reelle Zahl. Es gibt keine Lücken.\n\n[[Klick]]\n\n**Liegt 0,333… in ℝ?**\n\n[[Klick]]\n\nJa. 0,333… = [[1 | 3]] ist rational, und jede rationale Zahl ist auch reell. Reell heißt also nicht „irrational“."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Rational oder irrational?",
+    "aufgaben": [
+     "m2-rk1-erkennen",
+     "m2-rk1-menge",
+     "m2-rk1-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Wozu noch mehr Zahlen?",
+    "text": "Zu jeder Menge gab es eine Gleichung, die sich nicht lösen ließ. Dann hat man neue Zahlen dazugenommen:\n\n| Gleichung | [[+]] Lösung | [[++]] neu |\n| x + 5 = 2 | −3 | ℤ |\n| 2x = 1 | [[1 | 2]] | ℚ |\n| x · x = 2, x > 0 | √2 | ℝ |\n| x · x = −1 | ? | ? |\n\n**Kann eine reelle Zahl mit sich selbst multipliziert −1 ergeben?**\n\n[[Klick]]\n\nNein. Plus mal plus ist plus, und minus mal minus ist auch plus. Ein Quadrat ist in ℝ nie negativ.\n\n[[Klick]]\n\nMan hat darum eine neue Zahl erfunden, die **imaginäre Einheit** i. Für sie gilt:\n\n~ i · i = −1\n\n> **Komplexe Zahlen ℂ**\n> Eine komplexe Zahl hat die Form a + b · i, wobei a und b reelle Zahlen sind.\n> Beispiele: 3 + 2i, −i, und auch 5 = 5 + 0 · i\n> Wurzeln aus negativen Zahlen liegen in ℂ, aber nicht in ℝ.\n\n**Was ist √(−9)?**\n\n[[Klick]]\n\n√(−9) = 3i, denn 3i · 3i = 9 · i · i = −9."
+   },
+   {
+    "typ": "text",
+    "titel": "Alle Zahlenmengen im Überblick",
+    "text": "> **Die Zahlenmengen liegen ineinander**\n> [[Bild mb-rk]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ ⊂ ℂ\n> In Worten: Jede Menge ist in der nächsten ganz enthalten.\n\n**In welchen Mengen liegt −4?**\n\n[[Klick]]\n\nIn ℤ, ℚ, ℝ und ℂ, aber nicht in ℕ.\n\n**Stimmt „Jede reelle Zahl ist eine rationale Zahl“?**\n\n[[Klick]]\n\nNein, √2 ist ein Gegenbeispiel. Umgekehrt stimmt es: Jede rationale Zahl ist eine reelle Zahl.\n\n[[Klick]]\n\n**So gehst du bei „2 aus 5“ vor:**\n\n| Schritt | Was? |\n| 1 | Zahl ausrechnen, wenn möglich: −√100 = −10 |\n| 2 | kleinste Menge suchen: ℤ |\n| 3 | Alle Mengen darüber gelten auch: ℚ, ℝ, ℂ |\n| 4 | „Jede …“: Such ein Gegenbeispiel. |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Alle Mengen",
+    "aufgaben": [
+     "m2-rk2-wurzeln",
+     "m2-rk2-kleinste",
+     "m2-rk2-jede",
+     "m2-rk2-menge"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Für Interessierte: Wo liegt i?",
+    "text": "Dieser Schritt ist freiwillig. Auf der Zahlengeraden ist kein Platz mehr, denn sie hat keine Lücken. **Wo könnte man i einzeichnen?**\n\n[[Klick]]\n\nÜber der Zahlengeraden! Man braucht eine zweite Achse:\n\n[[Bild rk-ebene]]\n\nWaagrecht liegen die reellen Zahlen, senkrecht die Vielfachen von i. Jeder Punkt der Ebene ist eine komplexe Zahl. Der Punkt z ist 3 + 2i.\n\nGebraucht werden komplexe Zahlen zum Beispiel in der Elektrotechnik, um Wechselstrom zu berechnen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild mb-rk]]\n\n| Menge | Kennzeichen |\n| ℚ | Bruch; endlich oder periodisch |\n| irrational | unendlich, nicht periodisch: √2, π |\n| ℝ | alle Punkte der Zahlengeraden |\n| ℂ | auch √(−1) = i |\n\n**Typische Fehler:** jede Wurzel für irrational halten; −√100 nicht ausrechnen; glauben, dass reelle Zahlen nicht rational sein können; √(−4) für −2 halten; 0,333… für irrational halten, weil die Zahl nicht endet."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-rk-st-1268",
+     "m2-rk-st-758",
+     "m2-rk-st-566",
+     "m2-rk-st-luecke",
+     "m2-rk-st-tisch"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-binome",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: die drei binomischen Formeln als Flächen (Animationen), Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.",
+  "titel": "Klammern und binomische Formeln",
+  "beschr": "Klammer mal Klammer, die drei binomischen Formeln aus Flächenbildern, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). Auch ohne Taschenrechner. Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein quadratischer Raum ist 10 m lang und 10 m breit. Er wird in beide Richtungen um 3 m größer.\n\n[[Bild bi-raum]]\n\nJemand sagt: „Dann kommen 3² = 9 Quadratmeter dazu.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. Der neue Raum hat 13 · 13 = 169 m². Es kommen 69 m² dazu, weil auch zwei lange Streifen dabei sind.\n\n(10 + 3)² ist also nicht 10² + 3². Wie man solche Klammern richtig auflöst, lernst du hier.\n\n**Wo kommt das bei der Matura vor?** AG 1.2 und AG 2.1 verlangen, dass du Terme umformst und gleichwertige Terme erkennst. Du brauchst es auch für quadratische Gleichungen und Funktionen ab M3."
+   },
+   {
+    "typ": "text",
+    "titel": "Klammer mal Klammer",
+    "text": "Aus M1 kennst du: 3 · (x + 4) = 3x + 12. **Und was ist (x + 3) · (x + 2)?** Stell dir ein Rechteck mit diesen beiden Seiten vor.\n\n[[Klick]]\n\n[[Bild bi-zahl]]\n\nDas Rechteck hat vier Teile. Alle vier zusammen ergeben die ganze Fläche:\n\n~ (x + 3) · (x + 2) = x² + 2x + 3x + 6\n~ = x² + 5x + 6\n\n[[Klick]]\n\n> **Klammer mal Klammer**\n> [[Bild mb-kk]]\n> ~ (a + b) · (c + d) = a·c + a·d + b·c + b·d\n> In Worten: Jeder Teil der ersten Klammer wird mit jedem Teil der zweiten Klammer multipliziert."
+   },
+   {
+    "typ": "text",
+    "titel": "Mit Minus rechnen",
+    "text": "Das Rechenzeichen gehört zur Zahl dahinter. **Multipliziere (x − 4) · (x + 6) aus.**\n\n[[Klick]]\n\n| Rechnung | [[+]] Ergebnis |\n| x · x | x² |\n| x · 6 | +6x |\n| −4 · x | −4x |\n| −4 · 6 | −24 |\n\n[[Klick]]\n\n~ (x − 4) · (x + 6) = x² + 6x − 4x − 24\n~ = x² + 2x − 24\n\n[[Klick]]\n\n**Mach die Probe mit x = 10:** Links steht 6 · 16 = 96. Rechts steht 100 + 20 − 24 = 96. ✓\n\nSo eine Probe geht schnell und deckt fast jeden Fehler auf."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Klammern ausmultiplizieren",
+    "aufgaben": [
+     "m2-bi1-geruest",
+     "m2-bi1-serie",
+     "m2-bi1-fehler"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Klammer zum Quadrat",
+    "text": "Zurück zum Raum. Jetzt mit Buchstaben: Aus der Seite a wird a + b. **Wie groß ist (a + b)²?**\n\n[[Klick]]\n\n[[Animation binplus]]\n\n[[Klick]]\n\n> **Erste binomische Formel**\n> [[Bild mb-bplus]]\n> ~ (a + b)² = a² + 2ab + b²\n> In Worten: Quadrat des Ersten, plus zweimal Erstes mal Zweites, plus Quadrat des Zweiten.\n\n**Berechne (x + 5)².**\n\n[[Klick]]\n\nHier ist a = x und b = 5:\n\n~ (x + 5)² = x² + 2 · x · 5 + 5²\n~ = x² + 10x + 25"
+   },
+   {
+    "typ": "text",
+    "titel": "Und mit Minus?",
+    "text": "**Was ist (a − b)²?** Überleg zuerst: Kommt am Ende +b² oder −b² heraus?\n\n[[Klick]]\n\n[[Animation binminus]]\n\n[[Klick]]\n\n> **Zweite binomische Formel**\n> [[Bild mb-bminus]]\n> ~ (a − b)² = a² − 2ab + b²\n> In Worten: Nur der mittlere Teil bekommt ein Minus. Das Quadrat am Ende ist immer positiv.\n\n**Berechne (3x − 2)².**\n\n[[Klick]]\n\nHier ist a = 3x und b = 2:\n\n~ (3x − 2)² = (3x)² − 2 · 3x · 2 + 2²\n~ = 9x² − 12x + 4"
+   },
+   {
+    "typ": "text",
+    "titel": "Plus mal Minus",
+    "text": "Ein quadratischer Bauplatz wird auf einer Seite um 2 m länger und auf der anderen um 2 m kürzer. **Bleibt die Fläche gleich?** Probier es mit 10 m.\n\n[[Klick]]\n\nVorher: 10 · 10 = 100 m². Nachher: 12 · 8 = 96 m². Es sind 4 m² weniger, also 2².\n\n[[Klick]]\n\n[[Animation bindiff]]\n\n[[Klick]]\n\n> **Dritte binomische Formel**\n> [[Bild mb-bdiff]]\n> ~ (a + b) · (a − b) = a² − b²\n> In Worten: Summe mal Differenz ist die Differenz der Quadrate. Der mittlere Teil fällt weg.\n\n**Damit rechnest du ohne Taschenrechner:**\n\n| Rechnung | [[+]] Trick | [[++]] Ergebnis |\n| 98 · 102 | 100² − 2² | 9 996 |\n| 51² | 50² + 2 · 50 + 1 | 2 601 |\n| 29² | 30² − 2 · 30 + 1 | 841 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Binomische Formeln",
+    "aufgaben": [
+     "m2-bi2-geruest",
+     "m2-bi2-serie",
+     "m2-bi2-kopf",
+     "m2-bi2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück: Herausheben",
+    "text": "Bis jetzt wurden Klammern aufgelöst. **Geht es auch umgekehrt?** Mach aus 6x + 15 ein Produkt.\n\n[[Klick]]\n\nSuch eine Zahl, die in beiden Teilen steckt. 6x = 3 · 2x und 15 = 3 · 5:\n\n~ 6x + 15 = 3 · (2x + 5)\n\n> **Herausheben**\n> ~ a · b + a · c = a · (b + c)\n> In Worten: Was in jedem Teil als Faktor steckt, kommt vor die Klammer.\n\n[[Klick]]\n\n| Term | [[+]] gemeinsam | [[++]] Produkt |\n| 8x − 12 | 4 | 4 · (2x − 3) |\n| x² + 7x | x | x · (x + 7) |\n| 5x + 5 | 5 | 5 · (x + 1) |\n\n[[Klick]]\n\nSchau auf die letzte Zeile: In der Klammer bleibt eine **1** stehen, denn 5 · 1 = 5.\n\n**Wozu ist das gut?** Mit einem Produkt kann man kürzen:\n\n~ [[6x + 15 | 3]] = [[3 · (2x + 5) | 3]] = 2x + 5\n\n**Darf man bei [[6x + 15 | 3]] nur die 6 durch 3 kürzen?**\n\n[[Klick]]\n\nNein. Aus einer Summe darf man nicht einfach kürzen. Es müssen beide Teile dividiert werden: 2x + 5, nicht 2x + 15."
+   },
+   {
+    "typ": "text",
+    "titel": "Zurück mit den binomischen Formeln",
+    "text": "**Welche Klammer steckt in x² + 6x + 9?**\n\n[[Klick]]\n\n| Frage | [[+]] Antwort |\n| Was ist a? | √(x²) = x |\n| Was ist b? | √9 = 3 |\n| Passt die Mitte? | 2 · x · 3 = 6x ✓ |\n\n[[Klick]]\n\n~ x² + 6x + 9 = (x + 3)²\n\n**Und x² − 49?**\n\n[[Klick]]\n\nEs gibt keine Mitte, und zwischen den Quadraten steht ein Minus. Das ist die dritte Formel:\n\n~ x² − 49 = (x + 7) · (x − 7)\n\n**Und x² + 49?**\n\n[[Klick]]\n\nDafür gibt es in ℝ keine Zerlegung. Die dritte Formel braucht das Minus.\n\n**Und x² + 8x + 25?**\n\n[[Klick]]\n\na = x und b = 5, die Mitte wäre 2 · x · 5 = 10x. Das passt nicht, also ist es kein vollständiges Quadrat. Prüf immer die Mitte."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Zurück zum Produkt",
+    "aufgaben": [
+     "m2-bi3-heraus",
+     "m2-bi3-binom",
+     "m2-bi3-kuerzen",
+     "m2-bi3-zuord"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild mb-bplus]]\n\n| Name | Formel |\n| Klammer mal Klammer | jeder Teil mal jeder Teil |\n| 1. Formel | (a + b)² = a² + 2ab + b² |\n| 2. Formel | (a − b)² = a² − 2ab + b² |\n| 3. Formel | (a + b)(a − b) = a² − b² |\n| Herausheben | a·b + a·c = a · (b + c) |\n\n**Probe:** Setz in beide Terme eine Zahl ein, zum Beispiel 10. Sind die Werte verschieden, steckt ein Fehler drin.\n\n**Typische Fehler:** (a + b)² = a² + b² schreiben und die Mitte vergessen; bei (a − b)² am Ende −b² schreiben; bei (3x)² nur das x quadrieren; aus einer Summe kürzen; beim Herausheben die 1 vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-bi-st-2aus5",
+     "m2-bi-st-luecke",
+     "m2-bi-st-614",
+     "m2-bi-st-becken",
+     "m2-bi-st-platz"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-formeln",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).",
+  "titel": "Formeln umformen und deuten",
+  "beschr": "Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). Selbsttest auf Maturaniveau. Etwa 90 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "In einer Pizzeria gibt es zwei Größen:\n\n[[Bild fo-pizza]]\n\nDoppelter Durchmesser, doppelter Preis. **Ist das fair, oder ist eine der beiden ein besseres Angebot?**\n\n[[Klick]]\n\nDie große ist viel besser. Sie hat nicht doppelt so viel Fläche, sondern **viermal** so viel. Das sieht man an der Formel A = r² · π, ganz ohne auszurechnen.\n\nIn diesem Lernpfad lernst du zwei Dinge: Formeln so umformen, dass die gesuchte Größe allein steht, und aus einer Formel ablesen, was passiert, wenn sich eine Größe ändert.\n\n**Wo kommt das bei der Matura vor?** AG 2.1 verlangt, dass du Formeln umformst und im Kontext deutest. Umformen brauchst du in fast jeder Typ-2-Aufgabe."
+   },
+   {
+    "typ": "text",
+    "titel": "Buchstaben wie Zahlen behandeln",
+    "text": "Für den Weg gilt s = v · t. **Wie bekommst du die Zeit t?** Schau zuerst, was du mit Zahlen machen würdest.\n\n[[Klick]]\n\n| | mit Zahlen | mit Buchstaben |\n| Gleichung | 150 = 50 · t | s = v · t |\n| dividieren | durch 50 | durch v |\n| Ergebnis | t = [[150 | 50]] | t = [[s | v]] |\n\n[[Klick]]\n\nEs ist derselbe Weg. Mit dem Strich schreibt man:\n\n~ s = v · t | : v\n~ [[s | v]] = t\n\n> **Formeln umformen**\n> Behandle die gesuchte Größe wie x und alle anderen Buchstaben wie Zahlen.\n> Auf beiden Seiten machst du immer dasselbe. Durch einen Buchstaben darfst du nur dividieren, wenn er nicht 0 ist."
+   },
+   {
+    "typ": "text",
+    "titel": "Mehrere Schritte",
+    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Dabei würde man die Grundgebühr in Euro von Kilometern abziehen. Das passt nicht zusammen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Nach einer Größe umformen",
+    "aufgaben": [
+     "m2-fo1-geruest",
+     "m2-fo1-terme",
+     "m2-fo1-zuord",
+     "m2-fo1-trapez"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die gesuchte Größe steht im Nenner",
+    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es unter dem Bruchstrich steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
+   },
+   {
+    "typ": "text",
+    "titel": "Quadrat und Wurzel",
+    "text": "Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.\n\n[[Klick]]\n\nGeh wieder rückwärts:\n\n[[Bild fo-kette]]\n\n[[Klick]]\n\n~ A = r² · π | : π\n~ [[A | π]] = r² | √\n~ √([[A | π]]) = r\n\nEigentlich gibt es zwei Lösungen, plus und minus. Ein Radius ist aber nie negativ, darum nehmen wir nur die positive.\n\n[[Klick]]\n\n**Und wenn eine Wurzel da steht?** Dann wird quadriert. Ein Stein fällt aus der Höhe h in der Zeit t = √([[h | 5]]):\n\n[[Klick]]\n\n~ t = √([[h | 5]]) | ²\n~ t² = [[h | 5]] | · 5\n~ 5 · t² = h\n\n> **Quadrat und Wurzel**\n> Ein Quadrat löst man mit der Wurzel auf, eine Wurzel mit dem Quadrat.\n> Davor muss das Quadrat oder die Wurzel **allein** auf einer Seite stehen.\n\n**Beispiel zu diesem letzten Satz:** Bei E = [[m · v² | 2]] multiplizierst du zuerst mit 2 und dividierst durch m. Erst dann kommt die Wurzel: v = √([[2 · E | m]])."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Nenner, Quadrat und Wurzel",
+    "aufgaben": [
+     "m2-fo2-nenner",
+     "m2-fo2-quadrat",
+     "m2-fo2-reihe",
+     "m2-fo2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "Zurück zur Pizza. **Was passiert mit der Fläche, wenn der Radius verdoppelt wird?** Schätze auch für die anderen Formeln und probier es dann aus.\n\n[[Klick]]\n\n[[Animation formelfaktor]]\n\n[[Klick]]\n\nSo rechnet man es allgemein. Statt r setzt man 2r ein:\n\n~ neue Fläche = (2r)² · π = 4 · r² · π\n\nDie Klammer ist wichtig, denn auch die 2 wird quadriert."
+   },
+   {
+    "typ": "text",
+    "titel": "Aus der Formel ablesen",
+    "text": "> **Eine Größe wird verdoppelt, alles andere bleibt gleich**\n> | So steht sie da | [[+]] Ergebnis |\n> | als Faktor: s = v · t | verdoppelt |\n> | im Quadrat: A = r² · π | mal 2² = 4 |\n> | hoch 3: V = a³ | mal 2³ = 8 |\n> | im Nenner: t = [[s | v]] | halbiert |\n\n**Und wenn man verdreifacht?**\n\n[[Klick]]\n\nDann nimmt man 3 statt 2: mal 3, mal 9, mal 27, ein Drittel.\n\n[[Klick]]\n\n**Vorsicht Falle:** Das Mietauto kostet K = 0,5 · n + 40. Verdoppeln sich die Kosten, wenn man doppelt so weit fährt?\n\n[[Klick]]\n\n| n | [[+]] K |\n| 100 km | 90 € |\n| 200 km | 140 € |\n\nNein. Die Grundgebühr zahlt man nur einmal. Die Regel gilt nur bei Produkten und Brüchen, nicht bei einer Summe."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Größen ändern sich",
+    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Formeln deuten",
+    "aufgaben": [
+     "m2-fo3-faktor",
+     "m2-fo3-luecke",
+     "m2-fo3-pizza",
+     "m2-fo3-lkw"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild fo-kette]]\n\n| Die Größe steht … | So wird sie frei |\n| als Faktor | dividieren |\n| in einer Summe | subtrahieren |\n| im Nenner | zuerst mal Nenner |\n| im Quadrat | Wurzel, ganz zum Schluss |\n| unter der Wurzel | quadrieren |\n\n**Verdoppeln:** Faktor bleibt mal 2, im Quadrat mal 4, hoch 3 mal 8, im Nenner die Hälfte.\n\n**Typische Fehler:** nur einen Teil dividieren; die Wurzel ziehen, bevor r² allein steht; bei (2r)² die 2 nicht quadrieren; bei einer Formel mit Plus die Verdoppelungsregel verwenden.\n\n**Tipp:** Setz Zahlen ein und mach die Probe. So findest du fast jeden Umformungsfehler."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-fo-st-2aus5",
+     "m2-fo-st-luecke",
+     "m2-fo-st-kegel",
+     "m2-fo-st-satellit",
+     "m2-fo-st-strom"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-ungleichungen",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Lift und Kisten, Lösungen ausprobieren und Zeichen umdrehen (Animationen), Intervalle, drei Aufgaben aus dem Aufgabenpool.",
+  "titel": "Ungleichungen und Intervalle",
+  "beschr": "Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). Selbsttest mit Aufgaben der Matura. Etwa 90 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Ein Lift trägt höchstens 450 kg. Du wiegst 80 kg, und jede Kiste wiegt 30 kg. **Wie viele Kisten darfst du auf einmal mitnehmen?**\n\n[[Klick]]\n\nFür die Kisten bleiben 450 − 80 = 370 kg. Und 370 : 30 = 12,33…\n\nDu darfst also höchstens **12** Kisten mitnehmen. Gerundet wird hier nicht nach der üblichen Regel: Auch bei 12,9 wären es nur 12.\n\n[[Klick]]\n\nErlaubt sind auch 3 oder 7 Kisten. Es gibt nicht nur eine Lösung, sondern viele. Darum steht hier keine Gleichung, sondern eine **Ungleichung**:\n\n~ 80 + 30 · x ≤ 450\n\n**Wo kommt das bei der Matura vor?** Zu AG 2.4 gibt es Typ-1-Aufgaben: Ungleichungen aufstellen, lösen, als Intervall angeben und im Kontext deuten."
+   },
+   {
+    "typ": "text",
+    "titel": "Höchstens, mindestens, mehr als",
+    "text": "**Wie schreibt man „höchstens 450“?** Darf es auch genau 450 sein?\n\n[[Klick]]\n\nJa. Höchstens heißt: 450 oder weniger, also ≤.\n\n| Text | [[+]] Zeichen |\n| weniger als 5 | x < 5 |\n| höchstens 5 | x ≤ 5 |\n| mehr als 5 | x > 5 |\n| mindestens 5 | x ≥ 5 |\n\n[[Klick]]\n\n> **Ungleichheitszeichen**\n> < und > heißen kleiner und größer. Bei ≤ und ≥ gehört die Grenze dazu.\n> „Höchstens“ heißt ≤ und „mindestens“ heißt ≥.\n\n**Achtung:** „Mindestens“ klingt nach „wenig“, bedeutet aber „so viel oder mehr“."
+   },
+   {
+    "typ": "text",
+    "titel": "Vom Text zur Ungleichung",
+    "text": "Ein Saal kostet 300 € Miete. Karten werden um 12 € verkauft. Der Veranstalter will **mindestens** 1 500 € Gewinn machen. **Welche Ungleichung passt?**\n\n[[Klick]]\n\n| Teil des Satzes | [[+]] Term |\n| Einnahmen bei x Karten | 12 · x |\n| Gewinn | 12 · x − 300 |\n| mindestens 1 500 | ≥ 1 500 |\n\n[[Klick]]\n\n~ 12 · x − 300 ≥ 1 500\n\n**Und dieser Satz? „In der Gruppe sind mindestens doppelt so viele Kinder (K) wie Erwachsene (E).“**\n\n[[Klick]]\n\nNimm ein Beispiel: Bei 5 Erwachsenen sind es 10 Kinder oder mehr. Also:\n\n~ K ≥ 2 · E\n\nDer Faktor 2 steht bei der **kleineren** Gruppe. Wer K und E vertauscht, sieht es am Beispiel sofort."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Ungleichungen aufstellen",
+    "aufgaben": [
+     "m2-un1-zeichen",
+     "m2-un1-luecke",
+     "m2-un1-konto",
+     "m2-un1-verhaeltnis"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Welche Zahlen lösen die Ungleichung?",
+    "text": "**Für welche Zahlen x stimmt 2x + 3 < 11?** Probier es aus.\n\n[[Klick]]\n\n[[Animation unglprobe]]\n\n[[Klick]]\n\nAlle Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Rechnen kann man wie bei einer Gleichung:\n\n~ 2x + 3 < 11 | − 3\n~ 2x < 8 | : 2\n~ x < 4\n\n**Gehört 4 selbst dazu?**\n\n[[Klick]]\n\nNein, denn 2 · 4 + 3 = 11, und 11 ist nicht kleiner als 11. Bei ≤ würde 4 dazugehören."
+   },
+   {
+    "typ": "text",
+    "titel": "Eine Rechnung ist gefährlich",
+    "text": "2 < 5 stimmt. **Bleibt das Zeichen richtig, wenn man auf beiden Seiten dasselbe rechnet?** Überleg zuerst und probier dann alle Knöpfe.\n\n[[Klick]]\n\n[[Animation unglmal]]\n\n[[Klick]]\n\nBei einer negativen Zahl tauschen die beiden die Plätze: −2 > −5.\n\n> **Das Zeichen umdrehen**\n> Multipliziert oder dividiert man eine Ungleichung mit einer **negativen** Zahl, dreht sich das Zeichen um. Aus < wird >, aus ≤ wird ≥.\n> Beim Addieren und Subtrahieren bleibt es immer gleich.\n\n**Löse −3x + 5 ≤ 17.**\n\n[[Klick]]\n\n~ −3x + 5 ≤ 17 | − 5\n~ −3x ≤ 12 | : (−3)\n~ x ≥ −4\n\n**Probe mit x = 0:** 5 ≤ 17 stimmt, und 0 ≥ −4 stimmt auch. ✓\n\n**Dreht sich das Zeichen bei 3x < −12 auch um?**\n\n[[Klick]]\n\nNein. Dividiert wird durch 3, und 3 ist positiv: x < −4. Es kommt nur auf die Zahl an, **durch die** man dividiert."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Ungleichungen lösen",
+    "aufgaben": [
+     "m2-un2-geruest",
+     "m2-un2-drehen",
+     "m2-un2-serie",
+     "m2-un2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zahlengerade und Intervall",
+    "text": "**Wie zeichnet man x > 2 und x ≤ 3?**\n\n[[Klick]]\n\n[[Bild un-groesser]]\n\nDer Punkt bei 2 ist leer, denn 2 gehört nicht dazu.\n\n[[Bild un-kleinergl]]\n\nDer Punkt bei 3 ist voll, denn 3 gehört dazu.\n\n[[Klick]]\n\n> **Intervalle**\n> [[Bild mb-intervall]]\n> Eckige Klammer: Die Grenze gehört dazu. Runde Klammer: Die Grenze gehört nicht dazu.\n> Bei ∞ und −∞ steht immer eine runde Klammer.\n\n| Ungleichung | [[+]] Intervall |\n| x > 2 | (2; ∞) |\n| x ≤ 3 | (−∞; 3] |\n| −1 ≤ x < 6 | [−1; 6) |\n\nLinks steht immer die kleinere Zahl."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Ungleichungen gleichzeitig",
+    "text": "**Welche Zahlen erfüllen x > −2 und zugleich x ≤ 3?**\n\n[[Klick]]\n\n[[Bild un-zwei]]\n\nLösung ist nur, was in **beiden** Bereichen liegt. Das ist das Intervall (−2; 3].\n\n**Wie viele ganze Zahlen sind das?**\n\n[[Klick]]\n\n−1, 0, 1, 2, 3, also fünf. −2 gehört nicht dazu.\n\n**Und welche Zahlen erfüllen x > 5 und zugleich x < 1?**\n\n[[Klick]]\n\nKeine. Die beiden Bereiche haben nichts gemeinsam."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Intervalle",
+    "aufgaben": [
+     "m2-un3-lesen",
+     "m2-un3-zuord",
+     "m2-un3-beide",
+     "m2-un3-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Tarife vergleichen",
+    "text": "Ein Fitnessstudio bietet zwei Tarife an:\n\n| | Beitrag im Monat | pro Besuch |\n| Tarif A | 20 € | 5 € |\n| Tarif B | 44 € | 2 € |\n\n**Ab wie vielen Besuchen ist B günstiger?** Stell eine Ungleichung für x Besuche auf.\n\n[[Klick]]\n\nB ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.\n\n~ 44 + 2x < 20 + 5x | − 2x\n~ 44 < 20 + 3x | − 20\n~ 24 < 3x | : 3\n~ 8 < x\n\n[[Klick]]\n\n8 < x heißt dasselbe wie x > 8. **Schreib eine Antwort in Worten:**\n\n[[Klick]]\n\n„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €.\n\n[[Klick]]\n\n**So eine Antwort will die Matura sehen.** Nur x > 8 reicht nicht, wenn im Text „im Kontext interpretieren“ steht. Es müssen die Größe, die Zahl und die Einheit vorkommen."
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild mb-intervall]]\n\n| Wort | Zeichen |\n| höchstens | ≤ |\n| mindestens | ≥ |\n| weniger als | < |\n| mehr als | > |\n\n**Lösen:** wie eine Gleichung. Beim Multiplizieren oder Dividieren mit einer negativen Zahl dreht sich das Zeichen um.\n\n**Probe:** Setz eine Zahl aus der Lösung ein und eine, die nicht dazugehört.\n\n**Typische Fehler:** „mindestens“ mit ≤ übersetzen; das Zeichen nicht umdrehen; das Zeichen wegen einer negativen Zahl auf der anderen Seite umdrehen; [ und ( verwechseln; die Antwort im Kontext vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-un-st-delegation",
+     "m2-un-st-luecke",
+     "m2-un-st-beide",
+     "m2-un-st-gas",
+     "m2-un-st-umzug"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-pythagoras",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: drei Quadrate mit veränderbarem Winkel und ein Beweis zum Verschieben (Animationen), Diagonalen, Höhen, Quader, Abstand von Punkten.",
+  "titel": "Satz des Pythagoras",
+  "beschr": "Seiten im rechtwinkeligen Dreieck, Beweis mit Flächen, rechten Winkel prüfen, Diagonalen, Höhen, Raumdiagonale (Basis für AG 3 und AG 4). Selbsttest auf Maturaniveau. Etwa 60 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Du willst durch einen Park von einer Ecke zur gegenüberliegenden. Außen herum sind es 40 m und 30 m.\n\n[[Bild py-park]]\n\n**Wie viele Meter sparst du mit der Abkürzung quer durch?** Schätz zuerst.\n\n[[Klick]]\n\nDie Abkürzung ist 50 m lang, außen herum sind es 70 m. Du sparst 20 m. Wie man auf die 50 kommt, sagt der **Satz des Pythagoras**.\n\n**Wo kommt das bei der Matura vor?** Er steckt in vielen Themen: Länge von Vektoren (AG 3), Sinus und Cosinus (AG 4), Abstände von Punkten. Du bekommst ihn dort nicht erklärt, sondern musst ihn einfach können."
+   },
+   {
+    "typ": "text",
+    "titel": "Drei Quadrate",
+    "text": "Im rechtwinkeligen Dreieck haben die Seiten Namen:\n\n[[Bild gm-kath]]\n\nDie **Hypotenuse** liegt gegenüber dem rechten Winkel und ist immer die längste Seite. Die beiden anderen sind die **Katheten**.\n\n**Was passiert, wenn man an jede Seite ein Quadrat zeichnet?** Verändere den Winkel und vergleiche die Flächen.\n\n[[Klick]]\n\n[[Animation pythwinkel]]\n\n[[Klick]]\n\nNur bei 90° sind die beiden kleinen Quadrate zusammen genau so groß wie das große.\n\n> **Satz des Pythagoras**\n> [[Bild mb-pyth]]\n> ~ a² + b² = c²\n> In Worten: Im rechtwinkeligen Dreieck sind die Quadrate der beiden Katheten zusammen so groß wie das Quadrat der Hypotenuse."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum gilt das immer?",
+    "text": "Ein Beispiel ist noch kein Beweis. **Schau dir das große Quadrat an und verschieb die vier Dreiecke.**\n\n[[Klick]]\n\n[[Animation pythbeweis]]\n\n[[Klick]]\n\n| | vorher | nachher |\n| großes Quadrat | gleich | gleich |\n| vier Dreiecke | gleich | gleich |\n| freie Fläche | c² | a² + b² |\n\n[[Klick]]\n\nDie freie Fläche muss also auch gleich sein. Das klappt mit jedem rechtwinkeligen Dreieck, egal wie lang a und b sind."
+   },
+   {
+    "typ": "text",
+    "titel": "Seiten berechnen",
+    "text": "**Wie lang ist die Abkürzung im Park?** Gesucht ist die Hypotenuse.\n\n[[Klick]]\n\n~ c² = 40² + 30²\n~ c² = 1 600 + 900 = 2 500 | √\n~ c = 50\n\n[[Klick]]\n\n**Und wenn eine Kathete fehlt?** Eine 5 m lange Leiter lehnt an der Wand. Unten steht sie 3 m von der Wand entfernt. Wie hoch reicht sie?\n\n[[Klick]]\n\nDie Leiter liegt gegenüber dem rechten Winkel, sie ist die Hypotenuse:\n\n~ 3² + h² = 5² | − 9\n~ h² = 16 | √\n~ h = 4\n\n[[Klick]]\n\n> **Seiten berechnen**\n> Hypotenuse:\n> ~ c = √(a² + b²)\n> Kathete:\n> ~ a = √(c² − b²)\n> Frag zuerst: Ist die gesuchte Seite die Hypotenuse? Dann plus, sonst minus.\n\n**Darf man √(3² + 4²) als 3 + 4 rechnen?**\n\n[[Klick]]\n\nNein. √(9 + 16) = √25 = 5, aber 3 + 4 = 7. Bei einer Summe darf man die Wurzel nicht aufteilen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Seiten berechnen",
+    "aufgaben": [
+     "m2-py1-geruest",
+     "m2-py1-serie",
+     "m2-py1-formel",
+     "m2-py1-leiter"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Ist der Winkel wirklich 90°?",
+    "text": "Auf einer Baustelle will man prüfen, ob eine Ecke rechtwinkelig ist, und hat nur ein Maßband. **Wie geht das?**\n\n[[Klick]]\n\n[[Bild py-seil]]\n\nMan misst 4 m auf der einen Seite, 3 m auf der anderen und dann die Verbindung. Sind es genau 5 m, ist die Ecke rechtwinkelig:\n\n~ 3² + 4² = 9 + 16 = 25 = 5²\n\n[[Klick]]\n\n> **Umkehrung**\n> Gilt a² + b² = c² für die drei Seiten, dann ist das Dreieck rechtwinkelig. Gilt es nicht, dann ist es nicht rechtwinkelig.\n> c ist dabei immer die längste Seite.\n\n**Ist ein Dreieck mit den Seiten 5, 6 und 8 rechtwinkelig?**\n\n[[Klick]]\n\n25 + 36 = 61, aber 8² = 64. Nein, nur fast."
+   },
+   {
+    "typ": "text",
+    "titel": "Diagonalen und Höhen",
+    "text": "Viele Figuren enthalten ein verstecktes rechtwinkeliges Dreieck. **Wo ist es hier?**\n\n[[Klick]]\n\n> **Diagonalen**\n> [[Bild mb-pydiag]]\n> Rechteck:\n> ~ d = √(a² + b²)\n> Quadrat:\n> ~ d = √(a² + a²) = a · √2\n\n[[Klick]]\n\n**Und beim gleichschenkligen Dreieck?** Gegeben sind c = 6 und b = 5. Gesucht ist die Höhe.\n\n[[Klick]]\n\n[[Bild py-gleich]]\n\nDie Höhe teilt die Basis in zwei Hälften. Eine Kathete ist also nur 3 lang:\n\n~ h² = 5² − 3² = 16\n~ h = 4\n\nDie Fläche ist dann [[6 · 4 | 2]] = 12."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Prüfen, Diagonalen, Höhen",
+    "aufgaben": [
+     "m2-py2-recht",
+     "m2-py2-diag",
+     "m2-py2-dach",
+     "m2-py2-luecke"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Im Raum und im Koordinatensystem",
+    "text": "**Passt eine 13 m lange Stange in einen Raum mit 12 m Länge, 4 m Breite und 3 m Höhe?** Die längste Strecke geht quer durch den Raum.\n\n[[Klick]]\n\n[[Bild py-quader]]\n\nMan rechnet zweimal. Zuerst die Diagonale e am Boden, dann d:\n\n~ e² = 12² + 4² = 160\n~ d² = e² + 3² = 169\n~ d = 13\n\nSie passt genau hinein.\n\n> **Raumdiagonale im Quader**\n> ~ d = √(a² + b² + c²)\n\n[[Klick]]\n\n**Wie weit sind P(2 | 1) und Q(6 | 4) voneinander entfernt?**\n\n[[Klick]]\n\n[[Bild py-punkte]]\n\nDie Katheten liest man aus den Koordinaten ab: 6 − 2 = 4 und 4 − 1 = 3.\n\n~ √(4² + 3²) = 5\n\nGenau so berechnet man in M4 die Länge eines Vektors."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Raum und Punkte",
+    "aufgaben": [
+     "m2-py3-punkte",
+     "m2-py3-quader",
+     "m2-py3-dreieck"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild mb-pyth]]\n\n| Gesucht | Formel |\n| Hypotenuse | c = √(a² + b²) |\n| Kathete | a = √(c² − b²) |\n| Diagonale im Rechteck | d = √(a² + b²) |\n| Diagonale im Quadrat | d = a · √2 |\n\n**Vorgehen:** Skizze machen, rechten Winkel suchen, Hypotenuse markieren, dann einsetzen.\n\n**Merk dir ein paar Zahlen:** 3, 4, 5 und 6, 8, 10 und 5, 12, 13.\n\n**Typische Fehler:** bei einer Kathete addieren statt subtrahieren; die Wurzel vergessen; √(a² + b²) = a + b rechnen; beim gleichschenkligen Dreieck die ganze Basis nehmen; den Satz ohne rechten Winkel verwenden."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-py-st-2aus5",
+     "m2-py-st-luecke",
+     "m2-py-st-formel",
+     "m2-py-st-tv",
+     "m2-py-st-berg"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m2-kreis",
+  "m": 2,
+  "v": 1,
+  "neu": "Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "titel": "Kreis und Körper",
+  "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
+  "schritte": [
+   {
+    "typ": "text",
+    "titel": "Worum geht es?",
+    "text": "Stell dir ein Seil vor, das genau einmal um den Äquator der Erde liegt, rund 40 000 km lang. Jetzt wird es um **einen einzigen Meter** länger und schwebt überall gleich hoch über dem Boden.\n\n[[Bild kk-seil]]\n\n**Was passt unter dem Seil durch: ein Blatt Papier, eine Maus oder ein Mensch?**\n\n[[Klick]]\n\nEine Maus! Der Abstand ist rund 16 cm. Die meisten tippen auf viel weniger. Warum das stimmt, kannst du am Ende dieses Lernpfads selbst nachrechnen.\n\n**Wo kommt das bei der Matura vor?** Du musst die Formeln für Kreis, Zylinder, Kegel und Kugel nicht auswendig können, sie stehen in der Formelsammlung. Aber du musst sie auswählen, einsetzen, umformen und deuten (AG 2.1)."
+   },
+   {
+    "typ": "text",
+    "titel": "Der Umfang",
+    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:\n\n| | d | [[+]] u | [[++]] u : d |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> ~ d = 2 · r\n> ~ u = 2 · r · π = d · π\n> ~ A = r² · π\n> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
+   },
+   {
+    "typ": "text",
+    "titel": "Warum ist die Fläche r² · π?",
+    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so hoch wie der Radius und so lang wie der halbe Umfang:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: Umfang und Fläche",
+    "aufgaben": [
+     "m2-kk1-pi",
+     "m2-kk1-runden",
+     "m2-kk1-welche",
+     "m2-kk1-ring"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Zylinder",
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+   },
+   {
+    "typ": "text",
+    "titel": "Pyramide, Kegel und Kugel",
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> ~ V = [[G · h | 3]]\n> ~ V(Kegel) = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> ~ V = [[4 | 3]] · r³ · π\n> ~ O = 4 · r² · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[9π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 27 · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Volumen berechnen",
+    "aufgaben": [
+     "m2-kk2-serie",
+     "m2-kk2-zuord",
+     "m2-kk2-silo",
+     "m2-kk2-2aus5"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Nach r oder h umformen",
+    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\n~ h = [[1 000 | 25π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]\n\nEr ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
+   },
+   {
+    "typ": "text",
+    "titel": "Was passiert, wenn …?",
+    "text": "**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**\n\n[[Klick]]\n\nSetz 2r und [[h | 2]] in die Formel ein:\n\n~ (2r)² · π · [[h | 2]] = 4r² · π · [[h | 2]]\n~ = 2 · r² · π · h\n\nEs passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Umformen und deuten",
+    "aufgaben": [
+     "m2-kk3-zahlen",
+     "m2-kk3-formel",
+     "m2-kk3-luecke",
+     "m2-kk3-topf"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Das Wichtigste auf einen Blick",
+    "text": "[[Bild mb-koerper]]\n\n| Figur | Formel |\n| Kreis: Umfang | u = 2 · r · π |\n| Kreis: Fläche | A = r² · π |\n| Zylinder | V = r² · π · h |\n| Kegel | V = [[r² · π · h | 3]] |\n| Kugel | V = [[4 | 3]] · r³ · π |\n\n**Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.\n\n**Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Selbsttest",
+    "aufgaben": [
+     "m2-kk-st-2aus5",
+     "m2-kk-st-luecke",
+     "m2-kk-st-formel",
+     "m2-kk-st-gefaess",
+     "m2-kk-st-kerze"
     ]
    }
   ]

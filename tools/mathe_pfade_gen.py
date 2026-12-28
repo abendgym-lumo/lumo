@@ -2460,6 +2460,8 @@ import mathe_pfade_m4  # M4: Vektoren und Geraden in 2D (26.12.2026)
 v = mathe_pfade_m4.PFADE + v
 import mathe_pfade_m3  # M3: Quadratische Gleichungen (26.12.2026)
 v = mathe_pfade_m3.PFADE + v
+import mathe_pfade_m2  # M2: Potenzen bis Kreis und Körper (28.12.2026)
+v = mathe_pfade_m2.PFADE + v
 import mathe_pfade_m1  # M1: Aufwärmen, Rechnen mit ganzen Zahlen (27.12.2026)
 v = mathe_pfade_m1.PFADE + v
 import mathe_pfade_m7  # M7: Integralrechnung (Stammfunktion, …)
@@ -2514,7 +2516,7 @@ for _kurz, _titel, _zus, _ids in [
    ['m-nv-graph', 'm7-pk-nv-naegel', 'm7-pk-nv-1aus5', 'm7-pk-nv-2aus5', 'm7-pk-nv-zuord', 'm7-pk-nv-luecke', 'm7-pk-nv-technik', 'm7-pk-nv-quantil', 'm7-pk-nv-reaktion', 'm7-pk-nv-param'])]:
     PAKETE_M7.append({'id': 'pk-m7-' + _kurz, 'm': 7, 'v': PKV_M7, 'neu': PKNEU_M7, 'titel': 'Übung: ' + _titel,
                       'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
-pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
+pathlib.Path(__file__).with_name('mathe_pakete.js').write_text(json.dumps(mathe_pfade_m8.PAKETE + mathe_pfade_m1.PAKETE + mathe_pfade_m2.PAKETE + mathe_pfade_m3.PAKETE + mathe_pfade_m4.PAKETE + mathe_pfade_m5.PAKETE + PAKETE_M6 + PAKETE_M7, ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
 ziel = pathlib.Path(__file__).with_name('mathe_pfade.js')
 ziel.write_text('/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Hand ändern: erzeugt von tools/mathe_pfade_gen.py */\n'+json.dumps(v,ensure_ascii=False,indent=1)+'\n',encoding='utf-8')
 print('ok', len(aenderungsraten), len(ableitungsregeln), len(ableitung_anwenden))

@@ -623,7 +623,7 @@ Alle vier, denn jede lässt sich als Bruch schreiben:
 
 [[Klick]]
 
-Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen.""")
+Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus.""")
 
 A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch', 'm1-zm1-zeichen'])
 
@@ -726,8 +726,8 @@ A('Übung 3: Immer, manchmal, nie', ['m1-zm3-immer', 'm1-zm3-rational', 'm1-zm3-
 T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 | ℕ natürliche Zahlen | 0, 1, 2, 3, … |
 | ℤ ganze Zahlen | …, −2, −1, 0, 1, 2, … |
-| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6 |
-| irrational | kein Bruch: √2, √3, π |
+| ℚ rationale Zahlen | alle Brüche: [[3 | 4]], −1,25, 0,[[.3]], 6. Als Dezimalzahl sind sie immer **endlich oder periodisch**. |
+| irrational | kein Bruch: √2, √3, π. Die Dezimalzahl hört nie auf und hat **keine Periode**. |
 
 | Zeichen | Bedeutung |
 | ∈ und ∉ | ist Element, ist kein Element |
@@ -738,7 +738,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -830,7 +830,7 @@ Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
 | Prozentsatz | 90 : 200 = 0,45 |
 | Ganzes | 90 : 0,45 = 200 |""")
 
-A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-gesucht', 'm1-pr1-text'])
+A('Übung 1: Teil, Ganzes, Prozentsatz', ['m1-pr1-um', 'm1-pr1-serie', 'm1-pr1-rechnung', 'm1-pr1-gesucht', 'm1-pr1-text'])
 
 T('Teurer und billiger mit einem Faktor', """Zurück zur Jacke für 80 €: **Berechne den Preis nach 20 % Rabatt in einem einzigen Schritt.**
 
@@ -946,7 +946,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1200,6 +1200,915 @@ PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen 
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
+# 6  Lineare Gleichungen lösen (AG 1.2, AG 2.2, Matura-Kern)
+#    Animation waage (beide Seiten gleich verändern), Merkbox-Skizze mb-waage. Textaufgaben (Gleichung aufstellen, Lösung deuten) kommen in Lernpfad 7.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**
+
+[[Klick]]
+
+Du kannst es ausprobieren:
+
+| GB | [[+]] Tarif A | [[+]] Tarif B |
+| 1 | 11 € | 7 € |
+| 2 | 14 € | 12 € |
+| 3 | 17 € | 17 € |
+
+[[Klick]]
+
+Bei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**
+
+[[Klick]]
+
+Dafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.
+
+~ 8 + 3x = 2 + 5x
+
+In diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.
+
+**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten.""")
+
+T('Gleichung, Lösung und Probe', """> **Gleichung und Lösung**
+> Eine Gleichung besteht aus zwei Termen mit einem Gleichheitszeichen dazwischen.
+> Eine Zahl ist eine **Lösung**, wenn beim Einsetzen links und rechts derselbe Wert herauskommt.
+
+**Ist x = 4 eine Lösung von 3x − 5 = 7? Und x = 2?**
+
+[[Klick]]
+
+| x | [[+]] links: 3x − 5 | [[++]] rechts | [[++]] Lösung? |
+| 4 | 3 · 4 − 5 = 7 | 7 | ja |
+| 2 | 3 · 2 − 5 = 1 | 7 | nein |
+
+[[Klick]]
+
+Dieses Einsetzen heißt **Probe**. Damit kannst du jede Gleichung selbst kontrollieren, auch bei einer Schularbeit.
+
+Alle Lösungen zusammen bilden die **Lösungsmenge**. Man schreibt sie in geschwungene Klammern: L = {4}.""")
+
+T('Die Waage', """Auf einer Waage liegen links 2 gleich schwere Pakete und 3 Gewichte zu je 1 kg. Rechts liegen 9 solche Gewichte. Die Waage ist im Gleichgewicht. **Wie schwer ist ein Paket?**
+
+[[Klick]]
+
+[[Animation glwaage]]
+
+Nimmst du nur auf einer Seite etwas weg, kippt die Waage. Machst du auf beiden Seiten dasselbe, bleibt sie im Gleichgewicht.
+
+[[Klick]]
+
+Hier nimmst du auf beiden Seiten 3 Gewichte weg. Dann sind 2 Pakete so schwer wie 6 kg, und ein Paket wiegt 3 kg.
+
+> **Äquivalenzumformung**
+> [[Bild mb-waage]]
+> Die Lösung bleibt gleich, wenn du auf **beiden Seiten** dasselbe machst:
+> | erlaubt | Bedingung |
+> | dasselbe addieren | keine |
+> | dasselbe subtrahieren | keine |
+> | mit derselben Zahl multiplizieren | nicht mit 0 |
+> | durch dieselbe Zahl dividieren | nicht durch 0 |
+
+Zwei Gleichungen mit denselben Lösungen heißen **äquivalent**. Daher kommt der Name.""")
+
+T('Lösen mit dem Strich', """Rechts neben die Gleichung kommt ein Strich. Dahinter schreibst du, was du auf beiden Seiten machst.
+
+**Löse 3x + 5 = 20.**
+
+[[Klick]]
+
+~ 3x + 5 = 20 | − 5
+~ 3x = 15 | : 3
+~ x = 5
+
+[[Klick]]
+
+**Probe:** 3 · 5 + 5 = 20 ✓
+
+**Woher weißt du, was hinter den Strich kommt?** Schau, was bei x noch dabeisteht, und mach das Gegenteil:
+
+| bei x steht | [[+]] Gegenteil |
+| + 5 | − 5 |
+| − 7 | + 7 |
+| mal 3 | : 3 |
+| durch 4 | · 4 |
+
+[[Klick]]
+
+> **Gleichung a · x + b = c lösen**
+> | Gleichung | auf beiden Seiten |
+> | a · x + b = c | minus b |
+> | a · x = c − b | durch a |
+> | x = [[c − b | a]] | fertig |
+> In Worten: Zuerst kommt weg, was addiert oder subtrahiert wird. Danach dividierst du durch die Zahl vor x. Sie darf nicht 0 sein.
+
+**Löse 6 − 2x = 14.**
+
+[[Klick]]
+
+~ 6 − 2x = 14 | − 6
+~ −2x = 8 | : (−2)
+~ x = −4
+
+Das Minus gehört zu 2x und bleibt stehen, wenn die 6 weg ist. Probe: 6 − 2 · (−4) = 6 + 8 = 14 ✓""")
+
+A('Übung 1: Schritt für Schritt lösen', ['m1-gl1-loesung', 'm1-gl1-serie', 'm1-gl1-geruest', 'm1-gl1-kaffee'])
+
+T('x auf beiden Seiten', """Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**
+
+[[Klick]]
+
+Du holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:
+
+~ 8 + 3x = 2 + 5x | − 3x
+~ 8 = 2 + 2x | − 2
+~ 6 = 2x | : 2
+~ 3 = x
+
+[[Klick]]
+
+Ob x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.
+
+**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓
+
+Bei 3 GB kosten beide Tarife 17 €.""")
+
+T('Gleichungen mit Klammern', """**Löse 3 · (x − 2) = x + 8.**
+
+[[Klick]]
+
+Zuerst löst du die Klammer auf, dann geht es weiter wie vorhin:
+
+~ 3 · (x − 2) = x + 8
+~ 3x − 6 = x + 8 | − x
+~ 2x − 6 = 8 | + 6
+~ 2x = 14 | : 2
+~ x = 7
+
+[[Klick]]
+
+Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die linke Seite um und machst nichts mit beiden Seiten.
+
+> **So löst du eine lineare Gleichung**
+> | Schritt | Was? |
+> | 1 | Klammern auflösen und jede Seite zusammenfassen |
+> | 2 | alle x auf eine Seite, alle Zahlen auf die andere |
+> | 3 | durch die Zahl vor x dividieren |
+> | 4 | Probe in der ersten Gleichung |
+
+**Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
+
+A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-minus', 'm1-gl2-rad'])
+
+T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**
+
+[[Klick]]
+
+~ [[x | 2]] + [[x | 3]] = 1 500
+
+Brüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:
+
+~ [[x | 2]] + [[x | 3]] = 1 500 | · 6
+~ 3x + 2x = 9 000
+~ 5x = 9 000 | : 5
+~ x = 1 800
+
+[[Klick]]
+
+**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.
+
+Das Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓
+
+**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:
+
+~ [[x | 4]] + 3 = 5 | · 4
+~ x + 12 = 20 | − 12
+~ x = 8
+
+Schneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig.""")
+
+T('Eine, keine oder unendlich viele Lösungen', """**Welche Zahl löst 2x + 3 = 2x + 5?**
+
+[[Klick]]
+
+~ 2x + 3 = 2x + 5 | − 2x
+~ 3 = 5
+
+Das ist falsch, egal welche Zahl du für x nimmst. Die Gleichung hat **keine Lösung**. Du hast dich nicht verrechnet.
+
+[[Klick]]
+
+**Und 2 · (x + 1) = 2x + 2?**
+
+[[Klick]]
+
+~ 2x + 2 = 2x + 2 | − 2x
+~ 2 = 2
+
+Das ist immer wahr. **Jede Zahl** ist eine Lösung, also gibt es unendlich viele.
+
+> **Wie viele Lösungen gibt es?**
+> | am Ende steht | Lösungen |
+> | x = Zahl | genau eine |
+> | falsche Aussage wie 3 = 5 | keine, L = { } |
+> | wahre Aussage wie 2 = 2 | unendlich viele, jede Zahl |
+
+**Wie viele Lösungen hat 5x = 0?**
+
+[[Klick]]
+
+Genau eine, nämlich x = 0. Null ist eine ganz normale Lösung.""")
+
+T('Vorsicht: Das ist keine Äquivalenzumformung', """Jemand löst 5x = 3x so: „Ich dividiere durch x, dann steht 5 = 3 da. Also gibt es keine Lösung.“ **Stimmt das?**
+
+[[Klick]]
+
+Nein. x = 0 ist eine Lösung, denn 5 · 0 = 3 · 0. Beim Dividieren durch x ist sie verloren gegangen, weil x selbst 0 sein kann. Richtig ist:
+
+~ 5x = 3x | − 3x
+~ 2x = 0 | : 2
+~ x = 0
+
+[[Klick]]
+
+| Umformung | [[+]] Warum nicht? |
+| durch x dividieren | x könnte 0 sein, dann geht eine Lösung verloren |
+| mit 0 multiplizieren | es bleibt 0 = 0, plötzlich passt jede Zahl |
+| nur eine Seite ändern | die Waage kippt |
+
+[[Klick]]
+
+**Bei der Matura** wird oft nicht nach der Lösung gefragt, sondern danach, welche Gleichungen äquivalent sind oder welche Umformung falsch ist.""")
+
+A('Übung 3: Brüche, Lösungsfälle und Buchstaben', ['m1-gl3-bruch', 'm1-gl3-faelle', 'm1-gl3-aequi', 'm1-gl3-buchst'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
+| Lösung | Zahl, die beide Seiten gleich macht |
+| Probe | Lösung in die erste Gleichung einsetzen |
+| Umformen | auf beiden Seiten dasselbe: 3x + 5 = 20, minus 5, dann durch 3 |
+| x auf beiden Seiten | die kleinere Anzahl von x subtrahieren |
+| Klammern | zuerst auflösen |
+| Brüche | jeden Teil mal gemeinsamer Nenner |
+| 3 = 5 | keine Lösung |
+| 2 = 2 | jede Zahl ist Lösung |
+
+**Typische Fehler:** nur auf einer Seite rechnen; bei 6 − 2x = 14 das Minus vor 2x vergessen; beim Multiplizieren die Zahl ohne Bruch auslassen; durch x dividieren; x = 0 mit „keine Lösung“ verwechseln.
+
+**So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
+
+A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 1, 'neu': 'Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+              'titel': 'Lineare Gleichungen lösen',
+              'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
+                        '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 7  Textaufgaben mit Gleichungen (AG 2.2, Matura-Kern)
+#    Animation begegnung (zwei Fahrräder fahren aufeinander zu), Merkbox-Skizze mb-weg.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Anna, Ben und Carla teilen 90 € Trinkgeld auf. Ben bekommt doppelt so viel wie Anna. Carla bekommt um 10 € mehr als Anna. **Wie viel bekommt Anna?**
+
+Schätz zuerst: Sind es 30 €, mehr oder weniger?
+
+[[Klick]]
+
+Bei 30 € für Anna bekäme Ben 60 €, und Carla ginge leer aus. Anna bekommt also weniger. Mit Probieren kommt man hier irgendwann ans Ziel:
+
+| Anna | [[+]] Ben | [[++]] Carla | [[++]] zusammen |
+| 10 € | 20 € | 20 € | 50 € |
+| 20 € | 40 € | 30 € | 90 € |
+
+[[Klick]]
+
+Anna bekommt 20 €. Mit einer Gleichung findest du so etwas ohne Probieren, auch wenn die Zahlen nicht so schön sind.
+
+**Wo kommt das bei der Matura vor?** Gleichungen aus einem Text aufstellen und ihre Lösung deuten gehört zur Grundkompetenz AG 2.2. Oft musst du nur die Gleichung hinschreiben und gar nicht ausrechnen.""")
+
+T('In vier Schritten zur Lösung', """> **So löst du eine Textaufgabe**
+> | Schritt | Was? |
+> | 1 | Schreib auf, wofür x steht, mit Einheit. |
+> | 2 | Schreib alles andere als Term mit x. |
+> | 3 | Stell die Gleichung auf. |
+> | 4 | Löse sie und mach die Probe am Text. |
+
+**Noch einmal das Trinkgeld:** 90 € für drei. Ben bekommt doppelt so viel wie Anna, Carla um 10 € mehr als Anna.
+
+[[Klick]]
+
+**Schritt 1 und 2:** x ist der Betrag für Anna in Euro.
+
+| Person | [[+]] Betrag in € |
+| Anna | x |
+| Ben | 2x |
+| Carla | x + 10 |
+
+[[Klick]]
+
+**Schritt 3:** Alle drei Beträge zusammen sind 90 €.
+
+~ x + 2x + x + 10 = 90
+
+[[Klick]]
+
+**Schritt 4:**
+
+~ 4x + 10 = 90 | − 10
+~ 4x = 80 | : 4
+~ x = 20
+
+Anna bekommt 20 €, Ben 40 € und Carla 30 €. **Probe am Text:** 20 + 40 + 30 = 90 ✓
+
+[[Klick]]
+
+**Warum die Probe am Text und nicht in der Gleichung?** Ist schon die Gleichung falsch, merkst du das nur am Text.
+
+**Tipp:** Nimm als x meistens die Größe, mit der alles andere verglichen wird. Hier ist das Anna.""")
+
+T('Vom Satz zur Gleichung', """In einem Betrieb arbeiten x Frauen und y Männer. Es sind dreimal so viele Männer wie Frauen. **Welche Gleichung stimmt: 3x = y oder 3y = x?**
+
+[[Klick]]
+
+Nimm echte Zahlen: Bei 10 Frauen sind es 30 Männer. Jetzt setzt du ein:
+
+| Gleichung | [[+]] mit x = 10, y = 30 | [[++]] Stimmt? |
+| 3x = y | 3 · 10 = 30 | ja |
+| 3y = x | 3 · 30 = 90, nicht 10 | nein |
+
+[[Klick]]
+
+Das Dreifache gehört zur **kleineren** Zahl, damit beide Seiten gleich werden.
+
+> **Vergleiche als Gleichung**
+> | y ist … | Gleichung |
+> | um a größer als x | y = x + a |
+> | um a kleiner als x | y = x − a |
+> | a-mal so groß wie x | y = a · x |
+> | um 20 % größer als x | y = 1,2 · x |
+> Probe: Setz echte Zahlen ein.
+
+**Schreib als Gleichung: „y ist um 30 % kleiner als x.“**
+
+[[Klick]]
+
+~ y = 0,7 · x
+
+Den Faktor 0,7 kennst du vom Prozentrechnen.""")
+
+A('Übung 1: Gleichungen aufstellen', ['m1-tx1-terme', 'm1-tx1-kosten', 'm1-tx1-betrieb', 'm1-tx1-preis'])
+
+T('Alter: heute und später', """Ein Vater ist 40 Jahre alt, seine Tochter ist 10. **In wie vielen Jahren ist er doppelt so alt wie sie?**
+
+[[Klick]]
+
+x ist die Zahl der Jahre ab heute. Beide werden gleich viel älter:
+
+| Person | heute | [[+]] in x Jahren |
+| Vater | 40 | 40 + x |
+| Tochter | 10 | 10 + x |
+
+[[Klick]]
+
+Dann ist der Vater doppelt so alt wie die Tochter. Links steht sein Alter, rechts das Doppelte von ihrem:
+
+~ 40 + x = 2 · (10 + x)
+~ 40 + x = 20 + 2x | − x
+~ 40 = 20 + x | − 20
+~ 20 = x
+
+In 20 Jahren. **Probe:** Der Vater ist dann 60, die Tochter 30 ✓
+
+Eine kleine Tabelle mit „heute“ und „später“ hilft bei allen Aufgaben, in denen sich etwas mit der Zeit ändert.""")
+
+T('Weg, Zeit und Geschwindigkeit', """Du fährst mit dem Rad 2 Stunden lang mit 15 km/h. **Wie weit kommst du?**
+
+[[Klick]]
+
+15 km/h heißt: 15 km in jeder Stunde. In 2 Stunden sind das 15 · 2 = 30 km.
+
+> **Bewegung mit gleichbleibender Geschwindigkeit**
+> [[Bild mb-weg]]
+> ~ s = v · t
+> In Worten: Weg ist Geschwindigkeit mal Zeit.
+> | gesucht | Rechnung |
+> | Weg s | v · t |
+> | Zeit t | s : v |
+> | Geschwindigkeit v | s : t |
+
+**Achte auf die Einheiten.** Bei km/h muss die Zeit in Stunden stehen:
+
+| Zeit | [[+]] in Stunden |
+| 30 min | 0,5 h |
+| 15 min | 0,25 h |
+| 20 min | [[1 | 3]] h |
+
+**Wie lange brauchst du für 6 km mit 12 km/h?**
+
+[[Klick]]
+
+~ t = 6 : 12
+~ = 0,5
+
+Das sind 0,5 Stunden, also 30 Minuten.""")
+
+T('Zwei fahren aufeinander zu', """Zwei Orte sind 30 km voneinander entfernt. Alex startet in A mit 18 km/h, Bea gleichzeitig in B mit 12 km/h. Sie fahren einander entgegen. **Wann treffen sie sich?**
+
+[[Klick]]
+
+[[Animation begegnung]]
+
+Beim Treffen haben beide zusammen genau die ganze Strecke zurückgelegt.
+
+[[Klick]]
+
+x ist die Fahrzeit in Stunden. Alex fährt 18x km, Bea fährt 12x km:
+
+~ 18x + 12x = 30
+~ 30x = 30 | : 30
+~ x = 1
+
+Sie treffen sich nach 1 Stunde, 18 km von A entfernt.
+
+[[Klick]]
+
+**Und wenn Bea eine halbe Stunde später startet?** Dann ist sie um 0,5 Stunden kürzer unterwegs. Ihre Fahrzeit ist x − 0,5:
+
+~ 18x + 12 · (x − 0,5) = 30
+~ 18x + 12x − 6 = 30 | + 6
+~ 30x = 36 | : 30
+~ x = 1,2
+
+Alex ist 1,2 Stunden unterwegs, Bea 0,7 Stunden.""")
+
+A('Übung 2: Alter und Bewegung', ['m1-tx2-alter', 'm1-tx2-weg', 'm1-tx2-treffen', 'm1-tx2-spaeter'])
+
+T('Gleichungen lesen und deuten', """Sechs Personen teilen sich die Miete für einen Raum, jede zahlt 40 €. Einige steigen aus, danach zahlt jede übrige Person 60 €. **Was bedeutet hier 6 · 40 = (6 − x) · 60?**
+
+[[Klick]]
+
+Geh die Gleichung Stück für Stück durch:
+
+| Teil | [[+]] Bedeutung |
+| 6 · 40 | ganze Miete vorher |
+| x | Zahl der Personen, die aussteigen |
+| 6 − x | Zahl der Personen, die bleiben |
+| (6 − x) · 60 | ganze Miete nachher |
+
+[[Klick]]
+
+Die Miete ist gleich geblieben, darum steht dazwischen ein Gleichheitszeichen. Die Lösung x = 2 heißt: Zwei Personen sind ausgestiegen.
+
+> **Lösung deuten**
+> Sag in einem Satz, wofür x steht, mit Einheit und mit den Wörtern aus dem Text.
+> Prüfe dann, ob die Zahl im Text Sinn ergibt.
+
+**Für einen Ausflug mit 130 Personen passen 50 in einen Bus. Die Gleichung 50x = 130 hat die Lösung x = 2,6. Was ist die Antwort?**
+
+[[Klick]]
+
+Man braucht 3 Busse. Die Gleichung ist richtig gelöst, aber 2,6 Busse gibt es nicht. Auch eine negative Zahl von Personen oder Stunden wäre ein Hinweis, dass etwas nicht stimmt.""")
+
+A('Übung 3: Gleichungen deuten', ['m1-tx3-loewen', 'm1-tx3-bremsen', 'm1-tx3-kisten', 'm1-tx3-praxis'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
+| x festlegen | mit Einheit: x ist der Betrag für Anna in € |
+| dreimal so viele y wie x | y = 3x |
+| um 20 % mehr als x | 1,2x |
+| in x Jahren | beide werden älter: 40 + x und 10 + x |
+| Weg | s = v · t, zum Beispiel 18 · 2 = 36 km |
+| einander entgegen | beide Wege zusammen sind die ganze Strecke |
+| später gestartet | Fahrzeit x − 0,5 |
+| deuten | Satz mit Einheit, Probe am Text |
+
+**Typische Fehler:** nicht aufschreiben, wofür x steht; „dreimal so viele“ auf die falsche Seite setzen; beim Alter nur eine Person älter werden lassen; Minuten und Stunden mischen; nach x aufhören, obwohl etwas anderes gefragt ist.
+
+**So prüfst du dich selbst:** Lies den Text noch einmal und setz dein Ergebnis in jeden Satz ein.""")
+
+A('Selbsttest', ['m1-tx-st-rad', 'm1-tx-st-gewinn', 'm1-tx-st-sport', 'm1-tx-st-luecke', 'm1-tx-st-konzert'])
+PFADE.append({'id': 'v-m1-textaufgaben', 'm': 1, 'v': 1, 'neu': 'Neu: Textaufgaben in vier Schritten, Vergleiche als Gleichung, Alter, Bewegung mit s = v · t (Animation), Gleichungen und Lösungen deuten.',
+              'titel': 'Textaufgaben mit Gleichungen',
+              'beschr': 'Größe benennen, Gleichung aufstellen, Lösung deuten: Aufteilen, Alter, Bewegung '
+                        '(AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 8  Winkel, Dreiecke und Vierecke (Aufwärmen; Basis für Vektoren AG 3 und Trigonometrie AG 4)
+#    Animation wsumme, Skizzen gm-/mb- (Zeichner gmP).
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Satteldach steigt links und rechts gleich steil an, jeweils im Winkel von 35°. **Wie groß ist der Winkel γ oben am First?**
+
+[[Bild gm-dach]]
+
+Schätz zuerst: kleiner als 90°, genau 90° oder größer?
+
+[[Klick]]
+
+Er ist größer als 90°. Ausrechnen kannst du ihn ohne Winkelmesser, denn die drei Winkel in einem Dreieck hängen zusammen. Wie, das findest du hier heraus.
+
+**Wo kommt das bei der Matura vor?** Zu Winkeln allein gibt es kaum Aufgaben. Du brauchst sie aber für Vektoren (AG 3) und für Sinus, Cosinus und Tangens (AG 4). Dort wird vorausgesetzt, dass du Wörter wie „Hypotenuse“ oder „normal“ kennst.""")
+
+T('Punkte im Koordinatensystem', """[[Bild gm-koord]]
+
+Ein Punkt hat zwei Koordinaten. **Wie kommst du vom Ursprung, also der Mitte, zum Punkt A?**
+
+[[Klick]]
+
+3 Schritte nach rechts und 2 nach oben. Man schreibt A = (3 | 2).
+
+> **Koordinaten**
+> P = (x | y): Zuerst kommt x (nach rechts oder links), dann y (nach oben oder unten).
+> Negativ heißt nach links oder nach unten.
+
+**Lies B, C und D ab.**
+
+| Punkt | [[+]] Koordinaten |
+| B | (−2 | 1) |
+| C | (−3 | −2) |
+| D | (2 | 0) |
+
+[[Klick]]
+
+D liegt auf der x-Achse, darum ist y = 0.
+
+**Ist (3 | 2) derselbe Punkt wie (2 | 3)?**
+
+[[Klick]]
+
+Nein. Die Reihenfolge ist wichtig: Zuerst x, dann y.""")
+
+T('Winkel benennen', """Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).
+
+| Winkel | Größe |
+| spitz | kleiner als 90° |
+| rechter Winkel | genau 90° |
+| stumpf | zwischen 90° und 180° |
+| gestreckt | genau 180° |
+
+Einen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.
+
+**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**
+
+[[Klick]]
+
+Zwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.
+
+> **Winkel an zwei sich schneidenden Geraden**
+> [[Bild mb-schnitt]]
+> ~ α + β = 180°
+> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°.""")
+
+T('Parallel und normal', """**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**
+
+[[Klick]]
+
+Sie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.
+
+| Zeichen | gelesen | Bedeutung |
+| g ∥ h | g ist parallel zu h | gleiche Richtung |
+| g ⊥ h | g ist normal auf h | rechter Winkel |
+
+„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
+
+[[Klick]]
+
+> **Eine Gerade schneidet zwei Parallelen**
+> [[Bild mb-stufen]]
+> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel.""")
+
+A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte', 'm1-wi1-art', 'm1-wi1-schnitt', 'm1-wi1-zeichen'])
+
+T('Die Winkelsumme im Dreieck', """**Kann ein Dreieck zwei rechte Winkel haben?**
+
+[[Klick]]
+
+[[Animation wsumme]]
+
+Verändere α und β. Die Summe bleibt immer 180°, egal wie das Dreieck aussieht.
+
+> **Winkelsumme im Dreieck**
+> [[Bild mb-wsum]]
+> ~ α + β + γ = 180°
+
+[[Klick]]
+
+Mit zwei rechten Winkeln wären die 180° schon verbraucht. Für den dritten Winkel bliebe nichts übrig, also geht es nicht.
+
+**Und das Dach vom Anfang mit zweimal 35°?**
+
+[[Klick]]
+
+~ γ = 180° − 35° − 35°
+~ = 110°""")
+
+T('Besondere Dreiecke', """> **Drei besondere Dreiecke**
+> [[Bild mb-dreiecke]]
+> | Dreieck | Eigenschaft |
+> | rechtwinkelig | ein Winkel ist 90° |
+> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |
+> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |
+
+**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**
+
+[[Klick]]
+
+Alle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.
+
+**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**
+
+[[Klick]]
+
+Für beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°.""")
+
+T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:
+
+[[Bild gm-kath]]
+
+| Name | Lage |
+| Katheten | die beiden Seiten am rechten Winkel |
+| Hypotenuse | gegenüber vom rechten Winkel |
+
+**Welche der drei Seiten ist immer die längste?**
+
+[[Klick]]
+
+Die Hypotenuse. Sie liegt dem größten Winkel gegenüber.
+
+**Wie groß sind die beiden spitzen Winkel zusammen?**
+
+[[Klick]]
+
+180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen.""")
+
+T('Die Höhe', """**Wie hoch ist ein Dreieck?** Das hängt davon ab, auf welche Seite man es stellt.
+
+[[Klick]]
+
+> **Höhe**
+> [[Bild mb-hoehe]]
+> Die Höhe geht von einer Ecke aus und steht **normal** auf der gegenüberliegenden Seite.
+
+[[Klick]]
+
+Zu jeder der drei Seiten gehört eine eigene Höhe. Bei einem Dreieck mit einem stumpfen Winkel kann die Höhe auch außerhalb liegen:
+
+[[Bild gm-hoehe2]]
+
+Man verlängert dann die Seite. Die Höhe bleibt der kürzeste Abstand von der Ecke zu dieser Geraden.""")
+
+A('Übung 2: Dreiecke', ['m1-wi2-dritter', 'm1-wi2-gleich', 'm1-wi2-namen', 'm1-wi2-hoehe'])
+
+T('Vierecke', """> **Besondere Vierecke**
+> [[Bild mb-vierecke]]
+> | Viereck | Eigenschaft |
+> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |
+> | Rechteck | alle Winkel 90° |
+> | Raute | alle Seiten gleich lang |
+> | Parallelogramm | zwei Paare paralleler Seiten |
+> | Trapez | mindestens zwei Seiten parallel |
+> | Deltoid | je zwei Seiten nebeneinander gleich lang |
+
+**Wie groß sind alle vier Winkel zusammen?**
+
+[[Klick]]
+
+Schneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.
+
+**Ist ein Quadrat ein Rechteck?**
+
+[[Klick]]
+
+Ja. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.
+
+[[Klick]]
+
+**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.""")
+
+A('Übung 3: Vierecke', ['m1-wi3-zuord', 'm1-wi3-para', 'm1-wi3-aussagen', 'm1-wi3-ecke'])
+
+T('Das Wichtigste auf einen Blick', """| Thema | Regel |
+| Punkt | zuerst x (nach rechts), dann y (nach oben) |
+| nebeneinander | zusammen 180° |
+| gegenüber | gleich groß |
+| g ∥ h | parallel, gleiche Richtung |
+| g ⊥ h | normal, rechter Winkel |
+| Dreieck | Winkelsumme 180° |
+| Viereck | Winkelsumme 360° |
+| Hypotenuse | gegenüber vom rechten Winkel, längste Seite |
+| Höhe | steht normal auf einer Seite |
+
+**Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
+
+A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 1, 'neu': 'Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
+              'titel': 'Winkel, Dreiecke und Vierecke',
+              'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
+                        '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
+# 9  Flächen berechnen mit Formeln (AG 2.1, Basis für AN 4)
+#    Animation flverschieben (Parallelogramm, Dreieck, Trapez), Skizzen mb-recht, mb-fpara, mb-fdrei, mb-ftrap, fl-.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**
+
+[[Klick]]
+
+| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |
+| 1 | 2 m | 1 m | 2 m² | 40 € |
+| 2 | 4 m | 2 m | 8 m² | 160 € |
+
+[[Klick]]
+
+Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.
+
+Solche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.
+
+**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt.""")
+
+T('Umfang und Fläche', """Ein Zimmer ist 5 m lang und 3 m breit. **Wie viele Meter Sesselleiste und wie viel Quadratmeter Boden brauchst du?** Die Tür lassen wir weg.
+
+[[Klick]]
+
+| Gesucht | [[+]] Rechnung |
+| Umfang (Rand) | 5 + 3 + 5 + 3 = 16 m |
+| Fläche (Boden) | 5 · 3 = 15 m² |
+
+[[Klick]]
+
+> **Rechteck**
+> [[Bild mb-recht]]
+> ~ A = a · b
+> ~ U = 2a + 2b
+> In Worten: Die Fläche ist Länge mal Breite. Der Umfang ist die Summe aller Seiten. Beim Quadrat ist b = a, also A = a².
+
+**Achte auf die Einheiten:** Beide Längen müssen in derselben Einheit stehen. Aus Metern werden Quadratmeter.
+
+**Eine Tischplatte ist 1,2 m lang und 50 cm breit. Wie groß ist sie?**
+
+[[Klick]]
+
+~ 1,2 m · 0,5 m = 0,6 m²""")
+
+T('Vom Rechteck zu den anderen Figuren', """**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.
+
+[[Klick]]
+
+[[Animation flverschieben]]
+
+| Figur | [[+]] Idee |
+| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |
+| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |
+| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |
+
+[[Klick]]
+
+In jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht.""")
+
+T('Parallelogramm und Dreieck', """> **Fläche des Parallelogramms**
+> [[Bild mb-fpara]]
+> ~ A = a · h
+> In Worten: Seite mal Höhe auf diese Seite.
+
+> **Fläche des Dreiecks**
+> [[Bild mb-fdrei]]
+> ~ A = [[c · h | 2]]
+> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.
+
+**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**
+
+[[Klick]]
+
+~ A = [[6 · 5 | 2]]
+~ = 15 cm²
+
+**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**
+
+[[Klick]]
+
+Die Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:
+
+~ A = [[3 · 4 | 2]]
+~ = 6 cm²""")
+
+T('Trapez', """Ein Grundstück hat zwei parallele Seiten mit 20 m und 30 m. Ihr Abstand ist 10 m. **Wie groß ist es ungefähr?** Ein Rechteck mit 20 m Länge ist zu klein, eines mit 30 m zu groß.
+
+[[Klick]]
+
+Nimm die Mitte zwischen 20 und 30, also 25 m:
+
+~ 25 · 10 = 250 m²
+
+Das ist sogar der genaue Wert.
+
+> **Fläche des Trapezes**
+> [[Bild mb-ftrap]]
+> ~ A = [[(a + c) · h | 2]]
+> In Worten: Mittelwert der beiden parallelen Seiten mal Abstand.
+
+[[Klick]]
+
+Mit der Formel: (30 + 20) · 10 : 2 = 250 ✓
+
+Das Trapez kommt in M7 wieder, wenn du Flächen unter Kurven näherungsweise berechnest.""")
+
+A('Übung 1: Flächen berechnen', ['m1-fl1-zimmer', 'm1-fl1-para', 'm1-fl1-drei', 'm1-fl1-trap'])
+
+T('Zusammengesetzte Flächen', """**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.
+
+[[Bild fl-l]]
+
+[[Klick]]
+
+Es gibt zwei Wege:
+
+| Weg | [[+]] Rechnung |
+| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |
+| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |
+
+[[Klick]]
+
+**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.
+
+> **Zusammengesetzte Flächen**
+> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.
+> Rechnest du beide Wege, hast du gleich eine Probe.""")
+
+T('Formeln rückwärts benutzen', """Ein rechteckiges Beet soll 24 m² groß werden. Es ist 6 m lang. **Wie breit muss es sein?**
+
+[[Klick]]
+
+Setz ein, was du kennst, und löse die Gleichung:
+
+~ 24 = 6 · b | : 6
+~ 4 = b
+
+Das Beet muss 4 m breit sein.
+
+**Ein Dreieck ist 20 cm² groß, die Seite c ist 8 cm lang. Wie groß ist die Höhe auf c?**
+
+[[Klick]]
+
+~ 20 = [[8 · h | 2]] | · 2
+~ 40 = 8 · h | : 8
+~ 5 = h
+
+Die Höhe ist 5 cm. Probe: 8 · 5 : 2 = 20 ✓
+
+[[Klick]]
+
+**Und ganz ohne Zahlen?** Die Schritte bleiben gleich:
+
+~ A = [[c · h | 2]] | · 2
+~ 2 · A = c · h | : c
+~ [[2 · A | c]] = h
+
+So eine Formel hilft, wenn du dieselbe Rechnung oft brauchst. In M2 übst du das genauer.""")
+
+A('Übung 2: Zusammensetzen und rückwärts rechnen', ['m1-fl2-giebel', 'm1-fl2-rueck', 'm1-fl2-boden', 'm1-fl2-formel'])
+
+T('Was passiert, wenn …?', """Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**
+
+| Änderung | [[+]] neue Fläche | [[++]] Faktor |
+| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |
+| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |
+| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |
+| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |
+
+[[Klick]]
+
+> **Seiten verändern**
+> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.
+> ~ (k · a) · (k · b) = k² · a · b
+
+**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus.""")
+
+A('Übung 3: Formeln deuten', ['m1-fl3-aendern', 'm1-fl3-einheit', 'm1-fl3-trapez', 'm1-fl3-terme'])
+
+T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
+| Rechteck | A = a · b |
+| Parallelogramm | A = a · h |
+| Dreieck | A = [[c · h | 2]] |
+| Trapez | A = [[(a + c) · h | 2]] |
+
+| Thema | Merke |
+| Umfang | alle Seiten zusammenzählen, Einheit m |
+| Fläche | Einheit m² |
+| Höhe | steht normal auf der Seite |
+| Seite gesucht | einsetzen und Gleichung lösen |
+| beide Seiten mal 2 | Fläche mal 4 |
+
+**Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
+
+A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 1, 'neu': 'Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
+              'titel': 'Flächen berechnen mit Formeln',
+              'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
+                        '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
+              'schritte': _s})
+
+# ---------------------------------------------------------------------------
 # Aufgabenpakete (Hausübung) und Startcheck
 # ---------------------------------------------------------------------------
 _PK_LISTE = [
@@ -1218,10 +2127,22 @@ _PK_LISTE = [
   ('terme', 'Terme aufstellen und vereinfachen',
    'Hausübung für etwa eine Woche: zwei Serien zum Umformen, Terme aufstellen, Werte einsetzen, E-Bike ausborgen, Zaun um ein Grundstück, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Kosten für ein Fest, Zahlen im Kalender).',
    ['m1-pk-te-serie', 'm1-pk-te-klammer', 'm1-pk-te-text', 'm1-pk-te-einsetzen', 'm1-pk-te-rad', 'm1-pk-te-zaun', 'm1-pk-te-zuord', 'm1-pk-te-2aus5', 'm1-pk-te-fest', 'm1-pk-te-kalender']),
+  ('gleichungen', 'Lineare Gleichungen lösen',
+   'Hausübung für etwa eine Woche: Gleichungen lösen in vier Serien, Klammern und Brüche, Umfang eines Teppichs, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Regentonnen, Nebenjobs).',
+   ['m1-pk-gl-serie', 'm1-pk-gl-zwei', 'm1-pk-gl-seiten', 'm1-pk-gl-klammer', 'm1-pk-gl-bruch', 'm1-pk-gl-rechteck', 'm1-pk-gl-zuord', 'm1-pk-gl-ohne', 'm1-pk-gl-tonnen', 'm1-pk-gl-jobs']),
+  ('textaufgaben', 'Textaufgaben mit Gleichungen',
+   'Hausübung für etwa eine Woche: Zahlenrätsel, Terme aufstellen, Miete aufteilen, Alter, Weg und Zeit, Einholen, zwei Typ-1-Aufgaben und zwei Typ-2-Aufgaben (Ausflug, Wandern).',
+   ['m1-pk-tx-raetsel', 'm1-pk-tx-terme', 'm1-pk-tx-teilen', 'm1-pk-tx-alter', 'm1-pk-tx-weg', 'm1-pk-tx-einholen', 'm1-pk-tx-zuord', 'm1-pk-tx-2aus5', 'm1-pk-tx-ausflug', 'm1-pk-tx-wandern']),
+  ('winkel', 'Winkel, Dreiecke und Vierecke',
+   'Hausübung für etwa eine Woche: Punkte verschieben, Winkel in Dreiecken und Vierecken, Winkel auf der Uhr, Fachwörter, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (Dreieck im Koordinatensystem).',
+   ['m1-pk-wi-punkte', 'm1-pk-wi-dreieck', 'm1-pk-wi-viereck', 'm1-pk-wi-uhr', 'm1-pk-wi-gleichung', 'm1-pk-wi-zuord', 'm1-pk-wi-2aus5', 'm1-pk-wi-koord']),
+  ('flaechen', 'Flächen berechnen mit Formeln',
+   'Hausübung für etwa eine Woche: Flächen in Serie, rückwärts rechnen, Zimmer ausmalen, Hof pflastern, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Acker teilen).',
+   ['m1-pk-fl-serie', 'm1-pk-fl-rueck', 'm1-pk-fl-wand', 'm1-pk-fl-hoehe', 'm1-pk-fl-hof', 'm1-pk-fl-zuord', 'm1-pk-fl-2aus5', 'm1-pk-fl-acker']),
 ]
 PAKETE.append({'id': 'pk-m1-start', 'm': 1, 'v': 1, 'neu': 'Neu: Startcheck für M1.', 'titel': 'Startcheck M1 (freiwillig)',
                'beschr': 'Zehn kurze Aufgaben aus dem ganzen Modul, etwa 15 Minuten, zum Einschätzen und nicht zum Benoten. Bei jeder Lösung steht, wo das Thema wiederholt wird. Vorwissen ist nicht nötig.',
                'aufgaben': ['m1-sc-ganz', 'm1-sc-reihe', 'm1-sc-bruch', 'm1-sc-dezimal', 'm1-sc-prozent', 'm1-sc-term', 'm1-sc-gleichung', 'm1-sc-text', 'm1-sc-rechteck', 'm1-sc-winkel']})
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz == 'terme' else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
+    PAKETE.append({'id': 'pk-m1-' + _kurz, 'm': 1, 'v': {'ganz': 3, 'terme': 1, 'gleichungen': 1, 'textaufgaben': 1, 'winkel': 1, 'flaechen': 1}.get(_kurz, 2), 'neu': 'Neu: Hausübungspaket zum Lernpfad.' if _kurz in ('terme', 'gleichungen', 'textaufgaben', 'winkel', 'flaechen') else 'Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen.', 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})

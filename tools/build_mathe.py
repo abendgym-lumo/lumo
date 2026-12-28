@@ -29,7 +29,7 @@ for name, leer in (("TH_EXTRA", "{}"), ("TH_ALT", "{}")):
 # Aufgaben aus M1–M7 zählen nach ihrer Grundkompetenz (gk) zum Bereich, sonst nach ihrem Kapitel:
 AG, FA, AN, WS = module["8"]
 kapitel = {
-    AG: ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Potenzen",
+    AG: ["Zahlen und Rechnen", "Prozentrechnen", "Termrechnen", "Einfache Gleichungen", "Textaufgaben", "Geometrische Figuren", "Potenzen", "Reelle und komplexe Zahlen", "Binomische Formeln", "Ungleichungen", "Satz des Pythagoras",
          "Formelumwandlungen", "Kreis", "Kugel", "Quadratische Gleichungen", "Trigonometrie", "Vektoren",
          "Geraden (Parameterform, Normalvektor)", "Einheitskreis", "Vektoren und Geraden in 3D"],
     FA: ["Lineare Funktionen", "Quadratische Funktionen", "Indirekte Proportionalität", "Potenzfunktionen", "Exponentialfunktionen", "Winkelfunktionen"],
@@ -48,7 +48,7 @@ a = out.index("const BANK=[")
 b = out.index("\n];", a) + 3
 bank = pathlib.Path("tools/mathe_bank.js").read_text(encoding="utf-8").strip()
 # Erweiterungen je Modul (eigene Dateien), vor dem nächsten Modul einfügen
-for datei, vor in [("tools/mathe_m1.js", "/* ===== M2 ===== */"), ("tools/mathe_m3.js", "/* ===== M4 ===== */"), ("tools/mathe_m4.js", "/* ===== M5 ===== */"), ("tools/mathe_m5.js", "/* ===== M6 ===== */"), ("tools/mathe_m6.js", "/* ===== M7 ===== */")]:
+for datei, vor in [("tools/mathe_m1.js", "/* ===== M2 ===== */"), ("tools/mathe_m2.js", "/* ===== M3 ===== */"), ("tools/mathe_m3.js", "/* ===== M4 ===== */"), ("tools/mathe_m4.js", "/* ===== M5 ===== */"), ("tools/mathe_m5.js", "/* ===== M6 ===== */"), ("tools/mathe_m6.js", "/* ===== M7 ===== */")]:
     i = bank.index(vor)
     bank = bank[:i] + pathlib.Path(datei).read_text(encoding="utf-8").strip() + "\n" + bank[i:]
 # M7-Erweiterung (eigene Datei) ans Ende des M7-Teils, also vor M8
