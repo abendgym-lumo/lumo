@@ -478,7 +478,7 @@
   "id": "v-m1-gleichungen",
   "m": 1,
   "v": 2,
-  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -535,7 +535,7 @@
    {
     "typ": "text",
     "titel": "Gleichungen mit Brüchen",
-    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000\n\n[[Klick]]\n\n**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.\n\n~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000\n\n[[Klick]]\n\n**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.\n\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.\n\n[[Klick]]\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
    },
    {
     "typ": "text",

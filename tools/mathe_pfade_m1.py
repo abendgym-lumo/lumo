@@ -1371,13 +1371,27 @@ T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und E
 Brüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:
 
 ~ [[x | 2]] + [[x | 3]] = 1 500 | · 6
+~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000
+
+[[Klick]]
+
+**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.
+
+~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000
+
+[[Klick]]
+
+**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.
+
 ~ 3x + 2x = 9 000
 ~ 5x = 9 000 | : 5
 ~ x = 1 800
 
 [[Klick]]
 
-**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.
+**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.
+
+[[Klick]]
 
 Das Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓
 
@@ -1459,7 +1473,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
 A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
                         '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',

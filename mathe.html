@@ -2024,11 +2024,11 @@ const BANK=[
  hint:'Schreib zuerst die Kosten von A und von B als Term an.'},
 /* Übung 3 */
 {id:'m1-gl3-bruch',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Brüche wegbekommen',text:'Multipliziere beide Seiten mit 6 und löse die Gleichung.',
- formel:true,fluss:true,tab:[['[[x | 2]] + [[x | 3]] = 10','| · 6'],['?T:x:3*x','+','?T:x:2*x','=','?60'],['?T:x:5*x','= 60','| :','?5'],['x =','?12']],gen:0,
- fb:['6 · x : 2','6 · x : 3','Auch rechts mal 6.','3x + 2x','Vor x steht 5.','60 : 5'],
- fe:{0:[['6*x','6x wird noch durch 2 dividiert.'],['2*x','6 : 2 = 3']],1:[['6*x','6x wird noch durch 3 dividiert.'],['3*x','6 : 3 = 2']],2:[['10','Auch die rechte Seite wird mit 6 multipliziert.']],5:[['2','Rechts steht 60, nicht 10.']]},
- hint:'6 · [[x | 2]] = [[6x | 2]]. Kürze das.',
- lsg:'[[x | 2]] + [[x | 3]] = 10 | · 6\n3x + 2x = 60\n5x = 60 | : 5\nx = 12\nProbe: 6 + 4 = 10 ✓'},
+ formel:true,fluss:true,tab:[['[[x | 2]] + [[x | 3]] = 10','| · 6'],['([[x | 2]] + [[x | 3]]) · 6 =','?60'],['[[x | 2]] ·','?6','+ [[x | 3]] ·','?6','= 60'],['?T:x:3*x','+','?T:x:2*x','= 60'],['?T:x:5*x','= 60','| :','?5'],['x =','?12']],gen:0,
+ fb:['Auch rechts mal 6: 10 · 6','Jeder Teil in der Klammer mal 6.','Jeder Teil in der Klammer mal 6.','[[6x | 2]] gekürzt','[[6x | 3]] gekürzt','3x + 2x','Vor x steht 5.','60 : 5'],
+ fe:{0:[['10','Auch die rechte Seite wird mit 6 multipliziert.']],1:[['3','Noch nicht kürzen: Zuerst steht bei jedem Teil mal 6.']],2:[['2','Noch nicht kürzen: Zuerst steht bei jedem Teil mal 6.']],3:[['6*x','6x wird noch durch 2 dividiert.'],['2*x','6 : 2 = 3']],4:[['6*x','6x wird noch durch 3 dividiert.'],['3*x','6 : 3 = 2']],7:[['2','Rechts steht 60, nicht 10.']]},
+ hint:'Schreib zuerst bei jedem Bruch mal 6. Dann kürze: [[x | 2]] · 6 = [[6x | 2]].',
+ lsg:'[[x | 2]] + [[x | 3]] = 10 | · 6\n([[x | 2]] + [[x | 3]]) · 6 = 60\n[[x | 2]] · 6 + [[x | 3]] · 6 = 60\n3x + 2x = 60\n5x = 60 | : 5\nx = 12\nProbe: 6 + 4 = 10 ✓'},
 {id:'m1-gl3-faelle',typ:'zuord',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Wie viele Lösungen?',text:'Ordne den beiden Beschreibungen die passende Gleichung zu.',
  paare:[['Die Gleichung hat keine Lösung.','4x + 1 = 4x + 3'],['Jede Zahl ist eine Lösung.','2 · (x + 3) = 2x + 6']],extra:['4x + 1 = x + 1','5x = 0'],
  hint:'Forme um, bis kein x mehr dasteht oder x allein steht.',
@@ -12577,7 +12577,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m1-gleichungen",
   "m": 1,
   "v": 2,
-  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -12634,7 +12634,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungen mit Brüchen",
-    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000\n\n[[Klick]]\n\n**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.\n\n~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000\n\n[[Klick]]\n\n**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.\n\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.\n\n[[Klick]]\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
    },
    {
     "typ": "text",
