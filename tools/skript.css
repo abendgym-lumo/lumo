@@ -123,6 +123,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
 .sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}

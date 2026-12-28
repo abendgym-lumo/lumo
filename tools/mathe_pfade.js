@@ -2745,12 +2745,17 @@
    {
     "typ": "text",
     "titel": "Verschiedene Winkel, gleicher Sinus",
-    "text": "sin 30° und sin 150° sind beide 0,5. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelt man den Punkt zu 30° an der y-Achse, bekommt man den Punkt zu 180° − 30° = 150°. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen:\n\n~ sin 150° = sin 30°\n~ cos 150° = −cos 30°\n\n[[Klick]]\n\n> **Spiegeln am Einheitskreis**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ cos(360° − α) = cos α"
+    "text": "sin 30° und sin 150° sind beide 0,5. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelt man den Punkt zu 30° an der y-Achse, bekommt man den Punkt zu 180° − 30° = 150°. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen:\n\n~ sin 150° = sin 30°\n~ cos 150° = −cos 30°\n\n[[Klick]]\n\nUnter der x-Achse geht es genauso. Der grüne Punkt liegt 30° **vor** 360°, sein Spiegelbild (violett) liegt 30° **nach** 180°:\n\n~ grün: 360° − 30° = 330°\n~ violett: 180° + 30° = 210°\n\nBeide liegen gleich tief: sin 330° = sin 210° = −0,5.\n\n[[Klick]]\n\n> **Spiegeln am Einheitskreis**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ cos(360° − α) = cos α"
    },
    {
     "typ": "text",
     "titel": "Zwei Lösungen beim Sinus",
-    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal. Der Rechner liefert nur einen Winkel, den zweiten bekommst du durch Spiegeln:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°\n\n[[Klick]]\n\n**Und für welche Winkel ist sin α = −0,6?**\n\n[[Klick]]\n\nDer Rechner liefert einen negativen Winkel:\n\n~ sin⁻¹(−0,6) ≈ −36,87°\n\nDas Minus bedeutet: Der Punkt P₁ liegt 36,87° **unter** der x-Achse.\n\n[[Klick]]\n\n[[Bild tr3-negativ]]\n\nBis zur vollen Drehung fehlen also noch 36,87°:\n\n~ α₁ = 360° − 36,87° = 323,13°\n\n[[Klick]]\n\nDas Spiegelbild P₂ liegt links, genauso tief unter der x-Achse. Du drehst zuerst 180° und dann noch 36,87° weiter:\n\n~ α₂ = 180° + 36,87° = 216,87°\n\nDas passt zur Regel von oben: 180° − (−36,87°) = 180° + 36,87°."
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal. Der Rechner liefert nur einen Winkel, den zweiten bekommst du durch Spiegeln:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Rechner liefert einen negativen Winkel",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = −0,6?**\n\n[[Klick]]\n\n~ sin⁻¹(−0,6) ≈ −36,87°\n\nDas Minus bedeutet: Der Punkt P₁ liegt 36,87° **unter** der x-Achse.\n\n[[Klick]]\n\n[[Bild tr3-negativ]]\n\nBis zur vollen Drehung fehlen also noch 36,87°:\n\n~ α₁ = 360° − 36,87° = 323,13°\n\n[[Klick]]\n\nDas Spiegelbild P₂ liegt links, genauso tief unter der x-Achse. Du drehst zuerst 180° und dann noch 36,87° weiter:\n\n~ α₂ = 180° + 36,87° = 216,87°\n\nDas passt zur Regel 180° − α₁: 180° − (−36,87°) = 180° + 36,87°."
    },
    {
     "typ": "text",

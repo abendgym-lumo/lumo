@@ -2664,6 +2664,15 @@ Spiegelt man den Punkt zu 30° an der y-Achse, bekommt man den Punkt zu 180° �
 
 [[Klick]]
 
+Unter der x-Achse geht es genauso. Der grüne Punkt liegt 30° **vor** 360°, sein Spiegelbild (violett) liegt 30° **nach** 180°:
+
+~ grün: 360° − 30° = 330°
+~ violett: 180° + 30° = 210°
+
+Beide liegen gleich tief: sin 330° = sin 210° = −0,5.
+
+[[Klick]]
+
 > **Spiegeln am Einheitskreis**
 > ~ sin(180° − α) = sin α
 > ~ cos(180° − α) = −cos α
@@ -2678,15 +2687,11 @@ T('Zwei Lösungen beim Sinus', """**Für welche Winkel zwischen 0° und 360° is
 Die Gerade y = 0,5 schneidet den Einheitskreis zweimal. Der Rechner liefert nur einen Winkel, den zweiten bekommst du durch Spiegeln:
 
 ~ α₁ = sin⁻¹(0,5) = 30°
-~ α₂ = 180° − 30° = 150°
+~ α₂ = 180° − 30° = 150°""")
+
+T('Der Rechner liefert einen negativen Winkel', """**Für welche Winkel zwischen 0° und 360° ist sin α = −0,6?**
 
 [[Klick]]
-
-**Und für welche Winkel ist sin α = −0,6?**
-
-[[Klick]]
-
-Der Rechner liefert einen negativen Winkel:
 
 ~ sin⁻¹(−0,6) ≈ −36,87°
 
@@ -2706,7 +2711,7 @@ Das Spiegelbild P₂ liegt links, genauso tief unter der x-Achse. Du drehst zuer
 
 ~ α₂ = 180° + 36,87° = 216,87°
 
-Das passt zur Regel von oben: 180° − (−36,87°) = 180° + 36,87°.""")
+Das passt zur Regel 180° − α₁: 180° − (−36,87°) = 180° + 36,87°.""")
 
 T('Zwei Lösungen beim Cosinus', """**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**
 

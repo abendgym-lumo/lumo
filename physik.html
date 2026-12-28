@@ -521,6 +521,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
 .sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
@@ -9679,7 +9680,8 @@ function trBild3(art){let s='';const NB='\u00a0';
     s+=`<polygon points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="#aab7c4" stroke-width="1.4" stroke-dasharray="5 4"/>`;
     W.forEach((w,i)=>{const P=pts[i];s+=svgL(M[0],M[1],P[0],P[1],w[3],2)+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="${w[3]}"/>`;
       const lx=M[0]+(R+14)*Math.cos(trGr(w[0])),ly=M[1]-(R+14)*Math.sin(trGr(w[0]));s+=trTx(lx,ly+(ly<M[1]?-4:14),w[1],{s:13,c:w[3],a:lx>M[0]?'start':'end'})});
-    s+=trArc(M,30,0,a,{farbe:'#1f4e9e',fill:'rgba(31,78,158,.15)'});
+    [[0,a,'#1f4e9e','31,78,158'],[180-a,180,'#c0392b','192,57,43'],[180,180+a,'#7d3c98','125,60,152'],[360-a,360,'#1e8449','30,132,73']].forEach(b=>{const w=trGr((b[0]+b[1])/2);
+      s+=trArc(M,34,b[0],b[1],{farbe:b[2],fill:`rgba(${b[3]},.15)`})+trTx(M[0]+47*Math.cos(w),M[1]-47*Math.sin(w)+5,'α',{s:14,c:b[2]})});/* p249 */
     return s}
   /* p247 */if(art==='negativ'){const M=[175,140],R=106,a=36.87,GR='#1e8449',VI='#7d3c98',p=w=>[M[0]+R*Math.cos(trGr(w)),M[1]-R*Math.sin(trGr(w))],P=p(-a),Q=p(180+a);
     s+=trArc(M,R-1,360-a,360,{farbe:GR,fill:'rgba(30,132,73,.14)'})+trArc(M,R-1,180,180+a,{farbe:VI,fill:'rgba(125,60,152,.14)'})+trKreis(M,R);
@@ -11430,7 +11432,7 @@ const BILDER={
  'tr3-negativ':{w:350,h:272,neben:true,alt:'Einheitskreis mit der waagrechten Geraden y = −0,6. Sie schneidet den Kreis rechts unten in P₁ und links unten in P₂. Beide Punkte liegen 36,87 Grad unter der x-Achse: P₁ rechts knapp vor 360 Grad, P₂ links nach 180 Grad.',svg:()=>trBild3('negativ')},
  /* p248b */'tr3-cos':{w:350,h:292,neben:true,alt:'Einheitskreis mit der senkrechten Geraden x = −0,5. Sie schneidet den Kreis links oben in P₁ und links unten in P₂. Von der positiven x-Achse aus sind es zu P₁ 120 Grad nach oben und zu P₂ 120 Grad nach unten.',svg:()=>trBild3('cos')},
  'tr3-gleich':{w:350,h:334,neben:true,alt:'Zwei Einheitskreise. Oben sin α = c: Eine waagrechte Gerade schneidet den Kreis bei α₁ und bei 180° − α₁. Unten cos α = c: Eine senkrechte Gerade schneidet den Kreis bei α₁ und bei 360° − α₁.',svg:()=>trBild3('gleich')},/* p248b Ende */
- 'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
+ 'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α ist das Spiegelbild von 360° − α an der y-Achse. Alle vier Strecken schließen mit der x-Achse den Winkel α ein.',svg:()=>trBild3('symm')},
  'tr3-stumpf':{w:350,h:250,neben:true,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
  'tr3-ueberblick':{w:350,h:400,neben:true,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
@@ -13899,7 +13901,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
