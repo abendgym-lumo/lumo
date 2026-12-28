@@ -354,11 +354,23 @@ Zuerst teilen, dann vervielfachen:
 ~ 2 400 : 4 = 600
 ~ 600 · 3 = 1 800
 
-[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.
+[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.
+
+**Wie multipliziert man einen Bruch mit einer Zahl?**
+
+[[Klick]]
+
+Die Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:
+
+~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]
+~ = [[7 200 | 4]]
+~ = 1 800
+
+Mit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.
 
 > **„von“ heißt „mal“**
-> ~ [[a | b]] von G = [[a | b]] · G
-> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40.""")
+> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]
+> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40.""")
 
 T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
 
@@ -385,7 +397,7 @@ Du darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.
 ~ [[30 | 45]] = [[6 | 9]]
 ~ = [[2 | 3]]""")
 
-A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-teil', 'm1-br1-luecke'])
+A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-von', 'm1-br1-teil', 'm1-br1-luecke'])
 
 T('Brüche addieren und subtrahieren', """Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**
 
@@ -404,6 +416,27 @@ Drittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, den
 > ~ [[a | c]] + [[b | c]] = [[a + b | c]]
 > ~ [[a | c]] − [[b | c]] = [[a − b | c]]
 > In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.
+
+[[Klick]]
+
+**Wie findest du immer einen gemeinsamen Nenner, zum Beispiel bei [[2 | 3]] + [[1 | 5]]?**
+
+[[Klick]]
+
+Multipliziere die beiden Nenner: 3 · 5 = 15. Jeder Bruch wird mit dem Nenner des anderen erweitert:
+
+~ [[2 | 3]] + [[1 | 5]] = [[2 · 5 | 3 · 5]] + [[1 · 3 | 5 · 3]]
+~ = [[10 + 3 | 15]]
+~ = [[13 | 15]]
+
+> **Verschiedene Nenner**
+> ~ [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]]
+> ~ [[a | b]] − [[c | d]] = [[a · d − c · b | b · d]]
+> In Worten: Multipliziere jeden Zähler mit dem Nenner des anderen Bruchs. Unten steht Nenner mal Nenner. (b und d sind nicht 0.)
+
+Das klappt immer. Oft gibt es einen kleineren gemeinsamen Nenner, dann bleiben die Zahlen klein: Bei [[3 | 4]] und [[1 | 6]] genügt 12 statt 24.
+
+[[Klick]]
 
 **Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**
 
@@ -537,9 +570,10 @@ A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
-| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |
+| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
+| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |
 | mal | oben mal oben, unten mal unten |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
@@ -547,7 +581,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1211,6 +1245,7 @@ T('Worum geht es?', """Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu
 Du kannst es ausprobieren:
 
 | GB | [[+]] Tarif A | [[+]] Tarif B |
+| 0 | 8 € | 2 € |
 | 1 | 11 € | 7 € |
 | 2 | 14 € | 12 € |
 | 3 | 17 € | 17 € |
@@ -1224,6 +1259,8 @@ Bei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst 
 Dafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.
 
 ~ 8 + 3x = 2 + 5x
+
+Die Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.
 
 In diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.
 
@@ -1330,7 +1367,20 @@ Ob x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.
 
 **Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓
 
-Bei 3 GB kosten beide Tarife 17 €.""")
+Bei 3 GB kosten beide Tarife 17 €.
+
+[[Klick]]
+
+**Muss die Variable immer x heißen?**
+
+[[Klick]]
+
+Nein, jeder Buchstabe ist erlaubt. Oft verrät er, worum es geht: t steht für die Zeit, p für einen Preis, a für eine Seitenlänge. Gerechnet wird genau gleich:
+
+~ 5t − 2 = 3t + 8 | − 3t
+~ 2t − 2 = 8 | + 2
+~ 2t = 10 | : 2
+~ t = 5""")
 
 T('Gleichungen mit Klammern', """**Löse 3 · (x − 2) = x + 8.**
 
@@ -1357,7 +1407,7 @@ Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die lin
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
 
-A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-minus', 'm1-gl2-rad'])
+A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-buchst', 'm1-gl2-minus', 'm1-gl2-rad'])
 
 T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**
 
@@ -1368,13 +1418,27 @@ T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und E
 Brüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:
 
 ~ [[x | 2]] + [[x | 3]] = 1 500 | · 6
+~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000
+
+[[Klick]]
+
+**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.
+
+~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000
+
+[[Klick]]
+
+**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.
+
 ~ 3x + 2x = 9 000
 ~ 5x = 9 000 | : 5
 ~ x = 1 800
 
 [[Klick]]
 
-**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.
+**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.
+
+[[Klick]]
 
 Das Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓
 
@@ -1456,7 +1520,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
 A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 1, 'neu': 'Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
                         '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
