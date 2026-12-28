@@ -2219,18 +2219,18 @@
    },
    {
     "typ": "text",
-    "titel": "Den Scheitel berechnen",
-    "text": "**Wie berechnet man den höchsten Punkt des Wasserstrahls h(x) = −0,5 · x² + 2 · x ohne Tabelle?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nMan sucht zwei Stellen mit gleicher Höhe, hier mit der Höhe 0:\n\n~ −0,5 · x² + 2 · x = 0\n~ x · (−0,5 · x + 2) = 0\n\nDie erste Lösung ist x₁ = 0, die Düse. Die Klammer ergibt:\n\n~ −0,5 · x + 2 = 0 | − 2\n~ −0,5 · x = −2 | : (−0,5)\n~ x₂ = 4\n\nWegen der Symmetrie liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2)."
-   },
-   {
-    "typ": "text",
     "titel": "Allgemein: f(x) = a · x² + b · x + c",
     "text": "**Wie sieht der Graph einer quadratischen Funktion allgemein aus?**\n\n[[Klick]]\n\n[[Bild qf-allg]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c mit a ≠ 0\n> Der Graph ist eine Parabel. Der Scheitel S ist ihr höchster oder tiefster Punkt.\n> Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitel (Symmetrieachse).\n\nSetzt man x = 0 ein, bleibt nur c übrig: f(0) = c. Der Graph schneidet die y-Achse also im Punkt (0 | c)."
    },
    {
     "typ": "text",
-    "titel": "Allgemein: Scheitelformel",
-    "text": "**Wo liegt der Scheitel von f(x) = a · x² + b · x + c?** Man geht genauso vor und sucht zwei Stellen mit gleichem Funktionswert. Bei x = 0 ist f(0) = c, also sucht man die zweite Stelle mit dem Wert c.\n\n[[Klick]]\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n\nDie erste Lösung ist x₁ = 0. Die Klammer ergibt:\n\n~ a · x + b = 0 | − b\n~ a · x = −b | : a\n~ x₂ = −[[b | a]]\n\nDie Mitte zwischen 0 und x₂ ist die Hälfte von x₂:\n\n> **Scheitelformel**\n> ~ xₛ = −[[b | 2 · a]]\n> ~ yₛ = f(xₛ)\n> Scheitel: S = (xₛ | yₛ)\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 12 · x + 13?**\n\n[[Klick]]\n\nHier ist a = 2, b = −12 und c = 13:\n\n~ xₛ = −[[−12 | 2 · 2]] = [[12 | 4]] = 3\n~ yₛ = f(3) = 2 · 3² − 12 · 3 + 13 = 18 − 36 + 13 = −5\n\nDer Scheitel ist S = (3 | −5).\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-12x+13, Extremum(f) liefert (3, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum."
+    "titel": "Scheitelformel",
+    "text": "**Wie berechnet man den Scheitel von f(x) = a · x² + b · x + c?**\n\n[[Klick]]\n\n[[Bild qf-mitte]]\n\n> **Scheitelformel**\n> ~ xₛ = −[[b | 2 · a]]\n> ~ yₛ = f(xₛ)\n\n**Warum?** Teilt man den Bruch in der großen Lösungsformel auf, dann steht die Formel schon da:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nVon −[[b | 2 · a]] geht es gleich weit nach links und nach rechts zu den Nullstellen. Der Scheitel liegt genau in der Mitte."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Scheitel berechnen",
+    "text": "**Wo ist der höchste Punkt des Springbrunnens h(x) = −0,5 · x² + 2 · x?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nHier ist a = −0,5 und b = 2:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2).\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 8 · x + 3?**\n\n[[Klick]]\n\nHier ist a = 2 und b = −8:\n\n~ xₛ = −[[−8 | 2 · 2]] = [[8 | 4]] = 2\n~ yₛ = f(2) = 2 · 2² − 8 · 2 + 3 = 8 − 16 + 3 = −5\n\nDer Scheitel ist S = (2 | −5).\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum."
    },
    {
     "typ": "aufgaben",
@@ -2244,12 +2244,12 @@
    {
     "typ": "text",
     "titel": "Die Normalparabel f(x) = x²",
-    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie ändern sich die Funktionswerte, wenn x immer um 1 größer wird?**\n\n[[Klick]]\n\n[[Bild qf-zuwachs]]\n\nBei einer linearen Funktion kommt bei jedem Schritt gleich viel dazu. Hier wird der Zuwachs selbst jedes Mal um 2 größer. Daran erkennst du eine quadratische Funktion in einer Tabelle: Der Zuwachs ändert sich immer um gleich viel.\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Ihr Scheitel ist (0 | 0). Sie ist symmetrisch zur y-Achse, zum Beispiel ist (−2)² = 2² = 4."
+    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie ändert sich der Funktionswert, wenn man x verdoppelt, verdreifacht oder vervierfacht?**\n\n[[Klick]]\n\n[[Bild qf-faktor]]\n\nDoppeltes x, vierfacher Funktionswert. Dreifaches x, neunfacher Funktionswert. Der Faktor wird also mitquadriert:\n\n~ f(2 · x) = (2 · x)² = 4 · x²\n~ f(3 · x) = (3 · x)² = 9 · x²\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Ihr Scheitel ist (0 | 0). Sie ist symmetrisch zur 2. Achse (y-Achse), zum Beispiel ist (−2)² = 2² = 4."
    },
    {
     "typ": "text",
-    "titel": "Was bewirken a, b und c?",
-    "text": "Verändere die drei Parameter in f(x) = a · x² + b · x + c. **Was passiert mit der Parabel?**\n\n[[Animation qfabc]]\n\n[[Klick]]\n\n> **Wirkung von a, b und c**\n> | Parameter | Wirkung auf den Graphen |\n> | a > 0 | Die Parabel ist nach oben offen. |\n> | a < 0 | Die Parabel ist nach unten offen. |\n> | a ändern | Je weiter a von 0 weg ist, desto schmaler ist die Parabel. |\n> | b = 0 | Der Scheitel liegt auf der y-Achse: S = (0 | c). |\n> | b ändern | Der Scheitel wandert nach links oder rechts und dabei nach oben oder unten. |\n> | c ändern | Die Parabel wird nach oben oder unten verschoben. |"
+    "titel": "Allgemein: Was bewirken a, b und c?",
+    "text": "Verändere die drei Parameter in f(x) = a · x² + b · x + c. **Was passiert mit der Parabel?**\n\n[[Animation qfabc]]\n\n[[Klick]]\n\n> **Wirkung von a, b und c**\n> | Parameter | Wirkung auf den Graphen |\n> | a > 0 | Die Parabel ist nach oben offen. |\n> | a < 0 | Die Parabel ist nach unten offen. |\n> | a ändern | Je weiter a von 0 weg ist, desto schmaler ist die Parabel. |\n> | b = 0 | Der Graph ist symmetrisch zur 2. Achse (y-Achse), der Scheitel ist S = (0 | c). |\n> | b ändern | Der Scheitel wandert nach links oder rechts und dabei nach oben oder unten. |\n> | c ändern | Die Parabel wird nach oben oder unten verschoben. |"
    },
    {
     "typ": "aufgaben",
@@ -2279,7 +2279,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-allg]]\n\n| Parameter | Wirkung |\n| a | a > 0 nach oben offen, a < 0 nach unten offen; je weiter weg von 0, desto schmaler |\n| b | b = 0: Scheitel auf der y-Achse, sonst links oder rechts davon |\n| c | Schnittpunkt (0 | c) mit der y-Achse, denn f(0) = c |\n\n| Aufgabe | Vorgehen |\n| Scheitel | xₛ mit der Scheitelformel berechnen, dann yₛ = f(xₛ) |\n| Gleichung | Ansatz, bekannte Punkte einsetzen, a, b und c berechnen |\n\n**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln."
+    "text": "[[Bild qf-allg]]\n\n| Parameter | Wirkung |\n| a | a > 0 nach oben offen, a < 0 nach unten offen; je weiter weg von 0, desto schmaler |\n| b | b = 0: symmetrisch zur 2. Achse (y-Achse), sonst liegt der Scheitel links oder rechts davon |\n| c | Schnittpunkt (0 | c) mit der y-Achse, denn f(0) = c |\n\n| Aufgabe | Vorgehen |\n| Scheitel | xₛ mit der Scheitelformel berechnen, dann yₛ = f(xₛ) |\n| Gleichung | Ansatz, bekannte Punkte einsetzen, a, b und c berechnen |\n\n**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln."
    },
    {
     "typ": "aufgaben",
@@ -2314,7 +2314,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Nullstellen und Scheitel",
-    "text": "**Warum liegt der Scheitel immer in der Mitte zwischen den Nullstellen?**\n\n[[Klick]]\n\n[[Bild qf-mitte]]\n\nMan teilt den Bruch in der großen Lösungsformel auf:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nDer erste Teil ist die Scheitelstelle xₛ. Von dort geht es gleich weit nach links und nach rechts zu den Nullstellen.\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0. Dort schneidet oder berührt der Graph die x-Achse.\n> ~ xₛ = [[x₁ + x₂ | 2]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=-5t^2+2t+3 und schreibst Löse(h(t)=0). Am TI-Nspire (Calculator) schreibst du solve(-5t^2+2t+3=0,t)."
+    "text": "[[Bild qf-mitte]]\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0. Dort schneidet oder berührt der Graph die x-Achse.\n> Der Scheitel liegt in der Mitte zwischen den Nullstellen:\n> ~ xₛ = [[x₁ + x₂ | 2]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=-5t^2+2t+3 und schreibst Löse(h(t)=0). Am TI-Nspire (Calculator) schreibst du solve(-5t^2+2t+3=0,t)."
    },
    {
     "typ": "text",

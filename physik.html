@@ -9218,7 +9218,7 @@ const WZ_R=/√(?:\(([^)]*)\)|([\p{L}\d]+))/gu;
 const trWz=(t,ueber)=>esc(t).replace(WZ_R,(m,k,e)=>`<tspan font-size="1.2em">√</tspan><tspan${ueber?' text-decoration="overline"':''}>${k||e}</tspan>`);
 /* patch208: ⁻⁴ als hochgestellter Text */
 const HO_Z='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ',HO_N='0123456789−+nkm';
-const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`);
+const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`).replace(/ₛ/g,'<tspan dx=".05em" dy=".3em" font-size=".75em">s</tspan><tspan dy="-.225em">​</tspan>');
 const trTx=(x,y,t,o)=>{o=o||{};if(String(t).includes('√')&&!o.wz)return trTx(x,y,t,{...o,wz:1})+trTx(x,y,t,{...o,wz:2});const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
   return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${trHo(o.wz?trWz(t,o.wz===2):esc(t))}</text>`};
 /* Bruch mit Bruchstrich, Mitte bei x, Bruchstrich bei y */
@@ -10063,11 +10063,12 @@ const qfSpitze=(x,y,g,c)=>`<path d="M${f1(x)} ${f1(y)} l${f1(-Math.cos(g-.45)*9)
 function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*7.4+46}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
   L.forEach((l,i)=>{const yy=y+i*18;s+=svgL(x,yy-4,x+24,yy-4,l[0],3,l[2]?'6 4':'')+trTx(x+30,yy,l[1],{s:12,c:l[0],a:'start'})});return s}
 function qfBild(art){let s='';const NB='\u00a0';
-  if(art==='allg'){const F=lfAx({x0:-1,x1:6.6,y0:-2,y1:5,ux:42,uy:34,ox:14,oy:250,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='faktor')return lfPfeilTab(['x','x²',44],[['0','0',50],['1','1',50],['2','4',50],['3','9',50],['4','16',50]],[[1,2,'· 2','· 4',LF_R,18],[1,3,'· 3','· 9',LF_G,52],[1,4,'· 4','· 16',QF_P,86]]);
+  if(art==='allg'){const F=lfAx({x0:-1,x1:6.6,y0:-2,y1:5,ux:42,uy:34,ox:14,oy:260,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     const f=x=>0.5*(x-3)*(x-3)-1;s+=qfKurve(X,Y,f,-0.6,6.5,-2,5,{c:QF_B,w:3});
     s+=svgL(X(3),Y(-2),X(3),Y(4.6),QF_P,1.6,'5 4')+svgL(X(0),Y(3.5),X(6),Y(3.5),QF_G,1.6,'3 3');
     s+=fgP(X,Y,[0,3.5],QF_G,5)+fgP(X,Y,[6,3.5],QF_G,5)+fgP(X,Y,[3,-1],QF_R,5.5);
-    s+=trTx(X(0)+10,Y(3.5)-8,'(0 | c)',{s:13,c:QF_G,a:'start'})+trTx(X(3),Y(4.6)-7,'Symmetrieachse',{s:12,c:QF_P})+trTx(X(3)+10,Y(-1)+18,'Scheitel S = (xₛ | yₛ)',{s:12,c:QF_R,a:'start'});
+    s+=trTx(X(0)+10,Y(3.5)-8,'(0 | c)',{s:13,c:QF_G,a:'start'})+trTx(X(3),Y(4.6)-7,'Symmetrieachse',{s:12,c:QF_P})+trTx(X(3)+10,Y(-1)+18,'Scheitel S = (xₛ | yₛ )',{s:12,c:QF_R,a:'start',h:2});
     return s}
   if(art==='mitte'){const F=lfAx({x0:-1,x1:6.6,y0:-2.6,y1:3.4,ux:42,uy:38,ox:14,oy:250,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     const f=x=>0.5*(x-3)*(x-3)-2;s+=qfKurve(X,Y,f,-0.6,6.5,-2.6,3.4,{c:QF_B,w:3});
@@ -10088,7 +10089,7 @@ function qfBild(art){let s='';const NB='\u00a0';
     for(let i=0;i<3;i++){const m=x0+cw*(i+1)+cw/2;s+=svgL(m-cw/2+8,yb+38,m-4,yb+56,QF_G,1.4)+svgL(m+cw/2-8,yb+38,m+4,yb+56,QF_G,1.4)+trTx(m,yb+72,'+2',{s:14,c:QF_G})}
     s+=trTx(175,yb+100,'Die Zuwächse wachsen jedes Mal um 2.',{s:13,c:'#333',b:false});
     return s}
-  if(art==='normal'){const F=lfAx({x0:-3.5,x1:3.5,y0:-1,y1:10,ux:44,uy:22,ox:22,oy:256,gx:1,gy:1,lx:1,ly:2,xn:'x',yn:'f(x) = x²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='normal'){const F=lfAx({x0:-3.5,x1:3.5,y0:-1,y1:10,ux:44,uy:22,ox:22,oy:266,gx:1,gy:1,lx:1,ly:2,xn:'x',yn:'f(x) = x²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>x*x,-3.5,3.5,-1,10,{c:QF_B});
     [-3,-2,-1,0,1,2,3].forEach(x=>s+=fgP(X,Y,[x,x*x],QF_R,4.4));
     s+=svgL(X(0),Y(-1),X(0),Y(10),QF_P,1.6,'5 4');
@@ -11402,10 +11403,11 @@ const BILDER={
  'fk-t-park':{w:350,h:292,alt:'Treppenfunktion P(t) der Parkgebühr für t von 0 bis 8 h: jede begonnene Stunde 2 €, höchstens 12 €. Jede Stufe hat links einen leeren und rechts einen vollen Punkt: 0 < t ≤ 1 kostet 2 €, 1 < t ≤ 2 kostet 4 €, bis 4 < t ≤ 5 kostet 10 €, ab t > 5 kostet es 12 €.',svg:()=>fgBild('t-park')},
  'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist violett hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
  /* M3 Quadratische Funktionen 1: Graph und Parameter (patch156) */
- 'qf-allg':{w:350,h:270,neben:true,alt:'Allgemeine Parabel f(x) = a · x² + b · x + c, nach oben offen: rot der Scheitel S = (xₛ | yₛ), violett gestrichelt die senkrechte Symmetrieachse durch S, grün der Schnittpunkt (0 | c) mit der y-Achse und der Spiegelpunkt auf gleicher Höhe.',svg:()=>qfBild('allg')},
+ 'qf-allg':{w:350,h:280,neben:true,alt:'Allgemeine Parabel f(x) = a · x² + b · x + c, nach oben offen: rot der Scheitel S = (xₛ | yₛ), violett gestrichelt die senkrechte Symmetrieachse durch S, grün der Schnittpunkt (0 | c) mit der y-Achse und der Spiegelpunkt auf gleicher Höhe.',svg:()=>qfBild('allg')},
  'qf-mitte':{w:350,h:270,neben:true,alt:'Parabel mit den Nullstellen x₁ und x₂. Die Scheitelstelle xₛ liegt genau in der Mitte, beide Nullstellen sind gleich weit davon entfernt.',svg:()=>qfBild('mitte')},
+ 'qf-faktor':{w:302,h:236,neben:true,alt:'Tabelle x = 0, 1, 2, 3, 4 und x² = 0, 1, 4, 9, 16. Pfeile von x = 1 aus: x mal 2, dann x² mal 4 (rot); x mal 3, dann x² mal 9 (grün); x mal 4, dann x² mal 16 (violett).',svg:()=>qfBild('faktor')},
  'qf-zuwachs':{w:350,h:216,alt:'Wertetabelle von x² für x = 0 bis 4: 0, 1, 4, 9, 16. Oben Bögen +1 von Spalte zu Spalte, unten die Zuwächse +1, +3, +5, +7. Darunter: Die Zuwächse wachsen jedes Mal um 2.',svg:()=>qfBild('zuwachs')},
- 'qf-normal':{w:350,h:296,neben:true,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
+ 'qf-normal':{w:350,h:306,neben:true,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
  'qf-a':{w:350,h:270,alt:'Vier Parabeln mit Scheitel im Ursprung: 2 · x² (rot, schmaler), x² (grau gestrichelt), 0,5 · x² (grün, breiter) und −x² (violett, nach unten offen).',svg:()=>qfBild('a')},
  'qf-c':{w:350,h:270,alt:'Drei gleich geformte Parabeln: x² + 2 (rot, Scheitel (0 | 2)), x² (grau gestrichelt, Scheitel (0 | 0)) und x² − 3 (grün, Scheitel (0 | −3)).',svg:()=>qfBild('c')},
  'qf-scheitel':{w:350,h:254,neben:true,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
