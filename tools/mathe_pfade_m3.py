@@ -1344,7 +1344,7 @@ Viele Formeln aus der Physik beschreiben eine direkte Proportionalität:
 | Formel | in Worten |
 | s = v · t | **Weg s ~ Zeit t:** Je länger man mit gleicher Geschwindigkeit v unterwegs ist, desto größer ist der zurückgelegte Weg. Doppelte Zeit, doppelter Weg. |
 | U = R · I | **Spannung U ~ Stromstärke I:** Je mehr Strom durch denselben Widerstand R fließt, desto größer ist die Spannung. Doppelte Stromstärke, doppelte Spannung. |
-| m = ρ · V | **Masse m ~ Volumen V:** Je mehr man von einem Stoff mit der Dichte ρ hat, desto schwerer ist er. Doppeltes Volumen, doppelte Masse. |
+| m = ρ · V | **Masse m ~ Volumen V:** Je mehr man von einem Stoff mit der Dichte ρ hat, desto schwerer ist er. Doppeltes Volumen, doppelte Masse. |
 
 Der Proportionalitätsfaktor k ist hier v, R oder ρ.""")
 
