@@ -9310,8 +9310,7 @@ function trBild(art){let s='';
     s+=trTx(196,y+60,'jeweils „von α“',{s:13,a:'start',c:'#555',b:false});
     return s}
   if(art==='leiter'||art==='leiter2'){const zw=art==='leiter2',F=[70,262],T=[160,30],C=[160,262];
-    s+=`<rect x="160" y="14" width="26" height="252" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
-    for(let k=1;k<12;k++){const t=k/12,p=[F[0]+(T[0]-F[0])*t,F[1]+(T[1]-F[1])*t];s+=svgL(p[0]-7,p[1],p[0]+7,p[1],'#a04000',2)}
+    s+=`<rect x="160" y="14" width="64" height="252" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
     s+=trDr(F,T,C,{ak:zw?'':'d = ?',gk:zw?'4 m':'h = ?',hy:zw?'Leiter s = ?':'Leiter 6 m',wt:'70°',r:40});
     return s}
   if(art==='bsp-rolltreppe'){const A=[30,230],C=[300,230],B=[300,41];
@@ -9319,8 +9318,7 @@ function trBild(art){let s='';
     s+=trTx(166,262,'Rolltreppe (nicht maßstäblich)',{s:12,c:'#666',b:false});
     return s}
   if(art==='bsp-leiterwinkel'){const F=[110,262],T=[200,22],C=[200,262];
-    s+=`<rect x="200" y="12" width="26" height="254" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
-    for(let k=1;k<12;k++){const t=k/12,p=[F[0]+(T[0]-F[0])*t,F[1]+(T[1]-F[1])*t];s+=svgL(p[0]-7,p[1],p[0]+7,p[1],'#a04000',2)}
+    s+=`<rect x="200" y="12" width="64" height="254" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
     s+=trDr(F,T,C,{ak:'1,5 m',gk:'',hy:'5 m',wt:'α = ?',r:40});
     return s}
   if(art==='beziehung'){const A=[30,200],C=[250,200],B=[250,52];
