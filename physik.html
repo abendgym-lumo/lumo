@@ -520,12 +520,19 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 #skBlatt .ttab .leer.lb{height:2.5em}
-.sk-zus,.sk-q{clear:both}
+.sk-zus,.sk-q,.sk-neu{clear:both}
+.sk-ganz{display:flow-root;break-inside:avoid}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
 #skBlatt .sk-foto.neben{float:right;width:78mm;margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
+#skBlatt .sk-foto.neben+.merke{clear:none}
+#skBlatt .graph.gneben,#skBlatt .sk-foto.neben{clear:right}
+#skBlatt .sk-e .graph.gneben+p{break-after:avoid}
+/* Gerade zeichnen: zwei Aufgaben nebeneinander */
+#skBlatt .sk-q.sk-halb{display:inline-block;width:49%;vertical-align:top;box-sizing:border-box;padding-right:3mm}
+#skBlatt .sk-halb .graph{float:none;width:100%;margin:1mm 0 0}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -648,7 +655,7 @@ const vkP=s=>String(s).replace(/\[\[vek\s+([^\[\]|]+?)\]\]/g,(m,u)=>'('+vkTeile(
 const rT=h=>pktNW(absU(rT0(h))),rT0=h=>wzH(absS(vkH(String(h)))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="intg"><span class="ints" aria-hidden="true">∫</span><span class="intl" aria-hidden="true"><span>${b.trim()}</span><span>${a.trim()}</span></span><span class="sr-only"> Integral von ${a.trim()} bis ${b.trim()} </span></span>`).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>`<span class="binom"><span class="bi" aria-hidden="true"><span>${a.trim()}</span><span>${b.trim()}</span></span><span class="sr-only"> ${a.trim()} über ${b.trim()} </span></span>`).replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>`<span class="per">${c}</span>`).join('')+'<span class="sr-only"> periodisch</span>').replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>`<sup class="hz"><span class="sr-only">hoch </span>${u.trim()}</sup>`).replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>`<span class="lim"><span>lim</span><span>${u.trim()}</span></span>`).replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>`<span class="frac"><span>${z.trim()}</span><span>${n.trim()}</span></span>`);
 /* dasselbe als reiner Text für Word */
 const pT=s=>absU(pT0(s)),pT0=s=>absS(vkP(String(s))).replace(/\[\[∫\s*([^\[\]|]*?)\s+bis\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'∫ von '+a.trim()+' bis '+b.trim()).replace(/\[\[([^\[\]|]+?)\s+über\s+([^\[\]|]+?)\]\]/g,(m,a,b)=>'('+a.trim()+' über '+b.trim()+')').replace(/\[\[\.([^\[\]|]+?)\]\]/g,(m,u)=>[...u.trim()].map(c=>c+'\u0307').join('')).replace(/\[\[\^([^\[\]|]+?)\]\]/g,(m,u)=>'^('+u.trim()+')').replace(/\[\[lim\s+([^\[\]|]+?)\]\]/g,(m,u)=>'lim('+u.trim()+')').replace(/\[\[([^\[\]|]+?)\|([^\[\]]+?)\]\]/g,(m,z,n)=>'('+z.trim()+') / ('+n.trim()+')').replace(/\*\*([^*\n]+)\*\*/g,'$1');
-const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
+const typLabel=t=>(isMulti(t)?`${t.n} aus ${t.opts.length}`:t.typ==='klick'&&t.gerade?'Gerade zeichnen':t.typ==='klick'&&t.punkte?'Punkte eintragen':TYPN[t.typ]||'Rechnung')+(t.typ!=='klick'&&(t.graph||t.teile?.some(x=>x.graph))?' · Diagramm':'');
 const L8='abcdefgh',G8='ABCDEFGH';
 const zuordR=t=>[...t.paare.map(p=>p[1]),...(t.extra||[])];
 const STUFEN={basis:'Basis',training:'Training',matura:'Matura'};
@@ -797,6 +804,7 @@ function graphSVG(g,vals,opt){
       if(sc<bs){bs=sc;best=[c,b]}});
     PL.push(best[1]);const c=best[0];o+=`<text x="${c[0].toFixed(1)}" y="${c[1].toFixed(1)}" text-anchor="${c[2]}" font-size="${l.s}" font-weight="bold" fill="${l.col}" paint-order="stroke" stroke="#fff" stroke-width="4">${esc(l.t)}</text>`})}
   /* Klick-Aufgabe: gesetzter Punkt (orange; nach dem Prüfen grün oder rot) */
+  if(K?.ger&&K.pp?.length===2&&Math.abs(K.pp[0][0]-K.pp[1][0])>1e-9){const[A,B]=K.pp,k=(B[1]-A[1])/(B[0]-A[0]),d=A[1]-k*A[0];let u=+g.xmin||0,w=+g.xmax;if(Math.abs(k)>1e-9){const s1=((+g.ymin||0)-d)/k,s2=(+g.ymax-d)/k;u=Math.max(u,Math.min(s1,s2));w=Math.min(w,Math.max(s1,s2))}o+=`<path class="gk-ger" d="M${X(u).toFixed(1)} ${Y(k*u+d).toFixed(1)}L${X(w).toFixed(1)} ${Y(k*w+d).toFixed(1)}" fill="none" stroke="${K.st==='ok'?'#1e8449':K.st==='bad'?'#c0392b':'#1f4e9e'}" stroke-width="3"/>`}
   if(K?.pp){const c0=K.st==='ok'?'#1e8449':'#d35400';K.pp.forEach(q=>{const bad=(K.bad||[]).some(b=>pkEq(b,q)),c=bad?'#c0392b':c0,px=X(q[0]),py=Y(q[1]);o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="${c}" stroke="#fff" stroke-width="1.5"/>`+(bad?`<path d="M${(px-3.5).toFixed(1)} ${(py-3.5).toFixed(1)}l7 7m0 -7l-7 7" stroke="#fff" stroke-width="2"/>`:'')});
     if(K.cur){const px=X(K.cur[0]),py=Y(K.cur[1]);o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="none" stroke="#1f4e9e" stroke-width="2.5" stroke-dasharray="4 3"/>`}}
   if(K?.p){const px=X(K.p[0]),py=Y(K.p[1]),c=K.st==='ok'?'#1e8449':K.st==='bad'?'#c0392b':'#d35400';o+=`<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="12" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5"/><path d="M${(px-7).toFixed(1)} ${py.toFixed(1)}H${(px+7).toFixed(1)}M${px.toFixed(1)} ${(py-7).toFixed(1)}V${(py+7).toFixed(1)}" stroke="${c}" stroke-width="2.5"/>`}
@@ -898,7 +906,7 @@ const GK={};
 const zEval=(z,vals)=>{const e=v=>typeof v==='string'?ev(v,vals||{}):+v;return{x:z.x?z.x.map(e):null,y:z.y?z.y.map(e):null}};
 const zIn=(z,p)=>(!z.x||(p[0]>=Math.min(...z.x)&&p[0]<=Math.max(...z.x)))&&(!z.y||(p[1]>=Math.min(...z.y)&&p[1]<=Math.max(...z.y)));
 const klickZiele=(t,I)=>(t.bereiche||[]).map(z=>zEval(z,I?.vals));
-function klickSVG(id){const {t,I,locked}=GK[id];const sv=LKSEL[id]||{};if(t.punkte)return graphSVG(t.graph,I.vals,{klick:{pp:locked?t.punkte:TVAL[id]||[],st:locked?'ok':sv.st||'neu',bad:sv.bad||[],cur:locked?null:GKC[id]||null}});return graphSVG(t.graph,I.vals,{klick:{p:TVAL[id]||null,st:locked?'ok':sv.st||'neu',ziele:locked||sv.zeig?klickZiele(t,I):null}})}
+function klickSVG(id){const {t,I,locked}=GK[id];const sv=LKSEL[id]||{};if(t.punkte)return graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:locked?t.punkte:TVAL[id]||[],st:locked?'ok':sv.st||'neu',bad:sv.bad||[],cur:locked?null:GKC[id]||null}});return graphSVG(t.graph,I.vals,{klick:{p:TVAL[id]||null,st:locked?'ok':sv.st||'neu',ziele:locked||sv.zeig?klickZiele(t,I):null}})}
 function klickHTML(t,I,key,locked){const id=key+'|'+t.id;GK[id]={t,I,locked:!!locked};return`<div class="graph gk${locked?' gk-fix':''}" data-gk="${esc(id)}">${klickSVG(id)}</div>`+(t.punkte?`<p class="small gk-pl" data-gkl="${esc(id)}" aria-live="polite">${esc(locked?'Richtig: '+pkTxt(t.punkte):pkListe(id))}</p>`:'')}
 const klickAns=(t,p)=>{const n=s=>String(s||'').split(' in ')[0].trim();const f=v=>de(+(+v).toPrecision(2));return`${n(t.graph.x)||'x'} ≈ ${f(p[0])}, ${n(t.graph.y)||'y'} ≈ ${f(p[1])}`};
 function klickCheck(t,key,I){if(t.punkte)return pkCheck(t,key,I);const id=key+'|'+t.id;const p=TVAL[id];if(!p)return{ok:false,code:'format',msg:'Klick zuerst auf eine Stelle im Diagramm.'};const ans=klickAns(t,p);
@@ -916,10 +924,22 @@ function pkSnap(t,p){const g=t.graph,r=t.raster||[+g.xstep||1,+g.ystep||1],x0=+g
   while(x>x1+1e-9)x=+(x-r[0]).toFixed(6);while(y>y1+1e-9)y=+(y-r[1]).toFixed(6);return[Math.max(x,x0),Math.max(y,y0)]}
 const pkN=v=>de(+(+v).toPrecision(6));
 const pkTxt=P=>[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(p=>'('+pkN(p[0])+'\u00a0|\u00a0'+pkN(p[1])+')').join(', ');
-function pkToggle(id,p){const G=GK[id];const q=pkSnap(G.t,p);const v=(TVAL[id]||[]).slice();const i=v.findIndex(x=>pkEq(x,q));if(i>=0)v.splice(i,1);else v.push(q);TVAL[id]=v;LKSEL[id]={st:'neu'};return i<0}
+function pkToggle(id,p){const G=GK[id];const q=pkSnap(G.t,p);const v=(TVAL[id]||[]).slice();const i=v.findIndex(x=>pkEq(x,q));if(i>=0)v.splice(i,1);else if(G.t.gerade&&v.length>1)v[1]=q;else v.push(q);TVAL[id]=v;LKSEL[id]={st:'neu'};return i<0}
 const pkListe=id=>{const v=TVAL[id]||[];return v.length?'Eingetragen: '+pkTxt(v):'Noch keine Punkte eingetragen.'};
 function pkZeig(id){const b=document.querySelector(`.gk[data-gk="${CSS.escape(id)}"]`);if(b)b.innerHTML=klickSVG(id);const l=document.querySelector(`[data-gkl="${CSS.escape(id)}"]`);if(l)l.textContent=pkListe(id)}
-function pkCheck(t,key,I){const id=key+'|'+t.id;const P=TVAL[id]||[];
+function gerCheck(t,id){const P=TVAL[id]||[],[k,d]=t.gerade,eq=(a,b)=>Math.abs(a-b)<1e-6;
+  if(P.length<2)return{ok:false,code:'format',msg:'Trag zwei Punkte der Geraden ein: Tippe im Diagramm auf zwei Gitterpunkte. Die Gerade wird dann gezeichnet.'};
+  const ans='Gerade durch '+pkTxt(P),bad=P.filter(p=>!eq(k*p[0]+d,p[1]));
+  if(!bad.length){LKSEL[id]={st:'ok'};return{ok:true,ans}}
+  LKSEL[id]={st:'bad',bad};const[A,B]=P,no=(code,msg)=>({ok:false,ans,code,msg});
+  if(eq(A[0],B[0]))return no('gs','Die Gerade ist senkrecht. Vom Startpunkt aus musst du auch nach rechts gehen.');
+  const k1=(B[1]-A[1])/(B[0]-A[0]),d1=A[1]-k1*A[0];
+  if(eq(k1,k))return no('gd','Die Steigung stimmt, aber der Startpunkt noch nicht. Wo schneidet der Graph die senkrechte Achse?');
+  if(eq(k1,-k))return no('gv',k>0?'Deine Gerade fällt. Schau auf das Vorzeichen von k.':'Deine Gerade steigt. Schau auf das Vorzeichen von k.');
+  if(eq(d1,d)&&eq(Math.abs(k1*k),1))return no('gk','Der Startpunkt stimmt. Bei der Steigung hast du „nach rechts“ mit „nach oben“ oder „nach unten“ vertauscht.');
+  if(eq(d1,d))return no('gk2','Der Startpunkt stimmt, die Steigung noch nicht. Zeichne vom Startpunkt aus das Steigungsdreieck.');
+  return no('gx','Die Gerade passt noch nicht. Beginne mit dem Startpunkt auf der senkrechten Achse und geh dann mit der Steigung weiter.')}
+function pkCheck(t,key,I){const id=key+'|'+t.id;if(t.gerade)return gerCheck(t,id);const P=TVAL[id]||[];
   if(!P.length)return{ok:false,code:'format',msg:'Trag zuerst die Punkte ein: Tippe im Diagramm auf die passenden Gitterpunkte.'};
   const R=t.punkte,ans=pkTxt(P),bad=P.filter(p=>!R.some(r=>pkEq(r,p))),fehlt=R.filter(r=>!P.some(p=>pkEq(p,r)));
   if(!bad.length&&!fehlt.length){LKSEL[id]={st:'ok'};return{ok:true,ans}}
@@ -2034,8 +2054,8 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(t.typ==='zuord'){const sv=LKSEL[key+'|'+t.id]||{};const R=zuordR(t);return`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I)+`<div class="zuord"><div class="zlinks">${t.paare.map((p,i)=>`<div class="zrow"><span class="zl">${tpl(p[0],I.vals,{})}</span><select class="lk${sv.wrong?.includes(i)?' bad':''}" id="zu-${esc(key)}-${i}" aria-label="Zuordnung ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.zorder.map((o,j)=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${G8[j]}</option>`).join('')}</select></div>`).join('')}</div>${t.bilder?'':`<div class="zrechts">${I.zorder.map((o,j)=>`<div><b>${G8[j]}</b>${zEq(R[o])?' = ':' '}${tpl(R[o],I.vals,{})}</div>`).join('')}</div>`}</div>`}
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
-  if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
-  if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
+  if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.gerade?'<p class="small mut gk-tip gk-tip-p">Tippe auf zwei Gitterpunkte, die auf der Geraden liegen. Die Gerade wird dann gezeichnet. Nochmals tippen löscht einen Punkt.</p>':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
+  if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{}).replace(/\n/g,'<br>')+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur im Test auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
@@ -2045,7 +2065,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
-const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
+const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}).replace(/\n/g,'<br>'):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
 function lsgHTML(t,I){return`<div class="lsg">${lsgIn(t,I)}</div>`}
 function lsgIn(t,I){return lsgIn0(t,I)+(t?.lsgSkizze?skizzeHTML(t.lsgSkizze,I?.vals,{ERG:I?.ERG}):'')}
 function lsgIn0(t,I){
@@ -2053,7 +2073,7 @@ function lsgIn0(t,I){
   if(isOffen(t))return`<b>Erwartungshorizont</b><br>${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Richtig ist:</b> ${lkFilled(t,I,true)}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='einordnen')return`<b>Richtig ist:</b><br>${einSol(t,I,true)}${t.lsg?'<br>'+rT(tplL(t.lsg,I.vals,{})):''}`;
-  if(t.typ==='klick'&&t.punkte)return`<b>Richtig sind die Punkte ${esc(pkTxt(t.punkte))}.</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{pp:t.punkte,st:'ok'}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
+  if(t.typ==='klick'&&t.punkte)return`<b>${t.gerade?'Richtig ist zum Beispiel die Gerade durch':'Richtig sind die Punkte'} ${esc(pkTxt(t.punkte))}.</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='klick')return`<b>Richtig ist der grün markierte Bereich${t.zt?': '+tpl(t.zt,I.vals,{}):'.'}</b><div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='tabelle')return`<b>Richtig ist:</b>${tbTab(t,I,c=>`<span class="lkok">${t.bruch?rT(esc(brTx(tbShow(c,I)))):esc(tbShow(c,I))}</span>`)}${t.lsg?rT(tplL(t.lsg,I.vals,{})):''}`;
   if(t.typ==='zuord')return`<b>Richtig ist:</b><br>${t.paare.map(p=>tpl(p[0],I.vals,{})+' → '+tpl(p[1],I.vals,{})).join('<br>')}${t.lsg?'<br>'+tplL(t.lsg,I.vals,{}):''}`;
@@ -4392,14 +4412,14 @@ ANIM.einheitskreis={unter:'Einheitskreis (Radius 1): Der Winkel α beginnt immer
     o+=L(cx,cy,X(1),cy,'#222',4)+T(X(1)+6,cy-8,'Start 0°',{a:'start',s:13,b:1,c:'#222'});
     o+=bogen(g,46,'#b7791f',2.8,'rgba(244,180,0,.24)');
     if(g>=0.5){const h=rad(Math.min(g,359.5)/2);o+=T(Math.abs(Math.cos(h))<0.35?cx+20:cx+64*Math.cos(h),cy-64*Math.sin(h)+6,'α',{s:19,b:1,c:'#7a4a00'})}
-    if(mirror){o+=bogen(m,24,'#e67e22',1.8)+L(cx,cy,X(mc),Y(ms),'#e67e22',2.2,'6 4')+L(X(c),Y(s),X(mc),Y(ms),'#888',1.6,'3 4')+`<circle cx="${X(mc).toFixed(1)}" cy="${Y(ms).toFixed(1)}" r="5" fill="#e67e22"/>`+pLab(mc,ms,'P′('+ekZ(mc)+' | '+ekZ(ms)+')','#b35900')}
+    if(mirror){o+=bogen(m,24,'#8e24aa',1.8)+L(cx,cy,X(mc),Y(ms),'#8e24aa',2.2,'6 4')+L(X(c),Y(s),X(mc),Y(ms),'#888',1.6,'3 4')+`<circle cx="${X(mc).toFixed(1)}" cy="${Y(ms).toFixed(1)}" r="5" fill="#8e24aa"/>`+pLab(mc,ms,'P′('+ekZ(mc)+' | '+ekZ(ms)+')','#6a1b9a')}
     /* cos = x-Koordinate (blau), sin = y-Koordinate (rot), Radius 1 (grün) */
     o+=L(cx,cy,X(c),cy,'#1f4e9e',6)+L(X(c),cy,X(c),Y(s),'#c0392b',6)+L(cx,cy,X(c),Y(s),'#1e8449',4);
     if(Math.abs(c)>0.14)o+=T(X(c/2),s>=0?cy+36:cy-12,'cos α',{s:15,b:1,c:'#1f4e9e'});
     if(Math.abs(s)>0.14)o+=T(X(c)+(c>=0?9:-9),Y(s/2)+5,'sin α',{s:15,b:1,c:'#c0392b',a:c>=0?'start':'end'});
     {const mx=(cx+X(c))/2,my=(cy+Y(s))/2,fx=X(c),fy=cy;let nx=-(Y(s)-cy),ny=X(c)-cx;const ln=Math.hypot(nx,ny)||1;nx/=ln;ny/=ln;if(nx*(mx-fx)+ny*(my-fy)<0){nx=-nx;ny=-ny}let ly=my+ny*14+5;if(Math.abs(c)<0.02){nx=c>=0?-1:1;ly=Y(s*0.72)+5}else if(Math.abs(s)<0.02){nx=0;ly=s>=0?cy-10:cy+36}o+=T(mx+nx*14,ly,'1',{s:15,b:1,c:'#1e8449'})}
     o+=`<circle cx="${X(c).toFixed(1)}" cy="${Y(s).toFixed(1)}" r="5.5" fill="#111"/>`+pLab(c,s,'P('+ekZ(c)+' | '+ekZ(s)+')','#111');
-    o+=T(14,30,'α = '+Ad+'°',{a:'start',s:22,b:1,c:'#7a4a00'});if(mirror)o+=T(14,52,'180° − α '+(Ad>180?'+ 360° ':'')+'= '+m+'°',{a:'start',s:14,b:1,c:'#b35900'});
+    o+=T(14,30,'α = '+Ad+'°',{a:'start',s:22,b:1,c:'#7a4a00'});if(mirror)o+=T(14,52,'180° − α '+(Ad>180?'+ 360° ':'')+'= '+m+'°',{a:'start',s:14,b:1,c:'#6a1b9a'});
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Einheitskreis mit dem Winkel α = ${Ad} Grad, gemessen ab der positiven x-Achse gegen den Uhrzeigersinn. Punkt P mit cos α ${ekGl(c)} ${ekZ(c)} und sin α ${ekGl(s)} ${ekZ(s)}." xmlns="http://www.w3.org/2000/svg" font-family="Arial,Helvetica,sans-serif">${o}</svg>`;
     pf.textContent='α = '+Ad+'°: P = (cos '+Ad+'° | sin '+Ad+'°) '+ekGl(c,s)+' ('+ekZ(c)+' | '+ekZ(s)+')';
     const vz=v=>Math.abs(v)<1e-9?'= 0':v>0?'> 0':'< 0';
@@ -8092,7 +8112,7 @@ ANIM.qgturm={unter:'Mia steht auf der Plattform des Aussichtsturms, 15 m über d
 
 /* ANIM.qghoehe (M3 Lernpfad 3): Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t².
    Eine Höhenlinie bei 15, 20 und 25 m: zweimal, einmal oder nie auf dieser Höhe (D > 0, D = 0, D < 0). */
-ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t². Die gestrichelte Linie zeigt eine Höhe H: zuerst 15 m, dann 20 m, dann 25 m. Jeder Knopfdruck setzt die Linie und wirft den Ball. Blass bleibt der Ball dort, wo er die Linie erreicht. Rechts stehen die Gleichung 20 · t − 5 · t² = H in Normalform und ihre Diskriminante D.',init(box){
+ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t². Die gestrichelte Linie zeigt eine Höhe H: zuerst 15 m, dann 20 m, dann 25 m. Jeder Knopfdruck setzt die Linie und wirft den Ball. Blass bleibt der Ball dort, wo er die Linie erreicht. Rechts stehen die geordnete Gleichung und ihre Diskriminante D = b² − 4ac.',init(box){
   box.classList.add('par');
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -8122,7 +8142,7 @@ ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach 
     else s+=qgBall(XB,YB-10,10,1);
     /* rechts: Gleichung und Diskriminante */
     const X=380;s+=svgT(X,40,'Höhe ≈ 20 · t − 5 · t²',{s:15,b:1});
-    if(fertig){const q=Hh/5,D=4-q;const z=[[`20 · t − 5 · t² = ${Hh}`,0],['Normalform:',1],[`t² − 4 · t + ${q} = 0`,0],[`D = 2² − ${q} = ${String(D).replace('-','−')}`,0],
+    if(fertig){const q=Hh/5,D=16-4*q;const z=[[`20 · t − 5 · t² = ${Hh}`,0],['durch −5 dividiert:',1],[`t² − 4 · t + ${q} = 0`,0],[`D = (−4)² − 4 · ${q} = ${String(D).replace('-','−')}`,0],
         [D>0?'D > 0: zwei Lösungen':D===0?'D = 0: eine Lösung':'D < 0: keine Lösung',1],[D>0?'t = 1 s und t = 3 s':D===0?'t = 2 s':'nie 25 m hoch',0]];
       z.forEach(([t,b],i)=>{s+=svgT(X,78+i*30,t,{s:15,b:b,c:i>=4?(D>0?'#1e8449':D===0?'#b9770e':'#c0392b'):'#1b2631'})})}
     else s+=svgT(X,78,`Linie: H = ${Hh} m`,{s:15,c:'#1f618d'});
@@ -8241,34 +8261,46 @@ function lfScooter(x,y,s,w){s=s||1;w=w||0;const k='#1b2631',r=6*s;let o='';
   /* Helm */
   const h=y-1*s-46*0.82*s;o+=`<path d="M${f1(x-8.5*s)} ${f1(h-1*s)} Q${f1(x)} ${f1(h-15*s)} ${f1(x+8.5*s)} ${f1(h-1*s)} Z" fill="#e74c3c" stroke="${k}" stroke-width="${1.2*s}"/>`;
   return o}
+/* patch224: Tabelle mit Pfeilen oben (Schritt bei x) und unten (Änderung bei f(x)); sp = [Text x, Text f(x), Breite], pf = [von, nach, oben, unten, Farbe] */
+function lfPfeilTab(kopf,sp,pf){const kw=kopf[2],x0=4,yo=pf.some(q=>q[5]>40)?84:50,zh=30,W=kw+sp.reduce((a,q)=>a+q[2],0);let s='',x=x0+kw;const m=[];
+  s+=`<rect x="${x0}" y="${yo}" width="${W}" height="${2*zh}" rx="4" fill="#fff" stroke="#8a93a6"/><rect x="${x0}" y="${yo}" width="${kw}" height="${2*zh}" rx="4" fill="#eef2fb" stroke="#8a93a6"/>`+svgL(x0,yo+zh,x0+W,yo+zh,'#8a93a6',1.2);
+  s+=trTx(x0+kw/2,yo+20,kopf[0],{s:13,c:'#222'})+trTx(x0+kw/2,yo+zh+20,kopf[1],{s:13,c:'#222'});
+  sp.forEach((q,i)=>{if(i)s+=svgL(x,yo,x,yo+2*zh,'#c9cfdb',1);m.push(x+q[2]/2);s+=trTx(x+q[2]/2,yo+20,q[0],{s:13,c:'#222',b:false})+trTx(x+q[2]/2,yo+zh+20,q[1],{s:13,c:'#222',b:false});x+=q[2]});
+  pf.forEach(([a,b,o,u,c,hoch])=>{const A=m[a]+(hoch?-3:3),B=m[b]-3,h=hoch||24;
+    [[yo-3,-1,o],[yo+2*zh+3,1,u]].forEach(([y,r,t])=>{s+=`<path d="M${f1(A)} ${y} C${f1(A+6)} ${y+r*h} ${f1(B-6)} ${y+r*h} ${f1(B)} ${y+r*4}" fill="none" stroke="${c}" stroke-width="2.4"/>`;
+      s+=`<path d="M${f1(B+2)} ${y} l-8.5 ${r*5.5} l8.5 ${r*4.5} z" fill="${c}"/>`;
+      s+=trTx((A+B)/2,r<0?y-h*0.75-6:y+h*0.75+16,t,{s:14,c})})});
+  return s}
 /* ---------- Skizzen ---------- */
 function lfBild(art){let s='';
+  if(art==='tab-mia')return lfPfeilTab(['x in min','K(x) in €',70],[['0','1',36],['1','1,25',44],['2','1,50',44],['…','…',30],['6','2,50',44],['…','…',30]],[[0,1,'+ 1','+ 0,25',LF_R],[2,4,'+ 4','+ 4 · 0,25',LF_G]]);
+  if(art==='tab-allg')return lfPfeilTab(['x','f(x)',44],[['0','d',34],['1','d + k',48],['…','…',28],['x','f(x)',46],['x + 1','f(x + 1)',66],['x + h','f(x + h)',68]],[[0,1,'+ 1','+ k',LF_R],[3,4,'+ 1','+ k',LF_R,20],[3,5,'+ h','+ h · k',LF_G,78]]);
   if(art==='scooter'){const F=lfAx({x0:0,x1:20,y0:0,y1:6,ux:14,uy:36,ox:44,oy:250,gx:1,gy:0.5,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(20),Y(6),LF_B,2.8);
     [[0,1],[1,1.25],[2,1.5],[3,1.75],[10,3.5],[20,6]].forEach(p=>s+=lfP(X,Y,p,LF_R,4.4));
     s+=abT(X(10)-4,Y(3.5)-12,'(10 | 3,5)',{s:12,c:LF_R,a:'end'});
     s+=abT(X(0)+10,Y(1)+22,'(0 | 1) Freischalten',{s:12,c:LF_R,a:'start'})+abT(X(15),Y(4.75)-14,'K',{s:15,c:LF_B});
     return s}
-  if(art==='k-scooter'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:58,ox:44,oy:270,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
-    s+=svgL(X(0),Y(1),X(12),Y(4),LF_B,2.8)+abT(X(11.2),Y(3.8)-12,'K',{s:15,c:LF_B});
-    s+=lfP(X,Y,[0,1])+abT(X(0)+10,Y(1)+18,'d = 1',{s:14,a:'start'});
-    s+=lfDreieck(X,Y,[2,1.5],1,0.25,LF_R,['1','0,25'],{s:13});
-    s+=lfDreieck(X,Y,[5,2.25],4,1,LF_B,['4','1'],{s:14,dash:'6 4'});
+  if(art==='k-scooter'){const F=lfAx({x0:0,x1:8,y0:0,y1:3,ux:36,uy:62,ox:44,oy:222,gx:1,gy:0.25,lx:1,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
+    s+=svgL(X(0),Y(1),X(8),Y(3),LF_B,2.8)+abT(X(7.5),Y(2.875)-12,'K',{s:15,c:LF_B});
+    s+=lfDreieck(X,Y,[0,1],1,0.25,LF_R,['1','0,25'],{s:13});
+    s+=lfDreieck(X,Y,[2,1.5],4,1,LF_G,['4','4 · 0,25 = 1'],{s:14});
+    s+=lfP(X,Y,[0,1])+abT(X(0)+8,Y(1)-32,'(0 | 1)',{s:14,a:'start'});
     return s}
   if(art==='allg'){const W=330,ox=46,oy=232,X=x=>ox+x*30,Y=y=>oy-y*30;
     s+=svgL(ox-20,oy,W-10,oy,'#222',1.4)+`<path d="M${W-5},${oy} l-8,-4 v8 z" fill="#222"/>`+svgL(ox,oy+16,ox,14,'#222',1.4)+`<path d="M${ox},9 l-4,8 h8 z" fill="#222"/>`;
     s+=svgT(W-8,oy+18,'x',{s:14,a:'end'})+svgT(ox+8,18,'f(x)',{s:14});
     const k=0.55,d=1.6,f=x=>k*x+d;
     s+=svgL(X(-0.6),Y(f(-0.6)),X(8.9),Y(f(8.9)),LF_B,2.8)+abT(X(8.6),Y(f(8.6))-12,'f',{s:15,c:LF_B});
+    s+=lfDreieck(X,Y,[0,d],1,k,LF_R,['1','k'],{s:14});
     s+=lfP(X,Y,[0,d])+abT(ox-8,Y(d)+5,'d',{s:15,a:'end'});
-    s+=lfDreieck(X,Y,[1.2,f(1.2)],1,k,LF_R,['1','k'],{s:14});
     const x1=4,x2=7.6;s+=svgL(X(x1),Y(0),X(x1),Y(f(x1)),'#888',1.2,'4 4')+svgL(X(x2),Y(0),X(x2),Y(f(x2)),'#888',1.2,'4 4')+svgL(X(0),Y(f(x1)),X(x1),Y(f(x1)),'#888',1.2,'4 4')+svgL(X(0),Y(f(x2)),X(x2),Y(f(x2)),'#888',1.2,'4 4');
     s+=lfDreieck(X,Y,[x1,f(x1)],x2-x1,k*(x2-x1),LF_G,['Δx','Δf'],{s:14,wy:2});
     s+=lfP(X,Y,[x1,f(x1)])+lfP(X,Y,[x2,f(x2)]);
     s+=svgT(X(x1),oy+17,'x₁',{s:14,a:'middle'})+svgT(X(x2),oy+17,'x₂',{s:14,a:'middle'})+svgT(ox-6,Y(f(x1))+5,'f(x₁)',{s:13,a:'end'})+svgT(ox-6,Y(f(x2))+5,'f(x₂)',{s:13,a:'end'});
     return s}
   if(art==='zeichnen'||art==='lsg-zeichnen'||art==='lsg-pk-zeichnen'){
-    const D={zeichnen:{k:-0.75,d:3,dx:4,dy:-3,x0:-1,x1:6,y0:-2,y1:4,N:4,t:['4 nach rechts','3 nach unten'],nm:'f(x) = −0,75 · x + 3'},
+    const D={zeichnen:{k:-0.75,d:4,dx:4,dy:-3,x0:-1,x1:6,y0:-1,y1:5,t:['4 nach rechts','3 nach unten'],nm:'f(x) = −0,75 · x + 4'},
       'lsg-zeichnen':{k:2/3,d:-1,dx:3,dy:2,x0:-2,x1:5,y0:-3,y1:3,N:1.5,t:['3 nach rechts','2 nach oben'],nm:'f(x) = ⅔ · x − 1'},
       'lsg-pk-zeichnen':{k:-1.5,d:4,dx:2,dy:-3,x0:-1,x1:5,y0:-2,y1:5,N:8/3,t:['2 nach rechts','3 nach unten'],nm:'f(x) = −1,5 · x + 4'}}[art];
     const F=lfAx({x0:D.x0,x1:D.x1,y0:D.y0,y1:D.y1,ux:38,uy:38,ox:36,oy:20+38*(D.y1-D.y0),xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
@@ -8276,8 +8308,13 @@ function lfBild(art){let s='';
     s+=lfDreieck(X,Y,[0,D.d],D.dx,D.dy,LF_R,D.t,{s:13,sy:art==='lsg-zeichnen'?-14:0,wx:art==='lsg-pk-zeichnen'?10:0});
     s+=lfP(X,Y,[0,D.d])+abT(X(0)-8,Y(D.d)+(D.k<0?16:-8),'(0 | '+abZ(D.d)+')',{s:13,a:'end'});
     s+=lfP(X,Y,[D.dx,D.d+D.dy],LF_R);
-    s+=lfP(X,Y,[D.N,0],LF_G,4.6)+(art==='zeichnen'?abT(X(D.N)-6,Y(0)+18,'N',{s:14,c:LF_G,a:'end'}):D.k<0?abT(X(D.N)+7,Y(0)-8,'N',{s:14,c:LF_G,a:'start'}):abT(X(D.N)-6,Y(0)-8,'N',{s:14,c:LF_G,a:'end'}));
+    if(D.N==null)s+=abT(X(D.dx)-8,Y(D.d+D.dy)+18,'('+abZ(D.dx)+' | '+abZ(D.d+D.dy)+')',{s:13,c:LF_R,a:'end'});else s+=lfP(X,Y,[D.N,0],LF_G,4.6)+(D.k<0?abT(X(D.N)+7,Y(0)-8,'N',{s:14,c:LF_G,a:'start'}):abT(X(D.N)-6,Y(0)-8,'N',{s:14,c:LF_G,a:'end'}));
     s+=svgT(X(D.x1)-4,Y(D.y1)+16,D.nm,{s:13,a:'end',b:1,c:LF_B,bg:'#fff'});
+    return s}
+  if(art==='achsen'){const F=lfAx({x0:-1,x1:6,y0:-3,y1:2,ux:38,uy:38,ox:36,oy:210,xn:'x',yn:'g(x)'}),X=F.X,Y=F.Y;s=F.s;
+    s+=lfLin(X,Y,0.5,-2,-1,6,-3,2,LF_B,2.8)+abT(X(5.5),Y(0.75)-12,'g',{s:15,c:LF_B,a:'end'});
+    s+=lfP(X,Y,[0,-2],LF_R,4.8)+abT(X(0)+10,Y(-2)+16,'(0 | −2)',{s:14,c:LF_R,a:'start'});
+    s+=lfP(X,Y,[4,0],LF_G,4.8)+abT(X(4)-6,Y(0)-10,'N = (4 | 0)',{s:14,c:LF_G,a:'end'});
     return s}
   if(art==='zwei'){const F=lfAx({x0:0,x1:16,y0:0,y1:5,ux:18,uy:46,ox:44,oy:262,gx:1,gy:0.5,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(16),Y(5),LF_B,2.6,'7 5');
@@ -8287,13 +8324,13 @@ function lfBild(art){let s='';
     s+=lfP(X,Y,[0,1],'#888',3.6)+abT(X(0)+8,Y(1)+17,'d = ?',{s:13,c:'#555',a:'start'});
     return s}
   if(art==='zwei-b'||art==='lsg-zweipunkte'){
-    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:27,pn:'P = (−2 | 7)',qn:'Q = (4 | −2)',t:['Δx = 6','Δf = −9']}
+    const D=art==='zwei-b'?{P:[-2,7],Q:[4,-2],k:-1.5,d:4,x0:-3,x1:5,y0:-3,y1:8,u:22,pn:'P',qn:'Q',t:['Δx = 6','Δf = −9']}
       :{P:[1,5],Q:[4,-1],k:-2,d:7,x0:-1,x1:5,y0:-2,y1:8,u:26,pn:'A',qn:'B',t:['Δx = 3','Δf = −6']};
     const F=lfAx({x0:D.x0,x1:D.x1,y0:D.y0,y1:D.y1,ux:D.u,uy:D.u,ox:36,oy:24+D.u*(D.y1-D.y0),xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=lfLin(X,Y,D.k,D.d,D.x0,D.x1,D.y0,D.y1,LF_B,2.8);
     s+=lfDreieck(X,Y,D.P,D.Q[0]-D.P[0],D.Q[1]-D.P[1],LF_G,D.t,{s:13});
     s+=lfP(X,Y,D.P)+lfP(X,Y,D.Q);
-    s+=art==='zwei-b'?abT(X(D.P[0])+18,Y(D.P[1])+22,D.pn,{s:13,a:'start'})+abT(X(D.Q[0])-8,Y(D.Q[1])+4,D.qn,{s:13,a:'end'}):abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'});
+    s+=art==='zwei-b'?abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'}):abT(X(D.P[0])-8,Y(D.P[1])+5,D.pn,{s:15,a:'end'})+abT(X(D.Q[0])-8,Y(D.Q[1])+5,D.qn,{s:15,a:'end'});
     s+=lfP(X,Y,[0,D.d],LF_B,3.8)+abT(X(0)+8,Y(D.d)-6,'d = '+abZ(D.d),{s:13,c:LF_B,a:'start'});
     return s}
   if(art==='d'){const F=lfAx({x0:0,x1:12,y0:0,y1:4,ux:24,uy:58,ox:44,oy:270,gx:1,gy:0.25,lx:2,ly:1,xn:'x in min',yn:'K(x) in €'}),X=F.X,Y=F.Y;s=F.s;
@@ -8303,7 +8340,7 @@ function lfBild(art){let s='';
   if(art==='anbieter'){const F=lfAx({x0:0,x1:24,y0:0,y1:8,ux:12,uy:28,ox:44,oy:262,gx:2,gy:1,lx:4,ly:2,xn:'x in min',yn:'Kosten in €'}),X=F.X,Y=F.Y;s=F.s;
     s+=svgL(X(0),Y(1),X(24),Y(7),LF_B,2.8)+svgL(X(0),Y(0),X(24),Y(7.2),LF_R,2.8,'8 5');
     s+=lfP(X,Y,[0,1],LF_B)+lfP(X,Y,[0,0],LF_R)+lfP(X,Y,[20,6],'#222');
-    s+=abT(X(9),Y(3.25)-12,'K: Mia',{s:14,c:LF_B,a:'end'})+abT(X(13),Y(3.9)+24,'K₂: ohne Freischalten',{s:14,c:LF_R,a:'start'})+abT(X(20)-8,Y(6)-10,'(20 | 6)',{s:13,a:'end'});
+    s+=abT(X(9),Y(3.25)-12,'K: Mia',{s:14,c:LF_B,a:'end'})+abT(X(13),Y(3.9)+24,'K₂',{s:14,c:LF_R,a:'start'})+abT(X(20)-8,Y(6)-10,'(20 | 6)',{s:13,a:'end'});
     return s}
   if(art==='t-graph'){const F=lfAx({x0:-2,x1:5,y0:-2,y1:4,ux:38,uy:38,ox:36,oy:248,fs:13,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s=F.s;
     s+=lfLin(X,Y,-2/3,2,-2,5,-2,4,LF_B,2.8)+abT(X(-1.2),Y(-2/3*-1.2+2)-12,'f',{s:15,c:LF_B});return s}
@@ -8420,7 +8457,7 @@ function lf2Bild(art){let s='';
     return s}
   if(art==='kerze'){const F=lfAx({x0:0,x1:16,y0:0,y1:22,ux:17,uy:10,ox:40,oy:250,gx:1,gy:2,lx:2,ly:4,fs:13,xn:'t in h',yn:'h(t) in cm'}),X=F.X,Y=F.Y;s=F.s;
     const t0=20/1.3;s+=`<rect x="${f1(X(0))}" y="${f1(Y(22))}" width="${f1(X(t0)-X(0))}" height="${f1(Y(0)-Y(22))}" fill="${LF_G}" opacity="0.1"/>`;
-    s+=svgL(X(t0),Y(0),X(t0),Y(22),LF_G,1.4,'5 4')+abT(X(t0/2),Y(0)-9,'Gültigkeitsbereich: 0 ≤ t ≤ 15,4',{s:13,c:LF_G,a:'middle'});
+    s+=svgL(X(t0),Y(0),X(t0),Y(22),LF_G,1.4,'5 4')+abT(X(t0/2),Y(0)-9,'Gültigkeitsbereich',{s:13,c:LF_G,a:'middle'});
     s+=svgL(X(0),Y(20),X(t0),Y(0),LF_B,2.6)+lfP(X,Y,[t0,0],LF_B,4.5);
     [[0,20],[1,18.7],[2,17.5],[3,16.1],[4,14.9],[5,13.6]].forEach(p=>s+=lfP(X,Y,p,LF_R,4.6));
     s+=abT(X(3.2),Y(16.6)-12,'Messwerte',{s:14,c:LF_R,a:'start'})+abT(X(8.3),Y(20-1.3*8.3)-12,'h(t) = 20 − 1,3 · t',{s:14,c:LF_B,a:'start'});
@@ -9182,7 +9219,7 @@ const WZ_R=/√(?:\(([^)]*)\)|([\p{L}\d]+))/gu;
 const trWz=(t,ueber)=>esc(t).replace(WZ_R,(m,k,e)=>`<tspan font-size="1.2em">√</tspan><tspan${ueber?' text-decoration="overline"':''}>${k||e}</tspan>`);
 /* patch208: ⁻⁴ als hochgestellter Text */
 const HO_Z='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ',HO_N='0123456789−+nkm';
-const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`);
+const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`).replace(/ₛ/g,'<tspan dx=".05em" dy=".3em" font-size=".75em">s</tspan><tspan dy="-.225em">​</tspan>');
 const trTx=(x,y,t,o)=>{o=o||{};if(String(t).includes('√')&&!o.wz)return trTx(x,y,t,{...o,wz:1})+trTx(x,y,t,{...o,wz:2});const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
   return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${trHo(o.wz?trWz(t,o.wz===2):esc(t))}</text>`};
 /* Bruch mit Bruchstrich, Mitte bei x, Bruchstrich bei y */
@@ -9253,16 +9290,15 @@ ANIM.trtreppe={unter:'Rolltreppe mit dem Neigungswinkel α. Grün: gefahrene Str
 function trBild(art){let s='';
   if(art==='namen'){
     s+=trTx(8,18,'Vom Winkel α aus gesehen',{s:14,a:'start',c:'#7a4a00'});
-    s+=trDr([34,146],[186,38],[186,146],{ak:'Ankathete von α',gk:'Gegenkathete von α',hy:'Hypotenuse',namen:true});
-    s+=trTx(8,192,'Vom Winkel β aus gesehen',{s:14,a:'start',c:'#5b2c6f'});
-    s+=trDr([34,316],[186,210],[186,316],{wo:'B',wt:'β',ak:'Ankathete von β',gk:'Gegenkathete von β',hy:'Hypotenuse',namen:true,cak:TR_AK,cgk:TR_GK});
+    s+=trDr([34,156],[166,58],[166,156],{ak:'',gk:'Gegenkathete von α',hy:'Hypotenuse',namen:true});
+    s+=trTx(100,190,'Ankathete von α',{s:14,c:TR_AK})+trTx(8,222,'Vom Winkel β aus gesehen',{s:14,a:'start',c:'#5b2c6f'});
+    s+=trTx(100,392,'Gegenkathete von β',{s:14,c:TR_GK})+trDr([34,358],[166,260],[166,358],{wo:'B',wt:'β',ak:'Ankathete von β',gk:'',hy:'Hypotenuse',namen:true,cak:TR_AK,cgk:TR_GK});
     return s}
   if(art==='aehnlich'){const A=[24,262],al=30,ca=Math.cos(al*Math.PI/180),sa=Math.sin(al*Math.PI/180),u=24,Pt=m=>[A[0]+m*u*ca,A[1]-m*u*sa];
     s+=svgL(10,A[1],340,A[1],TR_AK,3);const E=Pt(14.6);s+=svgL(A[0],A[1],E[0],E[1],TR_HY,3.5);
     [[4,'2 m'],[8,'4 m'],[12,'6 m']].forEach(([m,t],i)=>{const P=Pt(m);s+=svgL(P[0],P[1],P[0],A[1],TR_GK,3)+wRecht([P[0],A[1]],A,P,{s:9})+trTx(P[0]+6,(P[1]+A[1])/2+5,'h = '+t,{s:13,c:TR_GK,a:'start'})+lfP(x=>x,y=>y,P,TR_HY,3.5);
       s+=trTx(P[0]-sa*16-4,P[1]-ca*16+2,'s = '+m+' m',{s:13,c:TR_HY,rot:-al})});
     s+=wBogen(A,[A[0]+10,A[1]],E,{t:'30°',r:48,s:15});
-    s+=trTx(8,22,'h : s = 2 : 4 = 4 : 8 = 6 : 12 = 0,5',{s:14,a:'start',c:'#222'});
     s+=trTx(8,42,'Gleicher Winkel, gleiches Verhältnis',{s:13,a:'start',c:'#555',b:false});
     return s}
   if(art==='ueberblick'){
@@ -9274,30 +9310,26 @@ function trBild(art){let s='';
     s+=trTx(16,y+66,'tan α =',{s:15,a:'start'})+trBruch(118,y+61,'Gegenkathete','Ankathete',{s:12,cz:TR_GK,cn:TR_AK});
     s+=trTx(196,y+60,'jeweils „von α“',{s:13,a:'start',c:'#555',b:false});
     return s}
-  if(art==='leiter'){const F=[70,262],T=[160,30],C=[160,262];
-    s+=`<rect x="160" y="14" width="26" height="252" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
-    for(let k=1;k<12;k++){const t=k/12,p=[F[0]+(T[0]-F[0])*t,F[1]+(T[1]-F[1])*t];s+=svgL(p[0]-7,p[1],p[0]+7,p[1],'#a04000',2)}
-    s+=trDr(F,T,C,{ak:'d = ?',gk:'h = ?',hy:'Leiter 6 m',wt:'70°',r:40});
+  if(art==='leiter'||art==='leiter2'){const zw=art==='leiter2',F=[70,262],T=[160,30],C=[160,262];
+    s+=`<rect x="160" y="14" width="64" height="252" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
+    s+=trDr(F,T,C,{ak:zw?'':'d = ?',gk:zw?'4 m':'h = ?',hy:zw?'Leiter s = ?':'Leiter 6 m',wt:'70°',r:40});
     return s}
   if(art==='bsp-rolltreppe'){const A=[30,230],C=[300,230],B=[300,41];
     s+=trDr(A,B,C,{ak:'',gk:'6 m',hy:'s = ?',wt:'35°',r:46});
     s+=trTx(166,262,'Rolltreppe (nicht maßstäblich)',{s:12,c:'#666',b:false});
     return s}
   if(art==='bsp-leiterwinkel'){const F=[110,262],T=[200,22],C=[200,262];
-    s+=`<rect x="200" y="12" width="26" height="254" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
-    for(let k=1;k<12;k++){const t=k/12,p=[F[0]+(T[0]-F[0])*t,F[1]+(T[1]-F[1])*t];s+=svgL(p[0]-7,p[1],p[0]+7,p[1],'#a04000',2)}
+    s+=`<rect x="200" y="12" width="64" height="254" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
     s+=trDr(F,T,C,{ak:'1,5 m',gk:'',hy:'5 m',wt:'α = ?',r:40});
     return s}
   if(art==='beziehung'){const A=[30,200],C=[250,200],B=[250,52];
     s+=trDr(A,B,C,{ak:'b',gk:'a',hy:'c',wt:'α',wt2:'β',namen:true});
-    s+=trTx(16,246,'sin α = a : c = cos β',{s:15,a:'start',c:'#222'});
-    s+=trTx(16,272,'cos α = b : c = sin β',{s:15,a:'start',c:'#222'});
     return s}
   /* Aufgaben-Skizzen ohne Farben (die Farben würden die Lösung verraten) */
   const N3={cak:'#34495e',cgk:'#34495e',chy:'#34495e',wd:3,fill:'rgba(52,73,94,.05)'};
   if(art==='t-abc'){s+=trDr([34,200],[300,40],[300,200],{...N3,ak:'b',gk:'a',hy:'c',wt:'α',wt2:'β',namen:true});s+=trTx(300,226,'γ = 90°',{s:13,c:'#555',a:'end',b:false});return s}
-  if(art==='t-klm'){s+=trDr([34,200],[300,48],[300,200],{...N3,wt:'φ',namen:true,nm:['K','L','M']});return s}
-  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
+  if(art==='t-pqr'){s+=trDr([34,200],[300,48],[300,200],{...N3,ak:'q',gk:'p',hy:'r',wt:'φ',namen:true,nm:['P','Q','R']});return s}
+  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,ak:'d',gk:'e',hy:'f',wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
   if(art==='t-rst'){s+=trDr([60,40],[310,214],[60,214],{...N3,ak:'t',gk:'r',hy:'s',wt:'ρ',namen:true,nm:['R','T','S']});return s}
   return s}
 
@@ -9422,12 +9454,11 @@ function trBild2(art){let s='';const NB='\u00a0';
     s+=trDr(L,Fi,M,{ak:'5'+NB+'m',gk:'h = ?',hy:'s = ?',wt:'35°',r:50,s:14});
     s+=svgL(M[0],M[1],R[0],R[1],'#888',1.5,'5 4')+trTx(245,168,'5'+NB+'m',{s:13,c:'#666',b:false});
     return s}
-  if(art==='hoehe'){const A=[28,226],B=[328,226],C=[118,56],F=[118,226];
+  if(art==='hoehe'||art==='grund'){const zg=art==='grund',A=[28,226],B=[328,226],C=[118,56],F=[118,226];
     s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(31,78,158,.05)" stroke="#34495e" stroke-width="2.4"/>`;
-    s+=svgL(A[0],A[1],C[0],C[1],TR_HY,4)+svgL(C[0],C[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(A[0],A[1],F[0],F[1],TR_AK,4)+wRecht(F,A,C,{s:11})+wBogen(A,B,C,{t:'α',r:40,s:16});
-    s+=trTx(62,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(124,150,'h',{s:16,c:TR_GK,a:'start'})+trTx(230,248,'c',{s:16,c:'#34495e'})+trTx(240,140,'a',{s:16,c:'#34495e'});
+    s+=svgL(A[0],A[1],C[0],C[1],TR_HY,4)+svgL(C[0],C[1],F[0],F[1],TR_GK,3.4,'7 5')+svgL(A[0],A[1],F[0],F[1],TR_AK,4)+wRecht(F,A,C,{s:11})+wBogen(A,B,C,{t:zg?'52°':'α',r:40,s:16,tr:zg?20:undefined});
+    s+=trTx(62,136,zg?'40'+NB+'m':'b',{s:16,c:TR_HY,a:'end'})+trTx(124,150,'h',{s:16,c:TR_GK,a:'start'})+trTx(230,248,zg?'65'+NB+'m':'c',{s:16,c:'#34495e'})+(zg?'':trTx(240,140,'a',{s:16,c:'#34495e'}));
     s+=trTx(A[0]-6,A[1]+18,'A',{s:14,c:'#333'})+trTx(B[0],B[1]+18,'B',{s:14,c:'#333'})+trTx(C[0],C[1]-10,'C',{s:14,c:'#333'})+trTx(F[0]+4,F[1]+18,'F',{s:13,c:'#555',b:false});
-    s+=trTx(340,40,'h = b · sin α',{s:16,a:'end',c:'#222'});
     return s}
   if(art==='rechteck'){const A=[22,190],B=[286,190],C=[286,80],D=[22,80],M=[154,135];
     s+=`<rect x="22" y="80" width="264" height="110" fill="#fbfcfc" stroke="#34495e" stroke-width="2.4"/>`;
@@ -9554,7 +9585,7 @@ ANIM.trzwei={unter:'Einheitskreis: Die waagrechte Gerade y = c (bei sin α = c) 
   function loes(){const cc=Math.max(-1,Math.min(1,c));
     if(art==='sin'){const a=trDeg(Math.asin(cc));if(Math.abs(cc-1)<1e-9)return[90];if(Math.abs(cc+1)<1e-9)return[270];return cc>=0?[a,180-a]:[180-a,360+a]}
     const a=trDeg(Math.acos(cc));if(Math.abs(cc-1)<1e-9)return[0];if(Math.abs(cc+1)<1e-9)return[180];return[a,360-a]}
-  function mal(){let s=trKreis(M,R);const L=loes(),col=['#d35400','#7d3c98'];
+  function mal(){let s=trKreis(M,R);const L=loes(),col=['#1e8449','#7d3c98'];
     if(art==='sin'){const y=M[1]-c*R;s+=svgL(M[0]-R-20,y,M[0]+R+20,y,TR_GK,2.4,'7 5')+trTx(8,40,'Gerade y = '+abZ(c,2),{s:13,c:TR_GK,a:'start'})}
     else{const x=M[0]+c*R;s+=svgL(x,M[1]+R+16,x,M[1]-R-18,TR_AK,2.4,'7 5')+trTx(8,40,'Gerade x = '+abZ(c,2),{s:13,c:TR_AK,a:'start'})}
     L.forEach((a,i)=>{const r=i?40:26;if(a>0.5)s+=trArc(M,r,0,a,{farbe:col[i],w:2.6,fill:i?'rgba(125,60,152,.10)':'rgba(211,84,0,.14)'});
@@ -9597,8 +9628,8 @@ function trMB(n){let s='';const OR='#b7791f';
     s+=svgL(A[0],A[1],B[0],B[1],'#1e8449',2.6);
     s+=`<circle cx="${A[0]}" cy="${A[1]}" r="4.5" fill="#1b2631"/><circle cx="${B[0]}" cy="${B[1]}" r="4.5" fill="#1b2631"/>`;
     s+=trTx(A[0]+52,A[1]-6,'Höhenwinkel',{s:13,c:'#7a4a00',a:'start'})+trTx(B[0]-52,B[1]+18,'Tiefenwinkel',{s:13,c:'#7a4a00',a:'end'});
-    s+=trTx(A[0]+64,A[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false})+trTx(A[0]-20,B[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false});return s}
-  if(n==='mb-tr-steigung'){const A=[24,146],B=[200,64],C=[200,146];
+    s+=trTx(A[0]+64,A[1]+15,'waagrecht',{s:12,c:'#666',a:'start',b:false})+trTx(A[0]-20,B[1]-8,'waagrecht',{s:12,c:'#666',a:'start',b:false});return s}
+  if(n==='mb-tr-steigung'){const A=[16,146],B=[176,70],C=[176,146];
     s+=`<polygon points="${A[0]},${A[1]} ${B[0]},${B[1]} ${C[0]},${C[1]}" fill="rgba(31,78,158,.05)"/>`+svgL(A[0],A[1],C[0],C[1],TR_AK,3.4)+svgL(C[0],C[1],B[0],B[1],TR_GK,3.4)+svgL(A[0],A[1],B[0],B[1],'#444',4.4);
     s+=wRecht(C,A,B)+wBogen(A,C,B,{t:'α',r:46,s:16});
     s+=trTx((A[0]+C[0])/2,C[1]+20,'waagrechte Strecke',{s:13,c:TR_AK})+zwei(C[0]+12,(B[1]+C[1])/2-4,'Höhen-','unterschied',TR_GK);return s}
@@ -9625,32 +9656,56 @@ function trMB(n){let s='';const OR='#b7791f';
   return s}
 
 function trBild3(art){let s='';const NB='\u00a0';
-  if(art==='def'){const M=[70,250],R=220,a=35,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
-    s+=svgL(30,M[1],340,M[1],'#555',1.4)+svgL(M[0],M[1]+14,M[0],12,'#555',1.4)+trTx(336,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+8,22,'y',{s:13,c:'#555',a:'start',b:false});
+  if(art==='def'){const M=[26,250],R=220,a=35,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
+    s+=svgL(8,M[1],340,M[1],'#555',1.4)+svgL(M[0],M[1]+14,M[0],12,'#555',1.4)+trTx(336,M[1]+18,'x',{s:13,c:'#555',b:false})+trTx(M[0]+8,22,'y',{s:13,c:'#555',a:'start',b:false});
     s+=`<path d="M${M[0]+R} ${M[1]} A${R} ${R} 0 0 0 ${M[0]} ${M[1]-R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
     s+=`<polygon points="${[M,F,P].map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="rgba(31,78,158,.07)"/>`+svgL(M[0],M[1],F[0],F[1],TR_AK,4)+svgL(F[0],F[1],P[0],P[1],TR_GK,4)+svgL(M[0],M[1],P[0],P[1],TR_HY,3.4)+wRecht(F,M,P,{s:11});
     s+=trArc(M,52,0,a,{fill:'rgba(244,180,0,.3)'})+trTx(M[0]+70,M[1]-16,'α',{s:16,c:'#7a4a00'});
-    s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#222"/>`+trTx(P[0]-6,P[1]-14,'P = (cos α | sin α)',{s:14,c:'#222'});
-    s+=trTx((M[0]+F[0])/2,M[1]+22,'cos α',{s:15,c:TR_AK})+trTx(F[0]+8,(F[1]+P[1])/2+5,'sin α',{s:15,c:TR_GK,a:'start'})+trTx((M[0]+P[0])/2-8,(M[1]+P[1])/2-8,'1',{s:16,c:TR_HY,a:'end'});
+    s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#222"/>`+trTx(P[0]+4,P[1]-14,'P = (cos α | sin α)',{s:12,c:'#222',a:'start'});
+    s+=trTx((M[0]+F[0])/2,M[1]+22,'cos α',{s:15,c:TR_AK})+trTx(F[0]-8,(F[1]+P[1])/2+16,'sin α',{s:15,c:TR_GK,a:'end'})+trTx((M[0]+P[0])/2-8,(M[1]+P[1])/2-8,'1',{s:16,c:TR_HY,a:'end'});
     s+=trTx(M[0]+R,M[1]+18,'1',{s:12,c:'#555',b:false})+trTx(M[0]-8,M[1]-R+4,'1',{s:12,c:'#555',a:'end',b:false});
     return s}
   if(art==='quadranten'||art==='ueberblick'){const ue=art==='ueberblick',M=[175,ue?172:165],R=ue?112:120;s+=trKreis(M,R);
     const q=[[1,1,'sin α > 0','cos α > 0','1. Quadrant'],[-1,1,'sin α > 0','cos α < 0','2. Quadrant'],[-1,-1,'sin α < 0','cos α < 0','3. Quadrant'],[1,-1,'sin α < 0','cos α > 0','4. Quadrant']];
-    q.forEach(([sx,sy,t1,t2,t0])=>{if(ue&&sx<0&&sy>0)return;const x=M[0]+sx*(R*0.5),y=M[1]-sy*(R*0.48);s+=trTx(x,y-12,t0,{s:11,c:'#666',b:false})+trTx(x,y+6,t1,{s:13,c:TR_GK})+trTx(x,y+23,t2,{s:13,c:TR_AK})});
-    s+=trTx(M[0]+R-6,M[1]-6,'0°',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]+6,M[1]-R+18,'90°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]-R+6,M[1]-6,'180°',{s:12,c:'#555',a:'start',b:false})+trTx(M[0]+6,M[1]+R-8,'270°',{s:12,c:'#555',a:'start',b:false});
+    q.forEach(([sx,sy,t1,t2,t0])=>{if(ue&&sx<0&&sy>0)return;const x=M[0]+sx*(R*0.43),y=M[1]-sy*(R*0.42);s+=trTx(x,y-12,t0,{s:11,c:'#666',b:false})+trTx(x,y+6,t1,{s:13,c:TR_GK})+trTx(x,y+23,t2,{s:13,c:TR_AK})});
+    s+=trTx(M[0]+R-6,M[1]-6,'0°',{s:12,c:'#555',a:'end',b:false})+trTx(M[0]+6,M[1]-R+18,'90°',{s:12,c:'#555',a:'start',b:false})+(ue?'':trTx(M[0]-R+6,M[1]-6,'180°',{s:12,c:'#555',a:'start',b:false}))+trTx(M[0]+6,M[1]+R-8,'270°',{s:12,c:'#555',a:'start',b:false});
     if(ue){const a=140,P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))],F=[P[0],M[1]];
       s+=svgL(M[0],M[1],F[0],F[1],TR_AK,3.4)+svgL(F[0],F[1],P[0],P[1],TR_GK,3.4)+svgL(M[0],M[1],P[0],P[1],TR_HY,2.6)+trArc(M,24,0,a,{fill:'rgba(244,180,0,.3)'})+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5" fill="#222"/>`+trTx(P[0]-6,P[1]-10,'P',{s:14,c:'#222',a:'end'})+trTx(8,22,'P = (cos α | sin α)',{s:14,c:'#222',a:'start'});
-      s+=trTx((M[0]+F[0])/2,M[1]+17,'cos α < 0',{s:13,c:TR_AK})+trTx(F[0]-5,(M[1]+P[1])/2+5,'sin α > 0',{s:13,c:TR_GK,a:'end'})+trTx(M[0]-R*0.5,M[1]-R*0.48-12+0,'',{s:11});
+      s+=trTx((M[0]+F[0])/2,M[1]+17,'cos α < 0',{s:13,c:TR_AK})+trTx(F[0]+5,M[1]-10,'sin α > 0',{s:13,c:TR_GK,a:'start'})+trTx(M[0]-R*0.5,M[1]-R*0.48-12+0,'',{s:11});
       s+=trTx(175,330,'sin(180° − α) = sin α',{s:14,c:'#222'})+trTx(175,350,'cos(180° − α) = −cos α',{s:14,c:'#222'})+trTx(175,374,'sin α = c und cos α = c (−1 < c < 1):',{s:13,c:'#555',b:false})+trTx(175,392,'zwei Lösungen zwischen 0° und 360°',{s:13,c:'#555',b:false})}
     return s}
   if(art==='symm'){const M=[175,170],R=112,a=35;s+=trKreis(M,R);
-    const W=[[a,'α','P₁','#1f4e9e'],[180-a,'180° − α','P₂','#d35400'],[180+a,'180° + α','P₃','#7d3c98'],[360-a,'360° − α','P₄','#1e8449']];
+    const W=[[a,'α','P₁','#1f4e9e'],[180-a,'180° − α','P₂','#c0392b'],[180+a,'180° + α','P₃','#7d3c98'],[360-a,'360° − α','P₄','#1e8449']];
     const pts=W.map(w=>[M[0]+R*Math.cos(trGr(w[0])),M[1]-R*Math.sin(trGr(w[0]))]);
     s+=`<polygon points="${pts.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="#aab7c4" stroke-width="1.4" stroke-dasharray="5 4"/>`;
     W.forEach((w,i)=>{const P=pts[i];s+=svgL(M[0],M[1],P[0],P[1],w[3],2)+`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="${w[3]}"/>`;
       const lx=M[0]+(R+14)*Math.cos(trGr(w[0])),ly=M[1]-(R+14)*Math.sin(trGr(w[0]));s+=trTx(lx,ly+(ly<M[1]?-4:14),w[1],{s:13,c:w[3],a:lx>M[0]?'start':'end'})});
-    s+=trArc(M,30,0,a,{farbe:'#1f4e9e',fill:'rgba(31,78,158,.15)'});
+    [[0,a,'#1f4e9e','31,78,158'],[180-a,180,'#c0392b','192,57,43'],[180,180+a,'#7d3c98','125,60,152'],[360-a,360,'#1e8449','30,132,73']].forEach(b=>{const w=trGr((b[0]+b[1])/2);
+      s+=trArc(M,34,b[0],b[1],{farbe:b[2],fill:`rgba(${b[3]},.15)`})+trTx(M[0]+47*Math.cos(w),M[1]-47*Math.sin(w)+5,'α',{s:14,c:b[2]})});/* p249 */
     return s}
+  /* p247 */if(art==='negativ'){const M=[175,140],R=106,a=36.87,GR='#1e8449',VI='#7d3c98',p=w=>[M[0]+R*Math.cos(trGr(w)),M[1]-R*Math.sin(trGr(w))],P=p(-a),Q=p(180+a);
+    s+=trArc(M,R-1,360-a,360,{farbe:GR,fill:'rgba(30,132,73,.14)'})+trArc(M,R-1,180,180+a,{farbe:VI,fill:'rgba(125,60,152,.14)'})+trKreis(M,R);
+    s+=svgL(20,P[1],330,P[1],'#1f4e9e',1.8,'7 5')+svgL(M[0],M[1],P[0],P[1],GR,2.6)+svgL(M[0],M[1],Q[0],Q[1],VI,2.6);
+    s+=[[P,GR],[Q,VI]].map(([X,c])=>`<circle cx="${f1(X[0])}" cy="${f1(X[1])}" r="5.5" fill="${c}"/>`).join('');
+    s+=trTx(M[0]+R+6,M[1]+42,'36,87°',{s:14,c:GR,a:'start'})+trTx(M[0]-R-6,M[1]+42,'36,87°',{s:14,c:VI,a:'end'});
+    s+=trTx(P[0]+10,P[1]+20,'P₁',{s:15,c:GR,a:'start'})+trTx(Q[0]-10,Q[1]+20,'P₂',{s:15,c:VI,a:'end'});
+    s+=trTx(M[0]-R-6,M[1]-8,'180°',{s:13,c:'#555',a:'end',b:false})+trTx(M[0]+R+8,M[1]-8,'360°',{s:13,c:'#555',a:'start',b:false})+trTx(M[0]+6,P[1]+18,'y = −0,6',{s:13,c:'#1f4e9e',a:'start'});
+    return s}/* p247 Ende */
+  /* p248 */if(art==='cos'||art==='gleich'){const GR='#1e8449',VI='#7d3c98',BL='#1f4e9e',gf='rgba(30,132,73,.14)',vf='rgba(125,60,152,.14)';
+    const pk=(X,c)=>`<circle cx="${f1(X[0])}" cy="${f1(X[1])}" r="5" fill="${c}"/>`,pt=(M,R,w)=>[M[0]+R*Math.cos(trGr(w)),M[1]-R*Math.sin(trGr(w))];
+    if(art==='cos'){const M=[180,150],R=106,P=pt(M,R,120),Q=pt(M,R,240);
+      s+=trArc(M,46,0,120,{farbe:GR,fill:gf})+trArc(M,46,240,360,{farbe:VI,fill:vf})+trKreis(M,R);
+      s+=svgL(P[0],18,P[0],282,BL,1.8,'7 5')+svgL(M[0],M[1],P[0],P[1],GR,2.6)+svgL(M[0],M[1],Q[0],Q[1],VI,2.6)+pk(P,GR)+pk(Q,VI);
+      s+=trTx(M[0]+42,M[1]-38,'120°',{s:14,c:GR,a:'start'})+trTx(M[0]+42,M[1]+49,'120°',{s:14,c:VI,a:'start'});
+      s+=trTx(P[0]-12,P[1]-6,'P₁',{s:15,c:GR,a:'end'})+trTx(Q[0]-12,Q[1]+16,'P₂',{s:15,c:VI,a:'end'})+trTx(P[0]-8,26,'x = −0,5',{s:13,c:BL,a:'end'});
+      return s}
+    const kr=(M,R)=>svgL(M[0]-R-14,M[1],M[0]+R+16,M[1],'#555',1.3)+svgL(M[0],M[1]+R+12,M[0],M[1]-R-14,'#555',1.3)+`<circle cx="${M[0]}" cy="${M[1]}" r="${R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
+    const R=62,A=[178,86],B=[178,252],a=38,P=pt(A,R,a),Q=pt(A,R,180-a),b=60,S=pt(B,R,b),T=pt(B,R,360-b);
+    s+=trArc(A,30,0,a,{farbe:BL,fill:'rgba(31,78,158,.14)'})+trArc(A,30,180-a,180,{farbe:BL,fill:'rgba(31,78,158,.14)'})+kr(A,R)+svgL(70,P[1],286,P[1],'#7f8fa6',1.8,'7 5')+svgL(A[0],A[1],P[0],P[1],BL,2.4)+svgL(A[0],A[1],Q[0],Q[1],'#c0392b',2.4)+pk(P,BL)+pk(Q,'#c0392b');
+    s+=trTx(A[0]+44,A[1]-7,'α₁',{s:14,c:BL})+trTx(A[0]-44,A[1]-7,'α₁',{s:14,c:BL})+trTx(P[0]+10,P[1]-9,'α₁',{s:15,c:BL,a:'start'})+trTx(Q[0]-10,Q[1]-9,'180° − α₁',{s:15,c:'#c0392b',a:'end'})+trTx(16,13,'sin α = c',{s:16,c:'#333',a:'start'});
+    s+=trArc(B,24,0,b,{farbe:BL,fill:'rgba(31,78,158,.14)'})+trArc(B,24,360-b,360,{farbe:BL,fill:'rgba(31,78,158,.14)'})+kr(B,R)+svgL(S[0],176,S[0],328,'#7f8fa6',1.8,'7 5')+svgL(B[0],B[1],S[0],S[1],BL,2.4)+svgL(B[0],B[1],T[0],T[1],'#1e8449',2.4)+pk(S,BL)+pk(T,'#1e8449');
+    s+=trTx(B[0]+46,B[1]-9,'α₁',{s:14,c:BL})+trTx(B[0]+46,B[1]+19,'α₁',{s:14,c:BL})+trTx(S[0]+12,S[1]-6,'α₁',{s:15,c:BL,a:'start'})+trTx(T[0]+12,T[1]+16,'360° − α₁',{s:15,c:'#1e8449',a:'start'})+trTx(16,190,'cos α = c',{s:16,c:'#333',a:'start'});
+    return s}/* p248 Ende */
   if(art==='stumpf'){const C=[150,206],B=[330,206],A=[60,106],F=[60,206],D=[30,206];
     s+=svgL(D[0],D[1],C[0],C[1],'#7f8c8d',1.4,'6 4');
     s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.06)" stroke="#34495e" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -9659,7 +9714,6 @@ function trBild3(art){let s='';const NB='\u00a0';
     s+=trTx(100,136,'b',{s:16,c:TR_HY,a:'end'})+trTx(52,160,'h',{s:16,c:TR_GK,a:'end'})+trTx(240,226,'a',{s:16,c:'#34495e'})+trTx(200,146,'c',{s:16,c:'#34495e'});
     s+=trTx(C[0],C[1]+20,'C',{s:14,c:'#333'})+trTx(B[0]+4,B[1]+20,'B',{s:14,c:'#333'})+trTx(A[0]-6,A[1]-8,'A',{s:14,c:'#333'})+trTx(F[0],F[1]+20,'F',{s:13,c:'#555',b:false});
     s+=trTx(96,240,'180° − γ',{s:13,c:'#5b2c6f'});
-    s+=trTx(340,40,'h = b · sin(180° − γ)',{s:14,a:'end',c:'#222'})+trTx(340,60,'= b · sin γ',{s:14,a:'end',c:'#222'});
     return s}
   if(art==='t-punkte'){const M=[175,170],R=118;s+=trKreis(M,R);
     [[50,'P'],[130,'Q'],[230,'R'],[310,'S']].forEach(([a,n])=>{const P=[M[0]+R*Math.cos(trGr(a)),M[1]-R*Math.sin(trGr(a))];s+=`<circle cx="${f1(P[0])}" cy="${f1(P[1])}" r="5.5" fill="#34495e"/>`;
@@ -9671,7 +9725,7 @@ function trBild3(art){let s='';const NB='\u00a0';
    Roter Faden: Lena steckt mit 20 m Zaun ein rechteckiges Beet ab, A(x) = x · (10 − x), D = [0; 10], W = [0; 25].
    fgPchip: monotone kubische Interpolation (Fritsch-Carlson) durch Gitterpunkte; Extremwerte liegen genau auf den Knoten,
    darum stimmen abgelesene Werte an den Knoten exakt. */
-const FG_B='#1f4e9e',FG_R='#c0392b',FG_G='#1e8449',FG_O='#d35400',FG_V='#7d3c98';
+const FG_B='#1f4e9e',FG_R='#c0392b',FG_G='#1e8449',FG_O='#8e24aa',FG_V='#7d3c98';
 function fgPchip(P){const n=P.length,h=[],d=[],m=[];
   for(let i=0;i<n-1;i++){h[i]=P[i+1][0]-P[i][0];d[i]=(P[i+1][1]-P[i][1])/h[i]}
   m[0]=d[0];m[n-1]=d[n-2];
@@ -9792,7 +9846,7 @@ function fgBild188(art){let s='';const NB='\u00a0';
     s+=trTx(10,272,'Funktionswert f(a) gesucht: hinauf und hinüber',{s:12,c:FG_R,a:'start',b:false});
     s+=trTx(10,290,'Stelle x gesucht: hinüber und hinunter',{s:12,c:FG_O,a:'start',b:false});
     return s}
-  if(art==='t-rakete'){const F=lfAx({x0:0,x1:4,y0:0,y1:20,ux:68,uy:10.6,ox:48,oy:250,gx:0.5,gy:2.5,lx:1,ly:5,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='t-rakete'){const F=lfAx({x0:0,x1:4,y0:0,y1:20,ux:68,uy:10.6,ox:48,oy:250,gx:0.5,gy:2.5,lx:1,ly:100,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=fgKurve(X,Y,t=>20*t-5*t*t,0,4,{c:FG_B});
     s+=trTx(X(3.45)+8,Y(20*3.45-5*3.45*3.45)-4,'h',{s:14,c:FG_B,a:'start'});
     return s}
@@ -9929,7 +9983,7 @@ function fgBild(art){let s='';const NB='\u00a0';if(art==='preis'||art==='ablesen
    Roter Faden: Springbrunnen, Wasserstrahl h(x) = −0,5 · x² + 2 · x (Düse am Boden, höchster Punkt (2 | 2), Aufprall bei x = 4).
    ANIM.qfbrunnen (Wasser an), ANIM.qfac (Regler a und c, Normalparabel gestrichelt), ANIM.qfabc (Regler a, b, c mit Scheitel und c).
    qfKurve: Kurve, im Rechteck [y0; y1] abgeschnitten (Randpunkte werden interpoliert). */
-const QF_B='#1f4e9e',QF_R='#c0392b',QF_G='#1e8449',QF_O='#d35400',QF_V='#7d3c98',QF_W='#2e86c1';
+const QF_B='#1f4e9e',QF_R='#c0392b',QF_G='#1e8449',QF_O='#d35400',QF_V='#7d3c98',QF_W='#2e86c1',QF_P='#8e24aa';
 function qfKurve(X,Y,f,a,b,y0,y1,o){o=o||{};const n=o.n||320;let d='',px=null,py=null,inn=false;
   for(let i=0;i<=n;i++){const x=a+(b-a)*i/n,y=f(x),drin=y>=y0&&y<=y1;
     if(drin){if(!inn){if(px!==null&&isFinite(py)){const yb=py>y1?y1:y0;const xr=px+(x-px)*(yb-py)/(y-py);d+='M'+f1(X(xr))+' '+f1(Y(yb))+'L'}else d+='M'}else d+='L';d+=f1(X(x))+' '+f1(Y(y));inn=true}
@@ -9952,9 +10006,9 @@ ANIM.qfbrunnen={unter:'Springbrunnen: Die Düse am Boden spritzt Wasser schräg 
     const xe=4*k;if(k>0)s+=qfKurve(X,Y,h,0,xe,0,3,{c:QF_W,w:4.5});
     if(lauf||fertig){for(let i=0;i<8;i++){const u=((ph+i/8)%1)*xe;s+=`<circle cx="${f1(X(u))}" cy="${f1(Y(h(u)))}" r="3" fill="#fff" stroke="${QF_W}" stroke-width="1.4"/>`}}
     if(fertig){[[0,0],[1,1.5],[2,2],[3,1.5],[4,0]].forEach(p=>s+=fgP(X,Y,p,QF_R,4.6));
-      s+=svgL(X(2),Y(0),X(2),Y(2.45),QF_O,1.6,'5 4')+trTx(X(2)+6,Y(2)-10,'höchster Punkt (2 | 2)',{s:12,c:QF_R,a:'start'})+trTx(X(4)-14,Y(0)-10,'Aufprall bei x = 4',{s:12,c:QF_R,a:'end'})}
+      s+=svgL(X(2),Y(0),X(2),Y(2.45),QF_P,1.6,'5 4')+trTx(X(2)+6,Y(2)-10,'Scheitel S = (2 | 2)',{s:12,c:QF_R,a:'start'})+trTx(X(4)-14,Y(0)-10,'Aufprall bei x = 4',{s:12,c:QF_R,a:'end'})}
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(fertig?'Wasserstrahl als Bogen von (0 | 0) über den höchsten Punkt (2 | 2) bis (4 | 0). Markiert: (1 | 1,5) und (3 | 1,5).':'Springbrunnen-Düse am Boden, Koordinatensystem mit x und h in Metern.')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-    pf.textContent=fertig?'h(x) = −0,5 · x² + 2 · x: höchster Punkt (2 | 2), Aufprall bei x = 4':'h(x) = −0,5 · x² + 2 · x';
+    pf.textContent=fertig?'h(x) = −0,5 · x² + 2 · x: Scheitel S = (2 | 2), Aufprall bei x = 4':'h(x) = −0,5 · x² + 2 · x';
     pd.textContent=fertig?'Der Bogen ist symmetrisch: h(1) = h(3) = 1,5. Die senkrechte Gerade x = 2 ist die Symmetrieachse.':'Drück auf ▶ Wasser an.'}
   function los(){if(lauf)return;
     if(fertig){fertig=false;k=0;bt.textContent='▶ Wasser an';mal();return}
@@ -10000,7 +10054,7 @@ ANIM.qfabc={unter:'Parabel f(x) = a · x² + b · x + c. Grün: Schnittpunkt mit
     if(spur.length>1){s+=`<path d="${spur.map((p,i)=>(i?'L':'M')+f1(X(p[0]))+' '+f1(Y(p[1]))).join('')}" fill="none" stroke="${QF_R}" stroke-width="1.6" stroke-dasharray="3 3" opacity=".7"/>`}
     s+=qfKurve(X,Y,f,-5,5,-6,8,{c:QF_B,w:3});
     let txt='';
-    if(Math.abs(a)>1e-9){const xs=-b/(2*a),ys=f(xs);if(xs>=-5&&xs<=5){s+=svgL(X(xs),Y(-6),X(xs),Y(8),QF_O,1.4,'5 4');if(ys>=-6&&ys<=8)s+=fgP(X,Y,[xs,ys],QF_R,5.5)}
+    if(Math.abs(a)>1e-9){const xs=-b/(2*a),ys=f(xs);if(xs>=-5&&xs<=5){s+=svgL(X(xs),Y(-6),X(xs),Y(8),QF_P,1.4,'5 4');if(ys>=-6&&ys<=8)s+=fgP(X,Y,[xs,ys],QF_R,5.5)}
       txt='Scheitel S = ('+qfZ(xs)+' | '+qfZ(ys)+') (rot), Symmetrieachse x = '+qfZ(xs)}
     if(c>=-6&&c<=8)s+=fgP(X,Y,[0,c],QF_G,5);
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = '+qfTerm(a,b,c)+'. '+txt+'. Schnittpunkt mit der y-Achse (0 | '+qfZ(c)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
@@ -10024,9 +10078,24 @@ ANIM.qfabc={unter:'Parabel f(x) = a · x² + b · x + c. Grün: Schnittpunkt mit
 /* Pfeilspitze am Punkt (x | y) in Richtung g (Bogenmaß) */
 const qfSpitze=(x,y,g,c)=>`<path d="M${f1(x)} ${f1(y)} l${f1(-Math.cos(g-.45)*9)} ${f1(-Math.sin(g-.45)*9)} l${f1(Math.cos(g-.45)*9-Math.cos(g+.45)*9)} ${f1(Math.sin(g-.45)*9-Math.sin(g+.45)*9)} Z" fill="${c}"/>`;
 /* Legende: Zeilen [Farbe, Text, gestrichelt] */
-function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*6.6+44}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
+function qfLegende(x,y,L){let s=`<rect x="${x-6}" y="${y-14}" width="${Math.max(...L.map(l=>l[1].length))*7.4+46}" height="${L.length*18+8}" rx="4" fill="#fff" stroke="#ccc"/>`;
   L.forEach((l,i)=>{const yy=y+i*18;s+=svgL(x,yy-4,x+24,yy-4,l[0],3,l[2]?'6 4':'')+trTx(x+30,yy,l[1],{s:12,c:l[0],a:'start'})});return s}
 function qfBild(art){let s='';const NB='\u00a0';
+  if(art==='faktor')return lfPfeilTab(['x','x²',44],[['0','0',50],['1','1',50],['2','4',50],['3','9',50],['4','16',50]],[[1,2,'· 2','· 4',LF_R,18],[1,3,'· 3','· 9',LF_G,52],[1,4,'· 4','· 16',QF_P,86]]);
+  if(art==='allg'){const F=lfAx({x0:-1,x1:6.6,y0:-2,y1:5,ux:42,uy:34,ox:14,oy:260,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const f=x=>0.5*(x-3)*(x-3)-1;s+=qfKurve(X,Y,f,-0.6,6.5,-2,5,{c:QF_B,w:3});
+    s+=svgL(X(3),Y(-2),X(3),Y(4.6),QF_P,1.6,'5 4')+svgL(X(0),Y(3.5),X(6),Y(3.5),QF_G,1.6,'3 3');
+    s+=fgP(X,Y,[0,3.5],QF_G,5)+fgP(X,Y,[6,3.5],QF_G,5)+fgP(X,Y,[3,-1],QF_R,5.5);
+    s+=trTx(X(0)+10,Y(3.5)-8,'(0 | c)',{s:13,c:QF_G,a:'start'})+trTx(X(3),Y(4.6)-7,'Symmetrieachse',{s:12,c:QF_P})+trTx(X(3)+10,Y(-1)+18,'Scheitel S = (xₛ | yₛ )',{s:12,c:QF_R,a:'start',h:2});
+    return s}
+  if(art==='mitte'){const F=lfAx({x0:-1,x1:6.6,y0:-2.6,y1:3.4,ux:42,uy:38,ox:14,oy:250,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    const f=x=>0.5*(x-3)*(x-3)-2;s+=qfKurve(X,Y,f,-0.6,6.5,-2.6,3.4,{c:QF_B,w:3});
+    s+=svgL(X(3),Y(-2.6),X(3),Y(1.9),QF_P,1.6,'5 4');
+    const pf=(a,b)=>svgL(X(a),Y(0)-14,X(b),Y(0)-14,QF_G,2)+qfSpitze(X(b),Y(0)-14,b>a?0:Math.PI,QF_G);s+=pf(3,1)+pf(3,5);
+    s+=trTx(X(3),Y(0)-26,'gleich weit',{s:12,c:QF_G});
+    s+=fgP(X,Y,[1,0],QF_G,5)+fgP(X,Y,[5,0],QF_G,5)+fgP(X,Y,[3,-2],QF_R,5.5);
+    s+=trTx(X(1)-4,Y(0)+19,'x₁',{s:14,c:QF_G,a:'end'})+trTx(X(5)+6,Y(0)+19,'x₂',{s:14,c:QF_G,a:'start'})+trTx(X(3)+7,Y(0)+19,'xₛ',{s:14,c:QF_P,a:'start'})+trTx(X(3)+10,Y(-2)+16,'S',{s:14,c:QF_R,a:'start'});
+    return s}
   if(art==='zuwachs'){/* Tabelle: oben +1, unten die Zuwächse +1, +3, +5, +7, darunter +2 */
     const x0=60,cw=56,ya=42,yb=106,y1=63,y2=97;const xs=[0,1,2,3,4],fs=[0,1,4,9,16];
     s+=`<rect x="10" y="${ya}" width="${x0+cw*5-10}" height="${yb-ya}" fill="#fff" stroke="#999"/>`+svgL(10,(ya+yb)/2,x0+cw*5,(ya+yb)/2,'#999',1.2)+svgL(x0-4,ya,x0-4,yb,'#999',1.2);
@@ -10034,16 +10103,16 @@ function qfBild(art){let s='';const NB='\u00a0';
     xs.forEach((x,i)=>{s+=trTx(x0+cw*i+cw/2,y1,String(x),{s:16,b:false})+trTx(x0+cw*i+cw/2,y2,String(fs[i]),{s:16,b:false})});
     const bog=(xa,xb,y,ob,t,c)=>{const m=(xa+xb)/2,dy=ob?-24:24;const g=Math.atan2(-dy,xb-m);
       return`<path d="M${f1(xa)} ${y} Q${f1(m)} ${y+dy} ${f1(xb)} ${y}" fill="none" stroke="${c}" stroke-width="2"/>`+qfSpitze(xb,y,g,c)+trTx(m,ob?y+dy/2-6:y+dy/2+17,t,{s:14,c})};
-    for(let i=0;i<4;i++){const xa=x0+cw*i+cw/2+5,xb=x0+cw*(i+1)+cw/2-5;s+=bog(xa,xb,ya-3,true,'+1',QF_O);s+=bog(xa,xb,yb+3,false,'+'+(2*i+1),QF_B)}
+    for(let i=0;i<4;i++){const xa=x0+cw*i+cw/2+5,xb=x0+cw*(i+1)+cw/2-5;s+=bog(xa,xb,ya-3,true,'+ 1',QF_R);s+=bog(xa,xb,yb+3,false,'+ '+(2*i+1),QF_R)}
     for(let i=0;i<3;i++){const m=x0+cw*(i+1)+cw/2;s+=svgL(m-cw/2+8,yb+38,m-4,yb+56,QF_G,1.4)+svgL(m+cw/2-8,yb+38,m+4,yb+56,QF_G,1.4)+trTx(m,yb+72,'+2',{s:14,c:QF_G})}
     s+=trTx(175,yb+100,'Die Zuwächse wachsen jedes Mal um 2.',{s:13,c:'#333',b:false});
     return s}
-  if(art==='normal'){const F=lfAx({x0:-3.5,x1:3.5,y0:-1,y1:10,ux:44,uy:22,ox:22,oy:256,gx:1,gy:1,lx:1,ly:2,xn:'x',yn:'f(x) = x²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='normal'){const F=lfAx({x0:-3.5,x1:3.5,y0:-1,y1:10,ux:44,uy:22,ox:22,oy:266,gx:1,gy:1,lx:1,ly:2,xn:'x',yn:'f(x) = x²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>x*x,-3.5,3.5,-1,10,{c:QF_B});
     [-3,-2,-1,0,1,2,3].forEach(x=>s+=fgP(X,Y,[x,x*x],QF_R,4.4));
-    s+=svgL(X(0),Y(-1),X(0),Y(10),QF_O,1.6,'5 4');
+    s+=svgL(X(0),Y(-1),X(0),Y(10),QF_P,1.6,'5 4');
     s+=svgL(X(-2),Y(4),X(2),Y(4),QF_G,1.6,'3 3')+trTx(X(-2)-8,Y(4)+14,'(−2 | 4)',{s:12,c:QF_G,a:'end'})+trTx(X(2)+8,Y(4)+14,'(2 | 4)',{s:12,c:QF_G,a:'start'});
-    s+=trTx(X(0)+8,Y(0)+32,'Scheitel (0 | 0)',{s:12,c:QF_R,a:'start'});
+    s+=trTx(X(0)+8,Y(0)+32,'S = (0 | 0)',{s:12,c:QF_R,a:'start'});
     return s}
   if(art==='a'){const F=lfAx({x0:-3.5,x1:4.6,y0:-5,y1:8,ux:38.5,uy:18,ox:16,oy:250,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;
     const L=[[2,QF_R,'2 · x²'],[1,'#555','x²'],[0.5,QF_G,'0,5 · x²'],[-1,QF_V,'−x²']];
@@ -10059,20 +10128,20 @@ function qfBild(art){let s='';const NB='\u00a0';
   if(art==='scheitel'||art==='ueberblick'){const h=x=>-0.5*x*x+2*x,ue=art==='ueberblick';
     const F=lfAx({x0:-0.5,x1:4.6,y0:-0.5,y1:ue?3.4:2.6,ux:60,uy:ue?58:68,ox:30,oy:ue?250:230,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x',yn:'h(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,h,-0.3,4.3,-0.5,3,{c:QF_B});
-    s+=svgL(X(2),Y(-0.5),X(2),Y(ue?2.6:2.55),QF_O,1.6,'5 4');
+    s+=svgL(X(2),Y(-0.5),X(2),Y(ue?2.6:2.55),QF_P,1.6,'5 4');
     s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[4,0],QF_G,5)+fgP(X,Y,[2,2],QF_R,5.5);
     s+=trTx(X(2)-10,Y(2)-6,'S = (2 | 2)',{s:13,c:QF_R,a:'end'});
-    if(!ue){s+=trTx(X(2)+6,Y(2.42),'x = 2',{s:12,c:QF_O,a:'start'});
+    if(!ue){s+=trTx(X(2)+6,Y(2.42),'x = 2',{s:12,c:QF_P,a:'start'});
       const yk=Y(0)+32;s+=svgL(X(0),yk,X(4),yk,QF_G,1.4)+[0,2,4].map(x=>svgL(X(x),yk-5,X(x),yk+5,QF_G,1.4)).join('');
       s+=trTx(X(1),yk+15,'2',{s:12,c:QF_G})+trTx(X(3),yk+15,'2',{s:12,c:QF_G});return s}
-    s+=trTx(X(2)+6,Y(2.5),'Symmetrieachse x = 2',{s:12,c:QF_O,a:'start'});
+    s+=trTx(X(2)+6,Y(2.5),'Symmetrieachse x = 2',{s:12,c:QF_P,a:'start'});
     s+=trTx(X(4.5),Y(3.2),'h(x) = −0,5 · x² + 2 · x',{s:12,c:QF_B,a:'end'});
     s+=trTx(X(4.5),Y(3.2)+16,'a = −0,5 < 0: nach unten offen',{s:12,c:'#333',a:'end',b:false});
     s+=trTx(X(0)-6,Y(0)-8,'c = 0',{s:12,c:QF_G,a:'end'});
     s+=trTx(175,Y(0)+44,'S liegt in der Mitte zwischen x = 0 und x = 4',{s:12,c:'#333',b:false});
     return s}
-  if(art==='t-zuord'||art==='l-zuord'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['A','B','C','D'];
-    const fs=[[2,-1],[-0.5,3],[0.5,-1],[-2,3]],lo=art==='l-zuord';
+  if(art==='t-zuord'||art==='l-zuord'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['1','2','3','4'];
+    const fs=[[2,-1],[-0.5,3],[0.5,0],[-2,-1]],lo=art==='l-zuord';
     pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="168" height="150" rx="6" fill="#fff" stroke="#ccc"/>`;
       const F=lfAx({x0:-3,x1:3,y0:-3,y1:4,ux:23,uy:15,ox:p[0]+14,oy:p[1]+142,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
       s+=trTx(X(2),Y(0)+12,'2',{s:10,c:'#555',b:false})+trTx(X(0)-4,Y(1)+4,'1',{s:10,c:'#555',a:'end',b:false});
@@ -10086,37 +10155,37 @@ function qfBild(art){let s='';const NB='\u00a0';
     if(art==='l-ablesen'){s+=fgP(X,Y,[0,1],QF_R,5)+trTx(X(0)+8,Y(1)-8,'(0 | 1): c = 1',{s:12,c:QF_R,a:'start'});
       s+=fgP(X,Y,[2,-1],QF_G,5)+trTx(X(2)+10,Y(-1)+4,'(2 | −1)',{s:12,c:QF_G,a:'start'})}
     return s}
-  if(art==='t-brunnen'||art==='l-brunnen'){const h=x=>-0.25*x*x+1.5*x;const F=lfAx({x0:0,x1:6.6,y0:0,y1:2.6,ux:45,uy:80,ox:30,oy:236,gx:0.5,gy:0.5,lx:1,ly:0.5,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+  if(art==='t-brunnen'||art==='l-brunnen'){const h=x=>-0.25*x*x+1.5*x;const F=lfAx({x0:0,x1:6.6,y0:0,y1:2.6,ux:45,uy:80,ox:30,oy:236,gx:0.5,gy:0.5,lx:1,ly:0.5,lab:art==='l-brunnen',xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfDuese(X(0),Y(0))+qfKurve(X,Y,h,0,6,0,2.6,{c:QF_W,w:4});
-    if(art==='l-brunnen'){s+=fgP(X,Y,[6,0],QF_G,5)+trTx(X(6)+4,Y(0)-10,'(6 | 0)',{s:12,c:QF_G,a:'start'});s+=fgP(X,Y,[3,2.25],QF_R,5)+svgL(X(3),Y(0),X(3),Y(2.25),QF_O,1.6,'5 4')+trTx(X(3),Y(2.25)-10,'S = (3 | 2,25)',{s:12,c:QF_R})}
+    if(art==='l-brunnen'){s+=fgP(X,Y,[6,0],QF_G,5)+trTx(X(6)+4,Y(0)-10,'(6 | 0)',{s:12,c:QF_G,a:'start'});s+=fgP(X,Y,[3,2.25],QF_R,5)+svgL(X(3),Y(0),X(3),Y(2.25),QF_P,1.6,'5 4')+trTx(X(3),Y(2.25)-10,'S = (3 | 2,25)',{s:12,c:QF_R})}
     return s}
   if(art==='bogen'||art==='l-bogen'){const f=x=>-0.025*x*x+10;const F=lfAx({x0:-22,x1:22,y0:0,y1:12,ux:7.2,uy:17,ox:16,oy:236,gx:5,gy:2,lx:10,ly:2,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<path d="M${f1(X(-20))} ${f1(Y(0))} ${Array.from({length:41},(_,i)=>{const x=-20+i;return'L'+f1(X(x))+' '+f1(Y(f(x)))}).join(' ')} Z" fill="#d6dbdf" opacity=".55"/>`;
-    s+=qfKurve(X,Y,f,-20,20,0,12,{c:QF_B,w:3});
+    s+=qfKurve(X,Y,f,-20,20,0,12,{c:QF_B,w:3});if(art==='bogen')s+=fgP(X,Y,[0,10],QF_R,5)+trTx(X(0)+8,Y(10)-8,'S = (0 | 10)',{s:12,c:QF_R,a:'start'});
     if(art==='l-bogen'){s+=fgP(X,Y,[20,0],QF_G,5)+fgP(X,Y,[0,10],QF_R,5)+trTx(X(0)+8,Y(10)-8,'(0 | 10)',{s:12,c:QF_R,a:'start'});
-      const xw=Math.sqrt(240);s+=svgL(X(-xw),Y(4),X(xw),Y(4),QF_O,2,'5 4')+fgP(X,Y,[-xw,4],QF_O,4)+fgP(X,Y,[xw,4],QF_O,4);
-      s+=trTx(X(0),Y(4)+18,'in 4 m Höhe: ≈ 31 m breit',{s:12,c:QF_O})}
+      const xw=Math.sqrt(240);s+=svgL(X(-xw),Y(4),X(xw),Y(4),QF_P,2,'5 4')+fgP(X,Y,[-xw,4],QF_P,4)+fgP(X,Y,[xw,4],QF_P,4);
+      s+=trTx(X(0),Y(4)+18,'in 4 m Höhe: ≈ 31 m breit',{s:12,c:QF_P})}
     return s}
   if(art==='st-graphen'||art==='l-st-graphen'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['A','B','C','D'],lo=art==='l-st-graphen';
     const fs=[[1,-4,3],[1,4,3],[-1,-2,1],[-1,2,1]];
     pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="168" height="150" rx="6" fill="#fff" stroke="#ccc"/>`;
       const F=lfAx({x0:-4,x1:4,y0:-3,y1:5,ux:17.5,uy:13.4,ox:p[0]+10,oy:p[1]+142,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
       const [A,B,C]=fs[i],xs=-B/(2*A);s+=qfKurve(X,Y,x=>A*x*x+B*x+C,-4,4,-3,5,{c:QF_B,w:2.4});
-      if(lo){s+=svgL(X(xs),Y(-3),X(xs),Y(5),QF_O,1.2,'4 3')+fgP(X,Y,[xs,A*xs*xs+B*xs+C],QF_R,4)+fgP(X,Y,[0,C],QF_G,4);s+=trTx(p[0]+160,p[1]+18,'f(x) = '+qfTerm(A,B,C),{s:11,c:QF_R,a:'end'})}
+      if(lo){s+=svgL(X(xs),Y(-3),X(xs),Y(5),QF_P,1.2,'4 3')+fgP(X,Y,[xs,A*xs*xs+B*xs+C],QF_R,4)+fgP(X,Y,[0,C],QF_G,4);s+=trTx(p[0]+160,p[1]+18,'f(x) = '+qfTerm(A,B,C),{s:11,c:QF_R,a:'end'})}
       s+=trTx(p[0]+10,p[1]+18,labs[i],{s:15,a:'start'})});
     return s}
   if(art==='t-vorzeichen'||art==='l-vorzeichen'){const f=x=>-0.5*x*x-2*x-3,lo=art==='l-vorzeichen';
     const F=lfAx({x0:-5.5,x1:3,y0:-6,y1:2,ux:36,uy:28,ox:24,oy:238,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)'}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,f,-5.5,3,-6,2,{c:QF_B})+trTx(X(1.2)+8,Y(f(1.2))+4,'f',{s:15,c:QF_B,a:'start'});
-    if(lo){s+=svgL(X(-2),Y(-6),X(-2),Y(1.6),QF_O,1.6,'5 4')+fgP(X,Y,[-2,-1],QF_R,5)+fgP(X,Y,[0,-3],QF_G,5);
+    if(lo){s+=svgL(X(-2),Y(-6),X(-2),Y(1.6),QF_P,1.6,'5 4')+fgP(X,Y,[-2,-1],QF_R,5)+fgP(X,Y,[0,-3],QF_G,5);
       s+=trTx(X(-2)-8,Y(-1)-10,'S links: xₛ < 0',{s:12,c:QF_R,a:'end'})+trTx(X(0)+8,Y(-3)+4,'c < 0',{s:12,c:QF_G,a:'start'})+trTx(X(-5.3),Y(1.3),'nach unten offen: a < 0',{s:12,c:'#333',a:'start'})}
     return s}
   if(art==='l-tunnel'){const f=x=>-0.25*x*x+4;const F=lfAx({x0:-4.6,x1:4.6,y0:0,y1:4.8,ux:35,uy:46,ox:12,oy:244,gx:1,gy:1,lx:1,ly:1,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<path d="M${f1(X(-4))} ${f1(Y(0))} ${Array.from({length:81},(_,i)=>{const x=-4+i*0.1;return'L'+f1(X(x))+' '+f1(Y(f(x)))}).join(' ')} Z" fill="#d6dbdf" opacity=".55"/>`;
     s+=qfKurve(X,Y,f,-4,4,0,4.8,{c:QF_B,w:3});
-    s+=`<rect x="${f1(X(-1.25))}" y="${f1(Y(3))}" width="${f1(X(1.25)-X(-1.25))}" height="${f1(Y(0)-Y(3))}" fill="${QF_O}" fill-opacity=".25" stroke="${QF_O}" stroke-width="2"/>`;
+    s+=`<rect x="${f1(X(-1.25))}" y="${f1(Y(3))}" width="${f1(X(1.25)-X(-1.25))}" height="${f1(Y(0)-Y(3))}" fill="${QF_P}" fill-opacity=".25" stroke="${QF_P}" stroke-width="2"/>`;
     s+=fgP(X,Y,[1.25,f(1.25)],QF_R,4.5)+trTx(X(1.25)+8,Y(f(1.25))-6,'f(1,25) ≈ 3,61',{s:12,c:QF_R,a:'start'});
-    s+=trTx(X(0.62),Y(0.5),'Lkw',{s:13,c:QF_O});
+    s+=trTx(X(0.62),Y(0.5),'Lkw',{s:13,c:QF_P});
     s+=fgP(X,Y,[0,4],QF_G,4.5)+fgP(X,Y,[4,0],QF_G,4.5)+fgP(X,Y,[-4,0],QF_G,4.5);
     return s}
   if(art==='l-feuer'){const f=x=>-0.1*x*x+1.2*x+1.6;const F=lfAx({x0:0,x1:13,y0:0,y1:6.4,ux:24.5,uy:34,ox:24,oy:240,gx:1,gy:1,lx:2,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
@@ -10124,19 +10193,19 @@ function qfBild(art){let s='';const NB='\u00a0';
     s+=qfKurve(X,Y,f,0,10,0,6.4,{c:QF_W,w:3.5});
     s+=fgP(X,Y,[0,1.6],QF_G,5)+trTx(X(0)+8,Y(1.6)+16,'(0 | 1,6)',{s:12,c:QF_G,a:'start'});
     s+=fgP(X,Y,[6,5.2],QF_R,5)+trTx(X(6),Y(5.2)-10,'S = (6 | 5,2)',{s:12,c:QF_R});
-    s+=fgP(X,Y,[10,3.6],QF_V,5)+trTx(X(10)-8,Y(3.6)+18,'(10 | 3,6)',{s:12,c:QF_V,a:'end'});
+    s+=fgP(X,Y,[10,3.6],'#333',5)+trTx(X(10)-8,Y(3.6)+18,'(10 | 3,6)',{s:12,c:'#333',a:'end'});
     s+=trTx(X(10)-6,Y(3)+18,'Fenster',{s:11,c:'#333',a:'end',b:false});
     return s}
   if(art==='l-bruecke'){const f=x=>-0.02*x*x+0.8*x;const F=lfAx({x0:0,x1:43,y0:0,y1:9.5,ux:7.4,uy:22,ox:20,oy:236,gx:5,gy:1,lx:10,ly:2,xn:'x in m',yn:'f(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,f,0,40,0,9.5,{c:QF_B,w:3});
     s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[40,0],QF_G,5)+trTx(X(40)-12,Y(0)+16,'(40 | 0)',{s:12,c:QF_G,a:'end'});
-    s+=fgP(X,Y,[20,8],QF_R,5)+svgL(X(20),Y(0),X(20),Y(8),QF_O,1.6,'5 4')+trTx(X(20),Y(8)-10,'S = (20 | 8)',{s:12,c:QF_R});
-    s+=fgP(X,Y,[5,3.5],QF_V,5)+trTx(X(5)+8,Y(3.5)+4,'(5 | 3,5)',{s:12,c:QF_V,a:'start'});
+    s+=fgP(X,Y,[20,8],QF_R,5)+svgL(X(20),Y(0),X(20),Y(8),QF_P,1.6,'5 4')+trTx(X(20),Y(8)-10,'S = (20 | 8)',{s:12,c:QF_R});
+    s+=fgP(X,Y,[5,3.5],'#333',5)+trTx(X(5)+8,Y(3.5)+4,'(5 | 3,5)',{s:12,c:'#333',a:'start'});
     return s}
   if(art==='l-kugel'){const f=x=>-0.05*x*x+0.8*x+2;const F=lfAx({x0:0,x1:20,y0:0,y1:6,ux:15.5,uy:34,ox:28,oy:240,gx:1,gy:1,lx:2,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     const xe=8+Math.sqrt(104);s+=qfKurve(X,Y,f,0,xe,0,6,{c:QF_B});
     s+=fgP(X,Y,[0,2],QF_G,5)+trTx(X(0)+8,Y(2)+16,'(0 | 2): Abwurfhöhe',{s:12,c:QF_G,a:'start'});
-    s+=fgP(X,Y,[8,5.2],QF_R,5)+svgL(X(8),Y(0),X(8),Y(5.2),QF_O,1.6,'5 4')+trTx(X(8),Y(5.2)-10,'S = (8 | 5,2)',{s:12,c:QF_R});
+    s+=fgP(X,Y,[8,5.2],QF_R,5)+svgL(X(8),Y(0),X(8),Y(5.2),QF_P,1.6,'5 4')+trTx(X(8),Y(5.2)-10,'S = (8 | 5,2)',{s:12,c:QF_R});
     return s}
   return s}
 
@@ -10155,7 +10224,7 @@ ANIM.qfsprung={unter:'Tim springt vom 3-m-Brett. Links siehst du seine Höhe üb
     if(k>0)s+=qfKurve(X,Y,h,0,t,-0.6,3.7,{c:QF_B,w:3});
     if(lauf||fertig){const yy=Math.max(h(t),-0.45);s+=`<circle cx="40" cy="${f1(Y(yy))}" r="7" fill="${QF_R}"/>`+(lauf?svgL(48,Y(yy),X(t)-6,Y(yy),QF_R,1,'2 3'):'')+fgP(X,Y,[t,h(t)],QF_R,4.5)}
     else s+=`<circle cx="40" cy="${f1(Y(3)-8)}" r="7" fill="${QF_R}"/>`;
-    if(fertig){s+=fgP(X,Y,[1,0],QF_G,5.5)+fgP(X,Y,[0.2,3.2],QF_O,5)}
+    if(fertig){s+=fgP(X,Y,[1,0],QF_G,5.5)+fgP(X,Y,[0.2,3.2],QF_R,5)+trTx(X(0.2)+4,Y(3.2)-9,'Scheitel S',{s:12,c:QF_R,a:'start'})}
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(fertig?'Graph von h(t) = 3 + 2 · t − 5 · t² von t = 0 bis 1: Start in 3 m Höhe, höchster Punkt (0,2 | 3,2), Eintauchen bei t = 1. Grau gestrichelt der Teil vor dem Absprung mit der zweiten Nullstelle t = −0,6.':'Sprungbrett in 3 m Höhe über dem Wasser und leeres Koordinatensystem für h(t).')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
     pf.textContent=fertig?'Nullstellen: t = 1 (grün) und t = −0,6 (grau)':lauf?'t = '+abZ(t,2)+' s: h(t) ≈ '+abZ(Math.max(h(t),0),2)+' m':'h(t) = 3 + 2 · t − 5 · t²';
     pd.textContent=fertig?'Nach 1 s taucht Tim ein: h(1) = 0. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung und passt nicht zum Kontext. Orange: der höchste Punkt (0,2 | 3,2).':lauf?'Der rote Punkt im Graphen zeigt Tims Höhe zur Zeit t.':'Drück auf ▶ Springen.'}
@@ -10170,17 +10239,17 @@ ANIM.qfsprung={unter:'Tim springt vom 3-m-Brett. Links siehst du seine Höhe üb
 function qfBild2(art){let s='';
   if(art==='drei'||art==='cparam'){const dr=art==='drei';
     const F=lfAx(dr?{x0:-0.8,x1:5,y0:-1.6,y1:5.6,ux:56,uy:34,ox:12,oy:262,gx:1,gy:1,lx:1,ly:100,fs:11}:{x0:-4.8,x1:2.6,y0:-4.6,y1:5.6,ux:44,uy:24.5,ox:10,oy:262,gx:1,gy:1,lx:1,ly:2,fs:11}),X=F.X,Y=F.Y;s+=F.s;if(dr)[-1,1,2].forEach(y=>s+=svgT(X(0)-6,Y(y)+11/3,abZ(y),{s:11,a:'end',c:'#555'}));
-    const L=dr?[[3,QF_G,'x² − 4 · x + 3: D = 1 > 0'],[4,QF_O,'x² − 4 · x + 4: D = 0'],[5,QF_R,'x² − 4 · x + 5: D = −1 < 0']]:[[-3,QF_G,'c = −3: D = 4 > 0'],[1,QF_O,'c = 1: D = 0'],[3,QF_R,'c = 3: D = −2 < 0']];
+    const L=dr?[[3,QF_G,'x² − 4 · x + 3: D = 4 > 0'],[4,QF_P,'x² − 4 · x + 4: D = 0'],[5,QF_R,'x² − 4 · x + 5: D = −4 < 0']]:[[-3,QF_G,'c = −3: D = 16 > 0'],[1,QF_P,'c = 1: D = 0'],[3,QF_R,'c = 3: D = −8 < 0']];
     const fn=c=>dr?(x=>x*x-4*x+c):(x=>x*x+2*x+c);
     L.forEach(([c,col])=>s+=qfKurve(X,Y,fn(c),dr?-0.8:-4.8,dr?5:2.6,dr?-1.6:-4.6,5.6,{c:col,w:2.6}));
-    const N=dr?[[1,QF_G],[3,QF_G],[2,QF_O]]:[[-3,QF_G],[1,QF_G],[-1,QF_O]];N.forEach(([x,c])=>s+=fgP(X,Y,[x,0],c,5));
+    const N=dr?[[1,QF_G],[3,QF_G],[2,QF_P]]:[[-3,QF_G],[1,QF_G],[-1,QF_P]];N.forEach(([x,c])=>s+=fgP(X,Y,[x,0],c,5));
     s+=qfLegende(24,Y(dr?-1.6:-4.6)+40,L.map(l=>[l[1],l[2],false]));
     return s}
   if(art==='geraden'){const F=lfAx({x0:-2.6,x1:4.2,y0:-3,y1:9,ux:48,uy:21,ox:18,oy:262,gx:1,gy:1,lx:1,ly:100,fs:11}),X=F.X,Y=F.Y;s+=F.s;[4,6,8].forEach(y=>s+=svgT(X(0)-6,Y(y)+11/3,abZ(y),{s:11,a:'end',c:'#555'}));
     s+=qfKurve(X,Y,x=>x*x,-2.6,4.2,-3,9,{c:QF_B,w:3});
-    const L=[[3,QF_G,'2 · x + 3: zwei Schnittpunkte'],[-1,QF_O,'2 · x − 1: Tangente'],[-2,QF_R,'2 · x − 2: kein Schnittpunkt']];
+    const L=[[3,QF_G,'2 · x + 3: zwei Schnittpunkte'],[-1,QF_P,'2 · x − 1: Tangente'],[-2,QF_R,'2 · x − 2: kein Schnittpunkt']];
     L.forEach(([d,c])=>s+=qfKurve(X,Y,x=>2*x+d,-2.6,4.2,-3,9,{c,w:2.2,n:2}));
-    s+=fgP(X,Y,[3,9],QF_G,5)+fgP(X,Y,[-1,1],QF_G,5)+fgP(X,Y,[1,1],QF_O,5);
+    s+=fgP(X,Y,[3,9],QF_G,5)+fgP(X,Y,[-1,1],QF_G,5)+fgP(X,Y,[1,1],QF_P,5);
     s+=qfLegende(24,Y(-3)+40,[[QF_B,'f(x) = x²',false]].concat(L.map(l=>[l[1],l[2],false])));
     return s}
   if(art==='hang'||art==='l-hang'){const f=x=>-0.05*x*x+x,g=x=>0.2*x;const F=lfAx({x0:0,x1:21,y0:0,y1:6,ux:14.6,uy:36,ox:22,oy:238,gx:2,gy:1,lx:4,ly:1,xn:'x in m',yn:'Höhe in m',fs:12}),X=F.X,Y=F.Y;
@@ -10192,41 +10261,40 @@ function qfBild2(art){let s='';
   if(art==='mauer'){/* Skizze: Mauer oben, Rechteck darunter */
     s+=`<rect x="40" y="14" width="270" height="16" fill="#b0a08a"/>`;for(let i=0;i<9;i++)s+=svgL(40+i*30,14,40+i*30,30,'#8d7b65',1);
     s+=trTx(175,26,'Mauer',{s:12,c:'#fff',h:0});
-    s+=`<rect x="85" y="30" width="180" height="90" fill="#d5f5e3" stroke="${QF_O}" stroke-width="3" stroke-dasharray="7 4"/>`;
+    s+=`<rect x="85" y="30" width="180" height="90" fill="#d5f5e3" stroke="${QF_P}" stroke-width="3" stroke-dasharray="7 4"/>`;
     s+=trTx(78,80,'x',{s:14,c:QF_B,a:'end'})+trTx(272,80,'x',{s:14,c:QF_B,a:'start'})+trTx(175,140,'40 − 2 · x',{s:14,c:QF_R});
     s+=trTx(175,80,'A(x)',{s:14,c:'#1e8449'});
     return s}
   if(art==='mauer-graph'){const A=x=>x*(40-2*x);const F=lfAx({x0:0,x1:21.5,y0:0,y1:230,ux:14,uy:0.98,ox:32,oy:246,gx:2,gy:20,lx:4,ly:40,xn:'x in m',yn:'A(x) in m²',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,A,0,20,0,230,{c:QF_B});
-    s+=svgL(X(10),Y(0),X(10),Y(200),QF_O,1.6,'5 4')+fgP(X,Y,[10,200],QF_R,5.5)+trTx(X(10)+8,Y(200)-8,'S = (10 | 200)',{s:12,c:QF_R,a:'start'});
+    s+=svgL(X(10),Y(0),X(10),Y(200),QF_P,1.6,'5 4')+fgP(X,Y,[10,200],QF_R,5.5)+trTx(X(10)+8,Y(200)-8,'S = (10 | 200)',{s:12,c:QF_R,a:'start'});
     s+=fgP(X,Y,[0,0],QF_G,5)+fgP(X,Y,[20,0],QF_G,5);
     return s}
   if(art==='ueberblick'){const h=x=>3+2*x-5*x*x;const F=lfAx({x0:-0.9,x1:1.3,y0:-1,y1:3.9,ux:140,uy:46,ox:30,oy:252,gx:0.1,gy:0.5,lx:0.5,ly:1,xn:'t',yn:'h(t)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,h,-0.85,1.2,-1,3.9,{c:QF_B});
-    s+=fgP(X,Y,[-0.6,0],QF_G,5)+fgP(X,Y,[1,0],QF_G,5)+svgL(X(0.2),Y(-1),X(0.2),Y(3.6),QF_O,1.6,'5 4')+fgP(X,Y,[0.2,3.2],QF_R,5.5);
+    s+=fgP(X,Y,[-0.6,0],QF_G,5)+fgP(X,Y,[1,0],QF_G,5)+svgL(X(0.2),Y(-1),X(0.2),Y(3.6),QF_P,1.6,'5 4')+fgP(X,Y,[0.2,3.2],QF_R,5.5);
     s+=trTx(X(0.2)+8,Y(3.2)-8,'S = (0,2 | 3,2)',{s:12,c:QF_R,a:'start'});
     s+=trTx(X(-0.6)-6,Y(0)-10,'t₁ = −0,6',{s:12,c:QF_G,a:'end'})+trTx(X(1)+6,Y(0)-10,'t₂ = 1',{s:12,c:QF_G,a:'start'});
-    s+=trTx(X(-0.85),Y(3.55),'h(t) = 0: Nullstellen',{s:12,c:QF_G,a:'start'})+trTx(X(-0.85),Y(3.55)+16,'Mitte: Scheitel',{s:12,c:QF_R,a:'start'});
     return s}
   if(art==='l-freistoss'){const h=x=>-0.02*x*x+0.5*x;const F=lfAx({x0:0,x1:26.5,y0:0,y1:4,ux:12,uy:52,ox:22,oy:236,gx:1,gy:0.5,lx:5,ly:1,xn:'x in m',yn:'h(x) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<rect x="${f1(X(9)-3)}" y="${f1(Y(1.9))}" width="6" height="${f1(Y(0)-Y(1.9))}" fill="#7f8c8d"/>`+svgL(X(20),Y(0),X(20),Y(2.44),'#333',3)+svgL(X(20),Y(2.44),X(20)+16,Y(2.44),'#333',3);
-    s+=svgL(X(0),Y(2),X(26),Y(2),QF_O,1.4,'5 4');
+    s+=svgL(X(0),Y(2),X(26),Y(2),QF_P,1.4,'5 4');
     s+=qfKurve(X,Y,h,0,25,0,4,{c:QF_B});
-    s+=fgP(X,Y,[5,2],QF_O,5)+fgP(X,Y,[20,2],QF_O,5)+fgP(X,Y,[9,h(9)],QF_V,4.5)+fgP(X,Y,[12.5,3.125],QF_R,5)+fgP(X,Y,[25,0],QF_G,5);
+    s+=fgP(X,Y,[5,2],QF_P,5)+fgP(X,Y,[20,2],QF_P,5)+fgP(X,Y,[9,h(9)],'#333',4.5)+fgP(X,Y,[12.5,3.125],QF_R,5)+fgP(X,Y,[25,0],QF_G,5);
     s+=trTx(X(9)-6,Y(1.2),'Mauer',{s:11,c:'#555',a:'end',b:false})+trTx(X(20)+8,Y(2.44)-8,'Tor',{s:11,c:'#333',a:'start',b:false});
     s+=trTx(X(12.5),Y(3.125)-10,'S = (12,5 | 3,125)',{s:12,c:QF_R});
     return s}
   if(art==='l-feuerwerk'){const h=t=>-5*t*t+30*t;const F=lfAx({x0:0,x1:6.5,y0:0,y1:56,ux:46,uy:3.8,ox:30,oy:236,gx:0.5,gy:5,lx:1,ly:10,xn:'t in s',yn:'h(t) in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=svgL(X(0),Y(40),X(6.3),Y(40),QF_O,1.6,'5 4')+svgL(X(0),Y(50),X(6.3),Y(50),QF_R,1.6,'5 4');
+    s+=svgL(X(0),Y(40),X(6.3),Y(40),QF_P,1.6,'5 4')+svgL(X(0),Y(50),X(6.3),Y(50),QF_R,1.6,'5 4');
     s+=qfKurve(X,Y,h,0,6,0,56,{c:QF_B});
-    s+=fgP(X,Y,[2,40],QF_O,5)+fgP(X,Y,[4,40],QF_O,5)+fgP(X,Y,[3,45],QF_V,5);
-    s+=trTx(X(6.3),Y(50)-6,'50 m: nie erreicht',{s:12,c:QF_R,a:'end'})+trTx(X(2)-8,Y(40)-6,'t = 2 und t = 4',{s:12,c:QF_O,a:'end'});
+    s+=fgP(X,Y,[2,40],QF_P,5)+fgP(X,Y,[4,40],QF_P,5)+fgP(X,Y,[3,45],'#333',5);
+    s+=trTx(X(6.3),Y(50)-6,'50 m: nie erreicht',{s:12,c:QF_R,a:'end'})+trTx(X(2)-8,Y(40)-6,'t = 2 und t = 4',{s:12,c:QF_P,a:'end'});
     return s}
   if(art==='l-gewinn'){const G=x=>-2*x*x+120*x-1000;const F=lfAx({x0:0,x1:62,y0:-1100,y1:1000,ux:4.7,uy:0.104,ox:42,oy:244,gx:5,gy:200,lx:10,ly:400,xn:'x',yn:'G(x) in €',fs:12}),X=F.X,Y=F.Y;
     s+=`<rect x="${f1(X(10))}" y="${f1(Y(1000))}" width="${f1(X(50)-X(10))}" height="${f1(Y(0)-Y(1000))}" fill="#d5f5e3"/>`+F.s;
     s+=qfKurve(X,Y,G,0,60,-1100,1000,{c:QF_B});
-    s+=fgP(X,Y,[10,0],QF_G,5)+fgP(X,Y,[50,0],QF_G,5)+fgP(X,Y,[30,800],QF_R,5)+fgP(X,Y,[0,-1000],QF_V,5);
-    s+=trTx(X(30),Y(800)-10,'(30 | 800)',{s:12,c:QF_R})+trTx(X(30),Y(100),'Gewinnzone',{s:12,c:QF_G})+trTx(X(0)+8,Y(-1000)+4,'Fixkosten 1 000 €',{s:12,c:QF_V,a:'start'});
+    s+=fgP(X,Y,[10,0],QF_G,5)+fgP(X,Y,[50,0],QF_G,5)+fgP(X,Y,[30,800],QF_R,5)+fgP(X,Y,[0,-1000],'#333',5);
+    s+=trTx(X(30),Y(800)-10,'(30 | 800)',{s:12,c:QF_R})+trTx(X(30),Y(100),'Gewinnzone',{s:12,c:QF_G})+trTx(X(0)+8,Y(-1000)+4,'Fixkosten 1 000 €',{s:12,c:'#333',a:'start'});
     return s}
   return s}
 
@@ -10263,63 +10331,104 @@ ANIM.iprechteck={unter:'Tanzfläche mit 24 m²: x ist die Breite, y die Länge (
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Breite verändern',los);bt.classList.add('pri');
   mal()}};
 /* ---------- Animation: Parameter a, beide Äste ---------- */
-ANIM.ipa={unter:'Hyperbel f(x) = a : x. Rot: der Punkt (1 | a), denn f(1) = a.',init(box){
+/* patch236 Anfang */
+ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Parabel nach oben oder unten. Die Punkte sind die Nullstellen.',init(box){
+  box.classList.add('par');const W=350,H=356,T='▶ c verändern';let c=3,lauf=false,still=false,fertig=false,spur=[];
+  const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
+  const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
+  const farb=c=>c<4-1e-9?QF_G:c>4+1e-9?QF_R:QF_P;
+  function mal(){const F=lfAx({x0:-0.8,x1:5,y0:-3.6,y1:5.6,ux:50,uy:33,ox:20,oy:328,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;let s=F.s;const D=16-4*c,co=farb(c);
+    const kur=(k,o)=>qfKurve(X,Y,x=>x*x-4*x+k,-0.8,5,-3.6,5.6,Object.assign({c:farb(k),w:3},o||{}));
+    spur.filter(k=>Math.abs(k-c)>1e-9).forEach(k=>s+=kur(k,fertig?{}:{w:1.6,dash:'5 4'}));s+=kur(c);
+    const nst=k=>{if(k<4-1e-9){const w=Math.sqrt(4-k);return [2-w,2+w]}return k>4+1e-9?[]:[2]};
+    s+=ipLab(X,Y,[1,2,3,4],[-3,-2,-1,1,2,3,4,5],12);
+    (fertig?spur:[c]).forEach(k=>nst(k).forEach(x=>s+=fgP(X,Y,[x,0],farb(k),5.5)));
+    if(fertig)[3,4,5].forEach(k=>s+=abT(X(2),Y(k-4)+(k===3?20:-9),'c = '+k,{s:13,c:farb(k)}));
+    const N=nst(c).map(x=>(Math.abs(x*100-Math.round(x*100))<1e-6?'= ':'≈ ')+abZ(x,2));
+    const erg=N.length===2?'D > 0: zwei Nullstellen, x₁ '+N[0]+' und x₂ '+N[1]+'.':N.length?'D = 0: eine Nullstelle, x '+N[0]+'. Der Scheitel liegt auf der x-Achse.':'D < 0: keine Nullstelle. Die Parabel liegt ganz über der x-Achse.';
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Parabel f(x) = x² − 4 · x + '+abZ(c,1)+'. '+erg)}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent='c = '+abZ(c,1)+': D = 16 − 4 · '+abZ(c,1)+' = '+abZ(D,1);pf.style.color=co;
+    pd.textContent=fertig?'Grün: D > 0, zwei Nullstellen. Violett: D = 0, eine Nullstelle. Rot: D < 0, keine Nullstelle.':erg}
+  const cl=animCtl(box);cl.classList.add('par-sl');
+  const S=animSlider(cl,'Parameter c',1,7,0.5,c,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;spur=[];c=+v;bt.textContent=T;mal()});
+  const setC=v=>{still=true;S.set(v);still=false};
+  function los(){if(lauf)return;
+    if(fertig){fertig=false;spur=[];c=3;setC(3);bt.textContent=T;mal();return}
+    const ende=()=>{c=5;spur=[3,4,5];lauf=false;fertig=true;setC(5);bt.textContent='↺ Neu';mal()};
+    if(qgRuhig()){ende();return}
+    c=3;spur=[3];setC(3);mal();lauf=true;const t0=performance.now();
+    /* 1,5 s halten, 2 s nach oben, 2 s halten bei D = 0, 2 s nach oben, dann Ende */
+    const weg=t=>t<1.5?3:t<3.5?3+(t-1.5)/2:t<5.5?4:t<7.5?4+(t-5.5)/2:5;
+    const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const t=(z-t0)/1000;if(t>=7.5){ende();return}
+      const n=Math.round(weg(t)*50)/50;if(n!==c){c=n;if(c>=4&&!spur.includes(4))spur.push(4);setC(Math.round(c*2)/2);mal()}requestAnimationFrame(g)};requestAnimationFrame(g)}
+  const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
+  mal()}};
+/* patch236 Ende */
+ANIM.ipa={unter:'Hyperbel f(x) = c : x. Rot: der Punkt (1 | c), denn f(1) = c.',init(box){
   box.classList.add('par');const W=350,H=346;let a=6,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   function mal(){const F=lfAx({x0:-6,x1:6,y0:-8,y1:8,ux:25.5,uy:18,ox:22,oy:318,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;const nul=Math.abs(a)<1e-9;
     if(!nul){s+=ipAeste(X,Y,a,-6,6,-8,8,{c:QF_B,w:3});if(Math.abs(a)<=8)s+=svgL(X(1),Y(0),X(1),Y(a),QF_R,1.2,'4 3')+svgL(X(0),Y(a),X(1),Y(a),QF_R,1.2,'4 3')+fgP(X,Y,[1,a],QF_R,5)}
     s+=ipLab(X,Y,[-6,-4,-2,2,4,6],[-8,-6,-4,-2,2,4,6,8],11);
-    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'a = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-    pf.textContent=nul?'a = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
-    pd.textContent=fertig?'a > 0: Äste im 1. und 3. Quadranten. a < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von a, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
-      :nul?'a = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
-      :(a>0?'a > 0: Die Äste liegen im 1. und 3. Quadranten.':'a < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = a.'}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'c = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=nul?'c = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
+    pd.textContent=fertig?'c > 0: Äste im 1. und 3. Quadranten. c < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von c, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
+      :nul?'c = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
+      :(a>0?'c > 0: Die Äste liegen im 1. und 3. Quadranten.':'c < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = c.'}
   const cl=animCtl(box);cl.classList.add('par-sl');
-  const Sa=animSlider(cl,'Parameter a',-12,12,0.5,a,v=>'a = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ a verändern';mal()});
+  const Sa=animSlider(cl,'Parameter c',-12,12,0.5,a,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ c verändern';mal()});
   const setA=v=>{still=true;Sa.set(v);still=false};
   function los(){if(lauf)return;
-    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ a verändern';mal();return}
+    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ c verändern';mal();return}
     const ende=()=>{a=-6;lauf=false;fertig=true;setA(-6);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=9000;
     const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(z-t0)/D);a=Math.round((6-12*q)*2)/2;setA(a);mal();if(q<1)requestAnimationFrame(g);else ende()};requestAnimationFrame(g)}
-  const d2=animCtl(box);const bt=animBtn(d2,'▶ a verändern',los);bt.classList.add('pri');
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ c verändern',los);bt.classList.add('pri');
   mal()}};
 function ipBild(art){let s='';
+  if(art==='tab')return lfPfeilTab(['x in m','y in m',62],[['1','24',42],['2','12',42],['3','8',42],['4','6',42],['8','3',42],['12','2',42]],[[1,3,'· 2',': 2',LF_R],[3,5,'· 3',': 3',LF_G]]);
+  if(art==='sechs'){const F=lfAx({x0:-6.5,x1:6.5,y0:-7,y1:7,ux:23.5,uy:18,ox:16,oy:272,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipAeste(X,Y,6,-6.5,6.5,-7,7,{c:QF_B,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);
+    [[1,6],[2,3],[3,2],[6,1],[-1,-6],[-2,-3],[-3,-2],[-6,-1]].forEach(p=>s+=fgP(X,Y,p,QF_R,4.5));return s}
   if(art==='faktor'){const f=x=>24/x;const F=lfAx({x0:0,x1:13,y0:0,y1:26,ux:23,uy:10.6,ox:34,oy:300,gx:1,gy:1,lx:2,ly:3,xn:'x in m',yn:'y in m',fs:11}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,2,12,QF_R)+ipFuehr(X,Y,4,6,QF_O)+ipFuehr(X,Y,8,3,QF_G);
+    s+=ipFuehr(X,Y,2,12,QF_R)+ipFuehr(X,Y,4,6,QF_P)+ipFuehr(X,Y,8,3,QF_G);
     s+=qfKurve(X,Y,f,0.9,13,0,26,{c:QF_B});
-    s+=fgP(X,Y,[2,12],QF_R,5.5)+fgP(X,Y,[4,6],QF_O,5.5)+fgP(X,Y,[8,3],QF_G,5.5);return s}
+    s+=fgP(X,Y,[2,12],QF_R,5.5)+fgP(X,Y,[4,6],QF_P,5.5)+fgP(X,Y,[8,3],QF_G,5.5);return s}
   if(art==='hyperbel'){const F=lfAx({x0:-6,x1:6,y0:-7,y1:7,ux:25.5,uy:18,ox:22,oy:282,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipAeste(X,Y,6,-6,6,-7,7,{c:QF_B,w:3})+ipAeste(X,Y,-6,-6,6,-7,7,{c:QF_O,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);
-    s+=fgP(X,Y,[1,6],QF_B,5)+fgP(X,Y,[1,-6],QF_O,5);
-    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (a > 0)',false],[QF_O,'g(x) = −6 : x (a < 0)',false]]);return s}
+    s+=ipAeste(X,Y,6,-6,6,-7,7,{c:QF_B,w:3})+ipAeste(X,Y,-6,-6,6,-7,7,{c:QF_P,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);
+    s+=fgP(X,Y,[1,6],QF_B,5)+fgP(X,Y,[1,-6],QF_P,5);
+    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (c > 0)',false],[QF_P,'g(x) = −6 : x (c < 0)',false]]);return s}
   if(art==='punkt'){const f=x=>6/x;const F=lfAx({x0:0,x1:8.5,y0:0,y1:8,ux:35,uy:29,ox:26,oy:262,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=`<rect x="${f1(X(0))}" y="${f1(Y(1.5))}" width="${f1(X(4)-X(0))}" height="${f1(Y(0)-Y(1.5))}" fill="${QF_O}" fill-opacity="0.2"/>`+svgL(X(0),Y(1.5),X(4),Y(1.5),QF_O,1.6)+svgL(X(4),Y(1.5),X(4),Y(0),QF_O,1.6);
+    s+=`<rect x="${f1(X(0))}" y="${f1(Y(1.5))}" width="${f1(X(4)-X(0))}" height="${f1(Y(0)-Y(1.5))}" fill="${QF_P}" fill-opacity="0.2"/>`+svgL(X(0),Y(1.5),X(4),Y(1.5),QF_P,1.6)+svgL(X(4),Y(1.5),X(4),Y(0),QF_P,1.6);
     s+=ipFuehr(X,Y,1,6,QF_G);
     s+=qfKurve(X,Y,f,0.74,8.5,0,8,{c:QF_B});
-    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5);return s}
+    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5)+trTx(X(4)+4,Y(1.5)-12,'P = (4 | 1,5)',{s:13,c:QF_R,a:'start'})+trTx(X(1)+10,Y(6)-4,'(1 | c) = (1 | 6)',{s:13,c:QF_G,a:'start'});return s}
   if(art==='t-ablesen'){const F=lfAx({x0:0,x1:9,y0:0,y1:9,ux:33,uy:27,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>8/x,0.85,9,0,9,{c:QF_B});return s}
   if(art==='pk-graph'){const F=lfAx({x0:0,x1:7,y0:0,y1:7,ux:42,uy:34,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>6/x,0.84,7,0,7,{c:QF_B});return s}
   if(art==='st-graph'){const F=lfAx({x0:-7,x1:7,y0:-7,y1:7,ux:22.5,uy:20,ox:14,oy:300,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipAeste(X,Y,-12,-7,7,-7,7,{c:QF_B,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);return s}
+  if(art==='radtour'){const F=lfAx({x0:0,x1:42,y0:0,y1:7,ux:7,uy:32,ox:30,oy:254,gx:5,gy:0.5,lx:5,ly:1,xn:'v in km/h',yn:'t in h',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipFuehr(X,Y,20,3,QF_G)+ipFuehr(X,Y,15,4,QF_R)+ipFuehr(X,Y,30,2,QF_P);
+    s+=qfKurve(X,Y,v=>60/v,8.6,42,0,7,{c:QF_B});
+    s+=fgP(X,Y,[20,3],QF_G,5.5)+fgP(X,Y,[15,4],QF_R,5.5)+fgP(X,Y,[30,2],QF_P,5.5);return s}
   if(art==='boyle'){const F=lfAx({x0:0,x1:70,y0:0,y1:7,ux:4.3,uy:32,ox:30,oy:254,gx:5,gy:0.5,lx:10,ly:1,xn:'V in ml',yn:'p in bar',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,60,1,QF_G)+ipFuehr(X,Y,30,2,QF_O)+ipFuehr(X,Y,20,3,QF_R);
+    s+=ipFuehr(X,Y,60,1,QF_G)+ipFuehr(X,Y,15,4,QF_P)+ipFuehr(X,Y,20,3,QF_R);
     s+=qfKurve(X,Y,v=>60/v,8.6,70,0,7,{c:QF_B});
-    s+=fgP(X,Y,[60,1],QF_G,5.5)+fgP(X,Y,[30,2],QF_O,5.5)+fgP(X,Y,[20,3],QF_R,5.5);return s}
+    s+=fgP(X,Y,[60,1],QF_G,5.5)+fgP(X,Y,[15,4],QF_P,5.5)+fgP(X,Y,[20,3],QF_R,5.5);return s}
   if(art==='ueberblick'){const f=x=>12/x;const F=lfAx({x0:0,x1:13,y0:0,y1:13,ux:23,uy:20,ox:26,oy:290,gx:1,gy:1,lx:2,ly:2,xn:'x',yn:'f(x)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
     const re=(x,y,c)=>`<rect x="${f1(X(0))}" y="${f1(Y(y))}" width="${f1(X(x)-X(0))}" height="${f1(Y(0)-Y(y))}" fill="${c}" fill-opacity="0.2"/>`+svgL(X(0),Y(y),X(x),Y(y),c,1.8)+svgL(X(x),Y(y),X(x),Y(0),c,1.8);
-    s+=re(2,6,QF_O)+re(4,3,QF_G);
+    s+=re(2,6,QF_P)+re(4,3,QF_G);
     s+=qfKurve(X,Y,f,12/13,13,0,13,{c:QF_B});
-    s+=fgP(X,Y,[2,6],QF_O,5.5)+fgP(X,Y,[4,3],QF_G,5.5);
-    s+=qfLegende(32,Y(0)+42,[[QF_B,'f(x) = 12 : x',false],[QF_O,'Rechteck 2 · 6 = 12',false],[QF_G,'Rechteck 4 · 3 = 12',false]]);return s}
+    s+=fgP(X,Y,[2,6],QF_P,5.5)+fgP(X,Y,[4,3],QF_G,5.5);
+    s+=qfLegende(32,Y(0)+42,[[QF_B,'f(x) = 12 : x',false],[QF_P,'Rechteck 2 · 6 = 12',false],[QF_G,'Rechteck 4 · 3 = 12',false]]);return s}
   if(art==='l-becken'){const F=lfAx({x0:0,x1:65,y0:0,y1:26,ux:4.6,uy:9,ox:30,oy:264,gx:5,gy:2,lx:10,ly:4,xn:'r in m³/h',yn:'t in h',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,20,12,QF_O)+ipFuehr(X,Y,30,8,QF_R)+ipFuehr(X,Y,40,6,QF_G);
+    s+=ipFuehr(X,Y,20,12,QF_P)+ipFuehr(X,Y,30,8,QF_R)+ipFuehr(X,Y,40,6,QF_G);
     s+=qfKurve(X,Y,r=>240/r,240/26,65,0,26,{c:QF_B});
-    s+=fgP(X,Y,[20,12],QF_O,5.5)+fgP(X,Y,[30,8],QF_R,5.5)+fgP(X,Y,[40,6],QF_G,5.5);return s}
+    s+=fgP(X,Y,[20,12],QF_P,5.5)+fgP(X,Y,[30,8],QF_R,5.5)+fgP(X,Y,[40,6],QF_G,5.5);return s}
   if(art==='l-zug'){const F=lfAx({x0:0,x1:200,y0:0,y1:4.5,ux:1.5,uy:50,ox:30,oy:255,gx:20,gy:0.5,lx:40,ly:1,xn:'v in km/h',yn:'t in h',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipFuehr(X,Y,120,1.5,QF_R)+ipFuehr(X,Y,150,1.2,QF_G);
     s+=qfKurve(X,Y,v=>180/v,40,200,0,4.5,{c:QF_B});
@@ -10337,14 +10446,14 @@ function potKurve(X,Y,a,z,b,x0,x1,y0,y1,o){const f=potF(a,z,b);o=Object.assign({
   if(z<0){let s='';if(x0<0)s+=qfKurve(X,Y,f,x0,-0.004,y0,y1,o);if(x1>0)s+=qfKurve(X,Y,f,0.004,x1,y0,y1,o);return s}
   return qfKurve(X,Y,f,z===0.5?0:x0,x1,y0,y1,o)}
 /* ---------- Animation: Hochzahl z ---------- */
-ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3. Rot: der Punkt (1 | 1), orange: der Punkt bei x = −1.',init(box){
+ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3. Rot: der Punkt (1 | 1), violett: der Punkt bei x = −1.',init(box){
   box.classList.add('par');const W=350,H=330;let i=4,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const TX={'-2':'Zwei Äste, beide über der x-Achse, symmetrisch zur y-Achse. Für x = 0 nicht definiert.','-1':'Hyperbel: Äste im 1. und 3. Quadranten, symmetrisch zum Ursprung. Für x = 0 nicht definiert.','0.5':'Wurzelfunktion: nur für x ≥ 0 definiert, steigt immer langsamer.','1':'Gerade durch den Ursprung: direkt proportional.','2':'Parabel: symmetrisch zur y-Achse, denn (−x)² = x².','3':'Steigt überall, symmetrisch zum Ursprung, denn (−x)³ = −x³.'};
   function mal(){const z=POT_Z[i],F=lfAx({x0:-3,x1:3,y0:-4,y1:4,ux:52,uy:34,ox:18,oy:300,gx:0.5,gy:0.5,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;
     s+=potKurve(X,Y,1,z,0,-3,3,-4,4,{c:QF_B,w:3});
-    s+=fgP(X,Y,[1,1],QF_R,5);if(z!==0.5)s+=fgP(X,Y,[-1,Math.pow(-1,z)],QF_O,5);
+    s+=fgP(X,Y,[1,1],QF_R,5);if(z!==0.5)s+=fgP(X,Y,[-1,Math.pow(-1,z)],QF_P,5);
     s+=ipLab(X,Y,[-3,-2,-1,1,2,3],[-4,-3,-2,-1,1,2,3,4],11);
     gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc('Graph von f(x) = '+potHoch(z)+'. '+TX[z])}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
     pf.textContent='z = '+POT_ZT[i]+': f(x) = '+potHoch(z)+(z===-1?' = 1 : x':z===-2?' = 1 : x²':'');
@@ -10357,7 +10466,7 @@ ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und
     const ende=()=>{i=5;lauf=false;fertig=true;setI(5);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=8400;
-    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.min(5,Math.floor(q*6));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.max(0,Math.min(5,Math.floor(q*6)));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
     i=0;setI(0);mal();requestAnimationFrame(g)}
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Hochzahlen durchgehen',los);bt.classList.add('pri');
   mal()}};
@@ -10399,15 +10508,16 @@ function potMini(o){const F=lfAx({x0:o.x0,x1:o.x1,y0:o.y0,y1:o.y1,ux:o.ux,uy:o.u
   (o.t||[]).forEach((t,j)=>s+=trTx(o.tx==null?(X(o.x0)+X(o.x1))/2:o.tx,Y(o.y0)+(o.ty||16)+j*15,t,{s:j?11:12,c:j?'#555':'#222',b:!j}));
   return s}
 function potBild(art){let s='';
+  if(art==='tab')return lfPfeilTab(['r in dm','V(r) in l',72],[['1','4,19',56],['2','33,51',62],['3','113,10',66]],[[0,1,'· 2','· 8',LF_R,20],[0,2,'· 3','· 27',LF_G,62]]);
   if(art==='schnee'){const g=150;s+=svgL(10,g,340,g,'#8aa',2);
     [[1,46],[2,128],[3,262]].forEach(([r,cx])=>{const R=r*18;s+=`<circle cx="${cx}" cy="${g-R}" r="${R}" fill="#f4f9fd" stroke="#9bb8d3" stroke-width="2"/>`;
-      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})+trTx(cx,g+36,'V ≈ '+abZ(4.19*r*r*r,1)+' l',{s:12,c:QF_B,b:false})});return s}
-  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','symmetrisch zum Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste über der x-Achse'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
+      s+=trTx(cx,g+20,'r = '+r+' dm',{s:12,c:'#222',b:true})});return s}
+  if(art==='typen'){const L=[[1,'z = 1: f(x) = x','Gerade'],[2,'z = 2: f(x) = x²','Parabel'],[3,'z = 3: f(x) = x³','durch den Ursprung'],[-1,'z = −1: f(x) = x⁻¹','Hyperbel'],[-2,'z = −2: f(x) = x⁻²','zwei Äste, beide oben'],[0.5,'z = ½: f(x) = √x','nur für x ≥ 0']];
     L.forEach(([z,t1,t2],j)=>{const c=j%2,r=Math.floor(j/2);s+=potMini({x0:-2.4,x1:2.4,y0:-2.6,y1:2.6,ux:30,uy:20,ox:12+c*176,oy:124+r*158,k:[{a:1,z}],p:[[1,1]],t:[t1,t2],tx:12+c*176+72})});return s}
   if(art==='pizza'){const F=lfAx({x0:0,x1:45,y0:0,y1:25,ux:6.6,uy:9.6,ox:30,oy:270,gx:5,gy:1,lx:10,ly:5,xn:'d in cm',yn:'P in €',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,30,11,QF_R)+ipFuehr(X,Y,40,18,QF_O);
+    s+=ipFuehr(X,Y,20,6,QF_R)+ipFuehr(X,Y,40,18,QF_P);
     s+=qfKurve(X,Y,d=>0.01*d*d+2,0,45,0,25,{c:QF_B});
-    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[30,11],QF_R,5.5)+fgP(X,Y,[40,18],QF_O,5.5);return s}
+    s+=fgP(X,Y,[0,2],QF_G,5.5)+fgP(X,Y,[20,6],QF_R,5.5)+fgP(X,Y,[40,18],QF_P,5.5)+abT(X(0)+12,Y(2)-12,'(0 | 2)',{s:12,c:QF_G,a:'start'})+abT(X(20)-8,Y(6)-12,'(20 | 6)',{s:12,c:QF_R,a:'end'})+abT(X(40)-8,Y(18)-12,'(40 | 18)',{s:12,c:QF_P,a:'end'});return s}
   if(art==='zentri'){const M=[['m','F(m)','linear',1],['v','F(v)','quadratisch',2],['r','F(r)','indirekt prop.',-1]];
     M.forEach(([n,t1,t2,z],j)=>{s+=potMini({x0:0,x1:2.6,y0:0,y1:2.8,ux:34,uy:34,ox:16+j*116,oy:122,ty:38,xn:n,yn:'F',k:[{a:1,z}],t:[t1,t2],tx:16+j*116+44})});return s}
   if(art==='t-zuord'){const L=[[2,2,'A'],[-1,3,'B'],[1,-2,'C'],[1,0.5,'D']];
@@ -10416,9 +10526,9 @@ function potBild(art){let s='';
     s+=potKurve(X,Y,0.5,3,-1,-2.6,2.6,-6,5,{c:QF_B,w:3})+ipLab(X,Y,[],[-6,-5,-4,-3,-2,1,2,3,4,5],11);
     [-2,-1,1,2].forEach(x=>s+=trTx(X(x),Y(0)-6,abZ(x),{s:11,c:'#555',b:false}));return s}
   if(art==='l-bremsweg'){const F=lfAx({x0:0,x1:130,y0:0,y1:90,ux:2.25,uy:2.6,ox:32,oy:264,gx:10,gy:10,lx:20,ly:20,xn:'v in km/h',yn:'s in m',fs:12}),X=F.X,Y=F.Y;s+=F.s;
-    s+=ipFuehr(X,Y,50,12.5,QF_G)+ipFuehr(X,Y,80,32,QF_O)+ipFuehr(X,Y,100,50,QF_R);
+    s+=ipFuehr(X,Y,50,12.5,QF_G)+ipFuehr(X,Y,80,32,QF_P)+ipFuehr(X,Y,100,50,QF_R);
     s+=qfKurve(X,Y,v=>0.005*v*v,0,130,0,90,{c:QF_B});
-    s+=fgP(X,Y,[50,12.5],QF_G,5.5)+fgP(X,Y,[80,32],QF_O,5.5)+fgP(X,Y,[100,50],QF_R,5.5);return s}
+    s+=fgP(X,Y,[50,12.5],QF_G,5.5)+fgP(X,Y,[80,32],QF_P,5.5)+fgP(X,Y,[100,50],QF_R,5.5);return s}
   if(art==='l-kurve'){const F=lfAx({x0:0,x1:25,y0:0,y1:4000,ux:11.8,uy:0.058,ox:44,oy:262,gx:1,gy:250,lx:5,ly:1000,xn:'v in m/s',yn:'F in N',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipFuehr(X,Y,12,900,QF_G)+ipFuehr(X,Y,20,2500,QF_R);
     s+=qfKurve(X,Y,v=>6.25*v*v,0,25,0,4000,{c:QF_B});
@@ -11007,6 +11117,12 @@ function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,
   if(a==='bahn')return `<path d="M80 14 H200 A43 43 0 0 1 200 100 H80 A43 43 0 0 1 80 14 Z" fill="${QF_G}" fill-opacity=".16" stroke="${QF_O}" stroke-width="5"/>`+svgL(80,17,80,97,'#5a6b8c',1.6,'5 4')+svgL(200,17,200,97,'#5a6b8c',1.6,'5 4')+L(140,118,'a')+L(140,36,'a')+L(94,62,'d')+L(186,62,'d');
   return ''}
 /* patch204 Ende */
+/* patch218 */
+function m3Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),pfeil=(x0,y0,x1,y1)=>svgL(x0,y0,x1,y1,QF_R,2)+(x0===x1?svgL(x0-5,y0,x0+5,y0,QF_R,2)+svgL(x0-5,y1,x0+5,y1,QF_R,2):svgL(x0,y0-5,x0,y0+5,QF_R,2)+svgL(x1,y0-5,x1,y0+5,QF_R,2));
+  if(a==='spielplatz')return biFl(16,10,186,112,QF_G,.2)+L(109,71,'150 m²',QF_G)+L(109,142,'25 − x')+L(216,71,'x',QF_R);
+  if(a==='rahmen')return `<rect x="40" y="6" width="150" height="200" fill="${QF_O}" fill-opacity=".45" stroke="#333" stroke-width="2"/><rect x="65" y="31" width="100" height="150" fill="#e8eef8" stroke="#333" stroke-width="1.6"/>`+L(115,102,'Foto')+L(115,174,'20 cm')+L(192+34,110,'30 cm','#222')+svgL(196,31,196,181,'#5a6b8c',1.6)+svgL(191,31,201,31,'#5a6b8c',1.6)+svgL(191,181,201,181,'#5a6b8c',1.6)+pfeil(40,60,65,60)+L(26,65,'x',QF_R);
+  return ''}
+/* patch218 Ende */
 /* patch209 */
 function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
   Z.forEach(([t,e,f,c],i)=>{const y=52+i*64,x0=t?104:40,X=k=>x0+k*(t?74:80);if(t)s+=trTx(4,y,t,{s:15,a:'start'});
@@ -11215,26 +11331,29 @@ const BILDER={
   svg:()=>vkDfL({g:{x0:-1,x1:7,y0:-1,y1:8,u:30},P:[0,4],r:[3,-2],n:[2,3],l:[[7,-2/3],[-1,14/3]],gl:[2,-10],rl:[3.4,2.6],rv:['3','−2'],nl:[2.4,7.0],nv:['2','3'],pp:'ul',
    z:[{t:'Gegeben: 2x + 3y = 12',b:1,d:30},{t:'Normalvektor',v:['2','3'],c:DF_N},{t:'gekippt:',v:['3','−2'],c:DF_R},{t:'x = 0: 3y = 12, also y = 4'},{t:'X = (0 | 4) + t · (3; −2)',b:1,d:34},{t:'Auch (−3; 2) oder ein anderes',c:'#555'},{t:'Vielfaches ist richtig.',c:'#555'}]})},
  /* M3 Lineare Funktionen (patch143): Mias E-Scooter und Steigungsdreiecke */
- 'lf-scooter':{w:340,h:280,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
- 'lf-k-scooter':{w:350,h:305,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Der Punkt (0 | 1) ist mit d = 1 beschriftet. Ein kleines rotes Steigungsdreieck: 1 nach rechts, 0,25 nach oben. Ein großes blaues Steigungsdreieck: 4 nach rechts, 1 nach oben.',svg:()=>lfBild('k-scooter')},
- 'lf-allg':{w:330,h:260,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck: 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
- 'lf-zeichnen':{w:330,h:262,alt:'Graph von f(x) = −0,75 · x + 3. Start im Punkt (0 | 3) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 0). Dort schneidet die Gerade die waagrechte Achse, grün markiert mit N.',svg:()=>lfBild('zeichnen')},
- 'lf-zwei':{w:350,h:300,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
- 'lf-zwei-b':{w:290,h:350,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
+ 'lf-tab-mia':{w:306,neben:true,h:162,alt:'Tabelle zu Mias Tarif mit Pfeilen. Zeit x in Minuten: 0, 1, 2, …, 6, … Kosten K(x) in Euro: 1; 1,25; 1,50; …; 2,50; … Roter Pfeil von 0 auf 1: x plus 1, Kosten plus 0,25. Grüner Pfeil von 2 auf 6: x plus 4, Kosten plus 4 mal 0,25.',svg:()=>lfBild('tab-mia')},
+ 'lf-tab-allg':{w:344,neben:true,h:230,alt:'Allgemeine Tabelle einer linearen Funktion mit Pfeilen. x: 0, 1, …, x, x + 1, x + h. f(x): d, d + k, …, f(x), f(x + 1), f(x + h). Rote Pfeile: x plus 1, Funktionswert plus k. Grüner Pfeil: x plus h, Funktionswert plus h mal k.',svg:()=>lfBild('tab-allg')},
+ 'lf-scooter':{w:340,h:280,neben:true,alt:'Graph der Kosten K von Mias E-Scooter-Fahrt: waagrecht die Zeit x in Minuten von 0 bis 20, senkrecht die Kosten in Euro von 0 bis 6. Rot die Punkte aus der Tabelle: (0 | 1) Freischalten, (1 | 1,25), (2 | 1,5), (3 | 1,75), (10 | 3,5) und (20 | 6). Alle liegen auf einer blauen Geraden.',svg:()=>lfBild('scooter')},
+ 'lf-k-scooter':{w:350,h:257,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 8 Minuten. Der Graph beginnt im Punkt (0 | 1). Rotes Steigungsdreieck von x = 0 bis 1: 1 nach rechts, 0,25 nach oben. Grünes Steigungsdreieck von x = 2 bis 6: 4 nach rechts, 4 mal 0,25 = 1 nach oben.',svg:()=>lfBild('k-scooter')},
+ 'lf-allg':{w:330,h:260,neben:true,alt:'Allgemeine Skizze einer steigenden Geraden f ohne Zahlen. Auf der senkrechten Achse ist d markiert. Ein kleines rotes Steigungsdreieck ab dem Punkt (0 | d): 1 nach rechts, k nach oben. Ein großes grünes Steigungsdreieck zwischen den Punkten mit den Stellen x₁ und x₂: waagrecht Δx, senkrecht Δf. Gestrichelte Hilfslinien zu x₁, x₂ auf der waagrechten und zu f(x₁), f(x₂) auf der senkrechten Achse.',svg:()=>lfBild('allg')},
+ 'lf-zeichnen':{w:330,h:262,neben:true,alt:'Graph von f(x) = −0,75 · x + 4. Start im Punkt (0 | 4) auf der senkrechten Achse, rotes Steigungsdreieck 4 nach rechts und 3 nach unten bis zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.',svg:()=>lfBild('zeichnen')},
+ 'lf-achsen':{w:330,h:230,neben:true,alt:'Graph von g(x) = 0,5 · x − 2. Rot der Schnittpunkt mit der senkrechten Achse (0 | −2), grün der Schnittpunkt mit der waagrechten Achse N = (4 | 0).',svg:()=>lfBild('achsen')},
+ 'lf-zwei':{w:350,h:300,neben:true,alt:'Mias Kosten: die Punkte P = (6 | 2,5) und Q = (14 | 4,5) mit einem grünen Steigungsdreieck dazwischen, waagrecht Δx = 14 − 6 = 8, senkrecht Δf = 2. Gestrichelt die Gerade durch beide Punkte, sie trifft die senkrechte Achse bei einem grauen Punkt mit der Beschriftung d = ?.',svg:()=>lfBild('zwei')},
+ 'lf-zwei-b':{w:250,h:300,neben:true,alt:'Fallende Gerade durch P = (−2 | 7) und Q = (4 | −2). Grünes Steigungsdreieck: von P waagrecht nach rechts Δx = 6, dann senkrecht hinunter zu Q, Δf = −9. Die Gerade schneidet die senkrechte Achse bei d = 4.',svg:()=>lfBild('zwei-b')},
  'lf-wirkung':{w:330,h:300,alt:'Drei Geraden durch den Punkt (0 | 2): blau steigend mit k > 0, rot fallend mit k < 0, grün gestrichelt waagrecht mit k = 0.',svg:()=>lfBild('wirkung')},
  'lf-lsg-zeichnen':{w:330,h:270,alt:'Lösungsskizze: Graph von f(x) = ⅔ · x − 1. Start im Punkt (0 | −1), rotes Steigungsdreieck 3 nach rechts und 2 nach oben bis (3 | 1). Die Nullstelle N liegt bei x = 1,5.',svg:()=>lfBild('lsg-zeichnen')},
  'lf-lsg-pk-zeichnen':{w:300,h:310,alt:'Lösungsskizze: Graph von f(x) = −1,5 · x + 4. Start im Punkt (0 | 4), rotes Steigungsdreieck 2 nach rechts und 3 nach unten bis (2 | 1). Die Nullstelle N liegt bei x ≈ 2,67.',svg:()=>lfBild('lsg-pk-zeichnen')},
  'lf-lsg-zweipunkte':{w:240,h:310,alt:'Lösungsskizze: Gerade durch A = (1 | 5) und B = (4 | −1). Grünes Steigungsdreieck Δx = 3, Δf = −6, also k = −2. Die Gerade schneidet die senkrechte Achse bei d = 7.',svg:()=>lfBild('lsg-zweipunkte')},
- 'lf-d':{w:350,h:305,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Rot hervorgehoben der Punkt (0 | 1) auf der senkrechten Achse: d = K(0) = 1, das Freischalten um 1 €.',svg:()=>lfBild('d')},
- 'lf-anbieter':{w:350,h:300,alt:'Zwei Tarife für 0 bis 24 Minuten: blau Mias Tarif K, beginnt bei (0 | 1); rot gestrichelt K₂ ohne Freischalten, beginnt im Ursprung und ist steiler. Die beiden Geraden schneiden einander im Punkt (20 | 6).',svg:()=>lfBild('anbieter')},
+ 'lf-d':{w:350,h:305,neben:true,alt:'Graph von K(x) = 0,25 · x + 1 für 0 bis 12 Minuten. Rot hervorgehoben der Punkt (0 | 1) auf der senkrechten Achse: d = K(0) = 1, das Freischalten um 1 €.',svg:()=>lfBild('d')},
+ 'lf-anbieter':{w:350,h:300,neben:true,alt:'Zwei Tarife für 0 bis 24 Minuten: blau Mias Tarif K, beginnt bei (0 | 1); rot gestrichelt K₂ ohne Freischalten, beginnt im Ursprung und ist steiler. Die beiden Geraden schneiden einander im Punkt (20 | 6).',svg:()=>lfBild('anbieter')},
  'lf-t-graph':{w:330,h:290,alt:'Graph einer fallenden linearen Funktion f im Gitter von x = −2 bis 5. Er geht durch die Gitterpunkte (0 | 2) und (3 | 0).',svg:()=>lfBild('t-graph')},
- 'lf2-deuten':{w:350,h:300,alt:'Graph von B(x) = 0,15 · x + 30 für 0 bis 200 km. Rot der Punkt (0 | 30): d = 30 € Grundgebühr. Grün ein Steigungsdreieck: 100 km nach rechts, 15 € nach oben, also k = 0,15 € pro km.',svg:()=>lf2Bild('deuten')},
- 'lf2-param':{w:340,h:300,alt:'Drei Geraden für 0 bis 200 km: blau B(x) = 0,15 · x + 30; grün gestrichelt B₁ mit Grundgebühr 40 €, parallel zu B und um 10 nach oben verschoben; rot B₂ mit 0,10 € pro km, beginnt wie B bei (0 | 30) und ist flacher.',svg:()=>lf2Bild('param')},
- 'lf2-prop':{w:350,h:300,alt:'Tarif A (rot gestrichelt, durch den Ursprung) und Tarif B (blau, beginnt bei 30 €). Bei A kosten 100 km 40 € und 200 km 80 €, also das Doppelte. Bei B kosten 100 km 45 € und 200 km 60 €, nicht das Doppelte.',svg:()=>lf2Bild('prop')},
- 'lf2-kerze':{w:340,h:290,alt:'Messwerte einer Kerze als rote Punkte: nach 0 bis 5 Stunden 20,0; 18,7; 17,5; 16,1; 14,9 und 13,6 cm. Sie liegen fast auf der blauen Geraden h(t) = 20 − 1,3 · t, die bei t ≈ 15,4 die waagrechte Achse erreicht. Grün hinterlegt der Gültigkeitsbereich 0 ≤ t ≤ 15,4.',svg:()=>lf2Bild('kerze')},
- 'lf2-bremsweg':{w:340,h:290,alt:'Bremsweg nach der Faustregel (v : 10)² als rote Kurve für 0 bis 120 km/h: bei 50 km/h 25 m, bei 100 km/h 100 m, also 4-mal so lang. Zum Vergleich eine graue gestrichelte Gerade durch den Ursprung.',svg:()=>lf2Bild('bremsweg')},
- 'lf2-treppe':{w:340,h:280,alt:'E-Scooter-Kosten, wenn jede begonnene Minute voll zählt: rote Treppe mit Stufen von 0,25 € (1,25 € bis zur 1. Minute, 1,50 € bis zur 2. Minute und so weiter). Blau gestrichelt das lineare Modell K(x) = 0,25 · x + 1, das knapp unter den Stufen verläuft.',svg:()=>lf2Bild('treppe')},
- 'lf2-tarife':{w:350,h:300,alt:'Tarif A (rot gestrichelt, A(x) = 0,4 · x) und Tarif B (blau, B(x) = 0,15 · x + 30) schneiden einander im Punkt (120 | 48). Links davon liegt A unter B (A billiger), rechts davon B unter A (B billiger).',svg:()=>lf2Bild('tarife')},
+ 'lf2-deuten':{w:350,h:300,neben:true,alt:'Graph von B(x) = 0,15 · x + 30 für 0 bis 200 km. Rot der Punkt (0 | 30): d = 30 € Grundgebühr. Grün ein Steigungsdreieck: 100 km nach rechts, 15 € nach oben, also k = 0,15 € pro km.',svg:()=>lf2Bild('deuten')},
+ 'lf2-param':{w:340,h:300,neben:true,alt:'Drei Geraden für 0 bis 200 km: blau B(x) = 0,15 · x + 30; grün gestrichelt B₁ mit Grundgebühr 40 €, parallel zu B und um 10 nach oben verschoben; rot B₂ mit 0,10 € pro km, beginnt wie B bei (0 | 30) und ist flacher.',svg:()=>lf2Bild('param')},
+ 'lf2-prop':{w:350,h:300,neben:true,alt:'Tarif A (rot gestrichelt, durch den Ursprung) und Tarif B (blau, beginnt bei 30 €). Bei A kosten 100 km 40 € und 200 km 80 €, also das Doppelte. Bei B kosten 100 km 45 € und 200 km 60 €, nicht das Doppelte.',svg:()=>lf2Bild('prop')},
+ 'lf2-kerze':{w:340,h:290,neben:true,alt:'Messwerte einer Kerze als rote Punkte: nach 0 bis 5 Stunden 20,0; 18,7; 17,5; 16,1; 14,9 und 13,6 cm. Sie liegen fast auf der blauen Geraden h(t) = 20 − 1,3 · t, die bei t ≈ 15,4 die waagrechte Achse erreicht. Grün hinterlegt der Gültigkeitsbereich 0 ≤ t ≤ 15,4.',svg:()=>lf2Bild('kerze')},
+ 'lf2-bremsweg':{w:340,h:290,neben:true,alt:'Bremsweg nach der Faustregel (v : 10)² als rote Kurve für 0 bis 120 km/h: bei 50 km/h 25 m, bei 100 km/h 100 m, also 4-mal so lang. Zum Vergleich eine graue gestrichelte Gerade durch den Ursprung.',svg:()=>lf2Bild('bremsweg')},
+ 'lf2-treppe':{w:340,h:280,neben:true,alt:'E-Scooter-Kosten, wenn jede begonnene Minute voll zählt: rote Treppe mit Stufen von 0,25 € (1,25 € bis zur 1. Minute, 1,50 € bis zur 2. Minute und so weiter). Blau gestrichelt das lineare Modell K(x) = 0,25 · x + 1, das knapp unter den Stufen verläuft.',svg:()=>lf2Bild('treppe')},
+ 'lf2-tarife':{w:350,h:300,neben:true,alt:'Tarif A (rot gestrichelt, A(x) = 0,4 · x) und Tarif B (blau, B(x) = 0,15 · x + 30) schneiden einander im Punkt (120 | 48). Links davon liegt A unter B (A billiger), rechts davon B unter A (B billiger).',svg:()=>lf2Bild('tarife')},
  'lf2-lsg-strom':{w:350,h:300,alt:'Lösungsskizze: Tarif 1 (blau, 0,22 · x + 8) und Tarif 2 (rot gestrichelt, 0,26 · x) schneiden einander in S = (200 | 52). Rechts davon ist Tarif 1 billiger.',svg:()=>lf2Bild('lsg-strom')},
  'lf2-lsg-handy':{w:350,h:300,alt:'Lösungsskizze: Tarif 1 (blau, 0,04 · x + 12) und Tarif 2 (rot gestrichelt, 0,1 · x) schneiden einander in S = (200 | 20). Rechts davon ist Tarif 1 billiger.',svg:()=>lf2Bild('lsg-handy')},
  'lf2-lsg-tanks':{w:350,h:300,alt:'Lösungsskizze: Becken 1 (rot, fällt von 800 L, leer nach 32 min) und Becken 2 (blau gestrichelt, steigt von 200 L) schneiden einander in S = (15 | 425).',svg:()=>lf2Bild('lsg-tanks')},
@@ -11281,54 +11400,59 @@ const BILDER={
  'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
  'wf-pk-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei allen Vielfachen von π/4: Im Intervall passen vier ganze Schwingungen.',svg:()=>wfBild2('pk-ablesen')},
  /* M3 Trigonometrie 1 (patch152) */
- 'tr-namen':{w:350,h:350,alt:'Zwei gleiche rechtwinkelige Dreiecke ABC mit rechtem Winkel bei C. Oben vom Winkel α bei A aus gesehen: Ankathete von α ist AC (blau), Gegenkathete von α ist BC (rot), Hypotenuse AB (grün). Unten vom Winkel β bei B aus gesehen: Ankathete von β ist BC (blau), Gegenkathete von β ist AC (rot), die Hypotenuse bleibt AB.',svg:()=>trBild('namen')},
- 'tr-aehnlich':{w:350,h:290,alt:'Eine grüne Strecke steigt unter 30 Grad an. Nach s = 4 m, 8 m und 12 m führt jeweils eine rote senkrechte Strecke zum Boden, mit den Höhen 2 m, 4 m und 6 m. So entstehen drei ähnliche rechtwinkelige Dreiecke. h : s ist immer 0,5.',svg:()=>trBild('aehnlich')},
- 'tr-ueberblick':{w:350,h:320,alt:'Rechtwinkeliges Dreieck mit Winkel α: Ankathete von α blau, Gegenkathete von α rot, Hypotenuse grün. Darunter: sin α gleich Gegenkathete durch Hypotenuse, cos α gleich Ankathete durch Hypotenuse, tan α gleich Gegenkathete durch Ankathete.',svg:()=>trBild('ueberblick')},
- 'tr-leiter':{w:350,h:290,alt:'Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden 70 Grad ein. Die Leiter ist die Hypotenuse (grün), die Höhe h an der Wand die Gegenkathete (rot), der Abstand d des Fußes zur Wand die Ankathete (blau).',svg:()=>trBild('leiter')},
+ 'tr-namen':{w:350,h:402,neben:true,alt:'Zwei gleiche rechtwinkelige Dreiecke ABC mit rechtem Winkel bei C. Oben vom Winkel α bei A aus gesehen: Ankathete von α ist AC (blau), Gegenkathete von α ist BC (rot), Hypotenuse AB (grün). Unten vom Winkel β bei B aus gesehen: Ankathete von β ist BC (blau), Gegenkathete von β ist AC (rot), die Hypotenuse bleibt AB.',svg:()=>trBild('namen')},
+ 'tr-aehnlich':{w:350,h:290,neben:true,alt:'Eine grüne Strecke steigt unter 30 Grad an. Nach s = 4 m, 8 m und 12 m führt jeweils eine rote senkrechte Strecke zum Boden, mit den Höhen 2 m, 4 m und 6 m. So entstehen drei ähnliche rechtwinkelige Dreiecke. h : s ist immer 0,5.',svg:()=>trBild('aehnlich')},
+ 'tr-ueberblick':{w:350,h:320,neben:true,alt:'Rechtwinkeliges Dreieck mit Winkel α: Ankathete von α blau, Gegenkathete von α rot, Hypotenuse grün. Darunter: sin α gleich Gegenkathete durch Hypotenuse, cos α gleich Ankathete durch Hypotenuse, tan α gleich Gegenkathete durch Ankathete.',svg:()=>trBild('ueberblick')},
+ 'tr-leiter2':{w:350,h:290,neben:true,alt:'Eine Leiter lehnt an einer Wand, schließt mit dem Boden 70 Grad ein und reicht 4 m hoch (Gegenkathete, rot). Gesucht ist die Länge s der Leiter (Hypotenuse, grün).',svg:()=>trBild('leiter2')},
+ 'tr-leiter':{w:350,h:290,neben:true,alt:'Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden 70 Grad ein. Die Leiter ist die Hypotenuse (grün), die Höhe h an der Wand die Gegenkathete (rot), der Abstand d des Fußes zur Wand die Ankathete (blau).',svg:()=>trBild('leiter')},
  'tr-bsp-rolltreppe':{w:350,h:275,alt:'Rechtwinkeliges Dreieck einer Rolltreppe: Winkel 35 Grad unten links, Gegenkathete 6 m (rot), die Hypotenuse s ist gesucht (grün).',svg:()=>trBild('bsp-rolltreppe')},
- 'tr-bsp-leiterwinkel':{w:350,h:290,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
- 'tr-beziehung':{w:350,h:285,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β. Darunter: sin α = a : c = cos β und cos α = b : c = sin β.',svg:()=>trBild('beziehung')},
+ 'tr-bsp-leiterwinkel':{w:350,h:290,neben:true,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
+ 'tr-beziehung':{w:350,h:235,neben:true,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β.',svg:()=>trBild('beziehung')},
  'tr-t-abc':{w:350,h:236,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel γ bei C. Winkel α bei A, β bei B. Seite a von B nach C, Seite b von A nach C, Seite c von A nach B.',svg:()=>trBild('t-abc')},
- 'tr-t-klm':{w:350,h:230,alt:'Rechtwinkeliges Dreieck KLM mit rechtem Winkel bei M. Der Winkel φ liegt bei K. K und M liegen unten, L liegt rechts oben über M.',svg:()=>trBild('t-klm')},
- 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
+ 'tr-t-pqr':{w:350,h:230,alt:'Rechtwinkeliges Dreieck PQR mit rechtem Winkel bei R. Der Winkel φ liegt bei P. Seite q von P nach R, Seite p von Q nach R, Seite r von P nach Q.',svg:()=>trBild('t-pqr')},
+ 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E. Seite d von E nach F, Seite e von D nach F, Seite f von D nach E.',svg:()=>trBild('t-def')},
  'tr-t-rst':{w:350,h:240,alt:'Rechtwinkeliges Dreieck RST mit rechtem Winkel bei S links unten. R liegt links oben über S, T rechts unten. Der Winkel ρ liegt bei R. Seite r von S nach T, Seite t von R nach S, Seite s von R nach T.',svg:()=>trBild('t-rst')},
  /* M3 Trigonometrie 2 (patch153) */
- 'tr2-turm':{w:350,h:260,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
- 'tr2-hoehentiefe':{w:350,h:250,alt:'Ein 30 m hoher Aussichtsturm am Ufer, rechts ein Boot auf dem See. Von der Turmspitze aus sieht man das Boot unter dem Tiefenwinkel 25 Grad, gemessen von der Waagrechten nach unten. Vom Boot aus erscheint die Turmspitze unter dem Höhenwinkel 25 Grad, gemessen von der Wasseroberfläche nach oben. Gesucht ist die Entfernung e.',svg:()=>trBild2('hoehentiefe')},
- 'tr2-schild':{w:350,h:228,alt:'Verkehrszeichen Steigung 12 Prozent. Darunter ein maßstabsgetreues Steigungsdreieck: 100 m waagrecht, 12 m Höhe, Steigungswinkel α.',svg:()=>trBild2('schild')},
- 'tr2-giebel':{w:350,h:256,alt:'Haus mit Satteldach. Der Giebel ist ein gleichschenkeliges Dreieck mit 10 m Breite und Dachneigung 35 Grad. Die Höhe h teilt ihn in zwei rechtwinkelige Dreiecke mit der Ankathete 5 m (blau), der Höhe h (rot) und dem Sparren s (grün).',svg:()=>trBild2('giebel')},
- 'tr2-hoehe':{w:350,h:256,alt:'Dreieck ABC mit Winkel α bei A. Die Höhe h von C auf die Seite c endet im Punkt F. Im rechtwinkeligen Dreieck AFC ist b die Hypotenuse und h die Gegenkathete von α, also h = b · sin α.',svg:()=>trBild2('hoehe')},
- 'tr2-rechteck':{w:350,h:226,alt:'Rechteck ABCD, 120 cm lang und 50 cm hoch, mit beiden Diagonalen, die sich in M schneiden. Das Dreieck ABC ist hervorgehoben: AB 120 cm (blau), BC 50 cm (rot), Diagonale AC (grün), Winkel α bei A. Bei M ist der Winkel φ zwischen den Diagonalen eingezeichnet, der der Seite BC gegenüberliegt.',svg:()=>trBild2('rechteck')},
+ 'tr2-turm':{w:350,h:260,neben:true,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
+ 'tr2-hoehentiefe':{w:350,h:250,neben:true,alt:'Ein 30 m hoher Aussichtsturm am Ufer, rechts ein Boot auf dem See. Von der Turmspitze aus sieht man das Boot unter dem Tiefenwinkel 25 Grad, gemessen von der Waagrechten nach unten. Vom Boot aus erscheint die Turmspitze unter dem Höhenwinkel 25 Grad, gemessen von der Wasseroberfläche nach oben. Gesucht ist die Entfernung e.',svg:()=>trBild2('hoehentiefe')},
+ 'tr2-schild':{w:350,h:228,neben:true,alt:'Verkehrszeichen Steigung 12 Prozent. Darunter ein maßstabsgetreues Steigungsdreieck: 100 m waagrecht, 12 m Höhe, Steigungswinkel α.',svg:()=>trBild2('schild')},
+ 'tr2-giebel':{w:350,h:256,neben:true,alt:'Haus mit Satteldach. Der Giebel ist ein gleichschenkeliges Dreieck mit 10 m Breite und Dachneigung 35 Grad. Die Höhe h teilt ihn in zwei rechtwinkelige Dreiecke mit der Ankathete 5 m (blau), der Höhe h (rot) und dem Sparren s (grün).',svg:()=>trBild2('giebel')},
+ 'tr2-grund':{w:350,h:256,neben:true,alt:'Dreieckiges Grundstück ABC mit 52 Grad bei A. Die Seite von A nach C ist 40 m lang, die Seite von A nach B 65 m. Die Höhe h von C steht im Punkt F normal auf der Seite AB.',svg:()=>trBild2('grund')},
+ 'tr2-hoehe':{w:350,h:256,neben:true,alt:'Dreieck ABC mit Winkel α bei A. Die Höhe h von C auf die Seite c endet im Punkt F. Im rechtwinkeligen Dreieck AFC ist b die Hypotenuse und h die Gegenkathete von α.',svg:()=>trBild2('hoehe')},
+ 'tr2-rechteck':{w:350,h:226,neben:true,alt:'Rechteck ABCD, 120 cm lang und 50 cm hoch, mit beiden Diagonalen, die sich in M schneiden. Das Dreieck ABC ist hervorgehoben: AB 120 cm (blau), BC 50 cm (rot), Diagonale AC (grün), Winkel α bei A. Bei M ist der Winkel φ zwischen den Diagonalen eingezeichnet, der der Seite BC gegenüberliegt.',svg:()=>trBild2('rechteck')},
  'tr2-t-gleichsch':{w:350,h:250,alt:'Gleichschenkeliges Dreieck mit der Basis c unten und den beiden Schenkeln a. Die beiden Basiswinkel heißen α. Die Höhe h steht senkrecht auf der Mitte der Basis.',svg:()=>trBild2('t-gleichsch')},
  'tr2-t-parallelogramm':{w:350,h:240,alt:'Parallelogramm mit den Seiten a (unten und oben) und b (links und rechts). Der Winkel zwischen a und b unten links heißt α.',svg:()=>trBild2('t-parallelogramm')},
  'tr2-t-turm':{w:350,h:244,alt:'Turm der Höhe h auf waagrechtem Boden. Der Punkt P am Boden ist e vom Turmfuß entfernt. Die Sichtlinie s von P zur Turmspitze schließt mit dem Boden den Höhenwinkel α ein.',svg:()=>trBild2('t-turm')},
  'tr2-t-quader':{w:350,h:240,alt:'Quader mit den Kanten a und b in der Grundfläche und der Höhe c. Eingezeichnet ist eine Raumdiagonale d und gestrichelt die Diagonale der Grundfläche darunter. φ ist der Winkel zwischen d und der Grundfläche.',svg:()=>trBild2('t-quader')},
  'tr2-t-pyramide':{w:350,h:240,alt:'Gerade quadratische Pyramide mit der Grundkante a und der Höhe h. Die Höhe führt von der Spitze senkrecht zur Mitte der Grundfläche.',svg:()=>trBild2('t-pyramide')},
- 'tr2-ueberblick':{w:350,h:452,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
+ 'tr2-ueberblick':{w:350,h:452,neben:true,alt:'Überblick in drei Teilen. Oben: Von einer Turmspitze sieht man einen Punkt unter dem Tiefenwinkel, vom Punkt sieht man die Turmspitze unter dem Höhenwinkel; beide werden von der Waagrechten aus gemessen und sind gleich groß. Mitte: Steigungsdreieck mit 100 waagrecht und p hoch, bei p Prozent Steigung gilt tan α = p : 100. Unten: Quader mit einem rechtwinkeligen Dreieck aus Grundflächendiagonale (blau), Höhe (rot) und Raumdiagonale (grün); der rechte Winkel liegt in der Grundfläche.',svg:()=>trBild2('ueberblick')},
  /* M3 Trigonometrie 3 (patch154) */
- 'tr3-def':{w:350,h:280,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
- 'tr3-quadranten':{w:350,h:310,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
- 'tr3-symm':{w:350,h:330,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
- 'tr3-stumpf':{w:350,h:250,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
+ 'tr3-def':{w:350,h:280,neben:true,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
+ 'tr3-quadranten':{w:350,h:310,neben:true,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
+ 'tr3-negativ':{w:350,h:272,neben:true,alt:'Einheitskreis mit der waagrechten Geraden y = −0,6. Sie schneidet den Kreis rechts unten in P₁ und links unten in P₂. Beide Punkte liegen 36,87 Grad unter der x-Achse: P₁ rechts knapp vor 360 Grad, P₂ links nach 180 Grad.',svg:()=>trBild3('negativ')},
+ /* p248b */'tr3-cos':{w:350,h:292,neben:true,alt:'Einheitskreis mit der senkrechten Geraden x = −0,5. Sie schneidet den Kreis links oben in P₁ und links unten in P₂. Von der positiven x-Achse aus sind es zu P₁ 120 Grad nach oben und zu P₂ 120 Grad nach unten.',svg:()=>trBild3('cos')},
+ 'tr3-gleich':{w:350,h:334,neben:true,alt:'Zwei Einheitskreise. Oben sin α = c: Eine waagrechte Gerade schneidet den Kreis bei α₁ und bei 180° − α₁. Unten cos α = c: Eine senkrechte Gerade schneidet den Kreis bei α₁ und bei 360° − α₁.',svg:()=>trBild3('gleich')},/* p248b Ende */
+ 'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α ist das Spiegelbild von 360° − α an der y-Achse. Alle vier Strecken schließen mit der x-Achse den Winkel α ein.',svg:()=>trBild3('symm')},
+ 'tr3-stumpf':{w:350,h:250,neben:true,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},
- 'tr3-ueberblick':{w:350,h:400,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
+ 'tr3-ueberblick':{w:350,h:400,neben:true,alt:'Überblick: Einheitskreis mit den Vorzeichen von sin α und cos α in den vier Quadranten und einem Punkt P = (cos α | sin α) im 2. Quadranten mit negativem cos α (blau) und positivem sin α (rot). Darunter: sin(180° − α) = sin α, cos(180° − α) = −cos α; sin α = c und cos α = c haben für −1 < c < 1 zwei Lösungen zwischen 0° und 360°.',svg:()=>trBild3('ueberblick')},
  /* M3 Grundlagen Funktionen (patch155) */
- 'fk-pfeil':{w:350,h:244,alt:'Zwei Pfeildiagramme. Links Breite → Fläche: 2 m → 16 m², 5 m → 25 m², 8 m → 16 m². Von jeder Breite geht genau ein Pfeil weg: Funktion. Rechts Fläche → Breite: Von 16 m² gehen zwei Pfeile weg, zu 2 m und zu 8 m: keine Funktion.',svg:()=>fgBild('pfeil')},
- 'fk-senkrecht':{w:350,h:242,alt:'Links ein bogenförmiger Graph: Eine senkrechte Gerade schneidet ihn genau einmal, er gehört zu einer Funktion. Rechts ein Kreis: Die senkrechte Gerade schneidet ihn zweimal, er gehört zu keiner Funktion.',svg:()=>fgBild('senkrecht')},
+ 'fk-pfeil':{w:350,h:244,neben:true,alt:'Zwei Pfeildiagramme. Links Breite → Fläche: 2 m → 16 m², 5 m → 25 m², 8 m → 16 m². Von jeder Breite geht genau ein Pfeil weg: Funktion. Rechts Fläche → Breite: Von 16 m² gehen zwei Pfeile weg, zu 2 m und zu 8 m: keine Funktion.',svg:()=>fgBild('pfeil')},
+ 'fk-senkrecht':{w:350,h:242,neben:true,alt:'Links ein bogenförmiger Graph: Eine senkrechte Gerade schneidet ihn genau einmal, er gehört zu einer Funktion. Rechts ein Kreis: Die senkrechte Gerade schneidet ihn zweimal, er gehört zu keiner Funktion.',svg:()=>fgBild('senkrecht')},
  'fk-t-graphen':{w:350,h:244,alt:'Fünf Graphen A bis E: A eine nach oben offene Parabel, B ein Kreis um den Ursprung, C eine waagrechte Gerade, D eine senkrechte Gerade, E eine nach rechts offene Parabel.',svg:()=>fgBild('t-graphen')},
  'fk-l-graphen':{w:350,h:244,alt:'Lösung: In jedem der fünf Graphen eine senkrechte Gerade. Bei A (Parabel) und C (waagrechte Gerade) gibt es genau einen Schnittpunkt: Funktion. Beim Kreis B und bei der nach rechts offenen Parabel E gibt es zwei Schnittpunkte, die senkrechte Gerade D hat über einer Stelle unendlich viele Punkte: keine Funktion.',svg:()=>fgBild('l-graphen')},
- 'fk-ablesen':{w:350,h:284,alt:'Graph der Beet-Funktion A(x) = x · (10 − x) von 0 bis 10 m. Rot: von x = 3 hinauf zum Graphen und nach links zu 21, also A(3) = 21. Orange: von 16 waagrecht zum Graphen, zwei Schnittpunkte, hinunter zu x = 2 und x = 8.',svg:()=>fgBild('ablesen')},
- 'fk-preis':{w:350,h:284,alt:'Graph von P(x) = 3 · x für x von 0 bis 8 kg, eine steigende Gerade. Rot: von x = 4 hinauf zum Graphen und nach links zu 12, also P(4) = 12. Orange: von 18 waagrecht hinüber zum Graphen und hinunter zu x = 6, also P(6) = 18.',svg:()=>fgBild('preis')},
- 'fk-ablesen-allg':{w:350,h:296,alt:'Allgemeine Skizze: Graph einer Funktion f. Rot: von der Stelle a auf der x-Achse hinauf zum Graphen und hinüber zur senkrechten Achse, dort ist der Funktionswert f(a). Orange: vom Wert b auf der senkrechten Achse hinüber zum Graphen und hinunter zur x-Achse, dort ist die Stelle x mit f(x) = b.',svg:()=>fgBild('ablesen-allg')},
- 'fk-t-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s mit Gitter (0,5 s und 2,5 m): Die Rakete steigt bis 20 m und landet nach 4 s wieder.',svg:()=>fgBild('t-rakete')},
+ 'fk-ablesen':{w:350,h:284,alt:'Graph der Beet-Funktion A(x) = x · (10 − x) von 0 bis 10 m. Rot: von x = 3 hinauf zum Graphen und nach links zu 21, also A(3) = 21. Violett: von 16 waagrecht zum Graphen, zwei Schnittpunkte, hinunter zu x = 2 und x = 8.',svg:()=>fgBild('ablesen')},
+ 'fk-preis':{w:350,h:284,neben:true,alt:'Graph von P(x) = 3 · x für x von 0 bis 8 kg, eine steigende Gerade. Rot: von x = 4 hinauf zum Graphen und nach links zu 12, also P(4) = 12. Violett: von 18 waagrecht hinüber zum Graphen und hinunter zu x = 6, also P(6) = 18.',svg:()=>fgBild('preis')},
+ 'fk-ablesen-allg':{w:350,h:296,neben:true,alt:'Allgemeine Skizze: Graph einer Funktion f. Rot: von der Stelle a auf der x-Achse hinauf zum Graphen und hinüber zur senkrechten Achse, dort ist der Funktionswert f(a). Violett: vom Wert b auf der senkrechten Achse hinüber zum Graphen und hinunter zur x-Achse, dort ist die Stelle x mit f(x) = b.',svg:()=>fgBild('ablesen-allg')},
+ 'fk-t-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s mit Gitter (waagrecht 0,5 s). Auf der h-Achse stehen keine Zahlen. Der Graph steigt bis t = 2, fällt dann symmetrisch dazu und erreicht bei t = 4 wieder die t-Achse.',svg:()=>fgBild('t-rakete')},
  'fk-typen':{w:350,h:398,alt:'Drei Graphen: s(t) = 50 · t ist direkt proportional, eine Gerade durch den Ursprung. A(r) = r² · π ist quadratisch, eine halbe Parabel. t(v) = 100 : v ist indirekt proportional, ein Ast einer Hyperbel.',svg:()=>fgBild('typen')},
- 'fk-dw':{w:350,h:296,alt:'Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse.',svg:()=>fgBild('dw')},
- 'fk-ueberblick':{w:350,h:318,alt:'Überblick: Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] orange auf der senkrechten Achse. Der Punkt (3 | 21) mit Ablesepfeilen: 3 m breit, 21 m² groß. Darunter: Funktion: jedem x genau ein Wert A(x).',svg:()=>fgBild('ueberblick')},
+ 'fk-dw':{w:350,h:296,neben:true,alt:'Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] violett auf der senkrechten Achse.',svg:()=>fgBild('dw')},
+ 'fk-ueberblick':{w:350,h:318,alt:'Überblick: Graph der Beet-Funktion A(x) = x · (10 − x). Die Definitionsmenge D = [0; 10] ist grün auf der x-Achse markiert, die Wertemenge W = [0; 25] violett auf der senkrechten Achse. Der Punkt (3 | 21) mit Ablesepfeilen: 3 m breit, 21 m² groß. Darunter: Funktion: jedem x genau ein Wert A(x).',svg:()=>fgBild('ueberblick')},
  'fk-t-temp':{w:350,h:298,alt:'Temperaturverlauf an einem Frühlingstag, t in Stunden ab Mitternacht von 0 bis 24, T in °C von 0 bis 16. Die Kurve fällt von 4 °C um Mitternacht auf den tiefsten Wert um 6 Uhr, steigt bis zum Nachmittag auf den höchsten Wert und fällt dann bis Mitternacht wieder.',svg:()=>fgBild('t-temp')},
  'fk-l-temp-tab':{w:350,h:298,alt:'Lösung: Ablesewege bei 0, 6, 12, 18 und 24 Uhr. Die Punkte sind (0 | 4), (6 | 2), (12 | 12), (18 | 10) und (24 | 5).',svg:()=>fgBild('l-temp-tab')},
  'fk-l-temp-ab':{w:350,h:298,alt:'Lösung: Der höchste Punkt ist (15 | 14), also 14 °C um 15 Uhr. Die waagrechte Linie bei 8 °C schneidet die Kurve bei t = 10 und t = 20.',svg:()=>fgBild('l-temp-ab')},
  'fk-l-temp-deu':{w:350,h:298,alt:'Lösung: Der Punkt (12 | 12) bedeutet: um 12 Uhr 12 °C. Die waagrechte Linie bei 3 °C schneidet die Kurve zweimal, um etwa 3 Uhr und um etwa 7 Uhr.',svg:()=>fgBild('l-temp-deu')},
- 'fk-l-bremsweg':{w:350,h:290,alt:'Graph von b(v) = v² : 100 für v von 0 bis 80 km/h. Rot abgelesen: b(50) = 25. Orange: Bei 36 m waagrecht zum Graphen und hinunter zu v = 60.',svg:()=>fgBild('l-bremsweg')},
+ 'fk-l-bremsweg':{w:350,h:290,alt:'Graph von b(v) = v² : 100 für v von 0 bis 80 km/h. Rot abgelesen: b(50) = 25. Violett: Bei 36 m waagrecht zum Graphen und hinunter zu v = 60.',svg:()=>fgBild('l-bremsweg')},
  'fk-st-graph':{w:350,h:240,alt:'Graph einer Funktion f von x = 0 bis x = 8 mit Gitter. Er steigt von (0 | 1) über (1 | 3) bis (2 | 4), fällt über (3 | 3) und (4 | 1) bis (5 | 0) und steigt dann über (6 | 1) und (7 | 3) bis (8 | 4).',svg:()=>fgBild('st-graph')},
  'fk-l-st-graph':{w:350,h:240,alt:'Lösung: Die waagrechte Linie y = 2 schneidet den Graphen an drei Stellen. Grün markiert: f(1) = f(3) = 3.',svg:()=>fgBild('l-st-graph')},
  'fk-l-rakete':{w:350,h:290,alt:'Graph von h(t) = 20 · t − 5 · t² für t von 0 bis 4 s. Bei 15 m schneidet eine waagrechte Linie den Graphen in (1 | 15) und (3 | 15). Der höchste Punkt ist (2 | 20). Die Definitionsmenge D = [0; 4] ist grün markiert.',svg:()=>fgBild('l-rakete')},
@@ -11338,58 +11462,65 @@ const BILDER={
  'fk-pk-tank':{w:350,h:290,alt:'Füllstand V(t) eines Regenwassertanks in Liter über 12 Tage. Er fällt von 600 Liter auf 300 Liter am Tag 4, steigt bis Tag 6 steil auf 1 000 Liter und fällt dann langsam bis auf 500 Liter am Tag 12.',svg:()=>fgBild('pk-tank')},
  'fk-pk-l-tank':{w:350,h:290,alt:'Lösung: Am Tag 4 sind 300 Liter im Tank, am Tag 6 der höchste Stand von 1 000 Liter, das sind 700 Liter mehr.',svg:()=>fgBild('pk-l-tank')},
  'fk-t-park':{w:350,h:292,alt:'Treppenfunktion P(t) der Parkgebühr für t von 0 bis 8 h: jede begonnene Stunde 2 €, höchstens 12 €. Jede Stufe hat links einen leeren und rechts einen vollen Punkt: 0 < t ≤ 1 kostet 2 €, 1 < t ≤ 2 kostet 4 €, bis 4 < t ≤ 5 kostet 10 €, ab t > 5 kostet es 12 €.',svg:()=>fgBild('t-park')},
- 'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist orange hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
+ 'fk-l-park':{w:350,h:292,alt:'Lösung: Die Stufe 2 < t ≤ 3 bei 6 € ist violett hervorgehoben, P(2,5) = 6. Ab t > 5 kostet es 12 €.',svg:()=>fgBild('l-park')},
  /* M3 Quadratische Funktionen 1: Graph und Parameter (patch156) */
+ 'qf-allg':{w:350,h:280,neben:true,alt:'Allgemeine Parabel f(x) = a · x² + b · x + c, nach oben offen: rot der Scheitel S = (xₛ | yₛ), violett gestrichelt die senkrechte Symmetrieachse durch S, grün der Schnittpunkt (0 | c) mit der y-Achse und der Spiegelpunkt auf gleicher Höhe.',svg:()=>qfBild('allg')},
+ 'qf-mitte':{w:350,h:270,neben:true,alt:'Parabel mit den Nullstellen x₁ und x₂. Die Scheitelstelle xₛ liegt genau in der Mitte, beide Nullstellen sind gleich weit davon entfernt.',svg:()=>qfBild('mitte')},
+ 'qf-faktor':{w:302,h:236,neben:true,alt:'Tabelle x = 0, 1, 2, 3, 4 und x² = 0, 1, 4, 9, 16. Pfeile von x = 1 aus: x mal 2, dann x² mal 4 (rot); x mal 3, dann x² mal 9 (grün); x mal 4, dann x² mal 16 (violett).',svg:()=>qfBild('faktor')},
  'qf-zuwachs':{w:350,h:216,alt:'Wertetabelle von x² für x = 0 bis 4: 0, 1, 4, 9, 16. Oben Bögen +1 von Spalte zu Spalte, unten die Zuwächse +1, +3, +5, +7. Darunter: Die Zuwächse wachsen jedes Mal um 2.',svg:()=>qfBild('zuwachs')},
- 'qf-normal':{w:350,h:296,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
+ 'qf-normal':{w:350,h:306,neben:true,alt:'Normalparabel f(x) = x² mit den Punkten (−3 | 9), (−2 | 4), (−1 | 1), (0 | 0), (1 | 1), (2 | 4), (3 | 9). Die y-Achse ist gestrichelt als Symmetrieachse eingezeichnet, (−2 | 4) und (2 | 4) sind waagrecht verbunden. Scheitel (0 | 0).',svg:()=>qfBild('normal')},
  'qf-a':{w:350,h:270,alt:'Vier Parabeln mit Scheitel im Ursprung: 2 · x² (rot, schmaler), x² (grau gestrichelt), 0,5 · x² (grün, breiter) und −x² (violett, nach unten offen).',svg:()=>qfBild('a')},
  'qf-c':{w:350,h:270,alt:'Drei gleich geformte Parabeln: x² + 2 (rot, Scheitel (0 | 2)), x² (grau gestrichelt, Scheitel (0 | 0)) und x² − 3 (grün, Scheitel (0 | −3)).',svg:()=>qfBild('c')},
- 'qf-scheitel':{w:350,h:254,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
- 'qf-ueberblick':{w:350,h:280,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
- 'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln A bis D. A: nach oben offen, schmal, Scheitel (0 | −1). B: nach unten offen, breit, Scheitel (0 | 3). C: nach oben offen, breit, Scheitel (0 | −1). D: nach unten offen, schmal, Scheitel (0 | 3).',svg:()=>qfBild('t-zuord')},
- 'qf-l-zuord':{w:350,h:314,alt:'Lösung: A f(x) = 2 · x² − 1, B f(x) = −0,5 · x² + 3, C f(x) = 0,5 · x² − 1, D f(x) = −2 · x² + 3. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
+ 'qf-scheitel':{w:350,h:254,neben:true,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
+ 'qf-ueberblick':{w:350,h:280,neben:true,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
+ 'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln 1 bis 4. 1: nach oben offen, schmal, Scheitel (0 | −1). 2: nach unten offen, breit, Scheitel (0 | 3). 3: nach oben offen, breit, Scheitel (0 | 0). 4: nach unten offen, schmal, Scheitel (0 | −1).',svg:()=>qfBild('t-zuord')},
+ 'qf-l-zuord':{w:350,h:314,alt:'Lösung: Parabel 1: f(x) = 2 · x² − 1, Parabel 2: f(x) = −0,5 · x² + 3, Parabel 3: f(x) = 0,5 · x², Parabel 4: f(x) = −2 · x² − 1. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
  'qf-t-ablesen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f mit Scheitel (0 | 1). Sie geht durch (2 | −1) und (−2 | −1).',svg:()=>qfBild('t-ablesen')},
  'qf-l-ablesen':{w:350,h:250,alt:'Lösung: Scheitel (0 | 1), also c = 1. Der Punkt (2 | −1) liefert a = −0,5.',svg:()=>qfBild('l-ablesen')},
- 'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse von 0 bis 6 m mit höchstem Punkt bei x = 3.',svg:()=>qfBild('t-brunnen')},
+ 'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse. Die Achsen sind nicht beschriftet.',svg:()=>qfBild('t-brunnen')},
  'qf-l-brunnen':{w:350,h:272,alt:'Lösung: Aufprall bei (6 | 0), Scheitel S = (3 | 2,25), dazwischen die gestrichelte Symmetrieachse x = 3.',svg:()=>qfBild('l-brunnen')},
- 'qf-bogen':{w:350,h:272,alt:'Parabelförmiger Torbogen im Koordinatensystem: Er beginnt bei (−20 | 0), ist bei x = 0 genau 10 m hoch und endet bei (20 | 0).',svg:()=>qfBild('bogen')},
- 'qf-l-bogen':{w:350,h:272,alt:'Torbogen f(x) = −0,025 · x² + 10 mit den Punkten (0 | 10) und (20 | 0). Orange in 4 m Höhe die waagrechte Strecke von x ≈ −15,49 bis x ≈ 15,49, etwa 31 m breit.',svg:()=>qfBild('l-bogen')},
+ 'qf-bogen':{w:350,h:272,neben:true,alt:'Parabelförmiger Torbogen im Koordinatensystem: Er beginnt bei (−20 | 0), ist bei x = 0 genau 10 m hoch und endet bei (20 | 0).',svg:()=>qfBild('bogen')},
+ 'qf-l-bogen':{w:350,h:272,alt:'Torbogen f(x) = −0,025 · x² + 10 mit den Punkten (0 | 10) und (20 | 0). Violett in 4 m Höhe die waagrechte Strecke von x ≈ −15,49 bis x ≈ 15,49, etwa 31 m breit.',svg:()=>qfBild('l-bogen')},
  'qf-st-graphen':{w:350,h:314,alt:'Vier Parabeln A bis D, ein Kästchen ist 1 Einheit. A: nach oben offen, Scheitel (2 | −1), schneidet die y-Achse bei 3. B: nach oben offen, Scheitel (−2 | −1), schneidet die y-Achse bei 3. C: nach unten offen, Scheitel (−1 | 2), schneidet die y-Achse bei 1. D: nach unten offen, Scheitel (1 | 2), schneidet die y-Achse bei 1.',svg:()=>qfBild('st-graphen')},
  'qf-l-st-graphen':{w:350,h:314,alt:'Lösung: A f(x) = x² − 4 · x + 3, B f(x) = x² + 4 · x + 3, C f(x) = −x² − 2 · x + 1, D f(x) = −x² + 2 · x + 1, jeweils mit Scheitel (rot), Symmetrieachse und Schnittpunkt mit der y-Achse (grün).',svg:()=>qfBild('l-st-graphen')},
  'qf-t-vorzeichen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f ohne Skalierung. Ihr Scheitel liegt links von der y-Achse und unterhalb der x-Achse, die y-Achse schneidet sie unterhalb der x-Achse.',svg:()=>qfBild('t-vorzeichen')},
  'qf-l-vorzeichen':{w:350,h:250,alt:'Lösung: Die Parabel ist nach unten offen, also a < 0. Der Scheitel liegt links von der y-Achse, also xₛ < 0. Der Schnittpunkt mit der y-Achse liegt unter der x-Achse, also c < 0.',svg:()=>qfBild('l-vorzeichen')},
- 'qf-l-tunnel':{w:350,h:274,alt:'Tunnelquerschnitt f(x) = −0,25 · x² + 4 von x = −4 bis 4, in der Mitte 4 m hoch. Ein Lkw (orange) 2,5 m breit und 3 m hoch steht in der Mitte. An seiner Kante x = 1,25 ist der Tunnel etwa 3,61 m hoch.',svg:()=>qfBild('l-tunnel')},
+ 'qf-l-tunnel':{w:350,h:274,alt:'Tunnelquerschnitt f(x) = −0,25 · x² + 4 von x = −4 bis 4, in der Mitte 4 m hoch. Ein Lkw (violett) 2,5 m breit und 3 m hoch steht in der Mitte. An seiner Kante x = 1,25 ist der Tunnel etwa 3,61 m hoch.',svg:()=>qfBild('l-tunnel')},
  'qf-l-feuer':{w:350,h:274,alt:'Wasserstrahl h(x) = −0,1 · x² + 1,2 · x + 1,6: Start bei (0 | 1,6), Scheitel S = (6 | 5,2), bei x = 10 die Höhe 3,6 m. Dort ist ein Fenster zwischen 3 m und 4 m Höhe.',svg:()=>qfBild('l-feuer')},
  'qf-l-bruecke':{w:350,h:272,alt:'Brückenbogen f(x) = −0,02 · x² + 0,8 · x von (0 | 0) bis (40 | 0), Scheitel S = (20 | 8), Punkt (5 | 3,5).',svg:()=>qfBild('l-bruecke')},
  'qf-l-kugel':{w:350,h:274,alt:'Flugbahn einer Kugel h(x) = −0,05 · x² + 0,8 · x + 2: Abwurf in (0 | 2), höchster Punkt S = (8 | 5,2).',svg:()=>qfBild('l-kugel')},
  /* M3 Quadratische Funktionen 2: Nullstellen und Anwendungen (patch157) */
- 'qf-drei':{w:350,h:356,alt:'Drei Parabeln: x² − 4 · x + 3 (grün, D = 1 > 0) schneidet die x-Achse bei 1 und 3, x² − 4 · x + 4 (orange, D = 0) berührt sie bei 2, x² − 4 · x + 5 (rot, D = −1 < 0) liegt ganz über der x-Achse.',svg:()=>qfBild2('drei')},
- 'qf-cparam':{w:350,h:356,alt:'Drei Parabeln x² + 2 · x + c: c = −3 (grün, D = 4 > 0) mit Nullstellen −3 und 1, c = 1 (orange, D = 0) berührt die x-Achse bei −1, c = 3 (rot, D = −2 < 0) ohne Nullstelle.',svg:()=>qfBild2('cparam')},
- 'qf-geraden':{w:350,h:374,alt:'Normalparabel f(x) = x² und drei parallele Geraden mit Steigung 2: 2 · x + 3 schneidet die Parabel in (−1 | 1) und (3 | 9), 2 · x − 1 berührt sie in (1 | 1) als Tangente, 2 · x − 2 hat keinen Schnittpunkt.',svg:()=>qfBild2('geraden')},
- 'qf-hang':{w:350,h:272,alt:'Flugbahn eines Golfballs h(x) = −0,05 · x² + x über einem gleichmäßig ansteigenden Hang g(x) = 0,2 · x.',svg:()=>qfBild2('hang')},
- 'qf-l-hang':{w:350,h:272,alt:'Der Golfball landet am Hang im Schnittpunkt (16 | 3,2).',svg:()=>qfBild2('l-hang')},
- 'qf-mauer':{w:350,h:150,alt:'Skizze: Rechteckiges Gehege an einer Mauer. Die beiden Seiten quer zur Mauer sind x lang, die Seite parallel zur Mauer ist 40 − 2 · x lang.',svg:()=>qfBild2('mauer')},
- 'qf-mauer-graph':{w:350,h:280,alt:'Graph von A(x) = x · (40 − 2 · x) von 0 bis 20: Nullstellen 0 und 20, in der Mitte der Scheitel S = (10 | 200).',svg:()=>qfBild2('mauer-graph')},
- 'qf-null-ueberblick':{w:350,h:282,alt:'Überblick: Graph von h(t) = 3 + 2 · t − 5 · t² mit den Nullstellen t₁ = −0,6 und t₂ = 1 (grün) und dem Scheitel S = (0,2 | 3,2) genau in der Mitte.',svg:()=>qfBild2('ueberblick')},
+ 'qf-drei':{w:350,h:356,neben:true,alt:'Drei Parabeln: x² − 4 · x + 3 (grün, D = 4 > 0) schneidet die x-Achse bei 1 und 3, x² − 4 · x + 4 (violett, D = 0) berührt sie bei 2, x² − 4 · x + 5 (rot, D = −4 < 0) liegt ganz über der x-Achse.',svg:()=>qfBild2('drei')},
+ 'qf-cparam':{w:350,h:356,neben:true,alt:'Drei Parabeln x² + 2 · x + c: c = −3 (grün, D = 16 > 0) mit Nullstellen −3 und 1, c = 1 (violett, D = 0) berührt die x-Achse bei −1, c = 3 (rot, D = −8 < 0) ohne Nullstelle.',svg:()=>qfBild2('cparam')},
+ 'qf-geraden':{w:350,h:374,neben:true,alt:'Normalparabel f(x) = x² und drei parallele Geraden mit Steigung 2: 2 · x + 3 schneidet die Parabel in (−1 | 1) und (3 | 9), 2 · x − 1 berührt sie in (1 | 1) als Tangente, 2 · x − 2 hat keinen Schnittpunkt.',svg:()=>qfBild2('geraden')},
+ 'qf-hang':{w:350,h:272,neben:true,alt:'Flugbahn eines Golfballs h(x) = −0,05 · x² + x über einem gleichmäßig ansteigenden Hang g(x) = 0,2 · x.',svg:()=>qfBild2('hang')},
+ 'qf-l-hang':{w:350,h:272,neben:true,alt:'Der Golfball landet am Hang im Schnittpunkt (16 | 3,2).',svg:()=>qfBild2('l-hang')},
+ 'qf-mauer':{w:350,h:150,neben:true,alt:'Skizze: Rechteckiges Gehege an einer Mauer. Die beiden Seiten quer zur Mauer sind x lang, die Seite parallel zur Mauer ist 40 − 2 · x lang.',svg:()=>qfBild2('mauer')},
+ 'qf-mauer-graph':{w:350,h:280,neben:true,alt:'Graph von A(x) = x · (40 − 2 · x) von 0 bis 20: Nullstellen 0 und 20, in der Mitte der Scheitel S = (10 | 200).',svg:()=>qfBild2('mauer-graph')},
+ 'qf-null-ueberblick':{w:350,h:282,neben:true,alt:'Überblick: Graph von h(t) = 3 + 2 · t − 5 · t² mit den Nullstellen t₁ = −0,6 und t₂ = 1 (grün) und dem Scheitel S = (0,2 | 3,2) genau in der Mitte.',svg:()=>qfBild2('ueberblick')},
  'qf-l-freistoss':{w:350,h:272,alt:'Flugbahn h(x) = −0,02 · x² + 0,5 · x des Freistoßes: Mauer bei 9 m (1,9 m hoch), überflogen in etwa 2,88 m Höhe. 2 m Höhe bei x = 5 und x = 20, Tor bei 20 m mit Latte in 2,44 m Höhe, Scheitel S = (12,5 | 3,125), Aufprall bei 25 m.',svg:()=>qfBild2('l-freistoss')},
  'qf-l-feuerwerk':{w:350,h:272,alt:'Rakete h(t) = −5 · t² + 30 · t: 40 m Höhe bei t = 2 und t = 4, höchster Punkt (3 | 45), die 50-m-Linie wird nie erreicht.',svg:()=>qfBild2('l-feuerwerk')},
  'qf-l-gewinn':{w:350,h:272,alt:'Gewinnfunktion G(x) = −2 · x² + 120 · x − 1 000: Start bei −1 000 € (Fixkosten), Gewinnzone zwischen 10 und 50 Stück, größter Gewinn 800 € bei 30 Stück.',svg:()=>qfBild2('l-gewinn')},
  /* M3 Indirekte Proportionalität (patch158) */
+ 'ip-tab':{w:322,h:176,alt:'Tabelle der Tanzfläche: x = 1, 2, 3, 4, 8, 12 und y = 24, 12, 8, 6, 3, 2. Roter Pfeil von x = 2 nach x = 4: mal 2, y durch 2. Grüner Pfeil von x = 4 nach x = 12: mal 3, y durch 3.',svg:()=>ipBild('tab')},
+ 'ip-sechs':{w:350,h:290,neben:true,alt:'Hyperbel f(x) = 6 : x mit den Punkten aus der Tabelle (rot). Ein Ast liegt im 1., der andere im 3. Quadranten. Die Achsen werden nicht geschnitten.',svg:()=>ipBild('sechs')},
  'ip-faktor':{w:350,h:336,alt:'Hyperbel y = 24 : x mit den Punkten (2 | 12), (4 | 6) und (8 | 3): Wird x verdoppelt, wird y halbiert.',svg:()=>ipBild('faktor')},
- 'ip-hyperbel':{w:350,h:364,alt:'Hyperbeln f(x) = 6 : x (blau, Äste im 1. und 3. Quadranten, durch (1 | 6)) und g(x) = −6 : x (orange, Äste im 2. und 4. Quadranten, durch (1 | −6)). Keine schneidet die Achsen.',svg:()=>ipBild('hyperbel')},
- 'ip-punkt':{w:350,h:296,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = a.',svg:()=>ipBild('punkt')},
- 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
- 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
- 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = a : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
- 'ip-boyle':{w:350,h:284,alt:'Druck p(V) = 60 : V in einer Spritze: (60 | 1) zu Beginn, (30 | 2) und (20 | 3). Halbes Volumen, doppelter Druck.',svg:()=>ipBild('boyle')},
- 'ip-ueberblick':{w:350,h:384,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = a.',svg:()=>ipBild('ueberblick')},
+ 'ip-hyperbel':{w:350,h:364,alt:'Hyperbeln f(x) = 6 : x (blau, Äste im 1. und 3. Quadranten, durch (1 | 6)) und g(x) = −6 : x (violett, Äste im 2. und 4. Quadranten, durch (1 | −6)). Keine schneidet die Achsen.',svg:()=>ipBild('hyperbel')},
+ 'ip-punkt':{w:350,h:296,neben:true,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = c.',svg:()=>ipBild('punkt')},
+ 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
+ 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
+ 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = c : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
+ 'ip-radtour':{w:350,h:284,neben:true,alt:'Fahrzeit t(v) = 60 : v einer Radtour: (20 | 3) grün, (15 | 4) rot und (30 | 2) violett. Doppelte Geschwindigkeit, halbe Zeit.',svg:()=>ipBild('radtour')},
+ 'ip-boyle':{w:350,h:284,neben:true,alt:'Druck p(V) = 60 : V in einer Spritze: (60 | 1) zu Beginn, (20 | 3) und (15 | 4). Halbes Volumen, doppelter Druck.',svg:()=>ipBild('boyle')},
+ 'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = c.',svg:()=>ipBild('ueberblick')},
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
  /* M3 Potenzfunktionen (patch159) */
- 'pot-schnee':{w:350,h:196,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm. Volumen etwa 4,2 l, 33,5 l und 113,1 l.',svg:()=>potBild('schnee')},
- 'pot-typen':{w:350,h:478,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
- 'pot-pizza':{w:350,h:300,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 11 € für 30 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
- 'pot-zentri':{w:350,h:186,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
+ 'pot-tab':{w:264,h:236,neben:true,alt:'Tabelle r = 1, 2, 3 (in dm) und V(r) = 4,19, 33,51, 113,10 (in Liter). Pfeile von r = 1 aus: r mal 2, dann V mal 8 (rot); r mal 3, dann V mal 27 (grün).',svg:()=>potBild('tab')},
+ 'pot-schnee':{w:350,h:180,neben:true,alt:'Drei Schneekugeln mit den Radien 1 dm, 2 dm und 3 dm.',svg:()=>potBild('schnee')},
+ 'pot-typen':{w:350,h:478,neben:true,alt:'Sechs Potenzfunktionen: x (Gerade), x² (Parabel), x³ (symmetrisch zum Ursprung), x⁻¹ (Hyperbel), x⁻² (zwei Äste über der x-Achse) und √x (nur für x ≥ 0). Alle gehen durch (1 | 1).',svg:()=>potBild('typen')},
+ 'pot-pizza':{w:350,h:300,neben:true,alt:'Pizzapreis P(d) = 0,01 · d² + 2: Grundpreis 2 € bei (0 | 2), 6 € für 20 cm und 18 € für 40 cm.',svg:()=>potBild('pizza')},
+ 'pot-zentri':{w:350,h:186,neben:true,alt:'Skizzen zu F = m · v² : r: F(m) ist eine Gerade durch den Ursprung, F(v) ein Parabelast durch den Ursprung, F(r) ein Hyperbelast.',svg:()=>potBild('zentri')},
  'pot-t-zuord':{w:350,h:296,alt:'Vier Graphen A bis D von Potenzfunktionen in je einem Koordinatensystem von −2 bis 2.',svg:()=>potBild('t-zuord')},
  'pot-t-graph':{w:350,h:320,alt:'Graph einer Funktion f(x) = a · x³ + b in einem Raster mit Einheiten von 1.',svg:()=>potBild('t-graph')},
  'pot-l-bremsweg':{w:350,h:294,alt:'Bremsweg s(v) = 0,005 · v²: (50 | 12,5), (80 | 32) und (100 | 50).',svg:()=>potBild('l-bremsweg')},
@@ -11532,6 +11663,10 @@ const BILDER={
  'kk-dosen':{w:350,h:142,neben:true,alt:'Links eine Dose mit Radius r und Höhe h, rechts eine mit Radius 2r und derselben Höhe h.',svg:()=>m2Sach('dosen')},
  'kk-bahn':{w:280,h:126,alt:'Laufbahn aus zwei geraden Stücken a und zwei Halbkreisen mit Durchmesser d.',svg:()=>m2Sach('bahn')},
  /* patch204 Bilder Ende */
+ /* patch218 Bilder */
+ 'qg-spielplatz':{w:232,h:150,neben:true,alt:'Rechteckiger Spielplatz mit 150 m². Die Breite ist x, die Länge 25 − x.',svg:()=>m3Sach('spielplatz')},
+ 'qg-rahmen':{w:262,h:212,alt:'Foto, 20 cm breit und 30 cm hoch, mit einem überall gleich breiten Rahmen. Die Rahmenbreite ist x.',svg:()=>m3Sach('rahmen')},
+ /* patch218 Bilder Ende */
  /* patch209 Bilder */
  'eh-kette-l':{w:320,h:62,alt:'Die Einheiten m, dm, cm und mm der Reihe nach. Von jeder zur nächsten führt ein Pfeil mit mal 10.',svg:()=>ehKette([['','','10',QF_B]])},
  'eh-kette':{w:350,h:190,alt:'Drei Reihen. Länge: m, dm, cm, mm, jeweils mal 10. Fläche: m², dm², cm², mm², jeweils mal 100. Raum: m³, dm³, cm³, mm³, jeweils mal 1 000.',svg:()=>ehKette([['Länge','','10',QF_B],['Fläche','²','100',QF_G],['Raum','³','1 000',QF_R]])},
@@ -11798,11 +11933,11 @@ const BILDER={
  'mb3-parnormal':{w:300,h:195,mw:300,alt:'Allgemeine Skizze links: Vektor a in blau und der parallele, längere Vektor b gleich r mal a in gelb. Rechts: Vektor a senkrecht nach oben, an seinem Schaft eine waagrechte Kreisscheibe. Drei grüne Vektoren in dieser Scheibe stehen alle normal auf a.',svg:()=>vkMB3('mb3-parnormal')},
  'mb3-param':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t. Gestrichelt der Schatten der Geraden am Boden.',svg:()=>vkMB3('mb3-param')},
  'mb3-zweipunkte':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch die Punkte A und B. Der blaue Vektor AB ist ein Richtungsvektor, er reicht genau von A bis B.',svg:()=>vkMB3('mb3-zweipunkte')},
- 'mb-tr-sct':{w:300,h:180,mw:300,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
- 'mb-tr-hoehentiefe':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
- 'mb-tr-steigung':{w:300,h:175,mw:300,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
+ 'mb-tr-sct':{w:322,h:180,mw:310,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
+ 'mb-tr-hoehentiefe':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
+ 'mb-tr-steigung':{w:300,h:175,mw:300,neben:true,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},
- 'mb-tr-raum':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
+ 'mb-tr-raum':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Pyramide mit quadratischer Grundfläche und Spitze S über dem Mittelpunkt M. Blau gefärbt das rechtwinkelige Dreieck A, M, S: die Strecke AM in der Grundfläche (blau), die Höhe h von M nach S (rot), die Seitenkante AS (grün), der Winkel α bei A, der rechte Winkel bei M.',svg:()=>trMB('mb-tr-raum')},
  'rp-kraefte-lsg':{w:360,h:300,mw:360,alt:'Lösungsskizze im Gitter, 1 Kästchen 10 Newton: An der Kiste im Ursprung beginnt F1 (blau) bis (3 | 1), daran hängt F2 (gelb) bis (2 | 5), daran F3 (grün) bis (4 | 3). Die rote Gesamtkraft F führt von der Kiste direkt nach (4 | 3), das ist (40; 30). Gestrichelt violett F4 in die Gegenrichtung bis (−4 | −3).',svg:()=>vkLsg173('rp-kraefte-lsg')},
  'rp-boot-lsg':{w:290,h:300,mw:290,alt:'Lösungsskizze im Gitter, 1 Kästchen 100 m: Von der Boje B (2 | 1) führt u (blau) nach (7 | 4), daran hängt v (gelb) bis zum Ziel Z (5 | 8). Der rote Vektor BZ führt direkt von B nach Z, das ist (3; 7).',svg:()=>vkLsg173('rp-boot-lsg')},
  'vek-allg':{w:300,h:160,mw:300,alt:'Allgemeine Skizze: Punkte A und B. Der blaue Vektor AB führt von A nach B, etwas versetzt daneben führt der violette Gegenvektor BA von B zurück nach A. Beide sind gleich lang und parallel, zeigen aber in entgegengesetzte Richtungen.',svg:()=>vkAllgBild()},
@@ -12426,7 +12561,7 @@ function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild �
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
 /* patch99: erstes Relationszeichen mit Leerzeichen davor und danach, nicht in (…) oder […] */
-const relAt=t=>{let d=0;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
+const relAt=t=>{let d=0;const pf=t.indexOf('nach rechts → ');if(pf>=0)return pf+12;if(/^[=≈<>≤≥]\s/.test(t))return 0;for(let i=1;i<t.length-1;i++){const c=t[i];if(c==='('||c==='[')d++;else if(c===')'||c===']')d=Math.max(0,d-1);else if(d===0&&'=<>≤≥≈⇔'.includes(c)&&/\s/.test(t[i-1])&&/\s/.test(t[i+1]))return i}return -1};
 function rich(s,graphs){graphs=graphs||[];const used=new Set();let MK=0,K=0;
   /* Ein Absatz besteht aus Textzeilen und Tabellenzeilen (| am Anfang); Zeilen mit > am Anfang bilden eine Merkbox */
   const tab=ls=>{const zellen=l=>absS(l.trim()).replace(/\u0002/g,'\u0001').replace(/\[\[[^\]]*\]\]/g,m=>m.replace(/\|/g,'\u0001')).replace(/\([^()|\n]*[\d₀-₉][^()|\n]*(?:\|[^()|\n]*)+\)/g,m=>m.replace(/\|/g,'\u0001')).replace(/^\||\|$/g,'').split('|').map(c=>c.replace(/\u0001/g,'|').trim());
@@ -12663,7 +12798,8 @@ const testTasks=x=>(x.aufg||[]).map(a=>({...a,t:taskById(a.id)})).filter(a=>a.t)
 const testTot=x=>testTasks(x).reduce((s,a)=>s+(+a.pkt||0),0);
 function notenRows(x){const tot=testTot(x);const rows=[];let hi=tot;x.noten.forEach((p,i)=>{const lo=Math.ceil(p/100*tot);rows.push([NOTEN[i],lo,hi]);hi=lo-1});rows.push(['Nicht genügend',0,hi]);return rows}
 const notenText=x=>notenRows(x).map(([n,lo,hi])=>`${n}: ${lo===hi?lo:lo+'–'+hi} P.`).join(' · ');
-const testInst=(x,g,t)=>inst(t,(x.seed||x.id)+'|'+g+'|'+t.id);
+/* patch243: paar:true = Gruppen bekommen der Reihe nach verschiedene Zahlensätze (vars mit i) */
+const testInst=(x,g,t)=>{const sd=(x.seed||x.id)+'|'+g+'|'+t.id;if(!t.paar)return inst(t,sd);const w=t.vars.i.w;return inst({...prep(t),vars:{i:{w:[w[GR.indexOf(g)%w.length]]}}},sd)};
 function testList(){
   const head=`<div class="row" style="margin-bottom:6px"><h2 style="margin:0">Testgenerator</h2><span class="sp"></span><button class="pri" data-act="newTest">Neuer Test</button></div><p class="mut" style="margin-top:0">Stell einen Test aus der Aufgabenbank zusammen. Jede Gruppe bekommt eigene Zahlen, der Lösungsschlüssel wird mitgerechnet. Heraus kommt eine Word-Datei zum Drucken oder Weiterbearbeiten.</p>`;
   if(!st.tests.length)return head+`<div class="empty">Noch keine Tests gespeichert.<br><button class="pri" data-act="newTest" style="margin-top:12px">Ersten Test erstellen</button></div>`;
@@ -12763,7 +12899,7 @@ function paperQ0(t,I,teil){
   if(t.typ==='luecke')return'<div><i class="small">Unterstreiche jeweils das richtige Wort.</i><br>'+rT(lkPaper(t,I))+'</div>'+graphHTML(t,I);
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
-  if(t.typ==='klick')return h+`<div class="small"><i>${t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
+  if(t.typ==='klick')return h+`<div class="small"><i>${t.gerade?'Zeichnen Sie die Gerade in das Koordinatensystem ein.':t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
   if(t.typ==='einordnen')return h+einKarten(t,I)+`<div class="small"><i>${einPaperT(t)}</i></div>`+einSpalten(t);
   if(isOffen(t))return h+(PLATZ?plDiv(plN('offen',teil)):'<div class="lines"></div><div class="lines"></div>');
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
@@ -12776,9 +12912,9 @@ function paperL0(t,I){
   if(t.typ==='teile')return t.teile.map((x,j)=>`<div><b>${L8[j]})</b> ${paperL(x,I.parts[j])}</div>`).join('');
   if(isOffen(t))return`<b>Erwartungshorizont:</b> ${tplL(t.lsg||'',I.vals,{})}`;
   if(t.typ==='luecke')return`<b>Lösung:</b> ${lkFilled(t,I,true)}`;
-  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}`;
+  if(t.typ==='tabelle')return`<b>Lösung:</b>${tbTab(t,I,c=>`<b>${esc(tbShow(c,I))}</b>`)}${PLATZ&&t.lsg?tplL(t.lsg,I.vals,{}):''}`;
   if(t.typ==='einordnen')return`<b>Lösung:</b><br>${einSol(t,I,true)}`;
-  if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{pp:t.punkte,st:'ok'}})}</div>`;
+  if(t.typ==='klick'&&t.punkte)return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):esc('Punkte '+pkTxt(t.punkte))}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ger:!!t.gerade,pp:t.punkte,st:'ok'}})}</div>`;
   if(t.typ==='klick')return`<b>Lösung:</b> ${t.zt?tpl(t.zt,I.vals,{}):'grün markierter Bereich'}<div class="graph">${graphSVG(t.graph,I.vals,{klick:{ziele:klickZiele(t,I)}})}</div>`;
   if(t.typ==='mc')return`<b>Lösung: ${mcSol(t,I)}</b> ${t.opts.slice(0,+t.n||1).map(o=>tpl(o,I.vals,{})).join(' / ')}`;
   if(t.typ==='zuord')return`<b>Lösung:</b> ${t.paare.map((p,i)=>tpl(p[0],I.vals,{})+' → '+G8[I.zorder.indexOf(i)]).join(', ')}`;
@@ -12794,7 +12930,7 @@ function docxQ0(t,I,img,ind){
   if(t.typ==='tabelle')return b+wtab(t.tab.map(r=>r.map(c=>/^\?/.test(String(c))?'':tplRaw(c,I.vals,{}))),{ind});
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
-  else if(t.typ==='klick')b+=wp(t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
+  else if(t.typ==='klick')b+=wp(t.gerade?'Zeichnen Sie die Gerade in das Koordinatensystem ein.':t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
   else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(I.korder.map(i=>einNm(t,I,i)).join(';     '),{keep:1,after:80,...o});b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:60,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}${zEq(R[q])?' = ':':  '}${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<plN('rech',ind,ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
@@ -13363,9 +13499,9 @@ const SK_KURZ = {
     ['In der Animation kannst du c und a verändern. Starte mit dem Beispiel „Wachstum“. **Wie sieht', '**Wie sieht']
   ],
   'v-m3-lf-kd': [
-    ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
+    ['In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst?', '**Was passiert mit dem Graphen, wenn man k verändert?']
   ],
-  'v-m3-qg-extra': [
+  'v-m3-qg-beweis': [
     'Klick dich durch:'
   ],
   'v-m3-qg-faelle': [
@@ -13502,19 +13638,19 @@ const SK_FOTO = {
   wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
   wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
   wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
-  trtreppe: { k: ['▶ Hochfahren'], ms: 9000, t: 'Rolltreppe mit 30°: Nach s = 12 m Fahrt ist die Person h = 6 m höher und x ≈ 10,39 m weiter rechts. Während der ganzen Fahrt ist h : s = 0,5, x : s ≈ 0,87 und h : x ≈ 0,58.' },
-  trturm: { k: ['▶ Zurückgehen'], ms: 10000, t: 'Kirchturm 41,6 m: Aus 60 m Abstand sieht das Messgerät in 1,6 m Höhe die Spitze unter dem Höhenwinkel α ≈ 33,7°. 60 · tan 33,7° + 1,6 ≈ 41,6 m, aus jedem Abstand ergibt sich etwa dieselbe Höhe.' },
-  trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
-  trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
-  trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
-  fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
-  fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
-  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
-  qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
-  qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
-  qfsprung: { k: ['▶ Springen'], ms: 5000, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
-  iprechteck: { k: ['▶ Breite verändern'], ms: 7800, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
-  ipa: { k: ['▶ a verändern'], ms: 9800, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
+  trturm: { k: ['▶ Zurückgehen'], ms: 10000, neben: true, t: 'Aus 60 m Abstand ist der Winkel kleiner (33,7°), der Turm bleibt gleich hoch.' },
+  trraum: { k: [], ms: 600, neben: true, t: 'Grundflächendiagonale e (blau), Höhe (rot), Stab (grün).' },
+  trkran: { k: [], ms: 600, neben: true, t: 'Bei α = 150° ist die Spitze 5 m über und 8,66 m hinter dem Drehpunkt.' },
+  trzwei: { k: [], ms: 600, neben: true, t: 'Die Gerade y = 0,5 schneidet den Einheitskreis bei 30° und bei 150°.' },
+  fkbeet: { k: ['▶ Breite verändern'], ms: 9800, neben: true, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
+  fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, neben: true, t: 'Jede Zeile der Messtabelle wird ein Punkt.' },
+  qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, neben: true, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
+  qfabc: { neben: true, t: 'f(x) = x² − 4 · x + 3: rot der Scheitel (2 | −1), grün der Schnittpunkt (0 | 3) mit der y-Achse.' },
+  qfanzahl: { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
+  qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
+  iprechteck: { k: ['▶ Breite verändern'], ms: 7800, neben: true, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
+  ipa: { k: ['▶ c verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = c : x, hier c = −6: Für c > 0 liegen die Äste im 1. und 3. Quadranten, für c < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | c).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
@@ -13540,8 +13676,8 @@ const SK_FOTO = {
   potpot: { ms: 200, t: 'Zwei Reihen mit je 3 Faktoren sind 3 · 2 = 6 Faktoren. Darum werden die Hochzahlen multipliziert.' },
   potprodukt: { k: ['▶ Ordnen'], ms: 200, t: 'Geordnet: Die 3 und das x kommen beide zweimal vor.' },
   pimessen: { k: ['1. Durch', '2. Maß', '3. Maß', '4. Ver'], neben: true, ms: 200, t: 'Der Durchmesser passt gut 3-mal auf den Umfang.' },
-  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
-  potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
+  potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, neben: true, t: 'f(x) = xᶻ, hier z = 3. In Lumo kannst du z verändern.' },
+  potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, t: 'Lenas Sparbuch: 10 000 € mit 5 % Zinsen pro Jahr. Jedes Jahr wird das Kapital mit 1,05 multipliziert, nach 20 Jahren sind es 10 000 · 1,05²⁰ ≈ 26 532,98 €. Grau gestrichelt zum Vergleich ohne Zinseszins: jedes Jahr 500 € dazu, nach 20 Jahren 20 000 €.' },
   exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
@@ -13551,14 +13687,14 @@ const SK_FOTO = {
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
   expca: { k: 'Wachstum', t: 'f(x) = 1 · 2ˣ: Der Graph schneidet die senkrechte Achse bei c = 1. Bei jedem Schritt um 1 nach rechts wird der Funktionswert mit a = 2 multipliziert, der Graph steigt immer schneller.' },
   /* M3 */
-  lfscooter: { k: ['▶ Losfahren'], t: 'Mia fährt 10 Minuten mit dem E-Scooter: Freischalten 1 €, dazu 0,25 € pro Minute. Nach jeder Minute ist ein Punkt eingezeichnet, nach 10 Minuten zahlt sie 3,50 €. Alle Punkte liegen auf einer Geraden.' },
-  lftarif: { k: ['▶ Losfahren'], t: 'Leihauto: Tarif A (rot gestrichelt, 0,40 € pro km) und Tarif B (blau, 30 € Grundgebühr und 0,15 € pro km) für 0 bis 200 km. Die Graphen schneiden einander bei 120 km, dort kosten beide 48 €. Bis 120 km ist A billiger, ab 120 km B.' },
-  lfkd: { k: 'steigend', t: 'f(x) = 0,5 · x + 1: Der Graph schneidet die senkrechte Achse im Punkt (0 | 1), also d = 1. Das rote Steigungsdreieck geht 1 nach rechts und 0,5 nach oben, also k = 0,5.' },
-  qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mias Stein fällt vom 45 m hohen Aussichtsturm, Fallweg ≈ 5 · t²: nach 1 s 5 m, nach 2 s 20 m, nach 3 s 45 m. Blass ist eingezeichnet, wo der Stein nach 1 s und nach 2 s war.' },
-  qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], t: 'Mia wirft den Ball von der 15 m hohen Plattform senkrecht nach oben, Höhe ≈ 15 + 10 · t − 5 · t²: nach 1 s 20 m (höchster Punkt), nach 2 s wieder 15 m, nach 3 s auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
+  lfscooter: { k: ['▶ Losfahren'], neben: true, t: 'Nach jeder Minute ein Punkt: Alle liegen auf einer Geraden.' },
+  lftarif: { k: ['▶ Losfahren'], neben: true, t: 'Tarif A (rot gestrichelt) und Tarif B (blau) für 0 bis 200 km.' },
+  lfkd: { k: 'steigend', neben: true, t: 'f(x) = 0,5 · x + 1: Startpunkt (0 | 1), Steigungsdreieck 1 nach rechts und 0,5 nach oben.' },
+  qgfall: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Fallweg ≈ 5 · t²: Nach 3 s ist Mias Stein 45 m gefallen.' },
+  qgturm: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde'], neben: true, t: 'Höhe ≈ 15 + 10 · t − 5 · t²: Nach 3 s ist der Ball auf der Wiese. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   qgergaenz: { k: ['▶ Streifen halbieren','▶ Ecke ergänzen','▶ Großes Quadrat'], t: 'x² + 6 · x = 16 als Flächen: Der Streifen 6 · x wird halbiert, eine Hälfte kommt unter das Quadrat x², die Ecke 3 · 3 = 9 wird ergänzt. Das große Quadrat hat die Seite x + 3 und die Fläche 16 + 9 = 25, also x + 3 = 5 und x = 2.' },
-  qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], t: 'Mias Ball (Höhe ≈ 20 · t − 5 · t²) erreicht die Höhe 15 m zweimal, nach 1 s und nach 3 s. Rechts: Die Gleichung t² − 4 · t + 3 = 0 hat die Diskriminante D = 1 > 0, also zwei Lösungen. In Lumo zeigt die Animation auch die Linien bei 20 m (eine Lösung) und 25 m (keine Lösung).' },
-  qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], t: 'Mias Ball fliegt senkrecht nach oben, Höhe ≈ 20 · t − 5 · t²: nach 1 s 15 m, nach 2 s 20 m (höchster Punkt), nach 3 s wieder 15 m, nach 4 s am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
+  qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], neben: true, t: 'Die Höhe 15 m erreicht der Ball zweimal, nach 1 s und nach 3 s. In Lumo siehst du auch 20 m und 25 m.' },
+  qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], neben: true, t: 'Höhe ≈ 20 · t − 5 · t²: Nach 4 s ist der Ball wieder am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
   'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
@@ -13628,7 +13764,7 @@ const SK_FOTO = {
   nvintervall: { t: 'Im Bereich um μ liegen 90 % der Fläche, links und rechts bleibt jeweils die Hälfte des Rests.' },
   /* M8 */
   einheitskreis: { ohne: '2. Quadrant' },
-  parabel: { t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
+  parabel: { neben: true, t: 'Parabel f(x) = x² − 4x + 3 mit zwei Nullstellen, hier ist D > 0.' },
   /* Physik */
   rutherford: { k: 'Wirklichkeit', ms: 5000, t: 'Stark vergrößert: eine Reihe Goldatome aus der Folie. Die meisten α-Teilchen fliegen geradeaus durch, einige werden stark abgelenkt oder prallen zurück (im Bild häufiger als in Wirklichkeit).' },
   kern: { t: 'Der Kern von Kohlenstoff-14 mit 6 Protonen und 8 Neutronen.' },
@@ -13669,6 +13805,7 @@ function skBtn(pf, cls) {
    (Johannes, 23.12.: Auch bei Lückentexten will man etwas dazuschreiben). */
 const SK_NOTIZ = 15;
 function skMm(t) {
+  if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return 20;
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
@@ -13682,12 +13819,12 @@ function skPlatz(t, basis) {
   const mm = Math.round((basis || skMm(t)) * skF() / 5) * 5;
   return mm ? `<div class="sk-platz" style="min-height:${mm}mm"></div>` : '';
 }
-const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
+const skDu = h => h.replace(/<div class="small"><i>Zeichnen Sie[^<]*<\/i><\/div>/g, '').replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
 /* Interaktive Sekante/Tangente: geht am Papier nicht */
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder || (t.fest && R.every(x => /^Graph [A-D]$/.test(x))) ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
@@ -13706,7 +13843,7 @@ function skFrage(t, I) {
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
-  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
+  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
 }
@@ -13764,7 +13901,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -13850,10 +13987,12 @@ function skBlatt() {
     const ts = SK.aus.includes(i) ? [] : skAufg(s);
     if (!ts.length) return '';
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
+    const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
+      if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
   }).join('');

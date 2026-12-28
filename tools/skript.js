@@ -24,6 +24,7 @@ function skBtn(pf, cls) {
    (Johannes, 23.12.: Auch bei Lückentexten will man etwas dazuschreiben). */
 const SK_NOTIZ = 15;
 function skMm(t) {
+  if (t.gerade) return 0; /* gezeichnet wird im Diagramm */
   if (t.typ === 'luecke' || t.typ === 'einordnen' || t.typ === 'klick' || skNurSchirm(t)) return SK_NOTIZ;
   if (t.typ === 'tabelle') return 20;
   /* Verständnisfragen in Physik brauchen nur Platz für Notizen, außer alle Antworten sind Zahlen */
@@ -37,12 +38,12 @@ function skPlatz(t, basis) {
   const mm = Math.round((basis || skMm(t)) * skF() / 5) * 5;
   return mm ? `<div class="sk-platz" style="min-height:${mm}mm"></div>` : '';
 }
-const skDu = h => h.replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
+const skDu = h => h.replace(/<div class="small"><i>Zeichnen Sie[^<]*<\/i><\/div>/g, '').replace(/Kreuzen Sie/g, 'Kreuze').replace(/Markieren Sie/g, 'Markiere').replace(/Tragen Sie/g, 'Trag').replace(/Schreiben Sie/g, 'Schreib').replace(/Ordnen Sie/g, 'Ordne');
 /* Interaktive Sekante/Tangente: geht am Papier nicht */
 const skNurSchirm = t => !!t.graph?.sekante;
 function skZuord(t, I) {
   const R = zuordR(t);
-  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
+  return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.graph ? '' : '<div class="sk-tab">'}<div class="sk-zu"><div>${t.paare.map(p => `<p><span class="sk-kr sk-bst"></span> ${tpl(p[0], I.vals, {})}</p>`).join('')}</div>${t.bilder || (t.fest && R.every(x => /^Graph [A-D]$/.test(x))) ? '' : `<div>${I.zorder.map((o, j) => `<p><b>${G8[j]}</b>${typeof zEq === 'function' && zEq(R[o]) ? ' = ' : '&ensp;'}${tpl(R[o], I.vals, {})}</p>`).join('')}</div>`}</div>${t.graph ? '' : skPlatz(t) + '</div>'}`;
 }
 /* MC: Rechenplatz neben den Antworten; ohne Rechenplatz kurze Antworten in zwei Spalten. Spart viel Papier. */
 function skMc(t, I) {
@@ -61,7 +62,7 @@ function skFrage(t, I) {
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
-  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
+  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
 }
@@ -119,7 +120,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -205,10 +206,12 @@ function skBlatt() {
     const ts = SK.aus.includes(i) ? [] : skAufg(s);
     if (!ts.length) return '';
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
+    const hz = ts[0].gerade && ts[1]?.gerade; /* zwei Geraden nebeneinander */
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : t.gerade ? ' sk-halb' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
+      if (hz && j < 2) return j ? q + '</div>' : `<div class="sk-zus">${h2}${q}`;
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
   }).join('');

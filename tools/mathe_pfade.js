@@ -1625,8 +1625,8 @@
  {
   "id": "v-m3-qg-sonder",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
+  "v": 3,
+  "neu": "Fassung 3: Den ersten Schritt beim Umformen und Herausheben machen die Studierenden selbst, neue Übung „Von Zahlen zu Buchstaben“, Brüche statt „:“. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ausflug zum Aussichtsturm mit zwei Animationen (Stein fällt 45 m, Ball senkrecht nach oben), allgemeine Form, Wurzelziehen, Lösungsfälle, Herausheben, Produkt-Null-Satz und Produktform.",
   "titel": "Sonderfälle: Wurzelziehen und Herausheben",
   "beschr": "Ausflug zum Aussichtsturm: Mia lässt einen Stein 45 m fallen (5 · t² = 45) und wirft einen Ball senkrecht nach oben (20 · t − 5 · t² = 0). Allgemeine Form und Koeffizienten, Wurzelziehen mit ±, zwei, eine oder keine Lösung, Herausheben, Produkt-Null-Satz, Produktform und Lösungen im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
   "schritte": [
@@ -1648,7 +1648,7 @@
    {
     "typ": "text",
     "titel": "Zwei, eine oder keine Lösung",
-    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | [[+]] Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\n[[Klick]]\n\nBei x² = −16 gibt es in den reellen Zahlen keine Lösung, die Lösungsmenge ist leer. Wer schon auf der rechten Seite eine negative Zahl sieht, ist fertig: L = { }.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n\nDie Gleichung hat zwei Lösungen, L = {−2; 2}.\n\n> **Lösungsfälle bei x² = d**\n> Ist d positiv, gibt es zwei Lösungen, nämlich √d und −√d. Ist d = 0, gibt es nur die Lösung 0. Ist d negativ, gibt es keine reelle Lösung."
+    "text": "**Welche Zahl ergibt quadriert 16? Welche 0? Und welche −16?**\n\n[[Klick]]\n\n| Gleichung | [[+]] Lösungsmenge |\n| x² = 16 | L = {−4; 4}, denn 4² = 16 und (−4)² = 16 |\n| x² = 7 | L = {−√7; √7}, also x ≈ ±2,65 |\n| x² = 0 | L = {0}, denn nur 0² = 0 |\n| x² = −16 | L = { }, denn ein Quadrat ist nie negativ |\n\n[[Klick]]\n\nSteht x² allein und rechts eine negative Zahl, bist du fertig: Es gibt keine reelle Lösung.\n\n**Achtung beim Umformen:** Bei 20 − 5x² = 0 steht vor x² ein Minus. Erst umformen, dann entscheiden:\n\n~ 20 − 5x² = 0 | + 5x²\n~ 20 = 5x² | : 5\n~ 4 = x² | ±√\n~ x = ±2\n~ L = {−2; 2}\n\n> **Lösungsfälle bei x² = d**\n> | Fall | Lösungen |\n> | d > 0 | zwei Lösungen: L = {−√d; √d} |\n> | d = 0 | eine Lösung: L = {0} |\n> | d < 0 | keine reelle Lösung: L = { } |"
    },
    {
     "typ": "aufgaben",
@@ -1700,55 +1700,62 @@
  {
   "id": "v-m3-qg-formel",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.",
+  "v": 4,
+  "neu": "Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.",
   "titel": "Die Lösungsformel",
-  "beschr": "Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). Normalform, kleine Lösungsformel (p-q-Formel) und große Lösungsformel (a-b-c-Formel), der schnellste Lösungsweg, Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.",
+  "beschr": "Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia steigt auf die Plattform des Aussichtsturms, 15 m über der Wiese. Von dort wirft sie einen Ball mit 10 m/s senkrecht nach oben. Er fällt danach am Turm vorbei auf die Wiese. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr\n\n~ h ≈ 15 + 10 · t − 5 · t²\n\n**Wann landet der Ball auf der Wiese?**\n\n[[Klick]]\n\nAuf der Wiese ist die Höhe 0:\n\n~ 15 + 10t − 5t² = 0\n\nMit den Sonderfällen kommt man hier nicht weiter: Wurzelziehen geht nicht, weil ein Glied mit t vorkommt. Herausheben geht nicht, weil 15 kein t enthält. Also wieder probieren, Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2 und 3 Sekunden?\n\n[[Animation qgturm]]\n\nNach 3 s landet er. **Probe:** 15 + 10 · 3 − 5 · 3² = 15 + 30 − 45 = 0 ✓\n\nWäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Für alle quadratischen Gleichungen gibt es darum eine **Lösungsformel**. Du lernst sie in zwei Formen kennen, einer kleinen und einer großen."
-   },
-   {
-    "typ": "text",
-    "titel": "Die Normalform",
-    "text": "**Kurz nachgedacht:** Kann man 15 + 10t − 5t² = 0 so umformen, dass vor t² eine 1 steht?\n\n[[Klick]]\n\nJa. Zuerst ordnen (t² nach vorne), dann durch die Zahl vor t² dividieren, hier durch −5:\n\n~ −5t² + 10t + 15 = 0 | : (−5)\n~ t² − 2t − 3 = 0\n\nJedes Glied wird durch −5 dividiert, die 0 rechts bleibt 0. Die Zahl vor t heißt p, die Zahl ohne t heißt q, beide mit Vorzeichen. Hier ist p = −2 und q = −3.\n\n| Gleichung | [[+]] Normalform, p und q |\n| −5t² + 10t + 15 = 0 | t² − 2t − 3 = 0, p = −2, q = −3 |\n| 2x² + 8x − 10 = 0 | x² + 4x − 5 = 0, p = 4, q = −5 |\n| x² − 6x = −5 | x² − 6x + 5 = 0, p = −6, q = 5 |\n\n[[Klick]]\n\n> **Normalform**\n> ~ x² + p · x + q = 0\n> Vor x² steht 1. Aus der allgemeinen Form a · x² + b · x + c = 0 entsteht sie, wenn man jedes Glied durch a dividiert."
-   },
-   {
-    "typ": "text",
-    "titel": "Die kleine Lösungsformel",
-    "text": "Für die Normalform gibt es eine fertige Formel. Sie steht auch in der Formelsammlung für die Matura. Woher sie kommt, zeigt der Extra-Lernpfad.\n\n~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n\n**Löse damit Mias Gleichung t² − 2t − 3 = 0.**\n\n[[Klick]]\n\nMit p = −2 und q = −3 ist [[p | 2]] = −1:\n\n~ t₁,₂ = −(−1) ± √((−1)² − (−3))\n~ t₁,₂ = 1 ± √(1 + 3)\n~ t₁,₂ = 1 ± 2\n~ t₁ = −1, t₂ = 3\n~ L = {−1; 3}\n\n**Achtung Vorzeichen:** Bei p = −2 ist −[[p | 2]] = +1. Bei q = −3 wird unter der Wurzel addiert: 1 − (−3) = 4.\n\n**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.\n\n**Schnelle Probe:** Die beiden Lösungen ergeben zusammen −p und multipliziert q: −1 + 3 = 2 = −p ✓ und (−1) · 3 = −3 = q ✓. Das ist der Satz von Vieta, mehr dazu im Extra-Lernpfad.\n\n**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(t^2 - 2t - 3 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(t^2-2*t-3=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.\n\n> **Kleine Lösungsformel (p-q-Formel)**\n> Die Gleichung x² + p · x + q = 0 hat die Lösungen\n> ~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 1: Kleine Lösungsformel",
-    "aufgaben": [
-     "m3-qg2-pq",
-     "m3-qg2-norm",
-     "m3-qg2-serie1"
-    ]
+    "text": "Mia steigt auf die Plattform des Aussichtsturms, 15 m über der Wiese. Von dort wirft sie einen Ball mit 10 m/s senkrecht nach oben. Er fällt danach am Turm vorbei auf die Wiese. Für seine Höhe h (in m) nach t Sekunden gilt ungefähr\n\n~ h ≈ 15 + 10 · t − 5 · t²\n\n**Wann landet der Ball auf der Wiese?**\n\n[[Klick]]\n\nAuf der Wiese ist die Höhe 0:\n\n~ 15 + 10t − 5t² = 0\n\nMit den Sonderfällen kommt man hier nicht weiter: Wurzelziehen geht nicht, weil ein Glied mit t vorkommt. Herausheben geht nicht, weil 15 kein t enthält. Also wieder probieren, Sekunde für Sekunde: Wie hoch ist der Ball nach 1, 2 und 3 Sekunden?\n\n[[Animation qgturm]]\n\nNach 3 s landet er. **Probe:** 15 + 10 · 3 − 5 · 3² = 15 + 30 − 45 = 0 ✓\n\nWäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Darum gibt es eine **Lösungsformel**, die bei jeder quadratischen Gleichung funktioniert."
    },
    {
     "typ": "text",
     "titel": "Die große Lösungsformel",
-    "text": "**Löse 2x² + 3x − 2 = 0.**\n\n[[Klick]]\n\nFür die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 = 0. Es geht auch ohne Dividieren. Die **große Lösungsformel** arbeitet direkt mit a, b und c, hier a = 2, b = 3 und c = −2:\n\n~ x₁,₂ = [[−3 ± √(3² − 4 · 2 · (−2)) | 2 · 2]]\n~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± 5 | 4]]\n~ x₁ = [[−8 | 4]] = −2, x₂ = [[2 | 4]] = 0,5\n~ L = {−2; 0,5}\n\n**Probe:** 2 · 0,5² + 3 · 0,5 − 2 = 0,5 + 1,5 − 2 = 0 ✓\n\n> **Große Lösungsformel (a-b-c-Formel)**\n> Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n\nMias Gleichung −5t² + 10t + 15 = 0 geht auch so, mit a = −5, b = 10 und c = 15:\n\n~ t₁,₂ = [[−10 ± √(100 + 300) | −10]] = [[−10 ± 20 | −10]]\n~ t₁ = [[10 | −10]] = −1, t₂ = [[−30 | −10]] = 3\n\nDasselbe Ergebnis wie mit der kleinen Formel.\n\n| Zahl vor x² | passende Formel |\n| a = 1 | kleine Formel |\n| a ≠ 1 | große Formel, oder zuerst durch a dividieren und dann die kleine Formel |\n\nBeide Formeln stehen in der Formelsammlung. Nimm die, mit der du sicherer rechnest."
+    "text": "Diese Formel löst jede quadratische Gleichung. Sie steht auch in der Formelsammlung.\n\n> **Große Lösungsformel (a-b-c-Formel)**\n> Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen\n> ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]\n> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung.\n\nDu brauchst also nur a, b und c abzulesen, immer mit dem Vorzeichen. a steht vor x², b vor x, c ist die Zahl ohne x. **Rechts muss dabei 0 stehen.**\n\n**Lies a, b und c ab.** Bring die Gleichung vorher auf die Form „= 0“, wenn es nötig ist.\n\n[[Klick]]\n\n| Gleichung | [[+]] rechts 0, geordnet | [[+]] a, b, c |\n| 2x² + 3x − 2 = 0 | passt schon | a = 2, b = 3, c = −2 |\n| 5 − 6x + x² = 0 | x² − 6x + 5 = 0 | a = 1, b = −6, c = 5 |\n| 4x² = 7x − 3 | 4x² − 7x + 3 = 0 | a = 4, b = −7, c = 3 |\n\n[[Klick]]\n\nSteht vor x² keine Zahl, ist a = 1, denn x² = 1 · x². Bei −x² ist a = −1.\n\n**Für Interessierte:** Woher die Formel kommt, zeigt ein eigener Extra-Lernpfad.\n\n[[Lernpfad: Extra: Beweis der großen Lösungsformel]]"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 1: a, b und c ablesen",
+    "aufgaben": [
+     "m3-qg2-koeff",
+     "m3-qg2-ordnen"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "In die Formel einsetzen",
+    "text": "**Löse Mias Gleichung 15 + 10t − 5t² = 0 mit der großen Lösungsformel.**\n\n[[Klick]]\n\nGeordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15:\n\n~ t₁,₂ = [[−10 ± √(10² − 4 · (−5) · 15) | 2 · (−5)]]\n~ t₁,₂ = [[−10 ± √(100 + 300) | −10]]\n~ t₁,₂ = [[−10 ± √400 | −10]] = [[−10 ± 20 | −10]]\n~ t₁ = [[−10 + 20 | −10]] = [[10 | −10]] = −1\n~ t₂ = [[−10 − 20 | −10]] = [[−30 | −10]] = 3\n~ L = {−1; 3}\n\n**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.\n\n**Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.\n\n**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Gleichungen lösen",
+    "aufgaben": [
+     "m3-qg2-abc",
+     "m3-qg2-serie1",
+     "m3-qg2-buchst"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die p-q-Form",
+    "text": "In vielen Büchern steht noch eine zweite Formel. Dividiert man die Gleichung durch a, steht vor x² eine 1. Das ist die **p-q-Form** (Normalform), und dazu gehört die **kleine Lösungsformel**:\n\n~ x² + p · x + q = 0\n~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)\n\n**Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.\n\n**Löse t² − 2t − 3 = 0.** Das ist Mias Gleichung, durch −5 dividiert.\n\n[[Klick]]\n\n~ t₁,₂ = [[2 ± √((−2)² − 4 · 1 · (−3)) | 2 · 1]]\n~ t₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± √16 | 2]] = [[2 ± 4 | 2]]\n~ t₁ = [[2 − 4 | 2]] = −1\n~ t₂ = [[2 + 4 | 2]] = 3\n\nDie Lösungen sind dieselben wie vorhin. Die p-q-Form kommt beim Satz von Vieta wieder vor.\n\n[[Lernpfad: Extra: Vieta und komplexe Lösungen]]"
    },
    {
     "typ": "text",
     "titel": "Welcher Weg ist der schnellste?",
-    "text": "**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0\n\n[[Klick]]\n\n| Gleichung | [[+]] schnellster Weg und Lösungsmenge |\n| 3x² = 27 | Wurzelziehen: x² = 9, L = {−3; 3} |\n| x² − 5x = 0 | Herausheben: x · (x − 5) = 0, L = {0; 5} |\n| (x + 1) · (x − 4) = 0 | Produkt-Null-Satz: L = {−1; 4} |\n| x² − 3x − 4 = 0 | Lösungsformel: x = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5, L = {−1; 4} |\n\n[[Klick]]\n\nDie Lösungsformel funktioniert immer, auch wenn b = 0 oder c = 0 ist. Die Sonderfälle sind aber schneller.\n\n| Schritt | Was tun? |\n| 1 | Ausmultiplizieren und alles auf eine Seite bringen, sodass rechts 0 steht |\n| 2 | Fall erkennen: b = 0, c = 0, Produkt oder alle drei Glieder |\n| 3 | Lösen und die Lösungsmenge angeben |\n| 4 | Probe und, bei Textaufgaben, die Lösungen im Kontext deuten |"
+    "text": "**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0\n\n[[Klick]]\n\n| Gleichung | [[+]] schnellster Weg und Lösungsmenge |\n| 3x² = 27 | Wurzelziehen: x² = 9, L = {−3; 3} |\n| x² − 5x = 0 | Herausheben: x · (x − 5) = 0, L = {0; 5} |\n| (x + 1) · (x − 4) = 0 | Produkt-Null-Satz: L = {−1; 4} |\n| x² − 3x − 4 = 0 | Lösungsformel: x = [[3 ± √(9 + 16) | 2]] = [[3 ± 5 | 2]], L = {−1; 4} |\n\n[[Klick]]\n\nDie Lösungsformel funktioniert immer, auch wenn b = 0 oder c = 0 ist. Die Sonderfälle sind aber schneller.\n\n| Schritt | Was tun? |\n| 1 | Ausmultiplizieren und alles auf eine Seite bringen, sodass rechts 0 steht |\n| 2 | Fall erkennen: b = 0, c = 0, Produkt oder alle drei Glieder |\n| 3 | Lösen und die Lösungsmenge angeben |\n| 4 | Probe und, bei Textaufgaben, die Lösungen im Kontext deuten |"
    },
    {
     "typ": "text",
     "titel": "Textaufgaben",
-    "text": "Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. Sein Zaun ist 50 m lang, der Spielplatz hat 150 m². **Wie lang und wie breit ist er?**\n\n[[Klick]]\n\n| Schritt | Beim Spielplatz |\n| Variable wählen | Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang 25 m, also ist die Länge 25 − x. |\n| Gleichung aufstellen | Flächeninhalt: x · (25 − x) = 150 |\n| lösen | siehe unten |\n| deuten | Welche Lösungen passen zum Spielplatz? |\n\n~ x · (25 − x) = 150\n~ 25x − x² = 150 | − 150\n~ −x² + 25x − 150 = 0 | · (−1)\n~ x² − 25x + 150 = 0\n\nKleine Lösungsformel mit p = −25 und q = 150:\n\n~ x₁,₂ = 12,5 ± √(156,25 − 150)\n~ x₁,₂ = 12,5 ± 2,5\n~ x₁ = 10, x₂ = 15\n\n**Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.\n\n**Probe:** Umfang 2 · (10 + 15) = 50 ✓, Fläche 10 · 15 = 150 ✓"
+    "text": "Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. Sein Zaun ist 50 m lang, der Spielplatz hat 150 m². **Wie lang und wie breit ist er?**\n\n[[Klick]]\n\n[[Bild qg-spielplatz]]\n\n**Variable wählen:** Breite x (in m). Länge und Breite ergeben zusammen den halben Umfang, also 25 m. Darum ist die Länge 25 − x.\n\n**Gleichung aufstellen und ordnen:** Der Flächeninhalt ist Länge mal Breite.\n\n~ x · (25 − x) = 150\n~ 25x − x² = 150 | − 150\n~ −x² + 25x − 150 = 0 | · (−1)\n~ x² − 25x + 150 = 0\n\n**Lösen:** a = 1, b = −25 und c = 150\n\n~ x₁,₂ = [[25 ± √((−25)² − 4 · 1 · 150) | 2 · 1]]\n~ x₁,₂ = [[25 ± √(625 − 600) | 2]] = [[25 ± √25 | 2]] = [[25 ± 5 | 2]]\n~ x₁ = [[25 − 5 | 2]] = 10\n~ x₂ = [[25 + 5 | 2]] = 15\n\n**Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.\n\n**Probe:** Umfang 2 · (10 + 15) = 50 ✓, Fläche 10 · 15 = 150 ✓"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Große Formel und Textaufgaben",
+    "titel": "Übung 3: Weg wählen und Textaufgaben",
     "aufgaben": [
-     "m3-qg2-abc",
      "m3-qg2-weg",
      "m3-qg2-beet",
      "m3-qg2-zahl",
@@ -1758,7 +1765,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel |\n| Normalform | x² + p · x + q = 0 |\n| kleine Lösungsformel | x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q) |\n| große Lösungsformel | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |\n| schnelle Probe (Vieta) | x₁ + x₂ = −p und x₁ · x₂ = q |\n\n**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}. Die große Formel liefert direkt t = [[−10 ± 20 | −10]], dasselbe Ergebnis.\n\n**Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.\n\n**Typische Fehler:** p und q ohne Vorzeichen ablesen; −[[p | 2]] falsch, wenn p negativ ist; bei negativem q unter der Wurzel subtrahieren statt addieren; bei der großen Formel nur durch 2 statt durch 2a dividieren; vor dem Lösen nicht ordnen (rechts muss 0 stehen); eine negative Zeit oder Länge als Ergebnis angeben."
+    "text": "| Schritt | Was tun? |\n| ordnen | a · x² + b · x + c = 0, rechts steht 0 |\n| ablesen | a, b und c mit Vorzeichen |\n| einsetzen | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |\n\n**Beispiel:** 15 + 10t − 5t² = 0 mit a = −5, b = 10, c = 15 ergibt t₁,₂ = [[−10 ± 20 | −10]], also L = {−1; 3}.\n\n**Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.\n\n**Typische Fehler:** Koeffizienten ablesen, bevor rechts 0 steht; Vorzeichen beim Ablesen vergessen; −b falsch, wenn b negativ ist; bei negativem a oder c unter der Wurzel subtrahieren statt addieren; nur durch 2 statt durch 2a dividieren; eine negative Zeit oder Länge als Ergebnis angeben."
    },
    {
     "typ": "aufgaben",
@@ -1774,44 +1781,43 @@
  {
   "id": "v-m3-qg-faelle",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.",
+  "v": 3,
+  "neu": "Fassung 3: Durchgehend mit der großen Lösungsformel, D = b² − 4ac. Merkbox Diskriminante als Tabelle, Parameter zuerst mit Zahlen, dann mit dem Buchstaben c. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.",
   "titel": "Lösungsfälle und Parameter",
   "beschr": "Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, Lösungen und Lösungsfälle im Kontext deuten (AG 2.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia steht wieder auf der Wiese und wirft den Ball mit 20 m/s senkrecht nach oben. Für seine Höhe gilt\n\n~ h ≈ 20 · t − 5 · t²\n\nDie Plattform des Aussichtsturms ist 15 m hoch. **Wann ist der Ball auf Höhe der Plattform?**\n\n[[Klick]]\n\nGesucht ist t mit 20t − 5t² = 15:\n\n~ 20t − 5t² = 15 | − 15\n~ −5t² + 20t − 15 = 0 | : (−5)\n~ t² − 4t + 3 = 0\n\nMit der kleinen Lösungsformel:\n\n~ t₁,₂ = 2 ± √(4 − 3) = 2 ± 1\n~ t₁ = 1, t₂ = 3\n\nDer Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.\n\nEine quadratische Gleichung kann aber auch nur eine oder gar keine Lösung haben. Woran man das schon vor dem Fertigrechnen erkennt, lernst du in diesem Lernpfad."
+    "text": "Mia steht wieder auf der Wiese und wirft den Ball mit 20 m/s senkrecht nach oben. Für seine Höhe gilt\n\n~ h ≈ 20 · t − 5 · t²\n\nDie Plattform des Aussichtsturms ist 15 m hoch. **Wann ist der Ball auf Höhe der Plattform?**\n\n[[Klick]]\n\nGesucht ist t mit 20t − 5t² = 15:\n\n~ 20t − 5t² = 15 | − 15\n~ −5t² + 20t − 15 = 0 | : (−5)\n~ t² − 4t + 3 = 0\n\nLösungsformel mit a = 1, b = −4 und c = 3:\n\n~ t₁,₂ = [[4 ± √((−4)² − 4 · 1 · 3) | 2 · 1]]\n~ t₁,₂ = [[4 ± √(16 − 12) | 2]] = [[4 ± √4 | 2]] = [[4 ± 2 | 2]]\n~ t₁ = [[4 − 2 | 2]] = 1\n~ t₂ = [[4 + 2 | 2]] = 3\n\nDer Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.\n\nEine quadratische Gleichung kann aber auch nur eine oder gar keine Lösung haben. Woran man das schon vor dem Fertigrechnen erkennt, lernst du in diesem Lernpfad."
    },
    {
     "typ": "text",
     "titel": "Die Diskriminante",
-    "text": "**Wie oft ist der Ball 20 m hoch? Und wie oft 25 m?**\n\n[[Klick]]\n\nSchau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jedes Mal den Ball.\n\n[[Animation qghoehe]]\n\nRechnerisch geht es genauso wie bei 15 m. Entscheidend ist jeweils die Zahl unter der Wurzel:\n\n| Höhe | [[+]] Normalform und Zahl unter der Wurzel |\n| 15 m | t² − 4t + 3 = 0: 2² − 3 = 1, zwei Lösungen (t = 2 ± 1) |\n| 20 m | t² − 4t + 4 = 0: 2² − 4 = 0, eine Lösung (t = 2 ± 0) |\n| 25 m | t² − 4t + 5 = 0: 2² − 5 = −1, keine Lösung (√(−1) gibt es nicht) |\n\n[[Klick]]\n\nDie Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.\n\nBei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie.\n\n> **Diskriminante**\n> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D:\n> ~ D = ([[p | 2]])² − q bzw. D = b² − 4ac\n> Ist D > 0, gibt es zwei Lösungen. Ist D = 0, gibt es genau eine Lösung, x = −[[p | 2]] bzw. x = −[[b | 2a]]. Ist D < 0, gibt es keine reelle Lösung, L = { }."
+    "text": "**Wie oft ist der Ball 20 m hoch? Und wie oft 25 m?**\n\n[[Klick]]\n\nSchau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jedes Mal den Ball.\n\n[[Animation qghoehe]]\n\nGeordnet und durch −5 dividiert lautet die Gleichung t² − 4t + 3 = 0 bei 15 m, t² − 4t + 4 = 0 bei 20 m und t² − 4t + 5 = 0 bei 25 m. Entscheidend ist die Zahl unter der Wurzel:\n\n| Höhe | [[+]] unter der Wurzel | [[+]] Lösungen |\n| 15 m | 16 − 12 = 4 | zwei: [[4 ± 2 | 2]] |\n| 20 m | 16 − 16 = 0 | eine: [[4 ± 0 | 2]] |\n| 25 m | 16 − 20 = −4 | keine |\n\n[[Klick]]\n\nDie Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.\n\nBei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Ob man 0 addiert oder subtrahiert, beide Lösungen sind 2. Man spricht von einer **Doppellösung**. 25 m erreicht er nie, denn √(−4) gibt es in ℝ nicht.\n\n> **Diskriminante**\n> Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D.\n> ~ D = b² − 4ac\n> | Fall | Anzahl der Lösungen |\n> | D > 0 | zwei Lösungen |\n> | D = 0 | eine Lösung: x = −⁠[[b | 2a]] |\n> | D < 0 | keine reelle Lösung: L = { } |\n\n**Nebenbemerkung:** Bei der kleinen Lösungsformel (x² + p · x + q = 0) ist D = ([[p | 2]])² − q. Die Zahl ist eine andere, das Vorzeichen aber dasselbe. Die drei Fälle bleiben also gleich."
    },
    {
     "typ": "text",
     "titel": "Lösungsfälle schnell erkennen",
-    "text": "**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**\n\n[[Klick]]\n\n| Gleichung | [[+]] Diskriminante |\n| x² − 6x + 9 = 0 | D = (−3)² − 9 = 0: eine Lösung, L = {3} |\n| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung, L = { } |\n\n[[Klick]]\n\nFür die Anzahl der Lösungen reicht das Vorzeichen von D.\n\n**Kurz nachgedacht:** Haben a und c verschiedene Vorzeichen, zum Beispiel bei 3x² + 7x − 2 = 0, dann gibt es immer zwei Lösungen. Warum?\n\n[[Klick]]\n\nDann ist a · c negativ, also ist −4ac positiv. D = b² − 4ac ist dann eine Zahl, die nicht negativ ist (b²), plus eine positive Zahl. Also ist D > 0. Hier: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73.\n\nAuch die Sonderfälle aus dem ersten Lernpfad passen dazu: Bei x² + 16 = 0 ist p = 0 und q = 16, also D = 0 − 16 < 0, keine Lösung."
+    "text": "**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**\n\n[[Klick]]\n\n| Gleichung | [[+]] Diskriminante |\n| x² − 6x + 9 = 0 | D = (−6)² − 4 · 1 · 9 = 36 − 36 = 0: eine Lösung |\n| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung |\n\n[[Klick]]\n\nFür die Anzahl der Lösungen reicht das Vorzeichen von D.\n\n**Kurz nachgedacht:** Haben a und c verschiedene Vorzeichen, zum Beispiel bei 3x² + 7x − 2 = 0, dann gibt es immer zwei Lösungen. Warum?\n\n[[Klick]]\n\nDann ist a · c negativ, und aus − 4ac wird eine Addition: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73. Zu b² kommt also immer etwas Positives dazu, darum ist D > 0."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Diskriminante",
     "aufgaben": [
      "m3-qg3-d",
-     "m3-qg3-serie",
      "m3-qg3-mc"
     ]
    },
    {
     "typ": "text",
     "titel": "Gleichungen mit Parameter",
-    "text": "**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².\n\n[[Klick]]\n\nDer Ball soll die Höhe 20 m genau einmal erreichen, an seinem höchsten Punkt. Die Gleichung v · t − 5t² = 20 soll also genau eine Lösung haben, das heißt D = 0:\n\n~ v · t − 5t² = 20 | − 20\n~ −5t² + v · t − 20 = 0 | · (−1)\n~ 5t² − v · t + 20 = 0\n\nGroße Formel mit a = 5, b = −v und c = 20:\n\n~ D = (−v)² − 4 · 5 · 20 = v² − 400\n\nGenau eine Lösung heißt D = 0:\n\n~ v² − 400 = 0 | + 400\n~ v² = 400 | ±√\n~ v = ±20\n\nNur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.\n\nOhne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = 9 − c:\n\n| Parameter c | [[+]] Lösungen |\n| c < 9 | D > 0: zwei Lösungen |\n| c = 9 | D = 0: eine Lösung, x = 3 |\n| c > 9 | D < 0: keine Lösung |\n\n[[Klick]]\n\n> **Parameter bestimmen**\n> Soll eine Gleichung genau eine Lösung haben, setzt man D = 0 und löst nach dem Parameter. Aus D > 0 bzw. D < 0 folgen die Werte für zwei bzw. keine Lösung."
+    "text": "**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².\n\n[[Klick]]\n\nDer Ball soll die Höhe 20 m genau einmal erreichen, an seinem höchsten Punkt. Die Gleichung v · t − 5t² = 20 soll also genau eine Lösung haben, das heißt D = 0:\n\n~ v · t − 5t² = 20 | − 20\n~ −5t² + v · t − 20 = 0 | · (−1)\n~ 5t² − v · t + 20 = 0\n\nGroße Formel mit a = 5, b = −v und c = 20:\n\n~ D = (−v)² − 4 · 5 · 20 = v² − 400\n\nGenau eine Lösung heißt D = 0:\n\n~ v² − 400 = 0 | + 400\n~ v² = 400 | ±√\n~ v = ±20\n\nNur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.\n\nOhne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = (−6)² − 4 · 1 · c = 36 − 4c:\n\n| Parameter c | [[+]] Lösungen |\n| c < 9 | D > 0: zwei Lösungen |\n| c = 9 | D = 0: eine Lösung, x = 3 |\n| c > 9 | D < 0: keine Lösung |\n\n[[Klick]]\n\n> **Parameter bestimmen**\n> Soll eine Gleichung genau eine Lösung haben, setzt man D = 0 und löst nach dem Parameter. Aus D > 0 bzw. D < 0 folgen die Werte für zwei bzw. keine Lösung."
    },
    {
     "typ": "text",
     "titel": "Gleichung zu gegebenen Lösungen",
-    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\n**Probe mit der Formel:** x = 1,5 ± √(2,25 + 10) = 1,5 ± 3,5, also −2 und 5 ✓\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\nEine Gleichung mit der einzigen Lösung 4 ist (x − 4) · (x − 4) = 0, also x² − 8x + 16 = 0. Ihre Diskriminante ist D = 16 − 16 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
+    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
    },
    {
     "typ": "aufgaben",
@@ -1826,7 +1832,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Diskriminante | Lösungen und Beispiel |\n| D > 0 | zwei: t² − 4t + 3 = 0, D = 1, L = {1; 3} |\n| D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |\n| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −1, L = { } |\n\n| Begriff | Bedeutung |\n| Diskriminante | D = ([[p | 2]])² − q bzw. D = b² − 4ac |\n| Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |\n| Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |\n\n**Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.\n\n**Typische Fehler:** D mit falschem Vorzeichen von q berechnen; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3)."
+    "text": "| Diskriminante | Lösungen und Beispiel |\n| D > 0 | zwei: t² − 4t + 3 = 0, D = 4, L = {1; 3} |\n| D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |\n| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −4, L = { } |\n\n| Begriff | Bedeutung |\n| Diskriminante | D = b² − 4ac |\n| Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |\n| Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |\n\n**Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.\n\n**Typische Fehler:** bei negativem a oder c unter der Wurzel subtrahieren statt addieren; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3)."
    },
    {
     "typ": "aufgaben",
@@ -1841,74 +1847,92 @@
   ]
  },
  {
-  "id": "v-m3-qg-extra",
+  "id": "v-m3-qg-beweis",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
-  "titel": "Extra: Vieta, Herleitung und komplexe Lösungen",
-  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, quadratisches Ergänzen als Flächenbild, Herleitung der Lösungsformel, Lösungen in den komplexen Zahlen bei D < 0. Etwa 45 Minuten.",
+  "v": 1,
+  "neu": "Fassung 1: Extra für Interessierte, quadratisches Ergänzen als Flächenbild (Animation), Beweis der großen Lösungsformel zuerst mit Zahlen, dann mit a, b, c.",
+  "titel": "Extra: Beweis der großen Lösungsformel",
+  "beschr": "Für Interessierte, nicht im Maturakatalog: Quadratisches Ergänzen als Flächenbild, dann der Beweis der großen Lösungsformel, zuerst mit Zahlen und danach mit a, b und c. Etwa 20 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**\n\n[[Klick]]\n\nEs sind 3 und 4. Genau diese Zahlen sind auch die Lösungen der Gleichung\n\n~ x² − 7x + 12 = 0\n\nProbe: 3² − 7 · 3 + 12 = 9 − 21 + 12 = 0 ✓ und 4² − 7 · 4 + 12 = 16 − 28 + 12 = 0 ✓\n\nDas ist kein Zufall. In diesem Extra-Lernpfad geht es um\n\n| Thema | Worum es geht |\n| Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |\n| Quadratisches Ergänzen | Woher die Lösungsformel kommt |\n| Komplexe Zahlen | Was bei D < 0 trotzdem geht |\n\nDiese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura."
+    "text": "Dieser Extra-Lernpfad ist für Interessierte. Er zeigt, woher die große Lösungsformel kommt. Zum Maturakatalog gehört der Beweis nicht.\n\n**Welche der beiden Gleichungen kannst du ohne Lösungsformel lösen?** x² + 6x = 16 oder (x + 3)² = 25\n\n[[Klick]]\n\nDie zweite, durch Wurzelziehen:\n\n~ (x + 3)² = 25 | ±√\n~ x + 3 = ±5 | − 3\n~ x = −3 ± 5\n~ L = {−8; 2}\n\nBei der ersten stört, dass x zweimal vorkommt. Es sind aber beide dieselbe Gleichung, nur anders geschrieben. Die Idee des Beweises ist darum: Man formt jede quadratische Gleichung so um, dass links ein **Quadrat** steht. Dann kann man die Wurzel ziehen."
    },
+   {
+    "typ": "text",
+    "titel": "Quadratisch ergänzen",
+    "text": "Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**\n\n[[Klick]]\n\nKlick dich durch:\n\n[[Animation qgergaenz]]\n\nDieselbe Rechnung ohne Bild: Links soll (x + 3)² = x² + 2 · x · 3 + 3² stehen. Das **doppelte Produkt** ist schon da, denn 6x = 2 · x · 3. Es fehlt nur noch 3² = 9:\n\n~ x² + 6x = 16\n~ x² + 2 · x · 3 = 16 | + 3²\n~ x² + 2 · x · 3 + 3² = 25\n~ (x + 3)² = 25\n\nDiese Gleichung hast du schon gelöst: L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.\n\nErgänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung: Quadratisch ergänzen",
+    "aufgaben": [
+     "m3-qg4-ergaenz",
+     "m3-qg4-ergaenz2"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Zuerst mit Zahlen",
+    "text": "**Löse 2x² + 3x − 2 = 0 durch quadratisches Ergänzen.**\n\n[[Klick]]\n\nVor x² steht 2, das ist kein Quadrat. Multipliziert man mit 4 · 2 = 8, steht dort 16x² = (4x)², und Brüche kommen auch keine vor:\n\n~ 2x² + 3x − 2 = 0 | · 8\n~ 16x² + 24x − 16 = 0 | + 16\n~ 16x² + 24x = 16\n\nDas doppelte Produkt ist 24x = 2 · 4x · 3. Es fehlt also 3² = 9:\n\n~ (4x)² + 2 · 4x · 3 = 16 | + 3²\n~ (4x)² + 2 · 4x · 3 + 3² = 25\n~ (4x + 3)² = 25 | ±√\n~ 4x + 3 = ±5 | − 3\n~ 4x = −3 ± 5 | : 4\n~ x = [[−3 ± 5 | 4]]\n\n~ x₁ = [[−3 − 5 | 4]] = −2\n~ x₂ = [[−3 + 5 | 4]] = 0,5\n~ L = {−2; 0,5}"
+   },
+   {
+    "typ": "text",
+    "titel": "Der Beweis",
+    "text": "**Mach dieselben Schritte mit a · x² + b · x + c = 0.** Statt mit 8 multipliziert man mit 4a, statt 3² ergänzt man b².\n\n[[Klick]]\n\n~ ax² + bx + c = 0 | · 4a\n~ 4a²x² + 4abx + 4ac = 0 | − 4ac\n~ 4a²x² + 4abx = −4ac | + b²\n\nWarum + b²? Das doppelte Produkt ist 4abx = 2 · 2ax · b, zum vollständigen Quadrat fehlt also noch b²:\n\n~ (2ax)² + 2 · 2ax · b + b² = b² − 4ac\n\nLinks steht jetzt ein Quadrat:\n\n~ (2ax + b)² = b² − 4ac | ±√\n~ 2ax + b = ±√(b² − 4ac) | − b\n~ 2ax = −b ± √(b² − 4ac) | : 2a\n~ x = [[−b ± √(b² − 4ac) | 2a]]\n\nDas ist die große Lösungsformel.\n\n| Schritt | [[+]] Warum darf man das? |\n| · 4a und : 2a | a ist nicht 0, sonst wäre die Gleichung nicht quadratisch |\n| links ein Quadrat | (2ax + b)² = 4a²x² + 4abx + b² (binomische Formel) |\n| ±√ | nur, wenn b² − 4ac nicht negativ ist, sonst gibt es keine reelle Lösung |\n\n[[Klick]]\n\n**Und die kleine Lösungsformel?** Sie ist der Fall a = 1, b = p und c = q:\n\n~ x = [[−p ± √(p² − 4q) | 2]]\n~ x = −[[p | 2]] ± √(([[p | 2]])² − q)"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Probier es selbst",
+    "aufgaben": [
+     "m3-qg4-beweis"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "v-m3-qg-extra",
+  "m": 3,
+  "v": 4,
+  "neu": "Fassung 4: Neuer Einstieg über die Lösungen 3 und 4 mit Beweis des Satzes von Vieta, kein Raten mehr, Linearfaktoren und komplexe Lösungen gekürzt. Fassung 3: Komplexe Lösungen mit der großen Lösungsformel, neue Aufgabe von Zahlen zu Buchstaben. Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.",
+  "titel": "Extra: Vieta und komplexe Lösungen",
+  "beschr": "Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta mit Beweis, Zerlegung in Linearfaktoren, Lösungen in den komplexen Zahlen bei D < 0. Etwa 20 Minuten.",
+  "schritte": [
    {
     "typ": "text",
     "titel": "Der Satz von Vieta",
-    "text": "**Warum ergeben die Lösungen 3 und 4 zusammen 7 und multipliziert 12?**\n\n[[Klick]]\n\nDie Gleichung (x − 3) · (x − 4) = 0 hat genau die Lösungen 3 und 4. Multipliziert man aus, kommt die Gleichung von vorhin heraus:\n\n~ (x − 3) · (x − 4) = x² − 4x − 3x + 12 = x² − 7x + 12\n\nDie Zahl vor x ist −(3 + 4), die Zahl ohne x ist 3 · 4. Allgemein mit den Lösungen x₁ und x₂:\n\n~ (x − x₁) · (x − x₂) = x² − (x₁ + x₂) · x + x₁ · x₂\n\nVergleicht man mit x² + p · x + q, sieht man sofort, wie p und q mit den Lösungen zusammenhängen. Entdeckt hat das der französische Mathematiker François Viète (1540 bis 1603).\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ x₁ + x₂ = −p und x₁ · x₂ = q"
+    "text": "Eine quadratische Gleichung soll die Lösungen 3 und 4 haben. **Wie könnte die Gleichung heißen?**\n\n[[Klick]]\n\nEin Produkt ist 0, wenn ein Faktor 0 ist. Darum passt:\n\n~ (x − 3) · (x − 4) = 0\n~ x² − 4x − 3x + 12 = 0\n~ x² − 7x + 12 = 0\n\n**Vergleiche mit der p-q-Form x² + p · x + q = 0. Wie hängen p und q mit den Lösungen 3 und 4 zusammen?**\n\n[[Klick]]\n\n~ p = −7 = −(3 + 4)\n~ q = 12 = 3 · 4\n\np ist die negative Summe der Lösungen, q ist ihr Produkt. **Gilt das immer?** Dieselbe Rechnung mit beliebigen Lösungen x₁ und x₂:\n\n[[Klick]]\n\n~ (x − x₁) · (x − x₂) = 0\n~ x² − x₂ · x − x₁ · x + x₁ · x₂ = 0\n~ x² − (x₁ + x₂) · x + x₁ · x₂ = 0\n\nVor x steht immer −(x₁ + x₂), ohne x steht immer x₁ · x₂. Damit ist der Satz bewiesen. Er ist nach dem französischen Mathematiker François Viète (1540 bis 1603) benannt.\n\n> **Satz von Vieta**\n> Hat x² + p · x + q = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ negative Summe: p = −(x₁ + x₂)\n> ~ Produkt: q = x₁ · x₂"
    },
    {
     "typ": "text",
-    "titel": "Lösungen erraten und zerlegen",
-    "text": "**Löse x² + 2x − 15 = 0 ohne Lösungsformel.**\n\n[[Klick]]\n\nGesucht sind zwei Zahlen mit dem Produkt q = −15 und der Summe −p = −2. Das Produkt ist negativ, also haben die Zahlen verschiedene Vorzeichen:\n\n| Zahlenpaar mit Produkt −15 | [[+]] Summe |\n| 1 und −15 | −14 |\n| −1 und 15 | 14 |\n| 3 und −5 | −2 ✓ |\n| −3 und 5 | 2 |\n\n[[Klick]]\n\nAlso L = {−5; 3}. Raten klappt nur bei schönen Zahlen. Sonst nimmt man die Lösungsformel.\n\nMit den Lösungen kann man den Term auch als Produkt schreiben, man **zerlegt ihn in Linearfaktoren**:\n\n~ x² + 2x − 15 = (x + 5) · (x − 3)\n\nSteht vor x² eine Zahl a, hebt man sie zuerst heraus. Sie bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x² − x − 6)\n\nx² − x − 6 = 0 hat die Lösungen 3 und −2, also:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)\n> Ist D < 0, gibt es keine Zerlegung in reelle Linearfaktoren."
+    "titel": "Zerlegung in Linearfaktoren",
+    "text": "Mit den Lösungen kann man einen quadratischen Term als Produkt schreiben. **Wie heißt 2x² − 2x − 12 als Produkt?**\n\n[[Klick]]\n\nZuerst löst man 2x² − 2x − 12 = 0:\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 2 · (−12)) | 2 · 2]]\n~ x₁,₂ = [[2 ± √100 | 4]] = [[2 ± 10 | 4]]\n~ x₁ = 3\n~ x₂ = −2\n\nZu jeder Lösung gehört eine Klammer. Die Zahl 2 vor x² bleibt vorne stehen:\n\n~ 2x² − 2x − 12 = 2 · (x − 3) · (x + 2)\n\n> **Zerlegung in Linearfaktoren**\n> Hat a · x² + b · x + c = 0 die Lösungen x₁ und x₂, dann gilt\n> ~ a · x² + b · x + c = a · (x − x₁) · (x − x₂)"
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Vieta und Linearfaktoren",
     "aufgaben": [
-     "m3-qg4-vieta",
-     "m3-qg4-raten",
-     "m3-qg4-zerlegen",
-     "m3-qg4-probe"
+     "m3-qg4-buchst",
+     "m3-qg4-zerlegen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Quadratisch ergänzen",
-    "text": "Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**\n\n[[Klick]]\n\nKlick dich durch:\n\n[[Animation qgergaenz]]\n\nDieselbe Rechnung ohne Bild:\n\n~ x² + 6x = 16 | + 9\n~ x² + 6x + 9 = 25\n~ (x + 3)² = 25 | ±√\n~ x + 3 = ±5 | − 3\n~ x = −3 ± 5\n\nAlso x₁ = 2 und x₂ = −8, L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.\n\nErgänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**."
-   },
-   {
-    "typ": "text",
-    "titel": "So entsteht die Lösungsformel",
-    "text": "**Was kommt heraus, wenn man x² + p · x + q = 0 allgemein ergänzt?**\n\n[[Klick]]\n\nZuerst q auf die rechte Seite bringen:\n\n~ x² + p · x + q = 0 | − q\n~ x² + p · x = −q\n\nAuf beiden Seiten das Quadrat der halben Zahl p addieren:\n\n~ x² + p · x + ([[p | 2]])² = ([[p | 2]])² − q\n\nLinks steht jetzt ein vollständiges Quadrat:\n\n~ (x + [[p | 2]])² = ([[p | 2]])² − q\n\nWurzel ziehen mit ±, dann [[p | 2]] abziehen:\n\n~ x + [[p | 2]] = ±√(([[p | 2]])² − q)\n~ x = −[[p | 2]] ± √(([[p | 2]])² − q)\n\nDas ist die kleine Lösungsformel. Die große entsteht genauso, wenn man vorher durch a dividiert.\n\n**Kurz nachgedacht:** Warum gibt es bei D < 0 keine reelle Lösung?\n\n[[Klick]]\n\nIn der Zeile (x + [[p | 2]])² = ([[p | 2]])² − q steht links ein Quadrat, und ein Quadrat ist nie negativ. Rechts steht D. Ist D negativ, kann die Gleichung für keine reelle Zahl x stimmen."
+    "titel": "Komplexe Lösungen",
+    "text": "**Löse x² − 2x + 5 = 0.**\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± √((−2)² − 4 · 1 · 5) | 2]]\n~ x₁,₂ = [[2 ± √(−16) | 2]]\n\nIn ℝ gibt es keine Lösung, weil unter der Wurzel eine negative Zahl steht. In den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Damit ist\n\n~ √(−16) = 4i, denn (4i)² = 16 · i² = −16\n\nDas setzt man in die Lösungsformel ein:\n\n[[Klick]]\n\n~ x₁,₂ = [[2 ± 4i | 2]] = 1 ± 2i\n~ L = {1 − 2i; 1 + 2i}"
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Quadratisch ergänzen",
+    "titel": "Übung 2: Komplexe Lösungen",
     "aufgaben": [
-     "m3-qg4-ergaenz",
-     "m3-qg4-ergaenz2",
-     "m3-qg4-luecke"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Lösungen in den komplexen Zahlen",
-    "text": "Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**\n\n[[Klick]]\n\nIn den komplexen Zahlen ℂ gibt es die **imaginäre Einheit** i mit i² = −1. Dann ist (2i)² = 4 · i² = −4, und auch (−2i)² = −4:\n\n~ x² + 4 = 0 | − 4\n~ x² = −4 | ±√\n~ x = ±2i\n\nIn ℂ gilt also L = {−2i; 2i}. Genauso hilft i bei der Lösungsformel, wenn D negativ ist:\n\n**Löse x² − 2x + 5 = 0 in ℂ.**\n\n~ x₁,₂ = 1 ± √(1 − 5) = 1 ± √(−4) = 1 ± 2i\n\nL = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 2 = −p und (1 + 2i) · (1 − 2i) = 1 − 4i² = 1 + 4 = 5 = q ✓\n\n| Diskriminante | [[+]] Lösungen |\n| D > 0 | zwei reelle Lösungen |\n| D = 0 | eine reelle Lösung |\n| D < 0 | keine reelle Lösung, aber zwei komplexe Lösungen |\n\n[[Klick]]\n\n> **Lösungen in ℂ**\n> Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:\n> ~ x₁,₂ = −[[p | 2]] ± √(−D) · i"
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Komplexe Lösungen",
-    "aufgaben": [
-     "m3-qg4-komplex",
-     "m3-qg4-komplex-mc"
+     "m3-qg4-komplex"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Begriff | Formel |\n| Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Quadratisch ergänzen | auf beiden Seiten ([[p | 2]])² addieren |\n| Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |\n\n| Beispiel | Lösung |\n| x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |\n| x² + 6x = 16 | (x + 3)² = 25: L = {−8; 2} |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Ergänzen nur links addieren; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
+    "text": "| Begriff | Formel |\n| Satz von Vieta | p = −(x₁ + x₂) und q = x₁ · x₂ |\n| Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |\n| Komplexe Lösungen | √(−16) = 4i, denn i² = −1 |\n\n| Beispiel | Ergebnis |\n| Lösungen 3 und 4 | x² − 7x + 12 = 0 |\n| 2x² − 2x − 12 | 2 · (x − 3) · (x + 2) |\n| x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |\n\n**Typische Fehler:** Bei Vieta das Minus vor der Summe vergessen; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i."
    },
    {
     "typ": "aufgaben",
@@ -1916,7 +1940,6 @@
     "aufgaben": [
      "m3-qg4-st-vieta",
      "m3-qg4-st-zerlegen",
-     "m3-qg4-st-ergaenz",
      "m3-qg4-st-komplex",
      "m3-qg4-st-zahlen"
     ]
@@ -1926,8 +1949,8 @@
  {
   "id": "v-m3-fkt-grund",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "v": 5,
+  "neu": "Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
   "titel": "Funktionen: Grundlagen",
   "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.",
   "schritte": [
@@ -1944,7 +1967,7 @@
    {
     "typ": "text",
     "titel": "Funktion oder nicht?",
-    "text": "Nicht jeder Graph gehört zu einer Funktion. **Wie erkennst du am Graphen, ob jedem x genau ein Wert zugeordnet ist?**\n\n[[Klick]]\n\n[[Bild fk-senkrecht]]\n\nZieh in Gedanken senkrechte Geraden durch den Graphen. Trifft eine davon den Graphen zweimal, gehören zu diesem x zwei Werte.\n\n> **Funktion am Graphen erkennen**\n> Ein Graph gehört genau dann zu einer Funktion, wenn jede senkrechte Gerade ihn höchstens einmal schneidet.\n> In Worten: Über jeder Stelle x liegt höchstens ein Punkt des Graphen.\n\nBei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert genau einen Wert gibt:\n\n| Zuordnung | [[+]] Funktion? |\n| jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |\n| jeder Person ihre Handynummern | nein, manche haben zwei oder keine |\n| jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |\n| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |\n\n[[Klick]]\n\n**Kurz nachgedacht:** Eine Wertetabelle enthält die Wertepaare (1 | 4), (2 | 4), (3 | 7) und (3 | 9). Gehört sie zu einer Funktion?\n\n[[Klick]]\n\nNein. Zur Stelle 3 gehören zwei verschiedene Werte, 7 und 9. Dass der Wert 4 zweimal vorkommt, ist dagegen erlaubt."
+    "text": "Nicht jeder Graph gehört zu einer Funktion. **Wie erkennst du am Graphen, ob jedem x genau ein Wert zugeordnet ist?**\n\n[[Klick]]\n\n[[Bild fk-senkrecht]]\n\nZieh in Gedanken senkrechte Geraden durch den Graphen. Trifft eine davon den Graphen zweimal, gehören zu diesem x zwei Werte.\n\n> **Funktion am Graphen erkennen**\n> Ein Graph gehört genau dann zu einer Funktion, wenn jede senkrechte Gerade ihn höchstens einmal schneidet.\n> In Worten: Über jeder Stelle x liegt höchstens ein Punkt des Graphen.\n\nBei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert genau einen Wert gibt:\n\n| Zuordnung | [[+]] Funktion? |\n| jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |\n| jeder Person ihre Handynummern | nein, manche haben zwei oder keine |\n| jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |\n| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |"
    },
    {
     "typ": "aufgaben",
@@ -1958,17 +1981,17 @@
    {
     "typ": "text",
     "titel": "Darstellungen, Definitionsmenge und Wertemenge",
-    "text": "Die Beet-Funktion A(x) = x · (10 − x) kennst du jetzt auf vier Arten: in Worten, als Formel, als Tabelle und als Graph. **Welche Breiten x sind beim Beet überhaupt sinnvoll?**\n\n[[Klick]]\n\n[[Bild fk-dw]]\n\nSinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m².\n\n> **Definitionsmenge und Wertemenge**\n> Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.\n> Wertemenge W: alle Funktionswerte, die dabei vorkommen.\n> Beim Beet: D = [0; 10], also 0 ≤ x ≤ 10, und W = [0; 25].\n\nKurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:\n\n~ A: [0; 10] → ℝ, x ↦ x · (10 − x)\n\nIn Maturaaufgaben steht oft „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen."
+    "text": "Die Beet-Funktion A(x) = x · (10 − x) kennst du jetzt auf vier Arten: in Worten, als Formel, als Tabelle und als Graph. **Welche Breiten x sind beim Beet überhaupt sinnvoll?**\n\n[[Klick]]\n\n[[Bild fk-dw]]\n\nSinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m². Die Definitionsmenge ist also D = [0; 10], die Wertemenge W = [0; 25].\n\n> **Definitionsmenge und Wertemenge**\n> Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.\n> Wertemenge W: alle Funktionswerte, die dabei vorkommen.\n\nKurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:\n\n~ A: [0; 10] → ℝ, x ↦ x · (10 − x)\n\nOft liest du „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen."
    },
    {
     "typ": "text",
     "titel": "Von der Tabelle zum Graphen",
-    "text": "Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:\n\n| Zeit t in min | Temperatur T in °C |\n| 0 | 90 |\n| 5 | 69 |\n| 10 | 55 |\n| 15 | 45 |\n| 20 | 37 |\n| 30 | 29 |\n\n**Wie zeichnest du zu dieser Tabelle den Graphen?**\n\n[[Klick]]\n\n[[Animation fktee]]\n\n| Schritt | beim Tee |\n| Achsen | erste Spalte nach rechts (t in min), zweite nach oben (T in °C), mit Einheiten |\n| Maßstab | 1 Kästchen = 5 min bzw. 10 °C, damit alle Werte Platz haben |\n| Punkte | jede Zeile ein Punkt, zum Beispiel 10 nach rechts und 55 nach oben |\n| Verbinden | nur wenn Zwischenwerte Sinn ergeben: Die Temperatur sinkt ohne Sprünge, also glatte Kurve |\n\n> **Tabelle und Graph**\n> Jede Zeile der Tabelle ist ein Punkt des Graphen.\n> In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.\n\nUmgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an denen der Graph genau durch einen Gitterpunkt geht.\n\nNicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen."
+    "text": "Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:\n\n| Zeit t in min | Temperatur T in °C |\n| 0 | 90 |\n| 5 | 69 |\n| 10 | 55 |\n| 15 | 45 |\n| 20 | 37 |\n| 30 | 29 |\n\n**Wie zeichnest du zu dieser Tabelle den Graphen?**\n\n[[Klick]]\n\n[[Animation fktee]]\n\n| Schritt | beim Tee |\n| Achsen | erste Spalte nach rechts (t in min), zweite nach oben (T in °C), mit Einheiten |\n| Maßstab | 1 Kästchen = 5 min bzw. 10 °C, damit alle Werte Platz haben |\n| Punkte | jede Zeile ein Punkt, zum Beispiel 10 nach rechts und 55 nach oben |\n| Verbinden | nur wenn Zwischenwerte Sinn ergeben: Die Temperatur sinkt ohne Sprünge, also glatte Kurve |\n\n> **Tabelle und Graph**\n> Jede Zeile der Tabelle ist ein Punkt des Graphen.\n> In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.\n\nNicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen."
    },
    {
     "typ": "text",
     "titel": "Werte ablesen und deuten",
-    "text": "Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**\n\n[[Klick]]\n\n| Masse | [[+]] Preis |\n| 1 kg | 3 · 1 = 3 € |\n| 2 kg | 3 · 2 = 6 € |\n| 5 kg | 3 · 5 = 15 € |\n| x kg | 3 · x € |\n\n[[Klick]]\n\nFür jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also\n\n~ P(x) = 3 · x\n\nDabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**\n\n[[Klick]]\n\n[[Bild fk-preis]]\n\n**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:\n\n~ P(4) = 3 · 4 = 12\n\n4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.\n\n[[Klick]]\n\n**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:\n\n~ 3 · x = 18 | : 3\n~ x = 6\n\nFür 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.\n\n> **Funktionswert und Stelle**\n> | gesucht | rechnerisch |\n> | Funktions­wert f(a) | a in die Formel einsetzen |\n> | Stelle x mit f(x) = b | die Gleichung lösen |\n> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?\n> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.\n> [[Bild fk-ablesen-allg]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T."
+    "text": "Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**\n\n[[Klick]]\n\n| Masse | [[+]] Preis |\n| 1 kg | 3 · 1 = 3 € |\n| 2 kg | 3 · 2 = 6 € |\n| x kg | 3 · x € |\n\n[[Klick]]\n\nFür jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also\n\n~ P(x) = 3 · x\n\nDabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**\n\n[[Klick]]\n\n[[Bild fk-preis]]\n\n**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:\n\n~ P(4) = 3 · 4 = 12\n\n4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.\n\n[[Klick]]\n\n**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:\n\n~ 3 · x = 18 | : 3\n~ x = 6\n\nFür 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.\n\n> **Funktionswert und Stelle**\n> [[Bild fk-ablesen-allg]]\n> | gesucht | rechnerisch |\n> | Funktions­wert f(a) | a in die Formel einsetzen |\n> | Stelle x mit f(x) = b | die Gleichung lösen |\n> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?\n> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x)."
    },
    {
     "typ": "aufgaben",
@@ -1977,7 +2000,6 @@
      "m3-fg2-punkte",
      "m3-fg2-tabelle",
      "m3-fg2-ablesen",
-     "m3-fg2-deuten",
      "m3-fg2-tanken"
     ]
    },
@@ -2001,35 +2023,35 @@
  {
   "id": "v-m3-lf-kd",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
+  "v": 4,
+  "neu": "Fassung 4: Zuerst nur Mias Tarif mit der Bedeutung von k und d, danach allgemein f(x) = k · x + d mit Tabelle und Skizze. Fassung 3: Kürzer, Bilder neben dem Text, Schnittpunkte mit den Achsen von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Mia fährt E-Scooter (Animation), vier Darstellungen, Startwert d und Steigung k mit Steigungsdreiecken, Wirkung von k und d (Regler), Graphen zeichnen, Nullstelle, Gerade durch zwei Punkte.",
   "titel": "Lineare Funktionen: k und d",
-  "beschr": "Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): Tabelle vorwärts und zurück, vier Darstellungen und woran man lineare Funktionen erkennt, Startwert d = f(0), Steigung k mit Steigungsdreiecken (f(x + 1) = f(x) + k, k = Δf : Δx), Wirkung von k und d mit Reglern, Graphen zeichnen, Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.",
+  "beschr": "Mia fährt E-Scooter (Freischalten 1 €, 0,25 € pro Minute): zuerst k und d in Tabelle und Graph von Mias Tarif, dann allgemein f(x) = k · x + d mit Steigungsdreiecken und f(x + 1) = f(x) + k, lineare Funktionen erkennen, Wirkung von k und d mit Reglern, Graphen zeichnen, Schnittpunkte mit den Achsen, Gerade durch zwei Punkte (FA 2.1–2.4). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia leiht sich in der Stadt einen E-Scooter. Das Freischalten kostet 1 €, dazu kommen 0,25 € pro Minute.\n\n**Was kostet eine Fahrt von 10 Minuten?**\n\n[[Klick]]\n\n[[Animation lfscooter]]\n\nNach 10 Minuten zahlt Mia 1 € + 10 · 0,25 € = 3,50 €. Jede Minute kommt gleich viel dazu, nämlich 0,25 €. In einer Tabelle rechnet man das bequem weiter:\n\n| Zeit x in min | 0 | 1 | 2 | 3 | 10 | 20 |\n| Kosten K(x) in € | 1 | 1,25 | 1,50 | 1,75 | 3,50 | 6 |\n\nEine Minute mehr kostet 0,25 € mehr, zehn Minuten mehr kosten 10 · 0,25 € = 2,50 € mehr. Nach x Minuten zahlt Mia\n\n~ K(x) = 0,25 · x + 1\n\n**Und zurück: Mia hat noch 5 € Guthaben. Freischalten 1 €, 0,25 € pro Minute: Wie lange kann sie fahren?**\n\n[[Klick]]\n\nNach dem Freischalten bleiben 4 €. Das reicht für 4 : 0,25 = 16 Minuten. Mit der Gleichung:\n\n~ 0,25 · x + 1 = 5 | − 1\n~ 0,25 · x = 4 | : 0,25\n~ x = 16\n\nMia kann 16 Minuten fahren.\n\nEine Funktion wie K heißt **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 allgemein bedeuten. Du erkennst lineare Funktionen in jeder Darstellung, zeichnest ihre Graphen und stellst ihre Gleichung auf."
+    "text": "Mia leiht sich in der Stadt einen E-Scooter. Das Freischalten kostet 1 €, dazu kommen 0,25 € pro Minute.\n\n**Was kostet eine Fahrt von 10 Minuten? Und eine von x Minuten?**\n\n[[Klick]]\n\n[[Animation lfscooter]]\n\n~ K(10) = 0,25 · 10 + 1 = 3,5\n\nNach 10 Minuten zahlt Mia 3,50 €. Nach x Minuten zahlt sie\n\n~ K(x) = 0,25 · x + 1\n\nK ist eine **lineare Funktion**. In diesem Lernpfad lernst du, was die beiden Zahlen 0,25 und 1 bedeuten, wie man den Graphen zeichnet und wie man die Gleichung aufstellt."
    },
    {
     "typ": "text",
-    "titel": "Vier Darstellungen",
-    "text": "Mias Tarif kann man auf vier Arten beschreiben:\n\n| Darstellung | Mias E-Scooter |\n| in Worten | Freischalten 1 €, dazu 0,25 € pro Minute |\n| als Tabelle | x = 0, 1, 2, 3 ergibt K(x) = 1; 1,25; 1,50; 1,75 |\n| als Gleichung | K(x) = 0,25 · x + 1 |\n| als Graph | siehe Bild |\n\n[[Bild lf-scooter]]\n\nWir rechnen so, als würde Mia auch für einen Teil einer Minute genau den passenden Anteil zahlen. Dann liegen alle Punkte auf einer Geraden, die bei x = 0 beginnt.\n\n**Woran erkennt man in jeder Darstellung, dass eine Funktion linear ist?**\n\n[[Klick]]\n\n> **Lineare Funktion erkennen**\n> | Darstellung | Woran man sie erkennt |\n> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |\n> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |\n> | Graph | eine Gerade, aber keine senkrechte |\n> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |\n\n**Kurz nachgedacht:** Gehört diese Tabelle zu einer linearen Funktion?\n\n| x | 0 | 2 | 3 | 6 |\n| f(x) | 1 | 5 | 7 | 13 |\n\n[[Klick]]\n\nJa! Die Schritte bei x sind verschieden groß, darum muss man genau hinschauen:\n\n| Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |\n| von 0 auf 2: + 2 | von 1 auf 5: + 4 | 4 : 2 = 2 |\n| von 2 auf 3: + 1 | von 5 auf 7: + 2 | 2 : 1 = 2 |\n| von 3 auf 6: + 3 | von 7 auf 13: + 6 | 6 : 3 = 2 |\n\n[[Klick]]\n\nPro Einheit von x kommen immer 2 dazu. Die Funktion ist linear, es ist f(x) = 2 · x + 1."
+    "titel": "Mias Tarif: Was bedeuten 0,25 und 1?",
+    "text": "Mias Tarif ist K(x) = 0,25 · x + 1. **Was zahlt Mia nach 0 Minuten?**\n\n[[Klick]]\n\n~ K(0) = 0,25 · 0 + 1 = 1\n\n**Die Zahl 1** ist der Startwert: Nach 0 Minuten zahlt Mia schon 1 € für das Freischalten.\n\n**Um wie viel wird die Fahrt mit jeder weiteren Minute teurer?**\n\n[[Klick]]\n\n[[Bild lf-tab-mia]]\n\n**Die Zahl 0,25** ist der Preis pro Minute: Jede Minute mehr kostet 0,25 € mehr.\n\nVier Minuten mehr kosten 4 · 0,25 € = 1 € mehr.\n\n**Und wie sieht man die beiden Zahlen im Graphen?**\n\n[[Klick]]\n\n[[Bild lf-k-scooter]]\n\nDer Graph beginnt im Punkt (0 | 1).\n\nDie Pfeile aus der Tabelle werden hier zu **Steigungsdreiecken**. Rot: 1 nach rechts und 0,25 nach oben. Grün: 4 nach rechts und 1 nach oben. Die Steigung ist bei beiden gleich:\n\n~ [[0,25 | 1]] = [[1 | 4]] = 0,25\n\nSteigung ist Höhe durch Breite, auf Englisch „rise over run“."
    },
    {
     "typ": "text",
-    "titel": "Der Startwert d",
-    "text": "Mias Tarif: K(x) = 0,25 · x + 1. Setz x = 0 ein. **Was bedeutet das Ergebnis für Mia?**\n\n[[Klick]]\n\n~ K(0) = 0,25 · 0 + 1 = 1\n\nNach 0 Minuten zahlt Mia schon 1 €: Das ist das Freischalten. Im Graphen ist das der Punkt (0 | 1) auf der senkrechten Achse.\n\n[[Bild lf-d]]\n\nAllgemein steht bei f(x) = k · x + d die Zahl d am Ende. Für x = 0 fällt k · x weg, übrig bleibt f(0) = d.\n\n> **Startwert d**\n> Bei f(x) = k · x + d gilt\n> ~ d = f(0)\n> d ist der Funktionswert an der Stelle 0. Der Graph schneidet die senkrechte Achse (2. Achse) im Punkt (0 | d). Darum heißt d auch Achsenabschnitt."
+    "titel": "Allgemein: f(x) = k · x + d",
+    "text": "Mias Tarif war ein Beispiel. **Jede lineare Funktion ist so gebaut. Statt 0,25 schreibt man k, statt 1 schreibt man d.**\n\n[[Klick]]\n\n> **Lineare Funktion**\n> [[Bild lf-allg]]\n> ~ f(x) = k · x + d\n> **d** ist der Startwert (Achsenabschnitt). Der Graph schneidet die senkrechte Achse im Punkt (0 | d).\n> ~ d = f(0)\n> **k** ist die Steigung, also Höhe durch Breite eines Steigungsdreiecks.\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n\nΔ (gelesen „Delta“) ist das griechische D und steht für Differenz.\n\n**Was passiert mit f(x), wenn x um 1 oder um h größer wird?**\n\n[[Klick]]\n\n[[Bild lf-tab-allg]]\n\n> **Wenn x größer wird**\n> Wird x um 1 größer, ändert sich f(x) um k:\n> ~ f(x + 1) = f(x) + k\n> Wird x um h größer, ändert sich f(x) um h · k:\n> ~ f(x + h) = f(x) + h · k"
    },
    {
     "typ": "text",
-    "titel": "Die Steigung k",
-    "text": "Mias Tarif: K(x) = 0,25 · x + 1. **Um wie viel wird die Fahrt mit jeder weiteren Minute teurer? Wo sieht man das im Graphen?**\n\n[[Klick]]\n\nJede Minute kostet 0,25 €. Geht man im Graphen 1 nach rechts, geht es 0,25 nach oben. Dieses kleine Dreieck heißt **Steigungsdreieck**. Ist seine waagrechte Seite 1 lang, sieht man k sofort.\n\n[[Bild lf-k-scooter]]\n\nEin größeres Steigungsdreieck ist leichter zu zeichnen und abzulesen, zum Beispiel 4 nach rechts und 1 nach oben. Auch daraus erhält man k:\n\n~ k = [[1 | 4]] = 0,25\n\nSteigung = Höhe durch Breite, auf Englisch kurz „rise over run“.\n\nZehn Minuten länger fahren kostet 10 · 0,25 € = 2,50 € mehr. Es gilt also K(x + 10) = K(x) + 10 · 0,25.\n\n**Einheiten:** k = 0,25 € pro Minute, d = 1 €.\n\nDie Breite eines Steigungsdreiecks heißt Δx, die Höhe Δf (gelesen „Delta x“ und „Delta f“). Δ ist das griechische D und steht für Differenz.\n\n[[Bild lf-allg]]\n\n> **Steigung k**\n> Wird x um 1 größer, ändert sich f(x) um k:\n> ~ f(x + 1) = f(x) + k\n> Wird x um h größer, ändert sich f(x) um h · k:\n> ~ f(x + h) = f(x) + h · k\n> Aus einem beliebigen Steigungsdreieck mit der Breite Δx und der Höhe Δf:\n> ~ k = [[Δf | Δx]] = [[f(x₂) − f(x₁) | x₂ − x₁]]\n> In Worten: Steigung = Änderung der Funktionswerte durch Änderung der x-Werte. Steigt der Graph, ist k positiv, fällt er, ist k negativ."
+    "titel": "Linear oder nicht?",
+    "text": "Gehört diese Tabelle zu einer linearen Funktion?\n\n| x | 0 | 2 | 3 | 6 |\n| f(x) | 1 | 5 | 7 | 13 |\n\n[[Klick]]\n\nDie Schritte bei x sind verschieden groß, darum rechnet man die Änderung pro Einheit von x aus:\n\n| Schritt bei x | [[+]] Änderung bei f(x) | [[+]] pro Einheit von x |\n| von 0 auf 2: + 2 | von 1 auf 5: + 4 | [[4 | 2]] = 2 |\n| von 2 auf 3: + 1 | von 5 auf 7: + 2 | [[2 | 1]] = 2 |\n| von 3 auf 6: + 3 | von 7 auf 13: + 6 | [[6 | 3]] = 2 |\n\n[[Klick]]\n\nJa. Die Steigung ist überall k = 2, und bei x = 0 steht d = 1. Also ist f(x) = 2 · x + 1.\n\n> **Lineare Funktion erkennen**\n> | Darstellung | Woran man sie erkennt |\n> | in Worten | pro Einheit von x immer gleich viel dazu oder weg |\n> | Tabelle | gleiche Schritte bei x, gleiche Änderung bei f(x) |\n> | Gleichung | f(x) = k · x + d mit festen Zahlen k und d |\n> | Graph | eine Gerade, aber keine senkrechte |"
    },
    {
     "typ": "text",
     "titel": "Was bewirken k und d?",
-    "text": "In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert mit dem Graphen, wenn k negativ wird? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht, f(x) = d ist eine konstante Funktion. |\n> | k weit weg von 0 | Je weiter k von 0 entfernt ist, desto steiler ist der Graph. |\n> | d | Ändert man d, wird der Graph nach oben oder unten verschoben. Die Steigung bleibt gleich. |\n\n**Zurück zu Mia:** Ein anderer Anbieter verlangt kein Freischalten, dafür 0,30 € pro Minute, also K₂(x) = 0,3 · x. **Wie unterscheidet sich sein Graph von Mias Graph K(x) = 0,25 · x + 1?**\n\n[[Klick]]\n\nEr beginnt im Ursprung (0 | 0), denn d = 0. Und er ist steiler, denn 0,3 > 0,25: Jede Minute kostet dort mehr.\n\n[[Bild lf-anbieter]]\n\nDie beiden Geraden schneiden einander im Punkt (20 | 6): Nach 20 Minuten kosten beide Fahrten 6 €. Davor liegt K₂ unter K, kurze Fahrten sind beim zweiten Anbieter billiger.\n\n**Und eine senkrechte Gerade wie x = 3?** Sie ist kein Graph einer Funktion: Zur Stelle 3 gehörten unendlich viele Funktionswerte. Eine Funktion ordnet aber jedem x genau einen Wert zu."
+    "text": "In der Animation kannst du k und d mit den Reglern verändern. **Was passiert mit dem Graphen, wenn du k veränderst? Und was macht d?**\n\n[[Animation lfkd]]\n\n[[Klick]]\n\n> **Wirkung von k und d**\n> | Parameter | Wirkung auf den Graphen |\n> | k > 0 | Der Graph steigt. |\n> | k < 0 | Der Graph fällt. |\n> | k = 0 | Der Graph ist waagrecht (konstante Funktion). |\n> | k ändern | Der Graph dreht sich um (0 | d). Je weiter k von 0 weg ist, desto steiler ist er. |\n> | d ändern | Der Graph wird nach oben oder unten verschoben. |"
    },
    {
     "typ": "aufgaben",
@@ -2038,32 +2060,33 @@
      "m3-lf1-kd",
      "m3-lf1-tabelle",
      "m3-lf1-erkennen",
-     "m3-lf1-graph",
-     "m3-lf1-wirkung"
+     "m3-lf1-graph"
     ]
    },
    {
     "typ": "text",
     "titel": "Graphen zeichnen und Schnittpunkte mit den Achsen",
-    "text": "Zeichne den Graphen von f(x) = −0,75 · x + 3 ohne Wertetabelle. **Wo schneidet er die beiden Achsen?**\n\n[[Klick]]\n\n| Schritt | Vorgehen bei f(x) = −0,75 · x + 3 |\n| 1 | d = 3: Den Punkt (0 | 3) auf der senkrechten Achse einzeichnen. |\n| 2 | k = −0,75 = −[[3 | 4]]: Vom Punkt (0 | 3) aus 4 nach rechts und 3 nach unten. So kommt man zum Punkt (4 | 0). |\n| 3 | Die Gerade durch beide Punkte zeichnen. |\n\n[[Bild lf-zeichnen]]\n\nDen Schnittpunkt mit der senkrechten Achse kennt man schon: (0 | 3), denn dort ist x = 0. Der Schnittpunkt mit der waagrechten Achse liegt dort, wo f(x) = 0 ist. Diese Stelle heißt **Nullstelle**. Rechnerisch:\n\n~ −0,75 · x + 3 = 0 | − 3\n~ −0,75 · x = −3 | : (−0,75)\n~ x = 4\n\nDie Nullstelle ist x = 4, der Schnittpunkt mit der waagrechten Achse N = (4 | 0). Das passt zum Bild.\n\n> **Schnittpunkte mit den Achsen**\n> Mit der senkrechten Achse (2. Achse): x = 0 einsetzen. Man erhält den Punkt (0 | d).\n> Mit der waagrechten Achse (1. Achse): f(x) = 0 setzen und nach x lösen. Diese Stelle x heißt Nullstelle.\n> Merkhilfe: Ein Punkt auf der 2. Achse hat die 1. Koordinate 0, ein Punkt auf der 1. Achse hat die 2. Koordinate 0.\n\n**Mit Technologie:** In GeoGebra rechnest du im CAS-Fenster Löse(−0.75x + 3 = 0, x) (englisch Solve) und erhältst x = 4. Am TI-Nspire liefert solve(−0.75x + 3 = 0, x) dasselbe. Zum Zeichnen gibst du in GeoGebra f(x) = −0.75x + 3 ein, am TI-Nspire auf einer Graphs-Seite f1(x) = −0.75x + 3. Achtung: Beide verwenden den Dezimalpunkt statt des Kommas."
+    "text": "**Wie zeichnet man den Graphen von f(x) = −0,75 · x + 4 ohne Wertetabelle?**\n\n[[Klick]]\n\n[[Bild lf-zeichnen]]\n\n**Startpunkt:** d = 4, also (0 | 4).\n\n**Steigungsdreieck:** k = −0,75 = −[[3 | 4]]. Das Minus heißt: nach unten.\n\n~ 1 nach rechts → [[3 | 4]] nach unten | · 4\n~ 4 nach rechts → 3 nach unten\n\nSo kommt man vom Startpunkt zum Punkt (4 | 1). Die Gerade geht durch beide Punkte.\n\n**Wo schneidet der Graph von g(x) = 0,5 · x − 2 die beiden Achsen?**\n\n[[Klick]]\n\n[[Bild lf-achsen]]\n\n**Senkrechte Achse:** Dort ist x = 0.\n\n~ g(0) = 0,5 · 0 − 2 = −2\n\nDer Schnittpunkt ist (0 | −2).\n\n**Waagrechte Achse:** Dort ist g(x) = 0. Diese Stelle heißt **Nullstelle**.\n\n~ 0,5 · x − 2 = 0 | + 2\n~ 0,5 · x = 2 | : 0,5\n~ x = 4\n\nDer Schnittpunkt ist N = (4 | 0).\n\n> **Schnittpunkte mit den Achsen**\n> | Achse | Rechnung |\n> | senkrecht | x = 0 einsetzen, das ergibt den Punkt (0 | d) |\n> | waagrecht | f(x) = 0 nach x lösen, das ergibt die Nullstelle |\n\n**Mit Technologie:** Löse(0.5x − 2 = 0, x) im CAS von GeoGebra oder solve(0.5x − 2 = 0, x) am TI-Nspire liefert x = 4. Beide verwenden den Dezimalpunkt."
    },
    {
     "typ": "text",
-    "titel": "Funktionsgleichung aufstellen",
-    "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\nZuerst k: Die Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. Das Steigungsdreieck zwischen ihnen ist 8 breit und 2 hoch:\n\n[[Bild lf-zwei]]\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\nDann d: Einen Punkt einsetzen, zum Beispiel P = (6 | 2,5):\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, das Freischalten kostet 1 €. **Probe** mit Q = (14 | 4,5): 0,25 · 14 + 1 = 3,5 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ k = [[y₂ − y₁ | x₂ − x₁]]\n> Dann einen der Punkte in f(x) = k · x + d einsetzen und nach d lösen. Probe mit dem anderen Punkt.\n> Ist k schon bekannt, genügt ein Punkt.\n\n**Noch ein Beispiel, mit einer fallenden Geraden:** Die Gerade geht durch P = (−2 | 7) und Q = (4 | −2). **Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nf(x) = −1,5 · x + 4. **Probe** mit Q = (4 | −2): −1,5 · 4 + 4 = −6 + 4 = −2 ✓\n\n**Typischer Fehler:** Bei negativen Koordinaten das Minus vergessen. 4 − (−2) ist 6, nicht 2."
+    "titel": "Funktionsgleichung aufstellen mit dem Steigungsdreieck",
+    "text": "Mia weiß nicht mehr, wie viel das Freischalten kostet. Sie weiß nur noch: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. **Wie lautet die Funktionsgleichung K(x) = k · x + d?**\n\n[[Klick]]\n\n[[Bild lf-zwei]]\n\nDie Punkte P = (6 | 2,5) und Q = (14 | 4,5) liegen auf dem Graphen. **Zuerst k** aus dem Steigungsdreieck:\n\n~ k = [[4,5 − 2,5 | 14 − 6]] = [[2 | 8]] = 0,25\n\n**Dann d:** P = (6 | 2,5) einsetzen.\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1. Probe mit Q: 0,25 · 14 + 1 = 4,5 ✓\n\n> **Gerade durch zwei Punkte**\n> Gegeben sind P = (x₁ | y₁) und Q = (x₂ | y₂) mit x₁ ≠ x₂.\n> ~ Steigung: k = [[y₂ − y₁ | x₂ − x₁]]\n> Für d einen der Punkte in f(x) = k · x + d einsetzen.\n\n**Eine Gerade geht durch P = (−2 | 7) und Q = (4 | −2). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\n[[Bild lf-zwei-b]]\n\n~ k = [[−2 − 7 | 4 − (−2)]] = [[−9 | 6]] = −1,5\n\nP = (−2 | 7) einsetzen:\n\n~ −1,5 · (−2) + d = 7\n~ 3 + d = 7 | − 3\n~ d = 4\n\nAlso ist f(x) = −1,5 · x + 4."
    },
    {
     "typ": "text",
-    "titel": "Für Interessierte: Mit zwei Gleichungen",
-    "text": "Dieser Schritt ist freiwillig. Für die Matura genügt der schnelle Weg aus dem Schritt davor.\n\nMias zwei Fahrten: Für 6 Minuten zahlte sie 2,50 €, für 14 Minuten 4,50 €. Man kann auch beide Punkte P = (6 | 2,5) und Q = (14 | 4,5) in K(x) = k · x + d einsetzen. **Wie erhält man daraus k und d?**\n\n[[Klick]]\n\nMan erhält zwei Gleichungen mit den Unbekannten k und d:\n\n~ I: 6k + d = 2,5 | · (−1)\n~ II: 14k + d = 4,5\n\nI mit −1 multiplizieren und zu II addieren, dann fällt d weg:\n\n~ I: −6k − d = −2,5\n~ II: 14k + d = 4,5\n~ I + II: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 6 · 0,25 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nWieder K(x) = 0,25 · x + 1. Der schnelle Weg rechnet k = [[Δf | Δx]] direkt, das ist genau die Differenz II − I."
+    "titel": "Zweiter Weg: Punkte einsetzen, Gleichungssystem lösen",
+    "text": "Dieser Weg geht auch bei anderen Funktionen, zum Beispiel bei quadratischen. **Wie erhält man k und d, wenn man nur P = (6 | 2,5) und Q = (14 | 4,5) einsetzt?**\n\n[[Klick]]\n\nJeder Punkt ergibt eine Gleichung. Man setzt ihn in K(x) = k · x + d ein:\n\n~ I: k · 6 + d = 2,5\n~ II: k · 14 + d = 4,5\n\nZieht man I von II ab, fällt d weg:\n\n~ II − I: 8k = 2 | : 8\n~ k = 0,25\n\nk in I einsetzen:\n\n~ 0,25 · 6 + d = 2,5\n~ 1,5 + d = 2,5 | − 1,5\n~ d = 1\n\nAlso ist K(x) = 0,25 · x + 1, wie vorhin.\n\n> **Parameter einer Funktion bestimmen**\n> | Schritt | Was ist zu tun? |\n> | 1. Ansatz | Funktionsgleichung mit Parametern anschreiben, hier f(x) = k · x + d |\n> | 2. Einsetzen | Jeder bekannte Punkt ergibt eine Gleichung |\n> | 3. Lösen | Gleichungssystem lösen und die Parameter in den Ansatz einsetzen |\n> Man braucht so viele Punkte, wie Parameter gesucht sind.\n\n**Mit Technologie:** Löse({6k + d = 2.5, 14k + d = 4.5}, {k, d}) im CAS von GeoGebra oder solve(6k + d = 2.5 and 14k + d = 4.5, {k, d}) am TI-Nspire liefert k = 0,25 und d = 1."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Zeichnen, Nullstellen, Gleichung aufstellen",
     "aufgaben": [
-     "m3-lf1-zeichnen",
+     "m3-lf1-gerade1",
+     "m3-lf1-gerade2",
      "m3-lf1-achsen",
      "m3-lf1-zweipunkte",
+     "m3-lf1-zweigl",
      "m3-lf1-punkt",
      "m3-lf1-fxh"
     ]
@@ -2071,7 +2094,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
+    "text": "[[Bild lf-allg]]\n\n| Begriff | Bedeutung |\n| d = f(0) | Startwert, Funktionswert an der Stelle 0. Im Graphen: Schnittpunkt (0 | d) mit der 2. Achse |\n| k | Änderung von f(x), wenn x um 1 größer wird. Im Graphen: 1 nach rechts, k nach oben (bei k < 0 nach unten) |\n| k = [[Δf | Δx]] | Höhe durch Breite eines beliebigen Steigungsdreiecks auf der Geraden |\n\nWird x um h größer, ändert sich f(x) um h · k: f(x + h) = f(x) + h · k.\n\n[[Bild lf-wirkung]]\n\n| Aufgabe | Vorgehen |\n| linear erkennen | gleiche Schritte bei x ergeben gleiche Änderungen bei f(x); Graph ist eine Gerade |\n| Graph zeichnen | (0 | d) einzeichnen, dann mit dem Steigungsdreieck weiter |\n| Nullstelle | f(x) = 0 setzen und nach x lösen |\n| Gerade durch P und Q | k = [[y₂ − y₁ | x₂ − x₁]], dann einen Punkt einsetzen und d berechnen. Oder: beide Punkte in f(x) = k · x + d einsetzen und das Gleichungssystem lösen |\n\n**Typische Fehler:** Bei f(x) = 5 − 2 · x ist k = −2 und d = 5, nicht umgekehrt. Δx und Δf vertauscht (k ist Höhe durch Breite). Minus bei negativen Koordinaten vergessen: 4 − (−2) = 6. Nullstelle (f(x) = 0) und Startwert (x = 0) verwechselt."
    },
    {
     "typ": "aufgaben",
@@ -2088,32 +2111,26 @@
  {
   "id": "v-m3-lf-modelle",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
+  "v": 4,
+  "neu": "Fassung 4: Kürzer und neu geordnet (zuerst die Tarife, dann direkte Proportionalität, dann Modelle prüfen), Bilder neben dem Text, Taxifahrt von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Drei Tabellen am Handy schmäler (zwei Spalten).",
   "titel": "Lineare Modelle und direkte Proportionalität",
-  "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), Wirkung von Änderungen der Parameter, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiele), zwei lineare Funktionen vergleichen (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
+  "beschr": "Mia leiht ein Auto (Tarif A 0,40 € pro km, Tarif B 30 € + 0,15 € pro km): k und d im Sachzusammenhang mit Einheiten, f(x + h) − f(x), zwei lineare Funktionen vergleichen, direkte Proportionalität f(x) = k · x (rechnen mit k, Beispiele aus der Physik), ist ein lineares Modell angemessen (Messwerte, Gültigkeitsbereich, Gegenbeispiel) (FA 2.2, 2.3, 2.5, 2.6). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Mia will mit zwei Freundinnen einen Ausflug machen und leiht dafür ein Auto. Zwei Anbieter stehen zur Wahl:\n\n| Tarif | Preis |\n| A | 0,40 € pro gefahrenem Kilometer |\n| B | 30 € Grundgebühr, dazu 0,15 € pro Kilometer |\n\n**Welcher Tarif ist für eine Fahrt von 160 km billiger?**\n\n[[Klick]]\n\n[[Animation lftarif]]\n\nFür 160 km kostet Tarif A 0,4 · 160 = 64 €, Tarif B 0,15 · 160 + 30 = 54 €. Tarif B ist um 10 € billiger.\n\nBei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.\n\nBeide Kosten sind lineare Funktionen der Strecke x in km:\n\n~ A(x) = 0,4 · x\n~ B(x) = 0,15 · x + 30\n\nIn diesem Lernpfad deutest du k und d im Sachzusammenhang, lernst die direkte Proportionalität kennen, prüfst, ob ein lineares Modell zur Wirklichkeit passt, und vergleichst zwei lineare Funktionen."
+    "text": "Mia will mit zwei Freundinnen einen Ausflug machen und leiht dafür ein Auto. Zwei Anbieter stehen zur Wahl:\n\n| Tarif | Preis |\n| A | 0,40 € pro gefahrenem Kilometer |\n| B | 30 € Grundgebühr, dazu 0,15 € pro Kilometer |\n\n**Welcher Tarif ist für eine Fahrt von 160 km billiger?**\n\n[[Klick]]\n\n[[Animation lftarif]]\n\nBeide Kosten sind lineare Funktionen der Strecke x in km:\n\n~ A(x) = 0,4 · x\n~ B(x) = 0,15 · x + 30\n\nFür 160 km ergibt das:\n\n~ A(160) = 0,4 · 160 = 64\n~ B(160) = 0,15 · 160 + 30 = 54\n\nTarif B ist um 10 € billiger. Bei kurzen Fahrten ist es umgekehrt: Für 50 km zahlt man bei A nur 20 €, bei B schon 37,50 €.\n\nIn diesem Lernpfad vergleichst du zuerst diese beiden Tarife genau. Danach geht es um direkte Proportionalität und um die Frage, wann ein lineares Modell passt."
    },
    {
     "typ": "text",
     "titel": "k und d im Sachzusammenhang",
-    "text": "Tarif B: 30 € Grundgebühr und 0,15 € pro km, also B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | [[+]] Bedeutung für Mia und Einheit |\n| d = 30 | B(0) = 30: Schon bevor Mia losfährt, kostet das Auto 30 €. Das ist die Grundgebühr. Einheit: € |\n| k = 0,15 | Jeder weitere Kilometer kostet 0,15 € mehr. Im Bild: 100 km mehr kosten 15 € mehr. Einheit: € pro km |\n\n[[Klick]]\n\nDie Einheit von k ist die Einheit von B(x) durch die Einheit von x, hier Euro durch Kilometer.\n\n> **k und d im Sachzusammenhang**\n> Beschreibt f(x) = k · x + d eine Größe, die von x abhängt, dann gilt:\n> | Parameter | Bedeutung und Einheit |\n> | d = f(0) | Wert der Größe zu Beginn, also bei x = 0. Einheit: wie f(x) |\n> | k | Änderung der Größe, wenn x um 1 Einheit größer wird. Einheit: Einheit von f(x) pro Einheit von x |\n> Ist k negativ, nimmt die Größe pro Einheit von x um den Betrag von k ab.\n\n**Ein Beispiel mit negativem k:** Für eine brennende Kerze gilt h(t) = 20 − 1,3 · t (h(t) Länge in cm, t Zeit in Stunden seit dem Anzünden). **Was bedeuten 20 und −1,3?**\n\n[[Klick]]\n\nd = 20 cm: So lang ist die Kerze beim Anzünden. k = −1,3 cm pro Stunde: Jede Stunde wird die Kerze um 1,3 cm kürzer.\n\n**Typische Maturafrage:** Tarif B, B(x) = 0,15 · x + 30. **Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nB(150) − B(100) ist der Unterschied der Kosten: So viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr, also\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nEine Fahrt über 150 km kostet 7,50 € mehr als eine über 100 km. Allgemein gilt f(x + h) − f(x) = h · k."
-   },
-   {
-    "typ": "text",
-    "titel": "Wenn sich k oder d ändern",
-    "text": "Tarif B: B(x) = 0,15 · x + 30. Der Anbieter überlegt zwei Änderungen. **Wie verändert sich der Graph, wenn a) die Grundgebühr auf 40 € steigt, b) der Kilometerpreis auf 0,10 € sinkt?**\n\n[[Klick]]\n\n[[Bild lf2-param]]\n\n| Änderung | [[+]] neue Funktion und Graph |\n| a) Grundgebühr 40 € | B₁(x) = 0,15 · x + 40, parallel zu B, um 10 nach oben verschoben |\n| b) 0,10 € pro km | B₂(x) = 0,1 · x + 30, gleicher Startpunkt (0 | 30), flacher |\n\n[[Klick]]\n\nBei B₁ kostet jede Fahrt genau 10 € mehr als bei B, egal wie weit Mia fährt. Bei B₂ spart sie pro Kilometer 0,05 €: je weiter sie fährt, desto mehr, bei 200 km sind es 10 €.\n\n> **Änderung der Parameter**\n> Ändert man d um eine Zahl c, ändert sich jeder Funktionswert um c. Der Graph wird um c nach oben (c > 0) oder nach unten (c < 0) verschoben, die Steigung bleibt gleich.\n> Ändert man k, ändert sich die Zunahme pro Einheit von x. Der Graph dreht sich um den Punkt (0 | d). Bei positivem k gilt: größeres k, steilerer Graph.\n\n**Kurz nachgedacht:** Mia fährt mit Tarif B, B(x) = 0,15 · x + 30. **Kostet die doppelte Strecke das Doppelte? Was müsste am Tarif anders sein, damit es so ist?**\n\n[[Klick]]\n\nNein: 100 km kosten 45 €, 200 km kosten 60 €, nicht 90 €. Die Grundgebühr zahlt man nur einmal. Nur ohne Grundgebühr, also mit d = 0, kostet die doppelte Strecke das Doppelte. Genau so ist Tarif A. Darum geht es nach der Übung."
+    "text": "Tarif B: B(x) = 0,15 · x + 30 (x in km, B(x) in €). **Was bedeuten die Zahlen 0,15 und 30 für Mia? Welche Einheiten haben sie?**\n\n[[Klick]]\n\n[[Bild lf2-deuten]]\n\n| Zahl | [[+]] Bedeutung für Mia |\n| d = 30 € | Grundgebühr: So viel kostet das Auto schon vor dem Losfahren. |\n| k = 0,15 € pro km | Jeder weitere Kilometer kostet 0,15 € mehr. |\n\n> **k und d im Sachzusammenhang**\n> | Parameter | Bedeutung |\n> | d = f(0) | Wert zu Beginn (x = 0), Einheit wie f(x) |\n> | k | Änderung, wenn x um 1 größer wird, Einheit von f(x) pro Einheit von x |\n\n**Was gibt B(150) − B(100) im Sachzusammenhang an?**\n\n[[Klick]]\n\nSo viel mehr kostet eine Fahrt über 150 km als eine über 100 km. Das sind 50 Kilometer mehr:\n\n~ B(150) − B(100) = 50 · 0,15 = 7,5\n\nDie längere Fahrt kostet 7,50 € mehr."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: k und d im Sachzusammenhang",
     "aufgaben": [
      "m3-lf2-deuten",
-     "m3-lf2-einheit",
      "m3-lf2-differenz",
      "m3-lf2-taxi",
      "m3-lf2-param"
@@ -2121,17 +2138,30 @@
    },
    {
     "typ": "text",
+    "titel": "Zwei lineare Funktionen vergleichen",
+    "text": "Die beiden Leihauto-Tarife sind A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\n[[Bild lf2-tarife]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden:\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nDie Kosten bei 120 km:\n\n~ A(120) = 0,4 · 120 = 48\n\nBei 120 km kosten beide Tarife 48 €. Bei längeren Fahrten ist B billiger, weil sein Graph dort unter dem von A liegt.\n\n> **Zwei lineare Funktionen vergleichen**\n> Schnittpunkt der Graphen: Funktionsterme gleichsetzen und nach x lösen.\n> ~ f(x) = g(x)\n> Den Funktionswert erhält man durch Einsetzen in f oder g.\n> Links und rechts vom Schnittpunkt sieht man, welche Funktion die kleineren Werte hat.\n\n**Mit Technologie:** Löse(0.4x = 0.15x + 30, x) in GeoGebra oder solve(0.4x = 0.15x + 30, x) am TI-Nspire liefert x = 120. Graphisch: in GeoGebra Schneide(f, g), am TI-Nspire Graph analysieren › Schnittpunkt."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Zwei Funktionen vergleichen",
+    "aufgaben": [
+     "m3-lf2-strom",
+     "m3-lf2-tanks"
+    ]
+   },
+   {
+    "typ": "text",
     "titel": "Direkte Proportionalität",
-    "text": "Tarif A: 0,40 € pro km ohne Grundgebühr, also A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**\n\n[[Klick]]\n\n| Strecke | 100 km | 200 km |\n| Tarif A | [[+]] 40 € | [[+]] 80 € |\n| Tarif B | [[+]] 45 € | [[+]] 60 € |\n\n[[Klick]]\n\n[[Bild lf2-prop]]\n\nBei Tarif A kostet die doppelte Strecke genau das Doppelte, die dreifache Strecke das Dreifache, und für 0 km zahlt man 0 €. Pro Kilometer kostet es immer gleich viel: 40 € : 100 km = 80 € : 200 km = 0,40 € pro km. Man sagt: Die Kosten sind **direkt proportional** zur Strecke.\n\nBei Tarif B ist das nicht so: 60 € sind weniger als 2 · 45 € = 90 €.\n\n> **Direkte Proportionalität**\n> Eine Funktion f heißt direkt proportional, wenn\n> ~ f(x) = k · x\n> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung (0 | 0).\n> Verdoppelt (verdreifacht, halbiert) man x, so verdoppelt (verdreifacht, halbiert) sich auch f(x).\n> Für x ≠ 0 ist der Quotient [[f(x) | x]] immer gleich k = f(1). k heißt Proportionalitätsfaktor.\n> Man schreibt kurz f(x) ~ x und sagt: „f(x) ist direkt proportional zu x.“\n\nJede direkt proportionale Funktion ist linear. Aber nicht jede lineare Funktion ist direkt proportional: B(x) = 0,15 · x + 30 hat d = 30 ≠ 0.\n\nViele Formeln aus der Physik beschreiben eine direkte Proportionalität:\n\n| Formel | Was ist direkt proportional? |\n| s = v · t | Weg s ~ Zeit t bei gleichbleibender Geschwindigkeit, Proportionalitätsfaktor ist die Geschwindigkeit v |\n| U = R · I | Spannung U ~ Stromstärke I bei einem Widerstand mit gleichbleibender Temperatur, Proportionalitätsfaktor ist der Widerstand R |\n| m = ρ · V | Masse m ~ Volumen V bei einem einheitlichen Stoff, Proportionalitätsfaktor ist die Dichte ρ |"
+    "text": "Tarif A: A(x) = 0,4 · x. Tarif B: B(x) = 0,15 · x + 30. **Mia fährt einmal 100 km und einmal 200 km. Bei welchem Tarif kostet die doppelte Strecke das Doppelte?**\n\n[[Klick]]\n\n[[Bild lf2-prop]]\n\n| Strecke | 100 km | 200 km |\n| Tarif A | [[+]] 40 € | [[+]] 80 € |\n| Tarif B | [[+]] 45 € | [[+]] 60 € |\n\n[[Klick]]\n\nNur bei Tarif A, weil es dort keine Grundgebühr gibt. Pro Kilometer zahlt man immer gleich viel:\n\n~ [[40 | 100]] = [[80 | 200]] = 0,4\n\nMan sagt: Die Kosten sind **direkt proportional** zur Strecke.\n\n> **Direkte Proportionalität**\n> ~ f(x) = k · x\n> Das ist eine lineare Funktion mit d = 0. Ihr Graph ist eine Gerade durch den Ursprung.\n> Verdoppelt (verdreifacht, halbiert) man x, so verdoppelt (verdreifacht, halbiert) sich auch f(x).\n> Kurz schreibt man f(x) ~ x. Der Proportionalitätsfaktor ist\n> ~ k = [[f(x) | x]]\n\nViele Formeln aus der Physik beschreiben eine direkte Proportionalität:\n\n| Formel | in Worten |\n| s = v · t | **Weg s ~ Zeit t:** Je länger man mit gleicher Geschwindigkeit v unterwegs ist, desto größer ist der zurückgelegte Weg. Doppelte Zeit, doppelter Weg. |\n| U = R · I | **Spannung U ~ Stromstärke I:** Je mehr Strom durch denselben Widerstand R fließt, desto größer ist die Spannung. Doppelte Stromstärke, doppelte Spannung. |\n| m = ρ · V | **Masse m ~ Volumen V:** Je mehr man von einem Stoff mit der Dichte ρ hat, desto schwerer ist er. Doppeltes Volumen, doppelte Masse. |\n\nDer Proportionalitätsfaktor k ist hier v, R oder ρ."
    },
    {
     "typ": "text",
     "titel": "Rechnen mit direkter Proportionalität",
-    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch ist direkt proportional zur Strecke. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\n| Schritt | Rechnung |\n| k bestimmen | k = [[6 | 75]] = 0,08, also V(x) = 0,08 · x (V in L, x in km) |\n| Wert berechnen | V(200) = 0,08 · 200 = 16 |\n| x berechnen | 0,08 · x = 30, also x = 30 : 0,08 = 375 |\n\nFür 200 km braucht das Auto 16 L, mit 30 L kommt es 375 km weit. Der dritte Schritt als Gleichung:\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nDie Einheit von k ist Liter pro Kilometer: Pro Kilometer braucht das Auto 0,08 L. Auf 100 km sind das 8 L, so steht der Verbrauch meist im Prospekt.\n\nDer Kehrwert [[1 | k]] = [[1 | 0,08]] = 12,5 hat die Einheit Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit. Auch die Strecke ist direkt proportional zur Benzinmenge."
+    "text": "Mias Leihauto braucht auf 75 km 6 L Benzin. Der Verbrauch V(x) ist direkt proportional zur Strecke x. **Wie viel Benzin braucht es für 200 km? Wie weit kommt es mit 30 L?**\n\n[[Klick]]\n\nAnsatz für eine direkte Proportionalität:\n\n~ V(x) = k · x\n\nBekannt ist V(75) = 6. Einsetzen ergibt k:\n\n~ k · 75 = 6 | : 75\n~ k = 0,08\n\nDie Funktionsgleichung ist V(x) = 0,08 · x. Pro Kilometer braucht das Auto 0,08 L.\n\n[[Klick]]\n\n~ V(200) = 0,08 · 200 = 16\n\nFür 200 km braucht es 16 L.\n\n[[Klick]]\n\n~ 0,08 · x = 30 | : 0,08\n~ x = 375\n\nMit 30 L kommt es 375 km weit.\n\n**Was bedeutet der Kehrwert von k?**\n\n[[Klick]]\n\n~ [[1 | k]] = [[1 | 0,08]] = 12,5\n\nDie Einheit ist jetzt Kilometer pro Liter: Mit einem Liter kommt das Auto 12,5 km weit."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Direkte Proportionalität",
+    "titel": "Übung 3: Direkte Proportionalität",
     "aufgaben": [
      "m3-lf2-prop-erkennen",
      "m3-lf2-prop-rechnen",
@@ -2142,32 +2172,25 @@
    {
     "typ": "text",
     "titel": "Passt ein lineares Modell?",
-    "text": "Lineare Funktionen sind Modelle: Sie beschreiben die Wirklichkeit oft nur ungefähr und nur in einem bestimmten Bereich. Ein Beispiel: Eine Kerze wird angezündet, ihre Länge wird jede Stunde gemessen.\n\n| t in h | h(t) in cm |\n| 0 | 20,0 |\n| 1 | 18,7 |\n| 2 | 17,5 |\n| 3 | 16,1 |\n| 4 | 14,9 |\n| 5 | 13,6 |\n\n**Passt hier ein lineares Modell? Wie lange brennt die Kerze ungefähr?**\n\n[[Klick]]\n\nDie Kerze wird jede Stunde um 1,2 bis 1,4 cm kürzer, im Mittel um (20,0 − 13,6) : 5 = 1,28 ≈ 1,3 cm. Die Änderungen sind fast gleich groß, die Messpunkte liegen fast auf einer Geraden. Ein lineares Modell passt gut:\n\n~ h(t) = 20 − 1,3 · t\n\n[[Bild lf2-kerze]]\n\nAbgebrannt ist die Kerze, wenn h(t) = 0 ist:\n\n~ 20 − 1,3 · t = 0 | + 1,3 · t\n~ 20 = 1,3 · t | : 1,3\n~ t ≈ 15,4\n\nDie Kerze brennt etwa 15 Stunden. Für t > 15,4 liefert das Modell negative Längen, das ist Unsinn. Das Modell gilt nur für 0 ≤ t ≤ 15,4. Diesen Bereich nennt man **Gültigkeitsbereich** des Modells."
+    "text": "Eine Kerze wird angezündet, ihre Länge h(t) in cm wird jede Stunde gemessen (t in Stunden):\n\n| t | 0 | 1 | 2 | 3 | 4 | 5 |\n| h(t) | 20,0 | 18,7 | 17,5 | 16,1 | 14,9 | 13,6 |\n\n**Passt hier ein lineares Modell? Wie lange brennt die Kerze ungefähr?**\n\n[[Klick]]\n\n[[Bild lf2-kerze]]\n\nDie Kerze wird jede Stunde um 1,2 bis 1,4 cm kürzer. Die Änderungen sind fast gleich groß, ein lineares Modell passt gut. Im Mittel ändert sich die Länge pro Stunde um\n\n~ k = [[13,6 − 20,0 | 5]] ≈ −1,3\n\nDas Modell ist h(t) = 20 − 1,3 · t. Abgebrannt ist die Kerze, wenn h(t) = 0 ist:\n\n~ 20 − 1,3 · t = 0 | + 1,3 · t\n~ 20 = 1,3 · t | : 1,3\n~ t ≈ 15,4\n\nDie Kerze brennt etwa 15 Stunden. Danach liefert das Modell negative Längen, das ist Unsinn. Es gilt nur für 0 ≤ t ≤ 15,4. Diesen Bereich nennt man **Gültigkeitsbereich** des Modells."
    },
    {
     "typ": "text",
     "titel": "Wann passt kein lineares Modell?",
-    "text": "**Bremsweg:** Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ (v : 10)², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**\n\n[[Klick]]\n\n| v in km/h | 50 | 100 |\n| Bremsweg in m | 25 | 100 |\n\n[[Bild lf2-bremsweg]]\n\nBei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Der Graph ist keine Gerade, er wird immer steiler: Pro 10 km/h mehr kommt immer mehr Bremsweg dazu. Ein lineares Modell passt nicht.\n\n| Situation | Warum nicht linear? |\n| Bremsweg | Doppelte Geschwindigkeit ergibt den 4-fachen Bremsweg. |\n| Kapital mit Zinseszins | Jedes Jahr kommt ein fester Prozentsatz dazu, also jedes Jahr mehr Euro. |\n| Körpergröße eines Menschen | Ein Kind wächst nicht ewig gleichmäßig weiter. |\n\n**Zurück zu Mias E-Scooter** (Freischalten 1 €, 0,25 € pro Minute): Viele Anbieter verrechnen jede begonnene Minute voll. **Ist K(x) = 0,25 · x + 1 dann noch ein brauchbares Modell?**\n\n[[Klick]]\n\n[[Bild lf2-treppe]]\n\nDie echten Kosten sind eine Treppe: bis zum Ende der 1. Minute 1,25 €, bis zum Ende der 2. Minute 1,50 € und so weiter. Die Gerade K liegt nie über der Treppe, der Unterschied ist immer kleiner als 0,25 €. Für längere Fahrten ist K ein brauchbares Modell, auf den Cent genau stimmt es aber nicht.\n\n> **Ist ein lineares Modell angemessen?**\n> Ein lineares Modell passt, wenn in gleich großen x-Schritten (ungefähr) gleich viel dazukommt oder weggeht. Dann liegen die Punkte (fast) auf einer Geraden.\n> Es passt nicht, wenn die Änderungen immer größer oder immer kleiner werden, zum Beispiel wenn pro Schritt ein fester Prozentsatz dazukommt.\n> Jedes Modell gilt nur in einem bestimmten Bereich, dem Gültigkeitsbereich. Außerhalb kann es Unsinn liefern, etwa negative Längen."
-   },
-   {
-    "typ": "text",
-    "titel": "Zwei lineare Funktionen vergleichen",
-    "text": "Zurück zu den Leihauto-Tarifen: A(x) = 0,4 · x und B(x) = 0,15 · x + 30 (x in km, Kosten in €). **Ab welcher Strecke ist Tarif B billiger?**\n\n[[Klick]]\n\nGleich teuer sind beide dort, wo sich die Graphen schneiden. Dort ist A(x) = B(x):\n\n~ 0,4 · x = 0,15 · x + 30 | − 0,15 · x\n~ 0,25 · x = 30 | : 0,25\n~ x = 120\n\nKosten: A(120) = 0,4 · 120 = 48. Probe mit B: 0,15 · 120 + 30 = 18 + 30 = 48 ✓\n\n[[Bild lf2-tarife]]\n\nBei 120 km kosten beide Tarife 48 €. Links vom Schnittpunkt liegt der Graph von A unter dem von B, dort ist A billiger. Ab 120 km ist B billiger.\n\n> **Zwei lineare Funktionen vergleichen**\n> Wo sind f(x) und g(x) gleich groß? Die Funktionsterme gleichsetzen, f(x) = g(x), und nach x lösen.\n> Den Funktionswert erhält man durch Einsetzen in f, die andere Funktion dient als Probe.\n> Links und rechts vom Schnittpunkt sieht man im Graphen, welche Funktion die kleineren Werte hat.\n> Im Sachzusammenhang immer sagen, was der Schnittpunkt bedeutet, hier: Bei 120 km kosten beide Tarife 48 €.\n\n**Mit Technologie:** In GeoGebra im CAS-Fenster Löse(0.4x = 0.15x + 30, x), am TI-Nspire solve(0.4x = 0.15x + 30, x). Beide liefern x = 120. Graphisch: beide Funktionen zeichnen und den Schnittpunkt bestimmen lassen, in GeoGebra mit Schneide(f, g), am TI-Nspire auf einer Graphs-Seite mit Menü › Graph analysieren › Schnittpunkt."
+    "text": "Eine Faustregel aus der Fahrschule lautet: Bremsweg in m ≈ ([[v | 10]])², v in km/h. **Ist der Bremsweg eine lineare Funktion der Geschwindigkeit?**\n\n[[Klick]]\n\n[[Bild lf2-bremsweg]]\n\n| v in km/h | 50 | 100 |\n| Bremsweg in m | [[+]] 25 | [[+]] 100 |\n\n[[Klick]]\n\nNein. Bei doppelter Geschwindigkeit ist der Bremsweg 4-mal so lang. Pro 10 km/h mehr kommt immer mehr Bremsweg dazu, der Graph wird immer steiler.\n\n> **Ist ein lineares Modell angemessen?**\n> | Änderungen bei gleich großen x-Schritten | lineares Modell |\n> | (ungefähr) gleich groß | passt |\n> | immer größer oder immer kleiner | passt nicht |\n> Jedes Modell gilt nur in seinem Gültigkeitsbereich."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Modelle prüfen und vergleichen",
+    "titel": "Übung 4: Passt das Modell?",
     "aufgaben": [
-     "m3-lf2-strom",
      "m3-lf2-angemessen",
-     "m3-lf2-gueltig",
-     "m3-lf2-tanks"
+     "m3-lf2-gueltig"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild lf2-deuten]]\n\n| Begriff | Bedeutung im Sachzusammenhang |\n| d = f(0) | Wert zu Beginn (bei x = 0), Einheit wie f(x), zum Beispiel Grundgebühr 30 € |\n| k | Änderung pro Einheit von x, Einheit „Einheit von f(x) pro Einheit von x“, zum Beispiel 0,15 € pro km |\n| f(x + h) − f(x) = h · k | Änderung, wenn x um h größer wird |\n\n| Änderung | Graph |\n| d größer oder kleiner | parallel nach oben oder unten verschoben |\n| k größer oder kleiner | dreht sich um (0 | d), wird steiler oder flacher |\n\n[[Bild lf2-prop]]\n\n| Funktion | Kennzeichen |\n| direkt proportional, f(x) = k · x | Gerade durch (0 | 0), doppeltes x ergibt doppeltes f(x), k = [[f(x) | x]] |\n| linear mit d ≠ 0 | doppeltes x ergibt nicht das doppelte f(x) |\n\n[[Bild lf2-tarife]]\n\n| Aufgabe | Vorgehen |\n| lineares Modell prüfen | Ergeben gleich große x-Schritte ungefähr gleich große Änderungen? Nur im Gültigkeitsbereich verwenden. |\n| zwei Funktionen vergleichen | Funktionsterme gleichsetzen, Schnittpunkt im Sachzusammenhang deuten |\n\n**Typische Fehler:** Bei d ≠ 0 annehmen, dass das doppelte x das doppelte f(x) ergibt. Die Einheit von k vergessen: k ist immer „pro“. Das Modell außerhalb des Gültigkeitsbereichs verwenden. Beim Schnittpunkt nur x angeben, ohne zu sagen, was er im Sachzusammenhang bedeutet."
+    "text": "[[Bild lf2-deuten]]\n\n| Begriff | Bedeutung im Sachzusammenhang |\n| d = f(0) | Wert zu Beginn (bei x = 0), Einheit wie f(x), zum Beispiel Grundgebühr 30 € |\n| k | Änderung pro Einheit von x, Einheit „Einheit von f(x) pro Einheit von x“, zum Beispiel 0,15 € pro km |\n| f(x + h) − f(x) = h · k | Änderung, wenn x um h größer wird |\n\n[[Bild lf2-prop]]\n\n| Funktion | Kennzeichen |\n| direkt proportional, f(x) = k · x | Gerade durch (0 | 0), doppeltes x ergibt doppeltes f(x), k = [[f(x) | x]] |\n| linear mit d ≠ 0 | doppeltes x ergibt nicht das doppelte f(x) |\n\n[[Bild lf2-tarife]]\n\n| Aufgabe | Vorgehen |\n| lineares Modell prüfen | Ergeben gleich große x-Schritte ungefähr gleich große Änderungen? Nur im Gültigkeitsbereich verwenden. |\n| zwei Funktionen vergleichen | Funktionsterme gleichsetzen, Schnittpunkt im Sachzusammenhang deuten |\n\n**Typische Fehler:** Bei d ≠ 0 annehmen, dass das doppelte x das doppelte f(x) ergibt. Die Einheit von k vergessen: k ist immer „pro“. Das Modell außerhalb des Gültigkeitsbereichs verwenden. Beim Schnittpunkt nur x angeben, ohne zu sagen, was er im Sachzusammenhang bedeutet."
    },
    {
     "typ": "aufgaben",
@@ -2184,88 +2207,98 @@
  {
   "id": "v-m3-qf-graph",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Springbrunnen (Animation), Normalparabel und Zuwächse, Wirkung von a und c (Animation), Scheitel mit Symmetrie und Scheitelformel, Wirkung von b (Animation), Parameter aus Punkten bestimmen (Torbogen).",
-  "titel": "Quadratische Funktionen: Graph und Parameter",
-  "beschr": "Ein Springbrunnen spritzt im Bogen: Normalparabel, Wirkung der Parameter a, b und c, Scheitel und Symmetrieachse, Funktionsgleichung aus Punkten bestimmen, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3). Etwa 45 Minuten.",
+  "v": 3,
+  "neu": "Fassung 3: Kürzer, zuerst das Zahlenbeispiel, dann allgemein; Wirkung von a, b und c mit Reglern; Funktionsgleichung aus drei Punkten; Nullstellen und Diskriminante gehören jetzt dazu. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
+  "titel": "Quadratische Funktionen: Graph, Scheitel und Nullstellen",
+  "beschr": "Ein Springbrunnen spritzt im Bogen: Parabel, Nullstellen und Scheitel berechnen, Wirkung der Parameter a, b und c, Anzahl der Nullstellen mit der Diskriminante, Funktionsgleichung aus Punkten, mit Technologie (FA 3.1–3.3, FA 4.1, FA 4.3, FA 4.4). Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**. Die Funktion heißt **quadratische Funktion**, weil x quadriert vorkommt.\n\nIn diesem Lernpfad lernst du, wie die Parameter a, b und c die Parabel formen und wie du den höchsten oder tiefsten Punkt findest."
+    "text": "Im Park steht ein Springbrunnen. Die Düse sitzt am Boden und spritzt das Wasser schräg nach oben. Für den Wasserstrahl gilt h(x) = −0,5 · x² + 2 · x (x waagrechter Abstand von der Düse, h(x) Höhe, beides in m). **Wie hoch spritzt das Wasser, und wie weit von der Düse landet es?**\n\n[[Klick]]\n\n[[Animation qfbrunnen]]\n\n| x in m | h(x) in m |\n| 0 | 0 |\n| 1 | 1,5 |\n| 2 | 2 |\n| 3 | 1,5 |\n| 4 | 0 |\n\nDas Wasser steigt bis 2 m Höhe und landet 4 m von der Düse entfernt. Die Werte sind symmetrisch: h(1) = h(3) = 1,5. So einen Bogen nennt man **Parabel**, der höchste Punkt (2 | 2) ist ihr **Scheitel**."
    },
    {
     "typ": "text",
-    "titel": "Die Normalparabel",
-    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie sieht ihr Graph aus, und woran erkennst du sie in einer Tabelle?**\n\n[[Klick]]\n\n| x | [[+]] f(x) = x² |\n| −3 | 9 |\n| −2 | 4 |\n| −1 | 1 |\n| 0 | 0 |\n| 1 | 1 |\n| 2 | 4 |\n| 3 | 9 |\n\n[[Klick]]\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Er ist symmetrisch zur y-Achse, weil zum Beispiel (−2)² = 2² = 4 ist. Sein tiefster Punkt ist der **Scheitel** S = (0 | 0).\n\nBei einer linearen Funktion wächst f(x) bei jedem Schritt um dasselbe k. Bei x² ist das anders:\n\n[[Bild qf-zuwachs]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0\n> In Worten: x kommt höchstens quadriert vor, und die Zahl vor x² ist nicht 0. Der Graph ist eine Parabel.\n\nIn einer Tabelle mit gleich großen x-Schritten erkennst du eine quadratische Funktion daran, dass die Zuwächse selbst gleichmäßig wachsen oder fallen."
+    "titel": "Allgemein: f(x) = a · x² + b · x + c",
+    "text": "**Wie sieht der Graph einer quadratischen Funktion allgemein aus?**\n\n[[Klick]]\n\n[[Bild qf-allg]]\n\n> **Quadratische Funktion**\n> ~ f(x) = a · x² + b · x + c mit a ≠ 0\n> Der Graph ist eine Parabel. Der Scheitel S ist ihr höchster oder tiefster Punkt.\n> Die Parabel ist symmetrisch zur senkrechten Geraden durch den Scheitel (Symmetrieachse).\n\nSetzt man x = 0 ein, bleibt nur c übrig: f(0) = c. Der Graph schneidet die y-Achse also im Punkt (0 | c)."
    },
    {
     "typ": "text",
-    "titel": "Der Parameter a",
-    "text": "Vor x² kann eine Zahl stehen, zum Beispiel 2 · x² oder −x². **Was bewirkt der Parameter a in f(x) = a · x²?**\n\n[[Klick]]\n\n| x | x² | [[+]] 2 · x² | [[++]] 0,5 · x² |\n| 0 | 0 | 0 | 0 |\n| 1 | 1 | 2 | 0,5 |\n| 2 | 4 | 8 | 2 |\n| 3 | 9 | 18 | 4,5 |\n\n[[Klick]]\n\nBei 2 · x² sind alle Werte doppelt so groß wie bei x²: Die Parabel steigt schneller und wird schmaler. Bei 0,5 · x² sind sie halb so groß: Die Parabel wird breiter. Bei −x² dreht sich das Vorzeichen um: Die Parabel ist nach unten offen.\n\n[[Bild qf-a]]\n\n[[Animation qfac]]\n\n> **Der Parameter a**\n> a > 0: nach oben offen. a < 0: nach unten offen.\n> a größer als 1 oder kleiner als −1: schmaler als die Normalparabel. a zwischen −1 und 1: breiter.\n> In Worten: Das Vorzeichen von a entscheidet über die Öffnung, der Betrag von a über die Breite."
+    "titel": "Nullstellen berechnen",
+    "text": "**Wie berechnet man, wo das Wasser landet?** Dort ist die Höhe 0, also h(x) = 0.\n\n[[Klick]]\n\nDas ist eine quadratische Gleichung mit a = −0,5, b = 2 und c = 0:\n\n~ −0,5 · x² + 2 · x = 0\n~ x₁,₂ = [[−2 ± √(2² − 4 · (−0,5) · 0) | 2 · (−0,5)]]\n~ x₁,₂ = [[−2 ± √4 | −1]] = [[−2 ± 2 | −1]]\n~ x₁ = [[−2 + 2 | −1]] = 0\n~ x₂ = [[−2 − 2 | −1]] = 4\n\nBei x₁ = 0 ist die Düse, bei x₂ = 4 landet das Wasser.\n\n> **Nullstellen**\n> ~ f(x) = 0\n> Die Lösungen dieser Gleichung heißen Nullstellen von f. Dort schneidet oder berührt der Graph die x-Achse.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x und schreibst Löse(h(x)=0). Am TI-Nspire (Calculator) schreibst du solve(-0.5x^2+2x=0,x)."
    },
    {
     "typ": "text",
-    "titel": "Der Parameter c",
-    "text": "Jetzt kommt zu x² noch eine Zahl dazu, zum Beispiel x² + 2 oder x² − 3. **Wie verändert c die Parabel in f(x) = a · x² + c?**\n\n[[Klick]]\n\n| x | x² | [[+]] x² + 2 | [[++]] x² − 3 |\n| 0 | 0 | 2 | −3 |\n| 1 | 1 | 3 | −2 |\n| 2 | 4 | 6 | 1 |\n| 3 | 9 | 11 | 6 |\n\n[[Klick]]\n\nJeder Wert ist um 2 größer bzw. um 3 kleiner. Die ganze Parabel wird nach oben bzw. nach unten verschoben, ihre Form bleibt gleich.\n\n[[Bild qf-c]]\n\n> **Der Parameter c**\n> f(x) = a · x² + c hat den Scheitel S = (0 | c).\n> In Worten: c verschiebt die Parabel senkrecht, c > 0 nach oben, c < 0 nach unten. Die Form bestimmt weiterhin a.\n\n**Achtung bei den Namen:** In Maturaaufgaben zu Potenzfunktionen heißt die Verschiebung oft b, also f(x) = a · x² + b. Gemeint ist dasselbe: der Funktionswert bei x = 0."
+    "titel": "Scheitelformel",
+    "text": "**Wie berechnet man den Scheitel von f(x) = a · x² + b · x + c?**\n\n[[Klick]]\n\n[[Bild qf-mitte]]\n\n> **Scheitelformel**\n> ~ xₛ = −[[b | 2 · a]]\n> ~ yₛ = f(xₛ)\n\n**Warum?** Teilt man den Bruch in der großen Lösungsformel auf, dann steht die Formel schon da:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nVon −[[b | 2 · a]] geht es gleich weit nach links und nach rechts zu den Nullstellen. Der Scheitel liegt genau in der Mitte."
+   },
+   {
+    "typ": "text",
+    "titel": "Den Scheitel berechnen",
+    "text": "**Wo ist der höchste Punkt des Springbrunnens h(x) = −0,5 · x² + 2 · x?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nHier ist a = −0,5 und b = 2:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n~ yₛ = h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2).\n\n**Wo liegt der Scheitel von f(x) = 2 · x² − 8 · x + 3?**\n\n[[Klick]]\n\nHier ist a = 2 und b = −8:\n\n~ xₛ = −[[−8 | 2 · 2]] = [[8 | 4]] = 2\n~ yₛ = f(2) = 2 · 2² − 8 · 2 + 3 = 8 − 16 + 3 = −5\n\nDer Scheitel ist S = (2 | −5).\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du f(x):=2x^2-8x+3, Extremum(f) liefert (2, −5). Am TI-Nspire zeichnest du den Graphen und wählst Menü, Graph analysieren, Minimum."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Die Parameter a und c",
+    "titel": "Übung 1: Nullstellen und Scheitel",
     "aufgaben": [
+     "m3-qf4-nullst",
+     "m3-qf2-s",
+     "m3-qf4-buch"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Die Normalparabel f(x) = x²",
+    "text": "Die einfachste quadratische Funktion ist f(x) = x². **Wie ändert sich der Funktionswert, wenn man x verdoppelt, verdreifacht oder vervierfacht?**\n\n[[Klick]]\n\n[[Bild qf-faktor]]\n\nDoppeltes x, vierfacher Funktionswert. Dreifaches x, neunfacher Funktionswert. Der Faktor wird also mitquadriert:\n\n~ f(2 · x) = (2 · x)² = 4 · x²\n~ f(3 · x) = (3 · x)² = 9 · x²\n\n[[Bild qf-normal]]\n\nDer Graph heißt **Normalparabel**. Ihr Scheitel ist (0 | 0). Sie ist symmetrisch zur 2. Achse (y-Achse), zum Beispiel ist (−2)² = 2² = 4."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Was bewirken a, b und c?",
+    "text": "Verändere die drei Parameter in f(x) = a · x² + b · x + c. **Was passiert mit der Parabel?**\n\n[[Animation qfabc]]\n\n[[Klick]]\n\n> **Wirkung von a, b und c**\n> | Parameter | Wirkung auf den Graphen |\n> | a > 0 | Die Parabel ist nach oben offen. |\n> | a < 0 | Die Parabel ist nach unten offen. |\n> | a ändern | Je weiter a von 0 weg ist, desto schmaler ist die Parabel. |\n> | b = 0 | Der Graph ist symmetrisch zur 2. Achse (y-Achse), der Scheitel ist S = (0 | c). |\n> | b ändern | Der Scheitel wandert nach links oder rechts und dabei nach oben oder unten. |\n> | c ändern | Die Parabel wird nach oben oder unten verschoben. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Wie viele Nullstellen?",
+    "text": "Hier siehst du die Parabel f(x) = x² − 4 · x + c. **Verändere c. Wann hat die Parabel zwei Nullstellen, wann nur eine und wann keine?**\n\n[[Animation qfanzahl]]\n\n[[Klick]]\n\nDie Anzahl der Nullstellen erkennst du an der Diskriminante D = b² − 4 · a · c, der Zahl unter der Wurzel. Hier ist immer a = 1 und b = −4:\n\n~ c = 3: D = 16 − 12 = 4\n~ c = 4: D = 16 − 16 = 0\n~ c = 5: D = 16 − 20 = −4\n\n> **Diskriminante und Graph**\n> | D | Graph |\n> | D > 0 | zwei Nullstellen, der Graph schneidet die x-Achse zweimal |\n> | D = 0 | eine Nullstelle, der Scheitel liegt auf der x-Achse |\n> | D < 0 | keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse |"
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 2: Parameter und Diskriminante",
+    "aufgaben": [
+     "m3-qf1-zeichnen",
      "m3-qf1-zuord",
-     "m3-qf1-tabelle",
-     "m3-qf1-luecke",
-     "m3-qf1-ablesen"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Scheitel und Symmetrieachse",
-    "text": "Zurück zum Springbrunnen mit h(x) = −0,5 · x² + 2 · x. Hier kommt auch ein Glied mit x vor, der Scheitel liegt nicht auf der y-Achse. **Wie findest du den höchsten Punkt, ohne eine lange Tabelle zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-scheitel]]\n\nDas Wasser ist bei x = 0 und bei x = 4 auf der Höhe 0. Weil die Parabel symmetrisch ist, liegt der Scheitel genau in der Mitte:\n\n~ xₛ = [[0 + 4 | 2]] = 2\n~ h(2) = −0,5 · 2² + 2 · 2 = 2\n\nDer Scheitel ist S = (2 | 2), die Symmetrieachse ist die senkrechte Gerade x = 2.\n\n> **Scheitel mit Symmetrie**\n> Der Scheitel liegt in der Mitte zwischen zwei Stellen mit gleichem Funktionswert.\n> In Worten: Zwei Stellen mit gleicher Höhe suchen, die Mitte nehmen und einsetzen.\n\nFür eine Formel nimmst du die zwei Stellen, an denen f(x) = a · x² + b · x + c den Wert c hat. Das Herausheben kennst du von den quadratischen Gleichungen:\n\n~ a · x² + b · x + c = c | − c\n~ a · x² + b · x = 0\n~ x · (a · x + b) = 0\n~ x₁ = 0, x₂ = −[[b | a]]\n\nDie Mitte von 0 und −[[b | a]] ist die Hälfte davon:\n\n> **Scheitelformel**\n> xₛ = −[[b | 2 · a]] und yₛ = f(xₛ)\n> In Worten: Die x-Koordinate des Scheitels ist −b durch 2a. Die y-Koordinate bekommst du durch Einsetzen.\n\nBeim Springbrunnen ist a = −0,5 und b = 2, das ergibt wie oben:\n\n~ xₛ = −[[2 | 2 · (−0,5)]] = −[[2 | −1]] = 2\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(x):=-0.5x^2+2x. Löse(h(x)=0) liefert {x = 0, x = 4}, die Mitte ist 2, und h(2) liefert 2. Als Schnelltrick zeigt Extremum(h) den Scheitel (2, 2) direkt. Im TI-Nspire (Calculator) schreibst du Define h(x)=-0.5x^2+2x, dann solve(h(x)=0,x) und h(2). In der Graphs-Applikation findest du den Scheitel unter Menü, Graph analysieren, Maximum (bei einer nach oben offenen Parabel Minimum)."
-   },
-   {
-    "typ": "text",
-    "titel": "Der Parameter b",
-    "text": "In f(x) = a · x² + b · x + c gibt es noch den Parameter b. **Was passiert mit der Parabel, wenn du b veränderst?**\n\n[[Klick]]\n\n[[Animation qfabc]]\n\nSetz x = 0 ein: f(0) = a · 0² + b · 0 + c = c. Der Punkt (0 | c) liegt also immer auf der Parabel, egal wie a und b gewählt sind. Ändert sich b, wandert der Scheitel nach links oder rechts und dabei auch nach oben oder unten. Öffnung und Breite bleiben gleich, die bestimmt a.\n\n| Parameter | am Graphen |\n| a | Öffnung (Vorzeichen) und Breite |\n| b | Lage des Scheitels links oder rechts der y-Achse |\n| c | Schnittpunkt mit der y-Achse bei y = c |\n\n> **Die Parameter am Graphen**\n> c = f(0): Dort schneidet die Parabel die y-Achse.\n> b = 0: Der Scheitel liegt auf der y-Achse. Sonst liegt er links oder rechts davon.\n> In Worten: c liest du an der y-Achse ab, das Vorzeichen von a an der Öffnung, die Lage des Scheitels hängt von a und b ab.\n\n**Kurz nachgedacht:** Eine nach oben offene Parabel hat ihren Scheitel rechts von der y-Achse. Welches Vorzeichen hat b?\n\n[[Klick]]\n\nEs gilt xₛ = −[[b | 2 · a]] > 0 und a > 0. Das geht nur, wenn b negativ ist, so wie bei f(x) = x² − 4 · x + 3 mit dem Scheitel (2 | −1). Liegt der Scheitel rechts der y-Achse, haben a und b verschiedene Vorzeichen, liegt er links, haben sie dasselbe Vorzeichen."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 2: Scheitel und Parameter",
-    "aufgaben": [
-     "m3-qf2-scheitel",
-     "m3-qf2-brunnen",
      "m3-qf2-vorzeichen",
-     "m3-qf2-2aus5"
+     "m3-qf4-anzahl",
+     "m3-qf5-param"
     ]
    },
    {
     "typ": "text",
-    "titel": "Parameter aus Punkten bestimmen",
-    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht.\n\n[[Bild qf-bogen]]\n\n**Wie lautet die Funktionsgleichung des Bogens, und wie breit ist er in 4 m Höhe?**\n\n[[Klick]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0 und f(x) = a · x² + c. Der Scheitel (0 | 10) liefert c = 10. Der rechte Fußpunkt (20 | 0) liefert a:\n\n~ a · 20² + 10 = 0\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDer Bogen hat die Gleichung f(x) = −0,025 · x² + 10. In 4 m Höhe gilt f(x) = 4:\n\n~ −0,025 · x² + 10 = 4 | − 10\n~ −0,025 · x² = −6 | : (−0,025)\n~ x² = 240 | ±√\n~ x₁ ≈ −15,49, x₂ ≈ 15,49\n\n[[Bild qf-l-bogen]]\n\nIn 4 m Höhe ist der Bogen 2 · 15,49 ≈ 31 m breit.\n\n> **Parameter bestimmen**\n> Jeder bekannte Punkt liefert eine Gleichung: Koordinaten in f(x) einsetzen.\n> In Worten: Du brauchst so viele Punkte, wie Parameter unbekannt sind. Für a · x² + c sind das zwei.\n\n**Mit Technologie:** In GeoGebra (CAS) schreibst du f(x):=a*x^2+c und dann Löse({f(0)=10, f(20)=0},{a,c}). Im TI-Nspire (Calculator) lautet der Befehl solve(c=10 and a*20^2+c=0,{a,c}). So kannst du auch a · x² + b · x + c aus drei Punkten bestimmen, mit drei Gleichungen."
+    "titel": "Funktionsgleichung aus Punkten",
+    "text": "**Eine Parabel geht durch (0 | 3), (1 | 0) und (4 | 3). Wie lautet ihre Gleichung?**\n\n[[Klick]]\n\nDer Weg ist derselbe wie bei den linearen Funktionen: Ansatz, Punkte einsetzen, Gleichungssystem lösen. Gesucht sind drei Parameter, also braucht man drei Punkte. Man setzt sie in f(x) = a · x² + b · x + c ein:\n\n~ I: c = 3\n~ II: a + b + c = 0\n~ III: 16a + 4b + c = 3\n\nc = 3 in II und III einsetzen:\n\n~ II: a + b = −3\n~ III: 16a + 4b = 0 | : 4\n\nDie dritte Gleichung heißt jetzt 4a + b = 0. Zieht man II davon ab, fällt b weg:\n\n~ 3a = 3 | : 3\n~ a = 1\n\na = 1 in II einsetzen:\n\n~ 1 + b = −3 | − 1\n~ b = −4\n\nAlso ist f(x) = x² − 4 · x + 3.\n\n**Mit Technologie:** Löse({c=3, a+b+c=0, 16a+4b+c=3}, {a, b, c}) in GeoGebra (CAS) oder solve(c=3 and a+b+c=0 and 16a+4b+c=3, {a,b,c}) am TI-Nspire."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 3: Funktionsgleichungen aufstellen",
+    "titel": "Übung 3: Funktionsgleichung aufstellen",
     "aufgaben": [
-     "m3-qf3-punkte",
-     "m3-qf3-tunnel",
-     "m3-qf3-kugel"
+     "m3-qf1-ablesen",
+     "m3-qf3-zwei",
+     "m3-qf3-drei"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-ueberblick]]\n\n> **Quadratische Funktion**\n> f(x) = a · x² + b · x + c mit a ≠ 0, der Graph ist eine Parabel.\n> Scheitel: xₛ = −[[b | 2 · a]], yₛ = f(xₛ). Die Symmetrieachse ist die senkrechte Gerade durch den Scheitel.\n\n| Parameter | Wirkung |\n| a > 0 bzw. a < 0 | nach oben bzw. nach unten offen |\n| a größer als 1 oder kleiner als −1 | schmaler als die Normalparabel |\n| a zwischen −1 und 1 | breiter als die Normalparabel |\n| b = 0 | Scheitel auf der y-Achse |\n| c | Schnittpunkt mit der y-Achse, denn f(0) = c |\n\nDer Scheitel liegt immer in der Mitte zwischen zwei Stellen mit gleichem Funktionswert. Parameter bestimmst du, indem du bekannte Punkte einsetzt."
+    "text": "[[Bild qf-mitte]]\n\n| Parameter | Wirkung |\n| a | a > 0 nach oben offen, a < 0 nach unten offen; je weiter weg von 0, desto schmaler |\n| b | b = 0: symmetrisch zur 2. Achse (y-Achse), sonst liegt der Scheitel links oder rechts davon |\n| c | Schnittpunkt (0 | c) mit der y-Achse, denn f(0) = c |\n\n| Aufgabe | Vorgehen |\n| Nullstellen | f(x) = 0 setzen und lösen |\n| Scheitel | xₛ mit der Scheitelformel berechnen, dann yₛ = f(xₛ) |\n| Anzahl der Nullstellen | Vorzeichen von D = b² − 4 · a · c ansehen |\n| Gleichung | Ansatz, bekannte Punkte einsetzen, a, b und c berechnen |\n\n**Typische Fehler:** In xₛ = −[[b | 2 · a]] das Minus vergessen, wenn b negativ ist. Beim Einsetzen negativer Zahlen die Klammer vergessen: (−3)² = 9. Bei der Diskriminante ein negatives c ohne Klammer einsetzen: Für f(x) = x² + x − 6 ist D = 1² − 4 · 1 · (−6) = 25."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-qf-st-zuord",
-     "m3-qf-st-luecke",
      "m3-qf-st-scheitel",
-     "m3-qf-st-feuer"
+     "m3-qf-st2-anzahl",
+     "m3-qf-st2-luecke"
     ]
    }
   ]
@@ -2273,81 +2306,68 @@
  {
   "id": "v-m3-qf-null",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Nullstellen auch mit der großen Lösungsformel, die Scheitelstelle −b : (2a) als Mitte der großen Formel.",
-  "titel": "Quadratische Funktionen: Nullstellen und Anwendungen",
-  "beschr": "Tim springt vom 3-m-Brett: Nullstellen berechnen und im Kontext deuten, Anzahl der Nullstellen mit der Diskriminante, Parameter für genau eine Nullstelle, Schnittpunkte von Parabel und Gerade, größte Fläche und größter Gewinn mit dem Scheitel (FA 4.3, FA 4.4, FA 1.5). Etwa 45 Minuten.",
+  "v": 4,
+  "neu": "Fassung 4: Reiner Anwendungspfad: 3-m-Brett, Torbogen und Golfball, dazu gemischte Übungen. Nullstellen und Diskriminante sind jetzt im Lernpfad „Graph, Scheitel und Nullstellen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.",
+  "titel": "Quadratische Funktionen: Anwendungen",
+  "beschr": "Sprung vom 3-m-Brett, Torbogen und Golfball am Hang: Nullstellen, Scheitel, Funktionsgleichung und Schnittpunkte im Kontext berechnen und deuten (FA 1.5, FA 3.2, FA 4.3, FA 4.4). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
-    "titel": "Worum geht es?",
-    "text": "Tim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) ≈ 3 + 2 · t − 5 · t² (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein?**\n\n[[Klick]]\n\n[[Animation qfsprung]]\n\n| t in s | h(t) in m |\n| 0 | 3 |\n| 0,2 | 3,2 |\n| 0,4 | 3 |\n| 0,6 | 2,4 |\n| 0,8 | 1,4 |\n| 1 | 0 |\n\nNach 1 s ist Tim auf der Höhe 0, also an der Wasseroberfläche. Gesucht war eine Stelle mit h(t) = 0, eine **Nullstelle**.\n\nIn diesem Lernpfad lernst du, wie du Nullstellen berechnest, wie dir die Diskriminante ihre Anzahl verrät und wie du mit quadratischen Funktionen Schnittpunkte und größte Werte findest."
-   },
-   {
-    "typ": "text",
-    "titel": "Nullstellen berechnen",
-    "text": "Nicht immer hilft eine Tabelle. **Wie berechnest du die Nullstellen von h(t) = 3 + 2 · t − 5 · t²?**\n\n[[Klick]]\n\nDu setzt h(t) = 0 und löst die quadratische Gleichung, zum Beispiel mit der kleinen Lösungsformel:\n\n~ −5 · t² + 2 · t + 3 = 0 | : (−5)\n~ t² − 0,4 · t − 0,6 = 0\n~ t₁,₂ = 0,2 ± √(0,04 + 0,6)\n~ t₁,₂ = 0,2 ± 0,8\n~ t₁ = 1, t₂ = −0,6\n\nMit der großen Lösungsformel geht es ohne Dividieren, hier mit a = −5, b = 2 und c = 3:\n\n~ t₁,₂ = [[−2 ± √(4 + 60) | −10]] = [[−2 ± 8 | −10]]\n~ t₁ = [[−2 − 8 | −10]] = 1, t₂ = [[−2 + 8 | −10]] = −0,6\n\nTim taucht nach 1 s ein. Die zweite Nullstelle t = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.\n\n> **Nullstellen**\n> Die Nullstellen von f sind die Lösungen der Gleichung f(x) = 0.\n> In Worten: An den Nullstellen schneidet oder berührt der Graph die x-Achse, die Punkte heißen (x | 0).\n\nDer Scheitel liegt genau in der Mitte zwischen den Nullstellen: tₛ = [[−0,6 + 1 | 2]] = 0,2 und h(0,2) = 3,2. Tim ist nach 0,2 s am höchsten, 3,2 m über dem Wasser.\n\nDie große Formel zeigt diese Mitte sofort, wenn du den Bruch aufteilst:\n\n~ x₁,₂ = −[[b | 2 · a]] ± [[√(b² − 4 · a · c) | 2 · a]]\n\nDer erste Teil ist die Scheitelstelle, hier mit a = −5 und b = 2:\n\n~ xₛ = −[[b | 2 · a]] = −[[2 | −10]] = 0,2\n\nDie beiden Nullstellen liegen gleich weit links und rechts davon.\n\n| Funktion | [[+]] schnellster Weg zu den Nullstellen |\n| f(x) = x² − 9 (kein Glied mit x) | x² = 9, also x = ±3 |\n| f(x) = x² − 5 · x (keine Zahl ohne x) | x herausheben: x · (x − 5) = 0, also x = 0 oder x = 5 |\n| f(x) = x² − x − 6 (alle Glieder) | Lösungsformel: x = 3 oder x = −2 |\n\n[[Klick]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du h(t):=3+2t-5t^2 und schreibst Löse(h(t)=0). Das liefert {t = −0.6, t = 1}. Im Grafik-Fenster zeigt Nullstelle(h) die Punkte direkt. Im TI-Nspire (Calculator) schreibst du Define h(t)=3+2t-5t^2 und solve(h(t)=0,t). In der Graphs-Applikation findest du sie unter Menü, Graph analysieren, Nullstelle."
-   },
-   {
-    "typ": "text",
-    "titel": "Wie viele Nullstellen?",
-    "text": "Eine Parabel kann die x-Achse zweimal schneiden, sie nur berühren oder gar nicht treffen. **Wie erkennst du die Anzahl der Nullstellen, ohne fertig zu rechnen?**\n\n[[Klick]]\n\n[[Bild qf-drei]]\n\nEntscheidend ist die Zahl unter der Wurzel, die **Diskriminante** D. Du kennst sie aus dem Lernpfad „Lösungsfälle und Parameter“. Dort hat sie die Lösungen einer Gleichung gezählt, hier zählt sie die Schnittpunkte mit der x-Achse.\n\n| Funktion | [[+]] Diskriminante und Nullstellen |\n| x² − 4 · x + 3 | D = (−2)² − 3 = 1 > 0: zwei Nullstellen, 1 und 3 |\n| x² − 4 · x + 4 | D = 4 − 4 = 0: eine Nullstelle, 2 |\n| x² − 4 · x + 5 | D = 4 − 5 = −1 < 0: keine Nullstelle |\n\n[[Klick]]\n\n> **Diskriminante und Graph**\n> D > 0: zwei Nullstellen, der Graph schneidet die x-Achse zweimal.\n> D = 0: eine Nullstelle, der Scheitel liegt auf der x-Achse.\n> D < 0: keine Nullstelle, der Graph liegt ganz über oder ganz unter der x-Achse.\n> In Worten: Die Diskriminante verrät, wie oft die Parabel die x-Achse trifft.\n\nProbier es aus: Verändere a, b und c und beobachte D und die Nullstellen. Die Animation verwendet die große Formel D = b² − 4ac, das Vorzeichen von D ist bei beiden Formeln gleich.\n\n[[Animation parabel]]\n\nAm Graphen geht es auch ohne Rechnung: Ist die Parabel nach oben offen und liegt ihr Scheitel unter der x-Achse, gibt es zwei Nullstellen. Liegt der Scheitel darüber, gibt es keine."
+    "titel": "Der Sprung vom 3-m-Brett",
+    "text": "Jetzt wendest du alles an, was du über quadratische Funktionen weißt.\n\nTim springt im Freibad vom 3-m-Brett. Er stößt sich nach oben ab, für seine Höhe über dem Wasser gilt h(t) = −5 · t² + 2 · t + 3 (t in s, h(t) in m). **Wann taucht Tim ins Wasser ein, und wie hoch ist er höchstens?**\n\n[[Klick]]\n\n[[Animation qfsprung]]\n\n[[Bild qf-null-ueberblick]]\n\nBeim Eintauchen ist die Höhe 0, also h(t) = 0. Hier ist a = −5, b = 2 und c = 3:\n\n~ −5 · t² + 2 · t + 3 = 0\n~ t₁,₂ = [[−2 ± √(2² − 4 · (−5) · 3) | 2 · (−5)]]\n~ t₁,₂ = [[−2 ± √64 | −10]] = [[−2 ± 8 | −10]]\n~ t₁ = [[−2 + 8 | −10]] = −0,6\n~ t₂ = [[−2 − 8 | −10]] = 1\n\nTim taucht nach 1 s ein. Die Lösung t₁ = −0,6 liegt vor dem Absprung, sie passt nicht zum Kontext.\n\n[[Klick]]\n\nDie größte Höhe hat Tim im Scheitel:\n\n~ tₛ = −[[2 | 2 · (−5)]] = [[2 | 10]] = 0,2\n~ h(0,2) = −5 · 0,2² + 2 · 0,2 + 3 = 3,2\n\nNach 0,2 s ist Tim am höchsten, 3,2 m über dem Wasser."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 1: Nullstellen und Diskriminante",
+    "titel": "Übung 1: Springen und Spritzen",
     "aufgaben": [
-     "m3-qf4-null",
-     "m3-qf4-anzahl",
-     "m3-qf4-zuord",
-     "m3-qf4-turm"
+     "m3-qf4-turm",
+     "m3-qf2-brunnen"
     ]
    },
    {
     "typ": "text",
-    "titel": "Parameter und Nullstellen",
-    "text": "Gegeben ist f(x) = x² + 2 · x + c. **Für welche Werte von c hat f zwei, eine oder keine Nullstelle?**\n\n[[Klick]]\n\nMit der kleinen Lösungsformel (p = 2, q = c) ist die Diskriminante:\n\n~ D = 1² − c = 1 − c\n\n| c | [[+]] Diskriminante | [[++]] Nullstellen |\n| c < 1 | D > 0 | zwei |\n| c = 1 | D = 0 | eine, x = −1 |\n| c > 1 | D < 0 | keine |\n\n[[Klick]]\n\n[[Bild qf-cparam]]\n\nAm Graphen ist das gut zu sehen: c verschiebt die Parabel nach oben oder unten. Bei c = 1 berührt der Scheitel (−1 | 0) gerade die x-Achse.\n\n> **Parameter bestimmen**\n> Für genau eine Nullstelle setzt du D = 0 und löst nach dem Parameter.\n> In Worten: Die Grenze zwischen zwei und keiner Nullstelle ist der Fall, in dem der Scheitel auf der x-Achse liegt."
-   },
-   {
-    "typ": "text",
-    "titel": "Parabel und Gerade",
-    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m).\n\n[[Bild qf-hang]]\n\n**Wo landet der Ball am Hang?**\n\n[[Klick]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt du h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0 | · (−20)\n~ x² − 16 · x = 0\n~ x · (x − 16) = 0\n~ x₁ = 0, x₂ = 16\n\nx = 0 ist der Abschlag. Der Ball landet bei x = 16 in der Höhe g(16) = 3,2 m, also im Punkt (16 | 3,2).\n\n[[Bild qf-l-hang]]\n\nWie viele Schnittpunkte eine Parabel mit einer Geraden hat, verrät wieder die Diskriminante der Gleichung f(x) = g(x):\n\n[[Bild qf-geraden]]\n\n| Gerade g(x) | [[+]] Gleichung x² = g(x) und Schnittpunkte |\n| 2 · x + 3 | x² − 2 · x − 3 = 0, D = 4 > 0: zwei Schnittpunkte, bei x = −1 und x = 3 |\n| 2 · x − 1 | x² − 2 · x + 1 = 0, D = 0: ein Berührpunkt bei x = 1, die Gerade ist eine Tangente |\n| 2 · x − 2 | x² − 2 · x + 2 = 0, D = −1 < 0: kein Schnittpunkt |\n\n[[Klick]]\n\n> **Schnittpunkte von Parabel und Gerade**\n> Setze f(x) = g(x), bring alles auf eine Seite und löse die quadratische Gleichung. Die y-Koordinate bekommst du durch Einsetzen.\n> In Worten: D > 0 zwei Schnittpunkte, D = 0 ein Berührpunkt (die Gerade ist eine Tangente), D < 0 kein Schnittpunkt.\n\n**Mit Technologie:** In GeoGebra (CAS) liefert Löse(h(x)=g(x)) die Stellen {x = 0, x = 16}, im Grafik-Fenster zeigt Schneide(h, g) die Punkte. Im TI-Nspire schreibst du solve(h(x)=g(x),x), in der Graphs-Applikation findest du die Punkte unter Menü, Graph analysieren, Schnittpunkt."
+    "titel": "Der Torbogen",
+    "text": "Ein Torbogen hat die Form einer Parabel. Er ist unten 40 m breit und in der Mitte 10 m hoch. Das Koordinatensystem liegt so, dass die y-Achse durch die Mitte geht. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild qf-bogen]]\n\nDer Scheitel liegt auf der y-Achse, also ist b = 0:\n\n~ f(x) = a · x² + c\n\nBekannt sind die Punkte (0 | 10) und (20 | 0):\n\n~ I: a · 0² + c = 10\n~ II: a · 20² + c = 0\n\nAus I folgt c = 10. In II einsetzen:\n\n~ 400 · a + 10 = 0 | − 10\n~ 400 · a = −10 | : 400\n~ a = −0,025\n\nDie Funktionsgleichung ist f(x) = −0,025 · x² + 10."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Parameter und Schnittpunkte",
+    "titel": "Übung 2: Bögen",
     "aufgaben": [
-     "m3-qf5-param",
-     "m3-qf5-schnitt",
-     "m3-qf5-luecke",
+     "m3-qf3-tunnel"
+    ]
+   },
+   {
+    "typ": "text",
+    "titel": "Der Golfball am Hang",
+    "text": "Ein Golfball wird am Fuß eines Hangs abgeschlagen. Seine Flugbahn ist h(x) = −0,05 · x² + x, der Hang steigt gleichmäßig an: g(x) = 0,2 · x (x waagrechte Entfernung, Höhen in m). **Wo landet der Ball am Hang?**\n\n[[Klick]]\n\n[[Bild qf-l-hang]]\n\nIm Schnittpunkt sind beide Höhen gleich, also setzt man h(x) = g(x):\n\n~ −0,05 · x² + x = 0,2 · x | − 0,2 · x\n~ −0,05 · x² + 0,8 · x = 0\n~ x · (−0,05 · x + 0,8) = 0\n\nx₁ = 0 ist der Abschlag. Die Klammer ergibt:\n\n~ −0,05 · x + 0,8 = 0 | − 0,8\n~ −0,05 · x = −0,8 | : (−0,05)\n~ x₂ = 16\n\nDie Höhe erhält man durch Einsetzen: g(16) = 0,2 · 16 = 3,2. Der Ball landet im Punkt (16 | 3,2).\n\n> **Schnittpunkte von zwei Graphen**\n> ~ f(x) = g(x)\n> Gleichung lösen, dann x einsetzen und die y-Koordinate berechnen.\n\n**Mit Technologie:** Löse(h(x)=g(x)) in GeoGebra (CAS) oder solve(h(x)=g(x),x) am TI-Nspire."
+   },
+   {
+    "typ": "aufgaben",
+    "titel": "Übung 3: Schnittpunkte",
+    "aufgaben": [
+     "m3-qf5-schnittp",
      "m3-qf5-hang"
     ]
    },
    {
-    "typ": "text",
-    "titel": "Größter Wert: das Gehege an der Mauer",
-    "text": "Für Hühner soll an einer Mauer ein rechteckiges Gehege entstehen. Es gibt 40 m Zaun, an der Mauer braucht man keinen.\n\n[[Bild qf-mauer]]\n\n**Wie lang müssen die Seiten sein, damit das Gehege möglichst groß wird?**\n\n[[Klick]]\n\nSind die beiden Seiten quer zur Mauer je x Meter lang, bleiben für die Seite parallel zur Mauer 40 − 2 · x Meter. Die Fläche ist\n\n~ A(x) = x · (40 − 2 · x) = −2 · x² + 40 · x\n\nDas ist eine nach unten offene Parabel, ihr Scheitel ist der höchste Punkt. Die Nullstellen sind x = 0 und x = 20 (dann ist das Gehege nur ein Strich), der Scheitel liegt in der Mitte:\n\n~ xₛ = 10\n~ A(10) = 10 · 20 = 200\n\n[[Bild qf-mauer-graph]]\n\nDie Seiten quer zur Mauer sind 10 m lang, die Seite parallel zur Mauer 20 m. Das Gehege hat dann 200 m².\n\n> **Größter oder kleinster Wert**\n> Der größte Wert einer nach unten offenen Parabel (oder der kleinste einer nach oben offenen) ist die y-Koordinate des Scheitels.\n> In Worten: Größte Fläche, größter Gewinn, größte Höhe: Scheitel suchen."
-   },
-   {
     "typ": "aufgaben",
-    "titel": "Übung 3: Anwendungen",
+    "titel": "Übung 4: Gemischt",
     "aufgaben": [
-     "m3-qf6-mauer",
-     "m3-qf6-gewinn",
-     "m3-qf6-2aus5"
+     "m3-qf3-kugel",
+     "m3-qf4-zuord",
+     "m3-qf-st-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild qf-null-ueberblick]]\n\n> **Nullstellen einer quadratischen Funktion**\n> f(x) = 0 lösen: Wurzelziehen (ohne x-Glied), Herausheben (ohne Zahl) oder Lösungsformel.\n> Der Scheitel liegt in der Mitte zwischen den Nullstellen.\n\n| Diskriminante | Nullstellen und Graph |\n| D > 0 | zwei, der Graph schneidet die x-Achse zweimal |\n| D = 0 | eine, der Scheitel liegt auf der x-Achse |\n| D < 0 | keine, der Graph liegt ganz über oder ganz unter der x-Achse |\n\n| Aufgabe | So gehst du vor |\n| Schnittpunkte mit einer Geraden | f(x) = g(x) setzen und lösen |\n| genau eine Nullstelle | D = 0 setzen und nach dem Parameter lösen |\n| größter oder kleinster Wert | Scheitel berechnen |\n\nPrüfe Lösungen immer im Kontext: Eine negative Zeit oder eine negative Länge passt meistens nicht."
+    "text": "[[Bild qf-null-ueberblick]]\n\n| Frage im Kontext | Rechnung |\n| Wie hoch ist es am Anfang? | f(0) = c ablesen |\n| Wann oder wo ist die Höhe 0? | Nullstellen: f(x) = 0 lösen |\n| Wie hoch ist es höchstens? | Scheitel: xₛ berechnen, dann yₛ = f(xₛ) |\n| Wann oder wo ist die Höhe H? | f(x) = H lösen |\n| Wo treffen einander zwei Graphen? | f(x) = g(x) lösen, dann x einsetzen |\n| Wie lautet die Gleichung? | Koordinatensystem wählen, Punkte einsetzen |\n\n**Typische Fehler:** Lösungen nicht im Kontext prüfen (negative Zeit). Die Scheitelstelle xₛ mit dem größten Wert yₛ verwechseln. Bei Schnittpunkten die y-Koordinate vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m3-qf-st2-anzahl",
-     "m3-qf-st2-luecke",
+     "m3-qf-st-feuer",
      "m3-qf-st2-schnitt",
      "m3-qf-st2-freistoss"
     ]
@@ -2357,78 +2377,73 @@
  {
   "id": "v-m3-ip",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
+  "v": 5,
+  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
-  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
+  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Für das Schulfest wird eine rechteckige Tanzfläche aufgebaut. Sie soll genau 24 m² groß sein. Ist sie x Meter breit, dann ist sie y Meter lang. **Wie hängt die Länge von der Breite ab?**\n\n[[Klick]]\n\n[[Animation iprechteck]]\n\n| Breite x in m | Länge y in m |\n| 1 | 24 |\n| 2 | 12 |\n| 3 | 8 |\n| 4 | 6 |\n| 6 | 4 |\n| 8 | 3 |\n| 12 | 2 |\n\nDas Produkt ist immer gleich: x · y = 24. Also ist y = [[24 | x]]. Je breiter die Tanzfläche, desto kürzer ist sie, und zwar im selben Verhältnis: doppelte Breite, halbe Länge.\n\nSolche Zusammenhänge heißen **indirekt proportional**. In diesem Lernpfad lernst du, wie du sie an Tabelle, Formel und Graph erkennst und wie du mit ihnen rechnest."
+    "text": "Für das Schulfest wird eine rechteckige Tanzfläche aufgebaut. Sie soll genau 24 m² groß sein. Ist sie x Meter breit, dann ist sie y Meter lang. **Wie hängt die Länge von der Breite ab?**\n\n[[Animation iprechteck]]\n\n[[Klick]]\n\nDer Flächeninhalt ist Breite mal Länge, und er bleibt immer gleich:\n\n~ x · y = 24 | : x\n~ y = [[24 | x]]\n\nJe breiter die Tanzfläche ist, desto kürzer ist sie.\n\n**Wie ändert sich die Länge, wenn die Breite verdoppelt oder verdreifacht wird?**\n\n[[Klick]]\n\n[[Bild ip-tab]]\n\nDoppelte Breite, halbe Länge. Dreifache Breite, ein Drittel der Länge. Man sagt: Die Länge ist **indirekt proportional** zur Breite."
    },
    {
     "typ": "text",
-    "titel": "Direkt oder indirekt proportional?",
-    "text": "Direkt proportionale Zusammenhänge kennst du schon, zum Beispiel beim Einkaufen: doppelte Menge, doppelter Preis. **Woran erkennst du an einer Tabelle, ob ein Zusammenhang direkt oder indirekt proportional ist?**\n\n[[Klick]]\n\n[[Bild ip-faktor]]\n\nBei der Tanzfläche gilt: Wird x verdoppelt, dann wird y halbiert. Von x = 2 zu x = 4 sinkt y von 12 auf 6, von x = 4 zu x = 8 noch einmal auf die Hälfte, von 6 auf 3. Wird x verdreifacht (von 1 auf 3), dann wird y durch 3 dividiert (von 24 auf 8).\n\n| direkt proportional | indirekt proportional |\n| x mal 2, dann y mal 2 | x mal 2, dann y durch 2 |\n| y : x bleibt gleich | x · y bleibt gleich |\n| Formel y = k · x | Formel y = a : x |\n| Graph: Gerade durch den Ursprung | Graph: Hyperbel |\n\nProbe in der Tabelle der Tanzfläche: 1 · 24 = 2 · 12 = 3 · 8 = 4 · 6 = 24.\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a eine feste Zahl, a ≠ 0, und x ≠ 0.\n> In Worten: Wird x mit einem Faktor multipliziert, dann wird f(x) durch denselben Faktor dividiert. Das Produkt x · f(x) = a ist immer gleich.\n\nDie Schreibweise a · x⁻¹ zeigt: Die indirekte Proportionalität ist eine **Potenzfunktion** mit der Hochzahl −1, denn x⁻¹ = [[1 | x]]."
+    "titel": "Allgemein: Indirekte Proportionalität",
+    "text": "> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Dabei ist c eine feste Zahl, c ≠ 0 und x ≠ 0.\n> In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = c\n> Kurz schreibt man f(x) ~ [[1 | x]].\n\n[[Klick]]\n\nDer Unterschied zur direkten Proportionalität:\n\n| | direkt | indirekt |\n| Formel | f(x) = k · x | f(x) = [[c | x]] |\n| kurz | f(x) ~ x | f(x) ~ [[1 | x]] |\n| x mal 2 | f(x) mal 2 | f(x) durch 2 |\n| immer gleich | [[f(x) | x]] = k | x · f(x) = c |\n\n[[Klick]]\n\nAuch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:\n\n| Formel | in Worten |\n| t = [[s | v]] | **t ~ [[1 | v]]** (Fahrzeit t, Geschwindigkeit v): Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |\n| I = [[U | R]] | **I ~ [[1 | R]]** (Stromstärke I, Widerstand R): Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Rechnen mit indirekter Proportionalität",
+    "text": "Für eine Radtour brauchst du 3 Stunden, wenn du durchschnittlich 20 km/h fährst. **Wie lange brauchst du mit 15 km/h? Wie schnell musst du fahren, damit du nur 2 Stunden brauchst?**\n\n[[Klick]]\n\n[[Bild ip-radtour]]\n\nJe schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. Die Zeit t ist indirekt proportional zur Geschwindigkeit v:\n\n~ t(v) = [[c | v]]\n\nBekannt ist t(20) = 3. Einsetzen ergibt c:\n\n~ [[c | 20]] = 3 | · 20\n~ c = 60\n\nDie Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.\n\n[[Klick]]\n\n~ t(15) = [[60 | 15]] = 4\n\nMit 15 km/h brauchst du 4 Stunden.\n\n[[Klick]]\n\n~ [[60 | v]] = 2 | · v\n~ 60 = 2 · v | : 2\n~ v = 30\n\nFür 2 Stunden musst du 30 km/h fahren."
+   },
+   {
+    "typ": "text",
+    "titel": "Reicht „je mehr, desto weniger“?",
+    "text": "Auf einer Wertkarte sind 30 € Guthaben. Jeden Tag werden 0,50 € abgebucht. Je mehr Tage vergehen, desto kleiner ist das Guthaben. **Ist es deshalb indirekt proportional zur Anzahl der Tage t? Stell die Funktionsgleichung auf.**\n\n[[Klick]]\n\n~ G(t) = 30 − 0,5 · t\n\nDas ist eine **lineare Funktion** mit k = −0,5 und d = 30. Eine indirekte Proportionalität hätte die Form G(t) = [[c | t]].\n\n[[Klick]]\n\n> **Indirekte Proportionalität erkennen**\n> „Je mehr, desto weniger“ allein reicht nicht. Die Funktionsgleichung muss die Form f(x) = [[c | x]] haben.\n> In einer Tabelle erkennst du das am Produkt: x · f(x) ist immer gleich."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Erkennen und berechnen",
     "aufgaben": [
-     "m3-ip1-tabelle",
      "m3-ip1-erkennen",
-     "m3-ip1-faktor",
-     "m3-ip1-kontext"
+     "m3-ip1-buch",
+     "m3-ip3-spritze"
     ]
    },
    {
     "typ": "text",
     "titel": "Der Graph: eine Hyperbel",
-    "text": "Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn auch negative Zahlen für x erlaubt sind? **Was passiert bei x = 0?**\n\n[[Klick]]\n\n| x | [[+]] f(x) = 6 : x |\n| −6 | −1 |\n| −2 | −3 |\n| −1 | −6 |\n| 1 | 6 |\n| 2 | 3 |\n| 3 | 2 |\n| 6 | 1 |\n\n[[Klick]]\n\nFür x = 0 ist f nicht definiert, denn durch 0 kann man nicht dividieren. Die Definitionsmenge ist darum D = ℝ ∖ {0}, also alle reellen Zahlen ohne 0. Auch f(x) wird nie 0, die Wertemenge ist ebenfalls W = ℝ ∖ {0}. Der Graph besteht aus zwei getrennten Teilen, den **Ästen** der Hyperbel.\n\n[[Bild ip-hyperbel]]\n\nDie Hyperbel schneidet keine der beiden Achsen. Je größer x ist, desto näher kommt f(x) an 0, und je näher x an 0 liegt, desto größer wird der Betrag von f(x). Ist a negativ wie bei g(x) = [[−6 | x]], dann liegen die Äste im 2. und 4. Quadranten.\n\n> **Hyperbel**\n> Der Graph von f(x) = [[a | x]] heißt Hyperbel. Für x = 0 ist f nicht definiert.\n> In Worten: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Die Hyperbel kommt den Achsen beliebig nahe, schneidet sie aber nie. Darum heißen die beiden Achsen **Asymptoten** der Hyperbel.\n\nProbier es aus: Verändere a und beobachte, wo die Äste liegen und wie weit sie vom Ursprung entfernt sind.\n\n[[Animation ipa]]\n\nIn Kontexten wie Längen, Zeiten oder Preisen ist x meistens positiv. Dann brauchst du nur den Ast im 1. Quadranten: Für a > 0 fällt er zuerst steil und dann immer flacher.\n\n**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x. Für x = 0 zeichnen beide nichts."
+    "text": "**Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn x auch negativ sein darf?**\n\n[[Klick]]\n\n[[Bild ip-sechs]]\n\n| x | f(x) |\n| −6 | [[+]] −1 |\n| −3 | [[+]] −2 |\n| −2 | [[+]] −3 |\n| −1 | [[+]] −6 |\n| 0 | [[+]] nicht definiert |\n| 1 | [[+]] 6 |\n| 2 | [[+]] 3 |\n| 3 | [[+]] 2 |\n| 6 | [[+]] 1 |\n\n[[Klick]]\n\nDurch 0 kann man nicht dividieren. Darum gehört 0 nicht zur Definitionsmenge:\n\n~ D = ℝ ∖ {0}\n\nDer Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.\n\n**Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x."
    },
    {
     "typ": "text",
-    "titel": "a bestimmen und deuten",
-    "text": "Der Graph einer Funktion f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie groß ist a?**\n\n[[Klick]]\n\nDu setzt den Punkt ein: 1,5 = [[a | 4]]. Multiplizieren mit 4 ergibt a = 4 · 1,5 = 6. Kurz: a ist das Produkt der beiden Koordinaten.\n\n~ a = x · f(x) = 4 · 1,5 = 6\n\n[[Bild ip-punkt]]\n\nIm Bild ist das Rechteck unter P eingezeichnet: Es hat den Flächeninhalt 4 · 1,5 = 6, also genau a, wie die Tanzfläche. Besonders einfach ist der Punkt an der Stelle 1: f(1) = [[a | 1]] = a. Der Graph geht also immer durch (1 | a), hier durch (1 | 6).\n\nIm Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:\n\n| Kontext und Formel | [[+]] a bedeutet |\n| Tanzfläche: y = 24 : x | Flächeninhalt 24 m² |\n| Fahrt über 120 km: t = 120 : v | Länge der Strecke, 120 km |\n| Bus um 300 € für x Personen: K = 300 : x | Gesamtkosten, 300 € |\n\n[[Klick]]\n\n> **a bestimmen**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).\n\nEin Beispiel aus dem Alltag: Für 100 km brauchst du bei der Geschwindigkeit v (in km/h) die Fahrzeit t(v) = [[100 | v]] Stunden. Fährst du doppelt so schnell, halbiert sich die Fahrzeit."
+    "titel": "Allgemein: Was bewirkt c?",
+    "text": "Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**\n\n[[Animation ipa]]\n\n[[Klick]]\n\n> **Hyperbel**\n> ~ f(x) = [[c | x]]\n> | Eigenschaft | Graph |\n> | c > 0 | Äste im 1. und 3. Quadranten |\n> | c < 0 | Äste im 2. und 4. Quadranten |\n> | je weiter c von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |\n> | x = 1 | Der Graph geht durch (1 | c). |\n> | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |"
+   },
+   {
+    "typ": "text",
+    "titel": "Funktionsgleichung aus einem Punkt",
+    "text": "Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild ip-punkt]]\n\n~ f(4) = 1,5\n~ [[c | 4]] = 1,5 | · 4\n~ c = 6\n\nDie Funktionsgleichung ist f(x) = [[6 | x]].\n\nDas Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau c.\n\n> **c aus einem Punkt**\n> ~ c = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten des Punktes."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Graph und a",
+    "titel": "Übung 2: Graph und c",
     "aufgaben": [
      "m3-ip2-ablesen",
-     "m3-ip2-punkt",
-     "m3-ip2-luecke",
-     "m3-ip2-zuord"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Druck und Volumen",
-    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. **Wie groß ist der Druck, wenn die Luft nur noch 20 ml einnimmt?**\n\n[[Klick]]\n\nBleibt die Temperatur gleich, ist der Druck p indirekt proportional zum Volumen V. Das ist das **Gesetz von Boyle und Mariotte** aus der Physik: p · V bleibt gleich.\n\n~ p · V = 1 · 60 = 60\n~ p(V) = [[60 | V]]\n~ p(20) = [[60 | 20]] = 3\n\nAuf ein Drittel des Volumens zusammengedrückt, hat die Luft den dreifachen Druck, 3 bar.\n\n[[Bild ip-boyle]]\n\nVorsicht: Nicht jeder Zusammenhang nach dem Muster „je mehr, desto weniger“ ist indirekt proportional. Ein Wertkartenhandy hat 30 € Guthaben, jeden Tag werden 0,50 € abgebucht. Nach t Tagen ist das Guthaben G(t) = 30 − 0,5 · t.\n\n| t in Tagen | G(t) in € | [[+]] t · G(t) |\n| 10 | 25 | 250 |\n| 20 | 20 | 400 |\n| 30 | 15 | 450 |\n\n[[Klick]]\n\nJe mehr Tage, desto weniger Guthaben, aber das Produkt ändert sich: Bei doppelt so vielen Tagen ist das Guthaben nicht halb so groß. G ist eine lineare Funktion.\n\n> **Indirekt proportional prüfen**\n> Prüfe in der Tabelle, ob das Produkt x · y für alle Wertepaare gleich ist.\n> In Worten: „Je mehr, desto weniger“ reicht nicht. Doppelt so viel muss genau halb so viel ergeben."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Anwendungen",
-    "aufgaben": [
-     "m3-ip3-spritze",
-     "m3-ip3-pumpen",
-     "m3-ip3-prozent",
-     "m3-ip3-2aus5"
+     "m3-ip2-luecke"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a ≠ 0 und x ≠ 0.\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich. Der Graph ist eine Hyperbel.\n\n| Frage | So gehst du vor |\n| Ist eine Tabelle indirekt proportional? | x · y für alle Wertepaare berechnen: immer gleich? |\n| a gesucht | a = x · f(x) mit einem Punkt, oder a = f(1) |\n| Wie ändert sich f(x), wenn x mit k multipliziert wird? | f(x) wird durch k dividiert |\n| Wo liegen die Äste? | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |\n| Asymptoten | die beiden Achsen: Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie |\n| Definitionsmenge | D = ℝ ∖ {0}, denn durch 0 kann man nicht dividieren |\n\nIm Kontext ist a die feste Gesamtgröße, zum Beispiel eine Fläche, eine Strecke oder ein Gesamtpreis."
+    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Kurz: f(x) ~ [[1 | x]]\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = c ist für jeden Punkt gleich.\n\n| Aufgabe | Vorgehen |\n| Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |\n| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, c berechnen |\n| Lage der Äste | c > 0: 1. und 3. Quadrant, c < 0: 2. und 4. Quadrant |\n| Definitionsmenge | D = ℝ ∖ {0} |\n\n**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-ip-st-erkennen",
-     "m3-ip-st-graph",
-     "m3-ip-st-luecke",
      "m3-ip-st-becken"
     ]
    }
@@ -2437,20 +2452,25 @@
  {
   "id": "v-m3-pot",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "v": 5,
+  "neu": "Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Für einen Schneemann rollst du drei Kugeln mit den Radien 1 dm, 2 dm und 3 dm. **Braucht die Kugel mit dem doppelten Radius doppelt so viel Schnee?**\n\n[[Klick]]\n\n[[Bild pot-schnee]]\n\nFür das Volumen einer Kugel gilt (r in dm, V in Liter):\n\n~ V(r) = [[4 | 3]] · π · r³ ≈ 4,19 · r³\n\n| r in dm | V(r) in l |\n| 1 | 4,2 |\n| 2 | 33,5 |\n| 3 | 113,1 |\n| 4 | 268,1 |\n\nDoppelter Radius heißt nicht doppelt so viel Schnee, sondern 2³ = 8-mal so viel: 33,5 : 4,19 ≈ 8. Dreifacher Radius ergibt 3³ = 27-mal so viel.\n\nFunktionen wie V(r) = 4,19 · r³ heißen **Potenzfunktionen**: Die Variable steht in einer Potenz mit fester Hochzahl. In diesem Lernpfad lernst du ihre Graphen kennen, die Wirkung der Parameter a und b, und wie du Formeln mit mehreren Größen wie F = [[m · v² | r]] als Funktionen liest."
+    "text": "Für einen Schneemann rollst du drei Kugeln mit den Radien 1 dm, 2 dm und 3 dm. **Braucht die Kugel mit dem doppelten Radius doppelt so viel Schnee?**\n\n[[Bild pot-schnee]]\n\n[[Klick]]\n\nFür das Volumen einer Kugel gilt (r in dm, V in Liter):\n\n~ V(r) = [[4 | 3]] · π · r³ ≈ 4,19 · r³\n\n[[Klick]]\n\n[[Bild pot-tab]]\n\nNein. Der Radius kommt in der Formel hoch 3 vor. Darum gilt:\n\n~ 2³ = 2 · 2 · 2 = 8\n~ 3³ = 3 · 3 · 3 = 27\n\nJe größer der Radius ist, desto größer ist das Volumen. Doppelter Radius, achtfaches Volumen. Dreifacher Radius, 27-faches Volumen. Kurz: V(r) ~ r³"
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Potenzfunktion",
+    "text": "> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Dabei ist z eine feste Hochzahl: eine ganze Zahl ungleich 0 oder [[1 | 2]].\n> In Worten: Wird x mit k multipliziert, dann wird f(x) mit kᶻ multipliziert.\n\n[[Klick]]\n\nViele Funktionen, die du schon kennst, sind Potenzfunktionen:\n\n| z | Funktion | [[+]] x mal 2 |\n| 2 | a · x² | f(x) mal 2² = 4 |\n| −1 | a · x⁻¹ = [[a | x]] | f(x) mal 2⁻¹ = [[1 | 2]] |\n| ½ | a · √x | f(x) mal √2 ≈ 1,41 |\n\nz = 1 ist die direkte Proportionalität, z = −1 die indirekte Proportionalität."
    },
    {
     "typ": "text",
     "titel": "Hochzahlen und Graphen",
-    "text": "Bei einer Potenzfunktion f(x) = a · xᶻ bestimmt die Hochzahl z die Form des Graphen. Für die Matura sind die ganzen Zahlen außer 0 und z = [[1 | 2]] wichtig. **Wie sehen die Graphen für a = 1 aus?**\n\n[[Klick]]\n\n[[Animation potz]]\n\nZur Erinnerung an die Potenzregeln: x⁻¹ = [[1 | x]], x⁻² = [[1 | x²]] und x[[^1/2]] = √x. Die indirekte Proportionalität aus dem letzten Lernpfad ist also die Potenzfunktion mit z = −1.\n\n[[Bild pot-typen]]\n\n| Hochzahl z | [[+]] Graph und Eigenschaften |\n| 1 | Gerade durch den Ursprung |\n| 2, 4, … (gerade) | U-Form wie eine Parabel, symmetrisch zur y-Achse |\n| 3, 5, … (ungerade) | steigt überall, symmetrisch zum Ursprung |\n| −1, −3, … | zwei Äste im 1. und 3. Quadranten, symmetrisch zum Ursprung |\n| −2, −4, … | zwei Äste über der x-Achse, symmetrisch zur y-Achse |\n| ½ | Wurzelfunktion √x, nur für x ≥ 0 definiert |\n\n[[Klick]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ\n> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].\n> In Worten: Gerade Hochzahl, symmetrisch zur y-Achse. Ungerade Hochzahl, symmetrisch zum Ursprung. Negative Hochzahl, für x = 0 nicht definiert. Für a = 1 geht jeder Graph durch (1 | 1)."
+    "text": "Hier ist a = 1, also f(x) = xᶻ. **Wie verändert die Hochzahl z den Graphen?**\n\n[[Animation potz]]\n\n[[Klick]]\n\nAlle Graphen gehen durch den Punkt (1 | 1), denn 1ᶻ = 1.\n\n[[Klick]]\n\n[[Bild pot-typen]]\n\n**Gerade Hochzahl:** (−2)² = 4 und 2² = 4. Für x und −x kommt derselbe Funktionswert heraus. Der Graph ist symmetrisch zur 2. Achse (y-Achse).\n\n**Ungerade Hochzahl:** (−2)³ = −8 und 2³ = 8. Die Funktionswerte unterscheiden sich nur im Vorzeichen. Der Graph ist symmetrisch zum Ursprung.\n\n**Negative Hochzahl:** x⁻¹ = [[1 | x]] und x⁻² = [[1 | x²]]. Durch 0 kann man nicht dividieren. Der Graph besteht aus zwei Ästen.\n\n**Hochzahl ½:** Das ist die Wurzelfunktion √x. Aus negativen Zahlen kann man in ℝ keine Wurzel ziehen.\n\n[[Klick]]\n\n> **Hochzahl und Graph (a = 1)**\n> | Hochzahl z | Graph |\n> | gerade (2, 4, −2, …) | symmetrisch zur 2. Achse (y-Achse) |\n> | ungerade (1, 3, −1, …) | symmetrisch zum Ursprung |\n> | negativ (−1, −2, …) | zwei Äste, für x = 0 nicht definiert |\n> | [[1 | 2]] | nur für x ≥ 0 definiert |"
    },
    {
     "typ": "aufgaben",
@@ -2458,59 +2478,50 @@
     "aufgaben": [
      "m3-pot1-tabelle",
      "m3-pot1-zuord",
-     "m3-pot1-luecke",
-     "m3-pot1-faktor"
+     "m3-pot1-buchst"
     ]
    },
    {
     "typ": "text",
-    "titel": "Die Parameter a und b",
-    "text": "Oft kommen zur Potenz noch ein Faktor a und eine Zahl b dazu: f(x) = a · xᶻ + b. **Wie verändern a und b den Graphen?**\n\n[[Klick]]\n\n[[Animation potab]]\n\n| Parameter | Wirkung auf den Graphen von xᶻ |\n| a größer als 1 oder kleiner als −1 | gestreckt, steiler |\n| a zwischen −1 und 1 | gestaucht, flacher |\n| a negativ | zusätzlich an der x-Achse gespiegelt |\n| b positiv | um b nach oben verschoben |\n| b negativ | um den Betrag von b nach unten verschoben |\n\nBei positiver Hochzahl ist f(0) = a · 0ᶻ + b = b: Der Graph schneidet die y-Achse im Punkt (0 | b). Bei negativer Hochzahl gibt es f(0) nicht. Dann kommt der Graph der waagrechten Geraden y = b beliebig nahe.\n\n> **Parameter a und b**\n> ~ f(x) = a · xᶻ + b\n> In Worten: a streckt oder staucht den Graphen in y-Richtung und spiegelt ihn bei a < 0 an der x-Achse. b verschiebt ihn nach oben oder unten.\n\nDas kennst du von den quadratischen Funktionen a · x² + c: Dort heißt die Verschiebung c, in Maturaaufgaben zu Potenzfunktionen meistens b."
+    "titel": "Allgemein: Was bewirken a und b?",
+    "text": "Zur Potenz kommt noch eine Zahl b dazu: f(x) = a · xᶻ + b. **Verändere a und b. Was passiert mit dem Graphen?**\n\n[[Animation potab]]\n\n[[Klick]]\n\n> **Parameter a und b**\n> ~ f(x) = a · xᶻ + b\n> | Parameter | Wirkung |\n> | a > 1 | steiler (gestreckt) |\n> | 0 < a < 1 | flacher (gestaucht) |\n> | a < 0 | zusätzlich an der x-Achse gespiegelt |\n> | b > 0 | nach oben verschoben |\n> | b < 0 | nach unten verschoben |\n> Bei positiver Hochzahl geht der Graph durch (0 | b)."
    },
    {
     "typ": "text",
-    "titel": "a und b bestimmen und deuten",
-    "text": "Eine Pizzeria berechnet den Preis ihrer runden Pizzen aus dem Durchmesser d (in cm): P(d) = a · d² + b (P in €). **Wie findest du a und b aus dem Graphen, und was bedeuten sie?**\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\nDer Graph beginnt bei (0 | 2), also ist b = P(0) = 2. Den Faktor a bestimmst du mit einem zweiten Punkt, zum Beispiel (30 | 11):\n\n~ a · 30² + 2 = 11 | − 2\n~ 900 · a = 9 | : 900\n~ a = 0,01\n\nAlso ist P(d) = 0,01 · d² + 2. Probe mit (40 | 18): 0,01 · 1 600 + 2 = 18.\n\nIm Kontext ist b = 2 € ein Grundpreis, der bei jeder Pizza gleich ist, zum Beispiel für Karton und Arbeit. Der Rest, 0,01 · d², wächst mit d², also mit der Fläche der Pizza. Bei doppeltem Durchmesser ist die Fläche viermal so groß, der Preis aber nur dreimal (P(20) = 6, P(40) = 18), weil der Grundpreis gleich bleibt.\n\n> **a und b bestimmen**\n> Bei positiver Hochzahl ist b = f(0). Den Faktor a findest du, indem du einen zweiten Punkt einsetzt.\n> In Worten: Erst b ablesen, dann einen Punkt einsetzen und nach a lösen."
+    "titel": "a und b aus zwei Punkten",
+    "text": "Eine Pizzeria berechnet den Preis P(d) (in €) aus dem Durchmesser d (in cm) mit P(d) = a · d² + b. Eine Pizza mit 20 cm kostet 6 €, eine mit 40 cm kostet 18 €. **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\nBeide Wertepaare einsetzen:\n\n~ P(20) = 6\n~ a · 20² + b = 6\n~ 400 · a + b = 6\n\n~ P(40) = 18\n~ a · 40² + b = 18\n~ 1 600 · a + b = 18\n\n[[Klick]]\n\nDie erste Gleichung von der zweiten subtrahieren, dann fällt b weg:\n\n~ 1 200 · a = 12 | : 1 200\n~ a = 0,01\n\na in die erste Gleichung einsetzen:\n\n~ 400 · 0,01 + b = 6\n~ 4 + b = 6 | − 4\n~ b = 2\n\nDie Funktionsgleichung ist P(d) = 0,01 · d² + 2.\n\n[[Klick]]\n\n[[Bild pot-pizza]]\n\n**Bedeutung:** b = 2 ist der Grundpreis in €, der bei jeder Pizza gleich ist. Der Teil 0,01 · d² wächst mit der Fläche der Pizza: Doppelter Durchmesser, vierfacher Wert.\n\n> **a und b bestimmen**\n> Zwei Punkte in f(x) = a · xᶻ + b einsetzen und das Gleichungssystem lösen.\n> Ist der Punkt (0 | b) bekannt, dann hast du b sofort."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Parameter a und b",
     "aufgaben": [
      "m3-pot2-graph",
-     "m3-pot2-luecke",
-     "m3-pot2-torte",
-     "m3-pot2-2aus5"
+     "m3-pot2-torte"
     ]
    },
    {
     "typ": "text",
     "titel": "Formeln mit mehreren Größen",
-    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft zum Mittelpunkt der Kurve, die Zentripetalkraft. Für ein Auto mit der Masse m (in kg) und der Geschwindigkeit v (in m/s) auf einer Kreisbahn mit dem Radius r (in m) gilt für diese Kraft (in N):\n\n~ F = [[m · v² | r]]\n\n**Wie hängt F von m, von v und von r ab?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Die festen Größen nennt man Parameter. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist\n\n~ F = [[1 000 · 400 | 100]] = 4 000 N\n\nLässt man nur eine Größe variieren und behält die anderen beiden Werte, entstehen drei Funktionen:\n\n| Variable | [[+]] Funktion und Typ |\n| m | F(m) = 4 · m, linear (Hochzahl 1) |\n| v | F(v) = 10 · v², quadratisch (Hochzahl 2) |\n| r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |\n\n[[Klick]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp:\n> | Variable x kommt vor als | Funktionstyp |\n> | k · x + d | linear |\n> | a · x² | quadratisch |\n> | a : x | indirekt proportional |\n> | a · xᶻ | Potenzfunktion mit Hochzahl z |\n\nFür Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:\n\n[[Bild pot-zentri]]\n\nAn der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:\n\n| Änderung | [[+]] Wirkung auf F |\n| doppelte Masse | doppelte Kraft, 2¹ = 2 |\n| doppelte Geschwindigkeit | vierfache Kraft, 2² = 4 |\n| doppelter Radius | halbe Kraft, 2⁻¹ = 0,5 |\n\n[[Klick]]\n\n> **Faktoren bei Potenzfunktionen**\n> ~ f(k · x) = a · (k · x)ᶻ = kᶻ · f(x)\n> In Worten: Wird die Variable mit k multipliziert, dann wird f(x) = a · xᶻ mit kᶻ multipliziert. Das gilt nur ohne b.\n\nDarum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft."
+    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft F zum Mittelpunkt der Kurve, die Zentripetalkraft:\n\n~ F = [[m · v² | r]]\n\nDabei ist m die Masse, v die Geschwindigkeit und r der Radius der Kurve. **Wie hängt die Kraft von der Geschwindigkeit ab, wenn m = 1 000 kg und r = 100 m fest sind?**\n\n[[Klick]]\n\n~ F(v) = [[1 000 · v² | 100]] = 10 · v²\n\nDas ist eine quadratische Funktion. Je schneller das Auto fährt, desto größer ist die Kraft. Doppelte Geschwindigkeit, vierfache Kraft.\n\n[[Klick]]\n\nGenauso kannst du m oder r als Variable wählen und die anderen Größen festhalten:\n\n[[Bild pot-zentri]]\n\n| kurz | in Worten |\n| F(m) ~ m | **linear, Hochzahl 1:** Doppelte Masse, doppelte Kraft. |\n| F(v) ~ v² | **quadratisch, Hochzahl 2:** Doppelte Geschwindigkeit, vierfache Kraft. |\n| F(r) ~ [[1 | r]] | **indirekt proportional, Hochzahl −1:** Doppelter Radius, halbe Kraft. |\n\n[[Klick]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest.\n> Die Hochzahl der Variable bestimmt den Funktionstyp. Steht die Variable im Nenner, dann ist die Hochzahl negativ."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Formeln mit mehreren Größen",
     "aufgaben": [
-     "m3-pot3-zentri",
      "m3-fg3-energie",
-     "m3-pot3-zylinder",
-     "m3-pot3-pendel",
      "m3-pot3-lampe"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild pot-typen]]\n\n> **Potenzfunktionen**\n> ~ f(x) = a · xᶻ + b\n> Dabei ist z eine ganze Zahl ungleich 0 oder z = [[1 | 2]].\n> In Worten: z bestimmt die Form, a streckt, staucht oder spiegelt, b verschiebt nach oben oder unten.\n\n| Frage | So gehst du vor |\n| Form des Graphen | Hochzahl ansehen: gerade, ungerade, negativ oder ½ |\n| b gesucht (Hochzahl positiv) | b = f(0) ablesen |\n| a gesucht | einen zweiten Punkt einsetzen und nach a lösen |\n| x wird mit k multipliziert (ohne b) | f(x) wird mit kᶻ multipliziert |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten, Hochzahl ablesen |"
+    "text": "[[Bild pot-typen]]\n\n> **Potenzfunktion**\n> ~ f(x) = a · xᶻ + b\n> In Worten: z bestimmt die Form, a streckt, staucht oder spiegelt, b verschiebt nach oben oder unten.\n\n| Aufgabe | Vorgehen |\n| Form des Graphen | Ist z gerade, ungerade, negativ oder ½? |\n| a und b gesucht | zwei Punkte einsetzen, Gleichungssystem lösen |\n| x wird mit k multipliziert | Bei b = 0 wird f(x) mit kᶻ multipliziert. |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten |\n\n**Typische Fehler:** Mit k statt mit kᶻ multiplizieren (doppelter Radius ist nicht doppeltes Volumen). Bei 2 · x³ zuerst mit 2 multiplizieren statt zuerst zu potenzieren. Bei d² = 25 das Wurzelziehen vergessen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-pot-st-zuord",
-     "m3-fg3-typ",
-     "m3-pot-st-faktor",
-     "m3-pot-st-ab",
      "m3-pot-st-kurve"
     ]
    }
@@ -2519,35 +2530,40 @@
  {
   "id": "v-m3-tr-grund",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
+  "v": 5,
+  "neu": "Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
   "titel": "Trigonometrie: Sinus, Cosinus und Tangens",
   "beschr": "Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Viele Rolltreppen steigen unter einem Winkel von 30° an. Du fährst auf so einer Rolltreppe 12 m weit. **Wie viel höher bist du dann?**\n\n[[Animation trtreppe]]\n\n[[Klick]]\n\n6 m. Die Höhe h ist während der ganzen Fahrt halb so groß wie die gefahrene Strecke s:\n\n| gefahrene Strecke s | Höhe h |\n| 2 m | 1 m |\n| 4 m | 2 m |\n| 8 m | 4 m |\n| 12 m | 6 m |\n\nDas Verhältnis h : s = 0,5 hängt nur vom Winkel ab. Dreh am Regler α: Bei 40° ist h : s ≈ 0,64, bei 50° schon ≈ 0,77.\n\nIn diesem Lernpfad lernst du, wie du mit **Sinus**, **Cosinus** und **Tangens** Seiten und Winkel in rechtwinkeligen Dreiecken berechnest."
+    "text": "Viele Rolltreppen steigen unter einem Winkel von 30° an. Du fährst auf so einer Rolltreppe 12 m weit. **Wie viel höher bist du dann?**\n\n[[Animation trtreppe]]\n\n[[Klick]]\n\n| Strecke s | Höhe h |\n| 2 m | 1 m |\n| 4 m | 2 m |\n| 8 m | 4 m |\n| 12 m | 6 m |\n\nNach 12 m bist du 6 m höher. Die Höhe ist immer halb so groß wie die Strecke:\n\n~ [[h | s]] = [[6 | 12]] = 0,5\n\n**Ändert sich dieses Verhältnis, wenn die Rolltreppe steiler ist?**\n\n[[Klick]]\n\nJa. Bei 40° ist [[h | s]] ≈ 0,64, bei 50° schon ≈ 0,77. Je größer der Winkel ist, desto größer ist das Verhältnis."
    },
    {
     "typ": "text",
     "titel": "Ankathete, Gegenkathete und Hypotenuse",
-    "text": "Im rechtwinkeligen Dreieck haben die drei Seiten eigene Namen. **Welche Seite heißt wie?**\n\n[[Klick]]\n\n[[Bild tr-namen]]\n\n> Die **Hypotenuse** liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.\n> Die **Ankathete** von α liegt am Winkel α an.\n> Die **Gegenkathete** von α liegt dem Winkel α gegenüber.\n\nAnkathete und Gegenkathete hängen davon ab, von welchem Winkel aus du schaust: Die Gegenkathete von α ist die Ankathete von β. Schreib darum immer dazu, welchen Winkel du meinst. Nur die Hypotenuse bleibt immer dieselbe.\n\n**Kurz nachgedacht:** Welche Seite ist bei der Rolltreppe die Gegenkathete von α?\n\n[[Klick]]\n\nDie Höhe h. Die gefahrene Strecke s ist die Hypotenuse, der waagrechte Weg x ist die Ankathete von α."
+    "text": "Im rechtwinkeligen Dreieck haben die drei Seiten eigene Namen. **Welche Seite heißt wie?**\n\n[[Klick]]\n\n[[Bild tr-namen]]\n\n> **Seiten im rechtwinkeligen Dreieck**\n> Die **Hypotenuse** liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.\n> Die **Ankathete** von α liegt am Winkel α an.\n> Die **Gegenkathete** von α liegt dem Winkel α gegenüber.\n\nAnkathete und Gegenkathete hängen davon ab, von welchem Winkel aus du schaust: Die Gegenkathete von α ist die Ankathete von β. Nur die Hypotenuse bleibt immer dieselbe."
    },
    {
     "typ": "text",
-    "titel": "Sinus, Cosinus und Tangens",
-    "text": "Bei der Rolltreppe mit 30° ist h : s immer 0,5, egal wie weit du schon gefahren bist. **Warum hängt das Verhältnis nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. In ähnlichen Dreiecken sind die Seitenverhältnisse gleich. Darum bekommen diese Verhältnisse eigene Namen.\n\n> **Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n> In Worten: Der Sinus ist Gegenkathete durch Hypotenuse, der Cosinus ist Ankathete durch Hypotenuse, der Tangens ist Gegenkathete durch Ankathete.\n\nBei der Rolltreppe ist also sin 30° = [[h | s]] = 0,5, cos 30° = [[x | s]] ≈ 0,87 und tan 30° = [[h | x]] ≈ 0,58. Das sind genau die drei Verhältnisse oben links in der Animation.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α immer zwischen 0 und 1. Der Tangens kann auch größer als 1 werden, zum Beispiel ist tan 60° ≈ 1,73."
+    "titel": "Allgemein: Sinus, Cosinus und Tangens",
+    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\n[[Klick]]\n\n> **Kurz und umgeformt**\n> | kurz | umgeformt |\n> | sin α = [[G | H]] | G = H · sin α |\n> | cos α = [[A | H]] | A = H · cos α |\n> | tan α = [[G | A]] | G = A · tan α |\n> Mit G = H · sin α und A = H · cos α zerlegst du eine schräge Strecke in einen senkrechten und einen waagrechten Teil.\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
    },
    {
     "typ": "text",
     "titel": "Werte mit Technologie",
-    "text": "Den Sinus von 30° kannst du an der Rolltreppe ablesen. **Wie bekommst du sin 35° oder tan 72°?**\n\n[[Klick]]\n\nMit Technologie. Wichtig: In der Trigonometrie misst du Winkel in **Grad**.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\n| Winkel | [[+]] sin | [[++]] cos | [[++]] tan |\n| 30° | 0,5 | 0,866 | 0,577 |\n| 35° | 0,574 | 0,819 | 0,700 |\n| 72° | 0,951 | 0,309 | 3,078 |\n\n[[Klick]]\n\n**Typischer Fehler:** Steht der Rechner auf Bogenmaß (RAD), liefert sin(35) den Wert −0,428. Ein negativer Sinus kann im rechtwinkeligen Dreieck nicht stimmen, also zuerst den Modus prüfen."
+    "text": "**Wie bekommst du sin 35°?**\n\n[[Klick]]\n\nMit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingestellt sein.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\nBekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD)."
    },
    {
     "typ": "text",
     "titel": "Seiten berechnen",
-    "text": "Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden einen Winkel von 70° ein. **Wie hoch reicht die Leiter, und wie weit steht ihr Fuß von der Wand weg?**\n\n[[Bild tr-leiter]]\n\n[[Klick]]\n\nDie Leiter ist die Hypotenuse. Die Höhe h ist die Gegenkathete von 70°, der Abstand d die Ankathete von 70°.\n\n~ sin 70° = [[h | 6]] | · 6\n~ h = 6 · sin 70° ≈ 5,64 m\n\n~ cos 70° = [[d | 6]] | · 6\n~ d = 6 · cos 70° ≈ 2,05 m\n\nProbe mit dem Satz des Pythagoras: 5,64² + 2,05² ≈ 36 = 6².\n\n> **So berechnest du eine Seite**\n> 1. Skizze zeichnen, gegebene Größen und die gesuchte Seite eintragen.\n> 2. Vom gegebenen Winkel aus schauen: Welche Seite ist gegeben, welche gesucht (Ankathete, Gegenkathete, Hypotenuse)?\n> 3. Die Winkelfunktion wählen, in der genau diese beiden Seiten vorkommen, und nach der gesuchten Seite umformen.\n\n**Kurz nachgedacht:** Eine Rolltreppe mit 35° überwindet 6 m Höhe. Wie lang ist sie?\n\n[[Bild tr-bsp-rolltreppe]]\n\n[[Klick]]\n\nGegeben ist die Gegenkathete von 35°, gesucht die Hypotenuse s. Hier steht die gesuchte Seite im Nenner, darum wird es eine Division:\n\n~ sin 35° = [[6 | s]] | · s\n~ s · sin 35° = 6 | : sin 35°\n~ s = [[6 | sin 35°]] ≈ 10,46 m\n\nsin 35° ist einfach eine Zahl, etwa 0,57. Darum darfst du durch sin 35° dividieren wie durch jede andere Zahl."
+    "text": "Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden einen Winkel von 70° ein. **Wie hoch reicht die Leiter, und wie weit steht ihr Fuß von der Wand weg?**\n\n[[Bild tr-leiter]]\n\n[[Klick]]\n\nDie Leiter ist die Hypotenuse. Die Höhe h ist die Gegenkathete von 70°:\n\n~ sin 70° = [[h | 6]] | · 6\n~ h = 6 · sin 70° ≈ 5,64\n\n[[Klick]]\n\nDer Abstand d ist die Ankathete von 70°:\n\n~ cos 70° = [[d | 6]] | · 6\n~ d = 6 · cos 70° ≈ 2,05\n\nDie Leiter reicht 5,64 m hoch, ihr Fuß steht 2,05 m von der Wand weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn die gesuchte Seite im Nenner steht",
+    "text": "Die Leiter soll 4 m hoch reichen, der Winkel ist wieder 70°. **Wie lang muss sie sein?**\n\n[[Klick]]\n\n[[Bild tr-leiter2]]\n\nGegeben ist die Gegenkathete von 70°, gesucht ist die Hypotenuse s:\n\n~ sin 70° = [[4 | s]] | · s\n~ s · sin 70° = 4 | : sin 70°\n~ s = [[4 | sin 70°]] ≈ 4,26\n\nDie Leiter muss etwa 4,26 m lang sein. sin 70° ist einfach eine Zahl, etwa 0,94. Darum darfst du durch sin 70° dividieren.\n\n[[Klick]]\n\n> **Seite berechnen**\n> 1. Skizze zeichnen, gegebene Größen und die gesuchte Seite eintragen.\n> 2. Vom gegebenen Winkel aus schauen: Welche Seite ist gegeben, welche ist gesucht?\n> 3. Die Winkelfunktion mit diesen beiden Seiten aufschreiben und umformen."
    },
    {
     "typ": "aufgaben",
@@ -2555,43 +2571,40 @@
     "aufgaben": [
      "m3-tr1-namen",
      "m3-tr1-seiten",
-     "m3-tr1-zipline",
-     "m3-tr1-dach",
-     "m3-tr1-formel"
+     "m3-tr1-buch",
+     "m3-tr1-dach"
     ]
    },
    {
     "typ": "text",
     "titel": "Winkel berechnen",
-    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Eine Anlegeleiter steht sicher, wenn sie mit dem Boden einen Winkel zwischen 65° und 75° einschließt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n> **Winkel aus einem Seitenverhältnis**\n> Mit den Umkehrfunktionen sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Verhältnis den Winkel.\n> ~ α = cos⁻¹(0,3) ≈ 72,5°\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |\n\n**Kurz nachgedacht:** Eine Rampe überwindet 0,5 m Höhe auf 6 m waagrechter Länge. Unter welchem Winkel steigt sie an?\n\n[[Klick]]\n\nGegeben sind die Gegenkathete und die Ankathete, also der Tangens: tan α = [[0,5 | 6]] ≈ 0,083, α = tan⁻¹([[0,5 | 6]]) ≈ 4,8°."
+    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Sie steht sicher, wenn der Winkel mit dem Boden zwischen 65° und 75° liegt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n[[Klick]]\n\n> **Winkel berechnen**\n> Mit sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Seitenverhältnis den Winkel.\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |"
    },
    {
     "typ": "text",
     "titel": "Zusammenhänge zwischen sin, cos und tan",
-    "text": "Mit dem Taschenrechner findest du: sin 30° = 0,5 und cos 60° = 0,5. **Ist das Zufall?**\n\n[[Klick]]\n\n[[Bild tr-beziehung]]\n\nNein. Im rechtwinkeligen Dreieck ist β = 90° − α. Die Seite a ist die Gegenkathete von α, aber die Ankathete von β. Darum ist sin α = cos β, also sin 30° = cos 60°.\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ cos α = sin(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1\n> In Worten: Der Sinus eines spitzen Winkels ist der Cosinus des anderen spitzen Winkels. Der Tangens ist Sinus durch Cosinus. sin²α bedeutet (sin α)².\n\nDie zweite Zeile siehst du im Dreieck: [[sin α | cos α]] = [[a : c | b : c]] = [[a | b]] = tan α. Die dritte Zeile ist der Satz des Pythagoras a² + b² = c², durch c² dividiert."
+    "text": "Es ist sin 30° = 0,5 und auch cos 60° = 0,5. **Ist das Zufall?**\n\n[[Klick]]\n\n[[Bild tr-beziehung]]\n\nNein. Die Seite a ist die Gegenkathete von α, aber die Ankathete von β:\n\n~ sin α = [[a | c]] = cos β\n\nDabei ist β = 90° − α.\n\n[[Klick]]\n\nDividiert man den Satz des Pythagoras durch c², dann entstehen Sinus und Cosinus:\n\n~ a² + b² = c² | : c²\n~ [[a² | c²]] + [[b² | c²]] = 1\n~ sin²α + cos²α = 1\n\n[[Klick]]\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ cos α = sin(90° − α)\n> ~ sin²α + cos²α = 1\n> ~ tan α = [[sin α | cos α]]\n> Die Schreibweise sin²α bedeutet (sin α)²."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Winkel berechnen und Zusammenhänge",
+    "titel": "Übung 2: Winkel und Zusammenhänge",
     "aufgaben": [
      "m3-tr2-winkel",
      "m3-tr2-dreieck",
      "m3-tr2-sessellift",
-     "m3-tr2-2aus5",
-     "m3-tr2-luecke"
+     "m3-tr2-2aus5"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr-ueberblick]]\n\n> **Im rechtwinkeligen Dreieck**\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n> Die Hypotenuse liegt gegenüber vom rechten Winkel. Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel.\n\n| Aufgabe | Vorgehen |\n| Seite gesucht | Winkelfunktion mit der gegebenen und der gesuchten Seite aufschreiben, umformen. Steht die gesuchte Seite im Nenner, wird dividiert. |\n| Winkel gesucht | Seitenverhältnis berechnen, dann sin⁻¹, cos⁻¹ oder tan⁻¹. |\n| Technologie | Immer in Grad rechnen (DEG). |\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1"
+    "text": "[[Bild tr-ueberblick]]\n\n| Aufgabe | Vorgehen |\n| Seite gesucht | Winkelfunktion mit der gegebenen und der gesuchten Seite aufschreiben, umformen |\n| Winkel gesucht | Seitenverhältnis berechnen, dann sin⁻¹, cos⁻¹ oder tan⁻¹ |\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1\n\n**Typische Fehler:** Ankathete und Gegenkathete vertauschen, wenn der Winkel oben liegt. Multiplizieren statt dividieren, wenn die gesuchte Seite im Nenner steht. Der Rechner steht auf RAD statt auf DEG."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st-zuord",
-     "m3-tr-st-dreieck",
      "m3-tr-st-formel",
      "m3-tr-st-rolltreppe"
     ]
@@ -2601,25 +2614,25 @@
  {
   "id": "v-m3-tr-anw",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).",
+  "v": 4,
+  "neu": "Fassung 4: Kürzer, Zahlenbeispiel und allgemeiner Fall getrennt, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Merkboxen mit allgemeiner Skizze. Fassung 1: Kirchturm anpeilen (Animation), Höhen- und Tiefenwinkel, Steigung in Prozent, ebene Figuren (Giebel, Rechteck-Diagonalen), Höhe und Flächeninhalt, Körper zum Drehen (Animation).",
   "titel": "Trigonometrie: Anwendungen in Ebene und Raum",
   "beschr": "Ein Kirchturm wird angepeilt: Höhen- und Tiefenwinkel, Steigung in Prozent und Steigungswinkel, gleichschenkelige Dreiecke und Rechteck-Diagonalen, Höhe und Flächeninhalt A = ½ · b · c · sin α, Neigungswinkel in Quader, Würfel und Pyramide (AG 4.1). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Kirchturm ist zu hoch zum Abmessen. Ein Messgerät auf einem Stativ steht 50 m vom Turm entfernt und 1,6 m über dem Boden. Zur Turmspitze zeigt es einen Winkel von 38,7° gegenüber der Waagrechten. **Wie hoch ist der Turm?**\n\n[[Bild tr2-turm]]\n\n[[Klick]]\n\nVom Messgerät aus ist der Abstand 50 m die Ankathete, die Höhe h über dem Messgerät die Gegenkathete von 38,7°. Also passt der Tangens:\n\n~ tan 38,7° = [[h | 50]] | · 50\n~ h = 50 · tan 38,7° ≈ 40,06 m\n\nDazu kommt die Höhe des Messgeräts: 40,06 m + 1,6 m ≈ 41,7 m.\n\n[[Animation trturm]]\n\nZieh am Regler: Weiter weg wird der Winkel kleiner, die Rechnung ergibt aber immer etwa dieselbe Höhe. So vermisst man Gebäude, Bäume und Berge, ohne hinaufzusteigen.\n\nIn diesem Lernpfad wendest du Sinus, Cosinus und Tangens in Sachaufgaben an: Höhen- und Tiefenwinkel, Steigungen, ebene Figuren und Körper."
+    "text": "Ein Kirchturm ist zu hoch zum Abmessen. Ein Messgerät auf einem Stativ steht 50 m vom Turm entfernt und 1,6 m über dem Boden. Zur Turmspitze zeigt es einen Winkel von 38,7° gegenüber der Waagrechten. **Wie hoch ist der Turm?**\n\n[[Bild tr2-turm]]\n\n[[Klick]]\n\nh ist die Höhe über dem Messgerät. Vom Messgerät aus sind 50 m die Ankathete und h die Gegenkathete:\n\n~ tan 38,7° = [[h | 50]] | · 50\n~ h = 50 · tan 38,7° ≈ 40,06\n\nDazu kommt die Höhe des Messgeräts:\n\n~ 40,06 + 1,6 ≈ 41,7\n\nDer Turm ist etwa 41,7 m hoch.\n\n[[Klick]]\n\n**Was ändert sich, wenn das Messgerät weiter weg steht?**\n\n[[Animation trturm]]\n\nDer Winkel wird kleiner. Die berechnete Höhe bleibt gleich."
    },
    {
     "typ": "text",
     "titel": "Höhenwinkel und Tiefenwinkel",
-    "text": "Von einem 30 m hohen Aussichtsturm am Seeufer siehst du ein Boot. Deine Blickrichtung zum Boot ist um 25° gegenüber der Waagrechten nach unten geneigt. **Wie weit ist das Boot vom Turm entfernt?**\n\n[[Bild tr2-hoehentiefe]]\n\n[[Klick]]\n\n> **Höhenwinkel und Tiefenwinkel**\n> [[Bild mb-tr-hoehentiefe]]\n> Der **Höhenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach oben.\n> Der **Tiefenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach unten.\n> Beide misst du immer von der Waagrechten aus, nie von der Senkrechten.\n\nDie gestrichelte Waagrechte oben und die Wasseroberfläche sind parallel. Darum ist der Höhenwinkel beim Boot genauso groß wie der Tiefenwinkel oben (Wechselwinkel). Im Dreieck aus Turmfuß, Boot und Turmspitze liegt also beim Boot der Winkel 25°. Die Turmhöhe 30 m ist seine Gegenkathete, die Entfernung e seine Ankathete:\n\n~ tan 25° = [[30 | e]] | · e\n~ e · tan 25° = 30 | : tan 25°\n~ e = [[30 | tan 25°]] ≈ 64,34 m\n\n**Typischer Fehler:** Der Tiefenwinkel liegt nicht im Dreieck. Im Dreieck liegt oben beim Turm der Winkel 90° − 25° = 65°. Mit ihm geht es auch, dann ist e die Gegenkathete: e = 30 · tan 65° ≈ 64,34 m. Falsch wäre 30 · tan 25°."
+    "text": "Von einem 30 m hohen Aussichtsturm am Seeufer siehst du ein Boot unter einem **Tiefenwinkel** von 25°. **Wie weit ist das Boot vom Turm entfernt?**\n\n[[Klick]]\n\n[[Bild tr2-hoehentiefe]]\n\nDer Höhenwinkel beim Boot ist genauso groß wie der Tiefenwinkel oben, denn die beiden waagrechten Linien sind parallel. Im Dreieck liegt also beim Boot der Winkel 25°:\n\n~ tan 25° = [[30 | e]] | · e\n~ e · tan 25° = 30 | : tan 25°\n~ e = [[30 | tan 25°]] ≈ 64,34\n\nDas Boot ist etwa 64 m vom Turm entfernt.\n\n[[Klick]]\n\n> **Höhenwinkel und Tiefenwinkel**\n> [[Bild mb-tr-hoehentiefe]]\n> Der **Höhenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach oben.\n> Der **Tiefenwinkel** liegt zwischen der Waagrechten und der Blickrichtung nach unten.\n> Beide sind gleich groß, wenn man dieselbe Strecke von unten und von oben anschaut."
    },
    {
     "typ": "text",
     "titel": "Steigung in Prozent",
-    "text": "An einer Passstraße steht dieses Verkehrszeichen. **Unter welchem Winkel steigt die Straße an?**\n\n[[Bild tr2-schild]]\n\n[[Klick]]\n\n12 % Steigung heißt: Auf 100 m waagrechter Strecke steigt die Straße um 12 m. Die 12 m sind die Gegenkathete, die 100 m die Ankathete des Steigungswinkels α:\n\n~ tan α = [[12 | 100]] = 0,12\n~ α = tan⁻¹(0,12) ≈ 6,84°\n\n> **Steigung und Steigungswinkel**\n> [[Bild mb-tr-steigung]]\n> ~ Steigung = [[Höhenunterschied | waagrechte Strecke]]\n> ~ Steigung = tan α\n> In Worten: Die Steigung ist der Tangens des Steigungswinkels. In Prozent: 12 % = 0,12.\n\nDas kennst du von den linearen Funktionen: Die Steigung k einer Geraden ist tan α. In der Animation heißt der Winkel φ.\n\n[[Animation steigung]]\n\n**Kurz nachgedacht:** Welcher Steigungswinkel gehört zu 100 % Steigung?\n\n[[Klick]]\n\ntan α = 1, also α = 45°. 100 % bedeutet nicht senkrecht: Auf 100 m waagrecht geht es 100 m hinauf. Eine senkrechte Wand hat gar keine Steigung in Prozent, weil die waagrechte Strecke 0 ist."
+    "text": "An einer Passstraße steht ein Verkehrszeichen mit 12 %. **Unter welchem Winkel steigt die Straße an?**\n\n[[Klick]]\n\n[[Bild tr2-schild]]\n\n12 % Steigung heißt: Auf 100 m waagrechter Strecke steigt die Straße um 12 m.\n\n~ tan α = [[12 | 100]] = 0,12\n~ α = tan⁻¹(0,12) ≈ 6,84°\n\n[[Klick]]\n\n> **Steigung und Steigungswinkel**\n> [[Bild mb-tr-steigung]]\n> ~ k = [[Höhenunterschied | waagrechte Strecke]]\n> ~ k = tan α\n> In Worten: Die Steigung ist der Tangens des Steigungswinkels.\n\nDas ist dieselbe Steigung k wie bei den linearen Funktionen."
    },
    {
     "typ": "aufgaben",
@@ -2628,19 +2641,28 @@
      "m3-tr3-baum",
      "m3-tr3-leuchtturm",
      "m3-tr3-prozent",
-     "m3-tr3-2aus5",
-     "m3-tr3-luecke"
+     "m3-tr3-2aus5"
     ]
    },
    {
     "typ": "text",
-    "titel": "Ebene Figuren",
-    "text": "Ein Haus ist 10 m breit und hat ein Satteldach mit 35° Dachneigung. **Wie hoch ist der Giebel, und wie lang ist eine Dachfläche von der Spitze bis zur unteren Kante?**\n\n[[Bild tr2-giebel]]\n\n[[Klick]]\n\nDer Giebel ist ein gleichschenkeliges Dreieck, aber kein rechtwinkeliges. Die Höhe h teilt ihn in zwei gleiche rechtwinkelige Dreiecke. In jedem ist die halbe Breite 5 m die Ankathete von 35°:\n\n~ tan 35° = [[h | 5]] ⇒ h = 5 · tan 35° ≈ 3,50 m\n~ cos 35° = [[5 | s]] ⇒ s = [[5 | cos 35°]] ≈ 6,10 m\n\n> **Ebene Figuren**\n> [[Bild mb-tr-figuren]]\n> Zerlege die Figur in rechtwinkelige Dreiecke. Dafür eignen sich Höhen (im gleichschenkeligen Dreieck, im Trapez, im Parallelogramm) und Diagonalen (im Rechteck, in der Raute).\n\n**Kurz nachgedacht:** Ein Rechteck ist 120 cm lang und 50 cm hoch. Wie groß ist der spitze Winkel φ zwischen den beiden Diagonalen?\n\n[[Bild tr2-rechteck]]\n\n[[Klick]]\n\nIm rechtwinkeligen Dreieck ABC ist tan α = [[50 | 120]], also α ≈ 22,62°.\n\nDie Diagonalen halbieren einander, darum sind MA und MB gleich lang. Das Dreieck ABM ist gleichschenkelig und hat auch bei B den Winkel α. Mit der Winkelsumme ist der Winkel bei M im Dreieck ABM 180° − 2 · 22,62° = 134,76°. φ ist sein Nebenwinkel:\n\n~ φ = 180° − 134,76° = 45,24°\n\nDas ist genau 2 · α."
+    "titel": "Gleichschenkelige Dreiecke",
+    "text": "Ein Haus ist 10 m breit und hat ein Satteldach mit 35° Dachneigung. **Wie hoch ist der Giebel, und wie lang ist eine Dachfläche von der Spitze bis zur unteren Kante?**\n\n[[Klick]]\n\n[[Bild tr2-giebel]]\n\nDer Giebel ist gleichschenkelig, aber nicht rechtwinkelig. Die Höhe h teilt ihn in zwei gleiche rechtwinkelige Dreiecke:\n\n~ tan 35° = [[h | 5]] | · 5\n~ h = 5 · tan 35° ≈ 3,50\n\n[[Klick]]\n\nDie Dachfläche s ist die Hypotenuse:\n\n~ cos 35° = [[5 | s]] | · s\n~ s · cos 35° = 5 | : cos 35°\n~ s = [[5 | cos 35°]] ≈ 6,10\n\nDer Giebel ist 3,50 m hoch, die Dachfläche ist 6,10 m lang.\n\n[[Klick]]\n\n> **Ebene Figuren**\n> [[Bild mb-tr-figuren]]\n> Zerlege die Figur in rechtwinkelige Dreiecke. Dazu zeichnest du Höhen oder Diagonalen ein."
    },
    {
     "typ": "text",
-    "titel": "Höhe und Flächeninhalt im Dreieck",
-    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind b = 40 m und c = 65 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-hoehe]]\n\nFür die Fläche brauchst du eine Höhe. Die Höhe h auf c bildet mit b ein rechtwinkeliges Dreieck AFC. Darin ist b die Hypotenuse und h die Gegenkathete von α:\n\n~ h = b · sin α = 40 · sin 52° ≈ 31,52 m\n~ A = [[c · h | 2]] = [[65 · 31,52 | 2]] ≈ 1024 m²\n\nSetzt du h = b · sin α in die Flächenformel ein, bekommst du eine Formel ohne Höhe:\n\n> **Flächeninhalt eines Dreiecks aus zwei Seiten und dem Winkel dazwischen**\n> ~ A = [[1 | 2]] · b · c · sin α\n> In Worten: Die Hälfte des Produkts zweier Seiten mal dem Sinus des Winkels, den sie einschließen.\n\nProbe: [[1 | 2]] · 40 · 65 · sin 52° ≈ 1024 m². Ebenso gilt A = [[1 | 2]] · a · b · sin γ und A = [[1 | 2]] · a · c · sin β."
+    "titel": "Diagonalen im Rechteck",
+    "text": "Ein Rechteck ist 120 cm lang und 50 cm hoch. **Wie groß ist der spitze Winkel φ zwischen den beiden Diagonalen?**\n\n[[Klick]]\n\n[[Bild tr2-rechteck]]\n\nZuerst berechnest du α im rechtwinkeligen Dreieck ABC:\n\n~ tan α = [[50 | 120]]\n~ α = tan⁻¹([[50 | 120]]) ≈ 22,62°\n\n[[Klick]]\n\nDas Dreieck ABM ist gleichschenkelig, also liegt auch bei B der Winkel α. Der Winkel bei M ist:\n\n~ 180° − 2 · 22,62° = 134,76°\n\nφ ist der Nebenwinkel:\n\n~ φ = 180° − 134,76° = 45,24°"
+   },
+   {
+    "typ": "text",
+    "titel": "Flächeninhalt mit dem Sinus",
+    "text": "Ein dreieckiges Grundstück hat bei A einen Winkel von 52°. Die beiden Seiten, die von A ausgehen, sind 40 m und 65 m lang. **Wie groß ist das Grundstück?**\n\n[[Klick]]\n\n[[Bild tr2-grund]]\n\nFür den Flächeninhalt fehlt die Höhe h. Sie ist die Gegenkathete von 52°:\n\n~ sin 52° = [[h | 40]] | · 40\n~ h = 40 · sin 52° ≈ 31,52\n\n[[Klick]]\n\n~ A = [[65 · 31,52 | 2]] ≈ 1024\n\nDas Grundstück ist etwa 1024 m² groß."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Flächeninhalt eines Dreiecks",
+    "text": "**Wie lautet die Formel für zwei Seiten b und c und den Winkel α dazwischen?**\n\n[[Klick]]\n\n[[Bild tr2-hoehe]]\n\n~ sin α = [[h | b]] | · b\n~ h = b · sin α\n\nDas setzt du in die Flächenformel ein:\n\n~ A = [[c · h | 2]] = [[c · b · sin α | 2]]\n\n[[Klick]]\n\n> **Trigonometrische Flächenformel**\n> ~ A = [[b · c · sin α | 2]]\n> In Worten: Multipliziere zwei Seiten mit dem Sinus des Winkels, den sie einschließen, und dividiere durch 2."
    },
    {
     "typ": "aufgaben",
@@ -2649,14 +2671,19 @@
      "m3-tr4-giebel",
      "m3-tr4-tv",
      "m3-tr4-flaeche",
-     "m3-tr4-formel",
+     "m3-tr4-buch",
      "m3-tr4-parallelogramm"
     ]
    },
    {
     "typ": "text",
-    "titel": "Rechtwinkelige Dreiecke im Raum",
-    "text": "Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**\n\n[[Klick]]\n\n[[Animation trraum]]\n\nDer Stab liegt auf einer Raumdiagonale d. Senkrecht darunter liegt die Diagonale e der Grundfläche. Mit der Höhe c bilden sie ein rechtwinkeliges Dreieck, der rechte Winkel liegt unten in der Grundfläche:\n\n~ e = √(4² + 3²) = 5 dm\n~ tan φ = [[2 | 5]] = 0,4 ⇒ φ ≈ 21,8°\n\nDer Stab ist d = √(5² + 2²) = √29 ≈ 5,39 dm lang.\n\n> **Im Raum**\n> [[Bild mb-tr-raum]]\n> Such ein rechtwinkeliges Dreieck, in dem der gesuchte Winkel liegt. Meist ist eine Kathete eine Strecke in der Grundfläche und die andere eine Höhe. Die Strecke in der Grundfläche bekommst du oft mit dem Satz des Pythagoras.\n\nBei einer quadratischen Pyramide gibt es zwei verschiedene Neigungswinkel. Probier in der Animation die Knöpfe „Pyramide: Kante“ und „Pyramide: Fläche“:\n\nBei der Seitenkante ist die Kathete in der Grundfläche die halbe Diagonale, bei der Seitenfläche die halbe Grundkante:\n\n| Neigungswinkel | [[+]] Rechnung für a = 4 und h = 3 |\n| Seitenkante | tan φ = [[3 | 2 · √2]] ⇒ φ ≈ 46,7° |\n| Seitenfläche | tan ψ = [[3 | 2]] ⇒ ψ ≈ 56,3° |\n\n[[Klick]]\n\nDie Seitenfläche ist steiler als die Seitenkante, weil ihre Kathete in der Grundfläche kürzer ist."
+    "titel": "Rechtwinkelige Dreiecke im Quader",
+    "text": "Ein Umzugskarton ist 4 dm lang, 3 dm breit und 2 dm hoch. Ein Stab liegt von einer unteren Ecke schräg zur gegenüberliegenden oberen Ecke. **Unter welchem Winkel ist der Stab gegen den Boden geneigt?**\n\n[[Klick]]\n\n[[Animation trraum]]\n\nUnter dem Stab liegt die Diagonale e der Grundfläche:\n\n~ e² = 4² + 3² = 25 | √\n~ e = 5\n\n[[Klick]]\n\nDie Diagonale e, die Höhe 2 dm und der Stab bilden ein rechtwinkeliges Dreieck:\n\n~ tan φ = [[2 | 5]] = 0,4\n~ φ = tan⁻¹(0,4) ≈ 21,8°"
+   },
+   {
+    "typ": "text",
+    "titel": "Neigungswinkel in der Pyramide",
+    "text": "Eine quadratische Pyramide hat die Grundkante a = 4 und die Höhe h = 3. **Wie stark ist eine Seitenkante gegen die Grundfläche geneigt, wie stark eine Seitenfläche?**\n\n[[Klick]]\n\n> **Rechtwinkelige Dreiecke im Raum**\n> [[Bild mb-tr-raum]]\n> Eine Kathete liegt in der Grundfläche, die andere ist die Höhe.\n> Seitenkante: Die Kathete in der Grundfläche ist die halbe Diagonale.\n> Seitenfläche: Die Kathete in der Grundfläche ist die halbe Grundkante.\n\n[[Klick]]\n\n**Seitenkante:** Die Diagonale der Grundfläche ist √(4² + 4²) ≈ 5,66, die Hälfte davon ist 2,83.\n\n~ tan α = [[3 | 2,83]]\n~ α = tan⁻¹([[3 | 2,83]]) ≈ 46,7°\n\n[[Klick]]\n\n**Seitenfläche:** Die halbe Grundkante ist 2.\n\n~ tan β = [[3 | 2]]\n~ β = tan⁻¹([[3 | 2]]) ≈ 56,3°"
    },
    {
     "typ": "aufgaben",
@@ -2664,15 +2691,13 @@
     "aufgaben": [
      "m3-tr5-quader",
      "m3-tr5-wuerfel",
-     "m3-tr5-pyramide",
-     "m3-tr5-luecke",
-     "m3-tr5-zuord"
+     "m3-tr5-pyramide"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr2-ueberblick]]\n\n> **Anwendungen**\n> Höhenwinkel und Tiefenwinkel misst du von der Waagrechten aus.\n> ~ Steigung = tan α\n> ~ A = [[1 | 2]] · b · c · sin α\n> In Worten: p % Steigung bedeutet tan α = p : 100. Der Flächeninhalt eines Dreiecks ist das halbe Produkt zweier Seiten mal dem Sinus des eingeschlossenen Winkels.\n\n| Situation | rechtwinkeliges Dreieck |\n| Turm, Baum, Berg | Höhe, waagrechter Abstand, Sichtlinie |\n| gleich­schenkeliges Dreieck | die Höhe auf die Basis halbiert es |\n| Rechteck | zwei Seiten und die Diagonale |\n| Raute | die halben Diagonalen und eine Seite |\n| Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |\n\nVergiss bei Messungen nicht die Höhe des Messgeräts oder die Augenhöhe."
+    "text": "[[Bild tr2-ueberblick]]\n\n| Situation | rechtwinkeliges Dreieck |\n| Turm, Baum, Berg | Höhe, waagrechter Abstand, Sichtlinie |\n| gleich­schenkeliges Dreieck | die Höhe auf die Basis halbiert es |\n| Rechteck | zwei Seiten und die Diagonale |\n| Quader, Pyramide | Strecke in der Grundfläche, Höhe und schräge Strecke |\n\n> **Formeln**\n> ~ k = tan α\n> ~ A = [[b · c · sin α | 2]]\n\n**Typische Fehler:** Den Tiefenwinkel ins Dreieck einzeichnen. Er liegt zwischen der Waagrechten und der Blickrichtung, also außerhalb. Beim gleichschenkeligen Dreieck mit der ganzen Basis statt mit der halben rechnen. Die Höhe des Messgeräts vergessen."
    },
    {
     "typ": "aufgaben",
@@ -2680,7 +2705,6 @@
     "aufgaben": [
      "m3-tr-st2-ballon",
      "m3-tr-st2-formel",
-     "m3-tr-st2-2aus5",
      "m3-tr-st2-zeltdach"
     ]
    }
@@ -2689,25 +2713,25 @@
  {
   "id": "v-m3-tr-ek",
   "m": 3,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
+  "v": 3,
+  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt und mit Skizzen erklärt, ohne Flächenformel für stumpfe Winkel, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
   "titel": "Trigonometrie: Sinus und Cosinus am Einheitskreis",
-  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.",
+  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c (AG 4.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Er schwenkt von vorne über oben nach hinten, der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 10 · cos 30° ≈ 8,66 m vor dem Drehpunkt und 10 · sin 30° = 5 m darüber. **Wo ist die Spitze bei α = 150°?**\n\n[[Klick]]\n\n[[Animation trkran]]\n\nWieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Taschenrechner liefert dazu genau passende Werte:\n\n| Winkel α | [[+]] 10 · cos α | [[++]] 10 · sin α |\n| 30° | 8,66 m | 5 m |\n| 90° | 0 m | 10 m |\n| 150° | −8,66 m | 5 m |\n| 180° | −10 m | 0 m |\n\n[[Klick]]\n\nFür einen stumpfen Winkel gibt es kein rechtwinkeliges Dreieck mit diesem Winkel. Trotzdem haben sin 150° und cos 150° einen Sinn: Ein negativer Cosinus bedeutet hier „hinter dem Drehpunkt“.\n\nIn diesem Lernpfad lernst du, wie Sinus und Cosinus am **Einheitskreis** für alle Winkel festgelegt sind."
+    "text": "Ein Ladekran auf einem Lastwagen hat einen 10 m langen Ausleger. Der Winkel α wird vorne an der Waagrechten gemessen. Bei α = 30° ist die Spitze 5 m über dem Drehpunkt und 8,66 m davor. **Wo ist die Spitze bei α = 150°?**\n\n[[Klick]]\n\n[[Animation trkran]]\n\nSie ist wieder 5 m über dem Drehpunkt, aber 8,66 m dahinter. Der Rechner liefert genau diese Werte:\n\n~ 10 · sin 150° = 5\n~ 10 · cos 150° ≈ −8,66\n\nEin negativer Cosinus bedeutet hier: hinter dem Drehpunkt.\n\n[[Klick]]\n\nEin rechtwinkeliges Dreieck mit einem Winkel von 150° gibt es nicht. Sinus und Cosinus brauchen für solche Winkel also eine neue Festlegung."
    },
    {
     "typ": "text",
     "titel": "Der Einheitskreis",
-    "text": "Der Einheitskreis hat den Radius 1 und den Mittelpunkt im Ursprung. **Wie kannst du sin α und cos α am Einheitskreis ablesen?**\n\n[[Klick]]\n\n[[Bild tr3-def]]\n\nDer Winkel α beginnt immer an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Sein zweiter Schenkel schneidet den Kreis im Punkt P. Bei einem spitzen Winkel entsteht ein rechtwinkeliges Dreieck mit der Hypotenuse 1:\n\n~ cos α = [[x | 1]] = x\n~ sin α = [[y | 1]] = y\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> In Worten: Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate des Punktes P am Einheitskreis. So sind sin α und cos α für alle Winkel festgelegt, auch über 90°.\n\n[[Animation einheitskreis]]\n\nZieh am Regler α über 90° hinaus. P wandert in den 2. Quadranten, seine x-Koordinate cos α wird negativ."
+    "text": "Der **Einheitskreis** hat den Radius 1 und den Mittelpunkt im Ursprung. **Wo findest du sin α und cos α am Einheitskreis?**\n\n[[Klick]]\n\n[[Bild tr3-def]]\n\nDer Winkel α beginnt an der positiven x-Achse und dreht gegen den Uhrzeigersinn. Im rechtwinkeligen Dreieck hat die Hypotenuse die Länge 1:\n\n~ cos α = [[x | 1]] = x\n~ sin α = [[y | 1]] = y\n\n[[Klick]]\n\n> **Sinus und Cosinus am Einheitskreis**\n> P = (cos α | sin α)\n> In Worten: Der Cosinus ist die x-Koordinate von P, der Sinus ist die y-Koordinate. Das gilt für alle Winkel.\n\n[[Klick]]\n\n**Was passiert mit cos α, wenn α größer als 90° wird?**\n\n[[Animation einheitskreis]]\n\nP liegt dann links von der y-Achse, und cos α wird negativ."
    },
    {
     "typ": "text",
     "titel": "Vorzeichen in den vier Quadranten",
-    "text": "Bei 150° ist cos α negativ und sin α positiv. **Welche Vorzeichen haben sin α und cos α in den anderen Bereichen?**\n\n[[Klick]]\n\n[[Bild tr3-quadranten]]\n\nDie Achsen teilen den Einheitskreis in vier Quadranten. Liegt P rechts von der y-Achse, ist cos α positiv. Liegt P oberhalb der x-Achse, ist sin α positiv.\n\n> **Vorzeichen**\n> 1. Quadrant (0° bis 90°): sin α und cos α positiv.\n> 2. Quadrant (90° bis 180°): sin α positiv, cos α negativ.\n> 3. Quadrant (180° bis 270°): sin α und cos α negativ.\n> 4. Quadrant (270° bis 360°): sin α negativ, cos α positiv.\n\nAuf den Achsen kannst du die Werte direkt ablesen:\n\n| Winkel α | [[+]] sin α | [[++]] cos α |\n| 0° | 0 | 1 |\n| 90° | 1 | 0 |\n| 180° | 0 | −1 |\n| 270° | −1 | 0 |\n| 360° | 0 | 1 |\n\n[[Klick]]\n\nWeil P auf einem Kreis mit Radius 1 liegt, sind sin α und cos α immer zwischen −1 und 1. Auch sin²α + cos²α = 1 gilt für alle Winkel."
+    "text": "**In welchen Quadranten ist sin α positiv, in welchen cos α?**\n\n[[Klick]]\n\n[[Bild tr3-quadranten]]\n\n> **Vorzeichen**\n> sin α ist oberhalb der x-Achse positiv, unterhalb negativ.\n> cos α ist rechts von der y-Achse positiv, links davon negativ.\n> Beide Werte liegen immer zwischen −1 und 1.\n\n[[Klick]]\n\nAuf den Achsen liest du die Werte direkt ab:\n\n| Winkel α | [[+]] sin α | [[++]] cos α |\n| 0° | 0 | 1 |\n| 90° | 1 | 0 |\n| 180° | 0 | −1 |\n| 270° | −1 | 0 |\n| 360° | 0 | 1 |"
    },
    {
     "typ": "aufgaben",
@@ -2715,50 +2739,49 @@
     "aufgaben": [
      "m3-tr6-werte",
      "m3-tr6-kran",
-     "m3-tr6-punkte",
-     "m3-tr6-luecke",
-     "m3-tr6-2aus5"
+     "m3-tr6-punkte"
     ]
    },
    {
     "typ": "text",
-    "titel": "Winkel über 90° zurückführen",
-    "text": "Der Taschenrechner zeigt sin 150° = 0,5, also denselben Wert wie sin 30°. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelst du P an der y-Achse, bekommst du den Punkt zum Winkel 180° − α. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen. Die Punkte zu 180° + α und 360° − α entstehen durch Spiegeln am Ursprung und an der x-Achse:\n\n| Winkel | [[+]] Sinus | [[++]] Cosinus |\n| 180° − α | sin α | −cos α |\n| 180° + α | −sin α | −cos α |\n| 360° − α | −sin α | cos α |\n\n[[Klick]]\n\n> **Ergänzungswinkel auf 180°**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> In Worten: Ein stumpfer Winkel hat denselben Sinus wie sein Ergänzungswinkel auf 180°. Der Cosinus wechselt das Vorzeichen."
+    "titel": "Verschiedene Winkel, gleicher Sinus",
+    "text": "sin 30° und sin 150° sind beide 0,5. **Woran liegt das?**\n\n[[Klick]]\n\n[[Bild tr3-symm]]\n\nSpiegelt man den Punkt zu 30° an der y-Achse, bekommt man den Punkt zu 180° − 30° = 150°. Er liegt gleich hoch, nur die x-Koordinate wechselt das Vorzeichen:\n\n~ sin 150° = sin 30°\n~ cos 150° = −cos 30°\n\n[[Klick]]\n\nUnter der x-Achse geht es genauso. Der grüne Punkt liegt 30° **vor** 360°, sein Spiegelbild (violett) liegt 30° **nach** 180°:\n\n~ grün: 360° − 30° = 330°\n~ violett: 180° + 30° = 210°\n\nBeide liegen gleich tief: sin 330° = sin 210° = −0,5.\n\n[[Klick]]\n\n> **Spiegeln am Einheitskreis**\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ cos(360° − α) = cos α"
    },
    {
     "typ": "text",
-    "titel": "Zwei Lösungen",
-    "text": "Gesucht sind alle Winkel α zwischen 0° und 360° mit sin α = 0,5. **Wie viele Lösungen gibt es, und wie findest du sie?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal, also gibt es zwei Lösungen:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°\n\nDer Taschenrechner liefert mit sin⁻¹ und cos⁻¹ immer nur **eine** Lösung. Die zweite bekommst du mit der Symmetrie:\n\n| Gleichung | α₁ (Rechner) | [[+]] α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\n[[Klick]]\n\nIst c negativ, liefert sin⁻¹ einen negativen Winkel, zum Beispiel sin⁻¹(−0,6) ≈ −36,87°. Addierst du 360°, bekommst du 323,13°. Die andere Lösung ist 180° + 36,87° = 216,87°. Die Animation zeigt das für jedes c.\n\n**Kurz nachgedacht:** Welche Winkel zwischen 0° und 360° erfüllen cos α = −0,5?\n\n[[Klick]]\n\ncos⁻¹(−0,5) = 120°, die zweite Lösung ist 360° − 120° = 240°. Beide liegen links von der y-Achse, wo cos α negativ ist."
+    "titel": "Zwei Lösungen beim Sinus",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = 0,5?**\n\n[[Klick]]\n\n[[Animation trzwei]]\n\nDie Gerade y = 0,5 schneidet den Einheitskreis zweimal. Der Rechner liefert nur einen Winkel, den zweiten bekommst du durch Spiegeln:\n\n~ α₁ = sin⁻¹(0,5) = 30°\n~ α₂ = 180° − 30° = 150°"
    },
    {
     "typ": "text",
-    "titel": "Flächeninhalt mit stumpfem Winkel",
-    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die Flächenformel mit dem Sinus auch für diesen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nJa. Bei einem stumpfen Winkel liegt die Höhe außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ = 60°, und es gilt sin(180° − γ) = sin γ:\n\n~ h = b · sin(180° − γ) = b · sin γ\n~ A = [[1 | 2]] · 6 · 5 · sin 120° ≈ 12,99 cm²\n\n> **Flächenformel für alle Dreiecke**\n> ~ A = [[1 | 2]] · a · b · sin γ\n> In Worten: Die Formel gilt für spitze, rechte und stumpfe Winkel, weil sin(180° − γ) = sin γ ist.\n\n**Kurz nachgedacht:** Bei welchem Winkel γ ist die Fläche für a = 6 cm und b = 5 cm am größten?\n\n[[Klick]]\n\nBei γ = 90°, denn dort hat sin γ den größten Wert 1. Die Fläche ist dann [[1 | 2]] · 6 · 5 = 15 cm². Bei 60° und bei 120° ist sie gleich groß."
+    "titel": "Der Rechner liefert einen negativen Winkel",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist sin α = −0,6?**\n\n[[Klick]]\n\n~ sin⁻¹(−0,6) ≈ −36,87°\n\nDas Minus bedeutet: Der Punkt P₁ liegt 36,87° **unter** der x-Achse.\n\n[[Klick]]\n\n[[Bild tr3-negativ]]\n\nBis zur vollen Drehung fehlen also noch 36,87°:\n\n~ α₁ = 360° − 36,87° = 323,13°\n\n[[Klick]]\n\nDas Spiegelbild P₂ liegt links, genauso tief unter der x-Achse. Du drehst zuerst 180° und dann noch 36,87° weiter:\n\n~ α₂ = 180° + 36,87° = 216,87°\n\nDas passt zur Regel 180° − α₁: 180° − (−36,87°) = 180° + 36,87°."
+   },
+   {
+    "typ": "text",
+    "titel": "Zwei Lösungen beim Cosinus",
+    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\n[[Klick]]\n\n[[Bild tr3-cos]]\n\nDer Cosinus ist die x-Koordinate. Beide Punkte liegen daher auf der senkrechten Geraden x = −0,5.\n\nZu P₁ drehst du 120° nach oben. Zu P₂ drehst du genauso weit nach unten, also 120° weniger als eine volle Drehung:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n[[Bild tr3-gleich]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> **Sinus:** Beide Punkte liegen gleich hoch. Du spiegelst an der y-Achse.\n> **Cosinus:** Beide Punkte liegen übereinander. Du spiegelst an der x-Achse.\n> Ist ein Winkel negativ, rechnest du + 360°."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Gleichungen und Flächen",
+    "titel": "Übung 2: Zwei Lösungen",
     "aufgaben": [
+     "m3-tr7-buch",
      "m3-tr7-gleichung",
-     "m3-tr7-symm",
-     "m3-tr7-zuord",
-     "m3-tr7-kran",
-     "m3-tr7-flaeche"
+     "m3-tr7-kran"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr3-ueberblick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α): Der Cosinus ist die x-Koordinate, der Sinus die y-Koordinate.\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n> ~ A = [[1 | 2]] · a · b · sin γ\n> Die Flächenformel gilt auch für stumpfe Winkel.\n\n| Gleichung | α₁ | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\nBeide Lösungen liegen zwischen 0° und 360°. Liefert der Rechner einen negativen Winkel, rechnest du + 360°. Für c = 1 und c = −1 gibt es nur eine Lösung."
+    "text": "[[Bild tr3-ueberblick]]\n\n> **Einheitskreis**\n> P = (cos α | sin α)\n> ~ sin(180° − α) = sin α\n> ~ cos(180° − α) = −cos α\n\n| Gleichung | α₁ | α₂ |\n| sin α = c | sin⁻¹(c) | 180° − α₁ |\n| cos α = c | cos⁻¹(c) | 360° − α₁ |\n\n**Typische Fehler:** Sinus und Cosinus am Einheitskreis verwechseln: cos α ist die x-Koordinate, sin α die y-Koordinate. Die zweite Lösung vergessen. Beim Cosinus 180° − α₁ statt 360° − α₁ rechnen."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st3-punkt",
-     "m3-tr-st3-2aus5",
-     "m3-tr-st3-luecke",
-     "m3-tr-st3-flaeche"
+     "m3-tr-st3-luecke"
     ]
    }
   ]
