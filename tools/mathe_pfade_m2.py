@@ -330,28 +330,29 @@ Man dividiert zuerst die Zahlen, dann die Zehnerpotenzen: 4 : 9 ≈ 0,44 und 10
 
 **Wo kommt das bei der Matura vor?** Sehr große und sehr kleine Zahlen und Einheiten kommen in vielen Textaufgaben vor, etwa bei Molekülen oder Satelliten (AG 2.1). Der Taschenrechner zeigt sie ebenfalls als Zehnerpotenz an.""")
 
-T('Zehnerpotenzen lesen', """| Zahl | Potenz | Name |
-| 1 000 | 10³ | tausend |
-| 1 000 000 | 10⁶ | Million |
-| 1 000 000 000 | 10⁹ | Milliarde |
-| 1 mit 12 Nullen | 10¹² | Billion |
+T('Zehnerpotenzen lesen', """**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.
+
+| Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |
+| 1 mit 12 Nullen | Billion | 10¹² | Tera (T) |
+| 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |
+| 1 000 000 | Million | 10⁶ | Mega (M) |
+| 1 000 | tausend | 10³ | Kilo (k) |
+| 100 | hundert | 10² | Hekto (h) |
+| 10 | zehn | 10¹ | Deka (da) |
+| 1 | eins | 10⁰ | |
+| 0,1 | Zehntel | 10⁻¹ | Dezi (d) |
+| 0,01 | Hundertstel | 10⁻² | Zenti (c) |
+| 0,001 | Tausendstel | 10⁻³ | Milli (m) |
+| 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |
+| 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |
 
 **Was fällt dir bei der Hochzahl auf?**
 
 [[Klick]]
 
-Sie ist gleich der Zahl der Nullen.
+Bei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.
 
-**Und bei kleinen Zahlen?**
-
-| Zahl | [[+]] Potenz | Name |
-| 0,1 | 10⁻¹ | Zehntel |
-| 0,01 | 10⁻² | Hundertstel |
-| 0,001 | 10⁻³ | Tausendstel |
-
-[[Klick]]
-
-Hier sagt die Hochzahl, an welcher Stelle nach dem Komma die 1 steht.
+Die Vorsilben stehen bei der Matura in der Formelsammlung (Abschnitt 2).
 
 **Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion.""")
 
@@ -382,14 +383,14 @@ Hier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.
 
 > **Gleitkommadarstellung**
 > ~ z = a · 10ᵏ
-> a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0. Die Hochzahl k ist eine ganze Zahl.
+> Die Hochzahl k ist eine ganze Zahl. Üblich ist die **normalisierte** Form: a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0.
 > Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.
 
 **Ist 45 · 10³ auch richtig?**
 
 [[Klick]]
 
-Der Wert stimmt, aber es ist keine Gleitkommadarstellung, weil vor dem Komma zwei Ziffern stehen.""")
+Ja, das ist auch eine Gleitkommadarstellung von 45 000, nur nicht die normalisierte. Theoretisch bist du frei: 45 · 10³ = 4,5 · 10⁴ = 0,45 · 10⁵.""")
 
 A('Übung 1: Zahlen umschreiben', ['m2-zp1-potenz', 'm2-zp1-gleit', 'm2-zp1-zurueck', 'm2-zp1-richtig'])
 
@@ -417,7 +418,7 @@ Ordne: Zahlen zu Zahlen, Potenzen zu Potenzen.
 ~ = 2 · 10 · 10⁵
 ~ = 2 · 10⁶
 
-Vor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.
+Normalisiert steht nur eine Ziffer vor dem Komma. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.
 
 [[Klick]]
 
@@ -432,15 +433,7 @@ T('Milli, Kilo, Mega', """**Wie viele Meter sind 3 km, und wie viele sind 5 mm?
 
 [[Klick]]
 
-3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Die Vorsilbe steht für eine Zehnerpotenz:
-
-| Vorsilbe | Zeichen | Faktor |
-| Giga | G | 10⁹ |
-| Mega | M | 10⁶ |
-| Kilo | k | 10³ |
-| Milli | m | 10⁻³ |
-| Mikro | μ | 10⁻⁶ |
-| Nano | n | 10⁻⁹ |
+3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Für die Vorsilbe setzt du die Zehnerpotenz aus der Tabelle ein.
 
 [[Klick]]
 
@@ -449,9 +442,7 @@ T('Milli, Kilo, Mega', """**Wie viele Meter sind 3 km, und wie viele sind 5 mm?
 [[Klick]]
 
 ~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³
-~ = 16 000
-
-**Dazu noch zwei Vorsilben aus dem Alltag:** Dezi heißt Zehntel (1 dm = 0,1 m), Zenti heißt Hundertstel (1 cm = 0,01 m).""")
+~ = 16 000""")
 
 A('Übung 2: Rechnen und Vorsilben', ['m2-zp2-rechnen', 'm2-zp2-vorsilben', 'm2-zp2-daten', 'm2-zp2-ordnen'])
 
@@ -515,10 +506,10 @@ A('Übung 3: Flächen und Raum', ['m2-zp3-flaeche', 'm2-zp3-raum', 'm2-zp3-aussa
 
 T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 | 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |
-| Gleitkomma | a · 10ᵏ, eine Ziffer vor dem Komma |
+| Gleitkomma | a · 10ᵏ, normalisiert: eine Ziffer vor dem Komma |
 | 0,001 | 10⁻³ |
 | mal, durch | Zahlen und Potenzen getrennt |
-| k, M, G | 10³, 10⁶, 10⁹ |
+| k, M, G, T | 10³, 10⁶, 10⁹, 10¹² |
 | m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |
 | 1 m² | 100 dm² = 10 000 cm² |
 | 1 m³ | 1 000 dm³ = 1 000 Liter |
@@ -528,7 +519,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 **Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴.""")
 
 A('Selbsttest', ['m2-zp-st-gleit', 'm2-zp-st-luecke', 'm2-zp-st-wasser', 'm2-zp-st-haar', 'm2-zp-st-stausee'])
-PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
+PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
               'titel': 'Zehnerpotenzen und Einheiten',
               'beschr': 'Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten '
                         '(AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.',

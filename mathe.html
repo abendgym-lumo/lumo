@@ -195,6 +195,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 @media (max-width:480px){.ptab.ttab th,.ptab.ttab td{padding:4px 5px}.ttab input{width:4.2em;padding:5px 3px}.ttab.tform td{padding:4px 2px}.ttab.tform input{width:3.6em;padding:5px 3px}.ttab input.tbT,.ttab.tform input.tbT{width:7em}}.ttab.tform .leer{display:inline-block;min-width:4em;border:1px solid currentColor;border-radius:3px;vertical-align:middle}
 .tbp{white-space:nowrap}.tbp .tbrt{min-width:0}.tbh{position:relative;top:-.85em;margin-left:1px;font-size:.9em}.tbh input{width:3em!important;min-width:0}.tbh .leer{display:inline-block;min-width:2em;height:1.5em;vertical-align:middle}.ttab.tform tr:has(.tbp){align-items:baseline}.ttab.tform tr:has(.tbp) td{vertical-align:baseline;padding-top:16px}
 .tbw{white-space:nowrap;display:inline-flex;align-items:center;vertical-align:middle}.tbwn{align-self:flex-start;margin:-.75em -.2em 0 0;font-size:.85em}.ttab.tform .tbwn input{width:1.9em;min-width:0;padding:2px 1px}.tbwn .leer{min-width:1.6em!important;height:1.3em}.tbw .wz{padding-left:.75em}.tbw .wzs{width:.77em}.tbw .wzi{padding:4px 2px 0 3px}.ttab.tform .tbw .wzi input{width:2.5em;padding:3px 2px}.tbw .wzi .leer{min-width:2.2em!important;height:1.4em}.ttab.tform tr:has(.tbw){align-items:center;margin:0 0 2px}.ttab.tform tr:has(.tbw) td{vertical-align:middle;padding:8px 2px 2px}.ttab tr:has(.tbw) .tbp .tbrt{min-width:0}.tbr>span:nth-child(2):has(.tbw){padding-top:14px}.ttab tr:has(.tbw) .tbh input{width:2em!important;padding:2px 1px}.ttab tr:has(.tbw) .tbh .leer{min-width:1.6em!important;height:1.3em}
+@media (max-width:480px){.ptab:not(.ttab):has(tr>:nth-child(4))>*>tr>*{padding-left:5px;padding-right:5px}.ptab:not(.ttab):has(tr>:nth-child(4)):has(tr:nth-child(10)){font-size:.8em}.ptab:not(.ttab):has(tr>:nth-child(4)):has(tr:nth-child(10))>*>tr>*{padding-left:4px;padding-right:3px}}/* patch207 */
 .tbr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:3px .15em}.tbr>span{display:flex;justify-content:center;align-self:stretch;padding:0 6px}.tbr>span:first-child{border-bottom:2px solid currentColor;padding-bottom:5px}.tbr>span:nth-child(2){padding-top:6px}.ttab.tfl,.ttab.tfl tbody{display:block}.ttab.tfl tr{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 6px}.ttab.tfl td{display:block}.ttab.tform .tbr input{width:3.1em}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbrt{min-width:2em;text-align:center}.ttab.tform:has(.tbr) td{padding-top:8px;padding-bottom:8px}
 @media (max-width:480px){.ttab.tform.tfl .tbr input{width:2.3em}.tfl .tbr>span{padding-left:4px;padding-right:4px}}
 @container (min-width:800px){.rtx .pgraph.gmitte{float:none;margin:4px auto 16px}}
@@ -2785,7 +2786,7 @@ const BANK=[
  fe:{0:[['5','Zähl nur die Nullen.']],1:[['5','1 000 000 hat sechs Nullen.'],['9','10⁹ ist eine Milliarde.']],2:[['12','10¹² ist eine Billion.'],['6','10⁶ ist eine Million.']],3:[['2','10² = 100. Bei Zahlen unter 1 ist die Hochzahl negativ.'],['-1','10⁻¹ = 0,1']],4:[['-4','Die 1 steht an der fünften Stelle nach dem Komma.'],['5','Bei Zahlen unter 1 ist die Hochzahl negativ.']]},
  hint:'Große Zahlen: Nullen zählen. Kleine Zahlen: Stelle nach dem Komma zählen.',
  lsg:'10⁴\n10⁶\n10⁹\n10⁻²\n10⁻⁵'},
-{id:'m2-zp1-gleit',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Gleitkommadarstellung',text:'Schreib in Gleitkommadarstellung. Vor dem Komma steht genau eine Ziffer.',
+{id:'m2-zp1-gleit',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Gleitkommadarstellung',text:'Schreib in normalisierter Gleitkommadarstellung. Vor dem Komma steht genau eine Ziffer.',
  formel:true,fluss:true,tab:[['a) 52 000 =','?5,2','· 10','^','?4'],['b) 700 000 =','?7','· 10','^','?5'],['c) 0,0036 =','?3,6','· 10','^','?−3'],['d) 0,00008 =','?8','· 10','^','?−5']],gen:0,
  fb:['eine Ziffer vor dem Komma','Komma 4 Stellen','eine Ziffer vor dem Komma','Komma 5 Stellen','eine Ziffer vor dem Komma','Komma 3 Stellen nach rechts','eine Ziffer vor dem Komma','Komma 5 Stellen nach rechts'],
  fe:{0:[['52','Vor dem Komma darf nur eine Ziffer stehen.']],1:[['3','Zähl, wie viele Stellen das Komma wandert, nicht nur die Nullen.']],2:[['70','Vor dem Komma darf nur eine Ziffer stehen.']],3:[['4','Zähl die Stellen noch einmal.']],4:[['36','Vor dem Komma darf nur eine Ziffer stehen.'],['0.36','Vor dem Komma darf nicht 0 stehen.']],5:[['3','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-2','Das Komma wandert bis hinter die 3.'],['-4','Das Komma wandert nur bis hinter die 3.']],7:[['5','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-4','Zähl bis hinter die 8.']]},
@@ -2797,13 +2798,13 @@ const BANK=[
  fe:{0:[['3000','10⁴ hat vier Nullen.'],['300000','10⁴ hat vier Nullen.']],1:[['25000','Das Komma wandert 3 Stellen, nicht die Nullen anhängen.'],['250','Das Komma wandert 3 Stellen.']],2:[['0.006','10⁻² = 0,01'],['600','Negative Hochzahl: Die Zahl wird klein.'],['-600','Negative Hochzahl heißt nicht negative Zahl.']],3:[['0.014','Das Komma wandert 3 Stellen.'],['0.00014','Das Komma wandert 3 Stellen.'],['1400','Negative Hochzahl: Die Zahl wird klein.']]},
  hint:'Positive Hochzahl: Komma nach rechts. Negative Hochzahl: Komma nach links.',
  lsg:'30 000\n2 500\n0,06\n0,0014'},
-{id:'m2-zp1-richtig',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Was ist eine Gleitkommadarstellung?',text:'Welche Schreibweise ist die Gleitkommadarstellung von 0,000 27?',
+{id:'m2-zp1-richtig',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Welche ist normalisiert?',text:'Welche Schreibweise ist die normalisierte Gleitkommadarstellung von 0,000 27?',
  opts:['2,7 · 10⁻⁴','27 · 10⁻⁵','0,27 · 10⁻³','2,7 · 10⁴','2,7 · 10⁻³'],
  fb:['','Der Wert stimmt, aber vor dem Komma stehen zwei Ziffern.','Der Wert stimmt, aber vor dem Komma steht 0.','Das ist 27 000.','Das ist 0,0027.'],
  hint:'Wie viele Stellen wandert das Komma bis hinter die 2?',
  lsg:'Das Komma wandert 4 Stellen nach rechts: 2,7 · 10⁻⁴'},
 /* Übung 2 */
-{id:'m2-zp2-rechnen',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Rechnen ohne Nullen',text:'Rechne im Kopf und gib das Ergebnis in Gleitkommadarstellung an.',
+{id:'m2-zp2-rechnen',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Rechnen ohne Nullen',text:'Rechne im Kopf und gib das Ergebnis in normalisierter Gleitkommadarstellung an.',
  formel:true,fluss:true,tab:[['a) 2 · 10³ · 4 · 10⁵ =','?8','· 10','^','?8'],['b) [[9 · 10⁸ | 3 · 10²]] =','?3','· 10','^','?6'],['c) 3 · 10⁻⁴ · 2 · 10⁶ =','?6','· 10','^','?2'],['d) 5 · 10⁴ · 6 · 10² =','?3','· 10','^','?7']],gen:0,
  fb:['2 · 4','3 + 5','9 : 3','8 − 2','3 · 2','−4 + 6','30 = 3 · 10¹','4 + 2 + 1'],
  fe:{0:[['6','Die Zahlen werden multipliziert.']],1:[['15','Hochzahlen addieren.']],3:[['4','Beim Dividieren werden die Hochzahlen subtrahiert, nicht dividiert.'],['10','Beim Dividieren wird subtrahiert.']],5:[['10','−4 + 6 = 2'],['-10','−4 + 6 = 2']],6:[['30','Vor dem Komma darf nur eine Ziffer stehen.']],7:[['6','Aus 30 wird 3 · 10¹, also kommt noch 1 dazu.'],['8','Hochzahlen addieren.']]},
@@ -2873,18 +2874,18 @@ const BANK=[
  hint:'Milli: 10⁻³, Nano: 10⁻⁹'},
 {id:'m2-zp-st-stausee',typ:'teile',m:2,th:'Potenzen',stufe:'matura',format:'typ2',gk:'AG 2.1',ti:'Stausee',
  text:'Ein Stausee enthält 80 Millionen m³ Wasser. Bei Vollbetrieb fließen 100 m³ pro Sekunde durch die Turbinen.',teile:[
- {typ:'mc',text:'Wie viel Wasser ist im See, in Gleitkommadarstellung?',opts:['8 · 10⁷ m³','80 · 10⁶ m³','8 · 10⁶ m³','8 · 10⁸ m³'],fb:['','Der Wert stimmt, aber vor dem Komma stehen zwei Ziffern.','80 Millionen = 8 · 10 · 10⁶','80 Millionen = 8 · 10 · 10⁶'],pkt:1,lsg:'80 · 10⁶ = 8 · 10⁷'},
+ {typ:'mc',text:'Wie viel Wasser ist im See, in normalisierter Gleitkommadarstellung?',opts:['8 · 10⁷ m³','80 · 10⁶ m³','8 · 10⁶ m³','8 · 10⁸ m³'],fb:['','Der Wert stimmt, aber vor dem Komma stehen zwei Ziffern.','80 Millionen = 8 · 10 · 10⁶','80 Millionen = 8 · 10 · 10⁶'],pkt:1,lsg:'80 · 10⁶ = 8 · 10⁷'},
  {typ:'mc',text:'Wie viele Sekunden dauert es, bis der See leer ist, wenn nichts zufließt?',opts:['8 · 10⁵ s','8 · 10⁹ s','8 · 10³ s','7,92 · 10⁷ s'],fb:['','Hier muss man dividieren.','7 − 2 = 5','Hier muss man dividieren, nicht subtrahieren.'],pkt:1,lsg:'[[8 · 10⁷ | 10²]] = 8 · 10⁵'},
  {typ:'mc',text:'Wie lange ist das ungefähr? Ein Tag hat rund 9 · 10⁴ Sekunden.',opts:['etwa 9 Tage','etwa 9 Stunden','etwa 90 Tage','etwa 1 Tag'],fb:['','8 · 10⁵ s sind mehr als 1 Tag.','80 : 9 ≈ 9','10⁵ ist zehnmal 10⁴.'],pkt:1,lsg:'[[8 · 10⁵ | 9 · 10⁴]] = [[80 | 9]] ≈ 9 Tage'}],
  hint:'Wassermenge durch Wasser pro Sekunde.'},
 /* Hausübungspaket pk-m2-zehner */
-{id:'m2-pk-zp-gleit',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Serie: Gleitkomma',text:'Schreib in Gleitkommadarstellung.',
+{id:'m2-pk-zp-gleit',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Serie: Gleitkomma',text:'Schreib in normalisierter Gleitkommadarstellung.',
  formel:true,fluss:true,tab:[['a) 8 300 =','?8,3','· 10','^','?3'],['b) 61 000 000 =','?6,1','· 10','^','?7'],['c) 0,045 =','?4,5','· 10','^','?−2'],['d) 0,0000009 =','?9','· 10','^','?−7']],gen:0,
  fb:['eine Ziffer vor dem Komma','3 Stellen','eine Ziffer vor dem Komma','7 Stellen','eine Ziffer vor dem Komma','2 Stellen nach rechts','eine Ziffer vor dem Komma','7 Stellen nach rechts'],
  fe:{0:[['83','Vor dem Komma darf nur eine Ziffer stehen.']],1:[['2','Zähl die Stellen, nicht nur die Nullen.']],2:[['61','Vor dem Komma darf nur eine Ziffer stehen.']],3:[['6','Zähl die Stellen, nicht nur die Nullen.']],4:[['45','Vor dem Komma darf nur eine Ziffer stehen.']],5:[['2','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.'],['-3','Das Komma wandert nur bis hinter die 4.']],7:[['-6','Zähl bis hinter die 9.'],['7','Die Zahl ist kleiner als 1, also ist die Hochzahl negativ.']]},
  hint:'Genau eine Ziffer vor dem Komma.',
  lsg:'8,3 · 10³\n6,1 · 10⁷\n4,5 · 10⁻²\n9 · 10⁻⁷'},
-{id:'m2-pk-zp-rechnen',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Serie: Rechnen',text:'Gib das Ergebnis in Gleitkommadarstellung an.',
+{id:'m2-pk-zp-rechnen',typ:'tabelle',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Serie: Rechnen',text:'Gib das Ergebnis in normalisierter Gleitkommadarstellung an.',
  formel:true,fluss:true,tab:[['a) 3 · 10⁶ · 3 · 10² =','?9','· 10','^','?8'],['b) [[6 · 10⁵ | 2 · 10⁷]] =','?3','· 10','^','?−2'],['c) 4 · 10⁵ + 5 · 10⁵ =','?9','· 10','^','?5'],['d) (2 · 10³)² =','?4','· 10','^','?6']],gen:0,
  fb:['3 · 3','6 + 2','6 : 2','5 − 7','4 + 5','Die Hochzahl bleibt gleich.','2² = 4','3 · 2'],
  fe:{1:[['12','Hochzahlen addieren.']],3:[['2','5 − 7 ist negativ.'],['12','Beim Dividieren wird subtrahiert.']],5:[['10','Beim Addieren bleibt die Hochzahl gleich.']],6:[['2','Auch die 2 wird quadriert.']],7:[['5','Potenz einer Potenz: multiplizieren.'],['9','3 · 2, nicht 3².']]},
@@ -13099,7 +13100,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m2-zehner",
   "m": 2,
   "v": 2,
-  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
   "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -13111,12 +13112,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zehnerpotenzen lesen",
-    "text": "| Zahl | Potenz | Name |\n| 1 000 | 10³ | tausend |\n| 1 000 000 | 10⁶ | Million |\n| 1 000 000 000 | 10⁹ | Milliarde |\n| 1 mit 12 Nullen | 10¹² | Billion |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nSie ist gleich der Zahl der Nullen.\n\n**Und bei kleinen Zahlen?**\n\n| Zahl | [[+]] Potenz | Name |\n| 0,1 | 10⁻¹ | Zehntel |\n| 0,01 | 10⁻² | Hundertstel |\n| 0,001 | 10⁻³ | Tausendstel |\n\n[[Klick]]\n\nHier sagt die Hochzahl, an welcher Stelle nach dem Komma die 1 steht.\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
+    "text": "**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.\n\n| Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |\n| 1 mit 12 Nullen | Billion | 10¹² | Tera (T) |\n| 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |\n| 1 000 000 | Million | 10⁶ | Mega (M) |\n| 1 000 | tausend | 10³ | Kilo (k) |\n| 100 | hundert | 10² | Hekto (h) |\n| 10 | zehn | 10¹ | Deka (da) |\n| 1 | eins | 10⁰ | |\n| 0,1 | Zehntel | 10⁻¹ | Dezi (d) |\n| 0,01 | Hundertstel | 10⁻² | Zenti (c) |\n| 0,001 | Tausendstel | 10⁻³ | Milli (m) |\n| 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |\n| 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nBei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.\n\nDie Vorsilben stehen bei der Matura in der Formelsammlung (Abschnitt 2).\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
    },
    {
     "typ": "text",
     "titel": "Gleitkommadarstellung",
-    "text": "Das Licht legt in einer Sekunde rund 300 000 000 m zurück. **Wie schreibt man das kürzer?**\n\n[[Klick]]\n\n~ 300 000 000 = 3 · 100 000 000\n~ = 3 · 10⁸\n\n[[Klick]]\n\n**Und 45 000?** Schieb das Komma so weit, bis genau eine Ziffer davor steht:\n\n[[Bild gleit-gross]]\n\nDas Komma wandert 4 Stellen nach links, also 45 000 = 4,5 · 10⁴.\n\n[[Klick]]\n\n**Und 0,00032?**\n\n[[Bild gleit-klein]]\n\nHier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.\n\n[[Klick]]\n\n> **Gleitkommadarstellung**\n> ~ z = a · 10ᵏ\n> a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0. Die Hochzahl k ist eine ganze Zahl.\n> Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.\n\n**Ist 45 · 10³ auch richtig?**\n\n[[Klick]]\n\nDer Wert stimmt, aber es ist keine Gleitkommadarstellung, weil vor dem Komma zwei Ziffern stehen."
+    "text": "Das Licht legt in einer Sekunde rund 300 000 000 m zurück. **Wie schreibt man das kürzer?**\n\n[[Klick]]\n\n~ 300 000 000 = 3 · 100 000 000\n~ = 3 · 10⁸\n\n[[Klick]]\n\n**Und 45 000?** Schieb das Komma so weit, bis genau eine Ziffer davor steht:\n\n[[Bild gleit-gross]]\n\nDas Komma wandert 4 Stellen nach links, also 45 000 = 4,5 · 10⁴.\n\n[[Klick]]\n\n**Und 0,00032?**\n\n[[Bild gleit-klein]]\n\nHier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.\n\n[[Klick]]\n\n> **Gleitkommadarstellung**\n> ~ z = a · 10ᵏ\n> Die Hochzahl k ist eine ganze Zahl. Üblich ist die **normalisierte** Form: a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0.\n> Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.\n\n**Ist 45 · 10³ auch richtig?**\n\n[[Klick]]\n\nJa, das ist auch eine Gleitkommadarstellung von 45 000, nur nicht die normalisierte. Theoretisch bist du frei: 45 · 10³ = 4,5 · 10⁴ = 0,45 · 10⁵."
    },
    {
     "typ": "aufgaben",
@@ -13131,12 +13132,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Rechnen mit Zehnerpotenzen",
-    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
+    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nNormalisiert steht nur eine Ziffer vor dem Komma. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
    },
    {
     "typ": "text",
     "titel": "Milli, Kilo, Mega",
-    "text": "**Wie viele Meter sind 3 km, und wie viele sind 5 mm?**\n\n[[Klick]]\n\n3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Die Vorsilbe steht für eine Zehnerpotenz:\n\n| Vorsilbe | Zeichen | Faktor |\n| Giga | G | 10⁹ |\n| Mega | M | 10⁶ |\n| Kilo | k | 10³ |\n| Milli | m | 10⁻³ |\n| Mikro | μ | 10⁻⁶ |\n| Nano | n | 10⁻⁹ |\n\n[[Klick]]\n\n**Wie viele Fotos mit 4 MB passen auf einen Stick mit 64 GB?** (MB und GB sind Megabyte und Gigabyte.)\n\n[[Klick]]\n\n~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³\n~ = 16 000\n\n**Dazu noch zwei Vorsilben aus dem Alltag:** Dezi heißt Zehntel (1 dm = 0,1 m), Zenti heißt Hundertstel (1 cm = 0,01 m)."
+    "text": "**Wie viele Meter sind 3 km, und wie viele sind 5 mm?**\n\n[[Klick]]\n\n3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Für die Vorsilbe setzt du die Zehnerpotenz aus der Tabelle ein.\n\n[[Klick]]\n\n**Wie viele Fotos mit 4 MB passen auf einen Stick mit 64 GB?** (MB und GB sind Megabyte und Gigabyte.)\n\n[[Klick]]\n\n~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³\n~ = 16 000"
    },
    {
     "typ": "aufgaben",
@@ -13171,7 +13172,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Merke |\n| 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |\n| Gleitkomma | a · 10ᵏ, eine Ziffer vor dem Komma |\n| 0,001 | 10⁻³ |\n| mal, durch | Zahlen und Potenzen getrennt |\n| k, M, G | 10³, 10⁶, 10⁹ |\n| m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |\n| 1 m² | 100 dm² = 10 000 cm² |\n| 1 m³ | 1 000 dm³ = 1 000 Liter |\n\n**Typische Fehler:** bei 0,00032 nur die Nullen nach dem Komma zählen; bei 45 · 10³ das Komma vergessen; 1 m² mit 100 cm² gleichsetzen; „billion“ mit Billion übersetzen; beim Addieren die Hochzahlen addieren.\n\n**Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴."
+    "text": "| Thema | Merke |\n| 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |\n| Gleitkomma | a · 10ᵏ, normalisiert: eine Ziffer vor dem Komma |\n| 0,001 | 10⁻³ |\n| mal, durch | Zahlen und Potenzen getrennt |\n| k, M, G, T | 10³, 10⁶, 10⁹, 10¹² |\n| m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |\n| 1 m² | 100 dm² = 10 000 cm² |\n| 1 m³ | 1 000 dm³ = 1 000 Liter |\n\n**Typische Fehler:** bei 0,00032 nur die Nullen nach dem Komma zählen; bei 45 · 10³ das Komma vergessen; 1 m² mit 100 cm² gleichsetzen; „billion“ mit Billion übersetzen; beim Addieren die Hochzahlen addieren.\n\n**Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴."
    },
    {
     "typ": "aufgaben",
@@ -30873,8 +30874,11 @@ const TR_AK='#1f4e9e',TR_GK='#c0392b',TR_HY='#1e8449';
 /* patch205: √a und √(−4) mit Strich über dem ganzen Ausdruck; zweiter Text ohne weißen Rand, damit der Strich sichtbar bleibt */
 const WZ_R=/√(?:\(([^)]*)\)|([\p{L}\d]+))/gu;
 const trWz=(t,ueber)=>esc(t).replace(WZ_R,(m,k,e)=>`<tspan font-size="1.2em">√</tspan><tspan${ueber?' text-decoration="overline"':''}>${k||e}</tspan>`);
+/* patch208: ⁻⁴ als hochgestellter Text */
+const HO_Z='⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ',HO_N='0123456789−+nkm';
+const trHo=h=>h.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻⁺ⁿᵏᵐ]+/g,m=>/^[¹²³]$/.test(m)?m:`<tspan dx=".18em" dy="-.55em" font-size=".72em">${[...m].map(c=>HO_N[HO_Z.indexOf(c)]).join('')}</tspan><tspan dy=".4em">​</tspan>`);
 const trTx=(x,y,t,o)=>{o=o||{};if(String(t).includes('√')&&!o.wz)return trTx(x,y,t,{...o,wz:1})+trTx(x,y,t,{...o,wz:2});const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
-  return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${o.wz?trWz(t,o.wz===2):esc(t)}</text>`};
+  return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${trHo(o.wz?trWz(t,o.wz===2):esc(t))}</text>`};
 /* Bruch mit Bruchstrich, Mitte bei x, Bruchstrich bei y */
 function trBruch(x,y,z,n,o){o=o||{};const s=o.s||14,w=Math.max(z.length,n.length)*s*0.52+6;
   return trTx(x,y-6,z,{s,c:o.cz||'#222'})+svgL(x-w/2,y,x+w/2,y,'#222',1.4)+trTx(x,y+s+3,n,{s,c:o.cn||'#222'})}

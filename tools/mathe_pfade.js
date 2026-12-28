@@ -965,7 +965,7 @@
   "id": "v-m2-zehner",
   "m": 2,
   "v": 2,
-  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
   "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -977,12 +977,12 @@
    {
     "typ": "text",
     "titel": "Zehnerpotenzen lesen",
-    "text": "| Zahl | Potenz | Name |\n| 1 000 | 10³ | tausend |\n| 1 000 000 | 10⁶ | Million |\n| 1 000 000 000 | 10⁹ | Milliarde |\n| 1 mit 12 Nullen | 10¹² | Billion |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nSie ist gleich der Zahl der Nullen.\n\n**Und bei kleinen Zahlen?**\n\n| Zahl | [[+]] Potenz | Name |\n| 0,1 | 10⁻¹ | Zehntel |\n| 0,01 | 10⁻² | Hundertstel |\n| 0,001 | 10⁻³ | Tausendstel |\n\n[[Klick]]\n\nHier sagt die Hochzahl, an welcher Stelle nach dem Komma die 1 steht.\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
+    "text": "**Wie lauten die Hochzahlen?** Die Vorsilben kennst du von Einheiten, etwa Kilo bei Kilogramm.\n\n| Zahl | Name | [[+]] Potenz | [[++]] Vorsilbe |\n| 1 mit 12 Nullen | Billion | 10¹² | Tera (T) |\n| 1 000 000 000 | Milliarde | 10⁹ | Giga (G) |\n| 1 000 000 | Million | 10⁶ | Mega (M) |\n| 1 000 | tausend | 10³ | Kilo (k) |\n| 100 | hundert | 10² | Hekto (h) |\n| 10 | zehn | 10¹ | Deka (da) |\n| 1 | eins | 10⁰ | |\n| 0,1 | Zehntel | 10⁻¹ | Dezi (d) |\n| 0,01 | Hundertstel | 10⁻² | Zenti (c) |\n| 0,001 | Tausendstel | 10⁻³ | Milli (m) |\n| 0,000001 | Millionstel | 10⁻⁶ | Mikro (μ) |\n| 0,000000001 | Milliardstel | 10⁻⁹ | Nano (n) |\n\n**Was fällt dir bei der Hochzahl auf?**\n\n[[Klick]]\n\nBei großen Zahlen ist sie gleich der Zahl der Nullen. Bei kleinen Zahlen steht ein Minus, und sie sagt, an welcher Stelle nach dem Komma die 1 steht.\n\nDie Vorsilben stehen bei der Matura in der Formelsammlung (Abschnitt 2).\n\n**Achtung bei englischen Texten:** „billion“ heißt auf Deutsch Milliarde, „trillion“ heißt Billion."
    },
    {
     "typ": "text",
     "titel": "Gleitkommadarstellung",
-    "text": "Das Licht legt in einer Sekunde rund 300 000 000 m zurück. **Wie schreibt man das kürzer?**\n\n[[Klick]]\n\n~ 300 000 000 = 3 · 100 000 000\n~ = 3 · 10⁸\n\n[[Klick]]\n\n**Und 45 000?** Schieb das Komma so weit, bis genau eine Ziffer davor steht:\n\n[[Bild gleit-gross]]\n\nDas Komma wandert 4 Stellen nach links, also 45 000 = 4,5 · 10⁴.\n\n[[Klick]]\n\n**Und 0,00032?**\n\n[[Bild gleit-klein]]\n\nHier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.\n\n[[Klick]]\n\n> **Gleitkommadarstellung**\n> ~ z = a · 10ᵏ\n> a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0. Die Hochzahl k ist eine ganze Zahl.\n> Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.\n\n**Ist 45 · 10³ auch richtig?**\n\n[[Klick]]\n\nDer Wert stimmt, aber es ist keine Gleitkommadarstellung, weil vor dem Komma zwei Ziffern stehen."
+    "text": "Das Licht legt in einer Sekunde rund 300 000 000 m zurück. **Wie schreibt man das kürzer?**\n\n[[Klick]]\n\n~ 300 000 000 = 3 · 100 000 000\n~ = 3 · 10⁸\n\n[[Klick]]\n\n**Und 45 000?** Schieb das Komma so weit, bis genau eine Ziffer davor steht:\n\n[[Bild gleit-gross]]\n\nDas Komma wandert 4 Stellen nach links, also 45 000 = 4,5 · 10⁴.\n\n[[Klick]]\n\n**Und 0,00032?**\n\n[[Bild gleit-klein]]\n\nHier wandert es 4 Stellen nach rechts, also 0,00032 = 3,2 · 10⁻⁴.\n\n[[Klick]]\n\n> **Gleitkommadarstellung**\n> ~ z = a · 10ᵏ\n> Die Hochzahl k ist eine ganze Zahl. Üblich ist die **normalisierte** Form: a hat genau **eine** Ziffer vor dem Komma, und zwar nicht 0.\n> Große Zahlen: k ist positiv. Zahlen zwischen 0 und 1: k ist negativ.\n\n**Ist 45 · 10³ auch richtig?**\n\n[[Klick]]\n\nJa, das ist auch eine Gleitkommadarstellung von 45 000, nur nicht die normalisierte. Theoretisch bist du frei: 45 · 10³ = 4,5 · 10⁴ = 0,45 · 10⁵."
    },
    {
     "typ": "aufgaben",
@@ -997,12 +997,12 @@
    {
     "typ": "text",
     "titel": "Rechnen mit Zehnerpotenzen",
-    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nVor dem Komma darf nur eine Ziffer stehen. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
+    "text": "**Wie viel ist 3 · 10⁴ · 2 · 10⁵?**\n\n[[Klick]]\n\nOrdne: Zahlen zu Zahlen, Potenzen zu Potenzen.\n\n~ (3 · 2) · (10⁴ · 10⁵) = 6 · 10⁹\n\n**Und [[8 · 10⁷ | 2 · 10³]]?**\n\n[[Klick]]\n\n~ [[8 | 2]] · [[10⁷ | 10³]] = 4 · 10⁴\n\n[[Klick]]\n\n**Und 5 · 10³ · 4 · 10²?**\n\n[[Klick]]\n\n~ (5 · 4) · (10³ · 10²) = 20 · 10⁵\n~ = 2 · 10 · 10⁵\n~ = 2 · 10⁶\n\nNormalisiert steht nur eine Ziffer vor dem Komma. Darum wird aus 20 die Rechnung 2 · 10, und die Hochzahl steigt um 1.\n\n[[Klick]]\n\n> **Mal und durch**\n> ~ (a · 10ᵐ) · (b · 10ⁿ) = (a · b) · 10[[^m + n]]\n> ~ [[a · 10ᵐ | b · 10ⁿ]] = [[a | b]] · 10[[^m − n]]\n> In Worten: Zahlen und Zehnerpotenzen getrennt rechnen. Hochzahlen bei „mal“ addieren, bei „durch“ subtrahieren.\n\n**Beim Addieren** geht das nur mit gleicher Hochzahl: 3 · 10⁵ + 2 · 10⁵ = 5 · 10⁵."
    },
    {
     "typ": "text",
     "titel": "Milli, Kilo, Mega",
-    "text": "**Wie viele Meter sind 3 km, und wie viele sind 5 mm?**\n\n[[Klick]]\n\n3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Die Vorsilbe steht für eine Zehnerpotenz:\n\n| Vorsilbe | Zeichen | Faktor |\n| Giga | G | 10⁹ |\n| Mega | M | 10⁶ |\n| Kilo | k | 10³ |\n| Milli | m | 10⁻³ |\n| Mikro | μ | 10⁻⁶ |\n| Nano | n | 10⁻⁹ |\n\n[[Klick]]\n\n**Wie viele Fotos mit 4 MB passen auf einen Stick mit 64 GB?** (MB und GB sind Megabyte und Gigabyte.)\n\n[[Klick]]\n\n~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³\n~ = 16 000\n\n**Dazu noch zwei Vorsilben aus dem Alltag:** Dezi heißt Zehntel (1 dm = 0,1 m), Zenti heißt Hundertstel (1 cm = 0,01 m)."
+    "text": "**Wie viele Meter sind 3 km, und wie viele sind 5 mm?**\n\n[[Klick]]\n\n3 km = 3 · 10³ m und 5 mm = 5 · 10⁻³ m. Für die Vorsilbe setzt du die Zehnerpotenz aus der Tabelle ein.\n\n[[Klick]]\n\n**Wie viele Fotos mit 4 MB passen auf einen Stick mit 64 GB?** (MB und GB sind Megabyte und Gigabyte.)\n\n[[Klick]]\n\n~ [[64 · 10⁹ | 4 · 10⁶]] = 16 · 10³\n~ = 16 000"
    },
    {
     "typ": "aufgaben",
@@ -1037,7 +1037,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Merke |\n| 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |\n| Gleitkomma | a · 10ᵏ, eine Ziffer vor dem Komma |\n| 0,001 | 10⁻³ |\n| mal, durch | Zahlen und Potenzen getrennt |\n| k, M, G | 10³, 10⁶, 10⁹ |\n| m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |\n| 1 m² | 100 dm² = 10 000 cm² |\n| 1 m³ | 1 000 dm³ = 1 000 Liter |\n\n**Typische Fehler:** bei 0,00032 nur die Nullen nach dem Komma zählen; bei 45 · 10³ das Komma vergessen; 1 m² mit 100 cm² gleichsetzen; „billion“ mit Billion übersetzen; beim Addieren die Hochzahlen addieren.\n\n**Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴."
+    "text": "| Thema | Merke |\n| 10⁶, 10⁹, 10¹² | Million, Milliarde, Billion |\n| Gleitkomma | a · 10ᵏ, normalisiert: eine Ziffer vor dem Komma |\n| 0,001 | 10⁻³ |\n| mal, durch | Zahlen und Potenzen getrennt |\n| k, M, G, T | 10³, 10⁶, 10⁹, 10¹² |\n| m, μ, n | 10⁻³, 10⁻⁶, 10⁻⁹ |\n| 1 m² | 100 dm² = 10 000 cm² |\n| 1 m³ | 1 000 dm³ = 1 000 Liter |\n\n**Typische Fehler:** bei 0,00032 nur die Nullen nach dem Komma zählen; bei 45 · 10³ das Komma vergessen; 1 m² mit 100 cm² gleichsetzen; „billion“ mit Billion übersetzen; beim Addieren die Hochzahlen addieren.\n\n**Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴."
    },
    {
     "typ": "aufgaben",
