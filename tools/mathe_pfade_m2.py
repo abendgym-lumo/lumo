@@ -1375,7 +1375,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-intervall]]
 **Typische Fehler:** „mindestens“ mit ≤ übersetzen; das Zeichen nicht umdrehen; das Zeichen wegen einer negativen Zahl auf der anderen Seite umdrehen; [ und ( verwechseln; die Antwort im Kontext vergessen.""")
 
 A('Selbsttest', ['m2-un-st-delegation', 'm2-un-st-luecke', 'm2-un-st-beide', 'm2-un-st-gas', 'm2-un-st-umzug'])
-PFADE.append({'id': 'v-m2-ungleichungen', 'm': 2, 'v': 1, 'neu': 'Neu: Lift und Kisten, Lösungen ausprobieren und Zeichen umdrehen (Animationen), Intervalle, drei Aufgaben aus dem Aufgabenpool.',
+PFADE.append({'id': 'v-m2-ungleichungen', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Lösungsmengen sind durchgezogene Linien, die Grundmenge steht immer dabei, und das umgedrehte Ungleichungszeichen ist farbig hervorgehoben.',
               'titel': 'Ungleichungen und Intervalle',
               'beschr': 'Aufstellen mit mindestens und höchstens, lösen, Zeichen umdrehen, Zahlengerade und Intervall, Antwort im Kontext (AG 2.4). '
                         'Selbsttest mit Aufgaben der Matura. Etwa 90 Minuten.',

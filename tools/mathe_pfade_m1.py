@@ -781,7 +781,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -999,7 +999,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Die Aufgabe zur Schule hat andere Zahlen. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Kleine Verbesserungen in den Texten.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1248,7 +1248,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Setz in den alten und in den neuen Term dieselbe Zahl ein, zum Beispiel x = 10. Kommt Verschiedenes heraus, steckt ein Fehler drin.""")
 
 A('Selbsttest', ['m1-te-st-positiv', 'm1-te-st-museum', 'm1-te-st-luecke', 'm1-te-st-strom', 'm1-te-st-raten'])
-PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 1, 'neu': 'Neu: Terme aufstellen und deuten, gleichwertige Terme vergleichen, zusammenfassen, ausmultiplizieren mit Flächenbild, Minus vor der Klammer.',
+PFADE.append({'id': 'v-m1-terme', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Probe mit zwei Zahlen steht jetzt in einer kleinen Tabelle, die Animation mit den Streifen ist weg. Das Beispiel mit dem Gutschein ist klarer formuliert.',
               'titel': 'Terme aufstellen und vereinfachen',
               'beschr': 'Variable als Platzhalter, vom Text zum Term und zurück, gleichwertige Terme, zusammenfassen, Klammern auflösen '
                         '(AG 1.2, AG 2.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1990,7 +1990,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',
@@ -2206,7 +2206,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Kleine Verbesserungen in den Texten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
