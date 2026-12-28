@@ -1828,55 +1828,52 @@ Auch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist
 | t = [[s | v]] | **t ~ [[1 | v]]** (Fahrzeit t, Geschwindigkeit v): Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |
 | I = [[U | R]] | **I ~ [[1 | R]]** (Stromstärke I, Widerstand R): Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |""")
 
-T('Rechnen mit indirekter Proportionalität', """In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**
+T('Rechnen mit indirekter Proportionalität', """Für eine Radtour brauchst du 3 Stunden, wenn du durchschnittlich 20 km/h fährst. **Wie lange brauchst du mit 15 km/h? Wie schnell musst du fahren, damit du nur 2 Stunden brauchst?**
 
 [[Klick]]
 
-[[Bild ip-boyle]]
+[[Bild ip-radtour]]
 
-Ansatz für eine indirekte Proportionalität:
+Je schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. Die Zeit t ist indirekt proportional zur Geschwindigkeit v:
 
-~ p(V) = [[c | V]]
+~ t(v) = [[c | v]]
 
-Bekannt ist p(60) = 1. Einsetzen ergibt c:
+Bekannt ist t(20) = 3. Einsetzen ergibt c:
 
-~ [[c | 60]] = 1 | · 60
+~ [[c | 20]] = 3 | · 20
 ~ c = 60
 
-Die Funktionsgleichung ist p(V) = [[60 | V]].
+Die Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.
 
 [[Klick]]
 
-~ p(20) = [[60 | 20]] = 3
+~ t(15) = [[60 | 15]] = 4
 
-Bei 20 ml ist der Druck 3 bar.
-
-[[Klick]]
-
-~ [[60 | V]] = 4 | · V
-~ 60 = 4 · V | : 4
-~ V = 15
-
-Bei 15 ml ist der Druck 4 bar.
-
-In der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt.""")
-
-T('Reicht „je mehr, desto weniger“?', """Auf einer Wertkarte sind 30 € Guthaben. Jeden Tag werden 0,50 € abgebucht. **Ist das Guthaben indirekt proportional zur Anzahl der Tage t?**
+Mit 15 km/h brauchst du 4 Stunden.
 
 [[Klick]]
 
-| Tage t | Guthaben G(t) in € | [[+]] t · G(t) |
-| 10 | 25 | 250 |
-| 20 | 20 | 400 |
-| 40 | 10 | 400 |
+~ [[60 | v]] = 2 | · v
+~ 60 = 2 · v | : 2
+~ v = 30
 
-Nein. Von 10 auf 20 Tage wird das Guthaben nicht halbiert, und das Produkt ist nicht bei allen Paaren gleich. G(t) = 30 − 0,5 · t ist eine lineare Funktion.
+Für 2 Stunden musst du 30 km/h fahren.""")
 
-> **Indirekte Proportionalität prüfen**
-> Das Produkt x · y muss für alle Wertepaare gleich sein.
-> „Je mehr, desto weniger“ allein reicht nicht.""")
+T('Reicht „je mehr, desto weniger“?', """Auf einer Wertkarte sind 30 € Guthaben. Jeden Tag werden 0,50 € abgebucht. Je mehr Tage vergehen, desto kleiner ist das Guthaben. **Ist es deshalb indirekt proportional zur Anzahl der Tage t? Stell die Funktionsgleichung auf.**
 
-A('Übung 1: Erkennen und berechnen', ['m3-ip1-tabelle', 'm3-ip1-erkennen', 'm3-ip1-buch', 'm3-ip3-pumpen', 'm3-ip3-prozent'])
+[[Klick]]
+
+~ G(t) = 30 − 0,5 · t
+
+Das ist eine **lineare Funktion** mit k = −0,5 und d = 30. Eine indirekte Proportionalität hätte die Form G(t) = [[c | t]].
+
+[[Klick]]
+
+> **Indirekte Proportionalität erkennen**
+> „Je mehr, desto weniger“ allein reicht nicht. Die Funktionsgleichung muss die Form f(x) = [[c | x]] haben.
+> In einer Tabelle erkennst du das am Produkt: x · f(x) ist immer gleich.""")
+
+A('Übung 1: Erkennen und berechnen', ['m3-ip1-tabelle', 'm3-ip1-erkennen', 'm3-ip1-buch', 'm3-ip3-pumpen', 'm3-ip3-spritze', 'm3-ip3-prozent'])
 
 T('Der Graph: eine Hyperbel', """**Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn x auch negativ sein darf?**
 
@@ -1959,7 +1956,7 @@ A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-i
 PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
-                        'Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.',
+                        'Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------

@@ -10389,6 +10389,10 @@ function ipBild(art){let s='';
     s+=qfKurve(X,Y,x=>6/x,0.84,7,0,7,{c:QF_B});return s}
   if(art==='st-graph'){const F=lfAx({x0:-7,x1:7,y0:-7,y1:7,ux:22.5,uy:20,ox:14,oy:300,gx:1,gy:1,lab:false,xn:'x',yn:'f(x)',fs:11}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipAeste(X,Y,-12,-7,7,-7,7,{c:QF_B,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);return s}
+  if(art==='radtour'){const F=lfAx({x0:0,x1:42,y0:0,y1:7,ux:7,uy:32,ox:30,oy:254,gx:5,gy:0.5,lx:5,ly:1,xn:'v in km/h',yn:'t in h',fs:12}),X=F.X,Y=F.Y;s+=F.s;
+    s+=ipFuehr(X,Y,20,3,QF_G)+ipFuehr(X,Y,15,4,QF_R)+ipFuehr(X,Y,30,2,QF_P);
+    s+=qfKurve(X,Y,v=>60/v,8.6,42,0,7,{c:QF_B});
+    s+=fgP(X,Y,[20,3],QF_G,5.5)+fgP(X,Y,[15,4],QF_R,5.5)+fgP(X,Y,[30,2],QF_P,5.5);return s}
   if(art==='boyle'){const F=lfAx({x0:0,x1:70,y0:0,y1:7,ux:4.3,uy:32,ox:30,oy:254,gx:5,gy:0.5,lx:10,ly:1,xn:'V in ml',yn:'p in bar',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipFuehr(X,Y,60,1,QF_G)+ipFuehr(X,Y,15,4,QF_P)+ipFuehr(X,Y,20,3,QF_R);
     s+=qfKurve(X,Y,v=>60/v,8.6,70,0,7,{c:QF_B});
@@ -11481,6 +11485,7 @@ const BILDER={
  'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
  'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
  'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = c : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
+ 'ip-radtour':{w:350,h:284,neben:true,alt:'Fahrzeit t(v) = 60 : v einer Radtour: (20 | 3) grün, (15 | 4) rot und (30 | 2) violett. Doppelte Geschwindigkeit, halbe Zeit.',svg:()=>ipBild('radtour')},
  'ip-boyle':{w:350,h:284,neben:true,alt:'Druck p(V) = 60 : V in einer Spritze: (60 | 1) zu Beginn, (20 | 3) und (15 | 4). Halbes Volumen, doppelter Druck.',svg:()=>ipBild('boyle')},
  'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = c.',svg:()=>ipBild('ueberblick')},
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},

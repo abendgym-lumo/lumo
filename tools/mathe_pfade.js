@@ -2380,7 +2380,7 @@
   "v": 5,
   "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
-  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
+  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Fahrzeit und Geschwindigkeit (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2395,12 +2395,12 @@
    {
     "typ": "text",
     "titel": "Rechnen mit indirekter Proportionalität",
-    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**\n\n[[Klick]]\n\n[[Bild ip-boyle]]\n\nAnsatz für eine indirekte Proportionalität:\n\n~ p(V) = [[c | V]]\n\nBekannt ist p(60) = 1. Einsetzen ergibt c:\n\n~ [[c | 60]] = 1 | · 60\n~ c = 60\n\nDie Funktionsgleichung ist p(V) = [[60 | V]].\n\n[[Klick]]\n\n~ p(20) = [[60 | 20]] = 3\n\nBei 20 ml ist der Druck 3 bar.\n\n[[Klick]]\n\n~ [[60 | V]] = 4 | · V\n~ 60 = 4 · V | : 4\n~ V = 15\n\nBei 15 ml ist der Druck 4 bar.\n\nIn der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt."
+    "text": "Für eine Radtour brauchst du 3 Stunden, wenn du durchschnittlich 20 km/h fährst. **Wie lange brauchst du mit 15 km/h? Wie schnell musst du fahren, damit du nur 2 Stunden brauchst?**\n\n[[Klick]]\n\n[[Bild ip-radtour]]\n\nJe schneller du fährst, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. Die Zeit t ist indirekt proportional zur Geschwindigkeit v:\n\n~ t(v) = [[c | v]]\n\nBekannt ist t(20) = 3. Einsetzen ergibt c:\n\n~ [[c | 20]] = 3 | · 20\n~ c = 60\n\nDie Funktionsgleichung ist t(v) = [[60 | v]]. Die Zahl 60 ist die Länge der Strecke in km.\n\n[[Klick]]\n\n~ t(15) = [[60 | 15]] = 4\n\nMit 15 km/h brauchst du 4 Stunden.\n\n[[Klick]]\n\n~ [[60 | v]] = 2 | · v\n~ 60 = 2 · v | : 2\n~ v = 30\n\nFür 2 Stunden musst du 30 km/h fahren."
    },
    {
     "typ": "text",
     "titel": "Reicht „je mehr, desto weniger“?",
-    "text": "Auf einer Wertkarte sind 30 € Guthaben. Jeden Tag werden 0,50 € abgebucht. **Ist das Guthaben indirekt proportional zur Anzahl der Tage t?**\n\n[[Klick]]\n\n| Tage t | Guthaben G(t) in € | [[+]] t · G(t) |\n| 10 | 25 | 250 |\n| 20 | 20 | 400 |\n| 40 | 10 | 400 |\n\nNein. Von 10 auf 20 Tage wird das Guthaben nicht halbiert, und das Produkt ist nicht bei allen Paaren gleich. G(t) = 30 − 0,5 · t ist eine lineare Funktion.\n\n> **Indirekte Proportionalität prüfen**\n> Das Produkt x · y muss für alle Wertepaare gleich sein.\n> „Je mehr, desto weniger“ allein reicht nicht."
+    "text": "Auf einer Wertkarte sind 30 € Guthaben. Jeden Tag werden 0,50 € abgebucht. Je mehr Tage vergehen, desto kleiner ist das Guthaben. **Ist es deshalb indirekt proportional zur Anzahl der Tage t? Stell die Funktionsgleichung auf.**\n\n[[Klick]]\n\n~ G(t) = 30 − 0,5 · t\n\nDas ist eine **lineare Funktion** mit k = −0,5 und d = 30. Eine indirekte Proportionalität hätte die Form G(t) = [[c | t]].\n\n[[Klick]]\n\n> **Indirekte Proportionalität erkennen**\n> „Je mehr, desto weniger“ allein reicht nicht. Die Funktionsgleichung muss die Form f(x) = [[c | x]] haben.\n> In einer Tabelle erkennst du das am Produkt: x · f(x) ist immer gleich."
    },
    {
     "typ": "aufgaben",
@@ -2410,6 +2410,7 @@
      "m3-ip1-erkennen",
      "m3-ip1-buch",
      "m3-ip3-pumpen",
+     "m3-ip3-spritze",
      "m3-ip3-prozent"
     ]
    },
