@@ -707,7 +707,7 @@ Die Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen
 > In Worten: beide Zahlen addieren, dann durch 2 dividieren.
 > Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere.""")
 
-A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl', 'm1-zm2-luecke'])
+A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl'])
 
 T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**
 
@@ -781,7 +781,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
