@@ -10806,7 +10806,7 @@ function m2Bild(a){let s='';const R=(x,y,w,h,c,o)=>`<rect x="${f1(x)}" y="${f1(y
     if(a==='wuerfel'){for(let i=1;i<n;i++){const t=i/n,c='#7f8fb0';s+=svgL(x+S*t,y,x+S*t,y+S,c,.8)+svgL(x,y+S*t,x+S,y+S*t,c,.8)+svgL(x+S*t,y,x+S*t+d,y-d,c,.8)+svgL(x+d*t,y-d*t,x+S+d*t,y-d*t,c,.8)+svgL(x+S+d*t,y-d*t,x+S+d*t,y+S-d*t,c,.8)+svgL(x+S,y+S*t,x+S+d,y+S*t-d,c,.8)}
       s+=R(x,y+S-13,13,13,QF_O,.8)+trTx(x-32,y+S-2,'1 dm³',{s:14,c:QF_O})+trTx(x+S/2,y+S+20,'10 dm',{s:15})+trTx(x+S+d+28,y+S/2-d/2,'10 dm',{s:15})}
     else s+=trTx(x+S/2,y+S+22,'³√V',{s:17,c:QF_R})+trTx(x+S/2,y+S/2+7,'V',{s:20,c:QF_B})}
-  if(a==='wurzel')s+=R(95,14,100,100,QF_B,.16)+`<rect x="95" y="14" width="100" height="100" fill="none" stroke="#333" stroke-width="2.2"/>`+trTx(145,62,'Fläche',{s:15,c:QF_B})+trTx(145,82,'a',{s:20,c:QF_B})+trTx(145,136,'√a',{s:18,c:QF_R})+trTx(216,70,'√a',{s:18,c:QF_R});
+  if(a==='wurzel')s+=R(95,14,100,100,QF_B,.16)+`<rect x="95" y="14" width="100" height="100" fill="none" stroke="#333" stroke-width="2.2"/>`+trTx(145,62,'Fläche',{s:15,c:QF_B})+trTx(145,82,'A',{s:20,c:QF_B})+trTx(145,136,'√A',{s:18,c:QF_R})+trTx(216,70,'√A',{s:18,c:QF_R});
   if(a==='rk'){const f=(x,y,w,h,c,b,t,n)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${b}" stroke="${c}" stroke-width="2"/>`+trTx(x+10,y+24,t,{s:20,a:'start',c,h:0})+trTx(x+w-10,y+22,n,{s:13,a:'end',c,h:0});
     s+=f(4,4,332,192,'#6c3483','#f5eef8','ℂ','i, 3 + 2i, √(−4)')+f(16,38,308,152,'#1f4e9e','#eaf1fb','ℝ','√2, π, −√5')+f(28,72,284,112,ZM_C.Q[0],ZM_C.Q[1],'ℚ','0,75; −1,2; 0,333…')+f(40,106,220,72,ZM_C.Z[0],ZM_C.Z[1],'ℤ','…, −2, −1')+f(52,138,160,34,ZM_C.N[0],ZM_C.N[1],'ℕ','0, 1, 2, …')}
   if(a==='gerade'){const X=v=>175+v*40,y=60;s+=svgL(10,y,338,y,'#333',2.2)+gzPfeil(330,344,y,'#333');for(let v=-4;v<=4;v++)s+=svgL(X(v),y-6,X(v),y+6,'#333',1.8)+trTx(X(v),y+24,String(v).replace('-','−'),{s:13});
@@ -11408,7 +11408,7 @@ const BILDER={
  'gleit-klein':{w:300,h:110,mw:300,mitte:true,alt:'Die Ziffern 0,00032. Das Komma wandert vier Stellen nach rechts bis hinter die 3: 3,2 mal 10 hoch minus 4.',svg:()=>m2Bild('klein')},
  'eh-flaeche':{w:290,h:190,alt:'Ein Quadrat mit 1 m Seitenlänge ist in 10 mal 10 kleine Quadrate zerlegt. Eines davon ist 1 dm² groß.',svg:()=>m2Bild('flaeche')},
  'eh-wuerfel':{w:300,h:214,alt:'Ein Würfel mit 10 dm Kantenlänge ist in 10 mal 10 mal 10 kleine Würfel zerlegt. Einer davon ist 1 dm³ groß.',svg:()=>m2Bild('wuerfel')},
- 'mb-wurzel':{w:290,h:146,mw:300,alt:'Quadrat mit der Fläche a und der Seitenlänge Wurzel aus a.',svg:()=>m2Bild('wurzel')},
+ 'mb-wurzel':{w:290,h:146,mw:300,alt:'Quadrat mit der Fläche A und der Seitenlänge Wurzel aus A.',svg:()=>m2Bild('wurzel')},
  'mb-wurzel3':{w:270,h:172,mw:280,alt:'Würfel mit dem Volumen V und der Kantenlänge dritte Wurzel aus V.',svg:()=>m2Bild('kante')},
  'mb-rk':{w:340,h:200,mw:350,alt:'Fünf ineinander liegende Felder: ganz innen ℕ, darum ℤ, dann ℚ, dann ℝ mit Wurzel 2 und Pi, ganz außen ℂ mit i.',svg:()=>m2Bild('rk')},
  'rk-gerade':{w:350,h:122,mitte:true,alt:'Zahlengerade von −4 bis 4. Rational: −3,5 und 0,5. Irrational: −Wurzel 5, Wurzel 2 und Pi.',svg:()=>m2Bild('gerade')},

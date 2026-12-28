@@ -557,9 +557,9 @@ T('Worum geht es?', """Ein quadratischer Garten ist 64 m² groß. **Wie lang is
 
 T('Die Quadratwurzel', """> **Quadratwurzel**
 > [[Bild mb-wurzel]]
-> √a ist die Zahl, die mit sich selbst multipliziert a ergibt.
-> ~ √a · √a = a
-> √a ist nie negativ, und auch a darf nicht negativ sein.
+> √A ist die Zahl, die mit sich selbst multipliziert A ergibt.
+> ~ √A · √A = A
+> √A ist nie negativ, und auch A darf nicht negativ sein.
 
 **Wie viel ist √81, √1, √0,25 und √(x⁴)?**
 
