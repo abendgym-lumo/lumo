@@ -2378,9 +2378,9 @@
   "id": "v-m3-ip",
   "m": 3,
   "v": 5,
-  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = a : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
+  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
-  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
+  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2390,12 +2390,12 @@
    {
     "typ": "text",
     "titel": "Allgemein: Indirekte Proportionalität",
-    "text": "> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a eine feste Zahl, a ≠ 0 und x ≠ 0.\n> In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = a\n\n[[Klick]]\n\nDer Unterschied zur direkten Proportionalität:\n\n| | direkt | indirekt |\n| Formel | f(x) = k · x | f(x) = [[a | x]] |\n| x mal 2 | f(x) mal 2 | f(x) durch 2 |\n| immer gleich | [[f(x) | x]] = k | x · f(x) = a |\n\n[[Klick]]\n\nAuch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:\n\n| Formel | in Worten |\n| t = [[s | v]] | **Fahrzeit t und Geschwindigkeit v:** Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |\n| I = [[U | R]] | **Stromstärke I und Widerstand R:** Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |"
+    "text": "> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Dabei ist c eine feste Zahl, c ≠ 0 und x ≠ 0.\n> In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = c\n> Kurz schreibt man f(x) ~ [[1 | x]].\n\n[[Klick]]\n\nDer Unterschied zur direkten Proportionalität:\n\n| | direkt | indirekt |\n| Formel | f(x) = k · x | f(x) = [[c | x]] |\n| kurz | f(x) ~ x | f(x) ~ [[1 | x]] |\n| x mal 2 | f(x) mal 2 | f(x) durch 2 |\n| immer gleich | [[f(x) | x]] = k | x · f(x) = c |\n\n[[Klick]]\n\nAuch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:\n\n| Formel | in Worten |\n| t = [[s | v]] | **t ~ [[1 | v]]** (Fahrzeit t, Geschwindigkeit v): Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |\n| I = [[U | R]] | **I ~ [[1 | R]]** (Stromstärke I, Widerstand R): Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |"
    },
    {
     "typ": "text",
     "titel": "Rechnen mit indirekter Proportionalität",
-    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**\n\n[[Klick]]\n\n[[Bild ip-boyle]]\n\nAnsatz für eine indirekte Proportionalität:\n\n~ p(V) = [[a | V]]\n\nBekannt ist p(60) = 1. Einsetzen ergibt a:\n\n~ [[a | 60]] = 1 | · 60\n~ a = 60\n\nDie Funktionsgleichung ist p(V) = [[60 | V]].\n\n[[Klick]]\n\n~ p(20) = [[60 | 20]] = 3\n\nBei 20 ml ist der Druck 3 bar.\n\n[[Klick]]\n\n~ [[60 | V]] = 4 | · V\n~ 60 = 4 · V | : 4\n~ V = 15\n\nBei 15 ml ist der Druck 4 bar.\n\nIn der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt."
+    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**\n\n[[Klick]]\n\n[[Bild ip-boyle]]\n\nAnsatz für eine indirekte Proportionalität:\n\n~ p(V) = [[c | V]]\n\nBekannt ist p(60) = 1. Einsetzen ergibt c:\n\n~ [[c | 60]] = 1 | · 60\n~ c = 60\n\nDie Funktionsgleichung ist p(V) = [[60 | V]].\n\n[[Klick]]\n\n~ p(20) = [[60 | 20]] = 3\n\nBei 20 ml ist der Druck 3 bar.\n\n[[Klick]]\n\n~ [[60 | V]] = 4 | · V\n~ 60 = 4 · V | : 4\n~ V = 15\n\nBei 15 ml ist der Druck 4 bar.\n\nIn der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt."
    },
    {
     "typ": "text",
@@ -2420,17 +2420,17 @@
    },
    {
     "typ": "text",
-    "titel": "Allgemein: Was bewirkt a?",
-    "text": "Verändere a in f(x) = [[a | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**\n\n[[Animation ipa]]\n\n[[Klick]]\n\n> **Hyperbel**\n> ~ f(x) = [[a | x]]\n> | Eigenschaft | Graph |\n> | a > 0 | Äste im 1. und 3. Quadranten |\n> | a < 0 | Äste im 2. und 4. Quadranten |\n> | je weiter a von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |\n> | x = 1 | Der Graph geht durch (1 | a). |\n> | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |"
+    "titel": "Allgemein: Was bewirkt c?",
+    "text": "Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**\n\n[[Animation ipa]]\n\n[[Klick]]\n\n> **Hyperbel**\n> ~ f(x) = [[c | x]]\n> | Eigenschaft | Graph |\n> | c > 0 | Äste im 1. und 3. Quadranten |\n> | c < 0 | Äste im 2. und 4. Quadranten |\n> | je weiter c von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |\n> | x = 1 | Der Graph geht durch (1 | c). |\n> | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |"
    },
    {
     "typ": "text",
     "titel": "Funktionsgleichung aus einem Punkt",
-    "text": "Der Graph einer Funktion f mit f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild ip-punkt]]\n\n~ f(4) = 1,5\n~ [[a | 4]] = 1,5 | · 4\n~ a = 6\n\nDie Funktionsgleichung ist f(x) = [[6 | x]].\n\nDas Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau a.\n\n> **a aus einem Punkt**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten des Punktes."
+    "text": "Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild ip-punkt]]\n\n~ f(4) = 1,5\n~ [[c | 4]] = 1,5 | · 4\n~ c = 6\n\nDie Funktionsgleichung ist f(x) = [[6 | x]].\n\nDas Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau c.\n\n> **c aus einem Punkt**\n> ~ c = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten des Punktes."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Graph und a",
+    "titel": "Übung 2: Graph und c",
     "aufgaben": [
      "m3-ip2-ablesen",
      "m3-ip2-punkt",
@@ -2441,7 +2441,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich.\n\n| Aufgabe | Vorgehen |\n| Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |\n| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, a berechnen |\n| Lage der Äste | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |\n| Definitionsmenge | D = ℝ ∖ {0} |\n\n**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von a übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert."
+    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Kurz: f(x) ~ [[1 | x]]\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = c ist für jeden Punkt gleich.\n\n| Aufgabe | Vorgehen |\n| Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |\n| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, c berechnen |\n| Lage der Äste | c > 0: 1. und 3. Quadrant, c < 0: 2. und 4. Quadrant |\n| Definitionsmenge | D = ℝ ∖ {0} |\n\n**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert."
    },
    {
     "typ": "aufgaben",

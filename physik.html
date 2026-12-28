@@ -10342,28 +10342,28 @@ ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Par
   const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
   mal()}};
 /* patch236 Ende */
-ANIM.ipa={unter:'Hyperbel f(x) = a : x. Rot: der Punkt (1 | a), denn f(1) = a.',init(box){
+ANIM.ipa={unter:'Hyperbel f(x) = c : x. Rot: der Punkt (1 | c), denn f(1) = c.',init(box){
   box.classList.add('par');const W=350,H=346;let a=6,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   function mal(){const F=lfAx({x0:-6,x1:6,y0:-8,y1:8,ux:25.5,uy:18,ox:22,oy:318,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;const nul=Math.abs(a)<1e-9;
     if(!nul){s+=ipAeste(X,Y,a,-6,6,-8,8,{c:QF_B,w:3});if(Math.abs(a)<=8)s+=svgL(X(1),Y(0),X(1),Y(a),QF_R,1.2,'4 3')+svgL(X(0),Y(a),X(1),Y(a),QF_R,1.2,'4 3')+fgP(X,Y,[1,a],QF_R,5)}
     s+=ipLab(X,Y,[-6,-4,-2,2,4,6],[-8,-6,-4,-2,2,4,6,8],11);
-    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'a = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-    pf.textContent=nul?'a = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
-    pd.textContent=fertig?'a > 0: Äste im 1. und 3. Quadranten. a < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von a, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
-      :nul?'a = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
-      :(a>0?'a > 0: Die Äste liegen im 1. und 3. Quadranten.':'a < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = a.'}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'c = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=nul?'c = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
+    pd.textContent=fertig?'c > 0: Äste im 1. und 3. Quadranten. c < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von c, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
+      :nul?'c = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
+      :(a>0?'c > 0: Die Äste liegen im 1. und 3. Quadranten.':'c < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = c.'}
   const cl=animCtl(box);cl.classList.add('par-sl');
-  const Sa=animSlider(cl,'Parameter a',-12,12,0.5,a,v=>'a = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ a verändern';mal()});
+  const Sa=animSlider(cl,'Parameter c',-12,12,0.5,a,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ c verändern';mal()});
   const setA=v=>{still=true;Sa.set(v);still=false};
   function los(){if(lauf)return;
-    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ a verändern';mal();return}
+    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ c verändern';mal();return}
     const ende=()=>{a=-6;lauf=false;fertig=true;setA(-6);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=9000;
     const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(z-t0)/D);a=Math.round((6-12*q)*2)/2;setA(a);mal();if(q<1)requestAnimationFrame(g);else ende()};requestAnimationFrame(g)}
-  const d2=animCtl(box);const bt=animBtn(d2,'▶ a verändern',los);bt.classList.add('pri');
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ c verändern',los);bt.classList.add('pri');
   mal()}};
 function ipBild(art){let s='';
   if(art==='tab')return lfPfeilTab(['x in m','y in m',62],[['1','24',42],['2','12',42],['3','8',42],['4','6',42],['8','3',42],['12','2',42]],[[1,3,'· 2',': 2',LF_R],[3,5,'· 3',': 3',LF_G]]);
@@ -10377,12 +10377,12 @@ function ipBild(art){let s='';
   if(art==='hyperbel'){const F=lfAx({x0:-6,x1:6,y0:-7,y1:7,ux:25.5,uy:18,ox:22,oy:282,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipAeste(X,Y,6,-6,6,-7,7,{c:QF_B,w:3})+ipAeste(X,Y,-6,-6,6,-7,7,{c:QF_P,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);
     s+=fgP(X,Y,[1,6],QF_B,5)+fgP(X,Y,[1,-6],QF_P,5);
-    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (a > 0)',false],[QF_P,'g(x) = −6 : x (a < 0)',false]]);return s}
+    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (c > 0)',false],[QF_P,'g(x) = −6 : x (c < 0)',false]]);return s}
   if(art==='punkt'){const f=x=>6/x;const F=lfAx({x0:0,x1:8.5,y0:0,y1:8,ux:35,uy:29,ox:26,oy:262,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<rect x="${f1(X(0))}" y="${f1(Y(1.5))}" width="${f1(X(4)-X(0))}" height="${f1(Y(0)-Y(1.5))}" fill="${QF_P}" fill-opacity="0.2"/>`+svgL(X(0),Y(1.5),X(4),Y(1.5),QF_P,1.6)+svgL(X(4),Y(1.5),X(4),Y(0),QF_P,1.6);
     s+=ipFuehr(X,Y,1,6,QF_G);
     s+=qfKurve(X,Y,f,0.74,8.5,0,8,{c:QF_B});
-    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5)+trTx(X(4)+4,Y(1.5)-12,'P = (4 | 1,5)',{s:13,c:QF_R,a:'start'})+trTx(X(1)+10,Y(6)-4,'(1 | a) = (1 | 6)',{s:13,c:QF_G,a:'start'});return s}
+    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5)+trTx(X(4)+4,Y(1.5)-12,'P = (4 | 1,5)',{s:13,c:QF_R,a:'start'})+trTx(X(1)+10,Y(6)-4,'(1 | c) = (1 | 6)',{s:13,c:QF_G,a:'start'});return s}
   if(art==='t-ablesen'){const F=lfAx({x0:0,x1:9,y0:0,y1:9,ux:33,uy:27,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>8/x,0.85,9,0,9,{c:QF_B});return s}
   if(art==='pk-graph'){const F=lfAx({x0:0,x1:7,y0:0,y1:7,ux:42,uy:34,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
@@ -11477,12 +11477,12 @@ const BILDER={
  'ip-sechs':{w:350,h:290,neben:true,alt:'Hyperbel f(x) = 6 : x mit den Punkten aus der Tabelle (rot). Ein Ast liegt im 1., der andere im 3. Quadranten. Die Achsen werden nicht geschnitten.',svg:()=>ipBild('sechs')},
  'ip-faktor':{w:350,h:336,alt:'Hyperbel y = 24 : x mit den Punkten (2 | 12), (4 | 6) und (8 | 3): Wird x verdoppelt, wird y halbiert.',svg:()=>ipBild('faktor')},
  'ip-hyperbel':{w:350,h:364,alt:'Hyperbeln f(x) = 6 : x (blau, Äste im 1. und 3. Quadranten, durch (1 | 6)) und g(x) = −6 : x (violett, Äste im 2. und 4. Quadranten, durch (1 | −6)). Keine schneidet die Achsen.',svg:()=>ipBild('hyperbel')},
- 'ip-punkt':{w:350,h:296,neben:true,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = a.',svg:()=>ipBild('punkt')},
- 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
- 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
- 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = a : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
+ 'ip-punkt':{w:350,h:296,neben:true,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = c.',svg:()=>ipBild('punkt')},
+ 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
+ 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
+ 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = c : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
  'ip-boyle':{w:350,h:284,neben:true,alt:'Druck p(V) = 60 : V in einer Spritze: (60 | 1) zu Beginn, (20 | 3) und (15 | 4). Halbes Volumen, doppelter Druck.',svg:()=>ipBild('boyle')},
- 'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = a.',svg:()=>ipBild('ueberblick')},
+ 'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = c.',svg:()=>ipBild('ueberblick')},
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
  /* M3 Potenzfunktionen (patch159) */
@@ -13619,7 +13619,7 @@ const SK_FOTO = {
   qfanzahl: { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, neben: true, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
-  ipa: { k: ['▶ a verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  ipa: { k: ['▶ c verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = c : x, hier c = −6: Für c > 0 liegen die Äste im 1. und 3. Quadranten, für c < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | c).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },

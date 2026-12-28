@@ -1803,28 +1803,30 @@ Je breiter die Tanzfläche ist, desto kürzer ist sie.
 Doppelte Breite, halbe Länge. Dreifache Breite, ein Drittel der Länge. Man sagt: Die Länge ist **indirekt proportional** zur Breite.""")
 
 T('Allgemein: Indirekte Proportionalität', """> **Indirekte Proportionalität**
-> ~ f(x) = [[a | x]] = a · x⁻¹
-> Dabei ist a eine feste Zahl, a ≠ 0 und x ≠ 0.
+> ~ f(x) = [[c | x]] = c · x⁻¹
+> Dabei ist c eine feste Zahl, c ≠ 0 und x ≠ 0.
 > In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).
 > Das Produkt ist immer gleich:
-> ~ x · f(x) = a
+> ~ x · f(x) = c
+> Kurz schreibt man f(x) ~ [[1 | x]].
 
 [[Klick]]
 
 Der Unterschied zur direkten Proportionalität:
 
 | | direkt | indirekt |
-| Formel | f(x) = k · x | f(x) = [[a | x]] |
+| Formel | f(x) = k · x | f(x) = [[c | x]] |
+| kurz | f(x) ~ x | f(x) ~ [[1 | x]] |
 | x mal 2 | f(x) mal 2 | f(x) durch 2 |
-| immer gleich | [[f(x) | x]] = k | x · f(x) = a |
+| immer gleich | [[f(x) | x]] = k | x · f(x) = c |
 
 [[Klick]]
 
 Auch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:
 
 | Formel | in Worten |
-| t = [[s | v]] | **Fahrzeit t und Geschwindigkeit v:** Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |
-| I = [[U | R]] | **Stromstärke I und Widerstand R:** Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |""")
+| t = [[s | v]] | **t ~ [[1 | v]]** (Fahrzeit t, Geschwindigkeit v): Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |
+| I = [[U | R]] | **I ~ [[1 | R]]** (Stromstärke I, Widerstand R): Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |""")
 
 T('Rechnen mit indirekter Proportionalität', """In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**
 
@@ -1834,12 +1836,12 @@ T('Rechnen mit indirekter Proportionalität', """In einer Spritze sind 60 ml Luf
 
 Ansatz für eine indirekte Proportionalität:
 
-~ p(V) = [[a | V]]
+~ p(V) = [[c | V]]
 
-Bekannt ist p(60) = 1. Einsetzen ergibt a:
+Bekannt ist p(60) = 1. Einsetzen ergibt c:
 
-~ [[a | 60]] = 1 | · 60
-~ a = 60
+~ [[c | 60]] = 1 | · 60
+~ c = 60
 
 Die Funktionsgleichung ist p(V) = [[60 | V]].
 
@@ -1903,59 +1905,60 @@ Der Graph heißt **Hyperbel** und besteht aus zwei getrennten **Ästen**.
 
 **Mit Technologie:** In GeoGebra tippst du f(x)=6/x in die Eingabezeile, im TI-Nspire in der Graphs-Applikation f1(x)=6/x.""")
 
-T('Allgemein: Was bewirkt a?', """Verändere a in f(x) = [[a | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**
+T('Allgemein: Was bewirkt c?', """Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**
 
 [[Animation ipa]]
 
 [[Klick]]
 
 > **Hyperbel**
-> ~ f(x) = [[a | x]]
+> ~ f(x) = [[c | x]]
 > | Eigenschaft | Graph |
-> | a > 0 | Äste im 1. und 3. Quadranten |
-> | a < 0 | Äste im 2. und 4. Quadranten |
-> | je weiter a von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |
-> | x = 1 | Der Graph geht durch (1 | a). |
+> | c > 0 | Äste im 1. und 3. Quadranten |
+> | c < 0 | Äste im 2. und 4. Quadranten |
+> | je weiter c von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |
+> | x = 1 | Der Graph geht durch (1 | c). |
 > | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |""")
 
-T('Funktionsgleichung aus einem Punkt', """Der Graph einer Funktion f mit f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**
+T('Funktionsgleichung aus einem Punkt', """Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**
 
 [[Klick]]
 
 [[Bild ip-punkt]]
 
 ~ f(4) = 1,5
-~ [[a | 4]] = 1,5 | · 4
-~ a = 6
+~ [[c | 4]] = 1,5 | · 4
+~ c = 6
 
 Die Funktionsgleichung ist f(x) = [[6 | x]].
 
-Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau a.
+Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau c.
 
-> **a aus einem Punkt**
-> ~ a = x · f(x)
+> **c aus einem Punkt**
+> ~ c = x · f(x)
 > In Worten: Multipliziere die beiden Koordinaten des Punktes.""")
 
-A('Übung 2: Graph und a', ['m3-ip2-ablesen', 'm3-ip2-punkt', 'm3-ip2-luecke', 'm3-ip3-2aus5'])
+A('Übung 2: Graph und c', ['m3-ip2-ablesen', 'm3-ip2-punkt', 'm3-ip2-luecke', 'm3-ip3-2aus5'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 
 > **Indirekte Proportionalität**
-> ~ f(x) = [[a | x]] = a · x⁻¹
-> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich.
+> ~ f(x) = [[c | x]] = c · x⁻¹
+> Kurz: f(x) ~ [[1 | x]]
+> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = c ist für jeden Punkt gleich.
 
 | Aufgabe | Vorgehen |
 | Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |
-| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, a berechnen |
-| Lage der Äste | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |
+| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, c berechnen |
+| Lage der Äste | c > 0: 1. und 3. Quadrant, c < 0: 2. und 4. Quadrant |
 | Definitionsmenge | D = ℝ ∖ {0} |
 
-**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von a übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
+**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = a : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
-              'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, '
+              'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
                         'Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.',
               'schritte': _s})
 

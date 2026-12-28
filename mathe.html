@@ -5613,24 +5613,24 @@ const BANK=[
  {typ:'mc',text:'Wie ändert sich der Betrag pro Person, wenn doppelt so viele Personen mitfahren?',opts:['Er wird halbiert.','Er wird verdoppelt.','Er sinkt um 2 €.','Er bleibt gleich.'],
   fb:['','Mehr Personen teilen sich dieselben 480 €: Jede zahlt weniger.','Bei 24 Personen sind es 20 €, bei 48 Personen 10 €: 10 € weniger, nicht 2 €.','Der Gesamtpreis bleibt gleich, der Anteil pro Person nicht.'],pkt:1,lsg:'K(n) = [[480 | n]] ist indirekt proportional: doppelte Anzahl, halber Betrag.'}],
  hint:'Betrag pro Person = Gesamtkosten : Anzahl der Personen.'},
-/* Übung 2: Graph und a */
-{id:'m3-ip2-ablesen',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'a aus dem Graphen',bild:'ip-t-ablesen',
- text:'Die Abbildung zeigt den Graphen einer Funktion f mit f(x) = [[a | x]] für x > 0.',teile:[
- {text:'Bestimme a.',f:'8',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | 4). Einsetzen in f(x) = [[a | x]]:\n[[a | 2]] = 4 | · 2\na = 8',err:[['4','Das ist f(2). a ist das Produkt x · f(x), zum Beispiel 2 · 4 = 8.'],['2','a ist das Produkt der Koordinaten, nicht ihr Quotient.']]},
+/* Übung 2: Graph und c */
+{id:'m3-ip2-ablesen',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'c aus dem Graphen',bild:'ip-t-ablesen',
+ text:'Die Abbildung zeigt den Graphen einer Funktion f mit f(x) = [[c | x]] für x > 0.',teile:[
+ {text:'Bestimme c.',f:'8',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | 4). Einsetzen in f(x) = [[c | x]]:\n[[c | 2]] = 4 | · 2\nc = 8',err:[['4','Das ist f(2). c ist das Produkt x · f(x), zum Beispiel 2 · 4 = 8.'],['2','c ist das Produkt der Koordinaten, nicht ihr Quotient.']]},
  {text:'Berechne f(5).',f:'1.6',u:'',tol:0.001,pkt:1,lsg:'f(5) = [[8 | 5]] = 1,6',err:[['40','Dividiere: 8 : 5.']]},
  {text:'Für welches x ist f(x) = 0,5?',f:'16',u:'',tol:0.001,pkt:1,lsg:'[[8 | x]] = 0,5 | · x\n8 = 0,5 · x | : 0,5\nx = 16',err:[['4','Das ist 8 · 0,5. Richtig ist x = 8 : 0,5 = 16.']]}],
  hint:'Suche einen Punkt des Graphen, der genau auf einem Gitterpunkt liegt.'},
-{id:'m3-ip2-punkt',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'a aus einem Punkt',
- text:'Der Graph einer Funktion f mit f(x) = [[a | x]] geht durch den Punkt P = (2,5 | 4).',teile:[
- {text:'Bestimme a.',f:'10',u:'',tol:0.001,pkt:1,lsg:'f(2,5) = 4 einsetzen:\n[[a | 2,5]] = 4 | · 2,5\na = 10',err:[['1.6','Das ist 4 : 2,5. Richtig ist a = x · f(x) = 2,5 · 4 = 10.'],['0.625','a = x · f(x), nicht x : f(x).']]},
+{id:'m3-ip2-punkt',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'c aus einem Punkt',
+ text:'Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (2,5 | 4).',teile:[
+ {text:'Bestimme c.',f:'10',u:'',tol:0.001,pkt:1,lsg:'f(2,5) = 4 einsetzen:\n[[c | 2,5]] = 4 | · 2,5\nc = 10',err:[['1.6','Das ist 4 : 2,5. Richtig ist c = x · f(x) = 2,5 · 4 = 10.'],['0.625','c = x · f(x), nicht x : f(x).']]},
  {text:'Berechne f(8).',f:'1.25',u:'',tol:0.001,pkt:1,lsg:'f(8) = [[10 | 8]] = 1,25'},
  {typ:'mc',text:'Liegt der Punkt Q = (−5 | −2) auf dem Graphen von f?',opts:['Ja, denn (−5) · (−2) = 10.','Nein, für negative x ist f nicht definiert.','Nein, der Graph liegt nur im 1. Quadranten.','Nein, denn −5 · 2 = −10.'],
-  fb:['','f ist für alle x ≠ 0 definiert, auch für negative.','Für a > 0 gibt es auch einen Ast im 3. Quadranten.','Q hat die y-Koordinate −2, nicht 2: (−5) · (−2) = 10.'],pkt:1,lsg:'f(−5) = [[10 | −5]] = −2: Q liegt auf dem Ast im 3. Quadranten.'}],
- hint:'a ist das Produkt der Koordinaten eines Punktes.'},
-{id:'m3-ip2-luecke',typ:'luecke',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'a negativ',text:'Der Graph der Funktion f mit f(x) = [[a | x]] und a < 0 hat seine Äste {{im 2. und 4. Quadranten|im 1. und 3. Quadranten|im 3. und 4. Quadranten}} und {{schneidet keine der beiden Achsen|schneidet die y-Achse bei a|schneidet die x-Achse bei a}}.',
- fb:['a < 0: Für positive x ist f(x) negativ (4. Quadrant), für negative x positiv (2. Quadrant).','f(0) gibt es nicht, und a : x ist nie 0.'],
- hint:'Setz zum Beispiel a = −6 ein und berechne f(1) und f(−1).',
- lsg:'Beispiel f(x) = −[[6 | x]]: f(1) = −6 (4. Quadrant), f(−1) = 6 (2. Quadrant). Keine Achse wird geschnitten, weil x = 0 nicht erlaubt ist und a : x nie 0 ergibt.'},
+  fb:['','f ist für alle x ≠ 0 definiert, auch für negative.','Für c > 0 gibt es auch einen Ast im 3. Quadranten.','Q hat die y-Koordinate −2, nicht 2: (−5) · (−2) = 10.'],pkt:1,lsg:'f(−5) = [[10 | −5]] = −2: Q liegt auf dem Ast im 3. Quadranten.'}],
+ hint:'c ist das Produkt der Koordinaten eines Punktes.'},
+{id:'m3-ip2-luecke',typ:'luecke',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'c negativ',text:'Der Graph der Funktion f mit f(x) = [[c | x]] und c < 0 hat seine Äste {{im 2. und 4. Quadranten|im 1. und 3. Quadranten|im 3. und 4. Quadranten}} und {{schneidet keine der beiden Achsen|schneidet die y-Achse bei c|schneidet die x-Achse bei c}}.',
+ fb:['c < 0: Für positive x ist f(x) negativ (4. Quadrant), für negative x positiv (2. Quadrant).','f(0) gibt es nicht, und c : x ist nie 0.'],
+ hint:'Setz zum Beispiel c = −6 ein und berechne f(1) und f(−1).',
+ lsg:'Beispiel f(x) = −[[6 | x]]: f(1) = −6 (4. Quadrant), f(−1) = 6 (2. Quadrant). Keine Achse wird geschnitten, weil x = 0 nicht erlaubt ist und c : x nie 0 ergibt.'},
 {id:'m3-ip2-zuord',typ:'zuord',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Verdoppeln',text:'Ordne den beiden Funktionen jeweils die passende Aussage zu.',
  paare:[['f(x) = [[12 | x]]','Wird x verdoppelt, dann wird f(x) halbiert.'],['f(x) = 12 · x','Wird x verdoppelt, dann wird f(x) verdoppelt.']],extra:['Wird x verdoppelt, dann wird f(x) um 12 größer.','Wird x verdoppelt, dann wird f(x) geviertelt.'],
  hint:'Setz x = 1 und x = 2 ein und vergleiche.',
@@ -5645,11 +5645,11 @@ const BANK=[
  hint:'p · V = 1 · 120 bleibt gleich.'},
 {id:'m3-ip3-pumpen',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Pumpen',
  text:'Ein Schwimmbecken wird mit gleich starken Pumpen leer gepumpt. Mit 3 Pumpen dauert es 8 Stunden.',teile:[
- {text:'Wie lange dauert es mit 4 Pumpen (in h)?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Ansatz: t(n) = [[a | n]]\nBekannt ist t(3) = 8:\n[[a | 3]] = 8 | · 3\na = 24, also t(n) = [[24 | n]]\nt(4) = [[24 | 4]] = 6 h',err:[['10.67','Mehr Pumpen brauchen weniger Zeit: 24 : 4 = 6.'],['7','Eine Pumpe mehr spart nicht genau 1 Stunde: 3 · 8 = 4 · t ergibt t = 6.']]},
+ {text:'Wie lange dauert es mit 4 Pumpen (in h)?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Ansatz: t(n) = [[c | n]]\nBekannt ist t(3) = 8:\n[[c | 3]] = 8 | · 3\nc = 24, also t(n) = [[24 | n]]\nt(4) = [[24 | 4]] = 6 h',err:[['10.67','Mehr Pumpen brauchen weniger Zeit: 24 : 4 = 6.'],['7','Eine Pumpe mehr spart nicht genau 1 Stunde: 3 · 8 = 4 · t ergibt t = 6.']]},
  {text:'Wie viele Pumpen braucht man, damit das Becken in 2 Stunden leer ist?',f:'12',u:'',tol:0.001,pkt:1,lsg:'[[24 | n]] = 2 | · n\n24 = 2 · n | : 2\nn = 12 Pumpen'},
  {typ:'mc',text:'Warum ist die Zeit indirekt proportional zur Anzahl der Pumpen?',opts:['Doppelt so viele Pumpen schaffen dieselbe Wassermenge in der halben Zeit.','Je mehr Pumpen, desto weniger Zeit.','Jede zusätzliche Pumpe spart gleich viel Zeit.','Die Zeit wird pro zusätzlicher Pumpe um 8 Stunden kürzer.'],
   fb:['','Das stimmt, reicht aber nicht: Auch eine fallende lineare Funktion erfüllt „je mehr, desto weniger“.','Von 3 auf 4 Pumpen spart man 2 h, von 4 auf 5 Pumpen nur 1,2 h.','Mit 3 Pumpen dauert es 8 h, mit 4 Pumpen 6 h.'],pkt:1,lsg:'Anzahl · Zeit = 24 Pumpenstunden bleibt gleich: doppelte Anzahl, halbe Zeit.'}],
- hint:'Ansatz: t(n) = [[a | n]]. Setz das bekannte Paar ein: 3 Pumpen, 8 Stunden.'},
+ hint:'Ansatz: t(n) = [[c | n]]. Setz das bekannte Paar ein: 3 Pumpen, 8 Stunden.'},
 {id:'m3-ip3-prozent',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Schneller fahren',
  text:'Für eine 240 km lange Fahrt gilt t(v) = [[240 | v]] (v mittlere Geschwindigkeit in km/h, t Fahrzeit in h).',teile:[
  {text:'Wie lange dauert die Fahrt mit 80 km/h (in h)?',f:'3',u:'',tol:0.001,pkt:1,lsg:'t(80) = [[240 | 80]] = 3 h'},
@@ -5657,25 +5657,25 @@ const BANK=[
  {typ:'mc',text:'Mit welcher mittleren Geschwindigkeit dauert die Fahrt halb so lange wie mit 80 km/h?',opts:['160 km/h','40 km/h','120 km/h','100 km/h'],
   fb:['','Bei 40 km/h dauert sie doppelt so lange.','t(120) = 2 h, gesucht sind 1,5 h.','t(100) = 2,4 h, gesucht sind 1,5 h.'],pkt:1,lsg:'Halbe Zeit heißt doppelte Geschwindigkeit: 2 · 80 = 160 km/h, t(160) = 1,5 h.'}],
  hint:'Neue Geschwindigkeit = 1,25 · 80. Vergleiche dann die Fahrzeiten.'},
-{id:'m3-ip3-2aus5',typ:'mc',n:2,m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Eigenschaften',text:'Gegeben ist die Funktion f mit f(x) = [[a | x]] und a > 0. Welche zwei Aussagen sind jedenfalls richtig?',
- opts:['Für alle x ≠ 0 gilt x · f(x) = a.','Für x > 0 wird f(x) immer kleiner, je größer x ist.','Der Graph schneidet die y-Achse bei a.','Es gilt f(2 · x) = 2 · f(x).','Der Graph ist eine fallende Gerade.'],
+{id:'m3-ip3-2aus5',typ:'mc',n:2,m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Eigenschaften',text:'Gegeben ist die Funktion f mit f(x) = [[c | x]] und c > 0. Welche zwei Aussagen sind jedenfalls richtig?',
+ opts:['Für alle x ≠ 0 gilt x · f(x) = c.','Für x > 0 wird f(x) immer kleiner, je größer x ist.','Der Graph schneidet die y-Achse bei c.','Es gilt f(2 · x) = 2 · f(x).','Der Graph ist eine fallende Gerade.'],
  fb:['','','An der Stelle x = 0 ist f nicht definiert, der Graph schneidet die y-Achse nicht.','Richtig ist f(2 · x) = f(x) : 2.','Der Graph ist eine Hyperbel, keine Gerade.'],
  hint:'Denk an die Tabelle der Tanzfläche: 24 : x.',
- lsg:'x · [[a | x]] = a für jedes x ≠ 0.\nFür a > 0 und x > 0 fällt die Hyperbel, zum Beispiel [[24 | 2]] = 12 und [[24 | 4]] = 6.'},
+ lsg:'x · [[c | x]] = c für jedes x ≠ 0.\nFür c > 0 und x > 0 fällt die Hyperbel, zum Beispiel [[24 | 2]] = 12 und [[24 | 4]] = 6.'},
 /* Selbsttest */
 {id:'m3-ip-st-erkennen',typ:'mc',n:1,m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Zusammenhang erkennen',text:'Welcher der folgenden Zusammenhänge ist indirekt proportional?',
  opts:['die Zeit, die man für 10 km braucht, in Abhängigkeit von der konstanten Geschwindigkeit','der Preis von Äpfeln in Abhängigkeit von der Masse bei festem Kilopreis','die Wassermenge in einer Badewanne, aus der gleichmäßig Wasser abfließt, in Abhängigkeit von der Zeit','der Flächeninhalt eines Quadrats in Abhängigkeit von seiner Seitenlänge','die Restschuld eines zinsfreien Kredits mit gleich hohen Monatsraten in Abhängigkeit von der Anzahl der gezahlten Raten'],
  fb:['','Doppelte Masse, doppelter Preis: direkt proportional.','Die Wassermenge nimmt pro Minute um gleich viel ab: linear.','A = s²: quadratisch.','Die Restschuld sinkt pro Rate um gleich viel: linear.'],
  hint:'Indirekt proportional: doppelt so viel ergibt halb so viel.',
  lsg:'t = [[10 | v]]: Doppelte Geschwindigkeit, halbe Zeit.'},
-{id:'m3-ip-st-graph',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'a ablesen',bild:'ip-st-graph',
- text:'Die Abbildung zeigt den Graphen der Funktion f mit f(x) = [[a | x]].',teile:[
- {text:'Gib a an.',f:'-12',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | −6):\n[[a | 2]] = −6 | · 2\na = −12',err:[['12','Die Äste liegen im 2. und 4. Quadranten, a ist negativ.'],['-6','Das ist f(2). a = 2 · (−6) = −12.']]}],
+{id:'m3-ip-st-graph',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'c ablesen',bild:'ip-st-graph',
+ text:'Die Abbildung zeigt den Graphen der Funktion f mit f(x) = [[c | x]].',teile:[
+ {text:'Gib c an.',f:'-12',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | −6):\n[[c | 2]] = −6 | · 2\nc = −12',err:[['12','Die Äste liegen im 2. und 4. Quadranten, c ist negativ.'],['-6','Das ist f(2). c = 2 · (−6) = −12.']]}],
  hint:'Lies einen Punkt ab, der genau auf einem Gitterpunkt liegt, und multipliziere seine Koordinaten.'},
 {id:'m3-ip-st-luecke',typ:'luecke',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'f(2) = 9',text:'Die Funktion f ist indirekt proportional, und es gilt f(2) = 9. Dann gilt {{f(6) = 3|f(6) = 27|f(6) = 13}} und {{f(1) = 18|f(1) = 4,5|f(1) = 9}}.',
  fb:['x wird verdreifacht (von 2 auf 6), also wird f(x) durch 3 dividiert: 9 : 3 = 3.','x wird halbiert (von 2 auf 1), also wird f(x) verdoppelt: 18.'],
- hint:'Ansatz: f(x) = [[a | x]]. Setz f(2) = 9 ein.',
- lsg:'Ansatz: f(x) = [[a | x]]\n[[a | 2]] = 9 | · 2\na = 18, also f(x) = [[18 | x]]\nf(6) = [[18 | 6]] = 3\nf(1) = [[18 | 1]] = 18'},
+ hint:'Ansatz: f(x) = [[c | x]]. Setz f(2) = 9 ein.',
+ lsg:'Ansatz: f(x) = [[c | x]]\n[[c | 2]] = 9 | · 2\nc = 18, also f(x) = [[18 | x]]\nf(6) = [[18 | 6]] = 3\nf(1) = [[18 | 1]] = 18'},
 {id:'m3-ip-st-becken',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ2',gk:'FA 3.4',ti:'Löschwasserbecken',
  text:'Ein Löschwasserbecken fasst 240 m³. Fließen pro Stunde r Kubikmeter Wasser zu, dann dauert das Füllen t(r) = [[240 | r]] Stunden.',teile:[
  {text:'Wie lange dauert das Füllen bei einem Zufluss von 30 m³ pro Stunde (in h)?',f:'8',u:'',tol:0.001,pkt:1,lsg:'t(30) = [[240 | 30]] = 8 h',err:[['7200','Dividiere: 240 : 30.']]},
@@ -5692,15 +5692,15 @@ const BANK=[
  fe:{1:[['120','Du hast multipliziert. f(2) = 60 : 2 = 30.']],0:[['30','60 : 0,5 heißt: Wie oft passt 0,5 in 60? 120-mal.']]},
  hint:'Dividiere 60 durch x.',
  lsg:'120, 30, 20, 12, 10, 5. Probe: x · f(x) = 60.'},
-{id:'m3-pk-ip-punkt',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'a aus einem Punkt',
- text:'Der Graph einer Funktion f mit f(x) = [[a | x]] geht durch den Punkt P = (3 | 5).',teile:[
- {text:'Bestimme a.',f:'15',u:'',tol:0.001,pkt:1,lsg:'f(3) = 5 einsetzen:\n[[a | 3]] = 5 | · 3\na = 15',err:[['1.67','a = x · f(x), nicht f(x) : x.']]},
+{id:'m3-pk-ip-punkt',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'c aus einem Punkt',
+ text:'Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (3 | 5).',teile:[
+ {text:'Bestimme c.',f:'15',u:'',tol:0.001,pkt:1,lsg:'f(3) = 5 einsetzen:\n[[c | 3]] = 5 | · 3\nc = 15',err:[['1.67','c = x · f(x), nicht f(x) : x.']]},
  {text:'Berechne f(6).',f:'2.5',u:'',tol:0.001,pkt:1,lsg:'f(6) = [[15 | 6]] = 2,5'},
  {text:'An welcher Stelle x ist f(x) = 1?',f:'15',u:'',tol:0.001,pkt:1,lsg:'[[15 | x]] = 1 | · x\nx = 15'}],
- hint:'Setz die Koordinaten von P in f(x) = [[a | x]] ein.'},
+ hint:'Setz die Koordinaten von P in f(x) = [[c | x]] ein.'},
 {id:'m3-pk-ip-graph',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.2',ti:'Graph ablesen',bild:'ip-pk-graph',
- text:'Die Abbildung zeigt den Graphen einer Funktion f mit f(x) = [[a | x]] für x > 0.',teile:[
- {text:'Bestimme a.',f:'6',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | 3):\n[[a | 2]] = 3 | · 2\na = 6',err:[['3','Das ist f(2). a = 2 · 3 = 6.']]},
+ text:'Die Abbildung zeigt den Graphen einer Funktion f mit f(x) = [[c | x]] für x > 0.',teile:[
+ {text:'Bestimme c.',f:'6',u:'',tol:0.001,pkt:1,lsg:'Der Graph geht zum Beispiel durch (2 | 3):\n[[c | 2]] = 3 | · 2\nc = 6',err:[['3','Das ist f(2). c = 2 · 3 = 6.']]},
  {text:'Berechne f(4).',f:'1.5',u:'',tol:0.001,pkt:1,lsg:'f(4) = [[6 | 4]] = 1,5'},
  {text:'Für welches x ist f(x) = 0,25?',f:'24',u:'',tol:0.001,pkt:1,lsg:'[[6 | x]] = 0,25 | · x\n6 = 0,25 · x | : 0,25\nx = 24',err:[['1.5','Das ist 6 · 0,25. Richtig ist x = 6 : 0,25 = 24.']]}],
  hint:'Suche Gitterpunkte auf dem Graphen.'},
@@ -5720,8 +5720,8 @@ const BANK=[
  fb:['','','Das wäre direkt proportional. Doppeltes x, halbes y: 3.','Halbes x, doppeltes y: 12.','x · y muss 24 sein: 24 : 5 = 4,8.'],
  hint:'x · y = 4 · 6 = 24 für alle Wertepaare.',
  lsg:'x · y = 24: 8 · 3 = 24 und 1 · 24 = 24.'},
-{id:'m3-pk-ip-luecke',typ:'luecke',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Prozente',text:'Für f(x) = [[a | x]] mit a > 0 gilt: Für x > 0 ist der Graph von f {{fallend|steigend|waagrecht}}. Wird x um 100 % vergrößert, dann wird f(x) {{um 50 % kleiner|um 100 % kleiner|um 50 % größer}}.',
- fb:['Je größer x, desto kleiner a : x.','x um 100 % größer heißt x verdoppelt. Dann wird f(x) halbiert, also um 50 % kleiner.'],
+{id:'m3-pk-ip-luecke',typ:'luecke',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ1',gk:'FA 3.4',ti:'Prozente',text:'Für f(x) = [[c | x]] mit c > 0 gilt: Für x > 0 ist der Graph von f {{fallend|steigend|waagrecht}}. Wird x um 100 % vergrößert, dann wird f(x) {{um 50 % kleiner|um 100 % kleiner|um 50 % größer}}.',
+ fb:['Je größer x, desto kleiner c : x.','x um 100 % größer heißt x verdoppelt. Dann wird f(x) halbiert, also um 50 % kleiner.'],
  hint:'Um 100 % vergrößern heißt verdoppeln.',
  lsg:'Beispiel [[24 | x]]: f(2) = 12, f(4) = 6. x um 100 % größer, f(x) halbiert: um 50 % kleiner.'},
 {id:'m3-pk-ip-t2',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'matura',format:'typ2',gk:'FA 3.4',ti:'Bahnstrecke',
@@ -14677,9 +14677,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m3-ip",
   "m": 3,
   "v": 5,
-  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = a : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
+  "neu": "Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
-  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
+  "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14689,12 +14689,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Allgemein: Indirekte Proportionalität",
-    "text": "> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> Dabei ist a eine feste Zahl, a ≠ 0 und x ≠ 0.\n> In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = a\n\n[[Klick]]\n\nDer Unterschied zur direkten Proportionalität:\n\n| | direkt | indirekt |\n| Formel | f(x) = k · x | f(x) = [[a | x]] |\n| x mal 2 | f(x) mal 2 | f(x) durch 2 |\n| immer gleich | [[f(x) | x]] = k | x · f(x) = a |\n\n[[Klick]]\n\nAuch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:\n\n| Formel | in Worten |\n| t = [[s | v]] | **Fahrzeit t und Geschwindigkeit v:** Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |\n| I = [[U | R]] | **Stromstärke I und Widerstand R:** Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |"
+    "text": "> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Dabei ist c eine feste Zahl, c ≠ 0 und x ≠ 0.\n> In Worten: Verdoppelt (verdreifacht, halbiert) man x, dann wird f(x) halbiert (gedrittelt, verdoppelt).\n> Das Produkt ist immer gleich:\n> ~ x · f(x) = c\n> Kurz schreibt man f(x) ~ [[1 | x]].\n\n[[Klick]]\n\nDer Unterschied zur direkten Proportionalität:\n\n| | direkt | indirekt |\n| Formel | f(x) = k · x | f(x) = [[c | x]] |\n| kurz | f(x) ~ x | f(x) ~ [[1 | x]] |\n| x mal 2 | f(x) mal 2 | f(x) durch 2 |\n| immer gleich | [[f(x) | x]] = k | x · f(x) = c |\n\n[[Klick]]\n\nAuch viele Formeln beschreiben eine indirekte Proportionalität. Der Zähler ist dabei fest:\n\n| Formel | in Worten |\n| t = [[s | v]] | **t ~ [[1 | v]]** (Fahrzeit t, Geschwindigkeit v): Je schneller man eine Strecke s fährt, desto kürzer ist die Fahrzeit. Doppelte Geschwindigkeit, halbe Zeit. |\n| I = [[U | R]] | **I ~ [[1 | R]]** (Stromstärke I, Widerstand R): Je größer der Widerstand bei gleicher Spannung U ist, desto kleiner ist die Stromstärke. Doppelter Widerstand, halbe Stromstärke. |"
    },
    {
     "typ": "text",
     "titel": "Rechnen mit indirekter Proportionalität",
-    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**\n\n[[Klick]]\n\n[[Bild ip-boyle]]\n\nAnsatz für eine indirekte Proportionalität:\n\n~ p(V) = [[a | V]]\n\nBekannt ist p(60) = 1. Einsetzen ergibt a:\n\n~ [[a | 60]] = 1 | · 60\n~ a = 60\n\nDie Funktionsgleichung ist p(V) = [[60 | V]].\n\n[[Klick]]\n\n~ p(20) = [[60 | 20]] = 3\n\nBei 20 ml ist der Druck 3 bar.\n\n[[Klick]]\n\n~ [[60 | V]] = 4 | · V\n~ 60 = 4 · V | : 4\n~ V = 15\n\nBei 15 ml ist der Druck 4 bar.\n\nIn der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt."
+    "text": "In einer Spritze sind 60 ml Luft eingeschlossen, der Druck ist 1 bar. Du hältst die Öffnung zu und drückst den Kolben langsam hinein. Der Druck p(V) ist indirekt proportional zum Volumen V. **Wie groß ist der Druck bei 20 ml? Bei welchem Volumen ist der Druck 4 bar?**\n\n[[Klick]]\n\n[[Bild ip-boyle]]\n\nAnsatz für eine indirekte Proportionalität:\n\n~ p(V) = [[c | V]]\n\nBekannt ist p(60) = 1. Einsetzen ergibt c:\n\n~ [[c | 60]] = 1 | · 60\n~ c = 60\n\nDie Funktionsgleichung ist p(V) = [[60 | V]].\n\n[[Klick]]\n\n~ p(20) = [[60 | 20]] = 3\n\nBei 20 ml ist der Druck 3 bar.\n\n[[Klick]]\n\n~ [[60 | V]] = 4 | · V\n~ 60 = 4 · V | : 4\n~ V = 15\n\nBei 15 ml ist der Druck 4 bar.\n\nIn der Physik heißt das **Gesetz von Boyle und Mariotte**: Je kleiner das Volumen ist, desto größer ist der Druck. Halbes Volumen, doppelter Druck. Es gilt, wenn die Temperatur gleich bleibt."
    },
    {
     "typ": "text",
@@ -14719,17 +14719,17 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    },
    {
     "typ": "text",
-    "titel": "Allgemein: Was bewirkt a?",
-    "text": "Verändere a in f(x) = [[a | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**\n\n[[Animation ipa]]\n\n[[Klick]]\n\n> **Hyperbel**\n> ~ f(x) = [[a | x]]\n> | Eigenschaft | Graph |\n> | a > 0 | Äste im 1. und 3. Quadranten |\n> | a < 0 | Äste im 2. und 4. Quadranten |\n> | je weiter a von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |\n> | x = 1 | Der Graph geht durch (1 | a). |\n> | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |"
+    "titel": "Allgemein: Was bewirkt c?",
+    "text": "Verändere c in f(x) = [[c | x]]. **Wo liegen die Äste, und wie weit sind sie vom Ursprung entfernt?**\n\n[[Animation ipa]]\n\n[[Klick]]\n\n> **Hyperbel**\n> ~ f(x) = [[c | x]]\n> | Eigenschaft | Graph |\n> | c > 0 | Äste im 1. und 3. Quadranten |\n> | c < 0 | Äste im 2. und 4. Quadranten |\n> | je weiter c von 0 weg ist | desto weiter liegen die Äste vom Ursprung weg |\n> | x = 1 | Der Graph geht durch (1 | c). |\n> | Achsen | Der Graph kommt ihnen beliebig nahe, schneidet sie aber nie. Sie heißen **Asymptoten**. |"
    },
    {
     "typ": "text",
     "titel": "Funktionsgleichung aus einem Punkt",
-    "text": "Der Graph einer Funktion f mit f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild ip-punkt]]\n\n~ f(4) = 1,5\n~ [[a | 4]] = 1,5 | · 4\n~ a = 6\n\nDie Funktionsgleichung ist f(x) = [[6 | x]].\n\nDas Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau a.\n\n> **a aus einem Punkt**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten des Punktes."
+    "text": "Der Graph einer Funktion f mit f(x) = [[c | x]] geht durch den Punkt P = (4 | 1,5). **Wie lautet die Funktionsgleichung?**\n\n[[Klick]]\n\n[[Bild ip-punkt]]\n\n~ f(4) = 1,5\n~ [[c | 4]] = 1,5 | · 4\n~ c = 6\n\nDie Funktionsgleichung ist f(x) = [[6 | x]].\n\nDas Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau c.\n\n> **c aus einem Punkt**\n> ~ c = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten des Punktes."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Graph und a",
+    "titel": "Übung 2: Graph und c",
     "aufgaben": [
      "m3-ip2-ablesen",
      "m3-ip2-punkt",
@@ -14740,7 +14740,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[a | x]] = a · x⁻¹\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = a ist für jeden Punkt gleich.\n\n| Aufgabe | Vorgehen |\n| Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |\n| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, a berechnen |\n| Lage der Äste | a > 0: 1. und 3. Quadrant, a < 0: 2. und 4. Quadrant |\n| Definitionsmenge | D = ℝ ∖ {0} |\n\n**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von a übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert."
+    "text": "[[Bild ip-ueberblick]]\n\n> **Indirekte Proportionalität**\n> ~ f(x) = [[c | x]] = c · x⁻¹\n> Kurz: f(x) ~ [[1 | x]]\n> In Worten: Doppeltes x, halbes f(x). Das Produkt x · f(x) = c ist für jeden Punkt gleich.\n\n| Aufgabe | Vorgehen |\n| Tabelle prüfen | Ist x · y für alle Wertepaare gleich? |\n| Gleichung finden | Ansatz, bekanntes Wertepaar einsetzen, c berechnen |\n| Lage der Äste | c > 0: 1. und 3. Quadrant, c < 0: 2. und 4. Quadrant |\n| Definitionsmenge | D = ℝ ∖ {0} |\n\n**Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert."
    },
    {
     "typ": "aufgaben",
@@ -32171,28 +32171,28 @@ ANIM.qfanzahl={unter:'f(x) = x² − 4 · x + c. Der Regler c verschiebt die Par
   const d2=animCtl(box);const bt=animBtn(d2,T,los);bt.classList.add('pri');
   mal()}};
 /* patch236 Ende */
-ANIM.ipa={unter:'Hyperbel f(x) = a : x. Rot: der Punkt (1 | a), denn f(1) = a.',init(box){
+ANIM.ipa={unter:'Hyperbel f(x) = c : x. Rot: der Punkt (1 | c), denn f(1) = c.',init(box){
   box.classList.add('par');const W=350,H=346;let a=6,lauf=false,still=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   function mal(){const F=lfAx({x0:-6,x1:6,y0:-8,y1:8,ux:25.5,uy:18,ox:22,oy:318,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;let s=F.s;const nul=Math.abs(a)<1e-9;
     if(!nul){s+=ipAeste(X,Y,a,-6,6,-8,8,{c:QF_B,w:3});if(Math.abs(a)<=8)s+=svgL(X(1),Y(0),X(1),Y(a),QF_R,1.2,'4 3')+svgL(X(0),Y(a),X(1),Y(a),QF_R,1.2,'4 3')+fgP(X,Y,[1,a],QF_R,5)}
     s+=ipLab(X,Y,[-6,-4,-2,2,4,6],[-8,-6,-4,-2,2,4,6,8],11);
-    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'a = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
-    pf.textContent=nul?'a = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
-    pd.textContent=fertig?'a > 0: Äste im 1. und 3. Quadranten. a < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von a, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
-      :nul?'a = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
-      :(a>0?'a > 0: Die Äste liegen im 1. und 3. Quadranten.':'a < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = a.'}
+    gd.innerHTML=`<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(nul?'c = 0: keine Hyperbel.':'Hyperbel f(x) = '+abZ(a,1)+' : x mit Ästen im '+(a>0?'1. und 3.':'2. und 4.')+' Quadranten, Punkt (1 | '+abZ(a,1)+').')}" xmlns="http://www.w3.org/2000/svg">${s}</svg>`;
+    pf.textContent=nul?'c = 0: f(x) = 0':'f(x) = '+abZ(a,1)+' : x';
+    pd.textContent=fertig?'c > 0: Äste im 1. und 3. Quadranten. c < 0: Äste im 2. und 4. Quadranten. Je größer der Betrag von c, desto weiter liegen die Äste vom Ursprung entfernt. Die Achsen erreicht die Hyperbel nie.'
+      :nul?'c = 0: f(x) = 0 für alle x ≠ 0, das ist keine Hyperbel.'
+      :(a>0?'c > 0: Die Äste liegen im 1. und 3. Quadranten.':'c < 0: Die Äste liegen im 2. und 4. Quadranten.')+' Rot: der Punkt (1 | '+abZ(a,1)+'), denn f(1) = c.'}
   const cl=animCtl(box);cl.classList.add('par-sl');
-  const Sa=animSlider(cl,'Parameter a',-12,12,0.5,a,v=>'a = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ a verändern';mal()});
+  const Sa=animSlider(cl,'Parameter c',-12,12,0.5,a,v=>'c = '+abZ(+v,1),v=>{if(still)return;lauf=false;fertig=false;a=+v;bt.textContent='▶ c verändern';mal()});
   const setA=v=>{still=true;Sa.set(v);still=false};
   function los(){if(lauf)return;
-    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ a verändern';mal();return}
+    if(fertig){fertig=false;a=6;setA(6);bt.textContent='▶ c verändern';mal();return}
     const ende=()=>{a=-6;lauf=false;fertig=true;setA(-6);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=9000;
     const g=z=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(z-t0)/D);a=Math.round((6-12*q)*2)/2;setA(a);mal();if(q<1)requestAnimationFrame(g);else ende()};requestAnimationFrame(g)}
-  const d2=animCtl(box);const bt=animBtn(d2,'▶ a verändern',los);bt.classList.add('pri');
+  const d2=animCtl(box);const bt=animBtn(d2,'▶ c verändern',los);bt.classList.add('pri');
   mal()}};
 function ipBild(art){let s='';
   if(art==='tab')return lfPfeilTab(['x in m','y in m',62],[['1','24',42],['2','12',42],['3','8',42],['4','6',42],['8','3',42],['12','2',42]],[[1,3,'· 2',': 2',LF_R],[3,5,'· 3',': 3',LF_G]]);
@@ -32206,12 +32206,12 @@ function ipBild(art){let s='';
   if(art==='hyperbel'){const F=lfAx({x0:-6,x1:6,y0:-7,y1:7,ux:25.5,uy:18,ox:22,oy:282,gx:1,gy:1,lab:false,fs:11}),X=F.X,Y=F.Y;s+=F.s;
     s+=ipAeste(X,Y,6,-6,6,-7,7,{c:QF_B,w:3})+ipAeste(X,Y,-6,-6,6,-7,7,{c:QF_P,w:3})+ipLab(X,Y,[-6,-4,-2,2,4,6],[-6,-4,-2,2,4,6],11);
     s+=fgP(X,Y,[1,6],QF_B,5)+fgP(X,Y,[1,-6],QF_P,5);
-    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (a > 0)',false],[QF_P,'g(x) = −6 : x (a < 0)',false]]);return s}
+    s+=qfLegende(28,Y(-7)+40,[[QF_B,'f(x) = 6 : x (c > 0)',false],[QF_P,'g(x) = −6 : x (c < 0)',false]]);return s}
   if(art==='punkt'){const f=x=>6/x;const F=lfAx({x0:0,x1:8.5,y0:0,y1:8,ux:35,uy:29,ox:26,oy:262,gx:0.5,gy:0.5,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=`<rect x="${f1(X(0))}" y="${f1(Y(1.5))}" width="${f1(X(4)-X(0))}" height="${f1(Y(0)-Y(1.5))}" fill="${QF_P}" fill-opacity="0.2"/>`+svgL(X(0),Y(1.5),X(4),Y(1.5),QF_P,1.6)+svgL(X(4),Y(1.5),X(4),Y(0),QF_P,1.6);
     s+=ipFuehr(X,Y,1,6,QF_G);
     s+=qfKurve(X,Y,f,0.74,8.5,0,8,{c:QF_B});
-    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5)+trTx(X(4)+4,Y(1.5)-12,'P = (4 | 1,5)',{s:13,c:QF_R,a:'start'})+trTx(X(1)+10,Y(6)-4,'(1 | a) = (1 | 6)',{s:13,c:QF_G,a:'start'});return s}
+    s+=fgP(X,Y,[4,1.5],QF_R,5.5)+fgP(X,Y,[1,6],QF_G,5.5)+trTx(X(4)+4,Y(1.5)-12,'P = (4 | 1,5)',{s:13,c:QF_R,a:'start'})+trTx(X(1)+10,Y(6)-4,'(1 | c) = (1 | 6)',{s:13,c:QF_G,a:'start'});return s}
   if(art==='t-ablesen'){const F=lfAx({x0:0,x1:9,y0:0,y1:9,ux:33,uy:27,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
     s+=qfKurve(X,Y,x=>8/x,0.85,9,0,9,{c:QF_B});return s}
   if(art==='pk-graph'){const F=lfAx({x0:0,x1:7,y0:0,y1:7,ux:42,uy:34,ox:26,oy:270,gx:1,gy:1,lx:1,ly:1,xn:'x',yn:'f(x)',fs:12}),X=F.X,Y=F.Y;s+=F.s;
@@ -33306,12 +33306,12 @@ const BILDER={
  'ip-sechs':{w:350,h:290,neben:true,alt:'Hyperbel f(x) = 6 : x mit den Punkten aus der Tabelle (rot). Ein Ast liegt im 1., der andere im 3. Quadranten. Die Achsen werden nicht geschnitten.',svg:()=>ipBild('sechs')},
  'ip-faktor':{w:350,h:336,alt:'Hyperbel y = 24 : x mit den Punkten (2 | 12), (4 | 6) und (8 | 3): Wird x verdoppelt, wird y halbiert.',svg:()=>ipBild('faktor')},
  'ip-hyperbel':{w:350,h:364,alt:'Hyperbeln f(x) = 6 : x (blau, Äste im 1. und 3. Quadranten, durch (1 | 6)) und g(x) = −6 : x (violett, Äste im 2. und 4. Quadranten, durch (1 | −6)). Keine schneidet die Achsen.',svg:()=>ipBild('hyperbel')},
- 'ip-punkt':{w:350,h:296,neben:true,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = a.',svg:()=>ipBild('punkt')},
- 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
- 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = a : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
- 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = a : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
+ 'ip-punkt':{w:350,h:296,neben:true,alt:'Hyperbel f(x) = 6 : x durch P = (4 | 1,5) (rot) und (1 | 6) (grün). Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6 = c.',svg:()=>ipBild('punkt')},
+ 'ip-t-ablesen':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('t-ablesen')},
+ 'ip-pk-graph':{w:350,h:300,alt:'Graph einer Funktion f(x) = c : x für x > 0 in einem Raster mit Einheiten von 1.',svg:()=>ipBild('pk-graph')},
+ 'ip-st-graph':{w:350,h:330,alt:'Graph einer Funktion f(x) = c : x mit Ästen im 2. und 4. Quadranten, Raster mit Einheiten von 1.',svg:()=>ipBild('st-graph')},
  'ip-boyle':{w:350,h:284,neben:true,alt:'Druck p(V) = 60 : V in einer Spritze: (60 | 1) zu Beginn, (20 | 3) und (15 | 4). Halbes Volumen, doppelter Druck.',svg:()=>ipBild('boyle')},
- 'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = a.',svg:()=>ipBild('ueberblick')},
+ 'ip-ueberblick':{w:350,h:384,neben:true,alt:'Überblick: Hyperbel f(x) = 12 : x mit den Rechtecken 2 · 6 und 4 · 3 unter den Punkten (2 | 6) und (4 | 3). Beide haben den Flächeninhalt 12 = c.',svg:()=>ipBild('ueberblick')},
  'ip-l-becken':{w:350,h:294,alt:'Füllzeit t(r) = 240 : r: (20 | 12), (30 | 8) und (40 | 6).',svg:()=>ipBild('l-becken')},
  'ip-l-zug':{w:350,h:285,alt:'Fahrzeit t(v) = 180 : v: (120 | 1,5) und (150 | 1,2).',svg:()=>ipBild('l-zug')},
  /* M3 Potenzfunktionen (patch159) */
@@ -35448,7 +35448,7 @@ const SK_FOTO = {
   qfanzahl: { k: ['▶ c verändern'], ms: 8200, neben: true, t: 'f(x) = x² − 4 · x + c: grün D > 0 (zwei Nullstellen), violett D = 0 (eine Nullstelle), rot D < 0 (keine Nullstelle).' },
   qfsprung: { k: ['▶ Springen'], ms: 5000, neben: true, t: 'Sprung vom 3-m-Brett, h(t) = 3 + 2 · t − 5 · t²: Tim steigt bis 3,2 m (nach 0,2 s) und taucht nach 1 s ein (Nullstelle t = 1). Die zweite Lösung t = −0,6 (grau gestrichelt) liegt vor dem Absprung.' },
   iprechteck: { k: ['▶ Breite verändern'], ms: 7800, neben: true, t: 'Tanzfläche mit 24 m²: Die rechte obere Ecke aller Rechtecke mit x · y = 24 liegt auf der Hyperbel y = 24 : x. Doppelte Breite, halbe Länge.' },
-  ipa: { k: ['▶ a verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = a : x, hier a = −6: Für a > 0 liegen die Äste im 1. und 3. Quadranten, für a < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | a).' },
+  ipa: { k: ['▶ c verändern'], ms: 9800, neben: true, t: 'Hyperbel f(x) = c : x, hier c = −6: Für c > 0 liegen die Äste im 1. und 3. Quadranten, für c < 0 im 2. und 4. Quadranten. Der Graph geht durch (1 | c).' },
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
