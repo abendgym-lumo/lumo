@@ -2714,9 +2714,9 @@
   "id": "v-m3-tr-ek",
   "m": 3,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
+  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt und mit Skizzen erklärt, ohne Flächenformel für stumpfe Winkel, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
   "titel": "Trigonometrie: Sinus und Cosinus am Einheitskreis",
-  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.",
+  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c (AG 4.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -2755,21 +2755,15 @@
    {
     "typ": "text",
     "titel": "Zwei Lösungen beim Cosinus",
-    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\nDer zweite Punkt mit derselben x-Koordinate liegt gespiegelt an der x-Achse:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> Ist ein Winkel negativ, rechnest du + 360°."
-   },
-   {
-    "typ": "text",
-    "titel": "Flächeninhalt mit stumpfem Winkel",
-    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die trigonometrische Flächenformel auch für einen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nDie Höhe h liegt außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − 120° = 60°:\n\n~ sin 60° = [[h | 5]] | · 5\n~ h = 5 · sin 60°\n\nWeil sin 60° = sin 120° ist, gilt auch h = 5 · sin 120°. Die Formel stimmt also:\n\n~ A = [[6 · 5 · sin 120° | 2]] ≈ 12,99\n\nDer Flächeninhalt ist etwa 12,99 cm².\n\n[[Klick]]\n\n> **Trigonometrische Flächenformel**\n> ~ A = [[a · b · sin γ | 2]]\n> Sie gilt für spitze, rechte und stumpfe Winkel."
+    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\n[[Klick]]\n\n[[Bild tr3-cos]]\n\nDer Cosinus ist die x-Koordinate. Beide Punkte liegen daher auf der senkrechten Geraden x = −0,5.\n\nZu P₁ drehst du 120° nach oben. Zu P₂ drehst du genauso weit nach unten, also 120° weniger als eine volle Drehung:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n[[Bild tr3-gleich]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> **Sinus:** Beide Punkte liegen gleich hoch. Du spiegelst an der y-Achse.\n> **Cosinus:** Beide Punkte liegen übereinander. Du spiegelst an der x-Achse.\n> Ist ein Winkel negativ, rechnest du + 360°."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Gleichungen und Flächen",
+    "titel": "Übung 2: Zwei Lösungen",
     "aufgaben": [
      "m3-tr7-buch",
      "m3-tr7-gleichung",
-     "m3-tr7-kran",
-     "m3-tr7-flaeche"
+     "m3-tr7-kran"
     ]
    },
    {
@@ -2782,8 +2776,7 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st3-punkt",
-     "m3-tr-st3-luecke",
-     "m3-tr-st3-flaeche"
+     "m3-tr-st3-luecke"
     ]
    }
   ]

@@ -15154,9 +15154,9 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m3-tr-ek",
   "m": 3,
   "v": 3,
-  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
+  "neu": "Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt und mit Skizzen erklärt, ohne Flächenformel für stumpfe Winkel, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.",
   "titel": "Trigonometrie: Sinus und Cosinus am Einheitskreis",
-  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.",
+  "beschr": "Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, zwei Lösungen von sin α = c und cos α = c (AG 4.2). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -15195,21 +15195,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zwei Lösungen beim Cosinus",
-    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\nDer zweite Punkt mit derselben x-Koordinate liegt gespiegelt an der x-Achse:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> Ist ein Winkel negativ, rechnest du + 360°."
-   },
-   {
-    "typ": "text",
-    "titel": "Flächeninhalt mit stumpfem Winkel",
-    "text": "Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die trigonometrische Flächenformel auch für einen stumpfen Winkel?**\n\n[[Klick]]\n\n[[Bild tr3-stumpf]]\n\nDie Höhe h liegt außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − 120° = 60°:\n\n~ sin 60° = [[h | 5]] | · 5\n~ h = 5 · sin 60°\n\nWeil sin 60° = sin 120° ist, gilt auch h = 5 · sin 120°. Die Formel stimmt also:\n\n~ A = [[6 · 5 · sin 120° | 2]] ≈ 12,99\n\nDer Flächeninhalt ist etwa 12,99 cm².\n\n[[Klick]]\n\n> **Trigonometrische Flächenformel**\n> ~ A = [[a · b · sin γ | 2]]\n> Sie gilt für spitze, rechte und stumpfe Winkel."
+    "text": "**Für welche Winkel zwischen 0° und 360° ist cos α = −0,5?**\n\n[[Klick]]\n\n~ α₁ = cos⁻¹(−0,5) = 120°\n\n[[Klick]]\n\n[[Bild tr3-cos]]\n\nDer Cosinus ist die x-Koordinate. Beide Punkte liegen daher auf der senkrechten Geraden x = −0,5.\n\nZu P₁ drehst du 120° nach oben. Zu P₂ drehst du genauso weit nach unten, also 120° weniger als eine volle Drehung:\n\n~ α₂ = 360° − 120° = 240°\n\n[[Klick]]\n\n[[Bild tr3-gleich]]\n\n> **Gleichungen mit Sinus und Cosinus**\n> | Gleichung | α₁ | α₂ |\n> | sin α = c | sin⁻¹(c) | 180° − α₁ |\n> | cos α = c | cos⁻¹(c) | 360° − α₁ |\n> **Sinus:** Beide Punkte liegen gleich hoch. Du spiegelst an der y-Achse.\n> **Cosinus:** Beide Punkte liegen übereinander. Du spiegelst an der x-Achse.\n> Ist ein Winkel negativ, rechnest du + 360°."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Gleichungen und Flächen",
+    "titel": "Übung 2: Zwei Lösungen",
     "aufgaben": [
      "m3-tr7-buch",
      "m3-tr7-gleichung",
-     "m3-tr7-kran",
-     "m3-tr7-flaeche"
+     "m3-tr7-kran"
     ]
    },
    {
@@ -15222,8 +15216,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st3-punkt",
-     "m3-tr-st3-luecke",
-     "m3-tr-st3-flaeche"
+     "m3-tr-st3-luecke"
     ]
    }
   ]
@@ -24954,14 +24947,13 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m3-tr-ek",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "v": 2,
+  "neu": "Fassung 2: Die Aufgabe zur Fläche mit stumpfem Winkel ist weggefallen. Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Trigonometrie: Sinus und Cosinus am Einheitskreis",
-  "beschr": "Passt zum Lernpfad „Trigonometrie: Sinus und Cosinus am Einheitskreis“. Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Fläche mit stumpfem Winkel, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).",
+  "beschr": "Passt zum Lernpfad „Trigonometrie: Sinus und Cosinus am Einheitskreis“. Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).",
   "aufgaben": [
    "m3-pk-tr3-werte",
    "m3-pk-tr3-gleichung",
-   "m3-pk-tr3-flaeche",
    "m3-pk-tr3-windrad",
    "m3-pk-tr3-pedal",
    "m3-pk-tr3-zuord",
@@ -31647,6 +31639,21 @@ function trBild3(art){let s='';const NB='\u00a0';
     s+=trTx(P[0]+10,P[1]+20,'P₁',{s:15,c:GR,a:'start'})+trTx(Q[0]-10,Q[1]+20,'P₂',{s:15,c:VI,a:'end'});
     s+=trTx(M[0]-R-6,M[1]-8,'180°',{s:13,c:'#555',a:'end',b:false})+trTx(M[0]+R+8,M[1]-8,'360°',{s:13,c:'#555',a:'start',b:false})+trTx(M[0]+6,P[1]+18,'y = −0,6',{s:13,c:'#1f4e9e',a:'start'});
     return s}/* p247 Ende */
+  /* p248 */if(art==='cos'||art==='gleich'){const GR='#1e8449',VI='#7d3c98',BL='#1f4e9e',gf='rgba(30,132,73,.14)',vf='rgba(125,60,152,.14)';
+    const pk=(X,c)=>`<circle cx="${f1(X[0])}" cy="${f1(X[1])}" r="5" fill="${c}"/>`,pt=(M,R,w)=>[M[0]+R*Math.cos(trGr(w)),M[1]-R*Math.sin(trGr(w))];
+    if(art==='cos'){const M=[180,150],R=106,P=pt(M,R,120),Q=pt(M,R,240);
+      s+=trArc(M,46,0,120,{farbe:GR,fill:gf})+trArc(M,46,240,360,{farbe:VI,fill:vf})+trKreis(M,R);
+      s+=svgL(P[0],18,P[0],282,BL,1.8,'7 5')+svgL(M[0],M[1],P[0],P[1],GR,2.6)+svgL(M[0],M[1],Q[0],Q[1],VI,2.6)+pk(P,GR)+pk(Q,VI);
+      s+=trTx(M[0]+42,M[1]-38,'120°',{s:14,c:GR,a:'start'})+trTx(M[0]+42,M[1]+49,'120°',{s:14,c:VI,a:'start'});
+      s+=trTx(P[0]-12,P[1]-6,'P₁',{s:15,c:GR,a:'end'})+trTx(Q[0]-12,Q[1]+16,'P₂',{s:15,c:VI,a:'end'})+trTx(P[0]-8,26,'x = −0,5',{s:13,c:BL,a:'end'});
+      return s}
+    const kr=(M,R)=>svgL(M[0]-R-14,M[1],M[0]+R+16,M[1],'#555',1.3)+svgL(M[0],M[1]+R+12,M[0],M[1]-R-14,'#555',1.3)+`<circle cx="${M[0]}" cy="${M[1]}" r="${R}" fill="none" stroke="#7f8c8d" stroke-width="1.6"/>`;
+    const R=62,A=[178,86],B=[178,252],a=38,P=pt(A,R,a),Q=pt(A,R,180-a),b=60,S=pt(B,R,b),T=pt(B,R,360-b);
+    s+=trArc(A,30,0,a,{farbe:BL,fill:'rgba(31,78,158,.14)'})+trArc(A,30,180-a,180,{farbe:BL,fill:'rgba(31,78,158,.14)'})+kr(A,R)+svgL(70,P[1],286,P[1],'#7f8fa6',1.8,'7 5')+svgL(A[0],A[1],P[0],P[1],BL,2.4)+svgL(A[0],A[1],Q[0],Q[1],'#c0392b',2.4)+pk(P,BL)+pk(Q,'#c0392b');
+    s+=trTx(A[0]+44,A[1]-7,'α₁',{s:14,c:BL})+trTx(A[0]-44,A[1]-7,'α₁',{s:14,c:BL})+trTx(P[0]+10,P[1]-9,'α₁',{s:15,c:BL,a:'start'})+trTx(Q[0]-10,Q[1]-9,'180° − α₁',{s:15,c:'#c0392b',a:'end'})+trTx(16,13,'sin α = c',{s:16,c:'#333',a:'start'});
+    s+=trArc(B,24,0,b,{farbe:BL,fill:'rgba(31,78,158,.14)'})+trArc(B,24,360-b,360,{farbe:BL,fill:'rgba(31,78,158,.14)'})+kr(B,R)+svgL(S[0],176,S[0],328,'#7f8fa6',1.8,'7 5')+svgL(B[0],B[1],S[0],S[1],BL,2.4)+svgL(B[0],B[1],T[0],T[1],'#1e8449',2.4)+pk(S,BL)+pk(T,'#1e8449');
+    s+=trTx(B[0]+46,B[1]-9,'α₁',{s:14,c:BL})+trTx(B[0]+46,B[1]+19,'α₁',{s:14,c:BL})+trTx(S[0]+12,S[1]-6,'α₁',{s:15,c:BL,a:'start'})+trTx(T[0]+12,T[1]+16,'360° − α₁',{s:15,c:'#1e8449',a:'start'})+trTx(16,190,'cos α = c',{s:16,c:'#333',a:'start'});
+    return s}/* p248 Ende */
   if(art==='stumpf'){const C=[150,206],B=[330,206],A=[60,106],F=[60,206],D=[30,206];
     s+=svgL(D[0],D[1],C[0],C[1],'#7f8c8d',1.4,'6 4');
     s+=`<polygon points="${[A,B,C].map(p=>p.join(',')).join(' ')}" fill="rgba(52,73,94,.06)" stroke="#34495e" stroke-width="2.4" stroke-linejoin="round"/>`;
@@ -33371,6 +33378,8 @@ const BILDER={
  'tr3-def':{w:350,h:280,neben:true,alt:'Viertel des Einheitskreises mit Radius 1. Der Punkt P auf dem Kreis gehört zum Winkel α, gemessen von der positiven x-Achse. Das rechtwinkelige Dreieck hat die Hypotenuse 1 (grün), die waagrechte Kathete cos α (blau) und die senkrechte Kathete sin α (rot). Also ist P = (cos α | sin α).',svg:()=>trBild3('def')},
  'tr3-quadranten':{w:350,h:310,neben:true,alt:'Einheitskreis mit den vier Quadranten. 1. Quadrant (0° bis 90°): sin α > 0, cos α > 0. 2. Quadrant (90° bis 180°): sin α > 0, cos α < 0. 3. Quadrant (180° bis 270°): sin α < 0, cos α < 0. 4. Quadrant (270° bis 360°): sin α < 0, cos α > 0.',svg:()=>trBild3('quadranten')},
  'tr3-negativ':{w:350,h:272,neben:true,alt:'Einheitskreis mit der waagrechten Geraden y = −0,6. Sie schneidet den Kreis rechts unten in P₁ und links unten in P₂. Beide Punkte liegen 36,87 Grad unter der x-Achse: P₁ rechts knapp vor 360 Grad, P₂ links nach 180 Grad.',svg:()=>trBild3('negativ')},
+ /* p248b */'tr3-cos':{w:350,h:292,neben:true,alt:'Einheitskreis mit der senkrechten Geraden x = −0,5. Sie schneidet den Kreis links oben in P₁ und links unten in P₂. Von der positiven x-Achse aus sind es zu P₁ 120 Grad nach oben und zu P₂ 120 Grad nach unten.',svg:()=>trBild3('cos')},
+ 'tr3-gleich':{w:350,h:334,neben:true,alt:'Zwei Einheitskreise. Oben sin α = c: Eine waagrechte Gerade schneidet den Kreis bei α₁ und bei 180° − α₁. Unten cos α = c: Eine senkrechte Gerade schneidet den Kreis bei α₁ und bei 360° − α₁.',svg:()=>trBild3('gleich')},/* p248b Ende */
  'tr3-symm':{w:350,h:330,neben:true,alt:'Einheitskreis mit vier Punkten zu den Winkeln α = 35°, 180° − α, 180° + α und 360° − α. Die Punkte bilden ein Rechteck: 180° − α ist das Spiegelbild an der y-Achse (gleicher Sinus), 360° − α das Spiegelbild an der x-Achse (gleicher Cosinus), 180° + α liegt genau gegenüber.',svg:()=>trBild3('symm')},
  'tr3-stumpf':{w:350,h:250,neben:true,alt:'Dreieck ABC mit stumpfem Winkel γ bei C. Die Höhe h von A fällt außerhalb des Dreiecks auf die Verlängerung von BC, Fußpunkt F. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − γ, b ist die Hypotenuse. Also h = b · sin(180° − γ) = b · sin γ.',svg:()=>trBild3('stumpf')},
  'tr3-t-punkte':{w:350,h:330,alt:'Einheitskreis mit vier Punkten P, Q, R und S, je einer in jedem Quadranten: P rechts oben, Q links oben, R links unten, S rechts unten. P und Q liegen gleich hoch, ebenso R und S.',svg:()=>trBild3('t-punkte')},

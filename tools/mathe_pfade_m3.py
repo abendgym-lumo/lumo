@@ -2714,42 +2714,29 @@ T('Zwei Lösungen beim Cosinus', """**Für welche Winkel zwischen 0° und 360° 
 
 ~ α₁ = cos⁻¹(−0,5) = 120°
 
-Der zweite Punkt mit derselben x-Koordinate liegt gespiegelt an der x-Achse:
+[[Klick]]
+
+[[Bild tr3-cos]]
+
+Der Cosinus ist die x-Koordinate. Beide Punkte liegen daher auf der senkrechten Geraden x = −0,5.
+
+Zu P₁ drehst du 120° nach oben. Zu P₂ drehst du genauso weit nach unten, also 120° weniger als eine volle Drehung:
 
 ~ α₂ = 360° − 120° = 240°
 
 [[Klick]]
 
+[[Bild tr3-gleich]]
+
 > **Gleichungen mit Sinus und Cosinus**
 > | Gleichung | α₁ | α₂ |
 > | sin α = c | sin⁻¹(c) | 180° − α₁ |
 > | cos α = c | cos⁻¹(c) | 360° − α₁ |
+> **Sinus:** Beide Punkte liegen gleich hoch. Du spiegelst an der y-Achse.
+> **Cosinus:** Beide Punkte liegen übereinander. Du spiegelst an der x-Achse.
 > Ist ein Winkel negativ, rechnest du + 360°.""")
 
-T('Flächeninhalt mit stumpfem Winkel', """Ein Dreieck hat die Seiten a = 6 cm und b = 5 cm. Sie schließen den Winkel γ = 120° ein. **Gilt die trigonometrische Flächenformel auch für einen stumpfen Winkel?**
-
-[[Klick]]
-
-[[Bild tr3-stumpf]]
-
-Die Höhe h liegt außerhalb des Dreiecks. Im rechtwinkeligen Dreieck AFC liegt bei C der Winkel 180° − 120° = 60°:
-
-~ sin 60° = [[h | 5]] | · 5
-~ h = 5 · sin 60°
-
-Weil sin 60° = sin 120° ist, gilt auch h = 5 · sin 120°. Die Formel stimmt also:
-
-~ A = [[6 · 5 · sin 120° | 2]] ≈ 12,99
-
-Der Flächeninhalt ist etwa 12,99 cm².
-
-[[Klick]]
-
-> **Trigonometrische Flächenformel**
-> ~ A = [[a · b · sin γ | 2]]
-> Sie gilt für spitze, rechte und stumpfe Winkel.""")
-
-A('Übung 2: Gleichungen und Flächen', ['m3-tr7-buch', 'm3-tr7-gleichung', 'm3-tr7-kran', 'm3-tr7-flaeche'])
+A('Übung 2: Zwei Lösungen', ['m3-tr7-buch', 'm3-tr7-gleichung', 'm3-tr7-kran'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild tr3-ueberblick]]
 
@@ -2764,11 +2751,11 @@ T('Das Wichtigste auf einen Blick', """[[Bild tr3-ueberblick]]
 
 **Typische Fehler:** Sinus und Cosinus am Einheitskreis verwechseln: cos α ist die x-Koordinate, sin α die y-Koordinate. Die zweite Lösung vergessen. Beim Cosinus 180° − α₁ statt 360° − α₁ rechnen.""")
 
-A('Selbsttest', ['m3-tr-st3-punkt', 'm3-tr-st3-luecke', 'm3-tr-st3-flaeche'])
-PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.',
+A('Selbsttest', ['m3-tr-st3-punkt', 'm3-tr-st3-luecke'])
+PFADE.append({'id': 'v-m3-tr-ek', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Kürzer, weniger Aufgaben, Gleichungen mit Sinus und mit Cosinus getrennt und mit Skizzen erklärt, ohne Flächenformel für stumpfe Winkel, Aufgabe von Zahlen zu Buchstaben. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ladekran schwenkt nach hinten (Animation), Einheitskreis P = (cos α | sin α), Vorzeichen in den Quadranten, sin(180° − α), zwei Lösungen (Animation), Flächenformel für stumpfe Winkel.',
               'titel': 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
               'beschr': 'Ein Ladekran schwenkt nach hinten: Einheitskreis mit P = (cos α | sin α), Vorzeichen in den vier Quadranten, sin(180° − α) = sin α und cos(180° − α) = −cos α, '
-                        'zwei Lösungen von sin α = c und cos α = c, Flächenformel A = ½ · a · b · sin γ auch für stumpfe Winkel (AG 4.2). Etwa 45 Minuten.',
+                        'zwei Lösungen von sin α = c und cos α = c (AG 4.2). Etwa 40 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2818,11 +2805,12 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: Drachen, Flussbreite, Steigungen, Raute, Stab in der Kiste, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Drohne).',
    ['m3-pk-tr2-drachen', 'm3-pk-tr2-fluss', 'm3-pk-tr2-steigung', 'm3-pk-tr2-raute', 'm3-pk-tr2-kiste', 'm3-pk-tr2-zuord', 'm3-pk-tr2-2aus5', 'm3-pk-tr2-t2']),
   ('tr-ek', 'Trigonometrie: Sinus und Cosinus am Einheitskreis',
-   'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Fläche mit stumpfem Winkel, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
-   ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
+   'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
+   ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
-_PK_FASSUNG = {'pot': (2, 'Fassung 2: Zwei Aufgaben aus dem Lernpfad dazugenommen (x verdoppeln, Fadenpendel). ' + PKNEU_M3),
+_PK_FASSUNG = {'tr-ek': (2, 'Fassung 2: Die Aufgabe zur Fläche mit stumpfem Winkel ist weggefallen. ' + PKNEU_M3),
+               'pot': (2, 'Fassung 2: Zwei Aufgaben aus dem Lernpfad dazugenommen (x verdoppeln, Fadenpendel). ' + PKNEU_M3),
                'qf-graph': (2, 'Fassung 2: Nullstellen und Diskriminante gehören jetzt zu diesem Paket. ' + PKNEU_M3),
                'qf-null': (2, 'Fassung 2: Nur noch Anwendungen und gemischte Aufgaben, neu sind Delfinsprung und Hängebrücke. ' + PKNEU_M3),
                'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}

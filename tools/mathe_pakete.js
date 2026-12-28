@@ -841,14 +841,13 @@
  {
   "id": "pk-m3-tr-ek",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "v": 2,
+  "neu": "Fassung 2: Die Aufgabe zur Fläche mit stumpfem Winkel ist weggefallen. Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Trigonometrie: Sinus und Cosinus am Einheitskreis",
-  "beschr": "Passt zum Lernpfad „Trigonometrie: Sinus und Cosinus am Einheitskreis“. Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Fläche mit stumpfem Winkel, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).",
+  "beschr": "Passt zum Lernpfad „Trigonometrie: Sinus und Cosinus am Einheitskreis“. Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).",
   "aufgaben": [
    "m3-pk-tr3-werte",
    "m3-pk-tr3-gleichung",
-   "m3-pk-tr3-flaeche",
    "m3-pk-tr3-windrad",
    "m3-pk-tr3-pedal",
    "m3-pk-tr3-zuord",
