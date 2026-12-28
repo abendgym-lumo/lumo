@@ -2453,7 +2453,7 @@
   "id": "v-m3-pot",
   "m": 3,
   "v": 5,
-  "neu": "Fassung 5: Kürzer, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "neu": "Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -2478,8 +2478,6 @@
     "aufgaben": [
      "m3-pot1-tabelle",
      "m3-pot1-zuord",
-     "m3-pot1-luecke",
-     "m3-pot1-faktor",
      "m3-pot1-buchst"
     ]
    },
@@ -2498,9 +2496,7 @@
     "titel": "Übung 2: Parameter a und b",
     "aufgaben": [
      "m3-pot2-graph",
-     "m3-pot2-torte",
-     "m3-pot2-luecke",
-     "m3-pot2-2aus5"
+     "m3-pot2-torte"
     ]
    },
    {
@@ -2513,9 +2509,7 @@
     "titel": "Übung 3: Formeln mit mehreren Größen",
     "aufgaben": [
      "m3-fg3-energie",
-     "m3-pot3-zylinder",
-     "m3-pot3-lampe",
-     "m3-pot3-pendel"
+     "m3-pot3-lampe"
     ]
    },
    {
@@ -2528,8 +2522,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-pot-st-zuord",
-     "m3-pot-st-faktor",
-     "m3-pot-st-ab",
      "m3-pot-st-kurve"
     ]
    }

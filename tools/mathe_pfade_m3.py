@@ -2030,7 +2030,7 @@ Alle Graphen gehen durch den Punkt (1 | 1), denn 1ᶻ = 1.
 > | negativ (−1, −2, …) | zwei Äste, für x = 0 nicht definiert |
 > | [[1 | 2]] | nur für x ≥ 0 definiert |""")
 
-A('Übung 1: Hochzahlen und Graphen', ['m3-pot1-tabelle', 'm3-pot1-zuord', 'm3-pot1-luecke', 'm3-pot1-faktor', 'm3-pot1-buchst'])
+A('Übung 1: Hochzahlen und Graphen', ['m3-pot1-tabelle', 'm3-pot1-zuord', 'm3-pot1-buchst'])
 
 T('Allgemein: Was bewirken a und b?', """Zur Potenz kommt noch eine Zahl b dazu: f(x) = a · xᶻ + b. **Verändere a und b. Was passiert mit dem Graphen?**
 
@@ -2087,7 +2087,7 @@ Die Funktionsgleichung ist P(d) = 0,01 · d² + 2.
 > Zwei Punkte in f(x) = a · xᶻ + b einsetzen und das Gleichungssystem lösen.
 > Ist der Punkt (0 | b) bekannt, dann hast du b sofort.""")
 
-A('Übung 2: Parameter a und b', ['m3-pot2-graph', 'm3-pot2-torte', 'm3-pot2-luecke', 'm3-pot2-2aus5'])
+A('Übung 2: Parameter a und b', ['m3-pot2-graph', 'm3-pot2-torte'])
 
 T('Formeln mit mehreren Größen', """Fährt ein Auto durch eine Kurve, braucht es eine Kraft F zum Mittelpunkt der Kurve, die Zentripetalkraft:
 
@@ -2118,7 +2118,7 @@ Genauso kannst du m oder r als Variable wählen und die anderen Größen festhal
 > Eine Größe ist die Variable, alle anderen Größen sind fest.
 > Die Hochzahl der Variable bestimmt den Funktionstyp. Steht die Variable im Nenner, dann ist die Hochzahl negativ.""")
 
-A('Übung 3: Formeln mit mehreren Größen', ['m3-fg3-energie', 'm3-pot3-zylinder', 'm3-pot3-lampe', 'm3-pot3-pendel'])
+A('Übung 3: Formeln mit mehreren Größen', ['m3-fg3-energie', 'm3-pot3-lampe'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 
@@ -2134,8 +2134,8 @@ T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 
 **Typische Fehler:** Mit k statt mit kᶻ multiplizieren (doppelter Radius ist nicht doppeltes Volumen). Bei 2 · x³ zuerst mit 2 multiplizieren statt zuerst zu potenzieren. Bei d² = 25 das Wurzelziehen vergessen.""")
 
-A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-faktor', 'm3-pot-st-ab', 'm3-pot-st-kurve'])
-PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-kurve'])
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
               'titel': 'Potenzfunktionen',
               'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren '
                         '(FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
@@ -2788,7 +2788,7 @@ _PK_LISTE = [
    ['m3-pk-ip-tabelle', 'm3-pk-ip-punkt', 'm3-pk-ip-graph', 'm3-pk-ip-huette', 'm3-pk-ip-zuord', 'm3-pk-ip-2aus5', 'm3-pk-ip-luecke', 'm3-pk-ip-t2']),
   ('pot', 'Potenzfunktionen',
    'Hausübung für etwa eine Woche: Wertetabelle mit Wurzel, a und b bestimmen, Würfeloberfläche, vier Typ-1-Aufgaben zu Symmetrie, Funktionstypen und Faktoren und eine Typ-2-Aufgabe (Bremsweg).',
-   ['m3-pk-pot-tabelle', 'm3-pk-pot-symm', 'm3-pk-pot-ab', 'm3-pk-pot-wuerfel', 'm3-pk-pot-zuord', 'm3-pk-pot-2aus5', 'm3-pk-pot-luecke', 'm3-pk-pot-t2']),
+   ['m3-pk-pot-tabelle', 'm3-pot1-faktor', 'm3-pk-pot-symm', 'm3-pk-pot-ab', 'm3-pk-pot-wuerfel', 'm3-pot3-pendel', 'm3-pk-pot-zuord', 'm3-pk-pot-2aus5', 'm3-pk-pot-luecke', 'm3-pk-pot-t2']),
   ('tr-grund', 'Trigonometrie: Sinus, Cosinus und Tangens',
    'Hausübung für etwa eine Woche: Seiten und Winkel in zwei Serien, Baumschatten, Rutsche, ein Dreieck auflösen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Förderband).',
    ['m3-pk-tr1-seiten', 'm3-pk-tr1-winkel', 'm3-pk-tr1-baum', 'm3-pk-tr1-rutsche', 'm3-pk-tr1-dreieck', 'm3-pk-tr1-zuord', 'm3-pk-tr1-2aus5', 'm3-pk-tr1-t2']),
@@ -2800,7 +2800,8 @@ _PK_LISTE = [
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
 # Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
-_PK_FASSUNG = {'qf-graph': (2, 'Fassung 2: Nullstellen und Diskriminante gehören jetzt zu diesem Paket. ' + PKNEU_M3),
+_PK_FASSUNG = {'pot': (2, 'Fassung 2: Zwei Aufgaben aus dem Lernpfad dazugenommen (x verdoppeln, Fadenpendel). ' + PKNEU_M3),
+               'qf-graph': (2, 'Fassung 2: Nullstellen und Diskriminante gehören jetzt zu diesem Paket. ' + PKNEU_M3),
                'qf-null': (2, 'Fassung 2: Nur noch Anwendungen und gemischte Aufgaben, neu sind Delfinsprung und Hängebrücke. ' + PKNEU_M3),
                'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}
 for _kurz, _titel, _zus, _ids in _PK_LISTE:

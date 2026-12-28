@@ -10443,7 +10443,7 @@ ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und
     const ende=()=>{i=5;lauf=false;fertig=true;setI(5);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=8400;
-    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.min(5,Math.floor(q*6));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.max(0,Math.min(5,Math.floor(q*6)));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
     i=0;setI(0);mal();requestAnimationFrame(g)}
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Hochzahlen durchgehen',los);bt.classList.add('pri');
   mal()}};

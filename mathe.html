@@ -5751,7 +5751,7 @@ const BANK=[
  fest:true,paare:[['f(x) = 2 · x²','Graph A'],['f(x) = x⁻²','Graph C']],extra:['Graph B','Graph D'],
  hint:'Gerade Hochzahl: symmetrisch zur y-Achse. Negative Hochzahl: zwei Äste, für x = 0 nicht definiert.',
  lsg:'f(x) = 2 · x²: Parabel durch den Ursprung, schmal (f(1) = 2), also A.\nf(x) = x⁻² = [[1 | x²]]: zwei Äste über der x-Achse, also C.\nB ist −x³ (fällt überall), D ist √x (nur für x ≥ 0).'},
-{id:'m3-pot1-luecke',typ:'luecke',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graph von x⁻²',text:'Der Graph der Funktion f mit f(x) = x⁻² ist {{symmetrisch zur y-Achse|symmetrisch zum Ursprung|eine nach oben offene Parabel}} und verläuft {{zur Gänze oberhalb der x-Achse|im 1. und 3. Quadranten|durch den Ursprung}}.',
+{id:'m3-pot1-luecke',typ:'luecke',nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Graph von x⁻²',text:'Der Graph der Funktion f mit f(x) = x⁻² ist {{symmetrisch zur y-Achse|symmetrisch zum Ursprung|eine nach oben offene Parabel}} und verläuft {{zur Gänze oberhalb der x-Achse|im 1. und 3. Quadranten|durch den Ursprung}}.',
  fb:['Die Hochzahl −2 ist gerade: f(−x) = f(x), zum Beispiel f(−2) = f(2) = 0,25.','x⁻² = [[1 | x²]] ist für jedes x ≠ 0 positiv. Für x = 0 ist f nicht definiert.'],
  hint:'Schreib x⁻² als Bruch und setz x = 2 und x = −2 ein.',
  lsg:'f(x) = [[1 | x²]]. Für x = 2 und x = −2 ergibt sich jeweils 0,25: symmetrisch zur y-Achse. Weil x² > 0 ist, ist auch [[1 | x²]] > 0: Der Graph liegt zur Gänze oberhalb der x-Achse.'},
@@ -5774,7 +5774,7 @@ const BANK=[
  {text:'Bestimme a.',f:'0.5',u:'',tol:0.001,pkt:1,lsg:'Punkt (2 | 3) einsetzen:\nf(2) = 3\na · 2³ − 1 = 3 | + 1\n8 · a = 4 | : 8\na = 0,5',err:[['0.375','Du hast b vergessen: a · 8 − 1 = 3 ergibt 8 · a = 4.'],['1.5','Setz in a · x³ + b ein: a · 2³ − 1 = 3, also 8 · a = 4.'],['2','a · 8 = 4 heißt a = [[4 | 8]] = 0,5.']]},
  {text:'Berechne f(−2).',f:'-5',u:'',tol:0.001,pkt:1,lsg:'f(−2) = 0,5 · (−8) − 1 = −5. Im Graphen: der Punkt (−2 | −5).',err:[['3','(−2)³ = −8 ist negativ: 0,5 · (−8) − 1 = −5.'],['-3','0,5 · (−8) = −4, dann noch − 1: −5.']]}],
  hint:'b liest du bei x = 0 ab. Für a setzt du einen Punkt ein, der genau auf einem Gitterpunkt liegt.'},
-{id:'m3-pot2-luecke',typ:'luecke',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Wirkung von a und b',text:'Der Graph der Funktion g mit g(x) = −2 · x³ + 3 entsteht aus dem Graphen von f(x) = x³, indem man ihn {{in y-Richtung mit dem Faktor 2 streckt und an der x-Achse spiegelt|in y-Richtung mit dem Faktor 2 staucht|um 2 nach unten verschiebt}} und dann {{um 3 nach oben verschiebt|um 3 nach rechts verschiebt|um 3 nach unten verschiebt}}.',
+{id:'m3-pot2-luecke',typ:'luecke',nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Wirkung von a und b',text:'Der Graph der Funktion g mit g(x) = −2 · x³ + 3 entsteht aus dem Graphen von f(x) = x³, indem man ihn {{in y-Richtung mit dem Faktor 2 streckt und an der x-Achse spiegelt|in y-Richtung mit dem Faktor 2 staucht|um 2 nach unten verschiebt}} und dann {{um 3 nach oben verschiebt|um 3 nach rechts verschiebt|um 3 nach unten verschiebt}}.',
  fb:['a = −2: Der Betrag 2 > 1 streckt, das Minus spiegelt an der x-Achse.','b = 3 > 0 verschiebt um 3 nach oben, zum Beispiel g(0) = 3.'],
  hint:'a steht vor der Potenz, b ist die Zahl, die addiert wird.',
  lsg:'f(1) = 1 wird zu −2 · 1 + 3 = 1: erst mal −2 (gestreckt und gespiegelt), dann plus 3 (nach oben verschoben). Der Punkt (0 | 0) wandert nach (0 | 3).'},
@@ -5784,7 +5784,7 @@ const BANK=[
  {text:'Bestimme b.',f:'5',u:'',tol:0.001,pkt:1,lsg:'a in die erste Gleichung einsetzen:\n400 · 0,05 + b = 25\n20 + b = 25 | − 20\nb = 5',err:[['45','Rechne 25 − 20, nicht 25 + 20.']]},
  {text:'Welchen Durchmesser hat eine Torte um 85 € (in cm)?',f:'40',u:'',tol:0.001,pkt:1,lsg:'0,05 · d² + 5 = 85 | − 5\n0,05 · d² = 80 | : 0,05\nd² = 1 600 | √ (d > 0)\nd = 40',err:[['1600','Das ist d². Zieh noch die Wurzel: d = 40.'],['41.23','Zieh zuerst die 5 ab: 0,05 · d² = 80.']]}],
  hint:'Setz beide Wertepaare ein. Subtrahiere die Gleichungen, dann fällt b weg.'},
-{id:'m3-pot2-2aus5',typ:'mc',n:2,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'a negativ, b positiv',text:'Gegeben ist die Funktion f mit f(x) = a · x² + b und a < 0, b > 0. Welche zwei Aussagen sind jedenfalls richtig?',
+{id:'m3-pot2-2aus5',typ:'mc',nurTest:true,n:2,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'a negativ, b positiv',text:'Gegeben ist die Funktion f mit f(x) = a · x² + b und a < 0, b > 0. Welche zwei Aussagen sind jedenfalls richtig?',
  opts:['Der Graph schneidet die y-Achse im Punkt (0 | b).','Für x > 0 ist f streng monoton fallend.','Der Graph hat keine Nullstelle.','Der Graph ist symmetrisch zum Ursprung.','Der Graph hat bei x = 0 einen Tiefpunkt.'],
  fb:['','','Der Graph ist nach unten offen und beginnt oberhalb der x-Achse, er hat also zwei Nullstellen.','Die Hochzahl 2 ist gerade: symmetrisch zur y-Achse.','Bei a < 0 ist der Graph nach unten offen: Bei x = 0 liegt ein Hochpunkt.'],
  hint:'Probier ein Beispiel aus, etwa f(x) = −x² + 4.',
@@ -5798,7 +5798,7 @@ const BANK=[
  {typ:'mc',text:'Welche Form hat der Graph von F in Abhängigkeit von r, wenn m und v fest sind?',opts:['ein fallender Hyperbelast, der sich der r-Achse nähert','eine steigende Gerade durch den Ursprung','eine nach oben offene Parabel durch den Ursprung','eine fallende Gerade'],
   fb:['','So sieht F(m) aus.','So sieht F(v) aus.','Bei doppeltem r halbiert sich F: Das ist indirekte Proportionalität, keine Gerade.'],pkt:1,lsg:'F(r) = (m · v²) : r ist indirekt proportional: Hochzahl −1, Hyperbelast.'}],
  hint:'Lies an der Formel ab, mit welcher Hochzahl die Größe vorkommt: m¹, v², r⁻¹.'},
-{id:'m3-pot3-zylinder',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 1.8, FA 3.1',ti:'Zylindervolumen',text:'Für das Volumen eines Zylinders mit dem Radius r und der Höhe h gilt V = π · r² · h. Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp zu.',
+{id:'m3-pot3-zylinder',typ:'zuord',nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 1.8, FA 3.1',ti:'Zylindervolumen',text:'Für das Volumen eines Zylinders mit dem Radius r und der Höhe h gilt V = π · r² · h. Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp zu.',
  paare:[['V in Abhängigkeit von h (r fest)','lineare Funktion'],['V in Abhängigkeit von r (h fest)','quadratische Funktion']],extra:['indirekte Proportionalität','Wurzelfunktion'],
  hint:'Halte eine Größe fest und schau, mit welcher Hochzahl die andere vorkommt.',
  lsg:'r fest: V(h) = (π · r²) · h, Hochzahl 1, linear (sogar direkt proportional).\nh fest: V(r) = (π · h) · r², Hochzahl 2, quadratisch.'},
@@ -5821,11 +5821,11 @@ const BANK=[
  paare:[['f(x) = −x³','fällt überall, symmetrisch zum Ursprung'],['f(x) = [[2 | x²]]','liegt zur Gänze oberhalb der x-Achse, symmetrisch zur y-Achse']],extra:['steigt überall, symmetrisch zum Ursprung','geht durch den Ursprung, symmetrisch zur y-Achse'],
  hint:'Gerade Hochzahl: symmetrisch zur y-Achse. Ungerade Hochzahl: symmetrisch zum Ursprung. Das Minus spiegelt an der x-Achse.',
  lsg:'−x³: x³ steigt überall, das Minus spiegelt an der x-Achse, also fällt −x³ überall. Ungerade Hochzahl: symmetrisch zum Ursprung.\n[[2 | x²]] = 2 · x⁻²: immer positiv, gerade Hochzahl, symmetrisch zur y-Achse. Durch den Ursprung geht er nicht, x = 0 ist nicht erlaubt.'},
-{id:'m3-pot-st-faktor',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Kugel',
+{id:'m3-pot-st-faktor',typ:'teile',nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.3',ti:'Kugel',
  text:'Für das Volumen einer Kugel mit dem Radius r gilt V(r) = [[4 | 3]] · π · r³.',teile:[
  {text:'Der Radius wird um 10 % vergrößert. Gib an, um wie viel Prozent das Volumen größer wird.',f:'33.1',u:'',tol:0.005,pkt:1,lsg:'Der Radius wird mit 1,1 multipliziert.\nV hängt von r³ ab: 1,1³ = 1,331\nDas Volumen wird um 33,1 % größer.',err:[['10','r steht hoch 3: Der Faktor für das Volumen ist 1,1³.'],['30','Rechne mit dem Faktor: 1,1³ = 1,331.'],['133.1','Das Volumen wird mit 1,331 multipliziert, also um 33,1 % größer.'],['21','1,1² = 1,21 gilt für r². Hier steht r³.']]}],
  hint:'Um 10 % größer heißt mal 1,1.'},
-{id:'m3-pot-st-ab',typ:'teile',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'a und b aus zwei Punkten',
+{id:'m3-pot-st-ab',typ:'teile',nurTest:true,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 3.2',ti:'a und b aus zwei Punkten',
  text:'Der Graph der Funktion f mit f(x) = a · x² + b geht durch die Punkte P = (0 | 4) und Q = (2 | 2).',teile:[
  {text:'Gib b an.',f:'4',u:'',tol:0.001,pkt:1,lsg:'b = f(0) = 4'},
  {text:'Gib a an.',f:'-0.5',u:'',tol:0.001,pkt:1,lsg:'a · 2² + 4 = 2 | − 4\n4 · a = −2 | : 4\na = −0,5',err:[['0.5','f(2) = 2 ist kleiner als f(0) = 4: Der Graph fällt, a ist negativ.'],['-2','4 · a = −2, also a = [[−2 | 4]] = −0,5.'],['-1','x² heißt 2² = 4, nicht 2: 4 · a = −2.']]}],
@@ -14893,7 +14893,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m3-pot",
   "m": 3,
   "v": 5,
-  "neu": "Fassung 5: Kürzer, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "neu": "Fassung 5: Kürzer und mit weniger Übungen, zuerst die Schneekugeln, dann allgemein; a und b aus zwei Punkten mit Gleichungssystem; Formeln auch in Worten. Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
   "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
@@ -14918,8 +14918,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m3-pot1-tabelle",
      "m3-pot1-zuord",
-     "m3-pot1-luecke",
-     "m3-pot1-faktor",
      "m3-pot1-buchst"
     ]
    },
@@ -14938,9 +14936,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 2: Parameter a und b",
     "aufgaben": [
      "m3-pot2-graph",
-     "m3-pot2-torte",
-     "m3-pot2-luecke",
-     "m3-pot2-2aus5"
+     "m3-pot2-torte"
     ]
    },
    {
@@ -14953,9 +14949,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Übung 3: Formeln mit mehreren Größen",
     "aufgaben": [
      "m3-fg3-energie",
-     "m3-pot3-zylinder",
-     "m3-pot3-lampe",
-     "m3-pot3-pendel"
+     "m3-pot3-lampe"
     ]
    },
    {
@@ -14968,8 +14962,6 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-pot-st-zuord",
-     "m3-pot-st-faktor",
-     "m3-pot-st-ab",
      "m3-pot-st-kurve"
     ]
    }
@@ -24907,15 +24899,17 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m3-pot",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "v": 2,
+  "neu": "Fassung 2: Zwei Aufgaben aus dem Lernpfad dazugenommen (x verdoppeln, Fadenpendel). Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Potenzfunktionen",
   "beschr": "Passt zum Lernpfad „Potenzfunktionen“. Hausübung für etwa eine Woche: Wertetabelle mit Wurzel, a und b bestimmen, Würfeloberfläche, vier Typ-1-Aufgaben zu Symmetrie, Funktionstypen und Faktoren und eine Typ-2-Aufgabe (Bremsweg).",
   "aufgaben": [
    "m3-pk-pot-tabelle",
+   "m3-pot1-faktor",
    "m3-pk-pot-symm",
    "m3-pk-pot-ab",
    "m3-pk-pot-wuerfel",
+   "m3-pot3-pendel",
    "m3-pk-pot-zuord",
    "m3-pk-pot-2aus5",
    "m3-pk-pot-luecke",
@@ -32408,7 +32402,7 @@ ANIM.potz={unter:'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und
     const ende=()=>{i=5;lauf=false;fertig=true;setI(5);bt.textContent='↺ Neu';mal()};
     if(qgRuhig()){ende();return}
     lauf=true;const t0=performance.now(),D=8400;
-    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.min(5,Math.floor(q*6));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
+    const g=t=>{if(!box.isConnected||!lauf){lauf=false;return}const q=Math.min(1,(t-t0)/D),j=Math.max(0,Math.min(5,Math.floor(q*6)));if(j!==i){i=j;setI(i);mal()}if(q<1)requestAnimationFrame(g);else ende()};
     i=0;setI(0);mal();requestAnimationFrame(g)}
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Hochzahlen durchgehen',los);bt.classList.add('pri');
   mal()}};
