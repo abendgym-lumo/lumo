@@ -1828,9 +1828,7 @@ T('Winkel benennen', """Winkel misst man in Grad. Eine volle Drehung hat 360°. 
 | stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |
 | gestreckt: genau 180° | [[Skizze wi-gestreckt]] |
 
-Einen rechten Winkel erkennst du in Skizzen an diesem Zeichen, einem kleinen Quadrat mit einem Punkt:
-
-[[Bild wi-zeichen]]
+Einen rechten Winkel erkennst du in Skizzen am Punkt im Winkelbogen.
 
 **Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**
 
@@ -1853,14 +1851,14 @@ Sie haben überall denselben Abstand und treffen sich nie, auch wenn man sie ver
 | g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |
 | g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |
 
-„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
+In Skizzen bekommen parallele Geraden zwei kurze Schrägstriche. „Normal“ heißt in der Mathematik nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
 
 [[Klick]]
 
 > **Eine Gerade schneidet zwei Parallelen**
 > [[Bild mb-stufen]]
 > ~ α + β = 180°
-> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel α und β.""")
+> In Worten: Sind g und h parallel (g ∥ h), dann entstehen an beiden Geraden dieselben Winkel α und β.""")
 
 A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte', 'm1-wi1-art', 'm1-wi1-schnitt', 'm1-wi1-zeichen'])
 
