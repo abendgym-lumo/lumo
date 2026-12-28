@@ -9154,8 +9154,11 @@ function wfBild2(art){let s='';const P2=2*Math.PI;
 /* ---------- patch152: M3 Trigonometrie 1 (Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck): Helfer trDr, trTx, trBruch, ANIM.trtreppe, Bilder tr-… ---------- */
 const TR_AK='#1f4e9e',TR_GK='#c0392b',TR_HY='#1e8449';
 /* Text, auf Wunsch entlang einer Strecke gedreht (rot in Grad) */
-const trTx=(x,y,t,o)=>{o=o||{};const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
-  return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.h==null?4:o.h}"${r}>${esc(t)}</text>`};
+/* patch205: √a und √(−4) mit Strich über dem ganzen Ausdruck; zweiter Text ohne weißen Rand, damit der Strich sichtbar bleibt */
+const WZ_R=/√(?:\(([^)]*)\)|([\p{L}\d]+))/gu;
+const trWz=(t,ueber)=>esc(t).replace(WZ_R,(m,k,e)=>`<tspan font-size="1.2em">√</tspan><tspan${ueber?' text-decoration="overline"':''}>${k||e}</tspan>`);
+const trTx=(x,y,t,o)=>{o=o||{};if(String(t).includes('√')&&!o.wz)return trTx(x,y,t,{...o,wz:1})+trTx(x,y,t,{...o,wz:2});const r=o.rot?` transform="rotate(${f1(o.rot)} ${f1(x)} ${f1(y)})"`:'';
+  return`<text x="${f1(x)}" y="${f1(y)}" font-size="${o.s||14}" text-anchor="${o.a||'middle'}"${o.b===false?'':' font-weight="700"'} fill="${o.c||'#222'}" paint-order="stroke" stroke="#fff" stroke-width="${o.wz===2?0:o.h==null?4:o.h}"${o.wz===2?' aria-hidden="true"':''}${r}>${o.wz?trWz(t,o.wz===2):esc(t)}</text>`};
 /* Bruch mit Bruchstrich, Mitte bei x, Bruchstrich bei y */
 function trBruch(x,y,z,n,o){o=o||{};const s=o.s||14,w=Math.max(z.length,n.length)*s*0.52+6;
   return trTx(x,y-6,z,{s,c:o.cz||'#222'})+svgL(x-w/2,y,x+w/2,y,'#222',1.4)+trTx(x,y+s+3,n,{s,c:o.cn||'#222'})}
