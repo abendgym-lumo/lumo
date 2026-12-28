@@ -2406,12 +2406,9 @@
     "typ": "aufgaben",
     "titel": "Übung 1: Erkennen und berechnen",
     "aufgaben": [
-     "m3-ip1-tabelle",
      "m3-ip1-erkennen",
      "m3-ip1-buch",
-     "m3-ip3-pumpen",
-     "m3-ip3-spritze",
-     "m3-ip3-prozent"
+     "m3-ip3-spritze"
     ]
    },
    {
@@ -2434,9 +2431,7 @@
     "titel": "Übung 2: Graph und c",
     "aufgaben": [
      "m3-ip2-ablesen",
-     "m3-ip2-punkt",
-     "m3-ip2-luecke",
-     "m3-ip3-2aus5"
+     "m3-ip2-luecke"
     ]
    },
    {
@@ -2449,8 +2444,6 @@
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-ip-st-erkennen",
-     "m3-ip-st-graph",
-     "m3-ip-st-luecke",
      "m3-ip-st-becken"
     ]
    }

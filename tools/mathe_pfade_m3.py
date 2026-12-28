@@ -1873,7 +1873,7 @@ Das ist eine **lineare Funktion** mit k = −0,5 und d = 30. Eine indirekte Prop
 > „Je mehr, desto weniger“ allein reicht nicht. Die Funktionsgleichung muss die Form f(x) = [[c | x]] haben.
 > In einer Tabelle erkennst du das am Produkt: x · f(x) ist immer gleich.""")
 
-A('Übung 1: Erkennen und berechnen', ['m3-ip1-tabelle', 'm3-ip1-erkennen', 'm3-ip1-buch', 'm3-ip3-pumpen', 'm3-ip3-spritze', 'm3-ip3-prozent'])
+A('Übung 1: Erkennen und berechnen', ['m3-ip1-erkennen', 'm3-ip1-buch', 'm3-ip3-spritze'])
 
 T('Der Graph: eine Hyperbel', """**Wie sieht der Graph von f(x) = [[6 | x]] aus, wenn x auch negativ sein darf?**
 
@@ -1935,7 +1935,7 @@ Das Rechteck unter P hat den Flächeninhalt 4 · 1,5 = 6. Das ist genau c.
 > ~ c = x · f(x)
 > In Worten: Multipliziere die beiden Koordinaten des Punktes.""")
 
-A('Übung 2: Graph und c', ['m3-ip2-ablesen', 'm3-ip2-punkt', 'm3-ip2-luecke', 'm3-ip3-2aus5'])
+A('Übung 2: Graph und c', ['m3-ip2-ablesen', 'm3-ip2-luecke'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 
@@ -1952,7 +1952,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 
 **Typische Fehler:** Bei „je mehr, desto weniger“ sofort indirekt proportional annehmen. Bei der Lage der Äste das Vorzeichen von c übersehen. Prozente falsch übertragen: Wird x um 50 % größer, dann wird f(x) nicht um 50 % kleiner, sondern durch 1,5 dividiert.""")
 
-A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-ip-st-becken'])
+A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-becken'])
 PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Kürzer, zuerst das Beispiel, dann allgemein; Rechnen mit Ansatz f(x) = c : x; Formeln auch in Worten. Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = c : x, c aus einem Punkt bestimmen und im Kontext deuten, '
