@@ -281,84 +281,76 @@ Mit den Sonderfällen kommt man hier nicht weiter: Wurzelziehen geht nicht, weil
 
 Nach 3 s landet er. **Probe:** 15 + 10 · 3 − 5 · 3² = 15 + 30 − 45 = 0 ✓
 
-Wäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Für alle quadratischen Gleichungen gibt es darum eine **Lösungsformel**. Du lernst sie in zwei Formen kennen, einer kleinen und einer großen.""")
+Wäre die Plattform 20 m hoch, käme man mit Probieren nicht ans Ziel: Der Ball landet dann nach etwa 3,24 s. Darum gibt es eine **Lösungsformel**, die bei jeder quadratischen Gleichung funktioniert.""")
 
-T('Die Normalform', """**Kurz nachgedacht:** Kann man 15 + 10t − 5t² = 0 so umformen, dass vor t² eine 1 steht?
-
-[[Klick]]
-
-Ja. Zuerst ordnen (t² nach vorne), dann durch die Zahl vor t² dividieren, hier durch −5:
-
-~ −5t² + 10t + 15 = 0 | : (−5)
-~ t² − 2t − 3 = 0
-
-Jedes Glied wird durch −5 dividiert, die 0 rechts bleibt 0. Die Zahl vor t heißt p, die Zahl ohne t heißt q, beide mit Vorzeichen. Hier ist p = −2 und q = −3.
-
-| Gleichung | [[+]] Normalform, p und q |
-| −5t² + 10t + 15 = 0 | t² − 2t − 3 = 0, p = −2, q = −3 |
-| 2x² + 8x − 10 = 0 | x² + 4x − 5 = 0, p = 4, q = −5 |
-| x² − 6x = −5 | x² − 6x + 5 = 0, p = −6, q = 5 |
-
-[[Klick]]
-
-> **Normalform**
-> ~ x² + p · x + q = 0
-> Vor x² steht 1. Aus der allgemeinen Form a · x² + b · x + c = 0 entsteht sie, wenn man jedes Glied durch a dividiert.""")
-
-T('Die kleine Lösungsformel', """Für die Normalform gibt es eine fertige Formel. Sie steht auch in der Formelsammlung für die Matura. Woher sie kommt, zeigt der Extra-Lernpfad.
-
-~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)
-
-**Löse damit Mias Gleichung t² − 2t − 3 = 0.**
-
-[[Klick]]
-
-Mit p = −2 und q = −3 ist [[p | 2]] = −1:
-
-~ t₁,₂ = −(−1) ± √((−1)² − (−3))
-~ t₁,₂ = 1 ± √(1 + 3)
-~ t₁,₂ = 1 ± √4 = 1 ± 2
-~ t₁ = 1 − 2 = −1
-~ t₂ = 1 + 2 = 3
-~ L = {−1; 3}
-
-**Achtung Vorzeichen:** Bei p = −2 ist −[[p | 2]] = +1. Bei q = −3 wird unter der Wurzel addiert: 1 − (−3) = 4.
-
-**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.
-
-**Schnelle Probe:** Die beiden Lösungen ergeben zusammen −p und multipliziert q: −1 + 3 = 2 = −p ✓ und (−1) · 3 = −3 = q ✓. Das ist der Satz von Vieta, mehr dazu im Extra-Lernpfad.
-
-**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(t^2 - 2t - 3 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(t^2-2*t-3=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.
-
-> **Kleine Lösungsformel (p-q-Formel)**
-> Die Gleichung x² + p · x + q = 0 hat die Lösungen
-> ~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)
-> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung.""")
-
-A('Übung 1: Kleine Lösungsformel', ['m3-qg2-pq', 'm3-qg2-norm', 'm3-qg2-serie1'])
-
-T('Die große Lösungsformel', """**Löse 2x² + 3x − 2 = 0.**
-
-[[Klick]]
-
-Für die kleine Formel müsste man zuerst durch 2 dividieren: x² + 1,5x − 1 = 0. Es geht auch ohne Dividieren. Die **große Lösungsformel** arbeitet direkt mit a, b und c, hier a = 2, b = 3 und c = −2:
-
-~ x₁,₂ = [[−3 ± √(3² − 4 · 2 · (−2)) | 2 · 2]]
-~ x₁,₂ = [[−3 ± √(9 + 16) | 4]] = [[−3 ± √25 | 4]]
-~ x₁,₂ = [[−3 ± 5 | 4]]
-~ x₁ = [[−3 − 5 | 4]] = [[−8 | 4]] = −2
-~ x₂ = [[−3 + 5 | 4]] = [[2 | 4]] = 0,5
-~ L = {−2; 0,5}
-
-**Probe:** 2 · 0,5² + 3 · 0,5 − 2 = 0,5 + 1,5 − 2 = 0 ✓
+T('Die große Lösungsformel', """Diese Formel löst jede quadratische Gleichung. Sie steht auch in der Formelsammlung.
 
 > **Große Lösungsformel (a-b-c-Formel)**
 > Die Gleichung a · x² + b · x + c = 0 mit a ≠ 0 hat die Lösungen
 > ~ x₁,₂ = [[−b ± √(b² − 4ac) | 2a]]
+> Ist der Ausdruck unter der Wurzel negativ, gibt es keine reelle Lösung.
 
-**Welche Formel passt?** Steht vor x² eine 1, nimmst du am besten die kleine. Sonst nimmst du die große, oder du dividierst zuerst durch a und verwendest dann die kleine.
+Du brauchst also nur a, b und c abzulesen, immer mit dem Vorzeichen. a steht vor x², b vor x, c ist die Zahl ohne x. **Rechts muss dabei 0 stehen.**
 
-Beide Formeln stehen in der Formelsammlung. Nimm die, mit der du sicherer rechnest.""")
+**Lies a, b und c ab.** Bring die Gleichung vorher auf die Form „= 0“, wenn es nötig ist.
+
+[[Klick]]
+
+| Gleichung | [[+]] rechts 0, geordnet | [[+]] a, b, c |
+| 2x² + 3x − 2 = 0 | passt schon | a = 2, b = 3, c = −2 |
+| 5 − 6x + x² = 0 | x² − 6x + 5 = 0 | a = 1, b = −6, c = 5 |
+| 4x² = 7x − 3 | 4x² − 7x + 3 = 0 | a = 4, b = −7, c = 3 |
+
+[[Klick]]
+
+Steht vor x² keine Zahl, ist a = 1, denn x² = 1 · x². Bei −x² ist a = −1.
+
+**Für Interessierte:** Woher die Formel kommt, zeigt ein eigener Extra-Lernpfad.
+
+[[Lernpfad: Extra: Beweis der großen Lösungsformel]]""")
+
+A('Übung 1: a, b und c ablesen', ['m3-qg2-koeff', 'm3-qg2-ordnen'])
+
+T('In die Formel einsetzen', """**Löse Mias Gleichung 15 + 10t − 5t² = 0 mit der großen Lösungsformel.**
+
+[[Klick]]
+
+Geordnet lautet sie −5t² + 10t + 15 = 0. Also ist a = −5, b = 10 und c = 15:
+
+~ t₁,₂ = [[−10 ± √(10² − 4 · (−5) · 15) | 2 · (−5)]]
+~ t₁,₂ = [[−10 ± √(100 + 300) | −10]]
+~ t₁,₂ = [[−10 ± √400 | −10]] = [[−10 ± 20 | −10]]
+~ t₁ = [[−10 + 20 | −10]] = [[10 | −10]] = −1
+~ t₂ = [[−10 − 20 | −10]] = [[−30 | −10]] = 3
+~ L = {−1; 3}
+
+**Lösungen deuten:** t = −1 läge eine Sekunde vor dem Wurf, das passt nicht zum Kontext. Der Ball landet nach 3 Sekunden, genau wie beim Probieren.
+
+**Achtung Vorzeichen:** Setz negative Zahlen in Klammern ein. Aus − 4 · (−5) · 15 wird + 300. Ist b negativ, wird −b positiv, zum Beispiel −(−6) = 6.
+
+**Mit Technologie:** GeoGebra (CAS-Fenster): Löse(15 + 10t - 5t^2 = 0, t) liefert {t = −1, t = 3}. TI-Nspire CAS: solve(15+10*t-5*t^2=0,t) liefert t = −1 or t = 3. Bei der 20-m-Plattform liefert Löse(20 + 10t - 5t^2 = 0, t) die Lösungen t = 1 ± √5. Näherungswerte gibt NLöse(…) in GeoGebra bzw. Strg + Enter beim TI-Nspire: t ≈ 3,24.""")
+
+A('Übung 2: Gleichungen lösen', ['m3-qg2-abc', 'm3-qg2-serie1', 'm3-qg2-buchst'])
+
+T('Die p-q-Form', """In vielen Büchern steht noch eine zweite Formel. Dividiert man die Gleichung durch a, steht vor x² eine 1. Das ist die **p-q-Form** (Normalform), und dazu gehört die **kleine Lösungsformel**:
+
+~ x² + p · x + q = 0
+~ x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q)
+
+**Du brauchst sie nicht extra.** Auch diese Gleichungen löst du mit der großen Lösungsformel, mit a = 1, b = p und c = q.
+
+**Löse t² − 2t − 3 = 0.** Das ist Mias Gleichung, durch −5 dividiert.
+
+[[Klick]]
+
+~ t₁,₂ = [[2 ± √((−2)² − 4 · 1 · (−3)) | 2 · 1]]
+~ t₁,₂ = [[2 ± √(4 + 12) | 2]] = [[2 ± √16 | 2]] = [[2 ± 4 | 2]]
+~ t₁ = [[2 − 4 | 2]] = −1
+~ t₂ = [[2 + 4 | 2]] = 3
+
+Die Lösungen sind dieselben wie vorhin. Die p-q-Form kommt beim Satz von Vieta wieder vor.
+
+[[Lernpfad: Extra: Vieta und komplexe Lösungen]]""")
 
 T('Welcher Weg ist der schnellste?', """**Wie löst du diese Gleichungen am schnellsten?** 3x² = 27; x² − 5x = 0; (x + 1) · (x − 4) = 0; x² − 3x − 4 = 0
 
@@ -368,7 +360,7 @@ T('Welcher Weg ist der schnellste?', """**Wie löst du diese Gleichungen am schn
 | 3x² = 27 | Wurzelziehen: x² = 9, L = {−3; 3} |
 | x² − 5x = 0 | Herausheben: x · (x − 5) = 0, L = {0; 5} |
 | (x + 1) · (x − 4) = 0 | Produkt-Null-Satz: L = {−1; 4} |
-| x² − 3x − 4 = 0 | Lösungsformel: x = 1,5 ± √(2,25 + 4) = 1,5 ± 2,5, L = {−1; 4} |
+| x² − 3x − 4 = 0 | Lösungsformel: x = [[3 ± √(9 + 16) | 2]] = [[3 ± 5 | 2]], L = {−1; 4} |
 
 [[Klick]]
 
@@ -395,37 +387,36 @@ T('Textaufgaben', """Neben dem Aussichtsturm liegt ein rechteckiger Spielplatz. 
 ~ −x² + 25x − 150 = 0 | · (−1)
 ~ x² − 25x + 150 = 0
 
-**Lösen:** kleine Lösungsformel mit p = −25 und q = 150
+**Lösen:** a = 1, b = −25 und c = 150
 
-~ x₁,₂ = 12,5 ± √(156,25 − 150)
-~ x₁,₂ = 12,5 ± √6,25 = 12,5 ± 2,5
-~ x₁ = 12,5 − 2,5 = 10
-~ x₂ = 12,5 + 2,5 = 15
+~ x₁,₂ = [[25 ± √((−25)² − 4 · 1 · 150) | 2 · 1]]
+~ x₁,₂ = [[25 ± √(625 − 600) | 2]] = [[25 ± √25 | 2]] = [[25 ± 5 | 2]]
+~ x₁ = [[25 − 5 | 2]] = 10
+~ x₂ = [[25 + 5 | 2]] = 15
 
 **Lösungen deuten:** Ist die Breite 10 m, ist die Länge 15 m. Ist die Breite 15 m, ist die Länge 10 m. Beide Lösungen beschreiben denselben Spielplatz: 10 m mal 15 m.
 
 **Probe:** Umfang 2 · (10 + 15) = 50 ✓, Fläche 10 · 15 = 150 ✓""")
 
-A('Übung 2: Große Formel und Textaufgaben', ['m3-qg2-abc', 'm3-qg2-weg', 'm3-qg2-beet', 'm3-qg2-zahl', 'm3-qg2-ball'])
+A('Übung 3: Weg wählen und Textaufgaben', ['m3-qg2-weg', 'm3-qg2-beet', 'm3-qg2-zahl', 'm3-qg2-ball'])
 
-T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
-| Normalform | x² + p · x + q = 0 |
-| kleine Lösungsformel | x₁,₂ = −[[p | 2]] ± √(([[p | 2]])² − q) |
-| große Lösungsformel | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |
-| schnelle Probe (Vieta) | x₁ + x₂ = −p und x₁ · x₂ = q |
+T('Das Wichtigste auf einen Blick', """| Schritt | Was tun? |
+| ordnen | a · x² + b · x + c = 0, rechts steht 0 |
+| ablesen | a, b und c mit Vorzeichen |
+| einsetzen | x₁,₂ = [[−b ± √(b² − 4ac) | 2a]] |
 
-**Beispiel:** −5t² + 10t + 15 = 0 wird durch Dividieren durch −5 zur Normalform t² − 2t − 3 = 0. Die kleine Formel liefert t = 1 ± 2, also L = {−1; 3}.
+**Beispiel:** 15 + 10t − 5t² = 0 mit a = −5, b = 10, c = 15 ergibt t₁,₂ = [[−10 ± 20 | −10]], also L = {−1; 3}.
 
 **Textaufgaben:** Variable wählen, Gleichung aufstellen, ordnen (rechts 0), lösen, Lösungen im Kontext deuten, Probe.
 
-**Typische Fehler:** p und q ohne Vorzeichen ablesen; −[[p | 2]] falsch, wenn p negativ ist; bei negativem q unter der Wurzel subtrahieren statt addieren; bei der großen Formel nur durch 2 statt durch 2a dividieren; vor dem Lösen nicht ordnen (rechts muss 0 stehen); eine negative Zeit oder Länge als Ergebnis angeben.""")
+**Typische Fehler:** Koeffizienten ablesen, bevor rechts 0 steht; Vorzeichen beim Ablesen vergessen; −b falsch, wenn b negativ ist; bei negativem a oder c unter der Wurzel subtrahieren statt addieren; nur durch 2 statt durch 2a dividieren; eine negative Zeit oder Länge als Ergebnis angeben.""")
 
 A('Selbsttest', ['m3-qg2-st-serie', 'm3-qg2-st-mc', 'm3-qg2-st-rahmen'])
 
-PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
+PFADE.append({'id': 'v-m3-qg-formel', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Die große Lösungsformel steht jetzt am Anfang, dann Übungen zum Ablesen von a, b, c und zum Einsetzen. Die p-q-Form kommt nur noch kurz vor, der Beweis steht in einem eigenen Extra-Lernpfad. Fassung 3: Alle Rechenschritte angeschrieben, Skizzen zu den Textaufgaben, die Normalform finden die Studierenden selbst. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ballwurf von der Plattform des Aussichtsturms (Animation), Normalform, kleine und große Lösungsformel, schnellster Weg, Textaufgaben, Technologie.',
               'titel': 'Die Lösungsformel',
               'beschr': 'Ausflug zum Aussichtsturm: Mia wirft einen Ball von der 15 m hohen Plattform (15 + 10 · t − 5 · t² = 0). '
-                        'Normalform, kleine Lösungsformel (p-q-Formel) und große Lösungsformel (a-b-c-Formel), der schnellste Lösungsweg, '
+                        'Große Lösungsformel (a-b-c-Formel): a, b, c ablesen und einsetzen, kurz die p-q-Form, der schnellste Lösungsweg, '
                         'Textaufgaben mit Deutung der Lösungen, GeoGebra und TI-Nspire (AG 2.3). Etwa 50 Minuten.',
               'schritte': _s})
 
@@ -449,12 +440,12 @@ Gesucht ist t mit 20t − 5t² = 15:
 ~ −5t² + 20t − 15 = 0 | : (−5)
 ~ t² − 4t + 3 = 0
 
-Mit der kleinen Lösungsformel:
+Lösungsformel mit a = 1, b = −4 und c = 3:
 
-~ t₁,₂ = 2 ± √(4 − 3)
-~ t₁,₂ = 2 ± √1 = 2 ± 1
-~ t₁ = 2 − 1 = 1
-~ t₂ = 2 + 1 = 3
+~ t₁,₂ = [[4 ± √((−4)² − 4 · 1 · 3) | 2 · 1]]
+~ t₁,₂ = [[4 ± √(16 − 12) | 2]] = [[4 ± √4 | 2]] = [[4 ± 2 | 2]]
+~ t₁ = [[4 − 2 | 2]] = 1
+~ t₂ = [[4 + 2 | 2]] = 3
 
 Der Ball ist zweimal auf Höhe der Plattform: nach 1 s auf dem Weg hinauf und nach 3 s auf dem Weg hinunter. Beide Lösungen passen zum Kontext.
 
@@ -468,26 +459,25 @@ Schau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jed
 
 [[Animation qghoehe]]
 
-Die Normalform ist t² − 4t + 3 = 0 bei 15 m, t² − 4t + 4 = 0 bei 20 m und t² − 4t + 5 = 0 bei 25 m. Entscheidend ist die Zahl unter der Wurzel:
+Geordnet und durch −5 dividiert lautet die Gleichung t² − 4t + 3 = 0 bei 15 m, t² − 4t + 4 = 0 bei 20 m und t² − 4t + 5 = 0 bei 25 m. Entscheidend ist die Zahl unter der Wurzel:
 
 | Höhe | [[+]] unter der Wurzel | [[+]] Lösungen |
-| 15 m | 2² − 3 = 1 | zwei: t = 2 ± 1 |
-| 20 m | 2² − 4 = 0 | eine: t = 2 ± 0 |
-| 25 m | 2² − 5 = −1 | keine |
+| 15 m | 16 − 12 = 4 | zwei: [[4 ± 2 | 2]] |
+| 20 m | 16 − 16 = 0 | eine: [[4 ± 0 | 2]] |
+| 25 m | 16 − 20 = −4 | keine |
 
 [[Klick]]
 
 Die Zahl unter der Wurzel heißt **Diskriminante** D (lateinisch discriminare, „unterscheiden“). Sie unterscheidet die drei Fälle.
 
-Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden Lösungen 2 + 0 und 2 − 0 fallen zusammen, man spricht von einer **Doppellösung**. 25 m erreicht er nie, denn √(−1) gibt es in ℝ nicht.
+Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Ob man 0 addiert oder subtrahiert, beide Lösungen sind 2. Man spricht von einer **Doppellösung**. 25 m erreicht er nie, denn √(−4) gibt es in ℝ nicht.
 
 > **Diskriminante**
 > Der Ausdruck unter der Wurzel der Lösungsformel heißt Diskriminante D.
-> ~ kleine Formel: D = ([[p | 2]])² − q
-> ~ große Formel: D = b² − 4ac
+> ~ D = b² − 4ac
 > | Fall | Anzahl der Lösungen |
 > | D > 0 | zwei Lösungen |
-> | D = 0 | eine Lösung: x = −⁠[[p | 2]] bzw. x = −⁠[[b | 2a]] |
+> | D = 0 | eine Lösung: x = −⁠[[b | 2a]] |
 > | D < 0 | keine reelle Lösung: L = { } |""")
 
 T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**
@@ -495,8 +485,8 @@ T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x +
 [[Klick]]
 
 | Gleichung | [[+]] Diskriminante |
-| x² − 6x + 9 = 0 | D = (−3)² − 9 = 0: eine Lösung, L = {3} |
-| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung, L = { } |
+| x² − 6x + 9 = 0 | D = (−6)² − 4 · 1 · 9 = 36 − 36 = 0: eine Lösung |
+| 2x² − 3x + 5 = 0 | D = (−3)² − 4 · 2 · 5 = 9 − 40 = −31: keine Lösung |
 
 [[Klick]]
 
@@ -532,7 +522,7 @@ Genau eine Lösung heißt D = 0:
 
 Nur die positive Geschwindigkeit passt: Mia muss mit 20 m/s werfen, genau wie bisher. Wirft sie schneller, ist D > 0, und der Ball fliegt über 20 m hinaus. Wirft sie langsamer, ist D < 0, und er kommt nicht so hoch.
 
-Ohne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = 9 − c:
+Ohne Kontext geht es genauso. Bei x² − 6x + c = 0 ist D = (−6)² − 4 · 1 · c = 36 − 4c:
 
 | Parameter c | [[+]] Lösungen |
 | c < 9 | D > 0: zwei Lösungen |
@@ -554,7 +544,7 @@ Rückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die L�
 ~ x² − 5x + 2x − 10 = 0
 ~ x² − 3x − 10 = 0
 
-**Probe mit der Formel:** x = 1,5 ± √(2,25 + 10) = 1,5 ± 3,5, also −2 und 5 ✓
+**Probe mit der Formel:** x = [[3 ± √(9 + 40) | 2]] = [[3 ± 7 | 2]], also −2 und 5 ✓
 
 Es gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.
 
@@ -565,22 +555,22 @@ Es gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit e
 A('Übung 2: Parameter und Gleichung zu Lösungen', ['m3-qg3-param', 'm3-qg3-param2', 'm3-qg3-produkt', 'm3-qg3-ball'])
 
 T('Das Wichtigste auf einen Blick', """| Diskriminante | Lösungen und Beispiel |
-| D > 0 | zwei: t² − 4t + 3 = 0, D = 1, L = {1; 3} |
+| D > 0 | zwei: t² − 4t + 3 = 0, D = 4, L = {1; 3} |
 | D = 0 | eine (Doppellösung): t² − 4t + 4 = 0, D = 0, L = {2} |
-| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −1, L = { } |
+| D < 0 | keine reelle: t² − 4t + 5 = 0, D = −4, L = { } |
 
 | Begriff | Bedeutung |
-| Diskriminante | D = ([[p | 2]])² − q bzw. D = b² − 4ac |
+| Diskriminante | D = b² − 4ac |
 | Parameter | genau eine Lösung: D = 0 setzen und nach dem Parameter lösen |
 | Gleichung zu Lösungen | (x − x₁) · (x − x₂) = 0 |
 
 **Im Kontext:** Zwei Lösungen heißt beim Ball „einmal hinauf, einmal hinunter“, eine Lösung „genau am höchsten Punkt“, keine Lösung „so hoch kommt er nie“.
 
-**Typische Fehler:** D mit falschem Vorzeichen von q berechnen; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3).""")
+**Typische Fehler:** bei negativem a oder c unter der Wurzel subtrahieren statt addieren; bei D = 0 zwei Lösungen angeben; bei D < 0 trotzdem weiterrechnen; bei der Gleichung zu den Lösungen die Vorzeichen vertauschen (Lösung 3 gehört zum Faktor x − 3).""")
 
 A('Selbsttest', ['m3-qg3-st-zuord', 'm3-qg3-st-luecke', 'm3-qg3-st-param', 'm3-qg3-st-t2'])
 
-PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Merkbox Diskriminante als Tabelle, Parameter zuerst mit Zahlen, dann mit dem Buchstaben c. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.',
+PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Durchgehend mit der großen Lösungsformel, D = b² − 4ac. Merkbox Diskriminante als Tabelle, Parameter zuerst mit Zahlen, dann mit dem Buchstaben c. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Ball mit Höhenlinie bei 15, 20 und 25 m (Animation), Diskriminante, Lösungsfälle schnell erkennen, Parameter, Gleichung zu gegebenen Lösungen.',
               'titel': 'Lösungsfälle und Parameter',
               'beschr': 'Ausflug zum Aussichtsturm: Wann ist Mias Ball 15 m, 20 m oder 25 m hoch? Zwei, eine oder keine Lösung, Diskriminante D, '
                         'Lösungsfälle ohne Fertigrechnen, Gleichungen mit Parameter (genau eine Lösung), Gleichung zu gegebenen Lösungen, '
@@ -589,7 +579,103 @@ PFADE.append({'id': 'v-m3-qg-faelle', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Merkbox
 
 
 # ---------------------------------------------------------------------------
-# 4  Extra fürs Abendgymnasium (nicht im Maturakatalog): Vieta, Linearfaktoren, Herleitung, Lösungen in ℂ
+# 4  Extra: Beweis der großen Lösungsformel (Johannes 28.12.2026, 21:35: „Extra-Informationspfad … für Interessierte“)
+#    Zuerst mit Zahlen (2x² + 3x − 2 = 0), dann dieselben Schritte mit a, b, c. Trick: mit 4a multiplizieren, dann kommen keine Brüche vor.
+# ---------------------------------------------------------------------------
+_s = []
+T('Worum geht es?', """Dieser Extra-Lernpfad ist für Interessierte. Er zeigt, woher die große Lösungsformel kommt. Zum Maturakatalog gehört der Beweis nicht.
+
+**Welche der beiden Gleichungen kannst du ohne Lösungsformel lösen?** x² + 6x = 16 oder (x + 3)² = 25
+
+[[Klick]]
+
+Die zweite, durch Wurzelziehen:
+
+~ (x + 3)² = 25 | ±√
+~ x + 3 = ±5 | − 3
+~ x = −3 ± 5
+~ L = {−8; 2}
+
+Bei der ersten stört, dass x zweimal vorkommt. Es sind aber beide dieselbe Gleichung, nur anders geschrieben. Die Idee des Beweises ist darum: Man formt jede quadratische Gleichung so um, dass links ein **Quadrat** steht. Dann kann man die Wurzel ziehen.""")
+
+T('Quadratisch ergänzen', """Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**
+
+[[Klick]]
+
+Klick dich durch:
+
+[[Animation qgergaenz]]
+
+Dieselbe Rechnung ohne Bild:
+
+~ x² + 6x = 16 | + 9
+~ x² + 6x + 9 = 25
+~ (x + 3)² = 25
+
+Diese Gleichung hast du schon gelöst: L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.
+
+Ergänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**.""")
+
+A('Übung: Quadratisch ergänzen', ['m3-qg4-ergaenz', 'm3-qg4-ergaenz2'])
+
+T('Zuerst mit Zahlen', """**Löse 2x² + 3x − 2 = 0 durch quadratisches Ergänzen.**
+
+[[Klick]]
+
+Vor x² steht 2, das ist kein Quadrat. Multipliziert man mit 4 · 2 = 8, steht dort 16x² = (4x)², und Brüche kommen auch keine vor:
+
+~ 2x² + 3x − 2 = 0 | · 8
+~ 16x² + 24x − 16 = 0 | + 16
+~ 16x² + 24x = 16 | + 9
+~ 16x² + 24x + 9 = 25
+~ (4x + 3)² = 25 | ±√
+~ 4x + 3 = ±5 | − 3
+~ 4x = −3 ± 5 | : 4
+~ x = [[−3 ± 5 | 4]]
+
+Ergänzt wurde 3² = 9, denn (4x + 3)² = 16x² + 24x + 9.
+
+~ x₁ = [[−3 − 5 | 4]] = −2
+~ x₂ = [[−3 + 5 | 4]] = 0,5
+~ L = {−2; 0,5}""")
+
+T('Der Beweis', """**Mach dieselben Schritte mit a · x² + b · x + c = 0.** Statt mit 8 multipliziert man mit 4a, statt 3² ergänzt man b².
+
+[[Klick]]
+
+~ ax² + bx + c = 0 | · 4a
+~ 4a²x² + 4abx + 4ac = 0 | − 4ac
+~ 4a²x² + 4abx = −4ac | + b²
+~ 4a²x² + 4abx + b² = b² − 4ac
+~ (2ax + b)² = b² − 4ac | ±√
+~ 2ax + b = ±√(b² − 4ac) | − b
+~ 2ax = −b ± √(b² − 4ac) | : 2a
+~ x = [[−b ± √(b² − 4ac) | 2a]]
+
+Das ist die große Lösungsformel.
+
+| Schritt | [[+]] Warum darf man das? |
+| · 4a und : 2a | a ist nicht 0, sonst wäre die Gleichung nicht quadratisch |
+| links ein Quadrat | (2ax + b)² = 4a²x² + 4abx + b² (binomische Formel) |
+| ±√ | nur, wenn b² − 4ac nicht negativ ist, sonst gibt es keine reelle Lösung |
+
+[[Klick]]
+
+**Und die kleine Lösungsformel?** Sie ist der Fall a = 1, b = p und c = q:
+
+~ x = [[−p ± √(p² − 4q) | 2]] = −[[p | 2]] ± √(([[p | 2]])² − q)""")
+
+A('Probier es selbst', ['m3-qg4-beweis'])
+
+PFADE.append({'id': 'v-m3-qg-beweis', 'm': 3, 'v': 1, 'neu': 'Fassung 1: Extra für Interessierte, quadratisches Ergänzen als Flächenbild (Animation), Beweis der großen Lösungsformel zuerst mit Zahlen, dann mit a, b, c.',
+              'titel': 'Extra: Beweis der großen Lösungsformel',
+              'beschr': 'Für Interessierte, nicht im Maturakatalog: Quadratisches Ergänzen als Flächenbild, dann der Beweis der großen Lösungsformel, '
+                        'zuerst mit Zahlen und danach mit a, b und c. Etwa 20 Minuten.',
+              'schritte': _s})
+
+
+# ---------------------------------------------------------------------------
+# 4b Extra fürs Abendgymnasium (nicht im Maturakatalog): Vieta, Linearfaktoren, Herleitung, Lösungen in ℂ
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Denk dir zwei Zahlen: Zusammen ergeben sie 7, multipliziert 12. **Welche Zahlen sind es?**
@@ -606,7 +692,6 @@ Das ist kein Zufall. In diesem Extra-Lernpfad geht es um
 
 | Thema | Worum es geht |
 | Satz von Vieta | Lösungen erraten und Gleichungen zerlegen |
-| Quadratisches Ergänzen | Woher die Lösungsformel kommt |
 | Komplexe Zahlen | Was bei D < 0 trotzdem geht |
 
 Diese Inhalte sind Zusatzstoff am Abendgymnasium. Sie gehören nicht zum Maturakatalog der schriftlichen Matura.""")
@@ -664,58 +749,6 @@ x² − x − 6 = 0 hat die Lösungen 3 und −2, also:
 
 A('Übung 1: Vieta und Linearfaktoren', ['m3-qg4-vieta', 'm3-qg4-raten', 'm3-qg4-zerlegen', 'm3-qg4-probe'])
 
-T('Quadratisch ergänzen', """Schon vor über 1 000 Jahren hat der Mathematiker al-Chwarizmi in Bagdad quadratische Gleichungen mit Flächen gelöst. **Wie löst man x² + 6x = 16 mit einem Bild?**
-
-[[Klick]]
-
-Klick dich durch:
-
-[[Animation qgergaenz]]
-
-Dieselbe Rechnung ohne Bild:
-
-~ x² + 6x = 16 | + 9
-~ x² + 6x + 9 = 25
-~ (x + 3)² = 25 | ±√
-~ x + 3 = ±5 | − 3
-~ x = −3 ± 5
-
-Also x₁ = 2 und x₂ = −8, L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.
-
-Ergänzt wird immer das Quadrat der halben Zahl vor x, hier ([[6 | 2]])² = 9. Dann steht links ein vollständiges Quadrat (binomische Formel). Das heißt **quadratisches Ergänzen**.""")
-
-T('So entsteht die Lösungsformel', """**Was kommt heraus, wenn man x² + p · x + q = 0 allgemein ergänzt?**
-
-[[Klick]]
-
-Zuerst q auf die rechte Seite bringen:
-
-~ x² + p · x + q = 0 | − q
-~ x² + p · x = −q
-
-Auf beiden Seiten das Quadrat der halben Zahl p addieren:
-
-~ x² + p · x + ([[p | 2]])² = ([[p | 2]])² − q
-
-Links steht jetzt ein vollständiges Quadrat:
-
-~ (x + [[p | 2]])² = ([[p | 2]])² − q
-
-Wurzel ziehen mit ±, dann [[p | 2]] abziehen:
-
-~ x + [[p | 2]] = ±√(([[p | 2]])² − q)
-~ x = −[[p | 2]] ± √(([[p | 2]])² − q)
-
-Das ist die kleine Lösungsformel. Die große entsteht genauso, wenn man vorher durch a dividiert.
-
-**Kurz nachgedacht:** Warum gibt es bei D < 0 keine reelle Lösung?
-
-[[Klick]]
-
-In der Zeile (x + [[p | 2]])² = ([[p | 2]])² − q steht links ein Quadrat, und ein Quadrat ist nie negativ. Rechts steht D. Ist D negativ, kann die Gleichung für keine reelle Zahl x stimmen.""")
-
-A('Übung 2: Quadratisch ergänzen', ['m3-qg4-ergaenz', 'm3-qg4-ergaenz2', 'm3-qg4-luecke'])
-
 T('Lösungen in den komplexen Zahlen', """Die Gleichung x² + 4 = 0 hat in ℝ keine Lösung. **Gibt es trotzdem eine Zahl, deren Quadrat −4 ist?**
 
 [[Klick]]
@@ -745,27 +778,25 @@ L = {1 − 2i; 1 + 2i}. Auch der Satz von Vieta stimmt: (1 + 2i) + (1 − 2i) = 
 > Ist D < 0, hat die Gleichung in ℂ zwei Lösungen:
 > ~ x₁,₂ = −[[p | 2]] ± √(−D) · i""")
 
-A('Übung 3: Komplexe Lösungen', ['m3-qg4-komplex', 'm3-qg4-komplex-mc'])
+A('Übung 2: Komplexe Lösungen', ['m3-qg4-komplex', 'm3-qg4-komplex-mc'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Formel |
 | Satz von Vieta | x₁ + x₂ = −p und x₁ · x₂ = q |
 | Linearfaktoren | a · x² + b · x + c = a · (x − x₁) · (x − x₂) |
-| Quadratisch ergänzen | auf beiden Seiten ([[p | 2]])² addieren |
 | Komplexe Lösungen | bei D < 0: x = −[[p | 2]] ± √(−D) · i |
 
 | Beispiel | Lösung |
 | x² + 2x − 15 = 0 | Produkt −15, Summe −2: L = {−5; 3} |
-| x² + 6x = 16 | (x + 3)² = 25: L = {−8; 2} |
 | x² − 2x + 5 = 0 | in ℂ: L = {1 − 2i; 1 + 2i} |
 
-**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Ergänzen nur links addieren; beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i.""")
+**Typische Fehler:** Bei Vieta das Vorzeichen von p vergessen (die Summe ist −p); beim Zerlegen den Faktor a weglassen; √(−4) = −2 schreiben statt 2i.""")
 
-A('Selbsttest', ['m3-qg4-st-vieta', 'm3-qg4-st-zerlegen', 'm3-qg4-st-ergaenz', 'm3-qg4-st-komplex', 'm3-qg4-st-zahlen'])
+A('Selbsttest', ['m3-qg4-st-vieta', 'm3-qg4-st-zerlegen', 'm3-qg4-st-komplex', 'm3-qg4-st-zahlen'])
 
-PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.',
-              'titel': 'Extra: Vieta, Herleitung und komplexe Lösungen',
+PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Quadratisches Ergänzen und Beweis der Lösungsformel stehen jetzt in einem eigenen Extra-Lernpfad. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Extra fürs Abendgymnasium mit Satz von Vieta, Linearfaktoren, quadratischem Ergänzen als Flächenbild (Animation) und Lösungen in ℂ.',
+              'titel': 'Extra: Vieta und komplexe Lösungen',
               'beschr': 'Zusatzstoff am Abendgymnasium, nicht im Maturakatalog: Satz von Vieta (Lösungen erraten), Zerlegung in Linearfaktoren, '
-                        'quadratisches Ergänzen als Flächenbild, Herleitung der Lösungsformel, Lösungen in den komplexen Zahlen bei D < 0. Etwa 45 Minuten.',
+                        'Lösungen in den komplexen Zahlen bei D < 0. Etwa 30 Minuten.',
               'schritte': _s})
 
 
@@ -2834,7 +2865,7 @@ _PK_LISTE = [
   ('qg-faelle', 'Lösungsfälle und Parameter',
    'Hausübung für etwa eine Woche: Diskriminante und Lösungen, ein Parameter, Ballmaschine und Gleichung zu gegebenen Lösungen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Rechtecke mit gleichem Umfang).',
    ['m3-pk-qg3-d', 'm3-pk-qg3-serie', 'm3-pk-qg3-param', 'm3-pk-qg3-ball', 'm3-pk-qg3-produkt', 'm3-pk-qg3-2aus5', 'm3-pk-qg3-luecke', 'm3-pk-qg3-t2']),
-  ('qg-extra', 'Extra: Vieta, Herleitung und komplexe Lösungen',
+  ('qg-extra', 'Extra: Vieta und komplexe Lösungen',
    'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
    ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-ergaenz', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
   ('fkt-grund', 'Funktionen: Grundlagen',

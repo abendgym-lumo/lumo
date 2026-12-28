@@ -8092,7 +8092,7 @@ ANIM.qgturm={unter:'Mia steht auf der Plattform des Aussichtsturms, 15 m über d
 
 /* ANIM.qghoehe (M3 Lernpfad 3): Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t².
    Eine Höhenlinie bei 15, 20 und 25 m: zweimal, einmal oder nie auf dieser Höhe (D > 0, D = 0, D < 0). */
-ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t². Die gestrichelte Linie zeigt eine Höhe H: zuerst 15 m, dann 20 m, dann 25 m. Jeder Knopfdruck setzt die Linie und wirft den Ball. Blass bleibt der Ball dort, wo er die Linie erreicht. Rechts stehen die Gleichung 20 · t − 5 · t² = H in Normalform und ihre Diskriminante D.',init(box){
+ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach oben, Höhe ≈ 20 · t − 5 · t². Die gestrichelte Linie zeigt eine Höhe H: zuerst 15 m, dann 20 m, dann 25 m. Jeder Knopfdruck setzt die Linie und wirft den Ball. Blass bleibt der Ball dort, wo er die Linie erreicht. Rechts stehen die geordnete Gleichung und ihre Diskriminante D = b² − 4ac.',init(box){
   box.classList.add('par');
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
@@ -8122,7 +8122,7 @@ ANIM.qghoehe={unter:'Mia wirft den Ball mit 20 m/s von der Wiese senkrecht nach 
     else s+=qgBall(XB,YB-10,10,1);
     /* rechts: Gleichung und Diskriminante */
     const X=380;s+=svgT(X,40,'Höhe ≈ 20 · t − 5 · t²',{s:15,b:1});
-    if(fertig){const q=Hh/5,D=4-q;const z=[[`20 · t − 5 · t² = ${Hh}`,0],['Normalform:',1],[`t² − 4 · t + ${q} = 0`,0],[`D = 2² − ${q} = ${String(D).replace('-','−')}`,0],
+    if(fertig){const q=Hh/5,D=16-4*q;const z=[[`20 · t − 5 · t² = ${Hh}`,0],['durch −5 dividiert:',1],[`t² − 4 · t + ${q} = 0`,0],[`D = (−4)² − 4 · ${q} = ${String(D).replace('-','−')}`,0],
         [D>0?'D > 0: zwei Lösungen':D===0?'D = 0: eine Lösung':'D < 0: keine Lösung',1],[D>0?'t = 1 s und t = 3 s':D===0?'t = 2 s':'nie 25 m hoch',0]];
       z.forEach(([t,b],i)=>{s+=svgT(X,78+i*30,t,{s:15,b:b,c:i>=4?(D>0?'#1e8449':D===0?'#b9770e':'#c0392b'):'#1b2631'})})}
     else s+=svgT(X,78,`Linie: H = ${Hh} m`,{s:15,c:'#1f618d'});
@@ -13375,7 +13375,7 @@ const SK_KURZ = {
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
   ],
-  'v-m3-qg-extra': [
+  'v-m3-qg-beweis': [
     'Klick dich durch:'
   ],
   'v-m3-qg-faelle': [

@@ -18,7 +18,7 @@ const SK_KURZ = {
   'v-m3-lf-kd': [
     ['In der Animation kannst du k und d verändern. Starte mit dem Beispiel „steigend“. **Was passiert', '**Was passiert']
   ],
-  'v-m3-qg-extra': [
+  'v-m3-qg-beweis': [
     'Klick dich durch:'
   ],
   'v-m3-qg-faelle': [
