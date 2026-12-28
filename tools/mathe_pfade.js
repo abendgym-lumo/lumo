@@ -1324,7 +1324,7 @@
    {
     "typ": "text",
     "titel": "Zwei Größen ändern sich",
-    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n[[Bild fo-recht]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
    },
    {
     "typ": "aufgaben",

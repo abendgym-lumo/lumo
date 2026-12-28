@@ -1153,8 +1153,6 @@ T('Zwei Größen ändern sich', """Für ein Rechteck gilt A = a · b. **Die Se
 
 [[Klick]]
 
-[[Bild fo-recht]]
-
 ~ neue Fläche = 2a · [[b | 2]] = a · b
 
 Sie bleibt gleich.

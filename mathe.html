@@ -13468,7 +13468,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zwei Größen ändern sich",
-    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n[[Bild fo-recht]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
+    "text": "Für ein Rechteck gilt A = a · b. **Die Seite a wird verdoppelt und b halbiert. Was passiert mit der Fläche?**\n\n[[Klick]]\n\n~ neue Fläche = 2a · [[b | 2]] = a · b\n\nSie bleibt gleich.\n\n**Bei der Bewegungsenergie gilt E = [[m · v² | 2]]. Ein Lkw hat die zehnfache Masse eines Autos, fährt aber nur halb so schnell. Wie viel Mal so groß ist seine Energie?**\n\n[[Klick]]\n\nSchreib die Faktoren in die Formel: 10 für die Masse und ([[1 | 2]])² für die Geschwindigkeit.\n\n~ 10 · ([[1 | 2]])² = 10 · [[1 | 4]] = 2,5\n\nDie Energie des Lkw ist 2,5-mal so groß."
    },
    {
     "typ": "aufgaben",
@@ -32667,12 +32667,6 @@ function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,
   if(a==='bahn')return `<path d="M80 14 H200 A43 43 0 0 1 200 100 H80 A43 43 0 0 1 80 14 Z" fill="${QF_G}" fill-opacity=".16" stroke="${QF_O}" stroke-width="5"/>`+svgL(80,17,80,97,'#5a6b8c',1.6,'5 4')+svgL(200,17,200,97,'#5a6b8c',1.6,'5 4')+L(140,118,'a')+L(140,36,'a')+L(94,62,'d')+L(186,62,'d');
   return ''}
 /* patch204 Ende */
-/* patch211 */
-function foRecht(){const R=(x,y,f)=>`<rect x="${x}" y="${y}" width="84" height="30" fill="${f}" stroke="#222" stroke-width="1.5"/>`,A='#cfdcee',C='#f8dcc4';
-  return R(26,24,A)+R(26,54,C)+trTx(68,18,'a',{})+trTx(12,60,'b',{})
-    +`<path d="M124 54 H148" stroke="#222" stroke-width="2"/><polygon points="156,54 146,49 146,59" fill="#222"/>`
-    +R(170,39,A)+R(254,39,C)+trTx(254,33,'2a',{})+trTx(360,50,'b',{})+`<line x1="350" y1="55" x2="370" y2="55" stroke="#222" stroke-width="1.5"/>`+trTx(360,71,'2',{})}
-/* patch211 Ende */
 /* patch209 */
 function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
   Z.forEach(([t,e,f,c],i)=>{const y=52+i*64,x0=t?104:40,X=k=>x0+k*(t?74:80);if(t)s+=trTx(4,y,t,{s:15,a:'start'});
@@ -33171,9 +33165,6 @@ const BILDER={
  'kk-dosen':{w:350,h:142,alt:'Links eine Dose mit Radius r und Höhe h, rechts eine mit Radius 2r und halber Höhe.',svg:()=>m2Sach('dosen')},
  'kk-bahn':{w:280,h:126,alt:'Laufbahn aus zwei geraden Stücken a und zwei Halbkreisen mit Durchmesser d.',svg:()=>m2Sach('bahn')},
  /* patch204 Bilder Ende */
- /* patch211 Bilder */
- 'fo-recht':{w:392,h:92,mitte:true,alt:'Ein Rechteck mit den Seiten a und b wird in der Mitte waagrecht geteilt. Die beiden Hälften liegen dann nebeneinander: 2a lang und halb so hoch wie b.',svg:()=>foRecht()},
- /* patch211 Bilder Ende */
  /* patch209 Bilder */
  'eh-kette-l':{w:320,h:62,alt:'Die Einheiten m, dm, cm und mm der Reihe nach. Von jeder zur nächsten führt ein Pfeil mit mal 10.',svg:()=>ehKette([['','','10',QF_B]])},
  'eh-kette':{w:350,h:190,alt:'Drei Reihen. Länge: m, dm, cm, mm, jeweils mal 10. Fläche: m², dm², cm², mm², jeweils mal 100. Raum: m³, dm³, cm³, mm³, jeweils mal 1 000.',svg:()=>ehKette([['Länge','','10',QF_B],['Fläche','²','100',QF_G],['Raum','³','1 000',QF_R]])},
