@@ -471,8 +471,8 @@ Schau zuerst zu: Der Knopf setzt die Linie auf 15 m, 20 m und 25 m und wirft jed
 Die Normalform ist t² − 4t + 3 = 0 bei 15 m, t² − 4t + 4 = 0 bei 20 m und t² − 4t + 5 = 0 bei 25 m. Entscheidend ist die Zahl unter der Wurzel:
 
 | Höhe | [[+]] unter der Wurzel | [[+]] Lösungen |
-| 15 m | 2² − 3 = 1 | zwei: t = 2 ± 1 |
-| 20 m | 2² − 4 = 0 | eine: t = 2 ± 0 |
+| 15 m | 2² − 3 = 1 | zwei: t = 2 ± 1 |
+| 20 m | 2² − 4 = 0 | eine: t = 2 ± 0 |
 | 25 m | 2² − 5 = −1 | keine |
 
 [[Klick]]
@@ -487,8 +487,8 @@ Bei 20 m erreicht der Ball die Linie nur an seinem höchsten Punkt. Die beiden L
 > ~ große Formel: D = b² − 4ac
 > | Fall | Anzahl der Lösungen |
 > | D > 0 | zwei Lösungen |
-> | D = 0 | genau eine Lösung: x = −⁠[[p | 2]] bzw. x = −⁠[[b | 2a]] |
-> | D < 0 | keine reelle Lösung: L = { } |""")
+> | D = 0 | eine Lösung: x = −⁠[[p | 2]] bzw. x = −⁠[[b | 2a]] |
+> | D < 0 | keine reelle Lösung: L = { } |""")
 
 T('Lösungsfälle schnell erkennen', """**Wie viele Lösungen haben x² − 6x + 9 = 0 und 2x² − 3x + 5 = 0? Rechne nicht fertig.**
 
