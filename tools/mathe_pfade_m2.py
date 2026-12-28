@@ -1584,9 +1584,9 @@ PFADE.append({'id': 'v-m2-pythagoras', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Bilder
 #    Animationen kreisteile, kegelfuellen, Bilder mb-kreis, mb-zylinder, mb-spitz, mb-kugel, mb-koerper, kk- (patch198).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Stell dir ein Seil vor, das genau einmal um den Äquator der Erde liegt, rund 40 000 km lang. Jetzt wird es um **einen einzigen Meter** länger und schwebt überall gleich hoch über dem Boden.
+T('Worum geht es?', """[[Bild kk-seil]]
 
-[[Bild kk-seil]]
+Stell dir ein Seil vor, das genau einmal um den Äquator der Erde liegt, rund 40 000 km lang. Jetzt wird es um **einen einzigen Meter** länger und schwebt überall gleich hoch über dem Boden.
 
 **Was passt unter dem Seil durch: ein Blatt Papier, eine Maus oder ein Mensch?**
 
@@ -1598,7 +1598,7 @@ Eine Maus! Der Abstand ist rund 16 cm. Die meisten tippen auf viel weniger. War
 
 T('Der Umfang', """**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:
 
-| | d | [[+]] u | [[++]] u : d |
+| | d | [[+]] u | [[++]] [[u | d]] |
 | Tasse | 8 cm | 25 cm | 3,13 |
 | Teller | 26 cm | 82 cm | 3,15 |
 | Rad | 70 cm | 220 cm | 3,14 |
@@ -1659,9 +1659,9 @@ T('Der Zylinder', """**Wie viel Wasser passt in ein rundes Fass?** Denk an einen
 
 [[Klick]]
 
-**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**
-
 [[Bild kk-pool]]
+
+**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**
 
 [[Klick]]
 
@@ -1695,8 +1695,8 @@ T('Pyramide, Kegel und Kugel', """**Wie oft kann man einen Kegel in einen Zylind
 [[Klick]]
 
 | | [[+]] Volumen |
-| Stanitzel | [[9π · 12 | 3]] = 36π |
-| Kugel | [[4 | 3]] · 27 · π = 36π |
+| Stanitzel | [[3² · π · 12 | 3]] = 36π |
+| Kugel | [[4 | 3]] · 3³ · π = 36π |
 
 [[Klick]]
 
@@ -1711,7 +1711,9 @@ T('Nach r oder h umformen', """**Eine Dose soll 1 000 cm³ fassen und einen Rad
 ~ V = r² · π · h | : (r² · π)
 ~ [[V | r² · π]] = h
 
-~ h = [[1 000 | 25π]] ≈ 12,7 cm
+Dann setzt man ein:
+
+~ h = [[1 000 | 5² · π]] = [[1 000 | 25π]] ≈ 12,7 cm
 
 [[Klick]]
 
@@ -1737,18 +1739,17 @@ Der neue Radius ist:
 
 Er ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm.""")
 
-T('Was passiert, wenn …?', """**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**
+T('Was passiert, wenn …?', """[[Bild kk-dosen]]
 
-[[Bild kk-dosen]]
+**Eine Dose wird doppelt so breit, aber nicht höher. Passt doppelt so viel hinein?**
 
 [[Klick]]
 
-Setz 2r und [[h | 2]] in die Formel ein:
+Setz 2r statt r in die Formel ein:
 
-~ (2r)² · π · [[h | 2]] = 4r² · π · [[h | 2]]
-~ = 2 · r² · π · h
+~ V = (2r)² · π · h = 4 · r² · π · h
 
-Es passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.
+Es passt **viermal** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.
 
 [[Klick]]
 
@@ -1758,7 +1759,7 @@ Es passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur
 | Kugel: r verdoppelt | V mal 8, O mal 4 |
 | Kreis: r verdoppelt | u mal 2, A mal 4 |""")
 
-A('Übung 3: Umformen und deuten', ['m2-kk3-zahlen', 'm2-kk3-formel', 'm2-kk3-luecke', 'm2-kk3-topf'])
+A('Übung 3: Umformen und deuten', ['m2-kk3-zahlen', 'm2-kk3-formel', 'm2-kk3-luecke'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild mb-koerper]]
 
@@ -1774,7 +1775,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-koerper]]
 **Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen.""")
 
 A('Selbsttest', ['m2-kk-st-2aus5', 'm2-kk-st-luecke', 'm2-kk-st-formel', 'm2-kk-st-gefaess', 'm2-kk-st-kerze'])
-PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
+PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
               'titel': 'Kreis und Körper',
               'beschr': 'Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). '
                         'Selbsttest auf Maturaniveau. Etwa 75 Minuten.',

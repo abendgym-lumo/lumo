@@ -1536,20 +1536,20 @@
  {
   "id": "v-m2-kreis",
   "m": 2,
-  "v": 2,
-  "neu": "Fassung 2: Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "v": 3,
+  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
   "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Stell dir ein Seil vor, das genau einmal um den Äquator der Erde liegt, rund 40 000 km lang. Jetzt wird es um **einen einzigen Meter** länger und schwebt überall gleich hoch über dem Boden.\n\n[[Bild kk-seil]]\n\n**Was passt unter dem Seil durch: ein Blatt Papier, eine Maus oder ein Mensch?**\n\n[[Klick]]\n\nEine Maus! Der Abstand ist rund 16 cm. Die meisten tippen auf viel weniger. Warum das stimmt, kannst du am Ende dieses Lernpfads selbst nachrechnen.\n\n**Wo kommt das bei der Matura vor?** Du musst die Formeln für Kreis, Zylinder, Kegel und Kugel nicht auswendig können, sie stehen in der Formelsammlung. Aber du musst sie auswählen, einsetzen, umformen und deuten (AG 2.1)."
+    "text": "[[Bild kk-seil]]\n\nStell dir ein Seil vor, das genau einmal um den Äquator der Erde liegt, rund 40 000 km lang. Jetzt wird es um **einen einzigen Meter** länger und schwebt überall gleich hoch über dem Boden.\n\n**Was passt unter dem Seil durch: ein Blatt Papier, eine Maus oder ein Mensch?**\n\n[[Klick]]\n\nEine Maus! Der Abstand ist rund 16 cm. Die meisten tippen auf viel weniger. Warum das stimmt, kannst du am Ende dieses Lernpfads selbst nachrechnen.\n\n**Wo kommt das bei der Matura vor?** Du musst die Formeln für Kreis, Zylinder, Kegel und Kugel nicht auswendig können, sie stehen in der Formelsammlung. Aber du musst sie auswählen, einsetzen, umformen und deuten (AG 2.1)."
    },
    {
     "typ": "text",
     "titel": "Der Umfang",
-    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:\n\n| | d | [[+]] u | [[++]] u : d |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> ~ d = 2 · r\n> ~ u = 2 · r · π = d · π\n> ~ A = r² · π\n> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
+    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:\n\n| | d | [[+]] u | [[++]] [[u | d]] |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> ~ d = 2 · r\n> ~ u = 2 · r · π = d · π\n> ~ A = r² · π\n> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
    },
    {
     "typ": "text",
@@ -1569,12 +1569,12 @@
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Bild kk-pool]]\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
     "titel": "Pyramide, Kegel und Kugel",
-    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> ~ V = [[G · h | 3]]\n> ~ V(Kegel) = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> ~ V = [[4 | 3]] · r³ · π\n> ~ O = 4 · r² · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[9π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 27 · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> ~ V = [[G · h | 3]]\n> ~ V(Kegel) = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> ~ V = [[4 | 3]] · r³ · π\n> ~ O = 4 · r² · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
    },
    {
     "typ": "aufgaben",
@@ -1589,12 +1589,12 @@
    {
     "typ": "text",
     "titel": "Nach r oder h umformen",
-    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\n~ h = [[1 000 | 25π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]\n\nEr ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
+    "text": "**Eine Dose soll 1 000 cm³ fassen und einen Radius von 5 cm haben. Wie hoch muss sie sein?** Forme zuerst die Formel um.\n\n[[Klick]]\n\n~ V = r² · π · h | : (r² · π)\n~ [[V | r² · π]] = h\n\nDann setzt man ein:\n\n~ h = [[1 000 | 5² · π]] = [[1 000 | 25π]] ≈ 12,7 cm\n\n[[Klick]]\n\n**Und wenn der Radius gesucht ist?**\n\n[[Klick]]\n\n~ V = r² · π · h | : (π · h)\n~ [[V | π · h]] = r² | √\n~ r = √([[V | π · h]])\n\n[[Klick]]\n\n**Jetzt das Seil um die Erde.** Der Umfang wird um 1 m länger. Aus u = 2 · r · π folgt:\n\n~ r = [[u | 2π]]\n\n[[Klick]]\n\nDer neue Radius ist:\n\n~ [[u + 1 | 2π]] = [[u | 2π]] + [[1 | 2π]]\n\nEr ist um [[1 | 2π]] ≈ 0,16 m größer. Das u kommt darin nicht vor! Es wären also auch bei einem Fußball 16 cm."
    },
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "**Eine Dose wird doppelt so breit und dafür halb so hoch. Passt gleich viel hinein?**\n\n[[Bild kk-dosen]]\n\n[[Klick]]\n\nSetz 2r und [[h | 2]] in die Formel ein:\n\n~ (2r)² · π · [[h | 2]] = 4r² · π · [[h | 2]]\n~ = 2 · r² · π · h\n\nEs passt **doppelt** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
+    "text": "[[Bild kk-dosen]]\n\n**Eine Dose wird doppelt so breit, aber nicht höher. Passt doppelt so viel hinein?**\n\n[[Klick]]\n\nSetz 2r statt r in die Formel ein:\n\n~ V = (2r)² · π · h = 4 · r² · π · h\n\nEs passt **viermal** so viel hinein. Der Radius zählt im Quadrat, die Höhe nur einfach.\n\n[[Klick]]\n\n| Änderung | [[+]] Folge |\n| Zylinder: r verdoppelt | V mal 4 |\n| Zylinder: h verdoppelt | V mal 2 |\n| Kugel: r verdoppelt | V mal 8, O mal 4 |\n| Kreis: r verdoppelt | u mal 2, A mal 4 |"
    },
    {
     "typ": "aufgaben",
@@ -1602,8 +1602,7 @@
     "aufgaben": [
      "m2-kk3-zahlen",
      "m2-kk3-formel",
-     "m2-kk3-luecke",
-     "m2-kk3-topf"
+     "m2-kk3-luecke"
     ]
    },
    {
