@@ -9289,16 +9289,15 @@ ANIM.trtreppe={unter:'Rolltreppe mit dem Neigungswinkel α. Grün: gefahrene Str
 function trBild(art){let s='';
   if(art==='namen'){
     s+=trTx(8,18,'Vom Winkel α aus gesehen',{s:14,a:'start',c:'#7a4a00'});
-    s+=trDr([34,146],[186,38],[186,146],{ak:'Ankathete von α',gk:'Gegenkathete von α',hy:'Hypotenuse',namen:true});
-    s+=trTx(8,192,'Vom Winkel β aus gesehen',{s:14,a:'start',c:'#5b2c6f'});
-    s+=trDr([34,316],[186,210],[186,316],{wo:'B',wt:'β',ak:'Ankathete von β',gk:'Gegenkathete von β',hy:'Hypotenuse',namen:true,cak:TR_AK,cgk:TR_GK});
+    s+=trDr([34,156],[166,58],[166,156],{ak:'',gk:'Gegenkathete von α',hy:'Hypotenuse',namen:true});
+    s+=trTx(100,190,'Ankathete von α',{s:14,c:TR_AK})+trTx(8,222,'Vom Winkel β aus gesehen',{s:14,a:'start',c:'#5b2c6f'});
+    s+=trTx(100,392,'Gegenkathete von β',{s:14,c:TR_GK})+trDr([34,358],[166,260],[166,358],{wo:'B',wt:'β',ak:'Ankathete von β',gk:'',hy:'Hypotenuse',namen:true,cak:TR_AK,cgk:TR_GK});
     return s}
   if(art==='aehnlich'){const A=[24,262],al=30,ca=Math.cos(al*Math.PI/180),sa=Math.sin(al*Math.PI/180),u=24,Pt=m=>[A[0]+m*u*ca,A[1]-m*u*sa];
     s+=svgL(10,A[1],340,A[1],TR_AK,3);const E=Pt(14.6);s+=svgL(A[0],A[1],E[0],E[1],TR_HY,3.5);
     [[4,'2 m'],[8,'4 m'],[12,'6 m']].forEach(([m,t],i)=>{const P=Pt(m);s+=svgL(P[0],P[1],P[0],A[1],TR_GK,3)+wRecht([P[0],A[1]],A,P,{s:9})+trTx(P[0]+6,(P[1]+A[1])/2+5,'h = '+t,{s:13,c:TR_GK,a:'start'})+lfP(x=>x,y=>y,P,TR_HY,3.5);
       s+=trTx(P[0]-sa*16-4,P[1]-ca*16+2,'s = '+m+' m',{s:13,c:TR_HY,rot:-al})});
     s+=wBogen(A,[A[0]+10,A[1]],E,{t:'30°',r:48,s:15});
-    s+=trTx(8,22,'h : s = 2 : 4 = 4 : 8 = 6 : 12 = 0,5',{s:14,a:'start',c:'#222'});
     s+=trTx(8,42,'Gleicher Winkel, gleiches Verhältnis',{s:13,a:'start',c:'#555',b:false});
     return s}
   if(art==='ueberblick'){
@@ -9310,10 +9309,10 @@ function trBild(art){let s='';
     s+=trTx(16,y+66,'tan α =',{s:15,a:'start'})+trBruch(118,y+61,'Gegenkathete','Ankathete',{s:12,cz:TR_GK,cn:TR_AK});
     s+=trTx(196,y+60,'jeweils „von α“',{s:13,a:'start',c:'#555',b:false});
     return s}
-  if(art==='leiter'){const F=[70,262],T=[160,30],C=[160,262];
+  if(art==='leiter'||art==='leiter2'){const zw=art==='leiter2',F=[70,262],T=[160,30],C=[160,262];
     s+=`<rect x="160" y="14" width="26" height="252" fill="#e5e7e9" stroke="#909497"/>`+`<rect x="0" y="262" width="350" height="26" fill="#eef0f2"/>`+svgL(0,262,350,262,'#7f8c8d',2);
     for(let k=1;k<12;k++){const t=k/12,p=[F[0]+(T[0]-F[0])*t,F[1]+(T[1]-F[1])*t];s+=svgL(p[0]-7,p[1],p[0]+7,p[1],'#a04000',2)}
-    s+=trDr(F,T,C,{ak:'d = ?',gk:'h = ?',hy:'Leiter 6 m',wt:'70°',r:40});
+    s+=trDr(F,T,C,{ak:zw?'':'d = ?',gk:zw?'4 m':'h = ?',hy:zw?'Leiter s = ?':'Leiter 6 m',wt:'70°',r:40});
     return s}
   if(art==='bsp-rolltreppe'){const A=[30,230],C=[300,230],B=[300,41];
     s+=trDr(A,B,C,{ak:'',gk:'6 m',hy:'s = ?',wt:'35°',r:46});
@@ -9326,8 +9325,6 @@ function trBild(art){let s='';
     return s}
   if(art==='beziehung'){const A=[30,200],C=[250,200],B=[250,52];
     s+=trDr(A,B,C,{ak:'b',gk:'a',hy:'c',wt:'α',wt2:'β',namen:true});
-    s+=trTx(16,246,'sin α = a : c = cos β',{s:15,a:'start',c:'#222'});
-    s+=trTx(16,272,'cos α = b : c = sin β',{s:15,a:'start',c:'#222'});
     return s}
   /* Aufgaben-Skizzen ohne Farben (die Farben würden die Lösung verraten) */
   const N3={cak:'#34495e',cgk:'#34495e',chy:'#34495e',wd:3,fill:'rgba(52,73,94,.05)'};
@@ -11378,13 +11375,14 @@ const BILDER={
  'wf-st2-graph':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 2, der tiefste −2. Nullstellen bei 0, 2π/3, 4π/3 und 2π: Im Intervall passen eineinhalb Schwingungen.',svg:()=>wfBild2('st2-graph')},
  'wf-pk-ablesen':{w:350,h:282,alt:'Graph einer Funktion f(x) = a · sin(b · x) im Intervall von 0 bis 2π mit Gitter. Der höchste Wert ist 1,5, der tiefste −1,5. Nullstellen bei allen Vielfachen von π/4: Im Intervall passen vier ganze Schwingungen.',svg:()=>wfBild2('pk-ablesen')},
  /* M3 Trigonometrie 1 (patch152) */
- 'tr-namen':{w:350,h:350,alt:'Zwei gleiche rechtwinkelige Dreiecke ABC mit rechtem Winkel bei C. Oben vom Winkel α bei A aus gesehen: Ankathete von α ist AC (blau), Gegenkathete von α ist BC (rot), Hypotenuse AB (grün). Unten vom Winkel β bei B aus gesehen: Ankathete von β ist BC (blau), Gegenkathete von β ist AC (rot), die Hypotenuse bleibt AB.',svg:()=>trBild('namen')},
- 'tr-aehnlich':{w:350,h:290,alt:'Eine grüne Strecke steigt unter 30 Grad an. Nach s = 4 m, 8 m und 12 m führt jeweils eine rote senkrechte Strecke zum Boden, mit den Höhen 2 m, 4 m und 6 m. So entstehen drei ähnliche rechtwinkelige Dreiecke. h : s ist immer 0,5.',svg:()=>trBild('aehnlich')},
- 'tr-ueberblick':{w:350,h:320,alt:'Rechtwinkeliges Dreieck mit Winkel α: Ankathete von α blau, Gegenkathete von α rot, Hypotenuse grün. Darunter: sin α gleich Gegenkathete durch Hypotenuse, cos α gleich Ankathete durch Hypotenuse, tan α gleich Gegenkathete durch Ankathete.',svg:()=>trBild('ueberblick')},
- 'tr-leiter':{w:350,h:290,alt:'Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden 70 Grad ein. Die Leiter ist die Hypotenuse (grün), die Höhe h an der Wand die Gegenkathete (rot), der Abstand d des Fußes zur Wand die Ankathete (blau).',svg:()=>trBild('leiter')},
+ 'tr-namen':{w:350,h:402,neben:true,alt:'Zwei gleiche rechtwinkelige Dreiecke ABC mit rechtem Winkel bei C. Oben vom Winkel α bei A aus gesehen: Ankathete von α ist AC (blau), Gegenkathete von α ist BC (rot), Hypotenuse AB (grün). Unten vom Winkel β bei B aus gesehen: Ankathete von β ist BC (blau), Gegenkathete von β ist AC (rot), die Hypotenuse bleibt AB.',svg:()=>trBild('namen')},
+ 'tr-aehnlich':{w:350,h:290,neben:true,alt:'Eine grüne Strecke steigt unter 30 Grad an. Nach s = 4 m, 8 m und 12 m führt jeweils eine rote senkrechte Strecke zum Boden, mit den Höhen 2 m, 4 m und 6 m. So entstehen drei ähnliche rechtwinkelige Dreiecke. h : s ist immer 0,5.',svg:()=>trBild('aehnlich')},
+ 'tr-ueberblick':{w:350,h:320,neben:true,alt:'Rechtwinkeliges Dreieck mit Winkel α: Ankathete von α blau, Gegenkathete von α rot, Hypotenuse grün. Darunter: sin α gleich Gegenkathete durch Hypotenuse, cos α gleich Ankathete durch Hypotenuse, tan α gleich Gegenkathete durch Ankathete.',svg:()=>trBild('ueberblick')},
+ 'tr-leiter2':{w:350,h:290,neben:true,alt:'Eine Leiter lehnt an einer Wand, schließt mit dem Boden 70 Grad ein und reicht 4 m hoch (Gegenkathete, rot). Gesucht ist die Länge s der Leiter (Hypotenuse, grün).',svg:()=>trBild('leiter2')},
+ 'tr-leiter':{w:350,h:290,neben:true,alt:'Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden 70 Grad ein. Die Leiter ist die Hypotenuse (grün), die Höhe h an der Wand die Gegenkathete (rot), der Abstand d des Fußes zur Wand die Ankathete (blau).',svg:()=>trBild('leiter')},
  'tr-bsp-rolltreppe':{w:350,h:275,alt:'Rechtwinkeliges Dreieck einer Rolltreppe: Winkel 35 Grad unten links, Gegenkathete 6 m (rot), die Hypotenuse s ist gesucht (grün).',svg:()=>trBild('bsp-rolltreppe')},
- 'tr-bsp-leiterwinkel':{w:350,h:290,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
- 'tr-beziehung':{w:350,h:285,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β. Darunter: sin α = a : c = cos β und cos α = b : c = sin β.',svg:()=>trBild('beziehung')},
+ 'tr-bsp-leiterwinkel':{w:350,h:290,neben:true,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
+ 'tr-beziehung':{w:350,h:235,neben:true,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β.',svg:()=>trBild('beziehung')},
  'tr-t-abc':{w:350,h:236,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel γ bei C. Winkel α bei A, β bei B. Seite a von B nach C, Seite b von A nach C, Seite c von A nach B.',svg:()=>trBild('t-abc')},
  'tr-t-klm':{w:350,h:230,alt:'Rechtwinkeliges Dreieck KLM mit rechtem Winkel bei M. Der Winkel φ liegt bei K. K und M liegen unten, L liegt rechts oben über M.',svg:()=>trBild('t-klm')},
  'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
@@ -11905,7 +11903,7 @@ const BILDER={
  'mb3-parnormal':{w:300,h:195,mw:300,alt:'Allgemeine Skizze links: Vektor a in blau und der parallele, längere Vektor b gleich r mal a in gelb. Rechts: Vektor a senkrecht nach oben, an seinem Schaft eine waagrechte Kreisscheibe. Drei grüne Vektoren in dieser Scheibe stehen alle normal auf a.',svg:()=>vkMB3('mb3-parnormal')},
  'mb3-param':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t. Gestrichelt der Schatten der Geraden am Boden.',svg:()=>vkMB3('mb3-param')},
  'mb3-zweipunkte':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch die Punkte A und B. Der blaue Vektor AB ist ein Richtungsvektor, er reicht genau von A bis B.',svg:()=>vkMB3('mb3-zweipunkte')},
- 'mb-tr-sct':{w:300,h:180,mw:300,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
+ 'mb-tr-sct':{w:300,h:180,mw:300,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
  'mb-tr-hoehentiefe':{w:300,h:185,mw:300,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
  'mb-tr-steigung':{w:300,h:175,mw:300,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},
@@ -13609,7 +13607,7 @@ const SK_FOTO = {
   wfcosinus: { k: ['▶ Drehen'], ms: 10000, t: 'P ist einmal um den Einheitskreis gelaufen. Seine x-Koordinate cos x, aufgetragen über dem Winkel x, ergibt den Graphen der Cosinusfunktion: Start bei 1, tiefster Wert −1 bei π, bei 2π wieder 1.' },
   wffeder: { k: ['▶ Schwingen'], ms: 13000, t: 'Das Federpendel mit r = 2 cm und ω = 2 hat auf den Papierstreifen die Kurve f(t) = 2 · sin(2 · t) geschrieben: zwei Schwingungen im Intervall [0; 2π], jede dauert T = π ≈ 3,14 s.' },
   wfparam: { k: ['▶ ω vergrößern'], ms: 10000, t: 'f(t) = sin(5 · t): Mit wachsendem ω passen immer mehr Schwingungen in das Intervall [0; 2π], hier fünf. Die Periode T = 2π : 5 ≈ 1,26 wird kürzer, die Amplitude bleibt 1.' },
-  trtreppe: { k: ['▶ Hochfahren'], ms: 9000, t: 'Rolltreppe mit 30°: Nach s = 12 m Fahrt ist die Person h = 6 m höher und x ≈ 10,39 m weiter rechts. Während der ganzen Fahrt ist h : s = 0,5, x : s ≈ 0,87 und h : x ≈ 0,58.' },
+  trtreppe: { k: ['▶ Hochfahren'], ms: 9000, neben: true, t: 'Rolltreppe mit 30°: Nach 12 m Fahrt ist die Person 6 m höher.' },
   trturm: { k: ['▶ Zurückgehen'], ms: 10000, t: 'Kirchturm 41,6 m: Aus 60 m Abstand sieht das Messgerät in 1,6 m Höhe die Spitze unter dem Höhenwinkel α ≈ 33,7°. 60 · tan 33,7° + 1,6 ≈ 41,6 m, aus jedem Abstand ergibt sich etwa dieselbe Höhe.' },
   trraum: { k: [], ms: 600, t: 'Quader 4 × 3 × 2: Grundflächendiagonale e = 5 (blau), Höhe c = 2 (rot), Raumdiagonale d (grün). tan φ = 2 : 5 = 0,4, φ ≈ 21,8°.' },
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },

@@ -2544,35 +2544,40 @@
  {
   "id": "v-m3-tr-grund",
   "m": 3,
-  "v": 4,
-  "neu": "Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
+  "v": 5,
+  "neu": "Fassung 5: Kürzer, Leiter als durchgehendes Beispiel beim Rechnen, alle Umformungen, Aufgabe von Zahlen zu Buchstaben. Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkboxen mit allgemeiner Skizze. Fassung 2: Beim Dividieren durch sin 35°: Das ist einfach eine Zahl.",
   "titel": "Trigonometrie: Sinus, Cosinus und Tangens",
   "beschr": "Eine Rolltreppe steigt unter 30° an: Ankathete, Gegenkathete und Hypotenuse, ähnliche Dreiecke, Definition von Sinus, Cosinus und Tangens, Seiten und Winkel in rechtwinkeligen Dreiecken berechnen (mit Technologie in Grad), Zusammenhänge sin α = cos(90° − α), tan α = sin α : cos α (AG 4.1). Etwa 50 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Viele Rolltreppen steigen unter einem Winkel von 30° an. Du fährst auf so einer Rolltreppe 12 m weit. **Wie viel höher bist du dann?**\n\n[[Animation trtreppe]]\n\n[[Klick]]\n\n6 m. Die Höhe h ist während der ganzen Fahrt halb so groß wie die gefahrene Strecke s:\n\n| gefahrene Strecke s | Höhe h |\n| 2 m | 1 m |\n| 4 m | 2 m |\n| 8 m | 4 m |\n| 12 m | 6 m |\n\nDas Verhältnis h : s = 0,5 hängt nur vom Winkel ab. Dreh am Regler α: Bei 40° ist h : s ≈ 0,64, bei 50° schon ≈ 0,77.\n\nIn diesem Lernpfad lernst du, wie du mit **Sinus**, **Cosinus** und **Tangens** Seiten und Winkel in rechtwinkeligen Dreiecken berechnest."
+    "text": "Viele Rolltreppen steigen unter einem Winkel von 30° an. Du fährst auf so einer Rolltreppe 12 m weit. **Wie viel höher bist du dann?**\n\n[[Animation trtreppe]]\n\n[[Klick]]\n\n| Strecke s | Höhe h |\n| 2 m | 1 m |\n| 4 m | 2 m |\n| 8 m | 4 m |\n| 12 m | 6 m |\n\nNach 12 m bist du 6 m höher. Die Höhe ist immer halb so groß wie die Strecke:\n\n~ [[h | s]] = [[6 | 12]] = 0,5\n\n**Ändert sich dieses Verhältnis, wenn die Rolltreppe steiler ist?**\n\n[[Klick]]\n\nJa. Bei 40° ist [[h | s]] ≈ 0,64, bei 50° schon ≈ 0,77. Je größer der Winkel ist, desto größer ist das Verhältnis."
    },
    {
     "typ": "text",
     "titel": "Ankathete, Gegenkathete und Hypotenuse",
-    "text": "Im rechtwinkeligen Dreieck haben die drei Seiten eigene Namen. **Welche Seite heißt wie?**\n\n[[Klick]]\n\n[[Bild tr-namen]]\n\n> Die **Hypotenuse** liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.\n> Die **Ankathete** von α liegt am Winkel α an.\n> Die **Gegenkathete** von α liegt dem Winkel α gegenüber.\n\nAnkathete und Gegenkathete hängen davon ab, von welchem Winkel aus du schaust: Die Gegenkathete von α ist die Ankathete von β. Schreib darum immer dazu, welchen Winkel du meinst. Nur die Hypotenuse bleibt immer dieselbe.\n\n**Kurz nachgedacht:** Welche Seite ist bei der Rolltreppe die Gegenkathete von α?\n\n[[Klick]]\n\nDie Höhe h. Die gefahrene Strecke s ist die Hypotenuse, der waagrechte Weg x ist die Ankathete von α."
+    "text": "Im rechtwinkeligen Dreieck haben die drei Seiten eigene Namen. **Welche Seite heißt wie?**\n\n[[Klick]]\n\n[[Bild tr-namen]]\n\n> **Seiten im rechtwinkeligen Dreieck**\n> Die **Hypotenuse** liegt gegenüber vom rechten Winkel. Sie ist die längste Seite.\n> Die **Ankathete** von α liegt am Winkel α an.\n> Die **Gegenkathete** von α liegt dem Winkel α gegenüber.\n\nAnkathete und Gegenkathete hängen davon ab, von welchem Winkel aus du schaust: Die Gegenkathete von α ist die Ankathete von β. Nur die Hypotenuse bleibt immer dieselbe."
    },
    {
     "typ": "text",
-    "titel": "Sinus, Cosinus und Tangens",
-    "text": "Bei der Rolltreppe mit 30° ist h : s immer 0,5, egal wie weit du schon gefahren bist. **Warum hängt das Verhältnis nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. In ähnlichen Dreiecken sind die Seitenverhältnisse gleich. Darum bekommen diese Verhältnisse eigene Namen.\n\n> **Sinus, Cosinus und Tangens im rechtwinkeligen Dreieck**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n> In Worten: Der Sinus ist Gegenkathete durch Hypotenuse, der Cosinus ist Ankathete durch Hypotenuse, der Tangens ist Gegenkathete durch Ankathete.\n\nBei der Rolltreppe ist also sin 30° = [[h | s]] = 0,5, cos 30° = [[x | s]] ≈ 0,87 und tan 30° = [[h | x]] ≈ 0,58. Das sind genau die drei Verhältnisse oben links in der Animation.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α immer zwischen 0 und 1. Der Tangens kann auch größer als 1 werden, zum Beispiel ist tan 60° ≈ 1,73."
+    "titel": "Allgemein: Sinus, Cosinus und Tangens",
+    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
    },
    {
     "typ": "text",
     "titel": "Werte mit Technologie",
-    "text": "Den Sinus von 30° kannst du an der Rolltreppe ablesen. **Wie bekommst du sin 35° oder tan 72°?**\n\n[[Klick]]\n\nMit Technologie. Wichtig: In der Trigonometrie misst du Winkel in **Grad**.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\n| Winkel | [[+]] sin | [[++]] cos | [[++]] tan |\n| 30° | 0,5 | 0,866 | 0,577 |\n| 35° | 0,574 | 0,819 | 0,700 |\n| 72° | 0,951 | 0,309 | 3,078 |\n\n[[Klick]]\n\n**Typischer Fehler:** Steht der Rechner auf Bogenmaß (RAD), liefert sin(35) den Wert −0,428. Ein negativer Sinus kann im rechtwinkeligen Dreieck nicht stimmen, also zuerst den Modus prüfen."
+    "text": "**Wie bekommst du sin 35°?**\n\n[[Klick]]\n\nMit Technologie: sin 35° ≈ 0,574. Der Winkel muss dabei auf **Grad** eingestellt sein.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | sin(35°) eingeben, dann ≈ drücken. Das Gradzeichen ° bekommst du mit Alt + O. |\n| TI-Nspire CAS | Winkel in den Dokument­einstellungen auf Grad stellen. sin(35) mit ctrl + enter als Dezimalzahl. |\n| Taschen­rechner | Modus DEG einstellen, dann sin 35. |\n\nBekommst du für sin 35° den Wert −0,428, dann rechnet dein Gerät im Bogenmaß (RAD)."
    },
    {
     "typ": "text",
     "titel": "Seiten berechnen",
-    "text": "Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden einen Winkel von 70° ein. **Wie hoch reicht die Leiter, und wie weit steht ihr Fuß von der Wand weg?**\n\n[[Bild tr-leiter]]\n\n[[Klick]]\n\nDie Leiter ist die Hypotenuse. Die Höhe h ist die Gegenkathete von 70°, der Abstand d die Ankathete von 70°.\n\n~ sin 70° = [[h | 6]] | · 6\n~ h = 6 · sin 70° ≈ 5,64 m\n\n~ cos 70° = [[d | 6]] | · 6\n~ d = 6 · cos 70° ≈ 2,05 m\n\nProbe mit dem Satz des Pythagoras: 5,64² + 2,05² ≈ 36 = 6².\n\n> **So berechnest du eine Seite**\n> 1. Skizze zeichnen, gegebene Größen und die gesuchte Seite eintragen.\n> 2. Vom gegebenen Winkel aus schauen: Welche Seite ist gegeben, welche gesucht (Ankathete, Gegenkathete, Hypotenuse)?\n> 3. Die Winkelfunktion wählen, in der genau diese beiden Seiten vorkommen, und nach der gesuchten Seite umformen.\n\n**Kurz nachgedacht:** Eine Rolltreppe mit 35° überwindet 6 m Höhe. Wie lang ist sie?\n\n[[Bild tr-bsp-rolltreppe]]\n\n[[Klick]]\n\nGegeben ist die Gegenkathete von 35°, gesucht die Hypotenuse s. Hier steht die gesuchte Seite im Nenner, darum wird es eine Division:\n\n~ sin 35° = [[6 | s]] | · s\n~ s · sin 35° = 6 | : sin 35°\n~ s = [[6 | sin 35°]] ≈ 10,46 m\n\nsin 35° ist einfach eine Zahl, etwa 0,57. Darum darfst du durch sin 35° dividieren wie durch jede andere Zahl."
+    "text": "Eine 6 m lange Leiter lehnt an einer Wand und schließt mit dem Boden einen Winkel von 70° ein. **Wie hoch reicht die Leiter, und wie weit steht ihr Fuß von der Wand weg?**\n\n[[Bild tr-leiter]]\n\n[[Klick]]\n\nDie Leiter ist die Hypotenuse. Die Höhe h ist die Gegenkathete von 70°:\n\n~ sin 70° = [[h | 6]] | · 6\n~ h = 6 · sin 70° ≈ 5,64\n\n[[Klick]]\n\nDer Abstand d ist die Ankathete von 70°:\n\n~ cos 70° = [[d | 6]] | · 6\n~ d = 6 · cos 70° ≈ 2,05\n\nDie Leiter reicht 5,64 m hoch, ihr Fuß steht 2,05 m von der Wand weg."
+   },
+   {
+    "typ": "text",
+    "titel": "Wenn die gesuchte Seite im Nenner steht",
+    "text": "Die Leiter soll 4 m hoch reichen, der Winkel ist wieder 70°. **Wie lang muss sie sein?**\n\n[[Klick]]\n\n[[Bild tr-leiter2]]\n\nGegeben ist die Gegenkathete von 70°, gesucht ist die Hypotenuse s:\n\n~ sin 70° = [[4 | s]] | · s\n~ s · sin 70° = 4 | : sin 70°\n~ s = [[4 | sin 70°]] ≈ 4,26\n\nDie Leiter muss etwa 4,26 m lang sein. sin 70° ist einfach eine Zahl, etwa 0,94. Darum darfst du durch sin 70° dividieren.\n\n[[Klick]]\n\n> **Seite berechnen**\n> 1. Skizze zeichnen, gegebene Größen und die gesuchte Seite eintragen.\n> 2. Vom gegebenen Winkel aus schauen: Welche Seite ist gegeben, welche ist gesucht?\n> 3. Die Winkelfunktion mit diesen beiden Seiten aufschreiben und umformen."
    },
    {
     "typ": "aufgaben",
@@ -2580,24 +2585,23 @@
     "aufgaben": [
      "m3-tr1-namen",
      "m3-tr1-seiten",
-     "m3-tr1-zipline",
-     "m3-tr1-dach",
-     "m3-tr1-formel"
+     "m3-tr1-buch",
+     "m3-tr1-dach"
     ]
    },
    {
     "typ": "text",
     "titel": "Winkel berechnen",
-    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Eine Anlegeleiter steht sicher, wenn sie mit dem Boden einen Winkel zwischen 65° und 75° einschließt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n> **Winkel aus einem Seitenverhältnis**\n> Mit den Umkehrfunktionen sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Verhältnis den Winkel.\n> ~ α = cos⁻¹(0,3) ≈ 72,5°\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |\n\n**Kurz nachgedacht:** Eine Rampe überwindet 0,5 m Höhe auf 6 m waagrechter Länge. Unter welchem Winkel steigt sie an?\n\n[[Klick]]\n\nGegeben sind die Gegenkathete und die Ankathete, also der Tangens: tan α = [[0,5 | 6]] ≈ 0,083, α = tan⁻¹([[0,5 | 6]]) ≈ 4,8°."
+    "text": "Eine 5 m lange Leiter steht mit dem Fuß 1,5 m von der Wand entfernt. Sie steht sicher, wenn der Winkel mit dem Boden zwischen 65° und 75° liegt. **Steht diese Leiter sicher?**\n\n[[Bild tr-bsp-leiterwinkel]]\n\n[[Klick]]\n\nGegeben sind die Ankathete von α und die Hypotenuse, also passt der Cosinus:\n\n~ cos α = [[1,5 | 5]] = 0,3\n~ α = cos⁻¹(0,3) ≈ 72,5°\n\nDie Leiter steht sicher.\n\n[[Klick]]\n\n> **Winkel berechnen**\n> Mit sin⁻¹, cos⁻¹ und tan⁻¹ bekommst du aus dem Seitenverhältnis den Winkel.\n> In Worten: cos⁻¹(0,3) ist der Winkel, dessen Cosinus 0,3 ist.\n\n| Werkzeug | So geht es |\n| GeoGebra CAS | acosd(0.3), dann ≈. Das d am Ende steht für Grad, ebenso bei asind und atand. |\n| TI-Nspire CAS | cos⁻¹(0.3) aus dem Menü der Taste trig, Winkel auf Grad gestellt. |\n| Taschen­rechner | SHIFT cos 0,3 (Modus DEG). |"
    },
    {
     "typ": "text",
     "titel": "Zusammenhänge zwischen sin, cos und tan",
-    "text": "Mit dem Taschenrechner findest du: sin 30° = 0,5 und cos 60° = 0,5. **Ist das Zufall?**\n\n[[Klick]]\n\n[[Bild tr-beziehung]]\n\nNein. Im rechtwinkeligen Dreieck ist β = 90° − α. Die Seite a ist die Gegenkathete von α, aber die Ankathete von β. Darum ist sin α = cos β, also sin 30° = cos 60°.\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ cos α = sin(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1\n> In Worten: Der Sinus eines spitzen Winkels ist der Cosinus des anderen spitzen Winkels. Der Tangens ist Sinus durch Cosinus. sin²α bedeutet (sin α)².\n\nDie zweite Zeile siehst du im Dreieck: [[sin α | cos α]] = [[a : c | b : c]] = [[a | b]] = tan α. Die dritte Zeile ist der Satz des Pythagoras a² + b² = c², durch c² dividiert."
+    "text": "Es ist sin 30° = 0,5 und auch cos 60° = 0,5. **Ist das Zufall?**\n\n[[Klick]]\n\n[[Bild tr-beziehung]]\n\nNein. Die Seite a ist die Gegenkathete von α, aber die Ankathete von β:\n\n~ sin α = [[a | c]] = cos β\n\nDabei ist β = 90° − α.\n\n[[Klick]]\n\nDividiert man den Satz des Pythagoras durch c², dann entstehen Sinus und Cosinus:\n\n~ a² + b² = c² | : c²\n~ [[a² | c²]] + [[b² | c²]] = 1\n~ sin²α + cos²α = 1\n\n[[Klick]]\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ cos α = sin(90° − α)\n> ~ sin²α + cos²α = 1\n> ~ tan α = [[sin α | cos α]]\n> Die Schreibweise sin²α bedeutet (sin α)²."
    },
    {
     "typ": "aufgaben",
-    "titel": "Übung 2: Winkel berechnen und Zusammenhänge",
+    "titel": "Übung 2: Winkel und Zusammenhänge",
     "aufgaben": [
      "m3-tr2-winkel",
      "m3-tr2-dreieck",
@@ -2609,14 +2613,13 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild tr-ueberblick]]\n\n> **Im rechtwinkeligen Dreieck**\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n> Die Hypotenuse liegt gegenüber vom rechten Winkel. Ankathete und Gegenkathete gibt es nur zu einem bestimmten Winkel.\n\n| Aufgabe | Vorgehen |\n| Seite gesucht | Winkelfunktion mit der gegebenen und der gesuchten Seite aufschreiben, umformen. Steht die gesuchte Seite im Nenner, wird dividiert. |\n| Winkel gesucht | Seitenverhältnis berechnen, dann sin⁻¹, cos⁻¹ oder tan⁻¹. |\n| Technologie | Immer in Grad rechnen (DEG). |\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1"
+    "text": "[[Bild tr-ueberblick]]\n\n| Aufgabe | Vorgehen |\n| Seite gesucht | Winkelfunktion mit der gegebenen und der gesuchten Seite aufschreiben, umformen |\n| Winkel gesucht | Seitenverhältnis berechnen, dann sin⁻¹, cos⁻¹ oder tan⁻¹ |\n\n> **Zusammenhänge**\n> ~ sin α = cos(90° − α)\n> ~ tan α = [[sin α | cos α]]\n> ~ sin²α + cos²α = 1\n\n**Typische Fehler:** Ankathete und Gegenkathete vertauschen, wenn der Winkel oben liegt. Multiplizieren statt dividieren, wenn die gesuchte Seite im Nenner steht. Der Rechner steht auf RAD statt auf DEG."
    },
    {
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-tr-st-zuord",
-     "m3-tr-st-dreieck",
      "m3-tr-st-formel",
      "m3-tr-st-rolltreppe"
     ]
