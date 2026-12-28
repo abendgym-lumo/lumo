@@ -1184,7 +1184,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fo-kette]]
 
 **Tipp:** Setz Zahlen ein und mach die Probe. So findest du fast jeden Umformungsfehler.""")
 
-A('Selbsttest', ['m2-fo-st-2aus5', 'm2-fo-st-luecke', 'm2-fo-st-kegel', 'm2-fo-st-satellit', 'm2-fo-st-strom'])
+A('Selbsttest', ['m2-fo-st-umform', 'm2-fo-st-luecke', 'm2-fo-st-kegel', 'm2-fo-st-satellit', 'm2-fo-st-strom'])
 PFADE.append({'id': 'v-m2-formeln', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Zeichnung zur Trapezformel. Neu: Umformen Schritt für Schritt, Was passiert beim Verdoppeln (Animation), eine Aufgabe nach dem Aufgabenpool (Satelliten).',
               'titel': 'Formeln umformen und deuten',
               'beschr': 'Nach jeder Größe umformen, auch aus Nenner, Quadrat und Wurzel. Ablesen, was passiert, wenn sich eine Größe verdoppelt (AG 2.1). '

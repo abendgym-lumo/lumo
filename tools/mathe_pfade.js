@@ -1345,7 +1345,7 @@
     "typ": "aufgaben",
     "titel": "Selbsttest",
     "aufgaben": [
-     "m2-fo-st-2aus5",
+     "m2-fo-st-umform",
      "m2-fo-st-luecke",
      "m2-fo-st-kegel",
      "m2-fo-st-satellit",
