@@ -58,7 +58,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));

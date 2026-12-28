@@ -198,6 +198,7 @@ button.fk{padding:4px 12px;border-radius:99px;font-size:13px;background:var(--bg
 @media (max-width:480px){.ptab:not(.ttab):has(tr>:nth-child(4))>*>tr>*{padding-left:5px;padding-right:5px}.ptab:not(.ttab):has(tr>:nth-child(4)):has(tr:nth-child(10)){font-size:.8em}.ptab:not(.ttab):has(tr>:nth-child(4)):has(tr:nth-child(10))>*>tr>*{padding-left:4px;padding-right:3px}}/* patch207 */
 .tbr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:3px .15em}.tbr>span{display:flex;justify-content:center;align-self:stretch;padding:0 6px}.tbr>span:first-child{border-bottom:2px solid currentColor;padding-bottom:5px}.tbr>span:nth-child(2){padding-top:6px}.ttab.tfl,.ttab.tfl tbody{display:block}.ttab.tfl tr{display:flex;flex-wrap:wrap;align-items:center;margin:0 0 6px}.ttab.tfl td{display:block}.ttab.tform .tbr input{width:3.1em}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbr input{width:4em;text-align:center;margin:0;padding:5px 4px}.tbr .leer{min-width:2.6em!important;margin:0}.tbrt{min-width:2em;text-align:center}.ttab.tform:has(.tbr) td{padding-top:8px;padding-bottom:8px}
 @media (max-width:480px){.ttab.tform.tfl .tbr input{width:2.3em}.tfl .tbr>span{padding-left:4px;padding-right:4px}}
+.ttab.tform.tfl .tbr input.tbT{width:8.2em;text-align:center}@media (max-width:480px){.ttab.tform.tfl .tbr input.tbT{width:6.7em}.ttab.tform.tfl tr:has(.tbr input.tbT) td>input.tbT{width:3.8em;min-width:0}}/* patch210 */
 @container (min-width:800px){.rtx .pgraph.gmitte{float:none;margin:4px auto 16px}}
 .pflink{font-weight:600;white-space:normal;text-align:left}
 .ptab td:has(.lim){white-space:nowrap}
@@ -516,7 +517,7 @@ body.skript-an>*:not(#skript){display:none!important}
   html,body{background:#fff!important}
 }
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
-#skBlatt .ttab .leer.lt{min-width:11em}
+#skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -1069,7 +1070,8 @@ const ohneGl=s=>String(s||'').replace(/^[^=]*=/,'').trim();
 /* patch183: kurz:true = Term muss zusammengefasst sein. Gezählt werden Zahlen und Buchstaben, 1x zählt wie x. */
 const tTeile=(x,nurV)=>(supToCaret(String(x)).replace(/,/g,'.').replace(/(^|[^\d.])1\s*[·*⋅]?\s*(?=[a-z])/gi,'$1').match(nurV?/[a-z]/gi:/\d+(?:\.\d+)?|[a-z]/gi)||[]).length;
 const tAuf=(t,roh)=>!!t.auf&&/(^|[^√^])\(/.test(String(roh).split('=').pop());/* patch194: auf:true = ohne Klammern */
-const tLang=(t,roh,T)=>{if(!t.kurz||!T)return false;if(tAuf(t,roh))return true;const r=String(roh).split('=').pop(),l=T.d||T.e;return tTeile(r)>tTeile(l)||tTeile(r,1)>tTeile(l,1)};
+const tKeinProd=(t,roh,T)=>{if(!t.prod||!T||!/\(/.test(T.e))return false;let x=String(roh).split('=').pop().replace(/[−–]/g,'-').trim(),y;for(;;){y=x.replace(/\([^()]*\)/g,'k');if(y===x)break;x=y}return/[+-]/.test(x.replace(/^[+-]/,''))};/* patch210: prod:true = Produkt verlangt */
+const tLang=(t,roh,T)=>{if(tKeinProd(t,roh,T))return true;if(!t.kurz||!T)return false;if(tAuf(t,roh))return true;const r=String(roh).split('=').pop(),l=T.d||T.e;return tTeile(r)>tTeile(l)||tTeile(r,1)>tTeile(l,1)};
 const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2],e,d}};
 /* patch103: S = Stammfunktion (bis auf eine Konstante), I = unbestimmtes Integral (mit + C). Ein „+ C“ am Ende wird vor dem Lesen entfernt. */
 const tbRoh=(x,T)=>{const s=ohneGl(x);return T&&T.k!=='T'?s.replace(/\+\s*[cC]\s*$/,'').trim():s};
@@ -3175,10 +3177,10 @@ const BANK=[
  fe:{0:[['21','Auch 21 wird durch 7 dividiert.'],['14','21 : 7, nicht 21 − 7']],2:[['15','Auch 15 wird durch 5 dividiert.'],['10','15 : 5, nicht 15 − 5']],5:[['0','3x : 3x ist 1, nicht 0.'],['3','3x : 3x = 1']]},
  hint:'Dividiere jeden Teil durch das, was vor der Klammer steht.',
  lsg:'7 · (x + 3)\n5 · (2x − 3)\nx · (x + 9)\n3x · (2x + 1)'},
-{id:'m2-bi3-dritte',typ:'tabelle',kurz:true,m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Dritte Formel rückwärts',text:'Schreib den Zähler zuerst als Produkt. Dann kannst du den Bruch kürzen.',
- formel:true,fluss:true,tab:[['a) x² − 64 = (x +','?8',')·(x −','?8',')'],['also ist [[x² − 64 | x + 8]] =','?T:x:x-8§x − 8'],['b) x² − 81 = (x +','?9',')·(x −','?9',')'],['also ist [[x² − 81 | x − 9]] =','?T:x:x+9§x + 9']],gen:0,
- fb:['8 · 8 = 64','8 · 8 = 64','(x + 8) kommt oben und unten vor und wird gekürzt.','9 · 9 = 81','9 · 9 = 81','(x − 9) kommt oben und unten vor und wird gekürzt.'],
- fe:{0:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],1:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],2:[['x+8','(x + 8) wird gekürzt. Was bleibt oben stehen?']],3:[['81','Zieh die Wurzel aus 81.']],4:[['81','Zieh die Wurzel aus 81.']],5:[['x-9','(x − 9) wird gekürzt. Was bleibt oben stehen?']]},
+{id:'m2-bi3-dritte',typ:'tabelle',kurz:true,prod:true,m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Dritte Formel rückwärts',text:'Schreib den Zähler als Produkt, dann den ganzen Bruch mit diesem Produkt. Danach kannst du kürzen.',
+ formel:true,fluss:true,tab:[['a) x² − 64 = (x +','?8',')·(x −','?8',')'],['[[x² − 64 | x + 8]] =','?T:x:(x+8)*(x-8)§(x + 8) · (x − 8)','/','?T:x:x+8§x + 8','=','?T:x:x-8§x − 8'],['b) x² − 81 = (x +','?9',')·(x −','?9',')'],['[[x² − 81 | x − 9]] =','?T:x:(x+9)*(x-9)§(x + 9) · (x − 9)','/','?T:x:x-9§x − 9','=','?T:x:x+9§x + 9']],gen:0,
+ fb:['8 · 8 = 64','8 · 8 = 64','Schreib hier das Produkt aus der Zeile darüber.','Der Nenner bleibt gleich: x + 8','(x + 8) kommt oben und unten vor und wird gekürzt.','9 · 9 = 81','9 · 9 = 81','Schreib hier das Produkt aus der Zeile darüber.','Der Nenner bleibt gleich: x − 9','(x − 9) kommt oben und unten vor und wird gekürzt.'],
+ fe:{0:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],1:[['32','Gesucht ist die Wurzel aus 64, nicht die Hälfte.'],['64','Zieh die Wurzel aus 64.']],4:[['x+8','(x + 8) wird gekürzt. Was bleibt oben stehen?']],5:[['81','Zieh die Wurzel aus 81.']],6:[['81','Zieh die Wurzel aus 81.']],9:[['x-9','(x − 9) wird gekürzt. Was bleibt oben stehen?']]},
  hint:'a² − b² = (a + b) · (a − b)',
  lsg:'a) [[(x + 8) · (x − 8) | x + 8]] = x − 8\nb) [[(x + 9) · (x − 9) | x − 9]] = x + 9'},
 {id:'m2-bi3-kuerzen',typ:'mc',m:2,th:'Binomische Formeln',stufe:'training',gk:'AG 2.1',ti:'Richtig kürzen',text:'Welcher Term ist gleich [[8x + 4 | 4]]?',
@@ -12114,7 +12116,7 @@ function mcCheck(t,key,I,tol){
     const wrong=cs.map((c,n)=>{if(n in VF)return VF[n]?-1:n;if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])&&!tLang(t,v[n],TT[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);let gnF=null;(t.gn||[]).forEach(([a,b])=>{const q=n=>typeof n==='string'?n:(String(v[n]).split('/')[1]||'1').trim();if(wrong.includes(a)||wrong.includes(b)||tbNum(q(a))===tbNum(q(b)))return;const F=typeof b==='string'?[a]:[a,b];gnF??=[a,typeof b==='string'?`Der Wert stimmt, aber hier brauchst du den Nenner ${b}.`:'Die Werte stimmen, aber beide Brüche brauchen denselben Nenner.'];wrong.push(...F)});wrong.sort((x,y)=>x-y);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&t.kurz&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?(tAuf(t,v[w0])?'Der Wert stimmt immer, aber hier sollst du die Klammern auflösen.':'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.'):TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&(t.kurz||t.prod)&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?(tKeinProd(t,v[w0],TT[w0])?'Der Wert stimmt immer, aber hier sollst du ein Produkt schreiben.':tAuf(t,v[w0])?'Der Wert stimmt immer, aber hier sollst du die Klammern auflösen.':'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.'):TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
     return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
@@ -35328,7 +35330,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
