@@ -965,7 +965,7 @@
   "id": "v-m2-zehner",
   "m": 2,
   "v": 2,
-  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
+  "neu": "Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.",
   "titel": "Zehnerpotenzen und Einheiten",
   "beschr": "Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten (AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.",
   "schritte": [
@@ -1017,12 +1017,12 @@
    {
     "typ": "text",
     "titel": "Flächeneinheiten",
-    "text": "1 m sind 10 dm. **Sind dann 1 m² auch 10 dm²?**\n\n[[Klick]]\n\n[[Bild eh-flaeche]]\n\nNein. In 1 m² passen 10 Reihen mit je 10 Quadraten:\n\n~ 1 m² = 10 dm · 10 dm\n~ = 100 dm²\n\n> **Flächeneinheiten**\n> Von einer Einheit zur nächsten ist der Faktor **100**.\n> ~ 1 m² = 100 dm² = 10 000 cm²\n> Für Grundstücke: 1 Ar = 100 m², 1 Hektar = 10 000 m², 1 km² = 100 Hektar\n\n**Wie viele m² hat ein Acker mit 2,5 Hektar?**\n\n[[Klick]]\n\n2,5 · 10 000 = 25 000 m²"
+    "text": "Einheiten haben eine Reihenfolge. Bei Längen ist sie so:\n\n[[Bild eh-kette-l]]\n\nVon einer Einheit zur nächsten ist der Faktor 10: 1 m = 10 dm, 1 dm = 10 cm, 1 cm = 10 mm. Zurück dividiert man durch 10.\n\n**Sind dann 1 m² auch 10 dm²?**\n\n[[Klick]]\n\n[[Bild eh-flaeche]]\n\nNein. In 1 m² passen 10 Reihen mit je 10 Quadraten:\n\n~ 1 m² = 10 dm · 10 dm\n~ = 100 dm²\n\n> **Flächeneinheiten**\n> Reihenfolge: m², dm², cm², mm². Von einer Einheit zur nächsten ist der Faktor **100**.\n> ~ 1 m² = 100 dm² = 10 000 cm²\n> Für Grundstücke: 1 Ar = 100 m², 1 Hektar = 10 000 m², 1 km² = 100 Hektar\n\n**Wie viele m² hat ein Acker mit 2,5 Hektar?**\n\n[[Klick]]\n\n2,5 · 10 000 = 25 000 m²"
    },
    {
     "typ": "text",
     "titel": "Raumeinheiten",
-    "text": "**Und wie viele Würfel mit 1 dm Kantenlänge passen in 1 m³?**\n\n[[Klick]]\n\n[[Bild eh-wuerfel]]\n\n10 nebeneinander, 10 hintereinander, 10 übereinander:\n\n~ 1 m³ = 10 · 10 · 10 dm³\n~ = 1 000 dm³\n\n> **Raumeinheiten**\n> Von einer Einheit zur nächsten ist der Faktor **1 000**.\n> ~ 1 m³ = 1 000 dm³\n> ~ 1 dm³ = 1 000 cm³\n> 1 Liter ist genau 1 dm³, 1 Milliliter ist genau 1 cm³.\n\n[[Klick]]\n\n**Ein Haushalt verbraucht 120 m³ Wasser im Jahr. Wie viele Liter sind das?**\n\n[[Klick]]\n\n120 · 1 000 = 120 000 Liter\n\n[[Klick]]\n\n**Überblick:**\n\n| | Schritt | Zahl der Nullen |\n| Länge | 10 | 1 |\n| Fläche | 100 | 2 |\n| Raum | 1 000 | 3 |"
+    "text": "**Und wie viele Würfel mit 1 dm Kantenlänge passen in 1 m³?**\n\n[[Klick]]\n\n[[Bild eh-wuerfel]]\n\n10 nebeneinander, 10 hintereinander, 10 übereinander:\n\n~ 1 m³ = 10 · 10 · 10 dm³\n~ = 1 000 dm³\n\n> **Raumeinheiten**\n> Reihenfolge: m³, dm³, cm³, mm³. Von einer Einheit zur nächsten ist der Faktor **1 000**.\n> ~ 1 m³ = 1 000 dm³\n> ~ 1 dm³ = 1 000 cm³\n> 1 Liter ist genau 1 dm³, 1 Milliliter ist genau 1 cm³.\n\n[[Klick]]\n\n**Ein Haushalt verbraucht 120 m³ Wasser im Jahr. Wie viele Liter sind das?**\n\n[[Klick]]\n\n120 · 1 000 = 120 000 Liter\n\n[[Klick]]\n\n**Überblick:**\n\n[[Bild eh-kette]]"
    },
    {
     "typ": "aufgaben",

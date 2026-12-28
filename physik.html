@@ -10988,6 +10988,11 @@ function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,
   if(a==='bahn')return `<path d="M80 14 H200 A43 43 0 0 1 200 100 H80 A43 43 0 0 1 80 14 Z" fill="${QF_G}" fill-opacity=".16" stroke="${QF_O}" stroke-width="5"/>`+svgL(80,17,80,97,'#5a6b8c',1.6,'5 4')+svgL(200,17,200,97,'#5a6b8c',1.6,'5 4')+L(140,118,'a')+L(140,36,'a')+L(94,62,'d')+L(186,62,'d');
   return ''}
 /* patch204 Ende */
+/* patch209 */
+function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
+  Z.forEach(([t,e,f,c],i)=>{const y=52+i*64,x0=t?104:40,X=k=>x0+k*(t?74:80);if(t)s+=trTx(4,y,t,{s:15,a:'start'});
+    N.forEach((n,k)=>{s+=trTx(X(k),y,n+e,{s:17,c});if(k<3){const p=X(k)+6,q=X(k+1)-6;s+=`<path d="M${p} ${y-18} Q${(p+q)/2} ${y-36} ${q-3} ${y-20}" fill="none" stroke="${QF_O}" stroke-width="2"/><polygon points="${q},${y-16} ${q-10},${y-19} ${q-3},${y-27}" fill="${QF_O}"/>`+trTx((p+q)/2,y-33,'· '+f,{s:14,c:QF_O})}})});return s}
+/* patch209 Ende */
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -11481,6 +11486,10 @@ const BILDER={
  'kk-dosen':{w:350,h:142,alt:'Links eine Dose mit Radius r und Höhe h, rechts eine mit Radius 2r und halber Höhe.',svg:()=>m2Sach('dosen')},
  'kk-bahn':{w:280,h:126,alt:'Laufbahn aus zwei geraden Stücken a und zwei Halbkreisen mit Durchmesser d.',svg:()=>m2Sach('bahn')},
  /* patch204 Bilder Ende */
+ /* patch209 Bilder */
+ 'eh-kette-l':{w:320,h:62,alt:'Die Einheiten m, dm, cm und mm der Reihe nach. Von jeder zur nächsten führt ein Pfeil mit mal 10.',svg:()=>ehKette([['','','10',QF_B]])},
+ 'eh-kette':{w:350,h:190,alt:'Drei Reihen. Länge: m, dm, cm, mm, jeweils mal 10. Fläche: m², dm², cm², mm², jeweils mal 100. Raum: m³, dm³, cm³, mm³, jeweils mal 1 000.',svg:()=>ehKette([['Länge','','10',QF_B],['Fläche','²','100',QF_G],['Raum','³','1 000',QF_R]])},
+ /* patch209 Bilder Ende */
  /* M4 Normalvektorform und Geradengleichung (patch129) */
  ufer:{h:280,alt:'Badesee mit geradem Ufer g. Oben rechts Wasser, unten links Land. Der Kiosk steht am Ufer im Punkt P gleich 4, 3. Von P zeigt ein roter Vektor n gleich 1, 2 ins Wasser, im rechten Winkel zum Ufer. Zwei weitere Badestege stehen ebenfalls im rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer')},
  ufer2:{h:280,alt:'Badesee mit geradem Ufer g: x plus 2 y gleich 10. Grün gestrichelt der Radweg h: 2 x plus 4 y gleich 12 auf dem Land, parallel zum Ufer. Blau der Steg s: 2 x minus y gleich 5 durch den Kiosk P, mit einem Zeichen für den rechten Winkel zum Ufer.',svg:()=>vkUfer('ufer2')},
@@ -13297,6 +13306,7 @@ hot?.ready?hot.ready(boot):boot(hot?.data);
      ['alt','neu']     wird ersetzt (sparsam verwenden: neu wird bei Änderungen am Lernpfad nicht mitgezogen)
    Schlüssel = id der Vorlage. Nach Änderungen an Lernpfaden meldet tools/skript_pruef.js Stellen, die es nicht mehr gibt. */
 const SK_KURZ = {
+  'v-m2-zehner': ['¶**Überblick:**', '¶[[Bild eh-kette]]'],
   'v-m2-potenzen': [
     ['** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.', '** Kürze wieder und schau, was übrig bleibt.']
   ],

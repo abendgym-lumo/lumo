@@ -446,7 +446,13 @@ T('Milli, Kilo, Mega', """**Wie viele Meter sind 3 km, und wie viele sind 5 mm?
 
 A('Übung 2: Rechnen und Vorsilben', ['m2-zp2-rechnen', 'm2-zp2-vorsilben', 'm2-zp2-daten', 'm2-zp2-ordnen'])
 
-T('Flächeneinheiten', """1 m sind 10 dm. **Sind dann 1 m² auch 10 dm²?**
+T('Flächeneinheiten', """Einheiten haben eine Reihenfolge. Bei Längen ist sie so:
+
+[[Bild eh-kette-l]]
+
+Von einer Einheit zur nächsten ist der Faktor 10: 1 m = 10 dm, 1 dm = 10 cm, 1 cm = 10 mm. Zurück dividiert man durch 10.
+
+**Sind dann 1 m² auch 10 dm²?**
 
 [[Klick]]
 
@@ -458,7 +464,7 @@ Nein. In 1 m² passen 10 Reihen mit je 10 Quadraten:
 ~ = 100 dm²
 
 > **Flächeneinheiten**
-> Von einer Einheit zur nächsten ist der Faktor **100**.
+> Reihenfolge: m², dm², cm², mm². Von einer Einheit zur nächsten ist der Faktor **100**.
 > ~ 1 m² = 100 dm² = 10 000 cm²
 > Für Grundstücke: 1 Ar = 100 m², 1 Hektar = 10 000 m², 1 km² = 100 Hektar
 
@@ -480,7 +486,7 @@ T('Raumeinheiten', """**Und wie viele Würfel mit 1 dm Kantenlänge passen in 1
 ~ = 1 000 dm³
 
 > **Raumeinheiten**
-> Von einer Einheit zur nächsten ist der Faktor **1 000**.
+> Reihenfolge: m³, dm³, cm³, mm³. Von einer Einheit zur nächsten ist der Faktor **1 000**.
 > ~ 1 m³ = 1 000 dm³
 > ~ 1 dm³ = 1 000 cm³
 > 1 Liter ist genau 1 dm³, 1 Milliliter ist genau 1 cm³.
@@ -497,10 +503,7 @@ T('Raumeinheiten', """**Und wie viele Würfel mit 1 dm Kantenlänge passen in 1
 
 **Überblick:**
 
-| | Schritt | Zahl der Nullen |
-| Länge | 10 | 1 |
-| Fläche | 100 | 2 |
-| Raum | 1 000 | 3 |""")
+[[Bild eh-kette]]""")
 
 A('Übung 3: Flächen und Raum', ['m2-zp3-flaeche', 'm2-zp3-raum', 'm2-zp3-aussagen', 'm2-zp3-regen'])
 
@@ -519,7 +522,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 **Am Taschenrechner:** Die Anzeige 3.2E−4 heißt 3,2 · 10⁻⁴.""")
 
 A('Selbsttest', ['m2-zp-st-gleit', 'm2-zp-st-luecke', 'm2-zp-st-wasser', 'm2-zp-st-haar', 'm2-zp-st-stausee'])
-PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
+PFADE.append({'id': 'v-m2-zehner', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Rechenregel mit Buchstaben, alle Zwischenschritte bei 5 · 10³ · 4 · 10², eine Umrechnung mit x, eine Tabelle von Tera bis Nano, normalisierte Gleitkommadarstellung, Einheiten der Reihe nach gezeichnet. Neu: große und kleine Zahlen als Zehnerpotenz, Gleitkommadarstellung, Vorsilben, Flächen- und Raumeinheiten.',
               'titel': 'Zehnerpotenzen und Einheiten',
               'beschr': 'Gleitkommadarstellung, Rechnen mit Zehnerpotenzen, Nano bis Giga, Flächen- und Raumeinheiten '
                         '(AG 2.1 und Kontexte der Matura). Selbsttest mit einer Aufgabe aus dem Aufgabenpool. Etwa 75 Minuten.',
