@@ -5222,10 +5222,14 @@ const BANK=[
  hint:'Zuerst quadrieren, dann mit 0,5 multiplizieren, dann 2 abziehen. Negative Zahlen in Klammern setzen.',
  zt:'Punkte (−4 | 6), (−2 | 0), (0 | −2), (2 | 0) und (4 | 6)',
  lsg:'f(−4) = 0,5 · (−4)² − 2 = 0,5 · 16 − 2 = 6\nf(−2) = 0,5 · (−2)² − 2 = 0,5 · 4 − 2 = 0\nf(0) = −2\nf(2) = 0 und f(4) = 6 wegen der Symmetrie'},
-{id:'m3-qf1-zuord',typ:'zuord',m:3,th:'Quadratische Funktionen',stufe:'matura',format:'typ1',gk:'FA 3.1',ti:'Parabeln zuordnen',text:'Die Abbildung zeigt vier Parabeln A bis D. Ordne den beiden Funktionsgleichungen jeweils den passenden Graphen zu.',bild:'qf-t-zuord',
- fest:true,paare:[['f(x) = 2 · x² − 1','Graph A'],['f(x) = −0,5 · x² + 3','Graph B']],extra:['Graph C','Graph D'],
- hint:'c ist der Scheitel auf der y-Achse. Das Vorzeichen von a gibt die Öffnung an, der Betrag die Breite.',
- lsg:'f(x) = 2 · x² − 1: Scheitel (0 | −1), nach oben offen und schmal, also A (f(1) = 1).\nf(x) = −0,5 · x² + 3: Scheitel (0 | 3), nach unten offen und breit, also B (f(1) = 2,5).\nC ist 0,5 · x² − 1, D ist −2 · x² + 3.',
+{id:'m3-qf1-zuord',typ:'teile',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.1, FA 4.4',ti:'Parabeln und Diskriminante',text:'Die Abbildung zeigt vier Parabeln 1 bis 4.',bild:'qf-t-zuord',teile:[
+ {typ:'luecke',text:'Zu f(x) = 2 · x² − 1 gehört {{Parabel 1|Parabel 2|Parabel 3|Parabel 4}}.\nZu g(x) = −0,5 · x² + 3 gehört {{Parabel 2|Parabel 1|Parabel 3|Parabel 4}}.',
+  fb:['a = 2 > 0: nach oben offen. c = −1: Der Scheitel ist (0 | −1).','a = −0,5 < 0: nach unten offen. c = 3: Der Scheitel ist (0 | 3).'],pkt:2,
+  lsg:'f(x) = 2 · x² − 1: nach oben offen, Scheitel (0 | −1), also Parabel 1.\ng(x) = −0,5 · x² + 3: nach unten offen, Scheitel (0 | 3), also Parabel 2.'},
+ {typ:'luecke',text:'Gib für jede Parabel das Vorzeichen der Diskriminante D an, ohne zu rechnen.\nParabel 1: {{D > 0|D = 0|D < 0}}\nParabel 2: {{D > 0|D = 0|D < 0}}\nParabel 3: {{D = 0|D > 0|D < 0}}\nParabel 4: {{D < 0|D = 0|D > 0}}',
+  fb:['Zähl die Schnittpunkte mit der x-Achse: Es sind zwei.','Zähl die Schnittpunkte mit der x-Achse: Es sind zwei. Ob die Parabel nach oben oder unten offen ist, spielt keine Rolle.','Der Scheitel liegt auf der x-Achse: genau eine Nullstelle.','Der Graph liegt ganz unter der x-Achse: keine Nullstelle.'],pkt:4,
+  lsg:'Parabel 1 und 2 schneiden die x-Achse zweimal: D > 0.\nBei Parabel 3 liegt der Scheitel auf der x-Achse: D = 0.\nParabel 4 liegt ganz unter der x-Achse: D < 0.'}],
+ hint:'c gibt den Scheitel auf der y-Achse an, das Vorzeichen von a die Öffnung. Für die Diskriminante zählst du die Nullstellen.',
  lsgSkizze:{bild:'qf-l-zuord'}},
 {id:'m3-qf1-tabelle',typ:'tabelle',m:3,th:'Quadratische Funktionen',stufe:'training',gk:'FA 3.1',ti:'Wertetabelle',text:'Gegeben ist f(x) = 0,5 · x² − 2. Berechne die Funktionswerte.',
  tab:[['x','f(x)'],['−4','?6'],['−2','?0'],['0','?-2'],['1','?-1.5'],['2','?0'],['4','?6']],gen:[0.001,0.001,0.001,0.001,0.001,0.001],
@@ -11984,7 +11988,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   if(t.typ==='tabelle'){const sv=LKSEL[key+'|'+t.id]||{};const tv=TVAL[key+'|'+t.id]||[];const TB=tbTab(t,I,(c,n,i,j)=>t.bruch&&istBr(tbShow(c,I))?brFeld('tb-'+esc(key)+'-'+n,tv[n],tbLabel(t,i,j)||'Feld '+(n+1),sv.wrong?.includes(n)?'bad':'',locked):`<input id="tb-${esc(key)}-${n}" class="${sv.wrong?.includes(n)?'bad':''}${tbTerm(c)?' tbT':''}" inputmode="text" autocapitalize="off" spellcheck="false" autocomplete="off" value="${esc(tv[n]||'')}" aria-label="${esc(tbLabel(t,i,j)||'Feld '+(n+1))}" ${locked?'disabled':''}>`);return`<div class="task">${tT(t,I)}</div>`+(t.graph?.sekante?graphHTML(t,I,TB):t.graph?`<div class="gtw"><div class="gtab">${graphHTML(t,I)}${TB}</div></div>`:(t.pfeile?pfzHTML(t,key,locked):t.bild?bildTaskHTML(t.bild):'')+TB)+infTipp(locked)}
   if(t.typ==='einordnen')return`<div class="task">${tT(t,I)}</div>${graphHTML(t,I)}${einHTML(t,I,key,locked)}`;
   if(t.typ==='klick')return`<div class="task">${tT(t,I)}</div>${klickHTML(t,I,key,locked)}${locked?'':t.gerade?'<p class="small mut gk-tip gk-tip-p">Tippe auf zwei Gitterpunkte, die auf der Geraden liegen. Die Gerade wird dann gezeichnet. Nochmals tippen löscht einen Punkt.</p>':t.punkte?'<p class="small mut gk-tip gk-tip-p">Tippe auf einen Gitterpunkt, um dort einen Punkt einzutragen. Nochmals tippen löscht ihn.</p>':'<p class="small mut gk-tip">Klick oder tippe auf die Stelle im Diagramm. Bis zum Prüfen kannst du den Punkt noch versetzen.</p>'}`;
-  if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{})+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
+  if(t.typ==='luecke'){prep(t);const sv=LKSEL[key+'|'+t.id]||{};h=`<div class="task">${t._lk.parts.map((p,i)=>tpl(p,I.vals,{}).replace(/\n/g,'<br>')+(i<t._lk.gaps.length?`<select class="lk${sv.wrong?.includes(i)?' bad':''}" id="lk-${esc(key)}-${i}" aria-label="Lücke ${i+1}" ${locked?'disabled':''}><option value="">…</option>${I.lorder[i].map(o=>`<option value="${o}" ${sv.sel?.[i]===o?'selected':''}>${esc(t._lk.gaps[i][o])}</option>`).join('')}</select>`:'')).join('')}</div>`+graphHTML(t,I);return h}
   h=`<div class="task">${tT(t,I)}</div>`+graphHTML(t,I);
   if(isOffen(t))return h+'<p class="small mut">Offene Frage: wird nur in der Schularbeit auf Papier beantwortet und von der Lehrkraft korrigiert.</p>';
   const tv=TVAL[key+'|'+t.id];
@@ -11994,7 +11998,7 @@ function taskBody0(t,I,key,locked,fb,showL){
   return h;
 }
 function fbHTML(fb){if(!fb)return'';const cls=fb.ok?'ok':(fb.near||fb.offen?'warn':'bad');return`<div class="fb ${cls}" role="status"><b>${fb.ok?'Richtig!':fb.offen?'Zwischenstand:':fb.near?'Fast!':'Noch nicht.'}</b>${fb.ok?'':rT(esc(fb.msg))}</div>`}
-const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
+const lkFilled=(t,I,html)=>{prep(t);return t._lk.parts.map((p,i)=>(html?tpl(p,I.vals,{}).replace(/\n/g,'<br>'):tplRaw(p,I.vals,{}))+(i<t._lk.gaps.length?(html?`<span class="lkok">${esc(t._lk.gaps[i][0])}</span>`:t._lk.gaps[i][0]):'')).join('')};
 function lsgHTML(t,I){return`<div class="lsg">${lsgIn(t,I)}</div>`}
 function lsgIn(t,I){return lsgIn0(t,I)+(t?.lsgSkizze?skizzeHTML(t.lsgSkizze,I?.vals,{ERG:I?.ERG}):'')}
 function lsgIn0(t,I){
@@ -31927,8 +31931,8 @@ function qfBild(art){let s='';const NB='\u00a0';
     s+=trTx(X(0)-6,Y(0)-8,'c = 0',{s:12,c:QF_G,a:'end'});
     s+=trTx(175,Y(0)+44,'S liegt in der Mitte zwischen x = 0 und x = 4',{s:12,c:'#333',b:false});
     return s}
-  if(art==='t-zuord'||art==='l-zuord'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['A','B','C','D'];
-    const fs=[[2,-1],[-0.5,3],[0.5,-1],[-2,3]],lo=art==='l-zuord';
+  if(art==='t-zuord'||art==='l-zuord'){const pos=[[4,4],[178,4],[4,160],[178,160]],labs=['1','2','3','4'];
+    const fs=[[2,-1],[-0.5,3],[0.5,0],[-2,-1]],lo=art==='l-zuord';
     pos.forEach((p,i)=>{s+=`<rect x="${p[0]}" y="${p[1]}" width="168" height="150" rx="6" fill="#fff" stroke="#ccc"/>`;
       const F=lfAx({x0:-3,x1:3,y0:-3,y1:4,ux:23,uy:15,ox:p[0]+14,oy:p[1]+142,gx:1,gy:1,lab:false}),X=F.X,Y=F.Y;s+=F.s;
       s+=trTx(X(2),Y(0)+12,'2',{s:10,c:'#555',b:false})+trTx(X(0)-4,Y(1)+4,'1',{s:10,c:'#555',a:'end',b:false});
@@ -33252,8 +33256,8 @@ const BILDER={
  'qf-c':{w:350,h:270,alt:'Drei gleich geformte Parabeln: x² + 2 (rot, Scheitel (0 | 2)), x² (grau gestrichelt, Scheitel (0 | 0)) und x² − 3 (grün, Scheitel (0 | −3)).',svg:()=>qfBild('c')},
  'qf-scheitel':{w:350,h:254,neben:true,alt:'Wasserstrahl h(x) = −0,5 · x² + 2 · x. Nullstellen bei x = 0 und x = 4 (grün), dazwischen in der Mitte die gestrichelte Symmetrieachse x = 2 mit dem Scheitel S = (2 | 2). Unter der x-Achse: von 0 bis 2 und von 2 bis 4 jeweils 2 Einheiten.',svg:()=>qfBild('scheitel')},
  'qf-ueberblick':{w:350,h:280,neben:true,alt:'Überblick: Parabel h(x) = −0,5 · x² + 2 · x, nach unten offen, weil a = −0,5 < 0. Schnittpunkt mit der y-Achse bei c = 0, Nullstellen 0 und 4, Scheitel S = (2 | 2) auf der Symmetrieachse x = 2 genau in der Mitte.',svg:()=>qfBild('ueberblick')},
- 'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln A bis D. A: nach oben offen, schmal, Scheitel (0 | −1). B: nach unten offen, breit, Scheitel (0 | 3). C: nach oben offen, breit, Scheitel (0 | −1). D: nach unten offen, schmal, Scheitel (0 | 3).',svg:()=>qfBild('t-zuord')},
- 'qf-l-zuord':{w:350,h:314,alt:'Lösung: A f(x) = 2 · x² − 1, B f(x) = −0,5 · x² + 3, C f(x) = 0,5 · x² − 1, D f(x) = −2 · x² + 3. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
+ 'qf-t-zuord':{w:350,h:314,alt:'Vier Parabeln 1 bis 4. 1: nach oben offen, schmal, Scheitel (0 | −1). 2: nach unten offen, breit, Scheitel (0 | 3). 3: nach oben offen, breit, Scheitel (0 | 0). 4: nach unten offen, schmal, Scheitel (0 | −1).',svg:()=>qfBild('t-zuord')},
+ 'qf-l-zuord':{w:350,h:314,alt:'Lösung: Parabel 1: f(x) = 2 · x² − 1, Parabel 2: f(x) = −0,5 · x² + 3, Parabel 3: f(x) = 0,5 · x², Parabel 4: f(x) = −2 · x² − 1. Rot der Scheitel (0 | c), grün der Punkt bei x = 1.',svg:()=>qfBild('l-zuord')},
  'qf-t-ablesen':{w:350,h:250,alt:'Graph einer nach unten offenen Parabel f mit Scheitel (0 | 1). Sie geht durch (2 | −1) und (−2 | −1).',svg:()=>qfBild('t-ablesen')},
  'qf-l-ablesen':{w:350,h:250,alt:'Lösung: Scheitel (0 | 1), also c = 1. Der Punkt (2 | −1) liefert a = −0,5.',svg:()=>qfBild('l-ablesen')},
  'qf-t-brunnen':{w:350,h:272,alt:'Wasserstrahl eines Gartenbrunnens: Die Düse ist im Ursprung, der Strahl ist ein Parabelbogen über der x-Achse. Die Achsen sind nicht beschriftet.',svg:()=>qfBild('t-brunnen')},
@@ -35620,7 +35624,7 @@ function skFrage(t, I) {
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
-  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
+  const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I))).replace(/\n/g, '<br>')}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
 }
