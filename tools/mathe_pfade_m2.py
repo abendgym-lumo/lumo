@@ -908,14 +908,16 @@ Vorher: 10 · 10 = 100 m². Nachher: 12 · 8 = 96 m². Es sind 4 m² weni
 > ~ (a + b) · (a − b) = a² − b²
 > In Worten: Summe mal Differenz ist die Differenz der Quadrate. Der mittlere Teil fällt weg.
 
-**Damit rechnest du ohne Taschenrechner:**
+**Berechne (4x + 3) · (4x − 3).**
 
-| Rechnung | [[+]] Trick | [[++]] Ergebnis |
-| 98 · 102 | 100² − 2² | 9 996 |
-| 51² | 50² + 2 · 50 + 1 | 2 601 |
-| 29² | 30² − 2 · 30 + 1 | 841 |""")
+[[Klick]]
 
-A('Übung 2: Binomische Formeln', ['m2-bi2-geruest', 'm2-bi2-serie', 'm2-bi2-kopf', 'm2-bi2-2aus5'])
+Hier ist a = 4x und b = 3:
+
+~ (4x + 3) · (4x − 3) = (4x)² − 3²
+~ = 16x² − 9""")
+
+A('Übung 2: Binomische Formeln', ['m2-bi2-geruest', 'm2-bi2-serie', 'm2-bi2-2aus5'])
 
 T('Zurück: Herausheben', """Bis jetzt wurden Klammern aufgelöst. **Geht es auch umgekehrt?** Mach aus 6x + 15 ein Produkt.
 
@@ -999,10 +1001,10 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-bplus]]
 **Typische Fehler:** (a + b)² = a² + b² schreiben und die Mitte vergessen; bei (a − b)² am Ende −b² schreiben; bei (3x)² nur das x quadrieren; aus einer Summe kürzen; beim Herausheben die 1 vergessen.""")
 
 A('Selbsttest', ['m2-bi-st-2aus5', 'm2-bi-st-luecke', 'm2-bi-st-614', 'm2-bi-st-becken', 'm2-bi-st-platz'])
-PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, Kopfrechentricks, eine Aufgabe aus dem Aufgabenpool.',
+PFADE.append({'id': 'v-m2-binome', 'm': 2, 'v': 2, 'neu': 'Fassung 2: Die zweite und die dritte Formel werden jetzt ausgerechnet statt gezeichnet, die Kopfrechentricks fallen weg. Neu: die drei binomischen Formeln, die erste mit Animation, Herausheben, eine Aufgabe aus dem Aufgabenpool.',
               'titel': 'Klammern und binomische Formeln',
               'beschr': 'Klammer mal Klammer, die drei binomischen Formeln, Herausheben, zurück zum Produkt (AG 1.2, AG 2.1). '
-                        'Auch ohne Taschenrechner. Selbsttest auf Maturaniveau. Etwa 90 Minuten.',
+                        'Selbsttest auf Maturaniveau. Etwa 80 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1864,8 +1866,8 @@ _PK_LISTE = [('potenzen',
   ['m2-pk-rk-einordnen', 'm2-pk-rk-zwischen', 'm2-pk-rk-quadrat', 'm2-pk-rk-zuord', 'm2-pk-rk-2aus5', 'm2-pk-rk-luecke', 'm2-pk-rk-fliesen']),
  ('binome',
   'Klammern und binomische Formeln',
-  'drei Serien (eine ohne Taschenrechner), Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).',
-  ['m2-pk-bi-klammer', 'm2-pk-bi-formeln', 'm2-pk-bi-kopf', 'm2-pk-bi-heraus', 'm2-pk-bi-zuord', 'm2-pk-bi-2aus5', 'm2-pk-bi-foto', 'm2-pk-bi-raum']),
+  'zwei Serien, Herausheben, Foto mit Rand, eine Typ-1-Aufgabe und eine Typ-2-Aufgabe (ein Quadrat wird größer).',
+  ['m2-pk-bi-klammer', 'm2-pk-bi-formeln', 'm2-pk-bi-heraus', 'm2-pk-bi-zuord', 'm2-pk-bi-2aus5', 'm2-pk-bi-foto', 'm2-pk-bi-raum']),
  ('formeln',
   'Formeln umformen und deuten',
   'zwei Serien, Beschleunigung, Fahrenheit und Celsius, Faktoren ablesen, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Windrad).',
