@@ -297,9 +297,9 @@ Du brauchst also nur a, b und c abzulesen, immer mit dem Vorzeichen. a steht vor
 [[Klick]]
 
 | Gleichung | [[+]] rechts 0, geordnet | [[+]] a, b, c |
-| 2x² + 3x − 2 = 0 | passt schon | a = 2, b = 3, c = −2 |
-| 5 − 6x + x² = 0 | x² − 6x + 5 = 0 | a = 1, b = −6, c = 5 |
-| 4x² = 7x − 3 | 4x² − 7x + 3 = 0 | a = 4, b = −7, c = 3 |
+| 2x² + 3x − 2 = 0 | passt schon | a = 2, b = 3, c = −2 |
+| 5 − 6x + x² = 0 | x² − 6x + 5 = 0 | a = 1, b = −6, c = 5 |
+| 4x² = 7x − 3 | 4x² − 7x + 3 = 0 | a = 4, b = −7, c = 3 |
 
 [[Klick]]
 
