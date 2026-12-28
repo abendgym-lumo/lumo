@@ -606,10 +606,11 @@ Klick dich durch:
 
 [[Animation qgergaenz]]
 
-Dieselbe Rechnung ohne Bild:
+Dieselbe Rechnung ohne Bild: Links soll (x + 3)² = x² + 2 · x · 3 + 3² stehen. Das **doppelte Produkt** ist schon da, denn 6x = 2 · x · 3. Es fehlt nur noch 3² = 9:
 
-~ x² + 6x = 16 | + 9
-~ x² + 6x + 9 = 25
+~ x² + 6x = 16
+~ x² + 2 · x · 3 = 16 | + 3²
+~ x² + 2 · x · 3 + 3² = 25
 ~ (x + 3)² = 25
 
 Diese Gleichung hast du schon gelöst: L = {−8; 2}. Das Bild zeigt nur x = 2, weil eine Seitenlänge nie negativ ist. Die Rechnung findet beide Lösungen.
@@ -626,14 +627,16 @@ Vor x² steht 2, das ist kein Quadrat. Multipliziert man mit 4 · 2 = 8, steht d
 
 ~ 2x² + 3x − 2 = 0 | · 8
 ~ 16x² + 24x − 16 = 0 | + 16
-~ 16x² + 24x = 16 | + 9
-~ 16x² + 24x + 9 = 25
+~ 16x² + 24x = 16
+
+Das doppelte Produkt ist 24x = 2 · 4x · 3. Es fehlt also 3² = 9:
+
+~ (4x)² + 2 · 4x · 3 = 16 | + 3²
+~ (4x)² + 2 · 4x · 3 + 3² = 25
 ~ (4x + 3)² = 25 | ±√
 ~ 4x + 3 = ±5 | − 3
 ~ 4x = −3 ± 5 | : 4
 ~ x = [[−3 ± 5 | 4]]
-
-Ergänzt wurde 3² = 9, denn (4x + 3)² = 16x² + 24x + 9.
 
 ~ x₁ = [[−3 − 5 | 4]] = −2
 ~ x₂ = [[−3 + 5 | 4]] = 0,5
@@ -646,7 +649,13 @@ T('Der Beweis', """**Mach dieselben Schritte mit a · x² + b · x + c = 0.** St
 ~ ax² + bx + c = 0 | · 4a
 ~ 4a²x² + 4abx + 4ac = 0 | − 4ac
 ~ 4a²x² + 4abx = −4ac | + b²
-~ 4a²x² + 4abx + b² = b² − 4ac
+
+Warum + b²? Das doppelte Produkt ist 4abx = 2 · 2ax · b, zum vollständigen Quadrat fehlt also noch b²:
+
+~ (2ax)² + 2 · 2ax · b + b² = b² − 4ac
+
+Links steht jetzt ein Quadrat:
+
 ~ (2ax + b)² = b² − 4ac | ±√
 ~ 2ax + b = ±√(b² − 4ac) | − b
 ~ 2ax = −b ± √(b² − 4ac) | : 2a
@@ -663,7 +672,8 @@ Das ist die große Lösungsformel.
 
 **Und die kleine Lösungsformel?** Sie ist der Fall a = 1, b = p und c = q:
 
-~ x = [[−p ± √(p² − 4q) | 2]] = −[[p | 2]] ± √(([[p | 2]])² − q)""")
+~ x = [[−p ± √(p² − 4q) | 2]]
+~ x = −[[p | 2]] ± √(([[p | 2]])² − q)""")
 
 A('Probier es selbst', ['m3-qg4-beweis'])
 
