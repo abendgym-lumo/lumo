@@ -139,12 +139,17 @@
       if (!G || G.locked) { box.removeAttribute('tabindex'); box.removeAttribute('role'); return; }
       if (box.dataset.lz) return;
       box.dataset.lz = '1'; box.tabIndex = 0; box.setAttribute('role', 'application');
+      if (G.t.punkte) { /* patch189: Punkte eintragen */
+        box.setAttribute('aria-roledescription', 'Diagramm zum Eintragen von Punkten');
+        box.setAttribute('aria-label', 'Diagramm. Wähle einen Gitterpunkt mit den Pfeiltasten und trage ihn mit der Leertaste ein. Nochmals Leertaste löscht ihn. Danach Prüfen.');
+        return;
+      }
       box.setAttribute('aria-roledescription', 'Diagramm zum Anklicken');
       box.setAttribute('aria-label', 'Diagramm. Wähle die Stelle mit den Pfeiltasten, mit Umschalt in kleinen Schritten. Danach Prüfen.');
     });
     each('.gk-tip:not([data-lz])', function (p) {
       p.dataset.lz = '1';
-      p.appendChild(document.createTextNode(' Mit der Tastatur: Diagramm mit Tab auswählen und den Punkt mit den Pfeiltasten verschieben.'));
+      p.appendChild(document.createTextNode(p.classList.contains('gk-tip-p') ? ' Mit der Tastatur: Diagramm mit Tab auswählen, Gitterpunkt mit den Pfeiltasten wählen und mit der Leertaste eintragen oder löschen.' : ' Mit der Tastatur: Diagramm mit Tab auswählen und den Punkt mit den Pfeiltasten verschieben.'));
     });
   }
 
@@ -161,6 +166,20 @@
     var box = e.target.closest && e.target.closest('.gk[data-gk]');
     if (!box || e.target !== box || typeof GK === 'undefined') return;
     var id = box.dataset.gk, G = GK[id]; if (!G || G.locked) return;
+    if (G.t.punkte && typeof pkToggle === 'function') { /* patch189: Gitterpunkt wählen, Leertaste/Enter trägt ein oder löscht */
+      var g = G.t.graph, r = G.t.raster || [+g.xstep || 1, +g.ystep || 1];
+      var mx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, my = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0, setz = e.key === ' ' || e.key === 'Enter';
+      if (!mx && !my && !setz) return;
+      e.preventDefault();
+      var c = GKC[id] || [+g.xmin || 0, +g.ymin || 0];
+      if (GKC[id]) c = pkSnap(G.t, [c[0] + mx * r[0], c[1] + my * r[1]]);
+      GKC[id] = c;
+      var neu = setz ? pkToggle(id, c) : null;
+      pkZeig(id);
+      var w = '(' + pkN(c[0]) + ' | ' + pkN(c[1]) + ')';
+      sag(setz ? (neu ? 'Punkt ' + w + ' eingetragen.' : 'Punkt ' + w + ' gelöscht.') : 'Gitterpunkt ' + w + ((TVAL[id] || []).some(function (q) { return pkEq(q, c); }) ? ', schon eingetragen.' : '.'));
+      return;
+    }
     var dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
     if (!dx && !dy) return;
     e.preventDefault();
