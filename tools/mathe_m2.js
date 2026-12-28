@@ -36,10 +36,10 @@
  fe:{0:[['3','2 − 5 ist negativ.'],['7','Beim Dividieren wird subtrahiert.']],1:[['-3','Hochzahlen addieren: 3 + (−1).'],['4','3 + (−1) = 2']],2:[['4','x⁴ steht im Nenner. Oben geschrieben wird die Hochzahl negativ.']],3:[['6','Hochzahlen addieren: −2 + (−3).'],['-1','−2 + (−3) = −5'],['5','Beide Hochzahlen sind negativ.']],4:[['-1','2 − (−3) = 2 + 3']]},
  hint:'Die Regeln gelten auch für negative Hochzahlen.',
  lsg:'2 − 5 = −3\n3 − 1 = 2\nx⁻⁴\n−2 − 3 = −5\n2 − (−3) = 5'},
-{id:'m2-pt2-fehler',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Wer hat recht?',text:'Fünf Leute vereinfachen. Wer hat recht? Probier es mit x = 2 aus.',
+{id:'m2-pt2-fehler',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Wer hat recht?',text:'Fünf Leute vereinfachen. Wer hat recht?',
  opts:['Eva: x³ · x³ = x⁶','Ali: x³ · x³ = x⁹','Mia: x³ + x³ = x⁶','Tom: x³ · x³ = 2x³','Ben: x³ + x² = x⁵'],
  fb:['','Hochzahlen addieren: 3 + 3 = 6.','x³ + x³ sind zwei gleiche Dinge, also 2x³.','2x³ ist x³ + x³, nicht x³ · x³.','Bei plus gibt es keine Regel für die Hochzahlen. Mit x = 2: 8 + 4 = 12, aber 2⁵ = 32.'],
- hint:'Für x = 2 ist x³ = 8.',
+ hint:'Probier es mit x = 2 aus. Für x = 2 ist x³ = 8.',
  lsg:'x³ · x³ = x³⁺³ = x⁶\nProbe mit x = 2: 8 · 8 = 64 und 2⁶ = 64 ✓'},
 /* Übung 3 */
 {id:'m2-pt3-vorzeichen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Potenz einer Potenz mit Minus',text:'Welche Hochzahl kommt heraus? Achte auf das Vorzeichen.',
