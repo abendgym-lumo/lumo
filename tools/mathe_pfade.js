@@ -1817,7 +1817,7 @@
    {
     "typ": "text",
     "titel": "Gleichung zu gegebenen Lösungen",
-    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\n**Probe mit der Formel:** x = [[3 ± √(9 + 40) | 2]] = [[3 ± 7 | 2]], also −2 und 5 ✓\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
+    "text": "**Gib eine quadratische Gleichung an, die genau die Lösungen −2 und 5 hat.**\n\n[[Klick]]\n\nRückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die Lösungen −2 und 5. Ausmultipliziert:\n\n~ (x + 2) · (x − 5) = 0\n~ x² − 5x + 2x − 10 = 0\n~ x² − 3x − 10 = 0\n\nEs gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.\n\n> **Gleichung zu gegebenen Lösungen**\n> Eine quadratische Gleichung mit den Lösungen x₁ und x₂ ist\n> ~ (x − x₁) · (x − x₂) = 0"
    },
    {
     "typ": "aufgaben",

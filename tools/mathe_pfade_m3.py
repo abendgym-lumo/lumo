@@ -546,8 +546,6 @@ Rückwärts mit dem Produkt-Null-Satz: (x + 2) · (x − 5) = 0 hat genau die L�
 ~ x² − 5x + 2x − 10 = 0
 ~ x² − 3x − 10 = 0
 
-**Probe mit der Formel:** x = [[3 ± √(9 + 40) | 2]] = [[3 ± 7 | 2]], also −2 und 5 ✓
-
 Es gibt unendlich viele solche Gleichungen: Multipliziert man beide Seiten mit einer Zahl ungleich 0, ändern sich die Lösungen nicht, zum Beispiel 2x² − 6x − 20 = 0.
 
 > **Gleichung zu gegebenen Lösungen**
