@@ -1039,11 +1039,7 @@ Schau, was mit n der Reihe nach passiert, und geh dann rückwärts:
 
 ~ n = [[90 − 40 | 0,50]] = 100
 
-Der ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**
-
-[[Klick]]
-
-Mit Zahlen: 90 : 0,50 − 40 = 140. Man kann nicht Euro von Kilometern abziehen.""")
+Der ganze Unterschied K − G steht über dem Bruchstrich.""")
 
 A('Übung 1: Nach einer Größe umformen', ['m2-fo1-geruest', 'm2-fo1-terme', 'm2-fo1-zuord', 'm2-fo1-trapez'])
 

@@ -1279,7 +1279,7 @@
    {
     "typ": "text",
     "titel": "Mehrere Schritte",
-    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich. **Warum ist [[K | p]] − G falsch?**\n\n[[Klick]]\n\nMit Zahlen: 90 : 0,50 − 40 = 140. Man kann nicht Euro von Kilometern abziehen."
+    "text": "Ein Mietauto kostet eine Grundgebühr G und p Euro pro Kilometer. Für n Kilometer zahlt man K = p · n + G. **Wie viele Kilometer kann man um K Euro fahren?** Womit fängst du an?\n\n[[Klick]]\n\nSchau, was mit n der Reihe nach passiert, und geh dann rückwärts:\n\n[[Bild fo-kette2]]\n\n[[Klick]]\n\n~ K = p · n + G | − G\n~ K − G = p · n | : p\n~ [[K − G | p]] = n\n\n[[Klick]]\n\n**Probe mit Zahlen:** Grundgebühr 40 €, 0,50 € pro km, bezahlt wurden 90 €.\n\n~ n = [[90 − 40 | 0,50]] = 100\n\nDer ganze Unterschied K − G steht über dem Bruchstrich."
    },
    {
     "typ": "aufgaben",
