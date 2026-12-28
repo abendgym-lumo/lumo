@@ -1966,7 +1966,11 @@ Ja. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. U
 
 [[Klick]]
 
-**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.""")
+**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.
+
+[[Bild mb-paraw]]
+
+~ α + β = 180°""")
 
 A('Übung 3: Vierecke', ['m1-wi3-zuord', 'm1-wi3-para', 'm1-wi3-aussagen', 'm1-wi3-ecke'])
 

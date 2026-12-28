@@ -12861,7 +12861,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vierecke",
-    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°."
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.\n\n[[Bild mb-paraw]]\n\n~ α + β = 180°"
    },
    {
     "typ": "aufgaben",
@@ -32398,6 +32398,7 @@ function gmBild(a){
     return k(130,126)+k(182,48)+gmPz(262,126)+gmPz(262,48)+svgL(15,126,300,126,'#333',2.4)+svgL(15,48,300,48,'#333',2.4)+svgL(102,168,210,6,'#333',2.4)+trTx(30,119,'g',{s:15})+trTx(30,41,'h',{s:15})}
   if(a==='par')return svgL(14,42,150,20,'#333',2.6)+svgL(34,60,170,38,'#333',2.6)+gmPz(100,28)+gmPz(120,46)+trTx(160,20,'g',{s:15})+trTx(181,42,'h',{s:15});
   if(a==='norm')return svgL(14,48,170,48,'#333',2.6)+svgL(80,4,80,64,'#333',2.6)+wRecht([80,48],[170,48],[80,8],{s:18})+trTx(182,53,'h',{s:15})+trTx(94,16,'g',{s:15});
+  if(a==='paraw')return gmP([[24,80],[184,80],[216,12],[56,12]],{w:['α','β','α','β'],wc:[QF_B,QF_O,QF_B,QF_O],wr:26});
   if(a==='wsum')return gmP([[40,118],[262,118],[190,24]],{w:['α','β','γ'],wc:[QF_B,QF_O,QF_G],t:['A','B','C'],wr:30});
   if(a==='dach')return gmP([[30,112],[290,112],[160,21]],{w:['35°','35°','γ'],wc:[QF_B,QF_B,QF_O],wr:32});
   if(a==='dreiecke')return gmP([[22,92],[92,92],[22,22]],{r:[0]})+gmP([[153,92],[217,92],[185,14]],{k:[0,1,1],w:['α','α',''],wr:17})+gmP([[275,92],[357,92],[316,21]],{k:[1,1,1],w:['','',''],wr:17})+trTx(57,113,'rechtwinkelig',{s:12.5})+trTx(185,113,'gleichschenklig',{s:12.5})+trTx(316,113,'gleichseitig',{s:12.5});
@@ -33053,6 +33054,7 @@ const BILDER={
  'mb-hoehe':{w:300,h:136,mw:300,alt:'Dreieck mit den Seiten a, b, c. Die Höhe h geht von der Spitze im rechten Winkel auf die Seite c.',svg:()=>gmBild('hoehe')},
  'gm-hoehe2':{w:290,h:136,alt:'Stumpfwinkeliges Dreieck. Die Höhe h trifft die Verlängerung der Seite c außerhalb des Dreiecks.',svg:()=>gmBild('hoehe2')},
  'gm-hoehe3':{w:300,h:138,alt:'Dreieck A B C mit drei Strecken von C zur Seite AB. Die Strecke p steht im rechten Winkel auf AB. Die Strecke q geht zur Mitte von AB, die Strecke r liegt weiter rechts.',svg:()=>gmBild('hoehe3')},
+ 'mb-paraw':{w:240,h:92,mw:250,alt:'Parallelogramm: Die beiden gegenüberliegenden spitzen Winkel heißen α, die beiden gegenüberliegenden stumpfen Winkel heißen β.',svg:()=>gmBild('paraw')},
  'mb-vierecke':{w:320,h:208,mw:330,alt:'Sechs Vierecke: Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Deltoid. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
  'gm-para':{w:290,h:124,alt:'Parallelogramm mit den Winkeln 70 Grad, β, γ und δ, gegen den Uhrzeigersinn beschriftet.',svg:()=>gmBild('para')},
  'mb-recht':{w:290,h:118,mw:290,alt:'Rechteck mit den Seiten a und b.',svg:()=>gmBild('recht')},
