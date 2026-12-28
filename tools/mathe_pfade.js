@@ -2548,7 +2548,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Sinus, Cosinus und Tangens",
-    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
+    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\n[[Klick]]\n\n> **Kurz und umgeformt**\n> | kurz | umgeformt |\n> | sin α = [[G | H]] | G = H · sin α |\n> | cos α = [[A | H]] | A = H · cos α |\n> | tan α = [[G | A]] | G = A · tan α |\n> Mit G = H · sin α und A = H · cos α zerlegst du eine schräge Strecke in einen senkrechten und einen waagrechten Teil.\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
    },
    {
     "typ": "text",
@@ -2592,8 +2592,7 @@
      "m3-tr2-winkel",
      "m3-tr2-dreieck",
      "m3-tr2-sessellift",
-     "m3-tr2-2aus5",
-     "m3-tr2-luecke"
+     "m3-tr2-2aus5"
     ]
    },
    {

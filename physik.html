@@ -9327,8 +9327,8 @@ function trBild(art){let s='';
   /* Aufgaben-Skizzen ohne Farben (die Farben würden die Lösung verraten) */
   const N3={cak:'#34495e',cgk:'#34495e',chy:'#34495e',wd:3,fill:'rgba(52,73,94,.05)'};
   if(art==='t-abc'){s+=trDr([34,200],[300,40],[300,200],{...N3,ak:'b',gk:'a',hy:'c',wt:'α',wt2:'β',namen:true});s+=trTx(300,226,'γ = 90°',{s:13,c:'#555',a:'end',b:false});return s}
-  if(art==='t-klm'){s+=trDr([34,200],[300,48],[300,200],{...N3,wt:'φ',namen:true,nm:['K','L','M']});return s}
-  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
+  if(art==='t-pqr'){s+=trDr([34,200],[300,48],[300,200],{...N3,ak:'q',gk:'p',hy:'r',wt:'φ',namen:true,nm:['P','Q','R']});return s}
+  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,ak:'d',gk:'e',hy:'f',wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
   if(art==='t-rst'){s+=trDr([60,40],[310,214],[60,214],{...N3,ak:'t',gk:'r',hy:'s',wt:'ρ',namen:true,nm:['R','T','S']});return s}
   return s}
 
@@ -11384,8 +11384,8 @@ const BILDER={
  'tr-bsp-leiterwinkel':{w:350,h:290,neben:true,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
  'tr-beziehung':{w:350,h:235,neben:true,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β.',svg:()=>trBild('beziehung')},
  'tr-t-abc':{w:350,h:236,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel γ bei C. Winkel α bei A, β bei B. Seite a von B nach C, Seite b von A nach C, Seite c von A nach B.',svg:()=>trBild('t-abc')},
- 'tr-t-klm':{w:350,h:230,alt:'Rechtwinkeliges Dreieck KLM mit rechtem Winkel bei M. Der Winkel φ liegt bei K. K und M liegen unten, L liegt rechts oben über M.',svg:()=>trBild('t-klm')},
- 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
+ 'tr-t-pqr':{w:350,h:230,alt:'Rechtwinkeliges Dreieck PQR mit rechtem Winkel bei R. Der Winkel φ liegt bei P. Seite q von P nach R, Seite p von Q nach R, Seite r von P nach Q.',svg:()=>trBild('t-pqr')},
+ 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E. Seite d von E nach F, Seite e von D nach F, Seite f von D nach E.',svg:()=>trBild('t-def')},
  'tr-t-rst':{w:350,h:240,alt:'Rechtwinkeliges Dreieck RST mit rechtem Winkel bei S links unten. R liegt links oben über S, T rechts unten. Der Winkel ρ liegt bei R. Seite r von S nach T, Seite t von R nach S, Seite s von R nach T.',svg:()=>trBild('t-rst')},
  /* M3 Trigonometrie 2 (patch153) */
  'tr2-turm':{w:350,h:260,neben:true,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
@@ -11905,7 +11905,7 @@ const BILDER={
  'mb3-parnormal':{w:300,h:195,mw:300,alt:'Allgemeine Skizze links: Vektor a in blau und der parallele, längere Vektor b gleich r mal a in gelb. Rechts: Vektor a senkrecht nach oben, an seinem Schaft eine waagrechte Kreisscheibe. Drei grüne Vektoren in dieser Scheibe stehen alle normal auf a.',svg:()=>vkMB3('mb3-parnormal')},
  'mb3-param':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t. Gestrichelt der Schatten der Geraden am Boden.',svg:()=>vkMB3('mb3-param')},
  'mb3-zweipunkte':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch die Punkte A und B. Der blaue Vektor AB ist ein Richtungsvektor, er reicht genau von A bis B.',svg:()=>vkMB3('mb3-zweipunkte')},
- 'mb-tr-sct':{w:300,h:180,mw:300,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
+ 'mb-tr-sct':{w:322,h:180,mw:310,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
  'mb-tr-hoehentiefe':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
  'mb-tr-steigung':{w:300,h:175,mw:300,neben:true,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},

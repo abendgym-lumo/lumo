@@ -2205,6 +2205,15 @@ Darum bekommen diese Verhältnisse eigene Namen.
 > ~ cos α = [[Ankathete von α | Hypotenuse]]
 > ~ tan α = [[Gegenkathete von α | Ankathete von α]]
 
+[[Klick]]
+
+> **Kurz und umgeformt**
+> | kurz | umgeformt |
+> | sin α = [[G | H]] | G = H · sin α |
+> | cos α = [[A | H]] | A = H · cos α |
+> | tan α = [[G | A]] | G = A · tan α |
+> Mit G = H · sin α und A = H · cos α zerlegst du eine schräge Strecke in einen senkrechten und einen waagrechten Teil.
+
 Bei der Rolltreppe mit 30° ist also sin 30° = 0,5.
 
 Die Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein.""")
@@ -2318,7 +2327,7 @@ Dividiert man den Satz des Pythagoras durch c², dann entstehen Sinus und Cosinu
 > ~ tan α = [[sin α | cos α]]
 > Die Schreibweise sin²α bedeutet (sin α)².""")
 
-A('Übung 2: Winkel und Zusammenhänge', ['m3-tr2-winkel', 'm3-tr2-dreieck', 'm3-tr2-sessellift', 'm3-tr2-2aus5', 'm3-tr2-luecke'])
+A('Übung 2: Winkel und Zusammenhänge', ['m3-tr2-winkel', 'm3-tr2-dreieck', 'm3-tr2-sessellift', 'm3-tr2-2aus5'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild tr-ueberblick]]
 

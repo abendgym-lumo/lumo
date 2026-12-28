@@ -4606,11 +4606,11 @@ const BANK=[
  {text:'Kerze 2 brennt länger als Kerze 1. Um wie viele Stunden?',f:'4',u:'',tol:0.01,pkt:1,lsg:'Kerze 1: 24 : 1,5 = 16 Stunden, Kerze 2: 18 : 0,9 = 20 Stunden.\nKerze 2 brennt 4 Stunden länger. Die Modelle gelten nur bis 16 bzw. 20 Stunden.',err:[['16','16 Stunden brennt Kerze 1. Gefragt ist der Unterschied: 20 − 16 = 4.'],['20','20 Stunden brennt Kerze 2. Gefragt ist der Unterschied: 20 − 16 = 4.']]}],
  hint:'Länge = Länge zu Beginn − Abbrand pro Stunde · t. Gleich lang heißt gleichsetzen.'},
 /* --- Trigonometrie 1: Sinus, Cosinus und Tangens (v-m3-tr-grund), Johannes 27.12.2026, 11:31 (AG 4.1). Lösungsskizzen: Ankathete blau, Gegenkathete rot, Hypotenuse grün --- */
-{id:'m3-tr1-namen',typ:'zuord',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Seitenverhältnisse zuordnen',text:'Im abgebildeten Dreieck KLM ist der Winkel bei M ein rechter Winkel. Ordne den beiden Ausdrücken jeweils das passende Seitenverhältnis aus A bis D zu.',bild:'tr-t-klm',
- paare:[['sin φ','[[LM | KL]]'],['tan φ','[[LM | KM]]']],extra:['[[KM | KL]]','[[KM | LM]]'],
+{id:'m3-tr1-namen',typ:'zuord',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Seitenverhältnisse zuordnen',text:'Im abgebildeten Dreieck PQR ist der Winkel bei R ein rechter Winkel. Ordne den beiden Ausdrücken jeweils das passende Seitenverhältnis aus A bis D zu.',bild:'tr-t-pqr',
+ paare:[['sin φ','[[p | r]]'],['tan φ','[[p | q]]']],extra:['[[q | r]]','[[q | p]]'],
  hint:'Die Hypotenuse liegt gegenüber vom rechten Winkel. Welche Seite liegt dem Winkel φ gegenüber?',
- lsgSkizze:{alt:'Skizze: Dreieck KLM mit rechtem Winkel bei M. KM ist die Ankathete von φ (blau), LM die Gegenkathete von φ (rot), KL die Hypotenuse (grün).',pkt:{K:[0,0],M:[9,0],L:[9,5.2]},flaeche:[{p:['K','M','L']}],linien:[{von:'K',bis:'M',farbe:'#1f4e9e',t:'Ankathete von φ'},{von:'M',bis:'L',farbe:'#c0392b',t:'Gegenkathete'},{von:'K',bis:'L',farbe:'#1e8449',t:'Hypotenuse'}],recht:[{p:'M',a:'K',b:'L'}],winkel:[{p:'K',a:'M',b:'L',t:'φ',r:60}],namen:['K','L','M'],pad:[34,140,44,40]},
- lsg:'Hypotenuse: KL (gegenüber vom rechten Winkel bei M)\nGegenkathete von φ: LM, Ankathete von φ: KM\nsin φ = [[LM | KL]], tan φ = [[LM | KM]]\n[[KM | KL]] wäre cos φ.'},
+ lsgSkizze:{alt:'Skizze: Dreieck PQR mit rechtem Winkel bei R. q ist die Ankathete von φ (blau), p die Gegenkathete von φ (rot), r die Hypotenuse (grün).',pkt:{P:[0,0],R:[9,0],Q:[9,5.2]},flaeche:[{p:['P','R','Q']}],linien:[{von:'P',bis:'R',farbe:'#1f4e9e',t:'q (Ankathete)'},{von:'R',bis:'Q',farbe:'#c0392b',t:'p (Gegenkathete)'},{von:'P',bis:'Q',farbe:'#1e8449',t:'r (Hypotenuse)'}],recht:[{p:'R',a:'P',b:'Q'}],winkel:[{p:'P',a:'R',b:'Q',t:'φ',r:60}],namen:['P','Q','R'],pad:[34,140,44,40]},
+ lsg:'Hypotenuse: r (gegenüber vom rechten Winkel bei R)\nGegenkathete von φ: p, Ankathete von φ: q\nsin φ = [[p | r]], tan φ = [[p | q]]\n[[q | r]] wäre cos φ.'},
 {id:'m3-tr1-seiten',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Fehlende Seiten',text:'Im rechtwinkeligen Dreieck ABC ist γ = 90° (siehe Skizze). Berechne jeweils die gesuchte Seite in cm. Runde auf zwei Nachkommastellen.',bild:'tr-t-abc',
  tab:[['gegeben → gesucht','Ergebnis in cm'],['c = 8 cm, α = 40° → a','?5.1423'],['c = 8 cm, α = 40° → b','?6.1284'],['a = 5 cm, α = 25° → b','?10.7225'],['a = 5 cm, α = 25° → c','?11.8310']],gen:[0.006,0.006,0.006,0.006],
  fb:['a ist die Gegenkathete von α: a = c · sin α = 8 · sin 40°.','b ist die Ankathete von α: b = c · cos α = 8 · cos 40°.','tan α = [[a | b]], also b = [[a | tan α]] = [[5 | tan 25°]].','sin α = [[a | c]], also c = [[a | sin α]] = [[5 | sin 25°]].'],
@@ -4618,7 +4618,7 @@ const BANK=[
  hint:'Schau vom Winkel α aus: a ist die Gegenkathete, b die Ankathete, c die Hypotenuse.',
  lsg:'sin 40° = [[a | 8]] | · 8\na = 8 · sin 40° ≈ 5,14\ncos 40° = [[b | 8]] | · 8\nb = 8 · cos 40° ≈ 6,13\ntan 25° = [[5 | b]] | · b\nb · tan 25° = 5 | : tan 25°\nb = [[5 | tan 25°]] ≈ 10,72\nsin 25° = [[5 | c]] | · c\nc · sin 25° = 5 | : sin 25°\nc = [[5 | sin 25°]] ≈ 11,83'},
 {id:'m3-tr1-buch',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Rampe: von Zahlen zu Buchstaben',text:'Eine Rampe steigt unter 30° an, es gilt sin 30° = 0,5. Berechne die Höhe h für die Rampenlängen s = 9 m, s = 14 m und s = u. Berechne auch die Rampenlänge s für die Höhen h = 3 m und h = w.',
- formel:true,fluss:true,tab:[['s = 9: h =','?4,5'],['s = 14: h =','?7'],['s = u: h =','?T:u:u/2§[[u | 2]]'],['h = 3: s =','?6'],['h = w: s =','?T:w:2*w§2w']],gen:0,
+ formel:true,tab:[['s = 9:  ','h =','?4,5'],['s = 14:  ','h =','?7'],['s = u:  ','h =','?T:u:u/2§[[u | 2]]'],['h = 3:  ','s =','?6'],['h = w:  ','s =','?T:w:2*w§2w']],gen:0,
  fb:['sin 30° = [[h | 9]], also h = 9 · 0,5.','sin 30° = [[h | 14]], also h = 14 · 0,5.','Rechne mit u wie mit einer Zahl: h = u · 0,5.','sin 30° = [[3 | s]], also s = [[3 | 0,5]].','Rechne mit w wie mit einer Zahl: s = [[w | 0,5]].'],
  fe:{0:[['18','Die Rampe ist die Hypotenuse, die Höhe ist kürzer: h = 9 · 0,5.']],1:[['28','Die Rampe ist die Hypotenuse, die Höhe ist kürzer: h = 14 · 0,5.']],2:[['2*u','Die Höhe ist kürzer als die Rampe: h = u · 0,5.']],3:[['1.5','Hier steht s im Nenner: s = [[3 | 0,5]].']],4:[['w/2','Hier steht s im Nenner: s = [[w | 0,5]].']]},
  hint:'Die Rampe ist die Hypotenuse, die Höhe ist die Gegenkathete von 30°.',
@@ -4664,15 +4664,15 @@ const BANK=[
  fb:['Die Gegenkathete von α ist die Ankathete von β.','sin α = [[a | c]] und cos α = [[b | c]]. Beim Dividieren kürzt sich c, es bleibt [[a | b]] = tan α.','Es gilt sin²α + cos²α = 1, ohne Quadrate nicht. Beispiel α = 45°: 0,71 + 0,71 ≈ 1,41.','Das stimmt nur, wenn α = β = 45° ist.','Das ist der Kehrwert [[1 | tan α]].'],
  hint:'Zeichne ein Dreieck und schreib alle Verhältnisse mit a, b und c auf.',
  lsg:'sin α = [[a | c]] = cos β, weil a die Gegenkathete von α und die Ankathete von β ist.\n[[sin α | cos α]]: Zähler [[a | c]] und Nenner [[b | c]] haben beide c im Nenner. c kürzt sich, es bleibt [[a | b]] = tan α.'},
-{id:'m3-tr2-luecke',typ:'luecke',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Wenn der Winkel wächst',text:'Wird ein spitzer Winkel α größer, dann wird sin α {{größer|kleiner|gleich groß}} und cos α {{kleiner|größer|gleich groß}}.',
+{id:'m3-tr2-luecke',typ:'luecke',nurTest:true,m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Wenn der Winkel wächst',text:'Wird ein spitzer Winkel α größer, dann wird sin α {{größer|kleiner|gleich groß}} und cos α {{kleiner|größer|gleich groß}}.',
  fb:['Bei gleicher Hypotenuse wird die Gegenkathete länger, wenn α wächst: sin 30° = 0,5, sin 60° ≈ 0,87.','Die Ankathete wird kürzer: cos 30° ≈ 0,87, cos 60° = 0,5.'],
  hint:'Denk an die Rolltreppe: Was passiert mit der Höhe h und dem waagrechten Weg x bei gleicher Strecke s, wenn sie steiler wird?',
  lsg:'sin α wird größer, cos α wird kleiner.\nBeispiel: sin 30° = 0,5 < sin 60° ≈ 0,87 und cos 30° ≈ 0,87 > cos 60° = 0,5.'},
 {id:'m3-tr-st-zuord',typ:'zuord',m:3,th:'Trigonometrie',stufe:'matura',format:'typ1',gk:'AG 4.1',ti:'Der Winkel oben',text:'Im abgebildeten Dreieck DEF ist der Winkel bei F ein rechter Winkel. Ordne den beiden Ausdrücken jeweils das passende Seitenverhältnis aus A bis D zu.',bild:'tr-t-def',
- paare:[['sin ε','[[DF | DE]]'],['cos ε','[[EF | DE]]']],extra:['[[DF | EF]]','[[EF | DF]]'],
+ paare:[['sin ε','[[e | f]]'],['cos ε','[[d | f]]']],extra:['[[e | d]]','[[d | e]]'],
  hint:'Schau vom Winkel ε bei E aus. Welche Seite liegt ε gegenüber, welche liegt an ε an?',
- lsgSkizze:{alt:'Skizze: Dreieck DEF mit rechtem Winkel bei F. Vom Winkel ε bei E aus: EF ist die Ankathete (blau), DF die Gegenkathete (rot), DE die Hypotenuse (grün).',pkt:{D:[0,0],F:[8,0],E:[8,7]},flaeche:[{p:['D','F','E']}],linien:[{von:'E',bis:'F',farbe:'#1f4e9e',t:'Ankathete von ε'},{von:'D',bis:'F',farbe:'#c0392b',t:'Gegenkathete von ε'},{von:'D',bis:'E',farbe:'#1e8449',t:'Hypotenuse'}],recht:[{p:'F',a:'D',b:'E'}],winkel:[{p:'E',a:'D',b:'F',t:'ε',r:56}],namen:['D','E','F'],pad:[34,150,50,40]},
- lsg:'Hypotenuse: DE (gegenüber vom rechten Winkel bei F)\nVom Winkel ε bei E aus: Gegenkathete DF, Ankathete EF\nsin ε = [[DF | DE]], cos ε = [[EF | DE]]\n[[DF | EF]] wäre tan ε.'},
+ lsgSkizze:{alt:'Skizze: Dreieck DEF mit rechtem Winkel bei F. Vom Winkel ε bei E aus: d ist die Ankathete (blau), e die Gegenkathete (rot), f die Hypotenuse (grün).',pkt:{D:[0,0],F:[8,0],E:[8,7]},flaeche:[{p:['D','F','E']}],linien:[{von:'E',bis:'F',farbe:'#1f4e9e',t:'d (Ankathete)'},{von:'D',bis:'F',farbe:'#c0392b',t:'e (Gegenkathete)'},{von:'D',bis:'E',farbe:'#1e8449',t:'f (Hypotenuse)'}],recht:[{p:'F',a:'D',b:'E'}],winkel:[{p:'E',a:'D',b:'F',t:'ε',r:56}],namen:['D','E','F'],pad:[34,150,50,40]},
+ lsg:'Hypotenuse: f (gegenüber vom rechten Winkel bei F)\nVom Winkel ε bei E aus: Gegenkathete e, Ankathete d\nsin ε = [[e | f]], cos ε = [[d | f]]\n[[e | d]] wäre tan ε.'},
 {id:'m3-tr-st-dreieck',typ:'teile',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Dreieck aus Hypotenuse und Winkel',
  text:'Im rechtwinkeligen Dreieck ABC (γ = 90°) ist c = 12 cm und α = 28°.',teile:[
  {text:'Wie lang ist a (in cm)? Runde auf zwei Nachkommastellen.',f:'5.63366',u:'',tol:0.001,pkt:1,lsg:'a = 12 · sin 28° ≈ 5,63 cm',err:[['10.5954','Das ist b. Die Seite a liegt α gegenüber: a = 12 · sin 28°.']]},
@@ -4684,7 +4684,7 @@ const BANK=[
  opts:['ρ = tan⁻¹([[r | t]])','ρ = tan⁻¹([[t | r]])','ρ = sin⁻¹([[r | t]])','ρ = cos⁻¹([[r | t]])','ρ = sin⁻¹([[t | r]])'],
  fb:['','Das ist der Winkel bei T: Von T aus ist t die Gegenkathete.','r und t sind beide Katheten. Beim Sinus steht die Hypotenuse s im Nenner.','Beim Cosinus steht die Hypotenuse s im Nenner, nicht t.','Im Nenner müsste die Hypotenuse s stehen.'],
  hint:'Welche Seite liegt ρ gegenüber, welche liegt an ρ an? Die Hypotenuse s ist nicht bekannt.',
- lsg:'Vom Winkel ρ bei R aus ist r = ST die Gegenkathete und t = RS die Ankathete.\ntan ρ = [[r | t]], also ρ = tan⁻¹([[r | t]]).'},
+ lsg:'Vom Winkel ρ bei R aus ist r die Gegenkathete und t die Ankathete.\ntan ρ = [[r | t]], also ρ = tan⁻¹([[r | t]]).'},
 {id:'m3-tr-st-rolltreppe',typ:'teile',m:3,th:'Trigonometrie',stufe:'matura',format:'typ2',gk:'AG 4.1',ti:'Rolltreppe in der U-Bahn',
  text:'In einer U-Bahn-Station verbindet eine Rolltreppe zwei Ebenen mit 7,5 m Höhenunterschied. Sie steigt unter einem Winkel von 30° an.',teile:[
  {text:'Wie lang ist die Rolltreppe (in m)?',f:'15',u:'',tol:0.001,pkt:1,lsg:'sin 30° = [[7,5 | s]] | · s\ns · sin 30° = 7,5 | : sin 30°\ns = [[7,5 | sin 30°]] = 15',err:[['3.75','Du hast 7,5 · sin 30° gerechnet. Die Länge der Rolltreppe ist die Hypotenuse, sie steht im Nenner: s = [[7,5 | sin 30°]].']]},
@@ -4879,10 +4879,10 @@ const BANK=[
  lsgSkizze:{alt:'Skizze: Schnur 80 m (grün) von der Hand H zum Drachen D, Höhe über der Hand (rot), waagrechter Abstand (blau), Winkel 55° bei H.',pkt:{H:[0,0],F:[4.59,0],D:[4.59,6.55]},flaeche:[{p:['H','F','D']}],linien:[{von:'H',bis:'F',farbe:'#1f4e9e',t:'x = ?'},{von:'F',bis:'D',farbe:'#c0392b',t:'h = ?'},{von:'H',bis:'D',farbe:'#1e8449',t:'80 m'}],recht:[{p:'F',a:'H',b:'D'}],winkel:[{p:'H',a:'F',b:'D',t:'55°',r:60}],namen:['H','D'],unter:'Bis zum Boden kommen noch 1,2 m dazu.'}},
 {id:'m3-pk-tr2-fluss',typ:'teile',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Breite eines Flusses',
  text:'Um die Breite eines Flusses zu bestimmen, steckt man am Ufer einen Pflock P genau gegenüber einem Baum B am anderen Ufer. Dann geht man 50 m am Ufer entlang, im rechten Winkel zur Strecke PB, bis zum Punkt Q. Dort misst man den Winkel zwischen QP und QB: 38°.',teile:[
- {text:'Wie breit ist der Fluss (in m)? Runde auf eine Nachkommastelle.',f:'39.0643',u:'',tol:0.0013,pkt:1,lsg:'tan 38° = [[PB | 50]] ⇒ PB = 50 · tan 38° ≈ 39,1 m',err:[['30.7831','Du hast 50 · sin 38° gerechnet. Die 50 m sind die Ankathete von 38°: PB = 50 · tan 38°.'],['63.997','Du hast [[50 | tan 38°]] gerechnet. Die Breite ist die Gegenkathete von 38°: PB = 50 · tan 38°.']]},
- {text:'Wie weit ist Q vom Baum entfernt (in m)? Runde auf eine Nachkommastelle.',f:'63.4509',u:'',tol:0.0008,pkt:1,lsg:'cos 38° = [[50 | QB]] ⇒ QB = [[50 | cos 38°]] ≈ 63,5 m'}],
- hint:'Bei P ist ein rechter Winkel. Vom Winkel 38° bei Q aus: PQ ist die Ankathete, PB die Gegenkathete.',
- lsgSkizze:{alt:'Skizze: rechter Winkel bei P, PQ = 50 m am Ufer (blau), Flussbreite PB (rot), QB (grün), Winkel 38° bei Q.',pkt:{P:[0,0],Q:[5,0],B:[0,3.9]},flaeche:[{p:['P','Q','B']}],linien:[{von:'P',bis:'Q',farbe:'#1f4e9e',t:'50 m'},{von:'P',bis:'B',farbe:'#c0392b',t:'Breite?'},{von:'Q',bis:'B',farbe:'#1e8449'}],recht:[{p:'P',a:'Q',b:'B'}],winkel:[{p:'Q',a:'P',b:'B',t:'38°',r:60}],namen:['P','Q','B']}},
+ {text:'Wie breit ist der Fluss (in m)? Runde auf eine Nachkommastelle.',f:'39.0643',u:'',tol:0.0013,pkt:1,lsg:'b … Breite des Flusses\ntan 38° = [[b | 50]] ⇒ b = 50 · tan 38° ≈ 39,1 m',err:[['30.7831','Du hast 50 · sin 38° gerechnet. Die 50 m sind die Ankathete von 38°: b = 50 · tan 38°.'],['63.997','Du hast [[50 | tan 38°]] gerechnet. Die Breite ist die Gegenkathete von 38°: b = 50 · tan 38°.']]},
+ {text:'Wie weit ist Q vom Baum entfernt (in m)? Runde auf eine Nachkommastelle.',f:'63.4509',u:'',tol:0.0008,pkt:1,lsg:'d … Entfernung von Q zum Baum\ncos 38° = [[50 | d]] ⇒ d = [[50 | cos 38°]] ≈ 63,5 m'}],
+ hint:'Bei P ist ein rechter Winkel. Vom Winkel 38° bei Q aus: Die 50 m sind die Ankathete, die Breite ist die Gegenkathete.',
+ lsgSkizze:{alt:'Skizze: rechter Winkel bei P, PQ = 50 m am Ufer (blau), Flussbreite b (rot), Entfernung d (grün), Winkel 38° bei Q.',pkt:{P:[0,0],Q:[5,0],B:[0,3.9]},flaeche:[{p:['P','Q','B']}],linien:[{von:'P',bis:'Q',farbe:'#1f4e9e',t:'50 m'},{von:'P',bis:'B',farbe:'#c0392b',t:'b = ?'},{von:'Q',bis:'B',farbe:'#1e8449',t:'d = ?'}],recht:[{p:'P',a:'Q',b:'B'}],winkel:[{p:'Q',a:'P',b:'B',t:'38°',r:60}],namen:['P','Q','B']}},
 {id:'m3-pk-tr2-steigung',typ:'tabelle',m:3,th:'Trigonometrie',stufe:'training',gk:'AG 4.1',ti:'Steigungen umrechnen',text:'Ergänze die Tabelle. Runde jeweils auf eine Nachkommastelle.',
  tab:[['gegeben → gesucht','Ergebnis'],['6 % → α in Grad','?3.434'],['18 % → α in Grad','?10.204'],['α = 3° → Steigung in %','?5.241'],['α = 20° → Steigung in %','?36.397']],gen:[0.06,0.06,0.06,0.06],
  fb:['tan α = 0,06 ⇒ α = tan⁻¹(0,06)','tan α = 0,18 ⇒ α = tan⁻¹(0,18)','tan 3° ≈ 0,0524, also etwa 5,2 %','tan 20° ≈ 0,364, also etwa 36,4 %'],
@@ -14988,7 +14988,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Allgemein: Sinus, Cosinus und Tangens",
-    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
+    "text": "**Warum hängt das Verhältnis [[h | s]] nur vom Winkel ab?**\n\n[[Klick]]\n\n[[Bild tr-aehnlich]]\n\nAlle rechtwinkeligen Dreiecke mit demselben Winkel α haben dieselbe Form, sie sind nur verschieden groß. Solche Dreiecke heißen **ähnlich**. Ihre Seitenverhältnisse sind gleich:\n\n~ [[2 | 4]] = [[4 | 8]] = [[6 | 12]] = 0,5\n\nDarum bekommen diese Verhältnisse eigene Namen.\n\n[[Klick]]\n\n> **Sinus, Cosinus und Tangens**\n> [[Bild mb-tr-sct]]\n> ~ sin α = [[Gegenkathete von α | Hypotenuse]]\n> ~ cos α = [[Ankathete von α | Hypotenuse]]\n> ~ tan α = [[Gegenkathete von α | Ankathete von α]]\n\n[[Klick]]\n\n> **Kurz und umgeformt**\n> | kurz | umgeformt |\n> | sin α = [[G | H]] | G = H · sin α |\n> | cos α = [[A | H]] | A = H · cos α |\n> | tan α = [[G | A]] | G = A · tan α |\n> Mit G = H · sin α und A = H · cos α zerlegst du eine schräge Strecke in einen senkrechten und einen waagrechten Teil.\n\nBei der Rolltreppe mit 30° ist also sin 30° = 0,5.\n\nDie Hypotenuse ist die längste Seite. Darum liegen sin α und cos α zwischen 0 und 1. Der Tangens kann auch größer als 1 sein."
    },
    {
     "typ": "text",
@@ -15032,8 +15032,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m3-tr2-winkel",
      "m3-tr2-dreieck",
      "m3-tr2-sessellift",
-     "m3-tr2-2aus5",
-     "m3-tr2-luecke"
+     "m3-tr2-2aus5"
     ]
    },
    {
@@ -31286,8 +31285,8 @@ function trBild(art){let s='';
   /* Aufgaben-Skizzen ohne Farben (die Farben würden die Lösung verraten) */
   const N3={cak:'#34495e',cgk:'#34495e',chy:'#34495e',wd:3,fill:'rgba(52,73,94,.05)'};
   if(art==='t-abc'){s+=trDr([34,200],[300,40],[300,200],{...N3,ak:'b',gk:'a',hy:'c',wt:'α',wt2:'β',namen:true});s+=trTx(300,226,'γ = 90°',{s:13,c:'#555',a:'end',b:false});return s}
-  if(art==='t-klm'){s+=trDr([34,200],[300,48],[300,200],{...N3,wt:'φ',namen:true,nm:['K','L','M']});return s}
-  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
+  if(art==='t-pqr'){s+=trDr([34,200],[300,48],[300,200],{...N3,ak:'q',gk:'p',hy:'r',wt:'φ',namen:true,nm:['P','Q','R']});return s}
+  if(art==='t-def'){s+=trDr([40,214],[230,30],[230,214],{...N3,ak:'d',gk:'e',hy:'f',wo:'B',wt:'ε',namen:true,nm:['D','E','F']});return s}
   if(art==='t-rst'){s+=trDr([60,40],[310,214],[60,214],{...N3,ak:'t',gk:'r',hy:'s',wt:'ρ',namen:true,nm:['R','T','S']});return s}
   return s}
 
@@ -33343,8 +33342,8 @@ const BILDER={
  'tr-bsp-leiterwinkel':{w:350,h:290,neben:true,alt:'Eine 5 m lange Leiter lehnt an einer Wand, ihr Fuß steht 1,5 m von der Wand entfernt. Gesucht ist der Winkel α zwischen Leiter und Boden.',svg:()=>trBild('bsp-leiterwinkel')},
  'tr-beziehung':{w:350,h:235,neben:true,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel bei C, Winkel α bei A und β bei B. Die Seite a ist Gegenkathete von α und Ankathete von β.',svg:()=>trBild('beziehung')},
  'tr-t-abc':{w:350,h:236,alt:'Rechtwinkeliges Dreieck ABC mit rechtem Winkel γ bei C. Winkel α bei A, β bei B. Seite a von B nach C, Seite b von A nach C, Seite c von A nach B.',svg:()=>trBild('t-abc')},
- 'tr-t-klm':{w:350,h:230,alt:'Rechtwinkeliges Dreieck KLM mit rechtem Winkel bei M. Der Winkel φ liegt bei K. K und M liegen unten, L liegt rechts oben über M.',svg:()=>trBild('t-klm')},
- 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E.',svg:()=>trBild('t-def')},
+ 'tr-t-pqr':{w:350,h:230,alt:'Rechtwinkeliges Dreieck PQR mit rechtem Winkel bei R. Der Winkel φ liegt bei P. Seite q von P nach R, Seite p von Q nach R, Seite r von P nach Q.',svg:()=>trBild('t-pqr')},
+ 'tr-t-def':{w:350,h:240,alt:'Rechtwinkeliges Dreieck DEF mit rechtem Winkel bei F. D liegt links unten, F rechts unten, E rechts oben über F. Der Winkel ε liegt oben bei E. Seite d von E nach F, Seite e von D nach F, Seite f von D nach E.',svg:()=>trBild('t-def')},
  'tr-t-rst':{w:350,h:240,alt:'Rechtwinkeliges Dreieck RST mit rechtem Winkel bei S links unten. R liegt links oben über S, T rechts unten. Der Winkel ρ liegt bei R. Seite r von S nach T, Seite t von R nach S, Seite s von R nach T.',svg:()=>trBild('t-rst')},
  /* M3 Trigonometrie 2 (patch153) */
  'tr2-turm':{w:350,h:260,neben:true,alt:'Ein Messgerät auf einem Stativ in 1,6 m Höhe steht 50 m von einem Kirchturm entfernt. Die Blickrichtung zur Turmspitze schließt mit der Waagrechten den Winkel 38,7 Grad ein. Gesucht ist die Höhe des Turms.',svg:()=>trBild2('turm')},
@@ -33864,7 +33863,7 @@ const BILDER={
  'mb3-parnormal':{w:300,h:195,mw:300,alt:'Allgemeine Skizze links: Vektor a in blau und der parallele, längere Vektor b gleich r mal a in gelb. Rechts: Vektor a senkrecht nach oben, an seinem Schaft eine waagrechte Kreisscheibe. Drei grüne Vektoren in dieser Scheibe stehen alle normal auf a.',svg:()=>vkMB3('mb3-parnormal')},
  'mb3-param':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch den Punkt P mit dem blauen Richtungsvektor r. Kreise markieren weitere Punkte der Geraden für andere Werte von t. Gestrichelt der Schatten der Geraden am Boden.',svg:()=>vkMB3('mb3-param')},
  'mb3-zweipunkte':{w:300,h:195,mw:300,alt:'Allgemeine Skizze: Gerade g im Raum durch die Punkte A und B. Der blaue Vektor AB ist ein Richtungsvektor, er reicht genau von A bis B.',svg:()=>vkMB3('mb3-zweipunkte')},
- 'mb-tr-sct':{w:300,h:180,mw:300,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
+ 'mb-tr-sct':{w:322,h:180,mw:310,neben:true,alt:'Allgemeine Skizze: rechtwinkeliges Dreieck mit dem Winkel α unten links. Die Ankathete von α liegt unten (blau), die Gegenkathete von α rechts gegenüber (rot), die Hypotenuse gegenüber vom rechten Winkel (grün).',svg:()=>trMB('mb-tr-sct')},
  'mb-tr-hoehentiefe':{w:300,h:185,mw:300,neben:true,alt:'Allgemeine Skizze: Ein Punkt unten am Boden und ein Punkt oben auf einem Turm sind durch die grüne Blicklinie verbunden. Unten liegt der Höhenwinkel zwischen der waagrechten Linie und der Blicklinie nach oben, oben der Tiefenwinkel zwischen der waagrechten Linie und der Blicklinie nach unten. Beide sind gleich groß.',svg:()=>trMB('mb-tr-hoehentiefe')},
  'mb-tr-steigung':{w:300,h:175,mw:300,neben:true,alt:'Allgemeine Skizze: Steigungsdreieck einer Straße. Unten die waagrechte Strecke (blau), rechts der Höhenunterschied (rot), dazwischen der rechte Winkel. Der Steigungswinkel α liegt unten zwischen der Waagrechten und der Straße.',svg:()=>trMB('mb-tr-steigung')},
  'mb-tr-figuren':{w:300,h:155,mw:300,alt:'Allgemeine Skizze: Drei Figuren mit rot gestrichelten Hilfslinien. Gleichschenkeliges Dreieck mit der Höhe, Raute mit den beiden Diagonalen, gleichschenkeliges Trapez mit zwei Höhen. Jeweils ist ein rechtwinkeliges Teildreieck blau gefärbt.',svg:()=>trMB('mb-tr-figuren')},
