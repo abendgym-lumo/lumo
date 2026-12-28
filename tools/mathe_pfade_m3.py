@@ -500,7 +500,7 @@ Für die Anzahl der Lösungen reicht das Vorzeichen von D.
 
 Dann ist a · c negativ, und aus − 4ac wird eine Addition: D = 7² − 4 · 3 · (−2) = 49 + 24 = 73. Zu b² kommt also immer etwas Positives dazu, darum ist D > 0.""")
 
-A('Übung 1: Diskriminante', ['m3-qg3-d', 'm3-qg3-serie', 'm3-qg3-mc'])
+A('Übung 1: Diskriminante', ['m3-qg3-d', 'm3-qg3-mc'])
 
 T('Gleichungen mit Parameter', """**Mit welcher Geschwindigkeit v muss Mia werfen, damit der Ball genau 20 m hoch kommt?** Für die Höhe gilt dann h ≈ v · t − 5 · t².
 

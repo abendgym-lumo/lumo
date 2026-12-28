@@ -1806,7 +1806,6 @@
     "titel": "Übung 1: Diskriminante",
     "aufgaben": [
      "m3-qg3-d",
-     "m3-qg3-serie",
      "m3-qg3-mc"
     ]
    },
