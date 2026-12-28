@@ -32138,8 +32138,8 @@ function gzBild(art){let s='';
   if(art==='gerade'){const u=17,ox=172,y=74,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
     [[-8,QF_O],[-3,QF_B],[3,QF_B]].forEach(([x,c])=>s+=`<circle cx="${X(x)}" cy="${y}" r="6" fill="${c}"/>`);
     s+=trTx(X(-8),y+24,'−8',{s:12,c:QF_O});s+=trTx(X(-3),y+24,'−3',{s:12,c:QF_B})+trTx(X(3),y+24,'3',{s:12,c:QF_B});
-    s+=gzPfeil(X(0),X(-3),y-20,QF_B)+gzPfeil(X(0),X(3),y-20,QF_B)+trTx(X(-1.5),y-30,'3',{s:13,c:QF_B})+trTx(X(1.5),y-30,'3',{s:13,c:QF_B});
-    s+=gzPfeil(X(0),X(-8),y-48,QF_O)+trTx(X(-4),y-57,'8',{s:13,c:QF_O});
+    const gA=(z,h,c,t)=>{const x=X(0)+(z<0?-4:4);return svgL(x,h-7,x,h+7,c,3)+gzPfeil(x,X(z),h,c)+trTx((x+X(z))/2,h-10,t,{s:13,c})};
+    s+=svgL(X(0),y-58,X(0),y-8,'#777',1.4,'4 3')+gA(-3,y-20,QF_B,'3')+gA(3,y-20,QF_B,'3')+gA(-8,y-48,QF_O,'8');
     s+=trTx(X(-6),y+48,'← wird kleiner',{s:12,c:'#555',b:false})+trTx(X(6),y+48,'wird größer →',{s:12,c:'#555',b:false});return s}
   if(art==='thermo'){const Y=t=>112-t*11,x=110;s+=`<rect x="${x-9}" y="${Y(6)-8}" width="18" height="${Y(-9)-Y(6)+16}" rx="9" fill="#fff" stroke="#888" stroke-width="1.5"/>`;
     for(let t=-8;t<=6;t+=2)s+=svgL(x+9,Y(t),x+15,Y(t),'#666',1.2)+trTx(x+38,Y(t)+4,abZ(t)+' °C',{s:11,c:t===0?'#222':'#666',b:t===0});
