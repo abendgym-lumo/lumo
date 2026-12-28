@@ -99,8 +99,8 @@
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 5,
+  "neu": "Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -112,7 +112,7 @@
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = [[7 200 | 4]]\n~ = 1 800\n\nMit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40."
    },
    {
     "typ": "text",
@@ -125,6 +125,7 @@
     "aufgaben": [
      "m1-br1-kuerzen",
      "m1-br1-zwoelftel",
+     "m1-br1-von",
      "m1-br1-teil",
      "m1-br1-luecke"
     ]
@@ -132,7 +133,7 @@
    {
     "typ": "text",
     "titel": "Brüche addieren und subtrahieren",
-    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
+    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n[[Klick]]\n\n**Wie findest du immer einen gemeinsamen Nenner, zum Beispiel bei [[2 | 3]] + [[1 | 5]]?**\n\n[[Klick]]\n\nMultipliziere die beiden Nenner: 3 · 5 = 15. Jeder Bruch wird mit dem Nenner des anderen erweitert:\n\n~ [[2 | 3]] + [[1 | 5]] = [[2 · 5 | 3 · 5]] + [[1 · 3 | 5 · 3]]\n~ = [[10 + 3 | 15]]\n~ = [[13 | 15]]\n\n> **Verschiedene Nenner**\n> ~ [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]]\n> ~ [[a | b]] − [[c | d]] = [[a · d − c · b | b · d]]\n> In Worten: Multipliziere jeden Zähler mit dem Nenner des anderen Bruchs. Unten steht Nenner mal Nenner. (b und d sind nicht 0.)\n\nDas klappt immer. Oft gibt es einen kleineren gemeinsamen Nenner, dann bleiben die Zahlen klein: Bei [[3 | 4]] und [[1 | 6]] genügt 12 statt 24.\n\n[[Klick]]\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
    },
    {
     "typ": "text",
@@ -177,7 +178,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
@@ -195,8 +196,8 @@
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 4,
+  "neu": "Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -213,7 +214,7 @@
    {
     "typ": "text",
     "titel": "Von den ganzen zu den rationalen Zahlen",
-    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Kurz erinnert:** Der Punkt über einer Ziffer heißt **periodisch**. Diese Ziffer wiederholt sich ohne Ende.\n\n| Schreibweise | bedeutet |\n| 0,[[.3]] | 0,3333… |\n| 1,1[[.6]] | 1,1666… |\n\nMan liest „null Komma drei periodisch“. Bei 1,1[[.6]] wiederholt sich nur die 6.\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
    },
    {
     "typ": "aufgaben",
@@ -227,7 +228,7 @@
    {
     "typ": "text",
     "titel": "Eine Menge liegt in der anderen",
-    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
+    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]]?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n> Brüche als Dezimalzahl sind immer **endlich oder periodisch**: [[3 | 4]] = 0,75 und [[7 | 6]] = 1,1[[.6]].\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
    },
    {
     "typ": "text",
@@ -240,8 +241,7 @@
     "aufgaben": [
      "m1-zm2-aussagen",
      "m1-zm2-mitte",
-     "m1-zm2-anzahl",
-     "m1-zm2-luecke"
+     "m1-zm2-anzahl"
     ]
    },
    {
@@ -284,8 +284,8 @@
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 4,
+  "neu": "Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Die Aufgabe zur Schule hat andere Zahlen. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -307,7 +307,7 @@
    {
     "typ": "text",
     "titel": "Vom Teil zum Ganzen",
-    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt: 90 € : 0,45 = 200 €.\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
+    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:\n\n[[Bild prz-pfeil]]\n\n~ 90 € : 0,45 = 200 €\n\n> **Hin und zurück**\n> ~ W = G · [[p | 100]]\n> ~ G = W : [[p | 100]]\n\n[[Klick]]\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
    },
    {
     "typ": "aufgaben",
@@ -477,15 +477,15 @@
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 2,
+  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 0 | 8 € | 2 € |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nDie Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
    },
    {
     "typ": "text",
@@ -515,7 +515,7 @@
    {
     "typ": "text",
     "titel": "x auf beiden Seiten",
-    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €."
+    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €.\n\n[[Klick]]\n\n**Muss die Variable immer x heißen?**\n\n[[Klick]]\n\nNein, jeder Buchstabe ist erlaubt. Oft verrät er, worum es geht: t steht für die Zeit, p für einen Preis, a für eine Seitenlänge. Gerechnet wird genau gleich:\n\n~ 5t − 2 = 3t + 8 | − 3t\n~ 2t − 2 = 8 | + 2\n~ 2t = 10 | : 2\n~ t = 5"
    },
    {
     "typ": "text",
@@ -528,6 +528,7 @@
     "aufgaben": [
      "m1-gl2-seiten",
      "m1-gl2-klammer",
+     "m1-gl2-buchst",
      "m1-gl2-minus",
      "m1-gl2-rad"
     ]
@@ -535,7 +536,7 @@
    {
     "typ": "text",
     "titel": "Gleichungen mit Brüchen",
-    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000\n\n[[Klick]]\n\n**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.\n\n~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000\n\n[[Klick]]\n\n**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.\n\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.\n\n[[Klick]]\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
    },
    {
     "typ": "text",
@@ -669,8 +670,8 @@
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "v": 2,
+  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -687,12 +688,12 @@
    {
     "typ": "text",
     "titel": "Winkel benennen",
-    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Größe |\n| spitz | kleiner als 90° |\n| rechter Winkel | genau 90° |\n| stumpf | zwischen 90° und 180° |\n| gestreckt | genau 180° |\n\nEinen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
+    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Beispiele |\n| spitz: kleiner als 90° | [[Skizze wi-spitz]] |\n| rechter Winkel: genau 90° | [[Skizze wi-recht]] |\n| stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |\n| gestreckt: genau 180° | [[Skizze wi-gestreckt]] |\n\nEinen rechten Winkel erkennst du in Skizzen am Punkt im Winkelbogen.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
    },
    {
     "typ": "text",
     "titel": "Parallel und normal",
-    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | gelesen | Bedeutung |\n| g ∥ h | g ist parallel zu h | gleiche Richtung |\n| g ⊥ h | g ist normal auf h | rechter Winkel |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel."
+    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | Bild |\n| g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |\n| g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |\n\nIn Skizzen bekommen parallele Geraden zwei kurze Schrägstriche. „Normal“ heißt in der Mathematik nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> ~ α + β = 180°\n> In Worten: Sind g und h parallel (g ∥ h), dann entstehen an beiden Geraden dieselben Winkel α und β."
    },
    {
     "typ": "aufgaben",
@@ -712,12 +713,12 @@
    {
     "typ": "text",
     "titel": "Besondere Dreiecke",
-    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°."
+    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 20°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 20° = 160°. Sie sind gleich groß, also hat jeder 80°."
    },
    {
     "typ": "text",
     "titel": "Namen im rechtwinkeligen Dreieck",
-    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel |\n\n**Welche der drei Seiten ist immer die längste?**\n\n[[Klick]]\n\nDie Hypotenuse. Sie liegt dem größten Winkel gegenüber.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
+    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel = **längste Seite** |\n\n**Warum ist die Hypotenuse immer die längste Seite?**\n\n[[Klick]]\n\nIn jedem Dreieck liegt die längste Seite dem größten Winkel gegenüber. Hier ist das der rechte Winkel, denn die beiden anderen Winkel sind spitz.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
    },
    {
     "typ": "text",
@@ -737,7 +738,7 @@
    {
     "typ": "text",
     "titel": "Vierecke",
-    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°."
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.\n\n[[Bild mb-paraw]]\n\n~ α + β = 180°"
    },
    {
     "typ": "aufgaben",
@@ -770,15 +771,15 @@
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "v": 2,
+  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
+    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein:\n\n[[Bild fl-teppich]]\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
    },
    {
     "typ": "text",
@@ -788,12 +789,12 @@
    {
     "typ": "text",
     "titel": "Vom Rechteck zu den anderen Figuren",
-    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
+    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n[[Bild fl-ideen]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
    },
    {
     "typ": "text",
     "titel": "Parallelogramm und Dreieck",
-    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
+    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und wenn du die Höhe noch nicht kennst, also h cm?** Rechne genau gleich, nur steht statt 5 jetzt h:\n\n[[Klick]]\n\n~ A = [[6 · h | 2]]\n~ = 3h cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
    },
    {
     "typ": "text",
@@ -813,7 +814,7 @@
    {
     "typ": "text",
     "titel": "Zusammengesetzte Flächen",
-    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
+    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n[[Bild fl-wege]]\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| ergänzen, dann Ecke abziehen | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
    },
    {
     "typ": "text",
@@ -833,7 +834,7 @@
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
+    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> [[Bild mb-kfach]]\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert. Im Bild ist k = 3.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
    },
    {
     "typ": "aufgaben",

@@ -446,6 +446,8 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-tab{display:flex;flex-wrap:wrap;gap:0 4mm;margin-top:1.5mm}
 .sk-tab .sk-platz{flex:1 1 50mm;margin:1.5mm 0}
 .sk-tab .sk-mc{flex:0 1 auto;max-width:100%}
+.sk-ein>div:first-child{flex:1 1 90mm}
+.sk-tab.sk-ein .sk-platz{flex:0 0 30mm;margin:0}
 .sk-erg{margin-top:2.5mm}
 .sk-erg span{display:inline-block;width:55mm;border-bottom:1px solid #14151c}
 #skBlatt .gmulti{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 3mm;margin:1mm 0;max-width:none}
@@ -494,6 +496,9 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-lsg h2{font-size:10pt;padding:2mm 0 1mm}
 #skBlatt .sk-lsg p>span{margin-right:3mm}
 #skBlatt .sk-lsg b{color:#1f5f9e}
+#skBlatt .sk-quellen{font-size:7.5pt;border-top-width:.5px;margin-top:3mm}
+#skBlatt .sk-quellen h2{font-size:8.5pt;padding:1mm 0 .5mm}
+#skBlatt .sk-quellen p{margin:0 0 .5mm}
 /* Antworten mit Buchstaben, wie in den Ergebnissen */
 .sk-mc{counter-reset:sko}.sk-mc li{counter-increment:sko;align-items:baseline}
 .sk-mc li>span:last-child::before{content:counter(sko,lower-alpha) ")\00a0"}
@@ -677,7 +682,7 @@ function gClip(P,a,b,daten){const S=[];let c=null;const e=(b-a)*1e-9,cut=(p,q,y)
 /* ---------- patch78: Winkelbögen und Skizzen ----------
    wBogen(P,A,B,o): Bogen am Scheitel P zwischen den Strahlen zu A und B (Bildschirm-Koordinaten). Standard: der kleinere Winkel;
    o.ccw = gegen den Uhrzeigersinn (mathematisch) von A nach B gemessen, auch über 180°; o.pfeil = Pfeilspitze am Ende.
-   o.t Beschriftung, o.r Radius (Pixel), o.farbe, o.fill. wRecht(P,A,B): rechter Winkel als Quadrat mit Punkt.
+   o.t Beschriftung, o.r Radius (Pixel), o.farbe, o.fill. wRecht(P,A,B): rechter Winkel als Viertelbogen mit Punkt.
    Skizze (ohne Achsen, nicht maßstäblich): {pkt:{A:[x,y],…}, flaeche:[{p:['A','B','C'],farbe}], kreise:[{m:'O'|[x,y],r}],
    linien:[{von,bis,t,farbe,dick,strich,seite:'l'|'r',pfeil}], winkel:[{p,a,b,t,r,ccw,pfeil}], recht:[{p,a,b}], namen:['A',…],
    punkte:['P',…], texte:[{x,y,t,a,c,s,b}], alt, unter, pad:[oben,rechts,unten,links]}. Texte mit {Variablen}. */
@@ -695,8 +700,11 @@ function wBogen(P,A,B,o){o=o||{};const r=o.r||32;let ta=Math.atan2(A[1]-P[1],A[0
 function wPfeilA(r,dAbs,k){let L=k*1.4;if(dAbs*r*.8<L)L=Math.max(3,dAbs*r*.8);return{a:L/r,h:k*.6*L/(k*1.4)}}
 function wPfeilS(T,B,h,c){let ux=T[0]-B[0],uy=T[1]-B[1];const l=Math.hypot(ux,uy)||1;ux/=l;uy/=l;const nx=-uy,ny=ux;
   return`<path d="M${f1(T[0])} ${f1(T[1])} L${f1(B[0]+nx*h)} ${f1(B[1]+ny*h)} L${f1(B[0]-nx*h)} ${f1(B[1]-ny*h)} Z" fill="${c}"/>`}
-function wRecht(P,A,B,o){const z=(o&&o.s)||13,u=[A[0]-P[0],A[1]-P[1]],v=[B[0]-P[0],B[1]-P[1]],lu=Math.hypot(...u)||1,lv=Math.hypot(...v)||1;u[0]/=lu;u[1]/=lu;v[0]/=lv;v[1]/=lv;
-  return`<path d="M${f1(P[0]+u[0]*z)} ${f1(P[1]+u[1]*z)} L${f1(P[0]+(u[0]+v[0])*z)} ${f1(P[1]+(u[1]+v[1])*z)} L${f1(P[0]+v[0]*z)} ${f1(P[1]+v[1]*z)}" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="${f1(P[0]+(u[0]+v[0])*z/2)}" cy="${f1(P[1]+(u[1]+v[1])*z/2)}" r="2" fill="#333"/>`}
+/* patch203 */function rwBogen(p,u,v,c,sw,r){const k=.5523,q=(i,j)=>f1(p[0]+u[0]*i+v[0]*j)+' '+f1(p[1]+u[1]*i+v[1]*j);
+  return`<path d="M${q(1,0)} C${q(1,k)} ${q(k,1)} ${q(0,1)}" fill="none" stroke="${c}" stroke-width="${sw}"/><circle cx="${f1(p[0]+(u[0]+v[0])*.42)}" cy="${f1(p[1]+(u[1]+v[1])*.42)}" r="${r}" fill="${c}"/>`}/* patch203 Ende */
+function wRecht(P,A,B,o){const z=((o&&o.s)||13)*1.3,e=Q=>{const x=Q[0]-P[0],y=Q[1]-P[1],l=Math.hypot(x,y)||1;return[x/l*z,y/l*z]};return rwBogen(P,e(A),e(B),'#333',1.6,2)}
+/* patch202 */function wiArt(px,L,g){const P=[px,62],w=g*Math.PI/180,A=[px+L,62],B=[px+L*Math.cos(w),62-L*Math.sin(w)],ln=Q=>svgL(P[0],P[1],Q[0],Q[1],'#222',2.4);
+  return(g===90?'':wBogen(P,A,B,{r:22,ccw:true}))+ln(A)+ln(B)+(g===90?wRecht(P,A,B,{s:18}):'')+`<circle cx="${px}" cy="62" r="2.6" fill="#222"/>`+trTx(px+(g===180?0:g>90?4:L/2),82,g+'°',{s:14,h:0})}/* patch202 Ende */
 function skizzeSVG(s,vals,ex){if(!s)return'';const V=vals||{},tx=x=>tplRaw(String(x??''),V,ex||{});const P=s.pkt||{};
   const pt=n=>Array.isArray(n)?n:P[n]||[0,0];let xs=[],ys=[];Object.values(P).forEach(q=>{xs.push(q[0]);ys.push(q[1])});(s.kreise||[]).forEach(k=>{const m=pt(k.m);xs.push(m[0]-k.r,m[0]+k.r);ys.push(m[1]-k.r,m[1]+k.r)});(s.texte||[]).forEach(q=>{xs.push(q.x);ys.push(q.y)});
   const x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),pd=s.pad||[40,46,44,46],W=s.w||520,Hm=s.h||300;
@@ -933,7 +941,11 @@ function einCheck(t,key,I){const id=key+'|'+t.id;const v=TVAL[id]||[];const n=t.
   if(!wrong.length){LKSEL[id]={ok:true};return{ok:true,ans}}
   LKSEL[id]={wrong};const fbs=wrong.map(i=>t.karten[i][2]).filter(Boolean).slice(0,2).map(x=>tplRaw(x,I.vals,{}));
   return{ok:false,ans,code:'ein'+wrong[0]+'-'+v[wrong[0]],msg:`${n-wrong.length} von ${n} Karten ${n-wrong.length===1?'liegt':'liegen'} richtig. Die falschen sind rot markiert.`+(fbs.length?' '+fbs.join(' '):'')}}
-const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' · ':', '):'–')}).join(html?'<br>':'; ');
+const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' ;&ensp;':'; '):'–')}).join(html?'<br>':' | ');
+/* patch199 */
+const einKarten=(t,I)=>`<div class="ein-pk" style="display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 8px">${I.korder.map(i=>`<span style="display:inline-flex;align-items:center;border:1px solid #8a93a8;border-radius:6px;padding:3px 11px;min-height:34px;box-sizing:border-box;white-space:nowrap">${rT(tpl(t.karten[i][0],I.vals,{}))}</span>`).join('')}</div>`;
+const einSpalten=(t,h)=>{const r=einReihe(t),b='border:1px solid #55607a;',w=(100/r.length).toFixed(2);return`<table class="ein-p" style="width:100%;table-layout:fixed;border-collapse:collapse;margin:0;break-inside:avoid"><tr>${r.map(j=>`<th style="${b}width:${w}%;padding:4px 6px;text-align:center;background:#eef2fb">${esc(t.felder[j].t)}${t.felder[j].n?`<div style="font-weight:400;font-size:.82em">${esc(t.felder[j].n)}</div>`:''}</th>`).join('')}</tr><tr>${r.map(()=>`<td style="${b}height:${h||'24mm'};padding:0"></td>`).join('')}</tr></table>`};
+/* patch199 Ende */
 const einPaperT=t=>t.nest?`Schreiben Sie jede Zahl in die Spalte der kleinsten Menge, zu der sie gehört.`:`Schreiben Sie jede Karte in die richtige Spalte.`;
 document.addEventListener('click',e=>{const b=e.target.closest('.ein');if(!b)return;const id=b.dataset.ein,E=EK[id];if(!E||E.locked||LKSEL[id]?.ok)return;
   if(einDrag.just){einDrag.just=false;return}
@@ -1166,7 +1178,7 @@ const BANK=[
  {typ:'mc',text:'Am nächsten Tag ist die Änderung von 6 Uhr bis 13 Uhr gleich −3 °C. Was bedeutet das?',opts:['Um 13 Uhr ist es um 3 °C kälter als um 6 Uhr.','Um 13 Uhr hat es −3 °C.','Um 6 Uhr hat es −3 °C.','Um 13 Uhr ist es um 3 °C wärmer als um 6 Uhr.'],
   fb:['','Die Änderung sagt nur, um wie viel sich die Temperatur ändert, nicht wie hoch sie ist.','Die Änderung sagt nichts über die Temperatur um 6 Uhr.','Das Minus heißt: Die Temperatur ist gesunken.'],pkt:1,lsg:'Neu minus alt ist negativ: Der neue Wert ist um 3 °C kleiner.'}],
  hint:'Änderung = neuer Wert − alter Wert. Setz negative Zahlen in Klammern.'},
-{id:'m1-gz1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine negative Zahl a',text:'Für eine negative ganze Zahl a ist −a {{positiv|negativ|gleich null}}. Die Zahl a − 5 ist {{kleiner als a|größer als a|immer gleich −5}}. Probier es zuerst mit a = −4.',
+{id:'m1-gz1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine negative Zahl a',text:'Für eine negative ganze Zahl a ist −a {{positiv|negativ|gleich null}}. Die Zahl a − 5 ist {{kleiner als a|größer als a|immer gleich −5}}.',
  fb:['−a ist die Gegenzahl von a. Für a = −4 ist −a = 4.','Minus 5 heißt: auf der Zahlengeraden 5 nach links, also immer kleiner.'],
  hint:'Probier es mit einer Zahl aus, zum Beispiel a = −4.',
  lsg:'Beispiel a = −4: −a = 4 ist positiv und a − 5 = −9 ist kleiner als −4.\nAllgemein: Die Gegenzahl einer negativen Zahl ist positiv. Wer 5 subtrahiert, geht nach links.'},
@@ -1188,7 +1200,7 @@ const BANK=[
  {text:'Berechne den Kontostand nach 4 Monaten (in €).',f:'-60',u:'',tol:0.001,pkt:1,lsg:'200 + 4 · (−65) = 200 − 260 = −60',err:[['60','260 ist mehr als 200: Das Konto ist im Minus.'],['540','Zuerst 4 · 65 = 260, dann 200 − 260.'],['-260','Das ist die Summe der Abbuchungen. Am Anfang lagen noch 200 € am Konto.']]},
  {text:'Nach wie vielen Monaten liegt der Kontostand zum ersten Mal unter −300 €?',f:'8',u:'',tol:0.001,pkt:1,lsg:'Nach 7 Monaten: 200 − 455 = −255\nNach 8 Monaten: 200 − 520 = −320\nAlso nach 8 Monaten.',err:[['7','Nach 7 Monaten sind es 200 − 7 · 65 = −255 €. Das liegt noch über −300 €.'],['5','Beginne bei 200 €, nicht bei 0 €.']]}],
  hint:'Rechne zuerst aus, wie viel insgesamt abgebucht wird. Bei der zweiten Frage hilft Probieren.'},
-{id:'m1-gz2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Sicher positiv',text:'Die Zahl a ist eine negative ganze Zahl. Welche zwei Ausdrücke sind auf jeden Fall positiv? Probier es mit a = −2 und mit a = −8.',
+{id:'m1-gz2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Sicher positiv',text:'Die Zahl a ist eine negative ganze Zahl. Welche zwei Ausdrücke sind auf jeden Fall positiv?',
  opts:['a²','−3 · a','a³','−a²','a + 5'],
  fb:['','','Drei negative Faktoren ergeben ein negatives Ergebnis, zum Beispiel (−2)³ = −8.','a² ist positiv, das Minus davor macht das Ergebnis negativ: Für a = −2 ist −a² = −4.','Das hängt von a ab: Für a = −2 ist a + 5 = 3, aber für a = −8 ist a + 5 = −3.'],
  hint:'Probier mehrere negative Zahlen aus, zum Beispiel −2 und −8.',
@@ -1224,7 +1236,7 @@ const BANK=[
  fe:{0:[['−13','Minus und minus hintereinander wird plus: −9 + 4.'],['5','−9 + 4 bleibt unter null.']],1:[['18','−3² ist −9: Ohne Klammer gilt die Hochzahl nur für die 3.'],['−18','(−3)² ist +9.']],2:[['4','Mal kommt vor minus: zuerst 6 · (−2).'],['−8','6 · (−2) = −12, und 4 − (−12) = 4 + 12.']],3:[['8','3 − 5 ist negativ.'],['−17','Die Klammer kommt zuerst: 3 − 5 = −2.']],4:[['−6','2 − 7 = −5, und −1 − (−5) = −1 + 5.']]},
  hint:'Klammer, Hochzahl, mal und durch, plus und minus.',
  lsg:'a) −9 + 4 = −5\nb) −9 + 9 = 0\nc) 4 − (−12) = 4 + 12 = 16\nd) (−2) · 4 = −8\ne) −1 − (−5) = −1 + 5 = 4'},
-{id:'m1-gz-st-rechenop',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Rechenoperationen',text:'Für zwei ganze Zahlen a, b mit a < 0 und b < 0 gilt: b = 2 · a. Welche zwei der folgenden Berechnungen haben stets eine natürliche Zahl als Ergebnis? Probier es mit a = −3 und b = −6.',
+{id:'m1-gz-st-rechenop',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Rechenoperationen',text:'Für zwei ganze Zahlen a, b mit a < 0 und b < 0 gilt: b = 2 · a. Welche zwei der folgenden Berechnungen haben stets eine natürliche Zahl als Ergebnis?',
  opts:['b : a','a · b','a + b','a : b','b − a'],
  fb:['','','Die Summe zweier negativer Zahlen ist negativ, zum Beispiel −3 + (−6) = −9.','Hier kommt immer 0,5 heraus. Das ist keine natürliche Zahl.','b − a = 2 · a − a = a, und a ist negativ.'],
  hint:'Wähl eine Zahl für a, zum Beispiel a = −3. Dann ist b = −6.',
@@ -1284,10 +1296,10 @@ const BANK=[
  paare:[['(−3)² + 1','10'],['−3² + 1','−8']],extra:['−5','7'],
  hint:'Ohne Klammer gilt die Hochzahl nur für die 3.',
  lsg:'(−3)² + 1 = 9 + 1 = 10\n−3² + 1 = −9 + 1 = −8'},
-{id:'m1-pk-gz-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Wieder eine natürliche Zahl',text:'Gegeben sind zwei natürliche Zahlen a und b, wobei gilt: b ≠ 0. Welche zwei Ausdrücke liefern auf jeden Fall eine natürliche Zahl als Ergebnis? Probier es mit a = 2 und b = 3.',
+{id:'m1-pk-gz-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Wieder eine natürliche Zahl',text:'Gegeben sind zwei natürliche Zahlen a und b, wobei gilt: b ≠ 0. Welche zwei Ausdrücke liefern auf jeden Fall eine natürliche Zahl als Ergebnis?',
  opts:['a + b','a · b','a − b','a : b','a − 2 · b'],
  fb:['','','Ist b größer als a, wird das Ergebnis negativ, zum Beispiel 2 − 5 = −3.','Das geht nicht immer auf, zum Beispiel 3 : 2 = 1,5.','Für a = 3 und b = 2 ergibt sich 3 − 4 = −1.'],
- hint:'Such für jeden Ausdruck ein Beispiel, bei dem keine natürliche Zahl herauskommt.',
+ hint:'Such für jeden Ausdruck ein Beispiel, bei dem keine natürliche Zahl herauskommt. Probier es mit a = 2 und b = 3.',
  lsg:'a + b und a · b sind immer natürliche Zahlen ✓\na − b: 2 − 5 = −3 ist negativ\na : b: 3 : 2 = 1,5 ist keine ganze Zahl\na − 2 · b: 3 − 2 · 2 = −1 ist negativ',
  quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_782, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m1-pk-gz-differenz',typ:'mc',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Differenz zweier natürlicher Zahlen',text:'Für zwei natürliche Zahlen n und m gilt: n ≠ m. Welche Beziehung muss zwischen n und m gelten, damit die Differenz n − m eine natürliche Zahl ist?',
@@ -1376,12 +1388,18 @@ const BANK=[
  fe:{0:[['2','Der Zähler wird mitmultipliziert: 2 · 4 = 8.'],['11','Oben und unten wird multipliziert, nicht addiert.']],1:[['3','Der Zähler wird mitmultipliziert: 3 · 3 = 9.'],['11','Oben und unten wird multipliziert, nicht addiert.']],3:[['15','2 · 6 = 12, also auch 5 · 6 = 30.']]},
  hint:'Womit musst du den Nenner multiplizieren, damit 12 herauskommt? Multipliziere den Zähler mit derselben Zahl.',
  lsg:'[[2 | 3]] = [[8 | 12]]\n[[3 | 4]] = [[9 | 12]]\n[[1 | 6]] = [[2 | 12]]\n[[5 | 2]] = [[30 | 12]]'},
+{id:'m1-br1-von',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Bruch mal Zahl',text:'Schreib zuerst alles auf einen Bruchstrich, dann dividiere.',
+ bruch:true,formel:true,fluss:true,tab:[['a) [[2 | 5]] · 30 =','?60/5','=','?12'],['b) [[3 | 4]] · 20 =','?60/4','=','?15'],['c) [[5 | 6]] von 12 =','?60/6','=','?10']],gen:0.0006,gn:[[0,'5'],[2,'4'],[4,'6']],
+ fb:['Oben 2 · 30, unten bleibt 5.','60 : 5','Oben 3 · 20, unten bleibt 4.','60 : 4','„Von“ heißt „mal“: oben 5 · 12, unten bleibt 6.','60 : 6'],
+ fe:{0:[['60/150','Nur der Zähler wird mit 30 multipliziert.'],['32/5','30 wird multipliziert, nicht addiert.']],2:[['60/80','Nur der Zähler wird mit 20 multipliziert.'],['23/4','20 wird multipliziert, nicht addiert.']],4:[['60/72','Nur der Zähler wird mit 12 multipliziert.'],['17/6','12 wird multipliziert, nicht addiert.']]},
+ hint:'Die Zahl kommt zum Zähler, der Nenner bleibt gleich.',
+ lsg:'a) [[2 · 30 | 5]] = [[60 | 5]] = 12\nb) [[3 · 20 | 4]] = [[60 | 4]] = 15\nc) [[5 · 12 | 6]] = [[60 | 6]] = 10'},
 {id:'m1-br1-teil',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Teile von Geldbeträgen',
  text:'Rechne im Kopf.',teile:[
  {text:'Aylin spart [[2 | 5]] einer Prämie von 1 500 €. Wie viel Euro spart sie?',f:'600',u:'',tol:0.001,pkt:1,lsg:'1 500 : 5 = 300\n300 · 2 = 600',err:[['300','Das ist erst ein Fünftel.'],['750','Das ist die Hälfte.'],['3750','Du hast durch 2 dividiert und mit 5 multipliziert. Es ist umgekehrt.'],['900','Das ist der Rest, also drei Fünftel.']]},
  {text:'Ein Fernseher kostet im Abverkauf nur noch [[3 | 4]] des alten Preises, nämlich 450 €. Wie viel Euro hat er vorher gekostet?',f:'600',u:'',tol:0.001,pkt:1,lsg:'3 Viertel sind 450 €, also ist 1 Viertel 150 €.\n4 Viertel sind 4 · 150 = 600 €.',err:[['337.5','450 € sind schon die drei Viertel. Gesucht ist das Ganze.'],['150','Das ist erst ein Viertel.'],['1800','Dividiere zuerst durch 3, dann mal 4.']]}],
  hint:'Berechne zuerst den Wert von einem Teil.'},
-{id:'m1-br1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zähler und Nenner verändern',text:'Gegeben ist ein Bruch [[a | b]] mit positiven Zahlen a und b. Wird nur b größer, dann wird der Wert des Bruchs {{kleiner|größer|nicht verändert}}. Werden a und b beide verdoppelt, dann wird der Wert {{nicht verändert|verdoppelt|vervierfacht}}. Probier es mit [[1 | 2]].',
+{id:'m1-br1-luecke',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zähler und Nenner verändern',text:'Gegeben ist ein Bruch [[a | b]] mit positiven Zahlen a und b. Wird nur b größer, dann wird der Wert des Bruchs {{kleiner|größer|nicht verändert}}. Werden a und b beide verdoppelt, dann wird der Wert {{nicht verändert|verdoppelt|vervierfacht}}.',
  fb:['Mehr Teile heißt kleinere Teile: [[1 | 5]] ist kleiner als [[1 | 4]].','Das ist Erweitern mit 2.'],
  hint:'Probier es mit [[1 | 4]] aus.',
  lsg:'[[1 | 5]] ist kleiner als [[1 | 4]]: Je größer der Nenner, desto kleiner die Teile.\n[[1 | 4]] = [[2 | 8]]: Beim Erweitern bleibt der Wert gleich.'},
@@ -1403,7 +1421,7 @@ const BANK=[
  {text:'Welcher Teil der ganzen Torte wird am Nachmittag gegessen?',bruch:true,f:'1/4',u:'',tol:0.003,pkt:1,lsg:'[[1 | 3]] · [[3 | 4]] = [[3 | 12]] = [[1 | 4]]',err:[['1/3','Ein Drittel vom Rest, nicht von der ganzen Torte: [[1 | 3]] · [[3 | 4]].'],['5/12','„Davon“ heißt mal, nicht minus.']]},
  {text:'Welcher Teil der ganzen Torte ist danach noch übrig?',bruch:true,f:'1/2',u:'',tol:0.003,pkt:1,lsg:'[[3 | 4]] − [[1 | 4]] = [[2 | 4]] = [[1 | 2]]',err:[['5/12','Gegessen wurde ein Drittel vom Rest, also ein Viertel der Torte.'],['3/4','So viel war vor dem Nachmittag da.'],['2/3','Das ist der Anteil vom Rest, gefragt ist der Anteil der ganzen Torte.']]}],
  hint:'Zeichne ein Rechteck mit 4 Spalten und 3 Zeilen.'},
-{id:'m1-br2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine Zahl zwischen 0 und 1',text:'Für eine Zahl p gilt: p ist größer als 0 und kleiner als 1. Welche zwei Aussagen sind für jede solche Zahl p richtig? Probier es mit p = [[1 | 4]] und p = [[3 | 4]].',
+{id:'m1-br2-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Eine Zahl zwischen 0 und 1',text:'Für eine Zahl p gilt: p ist größer als 0 und kleiner als 1. Welche zwei Aussagen sind für jede solche Zahl p richtig?',
  opts:['p · p ist kleiner als p.','1 : p ist größer als 1.','p + p ist kleiner als 1.','2 · p ist größer als 1.','p : 2 ist größer als p.'],
  fb:['','','Das stimmt nicht immer: Für p = [[3 | 4]] ist p + p = [[3 | 2]].','Das stimmt nicht immer: Für p = [[1 | 4]] ist 2 · p = [[1 | 2]].','Die Hälfte einer positiven Zahl ist kleiner als die Zahl.'],
  hint:'Probier p = [[1 | 4]] und p = [[3 | 4]] aus.',
@@ -1503,7 +1521,7 @@ const BANK=[
  paare:[['6 · [[1 | 2]]','3'],['6 : [[1 | 2]]','12']],extra:['6','[[1 | 12]]'],
  hint:'Wie viele halbe Liter sind in 6 Litern?',
  lsg:'6 · [[1 | 2]] ist die Hälfte von 6, also 3.\n6 : [[1 | 2]] = 6 · 2 = 12'},
-{id:'m1-pk-br-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Gleicher Wert',text:'Die Zahlen a, b und c sind positiv. Welche zwei Ausdrücke haben immer denselben Wert wie [[a | b]]? Probier es mit a = 1, b = 2 und c = 3.',
+{id:'m1-pk-br-2aus5',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Gleicher Wert',text:'Die Zahlen a, b und c sind positiv. Welche zwei Ausdrücke haben immer denselben Wert wie [[a | b]]?',
  opts:['[[a · c | b · c]]','a · [[1 | b]]','[[a + c | b + c]]','[[a · c | b]]','[[b | a]]'],
  fb:['','','Addieren ist kein Erweitern: [[1 | 2]], aber [[1 + 1 | 2 + 1]] = [[2 | 3]].','Hier wird nur der Zähler multipliziert, der Wert wird c-mal so groß.','Das ist der Kehrwert.'],
  hint:'Setz a = 1, b = 2 und c = 3 ein.',
@@ -1561,17 +1579,17 @@ const BANK=[
  hint:'Schreib die Zahl zuerst als Dezimalzahl.',
  lsg:'−[[7 | 2]] = −3,5 ist nicht ganz, aber ein Bruch: Element von ℚ, nicht von ℤ.\n−4 < −3,5 < −3'},
 /* Übung 3 */
-{id:'m1-zm3-immer',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Immer eine ganze Zahl',text:'Für zwei ganze Zahlen a und b gilt: b ist nicht 0. Welche zwei Ausdrücke ergeben immer eine ganze Zahl? Probier es mit a = 1 und b = 2, dann mit a = 1 und b = 3.',
+{id:'m1-zm3-immer',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Immer eine ganze Zahl',text:'Für zwei ganze Zahlen a und b gilt: b ist nicht 0. Welche zwei Ausdrücke ergeben immer eine ganze Zahl?',
  opts:['a − b','a · b + 1','[[a | b]]','[[a + b | 2]]','0,5 · a · b'],
  fb:['','','Gegenbeispiel: a = 1 und b = 2.','Gegenbeispiel: a = 1 und b = 2 ergibt 1,5.','Gegenbeispiel: a = 1 und b = 3 ergibt 1,5.'],
- hint:'Setz verschiedene Zahlen ein, auch ungerade.',
+ hint:'Probier es mit a = 1 und b = 2, dann mit a = 1 und b = 3.',
  lsg:'a − b: Subtrahieren bleibt in ℤ ✓\na · b + 1: Multiplizieren und Addieren bleiben in ℤ ✓\nMit a = 1, b = 2 ergeben [[a | b]] und [[a + b | 2]] die Zahlen 0,5 und 1,5. Mit a = 1, b = 3 ist 0,5 · a · b = 1,5.'},
 {id:'m1-zm3-rational',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Nicht rational',text:'Welche zwei Zahlen sind nicht rational?',
  opts:['√5','2 · π','√25','0,[[.7]]','−0,123'],
  fb:['','','5 · 5 = 25, also ist √25 = 5.','Periodische Zahlen sind Brüche: 0,[[.7]] = [[7 | 9]].','−0,123 = −[[123 | 1000]] ist ein Bruch.'],
  hint:'Rational heißt: Man kann die Zahl als Bruch aus zwei ganzen Zahlen schreiben.',
  lsg:'√5 = 2,236… endet nicht und wird nicht periodisch ✓\n2 · π: Wäre das ein Bruch, dann wäre auch die Hälfte davon, also π, ein Bruch ✓\n√25 = 5, 0,[[.7]] und −0,123 sind rational.'},
-{id:'m1-zm3-produkt',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zwei negative Zahlen',text:'a und b sind zwei negative ganze Zahlen. Dann ist a · b {{immer|manchmal|nie}} ein Element von ℕ. Die Summe a + b ist {{nie|immer|manchmal}} ein Element von ℕ. Probier es mit a = −2 und b = −3.',
+{id:'m1-zm3-produkt',typ:'luecke',m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Zwei negative Zahlen',text:'a und b sind zwei negative ganze Zahlen. Dann ist a · b {{immer|manchmal|nie}} ein Element von ℕ. Die Summe a + b ist {{nie|immer|manchmal}} ein Element von ℕ.',
  fb:['Minus mal minus ist plus.','Negativ plus negativ bleibt negativ.'],
  hint:'Probier a = −2 und b = −5.',
  lsg:'(−2) · (−5) = 10: Das Produkt zweier negativer ganzer Zahlen ist positiv und ganz, also natürlich.\n−2 + (−5) = −7: Die Summe ist immer negativ, also nie natürlich.'},
@@ -1588,7 +1606,7 @@ const BANK=[
  hint:'Rechne aus, was sich ausrechnen lässt.',
  lsg:'3 = [[3 | 1]] ist rational ✓\n[[8 | 4]] = 2 liegt in ℕ ✓\nℕ ⊂ ℤ, 1,[[.5]] ist periodisch und damit rational, −√9 = −3.',
  quelle:'Nach einer Aufgabe der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_662, adaptiert). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
-{id:'m1-zm-st-ausdruck',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Positive ganze Zahl',text:'a ist eine positive ganze Zahl. Welche zwei Ausdrücke ergeben für jedes solche a eine ganze Zahl? Probier es mit a = 3.',
+{id:'m1-zm-st-ausdruck',typ:'mc',n:2,m:1,th:'Zahlen und Rechnen',stufe:'matura',format:'typ1',gk:'AG 1.1',ti:'Positive ganze Zahl',text:'a ist eine positive ganze Zahl. Welche zwei Ausdrücke ergeben für jedes solche a eine ganze Zahl?',
  opts:['a²','3 · a','[[1 | a]]','[[a | 2]]','[[a + 1 | a]]'],
  fb:['','','Gegenbeispiel: a = 2 ergibt 0,5.','Gegenbeispiel: a = 3 ergibt 1,5.','Gegenbeispiel: a = 2 ergibt 1,5. Nur für a = 1 geht es sich aus.'],
  hint:'Probier a = 1, a = 2 und a = 3.',
@@ -1685,7 +1703,7 @@ const BANK=[
 {id:'m1-pr1-text',typ:'teile',m:1,th:'Prozentrechnen',stufe:'training',gk:'AG 2.1',ti:'Zwei Situationen',
  text:'Überlege jedes Mal zuerst, was das Ganze ist.',teile:[
  {text:'Bei einem Test sind 7 von 35 Wörtern falsch. Wie viel Prozent sind falsch?',f:'20',u:'%',tol:0.001,pkt:1,lsg:'7 : 35 = 0,2 = 20 %',err:[['0.2','Das stimmt als Dezimalzahl. In Prozent sind es 20.'],['80','So viel Prozent sind richtig.'],['5','35 : 7 = 5: Du hast Ganzes durch Teil gerechnet.'],['25','Das Ganze sind alle 35 Wörter, nicht nur die richtigen.']]},
- {text:'Eine Gemeinde bekommt vom Land 900 000 € für eine Schule. Das sind 45 % der Baukosten. Wie hoch sind die Baukosten (in €)?',f:'2000000',u:'',tol:0.0001,pkt:1,lsg:'1 % sind 900 000 : 45 = 20 000 €\n100 % sind 2 000 000 €',err:[['405000','900 000 € sind schon der Teil. Gesucht ist das Ganze.'],['20000','Das ist erst 1 %.'],['1305000','Die 45 % beziehen sich auf die ganzen Baukosten, nicht auf 900 000 €.']]}],
+ {text:'Eine Gemeinde bekommt vom Land 780 000 € für eine Schule. Das sind 65 % der Baukosten. Wie hoch sind die Baukosten (in €)?',f:'1200000',u:'',tol:0.0001,pkt:1,lsg:'1 % sind 780 000 : 65 = 12 000 €\n100 % sind 1 200 000 €\nIn einem Schritt: 780 000 : 0,65 = 1 200 000',err:[['507000','780 000 € sind schon der Teil. Gesucht ist das Ganze.'],['12000','Das ist erst 1 %.'],['1287000','Die 65 % beziehen sich auf die ganzen Baukosten, nicht auf 780 000 €.']]}],
  hint:'Prozentsatz: Teil durch Ganzes. Ganzes: über 1 % rechnen.'},
 /* Übung 2 */
 {id:'m1-pr2-faktor',typ:'tabelle',m:1,th:'Prozentrechnen',stufe:'basis',gk:'AG 2.1',ti:'Faktoren finden',text:'Schreib zu jeder Änderung den Faktor.',
@@ -1726,7 +1744,7 @@ const BANK=[
  fb:['Der Unterschied zweier Prozentsätze wird in Prozentpunkten angegeben.','1 : 2 = 0,5. Dividiere durch den alten Zinssatz.'],
  hint:'Unterschied: 3 − 2. Relativ: Unterschied durch alten Wert.',
  lsg:'3 % − 2 % = 1 Prozentpunkt\n1 : 2 = 0,5 = 50 %: Die Zinsen werden um die Hälfte teurer.'},
-{id:'m1-pr3-param',typ:'mc',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Mit Buchstaben',text:'Eine Ware kostet P Euro. Der Preis wird um p % gesenkt. Mit welchem Ausdruck berechnet man den neuen Preis? Rechne zuerst mit P = 200 und p = 10.',
+{id:'m1-pr3-param',typ:'mc',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Mit Buchstaben',text:'Eine Ware kostet P Euro. Der Preis wird um p % gesenkt. Mit welchem Ausdruck berechnet man den neuen Preis?',
  opts:['P · (1 − [[p | 100]])','P − [[p | 100]]','P · [[p | 100]]','P · (1 − p)','P : (1 + [[p | 100]])'],
  fb:['','Hier wird nur ein kleiner Bruchteil eines Euros abgezogen. Es fehlt „mal P“.','Das ist nur der Rabatt, nicht der neue Preis.','p ist zum Beispiel 20, nicht 0,2. Es fehlt „durch 100“.','Probier P = 100 und p = 20: Das wären 83,33 € statt 80 €.'],
  hint:'Setz P = 100 und p = 20 ein. Es müssen 80 € herauskommen.',
@@ -1796,11 +1814,11 @@ const BANK=[
  {text:'Die Arbeit kostet ohne Steuer 450 €. Wie hoch ist die Rechnung mit Steuer (in €)?',f:'540',u:'',tol:0.0001,pkt:1,lsg:'450 · 1,2 = 540 €',err:[['90','Das ist nur die Steuer.'],['470','20 % sind nicht 20 €.']]},
  {text:'Eine andere Rechnung beträgt mit Steuer 300 €. Wie viel Euro davon sind Steuer?',f:'50',u:'',tol:0.0001,pkt:1,lsg:'ohne Steuer: 300 : 1,2 = 250 €\nSteuer: 300 − 250 = 50 €',err:[['60','Die 20 % beziehen sich auf den Betrag ohne Steuer, nicht auf 300 €.'],['250','Das ist der Betrag ohne Steuer.'],['240','300 · 0,8 ist nicht der Betrag ohne Steuer. Dividiere durch 1,2.']]}],
  hint:'Mit Steuer sind es 120 % des Betrags ohne Steuer.'},
-{id:'m1-pk-pr-zuord',typ:'zuord',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Text und Ausdruck',text:'Der alte Preis ist a Euro. Ordne den beiden Beschreibungen den passenden Ausdruck für den neuen Preis zu. Probier es mit a = 100.',
+{id:'m1-pk-pr-zuord',typ:'zuord',m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Text und Ausdruck',text:'Der alte Preis ist a Euro. Ordne den beiden Beschreibungen den passenden Ausdruck für den neuen Preis zu.',
  paare:[['Der Preis steigt um 3 % und sinkt dann um 3 %.','a · 1,03 · 0,97'],['Der Preis sinkt um 30 %.','a · 0,7']],extra:['a · 0,3','a · 1,3 · 0,7'],
- hint:'3 % sind 0,03 und 30 % sind 0,3.',
+ hint:'3 % sind 0,03 und 30 % sind 0,3. Probier es mit a = 100.',
  lsg:'+ 3 %: Faktor 1,03, dann − 3 %: Faktor 0,97.\n− 30 %: Faktor 0,7.\na · 0,3 wäre „sinkt auf 30 %“, a · 1,3 · 0,7 wäre zuerst + 30 %, dann − 30 %.'},
-{id:'m1-pk-pr-2aus5',typ:'mc',n:2,m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwei Preisänderungen',text:'Ein Preis P wird zuerst um 25 % erhöht und dann um 20 % gesenkt. Welche zwei Aussagen sind richtig? Probier es mit P = 100 €.',
+{id:'m1-pk-pr-2aus5',typ:'mc',n:2,m:1,th:'Prozentrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Zwei Preisänderungen',text:'Ein Preis P wird zuerst um 25 % erhöht und dann um 20 % gesenkt. Welche zwei Aussagen sind richtig?',
  opts:['Der Endpreis ist gleich hoch wie P.','Vertauscht man die beiden Änderungen, ändert sich der Endpreis nicht.','Der Endpreis ist um 5 % höher als P.','Der Endpreis ist 1,25 · 0,2 · P.','Der Preis nach der ersten Änderung ist 0,25 · P.'],
  fb:['','','Prozentsätze darf man nicht einfach verrechnen: 1,25 · 0,8 = 1.','− 20 % heißt Faktor 0,8.','+ 25 % heißt Faktor 1,25.'],
  hint:'Rechne mit P = 100 €.',
@@ -1885,7 +1903,7 @@ const BANK=[
  hint:'Setz Zahlen ein, zum Beispiel a = 2, b = 5 und c = 3.',
  lsg:'a · (b − c) = a · b − a · c\n−(b − c) = −b + c = c − b\nProbe: 2 · (5 − 3) = 4 und 10 − 6 = 4 ✓, −(5 − 3) = −2 und 3 − 5 = −2 ✓'},
 /* Selbsttest */
-{id:'m1-te-st-positiv',typ:'mc',n:2,m:1,th:'Termrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Werte von Termen',text:'Gegeben sind fünf Terme mit einer negativen Zahl a (a < 0). Der Wert welcher zwei Terme ist auf jeden Fall positiv? Probier es mit a = −2 und mit a = −0,5.',
+{id:'m1-te-st-positiv',typ:'mc',n:2,m:1,th:'Termrechnen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Werte von Termen',text:'Gegeben sind fünf Terme mit einer negativen Zahl a (a < 0). Der Wert welcher zwei Terme ist auf jeden Fall positiv?',
  opts:['[[a − 1 | a]]','−a','[[1 − 2 · a | a]]','[[a | 1 − a]]','a² − 1'],
  fb:['','','Der Zähler ist positiv, der Nenner negativ: Der Wert ist negativ.','Der Zähler ist negativ, der Nenner positiv: Der Wert ist negativ.','Für a = −1 ist der Wert 0, für a = −0,5 ist er negativ.'],
  hint:'Setz a = −2 ein, danach auch a = −0,5.',
@@ -1956,7 +1974,7 @@ const BANK=[
  paare:[['das Dreifache der Summe von a und b','3 · (a + b)'],['die Summe aus dem Dreifachen von a und b','3a + b']],extra:['a + 3b','3 · a · b'],
  hint:'Wird die ganze Summe verdreifacht oder nur a?',
  lsg:'„Das Dreifache der Summe“: zuerst a + b, dann mal 3.\n„Die Summe aus dem Dreifachen von a und b“: zuerst 3a, dann plus b.'},
-{id:'m1-pk-te-2aus5',typ:'mc',n:2,m:1,th:'Termrechnen',stufe:'matura',format:'typ1',gk:'AG 1.2, AG 2.1',ti:'Äquivalente Terme',text:'Welche zwei Terme sind äquivalent zu 2 · (a + b) − b? Probier es mit a = 10 und b = 3.',
+{id:'m1-pk-te-2aus5',typ:'mc',n:2,m:1,th:'Termrechnen',stufe:'matura',format:'typ1',gk:'AG 1.2, AG 2.1',ti:'Äquivalente Terme',text:'Welche zwei Terme sind äquivalent zu 2 · (a + b) − b?',
  opts:['2a + b','a + b + a','2a','2a − b','2ab − b'],
  fb:['','','2 · (a + b) = 2a + 2b. Davon wird nur ein b abgezogen.','Auch b wird mit 2 multipliziert: 2b − b = b.','2 · (a + b) ist 2a + 2b, nicht 2ab.'],
  hint:'Probier es mit a = 10 und b = 3.',
@@ -2006,29 +2024,35 @@ const BANK=[
  hint:'7 Pakete minus 5 Pakete sind 2 Pakete.',
  lsg:'7x + 4 = 5x + 16 | − 5x\n2x + 4 = 16 | − 4\n2x = 12 | : 2\nx = 6\nProbe: links 46, rechts 46 ✓'},
 {id:'m1-gl2-klammer',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Zuerst die Klammer',text:'Löse Schritt für Schritt.',
- formel:true,fluss:true,tab:[['4 · (x − 1) = x + 11'],['4x −','?4','= x + 11','| − x'],['?T:x:3*x','− 4 = 11','| +','?4'],['3x =','?15','| :','?3'],['x =','?5']],gen:0,
- fb:['Auch die 1 wird mit 4 multipliziert.','4x − x','Bei 3x steht noch − 4.','11 + 4','Vor x steht 3.','15 : 3'],
- fe:{0:[['1','Auch die 1 wird mit 4 multipliziert.']],1:[['4*x','4x − 1x = 3x'],['5*x','x wird subtrahiert.']],3:[['7','Auf beiden Seiten wird 4 addiert.']],5:[['12','3x heißt 3 mal x: dividieren.']]},
+ formel:true,fluss:true,tab:[['4 · (a − 1) = a + 11'],['4a −','?4','= a + 11','| − a'],['?T:a:3*a','− 4 = 11','| +','?4'],['3a =','?15','| :','?3'],['a =','?5']],gen:0,
+ fb:['Auch die 1 wird mit 4 multipliziert.','4a − a','Bei 3a steht noch − 4.','11 + 4','Vor a steht 3.','15 : 3'],
+ fe:{0:[['1','Auch die 1 wird mit 4 multipliziert.']],1:[['4*a','4a − 1a = 3a'],['5*a','a wird subtrahiert.']],3:[['7','Auf beiden Seiten wird 4 addiert.']],5:[['12','3a heißt 3 mal a: dividieren.']]},
  hint:'4 mal jeden Teil in der Klammer.',
- lsg:'4x − 4 = x + 11 | − x\n3x − 4 = 11 | + 4\n3x = 15 | : 3\nx = 5\nProbe: 4 · (5 − 1) = 16 und 5 + 11 = 16 ✓'},
+ lsg:'4a − 4 = a + 11 | − a\n3a − 4 = 11 | + 4\n3a = 15 | : 3\na = 5\nProbe: 4 · (5 − 1) = 16 und 5 + 11 = 16 ✓'},
+{id:'m1-gl2-buchst',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Nicht immer x',text:'Hier heißt die Variable jedes Mal anders. Der Rechenweg bleibt gleich.',
+ formel:true,tab:[['a) 3t + 4 = 19','also t =','?5'],['b) 2p − 7 = 5','also p =','?6'],['c) 5a = 2a + 12','also a =','?4'],['d) 2 · (z + 3) = 20','also z =','?7']],gen:0,
+ fb:['3t = 15','2p = 12','3a = 12','2z + 6 = 20'],
+ fe:{0:[['15','3t = 15: Dividiere noch durch 3.'],['23/3','4 wird subtrahiert, nicht addiert.']],1:[['-1','Das Gegenteil von minus 7 ist plus 7: 5 + 7.'],['12','2p = 12: Dividiere noch durch 2.']],2:[['12','3a = 12: Dividiere noch durch 3.'],['12/7','2a wird subtrahiert: 5a − 2a = 3a.']],3:[['8.5','Auch die 3 wird mit 2 multipliziert: 2z + 6 = 20.'],['14','2z = 14: Dividiere noch durch 2.']]},
+ hint:'Denk dir statt t, p, a oder z einfach ein x. Mach am Schluss die Probe.',
+ lsg:'a) 3t = 15, t = 5\nb) 2p = 12, p = 6\nc) 3a = 12, a = 4\nd) 2z + 6 = 20, 2z = 14, z = 7'},
 {id:'m1-gl2-minus',typ:'mc',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 1.2, AG 2.2',ti:'Minus vor der Klammer',text:'In der Gleichung 9 − (x − 2) = 5 wird die Klammer aufgelöst und zusammengefasst. Welche Gleichung ist richtig?',
  opts:['11 − x = 5','7 − x = 5','11 + x = 5','9x − 18 = 5','18 − 9x = 5'],
  fb:['','Das Minus dreht auch das zweite Zeichen um: 9 − x + 2.','x wird abgezogen.','Zwischen 9 und der Klammer steht ein Minus, kein Mal.','Zwischen 9 und der Klammer steht ein Minus, kein Mal.'],
  hint:'Ein Minus vor der Klammer dreht beide Zeichen um.',
  lsg:'9 − (x − 2) = 9 − x + 2 = 11 − x\nDie Lösung ist x = 6. Probe: 9 − (6 − 2) = 5 ✓'},
 {id:'m1-gl2-rad',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Zwei Radverleihe',
- text:'Verleih A verlangt 12 € Grundgebühr und 2 € pro Stunde. Verleih B verlangt 5 € pro Stunde und keine Grundgebühr. Die Dauer ist x Stunden.',teile:[
- {typ:'mc',text:'Bei welcher Gleichung kosten beide gleich viel?',opts:['12 + 2x = 5x','12x + 2 = 5x','12 + 2x + 5x = 0','14x = 5x'],fb:['','Die 12 € zahlst du nur einmal, die 2 € für jede Stunde.','Gleich viel heißt: Links steht A, rechts steht B.','Die Grundgebühr zahlst du nicht pro Stunde.'],pkt:1,lsg:'A: 12 + 2x, B: 5x, also 12 + 2x = 5x'},
- {text:'Löse die Gleichung. Bei wie vielen Stunden kosten beide gleich viel?',f:'4',u:'',tol:0.0001,pkt:1,lsg:'12 + 2x = 5x | − 2x\n12 = 3x | : 3\nx = 4\nProbe: 12 + 8 = 20 und 5 · 4 = 20 ✓',err:[['6','5x − 2x = 3x: Dividiere 12 durch 3.'],['12/7','2x wird auf beiden Seiten subtrahiert: 12 = 3x.']]},
+ text:'Verleih A verlangt 12 € Grundgebühr und 2 € pro Stunde. Verleih B verlangt 5 € pro Stunde und keine Grundgebühr. Die Dauer ist t Stunden.',teile:[
+ {typ:'mc',text:'Bei welcher Gleichung kosten beide gleich viel?',opts:['12 + 2t = 5t','12t + 2 = 5t','12 + 2t + 5t = 0','14t = 5t'],fb:['','Die 12 € zahlst du nur einmal, die 2 € für jede Stunde.','Gleich viel heißt: Links steht A, rechts steht B.','Die Grundgebühr zahlst du nicht pro Stunde.'],pkt:1,lsg:'A: 12 + 2t, B: 5t, also 12 + 2t = 5t'},
+ {text:'Löse die Gleichung. Bei wie vielen Stunden kosten beide gleich viel?',f:'4',u:'',tol:0.0001,pkt:1,lsg:'12 + 2t = 5t | − 2t\n12 = 3t | : 3\nt = 4\nProbe: 12 + 8 = 20 und 5 · 4 = 20 ✓',err:[['6','5t − 2t = 3t: Dividiere 12 durch 3.'],['12/7','2t wird auf beiden Seiten subtrahiert: 12 = 3t.']]},
  {typ:'mc',text:'Du brauchst das Rad 6 Stunden. Welcher Verleih ist billiger?',opts:['A, um 6 €','B, um 6 €','A, um 12 €','Beide kosten gleich viel.'],fb:['','Rechne nach: A kostet 12 + 12, B kostet 30.','Das ist nur die Grundgebühr.','Das gilt nur bei 4 Stunden.'],pkt:1,lsg:'A: 12 + 2 · 6 = 24 €\nB: 5 · 6 = 30 €'}],
  hint:'Schreib zuerst die Kosten von A und von B als Term an.'},
 /* Übung 3 */
 {id:'m1-gl3-bruch',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Brüche wegbekommen',text:'Multipliziere beide Seiten mit 6 und löse die Gleichung.',
- formel:true,fluss:true,tab:[['[[x | 2]] + [[x | 3]] = 10','| · 6'],['?T:x:3*x','+','?T:x:2*x','=','?60'],['?T:x:5*x','= 60','| :','?5'],['x =','?12']],gen:0,
- fb:['6 · x : 2','6 · x : 3','Auch rechts mal 6.','3x + 2x','Vor x steht 5.','60 : 5'],
- fe:{0:[['6*x','6x wird noch durch 2 dividiert.'],['2*x','6 : 2 = 3']],1:[['6*x','6x wird noch durch 3 dividiert.'],['3*x','6 : 3 = 2']],2:[['10','Auch die rechte Seite wird mit 6 multipliziert.']],5:[['2','Rechts steht 60, nicht 10.']]},
- hint:'6 · [[x | 2]] = [[6x | 2]]. Kürze das.',
- lsg:'[[x | 2]] + [[x | 3]] = 10 | · 6\n3x + 2x = 60\n5x = 60 | : 5\nx = 12\nProbe: 6 + 4 = 10 ✓'},
+ formel:true,fluss:true,tab:[['[[x | 2]] + [[x | 3]] = 10','| · 6'],['([[x | 2]] + [[x | 3]]) · 6 =','?60'],['[[x | 2]] ·','?6','+ [[x | 3]] ·','?6','= 60'],['?T:x:3*x','+','?T:x:2*x','= 60'],['?T:x:5*x','= 60','| :','?5'],['x =','?12']],gen:0,
+ fb:['Auch rechts mal 6: 10 · 6','Jeder Teil in der Klammer mal 6.','Jeder Teil in der Klammer mal 6.','[[6x | 2]] gekürzt','[[6x | 3]] gekürzt','3x + 2x','Vor x steht 5.','60 : 5'],
+ fe:{0:[['10','Auch die rechte Seite wird mit 6 multipliziert.']],1:[['3','Noch nicht kürzen: Zuerst steht bei jedem Teil mal 6.']],2:[['2','Noch nicht kürzen: Zuerst steht bei jedem Teil mal 6.']],3:[['6*x','6x wird noch durch 2 dividiert.'],['2*x','6 : 2 = 3']],4:[['6*x','6x wird noch durch 3 dividiert.'],['3*x','6 : 3 = 2']],7:[['2','Rechts steht 60, nicht 10.']]},
+ hint:'Schreib zuerst bei jedem Bruch mal 6. Dann kürze: [[x | 2]] · 6 = [[6x | 2]].',
+ lsg:'[[x | 2]] + [[x | 3]] = 10 | · 6\n([[x | 2]] + [[x | 3]]) · 6 = 60\n[[x | 2]] · 6 + [[x | 3]] · 6 = 60\n3x + 2x = 60\n5x = 60 | : 5\nx = 12\nProbe: 6 + 4 = 10 ✓'},
 {id:'m1-gl3-faelle',typ:'zuord',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Wie viele Lösungen?',text:'Ordne den beiden Beschreibungen die passende Gleichung zu.',
  paare:[['Die Gleichung hat keine Lösung.','4x + 1 = 4x + 3'],['Jede Zahl ist eine Lösung.','2 · (x + 3) = 2x + 6']],extra:['4x + 1 = x + 1','5x = 0'],
  hint:'Forme um, bis kein x mehr dasteht oder x allein steht.',
@@ -2070,45 +2094,45 @@ const BANK=[
 {id:'m1-gl-st-kerzen',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Kerzen',
  text:'Kerze A ist 20 cm hoch und wird pro Stunde um 2 cm kürzer. Kerze B ist 14 cm hoch und wird pro Stunde um 1 cm kürzer. Beide werden gleichzeitig angezündet.',teile:[
  {text:'Wie hoch ist Kerze A nach 3 Stunden (in cm)?',f:'14',u:'',tol:0.0001,pkt:1,lsg:'20 − 2 · 3 = 14 cm',err:[['6','Das ist der Teil, der abgebrannt ist.'],['17','Pro Stunde sind es 2 cm.']]},
- {typ:'mc',text:'Nach x Stunden sind beide Kerzen gleich hoch. Welche Gleichung passt?',opts:['20 − 2x = 14 − x','20 + 2x = 14 + x','2x − 20 = 14 − x','20x − 2 = 14x − 1'],fb:['','Die Kerzen werden kürzer, nicht länger.','Von der Höhe 20 cm wird abgezogen, nicht umgekehrt.','2 cm und 1 cm gehören zu den Stunden, 20 cm und 14 cm sind die Höhen am Anfang.'],pkt:1,lsg:'A: 20 − 2x, B: 14 − x, gleich hoch heißt 20 − 2x = 14 − x'},
- {text:'Nach wie vielen Stunden sind beide Kerzen gleich hoch?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'20 − 2x = 14 − x | + 2x\n20 = 14 + x | − 14\n6 = x\nProbe: A und B sind dann beide 8 cm hoch ✓',err:[['8','Das ist die Höhe zu diesem Zeitpunkt.'],['2','Addiere 2x auf beiden Seiten: 20 = 14 + x.']]},
- {typ:'mc',text:'Die Gleichung 20 − 2x = 0 hat die Lösung x = 10. Was bedeutet das?',opts:['Kerze A ist nach 10 Stunden abgebrannt.','Kerze A ist am Anfang 10 cm hoch.','Kerze A brennt pro Stunde 10 cm ab.','Beide Kerzen sind nach 10 Stunden gleich hoch.'],fb:['','x ist eine Zeit in Stunden.','x ist eine Zeit in Stunden.','In der Gleichung kommt nur Kerze A vor.'],pkt:1,lsg:'20 − 2x ist die Höhe von Kerze A. Sie ist 0 cm, wenn die Kerze abgebrannt ist.'}],
- hint:'Schreib für jede Kerze einen Term für die Höhe nach x Stunden an.'},
+ {typ:'mc',text:'Nach t Stunden sind beide Kerzen gleich hoch. Welche Gleichung passt?',opts:['20 − 2t = 14 − t','20 + 2t = 14 + t','2t − 20 = 14 − t','20t − 2 = 14t − 1'],fb:['','Die Kerzen werden kürzer, nicht länger.','Von der Höhe 20 cm wird abgezogen, nicht umgekehrt.','2 cm und 1 cm gehören zu den Stunden, 20 cm und 14 cm sind die Höhen am Anfang.'],pkt:1,lsg:'A: 20 − 2t, B: 14 − t, gleich hoch heißt 20 − 2t = 14 − t'},
+ {text:'Nach wie vielen Stunden sind beide Kerzen gleich hoch?',f:'6',u:'',tol:0.0001,pkt:1,lsg:'20 − 2t = 14 − t | + 2t\n20 = 14 + t | − 14\n6 = t\nProbe: A und B sind dann beide 8 cm hoch ✓',err:[['8','Das ist die Höhe zu diesem Zeitpunkt.'],['2','Addiere 2t auf beiden Seiten: 20 = 14 + t.']]},
+ {typ:'mc',text:'Die Gleichung 20 − 2t = 0 hat die Lösung t = 10. Was bedeutet das?',opts:['Kerze A ist nach 10 Stunden abgebrannt.','Kerze A ist am Anfang 10 cm hoch.','Kerze A brennt pro Stunde 10 cm ab.','Beide Kerzen sind nach 10 Stunden gleich hoch.'],fb:['','t ist eine Zeit in Stunden.','t ist eine Zeit in Stunden.','In der Gleichung kommt nur Kerze A vor.'],pkt:1,lsg:'20 − 2t ist die Höhe von Kerze A. Sie ist 0 cm, wenn die Kerze abgebrannt ist.'}],
+ hint:'Schreib für jede Kerze einen Term für die Höhe nach t Stunden an.'},
 /* Hausübungspaket pk-m1-gleichungen */
-{id:'m1-pk-gl-serie',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Ein Schritt, Serie',text:'Löse die Gleichungen.',
- formel:true,tab:[['a) x + 9 = 4','also x =','?−5'],['b) x − 3 = 8','also x =','?11'],['c) 7x = 63','also x =','?9'],['d) [[x | 5]] = 6','also x =','?30'],['e) −4x = 20','also x =','?−5']],gen:0,
+{id:'m1-pk-gl-serie',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Ein Schritt, Serie',text:'Löse die Gleichungen. Die Variable heißt nicht immer x.',
+ formel:true,tab:[['a) x + 9 = 4','also x =','?−5'],['b) t − 3 = 8','also t =','?11'],['c) 7a = 63','also a =','?9'],['d) [[x | 5]] = 6','also x =','?30'],['e) −4p = 20','also p =','?−5']],gen:0,
  fb:['4 − 9','8 + 3','63 : 7','6 · 5','20 : (−4)'],
- fe:{0:[['5','4 − 9 ist negativ.'],['13','Das Gegenteil von plus 9 ist minus 9.']],1:[['5','Das Gegenteil von minus 3 ist plus 3.']],2:[['56','7x heißt 7 mal x: dividieren.']],3:[['6/5','Das Gegenteil von durch 5 ist mal 5.']],4:[['5','20 : (−4) ist negativ.'],['24','−4x heißt −4 mal x: durch −4 dividieren.']]},
+ fe:{0:[['5','4 − 9 ist negativ.'],['13','Das Gegenteil von plus 9 ist minus 9.']],1:[['5','Das Gegenteil von minus 3 ist plus 3.']],2:[['56','7a heißt 7 mal a: dividieren.']],3:[['6/5','Das Gegenteil von durch 5 ist mal 5.']],4:[['5','20 : (−4) ist negativ.'],['24','−4p heißt −4 mal p: durch −4 dividieren.']]},
  hint:'Mach das Gegenteil und danach die Probe.',
- lsg:'a) x = 4 − 9 = −5\nb) x = 8 + 3 = 11\nc) x = 63 : 7 = 9\nd) x = 6 · 5 = 30\ne) x = 20 : (−4) = −5'},
+ lsg:'a) x = 4 − 9 = −5\nb) t = 8 + 3 = 11\nc) a = 63 : 7 = 9\nd) x = 6 · 5 = 30\ne) p = 20 : (−4) = −5'},
 {id:'m1-pk-gl-zwei',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Zwei Schritte mit dem Strich',text:'Fülle die Lücken aus.',
- formel:true,fluss:true,tab:[['a) 6x + 5 = 47','| −','?5'],['6x =','?42','| :','?6'],['x =','?7'],['b) 3x − 7 = −1','| +','?7'],['3x =','?6','| :','?3'],['x =','?2']],gen:0,
- fb:['Bei 6x steht noch + 5.','47 − 5','Vor x steht 6.','42 : 6','Bei 3x steht noch − 7.','−1 + 7','Vor x steht 3.','6 : 3'],
+ formel:true,fluss:true,tab:[['a) 6x + 5 = 47','| −','?5'],['6x =','?42','| :','?6'],['x =','?7'],['b) 3t − 7 = −1','| +','?7'],['3t =','?6','| :','?3'],['t =','?2']],gen:0,
+ fb:['Bei 6x steht noch + 5.','47 − 5','Vor x steht 6.','42 : 6','Bei 3t steht noch − 7.','−1 + 7','Vor t steht 3.','6 : 3'],
  fe:{1:[['52','Auf beiden Seiten wird 5 subtrahiert.']],5:[['-8','Auf beiden Seiten wird 7 addiert: −1 + 7.'],['8','Rechts steht −1, nicht 1.']]},
- hint:'Zuerst weg mit der Zahl ohne x, dann dividieren.',
- lsg:'6x + 5 = 47 | − 5\n6x = 42 | : 6\nx = 7\n3x − 7 = −1 | + 7\n3x = 6 | : 3\nx = 2'},
-{id:'m1-pk-gl-seiten',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'x auf beiden Seiten, Serie',text:'Löse die Gleichungen im Heft oder auf einem Zettel und gib die Lösung an.',
- formel:true,tab:[['a) 5x = 3x + 8','also x =','?4'],['b) 9x − 4 = 6x + 11','also x =','?5'],['c) 2x + 15 = 7x','also x =','?3'],['d) 10 − x = 4x','also x =','?2']],gen:0,
- fb:['2x = 8','3x = 15','15 = 5x','10 = 5x'],
- fe:{0:[['1','3x wird subtrahiert: 5x − 3x = 2x.'],['8','2x = 8: Dividiere noch durch 2.']],1:[['7/3','Rechts wird 4 addiert: 11 + 4 = 15.'],['15','3x = 15: Dividiere noch durch 3.']],2:[['-3','15 = 7x − 2x = 5x, das ist positiv.'],['5/3','2x wird subtrahiert: 7x − 2x = 5x.']],3:[['10/3','Auf beiden Seiten x addieren: 10 = 5x.']]},
- hint:'Subtrahiere die kleinere Anzahl von x. Bei d) addierst du x.',
- lsg:'a) 2x = 8, x = 4\nb) 3x = 15, x = 5\nc) 15 = 5x, x = 3\nd) 10 = 5x, x = 2'},
+ hint:'Zuerst weg mit der Zahl ohne Variable, dann dividieren.',
+ lsg:'6x + 5 = 47 | − 5\n6x = 42 | : 6\nx = 7\n3t − 7 = −1 | + 7\n3t = 6 | : 3\nt = 2'},
+{id:'m1-pk-gl-seiten',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'basis',gk:'AG 2.2',ti:'Variable auf beiden Seiten, Serie',text:'Löse die Gleichungen im Heft oder auf einem Zettel und gib die Lösung an.',
+ formel:true,tab:[['a) 5x = 3x + 8','also x =','?4'],['b) 9x − 4 = 6x + 11','also x =','?5'],['c) 2t + 15 = 7t','also t =','?3'],['d) 10 − a = 4a','also a =','?2']],gen:0,
+ fb:['2x = 8','3x = 15','15 = 5t','10 = 5a'],
+ fe:{0:[['1','3x wird subtrahiert: 5x − 3x = 2x.'],['8','2x = 8: Dividiere noch durch 2.']],1:[['7/3','Rechts wird 4 addiert: 11 + 4 = 15.'],['15','3x = 15: Dividiere noch durch 3.']],2:[['-3','15 = 7t − 2t = 5t, das ist positiv.'],['5/3','2t wird subtrahiert: 7t − 2t = 5t.']],3:[['10/3','Auf beiden Seiten a addieren: 10 = 5a.']]},
+ hint:'Subtrahiere die kleinere Anzahl, bei a) also 3x. Bei d) addierst du a.',
+ lsg:'a) 2x = 8, x = 4\nb) 3x = 15, x = 5\nc) 15 = 5t, t = 3\nd) 10 = 5a, a = 2'},
 {id:'m1-pk-gl-klammer',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Gleichung mit Klammer',text:'Löse Schritt für Schritt.',
- formel:true,fluss:true,tab:[['5 · (x + 2) − 3 = 3x + 15'],['5x +','?7','= 3x + 15','| − 3x'],['?T:x:2*x','+ 7 = 15','| −','?7'],['2x =','?8','| :','?2'],['x =','?4']],gen:0,
- fb:['5 · 2 − 3','5x − 3x','Bei 2x steht noch + 7.','15 − 7','Vor x steht 2.','8 : 2'],
- fe:{0:[['10','Die − 3 fehlt noch: 10 − 3.'],['-1','Auch die 2 wird mit 5 multipliziert: 10 − 3.']],1:[['8*x','3x wird subtrahiert.']],3:[['22','Auf beiden Seiten wird 7 subtrahiert.']],5:[['6','2x heißt 2 mal x: dividieren.']]},
- hint:'Löse die Klammer auf: 5x + 10. Dann fass die Zahlen zusammen.',
- lsg:'5x + 10 − 3 = 3x + 15\n5x + 7 = 3x + 15 | − 3x\n2x + 7 = 15 | − 7\n2x = 8 | : 2\nx = 4\nProbe: 5 · 6 − 3 = 27 und 12 + 15 = 27 ✓'},
+ formel:true,fluss:true,tab:[['5 · (y + 2) − 3 = 3y + 15'],['5y +','?7','= 3y + 15','| − 3y'],['?T:y:2*y','+ 7 = 15','| −','?7'],['2y =','?8','| :','?2'],['y =','?4']],gen:0,
+ fb:['5 · 2 − 3','5y − 3y','Bei 2y steht noch + 7.','15 − 7','Vor y steht 2.','8 : 2'],
+ fe:{0:[['10','Die − 3 fehlt noch: 10 − 3.'],['-1','Auch die 2 wird mit 5 multipliziert: 10 − 3.']],1:[['8*y','3y wird subtrahiert.']],3:[['22','Auf beiden Seiten wird 7 subtrahiert.']],5:[['6','2y heißt 2 mal y: dividieren.']]},
+ hint:'Löse die Klammer auf: 5y + 10. Dann fass die Zahlen zusammen.',
+ lsg:'5y + 10 − 3 = 3y + 15\n5y + 7 = 3y + 15 | − 3y\n2y + 7 = 15 | − 7\n2y = 8 | : 2\ny = 4\nProbe: 5 · 6 − 3 = 27 und 12 + 15 = 27 ✓'},
 {id:'m1-pk-gl-bruch',typ:'tabelle',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.2',ti:'Gleichungen mit Brüchen',text:'Löse die Gleichungen.',
- formel:true,tab:[['a) [[x | 4]] + 2 = 7','also x =','?20'],['b) [[2x | 3]] = 8','also x =','?12'],['c) [[x + 1 | 2]] = 5','also x =','?9'],['d) [[x | 2]] − [[x | 4]] = 3','also x =','?12']],gen:0,
- fb:['Zuerst minus 2, dann mal 4.','Mal 3, dann durch 2.','Mal 2, dann minus 1.','Mal 4: 2x − x = 12'],
- fe:{0:[['26','Multiplizierst du zuerst mit 4, dann auch die 2: x + 8 = 28.'],['5','Das ist x : 4. Multipliziere noch mit 4.']],1:[['24','Das ist 2x. Dividiere noch durch 2.']],2:[['4','Zuerst mit 2 multiplizieren, dann 1 subtrahieren.'],['11','1 wird subtrahiert.']],3:[['3','Auch rechts wird mit 4 multipliziert.'],['6','Rechts steht 3 · 4 = 12.']]},
+ formel:true,tab:[['a) [[x | 4]] + 2 = 7','also x =','?20'],['b) [[2t | 3]] = 8','also t =','?12'],['c) [[x + 1 | 2]] = 5','also x =','?9'],['d) [[a | 2]] − [[a | 4]] = 3','also a =','?12']],gen:0,
+ fb:['Zuerst minus 2, dann mal 4.','Mal 3, dann durch 2.','Mal 2, dann minus 1.','Mal 4: 2a − a = 12'],
+ fe:{0:[['26','Multiplizierst du zuerst mit 4, dann auch die 2: x + 8 = 28.'],['5','Das ist x : 4. Multipliziere noch mit 4.']],1:[['24','Das ist 2t. Dividiere noch durch 2.']],2:[['4','Zuerst mit 2 multiplizieren, dann 1 subtrahieren.'],['11','1 wird subtrahiert.']],3:[['3','Auch rechts wird mit 4 multipliziert.'],['6','Rechts steht 3 · 4 = 12.']]},
  hint:'Multipliziere beide Seiten mit dem Nenner. Jeder Teil kommt dran.',
- lsg:'a) [[x | 4]] = 5, x = 20\nb) 2x = 24, x = 12\nc) x + 1 = 10, x = 9\nd) mal 4: 2x − x = 12, x = 12'},
+ lsg:'a) [[x | 4]] = 5, x = 20\nb) 2t = 24, t = 12\nc) x + 1 = 10, x = 9\nd) mal 4: 2a − a = 12, a = 12'},
 {id:'m1-pk-gl-rechteck',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'training',gk:'AG 2.1, AG 2.2',ti:'Umfang gegeben',
- text:'Ein rechteckiger Teppich ist x Meter breit und um 1 m länger als breit. Der Umfang, also die Länge des ganzen Randes, ist 14 m.',teile:[
- {typ:'mc',text:'Welche Gleichung passt?',opts:['4x + 2 = 14','2x + 1 = 14','4x + 1 = 14','x · (x + 1) = 14'],fb:['','Das sind erst zwei Seiten.','Die längere Seite kommt zweimal vor, also auch die 1.','Das wäre die Fläche.'],pkt:1,lsg:'x + (x + 1) + x + (x + 1) = 4x + 2'},
- {text:'Wie breit ist der Teppich (in m)?',f:'3',u:'',tol:0.0001,pkt:1,lsg:'4x + 2 = 14 | − 2\n4x = 12 | : 4\nx = 3',err:[['4','Das ist die Länge. Gefragt ist die Breite.'],['12','Dividiere noch durch 4.']]},
+ text:'Ein rechteckiger Teppich ist b Meter breit und um 1 m länger als breit. Der Umfang, also die Länge des ganzen Randes, ist 14 m.',teile:[
+ {typ:'mc',text:'Welche Gleichung passt?',opts:['4b + 2 = 14','2b + 1 = 14','4b + 1 = 14','b · (b + 1) = 14'],fb:['','Das sind erst zwei Seiten.','Die längere Seite kommt zweimal vor, also auch die 1.','Das wäre die Fläche.'],pkt:1,lsg:'b + (b + 1) + b + (b + 1) = 4b + 2'},
+ {text:'Wie breit ist der Teppich (in m)?',f:'3',u:'',tol:0.0001,pkt:1,lsg:'4b + 2 = 14 | − 2\n4b = 12 | : 4\nb = 3',err:[['4','Das ist die Länge. Gefragt ist die Breite.'],['12','Dividiere noch durch 4.']]},
  {text:'Wie groß ist die Fläche des Teppichs (in m²)?',f:'12',u:'',tol:0.0001,pkt:1,lsg:'Länge: 3 + 1 = 4 m\n3 · 4 = 12 m²',err:[['9','Eine Seite ist 4 m lang.'],['14','Das ist der Umfang.']]}],
  hint:'Zeichne das Rechteck und schreib an jede Seite ihre Länge.'},
 {id:'m1-pk-gl-zuord',typ:'zuord',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ1',gk:'AG 2.2',ti:'Gleichung und Lösung',text:'Ordne den beiden Gleichungen die passende Lösung zu.',
@@ -2123,11 +2147,11 @@ const BANK=[
  quelle:'Aufgabe aus der schriftlichen Reifeprüfung Mathematik AHS (Aufgabenpool Nr. 1_445, Wortlaut leicht angepasst). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m1-pk-gl-tonnen',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Regentonnen',
  text:'In Tonne A sind 120 Liter Wasser. Pro Minute fließen 4 Liter ab. In Tonne B sind 20 Liter. Pro Minute fließen 6 Liter dazu.',teile:[
- {typ:'mc',text:'Nach x Minuten ist in beiden Tonnen gleich viel Wasser. Welche Gleichung passt?',opts:['120 − 4x = 20 + 6x','120 + 4x = 20 + 6x','120 − 4x = 20 − 6x','116x = 26x'],fb:['','Aus Tonne A fließt Wasser ab.','In Tonne B fließt Wasser dazu.','Die 120 Liter und die 20 Liter sind nur am Anfang da, sie kommen nicht jede Minute vor.'],pkt:1,lsg:'A: 120 − 4x, B: 20 + 6x'},
- {text:'Nach wie vielen Minuten ist in beiden Tonnen gleich viel Wasser?',f:'10',u:'',tol:0.0001,pkt:1,lsg:'120 − 4x = 20 + 6x | + 4x\n120 = 20 + 10x | − 20\n100 = 10x | : 10\n10 = x',err:[['50','Addiere 4x auf beiden Seiten: rechts stehen dann 10x.'],['14','Subtrahiere 20, nicht addieren.']]},
+ {typ:'mc',text:'Nach t Minuten ist in beiden Tonnen gleich viel Wasser. Welche Gleichung passt?',opts:['120 − 4t = 20 + 6t','120 + 4t = 20 + 6t','120 − 4t = 20 − 6t','116t = 26t'],fb:['','Aus Tonne A fließt Wasser ab.','In Tonne B fließt Wasser dazu.','Die 120 Liter und die 20 Liter sind nur am Anfang da, sie kommen nicht jede Minute vor.'],pkt:1,lsg:'A: 120 − 4t, B: 20 + 6t'},
+ {text:'Nach wie vielen Minuten ist in beiden Tonnen gleich viel Wasser?',f:'10',u:'',tol:0.0001,pkt:1,lsg:'120 − 4t = 20 + 6t | + 4t\n120 = 20 + 10t | − 20\n100 = 10t | : 10\n10 = t',err:[['50','Addiere 4t auf beiden Seiten: rechts stehen dann 10t.'],['14','Subtrahiere 20, nicht addieren.']]},
  {text:'Wie viel Liter sind dann in jeder Tonne?',f:'80',u:'',tol:0.0001,pkt:1,lsg:'A: 120 − 4 · 10 = 80 L\nB: 20 + 6 · 10 = 80 L ✓',err:[['40','So viel ist aus Tonne A abgeflossen.'],['60','So viel ist in Tonne B dazugekommen.']]},
- {typ:'mc',text:'Was gibt die Lösung der Gleichung 120 − 4x = 0 an?',opts:['nach wie vielen Minuten Tonne A leer ist','wie viele Liter am Anfang in Tonne A sind','wie viele Liter pro Minute abfließen','nach wie vielen Minuten Tonne B leer ist'],fb:['','x ist eine Zeit in Minuten.','x ist eine Zeit in Minuten.','In der Gleichung kommt nur Tonne A vor.'],pkt:1,lsg:'120 − 4x ist die Wassermenge in A. Sie ist 0, wenn die Tonne leer ist, also nach 30 Minuten.'}],
- hint:'Schreib für jede Tonne einen Term für die Wassermenge nach x Minuten an.'},
+ {typ:'mc',text:'Was gibt die Lösung der Gleichung 120 − 4t = 0 an?',opts:['nach wie vielen Minuten Tonne A leer ist','wie viele Liter am Anfang in Tonne A sind','wie viele Liter pro Minute abfließen','nach wie vielen Minuten Tonne B leer ist'],fb:['','t ist eine Zeit in Minuten.','t ist eine Zeit in Minuten.','In der Gleichung kommt nur Tonne A vor.'],pkt:1,lsg:'120 − 4t ist die Wassermenge in A. Sie ist 0, wenn die Tonne leer ist, also nach 30 Minuten.'}],
+ hint:'Schreib für jede Tonne einen Term für die Wassermenge nach t Minuten an.'},
 {id:'m1-pk-gl-jobs',typ:'teile',m:1,th:'Einfache Gleichungen',stufe:'matura',format:'typ2',gk:'AG 2.2',ti:'Zwei Nebenjobs',
  text:'Job A bringt 15 € pro Stunde und dazu 60 € Fahrtgeld im Monat. Job B bringt 17 € pro Stunde ohne Fahrtgeld. Du arbeitest x Stunden im Monat.',teile:[
  {text:'Wie viel verdienst du bei Job A in einem Monat mit 20 Stunden (in €)?',f:'360',u:'',tol:0.0001,pkt:1,lsg:'15 · 20 + 60 = 300 + 60 = 360 €',err:[['300','Das Fahrtgeld fehlt.'],['1500','Das Fahrtgeld bekommst du nur einmal im Monat.']]},
@@ -2313,12 +2337,12 @@ const BANK=[
  paare:[['85°','spitzer Winkel'],['150°','stumpfer Winkel']],extra:['rechter Winkel','gestreckter Winkel'],
  hint:'Vergleiche mit einem rechten Winkel, also 90°.',
  lsg:'85° ist kleiner als 90°: spitz.\n150° liegt zwischen 90° und 180°: stumpf.'},
-{id:'m1-wi1-schnitt',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Zwei Geraden schneiden sich',text:'Ein Winkel ist 40° groß. Wie groß sind die anderen drei?',bild:'gm-schnitt2',
- formel:true,tab:[['β =','?140','°'],['γ =','?40','°'],['δ =','?140','°']],gen:0,
- fb:['β und 40° ergeben zusammen 180°.','γ liegt gegenüber von 40°.','δ liegt gegenüber von β.'],
- fe:{0:[['50','Nebeneinander sind es zusammen 180°, nicht 90°.'],['320','Nebeneinander sind es zusammen 180°, nicht 360°.'],['40','Gleich groß ist nur der Winkel gegenüber.']],1:[['140','Gegenüberliegende Winkel sind gleich groß.']],2:[['40','δ liegt neben dem Winkel mit 40°.']]},
+{id:'m1-wi1-schnitt',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Zwei Geraden schneiden sich',text:'Ein Winkel ist 55° groß. Wie groß sind die anderen drei?',bild:'gm-schnitt2',
+ formel:true,tab:[['β =','?125','°'],['γ =','?55','°'],['δ =','?125','°']],gen:0,
+ fb:['β und 55° ergeben zusammen 180°.','γ liegt gegenüber von 55°.','δ liegt gegenüber von β.'],
+ fe:{0:[['35','Nebeneinander sind es zusammen 180°, nicht 90°.'],['305','Nebeneinander sind es zusammen 180°, nicht 360°.'],['55','Gleich groß ist nur der Winkel gegenüber.']],1:[['125','Gegenüberliegende Winkel sind gleich groß.']],2:[['55','δ liegt neben dem Winkel mit 55°.']]},
  hint:'Zwei Winkel nebeneinander sind zusammen ein gestreckter Winkel.',
- lsg:'β = 180° − 40° = 140°\nγ = 40° (gegenüber)\nδ = 140° (gegenüber von β)\nProbe: 40 + 140 + 40 + 140 = 360 ✓'},
+ lsg:'β = 180° − 55° = 125°\nγ = 55° (gegenüber)\nδ = 125° (gegenüber von β)\nProbe: 55 + 125 + 55 + 125 = 360 ✓'},
 {id:'m1-wi1-zeichen',typ:'luecke',m:1,th:'Geometrische Figuren',stufe:'training',ti:'Parallel und normal',text:'g ⊥ h bedeutet, dass g und h {{einen rechten Winkel bilden|überall denselben Abstand haben|gleich lang sind}}. Sind zwei verschiedene Geraden beide normal auf h, dann sind sie zueinander {{parallel|normal|stumpf}}.',
  fb:['Das Zeichen ⊥ sieht selbst wie ein rechter Winkel aus.','Denk an zwei Zaunlatten, die beide senkrecht auf dem Boden stehen.'],
  hint:'Zeichne h waagrecht und zwei Geraden, die im rechten Winkel darauf stehen.',
@@ -2369,8 +2393,8 @@ const BANK=[
  lsg:'D = (1 | 4)\nAB: 5 − 1 = 4\nBC: 4 − 1 = 3'},
 /* Selbsttest */
 {id:'m1-wi-st-aussagen',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',ti:'Aussagen über Dreiecke',text:'Welche zwei Aussagen treffen auf jedes rechtwinkelige Dreieck zu?',
- opts:['Die beiden anderen Winkel ergeben zusammen 90°.','Die Hypotenuse ist länger als jede der beiden Katheten.','Zwei Seiten sind gleich lang.','Einer der Winkel ist stumpf.','Die Höhe auf eine Kathete liegt außerhalb des Dreiecks.'],
- fb:['','','Das kann vorkommen, muss aber nicht sein.','90° + ein stumpfer Winkel wäre schon mehr als 180°.','Die Katheten stehen normal aufeinander. Die Höhe auf eine Kathete ist die andere Kathete.'],
+ opts:['Die beiden anderen Winkel ergeben zusammen 90°.','Die Hypotenuse ist länger als jede der beiden Katheten.','Zwei Seiten sind gleich lang.','Ein Winkel ist größer als 90°.','Die Höhe auf eine Kathete liegt außerhalb des Dreiecks.'],
+ fb:['','','Das kann vorkommen, muss aber nicht sein.','Der rechte Winkel hat genau 90°. Für die beiden anderen bleiben zusammen nur 90°, also sind beide spitz.','Die Katheten stehen normal aufeinander. Die Höhe auf eine Kathete ist die andere Kathete.'],
  hint:'Die Winkelsumme ist 180°.',
  lsg:'180° − 90° = 90° für die beiden anderen Winkel ✓\nDie Hypotenuse liegt dem größten Winkel gegenüber und ist die längste Seite ✓'},
 {id:'m1-wi-st-luecke',typ:'luecke',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',ti:'Zwei Winkel gleich',text:'Ein Dreieck mit den Winkeln 50° und 80° ist {{gleichschenklig|rechtwinkelig|gleichseitig}}, weil {{der dritte Winkel auch 50° hat|der dritte Winkel 90° hat|alle Winkel spitz sind}}.',
@@ -2451,10 +2475,12 @@ const BANK=[
  rech:['9*4','4*9'],rechM:'Schreib auch die Rechnung an: Seite mal Höhe.',f:'36',u:'',tol:0.0001,
  hint:'Welche Strecke steht normal auf der unteren Seite?',
  lsg:'A = a · h\n9 · 4 = 36 cm²\nDie schräge Seite mit 5 cm brauchst du nicht.',err:[['45','Du hast mit der schrägen Seite gerechnet. Nimm die Höhe.'],['18','Halbieren musst du nur beim Dreieck.'],['28','Das ist der Umfang.']]},
-{id:'m1-fl1-drei',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Dreieck',text:'Berechne die Fläche des Dreiecks (in cm²). Schreib die ganze Zeile an: Rechnung = Ergebnis.',bild:'fl-drei',
- rech:['10*4/2','4*10/2','(10*4)/2','(4*10)/2','0.5*10*4','0.5*4*10','10*4*0.5','4*10*0.5','1/2*10*4','1/2*4*10','10*4*1/2','10/2*4','4/2*10','10*2'],rechM:'Schreib auch die Rechnung an: Seite mal Höhe durch 2.',f:'20',u:'',tol:0.0001,
- hint:'Die Höhe mit 4 cm gehört zur Seite mit 10 cm.',
- lsg:'A = [[c · h | 2]]\n10 · 4 : 2 = 20 cm²',err:[['40','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['25','Nimm die Höhe, nicht die schräge Seite.'],['23.1','Das ist der Umfang.']]},
+{id:'m1-fl1-drei',typ:'tabelle',kurz:true,m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Dreieck: zuerst Zahlen, dann h',text:'Die Höhe des Dreiecks ist h cm. Berechne die Fläche für h = 4 und h = 6. Rechne dann genauso mit dem Buchstaben h.',bild:'fl-drei',
+ formel:true,tab:[['h = 4: A =','?20','cm²'],['h = 6: A =','?30','cm²'],['mit h: A =','?T:h:5*h','cm²']],gen:0,
+ fb:['10 · 4 : 2','10 · 6 : 2','10 · h : 2. Wie oft kommt h dann vor?'],
+ fe:{0:[['40','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['14','Seite mal Höhe, nicht plus.']],1:[['60','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['16','Seite mal Höhe, nicht plus.']],2:[['10*h','Das ist das Parallelogramm. Das Dreieck ist die Hälfte.'],['10+h','Seite mal Höhe, nicht plus.'],['h/2','Die Seite mit 10 cm fehlt noch.']]},
+ hint:'Schreib zuerst die Rechnung mit 4 an. Dann ersetz in deiner Rechnung die 4 durch h.',
+ lsg:'10 · 4 : 2 = 20 cm²\n10 · 6 : 2 = 30 cm²\n[[10 · h | 2]] = 5h, also A = 5h cm²\nProbe mit h = 4: 5 · 4 = 20 ✓'},
 {id:'m1-fl1-trap',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',gk:'AG 2.1',ti:'Trapez Schritt für Schritt',text:'Berechne die Fläche des Trapezes.',bild:'fl-trap',
  formel:true,fluss:true,tab:[['a + c =','?12','m'],['(a + c) · h =','?36'],['A =','?18','m²']],gen:0,
  fb:['8 + 4','12 · 3','36 : 2'],
@@ -2475,10 +2501,10 @@ const BANK=[
  hint:'Schreib die Formel an, setz ein und löse die Gleichung.',
  lsg:'35 = 7 · b, b = 5 m\n48 = 8 · h, h = 6 cm\n12 = [[6 · h | 2]], also 24 = 6 · h und h = 4 cm\n81 = a · a, a = 9 m'},
 {id:'m1-fl2-boden',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1',ti:'Neuer Boden',
- text:'Ein Raum in L-Form bekommt einen neuen Boden. Alle Ecken sind rechte Winkel.',bild:'fl-l',teile:[
- {text:'Wie groß ist der Raum (in m²)?',f:'26',u:'',tol:0.0001,pkt:1,lsg:'4 · 5 + 2 · 3 = 26 m²\noder 6 · 5 − 2 · 2 = 26 m²',err:[['30','Das ist das ganze Rechteck mit der fehlenden Ecke.'],['20','Es fehlt noch der rechte Teil.'],['22','Das ist der Umfang.']]},
- {text:'Ein Quadratmeter Boden kostet 40 €. Für den Verschnitt kauft man 10 % mehr. Was kostet der Boden (in €)?',f:'1144',u:'',tol:0.0001,pkt:1,lsg:'26 · 1,1 = 28,6 m²\n28,6 · 40 = 1 144 €',err:[['1040','Die 10 % Verschnitt fehlen noch.'],['104','Das sind nur die 10 %.']]},
- {typ:'mc',text:'Welcher Term gibt die Fläche an, wenn der Raum links nicht 5 m, sondern x Meter lang ist? Der rechte Teil bleibt gleich.',opts:['4x + 6','6x − 4','4x + 2','10x'],fb:['','So würde sich auch der rechte Teil ändern.','Der rechte Teil ist 2 · 3 = 6 m² groß.','4x und 6 sind nicht gleichartig.'],pkt:1,lsg:'linker Teil 4 · x, rechter Teil 2 · 3 = 6'}],
+ text:'Ein Raum in L-Form bekommt einen neuen Boden. Alle Ecken sind rechte Winkel.',bild:'fl-l2',teile:[
+ {text:'Wie groß ist der Raum (in m²)?',f:'34',u:'',tol:0.0001,pkt:1,lsg:'3 · 6 + 4 · 4 = 34 m²\noder 7 · 6 − 4 · 2 = 34 m²',err:[['42','Das ist das ganze Rechteck mit der fehlenden Ecke.'],['18','Es fehlt noch der rechte Teil.'],['26','Das ist der Umfang.']]},
+ {text:'Ein Quadratmeter Boden kostet 40 €. Für den Verschnitt kauft man 10 % mehr. Was kostet der Boden (in €)?',f:'1496',u:'',tol:0.0001,pkt:1,lsg:'34 · 1,1 = 37,4 m²\n37,4 · 40 = 1 496 €',err:[['1360','Die 10 % Verschnitt fehlen noch.'],['136','Das sind nur die 10 %.']]},
+ {typ:'mc',text:'Welcher Term gibt die Fläche an, wenn der Raum links nicht 6 m, sondern x Meter lang ist? Der rechte Teil bleibt gleich.',opts:['3x + 16','7x − 8','3x + 4','19x'],fb:['','So würde sich auch der rechte Teil ändern.','Der rechte Teil ist 4 · 4 = 16 m² groß.','3x und 16 sind nicht gleichartig.'],pkt:1,lsg:'linker Teil 3 · x, rechter Teil 4 · 4 = 16'}],
  hint:'Zerlege den Raum in zwei Rechtecke.'},
 {id:'m1-fl2-formel',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Von Zahlen zur Formel',
  text:'Ein Rechteck hat den Umfang U und die Seiten a und b.',teile:[
@@ -2487,7 +2513,7 @@ const BANK=[
  {typ:'mc',text:'Welche Formel ist richtig?',opts:['b = [[U − 2 · a | 2]]','b = [[U − a | 2]]','b = U − 2 · a','b = [[U | 2 · a]]'],fb:['','Die Seite a kommt zweimal vor.','Es fehlt noch das Halbieren.','Der Umfang ist eine Summe, kein Produkt.'],pkt:1,lsg:'U = 2a + 2b | − 2a\nU − 2a = 2b | : 2\n[[U − 2 · a | 2]] = b'}],
  hint:'Mach mit den Buchstaben dieselben Schritte wie mit den Zahlen.'},
 /* Übung 3 */
-{id:'m1-fl3-aendern',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1',ti:'Mit welchem Faktor?',text:'Mit welcher Zahl wird die Fläche multipliziert? Probier es mit einfachen Zahlen aus.',
+{id:'m1-fl3-aendern',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'training',gk:'AG 2.1',ti:'Mit welchem Faktor?',text:'Mit welcher Zahl wird die Fläche multipliziert?',
  tab:[['Änderung','Faktor'],['Rechteck: nur die Breite wird verdreifacht','?3'],['Quadrat: alle Seiten werden verdoppelt','?4'],['Dreieck: c und h werden beide verdoppelt','?4'],['Rechteck: Länge mal 4, Breite halbiert','?2']],gen:0,
  fb:['Nur ein Faktor ändert sich.','2 · 2','2 · 2','4 · 0,5'],
  fe:{0:[['9','Nur eine Seite wird verdreifacht.']],1:[['2','Beide Richtungen verdoppeln sich: 2 · 2.']],2:[['2','Beide Größen verdoppeln sich: 2 · 2.'],['8','Die 2 im Nenner bleibt gleich.']],3:[['8','Die Breite wird halbiert, nicht verdoppelt.'],['4','Die Breite ändert sich auch.']]},
@@ -2498,10 +2524,10 @@ const BANK=[
  fb:['','100 cm sind 1 Meter. Bei der Fläche musst du beide Seiten umrechnen.','Rechne 100 · 100.','400 cm ist der Umfang dieses Quadrats.','Multiplizieren, nicht addieren.'],
  hint:'Rechne die Fläche in Zentimetern aus.',
  lsg:'1 m² = 100 cm · 100 cm = 10 000 cm²'},
-{id:'m1-fl3-trapez',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Trapez',text:'Mit welchen zwei Formeln kann man den Flächeninhalt A dieses Trapezes berechnen? Probier es mit a = 6, b = 4 und c = 2.',bild:'fl-mtrap',
+{id:'m1-fl3-trapez',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Trapez',text:'Mit welchen zwei Formeln kann man den Flächeninhalt A dieses Trapezes berechnen?',bild:'fl-mtrap',
  opts:['A = [[1 | 2]] · (a + c) · b','A = b · c + [[(a − c) · b | 2]]','A = 0,5 · a · b − c','A = 0,5 · a · b − (a + c) · b','A = [[1 | 2]] · a · b + b · c'],
  fb:['','','Mit den Zahlen käme 10 heraus. Eine Länge darf man von einer Fläche nicht abziehen.','Mit den Zahlen käme eine negative Zahl heraus.','Mit den Zahlen käme 20 heraus. Das Dreieck rechts hat unten nur die Seite a − c.'],
- hint:'Zerlege das Trapez in ein Rechteck und ein Dreieck. Die Höhe ist hier b.',
+ hint:'Zerlege das Trapez in ein Rechteck und ein Dreieck. Die Höhe ist hier b. Probier es mit a = 6, b = 4 und c = 2.',
  lsg:'Mit der Trapezformel: [[1 | 2]] · (a + c) · b ✓\nZerlegt: Rechteck b · c und Dreieck [[(a − c) · b | 2]] ✓\nMit a = 6, b = 4, c = 2 ergeben beide 16.',
  quelle:'Aufgabe aus dem Aufgabenpool Mathematik AHS (Nr. 1_070, Wortlaut leicht angepasst). Datenquelle: Bundesministerium für Bildung, CC BY 4.0'},
 {id:'m1-fl3-terme',typ:'zuord',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Terme am Rechteck',text:'Ein Zimmer ist a Meter lang und b Meter breit. Ein Quadratmeter Boden kostet p Euro. Ordne den beiden Größen den passenden Term zu.',
@@ -2518,16 +2544,16 @@ const BANK=[
  fb:['Der Umfang ist 4 · a. Wird a verdreifacht, wird auch 4 · a verdreifacht.','Bei der Fläche ändern sich Länge und Breite: 3 · 3.'],
  hint:'Nimm ein Quadrat mit 2 cm Seitenlänge.',
  lsg:'U: 4 · 2 = 8 und 4 · 6 = 24, dreimal so groß\nA: 2 · 2 = 4 und 6 · 6 = 36, neunmal so groß'},
-{id:'m1-fl-st-rahmen',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Weg um ein Beet',text:'Ein quadratisches Beet hat die Seitenlänge a Meter. Rundherum führt ein 1 m breiter Weg. Mit welchen zwei Termen kann man die Fläche des Weges in m² berechnen? Probier es mit a = 3.',
+{id:'m1-fl-st-rahmen',typ:'mc',n:2,m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Weg um ein Beet',text:'Ein quadratisches Beet hat die Seitenlänge a Meter. Rundherum führt ein 1 m breiter Weg. Mit welchen zwei Termen kann man die Fläche des Weges in m² berechnen?',bild:'fl-weg',
  opts:['(a + 2) · (a + 2) − a · a','4 · a + 4','(a + 1) · (a + 1) − a · a','4 · a','a · a + 2'],
  fb:['','','Der Weg ist auf beiden Seiten 1 m breit, also kommen 2 m dazu.','Es fehlen die vier Ecken.','Beet und Weg zusammen sind ein größeres Quadrat, davon wird das Beet abgezogen.'],
- hint:'Mach eine Skizze. Wie lang ist das große Quadrat mit Weg, wenn das Beet 3 m lang ist?',
+ hint:'Wie lang ist das große Quadrat mit Weg, wenn das Beet 3 m lang ist?',
  lsg:'Mit a = 3: Das große Quadrat ist 5 m lang, 25 − 9 = 16 m².\n(3 + 2) · (3 + 2) − 3 · 3 = 16 ✓\n4 · 3 + 4 = 16 ✓ (vier Streifen mit a · 1 und vier Ecken)'},
 {id:'m1-fl-st-grund',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Grundstück',
  text:'Ein Grundstück hat die Form eines Trapezes. Die Skizze zeigt die Längen.',bild:'fl-grund',teile:[
- {text:'Wie groß ist das Grundstück (in m²)?',f:'500',u:'',tol:0.0001,pkt:1,lsg:'(30 + 20) · 20 : 2 = 500 m²',err:[['1000','Zum Schluss noch durch 2.'],['600','Das ist ein Rechteck mit 30 m Länge.'],['400','Das ist nur der rechteckige Teil.']]},
- {text:'Ein Quadratmeter kostet 200 €. Dazu kommen 3,5 % Steuer vom Kaufpreis. Wie hoch ist die Steuer (in €)?',f:'3500',u:'',tol:0.0001,pkt:1,lsg:'Kaufpreis: 500 · 200 = 100 000 €\n0,035 · 100 000 = 3 500 €',err:[['100000','Das ist der Kaufpreis.'],['103500','Gefragt ist nur die Steuer.'],['35000','3,5 % sind 0,035.']]},
- {typ:'mc',text:'Ein anderes Grundstück hat dieselbe Fläche und ist ein Rechteck mit 40 m Länge. Mit welcher Gleichung berechnet man die Breite b?',opts:['40 · b = 500','40 + b = 500','2 · (40 + b) = 500','b = 500 · 40'],fb:['','Fläche ist Länge mal Breite.','Das wäre der Umfang.','Hier muss dividiert werden.'],pkt:1,lsg:'40 · b = 500, also b = 12,5 m'}],
+ {text:'Wie groß ist das Grundstück (in m²)?',f:'800',u:'',tol:0.0001,pkt:1,lsg:'(50 + 30) · 20 : 2 = 800 m²',err:[['1600','Zum Schluss noch durch 2.'],['1000','Das ist ein Rechteck mit 50 m Länge.'],['600','Das ist nur der rechteckige Teil.']]},
+ {text:'Ein Quadratmeter kostet 200 €. Dazu kommen 3,5 % Steuer vom Kaufpreis. Wie hoch ist die Steuer (in €)?',f:'5600',u:'',tol:0.0001,pkt:1,lsg:'Kaufpreis: 800 · 200 = 160 000 €\n0,035 · 160 000 = 5 600 €',err:[['160000','Das ist der Kaufpreis.'],['165600','Gefragt ist nur die Steuer.'],['56000','3,5 % sind 0,035.']]},
+ {typ:'mc',text:'Ein anderes Grundstück hat dieselbe Fläche und ist ein Rechteck mit 40 m Länge. Mit welcher Gleichung berechnet man die Breite b?',opts:['40 · b = 800','40 + b = 800','2 · (40 + b) = 800','b = 800 · 40'],fb:['','Fläche ist Länge mal Breite.','Das wäre der Umfang.','Hier muss dividiert werden.'],pkt:1,lsg:'40 · b = 800, also b = 20 m'}],
  hint:'A = [[(a + c) · h | 2]]'},
 {id:'m1-fl-st-garten',typ:'teile',m:1,th:'Geometrische Figuren',stufe:'matura',format:'typ2',gk:'AG 2.1, AG 2.2',ti:'Zaun und Gehege',
  text:'Für ein rechteckiges Gehege gibt es 40 m Zaun, der ganz aufgebraucht wird. Eine Seite ist x Meter lang.',teile:[
@@ -2626,10 +2652,10 @@ const BANK=[
  fe:{0:[['3','2 − 5 ist negativ.'],['7','Beim Dividieren wird subtrahiert.']],1:[['-3','Hochzahlen addieren: 3 + (−1).'],['4','3 + (−1) = 2']],2:[['4','x⁴ steht im Nenner. Oben geschrieben wird die Hochzahl negativ.']],3:[['6','Hochzahlen addieren: −2 + (−3).'],['-1','−2 + (−3) = −5'],['5','Beide Hochzahlen sind negativ.']],4:[['-1','2 − (−3) = 2 + 3']]},
  hint:'Die Regeln gelten auch für negative Hochzahlen.',
  lsg:'2 − 5 = −3\n3 − 1 = 2\nx⁻⁴\n−2 − 3 = −5\n2 − (−3) = 5'},
-{id:'m2-pt2-fehler',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Wer hat recht?',text:'Fünf Leute vereinfachen. Wer hat recht? Probier es mit x = 2 aus.',
+{id:'m2-pt2-fehler',typ:'mc',m:2,th:'Potenzen',stufe:'training',gk:'AG 2.1',ti:'Wer hat recht?',text:'Fünf Leute vereinfachen. Wer hat recht?',
  opts:['Eva: x³ · x³ = x⁶','Ali: x³ · x³ = x⁹','Mia: x³ + x³ = x⁶','Tom: x³ · x³ = 2x³','Ben: x³ + x² = x⁵'],
  fb:['','Hochzahlen addieren: 3 + 3 = 6.','x³ + x³ sind zwei gleiche Dinge, also 2x³.','2x³ ist x³ + x³, nicht x³ · x³.','Bei plus gibt es keine Regel für die Hochzahlen. Mit x = 2: 8 + 4 = 12, aber 2⁵ = 32.'],
- hint:'Für x = 2 ist x³ = 8.',
+ hint:'Probier es mit x = 2 aus. Für x = 2 ist x³ = 8.',
  lsg:'x³ · x³ = x³⁺³ = x⁶\nProbe mit x = 2: 8 · 8 = 64 und 2⁶ = 64 ✓'},
 /* Übung 3 */
 {id:'m2-pt3-vorzeichen',typ:'tabelle',m:2,th:'Potenzen',stufe:'basis',gk:'AG 2.1',ti:'Potenz einer Potenz mit Minus',text:'Welche Hochzahl kommt heraus? Achte auf das Vorzeichen.',
@@ -12198,8 +12224,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-bruch",
   "m": 1,
-  "v": 4,
-  "neu": "Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
+  "v": 5,
+  "neu": "Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.",
   "titel": "Brüche und Dezimalzahlen",
   "beschr": "Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -12211,7 +12237,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Was ein Bruch bedeutet",
-    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40."
+    "text": "Drei Pizzen werden auf vier Personen gerecht aufgeteilt. **Wie viel bekommt jede Person?**\n\n[[Bild br-pz-ganz]]\n\n[[Klick]]\n\nJede Pizza wird in vier gleich große Stücke geschnitten. Ana, Ben, Cem und Dora bekommen von jeder Pizza ein Stück:\n\n[[Bild br-pz-schnitt]]\n\n[[Klick]]\n\nJede Person hat dann drei Stücke auf dem Teller:\n\n[[Bild br-pz-teller]]\n\n[[Klick]]\n\nJede Person bekommt drei Viertel einer Pizza. Ein Bruch ist also eine Division:\n\n~ 3 : 4 = [[3 | 4]]\n~ = 0,75\n\n| Teil des Bruchs | [[+]] Bedeutung bei [[3 | 4]] |\n| Zähler (oben) | 3 Teile werden genommen |\n| Nenner (unten) | in 4 gleich große Teile wird geteilt |\n\n[[Klick]]\n\nDer Nenner ist nie 0, denn durch 0 kann man nicht dividieren.\n\n**Berechne [[3 | 4]] von 2 400 €.**\n\n[[Klick]]\n\nZuerst teilen, dann vervielfachen:\n\n~ 2 400 : 4 = 600\n~ 600 · 3 = 1 800\n\n[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.\n\n**Wie multipliziert man einen Bruch mit einer Zahl?**\n\n[[Klick]]\n\nDie Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:\n\n~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]\n~ = [[7 200 | 4]]\n~ = 1 800\n\nMit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.\n\n> **„von“ heißt „mal“**\n> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]\n> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40."
    },
    {
     "typ": "text",
@@ -12224,6 +12250,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-br1-kuerzen",
      "m1-br1-zwoelftel",
+     "m1-br1-von",
      "m1-br1-teil",
      "m1-br1-luecke"
     ]
@@ -12231,7 +12258,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Brüche addieren und subtrahieren",
-    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
+    "text": "Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**\n\n[[Klick]]\n\n[[Animation bruchadd]]\n\nDrittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, denn 12 ist durch 3 und durch 4 teilbar:\n\n~ [[1 | 3]] + [[1 | 4]] = [[4 | 12]] + [[3 | 12]]\n~ = [[7 | 12]]\n\n[[7 | 12]] des Lohns sind weg, [[5 | 12]] bleiben übrig. Die Probe stimmt: 2 400 : 12 · 5 = 1 000 €.\n\n> **Addieren und Subtrahieren**\n> ~ [[a | c]] + [[b | c]] = [[a + b | c]]\n> ~ [[a | c]] − [[b | c]] = [[a − b | c]]\n> In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.\n\n[[Klick]]\n\n**Wie findest du immer einen gemeinsamen Nenner, zum Beispiel bei [[2 | 3]] + [[1 | 5]]?**\n\n[[Klick]]\n\nMultipliziere die beiden Nenner: 3 · 5 = 15. Jeder Bruch wird mit dem Nenner des anderen erweitert:\n\n~ [[2 | 3]] + [[1 | 5]] = [[2 · 5 | 3 · 5]] + [[1 · 3 | 5 · 3]]\n~ = [[10 + 3 | 15]]\n~ = [[13 | 15]]\n\n> **Verschiedene Nenner**\n> ~ [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]]\n> ~ [[a | b]] − [[c | d]] = [[a · d − c · b | b · d]]\n> In Worten: Multipliziere jeden Zähler mit dem Nenner des anderen Bruchs. Unten steht Nenner mal Nenner. (b und d sind nicht 0.)\n\nDas klappt immer. Oft gibt es einen kleineren gemeinsamen Nenner, dann bleiben die Zahlen klein: Bei [[3 | 4]] und [[1 | 6]] genügt 12 statt 24.\n\n[[Klick]]\n\n**Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**\n\n[[Klick]]\n\n~ [[1 | 2]] − [[2 | 3]] = [[3 | 6]] − [[4 | 6]] = −[[1 | 6]]\n~ 2 + [[3 | 5]] = [[10 | 5]] + [[3 | 5]] = [[13 | 5]]\n\nEine ganze Zahl schreibst du zuerst als Bruch: 2 = [[10 | 5]]."
    },
    {
     "typ": "text",
@@ -12276,7 +12303,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
+    "text": "| Thema | Regel und Beispiel |\n| Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |\n| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |\n| Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |\n| plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |\n| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |\n| mal | oben mal oben, unten mal unten |\n| durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |\n| Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |\n\n**Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden."
    },
    {
     "typ": "aufgaben",
@@ -12294,8 +12321,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-mengen",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
+  "v": 4,
+  "neu": "Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.",
   "titel": "Zahlenmengen",
   "beschr": "Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.",
   "schritte": [
@@ -12312,7 +12339,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Von den ganzen zu den rationalen Zahlen",
-    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
+    "text": "**Drei Personen teilen sich 2 Pizzen. Gibt es dafür eine ganze Zahl?**\n\n[[Klick]]\n\nNein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man also auch die Brüche.\n\n> **Rationale Zahlen ℚ**\n> Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.\n> ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0\n\n**Kurz erinnert:** Der Punkt über einer Ziffer heißt **periodisch**. Diese Ziffer wiederholt sich ohne Ende.\n\n| Schreibweise | bedeutet |\n| 0,[[.3]] | 0,3333… |\n| 1,1[[.6]] | 1,1666… |\n\nMan liest „null Komma drei periodisch“. Bei 1,1[[.6]] wiederholt sich nur die 6.\n\n**Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**\n\n[[Klick]]\n\nAlle vier, denn jede lässt sich als Bruch schreiben:\n\n| Zahl | [[+]] als Bruch |\n| 0,7 | [[7 | 10]] |\n| −1,25 | −[[5 | 4]] |\n| 0,[[.3]] | [[1 | 3]] |\n| 6 | [[6 | 1]] |\n\n[[Klick]]\n\nRational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezimalzahlen. Das gilt auch umgekehrt: Dividierst du Zähler durch Nenner, kommt **immer** eine endliche oder eine periodische Dezimalzahl heraus."
    },
    {
     "typ": "aufgaben",
@@ -12326,7 +12353,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Eine Menge liegt in der anderen",
-    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
+    "text": "Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]]?**\n\n[[Klick]]\n\n[[Animation zmengen]]\n\n> **Teilmengen**\n> [[Bild mb-zm]]\n> ~ ℕ ⊂ ℤ ⊂ ℚ\n> In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.\n> Brüche als Dezimalzahl sind immer **endlich oder periodisch**: [[3 | 4]] = 0,75 und [[7 | 6]] = 1,1[[.6]].\n\n**Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**\n\n[[Klick]]\n\nNein. Ein einziges **Gegenbeispiel** genügt: −5 ist ganz, aber nicht natürlich.\n\n**Bei der Matura** steht manchmal ⊆ statt ⊂. Das heißt „Teilmenge oder gleich“. Mit einem kleinen Plus sind nur die positiven Zahlen gemeint: ℤ⁺ = {1, 2, 3, …}. Die 0 gehört da nicht dazu."
    },
    {
     "typ": "text",
@@ -12339,8 +12366,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-zm2-aussagen",
      "m1-zm2-mitte",
-     "m1-zm2-anzahl",
-     "m1-zm2-luecke"
+     "m1-zm2-anzahl"
     ]
    },
    {
@@ -12383,8 +12409,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-prozent",
   "m": 1,
-  "v": 3,
-  "neu": "Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
+  "v": 4,
+  "neu": "Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Die Aufgabe zur Schule hat andere Zahlen. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.",
   "titel": "Prozentrechnen",
   "beschr": "Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
@@ -12406,7 +12432,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vom Teil zum Ganzen",
-    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt: 90 € : 0,45 = 200 €.\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
+    "text": "Eine Versicherung ersetzt 45 % einer Reparatur, das sind 90 €. **Was hat die ganze Reparatur gekostet?**\n\n[[Bild prz-grund]]\n\n[[Klick]]\n\nGeh über 1 %:\n\n| Anteil | Betrag |\n| 45 % | 90 € |\n| 1 % | [[+]] 90 € : 45 = 2 € |\n| 100 % | [[+]] 100 · 2 € = 200 € |\n\n[[Klick]]\n\nSchneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:\n\n[[Bild prz-pfeil]]\n\n~ 90 € : 0,45 = 200 €\n\n> **Hin und zurück**\n> ~ W = G · [[p | 100]]\n> ~ G = W : [[p | 100]]\n\n[[Klick]]\n\n| Gesucht | [[+]] Rechnung |\n| Teil | 0,45 · 200 = 90 |\n| Prozentsatz | 90 : 200 = 0,45 |\n| Ganzes | 90 : 0,45 = 200 |"
    },
    {
     "typ": "aufgaben",
@@ -12576,15 +12602,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-gleichungen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
+  "v": 2,
+  "neu": "Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.",
   "titel": "Lineare Gleichungen lösen",
   "beschr": "Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle (AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
+    "text": "Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu 3 € pro Gigabyte (GB). Tarif B kostet 2 € im Monat und dazu 5 € pro GB. **Bei wie vielen GB kosten beide gleich viel?**\n\n[[Klick]]\n\nDu kannst es ausprobieren:\n\n| GB | [[+]] Tarif A | [[+]] Tarif B |\n| 0 | 8 € | 2 € |\n| 1 | 11 € | 7 € |\n| 2 | 14 € | 12 € |\n| 3 | 17 € | 17 € |\n\n[[Klick]]\n\nBei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst du aber, wenn die Lösung 3,75 ist?**\n\n[[Klick]]\n\nDafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.\n\n~ 8 + 3x = 2 + 5x\n\nDie Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.\n\nIn diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.\n\n**Wo kommt das bei der Matura vor?** Lineare Gleichungen sind eine eigene Grundkompetenz (AG 2.2). Du brauchst sie außerdem bei Funktionen, Formeln und Wahrscheinlichkeiten."
    },
    {
     "typ": "text",
@@ -12614,7 +12640,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "x auf beiden Seiten",
-    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €."
+    "text": "Zurück zu den Handytarifen: 8 + 3x = 2 + 5x. **Was machst du, wenn x links und rechts steht?**\n\n[[Klick]]\n\nDu holst alle x auf eine Seite. Am besten subtrahierst du die kleinere Anzahl von x, dann bleibt die Zahl vor x positiv:\n\n~ 8 + 3x = 2 + 5x | − 3x\n~ 8 = 2 + 2x | − 2\n~ 6 = 2x | : 2\n~ 3 = x\n\n[[Klick]]\n\nOb x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.\n\n**Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓\n\nBei 3 GB kosten beide Tarife 17 €.\n\n[[Klick]]\n\n**Muss die Variable immer x heißen?**\n\n[[Klick]]\n\nNein, jeder Buchstabe ist erlaubt. Oft verrät er, worum es geht: t steht für die Zeit, p für einen Preis, a für eine Seitenlänge. Gerechnet wird genau gleich:\n\n~ 5t − 2 = 3t + 8 | − 3t\n~ 2t − 2 = 8 | + 2\n~ 2t = 10 | : 2\n~ t = 5"
    },
    {
     "typ": "text",
@@ -12627,6 +12653,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m1-gl2-seiten",
      "m1-gl2-klammer",
+     "m1-gl2-buchst",
      "m1-gl2-minus",
      "m1-gl2-rad"
     ]
@@ -12634,7 +12661,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Gleichungen mit Brüchen",
-    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
+    "text": "Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**\n\n[[Klick]]\n\n~ [[x | 2]] + [[x | 3]] = 1 500\n\nBrüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:\n\n~ [[x | 2]] + [[x | 3]] = 1 500 | · 6\n~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000\n\n[[Klick]]\n\n**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.\n\n~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000\n\n[[Klick]]\n\n**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.\n\n~ 3x + 2x = 9 000\n~ 5x = 9 000 | : 5\n~ x = 1 800\n\n[[Klick]]\n\n**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.\n\n[[Klick]]\n\nDas Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓\n\n**Achtung:** Multipliziert wird **jeder** Teil auf beiden Seiten, auch eine Zahl ohne Bruch:\n\n~ [[x | 4]] + 3 = 5 | · 4\n~ x + 12 = 20 | − 12\n~ x = 8\n\nSchneller geht es hier, wenn du zuerst 3 subtrahierst. Beide Wege sind richtig."
    },
    {
     "typ": "text",
@@ -12768,8 +12795,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-winkel",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "v": 2,
+  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -12786,12 +12813,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Winkel benennen",
-    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Größe |\n| spitz | kleiner als 90° |\n| rechter Winkel | genau 90° |\n| stumpf | zwischen 90° und 180° |\n| gestreckt | genau 180° |\n\nEinen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
+    "text": "Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).\n\n| Winkel | Beispiele |\n| spitz: kleiner als 90° | [[Skizze wi-spitz]] |\n| rechter Winkel: genau 90° | [[Skizze wi-recht]] |\n| stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |\n| gestreckt: genau 180° | [[Skizze wi-gestreckt]] |\n\nEinen rechten Winkel erkennst du in Skizzen am Punkt im Winkelbogen.\n\n**Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**\n\n[[Klick]]\n\nZwei Winkel nebeneinander sind zusammen ein gestreckter Winkel: 180° − 40° = 140°. Der gegenüberliegende Winkel ist wieder 40° groß.\n\n> **Winkel an zwei sich schneidenden Geraden**\n> [[Bild mb-schnitt]]\n> ~ α + β = 180°\n> In Worten: Gegenüberliegende Winkel sind gleich groß. Winkel nebeneinander ergeben zusammen 180°."
    },
    {
     "typ": "text",
     "titel": "Parallel und normal",
-    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | gelesen | Bedeutung |\n| g ∥ h | g ist parallel zu h | gleiche Richtung |\n| g ⊥ h | g ist normal auf h | rechter Winkel |\n\n„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel."
+    "text": "**Woran erkennst du auf einem Stadtplan zwei parallele Straßen?**\n\n[[Klick]]\n\nSie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.\n\n| Zeichen | Bild |\n| g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |\n| g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |\n\nIn Skizzen bekommen parallele Geraden zwei kurze Schrägstriche. „Normal“ heißt in der Mathematik nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.\n\n[[Klick]]\n\n> **Eine Gerade schneidet zwei Parallelen**\n> [[Bild mb-stufen]]\n> ~ α + β = 180°\n> In Worten: Sind g und h parallel (g ∥ h), dann entstehen an beiden Geraden dieselben Winkel α und β."
    },
    {
     "typ": "aufgaben",
@@ -12811,12 +12838,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Besondere Dreiecke",
-    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°."
+    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 20°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 20° = 160°. Sie sind gleich groß, also hat jeder 80°."
    },
    {
     "typ": "text",
     "titel": "Namen im rechtwinkeligen Dreieck",
-    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel |\n\n**Welche der drei Seiten ist immer die längste?**\n\n[[Klick]]\n\nDie Hypotenuse. Sie liegt dem größten Winkel gegenüber.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
+    "text": "Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:\n\n[[Bild gm-kath]]\n\n| Name | Lage |\n| Katheten | die beiden Seiten am rechten Winkel |\n| Hypotenuse | gegenüber vom rechten Winkel = **längste Seite** |\n\n**Warum ist die Hypotenuse immer die längste Seite?**\n\n[[Klick]]\n\nIn jedem Dreieck liegt die längste Seite dem größten Winkel gegenüber. Hier ist das der rechte Winkel, denn die beiden anderen Winkel sind spitz.\n\n**Wie groß sind die beiden spitzen Winkel zusammen?**\n\n[[Klick]]\n\n180° − 90° = 90°. Kennst du einen, kennst du sofort auch den anderen."
    },
    {
     "typ": "text",
@@ -12836,7 +12863,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vierecke",
-    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°."
+    "text": "> **Besondere Vierecke**\n> [[Bild mb-vierecke]]\n> | Viereck | Eigenschaft |\n> | Quadrat | alle Seiten gleich lang, alle Winkel 90° |\n> | Rechteck | alle Winkel 90° |\n> | Raute | alle Seiten gleich lang |\n> | Parallelogramm | zwei Paare paralleler Seiten |\n> | Trapez | mindestens zwei Seiten parallel |\n> | Deltoid | je zwei Seiten nebeneinander gleich lang |\n\n**Wie groß sind alle vier Winkel zusammen?**\n\n[[Klick]]\n\nSchneide ein Viereck von Ecke zu Ecke durch. Es entstehen zwei Dreiecke, also 2 · 180° = 360°. Das gilt für jedes Viereck.\n\n**Ist ein Quadrat ein Rechteck?**\n\n[[Klick]]\n\nJa. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. Umgekehrt gilt es nicht: Nicht jedes Rechteck ist ein Quadrat.\n\n[[Klick]]\n\n**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.\n\n[[Bild mb-paraw]]\n\n~ α + β = 180°"
    },
    {
     "typ": "aufgaben",
@@ -12869,15 +12896,15 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m1-flaechen",
   "m": 1,
-  "v": 1,
-  "neu": "Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
+  "v": 2,
+  "neu": "Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.",
   "titel": "Flächen berechnen mit Formeln",
   "beschr": "Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen (AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
+    "text": "Ein Teppich ist 2 m lang und 1 m breit und kostet 40 €. Ein zweiter ist doppelt so lang und doppelt so breit. **Kostet er bei gleichem Quadratmeterpreis auch doppelt so viel?**\n\n[[Klick]]\n\n| Teppich | Länge | Breite | [[+]] Fläche | [[++]] Preis |\n| 1 | 2 m | 1 m | 2 m² | 40 € |\n| 2 | 4 m | 2 m | 8 m² | 160 € |\n\n[[Klick]]\n\nEr kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein:\n\n[[Bild fl-teppich]]\n\nSolche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.\n\n**Wo kommt das bei der Matura vor?** Formeln aufstellen, einsetzen und deuten gehört zu AG 2.1. Außerdem berechnest du in M7 Flächen unter Graphen (AN 4). Dort werden Rechtecke, Dreiecke und Trapeze vorausgesetzt."
    },
    {
     "typ": "text",
@@ -12887,12 +12914,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Vom Rechteck zu den anderen Figuren",
-    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
+    "text": "**Wie groß ist die Fläche, wenn die Figur schräg ist?** Du brauchst dafür nur das Rechteck und eine gute Idee.\n\n[[Klick]]\n\n[[Animation flverschieben]]\n\n[[Bild fl-ideen]]\n\n| Figur | [[+]] Idee |\n| Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |\n| Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |\n| Trapez | zwei gleiche Trapeze sind ein Parallelogramm |\n\n[[Klick]]\n\nIn jeder Formel kommt die **Höhe** vor. Sie steht normal auf der Grundseite. Die schräge Seite brauchst du für die Fläche nicht."
    },
    {
     "typ": "text",
     "titel": "Parallelogramm und Dreieck",
-    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
+    "text": "> **Fläche des Parallelogramms**\n> [[Bild mb-fpara]]\n> ~ A = a · h\n> In Worten: Seite mal Höhe auf diese Seite.\n\n> **Fläche des Dreiecks**\n> [[Bild mb-fdrei]]\n> ~ A = [[c · h | 2]]\n> In Worten: Seite mal Höhe auf diese Seite, dann die Hälfte.\n\n**Ein Dreieck hat eine 6 cm lange Seite, die Höhe darauf ist 5 cm. Wie groß ist es?**\n\n[[Klick]]\n\n~ A = [[6 · 5 | 2]]\n~ = 15 cm²\n\n**Und wenn du die Höhe noch nicht kennst, also h cm?** Rechne genau gleich, nur steht statt 5 jetzt h:\n\n[[Klick]]\n\n~ A = [[6 · h | 2]]\n~ = 3h cm²\n\n**Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**\n\n[[Klick]]\n\nDie Katheten stehen normal aufeinander. Eine ist also die Höhe auf die andere:\n\n~ A = [[3 · 4 | 2]]\n~ = 6 cm²"
    },
    {
     "typ": "text",
@@ -12912,7 +12939,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Zusammengesetzte Flächen",
-    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
+    "text": "**Wie groß ist dieser Raum?** Alle Ecken sind rechte Winkel.\n\n[[Bild fl-l]]\n\n[[Klick]]\n\nEs gibt zwei Wege:\n\n[[Bild fl-wege]]\n\n| Weg | [[+]] Rechnung |\n| zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |\n| ergänzen, dann Ecke abziehen | 6 · 5 − 2 · 2 = 26 m² |\n\n[[Klick]]\n\n**Woher kommt die zweite 2?** Links ist der Raum 5 m lang, rechts nur 3 m. Es fehlen also 5 − 3 = 2 m.\n\n> **Zusammengesetzte Flächen**\n> Zerlege in Figuren, die du kennst, und zähl zusammen. Oder ergänze zu einer größeren Figur und zieh ab.\n> Rechnest du beide Wege, hast du gleich eine Probe."
    },
    {
     "typ": "text",
@@ -12932,7 +12959,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Was passiert, wenn …?",
-    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
+    "text": "Bei der Matura wird oft gefragt, wie sich eine Fläche ändert. **Ein Rechteck ist 3 m lang und 2 m breit. Was passiert mit der Fläche?**\n\n| Änderung | [[+]] neue Fläche | [[++]] Faktor |\n| Länge verdoppeln | 6 · 2 = 12 m² | mal 2 |\n| beide Seiten verdoppeln | 6 · 4 = 24 m² | mal 4 |\n| beide Seiten verdreifachen | 9 · 6 = 54 m² | mal 9 |\n| Länge mal 2, Breite halbieren | 6 · 1 = 6 m² | gleich |\n\n[[Klick]]\n\n> **Seiten verändern**\n> [[Bild mb-kfach]]\n> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert. Im Bild ist k = 3.\n> ~ (k · a) · (k · b) = k² · a · b\n\n**Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus."
    },
    {
     "typ": "aufgaben",
@@ -28473,12 +28500,10 @@ function vkBild162(n){let s='';const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cc=
   return s}
 
 /* ---------- M4 Länge, Parallelität und Orthogonalität (patch123): rechter Winkel, Animation normal ----------
-   vkRW zeichnet das Zeichen für einen rechten Winkel (Quadrat mit Punkt) im Punkt P zwischen den Richtungen d1 und d2.
+   vkRW zeichnet das Zeichen für einen rechten Winkel (Viertelbogen mit Punkt) im Punkt P zwischen den Richtungen d1 und d2.
    ANIM.normal: [[→a]] = (4; 2) fest, [[→b]] wählbar (Tippen auf einen Gitterpunkt oder Regler), Skalarprodukt live,
    bei a · b = 0 erscheint das Zeichen für den rechten Winkel. */
-function vkRW(X,Y,P,d1,d2,c,s){s=s||13;const p=[X(P[0]),Y(P[1])],e=d=>{const x=X(P[0]+d[0])-p[0],y=Y(P[1]+d[1])-p[1],l=Math.hypot(x,y)||1;return[x/l,y/l]},u=e(d1),v=e(d2);
-  return`<path d="M${f1(p[0]+u[0]*s)},${f1(p[1]+u[1]*s)} L${f1(p[0]+(u[0]+v[0])*s)},${f1(p[1]+(u[1]+v[1])*s)} L${f1(p[0]+v[0]*s)},${f1(p[1]+v[1]*s)}" fill="none" stroke="${c||'#222'}" stroke-width="1.6"/>`+
-    `<circle cx="${f1(p[0]+(u[0]+v[0])*s*0.5)}" cy="${f1(p[1]+(u[1]+v[1])*s*0.5)}" r="1.8" fill="${c||'#222'}"/>`}
+function vkRW(X,Y,P,d1,d2,c,s){s=(s||13)*1.3;const p=[X(P[0]),Y(P[1])],e=d=>{const x=X(P[0]+d[0])-p[0],y=Y(P[1]+d[1])-p[1],l=Math.hypot(x,y)||1;return[x/l*s,y/l*s]};return rwBogen(p,e(d1),e(d2),c||'#222',1.6,2)}
 const vkKl=v=>v<0?'('+vkZ(v)+')':vkZ(v);
 
 ANIM.normal={unter:'Der graue Vektor ist [[→a]] = [[vek 4; 2]], der rote [[→b]]. Beide beginnen im Ursprung. Zieh den roten Vektor mit der Maus oder dem Finger, tippe auf einen Gitterpunkt oder nimm die Pfeiltasten.',init(box){
@@ -29274,8 +29299,7 @@ function mb3Sp(P,a,b,c){const p=P(a),q=P(b),dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hyp
   return`<path d="M${f1(q[0])},${f1(q[1])} L${f1(q[0]-ux*9-uy*3.6)},${f1(q[1]-uy*9+ux*3.6)} L${f1(q[0]-ux*9+uy*3.6)},${f1(q[1]-uy*9-ux*3.6)} Z" fill="${c}"/>`}
 function mb3Achsen(P,L){const c='#6b6b6b';let s='';const O=[0,0,0],E=[[L[0],0,0],[0,L[1],0],[0,0,L[2]]],N=['x','y','z'],D=[[-4,16],[12,5],[0,-8]];
   E.forEach((e,i)=>{s+=r3L(P,O,e,c,1.3)+mb3Sp(P,O,e,c);const q=P(e);s+=abT(q[0]+D[i][0],q[1]+D[i][1],N[i],{s:14,a:'middle',c:'#444'})});return s}
-function mb3RW(P,C,u,v,e,c){const k=e/P.sc,lu=Math.hypot(...u),lv=Math.hypot(...v),U=u.map(x=>x/lu*k),V=v.map(x=>x/lv*k);
-  const a=P(r3Add(C,U)),b=P(r3Add(r3Add(C,U),V)),d=P(r3Add(C,V));return`<polyline points="${f1(a[0])},${f1(a[1])} ${f1(b[0])},${f1(b[1])} ${f1(d[0])},${f1(d[1])}" fill="none" stroke="${c}" stroke-width="1.3"/>`}
+function mb3RW(P,C,u,v,e,c){const k=e*1.3/P.sc,lu=Math.hypot(...u),lv=Math.hypot(...v),z=P(C),w=(x,l)=>{const q=P(r3Add(C,x.map(y=>y/l*k)));return[q[0]-z[0],q[1]-z[1]]};return rwBogen(z,w(u,lu),w(v,lv),c,1.3,1.4)}
 function mb3Lot(P,p,c){const q=[p[0],p[1],0],z=P(q);return r3L(P,p,q,c||'#9a9a9a',1.2,'4 4')+`<circle cx="${f1(z[0])}" cy="${f1(z[1])}" r="2.6" fill="${c||'#9a9a9a'}"/>`}
 function vkMB3(n){const ca='#1f4e9e',cb='#b7950b',cbt='#8a6d00',cg='#1e8449',cr='#c0392b',cz='#2e86c1',cv='#7d3c98';let s='';
   const pt=(P,p,t,dx,dy,c)=>{const q=P(p);return r3Pkt(P,p,c||'#1b2631',4.2)+(t?abT(q[0]+dx,q[1]+dy,t,{s:15,a:dx<-2?'end':dx>2?'start':'middle',c:c||'#1b2631'}):'')};
@@ -32121,11 +32145,11 @@ function gzSk(art){const [x0,x1,p,w]={klein:[-9,1,[[-8,QF_B,''],[-3,QF_R,'']]],m
   return s}
 /* Ende patch182 */
 function gzBild(art){let s='';
-  if(art==='gerade'){const u=17,ox=172,y=74,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
+  if(art==='gerade'){const u=17,ox=172,y=98,X=x=>ox+x*u;s+=gzAchse(ox,y,u,-9,9,5);
     [[-8,QF_O],[-3,QF_B],[3,QF_B]].forEach(([x,c])=>s+=`<circle cx="${X(x)}" cy="${y}" r="6" fill="${c}"/>`);
     s+=trTx(X(-8),y+24,'−8',{s:12,c:QF_O});s+=trTx(X(-3),y+24,'−3',{s:12,c:QF_B})+trTx(X(3),y+24,'3',{s:12,c:QF_B});
-    s+=gzPfeil(X(0),X(-3),y-20,QF_B)+gzPfeil(X(0),X(3),y-20,QF_B)+trTx(X(-1.5),y-30,'3',{s:13,c:QF_B})+trTx(X(1.5),y-30,'3',{s:13,c:QF_B});
-    s+=gzPfeil(X(0),X(-8),y-48,QF_O)+trTx(X(-4),y-57,'8',{s:13,c:QF_O});
+    const gA=(z,h,c,t)=>svgL(X(0),h-7,X(0),h+7,c,3)+gzPfeil(X(0),X(z),h,c)+trTx((X(0)+X(z))/2,h-9,t,{s:13,c});
+    s+=svgL(X(0),y-84,X(0),y-8,'#777',1.4,'4 3')+gA(3,y-22,QF_B,'3')+gA(-3,y-45,QF_B,'3')+gA(-8,y-74,QF_O,'8');
     s+=trTx(X(-6),y+48,'← wird kleiner',{s:12,c:'#555',b:false})+trTx(X(6),y+48,'wird größer →',{s:12,c:'#555',b:false});return s}
   if(art==='thermo'){const Y=t=>112-t*11,x=110;s+=`<rect x="${x-9}" y="${Y(6)-8}" width="18" height="${Y(-9)-Y(6)+16}" rx="9" fill="#fff" stroke="#888" stroke-width="1.5"/>`;
     for(let t=-8;t<=6;t+=2)s+=svgL(x+9,Y(t),x+15,Y(t),'#666',1.2)+trTx(x+38,Y(t)+4,abZ(t)+' °C',{s:11,c:t===0?'#222':'#666',b:t===0});
@@ -32197,23 +32221,24 @@ function brBild(art){let s='';
 /* ---------- M1 Zahlenmengen (patch178): ANIM.zmengen (Zahlen einordnen), ANIM.zmmitte (immer noch eine Zahl dazwischen), Bilder mb-zm, zm-… ---------- */
 const ZM_C={Q:['#1e8449','#e9f7ef'],Z:['#a04000','#fef5e7'],N:['#c0392b','#fdedec']};
 function zmFeld(x,y,w,h,k,t,o){o=o||{};return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${ZM_C[k][1]}" stroke="${ZM_C[k][0]}" stroke-width="${o.d||2}"/>`+trTx(x+12,y+(o.dy||22),t,{s:o.s||18,a:'start',c:ZM_C[k][0],h:0})+(o.n?trTx(x+32,y+(o.dy||22)-1,o.n,{s:12,a:'start',c:ZM_C[k][0],h:0}):'')}
-/* Karte mit Zahl; t ein Text oder [Zähler, Nenner] */
-function zmZahl(x,y,t,c){const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
+/* Karte mit Zahl; t ein Text, [Zähler, Nenner] oder mit P am Ende: letzte Ziffer periodisch */
+function zmZahl(x,y,t,c){if(/P$/.test(t))return zmZahl(x,y,t.slice(0,-1),c)+`<circle cx="${f1(x+((t.length-2)*7.8+3.9)/2-3.9)}" cy="${y-8.5}" r="1.5" fill="#222"/>`;const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
 const ZM_K=[
  {t:'4',k:'N',x:62,y:168,e:'4 zählt man ab: 4 Personen, 4 Stück. Also gehört 4 zu ℕ, und damit auch zu ℤ und ℚ.'},
  {t:'−3',k:'Z',x:222,y:112,e:'−3 ist negativ, also nicht in ℕ. Es ist aber eine ganze Zahl, also in ℤ und in ℚ.'},
  {t:'0,75',k:'Q',x:300,y:58,e:'0,75 ist nicht ganz. Als Bruch sind es drei Viertel, also gehört 0,75 nur zu ℚ.'},
  {t:['8','4'],k:'N',x:112,y:168,e:'Acht Viertel sieht wie ein Bruch aus, hat aber den Wert 2. Also gehört die Zahl zu ℕ.'},
  {t:'−1,2',k:'Q',x:300,y:112,e:'−1,2 ist nicht ganz: Es sind minus zwölf Zehntel, also gehört −1,2 nur zu ℚ.'},
- {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'}];
+ {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'},
+ {t:'1,16P',k:'Q',x:300,y:166,e:'1,1666… ist nicht ganz. Als Bruch sind es sieben Sechstel. Darum gehört auch diese periodische Zahl zu ℚ, aber nicht zu ℤ.'}];
 ANIM.zmengen={unter:'Jede Zahl kommt in die kleinste Menge, zu der sie gehört. Damit liegt sie auch in allen Mengen rundherum.',init(box){
   const {gd,pf,pd}=brBox(box);let n=0;const M={N:'ℕ',Z:'ℤ',Q:'ℚ'};
   function mal(){let s=zmFeld(8,8,334,212,'Q','ℚ',{n:'rationale Zahlen'})+zmFeld(20,50,238,158,'Z','ℤ',{n:'ganze Zahlen'})+zmFeld(32,92,144,104,'N','ℕ',{n:'natürliche Zahlen'});
     ZM_K.slice(0,n).forEach((z,i)=>{s+=zmZahl(z.x,z.y,z.t,i===n-1?ZM_C[z.k][0]:null)});
-    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t;
+    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t.replace('P',' periodisch');
     gd.innerHTML=brSvg(350,228,s,'Drei ineinander liegende Felder: ℕ in ℤ in ℚ. '+(n?ZM_K.slice(0,n).map(z=>nm(z)+' liegt in '+M[z.k]).join(', '):'Noch keine Zahl eingetragen'));
-    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t)+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
-    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0.');
+    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t.replace(/(\d)P/,'[[.$1]]'))+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
+    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]].');
     bt.textContent=q?'▶ Nächste Zahl':'↺ Neu'}
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächste Zahl',()=>{n=n<ZM_K.length?n+1:0;mal()});bt.classList.add('pri');mal()}};
 ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der letzten Mitte vergrößert.',init(box){
@@ -32229,7 +32254,7 @@ ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der l
     const f=t=>{if(!gd.isConnected){lauf=false;return}const u=Math.min(1,(t-t0)/700),e=u*u*(3-2*u);bild(alt+(b-alt)*e,u>=1);if(u<1)requestAnimationFrame(f);else{lauf=false;text()}};requestAnimationFrame(f)});
   bt.classList.add('pri');bild(b,true);text()}};
 function zmBild(art){let s='';
-  if(art==='mb')return zmFeld(6,6,288,124,'Q','ℚ',{s:22,dy:26})+trTx(284,30,'Brüche',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,42,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,66,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,76,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,100,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
+  if(art==='mb')return zmFeld(6,6,288,146,'Q','ℚ',{s:22,dy:26})+trTx(284,28,'Brüche = endliche und',{s:13,a:'end',c:ZM_C.Q[0],h:0})+trTx(284,47,'periodische Dezimalzahlen',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,64,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,88,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,98,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,122,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
   if(art==='w2'){const u=62,dr=(p,c)=>`<path d="M${p.map(q=>q.map(f1).join(' ')).join('L')}Z" fill="${c}" fill-opacity=".4" stroke="#333" stroke-width="1.6"/>`;
     const q=(x,y,c1,c2)=>dr([[x,y],[x+u,y],[x,y+u]],c1)+dr([[x+u,y],[x+u,y+u],[x,y+u]],c2);
     s+=q(26,12,QF_B,QF_O)+q(26,96,QF_G,QF_W)+trTx(26+u/2,88,'1 m',{s:12})+trTx(26+u/2,174,'1 m',{s:12})+trTx(57,194,'je 1 m²',{s:13,c:'#444'});
@@ -32263,13 +32288,17 @@ ANIM.przfaktor={unter:'Der alte Preis ist immer 100 %. Der neue Preis ist der al
     pf.textContent=`80 € · ${przD(f)} = ${przZ(G*f)} €`;pd.textContent=p?`${p>0?'+':'−'} ${Math.abs(p)} %: Der neue Preis ist ${100+p} % vom alten, also Faktor ${przD(f)}.`:'Keine Änderung: Der Faktor ist 1.'}
   const cl=animCtl(box);cl.classList.add('par-sl');const Sp=animSlider(cl,'Änderung',-50,50,5,p,v=>(v>0?'+ ':v<0?'− ':'')+Math.abs(v)+' %',v=>{p=+v;mal()});
   const d2=animCtl(box);[-20,-10,10,20].forEach(v=>animBtn(d2,(v>0?'+ ':'− ')+Math.abs(v)+' %',()=>{p=v;Sp.set(v);mal()}));mal()}};
-function przBalken(W,a,tO,tU,o){const x=16,w=W-32-(o?.r||0),y=30,h=34;let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(w*a)}" height="${h}" fill="${QF_B}" fill-opacity=".45"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#333" stroke-width="1.8"/>`;
-  s+=svgL(x+w*a,y-4,x+w*a,y+h+4,'#333',1.8)+trTx(x+w*a,y-9,tO[0],{s:14,c:QF_B})+trTx(x+w,y-9,tO[1],{s:14,a:'end'})+trTx(x+w*a,y+h+19,tU[0],{s:14,c:QF_B})+trTx(x+w,y+h+19,tU[1],{s:14,a:'end'});return s}
+function przBalken(W,a,inn,oben,unten){const x=16,w=W-32,y=36,h=46,b=w*a,mass=(x1,x2,yy,c)=>svgL(x1,yy,x2,yy,c,2)+svgL(x1,yy-5,x1,yy+5,c,2)+svgL(x2,yy-5,x2,yy+5,c,2);
+  let s=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#fff"/><rect x="${x}" y="${y}" width="${f1(b)}" height="${h}" fill="${QF_B}" fill-opacity=".3"/>`+svgL(x+b,y,x+b,y+h,QF_B,2)+`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#222" stroke-width="2.6"/>`;
+  s+=mass(x,x+w,y-10,'#222')+trTx(x+w/2,y-18,oben,{s:14})+mass(x,x+b,y+h+11,QF_B)+trTx(x+b/2,y+h+30,unten,{s:14,c:QF_B});
+  inn.forEach((t,i)=>{s+=trTx(x+b/2,y+h/2+5+(i-(inn.length-1)/2)*18,t,{s:14,h:0,c:QF_B})});return s}
 function przBild(art){
-  if(art==='mb')return przBalken(300,0.4,['Prozentwert W','Grundwert G'],['p %','100 %']);
-  if(art==='grund')return przBalken(350,0.45,['90 €','? €'],['45 %','100 %']);
+  if(art==='mb')return przBalken(300,0.42,['Prozentwert','W'],'Grundwert G = 100 %','p %');
+  if(art==='grund')return przBalken(350,0.45,['90 €'],'ganze Reparatur: ? € = 100 %','45 %');
   const kasten=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="34" rx="8" fill="#fff" stroke="${c||'#333'}" stroke-width="1.8"/>`+trTx(x+w/2,y+22,t,{s:15,h:0,c});
   if(art==='fakt')return kasten(12,38,76,'alt')+kasten(212,38,76,'neu')+gzPfeil(94,206,46,QF_B)+trTx(150,34,'· Faktor',{s:14,c:QF_B})+gzPfeil(206,94,66,QF_O)+trTx(150,90,': Faktor',{s:14,c:QF_O});
+  /* patch201 */if(art==='pfeil'){const kg=(x,t1,t2,c)=>`<rect x="${x}" y="28" width="104" height="60" rx="8" fill="#fff" stroke="${c}" stroke-width="2"/>`+trTx(x+52,51,t1,{s:14,h:0,c})+trTx(x+52,75,t2,{s:16,h:0,c});
+    return kg(8,'Grundwert','G = 200 €','#222')+kg(238,'Prozentwert','W = 90 €',QF_B)+gzPfeil(118,232,46,QF_B)+trTx(175,34,'· 0,45',{s:16,c:QF_B})+gzPfeil(232,118,72,QF_O)+trTx(175,98,': 0,45',{s:16,c:QF_O})}/* patch201 Ende */
   if(art==='kette')return kasten(8,38,72,'80 €')+kasten(139,38,72,'64 €')+kasten(264,38,78,'76,80 €')+gzPfeil(84,135,55,QF_R)+trTx(109,42,'· 0,8',{s:14,c:QF_R})+gzPfeil(215,260,55,QF_G)+trTx(237,42,'· 1,2',{s:14,c:QF_G})
     +`<path d="M44 78 Q175 128 303 78" fill="none" stroke="${QF_B}" stroke-width="2.4"/><path d="M306 74l-13 2 7 10z" fill="${QF_B}"/>`+trTx(175,124,'zusammen · 0,96',{s:14,c:QF_B});
   return ''}
@@ -32345,11 +32374,12 @@ function txBild(){const p=(x1,x2,y,c)=>svgL(x1,y,x2,y,c,3)+`<path d="M${x2} ${y}
 /* ---------- M1 Geometrie (patch191): Zeichner gmP, Bilder gm-, fl-, ANIM.wsumme und ANIM.flverschieben ---------- */
 /* gmP(P, o): Vieleck mit Bildschirm-Punkten P. o.s Seitenbeschriftung außen (Seite i von P[i] nach P[i+1]), o.w Winkelbeschriftung, o.r Ecken mit rechtem Winkel,
    o.t Eckennamen, o.k Zahl der Strichlein je Seite (gleich lang), o.f Füllfarbe */
+/* Parallelzeichen: zwei kurze Schrägstriche auf der Geraden */
+const gmPz=(x,y)=>[-4,4].map(d=>svgL(x+d-4,y+9,x+d+4,y-9,QF_R,2.2)).join('');
 function gmBogen(M,A,B,r,t,c){const a=Math.atan2(A[1]-M[1],A[0]-M[0]);let d=Math.atan2(B[1]-M[1],B[0]-M[0])-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;
   const p=w=>[M[0]+r*Math.cos(w),M[1]+r*Math.sin(w)],x=p(a),y=p(a+d),m=a+d/2,R=t&&t.length>2?r+15:r*0.62+(Math.abs(d)<0.7?r*0.75:0);c=c||QF_O;
   return `<path d="M${f1(M[0])} ${f1(M[1])} L${f1(x[0])} ${f1(x[1])} A${r} ${r} 0 0 ${d>0?1:0} ${f1(y[0])} ${f1(y[1])} Z" fill="${c}" fill-opacity=".25" stroke="${c}" stroke-width="1.8"/>`+(t?trTx(M[0]+R*Math.cos(m),M[1]+R*Math.sin(m)+5,t,{s:15,c}):'')}
-function gmRecht(M,A,B,g){g=g||11;const e=(X)=>{const l=Math.hypot(X[0]-M[0],X[1]-M[1])||1;return[(X[0]-M[0])/l*g,(X[1]-M[1])/l*g]},a=e(A),b=e(B);
-  return `<path d="M${f1(M[0]+a[0])} ${f1(M[1]+a[1])} l${f1(b[0])} ${f1(b[1])} l${f1(-a[0])} ${f1(-a[1])}" fill="none" stroke="#333" stroke-width="1.6"/><circle cx="${f1(M[0]+(a[0]+b[0])/2)}" cy="${f1(M[1]+(a[1]+b[1])/2)}" r="1.5" fill="#333"/>`}
+function gmRecht(M,A,B,g){g=(g||11)*1.3;const e=X=>{const l=Math.hypot(X[0]-M[0],X[1]-M[1])||1;return[(X[0]-M[0])/l*g,(X[1]-M[1])/l*g]};return rwBogen(M,e(A),e(B),'#333',1.6,1.7)}
 function gmP(P,o){o=o||{};const n=P.length,cx=P.reduce((s,p)=>s+p[0],0)/n,cy=P.reduce((s,p)=>s+p[1],0)/n,c=o.f||QF_B;let s=`<polygon points="${P.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="${c}" fill-opacity=".14"/>`;
   P.forEach((p,i)=>{const v=P[(i+n-1)%n],q=P[(i+1)%n];if(o.w&&o.w[i])s+=gmBogen(p,q,v,o.wr||24,o.w[i],o.wc&&o.wc[i]);if(o.r&&o.r.includes(i))s+=gmRecht(p,q,v)});
   s+=`<polygon points="${P.map(p=>f1(p[0])+','+f1(p[1])).join(' ')}" fill="none" stroke="#333" stroke-width="2.2" stroke-linejoin="round"/>`;
@@ -32361,12 +32391,19 @@ function gmKoord(pk){const u=24,ox=128,oy=112,X=x=>ox+x*u,Y=y=>oy-y*u;let s='';f
   s+=svgL(X(-4.4),Y(0),X(4.5),Y(0),'#333',2)+svgL(X(0),Y(-3.4),X(0),Y(4.3),'#333',2)+`<path d="M${X(4.75)} ${Y(0)} l-9 -5 l0 10 Z M${X(0)} ${Y(4.55)} l-5 9 l10 0 Z" fill="#333"/>`+trTx(X(4.7),Y(0)+17,'x',{s:14})+trTx(X(0)+14,Y(4.2),'y',{s:14});
   [-4,-3,-2,-1,1,2,3,4].forEach(i=>{s+=trTx(X(i),Y(0)+14,abZ(i),{s:11,b:false});if(i>-4)s+=trTx(X(0)-9,Y(i)+4,abZ(i),{s:11,b:false})});
   pk.forEach(([n,x,y,h])=>{if(h)s+=svgL(X(x),Y(0),X(x),Y(y),QF_B,2,'4 3')+svgL(X(0),Y(y),X(x),Y(y),QF_O,2,'4 3');s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="5" fill="${QF_R}"/>`+trTx(X(x)+(x<0?-11:11),Y(y)+(y<0?18:-7),n,{s:15,c:QF_R})});return s}
+/* gmLw: rechte Winkel in allen Ecken eines L-Vielecks; flV: gefülltes Vieleck, z = strichlierter Rand */
+const gmLw=P=>P.map((p,i)=>gmRecht(p,P[(i+1)%P.length],P[(i+P.length-1)%P.length],10)).join('');
+const flV=(P,c,z)=>`<polygon points="${P.map(p=>p.join(',')).join(' ')}" fill="${c}" fill-opacity="${z?.14:.32}" stroke="#333" stroke-width="${z?1.6:2}"${z?' stroke-dasharray="5 4"':''} stroke-linejoin="round"/>`;
 function gmBild(a){
   if(a==='koord')return gmKoord([['A',3,2,1],['B',-2,1],['C',-3,-2],['D',2,0]]);
   if(a==='koord2')return gmKoord([['P',1,3],['Q',-2,2],['R',-3,-1],['S',2,-2]]);
-  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],A=[270,22],B=[270,102],C=[30,102],D=[30,22],t=a==='schnitt2'?['40°','β','','δ']:['α','β','α','β'];
+  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],w=a==='schnitt2'?100:120,hh=a==='schnitt2'?52:40,A=[150+w,62-hh],B=[150+w,62+hh],C=[150-w,62+hh],D=[150-w,62-hh],t=a==='schnitt2'?['55°','β','','δ']:['α','β','α','β'];
     return gmBogen(M,A,B,34,t[0],QF_B)+gmBogen(M,B,C,24,t[1],QF_O)+(t[2]||a==='schnitt2'?gmBogen(M,C,D,34,a==='schnitt2'?'γ':t[2],QF_B):'')+gmBogen(M,D,A,24,t[3],QF_O)+svgL(...D,...B,'#333',2.4)+svgL(...C,...A,'#333',2.4)}
-  if(a==='stufen'){const P=[118,104],Q=[178,44],r=[300,104],q=[300,44];return gmBogen(P,r,Q,26,'α',QF_B)+gmBogen(Q,q,[222,0],26,'α',QF_B)+svgL(15,104,300,104,'#333',2.4)+svgL(15,44,300,44,'#333',2.4)+svgL(90,132,216,6,'#333',2.4)+trTx(30,97,'g',{s:15})+trTx(30,37,'h',{s:15})}
+  if(a==='stufen'){const k=(x,y)=>{const M=[x,y],R=[x+90,y],L=[x-90,y],O=[x+30,y-45],U=[x-30,y+45];return gmBogen(M,R,O,34,'α',QF_B)+gmBogen(M,O,L,24,'β',QF_O)+gmBogen(M,L,U,34,'α',QF_B)+gmBogen(M,U,R,24,'β',QF_O)};
+    return k(130,126)+k(182,48)+gmPz(262,126)+gmPz(262,48)+svgL(15,126,300,126,'#333',2.4)+svgL(15,48,300,48,'#333',2.4)+svgL(102,168,210,6,'#333',2.4)+trTx(30,119,'g',{s:15})+trTx(30,41,'h',{s:15})}
+  if(a==='par')return svgL(14,42,150,20,'#333',2.6)+svgL(34,60,170,38,'#333',2.6)+gmPz(100,28)+gmPz(120,46)+trTx(160,20,'g',{s:15})+trTx(181,42,'h',{s:15});
+  if(a==='norm')return svgL(14,48,170,48,'#333',2.6)+svgL(80,4,80,64,'#333',2.6)+wRecht([80,48],[170,48],[80,8],{s:18})+trTx(182,53,'h',{s:15})+trTx(94,16,'g',{s:15});
+  if(a==='paraw')return gmP([[24,80],[184,80],[216,12],[56,12]],{w:['α','β','α','β'],wc:[QF_B,QF_O,QF_B,QF_O],wr:26});
   if(a==='wsum')return gmP([[40,118],[262,118],[190,24]],{w:['α','β','γ'],wc:[QF_B,QF_O,QF_G],t:['A','B','C'],wr:30});
   if(a==='dach')return gmP([[30,112],[290,112],[160,21]],{w:['35°','35°','γ'],wc:[QF_B,QF_B,QF_O],wr:32});
   if(a==='dreiecke')return gmP([[22,92],[92,92],[22,22]],{r:[0]})+gmP([[153,92],[217,92],[185,14]],{k:[0,1,1],w:['α','α',''],wr:17})+gmP([[275,92],[357,92],[316,21]],{k:[1,1,1],w:['','',''],wr:17})+trTx(57,113,'rechtwinkelig',{s:12.5})+trTx(185,113,'gleichschenklig',{s:12.5})+trTx(316,113,'gleichseitig',{s:12.5});
@@ -32377,17 +32414,27 @@ function gmBild(a){
   if(a==='vierecke'){const T=(x,y,t)=>trTx(x,y,t,{s:12.5});return gmP([[32,74],[84,74],[84,22],[32,22]],{r:[0,1,2,3],k:[1,1,1,1]})+T(58,94,'Quadrat')+gmP([[122,74],[202,74],[202,32],[122,32]],{r:[0,1,2,3],k:[1,2,1,2]})+T(162,94,'Rechteck')+gmP([[236,48],[270,74],[304,48],[270,22]],{k:[1,1,1,1]})+T(270,94,'Raute')+
     gmP([[14,176],[74,176],[98,134],[38,134]],{k:[1,2,1,2]})+T(65,196,'Parallelogramm')+gmP([[120,176],[204,176],[180,134],[140,134]],{})+T(162,196,'Trapez')+gmP([[270,184],[298,142],[270,120],[242,142]],{k:[2,1,1,2]})+T(270,202,'Deltoid')}
   if(a==='para')return gmP([[40,104],[220,104],[250,24],[70,24]],{w:['70°','β','γ','δ'],wc:[QF_B,QF_O,QF_B,QF_O],wr:26});
-  if(a==='recht')return gmP([[40,96],[250,96],[250,24],[40,24]],{r:[0,1,2,3],s:['a','b','','']});
-  if(a==='fpara')return gmP([[30,102],[220,102],[264,24],[74,24]],{s:['a','b','','']})+svgL(74,24,74,102,QF_R,2.4,'6 4')+gmRecht([74,102],[220,102],[74,24])+trTx(88,70,'h',{s:16,c:QF_R});
-  if(a==='fdrei')return gmP([[40,102],[250,102],[110,22]],{s:['c','','']})+svgL(110,22,110,102,QF_R,2.4,'6 4')+gmRecht([110,102],[250,102],[110,22])+trTx(124,76,'h',{s:16,c:QF_R});
-  if(a==='ftrap')return gmP([[30,104],[260,104],[190,30],[80,30]],{s:['a','','c','']})+svgL(80,30,80,104,QF_R,2.4,'6 4')+gmRecht([80,104],[190,104],[80,30])+trTx(94,74,'h',{s:16,c:QF_R});
+  if(a==='recht')return gmP([[40,76],[250,76],[250,14],[40,14]],{r:[0,1,2,3],s:['a','b','','']});
+  if(a==='fpara')return gmP([[30,80],[220,80],[264,10],[74,10]],{s:['a','b','','']})+svgL(74,10,74,80,QF_R,2.4,'6 4')+gmRecht([74,80],[220,80],[74,10])+trTx(88,44,'h',{s:16,c:QF_R});
+  if(a==='fdrei')return gmP([[40,80],[250,80],[110,8]],{s:['c','','']})+svgL(110,8,110,80,QF_R,2.4,'6 4')+gmRecht([110,80],[250,80],[110,8])+trTx(124,54,'h',{s:16,c:QF_R});
+  if(a==='ftrap')return gmP([[30,90],[260,90],[190,24],[80,24]],{s:['a','','c','']})+svgL(80,24,80,90,QF_R,2.4,'6 4')+gmRecht([80,90],[190,90],[80,24])+trTx(94,58,'h',{s:16,c:QF_R});
   if(a==='tpara')return gmP([[30,102],[220,102],[264,24],[74,24]],{s:['9 cm','5 cm','','']})+svgL(74,24,74,102,QF_R,2.4,'6 4')+gmRecht([74,102],[220,102],[74,24])+trTx(100,70,'4 cm',{s:15,c:QF_R});
-  if(a==='tdrei')return gmP([[50,102],[250,102],[110,22]],{s:['10 cm','8,1 cm','5 cm']})+svgL(110,22,110,102,QF_R,2.4,'6 4')+gmRecht([110,102],[250,102],[110,22])+trTx(134,80,'4 cm',{s:15,c:QF_R});
+  if(a==='tdrei')return gmP([[50,82],[250,82],[110,10]],{s:['10 cm','','']})+svgL(110,10,110,82,QF_R,2.4,'6 4')+gmRecht([110,82],[250,82],[110,10])+trTx(136,58,'h cm',{s:15,c:QF_R});
   if(a==='ttrap')return gmP([[30,104],[260,104],[190,30],[80,30]],{s:['8 m','','4 m','']})+svgL(80,30,80,104,QF_R,2.4,'6 4')+gmRecht([80,104],[190,104],[80,30])+trTx(98,74,'3 m',{s:15,c:QF_R});
-  if(a==='lform')return gmP([[70,150],[220,150],[220,80],[170,80],[170,25],[70,25]],{})+trTx(145,170,'6 m',{s:15})+trTx(244,120,'3 m',{s:15})+trTx(195,72,'2 m',{s:15})+trTx(120,17,'4 m',{s:15})+trTx(48,92,'5 m',{s:15});
+  if(a==='lform'){const P=[[85,118],[205,118],[205,58],[165,58],[165,18],[85,18]];return gmP(P,{})+gmLw(P)+trTx(145,137,'6 m',{s:15})+trTx(228,93,'3 m',{s:15})+trTx(192,50,'2 m',{s:15})+trTx(125,13,'4 m',{s:15})+trTx(62,73,'5 m',{s:15})}
+  if(a==='lform2'){const P=[[80,130],[206,130],[206,58],[134,58],[134,22],[80,22]];return gmP(P,{})+gmLw(P)+trTx(143,149,'7 m',{s:15})+trTx(229,99,'4 m',{s:15})+trTx(172,50,'4 m',{s:15})+trTx(107,16,'3 m',{s:15})+trTx(57,81,'6 m',{s:15})}
+  if(a==='ideen'){const o=(d,P)=>P.map(p=>[p[0]+d,p[1]]),T=(x,t)=>trTx(x,72,t,{s:12.5});
+    return flV(o(20,[[0,50],[18,50],[18,12]]),QF_O)+flV(o(20,[[18,50],[74,50],[92,12],[18,12]]),QF_B)+flV(o(20,[[74,50],[92,50],[92,12]]),QF_O,1)+T(66,'Parallelogramm')
+      +flV(o(133,[[0,50],[66,50],[24,12]]),QF_B)+flV(o(133,[[66,50],[90,12],[24,12]]),QF_O,1)+T(178,'Dreieck')
+      +flV(o(224,[[0,50],[58,50],[42,12],[16,12]]),QF_B)+flV(o(224,[[58,50],[84,50],[100,12],[42,12]]),QF_O,1)+T(274,'Trapez')}
+  if(a==='wege'){const o=(d,P)=>P.map(p=>[p[0]+d,p[1]]);return flV(o(20,[[0,82],[72,82],[72,4],[0,4]]),QF_B)+flV(o(20,[[72,82],[114,82],[114,36],[72,36]]),QF_O)+trTx(56,49,'4 · 5',{s:14})+trTx(113,64,'2 · 3',{s:14})
+    +flV(o(180,[[0,82],[114,82],[114,36],[72,36],[72,4],[0,4]]),QF_B)+flV(o(180,[[72,36],[114,36],[114,4],[72,4]]),QF_R,1)+trTx(226,62,'6 · 5',{s:14})+trTx(273,25,'2 · 2',{s:14,c:QF_R})+trTx(77,102,'zerlegen',{s:13})+trTx(237,102,'ergänzen',{s:13})}
+  if(a==='teppich'){const g=(x,y)=>flV([[x,y+36],[x+72,y+36],[x+72,y],[x,y]],QF_B);return g(14,42)+trTx(50,97,'2 m',{s:14})+trTx(104,65,'1 m',{s:14})+g(140,6)+g(212,6)+g(140,42)+g(212,42)+trTx(212,97,'4 m',{s:14})+trTx(304,47,'2 m',{s:14})}
+  if(a==='kfach'){let s=flV([[24,86],[70,86],[70,60],[24,60]],QF_B)+trTx(47,104,'a',{s:15})+trTx(82,78,'b',{s:15});for(let i=0;i<3;i++)for(let j=0;j<3;j++)s+=flV([[124+46*i,34+26*j],[170+46*i,34+26*j],[170+46*i,8+26*j],[124+46*i,8+26*j]],QF_B,i||j<2?1:0);return s+svgL(124,8,262,8,'#333',2.2)+svgL(262,8,262,86,'#333',2.2)+svgL(262,86,124,86,'#333',2.2)+svgL(124,86,124,8,'#333',2.2)+trTx(193,104,'k · a',{s:15})+trTx(284,52,'k · b',{s:15})}
+  if(a==='weg')return flV([[90,102],[190,102],[190,2],[90,2]],QF_O)+`<rect x="112" y="24" width="56" height="56" fill="#fff"/>`+flV([[112,80],[168,80],[168,24],[112,24]],QF_G)+trTx(140,48,'Beet',{s:14,b:false})+trTx(140,74,'a',{s:15})+svgL(168,52,190,52,QF_R,2.4)+trTx(214,57,'1 m',{s:15,c:QF_R})+trTx(140,18,'Weg',{s:14,b:false});
   if(a==='giebel')return gmP([[60,152],[230,152],[230,82],[145,28],[60,82]],{})+svgL(60,82,230,82,'#78909c',1.8,'5 4')+svgL(145,28,145,82,QF_R,2.2,'6 4')+trTx(145,172,'8 m',{s:15})+trTx(252,122,'4 m',{s:15})+trTx(167,68,'3 m',{s:15,c:QF_R});
   if(a==='mtrap')return gmP([[60,130],[260,130],[146,20],[60,20]],{r:[0],s:['a','','c','b']});
-  if(a==='grund')return gmP([[40,122],[250,122],[190,30],[40,30]],{r:[0,3],s:['30 m','','20 m','']})+trTx(140,82,'Grundstück',{s:13,b:false})+trTx(20,81,'20 m',{s:15});
+  if(a==='grund')return gmP([[45,118],[255,118],[171,34],[45,34]],{r:[0,3],s:['50 m','','30 m','']})+trTx(118,82,'Grundstück',{s:13,b:false})+trTx(22,81,'20 m',{s:15});
   return ''}
 ANIM.wsumme={unter:'Durch die Spitze geht eine Gerade parallel zur unteren Seite. Darum kommen α und β oben noch einmal vor.',init(box){
   const {gd,pf,pd}=brBox(box);let a=60,b=45;
@@ -32976,7 +33023,7 @@ const BILDER={
  'gz-sk-klein':{w:220,h:54,alt:'Zahlengerade: −8 liegt weiter links als −3, beide liegen links von 0.',svg:()=>gzSk('klein')},
  'gz-sk-minus':{w:220,h:94,alt:'Zahlengerade: Start bei 3, der Pfeil geht 4 nach rechts bis 7.',svg:()=>gzSk('minus')},
  'gz-sk-aend':{w:220,h:94,alt:'Zahlengerade: vom alten Wert −6 zum neuen Wert 3 geht der Pfeil 9 nach rechts.',svg:()=>gzSk('aend')},
- 'gz-gerade':{w:350,h:130,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
+ 'gz-gerade':{w:350,h:154,alt:'Zahlengerade von −9 bis 9. Markiert sind −8, −3 und 3. −3 und 3 sind beide 3 von der Null entfernt, −8 ist 8 von der Null entfernt.',svg:()=>gzBild('gerade')},
  'gz-thermo':{w:350,h:228,alt:'Thermometer: Von −6 °C in der Früh bis 0 °C sind es 6 Grad, von 0 °C bis 3 °C zu Mittag noch 3 Grad, zusammen 9 Grad.',svg:()=>gzBild('thermo')},
  /* M1 Brüche und Dezimalzahlen (patch176) */
  'mb-br-erw':{w:300,h:142,mw:300,alt:'Allgemeine Skizze zum Erweitern: Ein Balken mit b Teilen, a davon gefärbt. Darunter derselbe Balken, jeder Teil in n kleinere geteilt. Die gefärbte Fläche ist gleich groß.',svg:()=>brBild('mb')},
@@ -32986,12 +33033,13 @@ const BILDER={
  'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
  'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
  /* M1 Zahlenmengen (patch178) */
- 'mb-zm':{w:300,h:136,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen.',svg:()=>zmBild('mb')},
+ 'mb-zm':{w:300,h:158,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen, das sind die endlichen und die periodischen Dezimalzahlen.',svg:()=>zmBild('mb')},
  'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
  /* M1 Prozentrechnen (patch179) */
- 'mb-prz':{w:300,h:92,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
+ 'mb-prz':{w:300,h:120,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
  'mb-fakt':{w:300,h:104,mw:300,alt:'Vom alten zum neuen Wert wird mit dem Faktor multipliziert, vom neuen zurück zum alten durch den Faktor dividiert.',svg:()=>przBild('fakt')},
- 'prz-grund':{w:350,h:92,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
+ 'prz-pfeil':{w:350,h:112,alt:'Vom Grundwert G, 200 €, zum Prozentwert W, 90 €, kommt man mit mal 0,45. Zurück von W zu G kommt man mit durch 0,45.',svg:()=>przBild('pfeil')},
+ 'prz-grund':{w:350,h:120,alt:'Ein Balken: Der gefärbte Teil sind 90 € und 45 %. Der ganze Balken sind 100 %, der Betrag ist gesucht.',svg:()=>przBild('grund')},
  'prz-kette':{w:350,h:134,alt:'80 € mal 0,8 sind 64 €. 64 € mal 1,2 sind 76,80 €. Zusammen ist das mal 0,96.',svg:()=>przBild('kette')},
  /* M1 Terme (patch183) */
  'mb-klam':{w:300,h:106,mw:300,alt:'Allgemeine Skizze: Ein Rechteck mit der Höhe a ist in zwei Teile mit den Breiten b und c geteilt. Die Teile haben die Flächen a mal b und a mal c.',svg:()=>teBild('mb')},
@@ -33002,32 +33050,45 @@ const BILDER={
  /* M1 Textaufgaben (patch190) */
  'mb-weg':{w:300,h:108,mw:320,alt:'Allgemeine Skizze: Eine Strecke der Länge s wird mit der Geschwindigkeit v in der Zeit t zurückgelegt. Es gilt s = v mal t.',svg:()=>txBild()},
  /* Ende patch190 */
+ 'wi-spitz':{w:200,h:90,alt:'Zwei spitze Winkel mit 35° und 70°',svg:()=>wiArt(14,66,35)+wiArt(118,60,70)},
+ 'wi-recht':{w:200,h:90,alt:'Rechter Winkel mit 90°, gekennzeichnet mit einem Viertelbogen und einem Punkt',svg:()=>wiArt(14,56,90)},
+ 'wi-stumpf':{w:200,h:90,alt:'Zwei stumpfe Winkel mit 110° und 150°',svg:()=>wiArt(30,56,110)+wiArt(146,48,150)},
+ 'wi-gestreckt':{w:200,h:90,alt:'Gestreckter Winkel mit 180°: Die beiden Schenkel bilden eine gerade Linie',svg:()=>wiArt(70,56,180)},
  /* M1 Geometrie (patch191) */
  'mb-wsum':{w:300,h:140,mw:300,alt:'Allgemeine Skizze: Dreieck A B C mit den Winkeln α, β und γ.',svg:()=>gmBild('wsum')},
  'gm-koord':{w:256,h:205,mw:300,alt:'Koordinatensystem mit den Punkten A(3|2), B(−2|1), C(−3|−2) und D(2|0). Von A führen gestrichelte Linien zu den Achsen.',svg:()=>gmBild('koord')},
  'gm-koord2':{w:256,h:205,mw:300,alt:'Koordinatensystem mit vier Punkten. P liegt rechts oben, Q links oben, R links unten, S rechts unten.',svg:()=>gmBild('koord2')},
  'mb-schnitt':{w:300,h:124,mw:300,alt:'Zwei Geraden schneiden sich. Gegenüberliegende Winkel sind gleich groß: zweimal α und zweimal β.',svg:()=>gmBild('schnitt')},
- 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der rechte Winkel ist 40 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 40 Grad.',svg:()=>gmBild('schnitt2')},
- 'mb-stufen':{w:310,h:138,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. An beiden entsteht derselbe Winkel α.',svg:()=>gmBild('stufen')},
+ 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der Winkel rechts ist 55 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 55 Grad.',svg:()=>gmBild('schnitt2')},
+ 'mb-stufen':{w:310,h:174,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. Beide tragen das Parallelzeichen. An beiden Schnittpunkten entstehen dieselben vier Winkel: zweimal α und zweimal β, jeweils gegenüber.',svg:()=>gmBild('stufen')},
+ 'gm-par':{w:195,h:68,alt:'Zwei parallele Geraden g und h, beide mit zwei kurzen Schrägstrichen als Parallelzeichen',svg:()=>gmBild('par')},
+ 'gm-norm':{w:195,h:68,alt:'Zwei Geraden g und h im rechten Winkel, mit dem Zeichen für den rechten Winkel',svg:()=>gmBild('norm')},
  'gm-dach':{w:320,h:124,alt:'Dreieck eines Dachs: unten links und rechts je 35 Grad, oben der Winkel γ.',svg:()=>gmBild('dach')},
  'mb-dreiecke':{w:372,h:120,mw:372,alt:'Drei Dreiecke: rechtwinkelig, gleichschenklig mit zwei gleich langen Seiten und zwei gleichen Winkeln, gleichseitig mit drei gleich langen Seiten.',svg:()=>gmBild('dreiecke')},
  'gm-kath':{w:290,h:132,alt:'Rechtwinkeliges Dreieck: Die beiden Seiten am rechten Winkel heißen Katheten, die Seite gegenüber heißt Hypotenuse.',svg:()=>gmBild('kath')},
  'mb-hoehe':{w:300,h:136,mw:300,alt:'Dreieck mit den Seiten a, b, c. Die Höhe h geht von der Spitze im rechten Winkel auf die Seite c.',svg:()=>gmBild('hoehe')},
  'gm-hoehe2':{w:290,h:136,alt:'Stumpfwinkeliges Dreieck. Die Höhe h trifft die Verlängerung der Seite c außerhalb des Dreiecks.',svg:()=>gmBild('hoehe2')},
  'gm-hoehe3':{w:300,h:138,alt:'Dreieck A B C mit drei Strecken von C zur Seite AB. Die Strecke p steht im rechten Winkel auf AB. Die Strecke q geht zur Mitte von AB, die Strecke r liegt weiter rechts.',svg:()=>gmBild('hoehe3')},
+ 'mb-paraw':{w:240,h:92,mw:250,alt:'Parallelogramm: Die beiden gegenüberliegenden spitzen Winkel heißen α, die beiden gegenüberliegenden stumpfen Winkel heißen β.',svg:()=>gmBild('paraw')},
  'mb-vierecke':{w:320,h:208,mw:330,alt:'Sechs Vierecke: Quadrat, Rechteck, Raute, Parallelogramm, Trapez und Deltoid. Gleich lange Seiten sind mit gleich vielen Strichlein markiert.',svg:()=>gmBild('vierecke')},
  'gm-para':{w:290,h:124,alt:'Parallelogramm mit den Winkeln 70 Grad, β, γ und δ, gegen den Uhrzeigersinn beschriftet.',svg:()=>gmBild('para')},
- 'mb-recht':{w:290,h:118,mw:290,alt:'Rechteck mit den Seiten a und b.',svg:()=>gmBild('recht')},
- 'mb-fpara':{w:290,h:124,mw:290,alt:'Parallelogramm mit den Seiten a und b. Die Höhe h steht im rechten Winkel auf a.',svg:()=>gmBild('fpara')},
- 'mb-fdrei':{w:290,h:124,mw:290,alt:'Dreieck mit der Seite c und der Höhe h, die im rechten Winkel auf c steht.',svg:()=>gmBild('fdrei')},
- 'mb-ftrap':{w:290,h:126,mw:290,alt:'Trapez mit den parallelen Seiten a und c. Die Höhe h ist ihr Abstand.',svg:()=>gmBild('ftrap')},
+ 'mb-recht':{w:290,h:98,mw:290,alt:'Rechteck mit den Seiten a und b.',svg:()=>gmBild('recht')},
+ 'mb-fpara':{w:290,h:100,mw:290,alt:'Parallelogramm mit den Seiten a und b. Die Höhe h steht im rechten Winkel auf a.',svg:()=>gmBild('fpara')},
+ 'mb-fdrei':{w:290,h:100,mw:290,alt:'Dreieck mit der Seite c und der Höhe h, die im rechten Winkel auf c steht.',svg:()=>gmBild('fdrei')},
+ 'mb-ftrap':{w:290,h:110,mw:290,alt:'Trapez mit den parallelen Seiten a und c. Die Höhe h ist ihr Abstand.',svg:()=>gmBild('ftrap')},
  'fl-para':{w:290,h:124,alt:'Parallelogramm: untere Seite 9 cm, schräge Seite 5 cm, Höhe 4 cm.',svg:()=>gmBild('tpara')},
- 'fl-drei':{w:290,h:124,alt:'Dreieck: untere Seite 10 cm, die anderen Seiten 5 cm und 8,1 cm, Höhe auf die untere Seite 4 cm.',svg:()=>gmBild('tdrei')},
+ 'fl-drei':{w:290,h:104,alt:'Dreieck: untere Seite 10 cm, die Höhe darauf ist h cm.',svg:()=>gmBild('tdrei')},
  'fl-trap':{w:290,h:126,alt:'Trapez: parallele Seiten 8 m und 4 m, Höhe 3 m.',svg:()=>gmBild('ttrap')},
- 'fl-l':{w:290,h:180,alt:'Raum in L-Form: unten 6 m, links 5 m, oben 4 m, rechts 3 m, der einspringende Teil ist 2 m breit.',svg:()=>gmBild('lform')},
+ 'fl-l':{w:290,h:142,alt:'Raum in L-Form mit lauter rechten Winkeln: unten 6 m, links 5 m, oben 4 m, rechts 3 m, der einspringende Teil ist 2 m breit.',svg:()=>gmBild('lform')},
+ 'fl-l2':{w:290,h:154,alt:'Raum in L-Form mit lauter rechten Winkeln: unten 7 m, links 6 m, oben 3 m, rechts 4 m, der niedrigere Teil ist 4 m breit.',svg:()=>gmBild('lform2')},
+ 'fl-ideen':{w:326,h:80,mw:340,alt:'Beim Parallelogramm wird das Dreieck links abgeschnitten und rechts angesetzt, es entsteht ein Rechteck. Dreieck und Trapez ergeben mit einer gedrehten Kopie jeweils ein Parallelogramm.',svg:()=>gmBild('ideen')},
+ 'fl-wege':{w:314,h:110,mw:330,alt:'Links: Raum zerlegt in 4 mal 5 und 2 mal 3. Rechts: großes Rechteck 6 mal 5, die fehlende Ecke 2 mal 2 ist strichliert.',svg:()=>gmBild('wege')},
+ 'fl-teppich':{w:326,h:104,mw:330,alt:'Teppich 1 ist 2 m mal 1 m groß. Teppich 2 ist 4 m mal 2 m groß, der kleine passt viermal hinein.',svg:()=>gmBild('teppich')},
+ 'mb-kfach':{w:310,h:112,mw:310,alt:'Kleines Rechteck mit den Seiten a und b, daneben ein großes mit den Seiten k mal a und k mal b. Hier ist k gleich 3, das kleine passt neunmal hinein.',svg:()=>gmBild('kfach')},
+ 'fl-weg':{w:290,h:104,alt:'Quadratisches Beet mit der Seite a, rundherum ein Weg mit 1 m Breite.',svg:()=>gmBild('weg')},
  'fl-giebel':{w:290,h:180,alt:'Hauswand: Rechteck 8 m breit und 4 m hoch, darüber ein Dreieck mit der Höhe 3 m.',svg:()=>gmBild('giebel')},
  'fl-mtrap':{w:290,h:154,alt:'Trapez mit einem rechten Winkel links unten. Unten liegt die Seite a, links b, oben c. a und c sind parallel.',svg:()=>gmBild('mtrap')},
- 'fl-grund':{w:290,h:144,alt:'Grundstück in Form eines Trapezes mit zwei rechten Winkeln links: unten 30 m, oben 20 m, links 20 m.',svg:()=>gmBild('grund')},
+ 'fl-grund':{w:290,h:144,alt:'Grundstück in Form eines Trapezes mit zwei rechten Winkeln links: unten 50 m, oben 30 m, links 20 m.',svg:()=>gmBild('grund')},
  /* Ende patch191 */
  /* M2 Einheiten, Wurzeln, reelle Zahlen (patch193) */
  'gleit-gross':{w:300,h:110,mw:300,mitte:true,alt:'Die Ziffern 4 5 0 0 0. Das Komma wandert vom Ende vier Stellen nach links bis hinter die 4: 4,5 mal 10 hoch 4.',svg:()=>m2Bild('gross')},
@@ -34310,7 +34371,7 @@ function paperQ0(t,I,teil){
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+`<div class="small"><i>${t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
-  if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
+  if(t.typ==='einordnen')return h+einKarten(t,I)+`<div class="small"><i>${einPaperT(t)}</i></div>`+einSpalten(t);
   if(isOffen(t))return h+(PLATZ?plDiv(plN('offen',teil)):'<div class="lines"></div><div class="lines"></div>');
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${t.bilder?'':I.zorder.map((o,j)=>G8[j]+(zEq(R[o])?' = ':': ')+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
@@ -34341,7 +34402,7 @@ function docxQ0(t,I,img,ind){
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='klick')b+=wp(t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
-  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:40,...o});b+=wp(I.korder.map(i=>einNm(t,I,i)).join('   ·   '),{keep:1,after:80,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
+  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(I.korder.map(i=>einNm(t,I,i)).join(';     '),{keep:1,after:80,...o});b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:60,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}${zEq(R[q])?' = ':':  '}${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<plN('rech',ind,ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
@@ -35063,7 +35124,7 @@ const SK_FOTO = {
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
-  zmengen: { k: Array(6).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
+  zmengen: { k: Array(7).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
   zmmitte: { k: ['▶ Hineinzoomen'], ms: 1100, t: 'Zwischen 0,3 und 0,35 liegt 0,325. So kann man ohne Ende weitermachen.' },
   przfeld: { ms: 200, t: '15 von 100 Kästchen sind 15 %. Steht das Feld für 400 €, dann ist jedes Kästchen 4 € wert.' },
   przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
@@ -35248,9 +35309,11 @@ const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g,
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
 function skFrage(t, I) {
   prep(t);
-  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
+  if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
+  if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
@@ -35372,6 +35435,19 @@ function skErgebnisse(pf, L) {
   const z = L.flatMap(({ t, I, n }) => t.typ === 'teile' ? t.teile.map((x, k) => [n + ' ' + L8[k], skErg(x, I.parts[k])]) : [[n, skErg(t, I)]]);
   return z.length ? `<section class="sk-lsg"><h2>Ergebnisse zum Vergleichen</h2><p>${z.map(e => `<span><b>${e[0]}</b> ${rT(esc(e[1]))}</span>`).join(' ')}</p></section>` : '';
 }
+/* Quellen: bei der Aufgabe nur ein kurzes Stichwort, der volle Nachweis (CC BY 4.0: Rechteinhaber, Lizenz, Änderung) gesammelt am Schluss */
+const SK_BMB = /\.? *Datenquelle: Bundesministerium für Bildung, CC BY 4\.0\.?$/;
+const skQKurz = q => !SK_BMB.test(q) ? 'Quelle am Ende' : (/^(Nach|Idee)/.test(q) ? 'nach ' : 'aus ') + (/Kompensationsprüfung/.test(q) ? 'der Kompensationsprüfung' : /aus dem Aufgabenpool/.test(q) ? 'dem Aufgabenpool' : 'der Reifeprüfung') + ' (BMB)';
+function skQuellen(L) {
+  const M = new Map();
+  for (const { t, n } of L) if (t.quelle) {
+    const k = SK_BMB.test(t.quelle) ? t.quelle.replace(SK_BMB, '').replace(/^(Idee nach|Nach)( einer)? Aufgabe(n)? (der|aus der|aus dem) /, 'nach ').replace(/^Aufgabe (der|aus der|aus dem) /, '').replace('schriftlichen ', '').replace(' Mathematik AHS', '') : t.quelle;
+    M.set(k, [...(M.get(k) || []), n]);
+  }
+  if (!M.size) return '';
+  const bmb = L.some(({ t }) => SK_BMB.test(t.quelle || ''));
+  return `<section class="sk-lsg sk-quellen"><h2>Quellen</h2><p>${[...M].map(([k, n]) => `<span><b>${n.join(', ')}</b> ${esc(k)}</span>`).join(' ')}</p>${bmb ? '<p>Mathematik AHS. Datenquelle: Bundesministerium für Bildung, Lizenz CC BY 4.0 (creativecommons.org/licenses/by/4.0/deed.de)</p>' : ''}</section>`;
+}
 const SK_ART = { skriptum: ['Skriptum', 'Erklärungen, Bilder, Merksätze und Übungen'], mitschrift: ['Mitschrift', 'wie im Heft: Fragen zum Ausfüllen, Merksätze und Übungen'], blatt: ['Aufgabenblatt', 'nur die Übungen'] };
 function skBlatt() {
   const pf = skPf(), nr = pf.paket ? '' : pfNr(pf), key = S.canTeach || !st.stud ? 'test-' + pf.klasse : st.stud.key;
@@ -35384,7 +35460,7 @@ function skBlatt() {
     const h2 = pf.paket ? '' : `<h2>${SK.art === 'blatt' ? '' : `<b>${sn}</b> `}${esc(s.titel || STEPTYP[s.typ])}</h2>`;
     return `<section>${ts.map((t, j) => {
       const I = inst(t, key + '|' + pf.id + '|' + t.id), n = pf.paket ? String(j + 1) : sn + '.' + (j + 1); L.push({ t, I, n });
-      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I)) + (t.typ === 'teile' ? '' : quelleHTML(t))}</div>`;
+      const q = `<div class="sk-q${t.typ === 'teile' ? ' sk-lang' : ''}"><div class="sk-kopf"><b>${n}</b> <span>${esc(t.ti)}</span>${skVars(t) && !S.canTeach ? '<i>mit deinen eigenen Zahlen</i>' : ''}${t.quelle ? `<i>${skQKurz(t.quelle)}</i>` : ''}</div>${skNurSchirm(t) ? '<div class="sk-hin">Diese Aufgabe löst du am Bildschirm: Dort lässt sich der Punkt im Diagramm verschieben.</div>' + skPlatz(t) : skAng(skFrage(t, I))}</div>`;
       /* Überschrift und erste Aufgabe bleiben auf einer Seite */
       return j || !h2 ? q : t.typ === 'teile' ? h2 + q : `<div class="sk-zus">${h2}${q}</div>`;
     }).join('')}</section>`;
@@ -35392,7 +35468,7 @@ function skBlatt() {
   const kurs = esc((klasseById(pf.klasse)?.name || '').replace(' (archiviert)', '')), ti = `${nr ? nr + '&ensp;' : ''}${esc(pf.titel)}`;
   return (voll ? `<div class="sk-titel sk-gross"><div><span>Skriptum · ${esc(window.LZFACH || '')} · ${kurs}</span><h1>${ti}</h1><p>Die Nummern sind dieselben wie in Lumo. Wo ▶ steht, gibt es dort eine Animation zum Ausprobieren.</p></div><div class="sk-qr" id="skQr"></div></div>`
     : `<div class="sk-titel"><h1>${ti}</h1><span>${kurs}</span><span class="sk-name">Name:</span></div>`)
-    + (merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : '') + (teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>') + (SK.erg && S.canTeach ? skErgebnisse(pf, L) : '');
+    + (merk ? `<div class="sk-merk"><h2>Merksätze und Formeln</h2>${merk}</div>` : '') + (teile || '<p>Wähle oben mindestens einen Übungsteil aus.</p>') + (SK.erg && S.canTeach ? skErgebnisse(pf, L) : '') + skQuellen(L);
 }
 /* QR-Code zur Startseite von Lumo. Einzelne Schritte haben noch keine eigene Adresse. */
 async function skQr() {

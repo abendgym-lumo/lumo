@@ -354,11 +354,23 @@ Zuerst teilen, dann vervielfachen:
 ~ 2 400 : 4 = 600
 ~ 600 · 3 = 1 800
 
-[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400 = 1 800.
+[[3 | 4]] **von** 2 400 € sind 1 800 €. Dieselbe Zahl bekommst du mit einer Multiplikation: [[3 | 4]] **·** 2 400.
+
+**Wie multipliziert man einen Bruch mit einer Zahl?**
+
+[[Klick]]
+
+Die Zahl kommt zum Zähler, der Nenner bleibt gleich. Denn 2 400-mal 3 Viertel sind 7 200 Viertel:
+
+~ [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]]
+~ = [[7 200 | 4]]
+~ = 1 800
+
+Mit kleineren Zahlen rechnest du, wenn du zuerst dividierst: 2 400 : 4 = 600 und 3 · 600 = 1 800. Das ist genau der Weg von oben.
 
 > **„von“ heißt „mal“**
-> ~ [[a | b]] von G = [[a | b]] · G
-> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Beispiel: [[2 | 3]] von 60 ist [[2 | 3]] · 60 = 40.""")
+> ~ [[a | b]] von G = [[a | b]] · G = [[a · G | b]]
+> In Worten: Steht „von“ nach einem Bruch, dann multiplizierst du. Die Zahl kommt zum Zähler. Beispiel: [[2 | 3]] von 60 ist [[2 · 60 | 3]] = [[120 | 3]] = 40.""")
 
 T('Erweitern und Kürzen', """**Was ist mehr: [[2 | 3]] oder [[4 | 6]] einer Tafel Schokolade?**
 
@@ -385,7 +397,7 @@ Du darfst in mehreren Schritten kürzen: zuerst durch 5, dann durch 3.
 ~ [[30 | 45]] = [[6 | 9]]
 ~ = [[2 | 3]]""")
 
-A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-teil', 'm1-br1-luecke'])
+A('Übung 1: Brüche verstehen', ['m1-br1-kuerzen', 'm1-br1-zwoelftel', 'm1-br1-von', 'm1-br1-teil', 'm1-br1-luecke'])
 
 T('Brüche addieren und subtrahieren', """Zurück zu Noras Lohn: **Wie viel ist [[1 | 3]] + [[1 | 4]]?**
 
@@ -404,6 +416,27 @@ Drittel und Viertel sind verschieden große Teile. Mit Zwölfteln klappt es, den
 > ~ [[a | c]] + [[b | c]] = [[a + b | c]]
 > ~ [[a | c]] − [[b | c]] = [[a − b | c]]
 > In Worten: Bring beide Brüche auf denselben Nenner. Dann rechnest du nur mit den Zählern, der Nenner bleibt gleich.
+
+[[Klick]]
+
+**Wie findest du immer einen gemeinsamen Nenner, zum Beispiel bei [[2 | 3]] + [[1 | 5]]?**
+
+[[Klick]]
+
+Multipliziere die beiden Nenner: 3 · 5 = 15. Jeder Bruch wird mit dem Nenner des anderen erweitert:
+
+~ [[2 | 3]] + [[1 | 5]] = [[2 · 5 | 3 · 5]] + [[1 · 3 | 5 · 3]]
+~ = [[10 + 3 | 15]]
+~ = [[13 | 15]]
+
+> **Verschiedene Nenner**
+> ~ [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]]
+> ~ [[a | b]] − [[c | d]] = [[a · d − c · b | b · d]]
+> In Worten: Multipliziere jeden Zähler mit dem Nenner des anderen Bruchs. Unten steht Nenner mal Nenner. (b und d sind nicht 0.)
+
+Das klappt immer. Oft gibt es einen kleineren gemeinsamen Nenner, dann bleiben die Zahlen klein: Bei [[3 | 4]] und [[1 | 6]] genügt 12 statt 24.
+
+[[Klick]]
 
 **Berechne [[1 | 2]] − [[2 | 3]] und 2 + [[3 | 5]].**
 
@@ -537,9 +570,10 @@ A('Übung 3: Dezimalzahlen und Runden', ['m1-br3-um', 'm1-br3-rechnen', 'm1-br3-
 
 T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 | Bruch | Zähler durch Nenner: [[3 | 4]] = 3 : 4 = 0,75 |
-| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = 1 800 |
+| **von** | **„von“ heißt „mal“**: [[3 | 4]] · 2 400 = [[3 · 2 400 | 4]] = 1 800 |
 | Kürzen | oben und unten durch dieselbe Zahl: [[12 | 18]] = [[2 | 3]] |
 | plus und minus | gleicher Nenner: [[1 | 3]] + [[1 | 4]] = [[7 | 12]] |
+| verschiedene Nenner | [[a | b]] + [[c | d]] = [[a · d + c · b | b · d]] |
 | mal | oben mal oben, unten mal unten |
 | durch | mal Kehrwert: 3 : [[1 | 4]] = 12 |
 | Dezimalzahl | endlich (0,375) oder periodisch (0,[[.3]]) |
@@ -547,7 +581,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **Typische Fehler:** glauben, dass „mal“ immer größer und „durch“ immer kleiner macht (12 · [[1 | 2]] = 6, aber 12 : [[1 | 2]] = 24); beim Addieren auch die Nenner addieren; beim Kürzen eine Zahl abziehen statt dividieren; 0,3 und [[1 | 3]] gleichsetzen; 0,3 · 0,2 = 0,6 rechnen; schon Zwischenergebnisse runden.""")
 
 A('Selbsttest', ['m1-br-st-serie', 'm1-br-st-2aus5', 'm1-br-st-kehr', 'm1-br-st-lohn', 'm1-br-st-kurs'])
-PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
+PFADE.append({'id': 'v-m1-bruch', 'm': 1, 'v': 5, 'neu': 'Fassung 5: Bruch mal Zahl mit Rechenweg, dazu eine neue Aufgabe. Formel zum Addieren und Subtrahieren bei verschiedenen Nennern. Fassung 4: Selbsttest-Aufgabe „Von Zahlen zu Buchstaben“ in drei Schritten. Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Brüche mit Bruchstrich eingeben, Bruchrechnungen mit Zwischenschritt. Neu: Bilder zum Aufteilen von Pizzen, Merkbox „von“ heißt „mal“. Beim Präsentieren kommen die Ergebnisse in Tabellen Zeile für Zeile. Neu: Teile des Lohns, Erweitern und Kürzen (Animation), Addieren (Animation), Multiplizieren und Dividieren mit Bildern, periodische Dezimalzahlen, Runden.',
               'titel': 'Brüche und Dezimalzahlen',
               'beschr': 'Zum Aufwärmen, ohne Vorwissen: was ein Bruch bedeutet, Kürzen und Erweitern, die vier Rechenarten mit Bildern, '
                         'endliche und periodische Dezimalzahlen, Runden (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -609,6 +643,14 @@ Nein, 2 : 3 = [[2 | 3]] liegt zwischen 0 und 1. Beim Dividieren braucht man als
 > Eine Zahl ist **rational**, wenn man sie als Bruch aus zwei ganzen Zahlen schreiben kann. Der Nenner darf nicht 0 sein.
 > ~ [[a | b]] mit a ∈ ℤ, b ∈ ℤ, b ≠ 0
 
+**Kurz erinnert:** Der Punkt über einer Ziffer heißt **periodisch**. Diese Ziffer wiederholt sich ohne Ende.
+
+| Schreibweise | bedeutet |
+| 0,[[.3]] | 0,3333… |
+| 1,1[[.6]] | 1,1666… |
+
+Man liest „null Komma drei periodisch“. Bei 1,1[[.6]] wiederholt sich nur die 6.
+
 **Welche dieser Zahlen sind rational: 0,7, −1,25, 0,[[.3]] und 6?**
 
 [[Klick]]
@@ -627,7 +669,7 @@ Rational sind also alle ganzen Zahlen, alle endlichen und alle periodischen Dezi
 
 A('Übung 1: Zahlen erkennen', ['m1-zm1-einordnen', 'm1-zm1-bruch', 'm1-zm1-zeichen'])
 
-T('Eine Menge liegt in der anderen', """Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0?**
+T('Eine Menge liegt in der anderen', """Jede natürliche Zahl ist auch eine ganze Zahl, und jede ganze Zahl ist auch rational. Die Mengen liegen also ineinander. **Wohin gehören 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]]?**
 
 [[Klick]]
 
@@ -637,6 +679,7 @@ T('Eine Menge liegt in der anderen', """Jede natürliche Zahl ist auch eine ganz
 > [[Bild mb-zm]]
 > ~ ℕ ⊂ ℤ ⊂ ℚ
 > In Worten: ℕ ist eine **Teilmenge** von ℤ. Jede Zahl aus ℕ liegt auch in ℤ. Und jede Zahl aus ℤ liegt auch in ℚ.
+> Brüche als Dezimalzahl sind immer **endlich oder periodisch**: [[3 | 4]] = 0,75 und [[7 | 6]] = 1,1[[.6]].
 
 **Gilt das auch umgekehrt? Ist jede ganze Zahl eine natürliche Zahl?**
 
@@ -664,7 +707,7 @@ Die Mitte ist immer eine Möglichkeit. So findest du auch zwischen zwei Brüchen
 > In Worten: beide Zahlen addieren, dann durch 2 dividieren.
 > Zwischen zwei verschiedenen rationalen Zahlen liegen immer unendlich viele weitere.""")
 
-A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl', 'm1-zm2-luecke'])
+A('Übung 2: Mengen und Zahlengerade', ['m1-zm2-aussagen', 'm1-zm2-mitte', 'm1-zm2-anzahl'])
 
 T('Kommt immer eine ganze Zahl heraus?', """Bei der Matura wird oft mit Buchstaben gefragt: **a und b sind natürliche Zahlen, beide nicht 0. Welche Ergebnisse sind sicher wieder natürlich?**
 
@@ -738,7 +781,7 @@ T('Das Wichtigste auf einen Blick', """| Menge | Zahlen |
 **Typische Fehler:** [[8 | 4]] wegen des Bruchstrichs nicht für natürlich halten; 0 vergessen (0 ∈ ℕ); glauben, dass 3 nicht rational ist; periodische Zahlen für irrational halten; aus einem passenden Beispiel „immer“ schließen.""")
 
 A('Selbsttest', ['m1-zm-st-rational', 'm1-zm-st-aussagen', 'm1-zm-st-ausdruck', 'm1-zm-st-bus', 'm1-zm-st-periode'])
-PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
+PFADE.append({'id': 'v-m1-mengen', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Bei den rationalen Zahlen steht jetzt, was der Punkt über einer Ziffer bedeutet, und die Animation zum Einordnen enthält auch eine periodische Zahl. Merkbox: Brüche sind genau die endlichen und periodischen Dezimalzahlen. Die Aufgabe „Wo liegt die Zahl?“ entfällt. Fassung 3: Im Überblick steht jetzt auch, dass rationale Zahlen immer endliche oder periodische Dezimalzahlen sind. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: ℕ, ℤ und ℚ mit Animation zum Einordnen, Teilmengen, Zahlen zwischen zwei Brüchen, Gegenbeispiele, Ausblick auf √2 und π.',
               'titel': 'Zahlenmengen',
               'beschr': 'Natürliche, ganze und rationale Zahlen, die Zeichen ∈ und ⊂, Zahlen zwischen zwei Brüchen, Aussagen mit „immer“ prüfen, '
                         'Ausblick auf irrationale Zahlen (AG 1.1). Selbsttest mit Aufgaben im Maturaformat. Etwa 50 Minuten.',
@@ -823,7 +866,17 @@ Geh über 1 %:
 
 [[Klick]]
 
-Schneller geht es in einem Schritt: 90 € : 0,45 = 200 €.
+Schneller geht es in einem Schritt. Vom Ganzen zum Teil rechnest du **mal** 0,45. Zurück zum Ganzen rechnest du also **durch** 0,45:
+
+[[Bild prz-pfeil]]
+
+~ 90 € : 0,45 = 200 €
+
+> **Hin und zurück**
+> ~ W = G · [[p | 100]]
+> ~ G = W : [[p | 100]]
+
+[[Klick]]
 
 | Gesucht | [[+]] Rechnung |
 | Teil | 0,45 · 200 = 90 |
@@ -946,7 +999,7 @@ T('Das Wichtigste auf einen Blick', """| Frage | Rechnung |
 **Mit Technologie:** Tippe Faktoren als Dezimalzahl ein, zum Beispiel 80 · 0,8 · 1,2. Dann brauchst du keine Prozenttaste.""")
 
 A('Selbsttest', ['m1-pr-st-2aus5', 'm1-pr-st-kleid', 'm1-pr-st-flug', 'm1-pr-st-gehalt', 'm1-pr-st-aktion'])
-PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 3, 'neu': 'Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
+PFADE.append({'id': 'v-m1-prozent', 'm': 1, 'v': 4, 'neu': 'Fassung 4: Im Balkenbild steht der Prozentwert in der gefärbten Fläche, der Grundwert reicht über den ganzen Balken. Neu ist ein Pfeilbild für den Weg vom Grundwert zum Prozentwert und zurück. Die Aufgabe zur Schule hat andere Zahlen. Fassung 3: Neue Übung „Mit der Dezimalzahl rechnen“, bei der man die ganze Rechnung anschreibt. Fassung 2: Manche Aufgaben sind jetzt leichter und haben konkrete Zahlen. Neu: Hunderterfeld (Animation), Grundwert, Prozentwert und Prozentsatz, Änderungsfaktor (Animation), zurück zum alten Preis, mehrere Änderungen, absolute und relative Änderung, Prozentpunkte.',
               'titel': 'Prozentrechnen',
               'beschr': 'Teil, Ganzes und Prozentsatz, Änderungsfaktor statt „+ 20 %“, zurück zum alten Preis, mehrere Änderungen hintereinander, '
                         'absolute und relative Änderung (AG 2.1, Vorbereitung auf AN 1.1 und FA 5). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1211,6 +1264,7 @@ T('Worum geht es?', """Zwei Handytarife: Tarif A kostet 8 € im Monat und dazu
 Du kannst es ausprobieren:
 
 | GB | [[+]] Tarif A | [[+]] Tarif B |
+| 0 | 8 € | 2 € |
 | 1 | 11 € | 7 € |
 | 2 | 14 € | 12 € |
 | 3 | 17 € | 17 € |
@@ -1224,6 +1278,8 @@ Bei 3 GB sind beide gleich teuer. Hier hat das Probieren geklappt. **Was machst 
 Dafür schreibt man eine Gleichung an: Links stehen die Kosten von A, rechts die Kosten von B.
 
 ~ 8 + 3x = 2 + 5x
+
+Die Zahlen findest du in der Tabelle wieder: In der Zeile für 0 GB stehen 8 und 2. Mit jedem GB kommen bei A 3 € dazu, bei B 5 €.
 
 In diesem Lernpfad lernst du, wie man so eine Gleichung Schritt für Schritt löst, ganz ohne Raten.
 
@@ -1330,7 +1386,20 @@ Ob x links oder rechts steht, ist egal: 3 = x heißt dasselbe wie x = 3.
 
 **Probe:** links 8 + 3 · 3 = 17, rechts 2 + 5 · 3 = 17 ✓
 
-Bei 3 GB kosten beide Tarife 17 €.""")
+Bei 3 GB kosten beide Tarife 17 €.
+
+[[Klick]]
+
+**Muss die Variable immer x heißen?**
+
+[[Klick]]
+
+Nein, jeder Buchstabe ist erlaubt. Oft verrät er, worum es geht: t steht für die Zeit, p für einen Preis, a für eine Seitenlänge. Gerechnet wird genau gleich:
+
+~ 5t − 2 = 3t + 8 | − 3t
+~ 2t − 2 = 8 | + 2
+~ 2t = 10 | : 2
+~ t = 5""")
 
 T('Gleichungen mit Klammern', """**Löse 3 · (x − 2) = x + 8.**
 
@@ -1357,7 +1426,7 @@ Beim Auflösen der Klammer steht nichts hinter dem Strich. Du formst nur die lin
 
 **Mit Technologie:** In GeoGebra (CAS) liefert Löse(3(x - 2) = x + 8) die Lösung x = 7. Beim TI-Nspire CAS tippst du solve(3(x-2)=x+8,x).""")
 
-A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-minus', 'm1-gl2-rad'])
+A('Übung 2: x auf beiden Seiten und Klammern', ['m1-gl2-seiten', 'm1-gl2-klammer', 'm1-gl2-buchst', 'm1-gl2-minus', 'm1-gl2-rad'])
 
 T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und Essen weg, ein Drittel für Auto und Freizeit. Zusammen sind das 1 500 €. **Wie hoch ist das Gehalt?**
 
@@ -1368,13 +1437,27 @@ T('Gleichungen mit Brüchen', """Die Hälfte eines Gehalts geht für Miete und E
 Brüche wirst du los, indem du beide Seiten mit dem gemeinsamen Nenner multiplizierst. Hier ist das 6:
 
 ~ [[x | 2]] + [[x | 3]] = 1 500 | · 6
+~ ([[x | 2]] + [[x | 3]]) · 6 = 9 000
+
+[[Klick]]
+
+**Distributivgesetz:** Jeder Teil in der Klammer wird mit 6 multipliziert.
+
+~ [[x | 2]] · 6 + [[x | 3]] · 6 = 9 000
+
+[[Klick]]
+
+**Kürzen:** [[6x | 2]] = 3x und [[6x | 3]] = 2x. Die Brüche sind weg.
+
 ~ 3x + 2x = 9 000
 ~ 5x = 9 000 | : 5
 ~ x = 1 800
 
 [[Klick]]
 
-**Woher kommt das 3x?** Aus 6 · [[x | 2]] wird [[6x | 2]], gekürzt 3x.
+**Warum steht zwischen · 6 und : 5 kein Strich?** Dort hast du nur die linke Seite anders angeschrieben: Klammer auflösen, kürzen, zusammenfassen. Das ist noch keine Äquivalenzumformung. Die gibt es hier nur zweimal: · 6 und : 5.
+
+[[Klick]]
 
 Das Gehalt ist 1 800 €. Probe: 900 + 600 = 1 500 ✓
 
@@ -1456,7 +1539,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel und Beispiel |
 **So prüfst du dich selbst:** Mach die Probe immer in der ersten Gleichung. Setzt du erst in einer späteren Zeile ein, übersiehst du Fehler davor.""")
 
 A('Selbsttest', ['m1-gl-st-luecke', 'm1-gl-st-aequiv', 'm1-gl-st-koerper', 'm1-gl-st-fahrenheit', 'm1-gl-st-kerzen'])
-PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 1, 'neu': 'Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
+PFADE.append({'id': 'v-m1-gleichungen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Die Tariftabelle am Anfang beginnt jetzt bei 0 GB. Bei Gleichungen mit Brüchen stehen alle Zwischenschritte dabei, auch in der Übung. Die Variable heißt nicht mehr überall x. Neu: Gleichungen lösen mit der Waage (Animation), Umformen mit dem Strich, Klammern und Brüche, keine oder unendlich viele Lösungen.',
               'titel': 'Lineare Gleichungen lösen',
               'beschr': 'Lösung und Probe, Waage, Umformen Schritt für Schritt, x auf beiden Seiten, Klammern, Brüche, Lösungsfälle '
                         '(AG 1.2, AG 2.2). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
@@ -1739,13 +1822,13 @@ Nein. Die Reihenfolge ist wichtig: Zuerst x, dann y.""")
 
 T('Winkel benennen', """Winkel misst man in Grad. Eine volle Drehung hat 360°. Winkel bekommen griechische Buchstaben: α (Alpha), β (Beta), γ (Gamma), δ (Delta).
 
-| Winkel | Größe |
-| spitz | kleiner als 90° |
-| rechter Winkel | genau 90° |
-| stumpf | zwischen 90° und 180° |
-| gestreckt | genau 180° |
+| Winkel | Beispiele |
+| spitz: kleiner als 90° | [[Skizze wi-spitz]] |
+| rechter Winkel: genau 90° | [[Skizze wi-recht]] |
+| stumpf: zwischen 90° und 180° | [[Skizze wi-stumpf]] |
+| gestreckt: genau 180° | [[Skizze wi-gestreckt]] |
 
-Einen rechten Winkel erkennst du in Skizzen am kleinen Zeichen mit einem Punkt.
+Einen rechten Winkel erkennst du in Skizzen am Punkt im Winkelbogen.
 
 **Zwei Geraden schneiden sich. Einer der vier Winkel ist 40° groß. Wie groß sind die anderen?**
 
@@ -1764,17 +1847,18 @@ T('Parallel und normal', """**Woran erkennst du auf einem Stadtplan zwei paralle
 
 Sie haben überall denselben Abstand und treffen sich nie, auch wenn man sie verlängert.
 
-| Zeichen | gelesen | Bedeutung |
-| g ∥ h | g ist parallel zu h | gleiche Richtung |
-| g ⊥ h | g ist normal auf h | rechter Winkel |
+| Zeichen | Bild |
+| g ∥ h: g ist parallel zu h | [[Skizze gm-par]] |
+| g ⊥ h: g ist normal auf h | [[Skizze gm-norm]] |
 
-„Normal“ heißt in der Mathematik also nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
+In Skizzen bekommen parallele Geraden zwei kurze Schrägstriche. „Normal“ heißt in der Mathematik nicht „gewöhnlich“, sondern „im rechten Winkel“. Man sagt auch orthogonal.
 
 [[Klick]]
 
 > **Eine Gerade schneidet zwei Parallelen**
 > [[Bild mb-stufen]]
-> In Worten: Sind g und h parallel, dann entstehen an beiden Geraden dieselben Winkel.""")
+> ~ α + β = 180°
+> In Worten: Sind g und h parallel (g ∥ h), dann entstehen an beiden Geraden dieselben Winkel α und β.""")
 
 A('Übung 1: Punkte und Winkel', ['m1-wi1-punkte', 'm1-wi1-art', 'm1-wi1-schnitt', 'm1-wi1-zeichen'])
 
@@ -1814,11 +1898,11 @@ T('Besondere Dreiecke', """> **Drei besondere Dreiecke**
 
 Alle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.
 
-**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**
+**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 20°. Wie groß sind die beiden anderen?**
 
 [[Klick]]
 
-Für beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°.""")
+Für beide zusammen bleiben 180° − 20° = 160°. Sie sind gleich groß, also hat jeder 80°.""")
 
 T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt immer wieder, zum Beispiel beim Satz des Pythagoras in M2 und beim Sinus in M3:
 
@@ -1826,13 +1910,13 @@ T('Namen im rechtwinkeligen Dreieck', """Diese beiden Namen brauchst du ab jetzt
 
 | Name | Lage |
 | Katheten | die beiden Seiten am rechten Winkel |
-| Hypotenuse | gegenüber vom rechten Winkel |
+| Hypotenuse | gegenüber vom rechten Winkel = **längste Seite** |
 
-**Welche der drei Seiten ist immer die längste?**
+**Warum ist die Hypotenuse immer die längste Seite?**
 
 [[Klick]]
 
-Die Hypotenuse. Sie liegt dem größten Winkel gegenüber.
+In jedem Dreieck liegt die längste Seite dem größten Winkel gegenüber. Hier ist das der rechte Winkel, denn die beiden anderen Winkel sind spitz.
 
 **Wie groß sind die beiden spitzen Winkel zusammen?**
 
@@ -1882,7 +1966,11 @@ Ja. Ein Rechteck braucht nur vier rechte Winkel, und die hat ein Quadrat auch. U
 
 [[Klick]]
 
-**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.""")
+**Winkel im Parallelogramm:** Gegenüberliegende Winkel sind gleich groß. Zwei benachbarte ergeben zusammen 180°.
+
+[[Bild mb-paraw]]
+
+~ α + β = 180°""")
 
 A('Übung 3: Vierecke', ['m1-wi3-zuord', 'm1-wi3-para', 'm1-wi3-aussagen', 'm1-wi3-ecke'])
 
@@ -1900,7 +1988,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Regel |
 **Typische Fehler:** x und y vertauschen; „normal“ mit „gewöhnlich“ verwechseln; die Höhe schräg einzeichnen; beim gleichschenkligen Dreieck vergessen, den Rest durch 2 zu dividieren; glauben, dass ein Quadrat kein Rechteck ist.""")
 
 A('Selbsttest', ['m1-wi-st-aussagen', 'm1-wi-st-luecke', 'm1-wi-st-verhaeltnis', 'm1-wi-st-leiter', 'm1-wi-st-koord'])
-PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 1, 'neu': 'Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
+PFADE.append({'id': 'v-m1-winkel', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.',
               'titel': 'Winkel, Dreiecke und Vierecke',
               'beschr': 'Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke '
                         '(Basis für AG 3 und AG 4). Etwa 60 Minuten.',
@@ -1921,7 +2009,9 @@ T('Worum geht es?', """Ein Teppich ist 2 m lang und 1 m breit und kostet 40 �
 
 [[Klick]]
 
-Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein.
+Er kostet **viermal** so viel. In den großen Teppich passt der kleine viermal hinein:
+
+[[Bild fl-teppich]]
 
 Solche Überlegungen brauchst du oft: beim Boden, beim Ausmalen, beim Grundstück und bei der Matura.
 
@@ -1957,6 +2047,8 @@ T('Vom Rechteck zu den anderen Figuren', """**Wie groß ist die Fläche, wenn di
 
 [[Animation flverschieben]]
 
+[[Bild fl-ideen]]
+
 | Figur | [[+]] Idee |
 | Parallelogramm | Dreieck abschneiden und auf der anderen Seite ansetzen: ein Rechteck |
 | Dreieck | zwei gleiche Dreiecke sind ein Parallelogramm |
@@ -1982,6 +2074,13 @@ T('Parallelogramm und Dreieck', """> **Fläche des Parallelogramms**
 
 ~ A = [[6 · 5 | 2]]
 ~ = 15 cm²
+
+**Und wenn du die Höhe noch nicht kennst, also h cm?** Rechne genau gleich, nur steht statt 5 jetzt h:
+
+[[Klick]]
+
+~ A = [[6 · h | 2]]
+~ = 3h cm²
 
 **Und ein rechtwinkeliges Dreieck mit den Katheten 3 cm und 4 cm?**
 
@@ -2023,9 +2122,11 @@ T('Zusammengesetzte Flächen', """**Wie groß ist dieser Raum?** Alle Ecken sind
 
 Es gibt zwei Wege:
 
+[[Bild fl-wege]]
+
 | Weg | [[+]] Rechnung |
 | zerlegen in zwei Rechtecke | 4 · 5 + 2 · 3 = 26 m² |
-| großes Rechteck minus Ecke | 6 · 5 − 2 · 2 = 26 m² |
+| ergänzen, dann Ecke abziehen | 6 · 5 − 2 · 2 = 26 m² |
 
 [[Klick]]
 
@@ -2079,7 +2180,8 @@ T('Was passiert, wenn …?', """Bei der Matura wird oft gefragt, wie sich eine F
 [[Klick]]
 
 > **Seiten verändern**
-> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert.
+> [[Bild mb-kfach]]
+> Werden beide Seiten eines Rechtecks mit k multipliziert, wird die Fläche mit k · k multipliziert. Im Bild ist k = 3.
 > ~ (k · a) · (k · b) = k² · a · b
 
 **Tipp:** Weißt du nicht weiter, nimm einfache Zahlen und rechne beide Flächen aus.""")
@@ -2102,7 +2204,7 @@ T('Das Wichtigste auf einen Blick', """| Figur | Fläche |
 **Typische Fehler:** Umfang und Fläche verwechseln; mit der schrägen Seite statt mit der Höhe rechnen; beim Dreieck das Halbieren vergessen; Meter und Zentimeter mischen; beim Rückwärtsrechnen das Verdoppeln vergessen.""")
 
 A('Selbsttest', ['m1-fl-st-aendern', 'm1-fl-st-luecke', 'm1-fl-st-rahmen', 'm1-fl-st-grund', 'm1-fl-st-garten'])
-PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 1, 'neu': 'Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
+PFADE.append({'id': 'v-m1-flaechen', 'm': 1, 'v': 2, 'neu': 'Fassung 2: Mehr Zeichnungen (Teppiche, Ideen zu den Formeln, zerlegter Raum, vergrößertes Rechteck, Weg um das Beet) eine Aufgabe von Zahlen zum Buchstaben h und neue Zahlen bei „Neuer Boden“ und „Grundstück“. Neu: Umfang und Fläche, Parallelogramm, Dreieck und Trapez (Animation), zusammengesetzte Flächen, Formeln rückwärts benutzen, Änderungen deuten.',
               'titel': 'Flächen berechnen mit Formeln',
               'beschr': 'Rechteck, Parallelogramm, Dreieck, Trapez, zusammengesetzte Flächen, Formeln einsetzen und umstellen '
                         '(AG 2.1, Basis für AN 4). Selbsttest mit Aufgaben im Maturaformat. Etwa 60 Minuten.',
