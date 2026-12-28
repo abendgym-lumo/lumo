@@ -13519,7 +13519,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Welche Zahlen lösen die Ungleichung?",
-    "text": "**Für welche Zahlen x stimmt 2x + 3 < 11?** Probier es aus.\n\n[[Klick]]\n\n[[Animation unglprobe]]\n\n[[Klick]]\n\nAlle Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Rechnen kann man wie bei einer Gleichung:\n\n~ 2x + 3 < 11 | − 3\n~ 2x < 8 | : 2\n~ x < 4\n\n**Gehört 4 selbst dazu?**\n\n[[Klick]]\n\nNein, denn 2 · 4 + 3 = 11, und 11 ist nicht kleiner als 11. Bei ≤ würde 4 dazugehören."
+    "text": "**Für welche reellen Zahlen x stimmt 2x + 3 < 11?** Probier es aus.\n\n[[Klick]]\n\n[[Animation unglprobe]]\n\n[[Klick]]\n\nAlle reellen Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Darum ist der Strich durchgezogen. Rechnen kann man wie bei einer Gleichung:\n\n~ 2x + 3 < 11 | − 3\n~ 2x < 8 | : 2\n~ x < 4\n\n**Gehört 4 selbst dazu?**\n\n[[Klick]]\n\nNein, denn 2 · 4 + 3 = 11, und 11 ist nicht kleiner als 11. Bei ≤ würde 4 dazugehören."
    },
    {
     "typ": "text",
@@ -32567,13 +32567,13 @@ function unBild(a){let s='';
   if(a==='frage')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,-3,1,true,false,QF_G);
   if(a==='frage2')return unLinie(X,54,14,336,-5,5)+unStrahl(X,54,20,330,-1,null,true,false,QF_G);
   return s}
-ANIM.unglprobe={unter:'Setz mit dem Regler verschiedene Zahlen ein. Grün heißt: Die Ungleichung stimmt.',init(box){const {gd,pf,pd}=brBox(box);let x=0,g=0,P={};const Z=v=>String(v).replace('.',',').replace('-','−'),X=v=>40+(v+1)*30;
-  const ok=v=>g?2*v+3<=11:2*v+3<11;
-  function mal(){P[x]=1;const o=ok(x),z=g?'≤':'<',l=2*x+3;let s=unLinie(X,66,30,320,-1,8);Object.keys(P).forEach(k=>{const v=+k,c=ok(v)?QF_G:QF_R;s+=`<circle cx="${f1(X(v))}" cy="66" r="6" fill="${c}"/>`});s+=trTx(X(x),42,'x = '+Z(x),{s:15,c:o?QF_G:QF_R})+svgL(X(x),47,X(x),58,o?QF_G:QF_R,2);
-    const n=Object.keys(P).length;if(n>=19)s+=unStrahl(X,120,34,322,null,4,false,!!g,QF_G)+trTx(X(6.4),126,g?'x ≤ 4':'x < 4',{s:16,c:QF_G});else s+=trTx(175,124,`noch ${19-n} Zahlen bis zum ganzen Bild`,{s:14,b:false});
-    gd.innerHTML=brSvg(350,140,s,`2x + 3 ${z} 11 für x = ${Z(x)}: ${o?'stimmt':'stimmt nicht'}`);pf.textContent=`2 · ${x<0?'('+Z(x)+')':Z(x)} + 3 = ${Z(l)}   und   ${Z(l)} ${z} 11 ${o?'stimmt ✓':'stimmt nicht ✗'}`;pd.textContent=x===4?(g?'Bei ≤ gehört die Grenze 4 dazu.':'Bei < gehört die Grenze 4 nicht dazu.'):`Gesucht sind alle x mit 2x + 3 ${z} 11.`}
-  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'x',-1,8,0.5,x,v=>'x = '+Z(+v),v=>{x=+v;mal()});
-  const c2=animCtl(box);const al=animBtn(c2,'Alle einsetzen',()=>{for(let v=-1;v<=8;v+=.5)P[v]=1;mal()});al.classList.add('pri');const b2=animBtn(c2,'Mit ≤ statt <',()=>{g=1-g;b2.textContent=g?'Mit < statt ≤':'Mit ≤ statt <';mal()});mal()}};
+ANIM.unglprobe={unter:'Setz mit dem Regler verschiedene reelle Zahlen ein. Der grüne Strich zeigt alle Lösungen auf einmal.',init(box){const {gd,pf,pd}=brBox(box);let x=0,g=0,alle=0;const Z=v=>String(Math.round(v*10)/10).replace('.',',').replace('-','−'),X=v=>40+(v+1)*30;
+  function mal(){const o=g?x<=4:x<4,z=g?'≤':'<',c=o?QF_G:QF_R;let s=unLinie(X,66,30,320,-1,8);
+    if(alle)s+=unStrahl(X,66,30,322,null,4,false,!!g,QF_G)+trTx(175,124,`Lösungen: alle reellen Zahlen x ${z} 4`,{s:16,c:QF_G});else s+=`<circle cx="${f1(X(x))}" cy="66" r="6" fill="${c}"/>`;
+    s+=trTx(X(x),40,'x = '+Z(x),{s:15,c})+svgL(X(x),45,X(x),57,c,2);
+    gd.innerHTML=brSvg(350,140,s,`2x + 3 ${z} 11 für x = ${Z(x)}: ${o?'stimmt':'stimmt nicht'}.${alle?` Durchgezogener grüner Strich für alle reellen Zahlen x ${z} 4, der Punkt bei 4 ist ${g?'voll':'leer'}.`:''}`);pf.textContent=`2 · ${x<0?'('+Z(x)+')':Z(x)} + 3 = ${Z(2*x+3)}   und   ${Z(2*x+3)} ${z} 11 ${o?'stimmt ✓':'stimmt nicht ✗'}`;pd.textContent=x===4?(g?'Bei ≤ gehört die Grenze 4 dazu.':'Bei < gehört die Grenze 4 nicht dazu.'):`Gesucht sind alle reellen Zahlen x mit 2x + 3 ${z} 11.`}
+  const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'x',-1,8,0.1,x,v=>'x = '+Z(+v),v=>{x=Math.round(v*10)/10;mal()});
+  const c2=animCtl(box);const al=animBtn(c2,'Alle Lösungen zeigen',()=>{alle=1-alle;al.textContent=alle?'Lösungen ausblenden':'Alle Lösungen zeigen';mal()});al.classList.add('pri');const b2=animBtn(c2,'Mit ≤ statt <',()=>{g=1-g;b2.textContent=g?'Mit < statt ≤':'Mit ≤ statt <';mal()});mal()}};
 ANIM.unglmal={unter:'Wähl eine Rechnung und schau, ob die Reihenfolge der beiden Zahlen gleich bleibt.',init(box){const {gd,pf,pd}=brBox(box);const X=v=>175+v*14.6,F=[['+ 3',v=>v+3],['− 6',v=>v-6],['· 2',v=>v*2],['· (−1)',v=>-v],['· (−2)',v=>-2*v]],N=['+ 3','− 6','· 2','· (−1)','· (−2)'];let k=-1;const pt=(v,y,t,c)=>`<circle cx="${f1(X(v))}" cy="${y}" r="6.5" fill="${c}"/>`+trTx(X(v),y-13,t,{s:15,c});
   function mal(){let s=unLinie(X,44,14,336,-10,10,5)+pt(2,44,'2',QF_B)+pt(5,44,'5',QF_O);if(k<0){pf.textContent='2 < 5';pd.textContent='2 liegt links von 5, also ist 2 kleiner.';s+=trTx(175,124,'?',{s:26,c:'#90a4ae'})}
     else{const a=F[k][1](2),b=F[k][1](5),d=a>b;s+=foPf(X(2),54,X(a),112,'#a8b6cf')+foPf(X(5),54,X(b),112,'#a8b6cf')+unLinie(X,138,14,336,-10,10,5)+pt(a,138,abZ(a),QF_B)+pt(b,138,abZ(b),QF_O);pf.textContent=`${abZ(a)} ${d?'>':'<'} ${abZ(b)}`;pd.textContent=d?'Die beiden Zahlen haben die Plätze getauscht. Das Zeichen dreht sich um!':'Die Reihenfolge ist gleich geblieben, das Zeichen auch.'}
@@ -35149,7 +35149,7 @@ const SK_FOTO = {
   wurzelzoom: { k: ['▶ Hineinzoomen', '▶ Hineinzoomen'], ms: 200, t: '1,41² = 1,9881 ist zu klein, 1,42² = 2,0164 ist zu groß. √2 liegt dazwischen, und so geht es ohne Ende weiter.' },
   binplus: { k: ['▶ Weiter', '▶ Weiter'], ms: 200, t: '(a + b)²: ein Quadrat a², zwei Streifen a · b und die Ecke b².' },
   formelfaktor: { k: ['A = r² · π'], ms: 200, t: 'Faktor 2 beim Radius: Die Fläche wird 2² = 4-mal so groß.' },
-  unglprobe: { k: ['Alle einsetzen'], ms: 200, t: 'Grün: 2x + 3 < 11 stimmt. Rot: stimmt nicht. Die Grenze 4 gehört nicht dazu.' },
+  unglprobe: { k: ['Alle Lösungen zeigen'], ms: 200, t: 'Grüner Strich: alle reellen Zahlen kleiner als 4. Die Grenze 4 gehört nicht dazu.' },
   unglmal: { k: ['· (−1)'], ms: 200, t: '2 < 5, aber mal (−1) ergibt −2 > −5. Die Reihenfolge dreht sich um.' },
   pythwinkel: { sl: [90], ms: 200, t: 'Beim rechten Winkel gilt 16 + 9 = 25. Bei jedem anderen Winkel stimmt es nicht.' },
   pythbeweis: { ms: 200, t: 'Verschiebt man die vier Dreiecke in zwei Ecken, bleiben statt c² die Flächen a² und b² frei.' },

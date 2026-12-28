@@ -1383,7 +1383,7 @@
    {
     "typ": "text",
     "titel": "Welche Zahlen lösen die Ungleichung?",
-    "text": "**Für welche Zahlen x stimmt 2x + 3 < 11?** Probier es aus.\n\n[[Klick]]\n\n[[Animation unglprobe]]\n\n[[Klick]]\n\nAlle Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Rechnen kann man wie bei einer Gleichung:\n\n~ 2x + 3 < 11 | − 3\n~ 2x < 8 | : 2\n~ x < 4\n\n**Gehört 4 selbst dazu?**\n\n[[Klick]]\n\nNein, denn 2 · 4 + 3 = 11, und 11 ist nicht kleiner als 11. Bei ≤ würde 4 dazugehören."
+    "text": "**Für welche reellen Zahlen x stimmt 2x + 3 < 11?** Probier es aus.\n\n[[Klick]]\n\n[[Animation unglprobe]]\n\n[[Klick]]\n\nAlle reellen Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Darum ist der Strich durchgezogen. Rechnen kann man wie bei einer Gleichung:\n\n~ 2x + 3 < 11 | − 3\n~ 2x < 8 | : 2\n~ x < 4\n\n**Gehört 4 selbst dazu?**\n\n[[Klick]]\n\nNein, denn 2 · 4 + 3 = 11, und 11 ist nicht kleiner als 11. Bei ≤ würde 4 dazugehören."
    },
    {
     "typ": "text",

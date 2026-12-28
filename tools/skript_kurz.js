@@ -184,7 +184,7 @@ const SK_FOTO = {
   wurzelzoom: { k: ['▶ Hineinzoomen', '▶ Hineinzoomen'], ms: 200, t: '1,41² = 1,9881 ist zu klein, 1,42² = 2,0164 ist zu groß. √2 liegt dazwischen, und so geht es ohne Ende weiter.' },
   binplus: { k: ['▶ Weiter', '▶ Weiter'], ms: 200, t: '(a + b)²: ein Quadrat a², zwei Streifen a · b und die Ecke b².' },
   formelfaktor: { k: ['A = r² · π'], ms: 200, t: 'Faktor 2 beim Radius: Die Fläche wird 2² = 4-mal so groß.' },
-  unglprobe: { k: ['Alle einsetzen'], ms: 200, t: 'Grün: 2x + 3 < 11 stimmt. Rot: stimmt nicht. Die Grenze 4 gehört nicht dazu.' },
+  unglprobe: { k: ['Alle Lösungen zeigen'], ms: 200, t: 'Grüner Strich: alle reellen Zahlen kleiner als 4. Die Grenze 4 gehört nicht dazu.' },
   unglmal: { k: ['· (−1)'], ms: 200, t: '2 < 5, aber mal (−1) ergibt −2 > −5. Die Reihenfolge dreht sich um.' },
   pythwinkel: { sl: [90], ms: 200, t: 'Beim rechten Winkel gilt 16 + 9 = 25. Bei jedem anderen Winkel stimmt es nicht.' },
   pythbeweis: { ms: 200, t: 'Verschiebt man die vier Dreiecke in zwei Ecken, bleiben statt c² die Flächen a² und b² frei.' },

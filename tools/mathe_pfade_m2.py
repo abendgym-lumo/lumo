@@ -1241,7 +1241,7 @@ Der Faktor 2 steht bei der **kleineren** Gruppe. Wer K und E vertauscht, sieht e
 
 A('Übung 1: Ungleichungen aufstellen', ['m2-un1-zeichen', 'm2-un1-luecke', 'm2-un1-konto', 'm2-un1-verhaeltnis'])
 
-T('Welche Zahlen lösen die Ungleichung?', """**Für welche Zahlen x stimmt 2x + 3 < 11?** Probier es aus.
+T('Welche Zahlen lösen die Ungleichung?', """**Für welche reellen Zahlen x stimmt 2x + 3 < 11?** Probier es aus.
 
 [[Klick]]
 
@@ -1249,7 +1249,7 @@ T('Welche Zahlen lösen die Ungleichung?', """**Für welche Zahlen x stimmt 2x +
 
 [[Klick]]
 
-Alle Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Rechnen kann man wie bei einer Gleichung:
+Alle reellen Zahlen kleiner als 4 sind Lösungen, auch 3,9 und −100. Darum ist der Strich durchgezogen. Rechnen kann man wie bei einer Gleichung:
 
 ~ 2x + 3 < 11 | − 3
 ~ 2x < 8 | : 2
