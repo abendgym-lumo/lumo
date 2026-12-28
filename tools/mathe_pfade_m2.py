@@ -1283,13 +1283,7 @@ Bei einer negativen Zahl tauschen die beiden die Plätze: −2 > −5.
 ~ −3x ≤ 12 | : (−3)
 ~ x ≥ −4
 
-**Probe mit x = 0:** 5 ≤ 17 stimmt, und 0 ≥ −4 stimmt auch. ✓
-
-**Dreht sich das Zeichen bei 3x < −12 auch um?**
-
-[[Klick]]
-
-Nein. Dividiert wird durch 3, und 3 ist positiv: x < −4. Es kommt nur auf die Zahl an, **durch die** man dividiert.""")
+**Probe mit x = 0:** 5 ≤ 17 stimmt, und 0 ≥ −4 stimmt auch. ✓""")
 
 A('Übung 2: Ungleichungen lösen', ['m2-un2-geruest', 'm2-un2-drehen', 'm2-un2-serie', 'm2-un2-2aus5'])
 
