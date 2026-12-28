@@ -230,6 +230,12 @@
  fe:{0:[['2','Der Zähler wird mitmultipliziert: 2 · 4 = 8.'],['11','Oben und unten wird multipliziert, nicht addiert.']],1:[['3','Der Zähler wird mitmultipliziert: 3 · 3 = 9.'],['11','Oben und unten wird multipliziert, nicht addiert.']],3:[['15','2 · 6 = 12, also auch 5 · 6 = 30.']]},
  hint:'Womit musst du den Nenner multiplizieren, damit 12 herauskommt? Multipliziere den Zähler mit derselben Zahl.',
  lsg:'[[2 | 3]] = [[8 | 12]]\n[[3 | 4]] = [[9 | 12]]\n[[1 | 6]] = [[2 | 12]]\n[[5 | 2]] = [[30 | 12]]'},
+{id:'m1-br1-von',typ:'tabelle',m:1,th:'Zahlen und Rechnen',stufe:'basis',gk:'AG 1.1',ti:'Bruch mal Zahl',text:'Schreib zuerst alles auf einen Bruchstrich, dann dividiere.',
+ bruch:true,formel:true,fluss:true,tab:[['a) [[2 | 5]] · 30 =','?60/5','=','?12'],['b) [[3 | 4]] · 20 =','?60/4','=','?15'],['c) [[5 | 6]] von 12 =','?60/6','=','?10']],gen:0.0006,gn:[[0,'5'],[2,'4'],[4,'6']],
+ fb:['Oben 2 · 30, unten bleibt 5.','60 : 5','Oben 3 · 20, unten bleibt 4.','60 : 4','„Von“ heißt „mal“: oben 5 · 12, unten bleibt 6.','60 : 6'],
+ fe:{0:[['60/150','Nur der Zähler wird mit 30 multipliziert.'],['32/5','30 wird multipliziert, nicht addiert.']],2:[['60/80','Nur der Zähler wird mit 20 multipliziert.'],['23/4','20 wird multipliziert, nicht addiert.']],4:[['60/72','Nur der Zähler wird mit 12 multipliziert.'],['17/6','12 wird multipliziert, nicht addiert.']]},
+ hint:'Die Zahl kommt zum Zähler, der Nenner bleibt gleich.',
+ lsg:'a) [[2 · 30 | 5]] = [[60 | 5]] = 12\nb) [[3 · 20 | 4]] = [[60 | 4]] = 15\nc) [[5 · 12 | 6]] = [[60 | 6]] = 10'},
 {id:'m1-br1-teil',typ:'teile',m:1,th:'Zahlen und Rechnen',stufe:'training',gk:'AG 1.1',ti:'Teile von Geldbeträgen',
  text:'Rechne im Kopf.',teile:[
  {text:'Aylin spart [[2 | 5]] einer Prämie von 1 500 €. Wie viel Euro spart sie?',f:'600',u:'',tol:0.001,pkt:1,lsg:'1 500 : 5 = 300\n300 · 2 = 600',err:[['300','Das ist erst ein Fünftel.'],['750','Das ist die Hälfte.'],['3750','Du hast durch 2 dividiert und mit 5 multipliziert. Es ist umgekehrt.'],['900','Das ist der Rest, also drei Fünftel.']]},
