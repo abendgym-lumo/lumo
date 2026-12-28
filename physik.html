@@ -446,6 +446,8 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-tab{display:flex;flex-wrap:wrap;gap:0 4mm;margin-top:1.5mm}
 .sk-tab .sk-platz{flex:1 1 50mm;margin:1.5mm 0}
 .sk-tab .sk-mc{flex:0 1 auto;max-width:100%}
+.sk-ein>div:first-child{flex:1 1 90mm}
+.sk-tab.sk-ein .sk-platz{flex:0 0 30mm;margin:0}
 .sk-erg{margin-top:2.5mm}
 .sk-erg span{display:inline-block;width:55mm;border-bottom:1px solid #14151c}
 #skBlatt .gmulti{display:grid;grid-template-columns:repeat(4,1fr);gap:1mm 3mm;margin:1mm 0;max-width:none}
@@ -933,7 +935,11 @@ function einCheck(t,key,I){const id=key+'|'+t.id;const v=TVAL[id]||[];const n=t.
   if(!wrong.length){LKSEL[id]={ok:true};return{ok:true,ans}}
   LKSEL[id]={wrong};const fbs=wrong.map(i=>t.karten[i][2]).filter(Boolean).slice(0,2).map(x=>tplRaw(x,I.vals,{}));
   return{ok:false,ans,code:'ein'+wrong[0]+'-'+v[wrong[0]],msg:`${n-wrong.length} von ${n} Karten ${n-wrong.length===1?'liegt':'liegen'} richtig. Die falschen sind rot markiert.`+(fbs.length?' '+fbs.join(' '):'')}}
-const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' · ':', '):'–')}).join(html?'<br>':'; ');
+const einSol=(t,I,html)=>einReihe(t).map(j=>{const ks=t.karten.map((c,i)=>einF(t,c)===j?(html?rT(tpl(c[0],I.vals,{})):einNm(t,I,i)):null).filter(x=>x!=null);return(html?'<b>'+esc(t.felder[j].t)+'</b>':t.felder[j].t)+': '+(ks.length?ks.join(html?' ;&ensp;':'; '):'–')}).join(html?'<br>':' | ');
+/* patch199 */
+const einKarten=(t,I)=>`<div class="ein-pk" style="display:flex;flex-wrap:wrap;gap:6px 8px;margin:6px 0 8px">${I.korder.map(i=>`<span style="display:inline-flex;align-items:center;border:1px solid #8a93a8;border-radius:6px;padding:3px 11px;min-height:34px;box-sizing:border-box;white-space:nowrap">${rT(tpl(t.karten[i][0],I.vals,{}))}</span>`).join('')}</div>`;
+const einSpalten=(t,h)=>{const r=einReihe(t),b='border:1px solid #55607a;',w=(100/r.length).toFixed(2);return`<table class="ein-p" style="width:100%;table-layout:fixed;border-collapse:collapse;margin:0;break-inside:avoid"><tr>${r.map(j=>`<th style="${b}width:${w}%;padding:4px 6px;text-align:center;background:#eef2fb">${esc(t.felder[j].t)}${t.felder[j].n?`<div style="font-weight:400;font-size:.82em">${esc(t.felder[j].n)}</div>`:''}</th>`).join('')}</tr><tr>${r.map(()=>`<td style="${b}height:${h||'24mm'};padding:0"></td>`).join('')}</tr></table>`};
+/* patch199 Ende */
 const einPaperT=t=>t.nest?`Schreiben Sie jede Zahl in die Spalte der kleinsten Menge, zu der sie gehört.`:`Schreiben Sie jede Karte in die richtige Spalte.`;
 document.addEventListener('click',e=>{const b=e.target.closest('.ein');if(!b)return;const id=b.dataset.ein,E=EK[id];if(!E||E.locked||LKSEL[id]?.ok)return;
   if(einDrag.just){einDrag.just=false;return}
@@ -10503,23 +10509,24 @@ function brBild(art){let s='';
 /* ---------- M1 Zahlenmengen (patch178): ANIM.zmengen (Zahlen einordnen), ANIM.zmmitte (immer noch eine Zahl dazwischen), Bilder mb-zm, zm-… ---------- */
 const ZM_C={Q:['#1e8449','#e9f7ef'],Z:['#a04000','#fef5e7'],N:['#c0392b','#fdedec']};
 function zmFeld(x,y,w,h,k,t,o){o=o||{};return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="12" fill="${ZM_C[k][1]}" stroke="${ZM_C[k][0]}" stroke-width="${o.d||2}"/>`+trTx(x+12,y+(o.dy||22),t,{s:o.s||18,a:'start',c:ZM_C[k][0],h:0})+(o.n?trTx(x+32,y+(o.dy||22)-1,o.n,{s:12,a:'start',c:ZM_C[k][0],h:0}):'')}
-/* Karte mit Zahl; t ein Text oder [Zähler, Nenner] */
-function zmZahl(x,y,t,c){const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
+/* Karte mit Zahl; t ein Text, [Zähler, Nenner] oder mit P am Ende: letzte Ziffer periodisch */
+function zmZahl(x,y,t,c){if(/P$/.test(t))return zmZahl(x,y,t.slice(0,-1),c)+`<circle cx="${f1(x+((t.length-2)*7.8+3.9)/2-3.9)}" cy="${y-8.5}" r="1.5" fill="#222"/>`;const br=Array.isArray(t),w=br?30:Math.max(26,t.length*9+12);return`<rect x="${f1(x-w/2)}" y="${y-(br?20:14)}" width="${w}" height="${br?40:28}" rx="7" fill="#fff" stroke="${c||'#555'}" stroke-width="${c?2.6:1.2}"/>`+(br?trBruch(x,y,t[0],t[1],{s:13}):trTx(x,y+5,t,{s:14,h:0}))}
 const ZM_K=[
  {t:'4',k:'N',x:62,y:168,e:'4 zählt man ab: 4 Personen, 4 Stück. Also gehört 4 zu ℕ, und damit auch zu ℤ und ℚ.'},
  {t:'−3',k:'Z',x:222,y:112,e:'−3 ist negativ, also nicht in ℕ. Es ist aber eine ganze Zahl, also in ℤ und in ℚ.'},
  {t:'0,75',k:'Q',x:300,y:58,e:'0,75 ist nicht ganz. Als Bruch sind es drei Viertel, also gehört 0,75 nur zu ℚ.'},
  {t:['8','4'],k:'N',x:112,y:168,e:'Acht Viertel sieht wie ein Bruch aus, hat aber den Wert 2. Also gehört die Zahl zu ℕ.'},
  {t:'−1,2',k:'Q',x:300,y:112,e:'−1,2 ist nicht ganz: Es sind minus zwölf Zehntel, also gehört −1,2 nur zu ℚ.'},
- {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'}];
+ {t:'−6,0',k:'Z',x:222,y:168,e:'−6,0 hat ein Komma, der Wert ist aber genau −6. Also gehört die Zahl zu ℤ und zu ℚ.'},
+ {t:'1,16P',k:'Q',x:300,y:166,e:'1,1666… ist nicht ganz. Als Bruch sind es sieben Sechstel. Darum gehört auch diese periodische Zahl zu ℚ, aber nicht zu ℤ.'}];
 ANIM.zmengen={unter:'Jede Zahl kommt in die kleinste Menge, zu der sie gehört. Damit liegt sie auch in allen Mengen rundherum.',init(box){
   const {gd,pf,pd}=brBox(box);let n=0;const M={N:'ℕ',Z:'ℤ',Q:'ℚ'};
   function mal(){let s=zmFeld(8,8,334,212,'Q','ℚ',{n:'rationale Zahlen'})+zmFeld(20,50,238,158,'Z','ℤ',{n:'ganze Zahlen'})+zmFeld(32,92,144,104,'N','ℕ',{n:'natürliche Zahlen'});
     ZM_K.slice(0,n).forEach((z,i)=>{s+=zmZahl(z.x,z.y,z.t,i===n-1?ZM_C[z.k][0]:null)});
-    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t;
+    const nm=z=>Array.isArray(z.t)?z.t.join(' durch '):z.t.replace('P',' periodisch');
     gd.innerHTML=brSvg(350,228,s,'Drei ineinander liegende Felder: ℕ in ℤ in ℚ. '+(n?ZM_K.slice(0,n).map(z=>nm(z)+' liegt in '+M[z.k]).join(', '):'Noch keine Zahl eingetragen'));
-    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t)+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
-    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2 und −6,0.');
+    const z=ZM_K[n-1];pf.innerHTML=z?rT((Array.isArray(z.t)?`[[${z.t[0]} | ${z.t[1]}]]`:z.t.replace(/(\d)P/,'[[.$1]]'))+' ∈ '+M[z.k]):'Wohin gehört die Zahl?';
+    const q=ZM_K[n];pd.innerHTML=z?esc(z.e):rT('Überlege vor jedem Klick: 4, −3, 0,75, [[8 | 4]], −1,2, −6,0 und 1,1[[.6]].');
     bt.textContent=q?'▶ Nächste Zahl':'↺ Neu'}
   const d2=animCtl(box);const bt=animBtn(d2,'▶ Nächste Zahl',()=>{n=n<ZM_K.length?n+1:0;mal()});bt.classList.add('pri');mal()}};
 ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der letzten Mitte vergrößert.',init(box){
@@ -10535,7 +10542,7 @@ ANIM.zmmitte={unter:'Bei jedem Schritt wird der Abschnitt zwischen 0,3 und der l
     const f=t=>{if(!gd.isConnected){lauf=false;return}const u=Math.min(1,(t-t0)/700),e=u*u*(3-2*u);bild(alt+(b-alt)*e,u>=1);if(u<1)requestAnimationFrame(f);else{lauf=false;text()}};requestAnimationFrame(f)});
   bt.classList.add('pri');bild(b,true);text()}};
 function zmBild(art){let s='';
-  if(art==='mb')return zmFeld(6,6,288,124,'Q','ℚ',{s:22,dy:26})+trTx(284,30,'Brüche',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,42,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,66,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,76,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,100,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
+  if(art==='mb')return zmFeld(6,6,288,146,'Q','ℚ',{s:22,dy:26})+trTx(284,28,'Brüche = endliche und',{s:13,a:'end',c:ZM_C.Q[0],h:0})+trTx(284,47,'periodische Dezimalzahlen',{s:13,a:'end',c:ZM_C.Q[0],h:0})+zmFeld(18,64,214,78,'Z','ℤ',{s:22,dy:26})+trTx(222,88,'…, −2, −1',{s:13,a:'end',c:ZM_C.Z[0],h:0})+zmFeld(30,98,140,36,'N','ℕ',{s:22,dy:26})+trTx(160,122,'0, 1, 2, …',{s:13,a:'end',c:ZM_C.N[0],h:0});
   if(art==='w2'){const u=62,dr=(p,c)=>`<path d="M${p.map(q=>q.map(f1).join(' ')).join('L')}Z" fill="${c}" fill-opacity=".4" stroke="#333" stroke-width="1.6"/>`;
     const q=(x,y,c1,c2)=>dr([[x,y],[x+u,y],[x,y+u]],c1)+dr([[x+u,y],[x+u,y+u],[x,y+u]],c2);
     s+=q(26,12,QF_B,QF_O)+q(26,96,QF_G,QF_W)+trTx(26+u/2,88,'1 m',{s:12})+trTx(26+u/2,174,'1 m',{s:12})+trTx(57,194,'je 1 m²',{s:13,c:'#444'});
@@ -11292,7 +11299,7 @@ const BILDER={
  'br-mal':{w:350,h:208,alt:'Rechteck mit 4 Spalten und 3 Zeilen. 3 von 4 Spalten sind blau, davon sind 2 von 3 Zeilen orange. Orange sind 6 von 12 Feldern.',svg:()=>brBild('mal')},
  'br-glas':{w:350,h:104,alt:'Drei Liter, jeder in vier Viertelliter geteilt, durchnummeriert von 1 bis 12.',svg:()=>brBild('glas')},
  /* M1 Zahlenmengen (patch178) */
- 'mb-zm':{w:300,h:136,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen.',svg:()=>zmBild('mb')},
+ 'mb-zm':{w:300,h:158,mw:300,alt:'Drei ineinander liegende Felder: ganz innen ℕ mit 0, 1, 2 und so weiter, darum ℤ mit −1, −2 und so weiter, ganz außen ℚ mit allen Brüchen, das sind die endlichen und die periodischen Dezimalzahlen.',svg:()=>zmBild('mb')},
  'zm-wurzel2':{w:350,h:204,alt:'Links zwei Quadrate mit der Seitenlänge 1 Meter, jedes entlang der Diagonale in zwei Dreiecke geschnitten. Rechts bilden die vier Dreiecke ein großes Quadrat mit der Fläche 2 Quadratmeter und der Seitenlänge s.',svg:()=>zmBild('w2')},
  /* M1 Prozentrechnen (patch179) */
  'mb-prz':{w:300,h:92,mw:300,alt:'Allgemeine Skizze: Ein Balken steht für den Grundwert G, das sind 100 %. Der gefärbte Teil ist der Prozentwert W, das sind p %.',svg:()=>przBild('mb')},
@@ -12616,7 +12623,7 @@ function paperQ0(t,I,teil){
   const h=`<div>${tT(t,I)}</div>${graphHTML(t,I)}`;
   if(t.typ==='tabelle')return h+tbTab(t,I,()=>'<div class="leer"></div>');
   if(t.typ==='klick')return h+`<div class="small"><i>${t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.'}</i></div>`;
-  if(t.typ==='einordnen'){const r=einReihe(t);return h+`<div class="small"><i>${einPaperT(t)}</i></div><div>${I.korder.map(i=>rT(tpl(t.karten[i][0],I.vals,{}))).join(' &nbsp;·&nbsp; ')}</div><table class="ttab ein-p"><tr>${r.map(j=>`<th>${esc(t.felder[j].t)}</th>`).join('')}</tr><tr>${r.map(()=>'<td><div class="leer" style="height:4em"></div></td>').join('')}</tr></table>`}
+  if(t.typ==='einordnen')return h+einKarten(t,I)+`<div class="small"><i>${einPaperT(t)}</i></div>`+einSpalten(t);
   if(isOffen(t))return h+(PLATZ?plDiv(plN('offen',teil)):'<div class="lines"></div><div class="lines"></div>');
   if(t.typ==='mc')return h+(isMulti(t)?`<div class="small"><i>Kreuzen Sie die ${t.n} zutreffenden Antworten an.</i></div>`:'')+`<div class="small">${I.order.map((o,j)=>`☐ ${L8[j]}) ${rT(tpl(t.opts[o],I.vals,{}))}`).join('<br>')}</div>`;
   if(t.typ==='zuord'){const R=zuordR(t);return h+`<table class="ztab"><tr><td>${t.paare.map(p=>tpl(p[0],I.vals,{})+' &nbsp;☐').join('<br>')}</td><td>${t.bilder?'':I.zorder.map((o,j)=>G8[j]+(zEq(R[o])?' = ':': ')+tpl(R[o],I.vals,{})).join('<br>')}</td></tr></table>`}
@@ -12647,7 +12654,7 @@ function docxQ0(t,I,img,ind){
   if(isOffen(t)){for(let k=0;k<plN('offen',ind,ind?4:8);k++)b+=wp('',{line:1,after:240,...o})}
   else if(t.typ==='mc'){if(isMulti(t))b+=wp(`Kreuzen Sie die ${t.n} zutreffenden Antworten an.`,{i:1,sz:20,keep:1,after:40,...o});I.order.forEach((q,j)=>b+=wp(`☐  ${L8[j]})  ${tplRaw(t.opts[q],I.vals,{})}`,{ind:in2,after:40}))}
   else if(t.typ==='klick')b+=wp(t.punkte?'Tragen Sie die Punkte in das Koordinatensystem ein.':'Markieren Sie die richtige Stelle im Diagramm mit einem Kreuz.',{i:1,sz:20,after:200,...o});
-  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:40,...o});b+=wp(I.korder.map(i=>einNm(t,I,i)).join('   ·   '),{keep:1,after:80,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
+  else if(t.typ==='einordnen'){const r=einReihe(t);b+=wp(I.korder.map(i=>einNm(t,I,i)).join(';     '),{keep:1,after:80,...o});b+=wp(einPaperT(t),{i:1,sz:20,keep:1,after:60,...o});b+=wtab([r.map(j=>t.felder[j].t),r.map(()=>'\n\n\n')],{ind})}
   else if(t.typ==='zuord'){const R=zuordR(t);t.paare.forEach(p=>b+=wp(`☐   ${tplRaw(p[0],I.vals,{})}`,{ind:in2,after:40}));b+=wp('',{after:40});if(!t.bilder)I.zorder.forEach((q,j)=>b+=wp(`${G8[j]}${zEq(R[q])?' = ':':  '}${tplRaw(R[q],I.vals,{})}`,{ind:in2,after:40}))}
   else{for(let k=0;k<plN('rech',ind,ind?3:5);k++)b+=wp('',{line:1,after:240,...o});b+=wp('Ergebnis: ____________________________',{before:120,after:200,...o})}
   return b;
@@ -13369,7 +13376,7 @@ const SK_FOTO = {
   zgerade: { k: ['▶ Rechnen'], ms: 2600, t: '3 − (−4) = 3 + 4 = 7: Eine negative Zahl subtrahieren heißt nach rechts gehen.' },
   bruchbalken: { k: ['▶ Feiner teilen'], ms: 200, t: 'Aus 2 Dritteln werden 4 Sechstel: Die Teile sind kleiner, die gefärbte Fläche bleibt gleich groß.' },
   bruchadd: { k: ['▶ Nächster Schritt', '▶ Nächster Schritt'], ms: 200, t: 'Drittel und Viertel werden zu Zwölfteln: 4 Zwölftel und 3 Zwölftel sind 7 Zwölftel.' },
-  zmengen: { k: Array(6).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
+  zmengen: { k: Array(7).fill('▶ Nächste Zahl'), ms: 200, t: 'Jede Zahl steht in der kleinsten Menge, zu der sie gehört. Acht Viertel hat den Wert 2, darum liegt die Zahl in ℕ.' },
   zmmitte: { k: ['▶ Hineinzoomen'], ms: 1100, t: 'Zwischen 0,3 und 0,35 liegt 0,325. So kann man ohne Ende weitermachen.' },
   przfeld: { ms: 200, t: '15 von 100 Kästchen sind 15 %. Steht das Feld für 400 €, dann ist jedes Kästchen 4 € wert.' },
   przfaktor: { ms: 200, t: 'Nach − 20 % bleiben 80 % vom alten Preis: 80 € · 0,8 = 64 €.' },
@@ -13557,6 +13564,8 @@ function skFrage(t, I) {
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${quelleHTML(t)}${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
   if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
+  if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
   const zahl = !isCh(t) && !isOffen(t) && !['luecke', 'tabelle', 'klick', 'einordnen', 'zuord', 'mc'].includes(t.typ);
   return h + ((t.typ === 'mc' || t.typ === 'zuord') && !t.graph ? '' : skPlatz(t)) + (zahl ? '<div class="sk-erg">Ergebnis: <span></span></div>' : '');
