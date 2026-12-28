@@ -1358,11 +1358,7 @@ B ist günstiger heißt: Die Kosten von B sind **kleiner** als die von A.
 
 [[Klick]]
 
-„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €.
-
-[[Klick]]
-
-**So eine Antwort will die Matura sehen.** Nur x > 8 reicht nicht, wenn im Text „im Kontext interpretieren“ steht. Es müssen die Größe, die Zahl und die Einheit vorkommen.""")
+„Wenn man mehr als 8-mal im Monat hingeht, ist Tarif B günstiger.“ Bei genau 8 Besuchen kosten beide 60 €.""")
 
 T('Das Wichtigste auf einen Blick', """[[Bild mb-intervall]]
 
