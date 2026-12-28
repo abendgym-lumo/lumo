@@ -1294,7 +1294,7 @@
    {
     "typ": "text",
     "titel": "Die gesuchte Größe steht im Nenner",
-    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
+    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind [[1 000 | 500]] = 2 m³."
    },
    {
     "typ": "text",

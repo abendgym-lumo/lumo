@@ -519,6 +519,7 @@ body.skript-an>*:not(#skript){display:none!important}
 }
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
 #skBlatt .ttab .leer.lt{min-width:11em}#skBlatt .ttab .tbr .leer.lt{min-width:9em!important}#skBlatt .ttab .tbr:has(.leer.lt)>span:nth-child(2) .leer{min-width:5em!important}
+#skBlatt .ttab .leer.lb{height:2.5em}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -1073,7 +1074,11 @@ const tTeile=(x,nurV)=>(supToCaret(String(x)).replace(/,/g,'.').replace(/(^|[^\d
 const tAuf=(t,roh)=>!!t.auf&&/(^|[^√^])\(/.test(String(roh).split('=').pop());/* patch194: auf:true = ohne Klammern */
 const tKeinProd=(t,roh,T)=>{if(!t.prod||!T||!/\(/.test(T.e))return false;let x=String(roh).split('=').pop().replace(/[−–]/g,'-').trim(),y;for(;;){y=x.replace(/\([^()]*\)/g,'k');if(y===x)break;x=y}return/[+-]/.test(x.replace(/^[+-]/,''))};/* patch210: prod:true = Produkt verlangt */
 const tLang=(t,roh,T)=>{if(tKeinProd(t,roh,T))return true;if(!t.kurz||!T)return false;if(tAuf(t,roh))return true;const r=String(roh).split('=').pop(),l=T.d||T.e;return tTeile(r)>tTeile(l)||tTeile(r,1)>tTeile(l,1)};
-const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2],e,d}};
+/* patch213: mehrere Variablen, z. B. '?T:ub:(u-2*b)/2' */
+const TBW=[[1.37,0.71],[-0.83,2.9]];
+const tbTerm=c=>{const m=String(c).match(/^\?([TSI]):([a-z]{1,3}):(.*)$/);if(!m)return null;const [e,d]=m[3].split('§');return{k:m[1],v:m[2][0],w:m[2].slice(1),e,d}};
+const tbFn=(x,T)=>{let r=tbRoh(x,T);[...T.w].forEach((b,i)=>r=r.replace(new RegExp(b,'gi'),`(${TBW[i][0]}*${T.v}+${TBW[i][1]})`));return calcFn(r,T.v)};
+const tbWerte=(T,z)=>{const o={[T.v]:z};[...T.w].forEach((b,i)=>o[b]=TBW[i][0]*z+TBW[i][1]);return o};
 /* patch103: S = Stammfunktion (bis auf eine Konstante), I = unbestimmtes Integral (mit + C). Ein „+ C“ am Ende wird vor dem Lesen entfernt. */
 const tbRoh=(x,T)=>{const s=ohneGl(x);return T&&T.k!=='T'?s.replace(/\+\s*[cC]\s*$/,'').trim():s};
 const tbHatC=x=>/\+\s*[cC]\s*$/.test(ohneGl(x));
@@ -3268,18 +3273,18 @@ const BANK=[
  hint:'Lös (a + 1)² auf.'},
 /* --- Formeln umformen und deuten: Lernpfad v-m2-formeln (M2) --- */
 /* Übung 1 */
-{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Zuerst mit Zahlen',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Berechne a für u = 30 und b = 6.',bild:'mb-recht',
- formel:true,fluss:true,tab:[['30 = 2a + 2 ·','?6','= 2a +','?12'],['30 −','?12','= 2a, also 2a =','?18'],['a =','?18','/','?2','=','?9']],gen:0,
- fb:['Setz für b die Zahl ein.','2 · 6','Was wird auf beiden Seiten abgezogen?','30 − 12','2a steht oben.','Vor dem a steht eine 2.','18 : 2'],
- fe:{3:[['42','12 wird abgezogen, nicht addiert.']],6:[['36','Dividieren, nicht multiplizieren.']]},
- hint:'Zuerst kommt der Teil ohne a weg, dann die 2.',
- lsg:'30 = 2a + 12\n18 = 2a\na = [[18 | 2]] = 9\nAllgemein: a = [[u − 2b | 2]]'},
-{id:'m2-fo1-terme',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die Formel umdrehen',text:'Forme um. Als Antwort schreibst du einen Term, zum Beispiel (u − 5) : 3.',
- formel:true,tab:[['a) u = 4a, also a =','?T:u:u/4§[[u | 4]]'],['b) k = 3n + 12, also n =','?T:k:(k-12)/3§[[k − 12 | 3]]'],['c) y = x : 5 − 2, also x =','?T:y:(y+2)*5§5 · (y + 2)'],['d) p = 100 − 2q, also q =','?T:p:(100-p)/2§[[100 − p | 2]]']],gen:0,
+{id:'m2-fo1-geruest',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Umfang eines Rechtecks',text:'Für den Umfang eines Rechtecks gilt u = 2a + 2b. Forme zuerst nach a um. Setz dann die Werte ein.',bild:'mb-recht',
+ formel:true,fluss:true,tab:[['a =','?T:ub:(u-2*b)/2§[[u − 2b | 2]]'],['Für u = 30 und b = 6 ist a =','?9']],gen:0,
+ fb:['Zuerst kommt der Teil ohne a weg, dann die 2 vor dem a.','Setz in deine Formel ein: [[30 − 2 · 6 | 2]]'],
+ fe:{0:[['u-2*b','Fast fertig: Das ist erst 2a.'],['(u+2*b)/2','2b wird abgezogen, nicht addiert.'],['u/2-2*b','Der ganze Unterschied u − 2b wird dividiert, auch 2b.'],['(u-b)/2','Vor dem b steht auch eine 2.'],['(u-2*b)*2','Dividieren, nicht multiplizieren.']],1:[['18','Das ist erst 2a.'],['21','2b wird abgezogen, nicht addiert.'],['12','Vor dem b steht auch eine 2.'],['3','Der ganze Unterschied 30 − 12 wird dividiert.']]},
+ hint:'Rechne wie bei einer Gleichung mit a statt x: Zuerst kommt der Teil ohne a weg.',
+ lsg:'u = 2a + 2b\nu − 2b = 2a\na = [[u − 2b | 2]]\na = [[30 − 2 · 6 | 2]] = [[18 | 2]] = 9'},
+{id:'m2-fo1-terme',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die Formel umdrehen',text:'Forme um.',
+ formel:true,tab:[['a) u = 4a, also a =','?T:u:u/4§[[u | 4]]'],['b) k = 3n + 12, also n =','?T:k:(k-12)/3§[[k − 12 | 3]]'],['c) y = [[x | 5]] − 2, also x =','?T:y:(y+2)*5§5 · (y + 2)'],['d) p = 100 − 2q, also q =','?T:p:(100-p)/2§[[100 − p | 2]]']],gen:0,
  fb:['a wird mit 4 multipliziert. Was hebt das auf?','Zuerst − 12, dann alles : 3','Zuerst + 2, dann alles · 5','Zuerst + 2q und − p, dann : 2'],
- fe:{0:[['4*u','Dividieren, nicht multiplizieren.'],['u-4','4a heißt 4 mal a, nicht 4 plus a.']],1:[['k/3-12','Setz eine Klammer: Der ganze Unterschied k − 12 wird dividiert.'],['(k+12)/3','12 wird abgezogen.'],['k-12/3','Setz eine Klammer: (k − 12) : 3']],2:[['5*y+2','Setz eine Klammer: Auch die 2 wird multipliziert.'],['(y-2)*5','Das Gegenteil von − 2 ist + 2.']],3:[['(p-100)/2','Prüf das Vorzeichen: Für p = 80 muss q = 10 herauskommen.'],['100-p/2','Setz eine Klammer: (100 − p) : 2']]},
+ fe:{0:[['4*u','Dividieren, nicht multiplizieren.'],['u-4','4a heißt 4 mal a, nicht 4 plus a.']],1:[['k/3-12','Setz eine Klammer: Der ganze Unterschied k − 12 wird dividiert.'],['(k+12)/3','12 wird abgezogen.'],['k-12/3','Der ganze Unterschied wird dividiert: [[k − 12 | 3]]']],2:[['5*y+2','Setz eine Klammer: Auch die 2 wird multipliziert.'],['(y-2)*5','Das Gegenteil von − 2 ist + 2.']],3:[['(p-100)/2','Prüf das Vorzeichen: Für p = 80 muss q = 10 herauskommen.'],['100-p/2','Der ganze Unterschied wird dividiert: [[100 − p | 2]]']]},
  hint:'Welche Rechnung passiert zuletzt? Die hebst du zuerst auf. Vergiss die Klammern nicht.',
- lsg:'a) a = [[u | 4]]\nb) k − 12 = 3n, n = [[k − 12 | 3]]\nc) y + 2 = x : 5, x = 5 · (y + 2)\nd) 2q = 100 − p, q = [[100 − p | 2]]'},
+ lsg:'a) a = [[u | 4]]\nb) k − 12 = 3n, n = [[k − 12 | 3]]\nc) y + 2 = [[x | 5]], x = 5 · (y + 2)\nd) 2q = 100 − p, q = [[100 − p | 2]]'},
 {id:'m2-fo1-zuord',typ:'zuord',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Welche Umformung passt?',text:'Ordne den beiden Formeln die richtige Umformung nach b zu.',
  paare:[['a = b · c','b = [[a | c]]'],['a = b + c','b = a − c']],extra:['b = a · c','b = [[c | a]]'],
  hint:'Setz für b und c Zahlen ein und rechne a aus.',
@@ -3301,10 +3306,10 @@ const BANK=[
  fb:['','Zuerst durch k dividieren, dann die Wurzel aus dem ganzen Bruch.','Hoch 2 wird mit der Wurzel aufgehoben, nicht mit durch 2.','k ist ein Faktor, also wird dividiert.','Das Gegenteil von Quadrieren ist Wurzelziehen.'],
  hint:'Zuerst muss v² allein stehen.',
  lsg:'F = k · v² | : k\n[[F | k]] = v² | √\nv = √([[F | k]])'},
-{id:'m2-fo2-reihe',typ:'luecke',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die richtige Reihenfolge',text:'Die Formel V = r² · π · h soll nach r umgeformt werden. Der erste Schritt ist {{durch π · h dividieren|die Wurzel ziehen|mit h multiplizieren}}. Das Ergebnis ist r = {{√(V : (π · h))|√V : (π · h)|V : (2 · π · h)}}.',
- fb:['r² muss zuerst allein stehen.','Die Wurzel gilt für den ganzen Bruch.'],
+{id:'m2-fo2-reihe',typ:'luecke',m:2,th:'Formelumwandlungen',stufe:'training',gk:'AG 2.1',ti:'Die richtige Reihenfolge',text:'Für das Volumen eines Zylinders gilt V = r² · π · h. Du willst die Formel nach r umformen. Der erste Schritt ist {{durch π · h dividieren|die Wurzel ziehen|mit h multiplizieren}}, der zweite Schritt ist {{die Wurzel ziehen|quadrieren|durch 2 dividieren}}.',
+ fb:['r² muss zuerst allein stehen.','Nach dem ersten Schritt steht r² allein. Was hebt das Quadrat auf?'],
  hint:'Was steht noch bei r²?',
- lsg:'[[V | π · h]] = r²\nr = √([[V | π · h]])'},
+ lsg:'V = r² · π · h\n[[V | π · h]] = r²\n√([[V | π · h]]) = r'},
 {id:'m2-fo2-2aus5',typ:'mc',n:2,m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Ohmsches Gesetz',text:'Der elektrische Widerstand ist R = [[U | I]]. Welche zwei Gleichungen folgen daraus (alle Größen sind positiv)?',
  opts:['U = R · I','I = [[U | R]]','I = [[R | U]]','U = [[R | I]]','I = U · R'],
  fb:['','','Zähler und Nenner sind vertauscht.','I steht im Nenner, also wird multipliziert.','Zuerst U = R · I, dann durch R dividieren.'],
@@ -3337,10 +3342,10 @@ const BANK=[
  fb:['','','Durch 100 hebt man mit mal 100 auf.','p und t sind Faktoren, da wird dividiert.','Zähler und Nenner sind vertauscht.'],
  hint:'Zuerst beide Seiten mal 100.',
  lsg:'100 · Z = K · p · t\n: (p · t) gibt K ✓\n: (K · t) gibt p ✓'},
-{id:'m2-fo-st-luecke',typ:'luecke',m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Lautstärke und Abstand',text:'Die Schallstärke I hängt vom Abstand r zur Lautsprecherbox ab: I = [[P | 4 · π · r²]]. Geht man dreimal so weit weg, dann ist I nur noch {{ein Neuntel|ein Drittel|ein Sechstel}} so groß. Umgeformt nach r gilt r = {{√(P : (4 · π · I))|P : (8 · π · I)|√P : (4 · π · I)}}.',
- fb:['r steht im Quadrat im Nenner.','Zuerst r² frei machen, dann die Wurzel aus dem ganzen Bruch ziehen.'],
+{id:'m2-fo-st-luecke',typ:'luecke',m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Lautstärke und Abstand',text:'Die Schallstärke I hängt vom Abstand r zur Lautsprecherbox ab: I = [[P | 4 · π · r²]]. Geht man dreimal so weit weg, dann ist I nur noch {{ein Neuntel|ein Drittel|ein Sechstel}} so groß. Damit I beim doppelten Abstand gleich bleibt, muss die Leistung P {{viermal|zweimal|achtmal}} so groß sein.',
+ fb:['r steht im Quadrat im Nenner.','Der Nenner wird beim doppelten Abstand viermal so groß.'],
  hint:'(3r)² = 9r²',
- lsg:'1 : 3² = [[1 | 9]]\nI · 4 · π · r² = P\nr² = [[P | 4 · π · I]], dann die Wurzel'},
+ lsg:'dreifacher Abstand: [[1 | 3²]] = [[1 | 9]]\ndoppelter Abstand: (2r)² = 4r², also muss auch P viermal so groß sein'},
 {id:'m2-fo-st-kegel',typ:'mc',n:2,m:2,th:'Formelumwandlungen',stufe:'matura',format:'typ1',gk:'AG 2.1',ti:'Volumen eines Kegels',text:'Für das Volumen eines Kegels gilt V = [[r² · π · h | 3]]. Welche zwei Aussagen sind richtig?',
  opts:['Wird h verdoppelt, wird V verdoppelt.','Wird r halbiert, bleibt von V nur ein Viertel übrig.','Wird r verdoppelt, wird V verdoppelt.','Es gilt h = [[V | 3 · r² · π]].','Werden r und h verdoppelt, wird V viermal so groß.'],
  fb:['','','r steht im Quadrat, also viermal.','Durch 3 hebt man mit mal 3 auf: h = [[3 · V | r² · π]]','2² · 2 = 8'],
@@ -3363,7 +3368,7 @@ const BANK=[
 {id:'m2-pk-fo-terme',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Serie: Umformen',text:'Forme um. Als Antwort schreibst du einen Term.',
  formel:true,tab:[['a) u = 3a, also a =','?T:u:u/3§[[u | 3]]'],['b) k = 2n + 8, also n =','?T:k:(k-8)/2§[[k − 8 | 2]]'],['c) y = x − 7, also x =','?T:y:y+7§y + 7'],['d) z = 6 · (w + 1), also w =','?T:z:z/6-1§[[z | 6]] − 1'],['e) h = [[g | 4]], also g =','?T:h:4*h§4h']],gen:0,
  fb:['durch 3','Zuerst − 8, dann alles : 2','plus 7','Zuerst : 6, dann − 1','mal 4'],
- fe:{0:[['3*u','Dividieren, nicht multiplizieren.']],1:[['k/2-8','Setz eine Klammer: (k − 8) : 2'],['(k+8)/2','8 wird abgezogen.']],2:[['y-7','Das Gegenteil von − 7 ist + 7.']],3:[['(z-1)/6','Zuerst durch 6 dividieren, dann − 1.']],4:[['h/4','Multiplizieren, nicht dividieren.']]},
+ fe:{0:[['3*u','Dividieren, nicht multiplizieren.']],1:[['k/2-8','Der ganze Unterschied wird dividiert: [[k − 8 | 2]]'],['(k+8)/2','8 wird abgezogen.']],2:[['y-7','Das Gegenteil von − 7 ist + 7.']],3:[['(z-1)/6','Zuerst durch 6 dividieren, dann − 1.']],4:[['h/4','Multiplizieren, nicht dividieren.']]},
  hint:'Welche Rechnung passiert zuletzt? Die hebst du zuerst auf.',
  lsg:'[[u | 3]]\n[[k − 8 | 2]]\ny + 7\n[[z | 6]] − 1\n4h'},
 {id:'m2-pk-fo-zahlen',typ:'tabelle',m:2,th:'Formelumwandlungen',stufe:'basis',gk:'AG 2.1',ti:'Serie: Umformen und einsetzen',text:'Berechne die gesuchte Größe.',
@@ -12106,10 +12111,10 @@ function mcCheck(t,key,I,tol){
   if(t.typ==='einordnen')return einCheck(t,key,I);
   if(t.typ==='tabelle'){if(t.pfeile){TVAL[key+'|'+t.id]=tbCells(t).map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});const pz=pfzCheck(t,key);if(pz)return pz}const cs=tbCells(t);const v=cs.map((_,n)=>{const e=$(`#tb-${key}-${n}`);return e?e.value.trim():''});TVAL[key+'|'+t.id]=v;
     if(v.some(x=>!x))return{ok:false,code:'format',msg:'Bitte alle Felder der Tabelle ausfüllen.'};
-    const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?calcFn(tbRoh(x,TT[n]),TT[n].v):null);const HC=v.map(tbHatC);
-    const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
+    const TT=cs.map(c=>tbTerm(t.tab[c[0]][c[1]]));const TF=v.map((x,n)=>TT[n]?tbFn(x,TT[n]):null);const HC=v.map(tbHatC);
+    const tb=TT.findIndex((T,n)=>T&&!TF[n]);if(tb>=0&&TT[tb].w){const vs=[TT[tb].v,...TT[tb].w];return{ok:false,code:'format',msg:`„${v[tb]}“ kann ich nicht lesen. Der Term darf hier nur die Variablen ${vs.slice(0,-1).join(', ')} und ${vs.at(-1)} enthalten.`}}if(tb>=0){const vn=TT[tb].v,alt='xtyzabnsk'.split('').find(l=>l!==vn&&calcFn(tbRoh(v[tb],TT[tb]),l));return{ok:false,code:'format',msg:alt?`Die Variable heißt hier ${vn}, nicht ${alt}.`:`„${v[tb]}“ kann ich nicht lesen. Schreib den Term zum Beispiel als 3${vn}^2, 3${vn}² oder 3·${vn}^2.`}}
     const nums=v.map((x,n)=>TT[n]?0:tbNum(x));const nb=nums.findIndex(x=>!isFinite(x));if(nb>=0)return{ok:false,code:'format',msg:`„${v[nb]}“ kann ich nicht lesen. Trag eine Zahl oder eine Rechnung ein, z. B. 6,1 oder 3*4^2.`};
-    const tW=n=>{const T=TT[n],e=tplRaw(T.e,I.vals,{}).replace(/−/g,'-');return z=>{try{return ev(e,{...I.vals,[T.v]:z})}catch(_){return NaN}}};
+    const tW=n=>{const T=TT[n],e=tplRaw(T.e,I.vals,{}).replace(/−/g,'-');return z=>{try{return ev(e,{...I.vals,...tbWerte(T,z)})}catch(_){return NaN}}};
     /* Zwischenschritte: fol[n] = Rechnung aus den eingetragenen Feldern c0, c1, … (Folgefehler zählt als richtig),
        fe[n] = typische Fehler [[Ausdruck, Rückmeldung], …] für Feld n */
     const C={...I.vals};nums.forEach((x,i)=>C['c'+i]=TT[i]?TF[i]:x);const near=(a,w,g)=>isFinite(w)&&Math.abs(a-w)<=(g??1e-9*Math.max(1,Math.abs(w)))+1e-12;const evc=e=>{try{return ev(String(e),C)}catch(_){return NaN}};
@@ -12117,7 +12122,7 @@ function mcCheck(t,key,I,tol){
     const wrong=cs.map((c,n)=>{if(n in VF)return VF[n]?-1:n;if(TT[n])return termOK(TT[n],TF[n],tW(n))&&(TT[n].k!=='I'||HC[n])&&!tLang(t,v[n],TT[n])?-1:n;const w=tbNum(tbShow(t.tab[c[0]][c[1]],I));const g=Array.isArray(t.gen)?(t.gen[n]!=null?+t.gen[n]:undefined):t.gen!=null?+t.gen:undefined;if(near(nums[n],w,g))return-1;if(/%\s*$/.test(v[n])&&near(nums[n]/100,w,g))return-1;if(t.fol?.[n]!=null&&near(nums[n],evc(t.fol[n]),g))return-1;return n}).filter(n=>n>=0);let gnF=null;(t.gn||[]).forEach(([a,b])=>{const q=n=>typeof n==='string'?n:(String(v[n]).split('/')[1]||'1').trim();if(wrong.includes(a)||wrong.includes(b)||tbNum(q(a))===tbNum(q(b)))return;const F=typeof b==='string'?[a]:[a,b];gnF??=[a,typeof b==='string'?`Der Wert stimmt, aber hier brauchst du den Nenner ${b}.`:'Die Werte stimmen, aber beide Brüche brauchen denselben Nenner.'];wrong.push(...F)});wrong.sort((x,y)=>x-y);
     LKSEL[key+'|'+t.id]={wrong};const ans=v.join(' | ');const n=cs.length;
     if(!wrong.length)return{ok:true,ans};
-    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,[TT[w0].v]:z})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&(t.kurz||t.prod)&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?(tKeinProd(t,v[w0],TT[w0])?'Der Wert stimmt immer, aber hier sollst du ein Produkt schreiben.':tAuf(t,v[w0])?'Der Wert stimmt immer, aber hier sollst du die Klammern auflösen.':'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.'):TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
+    const w0=wrong[0],fe=(t.fe?.[w0]||[]).find(([e])=>{const x=tplRaw(String(e),I.vals,{}).replace(/−/g,'-');if(TT[w0])return termOK(TT[w0],TF[w0],z=>{try{return ev(x,{...I.vals,...tbWerte(TT[w0],z)})}catch(_){return NaN}});return near(nums[w0],evc(x),Array.isArray(t.gen)?(t.gen[w0]!=null?+t.gen[w0]:undefined):t.gen!=null?+t.gen:undefined)});const tip=TT[w0]&&(t.kurz||t.prod)&&termOK(TT[w0],TF[w0],tW(w0))&&tLang(t,v[w0],TT[w0])?(tKeinProd(t,v[w0],TT[w0])?'Der Wert stimmt immer, aber hier sollst du ein Produkt schreiben.':tAuf(t,v[w0])?'Der Wert stimmt immer, aber hier sollst du die Klammern auflösen.':'Der Wert stimmt immer, aber der Term lässt sich noch weiter zusammenfassen.'):TT[w0]?.k==='I'&&!HC[w0]&&termKonst(TF[w0],tW(w0))?'Fast: Beim unbestimmten Integral gehört „+ C“ dazu.':gnF&&gnF[0]===w0?gnF[1]:fe?fe[1]:t.fb?.[w0];
     return{ok:false,ans,code:'tb'+w0,msg:`${n-wrong.length} von ${n} Feldern ${n-wrong.length===1?'stimmt':'stimmen'}. Die falschen sind rot markiert.`+(tip?' '+tplRaw(tip,I.vals,{}):'')}}
   if(t.typ==='luecke'){prep(t);const n=t._lk.gaps.length;const sel=[...Array(n).keys()].map(i=>{const e=$(`#lk-${key}-${i}`);return e&&e.value!==''?+e.value:null});
     if(sel.some(v=>v===null))return{ok:false,code:'format',msg:'Bitte alle Lücken ausfüllen.'};
@@ -13433,7 +13438,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Die gesuchte Größe steht im Nenner",
-    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³."
+    "text": "Für die Geschwindigkeit gilt v = [[s | t]]. **Wie kommst du an t heran, wenn es im Nenner steht?**\n\n[[Klick]]\n\nHol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:\n\n~ v = [[s | t]] | · t\n~ v · t = s | : v\n~ t = [[s | v]]\n\n[[Klick]]\n\n> **Größe im Nenner**\n> Zuerst mit dem Nenner multiplizieren, dann dividieren.\n> ~ a = [[b | c]] ⇔ c = [[b | a]]\n\n**Die Dichte ist ϱ = [[m | V]]. Wie groß ist das Volumen V?**\n\n[[Klick]]\n\n~ ϱ = [[m | V]] | · V\n~ ϱ · V = m | : ϱ\n~ V = [[m | ϱ]]\n\n**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind [[1 000 | 500]] = 2 m³."
    },
    {
     "typ": "text",
@@ -32666,7 +32671,7 @@ function m2Sach(a){const L=(x,y,t,c)=>trTx(x,y,t,{s:15,c:c||'#222'}),H=(x,y0,y1,
 function foRecht(){const R=(x,y,f)=>`<rect x="${x}" y="${y}" width="84" height="30" fill="${f}" stroke="#222" stroke-width="1.5"/>`,A='#cfdcee',C='#f8dcc4';
   return R(26,24,A)+R(26,54,C)+trTx(68,18,'a',{})+trTx(12,60,'b',{})
     +`<path d="M124 54 H148" stroke="#222" stroke-width="2"/><polygon points="156,54 146,49 146,59" fill="#222"/>`
-    +R(170,39,A)+R(254,39,C)+trTx(254,33,'2a',{})+trTx(352,60,'b : 2',{a:'start'})}
+    +R(170,39,A)+R(254,39,C)+trTx(254,33,'2a',{})+trTx(360,50,'b',{})+`<line x1="350" y1="55" x2="370" y2="55" stroke="#222" stroke-width="1.5"/>`+trTx(360,71,'2',{})}
 /* patch211 Ende */
 /* patch209 */
 function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
@@ -35340,7 +35345,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 && !/§.{1,5}$/.test(c) ? `<div class="leer lt${/\?T:[^§]*§\[\[[^\]]*\|/.test(t.tab.flat().join(' ')) ? ' lb' : ''}"></div>` : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));

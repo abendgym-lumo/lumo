@@ -1067,7 +1067,7 @@ Hol t zuerst aus dem Nenner. Dazu multiplizierst du mit t:
 ~ ϱ · V = m | : ϱ
 ~ V = [[m | ϱ]]
 
-**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind 1 000 : 500 = 2 m³.""")
+**Probe:** 1 000 kg Holz mit 500 kg pro m³ sind [[1 000 | 500]] = 2 m³.""")
 
 T('Quadrat und Wurzel', """Eine runde Tischplatte soll die Fläche A haben. **Welchen Radius braucht sie?** Es gilt A = r² · π.
 
