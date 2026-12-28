@@ -157,7 +157,7 @@ const SK_FOTO = {
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
-  fktee: { k: ['▶ Punkte eintragen'], ms: 9000, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
+  fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
   qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
   qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },

@@ -4939,6 +4939,13 @@ const BANK=[
  hint:'Bei einer Funktion gehört zu jeder Stelle x genau ein Wert.',
  lsg:'Zur Stelle 3 gehören die Werte 6 und 8. Darum ist es keine Funktion.\nDass 5 zweimal vorkommt (bei 1 und 2), wäre erlaubt.'},
 /* Übung 2: Tabelle, Graph und Werte */
+{id:'m3-fg2-punkte',typ:'klick',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.3',ti:'Sonnenblume',
+ text:'Lena hat im Beet eine Sonnenblume gepflanzt. Alle zwei Wochen misst sie, wie hoch sie ist (t Zeit in Wochen, h Höhe in cm):\n| t | 0 | 2 | 4 | 6 | 8 | 10 |\n| h | 20 | 40 | 80 | 140 | 180 | 200 |\nTrag die sechs Wertepaare als Punkte in das Koordinatensystem ein.',
+ graph:{x:'t in Wochen',y:'h in cm',xmin:0,xmax:12,ymin:0,ymax:220,xstep:2,ystep:20},raster:[2,20],
+ punkte:[[0,20],[2,40],[4,80],[6,140],[8,180],[10,200]],
+ hint:'Jede Spalte der Tabelle ist ein Punkt. Die Zeit t kommt nach rechts, die Höhe h nach oben. Ein Kästchen sind 2 Wochen nach rechts und 20 cm nach oben.',
+ zt:'Punkte (0 | 20), (2 | 40), (4 | 80), (6 | 140), (8 | 180) und (10 | 200)',
+ lsg:'Jede Spalte der Tabelle ist ein Punkt: t nach rechts, h nach oben. Zum Beispiel (6 | 140): 6 nach rechts, 140 nach oben.\nDie Sonnenblume wächst ohne Sprünge. Darum darf man die Punkte mit einer glatten Kurve verbinden.'},
 {id:'m3-fg2-tabelle',typ:'tabelle',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.3',ti:'Temperatur am Frühlingstag',text:'Der Graph zeigt die Temperatur T(t) an einem Frühlingstag (t in Stunden ab Mitternacht, T in °C). Lies die Werte ab und trage sie in die Tabelle ein.',bild:'fk-t-temp',
  tab:[['Uhrzeit t in h','T(t) in °C'],['0','?4'],['6','?2'],['12','?12'],['18','?10'],['24','?5']],gen:[0.3,0.3,0.3,0.3,0.3],
  fb:['Um Mitternacht beginnt die Kurve bei 4 °C.','Um 6 Uhr ist der tiefste Punkt, 2 °C.','Um 12 Uhr geht die Kurve durch 12 °C.','Um 18 Uhr sind es 10 °C.','Um 24 Uhr endet die Kurve bei 5 °C.'],
@@ -4966,12 +4973,21 @@ const BANK=[
   fb:['','b(100) = 100 m, das ist 4 · 25 m.','Der Bremsweg wächst nicht gleichmäßig, er hängt von v² ab.','b(v) ist ein Weg in Metern, keine Zeit.'],pkt:1,lsg:'b(100) = 100 m und b(50) = 25 m: doppelte Geschwindigkeit, vierfacher Bremsweg.'}],
  hint:'Für den Bremsweg setzt du v ein. Für die Geschwindigkeit löst du die Gleichung b(v) = 36.',
  lsgSkizze:{bild:'fk-l-bremsweg'}},
-/* Übung 3: Formeln als Funktionen */
-{id:'m3-fg3-typ',typ:'zuord',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.9',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp aus A bis D zu.',
+{id:'m3-fg2-tanken',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Tanken',
+ text:'An einer Tankstelle kostet ein Liter Diesel 1,50 €. Die Funktion K ordnet jeder Menge x (in Liter) den Preis K(x) (in €) zu.',teile:[
+ {typ:'mc',text:'Welche Formel passt zu K?',opts:['K(x) = 1,5 · x','K(x) = x : 1,5','K(x) = 1,5 + x','K(x) = 150 · x'],
+  fb:['','Dann würden 3 Liter nur 2 € kosten. Der Preis ist Menge mal Preis pro Liter.','Dann würden 2 Liter 3,50 € kosten. Für jeden Liter kommen 1,50 € dazu: 1,5 · x.','150 ist der Preis in Cent. K(x) ist in € angegeben.'],pkt:1,lsg:'1 Liter kostet 1,50 €, 2 Liter kosten 2 · 1,50 € = 3 €, x Liter kosten x · 1,50 €. Also ist K(x) = 1,5 · x.'},
+ {text:'Berechne K(40) (in €).',f:'60',u:'',tol:0.001,pkt:1,lsg:'K(40) = 1,5 · 40 = 60: 40 Liter kosten 60 €.',err:[['26.67','Du hast 40 : 1,5 gerechnet. Der Preis ist Menge mal Preis pro Liter.'],['41.5','Du hast 40 + 1,5 gerechnet. Jeder Liter kostet 1,50 €: 1,5 · 40.']]},
+ {text:'Wie viele Liter bekommst du für 45 €?',f:'30',u:'',tol:0.001,pkt:1,lsg:'Gesucht ist die Stelle x mit K(x) = 45:\n1,5 · x = 45 | : 1,5\nx = 30\nFür 45 € bekommst du 30 Liter.',err:[['67.5','Das ist K(45), der Preis für 45 Liter. Gesucht ist die Menge x mit K(x) = 45.']]},
+ {typ:'mc',text:'Was bedeutet K(40) = 60 im Kontext?',opts:['40 Liter Diesel kosten 60 €.','60 Liter Diesel kosten 40 €.','Ein Liter Diesel kostet 60 €.','Für 40 € bekommt man 60 Liter Diesel.'],
+  fb:['','In K(40) ist 40 die Menge in Liter, der Funktionswert 60 der Preis in €.','60 € ist der Preis für 40 Liter, nicht für einen Liter.','40 ist die Menge in Liter, 60 der Preis in €.'],pkt:1,lsg:'Die Stelle 40 ist die Menge (40 Liter), der Funktionswert 60 der Preis (60 €): 40 Liter kosten 60 €.'}],
+ hint:'Funktionswert gesucht: einsetzen. Menge gesucht: die Gleichung K(x) = 45 lösen.'},
+/* Formeln als Funktionen: seit 28.12. im Lernpfad Potenzfunktionen (m3-fg3-typ, m3-fg3-energie), saeule und st-formel nur in der Aufgabenbank */
+{id:'m3-fg3-typ',typ:'zuord',m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.9',ti:'Funktionstypen',text:'Ordne den beiden Zusammenhängen jeweils den passenden Funktionstyp aus A bis D zu.',
  paare:[['Flächeninhalt A eines Quadrats in Abhängigkeit von der Seitenlänge a','quadratische Funktion'],['Fahrzeit t für 30 km in Abhängigkeit von der Geschwindigkeit v','indirekte Proportionalität']],extra:['direkte Proportionalität','konstante Funktion'],
  hint:'Schreib zuerst die Formel auf: A(a) = … und t(v) = …',
  lsg:'A(a) = a²: Die Variable kommt quadriert vor, quadratische Funktion.\nt(v) = [[30 | v]]: doppelte Geschwindigkeit, halbe Zeit, indirekte Proportionalität.'},
-{id:'m3-fg3-energie',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.8',ti:'Bewegungsenergie',text:'Für die Bewegungsenergie eines Körpers gilt E = [[m · v² | 2]] (m Masse, v Geschwindigkeit). Welche zwei Aussagen sind richtig?',
+{id:'m3-fg3-energie',typ:'mc',n:2,m:3,th:'Potenzfunktionen',stufe:'matura',format:'typ1',gk:'FA 1.2, FA 1.8',ti:'Bewegungsenergie',text:'Für die Bewegungsenergie eines Körpers gilt E = [[m · v² | 2]] (m Masse, v Geschwindigkeit). Welche zwei Aussagen sind richtig?',
  opts:['Bei fester Masse ist E eine quadratische Funktion von v.','Bei fester Geschwindigkeit verdoppelt sich E, wenn m verdoppelt wird.','Bei fester Masse verdoppelt sich E, wenn v verdoppelt wird.','Bei fester Geschwindigkeit ist E indirekt proportional zu m.','Bei fester Geschwindigkeit ist der Graph von E(m) eine Parabel.'],
  fb:['','','v kommt quadriert vor: doppelte Geschwindigkeit, vierfache Energie.','E(m) = [[v² | 2]] · m ist direkt proportional zu m.','E(m) ist linear, der Graph ist eine Gerade durch den Ursprung.'],
  hint:'Halte eine Größe fest und schau, wie die andere in der Formel vorkommt.',
@@ -4997,15 +5013,20 @@ const BANK=[
  hint:'Forme zuerst nach I um.',
  lsg:'I = [[U | R]]\nR fest: I(U) = [[1 | R]] · U, direkt proportional.\nU fest: I(R) = [[U | R]], indirekt proportional.'},
 {id:'m3-fg-st-rakete',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ2',gk:'FA 1.4',ti:'Wasserrakete',
- text:'Eine Wasserrakete wird vom Boden senkrecht nach oben geschossen. Ihre Höhe ist näherungsweise h(t) = 20 · t − 5 · t² (t in s, h(t) in m). Nach 4 s landet sie wieder.',teile:[
+ text:'Eine Wasserrakete wird vom Boden senkrecht nach oben geschossen. Ihre Höhe ist näherungsweise h(t) = 20 · t − 5 · t² (t in s, h(t) in m). Nach 4 s landet sie wieder. Der Graph zeigt den Flug.',bild:'fk-t-rakete',teile:[
  {text:'Berechne h(1) (in m).',f:'15',u:'',tol:0.001,pkt:1,lsg:'h(1) = 20 · 1 − 5 · 1² = 15 m',err:[['25','Du hast + 5 · t² gerechnet. Es heißt 20 · t − 5 · t².']]},
  {typ:'mc',text:'Was bedeutet h(1) = 15 im Kontext?',opts:['Eine Sekunde nach dem Start ist die Rakete 15 m hoch.','Die Rakete steigt in jeder Sekunde 15 m.','Nach 15 Sekunden ist die Rakete 1 m hoch.','Nach 1 s erreicht die Rakete ihre größte Höhe von 15 m.'],
   fb:['','h(2) = 20 m: In der zweiten Sekunde steigt sie nur noch 5 m.','In h(1) ist 1 die Zeit und 15 die Höhe.','h(2) = 20 m ist höher als 15 m.'],pkt:1,lsg:'t = 1 s ist die Zeit, h(1) = 15 m die Höhe zu diesem Zeitpunkt.'},
- {text:'Zu einem späteren Zeitpunkt ist die Rakete wieder 15 m hoch. Berechne diesen Zeitpunkt (in s).',f:'3',u:'',tol:0.001,pkt:1,lsg:'20 · t − 5 · t² = 15 | : (−5)\nt² − 4 · t + 3 = 0\nt₁ = 1, t₂ = 3: Nach 3 s ist sie wieder 15 m hoch (beim Herunterfallen).',err:[['1','Das ist der erste Zeitpunkt. Die Gleichung hat zwei Lösungen.']]},
+ {text:'Zu einem späteren Zeitpunkt ist die Rakete wieder 15 m hoch. Lies diesen Zeitpunkt am Graphen ab (in s).',f:'3',u:'',tol:0.02,pkt:1,lsg:'Von 15 m waagrecht hinüber: Die Linie trifft den Graphen zweimal, bei t = 1 und bei t = 3. Nach 3 s ist die Rakete wieder 15 m hoch, beim Herunterfallen.',err:[['1','Das ist der erste Zeitpunkt. Die waagrechte Linie bei 15 m trifft den Graphen zweimal.'],['15','15 m ist die Höhe. Gesucht ist der Zeitpunkt auf der t-Achse.']]},
  {typ:'mc',text:'Welche Definitionsmenge ist im Kontext sinnvoll?',opts:['[0; 4]','ℝ','[0; 20]','[0; 2]'],
   fb:['','Negative Zeiten und Zeiten nach der Landung passen nicht zur Formel.','20 m ist die größte Höhe, kein Zeitpunkt.','Nach 2 s ist die Rakete am höchsten, sie fliegt aber bis 4 s.'],pkt:1,lsg:'Die Formel beschreibt den Flug vom Start (t = 0) bis zur Landung (t = 4): D = [0; 4].'}],
- hint:'Setz für t ein. Für „wieder 15 m hoch“ löst du h(t) = 15.',
+ hint:'Setz für t ein. Für „wieder 15 m hoch“ gehst du am Graphen von 15 m waagrecht hinüber zum Graphen und dann senkrecht hinunter.',
  lsgSkizze:{bild:'fk-l-rakete'}},
+{id:'m3-fg-st-taxi',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.4',ti:'Taxifahrt',text:'Die Funktion K ordnet jeder Fahrstrecke x (in km) einer Taxifahrt die Kosten K(x) (in €) zu. Welche zwei Aussagen sind richtig?',
+ opts:['K(10) = 25 bedeutet: Eine Fahrt über 10 km kostet 25 €.','Die Lösung der Gleichung K(x) = 40 gibt an, wie viele Kilometer man um 40 € fahren kann.','K(10) = 25 bedeutet: Um 10 € kann man 25 km weit fahren.','K(x) gibt an, wie viele Kilometer man um x Euro fahren kann.','K(0) = 4 bedeutet: Jeder Kilometer kostet 4 €.'],
+ fb:['','','In K(10) ist 10 die Stelle, also die Fahrstrecke in km. Der Funktionswert 25 sind die Kosten in €.','x ist die Fahrstrecke in km, K(x) sind die Kosten in €.','K(0) sind die Kosten für eine Fahrt über 0 km, also eine Grundgebühr. Über den Preis pro Kilometer sagt K(0) nichts.'],
+ hint:'Die Stelle x ist die Fahrstrecke in km, der Funktionswert K(x) sind die Kosten in €.',
+ lsg:'K(10) = 25: Stelle 10 km, Funktionswert 25 €. Eine Fahrt über 10 km kostet 25 €.\nBei K(x) = 40 sind die Kosten gegeben und die Fahrstrecke x gesucht: So weit kommt man um 40 €.'},
 /* --- Übung: Funktionen: Grundlagen (Aufgabenpaket), Hausübung zum Lernpfad v-m3-fkt-grund --- */
 {id:'m3-pk-fg-zuord',typ:'mc',n:2,m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.1',ti:'Funktionen im Alltag',text:'Welche zwei Zuordnungen sind Funktionen?',
  opts:['Jedem Zeitpunkt eines Fluges wird die Flughöhe des Flugzeugs zugeordnet.','Jeder Kantenlänge eines Würfels wird sein Volumen zugeordnet.','Jeder Flughöhe werden die Zeitpunkte zugeordnet, zu denen das Flugzeug in dieser Höhe ist.','Jedem Volumen werden alle Quader mit diesem Volumen zugeordnet.','Jedem Fußballspiel einer Saison werden die Torschützen zugeordnet.'],
@@ -5023,6 +5044,14 @@ const BANK=[
  fb:['','B geht durch (0 | 2), nicht durch (0 | 4).','C geht durch (0 | 4), aber nicht durch (2 | 0).','D geht durch (0 | 4), (2 | 0) und (4 | 4), aber durch (1 | 2) statt (1 | 1).','E geht durch (2 | 4), nicht durch (2 | 0).'],
  hint:'Prüfe alle fünf Wertepaare, nicht nur zwei.',
  lsg:'Nur A geht durch alle fünf Punkte (0 | 4), (1 | 1), (2 | 0), (3 | 1) und (4 | 4).'},
+{id:'m3-pk-fg-punkte',typ:'klick',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.3',ti:'Backrohr heizt auf',
+ text:'Ein Backrohr wird eingeschaltet. Jonas liest am Thermometer die Temperatur ab (t Zeit in min, T Temperatur in °C):\n| t | 0 | 1 | 3 | 5 | 8 | 10 |\n| T | 20 | 60 | 100 | 140 | 160 | 180 |\nTrag die sechs Wertepaare als Punkte in das Koordinatensystem ein. Achte auf die Zeiten.',
+ graph:{x:'t in min',y:'T in °C',xmin:0,xmax:11,ymin:0,ymax:200,xstep:1,ystep:20},raster:[1,20],
+ punkte:[[0,20],[1,60],[3,100],[5,140],[8,160],[10,180]],
+ fehl:[{p:[2,100],msg:'Die Zeiten in der Tabelle haben nicht immer denselben Abstand. Trag jeden Punkt bei seiner Zeit ein, zum Beispiel 100 °C bei t = 3.'},{p:[3,140],msg:'Die Zeiten in der Tabelle haben nicht immer denselben Abstand. Trag jeden Punkt bei seiner Zeit ein, zum Beispiel 140 °C bei t = 5.'},{p:[4,160],msg:'Die Zeiten in der Tabelle haben nicht immer denselben Abstand. Trag jeden Punkt bei seiner Zeit ein, zum Beispiel 160 °C bei t = 8.'},{p:[5,180],msg:'Die Zeiten in der Tabelle haben nicht immer denselben Abstand. Trag jeden Punkt bei seiner Zeit ein, zum Beispiel 180 °C bei t = 10.'}],
+ hint:'Die Zeit t kommt nach rechts, die Temperatur T nach oben. Ein Kästchen sind 1 min nach rechts und 20 °C nach oben. Zwischen 1 min und 3 min liegen zwei Kästchen.',
+ zt:'Punkte (0 | 20), (1 | 60), (3 | 100), (5 | 140), (8 | 160) und (10 | 180)',
+ lsg:'Jede Spalte der Tabelle ist ein Punkt: t nach rechts, T nach oben. Die Zeiten haben verschiedene Abstände, zum Beispiel liegt (8 | 160) drei Kästchen rechts von (5 | 140).\nDie Temperatur steigt zuerst schnell, dann immer langsamer.'},
 {id:'m3-pk-fg-ablesen',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Regenwassertank',
  text:'Der Graph zeigt, wie viel Wasser V(t) in einem Regenwassertank ist (t in Tagen, V(t) in Liter).',bild:'fk-pk-tank',teile:[
  {text:'Wie viel Wasser war am Tag 4 im Tank (in Liter)?',f:'300',u:'',tol:0.02,pkt:1,lsg:'V(4) = 300 Liter',err:[['4','4 ist der Tag. Gesucht ist der Funktionswert V(4).']]},
@@ -5038,10 +5067,10 @@ const BANK=[
  hint:'Setz für x ein, mit Klammern bei negativen Zahlen: f(−1) = (−1)² − 4 · (−1) + 3.',
  lsg:'f(−1) = 8, f(0) = 3, f(1) = 0, f(2) = −1, f(3) = 0, f(5) = 8'},
 {id:'m3-pk-fg-stellen',typ:'teile',m:3,th:'Lineare Funktionen',stufe:'training',gk:'FA 1.4',ti:'Stellen berechnen',
- text:'Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = 2 · x² − 8.',teile:[
- {text:'Berechne f(−3).',f:'10',u:'',tol:0.001,pkt:1,lsg:'f(−3) = 2 · 9 − 8 = 10',err:[['-26','(−3)² ist +9: f(−3) = 2 · 9 − 8 = 10.'],['28','Es heißt 2 · (−3)², nicht (2 · (−3))².']]},
- {text:'Die Gleichung f(x) = 10 hat zwei Lösungen. Gib die positive an.',f:'3',u:'',tol:0.001,pkt:1,lsg:'2 · x² − 8 = 10 | + 8\n2 · x² = 18 | : 2\nx² = 9 | ±√\nx = ±3, die positive Lösung ist 3.',err:[['-3','Das ist die negative Lösung.'],['9','Das ist x². Zieh noch die Wurzel.']]},
- {text:'Berechne die positive Nullstelle von f.',f:'2',u:'',tol:0.001,pkt:1,lsg:'2 · x² − 8 = 0 | + 8\nx² = 4 | ±√\nx = ±2, die positive Nullstelle ist 2.',err:[['4','Das ist x². Die Nullstelle ist x = 2.'],['-8','Das ist f(0). Eine Nullstelle ist eine Stelle mit f(x) = 0.']]}],
+ text:'Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = 3 · x − 6.',teile:[
+ {text:'Berechne f(−3).',f:'-15',u:'',tol:0.001,pkt:1,lsg:'f(−3) = 3 · (−3) − 6 = −9 − 6 = −15',err:[['-3','3 · (−3) = −9, dann noch − 6: −9 − 6 = −15.'],['3','3 · (−3) ist −9, nicht +9.']]},
+ {text:'An welcher Stelle x ist f(x) = 9?',f:'5',u:'',tol:0.001,pkt:1,lsg:'3 · x − 6 = 9 | + 6\n3 · x = 15 | : 3\nx = 5\nAn der Stelle 5 ist der Funktionswert 9.',err:[['21','Das ist f(9). Gesucht ist die Stelle x mit f(x) = 9.'],['1','Bei „− 6“ rechnest du auf beiden Seiten + 6: 3 · x = 15.']]},
+ {text:'Berechne die Nullstelle von f.',f:'2',u:'',tol:0.001,pkt:1,lsg:'3 · x − 6 = 0 | + 6\n3 · x = 6 | : 3\nx = 2\nDie Nullstelle von f ist 2.',err:[['-6','Das ist f(0). Eine Nullstelle ist eine Stelle mit f(x) = 0.'],['-2','3 · x = 6 ergibt x = 2.']]}],
  hint:'Funktionswert: einsetzen. Stelle: Gleichung lösen.'},
 {id:'m3-pk-fg-typ',typ:'luecke',m:3,th:'Lineare Funktionen',stufe:'matura',format:'typ1',gk:'FA 1.2',ti:'Dichte',text:'Für die Dichte eines Körpers gilt ρ = m : V (m Masse, V Volumen). Bei fester Masse m ist ρ(V) {{indirekt proportional zu V|direkt proportional zu V|eine quadratische Funktion von V}}, bei festem Volumen V ist ρ(m) {{direkt proportional zu m|indirekt proportional zu m|eine quadratische Funktion von m}}.',
  fb:['Doppeltes Volumen bei gleicher Masse heißt halbe Dichte.','ρ(m) = [[1 | V]] · m: doppelte Masse, doppelte Dichte.'],
@@ -14023,10 +14052,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-fkt-grund",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
+  "v": 4,
+  "neu": "Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.",
   "titel": "Funktionen: Grundlagen",
-  "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.",
+  "beschr": "Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14065,36 +14094,23 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Werte ablesen und deuten",
-    "text": "Zurück zum Beet mit A(x) = x · (10 − x). **Wie groß ist das Beet bei 3 m Breite, und bei welchen Breiten hat es 16 m²?**\n\n[[Klick]]\n\n[[Bild fk-ablesen]]\n\n**Funktionswert gesucht:** A(3) = 3 · (10 − 3) = 21. Am Graphen gehst du von x = 3 senkrecht zum Graphen und dann waagrecht zur senkrechten Achse.\n\n**Stellen gesucht:** A(x) = 16. Am Graphen gehst du von 16 waagrecht zum Graphen und dann senkrecht zur x-Achse. Rechnerisch ist das eine quadratische Gleichung:\n\n~ x · (10 − x) = 16\n~ 10 · x − x² = 16 | − 16\n~ −x² + 10 · x − 16 = 0 | · (−1)\n~ x² − 10 · x + 16 = 0\n~ x₁ = 2, x₂ = 8\n\nDas Beet hat bei 2 m und bei 8 m Breite 16 m². Die Lösungen bekommst du mit der Lösungsformel oder mit Technologie.\n\n> **Werte deuten**\n> A(3) = 21 bedeutet: Ein 3 m breites Beet hat 21 m².\n> In Worten: Sag immer, was x und was f(x) im Kontext bedeuten, mit Einheiten. Das Wertepaar (3 | 21) ist ein Punkt des Graphen.\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit A(x):=x*(10-x). Dann liefert A(3) den Wert 21 und Löse(A(x)=16) die Lösungen {x = 2, x = 8}. Im TI-Nspire (Calculator) schreibst du Define a(x)=x*(10-x), dann a(3) und solve(a(x)=16,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T."
+    "text": "Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**\n\n[[Klick]]\n\n| Masse | [[+]] Preis |\n| 1 kg | 3 · 1 = 3 € |\n| 2 kg | 3 · 2 = 6 € |\n| 5 kg | 3 · 5 = 15 € |\n| x kg | 3 · x € |\n\n[[Klick]]\n\nFür jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also\n\n~ P(x) = 3 · x\n\nDabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**\n\n[[Klick]]\n\n[[Bild fk-preis]]\n\n**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:\n\n~ P(4) = 3 · 4 = 12\n\n4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.\n\n[[Klick]]\n\n**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:\n\n~ 3 · x = 18 | : 3\n~ x = 6\n\nFür 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.\n\n> **Funktionswert und Stelle**\n> | gesucht | rechnerisch |\n> | Funktions­wert f(a) | a in die Formel einsetzen |\n> | Stelle x mit f(x) = b | die Gleichung lösen |\n> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?\n> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.\n> [[Bild fk-ablesen-allg]]\n\n**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 2: Tabelle, Graph und Werte",
     "aufgaben": [
+     "m3-fg2-punkte",
      "m3-fg2-tabelle",
      "m3-fg2-ablesen",
      "m3-fg2-deuten",
-     "m3-fg2-bremsweg"
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Formeln als Funktionen",
-    "text": "In Formeln kommen oft mehrere Größen vor, zum Beispiel beim Weg s = v · t (Geschwindigkeit mal Zeit). **Wie wird aus einer Formel mit mehreren Größen eine Funktion?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Aus s = v · t werden so zwei verschiedene Funktionen.\n\nFährst du immer mit 50 km/h, hängt der Weg nur noch von der Zeit ab:\n\n~ s(t) = 50 · t\n\nDoppelte Zeit, doppelter Weg: s ist direkt proportional zu t, der Graph ist eine Gerade durch den Ursprung.\n\nIst der Weg mit 100 km fest, hängt die Fahrzeit von der Geschwindigkeit ab:\n\n~ t(v) = [[100 | v]]\n\nDoppelte Geschwindigkeit, halbe Zeit: t ist indirekt proportional zu v, der Graph ist eine Hyperbel.\n\n[[Bild fk-typen]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> In Worten: Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp.\n\n| Variable x kommt vor als | [[+]] Funktionstyp | [[++]] Graph |\n| k · x + d | linear | Gerade |\n| a · x² | quadratisch | Parabel |\n| a : x | indirekt proportional | Hyperbel |\n\n[[Klick]]\n\nDieselbe Formel kann je nach Variable verschiedene Typen liefern. Bei der Bewegungsenergie E = [[m · v² | 2]] ist E(m) bei fester Geschwindigkeit linear: doppelte Masse, doppelte Energie. E(v) ist bei fester Masse quadratisch: doppelte Geschwindigkeit, vierfache Energie. Diese Funktionstypen lernst du in den nächsten Lernpfaden genauer kennen."
-   },
-   {
-    "typ": "aufgaben",
-    "titel": "Übung 3: Formeln als Funktionen",
-    "aufgaben": [
-     "m3-fg3-typ",
-     "m3-fg3-energie",
-     "m3-fg3-saeule"
+     "m3-fg2-tanken"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild fk-ueberblick]]\n\n> **Funktion**\n> Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet.\n> Am Graphen: Jede senkrechte Gerade schneidet ihn höchstens einmal.\n\n| Aufgabe | So gehst du vor |\n| f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |\n| Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |\n| Tabelle → Graph | jede Zeile ist ein Punkt, Achsen mit Einheiten |\n| Formel mit mehreren Größen | eine Größe als Variable, die anderen fest |\n\nDeute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“."
+    "text": "[[Bild fk-ueberblick]]\n\n> **Funktion**\n> Jedem x aus der Definitionsmenge D wird genau ein Funktionswert f(x) zugeordnet.\n> Am Graphen: Jede senkrechte Gerade schneidet ihn höchstens einmal.\n\n| Aufgabe | So gehst du vor |\n| f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |\n| Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |\n| Tabelle → Graph | jedes Wertepaar ist ein Punkt, Achsen mit Einheiten |\n\nDeute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“, P(4) = 12 heißt „4 kg kosten 12 €“."
    },
    {
     "typ": "aufgaben",
@@ -14102,7 +14118,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m3-fg-st-funktion",
      "m3-fg-st-ablesen",
-     "m3-fg-st-formel",
+     "m3-fg-st-taxi",
      "m3-fg-st-rakete"
     ]
    }
@@ -14467,8 +14483,8 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-ip",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
+  "v": 4,
+  "neu": "Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.",
   "titel": "Indirekte Proportionalität",
   "beschr": "Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.",
   "schritte": [
@@ -14500,7 +14516,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "a bestimmen und deuten",
-    "text": "Der Graph einer Funktion f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie groß ist a?**\n\n[[Klick]]\n\nDu setzt den Punkt ein: 1,5 = [[a | 4]]. Multiplizieren mit 4 ergibt a = 4 · 1,5 = 6. Kurz: a ist das Produkt der beiden Koordinaten.\n\n~ a = x · f(x) = 4 · 1,5 = 6\n\n[[Bild ip-punkt]]\n\nIm Bild ist das Rechteck unter P eingezeichnet: Es hat den Flächeninhalt 4 · 1,5 = 6, also genau a, wie die Tanzfläche. Besonders einfach ist der Punkt an der Stelle 1: f(1) = [[a | 1]] = a. Der Graph geht also immer durch (1 | a), hier durch (1 | 6).\n\nIm Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:\n\n| Kontext und Formel | [[+]] a bedeutet |\n| Tanzfläche: y = 24 : x | Flächeninhalt 24 m² |\n| Fahrt über 120 km: t = 120 : v | Länge der Strecke, 120 km |\n| Bus um 300 € für x Personen: K = 300 : x | Gesamtkosten, 300 € |\n\n[[Klick]]\n\n> **a bestimmen**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).\n\nIm Lernpfad „Funktionen: Grundlagen“ hast du mit t(v) = [[100 | v]] schon eine indirekt proportionale Funktion gesehen: Die Fahrzeit für 100 km halbiert sich, wenn die Geschwindigkeit verdoppelt wird."
+    "text": "Der Graph einer Funktion f(x) = [[a | x]] geht durch den Punkt P = (4 | 1,5). **Wie groß ist a?**\n\n[[Klick]]\n\nDu setzt den Punkt ein: 1,5 = [[a | 4]]. Multiplizieren mit 4 ergibt a = 4 · 1,5 = 6. Kurz: a ist das Produkt der beiden Koordinaten.\n\n~ a = x · f(x) = 4 · 1,5 = 6\n\n[[Bild ip-punkt]]\n\nIm Bild ist das Rechteck unter P eingezeichnet: Es hat den Flächeninhalt 4 · 1,5 = 6, also genau a, wie die Tanzfläche. Besonders einfach ist der Punkt an der Stelle 1: f(1) = [[a | 1]] = a. Der Graph geht also immer durch (1 | a), hier durch (1 | 6).\n\nIm Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:\n\n| Kontext und Formel | [[+]] a bedeutet |\n| Tanzfläche: y = 24 : x | Flächeninhalt 24 m² |\n| Fahrt über 120 km: t = 120 : v | Länge der Strecke, 120 km |\n| Bus um 300 € für x Personen: K = 300 : x | Gesamtkosten, 300 € |\n\n[[Klick]]\n\n> **a bestimmen**\n> ~ a = x · f(x)\n> In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).\n\nEin Beispiel aus dem Alltag: Für 100 km brauchst du bei der Geschwindigkeit v (in km/h) die Fahrzeit t(v) = [[100 | v]] Stunden. Fährst du doppelt so schnell, halbiert sich die Fahrzeit."
    },
    {
     "typ": "aufgaben",
@@ -14547,10 +14563,10 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m3-pot",
   "m": 3,
-  "v": 3,
-  "neu": "Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
+  "v": 4,
+  "neu": "Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).",
   "titel": "Potenzfunktionen",
-  "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen und skizzieren (FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
+  "beschr": "Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren (FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.",
   "schritte": [
    {
     "typ": "text",
@@ -14595,13 +14611,14 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Formeln mit mehreren Größen",
-    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft zum Mittelpunkt der Kurve, die Zentripetalkraft. Für ein Auto mit der Masse m (in kg) und der Geschwindigkeit v (in m/s) auf einer Kreisbahn mit dem Radius r (in m) gilt für diese Kraft (in N):\n\n~ F = [[m · v² | r]]\n\n**Wie hängt F von m, von v und von r ab?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst die anderen fest, wie im Lernpfad „Funktionen: Grundlagen“. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist\n\n~ F = [[1 000 · 400 | 100]] = 4 000 N\n\nLässt man nur eine Größe variieren und behält die anderen beiden Werte, entstehen drei Funktionen:\n\n| Variable | [[+]] Funktion und Typ |\n| m | F(m) = 4 · m, linear (Hochzahl 1) |\n| v | F(v) = 10 · v², quadratisch (Hochzahl 2) |\n| r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |\n\n[[Klick]]\n\nFür Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:\n\n[[Bild pot-zentri]]\n\nAn der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:\n\n| Änderung | [[+]] Wirkung auf F |\n| doppelte Masse | doppelte Kraft, 2¹ = 2 |\n| doppelte Geschwindigkeit | vierfache Kraft, 2² = 4 |\n| doppelter Radius | halbe Kraft, 2⁻¹ = 0,5 |\n\n[[Klick]]\n\n> **Faktoren bei Potenzfunktionen**\n> ~ f(k · x) = a · (k · x)ᶻ = kᶻ · f(x)\n> In Worten: Wird die Variable mit k multipliziert, dann wird f(x) = a · xᶻ mit kᶻ multipliziert. Das gilt nur ohne b.\n\nDarum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft."
+    "text": "Fährt ein Auto durch eine Kurve, braucht es eine Kraft zum Mittelpunkt der Kurve, die Zentripetalkraft. Für ein Auto mit der Masse m (in kg) und der Geschwindigkeit v (in m/s) auf einer Kreisbahn mit dem Radius r (in m) gilt für diese Kraft (in N):\n\n~ F = [[m · v² | r]]\n\n**Wie hängt F von m, von v und von r ab?**\n\n[[Klick]]\n\nDu wählst eine Größe als Variable und hältst alle anderen fest. Die festen Größen nennt man Parameter. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist\n\n~ F = [[1 000 · 400 | 100]] = 4 000 N\n\nLässt man nur eine Größe variieren und behält die anderen beiden Werte, entstehen drei Funktionen:\n\n| Variable | [[+]] Funktion und Typ |\n| m | F(m) = 4 · m, linear (Hochzahl 1) |\n| v | F(v) = 10 · v², quadratisch (Hochzahl 2) |\n| r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |\n\n[[Klick]]\n\n> **Formel als Funktion**\n> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).\n> Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp:\n> | Variable x kommt vor als | Funktionstyp |\n> | k · x + d | linear |\n> | a · x² | quadratisch |\n> | a : x | indirekt proportional |\n> | a · xᶻ | Potenzfunktion mit Hochzahl z |\n\nFür Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:\n\n[[Bild pot-zentri]]\n\nAn der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:\n\n| Änderung | [[+]] Wirkung auf F |\n| doppelte Masse | doppelte Kraft, 2¹ = 2 |\n| doppelte Geschwindigkeit | vierfache Kraft, 2² = 4 |\n| doppelter Radius | halbe Kraft, 2⁻¹ = 0,5 |\n\n[[Klick]]\n\n> **Faktoren bei Potenzfunktionen**\n> ~ f(k · x) = a · (k · x)ᶻ = kᶻ · f(x)\n> In Worten: Wird die Variable mit k multipliziert, dann wird f(x) = a · xᶻ mit kᶻ multipliziert. Das gilt nur ohne b.\n\nDarum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 3: Formeln mit mehreren Größen",
     "aufgaben": [
      "m3-pot3-zentri",
+     "m3-fg3-energie",
      "m3-pot3-zylinder",
      "m3-pot3-pendel",
      "m3-pot3-lampe"
@@ -14617,6 +14634,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "titel": "Selbsttest",
     "aufgaben": [
      "m3-pot-st-zuord",
+     "m3-fg3-typ",
      "m3-pot-st-faktor",
      "m3-pot-st-ab",
      "m3-pot-st-kurve"
@@ -24435,18 +24453,18 @@ const PK_VORLAGEN=[
  {
   "id": "pk-m3-fkt-grund",
   "m": 3,
-  "v": 1,
-  "neu": "Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
+  "v": 2,
+  "neu": "Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. Fassung 1: Hausübung für etwa eine Woche, zuerst klassische Trainingsaufgaben, dann zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe.",
   "titel": "Übung: Funktionen: Grundlagen",
-  "beschr": "Passt zum Lernpfad „Funktionen: Grundlagen“. Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Regenwassertank, Wertetabelle, Stellen berechnen, Formel mit mehreren Größen und eine Typ-2-Aufgabe (Parkgarage).",
+  "beschr": "Passt zum Lernpfad „Funktionen: Grundlagen“. Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Punkte eintragen (Backrohr), Regenwassertank, Wertetabelle, Stellen berechnen und eine Typ-2-Aufgabe (Parkgarage).",
   "aufgaben": [
    "m3-pk-fg-zuord",
    "m3-pk-fg-graphen",
    "m3-pk-fg-tabgraph",
+   "m3-pk-fg-punkte",
    "m3-pk-fg-ablesen",
    "m3-pk-fg-werte",
    "m3-pk-fg-stellen",
-   "m3-pk-fg-typ",
    "m3-pk-fg-t2"
   ]
  },
@@ -34994,7 +35012,7 @@ const SK_FOTO = {
   trkran: { k: [], ms: 600, t: 'Ladekran mit 10 m Ausleger bei α = 150°: Die Spitze ist 10 · sin 150° = 5 m über und 10 · cos 150° ≈ −8,66 m, also 8,66 m hinter dem Drehpunkt.' },
   trzwei: { k: [], ms: 600, t: 'sin α = 0,5: Die Gerade y = 0,5 schneidet den Einheitskreis zweimal, bei α₁ = 30° und α₂ = 180° − 30° = 150°.' },
   fkbeet: { k: ['▶ Breite verändern'], ms: 9800, t: 'Beet mit 20 m Zaun: Zu jeder Breite x gehört genau eine Fläche A(x) = x · (10 − x). Am größten ist sie bei x = 5 m (Quadrat, 25 m²).' },
-  fktee: { k: ['▶ Punkte eintragen'], ms: 9000, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
+  fktee: { k: ['▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', '▶ Punkt (', 'verbinden'], ms: 300, t: 'Messtabelle Tee: Jede Zeile wird ein Punkt (Zeit nach rechts, Temperatur nach oben), am Ende verbindet eine glatte Kurve die Punkte.' },
   qfbrunnen: { k: ['▶ Wasser an'], ms: 6800, t: 'Springbrunnen h(x) = −0,5 · x² + 2 · x: Der Strahl ist eine Parabel mit dem höchsten Punkt (2 | 2) und landet bei x = 4. Symmetrisch: h(1) = h(3) = 1,5.' },
   qfac: { k: ['▶ a verändern'], ms: 9800, t: 'Parabel a · x² + c im Vergleich zur Normalparabel (grau): a > 0 nach oben offen, a < 0 nach unten offen; je weiter a von 0 entfernt ist, desto schmaler. c verschiebt den Scheitel (0 | c) senkrecht.' },
   qfabc: { k: ['▶ b verändern'], ms: 9800, t: 'Parabel x² + b · x + 3: Wird b verändert, wandert der Scheitel auf einer Parabel (rot gestrichelt), der Schnittpunkt (0 | 3) mit der y-Achse bleibt, denn f(0) = c.' },
@@ -35723,12 +35741,17 @@ document.addEventListener('change', async e => { if (e.target.id !== 'infDr') re
       if (!G || G.locked) { box.removeAttribute('tabindex'); box.removeAttribute('role'); return; }
       if (box.dataset.lz) return;
       box.dataset.lz = '1'; box.tabIndex = 0; box.setAttribute('role', 'application');
+      if (G.t.punkte) { /* patch189: Punkte eintragen */
+        box.setAttribute('aria-roledescription', 'Diagramm zum Eintragen von Punkten');
+        box.setAttribute('aria-label', 'Diagramm. Wähle einen Gitterpunkt mit den Pfeiltasten und trage ihn mit der Leertaste ein. Nochmals Leertaste löscht ihn. Danach Prüfen.');
+        return;
+      }
       box.setAttribute('aria-roledescription', 'Diagramm zum Anklicken');
       box.setAttribute('aria-label', 'Diagramm. Wähle die Stelle mit den Pfeiltasten, mit Umschalt in kleinen Schritten. Danach Prüfen.');
     });
     each('.gk-tip:not([data-lz])', function (p) {
       p.dataset.lz = '1';
-      p.appendChild(document.createTextNode(' Mit der Tastatur: Diagramm mit Tab auswählen und den Punkt mit den Pfeiltasten verschieben.'));
+      p.appendChild(document.createTextNode(p.classList.contains('gk-tip-p') ? ' Mit der Tastatur: Diagramm mit Tab auswählen, Gitterpunkt mit den Pfeiltasten wählen und mit der Leertaste eintragen oder löschen.' : ' Mit der Tastatur: Diagramm mit Tab auswählen und den Punkt mit den Pfeiltasten verschieben.'));
     });
   }
 
@@ -35745,6 +35768,20 @@ document.addEventListener('change', async e => { if (e.target.id !== 'infDr') re
     var box = e.target.closest && e.target.closest('.gk[data-gk]');
     if (!box || e.target !== box || typeof GK === 'undefined') return;
     var id = box.dataset.gk, G = GK[id]; if (!G || G.locked) return;
+    if (G.t.punkte && typeof pkToggle === 'function') { /* patch189: Gitterpunkt wählen, Leertaste/Enter trägt ein oder löscht */
+      var g = G.t.graph, r = G.t.raster || [+g.xstep || 1, +g.ystep || 1];
+      var mx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, my = { ArrowUp: 1, ArrowDown: -1 }[e.key] || 0, setz = e.key === ' ' || e.key === 'Enter';
+      if (!mx && !my && !setz) return;
+      e.preventDefault();
+      var c = GKC[id] || [+g.xmin || 0, +g.ymin || 0];
+      if (GKC[id]) c = pkSnap(G.t, [c[0] + mx * r[0], c[1] + my * r[1]]);
+      GKC[id] = c;
+      var neu = setz ? pkToggle(id, c) : null;
+      pkZeig(id);
+      var w = '(' + pkN(c[0]) + ' | ' + pkN(c[1]) + ')';
+      sag(setz ? (neu ? 'Punkt ' + w + ' eingetragen.' : 'Punkt ' + w + ' gelöscht.') : 'Gitterpunkt ' + w + ((TVAL[id] || []).some(function (q) { return pkEq(q, c); }) ? ', schon eingetragen.' : '.'));
+      return;
+    }
     var dx = { ArrowLeft: -1, ArrowRight: 1 }[e.key] || 0, dy = { ArrowUp: -1, ArrowDown: 1 }[e.key] || 0;
     if (!dx && !dy) return;
     e.preventDefault();

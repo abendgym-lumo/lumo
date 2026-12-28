@@ -771,7 +771,9 @@ PFADE.append({'id': 'v-m3-qg-extra', 'm': 3, 'v': 2, 'neu': 'Fassung 2: Beim Pr�
 
 
 # ---------------------------------------------------------------------------
-# G  Funktionen: Grundlagen (FA 1.1–1.4, FA 1.8), Johannes 27.12.2026, 11:43 (Katalog FA 1.1–1.6; FA 1.5/1.6 kommen bei den Funktionsarten)
+# G  Funktionen: Grundlagen (FA 1.1, FA 1.3, FA 1.4), Johannes 27.12.2026, 11:43 (Katalog FA 1.1–1.6; FA 1.5/1.6 kommen bei den Funktionsarten)
+#    Fassung 4 (Johannes 27.12., 23:38–23:43): nur Grundbegriffe, noch keine Funktionstypen („Bei Grundlagen von Fkt. … da gehts nur um die Grundbegriffe“);
+#    „Formeln als Funktionen“ mit den Typen steht jetzt bei den Potenzfunktionen. Werte ablesen mit P(x) = 3 · x (Tomaten, 3 €/kg), Tee-Animation Punkt für Punkt.
 #    Ideen aus seinem Skriptum „Reelle Funktionen – Grundbegriffe“ (Einführungsbeispiel mit Term, Tabelle, Graph; Definitions- und
 #    Wertemenge; Pfeildiagramm; Funktionswert, Argument, Parameter ermitteln). Eigene Kontexte, Bilder und Zahlen.
 #    Roter Faden: Lena steckt mit 20 m Zaun ein rechteckiges Beet ab, A(x) = x · (10 − x) (Animation fkbeet).
@@ -897,66 +899,54 @@ Umgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an 
 
 Nicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen.""")
 
-T('Werte ablesen und deuten', """Zurück zum Beet mit A(x) = x · (10 − x). **Wie groß ist das Beet bei 3 m Breite, und bei welchen Breiten hat es 16 m²?**
+T('Werte ablesen und deuten', """Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**
 
 [[Klick]]
 
-[[Bild fk-ablesen]]
-
-**Funktionswert gesucht:** A(3) = 3 · (10 − 3) = 21. Am Graphen gehst du von x = 3 senkrecht zum Graphen und dann waagrecht zur senkrechten Achse.
-
-**Stellen gesucht:** A(x) = 16. Am Graphen gehst du von 16 waagrecht zum Graphen und dann senkrecht zur x-Achse. Rechnerisch ist das eine quadratische Gleichung:
-
-~ x · (10 − x) = 16
-~ 10 · x − x² = 16 | − 16
-~ −x² + 10 · x − 16 = 0 | · (−1)
-~ x² − 10 · x + 16 = 0
-~ x₁ = 2, x₂ = 8
-
-Das Beet hat bei 2 m und bei 8 m Breite 16 m². Die Lösungen bekommst du mit der Lösungsformel oder mit Technologie.
-
-> **Werte deuten**
-> A(3) = 21 bedeutet: Ein 3 m breites Beet hat 21 m².
-> In Worten: Sag immer, was x und was f(x) im Kontext bedeuten, mit Einheiten. Das Wertepaar (3 | 21) ist ein Punkt des Graphen.
-
-**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit A(x):=x*(10-x). Dann liefert A(3) den Wert 21 und Löse(A(x)=16) die Lösungen {x = 2, x = 8}. Im TI-Nspire (Calculator) schreibst du Define a(x)=x*(10-x), dann a(3) und solve(a(x)=16,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T.""")
-
-A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-deuten', 'm3-fg2-bremsweg'])
-
-T('Formeln als Funktionen', """In Formeln kommen oft mehrere Größen vor, zum Beispiel beim Weg s = v · t (Geschwindigkeit mal Zeit). **Wie wird aus einer Formel mit mehreren Größen eine Funktion?**
+| Masse | [[+]] Preis |
+| 1 kg | 3 · 1 = 3 € |
+| 2 kg | 3 · 2 = 6 € |
+| 5 kg | 3 · 5 = 15 € |
+| x kg | 3 · x € |
 
 [[Klick]]
 
-Du wählst eine Größe als Variable und hältst alle anderen fest. Aus s = v · t werden so zwei verschiedene Funktionen.
+Für jedes Kilogramm kommen 3 € dazu. Der Preis P(x) für x kg ist also
 
-Fährst du immer mit 50 km/h, hängt der Weg nur noch von der Zeit ab:
+~ P(x) = 3 · x
 
-~ s(t) = 50 · t
-
-Doppelte Zeit, doppelter Weg: s ist direkt proportional zu t, der Graph ist eine Gerade durch den Ursprung.
-
-Ist der Weg mit 100 km fest, hängt die Fahrzeit von der Geschwindigkeit ab:
-
-~ t(v) = [[100 | v]]
-
-Doppelte Geschwindigkeit, halbe Zeit: t ist indirekt proportional zu v, der Graph ist eine Hyperbel.
-
-[[Bild fk-typen]]
-
-> **Formel als Funktion**
-> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).
-> In Worten: Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp.
-
-| Variable x kommt vor als | [[+]] Funktionstyp | [[++]] Graph |
-| k · x + d | linear | Gerade |
-| a · x² | quadratisch | Parabel |
-| a : x | indirekt proportional | Hyperbel |
+Dabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und wie viele Kilogramm bekommt man für 18 €?**
 
 [[Klick]]
 
-Dieselbe Formel kann je nach Variable verschiedene Typen liefern. Bei der Bewegungsenergie E = [[m · v² | 2]] ist E(m) bei fester Geschwindigkeit linear: doppelte Masse, doppelte Energie. E(v) ist bei fester Masse quadratisch: doppelte Geschwindigkeit, vierfache Energie. Diese Funktionstypen lernst du in den nächsten Lernpfaden genauer kennen.""")
+[[Bild fk-preis]]
 
-A('Übung 3: Formeln als Funktionen', ['m3-fg3-typ', 'm3-fg3-energie', 'm3-fg3-saeule'])
+**Funktionswert gesucht:** Die Stelle x = 4 ist gegeben. Du setzt sie in die Formel ein:
+
+~ P(4) = 3 · 4 = 12
+
+4 kg Tomaten kosten 12 €. Am Graphen gehst du von x = 4 senkrecht hinauf zum Graphen und dann waagrecht hinüber zur senkrechten Achse.
+
+[[Klick]]
+
+**Stelle gesucht:** Der Funktionswert 18 ist gegeben. Gesucht ist die Stelle x mit P(x) = 18:
+
+~ 3 · x = 18 | : 3
+~ x = 6
+
+Für 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.
+
+> **Funktionswert und Stelle**
+> | gesucht | rechnerisch |
+> | Funktions­wert f(a) | a in die Formel einsetzen |
+> | Stelle x mit f(x) = b | die Gleichung lösen |
+> Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?
+> Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.
+> [[Bild fk-ablesen-allg]]
+
+**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T.""")
+
+A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-punkte', 'm3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-deuten', 'm3-fg2-tanken'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 
@@ -967,16 +957,14 @@ T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 | Aufgabe | So gehst du vor |
 | f(a) gesucht | a in die Formel einsetzen, oder am Graphen von x = a hinauf und hinüber |
 | Stellen mit f(x) = b gesucht | Gleichung f(x) = b lösen, oder am Graphen von b hinüber und hinunter |
-| Tabelle → Graph | jede Zeile ist ein Punkt, Achsen mit Einheiten |
-| Formel mit mehreren Größen | eine Größe als Variable, die anderen fest |
+| Tabelle → Graph | jedes Wertepaar ist ein Punkt, Achsen mit Einheiten |
 
-Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“.""")
+Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“, P(4) = 12 heißt „4 kg kosten 12 €“.""")
 
-A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-formel', 'm3-fg-st-rakete'])
-PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-taxi', 'm3-fg-st-rakete'])
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
               'titel': 'Funktionen: Grundlagen',
-              'beschr': 'Lena steckt mit 20 m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph, '
-                        'Werte(paare) ablesen und im Kontext deuten, Formeln mit mehreren Größen als Funktionen und ihr Typ (FA 1.1–1.4). Etwa 45 Minuten.',
+              'beschr': 'Lena steckt mit 20\xa0m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -1958,7 +1946,7 @@ PFADE.append({'id': 'v-m3-qf-null', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Beim Prä
 # ---------------------------------------------------------------------------
 # I  Indirekte Proportionalität (FA 3.4, FA 3.2), Johannes 27.12.2026, 11:39 („Indirekte Proportionalitätsfkt.“).
 #     Roter Faden: Tanzfläche mit 24 m², y = 24 : x (Animation iprechteck, patch158). Eigene Kontexte, Bilder und Zahlen.
-#     Querverbindungen: Formeln als Funktionen (v-m3-fkt-grund, t(v) = 100 : v), Physik (Boyle-Mariotte).
+#     Querverbindungen: Fahrzeit t(v) = 100 : v (bis 27.12. im Lernpfad Grundlagen), Physik (Boyle-Mariotte).
 # ---------------------------------------------------------------------------
 _s = []
 T('Worum geht es?', """Für das Schulfest wird eine rechteckige Tanzfläche aufgebaut. Sie soll genau 24 m² groß sein. Ist sie x Meter breit, dann ist sie y Meter lang. **Wie hängt die Länge von der Breite ab?**
@@ -2063,7 +2051,7 @@ Im Kontext ist a die feste Gesamtgröße, die aufgeteilt wird:
 > ~ a = x · f(x)
 > In Worten: Multipliziere die beiden Koordinaten eines beliebigen Punktes des Graphen. Der Graph geht immer durch (1 | a).
 
-Im Lernpfad „Funktionen: Grundlagen“ hast du mit t(v) = [[100 | v]] schon eine indirekt proportionale Funktion gesehen: Die Fahrzeit für 100 km halbiert sich, wenn die Geschwindigkeit verdoppelt wird.""")
+Ein Beispiel aus dem Alltag: Für 100 km brauchst du bei der Geschwindigkeit v (in km/h) die Fahrzeit t(v) = [[100 | v]] Stunden. Fährst du doppelt so schnell, halbiert sich die Fahrzeit.""")
 
 A('Übung 2: Graph und a', ['m3-ip2-ablesen', 'm3-ip2-punkt', 'm3-ip2-luecke', 'm3-ip2-zuord'])
 
@@ -2116,7 +2104,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild ip-ueberblick]]
 Im Kontext ist a die feste Gesamtgröße, zum Beispiel eine Fläche, eine Strecke oder ein Gesamtpreis.""")
 
 A('Selbsttest', ['m3-ip-st-erkennen', 'm3-ip-st-graph', 'm3-ip-st-luecke', 'm3-ip-st-becken'])
-PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
+PFADE.append({'id': 'v-m3-ip', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Beispiel Fahrzeit t(v) = 100 : v direkt erklärt (der Lernpfad „Funktionen: Grundlagen“ behandelt keine Funktionstypen mehr). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Definitionsmenge ℝ ∖ {0} und die Achsen als Asymptoten der Hyperbel.',
               'titel': 'Indirekte Proportionalität',
               'beschr': 'Eine Tanzfläche mit 24 m²: indirekt proportionale Zusammenhänge an Tabelle, Formel und Graph erkennen, die Hyperbel f(x) = a : x, a aus einem Punkt bestimmen und im Kontext deuten, '
                         'Druck und Volumen aus der Physik (FA 3.4, FA 3.2). Etwa 40 Minuten.',
@@ -2225,7 +2213,7 @@ T('Formeln mit mehreren Größen', """Fährt ein Auto durch eine Kurve, braucht 
 
 [[Klick]]
 
-Du wählst eine Größe als Variable und hältst die anderen fest, wie im Lernpfad „Funktionen: Grundlagen“. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist
+Du wählst eine Größe als Variable und hältst alle anderen fest. Die festen Größen nennt man Parameter. Mit m = 1 000 kg, v = 20 m/s und r = 100 m ist
 
 ~ F = [[1 000 · 400 | 100]] = 4 000 N
 
@@ -2237,6 +2225,15 @@ Lässt man nur eine Größe variieren und behält die anderen beiden Werte, ents
 | r | F(r) = 400 000 : r, indirekt proportional (Hochzahl −1) |
 
 [[Klick]]
+
+> **Formel als Funktion**
+> Eine Größe ist die Variable, alle anderen Größen sind fest (Parameter).
+> Wie die Variable in der Formel vorkommt, bestimmt den Funktionstyp:
+> | Variable x kommt vor als | Funktionstyp |
+> | k · x + d | linear |
+> | a · x² | quadratisch |
+> | a : x | indirekt proportional |
+> | a · xᶻ | Potenzfunktion mit Hochzahl z |
 
 Für Skizzen reichen die Grundformen. Weil m, v und r positiv sind, brauchst du nur den 1. Quadranten:
 
@@ -2257,7 +2254,7 @@ An der Hochzahl siehst du sofort, was passiert, wenn sich eine Größe ändert:
 
 Darum sind zu schnelle Kurvenfahrten gefährlich: 20 % mehr Geschwindigkeit brauchen 1,2² = 1,44, also 44 % mehr Kraft.""")
 
-A('Übung 3: Formeln mit mehreren Größen', ['m3-pot3-zentri', 'm3-pot3-zylinder', 'm3-pot3-pendel', 'm3-pot3-lampe'])
+A('Übung 3: Formeln mit mehreren Größen', ['m3-pot3-zentri', 'm3-fg3-energie', 'm3-pot3-zylinder', 'm3-pot3-pendel', 'm3-pot3-lampe'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 
@@ -2273,11 +2270,11 @@ T('Das Wichtigste auf einen Blick', """[[Bild pot-typen]]
 | x wird mit k multipliziert (ohne b) | f(x) wird mit kᶻ multipliziert |
 | Formel mit mehreren Größen | eine Größe als Variable, die anderen festhalten, Hochzahl ablesen |""")
 
-A('Selbsttest', ['m3-pot-st-zuord', 'm3-pot-st-faktor', 'm3-pot-st-ab', 'm3-pot-st-kurve'])
-PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 3, 'neu': 'Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
+A('Selbsttest', ['m3-pot-st-zuord', 'm3-fg3-typ', 'm3-pot-st-faktor', 'm3-pot-st-ab', 'm3-pot-st-kurve'])
+PFADE.append({'id': 'v-m3-pot', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Neue Merkbox „Formel als Funktion“ mit den Funktionstypen und zwei Aufgaben aus dem Lernpfad „Funktionen: Grundlagen“ (Bewegungsenergie, Funktionstypen zuordnen). Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Schneekugeln, Graphen für die Hochzahlen −2, −1, ½, 1, 2, 3 (Animation), Parameter a und b (Animation), Pizzapreis, Formeln mit mehreren Größen (Zentripetalkraft).',
               'titel': 'Potenzfunktionen',
-              'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen und skizzieren '
-                        '(FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
+              'beschr': 'Schneekugeln für einen Schneemann: Graphen von a · xᶻ + b für verschiedene Hochzahlen erkennen, a und b bestimmen und deuten, Formeln mit mehreren Größen wie F = m · v² : r als Funktionen lesen, ihren Typ erkennen und skizzieren '
+                        '(FA 1.2, FA 1.8, FA 3.1, FA 3.2, FA 3.3). Etwa 45 Minuten.',
               'schritte': _s})
 
 # ---------------------------------------------------------------------------
@@ -2842,8 +2839,8 @@ _PK_LISTE = [
    'Hausübung zum Extra-Lernpfad (Zusatzstoff am Abendgymnasium, nicht im Maturakatalog): Raten mit Vieta, zweite Lösung, Linearfaktoren, quadratisches Ergänzen, komplexe Lösungen und ein Beet mit Umfang und Fläche.',
    ['m3-pk-qg4-raten', 'm3-pk-qg4-zweite', 'm3-pk-qg4-zerlegen', 'm3-pk-qg4-ergaenz', 'm3-pk-qg4-komplex', 'm3-pk-qg4-mc', 'm3-pk-qg4-luecke', 'm3-pk-qg4-beet']),
   ('fkt-grund', 'Funktionen: Grundlagen',
-   'Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Regenwassertank, Wertetabelle, Stellen berechnen, Formel mit mehreren Größen und eine Typ-2-Aufgabe (Parkgarage).',
-   ['m3-pk-fg-zuord', 'm3-pk-fg-graphen', 'm3-pk-fg-tabgraph', 'm3-pk-fg-ablesen', 'm3-pk-fg-werte', 'm3-pk-fg-stellen', 'm3-pk-fg-typ', 'm3-pk-fg-t2']),
+   'Hausübung für etwa eine Woche: Funktion oder nicht (Alltag und Graphen), Tabelle und Graph, Punkte eintragen (Backrohr), Regenwassertank, Wertetabelle, Stellen berechnen und eine Typ-2-Aufgabe (Parkgarage).',
+   ['m3-pk-fg-zuord', 'm3-pk-fg-graphen', 'm3-pk-fg-tabgraph', 'm3-pk-fg-punkte', 'm3-pk-fg-ablesen', 'm3-pk-fg-werte', 'm3-pk-fg-stellen', 'm3-pk-fg-t2']),
   ('lf-kd', 'Lineare Funktionen: k und d',
    'Hausübung für etwa eine Woche: Tabelle vorwärts und zurück, Schnittpunkte mit den Achsen, Geraden durch zwei Punkte, Graph zeichnen, Rechnung vom Installateur, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Pool abpumpen).',
    ['m3-pk-lf1-tabelle', 'm3-pk-lf1-achsen', 'm3-pk-lf1-zweipunkte', 'm3-pk-lf1-zeichnen', 'm3-pk-lf1-handwerker', 'm3-pk-lf1-2aus5', 'm3-pk-lf1-zuord', 'm3-pk-lf1-pool']),
@@ -2872,6 +2869,9 @@ _PK_LISTE = [
    'Hausübung für etwa eine Woche: Werte mit Technologie, Gleichungen mit zwei Lösungen, Fläche mit stumpfem Winkel, Windrad, Fahrradpedal, zwei Typ-1-Aufgaben und eine Typ-2-Aufgabe (Sonnensegel).',
    ['m3-pk-tr3-werte', 'm3-pk-tr3-gleichung', 'm3-pk-tr3-flaeche', 'm3-pk-tr3-windrad', 'm3-pk-tr3-pedal', 'm3-pk-tr3-zuord', 'm3-pk-tr3-2aus5', 'm3-pk-tr3-t2']),
 ]
+# Eigene Fassungen einzelner Pakete (Johannes 27.12., 23:41–23:43: Grundlagen ohne Funktionstypen und ohne quadratische Gleichungen)
+_PK_FASSUNG = {'fkt-grund': (2, 'Fassung 2: Neue Aufgabe „Punkte eintragen“ (Backrohr), „Stellen berechnen“ mit f(x) = 3 · x − 6 statt einer quadratischen Gleichung, die Aufgabe zu Funktionstypen ist weggefallen. ' + PKNEU_M3)}
 for _kurz, _titel, _zus, _ids in _PK_LISTE:
-    PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': PKV_M3, 'neu': PKNEU_M3, 'titel': 'Übung: ' + _titel,
+    _v, _neu = _PK_FASSUNG.get(_kurz, (PKV_M3, PKNEU_M3))
+    PAKETE.append({'id': 'pk-m3-' + _kurz, 'm': 3, 'v': _v, 'neu': _neu, 'titel': 'Übung: ' + _titel,
                    'beschr': 'Passt zum Lernpfad „' + _titel + '“. ' + _zus, 'aufgaben': _ids})
