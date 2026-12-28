@@ -1596,11 +1596,17 @@ Eine Maus! Der Abstand ist rund 16 cm. Die meisten tippen auf viel weniger. War
 
 **Wo kommt das bei der Matura vor?** Du musst die Formeln für Kreis, Zylinder, Kegel und Kugel nicht auswendig können, sie stehen in der Formelsammlung. Aber du musst sie auswählen, einsetzen, umformen und deuten (AG 2.1).""")
 
-T('Der Umfang', """**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:
+T('Der Umfang', """**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Schätz zuerst.
 
-| | d | [[+]] u | [[++]] [[u | d]] |
-| Tasse | 8 cm | 25 cm | 3,13 |
+[[Klick]]
+
+[[Animation pimessen]]
+
+[[Klick]]
+
+| | d | u | [[+]] [[u | d]] |
 | Teller | 26 cm | 82 cm | 3,15 |
+| Tasse | 8 cm | 25 cm | 3,13 |
 | Rad | 70 cm | 220 cm | 3,14 |
 
 [[Klick]]
@@ -1609,10 +1615,12 @@ Es kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,
 
 > **Kreis**
 > [[Bild mb-kreis]]
+> Durchmesser (r ist der Radius):
 > ~ d = 2 · r
+> Umfang:
 > ~ u = 2 · r · π = d · π
+> Fläche:
 > ~ A = r² · π
-> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.
 
 **Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**
 
@@ -1630,7 +1638,7 @@ T('Warum ist die Fläche r² · π?', """**Kann man einen Kreis in ein Rechtec
 
 [[Klick]]
 
-Das Rechteck ist so hoch wie der Radius und so lang wie der halbe Umfang:
+Das Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:
 
 ~ A = r · π · r = r² · π
 
@@ -1654,6 +1662,7 @@ T('Der Zylinder', """**Wie viel Wasser passt in ein rundes Fass?** Denk an einen
 
 > **Zylinder**
 > [[Bild mb-zylinder]]
+> Volumen:
 > ~ V = G · h = r² · π · h
 > In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.
 
@@ -1679,16 +1688,20 @@ T('Pyramide, Kegel und Kugel', """**Wie oft kann man einen Kegel in einen Zylind
 
 > **Pyramide und Kegel**
 > [[Bild mb-spitz]]
+> Volumen der Pyramide:
 > ~ V = [[G · h | 3]]
-> ~ V(Kegel) = [[r² · π · h | 3]]
+> Volumen des Kegels:
+> ~ V = [[r² · π · h | 3]]
 > In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.
 
 [[Klick]]
 
 > **Kugel**
 > [[Bild mb-kugel]]
-> ~ V = [[4 | 3]] · r³ · π
+> Oberfläche:
 > ~ O = 4 · r² · π
+> Volumen:
+> ~ V = [[4 | 3]] · r³ · π
 
 **Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**
 
@@ -1766,16 +1779,17 @@ T('Das Wichtigste auf einen Blick', """[[Bild mb-koerper]]
 | Figur | Formel |
 | Kreis: Umfang | u = 2 · r · π |
 | Kreis: Fläche | A = r² · π |
-| Zylinder | V = r² · π · h |
-| Kegel | V = [[r² · π · h | 3]] |
-| Kugel | V = [[4 | 3]] · r³ · π |
+| Zylinder: Volumen | V = r² · π · h |
+| Kegel: Volumen | V = [[r² · π · h | 3]] |
+| Kugel: Oberfläche | O = 4 · r² · π |
+| Kugel: Volumen | V = [[4 | 3]] · r³ · π |
 
 **Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.
 
 **Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen.""")
 
 A('Selbsttest', ['m2-kk-st-2aus5', 'm2-kk-st-luecke', 'm2-kk-st-formel', 'm2-kk-st-gefaess', 'm2-kk-st-kerze'])
-PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
+PFADE.append({'id': 'v-m2-kreis', 'm': 2, 'v': 3, 'neu': 'Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).',
               'titel': 'Kreis und Körper',
               'beschr': 'Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). '
                         'Selbsttest auf Maturaniveau. Etwa 75 Minuten.',

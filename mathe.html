@@ -524,6 +524,8 @@ body.skript-an>*:not(#skript){display:none!important}
 .sk-lang div:not(.sk-teil):has(+.graph),.sk-lang div:not(.sk-teil):has(+.sk-teil){break-after:avoid;break-inside:avoid}
 #skBlatt .sk-e .merke .graph.gneben{width:64mm;margin:0 0 1mm 4mm}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:86mm}
+#skBlatt .sk-foto.neben{float:right;width:78mm;margin:0 0 2mm 6mm}
+#skBlatt .sk-foto.neben~.merke{clear:both}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -13672,7 +13674,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m2-kreis",
   "m": 2,
   "v": 3,
-  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
   "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
@@ -13684,12 +13686,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Umfang",
-    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:\n\n| | d | [[+]] u | [[++]] [[u | d]] |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> ~ d = 2 · r\n> ~ u = 2 · r · π = d · π\n> ~ A = r² · π\n> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
+    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation pimessen]]\n\n[[Klick]]\n\n| | d | u | [[+]] [[u | d]] |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> Durchmesser (r ist der Radius):\n> ~ d = 2 · r\n> Umfang:\n> ~ u = 2 · r · π = d · π\n> Fläche:\n> ~ A = r² · π\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
    },
    {
     "typ": "text",
     "titel": "Warum ist die Fläche r² · π?",
-    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so hoch wie der Radius und so lang wie der halbe Umfang:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
+    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
    },
    {
     "typ": "aufgaben",
@@ -13704,12 +13706,12 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
     "titel": "Pyramide, Kegel und Kugel",
-    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> ~ V = [[G · h | 3]]\n> ~ V(Kegel) = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> ~ V = [[4 | 3]] · r³ · π\n> ~ O = 4 · r² · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
    },
    {
     "typ": "aufgaben",
@@ -13743,7 +13745,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild mb-koerper]]\n\n| Figur | Formel |\n| Kreis: Umfang | u = 2 · r · π |\n| Kreis: Fläche | A = r² · π |\n| Zylinder | V = r² · π · h |\n| Kegel | V = [[r² · π · h | 3]] |\n| Kugel | V = [[4 | 3]] · r³ · π |\n\n**Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.\n\n**Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen."
+    "text": "[[Bild mb-koerper]]\n\n| Figur | Formel |\n| Kreis: Umfang | u = 2 · r · π |\n| Kreis: Fläche | A = r² · π |\n| Zylinder: Volumen | V = r² · π · h |\n| Kegel: Volumen | V = [[r² · π · h | 3]] |\n| Kugel: Oberfläche | O = 4 · r² · π |\n| Kugel: Volumen | V = [[4 | 3]] · r³ · π |\n\n**Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.\n\n**Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
@@ -32612,21 +32614,25 @@ function kkZyl(x,y,r,h,c,o){const e=r*.28;return `<path d="M${x-r} ${y-h} v${h} 
 function kkKeg(x,y,r,h,c,o){const e=r*.28;return `<path d="M${x-r} ${y} a${r} ${f1(e)} 0 0 0 ${2*r} 0 L${x} ${y-h} Z" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8" stroke-linejoin="round"/><path d="M${x-r} ${y} a${r} ${f1(e)} 0 0 1 ${2*r} 0" fill="none" stroke="#7f8fb0" stroke-width="1.5" stroke-dasharray="4 4"/>`}
 function kkKug(x,y,r,c,o){return `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity="${o}" stroke="#333" stroke-width="1.8"/><path d="M${x-r} ${y} a${r} ${f1(r*.28)} 0 0 0 ${2*r} 0" fill="none" stroke="#333" stroke-width="1.4"/><path d="M${x-r} ${y} a${r} ${f1(r*.28)} 0 0 1 ${2*r} 0" fill="none" stroke="#7f8fb0" stroke-width="1.4" stroke-dasharray="4 4"/>`}
 function kkPyr(x,y,b,h,c,o){const d=[b*.42,-b*.26],A=[x-b*.7,y],B=[A[0]+b,y],C=[B[0]+d[0],y+d[1]],D=[A[0]+d[0],y+d[1]],S=[(A[0]+C[0])/2,(A[1]+C[1])/2-h];return pyTri([A,B,S],c,o)+pyTri([B,C,S],c,o)+svgL(A[0],A[1],D[0],D[1],'#7f8fb0',1.5,'4 4')+svgL(D[0],D[1],C[0],C[1],'#7f8fb0',1.5,'4 4')+svgL(D[0],D[1],S[0],S[1],'#7f8fb0',1.5,'4 4')}
+const kkDr=(x,c)=>trTx(x,142,'G · h',{s:14,c})+svgL(x-19,147,x+19,147,c,1.6)+trTx(x,163,'3',{s:14,c});
 function kkBild(a){let s='';const L=(x,y,t,c)=>trTx(x,y,t,{s:16,c:c||'#222'});
   if(a==='kreis')return `<circle cx="110" cy="92" r="72" fill="${QF_B}" fill-opacity=".16" stroke="${QF_O}" stroke-width="3.4"/>`+svgL(110,92,182,92,QF_R,2.8)+svgL(59,41,161,143,'#7f8fb0',2,'6 4')+`<circle cx="110" cy="92" r="3.6" fill="#333"/>`+L(148,84,'r',QF_R)+L(74,76,'d','#5a6b8c')+L(100,136,'A',QF_B)+L(212,48,'u',QF_O)+svgL(203,44,172,54,QF_O,1.6);
   if(a==='seil')return `<circle cx="150" cy="96" r="70" fill="${QF_W}" fill-opacity=".3" stroke="${QF_B}" stroke-width="2.4"/><circle cx="150" cy="96" r="84" fill="none" stroke="${QF_R}" stroke-width="2.6" stroke-dasharray="7 4"/>`+trTx(150,101,'Erde',{s:16,c:QF_B})+trTx(272,46,'Seil',{s:15,c:QF_R})+svgL(256,46,226,60,QF_R,1.6)+trTx(272,102,'?',{s:20})+svgL(220,96,234,96,'#333',2.4)+svgL(262,96,238,96,'#333',1.2);
   if(a==='zyl')return kkZyl(100,146,56,104,QF_B,.16)+svgL(100,146,156,146,QF_R,2.6)+L(126,140,'r',QF_R)+svgL(174,42,174,146,QF_O,2)+L(190,99,'h',QF_O)+L(100,118,'V',QF_B)+L(100,48,'G',QF_B);
-  if(a==='spitz')return kkPyr(88,142,92,112,QF_G,.16)+svgL(82,130,82,18,QF_O,2.4,'6 4')+L(94,84,'h',QF_O)+L(66,160,'G',QF_G)+kkKeg(250,142,52,112,QF_B,.16)+svgL(250,142,250,30,QF_O,2.4,'6 4')+svgL(250,142,302,142,QF_R,2.6)+L(262,96,'h',QF_O)+L(276,136,'r',QF_R);
+  if(a==='spitz')return kkPyr(88,142,92,112,QF_G,.16)+svgL(23.6,142,154.2,118.1,'#7f8fb0',1.2,'4 4')+svgL(115.6,142,62.2,118.1,'#7f8fb0',1.2,'4 4')+svgL(88.9,130,88.9,18,QF_O,2.4,'6 4')+`<circle cx="88.9" cy="130" r="3" fill="${QF_O}"/>`+L(79,96,'h',QF_O)+L(66,160,'G',QF_G)+kkKeg(250,142,52,112,QF_B,.16)+svgL(250,142,250,30,QF_O,2.4,'6 4')+svgL(250,142,302,142,QF_R,2.6)+L(262,96,'h',QF_O)+L(276,136,'r',QF_R);
   if(a==='kugel')return kkKug(100,86,68,QF_B,.16)+svgL(100,86,168,86,QF_R,2.8)+`<circle cx="100" cy="86" r="3.6" fill="#333"/>`+L(134,79,'r',QF_R);
-  if(a==='alle')return kkZyl(56,88,34,66,QF_B,.16)+trTx(56,122,'Zylinder',{s:14})+trTx(56,142,'G · h',{s:14,c:QF_B})+kkKeg(170,88,34,66,QF_O,.18)+trTx(170,122,'Kegel',{s:14})+trTx(170,142,'G · h : 3',{s:14,c:QF_O})+kkPyr(286,88,58,66,QF_G,.16)+trTx(284,122,'Pyramide',{s:14})+trTx(284,142,'G · h : 3',{s:14,c:QF_G});
+  if(a==='alle')return kkZyl(56,88,34,66,QF_B,.16)+trTx(56,122,'Zylinder',{s:14})+trTx(56,142,'G · h',{s:14,c:QF_B})+kkKeg(170,88,34,66,QF_O,.18)+trTx(170,122,'Kegel',{s:14})+kkDr(170,QF_O)+kkPyr(286,88,58,66,QF_G,.16)+trTx(284,122,'Pyramide',{s:14})+kkDr(284,QF_G);
   if(a==='rohr'){return `<circle cx="110" cy="84" r="66" fill="${QF_O}" fill-opacity=".28" stroke="#333" stroke-width="2"/><circle cx="110" cy="84" r="40" fill="#fff" stroke="#333" stroke-width="2"/>`+svgL(110,84,150,84,QF_B,2.4)+svgL(110,84,63,37,QF_R,2.4)+L(130,78,'r',QF_B)+L(84,76,'R',QF_R)}
   if(a==='gefaess')return `<circle cx="110" cy="84" r="66" fill="#c0392b" fill-opacity=".14" stroke="#c0392b" stroke-width="5"/>`+svgL(110,84,176,84,QF_B,2.4)+svgL(110,84,90,58,QF_O,2.4)+`<circle cx="110" cy="84" r="3.6" fill="#333"/><circle cx="90" cy="58" r="5" fill="${QF_R}"/>`+L(146,77,'r',QF_B)+L(90,80,'x',QF_O)+L(122,102,'M');
   return s}
 ANIM.kreisteile={unter:'Zerschneide den Kreis in immer mehr gleiche Stücke und leg sie abwechselnd nebeneinander.',init(box){const {gd,pf,pd}=brBox(box);let n=8;
   function mal(){const r=56,C=[64,78];let s='';const w=2*Math.PI/n;for(let i=0;i<n;i++){const a=i*w,b=a+w;s+=`<path d="M${C[0]} ${C[1]} L${f1(C[0]+r*Math.cos(a))} ${f1(C[1]-r*Math.sin(a))} A${r} ${r} 0 0 0 ${f1(C[0]+r*Math.cos(b))} ${f1(C[1]-r*Math.sin(b))} Z" fill="${i<n/2?QF_B:QF_O}" fill-opacity=".34" stroke="#333" stroke-width="${n>20?.6:1.1}"/>`}
     const st=r*Math.sin(w/2),hh=r*Math.cos(w/2),x0=146,y0=106;for(let i=0;i<n;i++){const o=i%2,x=x0+st*(i+1),p=o?[x,y0]:[x,y0-hh],yy=o?y0-hh:y0;s+=`<path d="M${f1(p[0])} ${f1(p[1])} L${f1(x-st)} ${f1(yy)} A${r} ${r} 0 0 ${o?1:0} ${f1(x+st)} ${f1(yy)} Z" fill="${o?QF_B:QF_O}" fill-opacity=".34" stroke="#333" stroke-width="${n>20?.6:1.1}"/>`}
-    s+=trTx(x0+st*n/2+st/2,y0+30,'halber Umfang = r · π',{s:14,c:QF_O})+trTx(x0-13,y0-hh/2+5,'r',{s:16,c:QF_R});
-    gd.innerHTML=brSvg(360,152,s,`Kreis in ${n} Stücke zerlegt und nebeneinander gelegt`);pf.textContent=n>=24?'A = r · π · r = r² · π':`${n} Stücke`;pd.textContent=n>=24?'Die Figur ist fast ein Rechteck mit den Seiten r · π und r.':'Je mehr Stücke, desto ähnlicher wird die Figur einem Rechteck.'}
+    /* Rand kräftig färben: obere Kreishälfte blau, untere orange; dieselben Bögen liegen dann oben und unten am „Rechteck“ */
+    const rand=(d,c)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="4.6"/>`;s+=rand(`M${C[0]+r} ${C[1]} A${r} ${r} 0 0 0 ${C[0]-r} ${C[1]}`,QF_B)+rand(`M${C[0]-r} ${C[1]} A${r} ${r} 0 0 0 ${C[0]+r} ${C[1]}`,QF_O);
+    for(let i=0;i<n;i++){const o=i%2,x=x0+st*(i+1),yy=f1(o?y0-hh:y0);s+=rand(`M${f1(x-st)} ${yy} A${r} ${r} 0 0 ${o?1:0} ${f1(x+st)} ${yy}`,o?QF_B:QF_O)}
+    s+=trTx(x0+st*n/2+st/2,y0+30,'halber Umfang = r · π',{s:14,c:QF_O})+trTx(x0+st*n/2+st/2,y0-r-12,'halber Umfang = r · π',{s:14,c:QF_B})+trTx(x0-13,y0-hh/2+5,'r',{s:16,c:QF_R});
+    gd.innerHTML=brSvg(360,152,s,`Kreis in ${n} Stücke zerlegt und nebeneinander gelegt`);pf.textContent=n>=24?'A = r · π · r = r² · π':`${n} Stücke`;pd.textContent=n>=24?'Der färbige Rand ist jetzt fast gerade: oben und unten liegt je ein halber Umfang.':'Der blaue Rand liegt oben, der orange unten. Nimm mehr Stücke!'}
   const cl=animCtl(box);cl.classList.add('par-sl');animSlider(cl,'Stücke',4,40,4,n,v=>v+' Stücke',v=>{n=+v;mal()});mal()}};
 ANIM.kegelfuellen={unter:'Kegel und Zylinder haben dieselbe Grundfläche und dieselbe Höhe.',init(box){const {gd,pf,pd}=brBox(box);let k=0;
   function mal(){const h=104,r=52,x=250,y=138;let s=kkKeg(92,y,r,h,QF_O,k<3?.3:.08)+svgL(20,y,20,y-h,'#333',1.6)+trTx(10,y-h/2+5,'h',{s:15});if(k)s+=kkZyl(x,y,r,h*k/3,QF_O,.3);s+=kkZyl(x,y,r,h,QF_B,.05);for(let i=1;i<3;i++)s+=svgL(x+r,y-h*i/3,x+r+10,y-h*i/3,'#333',1.6);s+=trTx(x+r+22,y-h*k/3+5,['0','⅓','⅔','1'][k],{s:17,c:QF_R});
@@ -32655,6 +32661,33 @@ function ehKette(Z){const N=['m','dm','cm','mm'];let s='';
   Z.forEach(([t,e,f,c],i)=>{const y=52+i*64,x0=t?104:40,X=k=>x0+k*(t?74:80);if(t)s+=trTx(4,y,t,{s:15,a:'start'});
     N.forEach((n,k)=>{s+=trTx(X(k),y,n+e,{s:17,c});if(k<3){const p=X(k)+6,q=X(k+1)-6;s+=`<path d="M${p} ${y-18} Q${(p+q)/2} ${y-36} ${q-3} ${y-20}" fill="none" stroke="${QF_O}" stroke-width="2"/><polygon points="${q},${y-16} ${q-10},${y-19} ${q-3},${y-27}" fill="${QF_O}"/>`+trTx((p+q)/2,y-33,'· '+f,{s:14,c:QF_O})}})});return s}
 /* patch209 Ende */
+
+/* ---------- Kreis messen (patch217): ANIM.pimessen, Durchmesser und Umfang mit dem Maßband ---------- */
+/* Maßband: Bogen mit der Krümmung k, unterster Punkt (cx|y), Länge L px = u cm; gezeichnet wird der Anteil p vom Anfang an */
+function piBand(cx,y,L,u,k,p,st,za){const P=(s,n)=>{const w=k*s,x=k<1e-4?s:Math.sin(w)/k,h=k<1e-4?0:(1-Math.cos(w))/k;return[cx+x-Math.sin(w)*n,y-h-Math.cos(w)*n]},a=-L/2,e=a+L*p,N=60;let d='';for(let i=0;i<=N;i++){const q=P(a+(e-a)*i/N,0);d+=(i?'L':'M')+f1(q[0])+' '+f1(q[1])}
+  let s=`<path d="${d}" fill="none" stroke="#8a6d00" stroke-width="12"/><path d="${d}" fill="none" stroke="#ffd84d" stroke-width="9.6"/>`;for(let c=0,i=0;c<=u*p+1e-6;c+=st,i++){const g=i%5===0,A=P(a+L*c/u,4.8),B=P(a+L*c/u,g?-4.8:0);s+=svgL(f1(A[0]),f1(A[1]),f1(B[0]),f1(B[1]),'#333',g?1.6:1);if(g&&za)s+=trTx(a+L*c/u+cx,y+20,String(c),{s:12,b:false})}return s}
+function piDing(n,x,y,R){const K=(r,f,c,w)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${c}" stroke-width="${w}"/>`;
+  if(n==='Teller')return K(R,'#fdfdfb','#555',2)+K(R*.86,'none',QF_B,3)+K(R*.62,'#f3f5f8','#c3cad6',1.6)
+    +`<g fill="none" stroke="#7d8796" stroke-linecap="round" stroke-width="3"><path d="M${x-78} ${y-38}v18q0 9 7 9t7 -9v-18M${x-71} ${y-38}V${y+40}"/><path d="M${x+72} ${y+40}V${y-38}q12 10 9 40h-9"/></g>`;
+  if(n==='Tasse')return `<path d="M${x+R-4} ${y-13}h20q9 0 9 13t-9 13h-20" fill="none" stroke="${QF_O}" stroke-width="8"/>`+K(R,'#fbe3d3',QF_O,3)+K(R*.84,'#7b4a2b','#5d3720',2)+`<path d="M${x-18} ${y-26}q14 -9 30 -3" fill="none" stroke="#b98a68" stroke-width="3" stroke-linecap="round"/>`;
+  let s=K(R*.9,'#eef1f5','#2b2f36',R*.2)+K(R*.76,'none','#9aa3b2',2);for(let i=0;i<12;i++){const w=i*Math.PI/6;s+=svgL(x,y,f1(x+R*.75*Math.cos(w)),f1(y+R*.75*Math.sin(w)),'#9aa3b2',1.4)}return s+K(5,'#555','#333',1.5)}
+ANIM.pimessen={unter:'Miss nacheinander Teller, Tasse und Rad: zuerst den Durchmesser, dann den Umfang.',init(box){const {gd,pf,pd}=brBox(box);
+  const D=[['Teller',26,82,2,'3,15'],['Tasse',8,25,1,'3,13'],['Rad',70,220,5,'3,14']],cx=175,cy=66,R=50,L=2*Math.PI*R,yB=162;let j=0,k=0,p=1,raf=0;
+  const ruhig=()=>window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function mal(){const [n,d,u,st,q]=D[j],e=p*p*(3-2*p);let s=piDing(n,cx,cy,R);
+    if(k===1)s+=piBand(cx,cy,2*R,d,0,e,st)+(p===1?trTx(cx,cy+27,`d = ${d} cm`,{s:16,c:QF_B}):'');
+    if(k>1)s+=svgL(cx-R,cy,cx+R,cy,QF_B,3)+trTx(cx,cy+22,`d = ${d} cm`,{s:16,c:QF_B});
+    if(k===2)s+=piBand(cx,cy+R,L,u,1/R,e,st);
+    if(k===3)s+=piBand(cx,cy+R+(yB-cy-R)*e,L,u,(1-e)/R,1,st,p===1);
+    if(k===4)s+=piBand(cx,yB,L,u,0,1,st,true);
+    if(k===4||k===3&&p===1)s+=trTx(cx,yB-14,`u = ${u} cm`,{s:16,c:QF_O});
+    if(k===4){const x0=cx-L/2,y=yB+38;for(let i=0;i<3;i++){const f=Math.max(0,Math.min(1,e*3.4-i));if(f>0)s+=svgL(x0+i*2*R+5,y,f1(x0+i*2*R+5+(2*R-10)*f),y,QF_B,7)+(f===1?trTx(x0+(2*i+1)*R,y+20,'d',{s:16,c:QF_B}):'')}if(p===1)s+=svgL(f1(x0+6*R+4),y,f1(x0+L-3),y,QF_R,7)}
+    gd.innerHTML=brSvg(350,226,s,n+['','; das Maßband liegt quer über die Mitte: d = '+d+' cm','; das Maßband liegt rundherum','; das Maßband ist ausgerollt: u = '+u+' cm','; auf den ausgerollten Umfang passt der Durchmesser dreimal und ein kleines Stück'][k]);
+    pf.innerHTML=rT([`${n}`,`d = ${d} cm`,`d = ${d} cm`,`d = ${d} cm, u = ${u} cm`,`[[u | d]] = [[${u} | ${d}]] ≈ ${q}`][k]);
+    pd.textContent=['Wie groß ist der Durchmesser?','Der Durchmesser geht genau durch die Mitte.','Das Maßband liegt einmal rundherum.','Ausgerollt kann man den Umfang ablesen.','Der Durchmesser passt 3-mal hinein, und ein kleines Stück bleibt übrig.'][k];
+    bt.textContent=['▶ 1. Durchmesser messen','▶ 2. Maßband herumlegen','▶ 3. Maßband ausrollen','▶ 4. Vergleichen',`▶ Weiter: ${D[(j+1)%3][0]}`][k]}
+  const bt=animBtn(animCtl(box),'',()=>{cancelAnimationFrame(raf);if(k===4){k=0;j=(j+1)%3;p=1;mal();return}k++;if(ruhig()){p=1;mal();return}p=0;const t0=performance.now(),T=[0,900,1600,1900,1500][k];const f=t=>{if(!box.isConnected)return;p=Math.min(1,Math.max(0,(t-t0)/T));mal();if(p<1)raf=requestAnimationFrame(f)};mal();raf=requestAnimationFrame(f)});bt.classList.add('pri');mal()}};
+/* Ende patch217 */
 
 /* ---------- α, β und γ im Magnetfeld ---------- */
 /* patch85: Strahlenwirkung im Gewebe (Johannes 23.12., 23:47). Gleiche Energiedosis = etwa gleich viele Ionisationen (N = 24):
@@ -33130,7 +33163,7 @@ const BILDER={
  'mb-zylinder':{w:220,h:172,neben:true,mw:230,alt:'Zylinder mit dem Radius r, der Höhe h und der Grundfläche G.',svg:()=>kkBild('zyl')},
  'mb-spitz':{w:320,h:170,neben:true,mw:320,alt:'Links eine Pyramide mit der Grundfläche G und der Höhe h, rechts ein Kegel mit dem Radius r und der Höhe h.',svg:()=>kkBild('spitz')},
  'mb-kugel':{w:200,h:166,neben:true,mw:210,alt:'Kugel mit dem Radius r.',svg:()=>kkBild('kugel')},
- 'mb-koerper':{w:340,h:150,mw:350,mitte:true,alt:'Zylinder: G mal h. Kegel und Pyramide: G mal h durch 3.',svg:()=>kkBild('alle')},
+ 'mb-koerper':{w:340,h:168,mw:350,mitte:true,alt:'Zylinder: G mal h. Kegel und Pyramide: G mal h durch 3.',svg:()=>kkBild('alle')},
  'kk-rohr':{w:220,h:166,alt:'Kreisring: außen der Radius R, innen der Radius r.',svg:()=>kkBild('rohr')},
  'kk-gefaess':{w:220,h:166,alt:'Querschnitt eines Blutgefäßes mit dem Mittelpunkt M, dem Radius r und einem Blutteilchen im Abstand x von M.',svg:()=>kkBild('gefaess')},
  /* Ende patch198 */
@@ -35151,11 +35184,12 @@ const SK_FOTO = {
   unglmal: { k: ['· (−1)'], ms: 200, t: '2 < 5, aber mal (−1) ergibt −2 > −5. Die Reihenfolge dreht sich um.' },
   pythwinkel: { sl: [90], ms: 200, t: 'Beim rechten Winkel gilt 16 + 9 = 25. Bei jedem anderen Winkel stimmt es nicht.' },
   pythbeweis: { ms: 200, t: 'Verschiebt man die vier Dreiecke in zwei Ecken, bleiben statt c² die Flächen a² und b² frei.' },
-  kreisteile: { sl: [24], ms: 200, t: 'Der zerschnittene Kreis wird fast zum Rechteck mit den Seiten r · π und r.' },
+  kreisteile: { sl: [24], ms: 200, t: 'Der blaue und der orange Rand sind je ein halber Umfang. Sie werden zu den langen Seiten.' },
   kegelfuellen: { k: ['▶ Umgießen'], ms: 200, t: 'Eine Kegelfüllung macht den Zylinder zu einem Drittel voll. Drei Füllungen passen genau hinein.' },
   potdurch: { k: ['▶ Kürzen', '▶ Kürzen', '▶ Kürzen'], ms: 200, t: 'Drei Faktoren oben und drei unten werden gekürzt. Oben bleiben 5 − 3 = 2 Faktoren.' },
   potpot: { ms: 200, t: 'Zwei Reihen mit je 3 Faktoren sind 3 · 2 = 6 Faktoren. Darum werden die Hochzahlen multipliziert.' },
   potprodukt: { k: ['▶ Ordnen'], ms: 200, t: 'Geordnet: Die 3 und das x kommen beide zweimal vor.' },
+  pimessen: { k: ['1. Durch', '2. Maß', '3. Maß', '4. Ver'], neben: true, ms: 200, t: 'Der Durchmesser passt gut 3-mal auf den Umfang.' },
   potz: { k: ['▶ Hochzahlen durchgehen'], ms: 9500, t: 'Potenzfunktionen f(x) = xᶻ für z = −2, −1, ½, 1, 2 und 3: Gerade Hochzahl, symmetrisch zur y-Achse; ungerade Hochzahl, symmetrisch zum Ursprung; negative Hochzahl, für x = 0 nicht definiert. Alle Graphen gehen durch (1 | 1).' },
   potab: { k: ['▶ b verändern'], ms: 7800, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
@@ -35425,7 +35459,7 @@ async function skBilder(b) {
   await Promise.all([...b.querySelectorAll('.anim[data-anim]')].map(async el => {
     const n = el.dataset.anim, h = await skFoto(n); if (!el.isConnected) return;
     const nr = el.closest('section')?.querySelector('h2 b')?.textContent || '';
-    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer');
+    const f = document.createElement('figure'); f.className = 'sk-foto' + (h ? '' : ' leer') + (SK_FOTO[n]?.neben ? ' neben' : ''); /* neben: Bild rechts, der folgende Text links */
     f.innerHTML = h + `<figcaption>${h ? richInline(skBildText(n)) + ' ' : ''}<b>▶ Animation in Lumo${nr ? ': ' + nr : ''}</b></figcaption>`; el.replaceWith(f);
   }));
 }

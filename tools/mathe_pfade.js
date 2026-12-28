@@ -1537,7 +1537,7 @@
   "id": "v-m2-kreis",
   "m": 2,
   "v": 3,
-  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
+  "neu": "Fassung 3: Bilder neben den Formeln, Formeln selbst umformen, kürzer. Zeichnungen zu Pool, Dosen, Sandhaufen und Laufbahn. Neu: Seil um die Erde, Umfang mit dem Maßband messen, Kreis zerlegen und Kegel umgießen (Animationen), Umformen nach r und h, eine Aufgabe nach dem Aufgabenpool (Blutgefäß).",
   "titel": "Kreis und Körper",
   "beschr": "Umfang und Fläche des Kreises, Volumen von Zylinder, Pyramide, Kegel und Kugel. Einsetzen, nach r oder h umformen, Änderungen deuten (AG 2.1). Selbsttest auf Maturaniveau. Etwa 75 Minuten.",
   "schritte": [
@@ -1549,12 +1549,12 @@
    {
     "typ": "text",
     "titel": "Der Umfang",
-    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Miss bei drei runden Dingen auch den Umfang u nach:\n\n| | d | [[+]] u | [[++]] [[u | d]] |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> ~ d = 2 · r\n> ~ u = 2 · r · π = d · π\n> ~ A = r² · π\n> r ist der Radius, d der Durchmesser, u der Umfang und A die Fläche.\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
+    "text": "**Wie oft passt der Durchmesser d eines Kreises um den Rand herum?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation pimessen]]\n\n[[Klick]]\n\n| | d | u | [[+]] [[u | d]] |\n| Teller | 26 cm | 82 cm | 3,15 |\n| Tasse | 8 cm | 25 cm | 3,13 |\n| Rad | 70 cm | 220 cm | 3,14 |\n\n[[Klick]]\n\nEs kommt immer ungefähr dieselbe Zahl heraus. Sie heißt **π** (Pi) und ist 3,14159… Du kennst sie schon als irrationale Zahl.\n\n> **Kreis**\n> [[Bild mb-kreis]]\n> Durchmesser (r ist der Radius):\n> ~ d = 2 · r\n> Umfang:\n> ~ u = 2 · r · π = d · π\n> Fläche:\n> ~ A = r² · π\n\n**Wie weit kommt ein Rad mit 70 cm Durchmesser bei 100 Umdrehungen?**\n\n[[Klick]]\n\n~ u = 70 · π ≈ 220 cm = 2,2 m\n\nBei 100 Umdrehungen sind es rund 220 m."
    },
    {
     "typ": "text",
     "titel": "Warum ist die Fläche r² · π?",
-    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so hoch wie der Radius und so lang wie der halbe Umfang:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
+    "text": "**Kann man einen Kreis in ein Rechteck verwandeln?** Zerschneide ihn wie eine Torte.\n\n[[Klick]]\n\n[[Animation kreisteile]]\n\n[[Klick]]\n\nDas Rechteck ist so lang wie der halbe Umfang und so hoch wie der Radius:\n\n~ A = r · π · r = r² · π\n\n[[Klick]]\n\n**Ein Kreis hat 6 cm Durchmesser. Wie groß ist die Fläche?**\n\n[[Klick]]\n\nAchtung, gegeben ist der Durchmesser. Der Radius ist nur 3 cm:\n\n~ A = 3² · π = 9π ≈ 28,3 cm²\n\n**Zwei Tipps:** Rechne möglichst lange mit π und runde erst am Schluss. Und verwechsle die Formeln nicht: Eine Fläche hat cm², also gehört r² dazu."
    },
    {
     "typ": "aufgaben",
@@ -1569,12 +1569,12 @@
    {
     "typ": "text",
     "titel": "Der Zylinder",
-    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
+    "text": "**Wie viel Wasser passt in ein rundes Fass?** Denk an einen Stapel Bierdeckel: Jeder hat dieselbe Fläche.\n\n[[Klick]]\n\n> **Zylinder**\n> [[Bild mb-zylinder]]\n> Volumen:\n> ~ V = G · h = r² · π · h\n> In Worten: Grundfläche mal Höhe. Das gilt auch für jeden Quader und jedes Prisma.\n\n[[Klick]]\n\n[[Bild kk-pool]]\n\n**Ein Pool hat 4 m Durchmesser und ist 1 m tief. Wie viele Liter sind das ungefähr?**\n\n[[Klick]]\n\n~ V = 2² · π · 1 = 4π ≈ 12,6 m³\n\n1 m³ sind 1 000 Liter, also rund 12 600 Liter."
    },
    {
     "typ": "text",
     "titel": "Pyramide, Kegel und Kugel",
-    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> ~ V = [[G · h | 3]]\n> ~ V(Kegel) = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> ~ V = [[4 | 3]] · r³ · π\n> ~ O = 4 · r² · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
+    "text": "**Wie oft kann man einen Kegel in einen Zylinder mit gleicher Grundfläche und Höhe umgießen?** Schätz zuerst.\n\n[[Klick]]\n\n[[Animation kegelfuellen]]\n\n[[Klick]]\n\n> **Pyramide und Kegel**\n> [[Bild mb-spitz]]\n> Volumen der Pyramide:\n> ~ V = [[G · h | 3]]\n> Volumen des Kegels:\n> ~ V = [[r² · π · h | 3]]\n> In Worten: Spitze Körper haben ein Drittel vom Volumen des passenden Zylinders oder Quaders.\n\n[[Klick]]\n\n> **Kugel**\n> [[Bild mb-kugel]]\n> Oberfläche:\n> ~ O = 4 · r² · π\n> Volumen:\n> ~ V = [[4 | 3]] · r³ · π\n\n**Passt in ein Stanitzel (r = 3 cm, h = 12 cm) eine ganze Kugel Eis mit r = 3 cm, wenn sie schmilzt?**\n\n[[Klick]]\n\n| | [[+]] Volumen |\n| Stanitzel | [[3² · π · 12 | 3]] = 36π |\n| Kugel | [[4 | 3]] · 3³ · π = 36π |\n\n[[Klick]]\n\nEs geht sich genau aus."
    },
    {
     "typ": "aufgaben",
@@ -1608,7 +1608,7 @@
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild mb-koerper]]\n\n| Figur | Formel |\n| Kreis: Umfang | u = 2 · r · π |\n| Kreis: Fläche | A = r² · π |\n| Zylinder | V = r² · π · h |\n| Kegel | V = [[r² · π · h | 3]] |\n| Kugel | V = [[4 | 3]] · r³ · π |\n\n**Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.\n\n**Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen."
+    "text": "[[Bild mb-koerper]]\n\n| Figur | Formel |\n| Kreis: Umfang | u = 2 · r · π |\n| Kreis: Fläche | A = r² · π |\n| Zylinder: Volumen | V = r² · π · h |\n| Kegel: Volumen | V = [[r² · π · h | 3]] |\n| Kugel: Oberfläche | O = 4 · r² · π |\n| Kugel: Volumen | V = [[4 | 3]] · r³ · π |\n\n**Einheiten prüfen:** Länge in cm, Fläche in cm², Volumen in cm³. So erkennst du die falsche Formel.\n\n**Typische Fehler:** den Durchmesser statt des Radius einsetzen; r² als 2 · r rechnen; beim Kegel das Drittel vergessen; zu früh runden; beim Umformen nach r die Wurzel vergessen."
    },
    {
     "typ": "aufgaben",
