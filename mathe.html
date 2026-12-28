@@ -2337,12 +2337,12 @@ const BANK=[
  paare:[['85°','spitzer Winkel'],['150°','stumpfer Winkel']],extra:['rechter Winkel','gestreckter Winkel'],
  hint:'Vergleiche mit einem rechten Winkel, also 90°.',
  lsg:'85° ist kleiner als 90°: spitz.\n150° liegt zwischen 90° und 180°: stumpf.'},
-{id:'m1-wi1-schnitt',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Zwei Geraden schneiden sich',text:'Ein Winkel ist 40° groß. Wie groß sind die anderen drei?',bild:'gm-schnitt2',
- formel:true,tab:[['β =','?140','°'],['γ =','?40','°'],['δ =','?140','°']],gen:0,
- fb:['β und 40° ergeben zusammen 180°.','γ liegt gegenüber von 40°.','δ liegt gegenüber von β.'],
- fe:{0:[['50','Nebeneinander sind es zusammen 180°, nicht 90°.'],['320','Nebeneinander sind es zusammen 180°, nicht 360°.'],['40','Gleich groß ist nur der Winkel gegenüber.']],1:[['140','Gegenüberliegende Winkel sind gleich groß.']],2:[['40','δ liegt neben dem Winkel mit 40°.']]},
+{id:'m1-wi1-schnitt',typ:'tabelle',m:1,th:'Geometrische Figuren',stufe:'basis',ti:'Zwei Geraden schneiden sich',text:'Ein Winkel ist 55° groß. Wie groß sind die anderen drei?',bild:'gm-schnitt2',
+ formel:true,tab:[['β =','?125','°'],['γ =','?55','°'],['δ =','?125','°']],gen:0,
+ fb:['β und 55° ergeben zusammen 180°.','γ liegt gegenüber von 55°.','δ liegt gegenüber von β.'],
+ fe:{0:[['35','Nebeneinander sind es zusammen 180°, nicht 90°.'],['305','Nebeneinander sind es zusammen 180°, nicht 360°.'],['55','Gleich groß ist nur der Winkel gegenüber.']],1:[['125','Gegenüberliegende Winkel sind gleich groß.']],2:[['55','δ liegt neben dem Winkel mit 55°.']]},
  hint:'Zwei Winkel nebeneinander sind zusammen ein gestreckter Winkel.',
- lsg:'β = 180° − 40° = 140°\nγ = 40° (gegenüber)\nδ = 140° (gegenüber von β)\nProbe: 40 + 140 + 40 + 140 = 360 ✓'},
+ lsg:'β = 180° − 55° = 125°\nγ = 55° (gegenüber)\nδ = 125° (gegenüber von β)\nProbe: 55 + 125 + 55 + 125 = 360 ✓'},
 {id:'m1-wi1-zeichen',typ:'luecke',m:1,th:'Geometrische Figuren',stufe:'training',ti:'Parallel und normal',text:'g ⊥ h bedeutet, dass g und h {{einen rechten Winkel bilden|überall denselben Abstand haben|gleich lang sind}}. Sind zwei verschiedene Geraden beide normal auf h, dann sind sie zueinander {{parallel|normal|stumpf}}.',
  fb:['Das Zeichen ⊥ sieht selbst wie ein rechter Winkel aus.','Denk an zwei Zaunlatten, die beide senkrecht auf dem Boden stehen.'],
  hint:'Zeichne h waagrecht und zwei Geraden, die im rechten Winkel darauf stehen.',
@@ -12794,7 +12794,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
   "id": "v-m1-winkel",
   "m": 1,
   "v": 2,
-  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
+  "neu": "Fassung 2: Zu jeder Winkelart steht jetzt eine Zeichnung in der Tabelle, auch das Zeichen für den rechten Winkel ist gezeichnet. Parallel und normal haben Bilder, und bei zwei Parallelen sind alle Winkel eingezeichnet. Übungen mit anderen Zahlen. Neu: Punkte im Koordinatensystem, Winkel, parallel und normal, Winkelsumme (Animation), besondere Dreiecke und Vierecke, Höhe.",
   "titel": "Winkel, Dreiecke und Vierecke",
   "beschr": "Koordinatensystem, Winkel, parallel und normal, Winkelsumme, besondere Dreiecke, Höhe, Vierecke (Basis für AG 3 und AG 4). Etwa 60 Minuten.",
   "schritte": [
@@ -12836,7 +12836,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
    {
     "typ": "text",
     "titel": "Besondere Dreiecke",
-    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 40°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 40° = 140°. Sie sind gleich groß, also hat jeder 70°."
+    "text": "> **Drei besondere Dreiecke**\n> [[Bild mb-dreiecke]]\n> | Dreieck | Eigenschaft |\n> | rechtwinkelig | ein Winkel ist 90° |\n> | gleichschenklig | zwei Seiten gleich lang, zwei Winkel gleich groß |\n> | gleichseitig | alle Seiten gleich lang, jeder Winkel 60° |\n\n**Warum hat im gleichseitigen Dreieck jeder Winkel 60°?**\n\n[[Klick]]\n\nAlle drei Winkel sind gleich groß und ergeben zusammen 180°. 180° : 3 = 60°.\n\n**In einem gleichschenkligen Dreieck ist der Winkel an der Spitze 20°. Wie groß sind die beiden anderen?**\n\n[[Klick]]\n\nFür beide zusammen bleiben 180° − 20° = 160°. Sie sind gleich groß, also hat jeder 80°."
    },
    {
     "typ": "text",
@@ -32392,7 +32392,7 @@ function gmKoord(pk){const u=24,ox=128,oy=112,X=x=>ox+x*u,Y=y=>oy-y*u;let s='';f
 function gmBild(a){
   if(a==='koord')return gmKoord([['A',3,2,1],['B',-2,1],['C',-3,-2],['D',2,0]]);
   if(a==='koord2')return gmKoord([['P',1,3],['Q',-2,2],['R',-3,-1],['S',2,-2]]);
-  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],A=[270,22],B=[270,102],C=[30,102],D=[30,22],t=a==='schnitt2'?['40°','β','','δ']:['α','β','α','β'];
+  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],w=a==='schnitt2'?100:120,hh=a==='schnitt2'?52:40,A=[150+w,62-hh],B=[150+w,62+hh],C=[150-w,62+hh],D=[150-w,62-hh],t=a==='schnitt2'?['55°','β','','δ']:['α','β','α','β'];
     return gmBogen(M,A,B,34,t[0],QF_B)+gmBogen(M,B,C,24,t[1],QF_O)+(t[2]||a==='schnitt2'?gmBogen(M,C,D,34,a==='schnitt2'?'γ':t[2],QF_B):'')+gmBogen(M,D,A,24,t[3],QF_O)+svgL(...D,...B,'#333',2.4)+svgL(...C,...A,'#333',2.4)}
   if(a==='stufen'){const k=(x,y)=>{const M=[x,y],R=[x+90,y],L=[x-90,y],O=[x+30,y-45],U=[x-30,y+45];return gmBogen(M,R,O,34,'α',QF_B)+gmBogen(M,O,L,24,'β',QF_O)+gmBogen(M,L,U,34,'α',QF_B)+gmBogen(M,U,R,24,'β',QF_O)};
     return k(130,126)+k(182,48)+gmPz(262,126)+gmPz(262,48)+svgL(15,126,300,126,'#333',2.4)+svgL(15,48,300,48,'#333',2.4)+svgL(102,168,210,6,'#333',2.4)+trTx(30,119,'g',{s:15})+trTx(30,41,'h',{s:15})}
@@ -33043,7 +33043,7 @@ const BILDER={
  'gm-koord':{w:256,h:205,mw:300,alt:'Koordinatensystem mit den Punkten A(3|2), B(−2|1), C(−3|−2) und D(2|0). Von A führen gestrichelte Linien zu den Achsen.',svg:()=>gmBild('koord')},
  'gm-koord2':{w:256,h:205,mw:300,alt:'Koordinatensystem mit vier Punkten. P liegt rechts oben, Q links oben, R links unten, S rechts unten.',svg:()=>gmBild('koord2')},
  'mb-schnitt':{w:300,h:124,mw:300,alt:'Zwei Geraden schneiden sich. Gegenüberliegende Winkel sind gleich groß: zweimal α und zweimal β.',svg:()=>gmBild('schnitt')},
- 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der rechte Winkel ist 40 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 40 Grad.',svg:()=>gmBild('schnitt2')},
+ 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der Winkel rechts ist 55 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 55 Grad.',svg:()=>gmBild('schnitt2')},
  'mb-stufen':{w:310,h:174,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. Beide tragen das Parallelzeichen. An beiden Schnittpunkten entstehen dieselben vier Winkel: zweimal α und zweimal β, jeweils gegenüber.',svg:()=>gmBild('stufen')},
  'gm-par':{w:195,h:68,alt:'Zwei parallele Geraden g und h, beide mit zwei kurzen Schrägstrichen als Parallelzeichen',svg:()=>gmBild('par')},
  'gm-norm':{w:195,h:68,alt:'Zwei Geraden g und h im rechten Winkel, mit dem Zeichen für den rechten Winkel',svg:()=>gmBild('norm')},

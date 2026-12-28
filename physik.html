@@ -10685,7 +10685,7 @@ function gmKoord(pk){const u=24,ox=128,oy=112,X=x=>ox+x*u,Y=y=>oy-y*u;let s='';f
 function gmBild(a){
   if(a==='koord')return gmKoord([['A',3,2,1],['B',-2,1],['C',-3,-2],['D',2,0]]);
   if(a==='koord2')return gmKoord([['P',1,3],['Q',-2,2],['R',-3,-1],['S',2,-2]]);
-  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],A=[270,22],B=[270,102],C=[30,102],D=[30,22],t=a==='schnitt2'?['40°','β','','δ']:['α','β','α','β'];
+  if(a==='schnitt'||a==='schnitt2'){const M=[150,62],w=a==='schnitt2'?100:120,hh=a==='schnitt2'?52:40,A=[150+w,62-hh],B=[150+w,62+hh],C=[150-w,62+hh],D=[150-w,62-hh],t=a==='schnitt2'?['55°','β','','δ']:['α','β','α','β'];
     return gmBogen(M,A,B,34,t[0],QF_B)+gmBogen(M,B,C,24,t[1],QF_O)+(t[2]||a==='schnitt2'?gmBogen(M,C,D,34,a==='schnitt2'?'γ':t[2],QF_B):'')+gmBogen(M,D,A,24,t[3],QF_O)+svgL(...D,...B,'#333',2.4)+svgL(...C,...A,'#333',2.4)}
   if(a==='stufen'){const k=(x,y)=>{const M=[x,y],R=[x+90,y],L=[x-90,y],O=[x+30,y-45],U=[x-30,y+45];return gmBogen(M,R,O,34,'α',QF_B)+gmBogen(M,O,L,24,'β',QF_O)+gmBogen(M,L,U,34,'α',QF_B)+gmBogen(M,U,R,24,'β',QF_O)};
     return k(130,126)+k(182,48)+gmPz(262,126)+gmPz(262,48)+svgL(15,126,300,126,'#333',2.4)+svgL(15,48,300,48,'#333',2.4)+svgL(102,168,210,6,'#333',2.4)+trTx(30,119,'g',{s:15})+trTx(30,41,'h',{s:15})}
@@ -11336,7 +11336,7 @@ const BILDER={
  'gm-koord':{w:256,h:205,mw:300,alt:'Koordinatensystem mit den Punkten A(3|2), B(−2|1), C(−3|−2) und D(2|0). Von A führen gestrichelte Linien zu den Achsen.',svg:()=>gmBild('koord')},
  'gm-koord2':{w:256,h:205,mw:300,alt:'Koordinatensystem mit vier Punkten. P liegt rechts oben, Q links oben, R links unten, S rechts unten.',svg:()=>gmBild('koord2')},
  'mb-schnitt':{w:300,h:124,mw:300,alt:'Zwei Geraden schneiden sich. Gegenüberliegende Winkel sind gleich groß: zweimal α und zweimal β.',svg:()=>gmBild('schnitt')},
- 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der rechte Winkel ist 40 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 40 Grad.',svg:()=>gmBild('schnitt2')},
+ 'gm-schnitt2':{w:300,h:124,alt:'Zwei Geraden schneiden sich. Der Winkel rechts ist 55 Grad, die anderen heißen β, γ und δ. γ liegt gegenüber von 55 Grad.',svg:()=>gmBild('schnitt2')},
  'mb-stufen':{w:310,h:174,mw:310,alt:'Zwei parallele Geraden g und h werden von einer dritten Geraden geschnitten. Beide tragen das Parallelzeichen. An beiden Schnittpunkten entstehen dieselben vier Winkel: zweimal α und zweimal β, jeweils gegenüber.',svg:()=>gmBild('stufen')},
  'gm-par':{w:195,h:68,alt:'Zwei parallele Geraden g und h, beide mit zwei kurzen Schrägstrichen als Parallelzeichen',svg:()=>gmBild('par')},
  'gm-norm':{w:195,h:68,alt:'Zwei Geraden g und h im rechten Winkel, mit dem Zeichen für den rechten Winkel',svg:()=>gmBild('norm')},
