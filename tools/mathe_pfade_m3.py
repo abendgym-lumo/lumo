@@ -863,15 +863,7 @@ Bei Zuordnungen aus dem Alltag hilft die Frage, ob es zu jedem Ausgangswert gena
 | jedem Zeitpunkt eines Tages die Temperatur in Linz | ja, zu jedem Zeitpunkt gibt es genau eine Temperatur |
 | jeder Person ihre Handynummern | nein, manche haben zwei oder keine |
 | jeder Zahl x ihr Quadrat x² | ja, zum Beispiel 3 → 9 und −3 → 9 |
-| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |
-
-[[Klick]]
-
-**Kurz nachgedacht:** Eine Wertetabelle enthält die Wertepaare (1 | 4), (2 | 4), (3 | 7) und (3 | 9). Gehört sie zu einer Funktion?
-
-[[Klick]]
-
-Nein. Zur Stelle 3 gehören zwei verschiedene Werte, 7 und 9. Dass der Wert 4 zweimal vorkommt, ist dagegen erlaubt.""")
+| jeder Zahl die Zahlen, deren Quadrat sie ist | nein, zu 9 gehören 3 und −3 |""")
 
 A('Übung 1: Funktion oder nicht?', ['m3-fg1-zuord', 'm3-fg1-graphen', 'm3-fg1-tabelle'])
 
@@ -881,18 +873,17 @@ T('Darstellungen, Definitionsmenge und Wertemenge', """Die Beet-Funktion A(x) =
 
 [[Bild fk-dw]]
 
-Sinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m².
+Sinnvoll sind Breiten von 0 m bis 10 m. Bei 0 m und bei 10 m ist das Beet nur noch ein Strich mit der Fläche 0. Die Flächen liegen dann zwischen 0 m² und 25 m². Die Definitionsmenge ist also D = [0; 10], die Wertemenge W = [0; 25].
 
 > **Definitionsmenge und Wertemenge**
 > Definitionsmenge D: alle Zahlen x, die man einsetzen darf oder die im Kontext sinnvoll sind.
 > Wertemenge W: alle Funktionswerte, die dabei vorkommen.
-> Beim Beet: D = [0; 10], also 0 ≤ x ≤ 10, und W = [0; 25].
 
 Kurz schreibt man A(x) = x · (10 − x). Ausführlich, mit der Definitionsmenge, heißt es:
 
 ~ A: [0; 10] → ℝ, x ↦ x · (10 − x)
 
-In Maturaaufgaben steht oft „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen.""")
+Oft liest du „Gegeben ist die Funktion f: ℝ → ℝ mit f(x) = …“. Das heißt: Du darfst jede reelle Zahl einsetzen, und die Funktionswerte sind reelle Zahlen.""")
 
 T('Von der Tabelle zum Graphen', """Ein Becher Tee kühlt ab. Jakob misst die Temperatur zu verschiedenen Zeitpunkten:
 
@@ -920,8 +911,6 @@ T('Von der Tabelle zum Graphen', """Ein Becher Tee kühlt ab. Jakob misst die Te
 > Jede Zeile der Tabelle ist ein Punkt des Graphen.
 > In Worten: Der Wert aus der ersten Spalte ist die x-Koordinate, der Wert aus der zweiten Spalte die y-Koordinate.
 
-Umgekehrt liest du aus einem Graphen eine Tabelle ab. Wähle dafür Stellen, an denen der Graph genau durch einen Gitterpunkt geht.
-
 Nicht immer darf man verbinden: Kostet eine Kinokarte 9 €, gibt es für 1, 2, 3, … Karten nur einzelne Punkte, denn 2,5 Karten kann man nicht kaufen.""")
 
 T('Werte ablesen und deuten', """Lena erntet in ihrem Beet Tomaten und verkauft sie am Bauernmarkt um 3 € pro Kilogramm. **Wie kommst du zu einer Formel für den Preis von x kg Tomaten?**
@@ -931,7 +920,6 @@ T('Werte ablesen und deuten', """Lena erntet in ihrem Beet Tomaten und verkauft 
 | Masse | [[+]] Preis |
 | 1 kg | 3 · 1 = 3 € |
 | 2 kg | 3 · 2 = 6 € |
-| 5 kg | 3 · 5 = 15 € |
 | x kg | 3 · x € |
 
 [[Klick]]
@@ -962,16 +950,16 @@ Dabei ist x die Masse in kg und P(x) der Preis in €. **Was kosten 4 kg, und w
 Für 18 € bekommt man 6 kg Tomaten. Am Graphen gehst du von 18 waagrecht hinüber zum Graphen und dann senkrecht hinunter zur x-Achse.
 
 > **Funktionswert und Stelle**
+> [[Bild fk-ablesen-allg]]
 > | gesucht | rechnerisch |
 > | Funktions­wert f(a) | a in die Formel einsetzen |
 > | Stelle x mit f(x) = b | die Gleichung lösen |
 > Deute die Werte immer im Kontext: Was bedeuten x und f(x), mit Einheiten?
 > Ein Wertepaar (a | f(a)) ist ein Punkt des Graphen.
-> [[Bild fk-ablesen-allg]]
 
-**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x). Eine Wertetabelle zeigen beide Programme auch an, im TI-Nspire zum Beispiel in der Graphs-Applikation mit ctrl T.""")
+**Mit Technologie:** In GeoGebra (CAS) definierst du die Funktion mit P(x):=3*x. Dann liefert P(4) den Wert 12 und Löse(P(x)=18) die Lösung {x = 6}. Im TI-Nspire (Calculator) schreibst du Define p(x)=3*x, dann p(4) und solve(p(x)=18,x).""")
 
-A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-punkte', 'm3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-deuten', 'm3-fg2-tanken'])
+A('Übung 2: Tabelle, Graph und Werte', ['m3-fg2-punkte', 'm3-fg2-tabelle', 'm3-fg2-ablesen', 'm3-fg2-tanken'])
 
 T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 
@@ -987,7 +975,7 @@ T('Das Wichtigste auf einen Blick', """[[Bild fk-ueberblick]]
 Deute Werte immer im Kontext: A(3) = 21 heißt „3 m breit, 21 m² groß“, P(4) = 12 heißt „4 kg kosten 12 €“.""")
 
 A('Selbsttest', ['m3-fg-st-funktion', 'm3-fg-st-ablesen', 'm3-fg-st-taxi', 'm3-fg-st-rakete'])
-PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 4, 'neu': 'Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
+PFADE.append({'id': 'v-m3-fkt-grund', 'm': 3, 'v': 5, 'neu': 'Fassung 5: Bilder stehen neben dem Text, Aufgaben zum Temperaturgraphen zusammengefasst, Tanken jetzt von Zahlen zu Buchstaben mit selbst aufgestellter Formel. Fassung 4: Tee-Animation Punkt für Punkt per Klick, neue Übung „Punkte selbst eintragen“, Werte ablesen und deuten jetzt mit dem Tomatenpreis P(x) = 3 · x (ohne quadratische Gleichung), nur noch Grundbegriffe: Funktionstypen und Formeln mit mehreren Größen stehen jetzt im Lernpfad „Potenzfunktionen“. Fassung 3: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 2: Aufgaben zu Formeln mit mehreren Größen auch der Grundkompetenz FA 1.8 zugeordnet. Fassung 1: Gartenbeet mit 20 m Zaun (Animation), Funktionsbegriff mit Pfeildiagramm, Funktion am Graphen erkennen, Definitions- und Wertemenge, Tabelle und Graph (Animation Tee), Werte ablesen und deuten, Formeln als Funktionen.',
               'titel': 'Funktionen: Grundlagen',
               'beschr': 'Lena steckt mit 20\xa0m Zaun ein Beet ab: Was eine Funktion ist (Pfeildiagramm, senkrechte Geraden), Definitions- und Wertemenge, Wechsel zwischen Tabelle und Graph (Punkte selbst eintragen), Werte(paare) ablesen und im Kontext deuten (FA 1.1, FA 1.3, FA 1.4). Etwa 40 Minuten.',
               'schritte': _s})
