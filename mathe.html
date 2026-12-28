@@ -5636,13 +5636,13 @@ const BANK=[
  hint:'Setz x = 1 und x = 2 ein und vergleiche.',
  lsg:'[[12 | x]]: f(1) = 12, f(2) = 6, also halbiert.\n12 · x: f(1) = 12, f(2) = 24, also verdoppelt.\nGeviertelt würde f(x) bei 12 : x².'},
 /* Übung 3: Anwendungen */
-{id:'m3-ip3-spritze',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Luftpumpe',
- text:'In einer Luftpumpe sind 120 cm³ Luft mit dem Druck 1 bar eingeschlossen. Die Öffnung wird zugehalten und der Kolben langsam hineingedrückt. Die Temperatur bleibt gleich, also ist p · V konstant.',teile:[
+{id:'m3-ip3-spritze',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Gesetz von Boyle und Mariotte',
+ text:'In einer Luftpumpe sind 120 cm³ Luft mit dem Druck 1 bar eingeschlossen. Die Öffnung wird zugehalten und der Kolben langsam hineingedrückt. Bei gleicher Temperatur ist der Druck p indirekt proportional zum Volumen V (Gesetz von Boyle und Mariotte).',teile:[
  {typ:'mc',text:'Welche Formel beschreibt den Druck p (in bar) in Abhängigkeit vom Volumen V (in cm³)?',opts:['p(V) = [[120 | V]]','p(V) = 120 · V','p(V) = 120 − V','p(V) = [[V | 120]]'],
   fb:['','Dann würde der Druck mit dem Volumen steigen.','Das ist linear: p · V wäre dabei nicht konstant.','Für V = 120 ergibt das 1 bar, für V = 60 aber 0,5 bar statt 2 bar.'],pkt:1,lsg:'p · V = 1 · 120 = 120, also p(V) = [[120 | V]].'},
  {text:'Wie groß ist der Druck bei 40 cm³ (in bar)?',f:'3',u:'',tol:0.001,pkt:1,lsg:'p(40) = [[120 | 40]] = 3 bar',err:[['0.33','Das ist 40 : 120. Richtig ist 120 : 40 = 3.']]},
- {text:'Auf welches Volumen muss die Luft zusammengedrückt werden, damit der Druck 1,5 bar beträgt (in cm³)?',f:'80',u:'',tol:0.001,pkt:1,lsg:'[[120 | V]] = 1,5, also V = [[120 | 1,5]] = 80 cm³',err:[['180','Mehr Druck heißt weniger Volumen: V = 120 : 1,5 = 80.']]}],
- hint:'p · V = 1 · 120 bleibt gleich.'},
+ {text:'Auf welches Volumen muss die Luft zusammengedrückt werden, damit der Druck 1,5 bar beträgt (in cm³)?',f:'80',u:'',tol:0.001,pkt:1,lsg:'[[120 | V]] = 1,5 | · V\n120 = 1,5 · V | : 1,5\nV = 80 cm³',err:[['180','Mehr Druck heißt weniger Volumen: V = 120 : 1,5 = 80.']]}],
+ hint:'Ansatz: p(V) = [[c | V]]. Setz das bekannte Paar ein: 120 cm³, 1 bar.'},
 {id:'m3-ip3-pumpen',typ:'teile',m:3,th:'Indirekte Proportionalität',stufe:'training',gk:'FA 3.4',ti:'Pumpen',
  text:'Ein Schwimmbecken wird mit gleich starken Pumpen leer gepumpt. Mit 3 Pumpen dauert es 8 Stunden.',teile:[
  {text:'Wie lange dauert es mit 4 Pumpen (in h)?',f:'6',u:'',tol:0.001,pkt:1,lsg:'Ansatz: t(n) = [[c | n]]\nBekannt ist t(3) = 8:\n[[c | 3]] = 8 | · 3\nc = 24, also t(n) = [[24 | n]]\nt(4) = [[24 | 4]] = 6 h',err:[['10.67','Mehr Pumpen brauchen weniger Zeit: 24 : 4 = 6.'],['7','Eine Pumpe mehr spart nicht genau 1 Stunde: 3 · 8 = 4 · t ergibt t = 6.']]},
