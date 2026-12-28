@@ -516,6 +516,7 @@ body.skript-an>*:not(#skript){display:none!important}
   html,body{background:#fff!important}
 }
 #skBlatt .ttab.tform tr:has(.tbw){margin:0}#skBlatt .ttab.tform tr:has(.tbw) td{padding:6px 2px 0}
+#skBlatt .ttab .leer.lt{min-width:11em}
 
 /* Bereich „Start & Infos“, siehe tools/infos.js */
 .inf{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-bottom:22px;padding:14px 18px}
@@ -11426,7 +11427,7 @@ const BILDER={
  'eh-wuerfel':{w:300,h:214,alt:'Ein Würfel mit 10 dm Kantenlänge ist in 10 mal 10 mal 10 kleine Würfel zerlegt. Einer davon ist 1 dm³ groß.',svg:()=>m2Bild('wuerfel')},
  'mb-wurzel':{w:290,h:146,mw:300,alt:'Quadrat mit der Fläche A und der Seitenlänge Wurzel aus A.',svg:()=>m2Bild('wurzel')},
  'mb-wurzel3':{w:270,h:172,mw:280,alt:'Würfel mit dem Volumen V und der Kantenlänge dritte Wurzel aus V.',svg:()=>m2Bild('kante')},
- 'mb-rk':{w:340,h:200,mw:350,alt:'Fünf ineinander liegende Felder: ganz innen ℕ, darum ℤ, dann ℚ, dann ℝ mit Wurzel 2 und Pi, ganz außen ℂ mit i.',svg:()=>m2Bild('rk')},
+ 'mb-rk':{w:340,h:200,mw:350,alt:'Fünf ineinander liegende Felder: ganz innen ℕ, darum ℤ, dann ℚ, dann ℝ mit Wurzel 2 und Pi, ganz außen ℂ mit Wurzeln aus negativen Zahlen.',svg:()=>m2Bild('rk')},
  'rk-gerade':{w:350,h:122,mitte:true,alt:'Zahlengerade von −4 bis 4. Rational: −3,5 und 0,5. Irrational: −Wurzel 5, Wurzel 2 und Pi.',svg:()=>m2Bild('gerade')},
  'rk-ebene':{w:304,h:200,alt:'Zahlenebene: waagrecht die reellen Zahlen, senkrecht die Vielfachen von i. Der Punkt z liegt 3 nach rechts und 2 nach oben.',svg:()=>m2Bild('ebene')},
  /* Ende patch193 */
@@ -13659,7 +13660,7 @@ function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
   /* Tabelle ohne Diagramm: Platz daneben statt darunter */
-  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I)}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, () => '<div class="leer"></div>')}${skPlatz(t)}</div>`;
+  if (t.typ === 'tabelle' && !t.graph) return `<div>${tT(t, I).replace(/ ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g, '')}</div>${t.bild && typeof bildTaskHTML === 'function' ? bildTaskHTML(t.bild) : ''}<div class="sk-tab">${tbTab(t, I, c => /^\?T:/.test(c) && c.length > 13 ? '<div class="leer lt"></div>' : '<div class="leer"></div>')}${skPlatz(t)}</div>`;
   /* Einordnen: Zahlen in Kärtchen, Tabelle zum Hineinschreiben, daneben nur ein schmales Notizfeld */
   if (t.typ === 'einordnen') return `<div>${tT(t, I)}</div>${graphHTML(t, I)}${einKarten(t, I)}<div class="sk-hin">${skDu(einPaperT(t))}</div><div class="sk-tab sk-ein"><div>${einSpalten(t, '22mm')}</div>${skPlatz(t)}</div>`;
   const h = t.typ === 'mc' ? skMc(t, I) : t.typ === 'zuord' ? skZuord(t, I) : t.typ === 'luecke' ? `<div>${rT(esc(lkPaper(t, I)))}</div><div class="sk-hin">Unterstreiche jeweils das Richtige.</div>${graphHTML(t, I)}` : skDu(paperQ0(t, I));
