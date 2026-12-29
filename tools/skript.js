@@ -120,7 +120,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte|Halbwertszeit$|Verdopplungszeit$)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -173,6 +173,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');

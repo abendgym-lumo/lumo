@@ -7246,9 +7246,16 @@ const BANK=[
  fb:['0,5³ = 0,125 = 12,5 %','0,5⁴ = 0,0625 = 6,25 %'],
  hint:'Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ vorhanden.',
  lsg:'Nach 3 Halbwertszeiten: 0,5³ = 0,125, also 12,5 %.\n6,25 % = 0,0625 = 0,5⁴: nach 4 Halbwertszeiten.'},
+{id:'m4-ex2-start',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Wie viele waren es am Anfang?',text:'Fruchtfliegen vermehren sich exponentiell. Ihre Anzahl verdoppelt sich alle 3 Tage. Nach 12 Tagen sind es 800 Fliegen. Wie oft hat sich die Anzahl in 12 Tagen verdoppelt? Berechne den Anfangswert c und die Anzahl nach 6 Tagen.',
+ formel:true,tab:[['Verdopplungen =','?4'],['N(12) = c · 2⁴ =','?800'],['c =','?50'],['N(6) =','?200']],gen:0,
+ fol:{3:'c2*4'},
+ fb:['12 : 3','Nach 12 Tagen sind es 800 Fliegen.','800 : 2⁴','6 Tage sind 2 Verdopplungszeiten: c · 2²'],
+ fe:{2:[['200','800 : 4 ist nicht richtig: Viermal halbieren heißt durch 2⁴ = 16 dividieren.'],['12800','Du hast mit 2⁴ multipliziert. Zurück zum Anfang heißt durch 2⁴ dividieren.']],3:[['400','6 Tage ist die halbe Zeit, aber nicht die halbe Anzahl. Es sind zwei Verdopplungszeiten zurück: 800 : 4 = 200.']]},
+ hint:'Der Anfangswert ist unbekannt, er heißt c. Wie oft hat er sich in 12 Tagen verdoppelt?',
+ lsg:'12 : 3 = 4 Verdopplungszeiten\nN(12) = c · 2⁴ = 800 | : 16\nc = 50\nN(6) = 50 · 2² = 200'},
 {id:'m4-ex2-faktor',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.3, FA 5.5',ti:'Faktor aus τ',
  text:'Bestimme den Faktor a pro Zeiteinheit. Runde a auf vier Nachkommastellen.',teile:[
- {text:'Eine Größe hat die Halbwertszeit 6 Jahre. Wie groß ist der Faktor a pro Jahr?',f:'0.8909',u:'',tol:0.0002,pkt:1,lsg:'a⁶ = 0,5\na = ⁶√0,5 ≈ 0,8909',err:[['0.89','Fast: Gib a auf vier Nachkommastellen an, a ≈ 0,8909. Mit 0,89 werden weitere Ergebnisse ungenau.'],['0.9167','Das ist 1 − 0,5 : 6. Richtig ist a⁶ = 0,5, also a = ⁶√0,5 ≈ 0,8909.'],['0.0833','Das ist 0,5 : 6. Richtig ist a⁶ = 0,5, also a = ⁶√0,5 ≈ 0,8909.']]},
+ {text:'Eine Größe hat die Halbwertszeit 6 Jahre. Wie groß ist der Faktor a pro Jahr?',f:'0.8909',u:'',tol:0.0002,pkt:1,lsg:'f(6) = c · a⁶ = 0,5 · c | : c\na⁶ = 0,5\na = ⁶√0,5 ≈ 0,8909',err:[['0.89','Fast: Gib a auf vier Nachkommastellen an, a ≈ 0,8909. Mit 0,89 werden weitere Ergebnisse ungenau.'],['0.9167','Das ist 1 − 0,5 : 6. Richtig ist a⁶ = 0,5, also a = ⁶√0,5 ≈ 0,8909.'],['0.0833','Das ist 0,5 : 6. Richtig ist a⁶ = 0,5, also a = ⁶√0,5 ≈ 0,8909.']]},
  {text:'Um wie viel Prozent nimmt diese Größe pro Jahr ab? Runde auf eine Nachkommastelle.',f:'10.9',u:'',tol:0.005,pkt:1,lsg:'1 − 0,8909 = 0,1091\nDie Größe nimmt pro Jahr um etwa 10,9 % ab.',err:[['8.3','50 % : 6 ≈ 8,3 % ist falsch: Pro Jahr wird mit 0,8909 multipliziert, also eine Abnahme um 10,9 %.'],['89.1','Auf 89,1 % sinkt die Größe pro Jahr. Gefragt ist, um wie viel Prozent: 10,9 %.']]},
  {text:'Eine andere Größe hat die Verdopplungszeit 4 Tage. Wie groß ist der Faktor a pro Tag?',f:'1.1892',u:'',tol:0.0002,pkt:1,lsg:'a⁴ = 2\na = ⁴√2 ≈ 1,1892, also ein Wachstum um 18,92 % pro Tag',err:[['1.19','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,1892.'],['1.25','Das ist 1 + 100 % : 4. Richtig ist a⁴ = 2, also a = ⁴√2 ≈ 1,1892.'],['0.5','2 : 4 = 0,5 ist kein Faktor für Wachstum. Richtig ist a⁴ = 2.']]}],
  hint:'In der Zeit τ wird τ-mal mit a multipliziert: a^τ = 0,5 bzw. a^τ = 2.'},
@@ -7258,11 +7265,15 @@ const BANK=[
  fe:{1:[['2000','2 Stunden sind 4 Verdopplungszeiten, nicht 2: 500 · 2⁴ = 8 000.']],2:[['5000','Nicht 500 · 10: Zehnmal verdoppeln heißt · 2¹⁰ = · 1 024, also 512 000.'],['16000','5 Stunden sind 10 Verdopplungszeiten zu je 30 Minuten: 500 · 2¹⁰ = 512 000.']]},
  hint:'Wie viele Verdopplungszeiten zu je 30 Minuten liegen zwischen 12 Uhr und der gesuchten Uhrzeit?',
  lsg:'11 Uhr: 2 Verdopplungszeiten zurück, 500 : 2² = 125\n14 Uhr: 4 Verdopplungszeiten, 500 · 2⁴ = 8 000\n17 Uhr: 10 Verdopplungszeiten, 500 · 2¹⁰ = 512 000'},
-{id:'m4-ex2-deuten',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Medikament',text:'Ein Medikament wird im Körper exponentiell abgebaut, seine Halbwertszeit beträgt 6 Stunden. Welche Aussage ist richtig?',
+{id:'m4-ex2-deuten',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Medikament',text:'Ein Medikament wird im Körper exponentiell abgebaut, seine Halbwertszeit beträgt 6 Stunden. Welche Aussage ist richtig?',
  opts:['Nach 12 Stunden ist noch ein Viertel der Anfangsmenge im Körper.','Nach 12 Stunden ist das Medikament vollständig abgebaut.','Pro Stunde wird ein Sechstel der Anfangsmenge abgebaut.','Nach 3 Stunden ist noch ein Viertel der Anfangsmenge im Körper.','Nach 18 Stunden ist noch ein Sechstel der Anfangsmenge im Körper.'],
  fb:['','Die zweite Halbwertszeit halbiert nur den Rest: Nach 12 Stunden ist noch ein Viertel da.','Das wäre ein linearer Abbau. Exponentiell wird pro Stunde mit demselben Faktor multipliziert.','Nach 3 Stunden ist noch mehr als die Hälfte da, denn die Hälfte ist erst nach 6 Stunden erreicht.','18 Stunden sind 3 Halbwertszeiten: Es ist noch ein Achtel da.'],
  hint:'Wie viele Halbwertszeiten sind 12 Stunden? Welcher Anteil bleibt dann?',
  lsg:'12 Stunden = 2 Halbwertszeiten: 0,5² = 0,25, also noch ein Viertel.\n18 Stunden = 3 Halbwertszeiten: noch ein Achtel.'},
+{id:'m4-ex2-param',typ:'luecke',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.5',ti:'Von Zahlen zu Buchstaben',text:'Eine Größe f(t) = c · aᵗ hat die Halbwertszeit 8. Dann gilt {{a⁸ = 0,5|8 · a = 0,5|a = 0,5⁸}}. Allgemein gilt bei der Halbwertszeit τ: Nach der Zeit 3τ ist der Funktionswert {{0,125 · c|c : 3|c : 6}}.',
+ fb:['In der Zeit 8 wird achtmal mit a multipliziert, und die Hälfte bleibt übrig.','3τ heißt dreimal halbieren: 0,5³ = 0,125.'],
+ hint:'Wie oft wird in der Zeit 8 mit a multipliziert? Wie oft wird in der Zeit 3τ halbiert?',
+ lsg:'f(8) = c · a⁸ = 0,5 · c, also a⁸ = 0,5\nf(3τ) = c · 0,5³ = 0,125 · c'},
 {id:'m4-ex2-graph',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.2, FA 5.5',ti:'Halbwertszeit ablesen',text:'Abgebildet ist die Masse eines radioaktiven Stoffs abhängig von der Zeit. Lies den Anfangswert und die Halbwertszeit ab. Wie viel Gramm sind nach 12 Tagen noch vorhanden?',bild:'ex2-t-tau',lsgSkizze:{bild:'ex2-lsg-t-tau'},
  formel:true,tab:[['Anfangswert in g:','?80'],['Halbwertszeit in Tagen:','?3'],['Masse nach 12 Tagen in g:','?5']],gen:0,
  fol:{2:'c0*0.5^(12/c1)'},
@@ -7272,7 +7283,7 @@ const BANK=[
  lsg:'Anfangswert 80 g\n80 : 2 = 40: Der Graph erreicht 40 g bei t = 3, also τ = 3 Tage (Kontrolle: bei t = 6 sind es 20 g).\n12 Tage = 4 Halbwertszeiten: 80 · 0,5⁴ = 5 g'},
 {id:'m4-ex2-gewachsen',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.3',ti:'Preis in 10 Jahren',
  text:'Der Preis eines Produkts ist in 10 Jahren um 50 % gestiegen. Nimm exponentielles Wachstum an.',teile:[
- {text:'Wie groß ist der Faktor a pro Jahr? Runde auf vier Nachkommastellen.',f:'1.0414',u:'',tol:0.0002,pkt:1,lsg:'Um 50 % gestiegen: auf das 1,5-Fache.\na¹⁰ = 1,5\na = ¹⁰√1,5 ≈ 1,0414',err:[['1.04','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,0414. Mit 1,04 wären es 4 % statt 4,14 % pro Jahr.'],['1.05','50 % : 10 = 5 % ist falsch: Mit 1,05 wäre der Preis in 10 Jahren auf 1,05¹⁰ ≈ 1,63 gestiegen. Richtig: a = ¹⁰√1,5 ≈ 1,0414.']]},
+ {text:'Wie groß ist der Faktor a pro Jahr? Runde auf vier Nachkommastellen.',f:'1.0414',u:'',tol:0.0002,pkt:1,lsg:'Der alte Preis heißt c. Um 50 % gestiegen: auf das 1,5-Fache.\nP(10) = c · a¹⁰ = 1,5 · c | : c\na¹⁰ = 1,5\na = ¹⁰√1,5 ≈ 1,0414',err:[['1.04','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,0414. Mit 1,04 wären es 4 % statt 4,14 % pro Jahr.'],['1.05','50 % : 10 = 5 % ist falsch: Mit 1,05 wäre der Preis in 10 Jahren auf 1,05¹⁰ ≈ 1,63 gestiegen. Richtig: a = ¹⁰√1,5 ≈ 1,0414.']]},
  {text:'Um wie viel Prozent ist der Preis pro Jahr gestiegen? Runde auf zwei Nachkommastellen.',f:'4.14',u:'',tol:0.003,pkt:1,lsg:'a ≈ 1,0414: Der Preis ist pro Jahr um etwa 4,14 % gestiegen.',err:[['5','50 % : 10 = 5 % ist falsch. Mit 5 % pro Jahr wären es nach 10 Jahren 63 % mehr.']]}],
  hint:'Um 50 % gestiegen heißt auf das 1,5-Fache. In 10 Jahren wird zehnmal mit a multipliziert.'},
 {id:'m4-ex2-zweiwerte',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Aus zwei Werten',text:'Für eine Exponentialfunktion f(x) = c · aˣ gilt f(1) = 6 und f(4) = 48. Berechne a, c und f(6).',
@@ -7282,14 +7293,14 @@ const BANK=[
  fe:{0:[['8','8 ist a³, der Faktor für drei Schritte: a = ³√8 = 2.'],['14','Nicht (48 − 6) : 3: Exponentiell wird multipliziert, a³ = 48 : 6 = 8, also a = 2.']]},
  hint:'Von x = 1 bis x = 4 sind es drei Schritte, also wird dreimal mit a multipliziert.',
  lsg:'a³ = 48 : 6 = 8, also a = 2\nc = 6 : 2 = 3\nf(x) = 3 · 2ˣ, f(6) = 3 · 64 = 192'},
-{id:'m4-ex2-fehler',typ:'mc',m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Welche Rechnung?',text:'Der Wert einer Aktie ist in 4 Jahren um insgesamt 20 % gesunken. Nimm eine exponentielle Abnahme an. Mit welcher Rechnung erhält man den Faktor a pro Jahr?',
+{id:'m4-ex2-fehler',typ:'mc',nurTest:true,m:4,th:'Exponentialfunktionen',stufe:'matura',format:'typ1',gk:'FA 5.3',ti:'Welche Rechnung?',text:'Der Wert einer Aktie ist in 4 Jahren um insgesamt 20 % gesunken. Nimm eine exponentielle Abnahme an. Mit welcher Rechnung erhält man den Faktor a pro Jahr?',
  opts:['a = ⁴√0,8','a = 1 − 0,2 : 4','a = ⁴√0,2','a = 0,8 : 4','a = 0,8⁴'],
  fb:['','Das verteilt die 20 % gleichmäßig auf die Jahre. Exponentiell muss a⁴ = 0,8 gelten.','Gesunken um 20 % heißt: 80 % bleiben. Es gilt a⁴ = 0,8, nicht 0,2.','In 4 Jahren wird viermal mit a multipliziert, nicht durch 4 dividiert: a⁴ = 0,8.','0,8⁴ wäre der Faktor für 16 Jahre, wenn der Wert alle 4 Jahre um 20 % sinkt.'],
  hint:'Um 20 % gesunken: Welcher Anteil bleibt? In 4 Jahren wird viermal mit a multipliziert.',
  lsg:'Um 20 % gesunken: auf 80 %, q = 0,8.\na⁴ = 0,8, also a = ⁴√0,8 ≈ 0,9457 (pro Jahr etwa −5,4 %).'},
 {id:'m4-ex2-steinbock',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.3',ti:'Steinböcke',
  text:'In einem Schutzgebiet wurden im Jahr 2020 genau 120 Steinböcke gezählt, im Jahr 2024 waren es 175. Nimm exponentielles Wachstum an und wähle t = 0 für das Jahr 2020 (t in Jahren).',teile:[
- {text:'Wie groß ist der Faktor a pro Jahr? Runde auf vier Nachkommastellen.',f:'1.0989',u:'',tol:0.0002,pkt:1,lsg:'Von 2020 bis 2024 sind es 4 Jahre:\na⁴ = 175 : 120 ≈ 1,4583\na = ⁴√1,4583 ≈ 1,0989',err:[['1.1','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,0989. Mit 1,1 wird die Vorhersage in b) ungenau.'],['1.4583','1,4583 ist der Faktor für 4 Jahre. Pro Jahr: a = ⁴√1,4583 ≈ 1,0989.'],['1.1146','Das ist 1 + 0,4583 : 4. Richtig: a⁴ = 1,4583, a = ⁴√1,4583 ≈ 1,0989.']]},
+ {text:'Wie groß ist der Faktor a pro Jahr? Runde auf vier Nachkommastellen.',f:'1.0989',u:'',tol:0.0002,pkt:1,lsg:'2024 ist t = 4:\nN(4) = 120 · a⁴ = 175 | : 120\na⁴ = 175 : 120 ≈ 1,4583\na = ⁴√1,4583 ≈ 1,0989',err:[['1.1','Fast: Gib a auf vier Nachkommastellen an, a ≈ 1,0989. Mit 1,1 wird die Vorhersage in b) ungenau.'],['1.4583','1,4583 ist der Faktor für 4 Jahre. Pro Jahr: a = ⁴√1,4583 ≈ 1,0989.'],['1.1146','Das ist 1 + 0,4583 : 4. Richtig: a⁴ = 1,4583, a = ⁴√1,4583 ≈ 1,0989.']]},
  {text:'Wie viele Steinböcke sagt das Modell für 2030 voraus? Runde auf eine ganze Zahl.',f:'308',u:'',tol:0.004,pkt:1,lsg:'2030 ist t = 10:\nN(10) = 120 · 1,0989¹⁰ ≈ 308\nDas Modell sagt etwa 308 Steinböcke voraus.',err:[['258','Das wäre ein lineares Wachstum mit 13,75 Tieren pro Jahr. Exponentiell: 120 · 1,0989¹⁰ ≈ 308.']]},
  {typ:'mc',text:'Warum ist diese Vorhersage unsicher?',opts:['Das Schutzgebiet bietet nur Platz und Futter für eine begrenzte Zahl von Tieren.','Exponentialfunktionen sind nur für ganze Zahlen t definiert.','Aus zwei Werten kann man a nicht bestimmen.','Ein Faktor a > 1 bedeutet, dass die Zahl irgendwann wieder sinkt.','Das Modell gilt nur, wenn t negativ ist.'],fb:['','Exponentialfunktionen sind für alle reellen t definiert.','Aus zwei Werten kann man a sehr wohl bestimmen, wie in a).','Mit a > 1 wächst die Zahl immer weiter, ohne Grenze.','Das Modell wurde gerade für positive t aufgestellt.'],pkt:1,lsg:'Exponentielles Wachstum geht immer weiter. In Wirklichkeit begrenzen Platz und Futter die Zahl der Tiere, das Wachstum wird langsamer.'}],
  hint:'Abstand der Jahre: 4. Quotient der Werte: a⁴ = 175 : 120.'},
@@ -7307,6 +7318,12 @@ const BANK=[
  fb:['Um 75 % gesunken: 25 % bleiben, also ein Viertel.','Ein Viertel heißt zweimal halbiert: 2 Halbwertszeiten in 12 Jahren, also τ = 6 Jahre.'],
  hint:'Wie oft muss man halbieren, um auf ein Viertel zu kommen?',
  lsg:'Um 75 % gesunken: auf 25 % = ein Viertel = 0,5².\n2 Halbwertszeiten in 12 Jahren: τ = 6 Jahre.'},
+{id:'m4-ex2-st-start',typ:'tabelle',m:4,th:'Exponentialfunktionen',stufe:'training',gk:'FA 5.1, FA 5.5',ti:'Iod-131 am Anfang',text:'Iod-131 hat eine Halbwertszeit von 8 Tagen. Nach 24 Tagen sind von einer Probe noch 5 mg da. Wie viel mg waren es am Anfang?',
+ formel:true,tab:[['m(24) = c · 0,5³ =','?5'],['c =','?40']],gen:0,
+ fb:['Nach 24 Tagen sind noch 5 mg da.','5 : 0,5³'],
+ fe:{1:[['15','Dreimal verdoppeln heißt mal 2³ = 8, nicht mal 3.'],['0.625','Du hast weiter halbiert. Zurück zum Anfang heißt durch 0,5³ dividieren.'],['20','Das ist nur zweimal zurück. 24 Tage sind 3 Halbwertszeiten.'],['30','Dreimal verdoppeln heißt mal 2³ = 8, nicht mal 6.']]},
+ hint:'24 Tage sind 3 Halbwertszeiten.',
+ lsg:'24 : 8 = 3 Halbwertszeiten\nm(24) = c · 0,5³ = 5 | : 0,125\nc = 40\nAm Anfang waren es 40 mg.'},
 {id:'m4-ex2-st-luftdruck',typ:'teile',m:4,th:'Exponentialfunktionen',stufe:'training',format:'typ2',gk:'FA 5.3, FA 5.5',ti:'Luftdruck (Typ 2)',
  text:'Der Luftdruck nimmt mit der Höhe ab. Vereinfachtes Modell: Auf Meereshöhe beträgt er 1 013 hPa, und er halbiert sich alle 5,5 km Höhe (x in km über dem Meer, p(x) in hPa).',teile:[
  {text:'Wie groß ist der Luftdruck in 11 km Höhe, der Flughöhe vieler Flugzeuge? Runde auf ganze hPa.',f:'253',u:'',tol:0.004,pkt:1,lsg:'11 km = 2 Halbwertshöhen: 1 013 · 0,5² ≈ 253 hPa',err:[['0','Nach zwei Halbierungen ist nicht alles weg: 1 013 · 0,25 ≈ 253 hPa.'],['506.5','Das ist nur einmal halbiert. 11 km sind 2 · 5,5 km: 1 013 : 4 ≈ 253 hPa.']]},
@@ -16049,56 +16066,56 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
  {
   "id": "v-m4-ex-halbwert",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
+  "v": 3,
+  "neu": "Fassung 3: Tabellen mit Pfeilen, zuerst das Zahlenbeispiel und dann allgemein, mehr Aufgaben ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
   "titel": "Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen",
-  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien), nach n Halbwertszeiten 0,5ⁿ, Faktor a aus τ (a = ⁵√0,5), Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ und aus zwei Werten (Tabelle zurückrechnen oder zwei Gleichungen dividieren), mit GeoGebra und TI-Nspire (FA 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien) in Tabelle und Graph, Faktor a aus τ, zuerst mit Zahlen und dann allgemein, Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ ohne Anfangswert (FA 5.3, 5.5). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf landet ungefähr die Hälfte mit dem Gesicht nach oben. Es bleibt also jedes Mal ungefähr die Hälfte übrig:\n\n| Würfe | übrig (ungefähr) |\n| 0 | 128 |\n| 1 | 64 |\n| 2 | 32 |\n| 3 | 16 |\n| ⋮ | ⋮ |\n| 7 | 1 |\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine, denn 128 · 0,5⁷ = 1. Die Anzahl halbiert sich bei jedem Wurf: Die **Halbwertszeit** beträgt 1 Wurf. Beim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab.\n\nIn diesem Lernpfad lernst du Halbwertszeit und Verdopplungszeit kennen und bestimmst den Faktor a aus Angaben wie „in 15 Jahren um 30 % gewachsen“."
+    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf bleibt ungefähr die Hälfte übrig:\n\n[[Bild ex2-tab-linsen]]\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine.\n\nBeim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab."
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit",
-    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Vereinfacht gilt: Der Körper baut das Koffein so ab, dass sich die Menge alle 5 Stunden halbiert. **Wie viel Koffein ist nach 10 und nach 15 Stunden noch im Körper? Wer um 14 Uhr Kaffee trinkt: Wie viel ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\n| Zeit seit dem Kaffee | [[+]] Koffein |\n| 0 h | 100 mg |\n| 5 h | 50 mg |\n| 10 h | 25 mg |\n| 15 h | 12,5 mg |\n\n[[Klick]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden, also 2 Halbwertszeiten. Ein Viertel ist noch da: 25 mg.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da: nach 2 Halbwertszeiten ein Viertel, nach 3 ein Achtel.\n\nStatt τ (griechisch „tau“) schreibt man oft auch T oder T½.\n\n**Kurz nachgedacht:** Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist: 100 mg → 50 mg → 25 mg. Eine exponentiell abnehmende Größe wird nie ganz null, ihr Graph kommt der Zeitachse nur immer näher."
+    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Die Menge halbiert sich ungefähr alle 5 Stunden. **Lena trinkt um 14 Uhr Kaffee. Wie viel Koffein ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffein]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden. Die Menge wird also zweimal halbiert:\n\n~ K(10) = 100 · 0,5² = 25\n\nUm Mitternacht sind noch 25 mg da, ein Viertel.\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\nDie 5 Stunden heißen **Halbwertszeit**. Man schreibt dafür τ (griechisch „tau“), manchmal auch T.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da.\n\n**Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist. Null wird die Menge nie, der Graph kommt der Zeitachse nur immer näher."
    },
    {
     "typ": "text",
     "titel": "Verdopplungszeit",
-    "text": "Bakterien vermehren sich unter guten Bedingungen sehr schnell: Manche Arten teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten: 1 000 · 2³ = 8 000. 2 Stunden sind 6 Verdopplungszeiten: 1 000 · 2⁶ = 64 000.\n\n250 ist ein Viertel von 1 000. Zwei Verdopplungszeiten früher, also 40 Minuten vorher, waren es 250 Bakterien.\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen.\n\n| Zeit | [[+]] Faktor |\n| τ | · 2 |\n| 2 τ | · 4 |\n| 3 τ | · 8 |\n| 10 τ | · 1 024 |\n\n[[Klick]]\n\nNach 10 Verdopplungszeiten ist eine Größe schon über tausendmal so groß. So schnell wächst exponentielles Wachstum."
+    "text": "Manche Bakterien teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten:\n\n~ 1 000 · 2³ = 8 000\n\n2 Stunden sind 6 Verdopplungszeiten:\n\n~ 1 000 · 2⁶ = 64 000\n\n250 ist ein Viertel von 1 000. Das war zwei Verdopplungszeiten früher, also vor 40 Minuten:\n\n~ 1 000 · 2⁻² = 250\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen."
    },
    {
     "typ": "text",
-    "titel": "Vom τ zum Faktor a",
-    "text": "Koffein: Start 100 mg, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\nIn 5 Stunden wird fünfmal mit a multipliziert. Insgesamt muss die Hälfte herauskommen:\n\n~ a⁵ = 0,5\n~ a = ⁵√0,5 ≈ 0,8706\n\nPro Stunde wird die Menge mit 0,8706 multipliziert. Sie nimmt also um etwa 13 % ab:\n\n~ K(t) = 100 · 0,8706ᵗ  (t in h, K(t) in mg)\n\nProbe: K(5) = 100 · 0,8706⁵ ≈ 50 ✓\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wäre K(5) = 100 · 0,9⁵ ≈ 59 mg und nicht 50 mg.\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Faktor a |\n> | Halbwertszeit τ | a^τ = 0,5, also a = τ-te Wurzel aus 0,5 |\n> | Verdopplungszeit τ | a^τ = 2, also a = τ-te Wurzel aus 2 |\n> In Worten: In der Zeit τ wird τ-mal mit a multipliziert. Insgesamt muss die Hälfte (das Doppelte) herauskommen.\n\n**Mit Technologie:** Wurzeln wie ⁵√0,5 rechnet man als Hochzahl 1/5.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(a^5 = 0.5, a), schneller: 0.5^(1/5) |\n| TI-Nspire CAS | solve(a^5=0.5,a), schneller: 0.5^(1/5) |\n\nBeide liefern a ≈ 0,8706. Bei einer geraden Hochzahl wie a² = 4 zeigt der Rechner auch eine negative Lösung. Die passt nicht, denn a > 0."
+    "titel": "Von der Halbwertszeit zum Faktor a",
+    "text": "Lenas Koffein: 100 mg am Anfang, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffa]]\n\nDer Ansatz ist K(t) = 100 · aᵗ. Nach 5 Stunden sind 50 mg da:\n\n~ K(5) = 100 · a⁵ = 50 | : 100\n~ a⁵ = 0,5 | ⁵√\n~ a = ⁵√0,5 ≈ 0,8706\n\n[[Klick]]\n\nPro Stunde bleiben etwa 87 %, die Menge nimmt also um etwa 13 % ab.\n\n~ K(t) = 100 · 0,8706ᵗ\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wären nach 5 Stunden noch 100 · 0,9⁵ ≈ 59 mg da und nicht 50 mg."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Faktor aus τ",
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Halbwertszeit und Verdopplungszeit",
     "aufgaben": [
-     "m4-ex2-jod",
      "m4-ex2-anteil",
+     "m4-ex2-jod",
+     "m4-ex2-start",
      "m4-ex2-faktor",
-     "m4-ex2-bakterien",
-     "m4-ex2-deuten"
+     "m4-ex2-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit im Graphen",
-    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei c : 2 waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert c : 4, bei 3τ ist er c : 8.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
+    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei 0,5 · c waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert 0,25 · c.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
    },
    {
     "typ": "text",
     "titel": "Faktor aus einer Gesamtänderung",
-    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist die Einwohnerzahl pro Jahr gewachsen?**\n\n[[Klick]]\n\nUm 30 % gewachsen heißt: auf 130 %, also auf das 1,3-Fache. In 15 Jahren wird 15-mal mit a multipliziert:\n\n~ a¹⁵ = 1,3\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Bild ex2-basis]]\n\n**Typischer Fehler:** 30 % : 15 = 2 % pro Jahr. Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten insgesamt auf das q-Fache, gilt\n> ~ aʰ = q, also a = ʰ√q\n> Zuerst die Gesamtänderung als Faktor q schreiben: um 30 % mehr ergibt q = 1,3, um 40 % weniger ergibt q = 0,6."
-   },
-   {
-    "typ": "text",
-    "titel": "Faktor aus zwei Werten",
-    "text": "Mias Video-Kanal wächst exponentiell. 2 Wochen nach dem Start hat er 1 800 Follower, 5 Wochen nach dem Start 6 075. **Mit welchem Faktor wächst die Zahl pro Woche? Wie viele Follower hatte der Kanal beim Start?**\n\n[[Klick]]\n\n[[Bild ex2-zweiwerte]]\n\nVon Woche 2 bis Woche 5 sind es 3 Wochen, also wird dreimal mit a multipliziert:\n\n~ a³ = 6 075 : 1 800 = 3,375\n~ a = ³√3,375 = 1,5\n\nPro Woche wächst die Zahl um 50 %. Zurück zum Start sind es 2 Wochen, also zweimal durch a dividieren:\n\n~ c = 1 800 : 1,5² = 800\n~ F(t) = 800 · 1,5ᵗ  (t in Wochen)\n\nProbe: F(5) = 800 · 1,5⁵ = 6 075 ✓\n\n**Dasselbe mit zwei Gleichungen:** Beide Werte in F(t) = c · aᵗ einsetzen und die zweite Gleichung durch die erste dividieren. Dabei fällt c weg:\n\n~ I: c · a² = 1 800\n~ II: c · a⁵ = 6 075\n~ II : I: a³ = 3,375, also a = 1,5\n\nDann a in I einsetzen: c · 2,25 = 1 800, also c = 800.\n\n> **Exponentialfunktion aus zwei Werten**\n> | Schritt | Rechnung im Beispiel |\n> | Abstand der beiden Stellen | 5 − 2 = 3 |\n> | Quotient der Werte ist a hoch Abstand | a³ = 6 075 : 1 800 |\n> | a als Wurzel | a = ³√3,375 = 1,5 |\n> | zurück zur Stelle 0 | c = 1 800 : 1,5² = 800 |\n> Bei Jahreszahlen zuerst festlegen, welches Jahr t = 0 ist, zum Beispiel 2020."
+    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist sie pro Jahr gewachsen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-pop]]\n\nDer Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren sind es 130 % von c.\n\n~ N(15) = c · a¹⁵ = 1,3 · c | : c\n~ a¹⁵ = 1,3 | ¹⁵√\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Klick]]\n\n**Warum nicht einfach 30 % : 15 = 2 %?**\n\n[[Klick]]\n\n[[Bild ex2-basis]]\n\nMit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %. Die Prozente beziehen sich jedes Jahr auf einen größeren Wert.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten auf das q-Fache, dann gilt\n> ~ aʰ = q\n> Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6."
    },
    {
     "typ": "aufgaben",
@@ -16106,15 +16123,13 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
     "aufgaben": [
      "m4-ex2-graph",
      "m4-ex2-gewachsen",
-     "m4-ex2-zweiwerte",
-     "m4-ex2-fehler",
      "m4-ex2-steinbock"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex2-koffein]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n[[Bild ex2-zweiwerte]]\n\n| gegeben | Faktor a |\n| Halbwertszeit τ | a^τ = 0,5, a = τ-te Wurzel aus 0,5 |\n| Verdopplungszeit τ | a^τ = 2, a = τ-te Wurzel aus 2 |\n| in h Schritten auf das q-Fache | aʰ = q, a = ʰ√q |\n| zwei Werte im Abstand h | aʰ = Quotient der Werte, dann zurück zu c |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen. Die negative Lösung von a² = … nehmen."
+    "text": "[[Bild ex2-tab-tau]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n| gegeben | Gleichung für a |\n| Halbwertszeit τ | a[[^τ]] = 0,5 |\n| Verdopplungszeit τ | a[[^τ]] = 2 |\n| in h Schritten auf das q-Fache | aʰ = q |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen."
    },
    {
     "typ": "aufgaben",
@@ -16123,6 +16138,7 @@ const PF_VORLAGEN=/* Fertige Lernpfade (Vorlagen) für Mathematik. Nicht von Han
      "m4-ex2-st-tau",
      "m4-ex2-st-2aus5",
      "m4-ex2-st-luecke",
+     "m4-ex2-st-start",
      "m4-ex2-st-luftdruck"
     ]
    }
@@ -30692,12 +30708,16 @@ function ex2Linse(x,y,col,lacht,op){let o=`<g${op!=null&&op<1?` opacity="${f1(op
 /* waagrechte Klammer unter bzw. über einer Strecke von x1 bis x2 auf Höhe y, Text in der Mitte */
 function ex2Klammer(x1,x2,y,t,c,oben){const d=oben?-6:6;return `<path d="M${f1(x1)},${f1(y-d)} L${f1(x1)},${f1(y)} L${f1(x2)},${f1(y)} L${f1(x2)},${f1(y-d)}" fill="none" stroke="${c}" stroke-width="1.8"/>`+abT((x1+x2)/2,y+(oben?-6:17),t,{s:13,c,a:'middle'})}
 function ex2Bild(art){let s='';
-  if(art==='koffein'){const F=lfAx({x0:0,x1:20,y0:0,y1:110,ux:14,uy:2.1,ox:44,oy:262,gx:1,gy:10,lx:5,ly:25,fs:13,xn:'t in h',yn:'Koffein in mg'}),X=F.X,Y=F.Y;s=F.s;const f=t=>100*Math.pow(0.5,t/5);
-    for(let n=1;n<=3;n++){s+=(n<3?svgL(X(0),Y(f(5*n)),X(5*n),Y(f(5*n)),'#888',1.3,'4 4'):'')+svgL(X(5*n),Y(f(5*n)),X(5*n),Y(0),'#888',1.3,'4 4')}
+  if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
+  if(art==='tab-koffein')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['5','50',56],['10','25',56],['15','12,5',56]],[[0,1,'+ 5','· 0,5',LF_R],[1,2,'+ 5','· 0,5',LF_R],[2,3,'+ 5','· 0,5',LF_R]]);
+  if(art==='tab-koffa')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['1','100 · a',66],['…','…',46],['5','50',50]],[[0,1,'+ 1','· a',LF_R,20],[0,3,'+ 5','· a⁵',LF_G,78]]);
+  if(art==='tab-tau')return lfPfeilTab(['t','f(t)',40],[['0','c',44],['τ','0,5 · c',64],['2τ','0,25 · c',70],['3τ','0,125 · c',76]],[[0,1,'+ τ','· 0,5',LF_R],[1,2,'+ τ','· 0,5',LF_R],[2,3,'+ τ','· 0,5',LF_R]]);
+  if(art==='tab-pop')return lfPfeilTab(['t in Jahren','N(t)',86],[['0','c',40],['1','c · a',56],['…','…',46],['15','1,3 · c',62]],[[0,1,'+ 1','· a',LF_R,20],[0,3,'+ 15','· a¹⁵',LF_G,78]]);
+  if(art==='koffein'){const F=lfAx({x0:0,x1:20,y0:0,y1:110,ux:14,uy:1.9,ox:44,oy:234,gx:1,gy:10,lx:5,ly:25,fs:13,xn:'t in h',yn:'K(t) in mg'}),X=F.X,Y=F.Y;s=F.s;const f=t=>100*Math.pow(0.5,t/5);
+    for(let n=0;n<=3;n++)s+=svgL(X(5*n),Y(0),X(5*n),Y(f(5*n)),LF_R,3);
     s+=exKurve(X,Y,f,0,20,0,100,LF_B,3);
-    for(let n=0;n<=3;n++)s+=lfP(X,Y,[5*n,f(5*n)],LF_R,4.6);
-    s+=abT(X(0)+9,Y(100)+4,'100 mg',{s:13,c:LF_R,a:'start'})+abT(X(5)+7,Y(50)-7,'50 mg',{s:13,c:LF_R,a:'start'})+abT(X(10)+7,Y(25)-7,'25 mg',{s:13,c:LF_R,a:'start'})+abT(X(15)+7,Y(12.5)-7,'12,5 mg',{s:13,c:LF_R,a:'start'});
-    for(let n=0;n<3;n++)s+=ex2Klammer(X(5*n)+2,X(5*n+5)-2,Y(0)-16,'τ = 5 h',LF_G,true);
+    for(let n=0;n<3;n++)s+=exHupf(X,Y,[5*n,f(5*n)],[5*n+5,f(5*n+5)],n?22:2,LF_R,'+ 5','· 0,5',{yw:Y(2.5),dx:n?6:38});
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[5*n,f(5*n)]);
     return s}
   if(art==='teilung'){const R=[[0,'0 min','1 000'],[1,'20 min','2 000'],[2,'40 min','4 000'],[3,'60 min','8 000']],x0=212,y0=28,dy=54;
     s+=svgT(10,14,'Zeit',{s:13,b:1})+svgT(84,14,'Bakterien',{s:13,b:1});
@@ -30705,7 +30725,6 @@ function ex2Bild(art){let s='';
       s+=svgT(10,y+5,t,{s:14})+svgT(84,y+5,n,{s:14,b:1});
       for(let j=0;j<k;j++){const x=x0+(j-(k-1)/2)*(w+5);s+=`<rect x="${f1(x-w/2)}" y="${f1(y-7)}" width="${f1(w)}" height="14" rx="7" fill="#7dcea0" stroke="${LF_G}" stroke-width="1.5"/>`}
       if(i<3){s+=exPfeil(316,y+8,316,y+dy-8,LF_R,2)+abT(322,y+dy/2+5,'· 2',{s:13,c:LF_R,a:'start'})}});
-    s+=abT(10,y0+dy*3+36,'Alle 20 Minuten teilt sich jede Zelle: τ = 20 min.',{s:13,c:'#333',a:'start'});
     return s}
   if(art==='basis'){const bx=(x,y,t,c)=>`<rect x="${x}" y="${y-17}" width="78" height="30" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>`+svgT(x+39,y+4,t,{s:15,a:'middle',b:1,c});
     s+=svgT(10,16,'In 15 Jahren um 30 % gewachsen:',{s:14,b:1});
@@ -33417,9 +33436,14 @@ const BILDER={
  'ex-aufum':{w:330,h:190,neben:true,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
  'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
- 'ex2-koffein':{w:340,h:300,alt:'Koffein im Körper nach einer Tasse Kaffee: Graph von 100 mg fallend. Nach 5 Stunden 50 mg, nach 10 Stunden 25 mg, nach 15 Stunden 12,5 mg. Grüne Klammern über der Zeitachse: jeweils 5 Stunden, die Halbwertszeit.',svg:()=>ex2Bild('koffein')},
- 'ex2-teilung':{w:340,h:240,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
- 'ex2-basis':{w:340,h:176,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
+ 'ex2-tab-linsen':{w:320,h:152,neben:true,alt:'Tabelle zu den Schokolinsen mit roten Pfeilen. Würfe n: 0, 1, 2, 3, …, 7. Anzahl N(n): 128, 64, 32, 16, …, 1. Von Wurf zu Wurf: n plus 1, Anzahl mal 0,5.',svg:()=>ex2Bild('tab-linsen')},
+ 'ex2-tab-koffein':{w:316,h:152,neben:true,alt:'Tabelle zum Koffein mit roten Pfeilen. Zeit t in Stunden: 0, 5, 10, 15. Menge K(t) in mg: 100; 50; 25; 12,5. Jeweils t plus 5, Menge mal 0,5.',svg:()=>ex2Bild('tab-koffein')},
+ 'ex2-tab-koffa':{w:310,h:230,neben:true,alt:'Tabelle zum Koffein mit dem Faktor a. t = 0: 100; t = 1: 100 mal a; t = 5: 50. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 5: plus 5, mal a hoch 5.',svg:()=>ex2Bild('tab-koffa')},
+ 'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
+ 'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
+ 'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
+ 'ex2-teilung':{w:340,h:212,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
+ 'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
  'ex2-zweiwerte':{w:330,h:290,alt:'Tabelle t und F(t): t = 0: c gesucht; t = 2: 1 800; t = 5: 6 075. Grüner Pfeil von t = 2 nach t = 5: plus 3, rechts mal a hoch 3. Roter Pfeil von t = 2 zurück nach t = 0: minus 2, rechts durch a hoch 2.',svg:()=>ex2Bild('zweiwerte')},
  'ex2-t-tau':{w:330,h:300,alt:'Graph einer fallenden Exponentialfunktion: Masse in Gramm abhängig von der Zeit t in Tagen, von t = 0 bis 10. Gitter in x-Richtung 1 Tag, in y-Richtung 10 g. Der Graph beginnt bei 80 g und geht durch die Gitterpunkte (3 | 40), (6 | 20) und (9 | 10).',svg:()=>ex2Bild('t-tau')},
  'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
@@ -35732,8 +35756,8 @@ const SK_FOTO = {
   potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
-  exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
-  extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
+  exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
+  extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
@@ -35953,7 +35977,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte|Halbwertszeit$|Verdopplungszeit$)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -36006,6 +36030,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');

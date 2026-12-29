@@ -3566,56 +3566,56 @@
  {
   "id": "v-m4-ex-halbwert",
   "m": 4,
-  "v": 2,
-  "neu": "Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
+  "v": 3,
+  "neu": "Fassung 3: Tabellen mit Pfeilen, zuerst das Zahlenbeispiel und dann allgemein, mehr Aufgaben ohne gegebenen Anfangswert. Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 1: Schokolinsen werfen (Animation), Halbwertszeit und Verdopplungszeit, Faktor als Wurzel, Halbwertszeit im Graphen (Animation), Faktor aus Gesamtänderung und aus zwei Werten.",
   "titel": "Exponentialfunktionen: Halbwertszeit, Verdopplungszeit und Faktor bestimmen",
-  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien), nach n Halbwertszeiten 0,5ⁿ, Faktor a aus τ (a = ⁵√0,5), Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ und aus zwei Werten (Tabelle zurückrechnen oder zwei Gleichungen dividieren), mit GeoGebra und TI-Nspire (FA 5.3, 5.5). Etwa 45 Minuten.",
+  "beschr": "Schokolinsen-Experiment zum Zerfall, Halbwertszeit (Koffein) und Verdopplungszeit (Bakterien) in Tabelle und Graph, Faktor a aus τ, zuerst mit Zahlen und dann allgemein, Halbwertszeit im Graphen ablesen, Faktor aus „in 15 Jahren um 30 % gewachsen“ ohne Anfangswert (FA 5.3, 5.5). Etwa 40 Minuten.",
   "schritte": [
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf landet ungefähr die Hälfte mit dem Gesicht nach oben. Es bleibt also jedes Mal ungefähr die Hälfte übrig:\n\n| Würfe | übrig (ungefähr) |\n| 0 | 128 |\n| 1 | 64 |\n| 2 | 32 |\n| 3 | 16 |\n| ⋮ | ⋮ |\n| 7 | 1 |\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine, denn 128 · 0,5⁷ = 1. Die Anzahl halbiert sich bei jedem Wurf: Die **Halbwertszeit** beträgt 1 Wurf. Beim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab.\n\nIn diesem Lernpfad lernst du Halbwertszeit und Verdopplungszeit kennen und bestimmst den Faktor a aus Angaben wie „in 15 Jahren um 30 % gewachsen“."
+    "text": "Ein Experiment zum Nachmachen: 128 Schokolinsen sind auf einer Seite mit einem lachenden Gesicht bedruckt. Alle werden geworfen. Jede, die mit dem Gesicht nach oben landet, wird gegessen. Die übrigen werden wieder geworfen.\n\n**Wie viele Schokolinsen sind nach 3 Würfen ungefähr noch übrig? Nach wie vielen Würfen ist ungefähr nur noch eine da?**\n\n[[Klick]]\n\n[[Animation exzerfall]]\n\nBei jedem Wurf bleibt ungefähr die Hälfte übrig:\n\n[[Bild ex2-tab-linsen]]\n\n~ N(n) = 128 · 0,5ⁿ\n\nNach 3 Würfen sind ungefähr 16 übrig, nach 7 Würfen ungefähr eine.\n\nBeim radioaktiven Zerfall ist es genauso: Der Zufall entscheidet, welcher Atomkern zerfällt, aber die Anzahl nimmt exponentiell ab."
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit",
-    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Vereinfacht gilt: Der Körper baut das Koffein so ab, dass sich die Menge alle 5 Stunden halbiert. **Wie viel Koffein ist nach 10 und nach 15 Stunden noch im Körper? Wer um 14 Uhr Kaffee trinkt: Wie viel ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\n| Zeit seit dem Kaffee | [[+]] Koffein |\n| 0 h | 100 mg |\n| 5 h | 50 mg |\n| 10 h | 25 mg |\n| 15 h | 12,5 mg |\n\n[[Klick]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden, also 2 Halbwertszeiten. Ein Viertel ist noch da: 25 mg.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da: nach 2 Halbwertszeiten ein Viertel, nach 3 ein Achtel.\n\nStatt τ (griechisch „tau“) schreibt man oft auch T oder T½.\n\n**Kurz nachgedacht:** Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ **Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist: 100 mg → 50 mg → 25 mg. Eine exponentiell abnehmende Größe wird nie ganz null, ihr Graph kommt der Zeitachse nur immer näher."
+    "text": "Nach einer Tasse Kaffee sind etwa 100 mg Koffein im Körper. Die Menge halbiert sich ungefähr alle 5 Stunden. **Lena trinkt um 14 Uhr Kaffee. Wie viel Koffein ist um Mitternacht noch da?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffein]]\n\nVon 14 Uhr bis Mitternacht sind es 10 Stunden. Die Menge wird also zweimal halbiert:\n\n~ K(10) = 100 · 0,5² = 25\n\nUm Mitternacht sind noch 25 mg da, ein Viertel.\n\n[[Klick]]\n\n[[Bild ex2-koffein]]\n\nDie 5 Stunden heißen **Halbwertszeit**. Man schreibt dafür τ (griechisch „tau“), manchmal auch T.\n\n> **Halbwertszeit**\n> Die Halbwertszeit τ ist die Zeit, in der sich eine exponentiell abnehmende Größe halbiert.\n> Sie ist immer gleich lang, egal zu welchem Zeitpunkt man startet.\n> Nach n Halbwertszeiten ist noch der Anteil 0,5ⁿ da.\n\n**Jemand meint: „Nach zwei Halbwertszeiten ist das Koffein weg, weil zweimal die Hälfte das Ganze ist.“ Stimmt das?**\n\n[[Klick]]\n\nNein. Die zweite Halbwertszeit halbiert nur das, was noch da ist. Null wird die Menge nie, der Graph kommt der Zeitachse nur immer näher."
    },
    {
     "typ": "text",
     "titel": "Verdopplungszeit",
-    "text": "Bakterien vermehren sich unter guten Bedingungen sehr schnell: Manche Arten teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten: 1 000 · 2³ = 8 000. 2 Stunden sind 6 Verdopplungszeiten: 1 000 · 2⁶ = 64 000.\n\n250 ist ein Viertel von 1 000. Zwei Verdopplungszeiten früher, also 40 Minuten vorher, waren es 250 Bakterien.\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen.\n\n| Zeit | [[+]] Faktor |\n| τ | · 2 |\n| 2 τ | · 4 |\n| 3 τ | · 8 |\n| 10 τ | · 1 024 |\n\n[[Klick]]\n\nNach 10 Verdopplungszeiten ist eine Größe schon über tausendmal so groß. So schnell wächst exponentielles Wachstum."
+    "text": "Manche Bakterien teilen sich alle 20 Minuten. In einer Probe sind 1 000 Bakterien. **Wie viele sind es nach 1 Stunde und nach 2 Stunden? Wann waren es 250?**\n\n[[Klick]]\n\n[[Bild ex2-teilung]]\n\n1 Stunde sind 3 Verdopplungszeiten:\n\n~ 1 000 · 2³ = 8 000\n\n2 Stunden sind 6 Verdopplungszeiten:\n\n~ 1 000 · 2⁶ = 64 000\n\n250 ist ein Viertel von 1 000. Das war zwei Verdopplungszeiten früher, also vor 40 Minuten:\n\n~ 1 000 · 2⁻² = 250\n\n> **Verdopplungszeit**\n> Die Verdopplungszeit τ ist die Zeit, in der sich eine exponentiell wachsende Größe verdoppelt.\n> Auch sie hängt nicht vom Startzeitpunkt ab.\n> Nach n Verdopplungszeiten ist die Größe auf das 2ⁿ-Fache gewachsen."
    },
    {
     "typ": "text",
-    "titel": "Vom τ zum Faktor a",
-    "text": "Koffein: Start 100 mg, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\nIn 5 Stunden wird fünfmal mit a multipliziert. Insgesamt muss die Hälfte herauskommen:\n\n~ a⁵ = 0,5\n~ a = ⁵√0,5 ≈ 0,8706\n\nPro Stunde wird die Menge mit 0,8706 multipliziert. Sie nimmt also um etwa 13 % ab:\n\n~ K(t) = 100 · 0,8706ᵗ  (t in h, K(t) in mg)\n\nProbe: K(5) = 100 · 0,8706⁵ ≈ 50 ✓\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wäre K(5) = 100 · 0,9⁵ ≈ 59 mg und nicht 50 mg.\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Faktor a |\n> | Halbwertszeit τ | a^τ = 0,5, also a = τ-te Wurzel aus 0,5 |\n> | Verdopplungszeit τ | a^τ = 2, also a = τ-te Wurzel aus 2 |\n> In Worten: In der Zeit τ wird τ-mal mit a multipliziert. Insgesamt muss die Hälfte (das Doppelte) herauskommen.\n\n**Mit Technologie:** Wurzeln wie ⁵√0,5 rechnet man als Hochzahl 1/5.\n\n| Werkzeug | Eingabe |\n| GeoGebra CAS | Löse(a^5 = 0.5, a), schneller: 0.5^(1/5) |\n| TI-Nspire CAS | solve(a^5=0.5,a), schneller: 0.5^(1/5) |\n\nBeide liefern a ≈ 0,8706. Bei einer geraden Hochzahl wie a² = 4 zeigt der Rechner auch eine negative Lösung. Die passt nicht, denn a > 0."
+    "titel": "Von der Halbwertszeit zum Faktor a",
+    "text": "Lenas Koffein: 100 mg am Anfang, Halbwertszeit 5 Stunden. **Mit welchem Faktor a wird die Menge pro Stunde multipliziert? Um wie viel Prozent nimmt sie pro Stunde ab?**\n\n[[Klick]]\n\n[[Bild ex2-tab-koffa]]\n\nDer Ansatz ist K(t) = 100 · aᵗ. Nach 5 Stunden sind 50 mg da:\n\n~ K(5) = 100 · a⁵ = 50 | : 100\n~ a⁵ = 0,5 | ⁵√\n~ a = ⁵√0,5 ≈ 0,8706\n\n[[Klick]]\n\nPro Stunde bleiben etwa 87 %, die Menge nimmt also um etwa 13 % ab.\n\n~ K(t) = 100 · 0,8706ᵗ\n\n**Typischer Fehler:** 50 % : 5 = 10 % Abnahme pro Stunde. Dann wären nach 5 Stunden noch 100 · 0,9⁵ ≈ 59 mg da und nicht 50 mg."
+   },
+   {
+    "typ": "text",
+    "titel": "Allgemein: Faktor aus τ",
+    "text": "**Braucht man den Anfangswert, um a zu berechnen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-tau]]\n\nNein. Nach der Halbwertszeit τ ist die Hälfte von c da, egal wie groß c ist:\n\n~ f(τ) = c · a[[^τ]] = 0,5 · c | : c\n~ a[[^τ]] = 0,5\n\n> **Faktor aus Halbwertszeit oder Verdopplungszeit**\n> | gegeben | Gleichung für a |\n> | Halbwertszeit τ | a[[^τ]] = 0,5 |\n> | Verdopplungszeit τ | a[[^τ]] = 2 |\n> Die Lösung ist jeweils die τ-te Wurzel.\n\n**Mit Technologie:** Löse(a^5 = 0.5, a) im CAS von GeoGebra oder solve(a^5=0.5,a) am TI-Nspire. Direkt geht es mit 0.5^(1/5). Bei geraden Hochzahlen wie a² = 4 zeigt der Rechner auch eine negative Lösung. Sie passt nicht, denn a > 0."
    },
    {
     "typ": "aufgaben",
     "titel": "Übung 1: Halbwertszeit und Verdopplungszeit",
     "aufgaben": [
-     "m4-ex2-jod",
      "m4-ex2-anteil",
+     "m4-ex2-jod",
+     "m4-ex2-start",
      "m4-ex2-faktor",
-     "m4-ex2-bakterien",
-     "m4-ex2-deuten"
+     "m4-ex2-param"
     ]
    },
    {
     "typ": "text",
     "titel": "Halbwertszeit im Graphen",
-    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei c : 2 waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert c : 4, bei 3τ ist er c : 8.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
+    "text": "In der Animation kannst du den Faktor a und den Startpunkt t₀ einstellen. Starte mit dem Beispiel „Abnahme“. **Wie lange dauert es, bis sich der Funktionswert halbiert hat? Hängt das vom Startpunkt ab?**\n\n[[Klick]]\n\n[[Animation extau]]\n\nEgal wo man startet: Nach einer Halbwertszeit ist der Funktionswert halb so groß, nach zwei Halbwertszeiten ein Viertel. Bei Wachstum (a > 1) gilt dasselbe mit der Verdopplungszeit.\n\n> **Halbwertszeit im Graphen ablesen**\n> Den Anfangswert c halbieren. Bei 0,5 · c waagrecht zum Graphen gehen, dann senkrecht hinunter zur Zeitachse: Dort liegt τ.\n> Kontrolle: Bei 2τ ist der Funktionswert 0,25 · c.\n> Verdopplungszeit genauso, mit 2 · c und 4 · c.\n\nGenau berechnen kann man τ mit dem Logarithmus. Das lernst du im Lernpfad „Zeiten berechnen“."
    },
    {
     "typ": "text",
     "titel": "Faktor aus einer Gesamtänderung",
-    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist die Einwohnerzahl pro Jahr gewachsen?**\n\n[[Klick]]\n\nUm 30 % gewachsen heißt: auf 130 %, also auf das 1,3-Fache. In 15 Jahren wird 15-mal mit a multipliziert:\n\n~ a¹⁵ = 1,3\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Bild ex2-basis]]\n\n**Typischer Fehler:** 30 % : 15 = 2 % pro Jahr. Mit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten insgesamt auf das q-Fache, gilt\n> ~ aʰ = q, also a = ʰ√q\n> Zuerst die Gesamtänderung als Faktor q schreiben: um 30 % mehr ergibt q = 1,3, um 40 % weniger ergibt q = 0,6."
-   },
-   {
-    "typ": "text",
-    "titel": "Faktor aus zwei Werten",
-    "text": "Mias Video-Kanal wächst exponentiell. 2 Wochen nach dem Start hat er 1 800 Follower, 5 Wochen nach dem Start 6 075. **Mit welchem Faktor wächst die Zahl pro Woche? Wie viele Follower hatte der Kanal beim Start?**\n\n[[Klick]]\n\n[[Bild ex2-zweiwerte]]\n\nVon Woche 2 bis Woche 5 sind es 3 Wochen, also wird dreimal mit a multipliziert:\n\n~ a³ = 6 075 : 1 800 = 3,375\n~ a = ³√3,375 = 1,5\n\nPro Woche wächst die Zahl um 50 %. Zurück zum Start sind es 2 Wochen, also zweimal durch a dividieren:\n\n~ c = 1 800 : 1,5² = 800\n~ F(t) = 800 · 1,5ᵗ  (t in Wochen)\n\nProbe: F(5) = 800 · 1,5⁵ = 6 075 ✓\n\n**Dasselbe mit zwei Gleichungen:** Beide Werte in F(t) = c · aᵗ einsetzen und die zweite Gleichung durch die erste dividieren. Dabei fällt c weg:\n\n~ I: c · a² = 1 800\n~ II: c · a⁵ = 6 075\n~ II : I: a³ = 3,375, also a = 1,5\n\nDann a in I einsetzen: c · 2,25 = 1 800, also c = 800.\n\n> **Exponentialfunktion aus zwei Werten**\n> | Schritt | Rechnung im Beispiel |\n> | Abstand der beiden Stellen | 5 − 2 = 3 |\n> | Quotient der Werte ist a hoch Abstand | a³ = 6 075 : 1 800 |\n> | a als Wurzel | a = ³√3,375 = 1,5 |\n> | zurück zur Stelle 0 | c = 1 800 : 1,5² = 800 |\n> Bei Jahreszahlen zuerst festlegen, welches Jahr t = 0 ist, zum Beispiel 2020."
+    "text": "Die Einwohnerzahl einer Gemeinde ist in 15 Jahren um 30 % gewachsen. Wir nehmen exponentielles Wachstum an. **Um wie viel Prozent ist sie pro Jahr gewachsen?**\n\n[[Klick]]\n\n[[Bild ex2-tab-pop]]\n\nDer Anfangswert c ist nicht gegeben. Um 30 % gewachsen heißt: Nach 15 Jahren sind es 130 % von c.\n\n~ N(15) = c · a¹⁵ = 1,3 · c | : c\n~ a¹⁵ = 1,3 | ¹⁵√\n~ a = ¹⁵√1,3 ≈ 1,0176\n\nDie Einwohnerzahl ist pro Jahr um etwa 1,76 % gewachsen.\n\n[[Klick]]\n\n**Warum nicht einfach 30 % : 15 = 2 %?**\n\n[[Klick]]\n\n[[Bild ex2-basis]]\n\nMit 2 % pro Jahr wären es nach 15 Jahren 1,02¹⁵ ≈ 1,346, also 34,6 % mehr und nicht 30 %. Die Prozente beziehen sich jedes Jahr auf einen größeren Wert.\n\n> **Faktor aus einer Gesamtänderung**\n> Ändert sich eine Größe in h Schritten auf das q-Fache, dann gilt\n> ~ aʰ = q\n> Um 30 % mehr heißt q = 1,3. Um 40 % weniger heißt q = 0,6."
    },
    {
     "typ": "aufgaben",
@@ -3623,15 +3623,13 @@
     "aufgaben": [
      "m4-ex2-graph",
      "m4-ex2-gewachsen",
-     "m4-ex2-zweiwerte",
-     "m4-ex2-fehler",
      "m4-ex2-steinbock"
     ]
    },
    {
     "typ": "text",
     "titel": "Das Wichtigste auf einen Blick",
-    "text": "[[Bild ex2-koffein]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n[[Bild ex2-zweiwerte]]\n\n| gegeben | Faktor a |\n| Halbwertszeit τ | a^τ = 0,5, a = τ-te Wurzel aus 0,5 |\n| Verdopplungszeit τ | a^τ = 2, a = τ-te Wurzel aus 2 |\n| in h Schritten auf das q-Fache | aʰ = q, a = ʰ√q |\n| zwei Werte im Abstand h | aʰ = Quotient der Werte, dann zurück zu c |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen. Die negative Lösung von a² = … nehmen."
+    "text": "[[Bild ex2-tab-tau]]\n\n| Begriff | Bedeutung |\n| Halbwertszeit τ | Zeit, in der sich eine abnehmende Größe halbiert |\n| Verdopplungszeit τ | Zeit, in der sich eine wachsende Größe verdoppelt |\n| nach n Halbwertszeiten | noch der Anteil 0,5ⁿ |\n| nach n Verdopplungszeiten | das 2ⁿ-Fache |\n\n| gegeben | Gleichung für a |\n| Halbwertszeit τ | a[[^τ]] = 0,5 |\n| Verdopplungszeit τ | a[[^τ]] = 2 |\n| in h Schritten auf das q-Fache | aʰ = q |\n\n**Typische Fehler:** Glauben, nach zwei Halbwertszeiten sei alles weg. Eine Gesamtänderung durch die Anzahl der Schritte dividieren (30 % : 15 = 2 %). Bei „um 30 % gewachsen“ mit 0,3 statt 1,3 rechnen."
    },
    {
     "typ": "aufgaben",
@@ -3640,6 +3638,7 @@
      "m4-ex2-st-tau",
      "m4-ex2-st-2aus5",
      "m4-ex2-st-luecke",
+     "m4-ex2-st-start",
      "m4-ex2-st-luftdruck"
     ]
    }

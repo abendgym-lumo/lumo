@@ -8683,12 +8683,16 @@ function ex2Linse(x,y,col,lacht,op){let o=`<g${op!=null&&op<1?` opacity="${f1(op
 /* waagrechte Klammer unter bzw. über einer Strecke von x1 bis x2 auf Höhe y, Text in der Mitte */
 function ex2Klammer(x1,x2,y,t,c,oben){const d=oben?-6:6;return `<path d="M${f1(x1)},${f1(y-d)} L${f1(x1)},${f1(y)} L${f1(x2)},${f1(y)} L${f1(x2)},${f1(y-d)}" fill="none" stroke="${c}" stroke-width="1.8"/>`+abT((x1+x2)/2,y+(oben?-6:17),t,{s:13,c,a:'middle'})}
 function ex2Bild(art){let s='';
-  if(art==='koffein'){const F=lfAx({x0:0,x1:20,y0:0,y1:110,ux:14,uy:2.1,ox:44,oy:262,gx:1,gy:10,lx:5,ly:25,fs:13,xn:'t in h',yn:'Koffein in mg'}),X=F.X,Y=F.Y;s=F.s;const f=t=>100*Math.pow(0.5,t/5);
-    for(let n=1;n<=3;n++){s+=(n<3?svgL(X(0),Y(f(5*n)),X(5*n),Y(f(5*n)),'#888',1.3,'4 4'):'')+svgL(X(5*n),Y(f(5*n)),X(5*n),Y(0),'#888',1.3,'4 4')}
+  if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
+  if(art==='tab-koffein')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['5','50',56],['10','25',56],['15','12,5',56]],[[0,1,'+ 5','· 0,5',LF_R],[1,2,'+ 5','· 0,5',LF_R],[2,3,'+ 5','· 0,5',LF_R]]);
+  if(art==='tab-koffa')return lfPfeilTab(['t in h','K(t) in mg',84],[['0','100',56],['1','100 · a',66],['…','…',46],['5','50',50]],[[0,1,'+ 1','· a',LF_R,20],[0,3,'+ 5','· a⁵',LF_G,78]]);
+  if(art==='tab-tau')return lfPfeilTab(['t','f(t)',40],[['0','c',44],['τ','0,5 · c',64],['2τ','0,25 · c',70],['3τ','0,125 · c',76]],[[0,1,'+ τ','· 0,5',LF_R],[1,2,'+ τ','· 0,5',LF_R],[2,3,'+ τ','· 0,5',LF_R]]);
+  if(art==='tab-pop')return lfPfeilTab(['t in Jahren','N(t)',86],[['0','c',40],['1','c · a',56],['…','…',46],['15','1,3 · c',62]],[[0,1,'+ 1','· a',LF_R,20],[0,3,'+ 15','· a¹⁵',LF_G,78]]);
+  if(art==='koffein'){const F=lfAx({x0:0,x1:20,y0:0,y1:110,ux:14,uy:1.9,ox:44,oy:234,gx:1,gy:10,lx:5,ly:25,fs:13,xn:'t in h',yn:'K(t) in mg'}),X=F.X,Y=F.Y;s=F.s;const f=t=>100*Math.pow(0.5,t/5);
+    for(let n=0;n<=3;n++)s+=svgL(X(5*n),Y(0),X(5*n),Y(f(5*n)),LF_R,3);
     s+=exKurve(X,Y,f,0,20,0,100,LF_B,3);
-    for(let n=0;n<=3;n++)s+=lfP(X,Y,[5*n,f(5*n)],LF_R,4.6);
-    s+=abT(X(0)+9,Y(100)+4,'100 mg',{s:13,c:LF_R,a:'start'})+abT(X(5)+7,Y(50)-7,'50 mg',{s:13,c:LF_R,a:'start'})+abT(X(10)+7,Y(25)-7,'25 mg',{s:13,c:LF_R,a:'start'})+abT(X(15)+7,Y(12.5)-7,'12,5 mg',{s:13,c:LF_R,a:'start'});
-    for(let n=0;n<3;n++)s+=ex2Klammer(X(5*n)+2,X(5*n+5)-2,Y(0)-16,'τ = 5 h',LF_G,true);
+    for(let n=0;n<3;n++)s+=exHupf(X,Y,[5*n,f(5*n)],[5*n+5,f(5*n+5)],n?22:2,LF_R,'+ 5','· 0,5',{yw:Y(2.5),dx:n?6:38});
+    for(let n=0;n<=3;n++)s+=lfP(X,Y,[5*n,f(5*n)]);
     return s}
   if(art==='teilung'){const R=[[0,'0 min','1 000'],[1,'20 min','2 000'],[2,'40 min','4 000'],[3,'60 min','8 000']],x0=212,y0=28,dy=54;
     s+=svgT(10,14,'Zeit',{s:13,b:1})+svgT(84,14,'Bakterien',{s:13,b:1});
@@ -8696,7 +8700,6 @@ function ex2Bild(art){let s='';
       s+=svgT(10,y+5,t,{s:14})+svgT(84,y+5,n,{s:14,b:1});
       for(let j=0;j<k;j++){const x=x0+(j-(k-1)/2)*(w+5);s+=`<rect x="${f1(x-w/2)}" y="${f1(y-7)}" width="${f1(w)}" height="14" rx="7" fill="#7dcea0" stroke="${LF_G}" stroke-width="1.5"/>`}
       if(i<3){s+=exPfeil(316,y+8,316,y+dy-8,LF_R,2)+abT(322,y+dy/2+5,'· 2',{s:13,c:LF_R,a:'start'})}});
-    s+=abT(10,y0+dy*3+36,'Alle 20 Minuten teilt sich jede Zelle: τ = 20 min.',{s:13,c:'#333',a:'start'});
     return s}
   if(art==='basis'){const bx=(x,y,t,c)=>`<rect x="${x}" y="${y-17}" width="78" height="30" rx="5" fill="#fff" stroke="${c}" stroke-width="2"/>`+svgT(x+39,y+4,t,{s:15,a:'middle',b:1,c});
     s+=svgT(10,16,'In 15 Jahren um 30 % gewachsen:',{s:14,b:1});
@@ -11408,9 +11411,14 @@ const BILDER={
  'ex-aufum':{w:330,h:190,neben:true,alt:'Zwei Balken: oben der Neuwert 100 %. Unten nach 5 Jahren 0,86 hoch 5 ≈ 0,47: blau 47 % (auf 47 % gesunken), rot gestrichelt die fehlenden 53 % (um 53 % gesunken).',svg:()=>exBild('aufum')},
  'ex-t-graph':{w:320,h:290,alt:'Graph einer fallenden Exponentialfunktion f im Gitter von x = −1 bis 4. Er geht durch die Gitterpunkte (−1 | 8), (0 | 4), (1 | 2) und (2 | 1).',svg:()=>exBild('t-graph')},
  'ex-t-graph2':{w:330,h:290,alt:'Graph einer steigenden Exponentialfunktion f im Gitter von x = −2 bis 4. Er geht durch die Gitterpunkte (1 | 1), (2 | 2), (3 | 4) und (4 | 8) und schneidet die senkrechte Achse bei 0,5.',svg:()=>exBild('t-graph2')},
- 'ex2-koffein':{w:340,h:300,alt:'Koffein im Körper nach einer Tasse Kaffee: Graph von 100 mg fallend. Nach 5 Stunden 50 mg, nach 10 Stunden 25 mg, nach 15 Stunden 12,5 mg. Grüne Klammern über der Zeitachse: jeweils 5 Stunden, die Halbwertszeit.',svg:()=>ex2Bild('koffein')},
- 'ex2-teilung':{w:340,h:240,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
- 'ex2-basis':{w:340,h:176,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
+ 'ex2-tab-linsen':{w:320,h:152,neben:true,alt:'Tabelle zu den Schokolinsen mit roten Pfeilen. Würfe n: 0, 1, 2, 3, …, 7. Anzahl N(n): 128, 64, 32, 16, …, 1. Von Wurf zu Wurf: n plus 1, Anzahl mal 0,5.',svg:()=>ex2Bild('tab-linsen')},
+ 'ex2-tab-koffein':{w:316,h:152,neben:true,alt:'Tabelle zum Koffein mit roten Pfeilen. Zeit t in Stunden: 0, 5, 10, 15. Menge K(t) in mg: 100; 50; 25; 12,5. Jeweils t plus 5, Menge mal 0,5.',svg:()=>ex2Bild('tab-koffein')},
+ 'ex2-tab-koffa':{w:310,h:230,neben:true,alt:'Tabelle zum Koffein mit dem Faktor a. t = 0: 100; t = 1: 100 mal a; t = 5: 50. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 5: plus 5, mal a hoch 5.',svg:()=>ex2Bild('tab-koffa')},
+ 'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
+ 'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
+ 'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
+ 'ex2-teilung':{w:340,h:212,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
+ 'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
  'ex2-zweiwerte':{w:330,h:290,alt:'Tabelle t und F(t): t = 0: c gesucht; t = 2: 1 800; t = 5: 6 075. Grüner Pfeil von t = 2 nach t = 5: plus 3, rechts mal a hoch 3. Roter Pfeil von t = 2 zurück nach t = 0: minus 2, rechts durch a hoch 2.',svg:()=>ex2Bild('zweiwerte')},
  'ex2-t-tau':{w:330,h:300,alt:'Graph einer fallenden Exponentialfunktion: Masse in Gramm abhängig von der Zeit t in Tagen, von t = 0 bis 10. Gitter in x-Richtung 1 Tag, in y-Richtung 10 g. Der Graph beginnt bei 80 g und geht durch die Gitterpunkte (3 | 40), (6 | 20) und (9 | 10).',svg:()=>ex2Bild('t-tau')},
  'ex2-t-verdopplung':{w:330,h:300,alt:'Graph einer steigenden Exponentialfunktion: Fläche in cm² abhängig von der Zeit t in Stunden, von t = 0 bis 7. Gitter in x-Richtung 1 Stunde, in y-Richtung 5 cm². Der Graph beginnt bei 5 cm² und geht durch die Gitterpunkte (2 | 10), (4 | 20) und (6 | 40).',svg:()=>ex2Bild('t-verdopplung')},
@@ -13723,8 +13731,8 @@ const SK_FOTO = {
   potab: { k: ['▶ b verändern'], ms: 7800, neben: true, t: 'f(x) = a · xᶻ + b: a streckt oder staucht den Graphen und spiegelt ihn bei a < 0 an der x-Achse, b verschiebt ihn nach oben oder unten.' },
   /* M4 Exponentialfunktionen */
   expkapital: { k: ['▶ Jahr für Jahr'], ms: 11000, neben: true, t: 'Jedes Jahr mal 1,05. Grau: ohne Zinseszins.' },
-  exzerfall: { k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
-  extau: { k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
+  exzerfall: { neben: true, k: ['▶ Werfen', '▶ Nochmal werfen', '▶ Nochmal werfen'], t: '128 Schokolinsen werden geworfen, die mit dem Aufdruck oben werden gegessen. Nach 1, 2 und 3 Würfen waren noch 59, 27 und 12 übrig, grau gestrichelt genau die Hälfte (64, 32, 16). Die Halbwertszeit ist 1 Wurf.' },
+  extau: { neben: true, k: 'Abnahme', t: 'f(x) = 8 · 0,8ˣ: Von x = 1 bis x ≈ 4,1 sinkt der Funktionswert von 6,4 auf 3,2, bis x ≈ 7,2 auf 1,6. Jede Klammer ist eine Halbwertszeit τ ≈ 3,1, egal wo man startet.' },
   lgleiter: { k: '500', t: 'Die Zahl 500 steht auf der Zehnerleiter zwischen 100 = 10² und 1 000 = 10³, ungefähr auf der Höhe 2,7. Also ist lg 500 ≈ 2,70, denn 10 hoch 2,70 ≈ 500.' },
   exeuler: { k: 'monatlich', t: 'Monatlich verzinst wird 1 € nach einem Jahr zu 1,08333¹² ≈ 2,613 €. Täglich wären es 2,7146 €, aber nie mehr als e ≈ 2,718 €.' },
   exwette: { k: ['▶ Tag für Tag'], ms: 13000, t: 'Taschengeld-Wette nach 30 Tagen: A bekommt am 30. Tag 300 € (jeden Tag 10 € mehr), B schon 5 368 709,12 € (jeden Tag doppelt). Die Balken von A sind so klein, dass man sie neben B nicht mehr sieht. Bis Tag 14 lag A vorne.' },
@@ -13944,7 +13952,7 @@ function skErkl(pf, s, nr) {
     if (bl.length) { ti = 'Typische Fehler'; bl = bl.map(b => b.replace(SK_FEHLER, '').replace(/^[a-zäöü]/, c => c.toUpperCase())); }
   }
   if (s.typ === 'video') bl.unshift('▶ Video in Lumo: ' + nr);
-  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
+  return bl.length || (s.graphs || []).length && !skWicht(s) ? `<section class="sk-e${/^(Allgemein|Zweiter Weg|Für Interessierte|Halbwertszeit$|Verdopplungszeit$)/.test(ti) ? ' sk-neu' : ''}${/^(Der Rechner liefert einen negativen Winkel|Zwei Lösungen beim Cosinus|Der Beweis$|Vor und zurück in der Tabelle$|Was bewirken c und a|Allgemein: Faktor aus τ$|Halbwertszeit$|Von der Halbwertszeit zum Faktor a$)/.test(ti) ? ' sk-neu sk-ganz' : ''}"><h2><b>${nr}</b> ${esc(ti)}</h2>${skRich(bl, s, !skWicht(s))}</section>` : '';
 }
 /* Mitschrift: die Frage bis zur ersten Klick-Stelle mit Platz zum Ausfüllen, dann die Merksätze */
 function skHeft(pf, s, nr) {
@@ -13997,6 +14005,7 @@ async function skBilder(b) {
 function skErg(t, I) {
   const br = /^(\d+)\/(\d+)$/.exec(t.f || '');
   if (br) return `[[${br[1]} | ${br[2]}]]`; /* Bruch als Lösung nicht gerundet drucken (4/9 ist nicht 0,444) */
+  if (!t.u && !t.typ && /^-?\d+(\.\d+)?$/.test(t.f || '')) return t.f.replace('.', ',').replace('-', '−'); /* so genau drucken, wie die Aufgabe es verlangt */
   const e = kSol(t, I).e;
   if (t.typ === 'mc') return (e.match(/^[a-h]\)(, [a-h]\))*/) || [e])[0];
   if (t.typ === 'tabelle' && !t.formel) return tbCells(t).map(([i, j]) => String(tbShow(t.tab[i][j], I)).replace(/^-(?=\d)/, '−')).join('; ');
