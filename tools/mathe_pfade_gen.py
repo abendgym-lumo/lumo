@@ -973,52 +973,55 @@ Drück ▶ Abspielen: Ein Stück der Tangente läuft am Graphen entlang. Ist es 
 
 [[Klick]]
 
-Man braucht also das Vorzeichen der Ableitung:
+E ist **streng monoton steigend** in [0; 10] und **streng monoton fallend** in [10; 15]. Die Grenze 10 gehört zu beiden Intervallen.
 
-~ E′(t) = −6t² + 60t = 6t · (10 − t)
+An dieser Grenze liegt der Hochpunkt. Die Tangente ist dort waagrecht, also ist E′(10) = 0.""")
 
-Das ist eine nach unten offene Parabel mit den Nullstellen 0 und 10. Zwischen 0 und 10 ist E′(t) > 0, danach ist E′(t) < 0.
-
-[[Klick]]
-
-E ist **streng monoton steigend** in [0; 10] und **streng monoton fallend** in [10; 15]. Die Grenze 10 gehört zu beiden Intervallen.""")
-
-T('Allgemein: Monotonie',"""> **Monotonie:** Für alle x eines Intervalls gilt
+T('Allgemein: Monotonie, Hoch- und Tiefpunkte',"""> **Monotonie:** Für alle x eines Intervalls gilt
 > ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend
 > ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend
-> Die Grenzen der Intervalle findest du mit f′(x) = 0.
+> **Hoch- und Tiefpunkte:** Die Grenzen der Intervalle findet man mit f′(x) = 0. Dort prüft man, wie f′ das Vorzeichen wechselt:
+> | [[=]] von + nach − | von − nach + | kein Wechsel |
+> | [[Skizze kd-h]] Hochpunkt | [[Skizze kd-t]] Tiefpunkt | [[Skizze kd-s]] Sattelpunkt |
+> Die y-Koordinate berechnet man mit f, nicht mit f′.
+> Statt des Vorzeichenwechsels kann man auch f″ verwenden, siehe Smiley‑Trick.
 
-**Achtung:** Eine einzelne Stelle mit waagrechter Tangente stört nicht. So ist f(x) = x³ überall streng monoton steigend, obwohl f′(0) = 0 ist.""")
+**Achtung:** f(x) = x³ ist trotz f′(0) = 0 überall streng monoton steigend (Sattelpunkt).""")
 
 g_hoch={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
   'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Tangente','f':'1000','von':6.5,'bis':13.5,'farbe':'#8e44ad','strich':'7 5'}],
   'marken':[{'x':10,'y':1000,'t':'H(10 | 1000)','pos':'u'}],
   'neben':True,'unter':'Im Hochpunkt ist die Tangente waagrecht: E′(10) = 0.'}
-T('Hoch- und Tiefpunkte berechnen',"""**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**
+T('Rechenbeispiel: der Höhepunkt der Grippewelle',"""**An welchem Tag sind die meisten Personen krank, und wie viele sind es?**
 
 [[Klick]]
 
 [[Grafik 1]]
 
-Im Hochpunkt ist die Tangente waagrecht, also ist E′(t) = 0. Das kennst du aus dem [[Lernpfad: Graphisch ableiten]]: Wo E eine Extremstelle hat, hat E′ eine Nullstelle.
+Zuerst sucht man die Stellen mit E′(t) = 0:
 
+~ E′(t) = −6t² + 60t
+~~
 ~ −6t² + 60t = 0 | herausheben
 ~ 6t · (10 − t) = 0
 ~ t₁ = 0,  t₂ = 10
 
-Bei t = 10 wechselt E′ von + nach −. Die Zahl steigt zuerst und fällt dann, also ist dort ein Hochpunkt. Die zweite Koordinate kommt aus E, nicht aus E′:
+[[Klick]]
+
+Der Graph von E′ ist eine nach unten offene Parabel mit diesen Nullstellen. Damit kennt man die Vorzeichen:
+
+| t | zwischen 0 und 10 | bei 10 | nach 10 |
+| E′⁠(t) | [[+]] + | 0 | [[+]] − |
+| E | [[+]] steigt | [[+]] **Hochpunkt** | [[+]] fällt |
+
+[[Klick]]
+
+Die zweite Koordinate kommt aus E, nicht aus E′:
 
 ~ E(10) = −2 · 10³ + 30 · 10²
 ~ = −2000 + 3000 = 1000
 
-Am Tag 10 sind die meisten Personen krank, nämlich 1000. Der Hochpunkt ist H(10 | 1000).
-
-Bei t = 0 beginnt das Modell, dort ist nur der Rand.
-
-> **Lokale Extremstellen berechnen**
-> 1. f′(x) = 0 lösen. Dort ist die Tangente waagrecht.
-> 2. Vorzeichenwechsel von f′ prüfen. Von + nach −: Hochpunkt. Von − nach +: Tiefpunkt. Kein Wechsel: Sattelpunkt.
-> 3. Die y-Koordinate mit f berechnen, nicht mit f′.""",[g_hoch])
+Der Hochpunkt ist H(10 | 1000): Am Tag 10 sind die meisten Personen krank, nämlich 1000. Bei t = 0 beginnt das Modell, dort ist nur der Rand.""",[g_hoch])
 
 A('Übung 1: Monotonie, Hoch- und Tiefpunkte',['m6-kd-extrem','m6-kd-monotonie','m6-kd-param-extrem'])
 
@@ -1045,15 +1048,20 @@ Für t < 5 ist E″(t) > 0, die Steigung nimmt zu: E ist **linksgekrümmt** in [
 
 Mit „E″ einblenden“ siehst du den Graphen von E″ in der Animation.""")
 
-T('Allgemein: Krümmung',"""> **Krümmung:** Für alle x eines Intervalls gilt
+T('Allgemein: Krümmung und Wendepunkte',"""> **Krümmung:** Für alle x eines Intervalls gilt
 > ~ f″⁠(x) > 0    ⇒ f ist dort linksgekrümmt ∪
 > ~ f″⁠(x) < 0    ⇒ f ist dort rechtsgekrümmt ∩
 > Merkhilfe: Bei f″ > 0 (positiv) lacht der Mund ∪, bei f″ < 0 (negativ) ist er traurig ∩.
+> **Wendepunkte:** Die Grenzen der Intervalle findet man mit f″(x) = 0. Dort prüft man, wie f″ das Vorzeichen wechselt:
+> | [[=]] von + nach − | von − nach + |
+> | [[Skizze kd-w]] Wendepunkt | [[Skizze kd-w2]] Wendepunkt |
+> Ohne Wechsel ist dort kein Wendepunkt.
+> Die y-Koordinate berechnet man mit f, die Steigung im Wendepunkt mit f′.
 
 **Was verraten die Vorzeichen von f′ und f″ zusammen?**
 
 | | f″ > 0 | f″ < 0 |
-| f′ > 0 | [[+]] steigt immer schneller [[Skizze kd-pp]] | [[+]] steigt immer langsamer [[Skizze kd-pn]] |
+| f′ > 0 | [[+]] steigt immer schneller: **progressives Wachstum** [[Skizze kd-pp]] | [[+]] steigt immer langsamer: **degressives Wachstum** [[Skizze kd-pn]] |
 | f′ < 0 | [[+]] fällt immer langsamer [[Skizze kd-np]] | [[+]] fällt immer schneller [[Skizze kd-nn]] |
 
 [[Klick]]
@@ -1064,9 +1072,57 @@ T('Allgemein: Krümmung',"""> **Krümmung:** Für alle x eines Intervalls gilt
 ~ E″(6) = −12 · 6 + 60
 ~ = −72 + 60 = −12 < 0
 
-Die Zahl der Erkrankten steigt noch (E′ > 0), aber immer langsamer (E″ < 0). Genau das heißt: „Die Welle ist gebrochen.“""")
+Die Zahl der Erkrankten steigt noch (E′ > 0), aber immer langsamer (E″ < 0), also degressiv. Genau das heißt: „Die Welle ist gebrochen.“""")
 
-T('Hochpunkt oder Tiefpunkt? f″ entscheidet',"""**Woran erkennst du mit f″, ob ein Hochpunkt oder ein Tiefpunkt vorliegt?**
+g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
+  'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Wendetangente','f':'150*x-250','von':2,'bis':8.3,'farbe':'#8e44ad','strich':'7 5'}],
+  'marken':[{'x':5,'y':500,'t':'W(5 | 500)','pos':'r'}],
+  'neben':True,'unter':'Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150.'}
+T('Rechenbeispiel: der Wendepunkt der Grippewelle',"""**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
+
+[[Klick]]
+
+[[Grafik 1]]
+
+Am schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. Zuerst sucht man die Stelle mit E″(t) = 0:
+
+~ E″(t) = −12t + 60
+~~
+~ −12t + 60 = 0 | + 12t
+~ 60 = 12t | : 12
+~ t = 5
+
+[[Klick]]
+
+| t | vor 5 | bei 5 | nach 5 |
+| E″⁠(t) | [[+]] + | 0 | [[+]] − |
+| E | [[+]] Links­kurve | [[+]] **Wende­punkt** | [[+]] Rechts­kurve |
+
+[[Klick]]
+
+Die zweite Koordinate kommt aus E, die Steigung aus E′:
+
+~ E(5) = −2 · 5³ + 30 · 5²
+~ = −250 + 750 = 500
+~ E′(5) = −6 · 5² + 60 · 5
+~ = −150 + 300 = 150
+
+Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
+
+**Sonderfall Sattelpunkt**
+
+[[Bild sattel]]
+
+Bei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:
+
+~ f′(0) = 3 · 0² = 0
+~ f″(0) = 6 · 0 = 0
+
+Die Tangente ist dort waagrecht, aber f steigt davor und danach. Es gibt also keinen Hoch- oder Tiefpunkt.
+
+Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.""",[g_wende])
+
+T('Der Smiley-Trick: Hochpunkt oder Tiefpunkt?',"""**Woran erkennst du mit f″, ob ein Hochpunkt oder ein Tiefpunkt vorliegt?**
 
 [[Bild kurvenauto]]
 
@@ -1082,53 +1138,10 @@ Der Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.
 
 Der Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.
 
-> **Hoch- oder Tiefpunkt an der Stelle x**
-> ~ f′⁠(x) = 0 und f″⁠(x) < 0    ⇒ Hochpunkt
-> ~ f′⁠(x) = 0 und f″⁠(x) > 0    ⇒ Tiefpunkt
+> **Der Smiley-Trick**
+> | [[=]] f′⁠(x) = 0 und f″⁠(x) < 0 | f′⁠(x) = 0 und f″⁠(x) > 0 |
+> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |
 > Ist auch f″(x) = 0, so muss man den Vorzeichenwechsel von f′ prüfen.""")
-
-g_wende={'x':'t in Tagen','y':'E(t) Erkrankte','xmin':0,'xmax':15,'xstep':1,'ymin':0,'ymax':1100,'ystep':100,
-  'kurven':[{'name':'E','f':'-2*x^3+30*x^2','von':0,'bis':15},{'name':'Wendetangente','f':'150*x-250','von':2,'bis':8.3,'farbe':'#8e44ad','strich':'7 5'}],
-  'marken':[{'x':5,'y':500,'t':'W(5 | 500)','pos':'r'}],
-  'neben':True,'unter':'Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150.'}
-T('Wendepunkte',"""**An welchem Tag wächst die Zahl der Erkrankten am schnellsten, und wie schnell?**
-
-[[Klick]]
-
-[[Grafik 1]]
-
-Am schnellsten wächst sie dort, wo die Linkskurve in eine Rechtskurve übergeht. Dort wechselt E″ das Vorzeichen, also ist E″(t) = 0:
-
-~ −12t + 60 = 0 | + 12t
-~ 60 = 12t | : 12
-~ t = 5
-
-Der **Wendepunkt** und die Steigung dort sind also:
-
-~ E(5) = −2 · 5³ + 30 · 5²
-~ = −250 + 750 = 500
-~ E′(5) = −6 · 5² + 60 · 5
-~ = −150 + 300 = 150
-
-Am Tag 5 wächst die Zahl der Erkrankten am schnellsten, momentan um 150 Personen pro Tag. Danach wird die Zunahme langsamer: Die Welle ist gebrochen.
-
-> **Wendestellen berechnen**
-> 1. f″(x) = 0 lösen.
-> 2. Prüfen, ob f″ dort das Vorzeichen wechselt.
-> 3. Die y-Koordinate mit f berechnen. Die Steigung im Wendepunkt liefert f′.
-
-**Sonderfall Sattelpunkt**
-
-[[Bild sattel]]
-
-Bei f(x) = x³ ist f′(x) = 3x² und f″(x) = 6x. An der Stelle 0 gilt:
-
-~ f′(0) = 3 · 0² = 0
-~ f″(0) = 6 · 0 = 0
-
-Die Tangente ist dort waagrecht, aber f steigt davor und danach. Es gibt also keinen Hoch- oder Tiefpunkt.
-
-Ein **Sattelpunkt** ist ein Wendepunkt mit waagrechter Tangente.""",[g_wende])
 
 T('Der NEW-Trick',"""**Welche besonderen Stellen von f, f′ und f″ gehören zusammen?**
 
@@ -1612,16 +1625,16 @@ T('Würfeln im Zeitraffer',"""**Was erwartest du: Wie viele Sechser kommen bei 1
 
 [[Klick]]
 
-Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser.
+Nach 10 Würfen springen die Säulen und die Kurve noch wild. Nach 1000 Würfen liegen alle Säulen nahe bei [[1 | 6]] ≈ 0,167, es kommen also etwa 167 Sechser. Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
+
+**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis.
 
 > **Gesetz der großen Zahlen**
 > Die relative Häufigkeit
 > ~ h = [[Anzahl der Treffer | Anzahl n der Versuche]]
 > pendelt sich bei sehr vielen Versuchen bei der Wahrscheinlichkeit P ein. Bei n Versuchen erwartet man ungefähr n · P Treffer.
 
-Das kennst du schon aus dem M5-[[Lernpfad: Grundbegriffe der Wahrscheinlichkeit]].
-
-**Denkfalle:** Kam lange keine Sechs, ist sie trotzdem nicht „fällig“. Der Würfel hat kein Gedächtnis.""")
+""")
 
 A('Übung 1: Häufigkeit und Wahrscheinlichkeit',['m6-zv-gdgz'])
 
@@ -1632,13 +1645,15 @@ T('Ein Würfel: die Zufallsvariable',"""Du würfelst einmal mit einem fairen Wü
 X kann 1, 2, 3, 4, 5 oder 6 sein. Diese Werte bilden die **Wertemenge** W = {1, 2, 3, 4, 5, 6}. Jeder Wert hat die Wahrscheinlichkeit [[1 | 6]]. Übersichtlich in einer Tabelle:
 
 | k | 1 | 2 | 3 | 4 | 5 | 6 | Σ |
-| P(X = k) | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | [[1 | 6]] | 1 |
+| P(X = k) | [[+]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[++]] [[1 | 6]] | [[+]] 1 |
+
+[[Klick]]
 
 P(X = 3) liest man „die Wahrscheinlichkeit, dass X den Wert 3 annimmt“, also dass eine Drei fällt. In der Spalte Σ (großes griechisches Sigma) steht die Summe.
 
 **Summencheck:** Irgendeine Augenzahl fällt sicher. Darum ergeben alle Wahrscheinlichkeiten zusammen 1:
 
-~ [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] + [[1 | 6]] = [[6 | 6]] = 1
+~ [[1 | 6]] + [[1 | 6]] + … + [[1 | 6]] = 6 · [[1 | 6]] = 1
 
 > **Zufallsvariable und Wertemenge**
 > Eine Zufallsvariable X ordnet jedem Ergebnis eines Zufallsversuchs eine Zahl zu.
@@ -1661,7 +1676,9 @@ Die Wertemenge ist W = {0, 3, 6}. Die Wahrscheinlichkeit eines Feldes ist sein A
 Wieder in einer Tabelle:
 
 | k | 0 | 3 | 6 | Σ |
-| P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
+| P(X = k) | [[+]] [[1 | 2]] | [[++]] [[1 | 3]] | [[++]] [[1 | 6]] | [[+]] 1 |
+
+[[Klick]]
 
 **Summencheck:** Der Zeiger bleibt sicher auf einem Feld stehen.
 
@@ -1701,8 +1718,10 @@ T('Die Verteilung der Augensumme',"""**Wie viele Paare gehören zur Augensumme 4
 Je 3 Paare: Die Augensumme 4 entsteht aus (1, 3), (2, 2) und (3, 1), die Augensumme 10 aus (4, 6), (5, 5) und (6, 4). So zählt man für jede Augensumme die Paare ab und dividiert durch 36:
 
 | k | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | Σ |
-| Anzahl der Paare | 1 | 2 | 3 | 4 | 5 | 6 | 5 | 4 | 3 | 2 | 1 | 36 |
-| P(X = k) | [[1 | 36]] | [[2 | 36]] | [[3 | 36]] | [[4 | 36]] | [[5 | 36]] | [[6 | 36]] | [[5 | 36]] | [[4 | 36]] | [[3 | 36]] | [[2 | 36]] | [[1 | 36]] | 1 |
+| Anzahl der Paare | [[+]] 1 | [[++]] 2 | [[++]] 3 | [[++]] 4 | [[++]] 5 | [[++]] 6 | [[++]] 5 | [[++]] 4 | [[++]] 3 | [[++]] 2 | [[++]] 1 | [[++]] 36 |
+| P(X = k) | [[+]] [[1 | 36]] | [[++]] [[2 | 36]] | [[++]] [[3 | 36]] | [[++]] [[4 | 36]] | [[++]] [[5 | 36]] | [[++]] [[6 | 36]] | [[++]] [[5 | 36]] | [[++]] [[4 | 36]] | [[++]] [[3 | 36]] | [[++]] [[2 | 36]] | [[++]] [[1 | 36]] | [[++]] 1 |
+
+[[Klick]]
 
 [[Grafik 1]]
 
@@ -1718,23 +1737,24 @@ T('Mehrere Werte: addieren',"""**Wie wahrscheinlich ist eine Augensumme von höc
 
 [[Klick]]
 
-„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten aus der Tabelle werden addiert:
+„Höchstens 4“ heißt X ≤ 4, also X = 2, 3 oder 4. Die Wahrscheinlichkeiten P(X = 2), P(X = 3) und P(X = 4) aus der Tabelle werden addiert:
 
-~ P(X ≤ 4) = P(X = 2) + P(X = 3) + P(X = 4)
-~  = [[1 | 36]] + [[2 | 36]] + [[3 | 36]] = [[6 | 36]] = [[1 | 6]]
+~ P(X ≤ 4) = [[1 | 36]] + [[2 | 36]] + [[3 | 36]]
+~  = [[6 | 36]] = [[1 | 6]]
 
 Genauso bei „von 5 bis 7“: Beide Grenzen gehören dazu.
 
-~ P(5 ≤ X ≤ 7) = [[4 + 5 + 6 | 36]] = [[15 | 36]] = [[5 | 12]]
+~ P(5 ≤ X ≤ 7) = [[4 | 36]] + [[5 | 36]] + [[6 | 36]]
+~  = [[15 | 36]] = [[5 | 12]]
 
 > **Mehrere Werte zusammenfassen**
 > Gehören zu einem Ereignis mehrere Werte, addiert man ihre Wahrscheinlichkeiten. Achte darauf, ob die Grenze dazugehört:
-> | in Worten | kurz | Grenze |
-> | höchstens a | X ≤ a | gehört dazu |
-> | weniger als a | X < a | gehört nicht dazu |
-> | mindestens a | X ≥ a | gehört dazu |
-> | mehr als a | X > a | gehört nicht dazu |
-> | von a bis b | a ≤ X ≤ b | beide gehören dazu |""")
+> | in Worten | kurz | blau: gehört dazu |
+> | höchstens a | X ≤ a | [[Skizze zv-le]] |
+> | weniger als a | X < a | [[Skizze zv-lt]] |
+> | mindestens a | X ≥ a | [[Skizze zv-ge]] |
+> | mehr als a | X > a | [[Skizze zv-gt]] |
+> | von a bis b | a ≤ X ≤ b | [[Skizze zv-von]] |""")
 
 A('Übung 3: Mehrere Werte',['m6-zv-summe','m6-zv-mindestens','m6-zv-param'])
 
@@ -1745,14 +1765,14 @@ T('Das Gegenereignis',"""**Wie wahrscheinlich ist eine Augensumme von mindestens
 Addieren geht, aber dazu brauchst du 9 Wahrscheinlichkeiten (4, 5, …, 12). Kürzer geht es mit dem Gegenteil: „Nicht mindestens 4“ heißt „höchstens 3“, das sind nur die Werte 2 und 3.
 
 ~ P(X ≥ 4) = 1 − P(X ≤ 3)
-~ = 1 − [[1 + 2 | 36]]
-~ = [[33 | 36]] = [[11 | 12]]
+~ = 1 − ([[1 | 36]] + [[2 | 36]])
+~ = 1 − [[3 | 36]] = [[33 | 36]] = [[11 | 12]]
 
 Das geht, weil alle Wahrscheinlichkeiten zusammen 1 ergeben.
 
 > **Gegenereignis**
 > Das Gegenereignis enthält alle Ergebnisse, die nicht zum Ereignis gehören. Es gilt:
-> ~ P(Ereignis) = 1 − P(Gegenereignis)
+> ~ P(Ereignis) = 1 − P(Gegenereignis)
 > | Ereignis | Gegenereignis |
 > | X ≥ a | X < a |
 > | X > a | X ≤ a |
@@ -1761,11 +1781,11 @@ Das geht, weil alle Wahrscheinlichkeiten zusammen 1 ergeben.
 A('Übung 4: Gegenereignis',['m6-zv-gegen'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| relative Häufigkeit h | Anzahl der Treffer : Anzahl der Versuche |
+| relative Häufigkeit h | [[Anzahl der Treffer | Anzahl der Versuche]] |
 | Gesetz der großen Zahlen | Bei sehr vielen Versuchen pendelt sich h bei P ein, darum P ≈ h. |
 | Zufallsvariable X | ordnet jedem Ergebnis eine Zahl zu |
 | Wertemenge W | alle Werte, die X annehmen kann |
-| Wahrscheinlichkeitsverteilung | Tabelle (oder Stabdiagramm) mit allen Werten k und P(X = k) |
+| Wahrscheinlich­keits­verteilung | Tabelle (oder Stabdiagramm) mit allen Werten k und P(X = k) |
 | Summencheck | Alle Wahrscheinlichkeiten zusammen ergeben 1. |
 | Gleichverteilung | Alle Werte sind gleich wahrscheinlich, wie beim Würfel. |
 | mehrere Werte | Wahrscheinlichkeiten addieren |
@@ -1851,7 +1871,7 @@ Im Mittel verliert man 0,50 € pro Drehung, der Veranstalter verdient sie.
 ~ [[a | 6]] = 1,5 | · 6
 ~ a = 9""")
 
-A('Übung 1: Erwartungswert',['m6-ew-kirtag','m6-v-spiel','m6-ew-fair-param'])
+A('Übung 1: Erwartungswert',['m6-v-spiel','m6-ew-kirtag','m6-ew-fair-param'])
 
 T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichkeit [[1 | 6]] 12 € aus, sonst nichts. Der Erwartungswert ist derselbe:
 
@@ -1884,13 +1904,15 @@ T('Streuung: Glücksrad A gegen B',"""Glücksrad B zahlt mit der Wahrscheinlichk
 Auf lange Sicht zahlen beide 2 € pro Drehung. Aber bei A pendelt sich der Mittelwert schnell ein, bei B springt er bei jedem 12-€-Gewinn nach oben und sinkt dann wieder langsam ab. Der Grund: Bei A liegt jede Auszahlung höchstens 4 € vom Erwartungswert 2 € entfernt, bei B sind es bis zu 10 €.
 
 > **Streuung**
-> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.""")
+> Zwei Zufallsvariablen können denselben Erwartungswert haben und trotzdem verschieden stark um ihn **streuen**. Wie stark, misst man mit einer Zahl.
+> | [[=]] kleine Streuung | große Streuung |
+> | [[Skizze st-k]] | [[Skizze st-g]] |""")
 
 T('Varianz und Standardabweichung',"""**Wie kann man mit einer Zahl angeben, wie stark die Auszahlungen streuen?**
 
 [[Klick]]
 
-Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
+Man nimmt für jeden Wert k den Abstand k − μ (hier ist μ = 2), quadriert ihn (damit sich plus und minus nicht aufheben) und gewichtet mit den Wahrscheinlichkeiten. Das ergibt die **Varianz** V(X).
 
 [[Spalten]]
 
@@ -1901,10 +1923,6 @@ Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quad
 | (k − μ)² | [[+]] 4 | [[++]] 1 | [[++]] 16 | |
 | P(X = k) | [[1 | 2]] | [[1 | 3]] | [[1 | 6]] | 1 |
 
-[[Klick]]
-
-~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
-
 [[Spalte]]
 
 **Glücksrad B**
@@ -1914,7 +1932,15 @@ Man nimmt für jeden Wert k den Abstand k − μ zum Erwartungswert μ = 2, quad
 | (k − μ)² | [[+]] 4 | [[++]] 100 | |
 | P(X = k) | [[5 | 6]] | [[1 | 6]] | 1 |
 
+[[/Spalten]]
+
 [[Klick]]
+
+[[Spalten]]
+
+~ V(A) = 4 · [[1 | 2]] + 1 · [[1 | 3]] + 16 · [[1 | 6]] = 5
+
+[[Spalte]]
 
 ~ V(B) = 4 · [[5 | 6]] + 100 · [[1 | 6]] = 20
 
@@ -1949,10 +1975,10 @@ Man erhält E(X) = 2 und V(X) = 5.""")
 A('Übung 2: Streuung',['m6-ew-rubbellos','m6-ew-vergleich'])
 
 T('Das Wichtigste auf einen Blick',"""| Begriff | Bedeutung |
-| Erwartungswert E(X) | Summe aus Wert mal Wahrscheinlichkeit, Mittelwert auf lange Sicht |
+| Erwartungs­wert E(X) | Summe aus Wert mal Wahrscheinlichkeit, Mittelwert auf lange Sicht |
 | faires Spiel | E(Gewinn) = 0, die erwartete Auszahlung ist gleich dem Einsatz |
 | Varianz V(X) | Summe aus (Wert − μ)² mal Wahrscheinlichkeit |
-| Standardabweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
+| Standard­abweichung σ | √(V(X)), die typische Abweichung von μ, in der Einheit von X |
 
 **Typische Fehler:**
 • Die Werte ohne Wahrscheinlichkeiten mitteln ((0 + 3 + 6) : 3 = 3 ist falsch)
@@ -2533,7 +2559,7 @@ v=[{'id':'v-m6-aenderungsraten','m':6,'v':12,'neu':'Fassung 12: Zuerst das Zahle
    'titel':'Mit der Ableitung arbeiten','beschr':'Die Ableitungsfunktion im Einsatz: momentane Änderungsraten berechnen und deuten, Stellen mit vorgegebener Steigung finden, Tangente und lineare Näherung („was wäre, wenn es gleichmäßig weiterginge?“). Mit Sonnenblume, Kosten, Wasser, Straße und Bakterien, drei Animationen. Etwa 60 Minuten.','schritte':ableitung_anwenden},
   {'id':'v-m6-graphisch-ableiten','m':6,'v':2,'neu':'Fassung 2: Skizzieren von f′ in fünf Schritten (zuerst den Grad überlegen), neue Schritte mit der graphischen Ableitungstabelle und den besonderen Stellen von f und f′, Bilder neben dem Text, neue Aufgaben zum Zuordnen von Graphen.',
    'titel':'Graphisch ableiten','beschr':'Den Graphen von f′ aus dem Graphen von f skizzieren und umgekehrt vom Graphen von f′ auf f schließen: Monotonie, Hoch-, Tief- und Sattelpunkte, Wendestellen. Graphen zuordnen wie bei der Matura. Mit zwei Wanderungen und einem Freibad, drei Animationen (eine zum Selbstzeichnen). Etwa 60 Minuten.','schritte':graphisch_ableiten},
-  {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert, nach jedem Zahlenbeispiel ein eigener Schritt mit der allgemeinen Regel, Bildtabelle zu den Vorzeichen von f′ und f″, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
+  {'id':'v-m6-kurvendiskussion','m':6,'v':11,'neu':'Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Smiley-Trick mit eigener Merkbox, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f\'(t) = 0, t) und Löse(f\'\'(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.',
    'titel':'Kurvendiskussion','beschr':'Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.','schritte':kurvendiskussion},
   {'id':'v-m6-funktionen-aufsuchen','m':6,'v':3,'neu':'Fassung 3: Klarer gegliedert, jedes Beispiel in einem eigenen Schritt, Einsetzen und Ausrechnen in getrennten Schritten, Bildtabelle zur Symmetrie, Bilder neben dem Text, weniger Aufgaben.',
    'neu':'Fassung 2: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken.',

@@ -266,7 +266,7 @@ const SK_FOTO = {
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
   auswahl: { neben: true, k: 'Alle zeigen', t: 'Alle 60 Reihenfolgen: Jede landet im Kästchen ihres Teams.' },
   weglassen: { neben: true, k: [], ms: 600, t: 'Jedes Kästchen ist ein Team, grau steht, wer nicht dabei ist.' },
-  minilotto: { neben: true, k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Balken: relative Häufigkeit.' },
+  minilotto: { neben: true, vor: 1, k: '1 000-mal', t: 'Mini-Lotto 3 aus 6 nach 1000 Ziehungen: Jedes Kästchen ist ein Tipp. Balken: relative Häufigkeit.' },
   basketball: { neben: true, k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern (T) und 2 Fehlwürfen (F).' },
   'basketball-pfad': { k: 'Ganze Serie', z: [.1, .2, .9, .3, .1, .4, .2, .8, .1, .3], t: 'Eine Serie mit 8 Treffern und 2 Fehlwürfen. Unter jedem Wurf steht seine Wahrscheinlichkeit.' },
   'basketball-verteilung': { neben: true, k: '1 000 Serien', t: '1000 Serien: Die blauen Säulen (relative Häufigkeiten) liegen nahe bei den schwarzen Strichen (Bernoulli-Formel).' },
