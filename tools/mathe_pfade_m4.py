@@ -909,7 +909,7 @@ Ob zwei Geraden g: X = P + t · [[→a]] und h: X = Q + s · [[→b]] einander s
 
 > **Lage zweier Geraden**
 > | Lage | gemein­same Punkte | Richtungs­vektoren |
-> | schnei­dend | genau einer | nicht parallel |
+> | schnei­dend | genau einer: Schnitt­punkt S | nicht parallel |
 > | parallel | keiner | parallel und Q ∉ g |
 > | ident | unend­lich viele | parallel und Q ∈ g |
 
