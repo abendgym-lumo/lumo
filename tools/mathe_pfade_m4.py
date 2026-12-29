@@ -2597,7 +2597,7 @@ PFADE.append({'id': 'v-m4-ex-linexp', 'm': 4, 'v': 3, 'neu': 'Fassung 3: Tabelle
 #     abgerollter Graph, sin(x + π/2) = cos(x)). Eigene Kontexte, Bilder und Zahlen. Wertetabellen (Johannes 27.12., 11:37).
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**
+T('Worum geht es?', """Ein Riesenrad hat einen Radius von 30 m. Am Rand leuchtet eine Lampe. Sie startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Lampe nach einer Drehung um 150°?**
 
 [[Klick]]
 
@@ -2607,7 +2607,7 @@ Die Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150�
 
 ~ h = 30 · sin 30° = 15
 
-Die Gondel ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:
+Die Lampe ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:
 
 ~ h = 30 · sin 150° = 15
 
@@ -2622,7 +2622,7 @@ Die Gondel ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:
 | 270° | −30 m |
 | 360° | 0 m |
 
-Bei 270° ist die Gondel 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne.""")
+Bei 270° ist die Lampe 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne.""")
 
 T('Sinus und Cosinus am Einheitskreis', """Den Einheitskreis kennst du aus M3: ein Kreis mit Radius 1. **Wo liest man dort sin 150° und cos 150° ab?**
 
@@ -2650,11 +2650,11 @@ T('Das Bogenmaß', """Winkel misst du bisher in Grad. **Kann man einen Winkel au
 
 [[Animation wfschnur]]
 
-Ein Marienkäfer legt am Kreis Schnurstücke ab, jedes so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2. Rundherum passen 2π ≈ 6,28 Stücke, denn der Umfang ist 2π · r.
+Man misst den Kreis mit einer Schnur ab, die so lang ist wie der Radius. Passt die Schnur einmal in den Bogen, dann ist der Winkel 1. Passt sie zweimal, dann ist der Winkel 2. Rundherum passt sie 2π ≈ 6,28-mal, denn der Umfang ist 2π · r.
 
 [[Klick]]
 
-**Die Gondel (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**
+**Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**
 
 [[Klick]]
 
@@ -2705,7 +2705,7 @@ Diese Winkel kommen oft vor:
 | 270° | [[3π | 2]] ≈ 4,71 |
 | 360° | 2π ≈ 6,28 |
 
-**Welchen Weg legt die Gondel bei der Drehung um 150° zurück?**
+**Welchen Weg legt die Lampe bei der Drehung um 150° zurück?**
 
 [[Klick]]
 
@@ -2772,7 +2772,7 @@ Beide Graphen haben dieselbe Form. Der Sinus erreicht den Wert 1 bei [[π | 2]],
 > ~ cos(x) = sin(x + [[π | 2]])
 > Verschiebt man den Graphen der Sinusfunktion um [[π | 2]] nach links, erhält man den Graphen der Cosinusfunktion.""")
 
-T('Die Periode 2π', """Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**
+T('Die Periode 2π', """Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Lampe?**
 
 [[Klick]]
 
@@ -2786,7 +2786,7 @@ Nach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen 
 
 [[Klick]]
 
-**Wie hoch über der Achse ist die Gondel beim Drehwinkel x = 2?**
+**Wie hoch über der Achse ist die Lampe beim Drehwinkel x = 2?**
 
 [[Klick]]
 

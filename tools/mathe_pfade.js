@@ -3889,7 +3889,7 @@
    {
     "typ": "text",
     "titel": "Worum geht es?",
-    "text": "Ein Riesenrad hat einen Radius von 30 m. Eine Gondel startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Gondel nach einer Drehung um 150°?**\n\n[[Klick]]\n\n[[Bild wf-riesenrad]]\n\nDie Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150° = 30° ein:\n\n~ h = 30 · sin 30° = 15\n\nDie Gondel ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:\n\n~ h = 30 · sin 150° = 15\n\n[[Klick]]\n\n| Drehwinkel | [[+]] Höhe |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\nBei 270° ist die Gondel 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne."
+    "text": "Ein Riesenrad hat einen Radius von 30 m. Am Rand leuchtet eine Lampe. Sie startet rechts auf Höhe der Achse, das Rad dreht sich gegen den Uhrzeigersinn. **Wie hoch über der Achse ist die Lampe nach einer Drehung um 150°?**\n\n[[Klick]]\n\n[[Bild wf-riesenrad]]\n\nDie Speiche ist die Hypotenuse. Mit der Achse schließt sie links 180° − 150° = 30° ein:\n\n~ h = 30 · sin 30° = 15\n\nDie Lampe ist 15 m über der Achse. Direkt mit 150° kommt dasselbe heraus:\n\n~ h = 30 · sin 150° = 15\n\n[[Klick]]\n\n| Drehwinkel | [[+]] Höhe |\n| 0° | 0 m |\n| 30° | 15 m |\n| 90° | 30 m |\n| 150° | 15 m |\n| 180° | 0 m |\n| 270° | −30 m |\n| 360° | 0 m |\n\nBei 270° ist die Lampe 30 m unter der Achse, daher das Minus. Nach 360° beginnt alles von vorne."
    },
    {
     "typ": "text",
@@ -3899,7 +3899,7 @@
    {
     "typ": "text",
     "titel": "Das Bogenmaß",
-    "text": "Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nEin Marienkäfer legt am Kreis Schnurstücke ab, jedes so lang wie der Radius. Zu einem Stück gehört der Winkel 1, zu zwei Stücken der Winkel 2. Rundherum passen 2π ≈ 6,28 Stücke, denn der Umfang ist 2π · r.\n\n[[Klick]]\n\n**Die Gondel (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\nDer Radius passt zweimal in den Bogen:\n\n~ α = [[60 | 30]] = 2"
+    "text": "Winkel misst du bisher in Grad. **Kann man einen Winkel auch mit einer Länge messen?**\n\n[[Klick]]\n\n[[Animation wfschnur]]\n\nMan misst den Kreis mit einer Schnur ab, die so lang ist wie der Radius. Passt die Schnur einmal in den Bogen, dann ist der Winkel 1. Passt sie zweimal, dann ist der Winkel 2. Rundherum passt sie 2π ≈ 6,28-mal, denn der Umfang ist 2π · r.\n\n[[Klick]]\n\n**Die Lampe (Radius 30 m) legt am Kreis 60 m zurück. Um welchen Winkel hat sich das Riesenrad gedreht?**\n\n[[Klick]]\n\nDer Radius passt zweimal in den Bogen:\n\n~ α = [[60 | 30]] = 2"
    },
    {
     "typ": "text",
@@ -3909,7 +3909,7 @@
    {
     "typ": "text",
     "titel": "Grad und Bogenmaß umrechnen",
-    "text": "Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**\n\n[[Klick]]\n\n[[Bild wf-umrechnen]]\n\n~ 150° · [[π | 180°]] = [[5π | 6]] ≈ 2,62\n\n**Wie viel Grad hat der Winkel 2?**\n\n[[Klick]]\n\n~ 2 · [[180° | π]] ≈ 114,6°\n\n[[Klick]]\n\nDiese Winkel kommen oft vor:\n\n| Grad | [[+]] Bogenmaß |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n**Welchen Weg legt die Gondel bei der Drehung um 150° zurück?**\n\n[[Klick]]\n\n~ b = α · r = [[5π | 6]] · 30 ≈ 78,5\n\nSie legt etwa 78,5 m zurück."
+    "text": "Ein ganzer Kreis hat 360° oder 2π, ein halber Kreis also 180° oder π. **Wie groß ist der Winkel 150° im Bogenmaß?**\n\n[[Klick]]\n\n[[Bild wf-umrechnen]]\n\n~ 150° · [[π | 180°]] = [[5π | 6]] ≈ 2,62\n\n**Wie viel Grad hat der Winkel 2?**\n\n[[Klick]]\n\n~ 2 · [[180° | π]] ≈ 114,6°\n\n[[Klick]]\n\nDiese Winkel kommen oft vor:\n\n| Grad | [[+]] Bogenmaß |\n| 30° | [[π | 6]] ≈ 0,52 |\n| 45° | [[π | 4]] ≈ 0,79 |\n| 60° | [[π | 3]] ≈ 1,05 |\n| 90° | [[π | 2]] ≈ 1,57 |\n| 180° | π ≈ 3,14 |\n| 270° | [[3π | 2]] ≈ 4,71 |\n| 360° | 2π ≈ 6,28 |\n\n**Welchen Weg legt die Lampe bei der Drehung um 150° zurück?**\n\n[[Klick]]\n\n~ b = α · r = [[5π | 6]] · 30 ≈ 78,5\n\nSie legt etwa 78,5 m zurück."
    },
    {
     "typ": "aufgaben",
@@ -3933,7 +3933,7 @@
    {
     "typ": "text",
     "titel": "Die Periode 2π",
-    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Gondel?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Gondel beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein."
+    "text": "Das Riesenrad dreht sich weiter, eine zweite Runde, eine dritte Runde. **Was passiert mit der Höhe der Lampe?**\n\n[[Klick]]\n\n[[Bild wf-periode]]\n\nNach jeder ganzen Umdrehung ist P wieder an derselben Stelle. Darum wiederholen sich alle Werte nach 2π. Sinus und Cosinus sind **periodisch**.\n\n> **Periode 2π**\n> ~ sin(x + 2π) = sin(x)\n> ~ cos(x + 2π) = cos(x)\n\n[[Klick]]\n\n**Wie hoch über der Achse ist die Lampe beim Drehwinkel x = 2?**\n\n[[Klick]]\n\n~ h(2) = 30 · sin(2) ≈ 27,28\n\nSie ist etwa 27,28 m über der Achse.\n\n**Mit Technologie:** Hier muss im Bogenmaß gerechnet werden. GeoGebra macht das ohne Gradzeichen von selbst. Am TI-Nspire stellst du den Winkel in den Dokument­einstellungen auf Bogenmaß, am Taschenrechner den Modus RAD ein."
    },
    {
     "typ": "aufgaben",

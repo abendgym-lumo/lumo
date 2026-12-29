@@ -9052,14 +9052,11 @@ function wfRollAnim(art){const nm=art==='sin'?'Sinus':'Cosinus',wert=art==='sin'
       mal()}}}
 ANIM.wfsinus=wfRollAnim('sin');ANIM.wfcosinus=wfRollAnim('cos');
 /* ---------- Animation: Wie oft passt der Radius als Schnur um den Kreis? ---------- */
-ANIM.wfschnur={unter:'Ein Marienkäfer legt eine Schnur, die so lang ist wie der Radius, immer wieder am Kreis entlang. Sechs ganze Stücke passen, dazu ein Rest von etwa 0,28 Radien: Der Umfang ist 2π ≈ 6,28 Radien lang.',init(box){
+ANIM.wfschnur={unter:'Eine Schnur, die so lang ist wie der Radius, wird immer wieder an den Kreis gelegt. Sechs ganze Stücke passen, dazu ein Rest von etwa 0,28 Radien: Der Umfang ist 2π ≈ 6,28 Radien lang.',init(box){
   box.classList.add('par');const P2=2*Math.PI,W=350,H=300,cx=172,cy=170,R=88;let p=0,lauf=false,fertig=false;
   const gd=document.createElement('div');gd.className='par-g';box.appendChild(gd);
   const inf=document.createElement('div');inf.className='par-info';const pf=document.createElement('p');pf.className='par-f';pf.setAttribute('aria-live','polite');const pd=document.createElement('p');pd.className='par-v';pd.style.margin='0 0 6px';inf.append(pf,pd);box.appendChild(inf);
   const pt=(a,r)=>[cx+r*Math.cos(a),cy-r*Math.sin(a)];
-  function kaefer(a){const [x,y]=pt(a,R),tx=-Math.sin(a),ty=-Math.cos(a),hx=x+tx*8,hy=y+ty*8,nx=-ty,ny=tx;
-    return`<circle cx="${f1(hx)}" cy="${f1(hy)}" r="4" fill="#222"/><circle cx="${f1(x)}" cy="${f1(y)}" r="7.5" fill="#d62c1a" stroke="#222" stroke-width="1.2"/>`+svgL(x-tx*7.5,y-ty*7.5,x+tx*5,y+ty*5,'#222',1.2)+
-      `<circle cx="${f1(x+nx*3.3-tx*1.5)}" cy="${f1(y+ny*3.3-ty*1.5)}" r="1.6" fill="#222"/><circle cx="${f1(x-nx*3.3-tx*1.5)}" cy="${f1(y-ny*3.3-ty*1.5)}" r="1.6" fill="#222"/><circle cx="${f1(x+nx*2.6+tx*3)}" cy="${f1(y+ny*2.6+ty*3)}" r="1.3" fill="#222"/><circle cx="${f1(x-nx*2.6+tx*3)}" cy="${f1(y-ny*2.6+ty*3)}" r="1.3" fill="#222"/>`}
   function mal(){const m=fertig?P2:p;let s='';
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#999" stroke-width="2"/>`+`<circle cx="${cx}" cy="${cy}" r="3.5" fill="#222"/>`;
     /* Radius (grün) */
@@ -9071,7 +9068,7 @@ ANIM.wfschnur={unter:'Ein Marienkäfer legt eine Schnur, die so lang ist wie der
     /* erstes Stück: Winkel 1 im Bogenmaß */
     if(m>=1){const [ax,ay]=pt(1,R);s+=svgL(cx,cy,ax,ay,'#777',1.5,'5 4')+`<path d="${wfBog(cx,cy,30,0,1)}" fill="none" stroke="#7a4a00" stroke-width="2"/>`+wfT(cx+44*Math.cos(0.5)+4,cy-44*Math.sin(0.5)+5,'1',{s:15,b:1,c:'#7a4a00',a:'start'})}
     if(!p&&!fertig){/* Schnur, so lang wie der Radius, noch gerade */s+=svgL(cx+R,cy,cx+R,cy-R,WF_S,5)+wfT(cx+R+8,cy-R/2,'Schnur',{s:13,b:1,c:WF_S,a:'start'})+wfT(cx+R+8,cy-R/2+16,'= Radius',{s:13,b:1,c:WF_S,a:'start'})}
-    else if(!fertig)s+=kaefer(Math.min(m,P2));
+    else if(!fertig){const [ex,ey]=pt(Math.min(m,P2),R);s+=`<circle cx="${f1(ex)}" cy="${f1(ey)}" r="5" fill="#222"/>`}
     const n=Math.floor(m+1e-9);
     s+=wfT(10,24,fertig?'6 Radien + Rest ≈ 6,28 Radien':m>0?'abgelegt: '+wfZ(m,1)+' Radien':'Kreis mit Radius r',{s:15,b:1,a:'start',c:'#222'});
     if(fertig)s+=wfT(10,44,'Umfang = 2π · r ≈ 6,28 · r',{s:14,b:1,a:'start',c:WF_V});
@@ -9093,9 +9090,9 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     /* Gestell und Boden */
     s+=svgL(cx,cy,cx-62,290,'#8a8f99',5)+svgL(cx,cy,cx+62,290,'#8a8f99',5)+svgL(20,291,320,291,'#6b7a3a',4);
     /* Speichen, Kranz, Gondeln */
-    for(let k=0;k<8;k++){const [x,y]=pt(k*Math.PI/4);s+=svgL(cx,cy,x,y,'#c7ccd6',1.6)}
+    for(let k=0;k<6;k++){const [x,y]=pt(k*Math.PI/3);s+=svgL(cx,cy,x,y,'#c7ccd6',1.6)}
     s+=`<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#8a8f99" stroke-width="3"/>`;
-    for(let k=0;k<12;k++){const w=k*Math.PI/6;if(Math.abs(w-a)<0.01)continue;const [x,y]=pt(w);s+=svgL(x,y,x,y+6,'#8a8f99',1.4)+`<rect x="${f1(x-7)}" y="${f1(y+6)}" width="14" height="10" rx="3" fill="#d9dde5" stroke="#8a8f99" stroke-width="1.2"/>`}
+    for(let k=0;k<6;k++){const w=k*Math.PI/3;const [x,y]=pt(w);s+=svgL(x,y,x,y+6,'#8a8f99',1.4)+`<rect x="${f1(x-7)}" y="${f1(y+6)}" width="14" height="10" rx="3" fill="#d9dde5" stroke="#8a8f99" stroke-width="1.2"/>`}
     /* Achse (waagrecht durch die Nabe) */
     s+=svgL(cx-R-18,cy,cx+R+26,cy,'#444',1.4,'6 4')+wfT(cx+R+26,cy-7,'Achse',{s:12,a:'end',c:'#444'});
     const [gx,gy]=pt(a);
@@ -9104,8 +9101,9 @@ function wfBild(art){let s='';const P2=2*Math.PI;
     {const [ex,ey]=pt(a,30),[bx,by]=pt(a-0.22,30);s+=wPfeilS([ex,ey],[bx,by],4.5,WF_V)}
     s+=wfT(cx+46*Math.cos(1.25),cy-46*Math.sin(1.25)+4,'150°',{s:14,b:1,c:WF_V});
     s+=svgL(cx,cy,gx,gy,WF_G,3)+wfT((cx+gx)/2+4,(cy+gy)/2+18,'30 m',{s:13,b:1,c:WF_G});
-    s+=svgL(gx,gy,gx,gy+6,'#333',1.6)+`<rect x="${f1(gx-9)}" y="${f1(gy+6)}" width="18" height="13" rx="3" fill="#f4b400" stroke="#333" stroke-width="1.4" opacity=".85"/>`;
-    s+=svgL(gx,cy,gx,gy,WF_S,4)+wfT(gx-12,(cy+gy)/2+9,'h',{s:16,b:1,c:WF_S,a:'end'})+`<circle cx="${f1(gx)}" cy="${f1(gy)}" r="3.5" fill="#111"/>`;
+    /* Lampe am Rand mit Strahlen */
+    for(let k=0;k<8;k++){const w=k*Math.PI/4+.2;s+=svgL(gx+10*Math.cos(w),gy+10*Math.sin(w),gx+15*Math.cos(w),gy+15*Math.sin(w),'#e0a100',2)}
+    s+=svgL(gx,cy,gx,gy,WF_S,4)+wfT(gx-12,(cy+gy)/2+9,'h',{s:16,b:1,c:WF_S,a:'end'})+`<circle cx="${f1(gx)}" cy="${f1(gy)}" r="6.5" fill="#ffd23f" stroke="#333" stroke-width="1.6"/>`+wfT(gx-14,gy-13,'Lampe',{s:13,b:1,c:'#333',a:'end'});
     s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#444"/>`+wRecht([gx,cy],[cx,cy],[gx,gy],{s:10});
     s+=wfT(10,22,'Riesenrad, Radius 30 m',{s:14,b:1,a:'start'})+wfT(330,22,'h = 30 · sin α',{s:14,b:1,a:'end',c:WF_S});
     return s}
@@ -11479,7 +11477,7 @@ const BILDER={
  'ex5-auto':{w:340,h:300,neben:true,alt:'Wert eines Autos von 20 000 € abhängig von der Zeit. Blau linear: jedes Jahr 2 000 € weniger, nach 10 Jahren 0 €. Rot exponentiell: jedes Jahr mal 0,9, der Graph nähert sich der Zeitachse, erreicht 0 aber nie.',svg:()=>ex5Bild('auto')},
  'ex5-staedte':{w:340,h:300,neben:true,alt:'Einwohnerzahlen zweier Städte. Blau Stadt A linear 50 000 + 1 500 · t, rot Stadt B exponentiell 40 000 · 1,04 hoch t. Die Graphen schneiden sich bei t ≈ 15,3, danach hat B mehr Einwohner.',svg:()=>ex5Bild('staedte')},
  'ex5-messwerte':{w:340,h:300,neben:true,alt:'Fünf Messwerte eines Medikaments im Blut: 200, 164, 134, 110, 90 mg bei t = 0 bis 4 Stunden. Rot die Exponentialfunktion 200 · 0,82 hoch t, sie geht durch alle Punkte und bleibt positiv. Blau gestrichelt die Gerade 200 − 36t durch die ersten beiden Punkte, sie liegt bald unter den Messwerten und wird ab t ≈ 5,6 negativ.',svg:()=>ex5Bild('messwerte')},
- 'wf-riesenrad':{w:340,h:300,neben:true,alt:'Riesenrad mit Radius 30 m. Eine Gondel hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
+ 'wf-riesenrad':{w:340,h:300,neben:true,alt:'Riesenrad mit Radius 30 m. Eine Lampe am Rand hat sich von der Höhe der Achse aus um 150 Grad gegen den Uhrzeigersinn gedreht. Ihre Höhe h über der Achse ist rot eingezeichnet: h = 30 · sin α.',svg:()=>wfBild('riesenrad')},
  'wf-bogen':{w:300,h:300,neben:true,alt:'Kreis mit Radius r. Zwei Radien schließen den Winkel α ein, der zugehörige Kreisbogen b ist rot. Das Bogenmaß ist α = b : r.',svg:()=>wfBild('bogen')},
  'wf-verschoben':{w:350,h:300,neben:true,alt:'Graphen von sin x (rot) und cos x (blau) von −π/2 bis 2π. Pfeile zeigen: Der Cosinus-Graph ist der um π/2 nach links verschobene Sinus-Graph, zum Beispiel liegt das Maximum des Sinus bei π/2, das des Cosinus bei 0.',svg:()=>wfBild('verschoben')},
  'wf-periode':{w:350,h:280,neben:true,alt:'Graph von sin x von 0 bis 4π. Die erste Runde von 0 bis 2π ist rot, die zweite von 2π bis 4π violett und sieht genau gleich aus. Bei x = 1 und x = 1 + 2π hat der Graph dieselbe Höhe.',svg:()=>wfBild('periode')},
