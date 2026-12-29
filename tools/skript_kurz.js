@@ -7,6 +7,8 @@
 const SK_KURZ = {
   'v-u1-daten': ['¶**Zuerst ausprobieren:**', '¶**Dann Detektiv spielen:**'],
   'v-u1-zahlen': ['¶Dann löst du die **Aufträge**', '¶Hier hat der Strahl fast keine Striche.', '¶**Zu zweit:** Eine Person sagt, wo der Zeiger'],
+  'v-u1-plusminus': ['Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.'],
+  'v-u1-maldurch': ['Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.'],
   'v-m2-zehner': ['¶**Überblick:**', '¶[[Bild eh-kette]]'],
   'v-m2-potenzen': [
     ['** Stell in der Animation zuerst m = 3 und n = 3 ein, dann m = 2 und n = 5. Kürze und schau, was übrig bleibt.', '** Kürze wieder und schau, was übrig bleibt.']
@@ -307,6 +309,9 @@ const SK_FOTO = {
   usplus: { neben: true, k: ['▶ Nächster', '▶ Nächster', '▶ Nächster'], auch: { k: ['Zu Minus', '▶ Nächster', '▶ Nächster', '▶ Nächster'] }, t: 'Oben addieren, unten subtrahieren: von rechts nach links, Spalte für Spalte. Die kleine 1 ist der Übertrag.' },
   usmal: { neben: true, k: Array(9).fill('▶ Nächster'), t: 'Zuerst mal 2 Zehner, dann mal 6 Einer, dann zusammenzählen. Die graue Null zeigt, dass die erste Zeile Zehner sind.' },
   usdurch: { neben: true, k: Array(6).fill('▶ Nächster'), auch: { k: ['Andere', 'Andere', ...Array(6).fill('▶ Nächster')] }, t: 'Oben geht die Rechnung ohne Rest auf. Unten passt die 6 nicht in die 5: Im Ergebnis steht eine 0.' },
+  uspmcoach: { tx: 'Rechne im Heft: 478 + 356, 2 746 + 1 385, 823 − 357 und 3 240 − 1 575. Weißt du nicht weiter, hilft dir in Lumo das Engerl.' },
+  usmalcoach: { tx: 'Rechne im Heft: 347 · 6, 208 · 7, 347 · 26 und 519 · 48. Weißt du nicht weiter, hilft dir in Lumo das Engerl.' },
+  usdivcoach: { tx: 'Rechne im Heft: 861 : 7, 4 567 : 6, 9 954 : 9 und 912 : 24. Weißt du nicht weiter, hilft dir in Lumo das Engerl.' },
   usziel: { tx: 'Beispiel: Deine Ziffern sind 2, 3, 5, 6, 8 und 9.' },
   uspunkte: { neben: true, sl: [7, 8, 5], t: '7 Reihen mit je 8 Punkten, geteilt nach 5 Punkten.' },
   usjagd: { tx: 'Beginne mit 12 Punkten. Nimm danach 16, 24 und 17 Punkte.' },

@@ -11854,7 +11854,7 @@
   "m": 1,
   "v": 1,
   "titel": "Addieren und Subtrahieren",
-  "beschr": "Bedeutungen von plus und minus, Kopfrechnen in Sprüngen, Fachwörter und Probe, schriftlich rechnen mit Überschlag, geschickt verändern. Mit Sprüngen am Zahlenstrahl und dem Spiel „Triff 1 000“. Etwa 150 Minuten.",
+  "beschr": "Bedeutungen von plus und minus, Kopfrechnen in Sprüngen, Fachwörter und Probe, schriftlich rechnen mit Überschlag, geschickt verändern. Mit Sprüngen am Zahlenstrahl, Rechnen mit Coach und dem Spiel „Triff 1 000“. Etwa 150 Minuten.",
   "schritte": [
    {
     "typ": "aufgaben",
@@ -11892,6 +11892,11 @@
     "typ": "text",
     "titel": "Schriftlich rechnen",
     "text": "Große Zahlen rechnest du schriftlich. Schreib die Zahlen stellengerecht untereinander: Einer unter Einer, Zehner unter Zehner.\n\n[[Animation usplus]]\n\nMach **zuerst einen Überschlag**. Dann weißt du ungefähr, was herauskommen muss.\n\n[[Klick]]\n\n**Beim Subtrahieren** fragst du in jeder Spalte: Wie viel fehlt von unten nach oben? Geht das nicht, hol dir oben 10 dazu und merk dir 1 für die nächste Spalte.\n\n[[Klick]]\n\nHast du das Subtrahieren in der Volksschule anders gelernt? Dein Weg ist auch richtig. Wichtig ist, dass du ihn sicher kannst.\n\n[[Klick]]\n\n> **In dieser Reihenfolge:** Überschlag, genau rechnen, Probe oder Vergleich mit dem Überschlag."
+   },
+   {
+    "typ": "text",
+    "titel": "Plus und Minus mit Coach",
+    "text": "Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.\n\n[[Animation uspmcoach]]"
    },
    {
     "typ": "text",
@@ -11938,7 +11943,7 @@
   "m": 1,
   "v": 1,
   "titel": "Multiplizieren und Dividieren",
-  "beschr": "Punktmuster, Teilen und Messen, Rest, schriftlich multiplizieren und dividieren, geschickt verändern. Mit Keks-Verteiler und dem Spiel „Rechteck-Jagd“. Etwa 200 Minuten.",
+  "beschr": "Punktmuster, Teilen und Messen, Rest, schriftlich multiplizieren und dividieren, geschickt verändern. Mit Keks-Verteiler, Rechnen mit Coach und dem Spiel „Rechteck-Jagd“. Etwa 200 Minuten.",
   "schritte": [
    {
     "typ": "aufgaben",
@@ -11990,8 +11995,18 @@
    },
    {
     "typ": "text",
+    "titel": "Multiplizieren mit Coach",
+    "text": "Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.\n\n[[Animation usmalcoach]]"
+   },
+   {
+    "typ": "text",
     "titel": "Schriftlich dividieren",
-    "text": "Beim Dividieren beginnst du **links**, bei der größten Stelle.\n\n[[Animation usdurch]]\n\n[[Klick]]\n\n> **Immer dieselben drei Schritte:**\n> 1. Wie oft passt der Divisor hinein?\n> 2. Rest anschreiben.\n> 3. Nächste Ziffer herunterholen.\n\n[[Klick]]\n\n**Vorsicht bei der Null:** Passt der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.\n\n[[Klick]]\n\nMach immer die **Probe**: Ergebnis mal Divisor plus Rest.\n\n~ 209 · 6 + 2 = 1 254 + 2 = 1 256"
+    "text": "Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.\n\n[[Animation usdurch]]\n\n[[Klick]]\n\n> **Immer dieselben drei Schritte:**\n> 1. Wie oft geht der Divisor hinein?\n> 2. Rest anschreiben.\n> 3. Nächste Ziffer herunterholen.\n\n[[Klick]]\n\n**Vorsicht bei der Null:** Geht der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.\n\n[[Klick]]\n\nMach immer die **Probe**: Ergebnis mal Divisor plus Rest.\n\n~ 209 · 6 + 2 = 1 254 + 2 = 1 256"
+   },
+   {
+    "typ": "text",
+    "titel": "Dividieren mit Coach",
+    "text": "Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.\n\n[[Animation usdivcoach]]"
    },
    {
     "typ": "text",

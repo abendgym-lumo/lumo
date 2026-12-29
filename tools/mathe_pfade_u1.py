@@ -394,6 +394,10 @@ Hast du das Subtrahieren in der Volksschule anders gelernt? Dein Weg ist auch ri
 
 > **In dieser Reihenfolge:** Überschlag, genau rechnen, Probe oder Vergleich mit dem Überschlag.""")
 
+T('Plus und Minus mit Coach', """Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.
+
+[[Animation uspmcoach]]""")
+
 T('Was passiert, wenn …?', """**Sind 603 − 298 und 605 − 300 gleich viel?** Überleg, bevor du rechnest.
 
 [[Klick]]
@@ -445,7 +449,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 A('Selbsttest', ['u1-pm-st-kopf', 'u1-pm-st-schriftlich', 'u1-pm-st-begriff', 'u1-pm-st-buch', 'u1-pm-st-mauer'])
 P('v-u1-plusminus', 'Addieren und Subtrahieren',
   'Bedeutungen von plus und minus, Kopfrechnen in Sprüngen, Fachwörter und Probe, schriftlich rechnen mit Überschlag, geschickt verändern. '
-  'Mit Sprüngen am Zahlenstrahl und dem Spiel „Triff 1 000“. Etwa 150 Minuten.'.replace('1 000', '1\u00a0000'))
+  'Mit Sprüngen am Zahlenstrahl, Rechnen mit Coach und dem Spiel „Triff 1 000“. Etwa 150 Minuten.'.replace('1 000', '1\u00a0000'))
 
 # ---------------------------------------------------------------------------
 # 1.4  Multiplizieren und Dividieren (Zahlen und Maße)
@@ -561,26 +565,34 @@ Die erste Zeile gehört zu den **Zehnern**. Darum endet sie auf 0. Viele lassen 
 
 **Überschlag:** Runde beide Zahlen: 300 · 30 = 9 000. Das genaue Ergebnis 9 022 passt dazu.""")
 
-T('Schriftlich dividieren', """Beim Dividieren beginnst du **links**, bei der größten Stelle.
+T('Multiplizieren mit Coach', """Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.
+
+[[Animation usmalcoach]]""")
+
+T('Schriftlich dividieren', """Beim Dividieren beginnst du **links**, bei der größten Stelle. **Bestimme zuerst den Stellenwert:** 7 geht in 8 Hunderter. Das Ergebnis beginnt also bei den Hundertern und hat 3 Stellen.
 
 [[Animation usdurch]]
 
 [[Klick]]
 
 > **Immer dieselben drei Schritte:**
-> 1. Wie oft passt der Divisor hinein?
+> 1. Wie oft geht der Divisor hinein?
 > 2. Rest anschreiben.
 > 3. Nächste Ziffer herunterholen.
 
 [[Klick]]
 
-**Vorsicht bei der Null:** Passt der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.
+**Vorsicht bei der Null:** Geht der Divisor nicht hinein, schreibst du im Ergebnis eine 0. Schau dir das bei 1 256 : 6 an.
 
 [[Klick]]
 
 Mach immer die **Probe**: Ergebnis mal Divisor plus Rest.
 
 ~ 209 · 6 + 2 = 1 254 + 2 = 1 256""")
+
+T('Dividieren mit Coach', """Jetzt bist du dran. Weißt du nicht weiter? Drück auf **Hilfe**. Dann kommt dein Engerl und sagt dir den nächsten Schritt.
+
+[[Animation usdivcoach]]""")
 
 T('Was passiert, wenn …?', """**5 · 18 oder 10 · 9: Was ist mehr?** Überleg, bevor du rechnest.
 
@@ -621,7 +633,7 @@ T('Das Wichtigste auf einen Blick', """| Thema | Merke |
 A('Selbsttest', ['u1-md-st-kopf', 'u1-md-st-schriftlich', 'u1-md-st-lift', 'u1-md-st-null', 'u1-md-st-denk'])
 P('v-u1-maldurch', 'Multiplizieren und Dividieren',
   'Punktmuster, Teilen und Messen, Rest, schriftlich multiplizieren und dividieren, geschickt verändern. '
-  'Mit Keks-Verteiler und dem Spiel „Rechteck-Jagd“. Etwa 200 Minuten.')
+  'Mit Keks-Verteiler, Rechnen mit Coach und dem Spiel „Rechteck-Jagd“. Etwa 200 Minuten.')
 
 # ---------------------------------------------------------------------------
 # 1.5  Vorrang, Klammern und Rechengesetze (Zahlen und Maße)
