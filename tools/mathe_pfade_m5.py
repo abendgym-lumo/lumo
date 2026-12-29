@@ -63,7 +63,7 @@ T('Worum geht es?', """Beim Spieleabend wirft Tom zwei Würfel. Wer die Augensum
 
 [[Klick]]
 
-Für die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man Wahrscheinlichkeiten richtig begründet, lernst du hier Schritt für Schritt: zuerst die Begriffe an einem Würfel, dann die Laplace-Wahrscheinlichkeit, dann Toms zwei Würfel und zum Schluss, was man tut, wenn man nicht abzählen kann.""")
+Für die Augensumme 12 braucht man zwei Sechser. Die 7 entsteht auf viele Arten: 1 + 6, 2 + 5, 3 + 4 und so weiter. Tom irrt sich also. Wie man es richtig rechnet, lernst du hier zuerst an einem Würfel, dann an Toms zwei Würfeln.""")
 
 T('Zufallsexperiment und Grundraum', """Du wirfst einen Würfel. **Kannst du vorhersagen, welche Augenzahl fällt? Was kann herauskommen?**
 
@@ -79,14 +79,14 @@ Alle möglichen Ausgänge fasst man zu einer Menge zusammen, dem **Grundraum**. 
 > **Grundraum**
 > Der Grundraum Ω ist die Menge aller möglichen Ausgänge eines Zufallsexperiments. |Ω| ist die Anzahl seiner Elemente.
 
-Weitere Zufallsexperimente vom Spieleabend:
+[[Bild zufallsgeraete]]
 
-| Zufallsexperiment | [[+]] Grundraum Ω | [[++]] |Ω| |
-| Münze werfen | {Kopf, Zahl} | 2 |
-| Glücksrad mit den Feldern 1 bis 8 drehen | {1, 2, …, 8} | 8 |
-| Spielstein aus einem Säckchen ziehen | {rot, blau, gelb} | 3 |
+Weitere Zufallsexperimente vom Spieleabend: eine Münze werfen, ein Glücksrad mit den Feldern 1 bis 8 drehen, einen Spielstein aus einem Säckchen ziehen.
 
-[[Bild zufallsgeraete]]""")
+| Experiment | [[+]] Ω | [[++]] |Ω| |
+| Münze | {Kopf, Zahl} | 2 |
+| Glücksrad | {1, 2, …, 8} | 8 |
+| Säckchen | {rot, blau, gelb} | 3 |""")
 
 T('Ereignisse', """Bei einem Brettspiel darfst du nur starten, wenn du eine **gerade Zahl** würfelst. **Welche Ausgänge sind dafür günstig?**
 
@@ -118,9 +118,9 @@ T('Die Laplace-Wahrscheinlichkeit', """Bei einem fairen Würfel ist keine Augenz
 
 ~ P(gerade Zahl) = [[3 | 6]] = 0,5 = 50 %
 
-P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
-
 [[Bild portraet-laplace]]
+
+P steht für „probability“, englisch für Wahrscheinlichkeit. Man rechnet also „günstige durch mögliche“. Das darf man nur, wenn alle Ausgänge gleich wahrscheinlich sind. Solche Zufallsexperimente heißen nach dem französischen Mathematiker Pierre-Simon Laplace **Laplace-Experimente**.
 
 > **Laplace-Wahrscheinlichkeit**
 > Sind alle Ausgänge eines Zufallsexperiments gleich wahrscheinlich, dann gilt für jedes Ereignis E:
@@ -155,10 +155,10 @@ T('Zurück zu Tom: zwei Würfel', """Jetzt kannst du Tom antworten. Die Augensum
 
 Zu jeder der 6 Augenzahlen des roten Würfels gibt es 6 des blauen, also 6 · 6 = 36 Paare:
 
+[[Bild augenpaare-n]]
+
 ~ Ω = {(1, 1), (1, 2), …, (6, 6)}
 ~ |Ω| = 36
-
-[[Bild augenpaare]]
 
 Die Ereignisse „Augensumme 7“ und „Augensumme 12“ nennen wir A₇ und A₁₂. Als Mengen angeschrieben:
 
@@ -173,7 +173,7 @@ Damit gilt:
 
 Tom liegt also falsch: Die 7 ist sechsmal so wahrscheinlich wie die 12. Wichtig: (3, 4) und (4, 3) sind verschiedene Paare, darum zählen beide.""")
 
-A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch', 'm5-gb-laplace'])
+A('Übung 2: Zwei Würfel', ['m5-gb-summe10', 'm5-gb-pasch'])
 
 T('Wenn man nicht abzählen kann', """Mia wirft beim Spieleabend einen Klemmbaustein. **Wie wahrscheinlich landet er auf den Noppen, also mit den Noppen nach unten?**
 
@@ -194,14 +194,14 @@ Abzählen hilft hier nicht: Die vier Lagen sind nicht gleich wahrscheinlich, und
 
 Die **relative Häufigkeit** ist der Anteil der Würfe mit dieser Lage, zum Beispiel [[17 | 50]] = 0,34. Alle zusammen ergeben 1, weil jeder Wurf genau eine Lage hat.
 
-Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35. Das passt zur Physik: Auf den Noppen liegt der Schwerpunkt am tiefsten, weil die Oberseite mit den Noppen schwerer ist als die hohle Unterseite. Mit einem anderen Baustein oder einer anderen Unterlage kann der Wert etwas anders ausfallen.
+Mia wirft weiter. Nach 500 Würfen liegt der Anteil für „Noppen unten“ bei 0,35 und ändert sich kaum noch. Diesen Wert nimmt sie als Schätzwert: P(Noppen unten) ≈ 0,35.
 
 > **Relative Häufigkeit**
 > Kommt ein Ausgang bei n Versuchen k-mal vor, ist seine relative Häufigkeit
 > ~ h = [[k | n]]
 > Bei vielen Versuchen ist h ein guter Schätzwert für die Wahrscheinlichkeit P dieses Ausgangs.""")
 
-T('Das Gesetz der großen Zahlen', """Beim Baustein kennt niemand die Wahrscheinlichkeiten. Bei Toms zwei Würfeln schon: P(Augensumme 7) = [[1 | 6]] ≈ 0,167. **Was erwartest du: Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
+T('Das Gesetz der großen Zahlen', """Bei Toms zwei Würfeln kennt man die Wahrscheinlichkeit: P(A₇) = [[1 | 6]] ≈ 0,167. **Wie nahe kommt die relative Häufigkeit der Siebener an 0,167 heran?** Würfle 10-mal, dann 100-mal, dann 1 000-mal und beobachte die Kurve unten.
 
 [[Animation augensumme]]
 
@@ -230,9 +230,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** „günstige durch mögliche“ rechnen, obwohl die Ausgänge nicht gleich wahrscheinlich sind (Farben, Augensummen); (3, 4) und (4, 3) nur einmal zählen; die relative Häufigkeit aus wenigen Versuchen für die Wahrscheinlichkeit halten; glauben, ein Ergebnis sei „fällig“.""")
 
-A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-luecke', 'm5-gb-st-wuerfelspiel'])
+A('Selbsttest', ['m5-gb-st-2aus5', 'm5-gb-st-steine', 'm5-gb-st-wuerfelspiel'])
 
-PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
+PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 5, 'neu': 'Fassung 5: Bilder neben dem Text, kürzere Texte, weniger Aufgaben, neue Aufgabe im Selbsttest (Anzahl der Steine gesucht). Fassung 4: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 3: Merkkästen allgemein, das Beispiel steht davor; Porträt von Laplace. Fassung 2: Bild von Münze, Glücksrad und Säckchen, bei zwei Würfeln die Ereignisse als Menge (A₇ und A₁₂), Glücksrad in Aufgabe 1 gezeichnet, Tabellen mit Summenzeile, Klemmbaustein mit realistischen Häufigkeiten (auf den Noppen am häufigsten). Fassung 1: Spieleabend mit Würfel, Säckchen, zwei Würfeln und Klemmbaustein.',
               'titel': 'Grundbegriffe der Wahrscheinlichkeit',
               'beschr': 'Spieleabend: Zufallsexperiment, Grundraum Ω und Ereignisse an einem Würfel, Laplace-Wahrscheinlichkeit „günstige durch mögliche“, '
                         'Vorsicht bei nicht gleich wahrscheinlichen Ausgängen (Spielsteine nummerieren), zwei Würfel mit 36 Paaren (Toms Irrtum bei der Augensumme 7), '
@@ -247,9 +247,9 @@ PFADE.append({'id': 'v-m5-grundbegriffe', 'm': 5, 'v': 4, 'neu': 'Fassung 4: Bei
 #    unvollständiger Baum mit drei Stufen → Gegenereignis zuletzt.
 # ---------------------------------------------------------------------------
 _s = []
-T('Worum geht es?', """Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**
+T('Worum geht es?', """[[Bild schuessel]]
 
-[[Bild schuessel]]
+Beim Schulfest gibt es einen Stand mit einer Schüssel voller Gummibärli: 4 rote und 6 gelbe. Nora zieht blind eines, schaut es an und legt es zurück. Dann zieht sie noch eines. Sind **beide rot**, gewinnt sie einen Preis. **Wie wahrscheinlich ist das? Schätze zuerst.**
 
 [[Klick]]
 
@@ -259,7 +259,7 @@ T('Worum geht es?', """Beim Schulfest gibt es einen Stand mit einer Schüssel vo
 
 [[Animation gummiziehen]]
 
-Solche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. In diesem Lernpfad rechnest du sie mit einem **Baumdiagramm**: zuerst mit Zurücklegen, dann ohne, zum Schluss mit drei Stufen.""")
+Solche Zufallsexperimente laufen in mehreren **Stufen** ab: erstes Gummibärli, zweites Gummibärli. Man rechnet sie mit einem **Baumdiagramm**.""")
 
 T('Das Baumdiagramm und die Multiplikationsregel', """Nora hat bei jedem Zug zwei Möglichkeiten: rot (r) oder gelb (g). **Wie schreibt man alle Möglichkeiten übersichtlich auf?**
 
@@ -326,28 +326,33 @@ Tom gewinnt also seltener als Nora mit ihren 0,16. **Probe:** Alle Pfade zusamme
 ~ [[12 | 90]] + [[24 | 90]] + [[24 | 90]] + [[30 | 90]] = [[90 | 90]] = 1
 
 > **Ziehen ohne Zurücklegen**
-> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.
+> Auf der zweiten Stufe hängen die Wahrscheinlichkeiten vom ersten Zug ab: Insgesamt ist ein Stück weniger da, von der gezogenen Farbe auch.""")
 
-**Mehr als zwei Farben:** In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**
+T('Mehr als zwei Farben', """In einem Säckchen sind 2 rote, 5 blaue und 3 grüne Murmeln. Lisa zieht zweimal mit Zurücklegen. **Wie wahrscheinlich sind zwei rote?**
 
 [[Klick]]
 
-Mit allen drei Farben hat der Baum schon 9 Pfade:
-
 [[Bild baum-3farben]]
 
-Für „zwei rote“ zählt aber nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade:
-
-[[Bild baum-rot-nichtrot]]
+Mit allen drei Farben hat der Baum schon 9 Pfade. Für „zwei rote“ braucht man nur einen davon:
 
 ~ P(r, r) = 0,2 · 0,2 = 0,04
 
-Beide Bäume liefern dasselbe Ergebnis, der zweite ist viel einfacher.
+**Und genau eine rote?** Dafür wären es im großen Baum vier Pfade.
+
+[[Klick]]
+
+[[Bild baum-rot-nichtrot]]
+
+Hier zählt nur, ob eine Murmel rot ist oder nicht. Blau und Grün fasst man zu „nicht rot“ (n) zusammen: 0,5 + 0,3 = 0,8. Der Baum hat dann nur noch 4 Pfade, zwei davon gehören zu „genau eine rote“:
+
+~ P(genau eine rote) = P(r, n) + P(n, r)
+~ = 0,2 · 0,8 + 0,8 · 0,2 = 0,32
 
 > **Tipp bei mehr als zwei Farben**
 > Interessiert nur eine Farbe, fasst man alle anderen zu „nicht …“ zusammen. Dann hat jede Stufe nur zwei Äste.""")
 
-A('Übung 2: Additionsregel und ohne Zurücklegen', ['m5-mz-genau1', 'm5-mz-ohne', 'm5-mz-luecke'])
+A('Übung 2: Additionsregel und ohne Zurücklegen', ['m5-mz-genau1', 'm5-mz-ohne'])
 
 T('Drei Stufen: der unvollständige Baum', """Nora spielt noch an drei Ständen. Beim Dosenwerfen gewinnt sie mit der Wahrscheinlichkeit 0,5, an der Torwand mit 0,4 und beim Ringwerfen mit 0,2. Die Stände hängen nicht voneinander ab. **Wie wahrscheinlich gewinnt sie an allen drei Ständen? Und wie wahrscheinlich an genau zwei?**
 
@@ -355,9 +360,9 @@ T('Drei Stufen: der unvollständige Baum', """Nora spielt noch an drei Ständen.
 
 **Alle drei** ist ein einziger Pfad: P = 0,5 · 0,4 · 0,2 = 0,04.
 
-Ein vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:
-
 [[Bild baum-fest]]
+
+Ein vollständiger Baum hätte 2 · 2 · 2 = 8 Pfade. Für **genau zwei** braucht man nur drei davon. Man zeichnet einen **unvollständigen Baum**:
 
 ~ P(genau zwei Gewinne) = P(G, G, N) + P(G, N, G) + P(N, G, G)
 ~ = 0,16 + 0,06 + 0,04 = 0,26
@@ -377,11 +382,7 @@ Viel kürzer ist das Gegenteil: Nora gewinnt **keinen** Preis. Das ist ein einzi
 
 ~ P(kein Gewinn) = 0,5 · 0,6 · 0,8 = 0,24
 
-Alle 8 Pfade zusammen ergeben 1:
-
-~ 0,04 + 0,16 + 0,06 + 0,24 + 0,04 + 0,16 + 0,06 + 0,24 = 1
-
-Also gilt
+Alle 8 Pfade zusammen ergeben 1. Also gilt:
 
 ~ P(mindestens ein Gewinn) = 1 − P(kein Gewinn) = 1 − 0,24 = 0,76
 
@@ -398,7 +399,7 @@ Also gilt
 
 **Probe mit Nora:** Mindestens ein rotes Gummibärli ist das Gegenereignis von zwei gelben: P(mindestens ein rotes) = 1 − P(g, g) = 1 − 0,36 = 0,64. Das stimmt mit der Additionsregel überein.""")
 
-A('Übung 3: Drei Stufen und Gegenereignis', ['m5-mz-sechser', 'm5-mz-muenze3', 'm5-mz-rueckwaerts'])
+A('Übung 3: Drei Stufen und Gegenereignis', ['m5-mz-sechser', 'm5-mz-muenze3', 'm5-mz-gegen-p', 'm5-mz-rueckwaerts'])
 
 T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 | Baumdiagramm | jede Stufe eine Verzweigung, an jedem Ast seine Wahrscheinlichkeit; an jeder Verzweigung ergeben die Äste zusammen 1 |
@@ -410,9 +411,9 @@ T('Das Wichtigste auf einen Blick', """| Begriff | Bedeutung und Beispiel |
 
 **Typische Fehler:** entlang eines Pfades addieren statt multiplizieren; bei „genau einmal“ nur einen Pfad rechnen; ohne Zurücklegen auf der zweiten Stufe dieselben Wahrscheinlichkeiten nehmen; „mindestens einmal“ als Summe der Einzelwahrscheinlichkeiten rechnen (0,2 + 0,2 + 0,2).""")
 
-A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-luecke', 'm5-mz-st-ampel'])
+A('Selbsttest', ['m5-mz-st-2aus5', 'm5-mz-st-ampel'])
 
-PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 6, 'neu': 'Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
+PFADE.append({'id': 'v-m5-mehrstufig', 'm': 5, 'v': 7, 'neu': 'Fassung 7: Bilder neben dem Text, „Mehr als zwei Farben“ ist ein eigener Schritt mit „genau eine rote“, weniger Aufgaben, neue Aufgabe „Von Zahlen zu Buchstaben“ zum Gegenereignis. Fassung 6: Beim Präsentieren erscheinen die Ergebnisse in Tabellen Schritt für Schritt per Klick, zum Mitdenken. Fassung 5: Unter dem Baum steht bei jedem Pfad die Rechnung (zum Beispiel 0,4 · 0,4 = 0,16), nach jedem Spiel auch als Satz unter der Animation. Die Glücksrad-Aufgabe zeigt das Glücksrad. Fassung 4: In beiden Gummibärli-Animationen kommt jeder Zug erst auf Knopfdruck (▶ 1. Zug, ▶ zurücklegen, ▶ 2. Zug), das zurückgelegte Gummibärli bleibt nur als blasses Abbild im Feld. Beim Baumdiagramm nur noch ein Spiel, ohne 10-, 100- und 1 000-mal. Tom isst sein Gummibärli jetzt in einer eigenen Animation. Die ersten Aufgaben zu Glücksrad und Keksen haben einen Baum zum Ausfüllen. Beim Gegenereignis ein vollständiger Baum mit allen 8 Pfaden. Beispiel mit drei Farben: blau und grün zu „nicht rot“ zusammenfassen. Fassung 3: Baumdiagramme von oben nach unten, Nora zieht Zug für Zug und der Punkt fährt im Baum mit. Merkkästen allgemein, Rechnungen davor vollständig (P(genau ein rotes) = P(r, g) + P(g, r) = …), Ereignisse als Menge. Fassung 2: Animation zum Einstieg: Nora zieht (1 Spiel oder 100 Spiele). Fassung 1: Schulfest mit Gummibärli (mit und ohne Zurücklegen) und drei Ständen.',
               'titel': 'Mehrstufige Zufallsexperimente',
               'beschr': 'Schulfest: zweimal Gummibärli ziehen, Baumdiagramm mit Simulation, Multiplikationsregel, Additionsregel, '
                         'Ziehen ohne Zurücklegen, unvollständiger Baum mit drei Stufen und zum Schluss das Gegenereignis („mindestens einmal“). Etwa 45 Minuten.',

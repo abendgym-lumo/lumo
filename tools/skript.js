@@ -58,7 +58,7 @@ function skMc(t, I) {
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
-const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g;
+const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.|Online kannst du Brüche als [^.]*\.)/g;
 function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;

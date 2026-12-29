@@ -7622,7 +7622,7 @@ function pmKarte(f,hb,name,jahre,zeilen,quelle){const W=140,H=Math.min(180,Math.
   s+=`<rect x="10" y="10" width="${W}" height="${H}" rx="8" fill="none" stroke="#aab7b8" stroke-width="1.2"/>`;
   s+=svgT(166,36,name,{s:18,b:1})+svgT(166,58,jahre,{s:14,c:'#555'});
   zeilen.forEach((z,i)=>{s+=svgT(166,90+i*21,z,{s:14})});
-  return s+svgT(10,H+28,quelle,{s:11,c:'#7b7d7d'})}
+  const q=quelle.split(' · gemeinfrei');return s+svgT(10,H+26,q[0],{s:11,c:'#7b7d7d'})+svgT(10,H+40,'gemeinfrei'+q[1],{s:11,c:'#7b7d7d'})}
 
 /* ---------- patch136: M5 Vektoren und Geraden im Raum (Johannes 26.12., 16:02; „anschaulich, ev. lustige Animationen“, 16:39) ----------
    r3V: Parallelprojektion, Achsen x nach vorn (zum Betrachter, schräg links unten), y nach rechts, z nach oben.
@@ -11364,7 +11364,7 @@ const BILDER={
  glaspyramide:{w:440,h:310,alt:'Eine Glaspyramide mit quadratischer Grundfläche ABCD, 12 m mal 12 m, und der Spitze S genau über der Mitte, 7 m hoch. A liegt im Ursprung, B vorne auf der x-Achse, D rechts auf der y-Achse.',
   unter:'Glaspyramide mit der Grundfläche ABCD und der Spitze S',
   svg(){return r3BildPyramide()}},
- 'portraet-laplace':{w:440,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
+ 'portraet-laplace':{w:440,neben:true,h:212,alt:'Porträt von Pierre-Simon Laplace, Gemälde von Paulin Guérin aus dem Jahr 1838: ein älterer Mann mit weißem Haar in einem Rock mit goldener Stickerei.',
   svg(){return pmKarte('laplace',262,'Pierre-Simon Laplace','1749–1827, Frankreich',['Mathematiker, Physiker und Astronom.','1812 erschien sein großes Werk über','die Wahrscheinlichkeitsrechnung.'],'Gemälde von Paulin Guérin, 1838 · gemeinfrei · Wikimedia Commons')}},
  'portraet-bernoulli':{w:440,h:212,alt:'Porträt von Jakob Bernoulli, Gemälde von Niklaus Bernoulli aus dem Jahr 1687: ein Mann mit Lockenperücke und weißem Kragen, die Hand auf einem Globus.',
   svg(){return pmKarte('bernoulli',281,'Jakob Bernoulli','1655–1705, Basel (Schweiz)',['Professor für Mathematik in Basel.','Sein Buch „Ars Conjectandi“ (Kunst','des Vermutens) erschien 1713,','acht Jahre nach seinem Tod.'],'Gemälde von Niklaus Bernoulli, 1687 · gemeinfrei · Wikimedia Commons')}},
@@ -11373,10 +11373,10 @@ const BILDER={
  /* M5 Grundbegriffe: Glücksrad (patch134) */
  'gluecksrad-3rot':{w:240,h:236,mw:240,alt:'Glücksrad mit 10 gleich großen Feldern: 3 Felder sind rot, die anderen 7 hellgrau. Oben zeigt ein Zeiger auf ein Feld. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,Array.from({length:10},(_,i)=>({c:[1,4,7].includes(i)?'#e05a4f':'#eceff1'})))},
  'gluecksrad8':{w:240,h:236,mw:240,alt:'Glücksrad mit 8 gleich großen Feldern, beschriftet mit 1 bis 8, abwechselnd rot, gelb, blau und grün. Oben zeigt ein roter Zeiger auf das Feld 1. Das Rad steht auf einem Holzständer.',svg:()=>glRad(120,114,86,glAcht(),{fs:20})},
- 'zufallsgeraete':{h:222,alt:'Drei Zufallsgeräte vom Spieleabend. Links zwei Münzen: eine zeigt einen Kopf, die andere die Zahl 1. In der Mitte ein Glücksrad mit 8 gleich großen Feldern 1 bis 8 und einem Zeiger oben. Rechts ein Stoffsäckchen, davor 2 rote, 3 blaue und 5 gelbe Spielsteine.',
+ 'zufallsgeraete':{neben:true,w:540,h:222,alt:'Drei Zufallsgeräte vom Spieleabend. Links zwei Münzen: eine zeigt einen Kopf, die andere die Zahl 1. In der Mitte ein Glücksrad mit 8 gleich großen Feldern 1 bis 8 und einem Zeiger oben. Rechts ein Stoffsäckchen, davor 2 rote, 3 blaue und 5 gelbe Spielsteine.',
   svg:()=>glMuenze(62,92,28,'kopf')+glMuenze(128,92,28,'zahl')+svgT(62,140,'Kopf',{s:14,a:'middle'})+svgT(128,140,'Zahl',{s:14,a:'middle'})+svgT(95,212,'Münze',{s:15,a:'middle',b:1})
    +glRad(280,86,64,glAcht(),{fs:15})+svgT(280,212,'Glücksrad',{s:15,a:'middle',b:1})
-   +glSack(462,76)+svgT(462,212,'Säckchen mit Spielsteinen',{s:15,a:'middle',b:1})},
+   +glSack(462,76)+svgT(462,212,'Säckchen',{s:15,a:'middle',b:1})},
  /* M5 Streuung und Boxplot (patch133) */
  /* M5 Streuung (patch142, Wunsch Johannes 26.12.): Werte verschieben (+5) und strecken (· 2) als Punktdiagramme mit x̄ und Bereich x̄ ± s */
  verschieben:{w:440,h:290,alt:'Oben auf einer Achse von 10 bis 35 Minuten: Max mit 17, 19, 20, 21, 23, Mittel 20, s = 2, darunter Max plus 5 mit 22, 24, 25, 26, 28, Mittel 25, s = 2. Die Punkte rücken gemeinsam, der Bereich bleibt gleich breit. Unten auf einer Achse von 0 bis 70 Minuten: Sara mit 8, 16, 20, 24, 32, Mittel 20, s = 8, darunter Sara mal 2 mit 16, 32, 40, 48, 64, Mittel 40, s = 16. Der Bereich wird doppelt so breit.',
@@ -12173,7 +12173,7 @@ const BILDER={
     return s+svgL(L,B,x0+250,B,'#222',1.4)+svgL(L,B,L,T-6,'#222',1.4)};
    o+=sd(0,80,87,1,'Achse ab 80 %')+sd(290,0,100,20,'Achse ab 0 %');
    o+=`<path d="M40 212 l-6 -5 l12 -6 l-12 -6 l6 -5" fill="none" stroke="#c0392b" stroke-width="2"/>`;return o}},
- schuessel:{h:200,alt:'Eine Glasschüssel mit 10 Gummibärli: 4 rote und 6 gelbe.',
+ schuessel:{neben:true,h:200,alt:'Eine Glasschüssel mit 10 Gummibärli: 4 rote und 6 gelbe.',
   unter:'Am Stand liegen 10 Gummibärli in der Schüssel: 4 rote und 6 gelbe. Nora zieht blind.',
   svg(){const R='#d63a2f',Y='#f4c20d',cx=170;let o='';
    o+=`<path d="M35 78 C40 150 100 190 ${cx} 190 C240 190 300 150 305 78 A135 20 0 0 0 35 78 Z" fill="#eaf2f8" stroke="#5499c7" stroke-width="2.5"/>`;
@@ -12184,7 +12184,7 @@ const BILDER={
    o+=svgT(360,46,'10 Gummibärli',{s:16,b:1});
    o+=bmBaer(378,96,14,R)+svgT(404,104,'4 rote',{s:16});
    o+=bmBaer(378,150,14,Y)+svgT(404,158,'6 gelbe',{s:16});return o}},
- 'baum-genau1':{w:420,h:262,alt:'Baumdiagramm für zwei Gummibärli mit Zurücklegen, es wächst von oben nach unten. Erste Stufe: rot 0,4, gelb 0,6; zweite Stufe wieder rot 0,4, gelb 0,6. Die Pfade rot-gelb und gelb-rot sind blau markiert, beide mit 0,4 mal 0,6 gleich 0,24.',
+ 'baum-genau1':{neben:true,w:420,h:262,alt:'Baumdiagramm für zwei Gummibärli mit Zurücklegen, es wächst von oben nach unten. Erste Stufe: rot 0,4, gelb 0,6; zweite Stufe wieder rot 0,4, gelb 0,6. Die Pfade rot-gelb und gelb-rot sind blau markiert, beide mit 0,4 mal 0,6 gleich 0,24.',
   unter:'Zu „genau ein rotes“ gehören die blau markierten Pfade (r, g) und (g, r). r steht für rot, g für gelb.',
   svg(){return bmBaumAb({L:72,R:416,y0:30,dy:80,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:34,
     wurzel:{c:[bmK('r','0,4',[bmK('r','0,4',null,{end:'0,4 · 0,4\n= 0,16'}),bmK('g','0,6',null,{hl:true,end:'0,4 · 0,6\n= 0,24'})],{hl:true}),
@@ -12194,7 +12194,7 @@ const BILDER={
   svg(){return bmBaumAb({L:72,R:416,y0:30,dy:84,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:40,
     wurzel:{c:[bmK('r',['4','10'],[bmK('r',['3','9'],null,{hl:true,end:['12','90']}),bmK('g',['6','9'],null,{end:['24','90']})],{hl:true}),
                bmK('g',['6','10'],[bmK('r',['4','9'],null,{end:['24','90']}),bmK('g',['5','9'],null,{end:['30','90']})])]}})}},
- 'baum-fest':{w:440,h:316,alt:'Unvollständiges Baumdiagramm für drei Stände, es wächst von oben nach unten: Dosenwerfen, Torwand, Ringwerfen. Gezeichnet sind nur die drei Pfade mit genau zwei Gewinnen: G G N mit 0,5 mal 0,4 mal 0,8 gleich 0,16, G N G mit 0,5 mal 0,6 mal 0,2 gleich 0,06 und N G G mit 0,5 mal 0,4 mal 0,2 gleich 0,04.',
+ 'baum-fest':{neben:true,w:440,h:316,alt:'Unvollständiges Baumdiagramm für drei Stände, es wächst von oben nach unten: Dosenwerfen, Torwand, Ringwerfen. Gezeichnet sind nur die drei Pfade mit genau zwei Gewinnen: G G N mit 0,5 mal 0,4 mal 0,8 gleich 0,16, G N G mit 0,5 mal 0,6 mal 0,2 gleich 0,06 und N G G mit 0,5 mal 0,4 mal 0,2 gleich 0,04.',
   unter:'Unvollständiger Baum: nur die Pfade mit genau zwei Gewinnen. G steht für Gewinn, N für kein Gewinn.',
   svg(){return bmBaumAb({L:96,R:436,y0:28,dy:72,kopf:['Dosen','Torwand','Ringe'],endKopf:'P(Pfad)',endDy:34,
     wurzel:{c:[bmK('G','0,5',[bmK('G','0,4',[bmK('N','0,8',null,{end:'0,5 · 0,4 · 0,8\n= 0,16'})]),bmK('N','0,6',[bmK('G','0,2',null,{end:'0,5 · 0,6 · 0,2\n= 0,06'})])]),
@@ -12213,17 +12213,17 @@ const BILDER={
     s+=kl(lx(7)-18,lx(7)+18,yE+20,'#c0392b')+svgT(lx(7),yE+37,'kein',{s:13,a:'middle',b:1,c:'#c0392b'})+svgT(lx(7),yE+52,'Gewinn',{s:13,a:'middle',b:1,c:'#c0392b'});
     s+=kl(lx(0)-18,lx(7)+18,yE+68,'#1b2631')+svgT((lx(0)+lx(7))/2,yE+85,'alle 8 Pfade zusammen: 0,76 + 0,24 = 1',{s:13,a:'middle',b:1,c:'#1b2631'});
     return s}},
- 'baum-3farben':{w:480,h:236,alt:'Baumdiagramm für zwei Züge mit Zurücklegen aus einem Säckchen mit 2 roten, 5 blauen und 3 grünen Murmeln. Jede Stufe hat drei Äste: rot 0,2, blau 0,5, grün 0,3. Das ergibt 9 Pfade. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
+ 'baum-3farben':{neben:true,w:480,h:236,alt:'Baumdiagramm für zwei Züge mit Zurücklegen aus einem Säckchen mit 2 roten, 5 blauen und 3 grünen Murmeln. Jede Stufe hat drei Äste: rot 0,2, blau 0,5, grün 0,3. Das ergibt 9 Pfade. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
   unter:'Mit allen drei Farben: 9 Pfade. r = rot, b = blau, g = grün.',
   svg(){const F=[['r','0,2','#c0392b'],['b','0,5','#2e86c1'],['g','0,3','#1e8449']],w=[0.2,0.5,0.3];
     const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
     return bmBaumAb({L:10,R:476,y0:24,dy:78,endDy:30,wurzel:{c:F.map(k1)}})}},
- 'baum-rot-nichtrot':{w:440,h:236,alt:'Derselbe Versuch, aber nur mit rot und nicht rot: Jede Stufe hat zwei Äste, rot 0,2 und nicht rot 0,8. Das ergibt 4 Pfade mit 0,04, 0,16, 0,16 und 0,64. Der Pfad rot, rot ist blau markiert, 0,2 mal 0,2 gleich 0,04.',
-  unter:'Blau und Grün zusammengefasst zu n = nicht rot (0,5 + 0,3 = 0,8): nur 4 Pfade.',
+ 'baum-rot-nichtrot':{neben:true,w:440,h:236,alt:'Derselbe Versuch, aber nur mit rot und nicht rot: Jede Stufe hat zwei Äste, rot 0,2 und nicht rot 0,8. Das ergibt 4 Pfade mit 0,04, 0,16, 0,16 und 0,64. Die beiden Pfade mit genau einmal rot sind blau markiert.',
+  unter:'Blau und Grün zusammengefasst zu n = nicht rot: nur 4 Pfade. Blau: genau eine rote.',
   svg(){const F=[['r','0,2','#c0392b'],['n','0,8','#555']],w=[0.2,0.8];
-    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i===0&&j===0,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:i===0});
+    const k1=(a,i)=>bmK(a[0],a[1],F.map((b,j)=>bmK(b[0],b[1],null,{col:b[2],hl:i!==j,end:abZ(Math.round(w[i]*w[j]*100)/100)})),{col:a[2],hl:true});
     return bmBaumAb({L:84,R:436,y0:24,dy:78,kopf:['1. Zug','2. Zug'],endKopf:'P(Pfad)',endDy:30,wurzel:{c:F.map(k1)}})}},
- baustein:{h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
+ baustein:{neben:true,h:182,alt:'Vier rote Klemmbausteine mit 2 mal 4 Noppen, jeder in einer anderen Lage: Noppen oben, Noppen unten (auf den Noppen liegend, die hohle Unterseite mit drei Röhren zeigt nach oben), auf einer langen Seite liegend und auf einer kurzen Seite stehend.',
   unter:'Ein Klemmbaustein mit 2 × 4 Noppen kann auf vier Arten landen. Diese Lagen sind sicher nicht gleich wahrscheinlich.',
   svg(){const S=22,C=0.8660,r=0.3,hN=0.21;let s='';
    const P=(p,o)=>[o[0]+(p[0]-p[1])*C*S,o[1]+(p[0]+p[1])*0.5*S-p[2]*S];
@@ -12691,6 +12691,8 @@ const BILDER={
    o+=T(60,240)+P(112,240)+K(165,240)+P(218,240)+K(270,240)+svgT(330,250,'=',{s:30,b:1,a:'middle'})+svgT(360,252,'13 €',{s:32,b:1,c:'#1f4e9e'});
    o+=svgL(20,165,540,165,'#d5d8dc',1.5,'6 6');return o}}
 };
+/* patch300: wie augenpaare, aber neben dem Text (M5; M6 behält die alte Fassung) */
+BILDER['augenpaare-n']={...BILDER.augenpaare,neben:true};
 function bildHTML(n){const b=BILDER[n];if(!b)return`<p class="small mut">Bild „${esc(n)}“ gibt es nicht. Möglich: ${Object.keys(BILDER).join(', ')}.</p>`;
   return`<div class="pgraph${b.neben?' gneben':b.mitte?' gmitte':''} graph bild"${b.w?` style="max-width:${b.mw||b.w}px"`:''}><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${b.w||560} ${b.h||340}" width="${b.w||560}" height="${b.h||340}" font-family="Arial,Helvetica,sans-serif" role="img" aria-label="${esc(b.alt)}">${b.svg()}</svg>${b.unter?`<p class="pcap">${richInline(b.unter)}</p>`:''}</div>`}
 function richGraph(g){return g?`<div class="pgraph graph">${graphBox(g,{})}${g.unter?`<p class="pcap">${richInline(g.unter)}</p>`:''}</div>`:''}
@@ -13832,13 +13834,13 @@ const SK_FOTO = {
   qghoehe: { k: ['▶ Wurf (Linie bei 15 m)'], neben: true, t: 'Die Höhe 15 m erreicht der Ball zweimal, nach 1 s und nach 3 s. In Lumo siehst du auch 20 m und 25 m.' },
   qgwurf: { k: ['▶ 1. Sekunde', '▶ 2. Sekunde', '▶ 3. Sekunde', '▶ 4. Sekunde'], neben: true, t: 'Höhe ≈ 20 · t − 5 · t²: Nach 4 s ist der Ball wieder am Boden. Hinauf und hinunter sind nebeneinander gezeichnet.' },
   /* M5 */
-  'baum-ohne': { t: 'Baumdiagramm für zwei Züge ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel. Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
+  'baum-ohne': { neben: true, t: 'Ohne Zurücklegen: Auf der zweiten Stufe sind nur noch 9 Gummibärli in der Schüssel.' },
   raum3d: { t: 'Lottis Zimmer: Zur Fliege F = (4 | 4 | 2) geht man 4 m nach vorne (x, rot), 4 m nach rechts (y, grün) und 2 m hinauf (z, blau).' },
   betrag3d: { k: ['▶ Über den Boden', '▶ Hinauf', '▶ Der Faden'], t: 'Der Faden von O zur Fliege F = (4 | 4 | 2): zwei rechtwinkelige Dreiecke, zuerst über den Boden, dann 2 m senkrecht hinauf. Der Faden ist 6 m lang.' },
   spat: { k: 'A nach G', t: 'Spat mit den Kanten [[→a]] (rot), [[→b]] (grün) und [[→c]] (blau). Von A nach G quer durch den Spat: [[→AG]] = [[→a]] + [[→b]] + [[→c]].' },
   drohne3d: { k: ['t = 5'], t: 'Die Paketdrohne A nach 5 Sekunden: X = [[vek 10; 0; 0]] + 5 · [[vek 2; 6; 3]] = [[vek 20; 30; 15]], 15 m über dem Boden. Gestrichelt: der weitere Weg.' },
   zweidrohnen: { k: ['▶ Von oben schauen', '▶ Von der Seite schauen'], t: 'Die Drohnen A (blau) und B (orange) von der Seite: Wo sich ihre Bahnen von oben gesehen kreuzen, ist B 20 m hoch und A nur 15 m. Die Bahnen sind windschief.' },
-  'baum-mit': { t: 'Baumdiagramm für zwei Züge mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
+  'baum-mit': { neben: true, t: 'Mit Zurücklegen: Unter jedem Pfad steht seine Wahrscheinlichkeit P.' },
   /* M4 */
   gerade: { nurHinweis: true, /* das Bild am Anfang zeigt schon dasselbe */ k: ['t = 2', 'Ganze Gerade zeigen'], t: 'Das Segelboot um 12 Uhr (t = 2) in X = (8 | 9), grau der Ort um 11 Uhr. Gestrichelt alle Orte für beliebige t: die Gerade.' },
   normal: { k: 'b = (−1; 2)', t: 'Der gelbe Vektor [[→b]] = [[vek −1; 2]] steht normal auf [[→a]] = [[vek 4; 2]]: [[→a]] · [[→b]] = 4 · (−1) + 2 · 2 = 0.' },
@@ -13856,7 +13858,7 @@ const SK_FOTO = {
   lgsparam: { neben: true, k: 'parallel', t: 'a = 6 und c = 21: Die Normalvektoren sind Vielfache, die Gleichungen aber nicht. 3 · I − II ergibt 0 = 12, keine Lösung: Die Geraden sind parallel.' },
   ausreisser: { k: '155 min', t: 'Mit dem Tippfehler 155 min statt 55 min steigt das Mittel von 25 min auf 30 min. Der Median bleibt 24,5 min.' },
   boxplot: { k: '4 Viertel', t: 'Der Boxplot von Leas Anfahrtszeiten: 5 | 15 | 24,5 | 31 | 55 min. Jeder der vier Teile enthält 5 der 20 Werte.' },
-  gummiziehen: { k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
+  gummiziehen: { nurHinweis: true, k: '100 Spiele', t: '100 Spiele am Gummibärli-Stand: Jedes Kästchen ist ein Spiel, dunkelrot sind die Spiele mit zwei roten Gummibärli (Preis).' },
   zweiboote: { neben: true, k: '11 Uhr', t: 'Um 11 Uhr ist das Motorboot schon in S = (8 | 9), das Segelboot erst in (5 | 5). Die Boote sind 5 km voneinander entfernt.' },
   'nv8-glocke': { sl: [505, 6], t: 'Grau gestrichelt: μ = 500 g, σ = 4 g. Blau: μ = 505 g, σ = 6 g, also nach rechts verschoben, breiter und flacher. Rot die Wendepunkte, die grüne Fläche ist immer 1.' },
   'nv8-rechner': { k: 'zwischen a und b', sl: [496, 504], t: 'Füllmenge mit μ = 500 g und σ = 4 g. Grün: die Fläche zwischen a = 496 g und b = 504 g, P(496 ≤ X ≤ 504) ≈ 0,6827.' },
@@ -13873,7 +13875,7 @@ const SK_FOTO = {
   parameterwahl: { sl: [1.25], t: 'Mit k = 1,25 geht der Graph durch den Punkt (8 | 10).' },
   bedingungen: { k: ['f(0) = 0', 'f′(0) = 0'], t: 'Diese Funktionen erfüllen die beiden Bedingungen f(0) = 0 und f′(0) = 0. Erst wenn es so viele Bedingungen wie Parameter gibt, bleibt genau eine Funktion übrig.' },
   wuerfeln: { k: '1 000-mal', t: 'Nach 1000 Würfen: Die relativen Häufigkeiten (blau) liegen nahe bei den Wahrscheinlichkeiten (schwarz). Unten nähert sich die relative Häufigkeit der Sechser der Wahrscheinlichkeit an.' },
-  augensumme: { k: '1 000-mal', t: 'Nach 1000 Würfen mit zwei Würfeln: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz) der Augensummen.' },
+  augensumme: { neben: true, k: '1 000-mal', t: 'Zwei Würfel, 1 000 Würfe: relative Häufigkeiten blau, Wahrscheinlichkeiten schwarz.' },
   mittelwert: { k: '1 000-mal', t: 'Nach 1000 Drehungen: relative Häufigkeiten (blau) und Wahrscheinlichkeiten (schwarz). Unten pendelt sich der Mittelwert der Auszahlungen beim Erwartungswert ein.' },
   'streuung-a': { k: '1 000-mal', t: 'Glücksrad A nach 1000 Drehungen.' },
   'streuung-b': { k: '1 000-mal', t: 'Glücksrad B nach 1000 Drehungen.' },
@@ -13974,7 +13976,7 @@ function skMc(t, I) {
 /* Hinweise zum Eintippen und Anklicken passen nicht aufs Papier */
 const skAng = h => h.replace(/ ?Gib (bei Rechnungen )?nur die Zahl(en)? ein\./g, '').replace(/ ?(Du kannst|Gib) Brüche mit \/ (eingeben|ein)(, zum Beispiel [^.<]*)?\./g, '')
   .replace(/als (Dezimalzahl|Bruch) ein\./g, 'als $1 an.').replace(/\bKlick auf (die|den|das) /g, 'Markiere $1 ');
-const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.)/g;
+const skTipp = / ?(?:Hochzahlen tippst du mit \^[^.]*\.|x² schreibst du als x\^2\.|Online kannst du Brüche als [^.]*\.)/g;
 function skFrage(t, I) {
   prep(t);
   if (t.typ === 'teile') return `<div>${tT(t, I).replace(skTipp, '')}</div>${graphHTML(t, I)}${t.teile.map((x, j) => `<div class="sk-teil"><b class="sk-tb">${L8[j]})</b><div>${skFrage(x, I.parts[j])}</div></div>`).join('')}`;
