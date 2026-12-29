@@ -142,7 +142,7 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .graph.gneben:has(svg[viewBox^="0 0 32"]){width:calc(86mm*var(--skb,1))}
 #skBlatt .sk-foto.neben{float:right;width:calc(78mm*var(--skb,1));margin:0 0 2mm 6mm}
 #skBlatt .sk-foto.neben~.merke{clear:both}
-#skBlatt .sk-foto.neben[data-n="kurvenfahrt"]{width:calc(76mm*var(--skb,1))}
+#skBlatt .sk-foto.neben[data-n="monotonie"]{width:calc(62mm*var(--skb,1))}#skBlatt .sk-foto.neben[data-n="kurvenfahrt"]{width:calc(76mm*var(--skb,1))}
 #skBlatt .sk-foto[data-n="fausfstrich"]~p:not(:has(+.plist)){break-after:auto!important}
 #skBlatt .sk-foto[data-n="fskizze"]~.graph{width:66mm;margin:1mm 0 0 6mm;clear:none}
 #skBlatt .sk-foto.neben+.merke{clear:none}
@@ -182,6 +182,6 @@ body.skript-an>*:not(#skript){display:none!important}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Parabel, die symmetrisch zur y-Achse"]) :is(th,td){text-align:center}
 /* M6 Zufallsvariable und Erwartungswert: kleine Stabdiagramme in Merkboxen, Glücksräder A und B kompakter */
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Stabdiagramm, "]) :is(th,td){padding:.3mm 3mm}
-#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) .tskz{width:24mm;margin:0 auto}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Wendepunkt W von f, Links"]) .tskz{width:60mm;max-width:none!important}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{padding-top:.35mm;padding-bottom:.35mm}#skBlatt .sk-e .merke .ptab:has(td .tskz) td{text-align:center}
+#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Trauriger Smiley"]) .tskz{width:21mm;margin:.4mm auto .2mm}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) .tskz{width:22.5mm;margin:0 auto}#skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Wendepunkt W von f, Links"]) .tskz{width:60mm;max-width:none!important}#skBlatt .sk-e .merke .scroll:has(svg:is([aria-label^="Hochpunkt H von f, genau"],[aria-label^="Wendepunkt W von f, Links"])) td{padding-top:.35mm;padding-bottom:.35mm}#skBlatt .sk-e .merke .ptab:has(td .tskz) td{text-align:center}
 #skBlatt .sk-e .merke .scroll:has(svg[aria-label^="Kleine Streuung"]) .tskz{width:30mm;margin:.6mm auto .3mm}
 #skBlatt .rsp .sk-foto[data-n^="streuung"]{max-width:66mm;margin-left:0}

@@ -254,7 +254,7 @@ const SK_FOTO = {
   wanderung: { neben: true, sl: [7], t: 'Oben das Höhenprofil h mit der Tangente, unten entsteht der Graph der Steigung h′.' },
   fausfstrich: { neben: true, k: [], ms: 600, t: 'Unten mögliche Höhenprofile zu h′: Alle haben dieselbe Steigung und sind nur nach oben oder unten verschoben.' },
   fskizze: { neben: true, k: ['Hilfe 1', 'Hilfe 2'], t: 'Oben der Graph von f mit der waagrechten Tangente, unten Platz für den Graphen von f′.' },
-  monotonie: { neben: true, sl: [15], t: 'Grün: Die Steigung ist positiv, der Graph steigt. Rot: Die Steigung ist negativ, der Graph fällt.' },
+  monotonie: { neben: true, sl: [15], t: 'Grün: Der Graph steigt. Rot: Der Graph fällt.' },
   kurvenfahrt: { neben: true, vor: 2 },
   kruemmung: { nurHinweis: true, /* die Rechnung in 6.8 zeigt den Graphen schon */ sl: [3], t: 'Blau: Linkskurve. Orange: Rechtskurve. Unten der Graph von E′: Er steigt in der Linkskurve und fällt in der Rechtskurve.' },
   kurvendiskussion: { nurHinweis: true /* die drei Graphen stehen schon beim NEW-Trick */ },

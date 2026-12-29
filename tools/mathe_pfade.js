@@ -5691,7 +5691,7 @@
   "id": "v-m6-kurvendiskussion",
   "m": 6,
   "v": 11,
-  "neu": "Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
+  "neu": "Fassung 11: Klarer gegliedert: Monotonie mit Hoch- und Tiefpunkten und Krümmung mit Wendepunkten jeweils in einer Merkbox, danach das Rechenbeispiel, Hoch- und Tiefpunkte gleich mit f″ und Smiley-Trick, Krümmung nur mit dem Bild der Straße, Bildtabelle zu den Vorzeichen von f′ und f″ mit progressivem und degressivem Wachstum, NEW-Trick mit f, f′ und f″ in einem eigenen Schritt und in der Animation, Technologie in einer Tabelle, Bilder neben dem Text, kürzer. Fassung 10: Bilder und Animationen neben dem Text, kürzere Texte. Fassung 9: Bedingungen für Monotonie, Krümmung und Hoch- oder Tiefpunkt in den Merkboxen zentriert in eigener Zeile. Fassung 8: Hoch- oder Tiefpunkt mit der zweiten Ableitung jetzt auf der Auto-Folie (Beispiel x³ − 3x, Merkbox). Fassung 7: Monotonie- und Krümmungsbereiche in Intervallschreibweise, nach dem Abspielen auch in den Animationen; Randstellen gehören zu beiden Intervallen. Fassung 6: Übung 3 nebenbei mit weiteren Kostenbegriffen: Fixkosten, variable Kosten, Stückkosten und Gewinn = Erlös − Kosten (neue Aufgabe Mosterei, Stückkosten auch bei der Kostenkehre). Fassung 5: Die Funktionsterme E(t), E′(t) und E″(t) stehen auf den Rechenfolien. Auf der Folie „Wendepunkte“ zeigt ein Graph den Sattelpunkt von x³. Die Monotonie-Animation kann den Graphen von E′ einblenden (Nullstellen von E′ bei den Extremstellen), die Krümmungs-Animation den Graphen von E″ (Nullstelle bei der Wendestelle). Fassung 4: Kosten mit einer Menge ohne Lücken (Kieswerk, x in Tonnen; Übungen in Litern bzw. ME und GE, Selbsttest Farbmanufaktur), weil Stückzahlen keine durchgehende Funktion ergeben. Fassung 3: Neue Folie „Kosten: degressiv oder progressiv?“ (Kieswerk, x in Tonnen: Grenzkosten mit dem Tangenten-Werkzeug, Kostenkehre = Wendepunkt, Auto auf der Kostenstraße) und „Übung 3: Kosten“ mit drei leichten Aufgaben. Davor Fassung 2: Monotonie mit Animation: Ein Tangentenstück läuft am Graphen entlang (grün steigt, rot fällt), darunter entsteht die Vorzeichenleiste von E′. Knopf „Losfahren“ und Regler der Auto-Animation stehen jetzt gleich unter dem Bild, das Auto lässt sich auch ziehen. Technologie zuerst im CAS-Fenster (GeoGebra Löse(f'(t) = 0, t) und Löse(f''(t) = 0, t), TI-Nspire solve), Extremum(f) und Wendepunkt(f) nur als Schnelltrick zum Kontrollieren. Beschriftungen in den Grafiken weichen dem Graphen aus.",
   "titel": "Kurvendiskussion",
   "beschr": "Monotonie, Hoch- und Tiefpunkte, Links- und Rechtskrümmung und Wendepunkte mit f′ und f″ berechnen und deuten. Roter Faden Grippewelle („die Welle ist gebrochen“), degressive und progressive Kosten mit Kostenkehre, zwei Animationen (Auto auf der Straße mit Lenkrad und Smiley-Trick, Kurvendiskussion mit Reglern). Etwa 70 Minuten.",
   "schritte": [
@@ -5730,7 +5730,7 @@
    {
     "typ": "text",
     "titel": "Allgemein: Monotonie, Hoch- und Tiefpunkte",
-    "text": "> **Monotonie:** Für alle x eines Intervalls gilt\n> ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend\n> ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend\n> **Hoch- und Tiefpunkte:** Sie sind die Grenzen der Intervalle. Dort ist die Tangente waagrecht:\n> ~ f′⁠(x) = 0\n> Jede Lösung setzt man in die zweite Ableitung ein. Ihr Vorzeichen entscheidet:\n> | [[=]] Hochpunkt | Tiefpunkt | Sattelpunkt |\n> | [[Skizze mo-h]] | [[Skizze mo-t]] | [[Skizze mo-s]] |\n> | f′⁠(x) = 0 | f′⁠(x) = 0 | f′⁠(x) = 0 |\n> | f″⁠(x) < 0 | f″⁠(x) > 0 | f″⁠(x) = 0 |\n> Bei f″(x) = 0 prüft man, ob f′ das Vorzeichen wechselt. Nur ohne Wechsel ist dort ein Sattelpunkt.\n> Die y-Koordinate berechnet man mit f, nicht mit f′."
+    "text": "> **Monotonie:** Für alle x eines Intervalls gilt\n> ~ f′⁠(x) > 0    ⇒ f ist dort streng monoton steigend\n> ~ f′⁠(x) < 0    ⇒ f ist dort streng monoton fallend\n> **Hoch- und Tiefpunkte:** Sie sind die Grenzen der Intervalle. Dort ist die Tangente waagrecht:\n> ~ f′⁠(x) = 0\n> Jede Lösung setzt man in f″(x) ein. **Smiley-Trick:** Bei f″ < 0 ist der Mund traurig ∩, bei f″ > 0 lacht er ∪.\n> | [[=]] Hochpunkt | Tiefpunkt | Sattelpunkt |\n> | [[Skizze mo-h]] | [[Skizze mo-t]] | [[Skizze mo-s]] |\n> | f′⁠(x) = 0 | f′⁠(x) = 0 | f′⁠(x) = 0 |\n> | f″⁠(x) < 0 [[Skizze smi-t]] | f″⁠(x) > 0 [[Skizze smi-l]] | f″⁠(x) = 0 |\n> Bei f″(x) = 0 prüft man, ob f′ das Vorzeichen wechselt. Nur ohne Wechsel ist dort ein Sattelpunkt.\n> Die y-Koordinate berechnet man mit f, nicht mit f′."
    },
    {
     "typ": "text",
@@ -5834,56 +5834,6 @@
       ],
       "neben": true,
       "unter": "Im Wendepunkt W ist der Graph am steilsten. Violett: die Wendetangente mit der Steigung 150."
-     }
-    ]
-   },
-   {
-    "typ": "text",
-    "titel": "Der Smiley-Trick: Hochpunkt oder Tiefpunkt?",
-    "text": "**Wie merkst du dir, welches Vorzeichen von f″ zu welchem Punkt gehört?**\n\n[[Grafik 1]]\n\nBei f(x) = x³ − 3x folgt aus f′(x) = 3x² − 3 = 0, dass x = −1 oder x = 1 ist. Diese Stellen setzt man in f″(x) = 6x ein:\n\n[[Klick]]\n\n~ f″(−1) = 6 · (−1) = −6 < 0\n\nDer Graph ist dort eine Rechtskurve ∩, also ist bei x = −1 ein Hochpunkt.\n\n~ f″(1) = 6 · 1 = 6 > 0\n\nDer Graph ist dort eine Linkskurve ∪, also ist bei x = 1 ein Tiefpunkt.\n\n> **Der Smiley-Trick**\n> | [[=]] f″⁠(x) < 0 | f″⁠(x) > 0 |\n> | [[Skizze sm-h]] Der Mund ist traurig ∩: **Hochpunkt** | [[Skizze sm-t]] Der Mund lacht ∪: **Tiefpunkt** |\n> Das gilt an allen Stellen mit f′(x) = 0.",
-    "graphs": [
-     {
-      "x": "x",
-      "y": "f(x)",
-      "xmin": -2.5,
-      "xmax": 2.5,
-      "xstep": 0.5,
-      "ymin": -4,
-      "ymax": 4,
-      "ystep": 1,
-      "kurven": [
-       {
-        "name": "",
-        "f": "x^3-3*x",
-        "von": -2.15,
-        "bis": 0,
-        "farbe": "#d35400"
-       },
-       {
-        "name": "f",
-        "f": "x^3-3*x",
-        "von": 0,
-        "bis": 2.15,
-        "farbe": "#1f6fb2",
-        "strich": ""
-       }
-      ],
-      "marken": [
-       {
-        "x": -1,
-        "y": 2,
-        "t": "H",
-        "pos": "o"
-       },
-       {
-        "x": 1,
-        "y": -2,
-        "t": "T",
-        "pos": "u"
-       }
-      ],
-      "neben": true,
-      "unter": "Der Graph von f mit f(x) = x³ − 3x. Orange: Rechtskurve, blau: Linkskurve."
      }
     ]
    },
