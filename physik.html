@@ -8696,7 +8696,6 @@ function ex2Bild(art){let s='';
     ['c','0,5 · c','0,25 · c','0,125 · c'].forEach((t,n)=>{const y=Y(f(n));s+=svgL(ox-4,y,ox+4,y,'#333',1.5)+abT(ox-7,y+5,t,{s:13,a:'end'});if(n)s+=`<line x1="${ox}" y1="${f1(y)}" x2="${f1(X(n))}" y2="${f1(y)}" stroke="#999" stroke-width="1" stroke-dasharray="4 4"/>`+abT(X(n),oy+20,(n>1?n:'')+'τ',{s:15,a:'middle'})});
     for(let n=0;n<=3;n++)s+=svgL(X(n),oy,X(n),Y(f(n)),LF_R,3);
     s+=exKurve(X,Y,f,0,4,0,1,LF_B,3);
-    for(let n=0;n<3;n++)s+=exHupf(X,Y,[n,f(n)],[n+1,f(n+1)],n?22:2,LF_R,'+ τ','· 0,5',{yw:oy-6,dx:n?6:38});
     for(let n=0;n<=3;n++)s+=lfP(X,Y,[n,f(n)]);
     return s} //tau-allg
   if(art==='tab-linsen')return lfPfeilTab(['Würfe n','N(n)',72],[['0','128',44],['1','64',44],['2','32',44],['3','16',44],['…','…',26],['7','1',34]],[[0,1,'+ 1','· 0,5',LF_R],[1,2,'+ 1','· 0,5',LF_R],[2,3,'+ 1','· 0,5',LF_R]]);
@@ -11433,7 +11432,7 @@ const BILDER={
  'ex2-tab-koffa':{w:310,h:230,neben:true,alt:'Tabelle zum Koffein mit dem Faktor a. t = 0: 100; t = 1: 100 mal a; t = 5: 50. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 5: plus 5, mal a hoch 5.',svg:()=>ex2Bild('tab-koffa')},
  'ex2-tab-tau':{w:302,h:152,neben:true,alt:'Allgemeine Tabelle zur Halbwertszeit mit roten Pfeilen. t: 0, tau, 2 tau, 3 tau. f(t): c; 0,5 mal c; 0,25 mal c; 0,125 mal c. Jeweils plus tau, mal 0,5.',svg:()=>ex2Bild('tab-tau')},
  'ex2-tab-pop':{w:298,h:230,neben:true,alt:'Tabelle zur Einwohnerzahl. t = 0: c; t = 1: c mal a; t = 15: 1,3 mal c. Roter Pfeil von 0 auf 1: plus 1, mal a. Grüner Pfeil von 0 auf 15: plus 15, mal a hoch 15.',svg:()=>ex2Bild('tab-pop')},
- 'ex2-tau-allg':{w:374,h:266,neben:true,alt:'Allgemeiner Graph zur Halbwertszeit: Er fällt von c bei t = 0 auf 0,5 mal c bei tau, 0,25 mal c bei 2 tau und 0,125 mal c bei 3 tau. Rot: waagrechte Pfeile plus tau zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('tau-allg')},
+ 'ex2-tau-allg':{w:374,h:266,neben:true,alt:'Allgemeiner Graph zur Halbwertszeit: Er fällt von c bei t = 0 auf 0,5 mal c bei tau, 0,25 mal c bei 2 tau und 0,125 mal c bei 3 tau.',svg:()=>ex2Bild('tau-allg')},
  'ex2-koffein':{w:340,h:274,neben:true,alt:'Graph der Koffeinmenge K(t) in mg: Er fällt von 100 bei t = 0 auf 50 bei t = 5, 25 bei t = 10 und 12,5 bei t = 15. Rot: waagrechte Pfeile plus 5 zwischen den senkrechten Linien, darüber Bögen mal 0,5.',svg:()=>ex2Bild('koffein')},
  'ex2-teilung':{w:340,h:232,neben:true,alt:'Bakterien teilen sich: nach 0 Minuten 1 000 (eine Zelle gezeichnet), nach 20 Minuten 2 000 (zwei Zellen), nach 40 Minuten 4 000 (vier Zellen), nach 60 Minuten 8 000 (acht Zellen). Rote Pfeile: jeweils mal 2. Verdopplungszeit 20 Minuten.',svg:()=>ex2Bild('teilung')},
  'ex2-basis':{w:340,h:176,neben:true,alt:'Oben blau: 100 % werden 15-mal mit 1,0176 multipliziert und ergeben 130 %, richtig. Unten rot: 15-mal mal 1,02 (30 % durch 15 = 2 % pro Jahr) ergäbe 134,6 %, zu viel.',svg:()=>ex2Bild('basis')},
