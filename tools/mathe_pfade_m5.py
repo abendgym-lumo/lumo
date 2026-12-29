@@ -1212,7 +1212,7 @@ T('Bewegungen im Raum', """Die Drohne fliegt auf A: X = [[vek 10; 0; 0]] + t · 
 
 [[Klick]]
 
-In X = [[vek 10; 0; 0]] + t · [[vek 2; 6; 3]] ist t die Zeit in Sekunden. Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge entspricht der Geschwindigkeit:
+Der Richtungsvektor sagt, wie weit die Drohne in einer Sekunde kommt. Er heißt darum **Geschwindigkeitsvektor**, seine Länge entspricht der Geschwindigkeit:
 
 ~ |[[vek 2; 6; 3]]| = √(2² + 6² + 3²) = √49 = 7
 
